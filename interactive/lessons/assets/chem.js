@@ -276,7 +276,7 @@ C['particles'] = el => {
   el.style.position='relative';
   if(controls) el.insertAdjacentHTML('beforeend', `<div class="pbtns" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${['solid','liquid','gas'].map(s=>`<button class="btn" data-st="${s}" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}<span class="chg" style="font-weight:700;color:var(--acc);align-self:center;${deck?'font-size:34px;':'font-size:18px;'}margin-left:8px"></span></div>`);
   const cv=canvasFor(el,W,H), ctx=cv.getContext('2d');
-  if(deck){ cv.style.width='100%'; cv.style.height='auto'; cv.style.border='5px solid #111'; } else { cv.style.border='2px solid #111'; if(controls){ cv.style.maxWidth='440px'; cv.style.margin='0 auto'; } }
+  if(deck){ cv.style.width='100%'; cv.style.height='auto'; cv.style.border='5px solid #111'; } else { cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block'; cv.style.border='2px solid #111'; if(controls){ cv.style.maxWidth='440px'; cv.style.margin='0 auto'; } }
   let state=el.dataset.state||'solid';
   const sites=[]; const ox=(W-cols*2*r)/2+r, oy=H-rows*2*r+r-2;
   for(let j=0;j<rows;j++) for(let i=0;i<cols;i++) sites.push([ox+i*2*r, oy+j*2*r]);
@@ -302,9 +302,12 @@ C['particles'] = el => {
 };
 
 C['diffusion-tube'] = el => {
-  const W=900, H=190, deck=isDeck(el), tube={x0:70,x1:830,y0:60,y1:130};
-  el.insertAdjacentHTML('beforeend', `<div style="display:flex;gap:8px;margin-bottom:8px;align-items:center"><button class="btn go" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">▶ Start</button><button class="btn rs" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Reset</button><span class="msg" style="font-weight:700;color:var(--acc);${deck?'font-size:32px':''}"></span></div>`);
-  const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111';
+  const deck=isDeck(el), W=deck?900:760, H=deck?190:210;
+  const tube=deck ? {x0:70,x1:830,y0:60,y1:130} : {x0:60,x1:700,y0:68,y1:142};
+  el.insertAdjacentHTML('beforeend', `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center"><button type="button" class="btn go" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">▶ Start</button><button type="button" class="btn rs" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Reset</button><span class="msg" style="font-weight:700;color:var(--acc);${deck?'font-size:32px':'font-size:14.5px;flex:1 1 200px'}"></span></div>`);
+  const cv=canvasFor(el,W,H), ctx=cv.getContext('2d');
+  cv.style.border=deck?'5px solid #111':'2px solid #111';
+  cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block';
   let A=[], B=[], ring=[], running=false, t=0;
   const reset=()=>{ A=[];B=[];ring=[];t=0;running=false; $('.msg',el).textContent=''; $('.go',el).textContent='▶ Start'; draw(); };
   const spawn=()=>{ for(let i=0;i<2;i++){ A.push({x:tube.x0+8,y:tube.y0+8+Math.random()*(tube.y1-tube.y0-16)}); B.push({x:tube.x1-8,y:tube.y0+8+Math.random()*(tube.y1-tube.y0-16)}); } };
@@ -316,8 +319,11 @@ C['diffusion-tube'] = el => {
   }
   function draw(){ ctx.clearRect(0,0,W,H); ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#f3f3f3'; ctx.fillRect(tube.x0,tube.y0,tube.x1-tube.x0,tube.y1-tube.y0); ctx.strokeStyle='#111'; ctx.lineWidth=3; ctx.strokeRect(tube.x0,tube.y0,tube.x1-tube.x0,tube.y1-tube.y0);
-    ctx.fillStyle='#ddd'; ctx.fillRect(tube.x0-40,tube.y0-6,40,tube.y1-tube.y0+12); ctx.fillRect(tube.x1,tube.y0-6,40,tube.y1-tube.y0+12);
-    ctx.font='bold 20px Barlow, Arial'; ctx.fillStyle='#111'; ctx.textAlign='left'; ctx.fillText('cotton wool soaked in ammonia, NH₃ (Mr 17)',tube.x0-40,40); ctx.textAlign='right'; ctx.fillText('hydrochloric acid, HCl (Mr 36.5)',tube.x1+40,165);
+    const pad=deck?40:34;
+    ctx.fillStyle='#ddd'; ctx.fillRect(tube.x0-pad,tube.y0-6,pad,tube.y1-tube.y0+12); ctx.fillRect(tube.x1,tube.y0-6,pad,tube.y1-tube.y0+12);
+    ctx.font=deck?'bold 20px Barlow, Arial':'bold 25px Barlow, Arial'; ctx.fillStyle='#111';
+    ctx.textAlign='left'; ctx.fillText(deck?'cotton wool soaked in ammonia, NH₃ (Mr 17)':'cotton wool + ammonia, NH₃ (Mᵣ 17)',tube.x0-pad,deck?40:44);
+    ctx.textAlign='right'; ctx.fillText(deck?'hydrochloric acid, HCl (Mr 36.5)':'cotton wool + HCl (Mᵣ 36.5)',tube.x1+pad,deck?165:186);
     A.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,4,0,7);ctx.fillStyle='#4aa3ff';ctx.fill();});
     B.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,5,0,7);ctx.fillStyle='#e04848';ctx.fill();});
     ring.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,6,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#777';ctx.stroke();});
@@ -364,7 +370,7 @@ C['ion-conduction'] = el => {
   const W=600,H=350, deck=isDeck(el); let state=el.dataset.state||'solid', on=false;
   const bs=deck?'font-size:28px;padding:6px 14px;border-width:4px':'';
   el.insertAdjacentHTML('beforeend', `<div class="ib" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center">${[['solid','Solid'],['molten','Molten'],['aqueous','Dissolved in water']].map(([k,t])=>`<button class="btn st" data-st="${k}" style="${bs}">${t}</button>`).join('')}<button class="btn pw" style="${bs};margin-left:8px">🔋 Connect battery</button></div>`);
-  const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111';
+  const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111'; cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block';
   const box={x0:80,x1:520,y0:70,y1:310};
   const ions=[]; const n=5;
   for(let j=0;j<n;j++) for(let i=0;i<n*2-2;i++){ const plus=(i+j)%2===0; ions.push({q:plus?1:-1,sx:box.x0+70+i*38,sy:box.y0+50+j*38}); }
@@ -495,7 +501,7 @@ C['state-change'] = el => {
   const cv = canvasFor(el, W, H), ctx = cv.getContext('2d');
   cv.style.border = 'none';
   cv.style.background = 'transparent';
-  if(!deck){ cv.style.maxWidth='500px'; cv.style.margin='0 auto'; }
+  if(!deck){ cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block'; cv.style.maxWidth='500px'; cv.style.margin='0 auto'; }
   el.insertAdjacentHTML('beforeend', `<div class="scn" style="text-align:center;font-weight:800;color:var(--acc);margin-top:6px;${deck?'font-size:25px;line-height:1.2':'font-size:15px'}"></div>`);
   let st = cfg.init, tick = 0, curTemp = cfg.temp[st];
   const sites = [], ox = (bx0 + bx1)/2 - (cols - 1)*r, oy = by1 - rows*2*r + r - 3;
@@ -769,7 +775,7 @@ C['state-predictor'] = el => {
 C['bromine-jar'] = el => {
   const W=300,H=420,deck=isDeck(el),r=6,mid=H/2;
   el.insertAdjacentHTML('beforeend',`<div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn go" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Remove the divider</button><button class="btn rs" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Reset</button></div>`);
-  const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111'; if(!deck){cv.style.maxWidth='220px';cv.style.margin='0 auto';cv.style.display='block';}
+  const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111'; cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block'; if(!deck){cv.style.maxWidth='220px';cv.style.margin='0 auto';cv.style.display='block';}
   let P=[], open=false;
   const reset=()=>{ open=false; P=[]; for(let i=0;i<70;i++) P.push({br:true,x:20+Math.random()*(W-40),y:mid+15+Math.random()*(mid-30)}); for(let i=0;i<70;i++) P.push({br:false,x:20+Math.random()*(W-40),y:15+Math.random()*(mid-30)}); P.forEach(p=>{const a=Math.random()*7;p.vx=Math.cos(a)*2.2;p.vy=Math.sin(a)*2.2;}); $('.go',el).disabled=false; };
   $('.go',el).onclick=()=>{open=true;$('.go',el).disabled=true;}; $('.rs',el).onclick=reset; reset();
