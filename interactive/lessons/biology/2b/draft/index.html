@@ -70,84 +70,98 @@
       <text x="274" y="346" text-anchor="middle" font-size="24" font-weight="900" fill="#4a148c">One single cell = the whole organism</text>
       <text x="274" y="382" text-anchor="middle" font-size="21" font-weight="600" fill="#444">Moves, feeds, respires &amp; reproduces on its own</text>
 
-      <!-- RIGHT PANEL: MULTICELLULAR -->
+      <!-- RIGHT PANEL: MULTICELLULAR — ~34 organically packed identifiable cells in living tissue -->
       <rect x="584" y="12" width="524" height="406" rx="18" fill="#f0fdfa" stroke="#00695c" stroke-width="4.5"/>
       <rect x="584" y="12" width="524" height="58" rx="18" fill="#00695c"/>
       <rect x="584" y="48" width="524" height="22" fill="#00695c"/>
       <text x="846" y="51" text-anchor="middle" font-size="31" font-weight="900" fill="#fff">MULTICELLULAR — MANY CELLS</text>
 
-      <!-- Real living multicellular organisms: Human silhouette + Green plant -->
-      <g>
-        <!-- Human figure (soft teal silhouette with crisp dark-teal outline) -->
-        <circle cx="654" cy="112" r="20" fill="#99f6e4" stroke="#00695c" stroke-width="3.5"/>
-        <path d="M654 134 C634 134 622 146 618 164 L610 206 C609 213 617 216 621 209 L630 176 L632 214 L624 282 C623 290 634 292 637 284 L648 232 L660 232 L671 284 C674 292 685 290 684 282 L676 214 L678 176 L687 209 C691 216 699 213 698 206 L690 164 C686 146 674 134 654 134 Z" fill="#99f6e4" stroke="#00695c" stroke-width="3.5" stroke-linejoin="round"/>
-        <!-- Subtle red blood vessel + brain highlight spots for zoom origins -->
-        <circle cx="658" cy="108" r="8" fill="none" stroke="#bf360c" stroke-width="2.6" stroke-dasharray="4 2"/>
-        <circle cx="662" cy="176" r="8" fill="none" stroke="#b71c1c" stroke-width="2.6" stroke-dasharray="4 2"/>
+      <!-- Organic living tissue cross-section clipped cleanly inside a soft rounded viewport -->
+      <defs>
+        <clipPath id="mcTissueClip"><rect x="606" y="84" width="480" height="232" rx="14"/></clipPath>
+      </defs>
+      <rect x="606" y="84" width="480" height="232" rx="14" fill="#e6f4f1" stroke="#00695c" stroke-width="3"/>
+      <g clip-path="url(#mcTissueClip)">
+        <!-- Organic Voronoi-style multicellular tissue: ~32 varied, naturally interlocked cells (zero rows/array!) -->
+        <g stroke="#00695c" stroke-width="2.4" stroke-linejoin="round">
+          <!-- Varied interlocking surface & upper-tissue cells (organic staggered polygons, curved membranes) -->
+          <path d="M602,82 L668,82 C676,104 670,130 652,146 C630,152 612,146 602,138 Z" fill="#b2dfdb"/>
+          <path d="M668,82 L732,82 C738,100 732,120 716,130 C694,134 678,128 666,118 C672,102 672,92 668,82 Z" fill="#c8ebe7"/>
+          <path d="M732,82 L808,82 C816,106 806,136 782,148 C754,152 732,140 726,124 C736,112 736,96 732,82 Z" fill="#b2dfdb"/>
+          <path d="M808,82 L876,82 C880,98 874,116 860,126 C838,132 820,126 808,116 C814,104 812,92 808,82 Z" fill="#c8ebe7"/>
+          <path d="M876,82 L948,82 C954,108 944,136 920,148 C894,152 874,140 868,122 C878,110 880,94 876,82 Z" fill="#b2dfdb"/>
+          <path d="M948,82 L1018,82 C1022,102 1014,124 996,134 C974,138 956,132 946,120 C952,106 952,92 948,82 Z" fill="#c8ebe7"/>
+          <path d="M1018,82 L1090,82 L1090,146 C1062,152 1036,144 1020,128 C1018,110 1020,94 1018,82 Z" fill="#b2dfdb"/>
 
-        <!-- Leafy green plant beside human -->
-        <path d="M744 286 Q744 242 744 214" fill="none" stroke="#1b5e20" stroke-width="4.5" stroke-linecap="round"/>
-        <!-- Left leaf -->
-        <path d="M744 252 C724 250 712 238 712 222 C728 222 740 234 744 252 Z" fill="#81c784" stroke="#1b5e20" stroke-width="3" stroke-linejoin="round"/>
-        <!-- Right leaf (zoom origin) -->
-        <path d="M744 244 C766 242 782 226 784 206 C764 206 748 220 744 244 Z" fill="#66bb6a" stroke="#1b5e20" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M745 242 Q762 226 778 211" fill="none" stroke="#1b5e20" stroke-width="1.8"/>
-        <!-- Small roots below soil line -->
-        <line x1="712" y1="282" x2="778" y2="282" stroke="#795548" stroke-width="3" stroke-linecap="round"/>
-        <path d="M744 282 Q738 292 731 297 M744 282 Q746 293 744 299 M744 282 Q752 292 759 297" fill="none" stroke="#795548" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="766" cy="224" r="8" fill="none" stroke="#1b5e20" stroke-width="2.6" stroke-dasharray="4 2"/>
+          <!-- Deeply staggered middle organic tissue cells (filling valleys between upper cells!) -->
+          <path d="M602,138 C624,150 648,148 666,136 C678,156 672,188 648,200 C622,206 608,196 602,188 Z" fill="#ffe0b2" stroke="#8d5524"/>
+          <path d="M666,118 C688,134 712,134 726,124 C738,144 742,174 722,192 C696,204 672,194 662,176 C674,156 674,136 666,118 Z" fill="#ffecb3" stroke="#8d5524"/>
+          <path d="M726,124 C746,146 768,152 790,144 C804,166 798,196 772,206 C746,210 728,198 722,184 C738,166 736,142 726,124 Z" fill="#fff3e0" stroke="#8d5524"/>
+          <path d="M808,116 C828,132 850,132 868,122 C880,146 878,180 854,196 C828,204 804,192 794,174 C806,154 810,134 808,116 Z" fill="#ffe0b2" stroke="#8d5524"/>
+          <path d="M868,122 C888,146 912,152 934,142 C948,162 942,190 918,198 C892,202 872,192 864,178 C876,160 878,140 868,122 Z" fill="#ffecb3" stroke="#8d5524"/>
+          <path d="M946,120 C966,136 988,138 1012,126 C1026,148 1022,182 998,194 C972,202 948,190 938,174 C948,154 950,136 946,120 Z" fill="#fff3e0" stroke="#8d5524"/>
+          <path d="M1012,126 C1038,146 1066,152 1090,144 L1090,196 C1062,202 1034,194 1016,178 C1024,158 1022,140 1012,126 Z" fill="#ffe0b2" stroke="#8d5524"/>
 
-        <text x="698" y="320" text-anchor="middle" font-size="18" font-weight="800" fill="#00695c">animals &amp; plants</text>
-      </g>
+          <!-- Organic lower tissue cells (varied interlocking shapes below curved blood vessel) -->
+          <path d="M602,250 C636,240 668,248 686,268 C684,294 674,312 658,318 L602,318 Z" fill="#dcedc8" stroke="#558b2f"/>
+          <path d="M686,268 C714,254 748,258 768,274 C766,296 756,312 742,318 L658,318 C674,306 682,288 686,268 Z" fill="#c5e1a5" stroke="#558b2f"/>
+          <path d="M768,274 C796,256 832,250 858,264 C862,288 852,310 838,318 L742,318 C758,306 766,290 768,274 Z" fill="#dcedc8" stroke="#558b2f"/>
+          <path d="M858,264 C886,246 924,244 952,262 C954,288 944,310 930,318 L838,318 C852,304 858,284 858,264 Z" fill="#c5e1a5" stroke="#558b2f"/>
+          <path d="M952,262 C982,250 1016,254 1038,270 C1036,294 1026,310 1014,318 L930,318 C944,304 952,284 952,262 Z" fill="#dcedc8" stroke="#558b2f"/>
+          <path d="M1038,270 C1060,256 1078,254 1090,260 L1090,318 L1014,318 C1028,304 1036,288 1038,270 Z" fill="#c5e1a5" stroke="#558b2f"/>
+        </g>
 
-      <!-- Callout zoom lines from body/plant to 3 magnified microscope lenses -->
-      <line x1="666" y1="108" x2="824" y2="118" stroke="#bf360c" stroke-width="2.6" stroke-dasharray="5 4"/>
-      <line x1="670" y1="176" x2="824" y2="194" stroke="#b71c1c" stroke-width="2.6" stroke-dasharray="5 4"/>
-      <line x1="774" y1="224" x2="824" y2="270" stroke="#1b5e20" stroke-width="2.6" stroke-dasharray="5 4"/>
+        <!-- Nuclei positioned organically inside all 20 tissue cells -->
+        <g fill="#7e57c2" stroke="#4527a0" stroke-width="1.5">
+          <ellipse cx="636" cy="116" rx="9" ry="7"/><ellipse cx="700" cy="106" rx="8.5" ry="6.5"/>
+          <ellipse cx="768" cy="118" rx="9.5" ry="7"/><ellipse cx="842" cy="104" rx="8.5" ry="6.5"/>
+          <ellipse cx="910" cy="118" rx="9.5" ry="7"/><ellipse cx="982" cy="108" rx="8.5" ry="6.5"/>
+          <ellipse cx="1054" cy="116" rx="9" ry="7"/>
+          <circle cx="636" cy="172" r="8"/><ellipse cx="698" cy="164" rx="9" ry="7"/>
+          <circle cx="760" cy="176" r="8.5"/><ellipse cx="834" cy="162" rx="9" ry="7"/>
+          <circle cx="902" cy="172" r="8"/><ellipse cx="980" cy="162" rx="9" ry="7"/>
+          <ellipse cx="1056" cy="172" rx="8.5" ry="7"/>
+          <ellipse cx="642" cy="284" rx="9.5" ry="7"/><ellipse cx="722" cy="292" rx="9" ry="7"/>
+          <ellipse cx="808" cy="288" rx="9.5" ry="7"/><ellipse cx="902" cy="284" rx="9.5" ry="7"/>
+          <ellipse cx="988" cy="290" rx="9" ry="7"/><ellipse cx="1062" cy="290" rx="9" ry="7"/>
+        </g>
 
-      <!-- Zoom lens 1: Nerve cell (from brain) -->
-      <g>
-        <circle cx="858" cy="118" r="32" fill="#fff" stroke="#bf360c" stroke-width="3.5"/>
-        <path d="M834 110 L844 118 L833 125 M840 103 L846 114 M841 132 L847 122 M852 118 L884 118" stroke="#bf360c" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-        <circle cx="848" cy="118" r="9" fill="#ffccbc" stroke="#bf360c" stroke-width="2.4"/>
-        <circle cx="848" cy="118" r="3.5" fill="#6a1b9a"/>
-        <rect x="860" y="113" width="9" height="10" rx="3" fill="#90caf9" stroke="#1565c0" stroke-width="1.6"/>
-        <rect x="871" y="113" width="9" height="10" rx="3" fill="#90caf9" stroke="#1565c0" stroke-width="1.6"/>
-        <text x="902" y="114" font-size="21" font-weight="800" fill="#111">Nerve cell</text>
-        <text x="902" y="136" font-size="17" font-weight="600" fill="#555">carries signals</text>
-      </g>
-
-      <!-- Zoom lens 2: Red blood cells (from circulation) -->
-      <g>
-        <circle cx="858" cy="194" r="32" fill="#fff5f5" stroke="#b71c1c" stroke-width="3.5"/>
-        <ellipse cx="847" cy="187" rx="13" ry="10" fill="#e53935" stroke="#7f0000" stroke-width="2"/>
-        <ellipse cx="847" cy="187" rx="5.5" ry="3.8" fill="#b71c1c"/>
-        <ellipse cx="870" cy="191" rx="13" ry="10" fill="#e53935" stroke="#7f0000" stroke-width="2"/>
-        <ellipse cx="870" cy="191" rx="5.5" ry="3.8" fill="#b71c1c"/>
-        <ellipse cx="857" cy="208" rx="13" ry="9" fill="#ef5350" stroke="#7f0000" stroke-width="2"/>
-        <ellipse cx="857" cy="208" rx="5.5" ry="3.4" fill="#b71c1c"/>
-        <text x="902" y="190" font-size="21" font-weight="800" fill="#111">Blood cells</text>
-        <text x="902" y="212" font-size="17" font-weight="600" fill="#555">carry oxygen</text>
-      </g>
-
-      <!-- Zoom lens 3: Plant leaf cells (from leaf) -->
-      <g>
-        <circle cx="858" cy="270" r="32" fill="#f1f8e9" stroke="#1b5e20" stroke-width="3.5"/>
-        <rect x="836" y="250" width="21" height="39" rx="4" fill="#c8e6c9" stroke="#1b5e20" stroke-width="2.4"/>
-        <rect x="859" y="250" width="21" height="39" rx="4" fill="#c8e6c9" stroke="#1b5e20" stroke-width="2.4"/>
-        <rect x="841" y="257" width="11" height="22" rx="3" fill="#bbdefb" stroke="#1565c0" stroke-width="1.3"/>
-        <rect x="864" y="257" width="11" height="22" rx="3" fill="#bbdefb" stroke="#1565c0" stroke-width="1.3"/>
-        <circle cx="841" cy="254" r="2.6" fill="#1b5e20"/><circle cx="852" cy="283" r="2.6" fill="#1b5e20"/>
-        <circle cx="864" cy="254" r="2.6" fill="#1b5e20"/><circle cx="875" cy="283" r="2.6" fill="#1b5e20"/>
-        <text x="902" y="266" font-size="21" font-weight="800" fill="#111">Leaf cells</text>
-        <text x="902" y="288" font-size="17" font-weight="600" fill="#555">photosynthesis</text>
+        <!-- Curved blood vessel weaving organically through the tissue with 11 red blood cells -->
+        <path d="M598,220 C676,192 764,254 854,224 C944,196 1018,244 1096,218" fill="none" stroke="#b71c1c" stroke-width="46" stroke-linecap="round"/>
+        <path d="M598,220 C676,192 764,254 854,224 C944,196 1018,244 1096,218" fill="none" stroke="#ffebee" stroke-width="36" stroke-linecap="round"/>
+        <g fill="#e53935" stroke="#8e0000" stroke-width="1.6">
+          <ellipse cx="628" cy="214" rx="11" ry="7" transform="rotate(-14 628 214)"/>
+          <ellipse cx="668" cy="212" rx="11" ry="7" transform="rotate(6 668 212)"/>
+          <ellipse cx="712" cy="225" rx="11" ry="7" transform="rotate(16 712 225)"/>
+          <ellipse cx="754" cy="235" rx="11" ry="7" transform="rotate(8 754 235)"/>
+          <ellipse cx="798" cy="233" rx="11" ry="7" transform="rotate(-12 798 233)"/>
+          <ellipse cx="844" cy="222" rx="11" ry="7" transform="rotate(-18 844 222)"/>
+          <ellipse cx="892" cy="213" rx="11" ry="7" transform="rotate(-10 892 213)"/>
+          <ellipse cx="938" cy="214" rx="11" ry="7" transform="rotate(10 938 214)"/>
+          <ellipse cx="984" cy="224" rx="11" ry="7" transform="rotate(12 984 224)"/>
+          <ellipse cx="1032" cy="227" rx="11" ry="7" transform="rotate(-8 1032 227)"/>
+          <ellipse cx="1072" cy="220" rx="11" ry="7" transform="rotate(-14 1072 220)"/>
+        </g>
+        <g fill="#b71c1c" opacity=".75">
+          <ellipse cx="628" cy="214" rx="4.5" ry="2.4" transform="rotate(-14 628 214)"/>
+          <ellipse cx="668" cy="212" rx="4.5" ry="2.4" transform="rotate(6 668 212)"/>
+          <ellipse cx="712" cy="225" rx="4.5" ry="2.4" transform="rotate(16 712 225)"/>
+          <ellipse cx="754" cy="235" rx="4.5" ry="2.4" transform="rotate(8 754 235)"/>
+          <ellipse cx="798" cy="233" rx="4.5" ry="2.4" transform="rotate(-12 798 233)"/>
+          <ellipse cx="844" cy="222" rx="4.5" ry="2.4" transform="rotate(-18 844 222)"/>
+          <ellipse cx="892" cy="213" rx="4.5" ry="2.4" transform="rotate(-10 892 213)"/>
+          <ellipse cx="938" cy="214" rx="4.5" ry="2.4" transform="rotate(10 938 214)"/>
+          <ellipse cx="984" cy="224" rx="4.5" ry="2.4" transform="rotate(12 984 224)"/>
+          <ellipse cx="1032" cy="227" rx="4.5" ry="2.4" transform="rotate(-8 1032 227)"/>
+          <ellipse cx="1072" cy="220" rx="4.5" ry="2.4" transform="rotate(-14 1072 220)"/>
+        </g>
       </g>
 
       <!-- Summary strip inside panel -->
-      <text x="846" y="348" text-anchor="middle" font-size="24" font-weight="900" fill="#00695c">Trillions of specialised cells working together</text>
-      <text x="846" y="382" text-anchor="middle" font-size="21" font-weight="600" fill="#444">Each cell type is adapted for one specific job</text>
+      <text x="846" y="348" text-anchor="middle" font-size="24" font-weight="900" fill="#00695c">Dozens → trillions of cells fitted together</text>
+      <text x="846" y="382" text-anchor="middle" font-size="21" font-weight="600" fill="#444">Different cell shapes work together in living tissues</text>
     </svg>
-    <figcaption>Unicellular organisms do everything in one cell; multicellular organisms divide jobs between specialised cells.</figcaption>
+    <figcaption>Unicellular organisms do everything in one cell; multicellular organisms are built from many different specialised cells fitted together in tissues.</figcaption>
   </figure>
 
   <h3>Real examples: unicellular organisms</h3>
@@ -352,51 +366,271 @@
 <!-- ==================== STEP 4: SPECIALISED CELLS ==================== -->
 <section class="step" id="specialised" data-toc="Specialised cells">
   <h2>Specialised cells <span class="spec">2.2</span> <span class="spec">2.3</span></h2>
-  <p>Most cells in multicellular organisms are <b>specialised</b> — adapted in shape and organelles to carry out one specific job:</p>
-  <div class="grid2">
-    <figure class="pic" data-nomatch><svg viewBox="0 0 660 330" style="width:100%;height:auto;display:block" role="img" aria-label="Red blood cell: biconcave disc shape with no nucleus and packed with haemoglobin" font-family="Barlow,Arial,sans-serif">
-      <ellipse cx="185" cy="140" rx="125" ry="114" fill="#d32f2f" stroke="#7f0000" stroke-width="6"/>
-      <ellipse cx="185" cy="140" rx="64" ry="56" fill="#b71c1c" opacity=".75"/>
-      <ellipse cx="170" cy="128" rx="34" ry="25" fill="#e57373" opacity=".35"/>
-      <text x="185" y="302" text-anchor="middle" font-size="27" font-weight="800" fill="#111">biconcave disc</text>
-      <path d="M365 106 C395 56 450 81 480 94 C510 81 565 56 595 106 C615 141 615 171 595 201 C565 241 510 216 480 203 C450 216 395 241 365 201 C345 171 345 141 365 106 Z" fill="#e53935" stroke="#7f0000" stroke-width="6"/>
-      <text x="480" y="158" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">no nucleus</text>
-      <text x="480" y="302" text-anchor="middle" font-size="25" font-weight="800" fill="#7f0000">side view (haemoglobin)</text>
-    </svg><figcaption>Red blood cell: carries oxygen</figcaption></figure>
-    <figure class="pic" data-nomatch><svg viewBox="0 0 620 330" style="width:100%;height:auto;display:block" role="img" aria-label="Pair of guard cells surrounding a stoma pore in a leaf" font-family="Barlow,Arial,sans-serif">
-      <path d="M295 32 C175 36 135 111 135 166 C135 221 175 296 295 300 C250 246 245 206 245 166 C245 126 250 86 295 32 Z" fill="#a5d6a7" stroke="#1b5e20" stroke-width="7"/>
-      <path d="M295 32 C250 86 245 126 245 166 C245 206 250 246 295 300" fill="none" stroke="#1b5e20" stroke-width="13" stroke-linecap="round"/>
-      <path d="M325 32 C445 36 485 111 485 166 C485 221 445 296 325 300 C370 246 375 206 375 166 C375 126 370 86 325 32 Z" fill="#a5d6a7" stroke="#1b5e20" stroke-width="7"/>
-      <path d="M325 32 C370 86 375 126 375 166 C375 206 370 246 325 300" fill="none" stroke="#1b5e20" stroke-width="13" stroke-linecap="round"/>
-      <ellipse cx="200" cy="166" rx="28" ry="68" fill="#e3f2fd" stroke="#1976d2" stroke-width="3"/>
-      <ellipse cx="420" cy="166" rx="28" ry="68" fill="#e3f2fd" stroke="#1976d2" stroke-width="3"/>
-      <circle cx="212" cy="90" r="14" fill="#7e57c2" stroke="#4527a0" stroke-width="3"/>
-      <circle cx="408" cy="242" r="14" fill="#7e57c2" stroke="#4527a0" stroke-width="3"/>
-      <ellipse cx="165" cy="131" rx="13" ry="8" fill="#2e7d32"/><ellipse cx="165" cy="201" rx="13" ry="8" fill="#2e7d32"/>
-      <ellipse cx="222" cy="248" rx="13" ry="8" fill="#2e7d32"/><ellipse cx="455" cy="131" rx="13" ry="8" fill="#2e7d32"/>
-      <ellipse cx="455" cy="201" rx="13" ry="8" fill="#2e7d32"/><ellipse cx="398" cy="84" rx="13" ry="8" fill="#2e7d32"/>
-      <text x="310" y="174" text-anchor="middle" font-size="28" font-weight="900" fill="#111">stoma</text>
-      <text x="310" y="202" text-anchor="middle" font-size="22" font-weight="700" fill="#555">(pore)</text>
-      <text x="530" y="92" text-anchor="middle" font-size="24" font-weight="800" fill="#1b5e20">chloroplasts</text>
-      <line x1="482" y1="100" x2="462" y2="124" stroke="#1b5e20" stroke-width="3"/>
-    </svg><figcaption>Guard cells: open and close stomata in leaves</figcaption></figure>
-    <figure class="pic" data-nomatch><svg viewBox="0 0 620 330" style="width:100%;height:auto;display:block" role="img" aria-label="Nerve cell (neurone): cell body with nucleus and a long insulated axon to carry electrical impulses" font-family="Barlow,Arial,sans-serif">
-      <g stroke="#d84315" stroke-width="5" stroke-linecap="round" fill="none">
-        <path d="M90 116 L48 71 M90 116 L34 111 M90 156 L30 161 M95 191 L42 228 M125 211 L98 261 M130 101 L108 51 M160 108 L175 60"/>
-        <path d="M495 156 L565 106 M495 156 L585 148 M495 156 L578 196 M495 156 L548 236"/>
-      </g>
-      <path d="M100 111 Q135 84 172 114 Q195 138 225 146 L500 146 L500 166 L225 166 Q195 174 170 201 Q128 224 96 194 Q75 156 100 111 Z" fill="#ffccbc" stroke="#bf360c" stroke-width="5"/>
-      <circle cx="132" cy="154" r="24" fill="#9575cd" stroke="#4527a0" stroke-width="4"/>
-      <rect x="230" y="134" width="54" height="44" rx="14" fill="#90caf9" stroke="#1565c0" stroke-width="4"/>
-      <rect x="296" y="134" width="54" height="44" rx="14" fill="#90caf9" stroke="#1565c0" stroke-width="4"/>
-      <rect x="362" y="134" width="54" height="44" rx="14" fill="#90caf9" stroke="#1565c0" stroke-width="4"/>
-      <rect x="428" y="134" width="54" height="44" rx="14" fill="#90caf9" stroke="#1565c0" stroke-width="4"/>
-      <text x="132" y="295" text-anchor="middle" font-size="26" font-weight="800" fill="#111">cell body</text>
-      <text x="356" y="102" text-anchor="middle" font-size="28" font-weight="900" fill="#1565c0">long insulated axon</text>
-      <line x1="356" y1="110" x2="356" y2="132" stroke="#1565c0" stroke-width="3"/>
-      <text x="356" y="295" text-anchor="middle" font-size="25" font-weight="700" fill="#555">electrical impulse →</text>
-    </svg><figcaption>Nerve cell: carries electrical impulses</figcaption></figure>
-    <figure class="pic" data-nomatch><svg viewBox="0 0 620 260" style="width:100%;height:auto;display:block" role="img" aria-label="Root hair cell: a long thin extension gives a large surface area for absorbing water and minerals" font-family="Barlow,Arial,sans-serif"><path d="M60 120 H300 Q330 120 340 100 Q380 40 560 40 Q580 40 580 60 Q580 80 560 80 Q400 80 370 130 Q360 150 330 160 L330 230 H60Z" fill="#f6ead2" stroke="#8a6a3a" stroke-width="6"/><path d="M75 135 H310 Q330 135 340 125" fill="none" stroke="#c4a46a" stroke-width="3"/><ellipse cx="150" cy="180" rx="34" ry="26" fill="#b39ddb" stroke="#5e35b1" stroke-width="4"/><rect x="200" y="140" width="110" height="74" rx="20" fill="#e3f2fd" stroke="#64b5f6" stroke-width="3"/><text x="480" y="162" text-anchor="middle" font-size="27" font-weight="800" fill="#111">long, thin hair:</text><text x="480" y="198" text-anchor="middle" font-size="27" font-weight="800" fill="#111">big surface area</text></svg><figcaption>Root hair cell: absorbs water and minerals</figcaption></figure>
+  <p>Most cells in multicellular organisms are <b>specialised</b> — adapted in shape and organelles to carry out one specific job. Flip through the cards to compare each <b>labelled diagram</b> with the <b>real cell under a microscope</b>:</p>
+
+  <div data-comp="spec-rolo">
+    <!-- 1. RED BLOOD CELL -->
+    <div class="sr-item" data-title="Red blood cell">
+      <div class="sr-cmp">
+        <div class="sr-pane">
+          <div class="sr-kicker">Labelled diagram</div>
+          <div class="sr-vis">
+            <svg viewBox="0 0 660 340" role="img" aria-label="Red blood cell: 3D shaded biconcave disc top view and dumbbell side cross-section showing no nucleus and haemoglobin" font-family="Barlow,Arial,sans-serif">
+              <defs>
+                <radialGradient id="rbcTop" cx="38%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#ff8a80"/><stop offset="38%" stop-color="#e53935"/><stop offset="78%" stop-color="#b71c1c"/><stop offset="100%" stop-color="#7f0000"/>
+                </radialGradient>
+                <radialGradient id="rbcDimple" cx="55%" cy="55%" r="55%">
+                  <stop offset="0%" stop-color="#7f0000" stop-opacity=".9"/><stop offset="68%" stop-color="#b71c1c" stop-opacity=".65"/><stop offset="100%" stop-color="#e53935" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="rbcSide" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff6f60"/><stop offset="48%" stop-color="#d32f2f"/><stop offset="100%" stop-color="#8e0000"/>
+                </linearGradient>
+              </defs>
+              <!-- Top view: plump 3D biconcave disc -->
+              <circle cx="176" cy="146" r="108" fill="url(#rbcTop)" stroke="#7f0000" stroke-width="4.5"/>
+              <circle cx="176" cy="146" r="64" fill="url(#rbcDimple)"/>
+              <ellipse cx="144" cy="96" rx="34" ry="13" transform="rotate(-24 144 96)" fill="#fff" opacity=".32"/>
+              <text x="176" y="294" text-anchor="middle" font-size="25" font-weight="900" fill="#111">Top view</text>
+              <text x="176" y="322" text-anchor="middle" font-size="21" font-weight="700" fill="#7f0000">biconcave disc shape</text>
+              <!-- Side cross-section: dumbbell profile -->
+              <path d="M366,112 C394,64 446,84 484,104 C522,84 574,64 602,112 C622,144 622,174 602,204 C574,244 522,224 484,204 C446,224 394,244 366,204 C346,174 346,144 366,112 Z" fill="url(#rbcSide)" stroke="#7f0000" stroke-width="4.5"/>
+              <path d="M380,120 C402,84 446,100 484,118 C522,100 566,84 588,120 C602,146 602,172 588,196 C566,228 522,212 484,192 C446,212 402,228 380,196 C366,172 366,146 380,120 Z" fill="#ffcdd2" opacity=".35"/>
+              <!-- Crisp leader callouts -->
+              <text x="484" y="42" text-anchor="middle" font-size="22" font-weight="800" fill="#7f0000">thin centre (fast O₂ diffusion)</text>
+              <path d="M484,52 L484,96" stroke="#7f0000" stroke-width="2.6"/><circle cx="484" cy="98" r="4.5" fill="#7f0000"/>
+              <text x="484" y="294" text-anchor="middle" font-size="25" font-weight="900" fill="#111">Cross-section</text>
+              <text x="484" y="322" text-anchor="middle" font-size="21" font-weight="700" fill="#7f0000">no nucleus · full of haemoglobin</text>
+            </svg>
+          </div>
+        </div>
+        <div class="sr-pane">
+          <div class="sr-kicker">Under the microscope</div>
+          <div class="sr-vis photo"><img src="img/rbc-em.webp" alt="Real red blood cells seen under a scanning electron microscope"></div>
+        </div>
+      </div>
+      <div class="sr-meta">
+        <b>Job:</b> Carries oxygen from the lungs to every respiring cell.<br>
+        <b>Adaptations:</b> <b>Biconcave disc</b> gives a large surface area &amp; short diffusion distance; <b>no nucleus</b> leaves more room for <b>haemoglobin</b>; flexible membrane squeezes through tiny capillaries.
+      </div>
+    </div>
+
+    <!-- 2. NERVE CELL (NEURONE) -->
+    <div class="sr-item" data-title="Nerve cell">
+      <div class="sr-cmp">
+        <div class="sr-pane">
+          <div class="sr-kicker">Labelled diagram</div>
+          <div class="sr-vis">
+            <svg viewBox="0 0 660 340" role="img" aria-label="Nerve cell (neurone) with branching dendrites, cell body with nucleus, long axon insulated by myelin sheath segments, and axon terminals" font-family="Barlow,Arial,sans-serif">
+              <defs>
+                <radialGradient id="nrnSoma" cx="42%" cy="38%" r="65%">
+                  <stop offset="0%" stop-color="#ffe0b2"/><stop offset="70%" stop-color="#ffab91"/><stop offset="100%" stop-color="#e64a19"/>
+                </radialGradient>
+                <radialGradient id="nrnNuc" cx="35%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#d1c4e9"/><stop offset="55%" stop-color="#7e57c2"/><stop offset="100%" stop-color="#4527a0"/>
+                </radialGradient>
+                <linearGradient id="nrnMyelin" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e3f2fd"/><stop offset="35%" stop-color="#90caf9"/><stop offset="100%" stop-color="#1976d2"/>
+                </linearGradient>
+              </defs>
+              <!-- Branching dendrites (organic tapering trees) -->
+              <g stroke="#bf360c" stroke-linecap="round" fill="none">
+                <path d="M104,132 Q74,104 42,84 M70,102 Q58,82 54,66 M78,108 Q48,106 30,114" stroke-width="4.2"/>
+                <path d="M96,158 Q62,154 28,162 M60,156 Q44,142 28,136" stroke-width="4.2"/>
+                <path d="M104,186 Q76,214 44,234 M72,216 Q60,236 56,252 M82,208 Q50,210 32,200" stroke-width="4.2"/>
+                <path d="M132,116 Q128,84 110,60 M126,86 Q142,72 152,60" stroke-width="4"/>
+                <path d="M134,204 Q130,234 114,258 M130,232 Q146,246 156,256" stroke-width="4"/>
+              </g>
+              <!-- Axon terminals branching on right -->
+              <g stroke="#bf360c" stroke-linecap="round" fill="none">
+                <path d="M532,160 Q568,142 606,112 M576,136 Q596,136 616,134" stroke-width="4"/>
+                <path d="M532,160 Q574,160 622,160" stroke-width="4.2"/>
+                <path d="M532,160 Q568,180 606,210 M576,184 Q596,184 616,186" stroke-width="4"/>
+              </g>
+              <g fill="#ff7043" stroke="#bf360c" stroke-width="2">
+                <circle cx="608" cy="111" r="6"/><circle cx="618" cy="134" r="5.5"/><circle cx="624" cy="160" r="6"/>
+                <circle cx="618" cy="186" r="5.5"/><circle cx="608" cy="211" r="6"/>
+              </g>
+              <!-- Cell body + long axon core -->
+              <path d="M98,132 Q114,104 148,112 Q178,120 198,144 Q212,152 232,152 L536,152 L536,168 L232,168 Q212,168 198,176 Q178,200 148,208 Q114,216 98,188 Q86,160 98,132 Z" fill="url(#nrnSoma)" stroke="#bf360c" stroke-width="4"/>
+              <!-- Nucleus + nucleolus -->
+              <circle cx="140" cy="160" r="24" fill="url(#nrnNuc)" stroke="#311b92" stroke-width="3"/>
+              <circle cx="145" cy="156" r="7" fill="#311b92"/>
+              <!-- Plump 3D myelin sheath segments with Nodes of Ranvier -->
+              <g stroke="#0d47a1" stroke-width="3">
+                <rect x="236" y="138" width="60" height="44" rx="18" fill="url(#nrnMyelin)"/>
+                <rect x="308" y="138" width="60" height="44" rx="18" fill="url(#nrnMyelin)"/>
+                <rect x="380" y="138" width="60" height="44" rx="18" fill="url(#nrnMyelin)"/>
+                <rect x="452" y="138" width="60" height="44" rx="18" fill="url(#nrnMyelin)"/>
+              </g>
+              <!-- Clean callouts -->
+              <text x="64" y="42" text-anchor="middle" font-size="22" font-weight="800" fill="#bf360c">dendrites</text>
+              <text x="374" y="88" text-anchor="middle" font-size="24" font-weight="900" fill="#0d47a1">myelin sheath (insulates axon)</text>
+              <path d="M338,98 L338,134 M410,98 L410,134" stroke="#0d47a1" stroke-width="2.4"/>
+              <text x="140" y="294" text-anchor="middle" font-size="22" font-weight="800" fill="#4527a0">cell body &amp; nucleus</text>
+              <path d="M140,268 L140,214" stroke="#4527a0" stroke-width="2.4"/>
+              <text x="410" y="294" text-anchor="middle" font-size="23" font-weight="800" fill="#111">fast electrical impulse →</text>
+              <path d="M294,256 L526,256" stroke="#1565c0" stroke-width="4" stroke-dasharray="10 6"/><polygon points="534,256 518,248 518,264" fill="#1565c0"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sr-pane">
+          <div class="sr-kicker">Under the microscope</div>
+          <div class="sr-vis photo"><img src="img/neurons.webp" alt="Real stained nerve cells (neurones) under a microscope"></div>
+        </div>
+      </div>
+      <div class="sr-meta">
+        <b>Job:</b> Carries electrical impulses rapidly around the body.<br>
+        <b>Adaptations:</b> <b>Very long axon</b> carries signals over long distances; fatty <b>myelin sheath</b> insulates the axon to speed up impulses; <b>branched dendrites</b> connect to many other cells.
+      </div>
+    </div>
+
+    <!-- 3. GUARD CELLS -->
+    <div class="sr-item" data-title="Guard cells">
+      <div class="sr-cmp">
+        <div class="sr-pane">
+          <div class="sr-kicker">Labelled diagram</div>
+          <div class="sr-vis">
+            <svg viewBox="0 0 660 340" role="img" aria-label="Pair of kidney-shaped guard cells surrounded by leaf epidermal cells, with thickened inner cell walls, chloroplasts, vacuoles and an open stoma pore" font-family="Barlow,Arial,sans-serif">
+              <defs>
+                <radialGradient id="grdBody" cx="35%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#c8e6c9"/><stop offset="65%" stop-color="#81c784"/><stop offset="100%" stop-color="#4caf50"/>
+                </radialGradient>
+                <linearGradient id="grdVac" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e3f2fd"/><stop offset="100%" stop-color="#90caf9"/>
+                </linearGradient>
+              </defs>
+              <!-- Surrounding pale epidermal leaf cells (real tissue context!) -->
+              <g fill="#f4faf0" stroke="#9ccc65" stroke-width="2.6" stroke-linejoin="round">
+                <path d="M18,16 L186,16 L246,74 L144,146 L18,128 Z"/>
+                <path d="M18,128 L144,146 L142,216 L18,242 Z"/>
+                <path d="M18,242 L142,216 L246,278 L186,324 L18,324 Z"/>
+                <path d="M186,16 L434,16 L374,74 L246,74 Z"/>
+                <path d="M434,16 L642,16 L642,134 L478,144 L374,74 Z"/>
+                <path d="M478,144 L642,134 L642,240 L476,220 Z"/>
+                <path d="M374,278 L476,220 L642,240 L642,324 L434,324 Z"/>
+                <path d="M186,324 L246,278 L374,278 L434,324 Z"/>
+              </g>
+              <!-- Open stoma pore (dark air space beneath leaf surface) -->
+              <ellipse cx="310" cy="176" rx="46" ry="96" fill="#263238"/>
+              <!-- Left & right bean-shaped guard cells -->
+              <path d="M298,42 C180,46 140,118 140,176 C140,234 180,306 298,310 C254,254 250,214 250,176 C250,138 254,98 298,42 Z" fill="url(#grdBody)" stroke="#1b5e20" stroke-width="5.5"/>
+              <path d="M322,42 C440,46 480,118 480,176 C480,234 440,306 322,310 C366,254 370,214 370,176 C370,138 366,98 322,42 Z" fill="url(#grdBody)" stroke="#1b5e20" stroke-width="5.5"/>
+              <!-- Thickened inelastic inner cell walls bordering stoma -->
+              <path d="M298,44 C256,98 252,138 252,176 C252,214 256,254 298,308" fill="none" stroke="#0d3b12" stroke-width="12" stroke-linecap="round"/>
+              <path d="M322,44 C364,98 368,138 368,176 C368,214 364,254 322,308" fill="none" stroke="#0d3b12" stroke-width="12" stroke-linecap="round"/>
+              <!-- Large vacuoles -->
+              <ellipse cx="204" cy="176" rx="26" ry="66" fill="url(#grdVac)" stroke="#1976d2" stroke-width="2.6"/>
+              <ellipse cx="416" cy="176" rx="26" ry="66" fill="url(#grdVac)" stroke="#1976d2" stroke-width="2.6"/>
+              <!-- Nuclei -->
+              <circle cx="216" cy="96" r="15" fill="#9575cd" stroke="#4527a0" stroke-width="2.8"/>
+              <circle cx="404" cy="256" r="15" fill="#9575cd" stroke="#4527a0" stroke-width="2.8"/>
+              <!-- Detailed chloroplasts -->
+              <g fill="#2e7d32" stroke="#1b5e20" stroke-width="1.8">
+                <ellipse cx="168" cy="138" rx="14" ry="8" transform="rotate(-18 168 138)"/>
+                <ellipse cx="166" cy="212" rx="14" ry="8" transform="rotate(18 166 212)"/>
+                <ellipse cx="222" cy="258" rx="13" ry="7.5" transform="rotate(28 222 258)"/>
+                <ellipse cx="452" cy="138" rx="14" ry="8" transform="rotate(18 452 138)"/>
+                <ellipse cx="454" cy="212" rx="14" ry="8" transform="rotate(-18 454 212)"/>
+                <ellipse cx="398" cy="94" rx="13" ry="7.5" transform="rotate(-28 398 94)"/>
+              </g>
+              <!-- Crisp callouts -->
+              <text x="310" y="172" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">stoma</text>
+              <text x="310" y="198" text-anchor="middle" font-size="18" font-weight="700" fill="#cfd8dc">(pore)</text>
+              <text x="562" y="74" text-anchor="middle" font-size="21" font-weight="800" fill="#0d3b12">thick inner wall</text>
+              <path d="M494,82 L364,126" stroke="#0d3b12" stroke-width="2.4"/><circle cx="364" cy="126" r="4" fill="#0d3b12"/>
+              <text x="572" y="178" text-anchor="middle" font-size="21" font-weight="800" fill="#1b5e20">chloroplasts</text>
+              <path d="M508,172 L462,144" stroke="#1b5e20" stroke-width="2.4"/>
+              <text x="564" y="254" text-anchor="middle" font-size="21" font-weight="800" fill="#1565c0">vacuole</text>
+              <path d="M524,248 L442,208" stroke="#1565c0" stroke-width="2.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sr-pane">
+          <div class="sr-kicker">Under the microscope</div>
+          <div class="sr-vis photo"><img src="img/guard-cells-real.webp" alt="Real green guard cells with chloroplasts surrounding open stomata on a leaf underside"></div>
+        </div>
+      </div>
+      <div class="sr-meta">
+        <b>Job:</b> Open and close the <b>stoma</b> pore in a leaf to control gas exchange (CO₂ in) and water loss.<br>
+        <b>Adaptations:</b> <b>Unevenly thickened inner cell walls</b> make the pair bend outward when turgid (opening the pore) and straighten when flaccid (closing it); contain <b>chloroplasts</b>.
+        <div class="sr-credit">Micrograph: Trương Minh Khải, CC BY 4.0 (Wikimedia Commons)</div>
+      </div>
+    </div>
+
+    <!-- 4. ROOT HAIR CELL -->
+    <div class="sr-item" data-title="Root hair cell">
+      <div class="sr-cmp">
+        <div class="sr-pane">
+          <div class="sr-kicker">Labelled diagram</div>
+          <div class="sr-vis">
+            <svg viewBox="0 0 660 340" role="img" aria-label="Root hair cell projecting from the root epidermis into moist soil, with a long thin extension, large vacuole, nucleus, thin cell wall and no chloroplasts" font-family="Barlow,Arial,sans-serif">
+              <defs>
+                <linearGradient id="rhcWall" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#d7ccc8"/><stop offset="100%" stop-color="#efebe9"/>
+                </linearGradient>
+                <linearGradient id="rhcVac" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#bbdefb"/><stop offset="100%" stop-color="#e3f2fd"/>
+                </linearGradient>
+              </defs>
+              <!-- Subtle soil background on right -->
+              <rect x="278" y="14" width="368" height="312" rx="14" fill="#faf3e8"/>
+              <!-- Soil particles + thin blue water films -->
+              <g fill="#a1887f" stroke="#6d4c41" stroke-width="2">
+                <ellipse cx="428" cy="58" rx="28" ry="16" transform="rotate(-12 428 58)"/>
+                <ellipse cx="556" cy="64" rx="34" ry="18" transform="rotate(14 556 64)"/>
+                <ellipse cx="358" cy="242" rx="30" ry="18" transform="rotate(10 358 242)"/>
+                <ellipse cx="486" cy="252" rx="36" ry="20" transform="rotate(-8 486 252)"/>
+                <ellipse cx="596" cy="232" rx="24" ry="16" transform="rotate(18 596 232)"/>
+              </g>
+              <!-- Water film halos around soil particles -->
+              <g fill="none" stroke="#29b6f6" stroke-width="3" opacity=".65">
+                <ellipse cx="428" cy="58" rx="33" ry="21" transform="rotate(-12 428 58)"/>
+                <ellipse cx="556" cy="64" rx="39" ry="23" transform="rotate(14 556 64)"/>
+                <ellipse cx="486" cy="252" rx="41" ry="25" transform="rotate(-8 486 252)"/>
+              </g>
+              <!-- Neighbouring root epidermis cells above & below (real root context!) -->
+              <g fill="#ede7dc" stroke="#8d6e63" stroke-width="3">
+                <rect x="24" y="18" width="256" height="62" rx="10"/>
+                <rect x="24" y="254" width="256" height="68" rx="10"/>
+              </g>
+              <!-- Hero root hair cell: cellulose cell wall + thin inner membrane -->
+              <path d="M24,84 L252,84 Q282,84 294,104 Q306,120 342,120 L584,120 Q610,120 610,144 Q610,168 584,168 L342,168 Q304,168 292,188 Q280,210 280,250 L24,250 Z" fill="#fff8e1" stroke="#6d4c41" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M34,94 L248,94 Q274,94 286,112 Q298,130 340,130 L580,130 Q598,130 598,144 Q598,158 580,158 L340,158 Q296,158 284,180 Q270,204 270,240 L34,240 Z" fill="#fffde7" stroke="#c2185b" stroke-width="2.6"/>
+              <!-- Large vacuole extending into the root hair -->
+              <path d="M138,116 L246,116 Q272,116 292,138 L560,138 Q574,138 574,144 Q574,150 560,150 L292,150 Q268,176 252,222 L138,222 Q114,222 114,196 L114,142 Q114,116 138,116 Z" fill="url(#rhcVac)" stroke="#1976d2" stroke-width="2.6"/>
+              <!-- Nucleus tucked in cytoplasm -->
+              <ellipse cx="76" cy="168" rx="26" ry="22" fill="#9575cd" stroke="#4527a0" stroke-width="3"/>
+              <circle cx="80" cy="166" r="7" fill="#4527a0"/>
+              <!-- Blue water-absorption arrows entering across thin hair -->
+              <g stroke="#0288d1" stroke-width="3.2" fill="none" stroke-linecap="round">
+                <path d="M432,84 L432,112"/><path d="M548,88 L548,112"/><path d="M486,216 L486,178"/>
+              </g>
+              <g fill="#0288d1">
+                <polygon points="432,118 426,106 438,106"/><polygon points="548,118 542,106 554,106"/><polygon points="486,172 480,184 492,184"/>
+              </g>
+              <!-- Clean callouts -->
+              <text x="150" y="54" text-anchor="middle" font-size="20" font-weight="800" fill="#6d4c41">root epidermis</text>
+              <text x="76" y="294" text-anchor="middle" font-size="21" font-weight="800" fill="#4527a0">nucleus</text>
+              <path d="M76,270 L76,194" stroke="#4527a0" stroke-width="2.4"/>
+              <text x="206" y="294" text-anchor="middle" font-size="21" font-weight="800" fill="#1565c0">large vacuole</text>
+              <path d="M206,270 L206,216" stroke="#1565c0" stroke-width="2.4"/>
+              <text x="486" y="302" text-anchor="middle" font-size="22" font-weight="900" fill="#0277bd">long thin hair → huge surface area</text>
+              <text x="486" y="324" text-anchor="middle" font-size="18" font-weight="700" fill="#5d4037">water enters by osmosis · no chloroplasts</text>
+            </svg>
+          </div>
+        </div>
+        <div class="sr-pane">
+          <div class="sr-kicker">Under the microscope</div>
+          <div class="sr-vis photo"><img src="img/root-hair-real.webp" alt="Real Arabidopsis plant root with dozens of elongated root hairs under fluorescence microscopy"></div>
+        </div>
+      </div>
+      <div class="sr-meta">
+        <b>Job:</b> Absorbs water (by osmosis) and mineral ions (by active transport) from the soil.<br>
+        <b>Adaptations:</b> <b>Long, thin hair-like projection</b> gives a huge surface area; <b>large vacuole</b> speeds up osmosis; <b>no chloroplasts</b> (underground in the dark).
+        <div class="sr-credit">Micrograph: G Lens Microscopist, CC BY 4.0 (Wikimedia Commons)</div>
+      </div>
+    </div>
   </div>
 
   <div class="micro-check">

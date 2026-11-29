@@ -153,7 +153,6 @@ C['cell'] = el => {
   if(types && types.length > 1){
     let idx = Math.max(0, types.indexOf(el.dataset.type || types[0]));
     const baseSeed = +(el.dataset.seed || 7);
-    const lblKey = labels && labels.length === 1 ? labels[0] : '';
     el.classList.add('cell-sw');
     el.innerHTML =
       `<div class="cell-sw-tabs" role="tablist">${types.map((t,i)=>`<button type="button" class="cell-sw-tab" role="tab" data-i="${i}">${SHORT_KIND[t]||KIND[t]||t}</button>`).join('')}</div>` +
@@ -163,20 +162,14 @@ C['cell'] = el => {
           `<div class="cell-sw-svg"></div>` +
           `<button type="button" class="cell-sw-nav next" aria-label="Next cell type" title="Next cell type">›</button>` +
         `</div>` +
-        `<div class="cell-sw-foot"><span class="cell-sw-count"></span><div class="cell-sw-note"></div><button type="button" class="cell-sw-nextbtn">Next cell ›</button></div>` +
         `<div class="cell-sw-rings" aria-hidden="true"><i></i><i></i></div>` +
       `</div></div>`;
     const card = $('.cell-sw-card', el);
     const render = (dir) => {
       const t = types[idx];
       const s = t === el.dataset.type ? baseSeed : (t === 'plant' ? 11 : 7);
-      const nextT = types[(idx + 1) % types.length];
       $('.cell-sw-svg', el).innerHTML = labelled(t, {labels, seed: s, style: el.dataset.style, big: false, zoom, fs});
       $$('.cell-sw-tab', el).forEach((b,i) => { b.classList.toggle('on', i===idx); b.setAttribute('aria-selected', i===idx ? 'true' : 'false'); });
-      $('.cell-sw-count', el).textContent = `${idx + 1} / ${types.length}`;
-      $('.cell-sw-nextbtn', el).textContent = `Next: ${SHORT_KIND[nextT]||KIND[nextT]||nextT} ›`;
-      const note = (SWITCH_NOTES[lblKey] && SWITCH_NOTES[lblKey][t]) || `${KIND[t] || (EXTRA[t] ? EXTRA[t](s).kind : t)} — flip to compare`;
-      $('.cell-sw-note', el).textContent = note;
       if(dir){
         card.classList.remove('flip-next','flip-prev');
         void card.offsetWidth;
@@ -186,13 +179,49 @@ C['cell'] = el => {
     const go = d => { idx = (idx + d + types.length) % types.length; render(d); };
     $('.prev', el).onclick = () => go(-1);
     $('.next', el).onclick = () => go(1);
-    $('.cell-sw-nextbtn', el).onclick = () => go(1);
     $$('.cell-sw-tab', el).forEach(b => b.onclick = () => { const ni = +b.dataset.i; if(ni !== idx){ const d = ni > idx ? 1 : -1; idx = ni; render(d); } });
     render(0);
     return;
   }
   const draw = seed => { el.innerHTML = labelled(el.dataset.type, {labels, seed: seed, style: el.dataset.style, big, zoom, fs, steps: el.dataset.steps==='1'}); };
   draw(+(el.dataset.seed || 7));
+};
+
+/* ---------- Specialised cells Diagram-vs-Micrograph Rolodex ---------- */
+C['spec-rolo'] = el => {
+  const panels = $$('.sr-item', el);
+  if(!panels.length) return;
+  let idx = 0;
+  const items = panels.map(p => ({
+    title: p.dataset.title || 'Cell',
+    html: p.innerHTML
+  }));
+  el.classList.add('cell-sw', 'spec-rolo');
+  el.innerHTML =
+    `<div class="cell-sw-tabs" role="tablist">${items.map((it,i)=>`<button type="button" class="cell-sw-tab" role="tab" data-i="${i}">${it.title}</button>`).join('')}</div>` +
+    `<div class="cell-sw-deck"><div class="cell-sw-card">` +
+      `<div class="cell-sw-stage spec-rolo-stage">` +
+        `<button type="button" class="cell-sw-nav prev" aria-label="Previous specialised cell" title="Previous cell">‹</button>` +
+        `<div class="spec-rolo-body"></div>` +
+        `<button type="button" class="cell-sw-nav next" aria-label="Next specialised cell" title="Next cell">›</button>` +
+      `</div>` +
+      `<div class="cell-sw-rings" aria-hidden="true"><i></i><i></i></div>` +
+    `</div></div>`;
+  const card = $('.cell-sw-card', el);
+  const render = (dir) => {
+    $('.spec-rolo-body', el).innerHTML = items[idx].html;
+    $$('.cell-sw-tab', el).forEach((b,i) => { b.classList.toggle('on', i===idx); b.setAttribute('aria-selected', i===idx ? 'true' : 'false'); });
+    if(dir){
+      card.classList.remove('flip-next','flip-prev');
+      void card.offsetWidth;
+      card.classList.add(dir > 0 ? 'flip-next' : 'flip-prev');
+    }
+  };
+  const go = d => { idx = (idx + d + items.length) % items.length; render(d); };
+  $('.prev', el).onclick = () => go(-1);
+  $('.next', el).onclick = () => go(1);
+  $$('.cell-sw-tab', el).forEach(b => b.onclick = () => { const ni = +b.dataset.i; if(ni !== idx){ const d = ni > idx ? 1 : -1; idx = ni; render(d); } });
+  render(0);
 };
 
 /* ---------- kingdom explorer ---------- */

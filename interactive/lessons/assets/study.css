@@ -660,12 +660,39 @@ body.mode-all .step-foot{display:none}
 .cell-sw-nextbtn:active{transform:translateY(1px);box-shadow:none}
 /* Subtle Rolodex spindle notches along bottom edge */
 .cell-sw-rings{
-  display:flex;justify-content:center;gap:88px;height:8px;background:#f8fbf8;padding-bottom:3px;
+  display:flex;justify-content:center;gap:88px;height:10px;background:#fff;padding-bottom:3px;
 }
 .cell-sw-rings i{
   display:block;width:22px;height:8px;border-radius:6px 6px 0 0;
   border:2px solid #9db39e;border-bottom:0;background:#d6e2d6;
 }
+/* Specialised cells Diagram-vs-Micrograph Rolodex */
+.spec-rolo{margin:16px 0 22px}
+.spec-rolo .cell-sw-tab{font-size:14px;padding:8px 10px 9px}
+.spec-rolo-stage{padding:14px 10px 10px;gap:10px;min-height:0}
+.spec-rolo-body{flex:1;min-width:0}
+.sr-cmp{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:stretch}
+@media(max-width:720px){.sr-cmp{grid-template-columns:1fr}}
+.sr-pane{
+  display:flex;flex-direction:column;border:1.5px solid #d5e0d5;border-radius:10px;
+  overflow:hidden;background:#fbfdfb;
+}
+.sr-kicker{
+  padding:5px 10px;background:#eef5ee;border-bottom:1px solid #d5e0d5;
+  font:800 12px/1.2 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:#1f3b24;
+}
+.sr-vis{
+  flex:1;display:flex;align-items:center;justify-content:center;padding:8px;background:#fff;min-height:215px;
+}
+.sr-vis svg{width:100%;height:auto;max-height:245px;display:block}
+.sr-vis.photo{padding:0;background:#0d1117}
+.sr-vis.photo img{width:100%;height:245px;object-fit:cover;display:block}
+.sr-meta{
+  margin-top:12px;padding-top:10px;border-top:1.5px solid #e4ece4;
+  font:500 15px/1.45 'Barlow',Arial,sans-serif;color:#222;
+}
+.sr-meta b{color:#111}
+.sr-credit{margin-top:4px;font-size:12px;color:#666}
 
 /* ---------- print: always print all steps cleanly ---------- */
 @media print{
