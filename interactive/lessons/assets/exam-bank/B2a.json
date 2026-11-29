@@ -7,11 +7,11 @@
     {
       "id": "B2a-01",
       "title": "Levels of organisation in a flowering plant",
-      "spec": ["B2.1"],
-      "sa": true,
+      "spec": [
+        "B2.1"
+      ],
       "level": "foundation",
-      "marks": 4,
-      "stimulus": "The diagram shows a cross-section through a green leaf, which contains upper epidermis (D), palisade cells, spongy mesophyll, guard cells (C) and vascular bundles.",
+      "stimulus": "The diagram shows a cross-section through a green leaf, containing upper epidermis (D), palisade mesophyll, spongy mesophyll, guard cells (C) and vascular tissue.",
       "diagram": {
         "source": "dg",
         "maker": "leaf",
@@ -22,92 +22,391 @@
         {
           "label": "a",
           "command": "State",
-          "spec": ["B2.1"],
+          "spec": [
+            "B2.1"
+          ],
           "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
           "marks": 2,
-          "text": "Place these five levels of biological organisation in order from <b>smallest to largest</b>: <i>organ, organelle, system, tissue, cell</i>.",
+          "text": "Place these five levels of organisation in order from <b>smallest to largest</b>: <i>organ, organelle, system, tissue, cell</i>.",
           "markScheme": {
-            "rule": "2 marks (1 mark for 1 swap)",
+            "rule": "2 marks (1 mark if one adjacent pair swapped)",
             "points": [
-              { "code": "B1", "text": "<b>Organelle → cell → tissue → organ → system</b> (2 marks for all five in exact order)" },
-              { "code": "B2", "text": "1 mark if four are in the correct order with one adjacent pair swapped" }
+              {
+                "code": "MP1",
+                "text": "<b>Organelle → cell → tissue → organ → system</b> (all 5 correct = 2 marks)"
+              },
+              {
+                "code": "MP2",
+                "text": "Allow 1 mark if four are correctly ordered with one adjacent swap"
+              }
             ],
-            "reject": ["largest to smallest (reversed order)"]
-          }
+            "reject": [
+              "largest to smallest (reversed order)"
+            ]
+          },
+          "course": "SA+DA"
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B2.1"],
+          "spec": [
+            "B2.1"
+          ],
           "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
           "marks": 2,
           "text": "Explain why a <b>leaf</b> is classified as an <b>organ</b> rather than a tissue.",
           "markScheme": {
             "style": "chain",
-            "rule": "2 linked marks",
+            "rule": "Any 2 from 3",
             "points": [
-              { "code": "M1", "text": "A leaf is made of <b>several different tissues</b> (e.g. epidermis, palisade mesophyll, xylem, phloem)", "link": "that…" },
-              { "code": "M2", "text": "<b>Work together</b> to carry out a specific function (photosynthesis / gas exchange)" }
+              {
+                "code": "MP1",
+                "text": "A leaf is made of <b>several different tissues</b> (e.g. epidermis, palisade, xylem)",
+                "link": "that…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Work together</b> to perform a specific function (photosynthesis)"
+              },
+              {
+                "code": "MP3",
+                "text": "A tissue contains only <b>one type of similar cell</b>"
+              }
             ],
-            "accept": ["a tissue is a group of similar cells, whereas an organ contains multiple tissue types"],
-            "reject": ["a leaf is made of many cells (true of tissues too)"]
-          }
+            "ignore": [
+              "a leaf is large"
+            ],
+            "reject": [
+              "a leaf is made of many cells (true of tissues too)"
+            ]
+          },
+          "course": "SA+DA"
         }
-      ]
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 4
     },
     {
       "id": "B2a-02",
       "title": "Classifying structures in humans",
-      "spec": ["B2.1"],
-      "sa": true,
+      "spec": [
+        "B2.1"
+      ],
       "level": "core",
-      "marks": 5,
-      "stimulus": "A student classifies five biological examples found in the human body in the table below.",
+      "stimulus": "The table describes five biological structures found in the human body.",
       "table": {
-        "headers": ["Example", "Description"],
+        "headers": [
+          "Example",
+          "Description"
+        ],
         "rows": [
-          ["P — Mitochondrion", "Subcellular structure where aerobic respiration takes place"],
-          ["Q — Ciliated epithelium", "Sheet of similar cells lining the trachea that sweep mucus upward"],
-          ["R — Stomach", "Contains muscular, glandular and epithelial layers that digest food"],
-          ["S — Red blood cell", "Biconcave specialised cell that transports oxygen"],
-          ["T — Circulatory system", "Heart, blood vessels and blood working together to transport substances"]
+          [
+            "P — Mitochondrion",
+            "Subcellular structure where aerobic respiration takes place"
+          ],
+          [
+            "Q — Ciliated epithelium",
+            "Sheet of similar cells lining the trachea that sweeps mucus upward"
+          ],
+          [
+            "R — Stomach",
+            "Contains muscular, glandular and epithelial layers that digest food"
+          ],
+          [
+            "S — Red blood cell",
+            "Biconcave specialised cell that transports oxygen"
+          ],
+          [
+            "T — Circulatory system",
+            "Heart, blood vessels and blood transporting substances"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Identify",
-          "spec": ["B2.1"],
+          "spec": [
+            "B2.1"
+          ],
           "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
           "marks": 3,
-          "text": "Match each letter <b>P</b>, <b>Q</b> and <b>R</b> to the correct level of organisation (organelle, cell, tissue, organ or organ system).",
+          "text": "Match each letter <b>P</b>, <b>Q</b> and <b>R</b> to its level of organisation.",
           "markScheme": {
             "rule": "1 mark each (max 3)",
             "points": [
-              { "code": "B1", "text": "<b>P:</b> <b>organelle</b>" },
-              { "code": "B2", "text": "<b>Q:</b> <b>tissue</b>" },
-              { "code": "B3", "text": "<b>R:</b> <b>organ</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>P:</b> <b>organelle</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Q:</b> <b>tissue</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>R:</b> <b>organ</b>"
+              }
             ],
-            "reject": ["Q: organ", "R: organ system"]
-          }
+            "reject": [
+              "Q: organ",
+              "R: organ system"
+            ]
+          },
+          "course": "SA+DA"
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["B2.1"],
+          "spec": [
+            "B2.1"
+          ],
           "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
           "marks": 2,
           "text": "Define the terms <b>tissue</b> and <b>organ system</b>.",
           "markScheme": {
             "rule": "1 mark each (max 2)",
             "points": [
-              { "code": "B1", "text": "<b>Tissue:</b> a group of <b>similar (specialised) cells</b> working together to perform a specific function" },
-              { "code": "B2", "text": "<b>Organ system:</b> a group of <b>different organs</b> working together to perform a major body function" }
+              {
+                "code": "MP1",
+                "text": "<b>Tissue:</b> group of <b>similar cells</b> working together for a specific function"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Organ system:</b> group of <b>different organs</b> working together for a major function"
+              }
             ],
-            "reject": ["a tissue is one cell", "an organ system is a group of cells"]
-          }
+            "reject": [
+              "a tissue is a single cell",
+              "an organ system is a group of cells"
+            ]
+          },
+          "course": "SA+DA"
         }
-      ]
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "B2a-03",
+      "title": "Plant organisation and unicellular organisms",
+      "spec": [
+        "B2.1"
+      ],
+      "level": "core",
+      "stimulus": "Multicellular flowering plants are organised into organelles, cells, tissues, organs and organ systems, whereas <i>Amoeba</i> is a single-celled protoctist.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": [
+            "B2.1"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "table-fill",
+          "marks": 4,
+          "text": "Complete the table by stating the level of organisation for each plant example.",
+          "table": {
+            "headers": [
+              "Plant structure",
+              "Description",
+              "Level of organisation"
+            ],
+            "rows": [
+              [
+                "Chloroplast",
+                "Absorbs light energy inside a leaf cell",
+                "(i) ………"
+              ],
+              [
+                "Xylem",
+                "Group of dead hollow vessels transporting water",
+                "(ii) ………"
+              ],
+              [
+                "Root",
+                "Contains epidermis, cortex, xylem and phloem",
+                "(iii) ………"
+              ],
+              [
+                "Shoot system",
+                "Stems, leaves and flowers working together",
+                "(iv) ………"
+              ]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per gap (max 4)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) <b>Organelle</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>Tissue</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>Organ</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "(iv) <b>Organ system</b> (system)"
+              }
+            ],
+            "reject": [
+              "(ii) organ",
+              "(iii) tissue"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Suggest",
+          "spec": [
+            "B2.1"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Suggest why <i>Amoeba</i> has <b>organelles</b> but does <b>not</b> have tissues or organs.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<i>Amoeba</i> consists of only <b>one single cell</b> (unicellular)"
+              },
+              {
+                "code": "MP2",
+                "text": "Tissues require a <b>group of many similar cells</b> working together"
+              },
+              {
+                "code": "MP3",
+                "text": "All life processes occur inside its single cell using <b>organelles</b>"
+              }
+            ],
+            "ignore": [
+              "it is very small"
+            ],
+            "reject": [
+              "Amoeba is not a living organism"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B2a-04",
+      "title": "Evaluating levels of organisation in mammals",
+      "spec": [
+        "B2.1"
+      ],
+      "level": "stretch",
+      "stimulus": "During revision, a student writes: \"The heart is a tissue made of muscle, and blood is an organ because it travels throughout the whole body.\"",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Evaluate",
+          "spec": [
+            "B2.1"
+          ],
+          "sa": true,
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 4,
+          "text": "Evaluate the student's two statements, correcting any biological errors.",
+          "markScheme": {
+            "rule": "Any 4 from 5",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Heart is an organ</b>, not a tissue"
+              },
+              {
+                "code": "MP2",
+                "text": "Heart contains <b>several different tissues</b> (cardiac muscle, valves, nerves, blood vessels)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Blood is a tissue</b> (liquid connective tissue), not an organ"
+              },
+              {
+                "code": "MP4",
+                "text": "Blood consists of <b>specialised cells</b> (RBCs, WBCs, platelets) in plasma"
+              },
+              {
+                "code": "MP5",
+                "text": "Travelling around the body does not make a structure an organ"
+              }
+            ],
+            "accept": [
+              "heart + blood vessels + blood together form the circulatory organ system"
+            ],
+            "reject": [
+              "blood is an organ system"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": [
+            "B2.1"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe how <b>cell differentiation</b> allows multicellular organisms to form specialised tissues.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Unspecialised cells become <b>specialised</b> for a particular function"
+              },
+              {
+                "code": "MP2",
+                "text": "They develop specific <b>shapes / subcellular structures</b> (organelles)"
+              },
+              {
+                "code": "MP3",
+                "text": "Groups of identical specialised cells form a <b>tissue</b>"
+              }
+            ],
+            "accept": [
+              "different genes are switched on / expressed"
+            ],
+            "ignore": [
+              "cells grow bigger"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
     }
   ]
 }

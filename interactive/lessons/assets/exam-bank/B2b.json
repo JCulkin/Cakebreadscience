@@ -7,10 +7,11 @@
     {
       "id": "B2b-01",
       "title": "Structures and functions in a plant cell",
-      "spec": ["B2.2", "B2.3"],
-      "sa": true,
+      "spec": [
+        "B2.2",
+        "B2.3"
+      ],
       "level": "core",
-      "marks": 5,
       "stimulus": "The diagram shows a plant cell from a leaf with four structures labelled A, B, C and D.",
       "diagram": {
         "source": "dg",
@@ -22,96 +23,541 @@
         {
           "label": "a",
           "command": "Identify",
-          "spec": ["B2.2", "B2.3"],
+          "spec": [
+            "B2.2"
+          ],
           "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
           "marks": 3,
-          "text": "Name structures <b>B</b>, <b>C</b> and <b>D</b> and state one function of <b>B</b>.",
+          "text": "Name the structures labelled <b>B</b>, <b>C</b> and <b>D</b>.",
           "markScheme": {
             "rule": "1 mark each (max 3)",
             "points": [
-              { "code": "B1", "text": "<b>B:</b> <b>ribosome</b> — site of <b>protein synthesis</b>" },
-              { "code": "B2", "text": "<b>C:</b> <b>cell membrane</b> (partially permeable; controls entry/exit of substances)" },
-              { "code": "B3", "text": "<b>D:</b> <b>chloroplast</b> (absorbs light for photosynthesis)" }
+              {
+                "code": "MP1",
+                "text": "<b>B:</b> <b>ribosome</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>C:</b> <b>cell membrane</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>D:</b> <b>chloroplast</b>"
+              }
             ],
-            "accept": ["B: makes proteins (must also name ribosome for full credit if asked; 1 mark for B name+function, 1 for C, 1 for D)"],
-            "reject": ["C: cell wall (arrow C points to the inner membrane)", "D: mitochondrion"]
-          }
+            "accept": [
+              "C: plasma membrane"
+            ],
+            "reject": [
+              "C: cell wall (arrow points to inner membrane)",
+              "D: mitochondrion"
+            ]
+          },
+          "course": "SA+DA"
         },
         {
           "label": "b",
-          "command": "Explain",
-          "spec": ["B2.3"],
+          "command": "State",
+          "spec": [
+            "B2.3"
+          ],
           "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State the function of structure <b>B</b>.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Site of <b>protein synthesis</b> (making proteins)"
+              }
+            ],
+            "accept": [
+              "joins amino acids into proteins"
+            ],
+            "reject": [
+              "respiration",
+              "photosynthesis"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "B2.3"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
           "marks": 2,
           "text": "Explain why active cells such as muscle cells and root hair cells contain many copies of structure <b>A</b>.",
           "markScheme": {
             "style": "chain",
-            "rule": "2 linked marks",
+            "rule": "Any 2 from 3",
             "points": [
-              { "code": "M1", "text": "<b>A is a mitochondrion</b>, the site of <b>aerobic respiration</b>", "link": "which…" },
-              { "code": "M2", "text": "<b>Releases large amounts of energy (ATP)</b> needed for muscle contraction / active transport" }
+              {
+                "code": "MP1",
+                "text": "<b>A is a mitochondrion</b>, the site of <b>aerobic respiration</b>",
+                "link": "which…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Releases large amounts of energy (ATP)</b>",
+                "link": "needed for…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Muscle contraction</b> or <b>active transport</b> of mineral ions"
+              }
             ],
-            "reject": ["mitochondria make/create energy", "mitochondria carry out photosynthesis"]
-          }
+            "reject": [
+              "mitochondria make/create energy",
+              "mitochondria carry out photosynthesis"
+            ]
+          },
+          "course": "SA+DA"
         }
-      ]
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
     },
     {
       "id": "B2b-02",
-      "title": "Plant cells vs animal cells",
-      "spec": ["B2.2", "B2.3", "B2.4"],
-      "sa": true,
+      "title": "Plant cells versus animal cells",
+      "spec": [
+        "B2.2",
+        "B2.3",
+        "B2.4"
+      ],
       "level": "core",
-      "marks": 5,
-      "stimulus": "A student examines unlabelled microscope slides of a cheek cell (animal) and an onion epidermis cell (plant).",
+      "stimulus": "A student examines two unlabelled slides under a light microscope and records observations of Cell X (from a green leaf) and Cell Y (from a human cheek).",
       "table": {
-        "headers": ["Cell structure", "Present in animal cell?", "Present in plant cell?"],
+        "headers": [
+          "Observation",
+          "Cell X",
+          "Cell Y"
+        ],
         "rows": [
-          ["Nucleus", "Yes", "Yes"],
-          ["Cellulose cell wall", "No", "Yes"],
-          ["Permanent vacuole", "No", "Yes"],
-          ["Chloroplasts", "No", "In green parts only"],
-          ["Ribosomes", "Yes", "Yes"]
+          [
+            "Outer shape",
+            "Regular rectangular box",
+            "Irregular rounded outline"
+          ],
+          [
+            "Dark oval body",
+            "Present",
+            "Present"
+          ],
+          [
+            "Green disc-shaped bodies",
+            "Many present",
+            "None visible"
+          ],
+          [
+            "Large central fluid sac",
+            "Present",
+            "None visible"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["B2.4"],
+          "spec": [
+            "B2.4"
+          ],
           "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
           "marks": 3,
-          "hideTable": true,
-          "stimulus": "A student compares a palisade leaf cell with a human cheek cell.",
-          "text": "State <b>three</b> structures found in a palisade plant cell that are <b>not</b> found in an animal cell.",
+          "text": "State <b>three</b> structures found in Cell X (palisade plant cell) that are <b>not</b> found in Cell Y (animal cell).",
           "markScheme": {
             "rule": "1 mark each (max 3)",
             "points": [
-              { "code": "B1", "text": "<b>Cellulose cell wall</b>" },
-              { "code": "B2", "text": "<b>Permanent vacuole</b> (containing cell sap)" },
-              { "code": "B3", "text": "<b>Chloroplasts</b> (containing chlorophyll)" }
+              {
+                "code": "MP1",
+                "text": "<b>Cellulose cell wall</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Permanent vacuole</b> (containing cell sap)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Chloroplasts</b> (containing chlorophyll)"
+              }
             ],
-            "accept": ["starch grains (carbohydrate store in plants vs glycogen in animals)"],
-            "reject": ["cell membrane", "nucleus", "mitochondria", "cytoplasm"]
-          }
+            "accept": [
+              "starch grains"
+            ],
+            "reject": [
+              "cell membrane",
+              "nucleus",
+              "mitochondria",
+              "cytoplasm"
+            ]
+          },
+          "course": "SA+DA"
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B2.3", "B2.4"],
+          "spec": [
+            "B2.3",
+            "B2.4"
+          ],
           "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
           "marks": 2,
-          "text": "Onion bulb cells grow underground. Explain why onion bulb cells have a <b>cell wall</b> and <b>permanent vacuole</b>, but <b>no chloroplasts</b>.",
+          "text": "Onion bulb cells grow underground. Explain why onion bulb cells have a <b>cell wall</b> and <b>vacuole</b>, but <b>no chloroplasts</b>.",
           "markScheme": {
-            "rule": "2 marks",
+            "rule": "Any 2 from 3",
             "points": [
-              { "code": "B1", "text": "<b>No chloroplasts:</b> underground cells receive <b>no light</b>, so they cannot carry out <b>photosynthesis</b>" },
-              { "code": "B2", "text": "<b>Cell wall &amp; vacuole:</b> still needed to <b>support / strengthen</b> the cell and keep it <b>turgid</b> (filled with cell sap)" }
+              {
+                "code": "MP1",
+                "text": "Underground cells receive <b>no light</b> so cannot carry out <b>photosynthesis</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Cell wall</b> still strengthens and supports the cell"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Vacuole</b> stores cell sap and maintains <b>turgidity</b>"
+              }
             ],
-            "reject": ["onion cells are animal cells", "they do not need energy"]
-          }
+            "reject": [
+              "onion cells are animal cells",
+              "they do not need energy"
+            ]
+          },
+          "course": "SA+DA"
         }
-      ]
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "B2b-03",
+      "title": "Animal cell organelles and functions",
+      "spec": [
+        "B2.2",
+        "B2.3"
+      ],
+      "level": "core",
+      "stimulus": "The diagram shows a typical animal cell seen under an electron microscope.",
+      "diagram": {
+        "source": "dg",
+        "maker": "cell",
+        "hard": false,
+        "seed": 6
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": [
+            "B2.3"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 4,
+          "text": "Complete the table by stating the function of each cell structure.",
+          "table": {
+            "headers": [
+              "Cell structure",
+              "Main function"
+            ],
+            "rows": [
+              [
+                "Nucleus",
+                "(i) ………"
+              ],
+              [
+                "Cytoplasm",
+                "(ii) ………"
+              ],
+              [
+                "Cell membrane",
+                "(iii) ………"
+              ],
+              [
+                "Cell wall (plants)",
+                "(iv) ………"
+              ]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per gap (max 4)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Contains <b>DNA / genetic material</b> that <b>controls cell activities</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Jelly-like site where most <b>chemical / metabolic reactions</b> occur"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>Controls which substances enter and leave</b> the cell"
+              },
+              {
+                "code": "MP4",
+                "text": "(iv) <b>Supports / strengthens</b> the cell and prevents it bursting"
+              }
+            ],
+            "accept": [
+              "(iii) partially permeable barrier"
+            ],
+            "ignore": [
+              "(i) brain of the cell",
+              "(ii) holds organelles in place alone"
+            ],
+            "reject": [
+              "(iii) protects the cell from bursting (cell wall does that)"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Suggest",
+          "spec": [
+            "B2.3",
+            "B2.4"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "A herbicide prevents young plant cells from making cellulose. Suggest what happens to these cells if placed in pure water.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "They cannot form a strong <b>cell wall</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Water enters by <b>osmosis</b> and the cells swell"
+              },
+              {
+                "code": "MP3",
+                "text": "Without a rigid cell wall, the cell membrane <b>bursts / lyses</b>"
+              }
+            ],
+            "accept": [
+              "cells lose their regular shape and support"
+            ],
+            "reject": [
+              "cells shrivel up"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B2b-04",
+      "title": "Toxin effects on secretory pancreatic cells",
+      "spec": [
+        "B2.2",
+        "B2.3"
+      ],
+      "level": "stretch",
+      "stimulus": "Cells in the pancreas manufacture and secrete large quantities of digestive enzymes, which are proteins. A fungal toxin called ricin specifically disables ribosomes inside human cells.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.3"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why healthy pancreatic cells contain unusually large numbers of both <b>ribosomes</b> and <b>mitochondria</b>.",
+          "markScheme": {
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Ribosomes</b> are the site of <b>protein synthesis</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Enzymes are <b>proteins</b>, so many ribosomes make enzymes rapidly"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Mitochondria</b> carry out <b>aerobic respiration</b> to release <b>ATP / energy</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "ATP is needed for protein synthesis and secreting enzymes"
+              }
+            ],
+            "reject": [
+              "mitochondria produce energy",
+              "ribosomes digest food"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Suggest",
+          "spec": [
+            "B2.3"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Suggest how exposure to ricin affects the ability of pancreatic cells to secrete digestive enzymes.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Ribosomes can no longer carry out <b>protein synthesis</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "No new <b>digestive enzymes</b> can be built from amino acids"
+              },
+              {
+                "code": "MP3",
+                "text": "Enzyme secretion drops rapidly (and cell eventually dies)"
+              }
+            ],
+            "reject": [
+              "ricin breaks down glucose"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "B2b-05",
+      "title": "Comparing specialised plant and animal cells",
+      "spec": [
+        "B2.2",
+        "B2.3",
+        "B2.4"
+      ],
+      "level": "stretch",
+      "stimulus": "A student examines a stained human cheek cell and a green pondweed leaf cell using a school light microscope at ×400 magnification.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Compare",
+          "spec": [
+            "B2.2",
+            "B2.3",
+            "B2.4"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 4,
+          "text": "Compare the structures of a palisade plant cell and a human cheek cell, linking differences to cell function.",
+          "markScheme": {
+            "rule": "Any 4 from 6 (must include similarities and differences)",
+            "ora": true,
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Both</b> have a nucleus, cytoplasm, cell membrane, mitochondria and ribosomes"
+              },
+              {
+                "code": "MP2",
+                "text": "Only the plant cell has a <b>cellulose cell wall</b> for rigid support"
+              },
+              {
+                "code": "MP3",
+                "text": "Only the plant cell has <b>chloroplasts</b> to absorb light for photosynthesis"
+              },
+              {
+                "code": "MP4",
+                "text": "Only the plant cell has a <b>large permanent vacuole</b> to keep the cell turgid"
+              },
+              {
+                "code": "MP5",
+                "text": "Plant cell stores carbohydrate as <b>starch</b>; cheek cell stores <b>glycogen</b>"
+              },
+              {
+                "code": "MP6",
+                "text": "Plant cell has a regular rectangular shape; cheek cell has an irregular shape"
+              }
+            ],
+            "ignore": [
+              "plant cells are green"
+            ],
+            "reject": [
+              "animal cells have a cell wall"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "B2.2"
+          ],
+          "sa": true,
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "The student writes: \"Cheek cells do not contain ribosomes because I could not see any at ×400 magnification.\" Comment on this conclusion.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "The student's conclusion is <b>incorrect</b> — cheek cells do contain ribosomes"
+              },
+              {
+                "code": "MP2",
+                "text": "Ribosomes are <b>too small</b> to be resolved by a school <b>light microscope</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "An <b>electron microscope</b> (higher magnification/resolution) is needed to see them"
+              }
+            ],
+            "accept": [
+              "×400 magnification is too low to view subcellular organelles like ribosomes"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
     }
   ]
 }

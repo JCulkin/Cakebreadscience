@@ -1,10 +1,12 @@
-/* Cakebread Science — Synthetic Lesson Exam Bank renderer
+/* Cakebread Science — Synthetic Lesson Exam Bank renderer (v2.0)
    Drop-in component for Class Slides (deck.html) and Revision Notes (index.html).
    Usage:
      <div data-comp="examq" data-id="B2f-01"></div>
      <div data-comp="examq" data-id="B2f-01" data-part="b"></div>
      <div data-comp="examq" data-topic="P8"></div>
-   Renders diagrams live via diagrams.js (DG). Zero past-paper content. */
+   Supports explicit Single + Double Award vs Double Award only labelling,
+   AO1/AO2/AO3 tags, CORMS/Show-that/Evaluate mark schemes, and diagrams.js (DG).
+   Zero past-paper content. */
 (function () {
   const BASE = '/interactive/lessons/assets/exam-bank/';
   const CSS_HREF = '/interactive/lessons/assets/exam-bank.css';
@@ -27,6 +29,44 @@
 
   function topicFromId(id) {
     return String(id || '').split('-')[0];
+  }
+
+  function partCourse(p) {
+    if (p.course === 'DA' || p.sa === false) return 'DA';
+    return 'SA+DA';
+  }
+
+  function questionCourse(q, parts) {
+    const ps = parts || q.parts || [];
+    if (!ps.length) return q.course || (q.sa === false ? 'DA' : 'SA+DA');
+    const hasSA = ps.some(p => partCourse(p) === 'SA+DA');
+    const hasDA = ps.some(p => partCourse(p) === 'DA');
+    if (hasSA && hasDA) return 'MIXED';
+    if (hasDA && !hasSA) return 'DA';
+    return 'SA+DA';
+  }
+
+  function courseBadgeHtml(course, compact) {
+    const sm = compact ? ' sm' : '';
+    if (course === 'DA') {
+      return `<span class="eb-badge course-da${sm}" title="Double Award only (not assessed on Single Award)">${compact ? 'DA only' : 'Double Award only'}</span>`;
+    }
+    if (course === 'MIXED') {
+      return `<span class="eb-badge course-mixed${sm}" title="Contains both Single + Double Award core parts and Double Award only extension parts">${compact ? 'SA+DA / DA' : 'Single + Double (+ DA parts)'}</span>`;
+    }
+    return `<span class="eb-badge course-sa${sm}" title="Assessed on both Single Award and Double Award">${compact ? 'Single + Double' : 'Single + Double Award'}</span>`;
+  }
+
+  function kindLabel(kind) {
+    const map = {
+      corms: 'CORMS design',
+      'show-that': 'Show that',
+      evaluate: 'Evaluate / AO3',
+      'table-fill': 'Table completion',
+      cloze: 'Complete sentences',
+      calc: 'Calculation'
+    };
+    return map[kind] || '';
   }
 
   async function loadTopic(code) {
@@ -68,45 +108,81 @@
     return `<table class="${cls || 'eb-tbl'}">${head}${body}</table>`;
   }
 
-  function renderNotesQuestion(q, onlyPart) {
-    const parts = onlyPart ? q.parts.filter(p => p.label === onlyPart) : q.parts;
+  function renderNotesQuestion(q, onlyPart, opts) {
+    const courseFilter = (opts && opts.courseFilter) || 'all'; // 'all' | 'sa' | 'da'
+    let parts = onlyPart ? q.parts.filter(p => p.label === onlyPart) : q.parts.slice();
+    if (courseFilter === 'sa') parts = parts.filter(p => partCourse(p) === 'SA+DA');
+    if (courseFilter === 'da') parts = parts.filter(p => partCourse(p) === 'DA');
+    if (!parts.length) return '';
+
     const single = onlyPart ? parts[0] : null;
     const totMarks = parts.reduce((t, p) => t + p.marks, 0);
     const svg = (single && single.hideDiagram) ? '' : renderDiagram(q.diagram);
     const tbl = (single && single.hideTable) ? '' : renderTable(q.table, 'eb-tbl');
     const stim = (single && single.stimulus) ? single.stimulus : q.stimulus;
     const hasVis = !!(svg || tbl);
-    const daClass = q.sa === false ? ' da-only' : '';
+    const qCourse = questionCourse(q, parts);
+    const cardCourseCls = qCourse === 'DA' ? ' da-only' : qCourse === 'MIXED' ? ' mixed-card' : ' sa-card';
 
     const partsHtml = parts.map(p => {
       const ms = p.markScheme;
       const isChain = ms.style === 'chain';
-      const pDa = p.sa === false ? ' da-only' : '';
+      const isCalc = ms.style === 'calc';
+      const isCorms = p.kind === 'corms' || ms.style === 'corms';
+      const pCourse = partCourse(p);
+      const pCls = pCourse === 'DA' ? ' da-only' : ' sa-part';
       const ptsHtml = ms.points.map((pt, idx) => {
         const link = isChain && pt.link && idx < ms.points.length - 1
           ? `<div class="eb-link"><span>↓</span><i>${esc(pt.link)}</i></div>` : '';
-        return `<label class="eb-pt"><input type="checkbox" data-max="${p.marks}"><span class="eb-pt-code">${esc(pt.code || 'M' + (idx + 1))}</span><span class="eb-pt-txt">${pt.text}</span></label>${link}`;
+        const defCode = isCalc ? 'M' + (idx + 1) : 'MP' + (idx + 1);
+        return `<label class="eb-pt"><input type="checkbox" data-max="${p.marks}"><span class="eb-pt-code">${esc(pt.code || defCode)}</span><span class="eb-pt-txt">${pt.text}</span></label>${link}`;
       }).join('');
       const acc = ms.accept && ms.accept.length ? `<div class="eb-acc"><b>Accept:</b> ${ms.accept.map(esc).join('; ')}</div>` : '';
+      const ign = ms.ignore && ms.ignore.length ? `<div class="eb-ign"><b>Ignore:</b> ${ms.ignore.map(esc).join('; ')}</div>` : '';
       const rej = ms.reject && ms.reject.length ? `<div class="eb-rej"><b>Watch out (do not allow):</b> ${ms.reject.map(esc).join('; ')}</div>` : '';
-      return `<div class="eb-part${pDa}">
-        <div class="eb-pq"><span>${parts.length > 1 ? `<b>(${p.label})</b> ` : ''}<span class="eb-cmd">${esc(p.command)}</span> ${p.text.replace(new RegExp('^' + p.command + '\\s+', 'i'), '')}${p.sa === false ? ' <span class="eb-badge da">DA</span>' : ''}</span><span class="eb-pmk">[${p.marks}]</span></div>
+      const ecf = ms.ecf ? `<div class="eb-ecf"><b>ECF:</b> ${esc(ms.ecf)}</div>` : '';
+      const pTbl = p.table ? `<div class="eb-ptbl">${renderTable(p.table, 'eb-tbl')}</div>` : '';
+      const kLbl = kindLabel(p.kind);
+      const metaPills = [
+        courseBadgeHtml(pCourse, true),
+        p.ao ? `<span class="eb-badge ao">${esc(p.ao)}</span>` : '',
+        kLbl ? `<span class="eb-badge kind">${esc(kLbl)}</span>` : ''
+      ].filter(Boolean).join(' ');
+      const ruleTxt = (ms.rule || `${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}`) + (ms.ora ? ' · ORA (or reverse argument)' : '');
+      const msTitle = isCorms
+        ? 'CORMS experimental design mark scheme'
+        : isChain
+          ? 'Linked chain mark scheme'
+          : isCalc
+            ? 'Worked calculation mark scheme'
+            : 'Mark scheme';
+      const cmdRe = new RegExp('^' + p.command.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i');
+      const bodyText = cmdRe.test(p.text) ? `<span class="eb-cmd">${esc(p.command)}</span> ${p.text.replace(cmdRe, '')}` : p.text;
+      return `<div class="eb-part${pCls}">
+        <div class="eb-pq">
+          <div class="eb-pq-main">
+            <div class="eb-pq-meta">${parts.length > 1 ? `<b class="eb-plbl-n">(${esc(p.label)})</b> ` : ''}${metaPills}</div>
+            <div class="eb-pq-txt">${bodyText}</div>
+          </div>
+          <span class="eb-pmk">[${p.marks}]</span>
+        </div>
+        ${pTbl}
         <textarea class="eb-ans" placeholder="Write your answer before opening the mark scheme…"></textarea>
         <details class="eb-ms-det">
           <summary><span>Show mark scheme</span><span class="eb-ms-score" data-score>0 / ${p.marks}</span></summary>
           <div class="eb-ms-in">
-            <div class="eb-ms-top"><span>${isChain ? 'Linked chain mark scheme' : ms.style === 'calc' ? 'Worked calculation mark scheme' : 'Mark scheme'}</span><span>${esc(ms.rule || p.marks + ' marks')}</span></div>
+            <div class="eb-ms-top"><span>${msTitle}</span><span>${esc(ruleTxt)}</span></div>
             <div class="eb-ms-pts">${ptsHtml}</div>
-            ${acc || rej ? `<div class="eb-notes">${acc}${rej}</div>` : ''}
+            ${acc || ign || rej || ecf ? `<div class="eb-notes">${acc}${ign}${ecf}${rej}</div>` : ''}
           </div>
         </details>
       </div>`;
     }).join('');
 
-    return `<article class="eb-card${daClass}" data-qid="${esc(q.id)}">
+    return `<article class="eb-card${cardCourseCls}" data-qid="${esc(q.id)}" data-course="${esc(qCourse)}">
       <div class="eb-head">
         <div class="eb-head-l"><span class="eb-id">${esc(q.id)}</span><span class="eb-title">${esc(q.title)}</span></div>
-        <div class="eb-badges">${q.spec.map(s => `<span class="eb-badge spec">${esc(s)}</span>`).join('')}${q.sa === false ? '<span class="eb-badge da">Double Award only</span>' : ''}<span class="eb-badge marks">${totMarks} ${totMarks === 1 ? 'mark' : 'marks'}</span></div>
+        <div class="eb-badges">${courseBadgeHtml(qCourse, false)}${q.spec.map(s => `<span class="eb-badge spec">${esc(s)}</span>`).join('')}<span class="eb-badge marks">${totMarks} ${totMarks === 1 ? 'mark' : 'marks'}</span></div>
       </div>
       <div class="eb-body">
         <div class="eb-stim${hasVis ? ' has-vis' : ''}">
@@ -120,13 +196,13 @@
 
   function renderSlideQuestionView(q, parts, single, stim, svg, tbl) {
     const multi = parts.length > 1;
-    const totMarks = parts.reduce((t, p) => t + p.marks, 0);
     const hasVis = !!(svg || tbl);
     const tableOnly = !svg && !!tbl;
     const qLines = parts.map(p => {
       const lbl = multi ? `<span class="ebq-lbl">(${p.label})</span> ` : '';
       const mk = ` <span class="ebq-mk">[${p.marks}]</span>`;
-      return `<div class="ebq-part">${lbl}${p.text}${mk}</div>`;
+      const pTbl = p.table ? `<div class="ebq-ptbl">${renderTable(p.table, 'eb-slide-tbl')}</div>` : '';
+      return `<div class="ebq-part">${lbl}${p.text}${mk}${pTbl}</div>`;
     }).join('');
     const listCls = multi ? (parts.length >= 3 ? ' ebq-3' : ' ebq-2') : ' ebq-1';
     const visCol = hasVis
@@ -147,7 +223,6 @@
   function renderSlideAnswerView(q, parts, revealed, showPartLbl) {
     const multi = parts.length > 1;
     const onCls = revealed ? ' on' : '';
-    // Pick highest-value watch-out (prioritise highest-mark / Explain part, max 2 concise traps)
     const rejects = [];
     parts.slice().sort((a, b) => (b.marks - a.marks) || ((b.markScheme.style === 'chain' ? 1 : 0) - (a.markScheme.style === 'chain' ? 1 : 0))).forEach(p => {
       (p.markScheme.reject || []).forEach(r => {
@@ -160,19 +235,21 @@
       const ms = p.markScheme;
       const isChain = ms.style === 'chain';
       const isCalc = ms.style === 'calc';
+      const isCorms = p.kind === 'corms' || ms.style === 'corms';
       const nPts = ms.points.length;
       const maxStep = Math.max(1, nPts);
-      const dense = nPts >= 5 ? ' dense' : nPts >= 4 ? ' med' : '';
+      const dense = nPts >= 6 ? ' xdense' : nPts >= 5 ? ' dense' : nPts >= 4 ? ' med' : '';
       const labelPrefix = showPartLbl ? `<span class="eba-qlbl">(${p.label})</span> ` : '';
-      const ruleTxt = ms.rule || `${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}`;
-      const kicker = isChain ? `Mark scheme — ${ruleTxt}` : isCalc ? `Worked calculation — ${ruleTxt}` : `Mark scheme — ${ruleTxt}`;
+      const ruleTxt = (ms.rule || `${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}`) + (ms.ora ? ' · ORA' : '');
+      const kicker = isCorms ? `CORMS mark scheme — ${ruleTxt}` : isChain ? `Mark scheme — ${ruleTxt}` : isCalc ? `Worked calculation — ${ruleTxt}` : `Mark scheme — ${ruleTxt}`;
 
       const rows = ms.points.map((pt, i) => {
         const st = i + 1;
         const conn = isChain && pt.link && i < nPts - 1
           ? `<div class="eba-conn${onCls}" data-s="${st + 1}"><span class="eba-rail"></span><span class="eba-link">↓ ${esc(pt.link)}</span></div>` : '';
+        const badgeTxt = isCorms && pt.code ? pt.code : String(i + 1);
         return `<div class="eba-step${onCls}" data-s="${st}">
-          <span class="eba-num">${i + 1}</span>
+          <span class="eba-num${isCorms ? ' corms' : ''}">${esc(badgeTxt)}</span>
           <span class="eba-txt">${pt.text}</span>
           <span class="eba-mk">[1]</span>
         </div>${conn}`;
@@ -196,7 +273,6 @@
       };
     }
 
-    // Multi-part full-screen answer slide (2–3 parts, clean hairline dividers, zero heavy boxes)
     const maxStep = parts.length;
     const totalPts = parts.reduce((n, p) => n + p.markScheme.points.length, 0);
     const dense = (parts.length >= 3 || totalPts >= 5) ? ' dense' : '';
@@ -261,8 +337,8 @@
     const hasRight = !!(vis || tblHtml);
     const tableOnly = !svg && !!tbl;
     const onCls = revealed ? ' on' : '';
+    const qCourse = questionCourse(q, parts);
 
-    // Full-width dark question banner (clear, high-contrast, never crowds the mark scheme)
     const multi = parts.length > 1;
     const qLines = parts.map(p => {
       const lbl = multi ? `<span class="eb-plbl">(${p.label})</span> ` : '';
@@ -278,7 +354,6 @@
       <div class="eb-mk-pill">[${totMarks}]</div>
     </div>`;
 
-    // Collect concise examiner watch-outs, prioritizing the highest-mark / Explain parts first
     const rejects = [];
     parts.slice().sort((a, b) => (b.marks - a.marks) || ((b.markScheme.style === 'chain' ? 1 : 0) - (a.markScheme.style === 'chain' ? 1 : 0))).forEach(p => {
       (p.markScheme.reject || []).forEach(r => {
@@ -290,30 +365,29 @@
     let maxStep = 1;
 
     if (!multi) {
-      // Single-part slide: stepped point-by-point reveal (matches gold-standard exam slide)
       const p = parts[0];
       const ms = p.markScheme;
       const isChain = ms.style === 'chain';
       const isCalc = ms.style === 'calc';
+      const isCorms = p.kind === 'corms' || ms.style === 'corms';
       const nPts = ms.points.length;
       maxStep = Math.max(1, nPts);
       const compactMs = nPts >= 4 ? ' compact' : '';
-      const msTitle = isChain ? 'Mark scheme — linked chain' : isCalc ? 'Mark scheme — worked calculation' : 'Mark scheme';
+      const msTitle = isCorms ? 'Mark scheme — CORMS' : isChain ? 'Mark scheme — linked chain' : isCalc ? 'Mark scheme — worked calculation' : 'Mark scheme';
       const rows = ms.points.map((pt, i) => {
         const st = i + 1;
         const link = isChain && pt.link && i < nPts - 1
           ? `<div class="eb-slide-link${onCls}" data-s="${st + 1}"><span>↓</span><i>${esc(pt.link)}</i></div>` : '';
-        return `<div class="eb-slide-pt${onCls}" data-s="${st}"><span class="eb-slide-num">${i + 1}</span><span class="eb-slide-pt-txt">${pt.text}</span><span class="eb-slide-pt-mk">[1]</span></div>${link}`;
+        return `<div class="eb-slide-pt${onCls}" data-s="${st}"><span class="eb-slide-num">${esc(isCorms && pt.code ? pt.code : String(i + 1))}</span><span class="eb-slide-pt-txt">${pt.text}</span><span class="eb-slide-pt-mk">[1]</span></div>${link}`;
       }).join('');
       msHtml = `<div class="eb-slide-ms${compactMs}">
         <div class="eb-slide-ms-hd${onCls}" data-s="1">
           <span class="lbl">${msTitle}</span>
-          <span class="rule">${esc(ms.rule || p.marks + ' marks')}</span>
+          <span class="rule">${esc((ms.rule || p.marks + ' marks') + (ms.ora ? ' · ORA' : ''))}</span>
         </div>
         <div class="eb-slide-pts">${rows}</div>
       </div>`;
     } else {
-      // Multi-part slide: reveal ALL parts' mark schemes cleanly, part-by-part!
       maxStep = parts.length;
       const totalPts = parts.reduce((n, p) => n + p.markScheme.points.length, 0);
       const denseCls = (totalPts >= 5 || parts.length >= 3) ? ' dense' : '';
@@ -321,7 +395,6 @@
         const st = pi + 1;
         const ms = p.markScheme;
         const isChain = ms.style === 'chain';
-        // Ultra-clean 1-row card for 1-mark / 1-point parts
         if (ms.points.length === 1) {
           return `<div class="eb-mp-card eb-mp-one${onCls}" data-s="${st}">
             <span class="eb-mp-tag">(${p.label})</span>
@@ -353,7 +426,7 @@
     const trapBox = rejects.length
       ? `<div class="eb-slide-trap${onCls}" data-s="${maxStep}"><span class="eb-trap-lbl">Watch out — do not say:</span> ${rejects.map(esc).join('; ')}</div>`
       : '';
-    const hdHtml = hideHd ? '' : `<div class="eb-slide-hd"><h2>Exam question — ${esc(q.id)}</h2></div>`;
+    const hdHtml = hideHd ? '' : `<div class="eb-slide-hd"><h2>Exam question — ${esc(q.id)}</h2>${courseBadgeHtml(qCourse, false)}</div>`;
 
     const rightCol = hasRight
       ? `<div class="eb-slide-r${tableOnly ? ' tbl-only' : ''}">${vis}${tblHtml}${trapBox}</div>`
@@ -402,8 +475,6 @@
     const sec = onSlide ? el.closest('section.ps') : null;
     const hideHd = el.dataset.nohd === '1' || !!(sec && sec.querySelector(':scope > h2'));
 
-    // Synchronously register a data-s="1" placeholder so lesson.js & diff/index.html
-    // immediately count step 1 (p.max = 1) before the async JSON fetch resolves (except pure question slides).
     if (onSlide && view !== 'question' && el.dataset.reveal !== '1') {
       el.innerHTML = '<div class="eb-slide"><div class="eb-slide-ms" data-s="1"></div></div>';
     }
@@ -428,7 +499,10 @@
             const h = sec.querySelector('.hint');
             if (h) h.style.display = 'none';
           }
-          if (qs[0].sa === false && !sec.querySelector(':scope > .stag.da')) {
+          const selParts = partsFilter && partsFilter.length
+            ? qs[0].parts.filter(p => partsFilter.includes(p.label))
+            : onlyPart ? qs[0].parts.filter(p => p.label === onlyPart) : qs[0].parts;
+          if (questionCourse(qs[0], selParts) === 'DA' && !sec.querySelector(':scope > .stag.da')) {
             sec.insertAdjacentHTML('afterbegin', '<i class="stag da"></i>');
           }
         }
@@ -447,8 +521,10 @@
   window.CBSExamBank = {
     loadManifest,
     loadTopic,
+    partCourse,
+    questionCourse,
     renderNotesQuestion,
-    renderSlideQuestion: (q, onlyPart, revealed, hideHd) => renderSlideQuestion(q, onlyPart, revealed, hideHd).html,
+    renderSlideQuestion: (q, onlyPart, revealed, hideHd, view, partsFilter) => renderSlideQuestion(q, onlyPart, revealed, hideHd, view, partsFilter).html,
     wireSelfMark,
     mount
   };

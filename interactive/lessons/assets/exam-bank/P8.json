@@ -7,11 +7,13 @@
     {
       "id": "P8-01",
       "title": "Orbits of planets, moons and comets",
-      "spec": ["P8.2", "P8.4", "P8.5"],
-      "sa": true,
+      "spec": [
+        "P8.2",
+        "P8.4",
+        "P8.5"
+      ],
       "level": "core",
-      "marks": 5,
-      "stimulus": "The diagram shows the orbits of a planet, its moon, and a comet in our Solar System (which lies inside the Milky Way galaxy).",
+      "stimulus": "The diagram shows the orbits of a planet, its moon, and a comet in our Solar System.",
       "diagram": {
         "source": "dg",
         "maker": "orbit",
@@ -22,62 +24,117 @@
         {
           "label": "a",
           "command": "State",
-          "spec": ["P8.4"],
+          "spec": [
+            "P8.4"
+          ],
           "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
           "marks": 1,
           "text": "Name the force that causes the planet to orbit the Sun and the moon to orbit the planet.",
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "B1", "text": "<b>Gravitational force</b> (gravity)" }
+              {
+                "code": "MP1",
+                "text": "<b>Gravitational force</b> (gravity)"
+              }
             ],
-            "reject": ["magnetic force", "electrostatic force", "air resistance"]
-          }
+            "reject": [
+              "magnetic force",
+              "electrostatic force",
+              "air resistance"
+            ]
+          },
+          "course": "SA+DA"
         },
         {
           "label": "b",
           "command": "Compare",
-          "spec": ["P8.5"],
+          "spec": [
+            "P8.5"
+          ],
           "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
           "marks": 2,
-          "text": "Describe two differences between the orbit of the <b>planet</b> and the orbit of the <b>comet</b>.",
+          "text": "Describe <b>two</b> differences between the orbit of the planet and the orbit of the comet.",
           "markScheme": {
-            "rule": "Any 2 valid comparisons (max 2)",
+            "rule": "Any 2 from 3",
+            "ora": true,
             "points": [
-              { "code": "B1", "text": "The planet's orbit is <b>nearly circular</b>, whereas the comet's orbit is <b>highly elliptical</b>" },
-              { "code": "B2", "text": "The Sun is near the <b>centre</b> of the planet's orbit, whereas the Sun is <b>off-centre</b> (near one end) of the comet's orbit" },
-              { "code": "B3", "text": "The planet moves at a nearly <b>constant speed</b>, whereas the comet's speed <b>changes greatly</b> during its orbit" }
+              {
+                "code": "MP1",
+                "text": "Planet orbit is <b>nearly circular</b>; comet orbit is <b>highly elliptical</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Sun is near the <b>centre</b> of planet's orbit, but <b>off-centre</b> for the comet"
+              },
+              {
+                "code": "MP3",
+                "text": "Planet moves at nearly <b>constant speed</b>; comet's speed <b>varies greatly</b>"
+              }
             ],
-            "accept": ["planet stays roughly the same distance from the Sun while comet's distance varies greatly"]
-          }
+            "accept": [
+              "comet's distance from Sun changes greatly while planet's stays roughly constant"
+            ]
+          },
+          "course": "SA+DA"
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["P8.4", "P8.5"],
+          "spec": [
+            "P8.4",
+            "P8.5"
+          ],
           "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
           "marks": 2,
           "text": "Explain how the speed of the comet at position <b>X</b> compares with its speed at position <b>Y</b>.",
           "markScheme": {
             "style": "chain",
-            "rule": "2 linked marks",
+            "rule": "Any 2 from 3",
+            "ora": true,
             "points": [
-              { "code": "M1", "text": "The comet travels <b>faster at X</b> (and slower at Y)", "link": "because…" },
-              { "code": "M2", "text": "At X the comet is <b>closer to the Sun</b>, so the <b>gravitational force</b> pulling it is stronger (or GPE has transferred to kinetic energy)" }
+              {
+                "code": "MP1",
+                "text": "The comet travels <b>faster at X</b> (and slower at Y)",
+                "link": "because…"
+              },
+              {
+                "code": "MP2",
+                "text": "At X it is <b>closer to the Sun</b> so <b>gravitational pull is stronger</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Gravitational potential energy transfers to <b>kinetic energy</b> as it approaches X"
+              }
             ],
-            "reject": ["comet travels fastest at Y", "gravity is the same at X and Y"]
-          }
+            "reject": [
+              "comet travels fastest at Y",
+              "gravity is equal at X and Y"
+            ]
+          },
+          "course": "SA+DA"
         }
-      ]
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
     },
     {
       "id": "P8-02",
       "title": "Orbital speed of a low-Earth satellite",
-      "spec": ["P8.1", "P8.4", "P8.6"],
-      "sa": false,
+      "spec": [
+        "P8.1",
+        "P8.4",
+        "P8.6"
+      ],
       "level": "stretch",
-      "marks": 5,
-      "stimulus": "An Earth-observation satellite travels in a circular orbit at an altitude of 600 km above Earth's surface. Earth's radius is 6400 km, and the satellite completes one full orbit every 98 minutes.",
+      "stimulus": "An Earth-observation satellite orbits at an altitude of 600 km above Earth's surface. Earth's radius is 6400 km, and one full orbit takes 98 minutes.",
       "diagram": {
         "source": "dg",
         "maker": "orbit",
@@ -88,61 +145,108 @@
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P8.1", "P8.6"],
+          "spec": [
+            "P8.1",
+            "P8.6"
+          ],
           "sa": false,
+          "ao": "AO2",
+          "kind": "calc",
           "marks": 1,
           "text": "State the orbital radius <i>r</i> of the satellite in <b>metres</b>.",
           "markScheme": {
+            "style": "calc",
             "rule": "1 mark",
             "points": [
-              { "code": "A1", "text": "<i>r</i> = 6400 + 600 = 7000 km = <b>7 000 000 m</b> (7.0 × 10⁶ m)" }
+              {
+                "code": "A1",
+                "text": "<i>r</i> = 6400 + 600 = 7000 km = <b>7 000 000 m</b> (7.0 × 10⁶ m)"
+              }
             ],
-            "reject": ["600 000 m (forgot Earth's radius)", "7000 m (forgot km → m conversion)"]
-          }
+            "reject": [
+              "600 000 m (forgot Earth's radius)",
+              "7000 m (forgot km → m)"
+            ]
+          },
+          "course": "DA"
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P8.1", "P8.6"],
+          "spec": [
+            "P8.1",
+            "P8.6"
+          ],
           "sa": false,
+          "ao": "AO2",
+          "kind": "calc",
           "marks": 3,
           "text": "Calculate the orbital speed of the satellite in <b>m/s</b>. Give your answer to <b>2 significant figures</b>.",
           "markScheme": {
             "style": "calc",
-            "rule": "3 marks (ECF applies)",
+            "rule": "3 marks (M1, M2, A1)",
+            "ecf": "Allow ECF from incorrect orbital radius in part (a)",
             "points": [
-              { "code": "M1", "text": "Formula &amp; time conversion: <b><i>v</i> = <span class=\"eb-frac\"><span>2 × π × <i>r</i></span><span><i>T</i></span></span></b> and <i>T</i> = 98 × 60 = <b>5880 s</b>" },
-              { "code": "M2", "text": "Substitution: <i>v</i> = <span class=\"eb-frac\"><span>2 × π × 7 000 000</span><span>5880</span></span>" },
-              { "code": "A1", "text": "<i>v</i> = 7479.98… ≈ <b>7500 m/s</b> (2 s.f.)" }
+              {
+                "code": "M1",
+                "text": "<b><i>v</i> = <span class=\"eb-frac\"><span>2π<i>r</i></span><span><i>T</i></span></span></b> and <i>T</i> = 98 × 60 = <b>5880 s</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Substitution: <i>v</i> = <span class=\"eb-frac\"><span>2 × π × 7 000 000</span><span>5880</span></span>"
+              },
+              {
+                "code": "A1",
+                "text": "<i>v</i> = 7479.98… ≈ <b>7500 m/s</b> (2 s.f.)"
+              }
             ],
-            "accept": ["7.5 × 10³ m/s", "ECF from part (a) if r was substituted correctly into 2πr / T"],
-            "reject": ["448 800 m/s (using T = 98 min without converting to seconds)"]
-          }
+            "accept": [
+              "7.5 × 10³ m/s"
+            ],
+            "reject": [
+              "448 800 m/s (using T = 98 min without converting to seconds)"
+            ]
+          },
+          "course": "DA"
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["P8.4"],
+          "spec": [
+            "P8.4"
+          ],
           "sa": false,
+          "ao": "AO1",
+          "kind": "standard",
           "marks": 1,
-          "text": "Even though the satellite moves at a constant speed, its <b>velocity</b> is constantly changing. State why.",
+          "text": "Even though the satellite moves at constant speed, its <b>velocity</b> is constantly changing. State why.",
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "B1", "text": "Its <b>direction of motion</b> is constantly changing (and velocity is a vector quantity)" }
+              {
+                "code": "MP1",
+                "text": "Its <b>direction of motion</b> is constantly changing (velocity is a vector)"
+              }
             ],
-            "reject": ["gravity speeds it up continuously"]
-          }
+            "reject": [
+              "gravity speeds it up continuously"
+            ]
+          },
+          "course": "DA"
         }
-      ]
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 5
     },
     {
       "id": "P8-03",
       "title": "Evolution of Sun-like and massive stars",
-      "spec": ["P8.9", "P8.10"],
-      "sa": true,
+      "spec": [
+        "P8.9",
+        "P8.10"
+      ],
       "level": "core",
-      "marks": 4,
       "stimulus": "The flowchart summarises the life cycles of stars of similar mass to the Sun and stars with a much larger mass than the Sun.",
       "diagram": {
         "source": "dg",
@@ -154,59 +258,104 @@
         {
           "label": "a",
           "command": "Identify",
-          "spec": ["P8.9"],
+          "spec": [
+            "P8.9"
+          ],
           "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
           "marks": 1,
-          "text": "Name the missing stage marked <b>?</b> in the life cycle of a star of similar mass to the Sun.",
+          "text": "Name the missing stage marked <b>?</b> in the life cycle of a Sun-like star.",
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "B1", "text": "<b>Red giant</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Red giant</b>"
+              }
             ],
-            "reject": ["red supergiant", "supernova"]
-          }
+            "reject": [
+              "red supergiant",
+              "supernova"
+            ]
+          },
+          "course": "SA+DA"
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P8.9"],
+          "spec": [
+            "P8.9"
+          ],
           "sa": true,
+          "ao": "AO1",
+          "kind": "chain",
           "marks": 2,
           "text": "Explain why a <b>main sequence</b> star remains stable in size for billions of years.",
           "markScheme": {
             "style": "chain",
-            "rule": "2 linked marks",
+            "rule": "Any 2 from 3",
             "points": [
-              { "code": "M1", "text": "<b>Nuclear fusion</b> of hydrogen into helium in the core releases energy, creating outward <b>radiation / gas pressure</b>", "link": "which…" },
-              { "code": "M2", "text": "<b>Balances</b> the inward pull of <b>gravitational force</b> (forces are in equilibrium)" }
+              {
+                "code": "MP1",
+                "text": "<b>Nuclear fusion</b> of hydrogen in the core creates outward <b>radiation / gas pressure</b>",
+                "link": "which…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Balances</b> the inward pull of <b>gravitational force</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Resultant force is zero (star is in <b>equilibrium</b>)"
+              }
             ],
-            "accept": ["inward gravity equals outward thermal/radiation pressure"],
-            "reject": ["hydrogen is burning (chemical combustion)", "no forces act on the star"]
-          }
+            "reject": [
+              "hydrogen is burning (chemical combustion)",
+              "no forces act on the star"
+            ]
+          },
+          "course": "SA+DA"
         },
         {
           "label": "c",
           "command": "State",
-          "spec": ["P8.10"],
+          "spec": [
+            "P8.10"
+          ],
           "sa": false,
+          "ao": "AO1",
+          "kind": "standard",
           "marks": 1,
-          "text": "For a star much more massive than the Sun, describe what happens at the <b>supernova</b> stage.",
+          "text": "For a star much more massive than the Sun, state what happens at the <b>supernova</b> stage.",
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "B1", "text": "The red supergiant undergoes a <b>massive explosion</b> (throwing outer layers into space and leaving a dense core — a neutron star or black hole)" }
+              {
+                "code": "MP1",
+                "text": "The red supergiant <b>explodes violently</b>, ejecting outer layers into space"
+              }
+            ],
+            "accept": [
+              "massive explosion leaving a dense neutron star or black hole core"
             ]
-          }
+          },
+          "course": "DA"
         }
-      ]
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 4
     },
     {
       "id": "P8-04",
       "title": "Star colour, surface temperature and gravity",
-      "spec": ["P8.3", "P8.7", "P8.8"],
-      "sa": true,
+      "spec": [
+        "P8.3",
+        "P8.7",
+        "P8.8"
+      ],
       "level": "foundation",
-      "marks": 3,
       "stimulus": "Astronomers measure the surface temperature and colour of four main-sequence stars: P, Q, R and S.",
       "diagram": {
         "source": "dg",
@@ -218,49 +367,466 @@
         {
           "label": "a",
           "command": "State",
-          "spec": ["P8.7", "P8.8"],
+          "spec": [
+            "P8.7",
+            "P8.8"
+          ],
           "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
           "marks": 1,
           "text": "State the relationship between a star's surface temperature and its colour.",
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "B1", "text": "The <b>hotter</b> the star, the closer its colour is to <b>blue-white / blue</b> (and the <b>cooler</b> the star, the closer to <b>red</b>)" }
+              {
+                "code": "MP1",
+                "text": "<b>Hotter</b> stars are <b>blue / blue-white</b>; <b>cooler</b> stars are <b>red</b>"
+              }
             ],
-            "reject": ["red stars are the hottest"]
-          }
+            "reject": [
+              "red stars are the hottest"
+            ]
+          },
+          "course": "SA+DA"
         },
         {
           "label": "b",
           "command": "Predict",
-          "spec": ["P8.7", "P8.8"],
+          "spec": [
+            "P8.7",
+            "P8.8"
+          ],
           "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
           "marks": 1,
           "text": "A newly discovered star has a surface temperature of <b>10 200 K</b>. Use the chart to predict its colour.",
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "B1", "text": "<b>White</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>White</b>"
+              }
             ],
-            "accept": ["blue-white"]
-          }
+            "accept": [
+              "blue-white"
+            ]
+          },
+          "course": "SA+DA"
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["P8.3"],
+          "spec": [
+            "P8.3"
+          ],
           "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
           "marks": 1,
-          "text": "The gravitational field strength <i>g</i> is 25 N/kg on Jupiter compared with 10 N/kg on Earth. State the main reason why <i>g</i> is greater on Jupiter.",
+          "text": "Gravitational field strength <i>g</i> is 25 N/kg on Jupiter versus 10 N/kg on Earth. State the main reason why <i>g</i> is larger on Jupiter.",
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "B1", "text": "Jupiter has a much <b>larger mass</b> than Earth" }
+              {
+                "code": "MP1",
+                "text": "Jupiter has a much <b>larger mass</b> than Earth"
+              }
             ],
-            "reject": ["Jupiter is bigger (volume/size alone without mentioning mass)", "Jupiter is further from the Sun"]
-          }
+            "reject": [
+              "Jupiter is bigger (volume alone without mass)",
+              "further from the Sun"
+            ]
+          },
+          "course": "SA+DA"
         }
-      ]
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 3
+    },
+    {
+      "id": "P8-05",
+      "title": "Structure of the universe and rover weight on Mars",
+      "spec": [
+        "P8.1",
+        "P8.2",
+        "P8.3"
+      ],
+      "level": "core",
+      "stimulus": "A robotic exploration rover of mass <b>840 kg</b> is built on Earth and landed on Mars. The table gives the surface gravitational field strength <i>g</i> on four bodies in our Solar System.",
+      "table": {
+        "headers": [
+          "Body",
+          "Earth",
+          "Mars",
+          "Earth's Moon",
+          "Ganymede (moon of Jupiter)"
+        ],
+        "rows": [
+          [
+            "Gravitational field strength, <i>g</i> (N/kg)",
+            "9.8",
+            "3.7",
+            "1.6",
+            "1.4"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": [
+            "P8.2"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "cloze",
+          "marks": 3,
+          "hideTable": true,
+          "stimulus": "Complete the passage about the structure of the universe using the correct astronomical terms.",
+          "text": "The universe is a large collection of billions of <b>(i) ………</b>. Each one is a large collection of billions of <b>(ii) ………</b>. Our Solar System lies inside the <b>(iii) ………</b> galaxy.",
+          "markScheme": {
+            "rule": "1 mark per gap (max 3)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) <b>galaxies</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>stars</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>Milky Way</b>"
+              }
+            ],
+            "reject": [
+              "(i) planets / solar systems",
+              "(iii) Andromeda"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "P8.1",
+            "P8.3"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the weight of the 840 kg rover on <b>Mars</b>, giving the correct unit.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, A1, B1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Formula &amp; substitution: <b><i>W</i> = <i>m</i> × <i>g</i></b> = 840 × 3.7"
+              },
+              {
+                "code": "A1",
+                "text": "= <b>3108</b> (accept 3100)"
+              },
+              {
+                "code": "B1",
+                "text": "Unit: <b>N</b> (newtons)"
+              }
+            ],
+            "reject": [
+              "840 ÷ 3.7",
+              "unit kg instead of N"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "P8.3"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Explain why the rover's weight is smaller on Ganymede than on Earth even though its <b>mass</b> stays 840 kg.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Ganymede has a <b>smaller mass / smaller <i>g</i></b> (1.4 vs 9.8 N/kg), while mass depends only on matter"
+              }
+            ],
+            "accept": [
+              "smaller gravitational field strength on Ganymede"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "P8-06",
+      "title": "Evolution of a Sun-like star and star classification",
+      "spec": [
+        "P8.4",
+        "P8.7",
+        "P8.8",
+        "P8.9"
+      ],
+      "level": "core",
+      "stimulus": "Tau Ceti is a yellow main-sequence star with a mass very similar to our Sun and a surface temperature of 5340 K. It is orbited by several rocky exoplanets.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": [
+            "P8.9"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 4,
+          "text": "Describe the full evolution of a star of similar mass to the Sun, starting from a cloud of dust and gas.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 4 from 5",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Gravity pulls dust and gas in a <b>nebula</b> together to form a hot <b>protostar</b>",
+                "link": "until…"
+              },
+              {
+                "code": "MP2",
+                "text": "Core reaches temperature for <b>hydrogen fusion</b> → stable <b>main sequence</b> star",
+                "link": "when hydrogen runs low…"
+              },
+              {
+                "code": "MP3",
+                "text": "Star expands and cools at surface to become a <b>red giant</b>",
+                "link": "later…"
+              },
+              {
+                "code": "MP4",
+                "text": "Outer layers drift off leaving a hot, dense core called a <b>white dwarf</b>"
+              },
+              {
+                "code": "MP5",
+                "text": "White dwarf gradually cools over billions of years (towards a black dwarf)"
+              }
+            ],
+            "reject": [
+              "red supergiant / supernova / neutron star / black hole (massive stars only)"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "P8.4",
+            "P8.7",
+            "P8.8"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Another star, Vega, has a surface temperature of 9600 K (blue-white). Explain why Vega is blue-white while Tau Ceti is yellow, and explain what keeps Tau Ceti's exoplanets in orbit.",
+          "markScheme": {
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "A star's colour depends on its <b>surface temperature</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Vega is <b>much hotter</b> (9600 K vs 5340 K) so appears <b>blue-white</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Gravitational force</b> from Tau Ceti pulls each exoplanet inward"
+              },
+              {
+                "code": "MP4",
+                "text": "Gravity continuously changes their direction into nearly circular <b>orbits</b>"
+              }
+            ],
+            "reject": [
+              "cooler stars are blue"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "P8-07",
+      "title": "Orbital period calculation (Show that) and massive star evolution",
+      "spec": [
+        "P8.1",
+        "P8.6",
+        "P8.10"
+      ],
+      "level": "stretch",
+      "stimulus": "A robotic probe is placed into a circular orbit around Planet K (radius <i>R</i> = 5000 km) at an altitude <i>h</i> = 3000 km above its surface. The probe travels at an orbital speed of <b>5600 m/s</b>.",
+      "diagram": {
+        "source": "dg",
+        "maker": "orbit",
+        "hard": true,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": [
+            "P8.1",
+            "P8.6"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 4,
+          "text": "Show that the orbital time period <i>T</i> of the probe around Planet K is approximately <b>9000 s</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "4 marks (M1, M2, M3, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Orbital radius: <i>r</i> = 5000 + 3000 = 8000 km = <b>8.0 × 10⁶ m</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Rearranged formula: <b><i>T</i> = <span class=\"eb-frac\"><span>2π<i>r</i></span><span><i>v</i></span></span></b>"
+              },
+              {
+                "code": "M3",
+                "text": "Substitution: <i>T</i> = <span class=\"eb-frac\"><span>2 × π × 8.0 × 10⁶</span><span>5600</span></span>"
+              },
+              {
+                "code": "A1",
+                "text": "<i>T</i> = <b>8976 s</b> (≈ 9000 s to 1 or 2 s.f.)"
+              }
+            ],
+            "accept": [
+              "8980 s",
+              "using 3.14 → 8971 s"
+            ],
+            "reject": [
+              "using r = 3000 km (forgetting planet radius)",
+              "stating 9000 s without unrounded value"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "P8.1",
+            "P8.6"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Convert the probe's orbital time period (8976 s) into <b>hours</b>. Give your answer to <b>2 significant figures</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "ecf": "Allow ECF from student's unrounded T in part (a)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "<i>T</i> = <span class=\"eb-frac\"><span>8976</span><span>3600</span></span> (dividing by 60 × 60)"
+              },
+              {
+                "code": "A1",
+                "text": "= 2.493… ≈ <b>2.5 hours</b> (2 s.f.)"
+              }
+            ],
+            "accept": [
+              "9000 ÷ 3600 = 2.5 hours"
+            ],
+            "reject": [
+              "dividing by 60 only (150 minutes)"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "c",
+          "command": "Describe",
+          "spec": [
+            "P8.10"
+          ],
+          "sa": false,
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 4,
+          "hideDiagram": true,
+          "stimulus": "Betelgeuse is a star with a mass approximately 15 times larger than the mass of our Sun.",
+          "text": "Describe the stages in the evolution of Betelgeuse after it leaves the main sequence.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 4 from 5",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "When core hydrogen runs low, star expands into a <b>red supergiant</b>",
+                "link": "where…"
+              },
+              {
+                "code": "MP2",
+                "text": "Heavier elements fuse until the core collapses rapidly",
+                "link": "triggering…"
+              },
+              {
+                "code": "MP3",
+                "text": "A huge explosion called a <b>supernova</b> (scattering heavy elements into space)",
+                "link": "leaving…"
+              },
+              {
+                "code": "MP4",
+                "text": "A very dense core called a <b>neutron star</b>"
+              },
+              {
+                "code": "MP5",
+                "text": "Or, if the remaining core is massive enough, it collapses into a <b>black hole</b>"
+              }
+            ],
+            "reject": [
+              "red giant (must say red SUPERgiant)",
+              "white dwarf"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 10
     }
   ]
 }

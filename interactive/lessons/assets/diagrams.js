@@ -1672,13 +1672,155 @@ const DG = (() => {
       x: 'Sun-like stars: Nebula → Protostar → Main sequence → Red giant → White dwarf. Much larger mass stars: … → Red supergiant → Supernova → Neutron star or black hole.' };
   };
 
+  /* ---------- diffusion of gases (NH3 + HCl tube) & dilution of KMnO4 (C1.3) ---------- */
+  M.diffusion = r => {
+    if (r.hard) {
+      const W = 460, H = 220;
+      const fills = ['#6b21a8', '#a855f7', '#e9d5ff'];
+      const labs = ['Beaker 1', 'Beaker 2', 'Beaker 3'];
+      const shades = ['Deep purple', 'Medium violet', 'Very pale lilac'];
+      let g = T(230, 22, 'Serial dilution of potassium manganate(VII) solution', { size: 13, w: 700 });
+      [0, 1, 2].forEach(i => {
+        const bx = 36 + i * 146, by = 68, bw = 88, bh = 96;
+        g += `<rect x="${bx + 2}" y="${by + 26}" width="${bw - 4}" height="${bh - 28}" fill="${fills[i]}"/>`;
+        g += `<path d="M${bx} ${by}V${by + bh}H${bx + bw}V${by}" fill="none" stroke="${INK}" stroke-width="2.2"/>`;
+        g += T(bx + bw / 2, by + bh + 18, labs[i], { size: 12, w: 700 });
+        g += T(bx + bw / 2, by + bh + 34, shades[i], { size: 11, fill: '#444' });
+        if (i < 2) {
+          g += arrow(bx + bw + 8, by + 50, bx + 138, by + 50, INK, 2);
+          g += T(bx + bw + 29, by + 38, '+ water', { size: 10, w: 700 });
+        }
+      });
+      const svg = wrap(W, H, g);
+      return { title: 'Dilution of coloured solution', spec: 'C1.3', kind: 'diagram', svg,
+        q: 'Why is the solution in Beaker 3 still faintly coloured after diluting twice?',
+        o: ['Particles are extremely small so many are still spread through the water', 'New purple particles are created when water is added', 'Water turns purple when stirred', 'The particles expand to fill the beaker'],
+        x: 'A tiny crystal contains billions of particles; diluting spreads them further apart in a larger volume of water.' };
+    }
+    const W = 460, H = 200;
+    const len = 60, ringCm = r.pick([36, 38, 40]);
+    const tx = 50, ty = 74, tw = 360, th = 38;
+    const rx = tx + (ringCm / len) * tw;
+    let g = T(230, 22, 'Diffusion of ammonia and hydrogen chloride gases', { size: 13, w: 700 });
+    // Glass tube
+    g += `<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" fill="#f8fafc" stroke="${INK}" stroke-width="2"/>`;
+    // Cotton wool bungs
+    g += `<rect x="${tx - 10}" y="${ty + 3}" width="18" height="${th - 6}" rx="4" fill="#dbeafe" stroke="${INK}" stroke-width="1.6"/>`;
+    g += `<rect x="${tx + tw - 8}" y="${ty + 3}" width="18" height="${th - 6}" rx="4" fill="#fee2e2" stroke="${INK}" stroke-width="1.6"/>`;
+    // White ring of NH4Cl
+    g += `<rect x="${(rx - 5).toFixed(1)}" y="${ty + 2}" width="10" height="${th - 4}" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" stroke-dasharray="3 2"/>`;
+    g += `<line x1="${rx.toFixed(1)}" y1="${ty - 16}" x2="${rx.toFixed(1)}" y2="${ty - 2}" stroke="${INK}" stroke-width="1.4"/>`;
+    g += T(rx, ty - 22, `White ring (${ringCm} cm)`, { size: 11, w: 700 });
+    // Labels for ends
+    g += T(tx + 2, ty + th + 48, 'Cotton wool +', { size: 11, w: 700, a: 'start', fill: '#1d4ed8' });
+    g += T(tx + 2, ty + th + 62, 'conc. ammonia (NH₃)', { size: 11, w: 600, a: 'start', fill: '#1d4ed8' });
+    g += T(tx + tw - 2, ty + th + 48, 'Cotton wool +', { size: 11, w: 700, a: 'end', fill: '#b91c1c' });
+    g += T(tx + tw - 2, ty + th + 62, 'conc. HCl', { size: 11, w: 600, a: 'end', fill: '#b91c1c' });
+    // Ruler scale 0 to 60 cm
+    const ry = ty + th + 14;
+    g += `<line x1="${tx}" y1="${ry}" x2="${tx + tw}" y2="${ry}" stroke="${INK}" stroke-width="1.4"/>`;
+    for (let cm = 0; cm <= len; cm += 10) {
+      const cx = tx + (cm / len) * tw;
+      g += `<line x1="${cx}" y1="${ry - 4}" x2="${cx}" y2="${ry + 4}" stroke="${INK}" stroke-width="1.2"/>`;
+      g += T(cx, ry + 16, String(cm), { size: 10 });
+    }
+    g += T(tx + tw / 2, ry + 29, 'Distance from ammonia end (cm)', { size: 10, fill: '#444' });
+    const svg = wrap(W, H, g);
+    return { title: 'Gas diffusion tube', spec: 'C1.3', kind: 'diagram', svg,
+      q: `Why does the white ring form closer to the HCl end (${ringCm} cm from NH₃)?`,
+      o: ['Ammonia particles have a lower relative mass so they diffuse faster', 'HCl particles are lighter so they diffuse faster', 'Ammonia is pushed along by air currents', 'HCl does not evaporate into a gas'],
+      x: 'NH₃ (Mr = 17) particles are lighter than HCl (Mr = 36.5) particles, so NH₃ diffuses faster and travels further in the same time.' };
+  };
+
+  /* ---------- Visking tubing osmosis & agar cube SA:V ratio (B2.15, B2.16, B2.17) ---------- */
+  M.visking = r => {
+    if (r.hard) {
+      // Agar jelly cubes showing fixed diffusion depth across 1 cm, 2 cm, 3 cm cubes
+      const W = 450, H = 225;
+      const cubes = [
+        { lbl: 'Cube A (1 cm)', s: 32, rim: 9, cx: 80 },
+        { lbl: 'Cube B (2 cm)', s: 64, rim: 9, cx: 205 },
+        { lbl: 'Cube C (3 cm)', s: 96, rim: 9, cx: 355 }
+      ];
+      let g = T(225, 22, 'Cross-section of agar cubes after 10 min in dilute acid', { size: 13, w: 700 });
+      cubes.forEach(c => {
+        const x = c.cx - c.s / 2, y = 148 - c.s;
+        g += `<rect x="${x}" y="${y}" width="${c.s}" height="${c.s}" fill="#f8fafc" stroke="${INK}" stroke-width="2"/>`;
+        g += `<rect x="${x + c.rim}" y="${y + c.rim}" width="${c.s - 2 * c.rim}" height="${c.s - 2 * c.rim}" fill="#f472b6" stroke="#be185d" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+        g += T(c.cx, 168, c.lbl, { size: 12, w: 700 });
+      });
+      // Legend
+      g += `<rect x="75" y="188" width="14" height="14" fill="#f8fafc" stroke="${INK}" stroke-width="1.4"/>` + T(95, 200, 'Colourless (acid diffused in)', { size: 11, a: 'start' });
+      g += `<rect x="265" y="188" width="14" height="14" fill="#f472b6" stroke="#be185d" stroke-width="1.4"/>` + T(285, 200, 'Pink (acid not reached)', { size: 11, a: 'start' });
+      const svg = wrap(W, H, g);
+      return { title: 'Diffusion into agar cubes', spec: 'B2.16', kind: 'diagram', svg,
+        q: 'Which cube has the largest surface area to volume ratio and turns colourless fastest?',
+        o: ['Cube A (1 cm)', 'Cube B (2 cm)', 'Cube C (3 cm)', 'All three turn colourless at the same time'],
+        x: 'Cube A has SA:V = 6:1 (vs 3:1 for B and 2:1 for C), so acid reaches the centre fastest.' };
+    }
+    // Visking tubing osmosis osmometer with capillary scale
+    const W = 420, H = 260;
+    const h1 = r.pick([20, 25]), h2 = h1 + r.pick([35, 45, 55]);
+    const py = mm => 126 - (mm / 100) * 90;
+    let g = T(210, 20, 'Visking tubing osmosis investigation', { size: 13, w: 700 });
+    // Beaker with water
+    g += `<rect x="122" y="140" width="140" height="92" fill="#e0f2fe"/>`;
+    g += `<path d="M120 120V234H264V120" fill="none" stroke="${INK}" stroke-width="2.2"/>`;
+    // Visking bag filled with sucrose solution
+    g += `<path d="M174 134C160 156 160 202 174 218H210C224 202 224 156 210 134Z" fill="#fde68a" stroke="${INK}" stroke-width="2" stroke-dasharray="5 3"/>`;
+    // Capillary tube
+    g += `<rect x="187" y="34" width="10" height="106" fill="#fff" stroke="${INK}" stroke-width="1.8"/>`;
+    g += `<rect x="189" y="${py(h2).toFixed(1)}" width="6" height="${(140 - py(h2)).toFixed(1)}" fill="#f59e0b"/>`;
+    // Start & end meniscus markers
+    g += `<line x1="176" y1="${py(h1).toFixed(1)}" x2="210" y2="${py(h1).toFixed(1)}" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="3 2"/>`;
+    g += T(170, py(h1) + 4, `Start (${h1} mm)`, { size: 11, w: 700, a: 'end', fill: '#1d4ed8' });
+    g += `<line x1="176" y1="${py(h2).toFixed(1)}" x2="210" y2="${py(h2).toFixed(1)}" stroke="#b91c1c" stroke-width="1.8"/>`;
+    g += T(170, py(h2) + 4, `30 min (${h2} mm)`, { size: 11, w: 700, a: 'end', fill: '#b91c1c' });
+    // Labels
+    g += `<line x1="214" y1="178" x2="278" y2="164" stroke="${INK}" stroke-width="1.2"/>` + T(282, 168, 'Visking tubing', { size: 11, w: 700, a: 'start' }) + T(282, 181, '(conc. sucrose)', { size: 10, a: 'start', fill: '#555' });
+    g += `<line x1="248" y1="212" x2="278" y2="218" stroke="${INK}" stroke-width="1.2"/>` + T(282, 222, 'Distilled water', { size: 11, w: 700, a: 'start' });
+    g += T(205, 44, 'Capillary tube', { size: 11, w: 600, a: 'start' });
+    const svg = wrap(W, H, g);
+    return { title: 'Visking tubing osmometer', spec: 'B2.17', kind: 'diagram', svg,
+      q: 'Why did the liquid level in the capillary tube rise over 30 minutes?',
+      o: ['Water moved into the Visking tubing by osmosis down a water potential gradient', 'Sucrose moved out of the Visking tubing by osmosis', 'Water evaporated from the beaker into the tube', 'Air bubbles pushed the sucrose solution up'],
+      x: 'Water molecules pass through the partially permeable Visking membrane from high water concentration outside to lower water concentration inside.' };
+  };
+
+  /* ---------- Food tests test-tube rack (B2.9) ---------- */
+  M.foodtest = r => {
+    const W = 450, H = 235;
+    const tubes = [
+      { id: 'W', reagent: 'Benedict\'s (heated)', col: '#dc2626', lbl: 'Brick-red', pos: 'glucose' },
+      { id: 'X', reagent: 'Iodine solution', col: '#1e1b4b', lbl: 'Blue-black', pos: 'starch' },
+      { id: 'Y', reagent: 'Biuret reagent', col: '#7e22ce', lbl: 'Lilac / purple', pos: 'protein' },
+      { id: 'Z', reagent: 'Benedict\'s (heated)', col: '#38bdf8', lbl: 'Stays blue', pos: 'none' }
+    ];
+    const order = sh(tubes, r);
+    let g = T(225, 22, 'Food test results for four extracts (W, X, Y and Z)', { size: 13, w: 700 });
+    order.forEach((t, i) => {
+      const cx = 64 + i * 106, ty = 58, tw = 34, th = 104;
+      g += `<path d="M${cx - tw / 2} ${ty}V${ty + th - 16}A17 17 0 0 0 ${cx + tw / 2} ${ty + th - 16}V${ty}" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+      g += `<path d="M${cx - tw / 2 + 2} ${ty + 44}V${ty + th - 16}A15 15 0 0 0 ${cx + tw / 2 - 2} ${ty + th - 16}V${ty + 44}Z" fill="${t.col}"/>`;
+      g += T(cx, ty - 8, t.id, { size: 15, w: 700 });
+      g += T(cx, ty + th + 18, t.lbl, { size: 11, w: 700 });
+      g += T(cx, ty + th + 34, t.reagent.split(' ')[0], { size: 10, fill: '#444' });
+    });
+    const svg = wrap(W, H, g);
+    const want = r.pick(order.filter(t => t.pos !== 'none'));
+    return { title: 'Food test results', spec: 'B2.9', kind: 'diagram', svg,
+      q: `Which tube shows a positive result for ${want.pos}?`,
+      o: [want.id, ...order.filter(t => t.id !== want.id).map(t => t.id)],
+      x: `Tube ${want.id} turned ${want.lbl.toLowerCase()} with ${want.reagent}, indicating ${want.pos} is present.` };
+  };
+
   const MAKERS = [
     ['vt', 'P1.8'], ['dt', 'P1.3'], ['forces', 'P1.15'], ['stopping', 'P1.19'], ['fe', 'P1.23'], ['scales', 'P5.4'], ['density', 'P5.3'], ['circuit', 'P2.19'], ['iv', 'P2.9'],
     ['wave', 'P3.3'], ['emspec', 'P3.11'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['sankey', 'P4.4'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
     ['magnet', 'P6.4'], ['motor', 'P6.13'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
-    ['particles', 'C1.1'], ['cool', 'C1.1'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['atom', 'C1.22'], ['ionic', 'C1.40'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
+    ['particles', 'C1.1'], ['cool', 'C1.1'], ['diffusion', 'C1.3'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['atom', 'C1.22'], ['ionic', 'C1.40'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
     ['airO2', 'C2.14'], ['displace', 'C2.16'], ['ph', 'C2.29'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['fraccol', 'C4.8'], ['displayed', 'C4.21'],
-    ['cell', 'B2.2'], ['enzyme', 'B2.11'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['gut', 'B2.27'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['heart', 'B2.65'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
+    ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['gut', 'B2.27'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['heart', 'B2.65'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
     ['flower', 'B3.3'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['bars', '—']];
   /* DG.make(name, hard, seed): seed (a whole number) picks the drawing and the question; leave it out for a random one. The result carries its seed. */
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
