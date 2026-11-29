@@ -76,45 +76,75 @@
       <rect x="584" y="48" width="524" height="22" fill="#00695c"/>
       <text x="846" y="51" text-anchor="middle" font-size="31" font-weight="900" fill="#fff">MULTICELLULAR — MANY CELLS</text>
 
-      <!-- Tissue block of many joined cells + arrows to specialised shapes -->
-      <g transform="translate(612, 110)">
-        <!-- Grid of joined brick-like cells showing "many cells together" -->
-        <rect x="0" y="0" width="168" height="168" rx="14" fill="#ccfbf1" stroke="#00695c" stroke-width="4"/>
-        <g stroke="#00695c" stroke-width="3" fill="#e0f2f1">
-          <rect x="12" y="12" width="46" height="46" rx="6"/><rect x="61" y="12" width="46" height="46" rx="6"/><rect x="110" y="12" width="46" height="46" rx="6"/>
-          <rect x="12" y="61" width="46" height="46" rx="6"/><rect x="61" y="61" width="46" height="46" rx="6"/><rect x="110" y="61" width="46" height="46" rx="6"/>
-          <rect x="12" y="110" width="46" height="46" rx="6"/><rect x="61" y="110" width="46" height="46" rx="6"/><rect x="110" y="110" width="46" height="46" rx="6"/>
-        </g>
-        <g fill="#6a1b9a">
-          <circle cx="35" cy="35" r="7"/><circle cx="84" cy="35" r="7"/><circle cx="133" cy="35" r="7"/>
-          <circle cx="35" cy="84" r="7"/><circle cx="84" cy="84" r="7"/><circle cx="133" cy="84" r="7"/>
-          <circle cx="35" cy="133" r="7"/><circle cx="84" cy="133" r="7"/><circle cx="133" cy="133" r="7"/>
-        </g>
-        <text x="84" y="196" text-anchor="middle" font-size="19" font-weight="800" fill="#00695c">millions joined</text>
+      <!-- Real living multicellular organisms: Human silhouette + Green plant -->
+      <g>
+        <!-- Human figure (soft teal silhouette with crisp dark-teal outline) -->
+        <circle cx="654" cy="112" r="20" fill="#99f6e4" stroke="#00695c" stroke-width="3.5"/>
+        <path d="M654 134 C634 134 622 146 618 164 L610 206 C609 213 617 216 621 209 L630 176 L632 214 L624 282 C623 290 634 292 637 284 L648 232 L660 232 L671 284 C674 292 685 290 684 282 L676 214 L678 176 L687 209 C691 216 699 213 698 206 L690 164 C686 146 674 134 654 134 Z" fill="#99f6e4" stroke="#00695c" stroke-width="3.5" stroke-linejoin="round"/>
+        <!-- Subtle red blood vessel + brain highlight spots for zoom origins -->
+        <circle cx="658" cy="108" r="8" fill="none" stroke="#bf360c" stroke-width="2.6" stroke-dasharray="4 2"/>
+        <circle cx="662" cy="176" r="8" fill="none" stroke="#b71c1c" stroke-width="2.6" stroke-dasharray="4 2"/>
+
+        <!-- Leafy green plant beside human -->
+        <path d="M744 286 Q744 242 744 214" fill="none" stroke="#1b5e20" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Left leaf -->
+        <path d="M744 252 C724 250 712 238 712 222 C728 222 740 234 744 252 Z" fill="#81c784" stroke="#1b5e20" stroke-width="3" stroke-linejoin="round"/>
+        <!-- Right leaf (zoom origin) -->
+        <path d="M744 244 C766 242 782 226 784 206 C764 206 748 220 744 244 Z" fill="#66bb6a" stroke="#1b5e20" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M745 242 Q762 226 778 211" fill="none" stroke="#1b5e20" stroke-width="1.8"/>
+        <!-- Small roots below soil line -->
+        <line x1="712" y1="282" x2="778" y2="282" stroke="#795548" stroke-width="3" stroke-linecap="round"/>
+        <path d="M744 282 Q738 292 731 297 M744 282 Q746 293 744 299 M744 282 Q752 292 759 297" fill="none" stroke="#795548" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="766" cy="224" r="8" fill="none" stroke="#1b5e20" stroke-width="2.6" stroke-dasharray="4 2"/>
+
+        <text x="698" y="320" text-anchor="middle" font-size="18" font-weight="800" fill="#00695c">animals &amp; plants</text>
       </g>
 
-      <!-- Arrow to 3 distinct specialised cell icons -->
-      <path d="M792 194 H830" stroke="#00695c" stroke-width="5" stroke-linecap="round"/>
-      <path d="M824 182 L840 194 L824 206 Z" fill="#00695c"/>
+      <!-- Callout zoom lines from body/plant to 3 magnified microscope lenses -->
+      <line x1="666" y1="108" x2="824" y2="118" stroke="#bf360c" stroke-width="2.6" stroke-dasharray="5 4"/>
+      <line x1="670" y1="176" x2="824" y2="194" stroke="#b71c1c" stroke-width="2.6" stroke-dasharray="5 4"/>
+      <line x1="774" y1="224" x2="824" y2="270" stroke="#1b5e20" stroke-width="2.6" stroke-dasharray="5 4"/>
 
-      <!-- 3 mini specialised cell shapes -->
-      <!-- RBC -->
-      <ellipse cx="902" cy="132" rx="34" ry="26" fill="#e53935" stroke="#7f0000" stroke-width="3.5"/>
-      <ellipse cx="902" cy="132" rx="16" ry="11" fill="#b71c1c"/>
-      <text x="950" y="139" font-size="21" font-weight="800" fill="#222">blood cell</text>
-      <!-- Nerve -->
-      <path d="M862 194 L882 194 Q892 184 904 194 L938 194" stroke="#bf360c" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <circle cx="888" cy="194" r="14" fill="#ffccbc" stroke="#bf360c" stroke-width="3"/>
-      <circle cx="888" cy="194" r="5" fill="#6a1b9a"/>
-      <text x="950" y="201" font-size="21" font-weight="800" fill="#222">nerve cell</text>
-      <!-- Plant leaf cell -->
-      <rect x="868" y="232" width="66" height="44" rx="8" fill="#c8e6c9" stroke="#1b5e20" stroke-width="4"/>
-      <rect x="884" y="242" width="34" height="24" rx="6" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
-      <circle cx="877" cy="242" r="4.5" fill="#1b5e20"/><circle cx="924" cy="264" r="4.5" fill="#1b5e20"/>
-      <text x="950" y="261" font-size="21" font-weight="800" fill="#222">leaf cell</text>
+      <!-- Zoom lens 1: Nerve cell (from brain) -->
+      <g>
+        <circle cx="858" cy="118" r="32" fill="#fff" stroke="#bf360c" stroke-width="3.5"/>
+        <path d="M834 110 L844 118 L833 125 M840 103 L846 114 M841 132 L847 122 M852 118 L884 118" stroke="#bf360c" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <circle cx="848" cy="118" r="9" fill="#ffccbc" stroke="#bf360c" stroke-width="2.4"/>
+        <circle cx="848" cy="118" r="3.5" fill="#6a1b9a"/>
+        <rect x="860" y="113" width="9" height="10" rx="3" fill="#90caf9" stroke="#1565c0" stroke-width="1.6"/>
+        <rect x="871" y="113" width="9" height="10" rx="3" fill="#90caf9" stroke="#1565c0" stroke-width="1.6"/>
+        <text x="902" y="114" font-size="21" font-weight="800" fill="#111">Nerve cell</text>
+        <text x="902" y="136" font-size="17" font-weight="600" fill="#555">carries signals</text>
+      </g>
+
+      <!-- Zoom lens 2: Red blood cells (from circulation) -->
+      <g>
+        <circle cx="858" cy="194" r="32" fill="#fff5f5" stroke="#b71c1c" stroke-width="3.5"/>
+        <ellipse cx="847" cy="187" rx="13" ry="10" fill="#e53935" stroke="#7f0000" stroke-width="2"/>
+        <ellipse cx="847" cy="187" rx="5.5" ry="3.8" fill="#b71c1c"/>
+        <ellipse cx="870" cy="191" rx="13" ry="10" fill="#e53935" stroke="#7f0000" stroke-width="2"/>
+        <ellipse cx="870" cy="191" rx="5.5" ry="3.8" fill="#b71c1c"/>
+        <ellipse cx="857" cy="208" rx="13" ry="9" fill="#ef5350" stroke="#7f0000" stroke-width="2"/>
+        <ellipse cx="857" cy="208" rx="5.5" ry="3.4" fill="#b71c1c"/>
+        <text x="902" y="190" font-size="21" font-weight="800" fill="#111">Blood cells</text>
+        <text x="902" y="212" font-size="17" font-weight="600" fill="#555">carry oxygen</text>
+      </g>
+
+      <!-- Zoom lens 3: Plant leaf cells (from leaf) -->
+      <g>
+        <circle cx="858" cy="270" r="32" fill="#f1f8e9" stroke="#1b5e20" stroke-width="3.5"/>
+        <rect x="836" y="250" width="21" height="39" rx="4" fill="#c8e6c9" stroke="#1b5e20" stroke-width="2.4"/>
+        <rect x="859" y="250" width="21" height="39" rx="4" fill="#c8e6c9" stroke="#1b5e20" stroke-width="2.4"/>
+        <rect x="841" y="257" width="11" height="22" rx="3" fill="#bbdefb" stroke="#1565c0" stroke-width="1.3"/>
+        <rect x="864" y="257" width="11" height="22" rx="3" fill="#bbdefb" stroke="#1565c0" stroke-width="1.3"/>
+        <circle cx="841" cy="254" r="2.6" fill="#1b5e20"/><circle cx="852" cy="283" r="2.6" fill="#1b5e20"/>
+        <circle cx="864" cy="254" r="2.6" fill="#1b5e20"/><circle cx="875" cy="283" r="2.6" fill="#1b5e20"/>
+        <text x="902" y="266" font-size="21" font-weight="800" fill="#111">Leaf cells</text>
+        <text x="902" y="288" font-size="17" font-weight="600" fill="#555">photosynthesis</text>
+      </g>
 
       <!-- Summary strip inside panel -->
-      <text x="846" y="346" text-anchor="middle" font-size="24" font-weight="900" fill="#00695c">Many specialised cells working together</text>
+      <text x="846" y="348" text-anchor="middle" font-size="24" font-weight="900" fill="#00695c">Trillions of specialised cells working together</text>
       <text x="846" y="382" text-anchor="middle" font-size="21" font-weight="600" fill="#444">Each cell type is adapted for one specific job</text>
     </svg>
     <figcaption>Unicellular organisms do everything in one cell; multicellular organisms divide jobs between specialised cells.</figcaption>

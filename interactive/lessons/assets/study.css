@@ -580,50 +580,96 @@ body.mode-all .step-foot{display:none}
   vertical-align:1px;background:#e8f5e9;color:var(--green);border:1px solid #b9dfbd;
 }
 
-/* ---------- Interactive cell-type rolodex switcher (bio.js data-types) ---------- */
+/* ---------- Interactive cell-type Rolodex switcher (bio.js data-types) ---------- */
 .cell-sw{
-  border:1.5px solid #cbd5cb;border-radius:10px;background:#fff;overflow:hidden;
+  position:relative;padding-bottom:14px;
 }
-.cell-sw-bar{
-  display:flex;align-items:center;gap:6px;padding:7px 9px;
-  background:#f4f7f4;border-bottom:1.5px solid #e2e8e2;
-}
-.cell-sw-nav{
-  flex:0 0 auto;width:30px;height:30px;border-radius:7px;
-  border:1.5px solid #9ab09a;background:#fff;color:#111;
-  font:900 18px/1 'Barlow',Arial,sans-serif;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;
-  transition:background .12s,border-color .12s,color .12s;
-}
-.cell-sw-nav:hover{background:#111;border-color:#111;color:#fff}
-.cell-sw-nav:focus-visible,.cell-sw-tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .cell-sw-tabs{
-  display:flex;flex-wrap:wrap;gap:5px;flex:1;justify-content:center;
+  display:flex;flex-wrap:nowrap;gap:3px;padding:0 8px;position:relative;z-index:2;margin-bottom:-2px;overflow-x:auto;
 }
 .cell-sw-tab{
-  padding:4px 10px;border-radius:999px;border:1.5px solid #c5d1c5;
-  background:#fff;color:#333;font:700 12.5px/1.2 'Barlow',Arial,sans-serif;
-  cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s,color .12s;
+  flex:1 1 auto;padding:6px 8px 7px;border-radius:9px 9px 0 0;
+  border:2px solid #b5c6b5;border-bottom:2px solid #1f3b24;
+  background:#e9f1e9;color:#2c4230;
+  font:700 12.5px/1.15 'Barlow',Arial,sans-serif;text-align:center;
+  cursor:pointer;white-space:nowrap;
+  transition:background .12s,color .12s,transform .12s;
 }
-.cell-sw-tab:hover{border-color:var(--acc);color:var(--acc)}
-.cell-sw-tab.active{
-  background:var(--acc);border-color:var(--acc);color:#fff;
+.cell-sw-tab:hover{background:#f5faf5;color:#111}
+.cell-sw-tab.on{
+  background:#fff;color:var(--acc);font-weight:800;
+  border-color:#1f3b24;border-bottom-color:#fff;
+  transform:translateY(-1px);
 }
+.cell-sw-deck{
+  position:relative;perspective:900px;
+}
+/* Stacked Rolodex index cards peeking underneath */
+.cell-sw-deck::before,.cell-sw-deck::after{
+  content:"";position:absolute;left:10px;right:10px;bottom:-6px;height:18px;
+  border-radius:0 0 12px 12px;border:2px solid #9db39e;background:#edf3ed;z-index:0;
+}
+.cell-sw-deck::after{
+  left:20px;right:20px;bottom:-12px;background:#e0ebe0;border-color:#88a189;z-index:-1;
+}
+.cell-sw-card{
+  position:relative;z-index:1;background:#fff;
+  border:2.5px solid #1f3b24;border-radius:12px;
+  box-shadow:0 5px 14px rgba(0,0,0,.1);overflow:hidden;
+  transform-origin:50% 100%;
+}
+.cell-sw-card.flip-next{animation:roloNext .26s ease-out}
+.cell-sw-card.flip-prev{animation:roloPrev .26s ease-out}
+@keyframes roloNext{0%{transform:rotateX(-24deg) scale(.98);opacity:.65}100%{transform:rotateX(0) scale(1);opacity:1}}
+@keyframes roloPrev{0%{transform:rotateX(24deg) scale(.98);opacity:.65}100%{transform:rotateX(0) scale(1);opacity:1}}
+.cell-sw-stage{
+  display:flex;align-items:center;gap:6px;padding:10px 8px 6px;min-height:205px;
+}
+.cell-sw-nav{
+  flex:0 0 auto;width:44px;height:74px;border-radius:10px;
+  border:2px solid #1f3b24;background:#f4f8f4;color:#1f3b24;
+  font:900 32px/1 'Barlow',Arial,sans-serif;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 0 #1f3b24;transition:background .12s,color .12s,transform .1s;
+}
+.cell-sw-nav.next{background:var(--acc);color:#fff;border-color:#111;box-shadow:0 2px 0 #111}
+.cell-sw-nav:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.cell-sw-nav:active{transform:translateY(1px);box-shadow:none}
+.cell-sw-nav:focus-visible,.cell-sw-tab:focus-visible,.cell-sw-nextbtn:focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
 .cell-sw-svg{
-  padding:10px 10px 6px;display:flex;align-items:center;justify-content:center;
-  min-height:190px;
+  flex:1;min-width:0;display:flex;align-items:center;justify-content:center;
 }
-.cell-sw-svg svg{width:100%;height:auto;max-height:240px;display:block}
+.cell-sw-svg svg{width:100%;height:auto;max-height:235px;display:block}
+.cell-sw-foot{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:9px 12px 12px;border-top:1.5px solid #e2ebe2;background:#f8fbf8;
+}
+.cell-sw-count{
+  flex:none;padding:2px 8px;border-radius:999px;background:#1f3b24;color:#fff;
+  font:800 12px/1.4 'Barlow',Arial,sans-serif;letter-spacing:.3px;
+}
 .cell-sw-note{
-  margin:0;padding:8px 12px;border-top:1px solid #e5ece5;
-  background:#fafcfa;font:600 13px/1.4 'Barlow',Arial,sans-serif;color:#333;
-  text-align:center;
+  flex:1;min-width:160px;font:600 13.5px/1.35 'Barlow',Arial,sans-serif;color:#222;
 }
-.cell-sw-note:empty{display:none}
+.cell-sw-nextbtn{
+  flex:none;padding:7px 14px;border-radius:8px;border:2px solid #111;
+  background:var(--acc);color:#fff;font:800 13.5px/1.15 'Barlow',Arial,sans-serif;
+  cursor:pointer;box-shadow:0 2px 0 #111;transition:transform .1s,filter .12s;
+}
+.cell-sw-nextbtn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.cell-sw-nextbtn:active{transform:translateY(1px);box-shadow:none}
+/* Subtle Rolodex spindle notches along bottom edge */
+.cell-sw-rings{
+  display:flex;justify-content:center;gap:88px;height:8px;background:#f8fbf8;padding-bottom:3px;
+}
+.cell-sw-rings i{
+  display:block;width:22px;height:8px;border-radius:6px 6px 0 0;
+  border:2px solid #9db39e;border-bottom:0;background:#d6e2d6;
+}
 
 /* ---------- print: always print all steps cleanly ---------- */
 @media print{
-  .study-nav,.step-foot,.micro-check button,.dq-bar,.q-next-row,.score-bar .q-toggle,.cell-sw-nav{display:none!important}
+  .study-nav,.step-foot,.micro-check button,.dq-bar,.q-next-row,.score-bar .q-toggle,.cell-sw-nav,.cell-sw-nextbtn{display:none!important}
   .q.q-locked{display:block!important}
   body.mode-steps .wrap > section.step{display:block!important;box-shadow:none;page-break-inside:avoid}
   body{background:#fff}
