@@ -105,6 +105,14 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
 
 .kbdbar{background:#111;border-top:1px solid #2b2b2b;padding:5px 14px;font:600 12px/1 'Barlow',sans-serif;color:#888;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;flex:none}
 .kbdbar kbd{background:#262626;border:1px solid #444;border-radius:3px;padding:1px 5px;color:#ddd;font-family:inherit}
+@media(max-width:700px){
+  .topbar{padding:6px 8px;gap:6px}
+  .topbar .tbtn{padding:6px 9px;font-size:13px}
+  .topbar .ltitle{font-size:14.5px}
+  .topbar .counter{font-size:13.5px;min-width:80px}
+  .phead{padding:5px 9px;font-size:12px}
+  .split{gap:6px;padding:6px}
+}
 </style>
 </head>
 <body>
@@ -159,8 +167,8 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
     </div>
   </div>
   <div class="kbdbar">
-    <span>Unchanged slides are hidden · only altered, added, or removed slides are shown</span>
-    <span><kbd>←</kbd> <kbd>→</kbd> or <kbd>Space</kbd> step through changes · <kbd>Esc</kbd> back to list</span>
+    <span>Tap right/left or swipe any slide to skip straight to next/previous (no animations)</span>
+    <span><kbd>←</kbd> <kbd>→</kbd> or <kbd>Space</kbd> step · <kbd>Esc</kbd> back to list</span>
   </div>
 </div>
 
@@ -264,7 +272,8 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
 ${extraCss}
 .dbar, .pbtn, .rvbtn, #rvPanel, #rvPop { display: none !important; }
 body.pm, body.pm #deck { background: #141414 !important; }
-.ps.tslide > .tbg { animation: none !important; }
+*, *::before, *::after { animation: none !important; transition: none !important; }
+html, body, #deck, #stageWrap, #stage { touch-action: pan-y; cursor: pointer; }
 </style>
 </head>
 <body class="subj-${esc(lesson.subject)}" data-deck-ui="v2">
@@ -272,6 +281,35 @@ body.pm, body.pm #deck { background: #141414 !important; }
 ${scriptTags}
 <script src="/interactive/lessons/assets/lesson.js"><\/script>
 <script>
+(function(){
+  var sx = null, sy = null, moved = false, lastTouchNav = 0;
+  function nav(dir){ parent.postMessage({ type: 'cmp-nav', dir: dir }, '*'); }
+  document.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) { sx = sy = null; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false;
+  }, { capture: true, passive: true });
+  document.addEventListener('touchmove', function(e){
+    if (sx === null || e.touches.length !== 1) return;
+    if (Math.abs(e.touches[0].clientX - sx) > 12 || Math.abs(e.touches[0].clientY - sy) > 12) moved = true;
+  }, { capture: true, passive: true });
+  document.addEventListener('touchend', function(e){
+    if (sx === null || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = sy = null;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      e.stopImmediatePropagation();
+      lastTouchNav = Date.now();
+      nav(dx < 0 ? 1 : -1);
+    }
+  }, true);
+  document.addEventListener('click', function(e){
+    if (Date.now() - lastTouchNav < 450 || moved) { moved = false; return; }
+    if (e.target && e.target.closest && e.target.closest('button,input,select,textarea,a,canvas,.nonav,.rcard')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    nav(e.clientX < window.innerWidth * 0.25 ? -1 : 1);
+  }, true);
+})();
 window.addEventListener('load', function(){
   if (window.Lesson && Lesson.deck) {
     Lesson.deck.enter();
@@ -348,7 +386,7 @@ window.addEventListener('load', function(){
 
     document.querySelectorAll('#slideStrip .chip').forEach((c, i) => {
       c.classList.toggle('on', i === slideIdx);
-      if (i === slideIdx) c.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      if (i === slideIdx) c.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
     });
 
     const lbl = activeLesson.beforeLabel || baseLbl;
@@ -406,15 +444,28 @@ window.addEventListener('load', function(){
     if (location.hash) history.replaceState(null, '', location.pathname);
   }
 
+  let lastNavAt = 0;
+  function stepSlide(dir) {
+    if (!activeLesson) return;
+    const now = Date.now();
+    if (now - lastNavAt < 140) return;
+    lastNavAt = now;
+    const next = slideIdx + (dir > 0 ? 1 : -1);
+    if (next >= 0 && next < visibleSlides.length) {
+      slideIdx = next;
+      renderSlide();
+    }
+  }
+
   document.getElementById('btnBack').onclick = closeCompare;
-  document.getElementById('btnPrev').onclick = () => { if (slideIdx > 0) { slideIdx--; renderSlide(); } };
-  document.getElementById('btnNext').onclick = () => { if (slideIdx < visibleSlides.length - 1) { slideIdx++; renderSlide(); } };
+  document.getElementById('btnPrev').onclick = () => stepSlide(-1);
+  document.getElementById('btnNext').onclick = () => stepSlide(1);
   document.getElementById('chkMoved').onchange = () => refreshVisibleSlides(visibleSlides[slideIdx]);
 
   function handleKey(key) {
     if (!activeLesson) return;
-    if (key === 'ArrowRight' || key === ' ') { if (slideIdx < visibleSlides.length - 1) { slideIdx++; renderSlide(); } }
-    else if (key === 'ArrowLeft') { if (slideIdx > 0) { slideIdx--; renderSlide(); } }
+    if (key === 'ArrowRight' || key === ' ') stepSlide(1);
+    else if (key === 'ArrowLeft') stepSlide(-1);
     else if (key === 'Escape') closeCompare();
   }
   document.addEventListener('keydown', e => {
@@ -422,8 +473,39 @@ window.addEventListener('load', function(){
     if (['ArrowLeft', 'ArrowRight', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); handleKey(e.key); }
   });
   window.addEventListener('message', e => {
-    if (e.data && e.data.type === 'cmp-key') handleKey(e.data.key);
+    if (!e.data) return;
+    if (e.data.type === 'cmp-key') handleKey(e.data.key);
+    else if (e.data.type === 'cmp-nav') stepSlide(e.data.dir);
   });
+
+  // Also support swipe & tap directly on empty panes / split area outside iframes
+  (function () {
+    const split = document.querySelector('.split');
+    let sx = null, sy = null, moved = false, lastTouchNav = 0;
+    split.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) { sx = sy = null; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false;
+    }, { passive: true });
+    split.addEventListener('touchmove', e => {
+      if (sx === null || e.touches.length !== 1) return;
+      if (Math.abs(e.touches[0].clientX - sx) > 12 || Math.abs(e.touches[0].clientY - sy) > 12) moved = true;
+    }, { passive: true });
+    split.addEventListener('touchend', e => {
+      if (sx === null || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = sy = null;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        lastTouchNav = Date.now();
+        stepSlide(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+    split.addEventListener('click', e => {
+      if (Date.now() - lastTouchNav < 450 || moved) { moved = false; return; }
+      if (e.target.closest('button,a,input,select,.phead')) return;
+      const r = split.getBoundingClientRect();
+      stepSlide((e.clientX - r.left) < r.width * 0.25 ? -1 : 1);
+    });
+  })();
 
   function syncRoute() {
     const id = decodeURIComponent(location.hash.replace(/^#/, ''));
