@@ -104,20 +104,28 @@ SMALL_MOLS = [
     ("ch3cooh",             176,      "Ethanoic acid (CH3COOH)", "chem"),
 ]
 
-# (slug, pdb_id, human_title)
+# (slug, pdb_id, human_title, rotate_deg_ccw)
 PDB_PROTEINS = [
-    ("haemoglobin",  "4hhb", "Haemoglobin (4HHB)"),
-    ("amylase",      "1smd", "Salivary amylase (1SMD)"),
-    ("antibody",     "1igt", "IgG antibody (1IGT)"),
-    ("insulin",      "4ins", "Insulin (4INS)"),
-    ("collagen",     "1bkv", "Collagen triple helix (1BKV)"),
-    ("keratin",      "3tnu", "Keratin coiled-coil (3TNU)"),
-    ("catalase",     "1dgf", "Catalase enzyme (1DGF)"),
-    ("rubisco",      "8ruc", "RuBisCO enzyme (8RUC)"),
-    ("gfp",          "1ema", "Green fluorescent protein (1EMA)"),
-    ("aquaporin",    "1j4n", "Aquaporin water channel (1J4N)"),
-    ("myoglobin",    "1mbn", "Myoglobin (1MBN)"),
-    ("atp_synthase", "6zpo", "ATP synthase (6ZPO)"),
+    ("haemoglobin",  "4hhb", "Haemoglobin (4HHB)", 0),
+    ("amylase",      "1smd", "Salivary amylase (1SMD)", 0),
+    ("antibody",     "1igt", "IgG antibody (1IGT)", 0),
+    ("insulin",      "4ins", "Insulin (4INS)", 0),
+    ("collagen",     "1bkv", "Collagen triple helix (1BKV)", 0),
+    ("keratin",      "3tnu", "Keratin coiled-coil (3TNU)", 0),
+    ("catalase",     "1dgf", "Catalase enzyme (1DGF)", 0),
+    ("rubisco",      "8ruc", "RuBisCO enzyme (8RUC)", 0),
+    ("gfp",          "1ema", "Green fluorescent protein (1EMA)", 0),
+    ("aquaporin",    "1j4n", "Aquaporin water channel (1J4N)", 0),
+    ("myoglobin",    "1mbn", "Myoglobin (1MBN)", 0),
+    ("atp_synthase", "6zpo", "ATP synthase (6ZPO)", 0),
+    # --- Additional IGCSE named enzymes & blood proteins + iconic cellular machines ---
+    ("pepsin",       "4pep", "Pepsin stomach protease (4PEP)", 0),
+    ("trypsin",      "2ptn", "Trypsin gut protease (2PTN)", 0),
+    ("lipase",       "1lpa", "Pancreatic lipase (1LPA)", 0),
+    ("maltase",      "2qm8", "Maltase enzyme (2QM8)", 0),
+    ("fibrinogen",   "3ghg", "Fibrinogen blood-clotting fibre (3GHG)", 0),
+    ("kinesin",      "3kin", "Kinesin walking motor protein (3KIN)", 0),
+    ("groel_groes",  "1aon", "GroEL-GroES chaperonin bucket (1AON)", -90),
 ]
 
 
@@ -290,7 +298,263 @@ def render_svg(atoms, bonds, title: str, uid: str, w: int = 480, h: int = 300, p
     )
 
 
-def strip_pdbe_axes_and_crop(img: Image.Image, target_w: int = 720, target_h: int = 560) -> Image.Image:
+def orient_ring_horizontal(atoms, c4_idx: int, c1_idx: int, o5_idx: int):
+    """Orient a pyranose ring so C4->C1 lies along +X and O5 sits above (+Y in 3D -> up in SVG)."""
+    def sub(a, b):
+        return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+    def dot(a, b):
+        return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]
+    def cross(a, b):
+        return (a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0])
+    def norm(v):
+        L = math.sqrt(dot(v, v)) or 1.0
+        return (v[0]/L, v[1]/L, v[2]/L)
+
+    n = len(atoms)
+    cx = sum(a[0] for a in atoms) / n
+    cy = sum(a[1] for a in atoms) / n
+    cz = sum(a[2] for a in atoms) / n
+
+    u = norm(sub(atoms[c1_idx], atoms[c4_idx]))
+    mid = tuple(0.5 * (atoms[c1_idx][k] + atoms[c4_idx][k]) for k in range(3))
+    v_raw = sub(atoms[o5_idx], mid)
+    proj = dot(v_raw, u)
+    v = norm((v_raw[0] - proj*u[0], v_raw[1] - proj*u[1], v_raw[2] - proj*u[2]))
+    w = norm(cross(u, v))
+
+    # Gentle 3D chair tilt so the ring + substituents read clearly in 3D
+    t1, t2 = math.radians(18), math.radians(8)
+    out = []
+    for a in atoms:
+        p = (a[0] - cx, a[1] - cy, a[2] - cz)
+        rx, ry, rz = dot(p, u), dot(p, v), dot(p, w)
+        ry2 = ry * math.cos(t1) - rz * math.sin(t1)
+        rz2 = ry * math.sin(t1) + rz * math.cos(t1)
+        rx3 = rx * math.cos(t2) + rz2 * math.sin(t2)
+        rz3 = -rx * math.sin(t2) + rz2 * math.cos(t2)
+        out.append((rx3, -ry2, rz3, a[3]))
+    return out
+
+
+def render_polymer_context(atoms, bonds, c4_idx: int, c1_idx: int, o5_idx: int, mode: str, title: str, uid: str) -> str:
+    """Render a bold 3D CPK carbohydrate unit emerging from a faded massive polymer structure."""
+    W, H = 760, 250
+    base_pts = orient_ring_horizontal(atoms, c4_idx, c1_idx, o5_idx)
+
+    els = sorted(set(a[3] for a in atoms) | {"O"})
+    defs = [
+        f'<radialGradient id="halo_{uid}" cx="50%" cy="50%" r="50%">'
+        f'<stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>'
+        f'<stop offset="58%" stop-color="#ffffff" stop-opacity="0.86"/>'
+        f'<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>'
+        f"</radialGradient>"
+    ]
+    for el in els:
+        mid, hi, dk, _ = CPK.get(el, ("#9c27b0", "#d05ce3", "#6a0080", 0.7))
+        defs.append(
+            f'<radialGradient id="p_{uid}_{el}" cx="33%" cy="28%" r="68%">'
+            f'<stop offset="0%" stop-color="{hi}"/>'
+            f'<stop offset="52%" stop-color="{mid}"/>'
+            f'<stop offset="100%" stop-color="{dk}"/>'
+            f"</radialGradient>"
+        )
+
+    def draw_unit(cx, cy, scale, angle_deg=0.0, flip_y=False, opacity=1.0, is_hero=False):
+        ang = math.radians(angle_deg)
+        ca, sa = math.cos(ang), math.sin(ang)
+        pts2 = []
+        for x, y, z, el in base_pts:
+            yy = -y if flip_y else y
+            rx = x * ca - yy * sa
+            ry = x * sa + yy * ca
+            pts2.append((cx + rx * scale, cy + ry * scale, z, el))
+        zs = [p[2] for p in pts2]
+        zmin, zmax = min(zs), max(zs)
+        zspan = max(zmax - zmin, 1e-4)
+        r_unit = scale * (0.44 if is_hero else 0.42)
+        bond_w = max(2.2, r_unit * (0.28 if is_hero else 0.26))
+
+        items = []
+        for a1, a2, order in bonds:
+            x1, y1, z1, _ = pts2[a1]
+            x2, y2, z2, _ = pts2[a2]
+            zm = (z1 + z2) / 2.0 - 0.05
+            dx, dy = x2 - x1, y2 - y1
+            L = math.hypot(dx, dy) or 1.0
+            nx, ny = -dy / L, dx / L
+            offs = [0.0] if order == 1 else ([-bond_w * 0.75, bond_w * 0.75] if order == 2 else [-bond_w, 0.0, bond_w])
+            seg = []
+            for o in offs:
+                seg.append(
+                    f'<line x1="{x1 + nx*o:.1f}" y1="{y1 + ny*o:.1f}" x2="{x2 + nx*o:.1f}" y2="{y2 + ny*o:.1f}" '
+                    f'stroke="#232830" stroke-width="{bond_w + (2.0 if is_hero else 1.4):.1f}" stroke-linecap="round"/>'
+                )
+                seg.append(
+                    f'<line x1="{x1 + nx*o:.1f}" y1="{y1 + ny*o:.1f}" x2="{x2 + nx*o:.1f}" y2="{y2 + ny*o:.1f}" '
+                    f'stroke="#dde2e9" stroke-width="{bond_w:.1f}" stroke-linecap="round"/>'
+                )
+            items.append((zm, "".join(seg)))
+
+        for x, y, z, el in pts2:
+            _, _, _, rfac = CPK.get(el, ("#9c27b0", "#d05ce3", "#6a0080", 0.7))
+            depth_k = 0.91 + 0.16 * ((z - zmin) / zspan)
+            rad = r_unit * rfac * depth_k
+            sw = 1.9 if is_hero else 1.15
+            items.append(
+                (z, f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rad:.1f}" fill="url(#p_{uid}_{el})" stroke="#1f2937" stroke-width="{sw}"/>')
+            )
+        items.sort(key=lambda t: t[0])
+        body = "".join(it[1] for it in items)
+        if opacity < 0.99:
+            return f'<g opacity="{opacity:.2f}">{body}</g>'
+        return f"<g>{body}</g>"
+
+    def bridge(p1, p2, opacity=0.35, w=5.0, accent_o=False):
+        mx, my = (p1[0] + p2[0]) / 2.0, (p1[1] + p2[1]) / 2.0
+        out = [
+            f'<g opacity="{opacity:.2f}">'
+            f'<line x1="{p1[0]:.1f}" y1="{p1[1]:.1f}" x2="{p2[0]:.1f}" y2="{p2[1]:.1f}" stroke="#232830" stroke-width="{w+2.0:.1f}" stroke-linecap="round"/>'
+            f'<line x1="{p1[0]:.1f}" y1="{p1[1]:.1f}" x2="{p2[0]:.1f}" y2="{p2[1]:.1f}" stroke="#dde2e9" stroke-width="{w:.1f}" stroke-linecap="round"/>'
+        ]
+        if accent_o:
+            out.append(f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="{w*1.35:.1f}" fill="url(#p_{uid}_O)" stroke="#1f2937" stroke-width="1.5"/>')
+        out.append("</g>")
+        return "".join(out)
+
+    layers = []
+
+    if mode == "starch":
+        # Massive helical coil sweeping full-width across 760x250: faded back loops + faded front loops + bold hero centre
+        layers.append(
+            '<path d="M-15,186 C65,30 185,30 250,126 C315,222 445,222 510,126 C575,30 695,30 775,182" '
+            'fill="none" stroke="#e65100" stroke-width="14" stroke-linecap="round" opacity="0.09"/>'
+        )
+        # Back-side coil turns (deep faded)
+        back_nodes = [
+            (72, 62, -24, 16.5, 0.15),
+            (164, 58, 22, 16.5, 0.16),
+            (256, 118, 40, 16.5, 0.15),
+            (504, 118, -40, 16.5, 0.15),
+            (596, 58, -22, 16.5, 0.16),
+            (688, 62, 24, 16.5, 0.15),
+        ]
+        for i in range(len(back_nodes) - 1):
+            if i == 2:
+                continue
+            layers.append(bridge((back_nodes[i][0], back_nodes[i][1]), (back_nodes[i+1][0], back_nodes[i+1][1]), opacity=0.15, w=3.6))
+        for cx, cy, ang, sc, op in back_nodes:
+            layers.append(draw_unit(cx, cy, sc, ang, False, op, False))
+
+        # Front sweeping coil arc passing right through hero centre (380, 134)
+        front_left = [
+            (24, 184, -34, 18.0, 0.17),
+            (120, 152, -18, 19.5, 0.23),
+            (236, 146, -6, 21.0, 0.30),
+        ]
+        front_right = [
+            (524, 146, 6, 21.0, 0.30),
+            (640, 152, 18, 19.5, 0.23),
+            (736, 184, 34, 18.0, 0.17),
+        ]
+        arc_pts = [(n[0], n[1]) for n in front_left] + [(380, 134)] + [(n[0], n[1]) for n in front_right]
+        for i in range(len(arc_pts) - 1):
+            is_near = i in (2, 3)
+            layers.append(bridge(arc_pts[i], arc_pts[i+1], opacity=(0.55 if is_near else 0.24), w=(4.8 if is_near else 3.8), accent_o=is_near))
+        for cx, cy, ang, sc, op in front_left + front_right:
+            layers.append(draw_unit(cx, cy, sc, ang, False, op, False))
+
+        # Soft separation halo + HERO glucose unit standing boldly out of the coil
+        layers.append(f'<ellipse cx="380" cy="134" rx="116" ry="82" fill="url(#halo_{uid})"/>')
+        layers.append(bridge((294, 141), (325, 137), opacity=0.94, w=5.4, accent_o=True))
+        layers.append(bridge((435, 137), (466, 141), opacity=0.94, w=5.4, accent_o=True))
+        layers.append(draw_unit(380, 134, 28.0, 0.0, False, 1.0, True))
+
+    elif mode == "glycogen":
+        # Heavily branched tree of alpha-glucose across 760x250
+        layers.append(
+            '<path d="M0,180 Q380,164 760,182 M235,170 Q278,94 342,38 M380,162 Q462,92 568,42 M512,168 Q604,124 720,96 M195,172 Q125,104 52,66" '
+            'fill="none" stroke="#c0611b" stroke-width="10" stroke-linecap="round" opacity="0.09"/>'
+        )
+        outer = [
+            (58, 66, 32, 15.5, 0.15), (150, 114, 30, 16.5, 0.20),
+            (262, 94, -44, 16.0, 0.18), (332, 40, -38, 15.0, 0.14),
+            (468, 96, -34, 19.5, 0.29), (566, 50, -24, 17.5, 0.21), (664, 36, -12, 15.5, 0.15),
+            (614, 126, -20, 16.5, 0.18), (710, 102, -14, 15.0, 0.14),
+            (278, 222, 22, 15.5, 0.15), (484, 222, -22, 15.5, 0.15),
+        ]
+        trunk = [
+            (38, 182, -8, 16.5, 0.16),
+            (140, 174, -5, 18.5, 0.23),
+            (244, 168, -2, 20.5, 0.29),
+            (516, 168, 3, 20.5, 0.29),
+            (620, 174, 5, 18.5, 0.23),
+            (722, 182, 8, 16.5, 0.16),
+        ]
+        edges = [
+            ((38, 182), (140, 174), 0.19), ((140, 174), (244, 168), 0.26),
+            ((516, 168), (620, 174), 0.26), ((620, 174), (722, 182), 0.19),
+            ((140, 174), (150, 114), 0.20), ((150, 114), (58, 66), 0.15),
+            ((244, 168), (262, 94), 0.19), ((262, 94), (332, 40), 0.15),
+            ((468, 96), (566, 50), 0.24), ((566, 50), (664, 36), 0.17),
+            ((516, 168), (614, 126), 0.19), ((614, 126), (710, 102), 0.15),
+            ((244, 168), (278, 222), 0.16), ((516, 168), (484, 222), 0.16),
+        ]
+        for a, b, op in edges:
+            layers.append(bridge(a, b, opacity=op, w=3.6))
+        for cx, cy, ang, sc, op in outer + trunk:
+            layers.append(draw_unit(cx, cy, sc, ang, False, op, False))
+
+        layers.append(f'<ellipse cx="380" cy="158" rx="112" ry="78" fill="url(#halo_{uid})"/>')
+        layers.append(bridge((296, 164), (326, 161), opacity=0.94, w=5.2, accent_o=True))
+        layers.append(bridge((434, 161), (464, 164), opacity=0.94, w=5.2, accent_o=True))
+        layers.append(bridge((408, 118), (438, 104), opacity=0.94, w=5.2, accent_o=True))
+        layers.append(draw_unit(380, 158, 27.0, 0.0, False, 1.0, True))
+
+    elif mode in ("cellulose", "chitin"):
+        is_chitin = mode == "chitin"
+        accent = "#6a1b9a" if is_chitin else "#5a7d1f"
+        for yband in (42, 125, 208):
+            layers.append(f'<line x1="0" y1="{yband}" x2="{W}" y2="{yband}" stroke="{accent}" stroke-width="10" opacity="0.06"/>')
+        for hx in (96, 238, 380, 522, 664):
+            layers.append(
+                f'<line x1="{hx}" y1="70" x2="{hx}" y2="96" stroke="{accent}" stroke-width="3" stroke-dasharray="5 5" opacity="0.28"/>'
+                f'<line x1="{hx}" y1="154" x2="{hx}" y2="180" stroke="{accent}" stroke-width="3" stroke-dasharray="5 5" opacity="0.28"/>'
+            )
+
+        xs_outer = [44, 178, 312, 448, 582, 716]
+        sc_outer = 14.5 if is_chitin else 17.0
+        for row_idx, ry in enumerate((42, 208)):
+            for i in range(len(xs_outer) - 1):
+                layers.append(bridge((xs_outer[i], ry), (xs_outer[i+1], ry), opacity=0.17, w=3.2))
+            for i, x in enumerate(xs_outer):
+                layers.append(draw_unit(x, ry, sc_outer, 0.0, ((i + row_idx) % 2 == 1), 0.18, False))
+
+        xs_mid_l = [(54, 0.19), (206, 0.30)]
+        xs_mid_r = [(554, 0.30), (706, 0.19)]
+        sc_mid = 17.5 if is_chitin else 20.5
+        layers.append(bridge((54, 125), (206, 125), opacity=0.25, w=3.8))
+        layers.append(bridge((554, 125), (706, 125), opacity=0.25, w=3.8))
+        for idx, (x, op) in enumerate(xs_mid_l):
+            layers.append(draw_unit(x, 125, sc_mid, 0.0, (idx % 2 == 1), op, False))
+        for idx, (x, op) in enumerate(xs_mid_r):
+            layers.append(draw_unit(x, 125, sc_mid, 0.0, (idx % 2 == 0), op, False))
+
+        layers.append(f'<ellipse cx="380" cy="125" rx="124" ry="72" fill="url(#halo_{uid})"/>')
+        layers.append(bridge((276, 125), (320, 125), opacity=0.94, w=5.2, accent_o=True))
+        layers.append(bridge((440, 125), (484, 125), opacity=0.94, w=5.2, accent_o=True))
+        layers.append(draw_unit(380, 125, (23.5 if is_chitin else 27.5), 0.0, False, 1.0, True))
+
+    safe_title = title.replace("&", "&amp;").replace("<", "&lt;")
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{safe_title}">'
+        f"<title>{safe_title}</title>"
+        f'<defs>{"".join(defs)}</defs>'
+        + "".join(layers)
+        + "</svg>"
+    )
+
+
+def strip_pdbe_axes_and_crop(img: Image.Image, target_w: int = 720, target_h: int = 560, rotate_deg: int = 0) -> Image.Image:
     """Remove the isolated bottom-left XYZ axes gizmo from PDBe 800x800 PNGs and tightly frame the protein."""
     im = img.convert("RGBA")
     W, H = im.size
@@ -328,6 +592,11 @@ def strip_pdbe_axes_and_crop(img: Image.Image, target_w: int = 720, target_h: in
     bbox = im.getbbox()
     if bbox:
         im = im.crop(bbox)
+    if rotate_deg:
+        im = im.rotate(rotate_deg, expand=True, resample=Image.Resampling.BICUBIC)
+        bbox2 = im.getbbox()
+        if bbox2:
+            im = im.crop(bbox2)
     cw, ch = im.size
     pad = 24
     scale = min((target_w - 2 * pad) / max(cw, 1), (target_h - 2 * pad) / max(ch, 1))
@@ -341,7 +610,7 @@ def strip_pdbe_axes_and_crop(img: Image.Image, target_w: int = 720, target_h: in
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="Rebuild existing files")
-    ap.add_argument("--only", choices=["all", "bio", "chem", "pdb"], default="all")
+    ap.add_argument("--only", choices=["all", "bio", "chem", "pdb", "poly"], default="all")
     args = ap.parse_args()
 
     OUT_SVG.mkdir(parents=True, exist_ok=True)
@@ -366,9 +635,30 @@ def main() -> int:
             dest.write_text(svg, encoding="utf-8")
             print(f"SVG  {slug:22s} cid={cid:<9d} atoms={len(atoms):2d} ({len(svg)} B)")
 
+    if args.only in ("all", "bio", "poly"):
+        # Contextual carbohydrate polymer SVGs: 1 bold monomer emerging from faded massive structure
+        poly_specs = [
+            ("starch_context",    5793,  6, 10, 0, "starch",    "Starch (amylose): bold glucose unit in a coiled helical chain"),
+            ("glycogen_context",  5793,  6, 10, 0, "glycogen",  "Glycogen: bold glucose unit at a branch hub of a branched network"),
+            ("cellulose_context", 5793,  6, 10, 0, "cellulose", "Cellulose: bold glucose unit in straight parallel stacked fibres"),
+            ("chitin_context",    24139, 9, 11, 0, "chitin",    "Chitin: bold N-acetylglucosamine unit in straight parallel fibres"),
+        ]
+        cache = {}
+        for slug, cid, c4, c1, o5, mode, title in poly_specs:
+            dest = OUT_SVG / f"{slug}.svg"
+            if dest.exists() and not args.force:
+                continue
+            if cid not in cache:
+                txt = fetch(f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{cid}/SDF?record_type=3d").decode("utf-8")
+                cache[cid] = parse_sdf(txt)
+            atoms, bonds = cache[cid]
+            svg = render_polymer_context(atoms, bonds, c4, c1, o5, mode, title, slug)
+            dest.write_text(svg, encoding="utf-8")
+            print(f"POLY {slug:22s} mode={mode:10s} ({len(svg)} B)")
+
     if args.only in ("all", "bio", "pdb"):
         import io
-        for slug, pdb, title in PDB_PROTEINS:
+        for slug, pdb, title, rot in PDB_PROTEINS:
             dest = OUT_PDB / f"{slug}.webp"
             if dest.exists() and not args.force:
                 continue
@@ -386,7 +676,7 @@ def main() -> int:
                 print(f"ERR  {slug} ({pdb})", file=sys.stderr)
                 continue
             im = Image.open(io.BytesIO(data))
-            clean = strip_pdbe_axes_and_crop(im)
+            clean = strip_pdbe_axes_and_crop(im, rotate_deg=rot)
             clean.save(dest, "WEBP", quality=90, method=6)
             print(f"PDB  {slug:14s} ({pdb}) -> {dest.stat().st_size} B")
 
