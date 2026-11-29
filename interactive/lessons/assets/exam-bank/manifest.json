@@ -1,14 +1,68 @@
 {
-  "version": "1.0",
-  "updated": "2026-11-28",
-  "note": "100% original, synthetic Edexcel-style exam questions and mark schemes for Cakebread Science Class Slides and Revision Notes. All diagrams are rendered live by diagrams.js (DG).",
+  "version": "1.1",
+  "updated": "2026-11-29",
+  "note": "100% original, synthetic Edexcel-style exam questions and mark schemes for Cakebread Science Class Slides, Revision Notes, and Worksheets. All diagrams are rendered live by diagrams.js (DG).",
   "topics": [
+    {
+      "code": "B1",
+      "subject": "biology",
+      "title": "Living organisms",
+      "spec": "B1.1–B1.4",
+      "file": "B1.json",
+      "questions": 3,
+      "marks": 14
+    },
+    {
+      "code": "B2a",
+      "subject": "biology",
+      "title": "Level of organisation",
+      "spec": "B2.1",
+      "file": "B2a.json",
+      "questions": 2,
+      "marks": 9
+    },
+    {
+      "code": "B2b",
+      "subject": "biology",
+      "title": "Cell structure",
+      "spec": "B2.2–B2.4",
+      "file": "B2b.json",
+      "questions": 2,
+      "marks": 10
+    },
+    {
+      "code": "B2c",
+      "subject": "biology",
+      "title": "Biological molecules & enzymes",
+      "spec": "B2.7–B2.13",
+      "file": "B2c.json",
+      "questions": 3,
+      "marks": 15
+    },
+    {
+      "code": "B2d",
+      "subject": "biology",
+      "title": "Movement of substances into and out of cells",
+      "spec": "B2.15–B2.17",
+      "file": "B2d.json",
+      "questions": 3,
+      "marks": 14
+    },
     {
       "code": "B2f",
       "subject": "biology",
       "title": "Respiration",
       "spec": "B2.34–B2.39",
       "file": "B2f.json",
+      "questions": 3,
+      "marks": 14
+    },
+    {
+      "code": "C1a",
+      "subject": "chemistry",
+      "title": "States of matter",
+      "spec": "C1.1–C1.4",
+      "file": "C1a.json",
       "questions": 3,
       "marks": 14
     },

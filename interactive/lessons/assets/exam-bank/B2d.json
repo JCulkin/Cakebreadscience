@@ -1,0 +1,181 @@
+{
+  "topic": "B2d",
+  "subject": "biology",
+  "title": "Movement of substances into and out of cells",
+  "spec": "B2.15–B2.17",
+  "questions": [
+    {
+      "id": "B2d-01",
+      "title": "Osmosis in plant tissue cylinders",
+      "spec": ["B2.15", "B2.17"],
+      "sa": false,
+      "level": "core",
+      "marks": 6,
+      "stimulus": "A student cuts identical cylinders of beetroot, blots them dry, records their initial mass, and places them into sugar solutions of different concentrations for 45 minutes. The graph shows the percentage change in mass.",
+      "diagram": {
+        "source": "dg",
+        "maker": "osmosis",
+        "hard": false,
+        "seed": 2
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["B2.17"],
+          "sa": false,
+          "marks": 2,
+          "text": "A cylinder placed in <b>0.6 M</b> sugar solution had an initial mass of <b>2.50 g</b> and a final mass of <b>2.20 g</b>. Show that the percentage change in mass is <b>−12%</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "Formula &amp; substitution: <span class=\"eb-frac\"><span>2.20 − 2.50</span><span>2.50</span></span> × 100 = <span class=\"eb-frac\"><span>−0.30</span><span>2.50</span></span> × 100" },
+              { "code": "A1", "text": "= <b>−12%</b> (negative sign shows a loss in mass)" }
+            ],
+            "accept": ["(0.30 ÷ 2.50) × 100 = 12% decrease"],
+            "reject": ["dividing by final mass 2.20 g instead of initial mass 2.50 g"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B2.15", "B2.17"],
+          "sa": false,
+          "marks": 3,
+          "text": "Explain why the beetroot cylinders <b>lost mass</b> in the 0.6 M sugar solution.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 linked points (max 3)",
+            "points": [
+              { "code": "M1", "text": "The 0.6 M sugar solution is more concentrated / has a <b>lower water potential</b> than the beetroot cell sap", "link": "so…" },
+              { "code": "M2", "text": "There is a <b>net movement of water out of the cells</b>", "link": "by…" },
+              { "code": "M3", "text": "<b>Osmosis</b> across the <b>partially permeable cell membrane</b>", "link": "causing…" },
+              { "code": "M4", "text": "The cells lose water, become <b>flaccid / plasmolysed</b>, and decrease in mass" }
+            ],
+            "accept": ["water moves from higher water concentration inside the cells to lower water concentration outside"],
+            "reject": ["sugar moves out of the cells", "water moves from low to high water potential"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": ["B2.17"],
+          "sa": false,
+          "marks": 1,
+          "text": "Use the graph to estimate the sugar concentration that has the <b>same water potential</b> as the beetroot cells.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "B1", "text": "<b>0.26 M</b> (where the curve crosses 0% change in mass)" }
+            ],
+            "accept": ["0.24 M to 0.28 M (or mol/dm³)"],
+            "reject": ["0 M"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B2d-02",
+      "title": "Comparing diffusion, osmosis and active transport",
+      "spec": ["B2.15"],
+      "sa": true,
+      "level": "core",
+      "marks": 4,
+      "stimulus": "Root hair cells absorb both water and mineral ions (such as nitrate ions) from the soil. The table compares the concentration of nitrate ions inside a root hair cell with the surrounding soil water.",
+      "table": {
+        "headers": ["Location", "Nitrate ion concentration (arbitrary units)"],
+        "rows": [
+          ["Soil water", "14"],
+          ["Inside root hair cell", "185"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B2.15"],
+          "sa": true,
+          "marks": 3,
+          "text": "Name the process used to absorb nitrate ions from the soil and explain why this process stops if the soil becomes waterlogged (lacking oxygen).",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 linked points (max 3)",
+            "points": [
+              { "code": "M1", "text": "<b>Active transport</b> — moves nitrate ions <b>against the concentration gradient</b> (from low 14 to high 185)", "link": "which…" },
+              { "code": "M2", "text": "Requires <b>energy (ATP)</b> from <b>aerobic respiration</b> (using carrier proteins)", "link": "so…" },
+              { "code": "M3", "text": "Waterlogged soil lacks <b>oxygen</b>, reducing aerobic respiration and <b>ATP release</b>", "link": "therefore…" },
+              { "code": "M4", "text": "Active transport slows down or stops" }
+            ],
+            "reject": ["diffusion / osmosis absorbs nitrate ions against the gradient", "respiration makes energy"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["B2.15"],
+          "sa": true,
+          "marks": 1,
+          "text": "State one key difference between <b>diffusion</b> and <b>osmosis</b>.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "B1", "text": "Osmosis is specifically the net movement of <b>water molecules</b> across a <b>partially permeable membrane</b> (whereas diffusion applies to any gas or dissolved particles and does not require a membrane)" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B2d-03",
+      "title": "Factors affecting rate of diffusion",
+      "spec": ["B2.16"],
+      "sa": true,
+      "level": "stretch",
+      "marks": 4,
+      "stimulus": "A student cuts two cubes of pink agar jelly containing indicator: Cube X has side length <b>1 cm</b> and Cube Y has side length <b>3 cm</b>. Both are placed in dilute hydrochloric acid, which diffuses in and turns the agar colourless.",
+      "table": {
+        "headers": ["Agar cube", "Side length (cm)", "Surface area (cm²)", "Volume (cm³)", "SA : Volume ratio"],
+        "rows": [
+          ["Cube X", "1", "6", "1", "6 : 1"],
+          ["Cube Y", "3", "54", "27", "?"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["B2.16"],
+          "sa": true,
+          "marks": 1,
+          "text": "Calculate the simplified <b>surface area to volume ratio</b> of Cube Y.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "A1", "text": "54 : 27 = <b>2 : 1</b>" }
+            ],
+            "accept": ["2"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B2.16"],
+          "sa": true,
+          "marks": 3,
+          "text": "Explain why Cube X turns completely colourless much faster than Cube Y, and state <b>one</b> way to increase the rate of diffusion into both cubes.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "Cube X has a <b>larger surface area to volume ratio</b> (6:1 vs 2:1) and a <b>shorter diffusion distance</b> to its centre", "link": "so…" },
+              { "code": "M2", "text": "Acid reaches the centre of Cube X much faster" },
+              { "code": "B1", "text": "<b>Faster diffusion (any 1):</b> increase <b>temperature</b> (higher kinetic energy) OR increase <b>acid concentration</b> (steeper concentration gradient)" }
+            ],
+            "reject": ["Cube X has a larger total surface area (54 > 6; it's the SA:V ratio that is larger)"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "topic": "B2c",
+  "subject": "biology",
+  "title": "Biological molecules & enzymes",
+  "spec": "B2.7–B2.13",
+  "questions": [
+    {
+      "id": "B2c-01",
+      "title": "Effect of temperature on enzyme activity",
+      "spec": ["B2.10", "B2.11"],
+      "sa": true,
+      "level": "core",
+      "marks": 6,
+      "stimulus": "An enzyme catalyses the breakdown of starch into maltose. The graph shows how the rate of reaction changes with temperature.",
+      "diagram": {
+        "source": "dg",
+        "maker": "enzyme",
+        "hard": false,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["B2.11"],
+          "sa": true,
+          "marks": 1,
+          "text": "State the <b>optimum temperature</b> for this enzyme.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "B1", "text": "<b>40 °C</b>" }
+            ],
+            "accept": ["39 °C to 41 °C"],
+            "reject": ["100 (reading the y-axis instead of x-axis)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B2.10", "B2.11"],
+          "sa": true,
+          "marks": 2,
+          "text": "Explain why the rate of reaction increases between 10 °C and 40 °C.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 linked marks",
+            "points": [
+              { "code": "M1", "text": "Enzyme and substrate molecules gain more <b>kinetic energy</b> and move faster", "link": "so…" },
+              { "code": "M2", "text": "There are <b>more frequent successful collisions</b> forming more <b>enzyme–substrate complexes</b> per second" }
+            ],
+            "reject": ["particles collide harder alone without mentioning frequency", "more enzyme molecules are made"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B2.10", "B2.11"],
+          "sa": true,
+          "marks": 3,
+          "text": "Explain why the rate of reaction falls rapidly to zero above 40 °C.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 linked points (max 3)",
+            "points": [
+              { "code": "M1", "text": "High temperature breaks bonds holding the enzyme's shape, so the enzyme <b>denatures</b>", "link": "causing…" },
+              { "code": "M2", "text": "The <b>active site changes shape</b>", "link": "so…" },
+              { "code": "M3", "text": "The <b>substrate is no longer complementary / no longer fits</b> the active site", "link": "therefore…" },
+              { "code": "M4", "text": "<b>Enzyme–substrate complexes cannot form</b> and the reaction stops" }
+            ],
+            "reject": ["the enzyme is killed / dies (enzymes are not alive)", "the substrate denatures"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B2c-02",
+      "title": "Biological molecules and food tests",
+      "spec": ["B2.7", "B2.8", "B2.9"],
+      "sa": true,
+      "level": "core",
+      "marks": 5,
+      "stimulus": "A food scientist tests three unknown liquid food extracts (F, G and H) using four chemical food tests and records the final colours observed.",
+      "table": {
+        "headers": ["Food extract", "Iodine solution", "Benedict's (heated)", "Biuret reagent", "Ethanol + water"],
+        "rows": [
+          ["F", "Blue-black", "Blue", "Blue", "Clear"],
+          ["G", "Orange-brown", "Brick-red", "Purple (lilac)", "Clear"],
+          ["H", "Orange-brown", "Blue", "Blue", "Cloudy white emulsion"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": ["B2.9"],
+          "sa": true,
+          "marks": 3,
+          "text": "Identify which biological molecule(s) are present in extracts <b>F</b>, <b>G</b> and <b>H</b>.",
+          "markScheme": {
+            "rule": "1 mark per extract (max 3)",
+            "points": [
+              { "code": "B1", "text": "<b>F:</b> <b>starch</b>" },
+              { "code": "B2", "text": "<b>G:</b> <b>glucose</b> (reducing sugar) <b>and protein</b>" },
+              { "code": "B3", "text": "<b>H:</b> <b>lipid</b> (fat / oil)" }
+            ],
+            "reject": ["G: only one of glucose or protein"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["B2.7", "B2.8"],
+          "sa": true,
+          "marks": 2,
+          "hideTable": true,
+          "stimulus": "Large biological molecules are built from smaller basic units.",
+          "text": "State the smaller basic units that make up <b>proteins</b> and <b>lipids</b>, and name the chemical element present in proteins that is absent from carbohydrates and lipids.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "B1", "text": "Proteins are made of <b>amino acids</b>; lipids are made of <b>fatty acids and glycerol</b>" },
+              { "code": "B2", "text": "Element unique to proteins: <b>nitrogen (N)</b> (carbohydrates &amp; lipids contain only C, H and O)" }
+            ],
+            "reject": ["proteins are made of simple sugars / glucose"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B2c-03",
+      "title": "Investigating amylase and pH",
+      "spec": ["B2.12", "B2.13"],
+      "sa": true,
+      "level": "stretch",
+      "marks": 4,
+      "stimulus": "A student investigates the effect of pH on amylase breaking down starch at 35 °C. Every 30 seconds, a drop of the mixture is tested with iodine solution on a spotting tile until the iodine stays orange-brown.",
+      "table": {
+        "headers": ["pH of buffer solution", "4", "6", "7", "8", "10"],
+        "rows": [
+          ["Time for starch to disappear (s)", "> 300", "120", "60", "150", "> 300"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B2.12"],
+          "sa": true,
+          "marks": 2,
+          "text": "Explain why the tubes of starch and amylase were placed in a <b>water bath at 35 °C</b> for 5 minutes before mixing, and name one other variable that must be controlled.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              { "code": "B1", "text": "<b>Equilibration:</b> allows both solutions to reach the <b>same constant temperature (35 °C)</b> so temperature does not affect enzyme rate" },
+              { "code": "B2", "text": "<b>Other control variable (any 1):</b> volume or concentration of starch solution / volume or concentration of amylase / volume of buffer" }
+            ],
+            "reject": ["to make it a fair test (unqualified)", "pH (that is the independent variable)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B2.13"],
+          "sa": true,
+          "marks": 2,
+          "text": "Explain why starch was still present after 300 s at <b>pH 4</b> and <b>pH 10</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 linked marks",
+            "points": [
+              { "code": "M1", "text": "Extreme pH (far from optimum pH 7) <b>denatures the amylase</b> / alters the shape of its <b>active site</b>", "link": "so…" },
+              { "code": "M2", "text": "<b>Starch (substrate) no longer fits</b> the active site and cannot be broken down" }
+            ],
+            "reject": ["the enzyme is killed by acid/alkali"]
+          }
+        }
+      ]
+    }
+  ]
+}

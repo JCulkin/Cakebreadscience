@@ -243,6 +243,8 @@
         sunPos:   { value: new THREE.Vector3(0, 0, 0) }
       },
       vertexShader: [
+        '#include <common>',
+        '#include <logdepthbuf_pars_vertex>',
         'varying vec2 vUv;',
         'varying vec3 vWorldNormal;',
         'varying vec3 vWorldPos;',
@@ -252,9 +254,12 @@
         '  vWorldPos = wp.xyz;',
         '  vWorldNormal = normalize(mat3(modelMatrix) * normal);',
         '  gl_Position = projectionMatrix * viewMatrix * wp;',
+        '  #include <logdepthbuf_vertex>',
         '}'
       ].join('\n'),
       fragmentShader: [
+        '#include <common>',
+        '#include <logdepthbuf_pars_fragment>',
         'uniform sampler2D dayMap;',
         'uniform sampler2D nightMap;',
         'uniform vec3 sunPos;',
@@ -262,6 +267,7 @@
         'varying vec3 vWorldNormal;',
         'varying vec3 vWorldPos;',
         'void main() {',
+        '  #include <logdepthbuf_fragment>',
         '  vec3 N = normalize(vWorldNormal);',
         '  vec3 L = normalize(sunPos - vWorldPos);',
         '  vec3 V = normalize(cameraPosition - vWorldPos);',
@@ -292,6 +298,8 @@
         intensity: { value: opacity || 0.28 }
       },
       vertexShader: [
+        '#include <common>',
+        '#include <logdepthbuf_pars_vertex>',
         'varying vec3 vNormal;',
         'varying vec3 vViewDir;',
         'void main() {',
@@ -299,14 +307,18 @@
         '  vNormal = normalize(normalMatrix * normal);',
         '  vViewDir = normalize(-mvPos.xyz);',
         '  gl_Position = projectionMatrix * mvPos;',
+        '  #include <logdepthbuf_vertex>',
         '}'
       ].join('\n'),
       fragmentShader: [
+        '#include <common>',
+        '#include <logdepthbuf_pars_fragment>',
         'uniform vec3 glowColor;',
         'uniform float intensity;',
         'varying vec3 vNormal;',
         'varying vec3 vViewDir;',
         'void main() {',
+        '  #include <logdepthbuf_fragment>',
         '  float rim = pow(1.0 - max(dot(vNormal, vViewDir), 0.0), 3.0);',
         '  gl_FragColor = vec4(glowColor, rim * intensity);',
         '}'
@@ -396,6 +408,8 @@
         uAlpha: { value: maxOpacity }
       },
       vertexShader: [
+        '#include <common>',
+        '#include <logdepthbuf_pars_vertex>',
         'varying vec2 vUv;',
         'varying vec3 vNormal;',
         'varying vec3 vViewDir;',
@@ -405,15 +419,19 @@
         '  vNormal = normalize(normalMatrix * normal);',
         '  vViewDir = normalize(-mv.xyz);',
         '  gl_Position = projectionMatrix * mv;',
+        '  #include <logdepthbuf_vertex>',
         '}'
       ].join('\n'),
       fragmentShader: [
+        '#include <common>',
+        '#include <logdepthbuf_pars_fragment>',
         'uniform vec3 uColor;',
         'uniform float uAlpha;',
         'varying vec2 vUv;',
         'varying vec3 vNormal;',
         'varying vec3 vViewDir;',
         'void main() {',
+        '  #include <logdepthbuf_fragment>',
         '  // vUv.y = 1 near apex (nucleus), 0 at far tail tip',
         '  float along = pow(clamp(vUv.y, 0.0, 1.0), 1.65);',
         '  float edge = pow(abs(dot(vNormal, vViewDir)), 0.65);',
