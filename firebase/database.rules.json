@@ -1,0 +1,83 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "coop": { ".read": true, ".write": true },
+    "battle": { ".read": true, ".write": true },
+    "battleLobby": { ".read": true, ".write": true },
+    "battleLobby1": { ".read": true, ".write": true },
+    "battleLobby2": { ".read": true, ".write": true },
+    "battleLobby3": { ".read": true, ".write": true },
+    "solarSystemHighScores": { ".read": true, ".write": true },
+    "baconPanHighScores": { ".read": true, ".write": true },
+    "desertTaxiHighScores": { ".read": true, ".write": true },
+    "koiFishHighScores": { ".read": true, ".write": true },
+    "neonCarHighScores": { ".read": true, ".write": true },
+    "pongHighScores": { ".read": true, ".write": true },
+    "jumpyHighScores": { ".read": true, ".write": true },
+    "snakeHighScores": { ".read": true, ".write": true },
+    "azulDungeonHighScores": { ".read": true, ".write": true },
+    "jumpTrianglesHighScores": { ".read": true, ".write": true },
+
+    "elements20HighScores": { ".read": true, ".write": false },
+    "typingHighScores": { ".read": true, ".write": false },
+
+    "gameScores": {
+      ".read": true,
+      "$board": {
+        "$uid": {
+          ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')"
+        }
+      }
+    },
+
+    "specQuizBoard": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')"
+      }
+    },
+
+    "specQuizReports": {
+      ".read": "auth != null && (auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
+      ".write": "auth != null && (auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
+      "$id": {
+        ".write": "auth != null && !data.exists()",
+        ".validate": "newData.hasChildren(['qid', 'reason'])"
+      }
+    },
+
+    "bland": {
+      ".read": "auth != null",
+      "world": { ".write": "auth != null" },
+      "state": { "$uid": { ".write": "auth != null" } },
+      "pub": {
+        "$uid": {
+          ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')"
+        }
+      }
+    },
+
+    "gameAccess": {
+      ".read": "auth != null && (auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && ((auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (auth.uid === $uid && newData.child('status').val() === 'pending' && (!data.exists() || data.child('status').val() === 'pending')))"
+      }
+    },
+
+    "gameLog": {
+      ".read": "auth != null && (auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
+      ".indexOn": ["t"],
+      "$id": {
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid && newData.child('uid').val() === auth.uid))"
+      }
+    },
+
+    "school": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')"
+    }
+  }
+}
