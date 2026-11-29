@@ -555,9 +555,75 @@ body.mode-all .step-foot{display:none}
 .ep-ex .ep-h{color:var(--green)}.ep-try .ep-h{color:#a85d00}
 .ep-pair .ep-chg{background:#fef08a;padding:0 5px;border-radius:4px;font-weight:700}
 
+/* ---------- Big microscope photo grids (Bio 2b unicellular vs multicellular) ---------- */
+.cell-photo-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 18px;
+}
+@media(max-width:640px){.cell-photo-grid{grid-template-columns:1fr}}
+.cell-photo-card{
+  margin:0;background:#fff;border:2px solid #111;border-radius:10px;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.cell-photo-card img{
+  width:100%;height:230px;object-fit:cover;display:block;background:#f4f6f4;
+}
+.cell-photo-card figcaption{
+  padding:11px 14px 12px;border-top:1.5px solid #e2e8e2;
+  font-size:14.5px;line-height:1.45;color:#222;background:#fff;flex:1;
+}
+.cell-photo-card figcaption b{
+  display:block;font:800 16px/1.2 'Barlow',Arial,sans-serif;color:#111;margin-bottom:3px;
+}
+.cell-photo-card .cell-tag{
+  display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;
+  font:800 11px/1.5 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.3px;
+  vertical-align:1px;background:#e8f5e9;color:var(--green);border:1px solid #b9dfbd;
+}
+
+/* ---------- Interactive cell-type rolodex switcher (bio.js data-types) ---------- */
+.cell-sw{
+  border:1.5px solid #cbd5cb;border-radius:10px;background:#fff;overflow:hidden;
+}
+.cell-sw-bar{
+  display:flex;align-items:center;gap:6px;padding:7px 9px;
+  background:#f4f7f4;border-bottom:1.5px solid #e2e8e2;
+}
+.cell-sw-nav{
+  flex:0 0 auto;width:30px;height:30px;border-radius:7px;
+  border:1.5px solid #9ab09a;background:#fff;color:#111;
+  font:900 18px/1 'Barlow',Arial,sans-serif;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.cell-sw-nav:hover{background:#111;border-color:#111;color:#fff}
+.cell-sw-nav:focus-visible,.cell-sw-tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cell-sw-tabs{
+  display:flex;flex-wrap:wrap;gap:5px;flex:1;justify-content:center;
+}
+.cell-sw-tab{
+  padding:4px 10px;border-radius:999px;border:1.5px solid #c5d1c5;
+  background:#fff;color:#333;font:700 12.5px/1.2 'Barlow',Arial,sans-serif;
+  cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s,color .12s;
+}
+.cell-sw-tab:hover{border-color:var(--acc);color:var(--acc)}
+.cell-sw-tab.active{
+  background:var(--acc);border-color:var(--acc);color:#fff;
+}
+.cell-sw-svg{
+  padding:10px 10px 6px;display:flex;align-items:center;justify-content:center;
+  min-height:190px;
+}
+.cell-sw-svg svg{width:100%;height:auto;max-height:240px;display:block}
+.cell-sw-note{
+  margin:0;padding:8px 12px;border-top:1px solid #e5ece5;
+  background:#fafcfa;font:600 13px/1.4 'Barlow',Arial,sans-serif;color:#333;
+  text-align:center;
+}
+.cell-sw-note:empty{display:none}
+
 /* ---------- print: always print all steps cleanly ---------- */
 @media print{
-  .study-nav,.step-foot,.micro-check button,.dq-bar,.q-next-row,.score-bar .q-toggle{display:none!important}
+  .study-nav,.step-foot,.micro-check button,.dq-bar,.q-next-row,.score-bar .q-toggle,.cell-sw-nav{display:none!important}
   .q.q-locked{display:block!important}
   body.mode-steps .wrap > section.step{display:block!important;box-shadow:none;page-break-inside:avoid}
   body{background:#fff}

@@ -114,11 +114,63 @@ function labelled(type, opts){
   return `<svg viewBox="${f1(-ML)} ${-padY} ${f1(W+ML+MR)} ${f1(Hh+padY*2)}" role="img" aria-label="${c.kind || KIND[type] || type} with labels"><svg x="0" y="0" width="${W}" height="${Hh}" viewBox="0 0 ${cw} ${ch}" overflow="hidden">${c.svg}</svg>${out}</svg>`;
 }
 L.cellSVG = labelled;
+const SHORT_KIND = {animal:'Animal', plant:'Plant', yeast:'Yeast (fungus)', hypha:'Fungal hypha', rod:'Bacterium (rod)', coccus:'Bacterium (coccus)', amoeba:'Amoeba', chlorella:'Chlorella'};
+const SWITCH_NOTES = {
+  wall: {
+    plant: 'Plant cell wall — made of cellulose (strengthens and supports)',
+    yeast: 'Fungal cell wall — made of chitin (not cellulose)',
+    hypha: 'Fungal hypha wall — made of chitin',
+    rod: 'Bacterial cell wall — made of peptidoglycan'
+  },
+  mito: {
+    animal: 'Animal cell — active cells (e.g. muscle) have many mitochondria',
+    plant: 'Plant cell — plants respire 24/7 too, so they also have mitochondria',
+    yeast: 'Yeast (fungus) — eukaryotic cell with mitochondria for aerobic respiration',
+    hypha: 'Fungal hypha — eukaryotic cells containing mitochondria'
+  },
+  chloro: {
+    plant: 'Plant cell — chloroplasts absorb light for photosynthesis',
+    chlorella: 'Chlorella (protoctist) — single-celled organism with a large cup-shaped chloroplast'
+  },
+  nucleus: {
+    animal: 'Animal cell — DNA stored inside a single nucleus',
+    plant: 'Plant cell — eukaryotic cell with DNA in a nucleus',
+    yeast: 'Yeast (fungus) — single-celled eukaryote with a nucleus',
+    hypha: 'Fungal hypha — thread-like cell containing many nuclei',
+    amoeba: 'Amoeba (protoctist) — single-celled eukaryote with a nucleus'
+  },
+  vacuole: {
+    plant: 'Plant cell — large permanent vacuole filled with cell sap keeps cell turgid',
+    yeast: 'Yeast (fungus) — also has a vacuole inside the cytoplasm'
+  }
+};
 C['cell'] = el => {
   const big = isDeck(el);
   const zoom = el.dataset.zoom ? +el.dataset.zoom : (big ? 1.35 : 1);
   const fs = el.dataset.fs ? +el.dataset.fs : null;
-  const draw = seed => { el.innerHTML = labelled(el.dataset.type, {labels: el.dataset.labels ? el.dataset.labels.split(',') : null, seed: seed, style: el.dataset.style, big, zoom, fs, steps: el.dataset.steps==='1'}); };
+  const labels = el.dataset.labels ? el.dataset.labels.split(',') : null;
+  const types = (!big && el.dataset.types) ? el.dataset.types.split(',').map(s=>s.trim()).filter(Boolean) : null;
+  if(types && types.length > 1){
+    let idx = Math.max(0, types.indexOf(el.dataset.type || types[0]));
+    const baseSeed = +(el.dataset.seed || 7);
+    const lblKey = labels && labels.length === 1 ? labels[0] : '';
+    el.classList.add('cell-sw');
+    el.innerHTML = `<div class="cell-sw-bar"><button type="button" class="cell-sw-nav prev" aria-label="Previous cell type">‹</button><div class="cell-sw-tabs">${types.map((t,i)=>`<button type="button" class="cell-sw-tab" data-i="${i}">${SHORT_KIND[t]||KIND[t]||t}</button>`).join('')}</div><button type="button" class="cell-sw-nav next" aria-label="Next cell type">›</button></div><div class="cell-sw-svg"></div><div class="cell-sw-note"></div>`;
+    const render = () => {
+      const t = types[idx];
+      const s = t === el.dataset.type ? baseSeed : (t === 'plant' ? 11 : 7);
+      $('.cell-sw-svg', el).innerHTML = labelled(t, {labels, seed: s, style: el.dataset.style, big: false, zoom, fs});
+      $$('.cell-sw-tab', el).forEach((b,i) => b.classList.toggle('on', i===idx));
+      const note = (SWITCH_NOTES[lblKey] && SWITCH_NOTES[lblKey][t]) || `${KIND[t] || (EXTRA[t] ? EXTRA[t](s).kind : t)} — click another cell type to compare`;
+      $('.cell-sw-note', el).textContent = note;
+    };
+    $('.prev', el).onclick = () => { idx = (idx - 1 + types.length) % types.length; render(); };
+    $('.next', el).onclick = () => { idx = (idx + 1) % types.length; render(); };
+    $$('.cell-sw-tab', el).forEach(b => b.onclick = () => { idx = +b.dataset.i; render(); });
+    render();
+    return;
+  }
+  const draw = seed => { el.innerHTML = labelled(el.dataset.type, {labels, seed: seed, style: el.dataset.style, big, zoom, fs, steps: el.dataset.steps==='1'}); };
   draw(+(el.dataset.seed || 7));
 };
 
