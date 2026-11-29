@@ -158,6 +158,9 @@
 .ebq-qs{display:flex;flex-direction:column;gap:20px}
 .ebq-part{font:700 40px/1.25 'Barlow',Arial,sans-serif;color:#111}
 .ebq-ptbl{margin-top:12px}
+.ebq-ptbl .eb-slide-tbl{font-size:26px}
+.ebq-ptbl .eb-slide-tbl th{font-size:26px;padding:10px 14px}
+.ebq-ptbl .eb-slide-tbl td{padding:10px 14px}
 .ebq-text.ebq-2 .ebq-stim{font-size:29px}
 .ebq-text.ebq-2 .ebq-part{font-size:36px;line-height:1.25}
 .ebq-text.ebq-3{gap:16px}
@@ -187,7 +190,7 @@
 .eba-spine.chain{gap:0}
 .eba-step{display:flex;align-items:flex-start;gap:20px;padding:4px 0}
 .eba-num{flex:none;min-width:44px;height:44px;padding:0 8px;border-radius:22px;background:#1b5e20;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:900 26px/1 'Barlow',Arial,sans-serif;margin-top:2px}
-.eba-num.corms{min-width:52px;font-size:23px;border-radius:10px}
+.eba-num.corms{min-width:56px;font-size:26px;border-radius:10px}
 .eba-num.sm{min-width:42px;height:42px;font-size:26px;margin-top:2px}
 .eba-txt{flex:1;font:500 35px/1.26 'Barlow',Arial,sans-serif;color:#111}
 .eba-txt b{font-weight:800;color:#0f4c1c}
@@ -200,7 +203,7 @@
 .eba-wrap.dense{gap:10px}
 .eba-wrap.dense .eba-qbar{padding-bottom:10px}
 .eba-wrap.dense .eba-qtxt{font-size:28px}
-.eba-wrap.dense .eba-num{min-width:42px;height:42px;font-size:25px}
+.eba-wrap.dense .eba-num{min-width:42px;height:42px;font-size:26px}
 .eba-wrap.dense .eba-txt{font-size:33px;line-height:1.2}
 .eba-wrap.dense .eba-conn{height:30px;padding-left:19px}
 .eba-wrap.dense .eba-link{font-size:26px}
@@ -209,9 +212,9 @@
 .eba-wrap.xdense .eba-qtxt{font-size:26px}
 .eba-wrap.xdense .eba-spine{gap:7px}
 .eba-wrap.xdense .eba-step{padding:2px 0;gap:16px}
-.eba-wrap.xdense .eba-num{min-width:42px;height:38px;font-size:21px}
-.eba-wrap.xdense .eba-txt{font-size:32px;line-height:1.18}
-.eba-wrap.xdense .eba-mk{font-size:25px}
+.eba-wrap.xdense .eba-num{min-width:52px;height:38px;font-size:26px}
+.eba-wrap.xdense .eba-txt{font-size:31px;line-height:1.18}
+.eba-wrap.xdense .eba-mk{font-size:26px}
 
 /* Multi-part full-canvas answers */
 .eba-mp-list{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0;min-height:0}

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "subjects": [
     {
       "id": "biology",
@@ -14,8 +14,8 @@
               "code": "1",
               "title": "Living organisms (1a characteristics, 1b variety)",
               "spec": "1.1–1.4",
-              "status": "checked",
-              "draftUpdated": "2026-11-28",
+              "status": "draft",
+              "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-23",
                 "2026-11-26",
@@ -23,7 +23,7 @@
                 "2026-11-28-2"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             }
           ]
         },
@@ -35,8 +35,8 @@
               "code": "2a",
               "title": "Level of organisation",
               "spec": "2.1",
-              "status": "checked",
-              "draftUpdated": "2026-11-28",
+              "status": "draft",
+              "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-22",
                 "2026-11-25",
@@ -44,14 +44,14 @@
                 "2026-11-28"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "2b",
               "title": "Cell structure",
               "spec": "2.2–2.4",
-              "status": "checked",
-              "draftUpdated": "2026-11-29",
+              "status": "draft",
+              "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-25",
                 "2026-11-26",
@@ -66,23 +66,23 @@
               "code": "2c",
               "title": "Biological molecules",
               "spec": "2.7–2.13",
-              "status": "checked",
+              "status": "draft",
               "split": true,
-              "draftUpdated": "2026-11-29",
+              "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-26",
                 "2026-11-26-2",
                 "2026-11-27",
                 "2026-11-29"
               ],
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "2d",
               "title": "Movement of substances into and out of cells",
               "spec": "2.15–2.17",
-              "status": "checked",
-              "draftUpdated": "2026-11-29",
+              "status": "draft",
+              "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-28"
               ],
@@ -98,8 +98,8 @@
               "code": "2f",
               "title": "Respiration",
               "spec": "2.34–2.39",
-              "status": "checked",
-              "draftUpdated": "2026-11-29",
+              "status": "draft",
+              "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-26",
                 "2026-11-29"
@@ -207,9 +207,9 @@
               "code": "1a",
               "title": "States of matter",
               "spec": "1.1–1.4",
-              "status": "checked",
+              "status": "draft",
               "split": true,
-              "draftUpdated": "2026-11-29",
+              "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-29"
               ],
@@ -239,9 +239,9 @@
               "code": "1f",
               "title": "Ionic bonding",
               "spec": "1.37–1.43",
-              "status": "checked",
+              "status": "draft",
               "split": true,
-              "draftUpdated": "2026-11-29",
+              "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-18",
                 "2026-11-22",
@@ -255,9 +255,9 @@
               "code": "1g",
               "title": "Covalent bonding",
               "spec": "1.44–1.51",
-              "status": "checked",
+              "status": "draft",
               "split": true,
-              "draftUpdated": "2026-11-29",
+              "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-26",
                 "2026-11-26-2",
@@ -499,7 +499,7 @@
               "title": "Astrophysics (8b motion in the universe, 8c stellar evolution)",
               "spec": "8.1–8.10",
               "status": "draft",
-              "draftUpdated": "2026-11-29",
+              "draftUpdated": "2026-11-30",
               "versions": [],
               "split": true,
               "studentStatus": "draft"
