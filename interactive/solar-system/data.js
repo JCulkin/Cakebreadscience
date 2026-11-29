@@ -759,7 +759,60 @@
         }
       },
 
-      /* ═══════════════════════ MAJOR MOONS ═══════════════════════ */
+      /* ═══════════════════════ MAJOR MOONS & ARTIFICIAL SATELLITE ═══════════════════════ */
+      {
+        id: 'iss',
+        name: 'ISS (Satellite)',
+        category: 'satellite',
+        typeLabel: 'Artificial satellite of Earth (LEO)',
+        parent: 'earth',
+        color: '#38bdf8',
+        radiusKm: 0.055,
+        exploreRadius: 0.14,
+        semiMajorKm: 6779, // Earth radius 6371 km + 408 km altitude
+        exploreDist: 1.92,
+        eccentricity: 0.0005,
+        inclinationDeg: 51.6,
+        argPeriDeg: 0,
+        ascNodeDeg: 45,
+        meanAnomaly0: 0.4,
+        periodDays: 0.0644, // 92.7 minutes!
+        rotationHours: 1.545,
+        axialTiltDeg: 0,
+        gravity: 8.66, // Gravity at 408 km altitude is STILL ~88% of surface g!
+        massKg: '4.2 × 10⁵ kg (~420 tonnes)',
+        meanTempC: '-120 °C (shadow) to +120 °C (sunlight)',
+        meanSpeedKmS: 7.66,
+        distanceLabel: '408 km above Earth (r = 6,779 km from centre)',
+        lightTime: '0.001 s from Earth',
+        vCalc: { r: '6.78 × 10⁶ m', T: '5,560 s (92.7 min)', v: '7,660 m/s' },
+        photos: [
+          {
+            src: 'assets/photos/iss.webp',
+            caption: 'The International Space Station photographed during a Soyuz fly-around 408 km above Earth.',
+            credit: 'NASA / Roscosmos (Expedition 56)'
+          }
+        ],
+        summary: 'A football-pitch-sized crewed laboratory racing around Earth 16 times every day in Low Earth Orbit — kept on its circular path purely by Earth’s gravitational pull.',
+        igcse: {
+          specs: ['P8.3', 'P8.4', 'P8.5', 'P8.6'],
+          points: [
+            '<b>Artificial satellites (P8.4):</b> Earth’s gravitational force pulls the ISS inward toward Earth’s centre, continually changing its direction so it stays in orbit.',
+            '<b>Fast low orbit (P8.6):</b> because r is small (6,779 km from Earth’s centre), the ISS orbits at <b>7,660 m/s</b> — 7.5× faster than the Moon!',
+            '<b>Circular orbit (P8.5):</b> artificial satellites like the ISS and geostationary satellites follow nearly circular orbits around Earth.'
+          ],
+          misconception: 'Astronauts on the ISS do NOT float because "there is no gravity in space"! Gravity at 408 km altitude is still <b>8.7 N/kg</b> (88% of Earth’s surface). They float because both the station and astronauts are continuously falling around Earth together (free-fall).'
+        },
+        beyond: {
+          title: 'Low Earth Orbit vs Geostationary satellites & orbital decay',
+          points: [
+            '<b>Geostationary orbit (35,786 km altitude):</b> TV and weather satellites sit much higher where their orbital period is exactly <b>24 hours</b>, so they hover above one fixed point on the Equator (moving slower: ~3,070 m/s).',
+            '<b>Polar orbits:</b> mapping and spy satellites fly low over both poles while Earth spins underneath, scanning the entire globe every day.',
+            '<b>Atmospheric drag:</b> even at 408 km, whisper-thin air molecules gently slow the ISS, so it loses ~2 km of altitude per month and needs regular thruster reboosts to stay in orbit.'
+          ]
+        }
+      },
+
       {
         id: 'moon',
         name: 'The Moon',
@@ -1392,7 +1445,7 @@
         realRetrograde: true,
         argPeriDeg: 111.3,
         ascNodeDeg: 58.4,
-        meanAnomaly0: -0.22, // starts approaching the inner Solar System so tail is dramatic right away!
+        meanAnomaly0: -0.09, // approaching inner Solar System so perihelion acceleration & tail pivot happen right away!
         periodDays: 27510, // ~75.3 years (note: negative in retrograde if desired, handled via realRetrograde)
         rotationHours: 52.8,
         axialTiltDeg: 0,

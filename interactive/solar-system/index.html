@@ -53,15 +53,22 @@
   </div>
 </section>
 
+<!-- FORCE & MOTION ARROW KEY (shown only when Force & motion arrows layer is toggled on) -->
+<div id="vector-legend" class="vector-legend hidden" aria-live="polite">
+  <span><i style="background:#f97316"></i>Gravitational force (inward)</span>
+  <span><i style="background:#38bdf8"></i>Velocity (direction of motion)</span>
+</div>
+
 <!-- LAYERS & OPTIONS POPOVER -->
 <aside id="options-panel" class="options-panel hidden" aria-label="Simulation layers">
   <h2>Display layers</h2>
   <div class="opt-list">
     <label class="opt-row"><span>Orbit paths</span><input id="opt-orbits" type="checkbox" checked></label>
     <label class="opt-row"><span>Body labels &amp; target pins</span><input id="opt-labels" type="checkbox" checked></label>
-    <label class="opt-row"><span>Moons (12 major moons)</span><input id="opt-moons" type="checkbox" checked></label>
+    <label class="opt-row"><span>Moons &amp; ISS satellite</span><input id="opt-moons" type="checkbox" checked></label>
     <label class="opt-row"><span>Asteroid &amp; Kuiper belts</span><input id="opt-belts" type="checkbox" checked></label>
     <label class="opt-row"><span>Comets &amp; twin tails</span><input id="opt-comets" type="checkbox" checked></label>
+    <label class="opt-row"><span>Force &amp; motion arrows (P8.4)</span><input id="opt-vectors" type="checkbox"></label>
     <label class="opt-row"><span>Habitable zone &amp; Frost line</span><input id="opt-zones" type="checkbox"></label>
   </div>
   <div class="opt-sep"></div>
@@ -112,7 +119,7 @@
     <button id="btn-play" type="button" class="time-btn">❚❚ Pause</button>
     <div class="speed-wrap">
       <label for="speed-range" style="font-size:12.5px;color:#94a3b8;font-weight:600">Speed</label>
-      <input id="speed-range" type="range" min="0" max="100" step="1" value="45" aria-label="Simulation speed">
+      <input id="speed-range" type="range" min="0" max="100" step="1" value="76" aria-label="Simulation speed">
       <span id="speed-readout" class="speed-readout"></span>
     </div>
     <button id="btn-reset" type="button" class="time-btn">Reset view</button>

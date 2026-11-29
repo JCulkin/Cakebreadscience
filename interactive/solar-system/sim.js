@@ -26,10 +26,11 @@
   };
 
   /* ═══════════════════════ STATE ═══════════════════════ */
+  var DEFAULT_SPEED_SLIDER = 76; // ~14 days/sec so inner planets & comets visibly orbit on load!
   var state = {
     trueScale: false,
     paused: false,
-    speedSlider: 45, // 0..100 mapped logarithmically to simDaysPerSec
+    speedSlider: DEFAULT_SPEED_SLIDER,
     simDays: 0,
     focusId: 'sun',
     selectedId: null,
@@ -41,6 +42,7 @@
       moons: true,
       belts: true,
       comets: true,
+      vectors: false,
       zones: false
     }
   };
@@ -54,6 +56,7 @@
   var chkTrueScale = document.getElementById('chk-true-scale');
   var scaleTogglePill = document.getElementById('scale-toggle-pill');
   var scaleBanner = document.getElementById('scale-banner');
+  var vectorLegend = document.getElementById('vector-legend');
   var btnOptions = document.getElementById('btn-options');
   var optionsPanel = document.getElementById('options-panel');
   var btnCompare = document.getElementById('btn-compare');
@@ -397,6 +400,30 @@
     return g;
   }
 
+  function makeIssMesh() {
+    var g = new THREE.Group();
+    var metal = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.45, roughness: 0.4 });
+    var solar = new THREE.MeshStandardMaterial({ color: 0xd97706, emissive: 0x3b2204, metalness: 0.35, roughness: 0.35 });
+    var truss = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.22, 0.22), metal);
+    var core = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.35, 12), metal);
+    core.rotation.x = Math.PI / 2;
+    g.add(truss);
+    g.add(core);
+    [-1.12, -0.62, 0.62, 1.12].forEach(function (xp) {
+      var wing = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.04, 1.65), solar);
+      wing.position.x = xp;
+      g.add(wing);
+    });
+    var hit = new THREE.Mesh(
+      new THREE.SphereGeometry(1.5, 12, 10),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    hit.userData.bodyId = 'iss';
+    g.add(hit);
+    g.userData.hitMesh = hit;
+    return g;
+  }
+
   function makeCometTailMesh(hexColor, maxOpacity) {
     // Open cone extending along +Z from 0 to 1, fading smoothly from apex to base
     var geo = new THREE.ConeGeometry(0.18, 1.0, 20, 1, true);
@@ -556,8 +583,8 @@
     var pts = new Float32Array((segs + 1) * 3);
     var geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
-    var col = b.category === 'comet' ? 0x38bdf8 : (b.category === 'moon' ? 0x94a3b8 : new THREE.Color(b.color));
-    var op = b.category === 'comet' ? 0.45 : (b.category === 'moon' ? 0.30 : (b.category === 'dwarf' || b.category === 'asteroid' ? 0.25 : 0.36));
+    var col = b.category === 'comet' ? 0x38bdf8 : (b.category === 'satellite' ? 0x38bdf8 : (b.category === 'moon' ? 0x94a3b8 : new THREE.Color(b.color)));
+    var op = b.category === 'comet' ? 0.45 : (b.category === 'satellite' ? 0.55 : (b.category === 'moon' ? 0.30 : (b.category === 'dwarf' || b.category === 'asteroid' ? 0.25 : 0.36)));
     var mat = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: op, depthWrite: false });
     var line = new THREE.Line(geo, mat);
     line.frustumCulled = false;
@@ -642,6 +669,10 @@
 
       atmo = makeAtmosphereMesh(b.atmoColor, b.atmoOpacity);
       tiltGroup.add(atmo);
+    } else if (b.category === 'satellite') {
+      mesh = makeIssMesh();
+      tiltGroup.add(mesh);
+      if (mesh.userData.hitMesh) clickableMeshes.push(mesh.userData.hitMesh);
     } else {
       var geo = (b.irregular || b.category === 'comet' || b.category === 'asteroid')
         ? makeIrregularGeometry(idx * 1.7 + 0.5)
@@ -684,8 +715,10 @@
       }
     }
 
-    mesh.userData.bodyId = b.id;
-    clickableMeshes.push(mesh);
+    if (b.category !== 'satellite') {
+      mesh.userData.bodyId = b.id;
+      clickableMeshes.push(mesh);
+    }
 
     var orbitLine = buildOrbitLine(b);
     if (orbitLine) {
@@ -703,7 +736,7 @@
     // Floating clickable label pin
     var pin = document.createElement('button');
     pin.type = 'button';
-    pin.className = 'body-pin' + (b.category === 'moon' ? ' moon-pin' : '');
+    pin.className = 'body-pin' + ((b.category === 'moon' || b.category === 'satellite') ? ' moon-pin' : '');
     pin.dataset.id = b.id;
     pin.innerHTML = '<span class="dot" style="background:' + b.color + ';color:' + b.color + '"></span><span>' + b.name + '</span>';
     pin.addEventListener('click', function (ev) {
@@ -1011,6 +1044,7 @@
     if (b.id === 'saturn') return r * 6.8;
     if (b.id === 'uranus') return r * 6.0;
     if (b.category === 'comet') return state.trueScale ? Math.max(r * 2500, 120) : 14;
+    if (b.category === 'satellite') return state.trueScale ? 0.015 : 1.25;
     if (b.category === 'moon' || b.category === 'asteroid') return Math.max(r * 5.4, 0.004);
     return Math.max(r * 4.8, 0.08);
   }
@@ -1151,6 +1185,108 @@
     if (bestId) selectBody(bestId, true);
   }
 
+  /* ═══════════════════════ FORCE & MOTION 3D ARROWS (P8.4) ═══════════════════════ */
+  var vectorsGroup = new THREE.Group();
+  vectorsGroup.visible = state.layers.vectors;
+  scene.add(vectorsGroup);
+
+  // Two pairs of arrows so when viewing the Sun overview we show BOTH Earth (circular) & Halley's Comet (elliptical!)
+  var arrowPairs = [0, 1].map(function () {
+    var grav = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 5, 0xf97316, 1.2, 0.7);
+    var vel = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(), 5, 0x38bdf8, 1.2, 0.7);
+    grav.visible = false;
+    vel.visible = false;
+    vectorsGroup.add(grav);
+    vectorsGroup.add(vel);
+    return { grav: grav, vel: vel };
+  });
+
+  var vecOrigin = new THREE.Vector3();
+  var vecParent = new THREE.Vector3();
+  var vecGravDir = new THREE.Vector3();
+  var vecNext = new THREE.Vector3();
+  var vecVelDir = new THREE.Vector3();
+
+  function updateForceArrows() {
+    vectorsGroup.visible = state.layers.vectors;
+    if (vectorLegend) {
+      vectorLegend.classList.toggle('hidden', !state.layers.vectors);
+      vectorLegend.classList.toggle('pushed', state.trueScale);
+    }
+    if (!state.layers.vectors) return;
+
+    // Pick which 1–2 orbiting bodies get Force & Velocity arrows
+    var targets = [];
+    var sel = state.selectedId || state.focusId;
+    if (sel && sel !== 'sun' && sel !== 'asteroid-belt' && bodyById[sel] && bodyById[sel].semiMajorKm > 0) {
+      targets.push(sel);
+    } else {
+      targets.push('earth', 'halley');
+    }
+
+    for (var i = 0; i < arrowPairs.length; i++) {
+      var pair = arrowPairs[i];
+      var tid = targets[i];
+      var ent = tid ? entries[tid] : null;
+      if (!ent || !ent.group.visible) {
+        pair.grav.visible = false;
+        pair.vel.visible = false;
+        continue;
+      }
+
+      var b = ent.data;
+      var pEnt = entries[b.parent || 'sun'];
+      vecOrigin.copy(ent.worldPos);
+      vecParent.copy(pEnt ? pEnt.worldPos : new THREE.Vector3(0, 0, 0));
+
+      // Gravity vector points strictly INWARD toward parent body
+      vecGravDir.subVectors(vecParent, vecOrigin);
+      var distScene = vecGravDir.length();
+      if (distScene < 0.0001) {
+        pair.grav.visible = false;
+        pair.vel.visible = false;
+        continue;
+      }
+      vecGravDir.normalize();
+
+      // Velocity vector points strictly TANGENT along instantaneous motion
+      var dDays = Math.max(0.0005, Math.abs(b.periodDays) * 0.0015);
+      var M1 = computeMeanAnomaly(b, state.simDays);
+      var M2 = computeMeanAnomaly(b, state.simDays + dDays);
+      orbitPosAt(b, M1, vecVelDir);
+      orbitPosAt(b, M2, vecNext);
+      vecVelDir.subVectors(vecNext, vecVelDir);
+      if (vecVelDir.lengthSq() < 1e-12) {
+        pair.grav.visible = false;
+        pair.vel.visible = false;
+        continue;
+      }
+      vecVelDir.normalize();
+
+      // Scale arrow length cleanly relative to body/camera so arrows are crisp in BOTH Explore and True Scale
+      // AND dynamically scale with 1/r (gravity) & live orbital speed v (velocity) so comets visibly surge at perihelion!
+      var tele = computeLiveTelemetry(b, state.simDays);
+      var rRatio = b.semiMajorKm / Math.max(tele.distKm, 1);
+      var vRatio = b.meanSpeedKmS > 0 ? (tele.speedKmS / b.meanSpeedKmS) : 1;
+      var rBody = getBodyRadius(b);
+      var camD = camera.position.distanceTo(vecOrigin);
+      var baseLen = Math.max(rBody * 3.0, Math.min(distScene * 0.55, camD * 0.14));
+
+      var gLen = baseLen * Math.max(0.45, Math.min(2.2, Math.pow(rRatio, 0.9)));
+      var vLen = baseLen * Math.max(0.45, Math.min(2.2, vRatio));
+
+      pair.grav.position.copy(vecOrigin);
+      pair.grav.setDirection(vecGravDir);
+      pair.grav.setLength(gLen, gLen * 0.24, gLen * 0.14);
+      pair.grav.visible = true;
+
+      pair.vel.position.copy(vecOrigin);
+      pair.vel.setDirection(vecVelDir);
+      pair.vel.setLength(vLen, vLen * 0.24, vLen * 0.14);
+      pair.vel.visible = true;
+    }
+  }
+
   /* ═══════════════════════ PROJECTED 3D LABELS & TRUE-SCALE RETICLES ═══════════════════════ */
   var projVec = new THREE.Vector3();
   function updateLabels() {
@@ -1162,19 +1298,28 @@
       if (!ent || !ent.pinEl) return;
 
       var visible = showLabels;
-      if (b.category === 'moon' && !state.layers.moons) visible = false;
+      if ((b.category === 'moon' || b.category === 'satellite') && !state.layers.moons) visible = false;
       if (b.category === 'comet' && !state.layers.comets) visible = false;
 
-      // In normal overview, only show moon pins when zoomed reasonably near their parent planet (or selected)
-      if (visible && b.category === 'moon') {
+      var isFocused = (state.selectedId === b.id || state.focusId === b.id);
+
+      // Declutter overview: show moons & ISS only when zoomed near their parent planet or selected
+      if (visible && (b.category === 'moon' || b.category === 'satellite')) {
         var pEnt = entries[b.parent];
         var distToParent = pEnt ? camera.position.distanceTo(pEnt.worldPos) : 9999;
         var thresh = state.trueScale
           ? Math.max((b.semiMajorKm / TRUE_KM_PER_UNIT) * 18, 25)
-          : 34;
-        if (distToParent > thresh && state.selectedId !== b.id && state.focusId !== b.id && state.focusId !== b.parent) {
+          : (b.category === 'satellite' ? 16 : 34);
+        if (distToParent > thresh && !isFocused && state.focusId !== b.parent) {
           visible = false;
         }
+      }
+
+      // Declutter inner Solar System overview: hide small asteroid, Ceres, and secondary comet labels unless zoomed close or selected
+      if (visible && !isFocused && (b.category === 'asteroid' || b.id === 'ceres' || b.id === 'comet67p' || b.id === 'halebopp')) {
+        var dCam = camera.position.distanceTo(ent.worldPos);
+        var minorThresh = state.trueScale ? 900 : 48;
+        if (dCam > minorThresh) visible = false;
       }
 
       if (!visible) {
@@ -1228,6 +1373,41 @@
     return (d / 365.25).toFixed(1) + ' Earth years' + suffix;
   }
 
+  function formatSci(val) {
+    if (!val) return '0';
+    var exp = Math.floor(Math.log10(Math.abs(val)));
+    var mant = val / Math.pow(10, exp);
+    var supMap = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+    var sup = String(exp).split('').map(function (c) { return supMap[c] || c; }).join('');
+    return mant.toFixed(2) + ' × 10' + sup;
+  }
+
+  function formatWeight60(b) {
+    if (!b.gravity) return 'Almost weightless';
+    var w = 60 * b.gravity;
+    var wStr = w >= 100 ? Math.round(w).toLocaleString('en-GB') + ' N' : (w >= 1 ? w.toFixed(1) + ' N' : w.toFixed(3) + ' N');
+    if (b.id === 'iss') return 'Free-fall (60 kg pull = ' + Math.round(w) + ' N!)';
+    return '60 kg student weighs ' + wStr;
+  }
+
+  function buildVCalcHtml(b) {
+    if (b.isRegion || !b.semiMajorKm || !b.periodDays) return '';
+    if (b.category === 'comet') {
+      return '<div class="vcalc-box"><div class="vcalc-head">Orbital speed (P8.5 &amp; P8.6)</div>' +
+        '<div>v = 2πr ÷ T is for circular orbits. Comets follow stretched ellipses — watch the live speed above climb near the Sun and drop far away!</div></div>';
+    }
+    var rM = b.semiMajorKm * 1000;
+    var tSec = Math.abs(b.periodDays) * 86400;
+    var vMS = Math.round((2 * Math.PI * rM) / tSec);
+    var rLabel = (b.vCalc && b.vCalc.r) || (formatSci(rM) + ' m');
+    var tLabel = (b.vCalc && b.vCalc.T) || (formatSci(tSec) + ' s');
+    var vLabel = (b.vCalc && b.vCalc.v) || (vMS.toLocaleString('en-GB') + ' m/s');
+    return '<div class="vcalc-box"><div class="vcalc-head">Edexcel P8.6 Orbital speed check</div>' +
+      '<div class="vcalc-eq"><span>v =</span>' +
+      '<span class="vcalc-frac"><span class="num">2 × π × ' + esc(rLabel) + '</span><span class="den">' + esc(tLabel) + '</span></span>' +
+      '<span>≈ <b>' + esc(vLabel) + '</b></span></div></div>';
+  }
+
   function renderFactFile(id) {
     var b = bodyById[id];
     if (!b) return;
@@ -1256,47 +1436,47 @@
       }
     }
 
-    // Live telemetry strip
-    var liveHtml = '';
-    if (b.semiMajorKm > 0 && !b.isRegion) {
-      liveHtml = '<div class="live-strip">' +
-        '<div class="live-cell"><span>Live distance (' + (b.parent === 'sun' ? 'from Sun' : 'from ' + bodyById[b.parent].name) + ')</span><b id="live-dist">—</b></div>' +
-        '<div class="live-cell"><span>Live orbital speed</span><b id="live-speed">—</b></div>' +
-        '</div>';
-    }
+    // Compact 4-tile above-the-fold key strip (Live distance, Live speed, Gravity + W=mg, Size/Period)
+    var hasOrbit = b.semiMajorKm > 0 && !b.isRegion;
+    var keyStripHtml = '<div class="key-strip">' +
+      (hasOrbit
+        ? '<div class="key-tile live"><span class="k">Live distance (' + (b.parent === 'sun' ? 'Sun' : esc(bodyById[b.parent].name)) + ')</span><span class="v" id="live-dist">—</span></div>' +
+          '<div class="key-tile live"><span class="k">Live orbital speed</span><span class="v" id="live-speed">—</span></div>'
+        : '<div class="key-tile"><span class="k">Location</span><span class="v">' + esc(b.distanceLabel) + '</span></div>' +
+          '<div class="key-tile"><span class="k">Temperature</span><span class="v">' + esc(b.meanTempC) + '</span></div>') +
+      '<div class="key-tile grav"><span class="k">Gravity g (P8.3)</span><span class="v">' + (b.gravity ? esc(b.gravity + ' N/kg') : 'Negligible') + '</span><span class="sub">' + esc(formatWeight60(b)) + '</span></div>' +
+      '<div class="key-tile"><span class="k">' + (hasOrbit ? 'Orbit period · Radius' : 'Mean radius') + '</span><span class="v">' + (hasOrbit ? esc(formatPeriod(b.periodDays)) : esc(formatRadius(b.radiusKm))) + '</span><span class="sub">' + (hasOrbit ? 'Radius: ' + esc(formatRadius(b.radiusKm)) : esc(b.massKg)) + '</span></div>' +
+      '</div>';
 
-    // Key stats
-    var stats = [
-      ['Mean radius', formatRadius(b.radiusKm)],
-      ['Gravity (g)', b.gravity ? b.gravity + ' N/kg' : 'Negligible'],
-      ['Mass', b.massKg],
-      ['Temperature', b.meanTempC],
-      ['Orbital period', formatPeriod(b.periodDays)],
-      ['Distance / light', b.distanceLabel + (b.lightTime ? ' (' + b.lightTime + ')' : '')]
-    ];
-    if (b.axialTiltDeg !== undefined && !b.isRegion) {
-      stats.push(['Axial tilt', b.axialTiltDeg + '°']);
-      stats.push(['Mean orbit speed', b.speedNote || (b.meanSpeedKmS ? b.meanSpeedKmS + ' km/s' : '0 km/s (centre)')]);
-    }
-
-    var statHtml = '<div class="stat-grid">' + stats.map(function (st) {
-      return '<div class="stat-box"><span class="k">' + esc(st[0]) + '</span><span class="v">' + esc(st[1]) + '</span></div>';
-    }).join('') + '</div>';
-
-    // Related bodies (moons of this planet, or parent of this moon!)
+    // Related bodies (moons/satellites, parent planet, belt objects, or sibling comets)
     var relHtml = '';
-    var moons = DATA.bodies.filter(function (x) { return x.parent === b.id; });
-    if (moons.length) {
-      relHtml = '<div class="rel-row"><span class="rel-label">Moons:</span>' +
-        moons.map(function (m) {
+    var children = DATA.bodies.filter(function (x) { return x.parent === b.id; });
+    if (children.length) {
+      var lbl = b.id === 'earth' ? 'Satellites:' : 'Moons:';
+      relHtml = '<div class="rel-row"><span class="rel-label">' + lbl + '</span>' +
+        children.map(function (m) {
           return '<button type="button" class="rel-chip" data-jump="' + m.id + '">' + esc(m.name) + '</button>';
+        }).join('') + '</div>';
+    } else if (b.id === 'asteroid-belt') {
+      relHtml = '<div class="rel-row"><span class="rel-label">Notable bodies:</span>' +
+        ['ceres', 'vesta', 'bennu'].map(function (aid) {
+          return '<button type="button" class="rel-chip" data-jump="' + aid + '">' + esc(bodyById[aid].name) + '</button>';
+        }).join('') + '</div>';
+    } else if (b.category === 'comet') {
+      var others = ['halley', 'comet67p', 'halebopp'].filter(function (cid) { return cid !== b.id; });
+      relHtml = '<div class="rel-row"><span class="rel-label">Other comets:</span>' +
+        others.map(function (cid) {
+          return '<button type="button" class="rel-chip" data-jump="' + cid + '">' + esc(bodyById[cid].name) + '</button>';
         }).join('') + '</div>';
     } else if (b.parent && b.parent !== 'sun' && bodyById[b.parent]) {
       relHtml = '<div class="rel-row"><span class="rel-label">Orbits:</span>' +
         '<button type="button" class="rel-chip" data-jump="' + b.parent + '">← ' + esc(bodyById[b.parent].name) + '</button></div>';
+    } else if (b.category === 'asteroid' || b.id === 'ceres') {
+      relHtml = '<div class="rel-row"><span class="rel-label">Region:</span>' +
+        '<button type="button" class="rel-chip" data-jump="asteroid-belt">Main Asteroid Belt</button></div>';
     }
 
-    // IGCSE vs Beyond IGCSE educational tabs
+    // IGCSE vs Beyond IGCSE educational tabs (immediately visible above the fold!)
     var specChips = (b.igcse && b.igcse.specs || []).map(function (sp) {
       return '<a class="spec-chip" href="/specifications/physics.html#' + esc(sp) + '" target="_blank" rel="noopener">Edexcel ' + esc(sp) + '</a>';
     }).join('');
@@ -1320,6 +1500,7 @@
       '</div>' +
       '<div class="edu-pane' + (state.activeEduTab !== 'igcse' ? ' hidden' : '') + '" data-pane="igcse">' +
         (specChips ? '<div class="spec-chips">' + specChips + '</div>' : '') +
+        buildVCalcHtml(b) +
         '<ul class="edu-list">' + igcseBullets + '</ul>' +
         miscBox +
       '</div>' +
@@ -1328,13 +1509,26 @@
         '<ul class="edu-list">' + beyondBullets + '</ul>' +
       '</div>';
 
+    // Secondary reference data tucked neatly below the educational tabs
+    var secStats = [
+      ['Mass', b.massKg],
+      ['Temperature', b.meanTempC],
+      ['Distance / light', b.distanceLabel + (b.lightTime ? ' (' + b.lightTime + ')' : '')]
+    ];
+    if (b.axialTiltDeg !== undefined && !b.isRegion) {
+      secStats.push(['Axial tilt', b.axialTiltDeg + '°']);
+    }
+    var secHtml = '<div class="sec-stats-head">More physical data</div><div class="stat-grid">' + secStats.map(function (st) {
+      return '<div class="stat-box"><span class="k">' + esc(st[0]) + '</span><span class="v">' + esc(st[1]) + '</span></div>';
+    }).join('') + '</div>';
+
     factBody.innerHTML =
       photoHtml +
       '<p class="fact-summary">' + esc(b.summary) + '</p>' +
-      liveHtml +
-      statHtml +
+      keyStripHtml +
       relHtml +
-      eduHtml;
+      eduHtml +
+      secHtml;
 
     // Wire photo switcher, related chips, and edu tabs
     factBody.querySelectorAll('[data-photo]').forEach(function (btn) {
@@ -1382,10 +1576,27 @@
     speedEl.textContent = tele.speedKmS.toFixed(2) + ' km/s (' + Math.round(tele.speedKmS * 1000).toLocaleString('en-GB') + ' m/s)';
   }
 
+  function setSpeedSlider(val) {
+    state.speedSlider = Math.max(0, Math.min(100, Math.round(val)));
+    if (speedRange) speedRange.value = String(state.speedSlider);
+    speedReadout.textContent = formatSpeedLabel(getSimDaysPerSec());
+  }
+
   function selectBody(id, flyCamera) {
-    if (!bodyById[id]) return;
+    var b = bodyById[id];
+    if (!b) return;
     state.selectedId = id;
     state.activePhotoIdx = 0;
+
+    // Smoothly slow down when inspecting fast-orbiting moons or the ISS so they don't blur!
+    if (b.category === 'satellite' && state.speedSlider > 22) {
+      setSpeedSlider(16); // ~8 min/s -> ISS completes a clean visible lap around Earth in ~12 seconds!
+    } else if (b.category === 'moon' && Math.abs(b.periodDays) < 8 && state.speedSlider > 45) {
+      setSpeedSlider(38); // ~2 hr/s -> Io / Phobos / Enceladus glide smoothly
+    } else if (b.id === 'earth' && state.speedSlider > 68) {
+      setSpeedSlider(54); // ~1.2 days/s -> watch Moon orbit & Earth spin cleanly
+    }
+
     renderFactFile(id);
     factDrawer.classList.remove('hidden');
     factBody.scrollTop = 0;
@@ -1403,11 +1614,11 @@
   }
 
   /* ═══════════════════════ JUMP BAR & UI WIRING ═══════════════════════ */
+  // Clean 12-pill bar (fits desktop with zero scrolling; moons, ISS, asteroids & extra comets live inside Fact File chips & 3D clicks!)
   var JUMP_GROUPS = [
-    ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars'],
-    ['asteroid-belt', 'ceres', 'vesta', 'bennu'],
-    ['jupiter', 'io', 'europa', 'saturn', 'titan', 'enceladus', 'uranus', 'neptune', 'triton', 'pluto'],
-    ['halley', 'comet67p', 'halebopp']
+    ['sun', 'mercury', 'venus', 'earth', 'mars'],
+    ['asteroid-belt', 'jupiter', 'saturn', 'uranus', 'neptune'],
+    ['pluto', 'halley']
   ];
 
   function buildJumpBar() {
@@ -1450,7 +1661,7 @@
     DATA.bodies.forEach(function (b) {
       var ent = entries[b.id];
       if (!ent || b.isRegion) return;
-      if (b.category === 'moon') {
+      if (b.category === 'moon' || b.category === 'satellite') {
         ent.group.visible = state.layers.moons;
         if (ent.orbitLine && ent.orbitLine.userData.holder) {
           ent.orbitLine.userData.holder.visible = state.layers.moons;
@@ -1586,6 +1797,7 @@
 
   btnReset.addEventListener('click', function () {
     closeFactFile();
+    setSpeedSlider(DEFAULT_SPEED_SLIDER);
     camCtrl.targetYaw = 0.62;
     camCtrl.targetPitch = 0.44;
     focusCameraOn('sun', state.trueScale ? 3800 : 138, 0.44);
@@ -1612,6 +1824,7 @@
     ['opt-moons', 'moons'],
     ['opt-belts', 'belts'],
     ['opt-comets', 'comets'],
+    ['opt-vectors', 'vectors'],
     ['opt-zones', 'zones']
   ].forEach(function (pair) {
     var el = document.getElementById(pair[0]);
@@ -1680,6 +1893,7 @@
     }
 
     updateBodyPositions(dt);
+    updateForceArrows();
     updateCamera(dt);
     renderer.render(scene, camera);
     updateLabels();

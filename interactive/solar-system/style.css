@@ -282,6 +282,30 @@ button { cursor: pointer; }
 
 .scale-banner.hidden { display: none; }
 
+.vector-legend {
+  position: fixed;
+  top: 62px;
+  left: 10px;
+  z-index: 27;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 7px 12px;
+  background: var(--panel);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+  box-shadow: var(--shadow);
+}
+.vector-legend.hidden { display: none; }
+.vector-legend.pushed { top: 150px; }
+.vector-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.vector-legend i { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+
 .scale-banner .row {
   display: flex;
   flex-wrap: wrap;
@@ -603,7 +627,7 @@ button { cursor: pointer; }
 .photo-stage img {
   display: block;
   width: 100%;
-  max-height: 230px;
+  max-height: 185px;
   object-fit: contain;
   background: #000;
 }
@@ -652,6 +676,115 @@ button { cursor: pointer; }
   font-size: 15.5px;
   line-height: 1.5;
   color: #f1f5f9;
+}
+
+/* Compact Above-the-Fold 4-Tile Key Strip */
+.key-strip {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.key-tile {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.key-tile.live {
+  background: rgba(56, 189, 248, 0.09);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+.key-tile.grav {
+  background: rgba(245, 158, 11, 0.10);
+  border-color: rgba(245, 158, 11, 0.30);
+}
+
+.key-tile .k {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.85px;
+  color: var(--muted);
+}
+
+.key-tile.live .k { color: var(--cyan); }
+.key-tile.grav .k { color: var(--gold); }
+
+.key-tile .v {
+  display: block;
+  margin-top: 2px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.key-tile .sub {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+/* Worked P8.6 Orbital Speed Equation Box */
+.vcalc-box {
+  margin: 0 0 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(56, 189, 248, 0.09);
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  font-size: 13.5px;
+  color: #e0f2fe;
+}
+
+.vcalc-box .vcalc-head {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--cyan);
+  margin-bottom: 5px;
+}
+
+.vcalc-eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.vcalc-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.2;
+  font-size: 12.5px;
+}
+
+.vcalc-frac .num {
+  padding: 0 4px 2px;
+  border-bottom: 1.5px solid #7dd3fc;
+}
+
+.vcalc-frac .den {
+  padding: 2px 4px 0;
+}
+
+.sec-stats-head {
+  margin-top: 16px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
 }
 
 /* Live Telemetry Strip */
