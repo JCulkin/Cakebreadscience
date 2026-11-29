@@ -162,7 +162,6 @@ C['cell'] = el => {
           `<div class="cell-sw-svg"></div>` +
           `<button type="button" class="cell-sw-nav next" aria-label="Next cell type" title="Next cell type">›</button>` +
         `</div>` +
-        `<div class="cell-sw-rings" aria-hidden="true"><i></i><i></i></div>` +
       `</div></div>`;
     const card = $('.cell-sw-card', el);
     const render = (dir) => {
@@ -205,7 +204,6 @@ C['spec-rolo'] = el => {
         `<div class="spec-rolo-body"></div>` +
         `<button type="button" class="cell-sw-nav next" aria-label="Next specialised cell" title="Next cell">›</button>` +
       `</div>` +
-      `<div class="cell-sw-rings" aria-hidden="true"><i></i><i></i></div>` +
     `</div></div>`;
   const card = $('.cell-sw-card', el);
   const render = (dir) => {

@@ -55,10 +55,11 @@
               "versions": [
                 "2026-11-25",
                 "2026-11-26",
-                "2026-11-27"
+                "2026-11-27",
+                "2026-11-29"
               ],
               "split": true,
-              "studentStatus": "draft"
+              "studentStatus": "checked"
             },
             {
               "code": "2c",

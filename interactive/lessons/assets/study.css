@@ -658,14 +658,6 @@ body.mode-all .step-foot{display:none}
 }
 .cell-sw-nextbtn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .cell-sw-nextbtn:active{transform:translateY(1px);box-shadow:none}
-/* Subtle Rolodex spindle notches along bottom edge */
-.cell-sw-rings{
-  display:flex;justify-content:center;gap:88px;height:10px;background:#fff;padding-bottom:3px;
-}
-.cell-sw-rings i{
-  display:block;width:22px;height:8px;border-radius:6px 6px 0 0;
-  border:2px solid #9db39e;border-bottom:0;background:#d6e2d6;
-}
 /* Specialised cells Diagram-vs-Micrograph Rolodex */
 .spec-rolo{margin:16px 0 22px}
 .spec-rolo .cell-sw-tab{font-size:14px;padding:8px 10px 9px}
