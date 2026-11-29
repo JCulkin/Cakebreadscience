@@ -57,7 +57,7 @@ def main() -> int:
     subj, code = args.topic.split("/")
     deck_p = ROOT / "interactive" / "lessons" / subj / code / "draft" / "deck.html"
     txt = deck_p.read_text(encoding="utf-8")
-    secs = re.findall(r'<section\b[^>]*class="ps"[^>]*>.*?</section>', txt, re.S)
+    secs = re.findall(r'<section\b[^>]*class="[^"]*\bps\b[^"]*"[^>]*>.*?</section>', txt, re.S)
     secs = [s for s in secs if 'data-auto=' not in s.split('>', 1)[0]]
     scripts = [s for s in re.findall(r'<script\b[^>]*src="([^"]+)"[^>]*></script>', txt)
                if "lesson.js" not in s and "home-link" not in s]
