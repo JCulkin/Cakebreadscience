@@ -110,6 +110,8 @@
 
   function renderNotesQuestion(q, onlyPart, opts) {
     const courseFilter = (opts && opts.courseFilter) || 'all'; // 'all' | 'sa' | 'da'
+    const student = !!(opts && opts.studentMode);
+    const qNum = opts && opts.num ? opts.num : 0;
     let parts = onlyPart ? q.parts.filter(p => p.label === onlyPart) : q.parts.slice();
     if (courseFilter === 'sa') parts = parts.filter(p => partCourse(p) === 'SA+DA');
     if (courseFilter === 'da') parts = parts.filter(p => partCourse(p) === 'DA');
@@ -122,7 +124,8 @@
     const stim = (single && single.stimulus) ? single.stimulus : q.stimulus;
     const hasVis = !!(svg || tbl);
     const qCourse = questionCourse(q, parts);
-    const cardCourseCls = qCourse === 'DA' ? ' da-only' : qCourse === 'MIXED' ? ' mixed-card' : ' sa-card';
+    const qIsDa = qCourse === 'DA';
+    const cardCourseCls = qIsDa ? ' da-only' : qCourse === 'MIXED' ? ' mixed-card' : ' sa-card';
 
     const partsHtml = parts.map(p => {
       const ms = p.markScheme;
@@ -130,46 +133,64 @@
       const isCalc = ms.style === 'calc';
       const isCorms = p.kind === 'corms' || ms.style === 'corms';
       const pCourse = partCourse(p);
-      const pCls = pCourse === 'DA' ? ' da-only' : ' sa-part';
+      const pIsDa = pCourse === 'DA';
+      const pCls = (pIsDa ? ' da-only' : ' sa-part') + (student && qIsDa ? ' in-da-card' : '');
       const ptsHtml = ms.points.map((pt, idx) => {
         const link = isChain && pt.link && idx < ms.points.length - 1
           ? `<div class="eb-link"><span>↓</span><i>${esc(pt.link)}</i></div>` : '';
         const defCode = isCalc ? 'M' + (idx + 1) : 'MP' + (idx + 1);
-        return `<label class="eb-pt"><input type="checkbox" data-max="${p.marks}"><span class="eb-pt-code">${esc(pt.code || defCode)}</span><span class="eb-pt-txt">${pt.text}</span></label>${link}`;
+        const codeSpan = student
+          ? (isCorms && pt.code ? `<span class="eb-pt-code">${esc(pt.code)}</span>` : '')
+          : `<span class="eb-pt-code">${esc(pt.code || defCode)}</span>`;
+        return `<label class="eb-pt"><input type="checkbox" data-max="${p.marks}">${codeSpan}<span class="eb-pt-txt">${pt.text}</span></label>${link}`;
       }).join('');
-      const acc = ms.accept && ms.accept.length ? `<div class="eb-acc"><b>Accept:</b> ${ms.accept.map(esc).join('; ')}</div>` : '';
-      const ign = ms.ignore && ms.ignore.length ? `<div class="eb-ign"><b>Ignore:</b> ${ms.ignore.map(esc).join('; ')}</div>` : '';
-      const rej = ms.reject && ms.reject.length ? `<div class="eb-rej"><b>Watch out (do not allow):</b> ${ms.reject.map(esc).join('; ')}</div>` : '';
-      const ecf = ms.ecf ? `<div class="eb-ecf"><b>ECF:</b> ${esc(ms.ecf)}</div>` : '';
+      const acc = ms.accept && ms.accept.length ? `<div class="eb-acc"><b>${student ? 'Also accepted:' : 'Accept:'}</b> ${ms.accept.map(esc).join('; ')}</div>` : '';
+      const ign = !student && ms.ignore && ms.ignore.length ? `<div class="eb-ign"><b>Ignore:</b> ${ms.ignore.map(esc).join('; ')}</div>` : '';
+      const rej = ms.reject && ms.reject.length ? `<div class="eb-rej"><b>${student ? 'Tip — avoid saying:' : 'Watch out (do not allow):'}</b> ${ms.reject.map(esc).join('; ')}</div>` : '';
+      const ecf = ms.ecf ? `<div class="eb-ecf"><b>${student ? 'Error carried forward:' : 'ECF:'}</b> ${esc(ms.ecf)}</div>` : '';
       const pTbl = p.table ? `<div class="eb-ptbl">${renderTable(p.table, 'eb-tbl')}</div>` : '';
       const kLbl = kindLabel(p.kind);
-      const metaPills = [
-        courseBadgeHtml(pCourse, true),
-        p.ao ? `<span class="eb-badge ao">${esc(p.ao)}</span>` : '',
-        kLbl ? `<span class="eb-badge kind">${esc(kLbl)}</span>` : ''
-      ].filter(Boolean).join(' ');
-      const ruleTxt = (ms.rule || `${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}`) + (ms.ora ? ' · ORA (or reverse argument)' : '');
-      const msTitle = isCorms
-        ? 'CORMS experimental design mark scheme'
-        : isChain
-          ? 'Linked chain mark scheme'
-          : isCalc
-            ? 'Worked calculation mark scheme'
-            : 'Mark scheme';
+      const metaPills = student
+        ? (pIsDa && !qIsDa ? `<span class="eb-da-chip">Double Award</span>` : '')
+        : [
+            courseBadgeHtml(pCourse, true),
+            p.ao ? `<span class="eb-badge ao">${esc(p.ao)}</span>` : '',
+            kLbl ? `<span class="eb-badge kind">${esc(kLbl)}</span>` : ''
+          ].filter(Boolean).join(' ');
+      const ruleTxt = (ms.rule || `${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}`) + (ms.ora ? (student ? ' · or reverse argument' : ' · ORA (or reverse argument)') : '');
+      const msTitle = student
+        ? (isCorms ? 'Tick each CORMS point you included' : 'Tick each point you included')
+        : isCorms
+          ? 'CORMS experimental design mark scheme'
+          : isChain
+            ? 'Linked chain mark scheme'
+            : isCalc
+              ? 'Worked calculation mark scheme'
+              : 'Mark scheme';
       const cmdRe = new RegExp('^' + p.command.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i');
       const bodyText = cmdRe.test(p.text) ? `<span class="eb-cmd">${esc(p.command)}</span> ${p.text.replace(cmdRe, '')}` : p.text;
+      const partLabelInline = parts.length > 1 ? `<b class="eb-plbl-n">(${esc(p.label)})</b> ` : '';
+      const qBlock = student
+        ? `<div class="eb-pq">
+            <div class="eb-pq-main">
+              ${metaPills ? `<div class="eb-pq-meta">${metaPills}</div>` : ''}
+              <div class="eb-pq-txt">${partLabelInline}${bodyText}</div>
+            </div>
+            <span class="eb-pmk">${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}</span>
+          </div>`
+        : `<div class="eb-pq">
+            <div class="eb-pq-main">
+              <div class="eb-pq-meta">${partLabelInline}${metaPills}</div>
+              <div class="eb-pq-txt">${bodyText}</div>
+            </div>
+            <span class="eb-pmk">[${p.marks}]</span>
+          </div>`;
       return `<div class="eb-part${pCls}">
-        <div class="eb-pq">
-          <div class="eb-pq-main">
-            <div class="eb-pq-meta">${parts.length > 1 ? `<b class="eb-plbl-n">(${esc(p.label)})</b> ` : ''}${metaPills}</div>
-            <div class="eb-pq-txt">${bodyText}</div>
-          </div>
-          <span class="eb-pmk">[${p.marks}]</span>
-        </div>
+        ${qBlock}
         ${pTbl}
-        <textarea class="eb-ans" placeholder="Write your answer before opening the mark scheme…"></textarea>
+        <textarea class="eb-ans" placeholder="${student ? 'Jot down your key points here before checking…' : 'Write your answer before opening the mark scheme…'}"></textarea>
         <details class="eb-ms-det">
-          <summary><span>Show mark scheme</span><span class="eb-ms-score" data-score>0 / ${p.marks}</span></summary>
+          <summary><span class="eb-ms-lbl">${student ? 'Check your answer' : 'Show mark scheme'}</span><span class="eb-ms-score" data-score>0 / ${p.marks}</span></summary>
           <div class="eb-ms-in">
             <div class="eb-ms-top"><span>${msTitle}</span><span>${esc(ruleTxt)}</span></div>
             <div class="eb-ms-pts">${ptsHtml}</div>
@@ -179,11 +200,18 @@
       </div>`;
     }).join('');
 
+    const headHtml = student
+      ? `<div class="eb-head">
+          <div class="eb-head-l">${qNum ? `<span class="eb-qnum" data-qnum>Question ${qNum}</span>` : ''}<span class="eb-title">${esc(q.title)}</span></div>
+          <div class="eb-badges">${qIsDa ? `<span class="eb-da-chip">Double Award</span>` : ''}<span class="eb-badge marks">${totMarks} ${totMarks === 1 ? 'mark' : 'marks'}</span></div>
+        </div>`
+      : `<div class="eb-head">
+          <div class="eb-head-l"><span class="eb-id">${esc(q.id)}</span><span class="eb-title">${esc(q.title)}</span></div>
+          <div class="eb-badges">${courseBadgeHtml(qCourse, false)}${q.spec.map(s => `<span class="eb-badge spec">${esc(s)}</span>`).join('')}<span class="eb-badge marks">${totMarks} ${totMarks === 1 ? 'mark' : 'marks'}</span></div>
+        </div>`;
+
     return `<article class="eb-card${cardCourseCls}" data-qid="${esc(q.id)}" data-course="${esc(qCourse)}">
-      <div class="eb-head">
-        <div class="eb-head-l"><span class="eb-id">${esc(q.id)}</span><span class="eb-title">${esc(q.title)}</span></div>
-        <div class="eb-badges">${courseBadgeHtml(qCourse, false)}${q.spec.map(s => `<span class="eb-badge spec">${esc(s)}</span>`).join('')}<span class="eb-badge marks">${totMarks} ${totMarks === 1 ? 'mark' : 'marks'}</span></div>
-      </div>
+      ${headHtml}
       <div class="eb-body">
         <div class="eb-stim${hasVis ? ' has-vis' : ''}">
           <div class="eb-stim-txt">${stim}${svg && tbl ? tbl : ''}</div>
@@ -482,10 +510,127 @@
           b.closest('.eb-pt').classList.toggle('checked', b.checked);
           if (b.checked) c++;
         });
-        badge.textContent = Math.min(c, max) + ' / ' + max;
+        const sc = Math.min(c, max);
+        badge.textContent = sc + ' / ' + max;
+        badge.classList.toggle('has-score', sc > 0);
+        const card = det.closest('.eb-card');
+        if (card) {
+          const anyTicked = !!card.querySelector('.eb-ms-det input[type="checkbox"]:checked');
+          card.classList.toggle('eb-attempted', anyTicked);
+          const wrap = card.closest('.eb-student');
+          if (wrap && wrap._syncTabs) wrap._syncTabs();
+        }
       };
       boxes.forEach(b => b.addEventListener('change', update));
     });
+  }
+
+  function wireStudentPager(wrap) {
+    const cards = [...wrap.querySelectorAll(':scope > .eb-card')];
+    if (cards.length <= 1) return;
+    const nav = wrap.querySelector('.eb-nav');
+    const tabsEl = wrap.querySelector('.eb-tabs');
+    const toggleBtn = wrap.querySelector('.eb-showall');
+    const pager = wrap.querySelector('.eb-pager');
+    const prevBtn = wrap.querySelector('.eb-prev');
+    const nextBtn = wrap.querySelector('.eb-next');
+    const countEl = wrap.querySelector('.eb-pcount');
+    let cur = 0;
+    let showAll = false;
+
+    const visibleCards = () => {
+      const hideDa = document.body.classList.contains('hide-da');
+      return cards.filter(c => !(hideDa && c.classList.contains('da-only')));
+    };
+
+    const sync = () => {
+      const vis = visibleCards();
+      if (!vis.length) {
+        if (nav) nav.style.display = 'none';
+        if (pager) pager.style.display = 'none';
+        return;
+      }
+      if (nav) nav.style.display = '';
+      if (cur >= vis.length) cur = vis.length - 1;
+      if (cur < 0) cur = 0;
+
+      vis.forEach((c, idx) => {
+        const qn = c.querySelector('[data-qnum]');
+        if (qn) qn.textContent = `Question ${idx + 1}`;
+      });
+
+      cards.forEach(c => {
+        const idx = vis.indexOf(c);
+        if (idx === -1) {
+          c.classList.remove('eb-active');
+          c.classList.add('eb-hidden');
+        } else {
+          const on = showAll || idx === cur;
+          c.classList.toggle('eb-active', on);
+          c.classList.toggle('eb-hidden', !on);
+        }
+      });
+
+      if (tabsEl) {
+        tabsEl.innerHTML = vis.map((c, idx) => {
+          const isDa = c.classList.contains('da-only');
+          const done = c.classList.contains('eb-attempted');
+          const active = !showAll && idx === cur;
+          return `<button type="button" class="eb-tab${active ? ' on' : ''}${done ? ' done' : ''}" data-idx="${idx}" aria-pressed="${active ? 'true' : 'false'}">Q${idx + 1}${isDa ? '<span class="eb-tab-da">DA</span>' : ''}${done ? '<span class="eb-tab-ok" aria-label="checked">✓</span>' : ''}</button>`;
+        }).join('');
+        tabsEl.querySelectorAll('.eb-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            showAll = false;
+            cur = +btn.dataset.idx;
+            sync();
+          });
+        });
+      }
+
+      if (toggleBtn) {
+        toggleBtn.textContent = showAll ? 'One at a time' : `Show all ${vis.length}`;
+      }
+      if (pager) {
+        pager.style.display = showAll || vis.length <= 1 ? 'none' : '';
+      }
+      if (prevBtn) prevBtn.disabled = cur === 0;
+      if (nextBtn) nextBtn.disabled = cur >= vis.length - 1;
+      if (countEl) countEl.textContent = `Question ${cur + 1} of ${vis.length}`;
+    };
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        showAll = !showAll;
+        sync();
+      });
+    }
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (cur > 0) {
+          cur--;
+          sync();
+          nav && nav.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const vis = visibleCards();
+        if (cur < vis.length - 1) {
+          cur++;
+          sync();
+          nav && nav.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+
+    wrap._syncTabs = sync;
+    sync();
+
+    if (typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(() => sync());
+      obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
   }
 
   async function mount(el) {
@@ -538,8 +683,17 @@
           }
         }
       } else {
-        el.innerHTML = `<div class="eb-wrap">${qs.map(q => renderNotesQuestion(q, onlyPart)).join('')}</div>`;
+        const multiQ = qs.length > 1;
+        const navHtml = multiQ
+          ? `<div class="eb-nav"><div class="eb-tabs" role="tablist" aria-label="Choose an exam question"></div><button type="button" class="eb-showall">Show all</button></div>`
+          : '';
+        const pagerHtml = multiQ
+          ? `<div class="eb-pager"><button type="button" class="eb-prev">← Previous</button><span class="eb-pcount"></span><button type="button" class="eb-next">Next question →</button></div>`
+          : '';
+        el.innerHTML = `<div class="eb-wrap eb-student">${navHtml}${qs.map((q, i) => renderNotesQuestion(q, onlyPart, { studentMode: true, num: i + 1 })).join('')}${pagerHtml}</div>`;
+        const wrap = el.querySelector('.eb-student');
         wireSelfMark(el);
+        if (multiQ && wrap) wireStudentPager(wrap);
       }
     } catch (e) {
       el.textContent = 'Could not load exam question: ' + e.message;

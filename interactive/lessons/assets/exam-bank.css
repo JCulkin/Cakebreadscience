@@ -63,6 +63,88 @@
 .eb-ecf{background:#f5f3ff;border-left:4px solid #6d28d9;padding:5px 9px;border-radius:4px;color:#4c1d95}
 .eb-rej{background:#fef2f2;border-left:4px solid #c8001e;padding:5px 9px;border-radius:4px;color:#7f1d1d}
 
+/* ---------- Student-friendly Revision Notes mode (.eb-student) ---------- */
+.eb-wrap.eb-student{gap:16px;margin:14px 0 22px}
+.eb-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#f7f5ef;border:1.5px solid #dfd9c9;border-radius:12px}
+.eb-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.eb-tab{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;border:1.5px solid #cfc9b8;background:#fff;color:#333;font:700 14px/1 'Barlow',Arial,sans-serif;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+.eb-tab:hover{border-color:var(--acc,#005e22);color:var(--acc,#005e22)}
+.eb-tab.on{background:var(--acc,#005e22);border-color:var(--acc,#005e22);color:#fff}
+.eb-tab.done:not(.on){border-color:#2e7d32;background:#f1f9f2;color:#1b5e20}
+.eb-tab-da{font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 5px;border-radius:4px;background:#e2e8f0;color:#334155}
+.eb-tab.on .eb-tab-da{background:rgba(255,255,255,.22);color:#fff}
+.eb-tab-ok{font-size:12px;font-weight:900;color:#2e7d32}
+.eb-tab.on .eb-tab-ok{color:#bbf7d0}
+.eb-showall{padding:6px 12px;border-radius:8px;border:1.5px solid #cfc9b8;background:#fff;color:#444;font:700 13.5px/1 'Barlow',Arial,sans-serif;cursor:pointer}
+.eb-showall:hover{border-color:#333;color:#111}
+
+.eb-student .eb-card{border:1.5px solid #d8d3c4;border-top:5px solid var(--acc,#005e22);border-left:1.5px solid #d8d3c4;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+.eb-student .eb-card.da-only{border:1.5px solid #cbd5e1;border-top:5px solid #334155;border-left:1.5px solid #cbd5e1}
+.eb-student .eb-card.eb-hidden{display:none}
+.eb-student .eb-head{background:#f8f6f0;color:#111;border-bottom:1px solid #e7e3d6;padding:14px 20px}
+.eb-student .eb-card.da-only .eb-head{background:#f1f5f9;border-bottom:1px solid #cbd5e1}
+.eb-student .eb-qnum{font:800 13px/1 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--acc,#005e22);background:#fff;border:1.5px solid #d8d3c4;padding:5px 10px;border-radius:999px}
+.eb-student .eb-card.da-only .eb-qnum{color:#1e293b;border-color:#94a3b8}
+.eb-student .eb-title{font:700 18.5px/1.25 'Barlow',Arial,sans-serif;color:#111}
+.eb-student .eb-badge.marks{background:#fff;border:1.5px solid #d4cfc2;color:#333;font:700 13px/1 'Barlow',Arial,sans-serif;padding:5px 10px;border-radius:999px;text-transform:none;letter-spacing:0}
+.eb-da-chip{display:inline-flex;align-items:center;font:800 11.5px/1 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:4px 9px;border-radius:999px;background:#334155;color:#fff}
+
+.eb-student .eb-body{padding:20px 22px;gap:20px}
+.eb-student .eb-stim{gap:18px;align-items:center}
+.eb-student .eb-stim-txt{font:400 17px/1.6 'Barlow',Arial,sans-serif;color:#222}
+.eb-student .eb-vis{border:1px solid #e6e2d6;border-radius:12px;padding:12px;background:#fff}
+.eb-student .eb-vis svg{max-height:290px}
+.eb-student .eb-tbl{font-size:15.5px;border-radius:8px;overflow:hidden}
+.eb-student .eb-tbl th,.eb-student .eb-tbl td{border:1px solid #d4cfc2;padding:8px 12px}
+.eb-student .eb-tbl th{background:#f5f2ea;color:#222}
+
+.eb-student .eb-part{border-top:1px solid #ece8dd;padding-top:18px;gap:11px}
+.eb-student .eb-part:first-of-type{border-top:1px solid #ece8dd}
+.eb-student .eb-part.da-only{background:#f8fafc;border-left:4px solid #334155;padding:14px 16px;border-radius:0 10px 10px 0}
+.eb-student .eb-part.da-only.in-da-card{background:transparent;border-left:none;padding:18px 0 0;border-radius:0}
+.eb-student .eb-pq{gap:14px}
+.eb-student .eb-pq-txt{font:600 17px/1.5 'Barlow',Arial,sans-serif;color:#111}
+.eb-student .eb-plbl-n{color:var(--acc,#005e22);font-weight:800;margin-right:2px}
+.eb-student .eb-pmk{font:700 13px/1 'Barlow',Arial,sans-serif;background:#f4f1e8;border:1px solid #d8d3c4;color:#444;padding:5px 10px;border-radius:999px}
+
+.eb-student .eb-ans{min-height:74px;padding:11px 14px;border:1.5px solid #d4cfc2;border-radius:10px;background:#fcfbf8;font:400 16px/1.5 'Barlow',Arial,sans-serif;color:#111;transition:border-color .15s,background .15s}
+.eb-student .eb-ans:focus{outline:none;border-color:var(--acc,#005e22);background:#fff}
+.eb-student .eb-ans::placeholder{color:#8a8578}
+
+.eb-student .eb-ms-det{border:1.5px solid #cde2d0;border-radius:10px;background:#f7fbf8}
+.eb-student .eb-ms-det summary{padding:10px 14px;font:700 15.5px/1.2 'Barlow',Arial,sans-serif;color:#1b5e20;list-style:none}
+.eb-student .eb-ms-det summary::-webkit-details-marker{display:none}
+.eb-student .eb-ms-det summary:hover{background:#eef7f0}
+.eb-student .eb-ms-det[open] summary{background:#e9f5eb;border-bottom:1px solid #cde2d0}
+.eb-student .eb-ms-lbl::before{content:'▸ ';font-size:.9em}
+.eb-student .eb-ms-det[open] .eb-ms-lbl::before{content:'▾ '}
+.eb-student .eb-ms-score{background:#fff;color:#1b5e20;border:1.5px solid #a7d5ae;padding:4px 10px;border-radius:999px;font:700 13px/1 'Barlow',Arial,sans-serif}
+.eb-student .eb-ms-score.has-score{background:#1b5e20;border-color:#1b5e20;color:#fff}
+.eb-student .eb-ms-in{padding:14px 16px;gap:10px;background:#fff}
+.eb-student .eb-ms-top{color:#4b6b50;font:700 13.5px/1.3 'Barlow',Arial,sans-serif}
+.eb-student .eb-ms-pts{gap:7px}
+.eb-student .eb-pt{border:1px solid #dde8df;background:#fafdfb;border-radius:8px;padding:9px 12px}
+.eb-student .eb-pt:hover{border-color:#93c59b;background:#f2faf3}
+.eb-student .eb-pt.checked{border-color:#2e7d32;background:#e6f6e9}
+.eb-student .eb-pt-txt{font:400 15.5px/1.45 'Barlow',Arial,sans-serif}
+.eb-student .eb-notes{gap:6px;font-size:14px;margin-top:4px}
+.eb-student .eb-acc,.eb-student .eb-ecf,.eb-student .eb-rej{border-radius:6px;padding:7px 11px}
+
+.eb-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4px}
+.eb-pager button{padding:9px 16px;border-radius:10px;border:1.5px solid #cfc9b8;background:#fff;color:#222;font:700 15px/1 'Barlow',Arial,sans-serif;cursor:pointer;transition:border-color .12s,background .12s}
+.eb-pager button:hover:not(:disabled){border-color:var(--acc,#005e22);color:var(--acc,#005e22)}
+.eb-pager button.eb-next:not(:disabled){background:var(--acc,#005e22);border-color:var(--acc,#005e22);color:#fff}
+.eb-pager button:disabled{opacity:.4;cursor:default}
+.eb-pcount{font:600 14.5px/1 'Barlow',Arial,sans-serif;color:#555}
+
+@media(max-width:560px){
+  .eb-student .eb-head{padding:12px 14px}
+  .eb-student .eb-body{padding:14px}
+  .eb-student .eb-title{font-size:17px}
+  .eb-student .eb-pq-txt{font-size:16px}
+  .eb-nav{padding:8px 10px}
+}
+
 /* Real horizontal fractions for physics/chemistry equations inside exam bank */
 .eb-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 4px;font-size:.9em}
 .eb-frac>span:first-child{border-bottom:2.5px solid currentColor;padding:0 6px 2px}
