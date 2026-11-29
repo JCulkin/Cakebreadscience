@@ -129,7 +129,8 @@ def freeze(topic, date, deck_only=False, notes_only=False):
         if not is_prev and os.path.isdir(draft_img):
             s, a_i, r_i = sync_shared_images(topic_dir, draft_img, s)
             added_img += a_i; reused_img += r_i
-        used_set.update(re.findall(re.escape(ASSET_URL) + r'([\w.-]+)', s))
+        used_set.update(f for f in re.findall(re.escape(ASSET_URL) + r'([\w.-]+)(?=["\'\s)?#])', s)
+                        if os.path.isfile(os.path.join(ROOT, 'assets', f)))
         contents.append((p, s, is_prev))
     used = sorted(used_set)
     assets_dst = os.path.join(dst, '_assets')
@@ -142,7 +143,8 @@ def freeze(topic, date, deck_only=False, notes_only=False):
     for f in used: shutil.copy(os.path.join(ROOT, 'assets', f), os.path.join(assets_dst, f))
     for p, s, is_prev in contents:
         if not is_prev:
-            s = s.replace(ASSET_URL, '_assets/')
+            for f in used:
+                s = s.replace(ASSET_URL + f, '_assets/' + f)
             s = re.sub(r'data-status="draft"', f'data-status="checked" data-version="{date}" data-topic="{topic}"', s, count=1)
         open(p, 'w', encoding='utf-8').write(s)
     if notes_only:
