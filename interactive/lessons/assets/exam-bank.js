@@ -118,13 +118,144 @@
     </article>`;
   }
 
-  function renderSlideQuestion(q, onlyPart, revealed, hideHd) {
-    const part = onlyPart ? (q.parts.find(p => p.label === onlyPart) || q.parts[0]) : null;
-    const parts = onlyPart ? [part] : q.parts;
+  function renderSlideQuestionView(q, parts, single, stim, svg, tbl) {
+    const multi = parts.length > 1;
     const totMarks = parts.reduce((t, p) => t + p.marks, 0);
-    const stim = (part && part.stimulus) ? part.stimulus : q.stimulus;
-    const svg = (part && part.hideDiagram) ? '' : renderDiagram(q.diagram);
-    const tbl = (part && part.hideTable) ? '' : renderTable(q.table, 'eb-slide-tbl');
+    const hasVis = !!(svg || tbl);
+    const tableOnly = !svg && !!tbl;
+    const qLines = parts.map(p => {
+      const lbl = multi ? `<span class="ebq-lbl">(${p.label})</span> ` : '';
+      const mk = ` <span class="ebq-mk">[${p.marks}]</span>`;
+      return `<div class="ebq-part">${lbl}${p.text}${mk}</div>`;
+    }).join('');
+    const listCls = multi ? (parts.length >= 3 ? ' ebq-3' : ' ebq-2') : ' ebq-1';
+    const visCol = hasVis
+      ? `<div class="ebq-vis${tableOnly ? ' tbl-only' : ''}">${svg ? `<div class="ebq-fig">${svg}</div>` : ''}${tbl ? `<div class="ebq-fig ebq-fig-tbl">${tbl}</div>` : ''}</div>`
+      : '';
+    return {
+      maxStep: 0,
+      html: `<div class="ebq-wrap${hasVis ? ' has-vis' : ''}${tableOnly ? ' tbl-only' : ''}">
+        <div class="ebq-text${listCls}">
+          <div class="ebq-stim">${stim}</div>
+          <div class="ebq-qs">${qLines}</div>
+        </div>
+        ${visCol}
+      </div>`
+    };
+  }
+
+  function renderSlideAnswerView(q, parts, revealed, showPartLbl) {
+    const multi = parts.length > 1;
+    const onCls = revealed ? ' on' : '';
+    // Pick highest-value watch-out (prioritise highest-mark / Explain part, max 2 concise traps)
+    const rejects = [];
+    parts.slice().sort((a, b) => (b.marks - a.marks) || ((b.markScheme.style === 'chain' ? 1 : 0) - (a.markScheme.style === 'chain' ? 1 : 0))).forEach(p => {
+      (p.markScheme.reject || []).forEach(r => {
+        if (rejects.length < 2 && !rejects.includes(r)) rejects.push(r);
+      });
+    });
+
+    if (!multi) {
+      const p = parts[0];
+      const ms = p.markScheme;
+      const isChain = ms.style === 'chain';
+      const isCalc = ms.style === 'calc';
+      const nPts = ms.points.length;
+      const maxStep = Math.max(1, nPts);
+      const dense = nPts >= 5 ? ' dense' : nPts >= 4 ? ' med' : '';
+      const labelPrefix = showPartLbl ? `<span class="eba-qlbl">(${p.label})</span> ` : '';
+      const ruleTxt = ms.rule || `${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}`;
+      const kicker = isChain ? `Mark scheme — ${ruleTxt}` : isCalc ? `Worked calculation — ${ruleTxt}` : `Mark scheme — ${ruleTxt}`;
+
+      const rows = ms.points.map((pt, i) => {
+        const st = i + 1;
+        const conn = isChain && pt.link && i < nPts - 1
+          ? `<div class="eba-conn${onCls}" data-s="${st + 1}"><span class="eba-rail"></span><span class="eba-link">↓ ${esc(pt.link)}</span></div>` : '';
+        return `<div class="eba-step${onCls}" data-s="${st}">
+          <span class="eba-num">${i + 1}</span>
+          <span class="eba-txt">${pt.text}</span>
+          <span class="eba-mk">[1]</span>
+        </div>${conn}`;
+      }).join('');
+
+      const trap = rejects.length
+        ? `<div class="eba-trap${onCls}" data-s="${maxStep}"><span class="eba-trap-tag">Watch out — do not allow:</span> ${rejects.map(esc).join('; ')}</div>`
+        : '';
+
+      return {
+        maxStep,
+        html: `<div class="eba-wrap${dense}">
+          <div class="eba-qbar">
+            <div class="eba-qtxt">${labelPrefix}${p.text}</div>
+            <span class="eba-qmk">[${p.marks}]</span>
+          </div>
+          <div class="eba-kicker${onCls}" data-s="1">${esc(kicker)}</div>
+          <div class="eba-spine${isChain ? ' chain' : ''}">${rows}</div>
+          ${trap}
+        </div>`
+      };
+    }
+
+    // Multi-part full-screen answer slide (2–3 parts, clean hairline dividers, zero heavy boxes)
+    const maxStep = parts.length;
+    const totalPts = parts.reduce((n, p) => n + p.markScheme.points.length, 0);
+    const dense = (parts.length >= 3 || totalPts >= 5) ? ' dense' : '';
+
+    const blocks = parts.map((p, pi) => {
+      const st = pi + 1;
+      const ms = p.markScheme;
+      const isChain = ms.style === 'chain';
+      const qLine = `<div class="eba-mp-q"><span class="eba-qlbl">(${p.label})</span> <span>${p.text}</span> <span class="eba-qmk-sm">[${p.marks}]</span></div>`;
+      let aBody = '';
+      if (ms.points.length === 1) {
+        aBody = `<div class="eba-mp-one"><span class="eba-tick">✓</span><span class="eba-txt">${ms.points[0].text}</span></div>`;
+      } else {
+        aBody = `<div class="eba-mp-pts">${ms.points.map((pt, idx) => {
+          const lead = isChain && idx > 0
+            ? `<span class="eba-arr">↓</span>`
+            : `<span class="eba-num sm">${idx + 1}</span>`;
+          const linkInline = isChain && pt.link && idx < ms.points.length - 1
+            ? ` <i class="eba-inline-link">${esc(pt.link)}</i>` : '';
+          return `<div class="eba-mp-pt">${lead}<span class="eba-txt">${pt.text}${linkInline}</span></div>`;
+        }).join('')}</div>`;
+      }
+      return `<div class="eba-mp-blk${onCls}" data-s="${st}">${qLine}${aBody}</div>`;
+    }).join('');
+
+    const trap = rejects.length
+      ? `<div class="eba-trap${onCls}" data-s="${maxStep}"><span class="eba-trap-tag">Watch out — do not allow:</span> ${rejects.map(esc).join('; ')}</div>`
+      : '';
+
+    return {
+      maxStep,
+      html: `<div class="eba-wrap eba-multi${dense}">
+        <div class="eba-mp-list">${blocks}</div>
+        ${trap}
+      </div>`
+    };
+  }
+
+  function renderSlideQuestion(q, onlyPart, revealed, hideHd, view, partsFilter) {
+    let parts = q.parts;
+    if (partsFilter && partsFilter.length) {
+      parts = q.parts.filter(p => partsFilter.includes(p.label));
+    } else if (onlyPart) {
+      const found = q.parts.find(p => p.label === onlyPart);
+      parts = found ? [found] : [q.parts[0]];
+    }
+    const single = parts.length === 1 ? parts[0] : null;
+    const stim = (single && single.stimulus) ? single.stimulus : q.stimulus;
+    const svg = (single && single.hideDiagram) ? '' : renderDiagram(q.diagram);
+    const tbl = (single && single.hideTable) ? '' : renderTable(q.table, 'eb-slide-tbl');
+
+    if (view === 'question') {
+      return renderSlideQuestionView(q, parts, single, stim, svg, tbl);
+    }
+    if (view === 'answer') {
+      return renderSlideAnswerView(q, parts, revealed, !!(partsFilter && partsFilter.length));
+    }
+
+    const totMarks = parts.reduce((t, p) => t + p.marks, 0);
     const vis = svg ? `<div class="eb-slide-fig">${svg}</div>` : '';
     const tblHtml = tbl ? `<div class="eb-slide-fig eb-slide-fig-tbl">${tbl}</div>` : '';
     const hasRight = !!(vis || tblHtml);
@@ -265,13 +396,15 @@
     const id = el.dataset.id;
     const topic = el.dataset.topic || topicFromId(id);
     const onlyPart = el.dataset.part || '';
+    const partsFilter = el.dataset.parts ? el.dataset.parts.split(',').map(s => s.trim()).filter(Boolean) : null;
+    const view = el.dataset.view || '';
     const onSlide = el.dataset.mode === 'slide' || !!el.closest('#stage, #deck-src');
     const sec = onSlide ? el.closest('section.ps') : null;
     const hideHd = el.dataset.nohd === '1' || !!(sec && sec.querySelector(':scope > h2'));
 
     // Synchronously register a data-s="1" placeholder so lesson.js & diff/index.html
-    // immediately count step 1 (p.max = 1) before the async JSON fetch resolves.
-    if (onSlide && el.dataset.reveal !== '1') {
+    // immediately count step 1 (p.max = 1) before the async JSON fetch resolves (except pure question slides).
+    if (onSlide && view !== 'question' && el.dataset.reveal !== '1') {
       el.innerHTML = '<div class="eb-slide"><div class="eb-slide-ms" data-s="1"></div></div>';
     }
 
@@ -282,11 +415,14 @@
       if (onSlide) {
         const pre = el.querySelector('[data-s="1"]');
         const alreadyShown = el.dataset.reveal === '1' || !!(pre && pre.classList.contains('on')) || !!(sec && sec.shown >= 1);
-        const res = renderSlideQuestion(qs[0], onlyPart, alreadyShown, hideHd);
+        const res = renderSlideQuestion(qs[0], onlyPart, alreadyShown, hideHd, view, partsFilter);
         el.innerHTML = res.html;
         if (sec) {
           sec.max = Math.max(sec.max || 0, res.maxStep);
-          if (alreadyShown) {
+          if (res.maxStep === 0) {
+            const h = sec.querySelector('.hint');
+            if (h) h.style.display = 'none';
+          } else if (alreadyShown) {
             sec.shown = sec.max;
             el.querySelectorAll('[data-s]').forEach(e => e.classList.add('on'));
             const h = sec.querySelector('.hint');
