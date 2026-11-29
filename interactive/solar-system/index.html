@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>3D Solar System Simulation — Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="viewport" aria-label="Interactive 3D Solar System simulation">
+  <canvas id="sim-canvas" aria-label="3D view of the Solar System"></canvas>
+  <div id="labels-layer" aria-hidden="false"></div>
+</main>
+
+<!-- TOP HUD BAR -->
+<header class="hud-top">
+  <div class="brand-pill">
+    <div>
+      <h1>Solar System</h1>
+      <div class="sub">IGCSE Physics P8 &amp; Beyond</div>
+    </div>
+  </div>
+
+  <label id="scale-toggle-pill" class="scale-toggle" title="Switch all planet sizes, moon orbits, rings, belts and distances to a single accurate 1:1 linear scale">
+    <input id="chk-true-scale" type="checkbox">
+    <span>Accurate sizes &amp; distances</span>
+    <span class="badge">1:1 scale</span>
+  </label>
+
+  <div class="top-actions">
+    <button id="btn-compare" type="button" class="hud-btn" title="Compare the true diameters of the Sun, planets, Moon and Pluto">
+      <span>Compare sizes</span>
+    </button>
+    <button id="btn-options" type="button" class="hud-btn" aria-expanded="false" aria-controls="options-panel">
+      <span>Layers</span><span class="lbl-hide"> ▾</span>
+    </button>
+  </div>
+</header>
+
+<!-- TRUE 1:1 SCALE TEACHING BANNER -->
+<section id="scale-banner" class="scale-banner hidden" aria-live="polite">
+  <div><b>True 1:1 scale active</b> (1 unit = 100,000 km). Real space is over 99.9999% empty — click any target ring or jump straight to a scale demo:</div>
+  <div class="row">
+    <button id="preset-earth-moon" type="button" class="mini-pill">Earth–Moon real gap</button>
+    <button id="preset-sun-earth" type="button" class="mini-pill">Sun → Inner planets</button>
+    <button id="preset-full-true" type="button" class="mini-pill">Full system (to Pluto)</button>
+  </div>
+</section>
+
+<!-- LAYERS & OPTIONS POPOVER -->
+<aside id="options-panel" class="options-panel hidden" aria-label="Simulation layers">
+  <h2>Display layers</h2>
+  <div class="opt-list">
+    <label class="opt-row"><span>Orbit paths</span><input id="opt-orbits" type="checkbox" checked></label>
+    <label class="opt-row"><span>Body labels &amp; target pins</span><input id="opt-labels" type="checkbox" checked></label>
+    <label class="opt-row"><span>Moons (12 major moons)</span><input id="opt-moons" type="checkbox" checked></label>
+    <label class="opt-row"><span>Asteroid &amp; Kuiper belts</span><input id="opt-belts" type="checkbox" checked></label>
+    <label class="opt-row"><span>Comets &amp; twin tails</span><input id="opt-comets" type="checkbox" checked></label>
+    <label class="opt-row"><span>Habitable zone &amp; Frost line</span><input id="opt-zones" type="checkbox"></label>
+  </div>
+  <div class="opt-sep"></div>
+  <p class="opt-note">
+    <b>Controls:</b> Drag to orbit · Scroll or pinch to zoom · Click any planet, moon, asteroid or comet for its fact file with real NASA/ESA photos · <kbd>Space</kbd> to pause.
+  </p>
+  <div class="opt-links">
+    <a href="/specifications/physics.html#P8.2">P8 Astrophysics spec →</a>
+    <a href="credits.html">Image &amp; texture credits</a>
+  </div>
+</aside>
+
+<!-- CLICK-ANYWHERE POP-UP FACT FILE DRAWER -->
+<aside id="fact-drawer" class="fact-drawer hidden" aria-label="Celestial body fact file">
+  <div class="fact-head">
+    <div>
+      <div id="fact-kicker" class="fact-kicker">Planet</div>
+      <h2 id="fact-title" class="fact-title">Earth</h2>
+    </div>
+    <div class="fact-head-btns">
+      <button id="btn-fly" type="button" class="icon-btn primary" title="Centre camera closely on this body">Fly close</button>
+      <button id="btn-close-fact" type="button" class="icon-btn" aria-label="Close fact file">✕</button>
+    </div>
+  </div>
+  <div id="fact-scroll" class="fact-scroll"></div>
+</aside>
+
+<!-- TRUE DIAMETER COMPARISON MODAL -->
+<div id="compare-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="compare-heading">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="compare-heading">True Size Line-Up (Exact Diameters)</h2>
+      <button id="btn-close-compare" type="button" class="icon-btn" aria-label="Close size comparison">✕</button>
+    </div>
+    <p class="cmp-note">Every circle below uses the <b>exact same linear scale</b>. Only a sliver of the Sun fits on the left — you could line up <b>109 Earths</b> across the Sun’s diameter, and fit roughly <b>1.3 million Earths</b> inside it!</p>
+    <div id="compare-svg-wrap" class="cmp-wrap"></div>
+    <p class="cmp-note"><b>Why models cheat:</b> even if we shrink the Sun to a 10 cm grapefruit, Earth becomes a 1 mm grain of salt <b>11 metres away</b>, and Neptune sits <b>323 metres away</b>. Tick <b>Accurate sizes &amp; distances</b> in the top bar to see that emptiness in 3D.</p>
+  </div>
+</div>
+
+<!-- INITIAL INTERACTION HINT -->
+<div id="hint-toast" class="hint-toast">Drag to orbit · Scroll to zoom · Click any planet, moon, asteroid or comet for its fact file</div>
+
+<!-- BOTTOM NAVIGATION & PLAYBACK DOCK -->
+<footer class="hud-bottom">
+  <nav id="jump-bar" class="jump-bar" aria-label="Jump to celestial body"></nav>
+  <div class="time-bar">
+    <button id="btn-play" type="button" class="time-btn">❚❚ Pause</button>
+    <div class="speed-wrap">
+      <label for="speed-range" style="font-size:12.5px;color:#94a3b8;font-weight:600">Speed</label>
+      <input id="speed-range" type="range" min="0" max="100" step="1" value="45" aria-label="Simulation speed">
+      <span id="speed-readout" class="speed-readout"></span>
+    </div>
+    <button id="btn-reset" type="button" class="time-btn">Reset view</button>
+    <span id="sim-clock" class="sim-clock">Day 0</span>
+  </div>
+</footer>
+
+<script src="lib/three.min.js"></script>
+<script src="data.js"></script>
+<script src="sim.js"></script>
+<script src="/js/home-link.js" data-mode="float" data-pos="bottom"></script>
+</body>
+</html>

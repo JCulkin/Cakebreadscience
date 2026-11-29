@@ -1,7 +1,19 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "note": "ONLY list directly reviewable standalone deliverables here: dedicated asset/screenshot showcase pages (e.g. /staging-review/game-icons.html), visual comparison sheets, or brand-new standalone pages to read end-to-end (e.g. /research/). Do NOT log general in-situ UI tweaks, buttons, filters, or behaviour changes — the teacher checks those directly in-situ.",
   "items": [
+    {
+      "id": "solar-system-3d",
+      "category": "pages",
+      "status": "review",
+      "date": "2026-11-29",
+      "title": "3D Solar System Simulation (/interactive/solar-system/)",
+      "summary": "Standalone interactive 3D Solar System built for IGCSE Physics P8 (Astrophysics) and classroom Beyond-IGCSE discussion. Models the Sun, all 8 planets with real NASA/Solar System Scope surface textures (Earth day/night city lights + clouds, Saturn/Uranus rings), 12 major moons, Main Asteroid & Kuiper belts, Ceres/Vesta/Bennu, and 3 Keplerian comets (Halley, 67P, Hale–Bopp) with twin tails pointing away from the Sun. Includes an Accurate sizes & distances 1:1 true-scale checkbox, a True Size Line-Up modal, and clickable fact files with real NASA/ESA photos and IGCSE P8 vs Beyond IGCSE tabs.",
+      "previewUrl": "/interactive/solar-system/",
+      "extraLinks": [
+        { "label": "Image & texture credits", "url": "/interactive/solar-system/credits.html" }
+      ]
+    },
     {
       "id": "synthetic-lesson-exam-bank-pilot",
       "category": "showcase",
