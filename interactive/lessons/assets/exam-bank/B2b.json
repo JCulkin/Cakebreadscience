@@ -1,0 +1,117 @@
+{
+  "topic": "B2b",
+  "subject": "biology",
+  "title": "Cell structure",
+  "spec": "B2.2–B2.4",
+  "questions": [
+    {
+      "id": "B2b-01",
+      "title": "Structures and functions in a plant cell",
+      "spec": ["B2.2", "B2.3"],
+      "sa": true,
+      "level": "core",
+      "marks": 5,
+      "stimulus": "The diagram shows a plant cell from a leaf with four structures labelled A, B, C and D.",
+      "diagram": {
+        "source": "dg",
+        "maker": "cell",
+        "hard": false,
+        "seed": 12
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": ["B2.2", "B2.3"],
+          "sa": true,
+          "marks": 3,
+          "text": "Name structures <b>B</b>, <b>C</b> and <b>D</b> and state one function of <b>B</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "B1", "text": "<b>B:</b> <b>ribosome</b> — site of <b>protein synthesis</b>" },
+              { "code": "B2", "text": "<b>C:</b> <b>cell membrane</b> (partially permeable; controls entry/exit of substances)" },
+              { "code": "B3", "text": "<b>D:</b> <b>chloroplast</b> (absorbs light for photosynthesis)" }
+            ],
+            "accept": ["B: makes proteins (must also name ribosome for full credit if asked; 1 mark for B name+function, 1 for C, 1 for D)"],
+            "reject": ["C: cell wall (arrow C points to the inner membrane)", "D: mitochondrion"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B2.3"],
+          "sa": true,
+          "marks": 2,
+          "text": "Explain why active cells such as muscle cells and root hair cells contain many copies of structure <b>A</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 linked marks",
+            "points": [
+              { "code": "M1", "text": "<b>A is a mitochondrion</b>, the site of <b>aerobic respiration</b>", "link": "which…" },
+              { "code": "M2", "text": "<b>Releases large amounts of energy (ATP)</b> needed for muscle contraction / active transport" }
+            ],
+            "reject": ["mitochondria make/create energy", "mitochondria carry out photosynthesis"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B2b-02",
+      "title": "Plant cells vs animal cells",
+      "spec": ["B2.2", "B2.3", "B2.4"],
+      "sa": true,
+      "level": "core",
+      "marks": 5,
+      "stimulus": "A student examines unlabelled microscope slides of a cheek cell (animal) and an onion epidermis cell (plant).",
+      "table": {
+        "headers": ["Cell structure", "Present in animal cell?", "Present in plant cell?"],
+        "rows": [
+          ["Nucleus", "Yes", "Yes"],
+          ["Cellulose cell wall", "No", "Yes"],
+          ["Permanent vacuole", "No", "Yes"],
+          ["Chloroplasts", "No", "In green parts only"],
+          ["Ribosomes", "Yes", "Yes"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["B2.4"],
+          "sa": true,
+          "marks": 3,
+          "hideTable": true,
+          "stimulus": "A student compares a palisade leaf cell with a human cheek cell.",
+          "text": "State <b>three</b> structures found in a palisade plant cell that are <b>not</b> found in an animal cell.",
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "B1", "text": "<b>Cellulose cell wall</b>" },
+              { "code": "B2", "text": "<b>Permanent vacuole</b> (containing cell sap)" },
+              { "code": "B3", "text": "<b>Chloroplasts</b> (containing chlorophyll)" }
+            ],
+            "accept": ["starch grains (carbohydrate store in plants vs glycogen in animals)"],
+            "reject": ["cell membrane", "nucleus", "mitochondria", "cytoplasm"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B2.3", "B2.4"],
+          "sa": true,
+          "marks": 2,
+          "text": "Onion bulb cells grow underground. Explain why onion bulb cells have a <b>cell wall</b> and <b>permanent vacuole</b>, but <b>no chloroplasts</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "B1", "text": "<b>No chloroplasts:</b> underground cells receive <b>no light</b>, so they cannot carry out <b>photosynthesis</b>" },
+              { "code": "B2", "text": "<b>Cell wall &amp; vacuole:</b> still needed to <b>support / strengthen</b> the cell and keep it <b>turgid</b> (filled with cell sap)" }
+            ],
+            "reject": ["onion cells are animal cells", "they do not need energy"]
+          }
+        }
+      ]
+    }
+  ]
+}

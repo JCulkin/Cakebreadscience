@@ -1,0 +1,172 @@
+{
+  "topic": "B1",
+  "subject": "biology",
+  "title": "Living organisms",
+  "spec": "B1.1–B1.4",
+  "questions": [
+    {
+      "id": "B1-01",
+      "title": "Prokaryotic cell structure",
+      "spec": ["B1.2", "B1.3"],
+      "sa": true,
+      "level": "core",
+      "marks": 5,
+      "stimulus": "The diagram shows a single-celled microorganism observed under an electron microscope, with four features labelled A, B, C and D.",
+      "diagram": {
+        "source": "dg",
+        "maker": "cell",
+        "hard": false,
+        "seed": 4
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": ["B1.3"],
+          "sa": true,
+          "marks": 2,
+          "text": "Name the structures labelled <b>A</b> and <b>D</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              { "code": "B1", "text": "<b>A:</b> <b>plasmid</b> (small ring of DNA)" },
+              { "code": "B2", "text": "<b>D:</b> <b>circular chromosome</b> / loop of DNA" }
+            ],
+            "accept": ["D: DNA loop / bacterial chromosome"],
+            "reject": ["D: nucleus", "A: vacuole"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B1.2", "B1.3"],
+          "sa": true,
+          "marks": 3,
+          "text": "Explain how the diagram shows that this organism is a <b>prokaryote</b> (bacterium) rather than a eukaryotic cell.",
+          "markScheme": {
+            "rule": "Any 3 valid points (max 3)",
+            "points": [
+              { "code": "B1", "text": "It has <b>no nucleus</b> (DNA is not enclosed in a nuclear membrane)" },
+              { "code": "B2", "text": "Its genetic material is a <b>circular chromosome / loop of DNA</b> free in the cytoplasm" },
+              { "code": "B3", "text": "It contains <b>plasmids</b> (small rings of DNA)" },
+              { "code": "B4", "text": "It has <b>no mitochondria</b> (or chloroplasts / membrane-bound organelles)" }
+            ],
+            "accept": ["presence of a flagellum for movement (in some bacteria)"],
+            "reject": ["it has a cell wall (plants and fungi also have cell walls)", "it has ribosomes"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B1-02",
+      "title": "Comparing eukaryotic kingdoms",
+      "spec": ["B1.2"],
+      "sa": true,
+      "level": "core",
+      "marks": 5,
+      "stimulus": "A biologist studies four eukaryotic organisms (W, X, Y and Z) and records their features in the table. The diagram shows a unicellular example of organism Y.",
+      "diagram": {
+        "source": "dg",
+        "maker": "cell",
+        "hard": false,
+        "seed": 3
+      },
+      "table": {
+        "headers": ["Organism", "Cell wall?", "Chloroplasts?", "Carbohydrate store", "Nutrition"],
+        "rows": [
+          ["W", "Yes (cellulose)", "Yes", "Starch", "Photosynthesis"],
+          ["X", "No", "No", "Glycogen", "Feeds on other organisms"],
+          ["Y", "Yes (chitin)", "No", "Glycogen", "Saprotrophic"],
+          ["Z", "Some", "Some", "Varies", "Varies (mostly unicellular)"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": ["B1.2"],
+          "sa": true,
+          "marks": 2,
+          "hideDiagram": true,
+          "stimulus": "The table compares four eukaryotic kingdoms: W, X, Y and Z.",
+          "text": "Identify the kingdoms represented by <b>Y</b> and <b>Z</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              { "code": "B1", "text": "<b>Y:</b> <b>Fungi</b>" },
+              { "code": "B2", "text": "<b>Z:</b> <b>Protoctists</b> (protoctista)" }
+            ],
+            "reject": ["Y: plants", "Z: bacteria / prokaryotes"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B1.2"],
+          "sa": true,
+          "marks": 3,
+          "hideDiagram": true,
+          "stimulus": "Multicellular fungi such as Mucor are made of thread-like hyphae forming a mycelium and feed saprotrophically.",
+          "text": "Explain how a fungus carries out <b>saprotrophic nutrition</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 linked points (max 3)",
+            "points": [
+              { "code": "M1", "text": "Hyphae <b>secrete extracellular enzymes</b> onto dead / decaying organic matter", "link": "which…" },
+              { "code": "M2", "text": "<b>Digest / break down</b> large insoluble molecules into small soluble molecules outside the fungus", "link": "then…" },
+              { "code": "M3", "text": "The soluble products are <b>absorbed</b> (by diffusion) into the fungal cells" },
+              { "code": "M4", "text": "Used for <b>respiration</b> or growth (or stored as glycogen)" }
+            ],
+            "accept": ["extracellular digestion outside the body before absorption"],
+            "reject": ["fungi carry out photosynthesis", "fungi ingest solid food"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B1-03",
+      "title": "Characteristics of life and pathogens",
+      "spec": ["B1.1", "B1.4"],
+      "sa": true,
+      "level": "foundation",
+      "marks": 4,
+      "stimulus": "Influenza is caused by a virus, whereas malaria is caused by Plasmodium (a protoctist). Both are described as pathogens.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["B1.4"],
+          "sa": true,
+          "marks": 1,
+          "text": "Define the term <b>pathogen</b>.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "B1", "text": "A <b>microorganism / organism that causes disease</b>" }
+            ],
+            "accept": ["an infectious agent (bacteria, fungi, protoctist or virus) that causes disease"],
+            "reject": ["any bacterium / microbe", "a poison or toxin"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B1.1", "B1.4"],
+          "sa": true,
+          "marks": 3,
+          "text": "Explain why biologists do <b>not</b> classify viruses as living organisms, referring to their structure and reproduction.",
+          "markScheme": {
+            "rule": "Any 3 valid points (max 3)",
+            "points": [
+              { "code": "B1", "text": "Viruses are <b>not made of cells</b> (they have no cytoplasm, cell membrane or organelles)" },
+              { "code": "B2", "text": "They consist only of a <b>protein coat</b> surrounding <b>genetic material (DNA or RNA)</b>" },
+              { "code": "B3", "text": "They can <b>only reproduce inside a living host cell</b> (parasitic)" },
+              { "code": "B4", "text": "They do <b>not</b> carry out other life processes (e.g. respiration, nutrition, excretion, growth)" }
+            ],
+            "reject": ["viruses are too small to be alive", "viruses have no DNA"]
+          }
+        }
+      ]
+    }
+  ]
+}

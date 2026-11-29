@@ -1,0 +1,113 @@
+{
+  "topic": "B2a",
+  "subject": "biology",
+  "title": "Level of organisation",
+  "spec": "B2.1",
+  "questions": [
+    {
+      "id": "B2a-01",
+      "title": "Levels of organisation in a flowering plant",
+      "spec": ["B2.1"],
+      "sa": true,
+      "level": "foundation",
+      "marks": 4,
+      "stimulus": "The diagram shows a cross-section through a green leaf, which contains upper epidermis (D), palisade cells, spongy mesophyll, guard cells (C) and vascular bundles.",
+      "diagram": {
+        "source": "dg",
+        "maker": "leaf",
+        "hard": false,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["B2.1"],
+          "sa": true,
+          "marks": 2,
+          "text": "Place these five levels of biological organisation in order from <b>smallest to largest</b>: <i>organ, organelle, system, tissue, cell</i>.",
+          "markScheme": {
+            "rule": "2 marks (1 mark for 1 swap)",
+            "points": [
+              { "code": "B1", "text": "<b>Organelle → cell → tissue → organ → system</b> (2 marks for all five in exact order)" },
+              { "code": "B2", "text": "1 mark if four are in the correct order with one adjacent pair swapped" }
+            ],
+            "reject": ["largest to smallest (reversed order)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B2.1"],
+          "sa": true,
+          "marks": 2,
+          "text": "Explain why a <b>leaf</b> is classified as an <b>organ</b> rather than a tissue.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 linked marks",
+            "points": [
+              { "code": "M1", "text": "A leaf is made of <b>several different tissues</b> (e.g. epidermis, palisade mesophyll, xylem, phloem)", "link": "that…" },
+              { "code": "M2", "text": "<b>Work together</b> to carry out a specific function (photosynthesis / gas exchange)" }
+            ],
+            "accept": ["a tissue is a group of similar cells, whereas an organ contains multiple tissue types"],
+            "reject": ["a leaf is made of many cells (true of tissues too)"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B2a-02",
+      "title": "Classifying structures in humans",
+      "spec": ["B2.1"],
+      "sa": true,
+      "level": "core",
+      "marks": 5,
+      "stimulus": "A student classifies five biological examples found in the human body in the table below.",
+      "table": {
+        "headers": ["Example", "Description"],
+        "rows": [
+          ["P — Mitochondrion", "Subcellular structure where aerobic respiration takes place"],
+          ["Q — Ciliated epithelium", "Sheet of similar cells lining the trachea that sweep mucus upward"],
+          ["R — Stomach", "Contains muscular, glandular and epithelial layers that digest food"],
+          ["S — Red blood cell", "Biconcave specialised cell that transports oxygen"],
+          ["T — Circulatory system", "Heart, blood vessels and blood working together to transport substances"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": ["B2.1"],
+          "sa": true,
+          "marks": 3,
+          "text": "Match each letter <b>P</b>, <b>Q</b> and <b>R</b> to the correct level of organisation (organelle, cell, tissue, organ or organ system).",
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "B1", "text": "<b>P:</b> <b>organelle</b>" },
+              { "code": "B2", "text": "<b>Q:</b> <b>tissue</b>" },
+              { "code": "B3", "text": "<b>R:</b> <b>organ</b>" }
+            ],
+            "reject": ["Q: organ", "R: organ system"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["B2.1"],
+          "sa": true,
+          "marks": 2,
+          "text": "Define the terms <b>tissue</b> and <b>organ system</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              { "code": "B1", "text": "<b>Tissue:</b> a group of <b>similar (specialised) cells</b> working together to perform a specific function" },
+              { "code": "B2", "text": "<b>Organ system:</b> a group of <b>different organs</b> working together to perform a major body function" }
+            ],
+            "reject": ["a tissue is one cell", "an organ system is a group of cells"]
+          }
+        }
+      ]
+    }
+  ]
+}
