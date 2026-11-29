@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "subjects": [
     {
       "id": "biology",
@@ -95,10 +95,11 @@
               "code": "2f",
               "title": "Respiration",
               "spec": "2.34–2.39",
-              "status": "draft",
-              "draftUpdated": "2026-11-28",
+              "status": "checked",
+              "draftUpdated": "2026-11-29",
               "versions": [
-                "2026-11-26"
+                "2026-11-26",
+                "2026-11-29"
               ],
               "split": true,
               "studentStatus": "draft"
@@ -235,7 +236,7 @@
               "spec": "1.37–1.43",
               "status": "draft",
               "split": true,
-              "draftUpdated": "2026-11-28",
+              "draftUpdated": "2026-11-29",
               "versions": [
                 "2026-11-18",
                 "2026-11-22",
@@ -250,7 +251,7 @@
               "spec": "1.44–1.51",
               "status": "draft",
               "split": true,
-              "draftUpdated": "2026-11-28",
+              "draftUpdated": "2026-11-29",
               "versions": [
                 "2026-11-26",
                 "2026-11-26-2",
@@ -491,7 +492,7 @@
               "title": "Astrophysics (8b motion in the universe, 8c stellar evolution)",
               "spec": "8.1–8.10",
               "status": "draft",
-              "draftUpdated": "2026-11-28",
+              "draftUpdated": "2026-11-29",
               "versions": [],
               "split": true,
               "studentStatus": "draft"
