@@ -273,9 +273,14 @@ ul.pts li,ol.pts li{margin:5px 0}
 .tag-pill.beyond{background:var(--purple);color:#fff}
 
 .da-block{
-  position:relative;border:2px dashed #5d6d7e;border-radius:8px;
-  padding:14px 16px;margin:16px 0;background:#f8fafc;
+  position:relative;border:2px solid #334155;border-left:8px solid #2c3e50;border-radius:10px;
+  padding:16px 18px;margin:18px 0;background:#f4f7fa;
+  box-shadow:inset 0 0 0 1px rgba(44,62,80,.06);
 }
+.da-block > .tag-pill.da:first-child{
+  display:inline-block;margin-bottom:6px;padding:4px 10px;font-size:12px;letter-spacing:.9px;
+}
+.da-block > :last-child{margin-bottom:0}
 .da-step-banner{
   display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
   background:#edf2f7;border:2px solid #2c3e50;border-left:8px solid #2c3e50;
@@ -356,6 +361,8 @@ figure.pic figcaption{margin-top:10px;padding-top:8px;border-top:1px solid #ece6
   margin-top:8px;font:700 15px/1.35 'Barlow',Arial,sans-serif;color:#444;
 }
 @media(max-width:480px){
+  .eqn{font-size:15px;gap:6px}
+  .eqn .term{padding:4px 8px}
   .eqn-box{padding:14px 12px}
   .eqn-box-main{flex-direction:column;gap:4px;font-size:19px}
   .eqn-box-main .eqn-arr{transform:rotate(90deg);font-size:1.25em;margin:2px 0}
