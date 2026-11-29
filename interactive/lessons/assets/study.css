@@ -287,6 +287,7 @@ body.hide-beyond .beyond-only,body.hide-beyond .beyond-block{display:none!import
 /* ---------- layout grids, cards, figures, tables ---------- */
 .card{background:#faf8f3;border:2px solid var(--ink);border-radius:8px;padding:14px}
 .grid2{display:grid;gap:14px;margin:14px 0}
+.grid2 > *,.grid3 > *{min-width:0}
 @media(min-width:680px){.grid2{grid-template-columns:1fr 1fr}}
 .grid3{display:grid;gap:14px;margin:14px 0}
 @media(min-width:740px){.grid3{grid-template-columns:repeat(3,1fr)}}
@@ -315,6 +316,36 @@ figure.pic figcaption{margin-top:10px;padding-top:8px;border-top:1px solid #ece6
 .eqn .term{display:inline-block;padding:5px 11px;border:3px solid var(--c);color:var(--c);background:#fff;border-radius:8px;line-height:1.12}
 .eqn .op{font-size:1.15em;color:#111;font-weight:900}
 .eqn .arr{font-size:1.35em;font-weight:900;color:#111;margin:0 4px;line-height:1}
+
+/* clean single-box mobile-friendly chemical / word equation card */
+.eqn-box{
+  background:#f3faf4;border:2.5px solid var(--acc);border-radius:12px;
+  padding:16px 18px;margin:14px 0 18px;text-align:center;
+}
+.eqn-box.sym{background:#f5f8fc;border-color:var(--blue)}
+.eqn-box-tag{
+  display:inline-block;margin-bottom:8px;padding:2px 9px;border-radius:999px;
+  background:var(--acc);color:#fff;
+  font:800 11.5px/1.3 'Barlow',Arial,sans-serif;letter-spacing:.9px;text-transform:uppercase;
+}
+.eqn-box.sym .eqn-box-tag{background:var(--blue)}
+.eqn-box-main{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;
+  font:800 22px/1.35 'Barlow',Arial,sans-serif;color:#111;letter-spacing:-.1px;
+}
+.eqn-box-main .eqn-side{display:inline-block}
+.eqn-box-main .eqn-arr{
+  display:inline-block;color:var(--acc);font-weight:900;font-size:1.18em;line-height:1;
+}
+.eqn-box.sym .eqn-box-main .eqn-arr{color:var(--blue)}
+.eqn-box-sub{
+  margin-top:8px;font:700 15px/1.35 'Barlow',Arial,sans-serif;color:#444;
+}
+@media(max-width:480px){
+  .eqn-box{padding:14px 12px}
+  .eqn-box-main{flex-direction:column;gap:4px;font-size:19px}
+  .eqn-box-main .eqn-arr{transform:rotate(90deg);font-size:1.25em;margin:2px 0}
+}
 
 /* comparison checkmarks, structure badges & aerobic/anaerobic tinting */
 table.cmpcell td.yes,table.cmpcell td.no{text-align:center;font-weight:900;font-size:18px}
