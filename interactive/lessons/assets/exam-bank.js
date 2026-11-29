@@ -194,9 +194,19 @@
     </article>`;
   }
 
-  function renderSlideQuestionView(q, parts, single, stim, svg, tbl) {
+  function renderImgFigure(imgSpec, cls) {
+    if (!imgSpec || !imgSpec.src) return '';
+    const bg = imgSpec.bg ? `background:${esc(imgSpec.bg)};` : '';
+    const fit = imgSpec.fit === 'contain' ? 'contain' : 'cover';
+    const pad = fit === 'contain' ? 'padding:12px;' : '';
+    const cap = imgSpec.cap ? `<figcaption class="eb-photo-cap">${esc(imgSpec.cap)}</figcaption>` : '';
+    return `<figure class="${cls}"><div class="eb-photo-frame" style="${bg}${pad}"><img decoding="async" src="${esc(imgSpec.src)}" alt="${esc(imgSpec.alt || imgSpec.cap || '')}" style="object-fit:${fit}"></div>${cap}</figure>`;
+  }
+
+  function renderSlideQuestionView(q, parts, single, stim, svg, tbl, imgSpec) {
     const multi = parts.length > 1;
-    const hasVis = !!(svg || tbl);
+    const useImg = !svg && !tbl && !!(imgSpec && imgSpec.src);
+    const hasVis = !!(svg || tbl || useImg);
     const tableOnly = !svg && !!tbl;
     const qLines = parts.map(p => {
       const lbl = multi ? `<span class="ebq-lbl">(${p.label})</span> ` : '';
@@ -205,12 +215,14 @@
       return `<div class="ebq-part">${lbl}${p.text}${mk}${pTbl}</div>`;
     }).join('');
     const listCls = multi ? (parts.length >= 3 ? ' ebq-3' : ' ebq-2') : ' ebq-1';
-    const visCol = hasVis
+    const visCol = useImg
+      ? `<div class="ebq-vis ebq-img-only">${renderImgFigure(imgSpec, 'eb-photo')}</div>`
+      : hasVis
       ? `<div class="ebq-vis${tableOnly ? ' tbl-only' : ''}">${svg ? `<div class="ebq-fig">${svg}</div>` : ''}${tbl ? `<div class="ebq-fig ebq-fig-tbl">${tbl}</div>` : ''}</div>`
       : '';
     return {
       maxStep: 0,
-      html: `<div class="ebq-wrap${hasVis ? ' has-vis' : ''}${tableOnly ? ' tbl-only' : ''}">
+      html: `<div class="ebq-wrap${hasVis ? ' has-vis' : ''}${tableOnly ? ' tbl-only' : ''}${useImg ? ' has-photo' : ''}">
         <div class="ebq-text${listCls}">
           <div class="ebq-stim">${stim}</div>
           <div class="ebq-qs">${qLines}</div>
@@ -220,7 +232,7 @@
     };
   }
 
-  function renderSlideAnswerView(q, parts, revealed, showPartLbl) {
+  function renderSlideAnswerView(q, parts, revealed, showPartLbl, imgSpec) {
     const multi = parts.length > 1;
     const onCls = revealed ? ' on' : '';
     const rejects = [];
@@ -259,16 +271,28 @@
         ? `<div class="eba-trap${onCls}" data-s="${maxStep}"><span class="eba-trap-tag">Watch out — do not allow:</span> ${rejects.map(esc).join('; ')}</div>`
         : '';
 
+      const hasSideImg = !!(imgSpec && imgSpec.src);
+      const bodyHtml = hasSideImg
+        ? `<div class="eba-body">
+            <div class="eba-main">
+              <div class="eba-kicker${onCls}" data-s="1">${esc(kicker)}</div>
+              <div class="eba-spine${isChain ? ' chain' : ''}">${rows}</div>
+              ${trap}
+            </div>
+            <div class="eba-side">${renderImgFigure(imgSpec, 'eb-photo eba-photo')}</div>
+          </div>`
+        : `<div class="eba-kicker${onCls}" data-s="1">${esc(kicker)}</div>
+          <div class="eba-spine${isChain ? ' chain' : ''}">${rows}</div>
+          ${trap}`;
+
       return {
         maxStep,
-        html: `<div class="eba-wrap${dense}">
+        html: `<div class="eba-wrap${dense}${hasSideImg ? ' has-img' : ''}">
           <div class="eba-qbar">
             <div class="eba-qtxt">${labelPrefix}${p.text}</div>
             <span class="eba-qmk">[${p.marks}]</span>
           </div>
-          <div class="eba-kicker${onCls}" data-s="1">${esc(kicker)}</div>
-          <div class="eba-spine${isChain ? ' chain' : ''}">${rows}</div>
-          ${trap}
+          ${bodyHtml}
         </div>`
       };
     }
@@ -311,7 +335,7 @@
     };
   }
 
-  function renderSlideQuestion(q, onlyPart, revealed, hideHd, view, partsFilter) {
+  function renderSlideQuestion(q, onlyPart, revealed, hideHd, view, partsFilter, imgSpec) {
     let parts = q.parts;
     if (partsFilter && partsFilter.length) {
       parts = q.parts.filter(p => partsFilter.includes(p.label));
@@ -325,10 +349,10 @@
     const tbl = (single && single.hideTable) ? '' : renderTable(q.table, 'eb-slide-tbl');
 
     if (view === 'question') {
-      return renderSlideQuestionView(q, parts, single, stim, svg, tbl);
+      return renderSlideQuestionView(q, parts, single, stim, svg, tbl, imgSpec);
     }
     if (view === 'answer') {
-      return renderSlideAnswerView(q, parts, revealed, !!(partsFilter && partsFilter.length));
+      return renderSlideAnswerView(q, parts, revealed, !!(partsFilter && partsFilter.length), imgSpec);
     }
 
     const totMarks = parts.reduce((t, p) => t + p.marks, 0);
@@ -486,7 +510,14 @@
       if (onSlide) {
         const pre = el.querySelector('[data-s="1"]');
         const alreadyShown = el.dataset.reveal === '1' || !!(pre && pre.classList.contains('on')) || !!(sec && sec.shown >= 1);
-        const res = renderSlideQuestion(qs[0], onlyPart, alreadyShown, hideHd, view, partsFilter);
+        const imgSpec = el.dataset.img ? {
+          src: el.dataset.img,
+          alt: el.dataset.alt || '',
+          cap: el.dataset.cap || '',
+          fit: el.dataset.fit || 'cover',
+          bg: el.dataset.bg || ''
+        } : null;
+        const res = renderSlideQuestion(qs[0], onlyPart, alreadyShown, hideHd, view, partsFilter, imgSpec);
         el.innerHTML = res.html;
         if (sec) {
           sec.max = Math.max(sec.max || 0, res.maxStep);
