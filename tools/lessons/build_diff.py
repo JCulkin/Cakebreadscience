@@ -424,11 +424,12 @@ def main() -> int:
                     if v_file.exists():
                         old_html = v_file.read_text(encoding="utf-8", errors="replace")
                         before_base_url = f"/interactive/lessons/{sid}/{code}/v{latest_v}/"
-                        if (v_dir / "assets" / "lesson.css").exists():
-                            before_assets_url = f"/interactive/lessons/{sid}/{code}/v{latest_v}/assets/"
+                        v_assets_name = "_assets" if (v_dir / "_assets").exists() else "assets"
+                        if (v_dir / v_assets_name / "lesson.css").exists():
+                            before_assets_url = f"/interactive/lessons/{sid}/{code}/v{latest_v}/{v_assets_name}/"
                         before_tags_url = "/interactive/lessons/tags.css"
                         before_label = f"checked v{latest_v}"
-                        v_chem = v_dir / "assets" / "chem.js"
+                        v_chem = v_dir / v_assets_name / "chem.js"
                         if v_chem.exists():
                             lesson_chem_changed = changed_chem_components(v_chem.read_text(encoding="utf-8", errors="replace"), cur_chem_js)
 
