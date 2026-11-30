@@ -451,6 +451,274 @@ C['crystal-trio'] = el => {
   (function loop(){ if (spinAll && vis && el.offsetParent !== null) ctrls.forEach(c => c.step()); requestAnimationFrame(loop); })();
 };
 
+/* ====================== Beyond IGCSE: 3D crystals in context of a dimmed infinite giant lattice ====================== */
+C['crystal-infinite'] = el => {
+  const deck = isDeck(el), uid = 'cinf' + (uidN++);
+  el.classList.add('nonav');
+  el.style.cssText += 'display:flex;flex-direction:column;gap:'+(deck?'12px':'10px')+';width:100%;height:100%;min-height:0';
+
+  const buildContext = kind => {
+    const coreNodes = [], coreEdges = [], frame = [], ghostNodes = [], ghostEdges = [];
+    const seen = new Set();
+    const keyOf = p => p.map(v => Math.round(v * 20)).join(',');
+    const corners = [[-1,-1,-1],[1,-1,-1],[-1,1,-1],[1,1,-1],[-1,-1,1],[1,-1,1],[-1,1,1],[1,1,1]];
+    const cubeEdges = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+    cubeEdges.forEach(([i,j]) => frame.push([corners[i], corners[j]]));
+
+    if (kind === 'nacl') {
+      // Core: 3x3x3 NaCl cube in [-1, 0, +1]; Ghost: extended 7x7x7 lattice trimmed spherically to fill card
+      for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) for (let z = -3; z <= 3; z++) {
+        const inCore = Math.abs(x) <= 1 && Math.abs(y) <= 1 && Math.abs(z) <= 1;
+        const rDist = Math.hypot(x, y, z);
+        if (!inCore && rDist > 3.35) continue;
+        const pos = ((x + y + z) & 1) === 0;
+        const p = [x, y, z];
+        const nd = { p, t: pos ? 'a' : 'b', r: pos ? 13 : 16.5, lbl: pos ? '+' : '−', core: inCore, dist: inCore ? 0 : rDist - 1.25 };
+        if (inCore) coreNodes.push(nd); else ghostNodes.push(nd);
+        seen.add(keyOf(p));
+      }
+      // Core bonds (unit step along x/y/z inside [-1..1])
+      for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
+        if (x < 1) coreEdges.push([[x,y,z],[x+1,y,z]]);
+        if (y < 1) coreEdges.push([[x,y,z],[x,y+1,z]]);
+        if (z < 1) coreEdges.push([[x,y,z],[x,y,z+1]]);
+      }
+      // Ghost bonds connecting outer shells + outward fade stubs
+      const allPts = [...coreNodes, ...ghostNodes];
+      const byKey = new Map(allPts.map(n => [keyOf(n.p), n]));
+      const dirs = [[1,0,0],[0,1,0],[0,0,1]];
+      allPts.forEach(n => {
+        dirs.forEach(([dx,dy,dz]) => {
+          const q = [n.p[0]+dx, n.p[1]+dy, n.p[2]+dz];
+          const m = byKey.get(keyOf(q));
+          if (m && (!n.core || !m.core)) {
+            ghostEdges.push([n.p, m.p, Math.max(n.dist, m.dist)]);
+          }
+        });
+      });
+    } else if (kind === 'cscl') {
+      // Core: unit cell corners Cl- at +-1 + centre Cs+ at (0,0,0)
+      corners.forEach(p => { coreNodes.push({ p, t:'b', r:15.5, lbl:'−', core:true, dist:0 }); seen.add(keyOf(p)); });
+      coreNodes.push({ p:[0,0,0], t:'a', r:20, lbl:'+', core:true, dist:0 }); seen.add(keyOf([0,0,0]));
+      corners.forEach(p => coreEdges.push([[0,0,0], p]));
+      // Ghost: neighbouring CsCl unit cells (shift by +-2 along axes, radial trim)
+      for (let gx = -3; gx <= 3; gx += 2) for (let gy = -3; gy <= 3; gy += 2) for (let gz = -3; gz <= 3; gz += 2) {
+        const p = [gx, gy, gz];
+        const k = keyOf(p);
+        const rDist = Math.hypot(gx, gy, gz);
+        if (!seen.has(k) && rDist <= 3.65) {
+          ghostNodes.push({ p, t:'b', r:14, lbl:'−', core:false, dist:rDist - 1.6 });
+          seen.add(k);
+        }
+      }
+      for (let cx = -2; cx <= 2; cx += 2) for (let cy = -2; cy <= 2; cy += 2) for (let cz = -2; cz <= 2; cz += 2) {
+        if (cx === 0 && cy === 0 && cz === 0) continue;
+        const rDist = Math.hypot(cx, cy, cz);
+        if (rDist > 2.95) continue;
+        const p = [cx, cy, cz];
+        ghostNodes.push({ p, t:'a', r:17.5, lbl:'+', core:false, dist:rDist - 1.1 });
+        seen.add(keyOf(p));
+        // Connect to its 8 surrounding Cl- if present
+        for (const sx of [-1,1]) for (const sy of [-1,1]) for (const sz of [-1,1]) {
+          const nb = [cx+sx, cy+sy, cz+sz];
+          if (seen.has(keyOf(nb))) ghostEdges.push([p, nb, rDist - 1.1]);
+        }
+      }
+      // Subtle cubic grid lines between adjacent ghost Cl- corners
+      const clPts = [...coreNodes.filter(n => n.t==='b'), ...ghostNodes.filter(n => n.t==='b')];
+      const clMap = new Map(clPts.map(n => [keyOf(n.p), n]));
+      clPts.forEach(n => {
+        [[2,0,0],[0,2,0],[0,0,2]].forEach(([dx,dy,dz]) => {
+          const m = clMap.get(keyOf([n.p[0]+dx, n.p[1]+dy, n.p[2]+dz]));
+          if (m && (!n.core || !m.core)) ghostEdges.push([n.p, m.p, Math.max(n.dist, m.dist) + 0.4]);
+        });
+      });
+    } else {
+      // CaF2 fluorite: Core = FCC Ca2+ on [-1..1] + 8 F- at (+-0.5,+-0.5,+-0.5)
+      const faces = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+      const fcc = [...corners, ...faces];
+      fcc.forEach(p => { coreNodes.push({ p, t:'a', r:14.5, lbl:'2+', core:true, dist:0 }); seen.add(keyOf(p)); });
+      const oct = [];
+      for (const sx of [-0.5,0.5]) for (const sy of [-0.5,0.5]) for (const sz of [-0.5,0.5]) oct.push([sx,sy,sz]);
+      oct.forEach(q => {
+        coreNodes.push({ p:q, t:'b', r:10.5, lbl:'−', core:true, dist:0 });
+        seen.add(keyOf(q));
+        fcc.forEach(c => { if (Math.hypot(c[0]-q[0], c[1]-q[1], c[2]-q[2]) < 0.9) coreEdges.push([q, c]); });
+      });
+      // Ghost: extend FCC Ca2+ (x+y+z even, integer coords in [-2..2]) and F- at half-integers in [-1.5..1.5]
+      const allCa = [...fcc];
+      for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) for (let z = -2; z <= 2; z++) {
+        if (((x + y + z) & 1) !== 0) continue;
+        const p = [x, y, z];
+        const k = keyOf(p);
+        const rDist = Math.hypot(x, y, z);
+        if (!seen.has(k) && rDist <= 2.65) {
+          ghostNodes.push({ p, t:'a', r:13, lbl:'2+', core:false, dist:rDist - 1.15 });
+          seen.add(k);
+          allCa.push(p);
+        }
+      }
+      for (const x of [-1.5,-0.5,0.5,1.5]) for (const y of [-1.5,-0.5,0.5,1.5]) for (const z of [-1.5,-0.5,0.5,1.5]) {
+        const p = [x, y, z];
+        const k = keyOf(p);
+        const rDist = Math.hypot(x, y, z);
+        if (!seen.has(k) && rDist <= 2.35) {
+          ghostNodes.push({ p, t:'b', r:9.5, lbl:'−', core:false, dist:rDist - 1.05 });
+          seen.add(k);
+          allCa.forEach(c => {
+            if (Math.hypot(c[0]-p[0], c[1]-p[1], c[2]-p[2]) < 0.9) ghostEdges.push([p, c, rDist - 1.05]);
+          });
+        }
+      }
+    }
+    return { coreNodes, coreEdges, frame, ghostNodes, ghostEdges };
+  };
+
+  const SPECS = [
+    { k:'nacl', title:'NaCl', coord:'6 : 6', sub:'1 cube inside billions of Na⁺ & Cl⁻',
+      aName:'Na⁺', bName:'Cl⁻', aCol:['#e9d5ff','#7e57c2','#3b1d7a'], bCol:['#bbf7d0','#2e7d32','#14532d'],
+      aGhost:'#a78bfa', bGhost:'#6ee7b7', yaw:0.56, pitch:0.35, S:62 },
+    { k:'cscl', title:'CsCl', coord:'8 : 8', sub:'1 unit cell repeating in 3D',
+      aName:'Cs⁺', bName:'Cl⁻', aCol:['#fef08a','#d97706','#78350f'], bCol:['#bbf7d0','#16a34a','#14532d'],
+      aGhost:'#fbbf24', bGhost:'#6ee7b7', yaw:0.54, pitch:0.34, S:58 },
+    { k:'caf2', title:'CaF<sub>2</sub>', coord:'8 : 4', sub:'1 fluorite cell in a giant crystal',
+      aName:'Ca²⁺', bName:'F⁻', aCol:['#e9d5ff','#7e22ce','#3b0764'], bCol:['#ccfbf1','#0d9488','#134e4a'],
+      aGhost:'#c084fc', bGhost:'#5eead4', yaw:0.60, pitch:0.36, S:62 }
+  ];
+
+  const cardPad = deck ? '12px 14px 10px' : '10px';
+  const bStyle = deck
+    ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:8px 18px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    : 'font:700 14px/1.15 Barlow,Arial,sans-serif;padding:5px 12px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+
+  el.innerHTML = `<div class="cinf-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:${deck?20:12}px;flex:1;min-height:0">${SPECS.map((sp,idx)=>`
+    <div style="display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid #ded8ca;border-radius:16px;padding:${cardPad};min-height:0;overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:2px">
+        <span style="font:900 ${deck?38:22}px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#111">${sp.title}</span>
+        <span style="font:800 ${deck?28:14}px/1 'Barlow',Arial,sans-serif;background:#f1f5f9;color:#334155;padding:${deck?'5px 12px':'3px 8px'};border-radius:8px">${sp.coord}</span>
+      </div>
+      <div class="cinf-st" data-i="${idx}" style="flex:1;min-height:0;width:100%;cursor:grab;touch-action:none;user-select:none"></div>
+      <div style="font:700 ${deck?28:14}px/1.15 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:2px">${sp.sub}</div>
+    </div>`).join('')}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?14:8}px;align-items:center;justify-content:center;flex:none">
+      <span style="font:700 ${deck?28:14}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag to rotate</span>
+      <button type="button" class="cinf-gridbtn" style="${bStyle};background:#111;color:#fff">Infinite grid: ON</button>
+      <button type="button" class="cinf-spin" style="${bStyle}">↻ Spin all</button>
+      <button type="button" class="cinf-rst" style="${bStyle}">Reset views</button>
+    </div>`;
+
+  const R = 205;
+  let spinAll = false, showGrid = true;
+  const ctrls = SPECS.map((sp, idx) => {
+    const st = $(`.cinf-st[data-i="${idx}"]`, el), data = buildContext(sp.k);
+    let yaw = sp.yaw, pitch = sp.pitch, dragging = false, lx = 0, ly = 0;
+    const defs = `<defs>
+      <radialGradient id="${uid}-${idx}a" cx="34%" cy="28%" r="70%"><stop offset="0%" stop-color="${sp.aCol[0]}"/><stop offset="48%" stop-color="${sp.aCol[1]}"/><stop offset="100%" stop-color="${sp.aCol[2]}"/></radialGradient>
+      <radialGradient id="${uid}-${idx}b" cx="34%" cy="28%" r="70%"><stop offset="0%" stop-color="${sp.bCol[0]}"/><stop offset="48%" stop-color="${sp.bCol[1]}"/><stop offset="100%" stop-color="${sp.bCol[2]}"/></radialGradient>
+      <radialGradient id="${uid}-${idx}vig" cx="50%" cy="50%" r="54%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="76%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="94%" stop-color="#ffffff" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+      </radialGradient>
+    </defs>`;
+    const legY = R + 12;
+    const leg = `<g font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#111">
+      <circle cx="-94" cy="${legY}" r="11" fill="url(#${uid}-${idx}a)" stroke="#111" stroke-width="1.6"/>
+      <text x="-76" y="${legY+7}">${sp.aName}</text>
+      <circle cx="26" cy="${legY}" r="12" fill="url(#${uid}-${idx}b)" stroke="#111" stroke-width="1.6"/>
+      <text x="45" y="${legY+7}">${sp.bName}</text>
+    </g>`;
+    st.innerHTML = `<svg style="width:100%;height:100%;display:block" viewBox="${-R} ${-R} ${R*2} ${R*2+34}" role="img" aria-label="Interactive 3D ${sp.k.toUpperCase()} unit highlighted inside a dimmed infinite giant ionic lattice">${defs}<g class="cg-ghost"></g><rect x="${-R}" y="${-R}" width="${R*2}" height="${R*2}" fill="url(#${uid}-${idx}vig)" pointer-events="none"/><g class="cg-core"></g>${leg}</svg>`;
+    const gGhost = $('.cg-ghost', st), gCore = $('.cg-core', st);
+
+    const render = () => {
+      const ca = Math.cos(yaw), sa = Math.sin(yaw), cb = Math.cos(pitch), sb = Math.sin(pitch);
+      const proj = ([x,y,z]) => {
+        const x1 = x*ca + z*sa, z1 = -x*sa + z*ca;
+        const y2 = y*cb - z1*sb, z2 = y*sb + z1*cb;
+        const p = 7.4 / (7.4 - z2);
+        return { x: x1*sp.S*p, y: -y2*sp.S*p, z: z2, p };
+      };
+
+      // 1. Dimmed infinite background grid (soft radial falloff + front-cone cutaway so core stays crystal clear)
+      let ghostOut = '';
+      if (showGrid) {
+        const gItems = [];
+        data.ghostEdges.forEach(([u,v,dist]) => {
+          const a = proj(u), b = proj(v);
+          gItems.push({ kind:'ge', z:(a.z+b.z)/2 - 0.15, a, b, dist });
+        });
+        data.ghostNodes.forEach(nd => {
+          const pt = proj(nd.p);
+          gItems.push({ kind:'gn', z:pt.z, pt, nd });
+        });
+        gItems.sort((u,v) => u.z - v.z);
+        gItems.forEach(it => {
+          if (it.kind === 'ge') {
+            const fade = Math.max(0.04, 0.25 * Math.exp(-0.48 * Math.max(0, it.dist)));
+            const mx = (it.a.x + it.b.x) / 2, my = (it.a.y + it.b.y) / 2;
+            const inFrontCore = it.z > 0.65 && Math.hypot(mx, my) < 92;
+            const op = (fade * (inFrontCore ? 0.35 : 1)).toFixed(3);
+            ghostOut += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#64748b" stroke-opacity="${op}" stroke-width="1.8"/>`;
+          } else {
+            const fade = Math.max(0.055, 0.31 * Math.exp(-0.46 * Math.max(0, it.nd.dist)));
+            const inFrontCore = it.z > 0.65 && Math.hypot(it.pt.x, it.pt.y) < 96;
+            const op = (fade * (inFrontCore ? 0.32 : 1)).toFixed(3);
+            const r = it.nd.r * it.pt.p * 0.94;
+            const fill = it.nd.t === 'a' ? sp.aGhost : sp.bGhost;
+            ghostOut += `<circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" fill-opacity="${op}" stroke="#475569" stroke-opacity="${(op * 0.52).toFixed(3)}" stroke-width="1.1"/>`;
+          }
+        });
+      }
+      gGhost.innerHTML = ghostOut;
+
+      // 2. Highlighted focal core (exact same crystal from S26/S27 rendered crisp & vivid on top!)
+      const cItems = [];
+      data.frame.forEach(([u,v]) => { const a = proj(u), b = proj(v); cItems.push({ kind:'frame', z:(a.z+b.z)/2 - 0.14, a, b }); });
+      data.coreEdges.forEach(([u,v]) => { const a = proj(u), b = proj(v); cItems.push({ kind:'edge', z:(a.z+b.z)/2 - 0.04, a, b }); });
+      data.coreNodes.forEach(nd => { const pt = proj(nd.p); cItems.push({ kind:'ball', z:pt.z, pt, nd }); });
+      cItems.sort((u,v) => u.z - v.z);
+      const dep = z => Math.max(0, Math.min(1, (z + 1.9) / 3.8));
+      let coreOut = '';
+      cItems.forEach(it => {
+        const d = dep(it.z);
+        if (it.kind === 'frame') {
+          coreOut += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#0f172a" stroke-opacity="${(0.32+0.42*d).toFixed(2)}" stroke-width="2.4" stroke-dasharray="6 5"/>`;
+        } else if (it.kind === 'edge') {
+          coreOut += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#334155" stroke-opacity="${(0.45+0.50*d).toFixed(2)}" stroke-width="${(2.0+1.5*d).toFixed(1)}" stroke-linecap="round"/>`;
+        } else {
+          const r = it.nd.r * it.pt.p, op = (0.82 + 0.18*d).toFixed(2);
+          const fs = (it.nd.lbl.length > 1 ? 11.5 : 14) * it.pt.p;
+          coreOut += `<g opacity="${op}"><circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${idx}${it.nd.t})" stroke="#111" stroke-width="${(1.4+0.7*d).toFixed(1)}"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+fs*0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="900" fill="#fff" font-family="Barlow,Arial,sans-serif">${it.nd.lbl}</text></g>`;
+        }
+      });
+      gCore.innerHTML = coreOut;
+    };
+
+    st.addEventListener('pointerdown', e => { e.stopPropagation(); dragging = true; lx = e.clientX; ly = e.clientY; st.style.cursor = 'grabbing'; if (st.setPointerCapture) st.setPointerCapture(e.pointerId); });
+    st.addEventListener('pointermove', e => { if (!dragging) return; e.stopPropagation(); yaw += (e.clientX - lx) * 0.012; pitch = Math.max(-1.25, Math.min(1.25, pitch + (e.clientY - ly) * 0.012)); lx = e.clientX; ly = e.clientY; render(); });
+    const end = e => { if (!dragging) return; e.stopPropagation(); dragging = false; st.style.cursor = 'grab'; };
+    st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+    st.addEventListener('click', e => e.stopPropagation());
+    render();
+    return { render, step: () => { if (!dragging) { yaw += 0.011; render(); } }, reset: () => { yaw = sp.yaw; pitch = sp.pitch; render(); } };
+  });
+
+  const gridBtn = $('.cinf-gridbtn', el), spinBtn = $('.cinf-spin', el), rstBtn = $('.cinf-rst', el);
+  const updBtns = () => {
+    gridBtn.style.background = showGrid ? '#111' : '#fff'; gridBtn.style.color = showGrid ? '#fff' : '#111';
+    gridBtn.textContent = showGrid ? 'Infinite grid: ON' : 'Infinite grid: OFF';
+    spinBtn.style.background = spinAll ? '#111' : '#fff'; spinBtn.style.color = spinAll ? '#fff' : '#111';
+    spinBtn.textContent = spinAll ? '❚❚ Stop' : '↻ Spin all';
+  };
+  gridBtn.onclick = e => { e.stopPropagation(); showGrid = !showGrid; updBtns(); ctrls.forEach(c => c.render()); };
+  spinBtn.onclick = e => { e.stopPropagation(); spinAll = !spinAll; updBtns(); };
+  rstBtn.onclick = e => { e.stopPropagation(); spinAll = false; showGrid = true; updBtns(); ctrls.forEach(c => c.reset()); };
+  let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(el);
+  (function loop(){ if (spinAll && vis && el.offsetParent !== null) ctrls.forEach(c => c.step()); requestAnimationFrame(loop); })();
+};
+
 /* ====================== 1g: 3 interactive 3D carbon allotropes (Diamond, Graphite, C60) ====================== */
 C['carbon-trio'] = el => {
   const deck = isDeck(el), uid = 'carb' + (uidN++);
