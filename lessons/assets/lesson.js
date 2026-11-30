@@ -137,14 +137,9 @@ function deck(){
   });
   const root = document.createElement('div'); root.id = 'deck';
   root.innerHTML = `<div id="stageWrap"><div id="stage"></div></div>
-   <div class="dbar"><button class="v2only" id="dPrevS" title="Previous slide (Shift+←)">⏮ Slide</button><button id="dPrev" title="Back one step (←)">‹ Back</button><span id="dCount"></span><button id="dNext" title="Next step or slide (→, space, click)">Next ›</button><button class="v2only" id="dNextS" title="Next slide, fully revealed (Shift+→)">Next slide ⏭</button><button class="v2only" id="dNoAnim" title="Tap or swipe skips straight to full next slide with no reveal animations">⚡ No anims</button><button class="v2only" id="dAll" title="All slides (G)">▦ All slides</button><button id="dWarmup" title="5 quick recall questions from topics covered before">🔥 Warm-Up</button><button id="dBlack" title="Blank screen (B)">■ Blank</button><button id="dFull" title="F">⛶ Full screen</button><button id="dExit" title="Esc">✕ Exit</button></div>
+   <div class="dbar"><button class="v2only" id="dPrevS" title="Previous slide (Shift+←)">⏮ Slide</button><button id="dPrev" title="Back one step (←)">‹ Back</button><span id="dCount"></span><button id="dNext" title="Next step or slide (→, space, click)">Next ›</button><button class="v2only" id="dNextS" title="Next slide, fully revealed (Shift+→)">Next slide ⏭</button><button class="v2only" id="dAll" title="All slides (G)">▦ All slides</button><button id="dWarmup" title="5 quick recall questions from topics covered before">🔥 Warm-Up</button><button id="dBlack" title="Blank screen (B)">■ Blank</button><button id="dFull" title="F">⛶ Full screen</button><button id="dExit" title="Esc">✕ Exit</button></div>
    <div id="black"></div><div id="overview"><div class="ovhead"><b>All slides</b><span>Click a slide to jump to it · Esc to close</span><button id="ovClose">✕ Close</button></div><div class="ovgrid"></div></div>`;
   document.body.appendChild(root);
-  if (!$('#cbs-noanim-style')) {
-    const st = document.createElement('style'); st.id = 'cbs-noanim-style';
-    st.textContent = 'body.noanim #stage *,body.noanim #stage *::before,body.noanim #stage *::after{transition:none!important;animation:none!important}#dNoAnim.on{background:#facc15;color:#111;border-color:#111}';
-    document.head.appendChild(st);
-  }
   const stage = $('#stage');
   const slides = $$('section.ps', src);
   stage.innerHTML = slides.map((s,i) => `<section class="ps ${s.className.replace('ps','')}" ${s.hasAttribute('data-nomatch')?'data-nomatch ':''}${s.getAttribute('style')?`style="${s.getAttribute('style')}"`:''}><div class="sbar"></div>${s.innerHTML}<div class="num">${i+1} / ${slides.length}</div></section>`).join('');
@@ -164,17 +159,8 @@ function deck(){
   function show(i){ cur = Math.max(0, Math.min(ps.length-1, i)); ps.forEach((p,j) => p.classList.toggle('cur', j===cur)); apply(ps[cur]); $('#dCount').textContent = (cur+1)+' / '+ps.length; ps[cur].dispatchEvent(new CustomEvent('shown')); }
   function next(){ const p = ps[cur]; if(p.shown < p.max){ p.shown++; apply(p); } else show(cur+1); }
   function prev(){ const p = ps[cur]; if(p.shown > 0){ p.shown--; apply(p); } else show(cur-1); }
-  let noAnim = false;
-  try { noAnim = sessionStorage.getItem('cbs.deck.noanim') === '1'; } catch (e) {}
-  function setNoAnim(on) {
-    noAnim = !!on;
-    body.classList.toggle('noanim', noAnim);
-    const nb = $('#dNoAnim'); if (nb) nb.classList.toggle('on', noAnim);
-    try { noAnim ? sessionStorage.setItem('cbs.deck.noanim', '1') : sessionStorage.removeItem('cbs.deck.noanim'); } catch (e) {}
-    if (noAnim && ps[cur]) { ps[cur].shown = ps[cur].max; apply(ps[cur]); }
-  }
   function nextSlide(){ if(cur < ps.length-1){ ps[cur+1].shown = ps[cur+1].max; show(cur+1); } }
-  function prevSlide(fullRev){ if(cur > 0){ ps[cur-1].shown = (fullRev || noAnim) ? ps[cur-1].max : 0; show(cur-1); } }
+  function prevSlide(fullRev){ if(cur > 0){ ps[cur-1].shown = fullRev ? ps[cur-1].max : 0; show(cur-1); } }
   /* overview: grid of every slide, fully revealed; click to jump */
   const ov = $('#overview'), ovGrid = $('.ovgrid', ov); let ovBuilt = false;
   const ovOpen = () => ov.classList.contains('on');
@@ -206,8 +192,7 @@ function deck(){
   const pb = document.createElement('button'); pb.className='pbtn'; pb.textContent='▶ Present'; pb.title='Projector mode'; pb.onclick=enter; document.body.appendChild(pb);
   const hb = $('#hdrPresent'); if(hb) hb.onclick = enter;
   $('#dNext').onclick = next; $('#dPrev').onclick = prev;
-  $('#dNextS').onclick = nextSlide; $('#dPrevS').onclick = () => prevSlide(false); $('#dNoAnim').onclick = () => setNoAnim(!noAnim); $('#dAll').onclick = () => ovOpen() ? ovClose() : overview(); $('#ovClose').onclick = ovClose; $('#dExit').onclick = exit; $('#dFull').onclick = full;
-  if (noAnim) setNoAnim(true);
+  $('#dNextS').onclick = nextSlide; $('#dPrevS').onclick = () => prevSlide(false); $('#dAll').onclick = () => ovOpen() ? ovClose() : overview(); $('#ovClose').onclick = ovClose; $('#dExit').onclick = exit; $('#dFull').onclick = full;
   $('#dWarmup').onclick = () => {
     const ex = body.dataset.topic ? '&exclude=' + encodeURIComponent(body.dataset.topic.replace(/^[a-z]/i, c => c.toUpperCase()).replace('/', '')) : '';
     window.open('/quiz/quiz.html?warmup=1' + ex, '_blank');
@@ -218,9 +203,7 @@ function deck(){
     if(Date.now() - lastTouchNav < 450) return;
     if(e.target.closest('button,input,select,a,canvas,.nonav')) return;
     const r = stage.getBoundingClientRect();
-    const goBack = e.clientX < r.left + r.width/4;
-    if (noAnim) { goBack ? prevSlide(true) : nextSlide(); }
-    else { goBack ? prev() : next(); }
+    if(e.clientX < r.left + r.width/4) prev(); else next();
   });
   addEventListener('keydown', e => {
     if(!isP() || e.target.closest('textarea,input')) return;
@@ -229,8 +212,8 @@ function deck(){
     if(v2 && e.shiftKey && e.key==='ArrowRight'){ e.preventDefault(); nextSlide(); }
     else if(v2 && e.shiftKey && e.key==='ArrowLeft'){ e.preventDefault(); prevSlide(false); }
     else if(v2 && (e.key==='g'||e.key==='G')){ e.preventDefault(); overview(); }
-    else if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); noAnim ? nextSlide() : next(); }
-    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); noAnim ? prevSlide(true) : prev(); }
+    else if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); next(); }
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); prev(); }
     else if(e.key==='Escape') exit();
     else if(e.key==='f'||e.key==='F') full();
     else if(e.key==='b'||e.key==='B'||e.key==='.') blk.classList.toggle('on');
