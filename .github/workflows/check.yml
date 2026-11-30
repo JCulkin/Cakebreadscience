@@ -46,7 +46,6 @@ jobs:
           out = subprocess.check_output([sys.executable, 'tools/test/links.py', '.'], text=True)
           print(out)
           EXPECTED = {
-              'BROKEN admin/index.html ([^',
               'BROKEN admin/templates/MATHS_TEMPLATE.html ../css/maths.css',
               'BROKEN tools/pptx/b_template.html ../',
           }

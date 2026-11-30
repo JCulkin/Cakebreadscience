@@ -69,7 +69,7 @@ function expandSpecRange(L, specStr) {
     const sm = part.match(/(\d+)\.(\d+)/);
     if (sm) {
       const pref = L + sm[1] + '.' + sm[2];
-      allPts.forEach(k => { if (k === pref || k.startsWith(pref)) out.add(k); });
+      allPts.forEach(k => { if (k === pref || (k.startsWith(pref) && !/^\d/.test(k.slice(pref.length)))) out.add(k); });
     }
   });
   return [...out];

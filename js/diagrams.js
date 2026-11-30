@@ -1325,6 +1325,7 @@ const DG = (() => {
       for (let k = 0; k <= m; k += st) { const p = k * scale; s += vert ? `<path d="M${x - 7} ${y + FH - p}h${k % (st * 5) ? 3 : 7}" stroke="${INK}" stroke-width=".7"/>` : `<path d="M${x + p} ${y}v${k % (st * 5) ? 3 : 7}" stroke="${INK}" stroke-width=".7"/>`; } return s; };
     g += tape(fx, fy + FH, FW, 0) + tape(fx, fy, FH, 1);
     const counts = quads.map(() => Math.max(0, dens + r.int(-2, 3)));
+    if (counts.every(c => c === 0)) counts[0] = 1;
     quads.forEach(([x, y], i) => { g += `<rect x="${x}" y="${y}" width="${qs}" height="${qs}" fill="#f7fee7" stroke="${INK}" stroke-width="1.6"/><circle cx="${x + qs / 2}" cy="${y - 7}" r="6" fill="#fff" stroke="${INK}" stroke-width=".8"/>` + T(x + qs / 2, y - 3.5, i + 1, { size: 9, w: 700 }); });
     g += T(fx + FW / 2, fy + FH + 22, `${Lm} m`, { size: 12, w: 700 }) + T(fx - 16, fy + FH / 2, `${Wm} m`, { size: 12, w: 700, rot: -90 });
     const by = fy + FH + 44, bs = 72;
@@ -1341,8 +1342,8 @@ const DG = (() => {
       g += `<rect x="${x}" y="${by}" width="${bs}" height="${bs}" fill="none" stroke="#57534e" stroke-width="4"/>` + T(x + bs / 2, by + bs + 16, `quadrat ${i + 1}`, { size: 11, w: 600 }); });
     g += T(22, by + bs + 34, `Each quadrat is 1 m × 1 m. Count the ${plant} in each one.`, { size: 11, a: 'start' });
     const mean = counts.reduce((a, b) => a + b, 0) / nq, est = mean * Lm * Wm, svg = wrap(440, by + bs + 44, g), title = 'Quadrat sampling';
-    if (r.int(0, 1)) return { title, spec: 'B4.2', kind: 'diagram', svg, q: `What is the mean number of ${plant} per quadrat?`, o: [n(mean), ...uniq(n(mean), [Math.max(...counts), counts.reduce((a, b) => a + b, 0), mean + 1, Math.min(...counts) || mean / 2].map(n))], x: `Counts: ${counts.join(', ')}. Mean = ${counts.reduce((a, b) => a + b, 0)} ÷ ${nq} = ${n(mean)}.` };
-    return { title, spec: 'B4.2', kind: 'diagram', svg, q: `Estimate the number of ${plant} in the whole field.`, o: [n(est), ...uniq(n(est), [mean * (Lm + Wm), counts.reduce((a, b) => a + b, 0) * Lm, est / 2, mean * Lm].map(n))], x: `Mean per 1 m² quadrat = ${n(mean)}. Area = ${Lm} × ${Wm} = ${Lm * Wm} m². Estimate = ${n(mean)} × ${Lm * Wm} = ${n(est)}.` };
+    if (r.int(0, 1)) return { title, spec: 'B4.2', kind: 'diagram', svg, q: `What is the mean number of ${plant} per quadrat?`, o: [n(mean), ...uniq(n(mean), [Math.max(...counts), counts.reduce((a, b) => a + b, 0), mean + 1, Math.min(...counts) || mean / 2, mean + 2, mean * 2, Math.max(0.5, mean - 1)].map(n))], x: `Counts: ${counts.join(', ')}. Mean = ${counts.reduce((a, b) => a + b, 0)} ÷ ${nq} = ${n(mean)}.` };
+    return { title, spec: 'B4.2', kind: 'diagram', svg, q: `Estimate the number of ${plant} in the whole field.`, o: [n(est), ...uniq(n(est), [mean * (Lm + Wm), counts.reduce((a, b) => a + b, 0) * Lm, est / 2, mean * Lm, est * 2, mean * Wm, est + Lm * Wm].map(n))], x: `Mean per 1 m² quadrat = ${n(mean)}. Area = ${Lm} × ${Wm} = ${Lm * Wm} m². Estimate = ${n(mean)} × ${Lm * Wm} = ${n(est)}.` };
   };
   /* ---------- reading scales: measuring cylinder, thermometer, meter dial, newton meter, ruler ---------- */
   function cylinder(x, y, val, max, step, h = 220) {   // measuring cylinder (cm³) with a meniscus; reading = bottom of the meniscus
