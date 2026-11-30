@@ -478,7 +478,7 @@ function renderKeyWords(){
   box.hidden = body.classList.contains('hide-da') && rows.every(r => r.da);
   box.innerHTML = `<summary><span class="callout-tag">Key words for this topic</span><small>Exact wording that earns marks in exam answers</small></summary>` +
     `<dl class="kw-list">${rows.map(r => `<div class="kw-row${r.da ? ' da-only' : ''}"><dt>${esc(r.w)}</dt><dd>${esc(r.m)}</dd></div>`).join('')}</dl>` +
-    `<div class="kw-foot"><a href="/Flashcards/?deck=keywords&spec=${encodeURIComponent(firstKey)}">🃏 Drill key words in Flashcards →</a><a href="/typing-game/">⌨️ Type Fast or Perish →</a></div>`;
+    `<div class="kw-foot"><a href="/Flashcards/?deck=keywords&spec=${encodeURIComponent(firstKey)}">🃏 Drill key words in Flashcards →</a><a href="/interactive/typing-game/">⌨️ Type Fast or Perish →</a></div>`;
   const anchor = $('.test-head', chk) || $('#qs', chk) || $('.next-hub', chk) || $('.practise', chk);
   if(anchor) chk.insertBefore(box, anchor); else chk.appendChild(box);
 }
@@ -539,7 +539,7 @@ function enrichSiteResources(){
     const q = subs.length === 1 ? `sub=${subs[0]}` : `subs=${subs.join(',')}`;
     addLink(`/Flashcards/?deck=keywords&${q}`, `🗝️ Examiner Key Words (${subs.join(', ')}) →`);
   }
-  addLink('/typing-game/', '⌨️ Type Fast or Perish →');
+  addLink('/interactive/typing-game/', '⌨️ Type Fast or Perish →');
 
   // Add matching Topic Games (Layer 5)
   games.forEach(r => addLink(r[2], `🎮 ${r[1]} →`));

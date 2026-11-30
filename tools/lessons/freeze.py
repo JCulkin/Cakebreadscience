@@ -160,7 +160,14 @@ def freeze(topic, date, deck_only=False, notes_only=False):
             t['studentStatus'] = 'checked'
     t.setdefault('versions', [])
     if date not in t['versions']: t['versions'].append(date)
-    t['versions'].sort(); save(m); write_root(topic, t)
+    t['versions'].sort()
+    # Prune superseded older v<date>/ folders (keep ONLY the single latest frozen snapshot; Git keeps full history)
+    for old_v in t['versions'][:-1]:
+        old_dir = os.path.join(topic_dir, 'v' + old_v)
+        if os.path.isdir(old_dir):
+            shutil.rmtree(old_dir)
+    t['versions'] = [t['versions'][-1]]
+    save(m); write_root(topic, t)
     # Clear any old partial-review checkpoint when Class Slides are frozen so build_diff.py always uses v<latest>/
     if not notes_only:
         ckpt = os.path.join(ROOT, 'diff', 'checkpoints', topic.replace('/', '-') + '.snap')

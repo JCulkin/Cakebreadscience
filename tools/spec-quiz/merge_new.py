@@ -1,5 +1,5 @@
-"""Append new questions (written with bare spec ids) to questions.js, numbering each from the next free number for its point.
-Usage: python3 -I merge_new.py questions.js add1.js [add2.js ...]"""
+"""Append new questions (written with bare spec ids) to a subject question file (quiz/questions-bio.js, questions-chem.js, or questions-phys.js), numbering each from the next free number for its point.
+Usage: python3 -I merge_new.py quiz/questions-bio.js add1.js [add2.js ...]"""
 import re, sys
 qf = sys.argv[1]; src = open(qf, encoding='utf-8').read()
 used = {}

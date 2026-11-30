@@ -35,5 +35,15 @@ for (const folder of FOLDERS) {
     });
   }
 }
-fs.writeFileSync(path.join(ROOT, 'admin/worksheets.json'), JSON.stringify({ built: new Date().toISOString().slice(0, 10), sheets: out }, null, 0) + '\n');
-console.log(`worksheets: ${out.length} made · ${out.filter(s => s.live).length} on the worksheet pages · ${out.filter(s => s.archived).length} archived · ${out.filter(s => s.ms).length} with mark schemes`);
+const outPath = path.join(ROOT, 'admin/worksheets.json');
+let same = false;
+if (fs.existsSync(outPath)) {
+  try {
+    const prev = JSON.parse(fs.readFileSync(outPath, 'utf8'));
+    same = JSON.stringify(prev.sheets) === JSON.stringify(out);
+  } catch (e) {}
+}
+if (!same) {
+  fs.writeFileSync(outPath, JSON.stringify({ built: new Date().toISOString().slice(0, 10), sheets: out }, null, 0) + '\n');
+}
+console.log(`worksheets: ${out.length} made · ${out.filter(s => s.live).length} on the worksheet pages · ${out.filter(s => s.archived).length} archived · ${out.filter(s => s.ms).length} with mark schemes${same ? ' (unchanged)' : ''}`);

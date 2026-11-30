@@ -29,8 +29,8 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
 10. **Keep rule files lean (prevent instruction dilution):** `AGENTS.md` must stay under **15 KB**; keep `.agents/rules/*.md` focused on *current* rules only — delete retired/legacy rules once superseded, and never duplicate a rule across two files (point to the owning file).
 11. **Don't read full `admin/VERSION_HISTORY.md`:** read only the top ~40 lines (`## [Unreleased]`) when adding a changelog entry — never pull the full history into context.
 
-## Git workflow (multiple AI chats share `staging`)
-- **Always push to `staging`:** Before starting and before pushing: `git fetch origin && git rebase origin/staging`. Small focused commits, stage only your own files (`git add -- …`), and **`git push origin staging`** as soon as your change is verified (never leave finished edits local-only). Never force-push or reformat untouched files.
+## Git workflow (multiple AI chats share ONE local folder & `staging`)
+- **Always push to `staging` (safely across parallel chats):** Before starting and before pushing run `git fetch origin && git pull --rebase --autostash origin staging`. Make small focused commits, stage **only your own files** (`git add -- <paths>`), and **`git push origin staging`** as soon as your change is verified (never leave finished edits local-only). **NEVER** run `git checkout -- .`, `git reset --hard`, `git clean`, or whole-repo `git add -A` — another chat may have active edits in the same working tree! Never force-push or reformat untouched files.
 - Don't commit as `Claude <noreply@anthropic.com>` (reserved for Claude).
 - **Changelog:** add one plain-English bullet under `## [Unreleased]` (`#### Added` / `Changed` / `Fixed`) in `admin/VERSION_HISTORY.md` (read top ~40 lines only). On rebase conflict, keep both sides.
 - **Generated files:** after changing questions, flashcards, lessons, worksheets, booklets, long answers or equations, run `node tools/spec/build_index.js` and commit `js/spec-index.js` (+ `admin/worksheets.json` only if more than its `built` date changed). On conflict in `js/spec-index.js`, rerun the builder.

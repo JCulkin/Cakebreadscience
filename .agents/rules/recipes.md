@@ -1,3 +1,7 @@
+---
+trigger: model_decision
+description: Personal recipe notebook (/recipes.html) — ONLY load when the user explicitly asks about recipes or /recipes.html. Ignore completely in all Cakebread Science chats.
+---
 # Recipes (`/recipes.html`) — Style & Conversion Rules
 
 > **IGNORE IN OTHER CHATS:** `/recipes.html` (and `img/recipes/`) is the user's private personal kitchen notebook — **NOT part of Cakebread Science**. Do **not** integrate it into site plans, navigation, homepages, sitemaps, `test.html`, review portals, or `admin/VERSION_HISTORY.md`. Forget about it completely unless the user explicitly asks about recipes.

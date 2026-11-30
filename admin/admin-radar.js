@@ -55,7 +55,7 @@ function drawTeachRadar() {
     const qObj = b.topQ && QBYID[b.topQ.id];
     const qSnip = qObj ? esc(strip(qObj.q || '(calculation / diagram)')).slice(0, 120) : '';
     const slideBtn = sl
-      ? `<a class="btn sm" style="background:#005e22;border-color:#005e22;color:#fff" href="${esc(sl.url)}#present&amp;slide=${sl.n}" target="_blank" title="Open projector deck directly on Slide ${sl.n}: ${esc(sl.title)}">🎬 Slide ${sl.n}: ${esc((sl.title || 'Open deck').slice(0, 26))}</a>`
+      ? `<a class="btn sm" style="background:#005e22;border-color:#005e22;color:#fff" href="${esc(sl.url)}?slide=${sl.n}&amp;reveal=1#present" target="_blank" title="Open projector deck directly on Slide ${sl.n}: ${esc(sl.title)}">🎬 Slide ${sl.n}: ${esc((sl.title || 'Open deck').slice(0, 26))}</a>`
       : `<span class="small muted">No slide deck yet</span>`;
     return `<tr>
       <td><span class="subj ${b.k[0]}"><b>${esc(b.k)}</b></span>${sub ? `<div class="small muted">${esc(sub.key.slice(1))} ${esc(sub.name)}</div>` : ''}</td>
