@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build staging-only split-screen lesson diff data (interactive/lessons/diff/data.json).
+"""Build staging-only split-screen lesson diff data (lessons/diff/data.json).
 
 Compares every lesson draft against a git baseline (default: origin/main) and extracts
 ONLY the slides that were changed, added, removed, or moved — omitting unchanged slides.
 Also snapshots changed shared assets (chem.js, bio.js, lesson.css, tags.css) from the
-baseline into interactive/lessons/diff/base-assets/ so the Before pane renders old CSS/JS
+baseline into lessons/diff/base-assets/ so the Before pane renders old CSS/JS
 diagrams faithfully without duplicating any lesson images.
 """
 import argparse
@@ -17,28 +17,34 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-LESSONS_DIR = ROOT / "interactive" / "lessons"
+LESSONS_DIR = ROOT / "lessons"
 DIFF_DIR = LESSONS_DIR / "diff"
 BASE_ASSETS_DIR = DIFF_DIR / "base-assets"
 
 
 def git_show(ref: str, rel_path: str) -> str | None:
-    res = subprocess.run(
-        ["git", "-C", str(ROOT), "show", f"{ref}:{rel_path}"],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    return res.stdout if res.returncode == 0 else None
+    for p in ([rel_path, "interactive/" + rel_path] if rel_path.startswith("lessons/") else [rel_path]):
+        res = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{ref}:{p}"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        if res.returncode == 0:
+            return res.stdout
+    return None
 
 
 def git_show_bytes(ref: str, rel_path: str) -> bytes | None:
-    res = subprocess.run(
-        ["git", "-C", str(ROOT), "show", f"{ref}:{rel_path}"],
-        capture_output=True,
-    )
-    return res.stdout if res.returncode == 0 else None
+    for p in ([rel_path, "interactive/" + rel_path] if rel_path.startswith("lessons/") else [rel_path]):
+        res = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{ref}:{p}"],
+            capture_output=True,
+        )
+        if res.returncode == 0:
+            return res.stdout
+    return None
 
 
 def git_rev_short(ref: str) -> str:
@@ -347,10 +353,10 @@ def snapshot_base_assets(base_ref: str) -> dict[str, bool]:
     BASE_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     changed_flags = {}
     asset_map = {
-        "lesson.css": "interactive/lessons/assets/lesson.css",
-        "tags.css": "interactive/lessons/tags.css",
-        "chem.js": "interactive/lessons/assets/chem.js",
-        "bio.js": "interactive/lessons/assets/bio.js",
+        "lesson.css": "lessons/assets/lesson.css",
+        "tags.css": "lessons/tags.css",
+        "chem.js": "lessons/assets/chem.js",
+        "bio.js": "lessons/assets/bio.js",
     }
     for name, rel in asset_map.items():
         old_txt = git_show(base_ref, rel)
@@ -373,8 +379,8 @@ def main() -> int:
 
     DIFF_DIR.mkdir(parents=True, exist_ok=True)
     asset_changed = snapshot_base_assets(args.base)
-    old_chem_js = git_show(args.base, "interactive/lessons/assets/chem.js")
-    cur_chem_p = ROOT / "interactive/lessons/assets/chem.js"
+    old_chem_js = git_show(args.base, "lessons/assets/chem.js")
+    cur_chem_p = ROOT / "lessons/assets/chem.js"
     cur_chem_js = cur_chem_p.read_text(encoding="utf-8", errors="replace") if cur_chem_p.exists() else None
     chem_comps_changed = changed_chem_components(old_chem_js, cur_chem_js)
 
@@ -388,8 +394,8 @@ def main() -> int:
         for sec in subj["sections"]:
             for t in sec["topics"]:
                 code = t["code"]
-                rel_deck = f"interactive/lessons/{sid}/{code}/draft/deck.html"
-                rel_idx = f"interactive/lessons/{sid}/{code}/draft/index.html"
+                rel_deck = f"lessons/{sid}/{code}/draft/deck.html"
+                rel_idx = f"lessons/{sid}/{code}/draft/index.html"
                 cur_path = ROOT / rel_deck if (ROOT / rel_deck).exists() else ROOT / rel_idx
                 if not cur_path.exists():
                     continue
@@ -400,7 +406,7 @@ def main() -> int:
                 # version v<latest>/ as baseline so only genuinely unreviewed changes appear.
                 vers = sorted(t.get("versions") or [])
                 latest_v = vers[-1] if vers else None
-                before_base_url = f"/interactive/lessons/{sid}/{code}/draft/"
+                before_base_url = f"/lessons/{sid}/{code}/draft/"
                 before_assets_url = None
                 before_tags_url = None
                 before_label = base_label
@@ -410,21 +416,21 @@ def main() -> int:
                 ckpt_file = DIFF_DIR / "checkpoints" / f"{sid}-{code}.snap"
                 if ckpt_file.exists() and args.base in ("origin/main", "main") and t.get("status") != "checked":
                     old_html = ckpt_file.read_text(encoding="utf-8", errors="replace")
-                    before_base_url = f"/interactive/lessons/{sid}/{code}/draft/"
-                    before_assets_url = "/interactive/lessons/assets/"
-                    before_tags_url = "/interactive/lessons/tags.css"
+                    before_base_url = f"/lessons/{sid}/{code}/draft/"
+                    before_assets_url = "/lessons/assets/"
+                    before_tags_url = "/lessons/tags.css"
                     before_label = "previous review"
                     lesson_chem_changed = set()
                 elif latest_v and args.base in ("origin/main", "main"):
-                    v_dir = ROOT / "interactive" / "lessons" / sid / code / f"v{latest_v}"
+                    v_dir = ROOT / "lessons" / sid / code / f"v{latest_v}"
                     v_file = v_dir / "deck.html" if (v_dir / "deck.html").exists() else v_dir / "index.html"
                     if v_file.exists():
                         old_html = v_file.read_text(encoding="utf-8", errors="replace")
-                        before_base_url = f"/interactive/lessons/{sid}/{code}/v{latest_v}/"
+                        before_base_url = f"/lessons/{sid}/{code}/v{latest_v}/"
                         v_assets_name = "_assets" if (v_dir / "_assets").exists() else "assets"
                         if (v_dir / v_assets_name / "lesson.css").exists():
-                            before_assets_url = f"/interactive/lessons/{sid}/{code}/v{latest_v}/{v_assets_name}/"
-                        before_tags_url = "/interactive/lessons/tags.css"
+                            before_assets_url = f"/lessons/{sid}/{code}/v{latest_v}/{v_assets_name}/"
+                        before_tags_url = "/lessons/tags.css"
                         before_label = f"checked v{latest_v}"
                         v_chem = v_dir / v_assets_name / "chem.js"
                         if v_chem.exists():
@@ -465,12 +471,12 @@ def main() -> int:
                             resolved = (img_dir / raw_im).resolve()
                             if not resolved.exists():
                                 clean_im = raw_im[3:] if raw_im.startswith("../") else raw_im
-                                blob = git_show_bytes(args.base, f"interactive/lessons/{sid}/{code}/draft/{clean_im}")
+                                blob = git_show_bytes(args.base, f"lessons/{sid}/{code}/draft/{clean_im}")
                                 if blob is not None:
                                     dest = DIFF_DIR / "base-imgs" / sid / code / clean_im
                                     dest.parent.mkdir(parents=True, exist_ok=True)
                                     dest.write_bytes(blob)
-                                    new_url = f"/interactive/lessons/diff/base-imgs/{sid}/{code}/{clean_im}"
+                                    new_url = f"/lessons/diff/base-imgs/{sid}/{code}/{clean_im}"
                                     e["oldHtml"] = e["oldHtml"].replace(f'"{raw_im}"', f'"{new_url}"').replace(f"'{raw_im}'", f"'{new_url}'")
                                 else:
                                     missing_imgs.append(f"{sid}/{code}: {raw_im}")
@@ -486,7 +492,7 @@ def main() -> int:
                     "status": t.get("status", "draft"),
                     "draftUpdated": t.get("draftUpdated", ""),
                     "isNew": is_new_lesson,
-                    "baseUrl": f"/interactive/lessons/{sid}/{code}/draft/",
+                    "baseUrl": f"/lessons/{sid}/{code}/draft/",
                     "beforeBaseUrl": before_base_url,
                     "beforeAssetsUrl": before_assets_url,
                     "beforeTagsUrl": before_tags_url,

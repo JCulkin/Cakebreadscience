@@ -154,7 +154,7 @@ body.sg-viewing #sgModal{display:flex}
       <h1>Staging <span>Review Hub</span></h1>
       <div class="meta">
         <a href="/">← Home</a>
-        <a href="/interactive/lessons/">Lessons</a>
+        <a href="/lessons/">Lessons</a>
         <a href="/worksheets/science.html">Worksheets</a>
         <a href="/booklets/">Booklets</a>
         <a href="/Flashcards/">Flashcards</a>
@@ -214,8 +214,8 @@ body.sg-viewing #sgModal{display:flex}
 
   const fetchJson = url => fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
   const [LJ, LD, WD, FD, SD] = await Promise.all([
-    fetchJson('/interactive/lessons/lessons.json'),
-    fetchJson('/interactive/lessons/diff/data.json'),
+    fetchJson('/lessons/lessons.json'),
+    fetchJson('/lessons/diff/data.json'),
     fetchJson('/worksheets/diff/data.json'),
     fetchJson('/staging-review/flashcards-diff.json'),
     fetchJson('/staging-review/site-changes.json')
@@ -238,9 +238,9 @@ body.sg-viewing #sgModal{display:flex}
         studentStatus: t.studentStatus || 'draft',
         split: !!t.split,
         latestV,
-        draftUrl: `/interactive/lessons/${s.id}/${t.code}/draft/`,
-        deckUrl: `/interactive/lessons/${s.id}/${t.code}/draft/${t.split ? 'deck.html' : ''}#present`,
-        beforeGuideUrl: latestV ? `/interactive/lessons/${s.id}/${t.code}/v${latestV}/` : null
+        draftUrl: `/lessons/${s.id}/${t.code}/draft/`,
+        deckUrl: `/lessons/${s.id}/${t.code}/draft/${t.split ? 'deck.html' : ''}#present`,
+        beforeGuideUrl: latestV ? `/lessons/${s.id}/${t.code}/v${latestV}/` : null
       });
     })));
   }
@@ -466,7 +466,7 @@ body.sg-viewing #sgModal{display:flex}
           <div class="code">${esc(l.code)}<small>${esc(l.subjectName)}</small></div>
           <div class="info"><h3>${esc(l.title)}</h3><div class="pills">${pills.join('')}</div></div>
           <div class="acts">
-            ${d ? `<a class="btn primary" href="/interactive/lessons/diff/#${esc(l.id)}">⚖️ Side-by-side slides →</a>` : ''}
+            ${d ? `<a class="btn primary" href="/lessons/diff/#${esc(l.id)}">⚖️ Side-by-side slides →</a>` : ''}
             <a class="btn" href="${esc(l.deckUrl)}" target="_blank" rel="noopener">▶ Present draft</a>
           </div>
         </div>
@@ -484,7 +484,7 @@ body.sg-viewing #sgModal{display:flex}
     const reviewAllBar = totalNewSlides > 0
       ? `<div class="fc-toolbar" style="position:static;margin-bottom:14px">
           <div class="fc-stats"><span><b>${totalNewSlides} slide${totalNewSlides === 1 ? '' : 's'}</b> waiting for review across <b>${list.filter(l => diffById[l.id]).length} deck${list.filter(l => diffById[l.id]).length === 1 ? '' : 's'}</b> · tap or swipe straight through all of them</span></div>
-          <div class="fc-tacts"><a class="rbtn gold" href="/interactive/lessons/diff/#${allHash}">⚡ ${esc(allLbl)} (${totalNewSlides}) →</a></div>
+          <div class="fc-tacts"><a class="rbtn gold" href="/lessons/diff/#${allHash}">⚡ ${esc(allLbl)} (${totalNewSlides}) →</a></div>
         </div>` : '';
 
     const heading = activeFilter === 'checked'

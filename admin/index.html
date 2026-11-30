@@ -312,13 +312,13 @@ const sciChips = p => `<span class="sci"><b class="B">${p.Biology}</b><b class="
 const stripHtml = d14 => `<span class="strip" title="Last 14 days: green = mission, blue = flashcards">${d14.map(d => `<i class="${d.m && d.c ? 'mc' : d.m ? 'm' : d.c ? 'c' : ''}" title="${d.d}: ${d.m} mission${d.m === 1 ? '' : 's'}, ${d.c} card${d.c === 1 ? '' : 's'}"></i>`).join('')}</span>`;
 /* ---------- Building the site (user, 18 Nov: "a box showing the progress I'm making through the website, through the lessons
    (split by subject) and through the worksheets"). Everything is counted live from the site's own files:
-   lessons = /interactive/lessons/lessons.json (checked / under review), worksheets = the links on /worksheets/science.html
+   lessons = /lessons/lessons.json (checked / under review), worksheets = the links on /worksheets/science.html
    and /worksheets/maths.html (what students can see; mark schemes not counted), spec coverage = /js/spec-index.js,
    maths sections = the headings on /specifications/maths.html. ---------- */
 let BUILD = null;
 async function loadBuild() {
   const get = (u, how) => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r[how]() : null).catch(() => null);
-  const [lj, sci, ma, mt] = await Promise.all([get('/interactive/lessons/lessons.json', 'json'), get('/worksheets/science.html', 'text'),
+  const [lj, sci, ma, mt] = await Promise.all([get('/lessons/lessons.json', 'json'), get('/worksheets/science.html', 'text'),
     get('/worksheets/maths.html', 'text'), get('/specifications/maths.html', 'text')]);
   const [rev, ws] = await Promise.all([REVIEW.loadReview(RT).catch(() => ({ q: {}, w: {} })), REVIEW.sheetsList().catch(() => [])]);
   return { lj, sci: sci || '', ma: ma || '', mt: mt || '', rev, ws, wsHashed: false };
@@ -345,8 +345,8 @@ function drawBuild() {
     const ls = BUILD.lj && (BUILD.lj.subjects || []).find(x => x.id === id);
     const tops = ls ? ls.sections.flatMap(sec => sec.topics) : [];
     const ck = tops.filter(t => t.status === 'checked'), dr = tops.filter(t => t.status === 'draft');
-    ck.forEach(t => done.push(`<a href="/interactive/lessons/${id}/${t.code}/">${SUB[id]} ${esc(t.code)} ${esc(t.title.replace(/\s*\(.*\)$/, ''))}</a>`));
-    dr.forEach(t => review.push(`<a href="/interactive/lessons/${id}/${t.code}/draft/">${SUB[id]} ${esc(t.code)} ${esc(t.title.replace(/\s*\(.*\)$/, ''))}</a>`));
+    ck.forEach(t => done.push(`<a href="/lessons/${id}/${t.code}/">${SUB[id]} ${esc(t.code)} ${esc(t.title.replace(/\s*\(.*\)$/, ''))}</a>`));
+    dr.forEach(t => review.push(`<a href="/lessons/${id}/${t.code}/draft/">${SUB[id]} ${esc(t.code)} ${esc(t.title.replace(/\s*\(.*\)$/, ''))}</a>`));
     const nTop = tops.length || subs.length;
     const mine = sheets.filter(u => u.startsWith(id + '/')), k = { sheet: 0, practice: 0, challenge: 0 }; mine.forEach(u => k[kindOf(u)]++);
     const covered = new Set(all.filter(x => x[0] === L && (IX.pts[x].r || []).some(isSheet)).map(x => IX.pts[x].s)).size;
@@ -371,7 +371,7 @@ function drawBuild() {
       <span><b style="color:var(--s)">${BUILD.ws.filter(s => !s.archived && wst(s) === 'ok').length}</b>/${BUILD.ws.filter(s => !s.archived).length} worksheets checked${BUILD.wsHashed ? '' : ' <button class="btn alt sm" id="wsHashBtn" style="margin-left:4px">Check for edits</button>'}</span><a class="btn" href="/admin/review.html" style="margin-left:auto">✅ Review questions and worksheets →</a></div>
     <div style="overflow-x:auto"><table class="build"><thead><tr><th></th><th>Lessons</th><th>Worksheets</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
     ${done.length || review.length ? `<p class="small" style="margin-top:8px">${done.length ? `<b>Checked:</b> ${done.join(' · ')}` : ''}${done.length && review.length ? '<br>' : ''}${review.length ? `<b>Under review:</b> ${review.join(' · ')}` : ''}</p>` : ''}
-    <p class="small muted" style="margin-top:6px">Green = done (checked lesson / sub-topic with a worksheet), amber = lesson under review. Checked = you pressed “It's good” in Review and it hasn't changed since. Counted from the live lesson list, the worksheet pages and the spec index (built ${esc(IX.built || '?')}). <a href="/interactive/lessons/">Lessons</a> · <a href="/worksheets/science.html">Science worksheets</a> · <a href="/worksheets/maths.html">Maths worksheets</a></p>`;
+    <p class="small muted" style="margin-top:6px">Green = done (checked lesson / sub-topic with a worksheet), amber = lesson under review. Checked = you pressed “It's good” in Review and it hasn't changed since. Counted from the live lesson list, the worksheet pages and the spec index (built ${esc(IX.built || '?')}). <a href="/lessons/">Lessons</a> · <a href="/worksheets/science.html">Science worksheets</a> · <a href="/worksheets/maths.html">Maths worksheets</a></p>`;
   if ($('wsHashBtn')) $('wsHashBtn').onclick = async () => {
     const b = $('wsHashBtn'); b.disabled = true; b.textContent = 'Checking…';
     try { BUILD.ws = await REVIEW.sheets((d, n) => { if ($('wsHashBtn')) $('wsHashBtn').textContent = `Checking ${d}/${n}…`; }); BUILD.wsHashed = true; drawBuild(); }

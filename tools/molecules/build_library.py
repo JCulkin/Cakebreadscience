@@ -2,8 +2,8 @@
 """Build Cakebread Science's shared, uniform molecular asset library.
 
 Outputs locally hosted, copyright-clean assets into:
-  interactive/lessons/assets/molecules/svg/<slug>.svg   (PubChem 3D SDF -> CPK 3D SVG, Public Domain)
-  interactive/lessons/assets/molecules/pdb/<slug>.webp  (PDBe 800x800 ribbon render, CC0 / EMBL-EBI)
+  lessons/assets/molecules/svg/<slug>.svg   (PubChem 3D SDF -> CPK 3D SVG, Public Domain)
+  lessons/assets/molecules/pdb/<slug>.webp  (PDBe 800x800 ribbon render, CC0 / EMBL-EBI)
 
 Usage:
   python tools/molecules/build_library.py              # build all missing assets
@@ -20,8 +20,8 @@ from collections import deque
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-OUT_SVG = ROOT / "interactive" / "lessons" / "assets" / "molecules" / "svg"
-OUT_PDB = ROOT / "interactive" / "lessons" / "assets" / "molecules" / "pdb"
+OUT_SVG = ROOT / "lessons" / "assets" / "molecules" / "svg"
+OUT_PDB = ROOT / "lessons" / "assets" / "molecules" / "pdb"
 
 # Uniform Cakebread CPK palette: (mid, highlight, shadow, relative_radius)
 CPK = {

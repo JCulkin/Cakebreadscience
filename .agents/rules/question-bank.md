@@ -45,7 +45,7 @@ description: The question bank (interactive/spec-quiz/questions.js, gens.js, dia
 ## Pages that show bank questions
 Load `/interactive/cell-game/cells.js`, `/interactive/spec-quiz/diagrams.js`, then `diagq.js` after `gens.js` (once); put `DQ.fig(q)` above
 the question text; pass options through `DQ.order`; save `q.seed` with stored answers. Pages that only count questions need just `diagq.js`.
-Lessons use **frozen copies** in `interactive/lessons/assets/` — tell the user if you change a maker the lessons use.
+Lessons use **frozen copies** in `lessons/assets/` — tell the user if you change a maker the lessons use.
 
 ## Key words — `/js/key-words.js`
 - See `.agents/rules/flashcards.md` for the single-source-of-truth rules (`window.KEYWORDS`, optional `'DA'` Single Award flag, Review → Key words).

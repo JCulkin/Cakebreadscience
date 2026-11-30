@@ -8,7 +8,7 @@
    w/h = size of the plotting area in mm on paper. minor = minor divisions per major square
    (0 = no minor grid). "plain": true draws axes only (no grid) for sketch graphs.
    Also: <div class="dc" data-mol="H2O"></div> and <div class="dc" data-ionic="NaCl" data-view="after">
-   use the lessons' dot-and-cross engine (interactive/lessons/assets/chem.js) when it is loaded. */
+   use the lessons' dot-and-cross engine (lessons/assets/chem.js) when it is loaded. */
 (function () {
   const S = 4; // svg units per mm
   const f = n => +n.toFixed(2);

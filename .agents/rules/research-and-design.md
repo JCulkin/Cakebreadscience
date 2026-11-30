@@ -54,7 +54,7 @@ All content, UI, print sheets, games, and teacher/family features on **cakebread
 
 ## 8. Staging Review Hub Scope
 - Keep `/staging-review/` focused strictly on **items the teacher can actually inspect directly as a diff, showcase, or standalone document**:
-  - Class Slides / Revision Notes → `interactive/lessons/lessons.json` + `interactive/lessons/diff/data.json` (`#decks` / `#guides`).
+  - Class Slides / Revision Notes → `lessons/lessons.json` + `lessons/diff/data.json` (`#decks` / `#guides`).
   - Worksheets & Topic Booklets → `worksheets/diff/data.json` (`#printables`).
   - Flashcards → `staging-review/flashcards-diff.json` (`#flashcards`).
   - **Showcases & Standalone Pages (`staging-review/site-changes.json` → `#site`):** **ONLY** add dedicated asset/screenshot showcase documents (e.g. `/staging-review/game-icons.html`), visual comparison sheets, or brand-new standalone pages to read end-to-end (e.g. `/research/`, `/how-to-use/`). **Do NOT log** general in-situ UI tweaks, buttons, filters, or behaviour changes (the teacher checks those directly in-situ on staging).

@@ -39,7 +39,7 @@
   /* Free taster patterns */
   var OPEN_EXACT = new Set([
     '/', '/404.html', '/test.html', '/recipes.html', '/how-to-use/', '/how-to-use/science-of-learning.html', '/research/',
-    '/interactive/lessons/',
+    '/lessons/',
     '/worksheets/', '/worksheets/science.html', '/worksheets/maths.html',
     '/worksheets/cross-curricular.html', '/worksheets/archive.html',
     '/booklets/',
@@ -48,7 +48,7 @@
   ]);
   var OPEN_PREFIX = [
     '/admin/', '/play/', '/leaderboards/', '/mascot/',
-    '/staging-review/', '/worksheets/diff/', '/interactive/lessons/diff/'
+    '/staging-review/', '/worksheets/diff/', '/lessons/diff/'
   ];
   var FREE_LESSON_RE = /^\/interactive\/lessons\/(biology\/1|chemistry\/1a|physics\/8)(\/|$)/i;
   var FREE_WORKSHEET_RE = /^\/worksheets\/(biology\/ks[34]\/1_living_organisms|chemistry\/ks[34]\/1a_states_of_matter|physics\/ks4\/3b2_wave_speed(?:_sa)?|physics\/ks3\/8bc_space_stars|maths\/1\.1_integers_negative_numbers)(?:_ms)?\.html$/i;
@@ -161,9 +161,9 @@
 
   var TASTERS_HTML =
     '<div class="tasters"><h2>Free sample pages (no login needed)</h2><div class="tgrid">' +
-    '<a href="/interactive/lessons/biology/1/v2026-11-26/">🧬 Bio lesson 1</a>' +
-    '<a href="/interactive/lessons/chemistry/1a/draft/">🧪 Chem lesson 1a</a>' +
-    '<a href="/interactive/lessons/physics/8/draft/">⚡ Phys lesson 8</a>' +
+    '<a href="/lessons/biology/1/v2026-11-26/">🧬 Bio lesson 1</a>' +
+    '<a href="/lessons/chemistry/1a/draft/">🧪 Chem lesson 1a</a>' +
+    '<a href="/lessons/physics/8/draft/">⚡ Phys lesson 8</a>' +
     '<a href="/worksheets/biology/ks4/1_living_organisms.html">📄 Bio sheet 1</a>' +
     '<a href="/worksheets/chemistry/ks4/1a_states_of_matter.html">📄 Chem sheet 1a</a>' +
     '<a href="/worksheets/physics/ks4/3b2_wave_speed.html">📄 Phys sheet 1</a>' +

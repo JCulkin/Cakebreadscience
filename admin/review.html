@@ -452,12 +452,12 @@ function keyK(e) {
 const LSUBJ = { biology: 'Biology', chemistry: 'Chemistry', physics: 'Physics' };
 const lkey = (subj, code, kind) => subj + '|' + code + (kind === 'student' ? '|student' : '');
 async function loadLessons(onProgress) {
-  const d = await (await fetch('/interactive/lessons/lessons.json', { cache: 'no-store' })).json();
+  const d = await (await fetch('/lessons/lessons.json', { cache: 'no-store' })).json();
   const out = [];
   (d.subjects || []).forEach(s => (s.sections || []).forEach(sec => (sec.topics || []).forEach(t => {
     if (!t.status) return;
     const base = { subj: s.id, code: t.code, title: t.title, spec: t.spec, split: !!t.split,
-      draftUpdated: t.draftUpdated || '', versions: t.versions || [], url: `/interactive/lessons/${s.id}/${t.code}/` };
+      draftUpdated: t.draftUpdated || '', versions: t.versions || [], url: `/lessons/${s.id}/${t.code}/` };
     out.push({ ...base, kind: 'deck', status: t.status,
       fetchUrl: base.url + (t.split ? 'draft/deck.html' : 'draft/'),
       openUrl: base.url + (t.split ? 'draft/deck.html#present' : 'draft/#present'),
@@ -494,7 +494,7 @@ async function drawL(msg) {
   if (!RV.lessons) {
     box.innerHTML = '<p class="muted" id="lload">Reading the lessons…</p>';
     try { RV.lessons = await loadLessons((d, n) => { const e = $('lload'); if (e) e.textContent = `Reading the lessons… ${d} of ${n}`; }); }
-    catch (e) { box.innerHTML = '<p>Couldn\'t load the lesson list (/interactive/lessons/lessons.json).</p>'; return; }
+    catch (e) { box.innerHTML = '<p>Couldn\'t load the lesson list (/lessons/lessons.json).</p>'; return; }
   }
   RV.lkind = RV.lkind || 'all';
   const ALL = RV.lessons;

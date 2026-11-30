@@ -12,7 +12,7 @@
 |---|---|---|
 | **Student Home & Guides** | `today/`, `guide/`, `work/`, `how-to-use/`, `research/` | Daily revision loop, upcoming test Study Guides, set homework, student tutorial |
 | **Spec Trackers** | `specifications/` | Biology, Chemistry, Physics & Maths spec browsers with confidence vs 2-day proof |
-| **Lessons** | `interactive/lessons/` *(moving to `/lessons/`)* | Teacher **Class Slides** (`deck.html`) + student **Revision Notes** (`index.html`) + synthetic exam bank |
+| **Lessons** | `lessons/` *(moving to `/lessons/`)* | Teacher **Class Slides** (`deck.html`) + student **Revision Notes** (`index.html`) + synthetic exam bank |
 | **Printables** | `worksheets/`, `booklets/` *(combining under `/printables/`)* | Printable A4 worksheets, mark schemes (KS4 / SA / KS3) & Topic Booklets |
 | **Flashcards** | `Flashcards/` | SM-2 spaced repetition decks (`Flashcards/data/*.json`) + Family Quiz |
 | **Exam Questions & Breadventure** | `interactive/spec-quiz/` *(splitting into `/quiz/` & `/breadventure/`)* | Question bank, Practice Questions, Board Quick Quiz / Warm-Up & Breadventure Land |

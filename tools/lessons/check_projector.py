@@ -57,7 +57,7 @@ def main() -> int:
     args = ap.parse_args()
 
     subj, code = args.topic.split("/")
-    deck_p = ROOT / "interactive" / "lessons" / subj / code / "draft" / "deck.html"
+    deck_p = ROOT / "lessons" / subj / code / "draft" / "deck.html"
     txt = deck_p.read_text(encoding="utf-8")
     secs = re.findall(r'<section\b[^>]*class="[^"]*\bps\b[^"]*"[^>]*>.*?</section>', txt, re.S)
     secs = [s for s in secs if 'data-auto=' not in s.split('>', 1)[0]]
@@ -87,11 +87,11 @@ def main() -> int:
         shtml = secs[snum - 1]
         sc_tags = "\n".join(f'<script src="{s}"></script>' for s in scripts)
         doc = f"""<!DOCTYPE html><html><head><meta charset="UTF-8">
-<base href="http://127.0.0.1:{port}/interactive/lessons/{subj}/{code}/draft/">
+<base href="http://127.0.0.1:{port}/lessons/{subj}/{code}/draft/">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/interactive/lessons/assets/lesson.css">
-<link rel="stylesheet" href="/interactive/lessons/tags.css">
-<link rel="stylesheet" href="/interactive/lessons/assets/exam-bank.css">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>{''.join(style_blocks)}
 .dbar,.pbtn,.rvbtn,#rvPanel,#rvPop{{display:none!important}}
 body{{margin:0;width:1600px;height:900px;overflow:hidden}}
@@ -99,7 +99,7 @@ body{{margin:0;width:1600px;height:900px;overflow:hidden}}
 <body class="subj-{subj}" data-deck-ui="v2">
 <div id="deck-src">{shtml}</div>
 {sc_tags}
-<script src="/interactive/lessons/assets/lesson.js"></script>
+<script src="/lessons/assets/lesson.js"></script>
 <script>window.addEventListener('load',function(){{
   Lesson.deck.enter();
   setTimeout(function(){{

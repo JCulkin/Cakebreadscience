@@ -1,8 +1,8 @@
 ---
 trigger: model_decision
-description: Cakebread Lessons (interactive/lessons/) — Class Slides (deck.html) vs. Revision Notes (index.html, study.js), slide style guide, draft → checked lifecycle with freeze.py, templates and slide tags. Use when building or editing any lesson.
+description: Cakebread Lessons (lessons/) — Class Slides (deck.html) vs. Revision Notes (index.html, study.js), slide style guide, draft → checked lifecycle with freeze.py, templates and slide tags. Use when building or editing any lesson.
 ---
-# Cakebread Lessons (`interactive/lessons/`)
+# Cakebread Lessons (`lessons/`)
 
 ## Official naming & strategy (Layer 1 — Understand)
 Umbrella brand: **Cakebread Lessons** — split strictly into two named parts (**never** call lesson pages *"Study Guides"*, which is reserved by the school for printable test study guides in `/guide/`):
@@ -24,7 +24,7 @@ Umbrella brand: **Cakebread Lessons** — split strictly into two named parts (*
 ## Format & lifecycle
 - **Format:** All lessons use the split architecture (`"split": true`): `draft/index.html` (`study.css` + `study.js`, with `#present` → `deck.html#present` redirect) + `draft/deck.html` (`lesson.css` + `lesson.js` + `tags.css`, clean launcher + `#qsrc` + `#deck-src`).
 - `lessons.json`: `{code, title, spec, status 'checked'|'draft', studentStatus 'checked'|'draft', split: true, draftUpdated, versions[]}`. Frozen `<subject>/<code>/v<date>/` folders: **never edit**.
-- Keep `/interactive/lessons/` landing & headers minimal: code, title, spec, Open / ▶ Present, plain "Under review" chip on drafts (no extra badges, dates, or older-version dropdowns).
+- Keep `/lessons/` landing & headers minimal: code, title, spec, Open / ▶ Present, plain "Under review" chip on drafts (no extra badges, dates, or older-version dropdowns).
 - **Workflow:**
   1. Edit `draft/` only; bump `data-updated` on `<body>` and `draftUpdated` in `lessons.json`. **Whenever you edit a previously `checked` half (`deck.html` or `index.html`), ALWAYS flip its `status` or `studentStatus` back to `"draft"` in `lessons.json` and rebuild `diff/data.json`** so it automatically moves back into **Needs review** on `/staging-review/`!
   2. Teacher reviews **Class Slides** (by slide number, `school/review/l/{subj|code}`) and **Revision Notes** (`school/review/l/{subj|code|student}`) independently on Staging Review / Admin → Review → Lessons. Give a numbered slide list for slide edits.
@@ -58,7 +58,7 @@ Umbrella brand: **Cakebread Lessons** — split strictly into two named parts (*
 16. **Vertical flex safety:** never stack `.ps .fig` (which has `height: 100%` in `lesson.css`) above another block inside a column slide — give top diagrams an explicit pixel height (`flex:none;height:…px`) and verify visually in headless Chrome at 1600×900 before pushing so nothing overflows or clips.
 
 ## Revision Notes template (`draft/index.html`)
-- `<head>`: `#present` → `deck.html#present` redirect + `/interactive/lessons/assets/study.css`.
+- `<head>`: `#present` → `deck.html#present` redirect + `/lessons/assets/study.css`.
 - `<body class="subj-biology|subj-chemistry|subj-physics" data-status="draft" data-updated="…" data-topic="subject/code">`; `.shead` (`.crumb` Home + All lessons + optional status chip, `.kick`, `h1`). Do **not** load `home-link.js`.
 - `<main class="wrap">`: `<details class="specbox">` (verbatim spec points), then `<section class="step" id data-toc="Short label">` chunks with `<h2>Title <span class="spec">1.44</span></h2>`.
 - Callouts: `.key-box`, `.exam-tip`, `.mistake-box`, `.worked` (+ `<details class="your-turn">`), `.da-only`/`.da-block`, `.beyond-only`/`.beyond-block`.

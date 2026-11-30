@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '../..');
-const LESSONS_JSON = path.join(ROOT, 'interactive/lessons/lessons.json');
+const LESSONS_JSON = path.join(ROOT, 'lessons/lessons.json');
 const SPEC_JS = path.join(ROOT, 'js/spec.js');
 const OUT = path.join(ROOT, 'js/lesson-slides.js');
 
@@ -109,12 +109,12 @@ const byPt = {};  // 'C1.40' -> { url, n, title, lesson }
     const vers = (t.versions || []).slice().sort();
     const useChecked = t.status === 'checked' && vers.length;
     const relDeck = useChecked
-      ? `interactive/lessons/${subj.id}/${t.code}/v${vers[vers.length - 1]}/${t.split ? 'deck.html' : 'index.html'}`
-      : `interactive/lessons/${subj.id}/${t.code}/draft/${t.split ? 'deck.html' : 'index.html'}`;
+      ? `lessons/${subj.id}/${t.code}/v${vers[vers.length - 1]}/${t.split ? 'deck.html' : 'index.html'}`
+      : `lessons/${subj.id}/${t.code}/draft/${t.split ? 'deck.html' : 'index.html'}`;
     let fp = path.join(ROOT, relDeck);
     let url = '/' + relDeck;
     if (!fs.existsSync(fp)) {
-      const alt = `interactive/lessons/${subj.id}/${t.code}/draft/${t.split ? 'deck.html' : 'index.html'}`;
+      const alt = `lessons/${subj.id}/${t.code}/draft/${t.split ? 'deck.html' : 'index.html'}`;
       fp = path.join(ROOT, alt);
       url = '/' + alt;
     }

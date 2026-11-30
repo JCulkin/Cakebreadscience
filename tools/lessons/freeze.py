@@ -5,22 +5,22 @@ usage:  python3 tools/lessons/freeze.py chemistry/1f [--date 2026-11-12]
         python3 tools/lessons/freeze.py --roots        # (re)write every topic's root redirect
 
 What it does
-  1. copies interactive/lessons/<topic>/draft/  ->  interactive/lessons/<topic>/v<date>/
+  1. copies lessons/<topic>/draft/  ->  lessons/<topic>/v<date>/
      (without duplicating draft/img/)
-  2. syncs only referenced media from draft/img/ into a shared interactive/lessons/<topic>/img/
+  2. syncs only referenced media from draft/img/ into a shared lessons/<topic>/img/
      folder (reusing identical files; hashing filenames on content collision so older frozen
      versions never change) and rewrites img/... refs in v<date>/index.html to ../img/...
   3. snapshots the shared engine (lesson.css, lesson.js, chem.js...) into v<date>/_assets/
      and rewrites the page to use that copy, so later engine changes can't alter a checked version
   4. marks the page checked:  data-status="checked" data-version="<date>"
-  5. updates interactive/lessons/lessons.json  (status "checked", adds the version)
-  6. rewrites interactive/lessons/<topic>/index.html to redirect to the newest version
+  5. updates lessons/lessons.json  (status "checked", adds the version)
+  6. rewrites lessons/<topic>/index.html to redirect to the newest version
 Run from the repo root. Commit the result; never edit a v<date>/ folder afterwards.
 """
 import sys, os, re, json, shutil, hashlib, datetime
 
-ROOT = os.path.join('interactive', 'lessons')
-ASSET_URL = '/interactive/lessons/assets/'
+ROOT = 'lessons'
+ASSET_URL = '/lessons/assets/'
 SHARED_JS = {'diagrams.js', 'cells.js', 'diagq.js', 'spec.js'}
 IMG_REF_RE = re.compile(r'(?<![/\w.])img/([^\s"\'<>)?#]+)([?#][^\s"\'<>)]*)?')
 

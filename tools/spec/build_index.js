@@ -5,7 +5,7 @@
      interactive/spec-quiz/spec.js        the spec (point keys like 'B2.27' = subject letter + number; Units sub-topics skipped)
      interactive/spec-quiz/questions.js   quiz questions per point (+ gens.js generators)
      Flashcards/data/*.json               flashcards per point (field `spec`)
-     interactive/lessons/lessons.json     lessons with a draft or version; points from the draft's <span class="spec"> chips
+     lessons/lessons.json     lessons with a draft or version; points from the draft's <span class="spec"> chips
      worksheets/{biology,chemistry,physics}/(ks4/|ks3/)*.html   the sheet's spec line (class="spec-ref", or "spec points a to b" in the meta description)
      interactive/physics-long-answer/questions-data.js   long answers (`spec: "4.2, 4.3"`)
      interactive/physics-equations/index.html            equations (`spec:'1.4'`)
@@ -63,10 +63,10 @@ for (const f of fs.readdirSync(path.join(ROOT, 'Flashcards/data'))) {
 }
 
 /* ---- lessons ---- */
-const LJ = JSON.parse(rd('interactive/lessons/lessons.json'));
+const LJ = JSON.parse(rd('lessons/lessons.json'));
 for (const s of LJ.subjects) for (const sec of s.sections) for (const t of sec.topics) {
   if (!t.status && !(t.versions || []).length) continue;
-  const letter = s.name[0], dir = `interactive/lessons/${s.id}/${t.code}`;
+  const letter = s.name[0], dir = `lessons/${s.id}/${t.code}`;
   let keys = [];
   const draft = path.join(ROOT, dir, 'draft/index.html');
   if (fs.existsSync(draft)) keys = [...new Set([...fs.readFileSync(draft, 'utf8').matchAll(/class="spec">\s*([\d.,\s–-]+)</g)].flatMap(m => expand(letter, m[1])))];
