@@ -265,7 +265,7 @@
     };
   }
 
-  function renderSlideAnswerView(q, parts, revealed, showPartLbl, imgSpec) {
+  function renderSlideAnswerView(q, parts, revealed, showPartLbl, imgSpec, svg, tbl, refMode) {
     const multi = parts.length > 1;
     const onCls = revealed ? ' on' : '';
     const rejects = [];
@@ -274,6 +274,29 @@
         if (rejects.length < 2 && !rejects.includes(r)) rejects.push(r);
       });
     });
+
+    const allowRef = refMode !== 'none';
+    const refSvg = allowRef && svg && refMode !== 'table' ? svg : '';
+    const refTbl = allowRef && !refSvg && tbl ? tbl : '';
+    const totalPtsRef = parts.reduce((n, p) => n + p.markScheme.points.length, 0);
+    const refTblWide = !!(refTbl && q.table && (
+      q.table.headers.length >= 4 ||
+      q.table.rows.length >= 5 ||
+      (q.table.rows.length <= 2 && totalPtsRef >= 5) ||
+      q.table.rows.some(r => r.some(c => String(c).length > 36))
+    ));
+    const hasSideImg = !refSvg && !refTbl && !!(imgSpec && imgSpec.src);
+    const hasSide = !!(refSvg || (refTbl && !refTblWide) || hasSideImg);
+    const sideHtml = refSvg
+      ? `<div class="eba-side eba-ref-dg"><div class="eba-ref-box">${refSvg}</div></div>`
+      : (refTbl && !refTblWide)
+      ? `<div class="eba-side eba-ref-tbl"><div class="eba-ref-box eba-ref-box-tbl">${refTbl}</div></div>`
+      : hasSideImg
+      ? `<div class="eba-side">${renderImgFigure(imgSpec, 'eb-photo eba-photo')}</div>`
+      : '';
+    const topRefHtml = (refTbl && refTblWide)
+      ? `<div class="eba-ref-top">${refTbl}</div>`
+      : '';
 
     if (!multi) {
       const p = parts[0];
@@ -288,6 +311,40 @@
       const ruleTxt = (ms.rule || `${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}`) + (ms.ora ? ' · ORA' : '');
       const kicker = isCorms ? `CORMS mark scheme — ${ruleTxt}` : isChain ? `Mark scheme — ${ruleTxt}` : isCalc ? `Worked calculation — ${ruleTxt}` : `Mark scheme — ${ruleTxt}`;
 
+      const trap = rejects.length
+        ? `<div class="eba-trap${onCls}" data-s="${maxStep}"><span class="eba-trap-tag">Watch out — do not allow:</span> ${rejects.map(esc).join('; ')}</div>`
+        : '';
+
+      if (allowRef && p.table && p.table.rows) {
+        const blankRe = /^\s*\(([ivx]+)\)\s*[…\.]+/i;
+        let blankIdx = 0;
+        let blankCount = 0;
+        p.table.rows.forEach(r => r.forEach(c => { if (blankRe.test(String(c))) blankCount++; }));
+        if (blankCount > 0 && blankCount === nPts) {
+          const head = p.table.headers.map(h => `<th>${h}</th>`).join('');
+          const body = p.table.rows.map(r => '<tr>' + r.map(c => {
+            if (blankRe.test(String(c))) {
+              const pt = ms.points[blankIdx++];
+              const st = blankIdx;
+              return `<td class="eba-fill-cell"><span class="eba-fill-ans${onCls}" data-s="${st}">${pt.text} <span class="eba-fill-mk">[1]</span></span></td>`;
+            }
+            return `<td>${c}</td>`;
+          }).join('') + '</tr>').join('');
+          return {
+            maxStep,
+            html: `<div class="eba-wrap eba-fill-wrap">
+              <div class="eba-qbar">
+                <div class="eba-qtxt">${labelPrefix}${p.text}</div>
+                <span class="eba-qmk">[${p.marks}]</span>
+              </div>
+              <div class="eba-kicker${onCls}" data-s="1">${esc(kicker)}</div>
+              <div class="eba-fill-box"><table class="eb-slide-tbl eba-fill-tbl"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+              ${trap}
+            </div>`
+          };
+        }
+      }
+
       const rows = ms.points.map((pt, i) => {
         const st = i + 1;
         const conn = isChain && pt.link && i < nPts - 1
@@ -300,27 +357,22 @@
         </div>${conn}`;
       }).join('');
 
-      const trap = rejects.length
-        ? `<div class="eba-trap${onCls}" data-s="${maxStep}"><span class="eba-trap-tag">Watch out — do not allow:</span> ${rejects.map(esc).join('; ')}</div>`
-        : '';
-
-      const hasSideImg = !!(imgSpec && imgSpec.src);
-      const bodyHtml = hasSideImg
+      const bodyHtml = hasSide
         ? `<div class="eba-body">
             <div class="eba-main">
               <div class="eba-kicker${onCls}" data-s="1">${esc(kicker)}</div>
               <div class="eba-spine${isChain ? ' chain' : ''}">${rows}</div>
               ${trap}
             </div>
-            <div class="eba-side">${renderImgFigure(imgSpec, 'eb-photo eba-photo')}</div>
+            ${sideHtml}
           </div>`
-        : `<div class="eba-kicker${onCls}" data-s="1">${esc(kicker)}</div>
+        : `${topRefHtml}<div class="eba-kicker${onCls}" data-s="1">${esc(kicker)}</div>
           <div class="eba-spine${isChain ? ' chain' : ''}">${rows}</div>
           ${trap}`;
 
       return {
         maxStep,
-        html: `<div class="eba-wrap${dense}${hasSideImg ? ' has-img' : ''}">
+        html: `<div class="eba-wrap${dense}${hasSide ? ' has-img' : ''}${topRefHtml ? ' has-top-ref' : ''}">
           <div class="eba-qbar">
             <div class="eba-qtxt">${labelPrefix}${p.text}</div>
             <span class="eba-qmk">[${p.marks}]</span>
@@ -359,16 +411,25 @@
       ? `<div class="eba-trap${onCls}" data-s="${maxStep}"><span class="eba-trap-tag">Watch out — do not allow:</span> ${rejects.map(esc).join('; ')}</div>`
       : '';
 
+    const mpBody = hasSide
+      ? `<div class="eba-body">
+          <div class="eba-main">
+            <div class="eba-mp-list">${blocks}</div>
+            ${trap}
+          </div>
+          ${sideHtml}
+        </div>`
+      : `${topRefHtml}<div class="eba-mp-list">${blocks}</div>${trap}`;
+
     return {
       maxStep,
-      html: `<div class="eba-wrap eba-multi${dense}">
-        <div class="eba-mp-list">${blocks}</div>
-        ${trap}
+      html: `<div class="eba-wrap eba-multi${dense}${hasSide ? ' has-img' : ''}${topRefHtml ? ' has-top-ref' : ''}">
+        ${mpBody}
       </div>`
     };
   }
 
-  function renderSlideQuestion(q, onlyPart, revealed, hideHd, view, partsFilter, imgSpec) {
+  function renderSlideQuestion(q, onlyPart, revealed, hideHd, view, partsFilter, imgSpec, refMode) {
     let parts = q.parts;
     if (partsFilter && partsFilter.length) {
       parts = q.parts.filter(p => partsFilter.includes(p.label));
@@ -385,7 +446,7 @@
       return renderSlideQuestionView(q, parts, single, stim, svg, tbl, imgSpec);
     }
     if (view === 'answer') {
-      return renderSlideAnswerView(q, parts, revealed, !!(partsFilter && partsFilter.length), imgSpec);
+      return renderSlideAnswerView(q, parts, revealed, !!(partsFilter && partsFilter.length), imgSpec, svg, tbl, refMode || 'auto');
     }
 
     const totMarks = parts.reduce((t, p) => t + p.marks, 0);
@@ -667,7 +728,8 @@
           fit: el.dataset.fit || 'cover',
           bg: el.dataset.bg || ''
         } : null;
-        const res = renderSlideQuestion(qs[0], onlyPart, alreadyShown, hideHd, view, partsFilter, imgSpec);
+        const refMode = (el.dataset.ref || 'auto').toLowerCase();
+        const res = renderSlideQuestion(qs[0], onlyPart, alreadyShown, hideHd, view, partsFilter, imgSpec, refMode);
         el.innerHTML = res.html;
         if (sec) {
           sec.max = Math.max(sec.max || 0, res.maxStep);

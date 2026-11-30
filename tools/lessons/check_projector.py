@@ -83,8 +83,26 @@ def main() -> int:
     threading.Thread(target=srv.serve_forever, daemon=True).start()
 
     failures = 0
+    # Continuity guard: a mark-scheme slide must never swap to a different data-img than its Question slide
+    q_imgs = {}
+    for idx, shtml in enumerate(secs, 1):
+        if 'data-comp="examq"' not in shtml:
+            continue
+        attrs = dict(re.findall(r'(data-[a-z-]+)="([^"]*)"', shtml))
+        qid = attrs.get("data-id", "")
+        vw = attrs.get("data-view", "")
+        img = attrs.get("data-img", "")
+        if vw == "question" and qid:
+            q_imgs.setdefault(qid, set()).add(img)
     for snum in targets:
         shtml = secs[snum - 1]
+        if 'data-comp="examq"' in shtml:
+            attrs = dict(re.findall(r'(data-[a-z-]+)="([^"]*)"', shtml))
+            qid = attrs.get("data-id", "")
+            img = attrs.get("data-img", "")
+            if attrs.get("data-view") == "answer" and img and img not in q_imgs.get(qid, set()):
+                print(f"S{snum:2d} [FAIL] CONTINUITY: answer slide for {qid} swaps to different data-img={img!r} (question had {sorted(q_imgs.get(qid, set()))})")
+                failures += 1
         sc_tags = "\n".join(f'<script src="{s}"></script>' for s in scripts)
         doc = f"""<!DOCTYPE html><html><head><meta charset="UTF-8">
 <base href="http://127.0.0.1:{port}/lessons/{subj}/{code}/draft/">
@@ -123,7 +141,8 @@ body{{margin:0;width:1600px;height:900px;overflow:hidden}}
       if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)===0) continue;
       var fs=parseFloat(cs.fontSize)||0;
       if(fs<minFs) minFs=fs;
-      var isPrimary=!!el.closest('.ebq-stim,.ebq-part,.eb-slide-tbl,.eba-qtxt,.eba-mp-q,.eba-txt');
+      var inRefTbl=!!el.closest('.eba-ref-top,.eba-ref-tbl');
+      var isPrimary=!inRefTbl && !!el.closest('.ebq-stim,.ebq-part,.eb-slide-tbl,.eba-qtxt,.eba-mp-q,.eba-txt');
       var floor=isPrimary ? {args.min_body_px} : {args.min_px};
       if(fs<floor) smalls.push({{fs:Math.round(fs*10)/10, need:floor, text:t.slice(0,55)}});
       var r=el.getBoundingClientRect();
@@ -135,8 +154,9 @@ body{{margin:0;width:1600px;height:900px;overflow:hidden}}
       var cs=getComputedStyle(el);
       if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)===0) return;
       var oy=cs.overflowY, ox=cs.overflowX;
-      if((oy==='hidden'||oy==='clip'||oy==='auto'||oy==='scroll') && el.clientHeight>20 && el.scrollHeight > el.clientHeight + 3){{
-        overflows.push({{bottom:Math.round(el.scrollHeight-el.clientHeight), text:'CLIP-Y.'+(el.className||el.tagName).toString().slice(0,30)}});
+      var checkFlexY = el.matches('.eba-spine,.eba-mp-list,.eba-main,.eba-wrap,.ebq-text');
+      if((checkFlexY || oy==='hidden'||oy==='clip'||oy==='auto'||oy==='scroll') && el.clientHeight>20 && el.scrollHeight > el.clientHeight + 3){{
+        overflows.push({{bottom:Math.round(el.scrollHeight-el.clientHeight), text:(checkFlexY?'FLEX-Y.':'CLIP-Y.')+(el.className||el.tagName).toString().slice(0,30)}});
       }}
       if((ox==='hidden'||ox==='clip'||ox==='auto'||ox==='scroll') && el.clientWidth>20 && el.scrollWidth > el.clientWidth + 3){{
         overflows.push({{bottom:Math.round(el.scrollWidth-el.clientWidth), text:'CLIP-X.'+(el.className||el.tagName).toString().slice(0,30)}});

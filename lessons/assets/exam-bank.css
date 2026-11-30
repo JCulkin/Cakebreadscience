@@ -276,14 +276,41 @@
 .eb-photo-frame img{display:block;width:100%;height:100%;max-height:500px;object-fit:cover}
 .eb-photo-cap{flex:none;text-align:center;font:700 28px/1.2 'Barlow',Arial,sans-serif;color:#333;padding:0 6px}
 
-.eba-body{display:flex;gap:34px;flex:1;min-height:0;align-items:stretch}
-.eba-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;min-height:0}
+.eba-body{display:flex;gap:30px;flex:1;min-height:0;align-items:stretch}
+.eba-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;min-height:0}
 .eba-side{flex:0 0 380px;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.eba-side.eba-ref-dg{flex:0 0 440px}
+.eba-side.eba-ref-tbl{flex:0 0 490px}
+.eba-ref-box{background:#fff;border:3px solid #d4cfc2;border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;max-height:100%}
+.eba-ref-box svg{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}
+.eba-ref-box-tbl{padding:10px 12px}
+.eba-ref-box-tbl .eb-slide-tbl{font-size:28px;line-height:1.15}
+.eba-ref-box-tbl .eb-slide-tbl th{font-size:28px;padding:7px 10px}
+.eba-ref-box-tbl .eb-slide-tbl td{padding:6px 10px}
+.eba-ref-top{flex:none;background:#fff;border:2.5px solid #d4cfc2;border-radius:12px;padding:6px 10px}
+.eba-ref-top .eb-slide-tbl{font-size:28px;line-height:1.12}
+.eba-ref-top .eb-slide-tbl th{font-size:28px;padding:5px 10px}
+.eba-ref-top .eb-slide-tbl td{padding:4px 10px}
+.eba-wrap.has-top-ref{gap:6px}
+.eba-wrap.has-top-ref .eba-qbar{padding-bottom:6px}
+.eba-wrap.has-top-ref .eba-spine{gap:4px}
+.eba-wrap.has-top-ref .eba-step{padding:1px 0}
+.eba-wrap.has-top-ref .eba-conn{height:24px}
+.eba-wrap.has-top-ref .eba-txt{font-size:32px;line-height:1.16}
+.eba-wrap.has-top-ref .eba-trap{padding:6px 14px}
+.eba-fill-box{flex:1;display:flex;align-items:center;min-height:0}
+.eba-fill-tbl{font-size:32px;line-height:1.18}
+.eba-fill-tbl th{font-size:32px;padding:10px 14px;text-align:left}
+.eba-fill-tbl td{padding:10px 14px;text-align:left}
+.eba-fill-cell{background:#f3faf4}
+.eba-fill-ans{display:inline;color:#0f4c1c;font-weight:700}
+.eba-fill-ans b{font-weight:900;color:#0a3b14}
+.eba-fill-mk{font:800 32px/1 'Barlow',Arial,sans-serif;color:#1b5e20;margin-left:4px;white-space:nowrap}
 .eba-photo .eb-photo-frame{max-height:420px}
 .eba-photo .eb-photo-frame img{max-height:420px}
-.eba-wrap.has-img .eba-txt{font-size:33px;line-height:1.22}
-.eba-wrap.has-img.med .eba-txt{font-size:32px;line-height:1.2}
-.eba-wrap.has-img .eba-trap{font-size:28px;line-height:1.22}
+.eba-wrap.has-img .eba-txt{font-size:33px;line-height:1.2}
+.eba-wrap.has-img.med .eba-txt,.eba-wrap.has-img.dense .eba-txt{font-size:32px;line-height:1.18}
+.eba-wrap.has-img .eba-trap{font-size:28px;line-height:1.2}
 
 /* Phase 2: Full-canvas Unboxed Mark Scheme slide */
 .eba-wrap{display:flex;flex-direction:column;flex:1;min-height:0;gap:12px}
@@ -322,6 +349,11 @@
 .eba-wrap.xdense .eba-num{min-width:54px;height:40px;font-size:28px}
 .eba-wrap.xdense .eba-txt{font-size:32px;line-height:1.16}
 .eba-wrap.xdense .eba-mk{font-size:28px}
+.eba-wrap.has-top-ref.dense .eba-txt{font-size:32px;line-height:1.15}
+.eba-wrap.has-top-ref.dense .eba-num{min-width:38px;height:38px;font-size:28px;margin-top:0}
+.eba-wrap.has-top-ref.dense .eba-conn{height:24px;padding-left:17px}
+.eba-wrap.has-top-ref.dense .eba-step{padding:0}
+.eba-wrap.has-top-ref.dense .eba-qbar{padding-bottom:4px}
 
 /* Multi-part full-canvas answers */
 .eba-mp-list{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0;min-height:0}
