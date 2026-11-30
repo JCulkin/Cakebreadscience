@@ -575,15 +575,15 @@ C['crystal-infinite'] = el => {
   };
 
   const SPECS = [
-    { k:'nacl', title:'NaCl', coord:'6 : 6', sub:'1 cube inside billions of Na⁺ & Cl⁻',
+    { k:'nacl', title:'NaCl', coord:'6 : 6', subSolo:'Rock-salt cube (1 : 1)', subInf:'1 cube inside billions of Na⁺ & Cl⁻',
       aName:'Na⁺', bName:'Cl⁻', aCol:['#e9d5ff','#7e57c2','#3b1d7a'], bCol:['#bbf7d0','#2e7d32','#14532d'],
-      aGhost:'#a78bfa', bGhost:'#6ee7b7', yaw:0.56, pitch:0.35, S:62 },
-    { k:'cscl', title:'CsCl', coord:'8 : 8', sub:'1 unit cell repeating in 3D',
+      aGhost:'#a78bfa', bGhost:'#6ee7b7', yaw:0.56, pitch:0.35, sSolo:84, sInf:62 },
+    { k:'cscl', title:'CsCl', coord:'8 : 8', subSolo:'Body-centred cube (1 : 1)', subInf:'1 unit cell repeating in 3D',
       aName:'Cs⁺', bName:'Cl⁻', aCol:['#fef08a','#d97706','#78350f'], bCol:['#bbf7d0','#16a34a','#14532d'],
-      aGhost:'#fbbf24', bGhost:'#6ee7b7', yaw:0.54, pitch:0.34, S:58 },
-    { k:'caf2', title:'CaF<sub>2</sub>', coord:'8 : 4', sub:'1 fluorite cell in a giant crystal',
+      aGhost:'#fbbf24', bGhost:'#6ee7b7', yaw:0.54, pitch:0.34, sSolo:92, sInf:58 },
+    { k:'caf2', title:'CaF<sub>2</sub>', coord:'8 : 4', subSolo:'Fluorite (1 : 2 ratio)', subInf:'1 fluorite cell in a giant crystal',
       aName:'Ca²⁺', bName:'F⁻', aCol:['#e9d5ff','#7e22ce','#3b0764'], bCol:['#ccfbf1','#0d9488','#134e4a'],
-      aGhost:'#c084fc', bGhost:'#5eead4', yaw:0.60, pitch:0.36, S:62 }
+      aGhost:'#c084fc', bGhost:'#5eead4', yaw:0.60, pitch:0.36, sSolo:88, sInf:62 }
   ];
 
   const cardPad = deck ? '12px 14px 10px' : '10px';
@@ -598,19 +598,19 @@ C['crystal-infinite'] = el => {
         <span style="font:800 ${deck?28:14}px/1 'Barlow',Arial,sans-serif;background:#f1f5f9;color:#334155;padding:${deck?'5px 12px':'3px 8px'};border-radius:8px">${sp.coord}</span>
       </div>
       <div class="cinf-st" data-i="${idx}" style="flex:1;min-height:0;width:100%;cursor:grab;touch-action:none;user-select:none"></div>
-      <div style="font:700 ${deck?28:14}px/1.15 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:2px">${sp.sub}</div>
+      <div class="cinf-sub" data-i="${idx}" style="font:700 ${deck?28:14}px/1.15 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:2px">${sp.subSolo}</div>
     </div>`).join('')}</div>
     <div style="display:flex;flex-wrap:wrap;gap:${deck?14:8}px;align-items:center;justify-content:center;flex:none">
       <span style="font:700 ${deck?28:14}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag to rotate</span>
-      <button type="button" class="cinf-gridbtn" style="${bStyle};background:#111;color:#fff">Infinite grid: ON</button>
+      <button type="button" class="cinf-gridbtn" style="${bStyle}">Infinite context: OFF</button>
       <button type="button" class="cinf-spin" style="${bStyle}">↻ Spin all</button>
-      <button type="button" class="cinf-rst" style="${bStyle}">Reset views</button>
+      <button type="button" class="cinf-rst" style="${bStyle}">Reset</button>
     </div>`;
 
   const R = 205;
-  let spinAll = false, showGrid = true;
+  let spinAll = false, showGrid = false;
   const ctrls = SPECS.map((sp, idx) => {
-    const st = $(`.cinf-st[data-i="${idx}"]`, el), data = buildContext(sp.k);
+    const st = $(`.cinf-st[data-i="${idx}"]`, el), subEl = $(`.cinf-sub[data-i="${idx}"]`, el), data = buildContext(sp.k);
     let yaw = sp.yaw, pitch = sp.pitch, dragging = false, lx = 0, ly = 0;
     const defs = `<defs>
       <radialGradient id="${uid}-${idx}a" cx="34%" cy="28%" r="70%"><stop offset="0%" stop-color="${sp.aCol[0]}"/><stop offset="48%" stop-color="${sp.aCol[1]}"/><stop offset="100%" stop-color="${sp.aCol[2]}"/></radialGradient>
@@ -629,17 +629,20 @@ C['crystal-infinite'] = el => {
       <circle cx="26" cy="${legY}" r="12" fill="url(#${uid}-${idx}b)" stroke="#111" stroke-width="1.6"/>
       <text x="45" y="${legY+7}">${sp.bName}</text>
     </g>`;
-    st.innerHTML = `<svg style="width:100%;height:100%;display:block" viewBox="${-R} ${-R} ${R*2} ${R*2+34}" role="img" aria-label="Interactive 3D ${sp.k.toUpperCase()} unit highlighted inside a dimmed infinite giant ionic lattice">${defs}<g class="cg-ghost"></g><rect x="${-R}" y="${-R}" width="${R*2}" height="${R*2}" fill="url(#${uid}-${idx}vig)" pointer-events="none"/><g class="cg-core"></g>${leg}</svg>`;
+    st.innerHTML = `<svg style="width:100%;height:100%;display:block" viewBox="${-R} ${-R} ${R*2} ${R*2+34}" role="img" aria-label="Interactive 3D ${sp.k.toUpperCase()} crystal structure with toggleable infinite giant ionic lattice">${defs}<g class="cg-ghost"></g><rect x="${-R}" y="${-R}" width="${R*2}" height="${R*2}" fill="url(#${uid}-${idx}vig)" pointer-events="none"/><g class="cg-core"></g>${leg}</svg>`;
     const gGhost = $('.cg-ghost', st), gCore = $('.cg-core', st);
 
     const render = () => {
+      const S = showGrid ? sp.sInf : sp.sSolo;
+      const rScale = showGrid ? 0.96 : 1.24;
       const ca = Math.cos(yaw), sa = Math.sin(yaw), cb = Math.cos(pitch), sb = Math.sin(pitch);
       const proj = ([x,y,z]) => {
         const x1 = x*ca + z*sa, z1 = -x*sa + z*ca;
         const y2 = y*cb - z1*sb, z2 = y*sb + z1*cb;
         const p = 7.4 / (7.4 - z2);
-        return { x: x1*sp.S*p, y: -y2*sp.S*p, z: z2, p };
+        return { x: x1*S*p, y: -y2*S*p, z: z2, p };
       };
+      if (subEl) subEl.textContent = showGrid ? sp.subInf : sp.subSolo;
 
       // 1. Dimmed infinite background grid (soft radial falloff + front-cone cutaway so core stays crystal clear)
       let ghostOut = '';
@@ -673,7 +676,7 @@ C['crystal-infinite'] = el => {
       }
       gGhost.innerHTML = ghostOut;
 
-      // 2. Highlighted focal core (exact same crystal from S26/S27 rendered crisp & vivid on top!)
+      // 2. Highlighted focal core rendered crisp & vivid on top
       const cItems = [];
       data.frame.forEach(([u,v]) => { const a = proj(u), b = proj(v); cItems.push({ kind:'frame', z:(a.z+b.z)/2 - 0.14, a, b }); });
       data.coreEdges.forEach(([u,v]) => { const a = proj(u), b = proj(v); cItems.push({ kind:'edge', z:(a.z+b.z)/2 - 0.04, a, b }); });
@@ -688,8 +691,8 @@ C['crystal-infinite'] = el => {
         } else if (it.kind === 'edge') {
           coreOut += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#334155" stroke-opacity="${(0.45+0.50*d).toFixed(2)}" stroke-width="${(2.0+1.5*d).toFixed(1)}" stroke-linecap="round"/>`;
         } else {
-          const r = it.nd.r * it.pt.p, op = (0.82 + 0.18*d).toFixed(2);
-          const fs = (it.nd.lbl.length > 1 ? 11.5 : 14) * it.pt.p;
+          const r = it.nd.r * it.pt.p * rScale, op = (0.82 + 0.18*d).toFixed(2);
+          const fs = (it.nd.lbl.length > 1 ? 11.5 : 14) * it.pt.p * rScale;
           coreOut += `<g opacity="${op}"><circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${idx}${it.nd.t})" stroke="#111" stroke-width="${(1.4+0.7*d).toFixed(1)}"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+fs*0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="900" fill="#fff" font-family="Barlow,Arial,sans-serif">${it.nd.lbl}</text></g>`;
         }
       });
@@ -708,13 +711,13 @@ C['crystal-infinite'] = el => {
   const gridBtn = $('.cinf-gridbtn', el), spinBtn = $('.cinf-spin', el), rstBtn = $('.cinf-rst', el);
   const updBtns = () => {
     gridBtn.style.background = showGrid ? '#111' : '#fff'; gridBtn.style.color = showGrid ? '#fff' : '#111';
-    gridBtn.textContent = showGrid ? 'Infinite grid: ON' : 'Infinite grid: OFF';
+    gridBtn.textContent = showGrid ? 'Infinite context: ON' : 'Infinite context: OFF';
     spinBtn.style.background = spinAll ? '#111' : '#fff'; spinBtn.style.color = spinAll ? '#fff' : '#111';
     spinBtn.textContent = spinAll ? '❚❚ Stop' : '↻ Spin all';
   };
   gridBtn.onclick = e => { e.stopPropagation(); showGrid = !showGrid; updBtns(); ctrls.forEach(c => c.render()); };
   spinBtn.onclick = e => { e.stopPropagation(); spinAll = !spinAll; updBtns(); };
-  rstBtn.onclick = e => { e.stopPropagation(); spinAll = false; showGrid = true; updBtns(); ctrls.forEach(c => c.reset()); };
+  rstBtn.onclick = e => { e.stopPropagation(); spinAll = false; showGrid = false; updBtns(); ctrls.forEach(c => c.reset()); };
   let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(el);
   (function loop(){ if (spinAll && vis && el.offsetParent !== null) ctrls.forEach(c => c.step()); requestAnimationFrame(loop); })();
 };

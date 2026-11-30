@@ -324,32 +324,32 @@ C['enzyme-denat'] = el => {
     lipase:  { id:'lipase',  name:'Lipase',  optTemp:37, optPh:8.0, phW:2.1, fill:'#2e7d32', stroke:'#134218', curve:'#2e7d32', subFill:'#d4a017', subStroke:'#785800', prodFill:'#f1c40f', shape:'round',  sub:'Lipid', prod:'Fatty acids + glycerol' }
   };
   const bSt = deck
-    ? 'font:700 22px/1.1 Barlow,Arial,sans-serif;padding:7px 14px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
+    ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:7px 14px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
     : 'font:700 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 11px;border:2px solid #111;border-radius:6px;background:#fff;color:#111;cursor:pointer';
-  const lblFs = deck ? '22px' : '13.5px';
-  const gridCols = deck ? '1.14fr 0.86fr' : 'repeat(auto-fit,minmax(270px,1fr))';
+  const lblFs = deck ? '28px' : '13.5px';
+  const gridCols = deck ? '1.08fr 0.92fr' : 'repeat(auto-fit,minmax(270px,1fr))';
 
   el.innerHTML = `
-    <div class="ez-pick" style="display:flex;flex-wrap:wrap;gap:${deck?10:6}px;align-items:center">
-      <button type="button" class="ez-b" data-e="amylase" style="${bSt}">Amylase (square · pH 7)</button>
-      <button type="button" class="ez-b" data-e="pepsin" style="${bSt}">Pepsin (V-notch · pH 2)</button>
-      <button type="button" class="ez-b" data-e="lipase" style="${bSt}">Lipase (round · pH 8)</button>
+    <div class="ez-pick" style="display:flex;flex-wrap:wrap;gap:${deck?8:6}px;align-items:center">
+      <button type="button" class="ez-b" data-e="amylase" style="${bSt}">Amylase (pH 7)</button>
+      <button type="button" class="ez-b" data-e="pepsin" style="${bSt}">Pepsin (pH 2)</button>
+      <button type="button" class="ez-b" data-e="lipase" style="${bSt}">Lipase (pH 8)</button>
       <button type="button" class="ez-pause" style="${bSt};margin-left:auto;background:#111;color:#fff">❚❚ Pause</button>
       <button type="button" class="ez-rst" style="${bSt};background:#005e22;border-color:#005e22;color:#fff">Fresh enzymes</button>
-      <button type="button" class="ez-cool" style="${bSt};display:none;background:#c62828;border-color:#c62828;color:#fff">Test: cool to 37 °C</button>
+      <button type="button" class="ez-cool" style="${bSt};display:none;background:#c62828;border-color:#c62828;color:#fff">Cool to 37 °C</button>
     </div>
-    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?16:12}px;flex:1;min-height:0;align-items:stretch">
+    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?14:12}px;flex:1;min-height:0;align-items:stretch">
       <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;min-height:0">
         <div style="border:${deck?3.5:2}px solid #111;border-radius:8px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?220:210}px;display:flex;flex-direction:column">
           <canvas class="ez-cv" style="display:block;width:100%;flex:1;min-height:0;aspect-ratio:560/340"></canvas>
-          <div class="ez-leg" style="display:flex;flex-wrap:wrap;gap:6px 12px;padding:${deck?'6px 12px':'5px 9px'};background:#f5f2ea;border-top:1.5px solid #d4cfc3;font-size:${deck?17:12}px;font-weight:700"></div>
+          <div class="ez-leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;padding:${deck?'6px 12px':'5px 9px'};background:#f5f2ea;border-top:1.5px solid #d4cfc3;font-size:${deck?28:12}px;font-weight:700"></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:${deck?10:8}px">
-          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'8px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
+          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'6px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
             <span style="display:flex;justify-content:space-between">Temp <b class="ez-vt" style="color:#005e22">37 °C</b></span>
             <input class="ez-rt" type="range" min="0" max="70" step="1" value="37" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:4px">
           </label>
-          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'8px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
+          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'6px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
             <span style="display:flex;justify-content:space-between">pH <b class="ez-vp" style="color:#005e22">pH 7.0</b></span>
             <input class="ez-rp" type="range" min="1" max="13" step="0.5" value="7" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:4px">
           </label>
@@ -358,20 +358,20 @@ C['enzyme-denat'] = el => {
       <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;min-height:0">
         <div style="background:#fbfaf6;border:${deck?3:2}px solid #111;border-radius:8px;padding:${deck?10:8}px;flex:1;display:flex;flex-direction:column;min-height:0">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
-            <b style="font:800 ${deck?22:14.5}px/1 'Barlow Condensed',sans-serif;text-transform:uppercase">Rate graph</b>
-            <span style="display:flex;gap:4px">
-              <button type="button" class="ez-gt" style="${bSt};font-size:${deck?17:12}px;padding:${deck?'4px 10px':'3px 8px'}">Temp</button>
-              <button type="button" class="ez-gp" style="${bSt};font-size:${deck?17:12}px;padding:${deck?'4px 10px':'3px 8px'}">pH</button>
+            <b style="font:800 ${deck?30:14.5}px/1 'Barlow Condensed',sans-serif;text-transform:uppercase">Rate graph</b>
+            <span style="display:flex;gap:6px">
+              <button type="button" class="ez-gt" style="${bSt};font-size:${deck?28:12}px;padding:${deck?'4px 12px':'3px 8px'}">Temp</button>
+              <button type="button" class="ez-gp" style="${bSt};font-size:${deck?28:12}px;padding:${deck?'4px 12px':'3px 8px'}">pH</button>
             </span>
           </div>
           <div class="ez-svg" style="flex:1;min-height:0"></div>
-          <div class="ez-met" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;text-align:center;font-size:${deck?18:12}px">
-            <div style="background:#fff;border:1px solid #d4cfc3;border-radius:5px;padding:4px"><small style="display:block;color:#555;font-weight:700">Rate</small><b class="ez-mr">100%</b></div>
-            <div style="background:#fff;border:1px solid #d4cfc3;border-radius:5px;padding:4px"><small style="display:block;color:#555;font-weight:700">Active</small><b class="ez-ma">6/6</b></div>
-            <div style="background:#fff;border:1px solid #d4cfc3;border-radius:5px;padding:4px"><small style="display:block;color:#555;font-weight:700">Products</small><b class="ez-mp">0</b></div>
+          <div class="ez-met" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;text-align:center;font-size:${deck?28:12}px">
+            <div style="background:#fff;border:1px solid #d4cfc3;border-radius:5px;padding:4px"><small style="display:block;color:#555;font-weight:700;font-size:${deck?28:11}px">Rate</small><b class="ez-mr">100%</b></div>
+            <div style="background:#fff;border:1px solid #d4cfc3;border-radius:5px;padding:4px"><small style="display:block;color:#555;font-weight:700;font-size:${deck?28:11}px">Active</small><b class="ez-ma">6/6</b></div>
+            <div style="background:#fff;border:1px solid #d4cfc3;border-radius:5px;padding:4px"><small style="display:block;color:#555;font-weight:700;font-size:${deck?28:11}px">Products</small><b class="ez-mp">0</b></div>
           </div>
         </div>
-        <div class="ez-st" style="padding:${deck?'9px 12px':'8px 10px'};border-radius:7px;border-left:5px solid #2b8a6e;background:#eef7f4;font-size:${deck?19:13.5}px;line-height:1.35"></div>
+        <div class="ez-st" style="padding:${deck?'8px 12px':'8px 10px'};border-radius:7px;border-left:5px solid #2b8a6e;background:#eef7f4;font-size:${deck?28:13.5}px;line-height:1.25"></div>
       </div>
     </div>`;
 
@@ -622,32 +622,32 @@ C['membrane-lab'] = el => {
   el.style.cssText += `display:flex;flex-direction:column;gap:${deck?10:8}px;width:100%;height:100%;min-height:0;font-family:Barlow,Arial,sans-serif`;
 
   const bSt = deck
-    ? 'font:700 22px/1.1 Barlow,Arial,sans-serif;padding:7px 14px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
+    ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:7px 14px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
     : 'font:700 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 11px;border:2px solid #111;border-radius:6px;background:#fff;color:#111;cursor:pointer';
-  const lblFs = deck ? '22px' : '13.5px';
-  const gridCols = deck ? '1.2fr 0.8fr' : 'repeat(auto-fit,minmax(260px,1fr))';
+  const lblFs = deck ? '28px' : '13.5px';
+  const gridCols = deck ? '1.12fr 0.88fr' : 'repeat(auto-fit,minmax(260px,1fr))';
 
   el.innerHTML = `
-    <div style="display:flex;flex-wrap:wrap;gap:${deck?10:6}px;align-items:center">
-      <button type="button" class="ml-p" data-p="osmosis" data-c="#2e7d32" style="${bSt}">Osmosis (water)</button>
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?8:6}px;align-items:center">
+      <button type="button" class="ml-p" data-p="osmosis" data-c="#2e7d32" style="${bSt}">Osmosis</button>
       <button type="button" class="ml-p" data-p="diffusion" data-c="#1f6e8c" style="${bSt}">Diffusion</button>
-      <button type="button" class="ml-p" data-p="active" data-c="#c0611b" style="${bSt}">Active transport (+ATP)</button>
+      <button type="button" class="ml-p" data-p="active" data-c="#c0611b" style="${bSt}">Active transport</button>
       <button type="button" class="ml-atp" style="${bSt};display:none;background:#c0611b;border-color:#c0611b;color:#fff">⚡ ATP: ON</button>
       <button type="button" class="ml-pause" style="${bSt};margin-left:auto;background:#111;color:#fff">❚❚ Pause</button>
       <button type="button" class="ml-rst" style="${bSt};background:#005e22;border-color:#005e22;color:#fff">Reset</button>
     </div>
-    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?16:12}px;flex:1;min-height:0;align-items:stretch">
+    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?14:12}px;flex:1;min-height:0;align-items:stretch">
       <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;min-height:0">
         <div style="border:${deck?3.5:2}px solid #111;border-radius:8px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?220:210}px;display:flex;flex-direction:column">
           <canvas class="ml-cv" style="display:block;width:100%;flex:1;min-height:0;aspect-ratio:560/320"></canvas>
-          <div class="ml-leg" style="display:flex;flex-wrap:wrap;gap:6px 12px;padding:${deck?'6px 12px':'5px 9px'};background:#f5f2ea;border-top:1.5px solid #d4cfc3;font-size:${deck?17:12}px;font-weight:700"></div>
+          <div class="ml-leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;padding:${deck?'6px 12px':'5px 9px'};background:#f5f2ea;border-top:1.5px solid #d4cfc3;font-size:${deck?28:12}px;font-weight:700"></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:${deck?10:8}px">
-          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'8px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
+          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'6px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
             <span style="display:flex;justify-content:space-between"><span class="ml-gl">Gradient</span><b class="ml-vg" style="color:#005e22">High</b></span>
             <input class="ml-rg" type="range" min="0" max="10" step="1" value="8" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:4px">
           </label>
-          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'8px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
+          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'6px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
             <span style="display:flex;justify-content:space-between">Temp <b class="ml-vt" style="color:#005e22">25 °C</b></span>
             <input class="ml-rt" type="range" min="5" max="55" step="5" value="25" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:4px">
           </label>
@@ -656,12 +656,12 @@ C['membrane-lab'] = el => {
       <div style="display:flex;flex-direction:column;gap:${deck?10:8}px;justify-content:center">
         <div style="background:#fbfaf6;border:${deck?3:2}px solid #111;border-radius:8px;padding:${deck?12:10}px">
           <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center">
-            <div style="background:#fff;border:1.5px solid #d4cfc3;border-radius:6px;padding:7px"><small class="ml-ll" style="display:block;font-size:${deck?15:11}px;font-weight:700;color:#555">Left</small><b class="ml-cl" style="font-size:${deck?30:22}px">0</b></div>
-            <div><small style="display:block;font-size:${deck?14:10.5}px;font-weight:700;color:#555">Net</small><b class="ml-net" style="font-size:${deck?32:24}px;color:#005e22">→</b></div>
-            <div style="background:#fff;border:1.5px solid #d4cfc3;border-radius:6px;padding:7px"><small class="ml-rl" style="display:block;font-size:${deck?15:11}px;font-weight:700;color:#555">Right</small><b class="ml-cr" style="font-size:${deck?30:22}px">0</b></div>
+            <div style="background:#fff;border:1.5px solid #d4cfc3;border-radius:6px;padding:7px"><small class="ml-ll" style="display:block;font-size:${deck?28:11}px;font-weight:700;color:#555">Left</small><b class="ml-cl" style="font-size:${deck?36:22}px">0</b></div>
+            <div><small style="display:block;font-size:${deck?28:10.5}px;font-weight:700;color:#555">Net</small><b class="ml-net" style="font-size:${deck?38:24}px;color:#005e22">→</b></div>
+            <div style="background:#fff;border:1.5px solid #d4cfc3;border-radius:6px;padding:7px"><small class="ml-rl" style="display:block;font-size:${deck?28:11}px;font-weight:700;color:#555">Right</small><b class="ml-cr" style="font-size:${deck?36:22}px">0</b></div>
           </div>
         </div>
-        <div class="ml-st" style="padding:${deck?'12px 14px':'9px 11px'};border-radius:7px;border-left:5px solid #2e7d32;background:#eef7f1;font-size:${deck?22:14}px;line-height:1.4"></div>
+        <div class="ml-st" style="padding:${deck?'10px 14px':'9px 11px'};border-radius:7px;border-left:5px solid #2e7d32;background:#eef7f1;font-size:${deck?28:14}px;line-height:1.3"></div>
       </div>
     </div>`;
 

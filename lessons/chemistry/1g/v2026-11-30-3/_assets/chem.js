@@ -247,23 +247,874 @@ C['formula-builder'] = el => {
   $('.quiz',el).onclick=quiz; draw();
 };
 
-/* ====================== giant ionic lattice ====================== */
+/* ====================== giant ionic lattice (interactive 3D rotatable) ====================== */
 C['nacl-lattice'] = el => {
-  const n=+(el.dataset.n||4), s=58, out=[];
-  const P=(x,y,z)=>[ (x-z)*s*0.87, (x+z)*s*0.5 - y*s ];
-  for(let y=0;y<n;y++) for(let z=0;z<n;z++) for(let x=0;x<n;x++) out.push([x,y,z]);
-  out.sort((a,b)=>(a[0]+a[2]-a[1]*0.01)-(b[0]+b[2]-b[1]*0.01) || a[1]-b[1]);
-  let lines='', balls='';
-  const lineOf=(a,b)=>{const p=P(...a),q=P(...b);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`;};
-  for(let y=0;y<n;y++) for(let z=0;z<n;z++) for(let x=0;x<n;x++){ if(x<n-1) lines+=lineOf([x,y,z],[x+1,y,z]); if(y<n-1) lines+=lineOf([x,y,z],[x,y+1,z]); if(z<n-1) lines+=lineOf([x,y,z],[x,y,z+1]); }
-  // draw back-to-front: smaller x+z drawn first, higher y later
-  out.sort((a,b)=>(a[0]+a[2])-(b[0]+b[2]) || a[1]-b[1]);
-  out.forEach(([x,y,z])=>{ const [px,py]=P(x,y,z), na=(x+y+z)%2===0;
-    balls+= na ? `<circle cx="${px}" cy="${py}" r="13" fill="#b04dd8" stroke="#111" stroke-width="1.5"/><text x="${px}" y="${py+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Barlow,Arial,sans-serif">+</text>`
-      : `<circle cx="${px}" cy="${py}" r="21" fill="#2a9d8f" stroke="#111" stroke-width="1.5"/><text x="${px}" y="${py+6}" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Barlow,Arial,sans-serif">−</text>`; });
-  const xs=out.map(p=>P(...p)[0]), ys=out.map(p=>P(...p)[1]);
-  const vb=[Math.min(...xs)-30,Math.min(...ys)-30,Math.max(...xs)-Math.min(...xs)+60,Math.max(...ys)-Math.min(...ys)+60];
-  el.innerHTML=`<svg ${isDeck(el)?'':'style="max-height:340px;width:100%"'} viewBox="${vb.join(' ')}" role="img" aria-label="Giant ionic lattice of sodium chloride: alternating positive sodium ions and negative chloride ions in a cube"><g stroke="#999" stroke-width="2">${lines}</g>${balls}</svg>`;
+  const n=+(el.dataset.n||3), s=118, half=(n-1)/2, uid='lat'+(uidN++), deck=isDeck(el);
+  let yaw=37*Math.PI/180, pitch=22*Math.PI/180, spinning=false, dragging=false, lx=0, ly=0;
+  el.classList.add('nonav');
+  el.style.cssText+='display:flex;flex-direction:column;align-items:center;gap:'+(deck?'10px':'6px')+';width:100%';
+  const bStyle=deck
+    ?'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:8px 16px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    :'font:700 13.5px/1.15 Barlow,Arial,sans-serif;padding:4px 10px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+  el.innerHTML=`<div class="lat-stage" style="width:100%;cursor:grab;touch-action:none;user-select:none"></div>`
+    +`<div class="lat-bar" style="display:flex;flex-wrap:wrap;gap:${deck?10:6}px;align-items:center;justify-content:center">`
+    +`<span style="font:700 ${deck?28:13}px 'Barlow',Arial,sans-serif;color:#555;margin-right:4px">${deck?'↔ Drag':'↔ Drag to rotate'}</span>`
+    +`<button type="button" class="lat-b" data-v="3d" style="${bStyle}">3D view</button>`
+    +`<button type="button" class="lat-b" data-v="front" style="${bStyle}">Front face</button>`
+    +`<button type="button" class="lat-b lat-spin" data-v="spin" style="${bStyle}">↻ Spin</button>`
+    +`</div>`;
+  const stage=$('.lat-stage',el), spinBtn=$('.lat-spin',el);
+  const RMAX=248; // fixed viewport radius so cube never jumps/scales while rotating
+  const defs=`<defs><radialGradient id="${uid}-na" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="48%" stop-color="#9333ea"/><stop offset="100%" stop-color="#4c1d95"/></radialGradient><radialGradient id="${uid}-cl" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="48%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></radialGradient></defs>`;
+  const legY=RMAX+14;
+  const leg=`<g font-family="Barlow,Arial,sans-serif" font-size="${deck?21:16}" font-weight="800" fill="#111"><circle cx="-106" cy="${legY}" r="${deck?12:10}" fill="url(#${uid}-na)" stroke="#111" stroke-width="1.5"/><text x="-106" y="${legY+(deck?6:5)}" text-anchor="middle" font-size="${deck?16:13}" font-weight="900" fill="#fff">+</text><text x="-87" y="${legY+(deck?7:5.5)}">Na⁺ ion</text><circle cx="24" cy="${legY}" r="${deck?14.5:12}" fill="url(#${uid}-cl)" stroke="#111" stroke-width="1.5"/><text x="24" y="${legY+(deck?7:5.5)}" text-anchor="middle" font-size="${deck?19:15}" font-weight="900" fill="#fff">−</text><text x="45" y="${legY+(deck?7:5.5)}">Cl⁻ ion</text></g>`;
+  stage.innerHTML=`<svg style="width:100%;max-height:${deck?'490px':'365px'};display:block" viewBox="${-RMAX} ${-RMAX} ${RMAX*2} ${RMAX*2+42}" role="img" aria-label="Interactive 3D giant ionic lattice of sodium chloride: drag to rotate alternating positive sodium ions and negative chloride ions">${defs}<g class="lat-g"></g>${leg}</svg>`;
+  const gEl=$('.lat-g',stage);
+  const render=()=>{
+    const ca=Math.cos(yaw), sa=Math.sin(yaw), cb=Math.cos(pitch), sb=Math.sin(pitch);
+    const proj=(x,y,z)=>{
+      const cx=x-half, cy=y-half, cz=z-half;
+      const x1=cx*ca+cz*sa, z1=-cx*sa+cz*ca;
+      const y2=cy*cb-z1*sb, z2=cy*sb+z1*cb;
+      const persp=7.2/(7.2-z2);
+      return {x:x1*s*persp, y:-y2*s*persp, z:z2, p:persp};
+    };
+    const items=[];
+    for(let y=0;y<n;y++) for(let z=0;z<n;z++) for(let x=0;x<n;x++){
+      const pt=proj(x,y,z), na=(x+y+z)%2===0;
+      items.push({kind:'ball', z:pt.z, pt, na});
+      const addEdge=(nx,ny,nz)=>{ const q=proj(nx,ny,nz); items.push({kind:'edge', z:(pt.z+q.z)/2 - 0.05, a:pt, b:q}); };
+      if(x<n-1) addEdge(x+1,y,z);
+      if(y<n-1) addEdge(x,y+1,z);
+      if(z<n-1) addEdge(x,y,z+1);
+    }
+    items.sort((u,v)=>u.z-v.z);
+    const zMin=Math.min(...items.map(i=>i.z)), zMax=Math.max(...items.map(i=>i.z));
+    const depthOf=z=>(z-zMin)/((zMax-zMin)||1);
+    let body='';
+    items.forEach(it=>{
+      const d=depthOf(it.z);
+      if(it.kind==='edge'){
+        const op=(0.30+0.64*d).toFixed(2), sw=(1.7+1.5*d).toFixed(1);
+        body+=`<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#475569" stroke-opacity="${op}" stroke-width="${sw}" stroke-linecap="round"/>`;
+      } else {
+        const r=(it.na?13.5:18.5)*it.pt.p, op=(0.74+0.26*d).toFixed(2), fs=(it.na?16:20)*it.pt.p;
+        body+=`<g opacity="${op}"><circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${it.na?'na':'cl'})" stroke="#111" stroke-width="${(1.4+0.7*d).toFixed(1)}"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+fs*0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="900" fill="#fff" font-family="Barlow,Arial,sans-serif">${it.na?'+':'−'}</text></g>`;
+      }
+    });
+    gEl.innerHTML=body;
+  };
+  const updSpin=()=>{ spinBtn.style.background=spinning?'#111':'#fff'; spinBtn.style.color=spinning?'#fff':'#111'; spinBtn.textContent=spinning?'❚❚ Stop':'↻ Spin'; };
+  stage.addEventListener('pointerdown', e=>{ e.stopPropagation(); dragging=true; spinning=false; updSpin(); lx=e.clientX; ly=e.clientY; stage.style.cursor='grabbing'; if(stage.setPointerCapture) stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', e=>{ if(!dragging) return; e.stopPropagation(); yaw+=(e.clientX-lx)*0.011; pitch=Math.max(-1.25,Math.min(1.25,pitch+(e.clientY-ly)*0.011)); lx=e.clientX; ly=e.clientY; render(); });
+  const endDrag=e=>{ if(!dragging) return; e.stopPropagation(); dragging=false; stage.style.cursor='grab'; };
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('click', e=>e.stopPropagation());
+  $$('.lat-b',el).forEach(b=>b.onclick=e=>{ e.stopPropagation(); const v=b.dataset.v;
+    if(v==='3d'){ spinning=false; yaw=37*Math.PI/180; pitch=22*Math.PI/180; updSpin(); render(); }
+    else if(v==='front'){ spinning=false; yaw=0; pitch=0; updSpin(); render(); }
+    else if(v==='spin'){ spinning=!spinning; updSpin(); } });
+  let vis=true; const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;}); io.observe(stage);
+  (function loop(){ if(spinning&&!dragging&&vis&&stage.offsetParent!==null){ yaw+=0.012; render(); } requestAnimationFrame(loop); })();
+  render();
+};
+
+/* ====================== Beyond IGCSE: 3 interactive 3D crystal structures (CsCl, CaF2, ZnS) ====================== */
+C['crystal-trio'] = el => {
+  const deck = isDeck(el), uid = 'ct3' + (uidN++);
+  el.classList.add('nonav');
+  el.style.cssText += 'display:flex;flex-direction:column;gap:'+(deck?'14px':'10px')+';width:100%;height:100%;min-height:0';
+  const buildData = kind => {
+    const nodes = [], edges = [], frame = [];
+    const corners = [[-1,-1,-1],[1,-1,-1],[-1,1,-1],[1,1,-1],[-1,-1,1],[1,-1,1],[-1,1,1],[1,1,1]];
+    const cubeEdges = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+    cubeEdges.forEach(([i,j]) => frame.push([corners[i], corners[j]]));
+    if (kind === 'cscl') {
+      corners.forEach(p => nodes.push({p, t:'b', r:22, lbl:'−'}));
+      nodes.push({p:[0,0,0], t:'a', r:28, lbl:'+'});
+      corners.forEach(p => edges.push([[0,0,0], p]));
+    } else if (kind === 'caf2') {
+      const faces = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+      const fcc = [...corners, ...faces];
+      fcc.forEach(p => nodes.push({p, t:'a', r:19, lbl:'2+'}));
+      const oct = [];
+      for (const sx of [-0.5,0.5]) for (const sy of [-0.5,0.5]) for (const sz of [-0.5,0.5]) oct.push([sx,sy,sz]);
+      oct.forEach(q => {
+        nodes.push({p:q, t:'b', r:14, lbl:'−'});
+        fcc.forEach(c => {
+          const d = Math.hypot(c[0]-q[0], c[1]-q[1], c[2]-q[2]);
+          if (d < 0.9) edges.push([q, c]);
+        });
+      });
+    } else { // zns (zinc blende: FCC S2- + 4 alternating tetrahedral Zn2+)
+      const faces = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+      const fcc = [...corners, ...faces];
+      fcc.forEach(p => nodes.push({p, t:'b', r:20, lbl:'2−'}));
+      const tet = [[0.5,0.5,0.5],[0.5,-0.5,-0.5],[-0.5,0.5,-0.5],[-0.5,-0.5,0.5]];
+      tet.forEach(q => {
+        nodes.push({p:q, t:'a', r:16, lbl:'2+'});
+        fcc.forEach(c => {
+          const d = Math.hypot(c[0]-q[0], c[1]-q[1], c[2]-q[2]);
+          if (d < 0.9) edges.push([q, c]);
+        });
+      });
+    }
+    return {nodes, edges, frame};
+  };
+  const SPECS = [
+    {k:'cscl', title:'CsCl', coord:'8 : 8', sub:'Body-centred cube (1 : 1)',
+     aName:'Cs⁺', bName:'Cl⁻', aCol:['#fef08a','#d97706','#78350f'], bCol:['#bbf7d0','#16a34a','#14532d'], yaw:0.55, pitch:0.34},
+    {k:'caf2', title:'CaF<sub>2</sub>', coord:'8 : 4', sub:'Fluorite (1 : 2 ratio)',
+     aName:'Ca²⁺', bName:'F⁻', aCol:['#e9d5ff','#7e22ce','#3b0764'], bCol:['#ccfbf1','#0d9488','#134e4a'], yaw:0.62, pitch:0.36},
+    {k:'zns', title:'ZnS', coord:'4 : 4', sub:'Zinc blende (tetrahedral)',
+     aName:'Zn²⁺', bName:'S²⁻', aCol:['#dbeafe','#2563eb','#1e3a8a'], bCol:['#fef08a','#eab308','#854d0e'], yaw:0.58, pitch:0.32}
+  ];
+  const cardPad = deck ? '14px 14px 12px' : '10px';
+  const bStyle = deck
+    ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:8px 18px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    : 'font:700 14px/1.15 Barlow,Arial,sans-serif;padding:5px 12px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+  el.innerHTML = `<div class="ct3-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:${deck?22:12}px;flex:1;min-height:0">${SPECS.map((sp,idx)=>`
+    <div style="display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid #ded8ca;border-radius:16px;padding:${cardPad};min-height:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:4px">
+        <span style="font:900 ${deck?38:22}px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#111">${sp.title}</span>
+        <span style="font:800 ${deck?28:14}px/1 'Barlow',Arial,sans-serif;background:#f1f5f9;color:#334155;padding:${deck?'5px 12px':'3px 8px'};border-radius:8px">${sp.coord}</span>
+      </div>
+      <div class="ct3-st" data-i="${idx}" style="flex:1;min-height:0;width:100%;cursor:grab;touch-action:none;user-select:none"></div>
+      <div style="font:700 ${deck?28:14}px/1.2 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:4px">${sp.sub}</div>
+    </div>`).join('')}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?14:8}px;align-items:center;justify-content:center;flex:none">
+      <span style="font:700 ${deck?28:14}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag any crystal to rotate</span>
+      <button type="button" class="ct3-spin" style="${bStyle}">↻ Spin all</button>
+      <button type="button" class="ct3-rst" style="${bStyle}">Reset views</button>
+    </div>`;
+  const R = 198, S = 94;
+  let spinAll = false;
+  const ctrls = SPECS.map((sp, idx) => {
+    const st = $(`.ct3-st[data-i="${idx}"]`, el), data = buildData(sp.k);
+    let yaw = sp.yaw, pitch = sp.pitch, dragging = false, lx = 0, ly = 0;
+    const defs = `<defs>
+      <radialGradient id="${uid}-${idx}a" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="${sp.aCol[0]}"/><stop offset="48%" stop-color="${sp.aCol[1]}"/><stop offset="100%" stop-color="${sp.aCol[2]}"/></radialGradient>
+      <radialGradient id="${uid}-${idx}b" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="${sp.bCol[0]}"/><stop offset="48%" stop-color="${sp.bCol[1]}"/><stop offset="100%" stop-color="${sp.bCol[2]}"/></radialGradient>
+    </defs>`;
+    const legY = R + 12;
+    const leg = `<g font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#111">
+      <circle cx="-94" cy="${legY}" r="11" fill="url(#${uid}-${idx}a)" stroke="#111" stroke-width="1.6"/>
+      <text x="-76" y="${legY+7}">${sp.aName}</text>
+      <circle cx="26" cy="${legY}" r="12" fill="url(#${uid}-${idx}b)" stroke="#111" stroke-width="1.6"/>
+      <text x="45" y="${legY+7}">${sp.bName}</text>
+    </g>`;
+    st.innerHTML = `<svg style="width:100%;height:100%;display:block" viewBox="${-R} ${-R} ${R*2} ${R*2+34}" role="img" aria-label="Interactive 3D crystal structure of ${sp.k.toUpperCase()}">${defs}<g class="cg"></g>${leg}</svg>`;
+    const gEl = $('.cg', st);
+    const render = () => {
+      const ca = Math.cos(yaw), sa = Math.sin(yaw), cb = Math.cos(pitch), sb = Math.sin(pitch);
+      const proj = ([x,y,z]) => {
+        const x1 = x*ca + z*sa, z1 = -x*sa + z*ca;
+        const y2 = y*cb - z1*sb, z2 = y*sb + z1*cb;
+        const p = 6.2 / (6.2 - z2);
+        return {x: x1*S*p, y: -y2*S*p, z: z2, p};
+      };
+      const items = [];
+      data.frame.forEach(([u,v]) => { const a=proj(u), b=proj(v); items.push({kind:'frame', z:(a.z+b.z)/2 - 0.12, a, b}); });
+      data.edges.forEach(([u,v]) => { const a=proj(u), b=proj(v); items.push({kind:'edge', z:(a.z+b.z)/2 - 0.04, a, b}); });
+      data.nodes.forEach(nd => { const pt=proj(nd.p); items.push({kind:'ball', z:pt.z, pt, nd}); });
+      items.sort((u,v) => u.z - v.z);
+      const zMin = -2.1, zMax = 2.1;
+      const dep = z => Math.max(0, Math.min(1, (z - zMin) / (zMax - zMin)));
+      let out = '';
+      items.forEach(it => {
+        const d = dep(it.z);
+        if (it.kind === 'frame') {
+          out += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#94a3b8" stroke-opacity="${(0.32+0.36*d).toFixed(2)}" stroke-width="2" stroke-dasharray="5 5"/>`;
+        } else if (it.kind === 'edge') {
+          out += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#334155" stroke-opacity="${(0.35+0.60*d).toFixed(2)}" stroke-width="${(2.0+1.8*d).toFixed(1)}" stroke-linecap="round"/>`;
+        } else {
+          const r = it.nd.r * it.pt.p, op = (0.72 + 0.28*d).toFixed(2);
+          const fs = (it.nd.lbl.length > 1 ? 13.5 : 17) * it.pt.p;
+          out += `<g opacity="${op}"><circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${idx}${it.nd.t})" stroke="#111" stroke-width="${(1.4+0.7*d).toFixed(1)}"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+fs*0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="900" fill="#fff" font-family="Barlow,Arial,sans-serif">${it.nd.lbl}</text></g>`;
+        }
+      });
+      gEl.innerHTML = out;
+    };
+    st.addEventListener('pointerdown', e => { e.stopPropagation(); dragging = true; lx = e.clientX; ly = e.clientY; st.style.cursor = 'grabbing'; if (st.setPointerCapture) st.setPointerCapture(e.pointerId); });
+    st.addEventListener('pointermove', e => { if (!dragging) return; e.stopPropagation(); yaw += (e.clientX - lx) * 0.012; pitch = Math.max(-1.25, Math.min(1.25, pitch + (e.clientY - ly) * 0.012)); lx = e.clientX; ly = e.clientY; render(); });
+    const end = e => { if (!dragging) return; e.stopPropagation(); dragging = false; st.style.cursor = 'grab'; };
+    st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+    st.addEventListener('click', e => e.stopPropagation());
+    render();
+    return { render, step: () => { if (!dragging) { yaw += 0.012; render(); } }, reset: () => { yaw = sp.yaw; pitch = sp.pitch; render(); } };
+  });
+  const spinBtn = $('.ct3-spin', el), rstBtn = $('.ct3-rst', el);
+  const updBtn = () => { spinBtn.style.background = spinAll ? '#111' : '#fff'; spinBtn.style.color = spinAll ? '#fff' : '#111'; spinBtn.textContent = spinAll ? '❚❚ Stop' : '↻ Spin all'; };
+  spinBtn.onclick = e => { e.stopPropagation(); spinAll = !spinAll; updBtn(); };
+  rstBtn.onclick = e => { e.stopPropagation(); spinAll = false; updBtn(); ctrls.forEach(c => c.reset()); };
+  let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(el);
+  (function loop(){ if (spinAll && vis && el.offsetParent !== null) ctrls.forEach(c => c.step()); requestAnimationFrame(loop); })();
+};
+
+/* ====================== Beyond IGCSE: 3D crystals in context of a dimmed infinite giant lattice ====================== */
+C['crystal-infinite'] = el => {
+  const deck = isDeck(el), uid = 'cinf' + (uidN++);
+  el.classList.add('nonav');
+  el.style.cssText += 'display:flex;flex-direction:column;gap:'+(deck?'12px':'10px')+';width:100%;height:100%;min-height:0';
+
+  const buildContext = kind => {
+    const coreNodes = [], coreEdges = [], frame = [], ghostNodes = [], ghostEdges = [];
+    const seen = new Set();
+    const keyOf = p => p.map(v => Math.round(v * 20)).join(',');
+    const corners = [[-1,-1,-1],[1,-1,-1],[-1,1,-1],[1,1,-1],[-1,-1,1],[1,-1,1],[-1,1,1],[1,1,1]];
+    const cubeEdges = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+    cubeEdges.forEach(([i,j]) => frame.push([corners[i], corners[j]]));
+
+    if (kind === 'nacl') {
+      // Core: 3x3x3 NaCl cube in [-1, 0, +1]; Ghost: extended 7x7x7 lattice trimmed spherically to fill card
+      for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) for (let z = -3; z <= 3; z++) {
+        const inCore = Math.abs(x) <= 1 && Math.abs(y) <= 1 && Math.abs(z) <= 1;
+        const rDist = Math.hypot(x, y, z);
+        if (!inCore && rDist > 3.35) continue;
+        const pos = ((x + y + z) & 1) === 0;
+        const p = [x, y, z];
+        const nd = { p, t: pos ? 'a' : 'b', r: pos ? 13 : 16.5, lbl: pos ? '+' : '−', core: inCore, dist: inCore ? 0 : rDist - 1.25 };
+        if (inCore) coreNodes.push(nd); else ghostNodes.push(nd);
+        seen.add(keyOf(p));
+      }
+      // Core bonds (unit step along x/y/z inside [-1..1])
+      for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
+        if (x < 1) coreEdges.push([[x,y,z],[x+1,y,z]]);
+        if (y < 1) coreEdges.push([[x,y,z],[x,y+1,z]]);
+        if (z < 1) coreEdges.push([[x,y,z],[x,y,z+1]]);
+      }
+      // Ghost bonds connecting outer shells + outward fade stubs
+      const allPts = [...coreNodes, ...ghostNodes];
+      const byKey = new Map(allPts.map(n => [keyOf(n.p), n]));
+      const dirs = [[1,0,0],[0,1,0],[0,0,1]];
+      allPts.forEach(n => {
+        dirs.forEach(([dx,dy,dz]) => {
+          const q = [n.p[0]+dx, n.p[1]+dy, n.p[2]+dz];
+          const m = byKey.get(keyOf(q));
+          if (m && (!n.core || !m.core)) {
+            ghostEdges.push([n.p, m.p, Math.max(n.dist, m.dist)]);
+          }
+        });
+      });
+    } else if (kind === 'cscl') {
+      // Core: unit cell corners Cl- at +-1 + centre Cs+ at (0,0,0)
+      corners.forEach(p => { coreNodes.push({ p, t:'b', r:15.5, lbl:'−', core:true, dist:0 }); seen.add(keyOf(p)); });
+      coreNodes.push({ p:[0,0,0], t:'a', r:20, lbl:'+', core:true, dist:0 }); seen.add(keyOf([0,0,0]));
+      corners.forEach(p => coreEdges.push([[0,0,0], p]));
+      // Ghost: neighbouring CsCl unit cells (shift by +-2 along axes, radial trim)
+      for (let gx = -3; gx <= 3; gx += 2) for (let gy = -3; gy <= 3; gy += 2) for (let gz = -3; gz <= 3; gz += 2) {
+        const p = [gx, gy, gz];
+        const k = keyOf(p);
+        const rDist = Math.hypot(gx, gy, gz);
+        if (!seen.has(k) && rDist <= 3.65) {
+          ghostNodes.push({ p, t:'b', r:14, lbl:'−', core:false, dist:rDist - 1.6 });
+          seen.add(k);
+        }
+      }
+      for (let cx = -2; cx <= 2; cx += 2) for (let cy = -2; cy <= 2; cy += 2) for (let cz = -2; cz <= 2; cz += 2) {
+        if (cx === 0 && cy === 0 && cz === 0) continue;
+        const rDist = Math.hypot(cx, cy, cz);
+        if (rDist > 2.95) continue;
+        const p = [cx, cy, cz];
+        ghostNodes.push({ p, t:'a', r:17.5, lbl:'+', core:false, dist:rDist - 1.1 });
+        seen.add(keyOf(p));
+        // Connect to its 8 surrounding Cl- if present
+        for (const sx of [-1,1]) for (const sy of [-1,1]) for (const sz of [-1,1]) {
+          const nb = [cx+sx, cy+sy, cz+sz];
+          if (seen.has(keyOf(nb))) ghostEdges.push([p, nb, rDist - 1.1]);
+        }
+      }
+      // Subtle cubic grid lines between adjacent ghost Cl- corners
+      const clPts = [...coreNodes.filter(n => n.t==='b'), ...ghostNodes.filter(n => n.t==='b')];
+      const clMap = new Map(clPts.map(n => [keyOf(n.p), n]));
+      clPts.forEach(n => {
+        [[2,0,0],[0,2,0],[0,0,2]].forEach(([dx,dy,dz]) => {
+          const m = clMap.get(keyOf([n.p[0]+dx, n.p[1]+dy, n.p[2]+dz]));
+          if (m && (!n.core || !m.core)) ghostEdges.push([n.p, m.p, Math.max(n.dist, m.dist) + 0.4]);
+        });
+      });
+    } else {
+      // CaF2 fluorite: Core = FCC Ca2+ on [-1..1] + 8 F- at (+-0.5,+-0.5,+-0.5)
+      const faces = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+      const fcc = [...corners, ...faces];
+      fcc.forEach(p => { coreNodes.push({ p, t:'a', r:14.5, lbl:'2+', core:true, dist:0 }); seen.add(keyOf(p)); });
+      const oct = [];
+      for (const sx of [-0.5,0.5]) for (const sy of [-0.5,0.5]) for (const sz of [-0.5,0.5]) oct.push([sx,sy,sz]);
+      oct.forEach(q => {
+        coreNodes.push({ p:q, t:'b', r:10.5, lbl:'−', core:true, dist:0 });
+        seen.add(keyOf(q));
+        fcc.forEach(c => { if (Math.hypot(c[0]-q[0], c[1]-q[1], c[2]-q[2]) < 0.9) coreEdges.push([q, c]); });
+      });
+      // Ghost: extend FCC Ca2+ (x+y+z even, integer coords in [-2..2]) and F- at half-integers in [-1.5..1.5]
+      const allCa = [...fcc];
+      for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) for (let z = -2; z <= 2; z++) {
+        if (((x + y + z) & 1) !== 0) continue;
+        const p = [x, y, z];
+        const k = keyOf(p);
+        const rDist = Math.hypot(x, y, z);
+        if (!seen.has(k) && rDist <= 2.65) {
+          ghostNodes.push({ p, t:'a', r:13, lbl:'2+', core:false, dist:rDist - 1.15 });
+          seen.add(k);
+          allCa.push(p);
+        }
+      }
+      for (const x of [-1.5,-0.5,0.5,1.5]) for (const y of [-1.5,-0.5,0.5,1.5]) for (const z of [-1.5,-0.5,0.5,1.5]) {
+        const p = [x, y, z];
+        const k = keyOf(p);
+        const rDist = Math.hypot(x, y, z);
+        if (!seen.has(k) && rDist <= 2.35) {
+          ghostNodes.push({ p, t:'b', r:9.5, lbl:'−', core:false, dist:rDist - 1.05 });
+          seen.add(k);
+          allCa.forEach(c => {
+            if (Math.hypot(c[0]-p[0], c[1]-p[1], c[2]-p[2]) < 0.9) ghostEdges.push([p, c, rDist - 1.05]);
+          });
+        }
+      }
+    }
+    return { coreNodes, coreEdges, frame, ghostNodes, ghostEdges };
+  };
+
+  const SPECS = [
+    { k:'nacl', title:'NaCl', coord:'6 : 6', sub:'1 cube inside billions of Na⁺ & Cl⁻',
+      aName:'Na⁺', bName:'Cl⁻', aCol:['#e9d5ff','#7e57c2','#3b1d7a'], bCol:['#bbf7d0','#2e7d32','#14532d'],
+      aGhost:'#a78bfa', bGhost:'#6ee7b7', yaw:0.56, pitch:0.35, S:62 },
+    { k:'cscl', title:'CsCl', coord:'8 : 8', sub:'1 unit cell repeating in 3D',
+      aName:'Cs⁺', bName:'Cl⁻', aCol:['#fef08a','#d97706','#78350f'], bCol:['#bbf7d0','#16a34a','#14532d'],
+      aGhost:'#fbbf24', bGhost:'#6ee7b7', yaw:0.54, pitch:0.34, S:58 },
+    { k:'caf2', title:'CaF<sub>2</sub>', coord:'8 : 4', sub:'1 fluorite cell in a giant crystal',
+      aName:'Ca²⁺', bName:'F⁻', aCol:['#e9d5ff','#7e22ce','#3b0764'], bCol:['#ccfbf1','#0d9488','#134e4a'],
+      aGhost:'#c084fc', bGhost:'#5eead4', yaw:0.60, pitch:0.36, S:62 }
+  ];
+
+  const cardPad = deck ? '12px 14px 10px' : '10px';
+  const bStyle = deck
+    ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:8px 18px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    : 'font:700 14px/1.15 Barlow,Arial,sans-serif;padding:5px 12px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+
+  el.innerHTML = `<div class="cinf-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:${deck?20:12}px;flex:1;min-height:0">${SPECS.map((sp,idx)=>`
+    <div style="display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid #ded8ca;border-radius:16px;padding:${cardPad};min-height:0;overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:2px">
+        <span style="font:900 ${deck?38:22}px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#111">${sp.title}</span>
+        <span style="font:800 ${deck?28:14}px/1 'Barlow',Arial,sans-serif;background:#f1f5f9;color:#334155;padding:${deck?'5px 12px':'3px 8px'};border-radius:8px">${sp.coord}</span>
+      </div>
+      <div class="cinf-st" data-i="${idx}" style="flex:1;min-height:0;width:100%;cursor:grab;touch-action:none;user-select:none"></div>
+      <div style="font:700 ${deck?28:14}px/1.15 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:2px">${sp.sub}</div>
+    </div>`).join('')}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?14:8}px;align-items:center;justify-content:center;flex:none">
+      <span style="font:700 ${deck?28:14}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag to rotate</span>
+      <button type="button" class="cinf-gridbtn" style="${bStyle};background:#111;color:#fff">Infinite grid: ON</button>
+      <button type="button" class="cinf-spin" style="${bStyle}">↻ Spin all</button>
+      <button type="button" class="cinf-rst" style="${bStyle}">Reset views</button>
+    </div>`;
+
+  const R = 205;
+  let spinAll = false, showGrid = true;
+  const ctrls = SPECS.map((sp, idx) => {
+    const st = $(`.cinf-st[data-i="${idx}"]`, el), data = buildContext(sp.k);
+    let yaw = sp.yaw, pitch = sp.pitch, dragging = false, lx = 0, ly = 0;
+    const defs = `<defs>
+      <radialGradient id="${uid}-${idx}a" cx="34%" cy="28%" r="70%"><stop offset="0%" stop-color="${sp.aCol[0]}"/><stop offset="48%" stop-color="${sp.aCol[1]}"/><stop offset="100%" stop-color="${sp.aCol[2]}"/></radialGradient>
+      <radialGradient id="${uid}-${idx}b" cx="34%" cy="28%" r="70%"><stop offset="0%" stop-color="${sp.bCol[0]}"/><stop offset="48%" stop-color="${sp.bCol[1]}"/><stop offset="100%" stop-color="${sp.bCol[2]}"/></radialGradient>
+      <radialGradient id="${uid}-${idx}vig" cx="50%" cy="50%" r="54%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="76%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="94%" stop-color="#ffffff" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+      </radialGradient>
+    </defs>`;
+    const legY = R + 12;
+    const leg = `<g font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#111">
+      <circle cx="-94" cy="${legY}" r="11" fill="url(#${uid}-${idx}a)" stroke="#111" stroke-width="1.6"/>
+      <text x="-76" y="${legY+7}">${sp.aName}</text>
+      <circle cx="26" cy="${legY}" r="12" fill="url(#${uid}-${idx}b)" stroke="#111" stroke-width="1.6"/>
+      <text x="45" y="${legY+7}">${sp.bName}</text>
+    </g>`;
+    st.innerHTML = `<svg style="width:100%;height:100%;display:block" viewBox="${-R} ${-R} ${R*2} ${R*2+34}" role="img" aria-label="Interactive 3D ${sp.k.toUpperCase()} unit highlighted inside a dimmed infinite giant ionic lattice">${defs}<g class="cg-ghost"></g><rect x="${-R}" y="${-R}" width="${R*2}" height="${R*2}" fill="url(#${uid}-${idx}vig)" pointer-events="none"/><g class="cg-core"></g>${leg}</svg>`;
+    const gGhost = $('.cg-ghost', st), gCore = $('.cg-core', st);
+
+    const render = () => {
+      const ca = Math.cos(yaw), sa = Math.sin(yaw), cb = Math.cos(pitch), sb = Math.sin(pitch);
+      const proj = ([x,y,z]) => {
+        const x1 = x*ca + z*sa, z1 = -x*sa + z*ca;
+        const y2 = y*cb - z1*sb, z2 = y*sb + z1*cb;
+        const p = 7.4 / (7.4 - z2);
+        return { x: x1*sp.S*p, y: -y2*sp.S*p, z: z2, p };
+      };
+
+      // 1. Dimmed infinite background grid (soft radial falloff + front-cone cutaway so core stays crystal clear)
+      let ghostOut = '';
+      if (showGrid) {
+        const gItems = [];
+        data.ghostEdges.forEach(([u,v,dist]) => {
+          const a = proj(u), b = proj(v);
+          gItems.push({ kind:'ge', z:(a.z+b.z)/2 - 0.15, a, b, dist });
+        });
+        data.ghostNodes.forEach(nd => {
+          const pt = proj(nd.p);
+          gItems.push({ kind:'gn', z:pt.z, pt, nd });
+        });
+        gItems.sort((u,v) => u.z - v.z);
+        gItems.forEach(it => {
+          if (it.kind === 'ge') {
+            const fade = Math.max(0.04, 0.25 * Math.exp(-0.48 * Math.max(0, it.dist)));
+            const mx = (it.a.x + it.b.x) / 2, my = (it.a.y + it.b.y) / 2;
+            const inFrontCore = it.z > 0.65 && Math.hypot(mx, my) < 92;
+            const op = (fade * (inFrontCore ? 0.35 : 1)).toFixed(3);
+            ghostOut += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#64748b" stroke-opacity="${op}" stroke-width="1.8"/>`;
+          } else {
+            const fade = Math.max(0.055, 0.31 * Math.exp(-0.46 * Math.max(0, it.nd.dist)));
+            const inFrontCore = it.z > 0.65 && Math.hypot(it.pt.x, it.pt.y) < 96;
+            const op = (fade * (inFrontCore ? 0.32 : 1)).toFixed(3);
+            const r = it.nd.r * it.pt.p * 0.94;
+            const fill = it.nd.t === 'a' ? sp.aGhost : sp.bGhost;
+            ghostOut += `<circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" fill-opacity="${op}" stroke="#475569" stroke-opacity="${(op * 0.52).toFixed(3)}" stroke-width="1.1"/>`;
+          }
+        });
+      }
+      gGhost.innerHTML = ghostOut;
+
+      // 2. Highlighted focal core (exact same crystal from S26/S27 rendered crisp & vivid on top!)
+      const cItems = [];
+      data.frame.forEach(([u,v]) => { const a = proj(u), b = proj(v); cItems.push({ kind:'frame', z:(a.z+b.z)/2 - 0.14, a, b }); });
+      data.coreEdges.forEach(([u,v]) => { const a = proj(u), b = proj(v); cItems.push({ kind:'edge', z:(a.z+b.z)/2 - 0.04, a, b }); });
+      data.coreNodes.forEach(nd => { const pt = proj(nd.p); cItems.push({ kind:'ball', z:pt.z, pt, nd }); });
+      cItems.sort((u,v) => u.z - v.z);
+      const dep = z => Math.max(0, Math.min(1, (z + 1.9) / 3.8));
+      let coreOut = '';
+      cItems.forEach(it => {
+        const d = dep(it.z);
+        if (it.kind === 'frame') {
+          coreOut += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#0f172a" stroke-opacity="${(0.32+0.42*d).toFixed(2)}" stroke-width="2.4" stroke-dasharray="6 5"/>`;
+        } else if (it.kind === 'edge') {
+          coreOut += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#334155" stroke-opacity="${(0.45+0.50*d).toFixed(2)}" stroke-width="${(2.0+1.5*d).toFixed(1)}" stroke-linecap="round"/>`;
+        } else {
+          const r = it.nd.r * it.pt.p, op = (0.82 + 0.18*d).toFixed(2);
+          const fs = (it.nd.lbl.length > 1 ? 11.5 : 14) * it.pt.p;
+          coreOut += `<g opacity="${op}"><circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${idx}${it.nd.t})" stroke="#111" stroke-width="${(1.4+0.7*d).toFixed(1)}"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+fs*0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="900" fill="#fff" font-family="Barlow,Arial,sans-serif">${it.nd.lbl}</text></g>`;
+        }
+      });
+      gCore.innerHTML = coreOut;
+    };
+
+    st.addEventListener('pointerdown', e => { e.stopPropagation(); dragging = true; lx = e.clientX; ly = e.clientY; st.style.cursor = 'grabbing'; if (st.setPointerCapture) st.setPointerCapture(e.pointerId); });
+    st.addEventListener('pointermove', e => { if (!dragging) return; e.stopPropagation(); yaw += (e.clientX - lx) * 0.012; pitch = Math.max(-1.25, Math.min(1.25, pitch + (e.clientY - ly) * 0.012)); lx = e.clientX; ly = e.clientY; render(); });
+    const end = e => { if (!dragging) return; e.stopPropagation(); dragging = false; st.style.cursor = 'grab'; };
+    st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+    st.addEventListener('click', e => e.stopPropagation());
+    render();
+    return { render, step: () => { if (!dragging) { yaw += 0.011; render(); } }, reset: () => { yaw = sp.yaw; pitch = sp.pitch; render(); } };
+  });
+
+  const gridBtn = $('.cinf-gridbtn', el), spinBtn = $('.cinf-spin', el), rstBtn = $('.cinf-rst', el);
+  const updBtns = () => {
+    gridBtn.style.background = showGrid ? '#111' : '#fff'; gridBtn.style.color = showGrid ? '#fff' : '#111';
+    gridBtn.textContent = showGrid ? 'Infinite grid: ON' : 'Infinite grid: OFF';
+    spinBtn.style.background = spinAll ? '#111' : '#fff'; spinBtn.style.color = spinAll ? '#fff' : '#111';
+    spinBtn.textContent = spinAll ? '❚❚ Stop' : '↻ Spin all';
+  };
+  gridBtn.onclick = e => { e.stopPropagation(); showGrid = !showGrid; updBtns(); ctrls.forEach(c => c.render()); };
+  spinBtn.onclick = e => { e.stopPropagation(); spinAll = !spinAll; updBtns(); };
+  rstBtn.onclick = e => { e.stopPropagation(); spinAll = false; showGrid = true; updBtns(); ctrls.forEach(c => c.reset()); };
+  let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(el);
+  (function loop(){ if (spinAll && vis && el.offsetParent !== null) ctrls.forEach(c => c.step()); requestAnimationFrame(loop); })();
+};
+
+/* ====================== 1g: 3 interactive 3D carbon allotropes (Diamond, Graphite, C60) ====================== */
+C['carbon-trio'] = el => {
+  const deck = isDeck(el), uid = 'carb' + (uidN++);
+  el.classList.add('nonav');
+  el.style.cssText += 'display:flex;flex-direction:column;gap:'+(deck?'12px':'10px')+';width:100%;height:100%;min-height:0';
+
+  const keyOf = p => p.map(v => Math.round(v * 20)).join(',');
+
+  // Precompute exact 60-vertex truncated icosahedron unit sphere for C60
+  const buildC60Unit = () => {
+    const phi = (1 + Math.sqrt(5)) / 2, raw = [];
+    const addEven = (a, b, c) => {
+      [[a,b,c],[b,c,a],[c,a,b]].forEach(([x,y,z]) => {
+        (x===0?[0]:[x,-x]).forEach(px => (y===0?[0]:[y,-y]).forEach(py => (z===0?[0]:[z,-z]).forEach(pz => raw.push([px,py,pz]))));
+      });
+    };
+    addEven(0, 1, 3*phi); addEven(1, 2+phi, 2*phi); addEven(phi, 2, 2*phi+1);
+    const norm = 1.15 / Math.hypot(0, 1, 3*phi);
+    const pts = raw.map(p => [p[0]*norm, p[1]*norm, p[2]*norm]);
+    const bondLen = 2 * norm, pairs = [];
+    for (let i = 0; i < pts.length; i++)
+      for (let j = i + 1; j < pts.length; j++)
+        if (Math.abs(Math.hypot(pts[i][0]-pts[j][0], pts[i][1]-pts[j][1], pts[i][2]-pts[j][2]) - bondLen) < 0.08) pairs.push([i, j]);
+    return { pts, pairs };
+  };
+  const C60_UNIT = buildC60Unit();
+
+  const buildCarbon = (kind, slideAmt) => {
+    const coreNodes = [], coreEdges = [], weak = [], elec = [], ghostNodes = [], ghostEdges = [], ghostWeak = [];
+
+    if (kind === 'diamond') {
+      // Exact Fd-3m diamond cubic lattice: A = even coords with (x+y+z)%4===0; B = A + (1,1,1)
+      const sc = 0.56;
+      const all = [];
+      const byK = new Map();
+      const addPt = (ix, iy, iz) => {
+        const d = Math.hypot(ix, iy, iz);
+        if (d > 5.2) return;
+        const k = `${ix},${iy},${iz}`;
+        if (byK.has(k)) return;
+        const p = [ix * sc, iy * sc, iz * sc];
+        // Focal 17-atom tetrahedral core: origin (0,0,0), its 4 B neighbours (d=sqrt(3)), and their 12 A neighbours (d=sqrt(8))
+        const core = d <= 2.9;
+        const nd = { p, ix, iy, iz, r: d === 0 ? 17 : (d < 1.8 ? 14.5 : (core ? 12 : 10.5)), hi: d === 0, core, dist: core ? 0 : d - 2.6 };
+        all.push(nd);
+        byK.set(k, nd);
+        if (core) coreNodes.push(nd); else ghostNodes.push(nd);
+      };
+      for (let x = -6; x <= 6; x += 2) for (let y = -6; y <= 6; y += 2) for (let z = -6; z <= 6; z += 2) {
+        if (((x + y + z) & 3) !== 0) continue;
+        addPt(x, y, z);
+        addPt(x + 1, y + 1, z + 1);
+      }
+      const tetDirs = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];
+      all.forEach(nd => {
+        if ((nd.ix & 1) !== 0) return; // connect each A atom to its 4 tetrahedral B neighbours
+        tetDirs.forEach(([dx, dy, dz]) => {
+          const nb = byK.get(`${nd.ix+dx},${nd.iy+dy},${nd.iz+dz}`);
+          if (!nb) return;
+          if (nd.core && nb.core) coreEdges.push([nd.p, nb.p, nd.hi || nb.hi]);
+          else ghostEdges.push([nd.p, nb.p, Math.max(nd.dist, nb.dist)]);
+        });
+      });
+    } else if (kind === 'graphite') {
+      // Stacked hexagonal graphene sheets: 2 vivid focal sheets + extended ghost perimeter & extra ghost sheets above/below
+      const a = 0.44, dx = a * Math.sqrt(3), dy = a * 1.5;
+      const mkLayer = (yOff, xShift, maxR, coreR, isGhostSheet) => {
+        const pts = [];
+        const limR = Math.ceil(maxR / dy) + 1, limC = Math.ceil(maxR / dx) + 1;
+        for (let r = -limR; r <= limR; r++) {
+          for (let c = -limC; c <= limC; c++) {
+            const cx = c * dx + (Math.abs(r) % 2 ? dx / 2 : 0);
+            const cz = r * dy;
+            [[cx, cz - a * 0.5], [cx, cz + a * 0.5]].forEach(([ux, uz]) => {
+              const rad = Math.hypot(ux, uz);
+              if (rad <= maxR) {
+                const p = [ux + xShift, yOff, uz];
+                if (!pts.some(q => Math.hypot(p[0]-q.p[0], p[2]-q.p[2]) < 0.12)) {
+                  const core = !isGhostSheet && rad <= coreR;
+                  pts.push({ p, core, dist: core ? 0 : (isGhostSheet ? rad * 0.65 + 1.05 : rad - coreR + 0.25), r: core ? 12 : 9.5, hi: false });
+                }
+              }
+            });
+          }
+        }
+        return pts;
+      };
+      // Dramatic shear sliding when active: top sheet glides smoothly right/left, bottom glides opposite
+      const topShift = slideAmt * 0.85;
+      const botShift = -slideAmt * 0.45;
+      const top = mkLayer(0.56, topShift, 2.35, 1.24, false);
+      const bot = mkLayer(-0.56, botShift, 2.35, 1.24, false);
+      const upperGhost = mkLayer(1.68, topShift * 1.35, 1.95, 0, true);
+      const lowerGhost = mkLayer(-1.68, botShift * 1.35, 1.95, 0, true);
+
+      const addSheet = (pts) => {
+        pts.forEach(nd => { if (nd.core) coreNodes.push(nd); else ghostNodes.push(nd); });
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            const d = Math.hypot(pts[i].p[0]-pts[j].p[0], pts[i].p[2]-pts[j].p[2]);
+            if (d > 0.2 && d < a * 1.18) {
+              if (pts[i].core && pts[j].core) coreEdges.push([pts[i].p, pts[j].p, false]);
+              else ghostEdges.push([pts[i].p, pts[j].p, Math.max(pts[i].dist, pts[j].dist)]);
+            }
+          }
+        }
+      };
+      addSheet(top); addSheet(bot); addSheet(upperGhost); addSheet(lowerGhost);
+
+      // Dynamic weak interlayer attractions between focal layers (stretch & re-attach to nearest neighbour as layers slide!)
+      const coreTop = top.filter(n => n.core), coreBot = bot.filter(n => n.core);
+      coreTop.forEach((nd, idx) => {
+        if (idx % 3 !== 0) return;
+        let best = null, bd = 9;
+        coreBot.forEach(q => { const d = Math.hypot(nd.p[0]-q.p[0], nd.p[2]-q.p[2]); if (d < bd) { bd = d; best = q; } });
+        if (best && bd < 1.05) weak.push([nd.p, best.p]);
+      });
+      // Faint interlayer ties to ghost upper/lower sheets
+      upperGhost.forEach((nd, idx) => {
+        if (idx % 4 !== 0) return;
+        let best = null, bd = 9;
+        top.forEach(q => { const d = Math.hypot(nd.p[0]-q.p[0], nd.p[2]-q.p[2]); if (d < bd) { bd = d; best = q; } });
+        if (best && bd < 0.9) ghostWeak.push([nd.p, best.p, nd.dist]);
+      });
+      lowerGhost.forEach((nd, idx) => {
+        if (idx % 4 !== 0) return;
+        let best = null, bd = 9;
+        bot.forEach(q => { const d = Math.hypot(nd.p[0]-q.p[0], nd.p[2]-q.p[2]); if (d < bd) { bd = d; best = q; } });
+        if (best && bd < 0.9) ghostWeak.push([nd.p, best.p, nd.dist]);
+      });
+
+      // Delocalised electrons gliding between focal sheets
+      [[-0.68,0.08,-0.32],[0.0,0.04,0.36],[0.64,-0.06,-0.16],[-0.22,-0.02,-0.56],[0.40,0.10,0.52]].forEach(ep => {
+        elec.push([ep[0] + slideAmt * 0.28, ep[1], ep[2]]);
+      });
+    } else {
+      // C60 fullerene: focal 60-atom molecule + 6 separate dimmed neighbouring C60 molecules (proves SIMPLE MOLECULAR — NO covalent bonds between balls!)
+      C60_UNIT.pts.forEach(p => coreNodes.push({ p, r: 8.2, hi: false, core: true, dist: 0 }));
+      C60_UNIT.pairs.forEach(([i, j]) => coreEdges.push([C60_UNIT.pts[i], C60_UNIT.pts[j], false]));
+
+      // Neighbouring separate C60 molecules arranged around the focal ball (centre-to-centre = 3.05, clear gap between balls!)
+      const offsets = [
+        [2.95, 0.35, -0.55], [-2.95, -0.35, 0.55],
+        [0.45, 2.85, -0.65], [-0.45, -2.85, 0.65],
+        [-0.65, 0.45, -2.95], [0.65, -0.45, 2.95]
+      ];
+      offsets.forEach(([ox, oy, oz]) => {
+        const gPts = C60_UNIT.pts.map(p => [p[0] * 0.88 + ox, p[1] * 0.88 + oy, p[2] * 0.88 + oz]);
+        // Only draw every 2nd vertex/bond on distant neighbour balls so SVG stays super fast while looking crisp
+        gPts.forEach((p, idx) => {
+          if (idx % 2 === 0) ghostNodes.push({ p, r: 5.5, core: false, dist: 1.25 });
+        });
+        C60_UNIT.pairs.forEach(([i, j]) => ghostEdges.push([gPts[i], gPts[j], 1.35]));
+        // Dashed orange weak intermolecular force line across the gap between focal C60 and neighbour C60!
+        const L = Math.hypot(ox, oy, oz);
+        const ux = ox / L, uy = oy / L, uz = oz / L;
+        ghostWeak.push([[ux * 1.22, uy * 1.22, uz * 1.22], [ox - ux * 1.08, oy - uy * 1.08, oz - uz * 1.08], 0.45]);
+      });
+    }
+    return { coreNodes, coreEdges, weak, elec, ghostNodes, ghostEdges, ghostWeak };
+  };
+
+  const SPECS = [
+    { k:'diamond', title:'Diamond', badge:'4 bonds / C', sub:'Rigid 3D lattice · hard · no e⁻', subInf:'Giant covalent — repeats infinitely in 3D', yaw:0.55, pitch:0.35, sSolo:104, sInf:66 },
+    { k:'graphite', title:'Graphite', badge:'3 bonds / C', sub:'Layers slide · delocalised e⁻', subInf:'Giant covalent — endless stacked layers', yaw:0.32, pitch:0.24, sSolo:102, sInf:66 },
+    { k:'c60', title:'C<sub>60</sub> fullerene', badge:'3 bonds / C', sub:'Simple molecule (60 C ball)', subInf:'Simple molecular — separate balls (weak IMF)', yaw:0.38, pitch:0.28, sSolo:104, sInf:58 }
+  ];
+  const cardPad = deck ? '12px 14px 10px' : '10px';
+  const bStyle = deck
+    ? 'font:700 26px/1.1 Barlow,Arial,sans-serif;padding:8px 16px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    : 'font:700 13.5px/1.15 Barlow,Arial,sans-serif;padding:5px 11px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+  el.innerHTML = `<div class="carb-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(${deck?260:200}px,1fr));gap:${deck?20:12}px;flex:1;min-height:0">${SPECS.map((sp,idx)=>`
+    <div style="display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid #ded8ca;border-radius:14px;padding:${cardPad};min-height:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:4px">
+        <span style="font:900 ${deck?36:21}px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#111">${sp.title}</span>
+        <span style="font:800 ${deck?26:13}px/1 'Barlow',Arial,sans-serif;background:#eef2ff;color:#1e3a8a;padding:${deck?'5px 12px':'3px 8px'};border-radius:8px">${sp.badge}</span>
+      </div>
+      <div class="carb-st" data-i="${idx}" style="flex:1;min-height:${deck?240:215}px;width:100%;cursor:grab;touch-action:none;user-select:none"></div>
+      <div class="carb-sub" data-i="${idx}" style="font:700 ${deck?26:13.5}px/1.2 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:4px">${sp.sub}</div>
+    </div>`).join('')}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?12:8}px;align-items:center;justify-content:center;flex:none;margin-top:4px">
+      <span style="font:700 ${deck?26:13.5}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag to rotate</span>
+      <button type="button" class="carb-gridbtn" style="${bStyle}">Infinite context: OFF</button>
+      <button type="button" class="carb-slide" style="${bStyle}">⇄ Slide graphite layers</button>
+      <button type="button" class="carb-spin" style="${bStyle}">↻ Spin all</button>
+      <button type="button" class="carb-rst" style="${bStyle}">Reset</button>
+    </div>`;
+
+  const R = 195;
+  let spinAll = false, sliding = false, slidePhase = 0, showGrid = false;
+  const ctrls = SPECS.map((sp, idx) => {
+    const st = $(`.carb-st[data-i="${idx}"]`, el);
+    const subEl = $(`.carb-sub[data-i="${idx}"]`, el);
+    let data = buildCarbon(sp.k, 0);
+    let yaw = sp.yaw, pitch = sp.pitch, dragging = false, lx = 0, ly = 0;
+    const defs = `<defs>
+      <radialGradient id="${uid}-${idx}c" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#94a3b8"/><stop offset="52%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></radialGradient>
+      <radialGradient id="${uid}-${idx}h" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="50%" stop-color="#ea580c"/><stop offset="100%" stop-color="#7c2d12"/></radialGradient>
+      <radialGradient id="${uid}-${idx}e" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14532d"/></radialGradient>
+      <radialGradient id="${uid}-${idx}vig" cx="50%" cy="50%" r="54%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="74%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="93%" stop-color="#ffffff" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+      </radialGradient>
+    </defs>`;
+    st.innerHTML = `<svg style="width:100%;height:100%;display:block" viewBox="${-R} ${-R} ${R*2} ${R*2}" role="img" aria-label="Interactive 3D structure of ${sp.k}">${defs}<g class="cg-ghost"></g><rect x="${-R}" y="${-R}" width="${R*2}" height="${R*2}" fill="url(#${uid}-${idx}vig)" pointer-events="none"/><g class="cg-core"></g><g class="cg-ov"></g></svg>`;
+    const gGhost = $('.cg-ghost', st), gCore = $('.cg-core', st), gOv = $('.cg-ov', st);
+
+    const render = () => {
+      const S = showGrid ? sp.sInf : sp.sSolo;
+      const ca = Math.cos(yaw), sa = Math.sin(yaw), cb = Math.cos(pitch), sb = Math.sin(pitch);
+      const proj = ([x,y,z]) => {
+        const x1 = x*ca + z*sa, z1 = -x*sa + z*ca;
+        const y2 = y*cb - z1*sb, z2 = y*sb + z1*cb;
+        const p = 7.2 / (7.2 - z2);
+        return { x: x1*S*p, y: -y2*S*p, z: z2, p };
+      };
+
+      // 1. Dimmed infinite background context (identical soft fade & front-cutaway aesthetic to crystal-infinite!)
+      let ghostOut = '';
+      if (showGrid) {
+        const gItems = [];
+        data.ghostWeak.forEach(([u,v,dist]) => { const a = proj(u), b = proj(v); gItems.push({ kind:'gw', z:(a.z+b.z)/2 - 0.16, a, b, dist }); });
+        data.ghostEdges.forEach(([u,v,dist]) => { const a = proj(u), b = proj(v); gItems.push({ kind:'ge', z:(a.z+b.z)/2 - 0.14, a, b, dist }); });
+        data.ghostNodes.forEach(nd => { const pt = proj(nd.p); gItems.push({ kind:'gn', z:pt.z, pt, nd }); });
+        gItems.sort((u,v) => u.z - v.z);
+        gItems.forEach(it => {
+          if (it.kind === 'gw') {
+            const op = Math.max(0.18, 0.58 * Math.exp(-0.35 * Math.max(0, it.dist))).toFixed(3);
+            ghostOut += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#e65100" stroke-opacity="${op}" stroke-width="2.4" stroke-dasharray="5 5"/>`;
+          } else if (it.kind === 'ge') {
+            const fade = Math.max(0.05, 0.28 * Math.exp(-0.42 * Math.max(0, it.dist)));
+            const mx = (it.a.x + it.b.x) / 2, my = (it.a.y + it.b.y) / 2;
+            const inFront = it.z > 0.7 && Math.hypot(mx, my) < 86;
+            const op = (fade * (inFront ? 0.3 : 1)).toFixed(3);
+            ghostOut += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#64748b" stroke-opacity="${op}" stroke-width="1.6"/>`;
+          } else {
+            const fade = Math.max(0.06, 0.33 * Math.exp(-0.42 * Math.max(0, it.nd.dist)));
+            const inFront = it.z > 0.7 && Math.hypot(it.pt.x, it.pt.y) < 88;
+            const op = (fade * (inFront ? 0.28 : 1)).toFixed(3);
+            const r = it.nd.r * it.pt.p * (showGrid ? 0.78 : 0.92);
+            ghostOut += `<circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="#64748b" fill-opacity="${op}" stroke="#334155" stroke-opacity="${(op * 0.5).toFixed(3)}" stroke-width="1"/>`;
+          }
+        });
+      }
+      gGhost.innerHTML = ghostOut;
+
+      // 2. Crisp focal core rendered on top
+      const items = [];
+      data.weak.forEach(([u,v]) => { const a = proj(u), b = proj(v); items.push({ kind:'weak', z:(a.z+b.z)/2 - 0.1, a, b }); });
+      data.coreEdges.forEach(([u,v,hi]) => { const a = proj(u), b = proj(v); items.push({ kind:'edge', z:(a.z+b.z)/2 - 0.03, a, b, hi }); });
+      data.coreNodes.forEach(nd => { const pt = proj(nd.p); items.push({ kind:'ball', z:pt.z, pt, nd }); });
+      data.elec.forEach(ep => { const pt = proj(ep); items.push({ kind:'elec', z:pt.z + 0.02, pt }); });
+      items.sort((u,v) => u.z - v.z);
+      const dep = z => Math.max(0, Math.min(1, (z + 1.8) / 3.6));
+      const rScale = showGrid ? 0.76 : 1.0;
+      let out = '';
+      items.forEach(it => {
+        const d = dep(it.z);
+        if (it.kind === 'weak') {
+          out += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#e65100" stroke-opacity="${(0.55+0.4*d).toFixed(2)}" stroke-width="2.6" stroke-dasharray="5 5"/>`;
+        } else if (it.kind === 'edge') {
+          const col = it.hi ? '#f59e0b' : '#475569';
+          out += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="${col}" stroke-opacity="${(0.38+0.60*d).toFixed(2)}" stroke-width="${((it.hi ? 3.2+2.0*d : 1.8+1.8*d)*rScale).toFixed(1)}" stroke-linecap="round"/>`;
+        } else if (it.kind === 'elec') {
+          const r = 7.5 * it.pt.p * rScale;
+          out += `<circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${idx}e)" stroke="#14532d" stroke-width="1.2"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+3*rScale).toFixed(1)}" text-anchor="middle" font-size="${(9*rScale).toFixed(1)}" font-weight="900" fill="#fff">e⁻</text>`;
+        } else {
+          const r = it.nd.r * it.pt.p * rScale, op = (0.58 + 0.42*d).toFixed(2);
+          out += `<circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" opacity="${op}" fill="url(#${uid}-${idx}${it.nd.hi?'h':'c'})" stroke="#0f172a" stroke-width="${(1.1+0.7*d).toFixed(1)}"/>`;
+        }
+      });
+      gCore.innerHTML = out;
+
+      // 3. Clear shear-force overlay arrows on Graphite while layers are sliding!
+      if (sp.k === 'graphite' && sliding) {
+        const dir = Math.cos(slidePhase) >= 0 ? 1 : -1;
+        const yT = -62 * rScale - 34, yB = 62 * rScale + 34;
+        const ax1 = -44 * dir, ax2 = 44 * dir;
+        gOv.innerHTML =
+          `<g stroke="#c8001e" fill="#c8001e" stroke-width="4" stroke-linecap="round">` +
+          `<line x1="${ax1}" y1="${yT}" x2="${ax2}" y2="${yT}"/>` +
+          `<polygon points="${ax2 + 12*dir},${yT} ${ax2 - 2*dir},${yT-8} ${ax2 - 2*dir},${yT+8}"/>` +
+          `<line x1="${-ax1}" y1="${yB}" x2="${-ax2}" y2="${yB}"/>` +
+          `<polygon points="${-ax2 - 12*dir},${yB} ${-ax2 + 2*dir},${yB-8} ${-ax2 + 2*dir},${yB+8}"/>` +
+          `</g>` +
+          `<text x="0" y="${yT - 13}" text-anchor="middle" font-size="15" font-weight="900" fill="#c8001e" font-family="Barlow,Arial,sans-serif">Weak interlayer forces → layers slide!</text>`;
+      } else {
+        gOv.innerHTML = '';
+      }
+    };
+    st.addEventListener('pointerdown', e => { e.stopPropagation(); dragging = true; lx = e.clientX; ly = e.clientY; st.style.cursor = 'grabbing'; if (st.setPointerCapture) st.setPointerCapture(e.pointerId); });
+    st.addEventListener('pointermove', e => { if (!dragging) return; e.stopPropagation(); yaw += (e.clientX - lx) * 0.012; pitch = Math.max(-1.3, Math.min(1.3, pitch + (e.clientY - ly) * 0.012)); lx = e.clientX; ly = e.clientY; render(); });
+    const end = e => { if (!dragging) return; e.stopPropagation(); dragging = false; st.style.cursor = 'grab'; };
+    st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+    st.addEventListener('click', e => e.stopPropagation());
+    render();
+    return {
+      kind: sp.k,
+      render,
+      updSub: () => { subEl.textContent = showGrid ? sp.subInf : sp.sub; },
+      snapSide: () => { if (sp.k === 'graphite') { yaw = 0.14; pitch = 0.16; render(); } },
+      setSlide: a => { if (sp.k === 'graphite') { data = buildCarbon('graphite', a); render(); } },
+      step: () => { if (!dragging) { yaw += 0.011; render(); } },
+      reset: () => { yaw = sp.yaw; pitch = sp.pitch; if (sp.k === 'graphite') data = buildCarbon('graphite', 0); render(); }
+    };
+  });
+
+  const gridBtn = $('.carb-gridbtn', el), spinBtn = $('.carb-spin', el), slideBtn = $('.carb-slide', el), rstBtn = $('.carb-rst', el);
+  const updBtns = () => {
+    gridBtn.style.background = showGrid ? '#111' : '#fff'; gridBtn.style.color = showGrid ? '#fff' : '#111';
+    gridBtn.textContent = showGrid ? 'Infinite context: ON' : 'Infinite context: OFF';
+    spinBtn.style.background = spinAll ? '#111' : '#fff'; spinBtn.style.color = spinAll ? '#fff' : '#111';
+    spinBtn.textContent = spinAll ? '❚❚ Stop' : '↻ Spin all';
+    slideBtn.style.background = sliding ? '#1b5e20' : '#fff'; slideBtn.style.color = sliding ? '#fff' : '#111';
+    slideBtn.textContent = sliding ? '❚❚ Stop sliding' : '⇄ Slide graphite layers';
+    ctrls.forEach(c => c.updSub());
+  };
+  gridBtn.onclick = e => { e.stopPropagation(); showGrid = !showGrid; updBtns(); ctrls.forEach(c => c.render()); };
+  spinBtn.onclick = e => { e.stopPropagation(); spinAll = !spinAll; updBtns(); };
+  slideBtn.onclick = e => {
+    e.stopPropagation();
+    sliding = !sliding;
+    if (sliding) { ctrls.forEach(c => c.snapSide()); }
+    else { slidePhase = 0; ctrls.forEach(c => c.setSlide(0)); }
+    updBtns();
+  };
+  rstBtn.onclick = e => { e.stopPropagation(); spinAll = false; sliding = false; showGrid = false; slidePhase = 0; updBtns(); ctrls.forEach(c => c.reset()); };
+  let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(el);
+  (function loop(){
+    if (vis && el.offsetParent !== null) {
+      if (spinAll) ctrls.forEach(c => c.step());
+      if (sliding) { slidePhase += 0.045; ctrls.forEach(c => c.setSlide(Math.sin(slidePhase))); }
+    }
+    requestAnimationFrame(loop);
+  })();
+};
+
+/* ====================== 3D compound (polyatomic) ion illustrations ====================== */
+C['poly-ions'] = el => {
+  const deck = isDeck(el), uid = 'pi' + (uidN++);
+  const keys = (el.dataset.items || 'OH,NO3,CO3,SO4,NH4').split(',');
+  const CPK = {
+    O: ['#ff8a80','#e02020','#8a0000','#fff'],
+    H: ['#ffffff','#e2e8f0','#94a3b8','#222'],
+    N: ['#93c5fd','#2563eb','#1e3a8a','#fff'],
+    C: ['#94a3b8','#475569','#0f172a','#fff'],
+    S: ['#fef08a','#eab308','#854d0e','#111']
+  };
+  const IONS = {
+    OH:  { name:'Hydroxide', f:'OH<sup>−</sup>', ch:'−', pos:false,
+           bonds:[[115,104,196,104]],
+           atoms:[{x:115,y:104,r:40,s:'O'},{x:196,y:104,r:25,s:'H'}] },
+    NO3: { name:'Nitrate', f:'NO<sub>3</sub><sup>−</sup>', ch:'−', pos:false,
+           bonds:[[140,108,140,42],[140,108,82,142],[140,108,198,142]],
+           atoms:[{x:140,y:42,r:28,s:'O'},{x:82,y:142,r:28,s:'O'},{x:198,y:142,r:28,s:'O'},{x:140,y:108,r:32,s:'N'}] },
+    CO3: { name:'Carbonate', f:'CO<sub>3</sub><sup>2−</sup>', ch:'2−', pos:false,
+           bonds:[[140,108,140,42],[140,108,82,142],[140,108,198,142]],
+           atoms:[{x:140,y:42,r:28,s:'O'},{x:82,y:142,r:28,s:'O'},{x:198,y:142,r:28,s:'O'},{x:140,y:108,r:31,s:'C'}] },
+    SO4: { name:'Sulfate', f:'SO<sub>4</sub><sup>2−</sup>', ch:'2−', pos:false,
+           bonds:[[140,106,140,38],[140,106,76,126],[140,106,204,126],[140,106,158,156]],
+           atoms:[{x:140,y:38,r:26,s:'O'},{x:76,y:126,r:26,s:'O'},{x:204,y:126,r:26,s:'O'},{x:140,y:106,r:34,s:'S'},{x:158,y:156,r:29,s:'O'}] },
+    NH4: { name:'Ammonium', f:'NH<sub>4</sub><sup>+</sup>', ch:'+', pos:true,
+           bonds:[[140,108,140,44],[140,108,84,128],[140,108,196,128],[140,108,156,154]],
+           atoms:[{x:140,y:44,r:22,s:'H'},{x:84,y:128,r:22,s:'H'},{x:196,y:128,r:22,s:'H'},{x:140,y:108,r:34,s:'N'},{x:156,y:154,r:24,s:'H'}] }
+  };
+  const grads = Object.entries(CPK).map(([k,c]) =>
+    `<radialGradient id="${uid}-${k}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="${c[0]}"/><stop offset="52%" stop-color="${c[1]}"/><stop offset="100%" stop-color="${c[2]}"/></radialGradient>`
+  ).join('');
+  const ionSvg = k => {
+    const d = IONS[k];
+    const bCol = d.pos ? '#1b5e20' : '#c8001e';
+    const bBg  = d.pos ? '#e8f5e9' : '#fde8eb';
+    const lines = d.bonds.map(([x1,y1,x2,y2]) =>
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>`
+    ).join('');
+    const spheres = d.atoms.map(a =>
+      `<circle cx="${a.x}" cy="${a.y}" r="${a.r}" fill="url(#${uid}-${a.s})" stroke="#1e293b" stroke-width="2.2"/><text x="${a.x}" y="${a.y + a.r*0.34}" text-anchor="middle" font-size="${Math.round(a.r*0.82)}" font-weight="900" fill="${CPK[a.s][3]}">${a.s}</text>`
+    ).join('');
+    // Subtle square brackets + floating charge badge in top-right
+    const br = `<path d="M36 24 H22 V176 H36 M244 24 H258 V176 H244" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>`;
+    const ch = `<circle cx="282" cy="34" r="22" fill="${bBg}" stroke="${bCol}" stroke-width="3.5"/><text x="282" y="42" text-anchor="middle" font-size="${d.ch.length>1?23:29}" font-weight="900" fill="${bCol}">${d.ch}</text>`;
+    return `<svg viewBox="0 0 314 192" style="width:100%;height:${deck?'165px':'126px'};display:block" role="img" aria-label="3D ball-and-stick model of ${d.name} ion" font-family="Barlow,Arial,sans-serif"><defs>${grads}</defs>${br}${lines}${spheres}${ch}</svg>`;
+  };
+  const cols = deck ? keys.length : (keys.length === 5 ? 3 : keys.length);
+  const gridCss = deck
+    ? `display:grid;grid-template-columns:repeat(${cols},1fr);gap:18px;width:100%`
+    : `display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%`;
+  const cardCss = deck
+    ? 'background:#fff;border:2.5px solid #ded8ca;border-radius:14px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px'
+    : 'background:#fff;border:2px solid #ded8ca;border-radius:12px;padding:10px 8px;text-align:center;flex:1 1 200px;max-width:255px;display:flex;flex-direction:column;align-items:center;gap:4px';
+  el.innerHTML = `<div style="${gridCss}">${keys.map(k => {
+    const d = IONS[k], c = d.pos ? '#1b5e20' : '#c8001e';
+    return `<div style="${cardCss}">${ionSvg(k)}<div style="font:900 ${deck?30:17}px/1.1 'Barlow',Arial,sans-serif;color:#111">${d.name} <span style="color:${c}">${d.f}</span></div></div>`;
+  }).join('')}</div>`;
 };
 
 /* ====================== particle simulations ====================== */
@@ -304,21 +1155,23 @@ C['particles'] = el => {
 C['diffusion-tube'] = el => {
   const deck=isDeck(el), W=deck?900:760, H=deck?190:210;
   const tube=deck ? {x0:70,x1:830,y0:60,y1:130} : {x0:60,x1:700,y0:68,y1:142};
-  el.insertAdjacentHTML('beforeend', `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center"><button type="button" class="btn go" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">▶ Start</button><button type="button" class="btn rs" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Reset</button><span class="msg" style="font-weight:700;color:var(--acc);${deck?'font-size:32px':'font-size:14.5px;flex:1 1 200px'}"></span></div>`);
+  const bs = deck?'font-size:26px;padding:6px 14px;border-width:4px':'';
+  el.insertAdjacentHTML('beforeend', `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center"><button type="button" class="btn go" style="${bs}">▶ Start</button><button type="button" class="btn rs" style="${bs}">Reset</button><span style="display:inline-flex;gap:4px;margin-left:4px">${[['cold','Cold',0.55],['room','Room',1.0],['warm','Warm',1.65]].map(([k,lbl])=>`<button type="button" class="btn tmp${k==='room'?' on':''}" data-t="${k}" style="${bs}">${lbl}</button>`).join('')}</span><span class="msg" style="font-weight:700;color:var(--acc);${deck?'font-size:30px':'font-size:14.5px;flex:1 1 200px'}"></span></div>`);
   const cv=canvasFor(el,W,H), ctx=cv.getContext('2d');
   cv.style.border=deck?'5px solid #111':'2px solid #111';
   cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block';
-  let A=[], B=[], ring=[], running=false, t=0;
+  const TM = { cold: 0.55, room: 1.0, warm: 1.65 };
+  let A=[], B=[], ring=[], running=false, t=0, tMode='room';
   const reset=()=>{ A=[];B=[];ring=[];t=0;running=false; $('.msg',el).textContent=''; $('.go',el).textContent='▶ Start'; draw(); };
   const spawn=()=>{ for(let i=0;i<2;i++){ A.push({x:tube.x0+8,y:tube.y0+8+Math.random()*(tube.y1-tube.y0-16)}); B.push({x:tube.x1-8,y:tube.y0+8+Math.random()*(tube.y1-tube.y0-16)}); } };
-  const walk=(p,s)=>{ p.x+=(Math.random()-.5)*s*2; p.y+=(Math.random()-.5)*s*2; p.x=Math.max(tube.x0+4,Math.min(tube.x1-4,p.x)); p.y=Math.max(tube.y0+4,Math.min(tube.y1-4,p.y)); };
+  const walk=(p,s)=>{ const k=s*TM[tMode]; p.x+=(Math.random()-.5)*k*2; p.y+=(Math.random()-.5)*k*2; p.x=Math.max(tube.x0+4,Math.min(tube.x1-4,p.x)); p.y=Math.max(tube.y0+4,Math.min(tube.y1-4,p.y)); };
   function step(){ if(t<500) spawn(); t++;
     A.forEach(p=>walk(p,9.0)); B.forEach(p=>walk(p,6.1));   // speed ∝ 1/√M : NH3 (17) vs HCl (36.5)
     for(let i=A.length-1;i>=0;i--){ const a=A[i]; const j=B.findIndex(b=>Math.abs(b.x-a.x)<7&&Math.abs(b.y-a.y)<14); if(j>=0){ ring.push({x:(a.x+B[j].x)/2,y:a.y}); A.splice(i,1); B.splice(j,1);
       if(ring.length===12){ const fr=(ring[0].x-tube.x0)/(tube.x1-tube.x0); $('.msg',el).textContent=`White ring forms ${Math.round(fr*100)}% of the way along: closer to the HCl end.`; } } }
   }
   function draw(){ ctx.clearRect(0,0,W,H); ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
-    ctx.fillStyle='#f3f3f3'; ctx.fillRect(tube.x0,tube.y0,tube.x1-tube.x0,tube.y1-tube.y0); ctx.strokeStyle='#111'; ctx.lineWidth=3; ctx.strokeRect(tube.x0,tube.y0,tube.x1-tube.x0,tube.y1-tube.y0);
+    ctx.fillStyle=tMode==='warm'?'#fff5f0':tMode==='cold'?'#f0f7ff':'#f3f3f3'; ctx.fillRect(tube.x0,tube.y0,tube.x1-tube.x0,tube.y1-tube.y0); ctx.strokeStyle='#111'; ctx.lineWidth=3; ctx.strokeRect(tube.x0,tube.y0,tube.x1-tube.x0,tube.y1-tube.y0);
     const pad=deck?40:34;
     ctx.fillStyle='#ddd'; ctx.fillRect(tube.x0-pad,tube.y0-6,pad,tube.y1-tube.y0+12); ctx.fillRect(tube.x1,tube.y0-6,pad,tube.y1-tube.y0+12);
     ctx.font=deck?'bold 20px Barlow, Arial':'bold 25px Barlow, Arial'; ctx.fillStyle='#111';
@@ -330,7 +1183,9 @@ C['diffusion-tube'] = el => {
   }
   $('.go',el).onclick=()=>{ running=!running; $('.go',el).textContent=running?'❚❚ Pause':'▶ Start'; };
   $('.rs',el).onclick=reset;
-  (function loop(){ if(running&&cv.offsetParent!==null){ for(let k=0;k<3;k++) step(); draw(); } requestAnimationFrame(loop); })();
+  $$('.tmp',el).forEach(b=>b.onclick=()=>{ tMode=b.dataset.t; $$('.tmp',el).forEach(x=>x.classList.toggle('on',x===b)); draw(); });
+  let vis=true; const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;}); io.observe(cv);
+  (function loop(){ if(vis&&running&&cv.offsetParent!==null){ for(let k=0;k<3;k++) step(); draw(); } requestAnimationFrame(loop); })();
   reset();
 };
 
@@ -367,7 +1222,7 @@ C['heating-curve'] = el => {
 };
 
 C['ion-conduction'] = el => {
-  const W=600,H=350, deck=isDeck(el); let state=el.dataset.state||'solid', on=false;
+  const W=600,H=350, deck=isDeck(el); let state=el.dataset.state||'solid', on=false, tick=0;
   const bs=deck?'font-size:28px;padding:6px 14px;border-width:4px':'';
   el.insertAdjacentHTML('beforeend', `<div class="ib" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center">${[['solid','Solid'],['molten','Molten'],['aqueous','Dissolved in water']].map(([k,t])=>`<button class="btn st" data-st="${k}" style="${bs}">${t}</button>`).join('')}<button class="btn pw" style="${bs};margin-left:8px">🔋 Connect battery</button></div>`);
   const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111'; cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block';
@@ -380,30 +1235,55 @@ C['ion-conduction'] = el => {
   $$('.st',el).forEach(b=>b.onclick=()=>{state=b.dataset.st; if(state==='solid') ions.forEach(p=>{p.x=p.sx;p.y=p.sy;}); upd();});
   $('.pw',el).onclick=()=>{on=!on;upd();}; upd();
   const mobile=()=>state!=='solid';
-  function step(){ ions.forEach(p=>{
+  function step(){ tick++;
+    ions.forEach(p=>{
       if(!mobile()){ p.x=p.sx+(Math.random()-.5)*3; p.y=p.sy+(Math.random()-.5)*3; return; }
-      p.x+=(Math.random()-.5)*5 + (on? -p.q*1.1 : 0); p.y+=(Math.random()-.5)*5;
-      const rr=p.q>0?9:13; p.x=Math.max(box.x0+18+rr,Math.min(box.x1-18-rr,p.x)); p.y=Math.max(box.y0+rr,Math.min(box.y1-rr,p.y)); });
-    if(state==='aqueous') water.forEach(w=>{ w.x+=(Math.random()-.5)*6; w.y+=(Math.random()-.5)*6; w.x=Math.max(box.x0+20,Math.min(box.x1-20,w.x)); w.y=Math.max(box.y0+5,Math.min(box.y1-5,w.y)); });
+      // Polarity matches conduct-test: + anode on left, − cathode on right
+      // So + cations move RIGHT toward − electrode, − anions move LEFT toward + electrode
+      p.x+=(Math.random()-.5)*4.2 + (on ? p.q*1.35 : 0);
+      p.y+=(Math.random()-.5)*4.2;
+      const rr=p.q>0?9:13, minX=box.x0+18+rr, maxX=box.x1-18-rr;
+      // Smooth recycling when reaching target electrode so ions show steady flow rather than jamming
+      if (on && p.q>0 && p.x>=maxX) { p.x = minX + Math.random()*32; p.y = box.y0+rr+Math.random()*(box.y1-box.y0-2*rr); }
+      else if (on && p.q<0 && p.x<=minX) { p.x = maxX - Math.random()*32; p.y = box.y0+rr+Math.random()*(box.y1-box.y0-2*rr); }
+      else { p.x=Math.max(minX,Math.min(maxX,p.x)); }
+      p.y=Math.max(box.y0+rr,Math.min(box.y1-rr,p.y));
+    });
+    if(state==='aqueous') water.forEach(w=>{ w.x+=(Math.random()-.5)*5; w.y+=(Math.random()-.5)*5; w.x=Math.max(box.x0+20,Math.min(box.x1-20,w.x)); w.y=Math.max(box.y0+5,Math.min(box.y1-5,w.y)); });
   }
   function draw(){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
     ctx.fillStyle= state==='molten'?'#fff1e0': state==='aqueous'?'#eaf5ff':'#fafafa'; ctx.fillRect(box.x0,box.y0,box.x1-box.x0,box.y1-box.y0);
     ctx.strokeStyle='#111'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(box.x0,box.y0); ctx.lineTo(box.x0,box.y1); ctx.lineTo(box.x1,box.y1); ctx.lineTo(box.x1,box.y0); ctx.stroke();
     ctx.fillStyle='#555'; ctx.fillRect(box.x0+4,box.y0-30,14,box.y1-box.y0-10); ctx.fillRect(box.x1-18,box.y0-30,14,box.y1-box.y0-10);
-    ctx.font='bold 22px Barlow, Arial'; ctx.fillStyle='#111'; ctx.textAlign='center'; ctx.fillText('−',box.x0+11,box.y0-36); ctx.fillText('+',box.x1-11,box.y0-36);
+    // Consistent polarity with conduct-test: + left (red), − right (blue)
+    ctx.font='bold 24px Barlow, Arial'; ctx.textAlign='center';
+    ctx.fillStyle='#c8001e'; ctx.fillText('+',box.x0+11,box.y0-36);
+    ctx.fillStyle='#1565c0'; ctx.fillText('−',box.x1-11,box.y0-36);
     // circuit + bulb
     const lit = on && mobile();
+    ctx.strokeStyle = lit ? '#1b5e20' : '#111';
     ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(box.x0+11,box.y0-30); ctx.lineTo(box.x0+11,22); ctx.lineTo(W/2-24,22); ctx.moveTo(W/2+24,22); ctx.lineTo(box.x1-11,22); ctx.lineTo(box.x1-11,box.y0-30); ctx.stroke();
+    // Moving electrons in external wire from + anode (left) across top to − cathode (right)
+    if (lit) {
+      for (let e=0; e<7; e++) {
+        const u = ((tick * 0.008 + e / 7) % 1);
+        const wx = (box.x0+11) + u * ((box.x1-11) - (box.x0+11));
+        if (Math.abs(wx - W/2) > 26) {
+          ctx.beginPath(); ctx.arc(wx, 22, 4.2, 0, 7); ctx.fillStyle='#2e7d32'; ctx.fill();
+        }
+      }
+    }
     if(lit){ ctx.beginPath(); ctx.arc(W/2,22,30,0,7); ctx.fillStyle='rgba(255,220,0,.45)'; ctx.fill(); }
-    ctx.beginPath(); ctx.arc(W/2,22,15,0,7); ctx.fillStyle=lit?'#ffd400':'#eee'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(W/2,22,15,0,7); ctx.fillStyle=lit?'#ffd400':'#eee'; ctx.fill(); ctx.strokeStyle='#111'; ctx.stroke();
     if(!on){ ctx.fillStyle='#fff'; ctx.fillRect(W/2+60,14,40,16); }
     if(state==='aqueous') water.forEach(w=>{ ctx.beginPath(); ctx.arc(w.x,w.y,4,0,7); ctx.fillStyle='#9cc9f0'; ctx.fill(); });
     ions.forEach(p=>{ const rr=p.q>0?9:13; ctx.beginPath(); ctx.arc(p.x,p.y,rr,0,7); ctx.fillStyle=p.q>0?'#b04dd8':'#2a9d8f'; ctx.fill(); ctx.lineWidth=1.5; ctx.strokeStyle='#111'; ctx.stroke();
       ctx.fillStyle='#fff'; ctx.font='bold '+(p.q>0?13:17)+'px Arial'; ctx.textAlign='center'; ctx.fillText(p.q>0?'+':'−',p.x,p.y+(p.q>0?4.5:6)); });
     ctx.fillStyle='#111'; ctx.font='bold 18px Barlow, Arial'; ctx.textAlign='left';
-    ctx.fillText(!on?'Battery off': lit?'Bulb lights: ions move to the electrodes':'Bulb off: ions are fixed in the lattice', 20, H-10);
+    ctx.fillText(!on?'Battery off': lit?'Bulb lights: + ions move to (−), − ions move to (+)':'Bulb off: ions are fixed in the lattice', 20, H-10);
   }
-  (function loop(){ if(cv.offsetParent!==null){ step(); draw(); } requestAnimationFrame(loop); })();
+  let vis=true; const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;}); io.observe(cv);
+  (function loop(){ if(vis&&cv.offsetParent!==null){ step(); draw(); } requestAnimationFrame(loop); })();
 };
 
 /* ====================== charts ====================== */
@@ -774,19 +1654,25 @@ C['state-predictor'] = el => {
 /* ---- 1a: bromine diffusing into air ---- */
 C['bromine-jar'] = el => {
   const W=300,H=420,deck=isDeck(el),r=6,mid=H/2;
-  el.insertAdjacentHTML('beforeend',`<div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn go" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Remove the divider</button><button class="btn rs" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Reset</button></div>`);
+  const bs=deck?'font-size:26px;padding:6px 14px;border-width:4px':'';
+  el.insertAdjacentHTML('beforeend',`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center"><button type="button" class="btn go" style="${bs}">Remove the divider</button><button type="button" class="btn rs" style="${bs}">Reset</button><span style="display:inline-flex;gap:4px">${[['cold','Cold'],['room','Room'],['warm','Warm']].map(([k,lbl])=>`<button type="button" class="btn tmp${k==='room'?' on':''}" data-t="${k}" style="${bs}">${lbl}</button>`).join('')}</span></div>`);
   const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111'; cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block'; if(!deck){cv.style.maxWidth='220px';cv.style.margin='0 auto';cv.style.display='block';}
-  let P=[], open=false;
-  const reset=()=>{ open=false; P=[]; for(let i=0;i<70;i++) P.push({br:true,x:20+Math.random()*(W-40),y:mid+15+Math.random()*(mid-30)}); for(let i=0;i<70;i++) P.push({br:false,x:20+Math.random()*(W-40),y:15+Math.random()*(mid-30)}); P.forEach(p=>{const a=Math.random()*7;p.vx=Math.cos(a)*2.2;p.vy=Math.sin(a)*2.2;}); $('.go',el).disabled=false; };
-  $('.go',el).onclick=()=>{open=true;$('.go',el).disabled=true;}; $('.rs',el).onclick=reset; reset();
-  function step(){ P.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; if(Math.random()<0.08){const a=Math.random()*7;p.vx=Math.cos(a)*2.2;p.vy=Math.sin(a)*2.2;}
+  const TM = { cold: 0.52, room: 1.0, warm: 1.7 };
+  let P=[], open=false, tMode='room';
+  const spd = br => (br ? 1.3 : 2.9) * TM[tMode]; // Heavier Br2 (Mr 160) moves slower than air (Mr ~29)
+  const reset=()=>{ open=false; P=[]; for(let i=0;i<70;i++) P.push({br:true,x:20+Math.random()*(W-40),y:mid+15+Math.random()*(mid-30)}); for(let i=0;i<70;i++) P.push({br:false,x:20+Math.random()*(W-40),y:15+Math.random()*(mid-30)}); P.forEach(p=>{const a=Math.random()*7, s=spd(p.br);p.vx=Math.cos(a)*s;p.vy=Math.sin(a)*s;}); $('.go',el).disabled=false; };
+  $('.go',el).onclick=()=>{open=true;$('.go',el).disabled=true;}; $('.rs',el).onclick=reset;
+  $$('.tmp',el).forEach(b=>b.onclick=()=>{ tMode=b.dataset.t; $$('.tmp',el).forEach(x=>x.classList.toggle('on',x===b)); P.forEach(p=>{ const a=Math.atan2(p.vy,p.vx), s=spd(p.br); p.vx=Math.cos(a)*s; p.vy=Math.sin(a)*s; }); });
+  reset();
+  function step(){ P.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; if(Math.random()<0.08){const a=Math.random()*7, s=spd(p.br);p.vx=Math.cos(a)*s;p.vy=Math.sin(a)*s;}
       if(p.x<12||p.x>W-12) p.vx*=-1; if(p.y<12||p.y>H-12) p.vy*=-1;
       if(!open){ if(p.br&&p.y<mid+8){p.y=mid+8;p.vy=Math.abs(p.vy);} if(!p.br&&p.y>mid-8){p.y=mid-8;p.vy=-Math.abs(p.vy);} }
       p.x=Math.max(12,Math.min(W-12,p.x)); p.y=Math.max(12,Math.min(H-12,p.y)); }); }
-  function draw(){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H); ctx.strokeStyle='#111'; ctx.lineWidth=4; ctx.strokeRect(6,6,W-12,H-12);
+  function draw(){ ctx.fillStyle=tMode==='warm'?'#fff7f2':tMode==='cold'?'#f2f8ff':'#fff'; ctx.fillRect(0,0,W,H); ctx.strokeStyle='#111'; ctx.lineWidth=4; ctx.strokeRect(6,6,W-12,H-12);
     if(!open){ ctx.fillStyle='#555'; ctx.fillRect(0,mid-3,W,6); }
     P.forEach(p=>{ ctx.beginPath(); ctx.arc(p.x,p.y,r,0,7); ctx.fillStyle=p.br?'#a0522d':'#cfe3f5'; ctx.fill(); if(!p.br){ctx.lineWidth=1;ctx.strokeStyle='#7aa';ctx.stroke();} }); }
-  (function loop(){ if(cv.offsetParent!==null){ step(); draw(); } requestAnimationFrame(loop); })();
+  let vis=true; const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;}); io.observe(cv);
+  (function loop(){ if(vis&&cv.offsetParent!==null){ step(); draw(); } requestAnimationFrame(loop); })();
 };
 
 /* ---- 1a: particle boxes for dissolving ---- */
@@ -851,7 +1737,8 @@ C['conduct-test'] = el => {
 
     let body = '';
     if(s.mode === 'graphite'){
-      // Solid graphite block clipped directly between the two electrodes
+      // Solid graphite block clipped directly between the two electrodes (+ left, − right)
+      // Delocalised e⁻ (negative!) flow RIGHT → LEFT towards the (+) electrode
       body = `
         <rect x="172" y="218" width="456" height="92" rx="12" fill="#37474f" stroke="#111" stroke-width="5"/>
         <g stroke="#78909c" stroke-width="3" fill="none" opacity=".7">
@@ -859,18 +1746,22 @@ C['conduct-test'] = el => {
           <line x1="196" y1="264" x2="604" y2="264" stroke-dasharray="16 10"/>
           <line x1="196" y1="286" x2="604" y2="286" stroke-dasharray="16 10"/>
         </g>
-        <g fill="#4caf50" stroke="#fff" stroke-width="2.5">
-          <circle cx="265" cy="253" r="18"/><circle cx="355" cy="275" r="18"/><circle cx="445" cy="253" r="18"/><circle cx="535" cy="275" r="18"/>
+        <text x="150" y="214" text-anchor="middle" font-size="24" font-weight="900" fill="#c8001e">+</text>
+        <text x="650" y="214" text-anchor="middle" font-size="24" font-weight="900" fill="#1565c0">−</text>
+        <g class="${uid}-el">
+          <g fill="#4caf50" stroke="#fff" stroke-width="2.5">
+            <circle cx="265" cy="253" r="18"/><circle cx="355" cy="275" r="18"/><circle cx="445" cy="253" r="18"/><circle cx="535" cy="275" r="18"/>
+          </g>
+          <g fill="#fff" font-size="18" font-weight="900" text-anchor="middle">
+            <text x="265" y="260">e⁻</text><text x="355" y="282">e⁻</text><text x="445" y="260">e⁻</text><text x="535" y="282">e⁻</text>
+          </g>
+          <g stroke="#a5d6a7" stroke-width="4.5" stroke-linecap="round">
+            <line x1="510" y1="275" x2="472" y2="275" marker-end="url(#${uid}g)"/>
+            <line x1="420" y1="253" x2="382" y2="253" marker-end="url(#${uid}g)"/>
+            <line x1="330" y1="275" x2="292" y2="275" marker-end="url(#${uid}g)"/>
+          </g>
         </g>
-        <g fill="#fff" font-size="18" font-weight="900" text-anchor="middle">
-          <text x="265" y="260">e⁻</text><text x="355" y="282">e⁻</text><text x="445" y="260">e⁻</text><text x="535" y="282">e⁻</text>
-        </g>
-        <g stroke="#a5d6a7" stroke-width="4.5" stroke-linecap="round">
-          <line x1="290" y1="253" x2="328" y2="253" marker-end="url(#${uid}g)"/>
-          <line x1="380" y1="275" x2="418" y2="275" marker-end="url(#${uid}g)"/>
-          <line x1="470" y1="253" x2="508" y2="253" marker-end="url(#${uid}g)"/>
-        </g>
-        <text x="400" y="346" text-anchor="middle" font-size="24" font-weight="900" fill="#1b5e20">Graphite rod — delocalised e⁻ flow between carbon layers</text>`;
+        <text x="400" y="346" text-anchor="middle" font-size="24" font-weight="900" fill="#1b5e20">Graphite rod — delocalised e⁻ flow towards (+) between layers</text>`;
     } else {
       // Beaker + electrodes (left x=180 centre, right x=600 centre)
       const liq = s.liq ? `<path d="M138 188 H642 V334 Q642 352 624 352 H156 Q138 352 138 334 Z" fill="${s.liq}"/>` : '';
@@ -890,14 +1781,14 @@ C['conduct-test'] = el => {
           const x=268+c*44, y=242+r*42, pos=(r+c)%2===0;
           g += `<circle cx="${x}" cy="${y}" r="19" fill="${pos?'#7e57c2':'#2e7d32'}" stroke="#111" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${pos?'Na⁺':'Cl⁻'}</text>`;
         }
-        inside = `<rect x="242" y="216" width="316" height="134" rx="10" fill="#f5f5f5" stroke="#616161" stroke-width="3" stroke-dasharray="8 6"/>${g}<text x="400" y="204" text-anchor="middle" font-size="20" font-weight="900" fill="#c8001e">Fixed ionic lattice — ions cannot move</text>`;
+        inside = `${g}<text x="400" y="204" text-anchor="middle" font-size="20" font-weight="900" fill="#c8001e">Fixed ionic lattice — ions cannot move</text>`;
       } else if(s.mode === 'ions_nacl' || s.mode === 'ions_cu'){
         const isCu = s.mode === 'ions_cu';
         const pSym = isCu ? 'Cu²⁺' : 'Na⁺', nSym = isCu ? 'SO₄²⁻' : 'Cl⁻';
         const pCol = isCu ? '#0277bd' : '#7e57c2', nCol = isCu ? '#ef6c00' : '#2e7d32';
         const posIons = [[310,224],[455,260],[330,312]], negIons = [[470,218],[345,266],[485,314]];
-        inside = posIons.map(([x,y]) => `<line x1="${x+22}" y1="${y}" x2="${x+58}" y2="${y}" stroke="${pCol}" stroke-width="4" marker-end="url(#${uid}p)"/><circle cx="${x}" cy="${y}" r="21" fill="${pCol}" stroke="#111" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${isCu?14:16}" font-weight="900" fill="#fff">${pSym}</text>`).join('')
-               + negIons.map(([x,y]) => `<line x1="${x-22}" y1="${y}" x2="${x-58}" y2="${y}" stroke="${nCol}" stroke-width="4" marker-end="url(#${uid}n)"/><circle cx="${x}" cy="${y}" r="21" fill="${nCol}" stroke="#111" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${isCu?13:16}" font-weight="900" fill="#fff">${nSym}</text>`).join('');
+        inside = `<g class="${uid}-pos">` + posIons.map(([x,y]) => `<line x1="${x+22}" y1="${y}" x2="${x+58}" y2="${y}" stroke="${pCol}" stroke-width="4" marker-end="url(#${uid}p)"/><circle cx="${x}" cy="${y}" r="21" fill="${pCol}" stroke="#111" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${isCu?14:16}" font-weight="900" fill="#fff">${pSym}</text>`).join('') + '</g>'
+               + `<g class="${uid}-neg">` + negIons.map(([x,y]) => `<line x1="${x-22}" y1="${y}" x2="${x-58}" y2="${y}" stroke="${nCol}" stroke-width="4" marker-end="url(#${uid}n)"/><circle cx="${x}" cy="${y}" r="21" fill="${nCol}" stroke="#111" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${isCu?13:16}" font-weight="900" fill="#fff">${nSym}</text>`).join('') + '</g>';
       }
       body = `
         ${liq}
@@ -909,16 +1800,27 @@ C['conduct-test'] = el => {
         ${inside}`;
     }
 
-    const bannerBg = s.on ? '#e8f5e9' : '#fde8eb', bannerBd = s.on ? '#1b5e20' : '#c8001e';
-    $('.ct-svg', el).innerHTML = `<svg viewBox="0 0 800 455" style="width:100%;height:100%;display:block" role="img" aria-label="Conductivity test for ${s.label}: ${s.on?'conducts':'does not conduct'}" font-family="Barlow,Arial,sans-serif">
+    const bannerBg = s.on ? '#edf7ee' : '#fdf0f2', bannerBd = s.on ? '#1b5e20' : '#c8001e';
+    const animCss = `<style>
+      .${uid}-pos{animation:${uid}p 1.8s ease-in-out infinite alternate}
+      .${uid}-neg{animation:${uid}n 1.8s ease-in-out infinite alternate}
+      .${uid}-el{animation:${uid}e 1.5s ease-in-out infinite alternate}
+      .${uid}-flow{stroke-dasharray:14 18;animation:${uid}w 1.1s linear infinite}
+      @keyframes ${uid}p{from{transform:translateX(-10px)}to{transform:translateX(14px)}}
+      @keyframes ${uid}n{from{transform:translateX(10px)}to{transform:translateX(-14px)}}
+      @keyframes ${uid}e{from{transform:translateX(12px)}to{transform:translateX(-14px)}}
+      @keyframes ${uid}w{from{stroke-dashoffset:0}to{stroke-dashoffset:-32}}
+    </style>`;
+    $('.ct-svg', el).innerHTML = `<svg viewBox="0 0 800 446" style="width:100%;height:100%;display:block" role="img" aria-label="Conductivity test for ${s.label}: ${s.on?'conducts':'does not conduct'}" font-family="Barlow,Arial,sans-serif">
+      ${animCss}
       <defs>
         <marker id="${uid}p" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${s.mode==='ions_cu'?'#0277bd':'#7e57c2'}"/></marker>
         <marker id="${uid}n" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${s.mode==='ions_cu'?'#ef6c00':'#2e7d32'}"/></marker>
         <marker id="${uid}g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a5d6a7"/></marker>
       </defs>
-      <rect x="8" y="8" width="784" height="366" rx="20" fill="#fff" stroke="#111" stroke-width="5"/>
       <!-- Closed circuit wires: left electrode x=180, right electrode x=600 -->
       <path d="M180 ${s.mode==='graphite'?218:160} V64 H322 M376 64 H458 M524 64 H600 V84 M600 144 V${s.mode==='graphite'?218:160}" fill="none" stroke="${wireCol}" stroke-width="6.5" stroke-linejoin="round"/>
+      ${s.on ? `<path class="${uid}-flow" d="M180 ${s.mode==='graphite'?218:160} V64 H322 M376 64 H458 M524 64 H600 V84 M600 144 V${s.mode==='graphite'?218:160}" fill="none" stroke="#81c784" stroke-width="3.5" stroke-linejoin="round"/>` : ''}
       <!-- DC Battery -->
       <line x1="322" y1="34" x2="322" y2="94" stroke="#111" stroke-width="6"/>
       <line x1="340" y1="48" x2="340" y2="80" stroke="#111" stroke-width="11"/>
@@ -932,18 +1834,19 @@ C['conduct-test'] = el => {
       <g transform="translate(491 72) rotate(${needleAng})"><line x1="0" y1="0" x2="0" y2="-22" stroke="${s.on?'#1b5e20':'#c8001e'}" stroke-width="3.5" stroke-linecap="round"/></g>
       <circle cx="491" cy="72" r="4" fill="#111"/>
       <text x="491" y="114" text-anchor="middle" font-size="18" font-weight="900" fill="${s.on?'#1b5e20':'#555'}">${s.amp}</text>
-      <!-- Light bulb centred right on x=600 wire! -->
+      <!-- Light bulb centred right on x=600 wire -->
       ${rays}
       <circle cx="600" cy="114" r="30" fill="${bulbFill}" stroke="#111" stroke-width="5"/>
       <path d="M584 98 L616 130 M616 98 L584 130" stroke="${filCol}" stroke-width="4.5" stroke-linecap="round"/>
       ${badge}
-      <!-- Substance tag top-left -->
-      <rect x="26" y="24" width="196" height="36" rx="8" fill="#f5f5f5" stroke="#ccc" stroke-width="2"/>
-      <text x="124" y="49" text-anchor="middle" font-size="19" font-weight="800" fill="#333">${s.tag}</text>
+      <!-- Clean unboxed substance subtitle top-left -->
+      <text x="20" y="42" font-size="22" font-weight="900" fill="#111">${s.label}</text>
+      <text x="20" y="68" font-size="18" font-weight="700" fill="#64748b">${s.tag}</text>
       ${body}
-      <!-- Explanation strip -->
-      <rect x="8" y="388" width="784" height="58" rx="14" fill="${bannerBg}" stroke="${bannerBd}" stroke-width="4"/>
-      <text x="400" y="424" text-anchor="middle" font-size="22" font-weight="800" fill="${bannerBd}">${s.why}</text>
+      <!-- Clean left-accent explanation strip (no outer black box) -->
+      <rect x="20" y="382" width="760" height="54" rx="10" fill="${bannerBg}"/>
+      <rect x="20" y="382" width="9" height="54" rx="4" fill="${bannerBd}"/>
+      <text x="44" y="416" font-size="22" font-weight="800" fill="${bannerBd}">${s.why}</text>
     </svg>`;
   };
   $$('.ct-bar button', el).forEach(b => b.onclick = e => { e.stopPropagation(); cur = b.dataset.k; draw(); });

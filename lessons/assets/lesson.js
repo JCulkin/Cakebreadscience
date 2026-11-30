@@ -56,6 +56,45 @@ L.comps.dq = el => {
   draw(el.dataset.seed ? +el.dataset.seed : undefined);
 };
 
+/* ---------- live same-origin interactive lab embed (strips page chrome so /interactive/* renders natively inside a slide) ---------- */
+L.comps['lab-embed'] = el => {
+  const src = el.dataset.src; if (!src) return;
+  const zoom = parseFloat(el.dataset.zoom || '1.18');
+  el.classList.add('nonav');
+  el.style.cssText += ';width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative';
+  const ifr = document.createElement('iframe');
+  ifr.src = src;
+  ifr.title = el.dataset.title || 'Interactive simulation';
+  ifr.style.cssText = 'width:100%;height:100%;border:0;border-radius:14px;background:transparent;display:block;flex:1;min-height:0';
+  ifr.addEventListener('load', () => {
+    try {
+      const doc = ifr.contentDocument; if (!doc || !doc.head) return;
+      const st = doc.createElement('style');
+      st.textContent = `
+        header, .stripes, main > h1, main > .lede, main > .spec-row, .q-card, #cbs-home-link { display: none !important; }
+        html, body { background: transparent !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; height: 100% !important; }
+        body { zoom: ${zoom}; }
+        main.wrap { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; height: 100% !important; display: flex !important; flex-direction: column !important; }
+        .mode-tabs { margin: 0 0 6px !important; flex: none !important; }
+        section.card { flex: 1 !important; min-height: 0 !important; margin: 0 !important; box-shadow: none !important; overflow: hidden !important; border-width: 3px !important; display: flex !important; flex-direction: column !important; }
+        .card-in { padding: 10px 16px !important; flex: 1 !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; }
+        .pathway-strip { margin-bottom: 10px !important; padding: 7px 12px !important; }
+        .lab-grid { flex: 1 !important; min-height: 0 !important; gap: 16px !important; align-items: stretch !important; }
+        .stage-wrap { height: 365px !important; max-height: 365px !important; }
+        .stage-wrap canvas { height: 100% !important; }
+        .ctrl-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; margin-top: 8px !important; gap: 8px !important; }
+        .ctl { padding: 7px 11px !important; }
+        .btn-row { margin-top: 8px !important; }
+      `;
+      doc.head.appendChild(st);
+      // Trigger resize so canvases inside the interactive re-measure at the zoomed slide dimensions
+      setTimeout(() => { try { ifr.contentWindow.dispatchEvent(new Event('resize')); } catch(e){} }, 60);
+    } catch (e) {}
+  });
+  el.innerHTML = '';
+  el.appendChild(ifr);
+};
+
 /* ---------- "practise these points" links, built from the spec chips on the page ---------- */
 function practise(){
   const chk = $('#check'); if(!chk || $('.practise', chk)) return;
