@@ -160,7 +160,7 @@ function deck(){
   function next(){ const p = ps[cur]; if(p.shown < p.max){ p.shown++; apply(p); } else show(cur+1); }
   function prev(){ const p = ps[cur]; if(p.shown > 0){ p.shown--; apply(p); } else show(cur-1); }
   function nextSlide(){ if(cur < ps.length-1){ ps[cur+1].shown = ps[cur+1].max; show(cur+1); } }
-  function prevSlide(){ if(cur > 0){ ps[cur-1].shown = 0; show(cur-1); } }
+  function prevSlide(fullRev){ if(cur > 0){ ps[cur-1].shown = fullRev ? ps[cur-1].max : 0; show(cur-1); } }
   /* overview: grid of every slide, fully revealed; click to jump */
   const ov = $('#overview'), ovGrid = $('.ovgrid', ov); let ovBuilt = false;
   const ovOpen = () => ov.classList.contains('on');
@@ -192,22 +192,25 @@ function deck(){
   const pb = document.createElement('button'); pb.className='pbtn'; pb.textContent='▶ Present'; pb.title='Projector mode'; pb.onclick=enter; document.body.appendChild(pb);
   const hb = $('#hdrPresent'); if(hb) hb.onclick = enter;
   $('#dNext').onclick = next; $('#dPrev').onclick = prev;
-  $('#dNextS').onclick = nextSlide; $('#dPrevS').onclick = prevSlide; $('#dAll').onclick = () => ovOpen() ? ovClose() : overview(); $('#ovClose').onclick = ovClose; $('#dExit').onclick = exit; $('#dFull').onclick = full;
+  $('#dNextS').onclick = nextSlide; $('#dPrevS').onclick = () => prevSlide(false); $('#dAll').onclick = () => ovOpen() ? ovClose() : overview(); $('#ovClose').onclick = ovClose; $('#dExit').onclick = exit; $('#dFull').onclick = full;
   $('#dWarmup').onclick = () => {
     const ex = body.dataset.topic ? '&exclude=' + encodeURIComponent(body.dataset.topic.replace(/^[a-z]/i, c => c.toUpperCase()).replace('/', '')) : '';
     window.open('/quiz/quiz.html?warmup=1' + ex, '_blank');
   };
   const blk = $('#black'); $('#dBlack').onclick = () => blk.classList.toggle('on'); blk.onclick = () => blk.classList.remove('on');
+  let tx = null, ty = null, lastTouchNav = 0;
   stage.addEventListener('click', e => {
+    if(Date.now() - lastTouchNav < 450) return;
     if(e.target.closest('button,input,select,a,canvas,.nonav')) return;
-    const r = stage.getBoundingClientRect(); (e.clientX < r.left + r.width/4) ? prev() : next();
+    const r = stage.getBoundingClientRect();
+    if(e.clientX < r.left + r.width/4) prev(); else next();
   });
   addEventListener('keydown', e => {
     if(!isP() || e.target.closest('textarea,input')) return;
     const v2 = body.dataset.deckUi !== 'v1';
     if(ovOpen()){ if(e.key==='Escape'||e.key==='g'||e.key==='G'){ e.preventDefault(); ovClose(); } return; }
     if(v2 && e.shiftKey && e.key==='ArrowRight'){ e.preventDefault(); nextSlide(); }
-    else if(v2 && e.shiftKey && e.key==='ArrowLeft'){ e.preventDefault(); prevSlide(); }
+    else if(v2 && e.shiftKey && e.key==='ArrowLeft'){ e.preventDefault(); prevSlide(false); }
     else if(v2 && (e.key==='g'||e.key==='G')){ e.preventDefault(); overview(); }
     else if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); next(); }
     else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); prev(); }
@@ -216,14 +219,23 @@ function deck(){
     else if(e.key==='b'||e.key==='B'||e.key==='.') blk.classList.toggle('on');
     else if(e.key==='Home') show(0); else if(e.key==='End') show(ps.length-1);
   });
-  let tx=null; addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
-  addEventListener('touchend', e => { if(!isP()||tx===null) return; const d = e.changedTouches[0].clientX - tx; if(Math.abs(d)>50){ d<0?next():prev(); } tx=null; });
+  addEventListener('touchstart', e => { if(!isP()||ovOpen()||e.touches.length!==1){ tx=ty=null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+  addEventListener('touchend', e => {
+    if(!isP()||ovOpen()||tx===null||!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    tx = ty = null;
+    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2){ lastTouchNav = Date.now(); dx < 0 ? nextSlide() : prevSlide(true); }
+  });
   let mt; addEventListener('mousemove', () => { body.classList.add('mouse'); clearTimeout(mt); mt = setTimeout(()=>body.classList.remove('mouse'), 1500); });
   addEventListener('resize', () => { if(isP()) fit(); if(ovOpen()) ovScale(); });
   deckApi = L.deck = { show, next, prev, nextSlide, prevSlide, overview, enter, exit, count: ps.length, get cur(){ return cur; } };
-  const hStr = location.hash || '', qSlide = new URLSearchParams(location.search).get('slide');
+  const sp = new URLSearchParams(location.search);
+  const hStr = location.hash || '', qSlide = sp.get('slide');
   const hSlide = (hStr.match(/slide=(\d+)/i) || [])[1] || qSlide;
-  if (hSlide && +hSlide >= 1) cur = Math.min(ps.length - 1, +hSlide - 1);
+  if (hSlide && +hSlide >= 1) {
+    cur = Math.min(ps.length - 1, +hSlide - 1);
+    if (sp.get('reveal') === '1' && ps[cur]) ps[cur].shown = ps[cur].max;
+  }
   if (/^#present\b/i.test(hStr) || hSlide) enter();
 }
 

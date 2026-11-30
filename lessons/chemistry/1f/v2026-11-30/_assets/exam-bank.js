@@ -234,8 +234,12 @@
   function renderSlideQuestionView(q, parts, single, stim, svg, tbl, imgSpec) {
     const multi = parts.length > 1;
     const useImg = !svg && !tbl && !!(imgSpec && imgSpec.src);
-    const hasVis = !!(svg || tbl || useImg);
     const tableOnly = !svg && !!tbl;
+    const stackTbl = !!(tableOnly && q.table && q.table.rows && (
+      q.table.rows.length >= 5 ||
+      (q.table.rows.length >= 4 && q.table.rows.some(r => r.some(c => String(c).length > 42)))
+    ));
+    const hasVis = !!(svg || (tbl && !stackTbl) || useImg);
     const qLines = parts.map(p => {
       const lbl = multi ? `<span class="ebq-lbl">(${p.label})</span> ` : '';
       const mk = ` <span class="ebq-mk">[${p.marks}]</span>`;
@@ -250,9 +254,10 @@
       : '';
     return {
       maxStep: 0,
-      html: `<div class="ebq-wrap${hasVis ? ' has-vis' : ''}${tableOnly ? ' tbl-only' : ''}${useImg ? ' has-photo' : ''}">
+      html: `<div class="ebq-wrap${hasVis ? ' has-vis' : ''}${tableOnly && !stackTbl ? ' tbl-only' : ''}${stackTbl ? ' stack-tbl' : ''}${useImg ? ' has-photo' : ''}">
         <div class="ebq-text${listCls}">
           <div class="ebq-stim">${stim}</div>
+          ${stackTbl ? `<div class="ebq-ptbl ebq-stim-tbl">${tbl}</div>` : ''}
           <div class="ebq-qs">${qLines}</div>
         </div>
         ${visCol}
@@ -260,7 +265,7 @@
     };
   }
 
-  function renderSlideAnswerView(q, parts, revealed, showPartLbl, imgSpec) {
+  function renderSlideAnswerView(q, parts, revealed, showPartLbl, imgSpec, svg, tbl, refMode) {
     const multi = parts.length > 1;
     const onCls = revealed ? ' on' : '';
     const rejects = [];
@@ -269,6 +274,29 @@
         if (rejects.length < 2 && !rejects.includes(r)) rejects.push(r);
       });
     });
+
+    const allowRef = refMode !== 'none';
+    const refSvg = allowRef && svg && refMode !== 'table' ? svg : '';
+    const refTbl = allowRef && !refSvg && tbl ? tbl : '';
+    const totalPtsRef = parts.reduce((n, p) => n + p.markScheme.points.length, 0);
+    const refTblWide = !!(refTbl && q.table && (
+      q.table.headers.length >= 4 ||
+      q.table.rows.length >= 5 ||
+      (q.table.rows.length <= 2 && totalPtsRef >= 5) ||
+      q.table.rows.some(r => r.some(c => String(c).length > 36))
+    ));
+    const hasSideImg = !refSvg && !refTbl && !!(imgSpec && imgSpec.src);
+    const hasSide = !!(refSvg || (refTbl && !refTblWide) || hasSideImg);
+    const sideHtml = refSvg
+      ? `<div class="eba-side eba-ref-dg"><div class="eba-ref-box">${refSvg}</div></div>`
+      : (refTbl && !refTblWide)
+      ? `<div class="eba-side eba-ref-tbl"><div class="eba-ref-box eba-ref-box-tbl">${refTbl}</div></div>`
+      : hasSideImg
+      ? `<div class="eba-side">${renderImgFigure(imgSpec, 'eb-photo eba-photo')}</div>`
+      : '';
+    const topRefHtml = (refTbl && refTblWide)
+      ? `<div class="eba-ref-top">${refTbl}</div>`
+      : '';
 
     if (!multi) {
       const p = parts[0];
@@ -283,6 +311,40 @@
       const ruleTxt = (ms.rule || `${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}`) + (ms.ora ? ' · ORA' : '');
       const kicker = isCorms ? `CORMS mark scheme — ${ruleTxt}` : isChain ? `Mark scheme — ${ruleTxt}` : isCalc ? `Worked calculation — ${ruleTxt}` : `Mark scheme — ${ruleTxt}`;
 
+      const trap = rejects.length
+        ? `<div class="eba-trap${onCls}" data-s="${maxStep}"><span class="eba-trap-tag">Watch out — do not allow:</span> ${rejects.map(esc).join('; ')}</div>`
+        : '';
+
+      if (allowRef && p.table && p.table.rows) {
+        const blankRe = /^\s*\(([ivx]+)\)\s*[…\.]+/i;
+        let blankIdx = 0;
+        let blankCount = 0;
+        p.table.rows.forEach(r => r.forEach(c => { if (blankRe.test(String(c))) blankCount++; }));
+        if (blankCount > 0 && blankCount === nPts) {
+          const head = p.table.headers.map(h => `<th>${h}</th>`).join('');
+          const body = p.table.rows.map(r => '<tr>' + r.map(c => {
+            if (blankRe.test(String(c))) {
+              const pt = ms.points[blankIdx++];
+              const st = blankIdx;
+              return `<td class="eba-fill-cell"><span class="eba-fill-ans${onCls}" data-s="${st}">${pt.text} <span class="eba-fill-mk">[1]</span></span></td>`;
+            }
+            return `<td>${c}</td>`;
+          }).join('') + '</tr>').join('');
+          return {
+            maxStep,
+            html: `<div class="eba-wrap eba-fill-wrap">
+              <div class="eba-qbar">
+                <div class="eba-qtxt">${labelPrefix}${p.text}</div>
+                <span class="eba-qmk">[${p.marks}]</span>
+              </div>
+              <div class="eba-kicker${onCls}" data-s="1">${esc(kicker)}</div>
+              <div class="eba-fill-box"><table class="eb-slide-tbl eba-fill-tbl"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+              ${trap}
+            </div>`
+          };
+        }
+      }
+
       const rows = ms.points.map((pt, i) => {
         const st = i + 1;
         const conn = isChain && pt.link && i < nPts - 1
@@ -295,27 +357,22 @@
         </div>${conn}`;
       }).join('');
 
-      const trap = rejects.length
-        ? `<div class="eba-trap${onCls}" data-s="${maxStep}"><span class="eba-trap-tag">Watch out — do not allow:</span> ${rejects.map(esc).join('; ')}</div>`
-        : '';
-
-      const hasSideImg = !!(imgSpec && imgSpec.src);
-      const bodyHtml = hasSideImg
+      const bodyHtml = hasSide
         ? `<div class="eba-body">
             <div class="eba-main">
               <div class="eba-kicker${onCls}" data-s="1">${esc(kicker)}</div>
               <div class="eba-spine${isChain ? ' chain' : ''}">${rows}</div>
               ${trap}
             </div>
-            <div class="eba-side">${renderImgFigure(imgSpec, 'eb-photo eba-photo')}</div>
+            ${sideHtml}
           </div>`
-        : `<div class="eba-kicker${onCls}" data-s="1">${esc(kicker)}</div>
+        : `${topRefHtml}<div class="eba-kicker${onCls}" data-s="1">${esc(kicker)}</div>
           <div class="eba-spine${isChain ? ' chain' : ''}">${rows}</div>
           ${trap}`;
 
       return {
         maxStep,
-        html: `<div class="eba-wrap${dense}${hasSideImg ? ' has-img' : ''}">
+        html: `<div class="eba-wrap${dense}${hasSide ? ' has-img' : ''}${topRefHtml ? ' has-top-ref' : ''}">
           <div class="eba-qbar">
             <div class="eba-qtxt">${labelPrefix}${p.text}</div>
             <span class="eba-qmk">[${p.marks}]</span>
@@ -354,16 +411,25 @@
       ? `<div class="eba-trap${onCls}" data-s="${maxStep}"><span class="eba-trap-tag">Watch out — do not allow:</span> ${rejects.map(esc).join('; ')}</div>`
       : '';
 
+    const mpBody = hasSide
+      ? `<div class="eba-body">
+          <div class="eba-main">
+            <div class="eba-mp-list">${blocks}</div>
+            ${trap}
+          </div>
+          ${sideHtml}
+        </div>`
+      : `${topRefHtml}<div class="eba-mp-list">${blocks}</div>${trap}`;
+
     return {
       maxStep,
-      html: `<div class="eba-wrap eba-multi${dense}">
-        <div class="eba-mp-list">${blocks}</div>
-        ${trap}
+      html: `<div class="eba-wrap eba-multi${dense}${hasSide ? ' has-img' : ''}${topRefHtml ? ' has-top-ref' : ''}">
+        ${mpBody}
       </div>`
     };
   }
 
-  function renderSlideQuestion(q, onlyPart, revealed, hideHd, view, partsFilter, imgSpec) {
+  function renderSlideQuestion(q, onlyPart, revealed, hideHd, view, partsFilter, imgSpec, refMode) {
     let parts = q.parts;
     if (partsFilter && partsFilter.length) {
       parts = q.parts.filter(p => partsFilter.includes(p.label));
@@ -380,7 +446,7 @@
       return renderSlideQuestionView(q, parts, single, stim, svg, tbl, imgSpec);
     }
     if (view === 'answer') {
-      return renderSlideAnswerView(q, parts, revealed, !!(partsFilter && partsFilter.length), imgSpec);
+      return renderSlideAnswerView(q, parts, revealed, !!(partsFilter && partsFilter.length), imgSpec, svg, tbl, refMode || 'auto');
     }
 
     const totMarks = parts.reduce((t, p) => t + p.marks, 0);
@@ -633,6 +699,98 @@
     }
   }
 
+  function widenVerticalIonicSvg(svg) {
+    // Convert tall vertical DG.make('ionic') formation diagrams (atoms above ↓ above ions) into
+    // wide left-to-right (atoms → ions) on Class Slides so every shell/charge renders ~2x larger.
+    const kids = Array.from(svg.children);
+    const arrowIdx = kids.findIndex(k => k.tagName.toLowerCase() === 'path' && /^M[\d.]+\s+[\d.]+v34$/i.test((k.getAttribute('d') || '').trim()));
+    if (arrowIdx < 2 || !kids[arrowIdx + 1]) return;
+    const topGs = kids.slice(0, arrowIdx).filter(k => k.tagName.toLowerCase() === 'g');
+    const rest = kids.slice(arrowIdx + 2);
+    const legIdx = rest.findIndex(k => k.tagName.toLowerCase() === 'g' && /electron/i.test(k.textContent || ''));
+    if (legIdx < 2) return;
+    const botGs = rest.slice(0, legIdx).filter(k => k.tagName.toLowerCase() === 'g');
+    const legG = rest[legIdx];
+    const extraTxt = rest.slice(legIdx + 1);
+    const parseTr = g => {
+      const m = (g.getAttribute('transform') || '').match(/translate\(([-.\d]+)\s+([-.\d]+)\)/);
+      return m ? [parseFloat(m[1]), parseFloat(m[2])] : null;
+    };
+    const topPos = topGs.map(parseTr).filter(Boolean);
+    const botPos = botGs.map(parseTr).filter(Boolean);
+    if (!topPos.length || !botPos.length) return;
+    // Pull left (metal) column closer to right (non-metal) column to eliminate wasted horizontal gap
+    const topMinX = Math.min(...topPos.map(p => p[0]));
+    const topMaxX = Math.max(...topPos.map(p => p[0]));
+    const botMinX = Math.min(...botPos.map(p => p[0]));
+    const botMaxX = Math.max(...botPos.map(p => p[0]));
+    const topPull = (topMaxX - topMinX > 84) ? (topMaxX - topMinX - 76) : 0;
+    const botPull = (botMaxX - botMinX > 98) ? (botMaxX - botMinX - 92) : 0;
+    topGs.forEach((g, i) => {
+      const p = topPos[i];
+      if (p && p[0] <= topMinX + 2 && topPull > 0) {
+        p[0] += topPull;
+        g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
+      }
+    });
+    const topMidY = (Math.min(...topPos.map(p => p[1])) + Math.max(...topPos.map(p => p[1]))) / 2;
+    const botMidY = (Math.min(...botPos.map(p => p[1])) + Math.max(...botPos.map(p => p[1]))) / 2;
+    const dy = topMidY - botMidY;
+    const arrowX = topMaxX + 38;
+    const dx = (arrowX + 38) - (botMinX + botPull - 26);
+    botGs.forEach((g, i) => {
+      const p = botPos[i];
+      if (!p) return;
+      const nx = (p[0] <= botMinX + 2 ? p[0] + botPull : p[0]) + dx;
+      const ny = p[1] + dy;
+      p[0] = nx;
+      p[1] = ny;
+      g.setAttribute('transform', `translate(${nx.toFixed(1)} ${ny.toFixed(1)})`);
+    });
+    kids[arrowIdx].setAttribute('d', `M${arrowX.toFixed(1)} ${topMidY.toFixed(1)}h22`);
+    kids[arrowIdx + 1].setAttribute('d', `M${(arrowX + 30).toFixed(1)} ${topMidY.toFixed(1)}l-10 -6.5v13z`);
+    const allMaxY = Math.max(...topPos.map(p => p[1]), ...botPos.map(p => p[1])) + 60;
+    const totalMidX = (Math.min(...topPos.map(p => p[0])) + Math.max(...botPos.map(p => p[0]))) / 2;
+    legG.setAttribute('transform', `translate(${(totalMidX - 140).toFixed(1)} ${allMaxY.toFixed(1)})`);
+    legG.querySelectorAll('text').forEach(t => t.setAttribute('font-size', '13.5'));
+    extraTxt.forEach(t => {
+      if (t.tagName.toLowerCase() === 'text') {
+        t.setAttribute('x', (totalMidX + 145).toFixed(1));
+        t.setAttribute('y', allMaxY.toFixed(1));
+        t.setAttribute('font-size', '12.5');
+      }
+    });
+  }
+
+  function tightCropSlideSvgs(el, sec) {
+    const run = () => {
+      let pending = false;
+      el.querySelectorAll('.ebq-fig svg, .eba-ref-box svg').forEach(svg => {
+        if (svg.dataset.ebCropped) return;
+        try {
+          if (!svg.dataset.ebWidened) {
+            widenVerticalIonicSvg(svg);
+            svg.dataset.ebWidened = '1';
+          }
+          const bb = svg.getBBox();
+          if (bb && bb.width > 10 && bb.height > 10) {
+            const pad = Math.max(bb.width, bb.height) * 0.035;
+            svg.setAttribute('viewBox', `${(bb.x - pad).toFixed(1)} ${(bb.y - pad).toFixed(1)} ${(bb.width + pad * 2).toFixed(1)} ${(bb.height + pad * 2).toFixed(1)}`);
+            svg.dataset.ebCropped = '1';
+          } else {
+            pending = true;
+          }
+        } catch (e) {}
+      });
+      return !pending;
+    };
+    if (run() || !sec || typeof MutationObserver === 'undefined') return;
+    const obs = new MutationObserver(() => {
+      if (run()) obs.disconnect();
+    });
+    obs.observe(sec, { attributes: true, attributeFilter: ['class'] });
+  }
+
   async function mount(el) {
     ensureCss();
     const id = el.dataset.id;
@@ -662,8 +820,10 @@
           fit: el.dataset.fit || 'cover',
           bg: el.dataset.bg || ''
         } : null;
-        const res = renderSlideQuestion(qs[0], onlyPart, alreadyShown, hideHd, view, partsFilter, imgSpec);
+        const refMode = (el.dataset.ref || 'auto').toLowerCase();
+        const res = renderSlideQuestion(qs[0], onlyPart, alreadyShown, hideHd, view, partsFilter, imgSpec, refMode);
         el.innerHTML = res.html;
+        tightCropSlideSvgs(el, sec);
         if (sec) {
           sec.max = Math.max(sec.max || 0, res.maxStep);
           if (res.maxStep === 0) {

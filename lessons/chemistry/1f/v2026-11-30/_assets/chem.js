@@ -249,21 +249,54 @@ C['formula-builder'] = el => {
 
 /* ====================== giant ionic lattice ====================== */
 C['nacl-lattice'] = el => {
-  const n=+(el.dataset.n||4), s=58, out=[];
-  const P=(x,y,z)=>[ (x-z)*s*0.87, (x+z)*s*0.5 - y*s ];
-  for(let y=0;y<n;y++) for(let z=0;z<n;z++) for(let x=0;x<n;x++) out.push([x,y,z]);
-  out.sort((a,b)=>(a[0]+a[2]-a[1]*0.01)-(b[0]+b[2]-b[1]*0.01) || a[1]-b[1]);
-  let lines='', balls='';
-  const lineOf=(a,b)=>{const p=P(...a),q=P(...b);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`;};
-  for(let y=0;y<n;y++) for(let z=0;z<n;z++) for(let x=0;x<n;x++){ if(x<n-1) lines+=lineOf([x,y,z],[x+1,y,z]); if(y<n-1) lines+=lineOf([x,y,z],[x,y+1,z]); if(z<n-1) lines+=lineOf([x,y,z],[x,y,z+1]); }
-  // draw back-to-front: smaller x+z drawn first, higher y later
-  out.sort((a,b)=>(a[0]+a[2])-(b[0]+b[2]) || a[1]-b[1]);
-  out.forEach(([x,y,z])=>{ const [px,py]=P(x,y,z), na=(x+y+z)%2===0;
-    balls+= na ? `<circle cx="${px}" cy="${py}" r="13" fill="#b04dd8" stroke="#111" stroke-width="1.5"/><text x="${px}" y="${py+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Barlow,Arial,sans-serif">+</text>`
-      : `<circle cx="${px}" cy="${py}" r="21" fill="#2a9d8f" stroke="#111" stroke-width="1.5"/><text x="${px}" y="${py+6}" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Barlow,Arial,sans-serif">−</text>`; });
-  const xs=out.map(p=>P(...p)[0]), ys=out.map(p=>P(...p)[1]);
-  const vb=[Math.min(...xs)-30,Math.min(...ys)-30,Math.max(...xs)-Math.min(...xs)+60,Math.max(...ys)-Math.min(...ys)+60];
-  el.innerHTML=`<svg ${isDeck(el)?'':'style="max-height:340px;width:100%"'} viewBox="${vb.join(' ')}" role="img" aria-label="Giant ionic lattice of sodium chloride: alternating positive sodium ions and negative chloride ions in a cube"><g stroke="#999" stroke-width="2">${lines}</g>${balls}</svg>`;
+  const n=+(el.dataset.n||3), s=118, half=(n-1)/2, uid='lat'+(uidN++);
+  // True 3D rotated perspective (yaw 37 deg, pitch 22 deg) so NO lattice nodes collide in 2D
+  const a=37*Math.PI/180, b=22*Math.PI/180;
+  const ca=Math.cos(a), sa=Math.sin(a), cb=Math.cos(b), sb=Math.sin(b);
+  const proj=(x,y,z)=>{
+    const cx=x-half, cy=y-half, cz=z-half;
+    const x1=cx*ca+cz*sa, z1=-cx*sa+cz*ca;
+    const y2=cy*cb-z1*sb, z2=cy*sb+z1*cb;
+    const persp=7.2/(7.2-z2);
+    return {x:x1*s*persp, y:-y2*s*persp, z:z2, p:persp};
+  };
+  const items=[];
+  for(let y=0;y<n;y++) for(let z=0;z<n;z++) for(let x=0;x<n;x++){
+    const pt=proj(x,y,z), na=(x+y+z)%2===0;
+    items.push({kind:'ball', z:pt.z, pt, na});
+    const addEdge=(nx,ny,nz)=>{
+      const q=proj(nx,ny,nz);
+      items.push({kind:'edge', z:(pt.z+q.z)/2 - 0.05, a:pt, b:q});
+    };
+    if(x<n-1) addEdge(x+1,y,z);
+    if(y<n-1) addEdge(x,y+1,z);
+    if(z<n-1) addEdge(x,y,z+1);
+  }
+  // Painter's algorithm: draw back-to-front (smaller z first)
+  items.sort((u,v)=>u.z-v.z);
+  const zMin=Math.min(...items.map(i=>i.z)), zMax=Math.max(...items.map(i=>i.z));
+  const depthOf=z=>(z-zMin)/((zMax-zMin)||1); // 0=back, 1=front
+  let body='';
+  items.forEach(it=>{
+    const d=depthOf(it.z);
+    if(it.kind==='edge'){
+      const op=(0.32+0.62*d).toFixed(2), sw=(1.7+1.5*d).toFixed(1);
+      body+=`<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#475569" stroke-opacity="${op}" stroke-width="${sw}" stroke-linecap="round"/>`;
+    } else {
+      const r=(it.na?13.5:18.5)*it.pt.p;
+      const op=(0.74+0.26*d).toFixed(2);
+      const fs=(it.na?16:20)*it.pt.p;
+      body+=`<g opacity="${op}"><circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${it.na?'na':'cl'})" stroke="#111" stroke-width="${(1.4+0.7*d).toFixed(1)}"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+fs*0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="900" fill="#fff" font-family="Barlow,Arial,sans-serif">${it.na?'+':'−'}</text></g>`;
+    }
+  });
+  const balls=items.filter(i=>i.kind==='ball');
+  const xs=balls.map(i=>i.pt.x), ys=balls.map(i=>i.pt.y);
+  const minX=Math.min(...xs)-32, maxX=Math.max(...xs)+32, minY=Math.min(...ys)-32, maxY=Math.max(...ys)+32;
+  const legY=maxY+24, midX=(minX+maxX)/2;
+  const vb=[minX, minY, maxX-minX, (legY+22)-minY];
+  const defs=`<defs><radialGradient id="${uid}-na" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="48%" stop-color="#9333ea"/><stop offset="100%" stop-color="#4c1d95"/></radialGradient><radialGradient id="${uid}-cl" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="48%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></radialGradient></defs>`;
+  const leg=`<g font-family="Barlow,Arial,sans-serif" font-size="16" font-weight="800" fill="#111"><circle cx="${(midX-98).toFixed(1)}" cy="${legY.toFixed(1)}" r="10" fill="url(#${uid}-na)" stroke="#111" stroke-width="1.5"/><text x="${(midX-98).toFixed(1)}" y="${(legY+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">+</text><text x="${(midX-81).toFixed(1)}" y="${(legY+5.5).toFixed(1)}">Na⁺ ion</text><circle cx="${(midX+22).toFixed(1)}" cy="${legY.toFixed(1)}" r="12" fill="url(#${uid}-cl)" stroke="#111" stroke-width="1.5"/><text x="${(midX+22).toFixed(1)}" y="${(legY+5.5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">−</text><text x="${(midX+41).toFixed(1)}" y="${(legY+5.5).toFixed(1)}">Cl⁻ ion</text></g>`;
+  el.innerHTML=`<svg ${isDeck(el)?'':'style="max-height:380px;width:100%;display:block"'} viewBox="${vb.map(v=>v.toFixed(1)).join(' ')}" role="img" aria-label="3D giant ionic lattice of sodium chloride: alternating positive purple sodium ions and negative green chloride ions arranged in a regular cube">${defs}${body}${leg}</svg>`;
 };
 
 /* ====================== particle simulations ====================== */
@@ -276,7 +309,7 @@ C['particles'] = el => {
   el.style.position='relative';
   if(controls) el.insertAdjacentHTML('beforeend', `<div class="pbtns" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${['solid','liquid','gas'].map(s=>`<button class="btn" data-st="${s}" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}<span class="chg" style="font-weight:700;color:var(--acc);align-self:center;${deck?'font-size:34px;':'font-size:18px;'}margin-left:8px"></span></div>`);
   const cv=canvasFor(el,W,H), ctx=cv.getContext('2d');
-  if(deck){ cv.style.width='100%'; cv.style.height='auto'; cv.style.border='5px solid #111'; } else { cv.style.border='2px solid #111'; if(controls){ cv.style.maxWidth='440px'; cv.style.margin='0 auto'; } }
+  if(deck){ cv.style.width='100%'; cv.style.height='auto'; cv.style.border='5px solid #111'; } else { cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block'; cv.style.border='2px solid #111'; if(controls){ cv.style.maxWidth='440px'; cv.style.margin='0 auto'; } }
   let state=el.dataset.state||'solid';
   const sites=[]; const ox=(W-cols*2*r)/2+r, oy=H-rows*2*r+r-2;
   for(let j=0;j<rows;j++) for(let i=0;i<cols;i++) sites.push([ox+i*2*r, oy+j*2*r]);
@@ -302,9 +335,12 @@ C['particles'] = el => {
 };
 
 C['diffusion-tube'] = el => {
-  const W=900, H=190, deck=isDeck(el), tube={x0:70,x1:830,y0:60,y1:130};
-  el.insertAdjacentHTML('beforeend', `<div style="display:flex;gap:8px;margin-bottom:8px;align-items:center"><button class="btn go" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">▶ Start</button><button class="btn rs" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Reset</button><span class="msg" style="font-weight:700;color:var(--acc);${deck?'font-size:32px':''}"></span></div>`);
-  const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111';
+  const deck=isDeck(el), W=deck?900:760, H=deck?190:210;
+  const tube=deck ? {x0:70,x1:830,y0:60,y1:130} : {x0:60,x1:700,y0:68,y1:142};
+  el.insertAdjacentHTML('beforeend', `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center"><button type="button" class="btn go" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">▶ Start</button><button type="button" class="btn rs" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Reset</button><span class="msg" style="font-weight:700;color:var(--acc);${deck?'font-size:32px':'font-size:14.5px;flex:1 1 200px'}"></span></div>`);
+  const cv=canvasFor(el,W,H), ctx=cv.getContext('2d');
+  cv.style.border=deck?'5px solid #111':'2px solid #111';
+  cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block';
   let A=[], B=[], ring=[], running=false, t=0;
   const reset=()=>{ A=[];B=[];ring=[];t=0;running=false; $('.msg',el).textContent=''; $('.go',el).textContent='▶ Start'; draw(); };
   const spawn=()=>{ for(let i=0;i<2;i++){ A.push({x:tube.x0+8,y:tube.y0+8+Math.random()*(tube.y1-tube.y0-16)}); B.push({x:tube.x1-8,y:tube.y0+8+Math.random()*(tube.y1-tube.y0-16)}); } };
@@ -316,8 +352,11 @@ C['diffusion-tube'] = el => {
   }
   function draw(){ ctx.clearRect(0,0,W,H); ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#f3f3f3'; ctx.fillRect(tube.x0,tube.y0,tube.x1-tube.x0,tube.y1-tube.y0); ctx.strokeStyle='#111'; ctx.lineWidth=3; ctx.strokeRect(tube.x0,tube.y0,tube.x1-tube.x0,tube.y1-tube.y0);
-    ctx.fillStyle='#ddd'; ctx.fillRect(tube.x0-40,tube.y0-6,40,tube.y1-tube.y0+12); ctx.fillRect(tube.x1,tube.y0-6,40,tube.y1-tube.y0+12);
-    ctx.font='bold 20px Barlow, Arial'; ctx.fillStyle='#111'; ctx.textAlign='left'; ctx.fillText('cotton wool soaked in ammonia, NH₃ (Mr 17)',tube.x0-40,40); ctx.textAlign='right'; ctx.fillText('hydrochloric acid, HCl (Mr 36.5)',tube.x1+40,165);
+    const pad=deck?40:34;
+    ctx.fillStyle='#ddd'; ctx.fillRect(tube.x0-pad,tube.y0-6,pad,tube.y1-tube.y0+12); ctx.fillRect(tube.x1,tube.y0-6,pad,tube.y1-tube.y0+12);
+    ctx.font=deck?'bold 20px Barlow, Arial':'bold 25px Barlow, Arial'; ctx.fillStyle='#111';
+    ctx.textAlign='left'; ctx.fillText(deck?'cotton wool soaked in ammonia, NH₃ (Mr 17)':'cotton wool + ammonia, NH₃ (Mᵣ 17)',tube.x0-pad,deck?40:44);
+    ctx.textAlign='right'; ctx.fillText(deck?'hydrochloric acid, HCl (Mr 36.5)':'cotton wool + HCl (Mᵣ 36.5)',tube.x1+pad,deck?165:186);
     A.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,4,0,7);ctx.fillStyle='#4aa3ff';ctx.fill();});
     B.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,5,0,7);ctx.fillStyle='#e04848';ctx.fill();});
     ring.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,6,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#777';ctx.stroke();});
@@ -364,7 +403,7 @@ C['ion-conduction'] = el => {
   const W=600,H=350, deck=isDeck(el); let state=el.dataset.state||'solid', on=false;
   const bs=deck?'font-size:28px;padding:6px 14px;border-width:4px':'';
   el.insertAdjacentHTML('beforeend', `<div class="ib" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center">${[['solid','Solid'],['molten','Molten'],['aqueous','Dissolved in water']].map(([k,t])=>`<button class="btn st" data-st="${k}" style="${bs}">${t}</button>`).join('')}<button class="btn pw" style="${bs};margin-left:8px">🔋 Connect battery</button></div>`);
-  const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111';
+  const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111'; cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block';
   const box={x0:80,x1:520,y0:70,y1:310};
   const ions=[]; const n=5;
   for(let j=0;j<n;j++) for(let i=0;i<n*2-2;i++){ const plus=(i+j)%2===0; ions.push({q:plus?1:-1,sx:box.x0+70+i*38,sy:box.y0+50+j*38}); }
@@ -495,7 +534,7 @@ C['state-change'] = el => {
   const cv = canvasFor(el, W, H), ctx = cv.getContext('2d');
   cv.style.border = 'none';
   cv.style.background = 'transparent';
-  if(!deck){ cv.style.maxWidth='500px'; cv.style.margin='0 auto'; }
+  if(!deck){ cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block'; cv.style.maxWidth='500px'; cv.style.margin='0 auto'; }
   el.insertAdjacentHTML('beforeend', `<div class="scn" style="text-align:center;font-weight:800;color:var(--acc);margin-top:6px;${deck?'font-size:25px;line-height:1.2':'font-size:15px'}"></div>`);
   let st = cfg.init, tick = 0, curTemp = cfg.temp[st];
   const sites = [], ox = (bx0 + bx1)/2 - (cols - 1)*r, oy = by1 - rows*2*r + r - 3;
@@ -769,7 +808,7 @@ C['state-predictor'] = el => {
 C['bromine-jar'] = el => {
   const W=300,H=420,deck=isDeck(el),r=6,mid=H/2;
   el.insertAdjacentHTML('beforeend',`<div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn go" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Remove the divider</button><button class="btn rs" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Reset</button></div>`);
-  const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111'; if(!deck){cv.style.maxWidth='220px';cv.style.margin='0 auto';cv.style.display='block';}
+  const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111'; cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block'; if(!deck){cv.style.maxWidth='220px';cv.style.margin='0 auto';cv.style.display='block';}
   let P=[], open=false;
   const reset=()=>{ open=false; P=[]; for(let i=0;i<70;i++) P.push({br:true,x:20+Math.random()*(W-40),y:mid+15+Math.random()*(mid-30)}); for(let i=0;i<70;i++) P.push({br:false,x:20+Math.random()*(W-40),y:15+Math.random()*(mid-30)}); P.forEach(p=>{const a=Math.random()*7;p.vx=Math.cos(a)*2.2;p.vy=Math.sin(a)*2.2;}); $('.go',el).disabled=false; };
   $('.go',el).onclick=()=>{open=true;$('.go',el).disabled=true;}; $('.rs',el).onclick=reset; reset();
