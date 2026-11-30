@@ -9,6 +9,7 @@
      worksheets/{biology,chemistry,physics}/(ks4/|ks3/)*.html   the sheet's spec line (class="spec-ref", or "spec points a to b" in the meta description)
      interactive/physics-long-answer/questions-data.js   long answers (`spec: "4.2, 4.3"`)
      interactive/physics-equations/index.html            equations (`spec:'1.4'`)
+     interactive/catalog.json                            standalone topic interactives (`status === "live"`, exact point keys like `B2.10`)
    Output: const SPEC_INDEX = { res: [[kind, title, url], …], pts: { 'B2.27': { s: 'B2b', n: questions, c: cards, r: [res index…] } },
                                 prac: { 'B2.9': 'words of the practical' } } */
 const fs = require('fs'), vm = require('vm'), path = require('path');
@@ -123,19 +124,15 @@ for (const t of lctx.T) for (const q of t.questions) if (q.spec) addRes('long', 
 for (const m of rd('interactive/physics-equations/index.html').matchAll(/\{id:'([^']+)',topic:\d+,spec:'([\d.]+)'[^}]*?title:'([^']+)'/g))
   addRes('eq', `Equation: ${m[3]}`, `/interactive/physics-equations/`, expand('P', m[2]));
 
-/* ---- standalone topic interactives (games & simulations) ---- */
-const GAMES = [
-  ['B', '1.2–1.3, 2.2–2.4', 'What The Cell', '/interactive/cell-game/'],
-  ['B', '1.2–1.4', 'Organisms Game', '/interactive/organisms/game.html'],
-  ['B', '3.14–3.27', 'Genetics Simulator', '/interactive/genetics-game/'],
-  ['B', '4.6–4.8', 'Food Webs', '/interactive/food-webs/'],
-  ['B', '4.7–4.9', 'Ecological Pyramids', '/interactive/ecological-pyramids/'],
-  ['C', '1.14–1.24, 1.37–1.38', 'Elements 1–20', '/interactive/elements-game/'],
-  ['C', '2.44–2.50', 'Chemical Tests', '/interactive/chemical-tests/'],
-  ['C', '2.5–2.8', 'Halogens Lab', '/interactive/halogen_lab_10.html'],
-  ['P', '3.2–3.5', 'Transverse & Longitudinal Waves', '/interactive/waves/']
-];
-for (const [letter, spec, title, url] of GAMES) addRes('game', title, url, expand(letter, spec));
+/* ---- standalone topic interactives (live entries from interactive/catalog.json) ---- */
+const CATALOG = JSON.parse(rd('interactive/catalog.json'));
+for (const item of (CATALOG.standalone || [])) {
+  if (item.status !== 'live' || !item.url) continue;
+  // Use explicit Double Award spec point keys (e.g. "B2.10", "P3.2"); whole-topic tools
+  // (typing-game, physics-equations, physics-long-answer) and Maths items naturally have none here.
+  const keys = [...new Set((item.spec || []).filter(k => /^[BCP]\d+\.\d+$/.test(k) && P[k]))];
+  if (keys.length) addRes('game', item.title, item.url, keys);
+}
 
 /* ---- write ---- */
 const pts = {}; let covered = { quiz: 0, cards: 0, other: 0 };
