@@ -11,25 +11,28 @@
 <link rel="stylesheet" href="/lessons/assets/study.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
-  .alive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
-  @media(max-width:740px){.alive-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:480px){.alive-grid{grid-template-columns:1fr}}
-  .alive-card{background:#fff;border:2px solid #d9d3c5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-  .alive-card img{width:100%;height:142px;object-fit:cover;display:block;border-bottom:1.5px solid #e5dfd2}
-  .alive-card details{padding:10px 12px;flex:1;display:flex;flex-direction:column}
-  .alive-card summary{font-weight:800;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:6px}
-  .alive-card summary::-webkit-details-marker{display:none}
-  .alive-card summary::after{content:"Check ▸";font-size:12.5px;font-weight:700;color:var(--acc);background:#eef7f0;border:1px solid #b9dfc4;padding:2px 8px;border-radius:999px;flex:none}
-  .alive-card details[open] summary::after{content:"Hide ▾"}
-  .alive-ans{margin-top:8px;padding-top:8px;border-top:1px dashed #ddd6c7;font-size:14px;line-height:1.45;color:#222}
-  .alive-tag{display:inline-block;font:800 11.5px/1 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.4px;padding:3px 7px;border-radius:6px;margin-bottom:5px}
-  .alive-tag.yes{background:#e8f5e9;color:#1b5e20}
-  .alive-tag.no{background:#fde8eb;color:#c62828}
   .eq-inline{background:#eef7f0;border:2px solid #1b5e20;border-left:7px solid #1b5e20;border-radius:10px;padding:12px 16px;margin:12px 0;font:700 17px/1.35 'Barlow',Arial,sans-serif;color:#111;text-align:center}
   .eq-inline span{color:#b45309;font-weight:900}
+  .kg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:10px 0 18px}
+  @media(max-width:860px){.kg-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.kg-grid{grid-template-columns:1fr}}
+  .kg-card{background:#fff;border:1.8px solid #d9d3c5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .kg-card img{width:100%;height:126px;object-fit:cover;display:block;border-bottom:1.5px solid #e7e1d5;background:#f4f1ea}
+  .kg-body{padding:9px 11px 11px;font-size:14px;line-height:1.42;color:#222;flex:1}
+  .kg-tag{display:inline-block;font:800 11px/1 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.45px;padding:3px 7px;border-radius:6px;margin-bottom:6px}
+  .kg-tag.ani{background:#fff1e0;color:#9a4408}
+  .kg-tag.pla{background:#e7f5ea;color:#1b5e20}
+  .kg-tag.fun{background:#f3e8f6;color:#6a1b7a}
+  .kg-tag.bac{background:#e3f2fd;color:#0d47a1}
+  .kg-body b{color:#111}
+  .proc-head{display:flex;align-items:baseline;gap:10px;margin:20px 0 6px;padding-bottom:5px;border-bottom:2px solid #e6e0d2}
+  .proc-head:first-of-type{margin-top:12px}
+  .proc-letter{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--acc);color:#fff;font:900 18px/1 'Barlow Condensed',Arial,sans-serif;flex:none}
+  .proc-head h3{margin:0;font-size:20px}
+  .proc-def{margin:4px 0 8px;color:#333;font-size:15.5px}
 </style>
 </head>
-<body class="subj-biology" data-status="draft" data-updated="2026-11-30" data-topic="biology/1a">
+<body class="subj-biology" data-status="draft" data-updated="2026-12-01" data-topic="biology/1a">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -54,30 +57,49 @@
   </ol>
 </details>
 
-<!-- ═══════════ STEP 1: MRS C GREN ═══════════ -->
-<section class="step" id="mrs" data-toc="MRS C GREN">
+<!-- ═══════════ STEP 1: MRS C GREN OVERVIEW ═══════════ -->
+<section class="step" id="overview" data-toc="MRS C GREN">
   <h2>The 8 characteristics: MRS C GREN <span class="spec">1.1</span></h2>
-  <p>Every living organism — whether a microscopic bacterium, a sunflower, a mushroom or a blue whale — carries out the same <b>eight life processes</b>. Remember all eight with the mnemonic <b>MRS C GREN</b>:</p>
+  <p>Every living organism — not just animals, but also <b>plants</b>, <b>fungi</b> and microscopic <b>bacteria</b> — shares the same <b>eight life processes</b>. Remember all eight with <b>MRS C GREN</b>:</p>
+
+  <div class="kg-grid" style="margin-bottom:14px">
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/horse.webp" alt="Galloping horse">
+      <div class="kg-body"><span class="kg-tag ani">Animals</span><br>Multicellular; move from place to place and eat other organisms.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/sunflowers.webp" alt="Sunflowers facing light">
+      <div class="kg-body"><span class="kg-tag pla">Plants</span><br>Fixed in soil, yet they still move parts, sense light, respire and excrete.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/mushrooms.webp" alt="Wild mushrooms growing on forest floor">
+      <div class="kg-body"><span class="kg-tag fun">Fungi</span><br>Mushrooms, moulds and yeast — they grow hyphae, digest food outside and release spores.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/ecoli.webp" alt="Escherichia coli bacteria under microscope">
+      <div class="kg-body"><span class="kg-tag bac">Bacteria</span><br>Single microscopic cells that still carry out all eight life processes on their own!</div>
+    </div>
+  </div>
 
   <div class="mrs">
-    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/horse.webp" alt="Horse running"></span><span class="mrs-txt"><b><span>M</span>ovement</b>An action that changes the position or place of an organism — or part of it (e.g. plant shoots bending towards light).</span></div>
+    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/horse.webp" alt="Horse running"></span><span class="mrs-txt"><b><span>M</span>ovement</b>An action that changes the position or place of an organism — or part of it (e.g. shoots bending, hyphae extending, bacteria swimming).</span></div>
     <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/ducks.webp" alt="Ducks with ducklings"></span><span class="mrs-txt"><b><span>R</span>eproduction</b>Making more organisms of the same kind (sexually or asexually) so the species continues.</span></div>
-    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/sunflowers.webp" alt="Sunflowers turning towards sunlight"></span><span class="mrs-txt"><b><span>S</span>ensitivity</b>Detecting changes in the surroundings (<b>stimuli</b>, such as light, heat or sound) and responding to them.</span></div>
-    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/otter.webp" alt="Sea otter maintaining body warmth in cold water"></span><span class="mrs-txt"><b><span>C</span>ontrol</b>Keeping internal conditions constant (<b>homeostasis</b>), such as body temperature and water content.</span></div>
+    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/sunflowers.webp" alt="Sunflowers turning towards sunlight"></span><span class="mrs-txt"><b><span>S</span>ensitivity</b>Detecting changes in the surroundings (<b>stimuli</b>, such as light, heat, gravity or chemicals) and responding to them.</span></div>
+    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/otter.webp" alt="Sea otter maintaining body warmth in cold water"></span><span class="mrs-txt"><b><span>C</span>ontrol</b>Keeping internal conditions constant (<b>homeostasis</b>), such as body temperature, pH and water content.</span></div>
     <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/germination.webp" alt="Plant seedling growing"></span><span class="mrs-txt"><b><span>G</span>rowth</b>A permanent increase in size and dry mass, and <b>developing</b> (cells becoming more specialised and complex).</span></div>
     <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/yeast-v2.webp" alt="Respiring yeast cells"></span><span class="mrs-txt"><b><span>R</span>espiration</b>Chemical reactions inside cells that <b>release energy</b> from nutrient molecules such as glucose.</span></div>
     <div><span class="mrs-pic"><svg viewBox="0 0 120 120" role="img" aria-label="Excretion: lungs removing CO2 and kidneys removing urea"><rect width="120" height="120" fill="#eef7f0"/><g transform="translate(36 52)"><path d="M-4 -20 q-22 0 -22 34 q0 22 19 20 q7 -1 7 -15Z M4 -20 q22 0 22 34 q0 22 -19 20 q-7 -1 -7 -15Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3"/><line x1="0" y1="-34" x2="0" y2="-12" stroke="#ad1457" stroke-width="4"/></g><g transform="translate(86 58)"><path d="M-8 -18 q-16 0 -16 18 q0 18 16 18 q6 0 6 -8 q-4 -10 0 -20 q0 -8 -6 -8Z M8 -18 q16 0 16 18 q0 18 -16 18 q-6 0 -6 -8 q4 -10 0 -20 q0 -8 6 -8Z" fill="#8d4f3a" stroke="#4e2a1e" stroke-width="2.5"/></g><text x="36" y="106" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="13" font-weight="800" fill="#ad1457">CO₂</text><text x="86" y="106" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="13" font-weight="800" fill="#4e2a1e">urea</text></svg></span><span class="mrs-txt"><b><span>E</span>xcretion</b>Removing toxic <b>waste products of chemical reactions</b> (metabolism) from the organism (e.g. CO<sub>2</sub>, urea).</span></div>
-    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/frog.webp" alt="Frog catching prey"></span><span class="mrs-txt"><b><span>N</span>utrition</b>Taking in or making food (e.g. photosynthesis in plants; eating in animals; absorbing digested food in fungi) for energy and growth.</span></div>
+    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/frog.webp" alt="Frog catching prey"></span><span class="mrs-txt"><b><span>N</span>utrition</b>Taking in or making organic nutrients (photosynthesis in plants; eating in animals; absorbing digested food in fungi and bacteria).</span></div>
   </div>
 
   <div class="exam-tip">
     <div class="callout-tag">Exam tip — Don’t forget the “C”</div>
-    <p style="margin-bottom:0">Older primary-school mnemonics use <i>MRS GREN</i>, but Edexcel IGCSE explicitly includes <b>C — Control of internal conditions</b> (homeostasis, e.g. keeping body temperature and water balance steady).</p>
+    <p style="margin-bottom:0">Primary school teaches <i>MRS GREN</i>, but Edexcel IGCSE requires <b>C — Control of internal conditions</b> (homeostasis). On the next three pages we’ll see how animals, plants, fungi and bacteria each carry out all eight processes.</p>
   </div>
 
   <div class="micro-check">
     <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
-    <div class="mq" data-a="1" data-why="C = Control: keeping internal conditions (such as temperature and water content) constant (homeostasis).">
+    <div class="mq" data-a="1" data-why="C = Control: keeping internal conditions (such as temperature, pH and water content) constant (homeostasis).">
       <div class="mq-stem">1. What does the 'C' in MRS C GREN stand for?</div>
       <div class="mq-opts">
         <button>Circulation</button>
@@ -86,8 +108,90 @@
       </div>
       <div class="mq-fb"></div>
     </div>
-    <div class="mq" data-a="2" data-why="A sunflower stem bending towards sunlight detects a light stimulus (sensitivity) and changes the position of part of the plant (movement).">
-      <div class="mq-stem">2. A plant shoot bends towards a sunny window. Which two characteristics does this best show?</div>
+    <div class="mq" data-a="2" data-why="All living organisms — including animals, plants, fungi and single-celled bacteria — carry out all eight processes of MRS C GREN.">
+      <div class="mq-stem">2. Which living groups carry out ALL EIGHT processes of MRS C GREN?</div>
+      <div class="mq-opts">
+        <button>Animals only</button>
+        <button>Animals and plants, but not fungi or bacteria</button>
+        <button>Animals, plants, fungi and bacteria</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STEP 2: M · R · S ACROSS ALL GROUPS ═══════════ -->
+<section class="step" id="mrs" data-toc="M · R · S">
+  <h2>Movement, Reproduction &amp; Sensitivity <span class="spec">1.1</span></h2>
+  <p>It is easy to picture animals running, having babies and seeing danger — but plants, fungi and bacteria carry out <b>M, R and S</b> too, just in different ways:</p>
+
+  <div class="proc-head"><span class="proc-letter">M</span><h3>Movement</h3></div>
+  <p class="proc-def">An action that changes the <b>position or place</b> of an organism — or <b>part of it</b>. An organism does not need legs to move!</p>
+  <div class="kg-grid">
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/horse.webp" alt="Horse galloping">
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Muscles pull on bones so the whole animal runs, swims or flies to find food and escape predators.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/sunflowers.webp" alt="Sunflowers turning towards the sun">
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Rooted in soil, but <b>parts move</b>: shoots bend towards light, roots grow down and petals open and close.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/mycelium1.webp" alt="White fungal hyphae spreading through substrate">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Fine fungal threads (<b>hyphae</b>) steadily extend and branch outwards through soil or wood towards fresh food.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/cholera-v2.webp" alt="Vibrio cholerae bacterium with flagellum">
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>Many bacteria spin whip-like tails (<b>flagella</b>) like tiny propellers to swim through liquids.</div>
+    </div>
+  </div>
+
+  <div class="proc-head"><span class="proc-letter">R</span><h3>Reproduction</h3></div>
+  <p class="proc-def">Making more organisms of the same kind — either <b>sexually</b> (two parents, gametes fuse) or <b>asexually</b> (one parent makes genetically identical offspring).</p>
+  <div class="kg-grid">
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/ducks.webp" alt="Duck with ducklings">
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Most animals reproduce sexually (sperm fertilises egg) to produce offspring such as ducklings.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/flower-v2.webp" alt="Flowering plant producing pollen">
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Flowers make pollen and ovules to produce <b>seeds</b> (sexual); some plants also spread via runners or bulbs (asexual).</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/mucor-v2.webp" alt="Mucor mould sporangia releasing spores">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Moulds and mushrooms release thousands of microscopic <b>spores</b> into the air; single-celled yeast reproduces by <b>budding</b>.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/ecoli.webp" alt="Dividing E. coli bacteria">
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>A bacterium copies its DNA and splits cleanly into two cells (<b>binary fission</b>) — as fast as every 20 minutes!</div>
+    </div>
+  </div>
+
+  <div class="proc-head"><span class="proc-letter">S</span><h3>Sensitivity (responding to surroundings)</h3></div>
+  <p class="proc-def">Detecting changes in the environment — called <b>stimuli</b> (light, gravity, temperature, touch, chemicals) — and producing a useful response.</p>
+  <div class="kg-grid">
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/frog.webp" alt="Frog spotting and catching prey">
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Sense organs (eyes, ears, skin) and nerves detect prey or danger and trigger fast muscle responses.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/germination.webp" alt="Seedling shoot growing upward and root growing downward">
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Shoots sense <b>light</b> and grow upwards; roots sense <b>gravity</b> and water and grow downwards into soil.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/mushrooms.webp" alt="Mushrooms growing upwards towards light and open air">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Hyphae sense moisture and nutrients to grow towards food; fruiting bodies sense gravity and grow upright so spores disperse.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/bacteria-moving.webp" alt="Bacteria responding to chemical gradient">
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>Surface receptors sense chemical gradients — bacteria swim <b>towards sugars</b> and away from harmful acids.</div>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="A plant shoot detects the direction of sunlight (sensitivity) and changes the position of its stem by bending towards the window (movement).">
+      <div class="mq-stem">1. A houseplant shoot bends towards a sunny window. Which two characteristics does this show?</div>
       <div class="mq-opts">
         <button>Excretion and respiration</button>
         <button>Reproduction and control</button>
@@ -95,150 +199,62 @@
       </div>
       <div class="mq-fb"></div>
     </div>
-  </div>
-</section>
-
-<!-- ═══════════ STEP 2: TWO BIG EXAM TRAPS ═══════════ -->
-<section class="step" id="traps" data-toc="Respiration &amp; excretion">
-  <h2>Two big exam traps: respiration &amp; excretion <span class="spec">1.1</span></h2>
-  <p>Two of the eight life processes are constantly confused with everyday words in IGCSE exams. Learn the exact biological difference for each one:</p>
-
-  <h3>1. Respiration is NOT breathing</h3>
-  <p><b>Respiration</b> is a <b>chemical reaction inside every living cell</b> that breaks down glucose to release energy. Plants, fungi, yeast and bacteria have no lungs and never breathe — yet every single one of them respires 24 hours a day.</p>
-  <div class="eq-inline">glucose + oxygen &nbsp;→&nbsp; carbon dioxide + water &nbsp;<span>(+ energy released)</span></div>
-
-  <div class="grid2">
-    <div class="table-scroll" style="margin:0">
-      <table class="cmp" style="margin:0">
-        <thead><tr><th>Feature</th><th>Respiration</th><th>Breathing</th></tr></thead>
-        <tbody>
-          <tr><th>What is it?</th><td>Chemical reaction releasing energy</td><td>Physical movement of air in/out of lungs</td></tr>
-          <tr><th>Where?</th><td>Inside <b>every living cell</b></td><td>Only in animals with lungs/gills</td></tr>
-          <tr><th>In plants &amp; yeast?</th><td><b>Yes</b> (all living things)</td><td><b>No</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="card" style="padding:10px;display:flex;flex-direction:column;justify-content:center">
-      <div class="mini-figs" style="margin:0">
-        <figure><img decoding="async" loading="lazy" src="img/horse.webp" alt="Horse muscles respiring"><figcaption>Muscle cells respire for movement</figcaption></figure>
-        <figure><img decoding="async" loading="lazy" src="img/yeast-v2.webp" alt="Yeast cells respiring"><figcaption>Yeast &amp; plants respire without lungs</figcaption></figure>
-      </div>
-    </div>
-  </div>
-
-  <h3>2. Excretion is NOT passing faeces (egestion)</h3>
-  <p><b>Excretion</b> removes <b>metabolic waste</b> — toxic substances actually <i>made by chemical reactions inside your cells</i>. Undigested food passing through the gut as faeces was never part of a cell reaction, so removing faeces is called <b>egestion</b>.</p>
-
-  <div class="grid2" style="align-items:center">
-    <figure class="pic" style="margin:0">
-      <svg viewBox="0 0 420 230" style="width:100%;height:auto;display:block;background:#fff;border-radius:8px" role="img" aria-label="Excretion in lungs (carbon dioxide), kidneys (urea in urine) and plant leaves (oxygen and carbon dioxide)" font-family="Barlow,Arial,sans-serif">
-        <g transform="translate(72 52)">
-          <path d="M-9 -8 q-40 0 -40 62 q0 40 36 36 q13 -2 13 -27Z M9 -8 q40 0 40 62 q0 40 -36 36 q-13 -2 -13 -27Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3.5"/>
-          <line x1="0" y1="-34" x2="0" y2="2" stroke="#ad1457" stroke-width="5"/>
-          <text x="0" y="120" text-anchor="middle" font-size="18" font-weight="800" fill="#111">Lungs</text>
-          <text x="0" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#ad1457">CO₂ (from respiration)</text>
-        </g>
-        <g transform="translate(212 82)">
-          <path d="M-26 -38 q-34 0 -34 38 q0 38 34 38 q13 0 13 -17 q-9 -21 0 -42 q0 -17 -13 -17Z M26 -38 q34 0 34 38 q0 38 -34 38 q-13 0 -13 -17 q9 -21 0 -42 q0 -17 13 -17Z" fill="#8d4f3a" stroke="#4e2a1e" stroke-width="3.5"/>
-          <text x="0" y="90" text-anchor="middle" font-size="18" font-weight="800" fill="#111">Kidneys</text>
-          <text x="0" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#4e2a1e">urea (in urine)</text>
-        </g>
-        <g transform="translate(348 82)">
-          <path d="M0 -48 q48 22 0 96 q-48 -74 0 -96Z" fill="#66bb6a" stroke="#1b5e20" stroke-width="3.5"/>
-          <line x1="0" y1="-38" x2="0" y2="48" stroke="#1b5e20" stroke-width="2.5"/>
-          <path d="M20 -10 h30 M20 12 h30" stroke="#1565c0" stroke-width="3.5"/>
-          <text x="0" y="90" text-anchor="middle" font-size="18" font-weight="800" fill="#111">Leaves</text>
-          <text x="0" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#1b5e20">waste O₂ / CO₂</text>
-        </g>
-      </svg>
-      <figcaption>All three remove waste products made by <b>cell reactions</b> (metabolism).</figcaption>
-    </figure>
-    <div class="table-scroll" style="margin:0">
-      <table class="cmp" style="margin:0">
-        <thead><tr><th>Process</th><th>What is removed?</th><th>Made by cells?</th></tr></thead>
-        <tbody>
-          <tr><th><b>Excretion</b></th><td>CO<sub>2</sub> (lungs), urea (kidneys), O<sub>2</sub>/CO<sub>2</sub> (leaves), waste diffusing from jellyfish</td><td><b>Yes</b> (metabolic waste)</td></tr>
-          <tr><th><b>Egestion</b></th><td>Undigested food (faeces)</td><td><b>No</b> (never entered cells)</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="mistake-box">
-    <div class="callout-tag">Examiner warning — Never lose easy marks here</div>
-    <p style="margin-bottom:0">Never write <i>“respiration makes energy”</i> (energy is <b>released</b>, not made!) and never write <i>“plants don’t respire”</i> or <i>“faeces is excreted”</i>.</p>
-  </div>
-
-  <div class="micro-check">
-    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
-    <div class="mq" data-a="0" data-why="Carbon dioxide is produced by cellular respiration inside cells, so removing it through the lungs is excretion (faeces is egestion).">
-      <div class="mq-stem">1. Which of these is a genuine example of EXCRETION?</div>
+    <div class="mq" data-a="0" data-why="Many bacteria swim using whip-like flagella (movement) and steer towards dissolved sugars detected by receptors (sensitivity).">
+      <div class="mq-stem">2. How does a single-celled bacterium show movement and reproduction?</div>
       <div class="mq-opts">
-        <button>Breathing out carbon dioxide produced by respiration</button>
-        <button>Passing undigested plant fibre out as faeces</button>
-        <button>Swallowing food into the stomach</button>
-      </div>
-      <div class="mq-fb"></div>
-    </div>
-    <div class="mq" data-a="2" data-why="Respiration is a chemical reaction inside every living cell that releases energy from glucose — it happens in animals, plants, fungi and bacteria.">
-      <div class="mq-stem">2. Which statement about respiration is TRUE?</div>
-      <div class="mq-opts">
-        <button>Respiration is another word for breathing air into lungs</button>
-        <button>Plants photosynthesise instead of respiring</button>
-        <button>Every living cell respires to release energy from nutrients</button>
+        <button>Swimming with flagella and splitting into two cells (binary fission)</button>
+        <button>Using muscles to crawl and laying eggs</button>
+        <button>Bacteria cannot move or reproduce</button>
       </div>
       <div class="mq-fb"></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ STEP 3: ALIVE OR NOT? & APPLYING MRS C GREN ═══════════ -->
-<section class="step" id="alive" data-toc="Alive or not?">
-  <h2>Tricky cases: alive or not? <span class="spec">1.1</span></h2>
-  <p>An organism must carry out <b>all eight</b> processes of MRS C GREN (at least as a species, or once conditions are right) to be classed as living. Tap each tricky example below to test your reasoning:</p>
+<!-- ═══════════ STEP 3: C · G ACROSS ALL GROUPS ═══════════ -->
+<section class="step" id="cg" data-toc="C · G">
+  <h2>Control &amp; Growth <span class="spec">1.1</span></h2>
+  <p>Inside every living cell, enzymes only work properly if internal conditions stay steady — and every living organism increases in size and complexity during its life:</p>
 
-  <div class="alive-grid">
-    <div class="alive-card">
-      <img decoding="async" loading="lazy" src="img/fire.webp" alt="Campfire flames">
-      <details>
-        <summary>🔥 Fire</summary>
-        <div class="alive-ans"><span class="alive-tag no">Not living</span><br>Flickers, spreads and uses oxygen/wood — but has <b>no cells</b>, cannot control internal conditions (<b>C</b>), and cannot reproduce biologically.</div>
-      </details>
+  <div class="proc-head"><span class="proc-letter">C</span><h3>Control of internal conditions (homeostasis)</h3></div>
+  <p class="proc-def">Keeping internal conditions — such as <b>temperature</b>, <b>water content</b>, <b>pH</b> and <b>ion concentration</b> — within safe limits despite changes outside.</p>
+  <div class="kg-grid">
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/otter.webp" alt="Sea otter keeping warm in icy water">
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Mammals keep body temperature steady (sweating, shivering, thick fur) and kidneys regulate water in the blood.</div>
     </div>
-    <div class="alive-card">
-      <img decoding="async" loading="lazy" src="img/mule-v2.webp" alt="A mule" style="object-position:85% 40%">
-      <details>
-        <summary>🐴 A mule</summary>
-        <div class="alive-ans"><span class="alive-tag yes">Living</span><br>Mules are sterile individuals, so they can’t produce offspring — but they are made of living cells carrying out every other process of MRS C GREN.</div>
-      </details>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/ferns.webp" alt="Green fern leaves regulating water loss">
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Guard cells open and close leaf pores (<b>stomata</b>) to prevent excess water loss and keep cells firm (turgid).</div>
     </div>
-    <div class="alive-card">
-      <img decoding="async" loading="lazy" src="img/bees-v2.webp" alt="Worker bees on honeycomb">
-      <details>
-        <summary>🐝 Worker bees</summary>
-        <div class="alive-ans"><span class="alive-tag yes">Living</span><br>Individual worker bees don’t reproduce (the queen does for the colony), yet every bee moves, respires, excretes, senses and obtains nutrition.</div>
-      </details>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/yeast-v2.webp" alt="Yeast cells regulating internal pH and water">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Fungal cells pump ions across their cell membrane to keep internal <b>pH and water balance</b> steady for enzymes.</div>
     </div>
-    <div class="alive-card">
-      <img decoding="async" loading="lazy" src="img/chrysalis-v2.webp" alt="Butterfly chrysalis">
-      <details>
-        <summary>🦋 A chrysalis</summary>
-        <div class="alive-ans"><span class="alive-tag yes">Living</span><br>Looks completely still outside, but inside its cells are actively respiring, growing and <b>developing</b> into an adult butterfly.</div>
-      </details>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/ecoli.webp" alt="Bacteria controlling cell membrane transport">
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>The cell membrane controls which ions and molecules enter or leave, and bacteria switch genes on or off to cope with stress.</div>
     </div>
-    <div class="alive-card">
-      <img decoding="async" loading="lazy" src="img/seed-v2.webp" alt="Dry dormant plant seeds">
-      <details>
-        <summary>🌱 Dry seeds</summary>
-        <div class="alive-ans"><span class="alive-tag yes">Living (dormant)</span><br>Made of living embryo cells respiring very slowly. Add water and warmth and they germinate, grow, sense gravity/light and reproduce.</div>
-      </details>
+  </div>
+
+  <div class="proc-head"><span class="proc-letter">G</span><h3>Growth &amp; development</h3></div>
+  <p class="proc-def"><b>Growth</b> is a permanent increase in <b>size and dry mass</b> (more cells or bigger cells). <b>Development</b> means cells becoming more specialised and complex.</p>
+  <div class="kg-grid">
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/humans.webp" alt="Humans growing from child to adult">
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>One fertilised egg divides into trillions of specialised cells (muscle, nerve, blood) as a baby grows and develops into an adult.</div>
     </div>
-    <div class="alive-card">
-      <img decoding="async" loading="lazy" src="img/foetus-v2.webp" alt="Developing foetus">
-      <details>
-        <summary>👶 A foetus</summary>
-        <div class="alive-ans"><span class="alive-tag yes">Living</span><br>Made of dividing human cells that respire, excrete waste (via the placenta), move, sense stimuli, grow and develop rapidly.</div>
-      </details>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/oak.webp" alt="Mature oak tree grown from an acorn">
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>A tiny seed divides and elongates over years to develop specialised roots, woody trunk, branches and leaves.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/mycelium1.webp" alt="Branching fungal mycelium growing">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>A microscopic spore grows into a spreading network of hyphae (<b>mycelium</b>), then develops mushrooms to release new spores.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/bacteria-green.webp" alt="Rod-shaped bacteria enlarging before division">
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>Even single-celled bacteria grow: each daughter cell builds new cytoplasm and cell wall until it reaches full size.</div>
     </div>
   </div>
 
@@ -268,7 +284,7 @@
         </div>
         <figure class="pic" style="margin:0">
           <img decoding="async" loading="lazy" src="img/desert-fox.webp" alt="Fennec desert fox in arid sand dunes">
-          <figcaption>Desert fox — try the full 4-mark exam question on the next page!</figcaption>
+          <figcaption>Desert fox — try the full exam question on Page 5!</figcaption>
         </figure>
       </div>
     </details>
@@ -276,37 +292,182 @@
 
   <div class="micro-check">
     <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
-    <div class="mq" data-a="1" data-why="A dry seed is dormant: it is made of living cells that respire slowly and will grow and develop once water and warmth are available.">
-      <div class="mq-stem">1. Why is a dry plant seed still classed as LIVING?</div>
+    <div class="mq" data-a="1" data-why="Closing stomata stops excess water loss so the plant controls its internal water content (homeostasis).">
+      <div class="mq-stem">1. On a hot, dry day a plant closes the tiny pores (stomata) in its leaves to stop wilting. Which characteristic is this?</div>
       <div class="mq-opts">
-        <button>Because it can be blown across the ground by the wind</button>
-        <button>It contains living cells that respire slowly and can germinate and grow</button>
-        <button>Because it looks smooth like a stone</button>
+        <button>Reproduction</button>
+        <button>Control of internal conditions (water balance)</button>
+        <button>Excretion of urea</button>
       </div>
       <div class="mq-fb"></div>
     </div>
-    <div class="mq" data-a="2" data-why="Fire has no cells, does not carry out controlled cellular respiration or homeostasis, and cannot reproduce biologically.">
-      <div class="mq-stem">2. A flame moves, grows bigger and uses oxygen. Why is fire NOT living?</div>
+    <div class="mq" data-a="0" data-why="Growth is a permanent increase in size and dry mass — even a single-celled bacterium enlarges by building new cytoplasm before dividing.">
+      <div class="mq-stem">2. How does a single-celled bacterium show GROWTH?</div>
       <div class="mq-opts">
-        <button>Because it is too hot to touch</button>
-        <button>Because it is not green</button>
-        <button>It is not made of cells and does not control internal conditions or reproduce biologically</button>
+        <button>It absorbs nutrients and permanently increases in cell size and dry mass before dividing</button>
+        <button>It grows roots and leaves</button>
+        <button>Single-celled organisms cannot grow</button>
       </div>
       <div class="mq-fb"></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ STEP 4: SUMMARY & END-OF-TOPIC TEST ═══════════ -->
+<!-- ═══════════ STEP 4: R · E · N ACROSS ALL GROUPS & EXAM TRAPS ═══════════ -->
+<section class="step" id="ren" data-toc="R · E · N">
+  <h2>Respiration, Excretion &amp; Nutrition <span class="spec">1.1</span></h2>
+  <p>These last three processes power every cell, clear out toxic waste, and supply raw materials — and two of them contain the biggest exam traps in Biology 1a:</p>
+
+  <div class="proc-head"><span class="proc-letter">R</span><h3>Respiration (NOT breathing!)</h3></div>
+  <p class="proc-def"><b>Respiration</b> is a <b>chemical reaction inside every living cell</b> that breaks down glucose to <b>release energy</b>. Plants, fungi and bacteria have no lungs and never breathe — yet every one of them respires 24 hours a day.</p>
+  <div class="eq-inline">glucose + oxygen &nbsp;→&nbsp; carbon dioxide + water &nbsp;<span>(+ energy released)</span></div>
+
+  <div class="table-scroll" style="margin:10px 0 12px">
+    <table class="cmp" style="margin:0">
+      <thead><tr><th>Feature</th><th>Respiration</th><th>Breathing</th></tr></thead>
+      <tbody>
+        <tr><th>What is it?</th><td>Chemical reaction releasing energy from glucose</td><td>Physical movement of air in and out of lungs</td></tr>
+        <tr><th>Where?</th><td>Inside <b>every living cell</b></td><td>Only in animals with lungs or gills</td></tr>
+        <tr><th>In plants, fungi &amp; bacteria?</th><td><b>Yes</b> — all living organisms respire</td><td><b>No</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kg-grid">
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/horse.webp" alt="Horse muscles respiring">
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Muscle cells respire glucose with oxygen to release energy for running and keeping warm.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/sunflowers.webp" alt="Sunflowers respiring day and night">
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Plant cells respire <b>day and night</b> — using glucose made earlier by photosynthesis to power growth.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/yeast-v2.webp" alt="Yeast cells respiring">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Yeast respires aerobically, or anaerobically without oxygen — releasing CO<sub>2</sub> gas that makes bread rise!</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/lactobacillus.webp" alt="Lactobacillus bacteria used to make yoghurt">
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br><i>Lactobacillus</i> bacteria respire milk sugars anaerobically into lactic acid to turn milk into yoghurt.</div>
+    </div>
+  </div>
+
+  <div class="proc-head"><span class="proc-letter">E</span><h3>Excretion (NOT passing faeces!)</h3></div>
+  <p class="proc-def"><b>Excretion</b> removes <b>metabolic waste</b> — toxic substances actually <i>made by chemical reactions inside cells</i>. Undigested food leaving the gut as faeces was never part of a cell reaction, so that is <b>egestion</b>.</p>
+
+  <div class="grid2" style="align-items:center;margin-bottom:12px">
+    <figure class="pic" style="margin:0">
+      <svg viewBox="0 0 420 230" style="width:100%;height:auto;display:block;background:#fff;border-radius:8px" role="img" aria-label="Excretion in lungs (carbon dioxide), kidneys (urea in urine) and plant leaves (oxygen and carbon dioxide)" font-family="Barlow,Arial,sans-serif">
+        <g transform="translate(72 52)">
+          <path d="M-9 -8 q-40 0 -40 62 q0 40 36 36 q13 -2 13 -27Z M9 -8 q40 0 40 62 q0 40 -36 36 q-13 -2 -13 -27Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3.5"/>
+          <line x1="0" y1="-34" x2="0" y2="2" stroke="#ad1457" stroke-width="5"/>
+          <text x="0" y="120" text-anchor="middle" font-size="18" font-weight="800" fill="#111">Lungs</text>
+          <text x="0" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#ad1457">CO₂ (from respiration)</text>
+        </g>
+        <g transform="translate(212 82)">
+          <path d="M-26 -38 q-34 0 -34 38 q0 38 34 38 q13 0 13 -17 q-9 -21 0 -42 q0 -17 -13 -17Z M26 -38 q34 0 34 38 q0 38 -34 38 q-13 0 -13 -17 q9 -21 0 -42 q0 -17 13 -17Z" fill="#8d4f3a" stroke="#4e2a1e" stroke-width="3.5"/>
+          <text x="0" y="90" text-anchor="middle" font-size="18" font-weight="800" fill="#111">Kidneys</text>
+          <text x="0" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#4e2a1e">urea (in urine)</text>
+        </g>
+        <g transform="translate(348 82)">
+          <path d="M0 -48 q48 22 0 96 q-48 -74 0 -96Z" fill="#66bb6a" stroke="#1b5e20" stroke-width="3.5"/>
+          <line x1="0" y1="-38" x2="0" y2="48" stroke="#1b5e20" stroke-width="2.5"/>
+          <path d="M20 -10 h30 M20 12 h30" stroke="#1565c0" stroke-width="3.5"/>
+          <text x="0" y="90" text-anchor="middle" font-size="18" font-weight="800" fill="#111">Leaves</text>
+          <text x="0" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#1b5e20">waste O₂ / CO₂</text>
+        </g>
+      </svg>
+      <figcaption>All three remove waste products made by <b>cell reactions</b> (metabolism).</figcaption>
+    </figure>
+    <div class="table-scroll" style="margin:0">
+      <table class="cmp" style="margin:0">
+        <thead><tr><th>Process</th><th>What is removed?</th><th>Made by cells?</th></tr></thead>
+        <tbody>
+          <tr><th><b>Excretion</b></th><td>CO<sub>2</sub> (lungs/leaves/microbes), urea (kidneys), excess O<sub>2</sub> (leaves)</td><td><b>Yes</b> (metabolic waste)</td></tr>
+          <tr><th><b>Egestion</b></th><td>Undigested food (faeces)</td><td><b>No</b> (never entered cells)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kg-grid">
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/jellyfish-v2.webp" alt="Jellyfish releasing metabolic waste into seawater">
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Mammals excrete CO<sub>2</sub> (lungs) and urea (kidneys); simple animals like jellyfish let waste diffuse straight into seawater.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/ferns.webp" alt="Plant leaves excreting waste gases through stomata">
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Leaves excrete waste <b>oxygen</b> from photosynthesis (in daylight) and <b>carbon dioxide</b> from respiration via stomata.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/yeast-v2.webp" alt="Yeast excreting carbon dioxide and ethanol">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Metabolic waste such as CO<sub>2</sub> (and ethanol during fermentation) diffuses out across the cell membrane and wall.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/bacteria-green.webp" alt="Bacteria excreting metabolic waste by diffusion">
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>Bacteria have no organs — metabolic waste products (like CO<sub>2</sub> or lactic acid) simply <b>diffuse out</b> across the cell membrane.</div>
+    </div>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Never lose easy marks here</div>
+    <p style="margin-bottom:0">Never write <i>“respiration makes energy”</i> (energy is <b>released</b>, not made!), never write <i>“plants don’t respire”</i>, and never write <i>“faeces is excreted”</i> (that is <b>egestion</b>).</p>
+  </div>
+
+  <div class="proc-head"><span class="proc-letter">N</span><h3>Nutrition</h3></div>
+  <p class="proc-def">Obtaining or making organic nutrients (like glucose, proteins and fats) needed for <b>energy, growth and repair</b>.</p>
+  <div class="kg-grid">
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/elephant.webp" alt="Elephant eating plants">
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Animals cannot make their own food — they <b>eat</b> plants or other animals and digest food inside a gut.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/sunflowers.webp" alt="Green leaves photosynthesising in sunlight">
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Green plants make their own glucose by <b>photosynthesis</b> using sunlight, CO<sub>2</sub> and water in chloroplasts.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/fungus-digestion.webp" alt="Fungus digesting dead organic matter">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br><b>Saprotrophic nutrition:</b> hyphae secrete digestive enzymes <i>outside</i> onto dead matter, then absorb the dissolved food.</div>
+    </div>
+    <div class="kg-card">
+      <img decoding="async" loading="lazy" src="img/ecoli.webp" alt="Bacteria absorbing nutrients across cell membrane">
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>Most bacteria absorb nutrients directly from their surroundings (some decompose dead organisms; a few photosynthesise).</div>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="Carbon dioxide is produced by cellular respiration inside cells, so removing it is excretion (passing undigested faeces is egestion).">
+      <div class="mq-stem">1. Which of these is a genuine example of EXCRETION?</div>
+      <div class="mq-opts">
+        <button>Removing carbon dioxide produced by respiration inside cells</button>
+        <button>Passing undigested plant fibre out as faeces</button>
+        <button>Swallowing food into the stomach</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="Fungi carry out saprotrophic nutrition: they secrete digestive enzymes onto dead organic matter outside their body and absorb the broken-down products.">
+      <div class="mq-stem">2. How do fungi such as mushrooms and moulds obtain NUTRITION?</div>
+      <div class="mq-opts">
+        <button>By photosynthesis in chloroplasts</button>
+        <button>By secreting enzymes onto food outside the body and absorbing the products</button>
+        <button>By swallowing food into a stomach</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STEP 5: SUMMARY & END-OF-TOPIC TEST ═══════════ -->
 <section class="step" id="check" data-toc="Summary &amp; test">
   <h2>Summary &amp; end-of-topic test</h2>
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li><b>MRS C GREN:</b> all living organisms <b>M</b>ove, <b>R</b>eproduce, <b>S</b>ense stimuli, <b>C</b>ontrol internal conditions, <b>G</b>row &amp; develop, <b>R</b>espire, <b>E</b>xcrete metabolic waste and obtain <b>N</b>utrition.</li>
-      <li><b>Respiration ≠ breathing:</b> respiration is a chemical reaction inside every living cell that releases energy (plants, fungi and bacteria all respire without breathing).</li>
-      <li><b>Excretion ≠ egestion:</b> excretion removes toxic metabolic waste made by cell reactions (CO<sub>2</sub>, urea); passing undigested faeces is egestion.</li>
-      <li><b>Exam technique:</b> when asked why an organism is living, always pair a <b>specific clue or behaviour</b> with a <b>named MRS C GREN characteristic</b>.</li>
+      <li><b>MRS C GREN across all life:</b> animals, plants, fungi and bacteria ALL <b>M</b>ove, <b>R</b>eproduce, <b>S</b>ense stimuli, <b>C</b>ontrol internal conditions, <b>G</b>row &amp; develop, <b>R</b>espire, <b>E</b>xcrete metabolic waste and obtain <b>N</b>utrition.</li>
+      <li><b>Different methods, same 8 processes:</b> plants bend shoots and photosynthesise; fungi extend hyphae, release spores and feed saprotrophically; bacteria swim with flagella, split by binary fission and diffuse waste across their cell membrane.</li>
+      <li><b>Respiration ≠ breathing &amp; Excretion ≠ egestion:</b> respiration releases energy inside every cell; excretion removes metabolic waste made by cells (CO<sub>2</sub>, urea), whereas faeces is egestion.</li>
+      <li><b>Exam technique:</b> when asked why an organism is living, always pair a <b>specific clue from the question</b> with a <b>named MRS C GREN characteristic</b>.</li>
     </ul>
   </div>
   <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
@@ -332,12 +493,12 @@
 </main>
 
 <div id="qsrc">
-  <div class="q" data-type="mc" data-a="1" data-why="All living organisms carry out MRS C GREN (including respiration), but NOT all breathe — plants, fungi and bacteria respire without breathing."><p>Which of these is <b>not</b> one of the characteristics of all living organisms?</p><ol><li>Excretion</li><li>Breathing</li><li>Sensitivity</li><li>Nutrition</li></ol></div>
-  <div class="q" data-type="mc" data-a="2" data-why="C = Control (homeostasis): keeping internal conditions such as body temperature and water content constant."><p>What does the <b>C</b> in MRS C GREN stand for?</p><ol><li>Circulation</li><li>Cell division</li><li>Control of internal conditions</li><li>Chloroplasts</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="All living organisms carry out MRS C GREN (including respiration), but NOT all breathe — plants, fungi and bacteria respire without lungs."><p>Which of these is <b>not</b> one of the characteristics of all living organisms?</p><ol><li>Excretion</li><li>Breathing</li><li>Sensitivity</li><li>Nutrition</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="C = Control (homeostasis): keeping internal conditions such as body temperature, pH and water content constant."><p>What does the <b>C</b> in MRS C GREN stand for?</p><ol><li>Circulation</li><li>Cell division</li><li>Control of internal conditions</li><li>Chloroplasts</li></ol></div>
   <div class="q" data-type="mc" data-a="0" data-why="Excretion removes toxic waste made by chemical reactions inside cells (like CO₂ or urea). Passing undigested faeces is egestion."><p>Which of these is an example of <b>excretion</b>?</p><ol><li>Removing carbon dioxide made by respiration</li><li>Passing undigested food out as faeces</li><li>Absorbing sunlight in a leaf</li><li>Eating food for growth</li></ol></div>
-  <div class="q" data-type="mc" data-a="3" data-why="Respiration is the chemical reaction inside every living cell that releases energy from glucose — never confuse it with breathing!"><p>What is <b>respiration</b>?</p><ol><li>Breathing air in and out of lungs</li><li>Making glucose using light energy</li><li>Removing urea in urine</li><li>Chemical reactions in cells that release energy from nutrients</li></ol></div>
-  <div class="q" data-type="mc" data-a="1" data-why="A dormant seed is made of living cells that respire very slowly and carry out all eight processes of MRS C GREN once it germinates."><p>Why is a dry, dormant plant seed still classed as <b>living</b>?</p><ol><li>Because it moves quickly across the soil</li><li>It is made of living cells that respire slowly and will grow when conditions are right</li><li>Because it looks like a stone</li><li>Because it can burn in a fire</li></ol></div>
-  <div class="q" data-type="mc" data-a="2" data-why="Jellyfish releasing sperm and eggs (or cloning themselves) is reproduction — producing more organisms of the same kind."><p>Some jellyfish can clone themselves to make new jellyfish. Which life process does this demonstrate?</p><ol><li>Excretion</li><li>Control</li><li>Reproduction</li><li>Nutrition</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="Respiration is the chemical reaction inside every living cell that releases energy from glucose — it happens in animals, plants, fungi and bacteria!"><p>What is <b>respiration</b>?</p><ol><li>Breathing air in and out of lungs</li><li>Making glucose using light energy</li><li>Removing urea in urine</li><li>Chemical reactions in cells that release energy from nutrients</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Fungi secrete digestive enzymes onto dead organic matter outside their hyphae and absorb the dissolved nutrients (saprotrophic nutrition)."><p>How do fungi such as moulds and mushrooms carry out <b>nutrition</b>?</p><ol><li>By photosynthesis in green leaves</li><li>By secreting enzymes onto dead matter outside their body and absorbing the products</li><li>By chewing food with teeth</li><li>Fungi do not need nutrition</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Bacteria copy their DNA and split into two cells (binary fission) — a fast form of asexual reproduction."><p>A single bacterium copies its DNA and splits into two new bacteria every 20 minutes. Which life process does this demonstrate?</p><ol><li>Excretion</li><li>Control</li><li>Reproduction</li><li>Sensitivity</li></ol></div>
 </div>
 
 <script src="/js/diagrams.js"></script>

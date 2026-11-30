@@ -719,27 +719,45 @@
     const topPos = topGs.map(parseTr).filter(Boolean);
     const botPos = botGs.map(parseTr).filter(Boolean);
     if (!topPos.length || !botPos.length) return;
+    // Pull left (metal) column closer to right (non-metal) column to eliminate wasted horizontal gap
+    const topMinX = Math.min(...topPos.map(p => p[0]));
     const topMaxX = Math.max(...topPos.map(p => p[0]));
     const botMinX = Math.min(...botPos.map(p => p[0]));
+    const botMaxX = Math.max(...botPos.map(p => p[0]));
+    const topPull = (topMaxX - topMinX > 84) ? (topMaxX - topMinX - 76) : 0;
+    const botPull = (botMaxX - botMinX > 98) ? (botMaxX - botMinX - 92) : 0;
+    topGs.forEach((g, i) => {
+      const p = topPos[i];
+      if (p && p[0] <= topMinX + 2 && topPull > 0) {
+        p[0] += topPull;
+        g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
+      }
+    });
     const topMidY = (Math.min(...topPos.map(p => p[1])) + Math.max(...topPos.map(p => p[1]))) / 2;
     const botMidY = (Math.min(...botPos.map(p => p[1])) + Math.max(...botPos.map(p => p[1]))) / 2;
     const dy = topMidY - botMidY;
-    const arrowX = topMaxX + 58;
-    const dx = (arrowX + 64) - (botMinX - 42);
+    const arrowX = topMaxX + 38;
+    const dx = (arrowX + 38) - (botMinX + botPull - 26);
     botGs.forEach((g, i) => {
       const p = botPos[i];
-      if (p) g.setAttribute('transform', `translate(${(p[0] + dx).toFixed(1)} ${(p[1] + dy).toFixed(1)})`);
+      if (!p) return;
+      const nx = (p[0] <= botMinX + 2 ? p[0] + botPull : p[0]) + dx;
+      const ny = p[1] + dy;
+      p[0] = nx;
+      p[1] = ny;
+      g.setAttribute('transform', `translate(${nx.toFixed(1)} ${ny.toFixed(1)})`);
     });
-    kids[arrowIdx].setAttribute('d', `M${arrowX.toFixed(1)} ${topMidY.toFixed(1)}h36`);
-    kids[arrowIdx + 1].setAttribute('d', `M${(arrowX + 44).toFixed(1)} ${topMidY.toFixed(1)}l-11 -7v14z`);
-    const allMaxY = Math.max(...topPos.map(p => p[1]), ...botPos.map(p => p[1] + dy)) + 74;
-    const totalMidX = (Math.min(...topPos.map(p => p[0])) + Math.max(...botPos.map(p => p[0] + dx))) / 2;
-    legG.setAttribute('transform', `translate(${(totalMidX - 110).toFixed(1)} ${allMaxY.toFixed(1)})`);
+    kids[arrowIdx].setAttribute('d', `M${arrowX.toFixed(1)} ${topMidY.toFixed(1)}h22`);
+    kids[arrowIdx + 1].setAttribute('d', `M${(arrowX + 30).toFixed(1)} ${topMidY.toFixed(1)}l-10 -6.5v13z`);
+    const allMaxY = Math.max(...topPos.map(p => p[1]), ...botPos.map(p => p[1])) + 60;
+    const totalMidX = (Math.min(...topPos.map(p => p[0])) + Math.max(...botPos.map(p => p[0]))) / 2;
+    legG.setAttribute('transform', `translate(${(totalMidX - 140).toFixed(1)} ${allMaxY.toFixed(1)})`);
+    legG.querySelectorAll('text').forEach(t => t.setAttribute('font-size', '13.5'));
     extraTxt.forEach(t => {
       if (t.tagName.toLowerCase() === 'text') {
-        t.setAttribute('x', (totalMidX + 165).toFixed(1));
+        t.setAttribute('x', (totalMidX + 145).toFixed(1));
         t.setAttribute('y', allMaxY.toFixed(1));
-        t.setAttribute('font-size', '11');
+        t.setAttribute('font-size', '12.5');
       }
     });
   }
@@ -790,7 +808,10 @@
 
     try {
       const data = await loadTopic(topic);
-      const qs = id ? data.questions.filter(q => q.id === id) : data.questions;
+      const idsFilter = el.dataset.ids ? el.dataset.ids.split(',').map(s => s.trim()).filter(Boolean) : null;
+      const qs = id ? data.questions.filter(q => q.id === id)
+        : idsFilter ? idsFilter.map(k => data.questions.find(q => q.id === k)).filter(Boolean)
+        : data.questions;
       if (!qs.length) { el.textContent = 'Exam question not found: ' + (id || topic); return; }
       if (onSlide) {
         const pre = el.querySelector('[data-s="1"]');
