@@ -38,7 +38,7 @@
 
   /* Free taster patterns */
   var OPEN_EXACT = new Set([
-    '/', '/404.html', '/test.html', '/recipes.html', '/how-to-use/', '/how-to-use/science-of-learning.html', '/research/',
+    '/', '/404.html', '/test.html', '/recipes.html', '/recipes', '/how-to-use/', '/how-to-use/science-of-learning.html', '/research/',
     '/lessons/',
     '/printables/', '/printables/worksheets/', '/printables/worksheets/science.html', '/printables/worksheets/maths.html',
     '/printables/worksheets/cross-curricular.html', '/printables/worksheets/archive.html',
