@@ -279,8 +279,8 @@
 .eba-body{display:flex;gap:30px;flex:1;min-height:0;align-items:stretch}
 .eba-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;min-height:0}
 .eba-side{flex:0 0 380px;display:flex;flex-direction:column;justify-content:center;min-height:0}
-.eba-side.eba-ref-dg{flex:0 0 490px}
-.eba-multi .eba-side.eba-ref-dg{flex:0 0 440px}
+.eba-side.eba-ref-dg{flex:0 0 515px}
+.eba-multi .eba-side.eba-ref-dg{flex:0 0 500px}
 .eba-side.eba-ref-tbl{flex:0 0 500px}
 .eba-ref-box{background:transparent;border:none;border-radius:0;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;max-height:100%}
 .eba-ref-box svg{display:block;width:100%!important;height:auto!important;max-height:570px!important;object-fit:contain;background:transparent!important}

@@ -14,10 +14,10 @@
               "code": "1",
               "title": "Living organisms (1a characteristics, 1b variety)",
               "spec": "1.1–1.4",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-11-30",
               "versions": [
-                "2026-11-30"
+                "2026-11-30-2"
               ],
               "split": true,
               "studentStatus": "checked"
@@ -32,10 +32,10 @@
               "code": "2a",
               "title": "Level of organisation",
               "spec": "2.1",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-11-30",
               "versions": [
-                "2026-11-28"
+                "2026-11-30"
               ],
               "split": true,
               "studentStatus": "draft"
@@ -44,10 +44,10 @@
               "code": "2b",
               "title": "Cell structure",
               "spec": "2.2–2.4",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-11-30",
               "versions": [
-                "2026-11-29-2"
+                "2026-11-30"
               ],
               "split": true,
               "studentStatus": "checked"
@@ -68,10 +68,10 @@
               "code": "2d",
               "title": "Movement of substances into and out of cells",
               "spec": "2.15–2.17",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-11-30",
               "versions": [
-                "2026-11-30"
+                "2026-11-30-2"
               ],
               "split": true,
               "studentStatus": "checked"
@@ -237,11 +237,11 @@
               "code": "1g",
               "title": "Covalent bonding",
               "spec": "1.44–1.51",
-              "status": "draft",
+              "status": "checked",
               "split": true,
               "draftUpdated": "2026-11-30",
               "versions": [
-                "2026-11-29"
+                "2026-11-30"
               ],
               "studentStatus": "draft"
             }
