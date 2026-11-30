@@ -40,7 +40,7 @@ for (const id of ids) {
     if (!q) { console.error('no question with id', id); process.exitCode = 1; continue; }
     data.q[id] = { h: REVIEW.qHash(q), at: today, ...(why ? { why } : {}) };
   } else {
-    const p = id.replace(/^\/?worksheets\//, ''), f = path.join(ROOT, 'worksheets', p);
+    const p = id.replace(/^\/?(?:printables\/)?worksheets\//, ''), f = path.join(ROOT, 'printables', 'worksheets', p);
     if (!fs.existsSync(f)) { console.error('no worksheet', p); process.exitCode = 1; continue; }
     const ms = f.replace(/\.html$/, '_ms.html');
     data.w[p] = { hr: REVIEW.rawHash(fs.readFileSync(f, 'utf8'), fs.existsSync(ms) ? fs.readFileSync(ms, 'utf8') : ''), at: today, ...(why ? { why } : {}) };

@@ -155,8 +155,8 @@ body.sg-viewing #sgModal{display:flex}
       <div class="meta">
         <a href="/">← Home</a>
         <a href="/lessons/">Lessons</a>
-        <a href="/worksheets/science.html">Worksheets</a>
-        <a href="/booklets/">Booklets</a>
+        <a href="/printables/worksheets/science.html">Worksheets</a>
+        <a href="/printables/booklets/">Booklets</a>
         <a href="/Flashcards/">Flashcards</a>
       </div>
     </div>
@@ -216,7 +216,7 @@ body.sg-viewing #sgModal{display:flex}
   const [LJ, LD, WD, FD, SD] = await Promise.all([
     fetchJson('/lessons/lessons.json'),
     fetchJson('/lessons/diff/data.json'),
-    fetchJson('/worksheets/diff/data.json'),
+    fetchJson('/printables/worksheets/diff/data.json'),
     fetchJson('/staging-review/flashcards-diff.json'),
     fetchJson('/staging-review/site-changes.json')
   ]);
@@ -352,7 +352,7 @@ body.sg-viewing #sgModal{display:flex}
     showToast(`✓ Copied review notes (${st.bad} to fix, ${st.good} good) — paste straight into chat!`);
   }
 
-  /* Persistent local Printables (Worksheets & Booklets) Good / Bad + notes store — shared with /worksheets/diff/ */
+  /* Persistent local Printables (Worksheets & Booklets) Good / Bad + notes store — shared with /printables/worksheets/diff/ */
   const PR_STORE_KEY = 'cbs.staging.prReview.v1';
   let prMarks = {};
   const loadPrMarks = () => { try { prMarks = JSON.parse(localStorage.getItem(PR_STORE_KEY) || '{}') || {}; } catch (e) { prMarks = {}; } };
@@ -621,7 +621,7 @@ body.sg-viewing #sgModal{display:flex}
         <div class="card-row nocode">
           <div class="info"><h3>${esc(s.subjectName || s.subject)} · ${esc(s.title)}</h3><div class="pills">${pills.join('')}</div></div>
           <div class="acts">
-            <a class="btn primary" href="/worksheets/diff/#${esc(s.id)}">⚖️ Compare →</a>
+            <a class="btn primary" href="/printables/worksheets/diff/#${esc(s.id)}">⚖️ Compare →</a>
             <a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">Open ↗</a>
             <button type="button" class="fc-btn good${isGood ? ' on' : ''}" data-pr-act="good" data-prk="${esc(s.id)}" title="Approve and dismiss from review list">✓ Good</button>
             <button type="button" class="fc-btn bad${isBad ? ' on' : ''}" data-pr-act="bad" data-prk="${esc(s.id)}" title="Flag for fixing and write a note">✗ Bad</button>

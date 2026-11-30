@@ -40,18 +40,18 @@
   var OPEN_EXACT = new Set([
     '/', '/404.html', '/test.html', '/recipes.html', '/how-to-use/', '/how-to-use/science-of-learning.html', '/research/',
     '/lessons/',
-    '/worksheets/', '/worksheets/science.html', '/worksheets/maths.html',
-    '/worksheets/cross-curricular.html', '/worksheets/archive.html',
-    '/booklets/',
+    '/printables/', '/printables/worksheets/', '/printables/worksheets/science.html', '/printables/worksheets/maths.html',
+    '/printables/worksheets/cross-curricular.html', '/printables/worksheets/archive.html',
+    '/printables/booklets/',
     '/specifications/', '/specifications/science.html', '/specifications/maths.html',
     '/interactive/spec-quiz/', '/interactive/spec-quiz/adventurer-home.html'
   ]);
   var OPEN_PREFIX = [
     '/admin/', '/play/', '/leaderboards/', '/mascot/',
-    '/staging-review/', '/worksheets/diff/', '/lessons/diff/'
+    '/staging-review/', '/printables/worksheets/diff/', '/lessons/diff/'
   ];
   var FREE_LESSON_RE = /^\/interactive\/lessons\/(biology\/1|chemistry\/1a|physics\/8)(\/|$)/i;
-  var FREE_WORKSHEET_RE = /^\/worksheets\/(biology\/ks[34]\/1_living_organisms|chemistry\/ks[34]\/1a_states_of_matter|physics\/ks4\/3b2_wave_speed(?:_sa)?|physics\/ks3\/8bc_space_stars|maths\/1\.1_integers_negative_numbers)(?:_ms)?\.html$/i;
+  var FREE_WORKSHEET_RE = /^\/printables\/worksheets\/(biology\/ks[34]\/1_living_organisms|chemistry\/ks[34]\/1a_states_of_matter|physics\/ks4\/3b2_wave_speed(?:_sa)?|physics\/ks3\/8bc_space_stars|maths\/1\.1_integers_negative_numbers)(?:_ms)?\.html$/i;
   var MISSION_RE = /^\/interactive\/spec-quiz\/(adventurer-mission|practice)\.html$/i;
 
   function accessFor(pathname) {
@@ -164,10 +164,10 @@
     '<a href="/lessons/biology/1/v2026-11-26/">🧬 Bio lesson 1</a>' +
     '<a href="/lessons/chemistry/1a/draft/">🧪 Chem lesson 1a</a>' +
     '<a href="/lessons/physics/8/draft/">⚡ Phys lesson 8</a>' +
-    '<a href="/worksheets/biology/ks4/1_living_organisms.html">📄 Bio sheet 1</a>' +
-    '<a href="/worksheets/chemistry/ks4/1a_states_of_matter.html">📄 Chem sheet 1a</a>' +
-    '<a href="/worksheets/physics/ks4/3b2_wave_speed.html">📄 Phys sheet 1</a>' +
-    '<a href="/worksheets/maths/1.1_integers_negative_numbers.html">📄 Maths sheet 1</a>' +
+    '<a href="/printables/worksheets/biology/ks4/1_living_organisms.html">📄 Bio sheet 1</a>' +
+    '<a href="/printables/worksheets/chemistry/ks4/1a_states_of_matter.html">📄 Chem sheet 1a</a>' +
+    '<a href="/printables/worksheets/physics/ks4/3b2_wave_speed.html">📄 Phys sheet 1</a>' +
+    '<a href="/printables/worksheets/maths/1.1_integers_negative_numbers.html">📄 Maths sheet 1</a>' +
     '</div></div>';
 
   function faceImg(name) {

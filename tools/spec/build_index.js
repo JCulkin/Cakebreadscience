@@ -76,10 +76,10 @@ for (const s of LJ.subjects) for (const sec of s.sections) for (const t of sec.t
 
 /* ---- worksheets ---- */
 // sheets listed on worksheets/archive.html are retired: no tracker links to them (worksheets chat, 19 Nov)
-const ARCHIVED = new Set(fs.existsSync(path.join(ROOT, 'worksheets', 'archive.html'))
-  ? [...fs.readFileSync(path.join(ROOT, 'worksheets', 'archive.html'), 'utf8').matchAll(/href="((?:biology|chemistry|physics)\/[^"#?]+\.html)"/g)].map(m => m[1]) : []);
+const ARCHIVED = new Set(fs.existsSync(path.join(ROOT, 'printables', 'worksheets', 'archive.html'))
+  ? [...fs.readFileSync(path.join(ROOT, 'printables', 'worksheets', 'archive.html'), 'utf8').matchAll(/href="((?:biology|chemistry|physics)\/[^"#?]+\.html)"/g)].map(m => m[1]) : []);
 for (const subj of Object.keys(L)) {
-  const base = path.join(ROOT, 'worksheets', subj);
+  const base = path.join(ROOT, 'printables', 'worksheets', subj);
   // worksheets/{subj}/*.html plus the KS4 / KS3 sets in worksheets/{subj}/ks4|ks3/
   const files = [];
   for (const sub of ['', 'ks4', 'ks3']) {
@@ -96,13 +96,13 @@ for (const subj of Object.keys(L)) {
     if (!spec) continue;
     const title = ((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || h.match(/<title>([^<·]*)/) || [])[1] || f).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
     const kind = f.startsWith('ks4/') ? 'KS4 worksheet' : f.startsWith('ks3/') ? 'KS3 worksheet' : /_practice/.test(f) ? 'Practice sheet' : /_challenge/.test(f) ? 'Challenge sheet' : 'Worksheet';
-    addRes('sheet', `${kind}: ${title}`, `/worksheets/${subj}/${f}`, expand(L[subj], spec));
+    addRes('sheet', `${kind}: ${title}`, `/printables/worksheets/${subj}/${f}`, expand(L[subj], spec));
   }
 }
 
 /* ---- topic booklets ---- */
 for (const subj of Object.keys(L)) {
-  const dir = path.join(ROOT, 'booklets', subj);
+  const dir = path.join(ROOT, 'printables', 'booklets', subj);
   if (!fs.existsSync(dir)) continue;
   for (const f of fs.readdirSync(dir).sort()) {
     if (!f.endsWith('.html') || f.endsWith('_ms.html')) continue;
@@ -110,7 +110,7 @@ for (const subj of Object.keys(L)) {
     const spec = (h.match(/class="cv-sub"[^>]*>[^<]*?Spec\s+([\d.,\s–\-—]+)/i) || h.match(/class="ps-spec"[^>]*>\s*([\d.,\s–\-—]+)/) || [])[1];
     if (!spec) continue;
     const title = ((h.match(/class="cv-title"[^>]*>([\s\S]*?)<\/div>/) || h.match(/<title>([^<·]*)/) || [])[1] || f).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-    addRes('booklet', `Exam booklet: ${title}`, `/booklets/${subj}/${f}`, expand(L[subj], spec));
+    addRes('booklet', `Exam booklet: ${title}`, `/printables/booklets/${subj}/${f}`, expand(L[subj], spec));
   }
 }
 

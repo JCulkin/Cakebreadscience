@@ -4,12 +4,12 @@
    Review state itself is not here: it lives in the Realtime Database at school/review/w (see admin/review-lib.js). */
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
-const W = path.join(ROOT, 'worksheets');
+const W = path.join(ROOT, 'printables', 'worksheets');
 const FOLDERS = ['biology', 'chemistry', 'physics', 'maths', 'cross-curricular'];
 /* live = linked from a worksheets index page students use; archived = only on worksheets/archive.html (retired by the
    worksheets chat, 19 Nov: not shown to students, so not in the review queue) */
 const linksOf = files => new Set(files.filter(f => fs.existsSync(path.join(W, f))).flatMap(f => [...fs.readFileSync(path.join(W, f), 'utf8')
-  .matchAll(/href="(?:\/worksheets\/|\.\/)?((?:biology|chemistry|physics|maths|cross-curricular)\/[^"#?]+\.html)"/g)].map(m => m[1])));
+  .matchAll(/href="(?:\/printables\/worksheets\/|\.\/)?((?:biology|chemistry|physics|maths|cross-curricular)\/[^"#?]+\.html)"/g)].map(m => m[1])));
 const INDEXES = fs.readdirSync(W).filter(f => f.endsWith('.html') && f !== 'archive.html');
 const linked = linksOf(INDEXES), retired = linksOf(['archive.html']);
 const out = [];
