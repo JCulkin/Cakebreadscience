@@ -1,0 +1,752 @@
+{
+  "topic": "C1g",
+  "subject": "chemistry",
+  "title": "Covalent bonding",
+  "spec": "C1.44–C1.51",
+  "questions": [
+    {
+      "id": "C1g-01",
+      "title": "Double covalent bonds in carbon dioxide",
+      "spec": [
+        "C1.44",
+        "C1.45",
+        "C1.46",
+        "C1.47"
+      ],
+      "level": "core",
+      "stimulus": "The dot-and-cross diagram shows outer-shell electrons in one molecule of carbon dioxide (CO₂).",
+      "diagram": {
+        "source": "dg",
+        "maker": "covalent",
+        "hard": true,
+        "seed": 51
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": [
+            "C1.44",
+            "C1.45",
+            "C1.46"
+          ],
+          "sa": false,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the number of <b>shared pairs of electrons</b> in CO₂ and describe the electrostatic attraction in a covalent bond.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>4 shared pairs</b> of electrons (two double covalent bonds)"
+              },
+              {
+                "code": "MP2",
+                "text": "Strong <b>electrostatic attraction</b> between the <b>shared pair of electrons</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "And the positive <b>nuclei</b> of both bonded atoms"
+              }
+            ],
+            "accept": [
+              "8 shared electrons = 4 pairs"
+            ],
+            "reject": [
+              "attraction between oppositely charged ions",
+              "electrons transferred"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C1.47"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why carbon dioxide has a very low boiling point and is a gas at room temperature.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Simple molecular structure with <b>weak intermolecular forces</b> between CO₂ molecules",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Only a <b>small amount of energy</b> is needed to overcome these forces"
+              },
+              {
+                "code": "MP3",
+                "text": "Strong covalent bonds inside molecules are <b>not broken</b> on boiling"
+              }
+            ],
+            "reject": [
+              "weak covalent bonds",
+              "covalent bonds break on boiling"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 4
+    },
+    {
+      "id": "C1g-02",
+      "title": "Simple molecules and relative molecular mass",
+      "spec": [
+        "C1.46",
+        "C1.47",
+        "C1.48"
+      ],
+      "level": "core",
+      "stimulus": "The diagram shows ammonia (NH₃), and the table compares relative molecular mass (Mᵣ) and boiling point for four Group 4 hydrides.",
+      "diagram": {
+        "source": "dg",
+        "maker": "covalent",
+        "hard": false,
+        "seed": 13
+      },
+      "table": {
+        "headers": [
+          "Molecule",
+          "Relative molecular mass (Mᵣ)",
+          "Boiling point (°C)"
+        ],
+        "rows": [
+          [
+            "CH₄",
+            "16",
+            "−162"
+          ],
+          [
+            "SiH₄",
+            "32",
+            "−112"
+          ],
+          [
+            "GeH₄",
+            "77",
+            "−88"
+          ],
+          [
+            "SnH₄",
+            "123",
+            "−52"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "C1.46"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "From the diagram of NH₃, state the number of <b>shared pairs</b> and <b>lone pairs</b> on the nitrogen atom.",
+          "markScheme": {
+            "rule": "1 mark (both required)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>3 shared pairs</b> and <b>1 lone (unshared) pair</b>"
+              }
+            ],
+            "reject": [
+              "6 shared pairs (counting electrons instead of pairs)"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C1.48"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "stimulus": "The table compares relative molecular mass (Mᵣ) and boiling point for four Group 4 hydrides.",
+          "hideDiagram": true,
+          "text": "Use the table to explain why the boiling point increases from CH₄ to SnH₄.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Relative molecular mass (Mᵣ)</b> / molecule size increases from CH₄ to SnH₄",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Intermolecular forces</b> between molecules become <b>stronger</b>",
+                "link": "therefore…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>More thermal energy</b> is needed to overcome intermolecular forces",
+                "link": "giving…"
+              },
+              {
+                "code": "MP4",
+                "text": "A higher boiling point"
+              }
+            ],
+            "reject": [
+              "covalent bonds get stronger",
+              "more covalent bonds are broken"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 4
+    },
+    {
+      "id": "C1g-03",
+      "title": "Structures and properties of carbon allotropes",
+      "spec": [
+        "C1.49",
+        "C1.50",
+        "C1.51"
+      ],
+      "level": "stretch",
+      "stimulus": "The diagram shows schematic models of three allotropes of pure carbon, labelled A, B and C.",
+      "diagram": {
+        "source": "dg",
+        "maker": "allotropes",
+        "hard": false,
+        "seed": 101
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C1.49"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Structure <b>C</b> is a giant covalent structure. Explain why structure <b>C</b> has a very high melting point.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Giant covalent lattice</b> with <b>many strong covalent bonds</b> between atoms",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "A <b>large amount of thermal energy</b> is needed to break these covalent bonds"
+              },
+              {
+                "code": "MP3",
+                "text": "Each carbon atom forms <b>4 strong covalent bonds</b> in a rigid 3D network"
+              }
+            ],
+            "reject": [
+              "strong intermolecular forces",
+              "ionic lattice"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C1.50"
+          ],
+          "sa": false,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why structure <b>B</b> (graphite) conducts electricity and is soft enough to act as a lubricant.",
+          "markScheme": {
+            "rule": "Any 2 from 3 (1 per property)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Conducts:</b> each C forms 3 bonds, leaving <b>delocalised electrons</b> free to move"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Soft:</b> only <b>weak forces between layers</b> so layers <b>slide easily</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Delocalised electrons carry charge parallel to the hexagonal layers"
+              }
+            ],
+            "reject": [
+              "free ions carry charge",
+              "sea of electrons"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "c",
+          "command": "Compare",
+          "spec": [
+            "C1.47",
+            "C1.50"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why structure <b>A</b> (C₆₀ fullerene) has a much lower melting point than structure <b>C</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 2 from 3",
+            "ora": true,
+            "points": [
+              {
+                "code": "MP1",
+                "text": "C₆₀ is <b>simple molecular</b> with <b>weak intermolecular forces</b> between spheres",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Much less energy</b> is needed to overcome these forces on melting"
+              },
+              {
+                "code": "MP3",
+                "text": "Structure C (diamond) requires breaking <b>many strong covalent bonds</b>"
+              }
+            ],
+            "reject": [
+              "C₆₀ has weak covalent bonds"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 6
+    },
+    {
+      "id": "C1g-04",
+      "title": "Comparing giant covalent and simple molecular silicon compounds",
+      "spec": [
+        "C1.44",
+        "C1.47",
+        "C1.49"
+      ],
+      "level": "core",
+      "stimulus": "Silicon dioxide (SiO₂, found in quartz sand) and silicon tetrafluoride (SiF₄) are both covalently bonded compounds of silicon.",
+      "table": {
+        "headers": [
+          "Compound",
+          "Structure type",
+          "Melting point (°C)",
+          "Boiling point (°C)"
+        ],
+        "rows": [
+          [
+            "Silicon dioxide (SiO₂)",
+            "Giant covalent",
+            "1710",
+            "2950"
+          ],
+          [
+            "Silicon tetrafluoride (SiF₄)",
+            "Simple molecular",
+            "−90",
+            "−86"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "C1.44"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State how a <b>covalent bond</b> is formed between two non-metal atoms.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "By the <b>sharing of a pair of electrons</b> between atoms"
+              }
+            ],
+            "reject": [
+              "transferring electrons",
+              "sharing protons"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C1.47",
+            "C1.49"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 4,
+          "text": "Explain why silicon dioxide is a solid with a very high melting point whereas silicon tetrafluoride is a gas at room temperature (20 °C).",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 4 from 5",
+            "ora": true,
+            "points": [
+              {
+                "code": "MP1",
+                "text": "SiO₂ has a <b>giant covalent structure</b> with many <b>strong covalent bonds</b>",
+                "link": "requiring…"
+              },
+              {
+                "code": "MP2",
+                "text": "A <b>large amount of energy</b> to break the covalent bonds on melting"
+              },
+              {
+                "code": "MP3",
+                "text": "SiF₄ consists of <b>simple molecules</b> with <b>weak intermolecular forces</b> between them",
+                "link": "requiring…"
+              },
+              {
+                "code": "MP4",
+                "text": "Only a <b>small amount of energy</b> to overcome the intermolecular forces"
+              },
+              {
+                "code": "MP5",
+                "text": "Covalent Si–F bonds inside SiF₄ molecules are <b>not broken</b> on boiling"
+              }
+            ],
+            "reject": [
+              "SiF₄ has weak covalent bonds",
+              "SiO₂ has strong intermolecular forces"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "c",
+          "command": "Deduce",
+          "spec": [
+            "C1.47"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Deduce the physical state of SiF₄ at <b>−88 °C</b> and explain why cooling gaseous SiF₄ below −86 °C turns it into a liquid.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Physical state at −88 °C: <b>liquid</b> (between m.p. −90 °C and b.p. −86 °C)"
+              },
+              {
+                "code": "MP2",
+                "text": "Cooling reduces kinetic energy so <b>intermolecular forces pull molecules together</b>"
+              }
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "C1g-05",
+      "title": "Unfamiliar covalent molecule SCl₂ and electrical non-conductivity",
+      "spec": [
+        "C1.45",
+        "C1.46",
+        "C1.51"
+      ],
+      "level": "core",
+      "stimulus": "Sulfur (Group 6) reacts with chlorine (Group 7) to form a red liquid with the outer-shell dot-and-cross structure shown.",
+      "diagram": {
+        "source": "dg",
+        "maker": "covalent",
+        "hard": true,
+        "seed": 3
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": [
+            "C1.46"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Use the diagram to state (i) the <b>chemical formula</b> of the molecule, (ii) the number of <b>shared pairs</b> around sulfur, and (iii) the number of <b>lone pairs</b> on sulfur.",
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Formula: <b>SCl₂</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Shared pairs around S: <b>2</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) Lone pairs on S: <b>2</b>"
+              }
+            ],
+            "reject": [
+              "(ii) 4 (electrons rather than pairs)",
+              "(iii) 4"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C1.51"
+          ],
+          "sa": false,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why liquid SCl₂ does <b>not</b> conduct electricity.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "SCl₂ consists of <b>neutral covalent molecules</b> (no overall charge)"
+              },
+              {
+                "code": "MP2",
+                "text": "There are <b>no delocalised / free-moving electrons</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "There are <b>no free-moving ions</b> to carry electrical charge"
+              }
+            ],
+            "reject": [
+              "molecules cannot move in a liquid"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "C1.45"
+          ],
+          "sa": false,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain how a covalent bond holds a sulfur atom and a chlorine atom together.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "There is a <b>strong electrostatic attraction</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Between the negatively charged <b>shared pair of electrons</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "And the positively charged <b>nuclei</b> of both the S and Cl atoms"
+              }
+            ],
+            "reject": [
+              "attraction between S²⁻ and Cl⁻ ions"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 7
+    },
+    {
+      "id": "C1g-06",
+      "title": "Carbon allotropes in engineering and halogen boiling points",
+      "spec": [
+        "C1.48",
+        "C1.50",
+        "C1.51"
+      ],
+      "level": "stretch",
+      "stimulus": "Engineers select different carbon allotropes for industrial tools, while chemists study how relative molecular mass affects the boiling points of Group 7 halogens.",
+      "table": {
+        "headers": [
+          "Halogen",
+          "Relative molecular mass (Mᵣ)",
+          "Boiling point (°C)",
+          "State at 20 °C"
+        ],
+        "rows": [
+          [
+            "F₂",
+            "38",
+            "−188",
+            "Gas"
+          ],
+          [
+            "Cl₂",
+            "71",
+            "−34",
+            "Gas"
+          ],
+          [
+            "Br₂",
+            "160",
+            "59",
+            "Liquid"
+          ],
+          [
+            "I₂",
+            "254",
+            "184",
+            "Solid"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C1.50",
+            "C1.51"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 4,
+          "text": "Explain why <b>diamond</b> is used on rock-drilling tips and does not conduct electricity, whereas <b>graphite</b> is used for electrical electrodes.",
+          "markScheme": {
+            "rule": "Any 4 from 6",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Diamond hardness:</b> each C atom forms <b>4 strong covalent bonds</b> in a rigid 3D lattice"
+              },
+              {
+                "code": "MP2",
+                "text": "Large force/energy needed to break bonds so diamond is <b>extremely hard</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Diamond insulator:</b> all 4 outer electrons are used in bonds (<b>no delocalised electrons</b>)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Graphite conductor:</b> each C forms only <b>3 covalent bonds</b> in flat layers"
+              },
+              {
+                "code": "MP5",
+                "text": "One electron per C is <b>delocalised and free to move</b> along layers"
+              },
+              {
+                "code": "MP6",
+                "text": "Moving delocalised electrons <b>carry electrical charge</b>"
+              }
+            ],
+            "reject": [
+              "diamond conducts when molten",
+              "graphite has free ions"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C1.48"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Use the table to explain why iodine (I₂) is a solid at 20 °C whereas chlorine (Cl₂) is a gas.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "ora": true,
+            "points": [
+              {
+                "code": "MP1",
+                "text": "I₂ has a much <b>larger relative molecular mass</b> (254 vs 71)",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Intermolecular forces</b> between I₂ molecules are <b>much stronger</b>",
+                "link": "therefore…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>More thermal energy</b> is needed to overcome intermolecular forces in I₂"
+              },
+              {
+                "code": "MP4",
+                "text": "So I₂ has a much <b>higher melting and boiling point</b> (solid at 20 °C)"
+              }
+            ],
+            "reject": [
+              "I–I covalent bond is stronger than Cl–Cl bond"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 7
+    }
+  ]
+}

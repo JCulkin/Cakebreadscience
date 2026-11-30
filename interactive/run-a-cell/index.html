@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="/js/game-gate.js" data-mode="log"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Run a Cell — IGCSE Biology Cell Manager · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stripes"><i style="height:4px;background:#005e22"></i><i style="height:2px;background:#111"></i><i style="height:14px;background:#005e22"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:#005e22"></i></div>
+<header>
+  <a href="/" class="brand" title="Cakebread Science home"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
+  <span class="sub">Biology · Run a Cell</span>
+  <a class="homebtn" href="/">← Home</a>
+</header>
+<div class="stripes"><i style="height:3px;background:#005e22"></i><i style="height:7px;background:#eeeae0"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="wrap">
+  <!-- ═══════════════ 1. KINGDOM PICKER ═══════════════ -->
+  <section id="screen-pick">
+    <h1>Run a Cell</h1>
+    <p class="lede">Manage one living cell across <b>8 environmental cycles</b> (~3 minutes). Build organelles, manage <b>glucose</b>, <b>ATP</b> and <b>protein</b>, and out-grow the other 3 kingdoms on the same dish.</p>
+    <div class="spec-row">
+      <a class="spec-chip" href="/specifications/biology.html#B1.2">Edexcel B1.2–1.3</a>
+      <a class="spec-chip" href="/specifications/biology.html#B2.2">B2.2–2.4 Cell structure</a>
+      <a class="spec-chip" href="/specifications/biology.html#B2.15">B2.15 Transport</a>
+      <a class="spec-chip" href="/specifications/biology.html#B2.18">B2.18–22 Photosynthesis</a>
+      <a class="spec-chip" href="/specifications/biology.html#B2.34">B2.34–38 Respiration</a>
+    </div>
+
+    <div class="how-strip">
+      <div class="how-box"><b>1. Read the cycle</b>Check light, oxygen, nitrates and water — and peek at next cycle's forecast.</div>
+      <div class="how-box"><b>2. Build &amp; manage</b>Add organelles allowed in your kingdom, store food, or turn on active transport (costs ATP).</div>
+      <div class="how-box"><b>3. Grow the fastest</b>Turn glucose + nitrates + ATP into Protein at your ribosomes and beat the other 3 cells!</div>
+    </div>
+
+    <h2 style="margin-top:22px">Choose your cell</h2>
+    <div id="k-grid" class="k-grid"></div>
+  </section>
+
+  <!-- ═══════════════ 2. MAIN 8-CYCLE PLAY SCREEN ═══════════════ -->
+  <section id="screen-play" class="hidden">
+    <div class="cycle-banner">
+      <div class="cycle-left">
+        <div class="cycle-kicker">
+          <span id="c-num" class="c-pill">Cycle 1 of 8</span>
+          <span id="c-badge">High light · High O₂</span>
+          <span id="c-spec">Edexcel B2.18</span>
+        </div>
+        <div id="c-title" class="cycle-title">Warm &amp; Bright</div>
+        <p id="c-desc" class="cycle-desc"></p>
+      </div>
+      <div id="c-forecast" class="forecast-box"></div>
+    </div>
+
+    <div id="res-strip" class="res-strip"></div>
+
+    <div class="play-grid">
+      <!-- LEFT: LIVE CELL CANVAS + 4-CELL DISH COMPARISON + LOG -->
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2 id="cell-title">Plant cell</h2>
+            <span id="cell-wall-tag" style="font-size:13.5px;font-weight:700;color:#444"></span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="cell-canvas" aria-label="Animated view of your cell and its organelles"></canvas>
+            <div id="env-tags" class="env-tags"></div>
+          </div>
+          <div class="panel-in">
+            <h3 style="margin-bottom:8px">Same dish: growth comparison (Protein)</h3>
+            <div id="rivals-list" class="rivals-list"></div>
+          </div>
+        </div>
+
+        <div class="log-box">
+          <h3>Last cycle breakdown</h3>
+          <ul id="log-list" class="log-list"></ul>
+        </div>
+      </div>
+
+      <!-- RIGHT: MANAGEMENT & ORGANELLE BUILD PANEL -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Manage &amp; build organelles</h2>
+          <span id="builds-left" style="font-size:13px;font-weight:700;color:#005e22">2 builds left</span>
+        </div>
+        <div class="panel-in">
+          <div class="quick-controls">
+            <label class="toggle-row">
+              <div>
+                <strong>Active transport across membrane</strong>
+                <span>Costs 3 ATP this cycle · pulls nitrate ions &amp; glucose against a concentration gradient</span>
+              </div>
+              <input id="chk-active" type="checkbox">
+            </label>
+            <div class="store-row">
+              <button id="btn-store" type="button" class="btn">Store glucose</button>
+              <button id="btn-release" type="button" class="btn">Release store</button>
+            </div>
+          </div>
+
+          <div id="upgrade-list" class="upgrade-list"></div>
+
+          <button id="btn-run-cycle" type="button" class="btn primary big-run">Run cycle 1 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 3. END-OF-RUN DEBRIEF ═══════════════ -->
+  <section id="screen-end" class="hidden">
+    <div class="debrief-card">
+      <span class="spec-chip">8 Cycles Complete</span>
+      <h1 id="end-headline" style="margin-top:8px">Finished 1st!</h1>
+      <p id="end-sub" class="lede"></p>
+
+      <div class="debrief-grid">
+        <div>
+          <h2 style="margin-bottom:10px">Final dish ranking</h2>
+          <div id="end-rank" class="rivals-list"></div>
+        </div>
+        <div>
+          <h2>IGCSE Biology takeaways</h2>
+          <ul id="end-takeaways" class="takeaway-list"></ul>
+        </div>
+      </div>
+
+      <div class="end-actions">
+        <button id="btn-replay-same" type="button" class="btn primary">Play again (same cell)</button>
+        <button id="btn-pick-other" type="button" class="btn dark">Try another kingdom →</button>
+        <a class="btn" href="/interactive/cell-game/" style="text-decoration:none">Play What The Cell</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- EMBEDDED IGCSE CHECKPOINT MODAL -->
+<div id="q-modal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="q-prompt">
+  <div class="modal-card">
+    <span id="q-spec" class="spec-chip">IGCSE Checkpoint</span>
+    <div id="q-prompt" class="q-prompt"></div>
+    <div id="q-opts" class="q-opts"></div>
+    <div id="q-fb" class="q-fb hidden"></div>
+    <button id="btn-q-continue" type="button" class="btn primary big-run hidden">Continue →</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

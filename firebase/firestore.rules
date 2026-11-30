@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && request.auth.token.email in
+        ['culkincakebread@gmail.com', 'stem@elevenschool.com'];
+    }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Student accounts: Breadventure Land, flashcards, long answers, year group, course, set work, settings
+    match /users/{uid} {
+      // Only the student themselves or an admin can read a student's account (protects emails, names & test scores)
+      allow read: if isOwner(uid) || isAdmin();
+
+      // Students can create their own doc, but cannot self-assign course (DA/SA) or an invalid year
+      allow create: if isAdmin() || (isOwner(uid) &&
+        request.resource.data.get('course', null) == null &&
+        (request.resource.data.get('year', null) == null || request.resource.data.year in [8, 9, 10, 11]));
+
+      // Students can't change their course, and can't change their year once set (only set it once while empty, to 8–11); admins can
+      allow update: if isAdmin() || (isOwner(uid) &&
+        request.resource.data.get('course', null) == resource.data.get('course', null) &&
+        (request.resource.data.get('year', null) == resource.data.get('year', null) ||
+         (resource.data.get('year', null) == null && request.resource.data.year in [8, 9, 10, 11])));
+
+      allow delete: if isAdmin();
+
+      match /{sub=**} {
+        allow read, write: if isOwner(uid) || isAdmin();
+      }
+    }
+
+    // Spec Tracker ticks & confidence ratings
+    match /specProgress/{uid} {
+      allow read, write: if isOwner(uid) || isAdmin();
+    }
+
+    // Legacy Pablo game teams
+    match /teams/{teamId} {
+      allow read, write: if signedIn();
+    }
+  }
+}

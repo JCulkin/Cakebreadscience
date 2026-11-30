@@ -54,7 +54,7 @@ The primary IGCSE Edexcel resources site with printable worksheets (83 total) an
   - `worksheet.css` - Base worksheet styles
   - `maths.css`, `biology.css`, `chemistry.css`, `physics.css` - Subject-specific color overrides
   - `index.css` - Homepage and navigation styles
-  - `specifications.css` - Specification tracker styles
+  - `tracker.css` - Specification tracker styles
 
 ### 2. **Elevenstudents** (Separate Site)
 A companion educational site with additional resources and games.
@@ -204,6 +204,13 @@ Keep these in sync when adding/removing admin users.
 ---
 
 ## 📊 Recent Updates
+
+### 2026-11-30 - v6.0.0 Student Home, Split Lessons, Synthetic Exam Bank & Review Hub
+- **3-zone Student Home (`/today/`)**, cross-device synced **Game / Plain mode** switch (`window.CBSMode`), **2-day spaced homework** default with live progress bars, one-click **Start now** revision launch, **Student Guide (`/how-to-use/`)** and site-wide Spotlight Guided Tours
+- **Split Lesson architecture**: student-facing **Revision Notes** (`index.html`, Bitesize-style chunked steps, interactive Rolodexes, Single Award filters, micro-checks) separated from teacher **Class Slides** (`deck.html`, projector-verified 32px/28px floor across all decks) across 10 topics including **Physics 8 Astrophysics** (approved & frozen)
+- **Synthetic Exam Bank v2.0** (58 original copyright-safe multi-part questions / 324 marks across all 10 lessons, live `diagrams.js` figures, SA+DA vs DA-only badges, CORMS/Show-that/AO3 mark schemes, calm one-at-a-time student UI & stepped projector slides) plus shared 3D PubChem/PDBe molecule library
+- **Site-wide sign-in & admin approval gate**, **Admin Misconception & Reteach Radar**, **Outstanding homework** & inactive account cleanup, **Brain Warm-Up** lesson starters, **Family Quiz** on Flashcards, **DIRT** post-test repair, **Research & Design** page (`/research/`), **3D Solar System** & **Run a Cell** interactives (in testing)
+- **Staging Review Hub (`/staging-review/`)** with split-screen Comparers for Projector Decks (including **Review All New**), Revision Notes, Worksheets, Flashcards, and Site & Features, plus a staging-only **Y10 Student Simulator** and automated GitHub Actions CI (`check.yml`)
 
 ### 2026-11-23 - v5.1.0 Worksheets, Study Guides and Review
 - **New worksheets home** with separate KS4 and KS3 lists (opens on the student's year), new sheets for Chemistry topic 1, Biology 1–2 and Physics, mark schemes, greyscale-safe drawings

@@ -1,0 +1,675 @@
+{
+  "topic": "B1",
+  "subject": "biology",
+  "title": "Living organisms",
+  "spec": "B1.1–B1.4",
+  "questions": [
+    {
+      "id": "B1-01",
+      "title": "Prokaryotic cell structure",
+      "spec": [
+        "B1.2",
+        "B1.3"
+      ],
+      "level": "core",
+      "stimulus": "The diagram shows a single-celled microorganism observed under an electron microscope, with four structures labelled A, B, C and D.",
+      "diagram": {
+        "source": "dg",
+        "maker": "cell",
+        "hard": false,
+        "seed": 4
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": [
+            "B1.3"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Name the structures labelled <b>A</b> and <b>D</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>A:</b> <b>plasmid</b> (small ring of DNA)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>D:</b> <b>circular chromosome</b> / loop of DNA"
+              }
+            ],
+            "accept": [
+              "D: bacterial DNA / DNA loop"
+            ],
+            "ignore": [
+              "A: DNA alone without ring/plasmid"
+            ],
+            "reject": [
+              "D: nucleus",
+              "A: vacuole"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B1.2",
+            "B1.3"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain how the diagram shows that this organism is a <b>prokaryote</b> rather than a eukaryotic cell.",
+          "markScheme": {
+            "rule": "Any 3 from 4",
+            "ora": true,
+            "points": [
+              {
+                "code": "MP1",
+                "text": "It has <b>no nucleus</b> (DNA not enclosed in a membrane)"
+              },
+              {
+                "code": "MP2",
+                "text": "DNA forms a <b>circular chromosome</b> free in the cytoplasm"
+              },
+              {
+                "code": "MP3",
+                "text": "It contains <b>plasmids</b> (small rings of DNA)"
+              },
+              {
+                "code": "MP4",
+                "text": "It has <b>no mitochondria</b> or other membrane-bound organelles"
+              }
+            ],
+            "accept": [
+              "no chloroplasts / no nuclear membrane"
+            ],
+            "ignore": [
+              "it is small / unicellular"
+            ],
+            "reject": [
+              "it has a cell wall (plants and fungi also have cell walls)",
+              "it has ribosomes"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "B1-02",
+      "title": "Comparing eukaryotic kingdoms",
+      "spec": [
+        "B1.2"
+      ],
+      "level": "core",
+      "stimulus": "A biologist compares four eukaryotic kingdoms (W, X, Y and Z) in the table below.",
+      "table": {
+        "headers": [
+          "Kingdom",
+          "Cell wall",
+          "Chloroplasts",
+          "Carbohydrate store",
+          "Nutrition"
+        ],
+        "rows": [
+          [
+            "W",
+            "Yes (cellulose)",
+            "Yes",
+            "Starch",
+            "Photosynthesis"
+          ],
+          [
+            "X",
+            "No",
+            "No",
+            "Glycogen",
+            "Feeds on other organisms"
+          ],
+          [
+            "Y",
+            "Yes (chitin)",
+            "No",
+            "Glycogen",
+            "Saprotrophic"
+          ],
+          [
+            "Z",
+            "Some",
+            "Some",
+            "Varies",
+            "Mostly unicellular"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": [
+            "B1.2"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Identify the kingdoms represented by <b>Y</b> and <b>Z</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Y:</b> <b>Fungi</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Z:</b> <b>Protoctists</b> (Protoctista)"
+              }
+            ],
+            "accept": [
+              "Y: fungus",
+              "Z: protists"
+            ],
+            "reject": [
+              "Y: plants",
+              "Z: bacteria / prokaryotes"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B1.2"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 3,
+          "stimulus": "Multicellular fungi such as <i>Mucor</i> form a network of hyphae (mycelium) and feed saprotrophically.",
+          "text": "Explain how a fungus carries out <b>saprotrophic nutrition</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Hyphae <b>secrete extracellular enzymes</b> onto dead organic matter",
+                "link": "which…"
+              },
+              {
+                "code": "MP2",
+                "text": "Enzymes <b>digest large insoluble molecules</b> into small soluble molecules",
+                "link": "outside the fungus, then…"
+              },
+              {
+                "code": "MP3",
+                "text": "Small soluble products are <b>absorbed</b> (by diffusion) into the hyphae",
+                "link": "and…"
+              },
+              {
+                "code": "MP4",
+                "text": "Used for <b>respiration</b>, growth or stored as <b>glycogen</b>"
+              }
+            ],
+            "accept": [
+              "extracellular digestion before absorption"
+            ],
+            "ignore": [
+              "feeds on dead matter alone without enzymes"
+            ],
+            "reject": [
+              "fungi photosynthesise",
+              "fungi engulf solid food"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "B1-03",
+      "title": "Pathogens and why viruses are non-living",
+      "spec": [
+        "B1.1",
+        "B1.4"
+      ],
+      "level": "foundation",
+      "stimulus": "Influenza is caused by a virus, whereas malaria is caused by <i>Plasmodium</i> (a protoctist). Both agents are described as pathogens.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "B1.4"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Define the term <b>pathogen</b>.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "A <b>microorganism / organism that causes disease</b>"
+              }
+            ],
+            "accept": [
+              "an infectious agent (virus, bacterium, fungus or protoctist) causing disease"
+            ],
+            "ignore": [
+              "harmful microbe alone without disease"
+            ],
+            "reject": [
+              "any bacterium",
+              "a toxin / poison"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B1.1",
+            "B1.4"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why biologists do <b>not</b> classify viruses as living organisms.",
+          "markScheme": {
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Viruses are <b>not made of cells</b> (no cytoplasm or cell membrane)"
+              },
+              {
+                "code": "MP2",
+                "text": "They have only a <b>protein coat</b> around <b>DNA or RNA</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "They can <b>only reproduce inside a living host cell</b> (parasitic)"
+              },
+              {
+                "code": "MP4",
+                "text": "They do <b>not</b> carry out respiration, nutrition, excretion or growth"
+              }
+            ],
+            "accept": [
+              "do not show all characteristics of life (MRS C GREN)"
+            ],
+            "ignore": [
+              "they are very small"
+            ],
+            "reject": [
+              "viruses have no genetic material / DNA"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 4
+    },
+    {
+      "id": "B1-04",
+      "title": "Applying the characteristics of living organisms",
+      "spec": [
+        "B1.1",
+        "B1.2"
+      ],
+      "level": "core",
+      "stimulus": "A marine biologist discovers a single-celled organism on a wooden shipwreck. Under a microscope it resembles the cell shown in the diagram: it has a nucleus, a vacuole (D), a cell wall made of chitin, and no chloroplasts.",
+      "diagram": {
+        "source": "dg",
+        "maker": "cell",
+        "hard": false,
+        "seed": 3
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": [
+            "B1.2"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Identify the kingdom to which this organism belongs and give <b>one</b> piece of evidence from the description.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Kingdom: <b>Fungi</b> (yeast-like unicellular fungus)"
+              },
+              {
+                "code": "MP2",
+                "text": "Evidence: has a <b>chitin cell wall</b> (or nucleus + cell wall with no chloroplasts)"
+              }
+            ],
+            "accept": [
+              "stores glycogen (if stated alongside chitin)"
+            ],
+            "reject": [
+              "Plant kingdom",
+              "Bacteria / prokaryote"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B1.1"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 4,
+          "hideDiagram": true,
+          "stimulus": "A desert fox lives in an arid habitat where daytime temperatures reach 42 °C and night temperatures drop to 6 °C.",
+          "text": "Explain how <b>four</b> different characteristics of living organisms are shown by the desert fox.",
+          "markScheme": {
+            "rule": "Any 4 from 6 (characteristic linked to example)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Control internal conditions:</b> keeps body temperature / water balance constant"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Respiration:</b> releases energy (ATP) from glucose in cells"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Excretion:</b> removes metabolic waste (e.g. CO₂ or urea in urine)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Nutrition:</b> eats prey to obtain organic molecules for growth/energy"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Sensitivity / response:</b> detects heat or predators and hides in burrow"
+              },
+              {
+                "code": "MP6",
+                "text": "<b>Movement / reproduction / growth:</b> moves to hunt, produces offspring, grows from cub"
+              }
+            ],
+            "accept": [
+              "any 4 valid MRS C GREN processes accurately explained"
+            ],
+            "ignore": [
+              "listing MRS C GREN words with no explanation (max 1 if only listed)"
+            ],
+            "reject": [
+              "excretion means egestion of faeces",
+              "respiration means breathing"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B1-05",
+      "title": "Comparing groups of pathogens",
+      "spec": [
+        "B1.4"
+      ],
+      "level": "core",
+      "stimulus": "Pathogens belong to four distinct groups: bacteria, fungi, protoctists and viruses.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": [
+            "B1.4"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 4,
+          "text": "Complete the table by identifying the pathogen group or key structural feature for each disease.",
+          "table": {
+            "headers": [
+              "Example pathogen",
+              "Disease caused",
+              "Group",
+              "Structural feature"
+            ],
+            "rows": [
+              [
+                "<i>Pneumococcus</i>",
+                "Pneumonia",
+                "(i) ………",
+                "Prokaryotic; no nucleus"
+              ],
+              [
+                "<i>Plasmodium</i>",
+                "Malaria",
+                "(ii) ………",
+                "Eukaryotic; unicellular"
+              ],
+              [
+                "HIV / Influenza",
+                "AIDS / Flu",
+                "Virus",
+                "(iii) ………"
+              ],
+              [
+                "<i>Trichophyton</i>",
+                "Athlete's foot",
+                "(iv) ………",
+                "Chitin cell wall; hyphae"
+              ]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per gap (max 4)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) <b>Bacteria</b> (bacterium)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>Protoctist</b> (protoctista)"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>Protein coat surrounding DNA or RNA</b> (not made of cells)"
+              },
+              {
+                "code": "MP4",
+                "text": "(iv) <b>Fungus</b> (fungi)"
+              }
+            ],
+            "accept": [
+              "(iii) non-cellular / no cytoplasm or organelles"
+            ],
+            "reject": [
+              "(i) virus",
+              "(ii) bacterium"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Suggest",
+          "spec": [
+            "B1.3",
+            "B1.4"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Penicillin destroys bacterial cell walls. Suggest why penicillin cures bacterial pneumonia but has <b>no effect</b> on influenza.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Influenza is caused by a <b>virus</b>, not a bacterium"
+              },
+              {
+                "code": "MP2",
+                "text": "Viruses have <b>no cell wall</b> (only a protein coat) for penicillin to target"
+              },
+              {
+                "code": "MP3",
+                "text": "Viruses reproduce <b>inside host cells</b> where antibiotics do not act on them"
+              }
+            ],
+            "ignore": [
+              "viruses are immune to penicillin"
+            ],
+            "reject": [
+              "viruses become resistant to penicillin"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B1-06",
+      "title": "Protoctists versus bacteria",
+      "spec": [
+        "B1.2",
+        "B1.3"
+      ],
+      "level": "stretch",
+      "stimulus": "<i>Chlorella</i> is a unicellular freshwater protoctist that contains chloroplasts. <i>Lactobacillus</i> is a rod-shaped bacterium used to make yoghurt.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Compare",
+          "spec": [
+            "B1.2",
+            "B1.3"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 4,
+          "text": "Compare the cell structures of <i>Chlorella</i> and <i>Lactobacillus</i>.",
+          "markScheme": {
+            "rule": "Any 4 from 6 (include at least one similarity and one difference)",
+            "ora": true,
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Both</b> have a cell membrane, cytoplasm and ribosomes (and cell wall)"
+              },
+              {
+                "code": "MP2",
+                "text": "<i>Chlorella</i> has a <b>nucleus</b>; <i>Lactobacillus</i> has <b>no nucleus</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<i>Lactobacillus</i> has a <b>circular DNA loop / plasmids</b> free in cytoplasm"
+              },
+              {
+                "code": "MP4",
+                "text": "<i>Chlorella</i> has <b>chloroplasts</b>; <i>Lactobacillus</i> does not"
+              },
+              {
+                "code": "MP5",
+                "text": "<i>Chlorella</i> has <b>mitochondria</b>; <i>Lactobacillus</i> does not"
+              },
+              {
+                "code": "MP6",
+                "text": "<i>Chlorella</i> cell wall is <b>cellulose</b>; bacterial wall is not cellulose"
+              }
+            ],
+            "accept": [
+              "<i>Chlorella</i> is eukaryotic whereas <i>Lactobacillus</i> is prokaryotic"
+            ],
+            "ignore": [
+              "both are unicellular (given in stem)"
+            ],
+            "reject": [
+              "<i>Lactobacillus</i> has no DNA"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Suggest",
+          "spec": [
+            "B1.2",
+            "B1.3"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Suggest why <i>Chlorella</i> can grow in illuminated water containing only dissolved minerals, whereas <i>Lactobacillus</i> requires milk sugar (lactose).",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "ora": true,
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<i>Chlorella</i> has <b>chloroplasts</b> so it carries out <b>photosynthesis</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "It makes its own organic food (<b>glucose</b>) using light energy"
+              },
+              {
+                "code": "MP3",
+                "text": "<i>Lactobacillus</i> lacks chloroplasts so must absorb <b>external sugar</b> for respiration"
+              }
+            ],
+            "reject": [
+              "<i>Chlorella</i> absorbs glucose from water"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    }
+  ]
+}

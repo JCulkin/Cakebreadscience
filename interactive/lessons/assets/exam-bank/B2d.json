@@ -1,0 +1,695 @@
+{
+  "topic": "B2d",
+  "subject": "biology",
+  "title": "Movement of substances into and out of cells",
+  "spec": "B2.15–B2.17",
+  "questions": [
+    {
+      "id": "B2d-01",
+      "title": "Osmosis in beetroot cylinders",
+      "spec": [
+        "B2.15",
+        "B2.17"
+      ],
+      "level": "core",
+      "stimulus": "A student cuts identical cylinders of beetroot, blots them dry, records their initial mass, and places them into sugar solutions of different concentrations for 45 minutes. The graph shows the percentage change in mass.",
+      "diagram": {
+        "source": "dg",
+        "maker": "osmosis",
+        "hard": false,
+        "seed": 2
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": [
+            "B2.17"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 2,
+          "text": "A cylinder in <b>0.6 M</b> sugar solution had an initial mass of <b>2.50 g</b> and a final mass of <b>2.20 g</b>. Show that the percentage change in mass is <b>−12%</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Substitution: <span class=\"eb-frac\"><span>2.20 − 2.50</span><span>2.50</span></span> × 100 = <span class=\"eb-frac\"><span>−0.30</span><span>2.50</span></span> × 100"
+              },
+              {
+                "code": "A1",
+                "text": "= <b>−12%</b> (negative sign indicates mass loss)"
+              }
+            ],
+            "accept": [
+              "(0.30 ÷ 2.50) × 100 = 12% decrease"
+            ],
+            "reject": [
+              "dividing by final mass 2.20 g instead of initial mass 2.50 g"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.15",
+            "B2.17"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why the beetroot cylinders <b>lost mass</b> in the 0.6 M sugar solution.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "0.6 M solution has a <b>lower water potential</b> than the beetroot cell sap",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "There is a <b>net movement of water out</b> of the beetroot cells",
+                "link": "by…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Osmosis</b> across the <b>partially permeable cell membrane</b>",
+                "link": "causing…"
+              },
+              {
+                "code": "MP4",
+                "text": "Cells lose water, become <b>flaccid / plasmolysed</b>, and lose mass"
+              }
+            ],
+            "accept": [
+              "higher water concentration inside cells than outside"
+            ],
+            "reject": [
+              "sugar moves out of cells",
+              "water moves from low to high water potential"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": [
+            "B2.17"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Use the graph to estimate the sugar concentration with the <b>same water potential</b> as the beetroot cells.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>0.26 M</b> (where the line crosses 0% mass change)"
+              }
+            ],
+            "accept": [
+              "0.24 M to 0.28 M (or mol/dm³)"
+            ],
+            "reject": [
+              "0 M"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B2d-02",
+      "title": "Active transport in root hair cells",
+      "spec": [
+        "B2.15"
+      ],
+      "level": "core",
+      "stimulus": "Root hair cells absorb water and mineral ions from soil water. The table compares nitrate ion concentration inside a root hair cell with the surrounding soil water.",
+      "table": {
+        "headers": [
+          "Location",
+          "Nitrate ion concentration (arbitrary units)"
+        ],
+        "rows": [
+          [
+            "Soil water",
+            "14"
+          ],
+          [
+            "Inside root hair cell",
+            "185"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.15"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain how nitrate ions move from the soil water into the root hair cell.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "By <b>active transport</b> (using carrier proteins)"
+              },
+              {
+                "code": "MP2",
+                "text": "Moves ions <b>against a concentration gradient</b> (low 14 to high 185)"
+              },
+              {
+                "code": "MP3",
+                "text": "Requires <b>energy (ATP)</b> from respiration"
+              }
+            ],
+            "reject": [
+              "by diffusion",
+              "by osmosis"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.15"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why nitrate uptake slows down or stops if the soil becomes waterlogged (lacking oxygen).",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Lack of <b>oxygen</b> reduces <b>aerobic respiration</b> in root hair cells",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Less <b>ATP / energy</b> is released",
+                "link": "therefore…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Active transport</b> of nitrate ions cannot continue"
+              }
+            ],
+            "reject": [
+              "respiration makes/creates energy"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": [
+            "B2.15"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State <b>one</b> difference between diffusion and osmosis.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Osmosis moves only <b>water molecules</b> across a <b>partially permeable membrane</b>"
+              }
+            ],
+            "accept": [
+              "diffusion moves any gas/solute and needs no membrane"
+            ],
+            "reject": [
+              "osmosis uses ATP"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "B2d-03",
+      "title": "Surface area to volume ratio in agar cubes",
+      "spec": [
+        "B2.16"
+      ],
+      "level": "core",
+      "stimulus": "Three cubes of pink indicator agar jelly (side lengths 1 cm, 2 cm and 3 cm) are placed in dilute hydrochloric acid for 10 minutes. Acid diffuses in and turns the agar colourless.",
+      "diagram": {
+        "source": "dg",
+        "maker": "visking",
+        "hard": true,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B2.16"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the simplified <b>surface area to volume ratio</b> of Cube C (side length 3 cm).",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "SA = 6 × 3² = <b>54 cm²</b>; Volume = 3³ = <b>27 cm³</b>"
+              },
+              {
+                "code": "A1",
+                "text": "Ratio = 54 : 27 = <b>2 : 1</b>"
+              }
+            ],
+            "accept": [
+              "2"
+            ],
+            "reject": [
+              "54 : 27 unsimplified for A1"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.16"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why a much greater proportion of Cube A turned colourless in 10 minutes compared with Cube C.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "ora": true,
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Cube A has a <b>larger surface area to volume ratio</b> (6:1 vs 2:1)",
+                "link": "and…"
+              },
+              {
+                "code": "MP2",
+                "text": "A <b>shorter diffusion distance</b> from the surface to the centre",
+                "link": "so…"
+              },
+              {
+                "code": "MP3",
+                "text": "Although acid diffuses the <b>same depth</b> into each cube in 10 min",
+                "link": "a…"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Larger percentage / fraction</b> of Cube A's volume is reached by acid"
+              }
+            ],
+            "reject": [
+              "Cube A has a larger total surface area (6 cm² < 54 cm²)"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": [
+            "B2.16"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State <b>one</b> change to the acid that would increase the rate of diffusion into all three cubes.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Increase <b>temperature</b> OR increase <b>concentration</b> of the acid"
+              }
+            ],
+            "accept": [
+              "warm the acid (higher kinetic energy)",
+              "use steeper concentration gradient"
+            ],
+            "reject": [
+              "use a larger volume of the same concentration acid"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B2d-04",
+      "title": "Osmosis in animal cells versus plant cells",
+      "spec": [
+        "B2.15",
+        "B2.16"
+      ],
+      "level": "core",
+      "stimulus": "A biologist places samples of human red blood cells and pondweed leaf cells separately into pure distilled water (0.0 mol/dm³) and into concentrated salt solution (1.0 mol/dm³).",
+      "table": {
+        "headers": [
+          "Solution",
+          "Red blood cells",
+          "Pondweed leaf cells"
+        ],
+        "rows": [
+          [
+            "Pure distilled water",
+            "Swell and burst",
+            "Swell and become firm (turgid)"
+          ],
+          [
+            "1.0 mol/dm³ salt solution",
+            "Shrivel",
+            "Cytoplasm pulls away from wall"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.15"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 4,
+          "text": "Explain why red blood cells <b>burst</b> in pure water whereas pondweed leaf cells become <b>turgid</b> without bursting.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 4 from 5",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Pure water has a <b>higher water potential</b> than both cell cytoplasms",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Water enters both cells by osmosis</b> across the partially permeable membrane",
+                "link": "causing…"
+              },
+              {
+                "code": "MP3",
+                "text": "Internal pressure increases and both cells swell"
+              },
+              {
+                "code": "MP4",
+                "text": "Red blood cells have <b>no cell wall</b> so the membrane stretches and <b>bursts</b>"
+              },
+              {
+                "code": "MP5",
+                "text": "Plant cells have a strong <b>cellulose cell wall</b> that resists expansion / prevents bursting"
+              }
+            ],
+            "accept": [
+              "turgor pressure stops further net water entry in plant cells"
+            ],
+            "reject": [
+              "salt moves into the cells"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Suggest",
+          "spec": [
+            "B2.15"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "<i>Amoeba</i> is a freshwater protoctist with no cell wall. Suggest why it needs a vacuole that continually pumps water out using ATP.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Freshwater has a <b>higher water potential</b> than <i>Amoeba</i> cytoplasm"
+              },
+              {
+                "code": "MP2",
+                "text": "Water continually <b>enters by osmosis</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Without pumping water out (by active transport), the cell would <b>burst</b>"
+              }
+            ],
+            "reject": [
+              "water leaves Amoeba by osmosis"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B2d-05",
+      "title": "Visking tubing osmometer practical",
+      "spec": [
+        "B2.15",
+        "B2.17"
+      ],
+      "level": "core",
+      "stimulus": "A student fills a Visking tubing bag with concentrated sucrose solution, attaches it to a narrow capillary tube, and suspends it in a beaker of distilled water for 30 minutes.",
+      "diagram": {
+        "source": "dg",
+        "maker": "visking",
+        "hard": false,
+        "seed": 2
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B2.17"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Use the readings on the diagram to calculate the <b>mean rate of rise</b> of the liquid in <b>mm/min</b>. Give your answer to 2 decimal places.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Rise = 60 − 25 = <b>35 mm</b>; rate = <span class=\"eb-frac\"><span>35</span><span>30</span></span>"
+              },
+              {
+                "code": "A1",
+                "text": "= <b>1.17 mm/min</b>"
+              }
+            ],
+            "accept": [
+              "1.2 mm/min if rounding error explicitly shown from 1.166…"
+            ],
+            "reject": [
+              "60 ÷ 30 = 2 mm/min (ignoring start height 25 mm)"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.15",
+            "B2.17"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why the liquid meniscus rose inside the capillary tube over the 30 minutes.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Distilled water has a <b>higher water potential</b> than the sucrose solution",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Water molecules move into the bag by osmosis</b>",
+                "link": "across…"
+              },
+              {
+                "code": "MP3",
+                "text": "The <b>partially permeable Visking membrane</b> (sucrose molecules are too large to pass out)",
+                "link": "increasing…"
+              },
+              {
+                "code": "MP4",
+                "text": "Volume of liquid inside the bag increases, pushing liquid up the tube"
+              }
+            ],
+            "reject": [
+              "sucrose moves out by osmosis",
+              "water is pumped in by active transport"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "c",
+          "command": "Suggest",
+          "spec": [
+            "B2.17"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Suggest what would happen to the meniscus if the distilled water in the beaker were replaced with an even <b>more concentrated</b> sucrose solution.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "The liquid level would <b>fall / drop</b> (water moves out of the bag by osmosis)"
+              }
+            ],
+            "reject": [
+              "stays at 60 mm",
+              "rises faster"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B2d-06",
+      "title": "CORMS experimental design: osmosis in potato cylinders",
+      "spec": [
+        "B2.17"
+      ],
+      "level": "stretch",
+      "stimulus": "When plant tissue is placed in sucrose solutions of different concentrations, water enters or leaves the cells by osmosis, changing the mass of the tissue.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Design",
+          "spec": [
+            "B2.17"
+          ],
+          "sa": false,
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 6,
+          "text": "Design an investigation to find how <b>sucrose concentration</b> affects the percentage change in mass of potato cylinders.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 6 from 7 (CORMS)",
+            "points": [
+              {
+                "code": "C",
+                "text": "<b>Change:</b> at least <b>5 sucrose concentrations</b> (e.g. 0.0, 0.2, 0.4, 0.6, 0.8 mol/dm³)"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism:</b> cut cylinders from the <b>same potato</b> (same species/age), skin removed"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> use <b>3+ cylinders per concentration</b> and calculate a mean"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> blot dry and record <b>initial &amp; final mass</b> on a balance; find % change"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> leave all cylinders immersed for the <b>same set time</b> (e.g. 45 min)"
+              },
+              {
+                "code": "S1",
+                "text": "<b>Same 1:</b> same <b>length &amp; diameter</b> of cylinders (same cork borer / SA:V)"
+              },
+              {
+                "code": "S2",
+                "text": "<b>Same 2:</b> same <b>temperature</b> and <b>volume of sucrose solution</b>"
+              }
+            ],
+            "accept": [
+              "change in length instead of mass only if explicitly asked; mass is preferred"
+            ],
+            "ignore": [
+              "make it a fair test"
+            ],
+            "reject": [
+              "do not dry the potato before weighing"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    }
+  ]
+}

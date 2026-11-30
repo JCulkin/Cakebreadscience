@@ -1,0 +1,642 @@
+{
+  "topic": "C1a",
+  "subject": "chemistry",
+  "title": "States of matter",
+  "spec": "C1.1–C1.4",
+  "questions": [
+    {
+      "id": "C1a-01",
+      "title": "Particle arrangement and changes of state",
+      "spec": [
+        "C1.1",
+        "C1.2"
+      ],
+      "level": "foundation",
+      "stimulus": "The diagram shows the arrangement of particles in the three states of matter, labelled A, B and C.",
+      "diagram": {
+        "source": "dg",
+        "maker": "particles",
+        "hard": false,
+        "seed": 7
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "C1.2"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Name the change of state from (i) <b>A to B</b> and (ii) <b>C directly to A</b> without becoming a liquid.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) A → B (gas to liquid): <b>condensing</b> / condensation"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) C → A (solid directly to gas): <b>sublimation</b> / subliming"
+              }
+            ],
+            "reject": [
+              "(i) evaporating / freezing",
+              "(ii) melting / boiling"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": [
+            "C1.1",
+            "C1.2"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Describe what happens to the <b>arrangement</b>, <b>movement</b> and <b>energy</b> of particles when C melts to form B.",
+          "markScheme": {
+            "rule": "Any 3 from 4 (cover arrangement, movement, energy)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Energy:</b> particles gain thermal / kinetic energy"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Forces:</b> forces of attraction between particles are partially overcome"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Arrangement:</b> regular pattern becomes <b>irregular / random</b> (still touching)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Movement:</b> vibrating in fixed positions changes to <b>sliding past each other</b>"
+              }
+            ],
+            "reject": [
+              "particles move far apart (that is boiling)",
+              "particles expand / get bigger"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C1a-02",
+      "title": "Cooling curve of a pure substance",
+      "spec": [
+        "C1.1",
+        "C1.2"
+      ],
+      "level": "core",
+      "stimulus": "A sample of a pure molten organic compound cools to room temperature. Its temperature is recorded every minute to produce the cooling curve shown.",
+      "diagram": {
+        "source": "dg",
+        "maker": "cool",
+        "hard": false,
+        "seed": 2
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "C1.2"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Use the graph to state (i) the <b>freezing point</b> of the substance and (ii) the physical state(s) between <b>B and C</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) <b>53 °C</b> (temperature of horizontal plateau B–C)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Mixture of <b>liquid and solid</b>"
+              }
+            ],
+            "accept": [
+              "(i) 52 °C to 54 °C"
+            ],
+            "reject": [
+              "(ii) solid only",
+              "(ii) liquid and gas"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C1.1",
+            "C1.2"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why the temperature stays constant between 4 min and 12 min even though heat is still leaving the tube.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Liquid is <b>freezing</b>, so <b>forces of attraction form</b> between particles",
+                "link": "which…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Releases thermal energy</b>",
+                "link": "that…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Balances heat lost</b> to surroundings, keeping temperature constant"
+              }
+            ],
+            "reject": [
+              "no heat is lost between B and C",
+              "particles stop moving"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 4
+    },
+    {
+      "id": "C1a-03",
+      "title": "Diffusion of ammonia and hydrogen chloride gases",
+      "spec": [
+        "C1.3",
+        "C1.4"
+      ],
+      "level": "core",
+      "stimulus": "Cotton wool soaked in concentrated ammonia (NH₃, Mᵣ = 17) and concentrated hydrochloric acid (HCl, Mᵣ = 36.5) are placed simultaneously at opposite ends of a 60 cm glass tube. A white ring of ammonium chloride forms at 38 cm.",
+      "diagram": {
+        "source": "dg",
+        "maker": "diffusion",
+        "hard": false,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C1.3"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why a white ring forms inside the tube and why it forms <b>closer to the HCl end</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "ora": true,
+            "points": [
+              {
+                "code": "MP1",
+                "text": "NH₃ and HCl gas particles move randomly and <b>diffuse</b> along the tube",
+                "link": "until they meet and…"
+              },
+              {
+                "code": "MP2",
+                "text": "React to form solid white <b>ammonium chloride</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "NH₃ particles have a <b>lower relative molecular mass</b> (17 vs 36.5) / are lighter",
+                "link": "so…"
+              },
+              {
+                "code": "MP4",
+                "text": "NH₃ particles <b>diffuse faster</b> and travel further in the same time"
+              }
+            ],
+            "reject": [
+              "HCl particles do not move",
+              "air currents push ammonia"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "C1.3"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 1,
+          "text": "Calculate the distance travelled by the hydrogen chloride gas before meeting the ammonia.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "A1",
+                "text": "60 − 38 = <b>22 cm</b>"
+              }
+            ],
+            "accept": [
+              "22"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": [
+            "C1.4"
+          ],
+          "sa": false,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "hideDiagram": true,
+          "stimulus": "Potassium nitrate is stirred into warm water until solid crystals remain undissolved at the bottom.",
+          "text": "Identify the <b>solute</b> and <b>solvent</b>, and state what is meant by a <b>saturated solution</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Solute:</b> potassium nitrate · <b>Solvent:</b> water"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Saturated solution:</b> contains the <b>maximum mass of solute</b> that dissolves at that temperature"
+              }
+            ],
+            "accept": [
+              "no more solute can dissolve in the solvent at that temperature"
+            ],
+            "reject": [
+              "omitting \"at that temperature\" for full credit if vague"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 6
+    },
+    {
+      "id": "C1a-04",
+      "title": "Serial dilution of a coloured solution",
+      "spec": [
+        "C1.1",
+        "C1.3"
+      ],
+      "level": "core",
+      "stimulus": "A student dissolves a tiny purple crystal of potassium manganate(VII) in water (Beaker 1), then transfers 10 cm³ into 90 cm³ of water twice in succession (Beakers 2 and 3).",
+      "diagram": {
+        "source": "dg",
+        "maker": "diffusion",
+        "hard": true,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C1.3"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain, in terms of particles, why Beaker 3 is paler than Beaker 1 yet still faintly purple.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Adding water spreads the purple particles <b>further apart</b> (lower concentration)"
+              },
+              {
+                "code": "MP2",
+                "text": "The original tiny crystal contained <b>billions of very tiny particles</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Enough purple particles remain in Beaker 3 to colour the whole volume"
+              }
+            ],
+            "reject": [
+              "particles shrink / lose colour",
+              "water turns purple on its own"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C1.1",
+            "C1.3"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why a crystal of potassium manganate(VII) spreads evenly through water much faster at <b>60 °C</b> than at <b>15 °C</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "ora": true,
+            "points": [
+              {
+                "code": "MP1",
+                "text": "At 60 °C particles have <b>more kinetic energy</b>",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Particles <b>move faster</b> in random directions",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "Collide more frequently and <b>diffuse faster</b> from high to low concentration"
+              },
+              {
+                "code": "MP4",
+                "text": "The solid crystal also dissolves more rapidly at higher temperature"
+              }
+            ],
+            "reject": [
+              "heat pushes particles upwards only"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C1a-05",
+      "title": "Predicting physical states from melting and boiling points",
+      "spec": [
+        "C1.1",
+        "C1.2"
+      ],
+      "level": "stretch",
+      "stimulus": "The table gives the melting and boiling points of four elements.",
+      "table": {
+        "headers": [
+          "Element",
+          "Melting point (°C)",
+          "Boiling point (°C)"
+        ],
+        "rows": [
+          [
+            "Bromine",
+            "−7",
+            "59"
+          ],
+          [
+            "Gallium",
+            "30",
+            "2400"
+          ],
+          [
+            "Caesium",
+            "28",
+            "671"
+          ],
+          [
+            "Neon",
+            "−249",
+            "−246"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": [
+            "C1.2"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the physical state of (i) <b>gallium at 20 °C</b>, (ii) <b>gallium held in a 37 °C hand</b>, and (iii) <b>neon at −247 °C</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Gallium at 20 °C: <b>solid</b> (below m.p. 30 °C)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Gallium at 37 °C: <b>liquid</b> (between 30 °C and 2400 °C)"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) Neon at −247 °C: <b>liquid</b> (between −249 °C and −246 °C)"
+              }
+            ],
+            "reject": [
+              "(iii) solid or gas (−247 is warmer than −249 and colder than −246)"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C1.1",
+            "C1.2"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 4,
+          "text": "Liquid bromine boils at 59 °C. Explain what happens to the bromine particles as liquid bromine turns into a gas.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 4 from 5",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Particles absorb <b>thermal energy</b> (gain kinetic energy)",
+                "link": "enough to…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Overcome forces of attraction</b> between liquid particles",
+                "link": "so…"
+              },
+              {
+                "code": "MP3",
+                "text": "Particles separate and move <b>far apart</b> (fill the container)"
+              },
+              {
+                "code": "MP4",
+                "text": "Particles move <b>rapidly and randomly</b> in all directions"
+              },
+              {
+                "code": "MP5",
+                "text": "Temperature stays at <b>59 °C</b> until all liquid has boiled"
+              }
+            ],
+            "reject": [
+              "covalent Br–Br bonds break on boiling",
+              "particles expand"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "C1a-06",
+      "title": "Solutions and saturated solutions",
+      "spec": [
+        "C1.4"
+      ],
+      "level": "core",
+      "stimulus": "At 20 °C, a maximum of 34 g of potassium chloride (KCl) can dissolve in 100 g of water.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": [
+            "C1.4"
+          ],
+          "sa": false,
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 4,
+          "text": "Complete the table by matching each solution term to its correct definition.",
+          "table": {
+            "headers": [
+              "Term",
+              "Definition"
+            ],
+            "rows": [
+              [
+                "Solute",
+                "(i) ………"
+              ],
+              [
+                "Solvent",
+                "(ii) ………"
+              ],
+              [
+                "Solution",
+                "(iii) ………"
+              ],
+              [
+                "Saturated solution",
+                "(iv) ………"
+              ]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per gap (max 4)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Substance (solid/gas) that <b>dissolves</b> in a solvent"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Liquid in which a solute <b>dissolves</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) Mixture formed when a <b>solute dissolves in a solvent</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "(iv) Solution holding the <b>maximum solute</b> that can dissolve <b>at that temperature</b>"
+              }
+            ],
+            "reject": [
+              "(iii) a compound formed by solute and solvent"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "b",
+          "command": "Suggest",
+          "spec": [
+            "C1.4"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "A student stirs 40 g of KCl into 100 g of water at 20 °C and 6 g remains undissolved. Suggest <b>two</b> ways to make all 40 g dissolve.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Heat / raise the temperature</b> of the water (increases solubility)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Add more water (solvent)</b> to the beaker"
+              },
+              {
+                "code": "MP3",
+                "text": "Stir after heating / adding water to speed up dissolving"
+              }
+            ],
+            "reject": [
+              "stirring alone at 20 °C (solution is already saturated at 34 g)",
+              "crushing the crystals alone"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    }
+  ]
+}
