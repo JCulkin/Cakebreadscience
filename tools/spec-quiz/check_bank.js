@@ -2,7 +2,7 @@ const fs=require('fs'),path=require('path');const dir=process.argv[2];
 const vm=require('vm');
 const jsDir=path.resolve(__dirname,'..','..','js');
 globalThis.window=globalThis;
-for(const p of [path.join(jsDir,'spec.js'),path.join(dir,'questions.js'),path.join(dir,'gens.js'),path.join(jsDir,'cells.js'),path.join(jsDir,'diagrams.js'),path.join(jsDir,'diagq.js')])vm.runInThisContext(fs.readFileSync(p,'utf8'),{filename:path.basename(p)});
+for(const p of [path.join(jsDir,'spec.js'),path.join(dir,'questions.js'),path.join(dir,'questions-bio.js'),path.join(dir,'questions-chem.js'),path.join(dir,'questions-phys.js'),path.join(dir,'gens.js'),path.join(jsDir,'cells.js'),path.join(jsDir,'diagrams.js'),path.join(jsDir,'diagq.js')])vm.runInThisContext(fs.readFileSync(p,'utf8'),{filename:path.basename(p)});
 const SPEC=vm.runInThisContext('SPEC'),QUESTIONS=vm.runInThisContext('QUESTIONS'),R=vm.runInThisContext('R');
 const keys=new Set();SPEC.forEach(s=>s.topics.forEach(t=>t.subs.forEach(b=>b.points.forEach(p=>keys.add(s.name[0]+p.id)))));
 let bad=0;const ids=new Set();

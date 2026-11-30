@@ -1,0 +1,1656 @@
+/* Cakebread Science — Chemistry question bank (loaded after /quiz/questions.js) */
+/* ===================== CHEMISTRY 1(d) The Periodic Table ===================== */
+M('C1.18-01', 'Elements in the Periodic Table are arranged in order of…',
+  ['atomic number', 'relative atomic mass', 'date of discovery', 'number of neutrons'],
+  'The modern Periodic Table is in order of atomic (proton) number.');
+M('C1.18-02', 'In the Periodic Table, a horizontal row is called a…',
+  ['period', 'group', 'shell', 'family'],
+  'Rows are periods; columns are groups.');
+T('C1.18-03', 'The vertical columns in the Periodic Table are called groups.', true,
+  'True. Elements in the same group have the same number of outer electrons.');
+M('C1.19-01', 'Magnesium is in Group 2, Period 3. What is its electronic configuration?',
+  ['2.8.2', '2.2', '2.8.3', '3.2'],
+  'Period 3 → 3 shells. Group 2 → 2 outer electrons. So <b>2.8.2</b>.');
+M('C1.19-02', 'Potassium is in Group 1, Period 4. What is its electronic configuration?',
+  ['2.8.8.1', '2.8.1', '2.8.9', '2.8.18.1'],
+  'Period 4 → 4 shells. Group 1 → 1 outer electron. So <b>2.8.8.1</b> (19 electrons).');
+M('C1.19-03', 'Nitrogen is in Group 5, Period 2. What is its electronic configuration?',
+  ['2.5', '2.8.5', '5.2', '2.3'],
+  'Period 2 → 2 shells. Group 5 → 5 outer electrons. So <b>2.5</b>.');
+M('C1.20-01', 'An element does not conduct electricity and its oxide dissolves in water to give a solution of pH 2. The element is…',
+  ['a non-metal', 'a metal', 'a noble gas', 'impossible to classify'],
+  'Non-metals are poor conductors and form <b>acidic</b> oxides. Metals conduct and form basic oxides.');
+T('C1.20-02', 'Metal oxides are basic.', true,
+  'True. Metal oxides are bases; those that dissolve in water form alkaline solutions. Non-metal oxides are acidic.');
+M('C1.21-01', 'Which of these elements is a <b>non-metal</b>?',
+  ['Sulfur', 'Sodium', 'Magnesium', 'Aluminium'],
+  'Non-metals are on the right of the Periodic Table. Sulfur is in Group 6.');
+M('C1.21-02', 'Where are the metals found in the Periodic Table?',
+  ['On the left and in the centre', 'On the right, next to Group 0', 'Only along the top row (Period 1)', 'Only in Groups 6 and 7'],
+  'Metals are on the left and in the middle; non-metals are on the right.');
+M('C1.22-01', 'An element has the electronic configuration 2.8.6. Where is it in the Periodic Table?',
+  ['Group 6, Period 3', 'Group 3, Period 6', 'Group 8, Period 2', 'Group 6, Period 2'],
+  'Outer electrons = group number (6). Number of occupied shells = period (3). It is sulfur.');
+T('C1.22-02', 'Atoms of every Group 0 element have 8 outer electrons.', false,
+  'False. Helium has only 2 electrons, but its shell is full.');
+M('C1.23-01', 'Why do elements in the same group have similar chemical properties?',
+  ['They have the same number of outer electrons', 'They have the same number of shells', 'They have the same atomic number', 'They have the same number of neutrons'],
+  'Chemical reactions involve outer electrons, so the same number of outer electrons gives similar reactions.');
+M('C1.24-01', 'Why do the noble gases not readily react?',
+  ['They have a full outer shell of electrons', 'They have no electrons in their outer shell', 'They are gases, so their atoms are far apart', 'They have no neutrons in their nucleus'],
+  'A full outer shell is stable, so they do not need to lose, gain or share electrons.');
+
+/* ===================== CHEMISTRY 1(f) Ionic bonding ===================== */
+M('C1.37-01', 'How does a sodium atom (2.8.1) form a sodium ion?',
+  ['It loses 1 electron to form Na⁺', 'It gains 1 electron to form Na⁻', 'It gains 7 electrons to form Na⁷⁻', 'It loses 1 proton to form Na⁺'],
+  'Losing one electron leaves a full outer shell (2.8) and one more proton than electrons.');
+M('C1.37-02', 'How does a chlorine atom (2.8.7) form a chloride ion?',
+  ['It gains 1 electron to form Cl⁻', 'It loses 1 electron to form Cl⁺', 'It loses 7 electrons to form Cl⁷⁺', 'It gains 1 proton to form Cl⁺'],
+  'Gaining one electron gives a full outer shell (2.8.8) and a 1− charge.');
+T('C1.37-03', 'Metal atoms gain electrons to form negative ions.', false,
+  'False. Metal atoms <b>lose</b> electrons to form <b>positive</b> ions. Non-metals gain electrons to form negative ions.');
+T('C1.37-04', 'When an atom becomes an ion, its number of protons stays the same.', true,
+  'True. Only electrons are lost or gained. The proton number stays the same, so it is still the same element.');
+M('C1.38-01', 'What is the charge on an ion of a <b>Group 3</b> metal, such as aluminium?',
+  ['3+', '3−', '5−', '1+'],
+  'Group 3 metals lose 3 electrons: Al³⁺.');
+M('C1.38-02', 'What is the charge on an ion formed by a <b>Group 5</b> non-metal, such as nitrogen?',
+  ['3−', '5+', '5−', '3+'],
+  'Nitrogen (2.5) gains 3 electrons to fill its outer shell: N³⁻.');
+M('C1.38-03', 'What is the formula of the <b>sulfate</b> ion?',
+  ['SO₄²⁻', 'SO₃²⁻', 'S²⁻', 'SO₄⁻'],
+  'Sulfate is SO₄²⁻. (S²⁻ is sulfide.)');
+M('C1.38-04', 'What is the formula of the <b>ammonium</b> ion?',
+  ['NH₄⁺', 'NH₃', 'NH₄⁻', 'NO₃⁻'],
+  'Ammonium is NH₄⁺, one of the few positive ions that is not a metal. NO₃⁻ is nitrate.');
+M('C1.38-05', 'Which ion is <b>iron(III)</b>?',
+  ['Fe³⁺', 'Fe²⁺', 'Fe³⁻', 'Fe⁺'],
+  'The Roman numeral gives the charge: iron(III) is Fe³⁺, iron(II) is Fe²⁺.');
+M('C1.38-06', 'Which pair of ions both have a charge of 1−?',
+  ['Hydroxide and nitrate', 'Sulfate and carbonate', 'Hydroxide and carbonate', 'Nitrate and sulfate'],
+  'OH⁻ and NO₃⁻ are 1−. SO₄²⁻ and CO₃²⁻ are 2−.');
+T('C1.38-07', 'The silver ion is Ag²⁺.', false,
+  'False. The silver ion is <b>Ag⁺</b>. (Cu²⁺, Fe²⁺, Pb²⁺ and Zn²⁺ are the 2+ ones.)');
+M('C1.39-01', 'What is the formula of magnesium chloride?',
+  ['MgCl₂', 'MgCl', 'Mg₂Cl', 'Mg₂Cl₃'],
+  'Mg²⁺ needs two Cl⁻ ions to balance the charge: <b>MgCl₂</b>.');
+M('C1.39-02', 'What is the formula of aluminium oxide?',
+  ['Al₂O₃', 'AlO', 'Al₃O₂', 'AlO₃'],
+  'Al³⁺ and O²⁻: 2 × (+3) = +6 and 3 × (−2) = −6. So <b>Al₂O₃</b>.');
+M('C1.39-03', 'What is the formula of calcium hydroxide?',
+  ['Ca(OH)₂', 'CaOH', 'CaOH₂', 'Ca₂OH'],
+  'Ca²⁺ needs two OH⁻ ions. Brackets show there are two whole hydroxide ions: <b>Ca(OH)₂</b>.');
+M('C1.39-04', 'What is the formula of ammonium sulfate?',
+  ['(NH₄)₂SO₄', 'NH₄SO₄', 'NH₄(SO₄)₂', '(NH₄)₃SO₄'],
+  'Two NH₄⁺ ions balance one SO₄²⁻ ion: <b>(NH₄)₂SO₄</b>.');
+M('C1.39-05', 'What is the formula of sodium oxide?',
+  ['Na₂O', 'NaO', 'NaO₂', 'Na₂O₂'],
+  'Two Na⁺ ions balance one O²⁻ ion: <b>Na₂O</b>.');
+M('C1.40-01', 'When magnesium (2.8.2) reacts with oxygen (2.6), how many electrons are transferred from each magnesium atom?',
+  ['2', '1', '6', '8'],
+  'Mg loses 2 electrons and O gains 2, forming Mg²⁺ and O²⁻.');
+M('C1.40-02', 'When calcium reacts with chlorine to form CaCl₂, what happens to the electrons?',
+  ['Calcium gives one electron to each of two chlorine atoms', 'Calcium gives two electrons to one chlorine atom', 'Each chlorine atom gives one electron to calcium', 'Calcium and chlorine share a pair of electrons'],
+  'Each Cl atom needs only one electron, so two Cl atoms are needed to take calcium’s two outer electrons.');
+T('C1.40-03', 'In a dot-and-cross diagram, ions are drawn in square brackets with their charge outside.', true,
+  'True. For example [Na]⁺ and [Cl]⁻, showing only the outer shells.');
+M('C1.41-01', 'What is an <b>ionic bond</b>?',
+  ['The electrostatic attraction between oppositely charged ions', 'A shared pair of electrons', 'The attraction between a nucleus and its own electrons', 'A force between neighbouring molecules'],
+  'Positive and negative ions attract each other strongly in all directions.');
+M('C1.42-01', 'Why does sodium chloride have a high melting point?',
+  ['Lots of energy is needed to overcome the strong attractions between ions', 'Lots of energy is needed to break the covalent bonds inside its molecules', 'Its molecules are held together by strong intermolecular forces', 'Its delocalised electrons hold the lattice tightly together'],
+  'A giant ionic lattice has many strong attractions between oppositely charged ions in all directions.');
+M('C1.42-02', 'Magnesium oxide (Mg²⁺ O²⁻) has a much higher melting point than sodium chloride (Na⁺ Cl⁻). Why?',
+  ['Its ions have higher charges, so the attractions are stronger', 'It contains strong covalent bonds as well as ionic bonds', 'Its ions are larger, so they are held further apart', 'Its ions are free to move, which makes it more stable'],
+  'Bigger charges give stronger electrostatic attractions, which need more energy to overcome.');
+T('C1.43-01', 'Solid sodium chloride conducts electricity because it contains ions.', false,
+  'False. In the solid, the ions are held in fixed positions and cannot move.');
+M('C1.43-02', 'Why does molten sodium chloride conduct electricity?',
+  ['Its ions are free to move', 'Its electrons are free to move', 'Its molecules are free to move', 'It contains metal atoms'],
+  'Ionic compounds conduct when molten or in aqueous solution because the <b>ions</b> can move. It is not electrons.');
+M('C1.43-03', 'In which state does an ionic compound <b>not</b> conduct electricity?',
+  ['Solid', 'Molten', 'Dissolved in water', 'It conducts in all states'],
+  'Solid: ions fixed. Molten or aqueous: ions free to move, so it conducts.');
+
+/* ===================== CHEMISTRY 1(g) Covalent bonding ===================== */
+M('C1.44-01', 'What is a <b>covalent bond</b>?',
+  ['A shared pair of electrons between two atoms', 'The transfer of electrons from a metal to a non-metal', 'The attraction between oppositely charged ions', 'A sea of delocalised electrons'],
+  'Covalent bonds usually form between non-metal atoms.');
+M('C1.44-02', 'Covalent bonds usually form between…',
+  ['non-metal atoms', 'metal atoms', 'a metal and a non-metal', 'noble gas atoms'],
+  'Metal + non-metal usually gives ionic bonding. Non-metal + non-metal gives covalent bonding.');
+M('C1.45-01', 'What holds the two atoms together in a covalent bond?',
+  ['The attraction between the shared pair of electrons and both nuclei', 'The attraction between a positive ion and a negative ion', 'The attraction between the two positively charged nuclei', 'Magnetic forces between the electrons in each atom'],
+  'Both positive nuclei are attracted to the negative shared pair between them.');
+M('C1.46-01', 'How many electrons are shared between the two atoms in a nitrogen molecule (N₂)?',
+  ['6', '2', '3', '4'],
+  'N₂ has a triple bond: 3 shared pairs = <b>6</b> electrons.');
+M('C1.46-02', 'How many lone (non-bonding) pairs of electrons are on the oxygen atom in water (H₂O)?',
+  ['2', '1', '0', '4'],
+  'Oxygen has 6 outer electrons: 2 are used in the two O–H bonds and 4 form 2 lone pairs.');
+M('C1.46-03', 'Which molecule contains a <b>double</b> bond?',
+  ['Ethene, C₂H₄', 'Ethane, C₂H₆', 'Methane, CH₄', 'Hydrogen chloride, HCl'],
+  'Ethene has a C=C double bond. Carbon dioxide (O=C=O) and oxygen (O=O) also have double bonds.');
+M('C1.46-04', 'How many covalent bonds are in a molecule of ammonia (NH₃)?',
+  ['3', '1', '4', '5'],
+  'Three N–H single bonds, plus one lone pair on the nitrogen.');
+M('C1.46-05', 'How many covalent bonds are in a molecule of ethane (C₂H₆)?',
+  ['7', '6', '8', '2'],
+  'Six C–H bonds plus one C–C bond = <b>7</b>.');
+T('C1.46-06', 'A carbon dioxide molecule contains two double bonds.', true,
+  'True. O=C=O: carbon shares two pairs of electrons with each oxygen.');
+M('C1.47-01', 'Why do substances with simple molecular structures have low melting and boiling points?',
+  ['The intermolecular forces are weak and need little energy to overcome', 'The covalent bonds inside the molecules are weak and break easily', 'The ions in the structure are only loosely held in place', 'The molecules are very large, so they slide past each other'],
+  'Melting and boiling only overcome the forces <b>between</b> molecules, not the strong covalent bonds inside them.');
+T('C1.47-02', 'When water boils, the covalent bonds inside the water molecules break.', false,
+  'False. Only the weak intermolecular forces are overcome. The H₂O molecules stay whole.');
+M('C1.48-01', 'Which halogen has the highest boiling point?',
+  ['Iodine, I₂ (Mr 254)', 'Bromine, Br₂ (Mr 160)', 'Chlorine, Cl₂ (Mr 71)', 'Fluorine, F₂ (Mr 38)'],
+  'Larger molecules (higher Mr) have stronger intermolecular forces, so more energy is needed to separate them.');
+M('C1.48-02', 'Why does boiling point generally increase with relative molecular mass for simple molecular substances?',
+  ['Intermolecular forces get stronger as molecules get bigger', 'Covalent bonds get stronger as molecules get bigger', 'Bigger molecules contain ions', 'Bigger molecules have fewer electrons'],
+  'More electrons and bigger molecules → stronger forces between molecules.');
+M('C1.49-01', 'Why do substances with giant covalent structures have very high melting points?',
+  ['Many strong covalent bonds must be broken', 'They have strong intermolecular forces', 'They contain ions in a lattice', 'They have delocalised electrons'],
+  'In a giant covalent structure every atom is joined by covalent bonds, and melting means breaking lots of them.');
+M('C1.50-01', 'Why is <b>diamond</b> very hard?',
+  ['Each carbon atom is covalently bonded to four others in a rigid structure', 'It has layers of carbon atoms held together by weak forces', 'It is made of small, tightly packed C₆₀ molecules', 'It has delocalised electrons holding the atoms in place'],
+  'Four strong covalent bonds per atom in a 3D network make diamond extremely hard.');
+M('C1.50-02', 'Why does <b>graphite</b> conduct electricity?',
+  ['Each carbon is bonded to only three others, leaving delocalised electrons', 'It contains carbon ions that are free to move between the layers', 'Its layers can slide over each other, carrying charge with them', 'It has weak intermolecular forces that let electricity through'],
+  'The delocalised electrons move between and along the layers.');
+M('C1.50-03', 'Why is graphite soft and slippery?',
+  ['Its layers are held together by weak forces, so they slide over each other', 'Its covalent bonds are weak, so the atoms slide apart easily', 'It is made of small molecules that roll over each other', 'It contains ions that repel each other when it is rubbed'],
+  'Bonds within each layer are strong, but the forces between layers are weak.');
+M('C1.50-04', 'Which form of carbon is made of simple molecules?',
+  ['C₆₀ fullerene', 'Diamond', 'Graphite', 'All of them'],
+  'C₆₀ is a simple molecule, so it has a much lower melting point than diamond or graphite, which are giant structures.');
+T('C1.51-01', 'Covalent compounds usually do not conduct electricity.', true,
+  'True. They have no ions or free electrons to carry charge. (Graphite is the exception you need to know, but it is an element.)');
+MH('C1.18-04', 'Argon (Ar 39.9) is placed before potassium (Ar 39.1) even though argon atoms are heavier on average. Why?',
+  ['The table is in order of atomic number, and argon has fewer protons', 'The table is in order of discovery, and argon was discovered first', 'Metals always go after non-metals, so potassium has to come later', 'Argon has more neutrons, so it is placed earlier in the table'],
+  'Argon has 18 protons, potassium 19. Ordering by atomic number puts elements with similar properties in the same group.');
+MH('C1.20-03', 'Element X conducts electricity, and its oxide reacts with acids to form a salt and water. X is…',
+  ['a metal', 'a non-metal', 'a noble gas', 'impossible to tell'],
+  'Conducting and having a basic oxide are both properties of metals.');
+T('C1.21-03', 'Hydrogen is a metal because it is at the top of Group 1.', false,
+  'False. Hydrogen is a non-metal. It is usually placed on its own at the top of the table.');
+M('C1.22-03', 'How many occupied electron shells does an element in Period 4 have?',
+  ['4', '1', '8', '2'],
+  'The period number = the number of occupied shells.');
+M('C1.23-02', 'Lithium, sodium and potassium all react with water to give hydrogen and an alkaline solution. Why do they react in a similar way?',
+  ['They each have one outer electron', 'They have the same number of shells', 'They have the same mass', 'They are all liquids'],
+  'Same number of outer electrons → similar chemical reactions.');
+T('C1.23-03', 'Elements in the same period have similar chemical properties.', false,
+  'False. Elements in the same <b>group</b> have similar properties. Across a period they change from metals to non-metals.');
+T('C1.24-02', 'Noble gases readily gain electrons to form negative ions.', false,
+  'False. Their outer shells are already full, so they do not need to gain, lose or share electrons.');
+MH('C1.24-03', 'Argon has the configuration 2.8.8. Why is it used inside some light bulbs instead of air?',
+  ['It is unreactive, so the hot filament does not react with it', 'It glows brightly as soon as electricity passes through it', 'It conducts electricity well, so the bulb uses less energy', 'It reacts with the filament to make a protective coating'],
+  'A full outer shell makes argon unreactive. Oxygen in air would react with the hot filament.');
+MH('C1.37-05', 'A particle has 16 protons and 18 electrons. What is it?',
+  ['A sulfide ion, S²⁻', 'A sulfur atom', 'An argon atom', 'A sulfur ion, S²⁺'],
+  '16 protons = sulfur. Two extra electrons give a 2− charge.');
+MH('C1.38-08', 'Which ion has the same electronic configuration as a neon atom (2.8)?',
+  ['Na⁺', 'K⁺', 'Cl⁻', 'Li⁺'],
+  'Na (2.8.1) loses one electron → 2.8. K⁺ and Cl⁻ are 2.8.8; Li⁺ is 2.');
+MH('C1.39-06', 'What is the formula of iron(III) sulfate?',
+  ['Fe₂(SO₄)₃', 'FeSO₄', 'Fe₃(SO₄)₂', 'Fe(SO₄)₃'],
+  'Fe³⁺ and SO₄²⁻: 2 × (+3) = +6 and 3 × (−2) = −6.');
+MH('C1.39-07', 'What is the formula of lead(II) nitrate?',
+  ['Pb(NO₃)₂', 'PbNO₃', 'Pb₂NO₃', 'PbNO₃₂'],
+  'Pb²⁺ needs two NO₃⁻ ions. Brackets show two whole nitrate ions.');
+MH('C1.40-04', 'Aluminium (2.8.3) reacts with fluorine (2.7) to form AlF₃. What happens to the electrons?',
+  ['One aluminium atom gives one electron to each of three fluorine atoms', 'Three aluminium atoms each give one electron to one fluorine atom', 'Aluminium and fluorine share three pairs of electrons', 'Each fluorine atom gives three electrons to aluminium'],
+  'Al loses 3 electrons (Al³⁺); each F gains 1 (F⁻). So three F atoms are needed.');
+T('C1.41-02', 'In an ionic lattice, each ion is attracted to the oppositely charged ions around it in all directions.', true,
+  'True. That is why the lattice is a giant, strong structure.');
+MH('C1.41-03', 'Which pair of ions attract each other most strongly (assume the same distance apart)?',
+  ['Mg²⁺ and O²⁻', 'Na⁺ and Cl⁻', 'K⁺ and Br⁻', 'Li⁺ and F⁻'],
+  'Higher charges give stronger electrostatic attraction.');
+T('C1.42-03', 'Ionic compounds have high melting points because a lot of energy is needed to break covalent bonds.', false,
+  'False. It is the strong electrostatic attractions between <b>ions</b> that must be overcome. There are no covalent bonds to break.');
+T('C1.44-03', 'A single covalent bond contains two electrons.', true,
+  'True. One shared pair = one single bond.');
+MH('C1.45-02', 'In a hydrogen molecule (H₂), what are the shared electrons attracted to?',
+  ['Both nuclei', 'Only one nucleus', 'Each other', 'Nothing: they are free to move'],
+  'The negative shared pair is attracted to both positive nuclei, which holds the atoms together.');
+T('C1.45-03', 'Covalent bonds are weak.', false,
+  'False. Covalent bonds are strong. It is the forces <b>between</b> simple molecules that are weak.');
+MH('C1.46-07', 'In methane (CH₄), how many electrons are in the outer shell of each hydrogen atom?',
+  ['2', '1', '4', '8'],
+  'Each H shares one pair with carbon, so it has 2 electrons: a full first shell.');
+MH('C1.47-03', 'Chlorine (Cl₂) is a gas at room temperature. Why?',
+  ['The intermolecular forces between Cl₂ molecules are weak', 'The covalent bond between the two Cl atoms is weak', 'Chlorine is made of ions', 'Chlorine has a giant structure'],
+  'Little energy is needed to separate the molecules, so its boiling point is below room temperature.');
+MH('C1.48-03', 'Which of these alkanes has the highest boiling point?',
+  ['Butane, C₄H₁₀ (Mr 58)', 'Propane, C₃H₈ (Mr 44)', 'Ethane, C₂H₆ (Mr 30)', 'Methane, CH₄ (Mr 16)'],
+  'Highest Mr → strongest intermolecular forces → highest boiling point.');
+M('C1.49-02', 'Which of these has a giant covalent structure?',
+  ['Diamond', 'Water', 'Carbon dioxide', 'Sodium chloride'],
+  'Water and carbon dioxide are simple molecules. Sodium chloride is ionic.');
+MH('C1.49-03', 'Why does diamond have a much higher melting point than C₆₀ fullerene?',
+  ['Melting diamond breaks covalent bonds; melting C₆₀ only overcomes weak forces', 'Diamond has far more carbon atoms in each molecule than C₆₀ has', 'C₆₀ contains ions, and ionic attractions are weaker than covalent bonds', 'Diamond has delocalised electrons that hold its atoms more tightly'],
+  'Diamond is a giant covalent structure. C₆₀ is made of separate molecules.');
+MH('C1.50-05', 'Graphite conducts electricity but diamond does not. Why?',
+  ['In graphite each carbon bonds to 3 others, leaving free electrons; in diamond all 4 are used', 'Graphite contains carbon ions that are free to move, but diamond does not', 'Diamond is too hard and dense for any electrons to move through it', 'Graphite is a metal, while diamond is a non-metal form of carbon'],
+  'Diamond has no free electrons because each carbon bonds to four others.');
+M('C1.51-02', 'Why do simple covalent substances not conduct electricity?',
+  ['They have no ions or free electrons to carry charge', 'Their molecules are too large to move through the substance', 'Their covalent bonds are too strong to let electrons pass', 'They are always gases, and gases cannot conduct'],
+  'Charge can only flow if there are charged particles that can move.');
+T('C1.51-03', 'A solution of sugar (a covalent compound) in pure water conducts electricity.', false,
+  'False. Sugar dissolves as molecules, not ions, so there is nothing to carry the charge.');
+
+/* ===================== CHEMISTRY 1(c) Atomic structure (added 6 Nov 2026) ===================== */
+M('C1.14-01', 'What is an <b>atom</b>?',
+  ['The smallest particle of an element that can take part in a reaction', 'Two or more particles of an element chemically bonded together', 'A particle with a charge, formed by losing or gaining electrons', 'A mixture of protons, neutrons and electrons from different elements'],
+  'Everything is made of atoms.');
+M('C1.14-02', 'What is a <b>molecule</b>?',
+  ['Two or more atoms chemically bonded together', 'A single atom of a noble gas such as neon', 'A charged particle made by losing electrons', 'A mixture of two elements that are not bonded'],
+  'Examples: O₂, H₂O, CO₂.');
+T('C1.14-03', 'A molecule can contain atoms of only one element.', true,
+  'True. O₂ and N₂ are molecules of elements. H₂O is a molecule of a compound.');
+MH('C1.14-04', 'Which of these is made of molecules?',
+  ['Water, H₂O', 'Neon, Ne', 'Iron, Fe', 'Sodium chloride, NaCl'],
+  'Neon exists as single atoms, iron is a metal and sodium chloride is a giant ionic lattice.');
+M('C1.15-01', 'What are the relative masses of a proton, a neutron and an electron?',
+  ['1, 1, about 1/1836', '1, 0, 1', '1, 1, 1', '0, 1, 1/1836'],
+  'Protons and neutrons have about the same mass. Electrons are almost 2000 times lighter.');
+M('C1.15-02', 'What is the relative charge of a neutron?',
+  ['0', '+1', '−1', '+2'],
+  'Proton +1, neutron 0, electron −1.');
+M('C1.15-03', 'Where is almost all the mass of an atom?',
+  ['In the nucleus', 'In the electron shells', 'Spread evenly through the atom', 'In the empty space'],
+  'Protons and neutrons (in the nucleus) carry nearly all the mass.');
+T('C1.15-04', 'An electron has about the same mass as a proton.', false,
+  'False. An electron is about 1/1836 of the mass of a proton.');
+MH('C1.15-05', 'Why does an atom have no overall charge?',
+  ['It has the same number of protons as electrons', 'Its neutrons cancel out the charge of its protons', 'Its electrons have no charge, so nothing to balance', 'Its nucleus has no charge, so the atom has none'],
+  'Each +1 from a proton is balanced by a −1 from an electron.');
+M('C1.16-01', 'What is the <b>mass number</b> of an atom?',
+  ['The total number of protons and neutrons', 'The total number of protons and electrons', 'The number of protons in the nucleus', 'The number of neutrons in the nucleus'],
+  'Atomic number = protons. Mass number = protons + neutrons.');
+M('C1.16-02', 'What are <b>isotopes</b>?',
+  ['Atoms of the same element with different numbers of neutrons', 'Atoms of different elements with the same mass number', 'Atoms with different numbers of protons', 'Ions of the same element'],
+  'Same atomic number, different mass number.');
+T('C1.16-03', 'Isotopes of an element have different numbers of protons.', false,
+  'False. Changing the number of protons makes a different element. Isotopes differ in neutrons.');
+MH('C1.16-04', 'Why do isotopes of an element have the same chemical properties?',
+  ['They have the same number of electrons, arranged the same way', 'They have the same number of neutrons in the nucleus', 'They have exactly the same mass as each other', 'They have the same mass number but different protons'],
+  'Chemical reactions depend on electrons, and isotopes have identical electronic configurations.');
+M('C1.16-05', 'What is the <b>relative atomic mass</b> (Ar) of an element?',
+  ['The average mass of its atoms compared with 1/12 of a carbon-12 atom', 'The mass number of the most common isotope of that element', 'The total number of protons and electrons in one atom', 'The actual mass of one atom of the element, in grams'],
+  'It is an average that takes account of all the isotopes and how common they are.');
+M('C1.17-01', 'Chlorine is 75% chlorine-35 and 25% chlorine-37. What is its relative atomic mass?',
+  ['35.5', '36', '35', '37'],
+  '(75 × 35 + 25 × 37) ÷ 100 = (2625 + 925) ÷ 100 = <b>35.5</b>.');
+M('C1.17-02', 'Why is the relative atomic mass of chlorine (35.5) not a whole number?',
+  ['It is an average of the masses of its isotopes', 'Chlorine atoms contain half a neutron', 'Electrons add half a mass unit', 'It has been rounded wrongly'],
+  'No single atom has a mass of 35.5: it is a weighted average.');
+MH('C1.17-03', 'Copper is 69% copper-63 and 31% copper-65. What is its relative atomic mass to 1 decimal place?',
+  ['63.6', '64.0', '63.4', '64.4'],
+  '(69 × 63 + 31 × 65) ÷ 100 = (4347 + 2015) ÷ 100 = <b>63.62 → 63.6</b>.');
+
+/* ===================== CHEMISTRY 1(a) States of matter (added 7 Nov 2026) ===================== */
+M('C1.1-01', 'Which describes the particles in a <b>solid</b>?',
+  ['Close together in a regular pattern, vibrating about fixed positions', 'Close together but randomly arranged, moving past each other', 'Far apart and randomly arranged, moving quickly in all directions', 'Far apart in a regular pattern, vibrating about fixed positions'],
+  'Solid: regular, close, vibrate. Liquid: close, random, slide past each other. Gas: far apart, random, fast.');
+M('C1.1-02', 'Which describes the particles in a <b>liquid</b>?',
+  ['Close together, randomly arranged and able to move past each other', 'Close together in neat rows and only able to vibrate on the spot', 'Far apart, randomly arranged and moving quickly in straight lines', 'Far apart in a regular pattern and not moving at all'],
+  'That is why liquids flow and take the shape of their container but can’t easily be compressed.');
+M('C1.1-03', 'In which state do the particles have the <b>most</b> energy?',
+  ['Gas', 'Liquid', 'Solid', 'All have the same energy'],
+  'Gas particles move fastest, so they have the most kinetic energy.');
+T('C1.1-04', 'Liquids can be compressed easily because their particles are far apart.', false,
+  'False. Liquid particles are close together (touching), so liquids hardly compress. Gases compress easily because their particles are far apart.');
+MH('C1.1-05', 'Why does a liquid take the shape of its container but keep the same volume?',
+  ['Its particles can move past each other but stay close together', 'Its particles are far apart and move freely in all directions', 'Its particles are fixed in a regular pattern but can vibrate', 'Its particles expand until they fill the whole container'],
+  'Particles sliding past each other = flows. Particles still touching = fixed volume.');
+M('C1.2-01', 'What is the change from a gas to a liquid called?',
+  ['Condensing', 'Evaporating', 'Melting', 'Freezing'],
+  'Melting (s→l), freezing (l→s), boiling/evaporating (l→g), condensing (g→l), sublimation (s→g).');
+M('C1.2-02', 'What is the change directly from a solid to a gas called?',
+  ['Sublimation', 'Evaporation', 'Condensation', 'Melting'],
+  'For example, solid carbon dioxide (dry ice) sublimes.');
+M('C1.2-03', 'When a solid melts, what happens to its particles?',
+  ['They gain energy, vibrate more and break free of fixed positions', 'They lose energy, vibrate less and move closer together', 'They gain energy and spread far apart, moving very quickly', 'They stop vibrating and slide past each other instead'],
+  'Heating gives particles energy to overcome some of the forces holding them in place.');
+T('C1.2-04', 'When a liquid freezes, its particles gain energy.', false,
+  'False. The particles <b>lose</b> energy to the surroundings and settle into a regular arrangement.');
+MH('C1.2-05', 'While ice is melting, its temperature stays at 0 °C even though it is being heated. Why?',
+  ['The energy is used to overcome forces between particles, not to raise the temperature', 'The thermometer cannot measure any temperature above 0 °C while ice is present', 'Ice cannot absorb any heat energy at all until every bit of it has melted', 'The heat energy is reflected away by the shiny surface of the ice'],
+  'During a change of state, energy goes into breaking forces between particles, so the temperature stays constant.');
+M('C1.3-01', 'A purple crystal of potassium manganate(VII) is placed in water. After a while all the water is pale purple. What explains this?',
+  ['The particles diffuse and spread out evenly', 'The water particles turn purple', 'The crystal reacts with the water', 'The crystal particles sink to the bottom'],
+  'Diffusion: particles move randomly and spread from high to low concentration.');
+M('C1.3-02', 'A coloured solution is diluted several times. The colour gets paler but never disappears completely. What does this show?',
+  ['It is made of tiny particles, which become more spread out', 'The particles get smaller each time the solution is diluted', 'Some of the particles are destroyed each time water is added', 'The water particles slowly change colour to match the dye'],
+  'There are huge numbers of tiny particles. Diluting spreads them out, so there are fewer in each drop.');
+MH('C1.3-03', 'Cotton wool soaked in ammonia is put at one end of a tube and cotton wool soaked in hydrogen chloride at the other. A white ring forms nearer the hydrogen chloride end. Why?',
+  ['Ammonia particles are lighter, so they diffuse faster and travel further', 'Hydrogen chloride particles are lighter, so they diffuse faster', 'Both gases diffuse at the same speed, so they meet in the middle', 'The white ring forms where the tube is warmest, near that end'],
+  'NH₃ (Mr 17) is lighter than HCl (Mr 36.5), so it diffuses faster.');
+T('C1.3-04', 'Gases diffuse more slowly at higher temperatures.', false,
+  'False. At higher temperatures the particles move faster, so gases diffuse <b>faster</b>.');
+M('C1.4-01', 'Salt is dissolved in water. Which is the <b>solvent</b>?',
+  ['Water', 'Salt', 'Salt water', 'Both: they mix together'],
+  'Solute (salt) dissolves in the solvent (water) to make a solution (salt water).');
+M('C1.4-02', 'What is a <b>saturated solution</b>?',
+  ['A solution in which no more solute will dissolve at that temperature', 'A solution that contains only water and no dissolved substances', 'A solution in which the solute has spread out evenly everywhere', 'A solution that has been heated until all the water evaporated'],
+  'Add more solute to a saturated solution and it will just sit at the bottom.');
+M('C1.4-03', 'What is a <b>solute</b>?',
+  ['The substance that dissolves', 'The liquid that does the dissolving', 'The mixture that forms', 'The solid left after filtering'],
+  'Solute + solvent → solution.');
+T('C1.4-04', 'A solution is a mixture of a solute and a solvent.', true,
+  'True. Dissolving does not make a new substance, so a solution is a mixture.');
+
+/* ===================== CHEMISTRY 1(b) Elements, compounds and mixtures (added 7 Nov 2026) ===================== */
+M('C1.8-01', 'Which of these is a <b>compound</b>?',
+  ['Water, H₂O', 'Oxygen, O₂', 'Air', 'Iron, Fe'],
+  'A compound contains two or more elements chemically combined. O₂ and Fe are elements; air is a mixture.');
+M('C1.8-02', 'Which of these is a <b>mixture</b>?',
+  ['Sea water', 'Carbon dioxide', 'Sodium chloride', 'Copper'],
+  'Sea water is water with dissolved salts, not chemically combined.');
+M('C1.8-03', 'What is an <b>element</b>?',
+  ['A substance made of only one type of atom', 'A substance made of two types of atom bonded together', 'Two or more substances mixed but not bonded', 'Any substance that is a solid'],
+  'Every element has its own symbol in the Periodic Table.');
+T('C1.8-04', 'The substances in a mixture are chemically bonded together.', false,
+  'False. In a mixture the substances are not chemically combined, so they can be separated by physical methods.');
+MH('C1.8-05', 'Iron filings and sulfur powder are stirred together. Which statement is correct?',
+  ['It is a mixture: a magnet can pull out the iron', 'It is a compound: the iron and sulfur are bonded', 'It is an element: it contains only iron', 'It is a compound: it has a fixed formula'],
+  'They are not chemically combined until heated. Heating them makes the compound iron sulfide.');
+M('C1.9-01', 'How can you tell if a substance is <b>pure</b>?',
+  ['It melts or boils at one fixed temperature', 'It melts over a range of temperatures', 'It is colourless', 'It dissolves in water'],
+  'Mixtures melt and boil over a range of temperatures.');
+MH('C1.9-02', 'Pure water boils at 100 °C. A sample of water boils between 101 °C and 103 °C. What does this tell you?',
+  ['It is impure: it contains dissolved substances', 'It is pure, but the thermometer is wrong', 'It is pure water at a different pressure', 'It is a compound, not a mixture'],
+  'Impurities change the boiling point and make it happen over a range.');
+T('C1.9-03', 'A mixture always melts at one exact temperature.', false,
+  'False. A pure substance has a fixed melting point; a mixture usually melts over a range of temperatures.');
+M('C1.10-01', 'Which method separates an insoluble solid from a liquid?',
+  ['Filtration', 'Crystallisation', 'Simple distillation', 'Chromatography'],
+  'The solid stays in the filter paper as the residue; the liquid passes through as the filtrate.');
+M('C1.10-02', 'Which method gets pure water from salt water?',
+  ['Simple distillation', 'Filtration', 'Chromatography', 'Fractional distillation'],
+  'The water boils, then is cooled in a condenser and collected. The salt stays behind.');
+M('C1.10-03', 'Which method gets solid salt crystals from salt solution?',
+  ['Crystallisation', 'Filtration', 'Chromatography', 'Condensation'],
+  'Heat to evaporate some water, then leave to cool so crystals form.');
+M('C1.10-04', 'Which method separates a mixture of liquids with different boiling points, such as ethanol and water?',
+  ['Fractional distillation', 'Filtration', 'Crystallisation', 'Simple distillation'],
+  'A fractionating column lets the liquids separate as each boils off at its own temperature.');
+MH('C1.10-05', 'In simple distillation, what is the job of the condenser?',
+  ['To cool the vapour so it turns back into a liquid', 'To heat the mixture so that the liquid boils', 'To trap solid impurities so they are filtered out', 'To keep the vapour hot so it does not condense'],
+  'Cold water flows around the condenser, so the vapour condenses and drips into the collecting flask.');
+M('C1.11-01', 'A chromatogram of an ink shows three spots. What does this tell you?',
+  ['The ink contains at least three different substances', 'The ink is a pure substance that has split into three', 'The ink was dissolved in three different solvents', 'The ink is insoluble, so it left three marks behind'],
+  'Each spot is a different dissolved substance. (Insoluble substances stay on the start line.)');
+MH('C1.11-02', 'On a chromatogram, an unknown ink has spots at the same heights as dyes A and C. What can you conclude?',
+  ['The ink probably contains dyes A and C', 'The ink is pure', 'The ink contains A, B and C', 'The ink contains neither A nor C'],
+  'Spots that travel the same distance in the same solvent are likely the same substance.');
+T('C1.11-03', 'A pure substance gives only one spot on a chromatogram.', true,
+  'True. A mixture of soluble substances gives more than one spot.');
+M('C1.12-01', 'A spot travels 3.0 cm and the solvent front travels 6.0 cm. What is the Rf value?',
+  ['0.5', '2.0', '3.0', '9.0'],
+  'Rf = distance moved by spot ÷ distance moved by solvent = 3.0 ÷ 6.0 = <b>0.5</b>.');
+T('C1.12-02', 'An Rf value can be greater than 1.', false,
+  'False. A spot cannot travel further than the solvent, so Rf is always between 0 and 1.');
+M('C1.13-01', 'Why is the start line on chromatography paper drawn in <b>pencil</b>?',
+  ['Pencil does not dissolve in the solvent, so it won’t run', 'Pencil lines are easier to see than ink when wet', 'Pencil helps the solvent soak up the paper faster', 'Pencil stops the spots of ink spreading sideways'],
+  'An ink line would dissolve and add extra spots.');
+M('C1.13-02', 'Why must the start line be <b>above</b> the solvent level in the beaker?',
+  ['Otherwise the spots dissolve into the solvent in the beaker', 'So that the bottom of the paper does not get wet at all', 'So the solvent travels up the paper more quickly', 'So the pencil line stays dry and can still be seen'],
+  'If the spots are under the solvent, they wash off into it.');
+
+/* ===================== CHEMISTRY 1(e) Formulae, equations and calculations (added 7 Nov 2026) ===================== */
+M('C1.25-01', 'Which is the correctly balanced equation for magnesium burning in oxygen?',
+  ['2Mg + O₂ → 2MgO', 'Mg + O₂ → MgO', 'Mg + O → MgO', 'Mg + O₂ → MgO₂'],
+  'Two O atoms on the left need 2MgO on the right, then 2Mg to balance magnesium.');
+M('C1.25-02', 'Balance: <b>?</b>H₂ + O₂ → 2H₂O',
+  ['2', '1', '4', '3'],
+  '2H₂ + O₂ → 2H₂O: 4 H atoms and 2 O atoms on each side.');
+M('C1.25-03', 'What does the state symbol (aq) mean?',
+  ['Dissolved in water', 'Liquid', 'Gas', 'Solid'],
+  '(s) solid, (l) liquid, (g) gas, (aq) aqueous = dissolved in water.');
+MH('C1.25-04', 'Balance: CH₄ + <b>?</b>O₂ → CO₂ + 2H₂O',
+  ['2', '1', '3', '4'],
+  'On the right there are 2 + 2 = 4 O atoms, so you need 2O₂.');
+T('C1.25-05', 'Balancing an equation means changing the small numbers in the formulae.', false,
+  'False. You only change the big numbers in front of formulae. Changing H₂O to H₂O₂ would make a different substance.');
+M('C1.26-01', 'What is the relative formula mass (Mr) of carbon dioxide, CO₂? (C = 12, O = 16)',
+  ['44', '28', '40', '56'],
+  '12 + (2 × 16) = <b>44</b>.');
+M('C1.26-02', 'What is the Mr of calcium hydroxide, Ca(OH)₂? (Ca = 40, O = 16, H = 1)',
+  ['74', '57', '58', '114'],
+  '40 + 2 × (16 + 1) = 40 + 34 = <b>74</b>.');
+M('C1.27-01', 'What is the unit for the amount of a substance?',
+  ['The mole (mol)', 'The gram (g)', 'The litre (dm³)', 'The relative formula mass'],
+  'One mole of a substance has a mass in grams equal to its Ar or Mr.');
+T('C1.27-02', 'One mole of carbon atoms has a mass of 6 g.', false,
+  'False. The Ar of carbon is 12, so one mole has a mass of <b>12 g</b>. (6 is carbon’s atomic number.)');
+M('C1.28-01', 'How many moles are in 36 g of water (Mr = 18)?',
+  ['2 mol', '0.5 mol', '18 mol', '648 mol'],
+  'moles = mass ÷ Mr = 36 ÷ 18 = <b>2 mol</b>.');
+M('C1.28-02', 'What is the mass of 0.5 mol of sodium chloride (Mr = 58.5)?',
+  ['29.25 g', '117 g', '58.5 g', '0.0085 g'],
+  'mass = moles × Mr = 0.5 × 58.5 = <b>29.25 g</b>.');
+M('C1.29-01', '2Mg + O₂ → 2MgO. How many moles of MgO are made from 3 moles of Mg?',
+  ['3 mol', '1.5 mol', '6 mol', '2 mol'],
+  'The ratio Mg : MgO is 2 : 2 = 1 : 1, so 3 mol Mg → <b>3 mol MgO</b>.');
+MH('C1.29-02', 'CaCO₃ → CaO + CO₂. What mass of CaO is made from 50 g of CaCO₃? (Mr CaCO₃ = 100, CaO = 56)',
+  ['28 g', '50 g', '56 g', '22 g'],
+  '50 ÷ 100 = 0.5 mol CaCO₃ → 0.5 mol CaO (1 : 1). 0.5 × 56 = <b>28 g</b>.');
+M('C1.30-01', 'The theoretical yield is 20 g but only 15 g is made. What is the percentage yield?',
+  ['75%', '133%', '25%', '5%'],
+  'percentage yield = actual ÷ theoretical × 100 = 15 ÷ 20 × 100 = <b>75%</b>.');
+MH('C1.30-02', 'Which is <b>not</b> a reason why the percentage yield of a reaction is less than 100%?',
+  ['The reactants were weighed accurately', 'Some product was lost when it was filtered', 'The reaction did not go to completion', 'Some reactants made other products instead'],
+  'Accurate weighing does not lose product. The others all reduce the amount of product collected.');
+M('C1.31-01', 'Copper(II) sulfate crystals are heated until they turn white. The mass falls. What has been lost?',
+  ['Water of crystallisation', 'Copper', 'Sulfur dioxide', 'Oxygen'],
+  'Blue hydrated CuSO₄·5H₂O loses its water to become white anhydrous CuSO₄. The loss in mass is the water.');
+MH('C1.31-02', 'Why is a metal oxide heated repeatedly until its mass stops changing?',
+  ['To make sure the reaction is complete', 'To let water from the crucible evaporate', 'To make the oxide decompose back into the metal', 'To make the readings more precise by repeating them'],
+  'Heating to constant mass means no more change is happening, so the reaction has finished.');
+M('C1.32-01', 'What is an <b>empirical formula</b>?',
+  ['The simplest whole-number ratio of atoms of each element in a compound', 'The actual number of atoms of each element in a molecule', 'The formula of an element', 'The formula showing all the bonds'],
+  'For example, ethane C₂H₆ has the empirical formula CH₃.');
+M('C1.32-02', 'The molecular formula of glucose is C₆H₁₂O₆. What is its empirical formula?',
+  ['CH₂O', 'C₆H₁₂O₆', 'C₂H₄O₂', 'CHO'],
+  'Divide by the highest common factor, 6: C₁H₂O₁.');
+M('C1.33-01', 'A compound contains 12 g of carbon (Ar 12) and 4 g of hydrogen (Ar 1). What is its empirical formula?',
+  ['CH₄', 'C₃H', 'CH', 'C₁₂H₄'],
+  'C: 12 ÷ 12 = 1 mol. H: 4 ÷ 1 = 4 mol. Ratio 1 : 4 → <b>CH₄</b>.');
+MH('C1.33-02', 'A hydrocarbon has the empirical formula CH₂ and an Mr of 42. What is its molecular formula?',
+  ['C₃H₆', 'CH₂', 'C₂H₄', 'C₄H₈'],
+  'CH₂ has a mass of 14. 42 ÷ 14 = 3, so (CH₂)₃ = <b>C₃H₆</b>.');
+M('C1.36-01', 'In the experiment to find the formula of magnesium oxide, why is the crucible lid lifted from time to time?',
+  ['To let oxygen in so the magnesium can burn', 'To let the magnesium oxide escape as smoke', 'To let the crucible cool down between heatings', 'To stop the crucible cracking from the heat'],
+  'Lift it only briefly so that oxygen gets in but little white smoke (MgO) escapes.');
+MH('C1.36-02', 'Magnesium is heated in a crucible. Mass of Mg = 0.24 g; mass of oxide = 0.40 g. What is the formula of the oxide? (Mg = 24, O = 16)',
+  ['MgO', 'MgO₂', 'Mg₂O', 'Mg₂O₃'],
+  'O = 0.40 − 0.24 = 0.16 g. Mg: 0.24 ÷ 24 = 0.01 mol; O: 0.16 ÷ 16 = 0.01 mol. Ratio 1 : 1 → <b>MgO</b>.');
+T('C1.36-03', 'When copper(II) oxide is reduced by heating it in a stream of hydrogen, the solid loses mass.', true,
+  'True. The oxygen is removed from the copper(II) oxide, leaving copper. The loss in mass is the oxygen.');
+M('C1.3-05', 'A drop of food colouring is added to a beaker of hot water and another to cold water. What would you expect?',
+  ['The colour spreads faster in the hot water', 'The colour spreads faster in the cold water', 'The colour spreads at the same rate in both', 'The colour only spreads in the cold water'],
+  'Particles move faster at higher temperatures, so diffusion is faster.');
+T('C1.4-05', 'A solvent is the substance that dissolves in a liquid.', false,
+  'False. The solute dissolves; the solvent is the liquid it dissolves in.');
+M('C1.9-04', 'A sample of solid melts between 78 °C and 84 °C. What does this suggest?',
+  ['It is a mixture', 'It is a pure element', 'It is a pure compound', 'It cannot be melted'],
+  'Melting over a range of temperatures shows it is impure (a mixture).');
+T('C1.9-05', 'Adding salt to water changes the temperature at which the water boils.', true,
+  'True. Salt water is a mixture, so it does not boil at exactly 100 °C.');
+M('C1.11-04', 'In chromatography, a spot stays on the start line. What does this tell you?',
+  ['That substance is insoluble in the solvent used', 'That substance is the most soluble in the solvent', 'That substance is pure water from the solvent', 'That the pencil line has dissolved in the solvent'],
+  'A substance only moves up the paper if it dissolves in the solvent.');
+MH('C1.11-05', 'A food colouring gives one spot with water as the solvent. Can you be sure it is pure?',
+  ['No: it might separate into more spots in a different solvent', 'Yes: a single spot on a chromatogram always means it is pure', 'No: a pure substance should always give exactly two spots', 'Yes: water dissolves every dye, so it would show any others'],
+  'Two dyes might travel the same distance in one solvent. Repeating with other solvents is a better test.');
+M('C1.12-03', 'Dye X has an Rf value of 0.80 and dye Y has an Rf value of 0.30. Which statement is true?',
+  ['X travelled further up the paper than Y', 'Y travelled further up the paper than X', 'Both travelled the same distance', 'Neither dye dissolved in the solvent'],
+  'A higher Rf means the dye travelled a bigger fraction of the solvent’s distance.');
+MH('C1.12-04', 'An unknown dye has Rf = 0.45. Known dyes, run in the same solvent, have: red 0.30, yellow 0.45, blue 0.70. What is the unknown dye?',
+  ['Yellow', 'Red', 'Blue', 'A mixture of red and blue'],
+  'In the same solvent, the same substance gives the same Rf value.');
+M('C1.13-03', 'Why is a lid put on the beaker during paper chromatography?',
+  ['To stop the solvent evaporating from the paper', 'To keep light out so the dyes do not fade', 'To stop the paper falling into the solvent', 'To keep the solvent warm so it moves faster'],
+  'If the solvent evaporates from the paper, the spots would not move properly.');
+T('C1.13-04', 'The spots of ink should be put below the level of the solvent.', false,
+  'False. The start line must be above the solvent, or the spots dissolve into the solvent in the beaker.');
+MH('C1.13-05', 'Why should the spots on the start line be small and concentrated?',
+  ['So they separate into clear, distinct spots that are easy to measure', 'So they dissolve more slowly and do not wash off the paper', 'So the solvent cannot reach them until the experiment is over', 'So the Rf value comes out bigger and is easier to calculate'],
+  'Large spots spread out and overlap, making it hard to see or measure separate substances.');
+T('C1.14-05', 'Neon exists as single atoms, not molecules.', true,
+  'True. Noble gases have full outer shells, so they exist as single atoms.');
+MH('C1.17-04', 'Boron has two isotopes, boron-10 and boron-11. Its relative atomic mass is 10.8. Which isotope is more common?',
+  ['Boron-11', 'Boron-10', 'They are equally common', 'You cannot tell'],
+  '10.8 is closer to 11 than to 10, so most boron atoms must be boron-11.');
+M('C1.18-05', 'What is the same for all the elements in one <b>period</b>?',
+  ['The number of occupied electron shells', 'The number of outer electrons', 'Their chemical properties', 'Their state at room temperature'],
+  'Period = row = number of shells. Group = column = number of outer electrons.');
+M('C1.19-04', 'Calcium is in Group 2, Period 4. What is its electronic configuration?',
+  ['2.8.8.2', '2.8.2', '2.8.10', '2.2.8.8'],
+  'Period 4 → 4 shells. Group 2 → 2 outer electrons. 2 + 8 + 8 + 2 = 20 electrons.');
+M('C1.20-04', 'Sulfur dioxide dissolves in water to form an acidic solution. What does this tell you about sulfur?',
+  ['It is a non-metal', 'It is a metal', 'It is a noble gas', 'It is a transition metal'],
+  'Non-metal oxides are acidic.');
+T('C1.20-05', 'All metals are good conductors of electricity.', true,
+  'True. Conducting electricity is one way to identify a metal. (Graphite is a non-metal that conducts, but it is the main exception.)');
+M('C1.21-04', 'Which of these is a <b>metal</b>?',
+  ['Calcium', 'Chlorine', 'Phosphorus', 'Argon'],
+  'Calcium is in Group 2, on the left of the table.');
+MH('C1.21-05', 'Element Q is in Group 6, Period 3. Is it a metal or a non-metal?',
+  ['A non-metal (it is sulfur)', 'A metal (it is magnesium)', 'A metal (it is aluminium)', 'A non-metal (it is oxygen)'],
+  'Group 6 is on the right of the table. Group 6, Period 3 is sulfur.');
+M('C1.22-04', 'An element has 3 occupied shells and 7 outer electrons. Which element is it?',
+  ['Chlorine', 'Fluorine', 'Nitrogen', 'Argon'],
+  'Period 3, Group 7 = chlorine (2.8.7). Fluorine is Period 2.');
+M('C1.23-04', 'Fluorine, chlorine and bromine all react with sodium in a similar way. Why?',
+  ['They all have 7 outer electrons', 'They all have the same number of shells', 'They are all gases at room temperature', 'They all have the same mass'],
+  'Same group = same number of outer electrons = similar reactions.');
+MH('C1.23-05', 'Rubidium is below potassium in Group 1. Predict how rubidium reacts with water.',
+  ['It reacts in a similar way, making an alkali and hydrogen', 'It does not react at all, because it is lower in the group', 'It reacts like a noble gas, because it has a full outer shell', 'It reacts to make an acidic solution and oxygen gas'],
+  'Elements in the same group have similar chemical properties because they have the same number of outer electrons.');
+M('C1.24-04', 'Why does helium not react even though it has only 2 electrons?',
+  ['Its only shell is full, and the first shell holds just 2', 'It has no protons in its nucleus to attract electrons', 'It is too light and small to collide with other atoms', 'Its 2 electrons are already shared with other atoms'],
+  'A full outer shell is stable, whether it holds 2 or 8 electrons.');
+T('C1.24-05', 'Noble gases exist as single atoms because they do not readily form bonds.', true,
+  'True. With full outer shells, noble gas atoms do not need to bond.');
+M('C1.26-03', 'What is the Mr of sulfuric acid, H₂SO₄? (H = 1, S = 32, O = 16)',
+  ['98', '49', '50', '96'],
+  '(2 × 1) + 32 + (4 × 16) = 2 + 32 + 64 = <b>98</b>.');
+MH('C1.26-04', 'What is the Mr of ammonium sulfate, (NH₄)₂SO₄? (N = 14, H = 1, S = 32, O = 16)',
+  ['132', '114', '118', '214'],
+  '2 × (14 + 4) + 32 + 64 = 36 + 32 + 64 = <b>132</b>.');
+M('C1.27-03', 'What is the mass of one mole of sodium atoms? (Na = 23)',
+  ['23 g', '1 g', '11 g', '46 g'],
+  'One mole of an element has a mass in grams equal to its Ar.');
+M('C1.27-04', 'One mole of water (H₂O) has a mass of…',
+  ['18 g', '3 g', '10 g', '16 g'],
+  'Mr = (2 × 1) + 16 = 18, so one mole has a mass of 18 g.');
+TH('C1.27-05', 'One mole of oxygen molecules (O₂) has the same mass as one mole of oxygen atoms (O).', false,
+  'False. One mole of O₂ has a mass of 32 g; one mole of O atoms has a mass of 16 g.');
+M('C1.28-03', 'Which equation links moles, mass and Mr?',
+  ['moles = mass ÷ Mr', 'moles = Mr ÷ mass', 'moles = mass × Mr', 'moles = mass − Mr'],
+  'Rearranged: mass = moles × Mr.');
+MH('C1.28-04', 'Which sample contains the most moles? (Mr: H₂O 18, CO₂ 44, NaCl 58.5)',
+  ['They all contain the same number of moles', '29.25 g of sodium chloride, because it has the biggest mass', '9 g of water, because water has the smallest Mr', '22 g of carbon dioxide, because it is a gas'],
+  'Water: 9 ÷ 18 = 0.5 mol. CO₂: 22 ÷ 44 = 0.5 mol. NaCl: 29.25 ÷ 58.5 = 0.5 mol. A bigger mass does not always mean more moles.');
+M('C1.29-03', 'Fe₂O₃ + 3CO → 2Fe + 3CO₂. How many moles of iron are made from 1 mole of Fe₂O₃?',
+  ['2 mol', '1 mol', '3 mol', '0.5 mol'],
+  'The equation shows 1 Fe₂O₃ : 2 Fe.');
+T('C1.29-04', 'In a reaction, the total mass of the products equals the total mass of the reactants.', true,
+  'True. Atoms are not created or destroyed, only rearranged (conservation of mass).');
+M('C1.30-03', 'What is the formula for percentage yield?',
+  ['actual yield ÷ theoretical yield × 100', 'theoretical yield ÷ actual yield × 100', 'actual yield − theoretical yield', 'actual yield × theoretical yield ÷ 100'],
+  'Percentage yield is always 100% or less.');
+T('C1.30-04', 'A percentage yield of 120% means the reaction worked extremely well.', false,
+  'False. You cannot get more product than the theoretical yield. Over 100% usually means the product was still wet or impure.');
+M('C1.31-03', 'To find the formula of copper(II) oxide, it is heated in a stream of hydrogen or methane. What is left at the end?',
+  ['Copper', 'Copper(II) oxide', 'Water', 'Copper hydroxide'],
+  'The oxygen is removed (reduction). The mass lost is the mass of oxygen.');
+MH('C1.31-04', 'Hydrated copper(II) sulfate (blue) is heated. 2.50 g becomes 1.60 g of white anhydrous solid. What mass of water was lost?',
+  ['0.90 g', '1.60 g', '2.50 g', '4.10 g'],
+  '2.50 − 1.60 = <b>0.90 g</b> of water of crystallisation.');
+M('C1.31-05', 'Why is the crucible lid kept on (lifted only briefly) when heating magnesium?',
+  ['To stop magnesium oxide escaping, which would make the mass too low', 'To stop any air getting in, so the magnesium does not burn', 'To make the magnesium burn faster and more completely', 'To keep the crucible cool enough to pick up safely'],
+  'Losing some white MgO smoke would give a mass of oxide that is too small.');
+M('C1.32-03', 'What is a <b>molecular formula</b>?',
+  ['The actual number of atoms of each element in one molecule', 'The simplest whole-number ratio of atoms of each element', 'The formula of an ion, showing its charge as well', 'A diagram showing every bond between the atoms'],
+  'Ethene: molecular formula C₂H₄, empirical formula CH₂.');
+M('C1.32-04', 'Which compound has the same empirical and molecular formula?',
+  ['Methane, CH₄', 'Ethane, C₂H₆', 'Glucose, C₆H₁₂O₆', 'Hydrogen peroxide, H₂O₂'],
+  'CH₄ cannot be simplified. C₂H₆ → CH₃, C₆H₁₂O₆ → CH₂O, H₂O₂ → HO.');
+TH('C1.32-05', 'Ethene (C₂H₄) and propene (C₃H₆) have the same empirical formula.', true,
+  'True. Both simplify to CH₂.');
+M('C1.33-03', 'A compound is 40 g calcium (Ar 40), 12 g carbon (Ar 12) and 48 g oxygen (Ar 16). What is its empirical formula?',
+  ['CaCO₃', 'CaCO', 'CaC₂O₃', 'Ca₂CO₃'],
+  'Ca 1 mol, C 1 mol, O 3 mol → <b>CaCO₃</b>.');
+MH('C1.33-04', 'A compound has the empirical formula CH and an Mr of 78. What is its molecular formula?',
+  ['C₆H₆', 'CH', 'C₃H₃', 'C₆H₁₂'],
+  'CH has a mass of 13. 78 ÷ 13 = 6, so <b>C₆H₆</b> (benzene).');
+M('C1.36-04', 'In the copper(II) oxide reduction experiment, why is the hydrogen (or methane) left flowing while the copper cools?',
+  ['To stop the hot copper reacting with air and turning back into oxide', 'To cool the copper down faster so it can be weighed sooner', 'To push any remaining water vapour out so it can be weighed', 'To make more copper form from the hydrogen gas'],
+  'Hot copper would re-oxidise if air got in.');
+T('C1.36-05', 'When magnesium is burned to make magnesium oxide, the mass of the solid decreases.', false,
+  'False. The mass <b>increases</b>, because oxygen from the air combines with the magnesium.');
+M('C1.40-05', 'In a dot-and-cross diagram for sodium chloride, what does the chloride ion look like?',
+  ['[Cl]⁻ with 8 outer electrons: 7 dots and 1 cross', '[Cl]⁺ with 6 outer electrons', 'Cl with 7 outer electrons and no charge', '[Cl]²⁻ with 8 crosses'],
+  'Chlorine’s 7 electrons are shown as one symbol; the electron gained from sodium is the other symbol.');
+M('C1.41-04', 'Why does a positive sodium ion attract a negative chloride ion?',
+  ['Opposite charges attract (electrostatic attraction)', 'They share a pair of electrons between them', 'Both ions are magnetic, so they pull together', 'The heavier ion pulls the lighter one by gravity'],
+  'An ionic bond is the electrostatic attraction between oppositely charged ions.');
+T('C1.41-05', 'An ionic bond is a shared pair of electrons between two ions.', false,
+  'False. That describes a covalent bond. An ionic bond is the electrostatic attraction between oppositely charged ions.');
+M('C1.42-04', 'Which property do giant ionic compounds usually have?',
+  ['High melting and boiling points', 'Low melting points', 'They are gases at room temperature', 'They are soft and slippery'],
+  'Lots of energy is needed to overcome the strong attractions throughout the lattice.');
+T('C1.42-05', 'Sodium chloride is a solid at room temperature because its ions are held strongly in a giant lattice.', true,
+  'True. Its melting point is 801 °C.');
+T('C1.43-04', 'Sodium chloride solution does not conduct electricity.', false,
+  'False. When it is dissolved, the ions are free to move and carry charge, so the solution conducts.');
+MH('C1.43-05', 'Why does solid sodium chloride not conduct, even though it is made of charged particles?',
+  ['The ions are held in fixed positions and cannot move', 'It has no charged particles at all when it is solid', 'Its electrons are all used up in covalent bonds', 'The positive and negative ions cancel each other out'],
+  'Charged particles must be free to move for a current to flow.');
+M('C1.44-04', 'How many electrons are shared in a <b>double</b> covalent bond?',
+  ['4', '2', '1', '8'],
+  'A double bond is two shared pairs = 4 electrons.');
+M('C1.44-05', 'In a molecule of hydrogen chloride (HCl), how many pairs of electrons are shared?',
+  ['1', '2', '7', '8'],
+  'H and Cl each need one more electron, so they share one pair: a single bond.');
+M('C1.45-04', 'Why are the atoms in a covalent bond held strongly together?',
+  ['Both positive nuclei are attracted to the negative shared electrons', 'A positive ion and a negative ion are attracted to each other', 'The two positive nuclei are attracted directly to each other', 'The shared electrons repel each other and push the atoms together'],
+  'This electrostatic attraction is strong, so covalent bonds are strong.');
+MH('C1.45-05', 'Which statement about covalent bonds is correct?',
+  ['They are strong, and hold atoms by attraction to a shared pair', 'They are weak, which is why simple molecules melt easily', 'They form when electrons are transferred from metal to non-metal', 'They only form between metal atoms in a sea of electrons'],
+  'Covalent bonds are strong. Simple molecular substances melt easily because the forces between molecules are weak, not the bonds.');
+M('C1.47-04', 'Which is most likely to be a simple molecular substance?',
+  ['A liquid that boils at 80 °C and does not conduct', 'A hard solid that only melts above 1500 °C', 'A solid that conducts electricity when molten', 'A shiny solid that conducts when solid'],
+  'Low boiling point + no conduction = simple molecular.');
+T('C1.47-05', 'Simple molecular substances are often gases or liquids at room temperature.', true,
+  'True. Weak intermolecular forces need little energy to overcome.');
+M('C1.48-04', 'Which has the higher boiling point, ethane (C₂H₆, Mr 30) or pentane (C₅H₁₂, Mr 72)?',
+  ['Pentane', 'Ethane', 'They are the same', 'It depends on how much of each there is'],
+  'Pentane has a higher Mr and stronger intermolecular forces.');
+T('C1.48-05', 'Larger simple molecules generally have higher boiling points.', true,
+  'True. Intermolecular forces get stronger as relative molecular mass increases.');
+M('C1.49-04', 'Silicon dioxide (sand) has a very high melting point. Why?',
+  ['It has a giant covalent structure with many strong bonds to break', 'It has strong intermolecular forces between its small molecules', 'It is made of ions held in a giant lattice by strong attractions', 'It has delocalised electrons that hold its atoms tightly together'],
+  'Silicon dioxide, like diamond, is a giant covalent structure.');
+T('C1.49-05', 'Substances with giant covalent structures are usually solids at room temperature.', true,
+  'True. A very large amount of energy is needed to break all their covalent bonds.');
+M('C1.51-04', 'Which of these conducts electricity?',
+  ['Graphite', 'Diamond', 'Sulfur', 'Water ice'],
+  'Graphite has delocalised electrons. Most covalent substances do not conduct.');
+T('C1.51-05', 'Pure water is a good conductor of electricity.', false,
+  'False. Pure water is a covalent substance and is a very poor conductor. Tap water conducts slightly because of dissolved ions.');
+
+/* ===================== CHEMISTRY 2(a) Group 1 (added 7 Nov 2026) ===================== */
+M('C2.1-01', 'What are the products when sodium reacts with water?',
+  ['Sodium hydroxide and hydrogen', 'Sodium oxide and hydrogen', 'Sodium hydroxide and oxygen', 'Sodium chloride and water'],
+  '2Na + 2H₂O → 2NaOH + H₂. The same type of reaction happens with lithium and potassium.');
+M('C2.1-02', 'Why are lithium, sodium and potassium called the <b>alkali</b> metals?',
+  ['They react with water to form alkaline solutions', 'They are mined from alkaline soils and rocks', 'They form neutral solutions when added to water', 'They react with alkalis to form acidic salts'],
+  'The metal hydroxide formed dissolves to give an alkaline solution.');
+T('C2.1-03', 'Lithium, sodium and potassium all float on water and fizz as they react.', true,
+  'True. They are less dense than water and give off hydrogen. These similar reactions show they are a family.');
+M('C2.1-04', 'Universal indicator is added to the water after sodium has reacted with it. What colour does it go?',
+  ['Purple', 'Red', 'Green', 'Yellow'],
+  'Sodium hydroxide is a strong alkali, so the indicator turns blue/purple.');
+MH('C2.1-05', 'Which balanced equation shows potassium reacting with water?',
+  ['2K + 2H₂O → 2KOH + H₂', 'K + H₂O → KOH + H₂', '2K + H₂O → K₂O + H₂', 'K + 2H₂O → KOH₂ + H₂'],
+  'Two K, four H and two O on each side.');
+M('C2.2-01', 'Which is the most reactive: lithium, sodium or potassium?',
+  ['Potassium', 'Lithium', 'Sodium', 'They are all equally reactive'],
+  'Reactivity increases down Group 1.');
+M('C2.2-02', 'Which observation shows that potassium is more reactive than sodium?',
+  ['Potassium bursts into a lilac flame; sodium does not catch fire', 'Potassium sinks in water, while sodium floats on the surface', 'Potassium makes an acidic solution; sodium makes an alkali', 'Potassium does not fizz in water, while sodium fizzes a lot'],
+  'Lithium fizzes steadily, sodium melts into a ball and whizzes around, potassium ignites.');
+MH('C2.2-03', 'Why does reactivity increase down Group 1?',
+  ['The outer electron is further from the nucleus, so it is lost more easily', 'The atoms have more outer electrons, so they lose more of them', 'The atoms get smaller, so the outer electron is easier to reach', 'The nucleus attracts the outer electron more strongly further down'],
+  'More shells → outer electron further away and more shielded → weaker attraction → lost more easily.');
+T('C2.2-04', 'Freshly cut sodium is shiny but quickly goes dull in air.', true,
+  'True. It reacts with oxygen in the air (tarnishes). Potassium tarnishes even faster.');
+M('C2.2-05', 'Why are Group 1 metals stored under oil?',
+  ['To stop them reacting with air and water', 'To keep them cool so they do not melt', 'To keep them shiny for displaying', 'To stop them dissolving in the air'],
+  'They react quickly with oxygen and moisture in air.');
+M('C2.3-01', 'Rubidium is below potassium in Group 1. Predict how it reacts with water.',
+  ['Even more violently than potassium', 'Less vigorously than lithium', 'It does not react', 'Exactly like lithium'],
+  'Reactivity increases down Group 1, so rubidium is more reactive than potassium.');
+M('C2.3-02', 'What would you predict about the melting point of caesium, near the bottom of Group 1?',
+  ['It is lower than potassium’s', 'It is higher than lithium’s', 'It is the same as sodium’s', 'Caesium cannot melt'],
+  'Melting points decrease down Group 1.');
+T('C2.3-03', 'Caesium hydroxide, formed when caesium reacts with water, is an alkali.', true,
+  'True. All Group 1 metals react with water to form an alkaline hydroxide and hydrogen.');
+MH('C2.3-04', 'Francium is at the bottom of Group 1. What is its likely charge as an ion?',
+  ['1+', '2+', '1−', '7+'],
+  'Like every Group 1 metal, it has one outer electron to lose.');
+
+/* ===================== CHEMISTRY 2(b) Group 7 (added 7 Nov 2026) ===================== */
+M('C2.5-01', 'What does bromine look like at room temperature?',
+  ['A red-brown liquid', 'A pale yellow-green gas', 'A grey-black solid', 'A colourless gas'],
+  'Chlorine: pale yellow-green gas. Bromine: red-brown liquid. Iodine: grey-black solid (purple vapour).');
+M('C2.5-02', 'What colour is chlorine gas?',
+  ['Pale yellow-green', 'Red-brown', 'Purple', 'Colourless'],
+  'Chlorine is a poisonous pale yellow-green gas.');
+M('C2.5-03', 'How do the melting and boiling points change down Group 7?',
+  ['They increase', 'They decrease', 'They stay the same', 'They go up and then down'],
+  'The molecules get bigger, so the intermolecular forces get stronger.');
+T('C2.5-04', 'Iodine is a grey-black solid that forms a purple vapour when warmed.', true,
+  'True.');
+MH('C2.5-05', 'How does the colour of the halogens change down the group?',
+  ['It gets darker', 'It gets lighter', 'It stays the same', 'They are all colourless'],
+  'Pale yellow-green (Cl₂) → red-brown (Br₂) → grey-black (I₂).');
+M('C2.6-01', 'Astatine is below iodine in Group 7. What would you predict it looks like?',
+  ['A dark solid', 'A pale gas', 'A colourless liquid', 'A yellow gas'],
+  'Following the trend: darker colour and higher melting point down the group.');
+M('C2.6-02', 'Fluorine is above chlorine in Group 7. What would you predict about its reactivity?',
+  ['It is more reactive than chlorine', 'It is less reactive than iodine', 'It is unreactive', 'It has the same reactivity as iodine'],
+  'Reactivity decreases down Group 7, so fluorine is the most reactive halogen.');
+T('C2.6-03', 'Astatine would be expected to be more reactive than iodine.', false,
+  'False. Reactivity decreases down Group 7, so astatine should be less reactive than iodine.');
+MH('C2.6-04', 'Fluorine is a gas at room temperature. Predict its state compared with chlorine’s boiling point.',
+  ['It has a lower boiling point than chlorine', 'It has a higher boiling point than chlorine', 'It has the same boiling point as bromine', 'It is a solid at room temperature'],
+  'Boiling points increase down the group, so fluorine (above chlorine) has a lower one.');
+M('C2.7-01', 'Chlorine water is added to potassium bromide solution. What happens?',
+  ['The solution turns orange as bromine is displaced', 'Nothing happens, as chlorine is less reactive', 'Chlorine is displaced and bubbles off as a gas', 'A white precipitate of potassium chloride forms'],
+  'Chlorine is more reactive than bromine: Cl₂ + 2KBr → 2KCl + Br₂.');
+M('C2.7-02', 'Which mixture will <b>not</b> react?',
+  ['Iodine + potassium chloride solution', 'Chlorine + potassium iodide solution', 'Bromine + potassium iodide solution', 'Chlorine + potassium bromide solution'],
+  'Iodine is less reactive than chlorine, so it cannot displace it.');
+MH('C2.7-03', 'Complete: Cl₂ + 2NaI → <b>?</b>',
+  ['2NaCl + I₂', 'NaCl₂ + I₂', '2NaI + Cl₂', 'Na₂Cl + I'],
+  'Chlorine displaces iodine from sodium iodide.');
+T('C2.7-04', 'Displacement reactions show that reactivity decreases down Group 7.', true,
+  'True. A halogen displaces any halide below it in the group, but not one above it.');
+M('C2.7-05', 'Bromine water is added to potassium iodide solution and the mixture turns brown. What does this show?',
+  ['Bromine is more reactive than iodine', 'Iodine is more reactive than bromine', 'Potassium is more reactive than bromine', 'No reaction has happened'],
+  'Bromine has displaced iodine, which colours the solution brown.');
+
+/* ===================== CHEMISTRY 2(c) Gases in the atmosphere (added 7 Nov 2026) ===================== */
+M('C2.9-01', 'Approximately what percentage of dry air is nitrogen?',
+  ['78%', '21%', '1%', '50%'],
+  'Nitrogen 78%, oxygen 21%, argon 0.9%, carbon dioxide 0.04%.');
+M('C2.9-02', 'Approximately what percentage of dry air is oxygen?',
+  ['21%', '78%', '0.04%', '1%'],
+  'About one fifth of the air is oxygen.');
+M('C2.9-03', 'Which gas makes up about 0.9% of dry air?',
+  ['Argon', 'Carbon dioxide', 'Nitrogen', 'Hydrogen'],
+  'Argon is the third most abundant gas in dry air.');
+T('C2.9-04', 'Carbon dioxide makes up about 4% of dry air.', false,
+  'False. Carbon dioxide is only about 0.04% of dry air.');
+M('C2.10-01', 'Damp iron wool is left in a measuring tube upside down over water for a week. The water rises. Why?',
+  ['The iron rusts and uses up the oxygen in the trapped air', 'The iron produces a gas that pushes the water up', 'Water evaporates into the tube', 'The nitrogen dissolves in the water'],
+  'Oxygen is removed, so the gas volume falls by about one fifth.');
+MH('C2.10-02', 'In an experiment, 100 cm³ of air is passed over hot copper until the volume stops changing. What final volume is expected?',
+  ['About 79 cm³', 'About 21 cm³', 'About 100 cm³', 'About 50 cm³'],
+  'The copper reacts with the oxygen (about 21%), leaving about 79 cm³.');
+T('C2.10-03', 'Phosphorus burning in a bell jar over water can be used to find the percentage of oxygen in air.', true,
+  'True. The phosphorus uses up the oxygen and the water level rises to replace it.');
+M('C2.10-04', 'Why must you wait for the apparatus to cool before reading the final gas volume?',
+  ['Hot gas expands, so the volume reading would be too big', 'The copper would melt and block the tube if moved', 'The water in the trough would boil and add steam', 'Oxygen is released again from the copper as it cools'],
+  'Gas volumes must be compared at the same temperature.');
+M('C2.11-01', 'What is seen when magnesium burns in oxygen?',
+  ['A bright white flame and a white powder forms', 'A blue flame and a choking gas forms', 'A squeaky pop and water forms', 'No visible change'],
+  '2Mg + O₂ → 2MgO.');
+M('C2.11-02', 'What is made when sulfur burns in oxygen?',
+  ['Sulfur dioxide, an acidic gas', 'Sulfur hydroxide, an alkali', 'Sulfuric acid, a liquid', 'Hydrogen sulfide'],
+  'S + O₂ → SO₂. Sulfur burns with a blue flame.');
+M('C2.11-03', 'What is the only product when hydrogen burns in oxygen?',
+  ['Water', 'Hydrogen peroxide', 'Carbon dioxide', 'Hydrogen oxide gas and heat only'],
+  '2H₂ + O₂ → 2H₂O.');
+MH('C2.11-04', 'The oxides of magnesium and sulfur are each added to water with universal indicator. What do you see?',
+  ['MgO: blue/purple (alkaline); SO₂: red (acidic)', 'Both solutions turn red (acidic)', 'Both solutions turn purple (alkaline)', 'MgO: red (acidic); SO₂: purple (alkaline)'],
+  'Metal oxides are basic; non-metal oxides are acidic.');
+M('C2.12-01', 'What gas is given off when copper(II) carbonate is heated?',
+  ['Carbon dioxide', 'Oxygen', 'Hydrogen', 'Carbon monoxide'],
+  'CuCO₃ → CuO + CO₂ (thermal decomposition).');
+M('C2.12-02', 'What colour change is seen when copper(II) carbonate is heated?',
+  ['Green to black', 'Blue to white', 'Black to green', 'White to yellow'],
+  'Green copper(II) carbonate decomposes to black copper(II) oxide.');
+T('C2.12-03', 'Thermal decomposition means breaking a substance down using heat.', true,
+  'True. For example, metal carbonates break down into a metal oxide and carbon dioxide.');
+MH('C2.12-04', 'How could you show that the gas from heating copper(II) carbonate is carbon dioxide?',
+  ['Bubble it through limewater, which turns milky', 'Hold a glowing splint in it, which relights', 'Hold a lighted splint in it, which pops', 'Hold damp red litmus in it, which turns blue'],
+  'Limewater turns milky (cloudy) with carbon dioxide.');
+M('C2.13-01', 'Why does increasing carbon dioxide in the atmosphere matter?',
+  ['It is a greenhouse gas and may contribute to climate change', 'It destroys the ozone layer, letting in more ultraviolet light', 'It is poisonous to breathe, even at the levels in normal air', 'It makes the air less dense, so aeroplanes cannot fly as well'],
+  'Greenhouse gases absorb heat radiated from the Earth.');
+T('C2.13-02', 'Carbon dioxide is a greenhouse gas.', true,
+  'True. Increasing amounts may contribute to climate change.');
+M('C2.13-03', 'Which human activity adds most carbon dioxide to the atmosphere?',
+  ['Burning fossil fuels', 'Breathing (respiration in people)', 'Volcanic eruptions', 'Keeping cattle, which give off methane'],
+  'Burning coal, oil and gas releases carbon dioxide.');
+M('C2.14-01', 'In the copper experiment to find the percentage of oxygen, why is the air pushed back and forth over the hot copper many times?',
+  ['So that all the oxygen reacts with the copper', 'To cool the copper so it does not melt', 'To add extra oxygen from outside the syringes', 'To stop the syringe plungers from sticking'],
+  'Repeat until the volume stops changing, so all the oxygen has been used up.');
+MH('C2.14-02', 'Starting volume of air: 50.0 cm³. Final volume after reaction with hot copper: 39.5 cm³. What percentage of the air was oxygen?',
+  ['21%', '79%', '10.5%', '26.6%'],
+  'Oxygen used = 50.0 − 39.5 = 10.5 cm³. 10.5 ÷ 50.0 × 100 = <b>21%</b>.');
+T('C2.14-03', 'In the iron wool experiment, the iron wool should be dry so it reacts faster.', false,
+  'False. Iron needs both oxygen and water to rust, so the iron wool must be damp.');
+
+/* ===================== CHEMISTRY 2(d) Reactivity series (added 7 Nov 2026) ===================== */
+M('C2.15-01', 'Which metal reacts most vigorously with cold water?',
+  ['Potassium', 'Magnesium', 'Zinc', 'Copper'],
+  'Potassium, sodium, lithium and calcium react with cold water; magnesium only very slowly.');
+M('C2.15-02', 'Which metal does <b>not</b> react with dilute hydrochloric acid?',
+  ['Copper', 'Magnesium', 'Zinc', 'Iron'],
+  'Copper, silver and gold are below hydrogen, so they do not react with dilute acids.');
+M('C2.15-03', 'Magnesium reacts very slowly with cold water but quickly with steam. What does steam give?',
+  ['Magnesium oxide and hydrogen', 'Magnesium hydroxide and oxygen', 'Magnesium oxide and oxygen', 'Magnesium hydride'],
+  'Mg + H₂O(g) → MgO + H₂.');
+T('C2.15-04', 'Metals that react with acids produce a salt and hydrogen.', true,
+  'True. For example, Zn + 2HCl → ZnCl₂ + H₂.');
+M('C2.16-01', 'Magnesium is added to copper(II) sulfate solution. What happens?',
+  ['Copper is displaced and the blue colour fades', 'Nothing happens, as magnesium is less reactive', 'Magnesium is displaced and coats the copper', 'The solution turns a darker shade of blue'],
+  'Mg + CuSO₄ → MgSO₄ + Cu. Magnesium is more reactive than copper.');
+M('C2.16-02', 'Which reaction would <b>not</b> happen?',
+  ['Copper + zinc sulfate solution', 'Zinc + copper(II) sulfate solution', 'Magnesium + iron(II) sulfate solution', 'Iron + copper(II) sulfate solution'],
+  'Copper is less reactive than zinc, so it cannot displace it.');
+MH('C2.16-03', 'Aluminium powder is heated with iron(III) oxide (the thermite reaction). What forms?',
+  ['Aluminium oxide and iron', 'Aluminium and iron oxide (no reaction)', 'Iron and oxygen gas', 'Aluminium iron alloy'],
+  '2Al + Fe₂O₃ → Al₂O₃ + 2Fe. Aluminium is more reactive, so it takes the oxygen.');
+T('C2.16-04', 'A more reactive metal can displace a less reactive metal from a solution of its salt.', true,
+  'True. Displacement reactions are used to place metals in a reactivity series.');
+M('C2.17-01', 'Which list is in order of decreasing reactivity?',
+  ['potassium, sodium, lithium, calcium, magnesium, aluminium, zinc, iron, copper, silver, gold', 'gold, silver, copper, iron, zinc, aluminium, magnesium, calcium, lithium, sodium, potassium', 'potassium, sodium, calcium, lithium, magnesium, zinc, aluminium, iron, copper, gold, silver', 'sodium, potassium, lithium, calcium, aluminium, magnesium, zinc, copper, iron, silver, gold'],
+  'The spec order: K, Na, Li, Ca, Mg, Al, Zn, Fe, Cu, Ag, Au.');
+M('C2.17-02', 'Which metal is the least reactive?',
+  ['Gold', 'Silver', 'Copper', 'Iron'],
+  'Gold is at the bottom of the reactivity series: it is found uncombined in nature.');
+M('C2.17-03', 'Which metal is between magnesium and zinc in the reactivity series?',
+  ['Aluminium', 'Calcium', 'Iron', 'Copper'],
+  '… calcium, magnesium, aluminium, zinc, iron …');
+MH('C2.17-04', 'Metal X displaces copper but not zinc from their salt solutions. Where is X in the reactivity series?',
+  ['Between zinc and copper', 'Above zinc, near magnesium', 'Below copper, near silver', 'Above potassium, at the top'],
+  'X is more reactive than copper but less reactive than zinc. Iron fits.');
+M('C2.18-01', 'What does iron need in order to rust?',
+  ['Both oxygen and water', 'Only oxygen from the air', 'Only water, with no air', 'Carbon dioxide and water'],
+  'Iron + oxygen + water → hydrated iron(III) oxide (rust).');
+MH('C2.18-02', 'Three nails are set up: A in dry air with drying agent, B in boiled water with oil on top, C in tap water open to air. Which rusts?',
+  ['Only C', 'Only A', 'A and B', 'All three'],
+  'A has no water; B has no oxygen (boiled water, oil layer). Only C has both.');
+T('C2.18-03', 'Iron rusts faster in salty water.', true,
+  'True. Salt speeds up rusting, which is why cars rust faster where roads are salted.');
+M('C2.18-04', 'What is rust?',
+  ['Hydrated iron(III) oxide', 'Iron carbonate', 'Iron chloride', 'Pure iron that has gone brown'],
+  'Rust is iron(III) oxide with water combined in it.');
+M('C2.19-01', 'How does painting a bicycle frame stop it rusting?',
+  ['It is a barrier that keeps out oxygen and water', 'It makes the iron more reactive', 'It sacrifices itself instead of the iron', 'It turns the iron into steel'],
+  'Paint, oil, grease and plastic coatings are barrier methods.');
+M('C2.19-02', 'What is <b>galvanising</b>?',
+  ['Coating iron with a layer of zinc', 'Coating iron with paint', 'Coating iron with copper', 'Heating iron to make it harder'],
+  'The zinc is a barrier, and it also protects sacrificially if scratched.');
+M('C2.19-03', 'Blocks of magnesium are attached to a ship’s steel hull. How does this stop rusting?',
+  ['Magnesium is more reactive, so it corrodes instead of the iron', 'Magnesium is less reactive, so it forms a barrier against water', 'Magnesium makes the steel waterproof by coating the whole hull', 'Magnesium reacts with any rust that forms and turns it back to iron'],
+  'This is sacrificial protection.');
+MH('C2.19-04', 'A galvanised bucket is scratched through to the iron. Why does the iron still not rust?',
+  ['Zinc is more reactive than iron, so the zinc corrodes instead', 'The zinc grows back over the scratch', 'Iron cannot rust once it has touched zinc', 'Zinc is less reactive and protects it as a barrier'],
+  'Zinc gives sacrificial protection as well as acting as a barrier.');
+T('C2.19-05', 'Using a less reactive metal, such as copper, attached to iron gives sacrificial protection.', false,
+  'False. The sacrificial metal must be more reactive than iron, such as zinc or magnesium.');
+M('C2.20-01', 'What is oxidation, in terms of electrons?',
+  ['Loss of electrons', 'Gain of electrons', 'Gain of protons', 'Loss of neutrons'],
+  'OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons).');
+M('C2.20-02', 'CuO + H₂ → Cu + H₂O. Which substance is reduced?',
+  ['Copper(II) oxide', 'Hydrogen', 'Copper', 'Water'],
+  'Copper(II) oxide loses oxygen, so it is reduced. Hydrogen gains oxygen, so it is oxidised.');
+MH('C2.20-03', 'Mg + CuSO₄ → MgSO₄ + Cu. What is the reducing agent?',
+  ['Magnesium', 'Copper(II) ions', 'Sulfate ions', 'Copper'],
+  'Magnesium loses electrons (Mg → Mg²⁺ + 2e⁻), so it is oxidised and acts as the reducing agent.');
+M('C2.20-04', 'What is a <b>redox</b> reaction?',
+  ['A reaction in which oxidation and reduction both happen', 'A reaction that only involves the reduction of a metal', 'A reaction between an acid and an alkali to make a salt', 'A reaction that changes the colour of a solution to red'],
+  'When one substance loses electrons, another must gain them.');
+T('C2.20-05', 'Reduction is the gain of oxygen.', false,
+  'False. Reduction is the loss of oxygen (or gain of electrons). Oxidation is gain of oxygen.');
+M('C2.21-01', 'Equal pieces of magnesium, zinc and iron are added to the same acid. Which gives the fastest bubbling?',
+  ['Magnesium', 'Zinc', 'Iron', 'All the same'],
+  'Magnesium is highest in the reactivity series of the three.');
+M('C2.21-02', 'In the metals-and-acids practical, which variable must be kept the same for a fair test?',
+  ['The concentration and volume of acid', 'The type of metal used each time', 'The amount of bubbling produced', 'The colour of the final solution'],
+  'Also the size of the metal pieces and the starting temperature.');
+MH('C2.21-03', 'How else, besides bubbling, could you compare the reactivity of metals with acid?',
+  ['Measure the temperature rise', 'Measure how much the metal’s mass increases', 'Measure the pH of the acid before adding the metal', 'Measure the pH of the metal'],
+  'More reactive metals release energy faster, giving a bigger temperature rise.');
+T('C2.21-04', 'Copper fizzes slowly in dilute hydrochloric acid.', false,
+  'False. Copper does not react with dilute hydrochloric acid at all.');
+
+/* ===================== CHEMISTRY 2(e) Acids, alkalis and titrations (added 7 Nov 2026) ===================== */
+M('C2.28-01', 'What colour is methyl orange in an <b>acid</b>?',
+  ['Red', 'Yellow', 'Pink', 'Blue'],
+  'Methyl orange: red in acid, yellow in alkali.');
+M('C2.28-02', 'What colour is phenolphthalein in an <b>alkali</b>?',
+  ['Pink', 'Colourless', 'Red', 'Yellow'],
+  'Phenolphthalein: colourless in acid, pink in alkali.');
+M('C2.28-03', 'What colour does blue litmus turn in an acid?',
+  ['Red', 'Blue (no change)', 'Green', 'Purple'],
+  'Litmus: red in acid, blue in alkali.');
+T('C2.28-04', 'Phenolphthalein is pink in acid.', false,
+  'False. Phenolphthalein is colourless in acid and pink in alkali.');
+M('C2.29-01', 'A solution has a pH of 2. How is it classified?',
+  ['Strongly acidic', 'Weakly acidic', 'Neutral', 'Strongly alkaline'],
+  '0–3 strongly acidic, 4–6 weakly acidic, 7 neutral, 8–10 weakly alkaline, 11–14 strongly alkaline.');
+M('C2.29-02', 'A solution has a pH of 9. How is it classified?',
+  ['Weakly alkaline', 'Strongly alkaline', 'Weakly acidic', 'Neutral'],
+  'pH 8–10 is weakly alkaline.');
+T('C2.29-03', 'A solution with pH 7 is neutral.', true,
+  'True. Pure water has a pH of 7.');
+MH('C2.29-04', 'Which pH is most likely for sodium hydroxide solution?',
+  ['14', '7', '9', '1'],
+  'Sodium hydroxide is a strong alkali (11–14).');
+M('C2.30-01', 'What colour is universal indicator in a neutral solution?',
+  ['Green', 'Red', 'Purple', 'Yellow'],
+  'Red (strong acid) → orange/yellow → green (neutral) → blue → purple (strong alkali).');
+M('C2.30-02', 'Why is universal indicator more useful than litmus?',
+  ['It shows an approximate pH, not just acid or alkali', 'It works in acids, while litmus only works in alkalis', 'It stays colourless, so the solution is easy to see', 'It changes the pH of the solution to make it neutral'],
+  'Universal indicator is a mixture of indicators giving a range of colours.');
+T('C2.30-03', 'Universal indicator turns purple in a strong alkali.', true,
+  'True.');
+MH('C2.30-04', 'A solution turns universal indicator orange-yellow. What is its approximate pH?',
+  ['5', '1', '7', '11'],
+  'Orange/yellow means weakly acidic (about 4–6).');
+M('C2.31-01', 'Which ions make a solution acidic?',
+  ['Hydrogen ions, H⁺', 'Hydroxide ions, OH⁻', 'Sodium ions, Na⁺', 'Chloride ions, Cl⁻'],
+  'Acids in aqueous solution are a source of H⁺ ions.');
+M('C2.31-02', 'Which ions make a solution alkaline?',
+  ['Hydroxide ions, OH⁻', 'Hydrogen ions, H⁺', 'Oxide ions, O²⁻', 'Sulfate ions, SO₄²⁻'],
+  'Alkalis in aqueous solution are a source of OH⁻ ions.');
+T('C2.31-03', 'Hydrochloric acid contains hydroxide ions.', false,
+  'False. Acids are a source of hydrogen ions (H⁺). Alkalis provide hydroxide ions.');
+M('C2.32-01', 'What forms when an alkali neutralises an acid?',
+  ['A salt and water', 'Hydrogen gas only', 'Carbon dioxide and water', 'A stronger acid'],
+  'For example, HCl + NaOH → NaCl + H₂O.');
+MH('C2.32-02', 'Which ionic equation shows neutralisation?',
+  ['H⁺ + OH⁻ → H₂O', 'Na⁺ + Cl⁻ → NaCl', 'H⁺ + Cl⁻ → HCl', '2H⁺ → H₂'],
+  'The hydrogen ions from the acid react with the hydroxide ions from the alkali.');
+T('C2.32-03', 'Adding enough alkali to an acid can make the solution neutral.', true,
+  'True. The alkali neutralises the acid.');
+
+/* ===================== CHEMISTRY 2(f) Acids, bases and salt preparations (added 7 Nov 2026) ===================== */
+M('C2.34-01', 'Which of these salts is <b>insoluble</b> in water?',
+  ['Silver chloride', 'Sodium chloride', 'Potassium nitrate', 'Ammonium sulfate'],
+  'Common chlorides are soluble, except silver and lead(II) chloride.');
+M('C2.34-02', 'Which of these is soluble in water?',
+  ['All nitrates', 'Barium sulfate', 'Calcium carbonate', 'Copper(II) hydroxide'],
+  'All nitrates are soluble.');
+M('C2.34-03', 'Which carbonate is soluble?',
+  ['Sodium carbonate', 'Calcium carbonate', 'Copper(II) carbonate', 'Zinc carbonate'],
+  'Carbonates are insoluble except sodium, potassium and ammonium carbonates.');
+T('C2.34-04', 'Barium sulfate is soluble in water.', false,
+  'False. Common sulfates are soluble except barium, calcium and lead(II) sulfate.');
+MH('C2.34-05', 'Which hydroxide is described as slightly soluble?',
+  ['Calcium hydroxide', 'Sodium hydroxide', 'Copper(II) hydroxide', 'Iron(III) hydroxide'],
+  'Sodium and potassium hydroxide are soluble; calcium hydroxide is slightly soluble; others are insoluble.');
+M('C2.35-01', 'In terms of protons, what does an acid do?',
+  ['It donates protons (H⁺ ions)', 'It accepts protons (H⁺ ions)', 'It donates electrons (e⁻)', 'It accepts hydroxide ions only'],
+  'Acid = proton donor. Base = proton acceptor.');
+M('C2.36-01', 'What is a <b>base</b>, in terms of proton transfer?',
+  ['A proton acceptor', 'A proton donor', 'An electron donor', 'A neutron acceptor'],
+  'For example, OH⁻ accepts an H⁺ to become H₂O.');
+T('C2.36-02', 'An acid is a proton donor.', true,
+  'True. A proton is an H⁺ ion.');
+MH('C2.35-02', 'In the reaction HCl + NH₃ → NH₄Cl, which substance acts as the base?',
+  ['Ammonia, because it accepts a proton to form NH₄⁺', 'Hydrogen chloride, because it donates a proton', 'Ammonium chloride, because it is a salt', 'Neither: no protons are transferred'],
+  'HCl donates H⁺ (acid); NH₃ accepts it (base).');
+MH('C2.36-03', 'When an acid reacts with a hydroxide, what happens to the protons?',
+  ['They are transferred from the acid to the hydroxide ions, forming water', 'They are destroyed in the reaction, which is why the acid is used up', 'They are transferred to the metal ions, forming the salt', 'They stay attached to the acid, which is why the solution stays acidic'],
+  'H⁺ + OH⁻ → H₂O.');
+M('C2.37-01', 'What is the salt made when zinc reacts with hydrochloric acid?',
+  ['Zinc chloride', 'Zinc sulfate', 'Zinc nitrate', 'Zinc hydroxide'],
+  'Hydrochloric acid makes chlorides, sulfuric acid makes sulfates, nitric acid makes nitrates.');
+M('C2.37-02', 'What are the products when an acid reacts with a metal carbonate?',
+  ['A salt, water and carbon dioxide', 'A salt and hydrogen gas only', 'A salt and water only', 'A base, water and carbon dioxide'],
+  'For example, CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂.');
+M('C2.37-03', 'What are the products when an acid reacts with a metal oxide?',
+  ['A salt and water', 'A salt and hydrogen', 'A salt, water and carbon dioxide', 'An alkali and hydrogen'],
+  'For example, CuO + H₂SO₄ → CuSO₄ + H₂O.');
+MH('C2.37-04', 'Which acid would you use to make magnesium nitrate?',
+  ['Nitric acid', 'Hydrochloric acid', 'Sulfuric acid', 'Carbonic acid'],
+  'Nitrates are made from nitric acid, e.g. with magnesium oxide or carbonate.');
+T('C2.37-05', 'Sulfuric acid reacts with magnesium to form magnesium sulfate and hydrogen.', true,
+  'True. Mg + H₂SO₄ → MgSO₄ + H₂.');
+M('C2.38-01', 'What is an <b>alkali</b>?',
+  ['A base that is soluble in water', 'Any acid that is weak', 'A metal that reacts with water', 'A salt that dissolves'],
+  'All alkalis are bases, but not all bases are alkalis.');
+M('C2.38-02', 'Which of these can act as a base?',
+  ['Copper(II) oxide', 'Hydrochloric acid', 'Sodium chloride', 'Carbon dioxide'],
+  'Metal oxides, metal hydroxides and ammonia can act as bases.');
+T('C2.38-03', 'All bases are alkalis.', false,
+  'False. Only bases that dissolve in water are alkalis. Copper(II) oxide is a base but not an alkali.');
+MH('C2.38-04', 'Ammonia solution turns red litmus blue. Why is ammonia classed as a base?',
+  ['It accepts protons and neutralises acids', 'It contains metal ions that make it basic', 'It donates protons to the water it dissolves in', 'It is a gas, and all gases are bases'],
+  'NH₃ + H⁺ → NH₄⁺.');
+M('C2.39-01', 'To make a pure, dry salt from an insoluble base and an acid, why is the base added in <b>excess</b>?',
+  ['To make sure all the acid is used up', 'To make the salt solution more concentrated', 'So some unreacted base is left in the salt', 'So the acid is in excess at the end'],
+  'The leftover solid base is then easily filtered off.');
+M('C2.39-02', 'After reacting excess insoluble base with acid, what is the next step?',
+  ['Filter to remove the unreacted base', 'Add more acid', 'Boil the mixture dry immediately', 'Add universal indicator'],
+  'Then heat the filtrate to concentrate it and leave it to crystallise.');
+MH('C2.39-03', 'Why is the salt solution only partly evaporated, then left to cool, instead of boiled dry?',
+  ['To get well-formed crystals that keep their water of crystallisation', 'To let the salt dissolve again so that the solution stays pure', 'Because boiling the solution would turn the salt back into an acid', 'To give the excess base time to react with the remaining acid'],
+  'Boiling dry can decompose hydrated salts and gives a powder instead of crystals.');
+T('C2.39-04', 'Filtration is used to remove the excess insoluble reactant.', true,
+  'True. The salt solution passes through as the filtrate.');
+M('C2.42-01', 'What is the colour of hydrated copper(II) sulfate crystals?',
+  ['Blue', 'White', 'Black', 'Green'],
+  'Blue CuSO₄·5H₂O. Anhydrous copper(II) sulfate is white.');
+M('C2.42-02', 'Which two reactants are used to make copper(II) sulfate crystals in the required practical?',
+  ['Copper(II) oxide and dilute sulfuric acid', 'Copper and dilute sulfuric acid', 'Copper(II) oxide and hydrochloric acid', 'Copper and sodium sulfate solution'],
+  'Copper does not react with dilute sulfuric acid, so its oxide is used.');
+MH('C2.42-03', 'How do you know when you have added excess copper(II) oxide to the warm sulfuric acid?',
+  ['Black solid remains and no more dissolves', 'The solution turns from blue to colourless', 'Bubbles of gas stop being given off', 'The solution turns from blue to green'],
+  'Unreacted black copper(II) oxide stays in the beaker.');
+T('C2.42-04', 'The sulfuric acid is warmed so that the copper(II) oxide reacts faster.', true,
+  'True. Do not boil it.');
+
+/* ===================== CHEMISTRY 2(g) Chemical tests (added 7 Nov 2026) ===================== */
+M('C2.44-01', 'What is the test for hydrogen?',
+  ['A lighted splint gives a squeaky pop', 'A glowing splint relights', 'Limewater turns milky', 'Damp litmus paper is bleached'],
+  'Hydrogen burns with a squeaky pop.');
+M('C2.44-02', 'What is the test for oxygen?',
+  ['A glowing splint relights', 'A lighted splint gives a squeaky pop', 'Limewater turns milky', 'Damp red litmus turns blue'],
+  'Oxygen relights a glowing splint.');
+M('C2.44-03', 'What is the test for carbon dioxide?',
+  ['Bubble it through limewater, which turns milky', 'Put a glowing splint in it, which relights', 'Put a lighted splint in it, which pops', 'Hold damp red litmus in it, which turns blue'],
+  'Limewater is calcium hydroxide solution.');
+M('C2.44-04', 'What is the test for ammonia?',
+  ['Damp red litmus paper turns blue', 'Damp blue litmus paper is bleached', 'Limewater turns milky', 'A glowing splint relights'],
+  'Ammonia is an alkaline gas.');
+M('C2.44-05', 'What is the test for chlorine?',
+  ['Damp litmus paper is bleached white', 'Damp red litmus paper turns blue', 'A lighted splint gives a squeaky pop', 'Limewater turns milky and cloudy'],
+  'Blue litmus may turn red first, then is bleached.');
+M('C2.45-01', 'In a flame test, what is the wire dipped in first to clean it?',
+  ['Concentrated hydrochloric acid', 'Distilled water from a wash bottle', 'Sodium hydroxide solution', 'Limewater solution'],
+  'A nichrome or platinum wire is cleaned in acid, then dipped in the sample and held in a blue (roaring) Bunsen flame.');
+MH('C2.45-02', 'Why must the flame test wire be cleaned before each test?',
+  ['Traces of other metal ions would colour the flame', 'The wire needs to be hot before the test starts', 'Cleaning stops the wire melting in the flame', 'The acid turns the Bunsen flame blue'],
+  'Even small amounts of sodium give a strong yellow flame.');
+T('C2.45-03', 'A flame test is done using a yellow (safety) Bunsen flame.', false,
+  'False. Use a blue flame so its colour does not hide the colour from the metal ion.');
+M('C2.46-01', 'Which ion gives a <b>lilac</b> flame?',
+  ['K⁺', 'Na⁺', 'Li⁺', 'Cu²⁺'],
+  'Li⁺ red, Na⁺ yellow, K⁺ lilac, Ca²⁺ orange-red, Cu²⁺ blue-green.');
+M('C2.46-02', 'What colour flame does sodium give?',
+  ['Yellow', 'Lilac', 'Red', 'Blue-green'],
+  'Sodium compounds give a strong yellow flame.');
+M('C2.46-03', 'A compound gives a blue-green flame. Which ion is present?',
+  ['Cu²⁺', 'Ca²⁺', 'Li⁺', 'K⁺'],
+  'Copper(II) ions give a blue-green flame.');
+MH('C2.46-04', 'Which two ions give flame colours that are easily confused, both being red-ish?',
+  ['Li⁺ (red) and Ca²⁺ (orange-red)', 'Na⁺ (yellow) and K⁺ (lilac)', 'Cu²⁺ (blue-green) and K⁺ (lilac)', 'Na⁺ (yellow) and Cu²⁺ (blue-green)'],
+  'Lithium is red; calcium is orange-red.');
+M('C2.47-01', 'Sodium hydroxide solution is added to a solution and a blue precipitate forms. Which ion is present?',
+  ['Cu²⁺', 'Fe²⁺', 'Fe³⁺', 'NH₄⁺'],
+  'Cu²⁺ blue, Fe²⁺ green, Fe³⁺ orange-brown precipitate.');
+M('C2.47-02', 'What colour precipitate does iron(III) give with sodium hydroxide solution?',
+  ['Orange-brown', 'Green', 'Blue', 'White'],
+  'Iron(II) gives a green precipitate.');
+M('C2.47-03', 'How do you test for ammonium ions (NH₄⁺)?',
+  ['Warm with sodium hydroxide; the gas turns damp red litmus blue', 'Add dilute acid; the gas given off turns limewater milky', 'Add silver nitrate solution; a white precipitate forms', 'Do a flame test with a clean wire; a lilac flame appears'],
+  'NH₄⁺ + OH⁻ → NH₃ + H₂O.');
+MH('C2.47-04', 'A green precipitate forms with sodium hydroxide, which slowly turns orange-brown at the surface. What was in the solution?',
+  ['Fe²⁺ ions', 'Cu²⁺ ions', 'Fe³⁺ ions', 'NH₄⁺ ions'],
+  'Iron(II) hydroxide is green; it is slowly oxidised by air to orange-brown iron(III) hydroxide.');
+M('C2.48-01', 'Dilute nitric acid and silver nitrate solution are added to a solution. A yellow precipitate forms. Which ion is present?',
+  ['Iodide, I⁻', 'Chloride, Cl⁻', 'Bromide, Br⁻', 'Sulfate, SO₄²⁻'],
+  'Cl⁻ white, Br⁻ cream, I⁻ yellow precipitate.');
+M('C2.48-02', 'How do you test for sulfate ions?',
+  ['Add dilute HCl then barium chloride solution: white precipitate', 'Add dilute nitric acid then silver nitrate: yellow precipitate', 'Add sodium hydroxide solution: blue precipitate forms', 'Do a flame test with a clean wire: yellow flame appears'],
+  'Barium sulfate is insoluble.');
+M('C2.48-03', 'How do you test for carbonate ions?',
+  ['Add dilute acid; the gas given off turns limewater milky', 'Add silver nitrate; a white precipitate forms', 'Add sodium hydroxide; a gas turns red litmus blue', 'Do a flame test; a red flame appears'],
+  'Carbonates react with acids to give carbon dioxide.');
+MH('C2.48-04', 'Why is the solution acidified with nitric acid before adding silver nitrate in the halide test?',
+  ['To remove carbonate ions, which would also give a precipitate', 'To make the precipitate a brighter, clearer colour to see', 'To provide the chloride ions needed to form the precipitate', 'To speed up the reaction so the precipitate forms quickly'],
+  'Hydrochloric acid cannot be used, because it contains chloride ions itself.');
+T('C2.48-05', 'Silver chloride is a white precipitate.', true,
+  'True. Silver bromide is cream and silver iodide is yellow.');
+M('C2.49-01', 'Anhydrous copper(II) sulfate is used to test for water. What is seen?',
+  ['It turns from white to blue', 'It turns from blue to white', 'It fizzes', 'It turns from green to black'],
+  'Water rehydrates the white powder to blue hydrated copper(II) sulfate.');
+T('C2.49-02', 'The anhydrous copper(II) sulfate test shows that a liquid is pure water.', false,
+  'False. It shows water is present, but not that the liquid is pure. Any solution containing water would turn it blue.');
+MH('C2.49-03', 'A colourless liquid turns anhydrous copper(II) sulfate blue. What can you conclude?',
+  ['The liquid contains water', 'The liquid is pure water', 'The liquid is an acid', 'The liquid contains copper'],
+  'To show it is pure water, test its boiling or freezing point.');
+M('C2.50-01', 'How can you show that a sample of water is pure?',
+  ['Check that it boils at exactly 100 °C', 'Add anhydrous copper(II) sulfate', 'Check that it is clear and colourless', 'Check that it has no smell'],
+  'Impurities change the boiling and freezing points.');
+MH('C2.50-02', 'A water sample boils at 102 °C. What does this show?',
+  ['It is impure: dissolved substances raise its boiling point', 'It is pure: all pure water boils between 100 and 105 °C', 'The thermometer must be broken, because water can’t do that', 'It contains no dissolved substances, so it boils higher'],
+  'Pure water boils at 100 °C (at normal atmospheric pressure).');
+T('C2.50-03', 'Pure water freezes at 0 °C.', true,
+  'True. A physical test for purity is to check its melting/freezing or boiling point.');
+M('C2.13-04', 'Which of these is a greenhouse gas?',
+  ['Carbon dioxide', 'Nitrogen', 'Argon', 'Oxygen'],
+  'Carbon dioxide absorbs heat radiated by the Earth.');
+MH('C2.14-04', 'Why does using too little iron wool in the oxygen experiment give a result below 21%?',
+  ['Not all the oxygen is used up', 'The iron wool adds extra oxygen', 'The water level falls too far', 'Nitrogen reacts with the iron'],
+  'There must be enough iron to react with all the oxygen in the trapped air.');
+M('C2.31-04', 'A solution contains more OH⁻ ions than H⁺ ions. What is it?',
+  ['Alkaline', 'Acidic', 'Neutral', 'A salt'],
+  'Hydroxide ions make a solution alkaline.');
+M('C2.32-04', 'Sodium hydroxide is added to hydrochloric acid until the solution is neutral. Which salt forms?',
+  ['Sodium chloride', 'Sodium hydroxide', 'Hydrogen chloride', 'Sodium sulfate'],
+  'NaOH + HCl → NaCl + H₂O.');
+T('C2.35-03', 'When an acid reacts with a base, protons are transferred from the acid to the base.', true,
+  'True. Acids are proton donors; bases are proton acceptors.');
+M('C2.35-04', 'Which ion is a proton?',
+  ['H⁺', 'OH⁻', 'H⁻', 'O²⁻'],
+  'A hydrogen atom that has lost its electron is just a proton.');
+T('C2.36-04', 'A base is a proton donor.', false,
+  'False. A base is a proton <b>acceptor</b>. An acid is a proton donor.');
+M('C2.45-04', 'Where in the Bunsen flame should the wire be held for a flame test?',
+  ['In the edge of a blue (roaring) flame', 'Inside the yellow safety flame', 'Below the flame, near the gas tap', 'Inside the cold blue cone at the base'],
+  'A hot, non-luminous flame shows the colour clearly.');
+M('C2.49-04', 'Which colour change shows that water is present when it is added to anhydrous copper(II) sulfate?',
+  ['White to blue', 'Blue to white', 'Blue to pink', 'Colourless to green'],
+  'Blue hydrated copper(II) sulfate forms.');
+M('C2.50-04', 'Which is a <b>physical</b> test for pure water?',
+  ['Measuring its boiling point', 'Adding anhydrous copper(II) sulfate', 'Adding universal indicator', 'Adding cobalt chloride paper'],
+  'The other tests are chemical and only show that water is present.');
+
+/* ===================== CHEMISTRY 3(a) Energetics (added 7 Nov 2026) ===================== */
+M('C3.1-01', 'What is an <b>exothermic</b> reaction?',
+  ['One that gives out heat energy to the surroundings', 'One that takes in heat energy from the surroundings', 'One that only happens when it is heated strongly', 'One that neither gives out nor takes in any energy'],
+  'The temperature of the surroundings rises.');
+M('C3.1-02', 'Which of these is <b>endothermic</b>?',
+  ['Thermal decomposition of calcium carbonate', 'Burning methane in air', 'Neutralising an acid with an alkali', 'Magnesium reacting with acid'],
+  'Thermal decomposition needs a constant supply of heat.');
+T('C3.1-03', 'Combustion reactions are endothermic.', false,
+  'False. Fuels give out heat energy when they burn, so combustion is exothermic.');
+MH('C3.1-04', 'Ammonium nitrate dissolves in water and the beaker feels cold. What does this show?',
+  ['Dissolving it is endothermic: heat is taken in from the water and surroundings', 'Dissolving it is exothermic: heat is given out to the surroundings', 'No energy change happens, the water was simply cold', 'The ammonium nitrate has reacted with oxygen in the air'],
+  'Cold packs use endothermic dissolving.');
+M('C3.1-05', 'In an exothermic reaction, what happens to the temperature of the reaction mixture?',
+  ['It rises', 'It falls', 'It stays exactly the same', 'It falls, then rises sharply'],
+  'Heat energy is released into the mixture and surroundings.');
+M('C3.2-01', 'Why is a polystyrene cup with a lid used for calorimetry of reactions in solution?',
+  ['It is a good insulator, so less heat is lost to the surroundings', 'It has a high heat capacity, so it stores the heat', 'It conducts heat quickly to the thermometer', 'It absorbs heat, so the reading is more accurate'],
+  'Heat loss is the main source of error.');
+M('C3.2-02', 'What must be measured to find the heat energy change in a calorimetry experiment?',
+  ['The mass of the water or solution and its temperature change', 'The volume of the gas given off and the time it takes', 'The mass of the solid and the colour of the solution', 'The starting temperature and the time the reaction lasts'],
+  'Then use Q = mcΔT.');
+MH('C3.2-03', 'In a combustion experiment, a spirit burner heats water in a copper can. Why is the result usually lower than the data-book value?',
+  ['Much of the heat is lost to the surroundings instead of the water', 'Copper reacts with the fuel and absorbs its energy', 'The water gains more energy than the fuel releases', 'The thermometer always reads too high'],
+  'Incomplete combustion also releases less energy than expected.');
+T('C3.2-04', 'Stirring the solution during calorimetry makes the temperature reading less accurate.', false,
+  'False. Stirring spreads the heat evenly, so the reading is more accurate.');
+M('C3.3-01', '50 g of water warms by 10 °C. How much heat energy did it gain? (c = 4.2 J/g °C)',
+  ['2100 J', '500 J', '210 J', '21 000 J'],
+  'Q = m × c × ΔT = 50 × 4.2 × 10 = <b>2100 J</b>.');
+M('C3.3-02', 'In Q = mcΔT, what does ΔT stand for?',
+  ['The change in temperature', 'The final temperature', 'The time taken', 'The total energy'],
+  'ΔT = final temperature − starting temperature.');
+T('C3.3-03', 'In Q = mcΔT for a reaction in solution, m is the mass of the solution (or water) that is heated.', true,
+  'True. Not the mass of the solid reactant.');
+M('C3.4-01', 'What is the unit of molar enthalpy change, ΔH?',
+  ['kJ/mol', 'J/g °C', 'kJ/g', 'mol/kJ'],
+  'ΔH = −Q ÷ moles, usually given in kilojoules per mole.');
+M('C3.4-02', 'Why is ΔH negative for an exothermic reaction?',
+  ['The chemicals lose energy to the surroundings', 'The chemicals gain energy from the surroundings', 'The temperature of the surroundings falls', 'Fewer moles of product are made'],
+  'Negative ΔH = exothermic; positive ΔH = endothermic.');
+MH('C3.4-03', '0.05 mol of acid is neutralised and the solution gains 2800 J. What is ΔH?',
+  ['−56 kJ/mol', '+56 kJ/mol', '−140 kJ/mol', '−0.14 kJ/mol'],
+  'Q = 2.8 kJ. ΔH = −2.8 ÷ 0.05 = <b>−56 kJ/mol</b> (negative because it is exothermic).');
+M('C3.8-01', 'Zinc powder is added to copper(II) sulfate solution in a polystyrene cup. The temperature rises from 20 °C to 32 °C. What type of change is this?',
+  ['An exothermic displacement reaction', 'An endothermic displacement reaction', 'An endothermic neutralisation', 'A change with no energy transfer'],
+  'The temperature rose, so heat energy was given out.');
+M('C3.8-02', 'When measuring the temperature change of a neutralisation, why record the starting temperature of both solutions?',
+  ['To find the true temperature change caused by the reaction', 'To work out the volume of each solution being mixed', 'To check that neither solution has become acidic', 'To find out how long the whole reaction will last'],
+  'Use the average starting temperature if they differ.');
+MH('C3.8-03', 'Which change would make a calorimetry result more accurate?',
+  ['Adding a lid to the cup to reduce heat loss', 'Using a glass beaker instead of a polystyrene cup', 'Reading the thermometer only once at the end', 'Using a much larger volume of air in the cup'],
+  'Less heat lost means the measured temperature change is closer to the true value.');
+T('C3.8-04', 'Dissolving a salt in water always makes the temperature rise.', false,
+  'False. Some salts, such as ammonium nitrate, dissolve endothermically and the temperature falls.');
+
+/* ===================== CHEMISTRY 3(b) Rates of reaction (added 7 Nov 2026) ===================== */
+M('C3.9-01', 'How can you measure the rate of reaction between marble chips and hydrochloric acid?',
+  ['Measure the volume of gas given off over time with a gas syringe', 'Measure the colour of the acid at the start', 'Measure the mass of the marble chips before the start only', 'Measure the pH of the acid once, after an hour'],
+  'Or measure the loss of mass as carbon dioxide escapes.');
+M('C3.9-02', 'In the sodium thiosulfate and acid reaction, how is the rate measured?',
+  ['Time how long it takes for a cross under the flask to disappear', 'Measure the volume of hydrogen gas given off every 10 s', 'Weigh the flask every minute to find the loss in mass', 'Measure the temperature rise of the mixture with a probe'],
+  'A yellow precipitate of sulfur forms and hides the cross.');
+MH('C3.9-03', 'In the marble chips experiment, why is a cotton wool plug put in the neck of the flask on the balance?',
+  ['It lets carbon dioxide escape but stops acid spraying out', 'It stops any gas from escaping', 'It speeds up the reaction', 'It absorbs the carbon dioxide so it can be weighed'],
+  'Mass lost = mass of CO₂ given off.');
+T('C3.9-04', 'A catalyst can be investigated by comparing the rate of a reaction with and without it.', true,
+  'True. For example, hydrogen peroxide decomposing with and without manganese(IV) oxide.');
+M('C3.10-01', 'Which change would <b>slow down</b> a reaction?',
+  ['Lowering the temperature', 'Using a catalyst', 'Using powder instead of lumps', 'Increasing the concentration of acid'],
+  'The other three all speed reactions up.');
+M('C3.10-02', 'Increasing the pressure of a reacting gas has what effect on the rate?',
+  ['It increases the rate', 'It decreases the rate', 'It has no effect', 'It stops the reaction'],
+  'The gas particles are closer together.');
+T('C3.10-03', 'Using lumps instead of powder makes a reaction faster.', false,
+  'False. Powder has a larger surface area, so it reacts faster than lumps of the same mass.');
+MH('C3.10-04', 'Which graph line for volume of gas against time shows the fastest reaction?',
+  ['The line with the steepest slope at the start', 'The line that starts latest', 'The flattest line', 'The line that ends at the lowest volume'],
+  'The gradient of the line is the rate.');
+M('C3.11-01', 'Why does increasing concentration increase the rate of reaction?',
+  ['There are more particles in the same volume, so collisions are more frequent', 'The particles move faster, so every collision has more energy', 'The activation energy becomes lower, so more particles react', 'The particles become larger, so they are easier to collide with'],
+  'More frequent collisions → more successful collisions per second.');
+M('C3.11-02', 'Why does increasing temperature increase the rate of reaction?',
+  ['Particles move faster, collide more often, and more collisions have enough energy to react', 'The particles become bigger, so they collide much more often than before', 'The activation energy is lowered, so every collision leads to a reaction', 'More particles are made in the same volume, so collisions are more frequent'],
+  'Both the frequency and energy of collisions increase.');
+MH('C3.11-03', 'Why does crushing marble chips into powder make them react faster with acid?',
+  ['A larger surface area is exposed, so collisions with acid particles are more frequent', 'Crushing gives the particles more energy', 'Crushing lowers the activation energy', 'Powder has more particles in total than the same mass of lumps'],
+  'Only particles on the surface can be hit.');
+T('C3.11-04', 'For particles to react, they must collide with enough energy.', true,
+  'True. The minimum energy needed is the activation energy.');
+M('C3.12-01', 'What is a <b>catalyst</b>?',
+  ['A substance that speeds up a reaction but is chemically unchanged at the end', 'A substance that speeds up a reaction and is used up as it does so', 'A substance that slows down a reaction and is unchanged at the end', 'A reactant that is added in excess so the reaction goes to completion'],
+  'Catalysts can be reused.');
+T('C3.12-02', 'A catalyst is used up during a reaction.', false,
+  'False. A catalyst is chemically unchanged at the end of the reaction.');
+M('C3.12-03', 'Which substance is used as a catalyst for the decomposition of hydrogen peroxide?',
+  ['Manganese(IV) oxide', 'Sodium chloride', 'Copper(II) sulfate crystals', 'Calcium carbonate'],
+  'It makes oxygen bubble off much faster.');
+MH('C3.12-04', 'How could you show that manganese(IV) oxide is unchanged after catalysing a reaction?',
+  ['Filter it off, dry it and show its mass is the same as at the start', 'Show that the reaction mixture has changed colour', 'Show that oxygen relights a glowing splint', 'Measure the temperature of the solution'],
+  'Its mass and chemical identity are unchanged.');
+M('C3.13-01', 'How does a catalyst speed up a reaction?',
+  ['It provides an alternative pathway with a lower activation energy', 'It gives the particles more kinetic energy', 'It increases the concentration of the reactants', 'It raises the temperature of the mixture'],
+  'More collisions now have enough energy to react.');
+T('C3.13-02', 'A catalyst lowers the activation energy of a reaction.', true,
+  'True. It does this by providing an alternative reaction pathway.');
+MH('C3.13-03', 'On a reaction profile, how does the catalysed reaction differ from the uncatalysed one?',
+  ['The peak (activation energy) is lower, but the reactants and products are at the same levels', 'The peak is the same height, but the products are at a much lower energy level', 'The peak is higher and the products end up at a lower energy level than before', 'There is no peak at all, and the products are at the same level as the reactants'],
+  'A catalyst does not change the overall energy change.');
+M('C3.13-04', 'What is the <b>activation energy</b> of a reaction?',
+  ['The minimum energy particles need to collide and react', 'The total energy given out by the reaction', 'The energy stored in the products', 'The energy needed to melt the reactants'],
+  'Catalysts lower it.');
+M('C3.15-01', 'Large and small marble chips of the same total mass react with the same acid. Which gives off carbon dioxide faster?',
+  ['The small chips', 'The large chips', 'Both the same', 'Neither reacts'],
+  'Smaller chips have a larger total surface area.');
+M('C3.15-02', 'In the marble chips practical, why must the total mass of chips be the same each time?',
+  ['So that only one variable (size or concentration) is changed', 'So the reaction always takes one minute', 'So the acid changes colour at the same time', 'So that no gas is produced'],
+  'This makes it a fair test.');
+MH('C3.15-03', 'When the acid concentration is doubled (with excess marble), how does the final volume of CO₂ compare, if the volume of acid is the same?',
+  ['It is doubled, because there is twice as much acid to react', 'It stays the same, because only the rate changes', 'It is halved', 'No gas is made'],
+  'If acid is the limiting reactant, doubling its amount doubles the product.');
+T('C3.15-04', 'Increasing the concentration of hydrochloric acid makes marble chips react faster.', true,
+  'True. There are more acid particles in the same volume, so collisions are more frequent.');
+M('C3.16-01', 'How is the rate of decomposition of hydrogen peroxide measured in the catalyst practical?',
+  ['Collect the oxygen in a gas syringe and record its volume at regular times', 'Measure the temperature of the hydrogen peroxide only', 'Count the number of solid particles added', 'Measure the pH of the solution every minute'],
+  'The best catalyst gives the fastest rate of oxygen production.');
+M('C3.16-02', 'In the catalyst practical, what should be kept the same for each solid tested?',
+  ['The mass of solid and the volume and concentration of hydrogen peroxide', 'The colour of the solid and the size of the flask used each time', 'The time taken to collect the gas and the volume of oxygen made', 'The temperature of the room and the type of solid being tested'],
+  'Only the type of solid is changed.');
+T('C3.16-03', 'Hydrogen peroxide decomposes to water and oxygen.', true,
+  'True. 2H₂O₂ → 2H₂O + O₂.');
+MH('C3.16-04', 'Two solids are tested. Solid A gives 40 cm³ of oxygen in 30 s; solid B gives 40 cm³ in 90 s. What can you conclude?',
+  ['A is the better catalyst', 'B is the better catalyst', 'Neither is a catalyst', 'Both are equally good catalysts'],
+  'A produced the same volume three times faster.');
+M('C3.17-01', 'What does the symbol ⇌ show in an equation?',
+  ['The reaction is reversible', 'The reaction is very fast', 'A catalyst is used', 'The reaction gives out heat'],
+  'The products can react to re-form the reactants.');
+T('C3.17-02', 'Once the products of a reversible reaction form, they can never turn back into the reactants.', false,
+  'False. In a reversible reaction the products can react to re-form the reactants.');
+M('C3.17-03', 'Which of these is a reversible reaction?',
+  ['Heating hydrated copper(II) sulfate', 'Burning magnesium in oxygen', 'Burning methane in air', 'Neutralising hydrochloric acid with sodium hydroxide'],
+  'Adding water to the white anhydrous solid turns it blue again.');
+M('C3.18-01', 'Blue hydrated copper(II) sulfate is heated. What is seen?',
+  ['It turns white as water is given off', 'It turns black as copper is formed', 'It turns green and melts', 'Nothing happens'],
+  'CuSO₄·5H₂O ⇌ CuSO₄ + 5H₂O. Adding water reverses it.');
+M('C3.18-02', 'Ammonium chloride is heated at the bottom of a test tube. What happens?',
+  ['It decomposes into ammonia and hydrogen chloride, which re-form ammonium chloride at the cool top', 'It melts into a colourless liquid that then boils away completely out of the open tube', 'It reacts with oxygen to form a black solid that stays at the bottom of the test tube', 'It decomposes into nitrogen and chlorine gases, which escape and do not re-form a solid'],
+  'NH₄Cl ⇌ NH₃ + HCl.');
+MH('C3.18-03', 'Water is added to white anhydrous copper(II) sulfate. What else happens apart from the colour change?',
+  ['The mixture gets hot, because the reverse reaction is exothermic', 'The mixture gets cold, because the reverse reaction is endothermic', 'A gas is given off', 'Nothing else happens'],
+  'If the forward reaction is endothermic, the reverse is exothermic by the same amount.');
+T('C3.18-04', 'The white solid that forms at the top of the tube when ammonium chloride is heated is ammonium chloride.', true,
+  'True. Ammonia and hydrogen chloride recombine where the tube is cooler.');
+M('C3.17-04', 'In a reversible reaction, what is true of the energy change in the two directions?',
+  ['If one direction is exothermic, the other is endothermic by the same amount', 'Both directions are always exothermic by the same amount', 'Both directions are always endothermic by the same amount', 'The reverse reaction has no energy change at all'],
+  'The same amount of energy is transferred, in opposite directions.');
+
+/* ===================== CHEMISTRY 4 Organic chemistry (added 7 Nov 2026) ===================== */
+M('C4.1-01', 'What is a hydrocarbon?',
+  ['A compound of hydrogen and carbon only', 'A compound containing hydrogen, carbon and oxygen', 'A mixture of hydrogen and carbon elements', 'Any compound that contains carbon'],
+  'Alkanes and alkenes are hydrocarbons.');
+M('C4.1-02', 'Which of these is a hydrocarbon?',
+  ['C₃H₈', 'C₂H₅OH', 'CO₂', 'CH₃Cl'],
+  'Only C and H atoms.');
+T('C4.1-03', 'Ethanol, C₂H₅OH, is a hydrocarbon.', false,
+  'False. It contains oxygen as well as carbon and hydrogen.');
+MH('C4.1-04', 'Which statement about hydrocarbons is correct?',
+  ['They are compounds that contain only C and H atoms, bonded together', 'They are mixtures of hydrogen gas and carbon powder', 'They always contain at least one C=C double bond', 'They always contain oxygen as well as C and H'],
+  'Hydrocarbons can be saturated (alkanes) or unsaturated (alkenes).');
+M('C4.2-01', 'What is the empirical formula of ethane, C₂H₆?',
+  ['CH₃', 'C₂H₆', 'CH₂', 'C₂H₄'],
+  'Simplest whole-number ratio: 2 : 6 = 1 : 3.');
+M('C4.2-02', 'What does a <b>displayed</b> formula show?',
+  ['Every atom and every bond in the molecule', 'Only the number of each type of atom', 'The simplest ratio of atoms', 'The general formula for the series'],
+  'Each bond is drawn as a line.');
+M('C4.2-03', 'Which is the structural formula of propane?',
+  ['CH₃CH₂CH₃', 'C₃H₈', 'CₙH₂ₙ₊₂', 'CH₄'],
+  'A structural formula shows the atoms on each carbon without drawing every bond.');
+T('C4.2-04', 'The molecular formula shows the actual number of atoms of each element in a molecule.', true,
+  'True. For butane, C₄H₁₀.');
+MH('C4.2-05', 'Butene has the molecular formula C₄H₈. What is its empirical formula?',
+  ['CH₂', 'C₄H₈', 'C₂H₄', 'CH₄'],
+  '4 : 8 = 1 : 2. All alkenes have the empirical formula CH₂.');
+M('C4.3-01', 'What is a <b>homologous series</b>?',
+  ['A family of compounds with the same general formula and similar chemical properties', 'A set of compounds with the same molecular formula but different structures', 'A mixture of hydrocarbons with similar boiling points', 'A series of reactions that produce polymers'],
+  'Each member differs from the next by CH₂.');
+M('C4.3-02', 'What is a <b>functional group</b>?',
+  ['The atom or group of atoms that decides how a compound reacts', 'The longest carbon chain in a molecule', 'The number of hydrogen atoms in a molecule', 'The fraction of crude oil a compound comes from'],
+  'For alkenes it is C=C.');
+M('C4.3-03', 'What are <b>isomers</b>?',
+  ['Compounds with the same molecular formula but different structures', 'Compounds with the same structure but different molecular formulae', 'Atoms of the same element with different numbers of neutrons', 'Compounds in the same fraction of crude oil'],
+  'Butane and methylpropane are isomers of C₄H₁₀.');
+T('C4.3-04', 'Members of a homologous series show a gradual trend in physical properties, such as boiling point.', true,
+  'True. Boiling point rises as the chain gets longer.');
+MH('C4.3-05', 'Consecutive members of a homologous series differ by what?',
+  ['A CH₂ group', 'A CH₃ group', 'One carbon atom only', 'A C=C double bond'],
+  'Methane CH₄, ethane C₂H₆, propane C₃H₈…');
+M('C4.4-01', 'What does the prefix <b>prop-</b> tell you about a molecule?',
+  ['It has 3 carbon atoms in its main chain', 'It has 3 hydrogen atoms in total', 'It has a C=C double bond in its chain', 'It has 4 carbon atoms in its main chain'],
+  'meth- 1, eth- 2, prop- 3, but- 4, pent- 5.');
+M('C4.4-02', 'What does the ending <b>-ene</b> tell you?',
+  ['The compound is an alkene, with a C=C double bond', 'The compound is an alkane with only single bonds', 'The compound contains oxygen', 'The compound is a polymer'],
+  'The ending names the homologous series.');
+M('C4.4-03', 'What is the name of CH₃CH₂CH₂CH₃?',
+  ['Butane', 'Propane', 'Butene', 'Pentane'],
+  'Four carbons, all single bonds.');
+T('C4.4-04', 'Ethene contains two carbon atoms.', true,
+  'True. eth- means 2 carbons; -ene means a C=C bond.');
+MH('C4.4-05', 'What is the name of CH₂=CHCH₂CH₃?',
+  ['But-1-ene', 'But-2-ene', 'Propene', 'Butane'],
+  'Four carbons, with the double bond starting at carbon 1.');
+M('C4.5-01', 'How many different unbranched structures are there for C₄H₈ alkenes?',
+  ['Two: but-1-ene and but-2-ene', 'One: butene only', 'Three: but-1-, -2- and -3-ene', 'Four, one for each carbon'],
+  'The C=C can be at the end or in the middle of the chain.');
+M('C4.5-02', 'C₄H₁₀ has two structures. What are they?',
+  ['Butane and methylpropane', 'Butane and butene', 'Propane and methylpropane', 'Butane and pentane'],
+  'One straight chain, one branched.');
+T('C4.5-03', 'Isomers have the same structural formula but different molecular formulae.', false,
+  'False. Isomers have the same molecular formula but different structures.');
+MH('C4.5-04', 'Which pair are isomers?',
+  ['But-1-ene and but-2-ene', 'Ethane and ethene', 'Propane and butane', 'Methane and methanol'],
+  'Both are C₄H₈.');
+M('C4.6-01', 'Ethene reacts with bromine to form 1,2-dibromoethane. What type of reaction is this?',
+  ['Addition', 'Substitution', 'Combustion', 'Neutralisation'],
+  'Two molecules join to make one product.');
+M('C4.6-02', 'Methane reacts with chlorine in UV light to form chloromethane and HCl. What type of reaction is this?',
+  ['Substitution', 'Addition', 'Combustion', 'Thermal decomposition'],
+  'A hydrogen atom is swapped for a chlorine atom.');
+T('C4.6-03', 'Burning propane in oxygen is a combustion reaction.', true,
+  'True.');
+MH('C4.6-04', 'Why do alkanes react with halogens by substitution, not addition?',
+  ['Alkanes are saturated, so there is no double bond to add across', 'Alkanes contain a C=C double bond, which halogens cannot reach', 'Halogens never react with any hydrocarbon, alkane or alkene', 'Alkanes contain oxygen atoms that are swapped for halogen atoms'],
+  'An atom must be replaced instead.');
+M('C4.7-01', 'What is crude oil?',
+  ['A mixture of hydrocarbons', 'A single pure compound', 'A mixture of alcohols', 'A pure element'],
+  'Most of them are alkanes.');
+T('C4.7-02', 'Crude oil is a pure substance.', false,
+  'False. It is a mixture of many hydrocarbons.');
+M('C4.7-03', 'Why must crude oil be separated before use?',
+  ['It is a mixture whose hydrocarbons have different uses', 'It is too pure to burn without first being mixed', 'It is a solid at room temperature and cannot flow', 'It contains only one compound, which is not useful'],
+  'Fractional distillation separates it.');
+MH('C4.7-04', 'Crude oil is a mixture, not a compound. What evidence supports this?',
+  ['It boils over a wide range of temperatures', 'It has a single fixed boiling point', 'It cannot be separated by physical methods', 'It always has the same formula'],
+  'A pure substance has a fixed boiling point.');
+M('C4.8-01', 'Where in a fractionating column is it hottest?',
+  ['At the bottom', 'At the top', 'In the middle', 'It is the same temperature throughout'],
+  'The column has a temperature gradient: hot at the bottom, cool at the top.');
+M('C4.8-02', 'How does fractional distillation separate crude oil?',
+  ['Hydrocarbons condense at different heights because they have different boiling points', 'Hydrocarbons react with each other at different temperatures to form new fractions', 'The heaviest molecules float up to the top while the lightest sink to the bottom', 'A catalyst in the column splits the long molecules into much shorter molecules'],
+  'It is a physical process; no chemical reaction happens.');
+T('C4.8-03', 'In a fractionating column, fractions with low boiling points are collected at the top.', true,
+  'True. They stay as gases until they reach the cool top.');
+MH('C4.8-04', 'Where does a hydrocarbon with a boiling point of 250 °C condense?',
+  ['Where the column temperature falls just below 250 °C', 'At the very top of the column, with the gases', 'At the very bottom, left behind as a residue', 'Nowhere, because it stays as a gas throughout'],
+  'Each fraction condenses at the level just cooler than its boiling point.');
+M('C4.9-01', 'What is kerosene used for?',
+  ['Aircraft fuel', 'Road surfaces', 'Bottled gas for cooking', 'Ship fuel'],
+  'Bitumen is used for roads; refinery gases for bottled gas.');
+M('C4.9-02', 'What is bitumen used for?',
+  ['Surfacing roads and roofs', 'Fuel for cars', 'Fuel for aircraft', 'Bottled gas for heating'],
+  'It is the thickest fraction, from the bottom of the column.');
+M('C4.9-03', 'Which fraction is used as fuel for petrol cars?',
+  ['Gasoline', 'Diesel', 'Fuel oil', 'Bitumen'],
+  'Diesel is used in diesel engines, lorries and trains.');
+T('C4.9-04', 'Fuel oil is used as fuel for ships and some power stations.', true,
+  'True.');
+MH('C4.9-05', 'Which list gives the fractions in order from the top of the column to the bottom?',
+  ['Refinery gases, gasoline, kerosene, diesel, fuel oil, bitumen', 'Bitumen, fuel oil, diesel, kerosene, gasoline, refinery gases', 'Gasoline, refinery gases, diesel, kerosene, bitumen, fuel oil', 'Refinery gases, kerosene, gasoline, fuel oil, diesel, bitumen'],
+  'Smallest, lowest-boiling molecules at the top.');
+M('C4.10-01', 'How does viscosity change from refinery gases to bitumen?',
+  ['It increases (they get thicker)', 'It decreases (they get runnier)', 'It stays the same', 'It increases, then decreases'],
+  'Longer molecules have stronger forces between them.');
+M('C4.10-02', 'What colour is bitumen compared with gasoline?',
+  ['Much darker (black)', 'Lighter (colourless)', 'The same colour', 'Bright yellow'],
+  'Fractions get darker as chains get longer.');
+T('C4.10-03', 'Fractions with longer molecules have higher boiling points.', true,
+  'True. There are stronger forces between the molecules.');
+MH('C4.10-04', 'Why do fractions with longer chains have higher boiling points?',
+  ['There are stronger intermolecular forces between larger molecules', 'Their covalent bonds are weaker, so the molecules hold on longer', 'They contain more oxygen atoms, which raises the boiling point', 'Their molecules are lighter, so they need more heat to escape'],
+  'More energy is needed to separate the molecules. The covalent bonds do not break when boiling.');
+M('C4.11-01', 'What is a fuel?',
+  ['A substance that releases heat energy when it is burned', 'A substance that absorbs heat when it is burned', 'Any substance found in crude oil', 'A substance that cannot be burned'],
+  'Combustion of fuels is exothermic.');
+T('C4.11-02', 'A fuel takes in heat energy from the surroundings when it burns.', false,
+  'False. A fuel releases heat energy when it burns.');
+M('C4.11-03', 'Which of these is <b>not</b> a fuel?',
+  ['Bitumen', 'Diesel', 'Kerosene', 'Gasoline'],
+  'Bitumen is used to make roads, not burned for energy.');
+MH('C4.11-04', 'Why is methane a good fuel for a gas cooker?',
+  ['It burns easily and releases a lot of heat energy', 'It absorbs heat when it burns', 'It does not produce any carbon dioxide', 'It is a liquid at room temperature'],
+  'Its complete combustion still releases CO₂.');
+M('C4.12-01', 'What are the products of the complete combustion of a hydrocarbon?',
+  ['Carbon dioxide and water', 'Carbon monoxide and water', 'Carbon and hydrogen', 'Carbon dioxide and hydrogen'],
+  'There is plenty of oxygen.');
+M('C4.12-02', 'Which product forms during <b>incomplete</b> combustion but not complete combustion?',
+  ['Carbon monoxide', 'Water', 'Carbon dioxide', 'Oxygen'],
+  'Soot (carbon) can also form.');
+T('C4.12-03', 'Incomplete combustion happens when there is not enough oxygen.', true,
+  'True.');
+MH('C4.12-04', 'Which is the balanced equation for the complete combustion of methane?',
+  ['CH₄ + 2O₂ → CO₂ + 2H₂O', 'CH₄ + O₂ → CO₂ + H₂O', '2CH₄ + 3O₂ → 2CO + 4H₂O', 'CH₄ + 2O₂ → C + 2H₂O'],
+  'Count the O atoms: 4 on each side.');
+M('C4.13-01', 'Why is carbon monoxide poisonous?',
+  ['It reduces the capacity of the blood to carry oxygen', 'It makes the blood much more acidic than usual', 'It burns the lining of the lungs when breathed in', 'It stops the heart muscle from contracting at all'],
+  'It combines with the blood instead of oxygen.');
+T('C4.13-02', 'Carbon monoxide can be detected easily by its strong smell.', false,
+  'False. It is colourless and odourless, which is why detectors are needed.');
+M('C4.13-03', 'Why are carbon monoxide detectors fitted in homes with gas boilers?',
+  ['A faulty boiler may burn gas incompletely and make CO, which cannot be seen or smelt', 'Gas boilers always produce carbon monoxide, even when they are working correctly', 'Carbon monoxide has a strong smell that people find unpleasant and want to avoid', 'They are needed to detect leaks of carbon dioxide gas from the main gas supply pipe'],
+  'A poor air supply leads to incomplete combustion.');
+MH('C4.13-04', 'What symptom would carbon monoxide poisoning most likely cause?',
+  ['Drowsiness and headaches, due to less oxygen reaching the cells', 'Coughing and wheezing from damaged airways', 'A large increase in the sugar level of the blood', 'A blue colour in the lips because it is an acid gas'],
+  'It can lead to unconsciousness and death.');
+M('C4.14-01', 'How are oxides of nitrogen formed in car engines?',
+  ['Nitrogen and oxygen from the air react at the high temperature', 'Nitrogen compounds in the petrol react with water vapour', 'They are released from the petrol unchanged as it burns', 'Carbon dioxide from burning reacts with nitrogen in petrol'],
+  'Petrol does not contain nitrogen.');
+T('C4.14-02', 'The nitrogen in oxides of nitrogen from car engines comes from the air.', true,
+  'True.');
+M('C4.14-03', 'Why do oxides of nitrogen form in engines but not when nitrogen and oxygen just mix in air?',
+  ['The engine reaches a very high temperature', 'The engine contains a catalyst for it', 'Petrol contains lots of nitrogen', 'Air contains no oxygen'],
+  'Nitrogen is unreactive at normal temperatures.');
+MH('C4.14-04', 'Which gas is formed when nitrogen reacts with oxygen in an engine?',
+  ['Nitrogen dioxide (NO₂)', 'Ammonia (NH₃)', 'Nitric acid (HNO₃)', 'Carbon monoxide (CO)'],
+  'NO and NO₂ are both formed.');
+M('C4.15-01', 'Why does burning some fuels produce sulfur dioxide?',
+  ['The fuel contains sulfur impurities which burn', 'Sulfur in the air reacts with oxygen', 'Carbon dioxide reacts with water', 'Nitrogen reacts with oxygen'],
+  'Sulfur + oxygen → sulfur dioxide.');
+T('C4.15-02', 'Sulfur dioxide comes from sulfur in the air reacting in engines.', false,
+  'False. It comes from sulfur impurities in the fuel.');
+M('C4.15-03', 'Which equation shows sulfur burning?',
+  ['S + O₂ → SO₂', 'S + H₂O → SO₂', 'S + CO₂ → SO₂', 'S + N₂ → SO₂'],
+  'Fuels can have sulfur removed before use.');
+MH('C4.15-04', 'How can the amount of sulfur dioxide from burning fuels be reduced?',
+  ['Remove sulfur from the fuel before it is burned', 'Burn the fuel at a higher temperature', 'Burn the fuel with less oxygen', 'Add more sulfur to the fuel'],
+  'Power stations also remove SO₂ from waste gases.');
+M('C4.16-01', 'How does sulfur dioxide cause acid rain?',
+  ['It dissolves in rainwater to form an acidic solution', 'It reacts with nitrogen in the air to make nitric acid', 'It reacts with carbon dioxide to make rain', 'It traps heat, which makes the rain more acidic'],
+  'Oxides of nitrogen also dissolve to make acid rain.');
+M('C4.16-02', 'Which is a problem caused by acid rain?',
+  ['It damages buildings, statues and trees and makes lakes acidic', 'It traps heat in the atmosphere and causes global warming', 'It breaks down the ozone layer high in the atmosphere', 'It makes rivers and lakes more alkaline than normal'],
+  'Limestone buildings react with the acid.');
+T('C4.16-03', 'Oxides of nitrogen contribute to acid rain.', true,
+  'True. They dissolve in water to form acidic solutions.');
+MH('C4.16-04', 'Why does acid rain damage limestone statues?',
+  ['The acid reacts with calcium carbonate in the limestone', 'The acid freezes in cracks and splits the stone apart', 'The acid makes the limestone magnetic, so dust sticks', 'Limestone dissolves quickly in pure water, even without acid'],
+  'Carbon dioxide is given off.');
+M('C4.17-01', 'What does catalytic cracking produce?',
+  ['Shorter-chain alkanes and alkenes', 'Longer-chain alkanes only', 'Carbon dioxide and water', 'Polymers'],
+  'A long-chain alkane is broken into smaller molecules.');
+M('C4.17-02', 'Which catalyst is used in catalytic cracking?',
+  ['Silica or alumina', 'Iron', 'Manganese(IV) oxide', 'Nickel'],
+  'At a temperature of about 600–700 °C.');
+M('C4.17-03', 'Which equation shows cracking?',
+  ['C₁₀H₂₂ → C₈H₁₈ + C₂H₄', 'C₂H₄ + Br₂ → C₂H₄Br₂', 'CH₄ + 2O₂ → CO₂ + 2H₂O', 'nC₂H₄ → (C₂H₄)ₙ'],
+  'An alkane is broken into a shorter alkane and an alkene.');
+T('C4.17-04', 'Cracking happens at room temperature without a catalyst.', false,
+  'False. It needs silica or alumina at about 600–700 °C.');
+MH('C4.17-05', 'C₁₂H₂₆ is cracked to give C₈H₁₈ and one other product. What is it?',
+  ['C₄H₈', 'C₄H₁₀', 'C₄H₆', 'C₂₀H₄₄'],
+  'Carbons: 12 − 8 = 4. Hydrogens: 26 − 18 = 8. C₄H₈ is an alkene.');
+M('C4.18-01', 'Why is cracking necessary?',
+  ['There is more demand for short-chain fractions than crude oil supplies', 'Long-chain fractions are always more useful than short-chain ones', 'Crude oil contains far too many short chains and not enough long', 'It removes sulfur from fuels so that they no longer cause acid rain'],
+  'Long-chain fractions are in surplus.');
+T('C4.18-02', 'Cracking turns less useful long-chain fractions into more useful ones.', true,
+  'True. It also makes alkenes for polymers.');
+M('C4.18-03', 'Which useful substance, made by cracking, is used to make polymers?',
+  ['Alkenes such as ethene', 'Bitumen from the bottom', 'Methane from natural gas', 'Fuel oil for ships'],
+  'Alkenes are unsaturated, so they can join up.');
+MH('C4.18-04', 'Crude oil contains 10% gasoline, but demand is 25%. How do refineries meet the demand?',
+  ['Crack excess long-chain fractions into gasoline-sized molecules', 'Distil the crude oil a second time to get more gasoline', 'Add water to the gasoline fraction to increase its volume', 'Burn the fuel oil fraction to turn it into gasoline'],
+  'Supply and demand are balanced by cracking.');
+M('C4.19-01', 'What is the general formula for alkanes?',
+  ['CₙH₂ₙ₊₂', 'CₙH₂ₙ', 'CₙH₂ₙ₋₂', 'CₙHₙ'],
+  'For example, propane C₃H₈.');
+M('C4.19-02', 'What is the formula of the alkane with 6 carbon atoms?',
+  ['C₆H₁₄', 'C₆H₁₂', 'C₆H₁₀', 'C₆H₆'],
+  '2 × 6 + 2 = 14.');
+T('C4.19-03', 'Ethane has the formula C₂H₄.', false,
+  'False. Ethane is C₂H₆; C₂H₄ is ethene.');
+MH('C4.19-04', 'An alkane has 20 hydrogen atoms. How many carbon atoms does it have?',
+  ['9', '10', '18', '11'],
+  '2n + 2 = 20, so n = 9.');
+M('C4.20-01', 'Why are alkanes called <b>saturated</b>?',
+  ['They contain only single C–C bonds', 'They contain a C=C double bond', 'They are dissolved in water', 'They contain oxygen atoms'],
+  'Each carbon has the maximum number of H atoms.');
+T('C4.20-02', 'Alkanes are saturated hydrocarbons.', true,
+  'True. They contain only single bonds.');
+M('C4.20-03', 'Which hydrocarbon is saturated?',
+  ['C₃H₈', 'C₃H₆', 'C₂H₄', 'C₄H₈'],
+  'It fits CₙH₂ₙ₊₂.');
+MH('C4.20-04', 'Why do saturated hydrocarbons not decolourise bromine water at room temperature?',
+  ['They have no C=C double bond for bromine to add across', 'They do not mix with bromine water at all, so cannot react', 'They react with the water instead of with the bromine', 'They contain too few carbon atoms to react with bromine'],
+  'Alkanes are relatively unreactive.');
+M('C4.21-01', 'How many bonds does each carbon atom form in an alkane?',
+  ['4', '2', '3', '1'],
+  'Each hydrogen forms 1.');
+M('C4.21-02', 'What is the name of the unbranched alkane with five carbon atoms?',
+  ['Pentane', 'Butane', 'Hexane', 'Pentene'],
+  'C₅H₁₂.');
+T('C4.21-03', 'In a displayed formula of methane, the carbon has four single bonds to hydrogen atoms.', true,
+  'True.');
+MH('C4.21-04', 'How many C–H bonds are in a propane molecule?',
+  ['8', '3', '6', '10'],
+  'C₃H₈ has 8 hydrogens, each bonded once to carbon. There are also 2 C–C bonds.');
+M('C4.22-01', 'What is needed for methane to react with bromine?',
+  ['Ultraviolet light', 'A nickel catalyst', 'Water', 'Darkness and cold'],
+  'UV light starts the substitution reaction.');
+M('C4.22-02', 'What are the products when methane reacts with bromine in UV light?',
+  ['Bromomethane and hydrogen bromide', 'Dibromomethane and hydrogen gas', 'Carbon dioxide and water vapour', 'Methene and hydrogen bromide'],
+  'CH₄ + Br₂ → CH₃Br + HBr.');
+T('C4.22-03', 'In a substitution reaction, one atom is replaced by another.', true,
+  'True. An H atom is replaced by a halogen atom.');
+MH('C4.22-04', 'Ethane reacts with chlorine in UV light (mono-substitution). What is the organic product?',
+  ['Chloroethane, C₂H₅Cl', 'Dichloroethane, C₂H₄Cl₂', 'Chloroethene, C₂H₃Cl', 'Ethene, C₂H₄'],
+  'C₂H₆ + Cl₂ → C₂H₅Cl + HCl.');
+M('C4.23-01', 'What is the functional group of the alkenes?',
+  ['C=C', 'C–C', 'C–H', 'O–H'],
+  'A carbon–carbon double bond.');
+T('C4.23-02', 'Alkenes contain only single carbon–carbon bonds.', false,
+  'False. Alkenes contain a C=C double bond.');
+M('C4.23-03', 'Which molecule has the functional group C=C?',
+  ['Propene', 'Propane', 'Methane', 'Ethane'],
+  'The -ene ending shows it.');
+MH('C4.23-04', 'Why is the C=C double bond called the functional group of alkenes?',
+  ['It is the part of the molecule that takes part in their typical reactions', 'It makes alkenes the heaviest hydrocarbons in each crude oil fraction', 'It is the only covalent bond in the whole molecule of every alkene', 'It stops alkenes from burning, unlike the alkanes which burn easily'],
+  'For example, addition of bromine.');
+M('C4.24-01', 'What is the general formula for alkenes?',
+  ['CₙH₂ₙ', 'CₙH₂ₙ₊₂', 'CₙH₂ₙ₋₂', 'CₙHₙ₊₂'],
+  'For example, ethene C₂H₄.');
+M('C4.24-02', 'What is the formula of propene?',
+  ['C₃H₆', 'C₃H₈', 'C₃H₄', 'C₂H₄'],
+  '2 × 3 = 6.');
+T('C4.24-03', 'Butene has the formula C₄H₁₀.', false,
+  'False. Butene is C₄H₈; C₄H₁₀ is butane.');
+MH('C4.24-04', 'Which formula could be an alkene?',
+  ['C₅H₁₀', 'C₅H₁₂', 'C₅H₈', 'C₅H₁₄'],
+  'Fits CₙH₂ₙ with n = 5.');
+M('C4.25-01', 'Why are alkenes called <b>unsaturated</b>?',
+  ['They contain a C=C double bond', 'They contain only single bonds', 'They contain oxygen', 'They do not dissolve in water'],
+  'More atoms can be added across the double bond.');
+T('C4.25-02', 'Alkenes are saturated hydrocarbons.', false,
+  'False. The C=C double bond makes them unsaturated.');
+M('C4.25-03', 'Which hydrocarbon is unsaturated?',
+  ['C₂H₄', 'C₂H₆', 'CH₄', 'C₃H₈'],
+  'Ethene has a C=C bond.');
+MH('C4.25-04', 'An unsaturated hydrocarbon reacts with hydrogen. What forms?',
+  ['A saturated alkane', 'A longer alkene', 'Carbon dioxide and water', 'A polymer'],
+  'H₂ adds across the C=C bond in an addition reaction.');
+M('C4.26-01', 'What is the name of the alkene with two carbon atoms?',
+  ['Ethene', 'Ethane', 'Methene', 'Propene'],
+  'C₂H₄, CH₂=CH₂.');
+M('C4.26-02', 'What is the structural formula of propene?',
+  ['CH₂=CHCH₃', 'CH₃CH₂CH₃', 'CH₂=CH₂', 'CH₃CH=CHCH₃'],
+  'Three carbons with one C=C.');
+T('C4.26-03', 'In ethene, each carbon atom forms a double bond to the other carbon and single bonds to two hydrogen atoms.', true,
+  'True. Each carbon still forms 4 bonds in total.');
+MH('C4.26-04', 'What is the name of CH₃CH=CHCH₃?',
+  ['But-2-ene', 'But-1-ene', 'Butane', 'Propene'],
+  'The double bond starts at carbon 2.');
+M('C4.27-01', 'What forms when ethene reacts with bromine?',
+  ['1,2-dibromoethane', 'Bromoethane and HBr', 'Bromoethene', 'Ethane and bromine water'],
+  'C₂H₄ + Br₂ → C₂H₄Br₂.');
+M('C4.27-02', 'What type of reaction happens when bromine reacts with an alkene?',
+  ['Addition', 'Substitution', 'Combustion', 'Cracking'],
+  'The two bromine atoms add across the double bond.');
+T('C4.27-03', 'When bromine reacts with propene, the product is 1,2-dibromopropane.', true,
+  'True. C₃H₆ + Br₂ → C₃H₆Br₂.');
+MH('C4.27-04', 'Why does the alkene\'s C=C bond become a single bond when bromine adds?',
+  ['One bond of the double bond breaks so each carbon can bond to a bromine atom', 'The bromine removes one carbon atom, leaving a shorter single-bonded chain', 'Hydrogen atoms are replaced by bromine atoms, so the bond type must change', 'The molecule splits into two halves, and each half bonds to a bromine atom'],
+  'Each carbon still forms four bonds.');
+M('C4.28-01', 'What colour change happens when bromine water is shaken with an alkene?',
+  ['Orange to colourless', 'Colourless to orange', 'Orange to purple', 'No change'],
+  'Alkanes leave it orange.');
+M('C4.28-02', 'Bromine water is shaken with an alkane. What is seen?',
+  ['It stays orange', 'It turns colourless', 'It turns blue', 'It turns milky'],
+  'Alkanes have no C=C bond.');
+T('C4.28-03', 'Both alkanes and alkenes decolourise bromine water.', false,
+  'False. Only alkenes decolourise it; alkanes leave it orange.');
+MH('C4.28-04', 'A hydrocarbon has formula C₆H₁₂ and decolourises bromine water. What can you conclude?',
+  ['It is an alkene: it contains a C=C bond', 'It is an alkane: only single bonds', 'It contains oxygen, which reacts', 'It is a polymer with a long chain'],
+  'C₆H₁₂ fits CₙH₂ₙ and reacts by addition.');
+M('C4.44-01', 'What is an addition polymer made from?',
+  ['Many small molecules called monomers joined together', 'Many large molecules split apart into small pieces', 'A single alkane molecule with a very long chain', 'Water and carbon dioxide joined up in long chains'],
+  'Alkenes are the monomers.');
+M('C4.44-02', 'Which monomer makes poly(ethene)?',
+  ['Ethene', 'Ethane', 'Propene', 'Chloroethene'],
+  'The double bonds open up and the molecules join.');
+T('C4.44-03', 'Alkanes can be used as monomers to make addition polymers.', false,
+  'False. Monomers need a C=C double bond, so alkenes are used.');
+MH('C4.44-04', 'What happens to the C=C bonds when ethene forms poly(ethene)?',
+  ['They open up into single bonds, joining the monomers in a long chain', 'They break apart completely, so every ethene turns into ethane', 'They stay as double bonds, linking the monomers side by side', 'They react with oxygen from the air to join the chains together'],
+  'Poly(ethene) is saturated.');
+M('C4.45-01', 'What is the repeat unit of poly(ethene)?',
+  ['–CH₂–CH₂–', '–CH=CH–', 'CH₂=CH₂', '–CH₂–CHCl–'],
+  'The repeat unit has single bonds and bonds sticking out at each end.');
+M('C4.45-02', 'Which polymer has the repeat unit –CF₂–CF₂–?',
+  ['Poly(tetrafluoroethene), PTFE', 'Poly(chloroethene), PVC', 'Poly(propene)', 'Poly(ethene)'],
+  'PTFE is used for non-stick pans.');
+T('C4.45-03', 'The repeat unit of an addition polymer contains a C=C double bond.', false,
+  'False. The double bond opens up, so the repeat unit has only single C–C bonds.');
+MH('C4.45-04', 'What is the repeat unit of poly(propene)?',
+  ['–CH₂–CH(CH₃)–', '–CH₂–CH₂–CH₂–', 'CH₂=CHCH₃', '–CH(CH₃)=CH₂–'],
+  'Propene is CH₂=CHCH₃; the CH₃ is a side group.');
+M('C4.46-01', 'A polymer has the repeat unit –CH₂–CHCl–. What is the monomer?',
+  ['Chloroethene, CH₂=CHCl', 'Chloroethane, CH₃CH₂Cl', 'Ethene, CH₂=CH₂', 'Dichloroethene'],
+  'Put the C=C back between the two carbons.');
+M('C4.46-02', 'How do you find the monomer from a repeat unit?',
+  ['Change the C–C in the main chain to C=C and remove the extension bonds', 'Add an oxygen atom to each carbon atom in the repeat unit', 'Double the number of hydrogen atoms shown in the repeat unit', 'Remove all the side groups and keep only the carbon atoms'],
+  'Side groups stay where they are.');
+T('C4.46-03', 'The monomer of poly(tetrafluoroethene) is CF₂=CF₂.', true,
+  'True.');
+MH('C4.46-04', 'What is the repeat unit of the polymer made from CH₂=CHCN?',
+  ['–CH₂–CH(CN)–', '–CH=CH(CN)–', 'CH₂=CHCN', '–CH₂–CH₂–CN–'],
+  'The double bond opens; the CN side group stays.');
+M('C4.47-01', 'Why do addition polymers cause problems in landfill?',
+  ['They are inert and do not biodegrade', 'They decompose very quickly', 'They dissolve in rainwater', 'They react with soil to form acids'],
+  'They can last for hundreds of years.');
+M('C4.47-02', 'What is a problem with burning addition polymers?',
+  ['Toxic gases can be produced', 'They turn back into monomers that pollute the air', 'They do not burn at all', 'They always give off sulfur dioxide'],
+  'PVC releases hydrogen chloride; incomplete combustion releases CO.');
+T('C4.47-03', 'Addition polymers are easily broken down by bacteria.', false,
+  'False. Most are not biodegradable.');
+MH('C4.47-04', 'Why are most addition polymers so unreactive?',
+  ['Their long chains have only strong single C–C and C–H bonds, like alkanes', 'They contain many reactive C=C double bonds along every chain', 'They are ionic compounds held together by strong electrostatic forces', 'They are dissolved in water, which stops them from reacting with oxygen'],
+  'This is why they are hard to dispose of.');
+T('C2.19-07', 'Galvanising means coating iron with a layer of zinc.', true,
+  'True. The zinc layer keeps oxygen and water away from the iron.');
+M('C2.28-06', 'What colour does red litmus turn in an alkali?',
+  ['Blue', 'Red (no change)', 'Green', 'Purple'],
+  'Litmus is red in acid and blue in alkali.');
+T('C2.28-07', 'Litmus turns red in an alkali.', false,
+  'False. Litmus turns red in an acid and blue in an alkali.');
+M('C2.28-08', 'A solution turns red litmus paper blue. What does this show?',
+  ['The solution is alkaline', 'The solution is acidic', 'The solution is neutral', 'The solution is pure water'],
+  'Alkalis turn red litmus blue; acids turn blue litmus red.');
+M('C2.48-06', 'Dilute hydrochloric acid is added to a solid carbonate. Which gas is given off?',
+  ['Carbon dioxide', 'Hydrogen', 'Oxygen', 'Chlorine'],
+  'Acid + carbonate → salt + water + carbon dioxide.');
+M('C2.48-07', 'How do you identify the gas given off in the test for carbonate ions?',
+  ['Bubble it through limewater, which turns milky', 'A glowing splint relights in it', 'A lighted splint gives a squeaky pop', 'It bleaches damp litmus paper'],
+  'Carbon dioxide turns limewater milky (cloudy).');
+T('C2.48-08', 'When dilute hydrochloric acid is added to a carbonate, it fizzes.', true,
+  'True. The bubbles are carbon dioxide.');

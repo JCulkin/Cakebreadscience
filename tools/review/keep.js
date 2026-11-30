@@ -21,7 +21,7 @@ if (!['q', 'w', 'k'].includes(kind) || !ids.length) { console.error('usage: node
 globalThis.window = globalThis;
 const dir = path.join(ROOT, 'quiz');
 const jsDir = path.join(ROOT, 'js');
-for (const p of [path.join(jsDir, 'spec.js'), path.join(dir, 'questions.js'), path.join(dir, 'gens.js'), path.join(jsDir, 'cells.js'), path.join(jsDir, 'diagrams.js'), path.join(jsDir, 'diagq.js')])
+for (const p of [path.join(jsDir, 'spec.js'), path.join(dir, 'questions.js'), path.join(dir, 'questions-bio.js'), path.join(dir, 'questions-chem.js'), path.join(dir, 'questions-phys.js'), path.join(dir, 'gens.js'), path.join(jsDir, 'cells.js'), path.join(jsDir, 'diagrams.js'), path.join(jsDir, 'diagq.js')])
   vm.runInThisContext(fs.readFileSync(p, 'utf8'), { filename: path.basename(p) });
 vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'js', 'key-words.js'), 'utf8'), { filename: 'key-words.js' });
 vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'admin', 'review-lib.js'), 'utf8'), { filename: 'review-lib.js' });

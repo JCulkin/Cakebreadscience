@@ -53,7 +53,7 @@ function addRes(kind, title, url, keys) {
 
 /* ---- quiz questions ---- */
 const qctx = vm.createContext({ console, Math, Date, JSON });
-vm.runInContext(['js/spec.js', 'quiz/questions.js', 'quiz/gens.js', 'js/diagq.js'].map(rd).join('\n;\n') + '\n;globalThis.Q = QUESTIONS;', qctx);
+vm.runInContext(['js/spec.js', 'quiz/questions.js', 'quiz/questions-bio.js', 'quiz/questions-chem.js', 'quiz/questions-phys.js', 'quiz/gens.js', 'js/diagq.js'].map(rd).join('\n;\n') + '\n;globalThis.Q = QUESTIONS;', qctx);
 for (const q of qctx.Q) if (P[q.s]) P[q.s].n++;
 
 /* ---- flashcards ---- */
