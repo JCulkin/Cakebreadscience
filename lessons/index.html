@@ -27,12 +27,15 @@
 .topic .links a.dr{background:#fff3b8}
 .topic .lock-chip{font:800 10px 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.6px;padding:1px 6px;margin-left:8px;vertical-align:middle;border:1.5px solid #111;display:inline-block}
 .topic .lock-chip.locked{background:#f3f4f6;color:#444;border-color:#888}
+.topic .read-pill{display:inline-block;margin-left:8px;padding:1px 7px;font:800 11px 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;background:#dcfce7;color:#14532d;border:1.5px solid #15803d;vertical-align:middle}
+.read-sum{margin:0 0 16px;font:700 14px 'Barlow',Arial,sans-serif;color:#14532d;background:#ecfdf5;border:2px solid #15803d;padding:7px 12px;display:inline-flex;align-items:center;gap:8px}
 body.cbs-approved .lock-chip{display:none}
 @media(max-width:620px){.topic{grid-template-columns:44px 1fr}.topic .links{grid-column:1 / -1;justify-content:flex-start}}
 </style>
 </head>
 <body class="subj-chemistry">
 <script src="/js/auth-gate.js"></script>
+<script src="/js/notes-read.js"></script>
 <script src="/lessons/diff/banner.js" defer></script>
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
@@ -69,9 +72,23 @@ body.cbs-approved .lock-chip{display:none}
       + draftLinks;
     const isFree = window.CBSAuth ? CBSAuth.isFreeHref(url + 'draft/') : false;
     const chip = isFree ? '' : `<span class="lock-chip locked">🔒 Sign in</span>`;
-    return `<div class="topic" data-free="${isFree ? '1' : '0'}"><div class="code">${t.code}</div><div class="t">${t.title}${chip}<small>Spec ${t.spec} &nbsp;${draftNote}</small></div><div class="links">${links}</div></div>`;
+    return `<div class="topic" data-free="${isFree ? '1' : '0'}" data-nkey="${subj.id}_${t.code}"><div class="code">${t.code}</div><div class="t">${t.title}<span class="nr-slot"></span>${chip}<small>Spec ${t.spec} &nbsp;${draftNote}</small></div><div class="links">${links}</div></div>`;
   }).join('') + '</div>').join('');
-  document.getElementById('list').innerHTML = html;
+  document.getElementById('list').innerHTML = `<div id="nrSummary"></div>` + html;
+  const paintRead = () => {
+    if (!window.CBSNotesRead) return;
+    const rows = [...document.querySelectorAll('.topic[data-nkey]')];
+    let done = 0;
+    rows.forEach(r => {
+      const ts = CBSNotesRead.isRead(r.dataset.nkey);
+      if (ts) done++;
+      const slot = r.querySelector('.nr-slot');
+      if (slot) slot.innerHTML = ts ? `<span class="read-pill" title="Marked read ${CBSNotesRead.fmtShortDate(ts)}">✓ Read</span>` : '';
+    });
+    const sum = document.getElementById('nrSummary');
+    if (sum) sum.innerHTML = done > 0 ? `<div class="read-sum">📖 ${subj.name} revision notes read: ${done} / ${rows.length}</div>` : '';
+  };
+  if (window.CBSNotesRead) { CBSNotesRead.onChange(paintRead); paintRead(); }
   if (window.CBSAuth) {
     CBSAuth.onStatus(st => { document.body.classList.toggle('cbs-approved', st.status === 'approved'); });
     document.getElementById('list').addEventListener('click', e => {

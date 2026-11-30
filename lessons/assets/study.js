@@ -641,6 +641,16 @@ function initPractiseLinks(){
     `<div class="practise"><h3>Practise by spec point</h3><div>${pts.map(p => `<a href="/quiz/practice.html?point=${letter}${p}">📝 ${letter}${p}</a>`).join('')}</div></div>`);
 }
 
+/* ---------- manual "Mark revision notes as read" completion card (/js/notes-read.js) ---------- */
+function initNotesRead(){
+  const topic = body.dataset.topic || location.pathname;
+  if(window.CBSNotesRead){ CBSNotesRead.mountLessonCard(topic); return; }
+  const s = document.createElement('script');
+  s.src = '/js/notes-read.js';
+  s.onload = () => { if(window.CBSNotesRead) CBSNotesRead.mountLessonCard(topic); };
+  (document.head || document.documentElement).appendChild(s);
+}
+
 /* ---------- boot ---------- */
 initSpecLinks();
 buildNav();
@@ -650,6 +660,7 @@ initEndTest();
 initPractiseLinks();
 initKeyWords();
 initSiteResources();
+initNotesRead();
 L.initComps(document);
 if (!window.CBSTour) { const ts = document.createElement('script'); ts.src = '/js/tour.js'; (document.head || document.documentElement).appendChild(ts); }
 

@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+#### Added
+- **Revision Notes manual completion tick (`js/notes-read.js`, `lessons/assets/study.js`, `lessons/index.html`, `today/index.html`, `admin/admin-{core,students}.js`):** students can manually tick off Revision Notes as read at the bottom of the final step (`users/{uid}.notesRead` + local mirror; zero new Firebase rules needed; strictly completion-only with zero XP, game moves, or spec-point securing credit); shows `✓ Read` pills + per-subject count on `/lessons/`, a quiet read count on the Student Home Lessons tile, and a 1-line summary inside Admin → Student drawer
+
 #### Changed
 - **Removed backed-up raw Anki exports & synced all agent rules/notes (`Flashcards/ANKI files/`, `CLAUDE.md`, `README.md`, `.agents/rules/*.md`):** deleted the 4 unused `.apkg` files (2.4 MB, confirmed backed up off-repo), fixed remaining `tools/worksheets/build_diff.py` & shared `/js/` path references across all rule files, and documented the post-v6 folder layout in `CLAUDE.md`
 - **Phase 4 code hygiene, shared UI helpers & chat ownership rules (`js/cbs-ui.js`, `js/auth-gate.js`, `admin/`, `Flashcards/flashcards.js`, `AGENTS.md`, `.agents/rules/*.md`, `README.md`):** added zero-dependency `/js/cbs-ui.js` (`CBSUI.esc/strip/fmtDate/ago/within/toast`), wired it into the Admin console, added `console.warn` diagnostics to previously silent Firebase catches in `auth-gate.js`, `admin-students.js`, and `flashcards.js`, updated `README.md` & `AGENTS.md` (11.6 KB, under 15 KB limit), and added explicit **Owner Chat** headers across `.agents/rules/*.md` (Breadventure Land mechanics/visuals only; Lessons never duplicates `/js/` libs; `Elevenstudents/` marked frozen legacy archive)

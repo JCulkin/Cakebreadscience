@@ -230,6 +230,7 @@ details.cov-full:not([open]) .cf-top .chev::after{content:'▾'}
 <script src="/js/school.js"></script>
 <script src="/js/spec-index.js"></script>
 <script src="/js/study-guide.js"></script>
+<script src="/js/notes-read.js"></script>
 <script>
 /* Student Home / To do (redesigned 27 Nov 2026 into 3 calm zones):
    Zone 1: Greeting + integrated 1-click "Start now" CTA + unified "From your teacher" (Homework + Upcoming tests)
@@ -238,7 +239,24 @@ details.cov-full:not([open]) .cf-top .chev::after{content:'▾'}
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const strip = s => String(s || '').replace(/<[^>]+>/g, '');
-const Q = '/breadventure/';
+const Q = '/breadventure/', QZ = '/quiz/';
+let LESSON_TOTAL = 0;
+fetch('/lessons/lessons.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !d.subjects) return;
+  let n = 0;
+  d.subjects.forEach(s => (s.sections || []).forEach(sec => (sec.topics || []).forEach(t => { if (t.status || (t.versions && t.versions.length)) n++; })));
+  LESSON_TOTAL = n;
+  paintLessonsRead();
+}).catch(() => {});
+function paintLessonsRead() {
+  const el = $('lessonsReadSub');
+  if (!el || !window.CBSNotesRead) return;
+  const n = CBSNotesRead.count();
+  el.textContent = n > 0
+    ? `Revision Notes (${n}${LESSON_TOTAL ? ' / ' + LESSON_TOTAL : ''} read) & Class Slides`
+    : 'Revision Notes & Class Slides';
+}
+if (window.CBSNotesRead) CBSNotesRead.onChange(paintLessonsRead);
 let drawn = false;
 
 const SLOW = new Set();
@@ -386,9 +404,9 @@ async function draw() {
     <div id="exploreDock">
       <div class="dock-head"><h2>Explore the site</h2><a class="small" href="/how-to-use/" style="font-weight:700">❓ How to use this site →</a></div>
       <div class="dock">
-        <a class="dtile" href="/lessons/"><img class="ic" src="/img/icons/res-lessons.svg" alt=""><span><b>Lessons</b><small>Revision Notes &amp; Class Slides</small></span></a>
+        <a class="dtile" href="/lessons/"><img class="ic" src="/img/icons/res-lessons.svg" alt=""><span><b>Lessons</b><small id="lessonsReadSub">Revision Notes &amp; Class Slides</small></span></a>
         <a class="dtile" href="/Flashcards/"><img class="ic" src="/img/icons/res-flashcards.svg" alt=""><span><b>Flashcards</b><small>Spaced recall &amp; examiner key words</small></span></a>
-        <a class="dtile" href="${Q}practice.html"><img class="ic" src="/img/icons/res-practice.svg" alt=""><span><b>Practice Questions</b><small>Multiple-choice &amp; diagram drills, instant marking</small></span></a>
+        <a class="dtile" href="${QZ}practice.html"><img class="ic" src="/img/icons/res-practice.svg" alt=""><span><b>Practice Questions</b><small>Multiple-choice &amp; diagram drills, instant marking</small></span></a>
         <a class="dtile" href="/specifications/science.html"><img class="ic" src="/img/icons/res-tracker.svg" alt=""><span><b>Spec Trackers</b><small>Check every IGCSE spec point</small></span></a>
         <a class="dtile" href="/printables/booklets/"><img class="ic" src="/img/icons/res-booklets.svg" alt=""><span><b>Exam Booklets</b><small>Written exam answers, 6-markers &amp; mark schemes</small></span></a>
         <a class="dtile" href="/?dir=1#interactives"><img class="ic" src="/img/icons/game-cell.svg" alt=""><span><b>Science Games</b><small>Cells, Elements, Typing &amp; more</small></span></a>
@@ -403,6 +421,7 @@ async function draw() {
       ${plain ? `<div class="plain-foot"><span><b>Plain mode is on</b> — Breadventure Land is hidden while your IGCSE progress saves the exact same way.</span><button type="button" id="switchGameBtn">⚔️ Switch back to Game mode</button></div>` : ''}
     </div>`;
   if ($('switchGameBtn')) $('switchGameBtn').onclick = () => window.CBSMode && CBSMode.set(false);
+  paintLessonsRead();
   drawSchool(); slowNote();
 }
 
