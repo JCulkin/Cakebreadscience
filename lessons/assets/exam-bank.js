@@ -699,6 +699,80 @@
     }
   }
 
+  function widenVerticalIonicSvg(svg) {
+    // Convert tall vertical DG.make('ionic') formation diagrams (atoms above ↓ above ions) into
+    // wide left-to-right (atoms → ions) on Class Slides so every shell/charge renders ~2x larger.
+    const kids = Array.from(svg.children);
+    const arrowIdx = kids.findIndex(k => k.tagName.toLowerCase() === 'path' && /^M[\d.]+\s+[\d.]+v34$/i.test((k.getAttribute('d') || '').trim()));
+    if (arrowIdx < 2 || !kids[arrowIdx + 1]) return;
+    const topGs = kids.slice(0, arrowIdx).filter(k => k.tagName.toLowerCase() === 'g');
+    const rest = kids.slice(arrowIdx + 2);
+    const legIdx = rest.findIndex(k => k.tagName.toLowerCase() === 'g' && /electron/i.test(k.textContent || ''));
+    if (legIdx < 2) return;
+    const botGs = rest.slice(0, legIdx).filter(k => k.tagName.toLowerCase() === 'g');
+    const legG = rest[legIdx];
+    const extraTxt = rest.slice(legIdx + 1);
+    const parseTr = g => {
+      const m = (g.getAttribute('transform') || '').match(/translate\(([-.\d]+)\s+([-.\d]+)\)/);
+      return m ? [parseFloat(m[1]), parseFloat(m[2])] : null;
+    };
+    const topPos = topGs.map(parseTr).filter(Boolean);
+    const botPos = botGs.map(parseTr).filter(Boolean);
+    if (!topPos.length || !botPos.length) return;
+    const topMaxX = Math.max(...topPos.map(p => p[0]));
+    const botMinX = Math.min(...botPos.map(p => p[0]));
+    const topMidY = (Math.min(...topPos.map(p => p[1])) + Math.max(...topPos.map(p => p[1]))) / 2;
+    const botMidY = (Math.min(...botPos.map(p => p[1])) + Math.max(...botPos.map(p => p[1]))) / 2;
+    const dy = topMidY - botMidY;
+    const arrowX = topMaxX + 58;
+    const dx = (arrowX + 64) - (botMinX - 42);
+    botGs.forEach((g, i) => {
+      const p = botPos[i];
+      if (p) g.setAttribute('transform', `translate(${(p[0] + dx).toFixed(1)} ${(p[1] + dy).toFixed(1)})`);
+    });
+    kids[arrowIdx].setAttribute('d', `M${arrowX.toFixed(1)} ${topMidY.toFixed(1)}h36`);
+    kids[arrowIdx + 1].setAttribute('d', `M${(arrowX + 44).toFixed(1)} ${topMidY.toFixed(1)}l-11 -7v14z`);
+    const allMaxY = Math.max(...topPos.map(p => p[1]), ...botPos.map(p => p[1] + dy)) + 74;
+    const totalMidX = (Math.min(...topPos.map(p => p[0])) + Math.max(...botPos.map(p => p[0] + dx))) / 2;
+    legG.setAttribute('transform', `translate(${(totalMidX - 110).toFixed(1)} ${allMaxY.toFixed(1)})`);
+    extraTxt.forEach(t => {
+      if (t.tagName.toLowerCase() === 'text') {
+        t.setAttribute('x', (totalMidX + 165).toFixed(1));
+        t.setAttribute('y', allMaxY.toFixed(1));
+        t.setAttribute('font-size', '11');
+      }
+    });
+  }
+
+  function tightCropSlideSvgs(el, sec) {
+    const run = () => {
+      let pending = false;
+      el.querySelectorAll('.ebq-fig svg, .eba-ref-box svg').forEach(svg => {
+        if (svg.dataset.ebCropped) return;
+        try {
+          if (!svg.dataset.ebWidened) {
+            widenVerticalIonicSvg(svg);
+            svg.dataset.ebWidened = '1';
+          }
+          const bb = svg.getBBox();
+          if (bb && bb.width > 10 && bb.height > 10) {
+            const pad = Math.max(bb.width, bb.height) * 0.035;
+            svg.setAttribute('viewBox', `${(bb.x - pad).toFixed(1)} ${(bb.y - pad).toFixed(1)} ${(bb.width + pad * 2).toFixed(1)} ${(bb.height + pad * 2).toFixed(1)}`);
+            svg.dataset.ebCropped = '1';
+          } else {
+            pending = true;
+          }
+        } catch (e) {}
+      });
+      return !pending;
+    };
+    if (run() || !sec || typeof MutationObserver === 'undefined') return;
+    const obs = new MutationObserver(() => {
+      if (run()) obs.disconnect();
+    });
+    obs.observe(sec, { attributes: true, attributeFilter: ['class'] });
+  }
+
   async function mount(el) {
     ensureCss();
     const id = el.dataset.id;
@@ -731,6 +805,7 @@
         const refMode = (el.dataset.ref || 'auto').toLowerCase();
         const res = renderSlideQuestion(qs[0], onlyPart, alreadyShown, hideHd, view, partsFilter, imgSpec, refMode);
         el.innerHTML = res.html;
+        tightCropSlideSvgs(el, sec);
         if (sec) {
           sec.max = Math.max(sec.max || 0, res.maxStep);
           if (res.maxStep === 0) {

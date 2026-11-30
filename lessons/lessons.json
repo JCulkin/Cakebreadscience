@@ -57,12 +57,13 @@
               "code": "2c",
               "title": "Biological molecules",
               "spec": "2.7–2.13",
-              "status": "draft",
+              "status": "checked",
               "split": true,
               "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-29",
-                "2026-11-30"
+                "2026-11-30",
+                "2026-11-30-2"
               ],
               "studentStatus": "checked"
             },
@@ -88,11 +89,12 @@
               "code": "2f",
               "title": "Respiration",
               "spec": "2.34–2.39",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-29",
-                "2026-11-30"
+                "2026-11-30",
+                "2026-11-30-2"
               ],
               "split": true,
               "studentStatus": "checked"
@@ -197,11 +199,12 @@
               "code": "1a",
               "title": "States of matter",
               "spec": "1.1–1.4",
-              "status": "draft",
+              "status": "checked",
               "split": true,
               "draftUpdated": "2026-11-30",
               "versions": [
-                "2026-11-29"
+                "2026-11-29",
+                "2026-11-30"
               ],
               "studentStatus": "draft"
             },
