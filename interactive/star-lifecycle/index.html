@@ -23,7 +23,7 @@
 
 <main class="wrap">
   <h1>Star Mass &amp; Life-Cycle Lab</h1>
-  <p class="lede">A star’s <b>initial mass</b> decides its colour, surface temperature, how fast it fuses hydrogen, and how it dies. Pick a star mass and drag the <b>Age</b> slider (or press <b>Play</b>) to watch its entire life from nebula to final remnant.</p>
+  <p class="lede">A star’s <b>initial mass</b> decides its colour, surface temperature, how fast it fuses hydrogen, and how it dies. Drag <b>Initial star mass</b> and <b>Star age</b> (or press <b>Play</b>) to follow its entire life from nebula to final remnant.</p>
   <div class="spec-row">
     <a class="spec-chip" href="/specifications/physics.html#P8.7">Edexcel P8.7 Star colour &amp; temperature</a>
     <a class="spec-chip" href="/specifications/physics.html#P8.8">P8.8 Nebula &amp; protostar</a>
@@ -34,32 +34,24 @@
   <section class="card">
     <div class="card-bar"><i style="flex:3;background:#ab47bc"></i><i style="flex:1;background:#111"></i><i style="flex:3;background:#5c7cfa"></i><i style="flex:3;background:#f9a825"></i><i style="flex:3;background:#c62828"></i></div>
     <div class="card-in">
-      <div id="preset-row" class="preset-row">
-        <span class="lbl">Quick presets:</span>
-        <button type="button" class="pre-btn" data-m="0.5">Cool red star (0.5 M☉)</button>
-        <button type="button" class="pre-btn on" data-m="1">Sun-like star (1.0 M☉)</button>
-        <button type="button" class="pre-btn" data-m="12">Massive star (12 M☉)</button>
-        <button type="button" class="pre-btn" data-m="25">Largest star (25 M☉)</button>
-      </div>
-
-      <!-- PATHWAY STEPPER -->
+      <!-- CLICKABLE PATHWAY STEPPER -->
       <div id="pathway-strip" class="pathway-strip" aria-live="polite"></div>
 
       <div class="lab-grid">
-        <!-- LEFT: SPACE CANVAS + MASS & AGE SLIDERS -->
+        <!-- LEFT: SPACE VISUALISER + MASS & AGE SLIDERS -->
         <div>
           <div class="stage-wrap">
             <canvas id="star-canvas" aria-label="Animated star evolving from nebula to main sequence, red giant or supergiant, and final remnant"></canvas>
             <div class="stage-hud">
               <span id="hud-stage" class="hud-badge">Main sequence</span>
-              <span id="hud-time" class="hud-time">Age: 4.6 billion yrs</span>
+              <span id="hud-time" class="hud-time">4.6 billion yrs</span>
             </div>
           </div>
 
           <div class="ctrl-grid">
             <div class="ctl">
-              <label for="rng-mass">Initial star mass <b id="val-mass">1.0 M☉ (Sun-like)</b></label>
-              <input id="rng-mass" type="range" min="0" max="100" step="1" value="20">
+              <label for="rng-mass">Initial star mass <b id="val-mass">1.0 M☉ (Sun-like pathway)</b></label>
+              <input id="rng-mass" type="range" min="0" max="100" step="1" value="18">
               <div class="ticks"><span>0.5 M☉ (small)</span><span>1 M☉ (Sun)</span><span>8 M☉ (split)</span><span>25 M☉ (huge)</span></div>
             </div>
             <div class="ctl">
@@ -72,17 +64,17 @@
           <div class="btn-row">
             <button id="btn-play" type="button" class="btn primary">▶ Play full life cycle</button>
             <button id="btn-restart" type="button" class="btn dark">⏮ Back to Nebula</button>
-            <label class="chk-pill"><input id="chk-forces" type="checkbox" checked> Show gravity &amp; pressure arrows</label>
+            <label class="chk-pill"><input id="chk-forces" type="checkbox"> Show gravity &amp; pressure arrows</label>
           </div>
         </div>
 
-        <!-- RIGHT: COLOUR-TEMP BAR, LIVE METRICS & PHYSICS EXPLANATION -->
+        <!-- RIGHT: COLOUR-TEMP BAR, LIVE METRICS & STAGE EXPLANATION -->
         <div class="info-col">
           <div class="temp-card">
             <h3>Star colour &amp; surface temperature (P8.7)</h3>
             <div class="temp-bar-wrap">
               <div class="temp-bar"></div>
-              <div id="temp-marker" class="temp-marker" style="left:50%"></div>
+              <div id="temp-marker" class="temp-marker" style="left:54%"></div>
             </div>
             <div class="temp-ends">
               <span style="color:#1e40af"><b>HOTTEST</b> · Blue-white (&gt;30 000 K)</span>
@@ -98,19 +90,9 @@
           </div>
 
           <div id="stage-explain" class="status-box"></div>
-
-          <div class="trap-note">
-            <b>Examiner traps:</b> (1) <b>Blue-white</b> stars are the <b>hottest</b> and <b>red</b> stars are the <b>coolest</b> (like a Bunsen flame, not bathroom taps!). (2) A main sequence star stays stable because inward <b>gravity balances outward radiation/thermal pressure</b> from nuclear fusion.
-          </div>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- ═══════════════ QUICK CHECK ═══════════════ -->
-  <section class="q-card">
-    <h2>Quick check — 3 common IGCSE exam traps</h2>
-    <div id="q-list" class="q-list"></div>
   </section>
 </main>
 
