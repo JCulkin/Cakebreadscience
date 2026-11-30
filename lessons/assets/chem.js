@@ -249,21 +249,54 @@ C['formula-builder'] = el => {
 
 /* ====================== giant ionic lattice ====================== */
 C['nacl-lattice'] = el => {
-  const n=+(el.dataset.n||4), s=58, out=[];
-  const P=(x,y,z)=>[ (x-z)*s*0.87, (x+z)*s*0.5 - y*s ];
-  for(let y=0;y<n;y++) for(let z=0;z<n;z++) for(let x=0;x<n;x++) out.push([x,y,z]);
-  out.sort((a,b)=>(a[0]+a[2]-a[1]*0.01)-(b[0]+b[2]-b[1]*0.01) || a[1]-b[1]);
-  let lines='', balls='';
-  const lineOf=(a,b)=>{const p=P(...a),q=P(...b);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`;};
-  for(let y=0;y<n;y++) for(let z=0;z<n;z++) for(let x=0;x<n;x++){ if(x<n-1) lines+=lineOf([x,y,z],[x+1,y,z]); if(y<n-1) lines+=lineOf([x,y,z],[x,y+1,z]); if(z<n-1) lines+=lineOf([x,y,z],[x,y,z+1]); }
-  // draw back-to-front: smaller x+z drawn first, higher y later
-  out.sort((a,b)=>(a[0]+a[2])-(b[0]+b[2]) || a[1]-b[1]);
-  out.forEach(([x,y,z])=>{ const [px,py]=P(x,y,z), na=(x+y+z)%2===0;
-    balls+= na ? `<circle cx="${px}" cy="${py}" r="13" fill="#b04dd8" stroke="#111" stroke-width="1.5"/><text x="${px}" y="${py+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Barlow,Arial,sans-serif">+</text>`
-      : `<circle cx="${px}" cy="${py}" r="21" fill="#2a9d8f" stroke="#111" stroke-width="1.5"/><text x="${px}" y="${py+6}" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Barlow,Arial,sans-serif">−</text>`; });
-  const xs=out.map(p=>P(...p)[0]), ys=out.map(p=>P(...p)[1]);
-  const vb=[Math.min(...xs)-30,Math.min(...ys)-30,Math.max(...xs)-Math.min(...xs)+60,Math.max(...ys)-Math.min(...ys)+60];
-  el.innerHTML=`<svg ${isDeck(el)?'':'style="max-height:340px;width:100%"'} viewBox="${vb.join(' ')}" role="img" aria-label="Giant ionic lattice of sodium chloride: alternating positive sodium ions and negative chloride ions in a cube"><g stroke="#999" stroke-width="2">${lines}</g>${balls}</svg>`;
+  const n=+(el.dataset.n||3), s=118, half=(n-1)/2, uid='lat'+(uidN++);
+  // True 3D rotated perspective (yaw 37 deg, pitch 22 deg) so NO lattice nodes collide in 2D
+  const a=37*Math.PI/180, b=22*Math.PI/180;
+  const ca=Math.cos(a), sa=Math.sin(a), cb=Math.cos(b), sb=Math.sin(b);
+  const proj=(x,y,z)=>{
+    const cx=x-half, cy=y-half, cz=z-half;
+    const x1=cx*ca+cz*sa, z1=-cx*sa+cz*ca;
+    const y2=cy*cb-z1*sb, z2=cy*sb+z1*cb;
+    const persp=7.2/(7.2-z2);
+    return {x:x1*s*persp, y:-y2*s*persp, z:z2, p:persp};
+  };
+  const items=[];
+  for(let y=0;y<n;y++) for(let z=0;z<n;z++) for(let x=0;x<n;x++){
+    const pt=proj(x,y,z), na=(x+y+z)%2===0;
+    items.push({kind:'ball', z:pt.z, pt, na});
+    const addEdge=(nx,ny,nz)=>{
+      const q=proj(nx,ny,nz);
+      items.push({kind:'edge', z:(pt.z+q.z)/2 - 0.05, a:pt, b:q});
+    };
+    if(x<n-1) addEdge(x+1,y,z);
+    if(y<n-1) addEdge(x,y+1,z);
+    if(z<n-1) addEdge(x,y,z+1);
+  }
+  // Painter's algorithm: draw back-to-front (smaller z first)
+  items.sort((u,v)=>u.z-v.z);
+  const zMin=Math.min(...items.map(i=>i.z)), zMax=Math.max(...items.map(i=>i.z));
+  const depthOf=z=>(z-zMin)/((zMax-zMin)||1); // 0=back, 1=front
+  let body='';
+  items.forEach(it=>{
+    const d=depthOf(it.z);
+    if(it.kind==='edge'){
+      const op=(0.32+0.62*d).toFixed(2), sw=(1.7+1.5*d).toFixed(1);
+      body+=`<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#475569" stroke-opacity="${op}" stroke-width="${sw}" stroke-linecap="round"/>`;
+    } else {
+      const r=(it.na?13.5:18.5)*it.pt.p;
+      const op=(0.74+0.26*d).toFixed(2);
+      const fs=(it.na?16:20)*it.pt.p;
+      body+=`<g opacity="${op}"><circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${it.na?'na':'cl'})" stroke="#111" stroke-width="${(1.4+0.7*d).toFixed(1)}"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+fs*0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="900" fill="#fff" font-family="Barlow,Arial,sans-serif">${it.na?'+':'−'}</text></g>`;
+    }
+  });
+  const balls=items.filter(i=>i.kind==='ball');
+  const xs=balls.map(i=>i.pt.x), ys=balls.map(i=>i.pt.y);
+  const minX=Math.min(...xs)-32, maxX=Math.max(...xs)+32, minY=Math.min(...ys)-32, maxY=Math.max(...ys)+32;
+  const legY=maxY+24, midX=(minX+maxX)/2;
+  const vb=[minX, minY, maxX-minX, (legY+22)-minY];
+  const defs=`<defs><radialGradient id="${uid}-na" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="48%" stop-color="#9333ea"/><stop offset="100%" stop-color="#4c1d95"/></radialGradient><radialGradient id="${uid}-cl" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="48%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></radialGradient></defs>`;
+  const leg=`<g font-family="Barlow,Arial,sans-serif" font-size="16" font-weight="800" fill="#111"><circle cx="${(midX-98).toFixed(1)}" cy="${legY.toFixed(1)}" r="10" fill="url(#${uid}-na)" stroke="#111" stroke-width="1.5"/><text x="${(midX-98).toFixed(1)}" y="${(legY+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">+</text><text x="${(midX-81).toFixed(1)}" y="${(legY+5.5).toFixed(1)}">Na⁺ ion</text><circle cx="${(midX+22).toFixed(1)}" cy="${legY.toFixed(1)}" r="12" fill="url(#${uid}-cl)" stroke="#111" stroke-width="1.5"/><text x="${(midX+22).toFixed(1)}" y="${(legY+5.5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">−</text><text x="${(midX+41).toFixed(1)}" y="${(legY+5.5).toFixed(1)}">Cl⁻ ion</text></g>`;
+  el.innerHTML=`<svg ${isDeck(el)?'':'style="max-height:380px;width:100%;display:block"'} viewBox="${vb.map(v=>v.toFixed(1)).join(' ')}" role="img" aria-label="3D giant ionic lattice of sodium chloride: alternating positive purple sodium ions and negative green chloride ions arranged in a regular cube">${defs}${body}${leg}</svg>`;
 };
 
 /* ====================== particle simulations ====================== */

@@ -1,4 +1,4 @@
-/* Cakebread Science — Student Study Guide engine (Option B split architecture)
+/* Cakebread Science — Revision Notes engine (Option B split architecture)
    Powers chunked Bitesize-style steps, Seneca-style inline micro-checks,
    course/extension filtering, self-marked end-of-topic tests, and Lesson.comps. */
 (function(){
@@ -61,6 +61,54 @@ L.comps.dq = el => {
   draw(el.dataset.seed ? +el.dataset.seed : undefined);
 };
 
+/* ---------- rolodex: synced or independent circular example cards ---------- */
+L.comps.rolodex = el => {
+  const cols = $$('.rcol', el), sync = el.dataset.sync === '1';
+  if(!cols.length) return;
+  let sharedCnt = null;
+  const ctl = cols.map(col => {
+    const items = $$('.ritem', col), card = $('.rcard', col), cap = $('.rcap', col), cnt = $('.rc', col), crd = $('.rcr', col);
+    let i = 0, busy = 0;
+    const paint = () => {
+      items.forEach((x, j) => x.classList.toggle('on', j === i));
+      if(cap) cap.innerHTML = items[i].dataset.cap || '';
+      if(crd) crd.innerHTML = items[i].dataset.cr || '';
+      if(cnt) cnt.textContent = (i + 1) + ' / ' + items.length;
+      if(sharedCnt && col === cols[0]) sharedCnt.textContent = (i + 1) + ' / ' + items.length;
+    };
+    const go = d => {
+      if(busy || !items.length) return;
+      busy = 1;
+      card.classList.remove('fu', 'fd');
+      void card.offsetWidth;
+      card.classList.add(d > 0 ? 'fd' : 'fu');
+      setTimeout(() => { i = (i + d + items.length) % items.length; paint(); }, 140);
+      setTimeout(() => { busy = 0; }, 300);
+    };
+    paint();
+    return { col, card, go, len: items.length };
+  });
+  const trigger = (c, d) => { if(sync) ctl.forEach(x => x.go(d)); else c.go(d); };
+  ctl.forEach(c => {
+    const stop = (e, d) => { e.preventDefault(); e.stopPropagation(); trigger(c, d); };
+    const rn = $('.rn', c.col), rp = $('.rp', c.col);
+    if(rn) rn.onclick = e => stop(e, 1);
+    if(rp) rp.onclick = e => stop(e, -1);
+    c.card.onclick = e => stop(e, 1);
+    c.card.addEventListener('wheel', e => { if(Math.abs(e.deltaY) < 3) return; stop(e, e.deltaY > 0 ? 1 : -1); }, {passive:false});
+  });
+  if(sync){
+    el.classList.add('rolo-synced');
+    const bar = document.createElement('div');
+    bar.className = 'rolo-sync-bar';
+    bar.innerHTML = `<button type="button" class="prev">◀ Prev</button><span class="rolo-cnt">1 / ${ctl[0].len}</span><button type="button" class="next">Next ▶</button>`;
+    sharedCnt = $('.rolo-cnt', bar);
+    $('.prev', bar).onclick = () => trigger(ctl[0], -1);
+    $('.next', bar).onclick = () => trigger(ctl[0], 1);
+    el.insertAdjacentElement('afterend', bar);
+  }
+};
+
 /* ---------- progress persistence ---------- */
 const topicKey = 'cbs.study.' + (body.dataset.topic || location.pathname);
 function loadState(){
@@ -90,7 +138,12 @@ function buildNav(){
   nav.setAttribute('aria-label', 'Lesson steps');
   nav.innerHTML = `<div class="study-nav-in">
     <div class="step-pills" id="stepPills">
-      ${steps.map((s,i) => `<button type="button" class="step-pill${s.classList.contains('da-only')?' da-only':''}" data-i="${i}"><span class="sn">${i+1}</span><span>${esc(stepTitle(s))}</span></button>`).join('')}
+      ${steps.map((s,i) => {
+        const isDa = s.classList.contains('da-only');
+        const t = stepTitle(s);
+        const daTag = isDa && !/\(DA\)/i.test(t) ? '<span class="pill-da">DA</span>' : '';
+        return `<button type="button" class="step-pill${isDa?' da-only':''}" data-i="${i}"><span class="sn">${i+1}</span><span>${esc(t)}</span>${daTag}</button>`;
+      }).join('')}
     </div>
     <button type="button" class="ctrl-btn" id="btnMode" title="Switch between one step at a time and all on one page">All on one page</button>
   </div>
@@ -106,12 +159,19 @@ function buildNav(){
     return (j >= 0 && j < steps.length) ? j : -1;
   };
 
-  // Add step kickers + prev/next footers inside each step
+  // Add step kickers + top DA banner on whole-page DA steps + prev/next footers
   steps.forEach((sec, i) => {
     const k = document.createElement('div');
     k.className = 'step-kicker';
     k.textContent = `Step ${i+1} of ${steps.length}`;
     sec.insertBefore(k, sec.firstChild);
+
+    if(sec.classList.contains('da-only') && !$('.da-step-banner', sec)){
+      const banner = document.createElement('div');
+      banner.className = 'da-step-banner';
+      banner.innerHTML = `<span class="tag-pill da">Double Award only</span><span>This whole page is Double Award only — Single Award students skip it automatically.</span>`;
+      sec.insertBefore(banner, sec.firstChild);
+    }
 
     const prevTitle = i > 0 ? stepTitle(steps[i-1]) : '';
     const nextTitle = i < steps.length - 1 ? stepTitle(steps[i+1]) : '';
@@ -147,10 +207,14 @@ function buildNav(){
 function refreshNav(){
   if(!steps.length) return;
   const all = body.classList.contains('mode-all');
-  const doneCount = steps.filter(s => state.done[s.id]).length;
+  const hideDa = body.classList.contains('hide-da');
+  const vis = steps.map((s, i) => ({ s, i })).filter(x => !(hideDa && x.s.classList.contains('da-only')));
+  const visPos = new Map(vis.map((x, pos) => [x.i, pos + 1]));
+  const doneCount = vis.filter(x => state.done[x.s.id]).length;
+  const curVisPos = visPos.get(curIdx) || 1;
   const pct = all
-    ? Math.round((doneCount / steps.length) * 100)
-    : Math.round(((curIdx + 1) / steps.length) * 100);
+    ? Math.round((doneCount / Math.max(1, vis.length)) * 100)
+    : Math.round((curVisPos / Math.max(1, vis.length)) * 100);
   const pf = $('#progFill'); if(pf) pf.style.width = pct + '%';
   const spec = $('details.specbox');
   if(spec) spec.hidden = !all && curIdx > 0;
@@ -160,13 +224,17 @@ function refreshNav(){
     const active = i === curIdx && !all;
     p.classList.toggle('active', active);
     p.classList.toggle('done', isDone);
-    $('.sn', p).textContent = isDone ? '✓' : (i + 1);
+    $('.sn', p).textContent = isDone ? '✓' : (visPos.get(i) || (i + 1));
     if(active) p.scrollIntoView({inline:'nearest', block:'nearest'});
   });
 }
 
 function goTo(i, scroll){
   if(i < 0 || i >= steps.length) return;
+  if(body.classList.contains('hide-da') && steps[i].classList.contains('da-only')){
+    const fallback = steps.findIndex((s, j) => j > i && !s.classList.contains('da-only'));
+    i = fallback >= 0 ? fallback : Math.max(0, steps.findIndex(s => !s.classList.contains('da-only')));
+  }
   curIdx = i;
   steps.forEach((s, j) => s.classList.toggle('cur', j === curIdx));
   refreshNav();
@@ -283,13 +351,39 @@ function initEndTest(){
   let got = 0, tried = 0;
 
   out.insertAdjacentHTML('beforeend',
-    `<p class="check-note"><b>Immediate check:</b> this checks what you just read, so it doesn't count towards securing a spec point yet. Come back on another day in <b>Practice</b> or <b>Cakebread Questing</b> to lock it into long-term memory.</p>` +
-    `<div class="score-bar"><span>Multiple choice score</span><span class="sc">0 / ${mcTotal}</span></div>`);
+    `<p class="check-note"><b>Immediate check:</b> this checks what you just read, so it doesn't count towards securing a spec point yet. Come back on another day in <b>Practice</b> or <b>Breadventure Land</b> to lock it into long-term memory.</p>` +
+    `<div class="score-bar"><span class="q-prog">Question 1 of ${qList.length}</span><span class="sc">0 / ${mcTotal} MCQs</span><button type="button" class="q-toggle" id="qShowAll">Show all ${qList.length}</button></div>`);
+
+  const qCards = [];
+  let revealed = 1, showAll = false;
+  const syncReveal = () => {
+    qCards.forEach((el, idx) => {
+      el.classList.toggle('q-locked', !showAll && idx >= revealed);
+      const nr = $('.q-next-row', el);
+      if(nr) nr.style.display = (!showAll && idx === revealed - 1 && revealed < qCards.length) ? 'flex' : 'none';
+    });
+    const pg = $('.q-prog', out);
+    if(pg) pg.textContent = showAll ? `All ${qList.length} questions` : `Question ${Math.min(revealed, qList.length)} of ${qList.length}`;
+    const tb = $('#qShowAll', out);
+    if(tb) tb.textContent = showAll ? 'One at a time' : `Show all ${qList.length}`;
+  };
+  const revealNext = (fromIdx) => {
+    if(revealed <= fromIdx + 1 && revealed < qCards.length){
+      revealed = fromIdx + 2;
+      syncReveal();
+      qCards[revealed - 1].scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+  };
+  const tb = $('#qShowAll', out);
+  if(tb) tb.onclick = () => { showAll = !showAll; syncReveal(); };
 
   qList.forEach((x, i) => {
     const d = document.createElement('div');
-    d.className = 'q';
+    d.className = 'q' + (i > 0 ? ' q-locked' : '');
     d.innerHTML = `<div class="qh"><span>${i+1}. ${x.q}</span><span class="mk">[${x.m} mark${x.m===1?'':'s'}]</span></div>`;
+    const nextRow = i < qList.length - 1
+      ? `<div class="q-next-row" style="display:none"><button type="button" class="q-next-btn">Next question (${i+2} / ${qList.length}) →</button></div>`
+      : '';
     if(x.type === 'mc'){
       const o = document.createElement('div');
       o.className = 'opts';
@@ -312,15 +406,20 @@ function initEndTest(){
           } else {
             fb.innerHTML = `<span style="color:var(--acc2)">✗ Not quite: the right answer is highlighted.</span> ${x.why}`;
           }
-          $('.sc', out).textContent = `${got} / ${mcTotal} (${tried} tried)`;
+          $('.sc', out).textContent = `${got} / ${mcTotal} MCQs (${tried} tried)`;
           if(tried === mcTotal){
             const sec = out.closest('section.step');
             if(sec) markStepDone(sec);
+          }
+          if(!showAll && i === revealed - 1 && i < qList.length - 1){
+            const nr = $('.q-next-row', d);
+            if(nr) nr.style.display = 'flex';
           }
         };
         o.appendChild(b);
       });
       d.append(o, fb);
+      if(nextRow) d.insertAdjacentHTML('beforeend', nextRow);
     } else {
       d.insertAdjacentHTML('beforeend',
         `<textarea placeholder="Write your answer first, then open the mark scheme and tick off each point you got..."></textarea>
@@ -330,15 +429,20 @@ function initEndTest(){
              <div class="ms-tally">Self-score: 0 / ${x.m}</div>
              ${x.tip ? `<p style="margin-top:6px">${x.tip}</p>` : ''}
            </div>
-         </details>`);
+         </details>` + nextRow);
       const cbs = $$('.ms-item input', d), tally = $('.ms-tally', d);
       cbs.forEach(cb => cb.onchange = () => {
         const n = cbs.filter(c => c.checked).length;
         tally.textContent = `Self-score: ${n} / ${x.m}`;
       });
     }
+    const nb = $('.q-next-btn', d);
+    if(nb) nb.onclick = () => revealNext(i);
+    qCards.push(d);
     out.appendChild(d);
   });
+  // For the first question if it's long-answer, show its Next button immediately
+  if(qList.length > 1 && qList[0].type !== 'mc') syncReveal();
 }
 
 /* ---------- Single Award auto-filter (/js/course.js) ---------- */
@@ -363,6 +467,8 @@ function applyCourse(){
     const pillSn = $(`.step-pill[data-i="${x.i}"] .sn`);
     if(pillSn) pillSn.textContent = String(pos + 1);
   });
+  if(sa && steps[curIdx] && steps[curIdx].classList.contains('da-only')) goTo(curIdx, false);
+  else refreshNav();
   $$('.kw-box').forEach(box => { box.hidden = sa && $$('.kw-row:not(.da-only)', box).length === 0; });
   if(sa && window.CBSCourse && CBSCourse.SA){
     const sub = (body.className.match(/subj-(\w+)/) || [])[1];
@@ -413,40 +519,38 @@ function initSpecLinks(){
   });
 }
 
-/* ---------- auto Examiner Key Words per step (/js/key-words.js) ---------- */
+/* ---------- auto Examiner Key Words consolidated on end page (#check) (/js/key-words.js) ---------- */
 function renderKeyWords(){
   if(!window.KEYWORDS) return;
+  const chk = $('#check');
+  if(!chk || $('.kw-box', chk)) return;
   const sub = (body.className.match(/subj-(\w+)/) || [])[1];
   const letter = {biology:'B', chemistry:'C', physics:'P'}[sub];
   if(!letter) return;
-  steps.forEach(sec => {
-    if(sec.id === 'check' || $('.kw-box', sec)) return;
-    const pts = [...new Set($$('.spec', sec).map(e => e.textContent.trim()).filter(t => /^\d+\.\d+$/.test(t)))];
-    if(!pts.length) return;
-    const seen = new Set(), rows = [];
-    pts.forEach(p => {
-      const list = window.KEYWORDS[letter + p];
-      if(!Array.isArray(list)) return;
-      list.forEach(item => {
-        const w = String(item[0] || '').trim(), m = String(item[1] || '').trim(), da = item[2] === 'DA';
-        if(!w || seen.has(w.toLowerCase())) return;
-        seen.add(w.toLowerCase());
-        rows.push({ w, m, da });
-      });
+  const pts = [...new Set($$('.wrap .spec').map(e => e.textContent.trim()).filter(t => /^\d+\.\d+$/.test(t)))];
+  if(!pts.length) return;
+  const seen = new Set(), rows = [];
+  pts.forEach(p => {
+    const list = window.KEYWORDS[letter + p];
+    if(!Array.isArray(list)) return;
+    list.forEach(item => {
+      const w = String(item[0] || '').trim(), m = String(item[1] || '').trim(), da = item[2] === 'DA';
+      if(!w || seen.has(w.toLowerCase())) return;
+      seen.add(w.toLowerCase());
+      rows.push({ w, m, da });
     });
-    if(!rows.length) return;
-    const visibleCount = body.classList.contains('hide-da') ? rows.filter(r => !r.da).length : rows.length;
-    if(!visibleCount) return;
-    const firstKey = letter + pts[0];
-    const box = document.createElement('details');
-    box.className = 'kw-box';
-    box.open = true;
-    box.innerHTML = `<summary><span class="callout-tag">Examiner key words</span><small>Exact wording that earns marks in exam answers</small></summary>` +
-      `<dl class="kw-list">${rows.map(r => `<div class="kw-row${r.da ? ' da-only' : ''}"><dt>${esc(r.w)}</dt><dd>${esc(r.m)}</dd></div>`).join('')}</dl>` +
-      `<div class="kw-foot"><a href="/Flashcards/?deck=keywords&spec=${encodeURIComponent(firstKey)}">🃏 Drill key words in Flashcards →</a><a href="/interactive/typing-game/">⌨️ Type Fast or Perish →</a></div>`;
-    const anchor = $('.micro-check', sec) || $('.step-foot', sec);
-    if(anchor) sec.insertBefore(box, anchor); else sec.appendChild(box);
   });
+  if(!rows.length) return;
+  const firstKey = letter + pts[0];
+  const box = document.createElement('details');
+  box.className = 'kw-box';
+  box.open = true;
+  box.hidden = body.classList.contains('hide-da') && rows.every(r => r.da);
+  box.innerHTML = `<summary><span class="callout-tag">Key words for this topic</span><small>Exact wording that earns marks in exam answers</small></summary>` +
+    `<dl class="kw-list">${rows.map(r => `<div class="kw-row${r.da ? ' da-only' : ''}"><dt>${esc(r.w)}</dt><dd>${esc(r.m)}</dd></div>`).join('')}</dl>` +
+    `<div class="kw-foot"><a href="/Flashcards/?deck=keywords&spec=${encodeURIComponent(firstKey)}">🃏 Drill key words in Flashcards →</a><a href="/interactive/typing-game/">⌨️ Type Fast or Perish →</a></div>`;
+  const anchor = $('.test-head', chk) || $('#qs', chk) || $('.next-hub', chk) || $('.practise', chk);
+  if(anchor) chk.insertBefore(box, anchor); else chk.appendChild(box);
 }
 function initKeyWords(){
   if(window.KEYWORDS){ renderKeyWords(); return; }
@@ -537,6 +641,16 @@ function initPractiseLinks(){
     `<div class="practise"><h3>Practise by spec point</h3><div>${pts.map(p => `<a href="/quiz/practice.html?point=${letter}${p}">📝 ${letter}${p}</a>`).join('')}</div></div>`);
 }
 
+/* ---------- manual "Mark revision notes as read" completion card (/js/notes-read.js) ---------- */
+function initNotesRead(){
+  const topic = body.dataset.topic || location.pathname;
+  if(window.CBSNotesRead){ CBSNotesRead.mountLessonCard(topic); return; }
+  const s = document.createElement('script');
+  s.src = '/js/notes-read.js';
+  s.onload = () => { if(window.CBSNotesRead) CBSNotesRead.mountLessonCard(topic); };
+  (document.head || document.documentElement).appendChild(s);
+}
+
 /* ---------- boot ---------- */
 initSpecLinks();
 buildNav();
@@ -546,7 +660,9 @@ initEndTest();
 initPractiseLinks();
 initKeyWords();
 initSiteResources();
+initNotesRead();
 L.initComps(document);
+if (!window.CBSTour) { const ts = document.createElement('script'); ts.src = '/js/tour.js'; (document.head || document.documentElement).appendChild(ts); }
 
 // Respect initial URL hash (e.g. #dot, #tests, #check)
 const h = location.hash.replace(/^#/, '');
@@ -558,13 +674,4 @@ window.addEventListener('hashchange', () => {
   const idx = steps.findIndex(s => s.id === nh);
   if(idx >= 0 && idx !== curIdx) goTo(idx, true);
 });
-})();
-
-/* manual Revision Notes completion tick (/js/notes-read.js) */
-(function(){
-  const topic = (document.body && document.body.dataset && document.body.dataset.topic) || location.pathname;
-  if (window.CBSNotesRead) { CBSNotesRead.mountLessonCard(topic); return; }
-  const s = document.createElement('script'); s.src = '/js/notes-read.js';
-  s.onload = () => { if (window.CBSNotesRead) CBSNotesRead.mountLessonCard(topic); };
-  (document.head || document.documentElement).appendChild(s);
 })();

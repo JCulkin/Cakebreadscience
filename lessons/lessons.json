@@ -35,10 +35,10 @@
               "status": "checked",
               "draftUpdated": "2026-11-30",
               "versions": [
-                "2026-11-30"
+                "2026-11-30-2"
               ],
               "split": true,
-              "studentStatus": "draft"
+              "studentStatus": "checked"
             },
             {
               "code": "2b",
@@ -241,9 +241,9 @@
               "split": true,
               "draftUpdated": "2026-11-30",
               "versions": [
-                "2026-11-30"
+                "2026-11-30-2"
               ],
-              "studentStatus": "draft"
+              "studentStatus": "checked"
             }
           ]
         },

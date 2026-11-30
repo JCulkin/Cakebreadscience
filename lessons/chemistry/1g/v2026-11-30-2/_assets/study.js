@@ -61,6 +61,54 @@ L.comps.dq = el => {
   draw(el.dataset.seed ? +el.dataset.seed : undefined);
 };
 
+/* ---------- rolodex: synced or independent circular example cards ---------- */
+L.comps.rolodex = el => {
+  const cols = $$('.rcol', el), sync = el.dataset.sync === '1';
+  if(!cols.length) return;
+  let sharedCnt = null;
+  const ctl = cols.map(col => {
+    const items = $$('.ritem', col), card = $('.rcard', col), cap = $('.rcap', col), cnt = $('.rc', col), crd = $('.rcr', col);
+    let i = 0, busy = 0;
+    const paint = () => {
+      items.forEach((x, j) => x.classList.toggle('on', j === i));
+      if(cap) cap.innerHTML = items[i].dataset.cap || '';
+      if(crd) crd.innerHTML = items[i].dataset.cr || '';
+      if(cnt) cnt.textContent = (i + 1) + ' / ' + items.length;
+      if(sharedCnt && col === cols[0]) sharedCnt.textContent = (i + 1) + ' / ' + items.length;
+    };
+    const go = d => {
+      if(busy || !items.length) return;
+      busy = 1;
+      card.classList.remove('fu', 'fd');
+      void card.offsetWidth;
+      card.classList.add(d > 0 ? 'fd' : 'fu');
+      setTimeout(() => { i = (i + d + items.length) % items.length; paint(); }, 140);
+      setTimeout(() => { busy = 0; }, 300);
+    };
+    paint();
+    return { col, card, go, len: items.length };
+  });
+  const trigger = (c, d) => { if(sync) ctl.forEach(x => x.go(d)); else c.go(d); };
+  ctl.forEach(c => {
+    const stop = (e, d) => { e.preventDefault(); e.stopPropagation(); trigger(c, d); };
+    const rn = $('.rn', c.col), rp = $('.rp', c.col);
+    if(rn) rn.onclick = e => stop(e, 1);
+    if(rp) rp.onclick = e => stop(e, -1);
+    c.card.onclick = e => stop(e, 1);
+    c.card.addEventListener('wheel', e => { if(Math.abs(e.deltaY) < 3) return; stop(e, e.deltaY > 0 ? 1 : -1); }, {passive:false});
+  });
+  if(sync){
+    el.classList.add('rolo-synced');
+    const bar = document.createElement('div');
+    bar.className = 'rolo-sync-bar';
+    bar.innerHTML = `<button type="button" class="prev">◀ Prev</button><span class="rolo-cnt">1 / ${ctl[0].len}</span><button type="button" class="next">Next ▶</button>`;
+    sharedCnt = $('.rolo-cnt', bar);
+    $('.prev', bar).onclick = () => trigger(ctl[0], -1);
+    $('.next', bar).onclick = () => trigger(ctl[0], 1);
+    el.insertAdjacentElement('afterend', bar);
+  }
+};
+
 /* ---------- progress persistence ---------- */
 const topicKey = 'cbs.study.' + (body.dataset.topic || location.pathname);
 function loadState(){
@@ -90,7 +138,12 @@ function buildNav(){
   nav.setAttribute('aria-label', 'Lesson steps');
   nav.innerHTML = `<div class="study-nav-in">
     <div class="step-pills" id="stepPills">
-      ${steps.map((s,i) => `<button type="button" class="step-pill${s.classList.contains('da-only')?' da-only':''}" data-i="${i}"><span class="sn">${i+1}</span><span>${esc(stepTitle(s))}</span></button>`).join('')}
+      ${steps.map((s,i) => {
+        const isDa = s.classList.contains('da-only');
+        const t = stepTitle(s);
+        const daTag = isDa && !/\(DA\)/i.test(t) ? '<span class="pill-da">DA</span>' : '';
+        return `<button type="button" class="step-pill${isDa?' da-only':''}" data-i="${i}"><span class="sn">${i+1}</span><span>${esc(t)}</span>${daTag}</button>`;
+      }).join('')}
     </div>
     <button type="button" class="ctrl-btn" id="btnMode" title="Switch between one step at a time and all on one page">All on one page</button>
   </div>
@@ -106,12 +159,19 @@ function buildNav(){
     return (j >= 0 && j < steps.length) ? j : -1;
   };
 
-  // Add step kickers + prev/next footers inside each step
+  // Add step kickers + top DA banner on whole-page DA steps + prev/next footers
   steps.forEach((sec, i) => {
     const k = document.createElement('div');
     k.className = 'step-kicker';
     k.textContent = `Step ${i+1} of ${steps.length}`;
     sec.insertBefore(k, sec.firstChild);
+
+    if(sec.classList.contains('da-only') && !$('.da-step-banner', sec)){
+      const banner = document.createElement('div');
+      banner.className = 'da-step-banner';
+      banner.innerHTML = `<span class="tag-pill da">Double Award only</span><span>This whole page is Double Award only — Single Award students skip it automatically.</span>`;
+      sec.insertBefore(banner, sec.firstChild);
+    }
 
     const prevTitle = i > 0 ? stepTitle(steps[i-1]) : '';
     const nextTitle = i < steps.length - 1 ? stepTitle(steps[i+1]) : '';
@@ -147,10 +207,14 @@ function buildNav(){
 function refreshNav(){
   if(!steps.length) return;
   const all = body.classList.contains('mode-all');
-  const doneCount = steps.filter(s => state.done[s.id]).length;
+  const hideDa = body.classList.contains('hide-da');
+  const vis = steps.map((s, i) => ({ s, i })).filter(x => !(hideDa && x.s.classList.contains('da-only')));
+  const visPos = new Map(vis.map((x, pos) => [x.i, pos + 1]));
+  const doneCount = vis.filter(x => state.done[x.s.id]).length;
+  const curVisPos = visPos.get(curIdx) || 1;
   const pct = all
-    ? Math.round((doneCount / steps.length) * 100)
-    : Math.round(((curIdx + 1) / steps.length) * 100);
+    ? Math.round((doneCount / Math.max(1, vis.length)) * 100)
+    : Math.round((curVisPos / Math.max(1, vis.length)) * 100);
   const pf = $('#progFill'); if(pf) pf.style.width = pct + '%';
   const spec = $('details.specbox');
   if(spec) spec.hidden = !all && curIdx > 0;
@@ -160,13 +224,17 @@ function refreshNav(){
     const active = i === curIdx && !all;
     p.classList.toggle('active', active);
     p.classList.toggle('done', isDone);
-    $('.sn', p).textContent = isDone ? '✓' : (i + 1);
+    $('.sn', p).textContent = isDone ? '✓' : (visPos.get(i) || (i + 1));
     if(active) p.scrollIntoView({inline:'nearest', block:'nearest'});
   });
 }
 
 function goTo(i, scroll){
   if(i < 0 || i >= steps.length) return;
+  if(body.classList.contains('hide-da') && steps[i].classList.contains('da-only')){
+    const fallback = steps.findIndex((s, j) => j > i && !s.classList.contains('da-only'));
+    i = fallback >= 0 ? fallback : Math.max(0, steps.findIndex(s => !s.classList.contains('da-only')));
+  }
   curIdx = i;
   steps.forEach((s, j) => s.classList.toggle('cur', j === curIdx));
   refreshNav();
@@ -399,6 +467,8 @@ function applyCourse(){
     const pillSn = $(`.step-pill[data-i="${x.i}"] .sn`);
     if(pillSn) pillSn.textContent = String(pos + 1);
   });
+  if(sa && steps[curIdx] && steps[curIdx].classList.contains('da-only')) goTo(curIdx, false);
+  else refreshNav();
   $$('.kw-box').forEach(box => { box.hidden = sa && $$('.kw-row:not(.da-only)', box).length === 0; });
   if(sa && window.CBSCourse && CBSCourse.SA){
     const sub = (body.className.match(/subj-(\w+)/) || [])[1];
@@ -571,6 +641,16 @@ function initPractiseLinks(){
     `<div class="practise"><h3>Practise by spec point</h3><div>${pts.map(p => `<a href="/quiz/practice.html?point=${letter}${p}">📝 ${letter}${p}</a>`).join('')}</div></div>`);
 }
 
+/* ---------- manual "Mark revision notes as read" completion card (/js/notes-read.js) ---------- */
+function initNotesRead(){
+  const topic = body.dataset.topic || location.pathname;
+  if(window.CBSNotesRead){ CBSNotesRead.mountLessonCard(topic); return; }
+  const s = document.createElement('script');
+  s.src = '/js/notes-read.js';
+  s.onload = () => { if(window.CBSNotesRead) CBSNotesRead.mountLessonCard(topic); };
+  (document.head || document.documentElement).appendChild(s);
+}
+
 /* ---------- boot ---------- */
 initSpecLinks();
 buildNav();
@@ -580,6 +660,7 @@ initEndTest();
 initPractiseLinks();
 initKeyWords();
 initSiteResources();
+initNotesRead();
 L.initComps(document);
 if (!window.CBSTour) { const ts = document.createElement('script'); ts.src = '/js/tour.js'; (document.head || document.documentElement).appendChild(ts); }
 
@@ -593,13 +674,4 @@ window.addEventListener('hashchange', () => {
   const idx = steps.findIndex(s => s.id === nh);
   if(idx >= 0 && idx !== curIdx) goTo(idx, true);
 });
-})();
-
-/* manual Revision Notes completion tick (/js/notes-read.js) */
-(function(){
-  const topic = (document.body && document.body.dataset && document.body.dataset.topic) || location.pathname;
-  if (window.CBSNotesRead) { CBSNotesRead.mountLessonCard(topic); return; }
-  const s = document.createElement('script'); s.src = '/js/notes-read.js';
-  s.onload = () => { if (window.CBSNotesRead) CBSNotesRead.mountLessonCard(topic); };
-  (document.head || document.documentElement).appendChild(s);
 })();
