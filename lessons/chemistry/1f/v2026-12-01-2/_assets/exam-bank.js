@@ -808,7 +808,10 @@
 
     try {
       const data = await loadTopic(topic);
-      const qs = id ? data.questions.filter(q => q.id === id) : data.questions;
+      const idsFilter = el.dataset.ids ? el.dataset.ids.split(',').map(s => s.trim()).filter(Boolean) : null;
+      const qs = id ? data.questions.filter(q => q.id === id)
+        : idsFilter ? idsFilter.map(k => data.questions.find(q => q.id === k)).filter(Boolean)
+        : data.questions;
       if (!qs.length) { el.textContent = 'Exam question not found: ' + (id || topic); return; }
       if (onSlide) {
         const pre = el.querySelector('[data-s="1"]');
