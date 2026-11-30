@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Enzyme Lock-and-Key &amp; Denaturation Lab — Cakebread Science</title>
+<title>Enzymes &amp; Denaturation Lab — Cakebread Science</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,41 +23,29 @@
 
 <main class="wrap">
   <h1>Enzymes &amp; Denaturation Lab</h1>
-  <p class="lede">Enzymes are <b>biological catalysts</b> made of protein. Each has a complementary <b>active site</b> that fits one substrate like a lock and key. Adjust temperature and pH to watch collisions speed up — and see what happens when an active site <b>denatures</b>.</p>
+  <p class="lede">Each enzyme is a protein with a unique, complementary <b>active site</b> shaped for its own substrate. Adjust <b>temperature</b> and <b>pH</b> to watch collisions speed up — and see what happens when the active site <b>denatures</b>.</p>
   <div class="spec-row">
     <a class="spec-chip" href="/specifications/biology.html#B2.10">Edexcel B2.10 Enzymes</a>
-    <a class="spec-chip" href="/specifications/biology.html#B2.11">B2.11 Temperature</a>
-    <a class="spec-chip" href="/specifications/biology.html#B2.12">B2.12 Practical: Amylase</a>
-    <a class="spec-chip" href="/specifications/biology.html#B2.13">B2.13 pH</a>
+    <a class="spec-chip" href="/specifications/biology.html#B2.11">B2.11 Temperature &amp; denaturation</a>
+    <a class="spec-chip" href="/specifications/biology.html#B2.13">B2.13 pH &amp; active site</a>
   </div>
 
-  <div class="mode-tabs" role="tablist">
-    <button id="tab-sim" type="button" class="mode-tab active" role="tab">1 · Particle &amp; Denaturation Lab</button>
-    <button id="tab-prac" type="button" class="mode-tab" role="tab">2 · Practical: Amylase &amp; Iodine Tile</button>
-  </div>
-
-  <!-- ═══════════════ TAB 1: PARTICLE & DENATURATION LAB ═══════════════ -->
-  <section id="pane-sim" class="card">
+  <section class="card">
     <div class="card-bar"><i style="flex:5;background:#2b8a6e"></i><i style="flex:1;background:#111"></i><i style="flex:3;background:#f39c12"></i><i style="flex:1;background:#111"></i><i style="flex:3;background:#ef5350"></i></div>
     <div class="card-in">
       <div id="enz-picker" class="enz-picker">
-        <span class="lbl">Choose enzyme:</span>
-        <button type="button" class="enz-btn on" data-enz="amylase" style="--ec:#1f6e8c">Amylase (opt pH 7)</button>
-        <button type="button" class="enz-btn" data-enz="pepsin" style="--ec:#8e24aa">Pepsin — stomach (opt pH 2)</button>
-        <button type="button" class="enz-btn" data-enz="lipase" style="--ec:#2e7d32">Lipase — gut (opt pH 8)</button>
+        <span class="lbl">Enzyme:</span>
+        <button type="button" class="enz-btn on" data-enz="amylase" style="--ec:#2b8a6e">Amylase (square site · opt pH 7)</button>
+        <button type="button" class="enz-btn" data-enz="pepsin" style="--ec:#7b3fa0">Pepsin (V-notch site · opt pH 2)</button>
+        <button type="button" class="enz-btn" data-enz="lipase" style="--ec:#2e7d32">Lipase (round site · opt pH 8)</button>
       </div>
 
       <div class="lab-grid">
         <!-- LEFT: LIVE MOLECULAR CHAMBER + SLIDERS -->
         <div>
           <div class="chamber-wrap">
-            <canvas id="chamber-canvas" aria-label="Animated enzymes colliding with substrates and denaturing at high temperature or extreme pH"></canvas>
-            <div class="legend-strip">
-              <span class="leg-item"><i class="leg-sw" style="background:#2b8a6e"></i>Active enzyme</span>
-              <span class="leg-item"><i class="leg-sw" style="background:#ef5350"></i>Denatured enzyme</span>
-              <span class="leg-item"><i class="leg-sw" style="background:#f39c12"></i>Substrate</span>
-              <span class="leg-item"><i class="leg-sw" style="background:#f7b731;width:7px"></i>Products</span>
-            </div>
+            <canvas id="chamber-canvas" aria-label="Animated enzymes colliding with complementary substrates and denaturing at high temperature or extreme pH"></canvas>
+            <div id="legend-strip" class="legend-strip"></div>
           </div>
 
           <div class="ctrl-grid">
@@ -99,57 +87,9 @@
           </div>
 
           <div id="status-box" class="status-box"></div>
-          <div class="trap-note"><b>Examiner trap:</b> Enzymes are protein molecules — they are <b>not alive</b>. Never write that heat “kills” an enzyme or that it “dies”. Always say its <b>active site changes shape (denatured)</b> so the substrate no longer fits.</div>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- ═══════════════ TAB 2: PRACTICAL — AMYLASE & IODINE SPOTTING TILE ═══════════════ -->
-  <section id="pane-prac" class="card hidden">
-    <div class="card-bar"><i style="flex:5;background:#15152e"></i><i style="flex:1;background:#111"></i><i style="flex:5;background:#c27a2c"></i></div>
-    <div class="card-in">
-      <h2>Practical: Effect of temperature on amylase (B2.12)</h2>
-      <p style="margin-top:4px">Amylase breaks down <b>starch</b> into <b>maltose (sugar)</b>. Sample a drop every 30 s onto a spotting tile containing <b>iodine solution</b> until the iodine stays yellow-brown (all starch gone). Calculate <b>rate = 1 ÷ time</b>.</p>
-
-      <div id="temp-pills" class="temp-pills"></div>
-
-      <div class="prac-grid">
-        <div>
-          <div class="tile-board">
-            <div id="tile-wells" class="tile-wells"></div>
-          </div>
-          <div class="iodine-key">
-            <span class="ikey"><i style="background:#15152e"></i>Blue-black = starch still present</span>
-            <span class="ikey"><i style="background:#c27a2c"></i>Yellow-brown = all starch digested</span>
-          </div>
-          <div class="btn-row">
-            <button id="btn-run-prac" type="button" class="btn primary">▶ Run test (sample every 30 s)</button>
-            <button id="btn-clear-prac" type="button" class="btn">Clear results</button>
-          </div>
-          <p id="prac-msg" style="margin-top:10px;font-size:15px"></p>
-        </div>
-
-        <div>
-          <div class="graph-box">
-            <h3 style="margin-bottom:6px">Your measured results (Rate = 1 ÷ time)</h3>
-            <div id="prac-graph-wrap"></div>
-            <div class="tblwrap">
-              <table>
-                <thead><tr><th>Condition</th><th>Time to clear starch</th><th>Rate (1 ÷ time)</th></tr></thead>
-                <tbody id="prac-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ QUICK CHECK (3 DIAGNOSTIC QUESTIONS) ═══════════════ -->
-  <section class="q-card">
-    <h2>Quick check — 3 common IGCSE exam traps</h2>
-    <div id="q-list" class="q-list"></div>
   </section>
 </main>
 
