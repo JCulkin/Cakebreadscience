@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Osmosis, Diffusion &amp; SA:V Lab — Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stripes"><i style="height:4px;background:#005e22"></i><i style="height:2px;background:#111"></i><i style="height:14px;background:#005e22"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:#005e22"></i></div>
+<header>
+  <a href="/" class="brand" title="Cakebread Science home"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
+  <span class="sub">Biology 2d · Movement of Substances</span>
+  <a class="homebtn" href="/">← Home</a>
+</header>
+<div class="stripes"><i style="height:3px;background:#005e22"></i><i style="height:7px;background:#eeeae0"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="wrap">
+  <h1>Osmosis, Diffusion &amp; SA:V Lab</h1>
+  <p class="lede">Explore how particles cross cell membranes by <b>diffusion</b>, <b>osmosis</b> and <b>active transport</b>, test plant cells and potato cylinders in sucrose solutions, and see why smaller cells have a larger <b>surface area to volume ratio</b>.</p>
+  <div class="spec-row">
+    <a class="spec-chip" href="/specifications/biology.html#B2.15">Edexcel B2.15 Diffusion, osmosis &amp; active transport</a>
+    <a class="spec-chip" href="/specifications/biology.html#B2.16">B2.16 Rate factors &amp; SA:V</a>
+    <a class="spec-chip" href="/specifications/biology.html#B2.17">B2.17 Practicals: Agar &amp; Potato</a>
+  </div>
+
+  <div class="mode-tabs" role="tablist">
+    <button id="tab-mem" type="button" class="mode-tab active" role="tab">1 · Membrane Lab</button>
+    <button id="tab-cell" type="button" class="mode-tab" role="tab">2 · Cells &amp; Potato Practical</button>
+    <button id="tab-sav" type="button" class="mode-tab" role="tab">3 · SA:V &amp; Agar Cubes</button>
+  </div>
+
+  <!-- ═══════════════ TAB 1: MEMBRANE LAB ═══════════════ -->
+  <section id="pane-mem" class="card">
+    <div class="card-bar"><i style="flex:4;background:#1f6e8c"></i><i style="flex:1;background:#111"></i><i style="flex:4;background:#2e7d32"></i><i style="flex:1;background:#111"></i><i style="flex:4;background:#c0611b"></i></div>
+    <div class="card-in">
+      <div id="proc-picker" class="proc-picker">
+        <button type="button" class="proc-btn on" data-proc="osmosis" style="--pc:#2e7d32">Osmosis (water only)</button>
+        <button type="button" class="proc-btn" data-proc="diffusion" style="--pc:#1f6e8c">Diffusion (high → low)</button>
+        <button type="button" class="proc-btn" data-proc="active" style="--pc:#c0611b">Active transport (low → high + ATP)</button>
+      </div>
+
+      <div class="lab-grid">
+        <div>
+          <div class="chamber-wrap">
+            <canvas id="mem-canvas" aria-label="Animated particles crossing a partially permeable cell membrane"></canvas>
+            <div id="mem-legend" class="legend-strip"></div>
+          </div>
+
+          <div class="ctrl-grid">
+            <div class="ctl" id="ctl-grad">
+              <label for="rng-grad"><span id="lbl-grad">Right-side sugar concentration</span> <b id="val-grad">Concentrated</b></label>
+              <input id="rng-grad" type="range" min="0" max="10" step="1" value="8">
+              <div class="ticks"><span id="tk-l">Dilute (0)</span><span id="tk-m">Balanced</span><span id="tk-r">Very concentrated</span></div>
+            </div>
+            <div class="ctl">
+              <label for="rng-temp">Temperature (kinetic energy) <b id="val-temp">25 °C</b></label>
+              <input id="rng-temp" type="range" min="5" max="55" step="5" value="25">
+              <div class="ticks"><span>5 °C (slow)</span><span>25 °C</span><span>55 °C (fast)</span></div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-mem-pause" type="button" class="btn dark">❚❚ Pause</button>
+            <button id="btn-mem-reset" type="button" class="btn primary">Reset particles</button>
+            <button id="btn-atp" type="button" class="btn warn hidden">⚡ Respiration (ATP): ON</button>
+          </div>
+        </div>
+
+        <div class="info-col">
+          <div class="counts-box">
+            <h3>Live particle count</h3>
+            <div class="counts-grid">
+              <div class="cbox"><small id="cnt-l-lbl">Left side</small><b id="cnt-l">0</b></div>
+              <div class="cbox arrow-box"><small>Net flow</small><b id="net-dir">→</b></div>
+              <div class="cbox"><small id="cnt-r-lbl">Right side</small><b id="cnt-r">0</b></div>
+            </div>
+          </div>
+          <div id="mem-status" class="status-box"></div>
+          <div id="mem-trap" class="trap-note"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TAB 2: PLANT & ANIMAL CELLS + POTATO PRACTICAL ═══════════════ -->
+  <section id="pane-cell" class="card hidden">
+    <div class="card-bar"><i style="flex:5;background:#2e7d32"></i><i style="flex:1;background:#111"></i><i style="flex:5;background:#c0611b"></i></div>
+    <div class="card-in">
+      <h2>Living cells in sucrose solution (B2.15)</h2>
+      <p style="margin-top:4px">Drag the external sucrose concentration to watch water enter or leave a <b>plant cell</b> (with a tough cellulose cell wall) and an <b>animal red blood cell</b> (no cell wall).</p>
+
+      <div class="ctl" style="margin:12px 0">
+        <label for="rng-conc">External sucrose concentration <b id="val-conc">0.0 mol/dm³ (pure water)</b></label>
+        <input id="rng-conc" type="range" min="0" max="1" step="0.05" value="0">
+        <div class="ticks"><span>0.0 M (pure water)</span><span>0.35 M (isotonic)</span><span>1.0 M (very concentrated)</span></div>
+      </div>
+
+      <div id="cells-svg-wrap" class="cells-svg-wrap"></div>
+      <div id="cell-status" class="status-box" style="margin-top:10px"></div>
+
+      <hr class="sep">
+
+      <h2>Practical: Osmosis in potato cylinders (B2.17)</h2>
+      <p style="margin-top:4px">Pick each sucrose concentration and click <b>Soak &amp; weigh</b> to measure starting mass, final mass after 30 min, and <b>% change in mass = (final − starting) ÷ starting × 100</b>. Find where the line crosses <b>0%</b>!</p>
+
+      <div id="conc-pills" class="pill-row"></div>
+      <div class="btn-row" style="margin-bottom:10px">
+        <button id="btn-soak" type="button" class="btn primary">▶ Soak &amp; weigh cylinder</button>
+        <button id="btn-soak-all" type="button" class="btn dark">Test all 6</button>
+        <button id="btn-clear-pot" type="button" class="btn">Clear table</button>
+      </div>
+      <p id="pot-msg" class="prac-msg"></p>
+
+      <div class="prac-grid">
+        <div class="graph-box">
+          <h3>Potato osmosis graph (% change in mass)</h3>
+          <div id="pot-graph-wrap"></div>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Sucrose (M)</th><th>Start (g)</th><th>Final (g)</th><th>% change</th></tr></thead>
+            <tbody id="pot-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TAB 3: SA:V & AGAR CUBES ═══════════════ -->
+  <section id="pane-sav" class="card hidden">
+    <div class="card-bar"><i style="flex:5;background:#ec407a"></i><i style="flex:1;background:#111"></i><i style="flex:5;background:#1f6e8c"></i></div>
+    <div class="card-in">
+      <h2>Practical: Agar cubes &amp; SA : V ratio (B2.16, B2.17)</h2>
+      <p style="margin-top:4px">Pink agar cubes contain alkali + phenolphthalein indicator. When dropped into dilute hydrochloric acid, acid diffuses in at the <b>same speed from every face</b>, turning the agar colourless. Compare how much of each cube is reached!</p>
+
+      <div class="sav-top">
+        <div class="ctl" style="flex:1;min-width:240px">
+          <label for="rng-cube">Highlight cube side length <b id="val-cube">2 cm</b></label>
+          <input id="rng-cube" type="range" min="1" max="5" step="1" value="2">
+          <div class="ticks"><span>1 cm (6:1)</span><span>2 cm (3:1)</span><span>3 cm (2:1)</span><span>4 cm (1.5:1)</span><span>5 cm (1.2:1)</span></div>
+        </div>
+        <div class="btn-row" style="margin-top:0">
+          <button id="btn-agar-run" type="button" class="btn primary">▶ Drop in HCl acid</button>
+          <button id="btn-agar-rst" type="button" class="btn">Reset pink</button>
+        </div>
+      </div>
+
+      <div id="agar-svg-wrap" class="agar-wrap"></div>
+      <div id="sav-metrics" class="sav-metrics"></div>
+
+      <div class="tblwrap" style="margin-top:12px">
+        <table>
+          <thead><tr><th>Cube side</th><th>Surface area (6s²)</th><th>Volume (s³)</th><th>SA : V ratio</th><th>% colourless now</th></tr></thead>
+          <tbody id="sav-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ QUICK CHECK ═══════════════ -->
+  <section class="q-card">
+    <h2>Quick check — 3 common IGCSE exam traps</h2>
+    <div id="q-list" class="q-list"></div>
+  </section>
+</main>
+
+<script src="sim.js"></script>
+</body>
+</html>

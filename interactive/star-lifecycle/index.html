@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Star Mass &amp; Life-Cycle Lab — Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stripes"><i style="height:4px;background:#d08000"></i><i style="height:2px;background:#111"></i><i style="height:14px;background:#d08000"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:#d08000"></i></div>
+<header>
+  <a href="/" class="brand" title="Cakebread Science home"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
+  <span class="sub">Physics 8 · Stellar Evolution</span>
+  <a class="homebtn" href="/">← Home</a>
+</header>
+<div class="stripes"><i style="height:3px;background:#d08000"></i><i style="height:7px;background:#eeeae0"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="wrap">
+  <h1>Star Mass &amp; Life-Cycle Lab</h1>
+  <p class="lede">A star’s <b>initial mass</b> decides its colour, surface temperature, how fast it fuses hydrogen, and how it dies. Pick a star mass and drag the <b>Age</b> slider (or press <b>Play</b>) to watch its entire life from nebula to final remnant.</p>
+  <div class="spec-row">
+    <a class="spec-chip" href="/specifications/physics.html#P8.7">Edexcel P8.7 Star colour &amp; temperature</a>
+    <a class="spec-chip" href="/specifications/physics.html#P8.8">P8.8 Nebula &amp; protostar</a>
+    <a class="spec-chip" href="/specifications/physics.html#P8.9">P8.9 Sun-like life cycle</a>
+    <a class="spec-chip" href="/specifications/physics.html#P8.10">P8.10 Massive star life cycle</a>
+  </div>
+
+  <section class="card">
+    <div class="card-bar"><i style="flex:3;background:#ab47bc"></i><i style="flex:1;background:#111"></i><i style="flex:3;background:#5c7cfa"></i><i style="flex:3;background:#f9a825"></i><i style="flex:3;background:#c62828"></i></div>
+    <div class="card-in">
+      <div id="preset-row" class="preset-row">
+        <span class="lbl">Quick presets:</span>
+        <button type="button" class="pre-btn" data-m="0.5">Cool red star (0.5 M☉)</button>
+        <button type="button" class="pre-btn on" data-m="1">Sun-like star (1.0 M☉)</button>
+        <button type="button" class="pre-btn" data-m="12">Massive star (12 M☉)</button>
+        <button type="button" class="pre-btn" data-m="25">Largest star (25 M☉)</button>
+      </div>
+
+      <!-- PATHWAY STEPPER -->
+      <div id="pathway-strip" class="pathway-strip" aria-live="polite"></div>
+
+      <div class="lab-grid">
+        <!-- LEFT: SPACE CANVAS + MASS & AGE SLIDERS -->
+        <div>
+          <div class="stage-wrap">
+            <canvas id="star-canvas" aria-label="Animated star evolving from nebula to main sequence, red giant or supergiant, and final remnant"></canvas>
+            <div class="stage-hud">
+              <span id="hud-stage" class="hud-badge">Main sequence</span>
+              <span id="hud-time" class="hud-time">Age: 4.6 billion yrs</span>
+            </div>
+          </div>
+
+          <div class="ctrl-grid">
+            <div class="ctl">
+              <label for="rng-mass">Initial star mass <b id="val-mass">1.0 M☉ (Sun-like)</b></label>
+              <input id="rng-mass" type="range" min="0" max="100" step="1" value="20">
+              <div class="ticks"><span>0.5 M☉ (small)</span><span>1 M☉ (Sun)</span><span>8 M☉ (split)</span><span>25 M☉ (huge)</span></div>
+            </div>
+            <div class="ctl">
+              <label for="rng-age">Star age (life timeline) <b id="val-age">45% · Main sequence</b></label>
+              <input id="rng-age" type="range" min="0" max="100" step="0.5" value="45">
+              <div class="ticks"><span>0% Birth (Nebula)</span><span>50% Main seq.</span><span>100% Remnant</span></div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-play" type="button" class="btn primary">▶ Play full life cycle</button>
+            <button id="btn-restart" type="button" class="btn dark">⏮ Back to Nebula</button>
+            <label class="chk-pill"><input id="chk-forces" type="checkbox" checked> Show gravity &amp; pressure arrows</label>
+          </div>
+        </div>
+
+        <!-- RIGHT: COLOUR-TEMP BAR, LIVE METRICS & PHYSICS EXPLANATION -->
+        <div class="info-col">
+          <div class="temp-card">
+            <h3>Star colour &amp; surface temperature (P8.7)</h3>
+            <div class="temp-bar-wrap">
+              <div class="temp-bar"></div>
+              <div id="temp-marker" class="temp-marker" style="left:50%"></div>
+            </div>
+            <div class="temp-ends">
+              <span style="color:#1e40af"><b>HOTTEST</b> · Blue-white (&gt;30 000 K)</span>
+              <span style="color:#c62828"><b>COOLEST</b> · Red (~3 000 K)</span>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric"><small>Surface temp</small><b id="met-temp">5 800 K</b></div>
+            <div class="metric"><small>Colour</small><b id="met-col">Yellow</b></div>
+            <div class="metric"><small>Main-seq. lifetime</small><b id="met-life">~10 billion yrs</b></div>
+            <div class="metric"><small>Forces</small><b id="met-force">Balanced</b></div>
+          </div>
+
+          <div id="stage-explain" class="status-box"></div>
+
+          <div class="trap-note">
+            <b>Examiner traps:</b> (1) <b>Blue-white</b> stars are the <b>hottest</b> and <b>red</b> stars are the <b>coolest</b> (like a Bunsen flame, not bathroom taps!). (2) A main sequence star stays stable because inward <b>gravity balances outward radiation/thermal pressure</b> from nuclear fusion.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ QUICK CHECK ═══════════════ -->
+  <section class="q-card">
+    <h2>Quick check — 3 common IGCSE exam traps</h2>
+    <div id="q-list" class="q-list"></div>
+  </section>
+</main>
+
+<script src="sim.js"></script>
+</body>
+</html>

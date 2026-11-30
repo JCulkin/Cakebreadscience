@@ -3,6 +3,33 @@
   "note": "ONLY list directly reviewable standalone deliverables here: dedicated asset/screenshot showcase pages (e.g. /staging-review/game-icons.html), visual comparison sheets, or brand-new standalone pages to read end-to-end (e.g. /research/). Do NOT log general in-situ UI tweaks, buttons, filters, or behaviour changes — the teacher checks those directly in-situ.",
   "items": [
     {
+      "id": "star-lifecycle-p8",
+      "category": "pages",
+      "status": "review",
+      "date": "2026-11-30",
+      "title": "Star Mass & Life-Cycle Lab (/interactive/star-lifecycle/)",
+      "summary": "Standalone Physics 8 stellar evolution lab (P8.7–P8.10) matched to the P8 slide colour scale and stage names. Adjust Initial Mass (0.5–25 M☉) and Age (0–100%) or press Play to watch Nebula → Protostar → Main sequence (with gravity & fusion pressure arrows) → Red giant / White dwarf or Red supergiant → Supernova → Neutron star / Black hole, with live colour-temperature pointer and 3 exam-trap checks.",
+      "previewUrl": "/interactive/star-lifecycle/"
+    },
+    {
+      "id": "osmosis-lab-bio2d",
+      "category": "pages",
+      "status": "review",
+      "date": "2026-11-30",
+      "title": "Osmosis, Diffusion & SA:V Lab (/interactive/osmosis-lab/)",
+      "summary": "Standalone Biology 2d interactive (B2.15–B2.17) matched to the Bio 2d slide visuals: (1) animated Membrane Lab (Osmosis water-only, Diffusion, Active Transport with ATP respiration toggle), (2) Plant (turgid/flaccid/plasmolysed) vs Animal cell slider + Potato Cylinder % mass-change practical & 0%-crossing graph, (3) 1–5 cm pink agar cube SA:V acid-diffusion practical, plus 3 exam-trap checks.",
+      "previewUrl": "/interactive/osmosis-lab/"
+    },
+    {
+      "id": "carbon-allotropes-c1g",
+      "category": "pages",
+      "status": "review",
+      "date": "2026-11-30",
+      "title": "3D Carbon Allotropes Explorer (/interactive/carbon-allotropes/) + chem.js Widget Fixes",
+      "summary": "Drag-to-rotate 3D Diamond (4 bonds/C), Graphite (3 bonds/C + animated Slide layers + delocalised e⁻), and 60-atom C₆₀ fullerene (C1.49–C1.51) built as reusable chem.js carbon-trio + standalone review page; also fixed backwards graphite e⁻ arrows in conduct-test, aligned ion-conduction polarity/recycling, and added Cold/Room/Warm controls to bromine-jar & diffusion-tube.",
+      "previewUrl": "/interactive/carbon-allotropes/"
+    },
+    {
       "id": "enzyme-lab-bio2c",
       "category": "pages",
       "status": "review",

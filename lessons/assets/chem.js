@@ -451,6 +451,213 @@ C['crystal-trio'] = el => {
   (function loop(){ if (spinAll && vis && el.offsetParent !== null) ctrls.forEach(c => c.step()); requestAnimationFrame(loop); })();
 };
 
+/* ====================== 1g: 3 interactive 3D carbon allotropes (Diamond, Graphite, C60) ====================== */
+C['carbon-trio'] = el => {
+  const deck = isDeck(el), uid = 'carb' + (uidN++);
+  el.classList.add('nonav');
+  el.style.cssText += 'display:flex;flex-direction:column;gap:'+(deck?'14px':'10px')+';width:100%;height:100%;min-height:0';
+
+  const buildCarbon = (kind, slideAmt) => {
+    const nodes = [], edges = [], weak = [], elec = [];
+    if (kind === 'diamond') {
+      // Genuine tetrahedral diamond lattice cluster (17 carbons, 16 bonds)
+      const scale = 0.62;
+      const base = [
+        [0,0,0],
+        [1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1],
+        [2,0,0],[0,2,0],[0,0,2],
+        [2,-2,0],[2,0,-2],[0,-2,-2],
+        [-2,2,0],[-2,0,-2],[0,2,-2],
+        [-2,-2,0],[-2,0,2],[0,-2,2]
+      ].map(v => v.map(c => c * scale));
+      base.forEach((p, idx) => nodes.push({ p, r: idx === 0 ? 18 : (idx <= 4 ? 15 : 12.5), hi: idx === 0 }));
+      for (let i = 0; i < base.length; i++) {
+        for (let j = i + 1; j < base.length; j++) {
+          const d = Math.hypot(base[i][0]-base[j][0], base[i][1]-base[j][1], base[i][2]-base[j][2]);
+          if (Math.abs(d - Math.sqrt(3)*scale) < 0.14) edges.push([base[i], base[j], i === 0 || j === 0]);
+        }
+      }
+    } else if (kind === 'graphite') {
+      // Two stacked hexagonal graphene sheets (16 atoms per layer) with weak interlayer forces + delocalised e-
+      const a = 0.44, dx = a * Math.sqrt(3), dy = a * 1.5;
+      const mkLayer = (yOff, xShift) => {
+        const pts = [];
+        for (let r = -1; r <= 1; r++) {
+          for (let c = -2; c <= 2; c++) {
+            const cx = c * dx + (Math.abs(r) % 2 ? dx / 2 : 0);
+            const cz = r * dy;
+            if (Math.hypot(cx, cz) > 1.25) continue;
+            // Two basis atoms per unit cell
+            const p1 = [cx + xShift, yOff, cz - a * 0.5];
+            const p2 = [cx + xShift, yOff, cz + a * 0.5];
+            if (Math.hypot(p1[0]-xShift, p1[2]) <= 1.28) pts.push(p1);
+            if (Math.hypot(p2[0]-xShift, p2[2]) <= 1.28) pts.push(p2);
+          }
+        }
+        // Deduplicate close vertices
+        const uniq = [];
+        pts.forEach(p => { if (!uniq.some(q => Math.hypot(p[0]-q[0], p[2]-q[2]) < 0.12)) uniq.push(p); });
+        return uniq;
+      };
+      const top = mkLayer(0.56, slideAmt * 0.52);
+      const bot = mkLayer(-0.56, -slideAmt * 0.25);
+      const addSheet = (pts) => {
+        pts.forEach(p => nodes.push({ p, r: 12.5, hi: false }));
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            const d = Math.hypot(pts[i][0]-pts[j][0], pts[i][2]-pts[j][2]);
+            if (d > 0.2 && d < a * 1.18) edges.push([pts[i], pts[j], false]);
+          }
+        }
+      };
+      addSheet(top);
+      addSheet(bot);
+      // Weak dotted attractions between layers
+      top.forEach((p, idx) => {
+        if (idx % 3 !== 0) return;
+        let best = null, bd = 9;
+        bot.forEach(q => { const d = Math.hypot(p[0]-q[0], p[2]-q[2]); if (d < bd) { bd = d; best = q; } });
+        if (best && bd < 0.85) weak.push([p, best]);
+      });
+      // Delocalised electrons glowing between layers
+      [[-0.65,0.08,-0.3],[0.0,0.04,0.35],[0.62,-0.06,-0.15],[-0.2,-0.02,-0.55],[0.38,0.12,0.52]].forEach(ep => {
+        elec.push([ep[0] + slideAmt * 0.15, ep[1], ep[2]]);
+      });
+    } else {
+      // C60 Buckminsterfullerene: exact 60 vertices of a truncated icosahedron
+      const phi = (1 + Math.sqrt(5)) / 2;
+      const raw = [];
+      const addEven = (a, b, c) => {
+        const perms = [[a,b,c],[b,c,a],[c,a,b]];
+        perms.forEach(([x,y,z]) => {
+          const sx = x === 0 ? [0] : [x, -x];
+          const sy = y === 0 ? [0] : [y, -y];
+          const sz = z === 0 ? [0] : [z, -z];
+          sx.forEach(px => sy.forEach(py => sz.forEach(pz => raw.push([px, py, pz]))));
+        });
+      };
+      addEven(0, 1, 3 * phi);
+      addEven(1, 2 + phi, 2 * phi);
+      addEven(phi, 2, 2 * phi + 1);
+      const norm = 1.22 / Math.hypot(0, 1, 3 * phi);
+      const pts = raw.map(p => [p[0]*norm, p[1]*norm, p[2]*norm]);
+      const bondLen = 2 * norm;
+      pts.forEach(p => nodes.push({ p, r: 8.5, hi: false }));
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const d = Math.hypot(pts[i][0]-pts[j][0], pts[i][1]-pts[j][1], pts[i][2]-pts[j][2]);
+          if (Math.abs(d - bondLen) < 0.08) edges.push([pts[i], pts[j], false]);
+        }
+      }
+    }
+    return { nodes, edges, weak, elec };
+  };
+
+  const SPECS = [
+    { k:'diamond', title:'Diamond', badge:'4 bonds / C', sub:'Rigid 3D lattice · hard · no e⁻', yaw:0.55, pitch:0.35 },
+    { k:'graphite', title:'Graphite', badge:'3 bonds / C', sub:'Layers slide · delocalised e⁻', yaw:0.45, pitch:0.30 },
+    { k:'c60', title:'C<sub>60</sub> fullerene', badge:'3 bonds / C', sub:'Simple molecule (60 C ball)', yaw:0.38, pitch:0.28 }
+  ];
+  const cardPad = deck ? '14px 14px 12px' : '10px';
+  const bStyle = deck
+    ? 'font:700 26px/1.1 Barlow,Arial,sans-serif;padding:8px 16px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    : 'font:700 13.5px/1.15 Barlow,Arial,sans-serif;padding:5px 11px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+  el.innerHTML = `<div class="carb-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(${deck?260:200}px,1fr));gap:${deck?20:12}px;flex:1;min-height:0">${SPECS.map((sp,idx)=>`
+    <div style="display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid #ded8ca;border-radius:14px;padding:${cardPad};min-height:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:4px">
+        <span style="font:900 ${deck?34:21}px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#111">${sp.title}</span>
+        <span style="font:800 ${deck?22:13}px/1 'Barlow',Arial,sans-serif;background:#eef2ff;color:#1e3a8a;padding:${deck?'5px 10px':'3px 8px'};border-radius:8px">${sp.badge}</span>
+      </div>
+      <div class="carb-st" data-i="${idx}" style="flex:1;min-height:${deck?240:205}px;width:100%;cursor:grab;touch-action:none;user-select:none"></div>
+      <div style="font:700 ${deck?24:13.5}px/1.25 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:4px">${sp.sub}</div>
+    </div>`).join('')}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?12:8}px;align-items:center;justify-content:center;flex:none;margin-top:4px">
+      <span style="font:700 ${deck?24:13.5}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag any model to rotate</span>
+      <button type="button" class="carb-spin" style="${bStyle}">↻ Spin all</button>
+      <button type="button" class="carb-slide" style="${bStyle}">⇄ Slide graphite layers</button>
+      <button type="button" class="carb-rst" style="${bStyle}">Reset</button>
+    </div>`;
+
+  const R = 185, S = 104;
+  let spinAll = false, sliding = false, slidePhase = 0;
+  const ctrls = SPECS.map((sp, idx) => {
+    const st = $(`.carb-st[data-i="${idx}"]`, el);
+    let data = buildCarbon(sp.k, 0);
+    let yaw = sp.yaw, pitch = sp.pitch, dragging = false, lx = 0, ly = 0;
+    const defs = `<defs>
+      <radialGradient id="${uid}-${idx}c" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#94a3b8"/><stop offset="52%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></radialGradient>
+      <radialGradient id="${uid}-${idx}h" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="50%" stop-color="#ea580c"/><stop offset="100%" stop-color="#7c2d12"/></radialGradient>
+      <radialGradient id="${uid}-${idx}e" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14532d"/></radialGradient>
+    </defs>`;
+    st.innerHTML = `<svg style="width:100%;height:100%;display:block" viewBox="${-R} ${-R} ${R*2} ${R*2}" role="img" aria-label="Interactive 3D structure of ${sp.k}">${defs}<g class="cg"></g></svg>`;
+    const gEl = $('.cg', st);
+    const render = () => {
+      const ca = Math.cos(yaw), sa = Math.sin(yaw), cb = Math.cos(pitch), sb = Math.sin(pitch);
+      const proj = ([x,y,z]) => {
+        const x1 = x*ca + z*sa, z1 = -x*sa + z*ca;
+        const y2 = y*cb - z1*sb, z2 = y*sb + z1*cb;
+        const p = 6.0 / (6.0 - z2);
+        return { x: x1*S*p, y: -y2*S*p, z: z2, p };
+      };
+      const items = [];
+      data.weak.forEach(([u,v]) => { const a = proj(u), b = proj(v); items.push({ kind:'weak', z:(a.z+b.z)/2 - 0.1, a, b }); });
+      data.edges.forEach(([u,v,hi]) => { const a = proj(u), b = proj(v); items.push({ kind:'edge', z:(a.z+b.z)/2 - 0.03, a, b, hi }); });
+      data.nodes.forEach(nd => { const pt = proj(nd.p); items.push({ kind:'ball', z:pt.z, pt, nd }); });
+      data.elec.forEach(ep => { const pt = proj(ep); items.push({ kind:'elec', z:pt.z + 0.02, pt }); });
+      items.sort((u,v) => u.z - v.z);
+      const dep = z => Math.max(0, Math.min(1, (z + 1.8) / 3.6));
+      let out = '';
+      items.forEach(it => {
+        const d = dep(it.z);
+        if (it.kind === 'weak') {
+          out += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#e65100" stroke-opacity="${(0.45+0.4*d).toFixed(2)}" stroke-width="2.5" stroke-dasharray="5 5"/>`;
+        } else if (it.kind === 'edge') {
+          const col = it.hi ? '#f59e0b' : '#475569';
+          out += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="${col}" stroke-opacity="${(0.32+0.64*d).toFixed(2)}" stroke-width="${(it.hi ? 3.2+2.0*d : 1.8+1.8*d).toFixed(1)}" stroke-linecap="round"/>`;
+        } else if (it.kind === 'elec') {
+          const r = 7.5 * it.pt.p;
+          out += `<circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${idx}e)" stroke="#14532d" stroke-width="1.2"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+3.2).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">e⁻</text>`;
+        } else {
+          const r = it.nd.r * it.pt.p, op = (0.52 + 0.48*d).toFixed(2);
+          out += `<circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" opacity="${op}" fill="url(#${uid}-${idx}${it.nd.hi?'h':'c'})" stroke="#0f172a" stroke-width="${(1.1+0.8*d).toFixed(1)}"/>`;
+        }
+      });
+      gEl.innerHTML = out;
+    };
+    st.addEventListener('pointerdown', e => { e.stopPropagation(); dragging = true; lx = e.clientX; ly = e.clientY; st.style.cursor = 'grabbing'; if (st.setPointerCapture) st.setPointerCapture(e.pointerId); });
+    st.addEventListener('pointermove', e => { if (!dragging) return; e.stopPropagation(); yaw += (e.clientX - lx) * 0.012; pitch = Math.max(-1.3, Math.min(1.3, pitch + (e.clientY - ly) * 0.012)); lx = e.clientX; ly = e.clientY; render(); });
+    const end = e => { if (!dragging) return; e.stopPropagation(); dragging = false; st.style.cursor = 'grab'; };
+    st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+    st.addEventListener('click', e => e.stopPropagation());
+    render();
+    return {
+      kind: sp.k,
+      render,
+      setSlide: a => { if (sp.k === 'graphite') { data = buildCarbon('graphite', a); render(); } },
+      step: () => { if (!dragging) { yaw += 0.011; render(); } },
+      reset: () => { yaw = sp.yaw; pitch = sp.pitch; if (sp.k === 'graphite') data = buildCarbon('graphite', 0); render(); }
+    };
+  });
+  const spinBtn = $('.carb-spin', el), slideBtn = $('.carb-slide', el), rstBtn = $('.carb-rst', el);
+  const updBtns = () => {
+    spinBtn.style.background = spinAll ? '#111' : '#fff'; spinBtn.style.color = spinAll ? '#fff' : '#111';
+    spinBtn.textContent = spinAll ? '❚❚ Stop' : '↻ Spin all';
+    slideBtn.style.background = sliding ? '#1b5e20' : '#fff'; slideBtn.style.color = sliding ? '#fff' : '#111';
+    slideBtn.textContent = sliding ? '❚❚ Stop sliding' : '⇄ Slide graphite layers';
+  };
+  spinBtn.onclick = e => { e.stopPropagation(); spinAll = !spinAll; updBtns(); };
+  slideBtn.onclick = e => { e.stopPropagation(); sliding = !sliding; if (!sliding) { slidePhase = 0; ctrls.forEach(c => c.setSlide(0)); } updBtns(); };
+  rstBtn.onclick = e => { e.stopPropagation(); spinAll = false; sliding = false; slidePhase = 0; updBtns(); ctrls.forEach(c => c.reset()); };
+  let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(el);
+  (function loop(){
+    if (vis && el.offsetParent !== null) {
+      if (spinAll) ctrls.forEach(c => c.step());
+      if (sliding) { slidePhase += 0.05; ctrls.forEach(c => c.setSlide(Math.sin(slidePhase))); }
+    }
+    requestAnimationFrame(loop);
+  })();
+};
+
 /* ====================== 3D compound (polyatomic) ion illustrations ====================== */
 C['poly-ions'] = el => {
   const deck = isDeck(el), uid = 'pi' + (uidN++);
@@ -548,21 +755,23 @@ C['particles'] = el => {
 C['diffusion-tube'] = el => {
   const deck=isDeck(el), W=deck?900:760, H=deck?190:210;
   const tube=deck ? {x0:70,x1:830,y0:60,y1:130} : {x0:60,x1:700,y0:68,y1:142};
-  el.insertAdjacentHTML('beforeend', `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center"><button type="button" class="btn go" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">▶ Start</button><button type="button" class="btn rs" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Reset</button><span class="msg" style="font-weight:700;color:var(--acc);${deck?'font-size:32px':'font-size:14.5px;flex:1 1 200px'}"></span></div>`);
+  const bs = deck?'font-size:26px;padding:6px 14px;border-width:4px':'';
+  el.insertAdjacentHTML('beforeend', `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center"><button type="button" class="btn go" style="${bs}">▶ Start</button><button type="button" class="btn rs" style="${bs}">Reset</button><span style="display:inline-flex;gap:4px;margin-left:4px">${[['cold','Cold',0.55],['room','Room',1.0],['warm','Warm',1.65]].map(([k,lbl])=>`<button type="button" class="btn tmp${k==='room'?' on':''}" data-t="${k}" style="${bs}">${lbl}</button>`).join('')}</span><span class="msg" style="font-weight:700;color:var(--acc);${deck?'font-size:30px':'font-size:14.5px;flex:1 1 200px'}"></span></div>`);
   const cv=canvasFor(el,W,H), ctx=cv.getContext('2d');
   cv.style.border=deck?'5px solid #111':'2px solid #111';
   cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block';
-  let A=[], B=[], ring=[], running=false, t=0;
+  const TM = { cold: 0.55, room: 1.0, warm: 1.65 };
+  let A=[], B=[], ring=[], running=false, t=0, tMode='room';
   const reset=()=>{ A=[];B=[];ring=[];t=0;running=false; $('.msg',el).textContent=''; $('.go',el).textContent='▶ Start'; draw(); };
   const spawn=()=>{ for(let i=0;i<2;i++){ A.push({x:tube.x0+8,y:tube.y0+8+Math.random()*(tube.y1-tube.y0-16)}); B.push({x:tube.x1-8,y:tube.y0+8+Math.random()*(tube.y1-tube.y0-16)}); } };
-  const walk=(p,s)=>{ p.x+=(Math.random()-.5)*s*2; p.y+=(Math.random()-.5)*s*2; p.x=Math.max(tube.x0+4,Math.min(tube.x1-4,p.x)); p.y=Math.max(tube.y0+4,Math.min(tube.y1-4,p.y)); };
+  const walk=(p,s)=>{ const k=s*TM[tMode]; p.x+=(Math.random()-.5)*k*2; p.y+=(Math.random()-.5)*k*2; p.x=Math.max(tube.x0+4,Math.min(tube.x1-4,p.x)); p.y=Math.max(tube.y0+4,Math.min(tube.y1-4,p.y)); };
   function step(){ if(t<500) spawn(); t++;
     A.forEach(p=>walk(p,9.0)); B.forEach(p=>walk(p,6.1));   // speed ∝ 1/√M : NH3 (17) vs HCl (36.5)
     for(let i=A.length-1;i>=0;i--){ const a=A[i]; const j=B.findIndex(b=>Math.abs(b.x-a.x)<7&&Math.abs(b.y-a.y)<14); if(j>=0){ ring.push({x:(a.x+B[j].x)/2,y:a.y}); A.splice(i,1); B.splice(j,1);
       if(ring.length===12){ const fr=(ring[0].x-tube.x0)/(tube.x1-tube.x0); $('.msg',el).textContent=`White ring forms ${Math.round(fr*100)}% of the way along: closer to the HCl end.`; } } }
   }
   function draw(){ ctx.clearRect(0,0,W,H); ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
-    ctx.fillStyle='#f3f3f3'; ctx.fillRect(tube.x0,tube.y0,tube.x1-tube.x0,tube.y1-tube.y0); ctx.strokeStyle='#111'; ctx.lineWidth=3; ctx.strokeRect(tube.x0,tube.y0,tube.x1-tube.x0,tube.y1-tube.y0);
+    ctx.fillStyle=tMode==='warm'?'#fff5f0':tMode==='cold'?'#f0f7ff':'#f3f3f3'; ctx.fillRect(tube.x0,tube.y0,tube.x1-tube.x0,tube.y1-tube.y0); ctx.strokeStyle='#111'; ctx.lineWidth=3; ctx.strokeRect(tube.x0,tube.y0,tube.x1-tube.x0,tube.y1-tube.y0);
     const pad=deck?40:34;
     ctx.fillStyle='#ddd'; ctx.fillRect(tube.x0-pad,tube.y0-6,pad,tube.y1-tube.y0+12); ctx.fillRect(tube.x1,tube.y0-6,pad,tube.y1-tube.y0+12);
     ctx.font=deck?'bold 20px Barlow, Arial':'bold 25px Barlow, Arial'; ctx.fillStyle='#111';
@@ -574,7 +783,9 @@ C['diffusion-tube'] = el => {
   }
   $('.go',el).onclick=()=>{ running=!running; $('.go',el).textContent=running?'❚❚ Pause':'▶ Start'; };
   $('.rs',el).onclick=reset;
-  (function loop(){ if(running&&cv.offsetParent!==null){ for(let k=0;k<3;k++) step(); draw(); } requestAnimationFrame(loop); })();
+  $$('.tmp',el).forEach(b=>b.onclick=()=>{ tMode=b.dataset.t; $$('.tmp',el).forEach(x=>x.classList.toggle('on',x===b)); draw(); });
+  let vis=true; const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;}); io.observe(cv);
+  (function loop(){ if(vis&&running&&cv.offsetParent!==null){ for(let k=0;k<3;k++) step(); draw(); } requestAnimationFrame(loop); })();
   reset();
 };
 
@@ -611,7 +822,7 @@ C['heating-curve'] = el => {
 };
 
 C['ion-conduction'] = el => {
-  const W=600,H=350, deck=isDeck(el); let state=el.dataset.state||'solid', on=false;
+  const W=600,H=350, deck=isDeck(el); let state=el.dataset.state||'solid', on=false, tick=0;
   const bs=deck?'font-size:28px;padding:6px 14px;border-width:4px':'';
   el.insertAdjacentHTML('beforeend', `<div class="ib" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center">${[['solid','Solid'],['molten','Molten'],['aqueous','Dissolved in water']].map(([k,t])=>`<button class="btn st" data-st="${k}" style="${bs}">${t}</button>`).join('')}<button class="btn pw" style="${bs};margin-left:8px">🔋 Connect battery</button></div>`);
   const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111'; cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block';
@@ -624,30 +835,55 @@ C['ion-conduction'] = el => {
   $$('.st',el).forEach(b=>b.onclick=()=>{state=b.dataset.st; if(state==='solid') ions.forEach(p=>{p.x=p.sx;p.y=p.sy;}); upd();});
   $('.pw',el).onclick=()=>{on=!on;upd();}; upd();
   const mobile=()=>state!=='solid';
-  function step(){ ions.forEach(p=>{
+  function step(){ tick++;
+    ions.forEach(p=>{
       if(!mobile()){ p.x=p.sx+(Math.random()-.5)*3; p.y=p.sy+(Math.random()-.5)*3; return; }
-      p.x+=(Math.random()-.5)*5 + (on? -p.q*1.1 : 0); p.y+=(Math.random()-.5)*5;
-      const rr=p.q>0?9:13; p.x=Math.max(box.x0+18+rr,Math.min(box.x1-18-rr,p.x)); p.y=Math.max(box.y0+rr,Math.min(box.y1-rr,p.y)); });
-    if(state==='aqueous') water.forEach(w=>{ w.x+=(Math.random()-.5)*6; w.y+=(Math.random()-.5)*6; w.x=Math.max(box.x0+20,Math.min(box.x1-20,w.x)); w.y=Math.max(box.y0+5,Math.min(box.y1-5,w.y)); });
+      // Polarity matches conduct-test: + anode on left, − cathode on right
+      // So + cations move RIGHT toward − electrode, − anions move LEFT toward + electrode
+      p.x+=(Math.random()-.5)*4.2 + (on ? p.q*1.35 : 0);
+      p.y+=(Math.random()-.5)*4.2;
+      const rr=p.q>0?9:13, minX=box.x0+18+rr, maxX=box.x1-18-rr;
+      // Smooth recycling when reaching target electrode so ions show steady flow rather than jamming
+      if (on && p.q>0 && p.x>=maxX) { p.x = minX + Math.random()*32; p.y = box.y0+rr+Math.random()*(box.y1-box.y0-2*rr); }
+      else if (on && p.q<0 && p.x<=minX) { p.x = maxX - Math.random()*32; p.y = box.y0+rr+Math.random()*(box.y1-box.y0-2*rr); }
+      else { p.x=Math.max(minX,Math.min(maxX,p.x)); }
+      p.y=Math.max(box.y0+rr,Math.min(box.y1-rr,p.y));
+    });
+    if(state==='aqueous') water.forEach(w=>{ w.x+=(Math.random()-.5)*5; w.y+=(Math.random()-.5)*5; w.x=Math.max(box.x0+20,Math.min(box.x1-20,w.x)); w.y=Math.max(box.y0+5,Math.min(box.y1-5,w.y)); });
   }
   function draw(){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
     ctx.fillStyle= state==='molten'?'#fff1e0': state==='aqueous'?'#eaf5ff':'#fafafa'; ctx.fillRect(box.x0,box.y0,box.x1-box.x0,box.y1-box.y0);
     ctx.strokeStyle='#111'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(box.x0,box.y0); ctx.lineTo(box.x0,box.y1); ctx.lineTo(box.x1,box.y1); ctx.lineTo(box.x1,box.y0); ctx.stroke();
     ctx.fillStyle='#555'; ctx.fillRect(box.x0+4,box.y0-30,14,box.y1-box.y0-10); ctx.fillRect(box.x1-18,box.y0-30,14,box.y1-box.y0-10);
-    ctx.font='bold 22px Barlow, Arial'; ctx.fillStyle='#111'; ctx.textAlign='center'; ctx.fillText('−',box.x0+11,box.y0-36); ctx.fillText('+',box.x1-11,box.y0-36);
+    // Consistent polarity with conduct-test: + left (red), − right (blue)
+    ctx.font='bold 24px Barlow, Arial'; ctx.textAlign='center';
+    ctx.fillStyle='#c8001e'; ctx.fillText('+',box.x0+11,box.y0-36);
+    ctx.fillStyle='#1565c0'; ctx.fillText('−',box.x1-11,box.y0-36);
     // circuit + bulb
     const lit = on && mobile();
+    ctx.strokeStyle = lit ? '#1b5e20' : '#111';
     ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(box.x0+11,box.y0-30); ctx.lineTo(box.x0+11,22); ctx.lineTo(W/2-24,22); ctx.moveTo(W/2+24,22); ctx.lineTo(box.x1-11,22); ctx.lineTo(box.x1-11,box.y0-30); ctx.stroke();
+    // Moving electrons in external wire from + anode (left) across top to − cathode (right)
+    if (lit) {
+      for (let e=0; e<7; e++) {
+        const u = ((tick * 0.008 + e / 7) % 1);
+        const wx = (box.x0+11) + u * ((box.x1-11) - (box.x0+11));
+        if (Math.abs(wx - W/2) > 26) {
+          ctx.beginPath(); ctx.arc(wx, 22, 4.2, 0, 7); ctx.fillStyle='#2e7d32'; ctx.fill();
+        }
+      }
+    }
     if(lit){ ctx.beginPath(); ctx.arc(W/2,22,30,0,7); ctx.fillStyle='rgba(255,220,0,.45)'; ctx.fill(); }
-    ctx.beginPath(); ctx.arc(W/2,22,15,0,7); ctx.fillStyle=lit?'#ffd400':'#eee'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(W/2,22,15,0,7); ctx.fillStyle=lit?'#ffd400':'#eee'; ctx.fill(); ctx.strokeStyle='#111'; ctx.stroke();
     if(!on){ ctx.fillStyle='#fff'; ctx.fillRect(W/2+60,14,40,16); }
     if(state==='aqueous') water.forEach(w=>{ ctx.beginPath(); ctx.arc(w.x,w.y,4,0,7); ctx.fillStyle='#9cc9f0'; ctx.fill(); });
     ions.forEach(p=>{ const rr=p.q>0?9:13; ctx.beginPath(); ctx.arc(p.x,p.y,rr,0,7); ctx.fillStyle=p.q>0?'#b04dd8':'#2a9d8f'; ctx.fill(); ctx.lineWidth=1.5; ctx.strokeStyle='#111'; ctx.stroke();
       ctx.fillStyle='#fff'; ctx.font='bold '+(p.q>0?13:17)+'px Arial'; ctx.textAlign='center'; ctx.fillText(p.q>0?'+':'−',p.x,p.y+(p.q>0?4.5:6)); });
     ctx.fillStyle='#111'; ctx.font='bold 18px Barlow, Arial'; ctx.textAlign='left';
-    ctx.fillText(!on?'Battery off': lit?'Bulb lights: ions move to the electrodes':'Bulb off: ions are fixed in the lattice', 20, H-10);
+    ctx.fillText(!on?'Battery off': lit?'Bulb lights: + ions move to (−), − ions move to (+)':'Bulb off: ions are fixed in the lattice', 20, H-10);
   }
-  (function loop(){ if(cv.offsetParent!==null){ step(); draw(); } requestAnimationFrame(loop); })();
+  let vis=true; const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;}); io.observe(cv);
+  (function loop(){ if(vis&&cv.offsetParent!==null){ step(); draw(); } requestAnimationFrame(loop); })();
 };
 
 /* ====================== charts ====================== */
@@ -1018,19 +1254,25 @@ C['state-predictor'] = el => {
 /* ---- 1a: bromine diffusing into air ---- */
 C['bromine-jar'] = el => {
   const W=300,H=420,deck=isDeck(el),r=6,mid=H/2;
-  el.insertAdjacentHTML('beforeend',`<div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn go" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Remove the divider</button><button class="btn rs" style="${deck?'font-size:30px;padding:6px 16px;border-width:4px':''}">Reset</button></div>`);
+  const bs=deck?'font-size:26px;padding:6px 14px;border-width:4px':'';
+  el.insertAdjacentHTML('beforeend',`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center"><button type="button" class="btn go" style="${bs}">Remove the divider</button><button type="button" class="btn rs" style="${bs}">Reset</button><span style="display:inline-flex;gap:4px">${[['cold','Cold'],['room','Room'],['warm','Warm']].map(([k,lbl])=>`<button type="button" class="btn tmp${k==='room'?' on':''}" data-t="${k}" style="${bs}">${lbl}</button>`).join('')}</span></div>`);
   const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111'; cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block'; if(!deck){cv.style.maxWidth='220px';cv.style.margin='0 auto';cv.style.display='block';}
-  let P=[], open=false;
-  const reset=()=>{ open=false; P=[]; for(let i=0;i<70;i++) P.push({br:true,x:20+Math.random()*(W-40),y:mid+15+Math.random()*(mid-30)}); for(let i=0;i<70;i++) P.push({br:false,x:20+Math.random()*(W-40),y:15+Math.random()*(mid-30)}); P.forEach(p=>{const a=Math.random()*7;p.vx=Math.cos(a)*2.2;p.vy=Math.sin(a)*2.2;}); $('.go',el).disabled=false; };
-  $('.go',el).onclick=()=>{open=true;$('.go',el).disabled=true;}; $('.rs',el).onclick=reset; reset();
-  function step(){ P.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; if(Math.random()<0.08){const a=Math.random()*7;p.vx=Math.cos(a)*2.2;p.vy=Math.sin(a)*2.2;}
+  const TM = { cold: 0.52, room: 1.0, warm: 1.7 };
+  let P=[], open=false, tMode='room';
+  const spd = br => (br ? 1.3 : 2.9) * TM[tMode]; // Heavier Br2 (Mr 160) moves slower than air (Mr ~29)
+  const reset=()=>{ open=false; P=[]; for(let i=0;i<70;i++) P.push({br:true,x:20+Math.random()*(W-40),y:mid+15+Math.random()*(mid-30)}); for(let i=0;i<70;i++) P.push({br:false,x:20+Math.random()*(W-40),y:15+Math.random()*(mid-30)}); P.forEach(p=>{const a=Math.random()*7, s=spd(p.br);p.vx=Math.cos(a)*s;p.vy=Math.sin(a)*s;}); $('.go',el).disabled=false; };
+  $('.go',el).onclick=()=>{open=true;$('.go',el).disabled=true;}; $('.rs',el).onclick=reset;
+  $$('.tmp',el).forEach(b=>b.onclick=()=>{ tMode=b.dataset.t; $$('.tmp',el).forEach(x=>x.classList.toggle('on',x===b)); P.forEach(p=>{ const a=Math.atan2(p.vy,p.vx), s=spd(p.br); p.vx=Math.cos(a)*s; p.vy=Math.sin(a)*s; }); });
+  reset();
+  function step(){ P.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; if(Math.random()<0.08){const a=Math.random()*7, s=spd(p.br);p.vx=Math.cos(a)*s;p.vy=Math.sin(a)*s;}
       if(p.x<12||p.x>W-12) p.vx*=-1; if(p.y<12||p.y>H-12) p.vy*=-1;
       if(!open){ if(p.br&&p.y<mid+8){p.y=mid+8;p.vy=Math.abs(p.vy);} if(!p.br&&p.y>mid-8){p.y=mid-8;p.vy=-Math.abs(p.vy);} }
       p.x=Math.max(12,Math.min(W-12,p.x)); p.y=Math.max(12,Math.min(H-12,p.y)); }); }
-  function draw(){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H); ctx.strokeStyle='#111'; ctx.lineWidth=4; ctx.strokeRect(6,6,W-12,H-12);
+  function draw(){ ctx.fillStyle=tMode==='warm'?'#fff7f2':tMode==='cold'?'#f2f8ff':'#fff'; ctx.fillRect(0,0,W,H); ctx.strokeStyle='#111'; ctx.lineWidth=4; ctx.strokeRect(6,6,W-12,H-12);
     if(!open){ ctx.fillStyle='#555'; ctx.fillRect(0,mid-3,W,6); }
     P.forEach(p=>{ ctx.beginPath(); ctx.arc(p.x,p.y,r,0,7); ctx.fillStyle=p.br?'#a0522d':'#cfe3f5'; ctx.fill(); if(!p.br){ctx.lineWidth=1;ctx.strokeStyle='#7aa';ctx.stroke();} }); }
-  (function loop(){ if(cv.offsetParent!==null){ step(); draw(); } requestAnimationFrame(loop); })();
+  let vis=true; const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;}); io.observe(cv);
+  (function loop(){ if(vis&&cv.offsetParent!==null){ step(); draw(); } requestAnimationFrame(loop); })();
 };
 
 /* ---- 1a: particle boxes for dissolving ---- */
@@ -1095,7 +1337,8 @@ C['conduct-test'] = el => {
 
     let body = '';
     if(s.mode === 'graphite'){
-      // Solid graphite block clipped directly between the two electrodes
+      // Solid graphite block clipped directly between the two electrodes (+ left, − right)
+      // Delocalised e⁻ (negative!) flow RIGHT → LEFT towards the (+) electrode
       body = `
         <rect x="172" y="218" width="456" height="92" rx="12" fill="#37474f" stroke="#111" stroke-width="5"/>
         <g stroke="#78909c" stroke-width="3" fill="none" opacity=".7">
@@ -1103,18 +1346,22 @@ C['conduct-test'] = el => {
           <line x1="196" y1="264" x2="604" y2="264" stroke-dasharray="16 10"/>
           <line x1="196" y1="286" x2="604" y2="286" stroke-dasharray="16 10"/>
         </g>
-        <g fill="#4caf50" stroke="#fff" stroke-width="2.5">
-          <circle cx="265" cy="253" r="18"/><circle cx="355" cy="275" r="18"/><circle cx="445" cy="253" r="18"/><circle cx="535" cy="275" r="18"/>
+        <text x="150" y="214" text-anchor="middle" font-size="24" font-weight="900" fill="#c8001e">+</text>
+        <text x="650" y="214" text-anchor="middle" font-size="24" font-weight="900" fill="#1565c0">−</text>
+        <g class="${uid}-el">
+          <g fill="#4caf50" stroke="#fff" stroke-width="2.5">
+            <circle cx="265" cy="253" r="18"/><circle cx="355" cy="275" r="18"/><circle cx="445" cy="253" r="18"/><circle cx="535" cy="275" r="18"/>
+          </g>
+          <g fill="#fff" font-size="18" font-weight="900" text-anchor="middle">
+            <text x="265" y="260">e⁻</text><text x="355" y="282">e⁻</text><text x="445" y="260">e⁻</text><text x="535" y="282">e⁻</text>
+          </g>
+          <g stroke="#a5d6a7" stroke-width="4.5" stroke-linecap="round">
+            <line x1="510" y1="275" x2="472" y2="275" marker-end="url(#${uid}g)"/>
+            <line x1="420" y1="253" x2="382" y2="253" marker-end="url(#${uid}g)"/>
+            <line x1="330" y1="275" x2="292" y2="275" marker-end="url(#${uid}g)"/>
+          </g>
         </g>
-        <g fill="#fff" font-size="18" font-weight="900" text-anchor="middle">
-          <text x="265" y="260">e⁻</text><text x="355" y="282">e⁻</text><text x="445" y="260">e⁻</text><text x="535" y="282">e⁻</text>
-        </g>
-        <g stroke="#a5d6a7" stroke-width="4.5" stroke-linecap="round">
-          <line x1="290" y1="253" x2="328" y2="253" marker-end="url(#${uid}g)"/>
-          <line x1="380" y1="275" x2="418" y2="275" marker-end="url(#${uid}g)"/>
-          <line x1="470" y1="253" x2="508" y2="253" marker-end="url(#${uid}g)"/>
-        </g>
-        <text x="400" y="346" text-anchor="middle" font-size="24" font-weight="900" fill="#1b5e20">Graphite rod — delocalised e⁻ flow between carbon layers</text>`;
+        <text x="400" y="346" text-anchor="middle" font-size="24" font-weight="900" fill="#1b5e20">Graphite rod — delocalised e⁻ flow towards (+) between layers</text>`;
     } else {
       // Beaker + electrodes (left x=180 centre, right x=600 centre)
       const liq = s.liq ? `<path d="M138 188 H642 V334 Q642 352 624 352 H156 Q138 352 138 334 Z" fill="${s.liq}"/>` : '';
@@ -1140,8 +1387,8 @@ C['conduct-test'] = el => {
         const pSym = isCu ? 'Cu²⁺' : 'Na⁺', nSym = isCu ? 'SO₄²⁻' : 'Cl⁻';
         const pCol = isCu ? '#0277bd' : '#7e57c2', nCol = isCu ? '#ef6c00' : '#2e7d32';
         const posIons = [[310,224],[455,260],[330,312]], negIons = [[470,218],[345,266],[485,314]];
-        inside = posIons.map(([x,y]) => `<line x1="${x+22}" y1="${y}" x2="${x+58}" y2="${y}" stroke="${pCol}" stroke-width="4" marker-end="url(#${uid}p)"/><circle cx="${x}" cy="${y}" r="21" fill="${pCol}" stroke="#111" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${isCu?14:16}" font-weight="900" fill="#fff">${pSym}</text>`).join('')
-               + negIons.map(([x,y]) => `<line x1="${x-22}" y1="${y}" x2="${x-58}" y2="${y}" stroke="${nCol}" stroke-width="4" marker-end="url(#${uid}n)"/><circle cx="${x}" cy="${y}" r="21" fill="${nCol}" stroke="#111" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${isCu?13:16}" font-weight="900" fill="#fff">${nSym}</text>`).join('');
+        inside = `<g class="${uid}-pos">` + posIons.map(([x,y]) => `<line x1="${x+22}" y1="${y}" x2="${x+58}" y2="${y}" stroke="${pCol}" stroke-width="4" marker-end="url(#${uid}p)"/><circle cx="${x}" cy="${y}" r="21" fill="${pCol}" stroke="#111" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${isCu?14:16}" font-weight="900" fill="#fff">${pSym}</text>`).join('') + '</g>'
+               + `<g class="${uid}-neg">` + negIons.map(([x,y]) => `<line x1="${x-22}" y1="${y}" x2="${x-58}" y2="${y}" stroke="${nCol}" stroke-width="4" marker-end="url(#${uid}n)"/><circle cx="${x}" cy="${y}" r="21" fill="${nCol}" stroke="#111" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${isCu?13:16}" font-weight="900" fill="#fff">${nSym}</text>`).join('') + '</g>';
       }
       body = `
         ${liq}
@@ -1154,7 +1401,18 @@ C['conduct-test'] = el => {
     }
 
     const bannerBg = s.on ? '#edf7ee' : '#fdf0f2', bannerBd = s.on ? '#1b5e20' : '#c8001e';
+    const animCss = `<style>
+      .${uid}-pos{animation:${uid}p 1.8s ease-in-out infinite alternate}
+      .${uid}-neg{animation:${uid}n 1.8s ease-in-out infinite alternate}
+      .${uid}-el{animation:${uid}e 1.5s ease-in-out infinite alternate}
+      .${uid}-flow{stroke-dasharray:14 18;animation:${uid}w 1.1s linear infinite}
+      @keyframes ${uid}p{from{transform:translateX(-10px)}to{transform:translateX(14px)}}
+      @keyframes ${uid}n{from{transform:translateX(10px)}to{transform:translateX(-14px)}}
+      @keyframes ${uid}e{from{transform:translateX(12px)}to{transform:translateX(-14px)}}
+      @keyframes ${uid}w{from{stroke-dashoffset:0}to{stroke-dashoffset:-32}}
+    </style>`;
     $('.ct-svg', el).innerHTML = `<svg viewBox="0 0 800 446" style="width:100%;height:100%;display:block" role="img" aria-label="Conductivity test for ${s.label}: ${s.on?'conducts':'does not conduct'}" font-family="Barlow,Arial,sans-serif">
+      ${animCss}
       <defs>
         <marker id="${uid}p" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${s.mode==='ions_cu'?'#0277bd':'#7e57c2'}"/></marker>
         <marker id="${uid}n" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${s.mode==='ions_cu'?'#ef6c00':'#2e7d32'}"/></marker>
@@ -1162,6 +1420,7 @@ C['conduct-test'] = el => {
       </defs>
       <!-- Closed circuit wires: left electrode x=180, right electrode x=600 -->
       <path d="M180 ${s.mode==='graphite'?218:160} V64 H322 M376 64 H458 M524 64 H600 V84 M600 144 V${s.mode==='graphite'?218:160}" fill="none" stroke="${wireCol}" stroke-width="6.5" stroke-linejoin="round"/>
+      ${s.on ? `<path class="${uid}-flow" d="M180 ${s.mode==='graphite'?218:160} V64 H322 M376 64 H458 M524 64 H600 V84 M600 144 V${s.mode==='graphite'?218:160}" fill="none" stroke="#81c784" stroke-width="3.5" stroke-linejoin="round"/>` : ''}
       <!-- DC Battery -->
       <line x1="322" y1="34" x2="322" y2="94" stroke="#111" stroke-width="6"/>
       <line x1="340" y1="48" x2="340" y2="80" stroke="#111" stroke-width="11"/>

@@ -47,6 +47,20 @@
       "summary": "Visual-coherent Bio 2c particle lab: live colliding enzymes (#2b8a6e -> #ef5350 denatured) and substrates (#f39c12), Temperature & pH sliders (Amylase pH 7, Pepsin pH 2, Lipase pH 8), irreversible heat denaturation demo, live Rate graphs, and interactive iodine spotting-tile practical."
     },
     {
+      "id": "osmosis-lab",
+      "title": "Osmosis, Diffusion & SA:V Lab",
+      "subject": "biology",
+      "url": "/interactive/osmosis-lab/",
+      "spec": ["B2.15", "B2.16", "B2.17"],
+      "status": "staging",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Visual-coherent Bio 2d lab: animated semi-permeable membrane (Diffusion, Osmosis water-only, Active Transport + ATP toggle), live Plant (turgid/flaccid/plasmolysed) vs Animal cell sucrose slider, interactive potato-cylinder % mass-change practical & 0%-crossing graph, and 1–5 cm pink agar cube SA:V diffusion practical."
+    },
+    {
       "id": "food-webs",
       "title": "Food Webs — IGCSE Ecology",
       "subject": "biology",
@@ -145,6 +159,20 @@
       "summary": "Group 7 trends and halogen displacement virtual practical."
     },
     {
+      "id": "carbon-allotropes",
+      "title": "3D Carbon Allotropes Explorer (Diamond, Graphite & C60)",
+      "subject": "chemistry",
+      "url": "/interactive/carbon-allotropes/",
+      "spec": ["C1.49", "C1.50", "C1.51"],
+      "status": "staging",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Drag-to-rotate 3D models of tetrahedral Diamond (4 bonds/C), layered Graphite (3 bonds/C + Slide layers animation + delocalised e-), and 60-atom C60 fullerene sharing the single chem.js carbon-trio engine, with property comparison and 3 IGCSE exam-trap checks."
+    },
+    {
       "id": "solar-system",
       "title": "3D Solar System Simulation",
       "subject": "physics",
@@ -157,6 +185,20 @@
       "touchReady": true,
       "issues": [],
       "summary": "WebGL Three.js Solar System with local NASA/Solar System Scope textures, 1:1 True Scale checkbox, 12 moons, ISS artificial satellite, Asteroid/Kuiper belts, 3 Keplerian comets, W=mg & v=2pi*r/T fact files, Beyond IGCSE tabs, and P8.4 force/velocity vector toggle."
+    },
+    {
+      "id": "star-lifecycle",
+      "title": "Star Mass & Life-Cycle Lab",
+      "subject": "physics",
+      "url": "/interactive/star-lifecycle/",
+      "spec": ["P8.7", "P8.8", "P8.9", "P8.10"],
+      "status": "staging",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Visual-coherent Physics 8 stellar evolution lab with Initial Mass (0.5–25 M_sun) and Age (0–100%) sliders + Play button, animated Nebula -> Protostar -> Main sequence (with balanced gravity/fusion pressure arrows) -> Red giant/supergiant -> White dwarf / Supernova -> Neutron star or Black hole, live colour-temp bar, and 3 exam-trap checks."
     },
     {
       "id": "waves",
@@ -272,14 +314,15 @@
     }
   ],
   "lessonWidgets": [
-    { "comp": "ion-conduction", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "sim", "status": "upgrade", "notes": "Animated solid/molten/aq conduction canvas; ions pile up at walls, no wire electron flow, no IntersectionObserver, flipped polarity vs conduct-test. Unify with conduct-test." },
-    { "comp": "conduct-test", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f", "C1g"], "type": "explorer", "status": "upgrade", "notes": "8-substance circuit tester including graphite exception; currently static SVG with flipped polarity vs ion-conduction. Unify & animate." },
+    { "comp": "ion-conduction", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "sim", "status": "strong", "notes": "Animated solid/molten/aq conduction canvas; polarity aligned with conduct-test (+ left, - right), smooth ion recycling, animated wire electrons, and IntersectionObserver." },
+    { "comp": "conduct-test", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f", "C1g"], "type": "sim", "status": "strong", "notes": "8-substance circuit tester including graphite exception; fixed graphite e- flow towards (+), animated ion/electron drift & closed-wire current flow." },
     { "comp": "state-change", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "sim", "status": "strong", "notes": "Benchmark beaker + thermometer + Bunsen flame + bubbles particle sim." },
     { "comp": "particles", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "sim", "status": "strong", "notes": "Solid/liquid/gas live particle box with state-change arrows." },
-    { "comp": "diffusion-tube", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "sim", "status": "upgrade", "notes": "NH3 vs HCl white-ring tube (v proportional to 1/sqrt(Mr)); add Temperature slider." },
-    { "comp": "bromine-jar", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "sim", "status": "upgrade", "notes": "Gas diffusion jar; add Temperature slider & IntersectionObserver." },
+    { "comp": "diffusion-tube", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "sim", "status": "strong", "notes": "NH3 vs HCl white-ring tube (v proportional to 1/sqrt(Mr)) with Cold/Room/Warm toggle and IntersectionObserver." },
+    { "comp": "bromine-jar", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "sim", "status": "strong", "notes": "Gas diffusion jar with realistic slower Br2 vs faster air speed, Cold/Room/Warm toggle, and IntersectionObserver." },
     { "comp": "nacl-lattice", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "sim", "status": "strong", "notes": "Interactive drag-to-rotate 3D perspective NaCl cube with Front face & Spin controls." },
     { "comp": "crystal-trio", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "sim", "status": "strong", "notes": "Beyond-IGCSE 3D rotatable CsCl, CaF2 & ZnS ionic crystal lattice comparison." },
+    { "comp": "carbon-trio", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1g"], "type": "sim", "status": "strong", "notes": "Interactive 3D rotatable Diamond (4 bonds/C), Graphite (3 bonds/C + Slide layers + delocalised e-), and 60-atom C60 fullerene." },
     { "comp": "poly-ions", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "diagram", "status": "strong", "notes": "3D CPK ball-and-stick illustrations for OH-, NO3-, CO3^2-, SO4^2-, NH4+." },
     { "comp": "formula-builder", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "explorer", "status": "strong", "notes": "Interactive cation/anion charge balancer with built-in test-me quiz." },
     { "comp": "ionic-explorer", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "explorer", "status": "strong", "notes": "Step-by-step electron transfer (Atoms -> Ions) across 11 ionic compounds." },
@@ -298,11 +341,11 @@
       "phase": 1,
       "priority": "high",
       "subject": "chemistry",
-      "title": "Unified Animated Conductivity Tester (chem.js)",
+      "title": "Animated Conductivity & Graphite Fix (chem.js)",
       "spec": ["C1f", "C1g"],
-      "status": "planned",
+      "status": "built-staging",
       "inspiredBy": ["PhET Sugar & Salt Solutions", "JavaLab Ion Migration"],
-      "mechanic": "Merge ion-conduction & conduct-test into one animated widget: consistent battery polarity, flowing wire electrons, mobile ions + heat-to-melt switch, graphite delocalised e- flow, IntersectionObserver."
+      "mechanic": "Fixed backwards graphite e- flow in conduct-test, aligned ion-conduction polarity (+ left, - right), recycled ions to prevent wall pile-up, added wire current flow and IntersectionObserver."
     },
     {
       "id": "fix-site-hygiene",
@@ -310,10 +353,10 @@
       "priority": "high",
       "subject": "all",
       "title": "Quick Interactive Hygiene Fixes",
-      "spec": ["P1-P8", "C1a"],
+      "spec": ["P1-P8"],
       "status": "planned",
       "inspiredBy": [],
-      "mechanic": "Add /js/home-link.js to physics-long-answer; add Temperature sliders to diffusion-tube & bromine-jar; retire interactive/organisms/ pending approval."
+      "mechanic": "Add /js/home-link.js to physics-long-answer; retire interactive/organisms/ only if approved later."
     },
     {
       "id": "upgrade-genetics",
@@ -343,11 +386,12 @@
       "phase": 2,
       "priority": "high",
       "subject": "biology",
-      "title": "Osmosis, Diffusion & Active Transport Lab",
+      "title": "Osmosis, Diffusion & SA:V Lab",
       "spec": ["B2d", "B2.15", "B2.16", "B2.17"],
-      "status": "planned",
+      "status": "built-staging",
+      "url": "/interactive/osmosis-lab/",
       "inspiredBy": ["PhET Membrane Transport", "JavaLab Osmosis"],
-      "mechanic": "Live semi-permeable membrane with solute/water sliders, net-movement arrows, virtual potato-cylinder % mass-change practical + graph, and Plant (turgid/flaccid/plasmolysed) vs Animal cell response."
+      "mechanic": "Bio 2d-coherent live semi-permeable membrane (Diffusion, Osmosis, Active Transport + ATP toggle), Plant vs Animal cell response, interactive potato-cylinder % mass-change practical + graph, and 1–5 cm agar cube SA:V practical."
     },
     {
       "id": "photosynthesis-lab",
