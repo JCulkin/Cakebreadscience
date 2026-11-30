@@ -212,7 +212,7 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
   try {
     DATA = await (await fetch('/printables/worksheets/diff/data.json', { cache: 'no-store' })).json();
   } catch (e) {
-    document.getElementById('sheetList').innerHTML = '<p>Could not load diff data (<code>data.json</code>). Run <code>python tools/printables/worksheets/build_diff.py</code>.</p>';
+    document.getElementById('sheetList').innerHTML = '<p>Could not load diff data (<code>data.json</code>). Run <code>python tools/worksheets/build_diff.py</code>.</p>';
     return;
   }
 

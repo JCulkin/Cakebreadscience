@@ -9,24 +9,24 @@ description: Printable worksheets and booklets (printables/worksheets/, printabl
 ## Role in the site learning strategy & research principles
 - Own **Layer 4 (written exam practice — assembling recalled facts into coherent 2–6 mark answers)**, grounded in **Faded Worked-Example Scaffolding** (Sweller; Pearson & Gallagher: worked first rows, word banks on KS3/SA, progressive ramp `recall → single-step → multi-step → unfamiliar`) and **Attempt-First Self-Explanation** (students write answers first, then mark in another colour pen using the mark scheme).
 - **Three distinct Layer-4 formats (do not blur them):**
-  - **Worksheets (`worksheets/`, 2–4 sides):** Single-lesson / sub-topic scaffolded classwork & homework (KS3 + KS4 + Single Award twins), used *during* a topic right after a projector lesson.
-  - **Topic Booklets (`booklets/<subject>/<slug>.html` + `…_ms.html`, 10–14 pages):** Whole-topic printed workbooks (class packs, cover work, pre-exam paper revision) with compact `Key ideas` refreshers fading into unguided `★ Exam-style` synthesis. Cover must carry `.cv-title` + `.cv-sub` starting with `Spec X.Y–Z.W` so `node tools/spec/build_index.js` indexes them onto Spec Trackers and Study Guides automatically. Load `booklets/assets/booklet.js` + `/js/home-link.js`; list on `booklets/index.html`.
+  - **Worksheets (`printables/worksheets/`, 2–4 sides):** Single-lesson / sub-topic scaffolded classwork & homework (KS3 + KS4 + Single Award twins), used *during* a topic right after a projector lesson.
+  - **Topic Booklets (`printables/booklets/<subject>/<slug>.html` + `…_ms.html`, 10–14 pages):** Whole-topic printed workbooks (class packs, cover work, pre-exam paper revision) with compact `Key ideas` refreshers fading into unguided `★ Exam-style` synthesis. Cover must carry `.cv-title` + `.cv-sub` starting with `Spec X.Y–Z.W` so `node tools/spec/build_index.js` indexes them onto Spec Trackers and Study Guides automatically. Load `/printables/booklets/assets/booklet.js` + `/js/home-link.js`; list on `printables/booklets/index.html`.
   - **6-Marker Long-Answer Booklets (`interactive/physics-long-answer/`):** Extended 4–6 mark exam technique with online **black-then-purple** self-marking and a `learned.html` gap bank (also printable).
 - **Concrete research checklist for every worksheet + mark scheme:**
   - **Worked example + fading:** worked first row (`.ex` italic blue) on KS3/SA/drill tables; worked model or scaffolded starter before unguided KS4 explanations/calculations.
   - **Refutation:** at least one *"Spot the mistake" / "A student wrote… explain why this is wrong"* (KS4) or guided T/F-and-fix / circle-the-correction check (KS3/SA) targeting a real IGCSE misconception.
   - **Examiner Key Words (`/js/key-words.js`):** reinforce the exact mark-earning terms for the sheet's spec points; avoid banned/vague exam phrasing (`amount of` for measurable quantities, `reliable` alone, `germs`, `enzymes are killed` outside refutation).
   - **Attempt-first self-marking (mark schemes):** `.howto` banner at the top (*mark in a different colour, add missing key words*), explicit bulleted credit points with **bolded key words** on extended answers, and **≥2 targeted `.tip` misconception notes** explaining *why* common slips lose marks.
-  - **Cross-layer glue (screen-only):** `worksheets/science.html` links to Topic Booklets and 6-Marker Booklets; individual sheets inject screen-only (`@media print { display: none }`) Flashcards / Practice / Revision Notes links via `worksheets/sheet-links.js`.
+  - **Cross-layer glue (screen-only):** `printables/worksheets/science.html` links to Topic Booklets and 6-Marker Booklets; individual sheets inject screen-only (`@media print { display: none }`) Flashcards / Practice / Revision Notes links via `/printables/worksheets/sheet-links.js`.
 
 ## Products
 - **Worksheet** (KS4 and KS3 sets) and **Booklet** (whole topic, 10–14 pages). Built in teaching order
   (the user keeps a log of what each group has been taught in his Claude project; ask him if unsure).
 - Multiple worksheets can cover the same spec point (numbered in sequence, e.g. `3b2` + `3b3`, `1` + `1b`). No separate "Challenge" tier;
   genuinely hard sheets carry a **`★ Harder`** marker on the sheet header and `science.html` (greyscale-safe, matching the question bank's `★`).
-- Home page `worksheets/science.html` (3 columns, KS4 and KS3 lists, defaults to the signed-in student's year; `#ks3` / `#ks4` wins;
-  course-aware: Single Award students see their versions; admins see everything with a "view as" switch). Old sheets: `worksheets/archive.html`.
-- Files: `worksheets/<subject>/ks4|ks3/<code>_<name>.html` + `…_ms.html` flowing mark scheme; `_sa` (Single Award) twins alongside in `ks4/`.
+- Home page `printables/worksheets/science.html` (3 columns, KS4 and KS3 lists, defaults to the signed-in student's year; `#ks3` / `#ks4` wins;
+  course-aware: Single Award students see their versions; admins see everything with a "view as" switch). Unified hub: `printables/index.html`. Old sheets: `printables/worksheets/archive.html`.
+- Files: `printables/worksheets/<subject>/ks4|ks3/<code>_<name>.html` + `…_ms.html` flowing mark scheme; `_sa` (Single Award) twins alongside in `ks4/`.
   The home page was generated by Claude's builder (`home.js`, private) — hand edits are fine but say so in the commit.
 
 ## Codes (user, 20 Nov 2026) — no hyphens
@@ -49,7 +49,7 @@ description: Printable worksheets and booklets (printables/worksheets/, printabl
 - Limiting reactants and the Avogadro constant are not in the Double Award spec.
 - KS3 leaves out: physics 1.10, 3.18, 3.19, 3.22, 4.14 calc, 5.7, 5.19, 5.21, 5.22, 7.7, 7.8, 8.6, standard form; chemistry 1.17, 1e2–1e5,
   electron part of 2.20, 2.35–2.36, 3.3–3.4, 4.5; biology SA:V calcs (2.16), symbol equations (2.19, 2.37), 2.89, 3.9, 3.30, 5.8, 5.12–5.14.
-- Code-drawn diagrams can come from `breadventure/diagrams.js` and `interactive/cell-game/cells.js`.
+- Code-drawn diagrams can come from `/js/diagrams.js` and `/js/cells.js`.
 
 ## Single Award (KS4 only)
 - No tags scattered through a sheet. **One Double-Award-only section → move it to the end** with `<span class="da">Double Award only</span>`.
@@ -61,13 +61,13 @@ description: Printable worksheets and booklets (printables/worksheets/, printabl
 ## Under review
 - Every new or changed sheet shows an **"Under review"** chip until the user approves it, and stays noindex/out of the sitemap while under review.
   He reviews in Admin → Review → Worksheets (fingerprint of visible text + images + mark scheme).
-- When he approves a sheet (or asks for an edit to a checked one): `node tools/review/keep.js w <path under worksheets/> --why "…"`,
+- When he approves a sheet (or asks for an edit to a checked one): `node tools/review/keep.js w <path under printables/worksheets/> --why "…"`,
   commit `admin/review-approved.json`, and remove that sheet's "Under review" chip. Your own changes are not kept.
-- **Staging Worksheet Comparer (`/printables/worksheets/diff/`):** whenever you add or edit any worksheet or mark scheme, run `python tools/printables/worksheets/build_diff.py --base <commit-before-prompt> --label "before last prompt"` and commit `worksheets/diff/data.json` + `worksheets/diff/base-assets/`.
+- **Staging Worksheet Comparer (`/printables/worksheets/diff/`):** whenever you add or edit any worksheet or mark scheme, run `python tools/worksheets/build_diff.py --base <commit-before-prompt> --label "before last prompt"` and commit `printables/worksheets/diff/data.json` + `printables/worksheets/diff/base-assets/`.
 - Changelog line under `## [Unreleased]` → Added / Changed.
 
 ## Visual & Icon Design Principles (Monoline SVG System)
-Applies to all worksheets, booklets, covers, hub banners, and shared icons (`img/icons/`, `booklets/assets/covers/`):
+Applies to all worksheets, booklets, covers, hub banners, and shared icons (`img/icons/`, `printables/booklets/assets/covers/`):
 - **Strictly within Edexcel IGCSE Double Award (`4SD0`):** every scientific motif must depict real, accurate Double Award science. Never use A-level motifs (e.g. aromatic benzene rings), Separate-only structures (e.g. DNA double-helix base-pair ladders — use plant cell `B2.2`, leaf `B2.18`, or 2×2 Punnett square `B3.22`), pop-culture clichés (tilted Rutherford oval orbits — use concentric circular shells `C1.15/P7.2`, prism refraction `P3.17`, transverse waves `P3.2`, or star + planet/comet orbits `P8.5`), or mismatched electron counts.
 - **Mayer's Coherence Principle (no seductive details):** graphics must signal structure or teach, never clutter. Keep printable worksheets quiet — one compact `7.5 mm` subject emblem in the header and a monochrome warning triangle on mark-scheme tips, with zero decorative watermarks behind questions.
 - **Consistent monoline SVG grids:** use pure rounded monoline line art (`fill="none"`, `stroke-linecap="round"`, `stroke-linejoin="round"`, zero gradients, zero OS emojis). Stick to two pixel-snapped grids: `24×24` (`2px` stroke, `2px` padding) for UI/cue icons, and `32×32` (`2.2px` stroke, `3px` padding) for subject emblems, optically balanced so circles/triangles match square visual weight.

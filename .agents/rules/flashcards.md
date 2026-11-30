@@ -34,4 +34,4 @@ description: Flashcards (Flashcards/) and Examiner Key Words (js/key-words.js) â
 
 ## Checks & rebuilds
 - After changing any card's `spec` tag or adding/removing cards: regenerate `quiz/cards.js` (`CARD_COUNTS`), update `Flashcards/data/index.json` counts, and run `node tools/spec/build_index.js`.
-- Syntax-check inline JS in `Flashcards/index.html`, run `python tools/test/links.py .`, and check 390 px phone layout.
+- Run `node --check Flashcards/flashcards.js`, `python tools/test/links.py .`, and check 390 px phone layout. (Raw `.apkg` exports were removed from the repo once backed up off-repo; `Flashcards/data/*.json` is the live source of truth.)

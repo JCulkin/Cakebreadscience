@@ -46,7 +46,7 @@
 - **Rebuild staging review diffs:**
   ```bash
   python tools/lessons/build_diff.py
-  python tools/printables/worksheets/build_diff.py
+  python tools/worksheets/build_diff.py
   python tools/staging/build_review_hub.py
   ```
 

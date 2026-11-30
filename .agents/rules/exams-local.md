@@ -9,7 +9,7 @@ description: The teacher's private exam question bank and exam builder (past-pap
   finished PDFs, `Sources\` his ExamWizard PDFs (read-only), `_system (don't edit)\exam-bank-data.tar.gz` = the tool (`examtool/`: Python
   extraction with PyMuPDF/tesseract, a node renderer to .docx/PDF, `bank/bank.json`, `log/exams_given.json`).
 - **Nothing from it goes into this repo, the website or anything published** (Pearson copyright). It may *read* this repo
-  (`spec.js`, `course.js`, `key-words.js`, `diagrams.js`, `questions.js`) but never push.
+  (`/js/spec.js`, `/js/course.js`, `/js/key-words.js`, `/js/diagrams.js`, `/quiz/questions*.js`) but never push.
 - Naming (project instruction): "Term 3 - KS4 - Science depth - Energy and electromagnetism" (+ " - Revision practice"; KS4 adds
   " (Double Award)" / " (Single Award)"). If term, KS3/KS4 or breadth/depth isn't given, ask.
 - The user's checklist for every set: a **real test** (cover page "B": black banner "2026/27 TERM 1 · TEST · …", dotted Name and Date, marks/time,

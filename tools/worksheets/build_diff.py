@@ -7,8 +7,8 @@ _ms.html mark schemes, excluding interactive/physics-long-answer) — against a 
 slips past the PRINTABLES tab of /staging-review/.
 
 Usage:
-  python tools/printables/worksheets/build_diff.py
-  python tools/printables/worksheets/build_diff.py --base <commit> --label "before last prompt"
+  python tools/worksheets/build_diff.py
+  python tools/worksheets/build_diff.py --base <commit> --label "before last prompt"
 """
 import argparse
 import json

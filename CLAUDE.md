@@ -15,3 +15,13 @@ rule changes under "For main" in their doc.
 `git log -- <file>` for edits made since your last build, and keep them.
 Never commit past-paper questions, mark schemes or their images: this repo is public (see notes-shared).
 The exam question bank tool (notes-exams.md) is local-only and never works in this repo.
+
+## Current top-level folder structure (post-v6)
+- `lessons/` — Class Slides (`deck.html`) + Revision Notes (`index.html`) (moved from `interactive/lessons/`; 301 redirect in `netlify.toml`)
+- `printables/` — unified `index.html`, `worksheets/` (from `worksheets/`), and `booklets/` (from `booklets/`); 301 redirects in `netlify.toml`
+- `quiz/` — Exam Qs question bank (`questions.js` + `questions-{bio,chem,phys}.js`), `gens.js`, `cards.js`, `practice.html`, `quiz.html`/`quiz.js`, `reports.html`, `diagram-lab.html`
+- `breadventure/` — Breadventure Land game mechanics & visuals ONLY (`index.html`, `adventurer-*`, `bland.js`, `questing-engine.js`, `misconceptions.js`; never edits `/quiz/` questions)
+- `interactive/` — standalone subject games & simulations only (`Elevenstudents/` is a frozen legacy archive)
+- `js/` — single source of truth for shared libraries (`spec.js`, `diagrams.js`, `cells.js`, `diagq.js`, `cbs-ui.js`, `key-words.js`, `firebase-config.js`, etc.; zero duplicates)
+- `Flashcards/` — split into `index.html`, `flashcards.css`, `flashcards.js` (`.apkg` exports removed; `data/*.json` is live source)
+- `admin/` — split into `index.html`, `admin.css`, and 6 modular tab scripts (`admin-core/students/map/backup/teaching/radar.js`)

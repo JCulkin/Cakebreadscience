@@ -22,7 +22,7 @@ description: Games and interactives (interactive/cell-game, elements-game, typin
   (`elements20HighScores`, `typingHighScores`) are read-only history: never delete them. A new board path needs a Firebase rule from the user if `gameScores` doesn't use a `$board` wildcard.
 
 ## The games
-- **What The Cell** `/interactive/cell-game/`: `cells.js` = seeded SVG cell engine (also used by lessons, worksheets and the question bank —
+- **What The Cell** `/interactive/cell-game/`: uses the shared `/js/cells.js` seeded SVG cell engine (also used by lessons, printables and the question bank —
   change carefully), 9 rounds, team mode with steals, 108 Wikimedia micrographs with credits (`img/wiki/photos.js`, `credits.html`).
   Only spec 2.2 structures + plasmid / circular chromosome are named.
 - **Elements 1–20** `/interactive/elements-game/`: spec C1.14–1.24, 1.37–1.38; table design "D" (user's); solo and team modes.
