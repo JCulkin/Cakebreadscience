@@ -70,5 +70,4 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
 - `worksheets.md` — Worksheets, Topic Booklets & 6-Markers (codes, KS3/KS4, SA twins, print/greyscale).
 - `admin-and-students.md` — Admin console, Review portal, Study Guides, set work, `To do`, auth gate, shared scripts.
 - `games.md` — Topic interactives, leaderboards, game gate, `Elevenstudents/`.
-- `recipes.md` — Personal recipe notebook (`/recipes.html`): **NOT part of Cakebread Science — ignore in all site plans, audits, navigation, and changelogs unless the user explicitly asks about recipes.**
 - `exams-local.md` — Local-only private past-paper tool (never in repo).
