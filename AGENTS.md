@@ -17,7 +17,7 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
 5. **Hubs & Topic Interactives (`today/`, `guide/`, `specifications/`, `interactive/*`) — Route & Calibrate:** Spec Trackers pair self-rated confidence vs. 2-day proof (`Check these` fights the Illusion of Competence); `To do` & Study Guides route across all 4 layers; `/js/key-words.js` is the single vocabulary source; curriculum interactives build visual/symbolic fluency to free working memory. (`admin-and-students.md`, `games.md`.)
 
 ## Hard rules (never break these)
-1. **Never push or merge to `main`.** Work on `staging` only (`main` costs 15 Netlify credits/deploy, 300/month, renews 29th). **Only the dedicated Antigravity release chat** (`Cakebread Science - Release (staging -> main)`) may merge `staging` → `main` when the user says **"release"** / **"publish to main"** (`release.md`).
+1. **Never push or merge to `main`.** Work on `staging` only (`main` costs 15 Netlify credits/deploy, 300/month, renews 29th). **Only the `MAIN` chat** may merge `staging` → `main` when the user says **"release"** / **"publish to main"** (`release.md`).
 2. **Never commit Pearson past-paper material** (real exam questions, mark schemes, diagrams or scans — repo is public). Original questions *in the style of* past papers are fine. (Local exam tool: `exams-local.md`.)
 3. **Question & flashcard IDs are permanent** (`P3.5-03`, `C1.46-d1`, Anki timestamps): progress saves against them. Fix wording in place; never renumber, reuse or delete.
 4. **The user reviews everything.** Never mark content checked yourself unless he asks.

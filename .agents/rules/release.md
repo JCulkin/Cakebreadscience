@@ -4,11 +4,11 @@ description: Release checklist for merging staging into main (publishing the sit
 ---
 # Releasing staging → main
 
-**Release-chat only:** Only the dedicated Antigravity release chat (`Cakebread Science - Release (staging -> main)`) may merge
+**Release-chat only:** Only the **MAIN** chat may merge
 `staging` → `main` or trigger a production deploy, and only when the user says **"release" / "publish to main"**. All other chats
-must stop at `staging` and direct the user to the release chat to publish. Each production deploy costs 15 Netlify credits (300 a month,
+must stop at `staging` and direct the user to the **MAIN** chat to publish. Each production deploy costs 15 Netlify credits (300 a month,
 renewing on the 29th); previews are free. Versions: major = platform change, minor = new feature, patch = fixes/content.
-Last release: **v5.1.0 "Worksheets, study guides and the Review portal"** (23 Nov 2026, PR #7). Next PR: #8.
+Last release: **v6.0.0 "Student Home, Split Lessons, Synthetic Exam Bank & Review Hub"** (30 Nov 2026, PR #8). Next PR: #9.
 
 1. `git fetch origin`; list commits since the last release (`git log origin/main..origin/staging`).
 2. **Database paths:** `git diff origin/main..origin/staging | grep -oE "\.ref\(['\`][^'\`]+|collection\(['\"][a-zA-Z]+"` and compare
@@ -23,8 +23,7 @@ Last release: **v5.1.0 "Worksheets, study guides and the Review portal"** (23 No
    `python tools/test/homelinks.py . changed.txt` (admin pages and Flashcards are expected flags when Firebase is blocked).
 7. Sitemap/noindex: approved live pages in `sitemap.xml`; drafts and "Under review" worksheets stay noindex; archived worksheets out.
 8. Changelog & rule hygiene: in `admin/VERSION_HISTORY.md` tidy `## [Unreleased]` (duplicates, missing commits) and rename it `## [x.y.z] - date`;
-   README "Recent updates"; homepage footer version (`index.html`); if students get news, update `/js/whats-new.js` ITEMS and bump
-   its storage key (e.g. `cbs.whatsnew.v51` → `v52`); remove released items' cards from `test.html`. Confirm `AGENTS.md` is under 15 KB and prune any retired/legacy rules in `.agents/rules/`.
+   README "Recent updates"; homepage footer version (`index.html`); if students need a dismiss-once announcement, trigger `CBSAnnounce.show(...)` via `/js/whats-new.js` with a fresh storage key; remove released items' cards from `test.html`. Confirm `AGENTS.md` is under 15 KB and prune any retired/legacy rules in `.agents/rules/`.
 9. Check nothing was pushed since your checks (PR head = the SHA you checked). Rename the PR to the version and merge **pinned to that SHA**:
    `gh api repos/JCulkin/Cakebreadscience/pulls/<n>/merge -X PUT -f sha=<sha> -f merge_method=merge`
    (`gh pr list` may fail; use `gh api "repos/JCulkin/Cakebreadscience/pulls?state=open"`).
