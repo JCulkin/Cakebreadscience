@@ -247,56 +247,76 @@ C['formula-builder'] = el => {
   $('.quiz',el).onclick=quiz; draw();
 };
 
-/* ====================== giant ionic lattice ====================== */
+/* ====================== giant ionic lattice (interactive 3D rotatable) ====================== */
 C['nacl-lattice'] = el => {
-  const n=+(el.dataset.n||3), s=118, half=(n-1)/2, uid='lat'+(uidN++);
-  // True 3D rotated perspective (yaw 37 deg, pitch 22 deg) so NO lattice nodes collide in 2D
-  const a=37*Math.PI/180, b=22*Math.PI/180;
-  const ca=Math.cos(a), sa=Math.sin(a), cb=Math.cos(b), sb=Math.sin(b);
-  const proj=(x,y,z)=>{
-    const cx=x-half, cy=y-half, cz=z-half;
-    const x1=cx*ca+cz*sa, z1=-cx*sa+cz*ca;
-    const y2=cy*cb-z1*sb, z2=cy*sb+z1*cb;
-    const persp=7.2/(7.2-z2);
-    return {x:x1*s*persp, y:-y2*s*persp, z:z2, p:persp};
-  };
-  const items=[];
-  for(let y=0;y<n;y++) for(let z=0;z<n;z++) for(let x=0;x<n;x++){
-    const pt=proj(x,y,z), na=(x+y+z)%2===0;
-    items.push({kind:'ball', z:pt.z, pt, na});
-    const addEdge=(nx,ny,nz)=>{
-      const q=proj(nx,ny,nz);
-      items.push({kind:'edge', z:(pt.z+q.z)/2 - 0.05, a:pt, b:q});
-    };
-    if(x<n-1) addEdge(x+1,y,z);
-    if(y<n-1) addEdge(x,y+1,z);
-    if(z<n-1) addEdge(x,y,z+1);
-  }
-  // Painter's algorithm: draw back-to-front (smaller z first)
-  items.sort((u,v)=>u.z-v.z);
-  const zMin=Math.min(...items.map(i=>i.z)), zMax=Math.max(...items.map(i=>i.z));
-  const depthOf=z=>(z-zMin)/((zMax-zMin)||1); // 0=back, 1=front
-  let body='';
-  items.forEach(it=>{
-    const d=depthOf(it.z);
-    if(it.kind==='edge'){
-      const op=(0.32+0.62*d).toFixed(2), sw=(1.7+1.5*d).toFixed(1);
-      body+=`<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#475569" stroke-opacity="${op}" stroke-width="${sw}" stroke-linecap="round"/>`;
-    } else {
-      const r=(it.na?13.5:18.5)*it.pt.p;
-      const op=(0.74+0.26*d).toFixed(2);
-      const fs=(it.na?16:20)*it.pt.p;
-      body+=`<g opacity="${op}"><circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${it.na?'na':'cl'})" stroke="#111" stroke-width="${(1.4+0.7*d).toFixed(1)}"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+fs*0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="900" fill="#fff" font-family="Barlow,Arial,sans-serif">${it.na?'+':'−'}</text></g>`;
-    }
-  });
-  const balls=items.filter(i=>i.kind==='ball');
-  const xs=balls.map(i=>i.pt.x), ys=balls.map(i=>i.pt.y);
-  const minX=Math.min(...xs)-32, maxX=Math.max(...xs)+32, minY=Math.min(...ys)-32, maxY=Math.max(...ys)+32;
-  const legY=maxY+24, midX=(minX+maxX)/2;
-  const vb=[minX, minY, maxX-minX, (legY+22)-minY];
+  const n=+(el.dataset.n||3), s=118, half=(n-1)/2, uid='lat'+(uidN++), deck=isDeck(el);
+  let yaw=37*Math.PI/180, pitch=22*Math.PI/180, spinning=false, dragging=false, lx=0, ly=0;
+  el.classList.add('nonav');
+  el.style.cssText+='display:flex;flex-direction:column;align-items:center;gap:'+(deck?'10px':'6px')+';width:100%';
+  const bStyle=deck
+    ?'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:8px 16px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    :'font:700 13.5px/1.15 Barlow,Arial,sans-serif;padding:4px 10px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+  el.innerHTML=`<div class="lat-stage" style="width:100%;cursor:grab;touch-action:none;user-select:none"></div>`
+    +`<div class="lat-bar" style="display:flex;flex-wrap:wrap;gap:${deck?10:6}px;align-items:center;justify-content:center">`
+    +`<span style="font:700 ${deck?28:13}px 'Barlow',Arial,sans-serif;color:#555;margin-right:4px">${deck?'↔ Drag':'↔ Drag to rotate'}</span>`
+    +`<button type="button" class="lat-b" data-v="3d" style="${bStyle}">3D view</button>`
+    +`<button type="button" class="lat-b" data-v="front" style="${bStyle}">Front face</button>`
+    +`<button type="button" class="lat-b lat-spin" data-v="spin" style="${bStyle}">↻ Spin</button>`
+    +`</div>`;
+  const stage=$('.lat-stage',el), spinBtn=$('.lat-spin',el);
+  const RMAX=248; // fixed viewport radius so cube never jumps/scales while rotating
   const defs=`<defs><radialGradient id="${uid}-na" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="48%" stop-color="#9333ea"/><stop offset="100%" stop-color="#4c1d95"/></radialGradient><radialGradient id="${uid}-cl" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="48%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></radialGradient></defs>`;
-  const leg=`<g font-family="Barlow,Arial,sans-serif" font-size="16" font-weight="800" fill="#111"><circle cx="${(midX-98).toFixed(1)}" cy="${legY.toFixed(1)}" r="10" fill="url(#${uid}-na)" stroke="#111" stroke-width="1.5"/><text x="${(midX-98).toFixed(1)}" y="${(legY+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">+</text><text x="${(midX-81).toFixed(1)}" y="${(legY+5.5).toFixed(1)}">Na⁺ ion</text><circle cx="${(midX+22).toFixed(1)}" cy="${legY.toFixed(1)}" r="12" fill="url(#${uid}-cl)" stroke="#111" stroke-width="1.5"/><text x="${(midX+22).toFixed(1)}" y="${(legY+5.5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">−</text><text x="${(midX+41).toFixed(1)}" y="${(legY+5.5).toFixed(1)}">Cl⁻ ion</text></g>`;
-  el.innerHTML=`<svg ${isDeck(el)?'':'style="max-height:380px;width:100%;display:block"'} viewBox="${vb.map(v=>v.toFixed(1)).join(' ')}" role="img" aria-label="3D giant ionic lattice of sodium chloride: alternating positive purple sodium ions and negative green chloride ions arranged in a regular cube">${defs}${body}${leg}</svg>`;
+  const legY=RMAX+14;
+  const leg=`<g font-family="Barlow,Arial,sans-serif" font-size="${deck?21:16}" font-weight="800" fill="#111"><circle cx="-106" cy="${legY}" r="${deck?12:10}" fill="url(#${uid}-na)" stroke="#111" stroke-width="1.5"/><text x="-106" y="${legY+(deck?6:5)}" text-anchor="middle" font-size="${deck?16:13}" font-weight="900" fill="#fff">+</text><text x="-87" y="${legY+(deck?7:5.5)}">Na⁺ ion</text><circle cx="24" cy="${legY}" r="${deck?14.5:12}" fill="url(#${uid}-cl)" stroke="#111" stroke-width="1.5"/><text x="24" y="${legY+(deck?7:5.5)}" text-anchor="middle" font-size="${deck?19:15}" font-weight="900" fill="#fff">−</text><text x="45" y="${legY+(deck?7:5.5)}">Cl⁻ ion</text></g>`;
+  stage.innerHTML=`<svg style="width:100%;max-height:${deck?'490px':'365px'};display:block" viewBox="${-RMAX} ${-RMAX} ${RMAX*2} ${RMAX*2+42}" role="img" aria-label="Interactive 3D giant ionic lattice of sodium chloride: drag to rotate alternating positive sodium ions and negative chloride ions">${defs}<g class="lat-g"></g>${leg}</svg>`;
+  const gEl=$('.lat-g',stage);
+  const render=()=>{
+    const ca=Math.cos(yaw), sa=Math.sin(yaw), cb=Math.cos(pitch), sb=Math.sin(pitch);
+    const proj=(x,y,z)=>{
+      const cx=x-half, cy=y-half, cz=z-half;
+      const x1=cx*ca+cz*sa, z1=-cx*sa+cz*ca;
+      const y2=cy*cb-z1*sb, z2=cy*sb+z1*cb;
+      const persp=7.2/(7.2-z2);
+      return {x:x1*s*persp, y:-y2*s*persp, z:z2, p:persp};
+    };
+    const items=[];
+    for(let y=0;y<n;y++) for(let z=0;z<n;z++) for(let x=0;x<n;x++){
+      const pt=proj(x,y,z), na=(x+y+z)%2===0;
+      items.push({kind:'ball', z:pt.z, pt, na});
+      const addEdge=(nx,ny,nz)=>{ const q=proj(nx,ny,nz); items.push({kind:'edge', z:(pt.z+q.z)/2 - 0.05, a:pt, b:q}); };
+      if(x<n-1) addEdge(x+1,y,z);
+      if(y<n-1) addEdge(x,y+1,z);
+      if(z<n-1) addEdge(x,y,z+1);
+    }
+    items.sort((u,v)=>u.z-v.z);
+    const zMin=Math.min(...items.map(i=>i.z)), zMax=Math.max(...items.map(i=>i.z));
+    const depthOf=z=>(z-zMin)/((zMax-zMin)||1);
+    let body='';
+    items.forEach(it=>{
+      const d=depthOf(it.z);
+      if(it.kind==='edge'){
+        const op=(0.30+0.64*d).toFixed(2), sw=(1.7+1.5*d).toFixed(1);
+        body+=`<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#475569" stroke-opacity="${op}" stroke-width="${sw}" stroke-linecap="round"/>`;
+      } else {
+        const r=(it.na?13.5:18.5)*it.pt.p, op=(0.74+0.26*d).toFixed(2), fs=(it.na?16:20)*it.pt.p;
+        body+=`<g opacity="${op}"><circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${it.na?'na':'cl'})" stroke="#111" stroke-width="${(1.4+0.7*d).toFixed(1)}"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+fs*0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="900" fill="#fff" font-family="Barlow,Arial,sans-serif">${it.na?'+':'−'}</text></g>`;
+      }
+    });
+    gEl.innerHTML=body;
+  };
+  const updSpin=()=>{ spinBtn.style.background=spinning?'#111':'#fff'; spinBtn.style.color=spinning?'#fff':'#111'; spinBtn.textContent=spinning?'❚❚ Stop':'↻ Spin'; };
+  stage.addEventListener('pointerdown', e=>{ e.stopPropagation(); dragging=true; spinning=false; updSpin(); lx=e.clientX; ly=e.clientY; stage.style.cursor='grabbing'; if(stage.setPointerCapture) stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', e=>{ if(!dragging) return; e.stopPropagation(); yaw+=(e.clientX-lx)*0.011; pitch=Math.max(-1.25,Math.min(1.25,pitch+(e.clientY-ly)*0.011)); lx=e.clientX; ly=e.clientY; render(); });
+  const endDrag=e=>{ if(!dragging) return; e.stopPropagation(); dragging=false; stage.style.cursor='grab'; };
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('click', e=>e.stopPropagation());
+  $$('.lat-b',el).forEach(b=>b.onclick=e=>{ e.stopPropagation(); const v=b.dataset.v;
+    if(v==='3d'){ spinning=false; yaw=37*Math.PI/180; pitch=22*Math.PI/180; updSpin(); render(); }
+    else if(v==='front'){ spinning=false; yaw=0; pitch=0; updSpin(); render(); }
+    else if(v==='spin'){ spinning=!spinning; updSpin(); } });
+  let vis=true; const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;}); io.observe(stage);
+  (function loop(){ if(spinning&&!dragging&&vis&&stage.offsetParent!==null){ yaw+=0.012; render(); } requestAnimationFrame(loop); })();
+  render();
 };
 
 /* ====================== particle simulations ====================== */
@@ -923,7 +943,7 @@ C['conduct-test'] = el => {
           const x=268+c*44, y=242+r*42, pos=(r+c)%2===0;
           g += `<circle cx="${x}" cy="${y}" r="19" fill="${pos?'#7e57c2':'#2e7d32'}" stroke="#111" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${pos?'Na⁺':'Cl⁻'}</text>`;
         }
-        inside = `<rect x="242" y="216" width="316" height="134" rx="10" fill="#f5f5f5" stroke="#616161" stroke-width="3" stroke-dasharray="8 6"/>${g}<text x="400" y="204" text-anchor="middle" font-size="20" font-weight="900" fill="#c8001e">Fixed ionic lattice — ions cannot move</text>`;
+        inside = `${g}<text x="400" y="204" text-anchor="middle" font-size="20" font-weight="900" fill="#c8001e">Fixed ionic lattice — ions cannot move</text>`;
       } else if(s.mode === 'ions_nacl' || s.mode === 'ions_cu'){
         const isCu = s.mode === 'ions_cu';
         const pSym = isCu ? 'Cu²⁺' : 'Na⁺', nSym = isCu ? 'SO₄²⁻' : 'Cl⁻';
@@ -942,14 +962,13 @@ C['conduct-test'] = el => {
         ${inside}`;
     }
 
-    const bannerBg = s.on ? '#e8f5e9' : '#fde8eb', bannerBd = s.on ? '#1b5e20' : '#c8001e';
-    $('.ct-svg', el).innerHTML = `<svg viewBox="0 0 800 455" style="width:100%;height:100%;display:block" role="img" aria-label="Conductivity test for ${s.label}: ${s.on?'conducts':'does not conduct'}" font-family="Barlow,Arial,sans-serif">
+    const bannerBg = s.on ? '#edf7ee' : '#fdf0f2', bannerBd = s.on ? '#1b5e20' : '#c8001e';
+    $('.ct-svg', el).innerHTML = `<svg viewBox="0 0 800 446" style="width:100%;height:100%;display:block" role="img" aria-label="Conductivity test for ${s.label}: ${s.on?'conducts':'does not conduct'}" font-family="Barlow,Arial,sans-serif">
       <defs>
         <marker id="${uid}p" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${s.mode==='ions_cu'?'#0277bd':'#7e57c2'}"/></marker>
         <marker id="${uid}n" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${s.mode==='ions_cu'?'#ef6c00':'#2e7d32'}"/></marker>
         <marker id="${uid}g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a5d6a7"/></marker>
       </defs>
-      <rect x="8" y="8" width="784" height="366" rx="20" fill="#fff" stroke="#111" stroke-width="5"/>
       <!-- Closed circuit wires: left electrode x=180, right electrode x=600 -->
       <path d="M180 ${s.mode==='graphite'?218:160} V64 H322 M376 64 H458 M524 64 H600 V84 M600 144 V${s.mode==='graphite'?218:160}" fill="none" stroke="${wireCol}" stroke-width="6.5" stroke-linejoin="round"/>
       <!-- DC Battery -->
@@ -965,18 +984,19 @@ C['conduct-test'] = el => {
       <g transform="translate(491 72) rotate(${needleAng})"><line x1="0" y1="0" x2="0" y2="-22" stroke="${s.on?'#1b5e20':'#c8001e'}" stroke-width="3.5" stroke-linecap="round"/></g>
       <circle cx="491" cy="72" r="4" fill="#111"/>
       <text x="491" y="114" text-anchor="middle" font-size="18" font-weight="900" fill="${s.on?'#1b5e20':'#555'}">${s.amp}</text>
-      <!-- Light bulb centred right on x=600 wire! -->
+      <!-- Light bulb centred right on x=600 wire -->
       ${rays}
       <circle cx="600" cy="114" r="30" fill="${bulbFill}" stroke="#111" stroke-width="5"/>
       <path d="M584 98 L616 130 M616 98 L584 130" stroke="${filCol}" stroke-width="4.5" stroke-linecap="round"/>
       ${badge}
-      <!-- Substance tag top-left -->
-      <rect x="26" y="24" width="196" height="36" rx="8" fill="#f5f5f5" stroke="#ccc" stroke-width="2"/>
-      <text x="124" y="49" text-anchor="middle" font-size="19" font-weight="800" fill="#333">${s.tag}</text>
+      <!-- Clean unboxed substance subtitle top-left -->
+      <text x="20" y="42" font-size="22" font-weight="900" fill="#111">${s.label}</text>
+      <text x="20" y="68" font-size="18" font-weight="700" fill="#64748b">${s.tag}</text>
       ${body}
-      <!-- Explanation strip -->
-      <rect x="8" y="388" width="784" height="58" rx="14" fill="${bannerBg}" stroke="${bannerBd}" stroke-width="4"/>
-      <text x="400" y="424" text-anchor="middle" font-size="22" font-weight="800" fill="${bannerBd}">${s.why}</text>
+      <!-- Clean left-accent explanation strip (no outer black box) -->
+      <rect x="20" y="382" width="760" height="54" rx="10" fill="${bannerBg}"/>
+      <rect x="20" y="382" width="9" height="54" rx="4" fill="${bannerBd}"/>
+      <text x="44" y="416" font-size="22" font-weight="800" fill="${bannerBd}">${s.why}</text>
     </svg>`;
   };
   $$('.ct-bar button', el).forEach(b => b.onclick = e => { e.stopPropagation(); cur = b.dataset.k; draw(); });

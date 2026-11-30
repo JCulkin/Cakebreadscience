@@ -319,6 +319,197 @@ C['nacl-lattice'] = el => {
   render();
 };
 
+/* ====================== Beyond IGCSE: 3 interactive 3D crystal structures (CsCl, CaF2, ZnS) ====================== */
+C['crystal-trio'] = el => {
+  const deck = isDeck(el), uid = 'ct3' + (uidN++);
+  el.classList.add('nonav');
+  el.style.cssText += 'display:flex;flex-direction:column;gap:'+(deck?'14px':'10px')+';width:100%;height:100%;min-height:0';
+  const buildData = kind => {
+    const nodes = [], edges = [], frame = [];
+    const corners = [[-1,-1,-1],[1,-1,-1],[-1,1,-1],[1,1,-1],[-1,-1,1],[1,-1,1],[-1,1,1],[1,1,1]];
+    const cubeEdges = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+    cubeEdges.forEach(([i,j]) => frame.push([corners[i], corners[j]]));
+    if (kind === 'cscl') {
+      corners.forEach(p => nodes.push({p, t:'b', r:22, lbl:'−'}));
+      nodes.push({p:[0,0,0], t:'a', r:28, lbl:'+'});
+      corners.forEach(p => edges.push([[0,0,0], p]));
+    } else if (kind === 'caf2') {
+      const faces = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+      const fcc = [...corners, ...faces];
+      fcc.forEach(p => nodes.push({p, t:'a', r:19, lbl:'2+'}));
+      const oct = [];
+      for (const sx of [-0.5,0.5]) for (const sy of [-0.5,0.5]) for (const sz of [-0.5,0.5]) oct.push([sx,sy,sz]);
+      oct.forEach(q => {
+        nodes.push({p:q, t:'b', r:14, lbl:'−'});
+        fcc.forEach(c => {
+          const d = Math.hypot(c[0]-q[0], c[1]-q[1], c[2]-q[2]);
+          if (d < 0.9) edges.push([q, c]);
+        });
+      });
+    } else { // zns (zinc blende: FCC S2- + 4 alternating tetrahedral Zn2+)
+      const faces = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+      const fcc = [...corners, ...faces];
+      fcc.forEach(p => nodes.push({p, t:'b', r:20, lbl:'2−'}));
+      const tet = [[0.5,0.5,0.5],[0.5,-0.5,-0.5],[-0.5,0.5,-0.5],[-0.5,-0.5,0.5]];
+      tet.forEach(q => {
+        nodes.push({p:q, t:'a', r:16, lbl:'2+'});
+        fcc.forEach(c => {
+          const d = Math.hypot(c[0]-q[0], c[1]-q[1], c[2]-q[2]);
+          if (d < 0.9) edges.push([q, c]);
+        });
+      });
+    }
+    return {nodes, edges, frame};
+  };
+  const SPECS = [
+    {k:'cscl', title:'CsCl', coord:'8 : 8', sub:'Body-centred cube (1 : 1)',
+     aName:'Cs⁺', bName:'Cl⁻', aCol:['#fef08a','#d97706','#78350f'], bCol:['#bbf7d0','#16a34a','#14532d'], yaw:0.55, pitch:0.34},
+    {k:'caf2', title:'CaF<sub>2</sub>', coord:'8 : 4', sub:'Fluorite (1 : 2 ratio)',
+     aName:'Ca²⁺', bName:'F⁻', aCol:['#e9d5ff','#7e22ce','#3b0764'], bCol:['#ccfbf1','#0d9488','#134e4a'], yaw:0.62, pitch:0.36},
+    {k:'zns', title:'ZnS', coord:'4 : 4', sub:'Zinc blende (tetrahedral)',
+     aName:'Zn²⁺', bName:'S²⁻', aCol:['#dbeafe','#2563eb','#1e3a8a'], bCol:['#fef08a','#eab308','#854d0e'], yaw:0.58, pitch:0.32}
+  ];
+  const cardPad = deck ? '14px 14px 12px' : '10px';
+  const bStyle = deck
+    ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:8px 18px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    : 'font:700 14px/1.15 Barlow,Arial,sans-serif;padding:5px 12px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+  el.innerHTML = `<div class="ct3-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:${deck?22:12}px;flex:1;min-height:0">${SPECS.map((sp,idx)=>`
+    <div style="display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid #ded8ca;border-radius:16px;padding:${cardPad};min-height:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:4px">
+        <span style="font:900 ${deck?38:22}px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#111">${sp.title}</span>
+        <span style="font:800 ${deck?28:14}px/1 'Barlow',Arial,sans-serif;background:#f1f5f9;color:#334155;padding:${deck?'5px 12px':'3px 8px'};border-radius:8px">${sp.coord}</span>
+      </div>
+      <div class="ct3-st" data-i="${idx}" style="flex:1;min-height:0;width:100%;cursor:grab;touch-action:none;user-select:none"></div>
+      <div style="font:700 ${deck?28:14}px/1.2 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:4px">${sp.sub}</div>
+    </div>`).join('')}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?14:8}px;align-items:center;justify-content:center;flex:none">
+      <span style="font:700 ${deck?28:14}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag any crystal to rotate</span>
+      <button type="button" class="ct3-spin" style="${bStyle}">↻ Spin all</button>
+      <button type="button" class="ct3-rst" style="${bStyle}">Reset views</button>
+    </div>`;
+  const R = 198, S = 94;
+  let spinAll = false;
+  const ctrls = SPECS.map((sp, idx) => {
+    const st = $(`.ct3-st[data-i="${idx}"]`, el), data = buildData(sp.k);
+    let yaw = sp.yaw, pitch = sp.pitch, dragging = false, lx = 0, ly = 0;
+    const defs = `<defs>
+      <radialGradient id="${uid}-${idx}a" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="${sp.aCol[0]}"/><stop offset="48%" stop-color="${sp.aCol[1]}"/><stop offset="100%" stop-color="${sp.aCol[2]}"/></radialGradient>
+      <radialGradient id="${uid}-${idx}b" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="${sp.bCol[0]}"/><stop offset="48%" stop-color="${sp.bCol[1]}"/><stop offset="100%" stop-color="${sp.bCol[2]}"/></radialGradient>
+    </defs>`;
+    const legY = R + 12;
+    const leg = `<g font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#111">
+      <circle cx="-94" cy="${legY}" r="11" fill="url(#${uid}-${idx}a)" stroke="#111" stroke-width="1.6"/>
+      <text x="-76" y="${legY+7}">${sp.aName}</text>
+      <circle cx="26" cy="${legY}" r="12" fill="url(#${uid}-${idx}b)" stroke="#111" stroke-width="1.6"/>
+      <text x="45" y="${legY+7}">${sp.bName}</text>
+    </g>`;
+    st.innerHTML = `<svg style="width:100%;height:100%;display:block" viewBox="${-R} ${-R} ${R*2} ${R*2+34}" role="img" aria-label="Interactive 3D crystal structure of ${sp.k.toUpperCase()}">${defs}<g class="cg"></g>${leg}</svg>`;
+    const gEl = $('.cg', st);
+    const render = () => {
+      const ca = Math.cos(yaw), sa = Math.sin(yaw), cb = Math.cos(pitch), sb = Math.sin(pitch);
+      const proj = ([x,y,z]) => {
+        const x1 = x*ca + z*sa, z1 = -x*sa + z*ca;
+        const y2 = y*cb - z1*sb, z2 = y*sb + z1*cb;
+        const p = 6.2 / (6.2 - z2);
+        return {x: x1*S*p, y: -y2*S*p, z: z2, p};
+      };
+      const items = [];
+      data.frame.forEach(([u,v]) => { const a=proj(u), b=proj(v); items.push({kind:'frame', z:(a.z+b.z)/2 - 0.12, a, b}); });
+      data.edges.forEach(([u,v]) => { const a=proj(u), b=proj(v); items.push({kind:'edge', z:(a.z+b.z)/2 - 0.04, a, b}); });
+      data.nodes.forEach(nd => { const pt=proj(nd.p); items.push({kind:'ball', z:pt.z, pt, nd}); });
+      items.sort((u,v) => u.z - v.z);
+      const zMin = -2.1, zMax = 2.1;
+      const dep = z => Math.max(0, Math.min(1, (z - zMin) / (zMax - zMin)));
+      let out = '';
+      items.forEach(it => {
+        const d = dep(it.z);
+        if (it.kind === 'frame') {
+          out += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#94a3b8" stroke-opacity="${(0.32+0.36*d).toFixed(2)}" stroke-width="2" stroke-dasharray="5 5"/>`;
+        } else if (it.kind === 'edge') {
+          out += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#334155" stroke-opacity="${(0.35+0.60*d).toFixed(2)}" stroke-width="${(2.0+1.8*d).toFixed(1)}" stroke-linecap="round"/>`;
+        } else {
+          const r = it.nd.r * it.pt.p, op = (0.72 + 0.28*d).toFixed(2);
+          const fs = (it.nd.lbl.length > 1 ? 13.5 : 17) * it.pt.p;
+          out += `<g opacity="${op}"><circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${idx}${it.nd.t})" stroke="#111" stroke-width="${(1.4+0.7*d).toFixed(1)}"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+fs*0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="900" fill="#fff" font-family="Barlow,Arial,sans-serif">${it.nd.lbl}</text></g>`;
+        }
+      });
+      gEl.innerHTML = out;
+    };
+    st.addEventListener('pointerdown', e => { e.stopPropagation(); dragging = true; lx = e.clientX; ly = e.clientY; st.style.cursor = 'grabbing'; if (st.setPointerCapture) st.setPointerCapture(e.pointerId); });
+    st.addEventListener('pointermove', e => { if (!dragging) return; e.stopPropagation(); yaw += (e.clientX - lx) * 0.012; pitch = Math.max(-1.25, Math.min(1.25, pitch + (e.clientY - ly) * 0.012)); lx = e.clientX; ly = e.clientY; render(); });
+    const end = e => { if (!dragging) return; e.stopPropagation(); dragging = false; st.style.cursor = 'grab'; };
+    st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+    st.addEventListener('click', e => e.stopPropagation());
+    render();
+    return { render, step: () => { if (!dragging) { yaw += 0.012; render(); } }, reset: () => { yaw = sp.yaw; pitch = sp.pitch; render(); } };
+  });
+  const spinBtn = $('.ct3-spin', el), rstBtn = $('.ct3-rst', el);
+  const updBtn = () => { spinBtn.style.background = spinAll ? '#111' : '#fff'; spinBtn.style.color = spinAll ? '#fff' : '#111'; spinBtn.textContent = spinAll ? '❚❚ Stop' : '↻ Spin all'; };
+  spinBtn.onclick = e => { e.stopPropagation(); spinAll = !spinAll; updBtn(); };
+  rstBtn.onclick = e => { e.stopPropagation(); spinAll = false; updBtn(); ctrls.forEach(c => c.reset()); };
+  let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(el);
+  (function loop(){ if (spinAll && vis && el.offsetParent !== null) ctrls.forEach(c => c.step()); requestAnimationFrame(loop); })();
+};
+
+/* ====================== 3D compound (polyatomic) ion illustrations ====================== */
+C['poly-ions'] = el => {
+  const deck = isDeck(el), uid = 'pi' + (uidN++);
+  const keys = (el.dataset.items || 'OH,NO3,CO3,SO4,NH4').split(',');
+  const CPK = {
+    O: ['#ff8a80','#e02020','#8a0000','#fff'],
+    H: ['#ffffff','#e2e8f0','#94a3b8','#222'],
+    N: ['#93c5fd','#2563eb','#1e3a8a','#fff'],
+    C: ['#94a3b8','#475569','#0f172a','#fff'],
+    S: ['#fef08a','#eab308','#854d0e','#111']
+  };
+  const IONS = {
+    OH:  { name:'Hydroxide', f:'OH<sup>−</sup>', ch:'−', pos:false,
+           bonds:[[115,104,196,104]],
+           atoms:[{x:115,y:104,r:40,s:'O'},{x:196,y:104,r:25,s:'H'}] },
+    NO3: { name:'Nitrate', f:'NO<sub>3</sub><sup>−</sup>', ch:'−', pos:false,
+           bonds:[[140,108,140,42],[140,108,82,142],[140,108,198,142]],
+           atoms:[{x:140,y:42,r:28,s:'O'},{x:82,y:142,r:28,s:'O'},{x:198,y:142,r:28,s:'O'},{x:140,y:108,r:32,s:'N'}] },
+    CO3: { name:'Carbonate', f:'CO<sub>3</sub><sup>2−</sup>', ch:'2−', pos:false,
+           bonds:[[140,108,140,42],[140,108,82,142],[140,108,198,142]],
+           atoms:[{x:140,y:42,r:28,s:'O'},{x:82,y:142,r:28,s:'O'},{x:198,y:142,r:28,s:'O'},{x:140,y:108,r:31,s:'C'}] },
+    SO4: { name:'Sulfate', f:'SO<sub>4</sub><sup>2−</sup>', ch:'2−', pos:false,
+           bonds:[[140,106,140,38],[140,106,76,126],[140,106,204,126],[140,106,158,156]],
+           atoms:[{x:140,y:38,r:26,s:'O'},{x:76,y:126,r:26,s:'O'},{x:204,y:126,r:26,s:'O'},{x:140,y:106,r:34,s:'S'},{x:158,y:156,r:29,s:'O'}] },
+    NH4: { name:'Ammonium', f:'NH<sub>4</sub><sup>+</sup>', ch:'+', pos:true,
+           bonds:[[140,108,140,44],[140,108,84,128],[140,108,196,128],[140,108,156,154]],
+           atoms:[{x:140,y:44,r:22,s:'H'},{x:84,y:128,r:22,s:'H'},{x:196,y:128,r:22,s:'H'},{x:140,y:108,r:34,s:'N'},{x:156,y:154,r:24,s:'H'}] }
+  };
+  const grads = Object.entries(CPK).map(([k,c]) =>
+    `<radialGradient id="${uid}-${k}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="${c[0]}"/><stop offset="52%" stop-color="${c[1]}"/><stop offset="100%" stop-color="${c[2]}"/></radialGradient>`
+  ).join('');
+  const ionSvg = k => {
+    const d = IONS[k];
+    const bCol = d.pos ? '#1b5e20' : '#c8001e';
+    const bBg  = d.pos ? '#e8f5e9' : '#fde8eb';
+    const lines = d.bonds.map(([x1,y1,x2,y2]) =>
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>`
+    ).join('');
+    const spheres = d.atoms.map(a =>
+      `<circle cx="${a.x}" cy="${a.y}" r="${a.r}" fill="url(#${uid}-${a.s})" stroke="#1e293b" stroke-width="2.2"/><text x="${a.x}" y="${a.y + a.r*0.34}" text-anchor="middle" font-size="${Math.round(a.r*0.82)}" font-weight="900" fill="${CPK[a.s][3]}">${a.s}</text>`
+    ).join('');
+    // Subtle square brackets + floating charge badge in top-right
+    const br = `<path d="M36 24 H22 V176 H36 M244 24 H258 V176 H244" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>`;
+    const ch = `<circle cx="282" cy="34" r="22" fill="${bBg}" stroke="${bCol}" stroke-width="3.5"/><text x="282" y="42" text-anchor="middle" font-size="${d.ch.length>1?23:29}" font-weight="900" fill="${bCol}">${d.ch}</text>`;
+    return `<svg viewBox="0 0 314 192" style="width:100%;height:${deck?'165px':'126px'};display:block" role="img" aria-label="3D ball-and-stick model of ${d.name} ion" font-family="Barlow,Arial,sans-serif"><defs>${grads}</defs>${br}${lines}${spheres}${ch}</svg>`;
+  };
+  const cols = deck ? keys.length : (keys.length === 5 ? 3 : keys.length);
+  const gridCss = deck
+    ? `display:grid;grid-template-columns:repeat(${cols},1fr);gap:18px;width:100%`
+    : `display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%`;
+  const cardCss = deck
+    ? 'background:#fff;border:2.5px solid #ded8ca;border-radius:14px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px'
+    : 'background:#fff;border:2px solid #ded8ca;border-radius:12px;padding:10px 8px;text-align:center;flex:1 1 200px;max-width:255px;display:flex;flex-direction:column;align-items:center;gap:4px';
+  el.innerHTML = `<div style="${gridCss}">${keys.map(k => {
+    const d = IONS[k], c = d.pos ? '#1b5e20' : '#c8001e';
+    return `<div style="${cardCss}">${ionSvg(k)}<div style="font:900 ${deck?30:17}px/1.1 'Barlow',Arial,sans-serif;color:#111">${d.name} <span style="color:${c}">${d.f}</span></div></div>`;
+  }).join('')}</div>`;
+};
+
 /* ====================== particle simulations ====================== */
 function canvasFor(el, w, h){ const c=document.createElement('canvas'); c.width=w; c.height=h; c.className='particles'; el.appendChild(c); return c; }
 const STATES = { solid:{k:0.08,g:0,v:0.35}, liquid:{k:0,g:0.12,v:1.6}, gas:{k:0,g:0,v:5.5} };
