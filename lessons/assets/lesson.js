@@ -246,9 +246,13 @@ function deck(){
   let mt; addEventListener('mousemove', () => { body.classList.add('mouse'); clearTimeout(mt); mt = setTimeout(()=>body.classList.remove('mouse'), 1500); });
   addEventListener('resize', () => { if(isP()) fit(); if(ovOpen()) ovScale(); });
   deckApi = L.deck = { show, next, prev, nextSlide, prevSlide, overview, enter, exit, count: ps.length, get cur(){ return cur; } };
-  const hStr = location.hash || '', qSlide = new URLSearchParams(location.search).get('slide');
+  const sp = new URLSearchParams(location.search);
+  const hStr = location.hash || '', qSlide = sp.get('slide');
   const hSlide = (hStr.match(/slide=(\d+)/i) || [])[1] || qSlide;
-  if (hSlide && +hSlide >= 1) cur = Math.min(ps.length - 1, +hSlide - 1);
+  if (hSlide && +hSlide >= 1) {
+    cur = Math.min(ps.length - 1, +hSlide - 1);
+    if (sp.get('reveal') === '1' && ps[cur]) ps[cur].shown = ps[cur].max;
+  }
   if (/^#present\b/i.test(hStr) || hSlide) enter();
 }
 

@@ -427,7 +427,10 @@ window.addEventListener('load', function(){
     document.getElementById('cmpCounter').textContent = `${allMode ? 'Slide' : 'Change'} ${slideIdx + 1} / ${visibleSlides.length}`;
     document.getElementById('btnPrev').disabled = slideIdx <= 0;
     document.getElementById('btnNext').disabled = slideIdx >= visibleSlides.length - 1;
-    document.getElementById('btnOpenDraft').href = l.baseUrl + '#present' + (s.newNum ? '&slide=' + s.newNum : '');
+    const deckUrl = l.deckUrl || (l.baseUrl + 'deck.html');
+    const draftBtn = document.getElementById('btnOpenDraft');
+    draftBtn.href = deckUrl + (s.newNum ? '?slide=' + s.newNum + '&reveal=1' : '') + '#present';
+    draftBtn.textContent = s.newNum ? `▶ Open draft (S${s.newNum}) ↗` : '▶ Open full draft ↗';
 
     const ob = document.getElementById('originBar');
     if (allMode) {
@@ -511,7 +514,7 @@ window.addEventListener('load', function(){
     document.body.classList.add('viewing');
     const col = SUBJ_COLOR[l.subject] || '#555';
     document.getElementById('cmpTitle').innerHTML = `<span class="subtag" style="--c:${col}">${esc(l.subjectName)} ${esc(l.code)}</span><span>${esc(l.title)}</span>`;
-    document.getElementById('btnOpenDraft').href = l.baseUrl + '#present';
+    document.getElementById('btnOpenDraft').href = (l.deckUrl || (l.baseUrl + 'deck.html')) + '#present';
     const movedCnt = l.counts.moved || 0;
     const mw = document.getElementById('movedWrap');
     mw.style.display = movedCnt ? 'inline-flex' : 'none';

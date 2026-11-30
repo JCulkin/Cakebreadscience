@@ -119,6 +119,7 @@ def extract_slides(html: str) -> list[dict]:
         # Ignore freeze.py relative path rewrite (../img/ -> img/), same-stem WebP compression,
         # and lazy-loading attributes so unchanged slides don't show up as false diffs.
         norm = re.sub(r'((?:src|href|poster)=["\'])\.\./img/', r'\1img/', norm, flags=re.I)
+        norm = re.sub(r'((?:src|href|poster)=["\'])/interactive/lessons/', r'\1/lessons/', norm, flags=re.I)
         norm = re.sub(r'((?:src|href|poster)=["\']img/[^"\'.]+)\.(?:jpe?g|png|webp)(["\'])', r'\1.IMG\2', norm, flags=re.I)
         norm = re.sub(r'\s+(?:decoding|loading)=["\'][^"\']*["\']', '', norm, flags=re.I)
         imgs = sorted(set(re.findall(r'(?:src|href)=["\'](?:\.\./)?(img/[^"\']+)["\']', block, re.I)))
@@ -371,8 +372,9 @@ def snapshot_base_assets(base_ref: str) -> dict[str, bool]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="origin/main", help="Git ref to compare staging drafts against")
-    ap.add_argument("--label", default=None, help="Human-readable baseline label shown in the comparer UI")
+    ap.add_argument("--base", default="origin/main", help="Fallback git ref for lessons that have never been frozen yet")
+    ap.add_argument("--label", default=None, help="Human-readable fallback baseline label")
+    ap.add_argument("--force-git-base", action="store_true", help="Ignore approved frozen v<latest>/ versions and diff strictly against --base")
     args = ap.parse_args()
 
     base_label = args.label or ("live main" if args.base in ("origin/main", "main") else args.base)
@@ -401,9 +403,11 @@ def main() -> int:
                     continue
                 new_html = cur_path.read_text(encoding="utf-8", errors="replace")
 
-                # Prefer a staging review checkpoint (when the teacher approved all other slides
-                # and only asked for targeted fixes), otherwise prefer the latest frozen checked
-                # version v<latest>/ as baseline so only genuinely unreviewed changes appear.
+                # ALWAYS compare against the most recently approved slides (v<latest>/deck.html),
+                # whether or not v<latest>/ has been released to main yet.
+                # A partial-review checkpoint (.snap) is ONLY used if it explicitly declares
+                # `<!-- checkpoint-after: v<latest> -->` (or the lesson has no frozen version yet),
+                # preventing stale checkpoints from ever shadowing newer approved slides.
                 vers = sorted(t.get("versions") or [])
                 latest_v = vers[-1] if vers else None
                 before_base_url = f"/lessons/{sid}/{code}/draft/"
@@ -414,14 +418,22 @@ def main() -> int:
                 lesson_chem_changed = chem_comps_changed
 
                 ckpt_file = DIFF_DIR / "checkpoints" / f"{sid}-{code}.snap"
-                if ckpt_file.exists() and args.base in ("origin/main", "main") and t.get("status") != "checked":
-                    old_html = ckpt_file.read_text(encoding="utf-8", errors="replace")
-                    before_base_url = f"/lessons/{sid}/{code}/draft/"
-                    before_assets_url = "/lessons/assets/"
-                    before_tags_url = "/lessons/tags.css"
-                    before_label = "previous review"
-                    lesson_chem_changed = set()
-                elif latest_v and args.base in ("origin/main", "main"):
+                ckpt_valid = False
+                if ckpt_file.exists() and not args.force_git_base and t.get("status") != "checked":
+                    ckpt_txt = ckpt_file.read_text(encoding="utf-8", errors="replace")
+                    m_after = re.search(r"<!--\s*checkpoint-after:\s*v?([0-9-]+)\s*-->", ckpt_txt)
+                    if not latest_v or (m_after and m_after.group(1) >= latest_v):
+                        ckpt_valid = True
+                        old_html = ckpt_txt
+                        before_base_url = f"/lessons/{sid}/{code}/draft/"
+                        before_assets_url = "/lessons/assets/"
+                        before_tags_url = "/lessons/tags.css"
+                        before_label = "previous review"
+                        lesson_chem_changed = set()
+                    else:
+                        print(f"  [WARN] Ignoring stale checkpoint {ckpt_file.name} (older than approved v{latest_v})")
+
+                if not ckpt_valid and latest_v and not args.force_git_base:
                     v_dir = ROOT / "lessons" / sid / code / f"v{latest_v}"
                     v_file = v_dir / "deck.html" if (v_dir / "deck.html").exists() else v_dir / "index.html"
                     if v_file.exists():
@@ -431,7 +443,7 @@ def main() -> int:
                         if (v_dir / v_assets_name / "lesson.css").exists():
                             before_assets_url = f"/lessons/{sid}/{code}/v{latest_v}/{v_assets_name}/"
                         before_tags_url = "/lessons/tags.css"
-                        before_label = f"checked v{latest_v}"
+                        before_label = f"approved v{latest_v}"
                         v_chem = v_dir / v_assets_name / "chem.js"
                         if v_chem.exists():
                             lesson_chem_changed = changed_chem_components(v_chem.read_text(encoding="utf-8", errors="replace"), cur_chem_js)
@@ -493,6 +505,7 @@ def main() -> int:
                     "draftUpdated": t.get("draftUpdated", ""),
                     "isNew": is_new_lesson,
                     "baseUrl": f"/lessons/{sid}/{code}/draft/",
+                    "deckUrl": f"/lessons/{sid}/{code}/draft/{cur_path.name}",
                     "beforeBaseUrl": before_base_url,
                     "beforeAssetsUrl": before_assets_url,
                     "beforeTagsUrl": before_tags_url,

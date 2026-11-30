@@ -161,6 +161,11 @@ def freeze(topic, date, deck_only=False, notes_only=False):
     t.setdefault('versions', [])
     if date not in t['versions']: t['versions'].append(date)
     t['versions'].sort(); save(m); write_root(topic, t)
+    # Clear any old partial-review checkpoint when Class Slides are frozen so build_diff.py always uses v<latest>/
+    if not notes_only:
+        ckpt = os.path.join(ROOT, 'diff', 'checkpoints', topic.replace('/', '-') + '.snap')
+        if os.path.isfile(ckpt):
+            os.remove(ckpt)
     mode = ' (deck-only: preserved prior checked index.html)' if (deck_only and prev_dir) else (' (notes-only: preserved prior checked deck.html)' if (notes_only and prev_dir) else '')
     print(f'frozen {topic} -> {dst}{mode}  (assets: {", ".join(used)}; shared img: +{added_img} new, {reused_img} reused)')
 
