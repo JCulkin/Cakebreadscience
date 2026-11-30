@@ -473,10 +473,24 @@ body.sg-viewing #sgModal{display:flex}
       </div>`;
     };
 
+    const totalNewSlides = activeFilter === 'checked' ? 0 : list.reduce((n, l) => {
+      const d = diffById[l.id];
+      return n + (d ? (d.counts.changed + d.counts.added + d.counts.removed) : 0);
+    }, 0);
+    const allHash = ['biology', 'chemistry', 'physics'].includes(activeFilter) ? `all-${activeFilter}` : 'all';
+    const allLbl = ['biology', 'chemistry', 'physics'].includes(activeFilter)
+      ? `Review All New ${activeFilter[0].toUpperCase() + activeFilter.slice(1)}`
+      : 'Review All New';
+    const reviewAllBar = totalNewSlides > 0
+      ? `<div class="fc-toolbar" style="position:static;margin-bottom:14px">
+          <div class="fc-stats"><span><b>${totalNewSlides} slide${totalNewSlides === 1 ? '' : 's'}</b> waiting for review across <b>${list.filter(l => diffById[l.id]).length} deck${list.filter(l => diffById[l.id]).length === 1 ? '' : 's'}</b> · tap or swipe straight through all of them</span></div>
+          <div class="fc-tacts"><a class="rbtn gold" href="/interactive/lessons/diff/#${allHash}">⚡ ${esc(allLbl)} (${totalNewSlides}) →</a></div>
+        </div>` : '';
+
     const heading = activeFilter === 'checked'
       ? `Checked Class Slides <small>already signed off and frozen</small>`
       : `Class Slides — Needs Review <small>only slide decks still waiting for approval · checked decks hidden</small>`;
-    document.getElementById('content').innerHTML = `<h2 class="sec-h">${heading}</h2>`
+    document.getElementById('content').innerHTML = reviewAllBar + `<h2 class="sec-h">${heading}</h2>`
       + (list.map(cardHtml).join('') || '<p>All class slides in this filter are checked! 🎉</p>');
   }
 
