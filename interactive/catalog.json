@@ -2,7 +2,7 @@
   "updated": "2026-11-30",
   "owner": "Interactives chat (/interactive/*)",
   "course": "Pearson Edexcel International GCSE Science (Double Award, 4SD0 / 4SS0) + Maths",
-  "schemaNote": "Single machine-readable database of all standalone interactives, lesson-embedded data-comp widgets, planned improvements/builds, and reference simulation benchmarks. Other chats (Lessons, Printables, Exam Qs, Flashcards, MAIN) can query this file to link, embed, or check spec coverage without duplicating work. Never embed third-party iframes (school filter allowlist).",
+  "schemaNote": "Single machine-readable database with a strict split between INTERACTIVES (standalone /interactive/* pages linked across the site) and WIDGETS (smaller data-comp applets in lessons/assets/{bio,chem}.js that live strictly inside Class Slides and Revision Notes — e.g. enzyme-denat, membrane-lab, carbon-trio, conduct-test). Other chats query this file to link, embed, or check spec coverage without duplicating work. Never embed third-party iframes (school filter allowlist).",
   "standalone": [
     {
       "id": "cell-game",
@@ -31,34 +31,6 @@
       "touchReady": true,
       "issues": [],
       "summary": "Short (~3 min) turn-based 8-cycle cell resource manager (Animal, Plant, Fungus, Bacterium) with live organelle canvas, 4-cell dish comparison, and 3 diagnostic checkpoints."
-    },
-    {
-      "id": "enzyme-lab",
-      "title": "Enzyme Lock-and-Key & Denaturation Lab",
-      "subject": "biology",
-      "url": "/interactive/enzyme-lab/",
-      "spec": ["B2.10", "B2.11", "B2.12", "B2.13"],
-      "status": "staging",
-      "gate": "none",
-      "leaderboard": false,
-      "mobileReady": true,
-      "touchReady": true,
-      "issues": [],
-      "summary": "Visual-coherent Bio 2c particle lab: live colliding enzymes (#2b8a6e -> #ef5350 denatured) and substrates (#f39c12), Temperature & pH sliders (Amylase pH 7, Pepsin pH 2, Lipase pH 8), irreversible heat denaturation demo, live Rate graphs, and interactive iodine spotting-tile practical."
-    },
-    {
-      "id": "osmosis-lab",
-      "title": "Osmosis, Diffusion & SA:V Lab",
-      "subject": "biology",
-      "url": "/interactive/osmosis-lab/",
-      "spec": ["B2.15", "B2.16", "B2.17"],
-      "status": "staging",
-      "gate": "none",
-      "leaderboard": false,
-      "mobileReady": true,
-      "touchReady": true,
-      "issues": [],
-      "summary": "Visual-coherent Bio 2d lab: animated semi-permeable membrane (Diffusion, Osmosis water-only, Active Transport + ATP toggle), live Plant (turgid/flaccid/plasmolysed) vs Animal cell sucrose slider, interactive potato-cylinder % mass-change practical & 0%-crossing graph, and 1–5 cm pink agar cube SA:V diffusion practical."
     },
     {
       "id": "food-webs",
@@ -333,7 +305,9 @@
     { "comp": "cell", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B1b", "B2b"], "type": "explorer", "status": "strong", "notes": "Labelled cell SVG + interactive multi-kingdom Rolodex switcher." },
     { "comp": "spec-rolo", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2b"], "type": "explorer", "status": "strong", "notes": "Specialised cells Diagram vs Real Micrograph Rolodex." },
     { "comp": "kingdom-explorer", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B1b"], "type": "explorer", "status": "strong", "notes": "Five kingdoms + viruses diagram & feature explorer." },
-    { "comp": "kingdom-quiz", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B1b"], "type": "quiz", "status": "strong", "notes": "16-organism photo classification quiz." }
+    { "comp": "kingdom-quiz", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B1b"], "type": "quiz", "status": "strong", "notes": "16-organism photo classification quiz." },
+    { "comp": "enzyme-denat", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2c", "B2.10", "B2.11", "B2.13"], "type": "widget", "status": "staging", "notes": "Compact lesson widget (Bio 2c Slides & Notes): distinct active-site/substrate shapes for Amylase (square/rect), Pepsin (V-notch/diamond), Lipase (round/globule), permanent heat denaturation + cool-to-37 test, and live Temp/pH rate graphs." },
+    { "comp": "membrane-lab", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.15", "B2.16"], "type": "widget", "status": "staging", "notes": "Compact lesson widget (Bio 2d Slides & Notes): animated membrane lab for Osmosis (water-only through pores, sugar blocked), Diffusion (high->low), and Active transport (+ATP ON/OFF toggle) with Gradient & Temp sliders." }
   ],
   "planned": [
     {
@@ -374,24 +348,24 @@
       "phase": 2,
       "priority": "high",
       "subject": "biology",
-      "title": "Enzyme Lock-and-Key & Denaturation Lab",
-      "spec": ["B2c", "B2.10", "B2.11", "B2.12", "B2.13"],
-      "status": "built-staging",
-      "url": "/interactive/enzyme-lab/",
+      "title": "Enzyme Denaturation Widget (bio.js: enzyme-denat)",
+      "spec": ["B2c", "B2.10", "B2.11", "B2.13"],
+      "status": "built-widget-staging",
+      "comp": "enzyme-denat",
       "inspiredBy": ["Concord Molecular Workbench", "Footprints-Science"],
-      "mechanic": "Bio 2c-coherent live colliding enzyme/substrate particles, Temp & pH sliders, irreversible heat denaturation test, live asymmetric Rate graphs, and interactive iodine spotting-tile amylase practical."
+      "mechanic": "Embedded Bio 2c widget (not standalone): distinct shapes for Amylase/Pepsin/Lipase, Temp & pH sliders, irreversible heat denaturation test, and live Rate graphs."
     },
     {
       "id": "osmosis-transport-lab",
       "phase": 2,
       "priority": "high",
       "subject": "biology",
-      "title": "Osmosis, Diffusion & SA:V Lab",
-      "spec": ["B2d", "B2.15", "B2.16", "B2.17"],
-      "status": "built-staging",
-      "url": "/interactive/osmosis-lab/",
+      "title": "Membrane Transport Widget (bio.js: membrane-lab)",
+      "spec": ["B2d", "B2.15", "B2.16"],
+      "status": "built-widget-staging",
+      "comp": "membrane-lab",
       "inspiredBy": ["PhET Membrane Transport", "JavaLab Osmosis"],
-      "mechanic": "Bio 2d-coherent live semi-permeable membrane (Diffusion, Osmosis, Active Transport + ATP toggle), Plant vs Animal cell response, interactive potato-cylinder % mass-change practical + graph, and 1–5 cm agar cube SA:V practical."
+      "mechanic": "Embedded Bio 2d widget (not standalone): animated semi-permeable membrane for Osmosis, Diffusion, and Active Transport (+ATP toggle) with Gradient & Temp sliders."
     },
     {
       "id": "photosynthesis-lab",
