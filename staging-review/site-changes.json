@@ -1,7 +1,16 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "note": "ONLY list directly reviewable standalone deliverables here: dedicated asset/screenshot showcase pages (e.g. /staging-review/game-icons.html), visual comparison sheets, or brand-new standalone pages to read end-to-end (e.g. /research/). Do NOT log general in-situ UI tweaks, buttons, filters, or behaviour changes — the teacher checks those directly in-situ.",
   "items": [
+    {
+      "id": "enzyme-lab-bio2c",
+      "category": "pages",
+      "status": "review",
+      "date": "2026-11-30",
+      "title": "Enzymes & Denaturation Lab (/interactive/enzyme-lab/)",
+      "summary": "Standalone Biology 2c interactive (Edexcel B2.10–B2.13) matched directly to the Bio 2c slide palette and shapes: live colliding active enzymes (#2b8a6e) & substrates (#f39c12), permanent heat denaturation (#ef5350 warped active site + 'Test: cool back to 37 °C' irreversibility button), pH optimum comparison (Amylase pH 7, Pepsin pH 2, Lipase pH 8), synced Rate vs Temp/pH graphs, interactive 12-well Amylase & Iodine spotting-tile practical (rate = 1 ÷ time), and 3 diagnostic exam-trap checks.",
+      "previewUrl": "/interactive/enzyme-lab/"
+    },
     {
       "id": "run-a-cell-igcse",
       "category": "pages",

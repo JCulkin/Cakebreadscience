@@ -7,6 +7,7 @@ description: Games and interactives (interactive/cell-game, elements-game, typin
 **Owner Chat: Interactives** — owns `/interactive/*` (standalone subject simulations & topic games only — Lessons live in `/lessons/` and Breadventure Land lives in `/breadventure/`). **`Elevenstudents/` is a frozen legacy archive** — do not refactor or upgrade its legacy Firebase games unless the user explicitly asks.
 
 ## Role in the site learning strategy
+- **Master database (`/interactive/catalog.json`):** machine-readable inventory of every standalone interactive, every lesson-embedded `data-comp` widget (`lessons/assets/{chem,bio}.js`), spec mappings, status (`live`/`staging`/`planned`), known issues, and reference benchmarks. Other chats (Lessons, Printables, Exam Qs, Flashcards) should query this file before linking or requesting new interactives; keep it updated whenever interactives are added, fixed, or approved.
 - **Curriculum interactives** (`Elements 1–20`, `What The Cell`, `Type Fast or Perish v2`, `Physics Equations`, `Waves`, `Chemical Tests`, `Food Webs`, etc.) build **visual/symbolic automaticity & fluency** so core facts don't clog working memory during multi-step AO2/AO3 problems (indexed in `tools/spec/build_index.js`).
 - **`Elevenstudents/`** are student-made reward games — keep them clearly separate from core curriculum tools and gated behind `/js/game-gate.js`.
 
