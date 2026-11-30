@@ -7,9 +7,9 @@ Each card: {"id": Anki card id (students' progress is saved against it — never
             "spec": "B2.27" (subject letter + Double Award spec number, from the deck's 3rd field) or null,
             "topic": "B2"}.
 The 3rd field holds the spec number ("2.27", "1.02", or just a topic like "2"). Numbers that aren't Double Award points
-in interactive/spec-quiz/spec.js (e.g. Biology-only numbering) keep "topic" but get "spec": null.
+in breadventure/spec.js (e.g. Biology-only numbering) keep "topic" but get "spec": null.
 Also copies any card images missing from Flashcards/media/ out of the decks (8 were missing until 10 Nov 2026), and writes
-interactive/spec-quiz/cards.js: CARD_COUNTS = { 'B2.27': n, ... } so the Questing engine knows how many
+quiz/cards.js: CARD_COUNTS = { 'B2.27': n, ... } so the Questing engine knows how many
 cards each spec point has without loading the decks."""
 import json, re, sqlite3, sys, tempfile, zipfile
 from pathlib import Path
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 APKG_DIR = ROOT / 'Flashcards' / 'ANKI files'
 OUT_DIR = ROOT / 'Flashcards' / 'data'
 SPEC_JS = ROOT / 'js' / 'spec.js'
-COUNTS_JS = ROOT / 'interactive' / 'spec-quiz' / 'cards.js'
+COUNTS_JS = ROOT / 'quiz' / 'cards.js'
 
 DECKS = {  # deck id (used in progress keys `${deck}_${cardId}`) → (file, subject letter, display name)
     'biology': ('IGCSE__Biology_v2.apkg', 'B', 'Biology'),

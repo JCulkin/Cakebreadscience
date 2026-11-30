@@ -161,6 +161,37 @@
   status = 301
   force = true
 
+# Permanent 301 redirects splitting /interactive/spec-quiz/ into /quiz/ and /breadventure/
+[[redirects]]
+  from = "/interactive/spec-quiz/practice.html"
+  to = "/quiz/practice.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/interactive/spec-quiz/quiz.html"
+  to = "/quiz/quiz.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/interactive/spec-quiz/reports.html"
+  to = "/quiz/reports.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/interactive/spec-quiz/diagram-lab.html"
+  to = "/quiz/diagram-lab.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/interactive/spec-quiz/*"
+  to = "/breadventure/:splat"
+  status = 301
+  force = true
+
 # Security headers site-wide
 [[headers]]
   for = "/*"

@@ -31,5 +31,5 @@ description: Flashcards (Flashcards/) and Examiner Key Words (js/key-words.js) â
 - **Copyright rule:** Local past-paper mark schemes may inform which general scientific terms matter, but zero Pearson text, mark-scheme lines, or paper codes may ever enter `js/key-words.js` or the repo.
 
 ## Checks & rebuilds
-- After changing any card's `spec` tag or adding/removing cards: regenerate `interactive/spec-quiz/cards.js` (`CARD_COUNTS`), update `Flashcards/data/index.json` counts, and run `node tools/spec/build_index.js`.
+- After changing any card's `spec` tag or adding/removing cards: regenerate `quiz/cards.js` (`CARD_COUNTS`), update `Flashcards/data/index.json` counts, and run `node tools/spec/build_index.js`.
 - Syntax-check inline JS in `Flashcards/index.html`, run `python tools/test/links.py .`, and check 390 px phone layout.

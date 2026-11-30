@@ -1,6 +1,6 @@
 ---
 trigger: model_decision
-description: The question bank (interactive/spec-quiz/questions.js, gens.js, diagrams.js, diagq.js) — writing or fixing questions, generators, code-drawn diagram questions, difficulty levels, quality rules, the bank checker. Use whenever questions or diagram makers are added or changed.
+description: The question bank (quiz/questions.js, gens.js, diagrams.js, diagq.js) — writing or fixing questions, generators, code-drawn diagram questions, difficulty levels, quality rules, the bank checker. Use whenever questions or diagram makers are added or changed.
 ---
 # The question bank
 
@@ -8,13 +8,13 @@ description: The question bank (interactive/spec-quiz/questions.js, gens.js, dia
 - Feeds **Layer 3 (AO1 entry → AO2/AO3 application & misconception refutation)** across Questing, Practice, Quick/Team Quiz, Set Work, and Lesson `[data-comp="dq"]` checks: **L1** = low-friction recall entry, **L2–L3** = calculations, graphs, seeded diagrams (`gens.js` / `diagq.js`) and unfamiliar scenarios for near/far transfer, with plausible misconception distractors + elaborative feedback (Tippett / Butler).
 
 ## Files and ids
-- `interactive/spec-quiz/questions.js`: `M(id, question, [correct, wrong, wrong, wrong], why)` (**correct first**; pages shuffle),
+- `quiz/questions.js`: `M(id, question, [correct, wrong, wrong, wrong], why)` (**correct first**; pages shuffle),
   `T(id, statement, true|false, why)`, `MH` / `TH` = ★ harder. Ids `<point>-NN` (`P3.5-03`).
 - `gens.js`: generators `G('P3.5-g1', r => ({q, o, x}), hard)` / `eqGen`; calculation ids go in `CALC_IDS`.
   Gotcha: `R.opts` drops non-positive values and `R.n` returns a string — pass raw numbers; build negative/zero options by hand.
 - `diagrams.js` (`DG`): ~57 code-drawn diagram makers (graphs, circuits, dot-and-cross, cells, heart, eye, food webs, Sankey, ray
   diagrams…), pure SVG, **seeded**: `DG.make(name, hard, seed)` redraws the same picture in any browser. Browse them at
-  `/interactive/spec-quiz/diagram-lab.html`.
+  `/quiz/diagram-lab.html`.
 - `diagq.js` (`DQ`): 219 permanent diagram question ids `<point>-dN`; `LIST` rows `[id, maker, ★, regex the question must match]`.
   `DQ.make(id[, seed])`, `DQ.fig(q)` (drawing above the question, tap to enlarge), `DQ.order(opts)` for letter answers.
   Save `q.seed` with any stored answer (set-work tests do) so the same drawing can be shown again.
@@ -34,16 +34,16 @@ description: The question bank (interactive/spec-quiz/questions.js, gens.js, dia
   Dot-and-cross: outer shells only by default; shared electrons in one column in the overlap; lone pairs on the shell; repeated ions stacked.
   Vary units and prefixes (not always cm or s). Double Award only (no electrolysis, transformers, moments, solubility curves…).
 - Single Award: questions beyond the Single Award wording are listed in `/js/course.js` `DA_ONLY`; add to it when you write one.
-- Students report questions (⚑) → `/interactive/spec-quiz/reports.html`; fix the wording in place, never change the id.
+- Students report questions (⚑) → `/quiz/reports.html`; fix the wording in place, never change the id.
 
 ## Checks (after every change)
-- `node tools/spec-quiz/check_bank.js interactive/spec-quiz` → **problems 0** (it also rolls each diagram id 40 times and checks levels).
+- `node tools/spec-quiz/check_bank.js breadventure` → **problems 0** (it also rolls each diagram id 40 times and checks levels).
 - `node tools/spec/build_index.js` → commit `js/spec-index.js`.
 - Any change re-queues the question for the user's review automatically (fingerprint). If he asked for the edit on a checked question:
   `node tools/review/keep.js q <ids> --why "user asked: …"` and commit `admin/review-approved.json`.
 
 ## Pages that show bank questions
-Load `/interactive/cell-game/cells.js`, `/interactive/spec-quiz/diagrams.js`, then `diagq.js` after `gens.js` (once); put `DQ.fig(q)` above
+Load `/interactive/cell-game/cells.js`, `/breadventure/diagrams.js`, then `diagq.js` after `gens.js` (once); put `DQ.fig(q)` above
 the question text; pass options through `DQ.order`; save `q.seed` with stored answers. Pages that only count questions need just `diagq.js`.
 Lessons use **frozen copies** in `lessons/assets/` — tell the user if you change a maker the lessons use.
 

@@ -12,7 +12,7 @@
    Revise links: Practice / mission with ?subs=C1a,C2.5,C2.7&n=15&t=<title> (sub-topic or point keys) (15 questions; "another 15" avoids the last ones). */
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const N = 15, Q = '/interactive/spec-quiz/';
+  const N = 15;
   const COL = { B: '#005e22', C: '#c8001e', P: '#d08000' }, SUBJ = { B: 'Biology', C: 'Chemistry', P: 'Physics' };
 
   /* the spec, sub-topic by sub-topic (from the full spec.js; Single Award filtering is done per guide) */
@@ -38,7 +38,7 @@
     });
   }
   const subsFor = course => subs().filter(sb => pointsFor(sb, course).length);
-  const reviseUrl = (mode, keys, title) => `${Q}${mode === 'quest' ? 'adventurer-mission.html' : 'practice.html'}?subs=${keys.join(',')}&n=${N}&t=${encodeURIComponent(title || '')}`;
+  const reviseUrl = (mode, keys, title) => `${mode === 'quest' ? '/breadventure/adventurer-mission.html' : '/quiz/practice.html'}?subs=${keys.join(',')}&n=${N}&t=${encodeURIComponent(title || '')}`;
   const flashcardsUrl = (keys, title) => `/Flashcards/?subs=${keys.join(',')}&t=${encodeURIComponent(title || '')}`;
   const specIdx = () => (typeof SPEC_INDEX !== 'undefined' && SPEC_INDEX) || window.SPEC_INDEX || null;
   function cardCount(pts) {

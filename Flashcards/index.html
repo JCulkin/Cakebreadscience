@@ -1150,7 +1150,7 @@
 
       <div class="top-buttons">
         <a href="/today/" class="top-btn link">✅ To do</a>
-        <a href="/interactive/spec-quiz/practice.html" class="top-btn link">📝 Practice Questions</a>
+        <a href="/quiz/practice.html" class="top-btn link">📝 Practice Questions</a>
         <span class="sp"></span>
         <button type="button" class="top-btn" onclick="openFamilyQuiz()" title="10 big tap-to-reveal cards so someone at home can quiz you (zero science knowledge needed)">👨‍👩‍👧 Family Quiz</button>
         <button type="button" class="top-btn" onclick="openGuide()">📖 Guide</button>
@@ -1269,7 +1269,7 @@
         </ul>
 
         <h3>Breadventure Land</h3>
-        <p>When signed in, flashcards power your adventurer in <a href="/interactive/spec-quiz/">Breadventure Land</a>:</p>
+        <p>When signed in, flashcards power your adventurer in <a href="/breadventure/">Breadventure Land</a>:</p>
         <ul>
           <li>Every due card: <strong>+2 XP</strong> (up to 60 a day), <strong>+1 Health</strong> and <strong>+1 mana</strong> for Breadventure Land, and a coin every 5 cards.</li>
           <li>Review <strong>15 cards</strong> in a day (or all due cards if fewer) for <strong>+1 move</strong> and a loot drop.</li>
@@ -1386,20 +1386,20 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
   <script src="/js/spec.js"></script>
-  <script src="/interactive/spec-quiz/questions.js"></script>
-  <script src="/interactive/spec-quiz/gens.js"></script>
+  <script src="/quiz/questions.js"></script>
+  <script src="/quiz/gens.js"></script>
   <script src="/js/diagq.js"></script>
   <script src="/js/course.js"></script>
-  <script src="/interactive/spec-quiz/cards.js"></script>
-  <script src="/interactive/spec-quiz/questing-engine.js"></script>
+  <script src="/quiz/cards.js"></script>
+  <script src="/breadventure/questing-engine.js"></script>
   <script src="/js/school.js"></script>
   <script src="/js/spec-point.js"></script>
   <script src="/js/key-words.js"></script>
   <script src="/js/spec-index.js"></script>
   <script src="/js/admin-config.js"></script>
   <script src="/js/account.js" data-bar data-section="Flashcards"></script>
-  <script src="/interactive/spec-quiz/adventurer-items.js"></script>
-  <script src="/interactive/spec-quiz/adventurer-pixel.js"></script>
+  <script src="/breadventure/adventurer-items.js"></script>
+  <script src="/breadventure/adventurer-pixel.js"></script>
   <script>
     /* Cakebread Science Flashcards — spaced repetition integrated with Breadventure Land.
        Card data: Flashcards/data/<deck>.json (permanent Anki card ids).
@@ -2015,7 +2015,7 @@
         <div class="q-bar ${d.done ? 'done' : ''}"><i style="width:${pct}%"></i></div>
         <div class="q-earned">Today: ${d.n} card${d.n === 1 ? '' : 's'} · +${d.xp} XP${d.xp >= QE.CARD.xpCap ? ' (daily max)' : ''} · ❤ +${d.n} Health · 🔮 +${d.n} mana · 🪙 +${d.coins}.
         A card rated Good or Easy on two different days is secured and counts for up to half of its spec point (prove the rest with Practice or Questing).</div></div>
-        <a class="q-go" href="/interactive/spec-quiz/adventurer-home.html">My Adventurer →</a>`;
+        <a class="q-go" href="/breadventure/adventurer-home.html">My Adventurer →</a>`;
     }
     function gain(html) {
       const g = document.createElement('div');
@@ -2034,7 +2034,7 @@
         <h3 style="margin:8px 0 4px">${esc(it.name)}</h3><p style="color:#555;margin-bottom:8px"><i>${esc(it.d)}</i></p>
         <p style="margin-bottom:10px"><b>+1 move</b> on Breadventure Land tonight.</p>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-          <a class="btn alt sm" href="/interactive/spec-quiz/adventurer-wardrobe.html">Wear it →</a>
+          <a class="btn alt sm" href="/breadventure/adventurer-wardrobe.html">Wear it →</a>
           <button type="button" class="btn sm" onclick="this.closest('.loot-pop').remove()">Keep going</button>
         </div></div>`;
       document.body.appendChild(box);
@@ -2428,7 +2428,7 @@
       const bullets = pt && pt.bullets ? `<ul>${pt.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : '';
       const extras = pt && window.SPECPT ? SPECPT.extras(pt) : '';
       const specUrl = (SUBJ_URL[L] || '/specifications/science.html') + '#' + encodeURIComponent(sp);
-      const pracUrl = '/interactive/spec-quiz/practice.html?point=' + encodeURIComponent(sp);
+      const pracUrl = '/quiz/practice.html?point=' + encodeURIComponent(sp);
       const resIcons = { lesson: '🎓', booklet: '📚', sheet: '📄', long: '✍️', eq: '🧮', game: '🎮' };
       const idxPt = window.SPEC_INDEX && SPEC_INDEX.pts && SPEC_INDEX.pts[sp];
       const extraLinks = idxPt && idxPt.r && SPEC_INDEX.res
@@ -2472,15 +2472,15 @@
         const weakPts = sessionWeakSpecs.filter(quizEligible);
         const cleanTitle = (sessionLabel || 'Flashcards').replace(/^[^\w]+/, '').trim();
         const pracHref = revPts.length
-          ? `/interactive/spec-quiz/practice.html?subs=${encodeURIComponent(revPts.join(','))}&n=10&t=${encodeURIComponent(cleanTitle)}`
-          : '/interactive/spec-quiz/practice.html';
+          ? `/quiz/practice.html?subs=${encodeURIComponent(revPts.join(','))}&n=10&t=${encodeURIComponent(cleanTitle)}`
+          : '/quiz/practice.html';
         const pracLabel = revPts.length
           ? `📝 Prove ${revPts.length === 1 ? revPts[0] : `these ${revPts.length} points`} in Practice`
           : '📝 Practice Questions';
         const questPts = weakPts.length ? weakPts : revPts;
         const questHref = questPts.length
-          ? `/interactive/spec-quiz/adventurer-mission.html?subs=${encodeURIComponent(questPts.join(','))}&n=10&t=${encodeURIComponent(cleanTitle)}`
-          : '/interactive/spec-quiz/adventurer-home.html';
+          ? `/breadventure/adventurer-mission.html?subs=${encodeURIComponent(questPts.join(','))}&n=10&t=${encodeURIComponent(cleanTitle)}`
+          : '/breadventure/adventurer-home.html';
         const questLabel = weakPts.length
           ? `⚔️ Quest on the ${weakPts.length} you found hard`
           : (revPts.length ? `⚔️ Quest on these points` : '🧭 My Adventurer →');
@@ -2494,7 +2494,7 @@
             ${canAddMore ? `<button type="button" class="btn alt" onclick="startDeck('${currentDeck}',true)">+5 new cards</button>` : ''}
             ${sessionDone > 0 ? `<a class="btn" style="background:#bbf7d0" href="${pracHref}">${pracLabel}</a>` : `<a class="btn alt" href="${pracHref}">${pracLabel}</a>`}
             <a class="btn alt" href="${questHref}">${questLabel}</a>
-            ${sessionDone > 0 && questPts.length ? `<a class="btn alt" href="/interactive/spec-quiz/adventurer-home.html">🧭 My Adventurer →</a>` : ''}
+            ${sessionDone > 0 && questPts.length ? `<a class="btn alt" href="/breadventure/adventurer-home.html">🧭 My Adventurer →</a>` : ''}
           </div>
         </div>`;
         updateStats();

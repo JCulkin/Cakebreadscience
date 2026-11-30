@@ -15,7 +15,7 @@
 | **Lessons** | `lessons/` *(moving to `/lessons/`)* | Teacher **Class Slides** (`deck.html`) + student **Revision Notes** (`index.html`) + synthetic exam bank |
 | **Printables** | `worksheets/`, `booklets/` *(combining under `/printables/`)* | Printable A4 worksheets, mark schemes (KS4 / SA / KS3) & Topic Booklets |
 | **Flashcards** | `Flashcards/` | SM-2 spaced repetition decks (`Flashcards/data/*.json`) + Family Quiz |
-| **Exam Questions & Breadventure** | `interactive/spec-quiz/` *(splitting into `/quiz/` & `/breadventure/`)* | Question bank, Practice Questions, Board Quick Quiz / Warm-Up & Breadventure Land |
+| **Exam Questions & Breadventure** | `breadventure/` *(splitting into `/quiz/` & `/breadventure/`)* | Question bank, Practice Questions, Board Quick Quiz / Warm-Up & Breadventure Land |
 | **Topic Interactives** | `interactive/*` | Subject simulations & games (Solar System, Run a Cell, What The Cell, Type Fast or Perish, etc.) |
 | **Shared Libraries** | `js/` & `css/` | Single source of truth: `spec.js`, `diagrams.js`, `cells.js`, `diagq.js`, `key-words.js`, `firebase-config.js`, `account.js`, `auth-gate.js` |
 | **Admin & Review** | `admin/`, `staging-review/` | Teacher console, Misconception Radar, Student approval & staging-only Review Hub |
@@ -29,7 +29,7 @@
 - **Fix a typo on any page:** Edit the `.html` or `.js` file on `staging` and push — no build step needed.
 - **Edit or add a quiz question:** Edit `questions.js` (never renumber or delete IDs — student progress saves against them). Verify with:
   ```bash
-  node tools/spec-quiz/check_bank.js interactive/spec-quiz
+  node tools/spec-quiz/check_bank.js breadventure
   ```
 - **Edit or add a flashcard:** Edit the deck JSON under `Flashcards/data/` (never change card IDs).
 - **Update the site-wide spec index** (after adding questions, flashcards, lessons, worksheets, or equations):
@@ -56,7 +56,7 @@
 1. **Always work on `staging`** (`main` costs 15 Netlify credits per deploy; `staging` PR previews are free).
 2. **Checks run automatically on every push** via `.github/workflows/check.yml`, or locally:
    ```bash
-   node tools/spec-quiz/check_bank.js interactive/spec-quiz
+   node tools/spec-quiz/check_bank.js breadventure
    python tools/test/links.py .
    python tools/test/smoke.py
    ```

@@ -32,7 +32,7 @@
       "summary": "Standalone preview of 13 original Edexcel-style exam questions (58 marks) across Biology 2f Respiration, Chemistry 1f Ionic bonding, Chemistry 1g Covalent bonding, and Physics 8 Astrophysics, with linked-chain & calculation mark schemes (Accept/Reject, Single Award filtering) rendered in both Revision Notes and 16:9 Class Slides views using 4 new live diagrams.js makers (respiration, allotropes, orbit, starlife).",
       "previewUrl": "/lessons/assets/exam-bank/preview.html",
       "extraLinks": [
-        { "label": "Diagram Lab (4 new makers)", "url": "/interactive/spec-quiz/diagram-lab.html" }
+        { "label": "Diagram Lab (4 new makers)", "url": "/quiz/diagram-lab.html" }
       ]
     },
     {

@@ -33,7 +33,7 @@ jobs:
 
       - name: Check question bank
         run: |
-          OUT=$(node tools/spec-quiz/check_bank.js interactive/spec-quiz)
+          OUT=$(node tools/spec-quiz/check_bank.js quiz)
           echo "$OUT"
           echo "$OUT" | grep -q "problems 0" || { echo "::error::Question bank reported problems"; exit 1; }
           if echo "$OUT" | grep -q "level problems"; then

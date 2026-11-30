@@ -71,7 +71,7 @@
       ? '/Flashcards/?sub=' + encodeURIComponent(info.subs[0])
       : '/Flashcards/?subs=' + encodeURIComponent(info.subs.join(','));
     items.push({ href: fcHref, text: 'Flashcards' });
-    items.push({ href: '/interactive/spec-quiz/practice.html?sub=' + encodeURIComponent(info.subs[0]), text: 'Practice' });
+    items.push({ href: '/quiz/practice.html?sub=' + encodeURIComponent(info.subs[0]), text: 'Practice' });
   }
   if (info.lessons && info.lessons.length) {
     for (var j = 0; j < info.lessons.length; j++) items.push(info.lessons[j]);

@@ -47,7 +47,7 @@ L.comps.dq = el => {
       return;
     }
     el.innerHTML = `<div class="dq-fig">${d.svg}</div><div class="dq-q">${d.q}</div><div class="dq-o">${opts.map(([t,i],k) => `<button data-i="${i}">${ord.letters?'':`<b>${keys[k]}</b> `}${t}</button>`).join('')}</div>
-      <div class="dq-x"></div><div class="dq-bar"><button class="dq-new">↻ Another example</button><a href="/interactive/spec-quiz/practice.html?point=${pt}">📝 Practise ${pt} →</a></div>`;
+      <div class="dq-x"></div><div class="dq-bar"><button class="dq-new">↻ Another example</button><a href="/quiz/practice.html?point=${pt}">📝 Practise ${pt} →</a></div>`;
     $$('.dq-o button', el).forEach(b => b.onclick = () => { if(el.classList.contains('done')) return; el.classList.add('done');
       $$('.dq-o button', el).forEach(x => x.classList.add(x.dataset.i === '0' ? 'ok' : (x === b ? 'no' : 'dim')));
       $('.dq-x', el).innerHTML = (b.dataset.i === '0' ? '<b>✓ Correct.</b> ' : '<b>✗ Not quite.</b> ') + (d.x || ''); });
@@ -62,7 +62,7 @@ function practise(){
   const sub = (body.className.match(/subj-(\w+)/)||[])[1], letter = {biology:'B', chemistry:'C', physics:'P'}[sub]; if(!letter) return;
   const pts = [...new Set($$('.wrap .spec').map(e => e.textContent.trim()).filter(t => /^\d+\.\d+$/.test(t)))];
   if(!pts.length) return;
-  chk.insertAdjacentHTML('beforeend', `<div class="practise"><h3>Practise these points</h3><div>${pts.map(p => `<a href="/interactive/spec-quiz/practice.html?point=${letter}${p}">📝 ${letter}${p}</a>`).join('')}</div></div>`);
+  chk.insertAdjacentHTML('beforeend', `<div class="practise"><h3>Practise these points</h3><div>${pts.map(p => `<a href="/quiz/practice.html?point=${letter}${p}">📝 ${letter}${p}</a>`).join('')}</div></div>`);
 }
 
 /* ---------- header extras ---------- */
@@ -73,7 +73,7 @@ function header(){
     if(!nav.querySelector('a[href="/"]')) nav.insertAdjacentHTML('afterbegin', `<a href="/" title="Cakebread Science home">🏠 Home</a>`);
     const badge = st === 'checked' ? '' : `<span class="status draft">Under review</span>`;
     const ex = body.dataset.topic ? '&exclude=' + encodeURIComponent(body.dataset.topic.replace(/^[a-z]/i, c => c.toUpperCase()).replace('/', '')) : '';
-    nav.insertAdjacentHTML('beforeend', badge + `<a class="pbtn2" style="background:#facc15;color:#111;text-decoration:none;border:2px solid #111" href="/interactive/spec-quiz/quiz.html?warmup=1${ex}" target="_blank" title="5 quick easy recall questions from topics covered before">🔥 Warm-Up</a><button class="pbtn2" id="hdrPresent">▶ Present on projector</button>`);
+    nav.insertAdjacentHTML('beforeend', badge + `<a class="pbtn2" style="background:#facc15;color:#111;text-decoration:none;border:2px solid #111" href="/quiz/quiz.html?warmup=1${ex}" target="_blank" title="5 quick easy recall questions from topics covered before">🔥 Warm-Up</a><button class="pbtn2" id="hdrPresent">▶ Present on projector</button>`);
   }
   const toc = $('.lhead .toc');
   if(toc && !toc.children.length){
@@ -195,7 +195,7 @@ function deck(){
   $('#dNextS').onclick = nextSlide; $('#dPrevS').onclick = prevSlide; $('#dAll').onclick = () => ovOpen() ? ovClose() : overview(); $('#ovClose').onclick = ovClose; $('#dExit').onclick = exit; $('#dFull').onclick = full;
   $('#dWarmup').onclick = () => {
     const ex = body.dataset.topic ? '&exclude=' + encodeURIComponent(body.dataset.topic.replace(/^[a-z]/i, c => c.toUpperCase()).replace('/', '')) : '';
-    window.open('/interactive/spec-quiz/quiz.html?warmup=1' + ex, '_blank');
+    window.open('/quiz/quiz.html?warmup=1' + ex, '_blank');
   };
   const blk = $('#black'); $('#dBlack').onclick = () => blk.classList.toggle('on'); blk.onclick = () => blk.classList.remove('on');
   stage.addEventListener('click', e => {

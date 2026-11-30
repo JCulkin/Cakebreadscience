@@ -212,16 +212,16 @@ details.cov-full:not([open]) .cf-top .chev::after{content:'▾'}
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 <script src="/js/account.js"></script>
 <script src="/js/spec.js"></script>
-<script src="/interactive/spec-quiz/questions.js"></script>
-<script src="/interactive/spec-quiz/gens.js"></script>
+<script src="/quiz/questions.js"></script>
+<script src="/quiz/gens.js"></script>
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
-<script src="/interactive/spec-quiz/cards.js"></script>
-<script src="/interactive/spec-quiz/questing-engine.js"></script>
-<script src="/interactive/spec-quiz/adventurer-items.js"></script>
-<script src="/interactive/spec-quiz/adventurer-pixel.js"></script>
-<script src="/interactive/spec-quiz/bland.js"></script>
-<script src="/interactive/spec-quiz/adventurer-shell.js"></script>
+<script src="/quiz/cards.js"></script>
+<script src="/breadventure/questing-engine.js"></script>
+<script src="/breadventure/adventurer-items.js"></script>
+<script src="/breadventure/adventurer-pixel.js"></script>
+<script src="/breadventure/bland.js"></script>
+<script src="/breadventure/adventurer-shell.js"></script>
 <script src="/js/admin-config.js"></script>
 <script src="/js/year.js"></script>
 <script src="/js/school.js"></script>
@@ -235,7 +235,7 @@ details.cov-full:not([open]) .cf-top .chev::after{content:'▾'}
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const strip = s => String(s || '').replace(/<[^>]+>/g, '');
-const Q = '/interactive/spec-quiz/';
+const Q = '/breadventure/';
 let drawn = false;
 
 const SLOW = new Set();

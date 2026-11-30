@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="adventurer.css">
+<link rel="stylesheet" href="/breadventure/adventurer.css">
 <style>
 /* Practice: the same questions and the same progress as Cakebread Questing, with no game on top */
 body{background:#f4f4f1}
@@ -104,7 +104,7 @@ h2{font:900 22px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;
 
   <section id="pick">
     <h1>Practice Questions</h1>
-    <p class="lede">Quick multiple-choice, calculation and diagram questions with instant marking — ten at a time, straight from the spec. A question is <b>secured</b> when you get it right first time on two different days, and secured questions secure the spec point. Everything here counts exactly as it does in <a href="index.html">Breadventure Land</a>.</p>
+    <p class="lede">Quick multiple-choice, calculation and diagram questions with instant marking — ten at a time, straight from the spec. A question is <b>secured</b> when you get it right first time on two different days, and secured questions secure the spec point. Everything here counts exactly as it does in <a href="/breadventure/">Breadventure Land</a>.</p>
     <div class="sum" id="sum"></div>
     <div id="setwork"></div>
     <h2>Suggested for you</h2>
@@ -145,7 +145,7 @@ h2{font:900 22px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="cards.js"></script>
-<script src="questing-engine.js"></script>
+<script src="/breadventure/questing-engine.js"></script>
 <script src="/js/year.js"></script>
 <script src="/js/admin-config.js"></script>
 <script src="/js/account.js"></script>
@@ -425,7 +425,7 @@ async function drawSet() {
       const mixUrl = items.length ? `practice.html?subs=${encodeURIComponent(items.join(','))}&n=${sp.qPerDay}&t=${encodeURIComponent(a.title || 'Homework')}&hw=${encHw}` : '';
       return `<div class="a"><b>${esc(a.title || 'Homework')}</b><small>Day ${sp.daysDone + 1} of ${sp.daysNeed} · ${sp.qPerDay} questions${a.due ? ' · due ' + fmt(a.due) : ''}</small>${late}
         <div class="pbw" title="${sp.daysDone} of ${sp.daysNeed} days"><i style="width:${sp.daysDone / sp.daysNeed * 100}%"></i></div>
-        <div class="chips">${mixUrl ? `<a class="go" href="${mixUrl}">Start Day ${sp.daysDone + 1} →</a>` : ''}${window.CBSMode && CBSMode.isPlain() ? '' : `<a href="adventurer-mission.html?subs=${encodeURIComponent(items.join(','))}&n=${sp.qPerDay}&t=${encodeURIComponent(a.title || 'Homework')}&hw=${encHw}">Breadventure Land</a>`}</div></div>`;
+        <div class="chips">${mixUrl ? `<a class="go" href="${mixUrl}">Start Day ${sp.daysDone + 1} →</a>` : ''}${window.CBSMode && CBSMode.isPlain() ? '' : `<a href="/breadventure/adventurer-mission.html?subs=${encodeURIComponent(items.join(','))}&n=${sp.qPerDay}&t=${encodeURIComponent(a.title || 'Homework')}&hw=${encHw}">Breadventure Land</a>`}</div></div>`;
     }
     const mixUrl = items.length ? `practice.html?subs=${encodeURIComponent(items.join(','))}&n=${Math.max(5, Math.min(20, p.target - p.got))}&t=${encodeURIComponent(a.title || 'Set work')}&hw=${encHw}` : '';
     return `<div class="a"><b>${esc(a.title || 'Work set')}</b><small>${p.got}/${p.target} right${a.due ? ' · due ' + fmt(a.due) : ''}</small>${late}

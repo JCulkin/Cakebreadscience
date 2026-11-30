@@ -15,7 +15,7 @@ Last release: **v6.0.0 "Student Home, Split Lessons, Synthetic Exam Bank & Revie
    with the published rules; also read commits that mention new data (new fields inside existing objects aren't caught by the grep).
    List anything new so the user adds the rule **before** the merge.
 3. **Past-paper check:** make sure no real exam questions, mark schemes or scans were committed.
-4. `node tools/spec-quiz/check_bank.js interactive/spec-quiz` → must say problems 0.
+4. `node tools/spec-quiz/check_bank.js breadventure` → must say problems 0.
 5. `node tools/spec/build_index.js`; commit `js/spec-index.js` / `admin/worksheets.json` if they really changed.
 6. Tests (local server on 8765): `python tools/test/smoke.py` (no page errors in any of the three runs),
    `python tools/test/links.py .` (expected hits only: two `([^` in admin/index.html, the maths template, `tools/pptx/b_template.html`),

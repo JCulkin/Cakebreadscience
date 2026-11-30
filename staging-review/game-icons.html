@@ -122,15 +122,15 @@ body.dark-swatches .icard .pair img.ui-svg{filter:brightness(0) invert(1)}
 
 <script>window.QE_PASSIVE = true;</script>
 <script src="/js/spec.js"></script>
-<script src="/interactive/spec-quiz/questions.js"></script>
-<script src="/interactive/spec-quiz/gens.js"></script>
+<script src="/quiz/questions.js"></script>
+<script src="/quiz/gens.js"></script>
 <script src="/js/diagq.js"></script>
-<script src="/interactive/spec-quiz/cards.js"></script>
-<script src="/interactive/spec-quiz/questing-engine.js"></script>
-<script src="/interactive/spec-quiz/adventurer-items.js"></script>
-<script src="/interactive/spec-quiz/adventurer-pixel.js"></script>
-<script src="/interactive/spec-quiz/bland.js"></script>
-<script src="/interactive/spec-quiz/adventurer-shell.js"></script>
+<script src="/quiz/cards.js"></script>
+<script src="/breadventure/questing-engine.js"></script>
+<script src="/breadventure/adventurer-items.js"></script>
+<script src="/breadventure/adventurer-pixel.js"></script>
+<script src="/breadventure/bland.js"></script>
+<script src="/breadventure/adventurer-shell.js"></script>
 <script>
 const ui = ADV.ui, mono = ADV.mono;
 
@@ -142,14 +142,14 @@ document.getElementById('kpis').innerHTML = [
 ].map(([n, l]) => `<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('');
 
 document.getElementById('jumpLinks').innerHTML = [
-  ['/interactive/spec-quiz/adventurer-home.html', ui('compass', 16), 'My Adventurer'],
-  ['/interactive/spec-quiz/adventurer-mission.html', ui('sword', 16), 'Mission'],
-  ['/interactive/spec-quiz/adventurer-map.html', ui('map', 16), 'World Map'],
-  ['/interactive/spec-quiz/adventurer-wardrobe.html', ui('shirt', 16), 'Wardrobe (Gear)'],
-  ['/interactive/spec-quiz/adventurer-wardrobe.html?tab=look', ui('pencil', 16), 'Wardrobe (Appearance)'],
-  ['/interactive/spec-quiz/adventurer-stats.html', ui('stats', 16), 'Stats'],
-  ['/interactive/spec-quiz/index.html', ui('key', 16), 'Landing page'],
-  ['/interactive/spec-quiz/practice.html', mono('res-practice', 15), 'Practice']
+  ['/breadventure/adventurer-home.html', ui('compass', 16), 'My Adventurer'],
+  ['/breadventure/adventurer-mission.html', ui('sword', 16), 'Mission'],
+  ['/breadventure/adventurer-map.html', ui('map', 16), 'World Map'],
+  ['/breadventure/adventurer-wardrobe.html', ui('shirt', 16), 'Wardrobe (Gear)'],
+  ['/breadventure/adventurer-wardrobe.html?tab=look', ui('pencil', 16), 'Wardrobe (Appearance)'],
+  ['/breadventure/adventurer-stats.html', ui('stats', 16), 'Stats'],
+  ['/breadventure/index.html', ui('key', 16), 'Landing page'],
+  ['/quiz/practice.html', mono('res-practice', 15), 'Practice']
 ].map(([href, ic, lbl]) => `<a href="${href}">${ic} ${lbl} →</a>`).join('');
 
 document.getElementById('comparisons').innerHTML = `

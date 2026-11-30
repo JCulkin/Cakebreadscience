@@ -47,7 +47,7 @@ description: Printable worksheets and booklets (worksheets/, booklets/) — code
 - Limiting reactants and the Avogadro constant are not in the Double Award spec.
 - KS3 leaves out: physics 1.10, 3.18, 3.19, 3.22, 4.14 calc, 5.7, 5.19, 5.21, 5.22, 7.7, 7.8, 8.6, standard form; chemistry 1.17, 1e2–1e5,
   electron part of 2.20, 2.35–2.36, 3.3–3.4, 4.5; biology SA:V calcs (2.16), symbol equations (2.19, 2.37), 2.89, 3.9, 3.30, 5.8, 5.12–5.14.
-- Code-drawn diagrams can come from `interactive/spec-quiz/diagrams.js` and `interactive/cell-game/cells.js`.
+- Code-drawn diagrams can come from `breadventure/diagrams.js` and `interactive/cell-game/cells.js`.
 
 ## Single Award (KS4 only)
 - No tags scattered through a sheet. **One Double-Award-only section → move it to the end** with `<span class="da">Double Award only</span>`.

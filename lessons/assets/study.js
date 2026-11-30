@@ -48,7 +48,7 @@ L.comps.dq = el => {
       <div class="dq-q">${d.q}</div>
       <div class="dq-o">${opts.map(([t,i],k) => `<button type="button" data-i="${i}">${ord.letters ? '' : `<b>${keys[k]}</b> `}${t}</button>`).join('')}</div>
       <div class="dq-x"></div>
-      <div class="dq-bar"><button type="button" class="dq-new">↻ Another example</button><a href="/interactive/spec-quiz/practice.html?point=${pt}">📝 Practise ${pt} →</a></div>`;
+      <div class="dq-bar"><button type="button" class="dq-new">↻ Another example</button><a href="/quiz/practice.html?point=${pt}">📝 Practise ${pt} →</a></div>`;
     $$('.dq-o button', el).forEach(b => b.onclick = () => {
       if(el.classList.contains('done')) return;
       el.classList.add('done');
@@ -638,7 +638,7 @@ function initPractiseLinks(){
   const pts = [...new Set($$('.wrap .spec').map(e => e.textContent.trim()).filter(t => /^\d+\.\d+$/.test(t)))];
   if(!pts.length) return;
   chk.insertAdjacentHTML('beforeend',
-    `<div class="practise"><h3>Practise by spec point</h3><div>${pts.map(p => `<a href="/interactive/spec-quiz/practice.html?point=${letter}${p}">📝 ${letter}${p}</a>`).join('')}</div></div>`);
+    `<div class="practise"><h3>Practise by spec point</h3><div>${pts.map(p => `<a href="/quiz/practice.html?point=${letter}${p}">📝 ${letter}${p}</a>`).join('')}</div></div>`);
 }
 
 /* ---------- boot ---------- */

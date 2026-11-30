@@ -44,15 +44,15 @@
     '/printables/worksheets/cross-curricular.html', '/printables/worksheets/archive.html',
     '/printables/booklets/',
     '/specifications/', '/specifications/science.html', '/specifications/maths.html',
-    '/interactive/spec-quiz/', '/interactive/spec-quiz/adventurer-home.html'
+    '/breadventure/', '/breadventure/adventurer-home.html'
   ]);
   var OPEN_PREFIX = [
     '/admin/', '/play/', '/leaderboards/', '/mascot/',
     '/staging-review/', '/printables/worksheets/diff/', '/lessons/diff/'
   ];
-  var FREE_LESSON_RE = /^\/interactive\/lessons\/(biology\/1|chemistry\/1a|physics\/8)(\/|$)/i;
+  var FREE_LESSON_RE = /^\/lessons\/(biology\/1|chemistry\/1a|physics\/8)(\/|$)/i;
   var FREE_WORKSHEET_RE = /^\/printables\/worksheets\/(biology\/ks[34]\/1_living_organisms|chemistry\/ks[34]\/1a_states_of_matter|physics\/ks4\/3b2_wave_speed(?:_sa)?|physics\/ks3\/8bc_space_stars|maths\/1\.1_integers_negative_numbers)(?:_ms)?\.html$/i;
-  var MISSION_RE = /^\/interactive\/spec-quiz\/(adventurer-mission|practice)\.html$/i;
+  var MISSION_RE = /^(\/breadventure\/adventurer-mission|\/quiz\/practice)\.html$/i;
 
   function accessFor(pathname) {
     var p = normPath(pathname);
@@ -227,7 +227,7 @@
       ? 'You have completed your free sample mission. Sign in with your Google account to unlock unlimited missions, XP, flashcards, lessons and worksheets.'
       : 'Cakebread Science is for students with an approved account. Sign in with Google to get full access — new accounts are approved by your teacher.';
     var missionLink = !isMission && freeMissionsUsed() < FREE_MISSION_LIMIT
-      ? '<a class="btn alt" href="/interactive/spec-quiz/adventurer-mission.html">⚔ Try 1 free mission</a>' : '';
+      ? '<a class="btn alt" href="/breadventure/adventurer-mission.html">⚔ Try 1 free mission</a>' : '';
     showOverlay(
       faceImg('happy') +
       '<h1>' + h + '</h1>' +

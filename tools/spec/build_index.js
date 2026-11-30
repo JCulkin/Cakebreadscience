@@ -2,8 +2,8 @@
    Run from the repo root after adding questions, flashcards, lessons, worksheets, long answers or equations:
        node tools/spec/build_index.js
    Sources (all read from the repo, nothing typed by hand):
-     interactive/spec-quiz/spec.js        the spec (point keys like 'B2.27' = subject letter + number; Units sub-topics skipped)
-     interactive/spec-quiz/questions.js   quiz questions per point (+ gens.js generators)
+     breadventure/spec.js        the spec (point keys like 'B2.27' = subject letter + number; Units sub-topics skipped)
+     quiz/questions.js   quiz questions per point (+ gens.js generators)
      Flashcards/data/*.json               flashcards per point (field `spec`)
      lessons/lessons.json     lessons with a draft or version; points from the draft's <span class="spec"> chips
      worksheets/{biology,chemistry,physics}/(ks4/|ks3/)*.html   the sheet's spec line (class="spec-ref", or "spec points a to b" in the meta description)
@@ -53,7 +53,7 @@ function addRes(kind, title, url, keys) {
 
 /* ---- quiz questions ---- */
 const qctx = vm.createContext({ console, Math, Date, JSON });
-vm.runInContext(['js/spec.js', 'interactive/spec-quiz/questions.js', 'interactive/spec-quiz/gens.js', 'js/diagq.js'].map(rd).join('\n;\n') + '\n;globalThis.Q = QUESTIONS;', qctx);
+vm.runInContext(['js/spec.js', 'quiz/questions.js', 'quiz/gens.js', 'js/diagq.js'].map(rd).join('\n;\n') + '\n;globalThis.Q = QUESTIONS;', qctx);
 for (const q of qctx.Q) if (P[q.s]) P[q.s].n++;
 
 /* ---- flashcards ---- */

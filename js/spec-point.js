@@ -3,7 +3,7 @@
      SPECPT.extras(p)   → HTML to put after the point's main text: equation box, scope note, and (B1.2–1.4) the long
                           description folded behind "… more" (B1.2 split into Plants / Animals / Fungi / Protoctists tabs)
      SPECPT.heading(p)  → the spec's small section label ("Flowering plants", "Humans" …) when a point starts one, else ''
-   Data from interactive/spec-quiz/spec.js: p.eq, p.note, p.detail, p.h. Printing opens every "more". No hover needed (phones). */
+   Data from breadventure/spec.js: p.eq, p.note, p.detail, p.h. Printing opens every "more". No hover needed (phones). */
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const css = `.spx-eq{display:inline-block;margin:5px 0 2px;font:700 14px 'Barlow',Arial,sans-serif;background:#eef4ff;border:1.5px solid #1d4ed8;color:#1e3a8a;padding:2px 9px;border-radius:4px}

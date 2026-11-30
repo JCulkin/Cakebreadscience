@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <script>/* plain mode (set on Student Home, Practice, Flashcards or Help): deep links open Practice instead of a mission */
-try { if (localStorage.getItem('cbs.plain') === '1' && /[?&](?:point|sub|subs)=/.test(location.search)) location.replace('practice.html' + location.search); } catch (e) {}</script>
+try { if (localStorage.getItem('cbs.plain') === '1' && /[?&](?:point|sub|subs)=/.test(location.search)) location.replace('/quiz/practice.html' + location.search); } catch (e) {}</script>
 <link rel="stylesheet" href="adventurer.css">
 <style>
 .wrap{max-width:900px}
@@ -203,13 +203,13 @@ try { if (localStorage.getItem('cbs.plain') === '1' && /[?&](?:point|sub|subs)=/
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 <script src="/js/spec.js"></script>
 <script src="/js/spec-index.js"></script>
-<script src="questions.js"></script>
-<script src="gens.js"></script>
+<script src="/quiz/questions.js"></script>
+<script src="/quiz/gens.js"></script>
 <script src="/js/cells.js"></script>
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
-<script src="cards.js"></script>
+<script src="/quiz/cards.js"></script>
 <script src="questing-engine.js"></script>
 <script src="adventurer-items.js"></script>
 <script src="adventurer-pixel.js"></script>
@@ -222,7 +222,7 @@ const S = ADV.S, $ = id => document.getElementById(id), ui = ADV.ui, mono = ADV.
 if ($('toPlainBtn')) $('toPlainBtn').onclick = () => {
   if (window.CBSMode) CBSMode.set(true);
   else try { localStorage.setItem('cbs.plain', '1'); } catch (e) {}
-  location.href = 'practice.html' + location.search;
+  location.href = '/quiz/practice.html' + location.search;
 };
 const SCI_COL = { B: '#005e22', C: '#c8001e', P: '#b45309' }, STAT = { B: ['Health', 'b', 'hp'], C: ['Magic', 'c', 'mag'], P: ['Strength', 'p', 'str'] };
 /* misconceptions to fight: one per sub-topic, with its own lines and sprite (misconceptions.js) */

@@ -1,8 +1,8 @@
 ---
 trigger: model_decision
-description: Breadventure Land (interactive/spec-quiz/) — the revision game, its engine and securing rules, World Map, missions, Practice Questions, Quick quiz, items, Stats, Flashcards integration. Use when editing anything in interactive/spec-quiz/, Flashcards/ or the To do page's game parts.
+description: Breadventure Land (breadventure/) — the revision game, its engine and securing rules, World Map, missions, Practice Questions, Quick quiz, items, Stats, Flashcards integration. Use when editing anything in breadventure/, Flashcards/ or the To do page's game parts.
 ---
-# Breadventure Land (`interactive/spec-quiz/`)
+# Breadventure Land (`breadventure/`)
 
 ## Role in the site learning strategy & research principles
 - Owns **Layer 3 (application, misconception busting & spaced proof)** alongside plain Practice (`practice.html`):
