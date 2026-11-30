@@ -170,7 +170,7 @@
       "mobileReady": true,
       "touchReady": true,
       "issues": [],
-      "summary": "Visual-coherent Physics 8 stellar evolution lab with Initial Mass (0.5–25 M_sun) and Age (0–100%) sliders + Play button, animated Nebula -> Protostar -> Main sequence (with balanced gravity/fusion pressure arrows) -> Red giant/supergiant -> White dwarf / Supernova -> Neutron star or Black hole, live colour-temp bar, and 3 exam-trap checks."
+      "summary": "Full-bleed dark-space Physics 8 stellar evolution lab with local feathered NASA/ESA imagery, boiling solar-granulation star rendering, continuous Initial Mass (0.5–25 M_sun) and Age (0–100%) sliders, clickable pathway stepper, and optional force arrows (off by default)."
     },
     {
       "id": "waves",
