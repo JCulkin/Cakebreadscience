@@ -741,7 +741,11 @@
     pin.innerHTML = '<span class="dot" style="background:' + b.color + ';color:' + b.color + '"></span><span>' + b.name + '</span>';
     pin.addEventListener('click', function (ev) {
       ev.stopPropagation();
-      selectBody(b.id, true);
+      selectBody(b.id, 'focus');
+    });
+    pin.addEventListener('dblclick', function (ev) {
+      ev.stopPropagation();
+      focusCameraOn(b.id);
     });
     labelsLayer.appendChild(pin);
 
@@ -1057,6 +1061,17 @@
     updateJumpBarActive();
   }
 
+  function switchFocusOnly(id) {
+    state.focusId = id;
+    var b = bodyById[id];
+    if (b && !b.isRegion) {
+      // Preserve current zoom distance; only push out slightly if zoomed so close we'd clip inside a larger body
+      var minSafe = Math.max(getBodyRadius(b) * 2.4, camCtrl.minDist);
+      if (camCtrl.targetDist < minSafe) camCtrl.targetDist = minSafe;
+    }
+    updateJumpBarActive();
+  }
+
   function updateCamera(dt) {
     var focusEnt = entries[state.focusId];
     if (focusEnt) {
@@ -1164,7 +1179,7 @@
     if (hits.length > 0) {
       var id = hits[0].object.userData.bodyId;
       if (id) {
-        selectBody(id, true);
+        selectBody(id, 'focus');
         return;
       }
     }
@@ -1182,7 +1197,7 @@
       var d = Math.hypot(sx - (clientX - rect.left), sy - (clientY - rect.top));
       if (d < bestPx) { bestPx = d; bestId = b.id; }
     });
-    if (bestId) selectBody(bestId, true);
+    if (bestId) selectBody(bestId, 'focus');
   }
 
   /* ═══════════════════════ FORCE & MOTION 3D ARROWS (P8.4) ═══════════════════════ */
@@ -1540,7 +1555,7 @@
 
     factBody.querySelectorAll('[data-jump]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        selectBody(btn.dataset.jump, true);
+        selectBody(btn.dataset.jump, 'focus');
       });
     });
 
@@ -1582,25 +1597,29 @@
     speedReadout.textContent = formatSpeedLabel(getSimDaysPerSec());
   }
 
-  function selectBody(id, flyCamera) {
+  function selectBody(id, camMode) {
     var b = bodyById[id];
     if (!b) return;
     state.selectedId = id;
     state.activePhotoIdx = 0;
 
-    // Smoothly slow down when inspecting fast-orbiting moons or the ISS so they don't blur!
-    if (b.category === 'satellite' && state.speedSlider > 22) {
-      setSpeedSlider(16); // ~8 min/s -> ISS completes a clean visible lap around Earth in ~12 seconds!
-    } else if (b.category === 'moon' && Math.abs(b.periodDays) < 8 && state.speedSlider > 45) {
-      setSpeedSlider(38); // ~2 hr/s -> Io / Phobos / Enceladus glide smoothly
-    } else if (b.id === 'earth' && state.speedSlider > 68) {
-      setSpeedSlider(54); // ~1.2 days/s -> watch Moon orbit & Earth spin cleanly
+    // Only slow speed automatically when actually flying close (or inspecting tiny fast moons/ISS)
+    if (camMode === true || camMode === 'zoom') {
+      if (b.category === 'satellite' && state.speedSlider > 22) {
+        setSpeedSlider(16);
+      } else if (b.category === 'moon' && Math.abs(b.periodDays) < 8 && state.speedSlider > 45) {
+        setSpeedSlider(38);
+      } else if (b.id === 'earth' && state.speedSlider > 68) {
+        setSpeedSlider(54);
+      }
     }
 
     renderFactFile(id);
     factDrawer.classList.remove('hidden');
     factBody.scrollTop = 0;
-    if (flyCamera) {
+    if (camMode === 'focus') {
+      switchFocusOnly(id);
+    } else if (camMode === true || camMode === 'zoom') {
       focusCameraOn(id);
     }
     updateJumpBarActive();
@@ -1639,7 +1658,10 @@
         var shortName = b.name.replace(/^The /, '').replace(/^Comet /, '').replace(/^Main /, '').replace(/^101955 /, '').replace(/^4 /, '');
         btn.innerHTML = '<span class="jdot" style="background:' + b.color + '"></span>' + esc(shortName);
         btn.addEventListener('click', function () {
-          selectBody(id, true);
+          selectBody(id, 'focus');
+        });
+        btn.addEventListener('dblclick', function () {
+          focusCameraOn(id);
         });
         jumpBar.appendChild(btn);
       });
@@ -1813,7 +1835,14 @@
   });
 
   btnFly.addEventListener('click', function () {
-    if (state.selectedId) focusCameraOn(state.selectedId);
+    if (!state.selectedId) return;
+    var b = bodyById[state.selectedId];
+    if (b) {
+      if (b.category === 'satellite' && state.speedSlider > 22) setSpeedSlider(16);
+      else if (b.category === 'moon' && Math.abs(b.periodDays) < 8 && state.speedSlider > 45) setSpeedSlider(38);
+      else if (b.id === 'earth' && state.speedSlider > 68) setSpeedSlider(54);
+    }
+    focusCameraOn(state.selectedId);
   });
   btnCloseFact.addEventListener('click', closeFactFile);
 
