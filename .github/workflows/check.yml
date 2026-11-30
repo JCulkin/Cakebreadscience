@@ -3,8 +3,6 @@ name: Site checks
 on:
   push:
     branches: [staging, main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
