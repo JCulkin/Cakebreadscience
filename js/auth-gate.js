@@ -451,7 +451,7 @@
             if (!pollId && window.CBSNet) {
               pollId = setInterval(function () {
                 if (state.status !== 'pending' || state.user !== u) { stopPoll(); return; }
-                CBSNet.rtGet('gameAccess/' + u.uid, 6000).then(handleAccess).catch(function () {});
+                CBSNet.rtGet('gameAccess/' + u.uid, 6000).then(handleAccess).catch(function (e) { console.warn('[auth-gate] gameAccess poll failed', e); });
               }, 5000);
             }
             return;
@@ -475,12 +475,12 @@
             state.status = 'pending'; state.reason = 'pending'; emit();
             if (shouldEnforceNow()) renderPending(u);
             var req = { status: 'pending', name: u.displayName || '', email: u.email || '', t: Date.now() };
-            if (window.CBSNet) CBSNet.rtSet('gameAccess/' + u.uid, req, 8000).catch(function () {});
-            else if (ref) ref.set(req).catch(function () {});
+            if (window.CBSNet) CBSNet.rtSet('gameAccess/' + u.uid, req, 8000).catch(function (e) { console.warn('[auth-gate] gameAccess request failed', e); });
+            else if (ref) ref.set(req).catch(function (e) { console.warn('[auth-gate] gameAccess request failed', e); });
             if (!pollId && window.CBSNet) {
               pollId = setInterval(function () {
                 if (state.status !== 'pending' || state.user !== u) { stopPoll(); return; }
-                CBSNet.rtGet('gameAccess/' + u.uid, 6000).then(handleAccess).catch(function () {});
+                CBSNet.rtGet('gameAccess/' + u.uid, 6000).then(handleAccess).catch(function (e) { console.warn('[auth-gate] gameAccess poll failed', e); });
               }, 5000);
             }
           });

@@ -2,7 +2,9 @@
 trigger: model_decision
 description: Games and interactives (interactive/cell-game, elements-game, typing-game, older interactives), shared leaderboards, game access gate, and the Elevenstudents/ section of students' own games. Use when editing a game, adding a student's game or touching leaderboards.
 ---
-# Games, interactives and Eleven Students
+# Games, interactives and Eleven Students (`interactive/*`)
+
+**Owner Chat: Interactives** — owns `/interactive/*` (standalone subject simulations & topic games only — Lessons live in `/lessons/` and Breadventure Land lives in `/breadventure/`). **`Elevenstudents/` is a frozen legacy archive** — do not refactor or upgrade its legacy Firebase games unless the user explicitly asks.
 
 ## Role in the site learning strategy
 - **Curriculum interactives** (`Elements 1–20`, `What The Cell`, `Type Fast or Perish v2`, `Physics Equations`, `Waves`, `Chemical Tests`, `Food Webs`, etc.) build **visual/symbolic automaticity & fluency** so core facts don't clog working memory during multi-step AO2/AO3 problems (indexed in `tools/spec/build_index.js`).

@@ -2,7 +2,9 @@
 trigger: model_decision
 description: Teacher admin console (admin/), Review portal, study guides, set work and tests, year groups, the students' To do page (today/), spec trackers (specifications/), homepage and site-wide shared scripts. Use when editing admin pages, student dashboards, the homepage or js/ shared scripts.
 ---
-# Admin, students' pages and shared scripts
+# Admin, students' pages and shared scripts (`admin/`, `js/`, `today/`, `work/`, `guide/`, `specifications/`)
+
+**Owner Chat: MAIN (Site / Admin)** — owns `/admin/` (`admin.css` + modular `admin-*.js`), `/js/` shared scripts (`cbs-ui.js`, `firebase-config.js`, `account.js`, `auth-gate.js`, `school.js`, `study-guide.js`, `tracker.js`, `year.js`, `course.js`, `spec.js`), `/css/`, `/today/`, `/work/`, `/guide/`, `/specifications/`, `/how-to-use/`, `/research/`, `/staging-review/`, and `/firebase/`.
 
 ## Admin console — `/admin/` (admins only, noindex)
 - **One grouped menu on every admin page: `/admin/admin-nav.js`** — Students (Overview, Students, Spec map, Teaching) · Content (Questions,

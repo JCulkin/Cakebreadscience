@@ -4,6 +4,8 @@ description: Cakebread Lessons (lessons/) — Class Slides (deck.html) vs. Revis
 ---
 # Cakebread Lessons (`lessons/`)
 
+**Owner Chat: Lessons** — owns `/lessons/` (Class Slides `deck.html`, Revision Notes `index.html`, and lesson assets). **Never duplicate `/js/diagrams.js`, `/js/cells.js`, `/js/diagq.js`, or `/js/spec.js`** — always load them from `/js/`.
+
 ## Official naming & strategy (Layer 1 — Understand)
 Umbrella brand: **Cakebread Lessons** — split strictly into two named parts (**never** call lesson pages *"Study Guides"*, which is reserved by the school for printable test study guides in `/guide/`):
 - **Class Slides (`draft/deck.html` / `#present`, 1600×900):** Teacher projector deck grounded in **Cognitive Load Theory** (Sweller), **Mayer's Multimedia Principles**, and **Formative Hinge Checks** (Wiliam):

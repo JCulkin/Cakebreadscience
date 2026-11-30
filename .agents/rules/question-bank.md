@@ -1,8 +1,10 @@
 ---
 trigger: model_decision
-description: The question bank (quiz/questions.js, gens.js, diagrams.js, diagq.js) — writing or fixing questions, generators, code-drawn diagram questions, difficulty levels, quality rules, the bank checker. Use whenever questions or diagram makers are added or changed.
+description: The question bank (quiz/questions*.js, quiz/gens.js, js/diagrams.js, js/diagq.js) — writing or fixing questions, generators, code-drawn diagram questions, difficulty levels, quality rules, the bank checker. Use whenever questions or diagram makers are added or changed.
 ---
-# The question bank
+# The question bank (`quiz/`, `js/diagrams.js`, `js/diagq.js`)
+
+**Owner Chat: Exam Qs** — owns `/quiz/` (`questions.js`, `questions-bio.js`, `questions-chem.js`, `questions-phys.js`, `gens.js`, `practice.html`, `quiz.html`, `quiz.js`, `reports.html`, `diagram-lab.html`) and shared `/js/diagrams.js` + `/js/diagq.js`. Check with `node tools/spec-quiz/check_bank.js quiz`.
 
 ## Role in the site learning strategy
 - Feeds **Layer 3 (AO1 entry → AO2/AO3 application & misconception refutation)** across Questing, Practice, Quick/Team Quiz, Set Work, and Lesson `[data-comp="dq"]` checks: **L1** = low-friction recall entry, **L2–L3** = calculations, graphs, seeded diagrams (`gens.js` / `diagq.js`) and unfamiliar scenarios for near/far transfer, with plausible misconception distractors + elaborative feedback (Tippett / Butler).

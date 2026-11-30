@@ -1323,7 +1323,7 @@ window.saveSettings = async function () {
   saveLocal();
   const ref = userDocRef();
   if (ref) {
-    try { await withTimeout(ref.set({ settings }, { merge: true }), 8000); } catch (e) {}
+    try { await withTimeout(ref.set({ settings }, { merge: true }), 8000); } catch (e) { console.warn('[flashcards] settings save failed', e); }
   }
   closeSettings();
   renderAllDeckUI();
@@ -1340,7 +1340,7 @@ window.resetProgress = async function () {
   saveLocal();
   const ref = userDocRef();
   if (ref) {
-    try { await withTimeout(ref.update({ progress: {}, settings }), 8000); } catch (e) {}
+    try { await withTimeout(ref.update({ progress: {}, settings }), 8000); } catch (e) { console.warn('[flashcards] progress reset failed', e); }
   }
   closeSettings();
   renderAllDeckUI();

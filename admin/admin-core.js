@@ -2,13 +2,13 @@
 /* Admin console (rebuilt 10 Nov 2026): the whole site + Breadventure Land. Reads Firestore users/*, specProgress/*,
    and Realtime Database specQuizBoard, specQuizReports, gameScores. Progress maths comes from QE.analyse (same rules as the game). */
 const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const strip = s => String(s || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
+const esc = window.CBSUI ? CBSUI.esc : (s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
+const strip = window.CBSUI ? CBSUI.strip : (s => String(s || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' '));
 const SCI = { B: 'Biology', C: 'Chemistry', P: 'Physics' };
 const DAY = 864e5, TODAY = QE.TODAY, WEEK = QE.WEEK;
 const dstr = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const lastDays = n => { const t = new Date(TODAY + 'T12:00:00').getTime(); return [...Array(n)].map((_, i) => dstr(t - (n - 1 - i) * DAY)); };
-const ago = t => { if (!t) return 'never'; const d = (Date.now() - t) / DAY; return d < 1 / 24 ? 'just now' : d < 1 ? Math.round(d * 24) + 'h ago' : d < 2 ? 'yesterday' : d < 30 ? Math.floor(d) + ' days ago' : new Date(t).toLocaleDateString('en-GB'); };
+const ago = window.CBSUI ? CBSUI.ago : (t => { if (!t) return 'never'; const d = (Date.now() - t) / DAY; return d < 1 / 24 ? 'just now' : d < 1 ? Math.round(d * 24) + 'h ago' : d < 2 ? 'yesterday' : d < 30 ? Math.floor(d) + ' days ago' : new Date(t).toLocaleDateString('en-GB'); });
 const xpFor = l => 100 * l * (l - 1) / 2;
 const levelOf = (xp, pts, course) => { let l = 1; while (xpFor(l + 1) <= xp) l++; return Math.min(l, 2 + Math.floor(pts / (course === 'SA' ? 4 : 5))); };
 const QBYID = {}; QUESTIONS.forEach(q => QBYID[q.id] = q);
@@ -21,7 +21,7 @@ let auth = null;
 function bootAdmin() {
   /* ---------- sign in (admins only) ---------- */
   firebase.initializeApp(window.firebaseConfig);
-  const auth = firebase.auth();
+  auth = firebase.auth();
   auth.onAuthStateChanged(u => {
     ME = u;
     $('who').innerHTML = u ? `${esc(u.email)} <button id="so">Sign out</button>` : '';

@@ -1,8 +1,10 @@
 ---
 trigger: model_decision
-description: Printable worksheets and booklets (worksheets/, booklets/) — codes, KS3 and KS4 sets, Single Award twins, mark schemes, A4 print and greyscale rules, the worksheets home page. Use when making or editing any worksheet, mark scheme or booklet.
+description: Printable worksheets and booklets (printables/worksheets/, printables/booklets/) — codes, KS3 and KS4 sets, Single Award twins, mark schemes, A4 print and greyscale rules, the printables hub. Use when making or editing any worksheet, mark scheme or booklet.
 ---
-# Worksheets and booklets
+# Worksheets and booklets (`printables/`)
+
+**Owner Chat: Printables** — owns `/printables/` (`printables/index.html`, `printables/worksheets/`, `printables/booklets/`). Always load shared diagram libraries from `/js/diagrams.js` and `/js/cells.js`.
 
 ## Role in the site learning strategy & research principles
 - Own **Layer 4 (written exam practice — assembling recalled facts into coherent 2–6 mark answers)**, grounded in **Faded Worked-Example Scaffolding** (Sweller; Pearson & Gallagher: worked first rows, word banks on KS3/SA, progressive ramp `recall → single-step → multi-step → unfamiliar`) and **Attempt-First Self-Explanation** (students write answers first, then mark in another colour pen using the mark scheme).

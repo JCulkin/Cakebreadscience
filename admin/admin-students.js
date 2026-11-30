@@ -288,7 +288,7 @@ function openStudent(uid) {
   if ($('hid')) $('hid').onclick = async () => {
     const next = !s.hide;
     try { await DB.collection('users').doc(uid).update({ 'specQuiz.hide': next, 'specQuiz.updatedAt': Date.now() }); s.hide = next; s.prog.hide = next;
-      try { if (D.board[uid]) { await RT.ref('specQuizBoard/' + uid + '/hide').set(next); D.board[uid].hide = next; } } catch (e) {}
+      try { if (D.board[uid]) { await RT.ref('specQuizBoard/' + uid + '/hide').set(next); D.board[uid].hide = next; } } catch (e) { console.warn('[admin] board hide sync failed', e); }
       msg(next ? 'Hidden from the Breadventure Land boards.' : 'Shown on the Breadventure Land boards again.', true);
       $('hid').textContent = next ? 'Show on leaderboards' : 'Hide from leaderboards'; drawStudents(); drawBoards();
     } catch (e) { msg('Could not save: ' + (e.code || e.message)); }
@@ -303,7 +303,7 @@ document.addEventListener('click', async e => {
     const upd = { 'questing.nickPending': null, 'questing.updatedAt': Date.now() };
     if (ok) upd['questing.nick'] = s.pending;
     await DB.collection('users').doc(uid).update(upd);
-    if (ok) { try { if (D.board[uid]) { await RT.ref('specQuizBoard/' + uid + '/name').set(s.pending); D.board[uid].name = s.pending; } } catch (err) {} s.nick = s.pending; s.game.nick = s.pending; }
+    if (ok) { try { if (D.board[uid]) { await RT.ref('specQuizBoard/' + uid + '/name').set(s.pending); D.board[uid].name = s.pending; } } catch (err) { console.warn('[admin] board name sync failed', err); } s.nick = s.pending; s.game.nick = s.pending; }
     s.pending = ''; s.game.nickPending = null;
     drawOverview(); drawStudents(); drawBoards(); if ($('drawer').classList.contains('on')) openStudent(uid);
   } catch (err) { if (out) { out.className = 'msg err'; out.textContent = 'Could not save: ' + (err.code || err.message) + '. The Firestore rules may not let admins edit students.'; } }

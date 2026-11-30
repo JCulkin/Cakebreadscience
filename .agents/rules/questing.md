@@ -1,8 +1,10 @@
 ---
 trigger: model_decision
-description: Breadventure Land (breadventure/) — the revision game, its engine and securing rules, World Map, missions, Practice Questions, Quick quiz, items, Stats, Flashcards integration. Use when editing anything in breadventure/, Flashcards/ or the To do page's game parts.
+description: Breadventure Land (breadventure/) — the revision game, its engine and securing rules, World Map, missions, items, Stats, Flashcards integration. Use when editing game mechanics or visuals in breadventure/.
 ---
 # Breadventure Land (`breadventure/`)
+
+**Owner Chat: Breadventure Land** — owns `/breadventure/` (**game mechanics, engine & visuals ONLY**). **Never write or edit questions in `/quiz/`** — load question data read-only from `/quiz/questions*.js` + `/quiz/gens.js` and shared libraries from `/js/`.
 
 ## Role in the site learning strategy & research principles
 - Owns **Layer 3 (application, misconception busting & spaced proof)** alongside plain Practice (`practice.html`):
