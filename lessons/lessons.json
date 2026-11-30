@@ -14,9 +14,11 @@
               "code": "1a",
               "title": "Characteristics of living organisms",
               "spec": "1.1",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-11-30",
-              "versions": [],
+              "versions": [
+                "2026-11-30"
+              ],
               "split": true,
               "studentStatus": "draft"
             },
@@ -235,11 +237,11 @@
               "code": "1f",
               "title": "Ionic bonding",
               "spec": "1.37–1.43",
-              "status": "draft",
+              "status": "checked",
               "split": true,
               "draftUpdated": "2026-11-30",
               "versions": [
-                "2026-11-30-3"
+                "2026-11-30-4"
               ],
               "studentStatus": "draft"
             },
