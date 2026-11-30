@@ -46,4 +46,4 @@ When the user pastes a recipe website URL, text, or PDF to add to `/recipes.html
 - **Categories (`CAT_ORDER`):** `"Breads"`, `"Mains"`, `"Bits"`, `"Dressings"`, `"Pickles"`, `"Preserves"`, `"Meat"`, `"Sweet"`.
 - **Visual grouping (optional):** use `{head: "Sauce"}` for sub-sections and `tone: "red" | "green" | "blue" | "warn"` on related ingredient/step groups (e.g. spice mix, optional finish, uncertain tweak).
 - **Images:** save dish photos locally to `img/recipes/<id>.jpg` (never hotlink third-party blog URLs) and set `img: "img/recipes/<id>.jpg"`.
-- **Before committing:** syntax-check the inline `<script>` in `recipes.html` with Node, verify zero `cup`/`tbsp`/`tsp`/whole-veg units remain, check 390 px mobile layout, and work on `staging` only.
+- **Before finishing:** syntax-check the inline `<script>` in `recipes.html` with Node, verify zero `cup`/`tbsp`/`tsp`/whole-veg units remain, check 390 px mobile layout, then **always commit and `git push origin staging`** (never leave finished edits local-only; only `MAIN` merges `staging` → `main`).

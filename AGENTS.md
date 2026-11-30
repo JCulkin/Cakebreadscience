@@ -17,7 +17,7 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
 5. **Hubs & Topic Interactives (`today/`, `guide/`, `specifications/`, `interactive/*`) — Route & Calibrate:** Spec Trackers pair self-rated confidence vs. 2-day proof (`Check these` fights the Illusion of Competence); `To do` & Study Guides route across all 4 layers; `/js/key-words.js` is the single vocabulary source; curriculum interactives build visual/symbolic fluency to free working memory. `Elevenstudents/` is a frozen legacy archive. (`admin-and-students.md`, `games.md`.)
 
 ## Hard rules (never break these)
-1. **Never push or merge to `main`.** Work on `staging` only (`main` costs 15 Netlify credits/deploy, 300/month, renews 29th). **Only the `MAIN` chat** may merge `staging` → `main` when the user says **"release"** / **"publish to main"** (`release.md`).
+1. **Always commit and push finished work to `staging` — never push or merge to `main`.** Every chat must commit its changes and `git push origin staging` when done (never leave finished work sitting uncommitted/unpushed locally). **Only the `MAIN` chat** may merge `staging` → `main` when the user says **"release"** / **"publish to main"** (`release.md`; `main` costs 15 Netlify credits/deploy, 300/month, renews 29th).
 2. **Never commit Pearson past-paper material** (real exam questions, mark schemes, diagrams or scans — repo is public). Original questions *in the style of* past papers are fine. (Local exam tool: `exams-local.md`.)
 3. **Question & flashcard IDs are permanent** (`P3.5-03`, `C1.46-d1`, Anki timestamps): progress saves against them. Fix wording in place; never renumber, reuse or delete.
 4. **The user reviews everything.** Never mark content checked yourself unless he asks.
@@ -30,7 +30,7 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
 11. **Don't read full `admin/VERSION_HISTORY.md`:** read only the top ~40 lines (`## [Unreleased]`) when adding a changelog entry — never pull the full history into context.
 
 ## Git workflow (multiple AI chats share `staging`)
-- **Before starting and before pushing:** `git fetch origin && git rebase origin/staging`. Small focused commits, stage only your own files (`git add -- …`), never force-push or reformat untouched files.
+- **Always push to `staging`:** Before starting and before pushing: `git fetch origin && git rebase origin/staging`. Small focused commits, stage only your own files (`git add -- …`), and **`git push origin staging`** as soon as your change is verified (never leave finished edits local-only). Never force-push or reformat untouched files.
 - Don't commit as `Claude <noreply@anthropic.com>` (reserved for Claude).
 - **Changelog:** add one plain-English bullet under `## [Unreleased]` (`#### Added` / `Changed` / `Fixed`) in `admin/VERSION_HISTORY.md` (read top ~40 lines only). On rebase conflict, keep both sides.
 - **Generated files:** after changing questions, flashcards, lessons, worksheets, booklets, long answers or equations, run `node tools/spec/build_index.js` and commit `js/spec-index.js` (+ `admin/worksheets.json` only if more than its `built` date changed). On conflict in `js/spec-index.js`, rerun the builder.
