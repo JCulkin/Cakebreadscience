@@ -179,6 +179,37 @@ body.proj .replink{font-size:15px}
 .werr b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px;color:var(--red)}
 .werr p{font-size:16px;line-height:1.45;margin-top:4px}
 .wfoot{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+/* clutter-free Warm-Up mode (launched from Class Slides) */
+body.warmup-mode > .stripes,body.warmup-mode > header{display:none}
+body.warmup-mode.warmup-need-auth > header{display:flex}
+body.warmup-mode .wrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 20px;max-width:860px}
+body.warmup-mode.warmup-play .wrap{max-width:1180px;padding:20px 24px}
+body.warmup-mode.warmup-play .playfoot,body.warmup-mode.warmup-play .qfoot,body.warmup-mode.warmup-play .qtag .tf,body.warmup-mode.warmup-play .qtag .hardtag{display:none}
+body.warmup-mode.warmup-play #hud{background:transparent;color:var(--ink);padding:0 0 14px;border-bottom:2px solid var(--line);margin-bottom:18px;align-items:center}
+body.warmup-mode.warmup-play .whud-l{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+body.warmup-mode.warmup-play .whud-k{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:20px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+body.warmup-mode.warmup-play .whud-n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;color:var(--ink)}
+body.warmup-mode.warmup-play .pips{margin-top:0;gap:6px}
+body.warmup-mode.warmup-play .pips i{width:26px;height:7px;background:#d6d0c2}
+body.warmup-mode.warmup-play .pips i.now{background:var(--ink)}
+body.warmup-mode.warmup-play .whud-r{display:flex;align-items:center;gap:6px;opacity:.45;transition:opacity .15s}
+body.warmup-mode.warmup-play .whud-r:hover,body.warmup-mode.warmup-play .whud-r:focus-within{opacity:1}
+body.warmup-mode.warmup-play .whud-btn{background:transparent;border:1.5px solid #bbb4a4;color:var(--ink);padding:4px 10px;font-size:13.5px;font-weight:700}
+body.warmup-mode.warmup-play .whud-btn:hover{background:var(--paper);border-color:var(--ink)}
+body.warmup-mode.warmup-play .stage{border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);padding:28px 32px}
+body.warmup-mode.warmup-play .qtag{font-size:15px;margin-bottom:14px}
+body.warmup-mode.warmup-play .prompt{font-size:clamp(28px,3vw,44px);margin-bottom:22px}
+body.warmup-mode.warmup-play .opts{gap:14px}
+body.warmup-mode.warmup-play .opt{font-size:clamp(20px,2.2vw,32px);padding:16px 20px;gap:14px}
+body.warmup-mode.warmup-play .opts.n2 .opt{font-size:clamp(28px,3.2vw,48px);padding:24px}
+body.warmup-mode.warmup-play .opt .key{min-width:42px;height:42px;font-size:24px}
+body.warmup-mode.warmup-play .fb{font-size:clamp(18px,1.8vw,26px);margin-top:18px;padding:14px 18px}
+body.warmup-mode.warmup-play .nextrow{margin-top:16px}
+body.warmup-mode.warmup-play .card{border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+body.warmup-mode.warmup-play .card .in{padding:28px 32px}
+body.warmup-mode .wfoot{opacity:.65;transition:opacity .15s}
+body.warmup-mode .wfoot:hover{opacity:1}
+body.warmup-mode .wfoot a.linkbtn{text-decoration:underline}
 /* projector */
 body.proj .prompt{font-size:clamp(26px,2.8vw,44px)}
 body.proj .opt{font-size:clamp(20px,2.2vw,34px);padding:16px 18px}
@@ -222,7 +253,7 @@ body.proj .qtag{font-size:16px}
   <section id="play" class="hidden">
     <div id="hud"></div>
     <div class="stage" id="stage"></div>
-    <div style="margin-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><button class="btn alt" id="quit">✕ Quit to menu</button><span class="small">Keys: A–D (or T / F) to answer · Enter for next</span></div>
+    <div class="playfoot" style="margin-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><button class="btn alt" id="quit">✕ Quit to menu</button><span class="small">Keys: A–D (or T / F) to answer · Enter for next</span></div>
   </section>
 
   <section id="results" class="hidden"></section>

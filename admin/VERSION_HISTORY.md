@@ -2,6 +2,13 @@
 
 ---
 
+## [Unreleased]
+
+#### Changed
+- **Distraction-free Brain Warm-Up mode (`interactive/spec-quiz/quiz.{html,js}`):** stripped outer page chrome (top/bottom stripes, site header, account bar, report/shortcut footer, and score/chip toolbar) whenever Warm-Up is opened from Class Slides, centering projector-sized questions and options under a single quiet progress bar (`🔥 KS3/KS4`, `1 / 5`, pips, and subtle `↻ New 5` / `⛶` / `✕` controls) while auto-revealing sign-in if covered topics require auth
+
+---
+
 ## [6.0.0] - 2026-11-30
 ### Student Home, Split Lessons, Synthetic Exam Bank & Review Hub
 

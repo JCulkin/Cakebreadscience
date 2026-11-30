@@ -146,7 +146,12 @@ $('colAll').onclick = () => { $('tree').querySelectorAll('.node').forEach(li => 
 let SOLO = null, TEAM = null, KEYS = null;
 function show(id) {
   ['menu', 'warmup', 'solosetup', 'teamsetup', 'play', 'results'].forEach(x => $(x).classList.toggle('hidden', x !== id));
+  const isWarmup = id === 'warmup' || (!!SOLO && !!SOLO.warmup && (id === 'play' || id === 'results'));
+  const isWarmupPlay = !!SOLO && !!SOLO.warmup && (id === 'play' || id === 'results');
   document.body.classList.toggle('proj', !!TEAM && (id === 'play' || id === 'results'));
+  document.body.classList.toggle('warmup-mode', isWarmup);
+  document.body.classList.toggle('warmup-play', isWarmupPlay);
+  document.body.classList.toggle('warmup-need-auth', id === 'warmup' && !!WARMUP.err);
   window.scrollTo(0, 0);
 }
 function menu() { if (TEAM && TEAM.stop) TEAM.stop(); SOLO = TEAM = KEYS = null; show('menu'); }
@@ -300,16 +305,17 @@ function startSolo(n, lv, calc, diag) {
 }
 function soloHud() {
   const pips = SOLO.qs.map((_, i) => `<i class="${i < SOLO.res.length ? (SOLO.res[i] ? 'done' : 'miss') : i === SOLO.qi ? 'now' : ''}"></i>`).join('');
-  const label = SOLO.title || 'Solo';
-  const yBar = SOLO.warmup
-    ? `<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px">${['ks3', 'ks4'].map(k => `<button type="button" class="chip ${SOLO.ks === k ? 'on' : ''}" data-wks="${k}" style="padding:3px 10px;font-size:13px">${KS_DEF[k].label} (${KS_DEF[k].short})</button>`).join('')}<button type="button" class="chip" id="wNew5" style="padding:3px 9px;font-size:13px;background:#facc15;color:#111;border-color:#111">↻ New 5</button><button type="button" class="chip" id="wBack" style="padding:3px 9px;font-size:13px">← KS3 / KS4</button></div>`
-    : '';
-  $('hud').innerHTML = `<div><span class="meta">Question ${SOLO.qi + 1} of ${SOLO.qs.length}${SOLO.sub ? ' · ' + esc(SOLO.sub) : ''}</span><div class="rname">${esc(label)}</div><div class="pips">${pips}</div>${yBar}</div><div class="score">${SOLO.score}<small>CORRECT</small></div>`;
   if (SOLO.warmup) {
-    $('hud').querySelectorAll('[data-wks]').forEach(b => b.onclick = () => launchWarmup(b.dataset.wks, SOLO.exclude));
+    const ksLab = KS_DEF[SOLO.ks] ? KS_DEF[SOLO.ks].label : '';
+    $('hud').innerHTML = `<div class="whud-l"><span class="whud-k">🔥 ${esc(ksLab)}</span><span class="whud-n">${SOLO.qi + 1} / ${SOLO.qs.length}</span><div class="pips">${pips}</div></div>` +
+      `<div class="whud-r"><button type="button" class="whud-btn" id="wNew5" title="Draw 5 fresh questions">↻ New 5</button><button type="button" class="whud-btn" id="wFull" title="Full screen">⛶</button><button type="button" class="whud-btn" id="wBack" title="Back to KS3 / KS4">✕</button></div>`;
     const nw = $('wNew5'); if (nw) nw.onclick = () => launchWarmup(SOLO.ks, SOLO.exclude);
+    const fl = $('wFull'); if (fl) fl.onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} };
     const wb = $('wBack'); if (wb) wb.onclick = () => { const ex = SOLO.exclude; SOLO = KEYS = null; showWarmupPicker(ex); };
+    return;
   }
+  const label = SOLO.title || 'Solo';
+  $('hud').innerHTML = `<div><span class="meta">Question ${SOLO.qi + 1} of ${SOLO.qs.length}${SOLO.sub ? ' · ' + esc(SOLO.sub) : ''}</span><div class="rname">${esc(label)}</div><div class="pips">${pips}</div></div><div class="score">${SOLO.score}<small>CORRECT</small></div>`;
 }
 function nextSolo() {
   SOLO.qi++;
@@ -336,10 +342,12 @@ function soloResults() {
     <h2>Results</h2><div class="bigscore">${SOLO.score} / ${n}</div>
     <p style="font-size:18px;margin-top:4px">${pct}% · ${pct === 100 ? 'Perfect!' : pct >= 80 ? 'Great work.' : pct >= 50 ? 'Good start. Revise the points below.' : 'Go back over the points below, then try again.'}</p>
     ${pts.length ? `<h3>Revise these spec points</h3><ul class="revise">${pts.map(k => { const p = POINTS[k]; return `<li style="--sc:${SUBJ_COL[p.subject]}"><b>${p.subject} ${p.id}</b>${esc(p.text)}${missed.filter(q => q.s === k).map(q => `<span class="q">✗ ${nuc(q.q)}</span>`).join('')}</li>`; }).join('')}</ul>` : ''}
-    <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn big green" id="again">${SOLO.warmup ? '↻ Another 5 Warm-Up questions' : 'Play again'}</button><button class="btn big alt" id="tomenu">${SOLO.warmup ? 'Choose KS3 / KS4' : 'Change content'}</button></div>
+    <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn big green" id="again">${SOLO.warmup ? '↻ Another 5' : 'Play again'}</button><button class="btn big alt" id="tomenu">${SOLO.warmup ? 'KS3 / KS4' : 'Change content'}</button>${SOLO.warmup ? '<button class="btn big alt" id="wClose">✕ Close</button>' : ''}</div>
   </div></div>`;
   $('again').onclick = () => SOLO.warmup ? launchWarmup(SOLO.ks, SOLO.exclude) : startSolo(SOLO.n, SOLO.lv, SOLO.calc, SOLO.diag);
   $('tomenu').onclick = () => SOLO.warmup ? showWarmupPicker(SOLO.exclude) : menu();
+  const wc = $('wClose');
+  if (wc) wc.onclick = () => { window.close(); };
   show('results');
 }
 
@@ -527,6 +535,7 @@ function warmupPool(ksKey, excludeCode, taughtData) {
 }
 
 function renderWarmupPicker() {
+  document.body.classList.toggle('warmup-need-auth', !!WARMUP.err);
   const box = $('warmup');
   const ex = String(WARMUP.exclude || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const statusFor = ksKey => {
@@ -556,7 +565,7 @@ function renderWarmupPicker() {
     ${WARMUP.lastErrHtml ? `<div class="werr" role="alert">${WARMUP.lastErrHtml}</div>` : ''}
     <div class="wfoot">
       <button type="button" class="btn alt" id="wReload">↻ Refresh covered topics</button>
-      <button type="button" class="linkbtn" id="wToMenu">Open full Quick Quiz topic picker →</button>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button type="button" class="linkbtn" id="wToMenu">Full Quick Quiz</button><a class="linkbtn" href="/">🏠 Home</a></div>
     </div>`;
   box.querySelectorAll('[data-wks]').forEach(b => b.onclick = () => launchWarmup(b.dataset.wks, WARMUP.exclude));
   const rl = $('wReload');
