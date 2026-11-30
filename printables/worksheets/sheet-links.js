@@ -28,8 +28,8 @@
   };
 
   var MAP = {
-    'biology/1_living_organisms':       { subs: ['B1a', 'B1b'], lesson: '/lessons/biology/1/' },
-    'biology/1b_classifying_organisms': { subs: ['B1a', 'B1b'], lesson: '/lessons/biology/1/' },
+    'biology/1_living_organisms':       { subs: ['B1a', 'B1b'], lessons: [{ href: '/lessons/biology/1a/', text: 'Revision notes (1a)' }, { href: '/lessons/biology/1b/', text: 'Revision notes (1b)' }] },
+    'biology/1b_classifying_organisms': { subs: ['B1b'], lesson: '/lessons/biology/1b/' },
     'biology/2ab_cells_organisation':   { subs: ['B2a', 'B2b'], lessons: [{ href: '/lessons/biology/2a/', text: 'Revision notes (2a)' }, { href: '/lessons/biology/2b/', text: 'Revision notes (2b)' }] },
     'biology/2c1_molecules_food_tests': { subs: ['B2c'], lesson: '/lessons/biology/2c/' },
     'biology/2c2_enzymes':              { subs: ['B2c'], lesson: '/lessons/biology/2c/' },
@@ -58,8 +58,8 @@
 
     'physics/3b2_wave_speed':          { subs: ['P3b'] },
     'physics/3b3_wave_speed_problems': { subs: ['P3b'] },
-    'physics/8bc_space_stars':         { subs: ['P8b', 'P8c'], lesson: '/lessons/physics/8/' },
-    'physics/8_review':                { subs: ['P8b', 'P8c'], lesson: '/lessons/physics/8/' }
+    'physics/8bc_space_stars':         { subs: ['P8b', 'P8c'], lessons: [{ href: '/lessons/physics/8b/', text: 'Revision notes (8b)' }, { href: '/lessons/physics/8c/', text: 'Revision notes (8c)' }] },
+    'physics/8_review':                { subs: ['P8b', 'P8c'], lessons: [{ href: '/lessons/physics/8b/', text: 'Revision notes (8b)' }, { href: '/lessons/physics/8c/', text: 'Revision notes (8c)' }] }
   };
 
   var info = bm ? BOOKLET_MAP[subj + '/' + stem] : MAP[subj + '/' + stem];

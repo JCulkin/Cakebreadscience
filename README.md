@@ -40,7 +40,7 @@
 - **Approve & freeze a lesson draft:**
   ```bash
   python tools/lessons/freeze.py biology/2b            # both Class Slides & Revision Notes
-  python tools/lessons/freeze.py physics/8 --deck-only # Class Slides only
+  python tools/lessons/freeze.py physics/8b --deck-only # Class Slides only
   python tools/lessons/freeze.py biology/2b --notes-only
   ```
 - **Rebuild staging review diffs:**

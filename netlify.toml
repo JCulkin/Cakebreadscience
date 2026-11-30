@@ -123,6 +123,31 @@
   status = 301
   force = true
 
+# Permanent 301 redirects for split Biology 1 -> 1a/1b and Physics 8 -> 8b/8c lessons
+[[redirects]]
+  from = "/lessons/biology/1"
+  to = "/lessons/biology/1a/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lessons/biology/1/*"
+  to = "/lessons/biology/1a/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lessons/physics/8"
+  to = "/lessons/physics/8b/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lessons/physics/8/*"
+  to = "/lessons/physics/8b/"
+  status = 301
+  force = true
+
 # Block the staging-only worksheet comparer on the live production domain
 [[redirects]]
   from = "https://cakebreadscience.com/printables/worksheets/diff/*"

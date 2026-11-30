@@ -1,7 +1,7 @@
 /* Cakebread Science — Site-wide sign-in & admin approval gate (26 Nov 2026)
    Unauthenticated / unapproved visitors can only access:
      - Always-open menus & utility pages (Home, Leaderboards, Play, Admin, Comparers, index menus)
-     - The FIRST presentation (lesson) of each subject: Biology 1, Chemistry 1a, Physics 8
+     - The FIRST presentation (lesson) of each subject: Biology 1a, Chemistry 1a, Physics 8b
      - The FIRST worksheet of each subject (with mark scheme):
          Biology KS4/KS3 1_living_organisms · Chemistry KS4/KS3 1a_states_of_matter
          Physics KS4 3b2_wave_speed (+ _sa) · Physics KS3 8bc_space_stars · Maths 1.1_integers_negative_numbers
@@ -50,7 +50,7 @@
     '/admin/', '/play/', '/leaderboards/', '/mascot/',
     '/staging-review/', '/printables/worksheets/diff/', '/lessons/diff/'
   ];
-  var FREE_LESSON_RE = /^\/lessons\/(biology\/1|chemistry\/1a|physics\/8)(\/|$)/i;
+  var FREE_LESSON_RE = /^\/lessons\/(biology\/1a|biology\/1|chemistry\/1a|physics\/8b|physics\/8)(\/|$)/i;
   var FREE_WORKSHEET_RE = /^\/printables\/worksheets\/(biology\/ks[34]\/1_living_organisms|chemistry\/ks[34]\/1a_states_of_matter|physics\/ks4\/3b2_wave_speed(?:_sa)?|physics\/ks3\/8bc_space_stars|maths\/1\.1_integers_negative_numbers)(?:_ms)?\.html$/i;
   var MISSION_RE = /^(\/breadventure\/adventurer-mission|\/quiz\/practice)\.html$/i;
 
@@ -161,9 +161,9 @@
 
   var TASTERS_HTML =
     '<div class="tasters"><h2>Free sample pages (no login needed)</h2><div class="tgrid">' +
-    '<a href="/lessons/biology/1/v2026-11-26/">🧬 Bio lesson 1</a>' +
-    '<a href="/lessons/chemistry/1a/draft/">🧪 Chem lesson 1a</a>' +
-    '<a href="/lessons/physics/8/draft/">⚡ Phys lesson 8</a>' +
+    '<a href="/lessons/biology/1a/">🧬 Bio lesson 1a</a>' +
+    '<a href="/lessons/chemistry/1a/">🧪 Chem lesson 1a</a>' +
+    '<a href="/lessons/physics/8b/">⚡ Phys lesson 8b</a>' +
     '<a href="/printables/worksheets/biology/ks4/1_living_organisms.html">📄 Bio sheet 1</a>' +
     '<a href="/printables/worksheets/chemistry/ks4/1a_states_of_matter.html">📄 Chem sheet 1a</a>' +
     '<a href="/printables/worksheets/physics/ks4/3b2_wave_speed.html">📄 Phys sheet 1</a>' +
