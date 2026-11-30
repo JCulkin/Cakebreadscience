@@ -66,25 +66,25 @@
               "code": "2c",
               "title": "Biological molecules",
               "spec": "2.7–2.13",
-              "status": "checked",
+              "status": "draft",
               "split": true,
               "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-30-2"
               ],
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "2d",
               "title": "Movement of substances into and out of cells",
               "spec": "2.15–2.17",
-              "status": "checked",
+              "status": "draft",
               "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-30-2"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "2e",
@@ -247,13 +247,13 @@
               "code": "1g",
               "title": "Covalent bonding",
               "spec": "1.44–1.51",
-              "status": "checked",
+              "status": "draft",
               "split": true,
               "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-30-2"
               ],
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             }
           ]
         },
@@ -499,7 +499,7 @@
               "code": "8c",
               "title": "Stellar evolution",
               "spec": "8.7–8.10",
-              "status": "checked",
+              "status": "draft",
               "draftUpdated": "2026-11-30",
               "versions": [
                 "2026-11-30"

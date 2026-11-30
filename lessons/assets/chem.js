@@ -826,21 +826,21 @@ C['carbon-trio'] = el => {
     { k:'graphite', title:'Graphite', badge:'3 bonds / C', sub:'Layers slide · delocalised e⁻', yaw:0.45, pitch:0.30 },
     { k:'c60', title:'C<sub>60</sub> fullerene', badge:'3 bonds / C', sub:'Simple molecule (60 C ball)', yaw:0.38, pitch:0.28 }
   ];
-  const cardPad = deck ? '14px 14px 12px' : '10px';
+  const cardPad = deck ? '12px 14px 10px' : '10px';
   const bStyle = deck
-    ? 'font:700 26px/1.1 Barlow,Arial,sans-serif;padding:8px 16px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:8px 18px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
     : 'font:700 13.5px/1.15 Barlow,Arial,sans-serif;padding:5px 11px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
   el.innerHTML = `<div class="carb-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(${deck?260:200}px,1fr));gap:${deck?20:12}px;flex:1;min-height:0">${SPECS.map((sp,idx)=>`
     <div style="display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid #ded8ca;border-radius:14px;padding:${cardPad};min-height:0">
       <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:4px">
-        <span style="font:900 ${deck?34:21}px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#111">${sp.title}</span>
-        <span style="font:800 ${deck?22:13}px/1 'Barlow',Arial,sans-serif;background:#eef2ff;color:#1e3a8a;padding:${deck?'5px 10px':'3px 8px'};border-radius:8px">${sp.badge}</span>
+        <span style="font:900 ${deck?36:21}px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#111">${sp.title}</span>
+        <span style="font:800 ${deck?28:13}px/1 'Barlow',Arial,sans-serif;background:#eef2ff;color:#1e3a8a;padding:${deck?'5px 12px':'3px 8px'};border-radius:8px">${sp.badge}</span>
       </div>
       <div class="carb-st" data-i="${idx}" style="flex:1;min-height:${deck?240:205}px;width:100%;cursor:grab;touch-action:none;user-select:none"></div>
-      <div style="font:700 ${deck?24:13.5}px/1.25 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:4px">${sp.sub}</div>
+      <div style="font:700 ${deck?28:13.5}px/1.2 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:4px">${sp.sub}</div>
     </div>`).join('')}</div>
     <div style="display:flex;flex-wrap:wrap;gap:${deck?12:8}px;align-items:center;justify-content:center;flex:none;margin-top:4px">
-      <span style="font:700 ${deck?24:13.5}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag any model to rotate</span>
+      <span style="font:700 ${deck?28:13.5}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag any model to rotate</span>
       <button type="button" class="carb-spin" style="${bStyle}">↻ Spin all</button>
       <button type="button" class="carb-slide" style="${bStyle}">⇄ Slide graphite layers</button>
       <button type="button" class="carb-rst" style="${bStyle}">Reset</button>
