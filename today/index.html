@@ -334,7 +334,7 @@ async function draw() {
   const ptCard = ({ k, tag, cls }) => `<div class="sitem" style="--c:${SCOL[k[0]] || '#111'}">
     <div class="sitem-top"><a class="k ${k[0]}" href="/specifications/${TRK[k[0]]}.html#${k}" title="Open on spec tracker">${k[0]} ${P(k).id}</a><span class="why ${cls}">${tag}</span></div>
     <div class="txt">${esc(strip(P(k).text).slice(0, 96))}${strip(P(k).text).length > 96 ? '…' : ''}</div>
-    <div class="sitem-acts">${QE.POINT_QS[k] ? `<a class="go-btn" href="${Q}practice.html?point=${k}">Practise →</a>${plain ? '' : `<a class="sub-lnk" href="${Q}adventurer-mission.html?point=${k}">Quest</a>`}` : ''}${QE.CARDS_ON[k] ? `<a class="sub-lnk" href="/Flashcards/?spec=${k}">Cards</a>` : ''}<a class="sub-lnk" href="/specifications/${TRK[k[0]]}.html#${k}">Spec</a></div>
+    <div class="sitem-acts">${QE.POINT_QS[k] ? `<a class="go-btn" href="${QZ}practice.html?point=${k}">Practise →</a>${plain ? '' : `<a class="sub-lnk" href="${Q}adventurer-mission.html?point=${k}">Quest</a>`}` : ''}${QE.CARDS_ON[k] ? `<a class="sub-lnk" href="/Flashcards/?spec=${k}">Cards</a>` : ''}<a class="sub-lnk" href="/specifications/${TRK[k[0]]}.html#${k}">Spec</a></div>
   </div>`;
 
   const sec = QE.securedBySci();
@@ -359,13 +359,13 @@ async function draw() {
       <div class="todo-pane sugg" id="upNextCard">
         <div class="pane-head"><h2>🎯 Suggested for you</h2></div>
         <div class="dloop" id="dailyLoop"><b>Today</b>
-          ${plain ? `<a class="${missionDone ? 'ok' : ''}" href="${Q}practice.html">📝 ${missionDone ? 'Practice ✓' : 'Practice'}</a>`
+          ${plain ? `<a class="${missionDone ? 'ok' : ''}" href="${QZ}practice.html">📝 ${missionDone ? 'Practice ✓' : 'Practice'}</a>`
             : `<a class="${missionDone ? 'ok' : ''}" href="${Q}adventurer-mission.html">⚔️ ${missionDone ? 'Mission ✓' : 'Mission'}</a>`}
           <a class="${cardsDone ? 'ok' : ''}" href="/Flashcards/">🃏 ${cardsDone ? 'Cards ✓' : due ? `${due} due` : 'Cards'}</a>
           ${plain ? '' : `<a class="${landDone ? 'ok' : ''}" href="${Q}adventurer-map.html">🗺️ ${landShort}</a>`}
         </div>
         ${top3.length ? `<div class="sugg-list">${top3.map(ptCard).join('')}</div><p class="small" style="margin-top:10px"><a href="/specifications/science.html">See all spec points →</a>${check.length ? ` · <a href="/specifications/${TRK[check[0].k[0]]}.html?f=check">${check.length} “confident” points to prove →</a>` : ''}</p>`
-          : `<p class="small muted">${pick ? `Try <b>${esc(pick.sub.subj)} · ${esc(pick.sub.name)}</b>. ` : ''}Finish a quick ${plain ? 'Practice set' : 'mission, Practice set,'} or Flashcards session and your best next targets will show up here.</p><p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${Q}${plain ? 'practice.html' : 'adventurer-mission.html'}">${plain ? '📝 Start practising →' : '⚔️ Start a mission →'}</a><a class="btn alt" href="/Flashcards/">🃏 Flashcards →</a></p>`}
+          : `<p class="small muted">${pick ? `Try <b>${esc(pick.sub.subj)} · ${esc(pick.sub.name)}</b>. ` : ''}Finish a quick ${plain ? 'Practice set' : 'mission, Practice set,'} or Flashcards session and your best next targets will show up here.</p><p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${plain ? QZ + 'practice.html' : Q + 'adventurer-mission.html'}">${plain ? '📝 Start practising →' : '⚔️ Start a mission →'}</a><a class="btn alt" href="/Flashcards/">🃏 Flashcards →</a></p>`}
       </div>
     </div>
 
@@ -466,7 +466,7 @@ function buildCompactCovered(taughtKeys, y) {
     const meta = [fullTopics.length ? `${fullTopics.length} full topic${fullTopics.length > 1 ? 's' : ''}` : '', partSubs.length ? `${partSubs.length} in progress` : ''].filter(Boolean).join(' · ');
     const fullHtml = fullTopics.length ? `<div class="cov-fulls">${fullTopics.map(f => {
       const pc = f.pts ? Math.round(f.sec / f.pts * 100) : 0;
-      const mixUrl = `${Q}practice.html?subs=${encodeURIComponent(f.subs.join(','))}&n=10&t=${encodeURIComponent(`${sName} ${f.code} · ${f.name}`)}`;
+      const mixUrl = `${QZ}practice.html?subs=${encodeURIComponent(f.subs.join(','))}&n=10&t=${encodeURIComponent(`${sName} ${f.code} · ${f.name}`)}`;
       return `<details class="cov-full" style="--c:${col}"><summary><div class="cf-top"><span>✓ ${f.code}. ${esc(f.name)}</span><span class="chev"></span></div><div class="cf-meta"><div class="cf-bar"><i style="width:${pc}%"></i></div><span>${f.sec}/${f.pts}</span></div></summary><div class="cf-body"><a class="cf-go" href="${mixUrl}">📝 Practise topic</a>${f.subs.map(chip).join('')}</div></details>`;
     }).join('')}</div>` : '';
     const partHtml = partSubs.length ? `<div class="cov-part">${partSubs.map(chip).join('')}</div>` : '';
@@ -547,7 +547,7 @@ async function drawSchool() {
       const hasCards = pts.some(k => QE.CARDS_ON && QE.CARDS_ON[k]);
       const encSubs = encodeURIComponent(validItems.join(','));
       const questUrl = `${Q}adventurer-mission.html?subs=${encSubs}&n=${r.qPerDay}&t=${encT}&hw=${encHw}`;
-      const practUrl = `${Q}practice.html?subs=${encSubs}&n=${r.qPerDay}&t=${encT}&hw=${encHw}`;
+      const practUrl = `${QZ}practice.html?subs=${encSubs}&n=${r.qPerDay}&t=${encT}&hw=${encHw}`;
       const cardsUrl = `/Flashcards/?subs=${encSubs}&t=${encT}`;
       if (!r.doneToday && validItems.length && !firstAction) {
         firstAction = plain
@@ -577,7 +577,7 @@ async function drawSchool() {
       const hasCards = pts.some(k => QE.CARDS_ON && QE.CARDS_ON[k]);
       const nRun = Math.max(5, Math.min(20, p.target - p.got));
       const encSubs = encodeURIComponent(validItems.join(','));
-      const practUrl = validItems.length === 1 ? `${S.practise(validItems[0])}&hw=${encHw}` : `${Q}practice.html?subs=${encSubs}&n=${nRun}&t=${encT}&hw=${encHw}`;
+      const practUrl = validItems.length === 1 ? `${S.practise(validItems[0])}&hw=${encHw}` : `${QZ}practice.html?subs=${encSubs}&n=${nRun}&t=${encT}&hw=${encHw}`;
       const questUrl = `${Q}adventurer-mission.html?subs=${encSubs}&n=${nRun}&t=${encT}&hw=${encHw}`;
       const cardsUrl = `/Flashcards/?subs=${encSubs}&t=${encT}`;
       if (validItems.length && !firstAction) {
@@ -608,11 +608,11 @@ async function drawSchool() {
     const covSubs = taught.map(k => subMap[k]).filter(x => x && x.st.n > 0);
     const unsec = covSubs.filter(x => x.st.secured < x.st.n);
     const pickCov = (unsec.length ? unsec : covSubs).sort((a, b) => (b.st.rusty - a.st.rusty) || (a.st.secured / a.st.n) - (b.st.secured / b.st.n))[0];
-    if (pickCov) firstAction = { url: `${Q}${plain ? 'practice.html' : 'adventurer-mission.html'}?sub=${encodeURIComponent(pickCov.key)}`, label: `Covered in class: ${pickCov.subj} ${pickCov.key.slice(1)} · ${pickCov.name}`, cta: '⚡ Revise now →' };
+    if (pickCov) firstAction = { url: `${plain ? QZ + 'practice.html' : Q + 'adventurer-mission.html'}?sub=${encodeURIComponent(pickCov.key)}`, label: `Covered in class: ${pickCov.subj} ${pickCov.key.slice(1)} · ${pickCov.name}`, cta: '⚡ Revise now →' };
   }
   if (!firstAction) {
     const pk = QE.picks()[0];
-    if (pk) firstAction = { url: `${Q}${plain ? 'practice.html' : 'adventurer-mission.html'}?sub=${encodeURIComponent(pk.sub.key)}`, label: `Recommended: ${pk.sub.subj} ${pk.sub.key.slice(1)} · ${pk.sub.name}`, cta: '⚡ Revise now →' };
+    if (pk) firstAction = { url: `${plain ? QZ + 'practice.html' : Q + 'adventurer-mission.html'}?sub=${encodeURIComponent(pk.sub.key)}`, label: `Recommended: ${pk.sub.subj} ${pk.sub.key.slice(1)} · ${pk.sub.name}`, cta: '⚡ Revise now →' };
   }
   const qg = $('quickGo');
   if (qg && firstAction && y) {
@@ -666,7 +666,7 @@ function safeDraw() {
     if (!QE.user) return;
     $('main').innerHTML = `<div class="hello"><div class="hello-l"><div><h1>Hello, ${esc(QE.boardName().split(' ')[0])}</h1><p></p></div></div><div id="quickGo"></div></div>
       <div id="school"></div>
-      <div class="card"><h2>Today</h2><div class="links"><a href="${Q}adventurer-mission.html">⚔️ Mission</a><a href="/Flashcards/">🃏 Flashcards</a><a href="${Q}adventurer-map.html">🗺️ World Map</a><a href="${Q}adventurer-home.html">🧭 My Adventurer</a><a href="${Q}practice.html">📝 Practice</a></div>
+      <div class="card"><h2>Today</h2><div class="links"><a href="${Q}adventurer-mission.html">⚔️ Mission</a><a href="/Flashcards/">🃏 Flashcards</a><a href="${Q}adventurer-map.html">🗺️ World Map</a><a href="${Q}adventurer-home.html">🧭 My Adventurer</a><a href="${QZ}practice.html">📝 Practice</a></div>
       <p class="small muted" style="margin-top:8px">Part of this page couldn't load, so here's the short version.</p></div>`;
     drawSchool();
   });

@@ -664,3 +664,12 @@ window.addEventListener('hashchange', () => {
   if(idx >= 0 && idx !== curIdx) goTo(idx, true);
 });
 })();
+
+/* manual Revision Notes completion tick (/js/notes-read.js) */
+(function(){
+  const topic = (document.body && document.body.dataset && document.body.dataset.topic) || location.pathname;
+  if (window.CBSNotesRead) { CBSNotesRead.mountLessonCard(topic); return; }
+  const s = document.createElement('script'); s.src = '/js/notes-read.js';
+  s.onload = () => { if (window.CBSNotesRead) CBSNotesRead.mountLessonCard(topic); };
+  (document.head || document.documentElement).appendChild(s);
+})();
