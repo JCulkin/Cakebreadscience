@@ -2,7 +2,8 @@
 """Projector readability & overflow audit for Class Slides (1600x900).
 
 Checks rendered slides in headless Chrome to catch back-of-classroom font-size
-regressions (<26px readable text) and vertical/horizontal overflow before commit.
+regressions (<32px primary body/question/table/answer text, <28px secondary
+metadata) and vertical/horizontal overflow before commit.
 
 Usage:
   python tools/lessons/check_projector.py biology/2f --slides 19-27 --shots out_dir
@@ -50,7 +51,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("topic", help="Lesson path, e.g. biology/2f")
     ap.add_argument("--slides", default="", help="1-based slide list/ranges, e.g. 19-27")
-    ap.add_argument("--min-px", type=float, default=26.0, help="Minimum readable HTML text px at 1600x900")
+    ap.add_argument("--min-px", type=float, default=28.0, help="Hard floor for secondary text px at 1600x900 (default 28)")
+    ap.add_argument("--min-body-px", type=float, default=32.0, help="Hard floor for primary body/question/table/answer text px (default 32)")
     ap.add_argument("--shots", default="", help="Optional directory to save 1600x900 PNG screenshots")
     args = ap.parse_args()
 
@@ -116,14 +118,30 @@ body{{margin:0;width:1600px;height:900px;overflow:hidden}}
       if(!t) continue;
       var el=n.parentElement;
       if(!el || el.closest('svg,.num,.hint,.stag,.sico,script,style')) continue;
+      if(el.tagName==='SUB'||el.tagName==='SUP') el=el.parentElement;
       var cs=getComputedStyle(el);
       if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)===0) continue;
       var fs=parseFloat(cs.fontSize)||0;
       if(fs<minFs) minFs=fs;
-      if(fs<{args.min_px}) smalls.push({{fs:Math.round(fs*10)/10, text:t.slice(0,55)}});
+      var isPrimary=!!el.closest('.ebq-stim,.ebq-part,.eb-slide-tbl,.eba-qtxt,.eba-mp-q,.eba-txt');
+      var floor=isPrimary ? {args.min_body_px} : {args.min_px};
+      if(fs<floor) smalls.push({{fs:Math.round(fs*10)/10, need:floor, text:t.slice(0,55)}});
       var r=el.getBoundingClientRect();
       if(r.bottom > pr.bottom - 18) overflows.push({{bottom:Math.round(r.bottom-pr.bottom), text:t.slice(0,45)}});
+      if(r.right > pr.right - 14) overflows.push({{bottom:Math.round(r.right-pr.right), text:'RIGHT:'+t.slice(0,38)}});
     }}
+    p.querySelectorAll('*').forEach(function(el){{
+      if(el.closest('svg,.num,.hint,.stag,.sico,script,style')) return;
+      var cs=getComputedStyle(el);
+      if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)===0) return;
+      var oy=cs.overflowY, ox=cs.overflowX;
+      if((oy==='hidden'||oy==='clip'||oy==='auto'||oy==='scroll') && el.clientHeight>20 && el.scrollHeight > el.clientHeight + 3){{
+        overflows.push({{bottom:Math.round(el.scrollHeight-el.clientHeight), text:'CLIP-Y.'+(el.className||el.tagName).toString().slice(0,30)}});
+      }}
+      if((ox==='hidden'||ox==='clip'||ox==='auto'||ox==='scroll') && el.clientWidth>20 && el.scrollWidth > el.clientWidth + 3){{
+        overflows.push({{bottom:Math.round(el.scrollWidth-el.clientWidth), text:'CLIP-X.'+(el.className||el.tagName).toString().slice(0,30)}});
+      }}
+    }});
     var out=document.createElement('pre');
     out.id='__audit';
     out.textContent=JSON.stringify({{minFs:Math.round(minFs*10)/10, h2Lines:h2Lines, smalls:smalls, overflows:overflows}});
@@ -154,7 +172,7 @@ body{{margin:0;width:1600px;height:900px;overflow:hidden}}
             if not ok:
                 failures += 1
                 for sm in info["smalls"][:4]:
-                    print(f"      SMALL ({sm['fs']}px): {sm['text']}")
+                    print(f"      SMALL ({sm['fs']}px < {sm['need']}px): {sm['text']}")
                 for ov in info["overflows"][:4]:
                     print(f"      OVERFLOW ({ov['bottom']}px): {ov['text']}")
         finally:

@@ -234,8 +234,12 @@
   function renderSlideQuestionView(q, parts, single, stim, svg, tbl, imgSpec) {
     const multi = parts.length > 1;
     const useImg = !svg && !tbl && !!(imgSpec && imgSpec.src);
-    const hasVis = !!(svg || tbl || useImg);
     const tableOnly = !svg && !!tbl;
+    const stackTbl = !!(tableOnly && q.table && q.table.rows && (
+      q.table.rows.length >= 5 ||
+      (q.table.rows.length >= 4 && q.table.rows.some(r => r.some(c => String(c).length > 42)))
+    ));
+    const hasVis = !!(svg || (tbl && !stackTbl) || useImg);
     const qLines = parts.map(p => {
       const lbl = multi ? `<span class="ebq-lbl">(${p.label})</span> ` : '';
       const mk = ` <span class="ebq-mk">[${p.marks}]</span>`;
@@ -250,9 +254,10 @@
       : '';
     return {
       maxStep: 0,
-      html: `<div class="ebq-wrap${hasVis ? ' has-vis' : ''}${tableOnly ? ' tbl-only' : ''}${useImg ? ' has-photo' : ''}">
+      html: `<div class="ebq-wrap${hasVis ? ' has-vis' : ''}${tableOnly && !stackTbl ? ' tbl-only' : ''}${stackTbl ? ' stack-tbl' : ''}${useImg ? ' has-photo' : ''}">
         <div class="ebq-text${listCls}">
           <div class="ebq-stim">${stim}</div>
+          ${stackTbl ? `<div class="ebq-ptbl ebq-stim-tbl">${tbl}</div>` : ''}
           <div class="ebq-qs">${qLines}</div>
         </div>
         ${visCol}
