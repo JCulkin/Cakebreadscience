@@ -723,174 +723,293 @@ C['crystal-infinite'] = el => {
 C['carbon-trio'] = el => {
   const deck = isDeck(el), uid = 'carb' + (uidN++);
   el.classList.add('nonav');
-  el.style.cssText += 'display:flex;flex-direction:column;gap:'+(deck?'14px':'10px')+';width:100%;height:100%;min-height:0';
+  el.style.cssText += 'display:flex;flex-direction:column;gap:'+(deck?'12px':'10px')+';width:100%;height:100%;min-height:0';
+
+  const keyOf = p => p.map(v => Math.round(v * 20)).join(',');
+
+  // Precompute exact 60-vertex truncated icosahedron unit sphere for C60
+  const buildC60Unit = () => {
+    const phi = (1 + Math.sqrt(5)) / 2, raw = [];
+    const addEven = (a, b, c) => {
+      [[a,b,c],[b,c,a],[c,a,b]].forEach(([x,y,z]) => {
+        (x===0?[0]:[x,-x]).forEach(px => (y===0?[0]:[y,-y]).forEach(py => (z===0?[0]:[z,-z]).forEach(pz => raw.push([px,py,pz]))));
+      });
+    };
+    addEven(0, 1, 3*phi); addEven(1, 2+phi, 2*phi); addEven(phi, 2, 2*phi+1);
+    const norm = 1.15 / Math.hypot(0, 1, 3*phi);
+    const pts = raw.map(p => [p[0]*norm, p[1]*norm, p[2]*norm]);
+    const bondLen = 2 * norm, pairs = [];
+    for (let i = 0; i < pts.length; i++)
+      for (let j = i + 1; j < pts.length; j++)
+        if (Math.abs(Math.hypot(pts[i][0]-pts[j][0], pts[i][1]-pts[j][1], pts[i][2]-pts[j][2]) - bondLen) < 0.08) pairs.push([i, j]);
+    return { pts, pairs };
+  };
+  const C60_UNIT = buildC60Unit();
 
   const buildCarbon = (kind, slideAmt) => {
-    const nodes = [], edges = [], weak = [], elec = [];
+    const coreNodes = [], coreEdges = [], weak = [], elec = [], ghostNodes = [], ghostEdges = [], ghostWeak = [];
+
     if (kind === 'diamond') {
-      // Genuine tetrahedral diamond lattice cluster (17 carbons, 16 bonds)
-      const scale = 0.62;
-      const base = [
-        [0,0,0],
-        [1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1],
-        [2,0,0],[0,2,0],[0,0,2],
-        [2,-2,0],[2,0,-2],[0,-2,-2],
-        [-2,2,0],[-2,0,-2],[0,2,-2],
-        [-2,-2,0],[-2,0,2],[0,-2,2]
-      ].map(v => v.map(c => c * scale));
-      base.forEach((p, idx) => nodes.push({ p, r: idx === 0 ? 18 : (idx <= 4 ? 15 : 12.5), hi: idx === 0 }));
-      for (let i = 0; i < base.length; i++) {
-        for (let j = i + 1; j < base.length; j++) {
-          const d = Math.hypot(base[i][0]-base[j][0], base[i][1]-base[j][1], base[i][2]-base[j][2]);
-          if (Math.abs(d - Math.sqrt(3)*scale) < 0.14) edges.push([base[i], base[j], i === 0 || j === 0]);
-        }
+      // Exact Fd-3m diamond cubic lattice: A = even coords with (x+y+z)%4===0; B = A + (1,1,1)
+      const sc = 0.56;
+      const all = [];
+      const byK = new Map();
+      const addPt = (ix, iy, iz) => {
+        const d = Math.hypot(ix, iy, iz);
+        if (d > 5.2) return;
+        const k = `${ix},${iy},${iz}`;
+        if (byK.has(k)) return;
+        const p = [ix * sc, iy * sc, iz * sc];
+        // Focal 17-atom tetrahedral core: origin (0,0,0), its 4 B neighbours (d=sqrt(3)), and their 12 A neighbours (d=sqrt(8))
+        const core = d <= 2.9;
+        const nd = { p, ix, iy, iz, r: d === 0 ? 17 : (d < 1.8 ? 14.5 : (core ? 12 : 10.5)), hi: d === 0, core, dist: core ? 0 : d - 2.6 };
+        all.push(nd);
+        byK.set(k, nd);
+        if (core) coreNodes.push(nd); else ghostNodes.push(nd);
+      };
+      for (let x = -6; x <= 6; x += 2) for (let y = -6; y <= 6; y += 2) for (let z = -6; z <= 6; z += 2) {
+        if (((x + y + z) & 3) !== 0) continue;
+        addPt(x, y, z);
+        addPt(x + 1, y + 1, z + 1);
       }
+      const tetDirs = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];
+      all.forEach(nd => {
+        if ((nd.ix & 1) !== 0) return; // connect each A atom to its 4 tetrahedral B neighbours
+        tetDirs.forEach(([dx, dy, dz]) => {
+          const nb = byK.get(`${nd.ix+dx},${nd.iy+dy},${nd.iz+dz}`);
+          if (!nb) return;
+          if (nd.core && nb.core) coreEdges.push([nd.p, nb.p, nd.hi || nb.hi]);
+          else ghostEdges.push([nd.p, nb.p, Math.max(nd.dist, nb.dist)]);
+        });
+      });
     } else if (kind === 'graphite') {
-      // Two stacked hexagonal graphene sheets (16 atoms per layer) with weak interlayer forces + delocalised e-
+      // Stacked hexagonal graphene sheets: 2 vivid focal sheets + extended ghost perimeter & extra ghost sheets above/below
       const a = 0.44, dx = a * Math.sqrt(3), dy = a * 1.5;
-      const mkLayer = (yOff, xShift) => {
+      const mkLayer = (yOff, xShift, maxR, coreR, isGhostSheet) => {
         const pts = [];
-        for (let r = -1; r <= 1; r++) {
-          for (let c = -2; c <= 2; c++) {
+        const limR = Math.ceil(maxR / dy) + 1, limC = Math.ceil(maxR / dx) + 1;
+        for (let r = -limR; r <= limR; r++) {
+          for (let c = -limC; c <= limC; c++) {
             const cx = c * dx + (Math.abs(r) % 2 ? dx / 2 : 0);
             const cz = r * dy;
-            if (Math.hypot(cx, cz) > 1.25) continue;
-            // Two basis atoms per unit cell
-            const p1 = [cx + xShift, yOff, cz - a * 0.5];
-            const p2 = [cx + xShift, yOff, cz + a * 0.5];
-            if (Math.hypot(p1[0]-xShift, p1[2]) <= 1.28) pts.push(p1);
-            if (Math.hypot(p2[0]-xShift, p2[2]) <= 1.28) pts.push(p2);
+            [[cx, cz - a * 0.5], [cx, cz + a * 0.5]].forEach(([ux, uz]) => {
+              const rad = Math.hypot(ux, uz);
+              if (rad <= maxR) {
+                const p = [ux + xShift, yOff, uz];
+                if (!pts.some(q => Math.hypot(p[0]-q.p[0], p[2]-q.p[2]) < 0.12)) {
+                  const core = !isGhostSheet && rad <= coreR;
+                  pts.push({ p, core, dist: core ? 0 : (isGhostSheet ? rad * 0.65 + 1.05 : rad - coreR + 0.25), r: core ? 12 : 9.5, hi: false });
+                }
+              }
+            });
           }
         }
-        // Deduplicate close vertices
-        const uniq = [];
-        pts.forEach(p => { if (!uniq.some(q => Math.hypot(p[0]-q[0], p[2]-q[2]) < 0.12)) uniq.push(p); });
-        return uniq;
+        return pts;
       };
-      const top = mkLayer(0.56, slideAmt * 0.52);
-      const bot = mkLayer(-0.56, -slideAmt * 0.25);
+      // Dramatic shear sliding when active: top sheet glides smoothly right/left, bottom glides opposite
+      const topShift = slideAmt * 0.85;
+      const botShift = -slideAmt * 0.45;
+      const top = mkLayer(0.56, topShift, 2.35, 1.24, false);
+      const bot = mkLayer(-0.56, botShift, 2.35, 1.24, false);
+      const upperGhost = mkLayer(1.68, topShift * 1.35, 1.95, 0, true);
+      const lowerGhost = mkLayer(-1.68, botShift * 1.35, 1.95, 0, true);
+
       const addSheet = (pts) => {
-        pts.forEach(p => nodes.push({ p, r: 12.5, hi: false }));
+        pts.forEach(nd => { if (nd.core) coreNodes.push(nd); else ghostNodes.push(nd); });
         for (let i = 0; i < pts.length; i++) {
           for (let j = i + 1; j < pts.length; j++) {
-            const d = Math.hypot(pts[i][0]-pts[j][0], pts[i][2]-pts[j][2]);
-            if (d > 0.2 && d < a * 1.18) edges.push([pts[i], pts[j], false]);
+            const d = Math.hypot(pts[i].p[0]-pts[j].p[0], pts[i].p[2]-pts[j].p[2]);
+            if (d > 0.2 && d < a * 1.18) {
+              if (pts[i].core && pts[j].core) coreEdges.push([pts[i].p, pts[j].p, false]);
+              else ghostEdges.push([pts[i].p, pts[j].p, Math.max(pts[i].dist, pts[j].dist)]);
+            }
           }
         }
       };
-      addSheet(top);
-      addSheet(bot);
-      // Weak dotted attractions between layers
-      top.forEach((p, idx) => {
+      addSheet(top); addSheet(bot); addSheet(upperGhost); addSheet(lowerGhost);
+
+      // Dynamic weak interlayer attractions between focal layers (stretch & re-attach to nearest neighbour as layers slide!)
+      const coreTop = top.filter(n => n.core), coreBot = bot.filter(n => n.core);
+      coreTop.forEach((nd, idx) => {
         if (idx % 3 !== 0) return;
         let best = null, bd = 9;
-        bot.forEach(q => { const d = Math.hypot(p[0]-q[0], p[2]-q[2]); if (d < bd) { bd = d; best = q; } });
-        if (best && bd < 0.85) weak.push([p, best]);
+        coreBot.forEach(q => { const d = Math.hypot(nd.p[0]-q.p[0], nd.p[2]-q.p[2]); if (d < bd) { bd = d; best = q; } });
+        if (best && bd < 1.05) weak.push([nd.p, best.p]);
       });
-      // Delocalised electrons glowing between layers
-      [[-0.65,0.08,-0.3],[0.0,0.04,0.35],[0.62,-0.06,-0.15],[-0.2,-0.02,-0.55],[0.38,0.12,0.52]].forEach(ep => {
-        elec.push([ep[0] + slideAmt * 0.15, ep[1], ep[2]]);
+      // Faint interlayer ties to ghost upper/lower sheets
+      upperGhost.forEach((nd, idx) => {
+        if (idx % 4 !== 0) return;
+        let best = null, bd = 9;
+        top.forEach(q => { const d = Math.hypot(nd.p[0]-q.p[0], nd.p[2]-q.p[2]); if (d < bd) { bd = d; best = q; } });
+        if (best && bd < 0.9) ghostWeak.push([nd.p, best.p, nd.dist]);
+      });
+      lowerGhost.forEach((nd, idx) => {
+        if (idx % 4 !== 0) return;
+        let best = null, bd = 9;
+        bot.forEach(q => { const d = Math.hypot(nd.p[0]-q.p[0], nd.p[2]-q.p[2]); if (d < bd) { bd = d; best = q; } });
+        if (best && bd < 0.9) ghostWeak.push([nd.p, best.p, nd.dist]);
+      });
+
+      // Delocalised electrons gliding between focal sheets
+      [[-0.68,0.08,-0.32],[0.0,0.04,0.36],[0.64,-0.06,-0.16],[-0.22,-0.02,-0.56],[0.40,0.10,0.52]].forEach(ep => {
+        elec.push([ep[0] + slideAmt * 0.28, ep[1], ep[2]]);
       });
     } else {
-      // C60 Buckminsterfullerene: exact 60 vertices of a truncated icosahedron
-      const phi = (1 + Math.sqrt(5)) / 2;
-      const raw = [];
-      const addEven = (a, b, c) => {
-        const perms = [[a,b,c],[b,c,a],[c,a,b]];
-        perms.forEach(([x,y,z]) => {
-          const sx = x === 0 ? [0] : [x, -x];
-          const sy = y === 0 ? [0] : [y, -y];
-          const sz = z === 0 ? [0] : [z, -z];
-          sx.forEach(px => sy.forEach(py => sz.forEach(pz => raw.push([px, py, pz]))));
+      // C60 fullerene: focal 60-atom molecule + 6 separate dimmed neighbouring C60 molecules (proves SIMPLE MOLECULAR — NO covalent bonds between balls!)
+      C60_UNIT.pts.forEach(p => coreNodes.push({ p, r: 8.2, hi: false, core: true, dist: 0 }));
+      C60_UNIT.pairs.forEach(([i, j]) => coreEdges.push([C60_UNIT.pts[i], C60_UNIT.pts[j], false]));
+
+      // Neighbouring separate C60 molecules arranged around the focal ball (centre-to-centre = 3.05, clear gap between balls!)
+      const offsets = [
+        [2.95, 0.35, -0.55], [-2.95, -0.35, 0.55],
+        [0.45, 2.85, -0.65], [-0.45, -2.85, 0.65],
+        [-0.65, 0.45, -2.95], [0.65, -0.45, 2.95]
+      ];
+      offsets.forEach(([ox, oy, oz]) => {
+        const gPts = C60_UNIT.pts.map(p => [p[0] * 0.88 + ox, p[1] * 0.88 + oy, p[2] * 0.88 + oz]);
+        // Only draw every 2nd vertex/bond on distant neighbour balls so SVG stays super fast while looking crisp
+        gPts.forEach((p, idx) => {
+          if (idx % 2 === 0) ghostNodes.push({ p, r: 5.5, core: false, dist: 1.25 });
         });
-      };
-      addEven(0, 1, 3 * phi);
-      addEven(1, 2 + phi, 2 * phi);
-      addEven(phi, 2, 2 * phi + 1);
-      const norm = 1.22 / Math.hypot(0, 1, 3 * phi);
-      const pts = raw.map(p => [p[0]*norm, p[1]*norm, p[2]*norm]);
-      const bondLen = 2 * norm;
-      pts.forEach(p => nodes.push({ p, r: 8.5, hi: false }));
-      for (let i = 0; i < pts.length; i++) {
-        for (let j = i + 1; j < pts.length; j++) {
-          const d = Math.hypot(pts[i][0]-pts[j][0], pts[i][1]-pts[j][1], pts[i][2]-pts[j][2]);
-          if (Math.abs(d - bondLen) < 0.08) edges.push([pts[i], pts[j], false]);
-        }
-      }
+        C60_UNIT.pairs.forEach(([i, j]) => ghostEdges.push([gPts[i], gPts[j], 1.35]));
+        // Dashed orange weak intermolecular force line across the gap between focal C60 and neighbour C60!
+        const L = Math.hypot(ox, oy, oz);
+        const ux = ox / L, uy = oy / L, uz = oz / L;
+        ghostWeak.push([[ux * 1.22, uy * 1.22, uz * 1.22], [ox - ux * 1.08, oy - uy * 1.08, oz - uz * 1.08], 0.45]);
+      });
     }
-    return { nodes, edges, weak, elec };
+    return { coreNodes, coreEdges, weak, elec, ghostNodes, ghostEdges, ghostWeak };
   };
 
   const SPECS = [
-    { k:'diamond', title:'Diamond', badge:'4 bonds / C', sub:'Rigid 3D lattice · hard · no e⁻', yaw:0.55, pitch:0.35 },
-    { k:'graphite', title:'Graphite', badge:'3 bonds / C', sub:'Layers slide · delocalised e⁻', yaw:0.45, pitch:0.30 },
-    { k:'c60', title:'C<sub>60</sub> fullerene', badge:'3 bonds / C', sub:'Simple molecule (60 C ball)', yaw:0.38, pitch:0.28 }
+    { k:'diamond', title:'Diamond', badge:'4 bonds / C', sub:'Rigid 3D lattice · hard · no e⁻', subInf:'Giant covalent — repeats infinitely in 3D', yaw:0.55, pitch:0.35, sSolo:104, sInf:66 },
+    { k:'graphite', title:'Graphite', badge:'3 bonds / C', sub:'Layers slide · delocalised e⁻', subInf:'Giant covalent — endless stacked layers', yaw:0.32, pitch:0.24, sSolo:102, sInf:66 },
+    { k:'c60', title:'C<sub>60</sub> fullerene', badge:'3 bonds / C', sub:'Simple molecule (60 C ball)', subInf:'Simple molecular — separate balls (weak IMF)', yaw:0.38, pitch:0.28, sSolo:104, sInf:58 }
   ];
   const cardPad = deck ? '12px 14px 10px' : '10px';
   const bStyle = deck
-    ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:8px 18px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    ? 'font:700 26px/1.1 Barlow,Arial,sans-serif;padding:8px 16px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
     : 'font:700 13.5px/1.15 Barlow,Arial,sans-serif;padding:5px 11px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
   el.innerHTML = `<div class="carb-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(${deck?260:200}px,1fr));gap:${deck?20:12}px;flex:1;min-height:0">${SPECS.map((sp,idx)=>`
     <div style="display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid #ded8ca;border-radius:14px;padding:${cardPad};min-height:0">
       <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:4px">
         <span style="font:900 ${deck?36:21}px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#111">${sp.title}</span>
-        <span style="font:800 ${deck?28:13}px/1 'Barlow',Arial,sans-serif;background:#eef2ff;color:#1e3a8a;padding:${deck?'5px 12px':'3px 8px'};border-radius:8px">${sp.badge}</span>
+        <span style="font:800 ${deck?26:13}px/1 'Barlow',Arial,sans-serif;background:#eef2ff;color:#1e3a8a;padding:${deck?'5px 12px':'3px 8px'};border-radius:8px">${sp.badge}</span>
       </div>
-      <div class="carb-st" data-i="${idx}" style="flex:1;min-height:${deck?240:205}px;width:100%;cursor:grab;touch-action:none;user-select:none"></div>
-      <div style="font:700 ${deck?28:13.5}px/1.2 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:4px">${sp.sub}</div>
+      <div class="carb-st" data-i="${idx}" style="flex:1;min-height:${deck?240:215}px;width:100%;cursor:grab;touch-action:none;user-select:none"></div>
+      <div class="carb-sub" data-i="${idx}" style="font:700 ${deck?26:13.5}px/1.2 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:4px">${sp.sub}</div>
     </div>`).join('')}</div>
     <div style="display:flex;flex-wrap:wrap;gap:${deck?12:8}px;align-items:center;justify-content:center;flex:none;margin-top:4px">
-      <span style="font:700 ${deck?28:13.5}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag any model to rotate</span>
-      <button type="button" class="carb-spin" style="${bStyle}">↻ Spin all</button>
+      <span style="font:700 ${deck?26:13.5}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag to rotate</span>
+      <button type="button" class="carb-gridbtn" style="${bStyle}">Infinite context: OFF</button>
       <button type="button" class="carb-slide" style="${bStyle}">⇄ Slide graphite layers</button>
+      <button type="button" class="carb-spin" style="${bStyle}">↻ Spin all</button>
       <button type="button" class="carb-rst" style="${bStyle}">Reset</button>
     </div>`;
 
-  const R = 185, S = 104;
-  let spinAll = false, sliding = false, slidePhase = 0;
+  const R = 195;
+  let spinAll = false, sliding = false, slidePhase = 0, showGrid = false;
   const ctrls = SPECS.map((sp, idx) => {
     const st = $(`.carb-st[data-i="${idx}"]`, el);
+    const subEl = $(`.carb-sub[data-i="${idx}"]`, el);
     let data = buildCarbon(sp.k, 0);
     let yaw = sp.yaw, pitch = sp.pitch, dragging = false, lx = 0, ly = 0;
     const defs = `<defs>
       <radialGradient id="${uid}-${idx}c" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#94a3b8"/><stop offset="52%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></radialGradient>
       <radialGradient id="${uid}-${idx}h" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="50%" stop-color="#ea580c"/><stop offset="100%" stop-color="#7c2d12"/></radialGradient>
       <radialGradient id="${uid}-${idx}e" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14532d"/></radialGradient>
+      <radialGradient id="${uid}-${idx}vig" cx="50%" cy="50%" r="54%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="74%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="93%" stop-color="#ffffff" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+      </radialGradient>
     </defs>`;
-    st.innerHTML = `<svg style="width:100%;height:100%;display:block" viewBox="${-R} ${-R} ${R*2} ${R*2}" role="img" aria-label="Interactive 3D structure of ${sp.k}">${defs}<g class="cg"></g></svg>`;
-    const gEl = $('.cg', st);
+    st.innerHTML = `<svg style="width:100%;height:100%;display:block" viewBox="${-R} ${-R} ${R*2} ${R*2}" role="img" aria-label="Interactive 3D structure of ${sp.k}">${defs}<g class="cg-ghost"></g><rect x="${-R}" y="${-R}" width="${R*2}" height="${R*2}" fill="url(#${uid}-${idx}vig)" pointer-events="none"/><g class="cg-core"></g><g class="cg-ov"></g></svg>`;
+    const gGhost = $('.cg-ghost', st), gCore = $('.cg-core', st), gOv = $('.cg-ov', st);
+
     const render = () => {
+      const S = showGrid ? sp.sInf : sp.sSolo;
       const ca = Math.cos(yaw), sa = Math.sin(yaw), cb = Math.cos(pitch), sb = Math.sin(pitch);
       const proj = ([x,y,z]) => {
         const x1 = x*ca + z*sa, z1 = -x*sa + z*ca;
         const y2 = y*cb - z1*sb, z2 = y*sb + z1*cb;
-        const p = 6.0 / (6.0 - z2);
+        const p = 7.2 / (7.2 - z2);
         return { x: x1*S*p, y: -y2*S*p, z: z2, p };
       };
+
+      // 1. Dimmed infinite background context (identical soft fade & front-cutaway aesthetic to crystal-infinite!)
+      let ghostOut = '';
+      if (showGrid) {
+        const gItems = [];
+        data.ghostWeak.forEach(([u,v,dist]) => { const a = proj(u), b = proj(v); gItems.push({ kind:'gw', z:(a.z+b.z)/2 - 0.16, a, b, dist }); });
+        data.ghostEdges.forEach(([u,v,dist]) => { const a = proj(u), b = proj(v); gItems.push({ kind:'ge', z:(a.z+b.z)/2 - 0.14, a, b, dist }); });
+        data.ghostNodes.forEach(nd => { const pt = proj(nd.p); gItems.push({ kind:'gn', z:pt.z, pt, nd }); });
+        gItems.sort((u,v) => u.z - v.z);
+        gItems.forEach(it => {
+          if (it.kind === 'gw') {
+            const op = Math.max(0.18, 0.58 * Math.exp(-0.35 * Math.max(0, it.dist))).toFixed(3);
+            ghostOut += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#e65100" stroke-opacity="${op}" stroke-width="2.4" stroke-dasharray="5 5"/>`;
+          } else if (it.kind === 'ge') {
+            const fade = Math.max(0.05, 0.28 * Math.exp(-0.42 * Math.max(0, it.dist)));
+            const mx = (it.a.x + it.b.x) / 2, my = (it.a.y + it.b.y) / 2;
+            const inFront = it.z > 0.7 && Math.hypot(mx, my) < 86;
+            const op = (fade * (inFront ? 0.3 : 1)).toFixed(3);
+            ghostOut += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#64748b" stroke-opacity="${op}" stroke-width="1.6"/>`;
+          } else {
+            const fade = Math.max(0.06, 0.33 * Math.exp(-0.42 * Math.max(0, it.nd.dist)));
+            const inFront = it.z > 0.7 && Math.hypot(it.pt.x, it.pt.y) < 88;
+            const op = (fade * (inFront ? 0.28 : 1)).toFixed(3);
+            const r = it.nd.r * it.pt.p * (showGrid ? 0.78 : 0.92);
+            ghostOut += `<circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="#64748b" fill-opacity="${op}" stroke="#334155" stroke-opacity="${(op * 0.5).toFixed(3)}" stroke-width="1"/>`;
+          }
+        });
+      }
+      gGhost.innerHTML = ghostOut;
+
+      // 2. Crisp focal core rendered on top
       const items = [];
       data.weak.forEach(([u,v]) => { const a = proj(u), b = proj(v); items.push({ kind:'weak', z:(a.z+b.z)/2 - 0.1, a, b }); });
-      data.edges.forEach(([u,v,hi]) => { const a = proj(u), b = proj(v); items.push({ kind:'edge', z:(a.z+b.z)/2 - 0.03, a, b, hi }); });
-      data.nodes.forEach(nd => { const pt = proj(nd.p); items.push({ kind:'ball', z:pt.z, pt, nd }); });
+      data.coreEdges.forEach(([u,v,hi]) => { const a = proj(u), b = proj(v); items.push({ kind:'edge', z:(a.z+b.z)/2 - 0.03, a, b, hi }); });
+      data.coreNodes.forEach(nd => { const pt = proj(nd.p); items.push({ kind:'ball', z:pt.z, pt, nd }); });
       data.elec.forEach(ep => { const pt = proj(ep); items.push({ kind:'elec', z:pt.z + 0.02, pt }); });
       items.sort((u,v) => u.z - v.z);
       const dep = z => Math.max(0, Math.min(1, (z + 1.8) / 3.6));
+      const rScale = showGrid ? 0.76 : 1.0;
       let out = '';
       items.forEach(it => {
         const d = dep(it.z);
         if (it.kind === 'weak') {
-          out += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#e65100" stroke-opacity="${(0.45+0.4*d).toFixed(2)}" stroke-width="2.5" stroke-dasharray="5 5"/>`;
+          out += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="#e65100" stroke-opacity="${(0.55+0.4*d).toFixed(2)}" stroke-width="2.6" stroke-dasharray="5 5"/>`;
         } else if (it.kind === 'edge') {
           const col = it.hi ? '#f59e0b' : '#475569';
-          out += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="${col}" stroke-opacity="${(0.32+0.64*d).toFixed(2)}" stroke-width="${(it.hi ? 3.2+2.0*d : 1.8+1.8*d).toFixed(1)}" stroke-linecap="round"/>`;
+          out += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="${col}" stroke-opacity="${(0.38+0.60*d).toFixed(2)}" stroke-width="${((it.hi ? 3.2+2.0*d : 1.8+1.8*d)*rScale).toFixed(1)}" stroke-linecap="round"/>`;
         } else if (it.kind === 'elec') {
-          const r = 7.5 * it.pt.p;
-          out += `<circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${idx}e)" stroke="#14532d" stroke-width="1.2"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+3.2).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">e⁻</text>`;
+          const r = 7.5 * it.pt.p * rScale;
+          out += `<circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${uid}-${idx}e)" stroke="#14532d" stroke-width="1.2"/><text x="${it.pt.x.toFixed(1)}" y="${(it.pt.y+3*rScale).toFixed(1)}" text-anchor="middle" font-size="${(9*rScale).toFixed(1)}" font-weight="900" fill="#fff">e⁻</text>`;
         } else {
-          const r = it.nd.r * it.pt.p, op = (0.52 + 0.48*d).toFixed(2);
-          out += `<circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" opacity="${op}" fill="url(#${uid}-${idx}${it.nd.hi?'h':'c'})" stroke="#0f172a" stroke-width="${(1.1+0.8*d).toFixed(1)}"/>`;
+          const r = it.nd.r * it.pt.p * rScale, op = (0.58 + 0.42*d).toFixed(2);
+          out += `<circle cx="${it.pt.x.toFixed(1)}" cy="${it.pt.y.toFixed(1)}" r="${r.toFixed(1)}" opacity="${op}" fill="url(#${uid}-${idx}${it.nd.hi?'h':'c'})" stroke="#0f172a" stroke-width="${(1.1+0.7*d).toFixed(1)}"/>`;
         }
       });
-      gEl.innerHTML = out;
+      gCore.innerHTML = out;
+
+      // 3. Clear shear-force overlay arrows on Graphite while layers are sliding!
+      if (sp.k === 'graphite' && sliding) {
+        const dir = Math.cos(slidePhase) >= 0 ? 1 : -1;
+        const yT = -62 * rScale - 34, yB = 62 * rScale + 34;
+        const ax1 = -44 * dir, ax2 = 44 * dir;
+        gOv.innerHTML =
+          `<g stroke="#c8001e" fill="#c8001e" stroke-width="4" stroke-linecap="round">` +
+          `<line x1="${ax1}" y1="${yT}" x2="${ax2}" y2="${yT}"/>` +
+          `<polygon points="${ax2 + 12*dir},${yT} ${ax2 - 2*dir},${yT-8} ${ax2 - 2*dir},${yT+8}"/>` +
+          `<line x1="${-ax1}" y1="${yB}" x2="${-ax2}" y2="${yB}"/>` +
+          `<polygon points="${-ax2 - 12*dir},${yB} ${-ax2 + 2*dir},${yB-8} ${-ax2 + 2*dir},${yB+8}"/>` +
+          `</g>` +
+          `<text x="0" y="${yT - 13}" text-anchor="middle" font-size="15" font-weight="900" fill="#c8001e" font-family="Barlow,Arial,sans-serif">Weak interlayer forces → layers slide!</text>`;
+      } else {
+        gOv.innerHTML = '';
+      }
     };
     st.addEventListener('pointerdown', e => { e.stopPropagation(); dragging = true; lx = e.clientX; ly = e.clientY; st.style.cursor = 'grabbing'; if (st.setPointerCapture) st.setPointerCapture(e.pointerId); });
     st.addEventListener('pointermove', e => { if (!dragging) return; e.stopPropagation(); yaw += (e.clientX - lx) * 0.012; pitch = Math.max(-1.3, Math.min(1.3, pitch + (e.clientY - ly) * 0.012)); lx = e.clientX; ly = e.clientY; render(); });
@@ -901,26 +1020,39 @@ C['carbon-trio'] = el => {
     return {
       kind: sp.k,
       render,
+      updSub: () => { subEl.textContent = showGrid ? sp.subInf : sp.sub; },
+      snapSide: () => { if (sp.k === 'graphite') { yaw = 0.14; pitch = 0.16; render(); } },
       setSlide: a => { if (sp.k === 'graphite') { data = buildCarbon('graphite', a); render(); } },
       step: () => { if (!dragging) { yaw += 0.011; render(); } },
       reset: () => { yaw = sp.yaw; pitch = sp.pitch; if (sp.k === 'graphite') data = buildCarbon('graphite', 0); render(); }
     };
   });
-  const spinBtn = $('.carb-spin', el), slideBtn = $('.carb-slide', el), rstBtn = $('.carb-rst', el);
+
+  const gridBtn = $('.carb-gridbtn', el), spinBtn = $('.carb-spin', el), slideBtn = $('.carb-slide', el), rstBtn = $('.carb-rst', el);
   const updBtns = () => {
+    gridBtn.style.background = showGrid ? '#111' : '#fff'; gridBtn.style.color = showGrid ? '#fff' : '#111';
+    gridBtn.textContent = showGrid ? 'Infinite context: ON' : 'Infinite context: OFF';
     spinBtn.style.background = spinAll ? '#111' : '#fff'; spinBtn.style.color = spinAll ? '#fff' : '#111';
     spinBtn.textContent = spinAll ? '❚❚ Stop' : '↻ Spin all';
     slideBtn.style.background = sliding ? '#1b5e20' : '#fff'; slideBtn.style.color = sliding ? '#fff' : '#111';
     slideBtn.textContent = sliding ? '❚❚ Stop sliding' : '⇄ Slide graphite layers';
+    ctrls.forEach(c => c.updSub());
   };
+  gridBtn.onclick = e => { e.stopPropagation(); showGrid = !showGrid; updBtns(); ctrls.forEach(c => c.render()); };
   spinBtn.onclick = e => { e.stopPropagation(); spinAll = !spinAll; updBtns(); };
-  slideBtn.onclick = e => { e.stopPropagation(); sliding = !sliding; if (!sliding) { slidePhase = 0; ctrls.forEach(c => c.setSlide(0)); } updBtns(); };
-  rstBtn.onclick = e => { e.stopPropagation(); spinAll = false; sliding = false; slidePhase = 0; updBtns(); ctrls.forEach(c => c.reset()); };
+  slideBtn.onclick = e => {
+    e.stopPropagation();
+    sliding = !sliding;
+    if (sliding) { ctrls.forEach(c => c.snapSide()); }
+    else { slidePhase = 0; ctrls.forEach(c => c.setSlide(0)); }
+    updBtns();
+  };
+  rstBtn.onclick = e => { e.stopPropagation(); spinAll = false; sliding = false; showGrid = false; slidePhase = 0; updBtns(); ctrls.forEach(c => c.reset()); };
   let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(el);
   (function loop(){
     if (vis && el.offsetParent !== null) {
       if (spinAll) ctrls.forEach(c => c.step());
-      if (sliding) { slidePhase += 0.05; ctrls.forEach(c => c.setSlide(Math.sin(slidePhase))); }
+      if (sliding) { slidePhase += 0.045; ctrls.forEach(c => c.setSlide(Math.sin(slidePhase))); }
     }
     requestAnimationFrame(loop);
   })();
