@@ -21,6 +21,7 @@ import sys, os, re, json, shutil, hashlib, datetime
 
 ROOT = os.path.join('interactive', 'lessons')
 ASSET_URL = '/interactive/lessons/assets/'
+SHARED_JS = {'diagrams.js', 'cells.js', 'diagq.js', 'spec.js'}
 IMG_REF_RE = re.compile(r'(?<![/\w.])img/([^\s"\'<>)?#]+)([?#][^\s"\'<>)]*)?')
 
 def sha256(path):
@@ -130,13 +131,15 @@ def freeze(topic, date, deck_only=False, notes_only=False):
             s, a_i, r_i = sync_shared_images(topic_dir, draft_img, s)
             added_img += a_i; reused_img += r_i
         used_set.update(f for f in re.findall(re.escape(ASSET_URL) + r'([\w.-]+)(?=["\'\s)?#])', s)
-                        if os.path.isfile(os.path.join(ROOT, 'assets', f)))
+                        if f not in SHARED_JS and os.path.isfile(os.path.join(ROOT, 'assets', f)))
         contents.append((p, s, is_prev))
     used = sorted(used_set)
     assets_dst = os.path.join(dst, '_assets')
     os.makedirs(assets_dst, exist_ok=True)
     if (deck_only or notes_only) and prev_dir and os.path.isdir(os.path.join(prev_dir, '_assets')):
         for f in os.listdir(os.path.join(prev_dir, '_assets')):
+            if f in SHARED_JS:
+                continue
             src_f = os.path.join(prev_dir, '_assets', f)
             if os.path.isfile(src_f):
                 shutil.copy2(src_f, os.path.join(assets_dst, f))

@@ -20,8 +20,9 @@ if (!['q', 'w', 'k'].includes(kind) || !ids.length) { console.error('usage: node
 /* the same fingerprints as admin/review-lib.js */
 globalThis.window = globalThis;
 const dir = path.join(ROOT, 'interactive', 'spec-quiz');
-for (const f of ['spec.js', 'questions.js', 'gens.js', '../cell-game/cells.js', 'diagrams.js', 'diagq.js'])
-  vm.runInThisContext(fs.readFileSync(path.join(dir, f), 'utf8'), { filename: f });
+const jsDir = path.join(ROOT, 'js');
+for (const p of [path.join(jsDir, 'spec.js'), path.join(dir, 'questions.js'), path.join(dir, 'gens.js'), path.join(jsDir, 'cells.js'), path.join(jsDir, 'diagrams.js'), path.join(jsDir, 'diagq.js')])
+  vm.runInThisContext(fs.readFileSync(p, 'utf8'), { filename: path.basename(p) });
 vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'js', 'key-words.js'), 'utf8'), { filename: 'key-words.js' });
 vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'admin', 'review-lib.js'), 'utf8'), { filename: 'review-lib.js' });
 const REVIEW = globalThis.REVIEW, QUESTIONS = vm.runInThisContext('QUESTIONS');

@@ -351,9 +351,6 @@ def snapshot_base_assets(base_ref: str) -> dict[str, bool]:
         "tags.css": "interactive/lessons/tags.css",
         "chem.js": "interactive/lessons/assets/chem.js",
         "bio.js": "interactive/lessons/assets/bio.js",
-        "cells.js": "interactive/lessons/assets/cells.js",
-        "diagrams.js": "interactive/lessons/assets/diagrams.js",
-        "diagq.js": "interactive/lessons/assets/diagq.js",
     }
     for name, rel in asset_map.items():
         old_txt = git_show(base_ref, rel)

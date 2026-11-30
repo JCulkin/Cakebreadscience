@@ -5,6 +5,7 @@
 ## [Unreleased]
 
 #### Changed
+- **Phase 1 deduplication & snapshot cleanup (`js/{spec,diagrams,cells,diagq}.js`, `interactive/lessons/`, `tools/`, `README.md`):** consolidated canonical `spec.js`, `diagrams.js`, `cells.js`, and `diagq.js` into `/js/` (deleting 60+ duplicate copies across `interactive/lessons/assets/`, `diff/base-assets/`, and frozen `_assets/`), pruned 21 superseded `v2026-*` lesson folders (keeping the single latest frozen version per lesson), updated `freeze.py`/`build_diff.py`/`check_bank.js`/`build_index.js`/`keep.js`, removed duplicate `tools/worksheets/build_diff.js`, and rewrote `README.md` as a 1-page Teacher Owner's Manual
 - **Distraction-free Brain Warm-Up mode (`interactive/spec-quiz/quiz.{html,js}`):** stripped outer page chrome (top/bottom stripes, site header, account bar, report/shortcut footer, and score/chip toolbar) whenever Warm-Up is opened from Class Slides, centering projector-sized questions and options under a single quiet progress bar (`🔥 KS3/KS4`, `1 / 5`, pips, and subtle `↻ New 5` / `⛶` / `✕` controls) while auto-revealing sign-in if covered topics require auth
 
 ---

@@ -266,7 +266,7 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
   let slideIdx = 0;
 
   function mapAssetPath(src, useBase, lesson) {
-    if (!useBase) return src;
+    if (!useBase || src.startsWith('/js/')) return src;
     const base = src.split('/').pop();
     if (lesson && lesson.beforeAssetsUrl && base !== 'tags.css') {
       return lesson.beforeAssetsUrl + base;

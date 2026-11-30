@@ -17,7 +17,7 @@ const rd = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
 /* ---- the spec ---- */
 const ctx = vm.createContext({ console, Math, Date, JSON });
-vm.runInContext(rd('interactive/spec-quiz/spec.js') + '\n;globalThis.SPEC = SPEC;', ctx);
+vm.runInContext(rd('js/spec.js') + '\n;globalThis.SPEC = SPEC;', ctx);
 const SPEC = ctx.SPEC, P = {}, ORDER = [], PRAC = {};
 SPEC.forEach(s => s.topics.forEach(t => t.subs.forEach(sb => {
   if (sb.name === 'Units') return;
@@ -53,7 +53,7 @@ function addRes(kind, title, url, keys) {
 
 /* ---- quiz questions ---- */
 const qctx = vm.createContext({ console, Math, Date, JSON });
-vm.runInContext(['interactive/spec-quiz/spec.js', 'interactive/spec-quiz/questions.js', 'interactive/spec-quiz/gens.js', 'interactive/spec-quiz/diagq.js'].map(rd).join('\n;\n') + '\n;globalThis.Q = QUESTIONS;', qctx);
+vm.runInContext(['js/spec.js', 'interactive/spec-quiz/questions.js', 'interactive/spec-quiz/gens.js', 'js/diagq.js'].map(rd).join('\n;\n') + '\n;globalThis.Q = QUESTIONS;', qctx);
 for (const q of qctx.Q) if (P[q.s]) P[q.s].n++;
 
 /* ---- flashcards ---- */

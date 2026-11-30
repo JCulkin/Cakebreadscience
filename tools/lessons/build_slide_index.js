@@ -8,7 +8,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '../..');
 const LESSONS_JSON = path.join(ROOT, 'interactive/lessons/lessons.json');
-const SPEC_JS = path.join(ROOT, 'interactive/spec-quiz/spec.js');
+const SPEC_JS = path.join(ROOT, 'js/spec.js');
 const OUT = path.join(ROOT, 'js/lesson-slides.js');
 
 const lj = JSON.parse(fs.readFileSync(LESSONS_JSON, 'utf8'));

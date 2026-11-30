@@ -54,12 +54,12 @@ textarea{width:100%;min-height:200px;font:13px monospace;margin-top:8px;padding:
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
-<script src="spec.js"></script>
+<script src="/js/spec.js"></script>
 <script src="questions.js"></script>
 <script src="gens.js"></script>
-<script src="/interactive/cell-game/cells.js"></script>
-<script src="diagrams.js"></script>
-<script src="diagq.js"></script>
+<script src="/js/cells.js"></script>
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

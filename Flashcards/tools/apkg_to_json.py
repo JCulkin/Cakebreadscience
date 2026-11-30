@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 APKG_DIR = ROOT / 'Flashcards' / 'ANKI files'
 OUT_DIR = ROOT / 'Flashcards' / 'data'
-SPEC_JS = ROOT / 'interactive' / 'spec-quiz' / 'spec.js'
+SPEC_JS = ROOT / 'js' / 'spec.js'
 COUNTS_JS = ROOT / 'interactive' / 'spec-quiz' / 'cards.js'
 
 DECKS = {  # deck id (used in progress keys `${deck}_${cardId}`) → (file, subject letter, display name)
