@@ -157,6 +157,37 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
 .plan-table th,.plan-table td{text-align:left;padding:7px 8px;border-top:1px solid #e6e1d5;vertical-align:top}
 .plan-table th{font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:#666;border-top:none}
 
+/* Top "Needs Check & Sign-Off First" zone */
+.signoff-zone{
+  background:#fffdf4;border:2.5px solid #111;border-left:10px solid #eab308;
+  border-radius:12px;padding:16px 18px 20px;margin-bottom:28px;scroll-margin-top:64px;
+}
+.signoff-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-bottom:10px;border-bottom:2px solid #e6dbb8;margin-bottom:14px}
+.signoff-head h2{font-family:'Barlow Condensed',Arial Narrow,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(24px,3.6vw,32px);line-height:1;color:#111;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.signoff-head .scnt{font:800 13px/1 'Barlow',Arial,sans-serif;background:#111;color:#facc15;padding:4px 9px;border-radius:999px}
+.signoff-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.so-btn{font:800 13px/1 'Barlow',Arial,sans-serif;padding:7px 12px;border:2px solid #111;border-radius:6px;background:#fff;color:#111;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.so-btn:hover{background:#f7f4ec}
+.so-btn.gold{background:#facc15;color:#111}
+.so-btn.gold:hover{background:#fde047}
+.so-subh{font-family:'Barlow Condensed',Arial Narrow,sans-serif;font-weight:900;text-transform:uppercase;font-size:19px;letter-spacing:.3px;color:#713f12;margin:14px 0 8px}
+.so-subh:first-of-type{margin-top:0}
+.so-rev{display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}
+.so-mark{font:800 12px/1 'Barlow',Arial,sans-serif;padding:4px 9px;border:1.5px solid #111;border-radius:5px;background:#fff;color:#111;cursor:pointer}
+.so-mark.ok:hover,.so-mark.ok.on{background:#15803d;border-color:#15803d;color:#fff}
+.so-mark.fix:hover,.so-mark.fix.on{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.so-mark.clr{border-color:#888;color:#555}
+.so-note-box{padding:8px 14px;background:#fff5f5;border-bottom:1px solid #fecaca;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.so-note-box label{font:800 11.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#b91c1c;padding-top:6px}
+.so-note-box textarea{flex:1 1 260px;min-height:42px;font:600 13.5px/1.35 'Barlow',Arial,sans-serif;padding:5px 8px;border:1.5px solid #f87171;border-radius:5px;background:#fff;color:#111;resize:vertical}
+.w-card.is-fix,.int-row.is-fix{border-color:#b91c1c!important;background:#fffafa}
+.w-card.is-ok{border-color:#15803d}
+.st-signed{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.so-toast{position:fixed;right:18px;bottom:18px;z-index:200;background:#111;color:#fff;border:2px solid #facc15;border-radius:6px;padding:9px 14px;font:700 13.5px/1.3 'Barlow',sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);display:flex;align-items:center;gap:10px}
+.so-toast button{background:#facc15;color:#111;border:0;border-radius:4px;padding:4px 9px;font:800 12.5px 'Barlow',sans-serif;cursor:pointer}
+.rev-back{color:#facc15;text-decoration:none;font:700 13.5px/1 'Barlow',sans-serif;border:1.5px solid #555;padding:5px 10px;border-radius:6px;display:inline-flex;align-items:center;gap:5px;margin-bottom:6px}
+.rev-back:hover{border-color:#facc15;color:#fff}
+
 .hidden{display:none!important}
 </style>
 </head>
@@ -165,7 +196,8 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
 <header class="rev-head">
   <div class="rev-head-in">
     <div>
-      <div class="rev-kick">Cakebread Science · Internal Teacher Review</div>
+      <a class="rev-back" href="/staging-review/#showcases">← Staging Review Hub</a>
+      <div class="rev-kick">Cakebread Science · Permanent Visual Showcase</div>
       <h1>Interactives &amp; Live Widgets Showcase</h1>
     </div>
     <div class="rev-counts" id="rev-counts">Loading catalogue…</div>
@@ -182,9 +214,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
       <button type="button" class="fbtn" data-filter="other">Maths &amp; General</button>
     </div>
     <div class="jump-group">
-      <a href="#interactives">Interactives (I-01–I-20)</a>
-      <a href="#widgets-bio">Bio (W-01–W-06)</a>
-      <a href="#widgets-chem">Chem (W-07–W-20)</a>
+      <a href="#needs-signoff" id="jump-signoff" style="color:#92400e">⚑ Needs sign-off</a>
+      <a href="#interactives">All Interactives</a>
+      <a href="#widgets-bio">Bio Widgets</a>
+      <a href="#widgets-chem">Chem Widgets</a>
       <a href="#planned">Planned</a>
     </div>
   </div>
@@ -192,22 +225,50 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
 
 <main class="rev-main">
 
-  <!-- ══════════════════ PART 1: INTERACTIVES DIRECTORY ══════════════════ -->
+  <!-- ══════════════════ TOP: NEEDS CHECK & SIGN-OFF FIRST ══════════════════ -->
+  <section class="signoff-zone" id="needs-signoff">
+    <div class="signoff-head">
+      <h2>⚑ Needs Check &amp; Sign-Off First <span class="scnt" id="so-count">…</span></h2>
+      <div class="signoff-acts">
+        <button type="button" class="so-btn gold" id="btnCopySo">📋 Copy sign-off notes</button>
+        <button type="button" class="so-btn" id="btnResetSo" title="Clear your local sign-off ticks">Reset ticks</button>
+      </div>
+    </div>
+    <p class="sec-sub" style="margin-bottom:12px">Staging interactives and widgets needing work or approval are promoted here first. Tick <b>✓ OK</b> to move an item down into the full catalogue below, or <b>✗ Needs work</b> to jot a note by code (<b>I-xx</b> / <b>W-xx</b>).</p>
+    <div id="needs-int-wrap">
+      <div class="so-subh">Interactives awaiting approval / decision</div>
+      <div class="int-list" id="needs-int-list"><div class="w-loading">Loading…</div></div>
+    </div>
+    <div id="needs-w-wrap">
+      <div class="so-subh" style="margin-top:18px">Widgets needing work or approval (playable inline)</div>
+      <div class="w-grid two-col" id="needs-w-grid"></div>
+    </div>
+    <div class="empty-note hidden" id="needs-all-done" style="border-color:#15803d;background:#f0fdf4;color:#14532d">
+      <b>✓ Everything in this filter is signed off!</b> Scroll down to browse all interactives and widgets at a glance, or click <b>📋 Copy sign-off notes</b> above to paste your approvals into chat.
+    </div>
+  </section>
+
+  <!-- ══════════════════ PART 1: EVERYTHING AT A GLANCE — INTERACTIVES ══════════════════ -->
   <section id="interactives">
     <div class="sec-head">
-      <h2>Standalone Interactives (I-01 to I-20)</h2>
-      <span class="sec-sub">Full pages under <code>/interactive/*</code> · refer to any row by its <b>I-xx</b> code</span>
+      <h2>Everything at a Glance · Standalone Interactives (I-01 to I-20)</h2>
+      <span class="sec-sub">Complete directory of <code>/interactive/*</code> · refer to any row by its <b>I-xx</b> code</span>
     </div>
     <div class="int-list" id="int-list">
       <div class="w-loading">Loading interactives from <code>/interactive/catalog.json</code>…</div>
     </div>
   </section>
 
-  <!-- ══════════════════ PART 2: LIVE INTERACTIVE WIDGETS ══════════════════ -->
+  <!-- ══════════════════ PART 2: EVERYTHING AT A GLANCE — LIVE WIDGETS ══════════════════ -->
   <section id="widgets">
     <div class="sec-head">
+<<<<<<< Updated upstream
       <h2>Live Interactive Widgets (18 active)</h2>
       <span class="sec-sub">Genuinely interactive <code>data-comp</code> lesson applets only (static diagrams &amp; retired W-08/W-09 excluded) · refer by <b>W-xx</b> code</span>
+=======
+      <h2>Everything at a Glance · Live Interactive Widgets (W-01 to W-20)</h2>
+      <span class="sec-sub">All remaining approved/live <code>data-comp</code> lesson widgets grouped by subject · signed-off widgets return here automatically</span>
+>>>>>>> Stashed changes
     </div>
 
     <!-- BIOLOGY WIDGETS -->
@@ -654,13 +715,164 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
-  /* 1. Render Interactives (with stable I-01..I-20 codes) + Planned from /interactive/catalog.json */
+  /* 1. Persistent local sign-off marks (I-xx & W-xx) + Needs Sign-Off First promotion */
+  var SO_KEY = 'cbs.staging.intReview.v1';
+  var soMarks = {};
+  try { soMarks = JSON.parse(localStorage.getItem(SO_KEY) || '{}') || {}; } catch (e) { soMarks = {}; }
+  function saveSo() { try { localStorage.setItem(SO_KEY, JSON.stringify(soMarks)); } catch (e) {} }
+  var soToastTimer = null;
+  function showToast(msg, undoFn) {
+    var t = document.getElementById('soToast');
+    if (t) t.remove();
+    if (soToastTimer) clearTimeout(soToastTimer);
+    t = document.createElement('div');
+    t.id = 'soToast';
+    t.className = 'so-toast';
+    t.innerHTML = '<span>' + esc(msg) + '</span>' + (undoFn ? '<button type="button" id="soToastUndo">Undo</button>' : '');
+    document.body.appendChild(t);
+    if (undoFn) {
+      document.getElementById('soToastUndo').onclick = function () {
+        t.remove();
+        if (soToastTimer) clearTimeout(soToastTimer);
+        undoFn();
+      };
+    }
+    soToastTimer = setTimeout(function () { if (t.isConnected) t.remove(); }, undoFn ? 4500 : 2500);
+  }
+
+  /* Record every widget card's original home in the full catalogue & whether it needs sign-off */
+  var allWidgetCards = Array.prototype.slice.call(document.querySelectorAll('.w-card'));
+  var widgetMeta = {};
+  allWidgetCards.forEach(function (card) {
+    var code = card.id || '';
+    var needs = !!card.querySelector('.st-staging, .st-flag, .st-retire');
+    var h3 = card.querySelector('.w-bar h3');
+    var compTag = card.querySelector('.code-tag');
+    var anchor = document.createComment('home-' + code);
+    card.parentNode.insertBefore(anchor, card);
+    widgetMeta[code] = {
+      card: card,
+      code: code,
+      title: h3 ? h3.textContent.trim() : code,
+      comp: compTag ? compTag.textContent.trim() : '',
+      subj: card.dataset.subj || 'other',
+      needs: needs,
+      anchor: anchor
+    };
+  });
+
+  function renderWidgetControls(meta) {
+    var card = meta.card;
+    var mark = soMarks[meta.code] || null;
+    var barR = card.querySelector('.w-bar-r');
+    if (barR) {
+      var old = barR.querySelector('.so-rev');
+      if (old) old.remove();
+      var wrap = document.createElement('span');
+      wrap.className = 'so-rev';
+      var isOk = mark && mark.status === 'ok';
+      var isFix = mark && mark.status === 'fix';
+      wrap.innerHTML =
+        (isOk ? '<span class="pill st-signed">✓ Signed off</span>' : '') +
+        (meta.needs || isOk || isFix
+          ? '<button type="button" class="so-mark ok' + (isOk ? ' on' : '') + '" data-so-code="' + esc(meta.code) + '" data-so-act="ok">✓ OK</button>' +
+            '<button type="button" class="so-mark fix' + (isFix ? ' on' : '') + '" data-so-code="' + esc(meta.code) + '" data-so-act="fix">✗ Needs work</button>' +
+            ((isOk || isFix) ? '<button type="button" class="so-mark clr" data-so-code="' + esc(meta.code) + '" data-so-act="clear">Clear</button>' : '')
+          : '<button type="button" class="so-mark fix" data-so-code="' + esc(meta.code) + '" data-so-act="fix" title="Flag this live widget for changes">⚑ Flag</button>');
+      barR.appendChild(wrap);
+    }
+    card.classList.toggle('is-ok', !!(mark && mark.status === 'ok'));
+    card.classList.toggle('is-fix', !!(mark && mark.status === 'fix'));
+    var oldNote = card.querySelector('.so-note-box');
+    if (mark && mark.status === 'fix') {
+      if (!oldNote) {
+        var box = document.createElement('div');
+        box.className = 'so-note-box';
+        box.innerHTML = '<label for="son-' + esc(meta.code) + '">Fix note (' + esc(meta.code) + '):</label>' +
+          '<textarea id="son-' + esc(meta.code) + '" data-so-note="' + esc(meta.code) + '" placeholder="Describe what to change on ' + esc(meta.code) + ' (auto-saved)…">' + esc(mark.note || '') + '</textarea>';
+        card.querySelector('.w-bar').insertAdjacentElement('afterend', box);
+      }
+    } else if (oldNote) {
+      oldNote.remove();
+    }
+  }
+
+  function layoutWidgets() {
+    var topGrid = document.getElementById('needs-w-grid');
+    var topWrap = document.getElementById('needs-w-wrap');
+    var topCount = 0;
+    allWidgetCards.forEach(function (card) {
+      var meta = widgetMeta[card.id];
+      var mark = soMarks[meta.code] || null;
+      var inTop = (meta.needs && !(mark && mark.status === 'ok')) || (mark && mark.status === 'fix');
+      var matchesFilter = curFilter === 'all' || meta.subj === curFilter;
+      renderWidgetControls(meta);
+      if (inTop) {
+        topGrid.appendChild(card);
+        card.classList.toggle('hidden', !matchesFilter);
+        if (matchesFilter) topCount++;
+      } else {
+        meta.anchor.parentNode.insertBefore(card, meta.anchor.nextSibling);
+        card.classList.remove('hidden');
+      }
+    });
+    topWrap.classList.toggle('hidden', topCount === 0);
+    // Hide empty subject blocks below when all their widgets are currently promoted to the top
+    document.querySelectorAll('.subj-block').forEach(function (blk) {
+      var s = blk.dataset.subj;
+      var filterMatch = curFilter === 'all' || s === curFilter;
+      var visibleCards = blk.querySelectorAll('.w-card:not(.hidden)').length;
+      blk.classList.toggle('hidden', !filterMatch || visibleCards === 0);
+    });
+    // Ensure newly visible top mounts initialise immediately
+    document.querySelectorAll('#needs-w-grid .w-card:not(.hidden) .w-mount').forEach(function (m) {
+      if (!m._mounted) {
+        var rect = m.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 500 && rect.bottom > -450) mountComp(m);
+      }
+    });
+    return topCount;
+  }
+
   var catalogData = null;
   var curFilter = 'all';
 
+  function buildIntRow(entry, inTop) {
+    var it = entry.item;
+    var sm = subjMap[it.subject] || subjMap.science;
+    var specTxt = Array.isArray(it.spec) && it.spec.length ? it.spec.slice(0, 6).join(', ') + (it.spec.length > 6 ? '…' : '') : '';
+    var flags = (it.issues || []).map(function (iss) {
+      return '<div class="int-flag">⚠ ' + esc(iss) + '</div>';
+    }).join(' ');
+    var mark = soMarks[entry.code] || null;
+    var isOk = mark && mark.status === 'ok';
+    var isFix = mark && mark.status === 'fix';
+    var needs = it.status === 'staging' || it.status === 'retire-candidate';
+    var revHtml = '<div class="so-rev" style="margin-top:6px">' +
+      (isOk ? '<span class="pill st-signed">✓ Signed off</span>' : '') +
+      ((inTop || needs || isOk || isFix)
+        ? '<button type="button" class="so-mark ok' + (isOk ? ' on' : '') + '" data-so-code="' + esc(entry.code) + '" data-so-act="ok">✓ OK</button>' +
+          '<button type="button" class="so-mark fix' + (isFix ? ' on' : '') + '" data-so-code="' + esc(entry.code) + '" data-so-act="fix">✗ Needs work</button>' +
+          ((isOk || isFix) ? '<button type="button" class="so-mark clr" data-so-code="' + esc(entry.code) + '" data-so-act="clear">Clear</button>' : '')
+        : '<button type="button" class="so-mark fix" data-so-code="' + esc(entry.code) + '" data-so-act="fix">⚑ Flag</button>') +
+      '</div>' +
+      (isFix ? '<div class="so-note-box" style="margin-top:6px;border-radius:6px;border:1px solid #fecaca"><label for="son-' + esc(entry.code) + (inTop ? '-t' : '') + '">Fix note:</label><textarea id="son-' + esc(entry.code) + (inTop ? '-t' : '') + '" data-so-note="' + esc(entry.code) + '" placeholder="Describe what to change on ' + esc(entry.code) + '…">' + esc(mark.note || '') + '</textarea></div>' : '');
+    return '<div class="int-row' + (isFix ? ' is-fix' : '') + '" id="' + (inTop ? 'top-' : '') + entry.code + '">' +
+      '<div><a class="rcode" href="#' + entry.code + '">' + entry.code + '</a></div>' +
+      '<div><a class="int-title" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + ' ↗</a>' +
+      '<span class="int-slug">' + esc(it.url) + '</span></div>' +
+      '<div><span class="pill ' + sm.cls + '">' + sm.label + '</span>' +
+      (specTxt ? '<div class="int-spec">' + esc(specTxt) + '</div>' : '') + '</div>' +
+      '<div>' + statusPill(it.status) + '</div>' +
+      '<div class="int-desc">' + esc(it.summary || '') + (flags ? '<div>' + flags + '</div>' : '') + revHtml + '</div>' +
+    '</div>';
+  }
+
   function renderInteractives() {
     var listEl = document.getElementById('int-list');
-    if (!catalogData) return;
+    var topListEl = document.getElementById('needs-int-list');
+    var topWrap = document.getElementById('needs-int-wrap');
+    if (!catalogData) return 0;
     var allItems = (catalogData.standalone || []).map(function (it, idx) {
       return { code: 'I-' + pad2(idx + 1), item: it };
     });
@@ -670,35 +882,119 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
       return g === curFilter;
     });
 
+    var needsItems = items.filter(function (entry) {
+      var st = entry.item.status;
+      var mark = soMarks[entry.code] || null;
+      var needs = st === 'staging' || st === 'retire-candidate';
+      return (needs && !(mark && mark.status === 'ok')) || (mark && mark.status === 'fix');
+    });
+
+    topWrap.classList.toggle('hidden', needsItems.length === 0);
+    if (needsItems.length) {
+      topListEl.innerHTML =
+        '<div class="int-row int-hdr"><div>Code</div><div>Interactive</div><div>Subject &amp; Spec</div><div>Status</div><div>Summary &amp; Sign-Off</div></div>' +
+        needsItems.map(function (e) { return buildIntRow(e, true); }).join('');
+    }
+
     if (!items.length) {
       listEl.innerHTML = '<div class="empty-note" style="border:none">No standalone interactives in this filter.</div>';
-      return;
+      return needsItems.length;
     }
 
     var rows = [
       '<div class="int-row int-hdr"><div>Code</div><div>Interactive</div><div>Subject &amp; Spec</div><div>Status</div><div>Summary &amp; Flags</div></div>'
     ];
-    items.forEach(function (entry) {
-      var it = entry.item;
-      var sm = subjMap[it.subject] || subjMap.science;
-      var specTxt = Array.isArray(it.spec) && it.spec.length ? it.spec.slice(0, 6).join(', ') + (it.spec.length > 6 ? '…' : '') : '';
-      var flags = (it.issues || []).map(function (iss) {
-        return '<div class="int-flag">⚠ ' + esc(iss) + '</div>';
-      }).join(' ');
-      rows.push(
-        '<div class="int-row" id="' + entry.code + '">' +
-          '<div><a class="rcode" href="#' + entry.code + '">' + entry.code + '</a></div>' +
-          '<div><a class="int-title" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + ' ↗</a>' +
-          '<span class="int-slug">' + esc(it.url) + '</span></div>' +
-          '<div><span class="pill ' + sm.cls + '">' + sm.label + '</span>' +
-          (specTxt ? '<div class="int-spec">' + esc(specTxt) + '</div>' : '') + '</div>' +
-          '<div>' + statusPill(it.status) + '</div>' +
-          '<div class="int-desc">' + esc(it.summary || '') + (flags ? '<div>' + flags + '</div>' : '') + '</div>' +
-        '</div>'
-      );
-    });
+    items.forEach(function (entry) { rows.push(buildIntRow(entry, false)); });
     listEl.innerHTML = rows.join('');
+    return needsItems.length;
   }
+
+  function refreshAll() {
+    var ni = renderInteractives();
+    var nw = layoutWidgets();
+    var totalNeed = ni + nw;
+    document.getElementById('so-count').textContent = totalNeed ? (totalNeed + ' waiting') : 'All signed off ✓';
+    document.getElementById('jump-signoff').textContent = '⚑ Needs sign-off (' + totalNeed + ')';
+    document.getElementById('needs-all-done').classList.toggle('hidden', totalNeed > 0);
+    updateCounts();
+  }
+
+  function buildSignOffReport() {
+    var fixes = [], oks = [];
+    if (catalogData) {
+      (catalogData.standalone || []).forEach(function (it, idx) {
+        var code = 'I-' + pad2(idx + 1), m = soMarks[code];
+        if (!m) return;
+        if (m.status === 'fix') fixes.push(code + ' (' + it.title + '): ' + ((m.note || '').trim() || '(needs work — no note)'));
+        else if (m.status === 'ok') oks.push(code + ' ' + it.title);
+      });
+    }
+    allWidgetCards.forEach(function (card) {
+      var meta = widgetMeta[card.id], m = soMarks[meta.code];
+      if (!m) return;
+      if (m.status === 'fix') fixes.push(meta.code + ' (' + meta.title + ' / ' + meta.comp + '): ' + ((m.note || '').trim() || '(needs work — no note)'));
+      else if (m.status === 'ok') oks.push(meta.code + ' ' + meta.title);
+    });
+    var lines = ['Interactives & Widgets Sign-Off (' + new Date().toISOString().slice(0, 10) + ')'];
+    if (fixes.length) { lines.push('', '=== NEEDS WORK (' + fixes.length + ') ==='); fixes.forEach(function (f, i) { lines.push((i + 1) + '. ' + f); }); }
+    if (oks.length) { lines.push('', '=== SIGNED OFF / OK (' + oks.length + ') ==='); oks.forEach(function (o) { lines.push('- ' + o); }); }
+    return { text: lines.join('\n'), fixes: fixes.length, oks: oks.length };
+  }
+
+  document.getElementById('btnCopySo').onclick = function () {
+    var r = buildSignOffReport();
+    if (!r.fixes && !r.oks) { showToast('Tick ✓ OK or ✗ Needs work on at least one item first.'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(r.text).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea'); ta.value = r.text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    showToast('✓ Copied sign-off notes (' + r.fixes + ' to fix, ' + r.oks + ' OK) — paste into chat!');
+  };
+  document.getElementById('btnResetSo').onclick = function () {
+    if (!Object.keys(soMarks).length) return;
+    if (!confirm('Clear all local ✓ OK / ✗ Needs work marks on this page?')) return;
+    soMarks = {};
+    saveSo();
+    refreshAll();
+    showToast('Cleared local sign-off ticks.');
+  };
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-so-act]');
+    if (!btn) return;
+    var code = btn.dataset.soCode;
+    var act = btn.dataset.soAct;
+    var prev = soMarks[code] ? Object.assign({}, soMarks[code]) : null;
+    if (act === 'ok') {
+      soMarks[code] = { status: 'ok', note: (prev && prev.note) || '', at: Date.now() };
+      saveSo();
+      refreshAll();
+      showToast('Signed off ' + code + ' — moved to catalogue below.', function () {
+        if (prev) soMarks[code] = prev; else delete soMarks[code];
+        saveSo();
+        refreshAll();
+      });
+    } else if (act === 'fix') {
+      soMarks[code] = { status: 'fix', note: (prev && prev.note) || '', at: Date.now() };
+      saveSo();
+      refreshAll();
+      var ta = document.querySelector('[data-so-note="' + code + '"]');
+      if (ta) ta.focus();
+    } else if (act === 'clear') {
+      delete soMarks[code];
+      saveSo();
+      refreshAll();
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    var ta = e.target.closest('[data-so-note]');
+    if (!ta) return;
+    var code = ta.dataset.soNote;
+    soMarks[code] = { status: 'fix', note: ta.value, at: Date.now() };
+    saveSo();
+  });
 
   function renderPlanned() {
     var box = document.getElementById('plan-body');
@@ -736,14 +1032,13 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (data) {
       catalogData = data;
-      renderInteractives();
       renderPlanned();
-      updateCounts();
+      refreshAll();
     })
     .catch(function (err) {
       document.getElementById('int-list').innerHTML =
         '<div class="empty-note" style="border:none">Could not load <code>../catalog.json</code> (' + esc(err.message) + ').</div>';
-      updateCounts();
+      refreshAll();
     });
 
   /* 2. Lazy-mount live lesson widgets as they approach viewport */
@@ -832,12 +1127,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
     btn.addEventListener('click', function () {
       curFilter = btn.dataset.filter;
       document.querySelectorAll('.fbtn').forEach(function (b) { b.classList.toggle('on', b === btn); });
-      renderInteractives();
-      document.querySelectorAll('.subj-block').forEach(function (blk) {
-        var s = blk.dataset.subj;
-        var show = curFilter === 'all' || s === curFilter;
-        blk.classList.toggle('hidden', !show);
-      });
+      refreshAll();
       document.querySelectorAll('.subj-block:not(.hidden) .w-mount').forEach(function (m) {
         if (!m._mounted) {
           var rect = m.getBoundingClientRect();

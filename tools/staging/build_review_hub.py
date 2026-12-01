@@ -52,8 +52,18 @@ def rewrite_media(html: str, prefix: str, extract_ref: str | None = None) -> str
     return IMG_RE.sub(repl, html)
 
 
+def default_base_ref() -> str:
+    bf = OUT_DIR / "flashcards-baseline.txt"
+    if bf.is_file():
+        for line in bf.read_text(encoding="utf-8").splitlines():
+            s = line.strip()
+            if s and not s.startswith("#"):
+                return s
+    return "origin/main"
+
+
 def main() -> int:
-    base_ref = sys.argv[1] if len(sys.argv) > 1 else "origin/main"
+    base_ref = sys.argv[1] if len(sys.argv) > 1 else default_base_ref()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     BASE_MEDIA.mkdir(parents=True, exist_ok=True)
 

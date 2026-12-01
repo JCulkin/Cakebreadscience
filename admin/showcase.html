@@ -97,7 +97,7 @@ main{min-width:0}
 </style>
 </head>
 <body>
-<header><a class="hhome" href="/" title="The website"><img src="/img/mascot/head-pixel-hd.webp" alt=""><h1>Game <span>showcase</span></h1></a><a class="hsite" href="/">← Website</a><a class="hsite" href="/breadventure/">Questing menu</a></header>
+<header><a class="hhome" href="/" title="The website"><img src="/img/mascot/head-pixel-hd.webp" alt=""><h1>Game <span>showcase</span></h1></a><a class="hsite" href="/staging-review/#showcases" style="color:#facc15;border-color:#facc15">← Staging Review Hub</a><a class="hsite" href="/">← Website</a><a class="hsite" href="/breadventure/">Questing menu</a></header>
 <script src="/admin/admin-nav.js"></script>
 <div class="gate" id="gate" style="display:none"></div>
 <div class="layout" id="layout" hidden>
@@ -210,6 +210,18 @@ function build() {
   const icons = Object.keys(ADV.ICONS), monsters20 = icons.filter(n => ADV.ICONS[n].length === 20 && !/_/.test(n));
   const qs = QUESTIONS, misc = Object.entries(MISCON);
   const bySci = L => qs.filter(q => q.s && q.s[0] === L).length;
+
+  /* ---------- needs check & sign-off first ---------- */
+  sec('signoff', '⚑ Needs check & sign-off first', 'new or changed Breadventure Land items awaiting approval before scrolling the full showcase', `
+    <div class="card" style="background:#fffdf4;border-left:10px solid #eab308">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <h3 style="margin:0 0 4px">41-Sprite Pixel-Art UI Icon Overhaul (Replacing OS Emojis)</h3>
+          <p class="small" style="color:#333">Side-by-side Before vs After surfaces + all 41 new 12×12 pixel-art RPG icons and monoline study icons across Breadventure Land &amp; Practice.</p>
+        </div>
+        <a class="btn" href="/staging-review/game-icons.html">Open Icon Overhaul Showcase ↗</a>
+      </div>
+    </div>`);
 
   /* ---------- overview ---------- */
   const kpi = (n, l, href) => `<a class="kpi" href="#${href}"><div class="big">${n}</div><small>${l}</small></a>`;

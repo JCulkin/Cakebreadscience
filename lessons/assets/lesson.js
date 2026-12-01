@@ -176,7 +176,8 @@ function deck(){
   });
   const root = document.createElement('div'); root.id = 'deck';
   root.innerHTML = `<div id="stageWrap"><div id="stage"></div></div>
-   <div class="dbar"><button class="v2only" id="dPrevS" title="Previous slide (Shift+←)">⏮ Slide</button><button id="dPrev" title="Back one step (←)">‹ Back</button><span id="dCount"></span><button id="dNext" title="Next step or slide (→, space, click)">Next ›</button><button class="v2only" id="dNextS" title="Next slide, fully revealed (Shift+→)">Next slide ⏭</button><button class="v2only" id="dAll" title="All slides (G)">▦ All slides</button><button id="dWarmup" title="5 quick recall questions from topics covered before">🔥 Warm-Up</button><button id="dBlack" title="Blank screen (B)">■ Blank</button><button id="dFull" title="F">⛶ Full screen</button><button id="dExit" title="Esc">✕ Exit</button></div>
+   <div class="dbar"><button class="v2only" id="dPrevS" title="Previous slide (Shift+←)">⏮ Slide</button><button id="dPrev" title="Back one step (←)">‹ Back</button><span id="dCount"></span><button id="dNext" title="Next step or slide (→, space, click)">Next ›</button><button class="v2only" id="dNextS" title="Next slide, fully revealed (Shift+→)">Next slide ⏭</button><button class="v2only" id="dAll" title="All slides (G)">▦ All slides</button><button id="dNote" title="Admin-only teacher note (N)">📝 Note</button><button id="dWarmup" title="5 quick recall questions from topics covered before">🔥 Warm-Up</button><button id="dBlack" title="Blank screen (B)">■ Blank</button><button id="dFull" title="F">⛶ Full screen</button><button id="dExit" title="Esc">✕ Exit</button></div>
+   <div id="tNoteBox" class="nonav" role="dialog" aria-label="Teacher note"><div class="tn-hd"><b>🔒 Teacher note (admin only)</b><button id="tNoteClose" type="button">✕</button></div><div id="tNoteBody"></div></div>
    <div id="black"></div><div id="overview"><div class="ovhead"><b>All slides</b><span>Click a slide to jump to it · Esc to close</span><button id="ovClose">✕ Close</button></div><div class="ovgrid"></div></div>`;
   document.body.appendChild(root);
   const stage = $('#stage');
@@ -195,7 +196,43 @@ function deck(){
     p.dispatchEvent(new CustomEvent('step', {detail:p.shown}));
   }
   let cur = 0;
-  function show(i){ cur = Math.max(0, Math.min(ps.length-1, i)); ps.forEach((p,j) => p.classList.toggle('cur', j===cur)); apply(ps[cur]); $('#dCount').textContent = (cur+1)+' / '+ps.length; ps[cur].dispatchEvent(new CustomEvent('shown')); }
+  const noteBtn = $('#dNote'), noteBox = $('#tNoteBox'), noteBody = $('#tNoteBody');
+  function syncNote(){
+    const tn = $('aside.t-note', ps[cur]);
+    noteBtn.classList.toggle('has', !!tn);
+    if(tn && noteBox.classList.contains('on')) noteBody.innerHTML = tn.innerHTML;
+    else if(!tn){ noteBox.classList.remove('on'); noteBtn.classList.remove('on'); }
+  }
+  function toggleNote(){
+    if(!body.classList.contains('is-admin')) return;
+    const tn = $('aside.t-note', ps[cur]); if(!tn) return;
+    const open = !noteBox.classList.contains('on');
+    if(open) noteBody.innerHTML = tn.innerHTML;
+    noteBox.classList.toggle('on', open);
+    noteBtn.classList.toggle('on', open);
+  }
+  noteBtn.onclick = toggleNote;
+  $('#tNoteClose').onclick = () => { noteBox.classList.remove('on'); noteBtn.classList.remove('on'); };
+  /* Admin-only launcher briefing card (auto-collected from slide teacher notes) */
+  const noteSlides = ps.map((p, i) => ({ i, h: ($('h2,h1', p)?.textContent || `Slide ${i+1}`).trim(), tn: $('aside.t-note', p) })).filter(x => x.tn);
+  const lwrap = $('.launcher-wrap');
+  if(lwrap && noteSlides.length){
+    lwrap.insertAdjacentHTML('beforeend', `<details class="t-launch-notes"><summary>🔒 Teacher notes &amp; deeper explanations (${noteSlides.length} slide${noteSlides.length>1?'s':''} — admin only)</summary>${noteSlides.map(x => `<div class="tn-slide"><div class="tn-slide-h">Slide ${x.i+1} · ${esc(x.h)}</div>${x.tn.innerHTML}</div>`).join('')}</details>`);
+  }
+  (function watchAdmin(){
+    const sp0 = new URLSearchParams(location.search);
+    const localPreview = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') && sp0.get('admin') === '1';
+    if(localPreview){ body.classList.add('is-admin'); return; }
+    const bind = () => {
+      if(window.CBSAuth && typeof CBSAuth.onStatus === 'function'){
+        CBSAuth.onStatus(s => body.classList.toggle('is-admin', !!(s && s.reason === 'admin')));
+        return true;
+      }
+      return false;
+    };
+    if(!bind()){ let tries = 0; const iv = setInterval(() => { if(bind() || ++tries > 40) clearInterval(iv); }, 250); }
+  })();
+  function show(i){ cur = Math.max(0, Math.min(ps.length-1, i)); ps.forEach((p,j) => p.classList.toggle('cur', j===cur)); apply(ps[cur]); $('#dCount').textContent = (cur+1)+' / '+ps.length; syncNote(); ps[cur].dispatchEvent(new CustomEvent('shown')); }
   function next(){ const p = ps[cur]; if(p.shown < p.max){ p.shown++; apply(p); } else show(cur+1); }
   function prev(){ const p = ps[cur]; if(p.shown > 0){ p.shown--; apply(p); } else show(cur-1); }
   function nextSlide(){ if(cur < ps.length-1){ ps[cur+1].shown = ps[cur+1].max; show(cur+1); } }
@@ -253,7 +290,8 @@ function deck(){
     else if(v2 && (e.key==='g'||e.key==='G')){ e.preventDefault(); overview(); }
     else if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); next(); }
     else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); prev(); }
-    else if(e.key==='Escape') exit();
+    else if(e.key==='Escape'){ if(noteBox.classList.contains('on')){ noteBox.classList.remove('on'); noteBtn.classList.remove('on'); } else exit(); }
+    else if(e.key==='n'||e.key==='N') toggleNote();
     else if(e.key==='f'||e.key==='F') full();
     else if(e.key==='b'||e.key==='B'||e.key==='.') blk.classList.toggle('on');
     else if(e.key==='Home') show(0); else if(e.key==='End') show(ps.length-1);
