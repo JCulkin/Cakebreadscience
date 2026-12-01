@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
 <style>
-/* Review page layout — airy, scannable, zero nested-box clutter */
+/* Review page layout — airy, scannable, interactive-only widgets with short review codes */
 :root{
   --rev-max:1080px;
   --bio:#1d6b2f;--bioL:#e3f4e8;
@@ -31,7 +31,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
 /* Sticky filter & jump bar */
 .rev-bar{
   position:sticky;top:0;z-index:30;
-  background:rgba(247,244,236,.95);backdrop-filter:blur(8px);
+  background:rgba(247,244,236,.96);backdrop-filter:blur(8px);
   border-bottom:2px solid #111;
 }
 .rev-bar-in{
@@ -63,6 +63,15 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
 }
 .topic-head::after{content:'';flex:1;height:1.5px;background:#ccc5b5}
 
+/* Review Code Badge — bold & unmistakable for quick teacher comments */
+.rcode{
+  display:inline-flex;align-items:center;justify-content:center;
+  font:800 13px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.4px;padding:4px 8px;border-radius:5px;
+  background:#111;color:#fff;text-decoration:none;white-space:nowrap;flex:none;
+}
+.rcode:hover{background:#005e22;color:#fff}
+
 /* Pills */
 .pill{display:inline-block;font:700 11.5px/1 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.7px;padding:3px 8px;border-radius:4px;white-space:nowrap}
 .pill-bio{background:var(--bioL);color:var(--bio)}
@@ -73,13 +82,15 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
 .st-live{background:#dcfce7;color:#14532d}
 .st-staging{background:#fef3c7;color:#92400e}
 .st-retire{background:#fee2e2;color:#991b1b}
+.st-flag{background:#ffedd5;color:#9a3412;border:1px solid #fdba74}
 .code-tag{font:700 12px/1 ui-monospace,SFMono-Regular,Consolas,monospace;background:#e7e2d5;color:#222;padding:3px 7px;border-radius:4px}
 
-/* Part 1: Interactives clean directory (no nested cards) */
+/* Part 1: Interactives clean directory */
 .int-list{background:#fff;border:1.5px solid #c9c3b4;border-radius:10px;overflow:hidden}
 .int-row{
-  display:grid;grid-template-columns:minmax(220px,1.35fr) minmax(130px,.7fr) minmax(90px,.35fr) minmax(220px,1.5fr);
-  gap:10px 16px;align-items:start;padding:12px 16px;border-top:1px solid #e6e1d5;
+  display:grid;grid-template-columns:62px minmax(200px,1.3fr) minmax(130px,.7fr) minmax(85px,.35fr) minmax(220px,1.45fr);
+  gap:10px 14px;align-items:start;padding:12px 16px;border-top:1px solid #e6e1d5;
+  scroll-margin-top:64px;
 }
 .int-row:first-child{border-top:none}
 .int-row.int-hdr{background:#f7f4ec;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#555;padding:9px 16px}
@@ -89,19 +100,19 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
 .int-spec{font-size:12.5px;color:#555;margin-top:4px;font-weight:600}
 .int-desc{font-size:14px;color:#333;line-height:1.4}
 .int-flag{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;color:#92400e;background:#fff8dc;padding:2px 7px;border-radius:4px;border:1px solid #e6c66a}
-@media(max-width:780px){
+@media(max-width:820px){
   .int-row.int-hdr{display:none}
-  .int-row{grid-template-columns:1fr;gap:5px;padding:12px 14px}
+  .int-row{grid-template-columns:1fr;gap:6px;padding:12px 14px}
 }
 
-/* Part 2: Live Widgets showcase */
+/* Part 2: Live Interactive Widgets showcase */
 .w-grid{display:grid;grid-template-columns:1fr;gap:18px}
 .w-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:860px){.w-grid.two-col{grid-template-columns:1fr}}
 
 .w-card{
   background:#fff;border:1.5px solid #c9c3b4;border-radius:12px;overflow:hidden;
-  display:flex;flex-direction:column;
+  display:flex;flex-direction:column;scroll-margin-top:64px;
 }
 .w-card.span2{grid-column:1 / -1}
 .w-card[data-subj="biology"]{--acc:#1d6b2f;--acc2:#2e9a46;--accL:#e3f4e8;--accHi:#5fd37a}
@@ -133,7 +144,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
 .w-stage svg{max-width:100%;height:auto}
 
 .empty-note{padding:18px 16px;background:#fff;border:1.5px dashed #bfb8a8;border-radius:10px;font-size:14.5px;color:#444}
-.prim-note{margin-top:20px;font-size:13.5px;color:#555;line-height:1.5}
+.prim-note{margin-top:20px;font-size:13.5px;color:#555;line-height:1.55}
 .prim-note code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#e4dfd2;padding:1px 5px;border-radius:3px;color:#222}
 
 /* Planned backlog details */
@@ -171,9 +182,9 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
       <button type="button" class="fbtn" data-filter="other">Maths &amp; General</button>
     </div>
     <div class="jump-group">
-      <a href="#interactives">Interactives</a>
-      <a href="#widgets-bio">Bio widgets</a>
-      <a href="#widgets-chem">Chem widgets</a>
+      <a href="#interactives">Interactives (I-01–I-20)</a>
+      <a href="#widgets-bio">Bio (W-01–W-06)</a>
+      <a href="#widgets-chem">Chem (W-07–W-20)</a>
       <a href="#planned">Planned</a>
     </div>
   </div>
@@ -184,19 +195,19 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
   <!-- ══════════════════ PART 1: INTERACTIVES DIRECTORY ══════════════════ -->
   <section id="interactives">
     <div class="sec-head">
-      <h2>Standalone Interactives</h2>
-      <span class="sec-sub">Full pages under <code>/interactive/*</code> · read live from <code>catalog.json</code></span>
+      <h2>Standalone Interactives (I-01 to I-20)</h2>
+      <span class="sec-sub">Full pages under <code>/interactive/*</code> · refer to any row by its <b>I-xx</b> code</span>
     </div>
     <div class="int-list" id="int-list">
       <div class="w-loading">Loading interactives from <code>/interactive/catalog.json</code>…</div>
     </div>
   </section>
 
-  <!-- ══════════════════ PART 2: LIVE LESSON WIDGETS ══════════════════ -->
+  <!-- ══════════════════ PART 2: LIVE INTERACTIVE WIDGETS ══════════════════ -->
   <section id="widgets">
     <div class="sec-head">
-      <h2>Live Lesson Widgets</h2>
-      <span class="sec-sub">Compact <code>data-comp</code> applets built for Class Slides &amp; Revision Notes · play with every widget below</span>
+      <h2>Live Interactive Widgets (W-01 to W-20)</h2>
+      <span class="sec-sub">Genuinely interactive <code>data-comp</code> lesson applets only (static diagrams excluded) · refer by <b>W-xx</b> code</span>
     </div>
 
     <!-- BIOLOGY WIDGETS -->
@@ -204,9 +215,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
       <div class="topic-head">Biology Widgets · <span style="font-weight:700;color:#1d6b2f">lessons/assets/bio.js</span></div>
       <div class="w-grid two-col">
 
-        <article class="w-card span2" data-subj="biology">
+        <article class="w-card span2" data-subj="biology" id="W-01">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-01">W-01</a>
               <span class="pill pill-bio">Biology 2c</span>
               <h3>Enzyme Specificity &amp; Denaturation</h3>
               <span class="code-tag">enzyme-denat</span>
@@ -223,9 +235,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card span2" data-subj="biology">
+        <article class="w-card span2" data-subj="biology" id="W-02">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-02">W-02</a>
               <span class="pill pill-bio">Biology 2d</span>
               <h3>Membrane Transport Lab (Osmosis, Diffusion &amp; Active Transport)</h3>
               <span class="code-tag">membrane-lab</span>
@@ -242,9 +255,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card span2" data-subj="biology">
+        <article class="w-card span2" data-subj="biology" id="W-03">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-03">W-03</a>
               <span class="pill pill-bio">Biology 1b / 2b</span>
               <h3>Interactive Cell Diagram Switcher</h3>
               <span class="code-tag">cell</span>
@@ -261,9 +275,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card span2" data-subj="biology">
+        <article class="w-card span2" data-subj="biology" id="W-04">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-04">W-04</a>
               <span class="pill pill-bio">Biology 2b</span>
               <h3>Specialised Cells: Diagram vs Real Micrograph Rolodex</h3>
               <span class="code-tag">spec-rolo</span>
@@ -279,13 +294,14 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card span2" data-subj="biology">
+        <article class="w-card span2" data-subj="biology" id="W-05">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-05">W-05</a>
               <span class="pill pill-bio">Biology 1b</span>
               <h3>Five Kingdoms + Viruses Explorer</h3>
               <span class="code-tag">kingdom-explorer</span>
-              <span class="pill st-live">Live</span>
+              <span class="pill st-flag">Unused in draft</span>
             </div>
             <div class="w-bar-r">
               <span>B1.2–B1.4</span>
@@ -297,9 +313,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card span2" data-subj="biology">
+        <article class="w-card span2" data-subj="biology" id="W-06">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-06">W-06</a>
               <span class="pill pill-bio">Biology 1b</span>
               <h3>Which Kingdom? Photo Classification Quiz</h3>
               <span class="code-tag">kingdom-quiz</span>
@@ -323,9 +340,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
       <div class="topic-head">Chemistry 1a — States of Matter &amp; Diffusion · <span style="font-weight:700;color:#8c0013">lessons/assets/chem.js</span></div>
       <div class="w-grid two-col">
 
-        <article class="w-card span2" data-subj="chemistry">
+        <article class="w-card span2" data-subj="chemistry" id="W-07">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-07">W-07</a>
               <span class="pill pill-chem">Chemistry 1a</span>
               <h3>Continuous Heat-Energy Beaker (Water &amp; Dry Ice Sublimation)</h3>
               <span class="code-tag">heat-state</span>
@@ -341,13 +359,14 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card" data-subj="chemistry">
+        <article class="w-card" data-subj="chemistry" id="W-08">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-08">W-08</a>
               <span class="pill pill-chem">Chemistry 1a</span>
               <h3>Melting / Boiling Bunsen Beaker</h3>
               <span class="code-tag">state-change</span>
-              <span class="pill st-live">Live</span>
+              <span class="pill st-flag">Overlap w/ W-07</span>
             </div>
             <div class="w-bar-r">
               <span class="mode-sw" data-remount="sc-slot">
@@ -362,13 +381,14 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card" data-subj="chemistry">
+        <article class="w-card" data-subj="chemistry" id="W-09">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-09">W-09</a>
               <span class="pill pill-chem">Chemistry 1a</span>
               <h3>Solid / Liquid / Gas Particle Box</h3>
               <span class="code-tag">particles</span>
-              <span class="pill st-live">Live</span>
+              <span class="pill st-flag">Overlap w/ W-07</span>
             </div>
             <div class="w-bar-r">
               <span>C1.1</span>
@@ -381,9 +401,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card" data-subj="chemistry">
+        <article class="w-card" data-subj="chemistry" id="W-10">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-10">W-10</a>
               <span class="pill pill-chem">Chemistry 1a</span>
               <h3>NH₃ vs HCl Diffusion Tube</h3>
               <span class="code-tag">diffusion-tube</span>
@@ -400,9 +421,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card" data-subj="chemistry">
+        <article class="w-card" data-subj="chemistry" id="W-11">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-11">W-11</a>
               <span class="pill pill-chem">Chemistry 1a</span>
               <h3>Bromine Gas Diffusion Jar</h3>
               <span class="code-tag">bromine-jar</span>
@@ -419,9 +441,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card span2" data-subj="chemistry">
+        <article class="w-card span2" data-subj="chemistry" id="W-12">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-12">W-12</a>
               <span class="pill pill-chem">Chemistry 1a</span>
               <h3>Melting &amp; Boiling Point State Predictor</h3>
               <span class="code-tag">state-predictor</span>
@@ -438,81 +461,6 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card" data-subj="chemistry">
-          <div class="w-bar">
-            <div class="w-bar-l">
-              <span class="pill pill-chem">Chemistry 1a</span>
-              <h3>State-Change Triangle</h3>
-              <span class="code-tag">state-triangle</span>
-              <span class="pill st-live">Live</span>
-            </div>
-            <div class="w-bar-r">
-              <span>C1.2</span>
-              <a href="/lessons/chemistry/1a/draft/index.html" target="_blank">Notes ↗</a>
-            </div>
-          </div>
-          <div class="w-stage">
-            <div class="w-mount" data-lazy-comp="state-triangle"></div>
-          </div>
-        </article>
-
-        <article class="w-card" data-subj="chemistry">
-          <div class="w-bar">
-            <div class="w-bar-l">
-              <span class="pill pill-chem">Chemistry 1a</span>
-              <h3>Stepped Heating Curve</h3>
-              <span class="code-tag">heating-curve</span>
-              <span class="pill st-live">Live</span>
-            </div>
-            <div class="w-bar-r">
-              <span>C1.2</span>
-              <a href="/lessons/chemistry/1a/draft/index.html" target="_blank">Notes ↗</a>
-              <a href="/lessons/chemistry/1a/draft/deck.html" target="_blank">Slides ↗</a>
-            </div>
-          </div>
-          <div class="w-stage">
-            <div class="w-mount" data-lazy-comp="heating-curve"></div>
-          </div>
-        </article>
-
-        <article class="w-card" data-subj="chemistry">
-          <div class="w-bar">
-            <div class="w-bar-l">
-              <span class="pill pill-chem">Chemistry 1a</span>
-              <h3>Potassium Manganate(VII) Dilution</h3>
-              <span class="code-tag">dilution</span>
-              <span class="pill st-live">Live</span>
-            </div>
-            <div class="w-bar-r">
-              <span>C1.3</span>
-              <a href="/lessons/chemistry/1a/draft/index.html" target="_blank">Notes ↗</a>
-              <a href="/lessons/chemistry/1a/draft/deck.html" target="_blank">Slides ↗</a>
-            </div>
-          </div>
-          <div class="w-stage">
-            <div class="w-mount" data-lazy-comp="dilution"></div>
-          </div>
-        </article>
-
-        <article class="w-card" data-subj="chemistry">
-          <div class="w-bar">
-            <div class="w-bar-l">
-              <span class="pill pill-chem">Chemistry 1a</span>
-              <h3>Solute, Solvent &amp; Solution Boxes</h3>
-              <span class="code-tag">solute-boxes</span>
-              <span class="pill st-live">Live</span>
-            </div>
-            <div class="w-bar-r">
-              <span>C1.4</span>
-              <a href="/lessons/chemistry/1a/draft/index.html" target="_blank">Notes ↗</a>
-              <a href="/lessons/chemistry/1a/draft/deck.html" target="_blank">Slides ↗</a>
-            </div>
-          </div>
-          <div class="w-stage">
-            <div class="w-mount" data-lazy-comp="solute-boxes"></div>
-          </div>
-        </article>
-
       </div>
     </div>
 
@@ -521,9 +469,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
       <div class="topic-head">Chemistry 1f — Ionic Bonding &amp; Giant Ionic Lattices · <span style="font-weight:700;color:#8c0013">lessons/assets/chem.js</span></div>
       <div class="w-grid two-col">
 
-        <article class="w-card span2" data-subj="chemistry">
+        <article class="w-card span2" data-subj="chemistry" id="W-13">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-13">W-13</a>
               <span class="pill pill-chem">Chemistry 1f &amp; 1g</span>
               <h3>8-Substance Conductivity Tester (incl. Graphite)</h3>
               <span class="code-tag">conduct-test</span>
@@ -540,13 +489,14 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card" data-subj="chemistry">
+        <article class="w-card" data-subj="chemistry" id="W-14">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-14">W-14</a>
               <span class="pill pill-chem">Chemistry 1f</span>
               <h3>Ionic Conduction (Solid / Molten / Aqueous)</h3>
               <span class="code-tag">ion-conduction</span>
-              <span class="pill st-staging">Updated</span>
+              <span class="pill st-flag">Overlap w/ W-13</span>
             </div>
             <div class="w-bar-r">
               <span>C1.43</span>
@@ -559,13 +509,14 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card" data-subj="chemistry">
+        <article class="w-card" data-subj="chemistry" id="W-15">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-15">W-15</a>
               <span class="pill pill-chem">Chemistry 1f</span>
-              <h3>3D Rotatable NaCl Lattice</h3>
+              <h3>3D Rotatable NaCl Lattice (Solo Cube)</h3>
               <span class="code-tag">nacl-lattice</span>
-              <span class="pill st-live">Live</span>
+              <span class="pill st-flag">No infinite bg · Overlap w/ W-16</span>
             </div>
             <div class="w-bar-r">
               <span>C1.42</span>
@@ -578,16 +529,17 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card span2" data-subj="chemistry">
+        <article class="w-card span2" data-subj="chemistry" id="W-16">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-16">W-16</a>
               <span class="pill pill-chem">Chemistry 1f</span>
-              <h3>3D Infinite Ionic Lattice Context Explorer</h3>
+              <h3>3D Infinite Ionic Lattice Explorer (NaCl, CsCl &amp; CaF₂)</h3>
               <span class="code-tag">crystal-infinite</span>
               <span class="pill st-live">Live</span>
             </div>
             <div class="w-bar-r">
-              <span>C1.42</span>
+              <span>C1.42 (+Ext)</span>
               <a href="/lessons/chemistry/1f/draft/deck.html" target="_blank">Slides ↗</a>
             </div>
           </div>
@@ -596,27 +548,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card span2" data-subj="chemistry">
+        <article class="w-card span2" data-subj="chemistry" id="W-17">
           <div class="w-bar">
             <div class="w-bar-l">
-              <span class="pill pill-chem">Chemistry 1f · Beyond IGCSE</span>
-              <h3>3D Ionic Crystal Trio (CsCl, CaF₂ &amp; ZnS)</h3>
-              <span class="code-tag">crystal-trio</span>
-              <span class="pill st-live">Live</span>
-            </div>
-            <div class="w-bar-r">
-              <span>Extension</span>
-              <a href="/lessons/chemistry/1f/draft/deck.html" target="_blank">Slides ↗</a>
-            </div>
-          </div>
-          <div class="w-stage tall">
-            <div class="w-mount" data-lazy-comp="crystal-trio"></div>
-          </div>
-        </article>
-
-        <article class="w-card span2" data-subj="chemistry">
-          <div class="w-bar">
-            <div class="w-bar-l">
+              <a class="rcode" href="#W-17">W-17</a>
               <span class="pill pill-chem">Chemistry 1f</span>
               <h3>Ionic Electron-Transfer Explorer</h3>
               <span class="code-tag">ionic-explorer</span>
@@ -632,9 +567,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card span2" data-subj="chemistry">
+        <article class="w-card span2" data-subj="chemistry" id="W-18">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-18">W-18</a>
               <span class="pill pill-chem">Chemistry 1f</span>
               <h3>Ionic Formula Charge Balancer</h3>
               <span class="code-tag">formula-builder</span>
@@ -650,25 +586,6 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card span2" data-subj="chemistry">
-          <div class="w-bar">
-            <div class="w-bar-l">
-              <span class="pill pill-chem">Chemistry 1f</span>
-              <h3>Polyatomic Ions 3D Ball-and-Stick Models</h3>
-              <span class="code-tag">poly-ions</span>
-              <span class="pill st-live">Live</span>
-            </div>
-            <div class="w-bar-r">
-              <span>C1.39</span>
-              <a href="/lessons/chemistry/1f/draft/index.html" target="_blank">Notes ↗</a>
-              <a href="/lessons/chemistry/1f/draft/deck.html" target="_blank">Slides ↗</a>
-            </div>
-          </div>
-          <div class="w-stage">
-            <div class="w-mount" data-lazy-comp="poly-ions" data-items="OH,NO3,CO3,SO4,NH4"></div>
-          </div>
-        </article>
-
       </div>
     </div>
 
@@ -677,17 +594,18 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
       <div class="topic-head">Chemistry 1g — Covalent Bonding &amp; Giant Covalent Structures · <span style="font-weight:700;color:#8c0013">lessons/assets/chem.js</span></div>
       <div class="w-grid two-col">
 
-        <article class="w-card span2" data-subj="chemistry">
+        <article class="w-card span2" data-subj="chemistry" id="W-19">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-19">W-19</a>
               <span class="pill pill-chem">Chemistry 1g</span>
               <h3>3D Carbon Allotropes (Diamond, Graphite &amp; C₆₀)</h3>
               <span class="code-tag">carbon-trio</span>
-              <span class="pill st-staging">Updated</span>
+              <span class="pill st-staging">Updated · Shared w/ I-10</span>
             </div>
             <div class="w-bar-r">
               <span>C1.49–C1.51</span>
-              <a href="/interactive/carbon-allotropes/" target="_blank">Standalone page ↗</a>
+              <a href="/interactive/carbon-allotropes/" target="_blank">Standalone I-10 ↗</a>
               <a href="/lessons/chemistry/1g/draft/index.html" target="_blank">Notes ↗</a>
               <a href="/lessons/chemistry/1g/draft/deck.html" target="_blank">Slides ↗</a>
             </div>
@@ -697,9 +615,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card span2" data-subj="chemistry">
+        <article class="w-card span2" data-subj="chemistry" id="W-20">
           <div class="w-bar">
             <div class="w-bar-l">
+              <a class="rcode" href="#W-20">W-20</a>
               <span class="pill pill-chem">Chemistry 1g</span>
               <h3>Covalent Dot-and-Cross Explorer</h3>
               <span class="code-tag">dc-explorer</span>
@@ -715,25 +634,6 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
           </div>
         </article>
 
-        <article class="w-card span2" data-subj="chemistry">
-          <div class="w-bar">
-            <div class="w-bar-l">
-              <span class="pill pill-chem">Chemistry 1g</span>
-              <h3>Alkane Chain Length vs Boiling Point Chart</h3>
-              <span class="code-tag">bp-chart</span>
-              <span class="pill st-live">Live</span>
-            </div>
-            <div class="w-bar-r">
-              <span>C1.47</span>
-              <a href="/lessons/chemistry/1g/draft/index.html" target="_blank">Notes ↗</a>
-              <a href="/lessons/chemistry/1g/draft/deck.html" target="_blank">Slides ↗</a>
-            </div>
-          </div>
-          <div class="w-stage">
-            <div class="w-mount" data-lazy-comp="bp-chart"></div>
-          </div>
-        </article>
-
       </div>
     </div>
 
@@ -741,18 +641,17 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
     <div class="subj-block" data-subj="physics">
       <div class="topic-head">Physics Widgets</div>
       <div class="empty-note">
-        No standalone <code>phys.js</code> lesson widgets yet — Physics currently uses full standalone interactives listed above
-        (including <a href="/interactive/star-lifecycle/" target="_blank"><b>Star Life-Cycle Lab</b></a> embedded directly in
-        <a href="/lessons/physics/8c/draft/deck.html" target="_blank">Physics 8c Slide 28 ↗</a> via <code>lab-embed</code>, and
-        <a href="/interactive/solar-system/" target="_blank"><b>3D Solar System</b></a> linked from Physics 8b).
+        No standalone <code>phys.js</code> lesson widgets yet — Physics currently uses standalone interactives <b>I-11</b> to <b>I-15</b>
+        (with <b>I-12 Star Life-Cycle Lab</b> embedded directly in
+        <a href="/lessons/physics/8c/draft/deck.html" target="_blank">Physics 8c Slide 28 ↗</a> via <code>lab-embed</code>).
       </div>
     </div>
 
     <p class="prim-note">
-      <b>Also registered as slide/notes primitives (not shown separately above):</b>
-      <code>dc-mol</code>, <code>dc-facts</code>, <code>dc-deck</code>, <code>ionic</code> (single-slide dot-and-cross building blocks),
-      <code>tf</code> (inline true/false), <code>rolodex</code> (synced example cards), <code>gallery</code> (photo lightbox),
-      <code>dq</code> (diagram MCQs), <code>examq</code> (past-paper mark schemes), and <code>lab-embed</code> (iframe embedder).
+      <b>Excluded from this showcase (static generated diagrams &amp; slide helpers, not interactive widgets):</b>
+      <code>state-triangle</code>, <code>heating-curve</code>, <code>dilution</code>, <code>solute-boxes</code>, <code>poly-ions</code>, <code>bp-chart</code>,
+      <code>crystal-trio</code> (superseded by <b>W-16</b>), <code>dc-mol</code>, <code>dc-facts</code>, <code>dc-deck</code>, <code>ionic</code>,
+      <code>tf</code>, <code>rolodex</code>, <code>gallery</code>, <code>dq</code>, <code>examq</code>, and <code>lab-embed</code>.
     </p>
   </section>
 
@@ -793,16 +692,21 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
     return '<span class="pill pill-sci">' + esc(st || 'Planned') + '</span>';
   }
 
-  /* 1. Render Interactives + Planned from /interactive/catalog.json */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* 1. Render Interactives (with stable I-01..I-20 codes) + Planned from /interactive/catalog.json */
   var catalogData = null;
   var curFilter = 'all';
 
   function renderInteractives() {
     var listEl = document.getElementById('int-list');
     if (!catalogData) return;
-    var items = (catalogData.standalone || []).filter(function (it) {
+    var allItems = (catalogData.standalone || []).map(function (it, idx) {
+      return { code: 'I-' + pad2(idx + 1), item: it };
+    });
+    var items = allItems.filter(function (entry) {
       if (curFilter === 'all') return true;
-      var g = (subjMap[it.subject] || subjMap.science).group;
+      var g = (subjMap[entry.item.subject] || subjMap.science).group;
       return g === curFilter;
     });
 
@@ -812,16 +716,18 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
     }
 
     var rows = [
-      '<div class="int-row int-hdr"><div>Interactive</div><div>Subject &amp; Spec</div><div>Status</div><div>Summary &amp; Flags</div></div>'
+      '<div class="int-row int-hdr"><div>Code</div><div>Interactive</div><div>Subject &amp; Spec</div><div>Status</div><div>Summary &amp; Flags</div></div>'
     ];
-    items.forEach(function (it) {
+    items.forEach(function (entry) {
+      var it = entry.item;
       var sm = subjMap[it.subject] || subjMap.science;
       var specTxt = Array.isArray(it.spec) && it.spec.length ? it.spec.slice(0, 6).join(', ') + (it.spec.length > 6 ? '…' : '') : '';
       var flags = (it.issues || []).map(function (iss) {
         return '<div class="int-flag">⚠ ' + esc(iss) + '</div>';
       }).join(' ');
       rows.push(
-        '<div class="int-row">' +
+        '<div class="int-row" id="' + entry.code + '">' +
+          '<div><a class="rcode" href="#' + entry.code + '">' + entry.code + '</a></div>' +
           '<div><a class="int-title" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + ' ↗</a>' +
           '<span class="int-slug">' + esc(it.url) + '</span></div>' +
           '<div><span class="pill ' + sm.cls + '">' + sm.label + '</span>' +
@@ -844,10 +750,12 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
       box.innerHTML = '<p style="padding:10px 0;color:#555">No unbuilt items remaining.</p>';
       return;
     }
-    var html = '<table class="plan-table"><thead><tr><th>Title</th><th>Subject &amp; Spec</th><th>Priority</th><th>Concept</th></tr></thead><tbody>';
-    items.forEach(function (it) {
+    var html = '<table class="plan-table"><thead><tr><th>Code</th><th>Title</th><th>Subject &amp; Spec</th><th>Priority</th><th>Concept</th></tr></thead><tbody>';
+    items.forEach(function (it, idx) {
       var sm = subjMap[it.subject] || subjMap.science;
+      var pcode = 'P-' + pad2(idx + 1);
       html += '<tr>' +
+        '<td><span class="rcode">' + pcode + '</span></td>' +
         '<td><b>' + esc(it.title) + '</b></td>' +
         '<td><span class="pill ' + sm.cls + '">' + sm.label + '</span><div class="int-spec">' + esc((it.spec || []).join(', ')) + '</div></td>' +
         '<td>' + esc(it.priority || '') + '</td>' +
@@ -861,7 +769,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
   function updateCounts() {
     var totalW = document.querySelectorAll('.w-mount').length;
     var totalI = catalogData ? (catalogData.standalone || []).length : 0;
-    document.getElementById('rev-counts').textContent = totalI + ' Interactives · ' + totalW + ' Live Widgets';
+    document.getElementById('rev-counts').textContent = totalI + ' Interactives (I-01–I-' + pad2(totalI) + ') · ' + totalW + ' Interactive Widgets (W-01–W-' + pad2(totalW) + ')';
   }
 
   fetch('../catalog.json')
@@ -941,7 +849,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
     mounts.forEach(mountComp);
   }
 
-  /* 3. Melt / Boil live mode remounter for state-change */
+  /* 3. Melt / Boil live mode remounter for state-change (W-08) */
   document.querySelectorAll('.mode-sw').forEach(function (sw) {
     var slot = document.getElementById(sw.dataset.remount);
     sw.querySelectorAll('button').forEach(function (btn) {
@@ -970,7 +878,6 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
         var show = curFilter === 'all' || s === curFilter;
         blk.classList.toggle('hidden', !show);
       });
-      // Ensure newly revealed visible mounts trigger cleanly
       document.querySelectorAll('.subj-block:not(.hidden) .w-mount').forEach(function (m) {
         if (!m._mounted) {
           var rect = m.getBoundingClientRect();
