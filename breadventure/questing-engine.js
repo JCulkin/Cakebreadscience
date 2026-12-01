@@ -357,7 +357,10 @@ const QE = (() => {
     const rusty = subs.filter(x => x.st.rusty).sort((a, b) => b.st.rusty - a.st.rusty)[0];
     const ready = subs.filter(x => x.st.ready && !used.has(x.key)).sort((a, b) => b.st.ready - a.st.ready)[0];
     if (rusty) add(rusty, 'Rusty', `${rusty.st.rusty} spec point${rusty.st.rusty === 1 ? '' : 's'} gone rusty`);
-    else if (ready) add(ready, 'Ready to secure', `${ready.st.ready} question${ready.st.ready === 1 ? '' : 's'} ready to lock in`);
+    else if (ready) {
+      const fin = [...ready.keys].filter(k => { const ps = pointState(k); if (ps.secured) return false; const rw = (POINT_QS[k] || []).reduce((a, q) => { const s = qState(q.id); return a + (s.c === 1 && s.d < TODAY ? qWeight(q) : 0); }, 0); return rw > 0 && ps.got + rw >= ps.need - 1e-9; }).length;
+      add(ready, 'Ready to secure', fin ? `${fin} spec point${fin === 1 ? '' : 's'} ready to finish today` : `${ready.st.ready} question${ready.st.ready === 1 ? '' : 's'} ready to lock in`);
+    }
     const last = out.length ? out[out.length - 1].sub.L : '';
     const fresh = subs.filter(x => !x.st.started && !used.has(x.key));
     add(fresh.find(x => x.L !== last && x.L !== (out[0] && out[0].sub.L)) || fresh[0], 'Fresh', 'Not started yet');
@@ -368,6 +371,31 @@ const QE = (() => {
   function weakPoints() {
     const t = dayNum(TODAY);
     return Object.entries(PROG.weak || {}).filter(([k, d]) => POINT_QS[k] && t - dayNum(d) >= 1 && t - dayNum(d) <= 3).sort((a, b) => a[1] < b[1] ? 1 : -1).map(([k]) => k);
+  }
+  /* summary of what's closest to securing today (used by level-cap guidance on My Adventurer) */
+  function readySummary() {
+    let readyQs = 0, finishablePts = 0, bestSub = null, startedSub = null;
+    for (const sb of allSubs()) {
+      let rQs = 0, fin = 0, startedUnsec = 0;
+      for (const k of sb.keys) {
+        const ps = pointState(k); if (ps.secured) continue;
+        if (ps.started) startedUnsec++;
+        let rw = 0;
+        for (const q of (POINT_QS[k] || [])) {
+          const s = qState(q.id);
+          if (s.c === 1 && s.d < TODAY) { rQs++; rw += qWeight(q); }
+        }
+        if (rw > 0 && ps.got + rw >= ps.need - 1e-9) fin++;
+      }
+      readyQs += rQs; finishablePts += fin;
+      if (rQs > 0 && (!bestSub || fin > bestSub.fin || (fin === bestSub.fin && rQs > bestSub.rQs))) {
+        bestSub = { key: sb.key, subj: sb.subj, name: sb.name, fin, rQs };
+      }
+      if (startedUnsec > 0 && (!startedSub || startedUnsec > startedSub.startedUnsec)) {
+        startedSub = { key: sb.key, subj: sb.subj, name: sb.name, startedUnsec };
+      }
+    }
+    return { readyQs, finishablePts, bestSub, startedSub };
   }
   function stats() {
     const s = securedStats(); let rustyP = 0, withQ = 0;
@@ -491,13 +519,31 @@ const QE = (() => {
     const pick = [], used = new Set(), draw = canDraw(); let nd = 0;
     const take = (list, n, ordered) => { if (AV) list = list.filter(q => !AV.has(q.id)); for (const q of ordered ? list : shuffle(list)) { if (n <= 0 || pick.length >= LEN) break; if (q.dg && (!draw || nd >= CAP)) continue; if (!used.has(q.id)) { used.add(q.id); pick.push(q); n--; if (q.dg) nd++; } } };
     const fillFrom = pool => {
-      const ready = pool.filter(q => { const s = qState(q.id); return s.c === 1 && s.d < TODAY; });
+      /* Cluster ready-to-secure questions onto spec points closest to completing their 4-question threshold
+         so returning students actually see spec points flip to Secured instead of scattering across 10 points. */
+      const readyRaw = pool.filter(q => { const s = qState(q.id); return s.c === 1 && s.d < TODAY; });
+      const ptReadyW = {};
+      readyRaw.forEach(q => { ptReadyW[q.s] = (ptReadyW[q.s] || 0) + qWeight(q); });
+      const ptRank = k => {
+        const ps = pointState(k);
+        if (ps.secured) return 999;
+        const rem = Math.max(0, ps.need - ps.got), rw = ptReadyW[k] || 0;
+        const canFin = rw >= rem - 1e-9 ? 0 : 100;
+        return canFin + rem * 10 - rw;
+      };
+      const ready = shuffle(readyRaw).sort((a, b) => ptRank(a.s) - ptRank(b.s));
       const rusty = pool.filter(q => pointState(q.s).rusty);
       const learning = pool.filter(q => { const s = qState(q.id); return s.n && s.c === 0; });
       const fresh = pool.filter(q => !qState(q.id).n);
-      take(ready, 4); take(rusty, 2); take(learning, 2);
-      { const byL = l => fresh.filter(q => (q.lv || 1) === l), room = LEN - pick.length;   // new questions: about 40% level 1, 40% level 2, 20% level 3
-        take(byL(1), Math.ceil(room * .4)); take(byL(2), Math.ceil(room * .4)); take(byL(3), room); take(fresh, LEN); }
+      /* Prefer finishing partially started spec points before opening brand-new ones */
+      const freshByFocus = list => {
+        const started = list.filter(q => { const ps = pointState(q.s); return !ps.secured && ps.started; });
+        const rest = list.filter(q => { const ps = pointState(q.s); return ps.secured || !ps.started; });
+        return shuffle(started).concat(shuffle(rest));
+      };
+      take(ready, Math.min(6, Math.ceil(LEN * .6)), true); take(rusty, 2); take(learning, 2);
+      { const byL = l => freshByFocus(fresh.filter(q => (q.lv || 1) === l)), room = LEN - pick.length;   // new questions: about 40% level 1, 40% level 2, 20% level 3
+        take(byL(1), Math.ceil(room * .4), true); take(byL(2), Math.ceil(room * .4), true); take(byL(3), room, true); take(freshByFocus(fresh), LEN, true); }
       take(learning, LEN);
       take(pool.filter(q => qState(q.id).c === 1), LEN);
       take(pool, LEN);
@@ -587,7 +633,7 @@ const QE = (() => {
     get online() { return FB.ok; }, set busy(v) { busy = !!v; }, get busy() { return busy; },
     TODAY, WEEK, RUST_DAYS, MISSION_LEN, POINTS, POINT_QS, tally, mark, log, onChange: f => listeners.push(f), checkName, cleanName, googleName, boardName, requestName,
     signIn, signOut, save, within, rtGet, setHide, gameChanged, syncLook: () => { if (syncLookIntoGame()) save(); },
-    qState, pointState, subState, allSubs, suggestion, picks, stats, securedBySci,
+    qState, pointState, subState, allSubs, suggestion, picks, readySummary, stats, securedBySci,
     recordAnswer, buildMission, finishMission, missionsToday, board, report, REPORT_REASONS, shuffle,
     inst, analyse, isoWeek, last7, boardLast7, dayCounts, LAST7, recordCard, importCards, cardsDue, cardsToday, cardsTarget, revisedToday, weakPoints, earn, takePool, CARD, HEAL_MISSION, CARDS_ON,
   };

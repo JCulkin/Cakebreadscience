@@ -524,7 +524,7 @@ async function finish() {
   }
   if (window.CBSWork) CBSWork.refresh();
   QE.busy = false;
-  const after = ADV.stats(), capAfter = ADV.levelCap(), step = ADV.CAP_STEP(), toCap = step - ADV.securedTotal() % step, st = QE.stats();
+  const after = ADV.stats(), capAfter = ADV.levelCap(), toCap = ADV.toNextCap(), st = QE.stats();
   const gainP = st.securedP - MS.st0.securedP, gainQ = st.securedQ - MS.st0.securedQ, xp = S.xp - MS.xp0;
   const statUps = [['p', 'Strength', 'str'], ['b', 'Health', 'hp'], ['c', 'Magic', 'mag']].filter(([k]) => S.secured[k] > MS.sec0[k]);
   const wrong = MS.res.filter(r => !r.ok);
@@ -546,7 +546,7 @@ async function finish() {
       <div class="card"><h3 style="margin-top:0">What you got</h3><ul class="gain">
         <li>${ui('spark')} +${xp} XP · ${gainQ > 0 ? `<b>${gainQ} question${gainQ === 1 ? '' : 's'} secured</b>` : 'questions you got right today secure when you get them right again on another day'}</li>
         ${gainP > 0 ? `<li class="up">${ui('lock')} ${gainP} spec point${gainP === 1 ? '' : 's'} secured${statUps.length ? ' → ' + statUps.map(([, n, c]) => `<b>${n} ${before[c]} → ${after[c]}</b>`).join(', ') : ''}</li>` : `<li>Secure ${MS.sub.subj} spec points to raise your ${statName}.</li>`}
-        ${capAfter > capBefore ? `<li class="up">⬆ Level cap raised to ${capAfter}! XP you had banked now counts.</li>` : `<li>Level cap ${capAfter} · ${toCap} more spec point${toCap === 1 ? '' : 's'} to raise it.</li>`}
+        ${capAfter > capBefore ? `<li class="up">⬆ Level cap raised to ${capAfter}! XP you had banked now counts.</li>` : ADV.rawLevel() > capAfter ? `<li class="up">${ui('unlock')} <b>Level ${capAfter + 1} is waiting!</b> Secure ${toCap} more spec point${toCap === 1 ? '' : 's'} (4 questions right on 2 different days per point) to unlock it.</li>` : after.l < ADV.CAP_BASE ? `<li>Level ${after.l} · levels 1–${ADV.CAP_BASE} come straight from XP.</li>` : `<li>Level cap ${capAfter} · ${toCap} more spec point${toCap === 1 ? '' : 's'} to unlock level ${capAfter + 1}.</li>`}
         ${record}<li>${ui('coin')} +${coins} coins${flawless ? ' (defeat and flawless bonuses)' : won ? ' (defeat bonus)' : ''}${MS.top >= 3 ? ` · ${ui('flame_ui')} best run ${MS.top} in a row` : ''}</li>
         <li>${ui('heart')} +${right * QE.HEAL_MISSION} Health${Math.floor(right / 3) && ADV.can('spells') ? ` · ${ui('mana')} +${Math.floor(right / 3)} mana` : ''} for Breadventure Land${firstRev && metEffort ? ' · <b>+1 move</b> (first revision today)' : ''}</li>
         <li>${ui('sword')} Missions today: ${S.missionsToday}</li></ul></div>

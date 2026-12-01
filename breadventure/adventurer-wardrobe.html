@@ -299,7 +299,7 @@ function render() {
           <div class="dd">${it.d}</div>
           <div class="ds">Got it from: ${it.legend ? 'top of the ' + it.legend + ' board over the last 7 days — keep practising to keep it!' : it.from}</div>
           <div class="acts">${eq[slot] === it.id ? `<button type="button" class="btn alt" data-off="1">Take it off</button>`
-            : !canWear(it) ? `<span class="small">${ui('lock')} You can wear this from level ${it.lv} (you're level ${lvNow()}). Secure spec points and keep revising to level up.</span>`
+            : !canWear(it) ? `<span class="small">${ui('lock')} You can wear this from level ${it.lv} (you're level ${lvNow()}). ${it.lv <= ADV.CAP_BASE ? 'Earn XP from missions and flashcards to level up.' : `Earn XP and secure ${ADV.capFor(it.lv)} spec points total (4 questions right on 2 different days per point).`}</span>`
             : `<button type="button" class="btn" data-wear="${it.id}">${it.two ? 'Hold it in both hands' : slot.endsWith('hand') ? `Hold it in your ${slot === 'rhand' ? 'right' : 'left'} hand` : 'Wear it'}</button>`}</div></div></div>` : '';
   } else {
     const ni = $('nick'); if (document.activeElement !== ni) ni.value = nick === '-' ? '' : nick;

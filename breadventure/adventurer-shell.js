@@ -63,8 +63,27 @@ const ADV = (() => {
   const gear = () => ADV_GEAR(eq());
   const BASE = { str: 8, hp: 15 };   // every adventurer starts with this, so a brand-new student can still win small fights
   const securedTotal = () => { const s = S.secured; return s.p + s.b + s.c; };
+  /* Levels 1–5 are earned purely from XP (gives early momentum: hats, two-handed gear, Tuck Shop, events, dungeons).
+     Level 6+ is capped by secured spec points on a gentle graduated curve:
+       Double Award: Lv 6 → 3, Lv 7 → 7, Lv 8 → 12, then +5 per level
+       Single Award: Lv 6 → 2, Lv 7 → 5, Lv 8 → 9,  then +4 per level */
+  const CAP_BASE = 5;
   const CAP_STEP = () => (typeof CBSCourse !== 'undefined' && CBSCourse.sa ? 4 : 5);
-  const levelCap = () => 2 + Math.floor(securedTotal() / CAP_STEP());
+  const capFor = l => {
+    if (l <= CAP_BASE) return 0;
+    const sa = typeof CBSCourse !== 'undefined' && CBSCourse.sa;
+    const early = sa ? [2, 5] : [3, 7];
+    const idx = l - CAP_BASE - 1;
+    if (idx < early.length) return early[idx];
+    return early[early.length - 1] + (idx - early.length + 1) * CAP_STEP();
+  };
+  const levelCap = () => {
+    const tot = securedTotal();
+    let cap = CAP_BASE;
+    while (tot >= capFor(cap + 1)) cap++;
+    return cap;
+  };
+  const toNextCap = () => Math.max(0, capFor(levelCap() + 1) - securedTotal());
   const xpFor = l => 100 * l * (l - 1) / 2;
   const rawLevel = () => { let l = 1; while (xpFor(l + 1) <= S.xp) l++; return l; };
   const level = () => Math.min(rawLevel(), levelCap());
@@ -137,7 +156,7 @@ const ADV = (() => {
     S.lvSeen = l; save(); try { QE.log('★', `Reached level ${l}`); } catch (e) {}
     storyModal(`<div class="ch">Level up</div><h2>Level ${l}!</h2><div class="pics"><img src="${PIXEL.figure(eq(), look())}" width="100" alt=""></div>
       ${news.length ? `<p><b>New for you:</b></p>${news.map(u => `<p>${ui(u.px, 20)} <b>${u.name}.</b> ${u.what}</p>`).join('')}` : '<p>Stronger, tougher and more magical.</p>'}
-      ${nx ? `<p style="color:#666;font-size:15px">Next: ${ui(nx.px, 16)} ${nx.name} at level ${nx.lv}. Secure spec points to keep levelling.</p>` : ''}`, 'Nice →');
+      ${nx ? `<p style="color:#666;font-size:15px">Next: ${ui(nx.px, 16)} ${nx.name} at level ${nx.lv}.${nx.lv > CAP_BASE ? ` Level ${nx.lv} needs ${capFor(nx.lv)} secured spec points.` : ' Earn XP from missions and flashcards to reach it.'}</p>` : ''}`, 'Nice →');
   }
   QE.onChange(levelCheck);
   function nav(active) {
@@ -452,5 +471,5 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
   const ui = (name, sz, swap) => `<img class="px ui-ic" src="${icon(name, swap)}"${sz ? ` style="width:${sz}px;height:${sz}px"` : ''} alt="" aria-hidden="true">`;
   const mono = (name, sz) => `<img class="ui-svg" src="/img/icons/${name}.svg"${sz ? ` style="width:${sz}px;height:${sz}px"` : ''} alt="" aria-hidden="true">`;
 
-  return { get S() { return S; }, get gained() { return gained; }, pending, collect, MOVE_CAP, UNLOCKS, unlockLv, can, nextUnlock, SLOT_LOCK, save, reset, look, hasLook, nick, eq, gear, SET_PCT, LV, BASE, TOTAL, SCI, securedTotal, CAP_STEP, levelCap, xpFor, rawLevel, level, stats, nav, icon, ui, mono, face, IMG, ICONS, UI_ICONS, DRAGON, storyIntro, storyRescue, keys, CH1 };
+  return { get S() { return S; }, get gained() { return gained; }, pending, collect, MOVE_CAP, UNLOCKS, unlockLv, can, nextUnlock, SLOT_LOCK, save, reset, look, hasLook, nick, eq, gear, SET_PCT, LV, BASE, TOTAL, SCI, securedTotal, CAP_BASE, CAP_STEP, capFor, levelCap, toNextCap, xpFor, rawLevel, level, stats, nav, icon, ui, mono, face, IMG, ICONS, UI_ICONS, DRAGON, storyIntro, storyRescue, keys, CH1 };
 })();

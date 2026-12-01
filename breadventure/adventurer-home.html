@@ -21,7 +21,11 @@
 .lvl{font-weight:700;margin-top:4px;display:flex;justify-content:space-between;font-size:15px}
 .xp{height:10px;border:2px solid var(--ink);background:var(--soft);position:relative;margin-top:2px}
 .xp i{position:absolute;inset:0 auto 0 0;background:#8b5cf6}
-.cap{font-size:12px;color:var(--muted);text-align:left;margin-top:3px}
+.cap{font-size:12px;color:var(--muted);text-align:left;margin-top:4px}
+.capbox{background:#fff8d6;border:2px solid var(--ink);border-left:6px solid #b45309;padding:8px 10px;text-align:left;margin-top:8px;font-size:13px;line-height:1.35}
+.capbox b.ct{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:17px;text-transform:uppercase;color:#111;line-height:1.05;margin-bottom:3px}
+.capbox .how{margin-top:4px;color:#333;font-size:12.5px}
+.capbox .btn{display:inline-block;margin-top:7px;padding:5px 10px;font-size:13px}
 .me .links{margin-top:12px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .me .links .btn{padding:5px 10px;font-size:14px}
 .today h2{margin-bottom:4px}
@@ -168,11 +172,25 @@ const l = s.l, cap = ADV.levelCap(), cur = ADV.xpFor(l), next = ADV.xpFor(l + 1)
 $('lvl').textContent = `Level ${l}`;
 $('xpTxt').textContent = `${S.xp - cur} / ${next - cur} XP`;
 $('xpbar').style.width = Math.min(100, (S.xp - cur) / (next - cur) * 100) + '%';
-const step = ADV.CAP_STEP(), toNextCap = step - ADV.securedTotal() % step;
-/* what the next level brings (unlocks, 17 Nov) */
-{ const nx = ADV.nextUnlock(); if (nx) $('cap').insertAdjacentHTML('afterend', `<p class="small" id="nextUnlock" style="margin-top:4px">${ui('unlock')} <b>Next:</b> ${ui(nx.px)} ${nx.name} at level ${nx.lv}.</p>`); }
-$('cap').innerHTML = ADV.rawLevel() > cap ? `<b>Level cap ${cap}.</b> XP is waiting: secure ${toNextCap} more spec point${toNextCap === 1 ? '' : 's'} to unlock level ${cap + 1}.`
-  : `Level cap ${cap} · secure ${toNextCap} more spec point${toNextCap === 1 ? '' : 's'} to raise it.`;
+const toNextCap = ADV.toNextCap(), capped = ADV.rawLevel() > cap, nx = ADV.nextUnlock();
+if (capped) {
+  const rs = QE.readySummary ? QE.readySummary() : { readyQs: 0, finishablePts: 0, bestSub: null };
+  const btn = rs.bestSub
+    ? `<a class="btn gold" href="adventurer-mission.html?sub=${encodeURIComponent(rs.bestSub.key)}">${ui('sword', 14)} Finish ${rs.bestSub.subj} ${rs.bestSub.key.slice(1)} (${rs.bestSub.fin ? `${rs.bestSub.fin} pt${rs.bestSub.fin === 1 ? '' : 's'} ready` : `${rs.bestSub.rQs} ready today`}) →</a>`
+    : `<a class="btn alt" href="adventurer-mission.html">${ui('sword', 14)} Start a mission →</a>`;
+  const hint = rs.bestSub
+    ? `You have <b>${rs.readyQs} question${rs.readyQs === 1 ? '' : 's'}</b> ready to lock in today${rs.finishablePts ? ` (${rs.finishablePts} spec point${rs.finishablePts === 1 ? '' : 's'} ready to finish!)` : ''}.`
+    : `Come back tomorrow on a topic you started today to lock in your first spec points.`;
+  $('cap').className = 'capbox';
+  $('cap').innerHTML = `<b class="ct">${ui('unlock', 15)} Level ${cap + 1} is waiting!</b>`
+    + `Your XP is banked. Secure <b>${toNextCap} more spec point${toNextCap === 1 ? '' : 's'}</b> to unlock level ${cap + 1}${nx && nx.lv === cap + 1 ? ` (${nx.name})` : ''}.`
+    + `<div class="how"><b>How:</b> get 4 questions on the same spec point right first time on <b>2 different days</b> (flashcards count for up to 2). ${hint}</div>${btn}`;
+} else if (l < ADV.CAP_BASE) {
+  $('cap').innerHTML = `Levels 1–${ADV.CAP_BASE} come straight from XP. Past level ${ADV.CAP_BASE}, securing spec points raises your level cap.`;
+} else {
+  $('cap').innerHTML = `Level cap ${cap} · secure ${toNextCap} more spec point${toNextCap === 1 ? '' : 's'} to unlock level ${cap + 1}.`;
+}
+if (nx && !capped) $('cap').insertAdjacentHTML('afterend', `<p class="small" id="nextUnlock" style="margin-top:5px">${ui('unlock')} <b>Next:</b> ${ui(nx.px)} ${nx.name} at level ${nx.lv}.</p>`);
 const gx = k => (s.gear[k] ? ` + gear ${s.gear[k]}` : '') + (s.gear.set && ADV_SETS[s.gear.set].stat === k ? ` + ${ADV_SETS[s.gear.set].name} set ${s.set}` : '');
 $('stats').innerHTML = [[`${ui('sword')} Strength`, s.str, 'str', `base ${ADV.BASE.str} + Physics ${S.secured.p} + level ${ADV.LV.str * l}${gx('str')}`, s.str / 70],
   [`${ui('heart')} Health`, `${S.health}/${s.hp}`, 'hp', `base ${ADV.BASE.hp} + Biology ${S.secured.b} + level ${ADV.LV.hp * l}${gx('hp')}`, S.health / s.hp],
