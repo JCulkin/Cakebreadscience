@@ -1,6 +1,6 @@
 /* Cakebread Science — Admin Teaching tab (covered topics, set work & spaced homework) */
 /* ---------- Teaching (17 Nov 2026): what each year has been taught, and work set for a year (js/school.js) ---------- */
-const TCH = { y: 10, workYr: '', data: null, form: false, prefill: null, showArch: false, overdueOnly: false, err: '', radar: { grp: '10', days: 14, subj: '', showConf: true } };
+const TCH = { y: 10, workYr: '', data: null, form: false, prefill: null, mergeId: null, showArch: false, overdueOnly: false, err: '', radar: { grp: '10', days: 14, subj: '', showConf: true } };
 async function loadTeach() {
   try { TCH.data = await CBSSchool.load(RT); TCH.err = ''; } catch (e) { TCH.data = { taught: {}, assign: {} }; TCH.err = e.code || e.message; }
   /* practise work set before 18 Nov has no pts/need, which the students' "To do !" check needs: add them once */
@@ -16,13 +16,31 @@ async function loadTeach() {
   if (openUid && $('drawer').classList.contains('on')) openStudent(openUid);
 }
 function teachBar(y) {
-  const ks3n = D.students.filter(s => s.year === 8 || s.year === 9).length;
-  const ks4n = D.students.filter(s => s.year === 10 || s.year === 11).length;
-  return `<div class="toolbar"><button class="btn ${y === 'ks3' ? '' : 'alt'} sm" data-ty="ks3">KS3 <span class="small">(${ks3n})</span></button><button class="btn ${y === 'ks4' ? '' : 'alt'} sm" data-ty="ks4">KS4 <span class="small">(${ks4n})</span></button>${CBSSchool.YEARS.map(n => `<button class="btn ${n === y ? '' : 'alt'} sm" data-ty="${n}">Year ${n} <span class="small">(${D.students.filter(s => s.year === n).length})</span></button>`).join('')}
-    <button class="btn ${y === 'all' ? '' : 'alt'} sm" data-ty="all">All years · taught</button>
-    <button class="btn ${y === 'work' ? '' : 'alt'} sm" data-ty="work">All set work</button>
-    <button class="btn ${y === 'radar' ? '' : 'alt'} sm" data-ty="radar" style="${y === 'radar' ? '' : 'background:#fef3c7;color:#111'}">🎯 Misconception Radar</button>
-    <span class="small muted">${D.students.filter(s => !s.year).length} student${D.students.filter(s => !s.year).length === 1 ? ' hasn\'t' : 's haven\'t'} chosen a year, so they don't see work set by year: add them by name on a piece of work (✏️ Edit), or set their year in the Students tab.</span></div>`;
+  const yCnt = n => D.students.filter(s => s.year === n).length;
+  const ks3n = yCnt(8) + yCnt(9);
+  const ks4n = yCnt(10) + yCnt(11);
+  const noYr = D.students.filter(s => !s.year).length;
+  return `<div class="tbar"><div class="tbar-row">
+    <div class="ks-grp">
+      <button class="ks-top${y === 'ks3' ? ' on' : ''}" data-ty="ks3">KS3 <span>(${ks3n})</span></button>
+      <div class="ks-sub">
+        <button class="${y === 8 ? 'on' : ''}" data-ty="8">Y8 <span>(${yCnt(8)})</span></button>
+        <button class="${y === 9 ? 'on' : ''}" data-ty="9">Y9 <span>(${yCnt(9)})</span></button>
+      </div>
+    </div>
+    <div class="ks-grp">
+      <button class="ks-top${y === 'ks4' ? ' on' : ''}" data-ty="ks4">KS4 <span>(${ks4n})</span></button>
+      <div class="ks-sub">
+        <button class="${y === 10 ? 'on' : ''}" data-ty="10">Y10 <span>(${yCnt(10)})</span></button>
+        <button class="${y === 11 ? 'on' : ''}" data-ty="11">Y11 <span>(${yCnt(11)})</span></button>
+      </div>
+    </div>
+    <div class="tbar-tools">
+      <button class="btn ${y === 'all' ? '' : 'alt'} sm" data-ty="all">All years · taught</button>
+      <button class="btn ${y === 'work' ? '' : 'alt'} sm" data-ty="work">All set work</button>
+      <button class="btn ${y === 'radar' ? '' : 'alt'} sm" data-ty="radar" style="${y === 'radar' ? '' : 'background:#fef3c7;color:#111'}">🎯 Misconception Radar</button>
+    </div>
+  </div>${noYr ? `<p class="small muted tbar-note">${noYr} student${noYr === 1 ? ' hasn\'t' : 's haven\'t'} chosen a year, so they don't see work set by year: add them by name on a piece of work (✏️ Edit), or set their year in the Students tab.</p>` : ''}</div>`;
 }
 
 function drawTeachAll(msg) {
@@ -128,10 +146,35 @@ function drawTeach(msg) {
           const pieces = items.map(it => `<div class="small"><b>${esc(it.a.title || 'Work')}</b> <span class="muted">(${esc(it.label)}${it.a.due ? ` · <span${it.overdue ? ' style="color:var(--bad);font-weight:700"' : ''}>due ${fmt(it.a.due)}</span>` : ''})</span></div>`).join('');
           return `<tr class="click${overdue ? ' overdue' : ''}" data-uid="${s.uid}"><td class="sname"><b>${esc(s.name)}</b>${ALLW && s.year ? ` <span class="tag">Y${s.year}</span>` : ''}${s.course === 'SA' ? ' <span class="small muted">(Single)</span>' : ''}</td><td style="white-space:nowrap">${badge}</td><td>${pieces}</td><td class="small" style="white-space:nowrap">${ago(s.last)}</td></tr>`;
         }).join('')}</tbody></table></div></div>`;
+  const mergeCands = a => {
+    const words = new Set((a.title || '').toLowerCase().match(/[a-z]{3,}/g) || []);
+    return Object.entries(d.assign).filter(([id, x]) => id !== a.id && x && !S.isTest(x))
+      .map(([id, x]) => {
+        const w2 = (x.title || '').toLowerCase().match(/[a-z]{3,}/g) || [];
+        const overlap = w2.filter(w => words.has(w)).length;
+        return Object.assign({ id, _overlap: overlap }, x);
+      })
+      .sort((x, z) => (!!x.archived - !!z.archived) || (z._overlap - x._overlap) || (z.set || '').localeCompare(x.set || ''));
+  };
+  const mergeBox = a => {
+    if (TCH.mergeId !== a.id) return '';
+    const cands = mergeCands(a);
+    if (!cands.length) return '';
+    return `<div class="merge-box" id="mBox">
+      <label for="mTarget">Merge another homework into this one:</label>
+      <select id="mTarget">${cands.map(c => `<option value="${esc(c.id)}">${esc(c.title || 'Untitled')} — ${esc(forTxt(c))}${c.set ? ' · set ' + fmt(c.set) : ''}${c.archived ? ' (archived)' : ''}</option>`).join('')}</select>
+      <label for="mTitle">Combined title:</label>
+      <input id="mTitle" maxlength="80" value="${esc(a.title || '')}">
+      <p class="small muted" style="margin-bottom:8px">Combines topics, years/students, and all completed student days into one homework, then removes the second one.</p>
+      <div class="acts" style="margin:0"><button class="btn sm" id="mGo">Merge into one</button><button class="btn alt sm" id="mCancel">Cancel</button></div>
+      <div class="msg err" id="mMsg"></div>
+    </div>`;
+  };
   const sCard = a => { const kids = whoOf(a), rows = kids.map(s => ({ s, r: S.spacedOf(s.raw, a, TODAY) }));
     const order = { done: 0, started: 1, todo: 2 }; rows.sort((x, z) => order[x.r.state] - order[z.r.state] || z.r.daysDone - x.r.daysDone || x.s.name.localeCompare(z.s.name));
     const done = rows.filter(x => x.r.state === 'done').length, isOver = !a.archived && !!(a.due && a.due < TODAY);
     const dNeed = Math.max(1, +a.days || 2), qDay = Math.max(5, +a.qPerDay || 10);
+    const canMerge = mergeCands(a).length > 0;
     return `<div class="card"><h2 style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap">${esc(a.title || 'Spaced homework')} <span class="tag" style="background:#dbeafe;border-color:#93c5fd;color:#1e40af">${dNeed}-day mission</span>${a.archived ? ' <span class="tag">archived</span>' : ''}${dueBadge(a, done, kids.length)}<span class="small muted" style="text-transform:none;font-family:Barlow,Arial,sans-serif;font-weight:600">set ${fmt(a.set)}${a.due ? ' · due ' + fmt(a.due) : ''} · for ${esc(forTxt(a))}</span></h2>
       <p class="small">${(a.items || []).map(k => esc(S.label(k))).join(' · ')}</p>${a.note ? `<p class="small muted">${esc(a.note)}</p>` : ''}
       <p class="small" style="margin:6px 0"><b>${done} of ${kids.length}</b> students done (1 mission of ${qDay} questions on ${dNeed} different days).</p>
@@ -139,14 +182,15 @@ function drawTeach(msg) {
         const sc = r.scores.map((x, idx) => `D${idx + 1}: ${x.right}/${x.n}`).join(' · ');
         return `<tr class="click${r.state !== 'done' && isOver ? ' overdue' : ''}" data-uid="${s.uid}">${nameCell(s, a)}<td style="width:40%"><div class="bar"><i class="${r.state === 'done' ? 's' : 'l'}" style="width:${Math.min(100, r.daysDone / r.daysNeed * 100)}%"></i></div></td><td class="n">${r.daysDone}/${r.daysNeed} days${r.state === 'done' ? ' ✓' : ''}${sc ? `<div class="small muted">${esc(sc)}</div>` : ''}</td><td class="small">${r.lastAt ? ago(r.lastAt) : ago(s.last)}</td></tr>`;
       }).join('')}</table></div>` : `<p class="muted small">Nobody can see this yet: no student is in its years, and nobody is added by name.</p>`}
-      <div class="acts"><button class="btn alt sm" data-aedit="${a.id}">✏️ Edit</button><button class="btn alt sm" data-arch="${a.id}">${a.archived ? 'Unarchive' : 'Archive'}</button><button class="btn warn sm" data-adel="${a.id}">Delete</button></div></div>`; };
+      <div class="acts"><button class="btn alt sm" data-aedit="${a.id}">✏️ Edit</button>${canMerge ? `<button class="btn alt sm" data-amerge="${a.id}">⇄ Merge</button>` : ''}<button class="btn alt sm" data-arch="${a.id}">${a.archived ? 'Unarchive' : 'Archive'}</button><button class="btn warn sm" data-adel="${a.id}">Delete</button></div>${mergeBox(a)}</div>`; };
   const aCard = a => { if (S.isTest(a)) return tCard(a); if (S.isSpaced(a)) return sCard(a); const kids = whoOf(a); const rows = kids.map(s => ({ s, p: S.progress(s.prog, a, s.course || '') })).sort((x, z) => z.p.got - x.p.got);
     const done = rows.filter(r => r.p.done).length, isOver = !a.archived && !!(a.due && a.due < TODAY);
+    const canMerge = mergeCands(a).length > 0;
     return `<div class="card"><h2 style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap">${esc(a.title || 'Work set')}${a.archived ? ' <span class="tag">archived</span>' : ''}${dueBadge(a, done, kids.length)}<span class="small muted" style="text-transform:none;font-family:Barlow,Arial,sans-serif;font-weight:600">set ${fmt(a.set)}${a.due ? ' · due ' + fmt(a.due) : ''} · for ${esc(forTxt(a))}</span></h2>
       <p class="small">${(a.items || []).map(k => esc(S.label(k))).join(' · ')}</p>${a.note ? `<p class="small muted">${esc(a.note)}</p>` : ''}
       <p class="small" style="margin:6px 0"><b>${done} of ${kids.length}</b> students done (${a.target || 10} questions right since it was set${rows.some(r => r.s.course === 'SA') ? `; ${rows.find(r => r.s.course === 'SA').p.target} for Single Award` : ''}).</p>
       ${rows.length ? `<div class="wrapx"><table>${rows.map(({ s, p }) => `<tr class="click${!p.done && isOver ? ' overdue' : ''}" data-uid="${s.uid}">${nameCell(s, a)}<td style="width:45%"><div class="bar"><i class="${p.done ? 's' : 'l'}" style="width:${p.got / p.target * 100}%"></i></div></td><td class="n">${p.got}/${p.target}${p.done ? ' ✓' : ''}</td><td class="small">${ago(s.last)}</td></tr>`).join('')}</table></div>` : `<p class="muted small">Nobody can see this yet: no student is in its years, and nobody is added by name.</p>`}
-      <div class="acts"><button class="btn alt sm" data-aedit="${a.id}">✏️ Edit</button><button class="btn alt sm" data-arch="${a.id}">${a.archived ? 'Unarchive' : 'Archive'}</button><button class="btn warn sm" data-adel="${a.id}">Delete</button></div></div>`; };
+      <div class="acts"><button class="btn alt sm" data-aedit="${a.id}">✏️ Edit</button>${canMerge ? `<button class="btn alt sm" data-amerge="${a.id}">⇄ Merge</button>` : ''}<button class="btn alt sm" data-arch="${a.id}">${a.archived ? 'Unarchive' : 'Archive'}</button><button class="btn warn sm" data-adel="${a.id}">Delete</button></div>${mergeBox(a)}</div>`; };
   const tCard = a => { const kids = whoOf(a), n = (a.qids || []).length, rows = kids.map(s => ({ s, r: S.testOf(s.raw, a) }));
     const order = { done: 0, started: 1, todo: 2 }; rows.sort((x, z) => order[x.r.state] - order[z.r.state] || z.r.score - x.r.score);
     const fin = rows.filter(x => x.r.state === 'done'), avg = fin.length ? Math.round(fin.reduce((t, x) => t + x.r.score, 0) / fin.length * 10) / 10 : null, isOver = !a.archived && !!(a.due && a.due < TODAY);
@@ -199,15 +243,72 @@ function drawTeach(msg) {
       <div><div class="toolbar"><button class="btn" id="aNew">＋ Set new work</button><label class="small"><input type="checkbox" id="aArch"${TCH.showArch ? ' checked' : ''}> Show archived</label></div>${form}${hwSummary}
         ${list.length ? list.map(aCard).join('') : `<div class="card"><p class="muted">No work set for Year ${y}.</p></div>`}</div></div>`);
   const fail = e => drawTeach('Could not save: ' + (e.code || e.message));
-  el.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { TCH.y = ['all', 'work', 'radar', 'ks3', 'ks4'].includes(b.dataset.ty) ? b.dataset.ty : +b.dataset.ty; TCH.form = false; drawTeach(); });
+  el.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { TCH.y = ['all', 'work', 'radar', 'ks3', 'ks4'].includes(b.dataset.ty) ? b.dataset.ty : +b.dataset.ty; TCH.form = false; TCH.mergeId = null; drawTeach(); });
   if ($('tOverOnly')) $('tOverOnly').onchange = e => { TCH.overdueOnly = e.target.checked; drawTeach(); };
   el.querySelectorAll('[data-taught]').forEach(c => c.onchange = async () => { const k = c.dataset.taught;
     try { if (c.checked) { await RT.ref(`school/taught/${Y}/${k}`).set(TODAY); (d.taught[Y] = d.taught[Y] || {})[k] = TODAY; } else { await RT.ref(`school/taught/${Y}/${k}`).remove(); if (d.taught[Y]) delete d.taught[Y][k]; } drawTeach(); } catch (e) { fail(e); } });
   if ($('tCopy')) $('tCopy').onchange = async e => { const from = e.target.value; if (!from) return; const src = d.taught['Y' + from] || {}, upd = {};
     Object.keys(src).forEach(k => { if (!taught[k]) upd[k] = src[k]; });
     try { if (Object.keys(upd).length) await RT.ref('school/taught/' + Y).update(upd); d.taught[Y] = Object.assign({}, taught, upd); drawTeach(`Copied ${Object.keys(upd).length} ticks from Year ${from}.`); } catch (err) { fail(err); } };
-  $('aNew').onclick = () => { TCH.prefill = null; TCH.form = true; drawTeach(); };
-  el.querySelectorAll('[data-aedit]').forEach(b => b.onclick = () => { TCH.prefill = null; TCH.form = b.dataset.aedit; drawTeach(); setTimeout(() => $('aForm') && $('aForm').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); });
+  $('aNew').onclick = () => { TCH.prefill = null; TCH.mergeId = null; TCH.form = true; drawTeach(); };
+  el.querySelectorAll('[data-aedit]').forEach(b => b.onclick = () => { TCH.prefill = null; TCH.mergeId = null; TCH.form = b.dataset.aedit; drawTeach(); setTimeout(() => $('aForm') && $('aForm').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); });
+  el.querySelectorAll('[data-amerge]').forEach(b => b.onclick = () => { TCH.form = false; TCH.mergeId = TCH.mergeId === b.dataset.amerge ? null : b.dataset.amerge; drawTeach(); });
+  if (TCH.mergeId && $('mGo')) {
+    $('mCancel').onclick = () => { TCH.mergeId = null; drawTeach(); };
+    $('mGo').onclick = async () => {
+      const keepId = TCH.mergeId, dropId = $('mTarget').value;
+      const a = d.assign[keepId], b = d.assign[dropId];
+      if (!a || !b || keepId === dropId) return;
+      const title = ($('mTitle').value || '').trim() || a.title || b.title || 'Homework';
+      const isSp = S.isSpaced(a) || S.isSpaced(b);
+      const affected = isSp ? D.students.filter(s => s.raw && s.raw.work && s.raw.work[dropId]) : [];
+      if (!confirm(`Merge "${b.title || 'Untitled'}" into "${title}"?\n\nThis combines their topics, years/students${affected.length ? `, and ${affected.length} student${affected.length === 1 ? '\'s' : 's\''} saved mission progress` : ''}, then deletes the second homework.`)) return;
+      $('mGo').disabled = true; $('mMsg').textContent = 'Merging…';
+      const years = Object.assign({}, a.years || {}, b.years || {});
+      const students = Object.assign({}, a.students || {}, b.students || {});
+      const items = [...new Set([...(a.items || []), ...(b.items || [])])];
+      const set = [a.set, b.set].filter(Boolean).sort()[0] || TODAY;
+      const due = [a.due, b.due].filter(Boolean).sort().slice(-1)[0] || '';
+      const notes = [a.note, b.note].map(x => (x || '').trim()).filter((x, i, arr) => x && arr.indexOf(x) === i);
+      const merged = Object.assign({}, a, { title, type: isSp ? 'spaced' : 'practise', years, students, items, set, due, note: notes.join(' · ').slice(0, 200), archived: !!(a.archived && b.archived), edited: Date.now() });
+      delete merged.id; delete merged.qids; delete merged.nSA;
+      if (isSp) {
+        merged.days = Math.max(1, Math.min(5, Math.max(S.isSpaced(a) ? (+a.days || 2) : 0, S.isSpaced(b) ? (+b.days || 2) : 0) || 2));
+        merged.qPerDay = Math.max(5, Math.min(30, Math.max(S.isSpaced(a) ? (+a.qPerDay || 10) : 0, S.isSpaced(b) ? (+b.qPerDay || 10) : 0) || 10));
+        merged.target = merged.qPerDay;
+      } else {
+        merged.target = Math.max(1, +a.target || 10, +b.target || 10);
+        delete merged.days; delete merged.qPerDay;
+      }
+      Object.assign(merged, S.practiseNeed(merged));
+      try {
+        await RT.ref('school/assign/' + keepId).set(merged);
+        for (const s of affected) {
+          const wA = (s.raw.work && s.raw.work[keepId]) || {};
+          const wB = (s.raw.work && s.raw.work[dropId]) || {};
+          const days = Object.assign({}, wA.days || {});
+          Object.entries(wB.days || {}).forEach(([day, entry]) => {
+            if (!days[day] || (entry && (entry.right || 0) >= (days[day].right || 0))) days[day] = entry;
+          });
+          const done = Object.keys(days).length >= merged.days || !!wA.done || !!wB.done;
+          const nextWork = { days, done, at: Math.max(wA.at || 0, wB.at || 0, Date.now()) };
+          await DB.collection('users').doc(s.uid).set({ work: { [keepId]: nextWork, [dropId]: firebase.firestore.FieldValue.delete() } }, { merge: true });
+          s.raw.work = s.raw.work || {};
+          s.raw.work[keepId] = nextWork;
+          delete s.raw.work[dropId];
+        }
+        await RT.ref('school/assign/' + dropId).remove();
+        d.assign[keepId] = merged;
+        delete d.assign[dropId];
+        TCH.mergeId = null;
+        computeHomework(); drawStudents();
+        drawTeach(`Merged into "${title}"${affected.length ? ` (${affected.length} student record${affected.length === 1 ? '' : 's'} combined)` : ''}.`);
+      } catch (e) {
+        $('mGo').disabled = false;
+        $('mMsg').textContent = 'Could not merge: ' + (e.code || e.message);
+      }
+    };
+  }
   $('aArch').onchange = e => { TCH.showArch = e.target.checked; drawTeach(); };
   el.querySelectorAll('[data-arch]').forEach(b => b.onclick = async () => { const a = d.assign[b.dataset.arch]; try { await RT.ref('school/assign/' + b.dataset.arch + '/archived').set(!a.archived); a.archived = !a.archived; computeHomework(); drawStudents(); drawTeach(); } catch (e) { fail(e); } });
   el.querySelectorAll('[data-adel]').forEach(b => b.onclick = async () => { if (!confirm('Delete this work? Students\' answers are kept; only the task goes.')) return; try { await RT.ref('school/assign/' + b.dataset.adel).remove(); delete d.assign[b.dataset.adel]; computeHomework(); drawStudents(); drawTeach('Deleted.'); } catch (e) { fail(e); } });

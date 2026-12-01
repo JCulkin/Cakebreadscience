@@ -37,6 +37,23 @@ main{max-width:1400px;margin:0 auto;padding:20px 22px 60px}
 .muted{color:var(--muted)}.small{font-size:13px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .toolbar input,.toolbar select{font:inherit;padding:6px 9px;border:2px solid var(--ink);background:var(--paper)}
+/* Teaching tab grouped KS3 (Y8/Y9) & KS4 (Y10/Y11) selector */
+.tbar{margin-bottom:14px}
+.tbar-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.ks-grp{display:inline-flex;flex-direction:column;border:2px solid var(--ink);background:var(--paper);min-width:138px}
+.ks-grp button{border:0;background:transparent;color:var(--ink);font:700 13px 'Barlow',Arial,sans-serif;cursor:pointer;padding:4px 10px;line-height:1.25;white-space:nowrap}
+.ks-grp button span{font-weight:600;opacity:.72;font-size:12px}
+.ks-grp button:hover{background:#fffbe6}
+.ks-grp button.on{background:var(--ink);color:var(--cream)}
+.ks-grp button.on span{opacity:.85}
+.ks-top{border-bottom:1.5px solid var(--ink)!important;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif!important;font-weight:900!important;font-size:16px!important;letter-spacing:.03em;text-align:center}
+.ks-sub{display:grid;grid-template-columns:1fr 1fr}
+.ks-sub button:first-child{border-right:1.5px solid var(--line)}
+.tbar-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tbar-note{margin-top:6px}
+.merge-box{margin-top:10px;padding:10px 12px;background:var(--soft);border:2px solid var(--ink)}
+.merge-box label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.merge-box select,.merge-box input{width:100%;font:inherit;padding:5px 8px;border:2px solid var(--ink);background:var(--paper);margin-bottom:8px}
 table{border-collapse:collapse;width:100%;background:var(--paper)}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--soft);position:sticky;top:0;cursor:pointer;white-space:nowrap}
