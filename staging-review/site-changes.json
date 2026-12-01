@@ -1,20 +1,29 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "note": "ONLY list directly reviewable standalone deliverables here: dedicated asset/screenshot showcase pages (e.g. /staging-review/game-icons.html), visual comparison sheets, or brand-new standalone pages to read end-to-end (e.g. /research/). Do NOT log general in-situ UI tweaks, buttons, filters, or behaviour changes — the teacher checks those directly in-situ.",
   "items": [
     {
+      "id": "interactives-widgets-showcase",
+      "category": "showcase",
+      "status": "review",
+      "date": "2026-12-01",
+      "title": "Interactives & Live Widgets Review Showcase (/interactive/review/)",
+      "summary": "Single-page review showcase listing all 20 standalone interactives (I-01 to I-20) live from catalog.json plus all 20 genuinely interactive lesson widgets (W-01 to W-20, static diagrams excluded) playable inline with subject filters, overlap flags, and short review codes.",
+      "previewUrl": "/interactive/review/"
+    },
+    {
       "id": "star-lifecycle-p8",
       "category": "pages",
-      "status": "review",
+      "status": "checked",
       "date": "2026-11-30",
       "title": "Star Mass & Life-Cycle Lab (/interactive/star-lifecycle/)",
-      "summary": "Standalone Physics 8 stellar evolution lab (P8.7–P8.10) with real feathered astronomy imagery & boiling star rendering. Adjust Initial Mass (0.5–25 M☉) and Age (0–100%) or press Play to watch Nebula → Protostar → Main sequence (with optional gravity & fusion pressure arrows) → Red giant / White dwarf or Red supergiant → Supernova → Neutron star / Black hole.",
+      "summary": "Full-bleed dark-space Physics 8 stellar evolution lab (P8.7–P8.10) with real feathered astronomy imagery & boiling star rendering. Adjust Initial Mass (0.5–25 M☉) and Age (0–100%) or press Play to watch Nebula → Protostar → Main sequence (with optional gravity & fusion pressure arrows, off by default) → Red giant / White dwarf or Red supergiant → Supernova → Neutron star / Black hole.",
       "previewUrl": "/interactive/star-lifecycle/"
     },
     {
       "id": "carbon-allotropes-c1g",
       "category": "pages",
-      "status": "review",
+      "status": "checked",
       "date": "2026-11-30",
       "title": "3D Carbon Allotropes Explorer (/interactive/carbon-allotropes/) + chem.js Widget Fixes",
       "summary": "Drag-to-rotate 3D Diamond (4 bonds/C), Graphite (3 bonds/C + Slide layers & shear arrows + delocalised e⁻), and 60-atom C₆₀ fullerene (C1.49–C1.51) with Infinite context toggle (giant Diamond/Graphite vs separate C₆₀ balls), built as reusable chem.js carbon-trio + standalone page; also fixed backwards graphite e⁻ arrows in conduct-test, aligned ion-conduction polarity/recycling, and added Cold/Room/Warm controls to bromine-jar & diffusion-tube.",
@@ -32,7 +41,7 @@
     {
       "id": "solar-system-3d",
       "category": "pages",
-      "status": "review",
+      "status": "checked",
       "date": "2026-11-29",
       "title": "3D Solar System Simulation (/interactive/solar-system/)",
       "summary": "Standalone interactive 3D Solar System built for IGCSE Physics P8 (Astrophysics) and classroom Beyond-IGCSE discussion. Models the Sun, all 8 planets with real NASA/Solar System Scope surface textures (Earth day/night city lights + clouds, Saturn/Uranus rings), 12 major moons, Main Asteroid & Kuiper belts, Ceres/Vesta/Bennu, and 3 Keplerian comets (Halley, 67P, Hale–Bopp) with twin tails pointing away from the Sun. Includes an Accurate sizes & distances 1:1 true-scale checkbox, a True Size Line-Up modal, and clickable fact files with real NASA/ESA photos and IGCSE P8 vs Beyond IGCSE tabs.",
