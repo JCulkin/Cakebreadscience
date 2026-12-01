@@ -19,7 +19,8 @@
         "source": "dg",
         "maker": "ionic",
         "hard": false,
-        "seed": 29
+        "seed": 29,
+        "daOnly": true
       },
       "parts": [
         {
@@ -138,7 +139,8 @@
         "source": "dg",
         "maker": "ionic",
         "hard": true,
-        "seed": 2
+        "seed": 2,
+        "daOnly": true
       },
       "parts": [
         {
@@ -400,7 +402,7 @@
             "C1.38",
             "C1.39"
           ],
-          "sa": true,
+          "sa": false,
           "ao": "AO1",
           "kind": "table-fill",
           "marks": 4,
@@ -459,11 +461,11 @@
               "(i) FeO / Fe₃O₂"
             ]
           },
-          "course": "SA+DA"
+          "course": "DA"
         }
       ],
       "sa": true,
-      "course": "SA+DA",
+      "course": "MIXED",
       "marks": 7
     },
     {

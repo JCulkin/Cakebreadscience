@@ -26,7 +26,7 @@
           "spec": [
             "B2.2"
           ],
-          "sa": true,
+          "sa": false,
           "ao": "AO1",
           "kind": "standard",
           "marks": 3,
@@ -55,7 +55,7 @@
               "D: mitochondrion"
             ]
           },
-          "course": "SA+DA"
+          "course": "DA"
         },
         {
           "label": "b",
@@ -63,7 +63,7 @@
           "spec": [
             "B2.3"
           ],
-          "sa": true,
+          "sa": false,
           "ao": "AO1",
           "kind": "standard",
           "marks": 1,
@@ -84,7 +84,7 @@
               "photosynthesis"
             ]
           },
-          "course": "SA+DA"
+          "course": "DA"
         },
         {
           "label": "c",
@@ -125,7 +125,7 @@
         }
       ],
       "sa": true,
-      "course": "SA+DA",
+      "course": "MIXED",
       "marks": 6
     },
     {
@@ -389,7 +389,7 @@
           "spec": [
             "B2.3"
           ],
-          "sa": true,
+          "sa": false,
           "ao": "AO2",
           "kind": "standard",
           "marks": 3,
@@ -419,7 +419,7 @@
               "ribosomes digest food"
             ]
           },
-          "course": "SA+DA"
+          "course": "DA"
         },
         {
           "label": "b",
@@ -427,7 +427,7 @@
           "spec": [
             "B2.3"
           ],
-          "sa": true,
+          "sa": false,
           "ao": "AO2",
           "kind": "standard",
           "marks": 2,
@@ -452,11 +452,11 @@
               "ricin breaks down glucose"
             ]
           },
-          "course": "SA+DA"
+          "course": "DA"
         }
       ],
-      "sa": true,
-      "course": "SA+DA",
+      "sa": false,
+      "course": "DA",
       "marks": 5
     },
     {
@@ -489,7 +489,7 @@
             "points": [
               {
                 "code": "MP1",
-                "text": "<b>Both</b> have a nucleus, cytoplasm, cell membrane, mitochondria and ribosomes"
+                "text": "<b>Both</b> have a nucleus, cytoplasm, cell membrane and mitochondria (and ribosomes on DA)"
               },
               {
                 "code": "MP2",
@@ -527,7 +527,7 @@
           "spec": [
             "B2.2"
           ],
-          "sa": true,
+          "sa": false,
           "ao": "AO3",
           "kind": "evaluate",
           "marks": 2,
@@ -552,11 +552,11 @@
               "×400 magnification is too low to view subcellular organelles like ribosomes"
             ]
           },
-          "course": "SA+DA"
+          "course": "DA"
         }
       ],
       "sa": true,
-      "course": "SA+DA",
+      "course": "MIXED",
       "marks": 6
     }
   ]

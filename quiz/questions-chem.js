@@ -698,7 +698,7 @@ M('C2.5-03', 'How do the melting and boiling points change down Group 7?',
   ['They increase', 'They decrease', 'They stay the same', 'They go up and then down'],
   'The molecules get bigger, so the intermolecular forces get stronger.');
 T('C2.5-04', 'Iodine is a grey-black solid that forms a purple vapour when warmed.', true,
-  'True.');
+  'True. Iodine is a dark grey-black solid at room temperature that sublimes to form a purple vapour on gentle warming.');
 MH('C2.5-05', 'How does the colour of the halogens change down the group?',
   ['It gets darker', 'It gets lighter', 'It stays the same', 'They are all colourless'],
   'Pale yellow-green (Cl₂) → red-brown (Br₂) → grey-black (I₂).');
@@ -907,7 +907,7 @@ M('C2.30-02', 'Why is universal indicator more useful than litmus?',
   ['It shows an approximate pH, not just acid or alkali', 'It works in acids, while litmus only works in alkalis', 'It stays colourless, so the solution is easy to see', 'It changes the pH of the solution to make it neutral'],
   'Universal indicator is a mixture of indicators giving a range of colours.');
 T('C2.30-03', 'Universal indicator turns purple in a strong alkali.', true,
-  'True.');
+  'True. Strong alkalis (pH 12–14) turn universal indicator dark blue or purple.');
 MH('C2.30-04', 'A solution turns universal indicator orange-yellow. What is its approximate pH?',
   ['5', '1', '7', '11'],
   'Orange/yellow means weakly acidic (about 4–6).');
@@ -1230,7 +1230,7 @@ M('C3.15-02', 'In the marble chips practical, why must the total mass of chips b
   ['So that only one variable (size or concentration) is changed', 'So the reaction always takes one minute', 'So the acid changes colour at the same time', 'So that no gas is produced'],
   'This makes it a fair test.');
 MH('C3.15-03', 'When the acid concentration is doubled (with excess marble), how does the final volume of CO₂ compare, if the volume of acid is the same?',
-  ['It is doubled, because there is twice as much acid to react', 'It stays the same, because only the rate changes', 'It is halved', 'No gas is made'],
+  ['It doubles, because there is twice as much acid', 'It stays the same, because only the rate changes', 'It halves, because the acid is used up twice as fast', 'It increases slightly, because collisions have more energy'],
   'If acid is the limiting reactant, doubling its amount doubles the product.');
 T('C3.15-04', 'Increasing the concentration of hydrochloric acid makes marble chips react faster.', true,
   'True. There are more acid particles in the same volume, so collisions are more frequent.');
@@ -1340,7 +1340,7 @@ M('C4.6-02', 'Methane reacts with chlorine in UV light to form chloromethane and
   ['Substitution', 'Addition', 'Combustion', 'Thermal decomposition'],
   'A hydrogen atom is swapped for a chlorine atom.');
 T('C4.6-03', 'Burning propane in oxygen is a combustion reaction.', true,
-  'True.');
+  'True. Combustion is a reaction with oxygen that releases heat energy; complete combustion of propane forms CO₂ and H₂O.');
 MH('C4.6-04', 'Why do alkanes react with halogens by substitution, not addition?',
   ['Alkanes are saturated, so there is no double bond to add across', 'Alkanes contain a C=C double bond, which halogens cannot reach', 'Halogens never react with any hydrocarbon, alkane or alkene', 'Alkanes contain oxygen atoms that are swapped for halogen atoms'],
   'An atom must be replaced instead.');
@@ -1376,7 +1376,7 @@ M('C4.9-03', 'Which fraction is used as fuel for petrol cars?',
   ['Gasoline', 'Diesel', 'Fuel oil', 'Bitumen'],
   'Diesel is used in diesel engines, lorries and trains.');
 T('C4.9-04', 'Fuel oil is used as fuel for ships and some power stations.', true,
-  'True.');
+  'True. Fuel oil is a heavy, viscous fraction from crude oil used as fuel in large ship engines and power stations.');
 MH('C4.9-05', 'Which list gives the fractions in order from the top of the column to the bottom?',
   ['Refinery gases, gasoline, kerosene, diesel, fuel oil, bitumen', 'Bitumen, fuel oil, diesel, kerosene, gasoline, refinery gases', 'Gasoline, refinery gases, diesel, kerosene, bitumen, fuel oil', 'Refinery gases, kerosene, gasoline, fuel oil, diesel, bitumen'],
   'Smallest, lowest-boiling molecules at the top.');
@@ -1409,7 +1409,7 @@ M('C4.12-02', 'Which product forms during <b>incomplete</b> combustion but not c
   ['Carbon monoxide', 'Water', 'Carbon dioxide', 'Oxygen'],
   'Soot (carbon) can also form.');
 T('C4.12-03', 'Incomplete combustion happens when there is not enough oxygen.', true,
-  'True.');
+  'True. With a limited oxygen supply, hydrocarbon fuels burn incompletely, producing toxic carbon monoxide and/or soot (carbon).');
 MH('C4.12-04', 'Which is the balanced equation for the complete combustion of methane?',
   ['CH₄ + 2O₂ → CO₂ + 2H₂O', 'CH₄ + O₂ → CO₂ + H₂O', '2CH₄ + 3O₂ → 2CO + 4H₂O', 'CH₄ + 2O₂ → C + 2H₂O'],
   'Count the O atoms: 4 on each side.');
@@ -1428,7 +1428,7 @@ M('C4.14-01', 'How are oxides of nitrogen formed in car engines?',
   ['Nitrogen and oxygen from the air react at the high temperature', 'Nitrogen compounds in the petrol react with water vapour', 'They are released from the petrol unchanged as it burns', 'Carbon dioxide from burning reacts with nitrogen in petrol'],
   'Petrol does not contain nitrogen.');
 T('C4.14-02', 'The nitrogen in oxides of nitrogen from car engines comes from the air.', true,
-  'True.');
+  'True. The very high temperature inside a car engine causes nitrogen and oxygen from the air to react together.');
 M('C4.14-03', 'Why do oxides of nitrogen form in engines but not when nitrogen and oxygen just mix in air?',
   ['The engine reaches a very high temperature', 'The engine contains a catalyst for it', 'Petrol contains lots of nitrogen', 'Air contains no oxygen'],
   'Nitrogen is unreactive at normal temperatures.');
@@ -1511,7 +1511,7 @@ M('C4.21-02', 'What is the name of the unbranched alkane with five carbon atoms?
   ['Pentane', 'Butane', 'Hexane', 'Pentene'],
   'C₅H₁₂.');
 T('C4.21-03', 'In a displayed formula of methane, the carbon has four single bonds to hydrogen atoms.', true,
-  'True.');
+  'True. Carbon forms four covalent bonds, so in methane (CH₄) the carbon atom is joined by four single bonds to four hydrogens.');
 MH('C4.21-04', 'How many C–H bonds are in a propane molecule?',
   ['8', '3', '6', '10'],
   'C₃H₈ has 8 hydrogens, each bonded once to carbon. There are also 2 C–C bonds.');
@@ -1621,7 +1621,7 @@ M('C4.46-02', 'How do you find the monomer from a repeat unit?',
   ['Change the C–C in the main chain to C=C and remove the extension bonds', 'Add an oxygen atom to each carbon atom in the repeat unit', 'Double the number of hydrogen atoms shown in the repeat unit', 'Remove all the side groups and keep only the carbon atoms'],
   'Side groups stay where they are.');
 T('C4.46-03', 'The monomer of poly(tetrafluoroethene) is CF₂=CF₂.', true,
-  'True.');
+  'True. Removing the brackets from the repeat unit –(CF₂–CF₂)– and restoring the C=C double bond gives the monomer CF₂=CF₂.');
 MH('C4.46-04', 'What is the repeat unit of the polymer made from CH₂=CHCN?',
   ['–CH₂–CH(CN)–', '–CH=CH(CN)–', 'CH₂=CHCN', '–CH₂–CH₂–CN–'],
   'The double bond opens; the CN side group stays.');

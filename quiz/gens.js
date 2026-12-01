@@ -14,7 +14,7 @@ const R = {
     const f = v => R.n(v) + (unit ? ' ' + unit : '');
     const out = [f(correct)];
     for (const w of wrongs) { const s = f(w); if (!out.includes(s) && isFinite(w) && w > 0) out.push(s); if (out.length === 4) break; }
-    let k = 2; while (out.length < 4) { const s = f(correct * k); if (!out.includes(s)) out.push(s); k = k === 2 ? 0.5 : k * 3; }
+    let k = 2, tries = 0; while (out.length < 4 && tries++ < 20) { const v = correct === 0 ? tries : correct * k; const s = f(v); if (!out.includes(s)) out.push(s); k = k === 2 ? 0.5 : k * 3; }
     return out;
   }
 };
@@ -87,13 +87,15 @@ G('C1.22-g1', r => {
   return { q: `An element has the electronic configuration ${c}. Where is it in the Periodic Table?`, o: [right, ...[...new Set(wrong)].slice(0, 3)], x: `${p} occupied shells → Period ${p}. ${g ? g + ' outer electron' + (g > 1 ? 's' : '') + ' → Group ' + g : 'Full outer shell → Group 0'}.` };
 });
 const CAT = [['sodium', 'Na', 1], ['potassium', 'K', 1], ['lithium', 'Li', 1], ['magnesium', 'Mg', 2], ['calcium', 'Ca', 2], ['aluminium', 'Al', 3], ['silver', 'Ag', 1], ['copper(II)', 'Cu', 2], ['iron(II)', 'Fe', 2], ['iron(III)', 'Fe', 3], ['zinc', 'Zn', 2], ['lead(II)', 'Pb', 2], ['ammonium', 'NH₄', 1, true]];
+const SA_CAT = CAT.filter(c => !['Ag', 'Cu', 'Fe', 'Zn', 'Pb'].includes(c[1]));
 const AN = [['chloride', 'Cl', 1], ['bromide', 'Br', 1], ['oxide', 'O', 2], ['sulfide', 'S', 2], ['nitride', 'N', 3], ['hydroxide', 'OH', 1, true], ['nitrate', 'NO₃', 1, true], ['sulfate', 'SO₄', 2, true], ['carbonate', 'CO₃', 2, true]];
 const sub = n => n === 1 ? '' : String(n).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
 function formula(c, a, nc, na) { const part = (sym, n, poly) => n === 1 ? sym : (poly ? `(${sym})${sub(n)}` : sym + sub(n)); return part(c[1], nc, c[3]) + part(a[1], na, a[3]); }
 G('C1.39-g1', r => {
+  const cats = typeof window !== 'undefined' && window.CBSCourse && CBSCourse.sa ? SA_CAT : CAT;
   for (;;) {
-    const c = r.pick(CAT), a = r.pick(AN); if (c[3] && a[1] === 'N') continue;
+    const c = r.pick(cats), a = r.pick(AN); if (c[3] && a[1] === 'N') continue;
     const l = c[2] * a[2] / gcd(c[2], a[2]), nc = l / c[2], na = l / a[2];
     if (nc === 1 && na === 1 && r.int(0, 2)) continue;   // prefer the interesting ones
     const right = formula(c, a, nc, na);
@@ -264,5 +266,7 @@ const CALC_IDS = new Set(['P3.5-01', 'P3.5-02', 'P3.5-03', 'P3.6-01', 'P3.6-02',
   'C3.3-g1', 'C3.4-g1', 'P4.4-g1', 'P4.11-g1', 'P4.13-g1', 'P4.14-g1', 'P4.17-g1', 'P5.3-g1', 'P5.5-g1', 'P5.7-g1', 'P5.17-g1', 'P5.21-g1', 'P5.22-g1',
   'P1.4-g1', 'P1.6-g1', 'P1.10-g1', 'P1.15-g1', 'P1.17-g1', 'P1.18-g1', 'P2.4-g1', 'P2.5-g1', 'P2.13-g1', 'P2.15-g1', 'P2.19-g1', 'P2.21-g1',
   'P1.4-01', 'P1.4-02', 'P1.6-01', 'P1.6-03', 'P1.6-04', 'P1.8-02', 'P1.9-02', 'P1.9-03', 'P1.10-02', 'P1.10-03', 'P1.17-01', 'P1.17-02', 'P1.18-01', 'P1.18-03', 'P2.4-01', 'P2.4-02', 'P2.4-03', 'P2.5-01', 'P2.5-03', 'P2.13-01', 'P2.13-02', 'P2.13-04', 'P2.15-01', 'P2.15-03', 'P2.19-02', 'P2.19-03', 'P2.21-01', 'P2.21-03', 'C2.14-02', 'P8.3-g1', 'P8.6-g1', 'P8.3-02', 'P8.6-02', 'B4.2-03', 'B4.9-04',
-  'C3.3-01', 'C3.4-03', 'P4.3-02', 'P4.4-01', 'P4.4-04', 'P4.5-03', 'P4.11-01', 'P4.11-04', 'P4.12-04', 'P4.13-01', 'P4.14-02', 'P4.15-02', 'P4.17-01', 'P4.17-02', 'P4.17-03', 'P5.3-02', 'P5.3-04', 'P5.5-02', 'P5.7-02', 'P5.7-04', 'P5.17-01', 'P5.17-02', 'P5.17-04', 'P5.21-02', 'P5.22-02', 'P5.22-03']);
+  'C3.3-01', 'C3.4-03', 'P4.3-02', 'P4.4-01', 'P4.4-04', 'P4.5-03', 'P4.11-01', 'P4.11-04', 'P4.12-04', 'P4.13-01', 'P4.14-02', 'P4.15-02', 'P4.17-01', 'P4.17-02', 'P4.17-03', 'P5.3-02', 'P5.3-04', 'P5.5-02', 'P5.7-02', 'P5.7-04', 'P5.17-01', 'P5.17-02', 'P5.17-04', 'P5.21-02', 'P5.22-02', 'P5.22-03',
+  'P3.15-g1', 'P2.17-01', 'P2.17-05', 'C1.29-01', 'C1.29-03',
+  'P1.3-d2', 'P1.8-d1', 'P1.8-d2', 'P1.9-d1', 'P1.9-d2', 'P1.15-d1', 'P1.19-d1', 'P2.7-d1', 'P2.17-d1', 'P2.17-d2', 'P2.17-d3', 'P2.17-d4', 'P2.19-d1', 'P2.19-d2', 'P2.19-d3', 'P2.19-d4', 'P2.19-d5', 'P2.19-d6', 'P2.19-d7', 'P3.5-d1', 'P3.5-d2', 'P3.18-d1', 'P3.18-d2', 'P3.22-d1', 'P4.3-d2', 'P4.3-d3', 'P8.6-d1', 'C1.12-d6', 'C1.12-d7', 'C2.14-d1', 'C2.14-d2', 'C3.2-d1', 'C3.3-d1', 'C3.15-d1', 'B2.17-d2', 'B4.2-d1', 'B4.2-d2', 'B4.9-d1']);
 QUESTIONS.forEach(q => { if (CALC_IDS.has(q.id)) q.calc = true; });

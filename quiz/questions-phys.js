@@ -1100,7 +1100,7 @@ M('P1.12-04', 'Which of these is a <b>contact</b> force?',
   ['Friction', 'Gravitational force', 'Electrostatic force', 'Magnetic force'],
   'Friction needs surfaces to touch. The others act at a distance.');
 MH('P1.14-04', 'Two forces of 5 N act on an object. Which statement is correct?',
-  ['The resultant could be anything from 0 N to 10 N, depending on their directions', 'The resultant must be 10 N', 'The resultant must be 0 N', 'The resultant must be 5 N'],
+  ['The resultant can be between 0 N and 10 N', 'The resultant must always be exactly 10 N', 'The resultant must always be exactly 0 N', 'The resultant must always be exactly 5 N'],
   'Because force is a vector, the direction matters: same direction 10 N, opposite directions 0 N.');
 TH('P1.16-04', 'Friction always slows objects down, so it is never useful.', false,
   'False. Friction slows things down, but it is also useful: it lets us walk, and lets car tyres grip and brakes work.');
@@ -1587,7 +1587,7 @@ M('P6.15-02', 'A magnet is pushed into a coil connected to a meter. Which change
   ['Pushing the magnet in faster', 'Pushing it in more slowly', 'Using fewer turns on the coil', 'Holding the magnet still inside'],
   'More turns or a stronger magnet also help.');
 T('P6.15-03', 'Pulling a magnet out of a coil induces a voltage in the opposite direction to pushing it in.', true,
-  'True.');
+  'True. Reversing the direction of motion of the magnet reverses the direction of the induced voltage (and current).');
 MH('P6.15-04', 'A magnet rests inside a coil. Why does the meter read zero?',
   ['The magnetic field through the coil is not changing', 'The magnet has lost its magnetism', 'The coil has too many turns', 'The meter is in parallel with the coil'],
   'Induction needs movement or a changing field.');
@@ -1633,7 +1633,7 @@ M('P8.4-02', 'What keeps an artificial satellite in orbit around the Earth?',
   ['The Earth\'s gravitational pull', 'Its rocket engines running all the time', 'The Sun\'s magnetic field', 'There is no force; it just floats'],
   'Gravity provides the force towards the centre.');
 T('P8.4-03', 'The Moon orbits the Earth because of gravitational force.', true,
-  'True.');
+  'True. Gravitational attraction between the Earth and the Moon provides the force that keeps the Moon in orbit.');
 MH('P8.4-04', 'In which direction does gravity act on a satellite in a circular orbit?',
   ['Towards the centre of the Earth', 'In the direction it is moving', 'Away from the Earth', 'Backwards, opposite to its motion'],
   'This changes its direction, not its speed.');
@@ -1688,7 +1688,7 @@ M('P8.9-02', 'What will the Sun become after the red giant stage?',
   ['A white dwarf', 'A black hole', 'A neutron star', 'A supernova'],
   'Only much more massive stars explode as supernovae.');
 T('P8.9-03', 'The order of stages for a Sun-sized star is: nebula, main sequence, red giant, white dwarf.', true,
-  'True.');
+  'True. A star of similar mass to the Sun evolves from nebula → main sequence → red giant → white dwarf.');
 MH('P8.9-04', 'Why does a main sequence star stay stable for billions of years?',
   ['The outward pressure from fusion balances the inward pull of gravity', 'It has no gravity, so nothing pulls its outer layers inwards', 'It is not hot enough for its gases to expand outwards at all', 'Its fusion has stopped, so it no longer changes in any way'],
   'When the hydrogen runs out, the balance changes and it becomes a red giant.');

@@ -4,7 +4,7 @@
    A drawing comes from a seed (a whole number): the same id + seed always redraws exactly the same picture, numbers and options,
    in any browser. The seed travels with the question (q.seed) into reports (specQuizReports/…/seed) and set-work answers.
    Load after gens.js on every page that loads the bank, so question counts match everywhere. Pages that SHOW questions also load
-   /interactive/cell-game/cells.js and diagrams.js (DQ.ok() is true there); everywhere else diagram questions are left out of
+   /js/cells.js and /js/diagrams.js (DQ.ok() is true there); everywhere else diagram questions are left out of
    anything that gets built. Row = [id, maker, ★ harder (1) or not (0), regular expression the question text must match]. */
 var DQ = (function () {
   const LIST = [
@@ -59,10 +59,15 @@ var DQ = (function () {
     ['P7.2-d1', 'nucleus', 0, 'Which symbol describes this atom'],
     ['P7.5-d1', 'penetration', 0, '^Which radiation is'], ['P7.5-d2', 'penetration', 0, '^What is radiation'],
     ['P7.13-d1', 'half', 0, 'half-life'], ['P7.13-d2', 'half', 1, 'half-life'],
+    ['P8.5-d1', 'orbit', 0, 'comet travel fastest'], ['P8.5-d2', 'orbit', 0, "comet's orbit differ"],
+    ['P8.6-d1', 'orbit', 1, 'orbital radius r'],
+    ['P8.8-d1', 'starlife', 1, 'highest surface temperature'],
+    ['P8.9-d1', 'starlife', 0, "star's life cycle belongs"], ['P8.10-d1', 'starlife', 0, "star's life cycle belongs"],
     /* ---------- chemistry ---------- */
     ['C1.1-d1', 'particles', 0, '^Which box shows a (solid|liquid|gas)'], ['C1.1-d2', 'particles', 0, 'lines behind the particles'],
     ['C1.1-d3', 'cool', 0, 'mixture of liquid and solid'], ['C1.1-d4', 'cool', 0, 'melting point'],
     ['C1.2-d1', 'particles', 0, 'change from box'],
+    ['C1.3-d1', 'diffusion', 0, 'white ring form closer'], ['C1.3-d2', 'diffusion', 1, 'Beaker 3 still faintly'],
     ['C1.8-d1', 'particles', 0, 'Which box shows an element'], ['C1.8-d2', 'particles', 0, 'Which box shows a compound'],
     ['C1.8-d3', 'particles', 0, 'Which box shows a mixture'],
     ['C1.10-d1', 'separation', 0, 'Which separation technique'], ['C1.10-d2', 'separation', 0, '^What is part'],
@@ -87,6 +92,7 @@ var DQ = (function () {
     ['C1.46-d5', 'covalent', 0, 'lone pairs'], ['C1.46-d6', 'covalent', 1, 'lone pairs'],
     ['C1.46-d7', 'covalent', 0, 'outer shell of'], ['C1.46-d8', 'covalent', 1, 'outer shell of'],
     ['C1.46-d9', 'covalent', 1, 'What kind of bonding'],
+    ['C1.50-d1', 'allotropes', 0, 'conducts electricity well'], ['C1.50-d2', 'allotropes', 0, 'represents diamond'], ['C1.50-d3', 'allotropes', 0, 'fullerene'],
     ['C2.14-d1', 'airO2', 0, 'percentage of the air was oxygen'], ['C2.14-d2', 'airO2', 0, 'What volume of oxygen reacted'],
     ['C2.16-d1', 'displace', 0, 'order of reactivity'], ['C2.16-d2', 'displace', 1, 'order of reactivity'],
     ['C2.16-d3', 'displace', 0, '^Which metal is the (least|most) reactive'], ['C2.16-d4', 'displace', 0, 'more reactive than'],
@@ -105,13 +111,16 @@ var DQ = (function () {
     ['C4.26-d1', 'displayed', 0, '^Name this molecule'], ['C4.26-d2', 'displayed', 0, 'molecular formula'],
     /* ---------- biology ---------- */
     ['B2.2-d1', 'cell', 0, '^What is part'], ['B2.2-d2', 'cell', 0, 'job of part'], ['B2.2-d3', 'cell', 0, 'What kind of organism'],
+    ['B2.9-d1', 'foodtest', 0, 'positive result for (protein|glucose|starch)'],
     ['B2.10-d1', 'enzyme', 0, 'optimum temperature'],
     ['B2.15-d1', 'osmosis', 0, 'pure water\\) gain mass'],
-    ['B2.17-d1', 'osmosis', 0, 'neither gain nor lose'], ['B2.17-d2', 'osmosis', 0, 'percentage change in mass at'],
+    ['B2.16-d1', 'visking', 1, 'surface area to volume ratio'],
+    ['B2.17-d1', 'osmosis', 0, 'neither gain nor lose'], ['B2.17-d2', 'osmosis', 0, 'percentage change in mass at'], ['B2.17-d3', 'visking', 0, 'liquid level in the capillary'],
     ['B2.20-d1', 'photo', 0, 'limiting the rate'],
     ['B2.21-d1', 'leaf', 0, '^What is part'], ['B2.21-d2', 'leaf', 0, '^Which letter labels'], ['B2.21-d3', 'leaf', 0, '^What does part'],
     ['B2.27-d1', 'gut', 0, '^What is part'], ['B2.27-d2', 'gut', 0, '^Which letter labels'], ['B2.27-d3', 'gut', 0, '^What does part'],
     ['B2.27-d4', 'gut', 0, 'small intestine so long'],
+    ['B2.36-d1', 'respiration', 1, 'blood lactic acid'], ['B2.39-d1', 'respiration', 0, 'washed in disinfectant'],
     ['B2.46-d1', 'thorax', 0, '^What is part'], ['B2.46-d2', 'thorax', 0, '^Which letter labels'], ['B2.46-d3', 'thorax', 0, '^What does part'],
     ['B2.47-d1', 'thorax', 0, 'diaphragm do when you breathe'],
     ['B2.65-d1', 'heart', 0, '^What is part'], ['B2.65-d2', 'heart', 0, '^Which letter labels'], ['B2.65-d3', 'heart', 0, '^What does part'],
@@ -149,6 +158,7 @@ var DQ = (function () {
   /* register in the bank: gen() is called by inst() wherever a question is built */
   if (typeof QUESTIONS !== 'undefined') LIST.forEach(([id, maker, hard]) => { const q = { id, s: id.split('-')[0], hard: !!hard, dg: maker,
     gen: () => make(id) || { q: '(Diagram question: open it in Practice or a mission to see the drawing.)', o: ['–', '–', '–', '–'], x: '' } };
+    if (typeof CALC_IDS !== 'undefined' && CALC_IDS.has(id)) q.calc = true;
     QUESTIONS.push(typeof setLevel === 'function' ? setLevel(q) : q); });   // level 2, or 3 if hard (questions.js)
   /* ---------- showing them (missions, Practice, quick quiz, map, set work, admin, reports) ---------- */
   const isLetters = o => o.length > 1 && o.every(t => /^[A-Z][0-9]?$/.test(strip(t).trim()));

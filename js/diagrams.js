@@ -10,7 +10,21 @@ const DG = (() => {
   const n = v => (Math.round(v * 100) / 100).toString();
   const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 12}" text-anchor="${o.a || 'middle'}"${o.w ? ` font-weight="${o.w}"` : ''}${o.fill ? ` fill="${o.fill}"` : ''}${o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : ''} style="${F}">${s}</text>`;
   const wrap = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#fff">${body}</svg>`;
-  const uniq = (ans, wrong, f = x => x) => { const seen = new Set([String(f(ans))]), out = []; wrong.forEach(w => { const k = String(f(w)); if (!seen.has(k) && w !== '' && !(typeof w === 'number' && (!isFinite(w) || w <= 0))) { seen.add(k); out.push(w); } }); return out.slice(0, 3); };
+  const uniq = (ans, wrong, f = x => x) => {
+    const seen = new Set([String(f(ans))]), out = [];
+    const add = w => { const k = String(f(w)); if (!seen.has(k) && w !== '' && !(typeof w === 'number' && (!isFinite(w) || w <= 0))) { seen.add(k); out.push(w); } };
+    wrong.forEach(add);
+    if (typeof ans === 'number' && out.length < 3) {
+      const int = Number.isInteger(ans), cap = ans <= 14 && wrong.length && wrong.every(w => typeof w === 'number' && w <= 14) ? 14 : Infinity;
+      const step = int ? Math.max(1, Math.round(Math.abs(ans) * 0.25)) : +(Math.abs(ans) * 0.5 || 0.5).toFixed(2);
+      [ans * 2, ans / 2, ans + step, ans - step, ans + 1, ans + 2, ans + 3, ans * 3, ans + 5, ans + 10].forEach(v => {
+        if (out.length >= 3) return;
+        const c = int ? Math.round(v) : Math.round(v * 100) / 100;
+        if (c > 0 && c <= cap) add(c);
+      });
+    }
+    return out.slice(0, 3);
+  };
 
   /* ---------- a line graph with gridlines ---------- */
   function chart({ xmax, ymax, xstep, ystep, xl, yl, series, w = 380, h = 260, marks = [], extra, noXticks }) {
@@ -512,7 +526,7 @@ const DG = (() => {
     return { title, spec: 'P6.4', kind: 'diagram', svg: wrap(W, H, g), q: 'What is at point X, halfway between the magnets?', o: ['A neutral point: the two fields cancel, so there is no magnetic field', 'The strongest part of the field', 'A third pole', 'A point where the field lines cross'], x: 'Like poles face each other, so their fields point in opposite directions and cancel at X. Field lines never cross.' };
   };
 
-  /* cells: drawn with the What The Cell engine (/interactive/cell-game/cells.js, window.Cells) when the page has loaded it */
+  /* cells: drawn with the shared cell engine (/js/cells.js, window.Cells) when the page has loaded it */
   const CELL_KIND = { animal: 'an animal cell', plant: 'a plant cell', yeast: 'a fungus (yeast)', hypha: 'a fungus (hypha)', rod: 'a bacterium', coccus: 'a bacterium' };
   const cellOld = M.cell;
   M.cell = r => {
@@ -887,8 +901,9 @@ const DG = (() => {
       const pairs = [['solid', 'liquid', 'melting'], ['liquid', 'gas', 'boiling (or evaporating)'], ['liquid', 'solid', 'freezing'], ['gas', 'liquid', 'condensing']], [from, to, name] = r.pick(pairs);
       return { title, spec: 'C1.2', kind: 'diagram', svg, q: `What is the change from box ${L[order.indexOf(from)]} to box ${L[order.indexOf(to)]} called?`, o: [name, ...others(name, ['melting', 'boiling (or evaporating)', 'freezing', 'condensing', 'subliming'], r)], x: `${from} → ${to} is ${name}: the particles ${['melting', 'boiling (or evaporating)'].includes(name) ? 'gain energy and move more freely / further apart' : 'lose energy and move less / get closer together'}.` };
     }
-    /* element / compound / mixture: four boxes, each filled to the walls */
-    const S = 112, rad = 8, step = 12.5, C1 = '#60a5fa', C2 = '#f87171', C3 = '#374151', C4 = '#facc15';
+    /* element / compound / mixture: four boxes, each filled to the walls (greyscale-safe: distinct shade + inner mark) */
+    const S = 112, rad = 8, step = 12.5, C1 = '#bfdbfe', C2 = '#f87171', C3 = '#1f2937', C4 = '#fef08a';
+    const atomMark = (x, y, c) => c === C2 ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.7" fill="#fff"/>` : c === C4 ? `<path d="M${(x - 3).toFixed(1)} ${y.toFixed(1)}h6M${x.toFixed(1)} ${(y - 3).toFixed(1)}v6" stroke="${INK}" stroke-width="1.3"/>` : '';
     const KINDS = { atoms: 'an element made of single atoms', diatomic: 'an element made of molecules', compound: 'a compound', mixEl: 'a mixture of two elements', mixElCpd: 'a mixture of an element and a compound', mixCpd: 'a mixture of two compounds' };
     const mol = atoms => { const shape = atoms.length === 3 && r.f() < .5 ? 'bent' : 'line'; return { atoms, shape }; };
     const unitsFor = kind => { const A = [C1], D = [C2, C2], X = r.pick([[C1, C3], [C1, C3, C1], [C3, C4, C3]]), Y = r.pick([[C2, C3], [C2, C4]]);
@@ -897,7 +912,7 @@ const DG = (() => {
     const drawUnit = (cx, cy, u) => { const a = r.f() * Math.PI * 2, nA = u.atoms.length; let s = '';
       const pos = u.shape === 'bent' ? [[-step * .85, step * .5], [0, -step * .25], [step * .85, step * .5]] : u.atoms.map((_, j) => [(j - (nA - 1) / 2) * step, 0]);
       const order = u.atoms.map((c, j) => j).sort((p, q) => (u.atoms[p] === C3 || u.atoms[p] === C4) - (u.atoms[q] === C3 || u.atoms[q] === C4));   // central atom drawn last
-      order.forEach(j => { const [px, py] = pos[j]; s += ball(cx + px * Math.cos(a) - py * Math.sin(a), cy + px * Math.sin(a) + py * Math.cos(a), u.atoms[j], rad); });
+      order.forEach(j => { const [px, py] = pos[j], ax = cx + px * Math.cos(a) - py * Math.sin(a), ay = cy + px * Math.sin(a) + py * Math.cos(a); s += ball(ax, ay, u.atoms[j], rad) + atomMark(ax, ay, u.atoms[j]); });
       return s; };
     const fill = (x0, y0, kind) => {
       if (kind === 'atoms' && r.f() < .4) return { s: solidGrid(x0, y0, S, r.pick([6, 7]), C1), solid: 1 };
@@ -909,7 +924,7 @@ const DG = (() => {
     const kinds = sh(Object.keys(KINDS), r).slice(0, 4); let g = '';
     kinds.forEach((k, i) => { const x0 = 12 + i * (S + 16), y0 = 12; g += `<rect x="${x0}" y="${y0}" width="${S}" height="${S}" fill="#fff"/>` + fill(x0, y0, k).s + frame(x0, y0, S) + T(x0 + S / 2, y0 + S + 22, L[i], { size: 15, w: 700 }); });
     const svg = wrap(24 + 4 * S + 48, S + 44, g), k = r.pick(kinds), ans = L[kinds.indexOf(k)];
-    return { title: 'Particle diagrams: elements, compounds, mixtures', spec: 'C1.8', kind: 'diagram', svg, q: `Each colour is a different kind of atom. Which box shows ${KINDS[k]}?`, o: [ans, ...L.filter(x => x !== ans)], x: { atoms: 'One kind of atom, not joined to anything else: an element.', diatomic: 'One kind of atom, joined in pairs: an element made of molecules.', compound: 'Every particle is the same, made of different atoms chemically joined: a compound.', mixEl: 'Two different elements, not joined to each other: a mixture.', mixElCpd: 'An element and a compound mixed but not joined: a mixture.', mixCpd: 'Two different compounds mixed together: a mixture.' }[k] };
+    return { title: 'Particle diagrams: elements, compounds, mixtures', spec: 'C1.8', kind: 'diagram', svg, q: `Each colour/shading is a different kind of atom. Which box shows ${KINDS[k]}?`, o: [ans, ...L.filter(x => x !== ans)], x: { atoms: 'One kind of atom, not joined to anything else: an element.', diatomic: 'One kind of atom, joined in pairs: an element made of molecules.', compound: 'Every particle is the same, made of different atoms chemically joined: a compound.', mixEl: 'Two different elements, not joined to each other: a mixture.', mixElCpd: 'An element and a compound mixed but not joined: a mixture.', mixCpd: 'Two different compounds mixed together: a mixture.' }[k] };
   };
 
   /* ---------- separating mixtures: filtration, simple and fractional distillation, crystallisation (C1.10) ---------- */
@@ -1048,18 +1063,20 @@ const DG = (() => {
     return { title, spec: 'C4.8', kind: 'diagram', svg, q: 'Why do different fractions leave the column at different heights?', o: ['They have different boiling points, and the column is cooler higher up', 'Heavier molecules float to the top', 'Each fraction is made by a different reaction', 'The column is hottest at the top'], x: 'Vapour rises and cools. Each fraction condenses where the temperature drops below its boiling point.' };
   };
 
-  /* ---------- pH and universal indicator (C2.29, C2.30) ---------- */
+  /* ---------- pH and universal indicator (C2.29, C2.30) — colour + text labels for greyscale/colour-blind safety ---------- */
   const UI = ['#dc2626', '#ef4444', '#f97316', '#fb923c', '#fbbf24', '#facc15', '#d9f99d', '#4ade80', '#22c55e', '#14b8a6', '#3b82f6', '#2563eb', '#4f46e5', '#6d28d9', '#7c3aed'];
+  const UIN = ['red', 'red', 'orange-red', 'orange', 'yellow-orange', 'yellow', 'yellow-green', 'green', 'blue-green', 'teal', 'blue', 'dark blue', 'indigo', 'violet', 'purple'];
   const pHclass = p => p <= 3 ? 'strongly acidic' : p <= 6 ? 'weakly acidic' : p === 7 ? 'neutral' : p <= 10 ? 'weakly alkaline' : 'strongly alkaline';
   M.ph = r => {
-    let g = ''; for (let p = 0; p <= 14; p++) g += `<rect x="${20 + p * 26}" y="20" width="26" height="30" fill="${UI[p]}" stroke="${INK}" stroke-width=".8"/>` + T(33 + p * 26, 66, p, { size: 11 });
+    let g = T(59, 13, 'red', { size: 9, fill: '#444' }) + T(137, 13, 'orange / yellow', { size: 9, fill: '#444' }) + T(215, 13, 'green', { size: 9, fill: '#444' }) + T(293, 13, 'blue', { size: 9, fill: '#444' }) + T(371, 13, 'purple', { size: 9, fill: '#444' });
+    for (let p = 0; p <= 14; p++) g += `<rect x="${20 + p * 26}" y="20" width="26" height="30" fill="${UI[p]}" stroke="${INK}" stroke-width=".8"/>` + T(33 + p * 26, 66, p, { size: 11 });
     g += T(20, 84, 'pH', { size: 11, a: 'start' });
     const sols = sh([1, 2, 4, 5, 7, 9, 10, 12, 13, 14, 3, 6, 8, 11], r).slice(0, 4).sort((a, b) => a - b), tubes = sh(sols, r), L = ['A', 'B', 'C', 'D'];
-    tubes.forEach((p, i) => { const x = 60 + i * 85; g += `<path d="M${x - 14} 100v90a14 14 0 0 0 28 0v-90" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path d="M${x - 12} 140v50a12 12 0 0 0 24 0v-50z" fill="${UI[p]}"/>` + T(x, 228, L[i], { size: 15, w: 700 }); });
-    const svg = wrap(430, 240, g), title = 'Universal indicator', want = r.pick(['strongly acidic', 'weakly acidic', 'neutral', 'weakly alkaline', 'strongly alkaline'].filter(c => tubes.some(p => pHclass(p) === c)));
+    tubes.forEach((p, i) => { const x = 60 + i * 85; g += `<path d="M${x - 14} 100v90a14 14 0 0 0 28 0v-90" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path d="M${x - 12} 140v50a12 12 0 0 0 24 0v-50z" fill="${UI[p]}"/>` + T(x, 224, L[i], { size: 15, w: 700 }) + T(x, 240, UIN[p], { size: 10, fill: '#444' }); });
+    const svg = wrap(430, 252, g), title = 'Universal indicator', want = r.pick(['strongly acidic', 'weakly acidic', 'neutral', 'weakly alkaline', 'strongly alkaline'].filter(c => tubes.some(p => pHclass(p) === c)));
     const ansI = tubes.findIndex(p => pHclass(p) === want), ans = L[ansI];
-    if (r.int(0, 1)) return { title, spec: 'C2.29', kind: 'diagram', svg, q: `Universal indicator was added to four solutions. Which one is ${want}?`, o: [ans, ...L.filter(x => x !== ans)], x: `Match each colour to the chart: ${L[ansI]} is about pH ${tubes[ansI]}, which is ${want} (strongly acidic 0–3, weakly acidic 4–6, neutral 7, weakly alkaline 8–10, strongly alkaline 11–14).` };
-    const i = r.int(0, 3), p = tubes[i]; return { title, spec: 'C2.30', kind: 'diagram', svg, q: `What is the approximate pH of solution ${L[i]}?`, o: [String(p), ...uniq(p, [14 - p, p + 3, p - 3, 7].filter(v => v >= 0 && v <= 14 && Math.abs(v - p) > 1)).map(String)], x: `Match the colour of ${L[i]} to the chart: about pH ${p} (${pHclass(p)}).` };
+    if (r.int(0, 1)) return { title, spec: 'C2.29', kind: 'diagram', svg, q: `Universal indicator was added to four solutions. Which one is ${want}?`, o: [ans, ...L.filter(x => x !== ans)], x: `Match each colour to the chart: ${L[ansI]} (${UIN[tubes[ansI]]}) is about pH ${tubes[ansI]}, which is ${want} (strongly acidic 0–3, weakly acidic 4–6, neutral 7, weakly alkaline 8–10, strongly alkaline 11–14).` };
+    const i = r.int(0, 3), p = tubes[i]; return { title, spec: 'C2.30', kind: 'diagram', svg, q: `What is the approximate pH of solution ${L[i]}?`, o: [String(p), ...uniq(p, [14 - p, p + 3, p - 3, 7].filter(v => v >= 0 && v <= 14 && Math.abs(v - p) > 1)).map(String)], x: `Match the colour of ${L[i]} (${UIN[p]}) to the chart: about pH ${p} (${pHclass(p)}).` };
   };
 
   /* ---------- atoms: protons, neutrons and electrons (C1.15, C1.16, P7.2, P7.3) ---------- */

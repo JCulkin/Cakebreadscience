@@ -369,7 +369,7 @@ M('B2.26-02', 'Why does a pregnant woman need more energy in her diet?',
   ['To provide energy for the growing fetus', 'Because she becomes less active', 'To make her own bones grow longer', 'Because her cells stop respiring'],
   'She also needs extra protein, calcium and iron.');
 T('B2.26-03', 'Energy requirements vary with age, activity and pregnancy.', true,
-  'True.');
+  'True. Growing children, active people and pregnant women all need more energy from their diet.');
 MH('B2.26-04', 'Why do teenagers often need more energy than adults of the same activity level?',
   ['They are still growing', 'They have a lower body temperature', 'They respire less', 'They have smaller muscles'],
   'Growth uses energy and materials.');
@@ -444,7 +444,7 @@ MH('B2.32-03', 'What is the role of the dense network of capillaries in each vil
   ['To carry absorbed food away, keeping a steep concentration gradient', 'To digest the food using enzymes made in the blood', 'To produce the enzymes that are released into the gut', 'To squeeze food along the gut by pumping blood'],
   'Removing absorbed molecules keeps diffusion fast.');
 T('B2.32-04', 'Microvilli on the cells of villi increase the surface area even more.', true,
-  'True.');
+  'True. Each epithelial cell on a villus has tiny folds (microvilli) that further increase surface area for absorption.');
 
 /* ===================== BIOLOGY 2(f) Respiration (added 7 Nov 2026) ===================== */
 M('B2.34-01', 'What does respiration produce that cells use as their energy source?',
@@ -462,7 +462,7 @@ M('B2.35-01', 'What is ATP used for in cells?',
   ['Providing energy for processes such as muscle contraction', 'Storing the genetic information that controls the cell', 'Making the cellulose that strengthens the cell wall', 'Absorbing the light energy needed for photosynthesis'],
   'ATP is the energy carrier in cells.');
 T('B2.35-02', 'ATP provides energy for cells.', true,
-  'True.');
+  'True. Respiration transfers energy from glucose into ATP, which supplies energy for cell processes.');
 MH('B2.35-03', 'Which process directly uses energy from ATP?',
   ['Active transport', 'Diffusion', 'Osmosis', 'The spreading of a smell'],
   'Diffusion and osmosis are passive.');
@@ -487,7 +487,7 @@ M('B2.37-02', 'Which is the balanced symbol equation for aerobic respiration?',
   ['C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O', '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂', 'C₆H₁₂O₆ + O₂ → CO₂ + H₂O', 'C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂'],
   'This is the reverse of the photosynthesis equation.');
 T('B2.37-03', 'Aerobic respiration produces carbon dioxide and water.', true,
-  'True.');
+  'True. Glucose + oxygen → carbon dioxide + water (+ energy released).');
 M('B2.38-01', 'What is the word equation for anaerobic respiration in animals?',
   ['glucose → lactic acid', 'glucose → ethanol + carbon dioxide', 'glucose + oxygen → carbon dioxide + water', 'glucose → lactic acid + carbon dioxide'],
   'No carbon dioxide is made in animal anaerobic respiration.');
@@ -569,14 +569,14 @@ MH('B2.50-03', 'A student counts breaths per minute at rest and after exercise. 
   ['So each test starts from the same resting rate', 'So her muscles have time to grow between tests', 'So the room temperature has time to change', 'So she can practise breathing faster next time'],
   'Starting from the same baseline makes the results comparable.');
 T('B2.50-04', 'During exercise, both breathing rate and depth of breathing increase.', true,
-  'True.');
+  'True. Faster, deeper breathing brings in more oxygen for muscle respiration and removes extra carbon dioxide.');
 
 /* ===================== BIOLOGY 2(h) Transport (added 7 Nov 2026) ===================== */
 M('B2.51-01', 'Why can a single-celled organism like <i>Amoeba</i> rely on diffusion alone?',
   ['It has a large surface area to volume ratio and short distances', 'It has a small surface area to volume ratio and long distances', 'It does not need oxygen or food at all', 'It has a heart that pumps substances around it'],
   'Substances can diffuse to every part quickly enough.');
 T('B2.51-02', 'Single-celled organisms have a large surface area compared with their volume.', true,
-  'True.');
+  'True. Because single-celled organisms are tiny, diffusion alone across the cell membrane is fast enough.');
 MH('B2.51-03', 'If an <i>Amoeba</i> grew much larger, why might diffusion no longer supply it with enough oxygen?',
   ['Its volume would increase faster than its surface area', 'Its surface area would increase faster than its volume', 'Oxygen cannot diffuse into larger cells at all', 'Larger cells need no oxygen'],
   'Its surface area to volume ratio would fall and the distances to the centre would increase.');
@@ -623,7 +623,7 @@ M('B2.59-02', 'What do platelets do?',
   ['Help the blood to clot', 'Carry oxygen', 'Make antibodies', 'Carry carbon dioxide'],
   'They are fragments of cells that help seal wounds.');
 T('B2.59-03', 'Blood is made of red blood cells, white blood cells, platelets and plasma.', true,
-  'True.');
+  'True. Plasma carries dissolved substances, red blood cells carry oxygen, white blood cells defend against pathogens, and platelets clot blood.');
 MH('B2.59-04', 'A blood sample is spun in a centrifuge. Which part makes up just over half the volume?',
   ['Plasma', 'Red blood cells', 'White blood cells', 'Platelets'],
   'Plasma is about 55% of blood; red cells make up most of the rest.');
@@ -695,7 +695,7 @@ MH('B2.67-03', 'Why does regular exercise lower the risk of coronary heart disea
   ['It helps control weight and blood pressure and lowers cholesterol', 'It makes the coronary arteries narrower so blood flows faster', 'It raises blood pressure so the heart muscle gets stronger', 'It stops the heart ever beating fast, which protects it'],
   'Lack of exercise is a major risk factor.');
 T('B2.67-04', 'Smoking increases the risk of coronary heart disease.', true,
-  'True.');
+  'True. Chemicals in tobacco smoke damage artery linings and raise blood pressure, making fatty deposits and clots more likely.');
 M('B2.68-01', 'Which blood vessels have thick, muscular, elastic walls?',
   ['Arteries', 'Veins', 'Capillaries', 'All of them equally'],
   'Arteries carry blood at high pressure away from the heart.');
@@ -781,7 +781,7 @@ M('B2.82-03', 'What is a <b>receptor</b>?',
   ['A cell or organ that detects a stimulus', 'A muscle that contracts to make a response', 'A gland that releases a hormone into blood', 'A change in the environment, such as light'],
   'For example, light receptors in the retina.');
 T('B2.82-04', 'A stimulus is a change in the environment that an organism can detect.', true,
-  'True.');
+  'True. Receptors detect stimuli (changes such as light, sound or temperature) so the organism can respond.');
 M('B2.83-01', 'Which stimulus do plant shoots respond to by growing towards it?',
   ['Light', 'Gravity', 'Darkness', 'Wind'],
   'This is positive phototropism.');
@@ -831,7 +831,7 @@ M('B2.87-01', 'What makes up the central nervous system (CNS)?',
   ['The brain and spinal cord', 'The brain and the eyes', 'All the nerves in the body', 'The spinal cord and the muscles'],
   'Nerves link the CNS to sense organs and effectors.');
 T('B2.87-02', 'The central nervous system is made of the brain and spinal cord.', true,
-  'True.');
+  'True. The CNS (brain and spinal cord) coordinates responses; peripheral nerves connect it to receptors and effectors.');
 M('B2.87-03', 'What links the sense organs to the central nervous system?',
   ['Nerves', 'Blood vessels', 'Hormones', 'Muscles'],
   'Nerves are bundles of neurones.');
@@ -859,7 +859,7 @@ MH('B2.89-03', 'Why can impulses only travel one way across a synapse?',
   ['Neurotransmitter is released by one side and detected only by the other', 'The gap is too wide for impulses to cross in the opposite direction', 'Impulses can only travel downwards, towards the feet', 'Synapses contain valves that stop impulses going backwards'],
   'Only the first neurone releases neurotransmitter; only the second has receptors for it.');
 T('B2.89-04', 'Neurotransmitters cross a synapse by diffusion.', true,
-  'True.');
+  'True. An electrical impulse cannot cross the gap directly, so neurotransmitter chemicals diffuse across the synapse.');
 M('B2.90-01', 'In the reflex arc for pulling a finger away from a hot object, what is the effector?',
   ['A muscle in the arm', 'The temperature receptor in the skin', 'The spinal cord', 'The relay neurone'],
   'The muscle contracts to move the hand away.');
@@ -1025,7 +1025,7 @@ M('B3.8-03', 'Why does the uterus have a thick lining?',
   ['So an embryo can implant and be nourished', 'So that eggs can be produced inside it', 'So that sperm can be made and stored there', 'So the oviduct can contract more strongly'],
   'The lining is rich in blood vessels.');
 T('B3.8-04', 'The oviduct is lined with cilia that move the egg towards the uterus.', true,
-  'True.');
+  'True. Unlike sperm, an egg cell has no flagellum, so beating cilia in the oviduct sweep it towards the uterus.');
 MH('B3.8-05', 'Why do glands add fluid to sperm?',
   ['To give nutrients and a liquid for the sperm to swim in', 'To produce many more sperm cells inside the glands', 'To make the sperm cells haploid before they are released', 'To stop the sperm moving until they reach the uterus'],
   'The prostate gland and seminal vesicles produce semen.');
@@ -1099,7 +1099,7 @@ M('B3.19-01', 'What is an <b>allele</b>?',
   ['A different form of a gene', 'A whole chromosome pair', 'A type of large protein', 'The entire DNA of a cell'],
   'For example, the alleles for brown and blue eyes.');
 T('B3.19-02', 'Different alleles of a gene can give rise to different inherited characteristics.', true,
-  'True.');
+  'True. Alleles are different versions of the same gene, producing different forms of a characteristic.');
 M('B3.19-03', 'How many alleles for each gene does a body cell normally have?',
   ['Two', 'One', 'Four', '23'],
   'One on each chromosome of a pair.');
@@ -1152,7 +1152,7 @@ M('B3.24-02', 'Two unaffected parents have an affected child. What does this sho
   ['It is caused by a recessive allele', 'It is caused by a dominant allele', 'It is not inherited at all', 'It is caused by the environment only'],
   'Both parents must be carriers (heterozygous).');
 T('B3.24-03', 'In a pedigree chart, shaded symbols usually show people with the condition.', true,
-  'True.');
+  'True. Shaded symbols represent affected individuals, squares represent males and circles represent females.');
 MH('B3.24-04', 'Two affected parents have an unaffected child. What does this show?',
   ['The condition is dominant and both parents are heterozygous', 'The condition is recessive and both parents are carriers', 'Both parents are homozygous recessive for the condition', 'The condition cannot be inherited from parents at all'],
   'If it were recessive, two affected (aa) parents could only have aa children.');
@@ -1193,7 +1193,7 @@ M('B3.28-01', 'What does mitosis produce?',
   ['Two genetically identical diploid cells', 'Four genetically different haploid cells', 'Two genetically different haploid cells', 'Four genetically identical diploid cells'],
   'The chromosomes are copied first.');
 T('B3.28-02', 'Mitosis produces cells with the same number of chromosomes as the parent cell.', true,
-  'True.');
+  'True. Mitosis makes two genetically identical diploid daughter cells for growth and repair.');
 M('B3.28-03', 'A cell with 46 chromosomes divides by mitosis. How many chromosomes are in each new cell?',
   ['46', '23', '92', '12'],
   'Mitosis keeps the number the same.');
@@ -1336,7 +1336,7 @@ M('B4.6-03', 'What is the role of <b>decomposers</b>?',
   ['To break down dead organisms and waste', 'To make food from carbon dioxide by photosynthesis', 'To eat living plants', 'To hunt other animals'],
   'Bacteria and fungi; they recycle nutrients.');
 T('B4.6-04', 'A tertiary consumer eats secondary consumers.', true,
-  'True.');
+  'True. Producers are eaten by primary consumers, which are eaten by secondary consumers, then tertiary consumers.');
 MH('B4.6-05', 'In seaweed → periwinkle → crab → seagull, which organism is the tertiary consumer?',
   ['Seagull', 'Crab', 'Periwinkle', 'Seaweed'],
   'Seaweed producer, periwinkle primary, crab secondary.');
@@ -1358,7 +1358,7 @@ M('B4.8-01', 'Which substance is passed along a food chain when an animal eats a
   ['Biomass, containing energy', 'Light energy from the Sun', 'Oxygen from the plant', 'Water only'],
   'Carbon compounds and energy move up the chain.');
 T('B4.8-02', 'Energy is transferred from one trophic level to the next when organisms are eaten.', true,
-  'True.');
+  'True. Chemical energy stored in biomass passes along a food chain when one organism eats another.');
 M('B4.8-03', 'Where does the energy in almost all food chains originally come from?',
   ['The Sun', 'The soil', 'Decomposers', 'Water'],
   'Producers capture light energy in photosynthesis.');
@@ -1386,7 +1386,7 @@ M('B4.10-03', 'Which process releases carbon stored in fossil fuels?',
   ['Combustion', 'Photosynthesis', 'Feeding', 'Fossilisation'],
   'Burning fuels releases CO₂.');
 T('B4.10-04', 'Animals return carbon dioxide to the atmosphere by respiration.', true,
-  'True.');
+  'True. All living organisms (plants, animals and decomposers) release carbon dioxide into the air through respiration.');
 MH('B4.10-05', 'How does carbon in a plant become part of an animal?',
   ['The animal eats the plant and digests its carbon compounds', 'The animal breathes in carbon from the plant', 'The plant releases carbon into the soil for the animal', 'The animal photosynthesises using the plant\'s leaves'],
   'Feeding passes carbon compounds along the food chain.');
@@ -1397,7 +1397,7 @@ M('B4.12-02', 'What is a biological effect of acid rain caused by sulfur dioxide
   ['Trees are damaged and fish in lakes die', 'More fish survive in the more acidic lakes', 'Plants grow faster', 'Oxygen levels in the blood fall'],
   'Acid rain lowers the pH of lakes and soil.');
 T('B4.12-03', 'Sulfur dioxide dissolves in rain to form acid rain.', true,
-  'True.');
+  'True. Sulfur dioxide reacts with water in the atmosphere to form acidic rain that damages trees and lakes.');
 MH('B4.12-04', 'Why might lichens be absent from a city centre?',
   ['Lichens are sensitive to sulfur dioxide pollution', 'There is far too much light in city centres', 'Cities have too few predators to feed lichens', 'Lichens need high levels of carbon monoxide'],
   'Lichens can be used as indicators of air pollution.');
@@ -1419,7 +1419,7 @@ M('B4.14-02', 'How does deforestation increase carbon dioxide levels?',
   ['Fewer trees remove CO₂, and burning trees releases more', 'Trees produce carbon dioxide, so removing them helps', 'It adds more oxygen to the air', 'It stops respiration in animals'],
   'Trees store carbon.');
 T('B4.14-03', 'Burning fossil fuels increases the level of carbon dioxide in the air.', true,
-  'True.');
+  'True. Fossil fuels store carbon from ancient organisms; burning them releases carbon dioxide, enhancing the greenhouse effect.');
 MH('B4.14-04', 'Which human activity releases nitrous oxide?',
   ['Using nitrogen fertilisers on fields', 'Cutting down large areas of forest', 'Rearing cattle in large herds', 'Using aerosol sprays containing CFCs'],
   'Bacteria in soil convert some fertiliser into N₂O.');
@@ -1465,7 +1465,7 @@ M('B5.1-02', 'What is an advantage of a polythene tunnel?',
   ['It is cheaper than a glasshouse but still warms the crops', 'It blocks out the sunlight completely from the crops', 'It lets in many more pests than an open field does', 'It lowers the temperature so the crops grow slower'],
   'Crops can be grown out of season.');
 T('B5.1-03', 'Glasshouses let farmers grow some crops all year round.', true,
-  'True.');
+  'True. Glasshouses trap heat and allow light, temperature and CO₂ to be controlled beyond the normal growing season.');
 MH('B5.1-04', 'Why might a farmer use paraffin heaters in a glasshouse in winter?',
   ['They raise the temperature and release CO₂, both increasing photosynthesis', 'They lower the carbon dioxide level so that insect pests are killed', 'They block out light so that the crops do not wilt in the winter', 'They release oxygen to help the crops respire faster in the cold'],
   'Burning releases heat and carbon dioxide.');
@@ -1556,7 +1556,7 @@ M('B5.10-02', 'Which is an example of selective breeding in plants?',
   ['Breeding wheat with a high yield', 'Putting a jellyfish gene into a plant', 'Taking a cutting of a geranium', 'Growing tomatoes in a glasshouse'],
   'Also disease resistance, taste and size.');
 T('B5.10-03', 'Selective breeding can develop crops resistant to disease.', true,
-  'True.');
+  'True. By repeatedly breeding only the most disease-resistant plants, farmers pass the desired alleles to future generations.');
 MH('B5.10-04', 'What is a disadvantage of selective breeding?',
   ['It reduces genetic variation, so a new disease could affect all of them', 'It always produces far more variation than breeding in the wild does', 'It is very fast, so the results appear after only one generation', 'It inserts genes from other species, which may spread to wild plants'],
   'Inbreeding can also cause health problems.');
@@ -2058,8 +2058,8 @@ MH('P1.24-05', 'A piece of modelling clay is squashed and stays squashed. Why is
 MH('P2.5-04', 'A 6 V motor draws 2 A and transfers 360 J. How long was it running?',
   ['30 s', '4320 s', '720 s', '180 s'],
   'E = I × V × t, so t = E ÷ (I × V) = 360 ÷ (2 × 6) = 30 s.')
-T('P2.6-05', 'Mains electricity is direct current.', false,
-  'False. The mains supply is a.c.: the current keeps changing direction. Cells and batteries give d.c.')
+T('P2.6-05', 'Direct current (d.c.) constantly reverses direction.', false,
+  'False. Direct current flows in one direction only (e.g. from cells and batteries); alternating current (a.c.) constantly reverses direction.')
 M('P2.7-05', 'What is a disadvantage of wiring decorative lights in series?',
   ['If one lamp fails, they all go out', 'Each lamp needs its own switch', 'They use much more wire', 'Each lamp gets the full supply voltage'],
   'In series there is only one path, so a break anywhere stops the current in every lamp.')
@@ -2370,7 +2370,7 @@ MH('B2.71-05', 'Which list gives the three organs of excretion?',
   ['Lungs, kidneys and skin', 'Liver, stomach and skin', 'Lungs, heart and bladder', 'Kidneys, anus and lungs'],
   'The lungs excrete carbon dioxide, the kidneys excrete urea, and the skin excretes sweat.')
 M('B2.80-05', 'A daisy closes its petals at night. What is this an example of?',
-  ['A response to a change in the environment', 'Excretion', 'Reproduction', 'A mutation'],
+  ['Responding to a change in light', 'Excreting waste products at night', 'Reproducing without pollination', 'Mutating to survive the cold'],
   'The plant is responding to a change in light. All living organisms respond to their surroundings.')
 MH('B2.82-05', 'You see a ball coming and catch it. What is the receptor?',
   ['The retina of the eye', 'The ball', 'The arm muscles', 'The spinal cord'],
