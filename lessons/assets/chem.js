@@ -574,7 +574,7 @@ C['crystal-infinite'] = el => {
     return { coreNodes, coreEdges, frame, ghostNodes, ghostEdges };
   };
 
-  const SPECS = [
+  const ALL_SPECS = [
     { k:'nacl', title:'NaCl', coord:'6 : 6', subSolo:'Rock-salt cube (1 : 1)', subInf:'1 cube inside billions of Na⁺ & Cl⁻',
       aName:'Na⁺', bName:'Cl⁻', aCol:['#e9d5ff','#7e57c2','#3b1d7a'], bCol:['#bbf7d0','#2e7d32','#14532d'],
       aGhost:'#a78bfa', bGhost:'#6ee7b7', yaw:0.56, pitch:0.35, sSolo:84, sInf:62 },
@@ -585,13 +585,15 @@ C['crystal-infinite'] = el => {
       aName:'Ca²⁺', bName:'F⁻', aCol:['#e9d5ff','#7e22ce','#3b0764'], bCol:['#ccfbf1','#0d9488','#134e4a'],
       aGhost:'#c084fc', bGhost:'#5eead4', yaw:0.60, pitch:0.36, sSolo:88, sInf:62 }
   ];
+  const onlyKeys = el.dataset.only ? el.dataset.only.split(',').map(s => s.trim()) : null;
+  const SPECS = onlyKeys ? ALL_SPECS.filter(sp => onlyKeys.includes(sp.k)) : ALL_SPECS;
 
   const cardPad = deck ? '12px 14px 10px' : '10px';
   const bStyle = deck
     ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:8px 18px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
     : 'font:700 14px/1.15 Barlow,Arial,sans-serif;padding:5px 12px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
 
-  el.innerHTML = `<div class="cinf-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:${deck?20:12}px;flex:1;min-height:0">${SPECS.map((sp,idx)=>`
+  el.innerHTML = `<div class="cinf-grid" style="display:grid;grid-template-columns:repeat(${SPECS.length},1fr);gap:${deck?20:12}px;flex:1;min-height:0">${SPECS.map((sp,idx)=>`
     <div style="display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid #ded8ca;border-radius:16px;padding:${cardPad};min-height:0;overflow:hidden">
       <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:2px">
         <span style="font:900 ${deck?38:22}px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#111">${sp.title}</span>
@@ -603,7 +605,7 @@ C['crystal-infinite'] = el => {
     <div style="display:flex;flex-wrap:wrap;gap:${deck?14:8}px;align-items:center;justify-content:center;flex:none">
       <span style="font:700 ${deck?28:14}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag to rotate</span>
       <button type="button" class="cinf-gridbtn" style="${bStyle}">Infinite context: OFF</button>
-      <button type="button" class="cinf-spin" style="${bStyle}">↻ Spin all</button>
+      <button type="button" class="cinf-spin" style="${bStyle}">${SPECS.length>1?'↻ Spin all':'↻ Spin'}</button>
       <button type="button" class="cinf-rst" style="${bStyle}">Reset</button>
     </div>`;
 

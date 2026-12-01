@@ -19,18 +19,18 @@
       "summary": "9-round cell & organelle recognition game using shared /js/cells.js plus 108 attributed micrographs. Strictly B2.2 + plasmid/circular chromosome."
     },
     {
-      "id": "run-a-cell",
-      "title": "Run a Cell — 8-Cycle IGCSE Cell Manager",
+      "id": "living-cell",
+      "title": "Living Cell Explorer (Zoomable Moving Model)",
       "subject": "biology",
-      "url": "/interactive/run-a-cell/",
-      "spec": ["B1.2", "B1.3", "B2.2", "B2.3", "B2.4", "B2.15", "B2.18", "B2.22", "B2.34", "B2.36", "B2.38"],
+      "url": "/interactive/living-cell/",
+      "spec": ["B1.2", "B1.3", "B2.2", "B2.3", "B2.4", "B2.15", "B2.18", "B2.34", "B2.36"],
       "status": "staging",
-      "gate": "log",
+      "gate": "none",
       "leaderboard": false,
       "mobileReady": true,
       "touchReady": true,
       "issues": [],
-      "summary": "Short (~3 min) turn-based 8-cycle cell resource manager (Animal, Plant, Fungus, Bacterium) with live organelle canvas, 4-cell dish comparison, and 3 diagnostic checkpoints."
+      "summary": "Full-bleed zoomable, panning moving model of Animal, Plant (with Light ON/OFF), Fungus (Yeast), and Bacterium cells with KS3 vs IGCSE complexity toggle, live organelle reactions (mitochondria respiration -> ATP, chloroplasts photosynthesis, ribosomes protein synthesis, active transport pumps), and a 30–2,500 molecule density slider with live FPS readout."
     },
     {
       "id": "food-webs",
@@ -286,13 +286,11 @@
     }
   ],
   "lessonWidgets": [
-    { "comp": "ion-conduction", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "sim", "status": "strong", "notes": "Animated solid/molten/aq conduction canvas; polarity aligned with conduct-test (+ left, - right), smooth ion recycling, animated wire electrons, and IntersectionObserver." },
-    { "comp": "conduct-test", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f", "C1g"], "type": "sim", "status": "strong", "notes": "8-substance circuit tester including graphite exception; fixed graphite e- flow towards (+), animated ion/electron drift & closed-wire current flow." },
+    { "comp": "conduct-test", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f", "C1g"], "type": "sim", "status": "strong", "notes": "Single unified conductivity tester (solid/molten/aq NaCl, CuSO4, covalent liquids, graphite exception) — replaces retired ion-conduction across Chem 1f & 1g." },
     { "comp": "heat-state", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a", "C1.1", "C1.2"], "type": "widget", "status": "staging", "notes": "Misconception-proof States of Matter lab (replaces retired state-change & interactive particles across Chem 1a Notes & Slides): 32 identical constant-colour/constant-size particles in a sealed empty-space vessel, fixed-shape centred solid block -> close-packed flowing liquid -> gas filling whole container, PhET-style Flame/Ice bucket underneath, live heating & cooling curve, compact slide mode, optional weak-attractions overlay, Water vs Dry Ice CO2." },
     { "comp": "diffusion-tube", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "sim", "status": "strong", "notes": "NH3 vs HCl white-ring tube (v proportional to 1/sqrt(Mr)) with Cold/Room/Warm toggle and IntersectionObserver." },
     { "comp": "bromine-jar", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "sim", "status": "strong", "notes": "Gas diffusion jar with realistic slower Br2 vs faster air speed, Cold/Room/Warm toggle, and IntersectionObserver." },
-    { "comp": "nacl-lattice", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "sim", "status": "overlap-candidate", "notes": "Interactive drag-to-rotate 3D perspective NaCl cube without infinite context (overlap candidate with crystal-infinite)." },
-    { "comp": "crystal-infinite", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "sim", "status": "strong", "notes": "3D rotatable NaCl, CsCl & CaF2 ionic crystal lattices with Infinite context background toggle." },
+    { "comp": "crystal-infinite", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "sim", "status": "strong", "notes": "3D rotatable ionic crystal lattices with Infinite context background toggle (supports data-only=\"nacl\" for IGCSE NaCl and full NaCl/CsCl/CaF2 trio; replaces retired nacl-lattice & crystal-trio)." },
     { "comp": "carbon-trio", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1g"], "type": "sim", "status": "strong", "notes": "Interactive 3D rotatable Diamond (4 bonds/C), Graphite (3 bonds/C + Slide layers + delocalised e-), and 60-atom C60 fullerene with Infinite context toggle." },
     { "comp": "formula-builder", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "explorer", "status": "strong", "notes": "Interactive cation/anion charge balancer with built-in test-me quiz." },
     { "comp": "ionic-explorer", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "explorer", "status": "strong", "notes": "Step-by-step electron transfer (Atoms -> Ions) across 11 ionic compounds." },

@@ -6,7 +6,7 @@
       "id": "interactives-widgets-showcase",
       "title": "Interactives & Live Widgets Showcase",
       "color": "#005e22",
-      "summary": "All 20 standalone /interactive/* simulations plus 18 active playable lesson widgets (static diagrams & retired W-08/W-09 excluded). Shows interactives & widgets needing work or approval right at the top, followed by everything else at a glance.",
+      "summary": "All 20 standalone /interactive/* simulations (including the new zoomable Living Cell Explorer) plus 16 active playable lesson widgets (static diagrams & retired W-08/W-09/W-14/W-15 excluded). Shows interactives & widgets needing work or approval right at the top, followed by everything else at a glance.",
       "previewUrl": "/interactive/review/",
       "catalogBadge": true,
       "needsSignOffNote": "Staging interactives & updated/flagged lesson widgets pinned at the top"

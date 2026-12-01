@@ -528,7 +528,7 @@
   </div>
 
   <div class="grid2" style="align-items:center">
-    <figure class="card"><div data-comp="nacl-lattice"></div><figcaption>Sodium chloride (NaCl) 3D giant ionic lattice: alternating purple Na<sup>+</sup> and green Cl<sup>−</sup> ions held tightly in all directions.</figcaption></figure>
+    <figure class="card"><div data-comp="crystal-infinite" data-only="nacl"></div><figcaption>Sodium chloride (NaCl) 3D giant ionic lattice: alternating purple Na<sup>+</sup> and green Cl<sup>−</sup> ions held tightly in all directions — toggle <b>Infinite context</b> to see how the lattice repeats in 3D.</figcaption></figure>
     <div style="display:flex;flex-direction:column;gap:12px">
       <figure class="pic sm" style="margin:0"><img decoding="async" loading="lazy" src="img/salt-crystals.webp" alt="Salt crystals"><figcaption>Regular 3D lattices give ionic solids sharp crystal shapes.</figcaption></figure>
       <figure class="pic sm" style="margin:0"><img decoding="async" loading="lazy" src="img/coloured-salts.webp" alt="Coloured ionic crystals"><figcaption>Transition-metal ionic compounds often form bright crystals.</figcaption></figure>
@@ -588,10 +588,6 @@
   <h2>Electrical conductivity <span class="spec">1.43</span></h2>
   <p>For any substance to conduct electricity, it must contain <b>charged particles that are free to move</b>.</p>
 
-  <h3>1. Why state matters for ionic compounds</h3>
-  <p class="cap" style="margin-bottom:8px">Switch between solid, molten and dissolved NaCl, then connect the battery to watch whether the <b>ions</b> can move:</p>
-  <div style="margin:10px 0 16px" data-comp="ion-conduction"></div>
-
   <div class="table-scroll">
     <table class="cmp">
       <thead><tr><th>State</th><th>Conducts?</th><th>Explanation</th></tr></thead>
@@ -603,9 +599,9 @@
     </table>
   </div>
 
-  <h3>2. Compare ionic, covalent &amp; graphite in a test circuit</h3>
-  <p class="cap" style="margin-bottom:8px">Test different types of substances — notice why covalent liquids never conduct, while <b>graphite</b> is the famous exception:</p>
-  <div style="margin:10px 0 16px" data-comp="conduct-test" data-items="nacl_s,nacl_aq,cuso4,sugar,water,graphite" data-default="nacl_aq"></div>
+  <h3>Test ionic states, covalent liquids &amp; graphite in a circuit</h3>
+  <p class="cap" style="margin-bottom:8px">Switch between solid, molten and dissolved NaCl, covalent liquids, and <b>graphite</b> to see which charged particles can move:</p>
+  <div style="margin:10px 0 16px" data-comp="conduct-test" data-items="nacl_s,nacl_l,nacl_aq,cuso4,sugar,water,graphite" data-default="nacl_s"></div>
 
   <div class="mistake-box">
     <div class="callout-tag">Examiner warning — #1 lost mark on conductivity</div>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Living Cell Explorer — Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="cell-canvas" aria-label="Interactive zoomable moving model of a living cell with organelles and molecules"></canvas>
+
+<!-- TOP FLOATING HUD — CALM, BORDERLESS -->
+<header class="hud-top">
+  <div class="hud-left">
+    <h1 class="cell-title" id="hud-title">Animal Cell</h1>
+    <div class="seg-row" role="group" aria-label="Cell kingdom">
+      <button type="button" class="pill-btn on" data-kind="animal">Animal</button>
+      <button type="button" class="pill-btn" data-kind="plant">Plant</button>
+      <button type="button" class="pill-btn" data-kind="fungus">Fungus</button>
+      <button type="button" class="pill-btn" data-kind="bacterium">Bacterium</button>
+      <span class="sep"></span>
+      <button type="button" class="pill-btn lvl" data-lvl="ks3">KS3</button>
+      <button type="button" class="pill-btn lvl on" data-lvl="igcse">IGCSE</button>
+      <button type="button" class="pill-btn light-btn hidden" id="btn-light">☀ Light: ON</button>
+    </div>
+  </div>
+
+  <div class="hud-right">
+    <nav class="focus-strip" id="focus-strip" aria-label="Zoom to organelle"></nav>
+    <div class="zoom-row">
+      <button type="button" class="icon-btn" id="btn-zout" title="Zoom out">−</button>
+      <span class="zoom-lbl" id="lbl-zoom">1.0×</span>
+      <button type="button" class="icon-btn" id="btn-zin" title="Zoom in">+</button>
+      <button type="button" class="icon-btn" id="btn-reset" title="Reset view">⌂</button>
+    </div>
+  </div>
+</header>
+
+<!-- COMPACT MOLECULE KEY (LEFT EDGE) -->
+<aside class="mol-key" id="mol-key" aria-label="Molecule key"></aside>
+
+<!-- BOTTOM FLOATING DOCK -->
+<footer class="hud-bottom">
+  <div class="info-line" id="info-line">Scroll or pinch to zoom in on organelles · drag to pan · click any organelle for its IGCSE function.</div>
+  <div class="dock-row">
+    <label class="dens-wrap">
+      <span class="dens-head">
+        <span>Molecules modelled</span>
+        <span class="perf-tag" id="perf-tag"><b id="val-count">220</b> · <span id="val-fps">60 FPS</span></span>
+      </span>
+      <input id="rng-density" type="range" min="0" max="100" step="1" value="44" aria-label="Number of molecules modelled from 30 to 2500">
+    </label>
+    <div class="dock-acts">
+      <button type="button" class="ctl-btn" id="btn-pause">❚❚ Pause</button>
+      <label class="chk-lbl"><input id="chk-labels" type="checkbox" checked> Labels</label>
+      <label class="chk-lbl"><input id="chk-key" type="checkbox" checked> Key</label>
+    </div>
+  </div>
+</footer>
+
+<script src="sim.js"></script>
+<script>
+if (window.self === window.top) {
+  var s = document.createElement('script');
+  s.src = '/js/home-link.js';
+  s.dataset.mode = 'float';
+  s.dataset.pos = 'bottom';
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
