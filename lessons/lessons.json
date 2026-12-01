@@ -83,10 +83,10 @@
               "status": "checked",
               "draftUpdated": "2026-11-30",
               "versions": [
-                "2026-12-01"
+                "2026-12-01-2"
               ],
               "split": true,
-              "studentStatus": "draft"
+              "studentStatus": "checked"
             },
             {
               "code": "2e",
@@ -501,10 +501,10 @@
               "code": "8c",
               "title": "Stellar evolution",
               "spec": "8.7–8.10",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-11-30",
               "versions": [
-                "2026-12-01"
+                "2026-12-01-2"
               ],
               "split": true,
               "studentStatus": "checked"

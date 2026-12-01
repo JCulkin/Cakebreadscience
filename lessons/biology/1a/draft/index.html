@@ -17,7 +17,8 @@
   @media(max-width:860px){.kg-grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:480px){.kg-grid{grid-template-columns:1fr}}
   .kg-card{background:#fff;border:1.8px solid #d9d3c5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-  .kg-card img{width:100%;height:126px;object-fit:cover;display:block;border-bottom:1.5px solid #e7e1d5;background:#f4f1ea}
+  .kg-card img,.kg-card .kg-svg{width:100%;height:136px;object-fit:cover;display:block;border-bottom:1.5px solid #e7e1d5;background:#f4f1ea}
+  .kg-card .kg-svg{object-fit:initial;background:#fff}
   .kg-body{padding:9px 11px 11px;font-size:14px;line-height:1.42;color:#222;flex:1}
   .kg-tag{display:inline-block;font:800 11px/1 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.45px;padding:3px 7px;border-radius:6px;margin-bottom:6px}
   .kg-tag.ani{background:#fff1e0;color:#9a4408}
@@ -64,19 +65,19 @@
 
   <div class="kg-grid" style="margin-bottom:14px">
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/horse.webp" alt="Galloping horse">
+      <img src="img/horse.webp" alt="Galloping horse">
       <div class="kg-body"><span class="kg-tag ani">Animals</span><br>Multicellular; move from place to place and eat other organisms.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/sunflowers.webp" alt="Sunflowers facing light">
-      <div class="kg-body"><span class="kg-tag pla">Plants</span><br>Fixed in soil, yet they still move parts, sense light, respire and excrete.</div>
+      <img src="img/plant-phototropism.webp" alt="Potted bean plant bending toward sunlit window">
+      <div class="kg-body"><span class="kg-tag pla">Plants</span><br>Rooted in soil, yet they still bend towards light, sense gravity, respire and excrete.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/mushrooms.webp" alt="Wild mushrooms growing on forest floor">
-      <div class="kg-body"><span class="kg-tag fun">Fungi</span><br>Mushrooms, moulds and yeast — they grow hyphae, digest food outside and release spores.</div>
+      <img src="img/fungus-spores.webp" alt="Puffball fungus releasing a cloud of spores">
+      <div class="kg-body"><span class="kg-tag fun">Fungi</span><br>Mushrooms, moulds and yeast — they extend hyphae, digest food outside and release spores.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/ecoli.webp" alt="Escherichia coli bacteria under microscope">
+      <img src="img/bacteria-flagella.webp" alt="Rod bacterium swimming with spinning flagella">
       <div class="kg-body"><span class="kg-tag bac">Bacteria</span><br>Single microscopic cells that still carry out all eight life processes on their own!</div>
     </div>
   </div>
@@ -84,17 +85,17 @@
   <div class="mrs">
     <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/horse.webp" alt="Horse running"></span><span class="mrs-txt"><b><span>M</span>ovement</b>An action that changes the position or place of an organism — or part of it (e.g. shoots bending, hyphae extending, bacteria swimming).</span></div>
     <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/ducks.webp" alt="Ducks with ducklings"></span><span class="mrs-txt"><b><span>R</span>eproduction</b>Making more organisms of the same kind (sexually or asexually) so the species continues.</span></div>
-    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/sunflowers.webp" alt="Sunflowers turning towards sunlight"></span><span class="mrs-txt"><b><span>S</span>ensitivity</b>Detecting changes in the surroundings (<b>stimuli</b>, such as light, heat, gravity or chemicals) and responding to them.</span></div>
-    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/otter.webp" alt="Sea otter maintaining body warmth in cold water"></span><span class="mrs-txt"><b><span>C</span>ontrol</b>Keeping internal conditions constant (<b>homeostasis</b>), such as body temperature, pH and water content.</span></div>
-    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/germination.webp" alt="Plant seedling growing"></span><span class="mrs-txt"><b><span>G</span>rowth</b>A permanent increase in size and dry mass, and <b>developing</b> (cells becoming more specialised and complex).</span></div>
-    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/yeast-v2.webp" alt="Respiring yeast cells"></span><span class="mrs-txt"><b><span>R</span>espiration</b>Chemical reactions inside cells that <b>release energy</b> from nutrient molecules such as glucose.</span></div>
+    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/frog-prey.webp" alt="Tree frog catching a fly with its tongue"></span><span class="mrs-txt"><b><span>S</span>ensitivity</b>Detecting changes in the surroundings (<b>stimuli</b>, such as light, heat, gravity or chemicals) and responding to them.</span></div>
+    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/animal-homeostasis.webp" alt="Dog panting in sunshine to control body temperature"></span><span class="mrs-txt"><b><span>C</span>ontrol</b>Keeping internal conditions constant (<b>homeostasis</b>), such as body temperature, pH and water content.</span></div>
+    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/plant-growth-stages.webp" alt="Acorn sprouting into seedling and oak sapling"></span><span class="mrs-txt"><b><span>G</span>rowth</b>A permanent increase in size and dry mass, and <b>developing</b> (cells becoming more specialised and complex).</span></div>
+    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/yeast-bread-rise.webp" alt="Bread dough rising with CO2 bubbles from respiring yeast"></span><span class="mrs-txt"><b><span>R</span>espiration</b>Chemical reactions inside cells that <b>release energy</b> from nutrient molecules such as glucose.</span></div>
     <div><span class="mrs-pic"><svg viewBox="0 0 120 120" role="img" aria-label="Excretion: lungs removing CO2 and kidneys removing urea"><rect width="120" height="120" fill="#eef7f0"/><g transform="translate(36 52)"><path d="M-4 -20 q-22 0 -22 34 q0 22 19 20 q7 -1 7 -15Z M4 -20 q22 0 22 34 q0 22 -19 20 q-7 -1 -7 -15Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3"/><line x1="0" y1="-34" x2="0" y2="-12" stroke="#ad1457" stroke-width="4"/></g><g transform="translate(86 58)"><path d="M-8 -18 q-16 0 -16 18 q0 18 16 18 q6 0 6 -8 q-4 -10 0 -20 q0 -8 -6 -8Z M8 -18 q16 0 16 18 q0 18 -16 18 q-6 0 -6 -8 q4 -10 0 -20 q0 -8 6 -8Z" fill="#8d4f3a" stroke="#4e2a1e" stroke-width="2.5"/></g><text x="36" y="106" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="13" font-weight="800" fill="#ad1457">CO₂</text><text x="86" y="106" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="13" font-weight="800" fill="#4e2a1e">urea</text></svg></span><span class="mrs-txt"><b><span>E</span>xcretion</b>Removing toxic <b>waste products of chemical reactions</b> (metabolism) from the organism (e.g. CO<sub>2</sub>, urea).</span></div>
-    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/frog.webp" alt="Frog catching prey"></span><span class="mrs-txt"><b><span>N</span>utrition</b>Taking in or making organic nutrients (photosynthesis in plants; eating in animals; absorbing digested food in fungi and bacteria).</span></div>
+    <div><span class="mrs-pic"><img decoding="async" loading="lazy" src="img/elephant.webp" alt="Elephant eating green leaves"></span><span class="mrs-txt"><b><span>N</span>utrition</b>Taking in or making organic nutrients (photosynthesis in plants; eating in animals; absorbing digested food in fungi and bacteria).</span></div>
   </div>
 
   <div class="exam-tip">
     <div class="callout-tag">Exam tip — Don’t forget the “C”</div>
-    <p style="margin-bottom:0">Primary school teaches <i>MRS GREN</i>, but Edexcel IGCSE requires <b>C — Control of internal conditions</b> (homeostasis). On the next three pages we’ll see how animals, plants, fungi and bacteria each carry out all eight processes.</p>
+    <p style="margin-bottom:0">Primary school teaches <i>MRS GREN</i>, but Edexcel IGCSE requires <b>C — Control of internal conditions</b> (homeostasis). On the next three pages we’ll see how animals, plants, fungi and bacteria each carry out all eight processes in action.</p>
   </div>
 
   <div class="micro-check">
@@ -123,7 +124,7 @@
 <!-- ═══════════ STEP 2: M · R · S ACROSS ALL GROUPS ═══════════ -->
 <section class="step" id="mrs" data-toc="M · R · S">
   <h2>Movement, Reproduction &amp; Sensitivity <span class="spec">1.1</span></h2>
-  <p>It is easy to picture animals running, having babies and seeing danger — but plants, fungi and bacteria carry out <b>M, R and S</b> too, just in different ways:</p>
+  <p>It is easy to picture animals running, having babies and chasing prey — here is how plants, fungi and bacteria carry out <b>M, R and S</b> in action too:</p>
 
   <div class="proc-head"><span class="proc-letter">M</span><h3>Movement</h3></div>
   <p class="proc-def">An action that changes the <b>position or place</b> of an organism — or <b>part of it</b>. An organism does not need legs to move!</p>
@@ -133,16 +134,16 @@
       <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Muscles pull on bones so the whole animal runs, swims or flies to find food and escape predators.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/sunflowers.webp" alt="Sunflowers turning towards the sun">
-      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Rooted in soil, but <b>parts move</b>: shoots bend towards light, roots grow down and petals open and close.</div>
+      <img decoding="async" loading="lazy" src="img/plant-phototropism.webp" alt="Potted bean plant bending sideways toward bright sunlit window">
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Rooted in soil, but <b>parts move</b>: this shoot visibly bends toward sunlight streaming through the window.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/mycelium1.webp" alt="White fungal hyphae spreading through substrate">
-      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Fine fungal threads (<b>hyphae</b>) steadily extend and branch outwards through soil or wood towards fresh food.</div>
+      <img decoding="async" loading="lazy" src="img/mycelium1.webp" alt="White fungal hyphae spreading outward through dark forest soil">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Fine fungal threads (<b>hyphae</b>) actively extend and branch outwards through soil or wood towards fresh nutrients.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/cholera-v2.webp" alt="Vibrio cholerae bacterium with flagellum">
-      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>Many bacteria spin whip-like tails (<b>flagella</b>) like tiny propellers to swim through liquids.</div>
+      <img decoding="async" loading="lazy" src="img/bacteria-flagella.webp" alt="Rod-shaped bacterium swimming with spinning wavy flagella">
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>Many bacteria spin whip-like tails (<b>flagella</b>) like tiny propellers to swim actively through liquids.</div>
     </div>
   </div>
 
@@ -150,20 +151,20 @@
   <p class="proc-def">Making more organisms of the same kind — either <b>sexually</b> (two parents, gametes fuse) or <b>asexually</b> (one parent makes genetically identical offspring).</p>
   <div class="kg-grid">
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/ducks.webp" alt="Duck with ducklings">
-      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Most animals reproduce sexually (sperm fertilises egg) to produce offspring such as ducklings.</div>
+      <img decoding="async" loading="lazy" src="img/ducks.webp" alt="Mother duck with baby ducklings">
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Most animals reproduce sexually (sperm fertilises egg) to produce young such as ducklings.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/flower-v2.webp" alt="Flowering plant producing pollen">
-      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Flowers make pollen and ovules to produce <b>seeds</b> (sexual); some plants also spread via runners or bulbs (asexual).</div>
+      <img decoding="async" loading="lazy" src="img/flower-v2.webp" alt="Flowering lily displaying pollen-covered anthers">
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Flowers produce pollen and ovules to make <b>seeds</b> (sexual); some plants also spread by runners or bulbs (asexual).</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/mucor-v2.webp" alt="Mucor mould sporangia releasing spores">
-      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Moulds and mushrooms release thousands of microscopic <b>spores</b> into the air; single-celled yeast reproduces by <b>budding</b>.</div>
+      <img decoding="async" loading="lazy" src="img/fungus-spores.webp" alt="Puffball mushroom releasing a cloud of microscopic spores into forest air">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Mushrooms and moulds puff thousands of microscopic <b>spores</b> into the air; single-celled yeast reproduces by <b>budding</b>.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/ecoli.webp" alt="Dividing E. coli bacteria">
-      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>A bacterium copies its DNA and splits cleanly into two cells (<b>binary fission</b>) — as fast as every 20 minutes!</div>
+      <img decoding="async" loading="lazy" src="img/bacteria-fission.webp" alt="Rod-shaped bacterium pinching in half during binary fission">
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>A bacterium copies its DNA and pinches cleanly into two identical cells (<b>binary fission</b>) — as fast as every 20 minutes!</div>
     </div>
   </div>
 
@@ -171,19 +172,44 @@
   <p class="proc-def">Detecting changes in the environment — called <b>stimuli</b> (light, gravity, temperature, touch, chemicals) — and producing a useful response.</p>
   <div class="kg-grid">
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/frog.webp" alt="Frog spotting and catching prey">
-      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Sense organs (eyes, ears, skin) and nerves detect prey or danger and trigger fast muscle responses.</div>
+      <img decoding="async" loading="lazy" src="img/frog-prey.webp" alt="Green tree frog extending tongue to catch a flying insect">
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Eyes detect the moving fly and nerves trigger a split-second tongue strike to catch its prey.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/germination.webp" alt="Seedling shoot growing upward and root growing downward">
-      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Shoots sense <b>light</b> and grow upwards; roots sense <b>gravity</b> and water and grow downwards into soil.</div>
+      <img decoding="async" loading="lazy" src="img/germination.webp" alt="Germinating bean seeds curving shoots upward and roots downward" style="object-fit:contain;background:#fff">
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Shoots sense <b>light</b> and curve upwards; roots sense <b>gravity</b> and water and curve downwards into soil.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/mushrooms.webp" alt="Mushrooms growing upwards towards light and open air">
-      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Hyphae sense moisture and nutrients to grow towards food; fruiting bodies sense gravity and grow upright so spores disperse.</div>
+      <img decoding="async" loading="lazy" src="img/fungus-gravitropism.webp" alt="Mushrooms growing from a fallen mossy log curving 90 degrees upwards against gravity">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Fruiting stems on a fallen log sense <b>gravity</b> and bend 90° upright so caps face straight up to drop spores cleanly.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/bacteria-moving.webp" alt="Bacteria responding to chemical gradient">
+      <svg class="kg-svg" viewBox="0 0 260 155" role="img" aria-label="Bacteria sensing dissolved sugar molecules and swimming directly towards them (chemotaxis)" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <radialGradient id="sugGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fde047" stop-opacity=".95"/><stop offset="60%" stop-color="#fef08a" stop-opacity=".4"/><stop offset="100%" stop-color="#fef08a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="260" height="155" fill="#eff6ff"/>
+        <!-- Glowing sugar cluster on right -->
+        <circle cx="206" cy="78" r="46" fill="url(#sugGlow)"/>
+        <g fill="#d97706" stroke="#fff" stroke-width="1.5">
+          <polygon points="206,56 216,62 216,74 206,80 196,74 196,62"/>
+          <polygon points="222,76 232,82 232,94 222,100 212,94 212,82"/>
+          <polygon points="190,82 200,88 200,100 190,106 180,100 180,88"/>
+        </g>
+        <text x="206" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">Sugar stimulus</text>
+        <!-- Bacteria swimming towards sugar -->
+        <g transform="translate(86,44) rotate(14)">
+          <path d="M-24 0 q-8 -6 -16 0 t-16 0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="-24" y="-9" width="40" height="18" rx="9" fill="#0d9488" stroke="#0f766e" stroke-width="2"/>
+          <path d="M22 0 h16 m-5 -4 l5 4 l-5 4" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g transform="translate(74,98) rotate(-10)">
+          <path d="M-24 0 q-8 6 -16 0 t-16 0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="-24" y="-9" width="40" height="18" rx="9" fill="#0d9488" stroke="#0f766e" stroke-width="2"/>
+          <path d="M22 0 h18 m-5 -4 l5 4 l-5 4" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text x="72" y="138" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0d47a1">Receptors steer → food</text>
+      </svg>
       <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>Surface receptors sense chemical gradients — bacteria swim <b>towards sugars</b> and away from harmful acids.</div>
     </div>
   </div>
@@ -199,7 +225,7 @@
       </div>
       <div class="mq-fb"></div>
     </div>
-    <div class="mq" data-a="0" data-why="Many bacteria swim using whip-like flagella (movement) and steer towards dissolved sugars detected by receptors (sensitivity).">
+    <div class="mq" data-a="0" data-why="Many bacteria swim using whip-like flagella (movement) and copy their DNA to split into two daughter cells (binary fission = reproduction).">
       <div class="mq-stem">2. How does a single-celled bacterium show movement and reproduction?</div>
       <div class="mq-opts">
         <button>Swimming with flagella and splitting into two cells (binary fission)</button>
@@ -220,20 +246,50 @@
   <p class="proc-def">Keeping internal conditions — such as <b>temperature</b>, <b>water content</b>, <b>pH</b> and <b>ion concentration</b> — within safe limits despite changes outside.</p>
   <div class="kg-grid">
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/otter.webp" alt="Sea otter keeping warm in icy water">
-      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Mammals keep body temperature steady (sweating, shivering, thick fur) and kidneys regulate water in the blood.</div>
+      <img decoding="async" loading="lazy" src="img/animal-homeostasis.webp" alt="Golden retriever dog panting in warm sunshine to cool down">
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Mammals keep body temperature steady (panting, sweating, shivering) and kidneys regulate water in the blood.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/ferns.webp" alt="Green fern leaves regulating water loss">
-      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Guard cells open and close leaf pores (<b>stomata</b>) to prevent excess water loss and keep cells firm (turgid).</div>
+      <img decoding="async" loading="lazy" src="img/plant-stomata.webp" alt="Micrograph of green leaf stomata with plump guard cells opening and closing pores">
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Guard cells open and close these leaf pores (<b>stomata</b>) to prevent excess water loss and keep cells firm (turgid).</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/yeast-v2.webp" alt="Yeast cells regulating internal pH and water">
-      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Fungal cells pump ions across their cell membrane to keep internal <b>pH and water balance</b> steady for enzymes.</div>
+      <svg class="kg-svg" viewBox="0 0 260 155" role="img" aria-label="Fungal yeast cell pumping H+ ions out across its membrane to keep internal pH and water steady" font-family="Barlow,Arial,sans-serif">
+        <rect width="260" height="155" fill="#faf5ff"/>
+        <!-- Cell wall & membrane -->
+        <ellipse cx="130" cy="76" rx="76" ry="52" fill="#e9d5ff" stroke="#7e22ce" stroke-width="5"/>
+        <ellipse cx="130" cy="76" rx="68" ry="44" fill="#fff" stroke="#a855f7" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="130" y="70" text-anchor="middle" font-size="14" font-weight="900" fill="#581c87">Steady pH</text>
+        <text x="130" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#6b21a8">&amp; water balance</text>
+        <!-- Ion pump arrows -->
+        <rect x="46" y="64" width="18" height="22" rx="4" fill="#9333ea"/>
+        <path d="M72 75 H22 m6 -5 l-7 5 l7 5" fill="none" stroke="#c026d3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="20" y="57" font-size="12.5" font-weight="900" fill="#a21caf">H⁺ out</text>
+        <rect x="196" y="64" width="18" height="22" rx="4" fill="#0284c7"/>
+        <path d="M242 75 H188 m6 -5 l-7 5 l7 5" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="235" y="57" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0369a1">H₂O</text>
+        <text x="130" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="#6b21a8">Membrane pumps protect enzymes</text>
+      </svg>
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Fungal cells pump ions (like H⁺) across their membrane to keep internal <b>pH and water balance</b> steady for enzymes.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/ecoli.webp" alt="Bacteria controlling cell membrane transport">
-      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>The cell membrane controls which ions and molecules enter or leave, and bacteria switch genes on or off to cope with stress.</div>
+      <svg class="kg-svg" viewBox="0 0 260 155" role="img" aria-label="Bacterial cell membrane selectively letting helpful ions in while blocking excess salt and toxins" font-family="Barlow,Arial,sans-serif">
+        <rect width="260" height="155" fill="#f0f9ff"/>
+        <!-- Bacterium body -->
+        <rect x="52" y="34" width="156" height="82" rx="41" fill="#ccfbf1" stroke="#0f766e" stroke-width="5"/>
+        <rect x="60" y="42" width="140" height="66" rx="33" fill="#fff" stroke="#14b8a6" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="130" y="72" text-anchor="middle" font-size="13.5" font-weight="900" fill="#115e59">Controlled</text>
+        <text x="130" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">cytoplasm</text>
+        <!-- Allowed arrow -->
+        <path d="M12 62 H66 m-6 -5 l7 5 l-7 5" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="28" y="48" text-anchor="middle" font-size="12" font-weight="900" fill="#15803d">Ions ✓</text>
+        <!-- Blocked toxin -->
+        <path d="M248 62 H214" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+        <g stroke="#dc2626" stroke-width="3" stroke-linecap="round"><line x1="210" y1="54" x2="220" y2="70"/><line x1="220" y1="54" x2="210" y2="70"/></g>
+        <text x="234" y="48" text-anchor="middle" font-size="12" font-weight="900" fill="#b91c1c">Toxin ✕</text>
+        <text x="130" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#0d47a1">Selective membrane controls entry</text>
+      </svg>
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>The cell membrane controls which ions and molecules enter or leave, and switches genes on or off to cope with stress.</div>
     </div>
   </div>
 
@@ -242,19 +298,33 @@
   <div class="kg-grid">
     <div class="kg-card">
       <img decoding="async" loading="lazy" src="img/humans.webp" alt="Humans growing from child to adult">
-      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>One fertilised egg divides into trillions of specialised cells (muscle, nerve, blood) as a baby grows and develops into an adult.</div>
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>One fertilised egg divides into trillions of specialised cells (muscle, nerve, blood) as a child develops into an adult.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/oak.webp" alt="Mature oak tree grown from an acorn">
-      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>A tiny seed divides and elongates over years to develop specialised roots, woody trunk, branches and leaves.</div>
+      <img decoding="async" loading="lazy" src="img/plant-growth-stages.webp" alt="Sprouting acorn growing into small seedling and tall branched oak sapling">
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>A sprouting acorn divides and elongates into a leafy seedling and then a tall oak sapling with specialised tissues.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/mycelium1.webp" alt="Branching fungal mycelium growing">
-      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>A microscopic spore grows into a spreading network of hyphae (<b>mycelium</b>), then develops mushrooms to release new spores.</div>
+      <img decoding="async" loading="lazy" src="img/fungus-growth-stages.webp" alt="Tiny pinhead mushroom buttons beside half-grown stems and a tall open mature mushroom">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Tiny pinhead buttons enlarge and develop into tall mature mushrooms with gills ready to release new spores.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/bacteria-green.webp" alt="Rod-shaped bacteria enlarging before division">
-      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>Even single-celled bacteria grow: each daughter cell builds new cytoplasm and cell wall until it reaches full size.</div>
+      <svg class="kg-svg" viewBox="0 0 260 155" role="img" aria-label="Small new bacterium absorbing nutrients and elongating into a full-size rod cell" font-family="Barlow,Arial,sans-serif">
+        <rect width="260" height="155" fill="#f0fdf4"/>
+        <!-- Small daughter cell -->
+        <rect x="20" y="58" width="44" height="30" rx="15" fill="#14b8a6" stroke="#0f766e" stroke-width="2.5"/>
+        <text x="42" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">New cell</text>
+        <!-- Growth arrow + nutrients -->
+        <path d="M74 73 H118 m-6 -5 l7 5 l-7 5" fill="none" stroke="#15803d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="96" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">+ nutrients</text>
+        <text x="96" y="67" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">+ cytoplasm</text>
+        <!-- Full-size elongated cell -->
+        <rect x="130" y="50" width="110" height="46" rx="23" fill="#0d9488" stroke="#0f766e" stroke-width="3"/>
+        <path d="M150 73 q10 -12 20 0 t20 0 t20 0" fill="none" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="185" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">Full-size cell (2× mass)</text>
+        <text x="130" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#0d47a1">Single cell grows before dividing</text>
+      </svg>
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>Even single-celled bacteria grow: each new cell builds fresh cytoplasm and cell wall until it doubles in size.</div>
     </div>
   </div>
 
@@ -335,20 +405,55 @@
 
   <div class="kg-grid">
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/horse.webp" alt="Horse muscles respiring">
-      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Muscle cells respire glucose with oxygen to release energy for running and keeping warm.</div>
+      <img decoding="async" loading="lazy" src="img/sprinter-v2.webp" alt="Sprinter bursting off starting blocks using energy from respiration">
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Muscle cells rapidly respire glucose to release energy for sprinting, movement and keeping warm.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/sunflowers.webp" alt="Sunflowers respiring day and night">
-      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Plant cells respire <b>day and night</b> — using glucose made earlier by photosynthesis to power growth.</div>
+      <svg class="kg-svg" viewBox="0 0 260 155" role="img" aria-label="Plant respiring at night: taking in oxygen, releasing carbon dioxide and releasing energy in its cells" font-family="Barlow,Arial,sans-serif">
+        <rect width="260" height="155" fill="#0f172a"/>
+        <!-- Crescent moon (night!) -->
+        <path d="M222 18 a14 14 0 1 0 14 20 a11 11 0 1 1 -14 -20Z" fill="#fde047"/>
+        <text x="224" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#fef08a">24/7!</text>
+        <!-- Plant stem & leaves -->
+        <path d="M130 132 V56" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+        <path d="M130 96 q-42 -12 -32 -36 q30 2 32 36Z" fill="#22c55e"/>
+        <path d="M130 82 q42 -14 34 -38 q-32 4 -34 38Z" fill="#4ade80"/>
+        <!-- O2 in -->
+        <path d="M26 72 H82 m-6 -5 l7 5 l-7 5" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="50" y="61" text-anchor="middle" font-size="13" font-weight="900" fill="#7dd3fc">O₂ in</text>
+        <!-- CO2 out -->
+        <path d="M174 88 H234 m-6 -5 l7 5 l-7 5" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="204" y="77" text-anchor="middle" font-size="13" font-weight="900" fill="#fdba74">CO₂ out</text>
+        <text x="130" y="147" text-anchor="middle" font-size="12" font-weight="800" fill="#fde047">⚡ Energy released day &amp; night</text>
+      </svg>
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Plant cells respire <b>day and night</b> — taking in O<sub>2</sub> to release energy from glucose even in the dark!</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/yeast-v2.webp" alt="Yeast cells respiring">
-      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Yeast respires aerobically, or anaerobically without oxygen — releasing CO<sub>2</sub> gas that makes bread rise!</div>
+      <img decoding="async" loading="lazy" src="img/yeast-bread-rise.webp" alt="Bread dough rising with stretched CO2 bubbles from respiring yeast">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Respiring yeast releases energy and pockets of <b>CO<sub>2</sub> gas</b> — stretching bread dough so it rises!</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/lactobacillus.webp" alt="Lactobacillus bacteria used to make yoghurt">
-      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br><i>Lactobacillus</i> bacteria respire milk sugars anaerobically into lactic acid to turn milk into yoghurt.</div>
+      <svg class="kg-svg" viewBox="0 0 260 155" role="img" aria-label="Lactobacillus bacteria respiring milk sugar lactose into lactic acid to make yoghurt" font-family="Barlow,Arial,sans-serif">
+        <rect width="260" height="155" fill="#fefce8"/>
+        <!-- Milk sugar -->
+        <rect x="14" y="42" width="68" height="44" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>
+        <text x="48" y="61" text-anchor="middle" font-size="12.5" font-weight="900" fill="#1e293b">Milk sugar</text>
+        <text x="48" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">(lactose)</text>
+        <!-- Arrow to bacterium -->
+        <path d="M84 64 H102 m-5 -4 l5 4 l-5 4" fill="none" stroke="#0d9488" stroke-width="2.8" stroke-linecap="round"/>
+        <!-- Lactobacillus rod -->
+        <rect x="106" y="47" width="50" height="34" rx="17" fill="#0d9488" stroke="#0f766e" stroke-width="2.5"/>
+        <text x="131" y="68" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fff">⚡ E</text>
+        <text x="131" y="98" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">Lactobacillus</text>
+        <!-- Arrow to yoghurt -->
+        <path d="M158 64 H176 m-5 -4 l5 4 l-5 4" fill="none" stroke="#b45309" stroke-width="2.8" stroke-linecap="round"/>
+        <!-- Yoghurt pot -->
+        <path d="M184 42 H244 L238 88 H190 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="214" y="63" text-anchor="middle" font-size="12.5" font-weight="900" fill="#92400e">Yoghurt</text>
+        <text x="214" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">+ lactic acid</text>
+        <text x="130" y="138" text-anchor="middle" font-size="12" font-weight="800" fill="#0d47a1">Anaerobic respiration thickens milk</text>
+      </svg>
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br><i>Lactobacillus</i> bacteria respire milk sugars anaerobically into lactic acid to turn liquid milk into yoghurt.</div>
     </div>
   </div>
 
@@ -392,20 +497,74 @@
 
   <div class="kg-grid">
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/jellyfish-v2.webp" alt="Jellyfish releasing metabolic waste into seawater">
-      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Mammals excrete CO<sub>2</sub> (lungs) and urea (kidneys); simple animals like jellyfish let waste diffuse straight into seawater.</div>
+      <svg class="kg-svg" viewBox="0 0 260 155" role="img" aria-label="Animal excretion: lungs breathing out CO2 and kidneys removing urea in urine" font-family="Barlow,Arial,sans-serif">
+        <rect width="260" height="155" fill="#fff7ed"/>
+        <g transform="translate(76 62)">
+          <path d="M-5 -24 q-28 0 -28 42 q0 26 24 24 q9 -1 9 -18Z M5 -24 q28 0 28 42 q0 26 -24 24 q-9 -1 -9 -18Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3"/>
+          <line x1="0" y1="-42" x2="0" y2="-14" stroke="#ad1457" stroke-width="4.5"/>
+          <path d="M0 -42 V-55 m-5 5 l5 -5 l5 5" fill="none" stroke="#ad1457" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="0" y="66" text-anchor="middle" font-size="13" font-weight="900" fill="#ad1457">Lungs → CO₂</text>
+        </g>
+        <g transform="translate(188 68)">
+          <path d="M-12 -22 q-20 0 -20 22 q0 22 20 22 q8 0 8 -10 q-5 -12 0 -24 q0 -10 -8 -10Z M12 -22 q20 0 20 22 q0 22 -20 22 q-8 0 -8 -10 q5 -12 0 -24 q0 -10 8 -10Z" fill="#8d4f3a" stroke="#4e2a1e" stroke-width="3"/>
+          <path d="M0 24 V40 m-5 -5 l5 5 l5 -5" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="0" y="60" text-anchor="middle" font-size="13" font-weight="900" fill="#7c2d12">Kidneys → urea</text>
+        </g>
+      </svg>
+      <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Mammals excrete CO<sub>2</sub> via lungs and urea via kidneys; simple animals like jellyfish let waste diffuse straight into seawater.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/ferns.webp" alt="Plant leaves excreting waste gases through stomata">
-      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Leaves excrete waste <b>oxygen</b> from photosynthesis (in daylight) and <b>carbon dioxide</b> from respiration via stomata.</div>
+      <svg class="kg-svg" viewBox="0 0 260 155" role="img" aria-label="Plant leaf stoma excreting waste oxygen in daylight and waste carbon dioxide into the air" font-family="Barlow,Arial,sans-serif">
+        <rect width="260" height="155" fill="#f0fdf4"/>
+        <!-- Leaf surface cross-section -->
+        <rect x="14" y="28" width="232" height="36" rx="8" fill="#86efac" stroke="#15803d" stroke-width="2.5"/>
+        <text x="130" y="51" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">Leaf cells (making O₂ / CO₂)</text>
+        <!-- Two guard cells forming stomatal pore -->
+        <ellipse cx="94" cy="74" rx="22" ry="11" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
+        <ellipse cx="166" cy="74" rx="22" ry="11" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
+        <!-- Exiting gas arrows through stoma -->
+        <path d="M124 64 V116 m-5 -6 l5 6 l5 -6" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M138 64 V116 m-5 -6 l5 6 l5 -6" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="78" y="114" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0369a1">O₂ (day)</text>
+        <text x="184" y="114" text-anchor="middle" font-size="12.5" font-weight="900" fill="#c2410c">CO₂ (night)</text>
+        <text x="130" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#1b5e20">Waste gases diffuse out via stomata</text>
+      </svg>
+      <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Leaves excrete waste <b>oxygen</b> from photosynthesis (daylight) and <b>carbon dioxide</b> from respiration out through stomata.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/yeast-v2.webp" alt="Yeast excreting carbon dioxide and ethanol">
-      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Metabolic waste such as CO<sub>2</sub> (and ethanol during fermentation) diffuses out across the cell membrane and wall.</div>
+      <svg class="kg-svg" viewBox="0 0 260 155" role="img" aria-label="Yeast cell excreting CO2 and ethanol waste outward across its cell membrane and wall" font-family="Barlow,Arial,sans-serif">
+        <rect width="260" height="155" fill="#faf5ff"/>
+        <circle cx="130" cy="76" r="40" fill="#f3e8ff" stroke="#7e22ce" stroke-width="4"/>
+        <text x="130" y="81" text-anchor="middle" font-size="14" font-weight="900" fill="#581c87">Yeast cell</text>
+        <!-- Outward diffusion arrows -->
+        <path d="M90 54 L46 32 m8 -1 l-9 1 l4 8" fill="none" stroke="#c026d3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M170 54 L214 32 m-8 -1 l9 1 l-4 8" fill="none" stroke="#c026d3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M90 98 L46 118 m4 -8 l-4 8 l9 1" fill="none" stroke="#db2777" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M170 98 L214 118 m-4 -8 l4 8 l-9 1" fill="none" stroke="#db2777" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="38" y="24" text-anchor="middle" font-size="12.5" font-weight="900" fill="#a21caf">CO₂</text>
+        <text x="222" y="24" text-anchor="middle" font-size="12.5" font-weight="900" fill="#a21caf">CO₂</text>
+        <text x="38" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="#be185d">ethanol</text>
+        <text x="222" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="#be185d">waste</text>
+        <text x="130" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6b21a8">Diffuses out across wall</text>
+      </svg>
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br>Metabolic waste such as CO<sub>2</sub> (and ethanol during fermentation) diffuses outward through the cell membrane and wall.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/bacteria-green.webp" alt="Bacteria excreting metabolic waste by diffusion">
-      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>Bacteria have no organs — metabolic waste products (like CO<sub>2</sub> or lactic acid) simply <b>diffuse out</b> across the cell membrane.</div>
+      <svg class="kg-svg" viewBox="0 0 260 155" role="img" aria-label="Bacterium excreting metabolic waste by diffusing straight out across its cell membrane" font-family="Barlow,Arial,sans-serif">
+        <rect width="260" height="155" fill="#eff6ff"/>
+        <rect x="76" y="48" width="108" height="54" rx="27" fill="#ccfbf1" stroke="#0f766e" stroke-width="4"/>
+        <text x="130" y="80" text-anchor="middle" font-size="14" font-weight="900" fill="#115e59">Bacterium</text>
+        <!-- Outward diffusion arrows all around -->
+        <path d="M130 48 V18 m-5 6 l5 -6 l5 6" fill="none" stroke="#ea580c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M76 75 H34 m6 -5 l-6 5 l6 5" fill="none" stroke="#ea580c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M184 75 H226 m-6 -5 l6 5 l-6 5" fill="none" stroke="#ea580c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M130 102 V126 m-5 -6 l5 6 l5 -6" fill="none" stroke="#ea580c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="166" y="24" font-size="12" font-weight="900" fill="#c2410c">CO₂</text>
+        <text x="24" y="64" font-size="11.5" font-weight="800" fill="#c2410c">acid</text>
+        <text x="234" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">CO₂</text>
+        <text x="130" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="#0d47a1">Direct diffusion across membrane</text>
+      </svg>
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>No organs needed — because bacteria are tiny, metabolic waste (CO<sub>2</sub> or acids) simply <b>diffuses out</b> across the membrane.</div>
     </div>
   </div>
 
@@ -418,20 +577,51 @@
   <p class="proc-def">Obtaining or making organic nutrients (like glucose, proteins and fats) needed for <b>energy, growth and repair</b>.</p>
   <div class="kg-grid">
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/elephant.webp" alt="Elephant eating plants">
+      <img decoding="async" loading="lazy" src="img/elephant.webp" alt="Elephant eating green plants with its trunk">
       <div class="kg-body"><span class="kg-tag ani">Animal</span><br>Animals cannot make their own food — they <b>eat</b> plants or other animals and digest food inside a gut.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/sunflowers.webp" alt="Green leaves photosynthesising in sunlight">
+      <svg class="kg-svg" viewBox="0 0 260 155" role="img" aria-label="Photosynthesis: green leaf taking in sunlight, CO2 and water to make glucose" font-family="Barlow,Arial,sans-serif">
+        <rect width="260" height="155" fill="#f0fdf4"/>
+        <!-- Sun -->
+        <circle cx="40" cy="34" r="16" fill="#facc15" stroke="#eab308" stroke-width="2"/>
+        <path d="M56 44 L96 64 m-7 1 l7 -1 l-3 -7" fill="none" stroke="#eab308" stroke-width="3" stroke-linecap="round"/>
+        <text x="40" y="64" text-anchor="middle" font-size="11.5" font-weight="900" fill="#a16207">Sunlight</text>
+        <!-- Leaf -->
+        <path d="M98 84 q38 -48 76 0 q-38 48 -76 0Z" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+        <line x1="98" y1="84" x2="174" y2="84" stroke="#15803d" stroke-width="2.5"/>
+        <!-- CO2 & H2O arrows in -->
+        <path d="M46 96 H92 m-5 -4 l5 4 l-5 4" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round"/>
+        <text x="44" y="114" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">CO₂ + H₂O</text>
+        <!-- Glucose out -->
+        <path d="M178 84 H210 m-5 -4 l5 4 l-5 4" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+        <rect x="206" y="64" width="48" height="40" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+        <text x="230" y="82" text-anchor="middle" font-size="11.5" font-weight="900" fill="#854d0e">Glucose</text>
+        <text x="230" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a16207">(food)</text>
+        <text x="130" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#1b5e20">Photosynthesis in chloroplasts</text>
+      </svg>
       <div class="kg-body"><span class="kg-tag pla">Plant</span><br>Green plants make their own glucose by <b>photosynthesis</b> using sunlight, CO<sub>2</sub> and water in chloroplasts.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/fungus-digestion.webp" alt="Fungus digesting dead organic matter">
-      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br><b>Saprotrophic nutrition:</b> hyphae secrete digestive enzymes <i>outside</i> onto dead matter, then absorb the dissolved food.</div>
+      <img decoding="async" loading="lazy" src="img/fungus-digestion.webp" alt="Diagram of fungal hyphae secreting extracellular enzymes onto a dead leaf and absorbing glucose" style="object-fit:contain;background:#fff">
+      <div class="kg-body"><span class="kg-tag fun">Fungus</span><br><b>Saprotrophic nutrition:</b> hyphae secrete digestive enzymes <i>outside</i> onto dead matter, then absorb the dissolved glucose.</div>
     </div>
     <div class="kg-card">
-      <img decoding="async" loading="lazy" src="img/ecoli.webp" alt="Bacteria absorbing nutrients across cell membrane">
-      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>Most bacteria absorb nutrients directly from their surroundings (some decompose dead organisms; a few photosynthesise).</div>
+      <svg class="kg-svg" viewBox="0 0 260 155" role="img" aria-label="Bacterium absorbing dissolved sugars and amino acids directly across its cell membrane" font-family="Barlow,Arial,sans-serif">
+        <rect width="260" height="155" fill="#eff6ff"/>
+        <rect x="78" y="48" width="104" height="54" rx="27" fill="#ccfbf1" stroke="#0f766e" stroke-width="4"/>
+        <text x="130" y="80" text-anchor="middle" font-size="13.5" font-weight="900" fill="#115e59">Bacterium</text>
+        <!-- Dissolved nutrients entering -->
+        <circle cx="28" cy="54" r="6" fill="#f59e0b"/><circle cx="32" cy="96" r="6" fill="#22c55e"/>
+        <circle cx="232" cy="56" r="6" fill="#f59e0b"/><circle cx="228" cy="96" r="6" fill="#22c55e"/>
+        <path d="M38 58 L76 68 m-7 2 l7 -2 l-4 -6" fill="none" stroke="#d97706" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M40 94 L76 84 m-4 6 l4 -6 l-7 -2" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M222 60 L184 68 m4 -6 l-4 6 l7 2" fill="none" stroke="#d97706" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M220 94 L184 84 m7 -2 l-7 2 l4 6" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round"/>
+        <text x="130" y="28" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">Dissolved sugars &amp; amino acids</text>
+        <text x="130" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#0d47a1">Absorbed directly across membrane</text>
+      </svg>
+      <div class="kg-body"><span class="kg-tag bac">Bacterium</span><br>Most bacteria absorb dissolved nutrients straight across their membrane (decomposing dead matter; a few photosynthesise).</div>
     </div>
   </div>
 
@@ -465,7 +655,7 @@
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
       <li><b>MRS C GREN across all life:</b> animals, plants, fungi and bacteria ALL <b>M</b>ove, <b>R</b>eproduce, <b>S</b>ense stimuli, <b>C</b>ontrol internal conditions, <b>G</b>row &amp; develop, <b>R</b>espire, <b>E</b>xcrete metabolic waste and obtain <b>N</b>utrition.</li>
-      <li><b>Different methods, same 8 processes:</b> plants bend shoots and photosynthesise; fungi extend hyphae, release spores and feed saprotrophically; bacteria swim with flagella, split by binary fission and diffuse waste across their cell membrane.</li>
+      <li><b>Different methods, same 8 processes:</b> plants bend shoots and photosynthesise; fungi extend hyphae, puff spores and feed saprotrophically; bacteria swim with flagella, split by binary fission and diffuse waste across their cell membrane.</li>
       <li><b>Respiration ≠ breathing &amp; Excretion ≠ egestion:</b> respiration releases energy inside every cell; excretion removes metabolic waste made by cells (CO<sub>2</sub>, urea), whereas faeces is egestion.</li>
       <li><b>Exam technique:</b> when asked why an organism is living, always pair a <b>specific clue from the question</b> with a <b>named MRS C GREN characteristic</b>.</li>
     </ul>
