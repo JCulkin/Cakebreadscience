@@ -2,9 +2,13 @@
 trigger: model_decision
 description: The question bank (quiz/questions*.js, quiz/gens.js, js/diagrams.js, js/diagq.js) — writing or fixing questions, generators, code-drawn diagram questions, difficulty levels, quality rules, the bank checker. Use whenever questions or diagram makers are added or changed.
 ---
-# The question bank (`quiz/`, `js/diagrams.js`, `js/diagq.js`)
+# The question bank (`quiz/`, `js/diagrams.js`, `js/diagq.js`, `lessons/assets/exam-bank/`)
 
-**Owner Chat: Exam Qs** — owns `/quiz/` (`questions.js`, `questions-bio.js`, `questions-chem.js`, `questions-phys.js`, `gens.js`, `practice.html`, `quiz.html`, `quiz.js`, `reports.html`, `diagram-lab.html`) and shared `/js/diagrams.js` + `/js/diagq.js`. Check with `node tools/spec-quiz/check_bank.js quiz`.
+**Owner Chat: Exam Qs** — owns all question/diagram data:
+- **MCQ / T/F / Generator / Diagram Bank:** `/quiz/questions.js`, `/quiz/questions-bio.js`, `/quiz/questions-chem.js`, `/quiz/questions-phys.js`, `/quiz/gens.js`, `/js/diagrams.js`, `/js/diagq.js`. Check with `node tools/spec-quiz/check_bank.js quiz`.
+- **Synthetic Exam Bank:** `lessons/assets/exam-bank/` (`manifest.json`, `<Topic>.json`, `preview.html`) and `lessons/assets/exam-bank.{js,css}` (100% original multi-part IGCSE questions & mark schemes with explicit `SA+DA` / `MIXED` / `DA` labels, consumed by Lessons & Printables — never edit lesson HTML from this chat).
+- **Local Private Past-Paper Exams:** see `exams-local.md` (strict copyright firewall: never pull Pearson wording, numbers or diagrams into `/quiz/` or `lessons/assets/exam-bank/`).
+- **Runner UI stays with MAIN:** `/quiz/practice.html`, `/quiz/quiz.html`, `/quiz/quiz.js`, `/quiz/reports.html`, `/quiz/diagram-lab.html` (and Firebase/Team Quiz UI wiring) are owned by **MAIN**.
 
 ## Role in the site learning strategy
 - Feeds **Layer 3 (AO1 entry → AO2/AO3 application & misconception refutation)** across Questing, Practice, Quick/Team Quiz, Set Work, and Lesson `[data-comp="dq"]` checks: **L1** = low-friction recall entry, **L2–L3** = calculations, graphs, seeded diagrams (`gens.js` / `diagq.js`) and unfamiliar scenarios for near/far transfer, with plausible misconception distractors + elaborative feedback (Tippett / Butler).
