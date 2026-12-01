@@ -4,7 +4,8 @@ description: Games and interactives (interactive/cell-game, elements-game, typin
 ---
 # Games, interactives and Eleven Students (`interactive/*`)
 
-**Owner Chat: Interactives** — owns `/interactive/*` (standalone subject simulations & topic games only — Lessons live in `/lessons/` and Breadventure Land lives in `/breadventure/`). **`Elevenstudents/` is a frozen legacy archive** — do not refactor or upgrade its legacy Firebase games unless the user explicitly asks.
+**Owner Chat: Interactives** — owns `/interactive/*` (standalone subject simulations & interactive diagrams ONLY — **NOT `/quiz/`** and **NOT `/breadventure/`**), `/interactive/catalog.json`, `/interactive/review/` (permanent showcase with **⚑ Needs Check & Sign-Off First** at top + full catalogue below), and interactive lesson `data-comp` widgets in `lessons/assets/{bio,chem}.js`. **`Elevenstudents/` is a frozen legacy archive** — do not refactor or upgrade its legacy Firebase games unless the user explicitly asks.
+- **Staging Review rule:** Register every new or changed interactive/widget in `/interactive/catalog.json` (`status: "staging"`) and `/interactive/review/` — it automatically appears at the top of the Interactives & Widgets Showcase. Do **not** duplicate individual interactives/widgets in `staging-review/site-changes.json`'s `Other` tab.
 
 ## Role in the site learning strategy
 - **Interactives vs Widgets (strict distinction):**

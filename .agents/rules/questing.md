@@ -25,7 +25,7 @@ description: Breadventure Land (breadventure/) — the revision game, its engine
 - **Breadventure Land (`/breadventure/`):** `index.html` Breadventure Land menu · `adventurer-home.html` My Adventurer · `adventurer-mission.html` missions (10 questions vs a sub-topic's
   misconception; 7 hits defeat it; second wind on missed questions — not recorded) · `adventurer-map.html` World Map · `adventurer-wardrobe.html` · `adventurer-create.html` (look) ·
   `adventurer-stats.html` (percentages only, never totals — the user wants what's to come hidden).
-- **Quiz & Practice (`/quiz/`, owned by Exam Qs chat):** `/quiz/practice.html` **Practice** = plain mode, same engine and progress, no game · `/quiz/quiz.html` Quick quiz / Team quiz / Warm-Up · `/quiz/reports.html` (admins: reported questions) · `/quiz/diagram-lab.html`.
+- **Quiz & Practice (`/quiz/` — data owned by Exam Qs, runner UIs owned by MAIN):** `/quiz/practice.html` **Practice** = plain mode, same engine and progress, no game · `/quiz/quiz.html` Quick quiz / Team quiz / Warm-Up · `/quiz/reports.html` (admins: reported questions) · `/quiz/diagram-lab.html`.
 - Deep links: `?point=B2.27`, `?sub=B2e`, `?subs=C1a,C2.5&n=15&t=<title>` (5–30 questions; results offer "Another n").
 - Plain mode: `localStorage cbs.plain = '1'` (`window.CBSMode`) sends mission deep links to `/quiz/practice.html`.
 

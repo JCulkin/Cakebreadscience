@@ -53,11 +53,12 @@ All content, UI, print sheets, games, and teacher/family features on **cakebread
 - **Zero-content-barrier design:** Any student/family-facing revision aid (Study Guides `/guide/`, Flashcards, Key Words, `/research/#families`) must work without parents needing to know IGCSE science: clear questions with bolded mark-scheme terms, short 5-minute routines, and transparent upcoming-test summaries.
 
 ## 8. Staging Review Hub Scope
-- Keep `/staging-review/` focused strictly on **items the teacher can actually inspect directly as a diff, showcase, or standalone document**:
+- Keep `/staging-review/` focused strictly on **items the teacher can actually inspect directly as a diff, permanent showcase, or standalone document** (6 tabs):
   - Class Slides / Revision Notes → `lessons/lessons.json` + `lessons/diff/data.json` (`#decks` / `#guides`).
   - Worksheets & Topic Booklets → `printables/worksheets/diff/data.json` (`#printables`).
-  - Flashcards → `staging-review/flashcards-diff.json` (`#flashcards`).
-  - **Showcases & Standalone Pages (`staging-review/site-changes.json` → `#site`):** **ONLY** add dedicated asset/screenshot showcase documents (e.g. `/staging-review/game-icons.html`), visual comparison sheets, or brand-new standalone pages to read end-to-end (e.g. `/research/`, `/how-to-use/`). **Do NOT log** general in-situ UI tweaks, buttons, filters, or behaviour changes (the teacher checks those directly in-situ on staging).
+  - Flashcards → `staging-review/flashcards-diff.json` (`#flashcards`, pinned baseline in `staging-review/flashcards-baseline.txt`).
+  - **Showcases (`staging-review/site-changes.json` → `showcases[]` → `#showcases`):** permanent mini-portal of always-available visual showcases (`/interactive/review/`, `/admin/showcase.html` + `/staging-review/game-icons.html`, `/lessons/assets/exam-bank/preview.html`). Every showcase puts **⚑ Needs Check & Sign-Off First** at its top, followed by **Everything at a Glance** below.
+  - **Other (`staging-review/site-changes.json` → `items[]` → `#other`):** **ONLY** one-off standalone pages to read end-to-end (e.g. `/research/`, `/how-to-use/`, `/how-to-use/science-of-learning.html`). **Do NOT log** general in-situ UI tweaks, buttons, filters, or individual interactives/widgets (those live in `/interactive/catalog.json` + `/interactive/review/`).
 
 ## 9. Public Reference Pages (Keep Aligned)
 - **Teacher & family guide (with external links):** `/research/`

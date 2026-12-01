@@ -16,11 +16,8 @@ Last release: **v6.0.0 "Student Home, Split Lessons, Synthetic Exam Bank & Revie
    List anything new so the user adds the rule **before** the merge.
 3. **Past-paper check:** make sure no real exam questions, mark schemes or scans were committed.
 4. `node tools/spec-quiz/check_bank.js quiz` → must say problems 0.
-5. `node tools/spec/build_index.js`; commit `js/spec-index.js` / `admin/worksheets.json` if they really changed.
-6. Tests (local server on 8765): `python tools/test/smoke.py` (no page errors in any of the three runs),
-   `python tools/test/links.py .` (expected hits only: two `([^` in admin/index.html, the maths template, `tools/pptx/b_template.html`),
-   home links on changed pages: `git diff --name-only --diff-filter=AM origin/main..HEAD | grep html$ > changed.txt`, then
-   `python tools/test/homelinks.py . changed.txt` (admin pages and Flashcards are expected flags when Firebase is blocked).
+5. `node tools/spec/build_index.js`; commit `js/spec-index.js` / `js/lesson-slides.js` / `admin/worksheets.json` if changed (builders skip date-only rewrites). **Do NOT advance `staging-review/flashcards-baseline.txt` on release** unless the teacher explicitly confirmed all flashcards in `/staging-review/#flashcards` are reviewed.
+6. Tests: locally run `python tools/test/links.py .` (expected hits only: `admin/templates/MATHS_TEMPLATE.html`, `tools/pptx/b_template.html`). Playwright (`tools/test/smoke.py` & `homelinks.py`) is not installed on local Windows — verify GitHub Actions **Site checks** (runs once per push on `staging`/`main`) is **100% green** on the exact SHA being merged.
 7. Sitemap/noindex: approved live pages in `sitemap.xml`; drafts and "Under review" worksheets stay noindex; archived worksheets out.
 8. Changelog & rule hygiene: in `admin/VERSION_HISTORY.md` tidy `## [Unreleased]` (duplicates, missing commits) and rename it `## [x.y.z] - date`;
    README "Recent updates"; homepage footer version (`index.html`); if students need a dismiss-once announcement, trigger `CBSAnnounce.show(...)` via `/js/whats-new.js` with a fresh storage key; remove released items' cards from `test.html`. Confirm `AGENTS.md` is under 15 KB and prune any retired/legacy rules in `.agents/rules/`.
@@ -30,5 +27,5 @@ Last release: **v6.0.0 "Student Home, Split Lessons, Synthetic Exam Bank & Revie
 10. Wait a minute and confirm the Netlify production deploy for the merge commit is "ready" (Netlify dashboard, or
     `gh api repos/JCulkin/Cakebreadscience/commits/<sha>/statuses`).
 11. Fast-forward staging to main: `git push origin origin/main:refs/heads/staging`; check with `git ls-remote origin main staging`.
-12. Open the next PR (title "Next release (staging → main)", head staging, base main) when new work lands.
+12. Open the next PR (title "Next release (staging → main)", head staging, base main) when new work lands. If a GitHub MCP PR form does not appear for the user, provide the direct compare link: `https://github.com/JCulkin/Cakebreadscience/compare/main...staging?expand=1`.
 13. Tell the user: version, what's in it, any Firebase rules he must add, what was only tested against the fake Firebase.

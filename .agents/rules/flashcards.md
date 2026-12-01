@@ -33,5 +33,5 @@ description: Flashcards (Flashcards/) and Examiner Key Words (js/key-words.js) â
 - **Copyright rule:** Local past-paper mark schemes may inform which general scientific terms matter, but zero Pearson text, mark-scheme lines, or paper codes may ever enter `js/key-words.js` or the repo.
 
 ## Checks & rebuilds
-- After changing any card's `spec` tag or adding/removing cards: regenerate `quiz/cards.js` (`CARD_COUNTS`), update `Flashcards/data/index.json` counts, and run `node tools/spec/build_index.js`.
+- After changing any card's `spec` tag or adding/removing cards: regenerate `quiz/cards.js` (`CARD_COUNTS`), update `Flashcards/data/index.json` counts, run `node tools/spec/build_index.js`, and rebuild the staging diff with `python tools/staging/build_review_hub.py` (which diffs against the pinned baseline in `staging-review/flashcards-baseline.txt` so releasing `staging` â†’ `main` never wipes unreviewed flashcards).
 - Run `node --check Flashcards/flashcards.js`, `python tools/test/links.py .`, and check 390 px phone layout. (Raw `.apkg` exports were removed from the repo once backed up off-repo; `Flashcards/data/*.json` is the live source of truth.)
