@@ -32,15 +32,14 @@ description: The question bank (quiz/questions*.js, quiz/gens.js, js/diagrams.js
 - 1 recall · 2 explain / apply / calculate / read a diagram · 3 ★ several steps, data or a trap. Set automatically by `setLevel(q)` in
   `quiz/questions.js`; hand overrides in `LEVEL[id]`. `q.hard` must equal `lv === 3`.
 
-## Quality rules (the user's and Claude's audits)
-- **Wrong options = real student mistakes, similar length to the right one, no joke options.** First drafts tend to make the correct option the
-  longest and true/false mostly true: check both (keep T/F about half true; correct option longest in at most ~25%).
-- List the existing questions on a point before writing new ones (no duplicates). Stay inside the **Double Award** spec wording.
-- Diagrams: either drawn to scale and labelled "Drawn to scale" (with a scale bar if a reading is asked) or labelled "Not to scale".
-  Dot-and-cross: outer shells only by default; shared electrons in one column in the overlap; lone pairs on the shell; repeated ions stacked.
-  Vary units and prefixes (not always cm or s). Double Award only (no electrolysis, transformers, moments, solubility curves…).
-- Single Award: questions beyond the Single Award wording are listed in `/js/course.js` `DA_ONLY`; add to it when you write one.
-- Students report questions (⚑) → `/quiz/reports.html`; fix the wording in place, never change the id.
+## Quality rules (research-backed diagnostic MCQ design)
+- **Distractor-driven design (BEST York / Sadler DDMC / Taber RSC / IOP Spark):** Every wrong option must map to a documented student misconception, reversal, unit/formula slip, or Edexcel mark-scheme `REJECT` trap (e.g., *enzymes killed*, *particles expand*, *current used up*, *bromine discoloured*, *capillaries vasodilate*, *half the time*). Zero joke or throwaway options.
+- **Homogeneous length & parallel structure (Haladyna & Rodriguez):** Keep all 4 options grammatically parallel and closely matched in word/character count. The correct option must be strictly longest in **at most ~25%** of MCQs (never pack extra caveats into the right answer alone). Keep T/F ~50% true, and cap T/F share so new items prioritise 4-option MCQs.
+- **2×2 Outcome × Reason ("because…") hinge items (Wiliam / AAAS 2061):** For L2/L3 conceptual questions, pair 2 plausible outcomes with 2 mechanisms (`[Outcome 1] because [Reason A/B]`, `[Outcome 2] because [Reason A/B]`) to eliminate convergence cues and catch "right outcome, wrong reason".
+- **Zero test-wiseness cues:** State stems positively (bold **NOT** only when unavoidable); never use *All/None of the above*; avoid clang associations (repeating a stem keyword only in the correct option) or placing *always/never/only* solely in distractors. Explanations (`x`) must state *why* the answer works **and** briefly refute the chief trap.
+- **Scope & uniqueness:** List existing questions on a point before writing new ones (zero duplicate stems across the bank). Stay strictly inside **Double Award** spec wording (no electrolysis, transformers, moments, solubility curves…). Flag non-SA questions in `/js/course.js` `DA_ONLY`.
+- **Diagrams:** Either drawn to scale (`"Drawn to scale"` + scale bar if a reading is asked) or `"Not to scale"`; must read in greyscale/colour-blind print (never rely on hex colour alone). Dot-and-cross: outer shells by default; shared pairs in one column in the overlap; lone pairs on the shell; repeated ions stacked. Vary units and prefixes.
+- **Reported questions:** Students flag (`⚑`) → `/quiz/reports.html`; fix wording in place, never change the id.
 
 ## Checks (after every change)
 - `node tools/spec-quiz/check_bank.js quiz` → **problems 0** (it also rolls each diagram id 40 times and checks levels).

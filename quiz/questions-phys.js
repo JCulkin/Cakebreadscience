@@ -11,7 +11,7 @@ T('P3.2-03', 'Longitudinal waves have compressions and rarefactions.', true,
 T('P3.2-04', 'Light waves are longitudinal.', false,
   'False. Light (and every electromagnetic wave) is <b>transverse</b>.');
 M('P3.3-01', 'What is the <b>amplitude</b> of a wave?',
-  ['The maximum displacement of a point from its rest position', 'The distance from a peak to a trough', 'The number of waves passing a point each second', 'The time taken for one complete wave'],
+  ['Maximum displacement from the undisturbed position', 'Vertical distance measured from crest down to trough', 'Horizontal distance between two adjacent wave crests', 'Number of complete waves passing a point per second'],
   'Amplitude is measured from the rest (middle) position to a peak, not peak to trough.');
 M('P3.3-02', 'What is the <b>wavelength</b> of a wave?',
   ['The distance from a point on one wave to the same point on the next wave', 'The distance from a peak to the next trough, measured along the wave', 'The height of a peak measured from the middle (rest) position', 'The distance the wave travels in one second through the medium'],
@@ -190,7 +190,7 @@ M('P7.8-02', 'Complete the equation: <span class="nuc"><sup>14</sup><sub>6</sub>
   ['<span class="nuc"><sup>0</sup><sub>−1</sub>e</span> (beta)', '<span class="nuc"><sup>4</sup><sub>2</sub>He</span> (alpha)', 'γ (gamma)', '<span class="nuc"><sup>1</sup><sub>0</sub>n</span> (neutron)'],
   'Mass: 14 = 14 + 0. Charge: 6 = 7 + (−1). So the missing particle is a beta particle.');
 M('P7.9-01', 'Which of these can detect ionising radiation?',
-  ['A Geiger-Müller detector', 'A voltmeter', 'A thermometer', 'A light meter'],
+  ['Geiger–Müller tube', 'Digital voltmeter', 'Bourdon pressure gauge', 'Newton spring balance'],
   'Geiger-Müller detectors and photographic film both detect ionising radiation.');
 M('P7.10-01', 'Which is a source of background radiation from <b>space</b>?',
   ['Cosmic rays', 'Radon gas', 'Rocks such as granite', 'Food and drink'],
@@ -203,7 +203,7 @@ M('P7.11-01', 'What is the unit of <b>activity</b> of a radioactive source?',
 T('P7.11-02', 'The activity of a radioactive source decreases over time.', true,
   'True. As unstable nuclei decay there are fewer left to decay, so the activity falls.');
 M('P7.12-01', 'What is the <b>half-life</b> of a radioactive isotope?',
-  ['The time taken for half the unstable nuclei in a sample to decay', 'Half the time it takes for all the nuclei to decay', 'The time taken for a source to stop being radioactive', 'Half the age of the source'],
+  ['Time taken for half the undecayed nuclei to decay', 'Half the total time until activity reaches zero Bq', 'Time before a source stops emitting any radiation', 'Half the mass of the original radioactive sample'],
   'Equivalently: the time for the activity (or count rate) to fall to half.');
 T('P7.12-02', 'All radioactive isotopes have the same half-life.', false,
   'False. Half-lives vary from fractions of a second to billions of years.');
@@ -340,7 +340,7 @@ M('P3.17-01', 'In the refraction practical, why do you mark the path of each ray
   ['So you can join them up and measure the angles accurately', 'So the light ray shows up more brightly on the paper', 'So the ray does not reflect off the edge of the block', 'So you can work out the speed of light in the glass'],
   'You remove the block, draw the rays with a ruler and measure angles with a protractor.');
 MH('P3.17-02', 'Why is a semi-circular block useful for investigating refraction?',
-  ['A ray aimed at the centre meets the curved face along the normal', 'Its curved face stops any of the light being reflected', 'Its curved shape splits white light into a spectrum', 'Light travels faster through a semi-circular block'],
+  ['Rays aimed at the centre hit the curved face along the normal', 'Curved glass prevents any partial internal reflection occurring', 'Semi-circular glass disperses monochromatic light into colours', 'Light speeds up inside glass when entering a curved boundary'],
   'Only one surface bends the ray, which makes the angles easy to measure.');
 T('P3.17-03', 'A triangular prism can split white light into a spectrum of colours.', true,
   'True. Each colour refracts by a slightly different amount (dispersion).');
@@ -359,7 +359,7 @@ M('P3.20-01', 'How do optical fibres carry light along a curved path?',
   ['Total internal reflection', 'Refraction out of the fibre', 'Diffraction', 'Absorption and re-emission'],
   'The light keeps hitting the inside surface at more than the critical angle, so it is totally reflected.');
 M('P3.20-02', 'Why are prisms used in periscopes and binoculars instead of mirrors?',
-  ['Total internal reflection in a prism reflects almost all the light', 'Prisms are much lighter and cheaper to make than mirrors', 'Prisms split the light into colours, which looks clearer', 'Mirrors cannot reflect light around a 90° corner'],
+  ['Total internal reflection reflects ~100% with no double image', 'Glass prisms weigh far less than thin silvered plane mirrors', 'Prisms disperse white light into rainbows for sharper contrast', 'Plane mirrors cannot reflect light rays through a 90° angle'],
   'A 45° prism turns light through 90° by total internal reflection, giving a bright, clear image.');
 T('P3.20-03', 'Total internal reflection can happen when light travels from air into glass.', false,
   'False. It only happens when light goes from a denser material (glass) towards a less dense one (air).');
@@ -407,7 +407,7 @@ M('P7.18-02', 'In what form is most of the energy from a fission released?',
   ['Kinetic energy of the fission products', 'Light energy given out by the uranium', 'Chemical energy stored in new bonds', 'Electrical energy of the free electrons'],
   'The daughter nuclei and neutrons fly apart very fast. This kinetic energy heats the reactor.');
 MH('P7.18-03', 'Why are neutrons, not protons, used to start fission?',
-  ['Neutrons have no charge, so they are not repelled by the positive nucleus', 'Neutrons are much heavier than protons', 'Neutrons are negatively charged and attracted to the nucleus', 'Protons would make the nucleus radioactive'],
+  ['Uncharged neutrons are not repelled by positive nuclei', 'Neutrons have roughly ten times the mass of a single proton', 'Negatively charged neutrons are pulled into positive nuclei', 'Protons travel too slowly to reach the uranium-235 nucleus'],
   'A proton would be pushed away by the positive charge of the nucleus.');
 M('P7.19-01', 'What does the fission of U-235 produce?',
   ['Two radioactive daughter nuclei and a few neutrons', 'One larger nucleus and a fast-moving alpha particle', 'Two stable daughter nuclei and a few electrons', 'Hydrogen and helium nuclei and a gamma ray'],
@@ -457,12 +457,12 @@ M('P7.26-01', 'Why does fusion need very high temperatures and pressures?',
 T('P7.26-02', 'Fusion can happen at room temperature if the nuclei are close together.', false,
   'False. At low temperatures the nuclei move too slowly to overcome the electrostatic repulsion between their protons.');
 MH('P7.26-03', 'Why is it so hard to build a fusion power station on Earth?',
-  ['It is very hard to reach and contain the extreme temperatures needed', 'There is not enough hydrogen on Earth to use as a fuel', 'Fusion produces far less energy than burning fossil fuels', 'Fusion only works with uranium, which is rare and expensive'],
+  ['Extreme temperatures and pressures are needed to fuse nuclei', 'Earth’s oceans contain almost no hydrogen isotopes for fusion fuel', 'Fusing light nuclei releases far less energy per gram than coal', 'Fusion reactors produce long-lived actinide waste like fission'],
   'The fuel must be hotter than the centre of the Sun and held so it does not touch the walls.');
 
 /* ===================== Top-up to ≥5 per point: Physics (added 7 Nov 2026) ===================== */
 MH('P3.2-05', 'A slinky spring is pushed and pulled along its length. Which kind of wave is this, and why?',
-  ['Longitudinal: the coils move back and forth along the direction the wave travels', 'Transverse: the coils move up and down at right angles to the wave', 'Longitudinal: the coils move up and down at right angles to the wave', 'Transverse: the coils move along the direction the wave travels'],
+  ['Longitudinal: coils oscillate parallel to energy transfer', 'Transverse: coils oscillate perpendicular to wave travel', 'Longitudinal: coils oscillate at right angles to the wave', 'Transverse: coils oscillate parallel to wave propagation'],
   'Pushing and pulling along the length makes compressions and rarefactions.');
 M('P3.4-04', 'Which of these shows that waves can transfer <b>information</b>?',
   ['A radio receiving a broadcast', 'A microwave oven heating food', 'Ripples spreading across a pond', 'A sunbed tanning someone’s skin'],
@@ -499,7 +499,7 @@ M('P3.16-04', 'On a ray diagram, what is the <b>normal</b>?',
   ['A line at 90° to the surface where the ray hits', 'A line drawn along the surface of the mirror', 'The path that the reflected ray travels along', 'A line joining the light source to the mirror'],
   'Angles are always measured between the ray and the normal.');
 MH('P3.16-05', 'A ray passes through a rectangular glass block at an angle. How does the ray leaving the block compare with the ray entering it?',
-  ['It is parallel to the entering ray but shifted sideways', 'It travels back the way it came', 'It bends further from the original direction', 'It travels along the surface of the block'],
+  ['Emerges parallel to incident ray, shifted sideways', 'Reflects straight back along the incident path into air', 'Bends even further away from the original ray direction', 'Skims permanently along the lower glass–air boundary'],
   'It bends towards the normal going in and away from the normal by the same amount coming out.');
 M('P3.17-04', 'In the refraction practical with a rectangular block, what should you draw first on the paper?',
   ['The outline of the block and a normal where the ray enters', 'The refracted ray inside the block, using a ruler', 'The angle of refraction, measured with a protractor', 'The critical angle, marked on the far side of the block'],
@@ -569,7 +569,7 @@ M('P7.10-04', 'Which of these is a source of background radiation from the Earth
   ['Rocks such as granite', 'Cosmic rays', 'Medical X-rays', 'Ultraviolet from the Sun'],
   'Some rocks contain radioactive elements, and radon gas seeps out of the ground.');
 MH('P7.10-05', 'Why do airline pilots receive a higher dose of background radiation than most people?',
-  ['They spend a lot of time high up, where there is less atmosphere to absorb cosmic rays', 'The metal in the plane’s body is slightly radioactive and gives them a dose', 'They breathe more radon gas because the air in the cabin is recycled', 'The jet fuel in the wings is radioactive and gives off gamma rays'],
+  ['Thin upper air absorbs fewer cosmic rays at high altitude', 'Aluminium fuselage isotopes emit strong alpha rays in flight', 'Pressurised cabin filters concentrate radon gas tenfold', 'Kerosene aviation fuel undergoes fission inside jet turbines'],
   'The atmosphere absorbs much of the cosmic radiation, so there is more at high altitude.');
 M('P7.12-04', 'A sample contains 1000 unstable nuclei. Its half-life is 2 hours. Roughly how many unstable nuclei are left after 2 hours?',
   ['500', '1000', '250', '0'],
@@ -645,7 +645,7 @@ M('P7.24-03', 'Which nuclei fuse in the Sun?',
 T('P7.24-04', 'In fusion, a large nucleus splits into smaller nuclei.', false,
   'False. That is fission. In fusion, smaller nuclei join to make a larger nucleus.');
 MH('P7.24-05', 'Which statement about the mass in fusion is correct?',
-  ['The mass of the products is slightly less than the mass of the nuclei that fused', 'The mass of the products is more than the mass of the nuclei that fused', 'The mass is exactly the same before and after', 'All the mass is turned into energy'],
+  ['Product mass is slightly smaller; the mass deficit becomes E', 'Total mass of products is slightly greater due to absorbed heat', 'Mass is strictly unchanged down to the tiniest fraction of a u', '100% of the fusing nuclei’s mass converts into pure gamma rays'],
   'A small loss of mass goes with the release of energy.');
 M('P7.25-02', 'Why do stars give out so much light and heat?',
   ['Fusion in their cores releases huge amounts of energy', 'They are burning hydrogen gas in oxygen', 'Fission of uranium in their cores releases energy', 'They reflect light that comes from other, brighter stars'],
@@ -1094,7 +1094,7 @@ M('P1.8-04', 'A velocity–time graph has a horizontal line. What is the acceler
 T('P1.9-04', 'The area under a velocity–time graph gives the acceleration.', false,
   'False. The area gives the distance travelled. The gradient gives the acceleration.');
 M('P1.11-04', 'A goalkeeper catches a fast ball. Which effect does the force from her gloves have?',
-  ['It changes the ball’s speed, slowing it to a stop', 'It changes the ball’s mass', 'It makes the ball heavier', 'It has no effect on the ball'],
+  ['Decelerates the moving ball to rest', 'Reduces the mass of the moving ball', 'Increases gravitational pull on the ball', 'Leaves the ball’s velocity unchanged'],
   'Forces can change speed (including stopping an object), direction or shape.');
 M('P1.12-04', 'Which of these is a <b>contact</b> force?',
   ['Friction', 'Gravitational force', 'Electrostatic force', 'Magnetic force'],
@@ -1119,7 +1119,7 @@ M('P2.14-04', 'What are the units of current, charge and time?',
   ['Amperes, coulombs and seconds', 'Volts, joules and seconds', 'Amperes, joules and minutes', 'Ohms, coulombs and seconds'],
   'Current (A) = charge (C) ÷ time (s).');
 M('P2.16-04', 'Why are copper wires used for electrical cables?',
-  ['Copper has many free electrons, so it conducts electricity well', 'Copper is a poor conductor, so it is safe to touch', 'Copper contains ions that carry the current', 'Copper is magnetic'],
+  ['Abundant delocalised electrons make copper a good conductor', 'High electrical resistance stops copper wires overheating', 'Mobile positive copper ions flow along the wire to carry charge', 'Strong ferromagnetism pulls current smoothly along copper cable'],
   'Free (delocalised) electrons make metals like copper good conductors.');
 MH('P2.20-04', 'A 6 V battery and a 12 V battery each push 1 C of charge round a circuit. Which statement is correct?',
   ['The 12 V battery gives each coulomb twice as much energy', 'Both give the same energy to each coulomb', 'The 6 V battery gives more energy to each coulomb', 'Voltage has nothing to do with energy'],
@@ -1146,7 +1146,7 @@ M('P3.15-05', 'In what unit are the angles of incidence and reflection measured?
   ['Degrees (°)', 'Metres (m)', 'Hertz (Hz)', 'Newtons (N)'],
   'Angles are measured from the normal with a protractor.');
 M('P7.13-05', 'A half-life is given as “8”. Which unit could it be in?',
-  ['Days (any unit of time)', 'Becquerels', 'Counts', 'Metres'],
+  ['Days', 'Becquerels', 'Sieverts', 'Joules'],
   'Half-life is a time: seconds, minutes, hours, days or years. Activity is measured in becquerels.');
 
 /* ===================== PHYSICS 4 Energy resources and energy transfers (added 7 Nov 2026) ===================== */
@@ -1154,7 +1154,7 @@ M('P4.2-01', 'A stretched spring stores energy in which store?',
   ['Elastic potential', 'Gravitational potential', 'Chemical', 'Nuclear'],
   'Elastic stores fill when objects are stretched, squashed or bent.');
 M('P4.2-02', 'A battery-powered torch is switched on. What is the main energy transfer?',
-  ['Chemical store → (electrically) → light and thermal energy', 'Kinetic store → (mechanically) → chemical store', 'Nuclear store → (by heating) → kinetic store', 'Thermal store → (by radiation) → chemical store'],
+  ['Chemical store → electrical work → light + thermal', 'Kinetic store → mechanical work → chemical + light', 'Nuclear store → radiation pathway → kinetic + sound', 'Thermal store → heating pathway → chemical + light'],
   'The battery\'s chemical store empties.');
 M('P4.2-03', 'Food and fuels are examples of which energy store?',
   ['Chemical', 'Thermal', 'Kinetic', 'Magnetic'],
@@ -1228,7 +1228,7 @@ M('P4.8-02', 'Which surface is the best <b>reflector</b> of infrared radiation?'
 T('P4.8-03', 'A cooler object emits more infrared radiation than a hotter identical object.', false,
   'False. Emission increases with temperature, so the hotter object emits more.');
 MH('P4.8-04', 'An object stays at a constant temperature. What must be true?',
-  ['It absorbs radiation at the same rate as it emits it', 'It emits no radiation at all', 'It absorbs no radiation at all', 'It emits more radiation than it absorbs'],
+  ['Absorbs and emits radiation at equal rates', 'Neither absorbs nor emits thermal radiation', 'Emits thermal radiation faster than it absorbs', 'Reflects 100% of incident radiation without emitting'],
   'If it emitted more than it absorbed, it would cool down.');
 M('P4.9-01', 'In the Leslie cube experiment, what is measured to compare the surfaces?',
   ['The infrared radiation emitted by each face, using a detector at the same distance', 'The mass of each face of the cube, using an electronic balance on each side', 'The colour change of the water inside the cube after it has been heated up', 'The time taken for the water inside the cube to boil with each face facing up'],
@@ -1269,7 +1269,7 @@ M('P4.12-01', 'A person does 500 J of work lifting a box. How much energy is tra
 T('P4.12-02', 'Work done against friction transfers energy to thermal stores.', true,
   'True. Rubbing surfaces warm up.');
 M('P4.12-03', 'When a car brakes, work is done by friction. Where does the kinetic energy go?',
-  ['To thermal stores of the brakes and surroundings', 'To the chemical store of the fuel', 'To the gravitational store of the car', 'It disappears completely'],
+  ['Transferred to thermal stores of brake discs and air', 'Converted back into chemical energy inside the fuel tank', 'Stored as gravitational potential energy in the tyres', 'Destroyed completely by friction between pads and discs'],
   'The brakes get hot.');
 MH('P4.12-04', 'A 2 N friction force acts on a sliding block for 5 m. How much does the thermal store increase by?',
   ['10 J', '2.5 J', '7 J', '0.4 J'],
@@ -1304,9 +1304,9 @@ M('P4.15-04', 'A roller coaster car rolls down a slope. Why is it slower at the 
 M('P4.16-01', 'What is power?',
   ['The rate of transfer of energy', 'The total energy transferred', 'The force on an object', 'The energy stored in a battery'],
   'Power = energy transferred ÷ time.');
-M('P4.16-02', 'What is the unit of power?',
-  ['Watt (W)', 'Joule (J)', 'Newton (N)', 'Ampere (A)'],
-  '1 W = 1 J/s.');
+M('P4.16-02', 'One joule of energy transferred per second is equal to one…',
+  ['Watt (W)', 'Newton (N)', 'Volt (V)', 'Coulomb (C)'],
+  'Power is rate of energy transfer, so 1 W = 1 J/s.');
 T('P4.16-03', 'A more powerful motor transfers energy faster.', true,
   'True. Power is the rate of energy transfer.');
 MH('P4.16-04', 'Two students run up the same stairs. They have the same mass, but A takes less time. What is true?',
@@ -1356,7 +1356,7 @@ M('P5.5-02', 'A 600 N person stands on 0.03 m² of floor. What pressure do they 
 T('P5.5-03', 'Snowshoes reduce the pressure on snow by reducing the area in contact.', false,
   'False. They increase the area, so the same force gives a lower pressure.');
 MH('P5.5-04', 'Why does a sharp knife cut better than a blunt one?',
-  ['The same force acts on a smaller area, giving a greater pressure', 'A sharp knife exerts a larger force', 'A sharp knife has a larger area of contact', 'The pressure is the same; only the force changes'],
+  ['Same force over a tiny edge area creates much higher pressure', 'Sharpening the blade multiplies the downward hand force tenfold', 'A sharp edge has a wider contact area that spreads out force', 'Sharp steel has lower friction, while pressure stays identical'],
   'p = F ÷ A: smaller A means larger p.');
 M('P5.6-01', 'In a liquid at rest, in which directions does the pressure at a point act?',
   ['Equally in all directions', 'Only downwards, with depth', 'Only upwards, on objects', 'Only sideways, on the walls'],
@@ -1367,7 +1367,7 @@ M('P5.6-03', 'Holes are made at the same depth on different sides of a water bot
   ['They all spurt out equally far', 'Only the jet on one side comes out', 'The upward-facing jet is strongest', 'No water comes out of the side holes'],
   'Pressure at the same depth acts equally in all directions.');
 MH('P5.6-04', 'Why is the wall of a dam much thicker at the bottom?',
-  ['Pressure increases with depth and pushes sideways on the wall', 'The water at the bottom is less dense', 'The pressure only acts downwards on the base', 'The air pressure is greater at the bottom'],
+  ['Pressure rises with depth, pushing harder near the base', 'Water density doubles near the bottom of a deep reservoir lake', 'Liquid pressure acts solely downwards onto the reservoir floor', 'Atmospheric air pressure is much higher at the foot of the dam'],
   'Pressure at a point acts in all directions, including sideways against the wall.');
 M('P5.7-01', 'What is the equation for the pressure difference in a liquid?',
   ['pressure difference = height × density × g', 'pressure difference = force × area', 'pressure difference = density ÷ height', 'pressure difference = mass × g'],
@@ -1395,7 +1395,7 @@ M('P5.16-01', 'What is the value of absolute zero in °C?',
   ['−273 °C', '0 °C', '−100 °C', '−373 °C'],
   'Absolute zero is 0 K.');
 M('P5.16-02', 'What happens to the particles of a substance at absolute zero?',
-  ['They have the minimum possible kinetic energy', 'They move at their fastest speed', 'They turn into a gas', 'They split into smaller particles'],
+  ['Particles have minimum kinetic energy', 'Particles vibrate at maximum possible speed', 'All substances sublime directly into gas', 'Atomic nuclei split apart into free quarks'],
   'You cannot get any colder.');
 T('P5.16-03', 'Nothing can be cooled below absolute zero.', true,
   'True. The particles cannot have less kinetic energy than at absolute zero.');
@@ -1487,7 +1487,7 @@ M('P6.3-02', 'Which material is magnetically <b>hard</b>?',
 T('P6.3-03', 'Magnetically hard materials are good for making permanent magnets.', true,
   'True. They are hard to magnetise but keep their magnetism.');
 MH('P6.3-04', 'A scrapyard crane uses an electromagnet. Why would a steel core be a poor choice?',
-  ['Steel stays magnetised, so the scrap would not drop when the current is off', 'Steel cannot be magnetised by an electric current flowing round it', 'Steel is far too light to lift the heavy scrap off the ground', 'Steel conducts heat too well and would melt the coil of the crane'],
+  ['Hard steel stays magnetised so scrap will not drop off', 'Steel cannot be magnetised at all inside a current-carrying coil', 'Steel has lower density than soft iron so cranes would tip over', 'Steel melts rapidly from eddy currents at low d.c. voltages'],
   'A soft iron core loses its magnetism when the current is switched off.');
 M('P6.4-01', 'Which way do magnetic field lines point outside a magnet?',
   ['From north to south', 'From south to north', 'Round in circles', 'Away from both poles'],
@@ -1501,7 +1501,7 @@ MH('P6.4-04', 'What does a magnetic field line show?',
   ['The direction of the force on a north pole placed at that point', 'The path that an electron always follows near a magnet', 'The direction of the force on a south pole at that point', 'The places where the magnet is hottest and most active'],
   'Arrows go from N to S.');
 M('P6.5-01', 'A steel paperclip hangs from a magnet and attracts another paperclip. Why?',
-  ['The first paperclip has become an induced magnet', 'The paperclips are permanent magnets', 'Static charge holds them together', 'The magnet repels the second paperclip'],
+  ['Magnetic induction turns the first clip into a magnet', 'All steel paperclips are manufactured as permanent bar magnets', 'Friction transfers electrostatic charge between the two clips', 'Electric current flows from the bar magnet through both clips'],
   'Magnetism is induced in magnetic materials in a field.');
 T('P6.5-02', 'An induced magnet always attracts the permanent magnet that induced it.', true,
   'True. The near end of the induced magnet becomes the opposite pole.');
@@ -1520,7 +1520,7 @@ M('P6.6-02', 'Two bar magnets are placed with their north poles facing. What is 
 T('P6.6-03', 'Iron filings show both the shape and the direction of a magnetic field.', false,
   'False. They show the shape only; a plotting compass is needed for the direction.');
 MH('P6.6-04', 'Why does a plotting compass point along a field line?',
-  ['It is a small magnet, so its north pole is pushed along the field direction', 'It is attracted to the iron filings that lie along each field line', 'It always points to the Earth\'s north pole, whatever is nearby', 'It is made of copper, which lines up with any electric current'],
+  ['Its tiny magnet needle experiences torque aligning N with the field', 'Unmagnetised brass needles are pulled towards iron filings nearby', 'Compass needles lock solely onto geographic North regardless of magnets', 'Air currents around bar magnets blow the light pointer into line'],
   'Away from strong magnets, it lines up with the Earth\'s field.');
 M('P6.7-01', 'How can two bar magnets produce a uniform field?',
   ['Place a north pole facing a south pole, close and parallel', 'Place two north poles facing each other, close together', 'Place the magnets end to end so that they are touching', 'Place the magnets at right angles to each other, apart'],
@@ -1542,7 +1542,7 @@ M('P6.8-02', 'What shape is the magnetic field around a long straight wire carry
 T('P6.8-03', 'Reversing the current in a wire does not change the direction of its magnetic field.', false,
   'False. Reversing the current reverses the field.');
 MH('P6.8-04', 'How can the magnetic field of a coil of wire (solenoid) be made stronger?',
-  ['More turns, more current, or a soft iron core', 'Fewer turns and less current', 'Using a plastic core', 'Making the wire shorter and thinner'],
+  ['Add more turns, raise current or insert a soft iron core', 'Use fewer wire turns, lower current and widen the coil', 'Insert a solid perspex rod or copper core inside the coil', 'Replace insulated copper wire with shorter nichrome wire'],
   'This is how an electromagnet works.');
 M('P6.12-01', 'Why is there a force on a current-carrying wire in a magnetic field?',
   ['The wire\'s own magnetic field interacts with the magnet\'s field', 'The magnet attracts the copper atoms inside the wire', 'The current in the wire heats the magnet and it expands', 'The electrons are repelled by the north pole of the magnet'],
@@ -1556,7 +1556,7 @@ M('P6.12-03', 'What does the split-ring commutator in a d.c. motor do?',
 T('P6.12-04', 'A wire carrying a current parallel to a magnetic field feels the maximum force.', false,
   'False. The force is greatest when the current is perpendicular to the field, and zero when parallel.');
 MH('P6.12-05', 'How could you make a d.c. motor spin faster?',
-  ['Increase the current or use a stronger magnet', 'Reverse the direction of the current', 'Use fewer turns on the coil', 'Remove the commutator'],
+  ['Increase current, add coil turns or use stronger magnets', 'Reverse battery polarity while halving the coil current', 'Remove the split-ring commutator and use fewer wire turns', 'Replace the permanent magnets with unmagnetised copper blocks'],
   'Reversing the current only changes the direction.');
 M('P6.13-01', 'In the left-hand rule, what does the first finger represent?',
   ['The magnetic field (N to S)', 'The conventional current', 'The force (the motion)', 'The voltage of the supply'],
@@ -1589,7 +1589,7 @@ M('P6.15-02', 'A magnet is pushed into a coil connected to a meter. Which change
 T('P6.15-03', 'Pulling a magnet out of a coil induces a voltage in the opposite direction to pushing it in.', true,
   'True. Reversing the direction of motion of the magnet reverses the direction of the induced voltage (and current).');
 MH('P6.15-04', 'A magnet rests inside a coil. Why does the meter read zero?',
-  ['The magnetic field through the coil is not changing', 'The magnet has lost its magnetism', 'The coil has too many turns', 'The meter is in parallel with the coil'],
+  ['Magnetic field lines are not cutting across the coil', 'Copper wire shields the meter from stationary magnets', 'Too many turns on the coil cancel out the induced e.m.f.', 'Stationary magnets lose their field inside a solenoid'],
   'Induction needs movement or a changing field.');
 M('P6.16-01', 'In a simple generator, what is rotated to produce electricity?',
   ['A coil in a magnetic field (or a magnet in a coil)', 'A battery connected in a closed circuit', 'A magnet held still inside a coil', 'A soft iron core inside a coil carrying current'],
@@ -1616,7 +1616,7 @@ MH('P8.2-04', 'Which list is in order of size, smallest first?',
   ['Planet, solar system, galaxy, universe', 'Solar system, planet, galaxy, universe', 'Galaxy, solar system, planet, universe', 'Planet, galaxy, solar system, universe'],
   'Galaxies contain billions of stars, many with their own planets.');
 M('P8.3-01', 'Why does an astronaut weigh less on the Moon than on Earth?',
-  ['The Moon\'s gravitational field strength is lower', 'The astronaut\'s mass is smaller there', 'There is no air on the Moon', 'The Moon is further from the Sun'],
+  ['Gravitational field strength g is smaller on the Moon', 'The astronaut’s mass in kilograms drops on the Moon', 'Lack of atmospheric pressure stops air pushing downwards', 'Greater distance from the Sun weakens solar gravity'],
   'Mass stays the same; weight = m × g changes.');
 M('P8.3-02', 'A 60 kg astronaut is on the Moon (g = 1.6 N/kg). What is their weight?',
   ['96 N', '60 N', '600 N', '37.5 N'],
@@ -1646,7 +1646,7 @@ M('P8.5-02', 'Where does a comet travel fastest?',
 T('P8.5-03', 'Comets orbit planets, while moons orbit the Sun.', false,
   'False. Moons orbit planets; planets and comets orbit the Sun.');
 MH('P8.5-04', 'How does a planet\'s orbit differ from a comet\'s?',
-  ['A planet\'s orbit is nearly circular; a comet\'s is very elliptical', 'A planet orbits the Earth; a comet orbits the Sun', 'A planet\'s orbit is elliptical; a comet\'s is circular', 'They are exactly the same shape'],
+  ['Planets have near-circular orbits; comets have elliptical ones', 'Planets orbit the Earth; icy comets orbit only the outer gas giants', 'Planets follow steep ellipses; comets travel in perfect circles', 'Both follow identical circular paths at constant orbital speed'],
   'A comet\'s distance from the Sun changes greatly.');
 M('P8.6-01', 'Which equation links orbital speed, orbital radius and time period?',
   ['v = 2πr ÷ T', 'v = T ÷ 2πr', 'v = 2πT ÷ r', 'v = r ÷ T'],
@@ -1703,3 +1703,65 @@ T('P8.10-03', 'A massive star becomes a white dwarf before it explodes as a supe
 MH('P8.10-04', 'Which sequence is for a star much more massive than the Sun?',
   ['Nebula → main sequence → red supergiant → supernova → neutron star or black hole', 'Nebula → main sequence → red giant → white dwarf, with no supernova at the end', 'Nebula → red supergiant → main sequence → white dwarf → nebula again', 'Main sequence → nebula → supernova → red giant → white dwarf → black hole'],
   'Sun-sized stars end as white dwarfs instead.');
+
+/* ---- Diagnostic MCQ batch (BEST / Taber RSC / IOP Spark / Edexcel MS traps) ---- */
+MH('P1.14-06', 'A skydiver falls vertically at a constant terminal velocity of 50 m/s. Her weight is 700 N. What is the resultant force on her?',
+  ['0 N, because upward air drag balances her 700 N weight', '700 N downwards, because she is moving rapidly towards the ground', 'Greater than 700 N downwards, otherwise she would hang stationary', '700 N upwards, because the parachute is pulling her back up'],
+  'Constant velocity (zero acceleration) ALWAYS means resultant force = 0 N, however fast the object is moving.');
+MH('P1.16-06', 'A ball is thrown vertically upwards into the air (ignore air resistance). At the exact instant it reaches its highest point, what are its velocity and resultant force?',
+  ['Velocity is zero; resultant force is its weight downwards', 'Velocity is zero; resultant force is also zero for an instant', 'Velocity is downwards; resultant force is still upwards from the throw', 'Velocity is zero; upward throw force balances downward gravity'],
+  'At the peak v = 0 m/s momentarily, but gravity never switches off — resultant force is still weight mg downwards (accelerating it down at g).');
+MH('P2.6-06', 'Why does a cell supply direct current (d.c.) whereas UK mains sockets supply alternating current (a.c.)?',
+  ['A cell drives charge one way; mains voltage reverses direction repeatedly', 'A cell supplies constant power; mains current gets used up in appliances', 'A cell pushes positive protons; mains electricity pushes negative electrons', 'A cell works only in series circuits; mains works only in parallel circuits'],
+  'Direct current (d.c.) flows in one direction only; alternating current (a.c.) continuously changes direction (50 Hz in the UK).');
+MH('P2.7-06', 'Two identical 12 V lamps are connected in parallel across a 12 V battery. A third identical lamp is connected in parallel with them. What happens to the first two lamps and battery current?',
+  ['First two lamps stay at normal brightness; current from the battery increases', 'All three lamps become dimmer; current from the battery stays the same', 'First two lamps stay at normal brightness; current from the battery is unchanged', 'All three lamps glow brighter; total circuit resistance has increased'],
+  'Each parallel branch still gets the full 12 V (unchanged brightness), and adding another branch draws extra current from the cell!');
+MH('P2.17-06', 'In a series circuit containing a cell, an ammeter, a 10 Ω resistor, a lamp, and a second ammeter back at the cell, the first ammeter reads 0.40 A. What does the second ammeter read?',
+  ['0.40 A, because charge is conserved and cannot be used up by components', 'Less than 0.40 A, because the resistor and lamp consume some current', '0 A, because all the current turns into light and heat in the filament', '0.80 A, because current speeds up once it passes through the lamp'],
+  'Current is the rate of flow of charge, which is conserved all the way round a single loop; energy is transferred, not current.');
+MH('P3.11-09', 'Radio waves from a communications satellite and gamma rays from a distant pulsar travel through empty space towards a space telescope. How do their speeds and frequencies compare?',
+  ['Same speed in a vacuum; gamma rays have a much higher frequency', 'Gamma rays travel much faster AND have a much higher frequency', 'Radio waves travel faster because their long wavelengths meet less drag', 'Same frequency in a vacuum; gamma rays have a longer wavelength'],
+  'All electromagnetic waves travel at the exact same speed (3 × 10⁸ m/s) in a vacuum; gamma rays have the shortest wavelength and highest frequency.');
+MH('P3.16-06', 'A ray of red light passes from air into water at an angle of incidence of 40°. Which quantities change and which stay the same?',
+  ['Speed and wavelength decrease; frequency stays the same', 'Speed and frequency decrease; wavelength stays the same', 'Speed increases towards the normal; wavelength and frequency decrease', 'Frequency increases in denser water; speed and wavelength decrease'],
+  'During refraction into an optically denser medium, wave speed decreases so wavelength decreases (v = fλ) and the ray bends towards the normal; frequency never changes.');
+MH('P4.2-06', 'A weightlifter holds a heavy 100 kg barbell completely stationary 2.0 m above the gym floor for 5 seconds. Ignoring small muscle tremors, how much mechanical work is done on the barbell during those 5 s?',
+  ['0 J, because the barbell moves zero distance while held still', '2000 J, because W = mgh = 100 × 10 × 2.0 while held overhead', '5000 J, because a 1000 N upward force acts for 5.0 seconds', '10 000 J, because muscles keep respiring glucose to hold it up'],
+  'Mechanical work done W = F × d requires distance moved in the direction of the force; d = 0 m while stationary, so 0 J of work is done on the bar.');
+MH('P4.4-05', 'An electric kettle transfers 90 kJ of electrical energy into 72 kJ of thermal energy in the water and 18 kJ warming the room. What happens to that wasted 18 kJ?',
+  ['It dissipates into thermal stores of the kettle and surrounding air', 'It vanishes completely so total energy drops from 90 kJ to 72 kJ', 'It flows back down the neutral wire to be reused at the power station', 'It stays trapped inside the heating element as potential energy'],
+  'Energy is always conserved (72 + 18 = 90 kJ); wasted energy is never destroyed — it dissipates into low-grade thermal stores of the surroundings.');
+MH('P5.7-05', 'A narrow measuring cylinder and a wide swimming pool are both filled with fresh water to the exact same depth of 1.5 m. How does the liquid pressure at the bottom compare?',
+  ['Equal in both: liquid pressure depends on depth and density, not width', 'Much greater in the pool, because the total weight of water is far larger', 'Greater in the narrow cylinder, because the glass walls squeeze the water', 'Zero at the sides of both, because liquid pressure acts downwards only'],
+  'Hydrostatic paradox (p = hρg): pressure at depth h in a liquid of density ρ depends ONLY on h, ρ and g — not on container width or total water weight.');
+MH('P5.16-06', 'A sealed rigid canister of helium gas is cooled from 27 °C (300 K) down to −123 °C (150 K). How do the average kinetic energy of the atoms and gas pressure change?',
+  ['Average kinetic energy halves and gas pressure halves', 'Average kinetic energy drops below zero because temperature is negative', 'Helium atoms shrink to half their size so pressure drops to a quarter', 'Atoms stop moving completely once the temperature passes 0 °C'],
+  'Kelvin temperature is directly proportional to average particle kinetic energy (300 K → 150 K halves KE and halves pressure at constant volume; particles only reach minimum KE at 0 K = −273 °C).');
+MH('P7.12-06', 'A radioactive sample has a half-life of 6 hours and an initial activity of 800 Bq (after subtracting background). A student says: "After 12 hours all the nuclei will have decayed to 0 Bq." Why is he wrong?',
+  ['Each 6 hours halves the remaining nuclei: 800 → 400 → 200 Bq after 12 h', 'Activity drops linearly by 200 Bq every 6 hours, reaching 400 Bq at 12 h', 'Half-life doubles after the first 6 hours, so 400 Bq remains at 18 h', 'Radioactive nuclei stop decaying once half of the sample turns stable'],
+  'Half-life is exponential — after two half-lives (12 h), ½ × ½ = ¼ of the activity remains (200 Bq), NOT zero.');
+MH('P7.15-06', 'Plastic syringes sealed inside an airtight packet are sterilised by exposing them to gamma rays from cobalt-60. Are the syringes safe to touch immediately afterwards?',
+  ['Yes: irradiation kills bacteria without making the syringes radioactive', 'No: gamma rays stick inside the plastic and keep emitting radiation', 'No: wait at least one half-life of cobalt-60 before opening the packet', 'Yes, provided staff wear lead aprons when injecting patients with them'],
+  'Irradiation exposes an object to radiation from an external source — once removed from the beam, no radioactive atoms are on/in the syringes (not contaminated).');
+MH('P8.3-05', 'A rover has a mass of 900 kg on Earth (g = 10 N/kg) and lands on Mars (g = 3.7 N/kg). Which row gives its mass and weight on Mars?',
+  ['Mass = 900 kg; weight = 3330 N', 'Mass = 333 kg; weight = 3330 N', 'Mass = 900 kg; weight = 9000 N', 'Mass = 333 kg; weight = 900 N'],
+  'Mass (amount of matter, 900 kg) does not change with location; weight W = m × g = 900 × 3.7 = 3330 N.');
+MH('P8.4-08', 'Astronauts inside the International Space Station float effortlessly around the cabin. What is the real physics reason?',
+  ['Gravity pulls both station and crew equally in continuous free-fall', 'The space station orbits above the atmosphere where Earth’s gravity drops to zero', 'Centrifugal force from the station’s engines cancels out all gravitational pull', 'The vacuum of space exerts buoyancy that floats objects inside sealed cabins'],
+  'Gravity at ISS altitude is still ~88% of Earth’s surface value — astronauts float because they and the station fall around Earth together!');
+MH('P8.5-06', 'As an icy comet travels along its highly elliptical orbit from far beyond Neptune towards its closest approach to the Sun, what happens to its gravitational potential energy, kinetic energy and speed?',
+  ['GPE decreases, KE increases and orbital speed increases to a maximum', 'GPE increases, KE decreases and orbital speed slows near the Sun', 'Both GPE and KE stay constant because total orbital energy is conserved', 'GPE decreases while speed stays constant, warming the comet’s tail'],
+  'As the Sun’s gravity pulls the comet closer, gravitational potential energy transfers into kinetic energy, so the comet travels fastest closest to the Sun.');
+MH('P8.7-06', 'Star X looks dim red and Star Y looks bright blue-white. Star X actually emits more total light per second than Star Y. How is that possible?',
+  ['Star X has a cooler surface than Y, but is a much larger red giant', 'Star X has a much hotter surface than Y, because red stars burn hotter', 'Star X must be a tiny white dwarf much hotter and denser than Star Y', 'Red light carries more energy per wave than blue light from Star Y'],
+  'Colour tells surface temperature (red = cooler ~3000 K, blue-white = hotter >10 000 K); a cool red star can still have huge luminosity if its surface area is gigantic (red giant/supergiant).');
+MH('P8.9-08', 'After billions of years on the main sequence, our Sun runs out of hydrogen nuclei in its core. What happens next to form a red giant?',
+  ['Core contracts under gravity while outer layers expand and cool', 'Outer layers collapse inwards and heat up from yellow to blue-white', 'The Sun explodes violently as a supernova, leaving a neutron star', 'Fusion stops everywhere at once and the Sun freezes into a black dwarf'],
+  'When core hydrogen runs out, inward gravity is no longer balanced by core fusion pressure: the core contracts and heats while outer layers expand hugely and cool to red.');
+M('P8.9-09', 'Why will the Sun end its life as a dense white dwarf rather than a neutron star or black hole?',
+  ['Its mass is too small to trigger a supernova collapse at the end', 'It contains no helium nuclei capable of fusing into heavier carbon', 'It orbits too close to Earth and Jupiter for its core to collapse', 'All yellow main-sequence stars turn straight into nebulae instead'],
+  'Stellar mass decides fate: Sun-mass stars shed their outer layers to leave a hot, dense white dwarf; only stars much more massive than the Sun undergo a supernova.');
+MH('P8.10-06', 'Gold and uranium atoms are found in rocks on Earth, even though main-sequence fusion in stars only builds elements up to iron. Where were elements heavier than iron formed?',
+  ['During supernova explosions of stars much more massive than the Sun', 'Inside the core of our Sun during its current main-sequence stage', 'By chemical reactions between iron and oxygen in Earth’s molten mantle', 'Inside cooling white dwarfs after low-mass stars shed their outer shells'],
+  'Fusion in massive stars forms nuclei up to iron; elements heavier than iron require the extreme energy input of a supernova explosion, scattering them into space.');

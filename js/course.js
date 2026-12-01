@@ -47,7 +47,7 @@
      indicators, halide/sulfate tests, empirical formulae, fruit, fermenters, fuses, diodes/LDRs/thermistors, transverse/longitudinal).
      Other polymers stay: Single Award 4.46 still asks students to deduce monomer ↔ repeat unit. */
   const DA_ONLY = new Set(['C1.38-05', 'C1.38-07', 'C1.38-d1', 'C1.38-d2', 'C1.39-06', 'C1.39-07', 'B2.3-03', 'P3.14-01', 'P3.14-04', 'P3.23-01', 'P2.4-03', 'P2.4-04', 'P2.9-03', 'P2.9-d1', 'P2.9-d2', 'P2.10-d1',
-    'C2.19-03', 'C2.19-04', 'C2.19-05', 'C2.28-01', 'C2.28-02', 'C2.28-04', 'C2.28-05', 'C2.48-01', 'C2.48-02', 'C2.48-04', 'C2.48-05',
+    'C2.19-03', 'C2.19-04', 'C2.19-05', 'C2.19-08', 'C2.28-01', 'C2.28-02', 'C2.28-04', 'C2.28-05', 'C2.48-01', 'C2.48-02', 'C2.48-04', 'C2.48-05', 'C2.48-09',
     'C4.2-01', 'C4.2-05', 'B2.4-01', 'B3.4-03', 'B3.4-05', 'B5.14-02', 'B5.14-04']);
 
   const KEY = 'cbs.course', UID = 'cbs.questing.uid', GUARD = 'cbs.course.reloaded';
