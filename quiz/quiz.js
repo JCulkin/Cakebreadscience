@@ -176,6 +176,67 @@ function buildQuiz(n, lv = null, calc = true, diag = true) {
   return shuffle(out).sort((a, b) => (a.lv || 1) - (b.lv || 1)).map(inst);   // climbs from level 1 to level 3
 }
 
+/* build a fair Team Quiz: every team gets the exact same difficulty level (and points available) in each round */
+function buildTeamQuiz(nTeams, perTeam, lv = null, calc = true, diag = true) {
+  const totalN = nTeams * perTeam;
+  const levels = (Array.isArray(lv) && lv.length ? lv : [1, 2, 3]).slice().sort((a, b) => a - b);
+  const byLv = {};
+  levels.forEach(l => {
+    byLv[l] = shuffle([...SEL].filter(k => QBY[k]).map(k => shuffle(QBY[k].filter(q => keepQ(q, [l], calc, diag)))).filter(g => g.length));
+  });
+  const avail = l => byLv[l].reduce((s, g) => s + g.length, 0);
+  const maxR = {}; levels.forEach(l => { maxR[l] = Math.floor(avail(l) / nTeams); });
+  // Assign whole rounds across levels fairly (each available level gets a round first, then by remaining capacity)
+  const rCnt = {}; levels.forEach(l => { rCnt[l] = 0; });
+  let assigned = 0;
+  while (assigned < perTeam) {
+    const cands = levels.filter(l => rCnt[l] < maxR[l]);
+    if (!cands.length) break;
+    cands.sort((a, b) => (rCnt[a] - rCnt[b]) || ((avail(b) - rCnt[b] * nTeams) - (avail(a) - rCnt[a] * nTeams)) || (a - b));
+    rCnt[cands[0]]++;
+    assigned++;
+  }
+  const roundLvs = [];
+  levels.forEach(l => { for (let i = 0; i < rCnt[l]; i++) roundLvs.push(l); });
+  const cap = Math.ceil(totalN / 3); let nd = 0;
+  const pickFrom = (groups, count) => {
+    const picked = [];
+    const draw = relaxDiag => {
+      const can = q => relaxDiag || !q.dg || nd < cap;
+      while (picked.length < count && groups.some(g => g.some(can))) {
+        for (const g of groups) {
+          if (picked.length >= count) break;
+          const j = g.map(can).lastIndexOf(true);
+          if (j < 0) continue;
+          const q = g.splice(j, 1)[0];
+          if (q.dg) nd++;
+          picked.push(q);
+        }
+      }
+    };
+    draw(false);
+    if (picked.length < count) draw(true);
+    return shuffle(picked);
+  };
+  const out = [];
+  roundLvs.forEach(l => {
+    pickFrom(byLv[l], nTeams).forEach(q => out.push(inst(q)));
+  });
+  // Rare edge case (tiny pool without enough same-level questions for a full round): fill & equalize points for that round
+  while (out.length < totalN) {
+    const leftovers = shuffle(levels.flatMap(l => byLv[l]).filter(g => g.length));
+    const round = pickFrom(leftovers, Math.min(nTeams, totalN - out.length));
+    if (!round.length) break;
+    const sameLv = round.every(q => (q.lv || 1) === (round[0].lv || 1));
+    round.forEach(q => {
+      const iq = { ...inst(q) };
+      if (!sameLv) iq.teamPts = 100;
+      out.push(iq);
+    });
+  }
+  return out;
+}
+
 /* ---------- "Report this question" ----------
    Reports go to Realtime Database specQuizReports/{pushId}; only admins can read them (reports.html).
    One report per question per page visit, max 10 per visit. If sending fails they wait in localStorage and are retried. */
@@ -394,7 +455,7 @@ $('teamBtn').onclick = () => {
 
 function startTeam(s) {
   SOLO = null;
-  TEAM = { cfg: s, teams: Array.from({ length: s.n }, (_, i) => ({ name: (s.names[i] || '').trim() || TEAM_NAMES[i], col: TEAM_COLS[i], score: 0, right: 0 })), qs: buildQuiz(s.n * s.per, s.lv, s.calc, s.diag), qi: -1 };
+  TEAM = { cfg: s, teams: Array.from({ length: s.n }, (_, i) => ({ name: (s.names[i] || '').trim() || TEAM_NAMES[i], col: TEAM_COLS[i], score: 0, right: 0 })), qs: buildTeamQuiz(s.n, s.per, s.lv, s.calc, s.diag), qi: -1 };
   show('play'); nextTeamQ();
 }
 
@@ -404,8 +465,9 @@ function nextTeamQ() {
   if (TEAM.qi >= TEAM.qs.length) return podium();
   const q = TEAM.qs[TEAM.qi], n = TEAM.teams.length;
   let turn = TEAM.qi % n, steal = false, over = false, timer = null;
+  const qBasePts = q.teamPts || TEAM_PTS[q.lv] || 100;
   const hud = () => {
-    $('hud').innerHTML = `<div class="teamturn" style="--c:${TEAM.teams[turn].col}"><span class="meta">Question ${TEAM.qi + 1} of ${TEAM.qs.length}${` · ${lvLabel(q)}: ${TEAM_PTS[q.lv] || 100} points`}</span><span class="tname">${steal ? 'STEAL! ' : ''}${esc(TEAM.teams[turn].name)}${steal ? ' (half points)' : '’s turn'}</span></div>
+    $('hud').innerHTML = `<div class="teamturn" style="--c:${TEAM.teams[turn].col}"><span class="meta">Question ${TEAM.qi + 1} of ${TEAM.qs.length}${` · ${lvLabel(q)}: ${qBasePts} points`}</span><span class="tname">${steal ? 'STEAL! ' : ''}${esc(TEAM.teams[turn].name)}${steal ? ' (half points)' : '’s turn'}</span></div>
       <div class="board">${TEAM.teams.map((t, i) => `<div class="tscore ${i === turn && !over ? 'now' : ''}" style="--c:${t.col}"><span>${esc(t.name)}</span><b>${t.score}</b></div>`).join('')}</div>`;
   };
   $('stage').innerHTML = `<div class="tbar hidden" id="tbar"><i></i><span></span></div><div id="qbox"></div><div id="fb"></div>
@@ -424,7 +486,7 @@ function nextTeamQ() {
   const ctl = renderQ(q, $('qbox'), ok => { if (over) return; clearInterval(timer); ok ? onRight() : onWrong(false); });
   KEYS = ctl;
   function onRight() {
-    over = true; const base = TEAM_PTS[q.lv] || 100, pts = steal ? base / 2 : base;
+    over = true; const pts = steal ? qBasePts / 2 : qBasePts;
     TEAM.teams[turn].score += pts; TEAM.teams[turn].right++; ctl.stop();
     $('fb').innerHTML = `<div class="fb"><span class="pts">+${pts}</span><b>${esc(TEAM.teams[turn].name)} ${steal ? 'steal it!' : 'got it!'}</b> ${nuc(q.x)}</div>`;
     finish();
@@ -456,7 +518,7 @@ function podium() {
   const ranked = TEAM.teams.slice().sort((a, b) => b.score - a.score), top = ranked[0].score, win = ranked.filter(t => t.score === top);
   $('results').innerHTML = `<div class="card podium"><div class="in">
     <h1>${win.length > 1 ? 'It’s a tie!' : esc(win[0].name) + ' win!'}</h1>
-    <div class="pod">${ranked.map((t, i) => `<div class="pl" style="--c:${t.col};--h:${Math.max(6, top ? t.score / top * 100 : 6)}%"><b>${t.score}</b><div class="col"></div><span>${i + 1}. ${esc(t.name)}</span><span class="small">${t.right} right</span></div>`).join('')}</div>
+    <div class="pod">${ranked.map((t, i) => `<div class="pl" style="--c:${t.col};--h:${Math.max(6, top ? t.score / top * 100 : 6)}"><div class="barbox"><b>${t.score}</b><div class="col"></div></div><span>${i + 1}. ${esc(t.name)}</span><span class="small">${t.right} right</span></div>`).join('')}</div>
     <div style="margin-top:22px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn big green" id="again">Play again</button><button class="btn big alt" id="tomenu">Change content</button></div>
   </div></div>`;
   $('again').onclick = () => startTeam(TEAM.cfg);

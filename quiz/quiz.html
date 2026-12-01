@@ -150,10 +150,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .revise li b{font-family:'Barlow Condensed',sans-serif;font-size:18px;margin-right:6px}
 .revise li .q{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .podium h1{text-align:center}
-.pod{display:flex;justify-content:center;align-items:flex-end;gap:14px;height:340px;margin-top:20px}
-.pl{flex:1;max-width:170px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center}
-.pl .col{width:100%;height:var(--h);background:var(--c);border:2px solid var(--ink)}
-.pl b{font-family:'Barlow Condensed',sans-serif;font-size:36px}
+.pod{display:flex;justify-content:center;align-items:flex-start;gap:14px;margin-top:20px}
+.pl{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pl .barbox{width:100%;height:260px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.pl .col{width:100%;flex:none;height:calc(var(--h) * 2.1px);min-height:12px;background:var(--c);border:2px solid var(--ink)}
+.pl b{font-family:'Barlow Condensed',sans-serif;font-size:36px;line-height:1.1;margin-bottom:4px}
 .pl span{font-weight:700;font-size:18px;margin-top:6px}
 /* report a question */
 .qfoot{margin-top:10px}
