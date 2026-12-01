@@ -56,6 +56,45 @@ L.comps.dq = el => {
   draw(el.dataset.seed ? +el.dataset.seed : undefined);
 };
 
+/* ---------- live same-origin interactive lab embed (strips page chrome so /interactive/* renders natively inside a slide) ---------- */
+L.comps['lab-embed'] = el => {
+  const src = el.dataset.src; if (!src) return;
+  const zoom = parseFloat(el.dataset.zoom || '1.18');
+  el.classList.add('nonav');
+  el.style.cssText += ';width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative';
+  const ifr = document.createElement('iframe');
+  ifr.src = src;
+  ifr.title = el.dataset.title || 'Interactive simulation';
+  ifr.style.cssText = 'width:100%;height:100%;border:0;border-radius:14px;background:transparent;display:block;flex:1;min-height:0';
+  ifr.addEventListener('load', () => {
+    try {
+      const doc = ifr.contentDocument; if (!doc || !doc.head) return;
+      const st = doc.createElement('style');
+      st.textContent = `
+        header, .stripes, main > h1, main > .lede, main > .spec-row, .q-card, #cbs-home-link { display: none !important; }
+        html, body { background: transparent !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; height: 100% !important; }
+        body { zoom: ${zoom}; }
+        main.wrap { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; height: 100% !important; display: flex !important; flex-direction: column !important; }
+        .mode-tabs { margin: 0 0 6px !important; flex: none !important; }
+        section.card { flex: 1 !important; min-height: 0 !important; margin: 0 !important; box-shadow: none !important; overflow: hidden !important; border-width: 3px !important; display: flex !important; flex-direction: column !important; }
+        .card-in { padding: 10px 16px !important; flex: 1 !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; }
+        .pathway-strip { margin-bottom: 10px !important; padding: 7px 12px !important; }
+        .lab-grid { flex: 1 !important; min-height: 0 !important; gap: 16px !important; align-items: stretch !important; }
+        .stage-wrap { height: 365px !important; max-height: 365px !important; }
+        .stage-wrap canvas { height: 100% !important; }
+        .ctrl-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; margin-top: 8px !important; gap: 8px !important; }
+        .ctl { padding: 7px 11px !important; }
+        .btn-row { margin-top: 8px !important; }
+      `;
+      doc.head.appendChild(st);
+      // Trigger resize so canvases inside the interactive re-measure at the zoomed slide dimensions
+      setTimeout(() => { try { ifr.contentWindow.dispatchEvent(new Event('resize')); } catch(e){} }, 60);
+    } catch (e) {}
+  });
+  el.innerHTML = '';
+  el.appendChild(ifr);
+};
+
 /* ---------- "practise these points" links, built from the spec chips on the page ---------- */
 function practise(){
   const chk = $('#check'); if(!chk || $('.practise', chk)) return;
@@ -137,14 +176,10 @@ function deck(){
   });
   const root = document.createElement('div'); root.id = 'deck';
   root.innerHTML = `<div id="stageWrap"><div id="stage"></div></div>
-   <div class="dbar"><button class="v2only" id="dPrevS" title="Previous slide (Shift+←)">⏮ Slide</button><button id="dPrev" title="Back one step (←)">‹ Back</button><span id="dCount"></span><button id="dNext" title="Next step or slide (→, space, click)">Next ›</button><button class="v2only" id="dNextS" title="Next slide, fully revealed (Shift+→)">Next slide ⏭</button><button class="v2only" id="dNoAnim" title="Tap or swipe skips straight to full next slide with no reveal animations">⚡ No anims</button><button class="v2only" id="dAll" title="All slides (G)">▦ All slides</button><button id="dWarmup" title="5 quick recall questions from topics covered before">🔥 Warm-Up</button><button id="dBlack" title="Blank screen (B)">■ Blank</button><button id="dFull" title="F">⛶ Full screen</button><button id="dExit" title="Esc">✕ Exit</button></div>
+   <div class="dbar"><button class="v2only" id="dPrevS" title="Previous slide (Shift+←)">⏮ Slide</button><button id="dPrev" title="Back one step (←)">‹ Back</button><span id="dCount"></span><button id="dNext" title="Next step or slide (→, space, click)">Next ›</button><button class="v2only" id="dNextS" title="Next slide, fully revealed (Shift+→)">Next slide ⏭</button><button class="v2only" id="dAll" title="All slides (G)">▦ All slides</button><button id="dNote" title="Admin-only teacher note (N)">📝 Note</button><button id="dWarmup" title="5 quick recall questions from topics covered before">🔥 Warm-Up</button><button id="dBlack" title="Blank screen (B)">■ Blank</button><button id="dFull" title="F">⛶ Full screen</button><button id="dExit" title="Esc">✕ Exit</button></div>
+   <div id="tNoteBox" class="nonav" role="dialog" aria-label="Teacher note"><div class="tn-hd"><b>🔒 Teacher note (admin only)</b><button id="tNoteClose" type="button">✕</button></div><div id="tNoteBody"></div></div>
    <div id="black"></div><div id="overview"><div class="ovhead"><b>All slides</b><span>Click a slide to jump to it · Esc to close</span><button id="ovClose">✕ Close</button></div><div class="ovgrid"></div></div>`;
   document.body.appendChild(root);
-  if (!$('#cbs-noanim-style')) {
-    const st = document.createElement('style'); st.id = 'cbs-noanim-style';
-    st.textContent = 'body.noanim #stage *,body.noanim #stage *::before,body.noanim #stage *::after{transition:none!important;animation:none!important}#dNoAnim.on{background:#facc15;color:#111;border-color:#111}';
-    document.head.appendChild(st);
-  }
   const stage = $('#stage');
   const slides = $$('section.ps', src);
   stage.innerHTML = slides.map((s,i) => `<section class="ps ${s.className.replace('ps','')}" ${s.hasAttribute('data-nomatch')?'data-nomatch ':''}${s.getAttribute('style')?`style="${s.getAttribute('style')}"`:''}><div class="sbar"></div>${s.innerHTML}<div class="num">${i+1} / ${slides.length}</div></section>`).join('');
@@ -161,20 +196,52 @@ function deck(){
     p.dispatchEvent(new CustomEvent('step', {detail:p.shown}));
   }
   let cur = 0;
-  function show(i){ cur = Math.max(0, Math.min(ps.length-1, i)); ps.forEach((p,j) => p.classList.toggle('cur', j===cur)); apply(ps[cur]); $('#dCount').textContent = (cur+1)+' / '+ps.length; ps[cur].dispatchEvent(new CustomEvent('shown')); }
+  /* Extract & detach admin-only teacher notes from slides so they never appear in slide DOM, overview clones, or projector audits */
+  ps.forEach(p => {
+    const tn = $('aside.t-note', p);
+    if(tn){ p._tnote = tn.innerHTML; tn.remove(); }
+  });
+  const noteBtn = $('#dNote'), noteBox = $('#tNoteBox'), noteBody = $('#tNoteBody');
+  function syncNote(){
+    const tn = ps[cur] && ps[cur]._tnote;
+    noteBtn.classList.toggle('has', !!tn);
+    if(tn && noteBox.classList.contains('on')) noteBody.innerHTML = tn;
+    else if(!tn){ noteBox.classList.remove('on'); noteBtn.classList.remove('on'); }
+  }
+  function toggleNote(){
+    if(!body.classList.contains('is-admin')) return;
+    const tn = ps[cur] && ps[cur]._tnote; if(!tn) return;
+    const open = !noteBox.classList.contains('on');
+    if(open) noteBody.innerHTML = tn;
+    noteBox.classList.toggle('on', open);
+    noteBtn.classList.toggle('on', open);
+  }
+  noteBtn.onclick = toggleNote;
+  $('#tNoteClose').onclick = () => { noteBox.classList.remove('on'); noteBtn.classList.remove('on'); };
+  /* Admin-only launcher briefing card (auto-collected from slide teacher notes) */
+  const noteSlides = ps.map((p, i) => ({ i, h: ($('h2,h1', p)?.textContent || `Slide ${i+1}`).trim(), tn: p._tnote })).filter(x => x.tn);
+  const lwrap = $('.launcher-wrap');
+  if(lwrap && noteSlides.length){
+    lwrap.insertAdjacentHTML('beforeend', `<details class="t-launch-notes"><summary>🔒 Teacher notes &amp; deeper explanations (${noteSlides.length} slide${noteSlides.length>1?'s':''} — admin only)</summary>${noteSlides.map(x => `<div class="tn-slide"><div class="tn-slide-h">Slide ${x.i+1} · ${esc(x.h)}</div>${x.tn}</div>`).join('')}</details>`);
+  }
+  (function watchAdmin(){
+    const sp0 = new URLSearchParams(location.search);
+    const localPreview = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') && sp0.get('admin') === '1';
+    if(localPreview){ body.classList.add('is-admin'); return; }
+    const bind = () => {
+      if(window.CBSAuth && typeof CBSAuth.onStatus === 'function'){
+        CBSAuth.onStatus(s => body.classList.toggle('is-admin', !!(s && s.reason === 'admin')));
+        return true;
+      }
+      return false;
+    };
+    if(!bind()){ let tries = 0; const iv = setInterval(() => { if(bind() || ++tries > 40) clearInterval(iv); }, 250); }
+  })();
+  function show(i){ cur = Math.max(0, Math.min(ps.length-1, i)); ps.forEach((p,j) => p.classList.toggle('cur', j===cur)); apply(ps[cur]); $('#dCount').textContent = (cur+1)+' / '+ps.length; syncNote(); ps[cur].dispatchEvent(new CustomEvent('shown')); }
   function next(){ const p = ps[cur]; if(p.shown < p.max){ p.shown++; apply(p); } else show(cur+1); }
   function prev(){ const p = ps[cur]; if(p.shown > 0){ p.shown--; apply(p); } else show(cur-1); }
-  let noAnim = false;
-  try { noAnim = sessionStorage.getItem('cbs.deck.noanim') === '1'; } catch (e) {}
-  function setNoAnim(on) {
-    noAnim = !!on;
-    body.classList.toggle('noanim', noAnim);
-    const nb = $('#dNoAnim'); if (nb) nb.classList.toggle('on', noAnim);
-    try { noAnim ? sessionStorage.setItem('cbs.deck.noanim', '1') : sessionStorage.removeItem('cbs.deck.noanim'); } catch (e) {}
-    if (noAnim && ps[cur]) { ps[cur].shown = ps[cur].max; apply(ps[cur]); }
-  }
   function nextSlide(){ if(cur < ps.length-1){ ps[cur+1].shown = ps[cur+1].max; show(cur+1); } }
-  function prevSlide(fullRev){ if(cur > 0){ ps[cur-1].shown = (fullRev || noAnim) ? ps[cur-1].max : 0; show(cur-1); } }
+  function prevSlide(fullRev){ if(cur > 0){ ps[cur-1].shown = fullRev ? ps[cur-1].max : 0; show(cur-1); } }
   /* overview: grid of every slide, fully revealed; click to jump */
   const ov = $('#overview'), ovGrid = $('.ovgrid', ov); let ovBuilt = false;
   const ovOpen = () => ov.classList.contains('on');
@@ -206,8 +273,7 @@ function deck(){
   const pb = document.createElement('button'); pb.className='pbtn'; pb.textContent='▶ Present'; pb.title='Projector mode'; pb.onclick=enter; document.body.appendChild(pb);
   const hb = $('#hdrPresent'); if(hb) hb.onclick = enter;
   $('#dNext').onclick = next; $('#dPrev').onclick = prev;
-  $('#dNextS').onclick = nextSlide; $('#dPrevS').onclick = () => prevSlide(false); $('#dNoAnim').onclick = () => setNoAnim(!noAnim); $('#dAll').onclick = () => ovOpen() ? ovClose() : overview(); $('#ovClose').onclick = ovClose; $('#dExit').onclick = exit; $('#dFull').onclick = full;
-  if (noAnim) setNoAnim(true);
+  $('#dNextS').onclick = nextSlide; $('#dPrevS').onclick = () => prevSlide(false); $('#dAll').onclick = () => ovOpen() ? ovClose() : overview(); $('#ovClose').onclick = ovClose; $('#dExit').onclick = exit; $('#dFull').onclick = full;
   $('#dWarmup').onclick = () => {
     const ex = body.dataset.topic ? '&exclude=' + encodeURIComponent(body.dataset.topic.replace(/^[a-z]/i, c => c.toUpperCase()).replace('/', '')) : '';
     window.open('/quiz/quiz.html?warmup=1' + ex, '_blank');
@@ -218,9 +284,7 @@ function deck(){
     if(Date.now() - lastTouchNav < 450) return;
     if(e.target.closest('button,input,select,a,canvas,.nonav')) return;
     const r = stage.getBoundingClientRect();
-    const goBack = e.clientX < r.left + r.width/4;
-    if (noAnim) { goBack ? prevSlide(true) : nextSlide(); }
-    else { goBack ? prev() : next(); }
+    if(e.clientX < r.left + r.width/4) prev(); else next();
   });
   addEventListener('keydown', e => {
     if(!isP() || e.target.closest('textarea,input')) return;
@@ -229,9 +293,10 @@ function deck(){
     if(v2 && e.shiftKey && e.key==='ArrowRight'){ e.preventDefault(); nextSlide(); }
     else if(v2 && e.shiftKey && e.key==='ArrowLeft'){ e.preventDefault(); prevSlide(false); }
     else if(v2 && (e.key==='g'||e.key==='G')){ e.preventDefault(); overview(); }
-    else if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); noAnim ? nextSlide() : next(); }
-    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); noAnim ? prevSlide(true) : prev(); }
-    else if(e.key==='Escape') exit();
+    else if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); next(); }
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); prev(); }
+    else if(e.key==='Escape'){ if(noteBox.classList.contains('on')){ noteBox.classList.remove('on'); noteBtn.classList.remove('on'); } else exit(); }
+    else if(e.key==='n'||e.key==='N') toggleNote();
     else if(e.key==='f'||e.key==='F') full();
     else if(e.key==='b'||e.key==='B'||e.key==='.') blk.classList.toggle('on');
     else if(e.key==='Home') show(0); else if(e.key==='End') show(ps.length-1);

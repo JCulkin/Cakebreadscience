@@ -205,11 +205,11 @@
               "code": "1a",
               "title": "States of matter",
               "spec": "1.1–1.4",
-              "status": "draft",
+              "status": "checked",
               "split": true,
               "draftUpdated": "2026-12-01",
               "versions": [
-                "2026-12-01"
+                "2026-12-01-2"
               ],
               "studentStatus": "draft"
             },
