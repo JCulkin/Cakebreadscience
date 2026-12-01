@@ -8,7 +8,7 @@ description: Release checklist for merging staging into main (publishing the sit
 `staging` → `main` or trigger a production deploy, and only when the user says **"release" / "publish to main"**. All other chats
 must stop at `staging` and direct the user to the **MAIN** chat to publish. Each production deploy costs 15 Netlify credits (300 a month,
 renewing on the 29th); previews are free. Versions: major = platform change, minor = new feature, patch = fixes/content.
-Last release: **v6.0.0 "Student Home, Split Lessons, Synthetic Exam Bank & Review Hub"** (30 Nov 2026, PR #8). Next PR: #9.
+Last release: **v6.0.0 "Student Home, Split Lessons, Synthetic Exam Bank & Review Hub"** (30 Nov 2026, PR #8). **Current open staging PR: #9** (`https://deploy-preview-9--cakebreadscience.netlify.app`).
 
 1. `git fetch origin`; list commits since the last release (`git log origin/main..origin/staging`).
 2. **Database paths:** `git diff origin/main..origin/staging | grep -oE "\.ref\(['\`][^'\`]+|collection\(['\"][a-zA-Z]+"` and compare
@@ -27,5 +27,5 @@ Last release: **v6.0.0 "Student Home, Split Lessons, Synthetic Exam Bank & Revie
 10. Wait a minute and confirm the Netlify production deploy for the merge commit is "ready" (Netlify dashboard, or
     `gh api repos/JCulkin/Cakebreadscience/commits/<sha>/statuses`).
 11. Fast-forward staging to main: `git push origin origin/main:refs/heads/staging`; check with `git ls-remote origin main staging`.
-12. Open the next PR (title "Next release (staging → main)", head staging, base main) when new work lands. If a GitHub MCP PR form does not appear for the user, provide the direct compare link: `https://github.com/JCulkin/Cakebreadscience/compare/main...staging?expand=1`.
+12. Open the next PR (title "Next release (staging → main)", head staging, base main) when new work lands. If a GitHub MCP PR form does not appear for the user, provide the direct compare link: `https://github.com/JCulkin/Cakebreadscience/compare/main...staging?expand=1`. **Immediately update the live staging preview URL (`https://deploy-preview-<N>--cakebreadscience.netlify.app`) in `AGENTS.md`, `CLAUDE.md`, and `release.md`** so parallel chats never hand out stale preview links from the closed PR.
 13. Tell the user: version, what's in it, any Firebase rules he must add, what was only tested against the fake Firebase.

@@ -14,6 +14,7 @@ rule changes under "For main" in their doc.
 **Antigravity chats also push to `staging` (and share the local working folder).** Always run `git fetch origin && git pull --rebase --autostash origin staging` before starting/pushing, **check for `<<<<<<<` conflict markers** if autostash reports conflicts, stage only your own files (`git add -- <paths>`), and **always commit and `git push origin staging`** when finished (only the `MAIN` chat merges `staging` → `main`). **Never** run `git checkout -- .`, `git reset --hard`, `git clean`, or whole-repo `git add -A`. Before regenerating a file from a builder in your workspace, check `git log -- <file>` for edits made since your last build, and keep them.
 Never commit past-paper questions, mark schemes or their images: this repo is public (see notes-shared).
 The exam question bank tool (notes-exams.md) is local-only and never works in this repo.
+**Live staging preview URL (ALWAYS use this — never reuse an older PR number from chat history):** `https://deploy-preview-9--cakebreadscience.netlify.app` (PR #9 is open; PR #8 is closed/stale).
 **Real agent limitations:** Agents cannot read/write live Firebase (Firestore/RTDB require admin Google login — build safe admin UI tools or give exact Firebase Console rules instead). Local Windows has no Playwright installed (GitHub Actions `Site checks` runs Playwright once per push to `staging`/`main`; state honestly what ran locally vs CI).
 
 ## Current top-level folder structure & chat ownership (post-v6)
