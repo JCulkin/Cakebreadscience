@@ -639,35 +639,35 @@ C['membrane-lab'] = el => {
       <button type="button" class="ml-pause" style="${bSt};margin-left:auto;background:#111;color:#fff">❚❚ Pause</button>
       <button type="button" class="ml-rst" style="${bSt};background:#005e22;border-color:#005e22;color:#fff">Reset</button>
     </div>
-    <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:8px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?280:260}px;display:flex;flex-direction:column">
+    <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:10px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?460:260}px;display:flex;flex-direction:column">
       <div style="position:relative;flex:1;min-height:0;display:flex">
         <canvas class="ml-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:720/340'}"></canvas>
-        <div class="ml-hud" style="position:absolute;left:50%;bottom:${deck?12:8}px;transform:translateX(-50%);width:${deck?'min(500px,46%)':'min(310px,78%)'};background:rgba(255,255,255,.95);border:${deck?2.5:1.5}px solid #111;border-radius:9px;padding:${deck?'5px 10px 7px':'4px 8px 6px'};box-shadow:0 3px 10px rgba(0,0,0,.14);pointer-events:none">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:${deck?28:12.5}px;line-height:1.05;margin-bottom:${deck?5:4}px">
+        <div class="ml-hud" style="position:absolute;left:50%;bottom:${deck?10:8}px;transform:translateX(-50%);width:${deck?'min(450px,42%)':'min(310px,78%)'};background:rgba(255,255,255,.94);border:${deck?2.5:1.5}px solid #111;border-radius:9px;padding:${deck?'4px 12px 6px':'4px 8px 6px'};box-shadow:0 3px 10px rgba(0,0,0,.14);pointer-events:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:${deck?28:12.5}px;line-height:1.05;margin-bottom:${deck?4:4}px">
             <span style="color:#1e293b"><span class="ml-ll">Water L</span>: <b class="ml-cl">0</b></span>
             <b class="ml-net" style="color:#005e22;font-size:${deck?28:15}px">→</b>
             <span style="color:#1e293b"><b class="ml-cr">0</b> :<span class="ml-rl">R</span></span>
           </div>
-          <div style="position:relative;height:${deck?16:11}px;border-radius:99px;overflow:hidden;background:#e2e8f0;border:1.5px solid #111;display:flex">
+          <div style="position:relative;height:${deck?14:11}px;border-radius:99px;overflow:hidden;background:#e2e8f0;border:1.5px solid #111;display:flex">
             <div class="ml-bar-l" style="height:100%;width:50%;background:#2563eb;transition:width .25s ease"></div>
             <div class="ml-bar-r" style="height:100%;flex:1;background:#93c5fd;transition:background .2s"></div>
             <span style="position:absolute;left:50%;top:0;bottom:0;width:2.5px;transform:translateX(-50%);background:#111;opacity:.85" title="50 / 50 balance"></span>
           </div>
         </div>
       </div>
-      <div class="ml-leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;padding:${deck?'6px 12px':'5px 10px'};background:#f5f2ea;border-top:1.5px solid #d4cfc3;font-size:${deck?28:12.5}px;font-weight:700"></div>
+      <div class="ml-leg" style="display:flex;flex-wrap:wrap;gap:6px 16px;padding:${deck?'5px 14px':'5px 10px'};background:#f5f2ea;border-top:1.5px solid #d4cfc3;font-size:${deck?28:12.5}px;font-weight:700"></div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:${deck?10:8}px">
-      <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'5px 12px':'6px 10px'};font-weight:700;font-size:${lblFs}">
-        <span style="display:flex;justify-content:space-between"><span class="ml-gl">Gradient</span><b class="ml-vg" style="color:#005e22">High</b></span>
-        <input class="ml-rg" type="range" min="0" max="10" step="1" value="8" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:3px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:${deck?12:8}px;flex:none">
+      <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:8px;padding:${deck?'7px 14px':'6px 10px'};font-weight:700;font-size:${lblFs};${deck?'display:flex;align-items:center;gap:12px':''}">
+        <span style="display:flex;justify-content:space-between;${deck?'gap:8px;white-space:nowrap;flex:none':''}"><span class="ml-gl">Gradient</span><b class="ml-vg" style="color:#005e22">High</b></span>
+        <input class="ml-rg" type="range" min="0" max="10" step="1" value="8" style="width:100%;accent-color:#005e22;cursor:pointer;${deck?'flex:1;margin:0':'margin-top:3px'}">
       </label>
-      <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'5px 12px':'6px 10px'};font-weight:700;font-size:${lblFs}">
-        <span style="display:flex;justify-content:space-between">Temp <b class="ml-vt" style="color:#005e22">25 °C</b></span>
-        <input class="ml-rt" type="range" min="5" max="55" step="5" value="25" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:3px">
+      <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:8px;padding:${deck?'7px 14px':'6px 10px'};font-weight:700;font-size:${lblFs};${deck?'display:flex;align-items:center;gap:12px':''}">
+        <span style="display:flex;justify-content:space-between;${deck?'gap:8px;white-space:nowrap;flex:none':''}">Temp <b class="ml-vt" style="color:#005e22">25 °C</b></span>
+        <input class="ml-rt" type="range" min="5" max="55" step="5" value="25" style="width:100%;accent-color:#005e22;cursor:pointer;${deck?'flex:1;margin:0':'margin-top:3px'}">
       </label>
     </div>
-    <div class="ml-st" style="padding:${deck?'8px 14px':'7px 11px'};border-radius:7px;border-left:5px solid #2e7d32;background:#eef7f1;font-size:${deck?28:13.5}px;line-height:1.25"></div>`;
+    ${deck ? '' : '<div class="ml-st" style="padding:7px 11px;border-radius:7px;border-left:5px solid #2e7d32;background:#eef7f1;font-size:13.5px;line-height:1.25"></div>'}`;
 
   const cv = $('.ml-cv', el), ctx = cv.getContext('2d');
   const rg = $('.ml-rg', el), rt = $('.ml-rt', el), gl = $('.ml-gl', el), vg = $('.ml-vg', el), vt = $('.ml-vt', el);
@@ -744,18 +744,24 @@ C['membrane-lab'] = el => {
     if (proc === 'osmosis') {
       barL.style.background = '#2563eb'; barR.style.background = '#bfdbfe';
       net.textContent = nL>nR+2?'→':nR>nL+2?'←':'⇌';
-      stBox.style.borderLeftColor='#2e7d32'; stBox.style.background='#eef7f1';
-      stBox.innerHTML = '<b>Osmosis (water only):</b> Small water molecules cross the partially permeable membrane from dilute → concentrated. Large sugar molecules cannot pass.';
+      if (stBox) {
+        stBox.style.borderLeftColor='#2e7d32'; stBox.style.background='#eef7f1';
+        stBox.innerHTML = '<b>Osmosis (water only):</b> Small water molecules cross the partially permeable membrane from dilute → concentrated. Large sugar molecules cannot pass.';
+      }
     } else if (proc === 'diffusion') {
       barL.style.background = '#dc2626'; barR.style.background = '#fecaca';
       net.textContent = nL>nR+2?'→':nR>nL+2?'←':'⇌';
-      stBox.style.borderLeftColor='#1f6e8c'; stBox.style.background='#eef6f9';
-      stBox.innerHTML = nL>nR+2 ? '<b>Passive diffusion:</b> Random motion moves particles down the concentration gradient (high → low). No ATP needed.' : '<b>Dynamic equilibrium:</b> Equal concentration on both sides — particles still move randomly with zero net flow.';
+      if (stBox) {
+        stBox.style.borderLeftColor='#1f6e8c'; stBox.style.background='#eef6f9';
+        stBox.innerHTML = nL>nR+2 ? '<b>Passive diffusion:</b> Random motion moves particles down the concentration gradient (high → low). No ATP needed.' : '<b>Dynamic equilibrium:</b> Equal concentration on both sides — particles still move randomly with zero net flow.';
+      }
     } else {
       barL.style.background = '#d8b4fe'; barR.style.background = '#7e22ce';
       net.textContent = atpOn ? '→ ⚡' : '✕';
-      stBox.style.borderLeftColor = atpOn?'#c0611b':'#c62828'; stBox.style.background = atpOn?'#fff5eb':'#fdecea';
-      stBox.innerHTML = atpOn ? '<b>Active transport:</b> Carrier protein pumps ions <b>against</b> the gradient (low → high) using ATP from respiration.' : '<b>No ATP (respiration stopped):</b> Active transport halts immediately — unlike passive diffusion and osmosis.';
+      if (stBox) {
+        stBox.style.borderLeftColor = atpOn?'#c0611b':'#c62828'; stBox.style.background = atpOn?'#fff5eb':'#fdecea';
+        stBox.innerHTML = atpOn ? '<b>Active transport:</b> Carrier protein pumps ions <b>against</b> the gradient (low → high) using ATP from respiration.' : '<b>No ATP (respiration stopped):</b> Active transport halts immediately — unlike passive diffusion and osmosis.';
+      }
     }
   };
 
