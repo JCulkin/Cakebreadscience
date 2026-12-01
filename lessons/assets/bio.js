@@ -622,9 +622,9 @@ C['membrane-lab'] = el => {
   el.style.cssText += `display:flex;flex-direction:column;gap:${deck?8:7}px;width:100%;height:100%;min-height:0;font-family:Barlow,Arial,sans-serif`;
 
   const bSt = deck
-    ? 'font:700 26px/1.1 Barlow,Arial,sans-serif;padding:6px 14px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
+    ? 'font:700 28px/1.05 Barlow,Arial,sans-serif;padding:6px 14px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
     : 'font:700 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 11px;border:2px solid #111;border-radius:6px;background:#fff;color:#111;cursor:pointer';
-  const lblFs = deck ? '25px' : '13.5px';
+  const lblFs = deck ? '28px' : '13.5px';
 
   el.innerHTML = `
     <div style="display:flex;flex-wrap:wrap;gap:${deck?8:6}px;align-items:center">
@@ -638,13 +638,13 @@ C['membrane-lab'] = el => {
     <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:8px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?280:250}px;display:flex;flex-direction:column">
       <div style="position:relative;flex:1;min-height:0;display:flex">
         <canvas class="ml-cv" style="display:block;width:100%;height:100%;aspect-ratio:720/340"></canvas>
-        <div class="ml-hud" style="position:absolute;right:${deck?12:8}px;bottom:${deck?12:8}px;display:inline-flex;align-items:center;gap:${deck?10:7}px;padding:${deck?'6px 14px':'4px 10px'};background:rgba(255,255,255,.93);border:${deck?2.5:1.5}px solid #111;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.1);pointer-events:none;font-weight:700;font-size:${deck?24:13}px;line-height:1.1">
-          <span style="color:#444"><span class="ml-ll">L</span> <b class="ml-cl" style="color:#111;font-size:${deck?28:15.5}px">0</b></span>
-          <b class="ml-net" style="color:#005e22;font-size:${deck?28:16}px">→</b>
-          <span style="color:#444"><span class="ml-rl">R</span> <b class="ml-cr" style="color:#111;font-size:${deck?28:15.5}px">0</b></span>
+        <div class="ml-hud" style="position:absolute;right:${deck?12:8}px;bottom:${deck?12:8}px;display:inline-flex;align-items:center;gap:${deck?10:7}px;padding:${deck?'6px 14px':'4px 10px'};background:rgba(255,255,255,.93);border:${deck?2.5:1.5}px solid #111;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.1);pointer-events:none;font-weight:700;font-size:${deck?28:13}px;line-height:1.1">
+          <span style="color:#444"><span class="ml-ll">L</span> <b class="ml-cl" style="color:#111;font-size:${deck?30:15.5}px">0</b></span>
+          <b class="ml-net" style="color:#005e22;font-size:${deck?30:16}px">→</b>
+          <span style="color:#444"><span class="ml-rl">R</span> <b class="ml-cr" style="color:#111;font-size:${deck?30:15.5}px">0</b></span>
         </div>
       </div>
-      <div class="ml-leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;padding:${deck?'6px 12px':'5px 10px'};background:#f5f2ea;border-top:1.5px solid #d4cfc3;font-size:${deck?24:12.5}px;font-weight:700"></div>
+      <div class="ml-leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;padding:${deck?'6px 12px':'5px 10px'};background:#f5f2ea;border-top:1.5px solid #d4cfc3;font-size:${deck?28:12.5}px;font-weight:700"></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:${deck?10:8}px">
       <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'5px 12px':'6px 10px'};font-weight:700;font-size:${lblFs}">
@@ -656,7 +656,7 @@ C['membrane-lab'] = el => {
         <input class="ml-rt" type="range" min="5" max="55" step="5" value="25" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:3px">
       </label>
     </div>
-    <div class="ml-st" style="padding:${deck?'8px 14px':'7px 11px'};border-radius:7px;border-left:5px solid #2e7d32;background:#eef7f1;font-size:${deck?24:13.5}px;line-height:1.3"></div>`;
+    <div class="ml-st" style="padding:${deck?'8px 14px':'7px 11px'};border-radius:7px;border-left:5px solid #2e7d32;background:#eef7f1;font-size:${deck?28:13.5}px;line-height:1.25"></div>`;
 
   const cv = $('.ml-cv', el), ctx = cv.getContext('2d');
   const rg = $('.ml-rg', el), rt = $('.ml-rt', el), gl = $('.ml-gl', el), vg = $('.ml-vg', el), vt = $('.ml-vt', el);

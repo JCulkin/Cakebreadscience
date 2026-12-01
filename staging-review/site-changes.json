@@ -8,7 +8,7 @@
       "status": "review",
       "date": "2026-12-01",
       "title": "Interactives & Live Widgets Review Showcase (/interactive/review/)",
-      "summary": "Single-page review showcase listing all 20 standalone interactives (I-01 to I-20) live from catalog.json plus all 20 genuinely interactive lesson widgets (W-01 to W-20, static diagrams excluded) playable inline with subject filters, overlap flags, and short review codes.",
+      "summary": "Single-page review showcase listing all 20 standalone interactives (I-01 to I-20) live from catalog.json plus 18 active interactive lesson widgets (static diagrams & retired W-08/W-09 excluded) playable inline with subject filters, overlap flags, and short review codes.",
       "previewUrl": "/interactive/review/"
     },
     {

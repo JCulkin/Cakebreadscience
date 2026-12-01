@@ -206,8 +206,8 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
   <!-- ══════════════════ PART 2: LIVE INTERACTIVE WIDGETS ══════════════════ -->
   <section id="widgets">
     <div class="sec-head">
-      <h2>Live Interactive Widgets (W-01 to W-20)</h2>
-      <span class="sec-sub">Genuinely interactive <code>data-comp</code> lesson applets only (static diagrams excluded) · refer by <b>W-xx</b> code</span>
+      <h2>Live Interactive Widgets (18 active)</h2>
+      <span class="sec-sub">Genuinely interactive <code>data-comp</code> lesson applets only (static diagrams &amp; retired W-08/W-09 excluded) · refer by <b>W-xx</b> code</span>
     </div>
 
     <!-- BIOLOGY WIDGETS -->
@@ -352,52 +352,11 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
             <div class="w-bar-r">
               <span>C1.1, C1.2</span>
               <a href="/lessons/chemistry/1a/draft/index.html" target="_blank">Notes ↗</a>
+              <a href="/lessons/chemistry/1a/draft/deck.html" target="_blank">Slides ↗</a>
             </div>
           </div>
           <div class="w-stage tall">
             <div class="w-mount" data-lazy-comp="heat-state"></div>
-          </div>
-        </article>
-
-        <article class="w-card" data-subj="chemistry" id="W-08">
-          <div class="w-bar">
-            <div class="w-bar-l">
-              <a class="rcode" href="#W-08">W-08</a>
-              <span class="pill pill-chem">Chemistry 1a</span>
-              <h3>Melting / Boiling Bunsen Beaker</h3>
-              <span class="code-tag">state-change</span>
-              <span class="pill st-flag">Overlap w/ W-07</span>
-            </div>
-            <div class="w-bar-r">
-              <span class="mode-sw" data-remount="sc-slot">
-                <button type="button" class="on" data-mode="melt">Melt</button>
-                <button type="button" data-mode="boil">Boil</button>
-              </span>
-              <a href="/lessons/chemistry/1a/draft/deck.html" target="_blank">Slides ↗</a>
-            </div>
-          </div>
-          <div class="w-stage" id="sc-slot">
-            <div class="w-mount" data-lazy-comp="state-change" data-mode="melt"></div>
-          </div>
-        </article>
-
-        <article class="w-card" data-subj="chemistry" id="W-09">
-          <div class="w-bar">
-            <div class="w-bar-l">
-              <a class="rcode" href="#W-09">W-09</a>
-              <span class="pill pill-chem">Chemistry 1a</span>
-              <h3>Solid / Liquid / Gas Particle Box</h3>
-              <span class="code-tag">particles</span>
-              <span class="pill st-flag">Overlap w/ W-07</span>
-            </div>
-            <div class="w-bar-r">
-              <span>C1.1</span>
-              <a href="/lessons/chemistry/1a/draft/index.html" target="_blank">Notes ↗</a>
-              <a href="/lessons/chemistry/1a/draft/deck.html" target="_blank">Slides ↗</a>
-            </div>
-          </div>
-          <div class="w-stage centered">
-            <div class="w-mount" data-lazy-comp="particles" data-state="solid" data-controls="1"></div>
           </div>
         </article>
 
@@ -648,9 +607,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
     </div>
 
     <p class="prim-note">
-      <b>Excluded from this showcase (static generated diagrams &amp; slide helpers, not interactive widgets):</b>
-      <code>state-triangle</code>, <code>heating-curve</code>, <code>dilution</code>, <code>solute-boxes</code>, <code>poly-ions</code>, <code>bp-chart</code>,
-      <code>crystal-trio</code> (superseded by <b>W-16</b>), <code>dc-mol</code>, <code>dc-facts</code>, <code>dc-deck</code>, <code>ionic</code>,
+      <b>Excluded from this showcase (static diagrams, retired overlaps &amp; slide helpers):</b>
+      retired overlaps <code>state-change</code> (old W-08) &amp; interactive <code>particles</code> (old W-09, superseded by <b>W-07</b>),
+      <code>crystal-trio</code> (superseded by <b>W-16</b>), static diagrams <code>state-triangle</code>, <code>heating-curve</code>, <code>dilution</code>, <code>solute-boxes</code>, <code>poly-ions</code>, <code>bp-chart</code>,
+      and slide helpers <code>dc-mol</code>, <code>dc-facts</code>, <code>dc-deck</code>, <code>ionic</code>,
       <code>tf</code>, <code>rolodex</code>, <code>gallery</code>, <code>dq</code>, <code>examq</code>, and <code>lab-embed</code>.
     </p>
   </section>
@@ -769,7 +729,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
   function updateCounts() {
     var totalW = document.querySelectorAll('.w-mount').length;
     var totalI = catalogData ? (catalogData.standalone || []).length : 0;
-    document.getElementById('rev-counts').textContent = totalI + ' Interactives (I-01–I-' + pad2(totalI) + ') · ' + totalW + ' Interactive Widgets (W-01–W-' + pad2(totalW) + ')';
+    document.getElementById('rev-counts').textContent = totalI + ' Interactives (I-01–I-' + pad2(totalI) + ') · ' + totalW + ' Active Interactive Widgets';
   }
 
   fetch('../catalog.json')

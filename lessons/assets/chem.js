@@ -1631,16 +1631,18 @@ C['state-change'] = el => {
 /* ---- 1a: States of Matter & Heating/Cooling Lab (misconception-proof SLG: constant particle colour/size, empty space, PhET-style Flame/Ice bucket, live heating/cooling curve) ---- */
 C['heat-state'] = el => {
   const deck = isDeck(el);
+  const compact = el.dataset.compact === '1';
+  const initPreset = el.dataset.init || 'solid'; // 'solid' | 'melt' | 'boil' | 'liquid' | 'gas'
   el.classList.add('nonav');
   el.addEventListener('click', e => e.stopPropagation());
-  el.style.cssText += `display:flex;flex-direction:column;gap:${deck?10:8}px;width:100%;font-family:Barlow,Arial,sans-serif`;
+  el.style.cssText += `display:flex;flex-direction:column;gap:${deck?8:7}px;width:100%;height:100%;min-height:0;font-family:Barlow,Arial,sans-serif`;
 
   const bSt = deck
-    ? 'font:700 22px/1.1 Barlow,Arial,sans-serif;padding:7px 13px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
+    ? 'font:700 28px/1.05 Barlow,Arial,sans-serif;padding:6px 13px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
     : 'font:700 13.5px/1.1 Barlow,Arial,sans-serif;padding:5px 10px;border:2px solid #111;border-radius:6px;background:#fff;color:#111;cursor:pointer';
-  const gridCols = deck ? '1.22fr 0.78fr' : 'repeat(auto-fit,minmax(290px,1fr))';
+  const gridCols = compact ? '1fr' : (deck ? '1.16fr 0.84fr' : 'repeat(auto-fit,minmax(290px,1fr))');
 
-  el.innerHTML = `
+  const topBarHtml = compact ? '' : `
     <div style="display:flex;flex-wrap:wrap;gap:${deck?8:6}px;align-items:center">
       <button type="button" class="hs-sub" data-s="water" style="${bSt}">Water (H₂O)</button>
       <button type="button" class="hs-sub" data-s="co2" style="${bSt}">Dry ice (CO₂)</button>
@@ -1648,61 +1650,62 @@ C['heat-state'] = el => {
       <button type="button" class="hs-jmp" data-j="solid" style="${bSt}">Solid</button>
       <button type="button" class="hs-jmp" data-j="liquid" style="${bSt}">Liquid</button>
       <button type="button" class="hs-jmp" data-j="gas" style="${bSt}">Gas</button>
-      <label style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:${deck?21:13.5}px;color:#333;cursor:pointer">
-        <input class="hs-att" type="checkbox" style="width:${deck?22:15}px;height:${deck?22:15}px;accent-color:#111;cursor:pointer">
-        Show attractions
+      <label style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:${deck?28:13.5}px;color:#333;cursor:pointer">
+        <input class="hs-att" type="checkbox" style="width:${deck?24:15}px;height:${deck?24:15}px;accent-color:#111;cursor:pointer">
+        Attractions
       </label>
-    </div>
-    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?14:12}px;align-items:stretch">
-      <div style="display:flex;flex-direction:column;gap:7px">
-        <div style="border:${deck?3:2}px solid #111;border-radius:9px;overflow:hidden;background:#f8f7f3">
-          <canvas class="hs-cv" style="display:block;width:100%;height:auto;aspect-ratio:540/415"></canvas>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:${deck?8:6}px;background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:8px;padding:${deck?'8px 12px':'7px 10px'}">
-          <button type="button" class="hs-cool" style="${bSt};background:#0b6bcb;border-color:#0b6bcb;color:#fff">🧊 Ice</button>
-          <input class="hs-rate" type="range" min="-100" max="100" step="5" value="0" aria-label="Cool with ice (left) or heat with flame (right)" style="flex:1 1 130px;accent-color:#111;cursor:pointer;background:linear-gradient(90deg,#bae6fd 0%,#e5e7eb 50%,#fecaca 100%);border-radius:99px;height:8px">
-          <button type="button" class="hs-heat" style="${bSt};background:#c8001e;border-color:#c8001e;color:#fff">🔥 Heat</button>
-          <button type="button" class="hs-stop" style="${bSt}">⏸ Hold</button>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:${deck?10:8}px">
-        <div style="border:1.5px solid #d4cfc3;border-radius:9px;background:#fff;padding:${deck?'10px 12px':'8px 10px'};flex:1;display:flex;flex-direction:column;gap:5px">
+    </div>`;
+
+  const rightColHtml = compact ? '' : `
+      <div style="display:flex;flex-direction:column;gap:${deck?8:7}px;min-height:0">
+        <div style="display:flex;flex-direction:column;gap:4px;flex:1;min-height:0">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-            <span style="font-size:${deck?19:12}px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:#555">Live heating / cooling curve</span>
-            <button type="button" class="hs-clr" style="font:700 ${deck?17:11.5}px/1 Barlow,Arial,sans-serif;padding:4px 8px;border:1.5px solid #999;border-radius:5px;background:#fff;color:#333;cursor:pointer">Clear graph</button>
+            <span style="font-size:${deck?28:12.5}px;font-weight:800;color:#333">Temperature vs time</span>
+            <button type="button" class="hs-clr" style="font:700 ${deck?28:12}px/1 Barlow,Arial,sans-serif;padding:${deck?'4px 10px':'3px 8px'};border:${deck?2.5:1.5}px solid #888;border-radius:6px;background:#fff;color:#333;cursor:pointer">Clear</button>
           </div>
-          <canvas class="hs-gr" style="display:block;width:100%;height:auto;aspect-ratio:360/215;flex:1"></canvas>
-          <div style="font-size:${deck?17:11.5}px;color:#666;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
-            <span><b style="color:#c8001e">━</b> Heating</span>
-            <span><b style="color:#0b6bcb">━</b> Cooling</span>
-            <span>Flat = changing state</span>
+          <div style="border:${deck?2.5:1.5}px solid #c9c3b4;border-radius:8px;overflow:hidden;background:#fff;flex:1;min-height:0;display:flex">
+            <canvas class="hs-gr" style="display:block;width:100%;height:100%;aspect-ratio:360/205"></canvas>
           </div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:6px;padding:${deck?'9px 12px':'8px 10px'};background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:8px">
-          <div style="font-size:${deck?19:12}px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#555">Where energy is going now</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:${deck?10:8}px">
           <div>
-            <div style="display:flex;justify-content:space-between;font-size:${deck?19:12.5}px;font-weight:700"><span>Particle kinetic energy (temp)</span><span class="hs-kp" style="color:#c8001e">0%</span></div>
-            <div style="height:${deck?12:8}px;background:#e4dfd2;border-radius:99px;overflow:hidden;margin-top:3px"><div class="hs-kb" style="height:100%;width:0%;background:#c8001e;transition:width .12s"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:${deck?28:12.5}px;font-weight:700"><span>Kinetic energy</span><span class="hs-kp" style="color:#c8001e">0%</span></div>
+            <div style="height:${deck?12:7}px;background:#e4dfd2;border-radius:99px;overflow:hidden;margin-top:3px"><div class="hs-kb" style="height:100%;width:0%;background:#c8001e;transition:width .12s"></div></div>
           </div>
           <div>
-            <div style="display:flex;justify-content:space-between;font-size:${deck?19:12.5}px;font-weight:700"><span class="hs-fl">Forces of attraction (state)</span><span class="hs-fp" style="color:#155a9c">0%</span></div>
-            <div style="height:${deck?12:8}px;background:#e4dfd2;border-radius:99px;overflow:hidden;margin-top:3px"><div class="hs-fb" style="height:100%;width:0%;background:#155a9c;transition:width .12s"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:${deck?28:12.5}px;font-weight:700"><span class="hs-fl">Forces</span><span class="hs-fp" style="color:#155a9c">0%</span></div>
+            <div style="height:${deck?12:7}px;background:#e4dfd2;border-radius:99px;overflow:hidden;margin-top:3px"><div class="hs-fb" style="height:100%;width:0%;background:#155a9c;transition:width .12s"></div></div>
           </div>
         </div>
-        <div class="hs-cap" style="padding:${deck?'10px 13px':'8px 11px'};border-radius:8px;border-left:5px solid #155a9c;background:#eef5fc;font-size:${deck?21:13.5}px;line-height:1.35"></div>
-      </div>
+        <div class="hs-cap" style="padding:${deck?'8px 12px':'7px 10px'};border-radius:7px;border-left:5px solid #155a9c;background:#eef5fc;font-size:${deck?28:13.5}px;line-height:1.25"></div>
+      </div>`;
+
+  el.innerHTML = `${topBarHtml}
+    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?14:12}px;flex:1;min-height:0;align-items:stretch">
+      <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;min-height:0">
+        <div style="border:${deck?3:2}px solid #111;border-radius:9px;overflow:hidden;background:#f8f7f3;flex:1;min-height:0;display:flex">
+          <canvas class="hs-cv" style="display:block;width:100%;height:100%;aspect-ratio:540/405"></canvas>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:${deck?8:6}px">
+          <button type="button" class="hs-cool" style="${bSt};background:#0b6bcb;border-color:#0b6bcb;color:#fff">🧊 Ice</button>
+          <input class="hs-rate" type="range" min="-100" max="100" step="5" value="0" aria-label="Cool with ice (left) or heat with flame (right)" style="flex:1 1 110px;accent-color:#111;cursor:pointer;background:linear-gradient(90deg,#bae6fd 0%,#e5e7eb 50%,#fecaca 100%);border-radius:99px;height:${deck?12:8}px">
+          <button type="button" class="hs-heat" style="${bSt};background:#c8001e;border-color:#c8001e;color:#fff">🔥 Heat</button>
+          <button type="button" class="hs-stop" style="${bSt}" title="Hold temperature">⏸</button>
+        </div>
+        ${compact ? `<div class="hs-cap" style="padding:${deck?'8px 12px':'6px 10px'};border-radius:7px;border-left:5px solid #155a9c;background:#eef5fc;font-size:${deck?28:13.5}px;line-height:1.25"></div>` : ''}
+      </div>${rightColHtml}
     </div>`;
 
   const cv = $('.hs-cv', el), ctx = cv.getContext('2d');
-  const gr = $('.hs-gr', el), gctx = gr.getContext('2d');
+  const gr = $('.hs-gr', el), gctx = gr ? gr.getContext('2d') : null;
   const rateSlider = $('.hs-rate', el), attChk = $('.hs-att', el);
   const heatBtn = $('.hs-heat', el), coolBtn = $('.hs-cool', el), stopBtn = $('.hs-stop', el), clrBtn = $('.hs-clr', el);
   const kb = $('.hs-kb', el), kp = $('.hs-kp', el), fb = $('.hs-fb', el), fp = $('.hs-fp', el), fl = $('.hs-fl', el), cap = $('.hs-cap', el);
   const liqJmp = $('.hs-jmp[data-j="liquid"]', el);
 
-  const CW = 540, CH = 415;
-  // Sealed glass vessel interior (pure empty space — never tinted blue!)
-  const VX0 = 96, VX1 = 496, VY0 = 40, VY1 = 294, VW = VX1 - VX0, VH = VY1 - VY0;
+  const CW = 540, CH = 405;
+  // Sealed glass vessel interior (pure empty space — never tinted blue, zero text inside!)
+  const VX0 = 96, VX1 = 496, VY0 = 26, VY1 = 288, VW = VX1 - VX0, VH = VY1 - VY0;
   const N = 32, R = 10.5;
 
   // Build centred 8x4 close-packed solid crystal block (fixed shape with empty space left & right)
@@ -1714,7 +1717,6 @@ C['heat-state'] = el => {
     for (let col = 0; col < COLS; col++) {
       const sx = blockX0 + col * DX + (row % 2 ? DX * 0.5 : 0);
       const sy = VY1 - R - 1 - row * DY;
-      // Top & outer particles melt first; bottom-centre core melts last
       const edgeScore = row * 2.2 + Math.abs(col - (COLS - 1) / 2) * 0.65;
       sites.push({ x: sx, y: sy, row, col, edgeScore });
     }
@@ -1723,24 +1725,26 @@ C['heat-state'] = el => {
   const meltOrder = new Array(N);
   meltRank.forEach((o, r) => { meltOrder[o.i] = r; });
 
-  // Boiling happens throughout the liquid (pseudo-random order across all 32 particles)
   const boilOrder = [...Array(N)].map((_, i) => i).sort((a, b) => Math.sin(a * 12.9898) - Math.sin(b * 12.9898));
   const boilRank = new Array(N);
   boilOrder.forEach((idx, r) => { boilRank[idx] = r; });
 
-  let subst = 'water'; // 'water' | 'co2'
-  let E = 12;          // Thermal energy 0..100 (starts at -10 °C so both Ice & Heat respond right away)
-  let rate = 0;        // -1..+1 (Ice .. Off .. Heat)
+  let subst = 'water';
+  let E = 12;
+  let rate = 0;
   let showAtt = false;
   let clock = 0;
-  let graphPts = [];   // [{t, T, dir}]
+  // Cumulative integrated oscillator phases — guarantees 100% smooth slowing/speeding with ZERO frequency jumps!
+  let solidPhase = 0;
+  let liqPhase = 0;
+  let graphPts = [];
   let graphT = 0;
   let lastGraphT = -1;
 
   // 32 identical particles — CONSTANT colour & CONSTANT diameter across every state
   const P = sites.map((s, i) => ({
     i, x: s.x, y: s.y, vx: 0, vy: 0,
-    role: 'solid', // 'solid' | 'liquid' | 'gas'
+    role: 'solid',
     evap: false, evapTimer: 0,
     ph: i * 1.91
   }));
@@ -1774,15 +1778,20 @@ C['heat-state'] = el => {
 
   const snapState = kind => {
     setRate(0);
-    if (subst === 'co2' && kind === 'liquid') kind = 'gas';
-    E = subst === 'co2'
-      ? (kind === 'solid' ? 18 : 85)
-      : (kind === 'solid' ? 12 : kind === 'liquid' ? 48 : 92);
+    let phys = kind;
+    if (kind === 'melt') { E = 13; phys = 'solid'; }
+    else if (kind === 'boil') { E = 55; phys = 'liquid'; }
+    else {
+      if (subst === 'co2' && kind === 'liquid') { kind = 'gas'; phys = 'gas'; }
+      E = subst === 'co2'
+        ? (kind === 'solid' ? 18 : 85)
+        : (kind === 'solid' ? 12 : kind === 'liquid' ? 48 : 92);
+    }
     P.forEach((p, idx) => {
       p.evap = false; p.evapTimer = 0;
-      if (kind === 'solid') {
+      if (phys === 'solid') {
         p.role = 'solid'; p.x = sites[idx].x; p.y = sites[idx].y; p.vx = 0; p.vy = 0;
-      } else if (kind === 'liquid') {
+      } else if (phys === 'liquid') {
         p.role = 'liquid';
         const row = Math.floor(idx / 16), col = idx % 16;
         p.x = VX0 + 18 + col * 23.5 + (row % 2 ? 10 : 0);
@@ -1817,46 +1826,46 @@ C['heat-state'] = el => {
       b.style.color = on ? '#fff' : '#111';
     });
 
-    let kPct = 0, fPct = 0;
-    const activeChange = (heat && E < 99.9) || (cool && E > 0.1);
-    if (activeChange) {
-      kPct = st.plateau ? 0 : 100;
-      fPct = st.plateau ? 100 : 0;
+    if (kb && fb) {
+      let kPct = 0, fPct = 0;
+      const activeChange = (heat && E < 99.9) || (cool && E > 0.1);
+      if (activeChange) {
+        kPct = st.plateau ? 0 : 100;
+        fPct = st.plateau ? 100 : 0;
+      }
+      kb.style.width = kPct + '%'; kp.textContent = kPct + '%';
+      fb.style.width = fPct + '%'; fp.textContent = fPct + '%';
+      fl.textContent = cool ? 'Forming forces' : 'Forces';
     }
-    kb.style.width = kPct + '%'; kp.textContent = kPct + '%';
-    fb.style.width = fPct + '%'; fp.textContent = fPct + '%';
-    fl.textContent = cool ? 'Forming forces (cooling)' : 'Overcoming forces (state)';
 
     const tStr = Math.round(st.T) + ' °C';
     let msg = '', col = '#155a9c', bg = '#eef5fc';
     if (st.phase === 'solid') {
       col = '#155a9c'; bg = '#eef5fc';
-      msg = (cool && E <= 0.1)
-        ? `<b>Solid (${tStr} — cooling limit):</b> Even at ${tStr}, particles still vibrate gently in regular fixed rows (they never stop moving completely).`
-        : `<b>Solid (${tStr}):</b> Regular rows, fixed shape — particles vibrate continuously about fixed positions. ${heat ? 'Heating increases particle kinetic energy.' : cool ? 'Cooling slows vibration.' : 'Add 🔥 Heat or 🧊 Ice below.'}`;
+      msg = `<b>Solid (${tStr}):</b> Regular rows, fixed shape — particles vibrate continuously in place.`;
     } else if (st.phase === 'melting') {
       col = '#b45309'; bg = '#fff7ed';
       msg = cool
-        ? `<b>Freezing (${tStr} — flat plateau):</b> Temperature stays constant while particles lock back into fixed rows, forming stronger forces of attraction.`
-        : `<b>Melting (${tStr} — flat plateau):</b> Temperature stays constant! Energy is overcoming forces of attraction so the fixed lattice breaks into a flowing liquid.`;
+        ? `<b>Freezing (${tStr}):</b> Temp stays constant as particles lock back into fixed rows.`
+        : `<b>Melting (${tStr}):</b> Temp stays constant while energy overcomes forces of attraction.`;
     } else if (st.phase === 'liquid') {
       col = '#0f766e'; bg = '#ecfdf5';
-      msg = `<b>Liquid (${tStr}):</b> Still closely packed and touching, but randomly arranged — particles slide over each other to take the shape of the bottom.${st.T > 50 ? ' Fastest surface particles occasionally evaporate.' : ''}`;
+      msg = `<b>Liquid (${tStr}):</b> Closely packed and touching, sliding randomly to fill the bottom.`;
     } else if (st.phase === 'boiling') {
       col = '#c8001e'; bg = '#fef2f2';
       msg = cool
-        ? `<b>Condensing (${tStr} — flat plateau):</b> Temperature stays constant as gas particles slow down and clump back together into a close-packed liquid.`
-        : `<b>Boiling (${tStr} — flat plateau):</b> Temperature stays constant! Energy breaks remaining forces of attraction throughout the liquid so particles escape as gas.`;
+        ? `<b>Condensing (${tStr}):</b> Temp stays constant as gas slows and clumps into a liquid.`
+        : `<b>Boiling (${tStr}):</b> Temp stays constant as energy breaks remaining forces throughout.`;
     } else if (st.phase === 'subliming') {
       col = '#6d28d9'; bg = '#f5f3ff';
       msg = cool
-        ? `<b>Deposition (${tStr} — flat plateau):</b> CO₂ gas turns directly back into solid dry ice with no liquid stage.`
-        : `<b>Sublimation (${tStr} — flat plateau):</b> Dry ice (CO₂) jumps straight from solid to gas — temperature stays constant while forces of attraction break.`;
+        ? `<b>Deposition (${tStr}):</b> CO₂ gas locks straight back into solid dry ice.`
+        : `<b>Sublimation (${tStr}):</b> Dry ice jumps straight from solid to gas at −78 °C.`;
     } else {
       col = '#c8001e'; bg = '#fef2f2';
-      msg = `<b>Gas (${tStr}):</b> Identical particles move rapidly in random straight lines with large empty spaces, filling the whole sealed container.`;
+      msg = `<b>Gas (${tStr}):</b> Fast random straight-line motion filling the entire container.`;
     }
-    if (showAtt) msg += ` <span style="color:#475569;font-size:${deck?18:12}px">· Dashed lines = weak attractions between particles (not chemical bonds).</span>`;
+    if (showAtt) msg += ' <span style="color:#475569">(Dashed lines = weak intermolecular forces, not covalent bonds.)</span>';
     cap.style.borderLeftColor = col;
     cap.style.background = bg;
     cap.innerHTML = msg;
@@ -1879,9 +1888,15 @@ C['heat-state'] = el => {
     }
 
     const st = stateAt(E, subst);
-    const normT = subst === 'co2' ? (st.T + 120) / 140 : (st.T + 30) / 170;
+    // Smooth integrated vibration frequency (strictly monotonic with T, never jumps when T stops!)
+    const solidNorm = subst === 'co2' ? Math.max(0, Math.min(1, (st.T + 120) / 42)) : Math.max(0, Math.min(1, (st.T + 30) / 30));
+    const vibAmp = 0.85 + solidNorm * 2.75;
+    const vibFreq = 7.5 + solidNorm * 13.5;
+    const liqNorm = Math.max(0, Math.min(1, st.T / 100));
+    const liqVibFreq = 20 + liqNorm * 14;
+    solidPhase += vibFreq * dt;
+    liqPhase += liqVibFreq * dt;
 
-    // Assign each particle's physical role cleanly from E
     let evapCount = 0;
     P.forEach(p => { if (p.evap) evapCount++; });
     const maxEvap = (subst === 'water' && st.phase === 'liquid' && st.T > 50) ? Math.min(2, Math.floor((st.T - 40) / 28)) : 0;
@@ -1902,12 +1917,11 @@ C['heat-state'] = el => {
         const sp = 180 + Math.random() * 40;
         p.vx = Math.cos(a) * sp; p.vy = Math.sin(a) * sp;
       } else if (targetRole === 'liquid' && p.role === 'solid') {
-        p.vx = (p.x < VX0 + VW / 2 ? -1 : 1) * (18 + Math.random() * 28);
+        p.vx = (p.x < VX0 + VW / 2 ? -1 : 1) * (24 + Math.random() * 34);
         p.vy = -12 + Math.random() * 20;
       }
       p.role = targetRole;
 
-      // Occasional gentle surface evaporation below 100 °C
       if (p.role === 'liquid' && maxEvap > 0) {
         if (p.evap) {
           p.evapTimer -= dt;
@@ -1921,11 +1935,9 @@ C['heat-state'] = el => {
       }
     }
 
-    // 3 physics substeps for rock-solid non-overlapping close-packed liquid & crisp gas bounces
+    // 3 physics substeps for non-overlapping close-packed liquid & crisp gas bounces
     const sub = 3, h = dt / sub;
-    const vibAmp = subst === 'co2' ? (1.1 + Math.max(0, (st.T + 120) / 42) * 2.6) : (1.0 + Math.max(0, (st.T + 30) / 30) * 2.7);
-    const vibFreq = 12 + normT * 14;
-    const liqSpeed = 68 + Math.max(0, st.T / 100) * 68;
+    const liqSpeed = 68 + liqNorm * 68;
     const gasSpeed = 175 + Math.max(0, (st.T - (subst === 'co2' ? -78 : 100)) / 40) * 65;
 
     for (let s = 0; s < sub; s++) {
@@ -1933,15 +1945,14 @@ C['heat-state'] = el => {
         const p = P[i];
         if (p.role === 'solid') {
           const home = sites[i];
-          const jx = Math.sin(clock * vibFreq + p.ph) * vibAmp + Math.cos(clock * vibFreq * 1.37 + p.ph * 2) * vibAmp * 0.4;
-          const jy = Math.cos(clock * vibFreq * 1.13 + p.ph * 1.5) * vibAmp + Math.sin(clock * vibFreq * 1.51 + p.ph) * vibAmp * 0.4;
+          const jx = Math.sin(solidPhase + p.ph) * vibAmp + Math.cos(solidPhase * 1.37 + p.ph * 2) * vibAmp * 0.35;
+          const jy = Math.cos(solidPhase * 1.13 + p.ph * 1.5) * vibAmp + Math.sin(solidPhase * 1.51 + p.ph) * vibAmp * 0.35;
           const tx = home.x + jx, ty = home.y + jy;
           p.vx = (tx - p.x) * 14;
           p.vy = (ty - p.y) * 14;
           p.x += p.vx * h; p.y += p.vy * h;
         } else if (p.role === 'liquid' && !p.evap) {
-          p.vy += 620 * h; // gravity holds liquid closely packed at bottom
-          // Lively continuous thermal agitation so liquid particles vibrate, roll & swap places
+          p.vy += 620 * h;
           p.vx += (Math.random() - 0.5) * liqSpeed * 24 * h;
           p.vy += (Math.random() - 0.5) * liqSpeed * 15 * h;
           const damp = Math.pow(0.58, h);
@@ -1956,7 +1967,6 @@ C['heat-state'] = el => {
           }
           p.x += p.vx * h; p.y += p.vy * h;
         } else {
-          // Gas (or rare surface-evaporated molecule): straight-line rapid random motion filling whole container
           if (p.evap) p.vy += 32 * h;
           const sp = Math.hypot(p.vx, p.vy) || 1;
           const targetSp = p.evap ? 130 : gasSpeed;
@@ -1965,14 +1975,12 @@ C['heat-state'] = el => {
           p.x += p.vx * h; p.y += p.vy * h;
         }
 
-        // Sealed glass walls (strictly conserved mass)
         if (p.x < VX0 + R) { p.x = VX0 + R; p.vx = Math.abs(p.vx) * (p.role === 'liquid' ? 0.85 : 1); }
         if (p.x > VX1 - R) { p.x = VX1 - R; p.vx = -Math.abs(p.vx) * (p.role === 'liquid' ? 0.85 : 1); }
         if (p.y < VY0 + R) { p.y = VY0 + R; p.vy = Math.abs(p.vy); }
         if (p.y > VY1 - R) { p.y = VY1 - R; p.vy = -Math.abs(p.vy) * (p.role === 'liquid' ? 0.65 : 1); }
       }
 
-      // Pairwise hard-sphere collisions + short-range liquid cohesion
       const minD = R * 2.02;
       for (let i = 0; i < N; i++) {
         const a = P[i];
@@ -1995,7 +2003,6 @@ C['heat-state'] = el => {
               if (b.role !== 'solid') { b.vx += imp * nx; b.vy += imp * ny; }
             }
           } else if (a.role === 'liquid' && b.role === 'liquid' && !a.evap && !b.evap && d2 < (R * 3.1) * (R * 3.1)) {
-            // Short-range cohesion keeps liquid particles touching their neighbours
             const d = Math.sqrt(d2), pull = 110 * h;
             const fx = (dx / d) * pull, fy = (dy / d) * pull;
             a.vx += fx; a.vy += fy; b.vx -= fx; b.vy -= fy;
@@ -2016,20 +2023,15 @@ C['heat-state'] = el => {
 
     const st = stateAt(E, subst);
 
-    // 1. Sealed glass vessel — PURE EMPTY WHITE INTERIOR (zero blue liquid background!)
+    // 1. Sealed glass vessel — pure empty white interior (zero clutter text inside)
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(VX0, VY0, VW, VH);
 
-    // Subtle glass top stopper / sealed lid
     ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
     ctx.fillRect(VX0 - 4, VY0 - 11, VW + 8, 11);
     ctx.strokeRect(VX0 - 4, VY0 - 11, VW + 8, 11);
 
-    // Conservation label cleanly ABOVE the sealed vessel (pure empty space inside)
-    ctx.fillStyle = '#475569'; ctx.font = '700 12px Barlow,Arial,sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('Sealed vessel · 32 identical particles (empty space between them)', VX0 + VW / 2, 18);
-
-    // 2. Optional subtle intermolecular attraction lines (ONLY when user ticks "Show attractions")
+    // 2. Optional subtle weak intermolecular attraction lines
     if (showAtt) {
       ctx.save();
       ctx.strokeStyle = 'rgba(100,116,139,0.55)';
@@ -2051,53 +2053,46 @@ C['heat-state'] = el => {
       ctx.restore();
     }
 
-    // 3. Draw 32 IDENTICAL particles — CONSTANT colour & CONSTANT diameter across ALL states!
+    // 3. Draw 32 IDENTICAL particles — constant colour & constant diameter across all states
     const pFill = subst === 'co2' ? '#64748b' : '#2563eb';
     const pEdge = subst === 'co2' ? '#1e293b' : '#0f172a';
     const liqVibAmp = 1.8 + Math.max(0, st.T / 100) * 1.6;
-    const liqVibFreq = 22 + Math.max(0, st.T / 100) * 14;
     for (let i = 0; i < N; i++) {
       const p = P[i];
       let px = p.x, py = p.y;
       if (p.role === 'liquid' && !p.evap) {
-        // Continuous thermal vibration overlaid on liquid sliding (never looks frozen after melting!)
-        px = Math.max(VX0 + R, Math.min(VX1 - R, p.x + Math.sin(clock * liqVibFreq + p.ph) * liqVibAmp));
-        py = Math.max(VY0 + R, Math.min(VY1 - R, p.y + Math.cos(clock * liqVibFreq * 1.19 + p.ph * 1.7) * liqVibAmp * 0.8));
+        px = Math.max(VX0 + R, Math.min(VX1 - R, p.x + Math.sin(liqPhase + p.ph) * liqVibAmp));
+        py = Math.max(VY0 + R, Math.min(VY1 - R, p.y + Math.cos(liqPhase * 1.19 + p.ph * 1.7) * liqVibAmp * 0.8));
       }
       ctx.beginPath(); ctx.arc(px, py, R, 0, 6.283);
       ctx.fillStyle = pFill; ctx.fill();
       ctx.lineWidth = 1.9; ctx.strokeStyle = pEdge; ctx.stroke();
-      // Subtle specular highlight so particles look crisp and spherical
       ctx.beginPath(); ctx.arc(px - R * 0.3, py - R * 0.3, R * 0.26, 0, 6.283);
       ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fill();
     }
 
-    // Vessel thick glass walls
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3.2;
     ctx.strokeRect(VX0, VY0, VW, VH);
 
-    // 4. Laboratory Thermometer on the left
-    const tx = 44, ty0 = 54, ty1 = 264, th = ty1 - ty0;
+    // 4. Laboratory Thermometer on left
+    const tx = 44, ty0 = 50, ty1 = 258, th = ty1 - ty0;
     const tMin = subst === 'co2' ? -120 : -30, tMax = subst === 'co2' ? 20 : 140;
     const tFrac = Math.max(0, Math.min(1, (st.T - tMin) / (tMax - tMin)));
     const mercY = ty1 - tFrac * th;
 
-    // Digital temp readout box above thermometer
     ctx.fillStyle = '#111';
-    ctx.beginPath(); ctx.roundRect(10, 12, 68, 28, 6); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(10, 10, 68, 28, 6); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.font = '800 14.5px Barlow,Arial,sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(Math.round(st.T) + ' °C', 44, 31);
+    ctx.fillText(Math.round(st.T) + ' °C', 44, 29);
 
-    // Glass tube & bulb
     ctx.fillStyle = '#fff'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2.2;
     ctx.beginPath(); ctx.roundRect(tx - 6, ty0, 12, th + 10, 6); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#c8001e';
     ctx.fillRect(tx - 3.5, mercY, 7, ty1 - mercY + 12);
     ctx.beginPath(); ctx.arc(tx, ty1 + 14, 12, 0, 6.283); ctx.fill(); ctx.stroke();
 
-    // Key temperature ticks (m.p. / b.p.)
     const ticks = subst === 'co2' ? [-78] : [0, 100];
-    ctx.font = '700 11px Barlow,Arial,sans-serif'; ctx.textAlign = 'left';
+    ctx.font = '700 11.5px Barlow,Arial,sans-serif'; ctx.textAlign = 'left';
     ticks.forEach(tv => {
       const y = ty1 - ((tv - tMin) / (tMax - tMin)) * th;
       ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
@@ -2106,20 +2101,15 @@ C['heat-state'] = el => {
       ctx.fillText(tv + '°', tx + 16, y + 4);
     });
 
-    // 5. PhET-STYLE HEAT / ICE BUCKET directly beneath the glass vessel
-    const bx = VX0 + VW / 2, by = 326, bwTop = 144, bwBot = 112, bh = 74;
-    // Stand legs holding the vessel cleanly above the bucket
+    // 5. PhET-style Heat / Ice Bucket directly beneath the vessel
+    const bx = VX0 + VW / 2, by = 320, bwTop = 144, bwBot = 112, bh = 72;
     ctx.strokeStyle = '#475569'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(VX0 + 26, VY1 + 2); ctx.lineTo(VX0 + 26, 404); ctx.moveTo(VX1 - 26, VY1 + 2); ctx.lineTo(VX1 - 26, 404); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(VX0 + 26, VY1 + 2); ctx.lineTo(VX0 + 26, 396); ctx.moveTo(VX1 - 26, VY1 + 2); ctx.lineTo(VX1 - 26, 396); ctx.stroke();
     ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(VX0 + 10, VY1 + 2); ctx.lineTo(VX1 - 10, VY1 + 2); ctx.stroke();
 
-    // Flame rising from bucket when heating (rate > 0)
     if (rate > 0.04) {
-      const pwr = Math.min(1, rate);
-      const flick = Math.sin(clock * 22) * 3.5;
-      const fh = 26 + pwr * 28;
-      // Outer orange flame
+      const pwr = Math.min(1, rate), flick = Math.sin(clock * 22) * 3.5, fh = 26 + pwr * 28;
       for (let k = -1; k <= 1; k++) {
         const fx = bx + k * 28;
         ctx.beginPath();
@@ -2128,69 +2118,53 @@ C['heat-state'] = el => {
         ctx.quadraticCurveTo(fx + 20, by - fh * 0.55, fx + 18, by + 6);
         ctx.closePath();
         ctx.fillStyle = 'rgba(249,115,22,0.92)'; ctx.fill();
-        // Inner yellow flame
         ctx.beginPath();
         ctx.moveTo(fx - 10, by + 6);
         ctx.quadraticCurveTo(fx - 10, by - fh * 0.35, fx - flick * 0.4, by - fh * 0.68 + Math.abs(k) * 3);
         ctx.quadraticCurveTo(fx + 10, by - fh * 0.35, fx + 10, by + 6);
         ctx.closePath();
         ctx.fillStyle = '#fde047'; ctx.fill();
-        // Hot blue core
-        ctx.beginPath();
-        ctx.ellipse(fx, by + 1, 7, 10, 0, 0, 6.283);
+        ctx.beginPath(); ctx.ellipse(fx, by + 1, 7, 10, 0, 0, 6.283);
         ctx.fillStyle = 'rgba(56,189,248,0.85)'; ctx.fill();
       }
     }
 
-    // Ice cubes piled in bucket when cooling (rate < 0)
     if (rate < -0.04) {
       const pwr = Math.min(1, -rate);
-      const cubes = [
-        [-38, -6, -0.18], [-12, -12, 0.12], [16, -10, -0.08], [38, -5, 0.2],
-        [-24, -22, 0.09], [4, -24, -0.14], [26, -20, 0.15]
-      ];
+      const cubes = [[-38,-6,-0.18],[-12,-12,0.12],[16,-10,-0.08],[38,-5,0.2],[-24,-22,0.09],[4,-24,-0.14],[26,-20,0.15]];
       const nShow = Math.max(3, Math.round(3 + pwr * 4));
       for (let c = 0; c < nShow; c++) {
         const [cxOff, cyOff, ang] = cubes[c];
-        ctx.save();
-        ctx.translate(bx + cxOff, by + cyOff + 4);
-        ctx.rotate(ang);
+        ctx.save(); ctx.translate(bx + cxOff, by + cyOff + 4); ctx.rotate(ang);
         ctx.fillStyle = '#bae6fd'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.roundRect(-14, -12, 28, 24, 4); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,0.65)';
-        ctx.fillRect(-10, -8, 10, 6);
+        ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.fillRect(-10, -8, 10, 6);
         ctx.restore();
       }
-      // Subtle cold blue mist near vessel base
       const mist = ctx.createLinearGradient(bx, VY1, bx, by);
       mist.addColorStop(0, `rgba(56,189,248,${(0.28 * pwr).toFixed(2)})`);
       mist.addColorStop(1, 'rgba(56,189,248,0)');
-      ctx.fillStyle = mist;
-      ctx.fillRect(bx - 70, VY1 + 3, 140, by - VY1);
+      ctx.fillStyle = mist; ctx.fillRect(bx - 70, VY1 + 3, 140, by - VY1);
     }
 
-    // Metal PhET-style bucket body
     const bgGrad = ctx.createLinearGradient(bx - bwTop / 2, by, bx + bwTop / 2, by);
     bgGrad.addColorStop(0, '#475569'); bgGrad.addColorStop(0.35, '#94a3b8'); bgGrad.addColorStop(0.75, '#64748b'); bgGrad.addColorStop(1, '#334155');
     ctx.fillStyle = bgGrad; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.moveTo(bx - bwTop / 2, by);
-    ctx.lineTo(bx + bwTop / 2, by);
-    ctx.lineTo(bx + bwBot / 2, by + bh);
-    ctx.lineTo(bx - bwBot / 2, by + bh);
-    ctx.closePath();
-    ctx.fill(); ctx.stroke();
+    ctx.moveTo(bx - bwTop / 2, by); ctx.lineTo(bx + bwTop / 2, by);
+    ctx.lineTo(bx + bwBot / 2, by + bh); ctx.lineTo(bx - bwBot / 2, by + bh);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
 
-    // Bucket front label
-    ctx.fillStyle = '#fff'; ctx.font = '900 14px "Barlow Condensed",Arial,sans-serif'; ctx.textAlign = 'center';
-    const bLbl = rate > 0.04 ? '🔥 HEATING (ENERGY IN)' : rate < -0.04 ? '🧊 COOLING (ENERGY OUT)' : 'HEAT / ICE BUCKET';
-    ctx.fillText(bLbl, bx, by + 42);
-
+    if (Math.abs(rate) > 0.04) {
+      ctx.fillStyle = '#fff'; ctx.font = '900 15px "Barlow Condensed",Arial,sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(rate > 0 ? 'HEATING' : 'COOLING', bx, by + 42);
+    }
     ctx.restore();
   };
 
   const drawGraph = () => {
-    const GW = 360, GH = 215;
+    if (!gr || !gctx) return;
+    const GW = 360, GH = 205;
     const dpr = Math.min(window.devicePixelRatio || 1, 2), rect = gr.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     if (gr.width !== Math.round(rect.width * dpr) || gr.height !== Math.round(rect.height * dpr)) {
@@ -2199,34 +2173,29 @@ C['heat-state'] = el => {
     gctx.save(); gctx.scale((rect.width * dpr) / GW, (rect.height * dpr) / GH);
     gctx.fillStyle = '#fff'; gctx.fillRect(0, 0, GW, GH);
 
-    const padL = 46, padR = 14, padT = 14, padB = 28;
+    const padL = 44, padR = 14, padT = 14, padB = 26;
     const pw = GW - padL - padR, ph = GH - padT - padB;
     const tMin = subst === 'co2' ? -130 : -40, tMax = subst === 'co2' ? 30 : 150;
     const yOf = T => padT + ph - ((T - tMin) / (tMax - tMin)) * ph;
 
-    // Horizontal m.p. / b.p. reference lines
-    const refs = subst === 'co2' ? [[-78, '-78° subl.']] : [[0, '0° m.p.'], [100, '100° b.p.']];
-    gctx.font = '700 10.5px Barlow,Arial,sans-serif';
+    const refs = subst === 'co2' ? [[-78, '-78°']] : [[0, '0° m.p.'], [100, '100° b.p.']];
+    gctx.font = '700 11px Barlow,Arial,sans-serif';
     refs.forEach(([tv, lbl]) => {
       const y = yOf(tv);
       gctx.strokeStyle = '#cbd5e1'; gctx.lineWidth = 1.2; gctx.setLineDash([4, 4]);
       gctx.beginPath(); gctx.moveTo(padL, y); gctx.lineTo(GW - padR, y); gctx.stroke();
       gctx.setLineDash([]);
-      gctx.fillStyle = '#64748b'; gctx.textAlign = 'right';
-      gctx.fillText(tv + '°', padL - 5, y + 3.5);
-      gctx.textAlign = 'right'; gctx.fillStyle = '#94a3b8';
-      gctx.fillText(lbl, GW - padR - 2, y - 4);
+      gctx.fillStyle = '#64748b'; gctx.textAlign = 'right'; gctx.fillText(tv + '°', padL - 5, y + 3.5);
+      gctx.fillStyle = '#94a3b8'; gctx.fillText(lbl, GW - padR - 2, y - 4);
     });
 
-    // Axes
     gctx.strokeStyle = '#111'; gctx.lineWidth = 2;
     gctx.beginPath(); gctx.moveTo(padL, padT); gctx.lineTo(padL, GH - padB); gctx.lineTo(GW - padR, GH - padB); gctx.stroke();
     gctx.fillStyle = '#333'; gctx.font = '700 11px Barlow,Arial,sans-serif'; gctx.textAlign = 'center';
-    gctx.fillText('Time heating / cooling →', padL + pw / 2, GH - 8);
+    gctx.fillText('Time →', padL + pw / 2, GH - 7);
     gctx.save(); gctx.translate(12, padT + ph / 2); gctx.rotate(-Math.PI / 2);
     gctx.fillText('Temp (°C)', 0, 0); gctx.restore();
 
-    // Plot live recorded curve (red segments = heating, blue = cooling)
     if (graphPts.length > 0) {
       const t0 = graphPts[0].t;
       const tSpan = Math.max(12, graphPts[graphPts.length - 1].t - t0);
@@ -2245,17 +2214,16 @@ C['heat-state'] = el => {
     gctx.restore();
   };
 
-  // Wire controls
   $$('.hs-sub', el).forEach(b => b.onclick = () => { subst = b.dataset.s; snapState('solid'); });
   $$('.hs-jmp', el).forEach(b => b.onclick = () => snapState(b.dataset.j));
-  attChk.onchange = () => { showAtt = attChk.checked; updateUI(); };
+  if (attChk) attChk.onchange = () => { showAtt = attChk.checked; updateUI(); };
   rateSlider.oninput = () => setRate(+rateSlider.value / 100);
   heatBtn.onclick = () => setRate(rate > 0.2 ? 0 : 0.65);
   coolBtn.onclick = () => setRate(rate < -0.2 ? 0 : -0.65);
   stopBtn.onclick = () => setRate(0);
-  clrBtn.onclick = () => { resetGraph(); drawGraph(); };
+  if (clrBtn) clrBtn.onclick = () => { resetGraph(); drawGraph(); };
 
-  snapState('solid');
+  snapState(initPreset);
 
   let vis = true, lastT = performance.now(), uiAcc = 0;
   new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(el);
