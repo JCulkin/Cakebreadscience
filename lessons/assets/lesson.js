@@ -196,28 +196,33 @@ function deck(){
     p.dispatchEvent(new CustomEvent('step', {detail:p.shown}));
   }
   let cur = 0;
+  /* Extract & detach admin-only teacher notes from slides so they never appear in slide DOM, overview clones, or projector audits */
+  ps.forEach(p => {
+    const tn = $('aside.t-note', p);
+    if(tn){ p._tnote = tn.innerHTML; tn.remove(); }
+  });
   const noteBtn = $('#dNote'), noteBox = $('#tNoteBox'), noteBody = $('#tNoteBody');
   function syncNote(){
-    const tn = $('aside.t-note', ps[cur]);
+    const tn = ps[cur] && ps[cur]._tnote;
     noteBtn.classList.toggle('has', !!tn);
-    if(tn && noteBox.classList.contains('on')) noteBody.innerHTML = tn.innerHTML;
+    if(tn && noteBox.classList.contains('on')) noteBody.innerHTML = tn;
     else if(!tn){ noteBox.classList.remove('on'); noteBtn.classList.remove('on'); }
   }
   function toggleNote(){
     if(!body.classList.contains('is-admin')) return;
-    const tn = $('aside.t-note', ps[cur]); if(!tn) return;
+    const tn = ps[cur] && ps[cur]._tnote; if(!tn) return;
     const open = !noteBox.classList.contains('on');
-    if(open) noteBody.innerHTML = tn.innerHTML;
+    if(open) noteBody.innerHTML = tn;
     noteBox.classList.toggle('on', open);
     noteBtn.classList.toggle('on', open);
   }
   noteBtn.onclick = toggleNote;
   $('#tNoteClose').onclick = () => { noteBox.classList.remove('on'); noteBtn.classList.remove('on'); };
   /* Admin-only launcher briefing card (auto-collected from slide teacher notes) */
-  const noteSlides = ps.map((p, i) => ({ i, h: ($('h2,h1', p)?.textContent || `Slide ${i+1}`).trim(), tn: $('aside.t-note', p) })).filter(x => x.tn);
+  const noteSlides = ps.map((p, i) => ({ i, h: ($('h2,h1', p)?.textContent || `Slide ${i+1}`).trim(), tn: p._tnote })).filter(x => x.tn);
   const lwrap = $('.launcher-wrap');
   if(lwrap && noteSlides.length){
-    lwrap.insertAdjacentHTML('beforeend', `<details class="t-launch-notes"><summary>🔒 Teacher notes &amp; deeper explanations (${noteSlides.length} slide${noteSlides.length>1?'s':''} — admin only)</summary>${noteSlides.map(x => `<div class="tn-slide"><div class="tn-slide-h">Slide ${x.i+1} · ${esc(x.h)}</div>${x.tn.innerHTML}</div>`).join('')}</details>`);
+    lwrap.insertAdjacentHTML('beforeend', `<details class="t-launch-notes"><summary>🔒 Teacher notes &amp; deeper explanations (${noteSlides.length} slide${noteSlides.length>1?'s':''} — admin only)</summary>${noteSlides.map(x => `<div class="tn-slide"><div class="tn-slide-h">Slide ${x.i+1} · ${esc(x.h)}</div>${x.tn}</div>`).join('')}</details>`);
   }
   (function watchAdmin(){
     const sp0 = new URLSearchParams(location.search);
