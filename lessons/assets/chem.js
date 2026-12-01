@@ -1664,7 +1664,7 @@ C['heat-state'] = el => {
             <button type="button" class="hs-clr" style="font:700 ${deck?28:12}px/1 Barlow,Arial,sans-serif;padding:${deck?'4px 10px':'3px 8px'};border:${deck?2.5:1.5}px solid #888;border-radius:6px;background:#fff;color:#333;cursor:pointer">Clear</button>
           </div>
           <div style="border:${deck?2.5:1.5}px solid #c9c3b4;border-radius:8px;overflow:hidden;background:#fff;flex:1;min-height:0;display:flex">
-            <canvas class="hs-gr" style="display:block;width:100%;height:100%;aspect-ratio:360/205"></canvas>
+            <canvas class="hs-gr" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:360/205'}"></canvas>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:${deck?10:8}px">
@@ -1684,7 +1684,7 @@ C['heat-state'] = el => {
     <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?14:12}px;flex:1;min-height:0;align-items:stretch">
       <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;min-height:0">
         <div style="border:${deck?3:2}px solid #111;border-radius:9px;overflow:hidden;background:#f8f7f3;flex:1;min-height:0;display:flex">
-          <canvas class="hs-cv" style="display:block;width:100%;height:100%;aspect-ratio:540/405"></canvas>
+          <canvas class="hs-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:540/405'}"></canvas>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:${deck?8:6}px">
           <button type="button" class="hs-cool" style="${bSt};background:#0b6bcb;border-color:#0b6bcb;color:#fff">🧊 Ice</button>
@@ -2015,10 +2015,13 @@ C['heat-state'] = el => {
   const drawMain = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2), rect = cv.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    if (cv.width !== Math.round(rect.width * dpr) || cv.height !== Math.round(rect.height * dpr)) {
-      cv.width = Math.round(rect.width * dpr); cv.height = Math.round(rect.height * dpr);
-    }
-    ctx.save(); ctx.scale((rect.width * dpr) / CW, (rect.height * dpr) / CH);
+    const W = Math.round(rect.width * dpr), H = Math.round(rect.height * dpr);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const sc = Math.min(W / CW, H / CH);
+    ctx.fillStyle = '#f8f7f3'; ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.translate((W - CW * sc) / 2, (H - CH * sc) / 2);
+    ctx.scale(sc, sc);
     ctx.fillStyle = '#f8f7f3'; ctx.fillRect(0, 0, CW, CH);
 
     const st = stateAt(E, subst);
@@ -2167,10 +2170,13 @@ C['heat-state'] = el => {
     const GW = 360, GH = 205;
     const dpr = Math.min(window.devicePixelRatio || 1, 2), rect = gr.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    if (gr.width !== Math.round(rect.width * dpr) || gr.height !== Math.round(rect.height * dpr)) {
-      gr.width = Math.round(rect.width * dpr); gr.height = Math.round(rect.height * dpr);
-    }
-    gctx.save(); gctx.scale((rect.width * dpr) / GW, (rect.height * dpr) / GH);
+    const W = Math.round(rect.width * dpr), H = Math.round(rect.height * dpr);
+    if (gr.width !== W || gr.height !== H) { gr.width = W; gr.height = H; }
+    const sc = Math.min(W / GW, H / GH);
+    gctx.fillStyle = '#fff'; gctx.fillRect(0, 0, W, H);
+    gctx.save();
+    gctx.translate((W - GW * sc) / 2, (H - GH * sc) / 2);
+    gctx.scale(sc, sc);
     gctx.fillStyle = '#fff'; gctx.fillRect(0, 0, GW, GH);
 
     const padL = 44, padR = 14, padT = 14, padB = 26;

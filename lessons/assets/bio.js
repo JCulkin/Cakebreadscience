@@ -574,9 +574,13 @@ C['enzyme-denat'] = el => {
   const render = now => {
     const dpr = Math.min(window.devicePixelRatio||1, 2), rect = cv.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    if (cv.width !== Math.round(rect.width*dpr) || cv.height !== Math.round(rect.height*dpr)) { cv.width=Math.round(rect.width*dpr); cv.height=Math.round(rect.height*dpr); }
-    ctx.save(); ctx.scale((rect.width*dpr)/CW, (rect.height*dpr)/CH);
-    ctx.fillStyle = temp>=52 ? '#fff5f5' : temp<=12 ? '#f2f8ff' : '#fbfaf6'; ctx.fillRect(0,0,CW,CH);
+    const W = Math.round(rect.width * dpr), H = Math.round(rect.height * dpr);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const bgCol = temp>=52 ? '#fff5f5' : temp<=12 ? '#f2f8ff' : '#fbfaf6';
+    const sc = Math.min(W / CW, H / CH);
+    ctx.fillStyle = bgCol; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate((W - CW * sc) / 2, (H - CH * sc) / 2); ctx.scale(sc, sc);
+    ctx.fillStyle = bgCol; ctx.fillRect(0, 0, CW, CH);
     const ec = ENZ[enzId], pd = phDen(ph, ec);
     enzymes.forEach(e => drawEnzyme(e, Math.max(e.hd, pd), now, ec));
     subs.forEach(s => drawSub(s, ec));
@@ -635,13 +639,20 @@ C['membrane-lab'] = el => {
       <button type="button" class="ml-pause" style="${bSt};margin-left:auto;background:#111;color:#fff">❚❚ Pause</button>
       <button type="button" class="ml-rst" style="${bSt};background:#005e22;border-color:#005e22;color:#fff">Reset</button>
     </div>
-    <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:8px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?280:250}px;display:flex;flex-direction:column">
+    <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:8px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?280:260}px;display:flex;flex-direction:column">
       <div style="position:relative;flex:1;min-height:0;display:flex">
-        <canvas class="ml-cv" style="display:block;width:100%;height:100%;aspect-ratio:720/340"></canvas>
-        <div class="ml-hud" style="position:absolute;right:${deck?12:8}px;bottom:${deck?12:8}px;display:inline-flex;align-items:center;gap:${deck?10:7}px;padding:${deck?'6px 14px':'4px 10px'};background:rgba(255,255,255,.93);border:${deck?2.5:1.5}px solid #111;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.1);pointer-events:none;font-weight:700;font-size:${deck?28:13}px;line-height:1.1">
-          <span style="color:#444"><span class="ml-ll">L</span> <b class="ml-cl" style="color:#111;font-size:${deck?30:15.5}px">0</b></span>
-          <b class="ml-net" style="color:#005e22;font-size:${deck?30:16}px">→</b>
-          <span style="color:#444"><span class="ml-rl">R</span> <b class="ml-cr" style="color:#111;font-size:${deck?30:15.5}px">0</b></span>
+        <canvas class="ml-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:720/340'}"></canvas>
+        <div class="ml-hud" style="position:absolute;left:50%;bottom:${deck?12:8}px;transform:translateX(-50%);width:${deck?'min(500px,46%)':'min(310px,78%)'};background:rgba(255,255,255,.95);border:${deck?2.5:1.5}px solid #111;border-radius:9px;padding:${deck?'5px 10px 7px':'4px 8px 6px'};box-shadow:0 3px 10px rgba(0,0,0,.14);pointer-events:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:${deck?28:12.5}px;line-height:1.05;margin-bottom:${deck?5:4}px">
+            <span style="color:#1e293b"><span class="ml-ll">Water L</span>: <b class="ml-cl">0</b></span>
+            <b class="ml-net" style="color:#005e22;font-size:${deck?28:15}px">→</b>
+            <span style="color:#1e293b"><b class="ml-cr">0</b> :<span class="ml-rl">R</span></span>
+          </div>
+          <div style="position:relative;height:${deck?16:11}px;border-radius:99px;overflow:hidden;background:#e2e8f0;border:1.5px solid #111;display:flex">
+            <div class="ml-bar-l" style="height:100%;width:50%;background:#2563eb;transition:width .25s ease"></div>
+            <div class="ml-bar-r" style="height:100%;flex:1;background:#93c5fd;transition:background .2s"></div>
+            <span style="position:absolute;left:50%;top:0;bottom:0;width:2.5px;transform:translateX(-50%);background:#111;opacity:.85" title="50 / 50 balance"></span>
+          </div>
         </div>
       </div>
       <div class="ml-leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;padding:${deck?'6px 12px':'5px 10px'};background:#f5f2ea;border-top:1.5px solid #d4cfc3;font-size:${deck?28:12.5}px;font-weight:700"></div>
@@ -661,10 +672,32 @@ C['membrane-lab'] = el => {
   const cv = $('.ml-cv', el), ctx = cv.getContext('2d');
   const rg = $('.ml-rg', el), rt = $('.ml-rt', el), gl = $('.ml-gl', el), vg = $('.ml-vg', el), vt = $('.ml-vt', el);
   const leg = $('.ml-leg', el), ll = $('.ml-ll', el), rl = $('.ml-rl', el), cl = $('.ml-cl', el), cr = $('.ml-cr', el), net = $('.ml-net', el), stBox = $('.ml-st', el);
+  const barL = $('.ml-bar-l', el), barR = $('.ml-bar-r', el);
   const atpBtn = $('.ml-atp', el), pauseBtn = $('.ml-pause', el), rstBtn = $('.ml-rst', el);
 
-  const CW = 720, CH = 340, MX = 360, PORES = [64, 122, 180, 238, 296];
+  const CH = 340, PORES = [64, 122, 180, 238, 296];
+  let CW = 720, MX = 360;
   let proc = 'osmosis', grad = 8, temp = 25, atpOn = true, paused = false, pts = [], flash = 0;
+
+  const syncDims = () => {
+    const rect = cv.getBoundingClientRect();
+    if (!rect.width || !rect.height) return rect;
+    const nextW = Math.max(400, Math.round(CH * (rect.width / rect.height)));
+    if (Math.abs(nextW - CW) > 4) {
+      const oldMX = MX, oldW = CW;
+      CW = nextW; MX = CW / 2;
+      pts.forEach(p => {
+        if (p.x < oldMX) {
+          const f = Math.max(0.05, Math.min(0.95, p.x / oldMX));
+          p.x = Math.max(14 + p.r, Math.min(MX - 14 - p.r, f * MX));
+        } else {
+          const f = Math.max(0.05, Math.min(0.95, (p.x - oldMX) / (oldW - oldMX)));
+          p.x = Math.max(MX + 14 + p.r, Math.min(CW - 14 - p.r, MX + f * (CW - MX)));
+        }
+      });
+    }
+    return rect;
+  };
 
   const mkP = (kind, side) => {
     const r = kind==='sugar' ? 18 : kind==='water' ? 8.5 : 10.5;
@@ -706,15 +739,20 @@ C['membrane-lab'] = el => {
     const k = proc==='osmosis'?'water' : proc==='active'?'ion' : 'diff';
     let nL=0, nR=0; pts.forEach(p => { if (p.kind===k) { if (p.x<MX) nL++; else nR++; } });
     cl.textContent = String(nL); cr.textContent = String(nR);
+    const tot = nL + nR || 1;
+    barL.style.width = ((nL / tot) * 100).toFixed(1) + '%';
     if (proc === 'osmosis') {
+      barL.style.background = '#2563eb'; barR.style.background = '#bfdbfe';
       net.textContent = nL>nR+2?'→':nR>nL+2?'←':'⇌';
       stBox.style.borderLeftColor='#2e7d32'; stBox.style.background='#eef7f1';
       stBox.innerHTML = '<b>Osmosis (water only):</b> Small water molecules cross the partially permeable membrane from dilute → concentrated. Large sugar molecules cannot pass.';
     } else if (proc === 'diffusion') {
+      barL.style.background = '#dc2626'; barR.style.background = '#fecaca';
       net.textContent = nL>nR+2?'→':nR>nL+2?'←':'⇌';
       stBox.style.borderLeftColor='#1f6e8c'; stBox.style.background='#eef6f9';
       stBox.innerHTML = nL>nR+2 ? '<b>Passive diffusion:</b> Random motion moves particles down the concentration gradient (high → low). No ATP needed.' : '<b>Dynamic equilibrium:</b> Equal concentration on both sides — particles still move randomly with zero net flow.';
     } else {
+      barL.style.background = '#d8b4fe'; barR.style.background = '#7e22ce';
       net.textContent = atpOn ? '→ ⚡' : '✕';
       stBox.style.borderLeftColor = atpOn?'#c0611b':'#c62828'; stBox.style.background = atpOn?'#fff5eb':'#fdecea';
       stBox.innerHTML = atpOn ? '<b>Active transport:</b> Carrier protein pumps ions <b>against</b> the gradient (low → high) using ATP from respiration.' : '<b>No ATP (respiration stopped):</b> Active transport halts immediately — unlike passive diffusion and osmosis.';
@@ -747,10 +785,11 @@ C['membrane-lab'] = el => {
   };
 
   const render = () => {
-    const dpr = Math.min(window.devicePixelRatio||1, 2), rect = cv.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio||1, 2), rect = syncDims();
+    if (!rect || !rect.width || !rect.height) return;
     if (cv.width !== Math.round(rect.width*dpr) || cv.height !== Math.round(rect.height*dpr)) { cv.width=Math.round(rect.width*dpr); cv.height=Math.round(rect.height*dpr); }
-    ctx.save(); ctx.scale((rect.width*dpr)/CW, (rect.height*dpr)/CH);
+    const sc = (rect.height * dpr) / CH;
+    ctx.save(); ctx.scale(sc, sc);
     ctx.fillStyle='#fbfaf6'; ctx.fillRect(0,0,CW,CH);
     ctx.fillStyle='#555'; ctx.font='800 13px Barlow,Arial'; ctx.textAlign='left';
     ctx.fillText(proc==='osmosis'?'DILUTE (HIGH WATER POTENTIAL)':proc==='active'?'SOIL (LOW CONC.)':'SIDE A', 14, 18);
