@@ -145,6 +145,52 @@ const ADV = (() => {
 
   /* ---------- nav bar (one bar: brand, Cakelab, the two big actions, then small links) ---------- */
   const DRAGON = 'Crumbmaw';
+  /* Keep bland/pub/{uid} synced when a player levels up, finishes a mission, or changes gear/look outside the World Map
+     so midnight boss fights never run with stale stats/fx. Uses rtUpdate to preserve any existing pub fields. */
+  function syncPub() {
+    if (!QE.online || !QE.user || (!S.joinedMap && !S.dayNo)) return;
+    const s = stats();
+    const fields = { name: QE.boardName(), look: look(), eq: eq(), lvl: s.l, str: s.str, hp: s.hp, mag: s.mag, fx: s.gear.fx, t: Date.now() };
+    const path = 'bland/pub/' + QE.user.uid;
+    if (window.CBSNet && CBSNet.rtUpdate) CBSNet.rtUpdate(path, fields, 8000).catch(() => {});
+    else if (typeof firebase !== 'undefined' && firebase.database) firebase.database().ref(path).update(fields).catch(() => {});
+  }
+  /* Auto-unequip expired weekly Main Character items (syringe / pebble / dodgeball) on any Breadventure page,
+     checked at most once per session and only when the player currently has a Main Character item equipped. */
+  let legendChecked = false;
+  function checkLegends() {
+    if (legendChecked || !QE.online || !QE.user || typeof ADV_BY === 'undefined') return;
+    const cur = eq();
+    const worn = Object.entries(cur).filter(([, id]) => id && ADV_BY[id] && ADV_BY[id].legend);
+    if (!worn.length) return;
+    const sig = QE.user.uid + '|' + QE.TODAY;
+    try { if (sessionStorage.getItem('cbs.adv.legendChk') === sig) { legendChecked = true; return; } } catch (e) {}
+    legendChecked = true;
+    QE.board().then(rows => {
+      try { sessionStorage.setItem('cbs.adv.legendChk', sig); } catch (e) {}
+      const holders = {};
+      [['syringe', 'B'], ['pebble', 'C'], ['dodgeball', 'P']].forEach(([id, f]) => {
+        const top = rows.filter(r => r.l7[f] > 0).sort((a, c) => c.l7[f] - a.l7[f])[0];
+        if (top && top.me) holders[id] = true;
+      });
+      let changed = false;
+      const next = Object.assign({}, cur);
+      worn.forEach(([k, id]) => {
+        if (!holders[id]) {
+          const st = ADV_ITEMS.find(i => ADV_FITS(i, k) && i.from === 'Starter outfit' && (i.slot !== 'hand' || i.side === k[0]));
+          next[k] = st ? st.id : null;
+          changed = true;
+        }
+      });
+      if (changed) {
+        try { localStorage.setItem('cbs.adventurer.eq', JSON.stringify(next)); } catch (e) {}
+        QE.syncLook();
+        syncPub();
+      }
+    }).catch(() => { legendChecked = false; });
+  }
+  QE.onChange(checkLegends);
+
   /* level-up pop-up: once per level, on any Questing page with the nav bar (never mid-mission) */
   let navOn = false;
   function levelCheck() {
@@ -153,7 +199,7 @@ const ADV = (() => {
     if (S.lvSeen == null || S.lvSeen > l) { S.lvSeen = l; save(); return; }   // first time on this account: no flood of pop-ups
     if (l === S.lvSeen) return;
     const news = UNLOCKS.filter(u => u.lv > S.lvSeen && u.lv <= l), nx = UNLOCKS.find(u => u.lv > l);
-    S.lvSeen = l; save(); try { QE.log('★', `Reached level ${l}`); } catch (e) {}
+    S.lvSeen = l; save(); syncPub(); try { QE.log('★', `Reached level ${l}`); } catch (e) {}
     storyModal(`<div class="ch">Level up</div><h2>Level ${l}!</h2><div class="pics"><img src="${PIXEL.figure(eq(), look())}" width="100" alt=""></div>
       ${news.length ? `<p><b>New for you:</b></p>${news.map(u => `<p>${ui(u.px, 20)} <b>${u.name}.</b> ${u.what}</p>`).join('')}` : '<p>Stronger, tougher and more magical.</p>'}
       ${nx ? `<p style="color:#666;font-size:15px">Next: ${ui(nx.px, 16)} ${nx.name} at level ${nx.lv}.${nx.lv > CAP_BASE ? ` Level ${nx.lv} needs ${capFor(nx.lv)} secured spec points.` : ' Earn XP from missions and flashcards to reach it.'}</p>` : ''}`, 'Nice →');
@@ -471,5 +517,5 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
   const ui = (name, sz, swap) => `<img class="px ui-ic" src="${icon(name, swap)}"${sz ? ` style="width:${sz}px;height:${sz}px"` : ''} alt="" aria-hidden="true">`;
   const mono = (name, sz) => `<img class="ui-svg" src="/img/icons/${name}.svg"${sz ? ` style="width:${sz}px;height:${sz}px"` : ''} alt="" aria-hidden="true">`;
 
-  return { get S() { return S; }, get gained() { return gained; }, pending, collect, MOVE_CAP, UNLOCKS, unlockLv, can, nextUnlock, SLOT_LOCK, save, reset, look, hasLook, nick, eq, gear, SET_PCT, LV, BASE, TOTAL, SCI, securedTotal, CAP_BASE, CAP_STEP, capFor, levelCap, toNextCap, xpFor, rawLevel, level, stats, nav, icon, ui, mono, face, IMG, ICONS, UI_ICONS, DRAGON, storyIntro, storyRescue, keys, CH1 };
+  return { get S() { return S; }, get gained() { return gained; }, pending, collect, syncPub, MOVE_CAP, UNLOCKS, unlockLv, can, nextUnlock, SLOT_LOCK, save, reset, look, hasLook, nick, eq, gear, SET_PCT, LV, BASE, TOTAL, SCI, securedTotal, CAP_BASE, CAP_STEP, capFor, levelCap, toNextCap, xpFor, rawLevel, level, stats, nav, icon, ui, mono, face, IMG, ICONS, UI_ICONS, DRAGON, storyIntro, storyRescue, keys, CH1 };
 })();

@@ -345,7 +345,8 @@ $('repBtn').onclick = () => {
 /* results: saved through the engine like a mission (coins, Health and the day's revision build up quietly for Questing) */
 async function finish() {
   const right = PS.res.filter(r => r.ok).length;
-  QE.finishMission({ coins: 10, right });
+  const minRight = Math.min(3, PS.qs.length), metEffort = right >= minRight;
+  QE.finishMission({ coins: metEffort ? 10 : right * 2, right, countDay: metEffort });
   QE.log('•', `Practice ${PS.point ? 'spec point ' + PS.point.slice(1) : PS.sub.key.slice(1) + ' ' + PS.sub.name}: ${right}/${PS.qs.length} right`);
   if (HW.id && !HW.a) await loadHw();
   let hwRes = null;

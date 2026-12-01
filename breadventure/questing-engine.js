@@ -446,7 +446,7 @@ const QE = (() => {
   }
 
   /* ---------- flashcards ---------- */
-  const HEAL_MISSION = 2, CARD = { xp: 2, xpCap: 60, hp: 1, mana: 1, coinEvery: 5, doneAt: 15 };
+  const HEAL_MISSION = 2, CARD = { xp: 2, xpCap: 60, hp: 1, mana: 1, coinEvery: 5, coinCap: 6, doneAt: 15 };
   function earn({ hp = 0, mana = 0 } = {}) {
     GAME.pool = GAME.pool || { hp: 0, mana: 0 };
     GAME.pool.hp = Math.min(200, (GAME.pool.hp || 0) + hp); GAME.pool.mana = Math.min(200, (GAME.pool.mana || 0) + mana);
@@ -457,13 +457,15 @@ const QE = (() => {
   function cardDay() {
     GAME.cd = GAME.cd || {};
     const keep = Object.keys(GAME.cd).sort().slice(-14); for (const k in GAME.cd) if (!keep.includes(k)) delete GAME.cd[k];
-    return GAME.cd[TODAY] = GAME.cd[TODAY] || { n: 0, xp: 0, coins: 0, due: null, done: false };
+    return GAME.cd[TODAY] = GAME.cd[TODAY] || { n: 0, xp: 0, coins: 0, due: null, done: false, seen: [] };
   }
   /* called once when Flashcards opens: how many cards are due today (only the first call of the day counts) */
   function cardsDue(n) { const d = cardDay(); if (d.due == null) { d.due = n; GAME.updatedAt = Date.now(); save(); } return d; }
   const cardsTarget = () => { const d = (GAME.cd || {})[TODAY]; return d && d.due != null ? Math.max(1, Math.min(CARD.doneAt, d.due)) : CARD.doneAt; };
-  /* grade 1 Again · 2 Hard · 3 Good · 4 Easy. Returns { notes, day, done (just finished today's cards), loot }.
-     due = false (a card reviewed early, e.g. from a spec-point session): still counts for securing, but no XP/Health/mana/coins/daily count */
+  /* grade 1 Again · 2 Hard · 3 Good · 4 Easy. Returns { notes, day, done (just finished today's cards), loot, rewarded }.
+     due = false (a card reviewed early, e.g. from a spec-point session): still counts for securing, but no XP/Health/mana/coins/daily count.
+     grade === 1 (Again) re-queues the card in SM-2 with interval 0, so it never awards XP/Health/mana/coins or advances d.n;
+     each card key can only award rewards once per calendar day (prevents page-reload farming). */
   function recordCard(key, spec, grade, lootPick, due = true) {
     const c = Object.assign({ c: 0, n: 0 }, (PROG.cards || {})[key]), notes = [], ok = grade >= 3;
     const before = spec && POINT_QS[spec] ? pointState(spec) : null;
@@ -480,10 +482,15 @@ const QE = (() => {
     PROG.cards = PROG.cards || {}; PROG.cards[key] = c; cardsV++;
     if (before) pointNotes(spec, before, notes);
     const d = cardDay();
-    if (!due) { PROG.updatedAt = Date.now(); save(); return { notes, day: d, done: false, loot: null }; }   // not due: practice only
+    d.seen = Array.isArray(d.seen) ? d.seen : [];
+    if (!due || grade < 2 || d.seen.includes(key)) {
+      PROG.updatedAt = Date.now(); save();
+      return { notes, day: d, done: false, loot: null, rewarded: false };
+    }
+    d.seen.push(key);
     d.n++;
     if (d.xp < CARD.xpCap) { const x = Math.min(CARD.xp, CARD.xpCap - d.xp); d.xp += x; PROG.xp += x; }
-    if (d.n % CARD.coinEvery === 0) { d.coins++; GAME.coins = (GAME.coins || 0) + 1; notes.push('+1 coin'); }
+    if (d.n % CARD.coinEvery === 0 && (d.coins || 0) < CARD.coinCap) { d.coins = (d.coins || 0) + 1; GAME.coins = (GAME.coins || 0) + 1; notes.push('+1 coin'); }
     earn({ hp: CARD.hp, mana: CARD.mana });
     let done = false, loot = null;
     if (!d.done && d.n >= cardsTarget()) {
@@ -493,7 +500,7 @@ const QE = (() => {
     }
     PROG.updatedAt = Date.now(); GAME.updatedAt = Date.now();
     save(done);
-    return { notes, day: d, done, loot };
+    return { notes, day: d, done, loot, rewarded: true };
   }
   /* bring in card progress made before 10 Nov (SM-2 repetitions ≥ 2 = right on two sessions) so nobody starts from zero */
   function importCards(list) {

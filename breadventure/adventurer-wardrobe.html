@@ -363,6 +363,7 @@ $('saveLook').onclick = async () => {
   base.v = 1;
   try { localStorage.setItem(KEY_BASE, JSON.stringify(base)); } catch (e) {}
   QE.syncLook();
+  ADV.syncPub();
   if (QE.user) { try { await QE.within(QE.save(true), 4000); } catch (e) {} }
   if (isNew) { location.href = 'adventurer-home.html'; return; }
   btn.disabled = false; btn.textContent = 'Save look →';
@@ -370,7 +371,7 @@ $('saveLook').onclick = async () => {
   nameStatus();
 };
 
-function saveEq() { try { localStorage.setItem(KEY_EQ, JSON.stringify(eq)); } catch (e) {} QE.syncLook(); }
+function saveEq() { try { localStorage.setItem(KEY_EQ, JSON.stringify(eq)); } catch (e) {} QE.syncLook(); ADV.syncPub(); }
 
 QE.onChange(() => {
   if (mode === 'gear') base = ADV.look();

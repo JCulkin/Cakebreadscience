@@ -509,6 +509,7 @@ async function finish() {
   const drop = metEffort ? (Math.random() < 1 / 67 && ADV_ITEMS.find(i => i.id === 'calc67') || pool[Math.floor(Math.random() * pool.length)]) : null;   // the 6-7 Calculator: 1 in 67; requires honest effort (≥3 right incl. Second Wind)
   const firstRev = !QE.revisedToday();
   QE.finishMission({ coins, loot: drop ? drop.id : null, right, countDay: metEffort });
+  ADV.syncPub();
   QE.log('•', `Mission ${MS.sub.key.slice(1)} vs “${MS.foe.name}”: ${right}/${MS.qs.length} right first time${MS.fixed ? ` (+${MS.fixed} fixed)` : ''}, ${won ? 'busted it' : 'it got away'} · +${coins} coins · ${drop ? 'loot: ' + drop.name : `no loot (< ${minRight} right)`}`);
   if (HW.id && !HW.a) await loadHw();
   let hwRes = null;

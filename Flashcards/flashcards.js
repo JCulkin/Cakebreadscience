@@ -1228,11 +1228,11 @@ window.rateCard = async function (quality) {
       } else {
         const faceImg = `<img src="/img/mascot/head-${['worried', 'worried', 'think', 'happy', 'laugh'][quality] || 'happy'}.webp" alt="" style="width:26px;vertical-align:middle;margin:-6px 6px -6px -4px">`;
         if (quality === 1) {
-          gain(faceImg + 'Back soon in this session' + (wasDue ? ' · +2 XP · ❤ +1 · 🔮 +1' : ''));
+          gain(faceImg + 'Back soon in this session');
         } else {
-          gain(faceImg + (wasDue
+          gain(faceImg + (res.rewarded
             ? [res.day.xp < QE.CARD.xpCap || res.day.n * QE.CARD.xp <= QE.CARD.xpCap ? '+2 XP' : '', '❤ +1', '🔮 +1'].filter(Boolean).join(' · ') + (res.notes.length ? ' · ' + res.notes.join(' · ') : '')
-            : (res.notes.length ? res.notes.join(' · ') : 'Practice only (not due yet)')));
+            : (res.notes.length ? res.notes.join(' · ') : (wasDue ? 'Already counted today' : 'Practice only (not due yet)'))));
         }
         if (res.done) {
           showLoot(res.loot);
