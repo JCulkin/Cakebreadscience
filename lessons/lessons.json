@@ -83,10 +83,10 @@
               "status": "checked",
               "draftUpdated": "2026-12-01",
               "versions": [
-                "2026-12-01-3"
+                "2026-12-01-4"
               ],
               "split": true,
-              "studentStatus": "draft"
+              "studentStatus": "checked"
             },
             {
               "code": "2e",
