@@ -619,13 +619,12 @@ C['membrane-lab'] = el => {
   const deck = isDeck(el);
   el.classList.add('nonav');
   el.addEventListener('click', e => e.stopPropagation());
-  el.style.cssText += `display:flex;flex-direction:column;gap:${deck?10:8}px;width:100%;height:100%;min-height:0;font-family:Barlow,Arial,sans-serif`;
+  el.style.cssText += `display:flex;flex-direction:column;gap:${deck?8:7}px;width:100%;height:100%;min-height:0;font-family:Barlow,Arial,sans-serif`;
 
   const bSt = deck
-    ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:7px 14px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
+    ? 'font:700 26px/1.1 Barlow,Arial,sans-serif;padding:6px 14px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
     : 'font:700 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 11px;border:2px solid #111;border-radius:6px;background:#fff;color:#111;cursor:pointer';
-  const lblFs = deck ? '28px' : '13.5px';
-  const gridCols = deck ? '1.12fr 0.88fr' : 'repeat(auto-fit,minmax(260px,1fr))';
+  const lblFs = deck ? '25px' : '13.5px';
 
   el.innerHTML = `
     <div style="display:flex;flex-wrap:wrap;gap:${deck?8:6}px;align-items:center">
@@ -636,47 +635,41 @@ C['membrane-lab'] = el => {
       <button type="button" class="ml-pause" style="${bSt};margin-left:auto;background:#111;color:#fff">❚❚ Pause</button>
       <button type="button" class="ml-rst" style="${bSt};background:#005e22;border-color:#005e22;color:#fff">Reset</button>
     </div>
-    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?14:12}px;flex:1;min-height:0;align-items:stretch">
-      <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;min-height:0">
-        <div style="border:${deck?3.5:2}px solid #111;border-radius:8px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?220:210}px;display:flex;flex-direction:column">
-          <canvas class="ml-cv" style="display:block;width:100%;flex:1;min-height:0;aspect-ratio:560/320"></canvas>
-          <div class="ml-leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;padding:${deck?'6px 12px':'5px 9px'};background:#f5f2ea;border-top:1.5px solid #d4cfc3;font-size:${deck?28:12}px;font-weight:700"></div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:${deck?10:8}px">
-          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'6px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
-            <span style="display:flex;justify-content:space-between"><span class="ml-gl">Gradient</span><b class="ml-vg" style="color:#005e22">High</b></span>
-            <input class="ml-rg" type="range" min="0" max="10" step="1" value="8" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:4px">
-          </label>
-          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'6px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
-            <span style="display:flex;justify-content:space-between">Temp <b class="ml-vt" style="color:#005e22">25 °C</b></span>
-            <input class="ml-rt" type="range" min="5" max="55" step="5" value="25" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:4px">
-          </label>
+    <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:8px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?280:250}px;display:flex;flex-direction:column">
+      <div style="position:relative;flex:1;min-height:0;display:flex">
+        <canvas class="ml-cv" style="display:block;width:100%;height:100%;aspect-ratio:720/340"></canvas>
+        <div class="ml-hud" style="position:absolute;right:${deck?12:8}px;bottom:${deck?12:8}px;display:inline-flex;align-items:center;gap:${deck?10:7}px;padding:${deck?'6px 14px':'4px 10px'};background:rgba(255,255,255,.93);border:${deck?2.5:1.5}px solid #111;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.1);pointer-events:none;font-weight:700;font-size:${deck?24:13}px;line-height:1.1">
+          <span style="color:#444"><span class="ml-ll">L</span> <b class="ml-cl" style="color:#111;font-size:${deck?28:15.5}px">0</b></span>
+          <b class="ml-net" style="color:#005e22;font-size:${deck?28:16}px">→</b>
+          <span style="color:#444"><span class="ml-rl">R</span> <b class="ml-cr" style="color:#111;font-size:${deck?28:15.5}px">0</b></span>
         </div>
       </div>
-      <div style="display:flex;flex-direction:column;gap:${deck?10:8}px;justify-content:center">
-        <div style="background:#fbfaf6;border:${deck?3:2}px solid #111;border-radius:8px;padding:${deck?12:10}px">
-          <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center">
-            <div style="background:#fff;border:1.5px solid #d4cfc3;border-radius:6px;padding:7px"><small class="ml-ll" style="display:block;font-size:${deck?28:11}px;font-weight:700;color:#555">Left</small><b class="ml-cl" style="font-size:${deck?36:22}px">0</b></div>
-            <div><small style="display:block;font-size:${deck?28:10.5}px;font-weight:700;color:#555">Net</small><b class="ml-net" style="font-size:${deck?38:24}px;color:#005e22">→</b></div>
-            <div style="background:#fff;border:1.5px solid #d4cfc3;border-radius:6px;padding:7px"><small class="ml-rl" style="display:block;font-size:${deck?28:11}px;font-weight:700;color:#555">Right</small><b class="ml-cr" style="font-size:${deck?36:22}px">0</b></div>
-          </div>
-        </div>
-        <div class="ml-st" style="padding:${deck?'10px 14px':'9px 11px'};border-radius:7px;border-left:5px solid #2e7d32;background:#eef7f1;font-size:${deck?28:14}px;line-height:1.3"></div>
-      </div>
-    </div>`;
+      <div class="ml-leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;padding:${deck?'6px 12px':'5px 10px'};background:#f5f2ea;border-top:1.5px solid #d4cfc3;font-size:${deck?24:12.5}px;font-weight:700"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:${deck?10:8}px">
+      <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'5px 12px':'6px 10px'};font-weight:700;font-size:${lblFs}">
+        <span style="display:flex;justify-content:space-between"><span class="ml-gl">Gradient</span><b class="ml-vg" style="color:#005e22">High</b></span>
+        <input class="ml-rg" type="range" min="0" max="10" step="1" value="8" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:3px">
+      </label>
+      <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'5px 12px':'6px 10px'};font-weight:700;font-size:${lblFs}">
+        <span style="display:flex;justify-content:space-between">Temp <b class="ml-vt" style="color:#005e22">25 °C</b></span>
+        <input class="ml-rt" type="range" min="5" max="55" step="5" value="25" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:3px">
+      </label>
+    </div>
+    <div class="ml-st" style="padding:${deck?'8px 14px':'7px 11px'};border-radius:7px;border-left:5px solid #2e7d32;background:#eef7f1;font-size:${deck?24:13.5}px;line-height:1.3"></div>`;
 
   const cv = $('.ml-cv', el), ctx = cv.getContext('2d');
   const rg = $('.ml-rg', el), rt = $('.ml-rt', el), gl = $('.ml-gl', el), vg = $('.ml-vg', el), vt = $('.ml-vt', el);
   const leg = $('.ml-leg', el), ll = $('.ml-ll', el), rl = $('.ml-rl', el), cl = $('.ml-cl', el), cr = $('.ml-cr', el), net = $('.ml-net', el), stBox = $('.ml-st', el);
   const atpBtn = $('.ml-atp', el), pauseBtn = $('.ml-pause', el), rstBtn = $('.ml-rst', el);
 
-  const CW = 560, CH = 320, MX = 280, PORES = [60, 114, 168, 222, 276];
+  const CW = 720, CH = 340, MX = 360, PORES = [64, 122, 180, 238, 296];
   let proc = 'osmosis', grad = 8, temp = 25, atpOn = true, paused = false, pts = [], flash = 0;
 
   const mkP = (kind, side) => {
-    const r = kind==='sugar'?13.5 : kind==='water'?6 : 8;
-    const x0 = side==='L' ? 16+r : MX+16+r, x1 = side==='L' ? MX-16-r : CW-16-r, a = Math.random()*6.28;
-    return { kind, r, x:x0+Math.random()*(x1-x0), y:26+r+Math.random()*(CH-44-2*r), vx:Math.cos(a), vy:Math.sin(a), cd:0 };
+    const r = kind==='sugar' ? 18 : kind==='water' ? 8.5 : 10.5;
+    const x0 = side==='L' ? 16+r : MX+18+r, x1 = side==='L' ? MX-18-r : CW-16-r, a = Math.random()*6.28;
+    return { kind, r, x:x0+Math.random()*(x1-x0), y:32+r+Math.random()*(CH-48-2*r), vx:Math.cos(a), vy:Math.sin(a), cd:0 };
   };
 
   const reset = () => {
@@ -689,20 +682,20 @@ C['membrane-lab'] = el => {
       b.style.color = on ? '#fff' : '#111';
     });
     if (proc === 'osmosis') {
-      gl.textContent = 'Right sugar'; ll.textContent = 'Water (L)'; rl.textContent = 'Water (R)';
-      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:10px;height:10px;border:1.5px solid #111;border-radius:50%;background:#42a5f5;display:inline-block"></i>Water (passes pores)</span><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:14px;height:14px;border:1.5px solid #111;border-radius:50%;background:#ffb74d;display:inline-block"></i>Sugar (too big)</span>`;
-      const rSug = Math.round(grad*1.3), rWat = Math.max(8, 30 - Math.round((rSug-2)*1.5));
+      gl.textContent = 'Right sugar'; ll.textContent = 'Water L'; rl.textContent = 'R';
+      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:12px;height:12px;border:1.5px solid #111;border-radius:50%;background:#42a5f5;display:inline-block"></i>Water (passes pores)</span><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:16px;height:16px;border:1.5px solid #111;border-radius:50%;background:#ffb74d;display:inline-block"></i>Sugar (too big)</span>`;
+      const rSug = Math.round(grad*1.2), rWat = Math.max(8, 28 - Math.round((rSug-2)*1.5));
       for (let i=0;i<2;i++) pts.push(mkP('sugar','L')); for (let i=0;i<rSug;i++) pts.push(mkP('sugar','R'));
-      for (let i=0;i<30;i++) pts.push(mkP('water','L')); for (let i=0;i<rWat;i++) pts.push(mkP('water','R'));
+      for (let i=0;i<28;i++) pts.push(mkP('water','L')); for (let i=0;i<rWat;i++) pts.push(mkP('water','R'));
     } else if (proc === 'diffusion') {
       gl.textContent = 'Gradient'; ll.textContent = 'Left'; rl.textContent = 'Right';
-      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:11px;height:11px;border:1.5px solid #111;border-radius:50%;background:#ef5350;display:inline-block"></i>Diffusing particles (high → low)</span>`;
-      const nL = Math.round(21 + grad*1.9);
-      for (let i=0;i<nL;i++) pts.push(mkP('diff','L')); for (let i=0;i<42-nL;i++) pts.push(mkP('diff','R'));
+      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:13px;height:13px;border:1.5px solid #111;border-radius:50%;background:#ef5350;display:inline-block"></i>Diffusing particles (high → low)</span>`;
+      const nL = Math.round(20 + grad*1.8);
+      for (let i=0;i<nL;i++) pts.push(mkP('diff','L')); for (let i=0;i<40-nL;i++) pts.push(mkP('diff','R'));
     } else {
-      gl.textContent = 'Cell ions (R)'; ll.textContent = 'Soil (low)'; rl.textContent = 'Root (high)';
-      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:11px;height:11px;border:1.5px solid #111;border-radius:50%;background:#8e24aa;display:inline-block"></i>Mineral ion</span><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:11px;height:11px;border:1.5px solid #111;border-radius:3px;background:#ffd600;display:inline-block"></i>ATP pump</span>`;
-      for (let i=0;i<10;i++) pts.push(mkP('ion','L')); for (let i=0;i<14+grad*2;i++) pts.push(mkP('ion','R'));
+      gl.textContent = 'Cell ions (R)'; ll.textContent = 'Soil'; rl.textContent = 'Root';
+      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:13px;height:13px;border:1.5px solid #111;border-radius:50%;background:#8e24aa;display:inline-block"></i>Mineral ion</span><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:13px;height:13px;border:1.5px solid #111;border-radius:3px;background:#ffd600;display:inline-block"></i>ATP pump</span>`;
+      for (let i=0;i<10;i++) pts.push(mkP('ion','L')); for (let i=0;i<14+grad*1.8;i++) pts.push(mkP('ion','R'));
     }
     updateUI();
   };
@@ -730,7 +723,7 @@ C['membrane-lab'] = el => {
 
   const step = dt => {
     if (paused) return;
-    const spd = 38 + temp*2.1;
+    const spd = 48 + temp*2.4;
     if (flash > 0) flash = Math.max(0, flash - dt*2.5);
     pts.forEach(p => {
       if (p.cd > 0) p.cd -= dt;
@@ -738,16 +731,16 @@ C['membrane-lab'] = el => {
       p.x += p.vx*s*dt; p.y += p.vy*s*dt;
       if (Math.random() < 0.04) { const a = Math.atan2(p.vy,p.vx)+(Math.random()-.5)*0.9; p.vx=Math.cos(a); p.vy=Math.sin(a); }
       if (p.x<12+p.r){p.x=12+p.r;p.vx=Math.abs(p.vx);} if (p.x>CW-12-p.r){p.x=CW-12-p.r;p.vx=-Math.abs(p.vx);}
-      if (p.y<24+p.r){p.y=24+p.r;p.vy=Math.abs(p.vy);} if (p.y>CH-12-p.r){p.y=CH-12-p.r;p.vy=-Math.abs(p.vy);}
-      const cross = (ox<MX && p.x>=MX-p.r-4) || (ox>MX && p.x<=MX+p.r+4);
+      if (p.y<28+p.r){p.y=28+p.r;p.vy=Math.abs(p.vy);} if (p.y>CH-12-p.r){p.y=CH-12-p.r;p.vy=-Math.abs(p.vy);}
+      const cross = (ox<MX && p.x>=MX-p.r-6) || (ox>MX && p.x<=MX+p.r+6);
       if (cross) {
         if (proc === 'osmosis') {
-          if (p.kind==='sugar' || !PORES.some(py => Math.abs(p.y-py)<15)) {
-            if (ox<MX){p.x=MX-p.r-6;p.vx=-Math.abs(p.vx);} else {p.x=MX+p.r+6;p.vx=Math.abs(p.vx);}
+          if (p.kind==='sugar' || !PORES.some(py => Math.abs(p.y-py)<12)) {
+            if (ox<MX){p.x=MX-p.r-7;p.vx=-Math.abs(p.vx);} else {p.x=MX+p.r+7;p.vx=Math.abs(p.vx);}
           }
         } else if (proc === 'active') {
-          if (atpOn && ox<MX && Math.abs(p.y-164)<26 && p.cd<=0) { p.x=MX+p.r+14; p.vx=Math.abs(p.vx)+0.3; p.cd=1.4; flash=1; }
-          else if (ox<MX){p.x=MX-p.r-6;p.vx=-Math.abs(p.vx);} else {p.x=MX+p.r+6;p.vx=Math.abs(p.vx);}
+          if (atpOn && ox<MX && Math.abs(p.y-170)<34 && p.cd<=0) { p.x=MX+p.r+18; p.vx=Math.abs(p.vx)+0.3; p.cd=1.4; flash=1; }
+          else if (ox<MX){p.x=MX-p.r-7;p.vx=-Math.abs(p.vx);} else {p.x=MX+p.r+7;p.vx=Math.abs(p.vx);}
         }
       }
     });
@@ -759,29 +752,31 @@ C['membrane-lab'] = el => {
     if (cv.width !== Math.round(rect.width*dpr) || cv.height !== Math.round(rect.height*dpr)) { cv.width=Math.round(rect.width*dpr); cv.height=Math.round(rect.height*dpr); }
     ctx.save(); ctx.scale((rect.width*dpr)/CW, (rect.height*dpr)/CH);
     ctx.fillStyle='#fbfaf6'; ctx.fillRect(0,0,CW,CH);
-    ctx.fillStyle='#666'; ctx.font='800 12px Barlow,Arial'; ctx.textAlign='left';
-    ctx.fillText(proc==='osmosis'?'DILUTE (HIGH WATER POTENTIAL)':proc==='active'?'SOIL (LOW CONC.)':'SIDE A', 12, 16);
+    ctx.fillStyle='#555'; ctx.font='800 13px Barlow,Arial'; ctx.textAlign='left';
+    ctx.fillText(proc==='osmosis'?'DILUTE (HIGH WATER POTENTIAL)':proc==='active'?'SOIL (LOW CONC.)':'SIDE A', 14, 18);
     ctx.textAlign='right';
-    ctx.fillText(proc==='osmosis'?'SUGAR SOLUTION':proc==='active'?'ROOT CELL (HIGH CONC.)':'SIDE B', CW-12, 16);
+    ctx.fillText(proc==='osmosis'?'SUGAR SOLUTION':proc==='active'?'ROOT CELL (HIGH CONC.)':'SIDE B', CW-14, 18);
     if (proc === 'osmosis') {
       ctx.fillStyle='#7b4fa0';
-      [[24,46],[74,100],[128,154],[182,208],[236,262],[290,310]].forEach(([a,b])=>ctx.fillRect(MX-5,a,10,b-a));
+      [[28,50],[78,108],[136,166],[194,224],[252,282],[310,330]].forEach(([a,b])=>ctx.fillRect(MX-6,a,12,b-a));
     } else if (proc === 'active') {
-      ctx.fillStyle='#7b4fa0'; ctx.fillRect(MX-5,24,10,114); ctx.fillRect(MX-5,190,10,120);
-      ctx.fillStyle = atpOn ? (flash>0?'#ff9800':'#c0611b') : '#9e9e9e'; ctx.strokeStyle='#111'; ctx.lineWidth=2;
-      ctx.fillRect(MX-14,138,28,52); ctx.strokeRect(MX-14,138,28,52);
+      ctx.fillStyle='#7b4fa0'; ctx.fillRect(MX-6,28,12,106); ctx.fillRect(MX-6,206,12,124);
+      ctx.fillStyle = atpOn ? (flash>0?'#ff9800':'#c0611b') : '#9e9e9e'; ctx.strokeStyle='#111'; ctx.lineWidth=2.4;
+      ctx.fillRect(MX-18,134,36,72); ctx.strokeRect(MX-18,134,36,72);
       if (atpOn) {
         ctx.fillStyle='#ffd600'; ctx.beginPath();
-        ctx.moveTo(MX-4,146); ctx.lineTo(MX+7,146); ctx.lineTo(MX+1,162); ctx.lineTo(MX+8,162); ctx.lineTo(MX-5,183); ctx.lineTo(MX-1,166); ctx.lineTo(MX-8,166); ctx.closePath();
+        ctx.moveTo(MX-5,146); ctx.lineTo(MX+9,146); ctx.lineTo(MX+2,167); ctx.lineTo(MX+11,167); ctx.lineTo(MX-6,195); ctx.lineTo(MX-1,173); ctx.lineTo(MX-10,173); ctx.closePath();
         ctx.fill(); ctx.stroke();
-      } else { ctx.fillStyle='#fff'; ctx.font='800 10px Barlow,Arial'; ctx.textAlign='center'; ctx.fillText('NO',MX,161); ctx.fillText('ATP',MX,174); }
+      } else { ctx.fillStyle='#fff'; ctx.font='800 12px Barlow,Arial'; ctx.textAlign='center'; ctx.fillText('NO',MX,166); ctx.fillText('ATP',MX,182); }
     } else {
-      ctx.strokeStyle='#7b4fa0'; ctx.lineWidth=6; ctx.setLineDash([15,10]); ctx.beginPath(); ctx.moveTo(MX,24); ctx.lineTo(MX,CH-10); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle='#7b4fa0'; ctx.lineWidth=7; ctx.setLineDash([16,11]); ctx.beginPath(); ctx.moveTo(MX,28); ctx.lineTo(MX,CH-10); ctx.stroke(); ctx.setLineDash([]);
     }
     pts.forEach(p => {
       ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.28);
       ctx.fillStyle = p.kind==='sugar'?'#ffb74d':p.kind==='water'?'#42a5f5':p.kind==='ion'?'#8e24aa':'#ef5350';
-      ctx.fill(); ctx.lineWidth=p.kind==='sugar'?2.2:1.5; ctx.strokeStyle='#111'; ctx.stroke();
+      ctx.fill(); ctx.lineWidth=p.kind==='sugar'?2.4:1.8; ctx.strokeStyle='#111'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(p.x-p.r*0.3,p.y-p.r*0.3,p.r*0.24,0,6.28);
+      ctx.fillStyle='rgba(255,255,255,.45)'; ctx.fill();
     });
     ctx.restore();
   };
