@@ -1660,7 +1660,7 @@ C['heat-state'] = el => {
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:${deck?8:6}px;background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:8px;padding:${deck?'8px 12px':'7px 10px'}">
           <button type="button" class="hs-cool" style="${bSt};background:#0b6bcb;border-color:#0b6bcb;color:#fff">🧊 Ice</button>
-          <input class="hs-rate" type="range" min="-100" max="100" step="5" value="0" aria-label="Cool with ice or heat with flame" style="flex:1 1 130px;accent-color:#111;cursor:pointer">
+          <input class="hs-rate" type="range" min="-100" max="100" step="5" value="0" aria-label="Cool with ice (left) or heat with flame (right)" style="flex:1 1 130px;accent-color:#111;cursor:pointer;background:linear-gradient(90deg,#bae6fd 0%,#e5e7eb 50%,#fecaca 100%);border-radius:99px;height:8px">
           <button type="button" class="hs-heat" style="${bSt};background:#c8001e;border-color:#c8001e;color:#fff">🔥 Heat</button>
           <button type="button" class="hs-stop" style="${bSt}">⏸ Hold</button>
         </div>
@@ -1729,7 +1729,7 @@ C['heat-state'] = el => {
   boilOrder.forEach((idx, r) => { boilRank[idx] = r; });
 
   let subst = 'water'; // 'water' | 'co2'
-  let E = 6;           // Thermal energy 0..100
+  let E = 12;          // Thermal energy 0..100 (starts at -10 °C so both Ice & Heat respond right away)
   let rate = 0;        // -1..+1 (Ice .. Off .. Heat)
   let showAtt = false;
   let clock = 0;
@@ -1776,8 +1776,8 @@ C['heat-state'] = el => {
     setRate(0);
     if (subst === 'co2' && kind === 'liquid') kind = 'gas';
     E = subst === 'co2'
-      ? (kind === 'solid' ? 12 : 85)
-      : (kind === 'solid' ? 6 : kind === 'liquid' ? 48 : 92);
+      ? (kind === 'solid' ? 18 : 85)
+      : (kind === 'solid' ? 12 : kind === 'liquid' ? 48 : 92);
     P.forEach((p, idx) => {
       p.evap = false; p.evapTimer = 0;
       if (kind === 'solid') {
@@ -1788,7 +1788,7 @@ C['heat-state'] = el => {
         p.x = VX0 + 18 + col * 23.5 + (row % 2 ? 10 : 0);
         p.y = VY1 - R - 2 - row * 20;
         const a = Math.random() * 6.28;
-        p.vx = Math.cos(a) * 45; p.vy = Math.sin(a) * 25;
+        p.vx = Math.cos(a) * 80; p.vy = Math.sin(a) * 45;
       } else {
         p.role = 'gas';
         p.x = VX0 + R + 10 + Math.random() * (VW - 2 * R - 20);
@@ -1818,7 +1818,8 @@ C['heat-state'] = el => {
     });
 
     let kPct = 0, fPct = 0;
-    if (heat || cool) {
+    const activeChange = (heat && E < 99.9) || (cool && E > 0.1);
+    if (activeChange) {
       kPct = st.plateau ? 0 : 100;
       fPct = st.plateau ? 100 : 0;
     }
@@ -1830,7 +1831,9 @@ C['heat-state'] = el => {
     let msg = '', col = '#155a9c', bg = '#eef5fc';
     if (st.phase === 'solid') {
       col = '#155a9c'; bg = '#eef5fc';
-      msg = `<b>Solid (${tStr}):</b> Regular rows, fixed shape — particles vibrate continuously about fixed positions. ${heat ? 'Heating increases particle kinetic energy.' : cool ? 'Cooling slows vibration.' : 'Add 🔥 Heat or 🧊 Ice below.'}`;
+      msg = (cool && E <= 0.1)
+        ? `<b>Solid (${tStr} — cooling limit):</b> Even at ${tStr}, particles still vibrate gently in regular fixed rows (they never stop moving completely).`
+        : `<b>Solid (${tStr}):</b> Regular rows, fixed shape — particles vibrate continuously about fixed positions. ${heat ? 'Heating increases particle kinetic energy.' : cool ? 'Cooling slows vibration.' : 'Add 🔥 Heat or 🧊 Ice below.'}`;
     } else if (st.phase === 'melting') {
       col = '#b45309'; bg = '#fff7ed';
       msg = cool
@@ -1862,14 +1865,16 @@ C['heat-state'] = el => {
   const step = dt => {
     clock += dt;
     if (Math.abs(rate) > 0.02) {
+      const prevE = E;
       E = Math.max(0, Math.min(100, E + rate * 10.5 * dt));
-      if ((rate > 0 && E >= 100) || (rate < 0 && E <= 0)) setRate(0);
-      graphT += dt;
-      if (graphT - lastGraphT >= 0.12) {
-        lastGraphT = graphT;
-        const stNow = stateAt(E, subst);
-        graphPts.push({ t: graphT, T: stNow.T, dir: rate > 0 ? 1 : -1 });
-        if (graphPts.length > 420) graphPts.shift();
+      if (Math.abs(E - prevE) > 1e-6) {
+        graphT += dt;
+        if (graphT - lastGraphT >= 0.12) {
+          lastGraphT = graphT;
+          const stNow = stateAt(E, subst);
+          graphPts.push({ t: graphT, T: stNow.T, dir: rate > 0 ? 1 : -1 });
+          if (graphPts.length > 420) graphPts.shift();
+        }
       }
     }
 
@@ -1918,9 +1923,9 @@ C['heat-state'] = el => {
 
     // 3 physics substeps for rock-solid non-overlapping close-packed liquid & crisp gas bounces
     const sub = 3, h = dt / sub;
-    const vibAmp = subst === 'co2' ? (1.1 + Math.max(0, (st.T + 120) / 42) * 2.6) : (1.1 + Math.max(0, (st.T + 30) / 30) * 2.7);
+    const vibAmp = subst === 'co2' ? (1.1 + Math.max(0, (st.T + 120) / 42) * 2.6) : (1.0 + Math.max(0, (st.T + 30) / 30) * 2.7);
     const vibFreq = 12 + normT * 14;
-    const liqSpeed = 30 + Math.max(0, st.T / 100) * 44;
+    const liqSpeed = 68 + Math.max(0, st.T / 100) * 68;
     const gasSpeed = 175 + Math.max(0, (st.T - (subst === 'co2' ? -78 : 100)) / 40) * 65;
 
     for (let s = 0; s < sub; s++) {
@@ -1935,15 +1940,20 @@ C['heat-state'] = el => {
           p.vy = (ty - p.y) * 14;
           p.x += p.vx * h; p.y += p.vy * h;
         } else if (p.role === 'liquid' && !p.evap) {
-          p.vy += 560 * h; // gravity holds liquid closely packed at bottom
-          // Thermal jostling so liquid particles continuously roll & swap places
-          p.vx += (Math.random() - 0.5) * liqSpeed * 6.5 * h;
-          p.vy += (Math.random() - 0.5) * liqSpeed * 3.8 * h;
-          // Gentle damping keeps liquid calm & touching (never spraying into air)
-          const damp = Math.pow(0.22, h);
+          p.vy += 620 * h; // gravity holds liquid closely packed at bottom
+          // Lively continuous thermal agitation so liquid particles vibrate, roll & swap places
+          p.vx += (Math.random() - 0.5) * liqSpeed * 24 * h;
+          p.vy += (Math.random() - 0.5) * liqSpeed * 15 * h;
+          const damp = Math.pow(0.58, h);
           p.vx *= damp; p.vy *= damp;
-          const sp = Math.hypot(p.vx, p.vy);
-          if (sp > liqSpeed * 1.8) { p.vx = (p.vx / sp) * liqSpeed * 1.8; p.vy = (p.vy / sp) * liqSpeed * 1.8; }
+          const sp = Math.hypot(p.vx, p.vy) || 1;
+          if (sp < liqSpeed * 0.55) {
+            const boost = (liqSpeed * 0.55) / sp;
+            p.vx *= boost; p.vy *= boost;
+          } else if (sp > liqSpeed * 1.55) {
+            const capSp = (liqSpeed * 1.55) / sp;
+            p.vx *= capSp; p.vy *= capSp;
+          }
           p.x += p.vx * h; p.y += p.vy * h;
         } else {
           // Gas (or rare surface-evaporated molecule): straight-line rapid random motion filling whole container
@@ -1956,10 +1966,10 @@ C['heat-state'] = el => {
         }
 
         // Sealed glass walls (strictly conserved mass)
-        if (p.x < VX0 + R) { p.x = VX0 + R; p.vx = Math.abs(p.vx) * (p.role === 'liquid' ? 0.7 : 1); }
-        if (p.x > VX1 - R) { p.x = VX1 - R; p.vx = -Math.abs(p.vx) * (p.role === 'liquid' ? 0.7 : 1); }
+        if (p.x < VX0 + R) { p.x = VX0 + R; p.vx = Math.abs(p.vx) * (p.role === 'liquid' ? 0.85 : 1); }
+        if (p.x > VX1 - R) { p.x = VX1 - R; p.vx = -Math.abs(p.vx) * (p.role === 'liquid' ? 0.85 : 1); }
         if (p.y < VY0 + R) { p.y = VY0 + R; p.vy = Math.abs(p.vy); }
-        if (p.y > VY1 - R) { p.y = VY1 - R; p.vy = -Math.abs(p.vy) * (p.role === 'liquid' ? 0.35 : 1); }
+        if (p.y > VY1 - R) { p.y = VY1 - R; p.vy = -Math.abs(p.vy) * (p.role === 'liquid' ? 0.65 : 1); }
       }
 
       // Pairwise hard-sphere collisions + short-range liquid cohesion
@@ -1979,14 +1989,14 @@ C['heat-state'] = el => {
             else { a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov; }
             const rvx = b.vx - a.vx, rvy = b.vy - a.vy, vn = rvx * nx + rvy * ny;
             if (vn < 0) {
-              const rest = (a.role === 'gas' && b.role === 'gas') ? 0.98 : 0.45;
+              const rest = (a.role === 'gas' && b.role === 'gas') ? 0.98 : 0.78;
               const imp = -(1 + rest) * vn * 0.5;
               if (a.role !== 'solid') { a.vx -= imp * nx; a.vy -= imp * ny; }
               if (b.role !== 'solid') { b.vx += imp * nx; b.vy += imp * ny; }
             }
           } else if (a.role === 'liquid' && b.role === 'liquid' && !a.evap && !b.evap && d2 < (R * 3.1) * (R * 3.1)) {
             // Short-range cohesion keeps liquid particles touching their neighbours
-            const d = Math.sqrt(d2), pull = 85 * h;
+            const d = Math.sqrt(d2), pull = 110 * h;
             const fx = (dx / d) * pull, fy = (dy / d) * pull;
             a.vx += fx; a.vy += fy; b.vx -= fx; b.vy -= fy;
           }
@@ -2044,13 +2054,21 @@ C['heat-state'] = el => {
     // 3. Draw 32 IDENTICAL particles — CONSTANT colour & CONSTANT diameter across ALL states!
     const pFill = subst === 'co2' ? '#64748b' : '#2563eb';
     const pEdge = subst === 'co2' ? '#1e293b' : '#0f172a';
+    const liqVibAmp = 1.8 + Math.max(0, st.T / 100) * 1.6;
+    const liqVibFreq = 22 + Math.max(0, st.T / 100) * 14;
     for (let i = 0; i < N; i++) {
       const p = P[i];
-      ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, 6.283);
+      let px = p.x, py = p.y;
+      if (p.role === 'liquid' && !p.evap) {
+        // Continuous thermal vibration overlaid on liquid sliding (never looks frozen after melting!)
+        px = Math.max(VX0 + R, Math.min(VX1 - R, p.x + Math.sin(clock * liqVibFreq + p.ph) * liqVibAmp));
+        py = Math.max(VY0 + R, Math.min(VY1 - R, p.y + Math.cos(clock * liqVibFreq * 1.19 + p.ph * 1.7) * liqVibAmp * 0.8));
+      }
+      ctx.beginPath(); ctx.arc(px, py, R, 0, 6.283);
       ctx.fillStyle = pFill; ctx.fill();
       ctx.lineWidth = 1.9; ctx.strokeStyle = pEdge; ctx.stroke();
       // Subtle specular highlight so particles look crisp and spherical
-      ctx.beginPath(); ctx.arc(p.x - R * 0.3, p.y - R * 0.3, R * 0.26, 0, 6.283);
+      ctx.beginPath(); ctx.arc(px - R * 0.3, py - R * 0.3, R * 0.26, 0, 6.283);
       ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fill();
     }
 
