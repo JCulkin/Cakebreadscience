@@ -42,6 +42,18 @@
   .mn-line.c3 b.chg{color:#6a1b9a}
   .mn-alt{margin-top:4px;font-size:13.5px;color:#475569}
   .mn-alt summary{cursor:pointer;font-weight:700;color:#1565c0}
+  .ion-branch-desk{width:100%;max-height:66px;display:none;margin:2px 0}
+  .ion-branch-mob{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 6px}
+  .ion-branch-mob .ib-pill{font:900 13.5px/1.1 'Barlow',Arial,sans-serif;padding:5px 12px;border-radius:999px;border:2px solid #1b5e20;background:#e8f5e9;color:#1b5e20;letter-spacing:.01em}
+  .ion-branch-mob.an .ib-pill{border-color:#c8001e;background:#fde8eb;color:#c8001e}
+  .ion-branch-mob .ib-arr{font:900 18px/1 'Barlow',Arial,sans-serif;color:#1b5e20}
+  .ion-branch-mob.an .ib-arr{color:#c8001e}
+  .ion-branch-col{display:flex;flex-direction:column}
+  .ion-branch-col > .card{flex:1}
+  @media (min-width:680px){
+    .ion-branch-desk{display:block}
+    .ion-branch-mob{display:none}
+  }
   @media (max-width:680px){.ci-nrow{grid-template-columns:1fr}.ci-nsvg{max-height:110px}}
 </style>
 </head>
@@ -101,7 +113,7 @@
       </div>
     </div>
 
-    <svg viewBox="0 0 760 72" style="width:100%;max-height:66px;display:block;margin:2px 0" aria-hidden="true" font-family="Barlow,Arial,sans-serif">
+    <svg class="ion-branch-desk" viewBox="0 0 760 72" aria-hidden="true" font-family="Barlow,Arial,sans-serif">
       <defs>
         <marker id="stcag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b5e20"/></marker>
         <marker id="stcar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8001e"/></marker>
@@ -114,34 +126,40 @@
       <text x="565" y="34" text-anchor="middle" font-size="16" font-weight="900" fill="#c8001e">GAINS electrons</text>
     </svg>
 
-    <div class="grid2" style="margin-top:0">
-      <div class="card" style="border-left:8px solid var(--green);background:#f6fef8">
-        <h3 style="margin-top:0;color:var(--green)">Cations (positive ions, +)</h3>
-        <svg viewBox="0 0 360 106" style="width:100%;max-height:94px;display:block;margin:6px 0 8px" role="img" aria-label="Ball models of positive cations: Na+, Mg2+, Al3+" font-family="Barlow,Arial,sans-serif">
-          <defs>
-            <radialGradient id="ibNa" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f3e8ff"/><stop offset="48%" stop-color="#8e24aa"/><stop offset="100%" stop-color="#4a148c"/></radialGradient>
-            <radialGradient id="ibMg" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#dcfce7"/><stop offset="48%" stop-color="#2e7d32"/><stop offset="100%" stop-color="#14532d"/></radialGradient>
-            <radialGradient id="ibAl" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f1f5f9"/><stop offset="50%" stop-color="#64748b"/><stop offset="100%" stop-color="#334155"/></radialGradient>
-          </defs>
-          <circle cx="52" cy="58" r="34" fill="url(#ibNa)" stroke="#111" stroke-width="2.8"/><text x="52" y="67" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">Na</text><text x="89" y="30" text-anchor="middle" font-size="24" font-weight="900" fill="#1b5e20">+</text>
-          <circle cx="172" cy="58" r="34" fill="url(#ibMg)" stroke="#111" stroke-width="2.8"/><text x="172" y="67" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">Mg</text><text x="214" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#1b5e20">2+</text>
-          <circle cx="294" cy="58" r="34" fill="url(#ibAl)" stroke="#111" stroke-width="2.8"/><text x="294" y="67" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">Al</text><text x="336" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#1b5e20">3+</text>
-        </svg>
-        <p style="margin:0">Formed when atoms <b>lose</b> electrons → more protons (+) than electrons (−). Usually <b>metals</b>.</p>
+    <div class="grid2" style="margin-top:8px">
+      <div class="ion-branch-col">
+        <div class="ion-branch-mob" aria-hidden="true"><span class="ib-pill">Neutral atom LOSES electrons</span><span class="ib-arr">↓</span></div>
+        <div class="card" style="border-left:8px solid var(--green);background:#f6fef8">
+          <h3 style="margin-top:0;color:var(--green)">Cations (positive ions, +)</h3>
+          <svg viewBox="0 0 360 106" style="width:100%;max-height:94px;display:block;margin:6px 0 8px" role="img" aria-label="Ball models of positive cations: Na+, Mg2+, Al3+" font-family="Barlow,Arial,sans-serif">
+            <defs>
+              <radialGradient id="ibNa" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f3e8ff"/><stop offset="48%" stop-color="#8e24aa"/><stop offset="100%" stop-color="#4a148c"/></radialGradient>
+              <radialGradient id="ibMg" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#dcfce7"/><stop offset="48%" stop-color="#2e7d32"/><stop offset="100%" stop-color="#14532d"/></radialGradient>
+              <radialGradient id="ibAl" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f1f5f9"/><stop offset="50%" stop-color="#64748b"/><stop offset="100%" stop-color="#334155"/></radialGradient>
+            </defs>
+            <circle cx="52" cy="58" r="34" fill="url(#ibNa)" stroke="#111" stroke-width="2.8"/><text x="52" y="67" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">Na</text><text x="89" y="30" text-anchor="middle" font-size="24" font-weight="900" fill="#1b5e20">+</text>
+            <circle cx="172" cy="58" r="34" fill="url(#ibMg)" stroke="#111" stroke-width="2.8"/><text x="172" y="67" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">Mg</text><text x="214" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#1b5e20">2+</text>
+            <circle cx="294" cy="58" r="34" fill="url(#ibAl)" stroke="#111" stroke-width="2.8"/><text x="294" y="67" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">Al</text><text x="336" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#1b5e20">3+</text>
+          </svg>
+          <p style="margin:0">Formed when atoms <b>lose</b> electrons → more protons (+) than electrons (−). Usually <b>metals</b>.</p>
+        </div>
       </div>
-      <div class="card" style="border-left:8px solid var(--acc2);background:#fff7f7">
-        <h3 style="margin-top:0;color:var(--acc2)">Anions (negative ions, −)</h3>
-        <svg viewBox="0 0 360 106" style="width:100%;max-height:94px;display:block;margin:6px 0 8px" role="img" aria-label="Ball models of negative anions: Cl−, O2−, N3−" font-family="Barlow,Arial,sans-serif">
-          <defs>
-            <radialGradient id="ibCl" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ccfbf1"/><stop offset="48%" stop-color="#0f766e"/><stop offset="100%" stop-color="#134e4a"/></radialGradient>
-            <radialGradient id="ibO" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fecaca"/><stop offset="48%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
-            <radialGradient id="ibN" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fed7aa"/><stop offset="48%" stop-color="#ea580c"/><stop offset="100%" stop-color="#7c2d12"/></radialGradient>
-          </defs>
-          <circle cx="52" cy="58" r="34" fill="url(#ibCl)" stroke="#111" stroke-width="2.8"/><text x="52" y="67" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">Cl</text><text x="89" y="30" text-anchor="middle" font-size="26" font-weight="900" fill="#c8001e">−</text>
-          <circle cx="172" cy="58" r="34" fill="url(#ibO)" stroke="#111" stroke-width="2.8"/><text x="172" y="67" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">O</text><text x="214" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#c8001e">2−</text>
-          <circle cx="294" cy="58" r="34" fill="url(#ibN)" stroke="#111" stroke-width="2.8"/><text x="294" y="67" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">N</text><text x="336" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#c8001e">3−</text>
-        </svg>
-        <p style="margin:0">Formed when atoms <b>gain</b> electrons → more electrons (−) than protons (+). Usually <b>non-metals</b>.</p>
+      <div class="ion-branch-col">
+        <div class="ion-branch-mob an" aria-hidden="true"><span class="ib-pill">Neutral atom GAINS electrons</span><span class="ib-arr">↓</span></div>
+        <div class="card" style="border-left:8px solid var(--acc2);background:#fff7f7">
+          <h3 style="margin-top:0;color:var(--acc2)">Anions (negative ions, −)</h3>
+          <svg viewBox="0 0 360 106" style="width:100%;max-height:94px;display:block;margin:6px 0 8px" role="img" aria-label="Ball models of negative anions: Cl−, O2−, N3−" font-family="Barlow,Arial,sans-serif">
+            <defs>
+              <radialGradient id="ibCl" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ccfbf1"/><stop offset="48%" stop-color="#0f766e"/><stop offset="100%" stop-color="#134e4a"/></radialGradient>
+              <radialGradient id="ibO" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fecaca"/><stop offset="48%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
+              <radialGradient id="ibN" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fed7aa"/><stop offset="48%" stop-color="#ea580c"/><stop offset="100%" stop-color="#7c2d12"/></radialGradient>
+            </defs>
+            <circle cx="52" cy="58" r="34" fill="url(#ibCl)" stroke="#111" stroke-width="2.8"/><text x="52" y="67" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">Cl</text><text x="89" y="30" text-anchor="middle" font-size="26" font-weight="900" fill="#c8001e">−</text>
+            <circle cx="172" cy="58" r="34" fill="url(#ibO)" stroke="#111" stroke-width="2.8"/><text x="172" y="67" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">O</text><text x="214" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#c8001e">2−</text>
+            <circle cx="294" cy="58" r="34" fill="url(#ibN)" stroke="#111" stroke-width="2.8"/><text x="294" y="67" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">N</text><text x="336" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#c8001e">3−</text>
+          </svg>
+          <p style="margin:0">Formed when atoms <b>gain</b> electrons → more electrons (−) than protons (+). Usually <b>non-metals</b>.</p>
+        </div>
       </div>
     </div>
   </div>
