@@ -43,17 +43,17 @@
 
   /* ═══════════════════════ MOLECULES & SPRITE CACHE ═══════════════════════ */
   var MOLS = {
-    water:   { name: 'Water (H₂O)',          col: '#38bdf8', ks3: true,  size: 13, speed: 60, shape: 'dot' },
-    o2:      { name: 'Oxygen (O₂)',          col: '#ef4444', ks3: true,  size: 12, speed: 78, shape: 'dot' },
-    co2:     { name: 'Carbon dioxide (CO₂)', col: '#94a3b8', ks3: true,  size: 13, speed: 70, shape: 'dot' },
-    glucose: { name: 'Glucose',              col: '#f59e0b', ks3: true,  size: 16, speed: 40, shape: 'hex' },
-    starch:  { name: 'Starch (too big)',     col: '#d97706', ks3: true,  size: 30, speed: 22, shape: 'hex' },
-    atp:     { name: 'ATP (energy)',         col: '#fde047', ks3: true,  size: 15, speed: 56, shape: 'star' },
-    amino:   { name: 'Amino acid',           col: '#2dd4bf', ks3: false, size: 12, speed: 48, shape: 'dot' },
-    protein: { name: 'Protein',              col: '#f472b6', ks3: false, size: 20, speed: 24, shape: 'dot' },
-    enzyme:  { name: 'Enzyme',               col: '#4ade80', ks3: false, size: 22, speed: 22, shape: 'dot' },
-    ion:     { name: 'Mineral ion (+)',      col: '#c084fc', ks3: false, size: 14, speed: 46, shape: 'dot' },
-    mrna:    { name: 'mRNA strand',          col: '#fb923c', ks3: false, size: 18, speed: 34, shape: 'dot' }
+    water:   { name: 'Water (H₂O)',          col: '#38bdf8', ks3: true,  size: 10,   speed: 60, shape: 'dot' },
+    o2:      { name: 'Oxygen (O₂)',          col: '#ef4444', ks3: true,  size: 9.5,  speed: 78, shape: 'dot' },
+    co2:     { name: 'Carbon dioxide (CO₂)', col: '#94a3b8', ks3: true,  size: 10.5, speed: 70, shape: 'dot' },
+    glucose: { name: 'Glucose',              col: '#f59e0b', ks3: true,  size: 13,   speed: 40, shape: 'hex' },
+    starch:  { name: 'Starch (too big)',     col: '#d97706', ks3: true,  size: 25,   speed: 22, shape: 'hex' },
+    atp:     { name: 'ATP (energy)',         col: '#fde047', ks3: true,  size: 13,   speed: 56, shape: 'star' },
+    amino:   { name: 'Amino acid',           col: '#2dd4bf', ks3: false, size: 9.5,  speed: 48, shape: 'dot' },
+    protein: { name: 'Protein',              col: '#f472b6', ks3: false, size: 16,   speed: 24, shape: 'dot' },
+    enzyme:  { name: 'Enzyme',               col: '#4ade80', ks3: false, size: 17,   speed: 22, shape: 'dot' },
+    ion:     { name: 'Mineral ion (+)',      col: '#c084fc', ks3: false, size: 11,   speed: 46, shape: 'dot' },
+    mrna:    { name: 'mRNA strand',          col: '#fb923c', ks3: false, size: 14,   speed: 34, shape: 'dot' }
   };
 
   var SPRITES = {};
@@ -149,27 +149,27 @@
   var CELL_META = {
     animal: {
       title: 'Animal Cell',
-      shape: 'blob', rx: 330, ry: 235, wall: null,
+      shape: 'blob', rx: 330, ry: 235, umWidth: 20, wall: null,
       cytoCol: 'rgba(19,43,64,0.92)', memCol: '#38bdf8',
-      info: '<b>Animal cell:</b> Partially permeable plasma membrane (no cell wall, no chloroplasts, no permanent vacuole). Stores glycogen.'
+      info: '<b>Animal cell (~20 µm):</b> Partially permeable plasma membrane, large nucleus (~6 µm), smaller mitochondria (~1–2 µm) &amp; tiny ribosomes. Stores glycogen.'
     },
     plant: {
       title: 'Plant Cell',
-      shape: 'rect', rx: 345, ry: 235, wall: { col: '#22c55e', dark: '#14532d', name: 'Cell wall (cellulose)', desc: 'Made of cellulose — gives the plant cell strength and support (freely permeable to water & small solutes).' },
+      shape: 'rect', rx: 345, ry: 235, umWidth: 50, wall: { col: '#22c55e', dark: '#14532d', name: 'Cell wall (cellulose)', desc: 'Made of cellulose — gives the plant cell strength and support (freely permeable to water & small solutes).' },
       cytoCol: 'rgba(17,45,42,0.92)', memCol: '#86efac',
-      info: '<b>Plant cell:</b> Cellulose cell wall, large permanent vacuole, chloroplasts (photosynthesis in light) + mitochondria (respiration 24/7).'
+      info: '<b>Plant cell (~50 µm):</b> Cellulose cell wall, huge permanent vacuole pushing nucleus &amp; cytoplasm to the edge, chloroplasts (~5 µm) larger than mitochondria (~2 µm).'
     },
     fungus: {
       title: 'Fungus (Yeast Cell)',
-      shape: 'oval', rx: 285, ry: 225, wall: { col: '#d97706', dark: '#78350f', name: 'Cell wall (chitin)', desc: 'Made of chitin (not cellulose) — strengthens the fungal cell.' },
+      shape: 'oval', rx: 285, ry: 225, umWidth: 6, wall: { col: '#d97706', dark: '#78350f', name: 'Cell wall (chitin)', desc: 'Made of chitin (not cellulose) — strengthens the fungal cell.' },
       cytoCol: 'rgba(42,31,24,0.92)', memCol: '#fbbf24',
-      info: '<b>Yeast (fungus):</b> Chitin cell wall, nucleus, vacuole, and mitochondria — no chloroplasts. Stores glycogen.'
+      info: '<b>Yeast (~6 µm):</b> Chitin cell wall, eukaryotic nucleus, vacuole &amp; smaller mitochondria — no chloroplasts. Stores glycogen.'
     },
     bacterium: {
       title: 'Bacterium (Prokaryote)',
-      shape: 'capsule', rx: 325, ry: 155, wall: { col: '#a855f7', dark: '#4c1d95', name: 'Cell wall (peptidoglycan)', desc: 'Strengthens the single-celled bacterium (no cellulose or chitin).' },
+      shape: 'capsule', rx: 325, ry: 155, umWidth: 2, wall: { col: '#a855f7', dark: '#4c1d95', name: 'Cell wall (peptidoglycan)', desc: 'Strengthens the single-celled bacterium (no cellulose or chitin).' },
       cytoCol: 'rgba(32,23,52,0.92)', memCol: '#d8b4fe',
-      info: '<b>Bacterium (prokaryote):</b> No nucleus and no mitochondria — has one circular chromosome of DNA, small plasmids, and ribosomes.'
+      info: '<b>Bacterium (~2 µm — ~10× smaller than an animal cell!):</b> No nucleus or mitochondria — one circular chromosome of DNA, tiny plasmids &amp; ribosomes.'
     }
   };
 
@@ -223,101 +223,95 @@
     pores = [0.29, 0.95, 1.75, 2.38, -2.55, -1.92, -0.82, -0.25].map(function (a) { return { ang: a, flash: 0 }; });
 
     if (k === 'animal') {
-      organelles.push({ id: 'nucleus', kind: 'nucleus', name: 'Nucleus', x: -35, y: -15, rx: 76, ry: 66,
-        desc: 'Contains genetic material (DNA) that controls the cell’s activities.' });
+      // Relative proportions: cell ~20 µm, nucleus ~6 µm (~28% width), mitochondria ~1–2 µm (~1/3.5 of nucleus), ribosomes tiny (~25 nm, enlarged slightly so visible)
+      organelles.push({ id: 'nucleus', kind: 'nucleus', name: 'Nucleus', x: -32, y: -12, rx: 92, ry: 80, chromCount: 6,
+        desc: 'Largest organelle in an animal cell (~6 µm) — double nuclear envelope with pores enclosing DNA organised into chromosomes.' });
       if (deep) {
-        organelles.push({ id: 'rer', kind: 'rer', name: 'Rough ER', x: -35, y: -15, rx: 108, ry: 92,
-          desc: 'Beyond IGCSE — Rough endoplasmic reticulum: folded membranes studded with ribosomes that fold and transport new proteins.' });
-        organelles.push({ id: 'golgi', kind: 'golgi', name: 'Golgi apparatus', x: 78, y: 112, rx: 46, ry: 28, ang: -0.3,
-          desc: 'Beyond IGCSE — Modifies, packages and sorts proteins into tiny vesicles for secretion or delivery.' });
+        organelles.push({ id: 'rer', kind: 'rer', name: 'Rough ER', x: -32, y: -12, rx: 120, ry: 104,
+          desc: 'Beyond IGCSE — Rough endoplasmic reticulum: folded membrane sacs continuous with the nuclear envelope, studded with ribosomes.' });
+        organelles.push({ id: 'golgi', kind: 'golgi', name: 'Golgi apparatus', x: 108, y: 92, rx: 34, ry: 20, ang: -0.35,
+          desc: 'Beyond IGCSE — Stack of flattened sacs that modifies and packages proteins into vesicles.' });
       }
-      organelles.push({ id: 'mito1', kind: 'mito', name: 'Mitochondrion', x: 145, y: -85, rx: 50, ry: 25, ang: 0.35,
-        desc: 'Site of aerobic respiration: glucose + oxygen → carbon dioxide + water (+ ATP energy).' });
-      organelles.push({ id: 'mito2', kind: 'mito', name: 'Mitochondrion', x: -185, y: 78, rx: 48, ry: 24, ang: -0.45,
-        desc: 'Site of aerobic respiration: glucose + oxygen → carbon dioxide + water (+ ATP energy).' });
-      organelles.push({ id: 'mito3', kind: 'mito', name: 'Mitochondrion', x: 168, y: 72, rx: 46, ry: 23, ang: -0.22,
-        desc: 'Site of aerobic respiration: glucose + oxygen → carbon dioxide + water (+ ATP energy).' });
-      organelles.push({ id: 'mito4', kind: 'mito', name: 'Mitochondrion', x: -168, y: -98, rx: 44, ry: 22, ang: 0.6,
-        desc: 'Site of aerobic respiration: glucose + oxygen → carbon dioxide + water (+ ATP energy).' });
+      [[152,-82,0.38],[198,18,-0.52],[135,148,-0.2],[-182,78,-0.45],[-196,-58,0.62],[-85,-145,0.18]].forEach(function (mt, idx) {
+        organelles.push({ id: 'mito' + (idx + 1), kind: 'mito', name: 'Mitochondrion', x: mt[0], y: mt[1], rx: 27, ry: 12.5, ang: mt[2],
+          desc: 'Site of aerobic respiration (~1–2 µm, much smaller than the nucleus): glucose + oxygen → carbon dioxide + water (+ ATP).' });
+      });
       if (ig) {
-        [[66,-56],[86,12],[48,82],[-112,68],[-96,-116],[12,138],[225,-12],[-235,-10]].forEach(function (pt, idx) {
-          organelles.push({ id: 'rib' + idx, kind: 'ribosome', name: 'Ribosome', x: pt[0], y: pt[1], rx: 10, ry: 10,
-            desc: 'Site of protein synthesis — joins amino acids into proteins using instructions from mRNA.' });
+        [[82,-48],[105,8],[62,74],[-138,52],[-128,-102],[18,136],[238,-22],[-238,14],[74,-128],[-52,144],[198,-112],[-165,126],[215,98],[-228,-106]].forEach(function (pt, idx) {
+          organelles.push({ id: 'rib' + idx, kind: 'ribosome', name: 'Ribosome', x: pt[0], y: pt[1], rx: 5.5, ry: 5.5,
+            desc: 'Tiny protein-synthesis complex (~25 nm — ~50× smaller than a mitochondrion in real life; enlarged slightly here so you can spot it).' });
         });
-        [[-120,145],[140,148],[-220,25]].forEach(function (pt, idx) {
-          organelles.push({ id: 'gly' + idx, kind: 'granule', name: 'Glycogen granule', x: pt[0], y: pt[1], rx: 16, ry: 13, col: '#fcd34d',
-            desc: 'Insoluble carbohydrate store in animal cells (broken back into glucose when needed).' });
+        [[-132,142],[168,122],[-230,45],[228,-74]].forEach(function (pt, idx) {
+          organelles.push({ id: 'gly' + idx, kind: 'granule', subtype: 'glycogen', name: 'Glycogen granule', x: pt[0], y: pt[1], rx: 12, ry: 10, col: '#fcd34d',
+            desc: 'Compact rosette of insoluble glycogen stored in animal cells (broken back into glucose when needed).' });
         });
       }
     } else if (k === 'plant') {
-      organelles.push({ id: 'vacuole', kind: 'vacuole', name: 'Permanent vacuole', x: 25, y: 12, rx: 152, ry: 102,
-        desc: 'Filled with cell sap (water + dissolved solutes) — keeps the plant cell turgid and firm.' });
-      organelles.push({ id: 'nucleus', kind: 'nucleus', name: 'Nucleus', x: -215, y: -62, rx: 58, ry: 50,
-        desc: 'Contains DNA controlling cell activities (pushed to the edge by the large vacuole).' });
+      // Relative proportions: cell ~50 µm, huge vacuole (~60% interior), nucleus ~8 µm pushed to rim, chloroplasts ~4–5 µm (> mitochondria ~1.5–2 µm!)
+      organelles.push({ id: 'vacuole', kind: 'vacuole', name: 'Permanent vacuole', x: 34, y: 10, rx: 176, ry: 118,
+        desc: 'Huge sap-filled sac (~60–80% of plant cell volume) pushing the cytoplasm and nucleus against the cell wall to keep the cell turgid.' });
+      organelles.push({ id: 'nucleus', kind: 'nucleus', name: 'Nucleus', x: -222, y: -52, rx: 62, ry: 50, chromCount: 5,
+        desc: 'Contains DNA organised into chromosomes (pushed into the thin peripheral cytoplasm by the large permanent vacuole).' });
       if (deep) {
-        organelles.push({ id: 'rer', kind: 'rer', name: 'Rough ER', x: -215, y: -62, rx: 80, ry: 68,
-          desc: 'Beyond IGCSE — Rough endoplasmic reticulum hugging the nucleus, folding newly made proteins.' });
-        organelles.push({ id: 'golgi', kind: 'golgi', name: 'Golgi apparatus', x: 82, y: -158, rx: 40, ry: 22, ang: 0.12,
-          desc: 'Beyond IGCSE — Packages proteins and cell-wall polysaccharides into vesicles.' });
+        organelles.push({ id: 'rer', kind: 'rer', name: 'Rough ER', x: -222, y: -52, rx: 82, ry: 66,
+          desc: 'Beyond IGCSE — Rough endoplasmic reticulum hugging the nuclear envelope, folding newly made proteins.' });
+        organelles.push({ id: 'golgi', kind: 'golgi', name: 'Golgi apparatus', x: 64, y: -166, rx: 30, ry: 17, ang: 0.08,
+          desc: 'Beyond IGCSE — Packages proteins and cell-wall polysaccharides into tiny vesicles.' });
       }
-      organelles.push({ id: 'chloro1', kind: 'chloro', name: 'Chloroplast', x: -195, y: 112, rx: 52, ry: 26, ang: 0.2,
-        desc: 'Contains chlorophyll to absorb light for photosynthesis: CO₂ + water → glucose + oxygen.' });
-      organelles.push({ id: 'chloro2', kind: 'chloro', name: 'Chloroplast', x: 205, y: -154, rx: 50, ry: 25, ang: -0.15,
-        desc: 'Contains chlorophyll to absorb light for photosynthesis: CO₂ + water → glucose + oxygen.' });
-      organelles.push({ id: 'chloro3', kind: 'chloro', name: 'Chloroplast', x: 245, y: 118, rx: 50, ry: 25, ang: -0.35,
-        desc: 'Contains chlorophyll to absorb light for photosynthesis: CO₂ + water → glucose + oxygen.' });
-      organelles.push({ id: 'chloro4', kind: 'chloro', name: 'Chloroplast', x: -55, y: -162, rx: 48, ry: 24, ang: 0.1,
-        desc: 'Contains chlorophyll to absorb light for photosynthesis: CO₂ + water → glucose + oxygen.' });
-      organelles.push({ id: 'mito1', kind: 'mito', name: 'Mitochondrion', x: -55, y: 162, rx: 44, ry: 21, ang: 0.12,
-        desc: 'Plants respire 24/7 (day and night!) — mitochondria release ATP from glucose + oxygen.' });
-      organelles.push({ id: 'mito2', kind: 'mito', name: 'Mitochondrion', x: 255, y: -42, rx: 42, ry: 20, ang: 1.38,
-        desc: 'Plants respire 24/7 (day and night!) — mitochondria release ATP from glucose + oxygen.' });
+      [[-210,108,0.22],[-72,-162,0.08],[172,-158,-0.15],[256,-25,1.42],[210,142,-0.32]].forEach(function (ch, idx) {
+        organelles.push({ id: 'chloro' + (idx + 1), kind: 'chloro', name: 'Chloroplast', x: ch[0], y: ch[1], rx: 38, ry: 18, ang: ch[2],
+          desc: 'Site of photosynthesis (~4–6 µm, visibly larger than mitochondria): stacked chlorophyll grana absorb light to make glucose + O₂.' });
+      });
+      [[-84,166,0.12],[85,168,-0.18],[-255,34,1.35]].forEach(function (mt, idx) {
+        organelles.push({ id: 'mito' + (idx + 1), kind: 'mito', name: 'Mitochondrion', x: mt[0], y: mt[1], rx: 23, ry: 10.5, ang: mt[2],
+          desc: 'Site of aerobic respiration (~1–2 µm, smaller than chloroplasts) — plants respire 24/7 day and night.' });
+      });
       if (ig) {
-        [[-150,-145],[-138,48],[125,-168],[132,165],[262,40],[-270,30]].forEach(function (pt, idx) {
-          organelles.push({ id: 'rib' + idx, kind: 'ribosome', name: 'Ribosome', x: pt[0], y: pt[1], rx: 10, ry: 10,
-            desc: 'Site of protein synthesis — assembles amino acids into proteins.' });
+        [[-158,-154],[-162,56],[122,-174],[145,166],[268,62],[-276,-12],[-12,-176],[-168,162],[252,-112],[18,176]].forEach(function (pt, idx) {
+          organelles.push({ id: 'rib' + idx, kind: 'ribosome', name: 'Ribosome', x: pt[0], y: pt[1], rx: 5, ry: 5,
+            desc: 'Tiny protein-synthesis complex (~25 nm) assembling amino acids into proteins.' });
         });
-        [[-265,148],[265,-125]].forEach(function (pt, idx) {
-          organelles.push({ id: 'sta' + idx, kind: 'granule', name: 'Starch grain', x: pt[0], y: pt[1], rx: 17, ry: 13, col: '#fef08a',
-            desc: 'Insoluble carbohydrate store made from excess glucose produced in photosynthesis.' });
+        [[-268,142],[268,-126],[-18,168]].forEach(function (pt, idx) {
+          organelles.push({ id: 'sta' + idx, kind: 'granule', subtype: 'starch', name: 'Starch grain', x: pt[0], y: pt[1], rx: 16, ry: 12, col: '#fef08a',
+            desc: 'Layered insoluble starch grain storing excess glucose made during photosynthesis.' });
         });
       }
     } else if (k === 'fungus') {
-      organelles.push({ id: 'nucleus', kind: 'nucleus', name: 'Nucleus', x: -85, y: -35, rx: 64, ry: 56,
-        desc: 'Eukaryotic nucleus containing DNA.' });
+      organelles.push({ id: 'nucleus', kind: 'nucleus', name: 'Nucleus', x: -86, y: -28, rx: 68, ry: 58, chromCount: 4,
+        desc: 'Eukaryotic nucleus (~1.5–2 µm in yeast) containing DNA organised into chromosomes.' });
       if (deep) {
-        organelles.push({ id: 'rer', kind: 'rer', name: 'Rough ER', x: -85, y: -35, rx: 90, ry: 78,
+        organelles.push({ id: 'rer', kind: 'rer', name: 'Rough ER', x: -86, y: -28, rx: 90, ry: 76,
           desc: 'Beyond IGCSE — Rough endoplasmic reticulum folding digestive enzymes for secretion.' });
-        organelles.push({ id: 'golgi', kind: 'golgi', name: 'Golgi apparatus', x: -12, y: 122, rx: 40, ry: 22, ang: 0.15,
+        organelles.push({ id: 'golgi', kind: 'golgi', name: 'Golgi apparatus', x: -6, y: 124, rx: 32, ry: 18, ang: 0.14,
           desc: 'Beyond IGCSE — Packages enzymes into vesicles for saprotrophic secretion.' });
       }
-      organelles.push({ id: 'vacuole', kind: 'vacuole', name: 'Vacuole', x: 96, y: 26, rx: 78, ry: 62,
-        desc: 'Stores water and solutes inside the yeast cell.' });
-      organelles.push({ id: 'mito1', kind: 'mito', name: 'Mitochondrion', x: 90, y: -110, rx: 46, ry: 22, ang: 0.3,
-        desc: 'Site of aerobic respiration (yeast can also respire anaerobically in cytoplasm to make ethanol + CO₂).' });
-      organelles.push({ id: 'mito2', kind: 'mito', name: 'Mitochondrion', x: -95, y: 112, rx: 46, ry: 22, ang: -0.35,
-        desc: 'Site of aerobic respiration releasing ATP energy.' });
+      organelles.push({ id: 'vacuole', kind: 'vacuole', name: 'Vacuole', x: 96, y: 24, rx: 82, ry: 64,
+        desc: 'Stores water and dissolved solutes inside the yeast cell.' });
+      [[78,-112,0.28],[-106,108,-0.32],[196,-58,1.15]].forEach(function (mt, idx) {
+        organelles.push({ id: 'mito' + (idx + 1), kind: 'mito', name: 'Mitochondrion', x: mt[0], y: mt[1], rx: 25, ry: 11.5, ang: mt[2],
+          desc: 'Site of aerobic respiration (~0.5–1 µm, much smaller than the nucleus); yeast also respires anaerobically in the cytoplasm.' });
+      });
       if (ig) {
-        [[-8,-128],[42,126],[-180,32],[200,-42],[-175,-95]].forEach(function (pt, idx) {
-          organelles.push({ id: 'rib' + idx, kind: 'ribosome', name: 'Ribosome', x: pt[0], y: pt[1], rx: 10, ry: 10,
-            desc: 'Site of protein synthesis (including digestive enzymes secreted onto food).' });
+        [[-8,-132],[46,128],[-182,36],[198,-12],[-178,-92],[-148,136],[138,-112],[18,74],[-24,-96],[154,126]].forEach(function (pt, idx) {
+          organelles.push({ id: 'rib' + idx, kind: 'ribosome', name: 'Ribosome', x: pt[0], y: pt[1], rx: 5, ry: 5,
+            desc: 'Tiny protein-synthesis complex (~25 nm) making proteins and digestive enzymes.' });
         });
-        [[-165,112],[182,102]].forEach(function (pt, idx) {
-          organelles.push({ id: 'gly' + idx, kind: 'granule', name: 'Glycogen granule', x: pt[0], y: pt[1], rx: 15, ry: 12, col: '#fcd34d',
-            desc: 'Fungi store carbohydrate as glycogen (like animals, not starch).' });
+        [[-168,108],[184,96],[-42,152]].forEach(function (pt, idx) {
+          organelles.push({ id: 'gly' + idx, kind: 'granule', subtype: 'glycogen', name: 'Glycogen granule', x: pt[0], y: pt[1], rx: 12, ry: 10, col: '#fcd34d',
+            desc: 'Compact glycogen rosette — fungi store carbohydrate as glycogen (like animals, not starch).' });
         });
       }
     } else {
-      organelles.push({ id: 'dna', kind: 'circdna', name: 'Circular chromosome of DNA', x: -30, y: 0, rx: 118, ry: 72,
-        desc: 'Prokaryotic bacteria have NO nucleus — one large circular loop of DNA floats freely in the cytoplasm.' });
+      organelles.push({ id: 'dna', kind: 'circdna', name: 'Circular chromosome of DNA', x: -24, y: 0, rx: 114, ry: 66,
+        desc: 'Prokaryotic bacteria (~2 µm total!) have NO nucleus — one continuous supercoiled loop of DNA sits free in the cytoplasm.' });
       if (ig) {
-        [[152,-48],[186,38],[-205,-42],[-188,52]].forEach(function (pt, idx) {
-          organelles.push({ id: 'plas' + idx, kind: 'plasmid', name: 'Plasmid', x: pt[0], y: pt[1], rx: 22, ry: 22,
-            desc: 'Small circular ring of extra DNA (can carry extra genes such as antibiotic resistance).' });
+        [[154,-46],[188,36],[-202,-42],[-186,48]].forEach(function (pt, idx) {
+          organelles.push({ id: 'plas' + idx, kind: 'plasmid', name: 'Plasmid', x: pt[0], y: pt[1], rx: 14, ry: 14,
+            desc: 'Tiny extra circular ring of DNA (much smaller than the main chromosome; can carry antibiotic resistance genes).' });
         });
-        [[112,68],[230,-10],[-140,-78],[-115,82],[62,-84],[18,-88],[-242,6]].forEach(function (pt, idx) {
-          organelles.push({ id: 'rib' + idx, kind: 'ribosome', name: 'Ribosome', x: pt[0], y: pt[1], rx: 9, ry: 9,
-            desc: 'Site of protein synthesis inside the bacterial cytoplasm.' });
+        [[112,68],[230,-10],[-140,-78],[-115,82],[62,-84],[18,-88],[-242,6],[218,-62],[142,82],[-222,74],[88,88],[-78,-88]].forEach(function (pt, idx) {
+          organelles.push({ id: 'rib' + idx, kind: 'ribosome', name: 'Ribosome', x: pt[0], y: pt[1], rx: 4.8, ry: 4.8,
+            desc: 'Tiny bacterial ribosome (~20 nm) synthesising proteins in the cytoplasm.' });
         });
       }
     }
@@ -509,21 +503,21 @@
       if (mitos.length && (p.type === 'glucose' || p.type === 'o2')) {
         for (var mi = 0; mi < mitos.length; mi++) {
           var mt = mitos[mi];
-          if (Math.abs(p.x - mt.x) < mt.rx && Math.abs(p.y - mt.y) < mt.ry) {
+          if (Math.abs(p.x - mt.x) < mt.rx + 8 && Math.abs(p.y - mt.y) < mt.ry + 8) {
             p.type = Math.random() < 0.62 ? 'atp' : 'co2';
             p.cd = 3.2;
-            if (flashes.length < 20) flashes.push({ x: mt.x, y: mt.y, r: 22, life: 0.9, col: '#fde047', ring: false });
+            if (flashes.length < 20) flashes.push({ x: mt.x, y: mt.y, r: 16, life: 0.9, col: '#fde047', ring: false });
             break;
           }
         }
       } else if (chloros.length && S.light && (p.type === 'co2' || p.type === 'water')) {
         for (var ci = 0; ci < chloros.length; ci++) {
           var ch = chloros[ci];
-          if (Math.abs(p.x - ch.x) < ch.rx && Math.abs(p.y - ch.y) < ch.ry) {
+          if (Math.abs(p.x - ch.x) < ch.rx + 6 && Math.abs(p.y - ch.y) < ch.ry + 6) {
             if (Math.random() < 0.35) {
               p.type = Math.random() < 0.55 ? 'glucose' : 'o2';
               p.cd = 3.5;
-              if (flashes.length < 20) flashes.push({ x: ch.x, y: ch.y, r: 22, life: 0.9, col: '#4ade80', ring: false });
+              if (flashes.length < 20) flashes.push({ x: ch.x, y: ch.y, r: 18, life: 0.9, col: '#4ade80', ring: false });
             }
             break;
           }
@@ -531,9 +525,9 @@
       } else if (S.level !== 'ks3' && ribs.length && p.type === 'amino') {
         for (var ri = 0; ri < ribs.length; ri++) {
           var rb = ribs[ri];
-          if (Math.abs(p.x - rb.x) < 16 && Math.abs(p.y - rb.y) < 16) {
+          if (Math.abs(p.x - rb.x) < 13 && Math.abs(p.y - rb.y) < 13) {
             p.type = 'protein'; p.cd = 5.0;
-            if (flashes.length < 20) flashes.push({ x: rb.x, y: rb.y, r: 14, life: 0.8, col: '#f472b6', ring: false });
+            if (flashes.length < 20) flashes.push({ x: rb.x, y: rb.y, r: 10, life: 0.8, col: '#f472b6', ring: false });
             break;
           }
         }
@@ -650,105 +644,212 @@
     }
   }
 
+  function drawChromosome(cx, cy, len, ang) {
+    // Recognisable paired-chromatid X chromosome with rounded arms & centromere pinch
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(ang);
+    var arm = len * 0.5, spread = len * 0.24, w = Math.max(2.1, len * 0.14);
+    ctx.strokeStyle = 'rgba(233,213,255,0.88)';
+    ctx.lineWidth = w;
+    ctx.lineCap = 'round';
+    // Left chromatid (curved inward at centromere)
+    ctx.beginPath();
+    ctx.moveTo(-spread, -arm);
+    ctx.quadraticCurveTo(-w * 0.35, 0, -spread * 0.92, arm);
+    ctx.stroke();
+    // Right chromatid
+    ctx.beginPath();
+    ctx.moveTo(spread, -arm);
+    ctx.quadraticCurveTo(w * 0.35, 0, spread * 0.92, arm);
+    ctx.stroke();
+    // Subtle dark-purple banding hint + bright centromere dot
+    ctx.fillStyle = '#fef08a';
+    ctx.beginPath(); ctx.arc(0, 0, Math.max(1.5, w * 0.48), 0, 6.283); ctx.fill();
+    ctx.restore();
+  }
+
   function drawOrganelle(o) {
     ctx.save();
     ctx.translate(o.x, o.y);
     var sel = S.selectedOrg && S.selectedOrg.id === o.id;
-    var sway = Math.sin(clock * 0.9 + o.x * 0.02) * 0.03;
+    var sway = Math.sin(clock * 0.7 + o.x * 0.02) * 0.022;
 
     if (o.kind === 'rer') {
-      // Beyond IGCSE: Rough ER folded ribbons wrapping around nucleus
-      ctx.strokeStyle = sel ? '#fde047' : 'rgba(99,102,241,0.75)';
-      ctx.lineWidth = 6.5; ctx.lineCap = 'round';
-      for (var r = 0; r < 2; r++) {
-        var scR = 0.86 + r * 0.14;
-        ctx.beginPath(); ctx.ellipse(0, 0, o.rx * scR, o.ry * scR, sway, -0.7, 2.2); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(0, 0, o.rx * scR, o.ry * scR, sway, 2.55, 5.1); ctx.stroke();
+      // Beyond IGCSE: Concentric Rough ER cisternal arcs tightly hugging the nuclear envelope
+      ctx.strokeStyle = sel ? '#fde047' : 'rgba(99,102,241,0.72)';
+      ctx.lineWidth = 4.6; ctx.lineCap = 'round';
+      for (var r = 0; r < 3; r++) {
+        var scR = 0.84 + r * 0.085;
+        ctx.beginPath(); ctx.ellipse(0, 0, o.rx * scR, o.ry * scR, sway, -0.55, 1.95); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(0, 0, o.rx * scR, o.ry * scR, sway, 2.35, 4.95); ctx.stroke();
       }
-      // Studded ribosomes along Rough ER
+      // Tiny membrane-bound ribosomes studded along Rough ER
       ctx.fillStyle = '#38bdf8';
-      for (var rd = 0; rd < 14; rd++) {
-        var ra = (rd / 14) * Math.PI * 2;
-        if (Math.abs(ra - 2.35) < 0.25 || Math.abs(ra - 5.4) < 0.3) continue;
-        ctx.beginPath(); ctx.arc(Math.cos(ra) * o.rx * 0.96, Math.sin(ra) * o.ry * 0.96, 3.2, 0, 6.283); ctx.fill();
+      for (var rd = 0; rd < 20; rd++) {
+        var ra = (rd / 20) * Math.PI * 2;
+        if ((ra > 1.95 && ra < 2.35) || (ra > 4.95 && ra < 5.73)) continue;
+        ctx.beginPath(); ctx.arc(Math.cos(ra) * o.rx * 0.97, Math.sin(ra) * o.ry * 0.97, 2.1, 0, 6.283); ctx.fill();
       }
     } else if (o.kind === 'golgi') {
-      // Beyond IGCSE: Curved Golgi stacks + budding transport vesicles
+      // Beyond IGCSE: Curved flattened cisternae with bulbous ends + budding vesicles
       ctx.rotate((o.ang || 0) + sway);
-      ctx.strokeStyle = sel ? '#fde047' : '#f472b6'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
-      [-12, -4, 4, 12].forEach(function (gy, idx) {
-        var w = o.rx * (0.95 - Math.abs(idx - 1.5) * 0.14);
-        ctx.beginPath(); ctx.moveTo(-w, gy + 4); ctx.quadraticCurveTo(0, gy - 8, w, gy + 4); ctx.stroke();
+      var colG = sel ? '#fde047' : '#f472b6';
+      ctx.strokeStyle = colG; ctx.fillStyle = colG; ctx.lineWidth = 3.6; ctx.lineCap = 'round';
+      [-10, -3.5, 3.5, 10].forEach(function (gy, idx) {
+        var w = o.rx * (0.94 - Math.abs(idx - 1.5) * 0.14);
+        ctx.beginPath(); ctx.moveTo(-w, gy + 3); ctx.quadraticCurveTo(0, gy - 6, w, gy + 3); ctx.stroke();
+        ctx.beginPath(); ctx.arc(-w, gy + 3, 2.8, 0, 6.283); ctx.arc(w, gy + 3, 2.8, 0, 6.283); ctx.fill();
       });
       ctx.fillStyle = '#fbcfe8';
-      ctx.beginPath(); ctx.arc(o.rx * 0.92, -6 + Math.sin(clock * 2) * 3, 4.5, 0, 6.283); ctx.fill();
-      ctx.beginPath(); ctx.arc(-o.rx * 0.88, 10 + Math.cos(clock * 2) * 3, 4, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.arc(o.rx * 0.98, -6 + Math.sin(clock * 1.8) * 2.5, 3.2, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.arc(o.rx * 0.72, 14 + Math.cos(clock * 1.8) * 2, 2.8, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.arc(-o.rx * 0.92, 10 + Math.cos(clock * 2.1) * 2.5, 2.9, 0, 6.283); ctx.fill();
     } else if (o.kind === 'nucleus') {
-      var gr = ctx.createRadialGradient(-12, -12, 8, 0, 0, o.rx);
-      gr.addColorStop(0, '#581c87'); gr.addColorStop(0.72, '#3b0764'); gr.addColorStop(1, '#2e1065');
+      var gr = ctx.createRadialGradient(-o.rx * 0.18, -o.ry * 0.18, 6, 0, 0, o.rx);
+      gr.addColorStop(0, '#581c87'); gr.addColorStop(0.74, '#3b0764'); gr.addColorStop(1, '#26084d');
       ctx.fillStyle = gr;
       ctx.beginPath(); ctx.ellipse(0, 0, o.rx, o.ry, sway, 0, 6.283); ctx.fill();
-      ctx.strokeStyle = sel ? '#fde047' : '#c084fc'; ctx.lineWidth = sel ? 4.5 : 3.2;
-      ctx.setLineDash([12, 5]); ctx.stroke(); ctx.setLineDash([]);
-      ctx.strokeStyle = 'rgba(233,213,255,0.55)'; ctx.lineWidth = 2.2;
-      for (var d = 0; d < 3; d++) {
-        ctx.beginPath();
-        for (var t = -o.rx * 0.55; t <= o.rx * 0.55; t += 6) {
-          var yy = (d - 1) * 18 + Math.sin(t * 0.12 + clock * 0.8 + d * 2) * 8;
-          if (t === -o.rx * 0.55) ctx.moveTo(t, yy); else ctx.lineTo(t, yy);
-        }
-        ctx.stroke();
+
+      // Nucleolus (darker dense core where ribosomes are assembled)
+      ctx.fillStyle = 'rgba(216,180,254,0.28)';
+      ctx.beginPath(); ctx.arc(o.rx * 0.28, -o.ry * 0.22, o.rx * 0.22, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = 'rgba(216,180,254,0.35)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+      // Recognisable paired-chromatid X-chromosome shapes (arranged cleanly inside nucleoplasm)
+      var cLayouts = [
+        [-0.36, -0.22, 0.29, -0.45],
+        [-0.12,  0.26, 0.26,  0.65],
+        [ 0.16,  0.34, 0.24, -0.82],
+        [-0.44,  0.22, 0.22,  0.35],
+        [ 0.42,  0.14, 0.23,  0.95],
+        [-0.02, -0.34, 0.25,  0.20]
+      ];
+      var nChr = o.chromCount || 5;
+      for (var c = 0; c < nChr; c++) {
+        var cl = cLayouts[c % cLayouts.length];
+        var drift = Math.sin(clock * 0.55 + c * 1.7) * 0.06;
+        drawChromosome(cl[0] * o.rx, cl[1] * o.ry, cl[2] * o.rx, cl[3] + drift);
       }
-      ctx.fillStyle = 'rgba(192,132,252,0.45)';
-      ctx.beginPath(); ctx.arc(10, -4, o.rx * 0.24, 0, 6.283); ctx.fill();
+
+      // Double nuclear envelope with regular nuclear pores
+      var envCol = sel ? '#fde047' : '#c084fc';
+      ctx.strokeStyle = envCol;
+      ctx.lineWidth = sel ? 3.2 : 2.1;
+      ctx.setLineDash([11, 5]);
+      ctx.beginPath(); ctx.ellipse(0, 0, o.rx, o.ry, sway, 0, 6.283); ctx.stroke();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = sel ? '#fef08a' : 'rgba(216,180,254,0.65)';
+      ctx.beginPath(); ctx.ellipse(0, 0, o.rx - 4, o.ry - 4, sway, 0, 6.283); ctx.stroke();
+      ctx.setLineDash([]);
     } else if (o.kind === 'mito') {
+      // Accurate mitochondrion: smooth outer membrane + continuous folded inner membrane (cristae)
       ctx.rotate((o.ang || 0) + sway);
-      ctx.fillStyle = '#9a3412'; ctx.strokeStyle = sel ? '#fde047' : '#fb923c'; ctx.lineWidth = sel ? 3.8 : 2.6;
-      ctx.beginPath(); ctx.ellipse(0, 0, o.rx, o.ry, 0, 0, 6.283); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = '#fdba74'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+      var rx = o.rx, ry = o.ry;
+      ctx.fillStyle = '#9a3412';
+      ctx.strokeStyle = sel ? '#fde047' : '#fb923c';
+      ctx.lineWidth = sel ? 2.8 : 1.9;
+      ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+
+      // Continuous folded inner membrane forming rounded cristae loops
+      var irx = rx * 0.84, iry = ry * 0.72;
+      ctx.strokeStyle = '#fdba74';
+      ctx.fillStyle = 'rgba(251,146,60,0.22)';
+      ctx.lineWidth = 1.45;
+      ctx.lineJoin = 'round';
       ctx.beginPath();
-      for (var f = 0; f < 5; f++) {
-        var fx = -o.rx * 0.65 + (f / 4) * o.rx * 1.3, dir = f % 2 === 0 ? 1 : -1;
-        ctx.moveTo(fx, -o.ry * 0.58 * dir); ctx.lineTo(fx, o.ry * 0.42 * dir);
-      }
-      ctx.stroke();
+      ctx.moveTo(-irx, 0);
+      // Top wall with 2 inward cristae folds
+      ctx.quadraticCurveTo(-irx, -iry, -irx * 0.52, -iry);
+      ctx.lineTo(-irx * 0.44, -iry * 0.1);
+      ctx.quadraticCurveTo(-irx * 0.35, iry * 0.25, -irx * 0.26, -iry * 0.1);
+      ctx.lineTo(-irx * 0.18, -iry);
+      ctx.lineTo(irx * 0.24, -iry);
+      ctx.lineTo(irx * 0.32, -iry * 0.1);
+      ctx.quadraticCurveTo(irx * 0.41, iry * 0.25, irx * 0.50, -iry * 0.1);
+      ctx.lineTo(irx * 0.58, -iry);
+      ctx.quadraticCurveTo(irx, -iry, irx, 0);
+      // Bottom wall with 2 alternating upward cristae folds
+      ctx.quadraticCurveTo(irx, iry, irx * 0.18, iry);
+      ctx.lineTo(irx * 0.10, iry * 0.08);
+      ctx.quadraticCurveTo(irx * 0.01, -iry * 0.28, -irx * 0.08, iry * 0.08);
+      ctx.lineTo(-irx * 0.16, iry);
+      ctx.lineTo(-irx * 0.56, iry);
+      ctx.quadraticCurveTo(-irx, iry, -irx, 0);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
     } else if (o.kind === 'chloro') {
+      // Accurate chloroplast: double outer envelope + stacked thylakoid grana + stroma lamellae
       ctx.rotate((o.ang || 0) + sway);
+      var crx = o.rx, cry = o.ry;
       ctx.fillStyle = S.light ? '#15803d' : '#14532d';
-      ctx.strokeStyle = sel ? '#fde047' : '#4ade80'; ctx.lineWidth = sel ? 3.8 : 2.6;
-      ctx.beginPath(); ctx.ellipse(0, 0, o.rx, o.ry, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = sel ? '#fde047' : '#4ade80';
+      ctx.lineWidth = sel ? 2.8 : 1.9;
+      ctx.beginPath(); ctx.ellipse(0, 0, crx, cry, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+      // Inner envelope ring
+      ctx.strokeStyle = 'rgba(134,239,172,0.45)'; ctx.lineWidth = 1.0;
+      ctx.beginPath(); ctx.ellipse(0, 0, crx - 2.6, cry - 2.6, 0, 0, 6.283); ctx.stroke();
+      // Stroma lamellae connecting grana stacks
+      ctx.strokeStyle = S.light ? 'rgba(187,247,208,0.65)' : 'rgba(74,222,128,0.4)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-crx * 0.56, -2.2); ctx.lineTo(crx * 0.56, -2.2);
+      ctx.moveTo(-crx * 0.56,  3.2); ctx.lineTo(crx * 0.56,  3.2);
+      ctx.stroke();
+      // Stacked thylakoid discs (grana)
       ctx.fillStyle = S.light ? '#86efac' : '#4ade80';
-      [-24, 0, 24].forEach(function (gx) {
-        for (var s = -2; s <= 1; s++) { ctx.beginPath(); ctx.roundRect(gx - 8, s * 5.2 - 1, 16, 3.6, 2); ctx.fill(); }
+      [-crx * 0.52, -crx * 0.17, crx * 0.19, crx * 0.52].forEach(function (gx, gi) {
+        var discs = (gi === 0 || gi === 3) ? 3 : 4;
+        var yStart = -((discs - 1) * 3.4) / 2;
+        for (var s = 0; s < discs; s++) {
+          ctx.beginPath(); ctx.roundRect(gx - 5.2, yStart + s * 3.4 - 1.2, 10.4, 2.3, 1.1); ctx.fill();
+        }
       });
     } else if (o.kind === 'vacuole') {
-      var breathe = 1 + Math.sin(clock * 0.8) * 0.015;
-      var vg = ctx.createRadialGradient(-20, -20, 10, 0, 0, o.rx);
-      vg.addColorStop(0, 'rgba(56,189,248,0.34)'); vg.addColorStop(1, 'rgba(14,116,144,0.22)');
-      ctx.fillStyle = vg; ctx.strokeStyle = sel ? '#fde047' : '#38bdf8'; ctx.lineWidth = sel ? 3.8 : 2.2;
+      var breathe = 1 + Math.sin(clock * 0.8) * 0.012;
+      var vg = ctx.createRadialGradient(-o.rx * 0.15, -o.ry * 0.15, 10, 0, 0, o.rx);
+      vg.addColorStop(0, 'rgba(56,189,248,0.34)'); vg.addColorStop(1, 'rgba(14,116,144,0.20)');
+      ctx.fillStyle = vg; ctx.strokeStyle = sel ? '#fde047' : '#38bdf8'; ctx.lineWidth = sel ? 3.5 : 2.1;
       ctx.beginPath(); ctx.ellipse(0, 0, o.rx * breathe, o.ry * breathe, 0, 0, 6.283); ctx.fill(); ctx.stroke();
     } else if (o.kind === 'ribosome') {
-      ctx.fillStyle = '#38bdf8'; ctx.strokeStyle = sel ? '#fde047' : '#0f172a'; ctx.lineWidth = sel ? 3 : 1.5;
-      ctx.beginPath(); ctx.arc(0, -3.5, 6.5, 0, 6.283); ctx.fill(); ctx.stroke();
+      // Properly tiny two-subunit ribosome (large + small subunit)
+      ctx.fillStyle = '#38bdf8'; ctx.strokeStyle = sel ? '#fde047' : '#0f172a'; ctx.lineWidth = sel ? 2.2 : 1.0;
+      ctx.beginPath(); ctx.arc(0, -1.8, 3.6, 0, 6.283); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#818cf8';
-      ctx.beginPath(); ctx.arc(0, 4, 4.8, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 2.4, 2.5, 0, 6.283); ctx.fill(); ctx.stroke();
     } else if (o.kind === 'granule') {
-      ctx.fillStyle = o.col || '#fcd34d'; ctx.strokeStyle = sel ? '#fde047' : '#78350f'; ctx.lineWidth = sel ? 3.5 : 1.8;
-      ctx.beginPath(); ctx.ellipse(0, 0, o.rx, o.ry, 0.2, 0, 6.283); ctx.fill(); ctx.stroke();
+      if (o.subtype === 'starch') {
+        // Layered starch grain with concentric growth rings
+        ctx.fillStyle = '#fef08a'; ctx.strokeStyle = sel ? '#fde047' : '#854d0e'; ctx.lineWidth = sel ? 2.8 : 1.5;
+        ctx.beginPath(); ctx.ellipse(0, 0, o.rx, o.ry, 0.18, 0, 6.283); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(161,98,7,0.45)'; ctx.lineWidth = 1.0;
+        ctx.beginPath(); ctx.ellipse(-2, 0, o.rx * 0.68, o.ry * 0.68, 0.18, 0, 6.283); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(-3.5, 0, o.rx * 0.36, o.ry * 0.36, 0.18, 0, 6.283); ctx.stroke();
+      } else {
+        // Compact glycogen rosette (cluster of tiny spheres)
+        ctx.fillStyle = o.col || '#fcd34d'; ctx.strokeStyle = sel ? '#fde047' : '#78350f'; ctx.lineWidth = sel ? 2.2 : 1.1;
+        [[0,0],[-5.2,-2.2],[5.2,-2.0],[-3.8,4.2],[4.0,4.0],[0,-5.4]].forEach(function (g) {
+          ctx.beginPath(); ctx.arc(g[0], g[1], 3.4, 0, 6.283); ctx.fill(); ctx.stroke();
+        });
+      }
     } else if (o.kind === 'circdna') {
-      ctx.strokeStyle = sel ? '#fde047' : '#c084fc'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+      // Smooth continuous supercoiled closed bacterial DNA loop (nucleoid)
+      ctx.strokeStyle = sel ? '#fde047' : '#c084fc'; ctx.lineWidth = 3.0; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       ctx.beginPath();
-      for (var u = 0; u <= 140; u++) {
-        var th = (u / 140) * Math.PI * 2;
-        var r1 = o.rx * (0.55 + 0.32 * Math.sin(th * 5 + clock * 0.4));
-        var r2 = o.ry * (0.55 + 0.35 * Math.cos(th * 7 - clock * 0.3));
-        var dx = Math.cos(th) * r1, dy = Math.sin(th) * r2;
+      for (var u = 0; u <= 160; u++) {
+        var th = (u / 160) * Math.PI * 2;
+        var dx = Math.cos(th) * o.rx * (0.72 + 0.22 * Math.sin(th * 3 + clock * 0.25)) + Math.sin(th * 2) * 14;
+        var dy = Math.sin(th) * o.ry * (0.68 + 0.26 * Math.cos(th * 4 - clock * 0.2)) + Math.sin(th * 3) * 10;
         if (u === 0) ctx.moveTo(dx, dy); else ctx.lineTo(dx, dy);
       }
       ctx.closePath(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(243,232,255,0.45)'; ctx.lineWidth = 1.1; ctx.stroke();
     } else if (o.kind === 'plasmid') {
-      ctx.strokeStyle = sel ? '#fde047' : '#f472b6'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(0, 0, o.rx * 0.65, 0, 6.283); ctx.stroke();
+      // Small closed double-ring plasmid DNA
+      ctx.strokeStyle = sel ? '#fde047' : '#f472b6'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(0, 0, o.rx * 0.72, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = 'rgba(251,207,232,0.55)'; ctx.lineWidth = 1.0;
+      ctx.beginPath(); ctx.arc(0, 0, o.rx * 0.52, 0, 6.283); ctx.stroke();
     }
     ctx.restore();
   }
@@ -875,6 +976,30 @@
     }
 
     ctx.restore();
+
+    // 8. Dynamic real-scale micrometre (µm) bar in screen space (bottom-left above dock)
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    var pxPerUm = ((2 * m.rx) / m.umWidth) * sc;
+    var stepsUm = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50];
+    var barUm = stepsUm[0];
+    for (var si = 0; si < stepsUm.length; si++) {
+      barUm = stepsUm[si];
+      if (barUm * pxPerUm >= 62) break;
+    }
+    var barPx = Math.max(36, Math.min(160, barUm * pxPerUm));
+    var bx = W - barPx - 26, by = W > 980 ? H - 28 : H - 126;
+    ctx.fillStyle = 'rgba(7,18,27,0.72)';
+    ctx.beginPath(); ctx.roundRect(bx - 8, by - 22, barPx + 16, 32, 6); ctx.fill();
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(bx, by); ctx.lineTo(bx + barPx, by);
+    ctx.moveTo(bx, by - 4); ctx.lineTo(bx, by + 4);
+    ctx.moveTo(bx + barPx, by - 4); ctx.lineTo(bx + barPx, by + 4);
+    ctx.stroke();
+    ctx.fillStyle = '#f8fafc'; ctx.font = '800 11px Barlow,Arial,sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(barUm + ' µm', bx + barPx / 2, by - 8);
+    ctx.restore();
   }
 
   /* ═══════════════════════ CAMERA FOCUS & INTERACTION ═══════════════════════ */
@@ -902,7 +1027,10 @@
         var o = organelles[i];
         S.selectedOrg = o;
         cam.tx = o.x; cam.ty = o.y;
-        cam.tz = o.kind === 'ribosome' || o.kind === 'plasmid' ? 3.8 : (o.kind === 'vacuole' ? 1.6 : 2.6);
+        cam.tz = (o.kind === 'ribosome' || o.kind === 'plasmid') ? 4.4
+          : (o.kind === 'mito' || o.kind === 'granule') ? 3.4
+          : (o.kind === 'chloro' || o.kind === 'golgi') ? 2.9
+          : (o.kind === 'vacuole' ? 1.5 : 2.2);
         infoLine.innerHTML = '<b>' + o.name + ':</b> ' + o.desc;
         return;
       }
