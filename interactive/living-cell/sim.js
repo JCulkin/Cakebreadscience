@@ -52,8 +52,7 @@
     amino:   { name: 'Amino acid',           col: '#2dd4bf', ks3: false, size: 9.5,  speed: 48, shape: 'dot' },
     protein: { name: 'Protein',              col: '#f472b6', ks3: false, size: 16,   speed: 24, shape: 'dot' },
     enzyme:  { name: 'Enzyme',               col: '#4ade80', ks3: false, size: 17,   speed: 22, shape: 'dot' },
-    ion:     { name: 'Mineral ion (+)',      col: '#c084fc', ks3: false, size: 11,   speed: 46, shape: 'dot' },
-    mrna:    { name: 'mRNA strand',          col: '#fb923c', ks3: false, size: 14,   speed: 34, shape: 'dot' }
+    ion:     { name: 'Mineral ion (+)',      col: '#c084fc', ks3: false, size: 11,   speed: 46, shape: 'dot' }
   };
 
   var SPRITES = {};
@@ -136,9 +135,6 @@
       g.beginPath(); g.arc(0, 0, 10, 0, 6.283); g.fill(); g.stroke();
       g.strokeStyle = '#fff'; g.lineWidth = 2.2;
       g.beginPath(); g.moveTo(-4.5, 0); g.lineTo(4.5, 0); g.moveTo(0, -4.5); g.lineTo(0, 4.5); g.stroke();
-    } else if (type === 'mrna') {
-      g.strokeStyle = '#fb923c'; g.lineWidth = 3.2; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(-15, 2); g.quadraticCurveTo(-7, -9, 0, 0); g.quadraticCurveTo(7, 9, 15, -2); g.stroke();
     }
     g.restore();
     return c;
@@ -151,25 +147,25 @@
       title: 'Animal Cell',
       shape: 'blob', rx: 330, ry: 235, umWidth: 20, wall: null,
       cytoCol: 'rgba(19,43,64,0.92)', memCol: '#38bdf8',
-      info: '<b>Animal cell (~20 µm):</b> Partially permeable plasma membrane, large nucleus (~6 µm), smaller mitochondria (~1–2 µm) &amp; tiny ribosomes. Stores glycogen.'
+      info: '<b>Animal cell (~20 µm):</b> No cell wall, chloroplasts, or permanent vacuole. Stores glycogen.'
     },
     plant: {
       title: 'Plant Cell',
-      shape: 'rect', rx: 345, ry: 235, umWidth: 50, wall: { col: '#22c55e', dark: '#14532d', name: 'Cell wall (cellulose)', desc: 'Made of cellulose — gives the plant cell strength and support (freely permeable to water & small solutes).' },
+      shape: 'rect', rx: 345, ry: 235, umWidth: 50, wall: { col: '#22c55e', dark: '#14532d', name: 'Cell wall (cellulose)', desc: 'Cellulose wall — supports and strengthens the plant cell.' },
       cytoCol: 'rgba(17,45,42,0.92)', memCol: '#86efac',
-      info: '<b>Plant cell (~50 µm):</b> Cellulose cell wall, huge permanent vacuole pushing nucleus &amp; cytoplasm to the edge, chloroplasts (~5 µm) larger than mitochondria (~2 µm).'
+      info: '<b>Plant cell (~50 µm):</b> Cellulose cell wall, large permanent vacuole, chloroplasts + mitochondria. Stores starch.'
     },
     fungus: {
-      title: 'Fungus (Yeast Cell)',
-      shape: 'oval', rx: 285, ry: 225, umWidth: 6, wall: { col: '#d97706', dark: '#78350f', name: 'Cell wall (chitin)', desc: 'Made of chitin (not cellulose) — strengthens the fungal cell.' },
+      title: 'Fungus (Yeast)',
+      shape: 'oval', rx: 285, ry: 225, umWidth: 6, wall: { col: '#d97706', dark: '#78350f', name: 'Cell wall (chitin)', desc: 'Chitin wall — strengthens the fungal cell.' },
       cytoCol: 'rgba(42,31,24,0.92)', memCol: '#fbbf24',
-      info: '<b>Yeast (~6 µm):</b> Chitin cell wall, eukaryotic nucleus, vacuole &amp; smaller mitochondria — no chloroplasts. Stores glycogen.'
+      info: '<b>Yeast (~6 µm):</b> Chitin cell wall, nucleus, vacuole &amp; mitochondria — no chloroplasts. Stores glycogen.'
     },
     bacterium: {
-      title: 'Bacterium (Prokaryote)',
-      shape: 'capsule', rx: 325, ry: 155, umWidth: 2, wall: { col: '#a855f7', dark: '#4c1d95', name: 'Cell wall (peptidoglycan)', desc: 'Strengthens the single-celled bacterium (no cellulose or chitin).' },
+      title: 'Bacterium',
+      shape: 'capsule', rx: 325, ry: 155, umWidth: 2, wall: { col: '#a855f7', dark: '#4c1d95', name: 'Cell wall', desc: 'Non-cellulose wall strengthening the bacterium.' },
       cytoCol: 'rgba(32,23,52,0.92)', memCol: '#d8b4fe',
-      info: '<b>Bacterium (~2 µm — ~10× smaller than an animal cell!):</b> No nucleus or mitochondria — one circular chromosome of DNA, tiny plasmids &amp; ribosomes.'
+      info: '<b>Bacterium (~2 µm):</b> No nucleus or mitochondria — circular DNA chromosome, plasmids &amp; ribosomes.'
     }
   };
 
@@ -223,95 +219,87 @@
     pores = [0.29, 0.95, 1.75, 2.38, -2.55, -1.92, -0.82, -0.25].map(function (a) { return { ang: a, flash: 0 }; });
 
     if (k === 'animal') {
-      // Relative proportions: cell ~20 µm, nucleus ~6 µm (~28% width), mitochondria ~1–2 µm (~1/3.5 of nucleus), ribosomes tiny (~25 nm, enlarged slightly so visible)
       organelles.push({ id: 'nucleus', kind: 'nucleus', name: 'Nucleus', x: -32, y: -12, rx: 92, ry: 80, chromCount: 6,
-        desc: 'Largest organelle in an animal cell (~6 µm) — double nuclear envelope with pores enclosing DNA organised into chromosomes.' });
+        desc: 'Contains DNA (chromosomes) that controls cell activities.' });
       if (deep) {
-        organelles.push({ id: 'rer', kind: 'rer', name: 'Rough ER', x: -32, y: -12, rx: 120, ry: 104,
-          desc: 'Beyond IGCSE — Rough endoplasmic reticulum: folded membrane sacs continuous with the nuclear envelope, studded with ribosomes.' });
-        organelles.push({ id: 'golgi', kind: 'golgi', name: 'Golgi apparatus', x: 108, y: 92, rx: 34, ry: 20, ang: -0.35,
-          desc: 'Beyond IGCSE — Stack of flattened sacs that modifies and packages proteins into vesicles.' });
+        organelles.push({ id: 'rer', kind: 'rer', unlabelled: true, name: '', x: -32, y: -12, rx: 120, ry: 104, desc: '' });
+        organelles.push({ id: 'golgi', kind: 'golgi', unlabelled: true, name: '', x: 108, y: 92, rx: 34, ry: 20, ang: -0.35, desc: '' });
       }
       [[152,-82,0.38],[198,18,-0.52],[135,148,-0.2],[-182,78,-0.45],[-196,-58,0.62],[-85,-145,0.18]].forEach(function (mt, idx) {
         organelles.push({ id: 'mito' + (idx + 1), kind: 'mito', name: 'Mitochondrion', x: mt[0], y: mt[1], rx: 27, ry: 12.5, ang: mt[2],
-          desc: 'Site of aerobic respiration (~1–2 µm, much smaller than the nucleus): glucose + oxygen → carbon dioxide + water (+ ATP).' });
+          desc: 'Site of aerobic respiration: glucose + O₂ → CO₂ + H₂O (+ ATP).' });
       });
       if (ig) {
         [[82,-48],[105,8],[62,74],[-138,52],[-128,-102],[18,136],[238,-22],[-238,14],[74,-128],[-52,144],[198,-112],[-165,126],[215,98],[-228,-106]].forEach(function (pt, idx) {
           organelles.push({ id: 'rib' + idx, kind: 'ribosome', name: 'Ribosome', x: pt[0], y: pt[1], rx: 5.5, ry: 5.5,
-            desc: 'Tiny protein-synthesis complex (~25 nm — ~50× smaller than a mitochondrion in real life; enlarged slightly here so you can spot it).' });
+            desc: 'Site of protein synthesis (joins amino acids into proteins).' });
         });
         [[-132,142],[168,122],[-230,45],[228,-74]].forEach(function (pt, idx) {
           organelles.push({ id: 'gly' + idx, kind: 'granule', subtype: 'glycogen', name: 'Glycogen granule', x: pt[0], y: pt[1], rx: 12, ry: 10, col: '#fcd34d',
-            desc: 'Compact rosette of insoluble glycogen stored in animal cells (broken back into glucose when needed).' });
+            desc: 'Insoluble carbohydrate store in animal cells.' });
         });
       }
     } else if (k === 'plant') {
-      // Relative proportions: cell ~50 µm, huge vacuole (~60% interior), nucleus ~8 µm pushed to rim, chloroplasts ~4–5 µm (> mitochondria ~1.5–2 µm!)
       organelles.push({ id: 'vacuole', kind: 'vacuole', name: 'Permanent vacuole', x: 34, y: 10, rx: 176, ry: 118,
-        desc: 'Huge sap-filled sac (~60–80% of plant cell volume) pushing the cytoplasm and nucleus against the cell wall to keep the cell turgid.' });
+        desc: 'Filled with cell sap — keeps the plant cell turgid.' });
       organelles.push({ id: 'nucleus', kind: 'nucleus', name: 'Nucleus', x: -222, y: -52, rx: 62, ry: 50, chromCount: 5,
-        desc: 'Contains DNA organised into chromosomes (pushed into the thin peripheral cytoplasm by the large permanent vacuole).' });
+        desc: 'Contains DNA (chromosomes) controlling cell activities.' });
       if (deep) {
-        organelles.push({ id: 'rer', kind: 'rer', name: 'Rough ER', x: -222, y: -52, rx: 82, ry: 66,
-          desc: 'Beyond IGCSE — Rough endoplasmic reticulum hugging the nuclear envelope, folding newly made proteins.' });
-        organelles.push({ id: 'golgi', kind: 'golgi', name: 'Golgi apparatus', x: 64, y: -166, rx: 30, ry: 17, ang: 0.08,
-          desc: 'Beyond IGCSE — Packages proteins and cell-wall polysaccharides into tiny vesicles.' });
+        organelles.push({ id: 'rer', kind: 'rer', unlabelled: true, name: '', x: -222, y: -52, rx: 82, ry: 66, desc: '' });
+        organelles.push({ id: 'golgi', kind: 'golgi', unlabelled: true, name: '', x: 64, y: -166, rx: 30, ry: 17, ang: 0.08, desc: '' });
       }
       [[-210,108,0.22],[-72,-162,0.08],[172,-158,-0.15],[256,-25,1.42],[210,142,-0.32]].forEach(function (ch, idx) {
         organelles.push({ id: 'chloro' + (idx + 1), kind: 'chloro', name: 'Chloroplast', x: ch[0], y: ch[1], rx: 38, ry: 18, ang: ch[2],
-          desc: 'Site of photosynthesis (~4–6 µm, visibly larger than mitochondria): stacked chlorophyll grana absorb light to make glucose + O₂.' });
+          desc: 'Contains chlorophyll to absorb light for photosynthesis.' });
       });
       [[-84,166,0.12],[85,168,-0.18],[-255,34,1.35]].forEach(function (mt, idx) {
         organelles.push({ id: 'mito' + (idx + 1), kind: 'mito', name: 'Mitochondrion', x: mt[0], y: mt[1], rx: 23, ry: 10.5, ang: mt[2],
-          desc: 'Site of aerobic respiration (~1–2 µm, smaller than chloroplasts) — plants respire 24/7 day and night.' });
+          desc: 'Site of aerobic respiration (plants respire 24/7).' });
       });
       if (ig) {
         [[-158,-154],[-162,56],[122,-174],[145,166],[268,62],[-276,-12],[-12,-176],[-168,162],[252,-112],[18,176]].forEach(function (pt, idx) {
           organelles.push({ id: 'rib' + idx, kind: 'ribosome', name: 'Ribosome', x: pt[0], y: pt[1], rx: 5, ry: 5,
-            desc: 'Tiny protein-synthesis complex (~25 nm) assembling amino acids into proteins.' });
+            desc: 'Site of protein synthesis (joins amino acids into proteins).' });
         });
         [[-268,142],[268,-126],[-18,168]].forEach(function (pt, idx) {
           organelles.push({ id: 'sta' + idx, kind: 'granule', subtype: 'starch', name: 'Starch grain', x: pt[0], y: pt[1], rx: 16, ry: 12, col: '#fef08a',
-            desc: 'Layered insoluble starch grain storing excess glucose made during photosynthesis.' });
+            desc: 'Insoluble carbohydrate store in plant cells.' });
         });
       }
     } else if (k === 'fungus') {
       organelles.push({ id: 'nucleus', kind: 'nucleus', name: 'Nucleus', x: -86, y: -28, rx: 68, ry: 58, chromCount: 4,
-        desc: 'Eukaryotic nucleus (~1.5–2 µm in yeast) containing DNA organised into chromosomes.' });
+        desc: 'Contains DNA (chromosomes) controlling cell activities.' });
       if (deep) {
-        organelles.push({ id: 'rer', kind: 'rer', name: 'Rough ER', x: -86, y: -28, rx: 90, ry: 76,
-          desc: 'Beyond IGCSE — Rough endoplasmic reticulum folding digestive enzymes for secretion.' });
-        organelles.push({ id: 'golgi', kind: 'golgi', name: 'Golgi apparatus', x: -6, y: 124, rx: 32, ry: 18, ang: 0.14,
-          desc: 'Beyond IGCSE — Packages enzymes into vesicles for saprotrophic secretion.' });
+        organelles.push({ id: 'rer', kind: 'rer', unlabelled: true, name: '', x: -86, y: -28, rx: 90, ry: 76, desc: '' });
+        organelles.push({ id: 'golgi', kind: 'golgi', unlabelled: true, name: '', x: -6, y: 124, rx: 32, ry: 18, ang: 0.14, desc: '' });
       }
       organelles.push({ id: 'vacuole', kind: 'vacuole', name: 'Vacuole', x: 96, y: 24, rx: 82, ry: 64,
-        desc: 'Stores water and dissolved solutes inside the yeast cell.' });
+        desc: 'Stores water and dissolved solutes.' });
       [[78,-112,0.28],[-106,108,-0.32],[196,-58,1.15]].forEach(function (mt, idx) {
         organelles.push({ id: 'mito' + (idx + 1), kind: 'mito', name: 'Mitochondrion', x: mt[0], y: mt[1], rx: 25, ry: 11.5, ang: mt[2],
-          desc: 'Site of aerobic respiration (~0.5–1 µm, much smaller than the nucleus); yeast also respires anaerobically in the cytoplasm.' });
+          desc: 'Site of aerobic respiration releasing ATP.' });
       });
       if (ig) {
         [[-8,-132],[46,128],[-182,36],[198,-12],[-178,-92],[-148,136],[138,-112],[18,74],[-24,-96],[154,126]].forEach(function (pt, idx) {
           organelles.push({ id: 'rib' + idx, kind: 'ribosome', name: 'Ribosome', x: pt[0], y: pt[1], rx: 5, ry: 5,
-            desc: 'Tiny protein-synthesis complex (~25 nm) making proteins and digestive enzymes.' });
+            desc: 'Site of protein synthesis.' });
         });
         [[-168,108],[184,96],[-42,152]].forEach(function (pt, idx) {
           organelles.push({ id: 'gly' + idx, kind: 'granule', subtype: 'glycogen', name: 'Glycogen granule', x: pt[0], y: pt[1], rx: 12, ry: 10, col: '#fcd34d',
-            desc: 'Compact glycogen rosette — fungi store carbohydrate as glycogen (like animals, not starch).' });
+            desc: 'Insoluble carbohydrate store in fungi (glycogen, not starch).' });
         });
       }
     } else {
       organelles.push({ id: 'dna', kind: 'circdna', name: 'Circular chromosome of DNA', x: -24, y: 0, rx: 114, ry: 66,
-        desc: 'Prokaryotic bacteria (~2 µm total!) have NO nucleus — one continuous supercoiled loop of DNA sits free in the cytoplasm.' });
+        desc: 'No nucleus — one circular DNA loop free in the cytoplasm.' });
       if (ig) {
         [[154,-46],[188,36],[-202,-42],[-186,48]].forEach(function (pt, idx) {
           organelles.push({ id: 'plas' + idx, kind: 'plasmid', name: 'Plasmid', x: pt[0], y: pt[1], rx: 14, ry: 14,
-            desc: 'Tiny extra circular ring of DNA (much smaller than the main chromosome; can carry antibiotic resistance genes).' });
+            desc: 'Small extra ring of DNA (can carry antibiotic resistance genes).' });
         });
         [[112,68],[230,-10],[-140,-78],[-115,82],[62,-84],[18,-88],[-242,6],[218,-62],[142,82],[-222,74],[88,88],[-78,-88]].forEach(function (pt, idx) {
           organelles.push({ id: 'rib' + idx, kind: 'ribosome', name: 'Ribosome', x: pt[0], y: pt[1], rx: 4.8, ry: 4.8,
-            desc: 'Tiny bacterial ribosome (~20 nm) synthesising proteins in the cytoplasm.' });
+            desc: 'Site of protein synthesis.' });
         });
       }
     }
@@ -321,11 +309,11 @@
     var chips = [{ id: 'whole', label: 'Whole cell' }];
     var seenKinds = {};
     organelles.forEach(function (o) {
-      if (seenKinds[o.kind]) return;
+      if (o.unlabelled || seenKinds[o.kind]) return;
       seenKinds[o.kind] = true;
       chips.push({ id: o.id, label: o.name.replace(/ of DNA$/, '') });
     });
-    chips.push({ id: 'membrane', label: S.level === 'beyond' ? 'Bilayer membrane' : 'Membrane' });
+    chips.push({ id: 'membrane', label: 'Membrane' });
     focusStrip.innerHTML = chips.map(function (c, i) {
       return '<button type="button" class="fchip' + (i === 0 ? ' on' : '') + '" data-focus="' + c.id + '">' + c.label + '</button>';
     }).join('');
@@ -337,7 +325,7 @@
   /* ═══════════════════════ MOLECULE POOL ═══════════════════════ */
   function allowedTypes() {
     var base = ['water', 'water', 'water', 'o2', 'co2', 'glucose', 'atp', 'starch'];
-    if (S.level !== 'ks3') base.push('amino', 'protein', 'enzyme', 'ion', 'mrna');
+    if (S.level !== 'ks3') base.push('amino', 'protein', 'enzyme', 'ion');
     return base;
   }
 
@@ -401,20 +389,6 @@
     else if ((type === 'water' || type === 'o2' || type === 'co2' || type === 'ion') && Math.random() < 0.34) inside = false;
 
     var x = 0, y = 0, m = CELL_META[S.kind], halfSz = MOLS[type].size * 0.5 + 6;
-    var inNuc = false;
-    var nuc = null;
-    for (var oi = 0; oi < organelles.length; oi++) if (organelles[oi].kind === 'nucleus') { nuc = organelles[oi]; break; }
-
-    if (type === 'mrna' && nuc && Math.random() < 0.45) {
-      // Fresh mRNA transcribed inside the nucleus, ready to exit through a nuclear pore!
-      var a0 = Math.random() * 6.283, f0 = Math.random() * 0.65;
-      x = nuc.x + Math.cos(a0) * nuc.rx * f0;
-      y = nuc.y + Math.sin(a0) * nuc.ry * f0;
-      inNuc = true;
-      var spM = MOLS.mrna.speed * 0.9;
-      return { type: type, x: x, y: y, vx: Math.cos(a0) * spM, vy: Math.sin(a0) * spM, cd: 0, inNuc: true };
-    }
-
     if (inside) {
       for (var tries = 0; tries < 28; tries++) {
         var angIn = Math.random() * 6.283;
@@ -430,7 +404,7 @@
       x = Math.cos(angOut) * radOut; y = Math.sin(angOut) * radOut;
     }
     var a = Math.random() * 6.283, sp = MOLS[type].speed * (0.7 + Math.random() * 0.6);
-    return { type: type, x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, cd: 0, inNuc: inNuc };
+    return { type: type, x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, cd: 0 };
   }
 
   function syncMoleculeCount() {
@@ -528,7 +502,7 @@
           // Large starch polymer is ALWAYS visibly blocked outside the membrane!
           bounceOffMembrane(p, rMem1, false, pad + 3);
           if (flashes.length < 20) flashes.push({ x: Math.cos(ang1) * rMem1, y: Math.sin(ang1) * rMem1, r: 10, life: 0.7, col: '#f59e0b', ring: true });
-        } else if (p.type === 'glucose' || p.type === 'atp' || p.type === 'protein' || p.type === 'enzyme' || p.type === 'amino' || p.type === 'mrna') {
+        } else if (p.type === 'glucose' || p.type === 'atp' || p.type === 'protein' || p.type === 'enzyme' || p.type === 'amino') {
           // Large cytoplasmic molecules & ATP stay strictly inside the membrane!
           bounceOffMembrane(p, rMem1, true, pad);
         } else if (p.type === 'ion') {
@@ -573,17 +547,8 @@
       // Organelle membrane compartmentalisation (no ghosting through nucleus, mitochondria, chloroplasts, vacuole or granules!)
       var oPad = MOLS[p.type].size * 0.38 + 2;
       if (r1 < rMem1) {
-        // 1. Nuclear envelope: only newly transcribed mRNA exits through nuclear pores; cytoplasmic molecules bounce off!
-        if (nuc) {
-          if (p.type === 'mrna' && p.inNuc) {
-            if (!pointInEllipse(nuc, p.x, p.y, oPad)) {
-              p.inNuc = false;
-              if (flashes.length < 20) flashes.push({ x: p.x, y: p.y, r: 9, life: 0.75, col: '#fb923c', ring: true });
-            }
-          } else {
-            bounceOffEllipse(p, nuc, oPad);
-          }
-        }
+        // 1. Nuclear envelope: cytoplasmic molecules bounce off cleanly
+        if (nuc) bounceOffEllipse(p, nuc, oPad);
 
         // 2. Vacuole tonoplast (Plant & Yeast): water & mineral ions cross into cell sap; cytoplasmic molecules stay in the rim!
         if (vac && p.type !== 'water' && p.type !== 'ion') {
@@ -639,14 +604,6 @@
         p.cd = 2.0;
       } else if (p.type === 'protein' && Math.random() < 0.002) {
         p.type = 'amino'; p.cd = 2.5;
-      } else if (p.type === 'mrna' && nuc && !p.inNuc && Math.hypot(p.x - nuc.x, p.y - nuc.y) > 220) {
-        // Recycle distant mRNA as fresh transcript emerging from the nucleus
-        var aN = Math.random() * 6.283;
-        p.x = nuc.x + Math.cos(aN) * nuc.rx * 0.45;
-        p.y = nuc.y + Math.sin(aN) * nuc.ry * 0.45;
-        var spR = MOLS.mrna.speed * 0.9;
-        p.vx = Math.cos(aN) * spR; p.vy = Math.sin(aN) * spR;
-        p.inNuc = true;
       }
     }
   }
@@ -1043,7 +1000,7 @@
       ctx.drawImage(sp, p.x - sz / 2, p.y - sz / 2, sz, sz);
     }
 
-    // 7. Organelle & Membrane Labels
+    // 7. Organelle & Membrane Labels (strictly Edexcel IGCSE Double Award names only!)
     if (S.showLabels) {
       var seen = {};
       var fPx = Math.max(9.5, 14 / Math.sqrt(cam.z));
@@ -1051,17 +1008,18 @@
       ctx.textAlign = 'center';
       for (var li = 0; li < organelles.length; li++) {
         var o = organelles[li];
+        if (o.unlabelled || !o.name) continue;
         if (cam.z < 1.8 && seen[o.kind]) continue;
         seen[o.kind] = true;
         var ly = o.y + o.ry + fPx * 1.05;
         ctx.fillStyle = 'rgba(7,18,27,0.74)';
         var tw = ctx.measureText(o.name).width + 10;
         ctx.beginPath(); ctx.roundRect(o.x - tw / 2, ly - fPx * 0.9, tw, fPx * 1.25, 4); ctx.fill();
-        ctx.fillStyle = (o.kind === 'rer' || o.kind === 'golgi') ? '#e9d5ff' : '#f8fafc';
+        ctx.fillStyle = '#f8fafc';
         ctx.fillText(o.name, o.x, ly);
       }
       var topPt = boundaryPoint(-Math.PI / 2, m.wall ? 1.09 : 1.05);
-      var memTxt = S.level === 'beyond' ? 'Phospholipid bilayer membrane' : 'Partially permeable membrane';
+      var memTxt = 'Partially permeable membrane';
       var bTxt = m.wall ? m.wall.name + ' + ' + memTxt : memTxt;
       var bw = ctx.measureText(bTxt).width + 12;
       ctx.fillStyle = 'rgba(7,18,27,0.8)';
@@ -1069,17 +1027,16 @@
       ctx.fillStyle = '#86efac';
       ctx.fillText(bTxt, topPt.x, topPt.y - fPx * 0.25);
 
-      // Zoomed-in membrane callouts for Water Channel & ATP Pump!
       if (S.level !== 'ks3' && cam.z >= 2.0) {
         var pPt = boundaryPoint(pumps[0].ang, 1.07);
         var wPt = boundaryPoint(pores[0].ang, 1.07);
         ctx.fillStyle = 'rgba(7,18,27,0.82)';
-        var pw = ctx.measureText('ATP carrier pump').width + 8;
+        var pw = ctx.measureText('Active transport (ATP)').width + 8;
         ctx.beginPath(); ctx.roundRect(pPt.x - pw / 2, pPt.y - fPx, pw, fPx * 1.2, 4); ctx.fill();
-        ctx.fillStyle = '#fde047'; ctx.fillText('ATP carrier pump', pPt.x, pPt.y - fPx * 0.15);
-        var ww = ctx.measureText('Water channel').width + 8;
+        ctx.fillStyle = '#fde047'; ctx.fillText('Active transport (ATP)', pPt.x, pPt.y - fPx * 0.15);
+        var ww = ctx.measureText('Pore (water)').width + 8;
         ctx.beginPath(); ctx.roundRect(wPt.x - ww / 2, wPt.y - fPx, ww, fPx * 1.2, 4); ctx.fill();
-        ctx.fillStyle = '#7dd3fc'; ctx.fillText('Water channel', wPt.x, wPt.y - fPx * 0.15);
+        ctx.fillStyle = '#7dd3fc'; ctx.fillText('Pore (water)', wPt.x, wPt.y - fPx * 0.15);
       }
     }
 
@@ -1123,11 +1080,9 @@
     if (id === 'membrane') {
       var bp = boundaryPoint(0.21, 1.0);
       cam.tx = bp.x; cam.ty = bp.y; cam.tz = S.level === 'beyond' ? 3.9 : 3.1; S.selectedOrg = null;
-      infoLine.innerHTML = S.level === 'beyond'
-        ? '<b>Phospholipid bilayer (Deep Dive):</b> Hydrophilic phosphate heads + hydrophobic tails block starch & ions; O₂/CO₂ slip between tails, water uses blue channels, ions enter via ATP pumps.'
-        : (S.level === 'igcse'
-          ? '<b>Partially permeable membrane:</b> Large starch bounces off; O₂/CO₂ diffuse freely; water crosses blue channels (osmosis); mineral ions enter via orange ATP pumps.'
-          : '<b>Cell membrane:</b> Partially permeable — small molecules (water, O₂, CO₂) cross in and out while large starch molecules bounce off.');
+      infoLine.innerHTML = S.level !== 'ks3'
+        ? '<b>Cell membrane:</b> Partially permeable — starch bounces off; O₂ &amp; CO₂ diffuse; water uses pores; mineral ions use ATP pumps.'
+        : '<b>Cell membrane:</b> Partially permeable — small molecules cross while large starch bounces off.';
       return;
     }
     for (var i = 0; i < organelles.length; i++) {
@@ -1152,10 +1107,11 @@
   }
 
   function pickOrganelle(wx, wy) {
-    // Check smaller organelles first (so Nucleus wins over Rough ER wrapping it)
     var sorted = organelles.slice().sort(function (a, b) { return (a.rx * a.ry) - (b.rx * b.ry); });
     for (var i = 0; i < sorted.length; i++) {
-      var o = sorted[i], dx = wx - o.x, dy = wy - o.y;
+      var o = sorted[i];
+      if (o.unlabelled) continue;
+      var dx = wx - o.x, dy = wy - o.y;
       var rx = Math.max(o.rx, 18), ry = Math.max(o.ry, 18);
       if ((dx * dx) / (rx * rx) + (dy * dy) / (ry * ry) <= 1.15) return o;
     }
@@ -1244,11 +1200,7 @@
       buildOrganelles();
       syncMoleculeCount();
       renderKey();
-      if (S.level === 'beyond') {
-        infoLine.innerHTML = '<b>Deep Dive (Beyond IGCSE):</b> Zoom into the <b>Bilayer membrane</b> to see phospholipids, water channels &amp; ATP pumps, plus Rough ER, Golgi apparatus &amp; cytoskeleton.';
-      } else {
-        infoLine.innerHTML = CELL_META[S.kind].info;
-      }
+      infoLine.innerHTML = CELL_META[S.kind].info;
     };
   });
 
@@ -1257,8 +1209,8 @@
     btnLight.textContent = S.light ? '☀ Light: ON' : '🌙 Light: OFF';
     btnLight.classList.toggle('dark', !S.light);
     infoLine.innerHTML = S.light
-      ? '<b>Light ON:</b> Chloroplasts absorb light for photosynthesis (making glucose + O₂) while mitochondria also respire.'
-      : '<b>Light OFF (dark):</b> Photosynthesis stops in chloroplasts, but mitochondria keep respiring 24/7 using glucose + O₂.';
+      ? '<b>Light ON:</b> Photosynthesis in chloroplasts + respiration in mitochondria.'
+      : '<b>Light OFF:</b> Photosynthesis stops; mitochondria keep respiring.';
   };
 
   rngDensity.oninput = function () { S.targetCount = sliderToCount(+rngDensity.value); syncMoleculeCount(); };

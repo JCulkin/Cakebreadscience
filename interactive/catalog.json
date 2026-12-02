@@ -30,7 +30,7 @@
       "mobileReady": true,
       "touchReady": true,
       "issues": [],
-      "summary": "Full-bleed zoomable, panning moving model of Animal, Plant (with Light ON/OFF), Fungus (Yeast), and Bacterium cells with 3 detail tiers (KS3, IGCSE, and Deep Dive with full phospholipid bilayer, Rough ER, Golgi apparatus & cytoskeleton), exact selective membrane permeability (starch blocked outside, cytoplasmic molecules contained inside, water via channels, ions via ATP pumps, O2/CO2 direct diffusion), live organelle reactions, and a 30–2,500 molecule density slider with live FPS readout."
+      "summary": "Full-bleed zoomable moving model of Animal, Plant (Light ON/OFF), Fungus (Yeast), and Bacterium cells with KS3 / IGCSE / Detail tiers (strictly IGCSE Double Award labels only), realistic relative organelle sizes + dynamic µm scale bar, exact membrane & organelle compartmentalisation, and 30–2,500 molecule density slider."
     },
     {
       "id": "food-webs",
@@ -283,6 +283,20 @@
       "touchReady": true,
       "issues": ["Uses system-ui instead of Barlow"],
       "summary": "20-day turn-based graph reading, % change, gradient, and profit/loss challenge."
+    },
+    {
+      "id": "respiration-lab",
+      "title": "Respiration Lab (Aerobic & Anaerobic)",
+      "subject": "biology",
+      "url": "/interactive/respiration-lab/",
+      "spec": ["B2.34", "B2.35", "B2.36", "B2.37", "B2.38", "B2.39"],
+      "status": "staging",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Minimal-text, atom-conserving visualiser comparing Aerobic respiration in the mitochondrion (C6H12O6 + 6O2 -> 6CO2 + 6H2O, 32 ATP) vs Anaerobic respiration in the cytoplasm for Animals (2 lactic acid, 2 ATP) and Yeast (2 ethanol + 2 CO2, 2 ATP), with Atoms/Simple toggle and visual ATP yield bar."
     }
   ],
   "lessonWidgets": [
