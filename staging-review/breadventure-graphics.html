@@ -201,16 +201,16 @@ header a.pill:hover{border-color:#facc15;color:#fff}
   <!-- ==================== G-01 ==================== -->
   <section class="sec" id="G-01">
     <div class="sec-hd">
-      <div class="sec-title"><span class="rcode">G-01</span><h2>World Map Renderer Upgrade <small>2.5D hex rims, biome shores, footpaths, outlined scenery &amp; pixel-cloud fog</small></h2></div>
+      <div class="sec-title"><span class="rcode">G-01</span><h2>World Map Renderer Upgrade <small>2.5D hex rims, biome shores, footpaths &amp; outlined scenery (keeping classic soft fog)</small></h2></div>
       <div class="vote" data-code="G-01"></div>
     </div>
-    <p class="lede">Same grid, coordinates, and performance — upgraded SVG pass. Toggle individual layers below to see how much each change lifts the map from a flat diagram into a proper tactical tabletop world.</p>
+    <p class="lede">Same grid, coordinates, and performance — upgraded SVG pass while keeping the classic soft fog of war. Toggle individual layers below to preview each upgrade.</p>
     <div class="toggles" id="mapToggles">
       <button type="button" class="tbtn on" data-opt="rims"><span class="dot"></span>2.5D Hex Cliff Rims</button>
       <button type="button" class="tbtn on" data-opt="shores"><span class="dot"></span>Biome-Matched Shores</button>
       <button type="button" class="tbtn on" data-opt="roads"><span class="dot"></span>Footpaths &amp; Pixel Bridge</button>
       <button type="button" class="tbtn on" data-opt="landmarks"><span class="dot"></span>24×24 Outlined Landmarks &amp; Trees</button>
-      <button type="button" class="tbtn on" data-opt="fog"><span class="dot"></span>Pixel-Cloud Fog (No Blur)</button>
+      <button type="button" class="tbtn" data-opt="fog"><span class="dot"></span>Alt Pixel-Cloud Fog</button>
       <div class="ev-group" id="evSwitch" title="Preview live Weekly Event map atmosphere">
         <button type="button" class="on" data-ev="none">Normal Day</button>
         <button type="button" data-ev="rage">Boss Rage Week</button>
@@ -1276,13 +1276,14 @@ header a.pill:hover{border-color:#facc15;color:#fff}
   const ROAD_PATH = [[5,2],[4,3],[4,4],[5,4],[6,4],[7,4]];
   const ROAD_PATH2 = [[5,2],[6,2],[7,2],[8,2]];
 
-  const mapOpts = { rims: true, shores: true, roads: true, landmarks: true, fog: true, ev: 'none' };
+  const mapOpts = { rims: true, shores: true, roads: true, landmarks: true, fog: false, ev: 'none' };
 
   function drawMapSlice(svgEl, upgraded) {
     const o = upgraded ? mapOpts : { rims: false, shores: false, roads: false, landmarks: false, fog: false, ev: 'none' };
+    const fid = upgraded ? 'blurUpg' : 'blurOld';
     const tAt = (c, r) => (SLICE[r] || '')[c] || '~';
     const isW = (c, r) => c < 0 || r < 0 || c >= SCOLS || r >= SROWS || '~='.includes(tAt(c, r));
-    let defs = `<defs><filter id="blurOld"><feGaussianBlur stdDeviation="8"/></filter></defs>`;
+    let defs = `<defs><filter id="${fid}"><feGaussianBlur stdDeviation="8"/></filter></defs>`;
     let bg = `<rect width="540" height="355" fill="${o.ev === 'rest' ? '#366f9c' : o.ev === 'rage' ? '#3b5978' : '#4f9fd1'}"/>`;
     let water = '', rims = '', land = '', shores = '', roads = '', decor = '', pois = '', fog = '', atmo = '';
 
@@ -1405,7 +1406,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       });
     }
 
-    const fogWrap = !o.fog ? `<g filter="url(#blurOld)" opacity=".96">${fog}</g>` : `<g>${fog}</g>`;
+    const fogWrap = !o.fog ? `<g filter="url(#${fid})" opacity=".96">${fog}</g>` : `<g>${fog}</g>`;
     svgEl.innerHTML = defs + bg + water + rims + land + shores + roads + decor + pois + fogWrap + atmo;
   }
 
@@ -1580,67 +1581,69 @@ header a.pill:hover{border-color:#facc15;color:#fff}
   `).join('');
 
   /* ==================== G-05: COMPANIONS & PLINTHS ==================== */
-  function compositeScene(eq, look, petKey, plinthType) {
-    const cv = document.createElement('canvas'); cv.width = 76; cv.height = 68;
+  /* Render plinth on its own synchronous canvas, then layer DOM <img> elements so PNG decoding never races canvas drawImage() */
+  function renderPlinth(plinthType) {
+    const cv = document.createElement('canvas'); cv.width = 52; cv.height = 16;
     const cx = cv.getContext('2d');
-    cx.imageSmoothingEnabled = false;
-
-    /* Draw plinth under feet */
     if (plinthType === 'moss') {
-      cx.fillStyle = '#1b1b1f'; cx.fillRect(10, 54, 42, 9);
-      cx.fillStyle = '#57534e'; cx.fillRect(11, 56, 40, 6);
-      cx.fillStyle = '#22c55e'; cx.fillRect(11, 55, 40, 3);
-      cx.fillStyle = '#a3e635'; cx.fillRect(15, 54, 8, 2); cx.fillRect(34, 54, 10, 2);
+      cx.fillStyle = '#1b1b1f'; cx.fillRect(5, 3, 42, 9);
+      cx.fillStyle = '#57534e'; cx.fillRect(6, 5, 40, 6);
+      cx.fillStyle = '#22c55e'; cx.fillRect(6, 4, 40, 3);
+      cx.fillStyle = '#a3e635'; cx.fillRect(10, 3, 8, 2); cx.fillRect(29, 3, 10, 2);
     } else if (plinthType === 'coil') {
-      cx.fillStyle = '#1b1b1f'; cx.fillRect(9, 54, 44, 9);
-      cx.fillStyle = '#b45309'; cx.fillRect(10, 55, 42, 7);
-      cx.fillStyle = '#67e8f9'; cx.fillRect(13, 57, 36, 2);
-      cx.fillStyle = '#ffffff'; cx.fillRect(20, 57, 6, 1); cx.fillRect(36, 57, 5, 1);
+      cx.fillStyle = '#1b1b1f'; cx.fillRect(4, 3, 44, 9);
+      cx.fillStyle = '#b45309'; cx.fillRect(5, 4, 42, 7);
+      cx.fillStyle = '#67e8f9'; cx.fillRect(8, 6, 36, 2);
+      cx.fillStyle = '#ffffff'; cx.fillRect(15, 6, 6, 1); cx.fillRect(31, 6, 5, 1);
     } else if (plinthType === 'star') {
-      cx.fillStyle = '#7c3aed'; cx.fillRect(12, 57, 38, 5);
-      cx.fillStyle = '#c4b5fd'; cx.fillRect(8, 55, 46, 3);
-      cx.fillStyle = '#facc15'; cx.fillRect(16, 62, 4, 2); cx.fillRect(42, 62, 4, 2); cx.fillRect(29, 63, 4, 2);
+      cx.fillStyle = '#1b1b1f'; cx.fillRect(2, 3, 48, 5);
+      cx.fillStyle = '#7c3aed'; cx.fillRect(7, 6, 38, 5);
+      cx.fillStyle = '#c4b5fd'; cx.fillRect(3, 4, 46, 3);
+      cx.fillStyle = '#facc15'; cx.fillRect(11, 11, 4, 2); cx.fillRect(37, 11, 4, 2); cx.fillRect(24, 12, 4, 2);
     } else {
-      cx.fillStyle = '#00000033'; cx.fillRect(14, 55, 34, 4);
-    }
-
-    const figImg = new Image();
-    figImg.src = PIXEL.figure(eq, look);
-    cx.drawImage(figImg, 10, 4);
-
-    if (petKey) {
-      const petImg = new Image();
-      petImg.src = renderGrid(LANDMARKS_24[petKey], petKey);
-      cx.drawImage(petImg, 52, 39);
+      cx.fillStyle = '#00000044'; cx.fillRect(9, 4, 34, 4);
     }
     return cv.toDataURL();
   }
 
   const PET_CARDS = [
-    { title:'Lv 8 · Moss Piglet (Tardigrade)', meta:'Biology Companion + Terrarium Plinth', eq:{ head:'flowercrown', top:'ballgown', bottom:'fossilshorts', shoes:'grass', rhand:'mito', lhand:'syringe' }, look:{ skin:'s4', hair:'curly', hc:'darkbrown', eyes:'happy', mouth:'smile' }, pet:'pet_tardigrade', plinth:'moss', desc:'Indestructible microscopic sidekick — survives vacuum, boiling, and Monday Period 1.' },
-    { title:'Lv 10 · Bunsen Flame Sprite', meta:'Chemistry Companion + Lab Plinth', eq:{ head:'avogadro', top:'chainmail', bottom:'distill', shoes:'crystalshoes', rhand:'wand', lhand:'shield' }, look:{ skin:'s2', hair:'bob', hc:'ginger', eyes:'wink', mouth:'grin' }, pet:'pet_bunsen', plinth:'none', desc:'Roaring blue-cone safety mascot that dances hotter whenever you hit a 5-question streak.' },
-    { title:'Lv 12 · Schrödinger\'s Cat', meta:'Physics Companion + Tesla Plinth', eq:{ head:'unicorn', top:'cape', bottom:'kilt', shoes:'frictionless', rhand:'scythe', lhand:'scythe' }, look:{ skin:'s6', hair:'braids', hc:'black', eyes:'fierce', mouth:'smirk' }, pet:'pet_cat', plinth:'coil', desc:'Half classic tabby, half glowing quantum cyan waveform until observed by the examiner.' },
-    { title:'Lv 15 · Regenerating Axolotl', meta:'Mastery Companion + Starlight Dais', eq:{ head:'halo', top:'sequin', bottom:'void', shoes:'springs', rhand:'baguette', lhand:'baguette' }, look:{ skin:'s3', hair:'buns', hc:'purple', eyes:'big', mouth:'smile', extras:['blush'] }, pet:'pet_axolotl', plinth:'star', desc:'Frilly pink amphibian floating beside a levitating starlight dais for 45+ spec-point veterans.' },
-    { title:'World Boss Trophy · Mini-Crumbmaw', meta:'Chapter 2/3 Raid Clear Reward', eq:{ head:'magmacrown', top:'paperarmour', bottom:'inertia', shoes:'magmaboots', rhand:'calc67', lhand:'chicken' }, look:{ skin:'s5', hair:'spiky', hc:'black', eyes:'fierce', mouth:'grin' }, pet:'pet_dragonling', plinth:'star', desc:'Tiny cake-loving dragon hatchling awarded to everyone who helps topple awake Crumbmaw.' }
+    { title:'Lv 8 · Moss Piglet (Tardigrade)', petLbl:'Tardigrade', meta:'Biology Companion + Terrarium Plinth', eq:{ head:'flowercrown', top:'ballgown', bottom:'fossilshorts', shoes:'grass', rhand:'mito', lhand:'syringe' }, look:{ skin:'s4', hair:'curly', hc:'darkbrown', eyes:'happy', mouth:'smile' }, pet:'pet_tardigrade', plinth:'moss', desc:'Indestructible 6-legged microscopic sidekick — survives vacuum, boiling, and Monday Period 1.' },
+    { title:'Lv 10 · Bunsen Flame Sprite', petLbl:'Bunsen Sprite', meta:'Chemistry Companion + Lab Plinth', eq:{ head:'avogadro', top:'chainmail', bottom:'distill', shoes:'crystalshoes', rhand:'wand', lhand:'shield' }, look:{ skin:'s2', hair:'bob', hc:'ginger', eyes:'wink', mouth:'grin' }, pet:'pet_bunsen', plinth:'none', desc:'Roaring blue-cone safety mascot that dances hotter whenever you hit a 5-question streak.' },
+    { title:'Lv 12 · Schrödinger\'s Cat', petLbl:'Quantum Cat', meta:'Physics Companion + Tesla Plinth', eq:{ head:'unicorn', top:'cape', bottom:'kilt', shoes:'frictionless', rhand:'scythe', lhand:'scythe' }, look:{ skin:'s6', hair:'braids', hc:'black', eyes:'fierce', mouth:'smirk' }, pet:'pet_cat', plinth:'coil', desc:'Half classic tabby, half glowing quantum cyan waveform until observed by the examiner.' },
+    { title:'Lv 15 · Regenerating Axolotl', petLbl:'Axolotl', meta:'Mastery Companion + Starlight Dais', eq:{ head:'halo', top:'sequin', bottom:'void', shoes:'springs', rhand:'baguette', lhand:'baguette' }, look:{ skin:'s3', hair:'buns', hc:'purple', eyes:'big', mouth:'smile', extras:['blush'] }, pet:'pet_axolotl', plinth:'star', desc:'Frilly pink amphibian floating beside a levitating starlight dais for 45+ spec-point veterans.' },
+    { title:'World Boss Trophy · Mini-Crumbmaw', petLbl:'Dragonling', meta:'Chapter 2/3 Raid Clear Reward', eq:{ head:'magmacrown', top:'paperarmour', bottom:'inertia', shoes:'magmaboots', rhand:'calc67', lhand:'chicken' }, look:{ skin:'s5', hair:'spiky', hc:'black', eyes:'fierce', mouth:'grin' }, pet:'pet_dragonling', plinth:'star', desc:'Tiny cake-loving dragon hatchling awarded to everyone who helps topple awake Crumbmaw.' }
   ];
-  $('companionGrid').innerHTML = PET_CARDS.map(c => `
+  $('companionGrid').innerHTML = PET_CARDS.map(c => {
+    const figSrc = PIXEL.figure(c.eq, c.look);
+    const petSrc = renderGrid(LANDMARKS_24[c.pet], c.pet);
+    const plinthSrc = renderPlinth(c.plinth);
+    return `
     <div class="sp-card">
-      <div class="sp-stage day"><img class="px" src="${compositeScene(c.eq, c.look, c.pet, c.plinth)}" width="152" height="136" alt=""></div>
+      <div class="sp-stage day" style="justify-content:space-around;padding:10px 12px">
+        <div style="position:relative;width:136px;height:122px;flex:none">
+          <img class="px" src="${plinthSrc}" style="position:absolute;left:6px;bottom:4px;width:96px;height:30px" alt="">
+          <img class="px" src="${figSrc}" style="position:absolute;left:14px;bottom:14px;width:80px;height:103px" alt="Adventurer">
+          <img class="px bob" src="${petSrc}" style="position:absolute;right:4px;bottom:18px;width:40px;height:36px" alt="${c.petLbl}">
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#151518dd;border:2px solid #111;border-radius:6px;padding:7px 9px">
+          <img class="px bob" src="${petSrc}" width="54" height="50" alt="${c.petLbl} close-up">
+          <span style="font:800 10.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#fde047">${c.petLbl} (4×)</span>
+        </div>
+      </div>
       <div class="meta">${c.meta}</div>
       <h3>${c.title}</h3>
       <p>${c.desc}</p>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 
   /* ==================== G-06: BIO & CHEM GEAR PROTOTYPES ==================== */
-  /* Drawn onto live Adventurer figures using auto-outlined pixel overlays matching PIXEL's exact 42x54 body coordinates */
-  function customGearFigure(baseLook, baseEq, customPaintFn) {
+  /* Render custom gear overlay onto its own transparent 42x54 canvas + cropped standalone icon, stacked over live PIXEL.figure DOM <img> */
+  function customGearOverlay(customPaintFn) {
     const cv = document.createElement('canvas'); cv.width = 42; cv.height = 54;
     const cx = cv.getContext('2d');
-    const img = new Image(); img.src = PIXEL.figure(baseEq, baseLook);
-    cx.drawImage(img, 0, 0);
-
     const fill = new Map(), det = new Map(), K = '#1b1b1f';
+    let x0 = 42, y0 = 54, x1 = 0, y1 = 0;
+    const mark = (px, py) => { if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; };
     const api = {
       r(x, y, w, h, c) { for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) fill.set(i + ',' + j, c); return api; },
       f(c, ...pts) { pts.forEach(([x, y]) => fill.set(x + ',' + y, c)); return api; },
@@ -1648,7 +1651,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     };
     customPaintFn(api);
     const has = (x, y) => fill.has(x + ',' + y);
-    const put = (x, y, c) => { cx.fillStyle = c; cx.fillRect(x + 1, y + 12, 1, 1); };
+    const put = (x, y, c) => { const px = x + 1, py = y + 12; cx.fillStyle = c; cx.fillRect(px, py, 1, 1); mark(px, py); };
     const out = new Set();
     for (const k of fill.keys()) {
       const [x, y] = k.split(',').map(Number);
@@ -1657,15 +1660,20 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     out.forEach(k => { const [x, y] = k.split(',').map(Number); put(x, y, K); });
     for (const [k, c] of fill) { const [x, y] = k.split(',').map(Number); put(x, y, !has(x, y - 1) ? shadeHex(c, .16) : !has(x, y + 1) ? shadeHex(c, -.14) : c); }
     for (const [k, c] of det) { const [x, y] = k.split(',').map(Number); put(x, y, c); }
-    return cv.toDataURL();
+
+    /* Cropped item-only square icon */
+    const s = Math.max(x1 - x0, y1 - y0) + 5;
+    const ic = document.createElement('canvas'); ic.width = ic.height = s;
+    ic.getContext('2d').drawImage(cv, x0, y0, x1 - x0 + 1, y1 - y0 + 1, Math.floor((s - (x1 - x0 + 1)) / 2), Math.floor((s - (y1 - y0 + 1)) / 2), x1 - x0 + 1, y1 - y0 + 1);
+    return { overlay: cv.toDataURL(), icon: ic.toDataURL() };
   }
 
   const GEAR_PROTOS = [
     {
       title:'CRISPR Gene-Scissors', meta:'Biology · Two-Handed · Lowkey Iconic (Lv 5)',
       desc:'+4 Health, +2 Strength, +15% boss damage. Snips faulty DNA sequences and boss health bars with restriction-enzyme precision.',
-      src: customGearFigure({ skin:'s3', hair:'pony', hc:'brown', eyes:'fierce', mouth:'smirk' }, { top:'puffer', bottom:'genes', shoes:'roothair' }, a => {
-        /* Crossed glowing emerald/silver double-helix blades across both hands */
+      base: PIXEL.figure({ top:'puffer', bottom:'genes', shoes:'roothair' }, { skin:'s3', hair:'pony', hc:'brown', eyes:'fierce', mouth:'smirk' }),
+      art: customGearOverlay(a => {
         for (let i = 0; i < 16; i++) { a.f('#cbd5e1', [9 + i, 31 - i], [10 + i, 31 - i]); a.f('#22c55e', [9 + i, 18 + Math.floor(i * .7)]); }
         a.r(7, 29, 4, 4, '#16a34a').r(23, 27, 4, 4, '#16a34a').d('#a3e635', [16, 24], [17, 23], [18, 22]);
       })
@@ -1673,7 +1681,8 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     {
       title:'Chloroplast Solar Cloak', meta:'Biology · Top · Rare (Lv 4)',
       desc:'+3 Health, +15% armour. Woven from palisade mesophyll — absorbs sunlight and shrugs off spore clouds.',
-      src: customGearFigure({ skin:'s6', hair:'curly', hc:'black', eyes:'happy', mouth:'smile' }, { bottom:'fossilshorts', shoes:'grass', rhand:'lollipop' }, a => {
+      base: PIXEL.figure({ bottom:'fossilshorts', shoes:'grass', rhand:'lollipop' }, { skin:'s6', hair:'curly', hc:'black', eyes:'happy', mouth:'smile' }),
+      art: customGearOverlay(a => {
         a.r(13, 19, 14, 12, '#15803d').r(10, 20, 3, 8, '#16a34a').r(27, 20, 3, 8, '#16a34a');
         a.d('#86efac', [15,21],[16,22],[23,21],[24,22],[19,24],[20,24],[16,27],[23,27]).d('#facc15', [19,19],[20,19]);
       })
@@ -1681,7 +1690,8 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     {
       title:'Mycelium Spore-Stompers', meta:'Biology · Shoes · Lowkey Iconic (Lv 5)',
       desc:'+3 Health, +1 extra move on first daily revision. Symbiotic fungal network under every step.',
-      src: customGearFigure({ skin:'s2', hair:'crop', hc:'blonde', eyes:'dot', mouth:'grin' }, { head:'leafhat', top:'jumper', bottom:'joggers' }, a => {
+      base: PIXEL.figure({ head:'leafhat', top:'jumper', bottom:'joggers' }, { skin:'s2', hair:'crop', hc:'blonde', eyes:'dot', mouth:'grin' }),
+      art: customGearOverlay(a => {
         a.r(14, 35, 5, 4, '#e11d48').r(21, 35, 5, 4, '#e11d48');
         a.d('#ffffff', [15,36],[17,37],[22,36],[24,37]).d('#fde68a', [15,38],[16,38],[22,38],[23,38]);
       })
@@ -1689,7 +1699,8 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     {
       title:'Mendeleev\'s Periodic Crown', meta:'Chemistry · Head · Lowkey Iconic (Lv 6)',
       desc:'+4 Magic, spells cost 1 less mana. Every spire is a Group 1 alkali metal — keep dry in the rain.',
-      src: customGearFigure({ skin:'s4', hair:'swoop', hc:'darkbrown', eyes:'big', mouth:'smirk' }, { top:'labcoat', bottom:'phleggings', shoes:'galvboots' }, a => {
+      base: PIXEL.figure({ top:'labcoat', bottom:'phleggings', shoes:'galvboots' }, { skin:'s4', hair:'swoop', hc:'darkbrown', eyes:'big', mouth:'smirk' }),
+      art: customGearOverlay(a => {
         a.r(13, 1, 14, 4, '#eab308').f('#facc15', [13,-1],[14,0],[17,-2],[18,-1],[20,-3],[21,-2],[24,-1],[26,-1]);
         a.d('#ef4444', [15,3]).d('#38bdf8', [19,2],[20,2]).d('#22c55e', [24,3]);
       })
@@ -1697,7 +1708,8 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     {
       title:'Exothermic Gauntlets', meta:'Chemistry · Two-Handed · Lowkey Iconic (Lv 5)',
       desc:'+4 Magic, +2 Strength, +20% boss damage. ΔH is strongly negative: transfers thermal energy straight to bosses.',
-      src: customGearFigure({ skin:'s5', hair:'mohawk', hc:'pink', eyes:'fierce', mouth:'grin' }, { top:'chainmail', bottom:'distill', shoes:'crystalshoes' }, a => {
+      base: PIXEL.figure({ top:'chainmail', bottom:'distill', shoes:'crystalshoes' }, { skin:'s5', hair:'mohawk', hc:'pink', eyes:'fierce', mouth:'grin' }),
+      art: customGearOverlay(a => {
         a.r(8, 24, 6, 6, '#dc2626').r(26, 24, 6, 6, '#dc2626');
         a.f('#f97316', [8,22],[9,21],[11,22],[28,22],[30,21],[31,22]);
         a.d('#facc15', [9,23],[10,23],[10,26],[29,23],[30,23],[29,26]);
@@ -1706,7 +1718,8 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     {
       title:'Liebig Condenser Staff', meta:'Chemistry · Either Hand · Rare (Lv 4)',
       desc:'+3 Magic, Patch Up heals +4 more. Water jacket in at the bottom, out at the top — examiners love it.',
-      src: customGearFigure({ skin:'s1', hair:'hijab', hc:'teal', eyes:'happy', mouth:'smile' }, { top:'apron', bottom:'phleggings', shoes:'galvboots' }, a => {
+      base: PIXEL.figure({ top:'apron', bottom:'phleggings', shoes:'galvboots' }, { skin:'s1', hair:'hijab', hc:'teal', eyes:'happy', mouth:'smile' }),
+      art: customGearOverlay(a => {
         a.r(8, 12, 2, 24, '#38bdf8').r(7, 16, 4, 10, '#e0f2fe');
         a.d('#0284c7', [6,17],[6,24],[8,19],[9,21],[8,23]).d('#a855f7', [8,13],[9,13]);
       })
@@ -1714,7 +1727,16 @@ header a.pill:hover{border-color:#facc15;color:#fff}
   ];
   $('gearGrid').innerHTML = GEAR_PROTOS.map(g => `
     <div class="sp-card">
-      <div class="sp-stage day"><img class="px" src="${g.src}" width="96" height="123" alt=""></div>
+      <div class="sp-stage day" style="justify-content:space-around">
+        <div style="position:relative;width:88px;height:113px;flex:none">
+          <img class="px" src="${g.base}" style="position:absolute;inset:0;width:88px;height:113px" alt="Adventurer">
+          <img class="px" src="${g.art.overlay}" style="position:absolute;inset:0;width:88px;height:113px" alt="${g.title}">
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#151518dd;border:2px solid #111;border-radius:6px;padding:7px 9px">
+          <img class="px" src="${g.art.icon}" width="52" height="52" alt="${g.title} item icon">
+          <span style="font:800 10.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#fde047">Item Tile</span>
+        </div>
+      </div>
       <div class="meta">${g.meta}</div>
       <h3>${g.title}</h3>
       <p>${g.desc}</p>
