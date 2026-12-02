@@ -42,7 +42,7 @@
   .mn-line.c3 b.chg{color:#6a1b9a}
   .mn-alt{margin-top:4px;font-size:13.5px;color:#475569}
   .mn-alt summary{cursor:pointer;font-weight:700;color:#1565c0}
-  .ion-branch-desk{width:100%;max-height:66px;display:none;margin:2px 0}
+  .ion-branch-desk{width:100%;max-height:84px;display:none;margin:0}
   .ion-branch-mob{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 6px}
   .ion-branch-mob .ib-pill{font:900 13.5px/1.1 'Barlow',Arial,sans-serif;padding:5px 12px;border-radius:999px;border:2px solid #1b5e20;background:#e8f5e9;color:#1b5e20;letter-spacing:.01em}
   .ion-branch-mob.an .ib-pill{border-color:#c8001e;background:#fde8eb;color:#c8001e}
@@ -113,20 +113,22 @@
       </div>
     </div>
 
-    <svg class="ion-branch-desk" viewBox="0 0 760 72" aria-hidden="true" font-family="Barlow,Arial,sans-serif">
+    <svg class="ion-branch-desk" viewBox="0 0 760 88" aria-hidden="true" font-family="Barlow,Arial,sans-serif">
       <defs>
         <marker id="stcag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b5e20"/></marker>
         <marker id="stcar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8001e"/></marker>
       </defs>
-      <path d="M320 4 Q220 20 190 58" fill="none" stroke="#1b5e20" stroke-width="5.5" stroke-linecap="round" marker-end="url(#stcag)"/>
-      <rect x="112" y="14" width="166" height="30" rx="8" fill="#e8f5e9" stroke="#1b5e20" stroke-width="2.5"/>
-      <text x="195" y="34" text-anchor="middle" font-size="16" font-weight="900" fill="#1b5e20">LOSES electrons</text>
-      <path d="M440 4 Q540 20 570 58" fill="none" stroke="#c8001e" stroke-width="5.5" stroke-linecap="round" marker-end="url(#stcar)"/>
-      <rect x="482" y="14" width="166" height="30" rx="8" fill="#fde8eb" stroke="#c8001e" stroke-width="2.5"/>
-      <text x="565" y="34" text-anchor="middle" font-size="16" font-weight="900" fill="#c8001e">GAINS electrons</text>
+      <!-- Clean flowchart T-branch from bottom-centre of Neutral atom straight into centre of each card -->
+      <line x1="380" y1="0" x2="380" y2="26" stroke="#111" stroke-width="4"/>
+      <path d="M380 26 H201 Q185 26 185 42 V78" fill="none" stroke="#1b5e20" stroke-width="4.5" stroke-linecap="round" marker-end="url(#stcag)"/>
+      <path d="M380 26 H559 Q575 26 575 42 V78" fill="none" stroke="#c8001e" stroke-width="4.5" stroke-linecap="round" marker-end="url(#stcar)"/>
+      <rect x="210" y="10" width="150" height="32" rx="16" fill="#e8f5e9" stroke="#1b5e20" stroke-width="2.5"/>
+      <text x="285" y="31" text-anchor="middle" font-size="15.5" font-weight="900" fill="#1b5e20">LOSES electrons</text>
+      <rect x="400" y="10" width="150" height="32" rx="16" fill="#fde8eb" stroke="#c8001e" stroke-width="2.5"/>
+      <text x="475" y="31" text-anchor="middle" font-size="15.5" font-weight="900" fill="#c8001e">GAINS electrons</text>
     </svg>
 
-    <div class="grid2" style="margin-top:8px">
+    <div class="grid2" style="margin-top:4px">
       <div class="ion-branch-col">
         <div class="ion-branch-mob" aria-hidden="true"><span class="ib-pill">Neutral atom LOSES electrons</span><span class="ib-arr">↓</span></div>
         <div class="card" style="border-left:8px solid var(--green);background:#f6fef8">

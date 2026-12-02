@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_assets/study.css">
 </head>
-<body class="subj-chemistry" data-status="checked" data-version="2026-12-01" data-topic="chemistry/1a" data-updated="2026-11-30" data-topic="chemistry/1a">
+<body class="subj-chemistry" data-status="checked" data-version="2026-12-02" data-topic="chemistry/1a" data-updated="2026-12-01" data-topic="chemistry/1a">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -139,91 +139,74 @@
   </div>
 
   <div class="card" style="margin-top:14px">
-    <h3 style="margin-top:0">Explore: Heat-energy beaker &amp; changes of state</h3>
+    <h3 style="margin-top:0">Explore: States of matter &amp; heating/cooling</h3>
     <div data-comp="heat-state"></div>
   </div>
 
-  <div class="grid2" style="margin-top:14px">
-    <div class="card" style="border-left:8px solid #c8001e">
-      <h3 style="margin-top:0;color:#c8001e">Melting &amp; boiling (heat energy in)</h3>
-      <ul class="pts" style="margin-bottom:0">
-        <li><b>Melting:</b> solid particles gain kinetic energy and vibrate more. At the <b>melting point</b> they overcome fixed positions and move past each other.</li>
-        <li><b>Boiling:</b> liquid particles move faster. At the <b>boiling point</b> they overcome <b>all</b> forces of attraction and spread far apart as a gas.</li>
+  <h3 style="margin-top:20px">Evaporation vs boiling</h3>
+  <div class="grid2" style="align-items:stretch">
+    <div class="card" style="border-top:6px solid #00838f;display:flex;flex-direction:column">
+      <h4 style="margin:0 0 8px;color:#00838f;font-size:19px">Evaporation</h4>
+      <svg viewBox="0 0 320 220" style="width:100%;max-height:185px;display:block;margin:0 auto 10px" role="img" aria-label="Evaporation beaker showing calm liquid with only two particles escaping slowly from the surface" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="evA1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00838f"/></marker>
+          <radialGradient id="evLiqP" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#b2ebf2"/><stop offset="50%" stop-color="#26c6da"/><stop offset="100%" stop-color="#00838f"/></radialGradient>
+        </defs>
+        <path d="M68 112 Q114 108 160 112 T252 112 V192 Q252 202 242 202 H78 Q68 202 68 192 Z" fill="#d8f5fa"/>
+        <path d="M68 112 Q114 108 160 112 T252 112" fill="none" stroke="#00838f" stroke-width="3.5"/>
+        <path d="M64 58 V192 Q64 206 78 206 H242 Q256 206 256 192 V58" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+        <g stroke="#00838f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#evA1)">
+          <line x1="126" y1="100" x2="116" y2="56"/>
+          <line x1="196" y1="102" x2="208" y2="48"/>
+        </g>
+        <g fill="url(#evLiqP)" stroke="#005662" stroke-width="2.2">
+          <circle cx="113" cy="41" r="10"/>
+          <circle cx="211" cy="33" r="10"/>
+        </g>
+        <text x="160" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="#006064">Calm liquid</text>
+      </svg>
+      <ul class="pts" style="margin:0;padding-left:20px;font-size:15px">
+        <li>Fastest particles escape from the <b>surface only</b> (slow).</li>
+        <li>Happens at <b>any temperature</b> below the boiling point.</li>
       </ul>
     </div>
-    <div class="card" style="border-left:8px solid #00838f">
-      <h3 style="margin-top:0;color:#00838f">Evaporation vs boiling</h3>
-      <ul class="pts" style="margin-bottom:0">
-        <li><b>Evaporation:</b> fastest particles escape from the <b>surface only</b>, at <b>any temperature</b> below the boiling point.</li>
-        <li><b>Boiling:</b> gas bubbles form <b>throughout</b> the whole liquid, only at the <b>boiling point</b>.</li>
+    <div class="card" style="border-top:6px solid #c8001e;display:flex;flex-direction:column">
+      <h4 style="margin:0 0 8px;color:#c8001e;font-size:19px">Boiling</h4>
+      <svg viewBox="0 0 320 220" style="width:100%;max-height:185px;display:block;margin:0 auto 10px" role="img" aria-label="Boiling beaker with heat underneath, vapour bubbles rising throughout the liquid, and many gas particles escaping above the surface" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="evA2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8001e"/></marker>
+          <radialGradient id="evGasP" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#ffcdd2"/><stop offset="50%" stop-color="#ef5350"/><stop offset="100%" stop-color="#b71c1c"/></radialGradient>
+          <linearGradient id="flameOut" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff6d00"/><stop offset="60%" stop-color="#ffab00"/><stop offset="100%" stop-color="#fff176"/></linearGradient>
+          <linearGradient id="flameIn" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#2979ff"/><stop offset="100%" stop-color="#80d8ff"/></linearGradient>
+        </defs>
+        <path d="M68 92 Q92 84 116 94 T164 90 T212 95 T252 90 V160 Q252 169 243 169 H77 Q68 169 68 160 Z" fill="#d8f5fa"/>
+        <path d="M68 92 Q92 84 116 94 T164 90 T212 95 T252 90" fill="none" stroke="#00838f" stroke-width="3.5"/>
+        <g fill="#fff" fill-opacity=".9" stroke="#00838f" stroke-width="2.2">
+          <circle cx="94" cy="158" r="5"/><circle cx="132" cy="160" r="6"/><circle cx="164" cy="158" r="6"/><circle cx="198" cy="160" r="6"/><circle cx="228" cy="158" r="5"/>
+          <circle cx="108" cy="136" r="8"/><circle cx="152" cy="138" r="9"/><circle cx="196" cy="134" r="9"/><circle cx="226" cy="138" r="7"/>
+          <circle cx="96" cy="112" r="9"/><circle cx="136" cy="108" r="10"/><circle cx="178" cy="111" r="11"/><circle cx="218" cy="107" r="9"/>
+        </g>
+        <g stroke="#c8001e" stroke-width="2.8" stroke-linecap="round" marker-end="url(#evA2)">
+          <line x1="94" y1="82" x2="82" y2="52"/>
+          <line x1="126" y1="80" x2="118" y2="34"/>
+          <line x1="160" y1="78" x2="160" y2="28"/>
+          <line x1="194" y1="80" x2="202" y2="34"/>
+          <line x1="226" y1="82" x2="238" y2="52"/>
+        </g>
+        <g fill="url(#evGasP)" stroke="#7f0000" stroke-width="2">
+          <circle cx="78" cy="40" r="8.5"/><circle cx="116" cy="22" r="8.5"/><circle cx="160" cy="16" r="8.5"/><circle cx="204" cy="22" r="8.5"/><circle cx="242" cy="40" r="8.5"/>
+        </g>
+        <path d="M64 46 V160 Q64 173 77 173 H243 Q256 173 256 160 V46" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+        <line x1="52" y1="179" x2="268" y2="179" stroke="#37474f" stroke-width="5" stroke-linecap="round"/>
+        <path d="M160 181 C142 193 142 209 160 215 C178 209 178 193 160 181 Z" fill="url(#flameOut)" stroke="#e65100" stroke-width="2"/>
+        <path d="M160 191 C151 198 151 208 160 212 C169 208 169 198 160 191 Z" fill="url(#flameIn)"/>
+      </svg>
+      <ul class="pts" style="margin:0;padding-left:20px;font-size:15px">
+        <li>Gas bubbles form <b>throughout the whole liquid</b> (fast).</li>
+        <li>Happens only at the <b>boiling point</b> (e.g. 100 °C for water).</li>
       </ul>
     </div>
   </div>
-
-  <figure class="pic">
-    <svg viewBox="0 0 780 470" style="width:100%;height:auto;display:block" role="img" aria-label="Evaporation vs boiling: evaporation shows calm liquid with only a couple of particles slowly escaping from the surface; boiling shows heat underneath with rising bubbles throughout the liquid and many gas particles escaping above the surface" font-family="Barlow,Arial,sans-serif">
-      <defs>
-        <marker id="evA1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00838f"/></marker>
-        <marker id="evA2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8001e"/></marker>
-        <radialGradient id="evLiqP" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#b2ebf2"/><stop offset="50%" stop-color="#26c6da"/><stop offset="100%" stop-color="#00838f"/></radialGradient>
-        <radialGradient id="evGasP" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#ffcdd2"/><stop offset="50%" stop-color="#ef5350"/><stop offset="100%" stop-color="#b71c1c"/></radialGradient>
-        <linearGradient id="flameOut" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff6d00"/><stop offset="60%" stop-color="#ffab00"/><stop offset="100%" stop-color="#fff176"/></linearGradient>
-        <linearGradient id="flameIn" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#2979ff"/><stop offset="100%" stop-color="#80d8ff"/></linearGradient>
-      </defs>
-      <rect x="8" y="8" width="368" height="454" rx="16" fill="#fff" stroke="#00838f" stroke-width="5"/>
-      <text x="192" y="48" text-anchor="middle" font-size="33" font-weight="900" fill="#00838f">EVAPORATION</text>
-      <path d="M68 206 Q130 201 192 206 T316 206 V340 Q316 352 304 352 H80 Q68 352 68 340 Z" fill="#d8f5fa"/>
-      <path d="M68 206 Q130 201 192 206 T316 206" fill="none" stroke="#00838f" stroke-width="4"/>
-      <path d="M64 134 V340 Q64 356 80 356 H304 Q320 356 320 340 V134" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
-      <g stroke="#00838f" stroke-width="3.5" stroke-linecap="round" marker-end="url(#evA1)">
-        <line x1="146" y1="192" x2="136" y2="144"/>
-        <line x1="238" y1="194" x2="250" y2="136"/>
-      </g>
-      <g fill="url(#evLiqP)" stroke="#005662" stroke-width="2.5">
-        <circle cx="133" cy="128" r="11"/>
-        <circle cx="253" cy="120" r="11"/>
-      </g>
-      <text x="192" y="406" text-anchor="middle" font-size="25" font-weight="900" fill="#006064">Surface only — slow</text>
-      <text x="192" y="438" text-anchor="middle" font-size="21" font-weight="700" fill="#444">Any temperature below boiling point</text>
-      <rect x="404" y="8" width="368" height="454" rx="16" fill="#fff" stroke="#c8001e" stroke-width="5"/>
-      <text x="588" y="48" text-anchor="middle" font-size="33" font-weight="900" fill="#c8001e">BOILING</text>
-      <path d="M464 202 Q494 190 524 204 T588 200 T652 206 T712 200 V312 Q712 324 700 324 H476 Q464 324 464 312 Z" fill="#d8f5fa"/>
-      <path d="M464 202 Q494 190 524 204 T588 200 T652 206 T712 200" fill="none" stroke="#00838f" stroke-width="4"/>
-      <g fill="#fff" fill-opacity=".88" stroke="#00838f" stroke-width="2.6">
-        <circle cx="496" cy="312" r="6"/><circle cx="538" cy="314" r="7"/><circle cx="588" cy="312" r="8"/><circle cx="638" cy="314" r="7"/><circle cx="682" cy="312" r="6"/>
-        <circle cx="514" cy="278" r="11"/><circle cx="568" cy="282" r="13"/><circle cx="626" cy="276" r="12"/><circle cx="672" cy="282" r="10"/>
-        <circle cx="494" cy="242" r="13"/><circle cx="546" cy="236" r="15"/><circle cx="604" cy="240" r="16"/><circle cx="660" cy="234" r="14"/>
-      </g>
-      <g stroke="#c8001e" stroke-width="3.2" stroke-linecap="round" marker-end="url(#evA2)">
-        <line x1="494" y1="186" x2="478" y2="140"/>
-        <line x1="528" y1="184" x2="516" y2="108"/>
-        <line x1="560" y1="184" x2="554" y2="132"/>
-        <line x1="588" y1="182" x2="588" y2="94"/>
-        <line x1="618" y1="184" x2="624" y2="132"/>
-        <line x1="650" y1="184" x2="660" y2="108"/>
-        <line x1="684" y1="186" x2="698" y2="140"/>
-      </g>
-      <g fill="url(#evGasP)" stroke="#7f0000" stroke-width="2.3">
-        <circle cx="473" cy="126" r="10.5"/>
-        <circle cx="513" cy="92" r="10.5"/>
-        <circle cx="552" cy="116" r="10.5"/>
-        <circle cx="588" cy="78" r="10.5"/>
-        <circle cx="626" cy="116" r="10.5"/>
-        <circle cx="663" cy="92" r="10.5"/>
-        <circle cx="703" cy="126" r="10.5"/>
-        <circle cx="548" cy="72" r="10.5"/>
-        <circle cx="628" cy="72" r="10.5"/>
-      </g>
-      <path d="M460 132 V312 Q460 328 476 328 H700 Q716 328 716 312 V132" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
-      <line x1="444" y1="336" x2="732" y2="336" stroke="#37474f" stroke-width="6" stroke-linecap="round"/>
-      <path d="M588 338 C562 356 562 384 588 394 C614 384 614 356 588 338 Z" fill="url(#flameOut)" stroke="#e65100" stroke-width="2.5"/>
-      <path d="M588 354 C575 366 575 384 588 390 C601 384 601 366 588 354 Z" fill="url(#flameIn)"/>
-      <rect x="576" y="392" width="24" height="14" rx="3" fill="#455a64" stroke="#111" stroke-width="2"/>
-      <text x="588" y="428" text-anchor="middle" font-size="22" font-weight="900" fill="#c8001e">Bubbles throughout — fast</text>
-      <text x="588" y="454" text-anchor="middle" font-size="21" font-weight="700" fill="#444">At the boiling point</text>
-    </svg>
-    <figcaption>Evaporation happens slowly from the surface at any temperature below the boiling point; boiling forms bubbles throughout the whole liquid at the boiling point.</figcaption>
-  </figure>
 
   <div class="micro-check">
     <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
@@ -249,9 +232,163 @@
 </section>
 
 <!-- ==================== STEP 3 ==================== -->
-<section class="step" id="curves" data-toc="Melting points &amp; curves">
-  <h2>Melting points &amp; heating curves <span class="spec">1.2</span></h2>
-  <p>A pure substance melts at a fixed melting point and boils at a fixed boiling point. Compare the given temperature against those two numbers to predict its state:</p>
+<section class="step" id="curves" data-toc="Forces &amp; heating curves">
+  <h2>Melting, boiling &amp; heating curves <span class="spec">1.2</span></h2>
+  <p>Heating a substance gives its particles more kinetic energy — until they have enough energy to <b>overcome the forces of attraction</b> holding them together.</p>
+
+  <div class="grid2" style="align-items:stretch;margin-top:12px">
+    <div class="card" style="border-top:6px solid #1565c0">
+      <h4 style="margin:0 0 8px;color:#1565c0;font-size:18px">Melting (solid → liquid)</h4>
+      <svg viewBox="0 0 380 162" style="width:100%;height:auto;display:block;margin-bottom:10px" role="img" aria-label="Regular touching solid lattice heated so particles overcome fixed positions and become a touching irregular liquid filling the bottom of the container" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <radialGradient id="mfP1" cx="34%" cy="30%" r="68%"><stop offset="0%" stop-color="#93c5fd"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient>
+          <marker id="mfArr1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8001e"/></marker>
+        </defs>
+        <!-- Solid box: 5x4 touching regular lattice sitting on bottom (exact diagrams.js solidGrid standard) -->
+        <g transform="translate(18,8)">
+          <rect x="0" y="0" width="110" height="110" fill="#fff" stroke="#111" stroke-width="3"/>
+          <g fill="url(#mfP1)" stroke="#0f172a" stroke-width="1.3">
+            <circle cx="11" cy="33" r="11"/><circle cx="33" cy="33" r="11"/><circle cx="55" cy="33" r="11"/><circle cx="77" cy="33" r="11"/><circle cx="99" cy="33" r="11"/>
+            <circle cx="11" cy="55" r="11"/><circle cx="33" cy="55" r="11"/><circle cx="55" cy="55" r="11"/><circle cx="77" cy="55" r="11"/><circle cx="99" cy="55" r="11"/>
+            <circle cx="11" cy="77" r="11"/><circle cx="33" cy="77" r="11"/><circle cx="55" cy="77" r="11"/><circle cx="77" cy="77" r="11"/><circle cx="99" cy="77" r="11"/>
+            <circle cx="11" cy="99" r="11"/><circle cx="33" cy="99" r="11"/><circle cx="55" cy="99" r="11"/><circle cx="77" cy="99" r="11"/><circle cx="99" cy="99" r="11"/>
+          </g>
+        </g>
+        <text x="73" y="136" text-anchor="middle" font-size="13.5" font-weight="800" fill="#111">Solid · strong forces</text>
+        <rect x="26" y="143" width="94" height="8" rx="4" fill="#e2e8f0"/><rect x="26" y="143" width="94" height="8" rx="4" fill="#c8001e"/>
+
+        <!-- + heat arrow -->
+        <line x1="146" y1="63" x2="224" y2="63" stroke="#c8001e" stroke-width="4.5" stroke-linecap="round" marker-end="url(#mfArr1)"/>
+        <text x="190" y="48" text-anchor="middle" font-size="15" font-weight="900" fill="#c8001e">+ heat</text>
+
+        <!-- Liquid box: touching irregular bottom-settled particles (exact diagrams.js liquidPile standard) -->
+        <g transform="translate(252,8)">
+          <rect x="0" y="0" width="110" height="110" fill="#fff" stroke="#111" stroke-width="3"/>
+          <g fill="url(#mfP1)" stroke="#0f172a" stroke-width="1.3">
+            <circle cx="78.4" cy="99.0" r="11"/><circle cx="12.6" cy="99.0" r="11"/><circle cx="40.2" cy="99.0" r="11"/><circle cx="99.0" cy="91.2" r="11"/><circle cx="59.3" cy="88.1" r="11"/>
+            <circle cx="26.4" cy="81.9" r="11"/><circle cx="82.0" cy="77.3" r="11"/><circle cx="45.5" cy="71.0" r="11"/><circle cx="11.0" cy="66.2" r="11"/><circle cx="65.8" cy="62.4" r="11"/>
+            <circle cx="99.0" cy="63.3" r="11"/><circle cx="30.1" cy="55.3" r="11"/><circle cx="82.8" cy="48.5" r="11"/><circle cx="11.1" cy="44.2" r="11"/><circle cx="50.4" cy="46.7" r="11"/>
+          </g>
+        </g>
+        <text x="307" y="136" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1565c0">Liquid · weaker forces</text>
+        <rect x="260" y="143" width="94" height="8" rx="4" fill="#e2e8f0"/><rect x="260" y="143" width="42" height="8" rx="4" fill="#1565c0"/>
+      </svg>
+      <p style="margin:0;font-size:15px">Solid particles vibrate more until, at the <b>melting point</b>, energy overcomes the forces holding them in fixed positions so they can <b>move past each other</b>.</p>
+    </div>
+
+    <div class="card" style="border-top:6px solid #c8001e">
+      <h4 style="margin:0 0 8px;color:#c8001e;font-size:18px">Boiling (liquid → gas)</h4>
+      <svg viewBox="0 0 380 162" style="width:100%;height:auto;display:block;margin-bottom:10px" role="img" aria-label="Touching irregular liquid particles heated so all forces of attraction are overcome and identical gas particles move rapidly far apart" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <radialGradient id="mfP2" cx="34%" cy="30%" r="68%"><stop offset="0%" stop-color="#93c5fd"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient>
+          <marker id="mfArr2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8001e"/></marker>
+        </defs>
+        <!-- Liquid box (exact same particles, colour & size) -->
+        <g transform="translate(18,8)">
+          <rect x="0" y="0" width="110" height="110" fill="#fff" stroke="#111" stroke-width="3"/>
+          <g fill="url(#mfP2)" stroke="#0f172a" stroke-width="1.3">
+            <circle cx="78.4" cy="99.0" r="11"/><circle cx="12.6" cy="99.0" r="11"/><circle cx="40.2" cy="99.0" r="11"/><circle cx="99.0" cy="91.2" r="11"/><circle cx="59.3" cy="88.1" r="11"/>
+            <circle cx="26.4" cy="81.9" r="11"/><circle cx="82.0" cy="77.3" r="11"/><circle cx="45.5" cy="71.0" r="11"/><circle cx="11.0" cy="66.2" r="11"/><circle cx="65.8" cy="62.4" r="11"/>
+            <circle cx="99.0" cy="63.3" r="11"/><circle cx="30.1" cy="55.3" r="11"/><circle cx="82.8" cy="48.5" r="11"/><circle cx="11.1" cy="44.2" r="11"/><circle cx="50.4" cy="46.7" r="11"/>
+          </g>
+        </g>
+        <text x="73" y="136" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1565c0">Liquid · weaker forces</text>
+        <rect x="26" y="143" width="94" height="8" rx="4" fill="#e2e8f0"/><rect x="26" y="143" width="42" height="8" rx="4" fill="#1565c0"/>
+
+        <!-- + heat arrow -->
+        <line x1="146" y1="63" x2="224" y2="63" stroke="#c8001e" stroke-width="4.5" stroke-linecap="round" marker-end="url(#mfArr2)"/>
+        <text x="190" y="48" text-anchor="middle" font-size="15" font-weight="900" fill="#c8001e">+ heat</text>
+
+        <!-- Gas box: same colour & size particles far apart with 3-line grey speed tails (exact diagrams.js gasBox standard) -->
+        <g transform="translate(252,8)">
+          <rect x="0" y="0" width="110" height="110" fill="#fff" stroke="#111" stroke-width="3"/>
+          <g stroke="#6b7280" stroke-width="1.6" stroke-linecap="round">
+            <line x1="40.6" y1="20.2" x2="49.9" y2="14.8"/><line x1="37.7" y1="15.2" x2="50.7" y2="7.8"/><line x1="34.8" y1="10.3" x2="44.2" y2="4.9"/>
+            <line x1="96.4" y1="21.4" x2="104.3" y2="16.3"/><line x1="93.3" y1="16.6" x2="104.2" y2="9.6"/><line x1="90.2" y1="11.9" x2="98.1" y2="6.8"/>
+            <line x1="70.7" y1="56.5" x2="82.8" y2="51.9"/><line x1="68.6" y1="51.2" x2="85.4" y2="44.7"/><line x1="66.6" y1="45.8" x2="78.7" y2="41.2"/>
+            <line x1="40.2" y1="89.5" x2="50.2" y2="88.0"/><line x1="39.3" y1="83.9" x2="53.2" y2="81.7"/><line x1="38.4" y1="78.2" x2="48.4" y2="76.7"/>
+            <line x1="70.1" y1="88.8" x2="61.6" y2="96.5"/><line x1="74.0" y1="93.0" x2="62.1" y2="103.7"/><line x1="77.8" y1="97.3" x2="69.2" y2="105.0"/>
+          </g>
+          <g fill="url(#mfP2)" stroke="#0f172a" stroke-width="1.3">
+            <circle cx="26" cy="22" r="11"/><circle cx="82" cy="24" r="11"/><circle cx="56" cy="56" r="11"/><circle cx="26" cy="86" r="11"/><circle cx="84" cy="84" r="11"/>
+          </g>
+        </g>
+        <text x="307" y="136" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c8001e">Gas · forces overcome</text>
+        <rect x="260" y="143" width="94" height="8" rx="4" fill="#e2e8f0"/><rect x="260" y="143" width="8" height="8" rx="4" fill="#cbd5e1"/>
+      </svg>
+      <p style="margin:0;font-size:15px">Liquid particles move faster until, at the <b>boiling point</b>, energy overcomes <b>all</b> forces of attraction and particles spread far apart as a gas.</p>
+    </div>
+  </div>
+
+  <h3>The heating curve</h3>
+  <div class="grid2" style="align-items:center">
+    <div class="chart" data-comp="heating-curve"></div>
+    <div>
+      <p>When you heat ice steadily, the temperature rises — <b>except</b> during melting (0 °C) and boiling (100 °C), where the graph goes <b>completely flat</b>.</p>
+      <div class="mistake-box" style="margin:10px 0 0">
+        <div class="callout-tag">Examiner warning — Why is the graph flat?</div>
+        <p>Do <b>NOT</b> say "heat stopped going in"! During melting or boiling, heat energy is being used to <b>overcome the forces of attraction</b> between particles (changing state), rather than increasing their kinetic energy, so the temperature stays constant.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2" style="align-items:center;margin-top:16px">
+    <div class="key-box" style="margin:0">
+      <div class="callout-tag">Why do substances have different boiling points?</div>
+      <p>The <b>stronger the forces of attraction</b> between particles, the more energy is needed to separate them — and the <b>higher the boiling point</b>. At room temperature, air is a gas (boils at −195 °C), whereas olive oil is a liquid because its forces of attraction are stronger.</p>
+    </div>
+    <div class="grid2" style="margin:0;gap:10px">
+      <figure class="pic sm" style="margin:0"><img decoding="async" loading="lazy" src="../img/air-v2.webp" alt="Glass flask of air"><figcaption>Air (gas, −195 °C)</figcaption></figure>
+      <figure class="pic sm" style="margin:0"><img decoding="async" loading="lazy" src="../img/olive-oil-v2.webp" alt="Olive oil pouring into beaker"><figcaption>Olive oil (liquid)</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="During melting, thermal energy is used to overcome the forces of attraction holding solid particles in fixed positions rather than increasing their kinetic energy, so temperature remains constant.">
+      <div class="mq-stem">1. Why does the temperature stay constant at 0 °C while ice is melting?</div>
+      <div class="mq-opts">
+        <button>The Bunsen burner is switched off</button>
+        <button>Energy is used to overcome forces of attraction between particles</button>
+        <button>Ice particles stop vibrating during melting</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="A higher boiling point means more thermal energy is needed to separate the particles, which shows that water has stronger forces of attraction between its particles than oxygen.">
+      <div class="mq-stem">2. Oxygen boils at −183 °C, while water boils at 100 °C. Which has stronger forces of attraction between its particles?</div>
+      <div class="mq-opts">
+        <button>Oxygen</button>
+        <button>Water</button>
+        <button>Both have equally strong forces</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4 ==================== -->
+<section class="step" id="predict" data-toc="Predicting state">
+  <h2>Predicting physical state <span class="spec">1.2</span></h2>
+  <p>A pure substance melts at a fixed <b>melting point (m.p.)</b> and boils at a fixed <b>boiling point (b.p.)</b>. Place any given temperature on the scale below to find its state:</p>
+
+  <figure class="pic" style="margin:10px 0 14px;padding:12px 14px">
+    <svg viewBox="0 0 760 112" style="width:100%;height:auto;display:block" role="img" aria-label="Temperature scale: below melting point is solid, between melting point and boiling point is liquid, above boiling point is gas" font-family="Barlow,Arial,sans-serif">
+      <rect x="12" y="28" width="234" height="52" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="129" y="54" text-anchor="middle" font-size="22" font-weight="900" fill="#1e3a8a">SOLID</text>
+      <text x="129" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">below melting point</text>
+      <rect x="262" y="28" width="236" height="52" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+      <text x="380" y="54" text-anchor="middle" font-size="22" font-weight="900" fill="#115e59">LIQUID</text>
+      <text x="380" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">between m.p. and b.p.</text>
+      <rect x="514" y="28" width="234" height="52" rx="10" fill="#fee2e2" stroke="#c8001e" stroke-width="3"/>
+      <text x="631" y="54" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">GAS</text>
+      <text x="631" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#c8001e">above boiling point</text>
+      <line x1="254" y1="16" x2="254" y2="90" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+      <text x="254" y="106" text-anchor="middle" font-size="15" font-weight="900" fill="#111">Melting point</text>
+      <line x1="506" y1="16" x2="506" y2="90" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+      <text x="506" y="106" text-anchor="middle" font-size="15" font-weight="900" fill="#111">Boiling point</text>
+      <text x="380" y="15" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">Temperature increases →</text>
+    </svg>
+  </figure>
 
   <div class="worked">
     <div class="callout-tag">Worked example — Predicting physical state</div>
@@ -271,46 +408,23 @@
 
   <div data-comp="state-predictor"></div>
 
-  <div class="grid2" style="align-items:center;margin-top:14px">
-    <div class="key-box" style="margin:0">
-      <div class="callout-tag">Why do substances have different boiling points?</div>
-      <p>The <b>stronger the forces of attraction</b> between particles, the more energy is needed to separate them — and the <b>higher the boiling point</b>. At room temperature, air is a gas (boils at −195 °C), whereas olive oil is a liquid because its forces of attraction are stronger.</p>
-    </div>
-    <div class="grid2" style="margin:0;gap:10px">
-      <figure class="pic sm" style="margin:0"><img decoding="async" loading="lazy" src="../img/air-v2.webp" alt="Glass flask of air"><figcaption>Air (gas)</figcaption></figure>
-      <figure class="pic sm" style="margin:0"><img decoding="async" loading="lazy" src="../img/olive-oil-v2.webp" alt="Olive oil pouring into beaker"><figcaption>Olive oil (liquid)</figcaption></figure>
-    </div>
-  </div>
-
-  <h3>The heating curve</h3>
-  <div class="grid2" style="align-items:center">
-    <div class="chart" data-comp="heating-curve"></div>
-    <div>
-      <p>When you heat ice steadily, the temperature rises — <b>except</b> during melting (0 °C) and boiling (100 °C), where the graph goes <b>completely flat</b>.</p>
-      <div class="mistake-box" style="margin:10px 0 0">
-        <div class="callout-tag">Examiner warning — Why is the graph flat?</div>
-        <p>Do <b>NOT</b> say "heat stopped going in"! During melting or boiling, heat energy is being used to <b>overcome the forces of attraction</b> between particles (changing state), rather than increasing their kinetic energy, so the temperature stays constant.</p>
-      </div>
-    </div>
-  </div>
-
   <div class="micro-check">
     <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
-    <div class="mq" data-a="1" data-why="During melting, thermal energy is used to overcome the forces of attraction holding solid particles in fixed positions rather than increasing their kinetic energy, so temperature remains constant.">
-      <div class="mq-stem">1. Why does the temperature stay constant at 0 °C while ice is melting?</div>
-      <div class="mq-opts">
-        <button>The Bunsen burner is switched off</button>
-        <button>Energy is used to overcome forces of attraction between particles</button>
-        <button>Ice particles stop vibrating during melting</button>
-      </div>
-      <div class="mq-fb"></div>
-    </div>
     <div class="mq" data-a="2" data-why="Room temperature (25 °C) is above −114 °C (so it has melted) and below 78 °C (so it has not boiled yet) — therefore ethanol is a liquid.">
-      <div class="mq-stem">2. Ethanol melts at −114 °C and boils at 78 °C. What state is ethanol at 25 °C?</div>
+      <div class="mq-stem">1. Ethanol melts at −114 °C and boils at 78 °C. What state is ethanol at 25 °C?</div>
       <div class="mq-opts">
         <button>Solid</button>
         <button>Gas</button>
         <button>Liquid</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="37 °C is above gallium’s melting point (30 °C) and well below its boiling point (2400 °C), so gallium melts into a liquid in your hand.">
+      <div class="mq-stem">2. Gallium metal melts at 30 °C and boils at 2400 °C. What state is gallium when held in a warm hand (37 °C)?</div>
+      <div class="mq-opts">
+        <button>Solid</button>
+        <button>Liquid</button>
+        <button>Gas</button>
       </div>
       <div class="mq-fb"></div>
     </div>

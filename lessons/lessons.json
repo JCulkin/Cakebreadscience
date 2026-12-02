@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "subjects": [
     {
       "id": "biology",
@@ -209,9 +209,9 @@
               "split": true,
               "draftUpdated": "2026-12-01",
               "versions": [
-                "2026-12-01-2"
+                "2026-12-02"
               ],
-              "studentStatus": "draft"
+              "studentStatus": "checked"
             },
             {
               "code": "1b",
