@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "subjects": [
     {
       "id": "biology",
@@ -56,7 +56,7 @@
               "code": "2b",
               "title": "Cell structure",
               "spec": "2.2–2.4",
-              "status": "checked",
+              "status": "draft",
               "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-12-02"
@@ -97,7 +97,7 @@
               "code": "2f",
               "title": "Respiration",
               "spec": "2.34–2.39",
-              "status": "checked",
+              "status": "draft",
               "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-12-02b"
@@ -501,10 +501,10 @@
               "code": "8c",
               "title": "Stellar evolution",
               "spec": "8.7–8.10",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-01-2"
+                "2026-12-03"
               ],
               "split": true,
               "studentStatus": "draft"
