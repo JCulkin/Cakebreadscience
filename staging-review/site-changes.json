@@ -17,10 +17,10 @@
       "color": "#7b1fa2",
       "summary": "Full visual showcase of Breadventure Land (bosses, monsters, outfits, maps, items, misconception cards) plus the 41-sprite 12×12 pixel-art UI icon kit overhaul.",
       "previewUrl": "/admin/showcase.html",
-      "needsSignOffCount": 1,
-      "needsSignOffNote": "41-sprite Pixel-Art Icon Overhaul (Before vs After) awaiting sign-off",
+      "needsSignOffCount": 0,
+      "needsSignOffNote": "41-sprite Pixel-Art Icon Overhaul approved (2 Dec 2026)",
       "extraLinks": [
-        { "label": "⚑ Icon Overhaul (Needs Sign-Off)", "url": "/staging-review/game-icons.html" }
+        { "label": "✓ Icon Overhaul (Approved)", "url": "/staging-review/game-icons.html" }
       ]
     },
     {
