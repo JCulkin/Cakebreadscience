@@ -38,7 +38,7 @@
     home: {
       waitFor: '.quest, #resources',
       steps: [
-        { sel: '#cbs-hw-banner:not([hidden])', title: '🏠 Your Student Home', body: 'Jump straight back to your personal dashboard (homework, tests and one-click revision) anytime from here.' },
+        { sel: '#cbs-account .day', title: '🏠 Your Student Home', body: 'Jump straight back to your personal dashboard (homework, tests and one-click revision) anytime from here.' },
         { sel: '.quest', title: '⚔️ Breadventure Land', body: 'Answer IGCSE spec questions to power up your adventurer, explore the shared world map, and team up with your class to defeat bosses.' },
         { sel: '#resources .res', title: '📚 Everything in one account', body: 'Practice Questions, Flashcards, Revision Notes and Spec Trackers all share your progress — use whichever tool fits what you need.' }
       ]
