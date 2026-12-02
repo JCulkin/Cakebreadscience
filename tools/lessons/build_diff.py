@@ -355,6 +355,8 @@ def snapshot_base_assets(base_ref: str) -> dict[str, bool]:
     changed_flags = {}
     asset_map = {
         "lesson.css": "lessons/assets/lesson.css",
+        "exam-bank.css": "lessons/assets/exam-bank.css",
+        "lesson.js": "lessons/assets/lesson.js",
         "tags.css": "lessons/tags.css",
         "chem.js": "lessons/assets/chem.js",
         "bio.js": "lessons/assets/bio.js",
@@ -369,6 +371,107 @@ def snapshot_base_assets(base_ref: str) -> dict[str, bool]:
         if old_txt is not None:
             (BASE_ASSETS_DIR / name).write_text(old_txt, encoding="utf-8")
     return changed_flags
+
+
+def _norm_note_html(block: str) -> str:
+    norm = re.sub(r"\s+", " ", block).strip()
+    norm = re.sub(r'((?:src|href|poster|data-img)=["\'])\.\./img/', r"\1img/", norm, flags=re.I)
+    norm = re.sub(r'((?:src|href|poster|data-img)=["\'])/interactive/lessons/', r"\1/lessons/", norm, flags=re.I)
+    norm = re.sub(r'\s+(?:decoding|loading)=["\'][^"\']*["\']', "", norm, flags=re.I)
+    return norm
+
+
+def extract_note_steps(html: str) -> tuple[list[dict], str, str]:
+    steps = []
+    pos = 0
+    num = 0
+    while True:
+        m = re.search(r"<section\b[^>]*>", html[pos:], re.I)
+        if not m:
+            break
+        start = pos + m.start()
+        open_tag = m.group(0)
+        scan = pos + m.end()
+        depth = 1
+        end = len(html)
+        for tok in re.finditer(r"<(/?)section\b[^>]*>", html[scan:], re.I):
+            if tok.group(1) == "/":
+                depth -= 1
+                if depth == 0:
+                    end = scan + tok.end()
+                    break
+            else:
+                depth += 1
+        block = html[start:end]
+        pos = end
+        if not re.search(r'\bclass\s*=\s*["\'][^"\']*\bstep\b', open_tag, re.I):
+            continue
+        num += 1
+        idm = re.search(r'\bid\s*=\s*["\']([^"\']+)["\']', open_tag, re.I)
+        sid = idm.group(1) if idm else f"step-{num}"
+        toc_m = re.search(r'\bdata-toc\s*=\s*["\']([^"\']+)["\']', open_tag, re.I)
+        hm = re.search(r"<h2\b[^>]*>(.*?)</h2>", block, re.I | re.S)
+        raw_h = hm.group(1) if hm else sid
+        raw_h = re.sub(r'<span\b[^>]*class=["\'][^"\']*spec[^"\']*["\'][^>]*>.*?</span>', "", raw_h, flags=re.I | re.S)
+        title = html_lib.unescape(re.sub(r"<[^>]+>", "", toc_m.group(1) if toc_m else raw_h))
+        title = re.sub(r"\s+", " ", title).strip() or sid
+        da_only = bool(re.search(r'\bclass\s*=\s*["\'][^"\']*\bda-only\b', open_tag, re.I))
+        steps.append({
+            "num": num,
+            "id": sid,
+            "title": title,
+            "daOnly": da_only,
+            "norm": _norm_note_html(block),
+        })
+    qm = re.search(r'<div\b[^>]*\bid=["\']qsrc["\'][^>]*>(.*?)</div>\s*<script', html, re.I | re.S)
+    qnorm = _norm_note_html(qm.group(1)) if qm else ""
+    head_style = extract_head_styles(html)
+    return steps, qnorm, head_style
+
+
+def diff_notes(old_idx_html: str | None, new_idx_html: str, shared_study_notes: list[str]) -> dict:
+    new_steps, new_q, new_style = extract_note_steps(new_idx_html)
+    if old_idx_html is None:
+        return {
+            "isNew": True,
+            "steps": [{"num": s["num"], "id": s["id"], "title": s["title"], "daOnly": s["daOnly"], "kind": "added"} for s in new_steps],
+            "changedCount": len(new_steps),
+            "qsrcChanged": bool(new_q),
+            "inlineStyleChanged": False,
+            "mechNotes": shared_study_notes,
+        }
+    old_steps, old_q, old_style = extract_note_steps(old_idx_html)
+    old_by_id = {s["id"]: s for s in old_steps}
+    q_changed = old_q != new_q
+    style_changed = old_style != new_style
+    step_out = []
+    for s in new_steps:
+        os = old_by_id.get(s["id"])
+        if os is None:
+            kind = "added"
+        elif os["norm"] != s["norm"] or (s["id"] == "check" and q_changed):
+            kind = "changed"
+        else:
+            kind = "unchanged"
+        step_out.append({
+            "num": s["num"],
+            "id": s["id"],
+            "title": s["title"],
+            "daOnly": s["daOnly"],
+            "kind": kind,
+        })
+    mech = []
+    if style_changed:
+        mech.append("Graduated inline <style> → study.css")
+    mech.extend(shared_study_notes)
+    return {
+        "isNew": False,
+        "steps": step_out,
+        "changedCount": sum(1 for x in step_out if x["kind"] != "unchanged"),
+        "qsrcChanged": q_changed,
+        "inlineStyleChanged": style_changed,
+        "mechNotes": mech,
+    }
 
 
 def main() -> int:
@@ -397,8 +500,26 @@ def main() -> int:
         | changed_chem_components(old_phys_js, cur_phys_js)
     )
 
+    cur_lesson_js = (ROOT / "lessons/assets/lesson.js").read_text(encoding="utf-8", errors="replace")
+    cur_lesson_css = (ROOT / "lessons/assets/lesson.css").read_text(encoding="utf-8", errors="replace")
+    cur_exam_css = (ROOT / "lessons/assets/exam-bank.css").read_text(encoding="utf-8", errors="replace")
+    cur_study_js = (ROOT / "lessons/assets/study.js").read_text(encoding="utf-8", errors="replace")
+    cur_study_css = (ROOT / "lessons/assets/study.css").read_text(encoding="utf-8", errors="replace")
+
+    # Quotas for sampling representative otherwise-unchanged slides when shared JS/CSS changed,
+    # guaranteeing visual spot-checks of every shared mechanical change without flooding 500 slides.
+    mech_quotas = {
+        "tf": 2,
+        "tf-phys": 1,
+        "gallery": 2,
+        "lab-embed": 3,
+        "examq-multi": 2,
+        "frac": 2,
+    }
+
     manifest = json.loads((LESSONS_DIR / "lessons.json").read_text(encoding="utf-8"))
     lessons_out = []
+    notes_out = {}
     missing_imgs = []
 
     for subj in manifest["subjects"]:
@@ -462,6 +583,40 @@ def main() -> int:
                         b_chg = changed_chem_components(v_bio.read_text(encoding="utf-8", errors="replace"), cur_bio_js) if v_bio.exists() else set()
                         p_chg = changed_chem_components(v_phys.read_text(encoding="utf-8", errors="replace"), cur_phys_js) if v_phys.exists() else set()
                         lesson_chem_changed = c_chg | b_chg | p_chg
+                        v_ljs = v_dir / v_assets_name / "lesson.js"
+                        v_lcss = v_dir / v_assets_name / "lesson.css"
+                        v_ecss = v_dir / v_assets_name / "exam-bank.css"
+                        ljs_diff = v_ljs.exists() and v_ljs.read_text(encoding="utf-8", errors="replace") != cur_lesson_js
+                        lcss_diff = v_lcss.exists() and v_lcss.read_text(encoding="utf-8", errors="replace") != cur_lesson_css
+                        ecss_diff = v_ecss.exists() and v_ecss.read_text(encoding="utf-8", errors="replace") != cur_exam_css
+                        v_sjs = v_dir / v_assets_name / "study.js"
+                        v_scss = v_dir / v_assets_name / "study.css"
+                        sjs_diff = v_sjs.exists() and v_sjs.read_text(encoding="utf-8", errors="replace") != cur_study_js
+                        scss_diff = v_scss.exists() and v_scss.read_text(encoding="utf-8", errors="replace") != cur_study_css
+                    else:
+                        ljs_diff = lcss_diff = ecss_diff = sjs_diff = scss_diff = False
+                else:
+                    ljs_diff = asset_changed.get("lesson.js", False)
+                    lcss_diff = asset_changed.get("lesson.css", False)
+                    ecss_diff = asset_changed.get("exam-bank.css", False)
+                    sjs_diff = scss_diff = False
+
+                # Diff Revision Notes (draft/index.html vs frozen v<latest>/index.html)
+                if (ROOT / rel_idx).exists() and t.get("split"):
+                    new_idx_txt = (ROOT / rel_idx).read_text(encoding="utf-8", errors="replace")
+                    old_idx_txt = None
+                    if latest_v and not args.force_git_base:
+                        v_idx = ROOT / "lessons" / sid / code / f"v{latest_v}" / "index.html"
+                        if v_idx.exists():
+                            old_idx_txt = v_idx.read_text(encoding="utf-8", errors="replace")
+                    if old_idx_txt is None:
+                        old_idx_txt = git_show(args.base, rel_idx)
+                    shared_study_notes = []
+                    if sjs_diff:
+                        shared_study_notes.append("Shared study.js: SA #qs/.micro-badge filter & tf/gallery")
+                    if scss_diff:
+                        shared_study_notes.append("Shared study.css: .calc-steps, .eq-vars & graduated classes")
+                    notes_out[f"{sid}-{code}"] = diff_notes(old_idx_txt, new_idx_txt, shared_study_notes)
 
                 if old_html is None:
                     old_html = git_show(args.base, rel_deck)
@@ -486,6 +641,54 @@ def main() -> int:
                     ]
                 else:
                     entries = align_and_diff(old_slides, new_slides, lesson_chem_changed)
+                    # Also inject representative samples of otherwise-unchanged slides affected by
+                    # background shared JS/CSS changes so errors in shared code are always visible.
+                    already_new = {e["newNum"] for e in entries if e.get("newNum")}
+                    old_by_norm = {}
+                    for os_item in old_slides:
+                        old_by_norm.setdefault(os_item["norm"], os_item)
+                    extra_samples = []
+                    for ns_item in new_slides:
+                        if ns_item["num"] in already_new:
+                            continue
+                        os_match = old_by_norm.get(ns_item["norm"])
+                        if not os_match:
+                            continue
+                        reason = None
+                        qkey = None
+                        if (ljs_diff or lcss_diff) and "lab-embed" in ns_item["comps"] and mech_quotas["lab-embed"] > 0:
+                            qkey = "lab-embed"
+                            reason = "⚙ Shared JS check: lab-embed (?embed=1)"
+                        elif (ljs_diff or lcss_diff) and "tf" in ns_item["comps"]:
+                            if sid == "physics" and mech_quotas["tf-phys"] > 0:
+                                qkey = "tf-phys"
+                                reason = "⚙ Shared JS/CSS check: tf in lesson.js (no bio.js) + .tfbig"
+                            elif mech_quotas["tf"] > 0:
+                                qkey = "tf"
+                                reason = "⚙ Shared JS/CSS check: tf in lesson.js + .tfmid/.tfbig"
+                        elif ljs_diff and "gallery" in ns_item["comps"] and mech_quotas["gallery"] > 0:
+                            qkey = "gallery"
+                            reason = "⚙ Shared JS check: gallery moved to lesson.js"
+                        elif ecss_diff and "examq" in ns_item["comps"] and 'data-parts=' in ns_item["html"] and 'data-view="answer"' in ns_item["html"] and mech_quotas["examq-multi"] > 0:
+                            qkey = "examq-multi"
+                            reason = "⚙ Shared CSS check: exam-bank.css multi-part spacing"
+                        elif lcss_diff and 'class="frac"' in ns_item["html"] and mech_quotas["frac"] > 0:
+                            qkey = "frac"
+                            reason = "⚙ Shared CSS check: .frac centering in lesson.css"
+                        if qkey and reason:
+                            mech_quotas[qkey] -= 1
+                            extra_samples.append({
+                                "kind": "changed",
+                                "oldNum": os_match["num"],
+                                "newNum": ns_item["num"],
+                                "title": ns_item["title"],
+                                "note": reason,
+                                "oldHtml": os_match["html"],
+                                "newHtml": ns_item["html"],
+                            })
+                    if extra_samples:
+                        entries.extend(extra_samples)
+                        entries.sort(key=lambda e: (e.get("newNum") or e.get("oldNum") or 0))
 
                 if not entries:
                     continue
@@ -542,6 +745,7 @@ def main() -> int:
         "headCommit": git_rev_short("HEAD"),
         "assetChanged": asset_changed,
         "lessons": lessons_out,
+        "notes": notes_out,
     }
     data_path = DIFF_DIR / "data.json"
     data_text = json.dumps(out, ensure_ascii=False, separators=(",", ":"))

@@ -279,6 +279,8 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
 
   function buildSlideDoc(lesson, slideHtml, slideNumText, isBefore) {
     const cssUrl = isBefore ? (lesson.beforeAssetsUrl ? lesson.beforeAssetsUrl + 'lesson.css' : '/lessons/diff/base-assets/lesson.css') : '/lessons/assets/lesson.css';
+    const examCssUrl = isBefore ? (lesson.beforeAssetsUrl ? lesson.beforeAssetsUrl + 'exam-bank.css' : '/lessons/diff/base-assets/exam-bank.css') : '/lessons/assets/exam-bank.css';
+    const lessonJsUrl = isBefore ? (lesson.beforeAssetsUrl ? lesson.beforeAssetsUrl + 'lesson.js' : '/lessons/diff/base-assets/lesson.js') : '/lessons/assets/lesson.js';
     const tagsUrl = isBefore ? (lesson.beforeTagsUrl || '/lessons/diff/base-assets/tags.css') : '/lessons/tags.css';
     const scripts = (isBefore ? lesson.oldScripts : lesson.newScripts) || [];
     const scriptTags = scripts.map(s => `<script src="${esc(mapAssetPath(s, isBefore, lesson))}"><\/script>`).join('\n');
@@ -293,6 +295,7 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${cssUrl}">
 <link rel="stylesheet" href="${tagsUrl}">
+<link rel="stylesheet" href="${examCssUrl}">
 <style>
 ${extraCss}
 .dbar, .pbtn, .rvbtn, #rvPanel, #rvPop { display: none !important; }
@@ -304,7 +307,7 @@ html, body, #deck, #stageWrap, #stage { touch-action: pan-y; cursor: pointer; }
 <body class="subj-${esc(lesson.subject)}" data-deck-ui="v2">
 <div id="deck-src">${slideHtml}</div>
 ${scriptTags}
-<script src="/lessons/assets/lesson.js"><\/script>
+<script src="${lessonJsUrl}"><\/script>
 <script>
 (function(){
   var sx = null, sy = null, moved = false, lastTouchNav = 0;
