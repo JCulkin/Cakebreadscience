@@ -55,21 +55,16 @@ main{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
 .pill.done{background:#dcfce7;color:#15803d;border-color:#86efac}
 .pill.cool{background:#e0f2fe;color:#075985;border-color:#7dd3fc}
 
-/* Unified To Do Hub (left: From your teacher · right: Suggested for you) */
-.todo-hub{background:var(--paper);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);margin-bottom:18px;display:grid;grid-template-columns:1.15fr .85fr}
-@media(max-width:860px){.todo-hub{grid-template-columns:1fr}}
-.todo-pane{padding:16px 18px;min-width:0}
-.todo-pane.teach{border-right:2px solid var(--line)}
+/* Full-width To Do card (calm single-column focus on Homework & Upcoming Tests) */
+.todo-hub{background:var(--paper);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);margin-bottom:18px}
+.todo-pane{padding:16px 20px;min-width:0}
 .todo-pane.teach.has-late{box-shadow:inset 7px 0 0 #dc2626}
 .todo-pane.teach.has-open{box-shadow:inset 7px 0 0 #eab308}
 .todo-pane.teach.all-done{box-shadow:inset 7px 0 0 var(--s)}
-.todo-pane.sugg{background:#fbfaf5}
-@media(max-width:860px){.todo-pane.teach{border-right:0;border-bottom:2px solid var(--line)}}
 .pane-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.pane-head h2{font-size:23px;margin:0}
-.subsec{font:900 13px 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:12px 0 4px;padding-top:8px;border-top:2px solid var(--cream);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pane-head h2{font-size:25px;margin:0}
+.subsec{font:900 13px 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:14px 0 4px;padding-top:8px;border-top:2px solid var(--cream);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .subsec:first-of-type{margin-top:4px;padding-top:6px;border-top:1px solid var(--line)}
-.subsec span.sym{font:600 12px Barlow,Arial;text-transform:none;letter-spacing:0}
 .todo-pane .a{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0}
 .todo-pane .a:first-of-type{border-top:0;padding-top:4px}
 .todo-pane .a-info{flex:1 1 220px;min-width:0}
@@ -95,13 +90,17 @@ details.done-list summary::after{content:' ▾';color:var(--muted)}details.done-
 .ico.go{background:#facc15;padding:0 12px;font-size:14px}
 .ico.q{background:#111;color:#fff}.ico.q:hover{background:#333}
 
-/* Right pane of To Do: Daily loop + clean target cards (no tiny icon clutter) */
-.dloop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#fff;border:1.5px solid var(--ink);border-radius:4px;margin-bottom:12px}
-.dloop b{font:900 14.5px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;margin-right:2px}
-.dloop a{padding:4px 9px;border:1.5px solid #111;text-decoration:none;color:#111;font-weight:700;font-size:13px;background:#fef3c7;border-radius:4px}
+/* Suggested for you (nested cleanly inside Your IGCSE progress) */
+.sugg-block{margin-top:14px;padding-top:14px;border-top:2px solid #e3ddcf}
+.sugg-head{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}
+.sugg-head h3{font-size:19px;margin:0}
+.dloop{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dloop b{font:900 13.5px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.dloop a{padding:3px 9px;border:1.5px solid #111;text-decoration:none;color:#111;font-weight:700;font-size:12.5px;background:#fef3c7;border-radius:4px}
 .dloop a.ok{background:#dcfce7;border-color:#15803d;color:#15803d}
-.sugg-list{display:grid;gap:8px}
-.sitem{background:#fff;border:2px solid var(--ink);border-left:6px solid var(--c,var(--ink));padding:9px 11px;display:flex;flex-direction:column;gap:6px;border-radius:4px}
+.sugg-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:860px){.sugg-list{grid-template-columns:1fr}}
+.sitem{background:var(--soft);border:1.5px solid var(--ink);border-left:5px solid var(--c,var(--ink));padding:10px 12px;display:flex;flex-direction:column;gap:6px;border-radius:4px}
 .sitem-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .sitem .k{font:900 14px 'Barlow Condensed',Arial;padding:2px 7px;color:#fff;text-decoration:none;border-radius:3px}
 .k.B{background:var(--bio)}.k.C{background:var(--chem)}.k.P{background:var(--phys)}
@@ -117,8 +116,8 @@ details.done-list summary::after{content:' ▾';color:var(--muted)}details.done-
 .sitem-acts .sub-lnk{font:700 13px Barlow,Arial;color:#333;text-decoration:none}
 .sitem-acts .sub-lnk:hover{color:#005e22;text-decoration:underline}
 
-/* Zone 2: Full-width Breadventure Land / Cakebread Questing hero banner (matches homepage vibrancy) */
-.quest-hero{position:relative;display:block;min-height:225px;background:#151518 url(/img/questing-banner.webp) 380px center/auto 100% no-repeat;border:3px solid #111;box-shadow:0 5px 0 #111;overflow:hidden;margin-bottom:18px;color:var(--cream)}
+/* Zone 2: Full-width Breadventure Land hero banner */
+.quest-hero{position:relative;display:block;min-height:192px;background:#151518 url(/img/questing-banner.webp) 380px center/auto 100% no-repeat;border:3px solid #111;box-shadow:0 5px 0 #111;overflow:hidden;margin-bottom:18px;color:var(--cream)}
 .quest-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,17,20,1) 0,rgba(17,17,20,1) 380px,rgba(17,17,20,.65) 435px,rgba(17,17,20,.1) 560px)}
 .quest-hero .in{position:relative;z-index:2;max-width:455px;padding:20px 24px;display:flex;flex-direction:column;gap:6px}
 .quest-hero .kick{display:flex;align-items:center;gap:8px;color:#facc15;font:900 14.5px 'Barlow Condensed',sans-serif;letter-spacing:1.8px;text-transform:uppercase}
@@ -355,18 +354,7 @@ async function draw() {
     </div>
 
     <div class="todo-hub" id="todoHub">
-      <div class="todo-pane teach" id="school"><div class="pane-head"><h2>📌 From your teacher</h2></div><p class="small muted">Loading homework &amp; upcoming tests…</p></div>
-      <div class="todo-pane sugg" id="upNextCard">
-        <div class="pane-head"><h2>🎯 Suggested for you</h2></div>
-        <div class="dloop" id="dailyLoop"><b>Today</b>
-          ${plain ? `<a class="${missionDone ? 'ok' : ''}" href="${QZ}practice.html">📝 ${missionDone ? 'Practice ✓' : 'Practice'}</a>`
-            : `<a class="${missionDone ? 'ok' : ''}" href="${Q}adventurer-mission.html">⚔️ ${missionDone ? 'Mission ✓' : 'Mission'}</a>`}
-          <a class="${cardsDone ? 'ok' : ''}" href="/Flashcards/">🃏 ${cardsDone ? 'Cards ✓' : due ? `${due} due` : 'Cards'}</a>
-          ${plain ? '' : `<a class="${landDone ? 'ok' : ''}" href="${Q}adventurer-map.html">🗺️ ${landShort}</a>`}
-        </div>
-        ${top3.length ? `<div class="sugg-list">${top3.map(ptCard).join('')}</div><p class="small" style="margin-top:10px"><a href="/specifications/science.html">See all spec points →</a>${check.length ? ` · <a href="/specifications/${TRK[check[0].k[0]]}.html?f=check">${check.length} “confident” points to prove →</a>` : ''}</p>`
-          : `<p class="small muted">${pick ? `Try <b>${esc(pick.sub.subj)} · ${esc(pick.sub.name)}</b>. ` : ''}Finish a quick ${plain ? 'Practice set' : 'mission, Practice set,'} or Flashcards session and your best next targets will show up here.</p><p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${plain ? QZ + 'practice.html' : Q + 'adventurer-mission.html'}">${plain ? '📝 Start practising →' : '⚔️ Start a mission →'}</a><a class="btn alt" href="/Flashcards/">🃏 Flashcards →</a></p>`}
-      </div>
+      <div class="todo-pane teach" id="school"><div class="pane-head"><h2>📌 To do</h2></div><p class="small muted">Loading homework &amp; upcoming tests…</p></div>
     </div>
 
     ${plain ? '' : `<section class="quest-hero" id="questHero" aria-label="Breadventure Land">
@@ -397,6 +385,19 @@ async function draw() {
           <div class="small"><b>Last 14 days</b> <span class="muted">· green = revised</span></div>
           <div class="strip">${days.map(d => `<i class="${did(d) ? 'y' : ''}" title="${d}"></i>`).join('')}</div>
         </div>
+      </div>
+      <div class="sugg-block" id="upNextCard">
+        <div class="sugg-head">
+          <h3>🎯 Suggested for you</h3>
+          <div class="dloop" id="dailyLoop"><b>Today</b>
+            ${plain ? `<a class="${missionDone ? 'ok' : ''}" href="${QZ}practice.html">📝 ${missionDone ? 'Practice ✓' : 'Practice'}</a>`
+              : `<a class="${missionDone ? 'ok' : ''}" href="${Q}adventurer-mission.html">⚔️ ${missionDone ? 'Mission ✓' : 'Mission'}</a>`}
+            <a class="${cardsDone ? 'ok' : ''}" href="/Flashcards/">🃏 ${cardsDone ? 'Cards ✓' : due ? `${due} due` : 'Cards'}</a>
+            ${plain ? '' : `<a class="${landDone ? 'ok' : ''}" href="${Q}adventurer-map.html">🗺️ ${landShort}</a>`}
+          </div>
+        </div>
+        ${top3.length ? `<div class="sugg-list">${top3.map(ptCard).join('')}</div>${check.length ? `<p class="small" style="margin-top:8px"><a href="/specifications/${TRK[check[0].k[0]]}.html?f=check">${check.length} “confident” points to prove →</a></p>` : ''}`
+          : `<p class="small muted">${pick ? `Try <b>${esc(pick.sub.subj)} · ${esc(pick.sub.name)}</b>. ` : ''}Finish a quick ${plain ? 'Practice set' : 'mission, Practice set,'} or Flashcards session and your best next targets will show up here.</p>`}
       </div>
       <div id="covered"></div>
     </section>
@@ -501,7 +502,7 @@ async function drawSchool() {
   ]);
 
   if (!SCHOOL) {
-    box.innerHTML = `<div class="card"><h2>📌 From your teacher</h2><p class="small">Couldn't load the work your teacher set just now. Try reloading the page; if it still doesn't come, tell your teacher.</p></div>`;
+    box.innerHTML = `<div class="card"><h2>📌 To do</h2><p class="small">Couldn't load the work your teacher set just now. Try reloading the page; if it still doesn't come, tell your teacher.</p></div>`;
     slowNote(); return;
   }
 
@@ -640,10 +641,10 @@ async function drawSchool() {
   ].filter(Boolean).join('');
 
   box.innerHTML = `<div id="teacherCard">
-    <div class="pane-head"><h2>📌 From your teacher</h2>${pills}</div>
+    <div class="pane-head"><h2>📌 To do</h2>${pills}</div>
     ${noYear}${staleNote}
-    ${openItems.length ? `<div class="subsec"><span>Homework to do</span>${hasPractiseOpen ? `<span class="sym">📝 Practice${plain ? '' : ' · ⚔️ Quest'} · 🃏 Cards</span>` : ''}</div>${openItems.join('')}` : (!testsHtml && y ? `<p class="small muted" style="margin:6px 0">No open homework right now — pick something from <b>Suggested for you</b>${plain ? ' or open Practice Questions below.' : ' or jump into Breadventure Land below.'}</p>` : '')}
-    ${testsHtml ? `<div class="subsec"><span>📅 Upcoming tests</span><span class="sym">📄 Guide · 📝 Practice${plain ? '' : ' · ⚔️ Quest'} · 🃏 Cards</span></div>${testsHtml}` : ''}
+    ${openItems.length ? `<div class="subsec"><span>Homework</span></div>${openItems.join('')}` : (!testsHtml && y ? `<p class="small muted" style="margin:6px 0">No open homework right now — pick a target in <a href="#upNextCard"><b>Suggested for you</b></a>${plain ? ' or open Practice Questions below.' : ' or jump into Breadventure Land below.'}</p>` : '')}
+    ${testsHtml ? `<div class="subsec"><span>📅 Upcoming tests</span></div>${testsHtml}` : ''}
     ${doneBlock}
   </div>`;
 
