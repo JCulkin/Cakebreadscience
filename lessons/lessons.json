@@ -249,11 +249,11 @@
               "code": "1g",
               "title": "Covalent bonding",
               "spec": "1.44–1.51",
-              "status": "draft",
+              "status": "checked",
               "split": true,
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-02"
+                "2026-12-02b"
               ],
               "studentStatus": "draft"
             }

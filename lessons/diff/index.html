@@ -180,7 +180,7 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
       </div>
       <div class="framewrap" id="beforeWrap"></div>
     </div>
-    <div class="pane after">
+    <div class="pane after" style="position:relative">
       <div class="phead">
         <span class="badge after">AFTER</span>
         <span class="badge" id="kindBadge"></span>
@@ -189,7 +189,8 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
         <span class="stitle" id="afterTitle"></span>
       </div>
       <div class="framewrap" id="afterWrap"></div>
-      <details class="tnote-bar" id="afterTNote" open hidden><summary>🔒 Admin-only Teacher Note attached to this slide (press N when presenting — hidden from students)</summary><div class="tnote-body" id="afterTNoteBody"></div></details>
+      <button id="afterTNotePill" type="button" style="display:none;position:absolute;left:16px;bottom:14px;z-index:20;align-items:center;gap:6px;background:#fef3c7;color:#78350f;border:2.5px solid #d97706;border-radius:999px;padding:6px 14px;font:800 13.5px/1 'Barlow',sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.4);cursor:pointer">📝 Teacher note · press N</button>
+      <details class="tnote-bar" id="afterTNote" hidden><summary>🔒 Admin-only Teacher Note attached to this slide (press N when presenting — hidden from students)</summary><div class="tnote-body" id="afterTNoteBody"></div></details>
     </div>
   </div>
   <div class="kbdbar">
@@ -495,13 +496,27 @@ window.addEventListener('load', function(){
     );
     const tnWrap = document.getElementById('afterTNote');
     const tnBody = document.getElementById('afterTNoteBody');
+    const tnPill = document.getElementById('afterTNotePill');
     const tnMatch = s.newHtml && s.newHtml.match(/<aside\b[^>]*class=["'][^"']*\bt-note\b[^"']*["'][^>]*>([\s\S]*?)<\/aside>/i);
     if (tnMatch) {
-      tnWrap.hidden = false;
+      tnWrap.hidden = true;
+      tnWrap.open = false;
       tnBody.innerHTML = tnMatch[1];
+      tnPill.style.display = 'inline-flex';
+      tnPill.onclick = () => {
+        const show = tnWrap.hidden;
+        tnWrap.hidden = !show;
+        tnWrap.open = show;
+        tnPill.style.background = show ? '#f59e0b' : '#fef3c7';
+        tnPill.style.color = show ? '#111' : '#78350f';
+      };
+      tnPill.style.background = '#fef3c7';
+      tnPill.style.color = '#78350f';
     } else {
       tnWrap.hidden = true;
+      tnWrap.open = false;
       tnBody.innerHTML = '';
+      tnPill.style.display = 'none';
     }
   }
 
