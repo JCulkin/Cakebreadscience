@@ -263,10 +263,13 @@ body.sg-viewing #sgModal{display:flex}
   const printablesChecked = SHEETS.filter(s => !s.underReview && s.checked);
   const otherToReview = OTHER_ITEMS.filter(x => x.status !== 'checked');
   const otherChecked = OTHER_ITEMS.filter(x => x.status === 'checked');
-  const catPendingCount = CAT
+  const catPendingStandalone = CAT
     ? (CAT.standalone || []).filter(x => x.status === 'staging' || x.status === 'retire-candidate').length
-      + (CAT.lessonWidgets || []).filter(x => x.status && x.status !== 'live' && x.status !== 'strong' && x.status !== 'checked').length
     : 0;
+  const catPendingWidgets = CAT
+    ? (CAT.lessonWidgets || []).filter(x => x.status && x.status !== 'live' && x.status !== 'strong' && x.status !== 'checked').length
+    : 0;
+  const catPendingCount = catPendingStandalone + catPendingWidgets;
 
   /* Persistent local Flashcards Good / Bad + notes store */
   const FC_STORE_KEY = 'cbs.staging.fcReview.v1';
@@ -770,7 +773,10 @@ body.sg-viewing #sgModal{display:flex}
     const cardHtml = sc => {
       const col = sc.color || '#111';
       const extras = (sc.extraLinks || []).map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('');
-      const pendingN = sc.catalogBadge ? catPendingCount : (sc.needsSignOffCount || 0);
+      const pendingN = sc.catalogBadge === 'standalone' ? catPendingStandalone
+        : sc.catalogBadge === 'widgets' ? catPendingWidgets
+        : sc.catalogBadge ? catPendingCount
+        : (sc.needsSignOffCount || 0);
       const badge = pendingN > 0
         ? `<span class="pill rev">⚑ ${pendingN} to check at top</span>`
         : `<span class="pill chk">✓ Always available</span>`;

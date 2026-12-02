@@ -1,39 +1,54 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "note": "showcases = permanent mini-portal of always-available visual showcases (each puts items needing check/sign-off at the top, then everything else at a glance). items = 'Other' tab for one-off standalone pages to read/check (e.g. /research/, /how-to-use/).",
   "showcases": [
     {
-      "id": "interactives-widgets-showcase",
-      "title": "Interactives & Live Widgets Showcase",
+      "id": "interactives-showcase",
+      "title": "Interactives",
       "color": "#005e22",
-      "summary": "All 21 standalone /interactive/* simulations (including the approved Living Cell Explorer and Respiration Lab) plus 15 active playable lesson widgets (static diagrams & retired W-05/W-08/W-09/W-14/W-15 excluded). Shows interactives & widgets needing work or approval right at the top, followed by everything else at a glance.",
-      "previewUrl": "/interactive/review/",
-      "catalogBadge": true,
-      "needsSignOffNote": "Staging interactives & updated/flagged lesson widgets pinned at the top"
+      "summary": "All standalone /interactive/* simulations and games (Cells, Respiration Lab, Elements, Balancing, Physics Equations, Waves, Circuits & more). Shows staging or flagged interactives at the top, followed by the full directory.",
+      "previewUrl": "/interactive/review/?view=interactives",
+      "catalogBadge": "standalone",
+      "needsSignOffNote": "Standalone /interactive/* simulations"
+    },
+    {
+      "id": "widgets-showcase",
+      "title": "Widgets",
+      "color": "#1d6b2f",
+      "summary": "All active playable lesson widgets (data-comp embedded in Biology, Chemistry & Physics lessons; static diagrams & retired widgets excluded). Shows updated/flagged widgets playable inline at the top.",
+      "previewUrl": "/interactive/review/?view=widgets",
+      "catalogBadge": "widgets",
+      "needsSignOffNote": "Playable lesson widgets (inline)"
     },
     {
       "id": "breadventure-showcase",
-      "title": "Breadventure Land & Pixel-Art Icon Showcase",
+      "title": "Breadventure Land (Everything)",
       "color": "#7b1fa2",
-      "summary": "Full visual showcase of Breadventure Land (bosses, monsters, outfits, maps, items, misconception cards) plus the 41-sprite 12×12 pixel-art UI icon kit overhaul.",
+      "summary": "Full visual showcase of everything in Breadventure Land: surface & Underworld maps, bosses, small monsters, dungeons, misconception cards, outfits, items, brews, spells, weekly events, sprites and the 41-sprite pixel-art icon kit.",
       "previewUrl": "/admin/showcase.html",
       "needsSignOffCount": 0,
-      "needsSignOffNote": "41-sprite Pixel-Art Icon Overhaul approved (2 Dec 2026)",
+      "needsSignOffNote": "All game assets drawn live from the game files",
       "extraLinks": [
         { "label": "✓ Icon Overhaul (Approved)", "url": "/staging-review/game-icons.html" }
       ]
     },
     {
       "id": "exam-bank-showcase",
-      "title": "Synthetic Exam Bank & Diagram Lab",
+      "title": "Exam Bank",
       "color": "#8c0013",
-      "summary": "All original Edexcel-style exam questions & mark schemes rendered in both Revision Notes and 16:9 Class Slides views, alongside the live diagrams.js generator lab.",
+      "summary": "All original Edexcel-style exam questions & mark schemes rendered in both Revision Notes and 16:9 Class Slides views, filterable by subject, topic and Separate/Double Award.",
       "previewUrl": "/lessons/assets/exam-bank/preview.html",
       "needsSignOffCount": 1,
-      "needsSignOffNote": "Pilot exam bank topics (B1, B2a–2f, C1a/1f/1g, P8) & 4 new diagram makers",
-      "extraLinks": [
-        { "label": "Diagram Lab", "url": "/quiz/diagram-lab.html" }
-      ]
+      "needsSignOffNote": "Pilot exam bank topics (B1, B2a–2f, C1a/1f/1g, P8)"
+    },
+    {
+      "id": "diagram-maker-showcase",
+      "title": "Diagram Maker",
+      "color": "#a85d00",
+      "summary": "Live procedural SVG diagram, graph and table maker (diagrams.js) with sample questions, harder-mode toggle and instant ↻ redraw for every generator.",
+      "previewUrl": "/quiz/diagram-lab.html",
+      "needsSignOffCount": 0,
+      "needsSignOffNote": "Procedural SVG graphs, diagrams & tables"
     }
   ],
   "items": [
