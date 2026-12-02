@@ -11,16 +11,19 @@ const DG = (() => {
   const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 12}" text-anchor="${o.a || 'middle'}"${o.w ? ` font-weight="${o.w}"` : ''}${o.fill ? ` fill="${o.fill}"` : ''}${o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : ''} style="${F}">${s}</text>`;
   const wrap = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#fff">${body}</svg>`;
   const uniq = (ans, wrong, f = x => x) => {
-    const seen = new Set([String(f(ans))]), out = [];
-    const add = w => { const k = String(f(w)); if (!seen.has(k) && w !== '' && !(typeof w === 'number' && (!isFinite(w) || w <= 0))) { seen.add(k); out.push(w); } };
+    const key = x => { const v = f(x); return typeof v === 'number' ? n(v) : String(v); };
+    const seen = new Set([key(ans)]), out = [];
+    const add = w => { const k = key(w); if (!seen.has(k) && w !== '' && !(typeof w === 'number' && (!isFinite(w) || w <= 0))) { seen.add(k); out.push(w); } };
     wrong.forEach(add);
-    if (typeof ans === 'number' && out.length < 3) {
-      const int = Number.isInteger(ans), cap = ans <= 14 && wrong.length && wrong.every(w => typeof w === 'number' && w <= 14) ? 14 : Infinity;
-      const step = int ? Math.max(1, Math.round(Math.abs(ans) * 0.25)) : +(Math.abs(ans) * 0.5 || 0.5).toFixed(2);
-      [ans * 2, ans / 2, ans + step, ans - step, ans + 1, ans + 2, ans + 3, ans * 3, ans + 5, ans + 10].forEach(v => {
+    const strNum = typeof ans === 'string' && /^-?\d+(\.\d+)?$/.test(ans) && wrong.every(w => typeof w === 'string' && /^-?\d+(\.\d+)?$/.test(w));
+    const numAns = typeof ans === 'number' ? ans : strNum ? Number(ans) : NaN;
+    if (isFinite(numAns) && out.length < 3) {
+      const int = Number.isInteger(numAns), cap = numAns > 0 && numAns <= 14 && wrong.length && wrong.every(w => Number(w) <= 14) ? 14 : Infinity;
+      const step = int ? Math.max(1, Math.round(Math.abs(numAns) * 0.25)) : +(Math.abs(numAns) * 0.5 || 0.5).toFixed(2);
+      [numAns * 2, numAns / 2, numAns + step, numAns - step, numAns + 1, numAns + 2, numAns + 3, numAns * 3, numAns + 5, numAns + 10].forEach(v => {
         if (out.length >= 3) return;
         const c = int ? Math.round(v) : Math.round(v * 100) / 100;
-        if (c > 0 && c <= cap) add(c);
+        if ((numAns <= 0 || c > 0) && c <= cap) add(strNum ? n(c) : c);
       });
     }
     return out.slice(0, 3);
