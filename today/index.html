@@ -55,28 +55,48 @@ main{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
 .pill.done{background:#dcfce7;color:#15803d;border-color:#86efac}
 .pill.cool{background:#e0f2fe;color:#075985;border-color:#7dd3fc}
 
-/* Full-width To Do card (calm single-column focus on Homework & Upcoming Tests) */
+/* Full-width To Do card (calm single-column focus on Homework, Upcoming Tests & Daily Flashcards) */
 .todo-hub{background:var(--paper);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);margin-bottom:18px}
 .todo-pane{padding:16px 20px;min-width:0}
 .todo-pane.teach.has-late{box-shadow:inset 7px 0 0 #dc2626}
 .todo-pane.teach.has-open{box-shadow:inset 7px 0 0 #eab308}
 .todo-pane.teach.all-done{box-shadow:inset 7px 0 0 var(--s)}
-.pane-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pane-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .pane-head h2{font-size:25px;margin:0}
-.subsec{font:900 13px 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:14px 0 4px;padding-top:8px;border-top:2px solid var(--cream);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.subsec:first-of-type{margin-top:4px;padding-top:6px;border-top:1px solid var(--line)}
-.todo-pane .a{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0}
-.todo-pane .a:first-of-type{border-top:0;padding-top:4px}
-.todo-pane .a-info{flex:1 1 220px;min-width:0}
+.fc-pill{margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:5px;text-decoration:none;font:700 13px Barlow,Arial,sans-serif;background:var(--soft);color:var(--ink);white-space:nowrap;transition:background .12s}
+.fc-pill:hover{background:#fef3c7}
+.fc-pill.due{background:#fef08a;border-color:#ca8a04;color:#713f12}.fc-pill.due:hover{background:#fde047}
+.fc-pill.ok{background:#dcfce7;border-color:#15803d;color:#15803d}.fc-pill.ok:hover{background:#bbf7d0}
+.subsec{font:900 12.5px 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);margin:12px 0 4px;padding-top:10px;border-top:1px solid #e6e0d2;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.subsec:first-of-type{margin-top:2px;padding-top:8px}
+.todo-pane .a{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;border-top:1px solid #ebe6d9;padding:8px;margin:0 -8px;border-radius:5px;transition:background .12s}
+.todo-pane .a:first-of-type{border-top:0}
+.todo-pane .a:hover,.todo-pane .a:focus-within,.todo-pane .a.open{background:#faf8f2}
+.todo-pane .a-info{flex:1 1 240px;min-width:0}
 .todo-pane .a-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.todo-pane .a-title{font:900 18.5px/1.1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase}
-.todo-pane .a-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:13px;color:var(--muted)}
-.todo-pane .a-meta .bar{flex:0 1 130px;min-width:80px}
-.todo-pane .a-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.todo-pane .a-note{font-size:13px;color:var(--muted);margin-top:3px}
-.todo-pane details.topics{margin-top:5px}.todo-pane details.topics summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--muted);list-style:none}
-.todo-pane details.topics summary::-webkit-details-marker{display:none}.todo-pane details.topics summary::after{content:' ▾'}.todo-pane details.topics[open] summary::after{content:' ▴'}
-.todo-pane .items{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.todo-pane .a-title{font:900 18px/1.1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase}
+.todo-pane .a-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px;font-size:12.5px;color:var(--muted)}
+.todo-pane .a-meta .bar{flex:0 0 92px;height:7px;border-width:1px;border-color:#aaa;border-radius:4px}
+.todo-pane .a-acts{display:flex;flex-wrap:nowrap;gap:5px;align-items:center}
+.todo-pane .a-sec{display:inline-flex;gap:5px;align-items:center;transition:opacity .15s,transform .15s}
+@media(hover:hover){
+  .todo-pane .a-sec{opacity:0;transform:translateX(4px);pointer-events:none}
+  .todo-pane .a:hover .a-sec,.todo-pane .a:focus-within .a-sec,.todo-pane .a.open .a-sec{opacity:1;transform:none;pointer-events:auto}
+  .todo-pane .more-btn{display:none}
+}
+@media(hover:none){
+  .todo-pane .a-sec{display:none}
+  .todo-pane .a.open .a-sec{display:inline-flex}
+}
+.more-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:30px;border:1.5px solid var(--line);background:var(--soft);color:var(--muted);border-radius:4px;font:700 15px/1 Barlow,Arial;cursor:pointer}
+.more-btn:hover{border-color:var(--ink);color:var(--ink)}
+.det-btn{border:0;background:transparent;color:var(--dk);font:700 12px Barlow,Arial,sans-serif;cursor:pointer;padding:0 2px}
+.det-btn:hover{text-decoration:underline}
+.a-extra{flex:1 0 100%;margin-top:4px;padding:7px 10px;background:var(--paper);border:1px solid var(--line);border-radius:4px;font-size:13px}
+.a-extra[hidden]{display:none}
+.a-extra .a-note{font-size:13px;color:#333;margin:0}
+.a-extra .items{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.a-extra .items:first-child{margin-top:0}
 details.done-list{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 details.done-list summary{cursor:pointer;font-size:13px;font-weight:700;color:#15803d;list-style:none}
 details.done-list summary::-webkit-details-marker{display:none}
@@ -85,19 +105,15 @@ details.done-list summary::after{content:' ▾';color:var(--muted)}details.done-
 .done-row:first-of-type{margin-top:5px}
 
 /* Action buttons */
-.ico{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:32px;height:31px;padding:0 9px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700;border-radius:4px;line-height:1;white-space:nowrap}
+.ico{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:30px;height:30px;padding:0 8px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;border-radius:4px;line-height:1;white-space:nowrap}
 .ico:hover{background:#fef3c7}
-.ico.go{background:#facc15;padding:0 12px;font-size:14px}
+.ico.go{background:#facc15;border-width:2px;padding:0 12px;font-size:13.5px}
 .ico.q{background:#111;color:#fff}.ico.q:hover{background:#333}
 
 /* Suggested for you (nested cleanly inside Your IGCSE progress) */
 .sugg-block{margin-top:14px;padding-top:14px;border-top:2px solid #e3ddcf}
 .sugg-head{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}
 .sugg-head h3{font-size:19px;margin:0}
-.dloop{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.dloop b{font:900 13.5px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;color:var(--muted);margin-right:2px}
-.dloop a{padding:3px 9px;border:1.5px solid #111;text-decoration:none;color:#111;font-weight:700;font-size:12.5px;background:#fef3c7;border-radius:4px}
-.dloop a.ok{background:#dcfce7;border-color:#15803d;color:#15803d}
 .sugg-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media(max-width:860px){.sugg-list{grid-template-columns:1fr}}
 .sitem{background:var(--soft);border:1.5px solid var(--ink);border-left:5px solid var(--c,var(--ink));padding:10px 12px;display:flex;flex-direction:column;gap:6px;border-radius:4px}
@@ -257,6 +273,7 @@ function paintLessonsRead() {
 }
 if (window.CBSNotesRead) CBSNotesRead.onChange(paintLessonsRead);
 let drawn = false;
+let DAILY_CARDS = { done: false, due: 0 };
 
 const SLOW = new Set();
 const within = (p, ms, label) => new Promise((ok, no) => {
@@ -300,6 +317,7 @@ async function draw() {
   const realFirst = ((u && u.displayName) || '').trim().split(/\s+/)[0];
   const name = plain ? (realFirst || QE.boardName().split(' ')[0]) : QE.boardName().split(' ')[0];
   const missionDone = QE.missionsToday() > 0, cd = QE.cardsToday(), cardsDone = !!(cd && cd.done);
+  DAILY_CARDS = { done: cardsDone, due };
   const pick = QE.picks()[0];
   let face; try { face = PIXEL.portrait(ADV.look(), ADV.eq()); } catch (e) { face = '/img/mascot/head-pixel.png'; }
   const hr = new Date().getHours(), hi = hr < 12 ? 'Morning' : hr < 18 ? 'Afternoon' : 'Evening';
@@ -389,12 +407,6 @@ async function draw() {
       <div class="sugg-block" id="upNextCard">
         <div class="sugg-head">
           <h3>🎯 Suggested for you</h3>
-          <div class="dloop" id="dailyLoop"><b>Today</b>
-            ${plain ? `<a class="${missionDone ? 'ok' : ''}" href="${QZ}practice.html">📝 ${missionDone ? 'Practice ✓' : 'Practice'}</a>`
-              : `<a class="${missionDone ? 'ok' : ''}" href="${Q}adventurer-mission.html">⚔️ ${missionDone ? 'Mission ✓' : 'Mission'}</a>`}
-            <a class="${cardsDone ? 'ok' : ''}" href="/Flashcards/">🃏 ${cardsDone ? 'Cards ✓' : due ? `${due} due` : 'Cards'}</a>
-            ${plain ? '' : `<a class="${landDone ? 'ok' : ''}" href="${Q}adventurer-map.html">🗺️ ${landShort}</a>`}
-          </div>
         </div>
         ${top3.length ? `<div class="sugg-list">${top3.map(ptCard).join('')}</div>${check.length ? `<p class="small" style="margin-top:8px"><a href="/specifications/${TRK[check[0].k[0]]}.html?f=check">${check.length} “confident” points to prove →</a></p>` : ''}`
           : `<p class="small muted">${pick ? `Try <b>${esc(pick.sub.subj)} · ${esc(pick.sub.name)}</b>. ` : ''}Finish a quick ${plain ? 'Practice set' : 'mission, Practice set,'} or Flashcards session and your best next targets will show up here.</p>`}
@@ -517,6 +529,13 @@ async function drawSchool() {
 
   const openItems = [], doneItems = [];
   let hasLate = false, hasPractiseOpen = false, firstAction = null;
+  const detCtrl = (hasNote, nTopics) => {
+    if (!hasNote && nTopics <= 1) return '';
+    const lbl = hasNote && nTopics > 1 ? `Details & ${nTopics} topics` : hasNote ? 'Note' : `${nTopics} topics`;
+    return `<button type="button" class="det-btn" aria-expanded="false">${lbl} ▾</button>`;
+  };
+  const extraBox = (note, chipsHtml) => (note || chipsHtml)
+    ? `<div class="a-extra" hidden>${note ? `<p class="a-note">${esc(note)}</p>` : ''}${chipsHtml ? `<div class="items">${chipsHtml}</div>` : ''}</div>` : '';
   set.forEach(a => {
     const encHw = encodeURIComponent(a.id), encT = encodeURIComponent(a.title || 'Homework');
     if (S.isTest(a)) {
@@ -530,10 +549,9 @@ async function drawSchool() {
       if (!firstAction) firstAction = { url, label: `Homework test: ${a.title || 'Test'}${late ? ' (overdue)' : ''}`, cta: r.state === 'started' ? '▶ Carry on test →' : '▶ Start test →' };
       const pct = r.n ? Math.round(r.answered / r.n * 100) : 0;
       openItems.push(`<div class="a"><div class="a-info">
-        <div class="a-top"><span class="a-title">📋 ${esc(a.title || 'Test')}</span>${late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}<span class="pill">Test</span></div>
-        ${a.note ? `<p class="a-note">${esc(a.note)}</p>` : ''}
-        <div class="a-meta">${r.state === 'started' ? `<div class="bar"><i style="width:${pct}%;background:var(--l)"></i></div><span>${r.answered}/${r.n} answered</span>` : `<span>${r.n} questions · one go</span>`}</div>
-      </div><div class="a-acts"><a class="ico go" href="${url}">▶ ${r.state === 'started' ? 'Carry on' : 'Start test'}</a></div></div>`);
+        <div class="a-top"><span class="a-title">${esc(a.title || 'Test')}</span>${late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}<span class="pill">Test</span></div>
+        <div class="a-meta">${r.state === 'started' ? `<div class="bar"><i style="width:${pct}%;background:var(--l)"></i></div><span>${r.answered}/${r.n} answered</span>` : `<span>${r.n} Qs · one go</span>`}${detCtrl(!!a.note, 0)}</div>
+      </div><div class="a-acts"><a class="ico go" href="${url}">▶ ${r.state === 'started' ? 'Carry on' : 'Start test'}</a></div>${extraBox(a.note, '')}</div>`);
     } else if (S.isSpaced(a)) {
       const r = S.spacedOf(udoc, a, today), late = !!(a.due && a.due < today && r.state !== 'done');
       if (r.state === 'done') {
@@ -554,16 +572,20 @@ async function drawSchool() {
           ? { url: practUrl, label: `Homework: ${a.title || 'Practice'} (Day ${r.daysDone + 1}/${r.daysNeed} · ${r.qPerDay} Qs)`, cta: `📝 Start Day ${r.daysDone + 1} →` }
           : { url: questUrl, label: `Homework: ${a.title || 'Mission'} (Day ${r.daysDone + 1}/${r.daysNeed} · ${r.qPerDay} Qs)`, cta: `⚔️ Start Day ${r.daysDone + 1} →` };
       }
+      const secBtns = validItems.length ? (r.doneToday
+        ? (hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards" aria-label="Flashcards">🃏</a>` : '')
+        : (plain
+          ? (hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : '')
+          : `<a class="ico" href="${practUrl}" title="Do today's mission in Practice (no game)" aria-label="Practice">📝</a>${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : ''}`)) : '';
+      const priBtn = validItems.length ? (r.doneToday
+        ? `<a class="ico" href="${practUrl}" title="Extra practice">📝 Extra</a>`
+        : (plain
+          ? `<a class="ico go" href="${practUrl}" title="Do today's questions in Practice">📝 Day ${r.daysDone + 1}</a>`
+          : `<a class="ico go" href="${questUrl}" title="Do today's mission in Breadventure Land">⚔️ Day ${r.daysDone + 1}</a>`)) : '';
       openItems.push(`<div class="a"><div class="a-info">
-        <div class="a-top"><span class="a-title">🎯 ${esc(a.title || 'Homework')}</span>${r.doneToday ? `<span class="pill cool">Day ${r.daysDone}/${r.daysNeed} done today ✓</span>` : late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}</div>
-        ${a.note ? `<p class="a-note">${esc(a.note)}</p>` : ''}
-        <div class="a-meta"><div class="bar" title="${r.daysDone} of ${r.daysNeed} days done"><i style="width:${r.daysDone / r.daysNeed * 100}%;background:${r.doneToday ? 'var(--s)' : 'var(--l)'}"></i></div><span>${r.doneToday ? `Come back another day for Day ${r.daysDone + 1}` : `<b>Day ${r.daysDone + 1} of ${r.daysNeed}</b> · 1 set (${r.qPerDay} Qs)`}</span></div>
-      </div><div class="a-acts">
-        ${validItems.length ? (r.doneToday ? `<a class="ico" href="${practUrl}" title="Extra practice">📝 Extra</a>${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards" aria-label="Flashcards">🃏</a>` : ''}`
-          : (plain
-            ? `<a class="ico go" href="${practUrl}" title="Do today's questions in Practice">📝 Day ${r.daysDone + 1}</a>${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : ''}`
-            : `<a class="ico go" href="${questUrl}" title="Do today's mission in Breadventure Land">⚔️ Day ${r.daysDone + 1}</a><a class="ico" href="${practUrl}" title="Do today's mission in Practice (no game)" aria-label="Practice">📝</a>${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : ''}`)) : ''}
-      </div></div>`);
+        <div class="a-top"><span class="a-title">${esc(a.title || 'Homework')}</span>${r.doneToday ? `<span class="pill cool">Day ${r.daysDone}/${r.daysNeed} done today ✓</span>` : late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}</div>
+        <div class="a-meta"><div class="bar" title="${r.daysDone} of ${r.daysNeed} days done"><i style="width:${r.daysDone / r.daysNeed * 100}%;background:${r.doneToday ? 'var(--s)' : 'var(--l)'}"></i></div><span>${r.doneToday ? `Back tomorrow for Day ${r.daysDone + 1}` : `<b>Day ${r.daysDone + 1}/${r.daysNeed}</b> · ${r.qPerDay} Qs`}</span>${detCtrl(!!a.note, 0)}</div>
+      </div><div class="a-acts">${secBtns ? `<span class="a-sec">${secBtns}</span><button type="button" class="more-btn" aria-label="More options" title="More options">⋯</button>` : ''}${priBtn}</div>${extraBox(a.note, '')}</div>`);
     } else {
       const p = S.progress(prog, a), late = !!(a.due && a.due < today && !p.done);
       if (p.done) {
@@ -583,15 +605,13 @@ async function drawSchool() {
       if (validItems.length && !firstAction) {
         firstAction = { url: practUrl, label: `Homework: ${a.title || 'Work set'} (${p.got}/${p.target} right)`, cta: '📝 Continue →' };
       }
-      const topicDrop = validItems.length > 1 ? `<details class="topics"><summary>Pick a topic (${validItems.length})</summary><div class="items">${validItems.map(k => chip(k, a.id)).join('')}</div></details>` : '';
+      const secBtns = validItems.length
+        ? `${plain ? '' : `<a class="ico q" href="${questUrl}" title="Revise in Breadventure Land (counts towards homework)" aria-label="Breadventure Land">⚔️</a>`}${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : ''}` : '';
+      const chipsHtml = validItems.length > 1 ? validItems.map(k => chip(k, a.id)).join('') : '';
       openItems.push(`<div class="a"><div class="a-info">
-        <div class="a-top"><span class="a-title">🎯 ${esc(a.title || 'Work set')}</span>${late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}</div>
-        ${a.note ? `<p class="a-note">${esc(a.note)}</p>` : ''}
-        <div class="a-meta"><div class="bar" title="${p.got} of ${p.target} right"><i style="width:${p.got / p.target * 100}%;background:var(--l)"></i></div><span><b>${p.got}/${p.target}</b> right</span></div>
-        ${topicDrop}
-      </div><div class="a-acts">
-        ${validItems.length ? `<a class="ico go" href="${practUrl}" title="Practise questions for this homework">📝 Practise</a>${plain ? '' : `<a class="ico q" href="${questUrl}" title="Revise in Breadventure Land (counts towards homework)" aria-label="Breadventure Land">⚔️</a>`}${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : ''}` : ''}
-      </div></div>`);
+        <div class="a-top"><span class="a-title">${esc(a.title || 'Work set')}</span>${late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}</div>
+        <div class="a-meta"><div class="bar" title="${p.got} of ${p.target} right"><i style="width:${p.got / p.target * 100}%;background:var(--l)"></i></div><span><b>${p.got}/${p.target}</b> right</span>${detCtrl(!!a.note, validItems.length)}</div>
+      </div><div class="a-acts">${secBtns ? `<span class="a-sec">${secBtns}</span><button type="button" class="more-btn" aria-label="More options" title="More options">⋯</button>` : ''}${validItems.length ? `<a class="ico go" href="${practUrl}" title="Practise questions for this homework">📝 Practise</a>` : ''}</div>${extraBox(a.note, chipsHtml)}</div>`);
     }
   });
 
@@ -639,14 +659,33 @@ async function drawSchool() {
     openItems.length ? `<span class="pill ${hasLate ? 'late' : 'open'}">${openItems.length} to do</span>` : (doneItems.length ? '<span class="pill done">All caught up ✓</span>' : ''),
     mineGuides.length ? `<span class="pill open">${mineGuides.length} upcoming test${mineGuides.length > 1 ? 's' : ''}</span>` : ''
   ].filter(Boolean).join('');
+  const fcPill = `<a class="fc-pill ${DAILY_CARDS.done ? 'ok' : DAILY_CARDS.due ? 'due' : ''}" href="/Flashcards/" title="${DAILY_CARDS.done ? 'Daily flashcards completed' : DAILY_CARDS.due ? `${DAILY_CARDS.due} flashcards due for review` : 'Open Flashcards'}">🃏 ${DAILY_CARDS.done ? 'Flashcards ✓' : DAILY_CARDS.due ? `${DAILY_CARDS.due} due` : 'Flashcards'}</a>`;
 
   box.innerHTML = `<div id="teacherCard">
-    <div class="pane-head"><h2>📌 To do</h2>${pills}</div>
+    <div class="pane-head"><h2>📌 To do</h2>${pills}${fcPill}</div>
     ${noYear}${staleNote}
     ${openItems.length ? `<div class="subsec"><span>Homework</span></div>${openItems.join('')}` : (!testsHtml && y ? `<p class="small muted" style="margin:6px 0">No open homework right now — pick a target in <a href="#upNextCard"><b>Suggested for you</b></a>${plain ? ' or open Practice Questions below.' : ' or jump into Breadventure Land below.'}</p>` : '')}
-    ${testsHtml ? `<div class="subsec"><span>📅 Upcoming tests</span></div>${testsHtml}` : ''}
+    ${testsHtml ? `<div class="subsec"><span>Upcoming tests</span></div>${testsHtml}` : ''}
     ${doneBlock}
   </div>`;
+  box.onclick = e => {
+    const db = e.target.closest('.det-btn');
+    if (db) {
+      const row = db.closest('.a'), ex = row && row.querySelector('.a-extra');
+      if (ex) {
+        const open = ex.hidden;
+        ex.hidden = !open;
+        db.setAttribute('aria-expanded', open ? 'true' : 'false');
+        db.textContent = db.textContent.replace(/[▾▴]/, open ? '▴' : '▾');
+      }
+      return;
+    }
+    const mb = e.target.closest('.more-btn');
+    if (mb) {
+      const row = mb.closest('.a, .sg-todo-row');
+      if (row) row.classList.toggle('open');
+    }
+  };
 
   /* Compact "Covered in class" tucked at bottom of Progress card (closed by default; full topics collapse into clickable boxes) */
   const cv = $('covered');
