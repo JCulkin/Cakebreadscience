@@ -12,11 +12,16 @@ All content, UI, print sheets, games, and teacher/family features on **cakebread
 - **CogSciSci & SLOP (Adam Boxer):** Move novices from explicit worked models into **Shed Loads of Practice (SLOP)** — high-volume, incremental practice that builds automaticity so basic recall/rearranging does not clog working memory during multi-step AO2/AO3 exam questions.
 - **TeacherToolkit (Ross Morrison McGill) — Workload & DIRT:** Prioritise low-effort, high-impact routines. Feedback only works when students act on it (**DIRT** — Directed Improvement and Reflection Time: purple-pen/second-colour self-marking, fixing missed items, whole-class misconception review instead of unsustainable individual marking). Teach students *why* retrieval feels harder than re-reading.
 
-## 2. Diagnostic Questions, Worked Examples & Variation (Craig Barton / Mr Barton)
-- **Diagnostic distractors:** Every wrong MCQ option must diagnose a *specific* real misconception — never silly throwaway distractors. Feedback should explain *why* the misconception fails, not just state the right letter.
-- **Worked-Example Effect & Example-Problem Pairs:** Pair a fully worked model side-by-side (or immediately above) a parallel *Now you try* problem before unguided practice, fading scaffolding progressively (Sweller; Barton).
-- **Variation Theory:** When sequencing practice or calculation sets, hold most features constant and vary **one critical feature at a time** so learners notice what drives the change (*Reflect → Expect → Check → Explain*).
-- **Split-attention & Silent clarity:** Let clean visual steps speak without bloated prose; place annotations directly on diagrams/working lines rather than in a separate legend.
+## 2. Misconception → Hinge → Refutation & Diagnostic Pedagogy
+- **Misconception → Hinge → Refutation (BEST / UYSEG, Keith Taber RSC, IOP Spark, Sadler / AAAS DDMC, Dylan Wiliam):**
+  - **Check misconceptions before drafting any topic:** Before writing a new Lesson, Quiz bank slice, Flashcard set, or Printable, check our shared **`/js/exam-traps.js`** (`EXAM_TRAPS`, 142 original per-subtopic traps across all 61 sub-topics) alongside documented age 11–16 science misconceptions (BEST / UYSEG, Taber, IOP Spark) so every layer attacks the exact same traps. **Strictly original wording in this public repo** — never copy copyrighted BEST, AAAS, or Pearson items. *(Breadventure Land's `/breadventure/misconceptions.js` stays separate for RPG boss dialogue.)*
+  - **2×2 Outcome × Mechanism hinge questions (Wiliam):** On Class Slides, design mid-lesson hinge AfL checks with 4 options crossing **2 predicted outcomes × 2 causal mechanisms** (e.g. Right outcome + Right reason vs Right outcome + Wrong reason vs Wrong outcome + Wrong reason) so every wrong mini-whiteboard vote immediately diagnoses *which* misconception is in the room before moving on.
+  - **Refutation across all 4 layers:** Pair Class Slide hinge checks with matching Revision Notes `.mistake-box` refutations, Quiz diagnostic distractors + elaborative feedback, Flashcard wording guards, and Worksheet *"Spot the mistake"* tasks.
+- **Diagnostic distractors, Worked Examples & Variation (Craig Barton / Mr Barton):**
+  - **Diagnostic distractors:** Every wrong MCQ option must diagnose a *specific* real misconception — never silly throwaway distractors. Feedback must explain *why* the misconception fails, not just state the right letter.
+  - **Worked-Example Effect & Example-Problem Pairs:** Pair a fully worked model side-by-side (or immediately above) a parallel *Now you try* problem before unguided practice, fading scaffolding progressively (Sweller; Barton).
+  - **Variation Theory:** When sequencing practice or calculation sets, hold most features constant and vary **one critical feature at a time** so learners notice what drives the change (*Reflect → Expect → Check → Explain*).
+  - **Split-attention & Silent clarity:** Let clean visual steps speak without bloated prose; place annotations directly on diagrams/working lines rather than in a separate legend.
 
 ## 3. Memory, Spacing & Metacognition
 - **Testing Effect (Roediger & Karpicke; RetrievalPractice.org; The Learning Scientists):** Cold retrieval strengthens memory far more than re-reading or highlighting — even when an initial attempt is wrong and followed by clear feedback.

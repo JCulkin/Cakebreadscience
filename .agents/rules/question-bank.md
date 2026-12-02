@@ -33,7 +33,7 @@ description: The question bank (quiz/questions*.js, quiz/gens.js, js/diagrams.js
   `quiz/questions.js`; hand overrides in `LEVEL[id]`. `q.hard` must equal `lv === 3`.
 
 ## Quality rules (research-backed diagnostic MCQ design)
-- **Distractor-driven design (BEST York / Sadler DDMC / Taber RSC / IOP Spark):** Every wrong option must map to a documented student misconception, reversal, unit/formula slip, or Edexcel mark-scheme `REJECT` trap (e.g., *enzymes killed*, *particles expand*, *current used up*, *bromine discoloured*, *capillaries vasodilate*, *half the time*). Zero joke or throwaway options.
+- **Distractor-driven design (BEST York / Sadler DDMC / Taber RSC / IOP Spark):** Check `/js/exam-traps.js` (`EXAM_TRAPS`, single shared per-subtopic trap reference; `research-and-design.md` §2) before writing. Every wrong option must map to a documented student misconception, reversal, unit/formula slip, or Edexcel mark-scheme `REJECT` trap (e.g., *enzymes killed*, *particles expand*, *current used up*, *bromine discoloured*, *capillaries vasodilate*, *half the time*). Zero joke or throwaway options.
 - **Homogeneous length & parallel structure (Haladyna & Rodriguez):** Keep all 4 options grammatically parallel and closely matched in word/character count. The correct option must be strictly longest in **at most ~25%** of MCQs (never pack extra caveats into the right answer alone). Keep T/F ~50% true, and cap T/F share so new items prioritise 4-option MCQs.
 - **2×2 Outcome × Reason ("because…") hinge items (Wiliam / AAAS 2061):** For L2/L3 conceptual questions, pair 2 plausible outcomes with 2 mechanisms (`[Outcome 1] because [Reason A/B]`, `[Outcome 2] because [Reason A/B]`) to eliminate convergence cues and catch "right outcome, wrong reason".
 - **Zero test-wiseness cues:** State stems positively (bold **NOT** only when unavoidable); never use *All/None of the above*; avoid clang associations (repeating a stem keyword only in the correct option) or placing *always/never/only* solely in distractors. Explanations (`x`) must state *why* the answer works **and** briefly refute the chief trap.
@@ -42,7 +42,7 @@ description: The question bank (quiz/questions*.js, quiz/gens.js, js/diagrams.js
 - **Reported questions:** Students flag (`⚑`) → `/quiz/reports.html`; fix wording in place, never change the id.
 
 ## Checks (after every change)
-- `node tools/spec-quiz/check_bank.js quiz` → **problems 0** (it also rolls each diagram id 40 times and checks levels).
+- `node tools/spec-quiz/check_bank.js quiz` → **problems 0** (rolls each diagram id 40×, checks levels, enforces ≤26% length bias per subject, `correct <= maxWrong + 12` chars, no placeholder explanations, strict 3-option diagram allowlist, and warns on duplicate stems or `<12`-char explanations).
 - `node tools/spec/build_index.js` → commit `js/spec-index.js`.
 - Any change re-queues the question for the user's review automatically (fingerprint). If he asked for the edit on a checked question:
   `node tools/review/keep.js q <ids> --why "user asked: …"` and commit `admin/review-approved.json`.

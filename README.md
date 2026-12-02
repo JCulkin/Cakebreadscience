@@ -18,7 +18,7 @@
 | **Exam Questions & Quiz** | `quiz/` | Subject-split question bank (`questions-{bio,chem,phys}.js` — Exam Qs) + Practice, Team/Board Quick Quiz, Reports & Diagram Lab runner UIs (MAIN) |
 | **Breadventure Land** | `breadventure/` | Revision game world, adventurer gear, map & missions (mechanics & visuals only — loads questions read-only from `/quiz/`) |
 | **Topic Interactives** | `interactive/*` | Subject simulations, diagrams, `/interactive/catalog.json` & `/interactive/review/` Showcase (+ lesson `data-comp` widgets in `lessons/assets/{bio,chem}.js`) |
-| **Shared Libraries** | `js/` & `css/` | Single source of truth: `spec.js`, `diagrams.js`, `cells.js`, `diagq.js`, `cbs-ui.js`, `key-words.js`, `notes-read.js`, `firebase-config.js`, `account.js`, `auth-gate.js` |
+| **Shared Libraries** | `js/` & `css/` | Single source of truth: `spec.js`, `diagrams.js`, `cells.js`, `diagq.js`, `cbs-ui.js`, `key-words.js`, `exam-traps.js`, `notes-read.js`, `firebase-config.js`, `account.js`, `auth-gate.js` |
 | **Admin & Review** | `admin/`, `staging-review/` | Teacher console, Misconception Radar, Student approval & staging-only Review Hub |
 | **Firebase Rules Backup** | `firebase/` | Version-controlled `firestore.rules` & `database.rules.json` (404 on live; paste into Firebase Console) |
 | **Legacy Companion Site** | `Elevenstudents/` | Frozen legacy student games archive |

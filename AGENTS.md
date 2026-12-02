@@ -59,7 +59,7 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
   - **Unrequested tidy/fix:** do nothing — let it re-queue for review.
 
 ## The spec (one source)
-- `/js/spec.js` (verbatim spec; keys `B2.27`, `C1.46`, `P3.5`; sub-topics `B2e`, `C1a`, `P8b`; Topic 0 / physics `(a)` = units/skills; Maths not in `spec.js`). Shared libraries live ONCE in `/js/` (`spec.js`, `diagrams.js`, `cells.js`, `diagq.js`, `cbs-ui.js`).
+- `/js/spec.js` (verbatim spec; keys `B2.27`, `C1.46`, `P3.5`; sub-topics `B2e`, `C1a`, `P8b`; Topic 0 / physics `(a)` = units/skills; Maths not in `spec.js`). Shared libraries live ONCE in `/js/` (`spec.js`, `diagrams.js`, `cells.js`, `diagq.js`, `cbs-ui.js`, `exam-traps.js`).
 - Single Award: `/js/course.js` (`CBSCourse`: `SA`, `SA_TEXT`, `DA_ONLY`), set by admin in `users/{uid}.course = 'SA'`. Load right after `/js/diagq.js` on student pages; static text supports `data-course-sa="…"`.
 - Spec chips link to `/specifications/<subject>.html#B2.27`. Key words: `/js/key-words.js` (`KEYWORDS['B2.11'] = [[word, meaning, 'DA'?], …]`).
 - Deep links: `/quiz/practice.html` & `/breadventure/adventurer-mission.html` (`?point=|?sub=|?subs=…&n=15`), `/Flashcards/` (`?spec=|?sub=|?subs=…&t=…`), `/work/?id=…`, `/guide/?id=…`, `/admin/review.html#questions|#worksheets|#lessons|#keywords`.
