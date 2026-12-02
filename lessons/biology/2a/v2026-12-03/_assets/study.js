@@ -8,9 +8,13 @@ L.comps = L.comps || {};
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const body = document.body;
+if (!body.dataset.topic) {
+  const m = location.pathname.match(/\/lessons\/(biology|chemistry|physics)\/([^/]+)\//i);
+  if (m) body.dataset.topic = m[1].toLowerCase() + '/' + m[2];
+}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ---------- component loader (compatible with chem.js, bio.js, diagq.js) ---------- */
+/* ---------- component loader (compatible with chem.js, bio.js, phys.js, diagq.js) ---------- */
 L.initComps = function(root){
   $$('[data-comp]', root).forEach(el => {
     if(el._inited) return;
@@ -20,6 +24,30 @@ L.initComps = function(root){
       try{ f(el); }catch(e){ console.error(e); el.textContent = 'Component error: ' + e.message; }
     }
   });
+};
+
+/* ---------- generic true/false & lightbox gallery (shared across B/C/P so Physics/Chemistry never need bio.js) ---------- */
+if (!L.comps.tf) L.comps.tf = el => {
+  const items = $$('.tfi', el).map(d => ({q:d.innerHTML, a:d.dataset.a==='t', why:d.dataset.why||''}));
+  let got = 0, done = 0;
+  el.classList.add('tfbox');
+  el.innerHTML = items.map((it,i)=>`<div class="tfrow"><div class="tfq">${i+1}. ${it.q}</div><div class="tfb"><button type="button" class="btn t">True</button><button type="button" class="btn f">False</button></div><div class="tffb"></div></div>`).join('') + `<div class="tfscore"></div>`;
+  $$('.tfrow', el).forEach((r,i) => $$('button', r).forEach(b => b.onclick = () => {
+    if(r.dataset.done) return; r.dataset.done = 1; done++;
+    const ok = b.classList.contains('t') === items[i].a; if(ok) got++;
+    b.classList.add(ok ? 'right' : 'wrong');
+    $('.tffb', r).innerHTML = `<b style="color:${ok?'var(--green)':'var(--acc2)'}">${ok?'Correct':'Not quite'}: ${items[i].a?'True':'False'}.</b> ${items[i].why}`;
+    $('.tfscore', el).textContent = `${got} / ${done} correct`;
+  }));
+};
+if (!L.comps.gallery) L.comps.gallery = el => {
+  el.classList.add('gal');
+  $$('figure', el).forEach(f => f.addEventListener('click', () => {
+    const img = $('img', f), cap = $('figcaption', f);
+    const box = document.createElement('div'); box.className = 'lightbox';
+    box.innerHTML = `<img src="${img.src}" alt="${img.alt}"><div>${cap ? cap.innerHTML : ''}</div>`;
+    box.onclick = () => box.remove(); document.body.appendChild(box);
+  }));
 };
 
 /* ---------- diagram questions (diagq.js) ---------- */
@@ -61,6 +89,54 @@ L.comps.dq = el => {
   draw(el.dataset.seed ? +el.dataset.seed : undefined);
 };
 
+/* ---------- rolodex: synced or independent circular example cards ---------- */
+L.comps.rolodex = el => {
+  const cols = $$('.rcol', el), sync = el.dataset.sync === '1';
+  if(!cols.length) return;
+  let sharedCnt = null;
+  const ctl = cols.map(col => {
+    const items = $$('.ritem', col), card = $('.rcard', col), cap = $('.rcap', col), cnt = $('.rc', col), crd = $('.rcr', col);
+    let i = 0, busy = 0;
+    const paint = () => {
+      items.forEach((x, j) => x.classList.toggle('on', j === i));
+      if(cap) cap.innerHTML = items[i].dataset.cap || '';
+      if(crd) crd.innerHTML = items[i].dataset.cr || '';
+      if(cnt) cnt.textContent = (i + 1) + ' / ' + items.length;
+      if(sharedCnt && col === cols[0]) sharedCnt.textContent = (i + 1) + ' / ' + items.length;
+    };
+    const go = d => {
+      if(busy || !items.length) return;
+      busy = 1;
+      card.classList.remove('fu', 'fd');
+      void card.offsetWidth;
+      card.classList.add(d > 0 ? 'fd' : 'fu');
+      setTimeout(() => { i = (i + d + items.length) % items.length; paint(); }, 140);
+      setTimeout(() => { busy = 0; }, 300);
+    };
+    paint();
+    return { col, card, go, len: items.length };
+  });
+  const trigger = (c, d) => { if(sync) ctl.forEach(x => x.go(d)); else c.go(d); };
+  ctl.forEach(c => {
+    const stop = (e, d) => { e.preventDefault(); e.stopPropagation(); trigger(c, d); };
+    const rn = $('.rn', c.col), rp = $('.rp', c.col);
+    if(rn) rn.onclick = e => stop(e, 1);
+    if(rp) rp.onclick = e => stop(e, -1);
+    c.card.onclick = e => stop(e, 1);
+    c.card.addEventListener('wheel', e => { if(Math.abs(e.deltaY) < 3) return; stop(e, e.deltaY > 0 ? 1 : -1); }, {passive:false});
+  });
+  if(sync){
+    el.classList.add('rolo-synced');
+    const bar = document.createElement('div');
+    bar.className = 'rolo-sync-bar';
+    bar.innerHTML = `<button type="button" class="prev">◀ Prev</button><span class="rolo-cnt">1 / ${ctl[0].len}</span><button type="button" class="next">Next ▶</button>`;
+    sharedCnt = $('.rolo-cnt', bar);
+    $('.prev', bar).onclick = () => trigger(ctl[0], -1);
+    $('.next', bar).onclick = () => trigger(ctl[0], 1);
+    el.insertAdjacentElement('afterend', bar);
+  }
+};
+
 /* ---------- progress persistence ---------- */
 const topicKey = 'cbs.study.' + (body.dataset.topic || location.pathname);
 function loadState(){
@@ -90,7 +166,12 @@ function buildNav(){
   nav.setAttribute('aria-label', 'Lesson steps');
   nav.innerHTML = `<div class="study-nav-in">
     <div class="step-pills" id="stepPills">
-      ${steps.map((s,i) => `<button type="button" class="step-pill${s.classList.contains('da-only')?' da-only':''}" data-i="${i}"><span class="sn">${i+1}</span><span>${esc(stepTitle(s))}</span></button>`).join('')}
+      ${steps.map((s,i) => {
+        const isDa = s.classList.contains('da-only');
+        const t = stepTitle(s);
+        const daTag = isDa && !/\(DA\)/i.test(t) ? '<span class="pill-da">DA</span>' : '';
+        return `<button type="button" class="step-pill${isDa?' da-only':''}" data-i="${i}"><span class="sn">${i+1}</span><span>${esc(t)}</span>${daTag}</button>`;
+      }).join('')}
     </div>
     <button type="button" class="ctrl-btn" id="btnMode" title="Switch between one step at a time and all on one page">All on one page</button>
   </div>
@@ -106,12 +187,19 @@ function buildNav(){
     return (j >= 0 && j < steps.length) ? j : -1;
   };
 
-  // Add step kickers + prev/next footers inside each step
+  // Add step kickers + top DA banner on whole-page DA steps + prev/next footers
   steps.forEach((sec, i) => {
     const k = document.createElement('div');
     k.className = 'step-kicker';
     k.textContent = `Step ${i+1} of ${steps.length}`;
     sec.insertBefore(k, sec.firstChild);
+
+    if(sec.classList.contains('da-only') && !$('.da-step-banner', sec)){
+      const banner = document.createElement('div');
+      banner.className = 'da-step-banner';
+      banner.innerHTML = `<span class="tag-pill da">Double Award only</span><span>This whole page is Double Award only — Single Award students skip it automatically.</span>`;
+      sec.insertBefore(banner, sec.firstChild);
+    }
 
     const prevTitle = i > 0 ? stepTitle(steps[i-1]) : '';
     const nextTitle = i < steps.length - 1 ? stepTitle(steps[i+1]) : '';
@@ -147,10 +235,14 @@ function buildNav(){
 function refreshNav(){
   if(!steps.length) return;
   const all = body.classList.contains('mode-all');
-  const doneCount = steps.filter(s => state.done[s.id]).length;
+  const hideDa = body.classList.contains('hide-da');
+  const vis = steps.map((s, i) => ({ s, i })).filter(x => !(hideDa && x.s.classList.contains('da-only')));
+  const visPos = new Map(vis.map((x, pos) => [x.i, pos + 1]));
+  const doneCount = vis.filter(x => state.done[x.s.id]).length;
+  const curVisPos = visPos.get(curIdx) || 1;
   const pct = all
-    ? Math.round((doneCount / steps.length) * 100)
-    : Math.round(((curIdx + 1) / steps.length) * 100);
+    ? Math.round((doneCount / Math.max(1, vis.length)) * 100)
+    : Math.round((curVisPos / Math.max(1, vis.length)) * 100);
   const pf = $('#progFill'); if(pf) pf.style.width = pct + '%';
   const spec = $('details.specbox');
   if(spec) spec.hidden = !all && curIdx > 0;
@@ -160,13 +252,17 @@ function refreshNav(){
     const active = i === curIdx && !all;
     p.classList.toggle('active', active);
     p.classList.toggle('done', isDone);
-    $('.sn', p).textContent = isDone ? '✓' : (i + 1);
+    $('.sn', p).textContent = isDone ? '✓' : (visPos.get(i) || (i + 1));
     if(active) p.scrollIntoView({inline:'nearest', block:'nearest'});
   });
 }
 
 function goTo(i, scroll){
   if(i < 0 || i >= steps.length) return;
+  if(body.classList.contains('hide-da') && steps[i].classList.contains('da-only')){
+    const fallback = steps.findIndex((s, j) => j > i && !s.classList.contains('da-only'));
+    i = fallback >= 0 ? fallback : Math.max(0, steps.findIndex(s => !s.classList.contains('da-only')));
+  }
   curIdx = i;
   steps.forEach((s, j) => s.classList.toggle('cur', j === curIdx));
   refreshNav();
@@ -198,19 +294,31 @@ function markStepDone(sec){
 function initMicroChecks(){
   $$('.micro-check').forEach(box => {
     const sec = box.closest('section.step');
-    const items = $$('.mq, .flip-q, [data-comp="dq"]', box);
-    const total = items.length;
+    const allItems = $$('.mq, .flip-q, [data-comp="dq"]', box);
     const badge = $('.micro-badge', box);
 
+    const activeItems = () => {
+      const hideDa = body.classList.contains('hide-da');
+      return allItems.filter(it => {
+        if (!it.isConnected) return false;
+        if (hideDa && (it.classList.contains('da-only') || it.closest('.da-only, .da-block') || it.style.display === 'none')) return false;
+        return true;
+      });
+    };
+
     const checkDone = () => {
-      const answered = items.filter(it => it.dataset.answered === '1' || it.classList.contains('done')).length;
+      const vis = activeItems();
+      const total = vis.length;
+      const answered = vis.filter(it => it.dataset.answered === '1' || it.classList.contains('done')).length;
+      box.hidden = total === 0;
       if(badge){
         if(answered >= total && total > 0){
           badge.textContent = '✓ Checked';
           badge.classList.add('done');
           markStepDone(sec);
-        } else {
+        } else if(total > 0){
           badge.textContent = `${answered} / ${total} done`;
+          badge.classList.remove('done');
         }
       }
     };
@@ -256,29 +364,40 @@ function initMicroChecks(){
     });
 
     box.addEventListener('micro-answered', checkDone);
+    document.addEventListener('cbs-course-applied', checkDone);
+    const initTotal = activeItems().length;
     if(sec && state.done[sec.id] && badge){
       badge.textContent = '✓ Checked';
       badge.classList.add('done');
-    } else if(badge && total > 0){
-      badge.textContent = `0 / ${total} done`;
+    } else if(badge && initTotal > 0){
+      badge.textContent = `0 / ${initTotal} done`;
     }
   });
 }
 
-/* ---------- End-of-topic test (#check from #qsrc) ---------- */
+/* ---------- End-of-topic test (#check from #qsrc, Single-Award aware) ---------- */
+let lastTestSa = null;
 function initEndTest(){
   const src = $('#qsrc'), out = $('#qs');
   if(!src || !out) return;
-  const qList = $$('.q', src).map(q => ({
-    type: q.dataset.type,
-    a: +q.dataset.a,
-    m: +q.dataset.m || 1,
-    why: q.dataset.why || '',
-    q: $('p', q).innerHTML,
-    o: $$('ol li', q).map(li => li.innerHTML),
-    ms: $$('ul li', q).map(li => li.innerHTML),
-    tip: ($('.tip', q) || {}).innerHTML
-  }));
+  const hideDa = body.classList.contains('hide-da');
+  if(lastTestSa === hideDa && out.children.length) return;
+  lastTestSa = hideDa;
+  out.innerHTML = '';
+
+  const qList = $$('.q', src)
+    .filter(q => !(hideDa && (q.dataset.da === '1' || q.classList.contains('da-only'))))
+    .map(q => ({
+      type: q.dataset.type,
+      a: +q.dataset.a,
+      m: +q.dataset.m || 1,
+      why: q.dataset.why || '',
+      q: $('p', q).innerHTML,
+      o: $$('ol li', q).map(li => li.innerHTML),
+      ms: $$('ul li', q).map(li => li.innerHTML),
+      tip: ($('.tip', q) || {}).innerHTML
+    }));
+  if(!qList.length) return;
   const mcTotal = qList.filter(x => x.type === 'mc').length;
   let got = 0, tried = 0;
 
@@ -376,6 +495,9 @@ function initEndTest(){
   // For the first question if it's long-answer, show its Next button immediately
   if(qList.length > 1 && qList[0].type !== 'mc') syncReveal();
 }
+document.addEventListener('cbs-course-applied', () => {
+  if(lastTestSa !== null && lastTestSa !== body.classList.contains('hide-da')) initEndTest();
+});
 
 /* ---------- Single Award auto-filter (/js/course.js) ---------- */
 function applyCourse(){
@@ -399,6 +521,8 @@ function applyCourse(){
     const pillSn = $(`.step-pill[data-i="${x.i}"] .sn`);
     if(pillSn) pillSn.textContent = String(pos + 1);
   });
+  if(sa && steps[curIdx] && steps[curIdx].classList.contains('da-only')) goTo(curIdx, false);
+  else refreshNav();
   $$('.kw-box').forEach(box => { box.hidden = sa && $$('.kw-row:not(.da-only)', box).length === 0; });
   if(sa && window.CBSCourse && CBSCourse.SA){
     const sub = (body.className.match(/subj-(\w+)/) || [])[1];
@@ -425,6 +549,8 @@ function applyCourse(){
       });
     }
   }
+  if(lastTestSa !== null && lastTestSa !== sa) initEndTest();
+  document.dispatchEvent(new CustomEvent('cbs-course-applied', {detail:{sa}}));
 }
 function initCourse(){
   applyCourse();
@@ -571,6 +697,16 @@ function initPractiseLinks(){
     `<div class="practise"><h3>Practise by spec point</h3><div>${pts.map(p => `<a href="/quiz/practice.html?point=${letter}${p}">📝 ${letter}${p}</a>`).join('')}</div></div>`);
 }
 
+/* ---------- manual "Mark revision notes as read" completion card (/js/notes-read.js) ---------- */
+function initNotesRead(){
+  const topic = body.dataset.topic || location.pathname;
+  if(window.CBSNotesRead){ CBSNotesRead.mountLessonCard(topic); return; }
+  const s = document.createElement('script');
+  s.src = '/js/notes-read.js';
+  s.onload = () => { if(window.CBSNotesRead) CBSNotesRead.mountLessonCard(topic); };
+  (document.head || document.documentElement).appendChild(s);
+}
+
 /* ---------- boot ---------- */
 initSpecLinks();
 buildNav();
@@ -580,6 +716,7 @@ initEndTest();
 initPractiseLinks();
 initKeyWords();
 initSiteResources();
+initNotesRead();
 L.initComps(document);
 if (!window.CBSTour) { const ts = document.createElement('script'); ts.src = '/js/tour.js'; (document.head || document.documentElement).appendChild(ts); }
 
@@ -593,13 +730,4 @@ window.addEventListener('hashchange', () => {
   const idx = steps.findIndex(s => s.id === nh);
   if(idx >= 0 && idx !== curIdx) goTo(idx, true);
 });
-})();
-
-/* manual Revision Notes completion tick (/js/notes-read.js) */
-(function(){
-  const topic = (document.body && document.body.dataset && document.body.dataset.topic) || location.pathname;
-  if (window.CBSNotesRead) { CBSNotesRead.mountLessonCard(topic); return; }
-  const s = document.createElement('script'); s.src = '/js/notes-read.js';
-  s.onload = () => { if (window.CBSNotesRead) CBSNotesRead.mountLessonCard(topic); };
-  (document.head || document.documentElement).appendChild(s);
 })();

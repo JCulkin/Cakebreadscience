@@ -18,6 +18,12 @@
   --blueL:#e8f2fc;
   --purple:#5e2d8c;
   --purpleL:#f2eaf9;
+  --vec-force:#dc2626;
+  --vec-vel:#1d4ed8;
+  --vec-acc:#7c3aed;
+  --vec-current:#b45309;
+  --vec-field:#0f766e;
+  --vec-ray:#ea580c;
 }
 body.subj-biology{--acc:#1d6b2f;--acc2:#2e9a46;--accL:#e3f4e8;--accHi:#5fd37a}
 body.subj-physics{--acc:#a85d00;--acc2:#d08000;--accL:#fdf0dc;--accHi:#ffb74d}
@@ -273,9 +279,26 @@ ul.pts li,ol.pts li{margin:5px 0}
 .tag-pill.beyond{background:var(--purple);color:#fff}
 
 .da-block{
-  position:relative;border:2px dashed #5d6d7e;border-radius:8px;
-  padding:14px 16px;margin:16px 0;background:#f8fafc;
+  position:relative;border:2px solid #334155;border-left:8px solid #2c3e50;border-radius:10px;
+  padding:16px 18px;margin:18px 0;background:#f4f7fa;
+  box-shadow:inset 0 0 0 1px rgba(44,62,80,.06);
 }
+.da-block > .tag-pill.da:first-child{
+  display:inline-block;margin-bottom:6px;padding:4px 10px;font-size:12px;letter-spacing:.9px;
+}
+.da-block > :last-child{margin-bottom:0}
+.da-step-banner{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
+  background:#edf2f7;border:2px solid #2c3e50;border-left:8px solid #2c3e50;
+  border-radius:8px;padding:9px 12px;margin:-4px 0 14px;
+  font:600 14px/1.35 'Barlow',Arial,sans-serif;color:#1e293b;
+}
+.da-step-banner .tag-pill.da{flex:none;font-size:11.5px;padding:3px 8px}
+.step-pill .pill-da{
+  display:inline-block;padding:1px 5px;border-radius:4px;
+  background:#2c3e50;color:#fff;font-size:10px;font-weight:800;letter-spacing:.5px;
+}
+.step-pill.active .pill-da{background:rgba(255,255,255,.24);color:#fff}
 .beyond-block{
   border:2px solid var(--purple);border-radius:8px;
   padding:12px 16px;margin:16px 0;background:var(--purpleL);
@@ -287,6 +310,7 @@ body.hide-beyond .beyond-only,body.hide-beyond .beyond-block{display:none!import
 /* ---------- layout grids, cards, figures, tables ---------- */
 .card{background:#faf8f3;border:2px solid var(--ink);border-radius:8px;padding:14px}
 .grid2{display:grid;gap:14px;margin:14px 0}
+.grid2 > *,.grid3 > *{min-width:0}
 @media(min-width:680px){.grid2{grid-template-columns:1fr 1fr}}
 .grid3{display:grid;gap:14px;margin:14px 0}
 @media(min-width:740px){.grid3{grid-template-columns:repeat(3,1fr)}}
@@ -302,19 +326,84 @@ figure.pic img{
   width:auto;height:auto;border-radius:4px;
 }
 figure.pic svg{width:100%;height:auto;display:block}
+figure.pic video{display:block;margin:0 auto;max-width:100%;height:auto;border-radius:4px}
+canvas.particles,.card canvas,.tool canvas,[data-comp] canvas{max-width:100%;height:auto;display:block}
 figure.pic.cover img{width:100%;height:200px;object-fit:cover;max-height:none}
 figcaption,.cap{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.38}
 figure.pic figcaption{margin-top:10px;padding-top:8px;border-top:1px solid #ece6d8;color:#333;font-weight:600}
 
 /* colour-coded equations & fractions (Bio 2f, Phys 8, etc.) */
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;text-align:center;margin:0 4px;gap:5px}
-.frac b{display:flex;justify-content:center;align-items:center;width:100%}
-.frac b:first-child{border-bottom:3px solid #111;padding:0 6px 5px}
-.frac b:last-child{padding:2px 6px 0}
+.frac > b,.frac > i,.frac > span{display:flex;justify-content:center;align-items:center;width:100%;font-style:normal;font-weight:700}
+.frac > :first-child{border-bottom:3px solid #111;padding:0 6px 5px}
+.frac > :last-child{padding:2px 6px 0}
 .eqn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0;font:800 18px 'Barlow',Arial,sans-serif}
 .eqn .term{display:inline-block;padding:5px 11px;border:3px solid var(--c);color:var(--c);background:#fff;border-radius:8px;line-height:1.12}
 .eqn .op{font-size:1.15em;color:#111;font-weight:900}
 .eqn .arr{font-size:1.35em;font-weight:900;color:#111;margin:0 4px;line-height:1}
+
+/* clean single-box mobile-friendly chemical / word equation card */
+.eqn-box{
+  background:#f3faf4;border:2.5px solid var(--acc);border-radius:12px;
+  padding:16px 18px;margin:14px 0 18px;text-align:center;
+}
+.eqn-box.sym{background:#f5f8fc;border-color:var(--blue)}
+.eqn-box-tag{
+  display:inline-block;margin-bottom:8px;padding:2px 9px;border-radius:999px;
+  background:var(--acc);color:#fff;
+  font:800 11.5px/1.3 'Barlow',Arial,sans-serif;letter-spacing:.9px;text-transform:uppercase;
+}
+.eqn-box.sym .eqn-box-tag{background:var(--blue)}
+.eqn-box-main{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;
+  font:800 22px/1.35 'Barlow',Arial,sans-serif;color:#111;letter-spacing:-.1px;
+}
+.eqn-box-main .eqn-side{display:inline-block}
+.eqn-box-main .eqn-arr{
+  display:inline-block;color:var(--acc);font-weight:900;font-size:1.18em;line-height:1;
+}
+.eqn-box.sym .eqn-box-main .eqn-arr{color:var(--blue)}
+.eqn-box-sub{
+  margin-top:8px;font:700 15px/1.35 'Barlow',Arial,sans-serif;color:#444;
+}
+/* physics / chemistry formula cards — matches Class Slides (.eq-card.learn green / .eq-card.given blue) */
+.eq-card{
+  border-radius:12px;padding:16px 20px;margin:14px 0;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  font-family:'Barlow',Arial,sans-serif;
+}
+.eq-card.learn{background:#f2fcf3;border:3.5px solid #00a800}
+.eq-card.given{background:#f0f4ff;border:3.5px solid #0018c8}
+.eq-card .eq-tag{
+  display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;
+  font:800 11.5px/1.35 'Barlow',Arial,sans-serif;letter-spacing:.8px;text-transform:uppercase;
+}
+.eq-card.learn .eq-tag{background:#008a00}
+.eq-card.given .eq-tag{background:#0018c8}
+.eq-card .eq-words{
+  font-size:18px;font-weight:700;line-height:1.25;color:#111;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+}
+.eq-card .eq-sym{
+  font-size:30px;font-weight:900;line-height:1.12;color:#111;
+  display:flex;align-items:center;justify-content:center;gap:8px;margin-top:2px;
+}
+.eq-card .eq-sym i,.eq-card .eq-words i{font-style:italic;padding-right:2px}
+.eq-card .eq-stack{display:inline-flex;flex-direction:column;line-height:1.08;font-size:.86em;text-align:center;vertical-align:middle}
+.eq-card .eq-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;text-align:center;margin:0 3px}
+.eq-card .eq-frac > span:first-child{border-bottom:2.5px solid #111;padding:0 8px 3px}
+.eq-card .eq-frac > span:last-child{padding:3px 8px 0}
+.eq-card .eq-sym .eq-frac > span:first-child{border-bottom-width:3px;padding:0 10px 3px}
+@media(max-width:480px){
+  .eqn{font-size:15px;gap:6px}
+  .eqn .term{padding:4px 8px}
+  .eqn-box{padding:14px 12px}
+  .eqn-box-main{flex-direction:column;gap:4px;font-size:19px}
+  .eqn-box-main .eqn-arr{transform:rotate(90deg);font-size:1.25em;margin:2px 0}
+  .eq-card{padding:14px 12px}
+  .eq-card .eq-words{font-size:16px}
+  .eq-card .eq-sym{font-size:26px}
+}
 
 /* comparison checkmarks, structure badges & aerobic/anaerobic tinting */
 table.cmpcell td.yes,table.cmpcell td.no{text-align:center;font-weight:900;font-size:18px}
@@ -555,6 +644,105 @@ body.mode-all .step-foot{display:none}
 .ep-ex .ep-h{color:var(--green)}.ep-try .ep-h{color:#a85d00}
 .ep-pair .ep-chg{background:#fef08a;padding:0 5px;border-radius:4px;font-weight:700}
 
+/* ---------- Physics Worked Calculation Steps, Equation Vars & Practical Blueprint ---------- */
+.calc-q{border-left:6px solid var(--acc);padding:4px 0 4px 14px;font:700 16.5px/1.38 'Barlow',Arial,sans-serif;color:#111;margin:10px 0 12px}
+.calc-steps{display:flex;flex-direction:column;gap:9px;margin:10px 0}
+.calc-step{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font:600 16px/1.4 'Barlow',Arial,sans-serif;color:#111}
+.calc-lbl{flex:none;min-width:132px;font:800 13.5px/1.2 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--sc,var(--acc))}
+.calc-final{border-left:6px solid var(--green);padding:5px 0 5px 12px;font:800 18px/1.3 'Barlow',Arial,sans-serif;color:var(--green);margin-top:4px}
+.eq-vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px;margin:10px 0 14px}
+.eq-vars > div{border-left:4px solid var(--vc,var(--acc));padding:2px 0 2px 10px;font-size:14.5px;line-height:1.38;color:#222}
+.prac-vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin:12px 0}
+.prac-vars > div{background:#fff;border:1.8px solid #d5cfc0;border-top:5px solid var(--pc,var(--acc));border-radius:8px;padding:10px 12px;font-size:14.5px;line-height:1.4}
+.prac-vars > div b{display:block;font:800 12.5px/1.2 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:var(--pc,var(--acc));margin-bottom:3px}
+
+/* ---------- Graduated Kingdom, Molecule, Lattice & Derivation Layouts (Bio 1a, Chem 1f/1g) ---------- */
+.kg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:10px 0 18px}
+@media(max-width:860px){.kg-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.kg-grid{grid-template-columns:1fr}}
+.kg-card{background:#fff;border:1.8px solid #d9d3c5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.kg-card img,.kg-card .kg-svg{width:100%;height:136px;object-fit:cover;display:block;border-bottom:1.5px solid #e7e1d5;background:#f4f1ea}
+.kg-card .kg-svg{object-fit:initial;background:#fff}
+.kg-body{padding:9px 11px 11px;font-size:14px;line-height:1.42;color:#222;flex:1}
+.kg-tag{display:inline-block;font:800 11px/1 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.45px;padding:3px 7px;border-radius:6px;margin-bottom:6px}
+.kg-tag.ani{background:#fff1e0;color:#9a4408}
+.kg-tag.pla{background:#e7f5ea;color:#1b5e20}
+.kg-tag.fun{background:#f3e8f6;color:#6a1b7a}
+.kg-tag.bac{background:#e3f2fd;color:#0d47a1}
+.kg-body b{color:#111}
+.proc-head{display:flex;align-items:baseline;gap:10px;margin:20px 0 6px;padding-bottom:5px;border-bottom:2px solid #e6e0d2}
+.proc-head:first-of-type{margin-top:12px}
+.proc-letter{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--acc);color:#fff;font:900 18px/1 'Barlow Condensed',Arial,sans-serif;flex:none}
+.proc-head h3{margin:0;font-size:20px}
+.proc-def{margin:4px 0 8px;color:#333;font-size:15.5px}
+
+.ci-nlist{display:flex;flex-direction:column;gap:12px;margin:12px 0 18px}
+.ci-nrow{display:grid;grid-template-columns:1fr 310px;align-items:center;gap:14px;border-left:6px solid var(--acc);padding:8px 12px 8px 14px;background:#fff;border-radius:0 10px 10px 0;box-shadow:0 1px 0 rgba(17,17,17,.08)}
+.ci-nrow.pos{border-left-color:#1565c0}
+.ci-nrow.g2{border-left-color:#1b5e20}
+.ci-nrow.g3{border-left-color:#6a1b9a}
+.ci-neq{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:800 18px/1.2 'Barlow',Arial,sans-serif;color:#111}
+.ci-nop{font:800 13px/1 'Barlow',Arial,sans-serif;padding:4px 9px;border-radius:999px;background:#fee2e2;color:#b91c1c;white-space:nowrap}
+.ci-nrow.pos .ci-nop{background:#dbeafe;color:#1d4ed8}
+.ci-nrow.g2 .ci-nop{background:#dcfce7;color:#15803d}
+.ci-nrow.g3 .ci-nop{background:#f3e8ff;color:#6b21a8}
+.ci-nres{color:var(--acc)}
+.ci-nrow.pos .ci-nres{color:#1565c0}
+.ci-nrow.g2 .ci-nres{color:#1b5e20}
+.ci-nrow.g3 .ci-nres{color:#6a1b9a}
+.ci-nsub{font-size:14px;color:#475569;margin-top:4px;line-height:1.35}
+.ci-nsvg{width:100%;height:auto;max-height:96px;display:block}
+.pt-rules{display:flex;flex-direction:column;gap:12px}
+.pt-rule{border-left:5px solid #111;padding:2px 0 2px 12px}
+.pt-rule h4{margin:0 0 3px;font:900 16px/1.15 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#111}
+.pt-rule p{margin:0;font-size:14.5px;line-height:1.4;color:#222}
+.mn-card{display:flex;flex-direction:column;gap:10px}
+.mn-card img{width:100%;max-height:210px;object-fit:contain;border-radius:10px;display:block;margin:0 auto}
+.mn-lines{display:flex;flex-direction:column;gap:7px}
+.mn-line{display:flex;align-items:baseline;gap:8px;border-left:4px solid var(--acc);padding:2px 0 2px 9px;font-size:14.5px;line-height:1.35}
+.mn-line.c2{border-left-color:#1565c0}
+.mn-line.c3{border-left-color:#6a1b9a}
+.mn-line b.chg{font:900 17px/1 'Barlow Condensed',Arial Narrow,sans-serif;min-width:24px;color:var(--acc)}
+.mn-line.c2 b.chg{color:#1565c0}
+.mn-line.c3 b.chg{color:#6a1b9a}
+.mn-alt{margin-top:4px;font-size:13.5px;color:#475569}
+.mn-alt summary{cursor:pointer;font-weight:700;color:#1565c0}
+.ion-branch-desk{width:100%;max-height:84px;display:none;margin:0}
+.ion-branch-mob{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 6px}
+.ion-branch-mob .ib-pill{font:900 13.5px/1.1 'Barlow',Arial,sans-serif;padding:5px 12px;border-radius:999px;border:2px solid #1b5e20;background:#e8f5e9;color:#1b5e20;letter-spacing:.01em}
+.ion-branch-mob.an .ib-pill{border-color:#c8001e;background:#fde8eb;color:#c8001e}
+.ion-branch-mob .ib-arr{font:900 18px/1 'Barlow',Arial,sans-serif;color:#1b5e20}
+.ion-branch-mob.an .ib-arr{color:#c8001e}
+.ion-branch-col{display:flex;flex-direction:column}
+.ion-branch-col > .card{flex:1}
+@media (min-width:680px){.ion-branch-desk{display:block}.ion-branch-mob{display:none}}
+@media (max-width:680px){.ci-nrow{grid-template-columns:1fr}.ci-nsvg{max-height:110px}}
+
+.eq-inline{background:#eef7f0;border:2px solid #1b5e20;border-left:7px solid #1b5e20;border-radius:10px;padding:12px 16px;margin:12px 0;font:700 17px/1.35 'Barlow',Arial,sans-serif;color:#111;text-align:center}
+.eq-inline span{color:#b45309;font-weight:900}
+.mol-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:10px 0 14px}
+@media(max-width:760px){.mol-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:460px){.mol-grid{grid-template-columns:repeat(2,1fr)}}
+.mol-card{background:#fff;border:1.6px solid #ddd6c8;border-radius:10px;overflow:hidden;text-align:center}
+.mol-card svg{width:100%;height:84px;display:block;background:#fcfbf8}
+.mol-lbl{padding:6px 6px 8px;font:700 13.5px/1.25 'Barlow',Arial,sans-serif;color:#111;border-top:1px solid #ece6da}
+.mol-lbl span{display:block;font-weight:600;font-size:12.5px;color:#555;margin-top:1px}
+.giant-grid,.allo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 16px}
+@media(max-width:780px){.giant-grid,.allo-grid{grid-template-columns:1fr}}
+.giant-card{background:#fff;border:1.8px solid #d9d3c5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.giant-card img{width:100%;height:146px;object-fit:cover;display:block;border-bottom:1.5px solid #e7e1d5;background:#111}
+.giant-body{padding:10px 12px 12px;font-size:14.2px;line-height:1.42;color:#222;flex:1}
+.mp-pill{display:inline-block;font:800 11px/1 'Barlow',Arial,sans-serif;padding:3px 7px;border-radius:6px;background:#fee2e2;color:#991b1b;margin-left:6px;vertical-align:1px}
+.allo-card{background:#fff;border:1.8px solid #d9d3c5;border-top:5px solid var(--acc);border-radius:12px;padding:12px 13px;font-size:14.2px;line-height:1.42;display:flex;flex-direction:column;gap:7px}
+.allo-card.gr{border-top-color:#334155}
+.allo-card.c60{border-top-color:#0369a1}
+.allo-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.allo-top h4{margin:0;font-size:18px;font-family:'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.3px;color:#111}
+.allo-badge{font:800 11px/1 'Barlow',Arial,sans-serif;padding:3px 7px;border-radius:999px;background:#f1f5f9;color:#1e293b;border:1px solid #cbd5e1}
+.allo-card ul{margin:0;padding-left:17px}
+.allo-card li{margin:4px 0}
+.allo-use{margin-top:auto;padding-top:7px;border-top:1px dashed #e2dcd0;font-size:13.2px;color:#475569}
+
 /* ---------- Big microscope photo grids (Bio 2b unicellular vs multicellular) ---------- */
 .cell-photo-grid{
   display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 18px;
@@ -685,6 +873,95 @@ body.mode-all .step-foot{display:none}
 }
 .sr-meta b{color:#111}
 .sr-credit{margin-top:4px;font-size:12px;color:#666}
+
+/* ---------- Circular multi-column Rolodex (synced or independent, from Class Slides) ---------- */
+.rolo-wrap{
+  background:#faf8f3;border:2px solid var(--ink);border-radius:12px;
+  padding:14px 12px 12px;margin:14px 0;overflow:hidden;
+}
+.rolo-hint{
+  text-align:center;font:600 13.5px/1.3 'Barlow',Arial,sans-serif;
+  color:var(--muted);margin-bottom:10px;
+}
+.rolo{
+  --d:138px;
+  display:flex;align-items:flex-start;justify-content:center;gap:8px;
+  margin:6px 0 4px;flex-wrap:nowrap;
+}
+.rolo .rcol{
+  flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;
+  min-width:0;position:relative;
+}
+.rolo .rarrow{
+  align-self:flex-start;flex:0 0 auto;
+  margin-top:calc(var(--d) / 2 - .55em);
+  font:900 clamp(24px,5vw,44px)/1 'Barlow',sans-serif;color:#111;
+}
+.rolo .rcard{
+  position:relative;width:var(--d);height:var(--d);cursor:pointer;
+  perspective:600px;margin-bottom:10px;
+}
+.rolo .rcard::before,.rolo .rcard::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:calc(var(--d) * .045) solid var(--c);background:#fff;opacity:.45;
+  transform:translate(calc(var(--d) * .035),calc(var(--d) * .035));
+}
+.rolo .rcard::after{opacity:.25;transform:translate(calc(var(--d) * .07),calc(var(--d) * .07))}
+.rolo .rface{
+  position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fff;
+  border:calc(var(--d) * .05) solid var(--c);z-index:1;
+  box-shadow:0 4px 10px rgba(0,0,0,.16);
+}
+.rolo .rcard.fd .rface{animation:rflipd .28s ease}
+.rolo .rcard.fu .rface{animation:rflipu .28s ease}
+@keyframes rflipd{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+@keyframes rflipu{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.rolo .ritem{display:none;position:absolute;inset:0}
+.rolo .ritem.on{display:block}
+.rolo .ritem>img{width:100%;height:100%;object-fit:cover;display:block}
+.rolo .ritem>svg{width:100%;height:100%;display:block;padding:6%;box-sizing:border-box}
+.rolo .rname{
+  font:900 clamp(14px,3.2vw,22px)/1.05 'Barlow Condensed',Arial Narrow,sans-serif;
+  text-transform:uppercase;letter-spacing:.4px;color:var(--c);margin-top:4px;
+}
+.rolo .rcap{
+  font:600 clamp(12px,2.7vw,14.5px)/1.25 'Barlow',sans-serif;
+  color:#222;min-height:2.6em;margin-top:4px;
+}
+.rolo .rcr{font:400 11px/1.2 'Barlow',sans-serif;color:#888;min-height:1.2em}
+.rolo .rnav{display:flex;align-items:center;gap:6px;margin-top:4px}
+.rolo .rnav button{
+  font:900 14px 'Barlow',sans-serif;border:2px solid var(--c);background:#fff;color:var(--c);
+  border-radius:6px;padding:2px 9px;cursor:pointer;line-height:1.3;
+}
+.rolo .rc{font:700 13px 'Barlow',sans-serif;color:#555;min-width:2.8em}
+.rolo.rolo-synced .rnav{display:none}
+.rolo-sync-bar{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  margin-top:10px;padding-top:10px;border-top:1.5px solid #e2ddd0;
+}
+.rolo-sync-bar button{
+  font:800 14px/1.2 'Barlow',Arial,sans-serif;
+  padding:8px 16px;border-radius:8px;border:2px solid var(--ink);
+  background:#fff;color:var(--ink);cursor:pointer;
+  box-shadow:0 2px 0 var(--ink);transition:transform .1s,filter .12s;
+}
+.rolo-sync-bar button.next{background:var(--acc);color:#fff;border-color:var(--ink)}
+.rolo-sync-bar button:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.rolo-sync-bar button:active{transform:translateY(1px);box-shadow:none}
+.rolo-sync-bar .rolo-cnt{
+  font:800 13.5px/1.2 'Barlow',Arial,sans-serif;
+  padding:4px 11px;border-radius:999px;background:var(--ink);color:#fff;
+  min-width:52px;text-align:center;
+}
+@media(max-width:560px){
+  .rolo-wrap{padding:12px 8px 10px}
+  .rolo{--d:80px;gap:5px}
+  .rolo .rcard{margin-bottom:8px}
+  .rolo .rarrow{font-size:20px;margin-top:30px}
+  .rolo-sync-bar{gap:8px;flex-wrap:nowrap}
+  .rolo-sync-bar button{padding:7px 14px;font-size:14px}
+}
 
 /* ---------- print: always print all steps cleanly ---------- */
 @media print{
