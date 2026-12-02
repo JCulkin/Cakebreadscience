@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+#### Added
+- **Living Cell Explorer (`/interactive/living-cell/`) & Respiration Lab (`/interactive/respiration-lab/`) approved live (`interactive/{living-cell,respiration-lab,catalog.json,review/index.html}`, `index.html`, `img/icons/game-{living-cell,respiration}.svg`, `sitemap.xml`, `test.html`, `staging-review/site-changes.json`, `js/spec-index.js`):** promoted both Biology interactives to live status (dropping `noindex`, adding homepage links/icons, sitemap entries, and spec-index links): zoomable 4-kingdom Living Cell Explorer with KS3/IGCSE/Detail tiers (strictly Edexcel IGCSE Double Award labels), realistic relative organelle sizes + dynamic `µm` scale bar, selective membrane & organelle compartmentalisation, and 30–2,500 molecule density slider; plus minimal-text atom-conserving Respiration Lab comparing Aerobic (mitochondrion, 32 ATP) vs Anaerobic Animal (cytoplasm, 2 lactic acid, 2 ATP) and Yeast (cytoplasm, 2 ethanol + 2 CO₂, 2 ATP). Also retired unused `W-05 kingdom-explorer` from `lessons/assets/bio.js`.
+
 ---
 
 ## [6.1.0] - 2026-12-02 — Clean Folder Restructure, 12/12 Checked Lessons, Diagnostic Question Bank & Admin Tools
