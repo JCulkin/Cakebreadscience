@@ -97,7 +97,7 @@ main{min-width:0}
 </style>
 </head>
 <body>
-<header><a class="hhome" href="/" title="The website"><img src="/img/mascot/head-pixel-hd.webp" alt=""><h1>Game <span>showcase</span></h1></a><a class="hsite" href="/">← Website</a><a class="hsite" href="/interactive/spec-quiz/">Questing menu</a></header>
+<header><a class="hhome" href="/" title="The website"><img src="/img/mascot/head-pixel-hd.webp" alt=""><h1>Game <span>showcase</span></h1></a><a class="hsite" href="/staging-review/#showcases" style="color:#facc15;border-color:#facc15">← Staging Review Hub</a><a class="hsite" href="/">← Website</a><a class="hsite" href="/breadventure/">Questing menu</a></header>
 <script src="/admin/admin-nav.js"></script>
 <div class="gate" id="gate" style="display:none"></div>
 <div class="layout" id="layout" hidden>
@@ -108,17 +108,20 @@ main{min-width:0}
 <script src="/js/firebase-config.js"></script>
 <script src="/js/admin-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-<script src="/interactive/spec-quiz/spec.js"></script>
-<script src="/interactive/spec-quiz/questions.js"></script>
-<script src="/interactive/spec-quiz/gens.js"></script>
-<script src="/interactive/spec-quiz/diagq.js"></script>
-<script src="/interactive/spec-quiz/cards.js"></script>
-<script src="/interactive/spec-quiz/questing-engine.js"></script>
-<script src="/interactive/spec-quiz/adventurer-items.js"></script>
-<script src="/interactive/spec-quiz/adventurer-pixel.js"></script>
-<script src="/interactive/spec-quiz/bland.js"></script>
-<script src="/interactive/spec-quiz/adventurer-shell.js"></script>
-<script src="/interactive/spec-quiz/misconceptions.js"></script>
+<script src="/js/spec.js"></script>
+<script src="/quiz/questions.js"></script>
+<script src="/quiz/questions-bio.js"></script>
+<script src="/quiz/questions-chem.js"></script>
+<script src="/quiz/questions-phys.js"></script>
+<script src="/quiz/gens.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/quiz/cards.js"></script>
+<script src="/breadventure/questing-engine.js"></script>
+<script src="/breadventure/adventurer-items.js"></script>
+<script src="/breadventure/adventurer-pixel.js"></script>
+<script src="/breadventure/bland.js"></script>
+<script src="/breadventure/adventurer-shell.js"></script>
+<script src="/breadventure/misconceptions.js"></script>
 <script>
 /* NB: questions.js / gens.js own the globals M, T, MH, TH, G, R, sub, QUESTIONS… — don't declare those here. */
 const $ = id => document.getElementById(id);
@@ -207,6 +210,18 @@ function build() {
   const icons = Object.keys(ADV.ICONS), monsters20 = icons.filter(n => ADV.ICONS[n].length === 20 && !/_/.test(n));
   const qs = QUESTIONS, misc = Object.entries(MISCON);
   const bySci = L => qs.filter(q => q.s && q.s[0] === L).length;
+
+  /* ---------- needs check & sign-off first ---------- */
+  sec('signoff', '⚑ Needs check & sign-off first', 'new or changed Breadventure Land items awaiting approval before scrolling the full showcase', `
+    <div class="card" style="background:#fffdf4;border-left:10px solid #eab308">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <h3 style="margin:0 0 4px">41-Sprite Pixel-Art UI Icon Overhaul (Replacing OS Emojis)</h3>
+          <p class="small" style="color:#333">Side-by-side Before vs After surfaces + all 41 new 12×12 pixel-art RPG icons and monoline study icons across Breadventure Land &amp; Practice.</p>
+        </div>
+        <a class="btn" href="/staging-review/game-icons.html">Open Icon Overhaul Showcase ↗</a>
+      </div>
+    </div>`);
 
   /* ---------- overview ---------- */
   const kpi = (n, l, href) => `<a class="kpi" href="#${href}"><div class="big">${n}</div><small>${l}</small></a>`;
@@ -362,7 +377,7 @@ function build() {
   sec('rules', 'Rules and numbers', 'everything a student can earn, and how', `
     <div class="grid" style="--w:420px">
       <div class="card"><h3 style="margin-top:0">Stats</h3><dl class="kv"><dt>Strength</dt><dd>${ADV.BASE.str} + Physics spec points secured + ${ADV.LV.str} per level + gear</dd><dt>Health</dt><dd>${ADV.BASE.hp} + Biology spec points secured + ${ADV.LV.hp} per level + gear</dd>
-        <dt>Magic</dt><dd>Chemistry spec points secured + ${ADV.LV.mag} per level + gear</dd><dt>Mana</dt><dd>up to 10 + Magic (+1 per flashcard, +1 per 3 right answers, +1 per night plus +1 per 10 Magic)</dd><dt>Affinity</dt><dd>Biology &amp; Chemistry specialists hit matching-science monsters and bosses as hard as Strength</dd><dt>Level cap</dt><dd>2 + 1 per 5 spec points secured (4 on Single Award)</dd><dt>Spec points</dt><dd>Biology ${ADV.TOTAL.b} · Chemistry ${ADV.TOTAL.c} · Physics ${ADV.TOTAL.p}</dd></dl>
+        <dt>Magic</dt><dd>Chemistry spec points secured + ${ADV.LV.mag} per level + gear</dd><dt>Mana</dt><dd>up to 10 + Magic (+1 per flashcard, +1 per 3 right answers, +1 per night plus +1 per 10 Magic)</dd><dt>Affinity</dt><dd>Biology &amp; Chemistry specialists hit matching-science monsters and bosses as hard as Strength</dd><dt>Level cap</dt><dd>Levels 1–5 from XP only; then Lv 6 at 3 pts, Lv 7 at 7 pts, then +5 per level (2 / 5 / +4 on Single Award)</dd><dt>Spec points</dt><dd>Biology ${ADV.TOTAL.b} · Chemistry ${ADV.TOTAL.c} · Physics ${ADV.TOTAL.p}</dd></dl>
         <div class="wrapx" style="margin-top:8px;border-width:1px"><table><tr><th>Level</th>${lv.map(l => `<td class="n">${l}</td>`).join('')}</tr><tr><th>XP</th>${lv.map(l => `<td class="n small">${ADV.xpFor(l)}</td>`).join('')}</tr></table></div></div>
       <div class="card"><h3 style="margin-top:0">Securing and XP</h3><dl class="kv"><dt>Question</dt><dd>right first time on two different days (true/false counts half)</dd><dt>Spec point</dt><dd>secured questions + cards ≥ its value (max 4)</dd><dt>Rusty</dt><dd>${QE.RUST_DAYS} days without a correct answer</dd>
         <dt>XP</dt><dd>5 per right answer (10 for ★), +20 per secured question, +100 per new spec point</dd><dt>Flashcards</dt><dd>+${QE.CARD.xp} XP (max ${QE.CARD.xpCap} a day), +${QE.CARD.hp} Health, +${QE.CARD.mana} mana per due card; 1 coin per ${QE.CARD.coinEvery}; ${QE.CARD.doneAt} cards = today's revision</dd></dl></div>
@@ -374,9 +389,9 @@ function build() {
 
   /* ---------- level unlocks ---------- */
   sec('unlocks', 'Level unlocks', 'the game starts simple; these open as students level up', `
-    <p class="lede">Level comes from XP but is capped at 2 + 1 per 5 spec points secured (4 on Single Award), so every unlock is earned by revision. Nothing a student already owns is taken away: worn items stay on and brews stay in the bag; they just can't be changed or used until the level. A pop-up shows what's new at each level.</p>
+    <p class="lede">Levels 1–5 are earned purely from XP so early players unlock hats, two-handed items, the Tuck Shop, weekly events and dungeons smoothly. From level 6 onwards, level is capped by secured spec points (Lv 6 at 3 pts, Lv 7 at 7 pts, then +5 per level; 2 / 5 / +4 on Single Award). Nothing a student already owns is taken away; a pop-up shows what's new at each level.</p>
     <div class="wrapx"><table><thead><tr><th class="n">Level</th><th class="n">XP</th><th class="n">Spec points</th><th>Unlocks</th></tr></thead><tbody>
-      ${[...new Set(ADV.UNLOCKS.map(u => u.lv))].map(lv => `<tr><td class="n"><b>${lv}</b></td><td class="n">${ADV.xpFor(lv)}</td><td class="n">${Math.max(0, (lv - 2) * 5)}${lv > 2 ? ` <span class="small muted">(${(lv - 2) * 4} SA)</span>` : ''}</td><td>${ADV.UNLOCKS.filter(u => u.lv === lv).map(u => `${ADV.ui(u.px, 16)} <b>${esc(u.name)}</b> <span class="small muted">${esc(u.what)}</span>`).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`);
+      ${[...new Set(ADV.UNLOCKS.map(u => u.lv))].map(lv => { const da = ADV.capFor(lv), sa = lv <= ADV.CAP_BASE ? 0 : (lv === 6 ? 2 : lv === 7 ? 5 : 5 + (lv - 7) * 4); return `<tr><td class="n"><b>${lv}</b></td><td class="n">${ADV.xpFor(lv)}</td><td class="n">${da}${da > 0 ? ` <span class="small muted">(${sa} SA)</span>` : ''}</td><td>${ADV.UNLOCKS.filter(u => u.lv === lv).map(u => `${ADV.ui(u.px, 16)} <b>${esc(u.name)}</b> <span class="small muted">${esc(u.what)}</span>`).join('<br>')}</td></tr>`; }).join('')}</tbody></table></div>`);
 
   /* ---------- every sprite ---------- */
   const bySize = {}; icons.forEach(n => { const g = ADV.ICONS[n], s = Math.max(g.length, ...g.map(r => r.length)); (bySize[s] = bySize[s] || []).push(n); });

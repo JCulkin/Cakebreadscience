@@ -4,9 +4,11 @@ description: Flashcards (Flashcards/) and Examiner Key Words (js/key-words.js) �
 ---
 # Flashcards & Examiner Key Words (`Flashcards/`, `js/key-words.js`)
 
+**Owner Chat: Flashcards** — owns `/Flashcards/` (`index.html`, `flashcards.css`, `flashcards.js`, `data/*.json`, `media/`) and `/js/key-words.js`.
+
 ## Role in the site learning strategy
 - Flashcards own **Layer 2 (cold recall of AO1 facts + mark-scheme wording)**, grounded in the **Testing Effect** (Roediger & Karpicke), **Spaced Repetition** (SM-2 / Cepeda), and **Transfer-Appropriate Processing** (Option A securing cap + `PROG.weak` feeding missed cards into next-day Questing/Practice).
-- **Good flashcard targets:** definitions, examiner key words, chemical tests & colour changes, equations & units, ion charges/formulae, organelle/structure functions, circuit symbols, core AO3 practical steps/variables.
+- **Good flashcard targets:** definitions, examiner key words, chemical tests & colour changes, equations & units, ion charges/formulae, organelle/structure functions, circuit symbols, core AO3 practical steps/variables, and high-frequency wording traps from `/js/exam-traps.js` (`research-and-design.md` §2).
 - **Bad flashcard targets:** long prose essays (belong in Worksheets / Long-Answer) and calculation/graph/diagram transfer drills (belong in Questing / Practice).
 - **Keep self-grading fast and simple (1–4):** Again / Hard / Good / Easy with 1-tap / 1-key grading (no tickable checklists, no mandatory "type it first" box). Format multi-point backs as crisp bulleted idea units with bolded mark-scheme terms.
 
@@ -31,5 +33,5 @@ description: Flashcards (Flashcards/) and Examiner Key Words (js/key-words.js) �
 - **Copyright rule:** Local past-paper mark schemes may inform which general scientific terms matter, but zero Pearson text, mark-scheme lines, or paper codes may ever enter `js/key-words.js` or the repo.
 
 ## Checks & rebuilds
-- After changing any card's `spec` tag or adding/removing cards: regenerate `interactive/spec-quiz/cards.js` (`CARD_COUNTS`), update `Flashcards/data/index.json` counts, and run `node tools/spec/build_index.js`.
-- Syntax-check inline JS in `Flashcards/index.html`, run `python tools/test/links.py .`, and check 390 px phone layout.
+- After changing any card's `spec` tag or adding/removing cards: regenerate `quiz/cards.js` (`CARD_COUNTS`), update `Flashcards/data/index.json` counts, run `node tools/spec/build_index.js`, and rebuild the staging diff with `python tools/staging/build_review_hub.py` (which diffs against the pinned baseline in `staging-review/flashcards-baseline.txt` so releasing `staging` → `main` never wipes unreviewed flashcards).
+- Run `node --check Flashcards/flashcards.js`, `python tools/test/links.py .`, and check 390 px phone layout. (Raw `.apkg` exports were removed from the repo once backed up off-repo; `Flashcards/data/*.json` is the live source of truth.)

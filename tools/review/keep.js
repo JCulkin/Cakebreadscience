@@ -19,9 +19,10 @@ if (!['q', 'w', 'k'].includes(kind) || !ids.length) { console.error('usage: node
 
 /* the same fingerprints as admin/review-lib.js */
 globalThis.window = globalThis;
-const dir = path.join(ROOT, 'interactive', 'spec-quiz');
-for (const f of ['spec.js', 'questions.js', 'gens.js', '../cell-game/cells.js', 'diagrams.js', 'diagq.js'])
-  vm.runInThisContext(fs.readFileSync(path.join(dir, f), 'utf8'), { filename: f });
+const dir = path.join(ROOT, 'quiz');
+const jsDir = path.join(ROOT, 'js');
+for (const p of [path.join(jsDir, 'spec.js'), path.join(dir, 'questions.js'), path.join(dir, 'questions-bio.js'), path.join(dir, 'questions-chem.js'), path.join(dir, 'questions-phys.js'), path.join(dir, 'gens.js'), path.join(jsDir, 'cells.js'), path.join(jsDir, 'diagrams.js'), path.join(jsDir, 'diagq.js')])
+  vm.runInThisContext(fs.readFileSync(p, 'utf8'), { filename: path.basename(p) });
 vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'js', 'key-words.js'), 'utf8'), { filename: 'key-words.js' });
 vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'admin', 'review-lib.js'), 'utf8'), { filename: 'review-lib.js' });
 const REVIEW = globalThis.REVIEW, QUESTIONS = vm.runInThisContext('QUESTIONS');
@@ -39,7 +40,7 @@ for (const id of ids) {
     if (!q) { console.error('no question with id', id); process.exitCode = 1; continue; }
     data.q[id] = { h: REVIEW.qHash(q), at: today, ...(why ? { why } : {}) };
   } else {
-    const p = id.replace(/^\/?worksheets\//, ''), f = path.join(ROOT, 'worksheets', p);
+    const p = id.replace(/^\/?(?:printables\/)?worksheets\//, ''), f = path.join(ROOT, 'printables', 'worksheets', p);
     if (!fs.existsSync(f)) { console.error('no worksheet', p); process.exitCode = 1; continue; }
     const ms = f.replace(/\.html$/, '_ms.html');
     data.w[p] = { hr: REVIEW.rawHash(fs.readFileSync(f, 'utf8'), fs.existsSync(ms) ? fs.readFileSync(ms, 'utf8') : ''), at: today, ...(why ? { why } : {}) };

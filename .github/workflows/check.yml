@@ -3,8 +3,6 @@ name: Site checks
 on:
   push:
     branches: [staging, main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -33,7 +31,7 @@ jobs:
 
       - name: Check question bank
         run: |
-          OUT=$(node tools/spec-quiz/check_bank.js interactive/spec-quiz)
+          OUT=$(node tools/spec-quiz/check_bank.js quiz)
           echo "$OUT"
           echo "$OUT" | grep -q "problems 0" || { echo "::error::Question bank reported problems"; exit 1; }
           if echo "$OUT" | grep -q "level problems"; then
@@ -48,7 +46,6 @@ jobs:
           out = subprocess.check_output([sys.executable, 'tools/test/links.py', '.'], text=True)
           print(out)
           EXPECTED = {
-              'BROKEN admin/index.html ([^',
               'BROKEN admin/templates/MATHS_TEMPLATE.html ../css/maths.css',
               'BROKEN tools/pptx/b_template.html ../',
           }

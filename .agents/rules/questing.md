@@ -1,8 +1,10 @@
 ---
 trigger: model_decision
-description: Breadventure Land (interactive/spec-quiz/) — the revision game, its engine and securing rules, World Map, missions, Practice Questions, Quick quiz, items, Stats, Flashcards integration. Use when editing anything in interactive/spec-quiz/, Flashcards/ or the To do page's game parts.
+description: Breadventure Land (breadventure/) — the revision game, its engine and securing rules, World Map, missions, items, Stats, Flashcards integration. Use when editing game mechanics or visuals in breadventure/.
 ---
-# Breadventure Land (`interactive/spec-quiz/`)
+# Breadventure Land (`breadventure/`)
+
+**Owner Chat: Breadventure Land** — owns `/breadventure/` (**game mechanics, engine & visuals ONLY**). **Never write or edit questions in `/quiz/`** — load question data read-only from `/quiz/questions*.js` + `/quiz/gens.js` and shared libraries from `/js/`.
 
 ## Role in the site learning strategy & research principles
 - Owns **Layer 3 (application, misconception busting & spaced proof)** alongside plain Practice (`practice.html`):
@@ -20,20 +22,19 @@ description: Breadventure Land (interactive/spec-quiz/) — the revision game, i
   (teen-meme words, nothing about bodies or dating, nothing gory). The science in them must stay inside the Double Award spec.
 
 ## Pages
-- `index.html` Breadventure Land menu · `adventurer-home.html` My Adventurer · `adventurer-mission.html` missions (10 questions vs a sub-topic's
-  misconception; 7 hits defeat it; second wind on missed questions — not recorded) · `practice.html` **Practice** = plain mode, same engine
-  and progress, no game · `adventurer-map.html` Breadventure Land · `adventurer-wardrobe.html` · `adventurer-create.html` (look) ·
-  `adventurer-stats.html` (percentages only, never totals — the user wants what's to come hidden) · `quiz.html` Quick quiz / team quiz
-  (nothing saved; levels 1/2/3 chips) · `reports.html` (admins: reported questions) · `diagram-lab.html` (test page for diagram makers).
+- **Breadventure Land (`/breadventure/`):** `index.html` Breadventure Land menu · `adventurer-home.html` My Adventurer · `adventurer-mission.html` missions (10 questions vs a sub-topic's
+  misconception; 7 hits defeat it; second wind on missed questions — not recorded) · `adventurer-map.html` World Map · `adventurer-wardrobe.html` · `adventurer-create.html` (look) ·
+  `adventurer-stats.html` (percentages only, never totals — the user wants what's to come hidden).
+- **Quiz & Practice (`/quiz/` — data owned by Exam Qs, runner UIs owned by MAIN):** `/quiz/practice.html` **Practice** = plain mode, same engine and progress, no game · `/quiz/quiz.html` Quick quiz / Team quiz / Warm-Up · `/quiz/reports.html` (admins: reported questions) · `/quiz/diagram-lab.html`.
 - Deep links: `?point=B2.27`, `?sub=B2e`, `?subs=C1a,C2.5&n=15&t=<title>` (5–30 questions; results offer "Another n").
-- Plain mode: `localStorage cbs.plain = '1'` sends mission deep links to Practice.
+- Plain mode: `localStorage cbs.plain = '1'` (`window.CBSMode`) sends mission deep links to `/quiz/practice.html`.
 
-## Script order (every Questing page and `/Flashcards/`)
-firebase-config → firebase app/auth/firestore/database compat 9.22.2 → `spec.js` → `questions.js` → `gens.js` →
-(`/interactive/cell-game/cells.js` + `diagrams.js` on pages that show questions) → `diagq.js` (every page that loads gens.js; **never twice**) →
-`/js/course.js` (student pages only; not showcase, quiz.html, reports) → `cards.js` → `questing-engine.js` → `adventurer-items.js` →
-`adventurer-pixel.js` → (`bland.js` on map, Cakelab, To do, admin, showcase) → `adventurer-shell.js` (not on Flashcards or Practice) →
-(`misconceptions.js` on mission, Cakelab, showcase).
+## Script order (every Breadventure / Practice page and `/Flashcards/`)
+`/js/firebase-config.js` → firebase app/auth/firestore/database compat 9.22.2 → `/js/spec.js` → `/quiz/questions.js` → `/quiz/questions-bio.js` → `/quiz/questions-chem.js` → `/quiz/questions-phys.js` → `/quiz/gens.js` →
+(`/js/cells.js` + `/js/diagrams.js` on pages that show questions) → `/js/diagq.js` (every page that loads `gens.js`; **never twice**) →
+`/js/course.js` (student pages only; not showcase, quiz.html, reports) → `/quiz/cards.js` → `/breadventure/questing-engine.js` → `/breadventure/adventurer-items.js` →
+`/breadventure/adventurer-pixel.js` → (`/breadventure/bland.js` on map, Cakelab, To do, admin, showcase) → `/breadventure/adventurer-shell.js` (not on Flashcards or Practice) →
+(`/breadventure/misconceptions.js` on mission, Cakelab, showcase).
 - **Never redeclare these globals on a page:** `M`, `T`, `MH`, `TH`, `QUESTIONS`, `G`, `R`, `sub`, `AR`, `AN`, `CAT`, `cfg`, `gcd`, `mr`,
   `formula`, `eqGen`, `CALC_IDS`, `EL20`, `CMPDS`, `arList`, `MISCON`, `DG`, `DQ`, `KEYWORDS`.
 - **`QE` and `MISCON` are top-level `const`s, not on `window`**: test with `typeof QE !== 'undefined'`.
@@ -57,7 +58,7 @@ firebase-config → firebase app/auth/firestore/database compat 9.22.2 → `spec
 ## Shell, levels and items — `adventurer-shell.js` (ADV), `adventurer-items.js`
 - Features unlock by level (`ADV.UNLOCKS`, `ADV.can(id)`): L1 clothes & single-hand items · L2 spells/mana, hats · L3 two-handed items · L4 shop, brews, weekly events ·
   L5 dungeons · L6 shield, helping · L7 fog, the Abandoned Mine → the Underworld. Common/Uncommon non-hat single-hand items, boss drops and Main Character items (the 3 weekly legendaries) have no level limit. Nothing owned is ever taken away.
-- Level from XP, capped at 2 + 1 per 5 secured points (4 on Single Award). Stats: Strength (Physics), Health (Biology), Magic (Chemistry) + per level + gear.
+- Level from XP: **Levels 1–5 uncapped** (early momentum); **Level 6+** graduated spec-point cap (`3` pts for Lv 6, `7` for Lv 7, then `+5`/level on Double Award; `2 / 5 / +4` on Single Award). Stats: Strength (Physics), Health (Biology), Magic (Chemistry) + per level + gear.
   Science affinity: Biology/Chemistry specialists hit matching-science monsters and bosses as hard as Strength; Magic also boosts Patch Up (+1 per 5 Magic) and overnight mana regen (+1 + floor(mag/10) a night).
 - Items (94): `slot` head/top/bottom/shoes/hand, `side`, `two` (two-handed), `r` rarity (**Common · Uncommon · Rare · Lowkey Iconic · Mythic**;
   weekly science items are **Main Character** items), `lv`, `s` science, `str/hp/mag`, `fx` ability, `from`, `d` joke, `dark` (cursed chests).

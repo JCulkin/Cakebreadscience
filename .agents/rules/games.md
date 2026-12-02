@@ -2,9 +2,16 @@
 trigger: model_decision
 description: Games and interactives (interactive/cell-game, elements-game, typing-game, older interactives), shared leaderboards, game access gate, and the Elevenstudents/ section of students' own games. Use when editing a game, adding a student's game or touching leaderboards.
 ---
-# Games, interactives and Eleven Students
+# Games, interactives and Eleven Students (`interactive/*`)
+
+**Owner Chat: Interactives** — owns `/interactive/*` (standalone subject simulations & interactive diagrams ONLY — **NOT `/quiz/`** and **NOT `/breadventure/`**), `/interactive/catalog.json`, `/interactive/review/` (permanent showcase with **⚑ Needs Check & Sign-Off First** at top + full catalogue below), and interactive lesson `data-comp` widgets in `lessons/assets/{bio,chem}.js`. **`Elevenstudents/` is a frozen legacy archive** — do not refactor or upgrade its legacy Firebase games unless the user explicitly asks.
+- **Staging Review rule:** Register every new or changed interactive/widget in `/interactive/catalog.json` (`status: "staging"`) and `/interactive/review/` — it automatically appears at the top of the Interactives & Widgets Showcase. Do **not** duplicate individual interactives/widgets in `staging-review/site-changes.json`'s `Other` tab. Always link previews using the current live URL in `AGENTS.md` (`https://deploy-preview-9--cakebreadscience.netlify.app`, PR #9 — never reuse closed PR #8).
 
 ## Role in the site learning strategy
+- **Interactives vs Widgets (strict distinction):**
+  - **Interactives (`/interactive/<name>/`):** full standalone pages linked from hubs, spec trackers, and lessons (e.g. `solar-system`, `star-lifecycle`, `living-cell`, `cell-game`, `waves`, `chemical-tests`, `carbon-allotropes`).
+  - **Widgets (`data-comp="..."` in `lessons/assets/{bio,chem}.js`):** smaller, focused single-concept applets built specifically to sit inside Class Slides and Revision Notes — NOT standalone `/interactive/` pages (e.g. `enzyme-denat`, `membrane-lab`, `carbon-trio`, `crystal-infinite`, `conduct-test`, `heat-state`).
+- **Master database (`/interactive/catalog.json`):** machine-readable inventory of every standalone interactive (`standalone`), every lesson-embedded widget (`lessonWidgets`), spec mappings, status (`live`/`staging`/`planned`), known issues, and reference benchmarks. Other chats (Lessons, Printables, Exam Qs, Flashcards) should query this file before linking or requesting new tools; keep it updated whenever interactives or widgets are added, fixed, or approved.
 - **Curriculum interactives** (`Elements 1–20`, `What The Cell`, `Type Fast or Perish v2`, `Physics Equations`, `Waves`, `Chemical Tests`, `Food Webs`, etc.) build **visual/symbolic automaticity & fluency** so core facts don't clog working memory during multi-step AO2/AO3 problems (indexed in `tools/spec/build_index.js`).
 - **`Elevenstudents/`** are student-made reward games — keep them clearly separate from core curriculum tools and gated behind `/js/game-gate.js`.
 
@@ -20,7 +27,7 @@ description: Games and interactives (interactive/cell-game, elements-game, typin
   (`elements20HighScores`, `typingHighScores`) are read-only history: never delete them. A new board path needs a Firebase rule from the user if `gameScores` doesn't use a `$board` wildcard.
 
 ## The games
-- **What The Cell** `/interactive/cell-game/`: `cells.js` = seeded SVG cell engine (also used by lessons, worksheets and the question bank —
+- **What The Cell** `/interactive/cell-game/`: uses the shared `/js/cells.js` seeded SVG cell engine (also used by lessons, printables and the question bank —
   change carefully), 9 rounds, team mode with steals, 108 Wikimedia micrographs with credits (`img/wiki/photos.js`, `credits.html`).
   Only spec 2.2 structures + plasmid / circular chromosome are named.
 - **Elements 1–20** `/interactive/elements-game/`: spec C1.14–1.24, 1.37–1.38; table design "D" (user's); solo and team modes.

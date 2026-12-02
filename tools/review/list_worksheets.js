@@ -4,12 +4,12 @@
    Review state itself is not here: it lives in the Realtime Database at school/review/w (see admin/review-lib.js). */
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
-const W = path.join(ROOT, 'worksheets');
+const W = path.join(ROOT, 'printables', 'worksheets');
 const FOLDERS = ['biology', 'chemistry', 'physics', 'maths', 'cross-curricular'];
 /* live = linked from a worksheets index page students use; archived = only on worksheets/archive.html (retired by the
    worksheets chat, 19 Nov: not shown to students, so not in the review queue) */
 const linksOf = files => new Set(files.filter(f => fs.existsSync(path.join(W, f))).flatMap(f => [...fs.readFileSync(path.join(W, f), 'utf8')
-  .matchAll(/href="(?:\/worksheets\/|\.\/)?((?:biology|chemistry|physics|maths|cross-curricular)\/[^"#?]+\.html)"/g)].map(m => m[1])));
+  .matchAll(/href="(?:\/printables\/worksheets\/|\.\/)?((?:biology|chemistry|physics|maths|cross-curricular)\/[^"#?]+\.html)"/g)].map(m => m[1])));
 const INDEXES = fs.readdirSync(W).filter(f => f.endsWith('.html') && f !== 'archive.html');
 const linked = linksOf(INDEXES), retired = linksOf(['archive.html']);
 const out = [];
@@ -35,5 +35,15 @@ for (const folder of FOLDERS) {
     });
   }
 }
-fs.writeFileSync(path.join(ROOT, 'admin/worksheets.json'), JSON.stringify({ built: new Date().toISOString().slice(0, 10), sheets: out }, null, 0) + '\n');
-console.log(`worksheets: ${out.length} made · ${out.filter(s => s.live).length} on the worksheet pages · ${out.filter(s => s.archived).length} archived · ${out.filter(s => s.ms).length} with mark schemes`);
+const outPath = path.join(ROOT, 'admin/worksheets.json');
+let same = false;
+if (fs.existsSync(outPath)) {
+  try {
+    const prev = JSON.parse(fs.readFileSync(outPath, 'utf8'));
+    same = JSON.stringify(prev.sheets) === JSON.stringify(out);
+  } catch (e) {}
+}
+if (!same) {
+  fs.writeFileSync(outPath, JSON.stringify({ built: new Date().toISOString().slice(0, 10), sheets: out }, null, 0) + '\n');
+}
+console.log(`worksheets: ${out.length} made · ${out.filter(s => s.live).length} on the worksheet pages · ${out.filter(s => s.archived).length} archived · ${out.filter(s => s.ms).length} with mark schemes${same ? ' (unchanged)' : ''}`);

@@ -1,0 +1,807 @@
+/* Cakebread Science lessons: biology components (needs assets/cells.js, a copy of the Cell Spotter engine)
+   cell             labelled cell diagram   data-type animal|plant|yeast|hypha|rod|coccus|amoeba|chlorella|virus
+                                            data-labels="nucleus,wall"  data-seed  data-style colour|exam  data-steps="1" (slides: one label per click)
+   kingdom-explorer five kingdoms + viruses: diagram + features, new-drawing button
+   tf               true/false statements   children .tfi data-a="t|f" data-why="…"
+   kingdom-quiz     which kingdom? picture quiz   data-img base path (default img/)
+   gallery          photo grid with click-to-enlarge   children figure>img+figcaption
+*/
+(function(){
+const L = window.Lesson = window.Lesson || {}; L.comps = L.comps || {};
+const C = L.comps, $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const isDeck = el => !!el.closest('#stage');
+const f1 = n => Math.round(n*10)/10;
+
+/* ---------- extra cell types drawn here (same 400 x 280 frame as cells.js) ---------- */
+const EXTRA_PARTS = {
+  pseudo:{name:'Pseudopodium'}, fvac:{name:'Food vacuole'}, cvac:{name:'Contractile vacuole'},
+  coat:{name:'Protein coat'}, genes:{name:'Genetic material (DNA or RNA)'}
+};
+function blob(cx, cy, rx, ry, lobes, seed){
+  const pts = []; for(let i=0;i<120;i++){ const t = i/120*Math.PI*2;
+    let k = 1; lobes.forEach(([a,w,h]) => { let d = Math.atan2(Math.sin(t-a), Math.cos(t-a)); k += h*Math.exp(-(d*d)/(2*w*w)); });
+    k += 0.03*Math.sin(5*t+seed);
+    pts.push([cx+rx*k*Math.cos(t), cy+ry*k*Math.sin(t)]); }
+  return { d: 'M'+pts.map(p => f1(p[0])+' '+f1(p[1])).join('L')+'Z', pts };
+}
+function amoeba(seed){
+  const s = seed||1, lobes = [[0.2,0.28,0.55],[2.3,0.3,0.45],[4.0,0.22,0.35],[5.3,0.25,0.25]];
+  const b = blob(190,140,108,72,lobes,s), inner = blob(190,140,100,65,lobes,s);
+  const tip = b.pts[Math.round(0.2/(Math.PI*2)*120)];
+  const svg = `<path d="${b.d}" fill="#eef7f0" stroke="#4e8a5a" stroke-width="3"/><path d="${inner.d}" fill="#dcefe0" opacity=".7"/>
+    <circle cx="170" cy="138" r="24" fill="#b39ddb" stroke="#4527a0" stroke-width="2"/><circle cx="165" cy="134" r="7" fill="#4527a0" opacity=".7"/>
+    <circle cx="232" cy="112" r="15" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+    <circle cx="140" cy="182" r="13" fill="#fff8e1" stroke="#8d6e63" stroke-width="2"/><circle cx="140" cy="182" r="5" fill="#8d6e63"/>
+    <circle cx="225" cy="172" r="10" fill="#fff8e1" stroke="#8d6e63" stroke-width="2"/><circle cx="225" cy="172" r="4" fill="#8d6e63"/>`;
+  return {svg, w:400, h:280, kind:'Amoeba (protoctist)', parts:{membrane:b.pts[40], cytoplasm:[205,150], nucleus:[170,138], cvac:[232,112], fvac:[140,182], pseudo:tip}, has:['membrane','cytoplasm','nucleus','cvac','fvac','pseudo']};
+}
+function chlorella(){
+  const svg = `<circle cx="200" cy="140" r="112" fill="none" stroke="#2e7d32" stroke-width="9"/>
+    <circle cx="200" cy="140" r="106" fill="#f1f8e9" stroke="#689f38" stroke-width="2"/>
+    <path d="M118 104 A92 92 0 1 0 282 104 L262 112 A74 74 0 1 1 138 112 Z" fill="#66bb6a" stroke="#1b5e20" stroke-width="2"/>
+    <circle cx="200" cy="118" r="26" fill="#b39ddb" stroke="#4527a0" stroke-width="2"/><circle cx="194" cy="113" r="8" fill="#4527a0" opacity=".7"/>`;
+  return {svg, w:400, h:280, kind:'Chlorella (protoctist)', parts:{wall:[200,30], membrane:[296,140], chloro:[200,222], nucleus:[200,118], cytoplasm:[240,90]}, has:['wall','membrane','chloro','nucleus','cytoplasm']};
+}
+function virus(){
+  const R = 108, cx = 140, cy = 140, pts = [...Array(6)].map((_,i) => [cx+R*Math.cos(Math.PI/6+i*Math.PI/3), cy+R*Math.sin(Math.PI/6+i*Math.PI/3)]);
+  let caps = ''; for(let ring=1; ring<=2; ring++) for(let i=0;i<6;i++){ const a=Math.PI/6+i*Math.PI/3; for(let j=0;j<ring*2;j++){ const t=j/(ring*2); const p=[cx+R*0.93*Math.cos(a)*(1-t)+R*0.93*Math.cos(a+Math.PI/3)*t, cy+R*0.93*Math.sin(a)*(1-t)+R*0.93*Math.sin(a+Math.PI/3)*t]; if(ring===2) caps+=`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="7.5" fill="#ce93d8" stroke="#6a1b9a" stroke-width="1.3"/>`; } }
+  let rna = 'M90 140'; for(let i=0;i<14;i++){ rna += ` Q${100+i*7} ${i%2?110:170} ${97+i*7} 140`; }
+  const svg = `<polygon points="${pts.map(p=>p.map(f1).join(',')).join(' ')}" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="4.5"/>${caps}
+    <path d="${rna}" fill="none" stroke="#e53935" stroke-width="4.5" stroke-linecap="round"/>`;
+  return {svg, w:280, h:280, kind:'Virus (not a cell)', parts:{coat:pts[3], genes:[154,142]}, has:['coat','genes']};
+}
+const EXTRA = {amoeba, chlorella, virus};
+const KIND = {animal:'Animal cell', plant:'Plant cell', yeast:'Yeast cell', hypha:'Fungal hypha (e.g. Mucor)', rod:'Rod-shaped bacterium', coccus:'Spherical bacterium'};
+function getCell(type, style, seed){
+  if(EXTRA[type]) return EXTRA[type](seed);
+  if(!window.Cells) throw new Error('cells.js not loaded');
+  return window.Cells.cell(type, style||'colour', seed||7);
+}
+function partName(k, type){
+  if(k==='nucleus' && type==='hypha') return 'Nuclei (many)';
+  if(k==='wall') return {plant:'Cell wall (cellulose)', yeast:'Cell wall (chitin)', hypha:'Cell wall (chitin)', rod:'Cell wall', coccus:'Cell wall', chlorella:'Cell wall'}[type] || 'Cell wall';
+  return (EXTRA_PARTS[k] || (window.Cells && window.Cells.PARTS[k]) || {name:k}).name;
+}
+function wrapLabel(name, maxLen){
+  if(name.length <= maxLen || !name.includes(' ')) return [name];
+  const idx = name.indexOf('(');
+  if(idx > 2 && idx <= maxLen + 4) return [name.slice(0, idx).trim(), name.slice(idx).trim()];
+  let best = -1, bestDist = 1e9, mid = name.length / 2;
+  for(let i=0;i<name.length;i++) if(name[i]===' ' && Math.abs(i-mid) < bestDist){ best=i; bestDist=Math.abs(i-mid); }
+  return best > 0 ? [name.slice(0,best), name.slice(best+1)] : [name];
+}
+/* draw a cell with leader-line labels down both sides */
+function labelled(type, opts){
+  opts = opts || {}; const c = getCell(type, opts.style, opts.seed);
+  const keys = (opts.labels || c.has).filter(k => c.parts[k]);
+  const cw = c.w || 400, ch = c.h || 280;
+  const fs = opts.fs || (opts.big ? 40 : 25), z = opts.zoom || 1, W = cw*z, Hh = ch*z;
+  const items = keys.map(k => {
+    const name = partName(k, type);
+    const lines = wrapLabel(name, opts.big ? 14 : 15);
+    return {k, p:[c.parts[k][0]*z, c.parts[k][1]*z], name, lines, h: lines.length * fs * 1.16};
+  });
+
+  const sides = {L:[], R:[]}; items.forEach(it => sides[it.p[0] < W/2 ? 'L' : 'R'].push(it));
+  // balance sides
+  while(sides.L.length > sides.R.length+1){ sides.L.sort((a,b)=>b.p[0]-a.p[0]); sides.R.push(sides.L.shift()); }
+  while(sides.R.length > sides.L.length+1){ sides.R.sort((a,b)=>a.p[0]-b.p[0]); sides.L.push(sides.R.shift()); }
+  const padY = opts.big ? 18 : 14, lineGap = opts.big ? fs*0.42 : fs*0.36;
+  let out = '', n = 0;
+  for(const side of ['L','R']){
+    const arr = sides[side].sort((a,b) => a.p[1]-b.p[1]);
+    arr.forEach(it => it.y = Math.max(it.h/2, Math.min(Hh - it.h/2, it.p[1])));
+    for(let i=1;i<arr.length;i++){
+      const minY = arr[i-1].y + arr[i-1].h/2 + arr[i].h/2 + lineGap;
+      arr[i].y = Math.max(arr[i].y, minY);
+    }
+    for(let i=arr.length-1;i>=0;i--){
+      const lim = i===arr.length-1 ? Hh + padY - arr[i].h/2 : arr[i+1].y - arr[i+1].h/2 - arr[i].h/2 - lineGap;
+      arr[i].y = Math.min(arr[i].y, lim);
+    }
+    arr.forEach(it => {
+      n++; const tx = side==='L' ? -14 : W+14, lx = side==='L' ? -6 : W+6;
+      const step = opts.steps ? ` data-s="${keys.indexOf(it.k)+1}"` : '';
+      const anchor = side==='L' ? 'end' : 'start';
+      const firstY = it.y - ((it.lines.length - 1) * fs * 1.12)/2 + fs*0.35;
+      const tspans = it.lines.map((ln, idx) => `<tspan x="${tx}" ${idx===0 ? `y="${f1(firstY)}"` : `dy="${f1(fs*1.12)}"`}>${ln}</tspan>`).join('');
+      out += `<g class="lab"${step}><line x1="${lx}" y1="${f1(it.y)}" x2="${f1(it.p[0])}" y2="${f1(it.p[1])}" stroke="#111" stroke-width="${opts.big?2.8:2}"/><circle cx="${f1(it.p[0])}" cy="${f1(it.p[1])}" r="${opts.big?5.5:4}" fill="#111"/>
+        <text text-anchor="${anchor}" font-size="${fs}" font-weight="${opts.big?800:700}" font-family="Barlow,Arial,sans-serif" fill="#111">${tspans}</text></g>`;
+    });
+  }
+  const wid = arr => arr.length ? 30 + fs*0.60*Math.max(...arr.map(it => Math.max(...it.lines.map(s=>s.length)))) : 12;
+  const ML = wid(sides.L), MR = wid(sides.R);
+  return `<svg viewBox="${f1(-ML)} ${-padY} ${f1(W+ML+MR)} ${f1(Hh+padY*2)}" role="img" aria-label="${c.kind || KIND[type] || type} with labels"><svg x="0" y="0" width="${W}" height="${Hh}" viewBox="0 0 ${cw} ${ch}" overflow="hidden">${c.svg}</svg>${out}</svg>`;
+}
+L.cellSVG = labelled;
+const SHORT_KIND = {animal:'Animal', plant:'Plant', yeast:'Yeast', hypha:'Hypha', rod:'Bacterium', coccus:'Coccus', amoeba:'Amoeba', chlorella:'Chlorella'};
+const SWITCH_NOTES = {
+  wall: {
+    plant: 'Plant cell wall — made of cellulose (strengthens and supports)',
+    yeast: 'Fungal cell wall — made of chitin (not cellulose)',
+    hypha: 'Fungal hypha wall — made of chitin',
+    rod: 'Bacterial cell wall — made of peptidoglycan'
+  },
+  mito: {
+    animal: 'Animal cell — active cells (e.g. muscle) have many mitochondria',
+    plant: 'Plant cell — plants respire 24/7 too, so they also have mitochondria',
+    yeast: 'Yeast (fungus) — eukaryotic cell with mitochondria for aerobic respiration',
+    hypha: 'Fungal hypha — eukaryotic cells containing mitochondria'
+  },
+  chloro: {
+    plant: 'Plant cell — chloroplasts absorb light for photosynthesis',
+    chlorella: 'Chlorella (protoctist) — single-celled organism with a large cup-shaped chloroplast'
+  },
+  nucleus: {
+    animal: 'Animal cell — DNA stored inside a single nucleus',
+    plant: 'Plant cell — eukaryotic cell with DNA in a nucleus',
+    yeast: 'Yeast (fungus) — single-celled eukaryote with a nucleus',
+    hypha: 'Fungal hypha — thread-like cell containing many nuclei',
+    amoeba: 'Amoeba (protoctist) — single-celled eukaryote with a nucleus'
+  },
+  vacuole: {
+    plant: 'Plant cell — large permanent vacuole filled with cell sap keeps cell turgid',
+    yeast: 'Yeast (fungus) — also has a vacuole inside the cytoplasm'
+  }
+};
+C['cell'] = el => {
+  const big = isDeck(el);
+  const zoom = el.dataset.zoom ? +el.dataset.zoom : (big ? 1.35 : 1);
+  const fs = el.dataset.fs ? +el.dataset.fs : null;
+  const labels = el.dataset.labels ? el.dataset.labels.split(',') : null;
+  const types = (!big && el.dataset.types) ? el.dataset.types.split(',').map(s=>s.trim()).filter(Boolean) : null;
+  if(types && types.length > 1){
+    let idx = Math.max(0, types.indexOf(el.dataset.type || types[0]));
+    const baseSeed = +(el.dataset.seed || 7);
+    el.classList.add('cell-sw');
+    el.innerHTML =
+      `<div class="cell-sw-tabs" role="tablist">${types.map((t,i)=>`<button type="button" class="cell-sw-tab" role="tab" data-i="${i}">${SHORT_KIND[t]||KIND[t]||t}</button>`).join('')}</div>` +
+      `<div class="cell-sw-deck"><div class="cell-sw-card">` +
+        `<div class="cell-sw-stage">` +
+          `<button type="button" class="cell-sw-nav prev" aria-label="Previous cell type" title="Previous cell type">‹</button>` +
+          `<div class="cell-sw-svg"></div>` +
+          `<button type="button" class="cell-sw-nav next" aria-label="Next cell type" title="Next cell type">›</button>` +
+        `</div>` +
+      `</div></div>`;
+    const card = $('.cell-sw-card', el);
+    const render = (dir) => {
+      const t = types[idx];
+      const s = t === el.dataset.type ? baseSeed : (t === 'plant' ? 11 : 7);
+      $('.cell-sw-svg', el).innerHTML = labelled(t, {labels, seed: s, style: el.dataset.style, big: false, zoom, fs});
+      $$('.cell-sw-tab', el).forEach((b,i) => { b.classList.toggle('on', i===idx); b.setAttribute('aria-selected', i===idx ? 'true' : 'false'); });
+      if(dir){
+        card.classList.remove('flip-next','flip-prev');
+        void card.offsetWidth;
+        card.classList.add(dir > 0 ? 'flip-next' : 'flip-prev');
+      }
+    };
+    const go = d => { idx = (idx + d + types.length) % types.length; render(d); };
+    $('.prev', el).onclick = () => go(-1);
+    $('.next', el).onclick = () => go(1);
+    $$('.cell-sw-tab', el).forEach(b => b.onclick = () => { const ni = +b.dataset.i; if(ni !== idx){ const d = ni > idx ? 1 : -1; idx = ni; render(d); } });
+    render(0);
+    return;
+  }
+  const draw = seed => { el.innerHTML = labelled(el.dataset.type, {labels, seed: seed, style: el.dataset.style, big, zoom, fs, steps: el.dataset.steps==='1'}); };
+  draw(+(el.dataset.seed || 7));
+};
+
+/* ---------- Specialised cells Diagram-vs-Micrograph Rolodex ---------- */
+C['spec-rolo'] = el => {
+  const panels = $$('.sr-item', el);
+  if(!panels.length) return;
+  let idx = 0;
+  const items = panels.map(p => ({
+    title: p.dataset.title || 'Cell',
+    html: p.innerHTML
+  }));
+  el.classList.add('cell-sw', 'spec-rolo');
+  el.innerHTML =
+    `<div class="cell-sw-tabs" role="tablist">${items.map((it,i)=>`<button type="button" class="cell-sw-tab" role="tab" data-i="${i}">${it.title}</button>`).join('')}</div>` +
+    `<div class="cell-sw-deck"><div class="cell-sw-card">` +
+      `<div class="cell-sw-stage spec-rolo-stage">` +
+        `<button type="button" class="cell-sw-nav prev" aria-label="Previous specialised cell" title="Previous cell">‹</button>` +
+        `<div class="spec-rolo-body"></div>` +
+        `<button type="button" class="cell-sw-nav next" aria-label="Next specialised cell" title="Next cell">›</button>` +
+      `</div>` +
+    `</div></div>`;
+  const card = $('.cell-sw-card', el);
+  const render = (dir) => {
+    $('.spec-rolo-body', el).innerHTML = items[idx].html;
+    $$('.cell-sw-tab', el).forEach((b,i) => { b.classList.toggle('on', i===idx); b.setAttribute('aria-selected', i===idx ? 'true' : 'false'); });
+    if(dir){
+      card.classList.remove('flip-next','flip-prev');
+      void card.offsetWidth;
+      card.classList.add(dir > 0 ? 'flip-next' : 'flip-prev');
+    }
+  };
+  const go = d => { idx = (idx + d + items.length) % items.length; render(d); };
+  $('.prev', el).onclick = () => go(-1);
+  $('.next', el).onclick = () => go(1);
+  $$('.cell-sw-tab', el).forEach(b => b.onclick = () => { const ni = +b.dataset.i; if(ni !== idx){ const d = ni > idx ? 1 : -1; idx = ni; render(d); } });
+  render(0);
+};
+
+/* ---------- kingdom explorer ---------- */
+const KINGDOMS = [
+ {id:'animals', name:'Animals', col:'#c0392b', cells:['animal'], rows:{
+   'Cells':'Multicellular', 'Nucleus':'Yes (eukaryotic)', 'Cell wall':'No', 'Chloroplasts':'No: they feed on other organisms',
+   'Carbohydrate store':'Glycogen', 'Movement':'Usually move from place to place; have nervous coordination', 'Examples':'Mammals (humans), insects (housefly, mosquito)'}},
+ {id:'plants', name:'Plants', col:'#2e7d32', cells:['plant'], rows:{
+   'Cells':'Multicellular', 'Nucleus':'Yes (eukaryotic)', 'Cell wall':'Yes: cellulose', 'Chloroplasts':'Yes: they photosynthesise (make their own food)',
+   'Carbohydrate store':'Starch or sucrose', 'Movement':'Generally can’t move from place to place; no nervous coordination', 'Examples':'Flowering plants: a cereal (maize) and a herbaceous legume (peas or beans)'}},
+ {id:'fungi', name:'Fungi', col:'#8d5524', cells:['hypha','yeast'], rows:{
+   'Cells':'Mostly a mycelium of thread-like hyphae with many nuclei; some single-celled (yeast)', 'Nucleus':'Yes (eukaryotic)', 'Cell wall':'Yes: chitin', 'Chloroplasts':'No',
+   'Nutrition':'Saprotrophic: secrete digestive enzymes onto food outside the body, then absorb the products', 'Carbohydrate store':'Glycogen', 'Examples':'Mucor (bread mould, hyphae), yeast (single-celled)'}},
+ {id:'bacteria', name:'Bacteria', col:'#6a1b9a', cells:['rod','coccus'], rows:{
+   'Cells':'Microscopic, single-celled', 'Nucleus':'No (prokaryotic): one circular chromosome of DNA', 'Also has':'Cell wall, cell membrane, cytoplasm, plasmids (small loops of DNA)',
+   'Nutrition':'Most feed off other living or dead organisms; some photosynthesise', 'Examples':'Lactobacillus bulgaricus (rod-shaped, makes yoghurt from milk); Pneumococcus (spherical, causes pneumonia)'}},
+ {id:'protoctists', name:'Protoctists', col:'#00838f', cells:['amoeba','chlorella'], rows:{
+   'Cells':'Microscopic, mostly single-celled', 'Nucleus':'Yes (eukaryotic)', 'Like animals':'Amoeba (lives in pond water)', 'Like plants':'Chlorella (has chloroplasts)',
+   'Pathogen':'Plasmodium causes malaria', 'Note':'The “dustbin” kingdom: organisms that don’t fit the other groups'}},
+ {id:'viruses', name:'Viruses', col:'#555', cells:['virus'], rows:{
+   'Living?':'No: not made of cells', 'Structure':'Protein coat around one type of genetic material: DNA or RNA', 'Size':'Smaller than bacteria',
+   'Reproduce':'Only inside living cells (parasites); can infect every type of organism', 'Examples':'Tobacco mosaic virus (stops chloroplasts forming → discoloured leaves), influenza (flu), HIV (causes AIDS)'}}
+];
+C['kingdom-explorer'] = el => {
+  el.classList.add('tool'); let k = 0, ci = 0, seed = 7;
+  el.innerHTML = `<div class="bar">${KINGDOMS.map((g,i)=>`<button class="btn" data-i="${i}" style="--kc:${g.col}">${g.name}</button>`).join('')}</div><div class="body"><div class="pic" style="flex-direction:column"></div><div class="info"></div></div>`;
+  const draw = () => {
+    const g = KINGDOMS[k];
+    $$('.bar .btn', el).forEach((b,i) => { b.classList.toggle('on', i===k); b.style.background = i===k ? g.col : ''; b.style.borderColor = i===k ? g.col : ''; });
+    const t = g.cells[ci];
+    $('.pic', el).innerHTML = labelled(t, {seed}) + `<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;justify-content:center">${g.cells.length>1 ? g.cells.map((c,i)=>`<button class="btn sm ${i===ci?'on':''}" data-c="${i}">${(KIND[c]||getCell(c).kind).replace(/ \(.*\)/,'')}</button>`).join('') : ''}${t==='virus'?'':'<button class="btn sm re">↻ Another drawing</button>'}</div>`;
+    $('.info', el).innerHTML = `<h4 style="color:${g.col}">${g.name}</h4><dl class="facts">${Object.entries(g.rows).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+    $$('.pic [data-c]', el).forEach(b => b.onclick = () => { ci = +b.dataset.c; draw(); });
+    const re = $('.pic .re', el); if(re) re.onclick = () => { seed = 1 + Math.floor(Math.random()*99999); draw(); };
+  };
+  $$('.bar .btn', el).forEach(b => b.onclick = () => { k = +b.dataset.i; ci = 0; draw(); });
+  draw();
+};
+
+/* ---------- true / false ---------- */
+C['tf'] = el => {
+  const items = $$('.tfi', el).map(d => ({q:d.innerHTML, a:d.dataset.a==='t', why:d.dataset.why||''}));
+  if(isDeck(el)){
+    el.innerHTML = `<ol class="tfdeck" start="${el.dataset.start||1}">${items.map((it,i)=>`<li><span>${it.q}</span><b class="tfans ${it.a?'t':'f'}" data-s="${i+1}">${it.a?'✔ True':'✘ False'}</b></li>`).join('')}</ol>`;
+    return;
+  }
+  let got = 0, done = 0;
+  el.classList.add('tfbox');
+  el.innerHTML = items.map((it,i)=>`<div class="tfrow"><div class="tfq">${i+1}. ${it.q}</div><div class="tfb"><button class="btn t">True</button><button class="btn f">False</button></div><div class="tffb"></div></div>`).join('') + `<div class="tfscore"></div>`;
+  $$('.tfrow', el).forEach((r,i) => $$('button', r).forEach(b => b.onclick = () => {
+    if(r.dataset.done) return; r.dataset.done = 1; done++;
+    const ok = b.classList.contains('t') === items[i].a; if(ok) got++;
+    b.classList.add(ok ? 'right' : 'wrong');
+    $('.tffb', r).innerHTML = `<b style="color:${ok?'var(--green)':'var(--acc2)'}">${ok?'Correct':'Not quite'}: ${items[i].a?'True':'False'}.</b> ${items[i].why}`;
+    $('.tfscore', el).textContent = `${got} / ${done} correct`;
+  }));
+};
+
+/* ---------- which kingdom? ---------- */
+const QUIZ = [['yeast','Yeast','fungi'],['chlorella','Chlorella','protoctists'],['amoeba','Amoeba','protoctists'],['lactobacillus','Lactobacillus bulgaricus','bacteria'],
+  ['mushrooms','Mushrooms','fungi'],['moss','Moss','plants'],['corals','Coral','animals'],['jellyfish','Jellyfish','animals'],['mucor','Mucor (bread mould)','fungi'],
+  ['pneumococcus','Pneumococcus','bacteria'],['ferns','Fern','plants'],['snail','Snail','animals'],['turkey-tail','Turkey tail','fungi'],['tmv','Tobacco mosaic virus','viruses'],
+  ['influenza','Influenza','viruses'],['oak','Oak tree','plants']];
+C['kingdom-quiz'] = el => {
+  const base = el.dataset.img || 'img/'; el.classList.add('tool');
+  let order = QUIZ.map((_,i)=>i).sort(()=>Math.random()-.5), i = 0, got = 0;
+  const draw = () => {
+    if(i >= order.length){ el.innerHTML = `<div style="padding:20px;text-align:center"><div style="font:900 40px 'Barlow Condensed',sans-serif">${got} / ${order.length}</div><button class="btn again">Play again</button></div>`; $('.again',el).onclick = () => { order.sort(()=>Math.random()-.5); i = 0; got = 0; draw(); }; return; }
+    const [img, name, ans] = QUIZ[order[i]];
+    el.innerHTML = `<div class="kq"><img src="${base}${img}.webp" alt="${name}"><div><div class="kqn">${i+1} / ${order.length} · <b>${name}</b></div><p style="margin:6px 0">Which group does it belong to?</p><div class="kqb">${KINGDOMS.map(g=>`<button class="btn" data-k="${g.id}">${g.name}</button>`).join('')}</div><div class="kqf"></div></div></div>`;
+    $$('.kqb .btn', el).forEach(b => b.onclick = () => {
+      if(el.dataset.lock) return; el.dataset.lock = 1; const ok = b.dataset.k === ans; if(ok) got++;
+      b.classList.add(ok?'right':'wrong'); $(`.kqb [data-k="${ans}"]`, el).classList.add('right');
+      $('.kqf', el).innerHTML = `${ok?'✔ Correct':'✘ It’s '+KINGDOMS.find(g=>g.id===ans).name}${ans==='viruses'?' (not a kingdom: viruses aren’t living)':''} <button class="btn sm nx">Next →</button>`;
+      $('.nx', el).onclick = () => { delete el.dataset.lock; i++; draw(); };
+    });
+  };
+  draw();
+};
+
+/* ---------- gallery with lightbox ---------- */
+C['gallery'] = el => {
+  el.classList.add('gal');
+  $$('figure', el).forEach(f => f.addEventListener('click', () => {
+    const img = $('img', f), cap = $('figcaption', f);
+    const box = document.createElement('div'); box.className = 'lightbox';
+    box.innerHTML = `<img src="${img.src}" alt="${img.alt}"><div>${cap ? cap.innerHTML : ''}</div>`;
+    box.onclick = () => box.remove(); document.body.appendChild(box);
+  }));
+};
+
+/* ---------- 2c widget: enzyme denaturation & specificity (Amylase / Pepsin / Lipase) ---------- */
+C['enzyme-denat'] = el => {
+  const deck = isDeck(el);
+  el.classList.add('nonav');
+  el.addEventListener('click', e => e.stopPropagation());
+  el.style.cssText += `display:flex;flex-direction:column;gap:${deck?10:8}px;width:100%;height:100%;min-height:0;font-family:Barlow,Arial,sans-serif`;
+
+  const ENZ = {
+    amylase: { id:'amylase', name:'Amylase', optTemp:37, optPh:7.0, phW:2.3, fill:'#2b8a6e', stroke:'#0d4d3c', curve:'#1f6e8c', subFill:'#f39c12', subStroke:'#a35f00', prodFill:'#f7b731', shape:'square', sub:'Starch', prod:'Maltose' },
+    pepsin:  { id:'pepsin',  name:'Pepsin',  optTemp:37, optPh:2.0, phW:1.7, fill:'#7b3fa0', stroke:'#3e1959', curve:'#8e24aa', subFill:'#2980b9', subStroke:'#14486b', prodFill:'#5dade2', shape:'wedge',  sub:'Protein', prod:'Amino acids' },
+    lipase:  { id:'lipase',  name:'Lipase',  optTemp:37, optPh:8.0, phW:2.1, fill:'#2e7d32', stroke:'#134218', curve:'#2e7d32', subFill:'#d4a017', subStroke:'#785800', prodFill:'#f1c40f', shape:'round',  sub:'Lipid', prod:'Fatty acids + glycerol' }
+  };
+  const bSt = deck
+    ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:7px 14px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
+    : 'font:700 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 11px;border:2px solid #111;border-radius:6px;background:#fff;color:#111;cursor:pointer';
+  const lblFs = deck ? '28px' : '13.5px';
+  const gridCols = deck ? '1.08fr 0.92fr' : 'repeat(auto-fit,minmax(270px,1fr))';
+
+  el.innerHTML = `
+    <div class="ez-pick" style="display:flex;flex-wrap:wrap;gap:${deck?8:6}px;align-items:center">
+      <button type="button" class="ez-b" data-e="amylase" style="${bSt}">Amylase (pH 7)</button>
+      <button type="button" class="ez-b" data-e="pepsin" style="${bSt}">Pepsin (pH 2)</button>
+      <button type="button" class="ez-b" data-e="lipase" style="${bSt}">Lipase (pH 8)</button>
+      <button type="button" class="ez-pause" style="${bSt};margin-left:auto;background:#111;color:#fff">❚❚ Pause</button>
+      <button type="button" class="ez-rst" style="${bSt};background:#005e22;border-color:#005e22;color:#fff">Fresh enzymes</button>
+      <button type="button" class="ez-cool" style="${bSt};display:none;background:#c62828;border-color:#c62828;color:#fff">Cool to 37 °C</button>
+    </div>
+    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?14:12}px;flex:1;min-height:0;align-items:stretch">
+      <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;min-height:0">
+        <div style="border:${deck?3.5:2}px solid #111;border-radius:8px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?220:210}px;display:flex;flex-direction:column">
+          <canvas class="ez-cv" style="display:block;width:100%;flex:1;min-height:0;aspect-ratio:560/340"></canvas>
+          <div class="ez-leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;padding:${deck?'6px 12px':'5px 9px'};background:#f5f2ea;border-top:1.5px solid #d4cfc3;font-size:${deck?28:12}px;font-weight:700"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:${deck?10:8}px">
+          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'6px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
+            <span style="display:flex;justify-content:space-between">Temp <b class="ez-vt" style="color:#005e22">37 °C</b></span>
+            <input class="ez-rt" type="range" min="0" max="70" step="1" value="37" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:4px">
+          </label>
+          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'6px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
+            <span style="display:flex;justify-content:space-between">pH <b class="ez-vp" style="color:#005e22">pH 7.0</b></span>
+            <input class="ez-rp" type="range" min="1" max="13" step="0.5" value="7" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:4px">
+          </label>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;min-height:0">
+        <div style="background:#fbfaf6;border:${deck?3:2}px solid #111;border-radius:8px;padding:${deck?10:8}px;flex:1;display:flex;flex-direction:column;min-height:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+            <b style="font:800 ${deck?30:14.5}px/1 'Barlow Condensed',sans-serif;text-transform:uppercase">Rate graph</b>
+            <span style="display:flex;gap:6px">
+              <button type="button" class="ez-gt" style="${bSt};font-size:${deck?28:12}px;padding:${deck?'4px 12px':'3px 8px'}">Temp</button>
+              <button type="button" class="ez-gp" style="${bSt};font-size:${deck?28:12}px;padding:${deck?'4px 12px':'3px 8px'}">pH</button>
+            </span>
+          </div>
+          <div class="ez-svg" style="flex:1;min-height:0"></div>
+          <div class="ez-met" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;text-align:center;font-size:${deck?28:12}px">
+            <div style="background:#fff;border:1px solid #d4cfc3;border-radius:5px;padding:4px"><small style="display:block;color:#555;font-weight:700;font-size:${deck?28:11}px">Rate</small><b class="ez-mr">100%</b></div>
+            <div style="background:#fff;border:1px solid #d4cfc3;border-radius:5px;padding:4px"><small style="display:block;color:#555;font-weight:700;font-size:${deck?28:11}px">Active</small><b class="ez-ma">6/6</b></div>
+            <div style="background:#fff;border:1px solid #d4cfc3;border-radius:5px;padding:4px"><small style="display:block;color:#555;font-weight:700;font-size:${deck?28:11}px">Products</small><b class="ez-mp">0</b></div>
+          </div>
+        </div>
+        <div class="ez-st" style="padding:${deck?'8px 12px':'8px 10px'};border-radius:7px;border-left:5px solid #2b8a6e;background:#eef7f4;font-size:${deck?28:13.5}px;line-height:1.25"></div>
+      </div>
+    </div>`;
+
+  const cv = $('.ez-cv', el), ctx = cv.getContext('2d');
+  const rt = $('.ez-rt', el), rp = $('.ez-rp', el), vt = $('.ez-vt', el), vp = $('.ez-vp', el);
+  const leg = $('.ez-leg', el), svgBox = $('.ez-svg', el), stBox = $('.ez-st', el);
+  const mr = $('.ez-mr', el), ma = $('.ez-ma', el), mp = $('.ez-mp', el);
+  const pauseBtn = $('.ez-pause', el), rstBtn = $('.ez-rst', el), coolBtn = $('.ez-cool', el);
+  const gtBtn = $('.ez-gt', el), gpBtn = $('.ez-gp', el);
+
+  const CW = 560, CH = 340;
+  let enzId = 'amylase', temp = 37, ph = 7.0, gMode = 'temp', paused = false, made = 0;
+  let enzymes = [], subs = [], prods = [], sparks = [];
+
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const lerpHex = (h1, h2, t) => {
+    const c1 = parseInt(h1.slice(1), 16), c2 = parseInt(h2.slice(1), 16);
+    return `rgb(${Math.round(lerp((c1>>16)&255,(c2>>16)&255,t))},${Math.round(lerp((c1>>8)&255,(c2>>8)&255,t))},${Math.round(lerp(c1&255,c2&255,t))})`;
+  };
+  const rrect = (x, y, w, h, r) => {
+    if (ctx.roundRect) { ctx.roundRect(x, y, w, h, r); return; }
+    ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
+  };
+  const tCurve = (T, opt) => T<=0 ? 0.04 : T<=opt ? 0.04+0.96*Math.pow(T/opt,1.55) : Math.max(0, Math.exp(-3.4*Math.pow((T-opt)/24,2))*Math.max(0,1-(T-opt)/26));
+  const pCurve = (p, e) => { const v = Math.exp(-1.7*Math.pow((p-e.optPh)/e.phW,2)); return v<0.03?0:v; };
+  const phDen = (p, e) => { const d = Math.abs(p-e.optPh)/e.phW; return d<=0.75 ? 0 : Math.min(1,(d-0.75)/1.05); };
+  const avgHeat = () => enzymes.length ? enzymes.reduce((s,e)=>s+e.hd,0)/enzymes.length : 0;
+  const effRate = () => {
+    const e = ENZ[enzId], intact = Math.max(0, 1 - avgHeat());
+    const kin = temp <= e.optTemp ? (0.06 + 0.94*Math.pow(Math.max(0,temp)/e.optTemp,1.5)) : 1.05;
+    const pf = pCurve(ph, e);
+    return Math.min(tCurve(temp, e.optTemp)*pf, intact*kin*pf);
+  };
+
+  const spawnSub = () => { const a = Math.random()*6.28; return { x:32+Math.random()*(CW-64), y:42+Math.random()*(CH-68), vx:Math.cos(a), vy:Math.sin(a), rot:Math.random()*6.28, vr:(Math.random()-.5)*1.4, bound:null, cd:0 }; };
+  const reset = () => {
+    enzymes = []; subs = []; prods = []; sparks = []; made = 0;
+    for (let r=0; r<2; r++) for (let c=0; c<3; c++) {
+      const a = Math.random()*6.28;
+      enzymes.push({ x:105+c*175+(Math.random()-.5)*24, y:108+r*142+(Math.random()-.5)*20, vx:Math.cos(a)*0.35, vy:Math.sin(a)*0.35, rot:(Math.random()-.5)*0.5, hd:0, busy:null, bt:0 });
+    }
+    for (let i=0; i<16; i++) subs.push(spawnSub());
+    const ec = ENZ[enzId];
+    leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:12px;height:12px;border:1.5px solid #111;border-radius:3px;background:${ec.fill};display:inline-block"></i>${ec.name}</span>` +
+      `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:12px;height:12px;border:1.5px solid #111;border-radius:3px;background:#ef5350;display:inline-block"></i>Denatured</span>` +
+      `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:12px;height:12px;border:1.5px solid #111;border-radius:${ec.shape==='round'?'50%':'3px'};background:${ec.subFill};display:inline-block"></i>${ec.sub} → ${ec.prod}</span>`;
+    $$('.ez-b', el).forEach(b => {
+      const on = b.dataset.e === enzId;
+      b.style.background = on ? ENZ[b.dataset.e].fill : '#fff';
+      b.style.borderColor = on ? ENZ[b.dataset.e].fill : '#111';
+      b.style.color = on ? '#fff' : '#111';
+    });
+    updateUI();
+  };
+
+  const renderGraph = () => {
+    const ec = ENZ[enzId], hd = avgHeat(), eff = effRate();
+    gtBtn.style.background = gMode==='temp'?'#111':'#fff'; gtBtn.style.color = gMode==='temp'?'#fff':'#111';
+    gpBtn.style.background = gMode==='ph'?'#111':'#fff'; gpBtn.style.color = gMode==='ph'?'#fff':'#111';
+    if (gMode === 'temp') {
+      const X = t => 48 + (t/70)*412, Y = r => 196 - r*158;
+      let d = ''; for (let t=0; t<=70; t++) d += (t?'L':'M')+X(t).toFixed(1)+' '+Y(tCurve(t,37)).toFixed(1)+' ';
+      const cx = X(temp), cyA = Y(eff), cyT = Y(tCurve(temp,37)), cooled = hd > 0.65 && temp < 48;
+      svgBox.innerHTML = `<svg viewBox="0 0 480 238" style="width:100%;height:auto;display:block" font-family="Barlow,Arial,sans-serif">
+        <rect x="${X(48).toFixed(1)}" y="24" width="${(X(70)-X(48)).toFixed(1)}" height="172" fill="#fdecea" opacity=".75"/>
+        <text x="${X(59).toFixed(1)}" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#8e0000">Denatured</text>
+        <path d="M48 24 V196 H468" fill="none" stroke="#111" stroke-width="2.5"/>
+        ${[0,10,20,30,40,50,60,70].map(v=>`<text x="${X(v).toFixed(1)}" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#333">${v}</text>`).join('')}
+        <line x1="${X(37).toFixed(1)}" y1="30" x2="${X(37).toFixed(1)}" y2="196" stroke="#2b8a6e" stroke-dasharray="4 4" stroke-width="1.8"/>
+        <text x="${X(37).toFixed(1)}" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#0d4d3c">Opt (37 °C)</text>
+        <path d="${d}" fill="none" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>
+        <text x="256" y="233" text-anchor="middle" font-size="13" font-weight="700">Temperature / °C</text>
+        <text x="16" y="112" text-anchor="middle" font-size="13" font-weight="700" transform="rotate(-90 16 112)">Rate</text>
+        ${cooled
+          ? `<line x1="${cx.toFixed(1)}" y1="${cyT.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cyA.toFixed(1)}" stroke="#8e0000" stroke-dasharray="3 3" stroke-width="2"/><circle cx="${cx.toFixed(1)}" cy="${cyA.toFixed(1)}" r="8" fill="#ef5350" stroke="#111" stroke-width="2.5"/>`
+          : `<circle cx="${cx.toFixed(1)}" cy="${cyA.toFixed(1)}" r="8" fill="${ec.subFill}" stroke="#111" stroke-width="2.5"/>`}
+      </svg>`;
+    } else {
+      const X = p => 48 + (p/14)*412, Y = r => 196 - r*158;
+      let curves = '';
+      ['pepsin','amylase','lipase'].forEach(id => {
+        const e = ENZ[id], act = id === enzId;
+        let d = ''; for (let p=0; p<=14; p+=0.25) d += (p?'L':'M')+X(p).toFixed(1)+' '+Y(pCurve(p,e)).toFixed(1)+' ';
+        curves += `<path d="${d}" fill="none" stroke="${e.curve}" stroke-width="${act?4:2}" ${act?'':'stroke-dasharray="5 4" opacity=".45"'}/>`;
+        curves += `<text x="${X(e.optPh).toFixed(1)}" y="${act?22:34}" text-anchor="middle" font-size="${act?12.5:11}" font-weight="800" fill="${e.curve}">${e.name} (${e.optPh})</text>`;
+      });
+      svgBox.innerHTML = `<svg viewBox="0 0 480 238" style="width:100%;height:auto;display:block" font-family="Barlow,Arial,sans-serif">
+        <path d="M48 24 V196 H468" fill="none" stroke="#111" stroke-width="2.5"/>
+        ${[0,2,4,6,7,8,10,12,14].map(v=>`<text x="${X(v).toFixed(1)}" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#333">${v}</text>`).join('')}
+        ${curves}
+        <circle cx="${X(ph).toFixed(1)}" cy="${Y(pCurve(ph,ec)*(1-hd)).toFixed(1)}" r="8" fill="${ec.subFill}" stroke="#111" stroke-width="2.5"/>
+        <text x="256" y="233" text-anchor="middle" font-size="13" font-weight="700">pH</text>
+        <text x="16" y="112" text-anchor="middle" font-size="13" font-weight="700" transform="rotate(-90 16 112)">Rate</text>
+      </svg>`;
+    }
+  };
+
+  const updateUI = () => {
+    const ec = ENZ[enzId], hd = avgHeat(), pd = phDen(ph, ec);
+    const intact = enzymes.filter(e => Math.max(e.hd, pd) < 0.5).length;
+    vt.textContent = temp + ' °C'; vp.textContent = 'pH ' + ph.toFixed(1);
+    mr.textContent = Math.round(effRate()*100) + '%'; ma.textContent = `${intact}/${enzymes.length}`; mp.textContent = String(made);
+    coolBtn.style.display = (temp >= 55 && hd > 0.5) ? '' : 'none';
+    let bg='#eef7f4', bd='#2b8a6e', msg='';
+    if (hd > 0.65 && temp < 48) { bg='#fdecea'; bd='#c62828'; msg=`<b>Still denatured after cooling to ${temp} °C!</b> Heat broke bonds permanently — cooling does not restore the active site.`; }
+    else if (temp >= 52 || hd > 0.55) { bg='#fdecea'; bd='#c62828'; msg=`<b>Denatured by heat!</b> Active site changed shape so ${ec.sub.toLowerCase()} no longer fits (✘).`; }
+    else if (pd > 0.55) { bg='#fdecea'; bd='#c62828'; msg=`<b>Denatured by extreme pH!</b> ${ec.name}’s optimum is pH ${ec.optPh}; wrong pH alters the active site.`; }
+    else if (temp <= 15) { bg='#eef5fc'; bd='#1565c0'; msg=`<b>Cold (${temp} °C) — slow, NOT denatured.</b> Low kinetic energy means fewer collisions.`; }
+    else { msg=`<b>Active (${ec.name}):</b> ${ec.sub} fits the complementary active site → ${ec.prod.toLowerCase()}.`; }
+    stBox.style.background = bg; stBox.style.borderLeftColor = bd; stBox.innerHTML = msg;
+    renderGraph();
+  };
+
+  const drawEnzyme = (e, den, now, ec) => {
+    ctx.save(); ctx.translate(e.x, e.y);
+    const vib = temp > 42 ? (temp - 42) * 0.08 : 0;
+    if (vib > 0 && !paused) ctx.translate(Math.sin(now*45+e.x)*vib, Math.cos(now*52+e.y)*vib);
+    ctx.rotate(e.rot);
+    if (e.busy) { ctx.beginPath(); ctx.arc(0,0,38,0,6.28); ctx.fillStyle = ec.subFill+'38'; ctx.fill(); }
+    ctx.beginPath();
+    if (ec.shape === 'square') {
+      const nL=lerp(-10,-14,den), nR=lerp(10,16,den), nD=lerp(-6,-22,den);
+      ctx.moveTo(-28,4); ctx.bezierCurveTo(-32,-16,-20,-28,nL,-28);
+      if (den<0.15) { ctx.lineTo(nL,nD); ctx.lineTo(nR,nD); ctx.lineTo(nR,-28); }
+      else { ctx.quadraticCurveTo(-4,nD+7*den,2,lerp(-6,-15,den)); ctx.quadraticCurveTo(10,nD-4*den,nR,-26); }
+      ctx.bezierCurveTo(24,-26,33,-12,29,8); ctx.bezierCurveTo(25,27,12,32,0,31); ctx.bezierCurveTo(-15,30,-25,22,-28,4);
+    } else if (ec.shape === 'wedge') {
+      const vL=lerp(-15,-18,den), vR=lerp(15,19,den), vY=lerp(-3,-23,den), vX=lerp(0,8,den);
+      ctx.moveTo(-30,8); ctx.lineTo(-27,-18); ctx.quadraticCurveTo(-24,-29,vL,-28);
+      if (den<0.15) { ctx.lineTo(0,-3); ctx.lineTo(vR,-28); }
+      else { ctx.quadraticCurveTo(-5,vY-5*den,vX,vY); ctx.quadraticCurveTo(11,-29,vR,-24); }
+      ctx.quadraticCurveTo(26,-27,29,-15); ctx.lineTo(31,10); ctx.quadraticCurveTo(20,30,0,29); ctx.quadraticCurveTo(-22,29,-30,8);
+    } else {
+      ctx.moveTo(-30,2); ctx.bezierCurveTo(-34,-18,-24,-30,-14,-27);
+      if (den<0.15) ctx.arc(0,-26,14,Math.PI,0,true);
+      else ctx.bezierCurveTo(-8,lerp(-12,-25,den),6,lerp(-12,-31,den),15,-24);
+      ctx.bezierCurveTo(25,-29,35,-15,30,6); ctx.bezierCurveTo(32,24,15,33,0,28); ctx.bezierCurveTo(-16,33,-32,22,-30,2);
+    }
+    ctx.closePath();
+    ctx.fillStyle = lerpHex(ec.fill,'#ef5350',den); ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = lerpHex(ec.stroke,'#8e0000',den); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = '800 9.5px Barlow,Arial'; ctx.textAlign = 'center';
+    ctx.fillText(den > 0.55 ? 'DENAT.' : ec.name.toUpperCase(), 0, 17);
+    ctx.restore();
+  };
+
+  const drawSub = (s, ec) => {
+    ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.rot);
+    ctx.fillStyle = ec.subFill; ctx.strokeStyle = ec.subStroke; ctx.lineWidth = 2;
+    if (ec.shape === 'square') { ctx.beginPath(); rrect(-9,-10,18,20,4); ctx.fill(); ctx.stroke(); }
+    else if (ec.shape === 'wedge') { ctx.beginPath(); ctx.moveTo(0,13); ctx.lineTo(13,-3); ctx.lineTo(0,-13); ctx.lineTo(-13,-3); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.arc(0,0,11.5,0,6.28); ctx.fill(); ctx.stroke(); }
+    ctx.setLineDash([3,2.5]); ctx.beginPath(); ctx.moveTo(0,-9); ctx.lineTo(0,9); ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+  };
+
+  const step = dt => {
+    if (paused) return;
+    const ec = ENZ[enzId], pd = phDen(ph, ec), spd = 18 + Math.max(0,temp)*2.15;
+    enzymes.forEach(e => {
+      if (temp > 44) e.hd = Math.min(1, e.hd + Math.pow((temp-44)/14,2.2)*0.55*dt);
+      const td = Math.max(e.hd, pd);
+      e.x += e.vx*spd*0.22*dt; e.y += e.vy*spd*0.22*dt;
+      if (e.x<42){e.x=42;e.vx=Math.abs(e.vx);} if (e.x>CW-42){e.x=CW-42;e.vx=-Math.abs(e.vx);}
+      if (e.y<48){e.y=48;e.vy=Math.abs(e.vy);} if (e.y>CH-40){e.y=CH-40;e.vy=-Math.abs(e.vy);}
+      if (e.busy) {
+        if (td > 0.55) { e.busy.bound=null; e.busy.cd=0.7; e.busy=null; }
+        else {
+          e.bt -= dt;
+          const sd = ec.shape==='round'?24:18, nx = e.x+Math.sin(e.rot)*sd, ny = e.y-Math.cos(e.rot)*sd;
+          e.busy.x = nx; e.busy.y = ny; e.busy.rot = e.rot;
+          if (e.bt <= 0) {
+            const ea = e.rot - Math.PI/2;
+            [-1,1].forEach(side => prods.push({ x:nx+Math.cos(e.rot)*side*6, y:ny+Math.sin(e.rot)*side*6, vx:(Math.cos(ea)+Math.cos(e.rot)*side*0.5)*68, vy:(Math.sin(ea)+Math.sin(e.rot)*side*0.5)*68, rot:e.rot+side*0.25, vr:side*2.4, life:1.4 }));
+            made++; const s = e.busy; s.bound=null; s.x=Math.random()<.5?20:CW-20; s.y=42+Math.random()*(CH-64); const a2=Math.random()*6.28; s.vx=Math.cos(a2); s.vy=Math.sin(a2); s.cd=0.6; e.busy=null;
+          }
+        }
+      }
+    });
+    subs.forEach(s => {
+      if (s.bound) return; if (s.cd>0) s.cd-=dt;
+      s.x += s.vx*spd*dt; s.y += s.vy*spd*dt; s.rot += s.vr*(0.4+temp/40)*dt;
+      if (s.x<16){s.x=16;s.vx=Math.abs(s.vx);} if (s.x>CW-16){s.x=CW-16;s.vx=-Math.abs(s.vx);}
+      if (s.y<38){s.y=38;s.vy=Math.abs(s.vy);} if (s.y>CH-16){s.y=CH-16;s.vy=-Math.abs(s.vy);}
+      if (s.cd>0) return;
+      for (const e of enzymes) {
+        const dx=s.x-e.x, dy=s.y-e.y, d=Math.hypot(dx,dy);
+        if (d < 35) {
+          if (Math.max(e.hd, pd) > 0.48) { const nx=dx/(d||1), ny=dy/(d||1); s.vx=nx; s.vy=ny; s.x=e.x+nx*37; s.y=e.y+ny*37; s.cd=0.45; sparks.push({x:(s.x+e.x)/2,y:(s.y+e.y)/2,life:0.55}); }
+          else if (!e.busy) { e.busy=s; e.bt=Math.max(0.24,0.55-temp*0.005); s.bound=e; }
+          else { const nx=dx/(d||1), ny=dy/(d||1); s.vx=nx; s.vy=ny; s.cd=0.25; }
+          break;
+        }
+      }
+    });
+    for (let i=prods.length-1; i>=0; i--) { const p=prods[i]; p.x+=p.vx*dt; p.y+=p.vy*dt; p.rot+=p.vr*dt; p.life-=dt*0.75; if(p.life<=0) prods.splice(i,1); }
+    for (let i=sparks.length-1; i>=0; i--) { sparks[i].life-=dt*1.4; if(sparks[i].life<=0) sparks.splice(i,1); }
+  };
+
+  const render = now => {
+    const dpr = Math.min(window.devicePixelRatio||1, 2), rect = cv.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    if (cv.width !== Math.round(rect.width*dpr) || cv.height !== Math.round(rect.height*dpr)) { cv.width=Math.round(rect.width*dpr); cv.height=Math.round(rect.height*dpr); }
+    ctx.save(); ctx.scale((rect.width*dpr)/CW, (rect.height*dpr)/CH);
+    ctx.fillStyle = temp>=52 ? '#fff5f5' : temp<=12 ? '#f2f8ff' : '#fbfaf6'; ctx.fillRect(0,0,CW,CH);
+    const ec = ENZ[enzId], pd = phDen(ph, ec);
+    enzymes.forEach(e => drawEnzyme(e, Math.max(e.hd, pd), now, ec));
+    subs.forEach(s => drawSub(s, ec));
+    prods.forEach(p => {
+      ctx.save(); ctx.globalAlpha=Math.max(0,Math.min(1,p.life)); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle=ec.prodFill; ctx.strokeStyle=ec.subStroke; ctx.lineWidth=1.5;
+      ctx.beginPath();
+      if (ec.shape==='square') rrect(-4.5,-8.5,9,17,3);
+      else if (ec.shape==='wedge') { ctx.moveTo(0,9); ctx.lineTo(8,-3); ctx.lineTo(0,-9); ctx.closePath(); }
+      else ctx.arc(0,0,6.5,0,6.28);
+      ctx.fill(); ctx.stroke(); ctx.restore();
+    });
+    sparks.forEach(sp => { ctx.save(); ctx.globalAlpha=Math.max(0,sp.life*1.8); ctx.fillStyle='#c62828'; ctx.font='900 18px Barlow,Arial'; ctx.textAlign='center'; ctx.fillText('✘',sp.x,sp.y+6); ctx.restore(); });
+    ctx.restore();
+  };
+
+  $$('.ez-b', el).forEach(b => b.onclick = () => { enzId = b.dataset.e; ph = ENZ[enzId].optPh; rp.value = String(ph); reset(); });
+  rt.oninput = () => { temp = +rt.value; gMode = 'temp'; updateUI(); };
+  rp.oninput = () => { ph = +rp.value; gMode = 'ph'; updateUI(); };
+  pauseBtn.onclick = () => { paused = !paused; pauseBtn.textContent = paused ? '▶ Play' : '❚❚ Pause'; };
+  rstBtn.onclick = reset;
+  coolBtn.onclick = () => { temp = 37; rt.value = '37'; updateUI(); };
+  gtBtn.onclick = () => { gMode = 'temp'; renderGraph(); };
+  gpBtn.onclick = () => { gMode = 'ph'; renderGraph(); };
+  reset();
+
+  let vis = true, last = performance.now(), acc = 0;
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(el);
+  (function loop(now){
+    requestAnimationFrame(loop);
+    const dt = Math.min((now - last)/1000, 0.08); last = now;
+    if (!vis || document.hidden || el.offsetParent === null) return;
+    step(dt); render(now/1000);
+    acc += dt; if (acc >= 0.25) { acc = 0; updateUI(); }
+  })(performance.now());
+};
+
+/* ---------- 2d widget: membrane transport lab (Osmosis / Diffusion / Active transport) ---------- */
+C['membrane-lab'] = el => {
+  const deck = isDeck(el);
+  el.classList.add('nonav');
+  el.addEventListener('click', e => e.stopPropagation());
+  el.style.cssText += `display:flex;flex-direction:column;gap:${deck?10:8}px;width:100%;height:100%;min-height:0;font-family:Barlow,Arial,sans-serif`;
+
+  const bSt = deck
+    ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:7px 14px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
+    : 'font:700 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 11px;border:2px solid #111;border-radius:6px;background:#fff;color:#111;cursor:pointer';
+  const lblFs = deck ? '28px' : '13.5px';
+  const gridCols = deck ? '1.12fr 0.88fr' : 'repeat(auto-fit,minmax(260px,1fr))';
+
+  el.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?8:6}px;align-items:center">
+      <button type="button" class="ml-p" data-p="osmosis" data-c="#2e7d32" style="${bSt}">Osmosis</button>
+      <button type="button" class="ml-p" data-p="diffusion" data-c="#1f6e8c" style="${bSt}">Diffusion</button>
+      <button type="button" class="ml-p" data-p="active" data-c="#c0611b" style="${bSt}">Active transport</button>
+      <button type="button" class="ml-atp" style="${bSt};display:none;background:#c0611b;border-color:#c0611b;color:#fff">⚡ ATP: ON</button>
+      <button type="button" class="ml-pause" style="${bSt};margin-left:auto;background:#111;color:#fff">❚❚ Pause</button>
+      <button type="button" class="ml-rst" style="${bSt};background:#005e22;border-color:#005e22;color:#fff">Reset</button>
+    </div>
+    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?14:12}px;flex:1;min-height:0;align-items:stretch">
+      <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;min-height:0">
+        <div style="border:${deck?3.5:2}px solid #111;border-radius:8px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?220:210}px;display:flex;flex-direction:column">
+          <canvas class="ml-cv" style="display:block;width:100%;flex:1;min-height:0;aspect-ratio:560/320"></canvas>
+          <div class="ml-leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;padding:${deck?'6px 12px':'5px 9px'};background:#f5f2ea;border-top:1.5px solid #d4cfc3;font-size:${deck?28:12}px;font-weight:700"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:${deck?10:8}px">
+          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'6px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
+            <span style="display:flex;justify-content:space-between"><span class="ml-gl">Gradient</span><b class="ml-vg" style="color:#005e22">High</b></span>
+            <input class="ml-rg" type="range" min="0" max="10" step="1" value="8" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:4px">
+          </label>
+          <label style="background:#f7f5ef;border:1.5px solid #d4cfc3;border-radius:7px;padding:${deck?'6px 12px':'7px 9px'};font-weight:700;font-size:${lblFs}">
+            <span style="display:flex;justify-content:space-between">Temp <b class="ml-vt" style="color:#005e22">25 °C</b></span>
+            <input class="ml-rt" type="range" min="5" max="55" step="5" value="25" style="width:100%;accent-color:#005e22;cursor:pointer;margin-top:4px">
+          </label>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:${deck?10:8}px;justify-content:center">
+        <div style="background:#fbfaf6;border:${deck?3:2}px solid #111;border-radius:8px;padding:${deck?12:10}px">
+          <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center">
+            <div style="background:#fff;border:1.5px solid #d4cfc3;border-radius:6px;padding:7px"><small class="ml-ll" style="display:block;font-size:${deck?28:11}px;font-weight:700;color:#555">Left</small><b class="ml-cl" style="font-size:${deck?36:22}px">0</b></div>
+            <div><small style="display:block;font-size:${deck?28:10.5}px;font-weight:700;color:#555">Net</small><b class="ml-net" style="font-size:${deck?38:24}px;color:#005e22">→</b></div>
+            <div style="background:#fff;border:1.5px solid #d4cfc3;border-radius:6px;padding:7px"><small class="ml-rl" style="display:block;font-size:${deck?28:11}px;font-weight:700;color:#555">Right</small><b class="ml-cr" style="font-size:${deck?36:22}px">0</b></div>
+          </div>
+        </div>
+        <div class="ml-st" style="padding:${deck?'10px 14px':'9px 11px'};border-radius:7px;border-left:5px solid #2e7d32;background:#eef7f1;font-size:${deck?28:14}px;line-height:1.3"></div>
+      </div>
+    </div>`;
+
+  const cv = $('.ml-cv', el), ctx = cv.getContext('2d');
+  const rg = $('.ml-rg', el), rt = $('.ml-rt', el), gl = $('.ml-gl', el), vg = $('.ml-vg', el), vt = $('.ml-vt', el);
+  const leg = $('.ml-leg', el), ll = $('.ml-ll', el), rl = $('.ml-rl', el), cl = $('.ml-cl', el), cr = $('.ml-cr', el), net = $('.ml-net', el), stBox = $('.ml-st', el);
+  const atpBtn = $('.ml-atp', el), pauseBtn = $('.ml-pause', el), rstBtn = $('.ml-rst', el);
+
+  const CW = 560, CH = 320, MX = 280, PORES = [60, 114, 168, 222, 276];
+  let proc = 'osmosis', grad = 8, temp = 25, atpOn = true, paused = false, pts = [], flash = 0;
+
+  const mkP = (kind, side) => {
+    const r = kind==='sugar'?13.5 : kind==='water'?6 : 8;
+    const x0 = side==='L' ? 16+r : MX+16+r, x1 = side==='L' ? MX-16-r : CW-16-r, a = Math.random()*6.28;
+    return { kind, r, x:x0+Math.random()*(x1-x0), y:26+r+Math.random()*(CH-44-2*r), vx:Math.cos(a), vy:Math.sin(a), cd:0 };
+  };
+
+  const reset = () => {
+    pts = [];
+    atpBtn.style.display = proc==='active' ? '' : 'none';
+    $$('.ml-p', el).forEach(b => {
+      const on = b.dataset.p === proc;
+      b.style.background = on ? b.dataset.c : '#fff';
+      b.style.borderColor = on ? b.dataset.c : '#111';
+      b.style.color = on ? '#fff' : '#111';
+    });
+    if (proc === 'osmosis') {
+      gl.textContent = 'Right sugar'; ll.textContent = 'Water (L)'; rl.textContent = 'Water (R)';
+      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:10px;height:10px;border:1.5px solid #111;border-radius:50%;background:#42a5f5;display:inline-block"></i>Water (passes pores)</span><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:14px;height:14px;border:1.5px solid #111;border-radius:50%;background:#ffb74d;display:inline-block"></i>Sugar (too big)</span>`;
+      const rSug = Math.round(grad*1.3), rWat = Math.max(8, 30 - Math.round((rSug-2)*1.5));
+      for (let i=0;i<2;i++) pts.push(mkP('sugar','L')); for (let i=0;i<rSug;i++) pts.push(mkP('sugar','R'));
+      for (let i=0;i<30;i++) pts.push(mkP('water','L')); for (let i=0;i<rWat;i++) pts.push(mkP('water','R'));
+    } else if (proc === 'diffusion') {
+      gl.textContent = 'Gradient'; ll.textContent = 'Left'; rl.textContent = 'Right';
+      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:11px;height:11px;border:1.5px solid #111;border-radius:50%;background:#ef5350;display:inline-block"></i>Diffusing particles (high → low)</span>`;
+      const nL = Math.round(21 + grad*1.9);
+      for (let i=0;i<nL;i++) pts.push(mkP('diff','L')); for (let i=0;i<42-nL;i++) pts.push(mkP('diff','R'));
+    } else {
+      gl.textContent = 'Cell ions (R)'; ll.textContent = 'Soil (low)'; rl.textContent = 'Root (high)';
+      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:11px;height:11px;border:1.5px solid #111;border-radius:50%;background:#8e24aa;display:inline-block"></i>Mineral ion</span><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:11px;height:11px;border:1.5px solid #111;border-radius:3px;background:#ffd600;display:inline-block"></i>ATP pump</span>`;
+      for (let i=0;i<10;i++) pts.push(mkP('ion','L')); for (let i=0;i<14+grad*2;i++) pts.push(mkP('ion','R'));
+    }
+    updateUI();
+  };
+
+  const updateUI = () => {
+    vt.textContent = temp + ' °C';
+    vg.textContent = grad<=2 ? 'Low' : grad<=6 ? 'Medium' : 'High';
+    const k = proc==='osmosis'?'water' : proc==='active'?'ion' : 'diff';
+    let nL=0, nR=0; pts.forEach(p => { if (p.kind===k) { if (p.x<MX) nL++; else nR++; } });
+    cl.textContent = String(nL); cr.textContent = String(nR);
+    if (proc === 'osmosis') {
+      net.textContent = nL>nR+2?'→':nR>nL+2?'←':'⇌';
+      stBox.style.borderLeftColor='#2e7d32'; stBox.style.background='#eef7f1';
+      stBox.innerHTML = '<b>Osmosis (water only):</b> Small water molecules cross the partially permeable membrane from dilute → concentrated. Large sugar molecules cannot pass.';
+    } else if (proc === 'diffusion') {
+      net.textContent = nL>nR+2?'→':nR>nL+2?'←':'⇌';
+      stBox.style.borderLeftColor='#1f6e8c'; stBox.style.background='#eef6f9';
+      stBox.innerHTML = nL>nR+2 ? '<b>Passive diffusion:</b> Random motion moves particles down the concentration gradient (high → low). No ATP needed.' : '<b>Dynamic equilibrium:</b> Equal concentration on both sides — particles still move randomly with zero net flow.';
+    } else {
+      net.textContent = atpOn ? '→ ⚡' : '✕';
+      stBox.style.borderLeftColor = atpOn?'#c0611b':'#c62828'; stBox.style.background = atpOn?'#fff5eb':'#fdecea';
+      stBox.innerHTML = atpOn ? '<b>Active transport:</b> Carrier protein pumps ions <b>against</b> the gradient (low → high) using ATP from respiration.' : '<b>No ATP (respiration stopped):</b> Active transport halts immediately — unlike passive diffusion and osmosis.';
+    }
+  };
+
+  const step = dt => {
+    if (paused) return;
+    const spd = 38 + temp*2.1;
+    if (flash > 0) flash = Math.max(0, flash - dt*2.5);
+    pts.forEach(p => {
+      if (p.cd > 0) p.cd -= dt;
+      const ox = p.x, s = p.kind==='sugar' ? spd*0.42 : spd;
+      p.x += p.vx*s*dt; p.y += p.vy*s*dt;
+      if (Math.random() < 0.04) { const a = Math.atan2(p.vy,p.vx)+(Math.random()-.5)*0.9; p.vx=Math.cos(a); p.vy=Math.sin(a); }
+      if (p.x<12+p.r){p.x=12+p.r;p.vx=Math.abs(p.vx);} if (p.x>CW-12-p.r){p.x=CW-12-p.r;p.vx=-Math.abs(p.vx);}
+      if (p.y<24+p.r){p.y=24+p.r;p.vy=Math.abs(p.vy);} if (p.y>CH-12-p.r){p.y=CH-12-p.r;p.vy=-Math.abs(p.vy);}
+      const cross = (ox<MX && p.x>=MX-p.r-4) || (ox>MX && p.x<=MX+p.r+4);
+      if (cross) {
+        if (proc === 'osmosis') {
+          if (p.kind==='sugar' || !PORES.some(py => Math.abs(p.y-py)<15)) {
+            if (ox<MX){p.x=MX-p.r-6;p.vx=-Math.abs(p.vx);} else {p.x=MX+p.r+6;p.vx=Math.abs(p.vx);}
+          }
+        } else if (proc === 'active') {
+          if (atpOn && ox<MX && Math.abs(p.y-164)<26 && p.cd<=0) { p.x=MX+p.r+14; p.vx=Math.abs(p.vx)+0.3; p.cd=1.4; flash=1; }
+          else if (ox<MX){p.x=MX-p.r-6;p.vx=-Math.abs(p.vx);} else {p.x=MX+p.r+6;p.vx=Math.abs(p.vx);}
+        }
+      }
+    });
+  };
+
+  const render = () => {
+    const dpr = Math.min(window.devicePixelRatio||1, 2), rect = cv.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    if (cv.width !== Math.round(rect.width*dpr) || cv.height !== Math.round(rect.height*dpr)) { cv.width=Math.round(rect.width*dpr); cv.height=Math.round(rect.height*dpr); }
+    ctx.save(); ctx.scale((rect.width*dpr)/CW, (rect.height*dpr)/CH);
+    ctx.fillStyle='#fbfaf6'; ctx.fillRect(0,0,CW,CH);
+    ctx.fillStyle='#666'; ctx.font='800 12px Barlow,Arial'; ctx.textAlign='left';
+    ctx.fillText(proc==='osmosis'?'DILUTE (HIGH WATER POTENTIAL)':proc==='active'?'SOIL (LOW CONC.)':'SIDE A', 12, 16);
+    ctx.textAlign='right';
+    ctx.fillText(proc==='osmosis'?'SUGAR SOLUTION':proc==='active'?'ROOT CELL (HIGH CONC.)':'SIDE B', CW-12, 16);
+    if (proc === 'osmosis') {
+      ctx.fillStyle='#7b4fa0';
+      [[24,46],[74,100],[128,154],[182,208],[236,262],[290,310]].forEach(([a,b])=>ctx.fillRect(MX-5,a,10,b-a));
+    } else if (proc === 'active') {
+      ctx.fillStyle='#7b4fa0'; ctx.fillRect(MX-5,24,10,114); ctx.fillRect(MX-5,190,10,120);
+      ctx.fillStyle = atpOn ? (flash>0?'#ff9800':'#c0611b') : '#9e9e9e'; ctx.strokeStyle='#111'; ctx.lineWidth=2;
+      ctx.fillRect(MX-14,138,28,52); ctx.strokeRect(MX-14,138,28,52);
+      if (atpOn) {
+        ctx.fillStyle='#ffd600'; ctx.beginPath();
+        ctx.moveTo(MX-4,146); ctx.lineTo(MX+7,146); ctx.lineTo(MX+1,162); ctx.lineTo(MX+8,162); ctx.lineTo(MX-5,183); ctx.lineTo(MX-1,166); ctx.lineTo(MX-8,166); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      } else { ctx.fillStyle='#fff'; ctx.font='800 10px Barlow,Arial'; ctx.textAlign='center'; ctx.fillText('NO',MX,161); ctx.fillText('ATP',MX,174); }
+    } else {
+      ctx.strokeStyle='#7b4fa0'; ctx.lineWidth=6; ctx.setLineDash([15,10]); ctx.beginPath(); ctx.moveTo(MX,24); ctx.lineTo(MX,CH-10); ctx.stroke(); ctx.setLineDash([]);
+    }
+    pts.forEach(p => {
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.28);
+      ctx.fillStyle = p.kind==='sugar'?'#ffb74d':p.kind==='water'?'#42a5f5':p.kind==='ion'?'#8e24aa':'#ef5350';
+      ctx.fill(); ctx.lineWidth=p.kind==='sugar'?2.2:1.5; ctx.strokeStyle='#111'; ctx.stroke();
+    });
+    ctx.restore();
+  };
+
+  $$('.ml-p', el).forEach(b => b.onclick = () => { proc = b.dataset.p; reset(); });
+  rg.oninput = () => { grad = +rg.value; reset(); };
+  rt.oninput = () => { temp = +rt.value; updateUI(); };
+  atpBtn.onclick = () => { atpOn = !atpOn; atpBtn.textContent = atpOn?'⚡ ATP: ON':'✕ ATP: OFF'; atpBtn.style.background=atpOn?'#c0611b':'#c62828'; atpBtn.style.borderColor=atpOn?'#c0611b':'#c62828'; updateUI(); };
+  pauseBtn.onclick = () => { paused = !paused; pauseBtn.textContent = paused?'▶ Play':'❚❚ Pause'; };
+  rstBtn.onclick = reset;
+  reset();
+
+  let vis = true, last = performance.now(), acc = 0;
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(el);
+  (function loop(now){
+    requestAnimationFrame(loop);
+    const dt = Math.min((now - last)/1000, 0.08); last = now;
+    if (!vis || document.hidden || el.offsetParent === null) return;
+    step(dt); render();
+    acc += dt; if (acc >= 0.3) { acc = 0; updateUI(); }
+  })(performance.now());
+};
+})();

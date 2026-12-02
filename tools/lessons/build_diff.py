@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build staging-only split-screen lesson diff data (interactive/lessons/diff/data.json).
+"""Build staging-only split-screen lesson diff data (lessons/diff/data.json).
 
 Compares every lesson draft against a git baseline (default: origin/main) and extracts
 ONLY the slides that were changed, added, removed, or moved — omitting unchanged slides.
 Also snapshots changed shared assets (chem.js, bio.js, lesson.css, tags.css) from the
-baseline into interactive/lessons/diff/base-assets/ so the Before pane renders old CSS/JS
+baseline into lessons/diff/base-assets/ so the Before pane renders old CSS/JS
 diagrams faithfully without duplicating any lesson images.
 """
 import argparse
@@ -17,28 +17,34 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-LESSONS_DIR = ROOT / "interactive" / "lessons"
+LESSONS_DIR = ROOT / "lessons"
 DIFF_DIR = LESSONS_DIR / "diff"
 BASE_ASSETS_DIR = DIFF_DIR / "base-assets"
 
 
 def git_show(ref: str, rel_path: str) -> str | None:
-    res = subprocess.run(
-        ["git", "-C", str(ROOT), "show", f"{ref}:{rel_path}"],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    return res.stdout if res.returncode == 0 else None
+    for p in ([rel_path, "interactive/" + rel_path] if rel_path.startswith("lessons/") else [rel_path]):
+        res = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{ref}:{p}"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        if res.returncode == 0:
+            return res.stdout
+    return None
 
 
 def git_show_bytes(ref: str, rel_path: str) -> bytes | None:
-    res = subprocess.run(
-        ["git", "-C", str(ROOT), "show", f"{ref}:{rel_path}"],
-        capture_output=True,
-    )
-    return res.stdout if res.returncode == 0 else None
+    for p in ([rel_path, "interactive/" + rel_path] if rel_path.startswith("lessons/") else [rel_path]):
+        res = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{ref}:{p}"],
+            capture_output=True,
+        )
+        if res.returncode == 0:
+            return res.stdout
+    return None
 
 
 def git_rev_short(ref: str) -> str:
@@ -112,10 +118,11 @@ def extract_slides(html: str) -> list[dict]:
         norm = re.sub(r'\s+', ' ', block).strip()
         # Ignore freeze.py relative path rewrite (../img/ -> img/), same-stem WebP compression,
         # and lazy-loading attributes so unchanged slides don't show up as false diffs.
-        norm = re.sub(r'((?:src|href|poster)=["\'])\.\./img/', r'\1img/', norm, flags=re.I)
-        norm = re.sub(r'((?:src|href|poster)=["\']img/[^"\'.]+)\.(?:jpe?g|png|webp)(["\'])', r'\1.IMG\2', norm, flags=re.I)
+        norm = re.sub(r'((?:src|href|poster|data-img)=["\'])\.\./img/', r'\1img/', norm, flags=re.I)
+        norm = re.sub(r'((?:src|href|poster|data-img)=["\'])/interactive/lessons/', r'\1/lessons/', norm, flags=re.I)
+        norm = re.sub(r'((?:src|href|poster|data-img)=["\']img/[^"\'.]+)\.(?:jpe?g|png|webp)(["\'])', r'\1.IMG\2', norm, flags=re.I)
         norm = re.sub(r'\s+(?:decoding|loading)=["\'][^"\']*["\']', '', norm, flags=re.I)
-        imgs = sorted(set(re.findall(r'(?:src|href)=["\'](?:\.\./)?(img/[^"\']+)["\']', block, re.I)))
+        imgs = sorted(set(re.findall(r'(?:src|href|data-img)=["\'](?:\.\./)?(img/[^"\']+)["\']', block, re.I)))
         comps = sorted(set(re.findall(r'data-comp=["\']([^"\']+)["\']', block, re.I)))
         slides.append({
             "num": num,
@@ -254,7 +261,7 @@ def align_and_diff(old_slides: list[dict], new_slides: list[dict], changed_chem_
                         "oldNum": os["num"],
                         "newNum": ns["num"],
                         "title": ns["title"],
-                        "note": "Updated diagram renderer (chem.js)",
+                        "note": "Updated diagram renderer (chem.js / bio.js)",
                         "oldHtml": os["html"],
                         "newHtml": ns["html"],
                         "_sort": (ns["num"], 0),
@@ -347,13 +354,10 @@ def snapshot_base_assets(base_ref: str) -> dict[str, bool]:
     BASE_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     changed_flags = {}
     asset_map = {
-        "lesson.css": "interactive/lessons/assets/lesson.css",
-        "tags.css": "interactive/lessons/tags.css",
-        "chem.js": "interactive/lessons/assets/chem.js",
-        "bio.js": "interactive/lessons/assets/bio.js",
-        "cells.js": "interactive/lessons/assets/cells.js",
-        "diagrams.js": "interactive/lessons/assets/diagrams.js",
-        "diagq.js": "interactive/lessons/assets/diagq.js",
+        "lesson.css": "lessons/assets/lesson.css",
+        "tags.css": "lessons/tags.css",
+        "chem.js": "lessons/assets/chem.js",
+        "bio.js": "lessons/assets/bio.js",
     }
     for name, rel in asset_map.items():
         old_txt = git_show(base_ref, rel)
@@ -368,18 +372,22 @@ def snapshot_base_assets(base_ref: str) -> dict[str, bool]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="origin/main", help="Git ref to compare staging drafts against")
-    ap.add_argument("--label", default=None, help="Human-readable baseline label shown in the comparer UI")
+    ap.add_argument("--base", default="origin/main", help="Fallback git ref for lessons that have never been frozen yet")
+    ap.add_argument("--label", default=None, help="Human-readable fallback baseline label")
+    ap.add_argument("--force-git-base", action="store_true", help="Ignore approved frozen v<latest>/ versions and diff strictly against --base")
     args = ap.parse_args()
 
     base_label = args.label or ("live main" if args.base in ("origin/main", "main") else args.base)
 
     DIFF_DIR.mkdir(parents=True, exist_ok=True)
     asset_changed = snapshot_base_assets(args.base)
-    old_chem_js = git_show(args.base, "interactive/lessons/assets/chem.js")
-    cur_chem_p = ROOT / "interactive/lessons/assets/chem.js"
+    old_chem_js = git_show(args.base, "lessons/assets/chem.js")
+    cur_chem_p = ROOT / "lessons/assets/chem.js"
     cur_chem_js = cur_chem_p.read_text(encoding="utf-8", errors="replace") if cur_chem_p.exists() else None
-    chem_comps_changed = changed_chem_components(old_chem_js, cur_chem_js)
+    old_bio_js = git_show(args.base, "lessons/assets/bio.js")
+    cur_bio_p = ROOT / "lessons/assets/bio.js"
+    cur_bio_js = cur_bio_p.read_text(encoding="utf-8", errors="replace") if cur_bio_p.exists() else None
+    chem_comps_changed = changed_chem_components(old_chem_js, cur_chem_js) | changed_chem_components(old_bio_js, cur_bio_js)
 
     manifest = json.loads((LESSONS_DIR / "lessons.json").read_text(encoding="utf-8"))
     lessons_out = []
@@ -391,19 +399,21 @@ def main() -> int:
         for sec in subj["sections"]:
             for t in sec["topics"]:
                 code = t["code"]
-                rel_deck = f"interactive/lessons/{sid}/{code}/draft/deck.html"
-                rel_idx = f"interactive/lessons/{sid}/{code}/draft/index.html"
+                rel_deck = f"lessons/{sid}/{code}/draft/deck.html"
+                rel_idx = f"lessons/{sid}/{code}/draft/index.html"
                 cur_path = ROOT / rel_deck if (ROOT / rel_deck).exists() else ROOT / rel_idx
                 if not cur_path.exists():
                     continue
                 new_html = cur_path.read_text(encoding="utf-8", errors="replace")
 
-                # Prefer a staging review checkpoint (when the teacher approved all other slides
-                # and only asked for targeted fixes), otherwise prefer the latest frozen checked
-                # version v<latest>/ as baseline so only genuinely unreviewed changes appear.
+                # ALWAYS compare against the most recently approved slides (v<latest>/deck.html),
+                # whether or not v<latest>/ has been released to main yet.
+                # A partial-review checkpoint (.snap) is ONLY used if it explicitly declares
+                # `<!-- checkpoint-after: v<latest> -->` (or the lesson has no frozen version yet),
+                # preventing stale checkpoints from ever shadowing newer approved slides.
                 vers = sorted(t.get("versions") or [])
                 latest_v = vers[-1] if vers else None
-                before_base_url = f"/interactive/lessons/{sid}/{code}/draft/"
+                before_base_url = f"/lessons/{sid}/{code}/draft/"
                 before_assets_url = None
                 before_tags_url = None
                 before_label = base_label
@@ -411,27 +421,37 @@ def main() -> int:
                 lesson_chem_changed = chem_comps_changed
 
                 ckpt_file = DIFF_DIR / "checkpoints" / f"{sid}-{code}.snap"
-                if ckpt_file.exists() and args.base in ("origin/main", "main") and t.get("status") != "checked":
-                    old_html = ckpt_file.read_text(encoding="utf-8", errors="replace")
-                    before_base_url = f"/interactive/lessons/{sid}/{code}/draft/"
-                    before_assets_url = "/interactive/lessons/assets/"
-                    before_tags_url = "/interactive/lessons/tags.css"
-                    before_label = "previous review"
-                    lesson_chem_changed = set()
-                elif latest_v and args.base in ("origin/main", "main"):
-                    v_dir = ROOT / "interactive" / "lessons" / sid / code / f"v{latest_v}"
+                ckpt_valid = False
+                if ckpt_file.exists() and not args.force_git_base and t.get("status") != "checked":
+                    ckpt_txt = ckpt_file.read_text(encoding="utf-8", errors="replace")
+                    m_after = re.search(r"<!--\s*checkpoint-after:\s*v?([0-9-]+)\s*-->", ckpt_txt)
+                    if not latest_v or (m_after and m_after.group(1) >= latest_v):
+                        ckpt_valid = True
+                        old_html = ckpt_txt
+                        before_base_url = f"/lessons/{sid}/{code}/draft/"
+                        before_assets_url = "/lessons/assets/"
+                        before_tags_url = "/lessons/tags.css"
+                        before_label = "previous review"
+                        lesson_chem_changed = set()
+                    else:
+                        print(f"  [WARN] Ignoring stale checkpoint {ckpt_file.name} (older than approved v{latest_v})")
+
+                if not ckpt_valid and latest_v and not args.force_git_base:
+                    v_dir = ROOT / "lessons" / sid / code / f"v{latest_v}"
                     v_file = v_dir / "deck.html" if (v_dir / "deck.html").exists() else v_dir / "index.html"
                     if v_file.exists():
                         old_html = v_file.read_text(encoding="utf-8", errors="replace")
-                        before_base_url = f"/interactive/lessons/{sid}/{code}/v{latest_v}/"
+                        before_base_url = f"/lessons/{sid}/{code}/v{latest_v}/"
                         v_assets_name = "_assets" if (v_dir / "_assets").exists() else "assets"
                         if (v_dir / v_assets_name / "lesson.css").exists():
-                            before_assets_url = f"/interactive/lessons/{sid}/{code}/v{latest_v}/{v_assets_name}/"
-                        before_tags_url = "/interactive/lessons/tags.css"
-                        before_label = f"checked v{latest_v}"
+                            before_assets_url = f"/lessons/{sid}/{code}/v{latest_v}/{v_assets_name}/"
+                        before_tags_url = "/lessons/tags.css"
+                        before_label = f"approved v{latest_v}"
                         v_chem = v_dir / v_assets_name / "chem.js"
-                        if v_chem.exists():
-                            lesson_chem_changed = changed_chem_components(v_chem.read_text(encoding="utf-8", errors="replace"), cur_chem_js)
+                        v_bio = v_dir / v_assets_name / "bio.js"
+                        c_chg = changed_chem_components(v_chem.read_text(encoding="utf-8", errors="replace"), cur_chem_js) if v_chem.exists() else set()
+                        b_chg = changed_chem_components(v_bio.read_text(encoding="utf-8", errors="replace"), cur_bio_js) if v_bio.exists() else set()
+                        lesson_chem_changed = c_chg | b_chg
 
                 if old_html is None:
                     old_html = git_show(args.base, rel_deck)
@@ -468,12 +488,12 @@ def main() -> int:
                             resolved = (img_dir / raw_im).resolve()
                             if not resolved.exists():
                                 clean_im = raw_im[3:] if raw_im.startswith("../") else raw_im
-                                blob = git_show_bytes(args.base, f"interactive/lessons/{sid}/{code}/draft/{clean_im}")
+                                blob = git_show_bytes(args.base, f"lessons/{sid}/{code}/draft/{clean_im}")
                                 if blob is not None:
                                     dest = DIFF_DIR / "base-imgs" / sid / code / clean_im
                                     dest.parent.mkdir(parents=True, exist_ok=True)
                                     dest.write_bytes(blob)
-                                    new_url = f"/interactive/lessons/diff/base-imgs/{sid}/{code}/{clean_im}"
+                                    new_url = f"/lessons/diff/base-imgs/{sid}/{code}/{clean_im}"
                                     e["oldHtml"] = e["oldHtml"].replace(f'"{raw_im}"', f'"{new_url}"').replace(f"'{raw_im}'", f"'{new_url}'")
                                 else:
                                     missing_imgs.append(f"{sid}/{code}: {raw_im}")
@@ -489,7 +509,8 @@ def main() -> int:
                     "status": t.get("status", "draft"),
                     "draftUpdated": t.get("draftUpdated", ""),
                     "isNew": is_new_lesson,
-                    "baseUrl": f"/interactive/lessons/{sid}/{code}/draft/",
+                    "baseUrl": f"/lessons/{sid}/{code}/draft/",
+                    "deckUrl": f"/lessons/{sid}/{code}/draft/{cur_path.name}",
                     "beforeBaseUrl": before_base_url,
                     "beforeAssetsUrl": before_assets_url,
                     "beforeTagsUrl": before_tags_url,

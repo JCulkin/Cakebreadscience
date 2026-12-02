@@ -18,8 +18,8 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-WS_DIR = ROOT / "worksheets"
-BOOKLETS_DIR = ROOT / "booklets"
+WS_DIR = ROOT / "printables" / "worksheets"
+BOOKLETS_DIR = ROOT / "printables" / "booklets"
 DIFF_DIR = WS_DIR / "diff"
 BASE_ASSETS_DIR = DIFF_DIR / "base-assets"
 SUBJECTS = [
@@ -33,14 +33,20 @@ BOOKLET_SUBJS = ("biology", "chemistry", "physics")
 
 
 def git_show(ref: str, rel_path: str) -> str | None:
-    res = subprocess.run(
-        ["git", "-C", str(ROOT), "show", f"{ref}:{rel_path}"],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    return res.stdout if res.returncode == 0 else None
+    cands = [rel_path]
+    if rel_path.startswith("printables/"):
+        cands.append(rel_path[len("printables/"):])
+    for p in cands:
+        res = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{ref}:{p}"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        if res.returncode == 0:
+            return res.stdout
+    return None
 
 
 def git_rev_short(ref: str) -> str:
@@ -135,7 +141,7 @@ def snapshot_base_assets(base_ref: str) -> dict[str, bool]:
         ("chemistry.css", "css/chemistry.css"),
         ("physics.css", "css/physics.css"),
         ("maths.css", "css/maths.css"),
-        ("booklet.css", "booklets/assets/booklet.css"),
+        ("booklet.css", "printables/booklets/assets/booklet.css"),
     )
     for name, rel in assets:
         old_txt = git_show(base_ref, rel)
@@ -186,7 +192,7 @@ def main() -> int:
             continue
         for p in sdir.rglob("*.html"):
             rel = p.relative_to(ROOT).as_posix()
-            sub_rel = rel[len("worksheets/"):]
+            sub_rel = rel[len("printables/worksheets/"):]
             if sub_rel.endswith("_ms.html") or sub_rel in archived:
                 continue
             cur_files.add(rel)
@@ -201,25 +207,30 @@ def main() -> int:
                 continue
             cur_files.add(rel)
 
+    def norm_pr(r):
+        return r if r.startswith("printables/") else "printables/" + r
+
+    base_ws = {norm_pr(r) for r in (git_ls_html(args.base, "printables/worksheets") | git_ls_html(args.base, "worksheets"))}
+    base_bk = {norm_pr(r) for r in (git_ls_html(args.base, "printables/booklets") | git_ls_html(args.base, "booklets"))}
     base_files = {
-        r for r in git_ls_html(args.base, "worksheets")
-        if any(r.startswith(f"worksheets/{sid}/") for sid, _ in SUBJECTS)
+        r for r in base_ws
+        if any(r.startswith(f"printables/worksheets/{sid}/") for sid, _ in SUBJECTS)
         and not r.endswith("_ms.html")
-        and r[len("worksheets/"):] not in archived
+        and r[len("printables/worksheets/"):] not in archived
     } | {
-        r for r in git_ls_html(args.base, "booklets")
-        if any(r.startswith(f"booklets/{sid}/") for sid in BOOKLET_SUBJS)
+        r for r in base_bk
+        if any(r.startswith(f"printables/booklets/{sid}/") for sid in BOOKLET_SUBJS)
         and not r.endswith("_ms.html")
     }
 
     subj_names = dict(SUBJECTS)
-    all_rels = sorted(cur_files | base_files, key=lambda r: (0 if r.startswith("booklets/") else 1, r))
+    all_rels = sorted(cur_files | base_files, key=lambda r: (0 if r.startswith("printables/booklets/") else 1, r))
     items = []
 
     for rel in all_rels:
-        is_booklet = rel.startswith("booklets/")
-        sub_rel = rel if is_booklet else rel[len("worksheets/"):]
-        sid = rel.split("/")[1] if is_booklet else sub_rel.split("/", 1)[0]
+        is_booklet = rel.startswith("printables/booklets/")
+        sub_rel = rel[len("printables/"):] if is_booklet else rel[len("printables/worksheets/"):]
+        sid = rel.split("/")[2] if is_booklet else sub_rel.split("/", 1)[0]
         ms_rel = rel[:-5] + "_ms.html"
 
         cur_p = ROOT / rel
@@ -256,7 +267,7 @@ def main() -> int:
         title = extract_title(ref_html, pathlib.Path(rel).stem, is_booklet)
         spec = extract_spec(ref_html, is_booklet)
         base_url = "/" + rel.rsplit("/", 1)[0] + "/"
-        raw_id = ("booklet-" + rel[len("booklets/"):-5]) if is_booklet else sub_rel[:-5]
+        raw_id = ("booklet-" + rel[len("printables/booklets/"):-5]) if is_booklet else sub_rel[:-5]
 
         items.append({
             "id": re.sub(r"[^a-z0-9]+", "-", raw_id.lower()).strip("-"),

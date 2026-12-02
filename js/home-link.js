@@ -2,7 +2,7 @@
    Add just before </body>:
      <script src="/js/home-link.js"></script>
      <script src="/js/home-link.js" data-section="Maths worksheets"></script>
-     <script src="/js/home-link.js" data-back="/worksheets/science.html" data-back-label="Science worksheets"></script>
+     <script src="/js/home-link.js" data-back="/printables/worksheets/science.html" data-back-label="Science worksheets"></script>
      <script src="/js/home-link.js" data-mode="float"></script>     → compact floating button (full-screen games)
    Optional data-pos="bottom" puts the floating button bottom-left instead of top-left.
    Never shown when printing; skipped if /js/account.js data-bar already drew .cbs-sitebar. */

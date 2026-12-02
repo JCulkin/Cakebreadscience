@@ -548,7 +548,7 @@ window.firebaseConfig = {
 
   function missionUrl(qs) {
     const s = qs ? (String(qs)[0] === '?' ? String(qs) : '?' + qs) : '';
-    return '/interactive/spec-quiz/' + (isPlain() ? 'practice.html' : 'adventurer-mission.html') + s;
+    return (isPlain() ? '/quiz/practice.html' : '/breadventure/adventurer-mission.html') + s;
   }
 
   let syncedUid = null;

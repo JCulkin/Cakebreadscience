@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Respiration Lab — Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="resp-canvas" aria-label="Interactive aerobic and anaerobic respiration visualiser"></canvas>
+
+<header class="hud-top">
+  <div class="hud-left">
+    <h1 class="lab-title">Respiration</h1>
+    <div class="seg-row" role="group" aria-label="Respiration mode">
+      <button type="button" class="pill-btn on" data-mode="aerobic">Aerobic</button>
+      <button type="button" class="pill-btn" data-mode="animal">Anaerobic · Animal</button>
+      <button type="button" class="pill-btn" data-mode="yeast">Anaerobic · Yeast</button>
+    </div>
+  </div>
+  <div class="eq-pill" id="eq-pill">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O</div>
+</header>
+
+<aside class="atom-key" id="atom-key" aria-label="Atom key">
+  <div class="ak-item"><i class="ak-dot c"></i><span>C</span></div>
+  <div class="ak-item"><i class="ak-dot o"></i><span>O</span></div>
+  <div class="ak-item"><i class="ak-dot h"></i><span>H</span></div>
+  <div class="ak-item"><i class="ak-dot atp"></i><span>ATP</span></div>
+</aside>
+
+<footer class="hud-bottom">
+  <div class="atp-row">
+    <span class="atp-lbl">ATP per glucose</span>
+    <div class="atp-track">
+      <div class="atp-fill" id="atp-fill"></div>
+    </div>
+    <span class="atp-val" id="atp-val">0 / 32</span>
+  </div>
+  <div class="dock-row">
+    <button type="button" class="ctl-btn" id="btn-pause">❚❚ Pause</button>
+    <button type="button" class="ctl-btn accent" id="btn-step">↻ Replay</button>
+    <div class="spd-row" role="group" aria-label="Animation speed">
+      <button type="button" class="spd-btn" data-spd="0.5">0.5×</button>
+      <button type="button" class="spd-btn on" data-spd="1">1×</button>
+      <button type="button" class="spd-btn" data-spd="2">2×</button>
+    </div>
+    <label class="chk-lbl"><input id="chk-auto" type="checkbox" checked> Loop</label>
+    <label class="chk-lbl"><input id="chk-atoms" type="checkbox" checked> Atoms</label>
+    <label class="chk-lbl"><input id="chk-labels" type="checkbox" checked> Labels</label>
+  </div>
+</footer>
+
+<script src="sim.js"></script>
+<script>
+if (window.self === window.top) {
+  var s = document.createElement('script');
+  s.src = '/js/home-link.js';
+  s.dataset.mode = 'float';
+  s.dataset.pos = 'bottom';
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>

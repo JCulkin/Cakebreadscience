@@ -10,31 +10,45 @@ This file is always loaded. Topic rules in `.agents/rules/` load on demand (inde
 
 ## Learning strategy & research principles
 Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Application & Calculations (~40%)**, and **AO3 Practical & Data (~20%)**. Each area owns one job — never duplicate another layer:
-1. **Lessons (`interactive/lessons/`) — Understand:** **Projector deck (`deck.html`)** = whole-class teacher-led visuals, stepped reveals & mid-lesson hinge AfL (Cognitive Load / Mayer Dual Coding / Wiliam; zero self-study clutter). **Student study guide (`study.js`)** = chunked catch-up with Worked Example → *Now you try*, Common Mistakes refutation, immediate micro-checks (*not* spaced securing), auto-injected Examiner Key Words (`/js/key-words.js`), auto Single Award filter (`/js/course.js`), and handoffs to Flashcards/Practice/Questing/Worksheets/Booklets. (Details: `lessons.md`.)
-2. **Flashcards & Key Words (`/Flashcards/`, `/js/key-words.js`, `Type Fast or Perish v2`) — Memorise:** Cold AO1 recall + exact examiner wording via SM-2 spaced repetition (Testing Effect / Roediger & Karpicke; Cepeda). Atomic prompts, bulleted idea units, 1–4 rating. Missed cards (`PROG.weak`) feed next-day Questing/Practice. (`flashcards.md`.)
-3. **Questing & Practice (`interactive/spec-quiz/`) — Apply & Prove:** L1 recall entry → L2/L3 calculations, diagrams & misconception refutation (plausible distractors + elaborative feedback). **Two-different-days securing + 21-day rust decay** (Bjork's desirable difficulties; Second Wind excluded). **Option A cap:** flashcards count for ≤ half of securing; quiz proves transfer. (`questing.md`, `question-bank.md`.)
-4. **Worksheets, Topic Booklets & 6-Markers (`worksheets/`, `booklets/`, `interactive/physics-long-answer/`) — Write Exam Answers:** Faded scaffolding & attempt-first self-explanation. **Worksheets** (2–4 sides, single-lesson scaffolded practice) · **Topic Booklets** (10–14 pp whole-topic workbooks) · **6-Markers** (online black-then-purple self-marking + `learned.html` gap bank). (`worksheets.md`.)
-5. **Hubs & Topic Interactives (`today/`, `guide/`, `specifications/`, `interactive/*`) — Route & Calibrate:** Spec Trackers pair self-rated confidence vs. 2-day proof (`Check these` fights the Illusion of Competence); `To do` & Study Guides route across all 4 layers; `/js/key-words.js` is the single vocabulary source; curriculum interactives build visual/symbolic fluency to free working memory. (`admin-and-students.md`, `games.md`.)
+1. **Lessons (`lessons/`) — Understand:** **Class Slides (`deck.html`)** = whole-class teacher-led visuals, stepped reveals & mid-lesson hinge AfL (Cognitive Load / Dual Coding / Wiliam; zero self-study clutter). **Revision Notes (`index.html`, `study.js`, `/js/notes-read.js`)** = chunked catch-up with Worked Example → *Now you try*, Common Mistakes refutation, immediate micro-checks (*not* spaced securing), Examiner Key Words (`/js/key-words.js`), Single Award filter (`/js/course.js`), and handoffs. **Never call lessons "Study Guides"** (`/guide/`) and **never duplicate `/js/{diagrams,cells,diagq,spec}.js`.** (`lessons.md` — Owner: Lessons.)
+2. **Flashcards & Key Words (`/Flashcards/`, `/js/key-words.js`, `Type Fast or Perish v2`) — Memorise:** Cold AO1 recall + exact examiner wording via SM-2 spaced repetition (Testing Effect). Atomic prompts, bulleted idea units, 1–4 rating. Missed cards (`PROG.weak`) feed next-day Questing/Practice. (`flashcards.md` — Owner: Flashcards.)
+3. **Quiz & Breadventure Land (`quiz/` + `breadventure/`) — Apply & Prove:** L1 recall entry → L2/L3 calculations, diagrams & misconception refutation (plausible distractors + elaborative feedback). **Two-different-days securing + 21-day rust decay** (Second Wind excluded). **Option A cap:** flashcards count for ≤ half of securing; quiz proves transfer. Split ownership: **Exam Qs** (data), **MAIN** (`/quiz/` runner UIs), **Breadventure Land** (`/breadventure/` mechanics & visuals ONLY). (`question-bank.md`, `questing.md`.)
+4. **Printables & 6-Markers (`printables/worksheets/`, `printables/booklets/`, `interactive/physics-long-answer/`) — Write Exam Answers:** Faded scaffolding & attempt-first self-explanation. **Worksheets** (2–4 sides, single-lesson) · **Topic Booklets** (10–14 pp whole-topic) · **6-Markers** (online black-then-purple self-marking + `learned.html` gap bank). (`worksheets.md` — Owner: Printables.)
+5. **Hubs & Topic Interactives (`today/`, `guide/`, `specifications/`, `interactive/*`) — Route & Calibrate:** Spec Trackers pair self-rated confidence vs. 2-day proof (`Check these`); `To do` & Study Guides route across all 4 layers; `/js/key-words.js` is the single vocab source; **Interactives** owns `/interactive/*` simulations/diagrams + lesson widgets (not `/quiz/` or `/breadventure/`). `Elevenstudents/` is a frozen archive. (`admin-and-students.md`, `games.md`.)
 
 ## Hard rules (never break these)
-1. **Never push or merge to `main`.** Work on `staging` only (`main` costs 15 Netlify credits/deploy, 300/month, renews 29th). **Only the `MAIN` chat** may merge `staging` → `main` when the user says **"release"** / **"publish to main"** (`release.md`).
-2. **Never commit Pearson past-paper material** (real exam questions, mark schemes, diagrams or scans — repo is public). Original questions *in the style of* past papers are fine. (Local exam tool: `exams-local.md`.)
+1. **Always commit and push finished work to `staging` — never push or merge to `main`.** Commit & `git push origin staging` when done. **Only `MAIN`** merges `staging` → `main` when the user says **"release"** / **"publish to main"** (`release.md`; `main` = 15 Netlify credits/deploy, 300/mo, renews 29th).
+2. **Never commit Pearson past-paper material** (real questions, mark schemes, diagrams, scans — repo is public). Original style-matched questions are fine. (Local exam tool: `exams-local.md`.)
 3. **Question & flashcard IDs are permanent** (`P3.5-03`, `C1.46-d1`, Anki timestamps): progress saves against them. Fix wording in place; never renumber, reuse or delete.
 4. **The user reviews everything.** Never mark content checked yourself unless he asks.
-5. **Student pages:** never show email addresses; no teacher/admin notes; no "class" (one shared world: "everyone"); visible home link on phone & desktop; every Firebase call has a timeout and degrades cleanly when Firebase is blocked (school filter).
+5. **Student pages:** no email addresses; no teacher/admin notes; no "class" ("everyone"); visible home link on phone & desktop; every Firebase call has a timeout and degrades cleanly when Firebase is blocked (school filter).
 6. **Never cut down the spec.** Always show full Edexcel point text + bullets (`SPECPT` in `/js/spec-point.js`).
 7. **Printed material must read in greyscale** (nothing told apart by colour alone).
 8. **Firebase rules are the user's.** New DB paths need a rule he adds in Firebase console — give him the exact rule; never enter credentials.
 9. **No extra repo docs/READMEs** — only `AGENTS.md` and `.agents/rules/*.md`.
-10. **Keep rule files lean (prevent instruction dilution):** `AGENTS.md` must stay under **15 KB**; keep `.agents/rules/*.md` focused on *current* rules only — delete retired/legacy rules once superseded, and never duplicate a rule across two files (point to the owning file).
-11. **Don't read full `admin/VERSION_HISTORY.md`:** read only the top ~40 lines (`## [Unreleased]`) when adding a changelog entry — never pull the full history into context.
+10. **Keep rule files lean:** `AGENTS.md` must stay under **15 KB**; keep `.agents/rules/*.md` current (delete retired rules, point rather than duplicate).
+11. **Don't read full `admin/VERSION_HISTORY.md`:** read only the top ~40 lines (`## [Unreleased]`) when adding a changelog entry.
 
-## Git workflow (multiple AI chats share `staging`)
-- **Before starting and before pushing:** `git fetch origin && git rebase origin/staging`. Small focused commits, stage only your own files (`git add -- …`), never force-push or reformat untouched files.
+## Chat roles & agent limitations
+- **7-chat ownership (stay in your lane; do not edit another chat's files unless asked):**
+  - **MAIN:** `index.html`, `/today/`, `/admin/`, `/guide/`, `/work/`, `/specifications/`, `/how-to-use/`, `/research/`, `/staging-review/`, `/quiz/{practice,quiz,reports,diagram-lab}.html` & `quiz.js`, shared `/js/` & `/css/`, `netlify.toml`, `.github/`, `AGENTS.md`, `.agents/rules/*.md`, and **the ONLY chat allowed to release `staging` → `main`**.
+  - **Lessons:** `/lessons/` (Class Slides `deck.html`, Revision Notes `index.html`, `lessons.json`, `lessons/diff/`). Never duplicate `/js/` libs.
+  - **Printables:** `/printables/` (`index.html`, `worksheets/`, `booklets/`, `worksheets/diff/`).
+  - **Exam Qs:** `/quiz/questions*.js`, `/quiz/gens.js`, `/js/diagrams.js`, `/js/diagq.js`, `lessons/assets/exam-bank/` (+ local-only `exams-local.md`). Never edits lesson HTML or runner UIs.
+  - **Breadventure Land:** `/breadventure/` mechanics, engine & visuals ONLY (read-only on `/quiz/`).
+  - **Flashcards:** `/Flashcards/`, `/quiz/cards.js`, `/js/key-words.js`, `staging-review/flashcards-diff.json`.
+  - **Interactives:** `/interactive/*` simulations/diagrams, `/interactive/catalog.json`, `/interactive/review/`, and `data-comp` widgets in `lessons/assets/{bio,chem}.js`. **Not `/quiz/`, not `/breadventure/`, not `Elevenstudents/` (frozen archive).**
+- **Real agent limitations (never fake or bypass these):**
+  - **No live Firebase read/write from CLI/agents:** Firestore (`users/*`, `specProgress/*`) & RTDB (`school/*`, `gameAccess`, `bland`, `gameScores`) need the teacher's signed-in admin browser session. Build safe admin UI tools (e.g. `/admin/#teach` `⇄ Merge`) or provide exact Firebase Console rules.
+  - **No local Playwright on Windows:** `smoke.py` runs in GitHub Actions (`.github/workflows/check.yml`, once per push to `staging`/`main`). Locally run `node --check`, `check_bank.js`, `links.py`, `py_compile`, and state honestly what ran in CI/fake Firebase only.
+  - **GitHub PR UI fallback:** If an MCP PR form doesn't appear, give the direct compare URL (`https://github.com/JCulkin/Cakebreadscience/compare/main...staging?expand=1`).
+
+## Git workflow (multiple AI chats share ONE local folder & `staging`)
+- **Push safely to `staging`:** Before starting and pushing run `git fetch origin && git pull --rebase --autostash origin staging`. **Always check for conflict markers (`<<<<<<<`) after any `--autostash` rebase** before committing! Stage **only your own files** (`git add -- <paths>`) and `git push origin staging` when verified. **NEVER** run `git checkout -- .`, `git reset --hard`, `git clean`, or whole-repo `git add -A` — another chat may be editing the same working tree! Never force-push or reformat untouched files.
 - Don't commit as `Claude <noreply@anthropic.com>` (reserved for Claude).
 - **Changelog:** add one plain-English bullet under `## [Unreleased]` (`#### Added` / `Changed` / `Fixed`) in `admin/VERSION_HISTORY.md` (read top ~40 lines only). On rebase conflict, keep both sides.
-- **Generated files:** after changing questions, flashcards, lessons, worksheets, booklets, long answers or equations, run `node tools/spec/build_index.js` and commit `js/spec-index.js` (+ `admin/worksheets.json` only if more than its `built` date changed). On conflict in `js/spec-index.js`, rerun the builder.
-- Open release PR #8 preview: `https://deploy-preview-8--cakebreadscience.netlify.app`.
+- **Generated files:** after changing questions, flashcards, lessons, worksheets, booklets, long answers or equations, run `node tools/spec/build_index.js` and commit `js/spec-index.js` / `js/lesson-slides.js` / `admin/worksheets.json` only when changed (builders skip date-only rewrites automatically). On conflict in `js/spec-index.js`, rerun the builder.
+- **Live staging preview URL (ALWAYS use this — never reuse an older PR number from chat history):** `https://deploy-preview-9--cakebreadscience.netlify.app` (**PR #9** is open; PR #8 is closed/stale). Check this line after every release.
 - **Hand-editing generated HTML** (worksheets, most lesson drafts, item sprites — built by private Claude workspaces): say *"hand-edited HTML"* in the commit message and changelog so builders don't silently overwrite it.
 
 ## New pages & review lifecycle
@@ -45,10 +59,10 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
   - **Unrequested tidy/fix:** do nothing — let it re-queue for review.
 
 ## The spec (one source)
-- `interactive/spec-quiz/spec.js` (verbatim spec; keys `B2.27`, `C1.46`, `P3.5`; sub-topics `B2e`, `C1a`, `P8b`; Topic 0 / physics `(a)` = units/skills; Maths not in `spec.js`).
-- Single Award: `/js/course.js` (`CBSCourse`: `SA`, `SA_TEXT`, `DA_ONLY`), set by admin in `users/{uid}.course = 'SA'`. Load right after `diagq.js` on student pages; static text supports `data-course-sa="…"`.
+- `/js/spec.js` (verbatim spec; keys `B2.27`, `C1.46`, `P3.5`; sub-topics `B2e`, `C1a`, `P8b`; Topic 0 / physics `(a)` = units/skills; Maths not in `spec.js`). Shared libraries live ONCE in `/js/` (`spec.js`, `diagrams.js`, `cells.js`, `diagq.js`, `cbs-ui.js`, `exam-traps.js`).
+- Single Award: `/js/course.js` (`CBSCourse`: `SA`, `SA_TEXT`, `DA_ONLY`), set by admin in `users/{uid}.course = 'SA'`. Load right after `/js/diagq.js` on student pages; static text supports `data-course-sa="…"`.
 - Spec chips link to `/specifications/<subject>.html#B2.27`. Key words: `/js/key-words.js` (`KEYWORDS['B2.11'] = [[word, meaning, 'DA'?], …]`).
-- Deep links: `practice.html` & `adventurer-mission.html` (`?point=|?sub=|?subs=…&n=15`), `/Flashcards/` (`?spec=|?sub=|?subs=…&t=…`), `/work/?id=…`, `/guide/?id=…`, `/admin/review.html#questions|#worksheets|#lessons|#keywords`.
+- Deep links: `/quiz/practice.html` & `/breadventure/adventurer-mission.html` (`?point=|?sub=|?subs=…&n=15`), `/Flashcards/` (`?spec=|?sub=|?subs=…&t=…`), `/work/?id=…`, `/guide/?id=…`, `/admin/review.html#questions|#worksheets|#lessons|#keywords|#flashcards`.
 
 ## Firebase (`elevenstudents-76f31`, compat SDK 9.22.2)
 - Config `/js/firebase-config.js`; admins `/js/admin-config.js`. Google sign-in only.
@@ -58,15 +72,16 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
 
 ## Look & Testing
 - Cream `#eeeae0`, black `#111`, Barlow / Barlow Condensed. Subject colours (`css/{subject}.css`): Physics `#d08000` 🚀, Chemistry `#c8001e` 🧪, Biology `#005e22` 🌿, Maths 🧮. Mascot `/img/mascot/`. Check 390 px phone width; no hover-only UI.
-- Before pushing: `node --check` on edited JS/inline scripts · `node tools/spec-quiz/check_bank.js interactive/spec-quiz` (**problems 0**) · `python tools/test/links.py .` · `python tools/test/smoke.py` (with `python -m http.server 8765`, fake Firebase `tools/test/fakefb.js`, 0 page errors) · `python tools/test/homelinks.py . list.txt`. **Always state what was only tested against fake Firebase or not run locally.**
+- Before pushing: `node --check` on edited JS/inline scripts · `node tools/spec-quiz/check_bank.js quiz` (**problems 0**) · `python tools/test/links.py .` · `python tools/test/smoke.py` (with `python -m http.server 8765`, fake Firebase `tools/test/fakefb.js`, 0 page errors) · `python tools/test/homelinks.py . list.txt`. **Always state what was only tested against fake Firebase or not run locally.**
 
 ## Repo map & `.agents/rules/` index
-- `index.html` · `today/` · `specifications/` · `interactive/spec-quiz/` · `Flashcards/` · `interactive/lessons/` · `worksheets/` · `booklets/` · `work/` · `guide/` · `admin/` · `interactive/*` · `Elevenstudents/` · `leaderboards/` · `play/` · `js/` · `tools/` · `test.html`.
+- `index.html` · `today/` · `specifications/` · `lessons/` · `printables/` (`worksheets/`, `booklets/`) · `Flashcards/` · `quiz/` · `breadventure/` · `interactive/*` · `work/` · `guide/` · `admin/` · `js/` · `css/` · `firebase/` · `staging-review/` · `Elevenstudents/` (frozen archive) · `leaderboards/` · `play/` · `tools/` · `test.html`.
+- `research-and-design.md` — *(always_on)* pedagogy, Misconception→Hinge→Refutation, UI/print/game design & Staging Review scope.
 - `release.md` — merging `staging` → `main` (release chat only).
 - `questing.md` — Cakebread Questing engine, securing rules, Breadventure Land, script order, globals.
 - `question-bank.md` — questions, generators, diagram makers, difficulty levels, quality rules.
 - `flashcards.md` — Flashcards & `/js/key-words.js` (AO1 recall, permanent IDs, SM-2, Single Award).
-- `lessons.md` — Projector decks vs. Student Study Guides (`study.js`), slide style guide, `freeze.py`.
+- `lessons.md` — Class Slides (`deck.html`) vs. Revision Notes (`index.html`, `study.js`), slide style guide, `freeze.py`.
 - `worksheets.md` — Worksheets, Topic Booklets & 6-Markers (codes, KS3/KS4, SA twins, print/greyscale).
 - `admin-and-students.md` — Admin console, Review portal, Study Guides, set work, `To do`, auth gate, shared scripts.
 - `games.md` — Topic interactives, leaderboards, game gate, `Elevenstudents/`.

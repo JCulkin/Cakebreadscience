@@ -25,7 +25,7 @@
   const qsOf = k => pointsOf(k).flatMap(p => QS[p] || []);
   const label = k => isPoint(k) ? `${({ B: 'Biology', C: 'Chemistry', P: 'Physics' })[k[0]] || ''} ${k.slice(1)}` : SUBS[k] ? `${SUBS[k].subj} ${k.slice(1)} · ${SUBS[k].name}` : k;
   const shortLabel = k => isPoint(k) ? k : SUBS[k] ? `${k.slice(1)} ${SUBS[k].name}` : k;
-  const practise = k => '/interactive/spec-quiz/practice.html?' + (isPoint(k) ? 'point=' : 'sub=') + encodeURIComponent(k);
+  const practise = k => '/quiz/practice.html?' + (isPoint(k) ? 'point=' : 'sub=') + encodeURIComponent(k);
   /* Single Award students (/js/course.js, 20 Nov): practise work counts only questions on their course, and its target is
      sized for their course (needSA, saved on the work by the admin console): the teacher's number, unless that is more than half
      of the questions on their course: then half (or the same share as everyone else, if that is bigger), at least 1.

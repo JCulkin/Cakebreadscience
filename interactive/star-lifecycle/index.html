@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Life-Cycle Lab — Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="star-canvas" aria-label="Animated star evolving from nebula to main sequence, red giant or supergiant, and final remnant"></canvas>
+
+<!-- TOP FLOATING HUD (NO BOXES) -->
+<header class="hud-top">
+  <div class="title-col">
+    <h1 class="stage-name" id="hud-stage">Main sequence</h1>
+    <div class="meta-line" id="hud-meta">5 800 K · Yellow · ~10 billion yrs</div>
+    <div class="temp-strip" aria-label="Surface temperature scale from hottest blue-white to coolest red">
+      <div class="temp-bar"><span id="temp-marker" class="temp-marker" style="left:54%"></span></div>
+      <div class="temp-ends"><span>Blue (hot)</span><span>Red (cool)</span></div>
+    </div>
+  </div>
+
+  <nav id="pathway-strip" class="pathway-strip" aria-label="Star life cycle stages"></nav>
+</header>
+
+<!-- BOTTOM FLOATING DOCK -->
+<footer class="hud-bottom">
+  <p id="stage-caption" class="stage-caption">Inward gravity balances outward pressure from hydrogen fusion.</p>
+  <div class="sliders-row">
+    <label class="sl-item">
+      <span class="sl-head"><span>Initial mass</span><b id="val-mass">1.0 M☉</b></span>
+      <input id="rng-mass" type="range" min="0" max="100" step="1" value="18">
+    </label>
+    <label class="sl-item">
+      <span class="sl-head"><span>Age</span><b id="val-age">4.6 billion yrs</b></span>
+      <input id="rng-age" type="range" min="0" max="100" step="0.5" value="45">
+    </label>
+  </div>
+  <div class="actions-row">
+    <button id="btn-play" type="button" class="ctl-btn primary">▶ Play</button>
+    <button id="btn-restart" type="button" class="ctl-btn">⏮ Nebula</button>
+    <label class="chk-lbl"><input id="chk-forces" type="checkbox"> Force arrows</label>
+  </div>
+</footer>
+
+<script src="sim.js"></script>
+<script>
+if (window.self === window.top) {
+  var s = document.createElement('script');
+  s.src = '/js/home-link.js';
+  s.dataset.mode = 'float';
+  s.dataset.pos = 'bottom';
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>

@@ -93,6 +93,18 @@
 
 # Block the staging-only lesson comparer on the live production domain
 [[redirects]]
+  from = "https://cakebreadscience.com/lessons/diff/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "https://www.cakebreadscience.com/lessons/diff/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "https://cakebreadscience.com/interactive/lessons/diff/*"
   to = "/404.html"
   status = 404
@@ -104,7 +116,51 @@
   status = 404
   force = true
 
+# Permanent 301 redirect for moved Lessons folder
+[[redirects]]
+  from = "/interactive/lessons/*"
+  to = "/lessons/:splat"
+  status = 301
+  force = true
+
+# Permanent 301 redirects for split Biology 1 -> 1a/1b and Physics 8 -> 8b/8c lessons
+[[redirects]]
+  from = "/lessons/biology/1"
+  to = "/lessons/biology/1a/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lessons/biology/1/*"
+  to = "/lessons/biology/1a/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lessons/physics/8"
+  to = "/lessons/physics/8b/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lessons/physics/8/*"
+  to = "/lessons/physics/8b/"
+  status = 301
+  force = true
+
 # Block the staging-only worksheet comparer on the live production domain
+[[redirects]]
+  from = "https://cakebreadscience.com/printables/worksheets/diff/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "https://www.cakebreadscience.com/printables/worksheets/diff/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "https://cakebreadscience.com/worksheets/diff/*"
   to = "/404.html"
@@ -115,6 +171,50 @@
   from = "https://www.cakebreadscience.com/worksheets/diff/*"
   to = "/404.html"
   status = 404
+  force = true
+
+# Permanent 301 redirects for combined Printables folder
+[[redirects]]
+  from = "/worksheets/*"
+  to = "/printables/worksheets/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/booklets/*"
+  to = "/printables/booklets/:splat"
+  status = 301
+  force = true
+
+# Permanent 301 redirects splitting /interactive/spec-quiz/ into /quiz/ and /breadventure/
+[[redirects]]
+  from = "/interactive/spec-quiz/practice.html"
+  to = "/quiz/practice.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/interactive/spec-quiz/quiz.html"
+  to = "/quiz/quiz.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/interactive/spec-quiz/reports.html"
+  to = "/quiz/reports.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/interactive/spec-quiz/diagram-lab.html"
+  to = "/quiz/diagram-lab.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/interactive/spec-quiz/*"
+  to = "/breadventure/:splat"
+  status = 301
   force = true
 
 # Security headers site-wide
@@ -178,11 +278,11 @@
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
-  for = "/interactive/lessons/diff/*"
+  for = "/lessons/diff/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
-  for = "/worksheets/diff/*"
+  for = "/printables/worksheets/diff/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"

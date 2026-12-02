@@ -69,7 +69,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 (function(){
 const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const COL={elements:'#c8001e',cell:'#005e22',typing:'#c2185b',quiz:'#005e22'};
-const TABS=Object.assign({},window.LB?LB.GAMES:{},{quiz:{name:'Breadventure Land',url:'/interactive/spec-quiz/',boards:{quiz_week:'Correct answers, last 7 days',quiz_xp:'XP (all time)'}}});
+const TABS=Object.assign({},window.LB?LB.GAMES:{},{quiz:{name:'Breadventure Land',url:'/breadventure/',boards:{quiz_week:'Correct answers, last 7 days',quiz_xp:'XP (all time)'}}});
 let game=(location.hash||'#elements').slice(1);if(!TABS[game])game='elements';let board=null;
 function bar(){const el=$('bar');if(!window.LB||!LB.online()){el.textContent='Leaderboards need an internet connection.';return;}
   const u=LB.user;el.innerHTML=u?`Signed in as <b>${esc(LB.nameOf(u))}</b> <button class="linkbtn" id="out">Sign out</button>`:`<button class="gsign" id="in">Sign in with Google</button><span>to put your scores on the leaderboards.</span>`;

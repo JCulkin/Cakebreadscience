@@ -92,11 +92,15 @@ body.dark-swatches .icard .pair img.ui-svg{filter:brightness(0) invert(1)}
 <body>
 <header>
   <h1>Breadventure Land · <span>Icon Overhaul Showcase</span></h1>
-  <a class="pill" href="/staging-review/#site">← Staging Review Hub</a>
+  <a class="pill" href="/staging-review/#showcases">← Staging Review Hub</a>
   <a class="pill" href="/admin/showcase.html">Full Game Showcase</a>
 </header>
 
 <main class="wrap">
+  <div style="background:#fffdf4;border:2.5px solid #111;border-left:10px solid #eab308;padding:12px 16px;margin-bottom:16px">
+    <div style="font:900 18px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#111">⚑ Needs Check &amp; Sign-Off First</div>
+    <p style="font-size:14.5px;color:#333;margin-top:4px">Review the <b>Before vs After</b> surfaces below first, then scan the complete 41-sprite pixel-art kit &amp; monoline study icons underneath to sign off the icon overhaul.</p>
+  </div>
   <p class="lede">Replaced all OS emojis across Breadventure Land with a cohesive <b>12×12 pixel-art UI icon kit</b> (drawn in the same pixel engine as the monsters and outfits) for RPG elements, and reused the site's <b>monoline SVGs</b> (<code>/img/icons/</code>) for study links (Revision Notes, Worksheets, Flashcards, To Do, Help). Decorative noise emojis were removed completely.</p>
 
   <div class="kpis" id="kpis"></div>
@@ -121,16 +125,19 @@ body.dark-swatches .icard .pair img.ui-svg{filter:brightness(0) invert(1)}
 </main>
 
 <script>window.QE_PASSIVE = true;</script>
-<script src="/interactive/spec-quiz/spec.js"></script>
-<script src="/interactive/spec-quiz/questions.js"></script>
-<script src="/interactive/spec-quiz/gens.js"></script>
-<script src="/interactive/spec-quiz/diagq.js"></script>
-<script src="/interactive/spec-quiz/cards.js"></script>
-<script src="/interactive/spec-quiz/questing-engine.js"></script>
-<script src="/interactive/spec-quiz/adventurer-items.js"></script>
-<script src="/interactive/spec-quiz/adventurer-pixel.js"></script>
-<script src="/interactive/spec-quiz/bland.js"></script>
-<script src="/interactive/spec-quiz/adventurer-shell.js"></script>
+<script src="/js/spec.js"></script>
+<script src="/quiz/questions.js"></script>
+<script src="/quiz/questions-bio.js"></script>
+<script src="/quiz/questions-chem.js"></script>
+<script src="/quiz/questions-phys.js"></script>
+<script src="/quiz/gens.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/quiz/cards.js"></script>
+<script src="/breadventure/questing-engine.js"></script>
+<script src="/breadventure/adventurer-items.js"></script>
+<script src="/breadventure/adventurer-pixel.js"></script>
+<script src="/breadventure/bland.js"></script>
+<script src="/breadventure/adventurer-shell.js"></script>
 <script>
 const ui = ADV.ui, mono = ADV.mono;
 
@@ -142,14 +149,14 @@ document.getElementById('kpis').innerHTML = [
 ].map(([n, l]) => `<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('');
 
 document.getElementById('jumpLinks').innerHTML = [
-  ['/interactive/spec-quiz/adventurer-home.html', ui('compass', 16), 'My Adventurer'],
-  ['/interactive/spec-quiz/adventurer-mission.html', ui('sword', 16), 'Mission'],
-  ['/interactive/spec-quiz/adventurer-map.html', ui('map', 16), 'World Map'],
-  ['/interactive/spec-quiz/adventurer-wardrobe.html', ui('shirt', 16), 'Wardrobe (Gear)'],
-  ['/interactive/spec-quiz/adventurer-wardrobe.html?tab=look', ui('pencil', 16), 'Wardrobe (Appearance)'],
-  ['/interactive/spec-quiz/adventurer-stats.html', ui('stats', 16), 'Stats'],
-  ['/interactive/spec-quiz/index.html', ui('key', 16), 'Landing page'],
-  ['/interactive/spec-quiz/practice.html', mono('res-practice', 15), 'Practice']
+  ['/breadventure/adventurer-home.html', ui('compass', 16), 'My Adventurer'],
+  ['/breadventure/adventurer-mission.html', ui('sword', 16), 'Mission'],
+  ['/breadventure/adventurer-map.html', ui('map', 16), 'World Map'],
+  ['/breadventure/adventurer-wardrobe.html', ui('shirt', 16), 'Wardrobe (Gear)'],
+  ['/breadventure/adventurer-wardrobe.html?tab=look', ui('pencil', 16), 'Wardrobe (Appearance)'],
+  ['/breadventure/adventurer-stats.html', ui('stats', 16), 'Stats'],
+  ['/breadventure/index.html', ui('key', 16), 'Landing page'],
+  ['/quiz/practice.html', mono('res-practice', 15), 'Practice']
 ].map(([href, ic, lbl]) => `<a href="${href}">${ic} ${lbl} →</a>`).join('');
 
 document.getElementById('comparisons').innerHTML = `

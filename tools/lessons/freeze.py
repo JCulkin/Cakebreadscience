@@ -5,22 +5,23 @@ usage:  python3 tools/lessons/freeze.py chemistry/1f [--date 2026-11-12]
         python3 tools/lessons/freeze.py --roots        # (re)write every topic's root redirect
 
 What it does
-  1. copies interactive/lessons/<topic>/draft/  ->  interactive/lessons/<topic>/v<date>/
+  1. copies lessons/<topic>/draft/  ->  lessons/<topic>/v<date>/
      (without duplicating draft/img/)
-  2. syncs only referenced media from draft/img/ into a shared interactive/lessons/<topic>/img/
+  2. syncs only referenced media from draft/img/ into a shared lessons/<topic>/img/
      folder (reusing identical files; hashing filenames on content collision so older frozen
      versions never change) and rewrites img/... refs in v<date>/index.html to ../img/...
   3. snapshots the shared engine (lesson.css, lesson.js, chem.js...) into v<date>/_assets/
      and rewrites the page to use that copy, so later engine changes can't alter a checked version
   4. marks the page checked:  data-status="checked" data-version="<date>"
-  5. updates interactive/lessons/lessons.json  (status "checked", adds the version)
-  6. rewrites interactive/lessons/<topic>/index.html to redirect to the newest version
+  5. updates lessons/lessons.json  (status "checked", adds the version)
+  6. rewrites lessons/<topic>/index.html to redirect to the newest version
 Run from the repo root. Commit the result; never edit a v<date>/ folder afterwards.
 """
 import sys, os, re, json, shutil, hashlib, datetime
 
-ROOT = os.path.join('interactive', 'lessons')
-ASSET_URL = '/interactive/lessons/assets/'
+ROOT = 'lessons'
+ASSET_URL = '/lessons/assets/'
+SHARED_JS = {'diagrams.js', 'cells.js', 'diagq.js', 'spec.js'}
 IMG_REF_RE = re.compile(r'(?<![/\w.])img/([^\s"\'<>)?#]+)([?#][^\s"\'<>)]*)?')
 
 def sha256(path):
@@ -130,13 +131,15 @@ def freeze(topic, date, deck_only=False, notes_only=False):
             s, a_i, r_i = sync_shared_images(topic_dir, draft_img, s)
             added_img += a_i; reused_img += r_i
         used_set.update(f for f in re.findall(re.escape(ASSET_URL) + r'([\w.-]+)(?=["\'\s)?#])', s)
-                        if os.path.isfile(os.path.join(ROOT, 'assets', f)))
+                        if f not in SHARED_JS and os.path.isfile(os.path.join(ROOT, 'assets', f)))
         contents.append((p, s, is_prev))
     used = sorted(used_set)
     assets_dst = os.path.join(dst, '_assets')
     os.makedirs(assets_dst, exist_ok=True)
     if (deck_only or notes_only) and prev_dir and os.path.isdir(os.path.join(prev_dir, '_assets')):
         for f in os.listdir(os.path.join(prev_dir, '_assets')):
+            if f in SHARED_JS:
+                continue
             src_f = os.path.join(prev_dir, '_assets', f)
             if os.path.isfile(src_f):
                 shutil.copy2(src_f, os.path.join(assets_dst, f))
@@ -145,7 +148,10 @@ def freeze(topic, date, deck_only=False, notes_only=False):
         if not is_prev:
             for f in used:
                 s = s.replace(ASSET_URL + f, '_assets/' + f)
-            s = re.sub(r'data-status="draft"', f'data-status="checked" data-version="{date}" data-topic="{topic}"', s, count=1)
+            bn = os.path.basename(p)
+            mark_checked = (bn == 'deck.html' and not notes_only) or (bn == 'index.html' and (not deck_only or not t.get('split')))
+            if mark_checked:
+                s = re.sub(r'data-status="draft"', f'data-status="checked" data-version="{date}" data-topic="{topic}"', s, count=1)
         open(p, 'w', encoding='utf-8').write(s)
     if notes_only:
         t['studentStatus'] = 'checked'
@@ -157,7 +163,19 @@ def freeze(topic, date, deck_only=False, notes_only=False):
             t['studentStatus'] = 'checked'
     t.setdefault('versions', [])
     if date not in t['versions']: t['versions'].append(date)
-    t['versions'].sort(); save(m); write_root(topic, t)
+    t['versions'].sort()
+    # Prune superseded older v<date>/ folders (keep ONLY the single latest frozen snapshot; Git keeps full history)
+    for old_v in t['versions'][:-1]:
+        old_dir = os.path.join(topic_dir, 'v' + old_v)
+        if os.path.isdir(old_dir):
+            shutil.rmtree(old_dir)
+    t['versions'] = [t['versions'][-1]]
+    save(m); write_root(topic, t)
+    # Clear any old partial-review checkpoint when Class Slides are frozen so build_diff.py always uses v<latest>/
+    if not notes_only:
+        ckpt = os.path.join(ROOT, 'diff', 'checkpoints', topic.replace('/', '-') + '.snap')
+        if os.path.isfile(ckpt):
+            os.remove(ckpt)
     mode = ' (deck-only: preserved prior checked index.html)' if (deck_only and prev_dir) else (' (notes-only: preserved prior checked deck.html)' if (notes_only and prev_dir) else '')
     print(f'frozen {topic} -> {dst}{mode}  (assets: {", ".join(used)}; shared img: +{added_img} new, {reused_img} reused)')
 

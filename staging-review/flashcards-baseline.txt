@@ -1,0 +1,4 @@
+60d1f96
+# Pinned Flashcards review baseline (pre-overhaul commit before d0e1497 / df90c46 / d183064).
+# Releasing staging -> main must NOT wipe unreviewed flashcards from /staging-review/#flashcards.
+# Only advance this commit hash after the teacher finishes reviewing and signs off the Flashcards queue.

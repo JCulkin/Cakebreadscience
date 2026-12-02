@@ -97,12 +97,12 @@
   function detectTour() {
     if (path === '/today/') return 'today';
     if (path === '/') return 'home';
-    if (path === '/interactive/spec-quiz/adventurer-home.html') return 'cakelab';
-    if (path === '/interactive/spec-quiz/adventurer-map.html') return 'map';
-    if (path === '/interactive/spec-quiz/practice.html') return 'practice';
+    if (path === '/breadventure/adventurer-home.html') return 'cakelab';
+    if (path === '/breadventure/adventurer-map.html') return 'map';
+    if (path === '/quiz/practice.html') return 'practice';
     if (path === '/flashcards/') return 'flashcards';
     if (/^\/specifications\/(biology|chemistry|physics)\.html$/.test(path)) return 'tracker';
-    if (/^\/interactive\/lessons\//.test(path) && (document.querySelector('.study-nav, .snav, section.step') || document.querySelector('script[src*="study.js"]'))) return 'study';
+    if (/^\/lessons\/(biology|chemistry|physics)\//.test(path) && (document.querySelector('.study-nav, .snav, section.step') || document.querySelector('script[src*="study.js"]'))) return 'study';
     return null;
   }
 

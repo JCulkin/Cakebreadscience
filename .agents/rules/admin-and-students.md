@@ -2,7 +2,9 @@
 trigger: model_decision
 description: Teacher admin console (admin/), Review portal, study guides, set work and tests, year groups, the students' To do page (today/), spec trackers (specifications/), homepage and site-wide shared scripts. Use when editing admin pages, student dashboards, the homepage or js/ shared scripts.
 ---
-# Admin, students' pages and shared scripts
+# Admin, students' pages and shared scripts (`admin/`, `js/`, `today/`, `work/`, `guide/`, `specifications/`)
+
+**Owner Chat: MAIN (Site / Admin)** — owns `/admin/` (`admin.css` + modular `admin-*.js`), `/quiz/{practice.html,quiz.html,quiz.js,reports.html,diagram-lab.html}` (quiz runner UIs; data stays with **Exam Qs**), `/js/` shared scripts (`cbs-ui.js`, `exam-traps.js`, `notes-read.js`, `firebase-config.js`, `account.js`, `auth-gate.js`, `school.js`, `study-guide.js`, `tracker.js`, `year.js`, `course.js`, `spec.js`), `/css/`, `/today/`, `/work/`, `/guide/`, `/specifications/`, `/how-to-use/`, `/research/`, `/staging-review/`, `/firebase/`, and releasing `staging` → `main`.
 
 ## Admin console — `/admin/` (admins only, noindex)
 - **One grouped menu on every admin page: `/admin/admin-nav.js`** — Students (Overview, Students, Spec map, Teaching) · Content (Questions,
@@ -11,13 +13,13 @@ description: Teacher admin console (admin/), Review portal, study guides, set wo
   The user: "Don't remove anything" from admin; tidy it instead.
 - `admin/index.html`: panels with `data-in="<tab>"` show inside that tab; `show(t)`. **KS3 (Y8–9) / KS4 (Y10–11) + granular Year 8–11 filters** are available across Students (`#sYear`), Spec Map (`#mYear`), Teaching (`teachBar`, All Set Work `#wYrFilt`, Set Work composer `KS3`/`KS4` quick-ticks), Study Guides (`/admin/study-guide.html`), and **🎯 Misconception Radar**.
 - **Students:** ☰ Columns menu (`S_COLS`, incl. sortable `Homework`), **Outstanding homework only** filter, and collapsible **Clean up inactive accounts** panel (plus **Remove account** in the student drawer; deletes Firestore `users`/`specProgress` + RTDB data for non-admins; Google Auth stays in Firebase Console).
-- **Teaching & 🎯 Misconception Radar:** Outstanding homework summary per year/KS and on All set work. **Misconception Radar** groups misses + over-confident tracker blind spots by year/KS and time window, linking straight to the exact Class Slide (`js/lesson-slides.js`, auto-built by `tools/spec/build_index.js` → `deck.html#present&slide=N`), a 5-Q board reteach quiz (`quiz.html?subs=…&n=5&auto=1`), a 5-Q **🔥 Warm-Up** (`quiz.html?warmup=1`), or pre-filled 2-day spaced homework.
+- **Teaching & 🎯 Misconception Radar:** Grouped `KS3` (`Y8` | `Y9`) and `KS4` (`Y10` | `Y11`) selector boxes in `teachBar`; progress-preserving **`⇄ Merge`** button on non-test homeworks (combines topics/years/students and migrates students' saved spaced-mission days in Firestore before deleting the second task); outstanding homework summary per year/KS and on All set work. **Misconception Radar** groups misses + over-confident tracker blind spots by year/KS and time window, linking straight to the exact Class Slide (`js/lesson-slides.js`, auto-built by `tools/spec/build_index.js` → `deck.html?slide=N&reveal=1#present`), a 5-Q board reteach quiz (`quiz.html?subs=…&n=5&auto=1`), a 5-Q **🔥 Warm-Up** (`quiz.html?warmup=1`), or pre-filled 2-day spaced homework.
 - Spec map shows students' real names (`googleName`: first name + initial), never their game names.
 - Admin → Students → a student: Course (Double / Single Award, sets `users/{uid}.course`), year, their character, activity.
 - Loads the question bank with `QE_PASSIVE`; globals `GM`, `TCH`, `BUILD` are taken.
 
 ## Review portal — `/admin/review.html`
-- Tabs Question bank / Worksheets / Lessons / Key words (`#questions`, `#worksheets`, `#lessons`, `#keywords`). Big "✓ It's good" buttons,
+- Tabs Question bank / Worksheets / Lessons / Key words / Flashcards (`#questions`, `#worksheets`, `#lessons`, `#keywords`, `#flashcards`). Big "✓ It's good" buttons,
   Needs a fix, Send back. `/admin/review-lib.js` (`REVIEW`): cyrb53 fingerprints of content; marks in RTDB `school/review/q|w|k|l`;
   falls back to `/admin/review-approved.json` (written by `node tools/review/keep.js q|w|k <ids> --why "…"`).
 - Lessons tab: status from `lessons.json` + the draft's fingerprint; "📋 Copy for the lessons chat" builds a plain-text handover
@@ -50,7 +52,7 @@ description: Teacher admin console (admin/), Review portal, study guides, set wo
 
 ## Homepage and shared scripts
 - `index.html`: Professor logo + "Cakebread Science", sign-in box (admins also ⚙️ Admin, 👥 Team quiz), footer version. **No inline "What's new" banner at the top of the homepage** (retired 28 Nov): new features worth pointing out use obvious dismiss-once modal popups (`CBSAnnounce.show(...)` in `/js/whats-new.js`) that stay gone once dismissed.
-- Shared scripts: `/js/account.js` (one sign-in box, never shows emails) · `/js/auth-gate.js` (site-wide sign-in & admin approval gate; allows open menus, `/how-to-use/*`, `/research/`, first deck & worksheet of each subject, and 1 free sample mission; new Google accounts queue `pending` in `gameAccess/{uid}`) · `/js/home-link.js` · `/js/game-gate.js` · `/js/year.js` · `/js/school.js` · `/js/course.js` · `/js/spec-point.js` · `/js/study-guide.js` · `/js/key-words.js` · `/js/spec-index.js` + `/js/lesson-slides.js` (both generated by `node tools/spec/build_index.js`) · `/js/openwork.js` · `/js/tour.js` · `/js/whats-new.js` (popup helper) · `/js/staging-sim.js` (staging-only Y10 sandbox, disabled on live domain & `/admin/`).
+- Shared scripts: `/js/cbs-ui.js` · `/js/exam-traps.js` (142 shared per-subtopic misconceptions & exam traps) · `/js/notes-read.js` (Revision Notes manual completion tick, `users/{uid}.notesRead`, zero XP/securing) · `/js/account.js` (one sign-in box, never shows emails) · `/js/auth-gate.js` (site-wide sign-in & admin approval gate; allows open menus, `/how-to-use/*`, `/research/`, first deck & worksheet of each subject, and 1 free sample mission; new Google accounts queue `pending` in `gameAccess/{uid}`) · `/js/home-link.js` · `/js/game-gate.js` · `/js/year.js` · `/js/school.js` · `/js/course.js` · `/js/spec-point.js` · `/js/study-guide.js` · `/js/key-words.js` · `/js/spec-index.js` + `/js/lesson-slides.js` (both generated by `node tools/spec/build_index.js`) · `/js/openwork.js` · `/js/tour.js` · `/js/whats-new.js` (popup helper) · `/js/staging-sim.js` (staging-only Y10 sandbox, disabled on live domain & `/admin/`).
 
 ## Open items the user knows about
-- Flashcards needs Firebase to draw in some flows; worksheet "Under review" chips don't follow portal marks automatically; trackers linking KS3 sheets first for Years 8–9 and KS4 for 10–11; optional Firestore rule so students can't set their own `course`.
+- Flashcards needs Firebase to draw in some flows; worksheet "Under review" chips don't follow portal marks automatically; trackers linking KS3 sheets first for Years 8–9 and KS4 for 10–11. Hardened Firebase rules are version-controlled in `/firebase/` (404 on live; teacher publishes in Firebase Console).

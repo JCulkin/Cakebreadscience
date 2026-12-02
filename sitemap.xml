@@ -25,10 +25,10 @@
     <loc>https://cakebreadscience.com/Flashcards/</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/interactive/spec-quiz/</loc>
+    <loc>https://cakebreadscience.com/breadventure/</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/interactive/spec-quiz/practice.html</loc>
+    <loc>https://cakebreadscience.com/quiz/practice.html</loc>
   </url>
   <url>
     <loc>https://cakebreadscience.com/interactive/elements-game/</loc>
@@ -58,6 +58,9 @@
     <loc>https://cakebreadscience.com/interactive/ecological-pyramids/</loc>
   </url>
   <url>
+    <loc>https://cakebreadscience.com/interactive/carbon-allotropes/</loc>
+  </url>
+  <url>
     <loc>https://cakebreadscience.com/interactive/chemical-tests/</loc>
   </url>
   <url>
@@ -65,6 +68,12 @@
   </url>
   <url>
     <loc>https://cakebreadscience.com/interactive/physics-equations/</loc>
+  </url>
+  <url>
+    <loc>https://cakebreadscience.com/interactive/solar-system/</loc>
+  </url>
+  <url>
+    <loc>https://cakebreadscience.com/interactive/star-lifecycle/</loc>
   </url>
   <url>
     <loc>https://cakebreadscience.com/interactive/waves/</loc>
@@ -85,90 +94,90 @@
     <loc>https://cakebreadscience.com/leaderboards/</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/booklets/</loc>
+    <loc>https://cakebreadscience.com/printables/booklets/</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/science.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/science.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/cross-curricular.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/cross-curricular.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/physics/ks4/3b2_wave_speed.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/physics/ks4/3b2_wave_speed.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/physics/ks4/3b2_wave_speed_sa.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/physics/ks4/3b2_wave_speed_sa.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/chemistry/ks4/1fg1_bonding_electrons_charge.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/chemistry/ks4/1fg1_bonding_electrons_charge.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/chemistry/ks4/1fg1_bonding_electrons_charge_sa.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/chemistry/ks4/1fg1_bonding_electrons_charge_sa.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/chemistry/ks3/1fg1_bonding_electrons_charge.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/chemistry/ks3/1fg1_bonding_electrons_charge.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/cross-curricular/cells_and_atoms_worksheet.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/cross-curricular/cells_and_atoms_worksheet.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/1.1_decimals_sets.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/1.1_decimals_sets.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/1.1_fractions_decimals_percentages.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/1.1_fractions_decimals_percentages.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/1.1_integers_negative_numbers.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/1.1_integers_negative_numbers.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/1.1_ordering_rounding.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/1.1_ordering_rounding.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/1.3_set_theory.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/1.3_set_theory.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/1.3_surds_indices.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/1.3_surds_indices.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/1.4_prime_factors_standard_form.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/1.4_prime_factors_standard_form.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/1.6_ratio_proportion.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/1.6_ratio_proportion.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/2.1_algebra.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/2.1_algebra.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/2.6_inequalities.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/2.6_inequalities.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/3.1_sequences_series.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/3.1_sequences_series.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/3.4_functions_graphs.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/3.4_functions_graphs.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/3.5_sketching_graphs_intercepts.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/3.5_sketching_graphs_intercepts.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/4.1_4.2_shapes_names_worksheet.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/4.1_4.2_shapes_names_worksheet.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/4.1_geometry_shapes.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/4.1_geometry_shapes.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/4.1_trigonometry.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/4.1_trigonometry.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/5.1_vectors_transformations.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/5.1_vectors_transformations.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/6.1_statistics_probability.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/6.1_statistics_probability.html</loc>
   </url>
   <url>
-    <loc>https://cakebreadscience.com/worksheets/maths/6.2_statistics_probability_advanced.html</loc>
+    <loc>https://cakebreadscience.com/printables/worksheets/maths/6.2_statistics_probability_advanced.html</loc>
   </url>
 </urlset>

@@ -89,7 +89,7 @@
     const list = all.filter(s => !s.archived);
     let done = 0;
     const one = async s => {
-      const get = u => fetch('/worksheets/' + u, { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '');
+      const get = u => fetch('/printables/worksheets/' + u, { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '');
       const [a, b] = await Promise.all([get(s.p), s.ms ? get(s.ms) : '']);
       s.h = hash(textOf(a) + '\u0002' + textOf(b)); s.hr = rawHash(a, b); s.missing = !a;
       done++; if (onProgress) onProgress(done, list.length);
