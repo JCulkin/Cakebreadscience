@@ -656,7 +656,7 @@ def main() -> int:
                     for os_item in old_slides:
                         old_by_norm.setdefault(os_item["norm"], os_item)
                     extra_samples = []
-                    for ns_item in new_slides:
+                    for ns_item in ([] if t.get("status") == "checked" else new_slides):
                         if ns_item["num"] in already_new:
                             continue
                         os_match = old_by_norm.get(ns_item["norm"])
