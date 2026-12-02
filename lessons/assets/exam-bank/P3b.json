@@ -1,0 +1,307 @@
+{
+  "topic": "P3b",
+  "subject": "physics",
+  "title": "Properties of waves",
+  "spec": "P3.2–P3.9",
+  "questions": [
+    {
+      "id": "P3b-01",
+      "title": "Amplitude, wavelength and energy transfer",
+      "spec": ["P3.3", "P3.4"],
+      "level": "foundation",
+      "stimulus": "The diagram shows a water wave passing a floating cork on a pond.",
+      "diagram": { "source": "dg", "maker": "wave", "hard": false, "seed": 2 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Define",
+          "spec": ["P3.3"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Define the terms <b>amplitude</b> and <b>frequency</b> of a wave.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Amplitude:</b> maximum displacement of a point from its <b>rest (undisturbed) position</b>" },
+              { "code": "MP2", "text": "<b>Frequency:</b> number of complete waves passing a point <b>per second</b> (in Hz)" }
+            ],
+            "reject": ["amplitude is distance from crest to trough"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P3.4"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe the motion of the floating cork as the ripples pass, and state what this shows about waves.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Cork <b>bobs up and down</b> on the spot without moving along with the wave crests" },
+              { "code": "MP2", "text": "Waves transfer <b>energy (and information) without transferring matter</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 4
+    },
+    {
+      "id": "P3b-02",
+      "title": "Transverse versus longitudinal waves",
+      "spec": ["P3.2"],
+      "level": "core",
+      "stimulus": "A teacher demonstrates two different wave types along a slinky spring stretched across a bench.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Compare",
+          "spec": ["P3.2"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain the difference between a <b>transverse wave</b> and a <b>longitudinal wave</b>, giving one example of each.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Transverse:</b> oscillations/vibrations are <b>perpendicular (at 90°)</b> to the direction of energy transfer" },
+              { "code": "MP2", "text": "<b>Longitudinal:</b> oscillations/vibrations are <b>parallel</b> to the direction of energy transfer (forming compressions and rarefactions)" },
+              { "code": "MP3", "text": "Valid examples: transverse = light / EM / water ripples; longitudinal = <b>sound</b> (or seismic P-waves)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["P3.2"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe how the coils of the slinky look in a <b>compression</b> compared with a <b>rarefaction</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Compression:</b> coils are pushed <b>close together</b> (high pressure)" },
+              { "code": "MP2", "text": "<b>Rarefaction:</b> coils are <b>spread further apart</b> (low pressure)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "P3b-03",
+      "title": "Using v = fλ and f = 1/T in a ripple tank",
+      "spec": ["P3.3", "P3.5", "P3.6"],
+      "level": "core",
+      "stimulus": "A motorised dipper in a ripple tank vibrates up and down 15 times every 3.0 seconds, producing straight wavefronts spaced 2.4 cm apart.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P3.3", "P3.5"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate (i) the <b>frequency</b> of the dipper, and (ii) the <b>speed</b> of the water waves in <b>m/s</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "(i) f = 15 ÷ 3.0 = <b>5.0 Hz</b>" },
+              { "code": "MP2", "text": "(ii) Convert λ = 2.4 cm = 0.024 m; v = f × λ = 5.0 × 0.024" },
+              { "code": "MP3", "text": "<b>0.12 m/s</b>" }
+            ],
+            "reject": ["12 m/s (did not convert cm to m)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P3.6"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>time period (T)</b> of one oscillation of the dipper.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "T = 1 ÷ f = 1 ÷ 5.0" },
+              { "code": "MP2", "text": "<b>0.20 s</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 5
+    },
+    {
+      "id": "P3b-04",
+      "title": "Sonar echoes and electromagnetic wave calculations",
+      "spec": ["P3.5", "P3.7", "P3.9"],
+      "level": "core",
+      "stimulus": "A survey boat sends a 40 kHz ultrasound pulse vertically down to the seabed and detects the reflected echo 0.30 s later. Ultrasound travels at 1500 m/s in seawater.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P3.5", "P3.7"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>wavelength</b> of the 40 kHz ultrasound wave in seawater.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "f = 40 kHz = 40 000 Hz" },
+              { "code": "MP2", "text": "λ = v ÷ f = 1500 ÷ 40 000" },
+              { "code": "MP3", "text": "<b>0.0375 m</b> (3.75 cm)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P3.7", "P3.9"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>depth of the seabed</b> beneath the boat.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "d = (v × t) ÷ 2 = (1500 × 0.30) ÷ 2" },
+              { "code": "MP2", "text": "<b>225 m</b>" }
+            ],
+            "reject": ["450 m (forgot to halve round-trip distance)"]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P3b-05",
+      "title": "The Doppler effect for a moving ambulance siren",
+      "spec": ["P3.8"],
+      "level": "stretch",
+      "stimulus": "An ambulance sounding a constant-frequency 800 Hz siren drives rapidly past a pedestrian standing on the pavement.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P3.8"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 4,
+          "text": "Name this effect, and explain why the pedestrian hears a <b>higher pitch</b> as the ambulance approaches and a <b>lower pitch</b> after it passes.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Doppler effect</b>" },
+              { "code": "MP2", "text": "Approaching: ambulance moves towards wavefronts it just emitted, <b>bunching wavefronts closer together (shorter λ)</b>" },
+              { "code": "MP3", "text": "Since wave speed in air is constant (v = fλ), more waves arrive per second → <b>higher observed frequency / pitch</b>" },
+              { "code": "MP4", "text": "Receding: wavefronts are <b>stretched further apart (longer λ)</b> → <b>lower observed frequency / pitch</b>" }
+            ],
+            "reject": ["loudness is the Doppler effect (confusing amplitude/loudness with frequency/pitch)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["P3.8"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State the frequency of the siren heard by the <b>driver sitting inside</b> the moving ambulance.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "<b>800 Hz</b> (unchanged, because zero relative motion between source and driver)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "P3b-06",
+      "title": "Wavefront refraction in shallow water",
+      "spec": ["P3.3", "P3.5", "P3.9"],
+      "level": "stretch",
+      "stimulus": "Water waves of frequency 4.0 Hz travel from deep water (speed 0.32 m/s) into shallow water where they slow down to 0.20 m/s.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P3.5", "P3.9"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "State what happens to the <b>frequency</b> of the waves on entering shallow water, and calculate the <b>new wavelength</b> in shallow water.",
+          "markScheme": {
+            "rule": "1 mark frequency + 2 marks wavelength",
+            "points": [
+              { "code": "MP1", "text": "Frequency stays <b>constant at 4.0 Hz</b> (set by the dipper)" },
+              { "code": "MP2", "text": "λ = v ÷ f = 0.20 ÷ 4.0" },
+              { "code": "MP3", "text": "<b>0.050 m</b> (5.0 cm, down from 8.0 cm in deep water)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["P3.9"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Name the wave property shown when waves change direction at the boundary into shallow water, and state what happens when waves hit a solid barrier.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Refraction</b> (due to change in wave speed)" },
+              { "code": "MP2", "text": "Solid barrier: waves are <b>reflected</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    }
+  ]
+}

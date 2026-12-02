@@ -1,0 +1,681 @@
+{
+  "topic": "B2g",
+  "subject": "biology",
+  "title": "Gas exchange",
+  "spec": "B2.46–B2.50",
+  "questions": [
+    {
+      "id": "B2g-01",
+      "title": "Structure of the human thorax",
+      "spec": [
+        "B2.46"
+      ],
+      "level": "core",
+      "stimulus": "The diagram shows a front view of the human thorax and respiratory system.",
+      "diagram": {
+        "source": "dg",
+        "maker": "thorax",
+        "hard": false,
+        "seed": 4
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": [
+            "B2.46"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 3,
+          "text": "Complete the table to name the structures labelled <b>C</b>, <b>D</b> and <b>E</b> on the diagram.",
+          "table": {
+            "headers": [
+              "Label",
+              "Name of structure"
+            ],
+            "rows": [
+              [
+                "C",
+                "(i) ………"
+              ],
+              [
+                "D",
+                "(ii) ………"
+              ],
+              [
+                "E",
+                "(iii) ………"
+              ]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) <b>Rib</b> (or ribcage)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>Alveoli</b> (or alveolus / air sacs)"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>Diaphragm</b>"
+              }
+            ],
+            "reject": [
+              "(ii) bronchus / bronchiole",
+              "(i) intercostal muscle (that is A)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": [
+            "B2.46"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Structure <b>B</b> shows the pleural membranes surrounding the lung. State the role of the pleural membranes and pleural fluid.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Lubricate the lungs / <b>reduce friction</b> between the lungs and chest wall during breathing"
+              }
+            ],
+            "accept": [
+              "form an airtight seal around the lungs so they expand with the thorax"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "B2.46"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Explain why the wall of the trachea contains C-shaped rings of cartilage.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Keeps the airway <b>open / prevents trachea collapsing</b> when air pressure inside falls during inhalation"
+              }
+            ],
+            "reject": [
+              "contracts to pump air into the lungs"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "B2g-02",
+      "title": "Mechanism of ventilation and chest puncture",
+      "spec": [
+        "B2.46",
+        "B2.47"
+      ],
+      "level": "core",
+      "stimulus": "Ventilation moves air into and out of the lungs down a pressure gradient. Atmospheric air pressure outside the body is 101.3 kPa.",
+      "table": {
+        "headers": [
+          "Phase of breathing",
+          "Air pressure inside alveoli (kPa)"
+        ],
+        "rows": [
+          [
+            "Phase P",
+            "101.1"
+          ],
+          [
+            "Phase Q",
+            "101.5"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.47"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 4,
+          "text": "Identify which phase (<b>P</b> or <b>Q</b>) represents <b>breathing in (inhalation)</b>, and explain how muscles in the thorax cause the pressure shown.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "4 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Phase P</b> is inhalation (alveolar pressure 101.1 kPa is below atmospheric 101.3 kPa)",
+                "link": "because…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>External intercostal muscles contract</b>, pulling the ribcage <b>upwards and outwards</b>",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "The <b>diaphragm muscle contracts and flattens</b>",
+                "link": "so…"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Thorax volume increases</b> and pressure inside falls below atmospheric pressure, drawing air in"
+              }
+            ],
+            "reject": [
+              "lungs contract to suck air in",
+              "diaphragm relaxes and flattens"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Suggest",
+          "spec": [
+            "B2.46",
+            "B2.47"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "A sharp injury punctures the chest wall and outer pleural membrane on the left side, letting outside air enter the pleural cavity. Suggest why the left lung cannot inflate properly.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Air entering the pleural space <b>destroys the airtight seal / equalises pressure</b> with atmospheric pressure",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Expanding the ribcage and diaphragm no longer lowers pressure around the left lung to pull it open"
+              }
+            ],
+            "accept": [
+              "elastic recoil causes the lung to collapse"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B2g-03",
+      "title": "Alveolar gas exchange and inspired versus expired air",
+      "spec": [
+        "B2.48"
+      ],
+      "level": "core",
+      "stimulus": "Gas exchange occurs by diffusion between air in the alveoli and blood flowing through surrounding pulmonary capillaries. At rest, an adult breathes in 8.0 dm³ of air per minute.",
+      "table": {
+        "headers": [
+          "Gas",
+          "Inspired air (%)",
+          "Expired air (%)"
+        ],
+        "rows": [
+          [
+            "Oxygen",
+            "21.0",
+            "16.0"
+          ],
+          [
+            "Carbon dioxide",
+            "0.04",
+            "4.0"
+          ],
+          [
+            "Nitrogen",
+            "78.0",
+            "78.0"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B2.48"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the volume of <b>oxygen absorbed into the blood per minute</b> at rest, in <b>cm³</b>. (1 dm³ = 1000 cm³)",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "% O₂ absorbed = 21.0 − 16.0 = <b>5.0%</b>; volume = 0.05 × 8.0 = <b>0.40 dm³</b>"
+              },
+              {
+                "code": "A1",
+                "text": "0.40 × 1000 = <b>400 cm³</b>"
+              }
+            ],
+            "accept": [
+              "400 cm³/min with no working shown (2 marks)"
+            ],
+            "reject": [
+              "0.4 without converting dm³ to cm³ (max 1 mark)",
+              "1680 cm³ (21% of 8000 cm³)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.48"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain <b>three</b> structural features of alveoli and their capillaries that maximise the rate of diffusion of oxygen into the blood.",
+          "markScheme": {
+            "rule": "Any 3 from 4 (feature + linked effect on diffusion)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Millions of folded alveoli provide a <b>very large total surface area</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Alveolar wall and capillary wall are each <b>one cell thick</b> (squamous epithelium), giving a <b>short diffusion distance</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Dense capillary network / continuous blood flow</b> carries oxygenated blood away, maintaining a <b>steep concentration gradient</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Moist inner lining</b> allows gases to dissolve before diffusing across membranes"
+              }
+            ],
+            "ignore": [
+              "thin cell walls (animal cells have no cell walls)"
+            ],
+            "reject": [
+              "alveoli have villi / microvilli"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "B2.48"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "In pneumonia, fluid builds up inside the alveoli. Explain why patients with pneumonia feel breathless and tired.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Fluid <b>increases the diffusion distance</b> (and reduces effective surface area) for oxygen",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Less oxygen reaches blood / muscles for <b>aerobic respiration</b>, releasing less ATP / energy"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "B2g-04",
+      "title": "Biological consequences of smoking on lungs and heart",
+      "spec": [
+        "B2.49"
+      ],
+      "level": "stretch",
+      "stimulus": "Tobacco smoke contains tar, nicotine, carbon monoxide and carcinogens. Long-term smoking damages both the gas exchange system and the circulatory system.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.49"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain how chemicals in cigarette smoke lead to <b>chronic bronchitis</b> and <b>emphysema</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Tar <b>paralyses / destroys cilia</b> on epithelial cells lining the trachea and bronchi",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Mucus and trapped bacteria / pathogens accumulate</b>, causing infection, inflammation and smoker's cough (<b>bronchitis</b>)",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "Frequent coughing and phagocyte enzymes <b>break down thin alveolar walls</b> (<b>emphysema</b>)",
+                "link": "reducing…"
+              },
+              {
+                "code": "MP4",
+                "text": "Alveoli fuse into larger spaces with a <b>much smaller surface area</b> for gas exchange"
+              }
+            ],
+            "reject": [
+              "tar kills cilia (cilia are organelles/projections, not whole organisms)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.49"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain how smoking increases the risk of developing <b>coronary heart disease (CHD)</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Carbon monoxide</b> binds irreversibly to haemoglobin to form <b>carboxyhaemoglobin</b>, reducing blood oxygen transport",
+                "link": "while…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Nicotine</b> increases heart rate / blood pressure (via adrenaline) and makes platelets stickier",
+                "link": "causing…"
+              },
+              {
+                "code": "MP3",
+                "text": "Damage to coronary artery linings promotes <b>fatty / cholesterol plaque (atheroma)</b> and blood clots",
+                "link": "so…"
+              },
+              {
+                "code": "MP4",
+                "text": "Blocked <b>coronary arteries</b> starve heart muscle of oxygen for aerobic respiration (heart attack)"
+              }
+            ],
+            "reject": [
+              "tar blocks coronary arteries directly"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B2g-05",
+      "title": "Practical: testing inhaled and exhaled air for carbon dioxide",
+      "spec": [
+        "B2.50"
+      ],
+      "level": "core",
+      "stimulus": "A student breathes gently in and out through a T-piece mouthpiece connected to two boiling tubes, J and K, each containing 10 cm³ of orange hydrogencarbonate indicator. In Tube J the glass delivery tube ends above the liquid, except on inhalation when outside air bubbles through J. On exhalation, expired air bubbles through Tube K.",
+      "table": {
+        "headers": [
+          "Boiling tube",
+          "Air bubbling through indicator",
+          "Colour after 1 minute"
+        ],
+        "rows": [
+          [
+            "J",
+            "Inhaled atmospheric air",
+            "(i) ………"
+          ],
+          [
+            "K",
+            "Exhaled air",
+            "(ii) ………"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "B2.50"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "table-fill",
+          "marks": 2,
+          "text": "State the colour of the hydrogencarbonate indicator after 1 minute in (i) <b>Tube J</b> and (ii) <b>Tube K</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Tube J stays <b>orange / red</b> (atmospheric ~0.04% CO₂)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Tube K turns <b>yellow</b> (higher ~4% CO₂ forms carbonic acid, lowering pH)"
+              }
+            ],
+            "reject": [
+              "cloudy / milky (that is limewater, not hydrogencarbonate indicator)",
+              "purple for Tube K (purple indicates decreased CO₂)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.50"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "Explain why <b>Tube J</b> is needed in this apparatus, and state <b>one</b> safety precaution the student should follow.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Acts as a <b>control</b> to prove atmospheric / inhaled air does not turn the indicator yellow (comparison with exhaled air)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Safety:</b> sterilise / disinfect the mouthpiece between users OR breathe gently so indicator is not sucked into the mouth"
+              }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Predict",
+          "spec": [
+            "B2.50"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Predict and explain how the time taken for Tube K to change colour would differ if the student repeated the test immediately after <b>vigorous exercise</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Turns yellow in a <b>shorter time / faster</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Higher rate of <b>aerobic respiration</b> in muscle cells produces <b>more CO₂</b> per minute in exhaled air"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B2g-06",
+      "title": "CORMS investigation: effect of exercise on human breathing",
+      "spec": [
+        "B2.50"
+      ],
+      "level": "stretch",
+      "stimulus": "At rest, a student's mean breathing rate is 14 breaths per minute. Immediately after 3 minutes of brisk stepping, their breathing rate rises to 35 breaths per minute.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": [
+            "B2.50"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 2,
+          "text": "Show that the percentage increase in the student's breathing rate is <b>150%</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Increase = 35 − 14 = 21; <span class=\"eb-frac\"><span>35 − 14</span><span>14</span></span> × 100 = <span class=\"eb-frac\"><span>21</span><span>14</span></span> × 100"
+              },
+              {
+                "code": "A1",
+                "text": "= 1.5 × 100 = <b>150%</b>"
+              }
+            ],
+            "reject": [
+              "(21 ÷ 35) × 100 = 60% (divided by post-exercise rate)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Design",
+          "spec": [
+            "B2.50"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 5,
+          "text": "Design an investigation to find how <b>exercise intensity</b> affects breathing rate in humans.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 5 from 6 (CORMS)",
+            "points": [
+              {
+                "code": "C",
+                "text": "<b>Change:</b> at least <b>4–5 exercise intensities</b> (e.g. rest + treadmill at 3, 6, 9, 12 km/h or set step-rates)"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism:</b> use participants of the <b>same age, sex and fitness level</b> (or test the same group at every intensity)"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> test <b>multiple participants (e.g. 5+) or 3+ trials</b> per intensity and calculate a mean"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> count number of <b>chest rises / breaths</b> immediately after exercise stops"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> count breaths over a <b>set period</b> (e.g. 1 minute) after exercising for a fixed duration (e.g. 3 minutes)"
+              },
+              {
+                "code": "S",
+                "text": "<b>Same:</b> allow full <b>rest / recovery until resting breathing rate returns</b> between trials; keep room temperature / step height constant"
+              }
+            ],
+            "ignore": [
+              "wear the same shoes"
+            ],
+            "reject": [
+              "no rest period between intensities (fatigue confounds results)"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 7
+    }
+  ]
+}

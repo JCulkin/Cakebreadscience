@@ -1,0 +1,320 @@
+{
+  "topic": "C1b",
+  "subject": "chemistry",
+  "title": "Elements, compounds and mixtures",
+  "spec": "C1.8–C1.13",
+  "questions": [
+    {
+      "id": "C1b-01",
+      "title": "Classifying elements, compounds and mixtures",
+      "spec": ["C1.8"],
+      "level": "foundation",
+      "stimulus": "The diagram shows particle models in four sealed gas jars.",
+      "diagram": { "source": "dg", "maker": "particles", "hard": false, "seed": 4 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C1.8"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain the difference between a <b>compound</b> and a <b>mixture</b> at the particle level.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "A <b>compound</b> contains two or more different elements <b>chemically bonded</b> in fixed proportions" },
+              { "code": "MP2", "text": "A <b>mixture</b> contains two or more substances <b>not chemically joined</b> (separable physically)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Classify",
+          "spec": ["C1.8"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Classify each substance as an <b>element</b>, a <b>compound</b> or a <b>mixture</b>: (i) oxygen gas (O₂), (ii) sea water, (iii) magnesium oxide (MgO).",
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "MP1", "text": "(i) O₂: <b>element</b> (only one type of atom)" },
+              { "code": "MP2", "text": "(ii) Sea water: <b>mixture</b>" },
+              { "code": "MP3", "text": "(iii) MgO: <b>compound</b>" }
+            ],
+            "reject": ["(i) compound (because it is diatomic)"]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C1b-02",
+      "title": "Testing purity from melting and boiling temperatures",
+      "spec": ["C1.9"],
+      "level": "core",
+      "stimulus": "A pharmaceutical chemist tests two white painkiller samples (Sample X and Sample Y). Pure aspirin melts sharply at 136 °C.",
+      "table": {
+        "headers": ["Sample", "Temperature when melting starts (°C)", "Temperature when completely liquid (°C)"],
+        "rows": [
+          ["Sample X", "129", "134"],
+          ["Sample Y", "136", "136"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": ["C1.9"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Deduce which sample is <b>pure aspirin</b> and explain your reasoning using data from the table.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Sample Y</b> is pure aspirin" },
+              { "code": "MP2", "text": "Y melts at a <b>sharp, fixed temperature</b> matching 136 °C" },
+              { "code": "MP3", "text": "Sample X melts <b>over a range</b> (129–134 °C, and below 136 °C), showing it is an impure mixture" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Predict",
+          "spec": ["C1.9"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Predict how dissolving sodium chloride in pure water affects its <b>boiling point</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Boiling point rises <b>above 100 °C</b>" },
+              { "code": "MP2", "text": "Boils <b>over a range of temperatures</b> rather than sharply at 100 °C" }
+            ],
+            "reject": ["lowers the boiling point (impurities lower freezing point, raise boiling point)"]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C1b-03",
+      "title": "Choosing separation techniques",
+      "spec": ["C1.10"],
+      "level": "core",
+      "stimulus": "The diagram shows laboratory apparatus used to separate mixtures.",
+      "diagram": { "source": "dg", "maker": "separation", "hard": false, "seed": 3 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["C1.10"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Name the best experimental technique to obtain: (i) pure water from salty sea water, (ii) insoluble sand from water, (iii) ethanol (b.p. 78 °C) from a mixture of ethanol and water.",
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Simple distillation</b>" },
+              { "code": "MP2", "text": "(ii) <b>Filtration</b>" },
+              { "code": "MP3", "text": "(iii) <b>Fractional distillation</b>" }
+            ],
+            "reject": ["(i) crystallisation / evaporation (loses the water vapour)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["C1.10"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Describe how to obtain dry <b>sodium chloride crystals</b> from aqueous sodium chloride solution using <b>crystallisation</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Heat solution in an evaporating basin to evaporate water until the <b>crystallisation point</b>" },
+              { "code": "MP2", "text": "Leave to <b>cool</b> so crystals form" },
+              { "code": "MP3", "text": "<b>Filter</b> off crystals and pat dry between filter papers (or warm place)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "C1b-04",
+      "title": "Interpreting a paper chromatogram and calculating Rf",
+      "spec": ["C1.11", "C1.12"],
+      "level": "core",
+      "stimulus": "The chromatogram shows a sweet coating extract tested alongside known food colourings.",
+      "diagram": { "source": "dg", "maker": "chrom", "hard": false, "seed": 5 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C1.12"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "On a separate chromatogram, the solvent front travels <b>8.0 cm</b> from the pencil baseline and a red dye spot travels <b>5.2 cm</b>. Calculate the <b>R<sub>f</sub> value</b> of the red dye.",
+          "markScheme": {
+            "rule": "2 marks for correct answer; 1 mark for substitution",
+            "points": [
+              { "code": "MP1", "text": "R<sub>f</sub> = 5.2 ÷ 8.0" },
+              { "code": "MP2", "text": "<b>0.65</b> (no units)" }
+            ],
+            "reject": ["1.54 (8.0 ÷ 5.2; Rf can never exceed 1)", "0.65 cm (Rf has no units)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C1.11"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain what a chromatogram shows when: (i) a sample produces <b>only one spot</b>, and (ii) a spot remains <b>on the baseline</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "(i) Sample contains <b>at least one dye / may be a pure single substance</b>" },
+              { "code": "MP2", "text": "(Accept: two dyes might share the same R<sub>f</sub> in that solvent)" },
+              { "code": "MP3", "text": "(ii) That substance is <b>insoluble</b> in the chosen solvent" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C1b-05",
+      "title": "Paper chromatography practical errors",
+      "spec": ["C1.13"],
+      "level": "stretch",
+      "stimulus": "A student sets up a paper chromatography practical using black felt-tip inks, draws the start line in blue biro pen, and pours water into the beaker until the start line is 1 cm underwater.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Evaluate",
+          "spec": ["C1.13"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 4,
+          "text": "Identify <b>two</b> mistakes in the student's setup and explain the problem each mistake causes.",
+          "markScheme": {
+            "rule": "2 marks per mistake + explanation (max 4)",
+            "points": [
+              { "code": "MP1", "text": "<b>Biro pen baseline</b> (instead of pencil)" },
+              { "code": "MP2", "text": "Biro ink <b>dissolves and moves up the paper</b>, contaminating the sample spots (pencil graphite is insoluble)" },
+              { "code": "MP3", "text": "<b>Start line submerged below the solvent level</b>" },
+              { "code": "MP4", "text": "Ink spots <b>wash / dissolve directly into the water</b> in the beaker instead of travelling up the paper" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Suggest",
+          "spec": ["C1.13"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "When using volatile ethanol as the chromatography solvent instead of water, suggest why a <b>lid</b> is placed on the beaker.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Prevents volatile <b>solvent evaporating</b> from the paper / beaker" },
+              { "code": "MP2", "text": "Saturates the air with vapour so the solvent front rises evenly (and reduces flammable fumes)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "C1b-06",
+      "title": "Multi-step separation of rock salt",
+      "spec": ["C1.8", "C1.10"],
+      "level": "stretch",
+      "stimulus": "Rock salt is a natural mixture of soluble sodium chloride and insoluble rock fragments (sand and clay).",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C1.10"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 4,
+          "text": "Describe a complete laboratory method to obtain <b>clean, dry sand</b> AND <b>pure sodium chloride crystals</b> from crushed rock salt.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "Stir crushed rock salt with warm <b>distilled water</b> to dissolve all sodium chloride" },
+              { "code": "MP2", "text": "<b>Filter</b>: insoluble sand stays on filter paper (residue); <b>rinse with distilled water</b> and dry" },
+              { "code": "MP3", "text": "Heat the salty <b>filtrate</b> in an evaporating basin to the crystallisation point and cool" },
+              { "code": "MP4", "text": "Filter off sodium chloride crystals and dry between filter papers" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C1.10"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why the sand residue on the filter paper must be <b>washed with distilled water</b> before drying and weighing.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Removes trapped <b>sodium chloride solution</b> clinging to the wet sand" },
+              { "code": "MP2", "text": "Otherwise salt crystallises on drying, making the sand mass artificially high / impure" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    }
+  ]
+}

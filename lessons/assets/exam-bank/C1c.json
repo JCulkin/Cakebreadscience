@@ -1,0 +1,324 @@
+{
+  "topic": "C1c",
+  "subject": "chemistry",
+  "title": "Atomic structure",
+  "spec": "C1.14–C1.17",
+  "questions": [
+    {
+      "id": "C1c-01",
+      "title": "Subatomic particles in an atom",
+      "spec": ["C1.14", "C1.15"],
+      "level": "foundation",
+      "stimulus": "Atoms are made up of protons, neutrons and electrons.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["C1.15"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 3,
+          "text": "Complete the table showing the relative masses and relative charges of the three subatomic particles.",
+          "table": {
+            "headers": ["Particle", "Position in atom", "Relative mass", "Relative charge"],
+            "rows": [
+              ["Proton", "Nucleus", "1", "(i) ………"],
+              ["Neutron", "Nucleus", "(ii) ………", "0"],
+              ["Electron", "(iii) ………", "1/1836 (negligible)", "−1"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per gap (max 3)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>+1</b> (must include + sign)" },
+              { "code": "MP2", "text": "(ii) <b>1</b>" },
+              { "code": "MP3", "text": "(iii) <b>In shells / energy levels</b> orbiting the nucleus" }
+            ],
+            "reject": ["(i) 1 without + sign", "(i) positive without 1"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C1.15"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why a neutral atom has <b>no overall electrical charge</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Contains <b>equal numbers of protons and electrons</b>" },
+              { "code": "MP2", "text": "Positive (+1) charges on protons cancel out negative (−1) charges on electrons" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C1c-02",
+      "title": "Atoms versus molecules",
+      "spec": ["C1.14", "C1.15"],
+      "level": "foundation",
+      "stimulus": "Helium exists as single He particles, oxygen exists as O₂, and water exists as H₂O.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Define",
+          "spec": ["C1.14"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State what is meant by the terms <b>atom</b> and <b>molecule</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Atom:</b> smallest particle of an element that can take part in chemical reactions" },
+              { "code": "MP2", "text": "<b>Molecule:</b> particle made of <b>two or more atoms chemically bonded</b> together" }
+            ],
+            "reject": ["a molecule must contain different elements (O₂ is a molecule of an element)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["C1.14", "C1.15"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Hydrogen has atomic number 1 and oxygen has atomic number 8. Calculate the <b>total number of electrons</b> in one molecule of water, H₂O.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "2 × 1 (from two H atoms) + 8 (from one O atom)" },
+              { "code": "MP2", "text": "<b>10 electrons</b>" }
+            ],
+            "reject": ["9 electrons (forgot the second H)"]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 4
+    },
+    {
+      "id": "C1c-03",
+      "title": "Atomic number, mass number and nuclear symbols",
+      "spec": ["C1.15", "C1.16"],
+      "level": "core",
+      "stimulus": "The diagram represents the nucleus and electrons of a light element.",
+      "diagram": { "source": "dg", "maker": "nucleus", "hard": false, "seed": 7 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": ["C1.15", "C1.16"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "A neutral fluorine atom is written as <sup>19</sup><sub>9</sub>F. State the number of <b>protons</b>, <b>neutrons</b> and <b>electrons</b> in this atom.",
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "MP1", "text": "Protons: <b>9</b>" },
+              { "code": "MP2", "text": "Neutrons: 19 − 9 = <b>10</b>" },
+              { "code": "MP3", "text": "Electrons: <b>9</b>" }
+            ],
+            "reject": ["19 neutrons"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C1.15"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why almost all the <b>mass</b> of an atom is concentrated in its <b>nucleus</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Nucleus contains all the <b>protons and neutrons</b> (relative mass 1 each)" },
+              { "code": "MP2", "text": "Orbiting <b>electrons have negligible mass</b> (1/1836)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C1c-04",
+      "title": "Isotopes of copper and relative atomic mass",
+      "spec": ["C1.16", "C1.17"],
+      "level": "core",
+      "stimulus": "Naturally occurring copper consists of two stable isotopes: 69.2% is <sup>63</sup><sub>29</sub>Cu and 30.8% is <sup>65</sup><sub>29</sub>Cu.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Define",
+          "spec": ["C1.16"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Define the term <b>isotopes</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Atoms of the <b>same element</b> with the <b>same number of protons</b> (atomic number)" },
+              { "code": "MP2", "text": "But <b>different numbers of neutrons</b> (different mass numbers)" }
+            ],
+            "reject": ["different numbers of electrons"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["C1.17"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>relative atomic mass (A<sub>r</sub>)</b> of copper to 1 decimal place.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "(69.2 × 63) + (30.8 × 65) = 4359.6 + 2002.0 = 6361.6" },
+              { "code": "MP2", "text": "6361.6 ÷ 100 = 63.616" },
+              { "code": "MP3", "text": "<b>63.6</b> (to 1 d.p., no units)" }
+            ],
+            "reject": ["64.0 (simple mean of 63 and 65)", "63.6 g (Ar has no units)"]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C1c-05",
+      "title": "Three isotopes of magnesium",
+      "spec": ["C1.16", "C1.17"],
+      "level": "stretch",
+      "stimulus": "A mass spectrometer analyses a sample of magnesium and detects three isotopes.",
+      "table": {
+        "headers": ["Isotope", "Percentage abundance (%)"],
+        "rows": [
+          ["Magnesium-24", "79.0"],
+          ["Magnesium-25", "10.0"],
+          ["Magnesium-26", "11.0"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C1.17"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "Show that the relative atomic mass (A<sub>r</sub>) of this magnesium sample is <b>24.3</b> (to 1 d.p.).",
+          "markScheme": {
+            "rule": "3 marks (working required for show-that)",
+            "points": [
+              { "code": "MP1", "text": "(79.0 × 24) + (10.0 × 25) + (11.0 × 26)" },
+              { "code": "MP2", "text": "= (1896 + 250 + 286) ÷ 100 = 2432 ÷ 100" },
+              { "code": "MP3", "text": "= <b>24.32</b> → 24.3 (to 1 d.p.)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C1.16"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why all three isotopes of magnesium undergo the <b>exact same chemical reactions</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "All three isotopes have the <b>same number of electrons / same electronic configuration</b> (2.8.2)" },
+              { "code": "MP2", "text": "Neutrons do not affect chemical bonding / outer-shell electron loss" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C1c-06",
+      "title": "Deducing isotopic abundances from Ar",
+      "spec": ["C1.16", "C1.17"],
+      "level": "stretch",
+      "stimulus": "Boron has only two natural isotopes, <sup>10</sup><sub>5</sub>B and <sup>11</sup><sub>5</sub>B, and its relative atomic mass (A<sub>r</sub>) is 10.8.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": ["C1.17"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>percentage abundance</b> of <sup>11</sup><sub>5</sub>B in natural boron.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Let % of <sup>11</sup>B = x, so % of <sup>10</sup>B = (100 − x)" },
+              { "code": "MP2", "text": "[11x + 10(100 − x)] ÷ 100 = 10.8 → 1000 + x = 1080" },
+              { "code": "MP3", "text": "x = <b>80%</b> <sup>11</sup>B (and 20% <sup>10</sup>B)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["C1.16"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A student says: \"Chlorine has A<sub>r</sub> = 35.5 because each chlorine atom has 18.5 neutrons.\" Explain why this is impossible.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Individual atoms can only contain <b>whole numbers of neutrons</b>" },
+              { "code": "MP2", "text": "35.5 is the <b>weighted mean</b> of 75% <sup>35</sup>Cl (18 n) and 25% <sup>37</sup>Cl (20 n)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    }
+  ]
+}

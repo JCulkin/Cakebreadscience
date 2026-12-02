@@ -1,0 +1,344 @@
+{
+  "topic": "B2h",
+  "subject": "biology",
+  "title": "Transport",
+  "spec": "B2.51–B2.69",
+  "questions": [
+    {
+      "id": "B2h-01",
+      "title": "Surface area to volume ratio and transport systems",
+      "spec": ["B2.51", "B2.52"],
+      "level": "foundation",
+      "stimulus": "Single-celled organisms such as <i>Amoeba</i> exchange oxygen and waste directly across their cell membrane, whereas humans have a circulatory system.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B2.51"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why a unicellular organism can rely on <b>diffusion alone</b> for gas exchange.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "It has a <b>large surface area to volume ratio</b>", "link": "and…" },
+              { "code": "MP2", "text": "A very <b>short diffusion distance</b> from the cell surface to all parts of the cytoplasm" }
+            ],
+            "reject": ["Amoeba does not carry out aerobic respiration"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B2.52"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why a large multicellular mammal requires a <b>mass transport system</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              { "code": "MP1", "text": "Large organisms have a <b>small surface area to volume ratio</b>" },
+              { "code": "MP2", "text": "Cells deep inside the body have a <b>long diffusion distance</b> from the outside" },
+              { "code": "MP3", "text": "Mammals have a <b>high metabolic / respiration rate</b> (warm-blooded / active)" },
+              { "code": "MP4", "text": "Diffusion alone would be <b>too slow</b> to supply oxygen/glucose and remove waste" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "B2h-02",
+      "title": "Xylem and phloem in flowering plants",
+      "spec": ["B2.53", "B2.54"],
+      "level": "core",
+      "stimulus": "Flowering plants contain two separate transport tissues inside vascular bundles: xylem and phloem.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["B2.53", "B2.54"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 4,
+          "text": "Complete the table comparing <b>xylem</b> and <b>phloem</b>.",
+          "table": {
+            "headers": ["Feature", "Xylem", "Phloem"],
+            "rows": [
+              ["Substances transported", "(i) ………", "(ii) ………"],
+              ["Direction of transport", "(iii) ………", "(iv) ………"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per gap (max 4)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Water and mineral ions</b>" },
+              { "code": "MP2", "text": "(ii) <b>Sucrose and amino acids</b>" },
+              { "code": "MP3", "text": "(iii) <b>One way only: roots up to leaves/stems</b>" },
+              { "code": "MP4", "text": "(iv) <b>Both directions (up and down)</b> between leaves and other parts" }
+            ],
+            "reject": ["(ii) starch (insoluble, not transported in phloem)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Suggest",
+          "spec": ["B2.53"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "A ring of bark containing <b>phloem</b> (but leaving inner <b>xylem</b> intact) is removed around a tree trunk. Suggest why the leaves above stay turgid at first, while roots eventually die.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Intact <b>xylem</b> continues transporting <b>water</b> upward to keep leaves turgid" },
+              { "code": "MP2", "text": "Cut <b>phloem</b> stops <b>sucrose / sugars</b> reaching the roots for respiration" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B2h-03",
+      "title": "Blood components and immune defence",
+      "spec": ["B2.59", "B2.60", "B2.61", "B2.62"],
+      "level": "core",
+      "stimulus": "Human blood consists of red blood cells, white blood cells and platelets suspended in liquid plasma.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["B2.60"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State <b>two</b> dissolved substances (other than water and oxygen) transported by <b>blood plasma</b>.",
+          "markScheme": {
+            "rule": "Any 2 from list (max 2)",
+            "points": [
+              { "code": "MP1", "text": "Any two of: <b>carbon dioxide</b>, <b>digested food</b> (glucose / amino acids), <b>urea</b>, <b>hormones</b>, <b>antibodies</b> (accept heat energy)" }
+            ],
+            "reject": ["starch", "faeces"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B2.61"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain how <b>two</b> structural features of a red blood cell adapt it for efficient oxygen transport.",
+          "markScheme": {
+            "rule": "Any 2 linked adaptations (max 2)",
+            "points": [
+              { "code": "MP1", "text": "<b>Biconcave disc shape</b> gives a large surface area to volume ratio for rapid O₂ diffusion" },
+              { "code": "MP2", "text": "<b>No nucleus</b> leaves more space for <b>haemoglobin</b>, which binds oxygen reversibly (oxyhaemoglobin)" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Describe",
+          "spec": ["B2.62"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe the different ways <b>phagocytes</b> and <b>lymphocytes</b> destroy invading bacterial pathogens.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Phagocytes</b> engulf (ingest) pathogens and digest them with enzymes" },
+              { "code": "MP2", "text": "<b>Lymphocytes</b> release <b>antibodies</b> complementary (specific) to the pathogen's antigens" }
+            ],
+            "reject": ["antibodies eat/engulf bacteria"]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B2h-04",
+      "title": "Structure and function of the mammalian heart",
+      "spec": ["B2.65", "B2.69"],
+      "level": "core",
+      "stimulus": "The diagram shows a vertical section through the human heart.",
+      "diagram": { "source": "dg", "maker": "heart", "hard": false, "seed": 2 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B2.65"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why the muscular wall of the <b>left ventricle</b> is much thicker than the wall of the <b>right ventricle</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Left ventricle pumps oxygenated blood <b>all around the whole body</b> (via the aorta)", "link": "whereas…" },
+              { "code": "MP2", "text": "Right ventricle only pumps blood a short distance <b>to the lungs</b>", "link": "so…" },
+              { "code": "MP3", "text": "Left ventricle needs to generate a <b>much higher blood pressure</b> (avoiding lung capillary damage on the right)" }
+            ],
+            "reject": ["left side holds more blood than the right side"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["B2.65", "B2.69"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the function of <b>heart valves</b>, and name the blood vessel that carries blood from the kidneys back into the circulation.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Valves <b>prevent the backflow of blood</b> (ensuring one-way flow)" },
+              { "code": "MP2", "text": "<b>Renal vein</b>" }
+            ],
+            "reject": ["renal artery", "hepatic vein (liver)"]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "B2h-05",
+      "title": "Comparing arteries, veins and capillaries",
+      "spec": ["B2.68"],
+      "level": "core",
+      "stimulus": "A histologist measures the wall thickness and lumen diameter of an artery, a vein and a capillary.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B2.68"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 4,
+          "text": "Explain how the structures of <b>arteries</b> and <b>capillaries</b> relate to their functions.",
+          "markScheme": {
+            "rule": "2 marks for arteries + 2 marks for capillaries",
+            "points": [
+              { "code": "MP1", "text": "Arteries have <b>thick muscular and elastic walls</b> (and narrow lumen)" },
+              { "code": "MP2", "text": "To <b>withstand high pressure</b> and recoil to smooth pulsatile blood flow" },
+              { "code": "MP3", "text": "Capillaries have walls <b>one cell thick</b> (single layer of endothelium)" },
+              { "code": "MP4", "text": "Giving a <b>short diffusion distance</b> for rapid exchange with tissues" }
+            ],
+            "reject": ["capillary cell walls are one cell thick (must say capillary wall is one cell thick)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B2.68"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why <b>veins</b> have a wide lumen and contain <b>valves</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Blood in veins is at <b>low pressure</b>, so a wide lumen offers <b>low resistance</b> to flow" },
+              { "code": "MP2", "text": "<b>Valves prevent backflow</b> of low-pressure blood returning to the heart" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B2h-06",
+      "title": "Exercise, adrenaline and coronary heart disease",
+      "spec": ["B2.66", "B2.67"],
+      "level": "stretch",
+      "stimulus": "During a 400 m sprint, a runner's heart rate rises from 66 bpm to 168 bpm. Years of smoking and a diet high in saturated fat can narrow the coronary arteries.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B2.66"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why the runner's <b>heart rate increases</b> during vigorous exercise.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              { "code": "MP1", "text": "Contracting muscles require more energy (ATP) from <b>aerobic respiration</b>" },
+              { "code": "MP2", "text": "Faster heart rate pumps more <b>oxygen and glucose</b> per minute to muscle cells" },
+              { "code": "MP3", "text": "Removes extra <b>carbon dioxide</b> (and lactic acid) more rapidly" },
+              { "code": "MP4", "text": "<b>Adrenaline</b> (and medullar detection of blood CO₂) stimulates the pacemaker" }
+            ],
+            "reject": ["muscles produce energy"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B2.67"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain how a blockage in a <b>coronary artery</b> can cause a heart attack.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Fatty plaques / blood clots block blood flow to <b>cardiac (heart) muscle</b>", "link": "so…" },
+              { "code": "MP2", "text": "Less <b>oxygen and glucose</b> reach the heart muscle cells for <b>aerobic respiration</b>", "link": "causing…" },
+              { "code": "MP3", "text": "Anaerobic respiration (lactic acid) so cardiac muscle cells <b>stop contracting / die</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    }
+  ]
+}

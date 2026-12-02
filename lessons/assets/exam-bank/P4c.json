@@ -1,0 +1,311 @@
+{
+  "topic": "P4c",
+  "subject": "physics",
+  "title": "Work and power",
+  "spec": "P4.11–P4.17",
+  "questions": [
+    {
+      "id": "P4c-01",
+      "title": "Work done and energy transferred",
+      "spec": ["P4.11", "P4.12"],
+      "level": "foundation",
+      "stimulus": "A warehouse worker pushes a wheeled trolley along a flat corridor with a constant horizontal force of 45 N over a distance of 16 m.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P4.11", "P4.12"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>work done</b> pushing the trolley, and state how much <b>energy is transferred</b>.",
+          "markScheme": {
+            "rule": "2 marks work + 1 mark energy",
+            "points": [
+              { "code": "MP1", "text": "W = F × d = 45 × 16" },
+              { "code": "MP2", "text": "<b>720 J</b>" },
+              { "code": "MP3", "text": "Energy transferred = work done = <b>720 J</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P4.11"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "The worker then holds a 150 N box completely still at chest height for 10 seconds. Explain how much mechanical <b>work</b> is done on the box during those 10 seconds.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>0 J (zero work)</b>" },
+              { "code": "MP2", "text": "Distance moved in the direction of the force is <b>zero</b> (W = F × 0 = 0)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P4c-02",
+      "title": "Gravitational potential energy and power of a crane",
+      "spec": ["P4.13", "P4.16", "P4.17"],
+      "level": "core",
+      "stimulus": "An electric crane lifts a 450 kg steel beam vertically through a height of 18 m in 15 seconds. (g = 10 N/kg)",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P4.13"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the gain in <b>gravitational potential energy (GPE)</b> of the steel beam.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "GPE = m × g × h = 450 × 10 × 18" },
+              { "code": "MP2", "text": "<b>81 000 J</b> (81 kJ)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P4.16", "P4.17"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Define <b>power</b>, and calculate the useful output <b>power</b> of the crane in <b>kilowatts (kW)</b>.",
+          "markScheme": {
+            "rule": "1 mark definition + 2 marks calculation",
+            "points": [
+              { "code": "MP1", "text": "Power is the <b>rate of energy transfer</b> (or rate of doing work)" },
+              { "code": "MP2", "text": "P = W ÷ t = 81 000 ÷ 15 = 5400 W" },
+              { "code": "MP3", "text": "<b>5.4 kW</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P4c-03",
+      "title": "Kinetic energy and braking work of a car",
+      "spec": ["P4.11", "P4.12", "P4.14"],
+      "level": "core",
+      "stimulus": "A 1100 kg car is travelling at 20 m/s along a level road before braking to a complete stop in 44 m.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P4.14"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>kinetic energy</b> of the car at 20 m/s.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "KE = ½ × m × v² = 0.5 × 1100 × 20²" },
+              { "code": "MP2", "text": "<b>220 000 J</b> (220 kJ)" }
+            ],
+            "reject": ["11 000 J (forgot to square v)", "440 000 J (forgot ½)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P4.11", "P4.12"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "State the work done by the brakes to stop the car, and calculate the mean <b>braking force</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Work done by brakes = loss of KE = <b>220 000 J</b>" },
+              { "code": "MP2", "text": "F = W ÷ d = 220 000 ÷ 44" },
+              { "code": "MP3", "text": "<b>5000 N</b> (5.0 kN)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P4c-04",
+      "title": "Linking GPE and KE for a falling diver",
+      "spec": ["P4.13", "P4.14", "P4.15"],
+      "level": "core",
+      "stimulus": "A 60 kg platform diver steps off a 5.0 m high diving board from rest into a swimming pool. (g = 10 N/kg; ignore air resistance)",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P4.13", "P4.15"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "Show that the diver's kinetic energy just before entering the water is <b>3000 J</b>, and calculate the diver's <b>speed</b> at that instant.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Loss of GPE = mgh = 60 × 10 × 5.0 = <b>3000 J</b> = gain in KE" },
+              { "code": "MP2", "text": "3000 = ½ × 60 × v² → v² = 3000 ÷ 30 = 100" },
+              { "code": "MP3", "text": "v = √100 = <b>10 m/s</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Predict",
+          "spec": ["P4.15"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "A second diver of mass <b>80 kg</b> steps off the same 5.0 m board (ignoring air resistance). State and explain how the second diver's impact speed compares with 10 m/s.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Exact same speed (10 m/s)</b>" },
+              { "code": "MP2", "text": "Mass cancels out in mgh = ½mv² → v = √(2gh) is independent of mass" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P4c-05",
+      "title": "Roller-coaster energy losses due to friction",
+      "spec": ["P4.11", "P4.13", "P4.14", "P4.15"],
+      "level": "stretch",
+      "stimulus": "A 500 kg roller-coaster car passes the top of a 22 m high crest at negligible speed and descends 85 m of track to ground level, where its speed is measured as 18 m/s. (g = 10 N/kg)",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P4.13", "P4.14", "P4.15"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 4,
+          "text": "Calculate the GPE lost, the KE gained at the bottom, and hence the <b>energy transferred thermally</b> against friction and air resistance.",
+          "markScheme": {
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "GPE lost = 500 × 10 × 22 = <b>110 000 J</b>" },
+              { "code": "MP2", "text": "KE at bottom = 0.5 × 500 × 18² = <b>81 000 J</b>" },
+              { "code": "MP3", "text": "Thermal energy lost = 110 000 − 81 000" },
+              { "code": "MP4", "text": "= <b>29 000 J</b> (29 kJ)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P4.11"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the average resistive force opposing the roller-coaster along the <b>85 m</b> track (to 2 s.f.).",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "F = W ÷ d = 29 000 ÷ 85 = 341.2 N" },
+              { "code": "MP2", "text": "<b>340 N</b> (to 2 s.f.)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "P4c-06",
+      "title": "Comparing student stair-climbing power",
+      "spec": ["P4.13", "P4.16", "P4.17"],
+      "level": "stretch",
+      "stimulus": "Two students run up the same flight of stairs of vertical height 4.5 m (g = 10 N/kg).",
+      "table": {
+        "headers": ["Student", "Mass (kg)", "Time taken (s)"],
+        "rows": [
+          ["Student X", "52", "3.9"],
+          ["Student Y", "64", "4.8"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P4.13", "P4.17"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 4,
+          "text": "Student X claims: \"I ran faster so I developed more power than Student Y.\" Use calculations to evaluate whether Student X is right.",
+          "markScheme": {
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "W<sub>X</sub> = 52 × 10 × 4.5 = 2340 J → P<sub>X</sub> = 2340 ÷ 3.9 = <b>600 W</b>" },
+              { "code": "MP2", "text": "W<sub>Y</sub> = 64 × 10 × 4.5 = 2880 J → P<sub>Y</sub> = 2880 ÷ 4.8 = <b>600 W</b>" },
+              { "code": "MP3", "text": "Student X is <b>incorrect — both developed the exact same power (600 W)</b>" },
+              { "code": "MP4", "text": "Student Y had greater mass (did more work), offsetting the longer time" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P4.11", "P4.13"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Explain why the students measure the <b>vertical height</b> of the staircase rather than the diagonal length along the steps.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "Weight acts <b>vertically downwards</b>, and work done against gravity requires distance moved <b>in the direction of the force</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    }
+  ]
+}

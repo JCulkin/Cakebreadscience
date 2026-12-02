@@ -1,0 +1,735 @@
+{
+  "topic": "B2e",
+  "subject": "biology",
+  "title": "Nutrition",
+  "spec": "B2.18–B2.32",
+  "questions": [
+    {
+      "id": "B2e-01",
+      "title": "Photosynthesis equation and limiting factors",
+      "spec": [
+        "B2.18",
+        "B2.19",
+        "B2.20"
+      ],
+      "level": "core",
+      "stimulus": "Green plants convert light energy into chemical energy stored in glucose during photosynthesis. A grower measures the rate of photosynthesis of tomato plants at two carbon dioxide concentrations across increasing light intensities at 25 °C.",
+      "diagram": {
+        "source": "dg",
+        "maker": "photo",
+        "hard": false,
+        "seed": 4
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": [
+            "B2.19"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Write the <b>balanced chemical symbol equation</b> for photosynthesis.",
+          "markScheme": {
+            "rule": "2 marks (1 for formulae, 1 for balancing)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Correct reactant and product formulae: <b>CO₂ + H₂O → C₆H₁₂O₆ + O₂</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Correct balancing: <b>6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</b>"
+              }
+            ],
+            "accept": [
+              "light / chlorophyll written above or below the arrow"
+            ],
+            "ignore": [
+              "state symbols"
+            ],
+            "reject": [
+              "word equation only",
+              "C₆H₁₂O₆ on left-hand side (respiration)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.20"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Use the graph to identify and explain the factor limiting the rate of photosynthesis at <b>point X</b> and at <b>point Y</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "At <b>X</b>, <b>light intensity</b> is the limiting factor because increasing light increases the rate (curve slopes upwards)",
+                "link": "whereas…"
+              },
+              {
+                "code": "MP2",
+                "text": "At <b>Y</b>, light intensity is no longer limiting because the curve has <b>levelled off / plateaued</b>",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "At <b>Y</b>, <b>carbon dioxide concentration</b> is limiting",
+                "link": "shown by…"
+              },
+              {
+                "code": "MP4",
+                "text": "Raising CO₂ to the <b>high CO₂</b> curve gives a much higher rate at the same light intensity"
+              }
+            ],
+            "reject": [
+              "CO₂ is limiting at X because it is on the low CO₂ line (at X both curves still rise strongly with light)"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "B2.20"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain what happens to the rate of photosynthesis if the glasshouse temperature rises to <b>50 °C</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Rate <b>falls rapidly to zero</b> because photosynthesis is controlled by <b>enzymes</b> that <b>denature</b> at high temperatures"
+              },
+              {
+                "code": "MP2",
+                "text": "The enzyme <b>active site changes shape</b> permanently so substrates can no longer bind / form enzyme-substrate complexes"
+              }
+            ],
+            "reject": [
+              "enzymes are killed / die"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "B2e-02",
+      "title": "Leaf cross-section adaptations and mineral ion deficiencies",
+      "spec": [
+        "B2.21",
+        "B2.22"
+      ],
+      "level": "core",
+      "stimulus": "The diagram shows a transverse section through a dicotyledonous plant leaf.",
+      "diagram": {
+        "source": "dg",
+        "maker": "leaf",
+        "hard": false,
+        "seed": 4
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.21"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 4,
+          "text": "Name layers <b>B</b> and <b>C</b>, and explain <b>one</b> way each layer is adapted to maximise photosynthesis.",
+          "markScheme": {
+            "rule": "4 marks (name + linked adaptation for each)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>B = upper epidermis</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Cells are <b>thin and transparent</b> (lack chloroplasts) so light passes straight through to the mesophyll"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>C = palisade mesophyll</b> (layer / cells)"
+              },
+              {
+                "code": "MP4",
+                "text": "Tall, column-shaped cells <b>tightly packed with many chloroplasts</b> near the top of the leaf to absorb maximum light"
+              }
+            ],
+            "accept": [
+              "palisade tissue / palisade cell for C"
+            ],
+            "reject": [
+              "B = waxy cuticle (B points to upper epidermal cell)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.22"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "A seedling grown in mineral-deficient water develops <b>yellow leaves</b> and <b>stunted growth</b>. Explain which two mineral ions are lacking and how each deficiency causes these symptoms.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Lack of <b>magnesium ions (Mg²⁺)</b> prevents the plant making green <b>chlorophyll</b>, causing yellow leaves (chlorosis)",
+                "link": "while…"
+              },
+              {
+                "code": "MP2",
+                "text": "Less light is absorbed so less glucose is made by photosynthesis",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "Lack of <b>nitrate ions (NO₃⁻)</b> prevents conversion of carbohydrates into <b>amino acids</b>",
+                "link": "so…"
+              },
+              {
+                "code": "MP4",
+                "text": "Fewer <b>proteins / enzymes</b> are synthesised for new cells, causing <b>stunted growth</b>"
+              }
+            ],
+            "reject": [
+              "nitrates make chlorophyll",
+              "magnesium makes amino acids"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "B2e-03",
+      "title": "Variegated leaf starch investigation",
+      "spec": [
+        "B2.23"
+      ],
+      "level": "core",
+      "stimulus": "A potted plant with variegated leaves is kept in a dark cupboard for 48 hours. A strip of black foil is clipped across one leaf, and the plant is placed in bright light for 6 hours before testing the leaf for starch with iodine solution.",
+      "diagram": {
+        "source": "dg",
+        "maker": "starchleaf",
+        "hard": true,
+        "seed": 2
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.23"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain (i) why the plant was placed in a <b>dark cupboard for 48 hours</b> before the investigation, and (ii) why the leaf is heated in <b>ethanol in a hot water bath</b> before adding iodine.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) To <b>destarch</b> the leaf (use up / respire existing starch) so any starch detected was made during the 6 hours"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Ethanol <b>removes green chlorophyll</b> so iodine colour shows clearly, using a water bath because ethanol is <b>flammable</b>"
+              }
+            ],
+            "reject": [
+              "heating ethanol directly over a Bunsen flame",
+              "boiling in water removes chlorophyll"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Complete",
+          "spec": [
+            "B2.23"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "table-fill",
+          "marks": 2,
+          "text": "Complete the table to state the final colour with iodine solution in each region of the leaf.",
+          "table": {
+            "headers": [
+              "Region",
+              "Description",
+              "Final colour with iodine solution"
+            ],
+            "rows": [
+              [
+                "Q",
+                "Green centre, uncovered",
+                "(i) ………"
+              ],
+              [
+                "P",
+                "Green centre, covered by black foil",
+                "(ii) ………"
+              ],
+              [
+                "S",
+                "White margin, uncovered",
+                "(iii) ………"
+              ]
+            ]
+          },
+          "markScheme": {
+            "rule": "2 marks (1 mark for Q correct; 1 mark for both P and S correct)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Region Q = <b>blue-black</b> (starch present)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Region P = <b>yellow-brown / orange-brown</b> AND (iii) Region S = <b>yellow-brown / orange-brown</b>"
+              }
+            ],
+            "accept": [
+              "black / dark blue for Q",
+              "brown / orange / yellow for P and S"
+            ],
+            "reject": [
+              "clear / colourless for P or S",
+              "purple / brick-red (wrong food test)"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": [
+            "B2.23"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A student compares regions <b>Q and R</b> to conclude that chlorophyll is required for photosynthesis. Evaluate why this comparison is <b>invalid</b> and state which pair of regions should be compared instead.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Invalid</b> because <b>two variables differ</b> between Q and R: both light AND chlorophyll are absent in R"
+              },
+              {
+                "code": "MP2",
+                "text": "Compare <b>Q and S</b> instead, because both receive bright light so only chlorophyll differs"
+              }
+            ],
+            "reject": [
+              "compare P and R (neither receives light so neither makes starch)"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B2e-04",
+      "title": "CORMS investigation: pondweed oxygen evolution",
+      "spec": [
+        "B2.20",
+        "B2.23"
+      ],
+      "level": "stretch",
+      "stimulus": "Aquatic plants such as <i>Cabomba</i> release oxygen gas bubbles from a cut stem when illuminated underwater in sodium hydrogencarbonate solution.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Design",
+          "spec": [
+            "B2.20",
+            "B2.23"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 5,
+          "text": "Design an experiment to investigate how <b>light intensity</b> affects the rate of photosynthesis in <i>Cabomba</i>.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 5 from 6 (CORMS)",
+            "points": [
+              {
+                "code": "C",
+                "text": "<b>Change:</b> place the lamp at <b>5+ set distances</b> (e.g. 10, 20, 30, 40, 50 cm) from the pondweed"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism:</b> use the <b>same shoot / species, length and leaf area</b> of <i>Cabomba</i>"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> take <b>3+ readings at each distance</b> and calculate a mean (discarding anomalies)"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> count <b>oxygen bubbles released</b> OR measure <b>volume of oxygen collected</b> in a gas syringe / graduated tube"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> allow 2–5 min equilibration, then measure over a <b>fixed time</b> (e.g. 1 minute or 5 minutes)"
+              },
+              {
+                "code": "S",
+                "text": "<b>Same:</b> keep <b>temperature</b> constant (LED lamp / heat shield / water bath) AND keep <b>CO₂ concentration</b> constant (excess NaHCO₃)"
+              }
+            ],
+            "ignore": [
+              "use the same stopwatch / ruler"
+            ],
+            "reject": [
+              "put pondweed in sealed dry tube without water"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "B2.23"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "Explain why collecting gas in a <b>graduated capillary tube or gas syringe</b> gives more accurate results than counting bubbles by eye.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Bubbles have <b>different sizes / volumes</b> so bubble count is not strictly proportional to oxygen volume"
+              },
+              {
+                "code": "MP2",
+                "text": "At high light intensity, bubbles emerge <b>too rapidly to count accurately</b> without human error"
+              }
+            ],
+            "accept": [
+              "measures actual volume of gas evolved in cm³ / mm³"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "B2e-05",
+      "title": "Human alimentary canal, enzymes and peristalsis",
+      "spec": [
+        "B2.27",
+        "B2.28",
+        "B2.29"
+      ],
+      "level": "core",
+      "stimulus": "The diagram shows organs of the human digestive system.",
+      "diagram": {
+        "source": "dg",
+        "maker": "gut",
+        "hard": false,
+        "seed": 3
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": [
+            "B2.27",
+            "B2.29"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Name organ <b>C</b> and describe how starch is completely digested to glucose as food passes through the alimentary canal.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Organ <b>C = pancreas</b> (makes amylase, protease and lipase)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Amylase</b> (from salivary glands and pancreas) digests <b>starch into maltose</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Maltase</b> (on the small intestine lining) digests <b>maltose into glucose</b>"
+              }
+            ],
+            "reject": [
+              "C = liver or stomach",
+              "amylase digests starch straight to glucose in one step without maltase for full marks"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": [
+            "B2.28"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Describe how muscles in the wall of tube <b>A</b> (oesophagus) push a bolus of food down to the stomach by <b>peristalsis</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Circular muscles contract</b> behind the bolus while <b>longitudinal muscles relax</b>",
+                "link": "which…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Narrows / squeezes the lumen</b> in a wave of muscular contraction, pushing food forward"
+              }
+            ],
+            "accept": [
+              "antagonistic action of circular and longitudinal muscle layers"
+            ],
+            "reject": [
+              "gravity alone pulls food down",
+              "cilia waft food down the oesophagus"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": [
+            "B2.27"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State the main function of organ <b>E</b> (large intestine / colon).",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Absorbs water</b> from undigested food / remaining material (forming faeces)"
+              }
+            ],
+            "reject": [
+              "absorbs digested glucose and amino acids (small intestine)",
+              "stores faeces (rectum)"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 6
+    },
+    {
+      "id": "B2e-06",
+      "title": "Bile action on lipids and villus absorption",
+      "spec": [
+        "B2.29",
+        "B2.30",
+        "B2.31",
+        "B2.32"
+      ],
+      "level": "stretch",
+      "stimulus": "A student investigates lipid digestion at 37 °C by recording the pH of two test tubes over 20 minutes. Tube 1 contains milk, lipase and water. Tube 2 contains milk, lipase and bile.",
+      "table": {
+        "headers": [
+          "Tube",
+          "Contents",
+          "pH at 0 min",
+          "pH at 20 min"
+        ],
+        "rows": [
+          [
+            "1",
+            "Milk + lipase + distilled water",
+            "7.2",
+            "6.6"
+          ],
+          [
+            "2",
+            "Milk + lipase + bile",
+            "8.2",
+            "5.4"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "B2.30"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State the organ that <b>produces</b> bile and the organ that <b>stores</b> bile.",
+          "markScheme": {
+            "rule": "1 mark (both required)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Produced by the <b>liver</b> AND stored in the <b>gall bladder</b>"
+              }
+            ],
+            "reject": [
+              "produced by gall bladder or pancreas"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.29",
+            "B2.31"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why the pH fell in both tubes and why it fell much further in <b>Tube 2</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Lipase digests lipids into <b>fatty acids</b> and glycerol, and fatty acids <b>lower the pH</b>",
+                "link": "while…"
+              },
+              {
+                "code": "MP2",
+                "text": "Bile is <b>alkaline</b> (giving optimum alkaline pH ~8 at start / neutralising stomach acid in vivo)",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "Bile <b>emulsifies</b> large lipid globules into tiny droplets, giving a <b>much larger surface area</b>",
+                "link": "so…"
+              },
+              {
+                "code": "MP4",
+                "text": "Lipase digests lipid <b>faster</b>, releasing more fatty acids in 20 minutes"
+              }
+            ],
+            "reject": [
+              "bile is an enzyme that digests fat chemically"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "B2.32"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "In coeliac disease, the finger-like <b>villi</b> lining the ileum become flattened. Explain why people with untreated coeliac disease often lose body mass.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Flattened villi (and loss of microvilli) drastically <b>reduce the surface area</b> of the small intestine",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Less <b>glucose and amino acids</b> are absorbed into <b>blood capillaries</b> (by diffusion / active transport)",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "Fewer <b>fatty acids and glycerol</b> enter the <b>lacteals</b>",
+                "link": "causing…"
+              },
+              {
+                "code": "MP4",
+                "text": "Body cells respire stored fat / protein reserves to meet energy needs, reducing mass"
+              }
+            ],
+            "accept": [
+              "thin one-cell-thick epithelium / steep concentration gradient disrupted"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 7
+    }
+  ]
+}

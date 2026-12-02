@@ -258,6 +258,238 @@ eqGen('P8.3-g1', r => { const B = r.pick([['the Moon', 1.6], ['Mars', 3.7], ['Ju
 eqGen('P8.6-g1', r => { const O = r.pick([['The International Space Station', 'the Earth', 6.8e6, 5600], ['A GPS satellite', 'the Earth', 2.66e7, 43000], ['A geostationary satellite', 'the Earth', 4.22e7, 86400], ['The Moon', 'the Earth', 3.84e8, 2.36e6], ['The Earth', 'the Sun', 1.5e11, 3.16e7], ['Mars', 'the Sun', 2.28e11, 5.94e7]]), rr = O[2], T = O[3], v = 2 * Math.PI * rr / T;
   return { q: `${O[0]} orbits ${O[1]} at a radius of ${R.n(rr)} m with a time period of ${R.n(T)} s. What is its orbital speed?`, ans: v, wrong: [rr / T, Math.PI * rr / T, v * 10, v / 10], unit: 'm/s', x: `v = 2πr ÷ T = 2 × π × ${R.n(rr)} ÷ ${R.n(T)} = <b>${R.n(v)} m/s</b>.` }; }, true);
 
+/* ---------- Wave 3 expansion: Biology, Chemistry & Physics seeded generators ---------- */
+G('B2.16-g1', r => {
+  const L = r.pick([1, 2, 3, 4, 5, 6, 10]), sa = 6 * L * L, vol = L * L * L;
+  if (r.int(0, 1)) {
+    const g = gcd(sa, vol), right = `${sa / g} : ${vol / g}`;
+    const cands = [`${vol / g} : ${sa / g}`, `${L} : 1`, `1 : ${L}`, `6 : ${L * L}`, `${sa} : ${L * L}`, `3 : 1`, `2 : 1`].filter(w => w !== right);
+    return { q: `An agar cube has sides of length ${L} cm. What is its simplest surface area to volume ratio (SA : V)?`,
+      o: [right, ...[...new Set(cands)].slice(0, 3)],
+      x: `Surface area = 6 × ${L}² = ${sa} cm². Volume = ${L}³ = ${vol} cm³. Simplest ratio ${sa} : ${vol} = <b>${right}</b>.` };
+  }
+  return { q: `A model cell is shaped as a cube of side ${L} mm. What is its total surface area?`,
+    o: R.opts(sa, [L * L, L * L * L, 4 * L * L, 12 * L], 'mm²'),
+    x: `A cube has 6 equal square faces, each of area ${L} × ${L} = ${L * L} mm², giving 6 × ${L * L} = <b>${sa} mm²</b>.` };
+});
+G('B2.17-g1', r => {
+  const m0 = r.pick([2.0, 2.5, 4.0, 5.0]), pct = r.pick([-20, -16, -12, -8, -5, 5, 8, 10, 15, 20, 25]);
+  const m1 = +(m0 * (1 + pct / 100)).toFixed(2), diff = +(m1 - m0).toFixed(2);
+  const fmt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + R.n(Math.abs(v)) + '%';
+  const wrongPct = +(diff / m1 * 100).toFixed(1);
+  const cands = [fmt(-pct), fmt(diff), fmt(wrongPct), fmt(pct * 2), fmt(pct > 0 ? pct + 5 : pct - 5)].filter(w => w !== fmt(pct));
+  return { q: `A potato cylinder has an initial mass of ${m0.toFixed(2)} g and a final mass of ${m1.toFixed(2)} g after 40 minutes in sucrose solution. What is the percentage change in mass?`,
+    o: [fmt(pct), ...[...new Set(cands)].slice(0, 3)],
+    x: `Change = ${m1.toFixed(2)} − ${m0.toFixed(2)} = ${diff > 0 ? '+' : '−'}${Math.abs(diff).toFixed(2)} g. Percentage change = (${diff > 0 ? '+' : '−'}${Math.abs(diff).toFixed(2)} ÷ ${m0.toFixed(2)}) × 100 = <b>${fmt(pct)}</b> (always divide by initial mass and keep the sign).` };
+}, true);
+eqGen('B2.23-g1', r => {
+  const rate = r.pick([6, 8, 12, 15, 18, 24, 30, 36]), mins = r.pick([2, 3, 4, 5]), tot = rate * mins;
+  return { q: `Submerged pondweed releases ${tot} oxygen bubbles in ${mins} minutes at a steady light intensity. What is the mean rate of bubble release per minute?`,
+    ans: rate, wrong: [tot * mins, tot, +(tot / (mins * 60)).toFixed(2) || 1, rate * 2], unit: 'bubbles/min',
+    x: `Rate = total bubbles ÷ time in minutes = ${tot} ÷ ${mins} = <b>${rate} bubbles/min</b>.` };
+});
+eqGen('B2.50-g1', r => {
+  const [sec, mult] = r.pick([[15, 4], [20, 3], [30, 2]]), count = r.pick([5, 6, 7, 8, 9, 10, 11, 12]), bpm = count * mult;
+  return { q: `After exercise, a student counts ${count} breaths in ${sec} seconds. What is their breathing rate in breaths per minute?`,
+    ans: bpm, wrong: [count, count * (60 / mult), +(60 / count).toFixed(1), bpm * 2], unit: 'breaths/min',
+    x: `There are 60 ÷ ${sec} = ${mult} lots of ${sec} s in 1 minute, so ${count} × ${mult} = <b>${bpm} breaths/min</b>.` };
+});
+eqGen('B2.66-g1', r => {
+  const rest = r.pick([60, 64, 70, 72, 75, 80]), pct = r.pick([25, 40, 50, 60, 75, 100]), ex = +(rest * (1 + pct / 100)).toFixed(1);
+  if (r.int(0, 1)) return { q: `Adrenaline increases a runner's resting heart rate of ${rest} bpm by ${pct}%. What is their new heart rate?`,
+    ans: ex, wrong: [rest + pct, +(rest * pct / 100).toFixed(1), rest * 2 === ex ? ex + 15 : rest * 2, rest], unit: 'bpm',
+    x: `Increase = ${pct}% of ${rest} = ${R.n(rest * pct / 100)} bpm. New heart rate = ${rest} + ${R.n(rest * pct / 100)} = <b>${R.n(ex)} bpm</b>.` };
+  return { q: `During exercise, a cyclist's heart rate rises from ${rest} bpm to ${R.n(ex)} bpm. What is the percentage increase?`,
+    ans: pct, wrong: [ex - rest, +((ex - rest) / ex * 100).toFixed(1), +(ex / rest * 100).toFixed(0), pct / 2], unit: '%',
+    x: `Increase = ${R.n(ex)} − ${rest} = ${R.n(ex - rest)} bpm. Percentage increase = (${R.n(ex - rest)} ÷ ${rest}) × 100 = <b>${pct}%</b>.` };
+});
+eqGen('B3.25-g1', r => {
+  const cross = r.pick([
+    ['Two heterozygous tall pea plants (Tt × Tt)', 'short (tt)', 0.25, '1 in 4 (25%)'],
+    ['Two heterozygous tall pea plants (Tt × Tt)', 'tall (TT or Tt)', 0.75, '3 in 4 (75%)'],
+    ['A heterozygous brown-eyed parent (Bb) and a blue-eyed parent (bb)', 'blue-eyed (bb)', 0.5, '1 in 2 (50%)']
+  ]);
+  const tot = r.pick([40, 60, 80, 120, 160, 200]), ans = tot * cross[2];
+  return { q: `${cross[0]} produce ${tot} offspring. How many offspring are expected to be ${cross[1]}?`,
+    ans, wrong: [tot * (1 - cross[2]), tot / 3, cross[2] === 0.5 ? tot * 0.25 : tot * 0.5, ans * 2], unit: '',
+    x: `Punnett square probability of ${cross[1]} is ${cross[3]}, so ${cross[2]} × ${tot} = <b>${ans}</b>.` };
+});
+eqGen('B4.2-g1', r => {
+  const fw = r.pick([10, 20, 25, 30]), fl = r.pick([20, 30, 40, 50]), qArea = r.pick([0.25, 0.5, 1]), mean = r.pick([2, 3, 4, 5, 6, 8]);
+  const field = fw * fl, pop = mean * (field / qArea);
+  return { q: `A lawn measures ${fw} m by ${fl} m. Using a ${qArea} m² quadrat placed at random, the mean count is ${mean} daisies per quadrat. Estimate the total daisy population.`,
+    ans: pop, wrong: [mean * field * qArea, field / mean, (fw + fl) * mean, pop / 2], unit: '',
+    x: `Field area = ${fw} × ${fl} = ${field} m². Number of quadrats that fit = ${field} ÷ ${qArea} = ${field / qArea}. Estimated population = ${mean} × ${field / qArea} = <b>${R.n(pop)}</b>.` };
+}, true);
+eqGen('B4.9-g1', r => {
+  const e1 = r.pick([2000, 4000, 5000, 8000, 10000, 25000]), pct = r.pick([8, 10, 12, 15]), e2 = e1 * pct / 100;
+  return r.int(0, 1)
+    ? { q: `Producers in a food chain trap ${R.n(e1)} kJ of energy and primary consumers assimilate ${R.n(e2)} kJ into biomass. What percentage of energy is transferred?`,
+      ans: pct, wrong: [100 - pct, +(e1 / e2).toFixed(1), pct * 10, pct / 2], unit: '%',
+      x: `Percentage transferred = (${R.n(e2)} ÷ ${R.n(e1)}) × 100 = <b>${pct}%</b> (around 90% is lost via respiration, heat and egested waste).` }
+    : { q: `Primary consumers contain ${R.n(e1)} kJ of biomass energy. If ${pct}% is transferred to secondary consumers, how much energy is lost between these two trophic levels?`,
+      ans: e1 - e2, wrong: [e2, e1 * pct, (e1 - e2) / 10, e1 / 2], unit: 'kJ',
+      x: `Transferred = ${pct}% of ${R.n(e1)} = ${R.n(e2)} kJ, so energy lost = ${R.n(e1)} − ${R.n(e2)} = <b>${R.n(e1 - e2)} kJ</b>.` };
+});
+
+G('C1.15-g1', r => {
+  const atoms = [['lithium', 3, 7], ['beryllium', 4, 9], ['boron', 5, 11], ['fluorine', 9, 19], ['sodium', 11, 23], ['aluminium', 13, 27], ['phosphorus', 15, 31], ['chlorine', 17, 35], ['potassium', 19, 39], ['scandium', 21, 45]];
+  const [name, z, a] = r.pick(atoms), nn = a - z;
+  const fmt = (p, n0, e) => `${p} p, ${n0} n, ${e} e⁻`;
+  const right = fmt(z, nn, z);
+  const cands = [fmt(nn, z, z), fmt(z, a, z), fmt(z, nn, nn), fmt(a, z, z), fmt(z, nn + 1, z)].filter(w => w !== right);
+  return { q: `A neutral atom of ${name} has atomic number ${z} and mass number ${a}. How many protons (p), neutrons (n) and electrons (e⁻) does it contain?`,
+    o: [right, ...[...new Set(cands)].slice(0, 3)],
+    x: `Protons = atomic number = ${z}; neutral atom has equal electrons = ${z}; neutrons = ${a} − ${z} = <b>${nn}</b>.` };
+});
+G('C1.25-g1', r => {
+  const eqs = [
+    ['__ Na + Cl₂ → 2NaCl', 2, [1, 3, 4], '2 Na atoms match 2 NaCl.'],
+    ['2Mg + __ O₂ → 2MgO', 1, [2, 3, 4], '2 O atoms on the right need 1 O₂ molecule.'],
+    ['4Al + __ O₂ → 2Al₂O₃', 3, [2, 4, 6], '2Al₂O₃ contains 6 O atoms, requiring 3 O₂ molecules.'],
+    ['N₂ + __ H₂ → 2NH₃', 3, [1, 2, 6], '2NH₃ contains 6 H atoms, requiring 3 H₂ molecules.'],
+    ['CH₄ + __ O₂ → CO₂ + 2H₂O', 2, [1, 3, 4], 'CO₂ + 2H₂O contains 4 O atoms in total, requiring 2 O₂ molecules.'],
+    ['C₃H₈ + __ O₂ → 3CO₂ + 4H₂O', 5, [3, 4, 7], '3CO₂ (6 O) + 4H₂O (4 O) = 10 O atoms, requiring 5 O₂ molecules.'],
+    ['Fe₂O₃ + __ CO → 2Fe + 3CO₂', 3, [1, 2, 4], '3 O atoms from Fe₂O₃ convert 3 CO molecules into 3 CO₂.'],
+    ['2NaOH + H₂SO₄ → Na₂SO₄ + __ H₂O', 2, [1, 3, 4], '4 H atoms and 2 OH/H pairs form 2 H₂O molecules.']
+  ];
+  const [eq, ans, wr, why] = r.pick(eqs);
+  return { q: `What balancing number goes in the gap: ${eq}?`, o: [String(ans), ...wr.map(String)], x: `Balanced atoms on both sides: <b>${ans}</b> (${why})` };
+}, true);
+eqGen('C1.31-g1', r => {
+  const salts = [['CuSO₄', 160, 5], ['MgSO₄', 120, 7], ['BaCl₂', 208, 2], ['Na₂CO₃', 106, 10], ['CaCl₂', 111, 6]];
+  const [f, mrS, x] = r.pick(salts), k = r.pick([0.02, 0.05, 0.1]), mAn = +(k * mrS).toFixed(2), mWat = +(k * x * 18).toFixed(2), mHyd = +(mAn + mWat).toFixed(2);
+  return { q: `${mHyd} g of hydrated ${f}·xH₂O is heated to constant mass, leaving ${mAn} g of anhydrous ${f} (Mr = ${mrS}; H₂O = 18). What is the value of x?`,
+    ans: x, wrong: [x === 5 ? 2 : 5, Math.max(1, Math.round(mWat / mAn)), x + 2, x * 2], unit: '',
+    x: `Mass of H₂O lost = ${mHyd} − ${mAn} = ${mWat} g (${R.n(k * x)} mol). Anhydrous ${f} = ${mAn} ÷ ${mrS} = ${k} mol. Ratio x = ${R.n(k * x)} ÷ ${k} = <b>${x}</b>.` };
+}, true);
+G('C1.33-g2', r => {
+  const items = [
+    ['CH₂', 14, 3, 'C₃H₆', ['CH₂', 'C₂H₄', 'C₄H₈']],
+    ['CH₂', 14, 4, 'C₄H₈', ['C₂H₄', 'C₃H₆', 'C₄H₁₀']],
+    ['CH₂O', 30, 2, 'C₂H₄O₂', ['CH₂O', 'C₃H₆O₃', 'C₂H₆O']],
+    ['CH₂O', 30, 6, 'C₆H₁₂O₆', ['CH₂O', 'C₃H₆O₃', 'C₆H₆O₆']],
+    ['CH₃', 15, 2, 'C₂H₆', ['CH₃', 'C₂H₄', 'C₃H₉']],
+    ['HO', 17, 2, 'H₂O₂', ['H₂O', 'HO₂', 'H₃O₃']],
+    ['NH₂', 16, 2, 'N₂H₄', ['NH₃', 'NH₂', 'N₂H₂']]
+  ];
+  const [emp, emr, mult, right, wr] = r.pick(items), mrVal = emr * mult;
+  return { q: `A compound has empirical formula ${emp} (empirical formula mass = ${emr}) and relative molecular mass Mr = ${mrVal}. What is its molecular formula?`,
+    o: [right, ...wr],
+    x: `Multiplier = Mr ÷ empirical mass = ${mrVal} ÷ ${emr} = ${mult}. Multiply every subscript in ${emp} by ${mult} → <b>${right}</b>.` };
+}, true);
+G('C1.36-g1', r => {
+  const oxides = [['magnesium', 'Mg', 24, 1, 1, 'MgO', ['Mg₂O', 'MgO₂', 'Mg₂O₃']], ['copper', 'Cu', 64, 1, 1, 'CuO', ['Cu₂O', 'CuO₂', 'Cu₂O₃']], ['iron', 'Fe', 56, 2, 3, 'Fe₂O₃', ['FeO', 'Fe₃O₂', 'FeO₃']], ['aluminium', 'Al', 27, 2, 3, 'Al₂O₃', ['AlO', 'Al₃O₂', 'AlO₂']]];
+  const [name, sym, arM, nm, no, right, wr] = r.pick(oxides), k = r.pick([0.05, 0.1, 0.2]);
+  const cruc = 20.0, mMet = +(nm * k * arM).toFixed(2), mOx = +(no * k * 16).toFixed(2);
+  return { q: `In a crucible experiment (empty mass ${cruc.toFixed(2)} g), crucible + ${name} = ${(cruc + mMet).toFixed(2)} g and crucible + oxide after reaction = ${(cruc + mMet + mOx).toFixed(2)} g. Deduce the empirical formula (${sym} = ${arM}, O = 16).`,
+    o: [right, ...wr],
+    x: `Mass of ${sym} = ${mMet} g (${R.n(nm * k)} mol); mass of O = ${mOx} g (${R.n(no * k)} mol). Simplest mole ratio ${nm} : ${no} → <b>${right}</b>.` };
+}, true);
+eqGen('C2.10-g1', r => {
+  const v0 = r.pick([50, 80, 100, 120, 150, 200]), pct = r.pick([19, 20, 21]), v1 = +(v0 * (1 - pct / 100)).toFixed(1);
+  return { q: `Dry air of initial volume ${v0} cm³ is passed repeatedly over heated copper until the cooled gas volume stays constant at ${v1} cm³. What percentage of the air was oxygen?`,
+    ans: pct, wrong: [100 - pct, +(v0 - v1).toFixed(1), +((v0 - v1) / v1 * 100).toFixed(1), pct / 2], unit: '%',
+    x: `Volume of O₂ reacted = ${v0} − ${v1} = ${R.n(v0 - v1)} cm³. Percentage O₂ = (${R.n(v0 - v1)} ÷ ${v0}) × 100 = <b>${pct}%</b>.` };
+});
+eqGen('C3.3-g2', r => {
+  const m = r.pick([100, 150, 200, 250]), t1 = r.pick([18, 20, 21, 22]), dT = r.pick([15, 20, 25, 30, 40]), kJ = +(m * 4.2 * dT / 1000).toFixed(2);
+  return { q: `A spirit burner heats ${m} g of water from ${t1} °C to ${t1 + dT} °C. How much heat energy is absorbed, in kilojoules (kJ)? (c = 4.2 J/g °C)`,
+    ans: kJ, wrong: [m * 4.2 * dT, +(m * 4.2 * (t1 + dT) / 1000).toFixed(2), +(m * dT / 1000).toFixed(2), kJ * 10], unit: 'kJ',
+    x: `ΔT = ${t1 + dT} − ${t1} = ${dT} °C. Q = ${m} × 4.2 × ${dT} = ${R.n(m * 4.2 * dT)} J = <b>${R.n(kJ)} kJ</b>.` };
+}, true);
+G('C4.17-g1', r => {
+  const nTot = r.pick([10, 12, 14, 15, 16]), nAlk = r.pick([6, 7, 8, 9, 10].filter(v => v <= nTot - 2)), nEne = nTot - nAlk;
+  const f = (c, h) => `C${sub(c)}H${sub(h)}`;
+  const right = f(nEne, 2 * nEne), wrong = [f(nEne, 2 * nEne + 2), f(nEne, 2 * nEne - 2), f(nEne + 1, 2 * (nEne + 1)), f(nAlk, 2 * nAlk)].filter(w => w !== right);
+  return { q: `Catalytic cracking splits one molecule of ${f(nTot, 2 * nTot + 2)} into ${f(nAlk, 2 * nAlk + 2)} and one alkene molecule. What is the molecular formula of the alkene?`,
+    o: [right, ...[...new Set(wrong)].slice(0, 3)],
+    x: `Conserve C and H atoms: C = ${nTot} − ${nAlk} = ${nEne}; H = ${2 * nTot + 2} − ${2 * nAlk + 2} = ${2 * nEne} → <b>${right}</b> (fits CₙH₂ₙ).` };
+}, true);
+eqGen('C4.19-g1', r => {
+  const nC = r.pick([3, 4, 5, 6, 7, 8, 9, 10, 12]), nH = 2 * nC + 2;
+  return r.int(0, 1)
+    ? { q: `An alkane molecule contains ${nC} carbon atoms. How many hydrogen atoms does it contain?`, ans: nH, wrong: [2 * nC, 2 * nC - 2, nC + 2, 3 * nC], unit: '', x: `Alkanes have general formula CₙH₂ₙ₊₂, so H = 2(${nC}) + 2 = <b>${nH}</b>.` }
+    : { q: `An alkane molecule contains ${nH} hydrogen atoms. How many carbon atoms does it contain?`, ans: nC, wrong: [nH / 2, (nH + 2) / 2, nH - 2, nC * 2], unit: '', x: `2n + 2 = ${nH} → 2n = ${nH - 2} → n = <b>${nC}</b>.` };
+});
+eqGen('C4.24-g1', r => {
+  const nC = r.pick([2, 3, 4, 5, 6, 7, 8, 10]), nH = 2 * nC;
+  return r.int(0, 1)
+    ? { q: `An alkene with one C=C double bond has ${nC} carbon atoms. How many hydrogen atoms does it contain?`, ans: nH, wrong: [2 * nC + 2, 2 * nC - 2, nC, 3 * nC], unit: '', x: `Alkenes follow general formula CₙH₂ₙ, so H = 2 × ${nC} = <b>${nH}</b>.` }
+    : { q: `An alkene molecule contains ${nC + nH} atoms in total. How many carbon atoms are in the molecule?`, ans: nC, wrong: [nH, nC + 1, (nC + nH) / 2, nC * 2], unit: '', x: `Total atoms in CₙH₂ₙ = 3n = ${3 * nC}, so n = ${3 * nC} ÷ 3 = <b>${nC}</b>.` };
+});
+
+eqGen('P1.19-g1', r => {
+  const u = r.pick([10, 15, 20, 25, 30]), tr = r.pick([0.6, 0.8, 1.0, 1.2]), think = +(u * tr).toFixed(1), brake = r.pick([14, 24, 38, 55, 75]), stop = +(think + brake).toFixed(1);
+  return r.int(0, 1)
+    ? { q: `A car travels at ${u} m/s. The driver's reaction time is ${tr} s and the braking distance is ${brake} m. What is the total stopping distance?`,
+      ans: stop, wrong: [brake - think > 0 ? +(brake - think).toFixed(1) : brake + u, +(u + brake).toFixed(1), think, stop * 2], unit: 'm',
+      x: `Thinking distance = ${u} × ${tr} = ${think} m. Stopping distance = ${think} + ${brake} = <b>${stop} m</b>.` }
+    : { q: `A vehicle has a total stopping distance of ${stop} m when the thinking distance is ${think} m. What is the braking distance?`,
+      ans: brake, wrong: [+(stop + think).toFixed(1), +(stop / think).toFixed(1), think, brake * 2], unit: 'm',
+      x: `Braking distance = stopping distance − thinking distance = ${stop} − ${think} = <b>${brake} m</b>.` };
+});
+eqGen('P1.23-g1', r => {
+  const L0 = r.pick([8, 10, 12, 15]), f1 = r.pick([2, 3, 4]), ext1 = r.pick([1.5, 2, 3, 4]), mult = r.pick([2, 3]);
+  const f2 = f1 * mult, L2 = L0 + ext1 * mult;
+  return { q: `A spring has an unstretched length of ${L0} cm. A ${f1} N load extends it by ${ext1} cm. Assuming Hooke's law still holds, what is the total length of the spring with a ${f2} N load?`,
+    ans: L2, wrong: [ext1 * mult, (L0 + ext1) * mult, L0 + ext1, L2 + L0], unit: 'cm',
+    x: `Force multiplies by ${mult}, so extension = ${ext1} × ${mult} = ${ext1 * mult} cm. Total length = unstretched ${L0} + ${ext1 * mult} = <b>${L2} cm</b>.` };
+});
+G('P2.4-g2', r => {
+  const apps = [['table lamp', 60, '3 A'], ['television', 150, '3 A'], ['laptop charger', 230, '3 A'], ['toaster', 920, '5 A'], ['hairdryer', 1000, '5 A'], ['kettle', 2300, '13 A'], ['fan heater', 2530, '13 A'], ['iron', 1840, '13 A']];
+  const [name, P, right] = r.pick(apps), I = +(P / 230).toFixed(2);
+  const all = ['1 A', '3 A', '5 A', '13 A', '30 A'].filter(x => x !== right);
+  const o = [right, ...all.slice(0, 3)];
+  return { q: `A ${P} W ${name} is connected to the 230 V mains. Standard fuses available are 3 A, 5 A and 13 A. Which fuse should be fitted?`,
+    o, x: `Normal current I = P ÷ V = ${P} ÷ 230 = ${I} A. Choose the standard fuse rated just above normal operating current: <b>${right}</b>.` };
+}, true);
+eqGen('P3.7-g2', r => {
+  const v = r.pick([340, 1500]), t = r.pick([0.4, 0.6, 0.8, 1.2, 1.6, 2.0, 2.4]), d = +(v * t / 2).toFixed(1);
+  const ctxName = v === 340 ? 'cliffs in air (speed of sound = 340 m/s)' : 'the seabed in water (speed of ultrasound = 1500 m/s)';
+  return { q: `A pulse reflects off ${ctxName} and the echo returns after ${t} s. How far away is the reflecting surface?`,
+    ans: d, wrong: [+(v * t).toFixed(1), +(v / t).toFixed(1), +(d / 2).toFixed(1), +(v * t * 2).toFixed(1)], unit: 'm',
+    x: `The wave travels there and back in ${t} s, so distance = (v × t) ÷ 2 = (${v} × ${t}) ÷ 2 = <b>${R.n(d)} m</b>.` };
+}, true);
+eqGen('P4.3-g1', r => {
+  const tot = r.pick([250, 400, 600, 800, 1200, 2000]), u1 = Math.round(tot * r.pick([0.25, 0.35, 0.4, 0.6])), u2 = Math.round(tot * r.pick([0.1, 0.15, 0.2])), rem = tot - u1 - u2;
+  return { q: `A motor receives ${tot} J of electrical energy. It transfers ${u1} J to kinetic energy, ${u2} J to sound and the rest to thermal stores. How much energy is transferred thermally?`,
+    ans: rem, wrong: [tot - u1, u1 + u2, tot + u1 + u2, rem / 2], unit: 'J',
+    x: `By conservation of energy, total input = total output, so thermal energy = ${tot} − (${u1} + ${u2}) = <b>${rem} J</b>.` };
+});
+eqGen('P4.15-g1', r => {
+  const h = r.pick([0.8, 1.8, 3.2, 5, 7.2, 12.8, 20]), m = r.pick([0.2, 0.5, 1, 2, 4]), v = Math.round(Math.sqrt(2 * 10 * h));
+  return r.int(0, 1)
+    ? { q: `A ${m} kg ball is dropped from rest from a height of ${h} m (ignore air resistance; g = 10 N/kg). What is its speed just before hitting the ground?`,
+      ans: v, wrong: [2 * 10 * h, 10 * h, v / 2, Math.round(Math.sqrt(10 * h)) || 3], unit: 'm/s',
+      x: `Loss of GPE = gain in KE: mgh = ½mv², so v = √(2gh) = √(2 × 10 × ${h}) = √${20 * h} = <b>${v} m/s</b>.` }
+    : { q: `A ${m} kg stone is thrown vertically upwards at ${v} m/s (ignore air resistance; g = 10 N/kg). What maximum height does it reach?`,
+      ans: h, wrong: [v / 10, v * v / 10, h * 2, m * h === h ? h + 5 : m * h], unit: 'm',
+      x: `Initial KE = GPE at top: ½mv² = mgh → h = v² ÷ (2g) = ${v * v} ÷ 20 = <b>${h} m</b>.` };
+}, true);
+G('P7.8-g1', r => {
+  const parents = [['Ra', 88, 226, 'Rn', 86, 'Ac', 89], ['U', 92, 238, 'Th', 90, 'Np', 93], ['Po', 84, 210, 'Pb', 82, 'Bi', 85], ['C', 6, 14, 'Be', 4, 'N', 7], ['Sr', 38, 90, 'Kr', 36, 'Y', 39], ['Am', 95, 241, 'Np', 93, 'Cm', 96]];
+  const [pEl, z, a, aEl, az, bEl, bz] = r.pick(parents), alpha = z > 50 ? r.int(0, 1) : 0;
+  const nuc = (A, Z, E) => `<span class="nuc"><sup>${A}</sup><sub>${Z}</sub>${E}</span>`;
+  if (alpha) {
+    const right = nuc(a - 4, az, aEl);
+    return { q: `Nucleus ${nuc(a, z, pEl)} decays by emitting an alpha (α) particle. Which daughter nucleus is formed?`,
+      o: [right, nuc(a, z + 1, bEl), nuc(a - 2, z - 4, aEl), nuc(a - 4, z, pEl)],
+      x: `An α particle is <span class="nuc"><sup>4</sup><sub>2</sub>He</span>: mass number drops by 4 (${a} → ${a - 4}) and proton number drops by 2 (${z} → ${az}), giving <b>${right}</b>.` };
+  }
+  const right = nuc(a, bz, bEl);
+  return { q: `Nucleus ${nuc(a, z, pEl)} decays by emitting a beta (β⁻) particle. Which daughter nucleus is formed?`,
+    o: [right, nuc(a, z - 1, aEl), nuc(a - 1, bz, bEl), nuc(a - 4, z - 2, aEl)],
+    x: `In β⁻ decay a neutron turns into a proton + electron: mass number stays ${a} and proton number increases by 1 (${z} → ${bz}), giving <b>${right}</b>.` };
+}, true);
+eqGen('P7.13-g2', r => {
+  const bg = r.pick([15, 20, 25, 30]), a0 = r.pick([160, 240, 320, 400, 480]), k = r.pick([2, 3]), hl = r.pick([4, 5, 6, 10]);
+  const r0 = a0 + bg, rEnd = a0 / (2 ** k) + bg;
+  return { q: `A detector measures a background count rate of ${bg} counts/min. With a radioactive source of half-life ${hl} hours in place, the initial reading is ${r0} counts/min. What reading will the detector show after ${hl * k} hours?`,
+    ans: rEnd, wrong: [r0 / (2 ** k), a0 / (2 ** k), (r0 - bg) / k + bg, rEnd + bg], unit: 'counts/min',
+    x: `Subtract background first: source count = ${r0} − ${bg} = ${a0}. After ${k} half-lives: ${a0} ÷ ${2 ** k} = ${a0 / (2 ** k)}. Add background back: ${a0 / (2 ** k)} + ${bg} = <b>${rEnd} counts/min</b>.` };
+}, true);
+
 const CALC_IDS = new Set(['P3.5-01', 'P3.5-02', 'P3.5-03', 'P3.6-01', 'P3.6-02', 'P3.6-03', 'P3.6-04', 'P3.7-01', 'P3.7-02', 'P3.7-03', 'P3.7-04',
   'P7.11-03', 'P7.13-01', 'P7.13-02', 'P7.13-03', 'P3.18-01', 'P3.19-02', 'P3.22-01', 'P3.22-02',
   'C1.12-01', 'C1.17-01', 'C1.17-03', 'C1.26-01', 'C1.26-02', 'C1.26-03', 'C1.26-04', 'C1.28-01', 'C1.28-02', 'C1.28-04',
@@ -268,5 +500,9 @@ const CALC_IDS = new Set(['P3.5-01', 'P3.5-02', 'P3.5-03', 'P3.6-01', 'P3.6-02',
   'P1.4-01', 'P1.4-02', 'P1.6-01', 'P1.6-03', 'P1.6-04', 'P1.8-02', 'P1.9-02', 'P1.9-03', 'P1.10-02', 'P1.10-03', 'P1.17-01', 'P1.17-02', 'P1.18-01', 'P1.18-03', 'P2.4-01', 'P2.4-02', 'P2.4-03', 'P2.5-01', 'P2.5-03', 'P2.13-01', 'P2.13-02', 'P2.13-04', 'P2.15-01', 'P2.15-03', 'P2.19-02', 'P2.19-03', 'P2.21-01', 'P2.21-03', 'C2.14-02', 'P8.3-g1', 'P8.6-g1', 'P8.3-02', 'P8.6-02', 'B4.2-03', 'B4.9-04',
   'C3.3-01', 'C3.4-03', 'P4.3-02', 'P4.4-01', 'P4.4-04', 'P4.5-03', 'P4.11-01', 'P4.11-04', 'P4.12-04', 'P4.13-01', 'P4.14-02', 'P4.15-02', 'P4.17-01', 'P4.17-02', 'P4.17-03', 'P5.3-02', 'P5.3-04', 'P5.5-02', 'P5.7-02', 'P5.7-04', 'P5.17-01', 'P5.17-02', 'P5.17-04', 'P5.21-02', 'P5.22-02', 'P5.22-03',
   'P3.15-g1', 'P2.17-01', 'P2.17-05', 'C1.29-01', 'C1.29-03', 'P7.12-06', 'P8.3-05',
-  'P1.3-d2', 'P1.8-d1', 'P1.8-d2', 'P1.9-d1', 'P1.9-d2', 'P1.15-d1', 'P1.19-d1', 'P2.7-d1', 'P2.17-d1', 'P2.17-d2', 'P2.17-d3', 'P2.17-d4', 'P2.19-d1', 'P2.19-d2', 'P2.19-d3', 'P2.19-d4', 'P2.19-d5', 'P2.19-d6', 'P2.19-d7', 'P3.5-d1', 'P3.5-d2', 'P3.18-d1', 'P3.18-d2', 'P3.22-d1', 'P4.3-d2', 'P4.3-d3', 'P8.6-d1', 'C1.12-d6', 'C1.12-d7', 'C2.14-d1', 'C2.14-d2', 'C3.2-d1', 'C3.3-d1', 'C3.15-d1', 'B2.17-d2', 'B4.2-d1', 'B4.2-d2', 'B4.9-d1']);
+  'P1.3-d2', 'P1.8-d1', 'P1.8-d2', 'P1.9-d1', 'P1.9-d2', 'P1.15-d1', 'P1.19-d1', 'P2.7-d1', 'P2.17-d1', 'P2.17-d2', 'P2.17-d3', 'P2.17-d4', 'P2.19-d1', 'P2.19-d2', 'P2.19-d3', 'P2.19-d4', 'P2.19-d5', 'P2.19-d6', 'P2.19-d7', 'P3.5-d1', 'P3.5-d2', 'P3.18-d1', 'P3.18-d2', 'P3.22-d1', 'P4.3-d2', 'P4.3-d3', 'P8.6-d1', 'C1.12-d6', 'C1.12-d7', 'C2.14-d1', 'C2.14-d2', 'C3.2-d1', 'C3.3-d1', 'C3.15-d1', 'B2.17-d2', 'B4.2-d1', 'B4.2-d2', 'B4.9-d1',
+  'B2.16-g1', 'B2.17-g1', 'B2.23-g1', 'B2.50-g1', 'B2.66-g1', 'B3.25-g1', 'B4.2-g1', 'B4.9-g1',
+  'C1.31-g1', 'C1.33-g2', 'C1.36-g1', 'C2.10-g1', 'C3.3-g2', 'C4.19-g1', 'C4.24-g1',
+  'P1.19-g1', 'P1.23-g1', 'P2.4-g2', 'P3.7-g2', 'P4.3-g1', 'P4.15-g1', 'P7.8-g1', 'P7.13-g2',
+  'B2.17-07', 'C1.29-05', 'C1.30-05', 'C2.9-06', 'C3.3-04', 'C3.4-05', 'P1.4-03', 'P1.4-05', 'P1.5-05', 'P1.8-05', 'P1.9-05', 'P1.10-05', 'P1.23-04', 'P2.5-04', 'P2.14-07', 'P2.15-04', 'P2.20-06', 'P2.21-05', 'P3.3-07', 'P4.12-06', 'P4.13-04', 'P4.13-05', 'P4.14-04', 'P4.16-05', 'P5.21-04']);
 QUESTIONS.forEach(q => { if (CALC_IDS.has(q.id)) q.calc = true; });
