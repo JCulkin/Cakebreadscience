@@ -14,25 +14,25 @@
               "code": "1a",
               "title": "Characteristics of living organisms",
               "spec": "1.1",
-              "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "status": "draft",
+              "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-12-01"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "1b",
               "title": "Variety of living organisms",
               "spec": "1.2–1.4",
-              "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "status": "draft",
+              "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-12-01"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             }
           ]
         },
@@ -44,49 +44,49 @@
               "code": "2a",
               "title": "Level of organisation",
               "spec": "2.1",
-              "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "status": "draft",
+              "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-11-30-2"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "2b",
               "title": "Cell structure",
               "spec": "2.2–2.4",
-              "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "status": "draft",
+              "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-11-30"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "2c",
               "title": "Biological molecules",
               "spec": "2.7–2.13",
-              "status": "checked",
+              "status": "draft",
               "split": true,
-              "draftUpdated": "2026-11-30",
+              "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-12-02"
               ],
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "2d",
               "title": "Movement of substances into and out of cells",
               "spec": "2.15–2.17",
-              "status": "checked",
-              "draftUpdated": "2026-12-01",
+              "status": "draft",
+              "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-12-01-4"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "2e",
@@ -97,13 +97,13 @@
               "code": "2f",
               "title": "Respiration",
               "spec": "2.34–2.39",
-              "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "status": "draft",
+              "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-11-30-2"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "2g",
@@ -205,13 +205,13 @@
               "code": "1a",
               "title": "States of matter",
               "spec": "1.1–1.4",
-              "status": "checked",
+              "status": "draft",
               "split": true,
-              "draftUpdated": "2026-12-01",
+              "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-12-02"
               ],
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "1b",
@@ -237,25 +237,25 @@
               "code": "1f",
               "title": "Ionic bonding",
               "spec": "1.37–1.43",
-              "status": "checked",
+              "status": "draft",
               "split": true,
-              "draftUpdated": "2026-12-01",
+              "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-12-02-2"
               ],
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "1g",
               "title": "Covalent bonding",
               "spec": "1.44–1.51",
-              "status": "checked",
+              "status": "draft",
               "split": true,
-              "draftUpdated": "2026-11-30",
+              "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-12-02"
               ],
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             }
           ]
         },
@@ -489,25 +489,25 @@
               "code": "8b",
               "title": "Motion in the universe",
               "spec": "8.1–8.6",
-              "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "status": "draft",
+              "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-12-01"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "8c",
               "title": "Stellar evolution",
               "spec": "8.7–8.10",
-              "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "status": "draft",
+              "draftUpdated": "2026-12-02",
               "versions": [
                 "2026-12-01-2"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             }
           ]
         }

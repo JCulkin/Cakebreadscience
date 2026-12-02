@@ -8,9 +8,41 @@ const L = window.Lesson = window.Lesson || {};
 L.comps = L.comps || {};
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const body = document.body;
+if (!body.dataset.topic) {
+  const m = location.pathname.match(/\/lessons\/(biology|chemistry|physics)\/([^/]+)\//i);
+  if (m) body.dataset.topic = m[1].toLowerCase() + '/' + m[2];
+}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtDate = d => { if(!d) return ''; const [y,m,dd]=d.split('-'); return `${+dd} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}`; };
 L.initComps = function(root){ $$('[data-comp]', root).forEach(el => { if(el._inited) return; if(root === document && el.closest('#deck-src')) return; const f = L.comps[el.dataset.comp]; if(f){ el._inited = true; try{ f(el); }catch(e){ console.error(e); el.textContent = 'Component error: '+e.message; } } }); };
+
+/* ---------- generic true/false & lightbox gallery (shared across B/C/P so Physics/Chemistry never need bio.js) ---------- */
+if (!L.comps.tf) L.comps.tf = el => {
+  const items = $$('.tfi', el).map(d => ({q:d.innerHTML, a:d.dataset.a==='t', why:d.dataset.why||''}));
+  if (el.closest('#stage')) {
+    el.innerHTML = `<ol class="tfdeck" start="${el.dataset.start||1}">${items.map((it,i)=>`<li><span>${it.q}</span><b class="tfans ${it.a?'t':'f'}" data-s="${i+1}">${it.a?'✔ True':'✘ False'}</b></li>`).join('')}</ol>`;
+    return;
+  }
+  let got = 0, done = 0;
+  el.classList.add('tfbox');
+  el.innerHTML = items.map((it,i)=>`<div class="tfrow"><div class="tfq">${i+1}. ${it.q}</div><div class="tfb"><button type="button" class="btn t">True</button><button type="button" class="btn f">False</button></div><div class="tffb"></div></div>`).join('') + `<div class="tfscore"></div>`;
+  $$('.tfrow', el).forEach((r,i) => $$('button', r).forEach(b => b.onclick = () => {
+    if(r.dataset.done) return; r.dataset.done = 1; done++;
+    const ok = b.classList.contains('t') === items[i].a; if(ok) got++;
+    b.classList.add(ok ? 'right' : 'wrong');
+    $('.tffb', r).innerHTML = `<b style="color:${ok?'var(--green)':'var(--acc2)'}">${ok?'Correct':'Not quite'}: ${items[i].a?'True':'False'}.</b> ${items[i].why}`;
+    $('.tfscore', el).textContent = `${got} / ${done} correct`;
+  }));
+};
+if (!L.comps.gallery) L.comps.gallery = el => {
+  el.classList.add('gal');
+  $$('figure', el).forEach(f => f.addEventListener('click', () => {
+    const img = $('img', f), cap = $('figcaption', f);
+    const box = document.createElement('div'); box.className = 'lightbox';
+    box.innerHTML = `<img src="${img.src}" alt="${img.alt}"><div>${cap ? cap.innerHTML : ''}</div>`;
+    box.onclick = () => box.remove(); document.body.appendChild(box);
+  }));
+};
 
 /* ---------- rolodex: a stack of examples per column; click the card, ▲▼ or scroll to flip (22 Nov) ---------- */
 L.comps.rolodex = el => {
@@ -58,8 +90,9 @@ L.comps.dq = el => {
 
 /* ---------- live same-origin interactive lab embed (strips page chrome so /interactive/* renders natively inside a slide) ---------- */
 L.comps['lab-embed'] = el => {
-  const src = el.dataset.src; if (!src) return;
-  const zoom = parseFloat(el.dataset.zoom || '1.18');
+  const rawSrc = el.dataset.src; if (!rawSrc) return;
+  const src = rawSrc.includes('embed=') ? rawSrc : (rawSrc + (rawSrc.includes('?') ? '&' : '?') + 'embed=1');
+  const zoom = parseFloat(el.dataset.zoom || '1');
   el.classList.add('nonav');
   el.style.cssText += ';width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative';
   const ifr = document.createElement('iframe');
@@ -73,21 +106,10 @@ L.comps['lab-embed'] = el => {
       st.textContent = `
         header, .stripes, main > h1, main > .lede, main > .spec-row, .q-card, #cbs-home-link { display: none !important; }
         html, body { background: transparent !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; height: 100% !important; }
-        body { zoom: ${zoom}; }
+        ${zoom !== 1 ? `body { zoom: ${zoom}; }` : ''}
         main.wrap { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; height: 100% !important; display: flex !important; flex-direction: column !important; }
-        .mode-tabs { margin: 0 0 6px !important; flex: none !important; }
-        section.card { flex: 1 !important; min-height: 0 !important; margin: 0 !important; box-shadow: none !important; overflow: hidden !important; border-width: 3px !important; display: flex !important; flex-direction: column !important; }
-        .card-in { padding: 10px 16px !important; flex: 1 !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; }
-        .pathway-strip { margin-bottom: 10px !important; padding: 7px 12px !important; }
-        .lab-grid { flex: 1 !important; min-height: 0 !important; gap: 16px !important; align-items: stretch !important; }
-        .stage-wrap { height: 365px !important; max-height: 365px !important; }
-        .stage-wrap canvas { height: 100% !important; }
-        .ctrl-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; margin-top: 8px !important; gap: 8px !important; }
-        .ctl { padding: 7px 11px !important; }
-        .btn-row { margin-top: 8px !important; }
       `;
       doc.head.appendChild(st);
-      // Trigger resize so canvases inside the interactive re-measure at the zoomed slide dimensions
       setTimeout(() => { try { ifr.contentWindow.dispatchEvent(new Event('resize')); } catch(e){} }, 60);
     } catch (e) {}
   });
@@ -377,6 +399,13 @@ function matchBg(){
   });
 }
 
-function init(){ header(); newer(); const wrap = document.querySelector('.wrap'); if(wrap) L.initComps(wrap); questions(); practise(); deck(); matchBg(); }
+function init(){
+  header(); newer();
+  const wrap = document.querySelector('.wrap'); if(wrap) L.initComps(wrap);
+  questions(); practise(); deck(); matchBg();
+  const lp = $('#launchPresent'), lo = $('#launchOverview');
+  if(lp && L.deck) lp.onclick = () => L.deck.enter();
+  if(lo && L.deck) lo.onclick = () => { L.deck.enter(); L.deck.overview(); };
+}
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

@@ -10,54 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
-<style>
-  .ci-nlist{display:flex;flex-direction:column;gap:12px;margin:12px 0 18px}
-  .ci-nrow{display:grid;grid-template-columns:1fr 310px;align-items:center;gap:14px;border-left:6px solid var(--acc);padding:8px 12px 8px 14px;background:#fff;border-radius:0 10px 10px 0;box-shadow:0 1px 0 rgba(17,17,17,.08)}
-  .ci-nrow.pos{border-left-color:#1565c0}
-  .ci-nrow.g2{border-left-color:#1b5e20}
-  .ci-nrow.g3{border-left-color:#6a1b9a}
-  .ci-neq{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:800 18px/1.2 'Barlow',Arial,sans-serif;color:#111}
-  .ci-nop{font:800 13px/1 'Barlow',Arial,sans-serif;padding:4px 9px;border-radius:999px;background:#fee2e2;color:#b91c1c;white-space:nowrap}
-  .ci-nrow.pos .ci-nop{background:#dbeafe;color:#1d4ed8}
-  .ci-nrow.g2 .ci-nop{background:#dcfce7;color:#15803d}
-  .ci-nrow.g3 .ci-nop{background:#f3e8ff;color:#6b21a8}
-  .ci-nres{color:var(--acc)}
-  .ci-nrow.pos .ci-nres{color:#1565c0}
-  .ci-nrow.g2 .ci-nres{color:#1b5e20}
-  .ci-nrow.g3 .ci-nres{color:#6a1b9a}
-  .ci-nsub{font-size:14px;color:#475569;margin-top:4px;line-height:1.35}
-  .ci-nsvg{width:100%;height:auto;max-height:96px;display:block}
-  .pt-rules{display:flex;flex-direction:column;gap:12px}
-  .pt-rule{border-left:5px solid #111;padding:2px 0 2px 12px}
-  .pt-rule h4{margin:0 0 3px;font:900 16px/1.15 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#111}
-  .pt-rule p{margin:0;font-size:14.5px;line-height:1.4;color:#222}
-  .mn-card{display:flex;flex-direction:column;gap:10px}
-  .mn-card img{width:100%;max-height:210px;object-fit:contain;border-radius:10px;display:block;margin:0 auto}
-  .mn-lines{display:flex;flex-direction:column;gap:7px}
-  .mn-line{display:flex;align-items:baseline;gap:8px;border-left:4px solid var(--acc);padding:2px 0 2px 9px;font-size:14.5px;line-height:1.35}
-  .mn-line.c2{border-left-color:#1565c0}
-  .mn-line.c3{border-left-color:#6a1b9a}
-  .mn-line b.chg{font:900 17px/1 'Barlow Condensed',Arial Narrow,sans-serif;min-width:24px;color:var(--acc)}
-  .mn-line.c2 b.chg{color:#1565c0}
-  .mn-line.c3 b.chg{color:#6a1b9a}
-  .mn-alt{margin-top:4px;font-size:13.5px;color:#475569}
-  .mn-alt summary{cursor:pointer;font-weight:700;color:#1565c0}
-  .ion-branch-desk{width:100%;max-height:84px;display:none;margin:0}
-  .ion-branch-mob{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 6px}
-  .ion-branch-mob .ib-pill{font:900 13.5px/1.1 'Barlow',Arial,sans-serif;padding:5px 12px;border-radius:999px;border:2px solid #1b5e20;background:#e8f5e9;color:#1b5e20;letter-spacing:.01em}
-  .ion-branch-mob.an .ib-pill{border-color:#c8001e;background:#fde8eb;color:#c8001e}
-  .ion-branch-mob .ib-arr{font:900 18px/1 'Barlow',Arial,sans-serif;color:#1b5e20}
-  .ion-branch-mob.an .ib-arr{color:#c8001e}
-  .ion-branch-col{display:flex;flex-direction:column}
-  .ion-branch-col > .card{flex:1}
-  @media (min-width:680px){
-    .ion-branch-desk{display:block}
-    .ion-branch-mob{display:none}
-  }
-  @media (max-width:680px){.ci-nrow{grid-template-columns:1fr}.ci-nsvg{max-height:110px}}
-</style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-01" data-topic="chemistry/1f">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-02" data-topic="chemistry/1f">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -92,11 +46,6 @@
 <section class="step" id="ions" data-toc="Ions &amp; charges">
   <h2>Ions &amp; charges <span class="spec">1.37</span><span class="spec">1.38</span></h2>
   <p>Atoms are most stable when they have a <b>full outer shell</b> of electrons. Metals (with 1–3 outer electrons) achieve this by <b>losing</b> electrons; non-metals (with 5–7 outer electrons) achieve this by <b>gaining</b> electrons.</p>
-
-  <div class="key-box">
-    <div class="callout-tag">Key idea</div>
-    <p>An <b>ion</b> is a <b>charged atom or group of atoms</b> formed when electrons are <b>lost or gained</b>. The number of electrons lost or gained gives the size of the charge: lose 2 electrons → <b>2+</b>; gain 2 electrons → <b>2−</b>.</p>
-  </div>
 
   <!-- Neutral atom at top branching into Cations (left) and Anions (right) with 3D ion balls -->
   <div style="margin:14px 0">
@@ -164,6 +113,11 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">Key idea</div>
+    <p>An <b>ion</b> is a <b>charged atom or group of atoms</b> formed when electrons are <b>lost or gained</b>. The number of electrons lost or gained gives the size of the charge: lose 2 electrons → <b>2+</b>; gain 2 electrons → <b>2−</b>.</p>
   </div>
 
   <figure class="pic" style="padding:12px">
@@ -344,8 +298,8 @@
 
 <!-- ==================== STEP 2 ==================== -->
 <section class="step" id="compound-ions" data-toc="Compound &amp; metal ions">
-  <h2>Compound &amp; transition-metal ions <span class="spec">1.38</span></h2>
-  <p>Not every ion is a single element from Groups 1–3 or 5–7. Whole <b>groups of atoms</b> can act together as a single <b>compound (polyatomic) ion</b>, and <b>transition metals</b> sit in the middle block of the Periodic Table so their charges cannot be read from a group number.</p>
+  <h2>Compound <span class="da-only">&amp; transition-metal </span>ions <span class="spec">1.38</span></h2>
+  <p>Not every ion is a single element from Groups 1–3 or 5–7. Whole <b>groups of atoms</b> can act together as a single <b>compound (polyatomic) ion</b><span class="da-only">, and <b>transition metals</b> sit in the middle block of the Periodic Table so their charges cannot be read from a group number</span>.</p>
 
   <div style="margin:14px 0" data-comp="poly-ions" data-items="OH,NO3,CO3,SO4,NH4"></div>
   <p class="cap" style="text-align:center;margin-top:-6px">Each group of covalently bonded atoms acts together as one ion — notice <b>ammonium (NH<sub>4</sub><sup>+</sup>)</b> is the only positive compound ion to learn.</p>
@@ -548,12 +502,12 @@
       <text x="102" y="158" text-anchor="end" font-size="21" font-weight="700" fill="#64748b">small → 3 O’s</text>
       <text x="102" y="308" text-anchor="end" font-size="24" font-weight="900" fill="#334155">Period 3</text>
       <text x="102" y="338" text-anchor="end" font-size="21" font-weight="700" fill="#64748b">bigger → 4 O’s</text>
-      <rect x="120" y="56" width="160" height="150" rx="16" fill="#ecfdf5" stroke="#1b5e20" stroke-width="5"/><text x="200" y="116" text-anchor="middle" font-size="48" font-weight="900" fill="#111">C</text><text x="200" y="160" text-anchor="middle" font-size="30" font-weight="900" fill="#1b5e20">CO₃²⁻</text><text x="200" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#1b5e20">3 O’s · 2−</text>
-      <rect x="300" y="56" width="160" height="150" rx="16" fill="#fef2f2" stroke="#c8001e" stroke-width="5"/><text x="380" y="116" text-anchor="middle" font-size="48" font-weight="900" fill="#111">N</text><text x="380" y="160" text-anchor="middle" font-size="30" font-weight="900" fill="#c8001e">NO₃⁻</text><text x="380" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#c8001e">3 O’s · 1−</text>
+      <rect x="120" y="56" width="160" height="150" rx="16" fill="#ecfdf5" stroke="#1b5e20" stroke-width="5"/><text x="200" y="116" text-anchor="middle" font-size="48" font-weight="900" fill="#111">C</text><text x="200" y="160" text-anchor="middle" font-size="30" font-weight="900" fill="#1b5e20">CO₃²⁻</text><text x="200" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#1b5e20">3 O’s, 2−</text>
+      <rect x="300" y="56" width="160" height="150" rx="16" fill="#fef2f2" stroke="#c8001e" stroke-width="5"/><text x="380" y="116" text-anchor="middle" font-size="48" font-weight="900" fill="#111">N</text><text x="380" y="160" text-anchor="middle" font-size="30" font-weight="900" fill="#c8001e">NO₃⁻</text><text x="380" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#c8001e">3 O’s, 1−</text>
       <rect x="480" y="56" width="150" height="150" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="7 5"/><text x="555" y="138" text-anchor="middle" font-size="42" font-weight="800" fill="#94a3b8">O</text>
       <rect x="120" y="236" width="160" height="150" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="7 5"/><text x="200" y="318" text-anchor="middle" font-size="42" font-weight="800" fill="#94a3b8">Si</text>
       <rect x="300" y="236" width="160" height="150" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="7 5"/><text x="380" y="318" text-anchor="middle" font-size="42" font-weight="800" fill="#94a3b8">P</text>
-      <rect x="480" y="236" width="150" height="150" rx="16" fill="#faf5ff" stroke="#6a1b9a" stroke-width="5"/><text x="555" y="296" text-anchor="middle" font-size="48" font-weight="900" fill="#111">S</text><text x="555" y="340" text-anchor="middle" font-size="30" font-weight="900" fill="#6a1b9a">SO₄²⁻</text><text x="555" y="370" text-anchor="middle" font-size="20" font-weight="700" fill="#6a1b9a">4 O’s · 2−</text>
+      <rect x="480" y="236" width="150" height="150" rx="16" fill="#faf5ff" stroke="#6a1b9a" stroke-width="5"/><text x="555" y="296" text-anchor="middle" font-size="48" font-weight="900" fill="#111">S</text><text x="555" y="340" text-anchor="middle" font-size="30" font-weight="900" fill="#6a1b9a">SO₄²⁻</text><text x="555" y="370" text-anchor="middle" font-size="20" font-weight="700" fill="#6a1b9a">4 O’s, 2−</text>
     </svg>
     <div class="pt-rules">
       <div class="pt-rule">
@@ -571,24 +525,25 @@
     </div>
   </div>
 
-  <h3>Transition metals &amp; ions to learn</h3>
-  <div class="key-box">
-    <div class="callout-tag">Transition metals &amp; Roman numerals</div>
-    <p>Some transition metals form more than one positive ion — the <b>Roman numeral</b> tells you the charge directly: <b>iron(II) = Fe<sup>2+</sup></b>, <b>iron(III) = Fe<sup>3+</sup></b>, <b>copper(II) = Cu<sup>2+</sup></b>, <b>lead(II) = Pb<sup>2+</sup></b>.</p>
+  <div class="da-block">
+    <span class="tag-pill da">Double Award only — Transition-metal ions</span>
+    <h3 style="margin-top:8px">Transition metals &amp; Roman numerals</h3>
+    <p style="margin-bottom:0">Some transition metals form more than one positive ion — the <b>Roman numeral</b> tells you the charge directly: <b>iron(II) = Fe<sup>2+</sup></b>, <b>iron(III) = Fe<sup>3+</sup></b>, <b>copper(II) = Cu<sup>2+</sup></b>, <b>lead(II) = Pb<sup>2+</sup></b> (plus <b>silver = Ag<sup>+</sup></b> and <b>zinc = Zn<sup>2+</sup></b>).</p>
   </div>
 
+  <h3>Ions to learn</h3>
   <div class="grid2" style="margin:12px 0 18px;align-items:start">
     <table class="cmp" style="margin:0">
       <thead><tr><th>Positive ion</th><th>Charge</th><th>Formula</th></tr></thead>
       <tbody>
-        <tr><td>Silver</td><td>1+</td><td><b>Ag<sup>+</sup></b></td></tr>
+        <tr class="da-only"><td>Silver</td><td>1+</td><td><b>Ag<sup>+</sup></b></td></tr>
         <tr><td>Hydrogen</td><td>1+</td><td><b>H<sup>+</sup></b></td></tr>
         <tr><td>Ammonium <i>(compound)</i></td><td>1+</td><td><b>NH<sub>4</sub><sup>+</sup></b></td></tr>
-        <tr><td>Copper(II)</td><td>2+</td><td><b>Cu<sup>2+</sup></b></td></tr>
-        <tr><td>Zinc</td><td>2+</td><td><b>Zn<sup>2+</sup></b></td></tr>
-        <tr><td>Lead(II)</td><td>2+</td><td><b>Pb<sup>2+</sup></b></td></tr>
-        <tr><td>Iron(II)</td><td>2+</td><td><b>Fe<sup>2+</sup></b></td></tr>
-        <tr><td>Iron(III)</td><td>3+</td><td><b>Fe<sup>3+</sup></b></td></tr>
+        <tr class="da-only"><td>Copper(II)</td><td>2+</td><td><b>Cu<sup>2+</sup></b></td></tr>
+        <tr class="da-only"><td>Zinc</td><td>2+</td><td><b>Zn<sup>2+</sup></b></td></tr>
+        <tr class="da-only"><td>Lead(II)</td><td>2+</td><td><b>Pb<sup>2+</sup></b></td></tr>
+        <tr class="da-only"><td>Iron(II)</td><td>2+</td><td><b>Fe<sup>2+</sup></b></td></tr>
+        <tr class="da-only"><td>Iron(III)</td><td>3+</td><td><b>Fe<sup>3+</sup></b></td></tr>
       </tbody>
     </table>
     <table class="cmp" style="margin:0">
@@ -604,26 +559,26 @@
 
   <h3>Fast recall memory hooks</h3>
   <div class="grid2" style="align-items:stretch">
-    <div class="card mn-card" style="border-top:6px solid #1565c0">
+    <div class="card mn-card da-only" style="border-top:6px solid #1565c0">
       <img decoding="async" loading="lazy" src="img/mnemonic-positive-v2.webp" alt="Two hippos chasing a zebra licking a giant icicle indoors">
       <div class="mn-lines">
-        <div class="mn-line"><b class="chg">1+</b><span>“<b>S</b>illy <b>H</b>ippos <b>A</b>lways” · Ag<sup>+</sup>, H<sup>+</sup>, NH<sub>4</sub><sup>+</sup></span></div>
-        <div class="mn-line c2"><b class="chg">2+</b><span>“<b>C</b>hase <b>Z</b>ebras <b>L</b>icking <b>I</b>cicles” · Cu<sup>2+</sup>, Zn<sup>2+</sup>, Pb<sup>2+</sup>, Fe<sup>2+</sup></span></div>
-        <div class="mn-line c3"><b class="chg">3+</b><span>“<b>I</b>ndoors!” · Fe<sup>3+</sup></span></div>
+        <div class="mn-line"><b class="chg">1+</b><span>“<b>S</b>illy <b>H</b>ippos <b>A</b>lways” — Ag<sup>+</sup>, H<sup>+</sup>, NH<sub>4</sub><sup>+</sup></span></div>
+        <div class="mn-line c2"><b class="chg">2+</b><span>“<b>C</b>hase <b>Z</b>ebras <b>L</b>icking <b>I</b>cicles” — Cu<sup>2+</sup>, Zn<sup>2+</sup>, Pb<sup>2+</sup>, Fe<sup>2+</sup></span></div>
+        <div class="mn-line c3"><b class="chg">3+</b><span>“<b>I</b>ndoors!” — Fe<sup>3+</sup></span></div>
       </div>
       <details class="mn-alt">
         <summary>Or try the classic version (“Small hen and…”)</summary>
         <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
           <img decoding="async" loading="lazy" src="img/mnemonic-positive.webp" alt="Small hen and cool zebra in a lemon: ILLEGAL!" style="max-height:150px">
-          <div><b>1+</b> “<b>S</b>mall <b>h</b>en <b>a</b>nd…” · <b>2+</b> “<b>C</b>ool <b>z</b>ebra <b>i</b>na <b>l</b>emon –” · <b>3+</b> “<b>I</b>llegal!”</div>
+          <div><b>1+</b> “<b>S</b>mall <b>h</b>en <b>a</b>nd…” — <b>2+</b> “<b>C</b>ool <b>z</b>ebra <b>i</b>na <b>l</b>emon –” — <b>3+</b> “<b>I</b>llegal!”</div>
         </div>
       </details>
     </div>
     <div class="card mn-card" style="border-top:6px solid var(--acc)">
       <img decoding="async" loading="lazy" src="img/mnemonic-negative.webp" alt="Witches at a cake sale: NO HEX">
       <div class="mn-lines">
-        <div class="mn-line"><b class="chg">1−</b><span>“<b>N</b>o <b>h</b>ex!” · <b>N</b>itrate (NO<sub>3</sub><sup>−</sup>), <b>H</b>ydroxide (OH<sup>−</sup>)</span></div>
-        <div class="mn-line c2"><b class="chg">2−</b><span>“<b>C</b>ake <b>s</b>ale!” · <b>C</b>arbonate (CO<sub>3</sub><sup>2−</sup>), <b>S</b>ulfate (SO<sub>4</sub><sup>2−</sup>)</span></div>
+        <div class="mn-line"><b class="chg">1−</b><span>“<b>N</b>o <b>h</b>ex!” — <b>N</b>itrate (NO<sub>3</sub><sup>−</sup>), <b>H</b>ydroxide (OH<sup>−</sup>)</span></div>
+        <div class="mn-line c2"><b class="chg">2−</b><span>“<b>C</b>ake <b>s</b>ale!” — <b>C</b>arbonate (CO<sub>3</sub><sup>2−</sup>), <b>S</b>ulfate (SO<sub>4</sub><sup>2−</sup>)</span></div>
       </div>
     </div>
   </div>
@@ -640,8 +595,18 @@
       </div>
       <div class="mq-fb"></div>
     </div>
-    <div class="mq" data-a="2" data-why="The Roman numeral (III) tells you the iron ion has lost 3 electrons and carries a 3+ charge: Fe³⁺.">
-      <div class="mq-stem">2. What is the formula of an iron(III) ion?</div>
+    <div class="mq" data-a="1" data-why="Ammonium (NH₄⁺) is formed when ammonia (NH₃) gains H⁺ — it is the only positive compound ion to learn.">
+      <div class="mq-stem">2. What is the formula and charge of an ammonium ion?</div>
+      <div class="mq-opts cols2">
+        <button>NH₃⁺</button>
+        <button>NH₄⁺</button>
+        <button>NH₄⁻</button>
+        <button>NH₄²⁺</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="2" data-why="The Roman numeral (III) tells you the iron ion has lost 3 electrons and carries a 3+ charge: Fe³⁺.">
+      <div class="mq-stem">3. What is the formula of an iron(III) ion?</div>
       <div class="mq-opts cols2">
         <button>Fe⁺</button>
         <button>Fe²⁺</button>
@@ -784,17 +749,17 @@
   <h2>Giant ionic lattices &amp; melting points <span class="spec">1.41</span><span class="spec">1.42</span></h2>
   <p>Ionic compounds do not exist as tiny separate pairs of ions. Instead, millions of positive and negative ions pack tightly into a repeating 3D crystal structure called a <b>giant ionic lattice</b>.</p>
 
-  <div class="key-box">
-    <div class="callout-tag">Key idea — Why melting &amp; boiling points are high</div>
-    <p>An <b>ionic bond</b> is the <b>strong electrostatic attraction between oppositely charged ions</b>. Because there are huge numbers of these strong attractions in all directions throughout the <b>giant ionic lattice</b>, <b>lots of energy is needed to overcome them</b> — giving ionic compounds very high melting and boiling points.</p>
-  </div>
-
   <div class="grid2" style="align-items:center">
     <figure class="card"><div data-comp="crystal-infinite" data-only="nacl"></div><figcaption>Sodium chloride (NaCl) 3D giant ionic lattice: alternating purple Na<sup>+</sup> and green Cl<sup>−</sup> ions held tightly in all directions — toggle <b>Infinite context</b> to see how the lattice repeats in 3D.</figcaption></figure>
     <div style="display:flex;flex-direction:column;gap:12px">
       <figure class="pic sm" style="margin:0"><img decoding="async" loading="lazy" src="img/salt-crystals.webp" alt="Salt crystals"><figcaption>Regular 3D lattices give ionic solids sharp crystal shapes.</figcaption></figure>
-      <figure class="pic sm" style="margin:0"><img decoding="async" loading="lazy" src="img/coloured-salts.webp" alt="Coloured ionic crystals"><figcaption>Transition-metal ionic compounds often form bright crystals.</figcaption></figure>
+      <figure class="pic sm da-only" style="margin:0"><img decoding="async" loading="lazy" src="img/coloured-salts.webp" alt="Coloured ionic crystals"><figcaption>Transition-metal ionic compounds often form bright crystals.</figcaption></figure>
     </div>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">Key idea — Why melting &amp; boiling points are high</div>
+    <p>An <b>ionic bond</b> is the <b>strong electrostatic attraction between oppositely charged ions</b>. Because there are huge numbers of these strong attractions in all directions throughout the <b>giant ionic lattice</b>, <b>lots of energy is needed to overcome them</b> — giving ionic compounds very high melting and boiling points.</p>
   </div>
 
   <h3>Melting points compared</h3>
@@ -934,8 +899,28 @@
 
   <div class="micro-check">
     <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
-    <div class="mq" data-a="2" data-why="Copper(II) is Cu²⁺ and nitrate is NO₃⁻. You need two NO₃⁻ ions to balance 2+, wrapped in brackets: Cu(NO₃)₂.">
-      <div class="mq-stem">1. What is the formula of copper(II) nitrate?</div>
+    <div class="mq" data-a="1" data-why="Magnesium is Mg²⁺ and hydroxide is OH⁻. You need two OH⁻ ions wrapped in brackets to balance 2+: Mg(OH)₂.">
+      <div class="mq-stem">1. What is the formula of magnesium hydroxide?</div>
+      <div class="mq-opts cols2">
+        <button>MgOH₂</button>
+        <button>Mg(OH)₂</button>
+        <button>Mg₂OH</button>
+        <button>MgOH</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Ammonium is NH₄⁺ (1+) and sulfate is SO₄²⁻ (2−). Two NH₄⁺ ions wrapped in brackets balance one SO₄²⁻: (NH₄)₂SO₄.">
+      <div class="mq-stem">2. What is the formula of ammonium sulfate (NH₄⁺ and SO₄²⁻)?</div>
+      <div class="mq-opts cols2">
+        <button>NH₄SO₄</button>
+        <button>NH₄(SO₄)₂</button>
+        <button>(NH₄)₂SO₄</button>
+        <button>NH₈SO₄</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="2" data-why="Copper(II) is Cu²⁺ and nitrate is NO₃⁻. You need two NO₃⁻ ions to balance 2+, wrapped in brackets: Cu(NO₃)₂.">
+      <div class="mq-stem">3. What is the formula of copper(II) nitrate?</div>
       <div class="mq-opts cols2">
         <button>CuNO₃</button>
         <button>Cu₂NO₃</button>
@@ -944,8 +929,8 @@
       </div>
       <div class="mq-fb"></div>
     </div>
-    <div class="mq" data-a="0" data-why="Iron(III) is Fe³⁺ and sulfate is SO₄²⁻. Two Fe³⁺ (6+) balance three SO₄²⁻ (6−), giving Fe₂(SO₄)₃.">
-      <div class="mq-stem">2. What is the formula of iron(III) sulfate (Fe³⁺ and SO₄²⁻)?</div>
+    <div class="mq da-only" data-a="0" data-why="Iron(III) is Fe³⁺ and sulfate is SO₄²⁻. Two Fe³⁺ (6+) balance three SO₄²⁻ (6−), giving Fe₂(SO₄)₃.">
+      <div class="mq-stem">4. What is the formula of iron(III) sulfate (Fe³⁺ and SO₄²⁻)?</div>
       <div class="mq-opts cols2">
         <button>Fe₂(SO₄)₃</button>
         <button>Fe₃(SO₄)₂</button>
@@ -965,7 +950,7 @@
     <ul class="pts">
       <li><b>Ions:</b> metals lose outer electrons to form positive <b>cations</b> (Group 1 = 1+, 2 = 2+, 3 = 3+); non-metals gain electrons to form negative <b>anions</b> (Group 5 = 3−, 6 = 2−, 7 = 1−).</li>
       <li><b>Ionic bonding:</b> metal + non-metal <b>transfer</b> electrons, creating <b>strong electrostatic attractions between oppositely charged ions</b> in a <b>giant ionic lattice</b>.</li>
-      <li><b>Properties:</b> very <b>high melting/boiling points</b> (lots of energy needed to overcome strong attractions); <b>conduct electricity only when molten or aqueous</b> because <b>ions</b> are free to move (never say "electrons"!).</li>
+      <li><b>Properties:</b> very <b>high melting/boiling points</b> (lots of energy needed to overcome strong attractions)<span class="da-only">; <b>conduct electricity only when molten or aqueous</b> because <b>ions</b> are free to move (never say "electrons"!)</span>.</li>
       <li><b>Formulae:</b> total positive charge must equal total negative charge; use brackets for more than one compound ion (e.g. Ba(NO<sub>3</sub>)<sub>2</sub>).</li>
     </ul>
   </div>
@@ -977,11 +962,13 @@
   <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
   <div data-comp="examq" data-topic="C1f"></div>
 
-  <h3>Diagram questions</h3>
-  <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh question.</p>
-  <div data-comp="dq" data-id="C1.38-d1" data-seed="1791995536"></div>
-  <div data-comp="dq" data-id="C1.40-d1" data-seed="447703391"></div>
-  <div data-comp="dq" data-id="C1.40-d3" data-seed="1968938588"></div>
+  <div class="da-only">
+    <h3>Diagram questions</h3>
+    <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh question.</p>
+    <div data-comp="dq" data-id="C1.38-d1" data-seed="1791995536"></div>
+    <div data-comp="dq" data-id="C1.40-d1" data-seed="447703391"></div>
+    <div data-comp="dq" data-id="C1.40-d3" data-seed="1968938588"></div>
+  </div>
 
   <div class="next-hub">
     <h3>Keep practising Chemistry 1f</h3>
@@ -996,6 +983,8 @@
       <a href="/printables/worksheets/chemistry/ks4/1fg2_structure_properties.html">📄 Worksheet 1fg2 (Structures)</a>
       <a href="/printables/worksheets/chemistry/ks4/1fg2_structure_properties_sa.html">📄 Worksheet 1fg2 (Single Award)</a>
       <a href="/printables/booklets/chemistry/ionic-covalent-bonding.html">📚 Topic Booklet (Ionic &amp; Covalent Bonding)</a>
+      <a href="/lessons/chemistry/1a/">← Previous: 1a States of matter</a>
+      <a href="/lessons/chemistry/1g/">📖 Next: 1g Covalent bonding →</a>
     </div>
   </div>
 </section>
@@ -1007,7 +996,7 @@
   <div class="q" data-type="mc" data-a="3" data-why="Al³⁺ and O²⁻ balance at 6+ and 6−, so you need 2 Al³⁺ and 3 O²⁻ → Al₂O₃."><p>What is the formula of aluminium oxide?</p><ol><li>AlO</li><li>Al<sub>3</sub>O<sub>2</sub></li><li>AlO<sub>3</sub></li><li>Al<sub>2</sub>O<sub>3</sub></li></ol></div>
   <div class="q" data-type="mc" data-a="0" data-why="Ba²⁺ needs two NO₃⁻ ions to balance charge, with brackets around NO₃ → Ba(NO₃)₂."><p>What is the formula of barium nitrate?</p><ol><li>Ba(NO<sub>3</sub>)<sub>2</sub></li><li>BaNO<sub>3</sub></li><li>BaNO<sub>32</sub></li><li>Ba<sub>2</sub>NO<sub>3</sub></li></ol></div>
   <div class="q" data-type="mc" data-a="2" data-why="An ionic bond is the strong electrostatic attraction between oppositely charged positive and negative ions."><p>What is an ionic bond?</p><ol><li>A shared pair of electrons</li><li>Attraction between delocalised electrons and positive ions</li><li>Electrostatic attraction between oppositely charged ions</li><li>A weak force between molecules</li></ol></div>
-  <div class="q" data-type="mc" data-a="1" data-why="In solid NaCl the ions are held in fixed positions in the giant lattice and cannot move to carry electrical charge."><p>Why does solid sodium chloride not conduct electricity?</p><ol><li>It has no charged particles</li><li>Its ions are not free to move</li><li>Its electrons are not free to move</li><li>Its molecules are neutral</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="In solid NaCl the ions are held in fixed positions in the giant lattice and cannot move to carry electrical charge."><p>Why does solid sodium chloride not conduct electricity?</p><ol><li>It has no charged particles</li><li>Its ions are not free to move</li><li>Its electrons are not free to move</li><li>Its molecules are neutral</li></ol></div>
   <div class="q" data-type="mc" data-a="3" data-why="Carbonate is CO₃²⁻ (2−). Nitrate (NO₃⁻) and hydroxide (OH⁻) are 1−; ammonium (NH₄⁺) is 1+."><p>Which of these is a 2− ion?</p><ol><li>Nitrate</li><li>Hydroxide</li><li>Ammonium</li><li>Carbonate</li></ol></div>
 </div>
 

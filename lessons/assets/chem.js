@@ -893,19 +893,19 @@ C['carbon-trio'] = el => {
   ];
   const cardPad = deck ? '12px 14px 10px' : '10px';
   const bStyle = deck
-    ? 'font:700 26px/1.1 Barlow,Arial,sans-serif;padding:8px 16px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:8px 16px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
     : 'font:700 13.5px/1.15 Barlow,Arial,sans-serif;padding:5px 11px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
   el.innerHTML = `<div class="carb-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(${deck?260:200}px,1fr));gap:${deck?20:12}px;flex:1;min-height:0">${SPECS.map((sp,idx)=>`
     <div style="display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid #ded8ca;border-radius:14px;padding:${cardPad};min-height:0">
       <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:4px">
         <span style="font:900 ${deck?36:21}px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#111">${sp.title}</span>
-        <span style="font:800 ${deck?26:13}px/1 'Barlow',Arial,sans-serif;background:#eef2ff;color:#1e3a8a;padding:${deck?'5px 12px':'3px 8px'};border-radius:8px">${sp.badge}</span>
+        <span style="font:800 ${deck?28:13}px/1 'Barlow',Arial,sans-serif;background:#eef2ff;color:#1e3a8a;padding:${deck?'5px 12px':'3px 8px'};border-radius:8px">${sp.badge}</span>
       </div>
       <div class="carb-st" data-i="${idx}" style="flex:1;min-height:${deck?240:215}px;width:100%;cursor:grab;touch-action:none;user-select:none"></div>
-      <div class="carb-sub" data-i="${idx}" style="font:700 ${deck?26:13.5}px/1.2 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:4px">${sp.sub}</div>
+      <div class="carb-sub" data-i="${idx}" style="font:700 ${deck?28:13.5}px/1.2 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:4px">${sp.sub}</div>
     </div>`).join('')}</div>
     <div style="display:flex;flex-wrap:wrap;gap:${deck?12:8}px;align-items:center;justify-content:center;flex:none;margin-top:4px">
-      <span style="font:700 ${deck?26:13.5}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag to rotate</span>
+      <span style="font:700 ${deck?28:13.5}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag to rotate</span>
       <button type="button" class="carb-gridbtn" style="${bStyle}">Infinite context: OFF</button>
       <button type="button" class="carb-slide" style="${bStyle}">⇄ Slide graphite layers</button>
       <button type="button" class="carb-spin" style="${bStyle}">↻ Spin all</button>
@@ -1160,7 +1160,7 @@ C['particles'] = el => {
 C['diffusion-tube'] = el => {
   const deck=isDeck(el), W=deck?900:760, H=deck?190:210;
   const tube=deck ? {x0:70,x1:830,y0:60,y1:130} : {x0:60,x1:700,y0:68,y1:142};
-  const bs = deck?'font-size:26px;padding:6px 14px;border-width:4px':'';
+  const bs = deck?'font-size:28px;padding:6px 14px;border-width:4px':'';
   el.insertAdjacentHTML('beforeend', `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center"><button type="button" class="btn go" style="${bs}">▶ Start</button><button type="button" class="btn rs" style="${bs}">Reset</button><span style="display:inline-flex;gap:4px;margin-left:4px">${[['cold','Cold',0.55],['room','Room',1.0],['warm','Warm',1.65]].map(([k,lbl])=>`<button type="button" class="btn tmp${k==='room'?' on':''}" data-t="${k}" style="${bs}">${lbl}</button>`).join('')}</span><span class="msg" style="font-weight:700;color:var(--acc);${deck?'font-size:30px':'font-size:14.5px;flex:1 1 200px'}"></span></div>`);
   const cv=canvasFor(el,W,H), ctx=cv.getContext('2d');
   cv.style.border=deck?'5px solid #111':'2px solid #111';
@@ -1682,17 +1682,17 @@ C['heat-state'] = el => {
         <div class="hs-cap" style="padding:${deck?'8px 12px':'7px 10px'};border-radius:7px;border-left:5px solid #155a9c;background:#eef5fc;font-size:${deck?28:13.5}px;line-height:1.25"></div>
       </div>`;
 
-  const popFs = deck ? '22px' : '12.5px';
+  const popFs = deck ? '28px' : '12.5px';
   el.innerHTML = `${topBarHtml}
     <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?14:12}px;flex:1;min-height:0;align-items:stretch">
       <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;min-height:0">
         <div style="position:relative;border:${deck?3:2}px solid #111;border-radius:9px;overflow:hidden;background:#f8f7f3;flex:1;min-height:0;display:flex">
           <canvas class="hs-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:540/405'}"></canvas>
-          <button type="button" class="hs-gear" title="Particle count & size settings" aria-label="Particle count and size settings" style="position:absolute;top:6px;right:6px;z-index:5;width:${deck?38:26}px;height:${deck?38:26}px;border-radius:6px;border:1.5px solid rgba(15,23,42,.25);background:rgba(255,255,255,.78);color:#334155;font-size:${deck?22:14}px;line-height:1;cursor:pointer;opacity:.52;transition:opacity .15s">⚙</button>
-          <div class="hs-pop" style="display:none;position:absolute;top:${deck?48:36}px;right:6px;z-index:6;width:${deck?310:226}px;background:rgba(255,255,255,.97);border:2px solid #111;border-radius:9px;padding:${deck?'12px 14px':'9px 11px'};box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:${popFs};color:#111;flex-direction:column;gap:${deck?9:7}px">
+          <button type="button" class="hs-gear" title="Particle count & size settings" aria-label="Particle count and size settings" style="position:absolute;top:6px;right:6px;z-index:5;width:${deck?42:26}px;height:${deck?42:26}px;border-radius:6px;border:1.5px solid rgba(15,23,42,.25);background:rgba(255,255,255,.78);color:#334155;font-size:${deck?28:14}px;line-height:1;cursor:pointer;opacity:.52;transition:opacity .15s">⚙</button>
+          <div class="hs-pop" style="display:none;position:absolute;top:${deck?52:36}px;right:6px;z-index:6;width:${deck?360:226}px;background:rgba(255,255,255,.97);border:2px solid #111;border-radius:9px;padding:${deck?'12px 14px':'9px 11px'};box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:${popFs};color:#111;flex-direction:column;gap:${deck?9:7}px">
             <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800">
               <span>Atoms &amp; size</span>
-              <span class="hs-fps" style="font-family:ui-monospace,Consolas,monospace;font-size:${deck?18:11.5}px;padding:1px 6px;border-radius:4px;background:#dcfce7;color:#14532d">60 FPS</span>
+              <span class="hs-fps" style="font-family:ui-monospace,Consolas,monospace;font-size:${deck?28:11.5}px;padding:1px 6px;border-radius:4px;background:#dcfce7;color:#14532d">60 FPS</span>
             </div>
             <label style="display:flex;flex-direction:column;gap:2px;font-weight:700">
               <span style="display:flex;justify-content:space-between"><span>Atoms</span><b class="hs-nv" style="color:#155a9c">32</b></span>
@@ -1702,7 +1702,7 @@ C['heat-state'] = el => {
               <span style="display:flex;justify-content:space-between"><span>Atom radius</span><b class="hs-rv" style="color:#155a9c">10.5 px</b></span>
               <input class="hs-rr" type="range" min="3.5" max="18" step="0.5" value="10.5" style="width:100%;accent-color:#155a9c;cursor:pointer">
             </label>
-            <button type="button" class="hs-drst" style="font:700 ${deck?18:12}px/1 Barlow,Arial,sans-serif;padding:${deck?'7px 10px':'5px 8px'};border:1.5px solid #888;border-radius:6px;background:#f8f7f3;color:#111;cursor:pointer">Reset defaults (32 · 10.5 px)</button>
+            <button type="button" class="hs-drst" style="font:700 ${deck?28:12}px/1 Barlow,Arial,sans-serif;padding:${deck?'7px 10px':'5px 8px'};border:1.5px solid #888;border-radius:6px;background:#f8f7f3;color:#111;cursor:pointer">Reset defaults (32 · 10.5 px)</button>
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:${deck?8:6}px">
@@ -2365,7 +2365,7 @@ C['state-predictor'] = el => {
       <text x="${X(m)}" y="82" text-anchor="middle" font-size="12">${m} °C</text><text x="${X(b)}" y="82" text-anchor="middle" font-size="12">${b} °C</text>
       <path d="M${X(t)} 20 l-7 -12 h14z" fill="#8c0013"/><line x1="${X(t)}" x2="${X(t)}" y1="20" y2="70" stroke="#8c0013" stroke-width="3"/><text x="${X(t)}" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#8c0013">${t} °C</text></svg>
       <div style="font-weight:700;margin-top:6px">At ${t} °C it is a <span style="color:var(--acc)">${st}</span>${at}.</div>
-      <div style="font-size:${deck?'26px':'14px'};color:#555;margin-top:4px">Below the melting point → solid · between the melting and boiling points → liquid · above the boiling point → gas.</div>`; };
+      <div style="font-size:${deck?'28px':'14px'};color:#555;margin-top:4px">Below the melting point → solid · between the melting and boiling points → liquid · above the boiling point → gas.</div>`; };
   $$('.sb',el).forEach(b=>b.onclick=()=>{ const x=SUBST[+b.dataset.i]; mp.value=x[1]; bp.value=x[2]; $$('.sb',el).forEach(y=>y.classList.toggle('on',y===b)); draw(); });
   [mp,bp,tt].forEach(i=>i.oninput=draw); $$('.sb',el)[2].click();
 };
@@ -2373,7 +2373,7 @@ C['state-predictor'] = el => {
 /* ---- 1a: bromine diffusing into air ---- */
 C['bromine-jar'] = el => {
   const W=300,H=420,deck=isDeck(el),r=6,mid=H/2;
-  const bs=deck?'font-size:26px;padding:6px 14px;border-width:4px':'';
+  const bs=deck?'font-size:28px;padding:6px 14px;border-width:4px':'';
   el.insertAdjacentHTML('beforeend',`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center"><button type="button" class="btn go" style="${bs}">Remove the divider</button><button type="button" class="btn rs" style="${bs}">Reset</button><span style="display:inline-flex;gap:4px">${[['cold','Cold'],['room','Room'],['warm','Warm']].map(([k,lbl])=>`<button type="button" class="btn tmp${k==='room'?' on':''}" data-t="${k}" style="${bs}">${lbl}</button>`).join('')}</span></div>`);
   const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111'; cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block'; if(!deck){cv.style.maxWidth='220px';cv.style.margin='0 auto';cv.style.display='block';}
   const TM = { cold: 0.52, room: 1.0, warm: 1.7 };
@@ -2431,7 +2431,7 @@ C['conduct-test'] = el => {
   let cur = el.dataset.default || list[0];
   el.classList.add('nonav');
   el.style.cssText += 'display:flex;flex-direction:column;gap:'+(deck?'12px':'8px')+';width:100%;height:100%';
-  const bStyle = deck ? 'font:700 22px/1.15 Barlow,Arial,sans-serif;padding:8px 14px;border:3px solid #111;border-radius:10px;cursor:pointer' : 'font:700 14px/1.2 Barlow,Arial,sans-serif;padding:5px 10px;border:2px solid #111;border-radius:8px;cursor:pointer';
+  const bStyle = deck ? 'font:700 28px/1.15 Barlow,Arial,sans-serif;padding:8px 14px;border:3px solid #111;border-radius:10px;cursor:pointer' : 'font:700 14px/1.2 Barlow,Arial,sans-serif;padding:5px 10px;border:2px solid #111;border-radius:8px;cursor:pointer';
   el.innerHTML = `<div class="ct-bar" style="display:flex;flex-wrap:wrap;gap:${deck?8:6}px;justify-content:center">${list.map(k => `<button type="button" data-k="${k}" style="${bStyle}">${COND_SUB[k].label}</button>`).join('')}</div><div class="ct-svg" style="flex:1;min-height:0"></div>`;
   const uid = 'ct' + Math.floor(Math.random()*1e6);
   const draw = () => {

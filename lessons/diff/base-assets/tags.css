@@ -1,6 +1,6 @@
 /* Slide tags for every lesson — drafts AND frozen versions link this file, so changing the look here changes it everywhere.
    Markup: <i class="stag da"></i> or <i class="stag beyond"></i> as the first thing inside a slide <section class="ps">.
-   Kept outside /interactive/lessons/assets/ on purpose: freeze.py snapshots that folder, but not this file. */
+   Kept outside /lessons/assets/ on purpose: freeze.py snapshots that folder, but not this file. */
 
 .ps .stag{display:block;position:absolute;top:30px;right:80px;z-index:3;font:900 26px/1 'Barlow',Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:9px 18px;border:3.5px solid currentColor;border-radius:8px;background:#fff;font-style:normal;white-space:nowrap}
 .ps .stag.da{color:#1565c0}

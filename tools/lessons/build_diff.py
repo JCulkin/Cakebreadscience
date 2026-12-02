@@ -358,6 +358,7 @@ def snapshot_base_assets(base_ref: str) -> dict[str, bool]:
         "tags.css": "lessons/tags.css",
         "chem.js": "lessons/assets/chem.js",
         "bio.js": "lessons/assets/bio.js",
+        "phys.js": "lessons/assets/phys.js",
     }
     for name, rel in asset_map.items():
         old_txt = git_show(base_ref, rel)
@@ -387,7 +388,14 @@ def main() -> int:
     old_bio_js = git_show(args.base, "lessons/assets/bio.js")
     cur_bio_p = ROOT / "lessons/assets/bio.js"
     cur_bio_js = cur_bio_p.read_text(encoding="utf-8", errors="replace") if cur_bio_p.exists() else None
-    chem_comps_changed = changed_chem_components(old_chem_js, cur_chem_js) | changed_chem_components(old_bio_js, cur_bio_js)
+    old_phys_js = git_show(args.base, "lessons/assets/phys.js")
+    cur_phys_p = ROOT / "lessons/assets/phys.js"
+    cur_phys_js = cur_phys_p.read_text(encoding="utf-8", errors="replace") if cur_phys_p.exists() else None
+    chem_comps_changed = (
+        changed_chem_components(old_chem_js, cur_chem_js)
+        | changed_chem_components(old_bio_js, cur_bio_js)
+        | changed_chem_components(old_phys_js, cur_phys_js)
+    )
 
     manifest = json.loads((LESSONS_DIR / "lessons.json").read_text(encoding="utf-8"))
     lessons_out = []
@@ -449,9 +457,11 @@ def main() -> int:
                         before_label = f"approved v{latest_v}"
                         v_chem = v_dir / v_assets_name / "chem.js"
                         v_bio = v_dir / v_assets_name / "bio.js"
+                        v_phys = v_dir / v_assets_name / "phys.js"
                         c_chg = changed_chem_components(v_chem.read_text(encoding="utf-8", errors="replace"), cur_chem_js) if v_chem.exists() else set()
                         b_chg = changed_chem_components(v_bio.read_text(encoding="utf-8", errors="replace"), cur_bio_js) if v_bio.exists() else set()
-                        lesson_chem_changed = c_chg | b_chg
+                        p_chg = changed_chem_components(v_phys.read_text(encoding="utf-8", errors="replace"), cur_phys_js) if v_phys.exists() else set()
+                        lesson_chem_changed = c_chg | b_chg | p_chg
 
                 if old_html is None:
                     old_html = git_show(args.base, rel_deck)

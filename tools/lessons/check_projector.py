@@ -135,7 +135,7 @@ body{{margin:0;width:1600px;height:900px;overflow:hidden}}
       var t=(n.nodeValue||'').trim();
       if(!t) continue;
       var el=n.parentElement;
-      if(!el || el.closest('svg,.num,.hint,.stag,.sico,script,style')) continue;
+      if(!el || el.closest('svg,.num,.hint,.stag,.sico,.credit,.mol-credit,.rcr,script,style')) continue;
       if(el.tagName==='SUB'||el.tagName==='SUP') el=el.parentElement;
       var cs=getComputedStyle(el);
       if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)===0) continue;
