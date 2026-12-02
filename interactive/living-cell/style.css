@@ -31,6 +31,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#07121b;color:#f1f5f
 .pill-btn:hover{background:rgba(255,255,255,.15);color:#fff}
 .pill-btn.on{background:#16a34a;border-color:#4ade80;color:#fff}
 .pill-btn.lvl.on{background:#0284c7;border-color:#38bdf8;color:#fff}
+.pill-btn.lvl.deep.on{background:#7c3aed;border-color:#c084fc;color:#fff}
 .pill-btn.light-btn{background:#d97706;border-color:#fbbf24;color:#fff}
 .pill-btn.light-btn.dark{background:#334155;border-color:#64748b;color:#cbd5e1}
 

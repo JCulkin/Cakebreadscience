@@ -30,7 +30,7 @@
       "mobileReady": true,
       "touchReady": true,
       "issues": [],
-      "summary": "Full-bleed zoomable, panning moving model of Animal, Plant (with Light ON/OFF), Fungus (Yeast), and Bacterium cells with KS3 vs IGCSE complexity toggle, live organelle reactions (mitochondria respiration -> ATP, chloroplasts photosynthesis, ribosomes protein synthesis, active transport pumps), and a 30–2,500 molecule density slider with live FPS readout."
+      "summary": "Full-bleed zoomable, panning moving model of Animal, Plant (with Light ON/OFF), Fungus (Yeast), and Bacterium cells with 3 detail tiers (KS3, IGCSE, and Deep Dive with full phospholipid bilayer, Rough ER, Golgi apparatus & cytoskeleton), exact selective membrane permeability (starch blocked outside, cytoplasmic molecules contained inside, water via channels, ions via ATP pumps, O2/CO2 direct diffusion), live organelle reactions, and a 30–2,500 molecule density slider with live FPS readout."
     },
     {
       "id": "food-webs",
