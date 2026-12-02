@@ -557,10 +557,12 @@ def main() -> int:
                     if not latest_v or (m_after and m_after.group(1) >= latest_v):
                         ckpt_valid = True
                         old_html = ckpt_txt
-                        before_base_url = f"/lessons/{sid}/{code}/draft/"
-                        before_assets_url = "/lessons/assets/"
+                        before_base_url = f"/lessons/{sid}/{code}/v{latest_v}/" if latest_v else f"/lessons/{sid}/{code}/draft/"
+                        v_dir_ck = (ROOT / "lessons" / sid / code / f"v{latest_v}") if latest_v else None
+                        v_aname_ck = "_assets" if (v_dir_ck and (v_dir_ck / "_assets").exists()) else "assets"
+                        before_assets_url = f"/lessons/{sid}/{code}/v{latest_v}/{v_aname_ck}/" if (v_dir_ck and (v_dir_ck / v_aname_ck / "lesson.css").exists()) else "/lessons/assets/"
                         before_tags_url = "/lessons/tags.css"
-                        before_label = "previous review"
+                        before_label = f"approved v{latest_v} + checkpoint" if latest_v else "previous review"
                         lesson_chem_changed = set()
                     else:
                         print(f"  [WARN] Ignoring stale checkpoint {ckpt_file.name} (older than approved v{latest_v})")
@@ -595,6 +597,12 @@ def main() -> int:
                         scss_diff = v_scss.exists() and v_scss.read_text(encoding="utf-8", errors="replace") != cur_study_css
                     else:
                         ljs_diff = lcss_diff = ecss_diff = sjs_diff = scss_diff = False
+                elif ckpt_valid:
+                    ljs_diff = lcss_diff = ecss_diff = False
+                    v_dir_s = (ROOT / "lessons" / sid / code / f"v{latest_v}") if latest_v else None
+                    v_an_s = "_assets" if (v_dir_s and (v_dir_s / "_assets").exists()) else "assets"
+                    sjs_diff = bool(v_dir_s and (v_dir_s / v_an_s / "study.js").exists() and (v_dir_s / v_an_s / "study.js").read_text(encoding="utf-8", errors="replace") != cur_study_js)
+                    scss_diff = bool(v_dir_s and (v_dir_s / v_an_s / "study.css").exists() and (v_dir_s / v_an_s / "study.css").read_text(encoding="utf-8", errors="replace") != cur_study_css)
                 else:
                     ljs_diff = asset_changed.get("lesson.js", False)
                     lcss_diff = asset_changed.get("lesson.css", False)

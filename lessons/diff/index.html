@@ -114,6 +114,14 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
 .empty-pane{padding:32px;text-align:center;color:#999;max-width:380px}
 .empty-pane b{display:block;font:900 26px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#ddd;margin-bottom:8px;letter-spacing:.5px}
 .empty-pane p{font-size:15px;line-height:1.4}
+.tnote-bar{flex:none;background:#1c1917;border-top:2px solid #f59e0b;color:#fafaf9;padding:8px 14px;font:400 13.5px/1.45 'Barlow',sans-serif;max-height:185px;overflow-y:auto}
+.tnote-bar[hidden]{display:none}
+.tnote-bar summary{cursor:pointer;font:800 13px/1.2 'Barlow',sans-serif;color:#fbbf24;user-select:none}
+.tnote-bar .tnote-body{margin-top:6px;color:#e7e5e4}
+.tnote-bar h4{margin:6px 0 3px;font:800 13px/1.2 'Barlow',sans-serif;color:#fde68a;text-transform:uppercase}
+.tnote-bar ul{margin:2px 0 4px;padding-left:18px}
+.tnote-bar li{margin:2px 0}
+.tnote-bar code{background:#292524;color:#fde047;padding:1px 5px;border-radius:4px;font-weight:700}
 
 .kbdbar{background:#111;border-top:1px solid #2b2b2b;padding:5px 14px;font:600 12px/1 'Barlow',sans-serif;color:#888;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;flex:none}
 .kbdbar kbd{background:#262626;border:1px solid #444;border-radius:3px;padding:1px 5px;color:#ddd;font-family:inherit}
@@ -181,6 +189,7 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
         <span class="stitle" id="afterTitle"></span>
       </div>
       <div class="framewrap" id="afterWrap"></div>
+      <details class="tnote-bar" id="afterTNote" open hidden><summary>🔒 Admin-only Teacher Note attached to this slide (press N when presenting — hidden from students)</summary><div class="tnote-body" id="afterTNoteBody"></div></details>
     </div>
   </div>
   <div class="kbdbar">
@@ -484,6 +493,16 @@ window.addEventListener('load', function(){
       'Slide removed / merged',
       'This slide was removed or folded into another slide in the staging draft.'
     );
+    const tnWrap = document.getElementById('afterTNote');
+    const tnBody = document.getElementById('afterTNoteBody');
+    const tnMatch = s.newHtml && s.newHtml.match(/<aside\b[^>]*class=["'][^"']*\bt-note\b[^"']*["'][^>]*>([\s\S]*?)<\/aside>/i);
+    if (tnMatch) {
+      tnWrap.hidden = false;
+      tnBody.innerHTML = tnMatch[1];
+    } else {
+      tnWrap.hidden = true;
+      tnBody.innerHTML = '';
+    }
   }
 
   function openAllNew(subjFilter) {

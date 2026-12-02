@@ -8,9 +8,41 @@ const L = window.Lesson = window.Lesson || {};
 L.comps = L.comps || {};
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const body = document.body;
+if (!body.dataset.topic) {
+  const m = location.pathname.match(/\/lessons\/(biology|chemistry|physics)\/([^/]+)\//i);
+  if (m) body.dataset.topic = m[1].toLowerCase() + '/' + m[2];
+}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtDate = d => { if(!d) return ''; const [y,m,dd]=d.split('-'); return `${+dd} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}`; };
 L.initComps = function(root){ $$('[data-comp]', root).forEach(el => { if(el._inited) return; if(root === document && el.closest('#deck-src')) return; const f = L.comps[el.dataset.comp]; if(f){ el._inited = true; try{ f(el); }catch(e){ console.error(e); el.textContent = 'Component error: '+e.message; } } }); };
+
+/* ---------- generic true/false & lightbox gallery (shared across B/C/P so Physics/Chemistry never need bio.js) ---------- */
+if (!L.comps.tf) L.comps.tf = el => {
+  const items = $$('.tfi', el).map(d => ({q:d.innerHTML, a:d.dataset.a==='t', why:d.dataset.why||''}));
+  if (el.closest('#stage')) {
+    el.innerHTML = `<ol class="tfdeck" start="${el.dataset.start||1}">${items.map((it,i)=>`<li><span>${it.q}</span><b class="tfans ${it.a?'t':'f'}" data-s="${i+1}">${it.a?'✔ True':'✘ False'}</b></li>`).join('')}</ol>`;
+    return;
+  }
+  let got = 0, done = 0;
+  el.classList.add('tfbox');
+  el.innerHTML = items.map((it,i)=>`<div class="tfrow"><div class="tfq">${i+1}. ${it.q}</div><div class="tfb"><button type="button" class="btn t">True</button><button type="button" class="btn f">False</button></div><div class="tffb"></div></div>`).join('') + `<div class="tfscore"></div>`;
+  $$('.tfrow', el).forEach((r,i) => $$('button', r).forEach(b => b.onclick = () => {
+    if(r.dataset.done) return; r.dataset.done = 1; done++;
+    const ok = b.classList.contains('t') === items[i].a; if(ok) got++;
+    b.classList.add(ok ? 'right' : 'wrong');
+    $('.tffb', r).innerHTML = `<b style="color:${ok?'var(--green)':'var(--acc2)'}">${ok?'Correct':'Not quite'}: ${items[i].a?'True':'False'}.</b> ${items[i].why}`;
+    $('.tfscore', el).textContent = `${got} / ${done} correct`;
+  }));
+};
+if (!L.comps.gallery) L.comps.gallery = el => {
+  el.classList.add('gal');
+  $$('figure', el).forEach(f => f.addEventListener('click', () => {
+    const img = $('img', f), cap = $('figcaption', f);
+    const box = document.createElement('div'); box.className = 'lightbox';
+    box.innerHTML = `<img src="${img.src}" alt="${img.alt}"><div>${cap ? cap.innerHTML : ''}</div>`;
+    box.onclick = () => box.remove(); document.body.appendChild(box);
+  }));
+};
 
 /* ---------- rolodex: a stack of examples per column; click the card, ▲▼ or scroll to flip (22 Nov) ---------- */
 L.comps.rolodex = el => {
@@ -54,6 +86,35 @@ L.comps.dq = el => {
     $('.dq-new', el).onclick = () => { el.classList.remove('done'); draw(); };
   };
   draw(el.dataset.seed ? +el.dataset.seed : undefined);
+};
+
+/* ---------- live same-origin interactive lab embed (strips page chrome so /interactive/* renders natively inside a slide) ---------- */
+L.comps['lab-embed'] = el => {
+  const rawSrc = el.dataset.src; if (!rawSrc) return;
+  const src = rawSrc.includes('embed=') ? rawSrc : (rawSrc + (rawSrc.includes('?') ? '&' : '?') + 'embed=1');
+  const zoom = parseFloat(el.dataset.zoom || '1');
+  el.classList.add('nonav');
+  el.style.cssText += ';width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative';
+  const ifr = document.createElement('iframe');
+  ifr.src = src;
+  ifr.title = el.dataset.title || 'Interactive simulation';
+  ifr.style.cssText = 'width:100%;height:100%;border:0;border-radius:14px;background:transparent;display:block;flex:1;min-height:0';
+  ifr.addEventListener('load', () => {
+    try {
+      const doc = ifr.contentDocument; if (!doc || !doc.head) return;
+      const st = doc.createElement('style');
+      st.textContent = `
+        header, .stripes, main > h1, main > .lede, main > .spec-row, .q-card, #cbs-home-link { display: none !important; }
+        html, body { background: transparent !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; height: 100% !important; }
+        ${zoom !== 1 ? `body { zoom: ${zoom}; }` : ''}
+        main.wrap { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; height: 100% !important; display: flex !important; flex-direction: column !important; }
+      `;
+      doc.head.appendChild(st);
+      setTimeout(() => { try { ifr.contentWindow.dispatchEvent(new Event('resize')); } catch(e){} }, 60);
+    } catch (e) {}
+  });
+  el.innerHTML = '';
+  el.appendChild(ifr);
 };
 
 /* ---------- "practise these points" links, built from the spec chips on the page ---------- */
@@ -137,7 +198,8 @@ function deck(){
   });
   const root = document.createElement('div'); root.id = 'deck';
   root.innerHTML = `<div id="stageWrap"><div id="stage"></div></div>
-   <div class="dbar"><button class="v2only" id="dPrevS" title="Previous slide (Shift+←)">⏮ Slide</button><button id="dPrev" title="Back one step (←)">‹ Back</button><span id="dCount"></span><button id="dNext" title="Next step or slide (→, space, click)">Next ›</button><button class="v2only" id="dNextS" title="Next slide, fully revealed (Shift+→)">Next slide ⏭</button><button class="v2only" id="dAll" title="All slides (G)">▦ All slides</button><button id="dWarmup" title="5 quick recall questions from topics covered before">🔥 Warm-Up</button><button id="dBlack" title="Blank screen (B)">■ Blank</button><button id="dFull" title="F">⛶ Full screen</button><button id="dExit" title="Esc">✕ Exit</button></div>
+   <div class="dbar"><button class="v2only" id="dPrevS" title="Previous slide (Shift+←)">⏮ Slide</button><button id="dPrev" title="Back one step (←)">‹ Back</button><span id="dCount"></span><button id="dNext" title="Next step or slide (→, space, click)">Next ›</button><button class="v2only" id="dNextS" title="Next slide, fully revealed (Shift+→)">Next slide ⏭</button><button class="v2only" id="dAll" title="All slides (G)">▦ All slides</button><button id="dNote" title="Admin-only teacher note (N)">📝 Note</button><button id="dWarmup" title="5 quick recall questions from topics covered before">🔥 Warm-Up</button><button id="dBlack" title="Blank screen (B)">■ Blank</button><button id="dFull" title="F">⛶ Full screen</button><button id="dExit" title="Esc">✕ Exit</button></div>
+   <div id="tNoteBox" class="nonav" role="dialog" aria-label="Teacher note"><div class="tn-hd"><b>🔒 Teacher note (admin only)</b><button id="tNoteClose" type="button">✕</button></div><div id="tNoteBody"></div></div>
    <div id="black"></div><div id="overview"><div class="ovhead"><b>All slides</b><span>Click a slide to jump to it · Esc to close</span><button id="ovClose">✕ Close</button></div><div class="ovgrid"></div></div>`;
   document.body.appendChild(root);
   const stage = $('#stage');
@@ -156,7 +218,48 @@ function deck(){
     p.dispatchEvent(new CustomEvent('step', {detail:p.shown}));
   }
   let cur = 0;
-  function show(i){ cur = Math.max(0, Math.min(ps.length-1, i)); ps.forEach((p,j) => p.classList.toggle('cur', j===cur)); apply(ps[cur]); $('#dCount').textContent = (cur+1)+' / '+ps.length; ps[cur].dispatchEvent(new CustomEvent('shown')); }
+  /* Extract & detach admin-only teacher notes from slides so they never appear in slide DOM, overview clones, or projector audits */
+  ps.forEach(p => {
+    const tn = $('aside.t-note', p);
+    if(tn){ p._tnote = tn.innerHTML; tn.remove(); }
+  });
+  const noteBtn = $('#dNote'), noteBox = $('#tNoteBox'), noteBody = $('#tNoteBody');
+  function syncNote(){
+    const tn = ps[cur] && ps[cur]._tnote;
+    noteBtn.classList.toggle('has', !!tn);
+    if(tn && noteBox.classList.contains('on')) noteBody.innerHTML = tn;
+    else if(!tn){ noteBox.classList.remove('on'); noteBtn.classList.remove('on'); }
+  }
+  function toggleNote(){
+    if(!body.classList.contains('is-admin')) return;
+    const tn = ps[cur] && ps[cur]._tnote; if(!tn) return;
+    const open = !noteBox.classList.contains('on');
+    if(open) noteBody.innerHTML = tn;
+    noteBox.classList.toggle('on', open);
+    noteBtn.classList.toggle('on', open);
+  }
+  noteBtn.onclick = toggleNote;
+  $('#tNoteClose').onclick = () => { noteBox.classList.remove('on'); noteBtn.classList.remove('on'); };
+  /* Admin-only launcher briefing card (auto-collected from slide teacher notes) */
+  const noteSlides = ps.map((p, i) => ({ i, h: ($('h2,h1', p)?.textContent || `Slide ${i+1}`).trim(), tn: p._tnote })).filter(x => x.tn);
+  const lwrap = $('.launcher-wrap');
+  if(lwrap && noteSlides.length){
+    lwrap.insertAdjacentHTML('beforeend', `<details class="t-launch-notes"><summary>🔒 Teacher notes &amp; deeper explanations (${noteSlides.length} slide${noteSlides.length>1?'s':''} — admin only)</summary>${noteSlides.map(x => `<div class="tn-slide"><div class="tn-slide-h">Slide ${x.i+1} · ${esc(x.h)}</div>${x.tn}</div>`).join('')}</details>`);
+  }
+  (function watchAdmin(){
+    const sp0 = new URLSearchParams(location.search);
+    const localPreview = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') && sp0.get('admin') === '1';
+    if(localPreview){ body.classList.add('is-admin'); return; }
+    const bind = () => {
+      if(window.CBSAuth && typeof CBSAuth.onStatus === 'function'){
+        CBSAuth.onStatus(s => body.classList.toggle('is-admin', !!(s && s.reason === 'admin')));
+        return true;
+      }
+      return false;
+    };
+    if(!bind()){ let tries = 0; const iv = setInterval(() => { if(bind() || ++tries > 40) clearInterval(iv); }, 250); }
+  })();
+  function show(i){ cur = Math.max(0, Math.min(ps.length-1, i)); ps.forEach((p,j) => p.classList.toggle('cur', j===cur)); apply(ps[cur]); $('#dCount').textContent = (cur+1)+' / '+ps.length; syncNote(); ps[cur].dispatchEvent(new CustomEvent('shown')); }
   function next(){ const p = ps[cur]; if(p.shown < p.max){ p.shown++; apply(p); } else show(cur+1); }
   function prev(){ const p = ps[cur]; if(p.shown > 0){ p.shown--; apply(p); } else show(cur-1); }
   function nextSlide(){ if(cur < ps.length-1){ ps[cur+1].shown = ps[cur+1].max; show(cur+1); } }
@@ -214,7 +317,8 @@ function deck(){
     else if(v2 && (e.key==='g'||e.key==='G')){ e.preventDefault(); overview(); }
     else if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); next(); }
     else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); prev(); }
-    else if(e.key==='Escape') exit();
+    else if(e.key==='Escape'){ if(noteBox.classList.contains('on')){ noteBox.classList.remove('on'); noteBtn.classList.remove('on'); } else exit(); }
+    else if(e.key==='n'||e.key==='N') toggleNote();
     else if(e.key==='f'||e.key==='F') full();
     else if(e.key==='b'||e.key==='B'||e.key==='.') blk.classList.toggle('on');
     else if(e.key==='Home') show(0); else if(e.key==='End') show(ps.length-1);
@@ -295,6 +399,13 @@ function matchBg(){
   });
 }
 
-function init(){ header(); newer(); const wrap = document.querySelector('.wrap'); if(wrap) L.initComps(wrap); questions(); practise(); deck(); matchBg(); }
+function init(){
+  header(); newer();
+  const wrap = document.querySelector('.wrap'); if(wrap) L.initComps(wrap);
+  questions(); practise(); deck(); matchBg();
+  const lp = $('#launchPresent'), lo = $('#launchOverview');
+  if(lp && L.deck) lp.onclick = () => L.deck.enter();
+  if(lo && L.deck) lo.onclick = () => { L.deck.enter(); L.deck.overview(); };
+}
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

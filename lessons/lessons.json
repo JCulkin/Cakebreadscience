@@ -14,10 +14,10 @@
               "code": "1a",
               "title": "Characteristics of living organisms",
               "spec": "1.1",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-01"
+                "2026-12-02"
               ],
               "split": true,
               "studentStatus": "draft"
@@ -56,10 +56,10 @@
               "code": "2b",
               "title": "Cell structure",
               "spec": "2.2–2.4",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-11-30"
+                "2026-12-02"
               ],
               "split": true,
               "studentStatus": "draft"
