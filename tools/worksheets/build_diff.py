@@ -27,7 +27,6 @@ SUBJECTS = [
     ("chemistry", "Chemistry"),
     ("physics", "Physics"),
     ("maths", "Maths"),
-    ("cross-curricular", "Cross-curricular"),
 ]
 BOOKLET_SUBJS = ("biology", "chemistry", "physics")
 

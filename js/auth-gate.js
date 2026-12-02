@@ -41,7 +41,7 @@
     '/', '/404.html', '/test.html', '/recipes.html', '/recipes', '/how-to-use/', '/how-to-use/science-of-learning.html', '/research/',
     '/lessons/',
     '/printables/', '/printables/worksheets/', '/printables/worksheets/science.html', '/printables/worksheets/maths.html',
-    '/printables/worksheets/cross-curricular.html', '/printables/worksheets/archive.html',
+    '/printables/worksheets/archive.html',
     '/printables/booklets/',
     '/specifications/', '/specifications/science.html', '/specifications/maths.html',
     '/breadventure/', '/breadventure/adventurer-home.html'
