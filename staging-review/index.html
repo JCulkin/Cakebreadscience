@@ -254,8 +254,9 @@ body.sg-viewing #sgModal{display:flex}
   const SHOWCASES = (SD && SD.showcases) || [];
   const OTHER_ITEMS = (SD && SD.items) || [];
 
-  const decksToReview = ALL_LESSONS.filter(l => l.status !== 'checked');
-  const decksChecked = ALL_LESSONS.filter(l => l.status === 'checked');
+  const DECK_DIFF_IDS = new Set(DECKS.map(d => d.id));
+  const decksToReview = ALL_LESSONS.filter(l => l.status !== 'checked' || DECK_DIFF_IDS.has(l.id));
+  const decksChecked = ALL_LESSONS.filter(l => l.status === 'checked' && !DECK_DIFF_IDS.has(l.id));
   const guidesToReview = ALL_LESSONS.filter(l => l.split && l.studentStatus !== 'checked');
   const guidesChecked = ALL_LESSONS.filter(l => l.split && l.studentStatus === 'checked');
   const printablesToReview = SHEETS.filter(s => s.underReview || !s.checked);
