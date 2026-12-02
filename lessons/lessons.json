@@ -17,10 +17,10 @@
               "status": "checked",
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-02"
+                "2026-12-02b"
               ],
               "split": true,
-              "studentStatus": "draft"
+              "studentStatus": "checked"
             },
             {
               "code": "1b",
@@ -29,10 +29,10 @@
               "status": "checked",
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-02"
+                "2026-12-02b"
               ],
               "split": true,
-              "studentStatus": "draft"
+              "studentStatus": "checked"
             }
           ]
         },
