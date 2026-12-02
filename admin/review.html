@@ -480,12 +480,8 @@ async function loadLessons(onProgress) {
   }));
   return out;
 }
-/* an item needs review when its status is not checked, or (for decks) draftUpdated is newer than the last frozen version */
-const lNeeds = L => {
-  if (L.status !== 'checked') return true;
-  if (L.kind === 'deck') return !L.versions.length || (L.draftUpdated && L.draftUpdated > L.versions[L.versions.length - 1]);
-  return false;
-};
+/* an item needs review when its own half (status for Class Slides, studentStatus for Revision Notes) is not checked */
+const lNeeds = L => L.status !== 'checked';
 function lSt(L) {
   if (!lNeeds(L)) return 'checked';
   const r = RV.recs.l[REVIEW.key(lkey(L.subj, L.code, L.kind))];

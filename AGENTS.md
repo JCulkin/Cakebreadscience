@@ -62,7 +62,7 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
 - `/js/spec.js` (verbatim spec; keys `B2.27`, `C1.46`, `P3.5`; sub-topics `B2e`, `C1a`, `P8b`; Topic 0 / physics `(a)` = units/skills; Maths not in `spec.js`). Shared libraries live ONCE in `/js/` (`spec.js`, `diagrams.js`, `cells.js`, `diagq.js`, `cbs-ui.js`, `exam-traps.js`).
 - Single Award: `/js/course.js` (`CBSCourse`: `SA`, `SA_TEXT`, `DA_ONLY`), set by admin in `users/{uid}.course = 'SA'`. Load right after `/js/diagq.js` on student pages; static text supports `data-course-sa="…"`.
 - Spec chips link to `/specifications/<subject>.html#B2.27`. Key words: `/js/key-words.js` (`KEYWORDS['B2.11'] = [[word, meaning, 'DA'?], …]`).
-- Deep links: `/quiz/practice.html` & `/breadventure/adventurer-mission.html` (`?point=|?sub=|?subs=…&n=15`), `/Flashcards/` (`?spec=|?sub=|?subs=…&t=…`), `/work/?id=…`, `/guide/?id=…`, `/admin/review.html#questions|#worksheets|#lessons|#keywords`.
+- Deep links: `/quiz/practice.html` & `/breadventure/adventurer-mission.html` (`?point=|?sub=|?subs=…&n=15`), `/Flashcards/` (`?spec=|?sub=|?subs=…&t=…`), `/work/?id=…`, `/guide/?id=…`, `/admin/review.html#questions|#worksheets|#lessons|#keywords|#flashcards`.
 
 ## Firebase (`elevenstudents-76f31`, compat SDK 9.22.2)
 - Config `/js/firebase-config.js`; admins `/js/admin-config.js`. Google sign-in only.
@@ -76,6 +76,7 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
 
 ## Repo map & `.agents/rules/` index
 - `index.html` · `today/` · `specifications/` · `lessons/` · `printables/` (`worksheets/`, `booklets/`) · `Flashcards/` · `quiz/` · `breadventure/` · `interactive/*` · `work/` · `guide/` · `admin/` · `js/` · `css/` · `firebase/` · `staging-review/` · `Elevenstudents/` (frozen archive) · `leaderboards/` · `play/` · `tools/` · `test.html`.
+- `research-and-design.md` — *(always_on)* pedagogy, Misconception→Hinge→Refutation, UI/print/game design & Staging Review scope.
 - `release.md` — merging `staging` → `main` (release chat only).
 - `questing.md` — Cakebread Questing engine, securing rules, Breadventure Land, script order, globals.
 - `question-bank.md` — questions, generators, diagram makers, difficulty levels, quality rules.

@@ -264,7 +264,7 @@ body.sg-viewing #sgModal{display:flex}
   const otherChecked = OTHER_ITEMS.filter(x => x.status === 'checked');
   const catPendingCount = CAT
     ? (CAT.standalone || []).filter(x => x.status === 'staging' || x.status === 'retire-candidate').length
-      + (CAT.widgets || []).filter(x => x.status && x.status !== 'live' && x.status !== 'checked').length
+      + (CAT.lessonWidgets || []).filter(x => x.status && x.status !== 'live' && x.status !== 'strong' && x.status !== 'checked').length
     : 0;
 
   /* Persistent local Flashcards Good / Bad + notes store */

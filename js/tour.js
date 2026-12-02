@@ -102,7 +102,7 @@
     if (path === '/quiz/practice.html') return 'practice';
     if (path === '/flashcards/') return 'flashcards';
     if (/^\/specifications\/(biology|chemistry|physics)\.html$/.test(path)) return 'tracker';
-    if (/^\/interactive\/lessons\//.test(path) && (document.querySelector('.study-nav, .snav, section.step') || document.querySelector('script[src*="study.js"]'))) return 'study';
+    if (/^\/lessons\/(biology|chemistry|physics)\//.test(path) && (document.querySelector('.study-nav, .snav, section.step') || document.querySelector('script[src*="study.js"]'))) return 'study';
     return null;
   }
 

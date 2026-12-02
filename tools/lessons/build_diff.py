@@ -261,7 +261,7 @@ def align_and_diff(old_slides: list[dict], new_slides: list[dict], changed_chem_
                         "oldNum": os["num"],
                         "newNum": ns["num"],
                         "title": ns["title"],
-                        "note": "Updated diagram renderer (chem.js)",
+                        "note": "Updated diagram renderer (chem.js / bio.js)",
                         "oldHtml": os["html"],
                         "newHtml": ns["html"],
                         "_sort": (ns["num"], 0),
@@ -384,7 +384,10 @@ def main() -> int:
     old_chem_js = git_show(args.base, "lessons/assets/chem.js")
     cur_chem_p = ROOT / "lessons/assets/chem.js"
     cur_chem_js = cur_chem_p.read_text(encoding="utf-8", errors="replace") if cur_chem_p.exists() else None
-    chem_comps_changed = changed_chem_components(old_chem_js, cur_chem_js)
+    old_bio_js = git_show(args.base, "lessons/assets/bio.js")
+    cur_bio_p = ROOT / "lessons/assets/bio.js"
+    cur_bio_js = cur_bio_p.read_text(encoding="utf-8", errors="replace") if cur_bio_p.exists() else None
+    chem_comps_changed = changed_chem_components(old_chem_js, cur_chem_js) | changed_chem_components(old_bio_js, cur_bio_js)
 
     manifest = json.loads((LESSONS_DIR / "lessons.json").read_text(encoding="utf-8"))
     lessons_out = []
@@ -445,8 +448,10 @@ def main() -> int:
                         before_tags_url = "/lessons/tags.css"
                         before_label = f"approved v{latest_v}"
                         v_chem = v_dir / v_assets_name / "chem.js"
-                        if v_chem.exists():
-                            lesson_chem_changed = changed_chem_components(v_chem.read_text(encoding="utf-8", errors="replace"), cur_chem_js)
+                        v_bio = v_dir / v_assets_name / "bio.js"
+                        c_chg = changed_chem_components(v_chem.read_text(encoding="utf-8", errors="replace"), cur_chem_js) if v_chem.exists() else set()
+                        b_chg = changed_chem_components(v_bio.read_text(encoding="utf-8", errors="replace"), cur_bio_js) if v_bio.exists() else set()
+                        lesson_chem_changed = c_chg | b_chg
 
                 if old_html is None:
                     old_html = git_show(args.base, rel_deck)

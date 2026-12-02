@@ -58,7 +58,7 @@ description: Breadventure Land (breadventure/) — the revision game, its engine
 ## Shell, levels and items — `adventurer-shell.js` (ADV), `adventurer-items.js`
 - Features unlock by level (`ADV.UNLOCKS`, `ADV.can(id)`): L1 clothes & single-hand items · L2 spells/mana, hats · L3 two-handed items · L4 shop, brews, weekly events ·
   L5 dungeons · L6 shield, helping · L7 fog, the Abandoned Mine → the Underworld. Common/Uncommon non-hat single-hand items, boss drops and Main Character items (the 3 weekly legendaries) have no level limit. Nothing owned is ever taken away.
-- Level from XP, capped at 2 + 1 per 5 secured points (4 on Single Award). Stats: Strength (Physics), Health (Biology), Magic (Chemistry) + per level + gear.
+- Level from XP: **Levels 1–5 uncapped** (early momentum); **Level 6+** graduated spec-point cap (`3` pts for Lv 6, `7` for Lv 7, then `+5`/level on Double Award; `2 / 5 / +4` on Single Award). Stats: Strength (Physics), Health (Biology), Magic (Chemistry) + per level + gear.
   Science affinity: Biology/Chemistry specialists hit matching-science monsters and bosses as hard as Strength; Magic also boosts Patch Up (+1 per 5 Magic) and overnight mana regen (+1 + floor(mag/10) a night).
 - Items (94): `slot` head/top/bottom/shoes/hand, `side`, `two` (two-handed), `r` rarity (**Common · Uncommon · Rare · Lowkey Iconic · Mythic**;
   weekly science items are **Main Character** items), `lv`, `s` science, `str/hp/mag`, `fx` ability, `from`, `d` joke, `dark` (cursed chests).

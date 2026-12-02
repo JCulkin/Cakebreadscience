@@ -148,7 +148,10 @@ def freeze(topic, date, deck_only=False, notes_only=False):
         if not is_prev:
             for f in used:
                 s = s.replace(ASSET_URL + f, '_assets/' + f)
-            s = re.sub(r'data-status="draft"', f'data-status="checked" data-version="{date}" data-topic="{topic}"', s, count=1)
+            bn = os.path.basename(p)
+            mark_checked = (bn == 'deck.html' and not notes_only) or (bn == 'index.html' and (not deck_only or not t.get('split')))
+            if mark_checked:
+                s = re.sub(r'data-status="draft"', f'data-status="checked" data-version="{date}" data-topic="{topic}"', s, count=1)
         open(p, 'w', encoding='utf-8').write(s)
     if notes_only:
         t['studentStatus'] = 'checked'
