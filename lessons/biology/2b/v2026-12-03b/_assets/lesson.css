@@ -646,6 +646,13 @@ body[data-deck-ui="v2"] .pbtn,body[data-deck-ui="v2"] #hdrPresent{display:none!i
 .ps .ct-wide .ct-bar{max-width:960px;margin:0 auto;gap:10px 12px!important}
 .ps .ct-wide .ct-bar button{font-size:28px!important;padding:7px 16px!important}
 
+/* ---------- Full-screen interactive slides (lab-embed fills entire 1600x900 stage edge-to-edge) ---------- */
+.ps.full-lab,.ps:has([data-comp="lab-embed"]){padding:0!important;background:#0b1020}
+.ps.full-lab>h2,.ps:has([data-comp="lab-embed"])>h2,.ps.full-lab>.sbar,.ps:has([data-comp="lab-embed"])>.sbar{display:none!important}
+.ps.full-lab .fig,.ps:has([data-comp="lab-embed"]) .fig{width:100%!important;height:100%!important;margin:0!important;padding:0!important}
+.ps.full-lab iframe,.ps:has([data-comp="lab-embed"]) iframe{border-radius:0!important}
+.ps.full-lab>.num,.ps:has([data-comp="lab-embed"])>.num{z-index:5;background:rgba(0,0,0,.5);color:#fff;padding:2px 10px;border-radius:6px;left:14px;right:auto;bottom:10px;font-size:20px}
+
 /* ---------- Admin-only Teacher Notes (hidden from students & projector) ---------- */
 .ps aside.t-note{display:none!important}
 #dNote{display:none;background:#fef3c7;color:#78350f;border-color:#d97706}

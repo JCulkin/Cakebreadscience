@@ -10,32 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_assets/study.css">
 <link rel="stylesheet" href="_assets/exam-bank.css">
-<style>
-  .mol-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:10px 0 14px}
-  @media(max-width:760px){.mol-grid{grid-template-columns:repeat(3,1fr)}}
-  @media(max-width:460px){.mol-grid{grid-template-columns:repeat(2,1fr)}}
-  .mol-card{background:#fff;border:1.6px solid #ddd6c8;border-radius:10px;overflow:hidden;text-align:center}
-  .mol-card svg{width:100%;height:84px;display:block;background:#fcfbf8}
-  .mol-lbl{padding:6px 6px 8px;font:700 13.5px/1.25 'Barlow',Arial,sans-serif;color:#111;border-top:1px solid #ece6da}
-  .mol-lbl span{display:block;font-weight:600;font-size:12.5px;color:#555;margin-top:1px}
-  .giant-grid,.allo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 16px}
-  @media(max-width:780px){.giant-grid,.allo-grid{grid-template-columns:1fr}}
-  .giant-card{background:#fff;border:1.8px solid #d9d3c5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-  .giant-card img{width:100%;height:146px;object-fit:cover;display:block;border-bottom:1.5px solid #e7e1d5;background:#111}
-  .giant-body{padding:10px 12px 12px;font-size:14.2px;line-height:1.42;color:#222;flex:1}
-  .mp-pill{display:inline-block;font:800 11px/1 'Barlow',Arial,sans-serif;padding:3px 7px;border-radius:6px;background:#fee2e2;color:#991b1b;margin-left:6px;vertical-align:1px}
-  .allo-card{background:#fff;border:1.8px solid #d9d3c5;border-top:5px solid var(--acc);border-radius:12px;padding:12px 13px;font-size:14.2px;line-height:1.42;display:flex;flex-direction:column;gap:7px}
-  .allo-card.gr{border-top-color:#334155}
-  .allo-card.c60{border-top-color:#0369a1}
-  .allo-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
-  .allo-top h4{margin:0;font-size:18px;font-family:'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.3px;color:#111}
-  .allo-badge{font:800 11px/1 'Barlow',Arial,sans-serif;padding:3px 7px;border-radius:999px;background:#f1f5f9;color:#1e293b;border:1px solid #cbd5e1}
-  .allo-card ul{margin:0;padding-left:17px}
-  .allo-card li{margin:4px 0}
-  .allo-use{margin-top:auto;padding-top:7px;border-top:1px dashed #e2dcd0;font-size:13.2px;color:#475569}
-</style>
 </head>
-<body class="subj-chemistry" data-status="checked" data-version="2026-12-02" data-topic="chemistry/1g" data-updated="2026-12-01" data-topic="chemistry/1g">
+<body class="subj-chemistry" data-status="checked" data-version="2026-12-03" data-topic="chemistry/1g" data-updated="2026-12-02" data-topic="chemistry/1g">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -72,12 +48,7 @@
   <h2>What is a covalent bond? <span class="spec">1.44</span><span class="spec">1.45</span></h2>
   <p>Non-metal atoms have nearly full outer shells, so they need to <b>gain electrons</b> to become stable. When two non-metal atoms meet, neither can steal electrons from the other — instead, they overlap their outer shells and <b>share pairs of electrons</b>.</p>
 
-  <div class="key-box">
-    <div class="callout-tag">Key idea — Definition &amp; electrostatic attraction</div>
-    <p style="margin-bottom:0">A <b>covalent bond</b> is a <b>shared pair of electrons</b> between two non-metal atoms. The bond is the strong <b>electrostatic attraction</b> between the negatively charged shared pair of electrons and the positively charged nuclei of <b>both</b> atoms.</p>
-  </div>
-
-  <h3>Your first dot-and-cross diagram: Hydrogen (H<sub>2</sub>)</h3>
+  <h3>Sharing electrons in hydrogen (H<sub>2</sub>)</h3>
   <div class="grid2" style="align-items:stretch">
     <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
       <svg viewBox="0 0 360 155" style="width:100%;height:auto;display:block" role="img" aria-label="Two hydrogen atoms each with 1 electron overlap their outer shells to form an H2 molecule sharing one dot-and-cross pair of electrons" font-family="Barlow,Arial,sans-serif">
@@ -105,9 +76,9 @@
         <text x="282" y="128" text-anchor="middle" font-size="13.5" font-weight="800" fill="#111">H₂ molecule (H–H)</text>
         <text x="282" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e20">shared pair → both have 2 e⁻ ✓</text>
       </svg>
-      <p class="cap" style="text-align:center;margin-top:6px">Use dots (●) for one atom and crosses (×) for the other — put the shared pair in the overlap.</p>
+      <p class="cap" style="text-align:center;margin-top:6px">Two H atoms share one pair of electrons so both complete their outer shell.</p>
     </div>
-    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+    <div class="card da-only" style="display:flex;flex-direction:column;justify-content:space-between">
       <svg viewBox="0 0 320 155" style="width:100%;height:auto;display:block" role="img" aria-label="Two positive nuclei both attracted to a shared pair of electrons between them" font-family="Barlow,Arial,sans-serif">
         <defs>
           <radialGradient id="s1cl"><stop offset="0" stop-color="#7cc4ff" stop-opacity=".8"/><stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/></radialGradient>
@@ -125,13 +96,18 @@
         <text x="250" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#444">positive nucleus</text>
         <text x="160" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#0b4f8a">shared pair pulled by both nuclei</text>
       </svg>
-      <p class="cap" style="text-align:center;margin-top:6px"><b>Why the bond is strong:</b> both positive nuclei pull strongly on the same negative shared pair.</p>
+      <p class="cap" style="text-align:center;margin-top:6px"><b>Electrostatic attraction (1.45):</b> both positive nuclei pull strongly on the negative shared pair.</p>
     </div>
   </div>
 
-  <h3>Single, double &amp; triple bonds — and how many bonds each atom makes</h3>
-  <div class="grid2" style="align-items:stretch">
-    <div class="card">
+  <div class="key-box">
+    <div class="callout-tag">Key idea — Definition</div>
+    <p style="margin-bottom:0">A <b>covalent bond</b> is a <b>shared pair of electrons</b> between two non-metal atoms.<span class="da-only"> The bond is the strong <b>electrostatic attraction</b> between the negatively charged shared pair of electrons and the positively charged nuclei of <b>both</b> atoms.</span></p>
+  </div>
+
+  <h3>Single, double &amp; triple bonds — and ionic vs covalent</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
       <div class="table-scroll" style="margin:0">
         <table class="cmp" style="margin:0">
           <thead><tr><th>Bond type</th><th>Shared pairs</th><th>Displayed formula</th></tr></thead>
@@ -142,10 +118,9 @@
           </tbody>
         </table>
       </div>
-      <p style="font-size:14.5px;margin:10px 0 0;color:#333"><b>Quick rule:</b> an atom makes as many covalent bonds as the electrons it <b>needs</b> to fill its outer shell — <b>H</b> makes <b>1</b>, <b>Group 7</b> (Cl, F, Br) makes <b>1</b>, <b>Group 6</b> (O) makes <b>2</b>, <b>Group 5</b> (N) makes <b>3</b>, and <b>Group 4</b> (C) makes <b>4</b>.</p>
+      <p style="font-size:14.5px;margin:8px 0 0;color:#333"><b>Quick rule:</b> an atom makes as many covalent bonds as the electrons it <b>needs</b> to fill its outer shell — <b>H</b> makes <b>1</b>, <b>Group 7</b> makes <b>1</b>, <b>Group 6</b> (O) makes <b>2</b>, <b>Group 5</b> (N) makes <b>3</b>, and <b>Group 4</b> (C) makes <b>4</b>.</p>
     </div>
-    <div class="card">
-      <h4 style="margin:0 0 8px;font-size:17px">Ionic vs covalent at a glance</h4>
+    <div>
       <div class="table-scroll" style="margin:0">
         <table class="cmp" style="margin:0">
           <thead><tr><th>Bonding</th><th>Atoms involved</th><th>What electrons do</th></tr></thead>
@@ -155,7 +130,7 @@
           </tbody>
         </table>
       </div>
-      <p style="font-size:14.5px;margin:10px 0 0;color:#333">Everyday covalent examples: <b>water</b> (H<sub>2</sub>O), <b>oxygen</b> (O<sub>2</sub>), <b>carbon dioxide</b> (CO<sub>2</sub>), <b>methane</b> (CH<sub>4</sub>) and <b>diamond</b> (C).</p>
+      <p style="font-size:14.5px;margin:8px 0 0;color:#333">Everyday covalent examples: <b>water</b> (H<sub>2</sub>O), <b>oxygen</b> (O<sub>2</sub>), <b>carbon dioxide</b> (CO<sub>2</sub>), <b>methane</b> (CH<sub>4</sub>) and <b>diamond</b> (C).</p>
     </div>
   </div>
 
@@ -171,8 +146,18 @@
       </div>
       <div class="mq-fb"></div>
     </div>
-    <div class="mq" data-a="1" data-why="The strong electrostatic attraction acts between the negatively charged shared pair of electrons and the positively charged nuclei of both bonded atoms.">
-      <div class="mq-stem">2. What holds two atoms together in a covalent bond?</div>
+    <div class="mq" data-a="1" data-why="One single covalent bond is one shared pair of electrons (2 electrons in total — one from each atom).">
+      <div class="mq-stem">2. How many electrons make up a single covalent bond?</div>
+      <div class="mq-opts cols2">
+        <button>1 electron</button>
+        <button>2 electrons (1 shared pair)</button>
+        <button>4 electrons</button>
+        <button>8 electrons</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="1" data-why="The strong electrostatic attraction acts between the negatively charged shared pair of electrons and the positively charged nuclei of both bonded atoms.">
+      <div class="mq-stem">3. What holds two atoms together in a covalent bond?</div>
       <div class="mq-opts">
         <button>Attraction between positive and negative ions</button>
         <button>Electrostatic attraction between the shared pair of electrons and both nuclei</button>
@@ -184,9 +169,9 @@
 </section>
 
 <!-- ==================== STEP 2 ==================== -->
-<section class="step" id="dot" data-toc="Dot &amp; cross">
+<section class="step da-only" id="dot" data-toc="Dot &amp; cross (DA)">
   <h2>Dot-and-cross diagrams <span class="spec">1.46</span></h2>
-  <p>Draw <b>outer-shell electrons only</b>. Overlap circles wherever two atoms share a pair, use dots (●) for one atom and crosses (×) for the other, and never forget the leftover <b>lone pairs</b>.</p>
+  <p>Draw <b>outer-shell electrons only</b>. Overlap circles wherever two atoms share a pair, use dots (●) for one atom and crosses (×) for the other, and never forget the leftover <b>lone pairs</b>. Always check: every non-H atom reaches <b>8</b> outer e⁻; every H reaches <b>2</b>.</p>
 
   <h3>Interactive explorer — all 12 spec molecules</h3>
   <p class="cap" style="margin-bottom:6px">Tap any molecule below to see its dot-and-cross diagram, then click <b>Hide electrons</b> to test yourself on rough paper.</p>
@@ -231,11 +216,6 @@
         <b>Carbon</b> (Group 4) needs 4 more electrons → forms <b>two double bonds</b> (one to each oxygen) = <b>4 shared pairs</b> in total (2 pairs in each overlap) and <b>0 lone pairs</b> on carbon. Each <b>oxygen</b> (Group 6) uses 2 electrons in its double bond, leaving <b>2 lone pairs</b> on each oxygen (4 lone pairs in total). Verify it in the explorer above!
       </div>
     </details>
-  </div>
-
-  <div class="da-block">
-    <span class="tag-pill da">Double Award only</span>
-    <p style="margin-top:6px;margin-bottom:0">Double Award students need all 12 molecules above, including <b>double bonds</b> (O<sub>2</sub>, CO<sub>2</sub>, C<sub>2</sub>H<sub>4</sub>), <b>triple bonds</b> (N<sub>2</sub>), and <b>organic molecules</b> up to 2 carbons (CH<sub>4</sub>, C<sub>2</sub>H<sub>6</sub>, C<sub>2</sub>H<sub>4</sub>, CH<sub>3</sub>Cl). Always check: every non-H atom reaches <b>8</b> outer e⁻; every H reaches <b>2</b>.</p>
   </div>
 
   <div class="micro-check">
@@ -337,10 +317,7 @@
     </div>
   </div>
 
-  <div class="key-box">
-    <div class="callout-tag">Key idea — Low melting &amp; boiling points</div>
-    <p style="margin-bottom:0">Inside each molecule the <b>covalent bonds are strong</b>. Between neighbouring molecules there are only <b>weak intermolecular forces of attraction</b>. Melting or boiling only overcomes these <b>weak intermolecular forces</b> (<u>never</u> the covalent bonds). That takes little energy, so simple molecular substances are gases, liquids, or low-melting solids.</p>
-  </div>
+  <p>Inside each molecule the <b>covalent bonds are strong</b>, whereas between neighbouring molecules there are only <b>weak intermolecular forces of attraction</b>. Melting or boiling only overcomes these <b>weak intermolecular forces</b> (<u>never</u> the covalent bonds), which takes little energy — so simple molecular substances are gases, liquids, or low-melting solids.</p>
 
   <div class="grid2" style="align-items:center">
     <figure class="pic">
@@ -376,7 +353,7 @@
   </div>
 
   <div class="da-block">
-    <span class="tag-pill da">Double Award only · 1.48</span>
+    <span class="tag-pill da">Double Award only — 1.48</span>
     <h3 style="margin-top:8px">Bigger molecules → higher boiling point</h3>
     <p>As the <b>relative molecular mass (M<sub>r</sub>)</b> increases, the intermolecular forces between molecules get <b>stronger</b>, so more energy is needed to overcome them and the boiling point rises.</p>
     <div class="chart" style="margin-top:10px">
@@ -384,11 +361,14 @@
     </div>
   </div>
 
-  <h3>Do covalent substances conduct electricity? <span class="spec">1.51</span></h3>
-  <p>Covalent substances <b>do not usually conduct electricity</b> — whether solid, liquid or dissolved — because molecules have <b>no overall charge</b>, and there are <b>no free-moving electrons or mobile ions</b> to carry a current. (Graphite is the famous exception — see Step 5!)</p>
-  <p class="cap" style="margin-top:6px">Try clicking different covalent and ionic substances in the circuit below:</p>
-  <div class="card" style="margin-top:8px;padding:12px">
-    <div data-comp="conduct-test" data-default="sugar"></div>
+  <div class="da-block">
+    <span class="tag-pill da">Double Award only — 1.51</span>
+    <h3 style="margin-top:8px">Do covalent substances conduct electricity?</h3>
+    <p>Covalent substances <b>do not usually conduct electricity</b> — whether solid, liquid or dissolved — because molecules have <b>no overall charge</b>, and there are <b>no free-moving electrons or mobile ions</b> to carry a current. (Graphite is the famous exception — see Step 5!)</p>
+    <p class="cap" style="margin-top:6px">Try clicking different covalent and ionic substances in the circuit below:</p>
+    <div style="margin-top:8px">
+      <div data-comp="conduct-test" data-default="sugar"></div>
+    </div>
   </div>
 
   <div class="micro-check">
@@ -402,8 +382,17 @@
       </div>
       <div class="mq-fb"></div>
     </div>
-    <div class="mq" data-a="2" data-why="Sugar molecules are electrically neutral (no overall charge) and do not break into ions in water, so there are no mobile charged particles to carry a current.">
-      <div class="mq-stem">2. Why does sugar dissolved in water NOT conduct electricity?</div>
+    <div class="mq" data-a="0" data-why="Simple molecular substances have weak intermolecular forces between separate molecules, so little thermal energy is needed to separate them.">
+      <div class="mq-stem">2. Why is methane (CH₄) a gas with a very low boiling point (−161 °C)?</div>
+      <div class="mq-opts">
+        <button>Weak intermolecular forces between CH₄ molecules take little energy to overcome</button>
+        <button>The C–H covalent bonds inside each molecule are weak</button>
+        <button>Methane forms a giant lattice of ions</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="2" data-why="Sugar molecules are electrically neutral (no overall charge) and do not break into ions in water, so there are no mobile charged particles to carry a current.">
+      <div class="mq-stem">3. Why does sugar dissolved in water NOT conduct electricity?</div>
       <div class="mq-opts">
         <button>Sugar is a giant covalent lattice</button>
         <button>Sugar molecules have strong covalent bonds</button>
@@ -443,10 +432,7 @@
     </div>
   </div>
 
-  <div class="key-box">
-    <div class="callout-tag">Key idea — Why melting &amp; boiling points are so high</div>
-    <p style="margin-bottom:0">There are <b>no separate molecules</b> in a giant covalent lattice. To melt diamond, graphite or silicon dioxide, you must break <b>many strong covalent bonds</b> throughout the structure. That requires a <b>large amount of energy</b>, so they are all solids with very high melting and boiling points.</p>
-  </div>
+  <p>There are <b>no separate molecules</b> in a giant covalent lattice. To melt diamond, graphite or silicon dioxide, you must break <b>many strong covalent bonds</b> throughout the structure — requiring a <b>large amount of energy</b>, so they are all solids with very high melting and boiling points.</p>
 
   <h3>Simple molecular vs Giant covalent — the crucial contrast</h3>
   <div class="table-scroll">
@@ -457,7 +443,7 @@
         <tr><th>What breaks on melting?</th><td><b>Weak intermolecular forces</b> between molecules</td><td><b>Many strong covalent bonds</b> throughout the lattice</td></tr>
         <tr><th>Energy needed &amp; mp/bp</th><td>Little energy → <b>low</b> mp &amp; bp</td><td>Huge energy → <b>very high</b> mp &amp; bp (thousands of °C)</td></tr>
         <tr><th>Solubility in water</th><td>Varies (some dissolve)</td><td>Insoluble</td></tr>
-        <tr><th>Conducts electricity?</th><td>No (neutral molecules, no mobile charge)</td><td>No (<b>except graphite</b> — see Step 5!)</td></tr>
+        <tr class="da-only"><th>Conducts electricity?</th><td>No (neutral molecules, no mobile charge)</td><td>No (<b>except graphite</b> — see Step 5!)</td></tr>
       </tbody>
     </table>
   </div>
@@ -512,7 +498,7 @@
       <div class="allo-use"><b>Uses:</b> electrodes, solid lubricant, pencil lead.</div>
     </div>
     <div class="allo-card c60">
-      <div class="allo-top"><h4>C<sub>60</sub> fullerene</h4><span class="allo-badge">3 bonds / C · molecule</span></div>
+      <div class="allo-top"><h4>C<sub>60</sub> fullerene</h4><span class="allo-badge">3 bonds / C — molecule</span></div>
       <ul>
         <li><b>Structure:</b> <b>simple molecular</b> — hollow 60-carbon balls (not a giant lattice!).</li>
         <li><b>Soft &amp; lower mp:</b> weak intermolecular forces between separate C<sub>60</sub> balls.</li>
@@ -560,9 +546,9 @@
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li><b>Covalent bond:</b> a <b>shared pair of electrons</b> between non-metal atoms, held by strong electrostatic attraction between the shared electrons and both positive nuclei.</li>
-      <li><b>Simple molecular:</b> low melting &amp; boiling points because melting/boiling only overcomes <b>weak intermolecular forces</b> between molecules (never covalent bonds); boiling point rises with M<sub>r</sub>.</li>
-      <li><b>Giant covalent:</b> millions of atoms locked by strong covalent bonds (diamond, graphite, SiO<sub>2</sub>) → very high melting points; do not conduct electricity except <b>graphite</b>.</li>
+      <li><b>Covalent bond:</b> a <b>shared pair of electrons</b> between non-metal atoms<span class="da-only">, held by strong electrostatic attraction between the shared electrons and both positive nuclei</span>.</li>
+      <li><b>Simple molecular:</b> low melting &amp; boiling points because melting/boiling only overcomes <b>weak intermolecular forces</b> between molecules (never covalent bonds)<span class="da-only">; boiling point rises with M<sub>r</sub></span>.</li>
+      <li><b>Giant covalent:</b> millions of atoms locked by strong covalent bonds (diamond, graphite, SiO<sub>2</sub>) → very high melting points<span class="da-only">; do not conduct electricity except <b>graphite</b></span>.</li>
       <li class="da-only"><b>Carbon allotropes (DA):</b> diamond (4 bonds/C, hard, insulator), graphite (3 bonds/C, layers slide, 1 delocalised e⁻ conducts), C<sub>60</sub> fullerene (simple hollow molecules, insulator).</li>
     </ul>
   </div>
@@ -575,11 +561,13 @@
   <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
   <div data-comp="examq" data-topic="C1g"></div>
 
-  <h3>Diagram questions</h3>
-  <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh molecule.</p>
-  <div data-comp="dq" data-id="C1.46-d1" data-seed="2122244205"></div>
-  <div data-comp="dq" data-id="C1.46-d3" data-seed="2004130199"></div>
-  <div data-comp="dq" data-id="C1.46-d5" data-seed="1768187443"></div>
+  <div class="da-only">
+    <h3>Diagram questions</h3>
+    <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh molecule.</p>
+    <div data-comp="dq" data-id="C1.46-d1" data-seed="2122244205"></div>
+    <div data-comp="dq" data-id="C1.46-d3" data-seed="2004130199"></div>
+    <div data-comp="dq" data-id="C1.46-d5" data-seed="1768187443"></div>
+  </div>
 
   <div class="next-hub">
     <h3>Keep practising Chemistry 1g</h3>
@@ -588,11 +576,13 @@
       <a href="/Flashcards/?sub=C1g">🃏 Flashcards (1g) →</a>
       <a href="/quiz/practice.html?sub=C1g">📝 Practice Questions (1g) →</a>
       <a href="/breadventure/adventurer-mission.html?sub=C1g">⚔️ Breadventure Land (1g) →</a>
-      <a href="/interactive/carbon-allotropes/">💎 3D Carbon Allotropes Lab →</a>
+      <a class="da-only" href="/interactive/carbon-allotropes/">💎 3D Carbon Allotropes Lab →</a>
       <a href="/printables/worksheets/chemistry/ks4/1fg1_bonding_electrons_charge.html">📄 Worksheet 1fg1 (Bonding)</a>
+      <a href="/printables/worksheets/chemistry/ks4/1fg1_bonding_electrons_charge_sa.html">📄 Worksheet 1fg1 (Single Award)</a>
       <a href="/printables/worksheets/chemistry/ks4/1fg2_structure_properties.html">📄 Worksheet 1fg2 (Structures)</a>
       <a href="/printables/worksheets/chemistry/ks4/1fg2_structure_properties_sa.html">📄 Worksheet 1fg2 (Single Award)</a>
       <a href="/printables/booklets/chemistry/ionic-covalent-bonding.html">📚 Topic Booklet (Ionic &amp; Covalent Bonding)</a>
+      <a href="/lessons/chemistry/1f/">← Previous: 1f Ionic bonding</a>
     </div>
   </div>
 </section>
@@ -600,12 +590,15 @@
 
 <div id="qsrc">
   <div class="q" data-type="mc" data-a="1" data-why="A covalent bond is a shared pair of electrons between two non-metal atoms."><p>What is a covalent bond?</p><ol><li>The attraction between oppositely charged ions</li><li>A shared pair of electrons between two atoms</li><li>A sea of delocalised electrons</li><li>A weak force between molecules</li></ol></div>
-  <div class="q" data-type="mc" data-a="2" data-why="Each nitrogen atom (Group 5) needs 3 electrons, so two N atoms share 3 pairs (a triple bond)."><p>How many shared pairs of electrons are in a nitrogen molecule, N<sub>2</sub>?</p><ol><li>1</li><li>2</li><li>3</li><li>6</li></ol></div>
-  <div class="q" data-type="mc" data-a="3" data-why="CO₂ has two C=O double bonds (two shared pairs between C and each O)."><p>Which molecule contains a double covalent bond?</p><ol><li>CH<sub>4</sub></li><li>NH<sub>3</sub></li><li>HCl</li><li>CO<sub>2</sub></li></ol></div>
-  <div class="q" data-type="mc" data-a="2" data-why="Oxygen has 6 outer electrons: 2 are shared in O–H bonds, leaving 4 unshared electrons = 2 lone pairs."><p>How many lone pairs (non-bonding pairs) are on the oxygen atom in water?</p><ol><li>0</li><li>1</li><li>2</li><li>3</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Hydrogen and chlorine are both non-metals, so they share a pair of electrons to form a covalent bond."><p>Which pair of elements forms a covalent compound?</p><ol><li>Sodium and chlorine</li><li>Magnesium and oxygen</li><li>Hydrogen and chlorine</li><li>Potassium and bromine</li></ol></div>
   <div class="q" data-type="mc" data-a="1" data-why="Boiling only overcomes the weak intermolecular forces between H₂O molecules — the strong covalent bonds inside H₂O stay intact."><p>When water boils, what is broken?</p><ol><li>Covalent bonds between O and H</li><li>Intermolecular forces between water molecules</li><li>Ionic bonds</li><li>Both covalent bonds and intermolecular forces</li></ol></div>
-  <div class="q" data-type="mc" data-a="3" data-why="Butane (C₄H₁₀) has the largest relative molecular mass, so it has the strongest intermolecular forces between molecules."><p>Which has the highest boiling point?</p><ol><li>Methane, CH<sub>4</sub></li><li>Ethane, C<sub>2</sub>H<sub>6</sub></li><li>Propane, C<sub>3</sub>H<sub>8</sub></li><li>Butane, C<sub>4</sub>H<sub>10</sub></li></ol></div>
-  <div class="q" data-type="mc" data-a="1" data-why="Every carbon atom in diamond uses all 4 outer electrons in strong covalent bonds, leaving no delocalised electrons."><p>Why does diamond not conduct electricity?</p><ol><li>It has no electrons</li><li>All four outer electrons of each carbon are used in covalent bonds</li><li>Its ions cannot move</li><li>It is a simple molecular substance</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Simple molecular substances have weak intermolecular forces between molecules, requiring little energy to overcome."><p>Why do simple molecular substances have low boiling points?</p><ol><li>Weak intermolecular forces take little energy to overcome</li><li>Covalent bonds inside each molecule are weak</li><li>They contain oppositely charged ions</li><li>They form giant 3D lattices</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Silicon dioxide is a giant covalent lattice, so melting it requires breaking many strong covalent bonds throughout the structure."><p>Why does silicon dioxide (giant covalent) have a very high melting point?</p><ol><li>Strong intermolecular forces between SiO<sub>2</sub> molecules</li><li>Strong attraction between Si<sup>4+</sup> and O<sup>2−</sup> ions</li><li>Many strong covalent bonds throughout the lattice must be broken</li><li>Delocalised electrons hold the atoms together</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Each nitrogen atom (Group 5) needs 3 electrons, so two N atoms share 3 pairs (a triple bond)."><p>How many shared pairs of electrons are in a nitrogen molecule, N<sub>2</sub>?</p><ol><li>1</li><li>2</li><li>3</li><li>6</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="CO₂ has two C=O double bonds (two shared pairs between C and each O)."><p>Which molecule contains a double covalent bond?</p><ol><li>CH<sub>4</sub></li><li>NH<sub>3</sub></li><li>HCl</li><li>CO<sub>2</sub></li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Oxygen has 6 outer electrons: 2 are shared in O–H bonds, leaving 4 unshared electrons = 2 lone pairs."><p>How many lone pairs (non-bonding pairs) are on the oxygen atom in water?</p><ol><li>0</li><li>1</li><li>2</li><li>3</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="Butane (C₄H₁₀) has the largest relative molecular mass, so it has the strongest intermolecular forces between molecules."><p>Which has the highest boiling point?</p><ol><li>Methane, CH<sub>4</sub></li><li>Ethane, C<sub>2</sub>H<sub>6</sub></li><li>Propane, C<sub>3</sub>H<sub>8</sub></li><li>Butane, C<sub>4</sub>H<sub>10</sub></li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="Every carbon atom in diamond uses all 4 outer electrons in strong covalent bonds, leaving no delocalised electrons."><p>Why does diamond not conduct electricity?</p><ol><li>It has no electrons</li><li>All four outer electrons of each carbon are used in covalent bonds</li><li>Its ions cannot move</li><li>It is a simple molecular substance</li></ol></div>
 </div>
 
 <div class="credit" style="max-width:900px;margin:0 auto 24px;padding:0 16px">Photos: Diamonds by Smithsonian Institution (Public Domain) · Graphite (Ceylon) by James St. John, CC BY 2.0 · Quartz crystals by Jon Zander, CC BY-SA 3.0 · Buckminsterfullerene 3D model by Jynto (CC0).</div>

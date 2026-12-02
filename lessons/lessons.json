@@ -56,10 +56,10 @@
               "code": "2b",
               "title": "Cell structure",
               "spec": "2.2–2.4",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-03"
+                "2026-12-03b"
               ],
               "split": true,
               "studentStatus": "checked"
@@ -97,10 +97,10 @@
               "code": "2f",
               "title": "Respiration",
               "spec": "2.34–2.39",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-02b"
+                "2026-12-03"
               ],
               "split": true,
               "studentStatus": "draft"
@@ -241,9 +241,9 @@
               "split": true,
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-02b"
+                "2026-12-03"
               ],
-              "studentStatus": "draft"
+              "studentStatus": "checked"
             },
             {
               "code": "1g",
@@ -253,9 +253,9 @@
               "split": true,
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-02b"
+                "2026-12-03"
               ],
-              "studentStatus": "draft"
+              "studentStatus": "checked"
             }
           ]
         },
@@ -492,10 +492,10 @@
               "status": "checked",
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-02b"
+                "2026-12-03"
               ],
               "split": true,
-              "studentStatus": "draft"
+              "studentStatus": "checked"
             },
             {
               "code": "8c",
@@ -504,10 +504,10 @@
               "status": "checked",
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-03"
+                "2026-12-03b"
               ],
               "split": true,
-              "studentStatus": "draft"
+              "studentStatus": "checked"
             }
           ]
         }
