@@ -893,19 +893,19 @@ C['carbon-trio'] = el => {
   ];
   const cardPad = deck ? '12px 14px 10px' : '10px';
   const bStyle = deck
-    ? 'font:700 26px/1.1 Barlow,Arial,sans-serif;padding:8px 16px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    ? 'font:700 28px/1.1 Barlow,Arial,sans-serif;padding:8px 16px;border:3.5px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
     : 'font:700 13.5px/1.15 Barlow,Arial,sans-serif;padding:5px 11px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
   el.innerHTML = `<div class="carb-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(${deck?260:200}px,1fr));gap:${deck?20:12}px;flex:1;min-height:0">${SPECS.map((sp,idx)=>`
     <div style="display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid #ded8ca;border-radius:14px;padding:${cardPad};min-height:0">
       <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:4px">
         <span style="font:900 ${deck?36:21}px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#111">${sp.title}</span>
-        <span style="font:800 ${deck?26:13}px/1 'Barlow',Arial,sans-serif;background:#eef2ff;color:#1e3a8a;padding:${deck?'5px 12px':'3px 8px'};border-radius:8px">${sp.badge}</span>
+        <span style="font:800 ${deck?28:13}px/1 'Barlow',Arial,sans-serif;background:#eef2ff;color:#1e3a8a;padding:${deck?'5px 12px':'3px 8px'};border-radius:8px">${sp.badge}</span>
       </div>
       <div class="carb-st" data-i="${idx}" style="flex:1;min-height:${deck?240:215}px;width:100%;cursor:grab;touch-action:none;user-select:none"></div>
-      <div class="carb-sub" data-i="${idx}" style="font:700 ${deck?26:13.5}px/1.2 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:4px">${sp.sub}</div>
+      <div class="carb-sub" data-i="${idx}" style="font:700 ${deck?28:13.5}px/1.2 'Barlow',Arial,sans-serif;color:#334155;text-align:center;margin-top:4px">${sp.sub}</div>
     </div>`).join('')}</div>
     <div style="display:flex;flex-wrap:wrap;gap:${deck?12:8}px;align-items:center;justify-content:center;flex:none;margin-top:4px">
-      <span style="font:700 ${deck?26:13.5}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag to rotate</span>
+      <span style="font:700 ${deck?28:13.5}px 'Barlow',Arial,sans-serif;color:#555">↔ Drag to rotate</span>
       <button type="button" class="carb-gridbtn" style="${bStyle}">Infinite context: OFF</button>
       <button type="button" class="carb-slide" style="${bStyle}">⇄ Slide graphite layers</button>
       <button type="button" class="carb-spin" style="${bStyle}">↻ Spin all</button>
@@ -1160,7 +1160,7 @@ C['particles'] = el => {
 C['diffusion-tube'] = el => {
   const deck=isDeck(el), W=deck?900:760, H=deck?190:210;
   const tube=deck ? {x0:70,x1:830,y0:60,y1:130} : {x0:60,x1:700,y0:68,y1:142};
-  const bs = deck?'font-size:26px;padding:6px 14px;border-width:4px':'';
+  const bs = deck?'font-size:28px;padding:6px 14px;border-width:4px':'';
   el.insertAdjacentHTML('beforeend', `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center"><button type="button" class="btn go" style="${bs}">▶ Start</button><button type="button" class="btn rs" style="${bs}">Reset</button><span style="display:inline-flex;gap:4px;margin-left:4px">${[['cold','Cold',0.55],['room','Room',1.0],['warm','Warm',1.65]].map(([k,lbl])=>`<button type="button" class="btn tmp${k==='room'?' on':''}" data-t="${k}" style="${bs}">${lbl}</button>`).join('')}</span><span class="msg" style="font-weight:700;color:var(--acc);${deck?'font-size:30px':'font-size:14.5px;flex:1 1 200px'}"></span></div>`);
   const cv=canvasFor(el,W,H), ctx=cv.getContext('2d');
   cv.style.border=deck?'5px solid #111':'2px solid #111';
@@ -1682,17 +1682,17 @@ C['heat-state'] = el => {
         <div class="hs-cap" style="padding:${deck?'8px 12px':'7px 10px'};border-radius:7px;border-left:5px solid #155a9c;background:#eef5fc;font-size:${deck?28:13.5}px;line-height:1.25"></div>
       </div>`;
 
-  const popFs = deck ? '22px' : '12.5px';
+  const popFs = deck ? '28px' : '12.5px';
   el.innerHTML = `${topBarHtml}
     <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?14:12}px;flex:1;min-height:0;align-items:stretch">
       <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;min-height:0">
         <div style="position:relative;border:${deck?3:2}px solid #111;border-radius:9px;overflow:hidden;background:#f8f7f3;flex:1;min-height:0;display:flex">
           <canvas class="hs-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:540/405'}"></canvas>
-          <button type="button" class="hs-gear" title="Particle count & size settings" aria-label="Particle count and size settings" style="position:absolute;top:6px;right:6px;z-index:5;width:${deck?38:26}px;height:${deck?38:26}px;border-radius:6px;border:1.5px solid rgba(15,23,42,.25);background:rgba(255,255,255,.78);color:#334155;font-size:${deck?22:14}px;line-height:1;cursor:pointer;opacity:.52;transition:opacity .15s">⚙</button>
-          <div class="hs-pop" style="display:none;position:absolute;top:${deck?48:36}px;right:6px;z-index:6;width:${deck?310:226}px;background:rgba(255,255,255,.97);border:2px solid #111;border-radius:9px;padding:${deck?'12px 14px':'9px 11px'};box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:${popFs};color:#111;flex-direction:column;gap:${deck?9:7}px">
+          <button type="button" class="hs-gear" title="Particle count & size settings" aria-label="Particle count and size settings" style="position:absolute;top:6px;right:6px;z-index:5;width:${deck?42:26}px;height:${deck?42:26}px;border-radius:6px;border:1.5px solid rgba(15,23,42,.25);background:rgba(255,255,255,.78);color:#334155;font-size:${deck?28:14}px;line-height:1;cursor:pointer;opacity:.52;transition:opacity .15s">⚙</button>
+          <div class="hs-pop" style="display:none;position:absolute;top:${deck?52:36}px;right:6px;z-index:6;width:${deck?360:226}px;background:rgba(255,255,255,.97);border:2px solid #111;border-radius:9px;padding:${deck?'12px 14px':'9px 11px'};box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:${popFs};color:#111;flex-direction:column;gap:${deck?9:7}px">
             <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800">
               <span>Atoms &amp; size</span>
-              <span class="hs-fps" style="font-family:ui-monospace,Consolas,monospace;font-size:${deck?18:11.5}px;padding:1px 6px;border-radius:4px;background:#dcfce7;color:#14532d">60 FPS</span>
+              <span class="hs-fps" style="font-family:ui-monospace,Consolas,monospace;font-size:${deck?28:11.5}px;padding:1px 6px;border-radius:4px;background:#dcfce7;color:#14532d">60 FPS</span>
             </div>
             <label style="display:flex;flex-direction:column;gap:2px;font-weight:700">
               <span style="display:flex;justify-content:space-between"><span>Atoms</span><b class="hs-nv" style="color:#155a9c">32</b></span>
@@ -1702,7 +1702,7 @@ C['heat-state'] = el => {
               <span style="display:flex;justify-content:space-between"><span>Atom radius</span><b class="hs-rv" style="color:#155a9c">10.5 px</b></span>
               <input class="hs-rr" type="range" min="3.5" max="18" step="0.5" value="10.5" style="width:100%;accent-color:#155a9c;cursor:pointer">
             </label>
-            <button type="button" class="hs-drst" style="font:700 ${deck?18:12}px/1 Barlow,Arial,sans-serif;padding:${deck?'7px 10px':'5px 8px'};border:1.5px solid #888;border-radius:6px;background:#f8f7f3;color:#111;cursor:pointer">Reset defaults (32 · 10.5 px)</button>
+            <button type="button" class="hs-drst" style="font:700 ${deck?28:12}px/1 Barlow,Arial,sans-serif;padding:${deck?'7px 10px':'5px 8px'};border:1.5px solid #888;border-radius:6px;background:#f8f7f3;color:#111;cursor:pointer">Reset defaults (32 · 10.5 px)</button>
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:${deck?8:6}px">
@@ -2365,7 +2365,7 @@ C['state-predictor'] = el => {
       <text x="${X(m)}" y="82" text-anchor="middle" font-size="12">${m} °C</text><text x="${X(b)}" y="82" text-anchor="middle" font-size="12">${b} °C</text>
       <path d="M${X(t)} 20 l-7 -12 h14z" fill="#8c0013"/><line x1="${X(t)}" x2="${X(t)}" y1="20" y2="70" stroke="#8c0013" stroke-width="3"/><text x="${X(t)}" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#8c0013">${t} °C</text></svg>
       <div style="font-weight:700;margin-top:6px">At ${t} °C it is a <span style="color:var(--acc)">${st}</span>${at}.</div>
-      <div style="font-size:${deck?'26px':'14px'};color:#555;margin-top:4px">Below the melting point → solid · between the melting and boiling points → liquid · above the boiling point → gas.</div>`; };
+      <div style="font-size:${deck?'28px':'14px'};color:#555;margin-top:4px">Below the melting point → solid · between the melting and boiling points → liquid · above the boiling point → gas.</div>`; };
   $$('.sb',el).forEach(b=>b.onclick=()=>{ const x=SUBST[+b.dataset.i]; mp.value=x[1]; bp.value=x[2]; $$('.sb',el).forEach(y=>y.classList.toggle('on',y===b)); draw(); });
   [mp,bp,tt].forEach(i=>i.oninput=draw); $$('.sb',el)[2].click();
 };
@@ -2373,7 +2373,7 @@ C['state-predictor'] = el => {
 /* ---- 1a: bromine diffusing into air ---- */
 C['bromine-jar'] = el => {
   const W=300,H=420,deck=isDeck(el),r=6,mid=H/2;
-  const bs=deck?'font-size:26px;padding:6px 14px;border-width:4px':'';
+  const bs=deck?'font-size:28px;padding:6px 14px;border-width:4px':'';
   el.insertAdjacentHTML('beforeend',`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center"><button type="button" class="btn go" style="${bs}">Remove the divider</button><button type="button" class="btn rs" style="${bs}">Reset</button><span style="display:inline-flex;gap:4px">${[['cold','Cold'],['room','Room'],['warm','Warm']].map(([k,lbl])=>`<button type="button" class="btn tmp${k==='room'?' on':''}" data-t="${k}" style="${bs}">${lbl}</button>`).join('')}</span></div>`);
   const cv=canvasFor(el,W,H), ctx=cv.getContext('2d'); cv.style.border=deck?'5px solid #111':'2px solid #111'; cv.style.width='100%'; cv.style.height='auto'; cv.style.display='block'; if(!deck){cv.style.maxWidth='220px';cv.style.margin='0 auto';cv.style.display='block';}
   const TM = { cold: 0.52, room: 1.0, warm: 1.7 };
@@ -2409,13 +2409,13 @@ C['solute-boxes'] = el => {
 /* ---- 1f & 1g: interactive conductivity circuit tester ---- */
 const COND_SUB = {
   sugar:   {label:'Sugar solution', tag:'Covalent (aq)', on:false, amp:'0.0 A', liq:'#e3f2fd', mode:'sugar',
-            why:'Neutral covalent molecules (no charge) — cannot carry electric current'},
+            why:'Molecules move freely, but have no overall charge — cannot carry current'},
   water:   {label:'Pure water', tag:'Covalent (l)', on:false, amp:'0.0 A', liq:'#e1f5fe', mode:'water',
-            why:'Neutral H₂O molecules (no ions, no free electrons) — does not conduct'},
+            why:'H₂O molecules move freely, but are neutral (no ions, no free electrons)'},
   ethanol: {label:'Ethanol', tag:'Covalent (l)', on:false, amp:'0.0 A', liq:'#fff8e1', mode:'ethanol',
-            why:'Neutral organic molecules — no charged particles free to move'},
+            why:'Neutral molecules drift randomly — not attracted to either electrode'},
   nacl_s:  {label:'Solid salt', tag:'Ionic NaCl(s)', on:false, amp:'0.0 A', liq:null, mode:'solid_ionic',
-            why:'Ions are locked in fixed positions in the giant lattice — cannot move'},
+            why:'Ions vibrate in fixed lattice positions — cannot move to carry charge'},
   nacl_aq: {label:'Salt water', tag:'Ionic NaCl(aq)', on:true, amp:'0.9 A', liq:'#e3f2fd', mode:'ions_nacl',
             why:'Na⁺ and Cl⁻ ions are free to move and carry charge to the electrodes'},
   nacl_l:  {label:'Molten salt', tag:'Ionic NaCl(l)', on:true, amp:'1.2 A', liq:'#ffecb3', mode:'ions_nacl',
@@ -2431,7 +2431,7 @@ C['conduct-test'] = el => {
   let cur = el.dataset.default || list[0];
   el.classList.add('nonav');
   el.style.cssText += 'display:flex;flex-direction:column;gap:'+(deck?'12px':'8px')+';width:100%;height:100%';
-  const bStyle = deck ? 'font:700 22px/1.15 Barlow,Arial,sans-serif;padding:8px 14px;border:3px solid #111;border-radius:10px;cursor:pointer' : 'font:700 14px/1.2 Barlow,Arial,sans-serif;padding:5px 10px;border:2px solid #111;border-radius:8px;cursor:pointer';
+  const bStyle = deck ? 'font:700 28px/1.15 Barlow,Arial,sans-serif;padding:8px 14px;border:3px solid #111;border-radius:10px;cursor:pointer' : 'font:700 14px/1.2 Barlow,Arial,sans-serif;padding:5px 10px;border:2px solid #111;border-radius:8px;cursor:pointer';
   el.innerHTML = `<div class="ct-bar" style="display:flex;flex-wrap:wrap;gap:${deck?8:6}px;justify-content:center">${list.map(k => `<button type="button" data-k="${k}" style="${bStyle}">${COND_SUB[k].label}</button>`).join('')}</div><div class="ct-svg" style="flex:1;min-height:0"></div>`;
   const uid = 'ct' + Math.floor(Math.random()*1e6);
   const draw = () => {
@@ -2487,20 +2487,20 @@ C['conduct-test'] = el => {
       let inside = '';
       if(s.mode === 'sugar'){
         const pts = [[280,224],[395,254],[505,222],[320,308],[478,304]];
-        inside = pts.map(([x,y]) => `<polygon points="${x},${y-24} ${x+22},${y-12} ${x+22},${y+12} ${x},${y+24} ${x-22},${y+12} ${x-22},${y-12}" fill="#fff" stroke="#6a1b9a" stroke-width="4"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="18" font-weight="900" fill="#6a1b9a">0</text>`).join('');
+        inside = pts.map(([x,y],i) => `<g class="${uid}-fl${i}"><polygon points="${x},${y-24} ${x+22},${y-12} ${x+22},${y+12} ${x},${y+24} ${x-22},${y+12} ${x-22},${y-12}" fill="#fff" stroke="#6a1b9a" stroke-width="4"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="18" font-weight="900" fill="#6a1b9a">0</text></g>`).join('');
       } else if(s.mode === 'water'){
         const pts = [[275,228],[395,218],[510,235],[318,306],[468,304]];
-        inside = pts.map(([x,y]) => `<g><circle cx="${x}" cy="${y}" r="14" fill="#e53935" stroke="#7f0000" stroke-width="2.5"/><circle cx="${x-14}" cy="${y+11}" r="9" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="${x+14}" cy="${y+11}" r="9" fill="#fff" stroke="#111" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">O</text></g>`).join('');
+        inside = pts.map(([x,y],i) => `<g class="${uid}-fl${i}"><circle cx="${x}" cy="${y}" r="14" fill="#e53935" stroke="#7f0000" stroke-width="2.5"/><circle cx="${x-14}" cy="${y+11}" r="9" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="${x+14}" cy="${y+11}" r="9" fill="#fff" stroke="#111" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">O</text></g>`).join('');
       } else if(s.mode === 'ethanol'){
         const pts = [[285,226],[410,248],[512,226],[326,308],[476,306]];
-        inside = pts.map(([x,y]) => `<g><rect x="${x-32}" y="${y-16}" width="64" height="32" rx="16" fill="#fff" stroke="#ef6c00" stroke-width="3.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="900" fill="#ef6c00">C₂H₅OH</text></g>`).join('');
+        inside = pts.map(([x,y],i) => `<g class="${uid}-fl${i}"><rect x="${x-32}" y="${y-16}" width="64" height="32" rx="16" fill="#fff" stroke="#ef6c00" stroke-width="3.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="900" fill="#ef6c00">C₂H₅OH</text></g>`).join('');
       } else if(s.mode === 'solid_ionic'){
         let g = '';
         for(let r=0;r<3;r++) for(let c=0;c<7;c++){
           const x=268+c*44, y=242+r*42, pos=(r+c)%2===0;
           g += `<circle cx="${x}" cy="${y}" r="19" fill="${pos?'#7e57c2':'#2e7d32'}" stroke="#111" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${pos?'Na⁺':'Cl⁻'}</text>`;
         }
-        inside = `${g}<text x="400" y="204" text-anchor="middle" font-size="20" font-weight="900" fill="#c8001e">Fixed ionic lattice — ions cannot move</text>`;
+        inside = `<g class="${uid}-vib">${g}</g><text x="400" y="204" text-anchor="middle" font-size="20" font-weight="900" fill="#c8001e">Fixed ionic lattice — ions vibrate in place</text>`;
       } else if(s.mode === 'ions_nacl' || s.mode === 'ions_cu'){
         const isCu = s.mode === 'ions_cu';
         const pSym = isCu ? 'Cu²⁺' : 'Na⁺', nSym = isCu ? 'SO₄²⁻' : 'Cl⁻';
@@ -2525,10 +2525,22 @@ C['conduct-test'] = el => {
       .${uid}-neg{animation:${uid}n 1.8s ease-in-out infinite alternate}
       .${uid}-el{animation:${uid}e 1.5s ease-in-out infinite alternate}
       .${uid}-flow{stroke-dasharray:14 18;animation:${uid}w 1.1s linear infinite}
+      .${uid}-vib{animation:${uid}v .38s ease-in-out infinite alternate}
+      .${uid}-fl0{animation:${uid}f0 4.2s ease-in-out infinite}
+      .${uid}-fl1{animation:${uid}f1 3.7s ease-in-out infinite}
+      .${uid}-fl2{animation:${uid}f2 4.6s ease-in-out infinite}
+      .${uid}-fl3{animation:${uid}f3 3.9s ease-in-out infinite}
+      .${uid}-fl4{animation:${uid}f4 4.4s ease-in-out infinite}
       @keyframes ${uid}p{from{transform:translateX(-10px)}to{transform:translateX(14px)}}
       @keyframes ${uid}n{from{transform:translateX(10px)}to{transform:translateX(-14px)}}
       @keyframes ${uid}e{from{transform:translateX(12px)}to{transform:translateX(-14px)}}
       @keyframes ${uid}w{from{stroke-dashoffset:0}to{stroke-dashoffset:-32}}
+      @keyframes ${uid}v{0%{transform:translate(-1.2px,-.8px)}50%{transform:translate(1.2px,1px)}100%{transform:translate(-.8px,1.2px)}}
+      @keyframes ${uid}f0{0%,100%{transform:translate(0,0)}33%{transform:translate(18px,14px)}66%{transform:translate(-12px,20px)}}
+      @keyframes ${uid}f1{0%,100%{transform:translate(0,0)}35%{transform:translate(-22px,-12px)}70%{transform:translate(16px,15px)}}
+      @keyframes ${uid}f2{0%,100%{transform:translate(0,0)}40%{transform:translate(-18px,18px)}75%{transform:translate(12px,-10px)}}
+      @keyframes ${uid}f3{0%,100%{transform:translate(0,0)}30%{transform:translate(22px,-16px)}65%{transform:translate(-14px,-10px)}}
+      @keyframes ${uid}f4{0%,100%{transform:translate(0,0)}38%{transform:translate(-20px,-14px)}72%{transform:translate(14px,-18px)}}
     </style>`;
     $('.ct-svg', el).innerHTML = `<svg viewBox="0 0 800 446" style="width:100%;height:100%;display:block" role="img" aria-label="Conductivity test for ${s.label}: ${s.on?'conducts':'does not conduct'}" font-family="Barlow,Arial,sans-serif">
       ${animCss}
