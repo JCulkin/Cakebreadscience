@@ -24,11 +24,12 @@ header .sub{font-size:12px;font-weight:700;text-transform:uppercase;letter-spaci
 header #cbs-account{margin-left:auto}
 main{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
 
-/* Zone 1: Greeting + integrated 1-click Revise CTA */
-.hello{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
-.hello-l{display:flex;gap:14px;align-items:center;min-width:0}
-.hello img{width:68px;height:68px;image-rendering:pixelated;background:var(--paper);border:2px solid var(--ink);flex:none}
-.hello h1{font-size:clamp(28px,5vw,38px)}.hello p{color:var(--muted);font-size:14px}
+/* Zone 1: Greeting + integrated 1-click Revise CTA (kept cleanly up & right on desktop) */
+.hello{display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:nowrap;margin-bottom:14px}
+@media(max-width:860px){.hello{flex-wrap:wrap}}
+.hello-l{display:flex;gap:12px;align-items:center;min-width:0;flex:1 1 auto}
+.hello img{width:60px;height:60px;image-rendering:pixelated;background:var(--paper);border:2px solid var(--ink);flex:none}
+.hello h1{font-size:clamp(26px,4vw,34px)}.hello p{color:var(--muted);font-size:13.5px;margin-top:2px}
 .yr{background:#111;color:#fff;border:0;font:700 12px Barlow,Arial;padding:2px 8px;margin-left:6px;cursor:pointer;vertical-align:1px;border-radius:3px}
 .mode-sw{display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;margin-left:8px;vertical-align:1px;background:var(--paper)}
 .mode-sw button{border:0;background:transparent;color:var(--muted);font:700 12px Barlow,Arial,sans-serif;padding:2px 8px;cursor:pointer;line-height:1.25;white-space:nowrap}
@@ -37,10 +38,13 @@ main{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
 .plain-foot{margin:16px 0 4px;padding:10px 14px;background:var(--soft);border:1.5px dashed var(--line);border-radius:4px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
 .plain-foot button{background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;padding:4px 10px;font:700 13px Barlow,Arial,sans-serif;cursor:pointer;color:var(--ink)}
 .plain-foot button:hover{background:#facc15}
-.qgo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#111;color:var(--cream);border:2px solid #111;border-left:6px solid var(--green);padding:8px 12px 8px 14px}
-.qgo-txt b{font:900 16px/1.1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;display:block;color:#facc15;letter-spacing:.3px}
-.qgo-txt span{font-size:13px;color:#d6d3cb}
-.btn{display:inline-block;background:#facc15;color:#111;border:2px solid #111;box-shadow:0 3px 0 #000;padding:6px 14px;font-size:18px;text-decoration:none;cursor:pointer;white-space:nowrap}
+#quickGo{flex:0 1 auto}
+.qgo{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;background:#111;color:var(--cream);border:2px solid #111;border-left:5px solid var(--green);padding:7px 11px 7px 13px}
+@media(max-width:560px){.qgo{flex-wrap:wrap}}
+.qgo-txt{min-width:0}
+.qgo-txt b{font:900 15.5px/1.1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;display:block;color:#facc15;letter-spacing:.3px}
+.qgo-txt span{font-size:12.5px;color:#d6d3cb;display:block;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:inline-block;background:#facc15;color:#111;border:2px solid #111;box-shadow:0 3px 0 #000;padding:5px 12px;font-size:17px;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn:hover{background:#fde047}
 .btn.alt{background:var(--paper)}.btn.alt:hover{background:#fef3c7}
 .btn.green{background:#4ade80}
@@ -67,11 +71,16 @@ main{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
 .fc-pill:hover{background:#fef3c7}
 .fc-pill.due{background:#fef08a;border-color:#ca8a04;color:#713f12}.fc-pill.due:hover{background:#fde047}
 .fc-pill.ok{background:#dcfce7;border-color:#15803d;color:#15803d}.fc-pill.ok:hover{background:#bbf7d0}
-.subsec{font:900 12.5px 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);margin:12px 0 4px;padding-top:10px;border-top:1px solid #e6e0d2;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.subsec:first-of-type{margin-top:2px;padding-top:8px}
+.todo-group{margin-top:10px;padding:7px 12px 4px;border-radius:6px;border-left:4px solid var(--line);background:var(--soft)}
+.todo-group.hw{border-left-color:#d97706;background:#fffdf6}
+.todo-group.tests{border-left-color:#2563eb;background:#f7faff}
+.subsec{font:900 13.5px 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);margin:0 0 2px;display:flex;align-items:center;gap:6px}
+.todo-group.hw .subsec{color:#92400e}
+.todo-group.tests .subsec{color:#1e40af}
 .todo-pane .a{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;border-top:1px solid #ebe6d9;padding:8px;margin:0 -8px;border-radius:5px;transition:background .12s}
 .todo-pane .a:first-of-type{border-top:0}
-.todo-pane .a:hover,.todo-pane .a:focus-within,.todo-pane .a.open{background:#faf8f2}
+.todo-pane .a:hover,.todo-pane .a:focus-within,.todo-pane .a.open{background:#fff8e6}
+.todo-group.tests .sg-todo-row:hover,.todo-group.tests .sg-todo-row:focus-within,.todo-group.tests .sg-todo-row.open{background:#eef4ff}
 .todo-pane .a-info{flex:1 1 240px;min-width:0}
 .todo-pane .a-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .todo-pane .a-title{font:900 18px/1.1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase}
@@ -135,9 +144,7 @@ details.done-list summary::after{content:' ▾';color:var(--muted)}details.done-
 /* Zone 2: Full-width Breadventure Land hero banner */
 .quest-hero{position:relative;display:block;min-height:192px;background:#151518 url(/img/questing-banner.webp) 380px center/auto 100% no-repeat;border:3px solid #111;box-shadow:0 5px 0 #111;overflow:hidden;margin-bottom:18px;color:var(--cream)}
 .quest-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,17,20,1) 0,rgba(17,17,20,1) 380px,rgba(17,17,20,.65) 435px,rgba(17,17,20,.1) 560px)}
-.quest-hero .in{position:relative;z-index:2;max-width:455px;padding:20px 24px;display:flex;flex-direction:column;gap:6px}
-.quest-hero .kick{display:flex;align-items:center;gap:8px;color:#facc15;font:900 14.5px 'Barlow Condensed',sans-serif;letter-spacing:1.8px;text-transform:uppercase}
-.quest-hero .kick img{width:34px;height:34px;image-rendering:pixelated}
+.quest-hero .in{position:relative;z-index:2;max-width:455px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
 .quest-hero h2{font-size:clamp(32px,4.5vw,42px);line-height:.95;color:#eeeae0;margin:0;letter-spacing:-.5px}
 .quest-hero h2 span{color:#00a03a}
 .quest-hero p{color:#d6d3cb;font-size:14.5px;line-height:1.38}
@@ -367,7 +374,7 @@ async function draw() {
 
   $('main').innerHTML = `
     <div class="hello">
-      <div class="hello-l">${plain ? '' : `<img src="${face}" alt="">`}<div><h1>${hi}, ${esc(name)}</h1><p>${plain ? '' : `Level ${s.l} · `}${st.securedP} of ${QE.stats().withQ} IGCSE spec points secured${streakTxt}</p></div></div>
+      <div class="hello-l">${plain ? '' : `<img src="${face}" alt="">`}<div><h1>${hi}, ${esc(name)}</h1><p>${plain ? '' : `Level ${s.l} · `}${st.securedP}/${QE.stats().withQ} secured${streakTxt}</p></div></div>
       <div id="quickGo"></div>
     </div>
 
@@ -377,9 +384,8 @@ async function draw() {
 
     ${plain ? '' : `<section class="quest-hero" id="questHero" aria-label="Breadventure Land">
       <div class="in">
-        <div class="kick"><img src="/img/mascot/head-pixel-hd.webp" alt="">Live Revision Adventure</div>
         <h2>Breadventure <span>Land</span></h2>
-        <p>Turn IGCSE revision into real power: secure spec points across two days to level up your pixel adventurer and team up on midnight bosses.</p>
+        <p>Explore the fog, raid dungeons and camp at midnight bosses with your class — every right answer powers up your adventurer and helps free the Professor.</p>
         <div class="qstats">
           <span class="qpill hot">Level ${s.l}</span>
           <span class="qpill">🗺️ ${esc(landShort)}</span>
@@ -636,7 +642,7 @@ async function drawSchool() {
   }
   const qg = $('quickGo');
   if (qg && firstAction && y) {
-    qg.innerHTML = `<div class="qgo"><div class="qgo-txt"><b>⚡ Don't know what to do?</b><span>${esc(firstAction.label)}</span></div><a class="btn" href="${firstAction.url}">${firstAction.cta}</a></div>`;
+    qg.innerHTML = `<div class="qgo"><div class="qgo-txt"><b>⚡ Not sure what to do?</b><span>${esc(firstAction.label)}</span></div><a class="btn" href="${firstAction.url}">${firstAction.cta}</a></div>`;
     if (new URLSearchParams(location.search).get('go') === '1') {
       try { history.replaceState(null, '', '/today/'); } catch (e) {}
       location.href = firstAction.url;
@@ -664,8 +670,8 @@ async function drawSchool() {
   box.innerHTML = `<div id="teacherCard">
     <div class="pane-head"><h2>📌 To do</h2>${pills}${fcPill}</div>
     ${noYear}${staleNote}
-    ${openItems.length ? `<div class="subsec"><span>Homework</span></div>${openItems.join('')}` : (!testsHtml && y ? `<p class="small muted" style="margin:6px 0">No open homework right now — pick a target in <a href="#upNextCard"><b>Suggested for you</b></a>${plain ? ' or open Practice Questions below.' : ' or jump into Breadventure Land below.'}</p>` : '')}
-    ${testsHtml ? `<div class="subsec"><span>Upcoming tests</span></div>${testsHtml}` : ''}
+    ${openItems.length ? `<div class="todo-group hw"><div class="subsec"><span>📝 Homework</span></div>${openItems.join('')}</div>` : (!testsHtml && y ? `<p class="small muted" style="margin:6px 0">No open homework right now — pick a target in <a href="#upNextCard"><b>Suggested for you</b></a>${plain ? ' or open Practice Questions below.' : ' or jump into Breadventure Land below.'}</p>` : '')}
+    ${testsHtml ? `<div class="todo-group tests"><div class="subsec"><span>📅 Upcoming tests</span></div>${testsHtml}</div>` : ''}
     ${doneBlock}
   </div>`;
   box.onclick = e => {
