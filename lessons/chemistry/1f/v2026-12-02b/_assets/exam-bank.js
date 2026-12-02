@@ -169,7 +169,7 @@
               : 'Mark scheme';
       const cmdRe = new RegExp('^' + p.command.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i');
       const bodyText = cmdRe.test(p.text) ? `<span class="eb-cmd">${esc(p.command)}</span> ${p.text.replace(cmdRe, '')}` : p.text;
-      const partLabelInline = parts.length > 1 ? `<b class="eb-plbl-n">(${esc(p.label)})</b> ` : '';
+      const partLabelInline = parts.length > 1 ? `<b class="eb-plbl-n" data-orig-lbl="${esc(p.label)}">(${esc(p.label)})</b> ` : '';
       const qBlock = student
         ? `<div class="eb-pq">
             <div class="eb-pq-main">
@@ -185,7 +185,7 @@
             </div>
             <span class="eb-pmk">[${p.marks}]</span>
           </div>`;
-      return `<div class="eb-part${pCls}">
+      return `<div class="eb-part${pCls}" data-marks="${p.marks}">
         ${qBlock}
         ${pTbl}
         <textarea class="eb-ans" placeholder="${student ? 'Jot down your key points here before checking…' : 'Write your answer before opening the mark scheme…'}"></textarea>
@@ -210,12 +210,13 @@
           <div class="eb-badges">${courseBadgeHtml(qCourse, false)}${q.spec.map(s => `<span class="eb-badge spec">${esc(s)}</span>`).join('')}<span class="eb-badge marks">${totMarks} ${totMarks === 1 ? 'mark' : 'marks'}</span></div>
         </div>`;
 
+    const visDaCls = (svg && q.diagram && q.diagram.daOnly) ? ' da-only' : '';
     return `<article class="eb-card${cardCourseCls}" data-qid="${esc(q.id)}" data-course="${esc(qCourse)}">
       ${headHtml}
       <div class="eb-body">
         <div class="eb-stim${hasVis ? ' has-vis' : ''}">
           <div class="eb-stim-txt">${stim}${svg && tbl ? tbl : ''}</div>
-          ${hasVis ? `<div class="eb-vis">${svg || tbl}</div>` : ''}
+          ${hasVis ? `<div class="eb-vis${visDaCls}">${svg || tbl}</div>` : ''}
         </div>
         ${partsHtml}
       </div>
@@ -591,9 +592,44 @@
     });
   }
 
+  function syncMixedCards(root) {
+    if (!root) return;
+    const hideDa = typeof document !== 'undefined' && document.body && document.body.classList.contains('hide-da');
+    root.querySelectorAll('.eb-card').forEach(card => {
+      const allParts = [...card.querySelectorAll('.eb-part')];
+      if (!allParts.length) return;
+      const visParts = hideDa ? allParts.filter(p => !p.classList.contains('da-only')) : allParts;
+      const tot = visParts.reduce((s, p) => s + (+p.dataset.marks || 0), 0);
+      const mkBadge = card.querySelector('.eb-badge.marks');
+      if (mkBadge && tot > 0) mkBadge.textContent = tot + (tot === 1 ? ' mark' : ' marks');
+      const letters = 'abcdefghij';
+      visParts.forEach((p, idx) => {
+        const lbl = p.querySelector('.eb-plbl-n');
+        if (!lbl) return;
+        if (visParts.length <= 1) {
+          lbl.style.display = 'none';
+        } else {
+          lbl.style.display = '';
+          lbl.textContent = hideDa ? `(${letters[idx] || idx + 1})` : `(${lbl.dataset.origLbl || letters[idx]})`;
+        }
+      });
+      const stim = card.querySelector('.eb-stim');
+      const vis = card.querySelector('.eb-vis');
+      if (stim && vis && vis.classList.contains('da-only')) {
+        stim.classList.toggle('has-vis', !hideDa);
+      }
+    });
+  }
+
   function wireStudentPager(wrap) {
     const cards = [...wrap.querySelectorAll(':scope > .eb-card')];
-    if (cards.length <= 1) return;
+    if (cards.length <= 1) {
+      syncMixedCards(wrap);
+      if (typeof MutationObserver !== 'undefined') {
+        new MutationObserver(() => syncMixedCards(wrap)).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      }
+      return;
+    }
     const nav = wrap.querySelector('.eb-nav');
     const tabsEl = wrap.querySelector('.eb-tabs');
     const toggleBtn = wrap.querySelector('.eb-showall');
@@ -610,6 +646,7 @@
     };
 
     const sync = () => {
+      syncMixedCards(wrap);
       const vis = visibleCards();
       if (!vis.length) {
         if (nav) nav.style.display = 'none';
@@ -719,27 +756,45 @@
     const topPos = topGs.map(parseTr).filter(Boolean);
     const botPos = botGs.map(parseTr).filter(Boolean);
     if (!topPos.length || !botPos.length) return;
+    // Pull left (metal) column closer to right (non-metal) column to eliminate wasted horizontal gap
+    const topMinX = Math.min(...topPos.map(p => p[0]));
     const topMaxX = Math.max(...topPos.map(p => p[0]));
     const botMinX = Math.min(...botPos.map(p => p[0]));
+    const botMaxX = Math.max(...botPos.map(p => p[0]));
+    const topPull = (topMaxX - topMinX > 84) ? (topMaxX - topMinX - 76) : 0;
+    const botPull = (botMaxX - botMinX > 98) ? (botMaxX - botMinX - 92) : 0;
+    topGs.forEach((g, i) => {
+      const p = topPos[i];
+      if (p && p[0] <= topMinX + 2 && topPull > 0) {
+        p[0] += topPull;
+        g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
+      }
+    });
     const topMidY = (Math.min(...topPos.map(p => p[1])) + Math.max(...topPos.map(p => p[1]))) / 2;
     const botMidY = (Math.min(...botPos.map(p => p[1])) + Math.max(...botPos.map(p => p[1]))) / 2;
     const dy = topMidY - botMidY;
-    const arrowX = topMaxX + 58;
-    const dx = (arrowX + 64) - (botMinX - 42);
+    const arrowX = topMaxX + 38;
+    const dx = (arrowX + 38) - (botMinX + botPull - 26);
     botGs.forEach((g, i) => {
       const p = botPos[i];
-      if (p) g.setAttribute('transform', `translate(${(p[0] + dx).toFixed(1)} ${(p[1] + dy).toFixed(1)})`);
+      if (!p) return;
+      const nx = (p[0] <= botMinX + 2 ? p[0] + botPull : p[0]) + dx;
+      const ny = p[1] + dy;
+      p[0] = nx;
+      p[1] = ny;
+      g.setAttribute('transform', `translate(${nx.toFixed(1)} ${ny.toFixed(1)})`);
     });
-    kids[arrowIdx].setAttribute('d', `M${arrowX.toFixed(1)} ${topMidY.toFixed(1)}h36`);
-    kids[arrowIdx + 1].setAttribute('d', `M${(arrowX + 44).toFixed(1)} ${topMidY.toFixed(1)}l-11 -7v14z`);
-    const allMaxY = Math.max(...topPos.map(p => p[1]), ...botPos.map(p => p[1] + dy)) + 74;
-    const totalMidX = (Math.min(...topPos.map(p => p[0])) + Math.max(...botPos.map(p => p[0] + dx))) / 2;
-    legG.setAttribute('transform', `translate(${(totalMidX - 110).toFixed(1)} ${allMaxY.toFixed(1)})`);
+    kids[arrowIdx].setAttribute('d', `M${arrowX.toFixed(1)} ${topMidY.toFixed(1)}h22`);
+    kids[arrowIdx + 1].setAttribute('d', `M${(arrowX + 30).toFixed(1)} ${topMidY.toFixed(1)}l-10 -6.5v13z`);
+    const allMaxY = Math.max(...topPos.map(p => p[1]), ...botPos.map(p => p[1])) + 60;
+    const totalMidX = (Math.min(...topPos.map(p => p[0])) + Math.max(...botPos.map(p => p[0]))) / 2;
+    legG.setAttribute('transform', `translate(${(totalMidX - 140).toFixed(1)} ${allMaxY.toFixed(1)})`);
+    legG.querySelectorAll('text').forEach(t => t.setAttribute('font-size', '13.5'));
     extraTxt.forEach(t => {
       if (t.tagName.toLowerCase() === 'text') {
-        t.setAttribute('x', (totalMidX + 165).toFixed(1));
+        t.setAttribute('x', (totalMidX + 145).toFixed(1));
         t.setAttribute('y', allMaxY.toFixed(1));
-        t.setAttribute('font-size', '11');
+        t.setAttribute('font-size', '12.5');
       }
     });
   }
@@ -790,7 +845,10 @@
 
     try {
       const data = await loadTopic(topic);
-      const qs = id ? data.questions.filter(q => q.id === id) : data.questions;
+      const idsFilter = el.dataset.ids ? el.dataset.ids.split(',').map(s => s.trim()).filter(Boolean) : null;
+      const qs = id ? data.questions.filter(q => q.id === id)
+        : idsFilter ? idsFilter.map(k => data.questions.find(q => q.id === k)).filter(Boolean)
+        : data.questions;
       if (!qs.length) { el.textContent = 'Exam question not found: ' + (id || topic); return; }
       if (onSlide) {
         const pre = el.querySelector('[data-s="1"]');
@@ -835,7 +893,7 @@
         el.innerHTML = `<div class="eb-wrap eb-student">${navHtml}${qs.map((q, i) => renderNotesQuestion(q, onlyPart, { studentMode: true, num: i + 1 })).join('')}${pagerHtml}</div>`;
         const wrap = el.querySelector('.eb-student');
         wireSelfMark(el);
-        if (multiQ && wrap) wireStudentPager(wrap);
+        if (wrap) wireStudentPager(wrap);
       }
     } catch (e) {
       el.textContent = 'Could not load exam question: ' + e.message;

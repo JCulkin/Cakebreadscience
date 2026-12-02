@@ -2344,30 +2344,205 @@ C['heat-state'] = el => {
     }
   })(performance.now());
 };
-/* ---- 1a: predict the state from melting and boiling points ---- */
-const SUBST = [['Hydrogen',-259,-253],['Mercury',-39,357],['Water',0,100],['Ethanol',-114,78],['Potassium',63,759],['Iron',1538,2862],['Oxygen',-218,-183],['Bromine',-7,59]];
+/* ---- 1a: predict the state from melting and boiling points (vertical thermometer + live S/L/G) ---- */
+const SUBST = [['Hydrogen',-259,-253],['Oxygen',-218,-183],['Ethanol',-114,78],['Mercury',-39,357],['Bromine',-7,59],['Water',0,100],['Potassium',63,759],['Iron',1538,2862]];
 C['state-predictor'] = el => {
-  el.classList.add('tool'); const deck=isDeck(el), fs=deck?'font-size:30px':'';
-  el.innerHTML=`<div class="bar"><span class="lbl">Substance</span>${SUBST.map((x,i)=>`<button class="btn sb" data-i="${i}" style="${fs}">${x[0]}</button>`).join('')}</div>
-   <div style="padding:14px;${deck?'font-size:34px':''}"><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-    <label>Melting point <input class="mp" type="number" style="width:90px;font:inherit;padding:2px 6px"> °C</label>
-    <label>Boiling point <input class="bp" type="number" style="width:90px;font:inherit;padding:2px 6px"> °C</label>
-    <label>Temperature <input class="tt" type="number" value="25" style="width:80px;font:inherit;padding:2px 6px"> °C</label></div>
-    <div class="sv" style="margin-top:12px"></div></div>`;
-  const mp=$('.mp',el), bp=$('.bp',el), tt=$('.tt',el), out=$('.sv',el);
-  const draw=()=>{ const m=+mp.value, b=+bp.value, t=+tt.value;
-    if(isNaN(m)||isNaN(b)||b<=m){ out.innerHTML='<b>Boiling point must be higher than melting point.</b>'; return; }
-    const st = t<m?'SOLID':t<b?'LIQUID':'GAS', at = (t===m)?' (exactly at the melting point: could be solid or liquid)':(t===b)?' (exactly at the boiling point: could be liquid or gas)':'';
-    const lo=Math.min(m,t)-Math.max(30,(b-m)*0.25), hi=Math.max(b,t)+Math.max(30,(b-m)*0.25), X=v=>20+(v-lo)/(hi-lo)*560;
-    out.innerHTML=`<svg viewBox="0 0 600 110" style="width:100%;max-width:${deck?'1400px':'600px'}${deck?';height:300px':''}" font-family="Barlow,Arial,sans-serif">
-      <rect x="20" y="30" width="${X(m)-20}" height="34" fill="#9cc9f0"/><rect x="${X(m)}" y="30" width="${X(b)-X(m)}" height="34" fill="#4aa3ff"/><rect x="${X(b)}" y="30" width="${580-X(b)}" height="34" fill="#ffd2d2"/>
-      <text x="${(20+X(m))/2}" y="52" text-anchor="middle" font-size="14" font-weight="700">solid</text><text x="${(X(m)+X(b))/2}" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">liquid</text><text x="${(X(b)+580)/2}" y="52" text-anchor="middle" font-size="14" font-weight="700">gas</text>
-      <text x="${X(m)}" y="82" text-anchor="middle" font-size="12">${m} °C</text><text x="${X(b)}" y="82" text-anchor="middle" font-size="12">${b} °C</text>
-      <path d="M${X(t)} 20 l-7 -12 h14z" fill="#8c0013"/><line x1="${X(t)}" x2="${X(t)}" y1="20" y2="70" stroke="#8c0013" stroke-width="3"/><text x="${X(t)}" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#8c0013">${t} °C</text></svg>
-      <div style="font-weight:700;margin-top:6px">At ${t} °C it is a <span style="color:var(--acc)">${st}</span>${at}.</div>
-      <div style="font-size:${deck?'28px':'14px'};color:#555;margin-top:4px">Below the melting point → solid · between the melting and boiling points → liquid · above the boiling point → gas.</div>`; };
-  $$('.sb',el).forEach(b=>b.onclick=()=>{ const x=SUBST[+b.dataset.i]; mp.value=x[1]; bp.value=x[2]; $$('.sb',el).forEach(y=>y.classList.toggle('on',y===b)); draw(); });
-  [mp,bp,tt].forEach(i=>i.oninput=draw); $$('.sb',el)[2].click();
+  el.classList.add('tool'); const deck=isDeck(el), fs=deck?'font-size:24px;padding:6px 12px':'';
+  el.innerHTML=`<div class="bar" style="flex-wrap:wrap;gap:6px">${SUBST.map((x,i)=>`<button type="button" class="btn sb" data-i="${i}" style="${fs}">${x[0]}</button>`).join('')}</div>
+   <div style="display:grid;grid-template-columns:minmax(250px,1.25fr) minmax(210px,1fr);gap:${deck?'20px':'14px'};padding:${deck?'14px 18px':'12px 14px'};align-items:center">
+     <div class="sp-th" style="touch-action:none;cursor:ns-resize"></div>
+     <div style="display:flex;flex-direction:column;align-items:center;gap:${deck?'12px':'8px'}">
+       <div class="sp-badge" style="font:900 ${deck?'34px':'20px'}/1.1 'Barlow Condensed',Arial,sans-serif;letter-spacing:.4px;padding:${deck?'8px 18px':'5px 14px'};border-radius:99px;border:2px solid #111;text-align:center;white-space:nowrap"></div>
+       <canvas class="sp-cv" style="width:100%;max-width:${deck?'380px':'250px'};aspect-ratio:4/3;display:block;border:${deck?'3.5px':'2px'} solid #111;border-radius:10px;background:#fff"></canvas>
+       <div style="width:100%;max-width:${deck?'380px':'250px'};display:flex;align-items:center;gap:8px">
+         <input type="range" class="sp-rng" min="0" max="1000" step="1" style="flex:1;accent-color:#c8001e;cursor:pointer" aria-label="Temperature">
+         <button type="button" class="btn sp-room" style="${deck?'font-size:20px;padding:5px 10px':'font-size:12.5px;padding:4px 8px'};white-space:nowrap">25 °C</button>
+       </div>
+     </div>
+   </div>`;
+
+  const thBox=$('.sp-th',el), badge=$('.sp-badge',el), cv=$('.sp-cv',el), rng=$('.sp-rng',el), btnRoom=$('.sp-room',el);
+  const ctx=cv.getContext('2d');
+
+  let curM=0, curB=100, curT=25, active=true;
+  const STEM_TOP=22, STEM_BOT=248, STEM_H=STEM_BOT-STEM_TOP;
+  const T_MIN=-273, T_MAX=3400, LOG_DEN=Math.log1p((T_MAX-100)/160);
+
+  // Shared non-linear global temperature scale: linear below 100 °C, log above 100 °C
+  // Keeps 25 °C steady near the middle (~43%) while MP & BP visibly move up/down per substance!
+  function gFrac(t){
+    t=Math.max(T_MIN,Math.min(T_MAX,t));
+    return t<=100 ? ((t-T_MIN)/373)*0.54 : 0.54+(Math.log1p((t-100)/160)/LOG_DEN)*0.46;
+  }
+  function gTemp(u){
+    u=Math.max(0,Math.min(1,u));
+    return u<=0.54 ? T_MIN+(u/0.54)*373 : 100+160*(Math.exp(((u-0.54)/0.46)*LOG_DEN)-1);
+  }
+  function mpBpFracs(){
+    const fm=Math.max(0.05, Math.min(0.79, gFrac(curM)));
+    const fb=Math.max(fm+0.105, Math.min(0.93, gFrac(curB)));
+    return {fm, fb};
+  }
+  function tempToFrac(t){
+    const {fm,fb}=mpBpFracs(), gm=gFrac(curM), gb=gFrac(curB), gt=gFrac(t);
+    if(t<=curM) return gm>0 ? (gt/gm)*fm : 0;
+    if(t<=curB) return fm + ((gt-gm)/Math.max(1e-6,gb-gm))*(fb-fm);
+    return fb + ((gt-gb)/Math.max(1e-6,1-gb))*(1-fb);
+  }
+  function fracToTemp(f){
+    f=Math.max(0,Math.min(1,f));
+    const {fm,fb}=mpBpFracs(), gm=gFrac(curM), gb=gFrac(curB);
+    let u;
+    if(f<=fm) u=fm>0 ? (f/fm)*gm : 0;
+    else if(f<=fb) u=gm + ((f-fm)/Math.max(1e-6,fb-fm))*(gb-gm);
+    else u=gb + ((f-fb)/Math.max(1e-6,1-fb))*(1-gb);
+    return Math.round(gTemp(u));
+  }
+  function fmtT(v){ return (v<0 ? '−'+Math.abs(v) : String(v))+' °C'; }
+  function stateOf(t){ return t<curM?'solid':(t===curM?'melting':(t<curB?'liquid':(t===curB?'boiling':'gas'))); }
+
+  // Live 24-particle S/L/G animation
+  const N=24, cols=6, rows=4, P=[];
+  for(let i=0;i<N;i++) P.push({x:0,y:0,vx:(Math.random()-.5)*90,vy:(Math.random()-.5)*90,ph:Math.random()*6.28,col:i%cols,row:Math.floor(i/cols)});
+  let lastSt='';
+  function seedParticles(st){
+    const W=240, H=180, r=7.5, sp=r*2.15;
+    if(st==='solid'||st==='melting'){
+      const bx=(W-(cols-1)*sp)/2, by=H-18-(rows-1)*sp;
+      P.forEach(p=>{ p.hx=bx+p.col*sp; p.hy=by+p.row*sp; p.x=p.hx; p.y=p.hy; });
+    } else if(st==='liquid'||st==='boiling'){
+      P.forEach((p,i)=>{ p.x=26+(i%8)*26+(Math.random()-0.5)*6; p.y=H-18-Math.floor(i/8)*20+(Math.random()-0.5)*5; p.vx=(Math.random()-.5)*46; p.vy=(Math.random()-.5)*22; });
+    } else {
+      P.forEach(p=>{ p.x=22+Math.random()*(W-44); p.y=22+Math.random()*(H-44); const a=Math.random()*6.28; p.vx=Math.cos(a)*125; p.vy=Math.sin(a)*125; });
+    }
+  }
+
+  function renderThermometer(){
+    const {fm,fb}=mpBpFracs();
+    const yMP=STEM_BOT-fm*STEM_H, yBP=STEM_BOT-fb*STEM_H;
+    const st=stateOf(curT), f=tempToFrac(curT), yT=STEM_BOT-f*STEM_H;
+    const yRoom=STEM_BOT-tempToFrac(25)*STEM_H;
+    rng.value=Math.round(f*1000);
+
+    const cfg={
+      solid:  {txt:'SOLID',   bg:'#e0f2fe', fg:'#0369a1'},
+      melting:{txt:'MELTING', bg:'#dbeafe', fg:'#1d4ed8'},
+      liquid: {txt:'LIQUID',  bg:'#bfdbfe', fg:'#1e40af'},
+      boiling:{txt:'BOILING', bg:'#ffedd5', fg:'#c2410c'},
+      gas:    {txt:'GAS',     bg:'#fee2e2', fg:'#b91c1c'}
+    }[st];
+    badge.style.background=cfg.bg; badge.style.color=cfg.fg;
+    badge.textContent=`${cfg.txt} · ${fmtT(curT)}`;
+    if(st!==lastSt){ seedParticles(st); lastSt=st; }
+
+    const hGas=yBP-STEM_TOP, hLiq=yMP-yBP, hSol=STEM_BOT-yMP;
+    const lbl=(txt,y,h,col,on)=>h<16?'':`<text x="179" y="${y+(h<24?4:5.5)}" text-anchor="middle" font-size="${h<24?11:15}" font-weight="900" fill="${col}" opacity="${on?1:.45}">${txt}</text>`;
+
+    thBox.innerHTML=`<svg viewBox="0 0 360 306" style="width:100%;max-width:${deck?'520px':'360px'};display:block;margin:0 auto;user-select:none" font-family="Barlow,Arial,sans-serif">
+      <!-- 3 State Zones moving dynamically per substance -->
+      <rect x="96" y="${STEM_TOP}" width="166" height="${hGas}" rx="6" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.5"/>
+      <rect x="96" y="${yBP}" width="166" height="${hLiq}" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+      <rect x="96" y="${yMP}" width="166" height="${hSol}" rx="6" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/>
+      ${lbl('GAS', STEM_TOP+hGas/2, hGas, '#991b1b', st==='gas')}
+      ${lbl('LIQUID', yBP+hLiq/2, hLiq, '#1e40af', st==='liquid')}
+      ${lbl('SOLID', yMP+hSol/2, hSol, '#0369a1', st==='solid')}
+
+      <!-- BP & MP fixed boundary lines + read-only labels -->
+      <line x1="76" y1="${yBP}" x2="270" y2="${yBP}" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <text x="276" y="${yBP-2}" font-size="11.5" font-weight="800" fill="#b91c1c">BP</text>
+      <text x="276" y="${yBP+12}" font-size="12.5" font-weight="900" fill="#111">${fmtT(curB)}</text>
+
+      <line x1="76" y1="${yMP}" x2="270" y2="${yMP}" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <text x="276" y="${yMP-2}" font-size="11.5" font-weight="800" fill="#1d4ed8">MP</text>
+      <text x="276" y="${yMP+12}" font-size="12.5" font-weight="900" fill="#111">${fmtT(curM)}</text>
+
+      <!-- Subtle 25 °C room reference tick -->
+      ${Math.abs(yT-yRoom)>22 ? `<line x1="42" y1="${yRoom}" x2="54" y2="${yRoom}" stroke="#64748b" stroke-width="2"/><text x="38" y="${yRoom+4}" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748b">25°</text>` : ''}
+
+      <!-- Vertical Glass Thermometer -->
+      <rect x="54" y="${STEM_TOP-8}" width="24" height="${STEM_H+26}" rx="12" fill="#fff" stroke="#111" stroke-width="3.2"/>
+      <rect x="61" y="${yT}" width="10" height="${STEM_BOT+20-yT}" fill="#c8001e"/>
+      <circle cx="66" cy="274" r="22" fill="#c8001e" stroke="#111" stroke-width="3.2"/>
+      <circle cx="59" cy="267" r="5.5" fill="#fff" opacity=".45"/>
+
+      <!-- Draggable Current Temperature Pointer -->
+      <line x1="50" y1="${yT}" x2="266" y2="${yT}" stroke="#111" stroke-width="2.8"/>
+      <circle cx="66" cy="${yT}" r="8.5" fill="#fff" stroke="#c8001e" stroke-width="3.2"/>
+      <rect x="2" y="${yT-12}" width="48" height="24" rx="6" fill="#c8001e"/>
+      <text x="26" y="${yT+4.5}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">${fmtT(curT).replace(' °C','°')}</text>
+    </svg>`;
+  }
+
+  function setTempFromPointer(clientY){
+    const svg=$('svg',thBox); if(!svg) return;
+    const r=svg.getBoundingClientRect();
+    const sy=(clientY-r.top)*(306/r.height);
+    const f=(STEM_BOT-sy)/STEM_H;
+    curT=fracToTemp(f);
+    renderThermometer();
+  }
+  let drag=false;
+  thBox.addEventListener('pointerdown', e=>{ drag=true; thBox.setPointerCapture(e.pointerId); setTempFromPointer(e.clientY); });
+  thBox.addEventListener('pointermove', e=>{ if(drag) setTempFromPointer(e.clientY); });
+  thBox.addEventListener('pointerup',   ()=>{ drag=false; });
+  thBox.addEventListener('pointercancel',()=>{ drag=false; });
+
+  rng.oninput=()=>{ curT=fracToTemp(+rng.value/1000); renderThermometer(); };
+  btnRoom.onclick=()=>{ curT=25; renderThermometer(); };
+
+  $$('.sb',el).forEach(b=>b.onclick=()=>{
+    const x=SUBST[+b.dataset.i]; curM=x[1]; curB=x[2];
+    $$('.sb',el).forEach(y=>y.classList.toggle('on',y===b));
+    renderThermometer();
+  });
+
+  if(window.IntersectionObserver){
+    new IntersectionObserver(es=>{ active=es[0].isIntersecting; },{threshold:0.05}).observe(el);
+  }
+  let lastT=performance.now();
+  (function tick(now){
+    requestAnimationFrame(tick);
+    const dt=Math.min((now-lastT)/1000,0.05); lastT=now;
+    if(!active||document.hidden||!el.isConnected) return;
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const W=240, H=180;
+    if(cv.width!==W*dpr||cv.height!==H*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
+    ctx.save(); ctx.scale(dpr,dpr);
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+    const st=stateOf(curT), r=7.5;
+
+    if(st==='solid'||st==='melting'){
+      const amp=st==='melting'?2.6:1.3;
+      P.forEach(p=>{ p.ph+=(st==='melting'?18:11)*dt; p.x=p.hx+Math.sin(p.ph)*amp; p.y=p.hy+Math.cos(p.ph*1.17)*amp; });
+    } else if(st==='liquid'||st==='boiling'){
+      const topY=st==='boiling'?56:88;
+      P.forEach((p,i)=>{
+        p.vy+=95*dt;
+        p.x+=p.vx*dt; p.y+=p.vy*dt;
+        if(p.x<r+6){p.x=r+6;p.vx=Math.abs(p.vx);}
+        if(p.x>W-r-6){p.x=W-r-6;p.vx=-Math.abs(p.vx);}
+        if(p.y>H-r-6){p.y=H-r-6;p.vy=-Math.abs(p.vy)*0.55-(st==='boiling'?28:12);}
+        if(p.y<topY){p.y=topY;p.vy=Math.abs(p.vy)*0.4;}
+        for(let j=i+1;j<N;j++){
+          const q=P[j], dx=q.x-p.x, dy=q.y-p.y, d=Math.hypot(dx,dy), min=r*2.02;
+          if(d>0.01&&d<min){ const push=(min-d)*0.5, nx=dx/d, ny=dy/d; p.x-=nx*push; p.y-=ny*push; q.x+=nx*push; q.y+=ny*push; }
+        }
+      });
+    } else {
+      P.forEach(p=>{
+        p.x+=p.vx*dt; p.y+=p.vy*dt;
+        if(p.x<r+6){p.x=r+6;p.vx=Math.abs(p.vx);}
+        if(p.x>W-r-6){p.x=W-r-6;p.vx=-Math.abs(p.vx);}
+        if(p.y<r+6){p.y=r+6;p.vy=Math.abs(p.vy);}
+        if(p.y>H-r-6){p.y=H-r-6;p.vy=-Math.abs(p.vy);}
+      });
+    }
+    ctx.fillStyle='#2563eb'; ctx.strokeStyle='#0f172a'; ctx.lineWidth=1.5;
+    for(let i=0;i<N;i++){ ctx.beginPath(); ctx.arc(P[i].x,P[i].y,r,0,6.283); ctx.fill(); ctx.stroke(); }
+    ctx.restore();
+  })(performance.now());
+
+  $$('.sb',el)[5].click(); // Start on Water (0 °C / 100 °C)
 };
 
 /* ---- 1a: bromine diffusing into air ---- */
