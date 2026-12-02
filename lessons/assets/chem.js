@@ -1630,7 +1630,7 @@ C['state-change'] = el => {
   let vis=true; const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;}); io.observe(cv);
   (function loop(){ if(vis&&cv.offsetParent!==null){ step(); draw(); } requestAnimationFrame(loop); })();
 };
-/* ---- 1a: States of Matter & Heating/Cooling Lab (misconception-proof SLG: constant particle colour/size, empty space, PhET-style Flame/Ice bucket, live heating/cooling curve) ---- */
+/* ---- 1a: States of Matter & Heating/Cooling Lab (misconception-proof SLG: constant particle colour/size, empty space, PhET-style Flame/Ice bucket, live heating/cooling curve, hidden gear popover for atom count/size + spatial grid) ---- */
 C['heat-state'] = el => {
   const deck = isDeck(el);
   const compact = el.dataset.compact === '1';
@@ -1682,11 +1682,28 @@ C['heat-state'] = el => {
         <div class="hs-cap" style="padding:${deck?'8px 12px':'7px 10px'};border-radius:7px;border-left:5px solid #155a9c;background:#eef5fc;font-size:${deck?28:13.5}px;line-height:1.25"></div>
       </div>`;
 
+  const popFs = deck ? '22px' : '12.5px';
   el.innerHTML = `${topBarHtml}
     <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?14:12}px;flex:1;min-height:0;align-items:stretch">
       <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;min-height:0">
-        <div style="border:${deck?3:2}px solid #111;border-radius:9px;overflow:hidden;background:#f8f7f3;flex:1;min-height:0;display:flex">
+        <div style="position:relative;border:${deck?3:2}px solid #111;border-radius:9px;overflow:hidden;background:#f8f7f3;flex:1;min-height:0;display:flex">
           <canvas class="hs-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:540/405'}"></canvas>
+          <button type="button" class="hs-gear" title="Particle count & size settings" aria-label="Particle count and size settings" style="position:absolute;top:6px;right:6px;z-index:5;width:${deck?38:26}px;height:${deck?38:26}px;border-radius:6px;border:1.5px solid rgba(15,23,42,.25);background:rgba(255,255,255,.78);color:#334155;font-size:${deck?22:14}px;line-height:1;cursor:pointer;opacity:.52;transition:opacity .15s">⚙</button>
+          <div class="hs-pop" style="display:none;position:absolute;top:${deck?48:36}px;right:6px;z-index:6;width:${deck?310:226}px;background:rgba(255,255,255,.97);border:2px solid #111;border-radius:9px;padding:${deck?'12px 14px':'9px 11px'};box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:${popFs};color:#111;flex-direction:column;gap:${deck?9:7}px">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800">
+              <span>Atoms &amp; size</span>
+              <span class="hs-fps" style="font-family:ui-monospace,Consolas,monospace;font-size:${deck?18:11.5}px;padding:1px 6px;border-radius:4px;background:#dcfce7;color:#14532d">60 FPS</span>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:2px;font-weight:700">
+              <span style="display:flex;justify-content:space-between"><span>Atoms</span><b class="hs-nv" style="color:#155a9c">32</b></span>
+              <input class="hs-nr" type="range" min="12" max="350" step="2" value="32" style="width:100%;accent-color:#155a9c;cursor:pointer">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:2px;font-weight:700">
+              <span style="display:flex;justify-content:space-between"><span>Atom radius</span><b class="hs-rv" style="color:#155a9c">10.5 px</b></span>
+              <input class="hs-rr" type="range" min="3.5" max="18" step="0.5" value="10.5" style="width:100%;accent-color:#155a9c;cursor:pointer">
+            </label>
+            <button type="button" class="hs-drst" style="font:700 ${deck?18:12}px/1 Barlow,Arial,sans-serif;padding:${deck?'7px 10px':'5px 8px'};border:1.5px solid #888;border-radius:6px;background:#f8f7f3;color:#111;cursor:pointer">Reset defaults (32 · 10.5 px)</button>
+          </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:${deck?8:6}px">
           <button type="button" class="hs-cool" style="${bSt};background:#0b6bcb;border-color:#0b6bcb;color:#fff">🧊 Ice</button>
@@ -1704,52 +1721,27 @@ C['heat-state'] = el => {
   const heatBtn = $('.hs-heat', el), coolBtn = $('.hs-cool', el), stopBtn = $('.hs-stop', el), clrBtn = $('.hs-clr', el);
   const kb = $('.hs-kb', el), kp = $('.hs-kp', el), fb = $('.hs-fb', el), fp = $('.hs-fp', el), fl = $('.hs-fl', el), cap = $('.hs-cap', el);
   const liqJmp = $('.hs-jmp[data-j="liquid"]', el);
+  const gearBtn = $('.hs-gear', el), popEl = $('.hs-pop', el), fpsEl = $('.hs-fps', el);
+  const nrEl = $('.hs-nr', el), nvEl = $('.hs-nv', el), rrEl = $('.hs-rr', el), rvEl = $('.hs-rv', el), drstBtn = $('.hs-drst', el);
 
   const CW = 540, CH = 405;
   // Sealed glass vessel interior (pure empty space — never tinted blue, zero text inside!)
   const VX0 = 96, VX1 = 496, VY0 = 26, VY1 = 288, VW = VX1 - VX0, VH = VY1 - VY0;
-  const N = 32, R = 10.5;
 
-  // Build centred 8x4 close-packed solid crystal block (fixed shape with empty space left & right)
-  const COLS = 8, ROWS = 4, DX = 21.8, DY = 19.2;
-  const blockW = (COLS - 1) * DX + DX * 0.5;
-  const blockX0 = VX0 + (VW - blockW) / 2;
-  const sites = [];
-  for (let row = 0; row < ROWS; row++) {
-    for (let col = 0; col < COLS; col++) {
-      const sx = blockX0 + col * DX + (row % 2 ? DX * 0.5 : 0);
-      const sy = VY1 - R - 1 - row * DY;
-      const edgeScore = row * 2.2 + Math.abs(col - (COLS - 1) / 2) * 0.65;
-      sites.push({ x: sx, y: sy, row, col, edgeScore });
-    }
-  }
-  const meltRank = sites.map((s, i) => ({ i, sc: s.edgeScore + (i % 3) * 0.08 })).sort((a, b) => b.sc - a.sc);
-  const meltOrder = new Array(N);
-  meltRank.forEach((o, r) => { meltOrder[o.i] = r; });
-
-  const boilOrder = [...Array(N)].map((_, i) => i).sort((a, b) => Math.sin(a * 12.9898) - Math.sin(b * 12.9898));
-  const boilRank = new Array(N);
-  boilOrder.forEach((idx, r) => { boilRank[idx] = r; });
+  let N = 32, R = 10.5;
+  let sites = [], meltOrder = [], boilRank = [], P = [];
 
   let subst = 'water';
   let E = 12;
   let rate = 0;
   let showAtt = false;
+  let popOpen = false;
   let clock = 0;
-  // Cumulative integrated oscillator phases — guarantees 100% smooth slowing/speeding with ZERO frequency jumps!
   let solidPhase = 0;
   let liqPhase = 0;
   let graphPts = [];
   let graphT = 0;
   let lastGraphT = -1;
-
-  // 32 identical particles — CONSTANT colour & CONSTANT diameter across every state
-  const P = sites.map((s, i) => ({
-    i, x: s.x, y: s.y, vx: 0, vy: 0,
-    role: 'solid',
-    evap: false, evapTimer: 0,
-    ph: i * 1.91
-  }));
 
   const stateAt = (eVal, s) => {
     if (s === 'co2') {
@@ -1762,6 +1754,66 @@ C['heat-state'] = el => {
     if (eVal < 60) return { T: ((eVal - 36) / 24) * 100, phase: 'liquid', plateau: false, meltF: 1, boilF: 0, subF: 0 };
     if (eVal <= 84) return { T: 100, phase: 'boiling', plateau: true, meltF: 1, boilF: (eVal - 60) / 24, subF: 0 };
     return { T: 100 + ((eVal - 84) / 16) * 40, phase: 'gas', plateau: false, meltF: 1, boilF: 1, subF: 1 };
+  };
+
+  // Dynamically build centred hex-packed lattice & particle array for any (N, R)
+  const rebuildParticles = keepState => {
+    const DX = R * 2.08, DY = R * 1.82;
+    const maxCols = Math.max(2, Math.floor((VW - 2 * R - 8) / DX));
+    let cols = Math.min(maxCols, Math.max(2, Math.round(Math.sqrt(N * 1.85))));
+    let rows = Math.ceil(N / cols);
+    if (rows * DY > VH - 2 * R - 8) {
+      cols = maxCols;
+      rows = Math.ceil(N / cols);
+    }
+    const blockW = (cols - 1) * DX + (rows > 1 ? DX * 0.5 : 0);
+    const blockX0 = Math.max(VX0 + R + 2, VX0 + (VW - blockW) / 2);
+
+    sites = [];
+    for (let idx = 0; idx < N; idx++) {
+      const row = Math.floor(idx / cols);
+      const col = idx % cols;
+      const sx = Math.min(VX1 - R - 2, blockX0 + col * DX + (row % 2 ? DX * 0.5 : 0));
+      const sy = Math.max(VY0 + R + 2, VY1 - R - 1 - row * DY);
+      const edgeScore = row * 2.2 + Math.abs(col - (cols - 1) / 2) * 0.65;
+      sites.push({ x: sx, y: sy, row, col, edgeScore });
+    }
+    const meltRank = sites.map((s, i) => ({ i, sc: s.edgeScore + (i % 3) * 0.08 })).sort((a, b) => b.sc - a.sc);
+    meltOrder = new Array(N);
+    meltRank.forEach((o, r) => { meltOrder[o.i] = r; });
+
+    const boilOrder = [...Array(N)].map((_, i) => i).sort((a, b) => Math.sin(a * 12.9898) - Math.sin(b * 12.9898));
+    boilRank = new Array(N);
+    boilOrder.forEach((idx, r) => { boilRank[idx] = r; });
+
+    const st = stateAt(E, subst);
+    const liqCols = Math.max(2, Math.floor((VW - 2 * R - 6) / (R * 2.12)));
+    P = sites.map((s, idx) => {
+      let role = 'solid';
+      if (keepState) {
+        if (subst === 'co2') role = ((meltOrder[idx] + 0.5) / N <= st.subF) ? 'gas' : 'solid';
+        else if ((boilRank[idx] + 0.5) / N <= st.boilF) role = 'gas';
+        else if ((meltOrder[idx] + 0.5) / N <= st.meltF) role = 'liquid';
+      }
+      if (role === 'solid') {
+        return { i: idx, x: s.x, y: s.y, vx: 0, vy: 0, role: 'solid', evap: false, evapTimer: 0, ph: idx * 1.91 };
+      }
+      if (role === 'liquid') {
+        const lRow = Math.floor(idx / liqCols), lCol = idx % liqCols;
+        const lx = Math.min(VX1 - R - 2, VX0 + R + 4 + lCol * (R * 2.12) + (lRow % 2 ? R * 0.9 : 0));
+        const ly = Math.max(VY0 + R + 2, VY1 - R - 2 - lRow * (R * 1.85));
+        const a = Math.random() * 6.283;
+        return { i: idx, x: lx, y: ly, vx: Math.cos(a) * 80, vy: Math.sin(a) * 45, role: 'liquid', evap: false, evapTimer: 0, ph: idx * 1.91 };
+      }
+      const a2 = Math.random() * 6.283;
+      return {
+        i: idx,
+        x: VX0 + R + 6 + Math.random() * Math.max(10, VW - 2 * R - 12),
+        y: VY0 + R + 6 + Math.random() * Math.max(10, VH - 2 * R - 12),
+        vx: Math.cos(a2) * 195, vy: Math.sin(a2) * 195,
+        role: 'gas', evap: false, evapTimer: 0, ph: idx * 1.91
+      };
+    });
   };
 
   const setRate = r => {
@@ -1780,34 +1832,15 @@ C['heat-state'] = el => {
 
   const snapState = kind => {
     setRate(0);
-    let phys = kind;
-    if (kind === 'melt') { E = 13; phys = 'solid'; }
-    else if (kind === 'boil') { E = 55; phys = 'liquid'; }
+    if (kind === 'melt') { E = 13; }
+    else if (kind === 'boil') { E = 55; }
     else {
-      if (subst === 'co2' && kind === 'liquid') { kind = 'gas'; phys = 'gas'; }
+      if (subst === 'co2' && kind === 'liquid') kind = 'gas';
       E = subst === 'co2'
         ? (kind === 'solid' ? 18 : 85)
         : (kind === 'solid' ? 12 : kind === 'liquid' ? 48 : 92);
     }
-    P.forEach((p, idx) => {
-      p.evap = false; p.evapTimer = 0;
-      if (phys === 'solid') {
-        p.role = 'solid'; p.x = sites[idx].x; p.y = sites[idx].y; p.vx = 0; p.vy = 0;
-      } else if (phys === 'liquid') {
-        p.role = 'liquid';
-        const row = Math.floor(idx / 16), col = idx % 16;
-        p.x = VX0 + 18 + col * 23.5 + (row % 2 ? 10 : 0);
-        p.y = VY1 - R - 2 - row * 20;
-        const a = Math.random() * 6.28;
-        p.vx = Math.cos(a) * 80; p.vy = Math.sin(a) * 45;
-      } else {
-        p.role = 'gas';
-        p.x = VX0 + R + 10 + Math.random() * (VW - 2 * R - 20);
-        p.y = VY0 + R + 10 + Math.random() * (VH - 2 * R - 20);
-        const a = Math.random() * 6.28;
-        p.vx = Math.cos(a) * 195; p.vy = Math.sin(a) * 195;
-      }
-    });
+    rebuildParticles(true);
     resetGraph();
     updateUI();
   };
@@ -1873,6 +1906,20 @@ C['heat-state'] = el => {
     cap.innerHTML = msg;
   };
 
+  // Spatial-hash helper so 350 particles stay fast instead of O(N^2)
+  const buildGrid = cellSz => {
+    const g = new Map();
+    for (let i = 0; i < N; i++) {
+      const p = P[i];
+      const cx = Math.floor((p.x - VX0) / cellSz), cy = Math.floor((p.y - VY0) / cellSz);
+      const key = (cx + 100) * 1000 + (cy + 100);
+      let bucket = g.get(key);
+      if (!bucket) { bucket = []; g.set(key, bucket); }
+      bucket.push(i);
+    }
+    return g;
+  };
+
   const step = dt => {
     clock += dt;
     if (Math.abs(rate) > 0.02) {
@@ -1890,9 +1937,9 @@ C['heat-state'] = el => {
     }
 
     const st = stateAt(E, subst);
-    // Smooth integrated vibration frequency (strictly monotonic with T, never jumps when T stops!)
+    const rScale = Math.max(0.42, Math.min(1.3, R / 10.5));
     const solidNorm = subst === 'co2' ? Math.max(0, Math.min(1, (st.T + 120) / 42)) : Math.max(0, Math.min(1, (st.T + 30) / 30));
-    const vibAmp = 0.85 + solidNorm * 2.75;
+    const vibAmp = (0.85 + solidNorm * 2.75) * rScale;
     const vibFreq = 7.5 + solidNorm * 13.5;
     const liqNorm = Math.max(0, Math.min(1, st.T / 100));
     const liqVibFreq = 20 + liqNorm * 14;
@@ -1900,8 +1947,8 @@ C['heat-state'] = el => {
     liqPhase += liqVibFreq * dt;
 
     let evapCount = 0;
-    P.forEach(p => { if (p.evap) evapCount++; });
-    const maxEvap = (subst === 'water' && st.phase === 'liquid' && st.T > 50) ? Math.min(2, Math.floor((st.T - 40) / 28)) : 0;
+    for (let i = 0; i < N; i++) if (P[i].evap) evapCount++;
+    const maxEvap = (subst === 'water' && st.phase === 'liquid' && st.T > 50) ? Math.min(Math.max(2, Math.round(N * 0.05)), Math.floor((st.T - 40) / 28) * Math.max(1, Math.round(N / 40))) : 0;
 
     for (let i = 0; i < N; i++) {
       const p = P[i];
@@ -1928,7 +1975,7 @@ C['heat-state'] = el => {
         if (p.evap) {
           p.evapTimer -= dt;
           if (p.evapTimer <= 0 && p.y > VY1 - 75) p.evap = false;
-        } else if (evapCount < maxEvap && p.y < VY1 - 28 && Math.random() < 0.008) {
+        } else if (evapCount < maxEvap && p.y < VY1 - 2.6 * R && Math.random() < 0.008) {
           p.evap = true; p.evapTimer = 2.6 + Math.random() * 1.5; evapCount++;
           p.vx = (Math.random() - 0.5) * 140; p.vy = -(95 + Math.random() * 50);
         }
@@ -1937,10 +1984,12 @@ C['heat-state'] = el => {
       }
     }
 
-    // 3 physics substeps for non-overlapping close-packed liquid & crisp gas bounces
-    const sub = 3, h = dt / sub;
+    const sub = N > 180 ? 2 : 3, h = dt / sub;
     const liqSpeed = 68 + liqNorm * 68;
     const gasSpeed = 175 + Math.max(0, (st.T - (subst === 'co2' ? -78 : 100)) / 40) * 65;
+    const minD = R * 2.02, minD2 = minD * minD;
+    const cohD = R * 3.1, cohD2 = cohD * cohD;
+    const cellSz = Math.max(12, cohD + 1);
 
     for (let s = 0; s < sub; s++) {
       for (let i = 0; i < N; i++) {
@@ -1950,8 +1999,7 @@ C['heat-state'] = el => {
           const jx = Math.sin(solidPhase + p.ph) * vibAmp + Math.cos(solidPhase * 1.37 + p.ph * 2) * vibAmp * 0.35;
           const jy = Math.cos(solidPhase * 1.13 + p.ph * 1.5) * vibAmp + Math.sin(solidPhase * 1.51 + p.ph) * vibAmp * 0.35;
           const tx = home.x + jx, ty = home.y + jy;
-          p.vx = (tx - p.x) * 14;
-          p.vy = (ty - p.y) * 14;
+          p.vx = (tx - p.x) * 14; p.vy = (ty - p.y) * 14;
           p.x += p.vx * h; p.y += p.vy * h;
         } else if (p.role === 'liquid' && !p.evap) {
           p.vy += 620 * h;
@@ -1960,13 +2008,8 @@ C['heat-state'] = el => {
           const damp = Math.pow(0.58, h);
           p.vx *= damp; p.vy *= damp;
           const sp = Math.hypot(p.vx, p.vy) || 1;
-          if (sp < liqSpeed * 0.55) {
-            const boost = (liqSpeed * 0.55) / sp;
-            p.vx *= boost; p.vy *= boost;
-          } else if (sp > liqSpeed * 1.55) {
-            const capSp = (liqSpeed * 1.55) / sp;
-            p.vx *= capSp; p.vy *= capSp;
-          }
+          if (sp < liqSpeed * 0.55) { const b = (liqSpeed * 0.55) / sp; p.vx *= b; p.vy *= b; }
+          else if (sp > liqSpeed * 1.55) { const c = (liqSpeed * 1.55) / sp; p.vx *= c; p.vy *= c; }
           p.x += p.vx * h; p.y += p.vy * h;
         } else {
           if (p.evap) p.vy += 32 * h;
@@ -1983,31 +2026,41 @@ C['heat-state'] = el => {
         if (p.y > VY1 - R) { p.y = VY1 - R; p.vy = -Math.abs(p.vy) * (p.role === 'liquid' ? 0.65 : 1); }
       }
 
-      const minD = R * 2.02;
+      // Spatial-grid neighbor collisions & liquid cohesion
+      const grid = buildGrid(cellSz);
       for (let i = 0; i < N; i++) {
         const a = P[i];
-        for (let j = i + 1; j < N; j++) {
-          const b = P[j];
-          const dx = b.x - a.x, dy = b.y - a.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 === 0) continue;
-          if (d2 < minD * minD) {
-            const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, ov = (minD - d) * 0.5;
-            if (a.role === 'solid' && b.role === 'solid') continue;
-            if (a.role === 'solid') { b.x += nx * ov * 2; b.y += ny * ov * 2; }
-            else if (b.role === 'solid') { a.x -= nx * ov * 2; a.y -= ny * ov * 2; }
-            else { a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov; }
-            const rvx = b.vx - a.vx, rvy = b.vy - a.vy, vn = rvx * nx + rvy * ny;
-            if (vn < 0) {
-              const rest = (a.role === 'gas' && b.role === 'gas') ? 0.98 : 0.78;
-              const imp = -(1 + rest) * vn * 0.5;
-              if (a.role !== 'solid') { a.vx -= imp * nx; a.vy -= imp * ny; }
-              if (b.role !== 'solid') { b.vx += imp * nx; b.vy += imp * ny; }
+        const cx = Math.floor((a.x - VX0) / cellSz), cy = Math.floor((a.y - VY0) / cellSz);
+        for (let ox = -1; ox <= 1; ox++) {
+          for (let oy = -1; oy <= 1; oy++) {
+            const bucket = grid.get((cx + ox + 100) * 1000 + (cy + oy + 100));
+            if (!bucket) continue;
+            for (let bi = 0; bi < bucket.length; bi++) {
+              const j = bucket[bi];
+              if (j <= i) continue;
+              const b = P[j];
+              const dx = b.x - a.x, dy = b.y - a.y;
+              const d2 = dx * dx + dy * dy;
+              if (d2 === 0 || d2 >= cohD2) continue;
+              if (d2 < minD2) {
+                if (a.role === 'solid' && b.role === 'solid') continue;
+                const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, ov = (minD - d) * 0.5;
+                if (a.role === 'solid') { b.x += nx * ov * 2; b.y += ny * ov * 2; }
+                else if (b.role === 'solid') { a.x -= nx * ov * 2; a.y -= ny * ov * 2; }
+                else { a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov; }
+                const rvx = b.vx - a.vx, rvy = b.vy - a.vy, vn = rvx * nx + rvy * ny;
+                if (vn < 0) {
+                  const rest = (a.role === 'gas' && b.role === 'gas') ? 0.98 : 0.78;
+                  const imp = -(1 + rest) * vn * 0.5;
+                  if (a.role !== 'solid') { a.vx -= imp * nx; a.vy -= imp * ny; }
+                  if (b.role !== 'solid') { b.vx += imp * nx; b.vy += imp * ny; }
+                }
+              } else if (a.role === 'liquid' && b.role === 'liquid' && !a.evap && !b.evap) {
+                const d = Math.sqrt(d2), pull = 110 * h;
+                const fx = (dx / d) * pull, fy = (dy / d) * pull;
+                a.vx += fx; a.vy += fy; b.vx -= fx; b.vy -= fy;
+              }
             }
-          } else if (a.role === 'liquid' && b.role === 'liquid' && !a.evap && !b.evap && d2 < (R * 3.1) * (R * 3.1)) {
-            const d = Math.sqrt(d2), pull = 110 * h;
-            const fx = (dx / d) * pull, fy = (dy / d) * pull;
-            a.vx += fx; a.vy += fy; b.vx -= fx; b.vy -= fy;
           }
         }
       }
@@ -2028,7 +2081,7 @@ C['heat-state'] = el => {
 
     const st = stateAt(E, subst);
 
-    // 1. Sealed glass vessel — pure empty white interior (zero clutter text inside)
+    // 1. Sealed glass vessel — pure empty white interior
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(VX0, VY0, VW, VH);
 
@@ -2036,32 +2089,48 @@ C['heat-state'] = el => {
     ctx.fillRect(VX0 - 4, VY0 - 11, VW + 8, 11);
     ctx.strokeRect(VX0 - 4, VY0 - 11, VW + 8, 11);
 
-    // 2. Optional subtle weak intermolecular attraction lines
+    // 2. Optional subtle weak intermolecular attraction lines (using spatial grid)
     if (showAtt) {
       ctx.save();
       ctx.strokeStyle = 'rgba(100,116,139,0.55)';
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = Math.max(0.8, Math.min(1.6, R * 0.15));
       ctx.setLineDash([3, 3]);
-      const attMax = R * 2.65;
+      const attMax = R * 2.65, attMax2 = attMax * attMax;
+      const gAtt = buildGrid(Math.max(10, attMax + 1));
+      ctx.beginPath();
       for (let i = 0; i < N; i++) {
         const a = P[i];
         if (a.role === 'gas' || a.evap) continue;
-        for (let j = i + 1; j < N; j++) {
-          const b = P[j];
-          if (b.role === 'gas' || b.evap) continue;
-          const d = Math.hypot(b.x - a.x, b.y - a.y);
-          if (d < attMax) {
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        const cx = Math.floor((a.x - VX0) / Math.max(10, attMax + 1));
+        const cy = Math.floor((a.y - VY0) / Math.max(10, attMax + 1));
+        for (let ox = -1; ox <= 1; ox++) {
+          for (let oy = -1; oy <= 1; oy++) {
+            const bucket = gAtt.get((cx + ox + 100) * 1000 + (cy + oy + 100));
+            if (!bucket) continue;
+            for (let bi = 0; bi < bucket.length; bi++) {
+              const j = bucket[bi];
+              if (j <= i) continue;
+              const b = P[j];
+              if (b.role === 'gas' || b.evap) continue;
+              const dx = b.x - a.x, dy = b.y - a.y;
+              if (dx * dx + dy * dy < attMax2) {
+                ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+              }
+            }
           }
         }
       }
+      ctx.stroke();
       ctx.restore();
     }
 
-    // 3. Draw 32 IDENTICAL particles — constant colour & constant diameter across all states
+    // 3. Draw N IDENTICAL particles — constant colour & constant diameter across all states
     const pFill = subst === 'co2' ? '#64748b' : '#2563eb';
     const pEdge = subst === 'co2' ? '#1e293b' : '#0f172a';
-    const liqVibAmp = 1.8 + Math.max(0, st.T / 100) * 1.6;
+    const rScale = Math.max(0.42, Math.min(1.3, R / 10.5));
+    const liqVibAmp = (1.8 + Math.max(0, st.T / 100) * 1.6) * rScale;
+    const lw = Math.max(0.9, Math.min(2.2, R * 0.18));
+    ctx.fillStyle = pFill; ctx.strokeStyle = pEdge; ctx.lineWidth = lw;
     for (let i = 0; i < N; i++) {
       const p = P[i];
       let px = p.x, py = p.y;
@@ -2070,10 +2139,11 @@ C['heat-state'] = el => {
         py = Math.max(VY0 + R, Math.min(VY1 - R, p.y + Math.cos(liqPhase * 1.19 + p.ph * 1.7) * liqVibAmp * 0.8));
       }
       ctx.beginPath(); ctx.arc(px, py, R, 0, 6.283);
-      ctx.fillStyle = pFill; ctx.fill();
-      ctx.lineWidth = 1.9; ctx.strokeStyle = pEdge; ctx.stroke();
-      ctx.beginPath(); ctx.arc(px - R * 0.3, py - R * 0.3, R * 0.26, 0, 6.283);
-      ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fill();
+      ctx.fillStyle = pFill; ctx.fill(); ctx.stroke();
+      if (R >= 5) {
+        ctx.beginPath(); ctx.arc(px - R * 0.3, py - R * 0.3, R * 0.25, 0, 6.283);
+        ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fill();
+      }
     }
 
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3.2;
@@ -2231,9 +2301,30 @@ C['heat-state'] = el => {
   stopBtn.onclick = () => setRate(0);
   if (clrBtn) clrBtn.onclick = () => { resetGraph(); drawGraph(); };
 
+  // Hidden settings popover (atom count & size)
+  const setPop = open => {
+    popOpen = open;
+    popEl.style.display = open ? 'flex' : 'none';
+    gearBtn.style.opacity = open ? '1' : '.52';
+  };
+  gearBtn.onmouseenter = () => { gearBtn.style.opacity = '1'; };
+  gearBtn.onmouseleave = () => { if (!popOpen) gearBtn.style.opacity = '.52'; };
+  gearBtn.onclick = e => { e.stopPropagation(); setPop(!popOpen); };
+  popEl.onclick = e => e.stopPropagation();
+  cv.addEventListener('click', () => { if (popOpen) setPop(false); });
+  document.addEventListener('click', () => { if (popOpen) setPop(false); });
+  nrEl.oninput = () => { N = +nrEl.value; nvEl.textContent = String(N); rebuildParticles(true); };
+  rrEl.oninput = () => { R = +rrEl.value; rvEl.textContent = R.toFixed(1) + ' px'; rebuildParticles(true); };
+  drstBtn.onclick = () => {
+    N = 32; R = 10.5;
+    nrEl.value = '32'; nvEl.textContent = '32';
+    rrEl.value = '10.5'; rvEl.textContent = '10.5 px';
+    rebuildParticles(true);
+  };
+
   snapState(initPreset);
 
-  let vis = true, lastT = performance.now(), uiAcc = 0;
+  let vis = true, lastT = performance.now(), uiAcc = 0, frames = 0, fpsAcc = 0;
   new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(el);
   (function loop(now) {
     requestAnimationFrame(loop);
@@ -2241,6 +2332,16 @@ C['heat-state'] = el => {
     if (!vis || document.hidden || el.offsetParent === null) return;
     step(dt); drawMain(); drawGraph();
     uiAcc += dt; if (uiAcc >= 0.16) { uiAcc = 0; updateUI(); }
+    if (popOpen) {
+      frames++; fpsAcc += dt;
+      if (fpsAcc >= 0.4) {
+        const fps = Math.round(frames / fpsAcc);
+        fpsEl.textContent = fps + ' FPS';
+        fpsEl.style.background = fps >= 45 ? '#dcfce7' : (fps >= 24 ? '#fef3c7' : '#fee2e2');
+        fpsEl.style.color = fps >= 45 ? '#14532d' : (fps >= 24 ? '#92400e' : '#991b1b');
+        frames = 0; fpsAcc = 0;
+      }
+    }
   })(performance.now());
 };
 /* ---- 1a: predict the state from melting and boiling points ---- */
