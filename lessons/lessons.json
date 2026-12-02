@@ -68,11 +68,11 @@
               "code": "2c",
               "title": "Biological molecules",
               "spec": "2.7–2.13",
-              "status": "draft",
+              "status": "checked",
               "split": true,
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-02"
+                "2026-12-02b"
               ],
               "studentStatus": "draft"
             },
@@ -80,10 +80,10 @@
               "code": "2d",
               "title": "Movement of substances into and out of cells",
               "spec": "2.15–2.17",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-01-4"
+                "2026-12-02"
               ],
               "split": true,
               "studentStatus": "draft"

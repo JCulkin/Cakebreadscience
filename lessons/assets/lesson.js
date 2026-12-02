@@ -198,7 +198,8 @@ function deck(){
   });
   const root = document.createElement('div'); root.id = 'deck';
   root.innerHTML = `<div id="stageWrap"><div id="stage"></div></div>
-   <div class="dbar"><button class="v2only" id="dPrevS" title="Previous slide (Shift+←)">⏮ Slide</button><button id="dPrev" title="Back one step (←)">‹ Back</button><span id="dCount"></span><button id="dNext" title="Next step or slide (→, space, click)">Next ›</button><button class="v2only" id="dNextS" title="Next slide, fully revealed (Shift+→)">Next slide ⏭</button><button class="v2only" id="dAll" title="All slides (G)">▦ All slides</button><button id="dNote" title="Admin-only teacher note (N)">📝 Note</button><button id="dWarmup" title="5 quick recall questions from topics covered before">🔥 Warm-Up</button><button id="dBlack" title="Blank screen (B)">■ Blank</button><button id="dFull" title="F">⛶ Full screen</button><button id="dExit" title="Esc">✕ Exit</button></div>
+   <div class="dbar"><button class="v2only" id="dPrevS" title="Previous slide (Shift+←)">⏮ Slide</button><button id="dPrev" title="Back one step (←)">‹ Back</button><span id="dCount"></span><button id="dNext" title="Next step or slide (→, space, click)">Next ›</button><button class="v2only" id="dNextS" title="Next slide, fully revealed (Shift+→)">Next slide ⏭</button><button class="v2only" id="dAll" title="All slides (G)">▦ All slides</button><button id="dNote" title="Admin-only teacher note (N)">📝 Note (N)</button><button id="dWarmup" title="5 quick recall questions from topics covered before">🔥 Warm-Up</button><button id="dBlack" title="Blank screen (B)">■ Blank</button><button id="dFull" title="F">⛶ Full screen</button><button id="dExit" title="Esc">✕ Exit</button></div>
+   <button id="tNoteCue" class="nonav" type="button" title="Admin-only teacher note — click or press N">📝 Teacher note · press N</button>
    <div id="tNoteBox" class="nonav" role="dialog" aria-label="Teacher note"><div class="tn-hd"><b>🔒 Teacher note (admin only)</b><button id="tNoteClose" type="button">✕</button></div><div id="tNoteBody"></div></div>
    <div id="black"></div><div id="overview"><div class="ovhead"><b>All slides</b><span>Click a slide to jump to it · Esc to close</span><button id="ovClose">✕ Close</button></div><div class="ovgrid"></div></div>`;
   document.body.appendChild(root);
@@ -223,12 +224,13 @@ function deck(){
     const tn = $('aside.t-note', p);
     if(tn){ p._tnote = tn.innerHTML; tn.remove(); }
   });
-  const noteBtn = $('#dNote'), noteBox = $('#tNoteBox'), noteBody = $('#tNoteBody');
+  const noteBtn = $('#dNote'), noteCue = $('#tNoteCue'), noteBox = $('#tNoteBox'), noteBody = $('#tNoteBody');
   function syncNote(){
     const tn = ps[cur] && ps[cur]._tnote;
     noteBtn.classList.toggle('has', !!tn);
+    noteCue.classList.toggle('has', !!tn);
     if(tn && noteBox.classList.contains('on')) noteBody.innerHTML = tn;
-    else if(!tn){ noteBox.classList.remove('on'); noteBtn.classList.remove('on'); }
+    else if(!tn){ noteBox.classList.remove('on'); noteBtn.classList.remove('on'); noteCue.classList.remove('on'); }
   }
   function toggleNote(){
     if(!body.classList.contains('is-admin')) return;
@@ -237,9 +239,11 @@ function deck(){
     if(open) noteBody.innerHTML = tn;
     noteBox.classList.toggle('on', open);
     noteBtn.classList.toggle('on', open);
+    noteCue.classList.toggle('on', open);
   }
   noteBtn.onclick = toggleNote;
-  $('#tNoteClose').onclick = () => { noteBox.classList.remove('on'); noteBtn.classList.remove('on'); };
+  noteCue.onclick = toggleNote;
+  $('#tNoteClose').onclick = () => { noteBox.classList.remove('on'); noteBtn.classList.remove('on'); noteCue.classList.remove('on'); };
   /* Admin-only launcher briefing card (auto-collected from slide teacher notes) */
   const noteSlides = ps.map((p, i) => ({ i, h: ($('h2,h1', p)?.textContent || `Slide ${i+1}`).trim(), tn: p._tnote })).filter(x => x.tn);
   const lwrap = $('.launcher-wrap');
@@ -276,7 +280,7 @@ function deck(){
         $$('.hint', c).forEach(h => h.remove()); $$('video', c).forEach(v => { v.removeAttribute('autoplay'); v.muted = true; });
         const h = $('h1,h2', p), lines = (h || p).innerText.split('\n').map(x => x.trim()).filter(Boolean), title = (h ? lines.join(' ') : (lines[0] || 'Slide')).slice(0,60);
         t.innerHTML = '<div class="ovs"></div>'; t.firstChild.appendChild(c);
-        t.insertAdjacentHTML('beforeend', `<div class="ovl"><b>${i+1}</b> ${title.replace(/</g,'&lt;')}</div>`);
+        t.insertAdjacentHTML('beforeend', `<div class="ovl"><b>${i+1}</b> ${title.replace(/</g,'&lt;')}${p._tnote ? '<span class="ov-tn" title="Has admin-only teacher note">📝</span>' : ''}</div>`);
         t.onclick = () => { ovClose(); ps[i].shown = 0; show(i); };
         ovGrid.appendChild(t);
       });

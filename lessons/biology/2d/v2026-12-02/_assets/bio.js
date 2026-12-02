@@ -1,7 +1,6 @@
 /* Cakebread Science lessons: biology components (needs assets/cells.js, a copy of the Cell Spotter engine)
    cell             labelled cell diagram   data-type animal|plant|yeast|hypha|rod|coccus|amoeba|chlorella|virus
                                             data-labels="nucleus,wall"  data-seed  data-style colour|exam  data-steps="1" (slides: one label per click)
-   kingdom-explorer five kingdoms + viruses: diagram + features, new-drawing button
    tf               true/false statements   children .tfi data-a="t|f" data-why="…"
    kingdom-quiz     which kingdom? picture quiz   data-img base path (default img/)
    gallery          photo grid with click-to-enlarge   children figure>img+figcaption
@@ -243,21 +242,6 @@ const KINGDOMS = [
    'Living?':'No: not made of cells', 'Structure':'Protein coat around one type of genetic material: DNA or RNA', 'Size':'Smaller than bacteria',
    'Reproduce':'Only inside living cells (parasites); can infect every type of organism', 'Examples':'Tobacco mosaic virus (stops chloroplasts forming → discoloured leaves), influenza (flu), HIV (causes AIDS)'}}
 ];
-C['kingdom-explorer'] = el => {
-  el.classList.add('tool'); let k = 0, ci = 0, seed = 7;
-  el.innerHTML = `<div class="bar">${KINGDOMS.map((g,i)=>`<button class="btn" data-i="${i}" style="--kc:${g.col}">${g.name}</button>`).join('')}</div><div class="body"><div class="pic" style="flex-direction:column"></div><div class="info"></div></div>`;
-  const draw = () => {
-    const g = KINGDOMS[k];
-    $$('.bar .btn', el).forEach((b,i) => { b.classList.toggle('on', i===k); b.style.background = i===k ? g.col : ''; b.style.borderColor = i===k ? g.col : ''; });
-    const t = g.cells[ci];
-    $('.pic', el).innerHTML = labelled(t, {seed}) + `<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;justify-content:center">${g.cells.length>1 ? g.cells.map((c,i)=>`<button class="btn sm ${i===ci?'on':''}" data-c="${i}">${(KIND[c]||getCell(c).kind).replace(/ \(.*\)/,'')}</button>`).join('') : ''}${t==='virus'?'':'<button class="btn sm re">↻ Another drawing</button>'}</div>`;
-    $('.info', el).innerHTML = `<h4 style="color:${g.col}">${g.name}</h4><dl class="facts">${Object.entries(g.rows).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
-    $$('.pic [data-c]', el).forEach(b => b.onclick = () => { ci = +b.dataset.c; draw(); });
-    const re = $('.pic .re', el); if(re) re.onclick = () => { seed = 1 + Math.floor(Math.random()*99999); draw(); };
-  };
-  $$('.bar .btn', el).forEach(b => b.onclick = () => { k = +b.dataset.i; ci = 0; draw(); });
-  draw();
-};
 
 /* ---------- true / false ---------- */
 C['tf'] = el => {
