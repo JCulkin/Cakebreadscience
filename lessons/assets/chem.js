@@ -2409,13 +2409,13 @@ C['solute-boxes'] = el => {
 /* ---- 1f & 1g: interactive conductivity circuit tester ---- */
 const COND_SUB = {
   sugar:   {label:'Sugar solution', tag:'Covalent (aq)', on:false, amp:'0.0 A', liq:'#e3f2fd', mode:'sugar',
-            why:'Neutral covalent molecules (no charge) — cannot carry electric current'},
+            why:'Molecules move freely, but have no overall charge — cannot carry current'},
   water:   {label:'Pure water', tag:'Covalent (l)', on:false, amp:'0.0 A', liq:'#e1f5fe', mode:'water',
-            why:'Neutral H₂O molecules (no ions, no free electrons) — does not conduct'},
+            why:'H₂O molecules move freely, but are neutral (no ions, no free electrons)'},
   ethanol: {label:'Ethanol', tag:'Covalent (l)', on:false, amp:'0.0 A', liq:'#fff8e1', mode:'ethanol',
-            why:'Neutral organic molecules — no charged particles free to move'},
+            why:'Molecules drift randomly with no overall charge — not attracted to electrodes'},
   nacl_s:  {label:'Solid salt', tag:'Ionic NaCl(s)', on:false, amp:'0.0 A', liq:null, mode:'solid_ionic',
-            why:'Ions are locked in fixed positions in the giant lattice — cannot move'},
+            why:'Ions vibrate in fixed positions in the giant lattice — cannot move to electrodes'},
   nacl_aq: {label:'Salt water', tag:'Ionic NaCl(aq)', on:true, amp:'0.9 A', liq:'#e3f2fd', mode:'ions_nacl',
             why:'Na⁺ and Cl⁻ ions are free to move and carry charge to the electrodes'},
   nacl_l:  {label:'Molten salt', tag:'Ionic NaCl(l)', on:true, amp:'1.2 A', liq:'#ffecb3', mode:'ions_nacl',
@@ -2487,20 +2487,20 @@ C['conduct-test'] = el => {
       let inside = '';
       if(s.mode === 'sugar'){
         const pts = [[280,224],[395,254],[505,222],[320,308],[478,304]];
-        inside = pts.map(([x,y]) => `<polygon points="${x},${y-24} ${x+22},${y-12} ${x+22},${y+12} ${x},${y+24} ${x-22},${y+12} ${x-22},${y-12}" fill="#fff" stroke="#6a1b9a" stroke-width="4"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="18" font-weight="900" fill="#6a1b9a">0</text>`).join('');
+        inside = pts.map(([x,y],i) => `<g class="${uid}-fl${i}"><polygon points="${x},${y-24} ${x+22},${y-12} ${x+22},${y+12} ${x},${y+24} ${x-22},${y+12} ${x-22},${y-12}" fill="#fff" stroke="#6a1b9a" stroke-width="4"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="18" font-weight="900" fill="#6a1b9a">0</text></g>`).join('');
       } else if(s.mode === 'water'){
         const pts = [[275,228],[395,218],[510,235],[318,306],[468,304]];
-        inside = pts.map(([x,y]) => `<g><circle cx="${x}" cy="${y}" r="14" fill="#e53935" stroke="#7f0000" stroke-width="2.5"/><circle cx="${x-14}" cy="${y+11}" r="9" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="${x+14}" cy="${y+11}" r="9" fill="#fff" stroke="#111" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">O</text></g>`).join('');
+        inside = pts.map(([x,y],i) => `<g class="${uid}-fl${i}"><circle cx="${x}" cy="${y}" r="14" fill="#e53935" stroke="#7f0000" stroke-width="2.5"/><circle cx="${x-14}" cy="${y+11}" r="9" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="${x+14}" cy="${y+11}" r="9" fill="#fff" stroke="#111" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">O</text></g>`).join('');
       } else if(s.mode === 'ethanol'){
         const pts = [[285,226],[410,248],[512,226],[326,308],[476,306]];
-        inside = pts.map(([x,y]) => `<g><rect x="${x-32}" y="${y-16}" width="64" height="32" rx="16" fill="#fff" stroke="#ef6c00" stroke-width="3.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="900" fill="#ef6c00">C₂H₅OH</text></g>`).join('');
+        inside = pts.map(([x,y],i) => `<g class="${uid}-fl${i}"><rect x="${x-32}" y="${y-16}" width="64" height="32" rx="16" fill="#fff" stroke="#ef6c00" stroke-width="3.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="900" fill="#ef6c00">C₂H₅OH</text></g>`).join('');
       } else if(s.mode === 'solid_ionic'){
         let g = '';
         for(let r=0;r<3;r++) for(let c=0;c<7;c++){
           const x=268+c*44, y=242+r*42, pos=(r+c)%2===0;
           g += `<circle cx="${x}" cy="${y}" r="19" fill="${pos?'#7e57c2':'#2e7d32'}" stroke="#111" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${pos?'Na⁺':'Cl⁻'}</text>`;
         }
-        inside = `${g}<text x="400" y="204" text-anchor="middle" font-size="20" font-weight="900" fill="#c8001e">Fixed ionic lattice — ions cannot move</text>`;
+        inside = `<g class="${uid}-vib">${g}</g><text x="400" y="204" text-anchor="middle" font-size="20" font-weight="900" fill="#c8001e">Fixed ionic lattice — ions vibrate in place</text>`;
       } else if(s.mode === 'ions_nacl' || s.mode === 'ions_cu'){
         const isCu = s.mode === 'ions_cu';
         const pSym = isCu ? 'Cu²⁺' : 'Na⁺', nSym = isCu ? 'SO₄²⁻' : 'Cl⁻';
@@ -2525,10 +2525,22 @@ C['conduct-test'] = el => {
       .${uid}-neg{animation:${uid}n 1.8s ease-in-out infinite alternate}
       .${uid}-el{animation:${uid}e 1.5s ease-in-out infinite alternate}
       .${uid}-flow{stroke-dasharray:14 18;animation:${uid}w 1.1s linear infinite}
+      .${uid}-vib{animation:${uid}v .38s ease-in-out infinite alternate}
+      .${uid}-fl0{animation:${uid}f0 4.2s ease-in-out infinite}
+      .${uid}-fl1{animation:${uid}f1 3.7s ease-in-out infinite}
+      .${uid}-fl2{animation:${uid}f2 4.6s ease-in-out infinite}
+      .${uid}-fl3{animation:${uid}f3 3.9s ease-in-out infinite}
+      .${uid}-fl4{animation:${uid}f4 4.4s ease-in-out infinite}
       @keyframes ${uid}p{from{transform:translateX(-10px)}to{transform:translateX(14px)}}
       @keyframes ${uid}n{from{transform:translateX(10px)}to{transform:translateX(-14px)}}
       @keyframes ${uid}e{from{transform:translateX(12px)}to{transform:translateX(-14px)}}
       @keyframes ${uid}w{from{stroke-dashoffset:0}to{stroke-dashoffset:-32}}
+      @keyframes ${uid}v{0%{transform:translate(-1.2px,-.8px)}50%{transform:translate(1.2px,1px)}100%{transform:translate(-.8px,1.2px)}}
+      @keyframes ${uid}f0{0%,100%{transform:translate(0,0)}33%{transform:translate(18px,14px)}66%{transform:translate(-12px,20px)}}
+      @keyframes ${uid}f1{0%,100%{transform:translate(0,0)}35%{transform:translate(-22px,-12px)}70%{transform:translate(16px,15px)}}
+      @keyframes ${uid}f2{0%,100%{transform:translate(0,0)}40%{transform:translate(-18px,18px)}75%{transform:translate(12px,-10px)}}
+      @keyframes ${uid}f3{0%,100%{transform:translate(0,0)}30%{transform:translate(22px,-16px)}65%{transform:translate(-14px,-10px)}}
+      @keyframes ${uid}f4{0%,100%{transform:translate(0,0)}38%{transform:translate(-20px,-14px)}72%{transform:translate(14px,-18px)}}
     </style>`;
     $('.ct-svg', el).innerHTML = `<svg viewBox="0 0 800 446" style="width:100%;height:100%;display:block" role="img" aria-label="Conductivity test for ${s.label}: ${s.on?'conducts':'does not conduct'}" font-family="Barlow,Arial,sans-serif">
       ${animCss}
