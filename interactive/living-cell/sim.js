@@ -316,6 +316,8 @@
       }
     }
 
+    prepOrganelleBounds();
+
     var chips = [{ id: 'whole', label: 'Whole cell' }];
     var seenKinds = {};
     organelles.forEach(function (o) {
@@ -339,19 +341,88 @@
     return base;
   }
 
+  function prepOrganelleBounds() {
+    for (var i = 0; i < organelles.length; i++) {
+      var o = organelles[i], ang = o.ang || 0;
+      o._cos = Math.cos(-ang);
+      o._sin = Math.sin(-ang);
+      o._bound = Math.max(o.rx, o.ry) + 18;
+    }
+  }
+
+  function pointInEllipse(o, x, y, pad) {
+    var dx = x - o.x, dy = y - o.y;
+    if (Math.abs(dx) > o._bound || Math.abs(dy) > o._bound) return false;
+    var lx = dx * o._cos - dy * o._sin;
+    var ly = dx * o._sin + dy * o._cos;
+    var rx = o.rx + pad, ry = o.ry + pad;
+    return (lx * lx) / (rx * rx) + (ly * ly) / (ry * ry) < 1;
+  }
+
+  function bounceOffEllipse(p, o, pad) {
+    var dx = p.x - o.x, dy = p.y - o.y;
+    if (Math.abs(dx) > o._bound || Math.abs(dy) > o._bound) return false;
+    var lx = dx * o._cos - dy * o._sin;
+    var ly = dx * o._sin + dy * o._cos;
+    var rx = o.rx + pad, ry = o.ry + pad;
+    var u2 = (lx * lx) / (rx * rx) + (ly * ly) / (ry * ry);
+    if (u2 >= 1) return false;
+    var u = Math.sqrt(u2) || 0.001;
+    var nlx = (lx / u) / (rx * rx), nly = (ly / u) / (ry * ry);
+    var nLen = Math.hypot(nlx, nly) || 1;
+    nlx /= nLen; nly /= nLen;
+    var plx = (lx / u) * 1.01, ply = (ly / u) * 1.01;
+    p.x = o.x + plx * o._cos + ply * o._sin;
+    p.y = o.y - plx * o._sin + ply * o._cos;
+    var nx = nlx * o._cos + nly * o._sin;
+    var ny = -nlx * o._sin + nly * o._cos;
+    var vn = p.vx * nx + p.vy * ny;
+    if (vn < 0) { p.vx -= 2 * vn * nx; p.vy -= 2 * vn * ny; }
+    return true;
+  }
+
+  function blockedAtSpawn(type, x, y, pad) {
+    for (var i = 0; i < organelles.length; i++) {
+      var o = organelles[i];
+      if (o.kind === 'nucleus' || o.kind === 'mito' || o.kind === 'chloro' || o.kind === 'granule') {
+        if (pointInEllipse(o, x, y, pad)) return true;
+      } else if (o.kind === 'vacuole' && type !== 'water' && type !== 'ion') {
+        if (pointInEllipse(o, x, y, pad)) return true;
+      }
+    }
+    return false;
+  }
+
   function spawnMolecule(forceType) {
     var pool = allowedTypes();
     var type = forceType || pool[Math.floor(Math.random() * pool.length)];
-    // Starch is ALWAYS outside (blocked large food molecule!); proteins/enzymes/glucose/ATP/amino/mRNA stay strictly inside
     var inside = true;
     if (type === 'starch') inside = false;
     else if ((type === 'water' || type === 'o2' || type === 'co2' || type === 'ion') && Math.random() < 0.34) inside = false;
 
-    var x, y, m = CELL_META[S.kind], halfSz = MOLS[type].size * 0.5 + 8;
+    var x = 0, y = 0, m = CELL_META[S.kind], halfSz = MOLS[type].size * 0.5 + 6;
+    var inNuc = false;
+    var nuc = null;
+    for (var oi = 0; oi < organelles.length; oi++) if (organelles[oi].kind === 'nucleus') { nuc = organelles[oi]; break; }
+
+    if (type === 'mrna' && nuc && Math.random() < 0.45) {
+      // Fresh mRNA transcribed inside the nucleus, ready to exit through a nuclear pore!
+      var a0 = Math.random() * 6.283, f0 = Math.random() * 0.65;
+      x = nuc.x + Math.cos(a0) * nuc.rx * f0;
+      y = nuc.y + Math.sin(a0) * nuc.ry * f0;
+      inNuc = true;
+      var spM = MOLS.mrna.speed * 0.9;
+      return { type: type, x: x, y: y, vx: Math.cos(a0) * spM, vy: Math.sin(a0) * spM, cd: 0, inNuc: true };
+    }
+
     if (inside) {
-      var angIn = Math.random() * 6.283;
-      var radIn = Math.sqrt(Math.random()) * Math.max(20, boundaryRadius(angIn, 1.0) - halfSz - 12);
-      x = Math.cos(angIn) * radIn; y = Math.sin(angIn) * radIn;
+      for (var tries = 0; tries < 28; tries++) {
+        var angIn = Math.random() * 6.283;
+        var radIn = Math.sqrt(Math.random()) * Math.max(20, boundaryRadius(angIn, 1.0) - halfSz - 8);
+        var cx = Math.cos(angIn) * radIn, cy = Math.sin(angIn) * radIn;
+        x = cx; y = cy;
+        if (!blockedAtSpawn(type, cx, cy, halfSz * 0.7)) break;
+      }
     } else {
       var angOut = Math.random() * 6.283;
       var rMem = boundaryRadius(angOut, m.wall ? 1.08 : 1.02);
@@ -359,7 +430,7 @@
       x = Math.cos(angOut) * radOut; y = Math.sin(angOut) * radOut;
     }
     var a = Math.random() * 6.283, sp = MOLS[type].speed * (0.7 + Math.random() * 0.6);
-    return { type: type, x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, cd: 0 };
+    return { type: type, x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, cd: 0, inNuc: inNuc };
   }
 
   function syncMoleculeCount() {
@@ -402,13 +473,15 @@
     var maxX = m.rx * 1.72, maxY = m.ry * 1.72;
     var detailedMem = S.level !== 'ks3';
 
-    var mitos = [], chloros = [], ribs = [], nuc = null;
+    var mitos = [], chloros = [], ribs = [], granules = [], nuc = null, vac = null;
     for (var oi = 0; oi < organelles.length; oi++) {
       var o = organelles[oi];
       if (o.kind === 'mito') mitos.push(o);
       else if (o.kind === 'chloro') chloros.push(o);
       else if (o.kind === 'ribosome') ribs.push(o);
+      else if (o.kind === 'granule') granules.push(o);
       else if (o.kind === 'nucleus') nuc = o;
+      else if (o.kind === 'vacuole') vac = o;
     }
 
     for (var fi = flashes.length - 1; fi >= 0; fi--) {
@@ -497,24 +570,44 @@
       if (p.y < -maxY) { p.y = -maxY; p.vy = Math.abs(p.vy); }
       if (p.y > maxY)  { p.y = maxY;  p.vy = -Math.abs(p.vy); }
 
-      if (p.cd > 0) continue;
+      // Organelle membrane compartmentalisation (no ghosting through nucleus, mitochondria, chloroplasts, vacuole or granules!)
+      var oPad = MOLS[p.type].size * 0.38 + 2;
+      if (r1 < rMem1) {
+        // 1. Nuclear envelope: only newly transcribed mRNA exits through nuclear pores; cytoplasmic molecules bounce off!
+        if (nuc) {
+          if (p.type === 'mrna' && p.inNuc) {
+            if (!pointInEllipse(nuc, p.x, p.y, oPad)) {
+              p.inNuc = false;
+              if (flashes.length < 20) flashes.push({ x: p.x, y: p.y, r: 9, life: 0.75, col: '#fb923c', ring: true });
+            }
+          } else {
+            bounceOffEllipse(p, nuc, oPad);
+          }
+        }
 
-      // Live Organelle Reactions
-      if (mitos.length && (p.type === 'glucose' || p.type === 'o2')) {
+        // 2. Vacuole tonoplast (Plant & Yeast): water & mineral ions cross into cell sap; cytoplasmic molecules stay in the rim!
+        if (vac && p.type !== 'water' && p.type !== 'ion') {
+          bounceOffEllipse(p, vac, oPad);
+        }
+
+        // 3. Mitochondria double membrane: only glucose & O2 react at the envelope to release ATP / CO2; everything else bounces off!
         for (var mi = 0; mi < mitos.length; mi++) {
           var mt = mitos[mi];
-          if (Math.abs(p.x - mt.x) < mt.rx + 8 && Math.abs(p.y - mt.y) < mt.ry + 8) {
-            p.type = Math.random() < 0.62 ? 'atp' : 'co2';
-            p.cd = 3.2;
-            if (flashes.length < 20) flashes.push({ x: mt.x, y: mt.y, r: 16, life: 0.9, col: '#fde047', ring: false });
+          if (bounceOffEllipse(p, mt, oPad)) {
+            if (p.cd <= 0 && (p.type === 'glucose' || p.type === 'o2')) {
+              p.type = Math.random() < 0.62 ? 'atp' : 'co2';
+              p.cd = 3.2;
+              if (flashes.length < 20) flashes.push({ x: mt.x, y: mt.y, r: 16, life: 0.9, col: '#fde047', ring: false });
+            }
             break;
           }
         }
-      } else if (chloros.length && S.light && (p.type === 'co2' || p.type === 'water')) {
+
+        // 4. Chloroplast double envelope: in light, CO2 & water react to release glucose / O2; everything else bounces off!
         for (var ci = 0; ci < chloros.length; ci++) {
           var ch = chloros[ci];
-          if (Math.abs(p.x - ch.x) < ch.rx + 6 && Math.abs(p.y - ch.y) < ch.ry + 6) {
-            if (Math.random() < 0.35) {
+          if (bounceOffEllipse(p, ch, oPad)) {
+            if (S.light && p.cd <= 0 && (p.type === 'co2' || p.type === 'water') && Math.random() < 0.45) {
               p.type = Math.random() < 0.55 ? 'glucose' : 'o2';
               p.cd = 3.5;
               if (flashes.length < 20) flashes.push({ x: ch.x, y: ch.y, r: 18, life: 0.9, col: '#4ade80', ring: false });
@@ -522,7 +615,17 @@
             break;
           }
         }
-      } else if (S.level !== 'ks3' && ribs.length && p.type === 'amino') {
+
+        // 5. Insoluble storage granules (glycogen rosettes / starch grains): solid obstacles
+        for (var gi = 0; gi < granules.length; gi++) {
+          if (bounceOffEllipse(p, granules[gi], oPad)) break;
+        }
+      }
+
+      if (p.cd > 0) continue;
+
+      // Ribosome protein synthesis & natural molecule turnover
+      if (S.level !== 'ks3' && ribs.length && p.type === 'amino') {
         for (var ri = 0; ri < ribs.length; ri++) {
           var rb = ribs[ri];
           if (Math.abs(p.x - rb.x) < 13 && Math.abs(p.y - rb.y) < 13) {
@@ -536,9 +639,14 @@
         p.cd = 2.0;
       } else if (p.type === 'protein' && Math.random() < 0.002) {
         p.type = 'amino'; p.cd = 2.5;
-      } else if (p.type === 'mrna' && nuc && Math.hypot(p.x - nuc.x, p.y - nuc.y) > 210) {
+      } else if (p.type === 'mrna' && nuc && !p.inNuc && Math.hypot(p.x - nuc.x, p.y - nuc.y) > 220) {
+        // Recycle distant mRNA as fresh transcript emerging from the nucleus
         var aN = Math.random() * 6.283;
-        p.x = nuc.x + Math.cos(aN) * nuc.rx; p.y = nuc.y + Math.sin(aN) * nuc.ry;
+        p.x = nuc.x + Math.cos(aN) * nuc.rx * 0.45;
+        p.y = nuc.y + Math.sin(aN) * nuc.ry * 0.45;
+        var spR = MOLS.mrna.speed * 0.9;
+        p.vx = Math.cos(aN) * spR; p.vy = Math.sin(aN) * spR;
+        p.inNuc = true;
       }
     }
   }
