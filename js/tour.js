@@ -30,15 +30,15 @@
       waitFor: '#upNextCard, #teacherCard, #quickGo .qgo',
       steps: [
         { sel: '#quickGo .qgo', title: '⚡ One-click revision', body: 'Not sure what to do? Tap this button anytime — it automatically launches your homework first, or the best topic your class has covered.' },
-        { sel: '#teacherCard', title: '📌 From your teacher', body: 'Your homework and upcoming tests live together here. Homework missions track live as you answer and tell you clearly when you\'re finished.' },
-        { sel: '#upNextCard', title: '🎯 Suggested for you', body: 'Your daily loop (Mission, Flashcards, Map) plus your top 3 closest IGCSE spec points to secure next.' },
+        { sel: '#teacherCard', title: '📌 To do', body: 'Your homework, upcoming tests and daily flashcards live together right at the top. Hover any row (or tap ⋯) for extra modes like Flashcards, Study Guides or Breadventure Land.' },
+        { sel: '#upNextCard', title: '🎯 Suggested for you', body: 'Inside Your IGCSE progress: your top 3 closest IGCSE spec points to secure next.' },
         { sel: '#progCard', title: '📊 IGCSE Progress & Covered in class', body: 'Your Biology, Chemistry and Physics progress across the IGCSE spec — expand "Covered in class" to see full topics your class has finished.' }
       ]
     },
     home: {
       waitFor: '.quest, #resources',
       steps: [
-        { sel: '#cbs-hw-banner:not([hidden])', title: '🏠 Your Student Home', body: 'Jump straight back to your personal dashboard (homework, tests and one-click revision) anytime from here.' },
+        { sel: '#cbs-account .day', title: '🏠 Your Student Home', body: 'Jump straight back to your personal dashboard (homework, tests and one-click revision) anytime from here.' },
         { sel: '.quest', title: '⚔️ Breadventure Land', body: 'Answer IGCSE spec questions to power up your adventurer, explore the shared world map, and team up with your class to defeat bosses.' },
         { sel: '#resources .res', title: '📚 Everything in one account', body: 'Practice Questions, Flashcards, Revision Notes and Spec Trackers all share your progress — use whichever tool fits what you need.' }
       ]

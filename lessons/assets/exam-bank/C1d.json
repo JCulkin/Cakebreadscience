@@ -1,0 +1,313 @@
+{
+  "topic": "C1d",
+  "subject": "chemistry",
+  "title": "The Periodic Table",
+  "spec": "C1.18–C1.24",
+  "questions": [
+    {
+      "id": "C1d-01",
+      "title": "Layout of the modern Periodic Table",
+      "spec": ["C1.18", "C1.21"],
+      "level": "foundation",
+      "stimulus": "The modern Periodic Table arranges all known chemical elements into horizontal periods and vertical groups.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["C1.18"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State how elements are ordered in the Periodic Table, and explain why argon (A<sub>r</sub> = 40, Z = 18) comes before potassium (A<sub>r</sub> = 39, Z = 19).",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Ordered by increasing <b>atomic (proton) number</b>, not atomic mass" },
+              { "code": "MP2", "text": "Argon has <b>18 protons</b> whereas potassium has <b>19 protons</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Identify",
+          "spec": ["C1.21"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe where <b>metals</b> and <b>non-metals</b> are located on the Periodic Table.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Metals:</b> on the <b>left and centre</b> of the stepped dividing line" },
+              { "code": "MP2", "text": "<b>Non-metals:</b> on the <b>top right</b> (plus hydrogen)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 4
+    },
+    {
+      "id": "C1d-02",
+      "title": "Electronic configurations and Periodic Table positions",
+      "spec": ["C1.19", "C1.22"],
+      "level": "core",
+      "stimulus": "The diagram shows the electron shells of a neutral Period 3 atom.",
+      "diagram": { "source": "dg", "maker": "atom", "hard": false, "seed": 9 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": ["C1.19", "C1.22"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Phosphorus is in <b>Group 5, Period 3</b>. Give its <b>electronic configuration</b> and state its <b>atomic number</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "3 occupied shells (Period 3) with 5 outer electrons (Group 5)" },
+              { "code": "MP2", "text": "Electronic configuration: <b>2.8.5</b>" },
+              { "code": "MP3", "text": "Atomic number = 2 + 8 + 5 = <b>15</b>" }
+            ],
+            "reject": ["2.5", "5.3"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Identify",
+          "spec": ["C1.22"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "An element has electronic configuration <b>2.8.8.2</b>. State its <b>Group</b> and <b>Period</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Group 2</b> (2 outer-shell electrons)" },
+              { "code": "MP2", "text": "<b>Period 4</b> (4 occupied electron shells)" }
+            ],
+            "reject": ["Group 4, Period 2"]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "C1d-03",
+      "title": "Classifying metals and non-metals experimentally",
+      "spec": ["C1.20", "C1.21"],
+      "level": "core",
+      "stimulus": "A chemist tests two unknown elements, Element P and Element Q, by measuring solid electrical conductivity and burning each in oxygen to test the oxide with damp universal indicator.",
+      "table": {
+        "headers": ["Element", "Conducts electricity when solid?", "pH of oxide in water"],
+        "rows": [
+          ["P", "Yes", "11"],
+          ["Q", "No", "2"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": ["C1.20"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 4,
+          "text": "Deduce whether <b>P</b> and <b>Q</b> are metals or non-metals, explaining both experimental observations.",
+          "markScheme": {
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>P is a metal</b> and <b>Q is a non-metal</b>" },
+              { "code": "MP2", "text": "Metals conduct electricity as solids; non-metals (except graphite) are electrical insulators" },
+              { "code": "MP3", "text": "Metal oxides are <b>basic / alkaline</b> (pH 11)" },
+              { "code": "MP4", "text": "Non-metal oxides are <b>acidic</b> (pH 2)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Suggest",
+          "spec": ["C1.21"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Suggest the identity of one Period 3 element that could be <b>P</b> and one Period 3 element that could be <b>Q</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              { "code": "MP1", "text": "P: <b>sodium</b> or <b>magnesium</b>" },
+              { "code": "MP2", "text": "Q: <b>sulfur</b> or <b>phosphorus</b> (or chlorine)" }
+            ],
+            "reject": ["P: silicon / argon", "Q: aluminium"]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 6
+    },
+    {
+      "id": "C1d-04",
+      "title": "Group similarities and Group 0 unreactivity",
+      "spec": ["C1.23", "C1.24"],
+      "level": "core",
+      "stimulus": "Lithium (2.1), sodium (2.8.1) and potassium (2.8.8.1) are in Group 1, whereas helium (2), neon (2.8) and argon (2.8.8) are in Group 0.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C1.23"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why lithium, sodium and potassium have <b>similar chemical properties</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "All three have the <b>same number of outer-shell electrons (1)</b>" },
+              { "code": "MP2", "text": "So they all react by <b>losing 1 electron</b> to form +1 ions" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C1.24"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why the <b>noble gases (Group 0)</b> are chemically unreactive and exist as monatomic gases.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Their atoms already have a <b>full outer shell of electrons</b> (2 for He, 8 for Ne/Ar)" },
+              { "code": "MP2", "text": "They do <b>not easily lose, gain or share</b> electrons" }
+            ],
+            "reject": ["all Group 0 elements have 8 outer electrons (helium has 2)"]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 4
+    },
+    {
+      "id": "C1d-05",
+      "title": "Deducing unknown first-20 elements",
+      "spec": ["C1.18", "C1.19", "C1.22", "C1.24"],
+      "level": "stretch",
+      "stimulus": "Four elements from the first 20 elements of the Periodic Table are given code letters W, X, Y and Z: W has configuration 2; X has configuration 2.7; Y has 13 protons; Z is in Group 6, Period 3.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": ["C1.19", "C1.22"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Give the <b>electronic configurations</b> of elements <b>Y</b> and <b>Z</b>, and state which Group element <b>X</b> belongs to.",
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "MP1", "text": "Y (13 e⁻): <b>2.8.3</b>" },
+              { "code": "MP2", "text": "Z (Period 3, Group 6): <b>2.8.6</b>" },
+              { "code": "MP3", "text": "X: <b>Group 7</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["C1.22", "C1.24"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A student places element <b>W</b> (configuration 2) into <b>Group 2</b> because it has 2 outer electrons. Explain why W is placed in <b>Group 0</b> instead.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The first electron shell holds a <b>maximum of 2 electrons</b>, so W (helium) has a <b>full outer shell</b>" },
+              { "code": "MP2", "text": "Therefore it is unreactive like the other <b>noble gases in Group 0</b>, not a reactive Group 2 metal" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "C1d-06",
+      "title": "Trends and anomalies across Period 3 oxides",
+      "spec": ["C1.20", "C1.21"],
+      "level": "stretch",
+      "stimulus": "Going from left to right across Period 3 (Na, Mg, Al, Si, P, S, Cl, Ar), elements change from metallic to non-metallic.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Compare",
+          "spec": ["C1.20"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Compare what happens when <b>magnesium oxide</b> and <b>sulfur dioxide</b> are separately shaken with water containing universal indicator.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Magnesium oxide (metal oxide) forms an <b>alkaline</b> solution → indicator turns <b>blue</b> (pH 9–10)" },
+              { "code": "MP2", "text": "Sulfur dioxide (non-metal oxide) forms an <b>acidic</b> solution → indicator turns <b>red / orange</b> (pH 1–3)" },
+              { "code": "MP3", "text": "Confirms metallic oxides are basic whereas non-metallic oxides are acidic" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C1.20"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Graphite conducts electricity even though carbon is a non-metal. Explain why testing the <b>acid–base character of carbon's oxide</b> still confirms carbon is a non-metal.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Carbon burns to form <b>carbon dioxide (CO₂)</b>" },
+              { "code": "MP2", "text": "CO₂ dissolves in water to form an <b>acidic solution</b> (carbonic acid, pH < 7), typical of a non-metal" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 5
+    }
+  ]
+}

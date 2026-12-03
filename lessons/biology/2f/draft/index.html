@@ -10,8 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.eqn-box.has-perch{position:relative;margin-top:44px}
+.eqn-perch{position:absolute;bottom:calc(100% - 15px);right:20px;z-index:2;display:flex;align-items:flex-end;gap:10px;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
+.eqn-perch img{display:block;height:54px;width:auto;border:0;background:transparent}
+</style>
 </head>
-<body class="subj-biology" data-status="draft" data-updated="2026-11-28" data-topic="biology/2f">
+<body class="subj-biology" data-status="draft" data-updated="2026-12-02" data-topic="biology/2f">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -40,11 +45,7 @@
 
 <section class="step" id="what" data-toc="What is respiration?">
   <h2>What is respiration? <span class="spec">2.34</span><span class="spec">2.35</span></h2>
-
-  <div class="mistake-box" style="margin-top:8px">
-    <div class="callout-tag">Start here — Respiration is NOT breathing!</div>
-    <p><b>Breathing</b> (ventilation) is simply the physical movement of air in and out of the lungs. <b>Respiration</b> is a <b>chemical reaction inside every living cell</b> (animals, plants, fungi and bacteria) that breaks down glucose to <b>release energy</b>.</p>
-  </div>
+  <p><b>Respiration</b> is a continuous <b>chemical reaction inside every living cell</b> (animals, plants, fungi and bacteria) that breaks down glucose to <b>release energy</b>.</p>
 
   <figure class="pic" data-nomatch>
     <svg viewBox="0 0 1120 390" style="width:100%;height:auto;display:block" role="img" aria-label="Comparison showing breathing is physical movement of air in the lungs, whereas respiration is a chemical reaction inside every living cell that releases energy from glucose to make ATP" font-family="Barlow,Arial,sans-serif">
@@ -63,10 +64,6 @@
       <text x="390" y="114" text-anchor="start" font-size="22" font-weight="800" fill="#c62828">air out (CO₂)</text>
       <text x="270" y="324" text-anchor="middle" font-size="24" font-weight="900" fill="#1565c0">Physical movement of air</text>
       <text x="270" y="356" text-anchor="middle" font-size="21" font-weight="600" fill="#444">Happens in the lungs / thorax</text>
-
-      <!-- NOT EQUAL badge in middle -->
-      <circle cx="560" cy="195" r="30" fill="#c62828" stroke="#fff" stroke-width="5"/>
-      <text x="560" y="207" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">≠</text>
 
       <!-- RIGHT: RESPIRATION -->
       <rect x="592" y="12" width="516" height="366" rx="18" fill="#f3faf4" stroke="#1b7f3a" stroke-width="4.5"/>
@@ -87,9 +84,21 @@
       <text x="1032" y="202" text-anchor="middle" font-size="20" font-weight="800" fill="#1b7f3a">(ATP)</text>
       <text x="850" y="324" text-anchor="middle" font-size="24" font-weight="900" fill="#1b7f3a">Chemical reaction in every cell</text>
       <text x="850" y="356" text-anchor="middle" font-size="21" font-weight="600" fill="#444">Breaks down glucose to release energy</text>
+
+      <!-- NOT THE SAME badge painted last so it sits cleanly on top of both cards -->
+      <g filter="drop-shadow(0 4px 6px rgba(0,0,0,0.22))">
+        <rect x="494" y="160" width="132" height="70" rx="16" fill="#c62828" stroke="#fff" stroke-width="5"/>
+        <text x="560" y="190" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">NOT THE</text>
+        <text x="560" y="217" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">SAME!</text>
+      </g>
     </svg>
     <figcaption>Breathing supplies the oxygen; respiration is the chemical reaction inside cells that releases energy.</figcaption>
   </figure>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Respiration is NOT breathing!</div>
+    <p><b>Breathing</b> (ventilation) is simply the physical movement of air in and out of the lungs — never confuse it with cellular <b>respiration</b>.</p>
+  </div>
 
   <h3>Why do cells need energy — and what is ATP?</h3>
   <ul class="pts">
@@ -131,8 +140,13 @@
   <h2>Aerobic respiration <span class="spec">2.37</span></h2>
   <p><b>Aerobic respiration</b> uses <b>oxygen</b> to break glucose down completely, releasing <b>a lot of energy</b> (producing lots of ATP).</p>
 
-  <div class="eqn-box">
-    <div class="eqn-box-tag">Word equation</div>
+  <div class="eqn-box has-perch">
+    <div class="eqn-perch" aria-hidden="true">
+      <img decoding="async" loading="lazy" src="img/perch-fox.webp" alt="">
+      <img decoding="async" loading="lazy" src="img/perch-plant.webp" alt="">
+      <img decoding="async" loading="lazy" src="img/perch-fungus.webp" alt="">
+    </div>
+    <div class="eqn-box-tag">Word equation — All living cells</div>
     <div class="eqn-box-main"><span class="eqn-side">glucose + oxygen</span><span class="eqn-arr">→</span><span class="eqn-side">carbon dioxide + water</span></div>
     <div class="eqn-box-sub">(+ lots of energy released / ATP)</div>
   </div>
@@ -199,8 +213,11 @@
   <div class="grid2" style="align-items:center">
     <div>
       <p>When the blood cannot deliver oxygen fast enough during intense exercise, muscles respire anaerobically:</p>
-      <div class="eqn-box">
-        <div class="eqn-box-tag">Word equation · Animals</div>
+      <div class="eqn-box has-perch">
+        <div class="eqn-perch" aria-hidden="true">
+          <img decoding="async" loading="lazy" src="img/perch-fox.webp" alt="">
+        </div>
+        <div class="eqn-box-tag">Word equation — Animals</div>
         <div class="eqn-box-main"><span class="eqn-side">glucose</span><span class="eqn-arr">→</span><span class="eqn-side">lactic acid</span></div>
         <div class="eqn-box-sub">(+ a little energy released)</div>
       </div>
@@ -210,8 +227,12 @@
   </div>
 
   <h3>In plants and yeast (fermentation)</h3>
-  <div class="eqn-box">
-    <div class="eqn-box-tag">Word equation · Plants &amp; yeast</div>
+  <div class="eqn-box has-perch">
+    <div class="eqn-perch" aria-hidden="true">
+      <img decoding="async" loading="lazy" src="img/perch-plant.webp" alt="">
+      <img decoding="async" loading="lazy" src="img/perch-fungus.webp" alt="">
+    </div>
+    <div class="eqn-box-tag">Word equation — Plants &amp; yeast</div>
     <div class="eqn-box-main"><span class="eqn-side">glucose</span><span class="eqn-arr">→</span><span class="eqn-side">ethanol + carbon dioxide</span></div>
     <div class="eqn-box-sub">(+ a little energy released)</div>
   </div>
@@ -250,6 +271,7 @@
       <div class="mq-fb"></div>
     </div>
   </div>
+  <a class="linkcard" href="/interactive/respiration-lab/" target="_blank" rel="noopener"><span class="ic">⚡</span><span class="lt"><b>Interactive simulation</b>Respiration Lab (Aerobic &amp; Anaerobic)<small>Watch glucose, oxygen and ATP inside the mitochondrion and cytoplasm — toggle aerobic vs anaerobic</small></span></a>
 </section>
 
 <section class="step da-only" id="practicals" data-toc="Practical (DA)">
@@ -312,6 +334,8 @@
     <h3>Keep practising Biology 2f</h3>
     <p style="font-size:15px">Lock this topic into long-term memory with flashcards, exam-style quiz questions, and printable worksheets:</p>
     <div class="next-links">
+      <a href="/lessons/biology/2d/">← Previous: 2d Movement of substances</a>
+      <a href="/interactive/respiration-lab/">⚡ Respiration Lab →</a>
       <a href="/Flashcards/?sub=B2f">🃏 Flashcards (2f) →</a>
       <a href="/quiz/practice.html?sub=B2f">📝 Practice Questions (2f) →</a>
       <a href="/breadventure/adventurer-mission.html?sub=B2f">⚔️ Breadventure Land (2f) →</a>
@@ -327,7 +351,7 @@
 <div class="q" data-type="mc" data-a="1" data-why="In animal muscles, incomplete breakdown of glucose produces lactic acid only (no carbon dioxide)."><p>What does anaerobic respiration in muscles produce?</p><ol><li>Ethanol</li><li>Lactic acid</li><li>Carbon dioxide and water</li><li>Oxygen</li></ol></div>
 <div class="q" data-type="mc" data-a="1" data-why="In yeast and plants, anaerobic respiration (fermentation) converts glucose into ethanol and carbon dioxide."><p>What does anaerobic respiration in yeast produce?</p><ol><li>Lactic acid</li><li>Ethanol and carbon dioxide</li><li>Oxygen and water</li><li>Glucose</li></ol></div>
 <div class="q" data-type="mc" data-a="1" data-why="Respiration releases energy from glucose to make ATP, which provides usable energy for cell processes."><p>Which molecule provides energy for cells?</p><ol><li>DNA</li><li>ATP</li><li>Glycogen</li><li>Oxygen</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Hydrogencarbonate indicator is orange/red in normal air and turns yellow when carbon dioxide concentration increases (acidic)."><p>Hydrogencarbonate indicator turns yellow. What does this show?</p><ol><li>More oxygen</li><li>More carbon dioxide</li><li>Less carbon dioxide</li><li>More glucose</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Hydrogencarbonate indicator is orange/red in normal air and turns yellow when carbon dioxide concentration increases (acidic)."><p>Hydrogencarbonate indicator turns yellow. What does this show?</p><ol><li>More oxygen</li><li>More carbon dioxide</li><li>Less carbon dioxide</li><li>More glucose</li></ol></div>
 </div>
 
 <script src="/js/cells.js"></script>

@@ -558,6 +558,91 @@
       "sa": true,
       "course": "MIXED",
       "marks": 6
+    },
+    {
+      "id": "B2b-06",
+      "title": "Microscopy calculations and root hair cell structure",
+      "spec": [
+        "B2.2",
+        "B2.3",
+        "B2.4"
+      ],
+      "level": "core",
+      "stimulus": "A student views a root hair cell from a germinating seedling under a light microscope. In the student's drawing, the cell has an image length of 45 mm, and the actual cell is 0.15 mm long.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B2.2"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>magnification</b> of the student's drawing.",
+          "markScheme": {
+            "rule": "2 marks for correct answer; 1 mark for substitution",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Magnification = image size ÷ actual size = 45 ÷ 0.15"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>×300</b> (accept 300)"
+              }
+            ],
+            "reject": [
+              "6.75 (45 × 0.15)",
+              "×300 mm (magnification has no units)"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.3",
+            "B2.4"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain how <b>two</b> subcellular features of a root hair cell adapt it for absorbing mineral ions and water from soil.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Many mitochondria</b> release energy (ATP) by aerobic respiration for <b>active transport</b> of mineral ions"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Large permanent vacuole</b> with concentrated cell sap maintains a steep water potential gradient for <b>osmosis</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Thin cell wall / long hair-like extension</b> provides a large surface area and short diffusion path"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>No chloroplasts</b> because no light reaches underground soil (no wasted resources)"
+              }
+            ],
+            "reject": [
+              "cell wall controls what enters the cell"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
     }
   ]
 }

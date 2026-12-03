@@ -407,6 +407,188 @@
       "sa": true,
       "course": "SA+DA",
       "marks": 6
+    },
+    {
+      "id": "B2a-05",
+      "title": "Digestive organs and specialised tissues",
+      "spec": [
+        "B2.1"
+      ],
+      "level": "core",
+      "stimulus": "The human digestive system breaks down insoluble food molecules and absorbs soluble nutrients into the bloodstream.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "B2.1"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Name <b>two</b> different organs that belong to the human digestive system.",
+          "markScheme": {
+            "rule": "Any 2 from list (1 mark each)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Any <b>two</b> of: <b>stomach</b>, <b>small intestine</b> (duodenum / ileum), <b>large intestine</b> (colon), <b>oesophagus</b>, <b>liver</b>, <b>pancreas</b>, <b>salivary gland</b>"
+              }
+            ],
+            "ignore": [
+              "mouth",
+              "anus"
+            ],
+            "reject": [
+              "villi (structures, not whole organs)",
+              "kidney / lungs / heart (different organ systems)"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.1"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "The wall of the small intestine contains muscular tissue, glandular tissue and epithelial tissue. Explain how this shows the hierarchy from <b>cells</b> to an <b>organ system</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Groups of <b>similar specialised cells</b> form each <b>tissue</b> (muscle, glandular, epithelial)",
+                "link": "which…"
+              },
+              {
+                "code": "MP2",
+                "text": "Combine together to form a single <b>organ</b> (the small intestine)",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "Several different organs (stomach, pancreas, intestines) work together as the <b>digestive organ system</b>"
+              }
+            ],
+            "reject": [
+              "tissues are made of organs"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "B2a-06",
+      "title": "Relative sizes across levels of organisation",
+      "spec": [
+        "B2.1"
+      ],
+      "level": "stretch",
+      "stimulus": "A biologist measures four structures from a mammal and converts all lengths into micrometres (µm), where 1 mm = 1000 µm.",
+      "table": {
+        "headers": [
+          "Structure",
+          "Typical length (µm)"
+        ],
+        "rows": [
+          [
+            "W — Mitochondrion",
+            "2"
+          ],
+          [
+            "X — Cheek epithelial cell",
+            "50"
+          ],
+          [
+            "Y — Strip of smooth muscle",
+            "4 000"
+          ],
+          [
+            "Z — Kidney",
+            "110 000"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B2.1"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate how many times longer the <b>cheek epithelial cell (X)</b> is than the <b>mitochondrion (W)</b>, and give the length of the <b>kidney (Z)</b> in millimetres (mm).",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Ratio: 50 ÷ 2 = <b>25 times</b> longer"
+              },
+              {
+                "code": "MP2",
+                "text": "Kidney length: 110 000 ÷ 1000 = <b>110 mm</b>"
+              }
+            ],
+            "reject": [
+              "48 times (subtraction instead of division)",
+              "110 000 000 mm (multiplied by 1000)"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.1"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Using data from the table and biological definitions, explain why <b>W</b> cannot be classified as a cell and <b>Y</b> cannot be classified as an organ.",
+          "markScheme": {
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>W (mitochondrion, 2 µm)</b> is much smaller than a whole cell (50 µm) because it is a <b>subcellular organelle</b> inside a cell"
+              },
+              {
+                "code": "MP2",
+                "text": "An organelle cannot carry out all life processes independently"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Y (smooth muscle)</b> is a <b>tissue</b> made of only <b>one type of similar cell</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "An <b>organ</b> (such as kidney Z) must contain <b>several different tissues</b> working together"
+              }
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
     }
   ]
 }

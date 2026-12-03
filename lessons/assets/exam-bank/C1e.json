@@ -1,0 +1,308 @@
+{
+  "topic": "C1e",
+  "subject": "chemistry",
+  "title": "Chemical formulae, equations and calculations",
+  "spec": "C1.25–C1.36",
+  "questions": [
+    {
+      "id": "C1e-01",
+      "title": "Balanced equations, state symbols and relative formula mass",
+      "spec": ["C1.25", "C1.26"],
+      "level": "foundation",
+      "stimulus": "Solid calcium carbonate reacts with dilute hydrochloric acid to form aqueous calcium chloride, liquid water and carbon dioxide gas. (Aᵣ: H = 1, C = 12, O = 16, Cl = 35.5, Ca = 40)",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": ["C1.25"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Write the <b>balanced chemical equation</b>, including <b>state symbols</b>, for this reaction.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Correct formulae: CaCO₃ + HCl → CaCl₂ + H₂O + CO₂" },
+              { "code": "MP2", "text": "Correct balancing: <b>CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂</b>" },
+              { "code": "MP3", "text": "All four state symbols correct: <b>CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)</b>" }
+            ],
+            "reject": ["H₂O(aq)", "changing subscripts such as H₂Cl₂"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["C1.26"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>relative formula mass (M<sub>r</sub>)</b> of calcium carbonate (CaCO₃) and calcium chloride (CaCl₂).",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              { "code": "MP1", "text": "CaCO₃: 40 + 12 + (3 × 16) = <b>100</b>" },
+              { "code": "MP2", "text": "CaCl₂: 40 + (2 × 35.5) = <b>111</b>" }
+            ],
+            "reject": ["100 g / 111 g (Mr has no units)"]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C1e-02",
+      "title": "Moles and reacting mass calculations",
+      "spec": ["C1.27", "C1.28", "C1.29"],
+      "level": "core",
+      "stimulus": "Titanium is extracted industrially by heating titanium(IV) chloride with magnesium: TiCl₄ + 2Mg → Ti + 2MgCl₂. (Aᵣ: Mg = 24, Cl = 35.5, Ti = 48)",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C1.28"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the amount, in <b>moles</b>, in <b>38.0 g</b> of titanium(IV) chloride, TiCl₄ (M<sub>r</sub> = 190).",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "n = mass ÷ M<sub>r</sub> = 38.0 ÷ 190" },
+              { "code": "MP2", "text": "<b>0.20 mol</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["C1.29"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the minimum mass of <b>magnesium</b> needed to react completely with <b>38.0 g</b> of TiCl₄, and the maximum mass of <b>titanium</b> formed.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Mole ratio TiCl₄ : Mg = 1 : 2, so moles of Mg = 2 × 0.20 = <b>0.40 mol</b>" },
+              { "code": "MP2", "text": "Mass of Mg = 0.40 × 24 = <b>9.6 g</b>" },
+              { "code": "MP3", "text": "Moles of Ti = 0.20 mol → mass of Ti = 0.20 × 48 = <b>9.6 g</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "C1e-03",
+      "title": "Percentage yield in an industrial synthesis",
+      "spec": ["C1.29", "C1.30"],
+      "level": "core",
+      "stimulus": "Ammonia is manufactured from nitrogen and hydrogen: N₂(g) + 3H₂(g) ⇌ 2NH₃(g). (Mᵣ: N₂ = 28, NH₃ = 17)",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C1.29"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "Show that the theoretical maximum mass of ammonia that could be made from <b>56 kg</b> of nitrogen is <b>68 kg</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Moles (or kmol) of N₂ = 56 000 ÷ 28 = 2000 mol (2.0 kmol)" },
+              { "code": "MP2", "text": "Ratio 1 : 2 → moles of NH₃ = 2 × 2000 = 4000 mol (4.0 kmol)" },
+              { "code": "MP3", "text": "Theoretical mass = 4000 × 17 = 68 000 g = <b>68 kg</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["C1.30"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "In practice only <b>17 kg</b> of ammonia is collected in one pass. Calculate the <b>percentage yield</b> and suggest <b>one</b> reason why the yield is less than 100%.",
+          "markScheme": {
+            "rule": "2 marks calculation + 1 mark reason",
+            "points": [
+              { "code": "MP1", "text": "Percentage yield = (17 ÷ 68) × 100" },
+              { "code": "MP2", "text": "= <b>25%</b>" },
+              { "code": "MP3", "text": "Reason: the reaction is <b>reversible / incomplete</b> (or loss during separation/transfer)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "C1e-04",
+      "title": "Empirical and molecular formulae of an organic hydrocarbon",
+      "spec": ["C1.32", "C1.33"],
+      "level": "core",
+      "stimulus": "A gaseous hydrocarbon contains 85.7% carbon and 14.3% hydrogen by mass, and has a relative molecular mass (Mᵣ) of 56. (Aᵣ: H = 1, C = 12)",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Define",
+          "spec": ["C1.32"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the difference between an <b>empirical formula</b> and a <b>molecular formula</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Empirical formula:</b> simplest whole-number ratio of atoms of each element in a compound" },
+              { "code": "MP2", "text": "<b>Molecular formula:</b> actual number of atoms of each element in one molecule" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Deduce",
+          "spec": ["C1.33"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 4,
+          "text": "Determine both the <b>empirical formula</b> and the <b>molecular formula</b> of this hydrocarbon.",
+          "markScheme": {
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "Moles in 100 g: C = 85.7 ÷ 12 = 7.14; H = 14.3 ÷ 1 = 14.3" },
+              { "code": "MP2", "text": "Simplest ratio = 7.14 : 14.3 = 1 : 2 → empirical formula <b>CH₂</b>" },
+              { "code": "MP3", "text": "Empirical mass of CH₂ = 14; multiplier = 56 ÷ 14 = 4" },
+              { "code": "MP4", "text": "Molecular formula = <b>C₄H₈</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "C1e-05",
+      "title": "Water of crystallisation in hydrated magnesium sulfate",
+      "spec": ["C1.31", "C1.33"],
+      "level": "stretch",
+      "stimulus": "A student heats hydrated magnesium sulfate crystals, MgSO₄·xH₂O, in a crucible until no further mass is lost. Mass of empty crucible = 18.20 g; crucible + MgSO₄·xH₂O = 23.12 g; crucible + anhydrous MgSO₄ after heating = 20.60 g. (Mᵣ: MgSO₄ = 120, H₂O = 18)",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C1.31", "C1.33"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 4,
+          "text": "Use the student's results to calculate the integer value of <b>x</b> in MgSO₄·xH₂O.",
+          "markScheme": {
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "Mass of anhydrous MgSO₄ = 20.60 − 18.20 = <b>2.40 g</b>; mass of H₂O lost = 23.12 − 20.60 = <b>2.52 g</b>" },
+              { "code": "MP2", "text": "Moles of MgSO₄ = 2.40 ÷ 120 = <b>0.020 mol</b>" },
+              { "code": "MP3", "text": "Moles of H₂O = 2.52 ÷ 18 = <b>0.140 mol</b>" },
+              { "code": "MP4", "text": "Ratio x = 0.140 ÷ 0.020 = <b>7</b> (MgSO₄·7H₂O)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C1.31"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain how the student makes sure <b>all</b> the water of crystallisation has been driven off.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Reheat, cool and reweigh repeatedly" },
+              { "code": "MP2", "text": "Until two consecutive readings agree (<b>heat to constant mass</b>)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "C1e-06",
+      "title": "Determining the empirical formula of magnesium oxide practically",
+      "spec": ["C1.36"],
+      "level": "stretch",
+      "stimulus": "A student cleans a strip of magnesium ribbon with emery paper, coils it inside a weighed porcelain crucible with a lid, and heats strongly.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C1.36"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 4,
+          "text": "Explain why during heating the student must: (i) <b>lift the crucible lid briefly</b> from time to time, and (ii) <b>replace the lid quickly</b> afterwards.",
+          "markScheme": {
+            "rule": "2 marks for (i) + 2 marks for (ii)",
+            "points": [
+              { "code": "MP1", "text": "(i) Lets fresh <b>oxygen / air</b> into the crucible" },
+              { "code": "MP2", "text": "So all the magnesium reacts completely" },
+              { "code": "MP3", "text": "(ii) Prevents <b>white magnesium oxide smoke / fumes escaping</b>" },
+              { "code": "MP4", "text": "Which would make the recorded final mass of oxide too low" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["C1.36"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "When reducing black copper(II) oxide in a tube using methane or hydrogen gas, why is the gas stream kept flowing <b>while the hot copper cools</b> after turning off the Bunsen burner?",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Excludes oxygen / air from reaching the hot copper" },
+              { "code": "MP2", "text": "Prevents hot copper <b>re-oxidising</b> back into copper(II) oxide" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    }
+  ]
+}

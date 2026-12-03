@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Breadventure Land Graphics, Map &amp; Future Assets Showcase · Staging Review</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111;--cream:#eeeae0;--paper:#fff;--muted:#555;--line:#d8d3c4;--soft:#f6f4ee;
+  --green:#005e22;--green2:#00a03a;--bio:#1d6b2f;--chem:#c8001e;--phys:#b45309;--purp:#7c3aed;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Barlow',Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45;font-size:15px;padding-bottom:72px}
+img.px{image-rendering:pixelated;image-rendering:crisp-edges}
+
+header{background:#111;color:var(--cream);padding:16px 22px;border-bottom:4px solid #a855f7}
+.head-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.kick{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#d8b4fe}
+header h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4.2vw,40px);line-height:.98;color:#fff}
+header h1 span{color:#facc15}
+.head-links{display:flex;gap:8px;flex-wrap:wrap}
+header a.pill{color:#eeeae0;text-decoration:none;font-weight:700;font-size:13.5px;border:1.5px solid #555;padding:5px 11px;border-radius:6px}
+header a.pill:hover{border-color:#facc15;color:#fff}
+
+/* Sticky jump + sign-off bar */
+.sbar{position:sticky;top:0;z-index:40;background:rgba(246,244,238,.96);backdrop-filter:blur(8px);border-bottom:2px solid #111}
+.sbar-in{max-width:1280px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.jumps{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.jumps a{font:700 13px/1 'Barlow',Arial,sans-serif;color:#222;text-decoration:none;padding:5px 9px;border-radius:6px;border:1.5px solid #ccc;background:#fff}
+.jumps a:hover{border-color:#111;background:#fff8d6}
+.copy-wrap{display:flex;gap:8px;align-items:center}
+.btn{font:700 13.5px/1 'Barlow',Arial,sans-serif;padding:7px 12px;border:2px solid #111;background:#fff;color:#111;cursor:pointer;box-shadow:0 2px 0 #111}
+.btn:hover{background:#fff8d6}
+.btn.gold{background:#facc15}
+.btn.dark{background:#111;color:#fff}
+
+.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 0}
+.banner{background:#fffdf4;border:2.5px solid #111;border-left:10px solid #a855f7;padding:13px 16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.banner h2{font:900 20px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;border:0;margin:0;padding:0}
+.banner p{font-size:14.5px;color:#333;margin-top:3px;max-width:860px}
+
+/* Scorecard */
+.scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;margin:14px 0 24px}
+.sc{background:var(--paper);border:2px solid #111;padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+.sc .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sc b{font:900 20px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.sc .grade{font:900 18px/1 'Barlow Condensed',sans-serif;padding:2px 8px;border:1.5px solid #111}
+.sc .grade.hi{background:#dcfce7;color:#14532d}
+.sc .grade.mid{background:#fef3c7;color:#92400e}
+.sc .grade.lo{background:#fee2e2;color:#991b1b}
+.sc p{font-size:13px;color:var(--muted);line-height:1.35}
+
+/* Section headers with G-0X review controls */
+.sec{margin-top:34px;scroll-margin-top:62px}
+.sec-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:3.5px solid #111;padding-bottom:6px;margin-bottom:12px}
+.sec-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rcode{font:800 13.5px/1 ui-monospace,Consolas,monospace;background:#111;color:#facc15;padding:5px 9px;border-radius:4px}
+.sec h2{font:900 30px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.sec h2 small{font:600 14px 'Barlow',Arial,sans-serif;text-transform:none;color:var(--muted);margin-left:6px}
+.vote{display:flex;gap:6px;align-items:center}
+.vbtn{font:700 13px/1 'Barlow',Arial,sans-serif;padding:6px 11px;border:2px solid #111;background:#fff;cursor:pointer}
+.vbtn.ok.on{background:#16a34a;color:#fff}
+.vbtn.no.on{background:#dc2626;color:#fff}
+.lede{max-width:920px;font-size:15.5px;color:#222;margin-bottom:14px}
+
+/* Map Lab */
+.toggles{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;align-items:center}
+.tbtn{font:700 13px/1 'Barlow',Arial,sans-serif;padding:7px 11px;border:2px solid #111;background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tbtn.on{background:#111;color:#facc15}
+.tbtn .dot{width:9px;height:9px;border-radius:50%;background:#bbb;display:inline-block}
+.tbtn.on .dot{background:#4ade80}
+.ev-group{display:inline-flex;border:2px solid #111;background:#fff;overflow:hidden}
+.ev-group button{font:700 12.5px/1 'Barlow',Arial,sans-serif;padding:7px 10px;border:0;border-right:1.5px solid #ddd;background:transparent;cursor:pointer}
+.ev-group button:last-child{border-right:0}
+.ev-group button.on{background:#facc15;color:#111}
+
+.map-compare{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:980px){.map-compare{grid-template-columns:1fr 1fr}}
+.mpanel{background:#fff;border:2.5px solid #111;overflow:hidden;display:flex;flex-direction:column}
+.mpanel .mhead{padding:8px 12px;background:#151518;color:#fff;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.mpanel .mhead .tag{font:900 11.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;padding:3px 7px;border-radius:3px}
+.mpanel.old .mhead .tag{background:#dc2626;color:#fff}
+.mpanel.upg .mhead .tag{background:#22c55e;color:#111}
+.mpanel svg{display:block;width:100%;height:auto;background:#4f9fd1}
+.mpanel .mfoot{padding:9px 12px;font-size:13px;color:#333;background:var(--soft);border-top:1.5px solid var(--line)}
+
+@keyframes wv{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes bob{to{transform:translateY(-2.5px)}}
+@keyframes pulseGlow{from{opacity:.35}to{opacity:.9}}
+.wv{animation:wv 4.2s ease-in-out infinite alternate}
+.bob{transform-box:fill-box;animation:bob 1.4s steps(2,jump-none) infinite alternate}
+.pglow{animation:pulseGlow 2s ease-in-out infinite alternate}
+
+/* Landmark comparison cards */
+.lm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}
+.lm-card{background:#fff;border:2px solid #111;padding:12px;display:flex;flex-direction:column;gap:8px}
+.lm-stage{display:flex;align-items:center;justify-content:space-around;gap:8px;padding:14px 10px;border:1.5px solid var(--line);border-radius:4px;position:relative}
+.lm-side{display:flex;flex-direction:column;align-items:center;gap:4px}
+.lm-side small{font:700 11px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;color:#fff;padding:2px 6px;border-radius:3px}
+.lm-side.bef small{background:#64748b}
+.lm-side.aft small{background:#005e22}
+.lm-arr{font:900 20px 'Barlow Condensed',sans-serif;color:#555}
+.lm-card h3{font:900 20px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.lm-card p{font-size:13px;color:var(--muted);line-height:1.35}
+
+/* Future expansion maps */
+.exp-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:980px){.exp-grid{grid-template-columns:1fr 1fr}}
+.exp-card{background:#fff;border:2.5px solid #111;overflow:hidden;display:flex;flex-direction:column}
+.exp-head{padding:11px 14px;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.exp-head h3{font:900 24px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.exp-head span{font-size:12.5px;font-weight:700;opacity:.9}
+.exp-body{padding:12px 14px;display:grid;gap:8px;font-size:13.5px;background:var(--soft);border-top:2px solid #111;flex:1}
+.exp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid #111;padding:3px 8px;font-size:12.5px;font-weight:700}
+
+/* Sprite showcase cards */
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.sp-card{background:#fff;border:2px solid #111;padding:12px;display:flex;flex-direction:column;gap:7px}
+.sp-stage{min-height:112px;display:flex;align-items:center;justify-content:center;gap:14px;background:#1e1b24;border:1.5px solid #111;padding:12px;border-radius:4px}
+.sp-stage.day{background:linear-gradient(#cfe8f7 0 64%,#9fcf6e 64%)}
+.sp-card h3{font:900 19px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.sp-card .meta{font:700 11.5px/1 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--purp)}
+.sp-card p{font-size:13px;color:var(--muted);line-height:1.35}
+
+/* UI Icons grid */
+.ui-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.ui-card{background:#fff;border:2px solid #111;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.ui-pair{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px;background:var(--soft);border:1.5px solid var(--line);border-radius:4px}
+.ui-card h4{font:900 17px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}
+.ui-card h4 code{font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted);text-transform:none}
+.ui-card p{font-size:12.5px;color:var(--muted);line-height:1.3}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div>
+      <div class="kick">Breadventure Land · Visual Assessment &amp; Asset Concepts</div>
+      <h1>Map, Landmarks &amp; <span>Future Worlds Showcase</span></h1>
+    </div>
+    <div class="head-links">
+      <a class="pill" href="/staging-review/#showcases">← Staging Review Hub</a>
+      <a class="pill" href="/staging-review/game-icons.html">UI Icon Kit (Approved)</a>
+      <a class="pill" href="/admin/showcase.html">Current Live Game Assets</a>
+    </div>
+  </div>
+</header>
+
+<nav class="sbar" aria-label="Showcase sections and sign-off">
+  <div class="sbar-in">
+    <div class="jumps">
+      <a href="#audit">Visual Scorecard</a>
+      <a href="#G-01">G-01 Map Upgrade</a>
+      <a href="#G-02">G-02 24×24 Landmarks</a>
+      <a href="#G-03">G-03 Ch.3 Worlds</a>
+      <a href="#G-04">G-04 Crumbmaw &amp; Echoes</a>
+      <a href="#G-05">G-05 Pets &amp; Plinths</a>
+      <a href="#G-06">G-06 Bio/Chem Gear</a>
+      <a href="#G-07">G-07 Future UI Icons</a>
+    </div>
+    <div class="copy-wrap">
+      <span id="voteCount" style="font-size:13px;font-weight:700;color:#444">0 / 7 marked</span>
+      <button type="button" class="btn gold" id="copyVotes">Copy choices</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="banner" id="audit">
+    <div>
+      <h2>Honest Graphics Assessment: What Works vs. What Looks Prototype-Grade</h2>
+      <p>Every concept below is rendered live in the browser using Breadventure Land's zero-image-file pixel engine (<code>adventurer-pixel.js</code> + <code>ADV.PAL</code>) so we can ship any approved pack without external PNG bloat. Tick <b>✓ Want</b> or <b>✗ Skip</b> on each pack (<code>G-01</code>–<code>G-07</code>) and click <b>Copy choices</b> when ready.</p>
+    </div>
+  </div>
+
+  <div class="scores">
+    <div class="sc">
+      <div class="top"><b>Adventurer &amp; 94 Items</b><span class="grade hi">9 / 10</span></div>
+      <p><b>Strongest system.</b> Auto-outlined 42×54 layers, top-down lighting, two-hand mirroring, and 4-piece science glow read crisply everywhere. Main gap: Bio/Chem item variety &amp; post-Lv 7 visual prestige.</p>
+    </div>
+    <div class="sc">
+      <div class="top"><b>Bosses &amp; UI Icon Kit</b><span class="grade hi">8.5 / 10</span></div>
+      <p><b>Strong.</b> Custom 28×28 3-state bosses (normal/hurt/down) and the 41-sprite 12×12 UI kit are cohesive. Missing: an awake/phase-2 <b>Crumbmaw</b> and a <b>Boss Echo</b> marker on defeated rubble.</p>
+    </div>
+    <div class="sc">
+      <div class="top"><b>Hex Map &amp; Fog Pass</b><span class="grade mid">5.5 / 10</span></div>
+      <p><b>Flat &amp; mismatched edges.</b> Every shoreline draws bright yellow beach sand (even against snow &amp; toxic swamp!), hexes lack 2.5D cliff depth, bridges are raw SVG boxes, and Gaussian-blur fog clashes with crisp pixel art.</p>
+    </div>
+    <div class="sc">
+      <div class="top"><b>Landmarks &amp; Dungeons</b><span class="grade lo">4 / 10</span></div>
+      <p><b>Biggest visual weak spot.</b> Cakelab, Tuck Shop, Puddle, and Mine are tiny <b>unoutlined 12×12</b> icons blown up to 36 px, and all 5 themed dungeons reuse the exact same generic grey cave blob.</p>
+    </div>
+  </div>
+
+  <!-- ==================== G-01 ==================== -->
+  <section class="sec" id="G-01">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="rcode">G-01</span><h2>World Map Renderer Upgrade <small>2.5D hex rims, biome shores, footpaths &amp; outlined scenery (keeping classic soft fog)</small></h2></div>
+      <div class="vote" data-code="G-01"></div>
+    </div>
+    <p class="lede">Same grid, coordinates, and performance — upgraded SVG pass while keeping the classic soft fog of war. Toggle individual layers below to preview each upgrade.</p>
+    <div class="toggles" id="mapToggles">
+      <button type="button" class="tbtn on" data-opt="rims"><span class="dot"></span>2.5D Hex Cliff Rims</button>
+      <button type="button" class="tbtn on" data-opt="shores"><span class="dot"></span>Biome-Matched Shores</button>
+      <button type="button" class="tbtn on" data-opt="roads"><span class="dot"></span>Footpaths &amp; Pixel Bridge</button>
+      <button type="button" class="tbtn on" data-opt="landmarks"><span class="dot"></span>24×24 Outlined Landmarks &amp; Trees</button>
+      <button type="button" class="tbtn" data-opt="fog"><span class="dot"></span>Alt Pixel-Cloud Fog</button>
+      <div class="ev-group" id="evSwitch" title="Preview live Weekly Event map atmosphere">
+        <button type="button" class="on" data-ev="none">Normal Day</button>
+        <button type="button" data-ev="rage">Boss Rage Week</button>
+        <button type="button" data-ev="coins">Market Week</button>
+        <button type="button" data-ev="rest">Cosy Dusk</button>
+      </div>
+    </div>
+    <div class="map-compare">
+      <div class="mpanel old">
+        <div class="mhead"><span>Current Live Map Renderer</span><span class="tag">Current</span></div>
+        <svg id="svgOld" viewBox="0 0 540 355"></svg>
+        <div class="mfoot">Flat hexes · tropical sand on snow &amp; acid marsh · unoutlined 12×12 Cakelab/Shop/Cave/`?` · boxy SVG bridge · heavy Gaussian-blur fog.</div>
+      </div>
+      <div class="mpanel upg">
+        <div class="mhead"><span>Proposed Upgraded Renderer (Live Toggles Above)</span><span class="tag">Proposed</span></div>
+        <svg id="svgNew" viewBox="0 0 540 355"></svg>
+        <div class="mfoot">3D elevation skirts · icy/marshy/rocky shores · cobbled paths &amp; arched timber bridge · 24×24 bespoke landmarks · crisp pixel-cloud fog &amp; weekly event mood.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== G-02 ==================== -->
+  <section class="sec" id="G-02">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="rcode">G-02</span><h2>24×24 Outlined Landmarks &amp; Unique Dungeon Entrances <small>replacing 12×12 unoutlined placeholders</small></h2></div>
+      <div class="vote" data-code="G-02"></div>
+    </div>
+    <p class="lede">Right now all 5 themed dungeons look identical on the map (<code>ICONS.cave</code>), and the Suspicious Puddle is literally a yellow question mark. Upgrading landmarks to <b>24×24 outlined sprites</b> matches the exact pixel density and <code>#1b1b1f</code> ink outline of the Adventurer and Bosses.</p>
+    <div class="lm-grid" id="landmarkGrid"></div>
+  </section>
+
+  <!-- ==================== G-03 ==================== -->
+  <section class="sec" id="G-03">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="rcode">G-03</span><h2>Future Expansion Worlds (Chapter 3 &amp; Beyond) <small>using the two locked hooks already on the map</small></h2></div>
+      <div class="vote" data-code="G-03"></div>
+    </div>
+    <p class="lede"><code>bland.js</code> already plants two locked mystery tiles on opposite coasts: <b>The Broken Bridge (<code>0,4</code>, West)</b> and <b>The Ancient Gate (<code>18,7</code>, East)</b>. Just as the Abandoned Mine opens Layer 1 (the Underworld), each hook can unlock a compact 12×9 regional sub-map tied to IGCSE topics not yet represented on the surface.</p>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-head" style="background:#0f4c5c">
+          <h3>West of Broken Bridge (0,4): The Voltaic Archipelago</h3>
+          <span>Marine Biology · Electrolysis &amp; Salts · Waves &amp; Circuits</span>
+        </div>
+        <svg id="svgWest" viewBox="0 0 540 315"></svg>
+        <div class="exp-body">
+          <p>Repairing the Broken Bridge opens a chain of tidal islands connected by copper cable-ferries and sandbars that shift with weekly tides:</p>
+          <div class="exp-chips" id="westChips"></div>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-head" style="background:#3b1d5e">
+          <h3>Through Ancient Gate (18,7): Sky-Spire &amp; Prism Peaks</h3>
+          <span>Astrophysics &amp; Optics · Organic Polymers · Gas Exchange</span>
+        </div>
+        <svg id="svgEast" viewBox="0 0 540 315"></svg>
+        <div class="exp-body">
+          <p>Stepping through the humming stone gate warps adventurers up to high-altitude brass terraces, rainbow dispersion bridges, and pressurized biodomes:</p>
+          <div class="exp-chips" id="eastChips"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== G-04 ==================== -->
+  <section class="sec" id="G-04">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="rcode">G-04</span><h2>Awake Crumbmaw, Boss Echoes &amp; Economy Assets <small>sprites for the Phase 2 mechanics roadmap</small></h2></div>
+      <div class="vote" data-code="G-04"></div>
+    </div>
+    <p class="lede">Visual assets ready for the exact gaps identified in our mechanics audit: waking <b>Crumbmaw</b> at the end of Chapter 2, letting latecomers fight a <b>Boss Echo</b> on defeated rubble for missed boss items (like Granitus's <i>Frictionless Slippers</i>), and spending spare coins via <b>Delivery Owls</b> &amp; <b>Mystery Crates</b>.</p>
+    <div class="sp-grid" id="endgameGrid"></div>
+  </section>
+
+  <!-- ==================== G-05 ==================== -->
+  <section class="sec" id="G-05">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="rcode">G-05</span><h2>Level 8–20+ Visual Prestige: Lab Companions &amp; Plinths <small>zero-power-creep rewards past Level 7</small></h2></div>
+      <div class="vote" data-code="G-05"></div>
+    </div>
+    <p class="lede">Currently unlocks stop completely at Level 7 (Hector is already Level 10!). Adding a <b>Companion slot</b> (16×16 pixel sidekick bobbing beside your Adventurer) and <b>Display Plinths</b> gives high-achievers visible status on <i>My Adventurer</i>, <i>Mission</i>, and the <i>World Map</i> without breaking combat math.</p>
+    <div class="sp-grid" id="companionGrid"></div>
+  </section>
+
+  <!-- ==================== G-06 ==================== -->
+  <section class="sec" id="G-06">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="rcode">G-06</span><h2>Biology &amp; Chemistry Gear Parity Pack <small>6 live PIXEL-engine item prototypes</small></h2></div>
+      <div class="vote" data-code="G-06"></div>
+    </div>
+    <p class="lede">Physics currently has <b>24</b> items vs. only <b>16 Biology</b> and <b>17 Chemistry</b>. Here are 6 new mid/high-tier Biology &amp; Chemistry items drawn directly in <code>PIXEL</code>'s auto-outlined 42×54 coordinate space on live Adventurer figures:</p>
+    <div class="sp-grid" id="gearGrid"></div>
+  </section>
+
+  <!-- ==================== G-07 ==================== -->
+  <section class="sec" id="G-07">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="rcode">G-07</span><h2>Future 12×12 Pixel UI Icon Expansion <small>12 new sprites at 48 px &amp; inline 16 px</small></h2></div>
+      <div class="vote" data-code="G-07"></div>
+    </div>
+    <p class="lede">Matching 12×12 sprites in <code>ADV.PAL</code> for Boss Echoes, Tuck Delivery, Mystery Crates, Companions, Chapter 3 Biomes, and Level Prestige.</p>
+    <div class="ui-grid" id="futureUiGrid"></div>
+  </section>
+</main>
+
+<script>window.QE_PASSIVE = true;</script>
+<script src="/js/spec.js"></script>
+<script src="/quiz/questions.js"></script>
+<script src="/quiz/questions-bio.js"></script>
+<script src="/quiz/questions-chem.js"></script>
+<script src="/quiz/questions-phys.js"></script>
+<script src="/quiz/gens.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/quiz/cards.js"></script>
+<script src="/breadventure/questing-engine.js"></script>
+<script src="/breadventure/adventurer-items.js"></script>
+<script src="/breadventure/adventurer-pixel.js"></script>
+<script src="/breadventure/bland.js"></script>
+<script src="/breadventure/adventurer-shell.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  /* ---------- Extended Pixel Sprite Renderer (uses ADV.PAL + subtle extra tones) ---------- */
+  const XPAL = Object.assign({
+    K:'#1b1b1f', W:'#ffffff', R:'#e11d48', G:'#22c55e', g:'#166534', B:'#92400e', b:'#2563eb',
+    Y:'#facc15', y:'#e9d48b', S:'#9ca3af', s:'#4b5563', P:'#7c3aed', O:'#f97316', C:'#67e8f9',
+    c:'#bfe9f5', L:'#a3e635', D:'#334155', N:'#78350f', w:'#cbd5e1', E:'#7f1d1d', A:'#f59e0b',
+    V:'#c4b5fd', Q:'#fde68a', T:'#0f766e', M:'#a21caf', U:'#57534e', Z:'#d6d3d1', h:'#ecfccb',
+    I:'#f9a8d4', H:'#2dd4bf', F:'#fbbf24', e:'#fff6e3', J:'#f5b840', X:'#d4902a', p:'#f472b6',
+    r:'#9f1239', l:'#fb7185', q:'#4c1d95',
+    d:'#1e293b', t:'#14b8a6', m:'#ec4899', k:'#38bdf8', v:'#a855f7', n:'#451a03'
+  });
+
+  const spriteCache = {};
+  function renderGrid(grid, key) {
+    if (key && spriteCache[key]) return spriteCache[key];
+    const h = grid.length, w = Math.max(...grid.map(r => r.length));
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const cx = cv.getContext('2d');
+    grid.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        const ch = row[x];
+        if (ch === '.' || ch === ' ') continue;
+        cx.fillStyle = XPAL[ch] || '#ff00ff';
+        cx.fillRect(x, y, 1, 1);
+      }
+    });
+    const url = cv.toDataURL();
+    if (key) spriteCache[key] = url;
+    return url;
+  }
+
+  /* ==================== NEW 24x24 OUTLINED LANDMARKS & DUNGEONS ==================== */
+  const LANDMARKS_24 = {
+    cakelab24: [
+      '...............cc.......',
+      '..............cWWc......',
+      '.............cW..Wc.....',
+      '............KKKK........',
+      '............KSSK........',
+      '.....KKKKKKKKSSKKKK.....',
+      '....KWWWWWWWWWWWWWWK....',
+      '...KWWpWWpWWWWpWWpWWK...',
+      '..KWWWWpWWWWpWWpWWWWWK..',
+      '.KWWpWWWWpWWWWWWWWpWWWK.',
+      '.KKKKWWKKKKKKKKKKWWKKKK.',
+      '..K..KK..KeeeeK..KK..K..',
+      '..KeeeeeeKeeeeKeeeeeeK..',
+      '..KeKKKKeKeeeeKeKKKKeK..',
+      '..KeKYYKeKeeeeKeKCCKeK..',
+      '..KeKFFKeKeeeeKeKccKeK..',
+      '..KeKKKKeKBBBBKeKKKKeK..',
+      '..KeeeeeeKBnnBKeeeeeeK..',
+      '..KeeeeeeKBYnBKeeeeeeK..',
+      '..KXXXXXXKBnnBKXXXXXXK..',
+      '.KKKKKKKKKKKKKKKKKKKKKK.',
+      '.KUUUUUUUUUUUUUUUUUUUUK.',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '........................'
+    ],
+    tuckshop24: [
+      '........................',
+      '....KKKKKKKKKKKKKKKK....',
+      '...KRRRRWWWWRRRRWWWWK...',
+      '..KRRRRRWWWWRRRRWWWWWK..',
+      '.KRRRRRRWWWWRRRRWWWWWWK.',
+      '.KrrKKKKwwwwKKKKrrrrKKK.',
+      '..KKddddKKKKKKKKddddKK..',
+      '..KBNddddddddddddddNBK..',
+      '..KBNdKKddKKddKKdddNBK..',
+      '..KBNdKCKdKLKdKPKddNBK..',
+      '..KBNdKCKdKLKdKPKddNBK..',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '.KJJJJJJJJJJJJJJJJJJJJK.',
+      '.KXXXXXXXXXXXXXXXXXXXXK.',
+      '..KBBBBBBBBBBBBBBBBBBK..',
+      '..KBnBBBBKKYYKKBBBBnBK..',
+      '..KBnBBBBKYYYYKBBBBnBK..',
+      '..KBnBBBBKKYYKKBBBBnBK..',
+      '..KBBBBBBBBBBBBBBBBBBK..',
+      '..KnnnnnnnnnnnnnnnnnnK..',
+      '.KKKKKKKKKKKKKKKKKKKKKK.',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    puddle24: [
+      '........................',
+      '........................',
+      '..........LL............',
+      '.........LWWL....VV.....',
+      '..........LL....VWWV....',
+      '......KK.........VV.....',
+      '.....KRRK...............',
+      '....KRWWRK...KKKKKK.....',
+      '....KRRRRK.KKPPPPPPKK...',
+      '...KKKKKKK.KPPVVLLPPPK..',
+      '..KPPPPPPKKPPVWWLLLPPPK.',
+      '.KPPVVVPPPPPVPPPLLPPPPPK',
+      'KPPVVWVVPPPPPPPKYYKPPPPK',
+      'KPPVPPPPLLLPPPPKWWKPPPPK',
+      'KPPPPPPPLWWLPPPKYYKPPPPK',
+      '.KPPPPPPPLLLPPPqKKqqPPK.',
+      '..KKPPPPqPPPPqqqqqqqKK..',
+      '....KKKKqqqqqqqqKKKK....',
+      '........KKKKKKKK........',
+      '........................',
+      '........................',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    petri24: [
+      '........................',
+      '.......KKKKKKKKKK.......',
+      '.....KKcCCCCCCCCcKK.....',
+      '....KcCCWWWWWWWWCCcK....',
+      '...KcCWWggggggggWWCcK...',
+      '..KcCWggGGGGGGGGggWCcK..',
+      '..KcCWgGLLGGGGLLGgWCcK..',
+      '.KcCCWgGLWGGGGWLGgWCCcK.',
+      '.KcCWggGGGGKKKKGGGggWCcK',
+      '.KcCWgGGGGKddddKGGGgWCcK',
+      '.KcCWgGGGKddddddKGGgWCcK',
+      '.KcCWgGGKddddddddKGgWCcK',
+      '.KKKKKKKddddLLddddKKKKKK',
+      'KgggggGKdddLWWLdddKGgggg',
+      'KGGGGGGKddddLLddddKGGGGG',
+      '.KgggggKddddddddddKggggK',
+      '.KUUUUUKddddddddddKUUUUK',
+      '.KUUUUUKKKKKKKKKKKKUUUUK',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '........................',
+      '........................',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    blackhole24: [
+      '........................',
+      '......KKKKKKKKKKKK......',
+      '....KKddddddddddddKK....',
+      '...KdddsSSSSSSSSsdddK...',
+      '..KddsSKKKKKKKKKKSsddK..',
+      '..KdsSKOOFFFFFFOOKSsdK..',
+      '.KdsSKOFYYYYYYYYFOKSsdK.',
+      '.KdsSKFYKKKKKKKKYFKSsdK.',
+      '.KdsSKYKKKKKKKKKKYKSsdK.',
+      '.KdsSKYKddddddddKYKSsdK.',
+      '.KdsSKYKdKKKKKKdKYKSsdK.',
+      '.KdsSKYKdK....KdKYKSsdK.',
+      '.KdsSKYKdK....KdKYKSsdK.',
+      '..KdsSKYKdKKKKKdKYKSsdK.',
+      '..KdsSKFYKKKKKKYFKsSsdK.',
+      '..KddsSKOFFFFFFOKsSsddK.',
+      '...KddsSKKKKKKKKsSsddK..',
+      '...KddKKSSSSSSSSKKdddK..',
+      '..KKddKwwwwwwwwwwKdddKK.',
+      '.KUUUUUKKKKKKKKKKUUUUUUK',
+      '.KUUUUUKSSSSSSSSKUUUUUUK',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '........................',
+      '........................'
+    ],
+    fume24: [
+      '.......LL......VV.......',
+      '......LhhL....VWWV......',
+      '.......LL......VV.......',
+      '...KKKKKKKKKKKKKKKKKK...',
+      '..KYYKKYYKKYYKKYYKKYYK..',
+      '..KKYYKKYYKKYYKKYYKKYK..',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '..KSSKccccccccccccKSSK..',
+      '..KSSKcWWWWWWWWWWcKSSK..',
+      '..KSSKcWddddddddWcKSSK..',
+      '..KSSKcWdLLddVVdWcKSSK..',
+      '..KSSKKKKKKKKKKKKKKSSK..',
+      '..KSSKddddLhhLddddKSSK..',
+      '..KSSKdddLLLLLLdddKSSK..',
+      '..KSSKddLGGGGGGlddKSSK..',
+      '..KSSKddKLLLLLLKddKSSK..',
+      '..KSSKddKKKKKKKKddKSSK..',
+      '..KSSKddddddddddddKSSK..',
+      '.KKKKKKSSSSSSSSSSKKKKKK.',
+      '.KUUUUUUUUUUUUUUUUUUUUK.',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    bonelib24: [
+      '........................',
+      '.......KKKKKKKKKK.......',
+      '.....KKZZZZZZZZZZKK.....',
+      '....KZZWWWWWWWWWWZZK....',
+      '...KZWZKKKKKKKKKKZWZK...',
+      '..KZWZKddddddddddKZWZK..',
+      '..KZWZKdKKKKKKKKdKZWZK..',
+      '.KZWZKddKWWWWWWKddKZWZK.',
+      '.KZWZKdKKZZZZZZKKdKZWZK.',
+      '.KZWZKdKddddddddKdKZWZK.',
+      '.KZWZKdKdKKKKKKdKdKZWZK.',
+      '.KZWZKdKdKddddKdKdKZWZK.',
+      '.KZWZKdKdKddddKdKdKZWZK.',
+      '..KZZKdKdKddddKdKdKZZK..',
+      '..KZWKdKdKddddKdKdKWZK..',
+      '.KKZWKdKdKddddKdKdKWZKK.',
+      'KWWZZKdKdKddddKdKdKZZWWK',
+      'KZZZZKKKKKKKKKKKKKKZZZZK',
+      '.KKKKKUUUUUUUUUUUUUKKKK.',
+      '....KKKKKKKKKKKKKKKK....',
+      '........................',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    crystal24: [
+      '...........KK...........',
+      '..........KCCK..........',
+      '.........KCWWCK.........',
+      '......KKKKCCCCKKKK......',
+      '....KKddddKKKKddddKK....',
+      '...KddKKVVVVVVVVKKddK...',
+      '..KddKVVWWWWWWWWVVKddK..',
+      '..KdKVVPPKKKKKKPPVVkdK..',
+      '.KdKCVPPKddddddKPPVCKdK.',
+      '.KdKCWPKddKCCKddKPWCKdK.',
+      '.KdKCCPKdKCWWCKdKPCCKdK.',
+      '.KdKCVPKdKCCCCKdKPVCKdK.',
+      '.KdKPPPKdKddddKdKPPPKdK.',
+      '..KdKPPKdKddddKdKPPKdK..',
+      '..KdKCVKdKddddKdKVCKdK..',
+      '..KddKCKdKddddKdKCKddK..',
+      '.KKddKKKdKddddKdKKKddKK.',
+      'KCCddKUUUUUUUUUUUUUKddCC',
+      'KCCCCKKKKKKKKKKKKKKCCCCK',
+      '.KKKK..............KKKK.',
+      '........................',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    mine24: [
+      '........................',
+      '....KKKKKKKKKKKKKKKK....',
+      '...KNNNNNNNNNNNNNNNNK...',
+      '..KNBBBBBBBBBBBBBBBBnK..',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '...KNBKddddddddddKBNK...',
+      '...KNBKddddKKddddKBNK...',
+      '...KNBKdddKYYKdddKBNK...',
+      '...KNBKdddKWWKdddKBNK...',
+      '...KNBKdddKFFKdddKBNK...',
+      '..KKNBKddddKKddddKBNKK..',
+      '.KSSNBKddddddddddKBNSsK.',
+      '.KSsNBKddddddddddKBNSsK.',
+      '.KSsNBKddddddddddKBNSsK.',
+      '.KSsNBKddKKKKKKddKBNSsK.',
+      '..KKNBKdKSSSSSSKdKBNKK..',
+      '...KNBKdKKKKKKKKdKBNK...',
+      '...KNBKKKKnnnnKKKKBNK...',
+      '..KKKKKKKKSSSSKKKKKKKK..',
+      '.KSSSSSSKKnnnnKKSSSSSSK.',
+      '..KKKKKK........KKKKKK..',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    /* Outlined map scenery upgrades */
+    tree_o: [
+      '....KKKK....',
+      '..KKGGGGKK..',
+      '.KGGLLLLGGK.',
+      'KGGLGGGGGGGK',
+      '.KGGGGGGGGK.',
+      'KGGLLLLGGGGK',
+      'KGGGGGGGGggK',
+      '.KKggggggKK.',
+      '....KBBK....',
+      '....KBBK....',
+      '...KKKKKK...',
+      '............'
+    ],
+    pine_o: [
+      '.....KK.....',
+      '....KGGK....',
+      '...KGLLGK...',
+      '..KGGGGGGK..',
+      '...KGGGGK...',
+      '..KGLLLLGK..',
+      '.KGGGGGGGGK.',
+      'KGGGGGGGGggK',
+      '.KKKKKKKKKK.',
+      '....KBBK....',
+      '....KKKK....',
+      '............'
+    ],
+    peak_o: [
+      '.....KK.....',
+      '....KWWK....',
+      '...KWWWWK...',
+      '..KWWSSssK..',
+      '.KWSSSSsssK.',
+      'KSSSSSSssssK',
+      'KKKKKKKKKKKK',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............'
+    ],
+    snowpeak_o: [
+      '.....KK.....',
+      '....KWWK....',
+      '...KWWWWK...',
+      '..KWWWWWWK..',
+      '.KWWWWwSSsK.',
+      'KWWwSSSSsssK',
+      'KKKKKKKKKKKK',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............'
+    ],
+    /* Future world landmarks */
+    lighthouse24: [
+      '.........KKKKKK.........',
+      '........KYYYYYYK........',
+      '....YY..KYWWWWYK..YY....',
+      '..YYYYYYKYWWWWYKYYYYYY..',
+      '....YY..KYYYYYYK..YY....',
+      '........KKKKKKKK........',
+      '.......KRRRRRRRRK.......',
+      '.......KRRRRRRRRK.......',
+      '.......KWWWWWWWWK.......',
+      '......KKWWWWWWWWKK......',
+      '......KRRRRRRRRRRK......',
+      '......KRRRRRRRRRRK......',
+      '......KWWWWWWWWWWK......',
+      '.....KKWWWWWWWWWWKK.....',
+      '.....KRRRRRRRRRRRRK.....',
+      '.....KRRRRRRRRRRRRK.....',
+      '.....KWWWWWWWWWWWWK.....',
+      '....KKWWWWKddKWWWWKK....',
+      '....KUUUUUKddKUUUUUK....',
+      '...KUUUUUUKddKUUUUUUK...',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    coiltower24: [
+      '..........Y..Y..........',
+      '.........CYKKYC.........',
+      '..........KCCK..........',
+      '........KKCWWCKK........',
+      '.......KCCCCCCCCK.......',
+      '........KKKKKKKK........',
+      '......KKOOOOOOOOkk......',
+      '......KOOFFFFFFOOK......',
+      '.......KKKKKKKKKK.......',
+      '......KKOOOOOOOOkk......',
+      '......KOOFFFFFFOOK......',
+      '.......KKKKKKKKKK.......',
+      '........KSSSSSSK........',
+      '.......KKSSSSSSKK.......',
+      '......KSSKddddKSSK......',
+      '.....KSSKddddddKSSK.....',
+      '....KSSKddddddddKSSK....',
+      '....KKKKKKKKKKKKKKKK....',
+      '...KUUUUUUUUUUUUUUUUK...',
+      '...KKKKKKKKKKKKKKKKKK...',
+      '........................',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    kraken24: [
+      '........KKKKKKKK........',
+      '......KKmmmmmmmmKK......',
+      '.....KmmllllllllmmK.....',
+      '....KmllmmmmmmmmllmK....',
+      '....KmmmmmmmmmmmmmmK....',
+      '...KmmWWKmmmmmmKWWmmK...',
+      '...KmmWKKmmmmmmKKWmmK...',
+      '...KmmmmmmKKKKmmmmmmK...',
+      '....KmmmmKYYYYKmmmmK....',
+      '..KK.KmmmmKKKKmmmmK.KK..',
+      '.KmK..KKKKKKKKKKKK..KmK.',
+      'KmK..KmK..KmmK..KmK..KmK',
+      'KmK.KmK...KmmK...KmK.KmK',
+      '.KmmKmK..KmKKmK..KmKmmK.',
+      '..KKKK..KmK..KmK..KKKK..',
+      '........KmK..KmK........',
+      '.......KmK....KmK.......',
+      '.......KK......KK.......',
+      '........................',
+      '........................',
+      '........................',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    observatory24: [
+      '..............KK........',
+      '.............KCCK.......',
+      '............KCWWCK......',
+      '.......KKKKKKCCCCKK.....',
+      '.....KKJJJJJJKKKK.......',
+      '....KJJYYYYYYJJJJK......',
+      '...KJYYJJJJJJJJXXJK.....',
+      '..KJYJJJKKKKJJJJXXJK....',
+      '..KJJJJKddddKJJJJXJK....',
+      '..KKKKKKKKKKKKKKKKKK....',
+      '..KeeeeeeeeeeeeeeeeK....',
+      '..KeeKKeeeeeeeeKKeeK....',
+      '..KeeKCKeeKKeeKCKeeK....',
+      '..KeeKKeeKddKeeKKeeK....',
+      '..KeeeeeeKddKeeeeeeK....',
+      '.KKKKKKKKKddKKKKKKKKK...',
+      '.KUUUUUUUUUUUUUUUUUUK...',
+      '..KKKKKKKKKKKKKKKKKK....',
+      '........................',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    biodome24: [
+      '........................',
+      '.......KKKKKKKKKK.......',
+      '.....KKcCCCCCCCCcKK.....',
+      '....KcCCWWWWWWWWCCcK....',
+      '...KcCWCCCCCCCCCCWCcK...',
+      '..KcCWCcCCggggCCcCWCcK..',
+      '..KcCCCcCgGGGGgCcCCCcK..',
+      '.KcCCCcCgGLLLLGgCcCCCcK.',
+      '.KcCCcCCgGGGGGGgCCcCCcK.',
+      '.KcCCcCCggGGGGggCCcCCcK.',
+      '.KcCCCcCCCkBBkCCCcCCCcK.',
+      '.KKKKKKKKKKBBKKKKKKKKKK.',
+      '.KSSSSSSSSSSSSSSSSSSSSK.',
+      '.KSSKYYKSSSSSSSSKYYKSSK.',
+      '.KSSKKKKKKKKKKKKKKKKSSK.',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '........................',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    automaton24: [
+      '.........KKKKKK.........',
+      '........KJJYYJJK........',
+      '........KJKKKKJK........',
+      '......KKJJJJJJJJKK......',
+      '.....KJJKKKKKKKKJJK.....',
+      '.....KJJKCCKKCCKJJK.....',
+      '.....KJJKCWKKCWKJJK.....',
+      '.....KJJKKKKKKKKJJK.....',
+      '......KKJJJJJJJJKK......',
+      '..KKKK..KKKKKKKK..KKKK..',
+      '.KJJJKKKKJJJJJJKKKKJJJK.',
+      '.KJJXJJJJJKKKKJJJJJXJJK.',
+      '.KJJXJJJJKPPPPKJJJJXJJK.',
+      '..KKKJJJJKPWWPKJJJJKKK..',
+      '....KJJJJKPPPPKJJJJK....',
+      '....KJJJJKKKKKKJJJJK....',
+      '.....KKKKKKKKKKKKKK.....',
+      '.....KJJK......KJJK.....',
+      '....KJJJK......KJJJK....',
+      '....KKKKK......KKKKK....',
+      '........................',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    /* Endgame & Phase 2 sprites */
+    crumbmaw_awake: [
+      '.............OY..YO.............',
+      '....K.......OYYOOYYO.......K....',
+      '...KrK.....KKOYYYYOKK.....KrK...',
+      '..KlrrK....KXKRRRRKXK....KrrlK..',
+      '.KlRRrrK...KKllllllKK...KrrRRlK.',
+      '.KlRRRrrK..KlRRRRRRrK..KrrRRRlK.',
+      'KlRRRRRrrKKlRKKRRKKRrKKrrRRRRRlK',
+      'KlRRKRRRrrKlRKYRRKYRrKrrRRRKRRlK',
+      'KlRRKKRRRRKlRKYRRKYRrKRRRRKKRRlK',
+      'KrRRRKKRRRKrRRRRRRRRrKRRRKKRRRrK',
+      '.KrRRRKKKKKKlRRRRRRrKKKKKKRRRrK.',
+      '..KrrrrrK..KKWKWKWKWK..KrrrrrK..',
+      '...KKKKK..KOFFFFFFFFOK..KKKKK...',
+      '.........KOOYYYYYYYYOOK.........',
+      '........KlRROOYYYYOORRrK........',
+      '.......KlRRRRRKKKKRRRRRrK.......',
+      '......KlRRRRYYYYYYYYRRRRrK......',
+      '......KlRRRYYFFFFFFYYRRRrK......',
+      '......KlRRRYYYYYYYYYYRRRrK......',
+      '......KrRRRYYFFFFFFYYRRRrK......',
+      '.......KlRRRYYYYYYYYRRRrK.......',
+      '.......KrRRRRYYYYYYRRRRrK.......',
+      '......KKKKKKKYYYYYYKKKKKKK......',
+      '.....KlllrKKKYYYYYYKKKlllrK.....',
+      '.....KlRRrK..KKKKKK..KlRRrK.....',
+      '.....KrrrrK..........KrrrrK.....',
+      '....KWKWKWK..........KWKWKWK....',
+      '....KKKKKKK..........KKKKKKK....'
+    ],
+    crumbmaw_shield: [
+      '.........CCCCCCCCCCCCCC.........',
+      '......CCCcWWWWWWWWWWWWcCCC......',
+      '....CCcWW..K........K..WWcCC....',
+      '...CcW....KrK......KrK....WcC...',
+      '..CcW....KlrrK.KK.KrrlK....WcC..',
+      '.CcW....KlRRrrKYYKrrRRlK....WcC.',
+      '.CcW...KlRRRrrRRRRrrRRRlK...WcC.',
+      'CcW....KlRRRRKKRRKKRRRRlK....WcC',
+      'CcW....KlRRRRKWRRWKRRRRlK....WcC',
+      'CcW.....KrRRRRRRRRRRRRrK.....WcC',
+      'CcW......KKKKKWKWKWKKKK......WcC',
+      'CcW....GG....KRRRRK....PP....WcC',
+      'CcW...GLLG..KlRRRRrK..PVVP...WcC',
+      '.CcW...GG..KlRRYYRRrK..PP...WcC.',
+      '.CcW.......KlRYYYYRrK.......WcC.',
+      '..CcW......KlRYYYYRrK......WcC..',
+      '...CcW.....KrRRRRRRrK.....WcC...',
+      '....CCcWW..KKKK..KKKK..WWcCC....',
+      '......CCCcWWWWWWWWWWWWcCCC......',
+      '.........CCCCCCCCCCCCCC.........'
+    ],
+    boss_echo: [
+      '...........CC...........',
+      '..........CWWC..........',
+      '.........CCCCCC.........',
+      '.......CCcWWWWcCC.......',
+      '......CcCCCCCCCCcC......',
+      '.....CcCCKCCCCKCCcC.....',
+      '.....CcCCKWCCWKCCcC.....',
+      '.....CcCCCCCCCCCCcC.....',
+      '......CcCCKKKKCCcC......',
+      '.......CcCCCCCCcC.......',
+      '........CcCCCCcC........',
+      '.........Cc..cC.........',
+      '......KKKKKKKKKKKK......',
+      '....KKsSSSSSSSSSSsKK....',
+      '...KsSSwCCCCCCCCwSSsK...',
+      '..KsSSwCKKKKKKKKCwSSsK..',
+      '..KsSSsSSSSSSSSSSsSSsK..',
+      '.KKKKKKKKKKKKKKKKKKKKKK.',
+      '.KUUUUUUUUUUUUUUUUUUUUK.',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '........................'
+    ],
+    delivery_owl: [
+      '....................',
+      '....KKK......KKK....',
+      '...KWWWK....KWWWK...',
+      '..KWWWWWK..KWWWWWK..',
+      '..KWKKWWKKKKWWKKWK..',
+      '..KWKYYWWWWWWYYKWK..',
+      '..KWWWWWKKKKWWWWWK..',
+      '...KWWWWKFFKWWWWK...',
+      '..KKWWWWWWWWWWWWKK..',
+      '.KssKWWWWssWWWWKssK.',
+      '.KssKWWssWWssWWKssK.',
+      '..KKKWWWWWWWWWWKKK..',
+      '.....KKKKYYKKKK.....',
+      '.......KKKKKK.......',
+      '......KWWWWWWK......',
+      '.....KWGGLGGGWK.....',
+      '.....KGGGGGGGGK.....',
+      '......KKKKKKKK......',
+      '....................',
+      '....................'
+    ],
+    crate_rare: [
+      '..KKKKKKKKKKKK..',
+      '.KbbCCCCCCCCbbK.',
+      '.KbKKKKKKKKKKbK.',
+      '.KCKbbbbbbbbKCK.',
+      '.KCKbKCCCCKbKCK.',
+      '.KCKbKCWWCKbKCK.',
+      '.KCKbKCYWCKbKCK.',
+      '.KCKbKCCCCKbKCK.',
+      '.KCKbKKKKKKbKCK.',
+      '.KCKbbbbbbbbKCK.',
+      '.KbKKKKKKKKKKbK.',
+      '.KbbCCCCCCCCbbK.',
+      '..KKKKKKKKKKKK..',
+      '................'
+    ],
+    crate_mythic: [
+      '..KKKKKKKKKKKK..',
+      '.KPPYYYYYYYYPPK.',
+      '.KPKKKKKKKKKKPK.',
+      '.KYKPPPPPPPPKYK.',
+      '.KYKPKYYYYKPKYK.',
+      '.KYKPKYWWYKPKYK.',
+      '.KYKPKYWWYKPKYK.',
+      '.KYKPKYYYYKPKYK.',
+      '.KYKPKKKKKKPKYK.',
+      '.KYKPPPPPPPPKYK.',
+      '.KPKKKKKKKKKKPK.',
+      '.KPPYYYYYYYYPPK.',
+      '..KKKKKKKKKKKK..',
+      '................'
+    ],
+    /* 16x16 Lab Companions */
+    pet_tardigrade: [
+      '................',
+      '................',
+      '....KKKKKKKK....',
+      '..KKLLLLLLLLKK..',
+      '.KLLhhhhhhhhLLK.',
+      'KLLhGGGGGGGGhLLK',
+      'KLhGGKGGGGKGGhLK',
+      'KLhGGGGKKGGGGhLK',
+      'KLLGGGGGGGGGGLLK',
+      '.KKKKKKKKKKKKKK.',
+      '.KLLK.KLLK.KLLK.',
+      '.KKKK.KKKK.KKKK.',
+      '................',
+      '................'
+    ],
+    pet_bunsen: [
+      '.......KK.......',
+      '......KCCK......',
+      '.....KCWWCK.....',
+      '....KCCYYCCK....',
+      '...KCCYYYYCCK...',
+      '...KCYYFFYYCK...',
+      '...KCYKFFKYCK...',
+      '....KYYYYYYK....',
+      '.....KKKKKK.....',
+      '.....KSSSSK.....',
+      '.....KSSSSK.....',
+      '....KKSSSSKK....',
+      '...KSSSSSSSSK...',
+      '...KKKKKKKKKK...'
+    ],
+    pet_cat: [
+      '..KK........KK..',
+      '.KddK......KCCK.',
+      '.KdddKKKKKKCCCk.',
+      '.KddddddddCCCCK.',
+      'KddWWKddddKCWWCK',
+      'KddWKKddddKKCWCK',
+      'KddddddKKddCCCCK',
+      '.KddddddddCCCCK.',
+      '..KKKKddddCCCCK.',
+      '...KdddddddCCCK.',
+      '...KdddddddCCKK.',
+      '...KddK..KCCK.CK',
+      '...KKKK..KKKK..K',
+      '................'
+    ],
+    pet_axolotl: [
+      '.KK..........KK.',
+      'KmmK.KKKKKK.KmmK',
+      '.KmmKIIIIIIKmmK.',
+      'KmmKIIIIIIIIKmmK',
+      '.KKIIKIIIIKIIKK.',
+      '..KIIIIIIIIIIK..',
+      '..KIIIIppIIIIK..',
+      '...KKKKKKKKKK...',
+      '....KIIIIIIK....',
+      '...KIKIIIIKIK...',
+      '...KK.KKKK.KK...',
+      '......KIIK......',
+      '.......KK.......',
+      '................'
+    ],
+    pet_dragonling: [
+      '..K..........K..',
+      '.KrK..KKKK..KrK.',
+      'KlrrKKRRRRKKrrlK',
+      'KlRRKRWWRWWRRRlK',
+      '.KKKRWKRRKWRKKK.',
+      '...KRRRRRRRRK...',
+      '...KRYYYYYYRK...',
+      '....KYYYYYYK....',
+      '....KRK..KRK....',
+      '....KKK..KKK....',
+      '................',
+      '................'
+    ],
+    /* 12x12 Future UI Icons */
+    ui_echo: [
+      '...KKKKKK...',
+      '..KCCCCCCK..',
+      '.KCWWWWWWCK.',
+      '.KCWKCCKWCK.',
+      '.KCWCCCCWCK.',
+      '.KCCCKKCCCK.',
+      '..KCCCCCCK..',
+      '..KC.CC.CK..',
+      '..K..KK..K..',
+      '.KKKKKKKKKK.',
+      '............',
+      '............'
+    ],
+    ui_owl: [
+      '.KK......KK.',
+      'KWWKKKKKKWWK',
+      'KWKYYWWYYKWK',
+      'KWWWWFFWWWWK',
+      '.KWWWWWWWWK.',
+      '.KWssWWssWK.',
+      '..KKKKKKKK..',
+      '....KYYK....',
+      '...KGGGGK...',
+      '....KKKK....',
+      '............',
+      '............'
+    ],
+    ui_crate: [
+      '.KKKKKKKKKK.',
+      'KYYbbbbbbYYK',
+      'KYKbbbbbbKYK',
+      'KbKbYYYYbKbK',
+      'KbKbYWWYbKbK',
+      'KbKbYYYYbKbK',
+      'KbKbbbbbbKbK',
+      'KYKbbbbbbKYK',
+      'KYYbbbbbbYYK',
+      '.KKKKKKKKKK.',
+      '............',
+      '............'
+    ],
+    ui_paw: [
+      '..KK....KK..',
+      '.KGGK..KGGK.',
+      'KKGGKKKKGGKK',
+      'KGGKGGGGKGGK',
+      'KKKGGGGGGKKK',
+      '..KGGGGGGK..',
+      '.KGGGLLGGGK.',
+      '.KGGGGGGGGK.',
+      '..KKKKKKKK..',
+      '............',
+      '............',
+      '............'
+    ],
+    ui_anvil: [
+      '............',
+      '.KKKKKKKKKK.',
+      'KSSSSSSSSSSK',
+      '.KKKSSSSSSK.',
+      '....KSSSSK..',
+      '...KKSSSSKK.',
+      '..KSSSSSSSSK',
+      '.KKKKKKKKKKK',
+      '............',
+      '............',
+      '............',
+      '............'
+    ],
+    ui_hourglass: [
+      '.KKKKKKKKKK.',
+      '.KYYYYYYYYK.',
+      '..KWWWWWWK..',
+      '...KWFFWK...',
+      '....KFFK....',
+      '....KFFK....',
+      '...KW..WK...',
+      '..KWWFFWWK..',
+      '.KYYYYYYYYK.',
+      '.KKKKKKKKKK.',
+      '............',
+      '............'
+    ],
+    ui_medal: [
+      '..KKK..KKK..',
+      '..KRRKKbbK..',
+      '...KRRRRK...',
+      '...KKKKKK...',
+      '..KYYYYYYK..',
+      '.KYYWWWWYYK.',
+      '.KYYWFFWYYK.',
+      '.KYYYYYYYYK.',
+      '..KYYYYYYK..',
+      '...KKKKKK...',
+      '............',
+      '............'
+    ],
+    ui_prism: [
+      '.....KK.....',
+      '....KCCK....',
+      '...KCWWCK...',
+      '..KCWCCWCKRR',
+      '.KCWCCCCWCKY',
+      'KCWCCCCCCWCG',
+      'KCCCCCCCCCCB',
+      'KKKKKKKKKKKK',
+      '............',
+      '............',
+      '............',
+      '............'
+    ],
+    ui_wave: [
+      '............',
+      '....KKK.....',
+      '...KCCCK..K.',
+      '.KKCWWCKKCK.',
+      'KCCCWWCCCCK.',
+      'KbbbbbbbbbK.',
+      '.KKKKKKKKK..',
+      '..KbbbbbbK..',
+      '...KKKKKK...',
+      '............',
+      '............',
+      '............'
+    ],
+    ui_campfire: [
+      '.....KK.....',
+      '....KFFK....',
+      '...KFOOFK...',
+      '..KFOYYOFK..',
+      '..KFOWWOFK..',
+      '...KYYYYK...',
+      '.KKKKKKKKKK.',
+      'KBBBBKKBBBBK',
+      '.KKKK..KKKK.',
+      '............',
+      '............',
+      '............'
+    ],
+    ui_banner: [
+      '..KKKKKKKK..',
+      '..KRRRRRRK..',
+      '..KRYYYYRK..',
+      '..KRYWWYRK..',
+      '..KRYYYYRK..',
+      '..KRRRRRRK..',
+      '..KRRKKRRK..',
+      '..KRK..KRK..',
+      '..KK....KK..',
+      '..K.........',
+      '..K.........',
+      '............'
+    ],
+    ui_crown: [
+      '............',
+      '.K...KK...K.',
+      'KYK.KYYK.KYK',
+      'KYYKKYYKKYYK',
+      'KYYYYYYYYYYK',
+      'KYRYYCCYYRYK',
+      'KYYYYYYYYYYK',
+      '.KKKKKKKKKK.',
+      '............',
+      '............',
+      '............',
+      '............'
+    ]
+  };
+
+  /* ==================== VOTE / SIGN-OFF CONTROLS ==================== */
+  const STORE_KEY = 'cbs.bv.gfx.votes';
+  let votes = {};
+  try { votes = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
+  const CODES = ['G-01', 'G-02', 'G-03', 'G-04', 'G-05', 'G-06', 'G-07'];
+  const TITLES = {
+    'G-01': '2.5D Hex Map Renderer + Shores + Paths + Cloud Fog',
+    'G-02': '24x24 Outlined Landmarks & Bespoke Dungeon Entrances',
+    'G-03': 'Chapter 3 Expansion Worlds (Voltaic Archipelago & Sky-Spire)',
+    'G-04': 'Awake Crumbmaw, Boss Echo Cairns, Delivery Owl & Crates',
+    'G-05': 'Lv 8-20+ Lab Companions & Display Plinths',
+    'G-06': 'Biology & Chemistry Gear Parity Pack (6 Items)',
+    'G-07': 'Future 12x12 Pixel UI Icon Expansion (12 Sprites)'
+  };
+
+  function renderVotes() {
+    document.querySelectorAll('.vote').forEach(el => {
+      const c = el.dataset.code, v = votes[c] || '';
+      el.innerHTML = `<button type="button" class="vbtn ok ${v === 'want' ? 'on' : ''}" data-v="want">✓ Want</button>`
+        + `<button type="button" class="vbtn no ${v === 'skip' ? 'on' : ''}" data-v="skip">✗ Skip</button>`;
+      el.querySelectorAll('button').forEach(b => b.onclick = () => {
+        votes[c] = votes[c] === b.dataset.v ? '' : b.dataset.v;
+        if (!votes[c]) delete votes[c];
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(votes)); } catch (e) {}
+        renderVotes();
+      });
+    });
+    $('voteCount').textContent = `${Object.keys(votes).length} / ${CODES.length} marked`;
+  }
+  renderVotes();
+
+  $('copyVotes').onclick = () => {
+    const lines = CODES.map(c => `${c} (${votes[c] === 'want' ? 'WANT' : votes[c] === 'skip' ? 'SKIP' : 'UNDECIDED'}): ${TITLES[c]}`);
+    const txt = 'Breadventure Graphics Showcase choices:\n' + lines.join('\n');
+    try {
+      navigator.clipboard.writeText(txt);
+      $('copyVotes').textContent = 'Copied ✓';
+      setTimeout(() => $('copyVotes').textContent = 'Copy choices', 1800);
+    } catch (e) { prompt('Copy choices:', txt); }
+  };
+
+  /* ==================== G-01: HEX MAP COMPARISON LAB ==================== */
+  const R = 26, W3 = Math.sqrt(3) * R;
+  const center = (c, r) => [W3 * (c + 0.5 * (r & 1)) + 34, R * 1.5 * r + 34];
+  const corner = (x, y, i, rr = R) => { const a = Math.PI / 180 * (60 * i - 30); return [x + rr * Math.cos(a), y + rr * Math.sin(a)]; };
+  const hexPts = (x, y, rr = R) => [0, 1, 2, 3, 4, 5].map(i => corner(x, y, i, rr).map(v => v.toFixed(1)).join(',')).join(' ');
+  const nb = (c, r, dir) => {
+    const odd = r & 1;
+    return [[c + 1, r], [c + odd, r + 1], [c - 1 + odd, r + 1], [c - 1, r], [c - 1 + odd, r - 1], [c + odd, r - 1]][dir];
+  };
+  const shadeHex = (hex, amt) => {
+    const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v + amt * 255)));
+    return '#' + [f(n >> 16), f((n >> 8) & 255), f(n & 255)].map(v => v.toString(16).padStart(2, '0')).join('');
+  };
+  const hash = (c, r, s = 0) => { let h = (c * 374761393 + r * 668265263 + s * 2246822519) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+
+  /* Representative 11x8 slice showing Snow, Woods, Town/Cakelab, Tuck Shop, River+Bridge, Marsh/Hydra, Peaks, Fog */
+  const SLICE = [
+    '~~FFSSSMMM~',
+    '~FFFPSSMMM~',
+    '~FFfPTBPMM~',
+    '~smfPTP=Pd~',
+    '~smmPPB=dd~',
+    '~~mmmP=Pdd~',
+    '~~~mm~=~~~~'
+  ];
+  const SCOLS = 11, SROWS = SLICE.length;
+  const BIOME_COL = {
+    F:'#5a9e4b', f:'#9fcf6e', P:'#b9d77f', M:'#9ca3af', S:'#e8edf3', m:'#739c6e', d:'#e8cf8f', s:'#efe0b0', T:'#e7d3a1'
+  };
+  const SHORE_COL = {
+    S:['#cbd5e1', '#ffffff'], M:['#64748b', '#cbd5e1'], m:['#4d6b47', '#a3e635'],
+    F:['#84a96b', '#e2e8f0'], default:['#f1e2b4', '#ffffff']
+  };
+  const SLICE_POIS = {
+    '1,1': { oldIc: () => ADV.icon('spore'), newIc: () => ADV.icon('spore'), szOld: 42, szNew: 44, lbl: 'Spore Lord' },
+    '2,2': { oldIc: () => ADV.icon('cave'), newIc: () => renderGrid(LANDMARKS_24.petri24, 'petri24'), szOld: 28, szNew: 36, lbl: 'Petri Pit' },
+    '5,2': { oldIc: () => ADV.icon('home'), newIc: () => renderGrid(LANDMARKS_24.cakelab24, 'cakelab24'), szOld: 30, szNew: 38, lbl: 'Cakelab' },
+    '4,3': { oldIc: () => ADV.icon('shop'), newIc: () => renderGrid(LANDMARKS_24.tuckshop24, 'tuckshop24'), szOld: 28, szNew: 36, lbl: 'Tuck Shop' },
+    '4,4': { oldIc: () => ADV.icon('ask'), newIc: () => renderGrid(LANDMARKS_24.puddle24, 'puddle24'), szOld: 26, szNew: 34, lbl: 'Puddle' },
+    '2,4': { oldIc: () => ADV.icon('hydra'), newIc: () => ADV.icon('hydra'), szOld: 42, szNew: 44, lbl: 'Acid Hydra' },
+    '8,2': { oldIc: () => ADV.icon('mine'), newIc: () => renderGrid(LANDMARKS_24.mine24, 'mine24'), szOld: 28, szNew: 36, lbl: 'Mine' }
+  };
+  const FOG_CELLS = new Set(['9,0','10,0','9,1','10,1','9,2','10,2','9,3','10,3','9,4','10,4','9,5','10,5','0,0','8,0']);
+  const ROAD_PATH = [[5,2],[4,3],[4,4],[5,4],[6,4],[7,4]];
+  const ROAD_PATH2 = [[5,2],[6,2],[7,2],[8,2]];
+
+  const mapOpts = { rims: true, shores: true, roads: true, landmarks: true, fog: false, ev: 'none' };
+
+  function drawMapSlice(svgEl, upgraded) {
+    const o = upgraded ? mapOpts : { rims: false, shores: false, roads: false, landmarks: false, fog: false, ev: 'none' };
+    const fid = upgraded ? 'blurUpg' : 'blurOld';
+    const tAt = (c, r) => (SLICE[r] || '')[c] || '~';
+    const isW = (c, r) => c < 0 || r < 0 || c >= SCOLS || r >= SROWS || '~='.includes(tAt(c, r));
+    let defs = `<defs><filter id="${fid}"><feGaussianBlur stdDeviation="8"/></filter></defs>`;
+    let bg = `<rect width="540" height="355" fill="${o.ev === 'rest' ? '#366f9c' : o.ev === 'rage' ? '#3b5978' : '#4f9fd1'}"/>`;
+    let water = '', rims = '', land = '', shores = '', roads = '', decor = '', pois = '', fog = '', atmo = '';
+
+    for (let r = 0; r < SROWS; r++) for (let c = 0; c < SCOLS; c++) {
+      const t = tAt(c, r), [x, y] = center(c, r), k = c + ',' + r;
+      if ('~='.includes(t)) {
+        if (t === '=') water += `<polygon points="${hexPts(x, y, R + .6)}" fill="#64b3dd"/>`;
+        if (hash(c, r, 1) < .5) water += `<image href="${ADV.icon('wave')}" x="${(x - 10).toFixed(1)}" y="${(y - 9).toFixed(1)}" width="20" height="20" opacity=".5" class="wv" style="image-rendering:pixelated"/>`;
+        continue;
+      }
+      const baseCol = t === 'B' ? '#b9d77f' : BIOME_COL[t] || '#b9d77f';
+      const fill = shadeHex(baseCol, (hash(c, r, 4) - .5) * .07);
+
+      /* 2.5D southern hex cliff skirt */
+      if (o.rims && t !== 'B') {
+        const elev = 'MS'.includes(t) ? 6.5 : 4;
+        const c0 = corner(x, y, 0, R + .4), c1 = corner(x, y, 1, R + .4), c2 = corner(x, y, 2, R + .4), c3 = corner(x, y, 3, R + .4);
+        const skirtPts = `${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1]+elev).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1]+elev).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1]+elev).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1]+elev).toFixed(1)}`;
+        rims += `<polygon points="${skirtPts}" fill="${shadeHex(baseCol, -.24)}" stroke="#1b1b1f" stroke-width=".7"/>`;
+      }
+
+      if (t !== 'B') {
+        land += `<polygon points="${hexPts(x, y, R + .4)}" fill="${fill}" stroke="${o.rims ? '#1b1b1f44' : shadeHex(baseCol, -.12)}" stroke-width="${o.rims ? '1' : '.8'}"/>`;
+        if (o.rims) {
+          const u4 = corner(x, y, 3, R - 1.5), u5 = corner(x, y, 4, R - 1.5), u0 = corner(x, y, 5, R - 1.5), u1 = corner(x, y, 0, R - 1.5);
+          land += `<polyline points="${[u4,u5,u0,u1].map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#ffffff55" stroke-width="1.6" stroke-linecap="round"/>`;
+        }
+      } else {
+        /* River under bridge */
+        water += `<polygon points="${hexPts(x, y, R + .6)}" fill="#64b3dd"/>`;
+        if (!o.roads) {
+          pois += `<g transform="translate(${x},${y})"><rect x="${-W3/2-3}" y="-7" width="${W3+6}" height="14" fill="#a16207" stroke="#451a03" stroke-width="1.5"/></g>`;
+        } else {
+          /* Pixel-styled arched stone & timber bridge */
+          pois += `<g transform="translate(${x},${y})">
+            <rect x="${-W3/2-3}" y="-6" width="${W3+6}" height="15" rx="2" fill="#57534e" stroke="#1b1b1f" stroke-width="1.8"/>
+            <rect x="${-W3/2-3}" y="-9" width="${W3+6}" height="12" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.8"/>
+            ${[-16,-8,0,8,16].map(px => `<line x1="${px}" y1="-8" x2="${px}" y2="2" stroke="#451a03" stroke-width="1.6"/>`).join('')}
+            <line x1="${-W3/2-2}" y1="-7" x2="${W3/2+2}" y2="-7" stroke="#fde68a" stroke-width="1.4"/>
+          </g>`;
+        }
+      }
+
+      /* Coastlines */
+      if (t !== 'B') {
+        const [sandCol, foamCol] = o.shores ? (SHORE_COL[t] || SHORE_COL.default) : SHORE_COL.default;
+        for (let d = 0; d < 6; d++) {
+          const [nc, nr] = nb(c, r, d);
+          if (!isW(nc, nr) || tAt(nc, nr) === 'B') continue;
+          const a = corner(x, y, d), b = corner(x, y, (d + 1) % 6);
+          shores += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${sandCol}" stroke-width="4.2" stroke-linecap="round"/>`;
+          const a2 = corner(x, y, d, R + 3), b2 = corner(x, y, (d + 1) % 6, R + 3);
+          shores += `<line x1="${a2[0].toFixed(1)}" y1="${a2[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="${foamCol}" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+        }
+      }
+
+      /* Scenery */
+      if (!SLICE_POIS[k] && t !== 'B' && !FOG_CELLS.has(k)) {
+        const sp = t === 'F' ? (o.landmarks ? renderGrid(LANDMARKS_24.tree_o, 'tree_o') : ADV.icon('tree'))
+          : t === 'S' ? (o.landmarks ? renderGrid(LANDMARKS_24.snowpeak_o, 'snow_o') : ADV.icon('snowpeak'))
+          : t === 'M' ? (o.landmarks ? renderGrid(LANDMARKS_24.peak_o, 'peak_o') : ADV.icon('peak'))
+          : t === 'm' ? ADV.icon('bubble')
+          : t === 'd' ? ADV.icon('cactus') : null;
+        if (sp) {
+          decor += `<image href="${sp}" x="${(x - 15).toFixed(1)}" y="${(y - 17).toFixed(1)}" width="20" height="20" style="image-rendering:pixelated"/>`;
+          if ('FMS'.includes(t)) decor += `<image href="${sp}" x="${(x + 1).toFixed(1)}" y="${(y - 8).toFixed(1)}" width="19" height="19" style="image-rendering:pixelated"/>`;
+        }
+      }
+
+      /* POIs */
+      if (SLICE_POIS[k] && !FOG_CELLS.has(k)) {
+        const P = SLICE_POIS[k], href = o.landmarks ? P.newIc() : P.oldIc(), sz = o.landmarks ? P.szNew : P.szOld;
+        pois += `<ellipse cx="${x.toFixed(1)}" cy="${(y + sz * .34).toFixed(1)}" rx="${(sz * .38).toFixed(1)}" ry="3.5" fill="#0004"/>`;
+        pois += `<image href="${href}" x="${(x - sz / 2).toFixed(1)}" y="${(y - sz / 2 - 4).toFixed(1)}" width="${sz}" height="${sz}" class="bob" style="image-rendering:pixelated"/>`;
+      }
+
+      /* Fog */
+      if (FOG_CELLS.has(k)) {
+        if (!o.fog) {
+          fog += `<polygon points="${hexPts(x, y, R * 1.35)}" fill="#dfe4ea"/>`;
+        } else {
+          fog += `<g>
+            <polygon points="${hexPts(x, y, R + 2)}" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+            <rect x="${(x - 16).toFixed(1)}" y="${(y - 10).toFixed(1)}" width="32" height="16" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+            <rect x="${(x - 9).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="18" height="12" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+          </g>`;
+        }
+      }
+    }
+
+    /* Trodden dirt roads */
+    if (o.roads) {
+      [ROAD_PATH, ROAD_PATH2].forEach(rp => {
+        const pts = rp.map(([c, r]) => center(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
+        roads += `<polyline points="${pts}" fill="none" stroke="#78350f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
+        roads += `<polyline points="${pts}" fill="none" stroke="#e7d3a1" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>`;
+      });
+    }
+
+    /* Adventurer standing by Cakelab */
+    {
+      const [ax, ay] = center(5, 3), fig = PIXEL.figure({ head:'avogadro', top:'labcoat', bottom:'inertia', shoes:'springs', rhand:'glove', lhand:'shield' }, PIXEL.DEFAULT);
+      pois += `<image href="${fig}" x="${(ax - 13).toFixed(1)}" y="${(ay - 22).toFixed(1)}" width="26" height="33" class="bob" style="image-rendering:pixelated"/>`;
+    }
+
+    /* Weekly event overlays */
+    if (o.ev === 'rage') {
+      atmo += `<rect width="540" height="355" fill="#dc2626" opacity=".13" pointer-events="none"/>`;
+      [[80,60],[210,140],[370,90],[430,250],[150,280]].forEach(([ex, ey]) => {
+        atmo += `<rect x="${ex}" y="${ey}" width="5" height="5" fill="#f97316" class="pglow"/><rect x="${ex+1}" y="${ey+1}" width="3" height="3" fill="#fde047"/>`;
+      });
+    } else if (o.ev === 'coins') {
+      [[190,115],[260,165],[310,110],[220,235],[350,210]].forEach(([cx, cy]) => {
+        atmo += `<image href="${ADV.icon('coin')}" x="${cx}" y="${cy}" width="14" height="14" class="pglow" style="image-rendering:pixelated"/>`;
+      });
+    } else if (o.ev === 'rest') {
+      atmo += `<rect width="540" height="355" fill="#1e1b4b" opacity=".22" pointer-events="none"/>`;
+      [[130,95],[240,125],[295,180],[185,220],[390,160],[330,260]].forEach(([fx, fy]) => {
+        atmo += `<rect x="${fx}" y="${fy}" width="4" height="4" fill="#fde047" class="pglow"/>`;
+      });
+    }
+
+    const fogWrap = !o.fog ? `<g filter="url(#${fid})" opacity=".96">${fog}</g>` : `<g>${fog}</g>`;
+    svgEl.innerHTML = defs + bg + water + rims + land + shores + roads + decor + pois + fogWrap + atmo;
+  }
+
+  function redrawMaps() {
+    drawMapSlice($('svgOld'), false);
+    drawMapSlice($('svgNew'), true);
+  }
+  redrawMaps();
+
+  $('mapToggles').querySelectorAll('.tbtn').forEach(b => b.onclick = () => {
+    const k = b.dataset.opt;
+    mapOpts[k] = !mapOpts[k];
+    b.classList.toggle('on', mapOpts[k]);
+    drawMapSlice($('svgNew'), true);
+  });
+  $('evSwitch').querySelectorAll('button').forEach(b => b.onclick = () => {
+    mapOpts.ev = b.dataset.ev;
+    $('evSwitch').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    drawMapSlice($('svgNew'), true);
+  });
+
+  /* ==================== G-02: LANDMARK GALLERY ==================== */
+  const LM_ITEMS = [
+    { name:'The Cakelab (Base)', old:'home', nw:'cakelab24', bg:'#e7d3a1', desc:'Upgrades from a generic 12×12 blue roof to an outlined bakery-lab with piped icing eaves, warm lit lab windows, and a bubbling conical-flask chimney.' },
+    { name:'The Tuck Shop', old:'shop', nw:'tuckshop24', bg:'#b9d77f', desc:'Adds a proper red-and-white market awning, timber counter, three glowing potion bottles on display, and a hanging gold-coin trade sign.' },
+    { name:'Suspicious Puddle', old:'ask', nw:'puddle24', bg:'#7fa77a', desc:'Replaces the floating yellow "?" with an actual fizzing green-purple marsh puddle, glinting submerged coin, and one lost red sock.' },
+    { name:'Petri Dish Pit (Bio Dungeon)', old:'cave', nw:'petri24', bg:'#9fcf6e', desc:'Replaces generic grey cave #1 with a cracked glass Petri dome overgrown with glowing green agar colonies.' },
+    { name:'Black Hole Basement (Phys Dungeon)', old:'cave', nw:'blackhole24', bg:'#b8b0a2', desc:'Replaces generic grey cave #2 with an obsidian archway framing a glowing orange gravitational accretion ring and descending stairs.' },
+    { name:'Fume Cupboard of Doom (Chem Dungeon)', old:'cave', nw:'fume24', bg:'#7fa77a', desc:'Replaces generic grey cave #3 with yellow-black hazard striping, a half-raised glass sash, and rising green-violet fumes.' },
+    { name:'The Bone Library (Underworld Bio)', old:'cave', nw:'bonelib24', bg:'#8a7f6a', desc:'Replaces generic grey cave #4 with an ivory fossil ribcage archway set into stratified rock.' },
+    { name:'The Crystal Vault (Underworld Chem)', old:'cave', nw:'crystal24', bg:'#5b6aa8', desc:'Replaces generic grey cave #5 with a split basalt geode doorway lined with cyan and violet ionic crystals.' },
+    { name:'The Abandoned Mine (Lv 7)', old:'mine', nw:'mine24', bg:'#b8b0a2', desc:'Upgrades the flat yellow cross-brace into a proper timber pithead with a hanging warm lantern and iron cart rails.' }
+  ];
+  $('landmarkGrid').innerHTML = LM_ITEMS.map(it => `
+    <div class="lm-card">
+      <div class="lm-stage" style="background:${it.bg}">
+        <div class="lm-side bef"><img class="px" src="${ADV.icon(it.old)}" width="48" height="48" alt=""><small>Now (12×12)</small></div>
+        <span class="lm-arr">→</span>
+        <div class="lm-side aft"><img class="px" src="${renderGrid(LANDMARKS_24[it.nw], it.nw)}" width="64" height="64" alt=""><small>24×24 Outlined</small></div>
+      </div>
+      <h3>${it.name}</h3>
+      <p>${it.desc}</p>
+    </div>
+  `).join('');
+
+  /* ==================== G-03: CHAPTER 3 EXPANSION WORLDS ==================== */
+  function drawExpansion(svgEl, grid, palette, seaCol, pois) {
+    let out = `<rect width="540" height="315" fill="${seaCol}"/>`, rims = '', land = '', dec = '', top = '';
+    for (let r = 0; r < grid.length; r++) for (let c = 0; c < grid[r].length; c++) {
+      const ch = grid[r][c], [x, y] = center(c, r), k = c + ',' + r;
+      if (ch === '~') {
+        if (hash(c, r, 2) < .35) out += `<image href="${ADV.icon('wave')}" x="${(x - 10).toFixed(1)}" y="${(y - 8).toFixed(1)}" width="20" height="20" opacity=".35" class="wv" style="image-rendering:pixelated"/>`;
+        continue;
+      }
+      if (ch === '=') {
+        /* Rainbow prism bridge or copper cable bridge */
+        const cols = palette._bridge || ['#ef4444','#facc15','#22c55e','#38bdf8'];
+        cols.forEach((bc, bi) => {
+          top += `<line x1="${(x - 22).toFixed(1)}" y1="${(y - 6 + bi * 4).toFixed(1)}" x2="${(x + 22).toFixed(1)}" y2="${(y - 6 + bi * 4).toFixed(1)}" stroke="${bc}" stroke-width="3.2"/>`;
+        });
+        continue;
+      }
+      const col = palette[ch] || '#888';
+      const c0 = corner(x, y, 0, R + .4), c1 = corner(x, y, 1, R + .4), c2 = corner(x, y, 2, R + .4), c3 = corner(x, y, 3, R + .4);
+      rims += `<polygon points="${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1]+5).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1]+5).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1]+5).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1]+5).toFixed(1)}" fill="${shadeHex(col, -.26)}" stroke="#1b1b1f" stroke-width=".7"/>`;
+      land += `<polygon points="${hexPts(x, y, R + .4)}" fill="${shadeHex(col, (hash(c, r, 7) - .5) * .08)}" stroke="#1b1b1f55" stroke-width="1"/>`;
+      if (pois[k]) {
+        const P = pois[k];
+        top += `<ellipse cx="${x.toFixed(1)}" cy="${(y + 13).toFixed(1)}" rx="13" ry="3.5" fill="#0005"/>`;
+        top += `<image href="${P.img}" x="${(x - P.sz / 2).toFixed(1)}" y="${(y - P.sz / 2 - 4).toFixed(1)}" width="${P.sz}" height="${P.sz}" class="bob" style="image-rendering:pixelated"/>`;
+      } else if (palette._decor && palette._decor[ch] && hash(c, r, 9) < .65) {
+        dec += `<image href="${palette._decor[ch]}" x="${(x - 10).toFixed(1)}" y="${(y - 12).toFixed(1)}" width="20" height="20" style="image-rendering:pixelated"/>`;
+      }
+    }
+    svgEl.innerHTML = out + rims + land + dec + top;
+  }
+
+  /* West: Voltaic Archipelago */
+  drawExpansion(
+    $('svgWest'),
+    [
+      '~~rr~~~cc~~',
+      '~rrss=ccLL~',
+      '~rss~~cLLL~',
+      '~~s~=~~LL~~',
+      '~~kk=kss~~~',
+      '~~~kkkk~~~~'
+    ],
+    {
+      r:'#2dd4bf', s:'#f3dfa2', c:'#5eead4', L:'#64748b', k:'#15803d',
+      _bridge:['#b45309','#f59e0b','#b45309'],
+      _decor:{ r: ADV.icon('glowcap'), k: ADV.icon('reeds'), L: ADV.icon('cog') }
+    },
+    '#0e5a7a',
+    {
+      '2,1': { img: renderGrid(LANDMARKS_24.lighthouse24, 'lh24'), sz: 40 },
+      '8,1': { img: renderGrid(LANDMARKS_24.coiltower24, 'coil24'), sz: 40 },
+      '4,4': { img: renderGrid(LANDMARKS_24.kraken24, 'krak24'), sz: 44 },
+      '7,2': { img: renderGrid(LANDMARKS_24.crystal24, 'cry24'), sz: 34 }
+    }
+  );
+  $('westChips').innerHTML = [
+    ['lh24', 'Total Internal Lighthouse (Optics)'],
+    ['coil24', 'Faraday Coil Spire (Circuits)'],
+    ['krak24', 'Boss: The Brine Kraken (Osmosis/Salts)'],
+    ['cry24', 'Brine Electrolysis Basin (Chem 1i)']
+  ].map(([k, t]) => `<span class="chip"><img class="px" src="${renderGrid(LANDMARKS_24[k], k)}" width="20" height="20" alt="">${t}</span>`).join('');
+
+  /* East: Sky-Spire & Prism Peaks */
+  drawExpansion(
+    $('svgEast'),
+    [
+      '~~www~~bbb~',
+      '~wwbb==bbbb',
+      '~wbbb~~bbgg',
+      '~~bb~==~ggg',
+      '~~pp==ppgg~',
+      '~~~pppp~~~~'
+    ],
+    {
+      w:'#f1f5f9', b:'#d97706', g:'#4ade80', p:'#c084fc',
+      _bridge:['#ef4444','#facc15','#22c55e','#38bdf8'],
+      _decor:{ w: ADV.icon('spire'), g: renderGrid(LANDMARKS_24.tree_o, 'tree_o'), b: ADV.icon('cog'), p: ADV.icon('gem') }
+    },
+    '#1e1638',
+    {
+      '3,1': { img: renderGrid(LANDMARKS_24.observatory24, 'obs24'), sz: 42 },
+      '8,2': { img: renderGrid(LANDMARKS_24.biodome24, 'bio24'), sz: 40 },
+      '3,4': { img: renderGrid(LANDMARKS_24.automaton24, 'auto24'), sz: 44 }
+    }
+  );
+  $('eastChips').innerHTML = [
+    ['obs24', 'Red-Shift Observatory (Astrophysics P8)'],
+    ['bio24', 'Sealed Carbon Biodome (Bio 4 / Chem 4)'],
+    ['auto24', 'Boss: Perpetual-Motion Golem (Efficiency)']
+  ].map(([k, t]) => `<span class="chip"><img class="px" src="${renderGrid(LANDMARKS_24[k], k)}" width="20" height="20" alt="">${t}</span>`).join('');
+
+  /* ==================== G-04: ENDGAME & ECONOMY SPRITES ==================== */
+  const ENDGAME_CARDS = [
+    {
+      title:'Awake Crumbmaw (Phase 1)', meta:'World Boss · 32×32',
+      imgs:[{ src: ADV.icon('dragonzz'), w:56, lbl:'Now (Asleep)' }, { src: renderGrid(LANDMARKS_24.crumbmaw_awake, 'cm1'), w:68, lbl:'Awake' }],
+      desc:'Wakes on tile 7,0 once Chapter 2 falls: spread wings, flame-crowned horns, and glowing furnace belly.'
+    },
+    {
+      title:'Tri-Science Barrier Crumbmaw', meta:'World Boss · Phase 2',
+      imgs:[{ src: renderGrid(LANDMARKS_24.crumbmaw_shield, 'cm2'), w:68 }],
+      desc:'Protected by rotating Biology (green), Chemistry (violet), and Physics (cyan) ward orbs so all 3 science specialists have a role.'
+    },
+    {
+      title:'Boss Echo Spirit Cairn', meta:'Defeated Boss Tile · 24×24',
+      imgs:[{ src: ADV.icon('golem_down'), w:52 }, { src: renderGrid(LANDMARKS_24.boss_echo, 'echo24'), w:58 }],
+      desc:'Appears over defeated boss rubble for players who missed the kill (e.g. the 12 classmates who missed Granitus\'s Frictionless Slippers).'
+    },
+    {
+      title:'Tuck Delivery Owl & Mystery Crates', meta:'Phase 2 Coin Sinks · 20×20 / 16×16',
+      imgs:[
+        { src: renderGrid(LANDMARKS_24.delivery_owl, 'owl20'), w:48 },
+        { src: renderGrid(LANDMARKS_24.crate_rare, 'cr1'), w:42 },
+        { src: renderGrid(LANDMARKS_24.crate_mythic, 'cr2'), w:42 }
+      ],
+      desc:'Remote brew delivery into Chapter 2 / Underworld plus Rare (75c) & Iconic (180c) Tuck Shop gear crates.'
+    }
+  ];
+  $('endgameGrid').innerHTML = ENDGAME_CARDS.map(c => `
+    <div class="sp-card">
+      <div class="sp-stage">${c.imgs.map(i => `<img class="px" src="${i.src}" width="${i.w}" height="${i.w}" alt="">`).join('')}</div>
+      <div class="meta">${c.meta}</div>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+    </div>
+  `).join('');
+
+  /* ==================== G-05: COMPANIONS & PLINTHS ==================== */
+  /* Render plinth on its own synchronous canvas, then layer DOM <img> elements so PNG decoding never races canvas drawImage() */
+  function renderPlinth(plinthType) {
+    const cv = document.createElement('canvas'); cv.width = 52; cv.height = 16;
+    const cx = cv.getContext('2d');
+    if (plinthType === 'moss') {
+      cx.fillStyle = '#1b1b1f'; cx.fillRect(5, 3, 42, 9);
+      cx.fillStyle = '#57534e'; cx.fillRect(6, 5, 40, 6);
+      cx.fillStyle = '#22c55e'; cx.fillRect(6, 4, 40, 3);
+      cx.fillStyle = '#a3e635'; cx.fillRect(10, 3, 8, 2); cx.fillRect(29, 3, 10, 2);
+    } else if (plinthType === 'coil') {
+      cx.fillStyle = '#1b1b1f'; cx.fillRect(4, 3, 44, 9);
+      cx.fillStyle = '#b45309'; cx.fillRect(5, 4, 42, 7);
+      cx.fillStyle = '#67e8f9'; cx.fillRect(8, 6, 36, 2);
+      cx.fillStyle = '#ffffff'; cx.fillRect(15, 6, 6, 1); cx.fillRect(31, 6, 5, 1);
+    } else if (plinthType === 'star') {
+      cx.fillStyle = '#1b1b1f'; cx.fillRect(2, 3, 48, 5);
+      cx.fillStyle = '#7c3aed'; cx.fillRect(7, 6, 38, 5);
+      cx.fillStyle = '#c4b5fd'; cx.fillRect(3, 4, 46, 3);
+      cx.fillStyle = '#facc15'; cx.fillRect(11, 11, 4, 2); cx.fillRect(37, 11, 4, 2); cx.fillRect(24, 12, 4, 2);
+    } else {
+      cx.fillStyle = '#00000044'; cx.fillRect(9, 4, 34, 4);
+    }
+    return cv.toDataURL();
+  }
+
+  const PET_CARDS = [
+    { title:'Lv 8 · Moss Piglet (Tardigrade)', petLbl:'Tardigrade', meta:'Biology Companion + Terrarium Plinth', eq:{ head:'flowercrown', top:'ballgown', bottom:'fossilshorts', shoes:'grass', rhand:'mito', lhand:'syringe' }, look:{ skin:'s4', hair:'curly', hc:'darkbrown', eyes:'happy', mouth:'smile' }, pet:'pet_tardigrade', plinth:'moss', desc:'Indestructible 6-legged microscopic sidekick — survives vacuum, boiling, and Monday Period 1.' },
+    { title:'Lv 10 · Bunsen Flame Sprite', petLbl:'Bunsen Sprite', meta:'Chemistry Companion + Lab Plinth', eq:{ head:'avogadro', top:'chainmail', bottom:'distill', shoes:'crystalshoes', rhand:'wand', lhand:'shield' }, look:{ skin:'s2', hair:'bob', hc:'ginger', eyes:'wink', mouth:'grin' }, pet:'pet_bunsen', plinth:'none', desc:'Roaring blue-cone safety mascot that dances hotter whenever you hit a 5-question streak.' },
+    { title:'Lv 12 · Schrödinger\'s Cat', petLbl:'Quantum Cat', meta:'Physics Companion + Tesla Plinth', eq:{ head:'unicorn', top:'cape', bottom:'kilt', shoes:'frictionless', rhand:'scythe', lhand:'scythe' }, look:{ skin:'s6', hair:'braids', hc:'black', eyes:'fierce', mouth:'smirk' }, pet:'pet_cat', plinth:'coil', desc:'Half classic tabby, half glowing quantum cyan waveform until observed by the examiner.' },
+    { title:'Lv 15 · Regenerating Axolotl', petLbl:'Axolotl', meta:'Mastery Companion + Starlight Dais', eq:{ head:'halo', top:'sequin', bottom:'void', shoes:'springs', rhand:'baguette', lhand:'baguette' }, look:{ skin:'s3', hair:'buns', hc:'purple', eyes:'big', mouth:'smile', extras:['blush'] }, pet:'pet_axolotl', plinth:'star', desc:'Frilly pink amphibian floating beside a levitating starlight dais for 45+ spec-point veterans.' },
+    { title:'World Boss Trophy · Mini-Crumbmaw', petLbl:'Dragonling', meta:'Chapter 2/3 Raid Clear Reward', eq:{ head:'magmacrown', top:'paperarmour', bottom:'inertia', shoes:'magmaboots', rhand:'calc67', lhand:'chicken' }, look:{ skin:'s5', hair:'spiky', hc:'black', eyes:'fierce', mouth:'grin' }, pet:'pet_dragonling', plinth:'star', desc:'Tiny cake-loving dragon hatchling awarded to everyone who helps topple awake Crumbmaw.' }
+  ];
+  $('companionGrid').innerHTML = PET_CARDS.map(c => {
+    const figSrc = PIXEL.figure(c.eq, c.look);
+    const petSrc = renderGrid(LANDMARKS_24[c.pet], c.pet);
+    const plinthSrc = renderPlinth(c.plinth);
+    return `
+    <div class="sp-card">
+      <div class="sp-stage day" style="justify-content:space-around;padding:10px 12px">
+        <div style="position:relative;width:136px;height:122px;flex:none">
+          <img class="px" src="${plinthSrc}" style="position:absolute;left:6px;bottom:4px;width:96px;height:30px" alt="">
+          <img class="px" src="${figSrc}" style="position:absolute;left:14px;bottom:14px;width:80px;height:103px" alt="Adventurer">
+          <img class="px bob" src="${petSrc}" style="position:absolute;right:4px;bottom:18px;width:40px;height:36px" alt="${c.petLbl}">
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#151518dd;border:2px solid #111;border-radius:6px;padding:7px 9px">
+          <img class="px bob" src="${petSrc}" width="54" height="50" alt="${c.petLbl} close-up">
+          <span style="font:800 10.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#fde047">${c.petLbl} (4×)</span>
+        </div>
+      </div>
+      <div class="meta">${c.meta}</div>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+    </div>`;
+  }).join('');
+
+  /* ==================== G-06: BIO & CHEM GEAR PROTOTYPES ==================== */
+  /* Render custom gear overlay onto its own transparent 42x54 canvas + cropped standalone icon, stacked over live PIXEL.figure DOM <img> */
+  function customGearOverlay(customPaintFn) {
+    const cv = document.createElement('canvas'); cv.width = 42; cv.height = 54;
+    const cx = cv.getContext('2d');
+    const fill = new Map(), det = new Map(), K = '#1b1b1f';
+    let x0 = 42, y0 = 54, x1 = 0, y1 = 0;
+    const mark = (px, py) => { if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; };
+    const api = {
+      r(x, y, w, h, c) { for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) fill.set(i + ',' + j, c); return api; },
+      f(c, ...pts) { pts.forEach(([x, y]) => fill.set(x + ',' + y, c)); return api; },
+      d(c, ...pts) { pts.forEach(([x, y]) => det.set(x + ',' + y, c)); return api; }
+    };
+    customPaintFn(api);
+    const has = (x, y) => fill.has(x + ',' + y);
+    const put = (x, y, c) => { const px = x + 1, py = y + 12; cx.fillStyle = c; cx.fillRect(px, py, 1, 1); mark(px, py); };
+    const out = new Set();
+    for (const k of fill.keys()) {
+      const [x, y] = k.split(',').map(Number);
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b]) => { if (!has(x+a, y+b)) out.add((x+a)+','+(y+b)); });
+    }
+    out.forEach(k => { const [x, y] = k.split(',').map(Number); put(x, y, K); });
+    for (const [k, c] of fill) { const [x, y] = k.split(',').map(Number); put(x, y, !has(x, y - 1) ? shadeHex(c, .16) : !has(x, y + 1) ? shadeHex(c, -.14) : c); }
+    for (const [k, c] of det) { const [x, y] = k.split(',').map(Number); put(x, y, c); }
+
+    /* Cropped item-only square icon */
+    const s = Math.max(x1 - x0, y1 - y0) + 5;
+    const ic = document.createElement('canvas'); ic.width = ic.height = s;
+    ic.getContext('2d').drawImage(cv, x0, y0, x1 - x0 + 1, y1 - y0 + 1, Math.floor((s - (x1 - x0 + 1)) / 2), Math.floor((s - (y1 - y0 + 1)) / 2), x1 - x0 + 1, y1 - y0 + 1);
+    return { overlay: cv.toDataURL(), icon: ic.toDataURL() };
+  }
+
+  const GEAR_PROTOS = [
+    {
+      title:'CRISPR Gene-Scissors', meta:'Biology · Two-Handed · Lowkey Iconic (Lv 5)',
+      desc:'+4 Health, +2 Strength, +15% boss damage. Snips faulty DNA sequences and boss health bars with restriction-enzyme precision.',
+      base: PIXEL.figure({ top:'puffer', bottom:'genes', shoes:'roothair' }, { skin:'s3', hair:'pony', hc:'brown', eyes:'fierce', mouth:'smirk' }),
+      art: customGearOverlay(a => {
+        for (let i = 0; i < 16; i++) { a.f('#cbd5e1', [9 + i, 31 - i], [10 + i, 31 - i]); a.f('#22c55e', [9 + i, 18 + Math.floor(i * .7)]); }
+        a.r(7, 29, 4, 4, '#16a34a').r(23, 27, 4, 4, '#16a34a').d('#a3e635', [16, 24], [17, 23], [18, 22]);
+      })
+    },
+    {
+      title:'Chloroplast Solar Cloak', meta:'Biology · Top · Rare (Lv 4)',
+      desc:'+3 Health, +15% armour. Woven from palisade mesophyll — absorbs sunlight and shrugs off spore clouds.',
+      base: PIXEL.figure({ bottom:'fossilshorts', shoes:'grass', rhand:'lollipop' }, { skin:'s6', hair:'curly', hc:'black', eyes:'happy', mouth:'smile' }),
+      art: customGearOverlay(a => {
+        a.r(13, 19, 14, 12, '#15803d').r(10, 20, 3, 8, '#16a34a').r(27, 20, 3, 8, '#16a34a');
+        a.d('#86efac', [15,21],[16,22],[23,21],[24,22],[19,24],[20,24],[16,27],[23,27]).d('#facc15', [19,19],[20,19]);
+      })
+    },
+    {
+      title:'Mycelium Spore-Stompers', meta:'Biology · Shoes · Lowkey Iconic (Lv 5)',
+      desc:'+3 Health, +1 extra move on first daily revision. Symbiotic fungal network under every step.',
+      base: PIXEL.figure({ head:'leafhat', top:'jumper', bottom:'joggers' }, { skin:'s2', hair:'crop', hc:'blonde', eyes:'dot', mouth:'grin' }),
+      art: customGearOverlay(a => {
+        a.r(14, 35, 5, 4, '#e11d48').r(21, 35, 5, 4, '#e11d48');
+        a.d('#ffffff', [15,36],[17,37],[22,36],[24,37]).d('#fde68a', [15,38],[16,38],[22,38],[23,38]);
+      })
+    },
+    {
+      title:'Mendeleev\'s Periodic Crown', meta:'Chemistry · Head · Lowkey Iconic (Lv 6)',
+      desc:'+4 Magic, spells cost 1 less mana. Every spire is a Group 1 alkali metal — keep dry in the rain.',
+      base: PIXEL.figure({ top:'labcoat', bottom:'phleggings', shoes:'galvboots' }, { skin:'s4', hair:'swoop', hc:'darkbrown', eyes:'big', mouth:'smirk' }),
+      art: customGearOverlay(a => {
+        a.r(13, 1, 14, 4, '#eab308').f('#facc15', [13,-1],[14,0],[17,-2],[18,-1],[20,-3],[21,-2],[24,-1],[26,-1]);
+        a.d('#ef4444', [15,3]).d('#38bdf8', [19,2],[20,2]).d('#22c55e', [24,3]);
+      })
+    },
+    {
+      title:'Exothermic Gauntlets', meta:'Chemistry · Two-Handed · Lowkey Iconic (Lv 5)',
+      desc:'+4 Magic, +2 Strength, +20% boss damage. ΔH is strongly negative: transfers thermal energy straight to bosses.',
+      base: PIXEL.figure({ top:'chainmail', bottom:'distill', shoes:'crystalshoes' }, { skin:'s5', hair:'mohawk', hc:'pink', eyes:'fierce', mouth:'grin' }),
+      art: customGearOverlay(a => {
+        a.r(8, 24, 6, 6, '#dc2626').r(26, 24, 6, 6, '#dc2626');
+        a.f('#f97316', [8,22],[9,21],[11,22],[28,22],[30,21],[31,22]);
+        a.d('#facc15', [9,23],[10,23],[10,26],[29,23],[30,23],[29,26]);
+      })
+    },
+    {
+      title:'Liebig Condenser Staff', meta:'Chemistry · Either Hand · Rare (Lv 4)',
+      desc:'+3 Magic, Patch Up heals +4 more. Water jacket in at the bottom, out at the top — examiners love it.',
+      base: PIXEL.figure({ top:'apron', bottom:'phleggings', shoes:'galvboots' }, { skin:'s1', hair:'hijab', hc:'teal', eyes:'happy', mouth:'smile' }),
+      art: customGearOverlay(a => {
+        a.r(8, 12, 2, 24, '#38bdf8').r(7, 16, 4, 10, '#e0f2fe');
+        a.d('#0284c7', [6,17],[6,24],[8,19],[9,21],[8,23]).d('#a855f7', [8,13],[9,13]);
+      })
+    }
+  ];
+  $('gearGrid').innerHTML = GEAR_PROTOS.map(g => `
+    <div class="sp-card">
+      <div class="sp-stage day" style="justify-content:space-around">
+        <div style="position:relative;width:88px;height:113px;flex:none">
+          <img class="px" src="${g.base}" style="position:absolute;inset:0;width:88px;height:113px" alt="Adventurer">
+          <img class="px" src="${g.art.overlay}" style="position:absolute;inset:0;width:88px;height:113px" alt="${g.title}">
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#151518dd;border:2px solid #111;border-radius:6px;padding:7px 9px">
+          <img class="px" src="${g.art.icon}" width="52" height="52" alt="${g.title} item icon">
+          <span style="font:800 10.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#fde047">Item Tile</span>
+        </div>
+      </div>
+      <div class="meta">${g.meta}</div>
+      <h3>${g.title}</h3>
+      <p>${g.desc}</p>
+    </div>
+  `).join('');
+
+  /* ==================== G-07: FUTURE 12x12 UI ICON KIT ==================== */
+  const UI_FUTURE = [
+    ['ui_echo', 'echo', 'Boss Echo challenge button & defeated-boss badge'],
+    ['ui_owl', 'owl', 'Remote Tuck Shop carrier-bird brew delivery'],
+    ['ui_crate', 'crate', 'Tuck Shop Uncommon / Rare / Iconic mystery crates'],
+    ['ui_paw', 'paw', 'Wardrobe Lab Companion slot & pet unlocks (Lv 8+)'],
+    ['ui_campfire', 'campfire', 'Active midnight camp status & rest log'],
+    ['ui_banner', 'banner', 'Class rally callout & party damage bonus'],
+    ['ui_medal', 'medal', 'Spec-mastery milestones & seasonal prestige'],
+    ['ui_crown', 'crown_ui', 'Main Character 7-day #1 science holder badge'],
+    ['ui_prism', 'prism', 'Chapter 3B Sky-Spire & Optics dungeons'],
+    ['ui_wave', 'wave_ui', 'Chapter 3A Voltaic Archipelago & tidal events'],
+    ['ui_hourglass', 'hourglass', 'Monster / Crumb Goblin respawn countdown'],
+    ['ui_anvil', 'anvil', 'Duplicate loot scrap / gear upgrade bench']
+  ];
+  $('futureUiGrid').innerHTML = UI_FUTURE.map(([k, id, where]) => {
+    const src = renderGrid(LANDMARKS_24[k], k);
+    return `<div class="ui-card">
+      <div class="ui-pair">
+        <img class="px" src="${src}" width="48" height="48" alt="">
+        <img class="px" src="${src}" width="16" height="16" alt="" title="Actual 16px inline UI size">
+      </div>
+      <h4>${id} <code>12×12</code></h4>
+      <p>${where}</p>
+    </div>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>

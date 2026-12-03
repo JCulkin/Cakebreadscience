@@ -572,7 +572,7 @@ async function drawW() {
   const band = s => /^[a-z-]+\/ks4\//.test(s.p) ? 0 : /^[a-z-]+\/ks3\//.test(s.p) ? 1 : 2;
   const BAND = ['KS4 · Years 10 and 11', 'KS3 · Years 8 and 9', 'Other sheets'];
   const sortKey = s => s.p.replace(/_sa\.html$/, '.html~');
-  const NAMES = { biology: 'Biology', chemistry: 'Chemistry', physics: 'Physics', maths: 'Maths', 'cross-curricular': 'Cross-curricular' };
+  const NAMES = { biology: 'Biology', chemistry: 'Chemistry', physics: 'Physics', maths: 'Maths' };
   const KIND = { sheet: 'Worksheet', practice: 'Practice sheet', challenge: 'Challenge sheet', KS4: 'KS4 worksheet', KS3: 'KS3 worksheet', 'KS4 Single Award': 'KS4 worksheet · Single Award version' };
   const groups = Object.keys(NAMES).map(sub => {
     const rows = S.filter(s => s.subj === sub && want(sOf(s))).sort((a, b) => band(a) - band(b) || sortKey(a).localeCompare(sortKey(b)));

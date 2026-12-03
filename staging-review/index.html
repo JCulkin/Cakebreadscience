@@ -125,7 +125,19 @@ body.sg-viewing #sgModal{display:flex}
 .sg-top .tbtn{font:700 13.5px/1 'Barlow',sans-serif;padding:7px 11px;border:1.5px solid #555;background:#222;color:#eee;border-radius:5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
 .sg-top .tbtn:hover{background:#333;border-color:#888}
 .sg-top .tbtn.on{background:var(--gold);color:#111;border-color:var(--gold)}
-.sg-top .sg-title{font:800 16px/1.1 'Barlow',sans-serif;color:#fff;margin-right:auto;display:flex;align-items:center;gap:8px}
+.sg-top .sg-title{font:800 16px/1.1 'Barlow',sans-serif;color:#fff;margin-right:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sg-top .tbtn:disabled{opacity:.38;cursor:default}
+.sg-strip{background:#1c1c1c;border-bottom:1.5px solid #333;padding:6px 14px;display:flex;align-items:center;gap:6px;overflow-x:auto;flex:none;scrollbar-width:thin}
+.sg-strip[hidden]{display:none}
+.sg-chip{flex:none;display:inline-flex;align-items:center;gap:5px;font:700 12.5px/1 'Barlow',sans-serif;padding:5px 10px;border-radius:4px;border:1px solid #3f3f46;background:#262626;color:#aaa;white-space:nowrap}
+.sg-chip:hover{background:#333;color:#fff}
+.sg-chip.chg{background:#2c2210;border-color:#d97706;color:#fde68a}
+.sg-chip.add{background:#0f291a;border-color:#22c55e;color:#bbf7d0}
+.sg-chip.on{background:var(--gold)!important;border-color:var(--gold)!important;color:#111!important;font-weight:800}
+.sg-mech{margin-left:auto;font:700 12px/1.1 'Barlow',sans-serif;color:#facc15;white-space:nowrap;padding-left:8px}
+.pill.step-jump{cursor:pointer}
+.pill.step-jump:hover{filter:brightness(.95);border-color:#111}
+.pill.mech{background:#1e293b;color:#fde68a;border-color:#475569}
 .sg-split{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:#0d0d0d}
 .sg-split.single{grid-template-columns:1fr}
 .sg-split.single .sg-pane.before{display:none}
@@ -187,11 +199,16 @@ body.sg-viewing #sgModal{display:flex}
   <div class="sg-top">
     <button type="button" class="tbtn" id="sgClose">← Back to Hub</button>
     <div class="sg-title" id="sgTitle"></div>
+    <button type="button" class="tbtn" id="sgPrevChg" title="Previous changed step (←)">‹ Prev change</button>
+    <span id="sgChgPos" style="font:700 13px/1 'Barlow',sans-serif;color:#facc15;min-width:68px;text-align:center"></span>
+    <button type="button" class="tbtn on" id="sgNextChg" title="Next changed step (→)">Next change ›</button>
+    <button type="button" class="tbtn" id="sgSaToggle" title="Toggle Single Award (4SS0) filter in both panes">🎓 Single Award</button>
     <button type="button" class="tbtn on" id="sgModeSplit">⚖️ Split</button>
     <button type="button" class="tbtn" id="sgModeFull">📖 Full After</button>
     <button type="button" class="tbtn" id="sgMobile">📱 390px</button>
     <a class="tbtn" id="sgOpenTab" href="#" target="_blank" rel="noopener">Open ↗</a>
   </div>
+  <div class="sg-strip" id="sgStepStrip" hidden></div>
   <div class="sg-split" id="sgSplit">
     <div class="sg-pane before">
       <div class="sg-phead"><span class="badge b">BEFORE</span><span id="sgBeforeLbl"></span></div>
@@ -249,6 +266,7 @@ body.sg-viewing #sgModal{display:flex}
   }
 
   const DECKS = (LD && LD.lessons) || [];
+  const NOTES_DIFF = (LD && LD.notes) || {};
   const SHEETS = (WD && WD.sheets) || [];
   const FCARDS = (FD && FD.cards) || [];
   const SHOWCASES = (SD && SD.showcases) || [];
@@ -263,10 +281,13 @@ body.sg-viewing #sgModal{display:flex}
   const printablesChecked = SHEETS.filter(s => !s.underReview && s.checked);
   const otherToReview = OTHER_ITEMS.filter(x => x.status !== 'checked');
   const otherChecked = OTHER_ITEMS.filter(x => x.status === 'checked');
-  const catPendingCount = CAT
+  const catPendingStandalone = CAT
     ? (CAT.standalone || []).filter(x => x.status === 'staging' || x.status === 'retire-candidate').length
-      + (CAT.lessonWidgets || []).filter(x => x.status && x.status !== 'live' && x.status !== 'strong' && x.status !== 'checked').length
     : 0;
+  const catPendingWidgets = CAT
+    ? (CAT.lessonWidgets || []).filter(x => x.status && x.status !== 'live' && x.status !== 'strong' && x.status !== 'checked').length
+    : 0;
+  const catPendingCount = catPendingStandalone + catPendingWidgets;
 
   /* Persistent local Flashcards Good / Bad + notes store */
   const FC_STORE_KEY = 'cbs.staging.fcReview.v1';
@@ -521,12 +542,39 @@ body.sg-viewing #sgModal{display:flex}
       ? guidesChecked
       : guidesToReview.filter(l => activeFilter === 'review' || l.subject === activeFilter);
 
+    const streamSteps = list.reduce((n, l) => {
+      const nd = NOTES_DIFF[l.id];
+      if (!nd) return n + 1;
+      return n + Math.max(1, nd.changedCount || 0);
+    }, 0);
+    const reviewAllGuidesBar = (activeFilter !== 'checked' && list.length > 0)
+      ? `<div class="fc-toolbar" style="position:static;margin-bottom:14px">
+          <div class="fc-stats"><span><b>${streamSteps} changed/checked step${streamSteps === 1 ? '' : 's'}</b> across <b>${list.length} Revision Notes guide${list.length === 1 ? '' : 's'}</b> · jumps straight to each changed step (no hunting through unchanged pages) + <b>🎓 Single Award</b> live toggle</span></div>
+          <div class="fc-tacts"><button type="button" class="rbtn gold" data-sg-all="${esc(activeFilter)}">⚡ Review All Changed Notes (${streamSteps}) →</button></div>
+        </div>` : '';
+
     const cardHtml = l => {
+      const nd = NOTES_DIFF[l.id];
       const pills = [
         l.studentStatus === 'checked' ? '<span class="pill chk">Signed off ✓</span>' : '<span class="pill rev">Needs review</span>',
         l.beforeGuideUrl ? `<span class="pill base">Compare vs v${esc(l.latestV)}</span>` : '<span class="pill newl">First Revision Notes</span>',
         `<span class="pill">Spec ${esc(l.spec)}</span>`
       ];
+      if (nd) {
+        const chSteps = (nd.steps || []).filter(s => s.kind !== 'unchanged');
+        if (chSteps.length) {
+          chSteps.forEach(s => {
+            const cls = s.kind === 'added' ? 'added' : 'changed';
+            const qTag = (s.id === 'check' && nd.qsrcChanged) ? ' + #qsrc test' : '';
+            pills.push(`<button type="button" class="pill ${cls} step-jump" data-sg="${esc(l.id)}" data-step="${esc(s.id)}" title="Jump straight to Step ${s.num} (#${esc(s.id)})">✎ S${s.num}: ${esc(s.title)}${qTag}</button>`);
+          });
+        } else {
+          pills.push(`<button type="button" class="pill mech step-jump" data-sg="${esc(l.id)}" data-step="${esc((nd.steps && nd.steps[0] && nd.steps[0].id) || '')}">⚙ 0 HTML step edits — verify shared CSS/JS spot-check</button>`);
+        }
+        if (nd.inlineStyleChanged) {
+          pills.push('<span class="pill mech">⚙ Graduated &lt;style&gt; → study.css</span>');
+        }
+      }
       const col = SUBJ_COL[l.subject] || '#111';
       return `<div class="card" style="--c:${col}">
         <div class="card-row">
@@ -542,8 +590,8 @@ body.sg-viewing #sgModal{display:flex}
 
     const heading = activeFilter === 'checked'
       ? `Signed-Off Revision Notes <small>already approved</small>`
-      : `Revision Notes — Needs Review <small>${list.length} waiting for approval · signed-off notes hidden</small>`;
-    document.getElementById('content').innerHTML = `<h2 class="sec-h">${heading}</h2>`
+      : `Revision Notes — Needs Review <small>${list.length} waiting for approval · click any amber step pill to jump straight to that change</small>`;
+    document.getElementById('content').innerHTML = reviewAllGuidesBar + `<h2 class="sec-h">${heading}</h2>`
       + (list.map(cardHtml).join('') || '<p>All revision notes in this filter are signed off! 🎉</p>');
   }
 
@@ -770,7 +818,10 @@ body.sg-viewing #sgModal{display:flex}
     const cardHtml = sc => {
       const col = sc.color || '#111';
       const extras = (sc.extraLinks || []).map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('');
-      const pendingN = sc.catalogBadge ? catPendingCount : (sc.needsSignOffCount || 0);
+      const pendingN = sc.catalogBadge === 'standalone' ? catPendingStandalone
+        : sc.catalogBadge === 'widgets' ? catPendingWidgets
+        : sc.catalogBadge ? catPendingCount
+        : (sc.needsSignOffCount || 0);
       const badge = pendingN > 0
         ? `<span class="pill rev">⚑ ${pendingN} to check at top</span>`
         : `<span class="pill chk">✓ Always available</span>`;
@@ -858,8 +909,10 @@ body.sg-viewing #sgModal{display:flex}
   });
 
   document.getElementById('content').addEventListener('click', e => {
+    const sgAllBtn = e.target.closest('[data-sg-all]');
+    if (sgAllBtn) { openStudyGuideStream(sgAllBtn.dataset.sgAll); return; }
     const sgBtn = e.target.closest('[data-sg]');
-    if (sgBtn) { openStudyGuideModal(sgBtn.dataset.sg); return; }
+    if (sgBtn) { openStudyGuideModal(sgBtn.dataset.sg, sgBtn.dataset.step || ''); return; }
 
     const prBtn = e.target.closest('[data-pr-act]');
     if (prBtn) {
@@ -991,28 +1044,157 @@ body.sg-viewing #sgModal{display:flex}
   });
 
   let sgCur = null;
-  function openStudyGuideModal(id) {
-    const l = ALL_LESSONS.find(x => x.id === id);
-    if (!l) return;
+  let sgStepId = '';
+  let sgSaOn = false;
+  let sgQueue = [];
+  let sgQueueIdx = 0;
+
+  function applySaToFrame(ifr, sa) {
+    if (!ifr) return;
+    const run = () => {
+      try {
+        const doc = ifr.contentDocument, win = ifr.contentWindow;
+        if (!doc || !doc.body) return;
+        if (win && win.CBSCourse) win.CBSCourse.sa = sa;
+        doc.body.classList.toggle('hide-da', sa);
+        doc.dispatchEvent(new CustomEvent('cbs-course-applied', { detail: { sa } }));
+      } catch (err) {}
+    };
+    run();
+    ifr.addEventListener('load', run);
+  }
+
+  function buildQueueForLessons(lessons) {
+    const q = [];
+    lessons.forEach(l => {
+      const nd = NOTES_DIFF[l.id];
+      const steps = (nd && nd.steps) || [];
+      const changed = steps.filter(s => s.kind !== 'unchanged');
+      if (changed.length) {
+        changed.forEach(s => q.push({ lesson: l, stepId: s.id }));
+      } else {
+        q.push({ lesson: l, stepId: (steps[0] && steps[0].id) || '' });
+      }
+    });
+    return q;
+  }
+
+  function syncSgStripAndNav() {
+    if (!sgCur) return;
+    const nd = NOTES_DIFF[sgCur.id];
+    const strip = document.getElementById('sgStepStrip');
+    if (nd && nd.steps && nd.steps.length) {
+      strip.hidden = false;
+      const chips = nd.steps.map(s => {
+        const kcls = s.kind === 'added' ? ' add' : (s.kind === 'changed' ? ' chg' : '');
+        const oncls = s.id === sgStepId ? ' on' : '';
+        const badge = s.kind === 'added' ? '+ ' : (s.kind === 'changed' ? '✎ ' : '');
+        const qTag = (s.id === 'check' && nd.qsrcChanged) ? ' (+#qsrc)' : '';
+        return `<button type="button" class="sg-chip${kcls}${oncls}" data-sg-step="${esc(s.id)}">${badge}S${s.num}: ${esc(s.title)}${qTag}</button>`;
+      }).join('');
+      const mech = (nd.mechNotes && nd.mechNotes.length) ? `<span class="sg-mech">⚙ ${esc(nd.mechNotes[0])}</span>` : '';
+      strip.innerHTML = chips + mech;
+      strip.querySelectorAll('[data-sg-step]').forEach(btn => {
+        btn.onclick = () => jumpSgStep(btn.dataset.sgStep);
+      });
+    } else {
+      strip.hidden = true;
+      strip.innerHTML = '';
+    }
+    document.getElementById('sgPrevChg').disabled = sgQueueIdx <= 0;
+    document.getElementById('sgNextChg').disabled = sgQueueIdx >= sgQueue.length - 1;
+    document.getElementById('sgChgPos').textContent = sgQueue.length ? `${sgQueueIdx + 1} / ${sgQueue.length}` : '';
+  }
+
+  function jumpSgStep(stepId) {
+    sgStepId = stepId || '';
+    const qIdx = sgQueue.findIndex(x => x.lesson.id === sgCur.id && x.stepId === sgStepId);
+    if (qIdx >= 0) sgQueueIdx = qIdx;
+    const hash = sgStepId ? ('#' + sgStepId) : '';
+    document.getElementById('sgOpenTab').href = sgCur.draftUrl + hash;
+    ['sgBeforeWrap', 'sgAfterWrap'].forEach(wid => {
+      const ifr = document.querySelector('#' + wid + ' iframe');
+      if (!ifr) return;
+      try {
+        if (ifr.contentWindow && sgStepId) ifr.contentWindow.location.hash = hash;
+      } catch (err) {}
+    });
+    syncSgStripAndNav();
+  }
+
+  function mountStudyGuideLesson(l, stepId) {
+    const sameLesson = sgCur && sgCur.id === l.id && document.querySelector('#sgAfterWrap iframe');
     sgCur = l;
+    const nd = NOTES_DIFF[l.id];
+    if (!stepId && nd && nd.steps) {
+      const firstChg = nd.steps.find(s => s.kind !== 'unchanged') || nd.steps[0];
+      if (firstChg) stepId = firstChg.id;
+    }
+    sgStepId = stepId || '';
+    const hash = sgStepId ? ('#' + sgStepId) : '';
     document.body.classList.add('sg-viewing');
     document.getElementById('sgTitle').innerHTML = `<span style="background:${SUBJ_COL[l.subject]||'#444'};padding:3px 8px;border-radius:4px;font-size:13px;text-transform:uppercase">${esc(l.subjectName)} ${esc(l.code)}</span><span>${esc(l.title)}</span>`;
-    document.getElementById('sgOpenTab').href = l.draftUrl;
+    document.getElementById('sgOpenTab').href = l.draftUrl + hash;
     document.getElementById('sgBeforeLbl').textContent = l.beforeGuideUrl ? `Checked v${l.latestV}` : 'No previous frozen version';
     document.getElementById('sgAfterLbl').textContent = `draft/index.html (Spec ${l.spec})`;
+    if (sameLesson) {
+      jumpSgStep(sgStepId);
+      return;
+    }
     const bw = document.getElementById('sgBeforeWrap');
     bw.innerHTML = l.beforeGuideUrl
-      ? `<iframe src="${esc(l.beforeGuideUrl)}" title="Before revision notes"></iframe>`
+      ? `<iframe src="${esc(l.beforeGuideUrl + '?notour=1' + hash)}" title="Before revision notes"></iframe>`
       : '<div class="sg-empty"><b>Brand-new Revision Notes</b><p>This lesson has not been frozen yet — inspect the staging draft on the right, or click <b>Full After</b> for full width.</p></div>';
-    document.getElementById('sgAfterWrap').innerHTML = `<iframe src="${esc(l.draftUrl)}" title="After revision notes"></iframe>`;
+    document.getElementById('sgAfterWrap').innerHTML = `<iframe src="${esc(l.draftUrl + '?notour=1' + hash)}" title="After revision notes"></iframe>`;
+    if (sgSaOn) {
+      applySaToFrame(document.querySelector('#sgBeforeWrap iframe'), true);
+      applySaToFrame(document.querySelector('#sgAfterWrap iframe'), true);
+    }
+    syncSgStripAndNav();
   }
+
+  function openStudyGuideModal(id, preferredStep) {
+    const l = ALL_LESSONS.find(x => x.id === id);
+    if (!l) return;
+    sgQueue = buildQueueForLessons([l]);
+    mountStudyGuideLesson(l, preferredStep || '');
+    const qi = sgQueue.findIndex(x => x.stepId === sgStepId);
+    sgQueueIdx = qi >= 0 ? qi : 0;
+    syncSgStripAndNav();
+  }
+
+  function openStudyGuideStream(filterKey) {
+    const list = guidesToReview.filter(l => !filterKey || filterKey === 'review' || l.subject === filterKey);
+    if (!list.length) return;
+    sgQueue = buildQueueForLessons(list);
+    sgQueueIdx = 0;
+    mountStudyGuideLesson(sgQueue[0].lesson, sgQueue[0].stepId);
+  }
+
+  function stepSgQueue(dir) {
+    const nxt = sgQueueIdx + dir;
+    if (nxt < 0 || nxt >= sgQueue.length) return;
+    sgQueueIdx = nxt;
+    const item = sgQueue[sgQueueIdx];
+    mountStudyGuideLesson(item.lesson, item.stepId);
+  }
+
   function closeStudyGuideModal() {
     sgCur = null;
+    sgQueue = [];
     document.body.classList.remove('sg-viewing');
     document.getElementById('sgBeforeWrap').innerHTML = '';
     document.getElementById('sgAfterWrap').innerHTML = '';
   }
   document.getElementById('sgClose').onclick = closeStudyGuideModal;
+  document.getElementById('sgPrevChg').onclick = () => stepSgQueue(-1);
+  document.getElementById('sgNextChg').onclick = () => stepSgQueue(1);
+  document.getElementById('sgSaToggle').onclick = function() {
+    sgSaOn = !sgSaOn;
+    this.classList.toggle('on', sgSaOn);
+    applySaToFrame(document.querySelector('#sgBeforeWrap iframe'), sgSaOn);
+    applySaToFrame(document.querySelector('#sgAfterWrap iframe'), sgSaOn);
+  };
   document.getElementById('sgModeSplit').onclick = () => {
     document.getElementById('sgSplit').classList.remove('single');
     document.getElementById('sgModeSplit').classList.add('on');
@@ -1028,7 +1210,12 @@ body.sg-viewing #sgModal{display:flex}
     document.getElementById('sgBeforeWrap').classList.toggle('mobile', on);
     document.getElementById('sgAfterWrap').classList.toggle('mobile', on);
   };
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sgCur) closeStudyGuideModal(); });
+  document.addEventListener('keydown', e => {
+    if (!sgCur) return;
+    if (e.key === 'Escape') closeStudyGuideModal();
+    else if (e.key === 'ArrowLeft') stepSgQueue(-1);
+    else if (e.key === 'ArrowRight') stepSgQueue(1);
+  });
 
   window.addEventListener('hashchange', () => {
     const h = normTab(location.hash.replace(/^#/, ''));

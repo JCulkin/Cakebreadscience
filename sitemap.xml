@@ -40,6 +40,12 @@
     <loc>https://cakebreadscience.com/interactive/cell-game/gallery.html</loc>
   </url>
   <url>
+    <loc>https://cakebreadscience.com/interactive/living-cell/</loc>
+  </url>
+  <url>
+    <loc>https://cakebreadscience.com/interactive/respiration-lab/</loc>
+  </url>
+  <url>
     <loc>https://cakebreadscience.com/interactive/typing-game/</loc>
   </url>
   <url>
@@ -94,16 +100,13 @@
     <loc>https://cakebreadscience.com/leaderboards/</loc>
   </url>
   <url>
+    <loc>https://cakebreadscience.com/printables/</loc>
+  </url>
+  <url>
     <loc>https://cakebreadscience.com/printables/booklets/</loc>
   </url>
   <url>
     <loc>https://cakebreadscience.com/printables/worksheets/science.html</loc>
-  </url>
-  <url>
-    <loc>https://cakebreadscience.com/printables/worksheets/maths.html</loc>
-  </url>
-  <url>
-    <loc>https://cakebreadscience.com/printables/worksheets/cross-curricular.html</loc>
   </url>
   <url>
     <loc>https://cakebreadscience.com/printables/worksheets/physics/ks4/3b2_wave_speed.html</loc>
@@ -119,9 +122,6 @@
   </url>
   <url>
     <loc>https://cakebreadscience.com/printables/worksheets/chemistry/ks3/1fg1_bonding_electrons_charge.html</loc>
-  </url>
-  <url>
-    <loc>https://cakebreadscience.com/printables/worksheets/cross-curricular/cells_and_atoms_worksheet.html</loc>
   </url>
   <url>
     <loc>https://cakebreadscience.com/printables/worksheets/maths/1.1_decimals_sets.html</loc>

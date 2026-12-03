@@ -20,39 +20,28 @@
 body{font-family:'Barlow','Arial Narrow',Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45;font-size:16px;min-height:100vh}
 a{color:inherit}
 .stripes{display:flex;flex-direction:column}.stripes i{display:block}
-.site-header{background:#111;padding:28px 40px 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
-.site-header h1{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:clamp(36px,7vw,56px);font-weight:900;text-transform:uppercase;letter-spacing:-1px;color:var(--cream);line-height:1}
+.site-header{background:#111;padding:18px 36px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.site-header h1{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:clamp(34px,6.5vw,50px);font-weight:900;text-transform:uppercase;letter-spacing:-1px;color:var(--cream);line-height:1}
 .site-header h1 span{color:var(--green2)}
 .site-header .sub{font-size:13px;text-transform:uppercase;letter-spacing:3px;color:#888}
 .site-header #cbs-account{margin-left:auto;align-self:center}
-.site-header .logo{align-self:center;width:clamp(48px,9vw,72px);height:auto}
-.quest{grid-column:1/-1;position:relative;display:block;min-height:301px;background:#151518 url(/img/questing-banner.webp) 390px center/auto 100% no-repeat;border:3px solid #111;box-shadow:0 5px 0 #111;text-decoration:none;overflow:hidden}
+.site-header .logo{align-self:center;width:clamp(44px,8vw,62px);height:auto}
+.quest{grid-column:1/-1;position:relative;display:block;min-height:248px;background:#151518 url(/img/questing-banner.webp) 390px center/auto 100% no-repeat;border:3px solid #111;box-shadow:0 5px 0 #111;text-decoration:none;overflow:hidden}
 .quest::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,17,20,1) 0,rgba(17,17,20,1) 390px,rgba(17,17,20,.55) 430px,rgba(17,17,20,0) 520px)}
-.quest .in{position:relative;max-width:420px;padding:22px 24px;display:flex;flex-direction:column;gap:5px}
+.quest .in{position:relative;max-width:420px;padding:18px 24px;display:flex;flex-direction:column;gap:5px}
 .quest .kick{display:flex;align-items:center;gap:8px;color:#facc15;font:900 15px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase}
-.quest .kick img{width:38px;height:38px;image-rendering:pixelated}
-.quest h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;line-height:.95;color:#eeeae0;font-size:42px;letter-spacing:-1px}.quest h3 b{color:#00a03a;display:block}
+.quest .kick img{width:36px;height:36px;image-rendering:pixelated}
+.quest h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;line-height:.95;color:#eeeae0;font-size:40px;letter-spacing:-1px}.quest h3 b{color:#00a03a;display:block}
 .quest p{color:#d6d3cb;font-size:15px;line-height:1.35}
-.quest .play{align-self:flex-start;margin-top:6px;background:#facc15;color:#111;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;text-transform:uppercase;padding:6px 22px;border:2px solid #111;box-shadow:0 4px 0 #000;white-space:nowrap}
+.quest .play{align-self:flex-start;margin-top:6px;background:#facc15;color:#111;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:21px;text-transform:uppercase;padding:5px 20px;border:2px solid #111;box-shadow:0 4px 0 #000;white-space:nowrap}
 .quest:hover .play{background:#fde047}
 .quest:hover{box-shadow:0 5px 0 #111,inset 0 0 0 3px #00a03a}
 @media(max-width:700px){.quest{background-position:30% top;background-size:auto 160px;padding-top:138px;min-height:0}.quest::before{background:linear-gradient(180deg,rgba(17,17,20,0) 0,rgba(17,17,20,0) 110px,rgba(17,17,20,1) 156px)}.quest .in{padding:0 16px 16px}.quest h3{font-size:34px}}
-@media(max-width:700px){.site-header{padding:20px 16px 18px}}
-.wrap{max-width:1140px;margin:0 auto;padding:26px 24px 56px}
-@media(max-width:700px){.wrap{padding:18px 16px 44px}}
-.jump{display:flex;flex-wrap:wrap;gap:8px}
-.jump a{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.5px;text-decoration:none;padding:6px 14px;border:2px solid var(--ink);background:var(--paper)}
-.jump a:hover{background:var(--ink);color:var(--cream)}
-.hw-banner{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;background:#fef3c7;border:2px solid #111;border-left:7px solid #eab308;box-shadow:0 3px 0 #111;padding:10px 14px;margin-bottom:14px;color:#111}
-.hw-banner.late{background:#fee2e2;border-left-color:#dc2626}
-.hw-banner.calm{background:#fff;border-left-color:#00a03a}
-.hw-banner b{font:900 19px/1.1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.2px}
-.hw-banner .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.hw-banner .go{background:#facc15;color:#111;border:2px solid #111;padding:5px 12px;font:900 15px 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;border-radius:4px;white-space:nowrap;text-decoration:none}
-.hw-banner .go:hover{background:#fde047}
-.hw-banner .go.alt{background:#111;color:#fff}.hw-banner .go.alt:hover{background:#333}
-.hw-banner[hidden]{display:none}
+@media(max-width:700px){.site-header{padding:16px 16px 14px}}
+.wrap{max-width:1140px;margin:0 auto;padding:18px 24px 56px}
+@media(max-width:700px){.wrap{padding:14px 16px 44px}}
 section{margin-top:34px}
+section#resources{margin-top:0}
 .shead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:14px}
 .shead h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4.4vw,40px);line-height:1}
 .shead p{color:var(--muted);font-size:15px}
@@ -115,14 +104,8 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
 <div class="stripes"><i style="height:3px;background:#005e22"></i><i style="height:8px;background:#eeeae0"></i><i style="height:2px;background:#111"></i></div>
 
 <main class="wrap">
-  <div class="hw-banner" id="cbs-hw-banner" hidden><span id="cbs-hw-txt"></span><span class="acts" id="cbs-hw-acts"></span></div>
-  <nav class="jump" aria-label="Sections">
-    <a href="#resources">Resources</a><a href="#interactives">Interactives</a><a href="#worksheets">Worksheets</a><a href="#more">More</a><a href="/how-to-use/">❓ How to use</a>
-  </nav>
-
   <!-- ===== RESOURCES ===== -->
   <section id="resources">
-    <div class="shead"><h2>Resources</h2><p>For lessons and revision.</p></div>
     <div class="res">
       <a class="quest" href="breadventure/" aria-label="Play Breadventure Land, the revision game">
         <span class="in">
@@ -134,8 +117,8 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
       </a>
       <a class="rcard" href="quiz/practice.html"><img class="ic" src="img/icons/res-practice.svg" alt=""><span><h3>Practice Questions</h3><p>Quick multiple-choice, calculation and diagram questions with instant marking — no game. Progress saves.</p></span></a>
       <a class="rcard" href="Flashcards/index.html"><img class="ic" src="img/icons/res-flashcards.svg" alt=""><span><h3>Flashcards</h3><p>Memorise key words, definitions, tests and equations with spaced repetition. Counts towards Breadventure Land.</p></span></a>
-      <a class="rcard" href="lessons/"><img class="ic" src="img/icons/res-lessons.svg" alt=""><span><h3>Lessons<span class="new">New</span></h3><p>Revision Notes for catch-up at home and Class Slides for the board.</p></span></a>
-      <a class="rcard" href="/printables/booklets/"><img class="ic" src="img/icons/res-booklets.svg" alt=""><span><h3>Exam Booklets<span class="new">New</span></h3><p>Written exam-style answers and Physics 6-markers online or printed, with full mark schemes.</p></span></a>
+      <a class="rcard" href="lessons/"><img class="ic" src="img/icons/res-lessons.svg" alt=""><span><h3>Lessons</h3><p>Revision Notes for catch-up at home and Class Slides for the board.</p></span></a>
+      <a class="rcard" href="/printables/"><img class="ic" src="img/icons/res-booklets.svg" alt=""><span><h3>Worksheets &amp; Booklets</h3><p>Science topic worksheets, whole-topic exam booklets and Physics 6-markers with full mark schemes — online or printed.</p></span></a>
       <a class="rcard" href="specifications/science.html"><img class="ic" src="img/icons/res-tracker.svg" alt=""><span><h3>Spec Trackers</h3><p>Every spec point in one place: track what you’ve proved, see key words, and jump to lessons, cards or worksheets.</p></span></a>
       <a class="rcard" href="https://notebooklm.google.com/notebook/64a15481-bc3b-42f9-93af-3eb82fe9918e" target="_blank" rel="noopener"><img class="ic" src="img/icons/res-ai.svg" alt=""><span><h3>IGCSE AI Tutor</h3><p>Ask questions using our Edexcel IGCSE notes (opens NotebookLM).</p></span></a>
     </div>
@@ -162,21 +145,23 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
 
     <div class="subjects">
       <div class="subj" style="--k:var(--bio)"><h3>Biology</h3>
-        <a href="interactive/cell-game/"><img class="ic" src="img/icons/game-cell.svg" alt="">What The Cell<span class="new">New</span></a>
+        <a href="interactive/cell-game/"><img class="ic" src="img/icons/game-cell.svg" alt="">What The Cell</a>
+        <a href="interactive/living-cell/"><img class="ic" src="img/icons/game-living-cell.svg" alt="">Living Cell Explorer<span class="new">New</span></a>
+        <a href="interactive/respiration-lab/"><img class="ic" src="img/icons/game-respiration.svg" alt="">Respiration Lab<span class="new">New</span></a>
         <a href="interactive/organisms/game.html"><img class="ic" src="img/icons/game-organisms.svg" alt="">Organisms Game</a>
         <a href="interactive/genetics-game/index.html"><img class="ic" src="img/icons/game-genetics.svg" alt="">Genetics Simulator</a>
         <a href="interactive/food-webs/index.html"><img class="ic" src="img/icons/game-foodweb.svg" alt="">Food Webs</a>
         <a href="interactive/ecological-pyramids/index.html"><img class="ic" src="img/icons/game-pyramids.svg" alt="">Ecological Pyramids</a></div>
       <div class="subj" style="--k:var(--chem)"><h3>Chemistry</h3>
-        <a href="interactive/elements-game/"><img class="ic" src="img/icons/game-elements.svg" alt="">Elements 1–20<span class="new">New</span></a>
-        <a href="interactive/carbon-allotropes/"><img class="ic" src="img/icons/game-carbon.svg" alt="">3D Carbon Allotropes<span class="new">New</span></a>
+        <a href="interactive/elements-game/"><img class="ic" src="img/icons/game-elements.svg" alt="">Elements 1–20</a>
+        <a href="interactive/carbon-allotropes/"><img class="ic" src="img/icons/game-carbon.svg" alt="">3D Carbon Allotropes</a>
         <a href="interactive/chemical-tests/index.html"><img class="ic" src="img/icons/game-tests.svg" alt="">Chemical Tests</a>
         <a href="interactive/halogen_lab_10.html"><img class="ic" src="img/icons/game-halogens.svg" alt="">Halogens Lab</a></div>
       <div class="subj" style="--k:var(--phys)"><h3>Physics</h3>
-        <a href="interactive/physics-equations/"><img class="ic" src="img/icons/game-equations.svg" alt="">Physics Equations Trainer<span class="new">New</span></a>
-        <a href="interactive/solar-system/"><img class="ic" src="img/icons/game-solar.svg" alt="">3D Solar System<span class="new">New</span></a>
-        <a href="interactive/star-lifecycle/"><img class="ic" src="img/icons/game-stars.svg" alt="">Star Life-Cycle Lab<span class="new">New</span></a>
-        <a href="interactive/waves/"><img class="ic" src="img/icons/game-waves.svg" alt="">Transverse &amp; Longitudinal Waves<span class="new">New</span></a></div>
+        <a href="interactive/physics-equations/"><img class="ic" src="img/icons/game-equations.svg" alt="">Physics Equations Trainer</a>
+        <a href="interactive/solar-system/"><img class="ic" src="img/icons/game-solar.svg" alt="">3D Solar System</a>
+        <a href="interactive/star-lifecycle/"><img class="ic" src="img/icons/game-stars.svg" alt="">Star Life-Cycle Lab</a>
+        <a href="interactive/waves/"><img class="ic" src="img/icons/game-waves.svg" alt="">Transverse &amp; Longitudinal Waves</a></div>
       <div class="subj" style="--k:var(--maths)"><h3>Maths</h3>
         <a href="interactive/angle-rules/index.html"><img class="ic" src="img/icons/game-angles.svg" alt="">Angle Rules</a>
         <a href="interactive/triangle-solver_3.html"><img class="ic" src="img/icons/game-triangles.svg" alt="">Triangle Solver</a>
@@ -184,16 +169,7 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
     </div>
   </section>
 
-  <!-- ===== WORKSHEETS + MORE ===== -->
-  <section id="worksheets">
-    <div class="shead"><h2>Worksheets</h2><p>Printable practice.</p></div>
-    <div class="res">
-      <a class="rcard" href="/printables/worksheets/science.html"><img class="ic" src="img/icons/res-worksheets.svg" alt=""><span><h3>Science</h3><p>Biology, chemistry and physics worksheets.</p></span></a>
-      <a class="rcard" href="/printables/worksheets/maths.html"><img class="ic" src="img/icons/res-maths.svg" alt=""><span><h3>Maths</h3><p>Maths worksheets.</p></span></a>
-      <a class="rcard" href="/printables/worksheets/cross-curricular.html"><img class="ic" src="img/icons/res-cross.svg" alt=""><span><h3>Cross-curricular</h3><p>Maths skills in science.</p></span></a>
-    </div>
-  </section>
-
+  <!-- ===== MORE ===== -->
   <section id="more">
     <div class="shead"><h2>More</h2></div>
     <div class="bottom">
@@ -207,7 +183,7 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
 </main>
 
 <div class="stripes"><i style="height:3px;background:#111"></i><i style="height:2px;background:#005e22"></i><i style="height:9px;background:#111"></i><i style="height:4px;background:#005e22"></i></div>
-<footer>Cakebread Science v6.1.0</footer>
+<footer>Cakebread Science v6.2.0</footer>
 
 
 <script src="js/firebase-config.js"></script>
@@ -218,38 +194,16 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
 <script src="/js/year.js"></script>
 <script>
 (function () {
-  var b = document.getElementById('cbs-hw-banner'), t = document.getElementById('cbs-hw-txt'), acts = document.getElementById('cbs-hw-acts');
-  if (!b || !t || !acts) return;
   var params = new URLSearchParams(location.search);
   var wantDir = params.get('dir') === '1' || !!location.hash;
   if (params.get('dir') === '1') { try { sessionStorage.setItem('cbs.dir', '1'); } catch (e) {} }
   else { try { if (sessionStorage.getItem('cbs.dir') === '1') wantDir = true; } catch (e) {} }
   var isAdmin = function (u) { return !!(u && (window.ADMIN_EMAILS || ['culkincakebread@gmail.com', 'stem@elevenschool.com']).indexOf(u.email) >= 0); };
-  function render(u, w) {
-    if (!u) { b.hidden = true; return; }
-    // Signed-in students land directly on Student Home (/today/) unless they explicitly opened the full directory (?dir=1 or #section)
-    if (!isAdmin(u) && !wantDir) {
-      location.replace('/today/');
-      return;
-    }
-    b.hidden = false;
-    if (w && w.n > 0) {
-      b.classList.toggle('late', w.late > 0); b.classList.remove('calm');
-      t.innerHTML = '<b>📌 ' + w.n + ' piece' + (w.n === 1 ? '' : 's') + ' of homework to do</b>' + (w.late ? ' · <span style="color:#991b1b;font-weight:700">' + w.late + ' overdue</span>' : '');
-      acts.innerHTML = '<a class="go" href="/today/?go=1">⚡ Start now →</a><a class="go alt" href="/today/">🏠 Student Home</a>';
-    } else {
-      b.classList.remove('late'); b.classList.add('calm');
-      t.innerHTML = isAdmin(u)
-        ? '<b>Full site directory</b> <span style="color:#555;font-size:14px">Signed in as teacher.</span>'
-        : '<b>Full site directory</b> <span style="color:#555;font-size:14px">Jump straight back to your personal dashboard anytime.</span>';
-      acts.innerHTML = '<a class="go" href="/today/">🏠 Student Home →</a>';
-    }
+  if (window.firebase && firebase.auth) {
+    firebase.auth().onAuthStateChanged(function (u) {
+      if (u && !isAdmin(u) && !wantDir) location.replace('/today/');
+    });
   }
-  var curU = null, curW = null;
-  if (window.firebase && firebase.auth) firebase.auth().onAuthStateChanged(function (u) { curU = u; render(curU, curW); });
-  function wire() { if (window.CBSWork) CBSWork.onChange(function (w) { curW = w; render(curU, curW); }); }
-  if (window.CBSWork) wire();
-  else { var iv = setInterval(function () { if (window.CBSWork) { clearInterval(iv); wire(); } }, 250); setTimeout(function () { clearInterval(iv); }, 10000); }
 })();
 </script>
 

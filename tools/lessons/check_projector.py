@@ -135,7 +135,7 @@ body{{margin:0;width:1600px;height:900px;overflow:hidden}}
       var t=(n.nodeValue||'').trim();
       if(!t) continue;
       var el=n.parentElement;
-      if(!el || el.closest('svg,.num,.hint,.stag,.sico,script,style')) continue;
+      if(!el || el.closest('svg,.num,.hint,.stag,.sico,.credit,.mol-credit,.rcr,script,style')) continue;
       if(el.tagName==='SUB'||el.tagName==='SUP') el=el.parentElement;
       var cs=getComputedStyle(el);
       if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)===0) continue;
@@ -158,9 +158,38 @@ body{{margin:0;width:1600px;height:900px;overflow:hidden}}
       if((checkFlexY || oy==='hidden'||oy==='clip'||oy==='auto'||oy==='scroll') && el.clientHeight>20 && el.scrollHeight > el.clientHeight + 3){{
         overflows.push({{bottom:Math.round(el.scrollHeight-el.clientHeight), text:(checkFlexY?'FLEX-Y.':'CLIP-Y.')+(el.className||el.tagName).toString().slice(0,30)}});
       }}
-      if((ox==='hidden'||ox==='clip'||ox==='auto'||ox==='scroll') && el.clientWidth>20 && el.scrollWidth > el.clientWidth + 3){{
+      if((ox==='hidden'||ox==='clip'||ox==='auto'||ox==='scroll'||el.matches('.opt,.rule-strip,.pt-item,.box')) && el.clientWidth>20 && el.scrollWidth > el.clientWidth + 4){{
         overflows.push({{bottom:Math.round(el.scrollWidth-el.clientWidth), text:'CLIP-X.'+(el.className||el.tagName).toString().slice(0,30)}});
       }}
+    }});
+    p.querySelectorAll('.opts,.row,.two,.three').forEach(function(box){{
+      var kids=Array.from(box.children).filter(function(c){{
+        var cs=getComputedStyle(c);
+        return cs.display!=='none'&&cs.visibility!=='hidden'&&parseFloat(cs.opacity)!==0&&cs.position!=='absolute';
+      }}).map(function(c){{ return {{el:c, r:c.getBoundingClientRect()}}; }});
+      for(var a=0;a<kids.length;a++){{
+        for(var b=a+1;b<kids.length;b++){{
+          var r1=kids[a].r, r2=kids[b].r;
+          var ox=Math.min(r1.right,r2.right)-Math.max(r1.left,r2.left);
+          var oy=Math.min(r1.bottom,r2.bottom)-Math.max(r1.top,r2.top);
+          if(ox>4 && oy>4){{
+            overflows.push({{bottom:Math.round(Math.min(ox,oy)), text:'OVERLAP.'+(kids[a].el.className||kids[a].el.tagName).toString().slice(0,18)+'x'+(kids[b].el.className||kids[b].el.tagName).toString().slice(0,18)}});
+          }}
+        }}
+      }}
+    }});
+    p.querySelectorAll(':scope > .fig > svg').forEach(function(svg){{
+      try {{
+        if(svg.closest('[data-comp]')) return;
+        var vb=svg.viewBox && svg.viewBox.baseVal;
+        var bb=svg.getBBox();
+        if(vb && vb.width>800 && bb && bb.width>100){{
+          var lGap=bb.x-vb.x, rGap=(vb.x+vb.width)-(bb.x+bb.width);
+          if(Math.abs(lGap-rGap) > vb.width*0.15){{
+            overflows.push({{bottom:Math.round(Math.abs(lGap-rGap)), text:'OFF-CENTRE-SVG(L='+Math.round(lGap)+',R='+Math.round(rGap)+')'}});
+          }}
+        }}
+      }} catch(e){{}}
     }});
     var out=document.createElement('pre');
     out.id='__audit';

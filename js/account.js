@@ -102,7 +102,7 @@
     };
     if (u) {
       const admin = (window.ADMIN_EMAILS || ['culkincakebread@gmail.com', 'stem@elevenschool.com']).includes(u.email);
-      box.innerHTML = `${simBtn}${admin ? '<a class="adm" href="/admin/" title="Admin console">⚙️ Admin</a><a class="tq" href="/quiz/quiz.html?team" title="Team quiz for the board">👥 Team quiz</a>' : ''}${location.pathname.startsWith('/today') ? '' : '<a class="day" href="/today/">To do →</a>'}${hlp}<span class="who"><small>Signed in</small>${first(u).replace(/[<>&"]/g, '')}</span><button type="button" class="out">Sign out</button>`;
+      box.innerHTML = `${simBtn}${admin ? '<a class="adm" href="/admin/" title="Admin console">⚙️ Admin</a><a class="tq" href="/quiz/quiz.html?team" title="Team quiz for the board">👥 Team quiz</a>' : ''}${location.pathname.startsWith('/today') ? '' : '<a class="day" href="/today/">Student Home</a>'}${hlp}<span class="who"><small>Signed in</small>${first(u).replace(/[<>&"]/g, '')}</span><button type="button" class="out">Sign out</button>`;
       box.querySelector('.out').onclick = () => auth.signOut();
       wireSim();
       badge();
@@ -117,8 +117,8 @@
   function badge() {
     const day = box.querySelector('.day'); if (!day) return;
     const go = () => CBSWork.onChange(w => { const d = box.querySelector('.day'); if (!d) return;
-      if (w.n > 0) { d.classList.add('due'); d.innerHTML = `<span class="bang">!</span>To do · ${w.n}`; d.title = `${w.n} piece${w.n > 1 ? 's' : ''} of set work to do${w.late ? ` (${w.late} overdue)` : ''}`; }
-      else { d.classList.remove('due'); d.textContent = 'To do →'; d.title = ''; } });
+      if (w.n > 0) { d.classList.add('due'); d.innerHTML = `<span class="bang">!</span>Student Home · ${w.n} HW due`; d.title = `${w.n} piece${w.n > 1 ? 's' : ''} of homework to do${w.late ? ` (${w.late} overdue)` : ''}`; }
+      else { d.classList.remove('due'); d.textContent = 'Student Home'; d.title = 'Open Student Home'; } });
     if (window.CBSWork) return go();
     const s = document.createElement('script'); s.src = '/js/openwork.js'; s.onload = go; document.head.appendChild(s);
   }

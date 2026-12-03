@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "subjects": [
     {
       "id": "biology",
@@ -15,9 +15,9 @@
               "title": "Characteristics of living organisms",
               "spec": "1.1",
               "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-01"
+                "2026-12-02b"
               ],
               "split": true,
               "studentStatus": "checked"
@@ -27,9 +27,9 @@
               "title": "Variety of living organisms",
               "spec": "1.2–1.4",
               "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-01"
+                "2026-12-02b"
               ],
               "split": true,
               "studentStatus": "checked"
@@ -45,9 +45,9 @@
               "title": "Level of organisation",
               "spec": "2.1",
               "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-11-30-2"
+                "2026-12-03"
               ],
               "split": true,
               "studentStatus": "checked"
@@ -57,9 +57,9 @@
               "title": "Cell structure",
               "spec": "2.2–2.4",
               "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-11-30"
+                "2026-12-03b"
               ],
               "split": true,
               "studentStatus": "checked"
@@ -70,9 +70,9 @@
               "spec": "2.7–2.13",
               "status": "checked",
               "split": true,
-              "draftUpdated": "2026-11-30",
+              "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-02"
+                "2026-12-03"
               ],
               "studentStatus": "checked"
             },
@@ -81,9 +81,9 @@
               "title": "Movement of substances into and out of cells",
               "spec": "2.15–2.17",
               "status": "checked",
-              "draftUpdated": "2026-12-01",
+              "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-01-4"
+                "2026-12-03"
               ],
               "split": true,
               "studentStatus": "checked"
@@ -98,9 +98,9 @@
               "title": "Respiration",
               "spec": "2.34–2.39",
               "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-11-30-2"
+                "2026-12-03b"
               ],
               "split": true,
               "studentStatus": "checked"
@@ -207,9 +207,9 @@
               "spec": "1.1–1.4",
               "status": "checked",
               "split": true,
-              "draftUpdated": "2026-12-01",
+              "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-02"
+                "2026-12-03"
               ],
               "studentStatus": "checked"
             },
@@ -239,9 +239,9 @@
               "spec": "1.37–1.43",
               "status": "checked",
               "split": true,
-              "draftUpdated": "2026-12-01",
+              "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-02-2"
+                "2026-12-03"
               ],
               "studentStatus": "checked"
             },
@@ -251,9 +251,9 @@
               "spec": "1.44–1.51",
               "status": "checked",
               "split": true,
-              "draftUpdated": "2026-11-30",
+              "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-02"
+                "2026-12-03"
               ],
               "studentStatus": "checked"
             }
@@ -490,9 +490,9 @@
               "title": "Motion in the universe",
               "spec": "8.1–8.6",
               "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-01"
+                "2026-12-03"
               ],
               "split": true,
               "studentStatus": "checked"
@@ -502,9 +502,9 @@
               "title": "Stellar evolution",
               "spec": "8.7–8.10",
               "status": "checked",
-              "draftUpdated": "2026-11-30",
+              "draftUpdated": "2026-12-02",
               "versions": [
-                "2026-12-01-2"
+                "2026-12-03b"
               ],
               "split": true,
               "studentStatus": "checked"

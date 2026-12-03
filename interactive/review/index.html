@@ -442,7 +442,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
             <div class="w-bar-l">
               <a class="rcode" href="#W-12">W-12</a>
               <span class="pill pill-chem">Chemistry 1a</span>
-              <h3>Melting &amp; Boiling Point State Predictor</h3>
+              <h3>Melting &amp; Boiling Point State Predictor (Vertical Thermometer + Live S/L/G)</h3>
               <span class="code-tag">state-predictor</span>
               <span class="pill st-live">Live</span>
             </div>
@@ -472,7 +472,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
               <span class="pill pill-chem">Chemistry 1f &amp; 1g</span>
               <h3>Electrical Conductivity Tester (Ionic States, Covalent &amp; Graphite)</h3>
               <span class="code-tag">conduct-test</span>
-              <span class="pill st-staging">Unified · replaces W-14</span>
+              <span class="pill st-live">Live</span>
             </div>
             <div class="w-bar-r">
               <span>C1.43, C1.50</span>
@@ -776,6 +776,35 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
 
   var catalogData = null;
   var curFilter = 'all';
+  var viewParam = (new URLSearchParams(location.search).get('view') || '').toLowerCase();
+  var VIEW = (viewParam === 'interactives' || viewParam === 'widgets') ? viewParam : 'all';
+
+  (function applyViewMode() {
+    if (VIEW === 'all') return;
+    var h1 = document.querySelector('.rev-head h1');
+    var jump = document.querySelector('.jump-group');
+    var intSec = document.getElementById('interactives');
+    var widSec = document.getElementById('widgets');
+    var planSec = document.getElementById('planned');
+    if (VIEW === 'interactives') {
+      document.title = 'Interactives Showcase — Cakebread Science';
+      if (h1) h1.textContent = 'Interactives Showcase';
+      if (widSec) widSec.classList.add('hidden');
+      if (jump) {
+        jump.querySelectorAll('a[href="#widgets-bio"], a[href="#widgets-chem"]').forEach(function (a) { a.classList.add('hidden'); });
+        jump.insertAdjacentHTML('beforeend', '<a href="?view=widgets" style="color:#005e22;border:1px solid #005e22">Widgets Showcase →</a>');
+      }
+    } else if (VIEW === 'widgets') {
+      document.title = 'Lesson Widgets Showcase — Cakebread Science';
+      if (h1) h1.textContent = 'Lesson Widgets Showcase';
+      if (intSec) intSec.classList.add('hidden');
+      if (planSec) planSec.classList.add('hidden');
+      if (jump) {
+        jump.querySelectorAll('a[href="#interactives"], a[href="#planned"]').forEach(function (a) { a.classList.add('hidden'); });
+        jump.insertAdjacentHTML('beforeend', '<a href="?view=interactives" style="color:#005e22;border:1px solid #005e22">Interactives Showcase →</a>');
+      }
+    }
+  })();
 
   function buildIntRow(entry, inTop) {
     var it = entry.item;
@@ -850,8 +879,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
   }
 
   function refreshAll() {
-    var ni = renderInteractives();
-    var nw = layoutWidgets();
+    var ni = VIEW === 'widgets' ? 0 : renderInteractives();
+    var nw = VIEW === 'interactives' ? 0 : layoutWidgets();
+    if (VIEW === 'widgets') document.getElementById('needs-int-wrap').classList.add('hidden');
+    if (VIEW === 'interactives') document.getElementById('needs-w-wrap').classList.add('hidden');
     var totalNeed = ni + nw;
     document.getElementById('so-count').textContent = totalNeed ? (totalNeed + ' waiting') : 'All signed off ✓';
     document.getElementById('jump-signoff').textContent = '⚑ Needs sign-off (' + totalNeed + ')';
@@ -965,7 +996,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
   function updateCounts() {
     var totalW = document.querySelectorAll('.w-mount').length;
     var totalI = catalogData ? (catalogData.standalone || []).length : 0;
-    document.getElementById('rev-counts').textContent = totalI + ' Interactives (I-01–I-' + pad2(totalI) + ') · ' + totalW + ' Active Interactive Widgets';
+    var txt = VIEW === 'interactives' ? (totalI + ' Standalone Interactives (I-01–I-' + pad2(totalI) + ')')
+      : VIEW === 'widgets' ? (totalW + ' Active Playable Lesson Widgets')
+      : (totalI + ' Interactives (I-01–I-' + pad2(totalI) + ') · ' + totalW + ' Active Interactive Widgets');
+    document.getElementById('rev-counts').textContent = txt;
   }
 
   fetch('../catalog.json')

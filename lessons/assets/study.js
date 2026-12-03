@@ -8,9 +8,13 @@ L.comps = L.comps || {};
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const body = document.body;
+if (!body.dataset.topic) {
+  const m = location.pathname.match(/\/lessons\/(biology|chemistry|physics)\/([^/]+)\//i);
+  if (m) body.dataset.topic = m[1].toLowerCase() + '/' + m[2];
+}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ---------- component loader (compatible with chem.js, bio.js, diagq.js) ---------- */
+/* ---------- component loader (compatible with chem.js, bio.js, phys.js, diagq.js) ---------- */
 L.initComps = function(root){
   $$('[data-comp]', root).forEach(el => {
     if(el._inited) return;
@@ -20,6 +24,30 @@ L.initComps = function(root){
       try{ f(el); }catch(e){ console.error(e); el.textContent = 'Component error: ' + e.message; }
     }
   });
+};
+
+/* ---------- generic true/false & lightbox gallery (shared across B/C/P so Physics/Chemistry never need bio.js) ---------- */
+if (!L.comps.tf) L.comps.tf = el => {
+  const items = $$('.tfi', el).map(d => ({q:d.innerHTML, a:d.dataset.a==='t', why:d.dataset.why||''}));
+  let got = 0, done = 0;
+  el.classList.add('tfbox');
+  el.innerHTML = items.map((it,i)=>`<div class="tfrow"><div class="tfq">${i+1}. ${it.q}</div><div class="tfb"><button type="button" class="btn t">True</button><button type="button" class="btn f">False</button></div><div class="tffb"></div></div>`).join('') + `<div class="tfscore"></div>`;
+  $$('.tfrow', el).forEach((r,i) => $$('button', r).forEach(b => b.onclick = () => {
+    if(r.dataset.done) return; r.dataset.done = 1; done++;
+    const ok = b.classList.contains('t') === items[i].a; if(ok) got++;
+    b.classList.add(ok ? 'right' : 'wrong');
+    $('.tffb', r).innerHTML = `<b style="color:${ok?'var(--green)':'var(--acc2)'}">${ok?'Correct':'Not quite'}: ${items[i].a?'True':'False'}.</b> ${items[i].why}`;
+    $('.tfscore', el).textContent = `${got} / ${done} correct`;
+  }));
+};
+if (!L.comps.gallery) L.comps.gallery = el => {
+  el.classList.add('gal');
+  $$('figure', el).forEach(f => f.addEventListener('click', () => {
+    const img = $('img', f), cap = $('figcaption', f);
+    const box = document.createElement('div'); box.className = 'lightbox';
+    box.innerHTML = `<img src="${img.src}" alt="${img.alt}"><div>${cap ? cap.innerHTML : ''}</div>`;
+    box.onclick = () => box.remove(); document.body.appendChild(box);
+  }));
 };
 
 /* ---------- diagram questions (diagq.js) ---------- */
@@ -266,19 +294,31 @@ function markStepDone(sec){
 function initMicroChecks(){
   $$('.micro-check').forEach(box => {
     const sec = box.closest('section.step');
-    const items = $$('.mq, .flip-q, [data-comp="dq"]', box);
-    const total = items.length;
+    const allItems = $$('.mq, .flip-q, [data-comp="dq"]', box);
     const badge = $('.micro-badge', box);
 
+    const activeItems = () => {
+      const hideDa = body.classList.contains('hide-da');
+      return allItems.filter(it => {
+        if (!it.isConnected) return false;
+        if (hideDa && (it.classList.contains('da-only') || it.closest('.da-only, .da-block') || it.style.display === 'none')) return false;
+        return true;
+      });
+    };
+
     const checkDone = () => {
-      const answered = items.filter(it => it.dataset.answered === '1' || it.classList.contains('done')).length;
+      const vis = activeItems();
+      const total = vis.length;
+      const answered = vis.filter(it => it.dataset.answered === '1' || it.classList.contains('done')).length;
+      box.hidden = total === 0;
       if(badge){
         if(answered >= total && total > 0){
           badge.textContent = '✓ Checked';
           badge.classList.add('done');
           markStepDone(sec);
-        } else {
+        } else if(total > 0){
           badge.textContent = `${answered} / ${total} done`;
+          badge.classList.remove('done');
         }
       }
     };
@@ -324,29 +364,40 @@ function initMicroChecks(){
     });
 
     box.addEventListener('micro-answered', checkDone);
+    document.addEventListener('cbs-course-applied', checkDone);
+    const initTotal = activeItems().length;
     if(sec && state.done[sec.id] && badge){
       badge.textContent = '✓ Checked';
       badge.classList.add('done');
-    } else if(badge && total > 0){
-      badge.textContent = `0 / ${total} done`;
+    } else if(badge && initTotal > 0){
+      badge.textContent = `0 / ${initTotal} done`;
     }
   });
 }
 
-/* ---------- End-of-topic test (#check from #qsrc) ---------- */
+/* ---------- End-of-topic test (#check from #qsrc, Single-Award aware) ---------- */
+let lastTestSa = null;
 function initEndTest(){
   const src = $('#qsrc'), out = $('#qs');
   if(!src || !out) return;
-  const qList = $$('.q', src).map(q => ({
-    type: q.dataset.type,
-    a: +q.dataset.a,
-    m: +q.dataset.m || 1,
-    why: q.dataset.why || '',
-    q: $('p', q).innerHTML,
-    o: $$('ol li', q).map(li => li.innerHTML),
-    ms: $$('ul li', q).map(li => li.innerHTML),
-    tip: ($('.tip', q) || {}).innerHTML
-  }));
+  const hideDa = body.classList.contains('hide-da');
+  if(lastTestSa === hideDa && out.children.length) return;
+  lastTestSa = hideDa;
+  out.innerHTML = '';
+
+  const qList = $$('.q', src)
+    .filter(q => !(hideDa && (q.dataset.da === '1' || q.classList.contains('da-only'))))
+    .map(q => ({
+      type: q.dataset.type,
+      a: +q.dataset.a,
+      m: +q.dataset.m || 1,
+      why: q.dataset.why || '',
+      q: $('p', q).innerHTML,
+      o: $$('ol li', q).map(li => li.innerHTML),
+      ms: $$('ul li', q).map(li => li.innerHTML),
+      tip: ($('.tip', q) || {}).innerHTML
+    }));
+  if(!qList.length) return;
   const mcTotal = qList.filter(x => x.type === 'mc').length;
   let got = 0, tried = 0;
 
@@ -444,6 +495,9 @@ function initEndTest(){
   // For the first question if it's long-answer, show its Next button immediately
   if(qList.length > 1 && qList[0].type !== 'mc') syncReveal();
 }
+document.addEventListener('cbs-course-applied', () => {
+  if(lastTestSa !== null && lastTestSa !== body.classList.contains('hide-da')) initEndTest();
+});
 
 /* ---------- Single Award auto-filter (/js/course.js) ---------- */
 function applyCourse(){
@@ -495,6 +549,8 @@ function applyCourse(){
       });
     }
   }
+  if(lastTestSa !== null && lastTestSa !== sa) initEndTest();
+  document.dispatchEvent(new CustomEvent('cbs-course-applied', {detail:{sa}}));
 }
 function initCourse(){
   applyCourse();
@@ -662,7 +718,7 @@ initKeyWords();
 initSiteResources();
 initNotesRead();
 L.initComps(document);
-if (!window.CBSTour) { const ts = document.createElement('script'); ts.src = '/js/tour.js'; (document.head || document.documentElement).appendChild(ts); }
+if (!window.CBSTour && !new URLSearchParams(location.search).has('notour')) { const ts = document.createElement('script'); ts.src = '/js/tour.js'; (document.head || document.documentElement).appendChild(ts); }
 
 // Respect initial URL hash (e.g. #dot, #tests, #check)
 const h = location.hash.replace(/^#/, '');

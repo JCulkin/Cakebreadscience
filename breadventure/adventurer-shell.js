@@ -362,7 +362,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     E: '#7f1d1d', A: '#f59e0b', V: '#c4b5fd', Q: '#fde68a', T: '#0f766e', M: '#a21caf', U: '#57534e', Z: '#d6d3d1',
     h: '#ecfccb', I: '#f9a8d4', H: '#2dd4bf', F: '#fbbf24',
     e: '#fff6e3', J: '#f5b840', X: '#d4902a', p: '#f472b6',
-    r: '#9f1239', l: '#fb7185', q: '#4c1d95' };   // r / l = darker / lighter shade of R (recoloured with it)
+    r: '#9f1239', l: '#fb7185', q: '#4c1d95', d: '#1e293b', n: '#451a03' };   // r / l = darker / lighter shade of R (recoloured with it)
   const shade = (hex, f) => '#' + [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16); return Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f).toString(16).padStart(2, '0'); }).join('');
   const ICONS = {
     /* misconception monsters, 20×20 (16 Nov 2026; drawn with the shape kit): R = body colour, r / l = its shades */
@@ -387,13 +387,83 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     cube: ['............', '.KKKKKKKKKK.', '.KRRRRRRRRK.', '.KRWWRRWWRK.', '.KRKWRRKWRK.', '.KRRRRRRRRK.', '.KRRKKKKRRK.', '.KRRRRRRRRK.', '.KRRRRRRRRK.', '.KKKKKKKKKK.', '..KK....KK..', '............'],
     shadow: ['....DDDD....', '..DDDDDDDD..', '.DDDDDDDDDD.', 'DDDYDDDDYDDD', 'DDDDDDDDDDDD', 'DDDDDDDDDDDD', 'DDDDDDDDDDDD', 'DDDDDDDDDDDD', '.DDDDDDDDDD.', '.DD.DDDD.DD.', '............', '............'],
     cave: ['............', '....SSSS....', '..SSSSSSSS..', '.SSSKKKKSSS.', '.SSKKKKKKSS.', 'SSKKKKKKKKSS', 'SSKKKYKKKKSS', 'SSKKKKKKKKSS', 'SSSKKKKKKSSS', 'ssssssssssss', '............', '............'],
-    shop: ['............', '...RRRRRR...', '..RWRWRWRW..', '.RRRRRRRRRR.', '..BBBBBBBB..', '..BYYBBCCB..', '..BYYBBCCB..', '..BBBBBBBB..', '..BBBKKBBB..', '..BBBKKBBB..', '............', '............'],
-    home: ['.....KK.....', '....KbbK....', '...KbbbbK...', '..KbbbbbbK..', '.KbbbbbbbbK.', '..BBBBBBBB..', '..BCCBBCCB..', '..BCCBBCCB..', '..BBBKKBBB..', '..BBBKKBBB..', '............', '............'],
+    /* 24×24 outlined map landmarks & unique themed dungeon entrances (G-02) */
+    home: [
+      '...............cc.......', '..............cWWc......', '.............cW..Wc.....', '............KKKK........',
+      '............KSSK........', '.....KKKKKKKKSSKKKK.....', '....KWWWWWWWWWWWWWWK....', '...KWWpWWpWWWWpWWpWWK...',
+      '..KWWWWpWWWWpWWpWWWWWK..', '.KWWpWWWWpWWWWWWWWpWWWK.', '.KKKKWWKKKKKKKKKKWWKKKK.', '..K..KK..KeeeeK..KK..K..',
+      '..KeeeeeeKeeeeKeeeeeeK..', '..KeKKKKeKeeeeKeKKKKeK..', '..KeKYYKeKeeeeKeKCCKeK..', '..KeKFFKeKeeeeKeKccKeK..',
+      '..KeKKKKeKBBBBKeKKKKeK..', '..KeeeeeeKBnnBKeeeeeeK..', '..KeeeeeeKBYnBKeeeeeeK..', '..KXXXXXXKBnnBKXXXXXXK..',
+      '.KKKKKKKKKKKKKKKKKKKKKK.', '.KUUUUUUUUUUUUUUUUUUUUK.', '..KKKKKKKKKKKKKKKKKKKK..', '........................'
+    ],
+    shop: [
+      '........................', '....KKKKKKKKKKKKKKKK....', '...KRRRRWWWWRRRRWWWWK...', '..KRRRRRWWWWRRRRWWWWWK..',
+      '.KRRRRRRWWWWRRRRWWWWWWK.', '.KrrKKKKwwwwKKKKrrrrKKK.', '..KKddddKKKKKKKKddddKK..', '..KBNddddddddddddddNBK..',
+      '..KBNdKKddKKddKKdddNBK..', '..KBNdKCKdKLKdKPKddNBK..', '..KBNdKCKdKLKdKPKddNBK..', '..KKKKKKKKKKKKKKKKKKKK..',
+      '.KJJJJJJJJJJJJJJJJJJJJK.', '.KXXXXXXXXXXXXXXXXXXXXK.', '..KBBBBBBBBBBBBBBBBBBK..', '..KBnBBBBKKYYKKBBBBnBK..',
+      '..KBnBBBBKYYYYKBBBBnBK..', '..KBnBBBBKKYYKKBBBBnBK..', '..KBBBBBBBBBBBBBBBBBBK..', '..KnnnnnnnnnnnnnnnnnnK..',
+      '.KKKKKKKKKKKKKKKKKKKKKK.', '........................', '........................', '........................'
+    ],
+    puddle: [
+      '........................', '........................', '..........LL............', '.........LWWL....VV.....',
+      '..........LL....VWWV....', '......KK.........VV.....', '.....KRRK...............', '....KRWWRK...KKKKKK.....',
+      '....KRRRRK.KKPPPPPPKK...', '...KKKKKKK.KPPVVLLPPPK..', '..KPPPPPPKKPPVWWLLLPPPK.', '.KPPVVVPPPPPVPPPLLPPPPPK',
+      'KPPVVWVVPPPPPPPKYYKPPPPK', 'KPPVPPPPLLLPPPPKWWKPPPPK', 'KPPPPPPPLWWLPPPKYYKPPPPK', '.KPPPPPPPLLLPPPqKKqqPPK.',
+      '..KKPPPPqPPPPqqqqqqqKK..', '....KKKKqqqqqqqqKKKK....', '........KKKKKKKK........', '........................',
+      '........................', '........................', '........................', '........................'
+    ],
+    petri: [
+      '........................', '.......KKKKKKKKKK.......', '.....KKcCCCCCCCCcKK.....', '....KcCCWWWWWWWWCCcK....',
+      '...KcCWWggggggggWWCcK...', '..KcCWggGGGGGGGGggWCcK..', '..KcCWgGLLGGGGLLGgWCcK..', '.KcCCWgGLWGGGGWLGgWCCcK.',
+      '.KcCWggGGGGKKKKGGGggWCcK', '.KcCWgGGGGKddddKGGGgWCcK', '.KcCWgGGGKddddddKGGgWCcK', '.KcCWgGGKddddddddKGgWCcK',
+      '.KKKKKKKddddLLddddKKKKKK', 'KgggggGKdddLWWLdddKGgggg', 'KGGGGGGKddddLLddddKGGGGG', '.KgggggKddddddddddKggggK',
+      '.KUUUUUKddddddddddKUUUUK', '.KUUUUUKKKKKKKKKKKKUUUUK', '..KKKKKKKKKKKKKKKKKKKK..', '........................',
+      '........................', '........................', '........................', '........................'
+    ],
+    blackhole: [
+      '........................', '......KKKKKKKKKKKK......', '....KKddddddddddddKK....', '...KdddsSSSSSSSSsdddK...',
+      '..KddsSKKKKKKKKKKSsddK..', '..KdsSKOOFFFFFFOOKSsdK..', '.KdsSKOFYYYYYYYYFOKSsdK.', '.KdsSKFYKKKKKKKKYFKSsdK.',
+      '.KdsSKYKKKKKKKKKKYKSsdK.', '.KdsSKYKddddddddKYKSsdK.', '.KdsSKYKdKKKKKKdKYKSsdK.', '.KdsSKYKdK....KdKYKSsdK.',
+      '.KdsSKYKdK....KdKYKSsdK.', '..KdsSKYKdKKKKKdKYKSsdK.', '..KdsSKFYKKKKKKYFKsSsdK.', '..KddsSKOFFFFFFOKsSsddK.',
+      '...KddsSKKKKKKKKsSsddK..', '...KddKKSSSSSSSSKKdddK..', '..KKddKwwwwwwwwwwKdddKK.', '.KUUUUUKKKKKKKKKKUUUUUUK',
+      '.KUUUUUKSSSSSSSSKUUUUUUK', '..KKKKKKKKKKKKKKKKKKKK..', '........................', '........................'
+    ],
+    fume: [
+      '.......LL......VV.......', '......LhhL....VWWV......', '.......LL......VV.......', '...KKKKKKKKKKKKKKKKKK...',
+      '..KYYKKYYKKYYKKYYKKYYK..', '..KKYYKKYYKKYYKKYYKKYK..', '..KKKKKKKKKKKKKKKKKKKK..', '..KSSKccccccccccccKSSK..',
+      '..KSSKcWWWWWWWWWWcKSSK..', '..KSSKcWddddddddWcKSSK..', '..KSSKcWdLLddVVdWcKSSK..', '..KSSKKKKKKKKKKKKKKSSK..',
+      '..KSSKddddLhhLddddKSSK..', '..KSSKdddLLLLLLdddKSSK..', '..KSSKddLGGGGGGLddKSSK..', '..KSSKddKLLLLLLKddKSSK..',
+      '..KSSKddKKKKKKKKddKSSK..', '..KSSKddddddddddddKSSK..', '.KKKKKKSSSSSSSSSSKKKKKK.', '.KUUUUUUUUUUUUUUUUUUUUK.',
+      '..KKKKKKKKKKKKKKKKKKKK..', '........................', '........................', '........................'
+    ],
+    bonelib: [
+      '........................', '.......KKKKKKKKKK.......', '.....KKZZZZZZZZZZKK.....', '....KZZWWWWWWWWWWZZK....',
+      '...KZWZKKKKKKKKKKZWZK...', '..KZWZKddddddddddKZWZK..', '..KZWZKdKKKKKKKKdKZWZK..', '.KZWZKddKWWWWWWKddKZWZK.',
+      '.KZWZKdKKZZZZZZKKdKZWZK.', '.KZWZKdKddddddddKdKZWZK.', '.KZWZKdKdKKKKKKdKdKZWZK.', '.KZWZKdKdKddddKdKdKZWZK.',
+      '.KZWZKdKdKddddKdKdKZWZK.', '..KZZKdKdKddddKdKdKZZK..', '..KZWKdKdKddddKdKdKWZK..', '.KKZWKdKdKddddKdKdKWZKK.',
+      'KWWZZKdKdKddddKdKdKZZWWK', 'KZZZZKKKKKKKKKKKKKKZZZZK', '.KKKKKUUUUUUUUUUUUUKKKK.', '....KKKKKKKKKKKKKKKK....',
+      '........................', '........................', '........................', '........................'
+    ],
+    crystalvault: [
+      '...........KK...........', '..........KCCK..........', '.........KCWWCK.........', '......KKKKCCCCKKKK......',
+      '....KKddddKKKKddddKK....', '...KddKKVVVVVVVVKKddK...', '..KddKVVWWWWWWWWVVKddK..', '..KdKVVPPKKKKKKPPVVKdK..',
+      '.KdKCVPPKddddddKPPVCKdK.', '.KdKCWPKddKCCKddKPWCKdK.', '.KdKCCPKdKCWWCKdKPCCKdK.', '.KdKCVPKdKCCCCKdKPVCKdK.',
+      '.KdKPPPKdKddddKdKPPPKdK.', '..KdKPPKdKddddKdKPPKdK..', '..KdKCVKdKddddKdKVCKdK..', '..KddKCKdKddddKdKCKddK..',
+      '.KKddKKKdKddddKdKKKddKK.', 'KCCddKUUUUUUUUUUUUUKddCC', 'KCCCCKKKKKKKKKKKKKKCCCCK', '.KKKK..............KKKK.',
+      '........................', '........................', '........................', '........................'
+    ],
     portal: ['....PPPP....', '..PPKKKKPP..', '.PKKCCCCKKP.', '.PKCCWWCCKP.', 'PKCCWWWWCCKP', 'PKCCWWWWCCKP', '.PKCCWWCCKP.', '.PKKCCCCKKP.', '..PPKKKKPP..', '....PPPP....', '..ssssssss..', '............'],
     ask: ['............', '....YYYY....', '...YKKKKY...', '...YK..KY...', '.......KY...', '......KY....', '.....KY.....', '.....KY.....', '............', '.....KY.....', '............', '............'],
     boat: ['............', '.....K......', '.....KW.....', '.....KWW....', '.....KWWW...', '.....K......', '.BBBBBBBBBB.', '..BBBBBBBB..', '...bbbbbb...', '............', '............', '............'],
     bridge: ['............', '............', 'N..N.....N..', 'NNNN.....NNN', 'NNNN..N..NNN', 'N..N...N.N..', 'N..N.....N..', '............', '............', '............', '............', '............'],
-    mine: ['............', '.NNNNNNNNNN.', '.NKKKKKKKKN.', '.NYKKKKKKYN.', '.NKYKKKKYKN.', '.NKKYKKYKKN.', '.NKKKYYKKKN.', '.NKKYKKYKKN.', '.NKYKKKKYKN.', '.NYKKKKKKYN.', 'SSSSSSSSSSSS', '............'],
+    mine: [
+      '........................', '....KKKKKKKKKKKKKKKK....', '...KNNNNNNNNNNNNNNNNK...', '..KNBBBBBBBBBBBBBBBBnK..',
+      '..KKKKKKKKKKKKKKKKKKKK..', '...KNBKddddddddddKBNK...', '...KNBKddddKKddddKBNK...', '...KNBKdddKYYKdddKBNK...',
+      '...KNBKdddKWWKdddKBNK...', '...KNBKdddKFFKdddKBNK...', '..KKNBKddddKKddddKBNKK..', '.KSSNBKddddddddddKBNSsK.',
+      '.KSsNBKddddddddddKBNSsK.', '.KSsNBKddddddddddKBNSsK.', '.KSsNBKddKKKKKKddKBNSsK.', '..KKNBKdKSSSSSSKdKBNKK..',
+      '...KNBKdKKKKKKKKdKBNK...', '...KNBKKKKnnnnKKKKBNK...', '..KKKKKKKKSSSSKKKKKKKK..', '.KSSSSSSKKnnnnKKSSSSSSK.',
+      '..KKKKKK........KKKKKK..', '........................', '........................', '........................'
+    ],
     lock: ['............', '....KKKK....', '...K....K...', '...K....K...', '..YYYYYYYY..', '..YYYKKYYY..', '..YYYKKYYY..', '..YYYYYYYY..', '............', '............', '............', '............'],
 
     /* map monsters (bigger sprites; any size works) */
@@ -434,11 +504,11 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     barrel: ['............', '............', '...KKKKKK...', '...KYYYYK...', '...KYKKYK...', '...KYYKYK...', '...KYKKYK...', '...KYYYYK...', '...KKKKKK...', '..LL....LL..', '............', '............'],
     cog: ['............', '............', '....K..K....', '...KNKKNK...', '..KNNNNNNK..', '...KNKKNK...', '..KNNNNNNK..', '...KNKKNK...', '....K..K....', '............', '............', '............'],
     deadtree: ['............', '.....K......', '..K..K..K...', '...K.K.K....', '....KKK.....', '.....K......', '.....K......', '....KKK.....', '............', '............', '............', '............'],
-    /* decoration */
-    tree: ['.....gg.....', '...gGGGg....', '..gGGGGGg...', '.gGGGGGGGg..', '..gGGGGGg...', '.gGGGGGGGg..', 'gGGGGGGGGGg.', '..gggggggg..', '.....BB.....', '.....BB.....', '............', '............'],
-    pine: ['.....g......', '....gGg.....', '....gGg.....', '...gGGGg....', '...gGGGg....', '..gGGGGGg...', '..gGGGGGg...', '.gGGGGGGGg..', 'ggggggggggg.', '.....B......', '.....B......', '............'],
-    peak: ['............', '.....WW.....', '....WWSS....', '...SSSSSs...', '..SSSSSSss..', '.SSSSSSSsss.', 'SSSSSSSSssss', '............', '............', '............', '............', '............'],
-    snowpeak: ['.....WW.....', '....WWWW....', '...WWWWwS...', '..WWWwSSSs..', '.WWwSSSSsss.', 'WwSSSSSSssss', '............', '............', '............', '............', '............', '............'],
+    /* decoration (outlined in #1b1b1f to match characters & landmarks) */
+    tree: ['....KKKK....', '..KKGGGGKK..', '.KGGLLLLGGK.', 'KGGLGGGGGGGK', '.KGGGGGGGGK.', 'KGGLLLLGGGGK', 'KGGGGGGGGggK', '.KKggggggKK.', '....KBBK....', '....KBBK....', '...KKKKKK...', '............'],
+    pine: ['.....KK.....', '....KGGK....', '...KGLLGK...', '..KGGGGGGK..', '...KGGGGK...', '..KGLLLLGK..', '.KGGGGGGGGK.', 'KGGGGGGGGggK', '.KKKKKKKKKK.', '....KBBK....', '....KKKK....', '............'],
+    peak: ['.....KK.....', '....KWWK....', '...KWWWWK...', '..KWWSSssK..', '.KWSSSSsssK.', 'KSSSSSSssssK', 'KKKKKKKKKKKK', '............', '............', '............', '............', '............'],
+    snowpeak: ['.....KK.....', '....KWWK....', '...KWWWWK...', '..KWWWWWWK..', '.KWWWWwSSsK.', 'KWWwSSSSsssK', 'KKKKKKKKKKKK', '............', '............', '............', '............', '............'],
     /* Underworld scenery (17 Nov 2026) */
     gem: ['............', '............', '.....c......', '....cCc.....', '....cCC.....', '...ccCCC.c..', '...cCCCC.cC.', '...cCCCC.CC.', '..sssssssss.', '............', '............', '............'],
     /* treasure chests (17 Nov): R = the metal bands, recoloured per kind of chest (iron, silver, gold, cursed purple) */
@@ -450,14 +520,14 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     glowcap: ['............', '............', '............', '............', '....HHHH....', '...HCHHCH...', '..HHHHHHHH..', '.....ee.....', '.....ee.....', '....eeee....', '............', '............'],
     ember: ['............', '............', '............', '............', '............', '.....A......', '....AOA.....', '....OEO..A..', '...UUUUU.O..', '............', '............', '............'],
     lift: ['.....SS.....', '.....SS.....', '.NNNNNNNNNN.', '.NYYYYYYYYN.', '.NKUKUKUKUN.', '.NKUKUKUKUN.', '.NKUKUKUKUN.', '.NKUKUKUKUN.', '.NKKKKKKKKN.', '.NNNNNNNNNN.', 'SSSSSSSSSSSS', '............'],
-    rock: ['............', '............', '............', '............', '............', '....ssss....', '...sSSSSs...', '..sSSWSSSs..', '..sSSSSSSs..', '.ssssssssss.', '............', '............'],
+    rock: ['............', '............', '............', '............', '...KKKKKK...', '..KsSSSSsK..', '.KsSSWSSSsK.', '.KsSSSSSSsK.', '..KKKKKKKK..', '............', '............', '............'],
     flower: ['............', '............', '............', '............', '...R....Y...', '..RYR..YOY..', '...R....Y...', '...g..g.g...', '..g.gg.g....', '...gg.gg....', '............', '............'],
     grass: ['............', '............', '............', '............', '............', '............', '..g...g.....', '..g.g.g..g..', '.gg.ggg.gg..', '............', '............', '............'],
     reeds: ['............', '..N.....N...', '..N..N..N...', '..g..N..g...', '..g..g..g...', '.gg..g.gg...', '..g.gg..g...', '..ggg.g.g...', '...gggggg...', '............', '............', '............'],
-    mushroom: ['............', '............', '............', '............', '....RRRR....', '...RWRRWR...', '..RRRRRRRR..', '.....WW.....', '.....WW.....', '....WWWW....', '............', '............'],
+    mushroom: ['............', '............', '............', '...KKKKKK...', '..KRRRRRRK..', '.KRWRRWRRRK.', '..KKKKKKKK..', '....KWWK....', '....KWWK....', '....KKKK....', '............', '............'],
     bubble: ['............', '...L........', '..L.L...L...', '...L...L.L..', '........L...', '....OO......', '...O..O.....', '....OO......', '............', '............', '............', '............'],
-    cactus: ['............', '.....GG.....', '.....GG..G..', '..G..GG..G..', '..G..GG.GG..', '..GG.GGGG...', '...GGGG.....', '.....GG.....', '.....GG.....', '....yyyy....', '............', '............'],
-    house: ['............', '....RRRR....', '...RRRRRR...', '..RRRRRRRR..', '...WWWWWW...', '...WCWWNW...', '...WWWWNW...', '...WWWWWW...', '............', '............', '............', '............'],
+    cactus: ['....KKKK....', '....KGGK.KK.', '.KK.KGGKKGK.', '.KGKKGGGGGK.', '.KGGGGGGGGK.', '..KKKGGKKKK.', '....KGGK....', '....KGGK....', '...KyyyyK...', '....KKKK....', '............', '............'],
+    house: ['....KKKK....', '...KRRRRK...', '..KRRRRRRK..', '.KRRRRRRRRK.', '.KKKKKKKKKK.', '..KWWWWWWK..', '..KWCWWNWK..', '..KWWWWNWK..', '..KKKKKKKK..', '............', '............', '............'],
     wave: ['............', '............', '............', '............', '...cc...cc..', '..c..c.c..c.', '.c....c.....', '............', '............', '............', '............', '............'],
     flask: ['....KKKK....', '....KWWK....', '....KWWK....', '...KWWWWK...', '..KWWWWWWK..', '.KWGGGGGGWK.', '.KGGGLGGGGK.', '.KGGGGGLGGK.', '..KKKKKKKK..', '............', '............', '............'],
     coin: ['............', '....KKKK....', '...KYYYYK...', '..KYYWYYYK..', '..KYWYYYYK..', '..KYYYYYYK..', '..KYYYYYYK..', '...KYYYYK...', '....KKKK....', '............', '............', '............'],

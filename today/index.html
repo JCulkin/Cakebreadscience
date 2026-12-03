@@ -24,11 +24,12 @@ header .sub{font-size:12px;font-weight:700;text-transform:uppercase;letter-spaci
 header #cbs-account{margin-left:auto}
 main{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
 
-/* Zone 1: Greeting + integrated 1-click Revise CTA */
-.hello{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
-.hello-l{display:flex;gap:14px;align-items:center;min-width:0}
-.hello img{width:68px;height:68px;image-rendering:pixelated;background:var(--paper);border:2px solid var(--ink);flex:none}
-.hello h1{font-size:clamp(28px,5vw,38px)}.hello p{color:var(--muted);font-size:14px}
+/* Zone 1: Greeting + integrated 1-click Revise CTA (kept cleanly up & right on desktop) */
+.hello{display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:nowrap;margin-bottom:14px}
+@media(max-width:860px){.hello{flex-wrap:wrap}}
+.hello-l{display:flex;gap:12px;align-items:center;min-width:0;flex:1 1 auto}
+.hello img{width:60px;height:60px;image-rendering:pixelated;background:var(--paper);border:2px solid var(--ink);flex:none}
+.hello h1{font-size:clamp(26px,4vw,34px)}.hello p{color:var(--muted);font-size:13.5px;margin-top:2px}
 .yr{background:#111;color:#fff;border:0;font:700 12px Barlow,Arial;padding:2px 8px;margin-left:6px;cursor:pointer;vertical-align:1px;border-radius:3px}
 .mode-sw{display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;margin-left:8px;vertical-align:1px;background:var(--paper)}
 .mode-sw button{border:0;background:transparent;color:var(--muted);font:700 12px Barlow,Arial,sans-serif;padding:2px 8px;cursor:pointer;line-height:1.25;white-space:nowrap}
@@ -37,10 +38,13 @@ main{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
 .plain-foot{margin:16px 0 4px;padding:10px 14px;background:var(--soft);border:1.5px dashed var(--line);border-radius:4px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
 .plain-foot button{background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;padding:4px 10px;font:700 13px Barlow,Arial,sans-serif;cursor:pointer;color:var(--ink)}
 .plain-foot button:hover{background:#facc15}
-.qgo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#111;color:var(--cream);border:2px solid #111;border-left:6px solid var(--green);padding:8px 12px 8px 14px}
-.qgo-txt b{font:900 16px/1.1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;display:block;color:#facc15;letter-spacing:.3px}
-.qgo-txt span{font-size:13px;color:#d6d3cb}
-.btn{display:inline-block;background:#facc15;color:#111;border:2px solid #111;box-shadow:0 3px 0 #000;padding:6px 14px;font-size:18px;text-decoration:none;cursor:pointer;white-space:nowrap}
+#quickGo{flex:0 1 auto}
+.qgo{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;background:#111;color:var(--cream);border:2px solid #111;border-left:5px solid var(--green);padding:7px 11px 7px 13px}
+@media(max-width:560px){.qgo{flex-wrap:wrap}}
+.qgo-txt{min-width:0}
+.qgo-txt b{font:900 15.5px/1.1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;display:block;color:#facc15;letter-spacing:.3px}
+.qgo-txt span{font-size:12.5px;color:#d6d3cb;display:block;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:inline-block;background:#facc15;color:#111;border:2px solid #111;box-shadow:0 3px 0 #000;padding:5px 12px;font-size:17px;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn:hover{background:#fde047}
 .btn.alt{background:var(--paper)}.btn.alt:hover{background:#fef3c7}
 .btn.green{background:#4ade80}
@@ -55,33 +59,53 @@ main{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
 .pill.done{background:#dcfce7;color:#15803d;border-color:#86efac}
 .pill.cool{background:#e0f2fe;color:#075985;border-color:#7dd3fc}
 
-/* Unified To Do Hub (left: From your teacher · right: Suggested for you) */
-.todo-hub{background:var(--paper);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);margin-bottom:18px;display:grid;grid-template-columns:1.15fr .85fr}
-@media(max-width:860px){.todo-hub{grid-template-columns:1fr}}
-.todo-pane{padding:16px 18px;min-width:0}
-.todo-pane.teach{border-right:2px solid var(--line)}
+/* Full-width To Do card (calm single-column focus on Homework, Upcoming Tests & Daily Flashcards) */
+.todo-hub{background:var(--paper);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);margin-bottom:18px}
+.todo-pane{padding:16px 20px;min-width:0}
 .todo-pane.teach.has-late{box-shadow:inset 7px 0 0 #dc2626}
 .todo-pane.teach.has-open{box-shadow:inset 7px 0 0 #eab308}
 .todo-pane.teach.all-done{box-shadow:inset 7px 0 0 var(--s)}
-.todo-pane.sugg{background:#fbfaf5}
-@media(max-width:860px){.todo-pane.teach{border-right:0;border-bottom:2px solid var(--line)}}
-.pane-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.pane-head h2{font-size:23px;margin:0}
-.subsec{font:900 13px 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:12px 0 4px;padding-top:8px;border-top:2px solid var(--cream);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.subsec:first-of-type{margin-top:4px;padding-top:6px;border-top:1px solid var(--line)}
-.subsec span.sym{font:600 12px Barlow,Arial;text-transform:none;letter-spacing:0}
-.todo-pane .a{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0}
-.todo-pane .a:first-of-type{border-top:0;padding-top:4px}
-.todo-pane .a-info{flex:1 1 220px;min-width:0}
+.pane-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pane-head h2{font-size:25px;margin:0}
+.fc-pill{margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:5px;text-decoration:none;font:700 13px Barlow,Arial,sans-serif;background:var(--soft);color:var(--ink);white-space:nowrap;transition:background .12s}
+.fc-pill:hover{background:#fef3c7}
+.fc-pill.due{background:#fef08a;border-color:#ca8a04;color:#713f12}.fc-pill.due:hover{background:#fde047}
+.fc-pill.ok{background:#dcfce7;border-color:#15803d;color:#15803d}.fc-pill.ok:hover{background:#bbf7d0}
+.todo-group{margin-top:10px;padding:7px 12px 4px;border-radius:6px;border-left:4px solid var(--line);background:var(--soft)}
+.todo-group.hw{border-left-color:#d97706;background:#fffdf6}
+.todo-group.tests{border-left-color:#2563eb;background:#f7faff}
+.subsec{font:900 13.5px 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);margin:0 0 2px;display:flex;align-items:center;gap:6px}
+.todo-group.hw .subsec{color:#92400e}
+.todo-group.tests .subsec{color:#1e40af}
+.todo-pane .a{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;border-top:1px solid #ebe6d9;padding:8px;margin:0 -8px;border-radius:5px;transition:background .12s}
+.todo-pane .a:first-of-type{border-top:0}
+.todo-pane .a:hover,.todo-pane .a:focus-within,.todo-pane .a.open{background:#fff8e6}
+.todo-group.tests .sg-todo-row:hover,.todo-group.tests .sg-todo-row:focus-within,.todo-group.tests .sg-todo-row.open{background:#eef4ff}
+.todo-pane .a-info{flex:1 1 240px;min-width:0}
 .todo-pane .a-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.todo-pane .a-title{font:900 18.5px/1.1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase}
-.todo-pane .a-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:13px;color:var(--muted)}
-.todo-pane .a-meta .bar{flex:0 1 130px;min-width:80px}
-.todo-pane .a-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.todo-pane .a-note{font-size:13px;color:var(--muted);margin-top:3px}
-.todo-pane details.topics{margin-top:5px}.todo-pane details.topics summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--muted);list-style:none}
-.todo-pane details.topics summary::-webkit-details-marker{display:none}.todo-pane details.topics summary::after{content:' ▾'}.todo-pane details.topics[open] summary::after{content:' ▴'}
-.todo-pane .items{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.todo-pane .a-title{font:900 18px/1.1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase}
+.todo-pane .a-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px;font-size:12.5px;color:var(--muted)}
+.todo-pane .a-meta .bar{flex:0 0 92px;height:7px;border-width:1px;border-color:#aaa;border-radius:4px}
+.todo-pane .a-acts{display:flex;flex-wrap:nowrap;gap:5px;align-items:center}
+.todo-pane .a-sec{display:inline-flex;gap:5px;align-items:center;transition:opacity .15s,transform .15s}
+@media(hover:hover){
+  .todo-pane .a-sec{opacity:0;transform:translateX(4px);pointer-events:none}
+  .todo-pane .a:hover .a-sec,.todo-pane .a:focus-within .a-sec,.todo-pane .a.open .a-sec{opacity:1;transform:none;pointer-events:auto}
+  .todo-pane .more-btn{display:none}
+}
+@media(hover:none){
+  .todo-pane .a-sec{display:none}
+  .todo-pane .a.open .a-sec{display:inline-flex}
+}
+.more-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:30px;border:1.5px solid var(--line);background:var(--soft);color:var(--muted);border-radius:4px;font:700 15px/1 Barlow,Arial;cursor:pointer}
+.more-btn:hover{border-color:var(--ink);color:var(--ink)}
+.det-btn{border:0;background:transparent;color:var(--dk);font:700 12px Barlow,Arial,sans-serif;cursor:pointer;padding:0 2px}
+.det-btn:hover{text-decoration:underline}
+.a-extra{flex:1 0 100%;margin-top:4px;padding:7px 10px;background:var(--paper);border:1px solid var(--line);border-radius:4px;font-size:13px}
+.a-extra[hidden]{display:none}
+.a-extra .a-note{font-size:13px;color:#333;margin:0}
+.a-extra .items{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.a-extra .items:first-child{margin-top:0}
 details.done-list{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 details.done-list summary{cursor:pointer;font-size:13px;font-weight:700;color:#15803d;list-style:none}
 details.done-list summary::-webkit-details-marker{display:none}
@@ -90,18 +114,18 @@ details.done-list summary::after{content:' ▾';color:var(--muted)}details.done-
 .done-row:first-of-type{margin-top:5px}
 
 /* Action buttons */
-.ico{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:32px;height:31px;padding:0 9px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700;border-radius:4px;line-height:1;white-space:nowrap}
+.ico{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:30px;height:30px;padding:0 8px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;border-radius:4px;line-height:1;white-space:nowrap}
 .ico:hover{background:#fef3c7}
-.ico.go{background:#facc15;padding:0 12px;font-size:14px}
+.ico.go{background:#facc15;border-width:2px;padding:0 12px;font-size:13.5px}
 .ico.q{background:#111;color:#fff}.ico.q:hover{background:#333}
 
-/* Right pane of To Do: Daily loop + clean target cards (no tiny icon clutter) */
-.dloop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#fff;border:1.5px solid var(--ink);border-radius:4px;margin-bottom:12px}
-.dloop b{font:900 14.5px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;margin-right:2px}
-.dloop a{padding:4px 9px;border:1.5px solid #111;text-decoration:none;color:#111;font-weight:700;font-size:13px;background:#fef3c7;border-radius:4px}
-.dloop a.ok{background:#dcfce7;border-color:#15803d;color:#15803d}
-.sugg-list{display:grid;gap:8px}
-.sitem{background:#fff;border:2px solid var(--ink);border-left:6px solid var(--c,var(--ink));padding:9px 11px;display:flex;flex-direction:column;gap:6px;border-radius:4px}
+/* Suggested for you (nested cleanly inside Your IGCSE progress) */
+.sugg-block{margin-top:14px;padding-top:14px;border-top:2px solid #e3ddcf}
+.sugg-head{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}
+.sugg-head h3{font-size:19px;margin:0}
+.sugg-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:860px){.sugg-list{grid-template-columns:1fr}}
+.sitem{background:var(--soft);border:1.5px solid var(--ink);border-left:5px solid var(--c,var(--ink));padding:10px 12px;display:flex;flex-direction:column;gap:6px;border-radius:4px}
 .sitem-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .sitem .k{font:900 14px 'Barlow Condensed',Arial;padding:2px 7px;color:#fff;text-decoration:none;border-radius:3px}
 .k.B{background:var(--bio)}.k.C{background:var(--chem)}.k.P{background:var(--phys)}
@@ -117,12 +141,10 @@ details.done-list summary::after{content:' ▾';color:var(--muted)}details.done-
 .sitem-acts .sub-lnk{font:700 13px Barlow,Arial;color:#333;text-decoration:none}
 .sitem-acts .sub-lnk:hover{color:#005e22;text-decoration:underline}
 
-/* Zone 2: Full-width Breadventure Land / Cakebread Questing hero banner (matches homepage vibrancy) */
-.quest-hero{position:relative;display:block;min-height:225px;background:#151518 url(/img/questing-banner.webp) 380px center/auto 100% no-repeat;border:3px solid #111;box-shadow:0 5px 0 #111;overflow:hidden;margin-bottom:18px;color:var(--cream)}
+/* Zone 2: Full-width Breadventure Land hero banner */
+.quest-hero{position:relative;display:block;min-height:192px;background:#151518 url(/img/questing-banner.webp) 380px center/auto 100% no-repeat;border:3px solid #111;box-shadow:0 5px 0 #111;overflow:hidden;margin-bottom:18px;color:var(--cream)}
 .quest-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,17,20,1) 0,rgba(17,17,20,1) 380px,rgba(17,17,20,.65) 435px,rgba(17,17,20,.1) 560px)}
-.quest-hero .in{position:relative;z-index:2;max-width:455px;padding:20px 24px;display:flex;flex-direction:column;gap:6px}
-.quest-hero .kick{display:flex;align-items:center;gap:8px;color:#facc15;font:900 14.5px 'Barlow Condensed',sans-serif;letter-spacing:1.8px;text-transform:uppercase}
-.quest-hero .kick img{width:34px;height:34px;image-rendering:pixelated}
+.quest-hero .in{position:relative;z-index:2;max-width:455px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
 .quest-hero h2{font-size:clamp(32px,4.5vw,42px);line-height:.95;color:#eeeae0;margin:0;letter-spacing:-.5px}
 .quest-hero h2 span{color:#00a03a}
 .quest-hero p{color:#d6d3cb;font-size:14.5px;line-height:1.38}
@@ -258,6 +280,7 @@ function paintLessonsRead() {
 }
 if (window.CBSNotesRead) CBSNotesRead.onChange(paintLessonsRead);
 let drawn = false;
+let DAILY_CARDS = { done: false, due: 0 };
 
 const SLOW = new Set();
 const within = (p, ms, label) => new Promise((ok, no) => {
@@ -301,6 +324,7 @@ async function draw() {
   const realFirst = ((u && u.displayName) || '').trim().split(/\s+/)[0];
   const name = plain ? (realFirst || QE.boardName().split(' ')[0]) : QE.boardName().split(' ')[0];
   const missionDone = QE.missionsToday() > 0, cd = QE.cardsToday(), cardsDone = !!(cd && cd.done);
+  DAILY_CARDS = { done: cardsDone, due };
   const pick = QE.picks()[0];
   let face; try { face = PIXEL.portrait(ADV.look(), ADV.eq()); } catch (e) { face = '/img/mascot/head-pixel.png'; }
   const hr = new Date().getHours(), hi = hr < 12 ? 'Morning' : hr < 18 ? 'Afternoon' : 'Evening';
@@ -350,30 +374,18 @@ async function draw() {
 
   $('main').innerHTML = `
     <div class="hello">
-      <div class="hello-l">${plain ? '' : `<img src="${face}" alt="">`}<div><h1>${hi}, ${esc(name)}</h1><p>${plain ? '' : `Level ${s.l} · `}${st.securedP} of ${QE.stats().withQ} IGCSE spec points secured${streakTxt}</p></div></div>
+      <div class="hello-l">${plain ? '' : `<img src="${face}" alt="">`}<div><h1>${hi}, ${esc(name)}</h1><p>${plain ? '' : `Level ${s.l} · `}${st.securedP}/${QE.stats().withQ} secured${streakTxt}</p></div></div>
       <div id="quickGo"></div>
     </div>
 
     <div class="todo-hub" id="todoHub">
-      <div class="todo-pane teach" id="school"><div class="pane-head"><h2>📌 From your teacher</h2></div><p class="small muted">Loading homework &amp; upcoming tests…</p></div>
-      <div class="todo-pane sugg" id="upNextCard">
-        <div class="pane-head"><h2>🎯 Suggested for you</h2></div>
-        <div class="dloop" id="dailyLoop"><b>Today</b>
-          ${plain ? `<a class="${missionDone ? 'ok' : ''}" href="${QZ}practice.html">📝 ${missionDone ? 'Practice ✓' : 'Practice'}</a>`
-            : `<a class="${missionDone ? 'ok' : ''}" href="${Q}adventurer-mission.html">⚔️ ${missionDone ? 'Mission ✓' : 'Mission'}</a>`}
-          <a class="${cardsDone ? 'ok' : ''}" href="/Flashcards/">🃏 ${cardsDone ? 'Cards ✓' : due ? `${due} due` : 'Cards'}</a>
-          ${plain ? '' : `<a class="${landDone ? 'ok' : ''}" href="${Q}adventurer-map.html">🗺️ ${landShort}</a>`}
-        </div>
-        ${top3.length ? `<div class="sugg-list">${top3.map(ptCard).join('')}</div><p class="small" style="margin-top:10px"><a href="/specifications/science.html">See all spec points →</a>${check.length ? ` · <a href="/specifications/${TRK[check[0].k[0]]}.html?f=check">${check.length} “confident” points to prove →</a>` : ''}</p>`
-          : `<p class="small muted">${pick ? `Try <b>${esc(pick.sub.subj)} · ${esc(pick.sub.name)}</b>. ` : ''}Finish a quick ${plain ? 'Practice set' : 'mission, Practice set,'} or Flashcards session and your best next targets will show up here.</p><p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${plain ? QZ + 'practice.html' : Q + 'adventurer-mission.html'}">${plain ? '📝 Start practising →' : '⚔️ Start a mission →'}</a><a class="btn alt" href="/Flashcards/">🃏 Flashcards →</a></p>`}
-      </div>
+      <div class="todo-pane teach" id="school"><div class="pane-head"><h2>📌 To do</h2></div><p class="small muted">Loading homework &amp; upcoming tests…</p></div>
     </div>
 
     ${plain ? '' : `<section class="quest-hero" id="questHero" aria-label="Breadventure Land">
       <div class="in">
-        <div class="kick"><img src="/img/mascot/head-pixel-hd.webp" alt="">Live Revision Adventure</div>
         <h2>Breadventure <span>Land</span></h2>
-        <p>Turn IGCSE revision into real power: secure spec points across two days to level up your pixel adventurer and team up on midnight bosses.</p>
+        <p>Explore the fog, raid dungeons and camp at midnight bosses with your class — every right answer powers up your adventurer and helps free the Professor.</p>
         <div class="qstats">
           <span class="qpill hot">Level ${s.l}</span>
           <span class="qpill">🗺️ ${esc(landShort)}</span>
@@ -398,6 +410,13 @@ async function draw() {
           <div class="strip">${days.map(d => `<i class="${did(d) ? 'y' : ''}" title="${d}"></i>`).join('')}</div>
         </div>
       </div>
+      <div class="sugg-block" id="upNextCard">
+        <div class="sugg-head">
+          <h3>🎯 Suggested for you</h3>
+        </div>
+        ${top3.length ? `<div class="sugg-list">${top3.map(ptCard).join('')}</div>${check.length ? `<p class="small" style="margin-top:8px"><a href="/specifications/${TRK[check[0].k[0]]}.html?f=check">${check.length} “confident” points to prove →</a></p>` : ''}`
+          : `<p class="small muted">${pick ? `Try <b>${esc(pick.sub.subj)} · ${esc(pick.sub.name)}</b>. ` : ''}Finish a quick ${plain ? 'Practice set' : 'mission, Practice set,'} or Flashcards session and your best next targets will show up here.</p>`}
+      </div>
       <div id="covered"></div>
     </section>
 
@@ -408,11 +427,10 @@ async function draw() {
         <a class="dtile" href="/Flashcards/"><img class="ic" src="/img/icons/res-flashcards.svg" alt=""><span><b>Flashcards</b><small>Spaced recall &amp; examiner key words</small></span></a>
         <a class="dtile" href="${QZ}practice.html"><img class="ic" src="/img/icons/res-practice.svg" alt=""><span><b>Practice Questions</b><small>Multiple-choice &amp; diagram drills, instant marking</small></span></a>
         <a class="dtile" href="/specifications/science.html"><img class="ic" src="/img/icons/res-tracker.svg" alt=""><span><b>Spec Trackers</b><small>Check every IGCSE spec point</small></span></a>
-        <a class="dtile" href="/printables/booklets/"><img class="ic" src="/img/icons/res-booklets.svg" alt=""><span><b>Exam Booklets</b><small>Written exam answers, 6-markers &amp; mark schemes</small></span></a>
+        <a class="dtile" href="/printables/"><img class="ic" src="/img/icons/res-booklets.svg" alt=""><span><b>Worksheets &amp; Booklets</b><small>Topic worksheets, exam booklets &amp; mark schemes</small></span></a>
         <a class="dtile" href="/?dir=1#interactives"><img class="ic" src="/img/icons/game-cell.svg" alt=""><span><b>Science Games</b><small>Cells, Elements, Typing &amp; more</small></span></a>
       </div>
       <div class="dock-foot">
-        <a href="/printables/worksheets/science.html">Printable worksheets</a>
         <a href="/interactive/physics-long-answer/">Physics 6-markers</a>
         <a href="/interactive/physics-equations/">Physics equations</a>
         <a href="/leaderboards/">Leaderboards</a>
@@ -502,7 +520,7 @@ async function drawSchool() {
   ]);
 
   if (!SCHOOL) {
-    box.innerHTML = `<div class="card"><h2>📌 From your teacher</h2><p class="small">Couldn't load the work your teacher set just now. Try reloading the page; if it still doesn't come, tell your teacher.</p></div>`;
+    box.innerHTML = `<div class="card"><h2>📌 To do</h2><p class="small">Couldn't load the work your teacher set just now. Try reloading the page; if it still doesn't come, tell your teacher.</p></div>`;
     slowNote(); return;
   }
 
@@ -517,6 +535,13 @@ async function drawSchool() {
 
   const openItems = [], doneItems = [];
   let hasLate = false, hasPractiseOpen = false, firstAction = null;
+  const detCtrl = (hasNote, nTopics) => {
+    if (!hasNote && nTopics <= 1) return '';
+    const lbl = hasNote && nTopics > 1 ? `Details & ${nTopics} topics` : hasNote ? 'Note' : `${nTopics} topics`;
+    return `<button type="button" class="det-btn" aria-expanded="false">${lbl} ▾</button>`;
+  };
+  const extraBox = (note, chipsHtml) => (note || chipsHtml)
+    ? `<div class="a-extra" hidden>${note ? `<p class="a-note">${esc(note)}</p>` : ''}${chipsHtml ? `<div class="items">${chipsHtml}</div>` : ''}</div>` : '';
   set.forEach(a => {
     const encHw = encodeURIComponent(a.id), encT = encodeURIComponent(a.title || 'Homework');
     if (S.isTest(a)) {
@@ -530,10 +555,9 @@ async function drawSchool() {
       if (!firstAction) firstAction = { url, label: `Homework test: ${a.title || 'Test'}${late ? ' (overdue)' : ''}`, cta: r.state === 'started' ? '▶ Carry on test →' : '▶ Start test →' };
       const pct = r.n ? Math.round(r.answered / r.n * 100) : 0;
       openItems.push(`<div class="a"><div class="a-info">
-        <div class="a-top"><span class="a-title">📋 ${esc(a.title || 'Test')}</span>${late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}<span class="pill">Test</span></div>
-        ${a.note ? `<p class="a-note">${esc(a.note)}</p>` : ''}
-        <div class="a-meta">${r.state === 'started' ? `<div class="bar"><i style="width:${pct}%;background:var(--l)"></i></div><span>${r.answered}/${r.n} answered</span>` : `<span>${r.n} questions · one go</span>`}</div>
-      </div><div class="a-acts"><a class="ico go" href="${url}">▶ ${r.state === 'started' ? 'Carry on' : 'Start test'}</a></div></div>`);
+        <div class="a-top"><span class="a-title">${esc(a.title || 'Test')}</span>${late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}<span class="pill">Test</span></div>
+        <div class="a-meta">${r.state === 'started' ? `<div class="bar"><i style="width:${pct}%;background:var(--l)"></i></div><span>${r.answered}/${r.n} answered</span>` : `<span>${r.n} Qs · one go</span>`}${detCtrl(!!a.note, 0)}</div>
+      </div><div class="a-acts"><a class="ico go" href="${url}">▶ ${r.state === 'started' ? 'Carry on' : 'Start test'}</a></div>${extraBox(a.note, '')}</div>`);
     } else if (S.isSpaced(a)) {
       const r = S.spacedOf(udoc, a, today), late = !!(a.due && a.due < today && r.state !== 'done');
       if (r.state === 'done') {
@@ -554,16 +578,20 @@ async function drawSchool() {
           ? { url: practUrl, label: `Homework: ${a.title || 'Practice'} (Day ${r.daysDone + 1}/${r.daysNeed} · ${r.qPerDay} Qs)`, cta: `📝 Start Day ${r.daysDone + 1} →` }
           : { url: questUrl, label: `Homework: ${a.title || 'Mission'} (Day ${r.daysDone + 1}/${r.daysNeed} · ${r.qPerDay} Qs)`, cta: `⚔️ Start Day ${r.daysDone + 1} →` };
       }
+      const secBtns = validItems.length ? (r.doneToday
+        ? (hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards" aria-label="Flashcards">🃏</a>` : '')
+        : (plain
+          ? (hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : '')
+          : `<a class="ico" href="${practUrl}" title="Do today's mission in Practice (no game)" aria-label="Practice">📝</a>${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : ''}`)) : '';
+      const priBtn = validItems.length ? (r.doneToday
+        ? `<a class="ico" href="${practUrl}" title="Extra practice">📝 Extra</a>`
+        : (plain
+          ? `<a class="ico go" href="${practUrl}" title="Do today's questions in Practice">📝 Day ${r.daysDone + 1}</a>`
+          : `<a class="ico go" href="${questUrl}" title="Do today's mission in Breadventure Land">⚔️ Day ${r.daysDone + 1}</a>`)) : '';
       openItems.push(`<div class="a"><div class="a-info">
-        <div class="a-top"><span class="a-title">🎯 ${esc(a.title || 'Homework')}</span>${r.doneToday ? `<span class="pill cool">Day ${r.daysDone}/${r.daysNeed} done today ✓</span>` : late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}</div>
-        ${a.note ? `<p class="a-note">${esc(a.note)}</p>` : ''}
-        <div class="a-meta"><div class="bar" title="${r.daysDone} of ${r.daysNeed} days done"><i style="width:${r.daysDone / r.daysNeed * 100}%;background:${r.doneToday ? 'var(--s)' : 'var(--l)'}"></i></div><span>${r.doneToday ? `Come back another day for Day ${r.daysDone + 1}` : `<b>Day ${r.daysDone + 1} of ${r.daysNeed}</b> · 1 set (${r.qPerDay} Qs)`}</span></div>
-      </div><div class="a-acts">
-        ${validItems.length ? (r.doneToday ? `<a class="ico" href="${practUrl}" title="Extra practice">📝 Extra</a>${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards" aria-label="Flashcards">🃏</a>` : ''}`
-          : (plain
-            ? `<a class="ico go" href="${practUrl}" title="Do today's questions in Practice">📝 Day ${r.daysDone + 1}</a>${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : ''}`
-            : `<a class="ico go" href="${questUrl}" title="Do today's mission in Breadventure Land">⚔️ Day ${r.daysDone + 1}</a><a class="ico" href="${practUrl}" title="Do today's mission in Practice (no game)" aria-label="Practice">📝</a>${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : ''}`)) : ''}
-      </div></div>`);
+        <div class="a-top"><span class="a-title">${esc(a.title || 'Homework')}</span>${r.doneToday ? `<span class="pill cool">Day ${r.daysDone}/${r.daysNeed} done today ✓</span>` : late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}</div>
+        <div class="a-meta"><div class="bar" title="${r.daysDone} of ${r.daysNeed} days done"><i style="width:${r.daysDone / r.daysNeed * 100}%;background:${r.doneToday ? 'var(--s)' : 'var(--l)'}"></i></div><span>${r.doneToday ? `Back tomorrow for Day ${r.daysDone + 1}` : `<b>Day ${r.daysDone + 1}/${r.daysNeed}</b> · ${r.qPerDay} Qs`}</span>${detCtrl(!!a.note, 0)}</div>
+      </div><div class="a-acts">${secBtns ? `<span class="a-sec">${secBtns}</span><button type="button" class="more-btn" aria-label="More options" title="More options">⋯</button>` : ''}${priBtn}</div>${extraBox(a.note, '')}</div>`);
     } else {
       const p = S.progress(prog, a), late = !!(a.due && a.due < today && !p.done);
       if (p.done) {
@@ -583,15 +611,13 @@ async function drawSchool() {
       if (validItems.length && !firstAction) {
         firstAction = { url: practUrl, label: `Homework: ${a.title || 'Work set'} (${p.got}/${p.target} right)`, cta: '📝 Continue →' };
       }
-      const topicDrop = validItems.length > 1 ? `<details class="topics"><summary>Pick a topic (${validItems.length})</summary><div class="items">${validItems.map(k => chip(k, a.id)).join('')}</div></details>` : '';
+      const secBtns = validItems.length
+        ? `${plain ? '' : `<a class="ico q" href="${questUrl}" title="Revise in Breadventure Land (counts towards homework)" aria-label="Breadventure Land">⚔️</a>`}${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : ''}` : '';
+      const chipsHtml = validItems.length > 1 ? validItems.map(k => chip(k, a.id)).join('') : '';
       openItems.push(`<div class="a"><div class="a-info">
-        <div class="a-top"><span class="a-title">🎯 ${esc(a.title || 'Work set')}</span>${late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}</div>
-        ${a.note ? `<p class="a-note">${esc(a.note)}</p>` : ''}
-        <div class="a-meta"><div class="bar" title="${p.got} of ${p.target} right"><i style="width:${p.got / p.target * 100}%;background:var(--l)"></i></div><span><b>${p.got}/${p.target}</b> right</span></div>
-        ${topicDrop}
-      </div><div class="a-acts">
-        ${validItems.length ? `<a class="ico go" href="${practUrl}" title="Practise questions for this homework">📝 Practise</a>${plain ? '' : `<a class="ico q" href="${questUrl}" title="Revise in Breadventure Land (counts towards homework)" aria-label="Breadventure Land">⚔️</a>`}${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : ''}` : ''}
-      </div></div>`);
+        <div class="a-top"><span class="a-title">${esc(a.title || 'Work set')}</span>${late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}</div>
+        <div class="a-meta"><div class="bar" title="${p.got} of ${p.target} right"><i style="width:${p.got / p.target * 100}%;background:var(--l)"></i></div><span><b>${p.got}/${p.target}</b> right</span>${detCtrl(!!a.note, validItems.length)}</div>
+      </div><div class="a-acts">${secBtns ? `<span class="a-sec">${secBtns}</span><button type="button" class="more-btn" aria-label="More options" title="More options">⋯</button>` : ''}${validItems.length ? `<a class="ico go" href="${practUrl}" title="Practise questions for this homework">📝 Practise</a>` : ''}</div>${extraBox(a.note, chipsHtml)}</div>`);
     }
   });
 
@@ -616,7 +642,7 @@ async function drawSchool() {
   }
   const qg = $('quickGo');
   if (qg && firstAction && y) {
-    qg.innerHTML = `<div class="qgo"><div class="qgo-txt"><b>⚡ Don't know what to do?</b><span>${esc(firstAction.label)}</span></div><a class="btn" href="${firstAction.url}">${firstAction.cta}</a></div>`;
+    qg.innerHTML = `<div class="qgo"><div class="qgo-txt"><b>⚡ Not sure what to do?</b><span>${esc(firstAction.label)}</span></div><a class="btn" href="${firstAction.url}">${firstAction.cta}</a></div>`;
     if (new URLSearchParams(location.search).get('go') === '1') {
       try { history.replaceState(null, '', '/today/'); } catch (e) {}
       location.href = firstAction.url;
@@ -639,14 +665,33 @@ async function drawSchool() {
     openItems.length ? `<span class="pill ${hasLate ? 'late' : 'open'}">${openItems.length} to do</span>` : (doneItems.length ? '<span class="pill done">All caught up ✓</span>' : ''),
     mineGuides.length ? `<span class="pill open">${mineGuides.length} upcoming test${mineGuides.length > 1 ? 's' : ''}</span>` : ''
   ].filter(Boolean).join('');
+  const fcPill = `<a class="fc-pill ${DAILY_CARDS.done ? 'ok' : DAILY_CARDS.due ? 'due' : ''}" href="/Flashcards/" title="${DAILY_CARDS.done ? 'Daily flashcards completed' : DAILY_CARDS.due ? `${DAILY_CARDS.due} flashcards due for review` : 'Open Flashcards'}">🃏 ${DAILY_CARDS.done ? 'Flashcards ✓' : DAILY_CARDS.due ? `${DAILY_CARDS.due} due` : 'Flashcards'}</a>`;
 
   box.innerHTML = `<div id="teacherCard">
-    <div class="pane-head"><h2>📌 From your teacher</h2>${pills}</div>
+    <div class="pane-head"><h2>📌 To do</h2>${pills}${fcPill}</div>
     ${noYear}${staleNote}
-    ${openItems.length ? `<div class="subsec"><span>Homework to do</span>${hasPractiseOpen ? `<span class="sym">📝 Practice${plain ? '' : ' · ⚔️ Quest'} · 🃏 Cards</span>` : ''}</div>${openItems.join('')}` : (!testsHtml && y ? `<p class="small muted" style="margin:6px 0">No open homework right now — pick something from <b>Suggested for you</b>${plain ? ' or open Practice Questions below.' : ' or jump into Breadventure Land below.'}</p>` : '')}
-    ${testsHtml ? `<div class="subsec"><span>📅 Upcoming tests</span><span class="sym">📄 Guide · 📝 Practice${plain ? '' : ' · ⚔️ Quest'} · 🃏 Cards</span></div>${testsHtml}` : ''}
+    ${openItems.length ? `<div class="todo-group hw"><div class="subsec"><span>📝 Homework</span></div>${openItems.join('')}</div>` : (!testsHtml && y ? `<p class="small muted" style="margin:6px 0">No open homework right now — pick a target in <a href="#upNextCard"><b>Suggested for you</b></a>${plain ? ' or open Practice Questions below.' : ' or jump into Breadventure Land below.'}</p>` : '')}
+    ${testsHtml ? `<div class="todo-group tests"><div class="subsec"><span>📅 Upcoming tests</span></div>${testsHtml}</div>` : ''}
     ${doneBlock}
   </div>`;
+  box.onclick = e => {
+    const db = e.target.closest('.det-btn');
+    if (db) {
+      const row = db.closest('.a'), ex = row && row.querySelector('.a-extra');
+      if (ex) {
+        const open = ex.hidden;
+        ex.hidden = !open;
+        db.setAttribute('aria-expanded', open ? 'true' : 'false');
+        db.textContent = db.textContent.replace(/[▾▴]/, open ? '▴' : '▾');
+      }
+      return;
+    }
+    const mb = e.target.closest('.more-btn');
+    if (mb) {
+      const row = mb.closest('.a, .sg-todo-row');
+      if (row) row.classList.toggle('open');
+    }
+  };
 
   /* Compact "Covered in class" tucked at bottom of Progress card (closed by default; full topics collapse into clickable boxes) */
   const cv = $('covered');

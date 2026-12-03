@@ -154,14 +154,27 @@
 .sg-btn.q{background:#111;color:#fff}
 .sg-btn.f{background:#fff;color:#111}
 .sg-btn.l{background:#e8f5e9;color:#005e22;border-color:#005e22}
-.sg-prog{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:5px 0 0}.sg-bar{flex:0 1 160px;min-width:90px;height:10px;border:1.5px solid #111;background:#ece7da;display:flex;overflow:hidden}.sg-bar i{display:block;height:100%}.sg-bar .s{background:#16a34a}.sg-bar .l{background:#facc15}.sg-btn.sm{font-size:13px;padding:2px 9px}
-.sg-todo-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border-top:1px solid #e3ddcf;padding:9px 0}.sg-todo-row:first-of-type{border-top:0;padding-top:4px}
+.sg-prog{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:3px 0 0}.sg-bar{flex:0 0 92px;height:7px;border:1px solid #aaa;border-radius:4px;background:#ece7da;display:flex;overflow:hidden}.sg-bar i{display:block;height:100%}.sg-bar .s{background:#16a34a}.sg-bar .l{background:#facc15}.sg-btn.sm{font-size:13px;padding:2px 9px}
+.sg-todo-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;border-top:1px solid #ebe6d9;padding:8px;margin:0 -8px;border-radius:5px;transition:background .12s}.sg-todo-row:first-of-type{border-top:0}
+.sg-todo-row:hover,.sg-todo-row:focus-within,.sg-todo-row.open{background:#faf8f2}
 .sg-todo-info{flex:1 1 240px;min-width:0}
 .sg-todo-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sg-todo-title{font:900 18px/1.1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase;color:#111;text-decoration:none}
+.sg-todo-title:hover{color:#005e22;text-decoration:underline}
 .sg-todo-date{font:700 11.5px Barlow,Arial;padding:2px 7px;border-radius:4px;background:#f6f4ee;border:1px solid #d8d3c4;color:#555;white-space:nowrap}
 .sg-todo-date.soon{background:#fef08a;border-color:#eab308;color:#713f12}
-.sg-todo-acts{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.sg-todo-acts .sg-btn{padding:4px 9px;font-size:13.5px}
+.sg-todo-acts{display:flex;flex-wrap:nowrap;gap:5px;align-items:center}
+.sg-todo-acts .sg-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 9px;font-size:13px;border-width:1.5px;white-space:nowrap}
+.sg-todo-acts .sg-btn.go{border-width:2px;padding:0 12px;font-size:13.5px}
+.sg-sec{display:inline-flex;gap:5px;align-items:center;transition:opacity .15s,transform .15s}
+@media(hover:hover){
+  .sg-sec{opacity:0;transform:translateX(4px);pointer-events:none}
+  .sg-todo-row:hover .sg-sec,.sg-todo-row:focus-within .sg-sec,.sg-todo-row.open .sg-sec{opacity:1;transform:none;pointer-events:auto}
+}
+@media(hover:none){
+  .sg-sec{display:none}
+  .sg-todo-row.open .sg-sec{display:inline-flex}
+}
 .sg-todo-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
 .sg-todo-head h2{margin:0}
 @media print{.sg-rev{display:none}.sg{font-size:12px}.sg h1{font-size:28px}@page{size:A4;margin:12mm}}`;
@@ -201,8 +214,10 @@
       const when = g.date ? `${fmtShort(g.date)}${d > 1 ? ` · ${d}d` : d === 1 ? ' · tomorrow' : d === 0 ? ' · today' : ''}` : '';
       const bar = pr ? `<div class="sg-prog"><div class="sg-bar" title="${pr.sec} secured, ${pr.started} started, ${pr.n - pr.sec - pr.started} not started"><i class="s" style="width:${pr.sec / pr.n * 100}%"></i><i class="l" style="width:${pr.started / pr.n * 100}%"></i></div>
         <span class="small muted"><b>${pr.sec}/${pr.n}</b> secured${pr.sec === pr.n ? ' ✓' : ''}</span></div>` : '';
-      return `<div class="sg-todo-row"><div class="sg-todo-info"><div class="sg-todo-top"><b style="font-size:16px">${esc(g.title || 'Test')}</b>${when ? `<span class="sg-todo-date${d !== null && d <= 3 ? ' soon' : ''}">${esc(when)}</span>` : ''}</div>${bar}</div>
-        <div class="sg-todo-acts"><a class="sg-btn f" href="/guide/?id=${encodeURIComponent(g.id)}" title="Study guide — what's in this test">📄 Guide</a><a class="sg-btn" href="${reviseUrl('plain', k, g.title)}" title="Practise ${N} revision questions on these points">📝 Practice</a>${plain ? '' : `<a class="sg-btn q" href="${reviseUrl('quest', k, g.title)}" title="Revise these points in Breadventure Land">⚔️ Quest</a>`}${hasCards ? `<a class="sg-btn f" href="${flashcardsUrl(k, g.title)}" title="Flashcards on these points">🃏 Cards</a>` : ''}</div></div>`; }).join('');
+      const guideUrl = `/guide/?id=${encodeURIComponent(g.id)}`;
+      const sec = `<a class="sg-btn f" href="${guideUrl}" title="Study guide — what's in this test">📄 Guide</a>${plain ? '' : `<a class="sg-btn q" href="${reviseUrl('quest', k, g.title)}" title="Revise these points in Breadventure Land" aria-label="Quest">⚔️</a>`}${hasCards ? `<a class="sg-btn f" href="${flashcardsUrl(k, g.title)}" title="Flashcards on these points" aria-label="Flashcards">🃏</a>` : ''}`;
+      return `<div class="sg-todo-row"><div class="sg-todo-info"><div class="sg-todo-top"><a class="sg-todo-title" href="${guideUrl}" title="Open study guide">${esc(g.title || 'Test')}</a>${when ? `<span class="sg-todo-date${d !== null && d <= 3 ? ' soon' : ''}">${esc(when)}</span>` : ''}</div>${bar}</div>
+        <div class="sg-todo-acts"><span class="sg-sec">${sec}</span><button type="button" class="more-btn" aria-label="More options" title="More options">⋯</button><a class="sg-btn go" href="${reviseUrl('plain', k, g.title)}" title="Practise ${N} revision questions on these points">📝 Practice</a></div></div>`; }).join('');
   }
   /* To do: "Upcoming tests" (user, 23 Nov + decluttered 27 Nov; supports inline mode inside unified From your teacher box).
      pre = the guides already loaded (To do keeps them for 30 s so progress can redraw without another read) */

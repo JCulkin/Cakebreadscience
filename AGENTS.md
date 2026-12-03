@@ -48,7 +48,7 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
 - Don't commit as `Claude <noreply@anthropic.com>` (reserved for Claude).
 - **Changelog:** add one plain-English bullet under `## [Unreleased]` (`#### Added` / `Changed` / `Fixed`) in `admin/VERSION_HISTORY.md` (read top ~40 lines only). On rebase conflict, keep both sides.
 - **Generated files:** after changing questions, flashcards, lessons, worksheets, booklets, long answers or equations, run `node tools/spec/build_index.js` and commit `js/spec-index.js` / `js/lesson-slides.js` / `admin/worksheets.json` only when changed (builders skip date-only rewrites automatically). On conflict in `js/spec-index.js`, rerun the builder.
-- **Live staging preview URL (ALWAYS use this — never reuse an older PR number from chat history):** `https://deploy-preview-9--cakebreadscience.netlify.app` (**PR #9** is open; PR #8 is closed/stale). Check this line after every release.
+- **Live staging preview URL (ALWAYS use this — never reuse an older PR number from chat history):** `https://deploy-preview-10--cakebreadscience.netlify.app` (**PR #10** once opened; PR #9 was merged in v6.1.0 and is closed/stale). Check this line after every release.
 - **Hand-editing generated HTML** (worksheets, most lesson drafts, item sprites — built by private Claude workspaces): say *"hand-edited HTML"* in the commit message and changelog so builders don't silently overwrite it.
 
 ## New pages & review lifecycle

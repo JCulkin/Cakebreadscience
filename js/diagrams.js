@@ -1835,14 +1835,355 @@ const DG = (() => {
       x: `Tube ${want.id} turned ${want.lbl.toLowerCase()} with ${want.reagent}, indicating ${want.pos} is present.` };
   };
 
+  /* ---------- Leaf starch test: variegated leaf + foil strip (B2.23) ---------- */
+  M.starchleaf = r => {
+    const W = 440, H = 225;
+    const labs = sh(['P', 'Q', 'R', 'S'], r);
+    // labs[0]=green lit, labs[1]=white lit, labs[2]=green covered by foil, labs[3]=white covered by foil
+    let g = T(220, 20, 'Destarched variegated leaf after 6 hours in bright light', { size: 13, w: 700 });
+    g += `<defs><pattern id="dotsG" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#166534"/></pattern></defs>`;
+    // Outer white variegated margin
+    g += `<ellipse cx="185" cy="122" rx="135" ry="72" fill="#fafaf9" stroke="${INK}" stroke-width="2.2"/>`;
+    // Inner green chlorophyll centre (stippled + tinted for greyscale print clarity)
+    g += `<ellipse cx="185" cy="122" rx="92" ry="44" fill="#bbf7d0" stroke="#166534" stroke-width="1.5"/>`;
+    g += `<ellipse cx="185" cy="122" rx="92" ry="44" fill="url(#dotsG)"/>`;
+    // Midrib
+    g += `<line x1="35" y1="122" x2="320" y2="122" stroke="#166534" stroke-width="1.8"/>`;
+    // Black foil strip across middle-right
+    g += `<rect x="195" y="44" width="54" height="156" fill="#27272a" stroke="${INK}" stroke-width="2"/>`;
+    g += T(222, 38, 'Black foil strip', { size: 11, w: 700 });
+    // Callout badges for the 4 regions
+    const badge = (x, y, s, dark) => `<circle cx="${x}" cy="${y}" r="11" fill="${dark ? '#fff' : '#111'}" stroke="${INK}" stroke-width="1.5"/>` + T(x, y + 4, s, { size: 12, w: 700, fill: dark ? '#111' : '#fff' });
+    g += badge(135, 108, labs[0], false); // green uncovered
+    g += badge(120, 64, labs[1], false);  // white uncovered
+    g += badge(222, 108, labs[2], true);  // green under foil
+    g += badge(222, 64, labs[3], true);   // white under foil
+    // Key on right
+    g += `<rect x="336" y="74" width="16" height="14" fill="#bbf7d0" stroke="#166534"/><rect x="336" y="74" width="16" height="14" fill="url(#dotsG)"/>` + T(358, 85, 'Green (chlorophyll)', { size: 10, a: 'start' });
+    g += `<rect x="336" y="98" width="16" height="14" fill="#fafaf9" stroke="${INK}"/>` + T(358, 109, 'White edge (no chlorophyll)', { size: 10, a: 'start' });
+    g += `<rect x="336" y="122" width="16" height="14" fill="#27272a" stroke="${INK}"/>` + T(358, 133, 'Foil (blocks light)', { size: 10, a: 'start' });
+    g += T(220, 214, 'Not to scale', { size: 10, fill: '#555' });
+    const svg = wrap(W, H, g);
+    const mode = r.hard ? 2 : r.int(0, 1);
+    if (mode === 0) return { title: 'Leaf starch investigation', spec: 'B2.23', kind: 'diagram', svg,
+      q: 'After decolourising in ethanol, iodine solution is added. Which labelled region turns blue-black?',
+      o: [labs[0], labs[1], labs[2], labs[3]],
+      x: `Only region ${labs[0]} has both chlorophyll (green centre) and light (uncovered), so it photosynthesises and makes starch.` };
+    if (mode === 1) return { title: 'Leaf starch investigation', spec: 'B2.23', kind: 'diagram', svg,
+      q: 'Why is the leaf heated in ethanol inside a hot water bath before adding iodine solution?',
+      o: ['To remove green chlorophyll safely without igniting flammable ethanol', 'To soften the waxy cuticle so starch can diffuse out into the water', 'To denature leaf enzymes after boiling in ethanol over a naked flame', 'To bleach starch grains white so iodine turns from blue-black to orange'],
+      x: 'Hot ethanol extracts green chlorophyll so the iodine colour change shows clearly; a water bath is essential because ethanol vapour is highly flammable.' };
+    return { title: 'Leaf starch investigation', spec: 'B2.23', kind: 'diagram', svg,
+      q: 'Which pair of regions should be compared to prove that chlorophyll is needed for starch production?',
+      o: [`${labs[0]} and ${labs[1]}`, `${labs[0]} and ${labs[2]}`, `${labs[1]} and ${labs[3]}`, `${labs[2]} and ${labs[3]}`],
+      x: `Regions ${labs[0]} (green) and ${labs[1]} (white) both received bright light, so only the presence of chlorophyll differs between them.` };
+  };
+
+  /* ---------- Seed germination conditions: 4 tubes (B3.5) ---------- */
+  M.germinate = r => {
+    const W = 450, H = 240;
+    const conds = [
+      { key: 'ok', top: 'Open to air', mid: 'Wet cotton wool', temp: '20 °C', oil: false, dry: false },
+      { key: 'dry', top: 'Open to air', mid: 'Dry cotton wool', temp: '20 °C', oil: false, dry: true },
+      { key: 'noO2', top: 'Oil layer', mid: 'Boiled cooled water', temp: '20 °C', oil: true, dry: false },
+      { key: 'cold', top: 'Open to air', mid: 'Wet cotton wool', temp: '4 °C (fridge)', oil: false, dry: false }
+    ];
+    const order = sh(conds, r), ids = ['A', 'B', 'C', 'D'];
+    order.forEach((c, i) => { c.id = ids[i]; });
+    let g = T(225, 20, 'Investigating the conditions needed for seed germination', { size: 13, w: 700 });
+    order.forEach((c, i) => {
+      const cx = 62 + i * 108, ty = 48, tw = 40, th = 112;
+      g += T(cx, ty - 8, `Tube ${c.id}`, { size: 13, w: 700 });
+      g += `<path d="M${cx - tw / 2} ${ty}V${ty + th - 18}A20 20 0 0 0 ${cx + tw / 2} ${ty + th - 18}V${ty}" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+      if (c.oil) {
+        g += `<rect x="${cx - tw / 2 + 2}" y="${ty + 46}" width="${tw - 4}" height="46" fill="#dbeafe"/>`;
+        g += `<rect x="${cx - tw / 2 + 2}" y="${ty + 36}" width="${tw - 4}" height="10" fill="#fde047" stroke="${INK}" stroke-width="1"/>`;
+        g += T(cx, ty + 31, 'Oil layer', { size: 9.5, w: 700 });
+      }
+      // Cotton wool / base + 3 seeds
+      g += `<ellipse cx="${cx}" cy="${ty + th - 16}" rx="16" ry="10" fill="${c.dry ? '#f5f5f4' : '#bfdbfe'}" stroke="#555" stroke-dasharray="${c.dry ? '3 2' : 'none'}"/>`;
+      [-8, 0, 8].forEach(dx => { g += `<ellipse cx="${cx + dx}" cy="${ty + th - 22}" rx="3.5" ry="2.5" fill="#78350f"/>`; });
+      g += T(cx, ty + th + 15, c.mid, { size: 9.5, w: 600 });
+      g += T(cx, ty + th + 29, c.temp, { size: 10, w: 700 });
+    });
+    const svg = wrap(W, H, g);
+    const okT = order.find(c => c.key === 'ok'), oilT = order.find(c => c.key === 'noO2'), coldT = order.find(c => c.key === 'cold'), dryT = order.find(c => c.key === 'dry');
+    const mode = r.hard ? 2 : r.int(0, 1);
+    if (mode === 0) return { title: 'Seed germination tubes', spec: 'B3.5', kind: 'diagram', svg,
+      q: 'In which tube will the seeds germinate?',
+      o: [`Tube ${okT.id}`, ...order.filter(c => c.id !== okT.id).map(c => `Tube ${c.id}`)],
+      x: `Seeds need water, oxygen and warmth (WOW). Only Tube ${okT.id} has wet cotton wool, oxygen from the air and a warm 20 °C temperature.` };
+    if (mode === 1) return { title: 'Seed germination tubes', spec: 'B3.5', kind: 'diagram', svg,
+      q: `Why is a layer of oil placed on top of the boiled cooled water in Tube ${oilT.id}?`,
+      o: ['To stop oxygen from the air dissolving back into the boiled water', 'To trap thermal energy so the seeds stay at exactly 20 °C', 'To provide lipid food reserves for the germinating embryos', 'To stop water evaporating from the surface of the test tube'],
+      x: 'Boiling drives dissolved oxygen out of the water, and the floating oil layer prevents atmospheric oxygen re-entering.' };
+    return { title: 'Seed germination tubes', spec: 'B3.5', kind: 'diagram', svg,
+      q: 'Which two tubes should be compared to investigate whether a warm temperature is required for germination?',
+      o: [`Tube ${okT.id} and Tube ${coldT.id}`, `Tube ${okT.id} and Tube ${dryT.id}`, `Tube ${oilT.id} and Tube ${coldT.id}`, `Tube ${dryT.id} and Tube ${coldT.id}`],
+      x: `Tubes ${okT.id} and ${coldT.id} both have water and oxygen; only temperature differs (20 °C vs 4 °C), making it a valid comparison.` };
+  };
+
+  /* ---------- Salt preparation sequence: CuO + H2SO4 -> CuSO4.5H2O (C2.39 / C2.42) ---------- */
+  M.saltprep = r => {
+    const W = 450, H = 210;
+    const stages = [
+      ['Stage 1', 'Warm acid +', 'excess CuO'],
+      ['Stage 2', 'Filter off', 'unreacted CuO'],
+      ['Stage 3', 'Heat filtrate on', 'water bath & cool'],
+      ['Stage 4', 'Filter crystals &', 'pat dry on paper']
+    ];
+    let g = T(225, 20, 'Preparing pure, dry hydrated copper(II) sulfate crystals', { size: 13, w: 700 });
+    stages.forEach(([st, l1, l2], i) => {
+      const x = 14 + i * 108, y = 38, w = 96, h = 144;
+      g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fafaf9" stroke="${INK}" stroke-width="1.6"/>`;
+      g += T(x + w / 2, y + 18, st, { size: 12, w: 700 });
+      const cx = x + w / 2;
+      if (i === 0) {
+        g += `<path d="M${cx - 22} 72V122H${cx + 22}V72" fill="#bfdbfe" stroke="${INK}" stroke-width="1.8"/>`;
+        [-10, -2, 6, 12].forEach(dx => { g += `<circle cx="${cx + dx}" cy="117" r="3" fill="#111"/>`; });
+        g += `<line x1="${cx - 14}" y1="64" x2="${cx + 10}" y2="116" stroke="${INK}" stroke-width="2"/>`;
+      } else if (i === 1) {
+        g += `<polygon points="${cx - 22},68 ${cx + 22},68 ${cx},98" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+        g += `<line x1="${cx}" y1="98" x2="${cx}" y2="112" stroke="${INK}" stroke-width="2"/>`;
+        g += `<circle cx="${cx}" cy="88" r="4" fill="#111"/>`;
+        g += `<path d="M${cx - 16} 106L${cx - 22} 126H${cx + 22}L${cx + 16} 106" fill="#93c5fd" stroke="${INK}" stroke-width="1.6"/>`;
+      } else if (i === 2) {
+        g += `<path d="M${cx - 24} 78Q${cx} 98 ${cx + 24} 78Z" fill="#60a5fa" stroke="${INK}" stroke-width="1.6"/>`;
+        g += `<rect x="${cx - 18}" y="90" width="36" height="34" fill="#e0f2fe" stroke="${INK}" stroke-width="1.6"/>`;
+      } else {
+        g += `<rect x="${cx - 26}" y="94" width="52" height="16" fill="#fff" stroke="${INK}" stroke-width="1.4"/>`;
+        [-10, 0, 10].forEach(dx => { g += `<polygon points="${cx + dx},88 ${cx + dx + 6},94 ${cx + dx},100 ${cx + dx - 6},94" fill="#2563eb" stroke="${INK}" stroke-width="1"/>`; });
+      }
+      g += T(cx, y + 114, l1, { size: 9.5, w: 600 }) + T(cx, y + 128, l2, { size: 9.5, w: 600 });
+      if (i < 3) g += arrow(x + w + 2, y + h / 2, x + w + 10, y + h / 2, INK, 1.8);
+    });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Preparing soluble salt crystals', spec: 'C2.42', kind: 'diagram', svg,
+      q: 'Why is the blue solution in Stage 3 heated gently on a water bath to the crystallisation point rather than boiled completely dry?',
+      o: ['Boiling to dryness drives off water of crystallisation, leaving white anhydrous powder', 'Boiling to dryness reforms insoluble black copper(II) oxide and sulfuric acid', 'Strong heating evaporates copper(II) ions into the air alongside steam', 'Gentle heating converts soluble copper(II) sulfate into insoluble copper metal'],
+      x: 'Hydrated copper(II) sulfate crystals (CuSO₄·5H₂O) lose their water of crystallisation if heated strongly to dryness, turning into white anhydrous CuSO₄.' };
+    if (r.int(0, 1)) return { title: 'Preparing soluble salt crystals', spec: 'C2.39', kind: 'diagram', svg,
+      q: 'Why is excess copper(II) oxide added to the warm dilute sulfuric acid in Stage 1?',
+      o: ['To ensure every H⁺ ion in the acid reacts completely so no acid contaminates the filtrate', 'To make sure all the black copper(II) oxide dissolves completely into the solution', 'To act as a solid catalyst that lowers the activation energy of neutralisation', 'To raise the boiling point of the solution during evaporation in Stage 3'],
+      x: 'Using excess insoluble base guarantees all the sulfuric acid is neutralised; the leftover unreacted solid is easily removed by filtration in Stage 2.' };
+    return { title: 'Preparing soluble salt crystals', spec: 'C2.39', kind: 'diagram', svg,
+      q: 'What remains in the filter paper as the residue during Stage 2?',
+      o: ['Unreacted insoluble black copper(II) oxide', 'Pure blue hydrated copper(II) sulfate crystals', 'Unreacted dilute sulfuric acid solution', 'Dissolved copper(II) and sulfate ions'],
+      x: 'Copper(II) oxide is insoluble so the excess stays trapped in the filter paper as residue, while aqueous copper(II) sulfate passes through as the filtrate.' };
+  };
+
+  /* ---------- Chemical ion & gas test bench (C2.44 / C2.47 / C2.48) ---------- */
+  M.iontest = r => {
+    const W = 450, H = 230;
+    const mode = r.hard ? 2 : r.int(0, 1);
+    const sets = [
+      { spec: 'C2.44', title: 'Gas tests in four test tubes', ask: 'Which tube gives a positive test for', items: [
+        { target: 'chlorine gas', obs: 'Damp blue litmus', res: 'Turns red then white', fill: '#fef9c3' },
+        { target: 'oxygen gas', obs: 'Glowing splint', res: 'Relights brightly', fill: '#f8fafc' },
+        { target: 'carbon dioxide', obs: 'Limewater shaken', res: 'Turns cloudy white', fill: '#e2e8f0' },
+        { target: 'ammonia gas', obs: 'Damp red litmus', res: 'Turns blue', fill: '#dbeafe' }
+      ]},
+      { spec: 'C2.47', title: 'Adding aqueous sodium hydroxide (NaOH) to four solutions', ask: 'Which tube contains', items: [
+        { target: 'copper(II) ions (Cu²⁺)', obs: '+ NaOH(aq)', res: 'Blue precipitate', fill: '#60a5fa' },
+        { target: 'iron(II) ions (Fe²⁺)', obs: '+ NaOH(aq)', res: 'Green precipitate', fill: '#86efac' },
+        { target: 'iron(III) ions (Fe³⁺)', obs: '+ NaOH(aq)', res: 'Red-brown ppt.', fill: '#b45309' },
+        { target: 'ammonium ions (NH₄⁺)', obs: '+ NaOH, warmed', res: 'No ppt., pungent gas', fill: '#f8fafc' }
+      ]},
+      { spec: 'C2.48', title: 'Halide and anion tests on four unknown solutions', ask: 'Which tube shows the presence of', items: [
+        { target: 'bromide ions (Br⁻)', obs: 'HNO₃ + AgNO₃', res: 'Cream precipitate', fill: '#fef3c7' },
+        { target: 'chloride ions (Cl⁻)', obs: 'HNO₃ + AgNO₃', res: 'White precipitate', fill: '#f8fafc' },
+        { target: 'iodide ions (I⁻)', obs: 'HNO₃ + AgNO₃', res: 'Yellow precipitate', fill: '#fde047' },
+        { target: 'no halide ions', obs: 'HNO₃ + AgNO₃', res: 'Remains colourless', fill: '#e0f2fe' }
+      ]}
+    ][mode];
+    const order = sh(sets.items, r), ids = ['P', 'Q', 'R', 'S'];
+    order.forEach((it, i) => { it.id = ids[i]; });
+    let g = T(225, 20, sets.title, { size: 12.5, w: 700 });
+    order.forEach((it, i) => {
+      const cx = 62 + i * 108, ty = 52, tw = 36, th = 102;
+      g += T(cx, ty - 8, `Tube ${it.id}`, { size: 13, w: 700 });
+      g += `<path d="M${cx - tw / 2} ${ty}V${ty + th - 16}A18 18 0 0 0 ${cx + tw / 2} ${ty + th - 16}V${ty}" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+      g += `<path d="M${cx - tw / 2 + 2} ${ty + 42}V${ty + th - 16}A16 16 0 0 0 ${cx + tw / 2 - 2} ${ty + th - 16}V${ty + 42}Z" fill="${it.fill}" stroke="#666" stroke-width="0.8"/>`;
+      g += T(cx, ty + th + 16, it.obs, { size: 9.5, fill: '#444' });
+      g += T(cx, ty + th + 31, it.res, { size: 10, w: 700 });
+    });
+    const svg = wrap(W, H, g);
+    const want = r.pick(order.filter(x => x.target !== 'no halide ions'));
+    if (mode === 2) return { title: 'Halide ion tests', spec: 'C2.48', kind: 'diagram', svg,
+      q: `Which tube shows ${want.target}, and why was dilute nitric acid added before silver nitrate?`,
+      o: [`Tube ${want.id}; nitric acid removes carbonate ions without adding Cl⁻ ions`, `Tube ${want.id}; hydrochloric acid would neutralise the silver ions`, `Tube ${order.find(x => x.id !== want.id).id}; nitric acid oxidises the halide into a halogen gas`, `Tube ${order.filter(x => x.id !== want.id)[1].id}; nitric acid acts as a catalyst for precipitation`],
+      x: `Tube ${want.id} gives a ${want.res.toLowerCase()} with AgNO₃. Dilute HNO₃ removes interfering carbonate ions; HCl must never be used because it introduces Cl⁻ ions.` };
+    return { title: 'Chemical tests', spec: sets.spec, kind: 'diagram', svg,
+      q: `${sets.ask} ${want.target}?`,
+      o: [`Tube ${want.id}`, ...order.filter(x => x.id !== want.id).map(x => `Tube ${x.id}`)],
+      x: `Tube ${want.id} (${want.obs} → ${want.res.toLowerCase()}) positively identifies ${want.target}.` };
+  };
+
+  /* ---------- Addition polymer monomer <-> repeat unit (C4.46) ---------- */
+  M.polymer = r => {
+    const W = 450, H = 225;
+    const mons = [
+      { name: 'ethene', a: 'H', b: 'H', c: 'H', d: 'H', wrongD: 'CH₃' },
+      { name: 'propene', a: 'H', b: 'H', c: 'H', d: 'CH₃', wrongD: 'Cl' },
+      { name: 'chloroethene', a: 'H', b: 'H', c: 'H', d: 'Cl', wrongD: 'F' },
+      { name: 'tetrafluoroethene', a: 'F', b: 'F', c: 'F', d: 'F', wrongD: 'H' }
+    ];
+    const m = r.pick(mons);
+    // Draw 4 candidate repeat units P, Q, R, S
+    const drawUnit = (cx, cy, lbl, dbl, ext, topR, botR) => {
+      let s = T(cx, cy - 42, lbl, { size: 13, w: 700 });
+      // C-C or C=C
+      if (dbl) s += `<line x1="${cx - 14}" y1="${cy - 3}" x2="${cx + 14}" y2="${cy - 3}" stroke="${INK}" stroke-width="2"/><line x1="${cx - 14}" y1="${cy + 3}" x2="${cx + 14}" y2="${cy + 3}" stroke="${INK}" stroke-width="2"/>`;
+      else s += `<line x1="${cx - 14}" y1="${cy}" x2="${cx + 14}" y2="${cy}" stroke="${INK}" stroke-width="2"/>`;
+      s += T(cx - 20, cy + 4, 'C', { size: 12, w: 700 }) + T(cx + 20, cy + 4, 'C', { size: 12, w: 700 });
+      // Vertical bonds
+      s += `<line x1="${cx - 20}" y1="${cy - 8}" x2="${cx - 20}" y2="${cy - 18}" stroke="${INK}" stroke-width="1.6"/>` + T(cx - 20, cy - 22, m.a, { size: 11 });
+      s += `<line x1="${cx - 20}" y1="${cy + 8}" x2="${cx - 20}" y2="${cy + 18}" stroke="${INK}" stroke-width="1.6"/>` + T(cx - 20, cy + 29, m.b, { size: 11 });
+      s += `<line x1="${cx + 20}" y1="${cy - 8}" x2="${cx + 20}" y2="${cy - 18}" stroke="${INK}" stroke-width="1.6"/>` + T(cx + 20, cy - 22, topR, { size: 11 });
+      s += `<line x1="${cx + 20}" y1="${cy + 8}" x2="${cx + 20}" y2="${cy + 18}" stroke="${INK}" stroke-width="1.6"/>` + T(cx + 20, cy + 29, botR, { size: 11 });
+      // Continuation bonds
+      if (ext) s += `<line x1="${cx - 44}" y1="${cy}" x2="${cx - 27}" y2="${cy}" stroke="${INK}" stroke-width="1.8"/><line x1="${cx + 27}" y1="${cy}" x2="${cx + 44}" y2="${cy}" stroke="${INK}" stroke-width="1.8"/>`;
+      // Brackets
+      s += `<path d="M${cx - 34} ${cy - 32}H${cx - 38}V${cy + 34}H${cx - 34}" fill="none" stroke="${INK}" stroke-width="1.6"/>`;
+      s += `<path d="M${cx + 34} ${cy - 32}H${cx + 38}V${cy + 34}H${cx + 34}" fill="none" stroke="${INK}" stroke-width="1.6"/>`;
+      return s;
+    };
+    const variants = sh([
+      { ok: true, dbl: false, ext: true, topR: m.c, botR: m.d },
+      { ok: false, dbl: true, ext: true, topR: m.c, botR: m.d },
+      { ok: false, dbl: false, ext: false, topR: m.c, botR: m.d },
+      { ok: false, dbl: false, ext: true, topR: m.c, botR: m.wrongD }
+    ], r);
+    const ids = ['P', 'Q', 'R', 'S'];
+    let g = T(225, 20, `Repeat unit candidates for poly(${m.name})`, { size: 13, w: 700 });
+    variants.forEach((v, i) => { v.id = ids[i]; g += drawUnit(60 + i * 110, 128, ids[i], v.dbl, v.ext, v.topR, v.botR); });
+    const svg = wrap(W, H, g);
+    const right = variants.find(v => v.ok), dblTrap = variants.find(v => v.dbl);
+    if (r.hard) return { title: 'Addition polymer repeat units', spec: 'C4.46', kind: 'diagram', svg,
+      q: `Why is structure ${dblTrap.id} an incorrect repeat unit for poly(${m.name})?`,
+      o: ['The C=C double bond must open into a C–C single bond when monomers join', 'Addition polymers never have extension bonds passing through the brackets', 'Polymerisation removes two hydrogen atoms to create a C≡C triple bond', 'Repeat units only ever contain one carbon atom inside the brackets'],
+      x: `During addition polymerisation the C=C double bond opens so carbon atoms link into a saturated C–C backbone; ${right.id} is the correct repeat unit.` };
+    return { title: 'Addition polymer repeat units', spec: 'C4.46', kind: 'diagram', svg,
+      q: `Which diagram (P, Q, R or S) shows the correct repeat unit of poly(${m.name})?`,
+      o: [right.id, ...variants.filter(v => !v.ok).map(v => v.id)],
+      x: `Structure ${right.id} has a C–C single bond in the backbone, the four original groups attached, and continuation bonds extending through the brackets.` };
+  };
+
+  /* ---------- Thermal radiation & conduction experiment (P4.8 / P4.9) ---------- */
+  M.thermal = r => {
+    const W = 440, H = 220;
+    if (r.hard) {
+      // Conduction rods with drawing pins held by wax
+      const rods = sh([
+        { mat: 'Copper', rank: 1 },
+        { mat: 'Aluminium', rank: 2 },
+        { mat: 'Iron', rank: 3 },
+        { mat: 'Glass', rank: 4 }
+      ], r);
+      const ids = ['P', 'Q', 'R', 'S'];
+      let g = T(220, 20, 'Equal-sized rods heated equally at one end (wax + pin at far end)', { size: 12.5, w: 700 });
+      // Flame on left
+      g += `<path d="M52 175Q38 140 52 110Q66 140 52 175Z" fill="#fb923c" stroke="${INK}" stroke-width="1.5"/>` + T(52, 192, 'Bunsen flame', { size: 10, w: 700 });
+      rods.forEach((rd, i) => {
+        rd.id = ids[i];
+        const y = 56 + i * 34;
+        g += `<rect x="52" y="${y}" width="230" height="10" fill="${rd.mat === 'Glass' ? '#fff' : '#d4d4d8'}" stroke="${INK}" stroke-width="1.5"/>`;
+        // Wax blob + pin at x=272
+        g += `<circle cx="272" cy="${y + 12}" r="4" fill="#fde047" stroke="${INK}"/>`;
+        g += `<line x1="272" y1="${y + 16}" x2="272" y2="${y + 26}" stroke="${INK}" stroke-width="2"/><line x1="267" y1="${y + 26}" x2="277" y2="${y + 26}" stroke="${INK}" stroke-width="2"/>`;
+        g += T(296, y + 9, `Rod ${rd.id}: ${rd.mat}`, { size: 11, w: 700, a: 'start' });
+      });
+      g += T(220, 212, 'All rods have the same length and diameter', { size: 10, fill: '#555' });
+      const svg = wrap(W, H, g);
+      const best = rods.find(x => x.rank === 1);
+      return { title: 'Thermal conduction in solids', spec: 'P4.9', kind: 'diagram', svg,
+        q: 'On which rod does the wax melt and release the drawing pin first, and why?',
+        o: [`Rod ${best.id} (${best.mat}), because delocalised electrons transfer kinetic energy rapidly`, `Rod ${rods.find(x => x.mat === 'Glass').id} (Glass), because transparent solids let infrared pass straight through`, `Rod ${rods.find(x => x.mat === 'Iron').id} (Iron), because magnetic metals trap heat at the cool end`, `All four pins fall together because every rod has identical dimensions`],
+        x: `Copper (Rod ${best.id}) is the best thermal conductor here: free delocalised electrons collide and transfer energy rapidly along the rod.` };
+    }
+    // Leslie cube: matt black vs shiny silver faces with equidistant thermometers X and Y
+    const blackLeft = r.int(0, 1) === 1;
+    const leftLbl = blackLeft ? 'Matt black face' : 'Shiny silver face', rightLbl = blackLeft ? 'Shiny silver face' : 'Matt black face';
+    let g = T(220, 20, 'Leslie cube filled with boiling water at 100 °C', { size: 13, w: 700 });
+    // Cube split in middle
+    g += `<rect x="150" y="64" width="70" height="100" fill="${blackLeft ? '#18181b' : '#f4f4f5'}" stroke="${INK}" stroke-width="2"/>`;
+    g += `<rect x="220" y="64" width="70" height="100" fill="${blackLeft ? '#f4f4f5' : '#18181b'}" stroke="${INK}" stroke-width="2"/>`;
+    g += T(185, 56, leftLbl, { size: 10.5, w: 700 }) + T(255, 56, rightLbl, { size: 10.5, w: 700 });
+    // Thermometers X (x=96) and Y (x=344) with distance markers 5 cm
+    [[96, 'Thermometer X', 150], [344, 'Thermometer Y', 290]].forEach(([tx, tl, edge]) => {
+      g += `<rect x="${tx - 4}" y="70" width="8" height="82" rx="4" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+      g += `<circle cx="${tx}" cy="154" r="7" fill="#dc2626" stroke="${INK}" stroke-width="1.5"/>`;
+      g += `<line x1="${Math.min(tx, edge) + 8}" y1="114" x2="${Math.max(tx, edge) - 4}" y2="114" stroke="#555" stroke-dasharray="3 2"/>`;
+      g += T((tx + edge) / 2, 108, '5 cm', { size: 10, w: 700 });
+      g += T(tx, 182, tl, { size: 11, w: 700 });
+    });
+    g += T(220, 208, 'Not to scale', { size: 10, fill: '#555' });
+    const svg = wrap(W, H, g);
+    const fast = blackLeft ? 'Thermometer X' : 'Thermometer Y', slow = blackLeft ? 'Thermometer Y' : 'Thermometer X';
+    if (r.int(0, 1)) return { title: 'Infrared emission (Leslie cube)', spec: 'P4.8', kind: 'diagram', svg,
+      q: 'Which thermometer shows the faster temperature rise, and why?',
+      o: [`${fast}, because matt black surfaces are the best emitters of infrared radiation`, `${slow}, because shiny silver surfaces reflect extra heat out of the cube`, `${fast}, because black metal conducts warm air currents faster than silver`, 'Both rise equally because the boiling water inside is at one uniform temperature'],
+      x: `At the same temperature, a matt black surface emits infrared radiation at a much higher rate than a shiny silver surface, heating ${fast} faster.` };
+    return { title: 'Investigating thermal radiation', spec: 'P4.9', kind: 'diagram', svg,
+      q: 'Why must Thermometer X and Thermometer Y be placed the exact same distance (5 cm) from the cube?',
+      o: ['Distance is a control variable because radiation intensity drops further from the surface', 'Distance is the dependent variable measured to calculate the rate of conduction', 'Placing one thermometer closer would change the boiling point of water inside', 'Keeping equal distances prevents convection currents rising above the cube lid'],
+      x: 'Infrared intensity decreases with distance from the emitter, so distance must be kept constant for a valid comparison of surface finish.' };
+  };
+
+  /* ---------- Electromagnetic induction & a.c. generator (P6.15 / P6.16) ---------- */
+  M.generator = r => {
+    const W = 440, H = 215;
+    if (r.int(0, 2) === 2 && !r.hard) {
+      // Rotating coil between N and S poles (P6.16)
+      let g = T(220, 20, 'Coil rotating steadily between two permanent magnetic poles', { size: 13, w: 700 });
+      g += `<rect x="44" y="68" width="64" height="84" fill="#d4d4d8" stroke="${INK}" stroke-width="2"/>` + T(76, 116, 'N', { size: 20, w: 700 });
+      g += `<rect x="332" y="68" width="64" height="84" fill="#f4f4f5" stroke="${INK}" stroke-width="2"/>` + T(364, 116, 'S', { size: 20, w: 700 });
+      // Field lines N -> S
+      [84, 110, 136].forEach(y => { g += arrow(112, y, 326, y, '#666', 1.2); });
+      // Tilted rectangular coil
+      g += `<polygon points="155,78 275,64 285,142 165,156" fill="none" stroke="${INK}" stroke-width="3"/>`;
+      g += `<path d="M205 48A24 12 0 1 1 235 48" fill="none" stroke="${INK}" stroke-width="1.8"/>` + arrowHead(237, 50, 35, INK, 7);
+      g += T(220, 186, 'Slip rings connect the coil to an oscilloscope', { size: 11, fill: '#444' });
+      const svg = wrap(W, H, g);
+      return { title: 'Simple a.c. generator', spec: 'P6.16', kind: 'diagram', svg,
+        q: 'Why does the induced voltage reverse direction every half turn as the coil rotates?',
+        o: ['Each side of the coil cuts the magnetic field lines in the opposite direction every half turn', 'The north and south poles of the permanent magnets swap polarity every half turn', 'Resistance in the copper wire reverses the charge on the electrons every half turn', 'Friction at the slip rings momentarily stops the current flowing at horizontal positions'],
+        x: 'During one half turn a side of the coil moves up through the field; in the next half turn that same side moves down, reversing the induced voltage (a.c.).' };
+    }
+    // Bar magnet & solenoid connected to sensitive centre-zero meter (P6.15)
+    const pole = r.pick(['N', 'S']), other = pole === 'N' ? 'S' : 'N';
+    let g = T(220, 20, 'Bar magnet pushed into a coil connected to a centre-zero meter', { size: 13, w: 700 });
+    // Magnet on left
+    g += `<rect x="36" y="84" width="52" height="34" fill="#f4f4f5" stroke="${INK}" stroke-width="2"/>` + T(62, 106, other, { size: 15, w: 700 });
+    g += `<rect x="88" y="84" width="52" height="34" fill="#d4d4d8" stroke="${INK}" stroke-width="2"/>` + T(114, 106, pole, { size: 15, w: 700 });
+    g += arrow(146, 101, 184, 101, INK, 2.2) + T(165, 91, 'push in', { size: 11, w: 700 });
+    // Solenoid coil
+    g += `<rect x="194" y="80" width="124" height="42" rx="4" fill="#fafaf9" stroke="${INK}" stroke-width="1.6"/>`;
+    for (let x = 206; x <= 306; x += 20) g += `<path d="M${x} 80C${x + 8} 80 ${x + 8} 122 ${x + 14} 122" fill="none" stroke="${INK}" stroke-width="2"/>`;
+    // Wires to centre-zero meter
+    g += `<polyline points="206,122 206,168 240,168" fill="none" stroke="${INK}" stroke-width="1.8"/>`;
+    g += `<polyline points="306,122 306,168 272,168" fill="none" stroke="${INK}" stroke-width="1.8"/>`;
+    g += `<circle cx="256" cy="168" r="18" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+    g += `<line x1="256" y1="178" x2="266" y2="156" stroke="${INK}" stroke-width="2"/>` + T(256, 144, '0', { size: 10, w: 700 }) + T(256, 202, 'Sensitive meter (mV)', { size: 11, w: 600 });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Electromagnetic induction', spec: 'P6.15', kind: 'diagram', svg,
+      q: `Pushing the ${pole} pole into the coil deflects the meter needle to the right (+4 mV). Which action gives a larger deflection to the left?`,
+      o: [`Pulling the ${pole} pole rapidly out of the same end of the coil`, `Pushing the ${pole} pole into the coil much more rapidly`, `Holding a stronger ${other} pole completely still inside the coil`, `Pushing the ${other} pole very slowly out of the coil`],
+      x: `Pulling the ${pole} pole out reverses the direction of field-line cutting (deflecting left), and moving it rapidly increases the rate of cutting so induced voltage > 4 mV.` };
+    return { title: 'Electromagnetic induction', spec: 'P6.15', kind: 'diagram', svg,
+      q: 'What does the sensitive meter read if the magnet is held completely stationary inside the coil?',
+      o: ['0 mV, because no magnetic field lines are being cut', 'A steady positive reading for as long as the magnet stays inside', 'An alternating reading that flips left and right every second', 'Double the peak reading because the whole magnet is enclosed'],
+      x: 'Voltage is induced only while the magnetic field through the coil is changing (lines being cut); stationary magnet = zero induced voltage.' };
+  };
+
   const MAKERS = [
     ['vt', 'P1.8'], ['dt', 'P1.3'], ['forces', 'P1.15'], ['stopping', 'P1.19'], ['fe', 'P1.23'], ['scales', 'P5.4'], ['density', 'P5.3'], ['circuit', 'P2.19'], ['iv', 'P2.9'],
-    ['wave', 'P3.3'], ['emspec', 'P3.11'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['sankey', 'P4.4'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
-    ['magnet', 'P6.4'], ['motor', 'P6.13'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
+    ['wave', 'P3.3'], ['emspec', 'P3.11'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['sankey', 'P4.4'], ['thermal', 'P4.8'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
+    ['magnet', 'P6.4'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
     ['particles', 'C1.1'], ['cool', 'C1.1'], ['diffusion', 'C1.3'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['atom', 'C1.22'], ['ionic', 'C1.40'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
-    ['airO2', 'C2.14'], ['displace', 'C2.16'], ['ph', 'C2.29'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['fraccol', 'C4.8'], ['displayed', 'C4.21'],
-    ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['gut', 'B2.27'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['heart', 'B2.65'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
-    ['flower', 'B3.3'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['bars', '—']];
+    ['airO2', 'C2.14'], ['displace', 'C2.16'], ['ph', 'C2.29'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['fraccol', 'C4.8'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
+    ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['heart', 'B2.65'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
+    ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['bars', '—']];
   /* DG.make(name, hard, seed): seed (a whole number) picks the drawing and the question; leave it out for a random one. The result carries its seed. */
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
   function make(name, hard, seed) { seed = seed || newSeed(); const r = rnd(seed); r.hard = !!hard; const q = M[name](r); q.o = q.o.slice(0, 4); q.seed = seed; q.maker = name; q.hard = !!hard; return q; }

@@ -1,0 +1,315 @@
+{
+  "topic": "P1c",
+  "subject": "physics",
+  "title": "Forces, movement, shape and momentum",
+  "spec": "P1.11–P1.24",
+  "questions": [
+    {
+      "id": "P1c-01",
+      "title": "Types of force, mass and weight",
+      "spec": ["P1.11", "P1.12", "P1.18"],
+      "level": "foundation",
+      "stimulus": "A rover of mass 180 kg is tested on Earth (g = 10 N/kg) and then lands on Mars (g = 3.7 N/kg).",
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["P1.11"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State <b>two</b> different effects that an unbalanced force can have on an object.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              { "code": "MP1", "text": "Change its <b>speed</b> (accelerate / decelerate)" },
+              { "code": "MP2", "text": "Change its <b>direction</b> of motion" },
+              { "code": "MP3", "text": "Change its <b>shape / size</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P1.18"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "State the rover's <b>mass on Mars</b>, and calculate its <b>weight on Mars</b>.",
+          "markScheme": {
+            "rule": "1 mark mass + 2 marks weight",
+            "points": [
+              { "code": "MP1", "text": "Mass on Mars = <b>180 kg</b> (mass does not change with location)" },
+              { "code": "MP2", "text": "W = m × g = 180 × 3.7" },
+              { "code": "MP3", "text": "<b>666 N</b> (accept 670 N)" }
+            ],
+            "reject": ["weight in kg"]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P1c-02",
+      "title": "Vectors, resultant force and F = ma",
+      "spec": ["P1.13", "P1.14", "P1.15", "P1.17"],
+      "level": "core",
+      "stimulus": "The diagram shows horizontal forces acting on a 1200 kg car along a straight level road.",
+      "diagram": { "source": "dg", "maker": "forces", "hard": false, "seed": 6 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P1.13", "P1.14"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why <b>force</b> and <b>velocity</b> are classified as <b>vector</b> quantities whereas <b>speed</b> is a <b>scalar</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Vectors have <b>both magnitude (size) and direction</b>" },
+              { "code": "MP2", "text": "Scalars (such as speed) have <b>magnitude only</b> (no direction)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P1.15", "P1.17"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "The car's engine provides a forward driving force of <b>2700 N</b> while friction and air resistance total <b>900 N</b> backwards. Calculate the <b>resultant force</b> and the <b>acceleration</b> of the 1200 kg car.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Resultant force = 2700 − 900 = <b>1800 N forwards</b>" },
+              { "code": "MP2", "text": "a = F ÷ m = 1800 ÷ 1200" },
+              { "code": "MP3", "text": "<b>1.5 m/s²</b>" }
+            ],
+            "reject": ["3600 N (added opposing forces)"]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "P1c-03",
+      "title": "Stopping distances and road safety factors",
+      "spec": ["P1.16", "P1.19", "P1.20"],
+      "level": "core",
+      "stimulus": "The chart shows thinking distances and braking distances for a family car at different speeds.",
+      "diagram": { "source": "dg", "maker": "stopping", "hard": false, "seed": 3 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["P1.19"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Define <b>thinking distance</b> and write the equation linking stopping distance, thinking distance and braking distance.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Distance travelled during the <b>driver's reaction time</b> (between seeing a hazard and applying the brakes)" },
+              { "code": "MP2", "text": "<b>Stopping distance = thinking distance + braking distance</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P1.16", "P1.20"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain how an <b>icy road surface</b> affects (i) thinking distance and (ii) braking distance.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "(i) Thinking distance is <b>unchanged</b> (ice does not change driver reaction time)" },
+              { "code": "MP2", "text": "(ii) Ice reduces <b>friction</b> between tyres and the road" },
+              { "code": "MP3", "text": "Giving a smaller braking deceleration so <b>braking distance increases</b>" }
+            ],
+            "reject": ["icy road increases thinking distance"]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P1c-04",
+      "title": "Skydiver forces and terminal velocity",
+      "spec": ["P1.21"],
+      "level": "stretch",
+      "stimulus": "A skydiver steps out of a hovering helicopter and falls vertically before opening a parachute.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P1.21"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 4,
+          "text": "Explain, in terms of forces, why the skydiver accelerates at first and then reaches a steady <b>terminal velocity</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "Initially downward <b>weight</b> is much greater than upward <b>air resistance</b>, giving a downward resultant force and acceleration" },
+              { "code": "MP2", "text": "As speed increases, upward <b>air resistance (drag) increases</b> (while weight stays constant)" },
+              { "code": "MP3", "text": "Eventually <b>air resistance equals weight</b>, so the <b>resultant force becomes zero</b>" },
+              { "code": "MP4", "text": "Acceleration is zero, so the skydiver falls at a constant <b>terminal velocity</b>" }
+            ],
+            "reject": ["gravity decreases / switches off at terminal velocity"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P1.21"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why the skydiver slows down to a <b>lower</b> terminal velocity immediately after opening the parachute.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Larger surface area makes upward <b>air resistance much greater than weight</b>, giving an upward resultant force (deceleration)" },
+              { "code": "MP2", "text": "As speed drops, air resistance decreases until it equals weight again at a lower steady speed" }
+            ],
+            "reject": ["skydiver moves upwards when parachute opens"]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "P1c-05",
+      "title": "Hooke's law and elastic behaviour",
+      "spec": ["P1.22", "P1.23", "P1.24"],
+      "level": "core",
+      "stimulus": "The graph shows how the extension of a helical steel spring varies with applied load.",
+      "diagram": { "source": "dg", "maker": "fe", "hard": false, "seed": 5 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P1.23", "P1.24"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State how the graph shows the spring obeys <b>Hooke's law</b> up to point P, and define <b>elastic behaviour</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Graph is a <b>straight line through the origin (0, 0)</b> up to P" },
+              { "code": "MP2", "text": "Showing extension is directly proportional to force" },
+              { "code": "MP3", "text": "<b>Elastic behaviour:</b> material returns to its <b>original length / shape</b> when the deforming force is removed" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["P1.22"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Describe how a student should measure the <b>extension</b> of the spring accurately for a series of slotted masses.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Measure <b>original unstretched length</b> of the spring with a clamped millimetre ruler" },
+              { "code": "MP2", "text": "Add known weights (W = mg), measure loaded length, and calculate <b>extension = loaded length − original length</b>" },
+              { "code": "MP3", "text": "Read pointer at <b>eye level</b> (with set square / fiducial marker) to avoid <b>parallax error</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "P1c-06",
+      "title": "Comparing springs, metal wires and rubber bands",
+      "spec": ["P1.22", "P1.23", "P1.24"],
+      "level": "stretch",
+      "stimulus": "A student stretches a steel spring and a rubber band using identical slotted masses and plots force–extension curves for both.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Compare",
+          "spec": ["P1.22", "P1.23", "P1.24"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "The rubber band produces an S-shaped curve, yet returns to its exact starting length when unloaded. Comment on whether the rubber band obeys <b>Hooke's law</b> and whether it shows <b>elastic behaviour</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Does <b>NOT obey Hooke's law</b> because the force–extension graph is curved (not linear)" },
+              { "code": "MP2", "text": "DOES show <b>elastic behaviour</b>" },
+              { "code": "MP3", "text": "Because it recovers its <b>original length</b> once the load is removed" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P1.17", "P1.18"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "A 0.40 kg mass hangs on the spring on Earth (g = 10 N/kg). When released upwards, the spring pulls up with 6.0 N. Calculate the initial upward <b>acceleration</b> of the mass.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Weight = 0.40 × 10 = 4.0 N downwards → resultant upward force = 6.0 − 4.0 = 2.0 N" },
+              { "code": "MP2", "text": "a = F ÷ m = 2.0 ÷ 0.40 = <b>5.0 m/s²</b>" }
+            ],
+            "reject": ["15 m/s² (forgot downward weight)"]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 5
+    }
+  ]
+}

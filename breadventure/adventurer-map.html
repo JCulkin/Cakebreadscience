@@ -379,10 +379,23 @@ function regionLabels(vis) {
 }
 const img = (href, x, y, w, extra = '') => `<image href="${href}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w}" height="${w}" style="image-rendering:pixelated" ${extra}/>`;
 
+const SHORE_COL = {
+  S: ['#cbd5e1', '#ffffff'], M: ['#64748b', '#e2e8f0'], m: ['#4d6b47', '#bef264'],
+  b: ['#3f7668', '#99f6e4'], j: ['#785946', '#e2e8f0'], r: ['#848a47', '#d9f99d'],
+  F: ['#7da668', '#ffffff'], _: ['#f1e2b4', '#ffffff']
+};
+const ROADS = [
+  ['7,4', '8,4', '9,4', '10,4', '11,4', '12,4'],
+  ['7,4', '6,5', '6,6', '7,6', '7,7', '8,7', '9,7'],
+  ['6,5', '5,5', '4,5', '3,5', '2,5']
+];
+const elevOf = t => 'MSj'.includes(t) ? 2 : (!t || WATER.has(t) || t === 'B') ? 0 : 1;
+
 function renderMap() {
   setLayer();
   const vis = visibleSet(), reach = reachable(), DARK = LAYER === 1, FOG = DARK ? '#0e0d14' : '#dfe4ea';
-  let water = '', land = '', coast = '', decor = '', things = '', fog = '', fogTop = '', hits = '';
+  const ev = !DARK && ADV.can('events') ? BL.eventOf(shared && BL.world ? BL.world.day : QE.TODAY).id : '';
+  let water = '', land = '', ridges = '', coast = '', roads = '', decor = '', things = '', fog = '', fogTop = '', hits = '', atmo = '';
   /* water texture */
   for (let r = R0 - 1; r <= R1; r++) for (let c = -1; c <= COLS; c++) {
     if (!isWater(c, r)) continue;
@@ -400,17 +413,32 @@ function renderMap() {
   for (let r = R0; r < R1; r++) for (let c = 0; c < COLS; c++) {
     const t = T_AT(c, r), k = key(c, r), [x, y] = center(c, r), P = PLACES[k], L = LAND[t];
     if (L && L.col) {
-      const fill = shade(L.col, (hash(c, r, 4) - .5) * .09);
-      land += `<polygon points="${hexPts(x, y, HEXR + .5)}" fill="${fill}" stroke="${shade(L.col, -.12)}" stroke-width=".8"/>`;
-      /* coastline: sand + foam on edges that face water */
+      const fill = shade(L.col, (hash(c, r, 4) - .5) * .09), el = elevOf(t);
+      /* 2.5D southern cliff skirt along SE (1→2) and SW (2→3) edges where land drops to water or lower terrain */
+      const c1 = corner(x, y, 1, HEXR + .5), c2 = corner(x, y, 2, HEXR + .5), c3 = corner(x, y, 3, HEXR + .5);
+      const drop = el === 2 ? 6 : 4.5, skCol = shade(L.col, DARK ? -.22 : -.26);
+      for (const [d, a, b] of [[1, c1, c2], [2, c2, c3]]) {
+        const [nc, nr] = nb(c, r, d), nt = inMap(nc, nr) ? T_AT(nc, nr) : '~';
+        if (isWater(nc, nr) && (!DARK || nt !== '#')) {
+          land += `<polygon points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${b[0].toFixed(1)},${(b[1] + drop).toFixed(1)} ${a[0].toFixed(1)},${(a[1] + drop).toFixed(1)}" fill="${skCol}" stroke="#1b1b1f" stroke-width=".75"/>`;
+        } else if (!DARK && el > elevOf(nt) && !isWater(nc, nr)) {
+          ridges += `<polygon points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${b[0].toFixed(1)},${(b[1] + 4).toFixed(1)} ${a[0].toFixed(1)},${(a[1] + 4).toFixed(1)}" fill="${skCol}" stroke="#1b1b1f66" stroke-width=".7"/>`;
+        }
+      }
+      land += `<polygon points="${hexPts(x, y, HEXR + .5)}" fill="${fill}" stroke="${shade(L.col, -.14)}" stroke-width=".9"/>`;
+      /* Subtle top-edge sunlight rim (WNW→N→ENE) */
+      const u4 = corner(x, y, 4, HEXR - 1.3), u5 = corner(x, y, 5, HEXR - 1.3), u0 = corner(x, y, 0, HEXR - 1.3);
+      land += `<polyline points="${[u4, u5, u0].map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${DARK ? '#ffffff1a' : '#ffffff45'}" stroke-width="1.5" stroke-linecap="round"/>`;
+      /* coastline: biome-matched bank + surf on edges that face water */
+      const [shoreCol, foamCol] = SHORE_COL[t] || SHORE_COL._;
       for (let d = 0; d < 6; d++) {
         const [nc, nr] = nb(c, r, d);
         if (!isWater(nc, nr) || (inMap(nc, nr) && T_AT(nc, nr) === 'B')) continue;
         const a = corner(x, y, d), b = corner(x, y, (d + 1) % 6);
         if (DARK) { const lv = inL(nc, nr) && T_AT(nc, nr) === 'L'; coast += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${lv ? '#fdba74' : '#15131a'}" stroke-width="${lv ? 3 : 5}" stroke-linecap="round"/>`; continue; }
-        coast += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="#f1e2b4" stroke-width="5" stroke-linecap="round"/>`;
+        coast += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${shoreCol}" stroke-width="4.6" stroke-linecap="round"/>`;
         const a2 = corner(x, y, d, HEXR + 3.5), b2 = corner(x, y, (d + 1) % 6, HEXR + 3.5);
-        coast += `<line x1="${a2[0].toFixed(1)}" y1="${a2[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>`;
+        coast += `<line x1="${a2[0].toFixed(1)}" y1="${a2[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="${foamCol}" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>`;
       }
       /* decoration: a few small sprites, different per square */
       if (!P) {
@@ -418,20 +446,22 @@ function renderMap() {
         L.decor.forEach(([name, amt], j) => {
           const count = Math.floor(amt + hash(c, r, 10 + j));
           for (let q = 0; q < count && n < 4; q++, n++) {
-            const ang = hash(c, r, 20 + n) * Math.PI * 2, rad = 6 + hash(c, r, 30 + n) * 11, sz = name === 'house' || name === 'snowpeak' || name === 'peak' ? 22 : 18;
+            const ang = hash(c, r, 20 + n) * Math.PI * 2, rad = 6 + hash(c, r, 30 + n) * 11, sz = name === 'house' || name === 'snowpeak' || name === 'peak' ? 22 : 19;
             decor += img(icon(name), x + Math.cos(ang) * rad - sz / 2, y + Math.sin(ang) * rad * .8 - sz / 2 - 2, sz);
           }
         });
       }
     }
     if (t === 'B') {
-      /* wooden bridge across the river, west to east */
-      things += `<g transform="translate(${x},${y})"><rect x="${-W3 / 2 - 4}" y="-8" width="${W3 + 8}" height="16" fill="#a16207" stroke="#451a03" stroke-width="1.5"/>`
-        + [...Array(9)].map((_, i) => `<line x1="${-W3 / 2 - 4 + (i + 1) * (W3 + 8) / 10}" y1="-8" x2="${-W3 / 2 - 4 + (i + 1) * (W3 + 8) / 10}" y2="8" stroke="#451a03" stroke-width="1"/>`).join('')
-        + `<line x1="${-W3 / 2 - 4}" y1="-10" x2="${W3 / 2 + 4}" y2="-10" stroke="#451a03" stroke-width="2"/><line x1="${-W3 / 2 - 4}" y1="10" x2="${W3 / 2 + 4}" y2="10" stroke="#451a03" stroke-width="2"/></g>`;
+      /* stone-and-timber pixel-styled bridge across the River Tangent */
+      water += `<polygon points="${hexPts(x, y, HEXR + .6)}" fill="#64b3dd"/>`;
+      things += `<g transform="translate(${x},${y})"><rect x="${-W3 / 2 - 4}" y="-6" width="${W3 + 8}" height="16" rx="2" fill="#57534e" stroke="#1b1b1f" stroke-width="1.8"/>`
+        + `<rect x="${-W3 / 2 - 4}" y="-10" width="${W3 + 8}" height="14" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.8"/>`
+        + [...Array(7)].map((_, i) => `<line x1="${(-W3 / 2 + (i + 1) * (W3 + 2) / 8).toFixed(1)}" y1="-9" x2="${(-W3 / 2 + (i + 1) * (W3 + 2) / 8).toFixed(1)}" y2="3" stroke="#451a03" stroke-width="1.6"/>`).join('')
+        + `<line x1="${-W3 / 2 - 2}" y1="-8" x2="${W3 / 2 + 2}" y2="-8" stroke="#fde68a" stroke-width="1.5"/></g>`;
     }
     if (P && vis.has(k)) {
-      const big = P.type === 'worldboss' ? 58 : P.type === 'boss' ? 52 : P.type === 'cage' ? 40 : ['gate', 'reactor'].includes(P.icon) ? 40 : 32;
+      const big = P.type === 'worldboss' ? 58 : P.type === 'boss' ? 52 : ['cage', 'locked'].includes(P.type) || P.icon === 'reactor' ? 40 : 38;
       const asleep = (P.ch || 1) > S.chapter, freed = P.type === 'cage' && S.chapter >= 2;
       if (P.type === 'monster') {
         const hp = denHp(k), sz = 34;
@@ -502,10 +532,24 @@ function renderMap() {
   }
   if (sel) { const [x, y] = center(...unkey(sel)); route += `<polygon points="${hexPts(x, y, HEXR - 1)}" fill="none" stroke="#fff" stroke-width="3.5"/><polygon points="${hexPts(x, y, HEXR - 1)}" fill="none" stroke="#111" stroke-width="1"/>`; }
 
+  /* trodden footpaths on the surface (drawn only across uncovered squares so they never reveal fog) */
+  if (!DARK) {
+    ROADS.forEach(rp => {
+      for (let i = 0; i < rp.length - 1; i++) {
+        if (!vis.has(rp[i]) || !vis.has(rp[i + 1])) continue;
+        const [x1, y1] = center(...unkey(rp[i])), [x2, y2] = center(...unkey(rp[i + 1]));
+        roads += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#78350f" stroke-width="6.5" stroke-linecap="round" opacity=".5"/>`
+          + `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e7d3a1" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="6 4"/>`;
+      }
+    });
+    if (ev === 'rage') atmo = `<rect y="${HEXR * 1.5 * (R0 - 2)}" width="${VB_W}" height="${HEXR * 1.5 * (R1 - R0 + 4)}" fill="#dc2626" opacity=".06" pointer-events="none"/>`;
+    else if (ev === 'rest') { const [hx, hy] = center(...unkey(BL.HOME)); if (vis.has(BL.HOME)) atmo = `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="72" fill="#fde047" opacity=".16" pointer-events="none"/>`; }
+    else if (ev === 'coins' && vis.has('6,5')) { const [sx, sy] = center(6, 5); atmo = `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="54" fill="#facc15" opacity=".16" pointer-events="none"/>`; }
+  }
   svg.style.background = DARK ? (revealAll ? '#2b2733' : '#0e0d14') : revealAll ? '#4f9fd1' : '#e4e8ed';   /* letterbox edges match the fog */
   svg.innerHTML = `<defs><filter id="fogblur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>
 </defs>
-    <rect y="${HEXR * 1.5 * (R0 - 2)}" width="${VB_W}" height="${HEXR * 1.5 * (R1 - R0 + 4)}" fill="${DARK ? '#2b2733' : '#4f9fd1'}"/>${water}${land}${coast}<g>${decor}</g><g>${regionLabels(vis)}</g>${things}
+    <rect y="${HEXR * 1.5 * (R0 - 2)}" width="${VB_W}" height="${HEXR * 1.5 * (R1 - R0 + 4)}" fill="${DARK ? '#2b2733' : '#4f9fd1'}"/>${water}${land}${ridges}${coast}<g>${roads}</g><g>${decor}</g><g>${regionLabels(vis)}</g>${things}${atmo}
     <g filter="url(#fogblur)" opacity=".97">${fog}</g>${fogTop}${route}
     ${hits}${ppl}${S.camp ? (() => { const [x, y] = center(...unkey(S.camp.k)); return `<g style="pointer-events:none"><rect x="${x - 17}" y="${y - 50}" width="34" height="17" rx="8" fill="#111" stroke="#facc15" stroke-width="1.5"/>${img(icon('camp'), x - 13, y - 48, 13)}<text x="${x + 7}" y="${y - 37}" text-anchor="middle" font-size="11" font-weight="900" fill="#facc15">${S.camp.n}</text></g>`; })() : ''}`;
 }

@@ -1,0 +1,305 @@
+{
+  "topic": "P2b",
+  "subject": "physics",
+  "title": "Mains electricity",
+  "spec": "P2.2–P2.6",
+  "questions": [
+    {
+      "id": "P2b-01",
+      "title": "Alternating current versus direct current",
+      "spec": ["P2.4", "P2.6"],
+      "level": "foundation",
+      "stimulus": "Domestic wall sockets supply 230 V mains electricity, whereas a torch battery supplies 3.0 V.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Compare",
+          "spec": ["P2.6"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the difference between <b>alternating current (a.c.)</b> from the mains and <b>direct current (d.c.)</b> from a battery.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>d.c.:</b> current / charge flows in <b>one direction only</b>" },
+              { "code": "MP2", "text": "<b>a.c.:</b> current repeatedly <b>reverses direction</b> back and forth" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P2.4"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "The 3.0 V torch bulb draws a current of <b>0.40 A</b>. Calculate the electrical <b>power</b> of the bulb.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "P = I × V = 0.40 × 3.0" },
+              { "code": "MP2", "text": "<b>1.2 W</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 4
+    },
+    {
+      "id": "P2b-02",
+      "title": "Earthing and fuses in a metal-cased kettle",
+      "spec": ["P2.2", "P2.4"],
+      "level": "core",
+      "stimulus": "A 2200 W stainless-steel electric kettle is connected to the 230 V mains supply via a three-pin plug containing a fuse and an earth wire.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P2.4"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the normal operating current of the kettle, and select which standard fuse (<b>3 A</b>, <b>5 A</b> or <b>13 A</b>) should be fitted.",
+          "markScheme": {
+            "rule": "2 marks current + 1 mark fuse",
+            "points": [
+              { "code": "MP1", "text": "I = P ÷ V = 2200 ÷ 230 = <b>9.57 A</b> (9.6 A)" },
+              { "code": "MP2", "text": "Select <b>13 A</b> fuse" },
+              { "code": "MP3", "text": "Rated just above normal operating current (3 A and 5 A would melt in normal use)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P2.2"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "A fault causes the live wire inside the kettle to touch the metal casing. Explain how the <b>earth wire</b> and <b>fuse</b> work together to protect the user.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Earth wire provides a <b>low-resistance path</b> from the metal casing to earth", "link": "causing…" },
+              { "code": "MP2", "text": "A <b>very large surge of current</b> to flow through the live wire and fuse", "link": "which…" },
+              { "code": "MP3", "text": "<b>Melts (blows) the fuse</b>, disconnecting the live supply so the casing is not live" }
+            ],
+            "reject": ["fuse stops current during normal use", "current flows down the earth wire instead of the fuse"]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "P2b-03",
+      "title": "Double insulation and circuit breakers",
+      "spec": ["P2.2"],
+      "level": "core",
+      "stimulus": "A hairdryer has a tough plastic outer casing and carries the double-insulation symbol (two concentric squares). Its mains cable has only two wires (live and neutral).",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P2.2"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why a <b>double-insulated</b> hairdryer is safe to use <b>without an earth wire</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Outer casing is made of <b>plastic (an electrical insulator)</b> with no exposed metal parts" },
+              { "code": "MP2", "text": "Even if an internal live wire comes loose, the casing <b>cannot conduct / become live</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Compare",
+          "spec": ["P2.2"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Give <b>two</b> advantages of a resettable <b>circuit breaker (RCCB/MCB)</b> compared with a cartridge fuse.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Acts <b>much faster</b> to cut off the current" },
+              { "code": "MP2", "text": "Can simply be <b>reset by flicking a switch</b> rather than replacing a melted wire (and RCCBs detect tiny current imbalances)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 4
+    },
+    {
+      "id": "P2b-04",
+      "title": "Electrical heating in resistors and E = IVt",
+      "spec": ["P2.3", "P2.5"],
+      "level": "core",
+      "stimulus": "An electric toaster contains coiled nichrome resistance wires that glow red-hot when a current of 4.0 A flows from the 230 V mains for 90 seconds.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P2.3"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain at the particle level why a current in a nichrome resistance wire causes its <b>temperature to rise</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Moving <b>electrons collide with metal ions</b> in the resistor lattice", "link": "transferring…" },
+              { "code": "MP2", "text": "Kinetic energy so the ions <b>vibrate faster</b> (increasing thermal energy)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P2.5"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the total <b>electrical energy transferred</b> by the toaster in <b>90 seconds</b>, giving your answer in <b>kilojoules (kJ)</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "E = I × V × t = 4.0 × 230 × 90" },
+              { "code": "MP2", "text": "= 82 800 J" },
+              { "code": "MP3", "text": "= <b>82.8 kJ</b> (accept 83 kJ)" }
+            ],
+            "reject": ["1380 J (used 1.5 minutes instead of 90 s)"]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "P2b-05",
+      "title": "Positioning switches and fuses on the live wire",
+      "spec": ["P2.2"],
+      "level": "stretch",
+      "stimulus": "An amateur electrician wires a mains lamp with the switch and fuse placed in the neutral wire instead of the live wire.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Evaluate",
+          "spec": ["P2.2"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Explain why the lamp still turns on and off, yet this wiring is <b>extremely dangerous</b> when changing a bulb.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Opening the neutral switch breaks the complete loop so the lamp goes out" },
+              { "code": "MP2", "text": "However, the appliance / lamp holder stays connected to the <b>230 V live wire</b>" },
+              { "code": "MP3", "text": "Touching the socket provides a path to earth through the user's body, causing a <b>severe electric shock</b> (even if the fuse blows)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P2.2", "P2.3"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why damaged rubber <b>insulation</b> on a mains flex creates a fire and shock hazard.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Exposed live conductor can give a direct <b>electric shock</b> if touched" },
+              { "code": "MP2", "text": "Live touching neutral causes a <b>short circuit</b> with huge current, overheating wires and starting a fire" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "P2b-06",
+      "title": "Comparing mains and low-voltage appliances",
+      "spec": ["P2.4", "P2.5"],
+      "level": "stretch",
+      "stimulus": "A 12 V car Kettle and a 230 V household kettle both have a power rating of 1200 W.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P2.4"],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the current in the <b>12 V</b> kettle and the current in the <b>230 V</b> kettle, and suggest why the 12 V kettle needs much thicker copper leads.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "12 V kettle: I = 1200 ÷ 12 = <b>100 A</b>" },
+              { "code": "MP2", "text": "230 V kettle: I = 1200 ÷ 230 = <b>5.2 A</b>" },
+              { "code": "MP3", "text": "100 A would <b>overheat / melt</b> thin wires unless thick low-resistance copper cables are used" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P2.5"],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Both kettles transfer <b>360 000 J</b> of energy to boil a mug of water. Calculate how many <b>minutes</b> this takes.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "t = E ÷ P = 360 000 ÷ 1200 = 300 s" },
+              { "code": "MP2", "text": "300 ÷ 60 = <b>5.0 minutes</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 5
+    }
+  ]
+}

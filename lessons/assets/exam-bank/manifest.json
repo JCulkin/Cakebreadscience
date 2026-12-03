@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "note": "100% original synthetic Edexcel-style exam questions with explicit Single + Double Award (SA+DA) vs Double Award only (DA) labelling, CORMS/Show-that/AO3 mark schemes, and live diagrams.js visuals. Zero past-paper content.",
   "topics": [
     {
@@ -22,11 +22,11 @@
       "title": "Level of organisation",
       "spec": "B2.1",
       "file": "B2a.json",
-      "questions": 4,
-      "marks": 21,
-      "saQuestions": 4,
+      "questions": 6,
+      "marks": 31,
+      "saQuestions": 6,
       "daOnlyQuestions": 0,
-      "saMarks": 21,
+      "saMarks": 31,
       "daOnlyMarks": 0
     },
     {
@@ -35,11 +35,11 @@
       "title": "Cell structure",
       "spec": "B2.2–B2.4",
       "file": "B2b.json",
-      "questions": 5,
-      "marks": 28,
-      "saQuestions": 4,
+      "questions": 6,
+      "marks": 33,
+      "saQuestions": 5,
       "daOnlyQuestions": 1,
-      "saMarks": 17,
+      "saMarks": 22,
       "daOnlyMarks": 11
     },
     {
@@ -69,6 +69,19 @@
       "daOnlyMarks": 18
     },
     {
+      "code": "B2e",
+      "subject": "biology",
+      "title": "Nutrition",
+      "spec": "B2.18–B2.32",
+      "file": "B2e.json",
+      "questions": 6,
+      "marks": 40,
+      "saQuestions": 5,
+      "daOnlyQuestions": 1,
+      "saMarks": 28,
+      "daOnlyMarks": 12
+    },
+    {
       "code": "B2f",
       "subject": "biology",
       "title": "Respiration",
@@ -82,6 +95,32 @@
       "daOnlyMarks": 11
     },
     {
+      "code": "B2g",
+      "subject": "biology",
+      "title": "Gas exchange",
+      "spec": "B2.46–B2.50",
+      "file": "B2g.json",
+      "questions": 6,
+      "marks": 37,
+      "saQuestions": 3,
+      "daOnlyQuestions": 3,
+      "saMarks": 18,
+      "daOnlyMarks": 19
+    },
+    {
+      "code": "B2h",
+      "subject": "biology",
+      "title": "Transport",
+      "spec": "B2.51–B2.69",
+      "file": "B2h.json",
+      "questions": 6,
+      "marks": 34,
+      "saQuestions": 4,
+      "daOnlyQuestions": 2,
+      "saMarks": 22,
+      "daOnlyMarks": 12
+    },
+    {
       "code": "C1a",
       "subject": "chemistry",
       "title": "States of matter",
@@ -93,6 +132,58 @@
       "daOnlyQuestions": 1,
       "saMarks": 25,
       "daOnlyMarks": 8
+    },
+    {
+      "code": "C1b",
+      "subject": "chemistry",
+      "title": "Elements, compounds and mixtures",
+      "spec": "C1.8–C1.13",
+      "file": "C1b.json",
+      "questions": 6,
+      "marks": 33,
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 33,
+      "daOnlyMarks": 0
+    },
+    {
+      "code": "C1c",
+      "subject": "chemistry",
+      "title": "Atomic structure",
+      "spec": "C1.14–C1.17",
+      "file": "C1c.json",
+      "questions": 6,
+      "marks": 29,
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 29,
+      "daOnlyMarks": 0
+    },
+    {
+      "code": "C1d",
+      "subject": "chemistry",
+      "title": "The Periodic Table",
+      "spec": "C1.18–C1.24",
+      "file": "C1d.json",
+      "questions": 6,
+      "marks": 29,
+      "saQuestions": 2,
+      "daOnlyQuestions": 4,
+      "saMarks": 6,
+      "daOnlyMarks": 23
+    },
+    {
+      "code": "C1e",
+      "subject": "chemistry",
+      "title": "Chemical formulae, equations and calculations",
+      "spec": "C1.25–C1.36",
+      "file": "C1e.json",
+      "questions": 6,
+      "marks": 34,
+      "saQuestions": 1,
+      "daOnlyQuestions": 5,
+      "saMarks": 5,
+      "daOnlyMarks": 29
     },
     {
       "code": "C1f",
@@ -119,6 +210,97 @@
       "daOnlyQuestions": 3,
       "saMarks": 11,
       "daOnlyMarks": 24
+    },
+    {
+      "code": "P1b",
+      "subject": "physics",
+      "title": "Movement and position",
+      "spec": "P1.3–P1.10",
+      "file": "P1b.json",
+      "questions": 6,
+      "marks": 32,
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 26,
+      "daOnlyMarks": 6
+    },
+    {
+      "code": "P1c",
+      "subject": "physics",
+      "title": "Forces, movement, shape and momentum",
+      "spec": "P1.11–P1.24",
+      "file": "P1c.json",
+      "questions": 6,
+      "marks": 32,
+      "saQuestions": 3,
+      "daOnlyQuestions": 3,
+      "saMarks": 12,
+      "daOnlyMarks": 20
+    },
+    {
+      "code": "P2b",
+      "subject": "physics",
+      "title": "Mains electricity",
+      "spec": "P2.2–P2.6",
+      "file": "P2b.json",
+      "questions": 6,
+      "marks": 29,
+      "saQuestions": 2,
+      "daOnlyQuestions": 4,
+      "saMarks": 7,
+      "daOnlyMarks": 22
+    },
+    {
+      "code": "P2c",
+      "subject": "physics",
+      "title": "Energy and voltage in circuits",
+      "spec": "P2.7–P2.21",
+      "file": "P2c.json",
+      "questions": 6,
+      "marks": 32,
+      "saQuestions": 4,
+      "daOnlyQuestions": 2,
+      "saMarks": 14,
+      "daOnlyMarks": 18
+    },
+    {
+      "code": "P3b",
+      "subject": "physics",
+      "title": "Properties of waves",
+      "spec": "P3.2–P3.9",
+      "file": "P3b.json",
+      "questions": 6,
+      "marks": 29,
+      "saQuestions": 4,
+      "daOnlyQuestions": 2,
+      "saMarks": 17,
+      "daOnlyMarks": 12
+    },
+    {
+      "code": "P4b",
+      "subject": "physics",
+      "title": "Energy transfers",
+      "spec": "P4.2–P4.10",
+      "file": "P4b.json",
+      "questions": 6,
+      "marks": 31,
+      "saQuestions": 3,
+      "daOnlyQuestions": 3,
+      "saMarks": 12,
+      "daOnlyMarks": 19
+    },
+    {
+      "code": "P4c",
+      "subject": "physics",
+      "title": "Work and power",
+      "spec": "P4.11–P4.17",
+      "file": "P4c.json",
+      "questions": 6,
+      "marks": 31,
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 31,
+      "daOnlyMarks": 0
     },
     {
       "code": "P8",
