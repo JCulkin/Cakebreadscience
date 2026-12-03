@@ -160,9 +160,21 @@ function regions(R0, R1) {
   });
   return h;
 }
+const SHORE_COL = {
+  S: ['#cbd5e1', '#ffffff'], M: ['#64748b', '#e2e8f0'], m: ['#4d6b47', '#bef264'],
+  b: ['#3f7668', '#99f6e4'], j: ['#785946', '#e2e8f0'], r: ['#848a47', '#d9f99d'],
+  F: ['#7da668', '#ffffff'], _: ['#f1e2b4', '#ffffff']
+};
+const ROADS = [
+  ['7,4', '8,4', '9,4', '10,4', '11,4', '12,4'],
+  ['7,4', '6,5', '6,6', '7,6', '7,7', '8,7', '9,7'],
+  ['6,5', '5,5', '4,5', '3,5', '2,5']
+];
+const elevOf = t => 'MSj'.includes(t) ? 2 : (!t || BL.WATER.has(t) || t === 'B') ? 0 : 1;
+
 function worldSVG(under, names) {
   const R0 = under ? BL.UNDER0 : 0, R1 = under ? BL.ROWS : BL.SURF_ROWS, T = (c, r) => (r >= R0 && r < R1 && BL.inMap(c, r)) ? BL.T_AT(c, r) : under ? '#' : '~';
-  let water = '', land = '', coast = '', decor = '', things = '', labels = '';
+  let water = '', land = '', ridges = '', coast = '', roads = '', decor = '', things = '', labels = '';
   for (let r = R0 - 1; r <= R1; r++) for (let c = -1; c <= BL.COLS; c++) {
     const t = T(c, r), [x, y] = ctr(c, r), k = BL.key(c, r), P = P_[k], L = BL.LAND[t];
     if (BL.WATER.has(t)) {
@@ -177,18 +189,38 @@ function worldSVG(under, names) {
       continue;
     }
     if (L && L.col) {
-      land += `<polygon points="${hexPts(x, y, HX + .5)}" fill="${shade(L.col, (BL.hash(c, r, 4) - .5) * .09)}" stroke="${shade(L.col, -.12)}" stroke-width=".8"/>`;
+      const el = elevOf(t), drop = el === 2 ? 7 : 5.5, skCol = shade(L.col, under ? -.22 : -.26);
+      const c1 = corner(x, y, 1, HX + .5), c2 = corner(x, y, 2, HX + .5), c3 = corner(x, y, 3, HX + .5);
+      for (const [d, a, b] of [[1, c1, c2], [2, c2, c3]]) {
+        const [nc, nr] = BL.nb(c, r, d), nt = T(nc, nr);
+        if (BL.WATER.has(nt) && (!under || nt !== '#')) {
+          land += `<polygon points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${b[0].toFixed(1)},${(b[1] + drop).toFixed(1)} ${a[0].toFixed(1)},${(a[1] + drop).toFixed(1)}" fill="${skCol}" stroke="#1b1b1f" stroke-width=".75"/>`;
+        } else if (!under && el > elevOf(nt) && !BL.WATER.has(nt)) {
+          ridges += `<polygon points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${b[0].toFixed(1)},${(b[1] + 5).toFixed(1)} ${a[0].toFixed(1)},${(a[1] + 5).toFixed(1)}" fill="${skCol}" stroke="#1b1b1f66" stroke-width=".7"/>`;
+        }
+      }
+      land += `<polygon points="${hexPts(x, y, HX + .5)}" fill="${shade(L.col, (BL.hash(c, r, 4) - .5) * .09)}" stroke="${shade(L.col, -.14)}" stroke-width=".9"/>`;
+      const u4 = corner(x, y, 4, HX - 1.3), u5 = corner(x, y, 5, HX - 1.3), u0 = corner(x, y, 0, HX - 1.3);
+      land += `<polyline points="${[u4, u5, u0].map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${under ? '#ffffff1a' : '#ffffff45'}" stroke-width="1.5" stroke-linecap="round"/>`;
+      const [shoreCol, foamCol] = SHORE_COL[t] || SHORE_COL._;
       for (let d = 0; d < 6; d++) {
         const [nc, nr] = BL.nb(c, r, d), nt = T(nc, nr); if (!BL.WATER.has(nt) || nt === 'B') continue;
         const a = corner(x, y, d), b = corner(x, y, (d + 1) % 6);
         if (under) coast += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${nt === 'L' ? '#fdba74' : '#15131a'}" stroke-width="${nt === 'L' ? 3 : 5}" stroke-linecap="round"/>`;
-        else coast += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="#f1e2b4" stroke-width="5" stroke-linecap="round"/>`;
+        else {
+          coast += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${shoreCol}" stroke-width="4.6" stroke-linecap="round"/>`;
+          const a2 = corner(x, y, d, HX + 3.5), b2 = corner(x, y, (d + 1) % 6, HX + 3.5);
+          coast += `<line x1="${a2[0].toFixed(1)}" y1="${a2[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="${foamCol}" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>`;
+        }
       }
-      if (!P) { let n = 0; L.decor.forEach(([name, amt], j) => { const cnt = Math.floor(amt + BL.hash(c, r, 10 + j)); for (let q = 0; q < cnt && n < 4; q++, n++) { const ang = BL.hash(c, r, 20 + n) * Math.PI * 2, rad = 6 + BL.hash(c, r, 30 + n) * 11, sz = ['house', 'snowpeak', 'peak'].includes(name) ? 22 : 18; decor += im(ic(name), x + Math.cos(ang) * rad - sz / 2, y + Math.sin(ang) * rad * .8 - sz / 2 - 2, sz); } }); }
+      if (!P) { let n = 0; L.decor.forEach(([name, amt], j) => { const cnt = Math.floor(amt + BL.hash(c, r, 10 + j)); for (let q = 0; q < cnt && n < 4; q++, n++) { const ang = BL.hash(c, r, 20 + n) * Math.PI * 2, rad = 6 + BL.hash(c, r, 30 + n) * 11, sz = ['house', 'snowpeak', 'peak'].includes(name) ? 22 : 19; decor += im(ic(name), x + Math.cos(ang) * rad - sz / 2, y + Math.sin(ang) * rad * .8 - sz / 2 - 2, sz); } }); }
     }
-    if (t === 'B') things += `<g transform="translate(${x},${y})"><rect x="${-W3 / 2 - 4}" y="-8" width="${W3 + 8}" height="16" fill="#a16207" stroke="#451a03" stroke-width="1.5"/>${[...Array(9)].map((_, i) => `<line x1="${-W3 / 2 - 4 + (i + 1) * (W3 + 8) / 10}" y1="-8" x2="${-W3 / 2 - 4 + (i + 1) * (W3 + 8) / 10}" y2="8" stroke="#451a03"/>`).join('')}</g>`;
+    if (t === 'B') {
+      water += `<polygon points="${hexPts(x, y, HX + .6)}" fill="#64b3dd"/>`;
+      things += `<g transform="translate(${x},${y})"><rect x="${-W3 / 2 - 4}" y="-6" width="${W3 + 8}" height="16" rx="2" fill="#57534e" stroke="#1b1b1f" stroke-width="1.8"/><rect x="${-W3 / 2 - 4}" y="-10" width="${W3 + 8}" height="14" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.8"/>${[...Array(7)].map((_, i) => `<line x1="${(-W3 / 2 + (i + 1) * (W3 + 2) / 8).toFixed(1)}" y1="-9" x2="${(-W3 / 2 + (i + 1) * (W3 + 2) / 8).toFixed(1)}" y2="3" stroke="#451a03" stroke-width="1.6"/>`).join('')}<line x1="${-W3 / 2 - 2}" y1="-8" x2="${W3 / 2 + 2}" y2="-8" stroke="#fde68a" stroke-width="1.5"/></g>`;
+    }
     if (P) {
-      const big = P.type === 'worldboss' ? 58 : P.type === 'boss' ? 52 : P.type === 'cage' ? 40 : P.type === 'monster' ? 34 : ['gate', 'reactor'].includes(P.icon) ? 40 : 32;
+      const big = P.type === 'worldboss' ? 58 : P.type === 'boss' ? 52 : ['cage', 'locked'].includes(P.type) || P.icon === 'reactor' ? 40 : P.type === 'monster' ? 34 : 38;
       things += `<a href="#pl-${k.replace(',', '-')}"><title>${esc(P.name)} (${k})</title><ellipse cx="${x}" cy="${y + big / 2 - 6}" rx="${big / 2.6}" ry="4" fill="#0003"/>${im(ic(P.icon, P.type === 'monster' ? P.col : undefined), x - big / 2, y - big / 2 - 4, big)}</a>`;
       if (P.type === 'boss') things += `<rect x="${x - 20}" y="${y + 16}" width="40" height="6" fill="#fff" stroke="#111" stroke-width="1.2"/><rect x="${x - 19.4}" y="${y + 16.6}" width="38.8" height="4.8" fill="#e11d48"/>`;
       if (P.type === 'monster') things += `<rect x="${x - 13}" y="${y + 13}" width="26" height="5" fill="#fff" stroke="#111"/><rect x="${x - 12.5}" y="${y + 13.5}" width="25" height="4" fill="#f59e0b"/>`;
@@ -197,8 +229,16 @@ function worldSVG(under, names) {
     }
     if (!under && BL.CRUMBS.includes(k)) things += im(ic('crumbs'), x - 18, y - 14, 36);
   }
+  if (!under) {
+    ROADS.forEach(rp => {
+      for (let i = 0; i < rp.length - 1; i++) {
+        const [x1, y1] = ctr(...BL.unkey(rp[i])), [x2, y2] = ctr(...BL.unkey(rp[i + 1]));
+        roads += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#78350f" stroke-width="6.5" stroke-linecap="round" opacity=".5"/><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e7d3a1" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="6 4"/>`;
+      }
+    });
+  }
   const y0 = HX * 1.5 * R0, h = Math.ceil(HX * 1.5 * (R1 - R0 - 1) + 2 * HX + 8);
-  return `<svg viewBox="0 ${y0.toFixed(1)} ${VBW} ${h}" role="img" aria-label="${under ? 'The Underworld' : 'Breadventure Land'}, whole map"><rect y="${y0 - 60}" width="${VBW}" height="${h + 120}" fill="${under ? '#2b2733' : '#4f9fd1'}"/>${water}${land}${coast}${decor}<g>${regions(R0, R1)}</g>${things}${labels}</svg>`;
+  return `<svg viewBox="0 ${y0.toFixed(1)} ${VBW} ${h}" role="img" aria-label="${under ? 'The Underworld' : 'Breadventure Land'}, whole map"><rect y="${y0 - 60}" width="${VBW}" height="${h + 120}" fill="${under ? '#2b2733' : '#4f9fd1'}"/>${water}${land}${ridges}${coast}<g>${roads}</g>${decor}<g>${regions(R0, R1)}</g>${things}${labels}</svg>`;
 }
 
 /* ===================== sections ===================== */
@@ -211,15 +251,18 @@ function build() {
   const qs = QUESTIONS, misc = Object.entries(MISCON);
   const bySci = L => qs.filter(q => q.s && q.s[0] === L).length;
 
-  /* ---------- needs check & sign-off first ---------- */
-  sec('signoff', '⚑ Needs check & sign-off first', 'new or changed Breadventure Land items awaiting approval before scrolling the full showcase', `
-    <div class="card" style="background:#fffdf4;border-left:10px solid #eab308">
+  /* ---------- recent approved upgrades ---------- */
+  sec('signoff', '✓ Recent visual upgrades (live on staging)', 'approved graphics showcases', `
+    <div class="card" style="background:#effaf2;border-left:10px solid #16a34a">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
         <div>
-          <h3 style="margin:0 0 4px">41-Sprite Pixel-Art UI Icon Overhaul (Replacing OS Emojis)</h3>
-          <p class="small" style="color:#333">Side-by-side Before vs After surfaces + all 41 new 12×12 pixel-art RPG icons and monoline study icons across Breadventure Land &amp; Practice.</p>
+          <h3 style="margin:0 0 4px">2.5D Map Renderer, 24×24 Landmarks &amp; 41-Sprite UI Icon Kit</h3>
+          <p class="small" style="color:#333">Both the World Map upgrade (G-01 with classic soft fog + G-02 24×24 landmarks &amp; unique dungeons) and the 41-sprite UI icon kit are now live below in <a href="#maps">The maps</a> and <a href="#icons">Sprites</a>.</p>
         </div>
-        <a class="btn" href="/staging-review/game-icons.html">Open Icon Overhaul Showcase ↗</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn" href="/staging-review/breadventure-graphics.html">Map &amp; Future Concepts ↗</a>
+          <a class="btn" href="/staging-review/game-icons.html">UI Icon Overhaul ↗</a>
+        </div>
       </div>
     </div>`);
 

@@ -276,7 +276,8 @@ const LOG = (i, m) => { try { QE.log(i, m); } catch (e) {} };
 const coinsX = n => Math.round(n * (1 + (FX().coins || 0) / 100));
 const costOf = c => Math.max(1, c - (FX().spell || 0));
 const SIGHT = 2 + (FX().sight || 0);
-let revealAll = false;
+const IS_STAGING = /^staging--|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+let revealAll = IS_STAGING && new URLSearchParams(location.search).get('reveal') === '1';
 function visibleSet() {
   const v = new Set();
   const seen = S.visited.map(unkey);
@@ -416,13 +417,13 @@ function renderMap() {
       const fill = shade(L.col, (hash(c, r, 4) - .5) * .09), el = elevOf(t);
       /* 2.5D southern cliff skirt along SE (1→2) and SW (2→3) edges where land drops to water or lower terrain */
       const c1 = corner(x, y, 1, HEXR + .5), c2 = corner(x, y, 2, HEXR + .5), c3 = corner(x, y, 3, HEXR + .5);
-      const drop = el === 2 ? 6 : 4.5, skCol = shade(L.col, DARK ? -.22 : -.26);
+      const drop = el === 2 ? 7 : 5.5, skCol = shade(L.col, DARK ? -.22 : -.26);
       for (const [d, a, b] of [[1, c1, c2], [2, c2, c3]]) {
         const [nc, nr] = nb(c, r, d), nt = inMap(nc, nr) ? T_AT(nc, nr) : '~';
         if (isWater(nc, nr) && (!DARK || nt !== '#')) {
           land += `<polygon points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${b[0].toFixed(1)},${(b[1] + drop).toFixed(1)} ${a[0].toFixed(1)},${(a[1] + drop).toFixed(1)}" fill="${skCol}" stroke="#1b1b1f" stroke-width=".75"/>`;
         } else if (!DARK && el > elevOf(nt) && !isWater(nc, nr)) {
-          ridges += `<polygon points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${b[0].toFixed(1)},${(b[1] + 4).toFixed(1)} ${a[0].toFixed(1)},${(a[1] + 4).toFixed(1)}" fill="${skCol}" stroke="#1b1b1f66" stroke-width=".7"/>`;
+          ridges += `<polygon points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${b[0].toFixed(1)},${(b[1] + 5).toFixed(1)} ${a[0].toFixed(1)},${(a[1] + 5).toFixed(1)}" fill="${skCol}" stroke="#1b1b1f66" stroke-width=".7"/>`;
         }
       }
       land += `<polygon points="${hexPts(x, y, HEXR + .5)}" fill="${fill}" stroke="${shade(L.col, -.14)}" stroke-width=".9"/>`;
