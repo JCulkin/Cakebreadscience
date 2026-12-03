@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Physics 6d · Electromagnetic induction · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/study.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-03" data-topic="physics/6d">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Physics · 6 Magnetism and electromagnetism</div>
+    <h1>6d Electromagnetic <span>induction</span></h1>
+  </div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="wrap">
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE Double Award specification 6.15–6.16)</summary>
+  <ol>
+    <li><b>6.15</b><span>know that a voltage is induced in a conductor or a coil when it moves through a magnetic field or when a magnetic field changes through it and describe the factors that affect the size of the induced voltage</span></li>
+    <li><b>6.16</b><span>describe the generation of electricity by the rotation of a magnet within a coil of wire and of a coil of wire within a magnetic field, and describe the factors that affect the size of the induced voltage</span></li>
+  </ol>
+</details>
+
+<section class="step da-only" id="induction" data-toc="Inducing a voltage (DA)">
+  <h2>Inducing a voltage <span class="spec">6.15</span></h2>
+  <p>When a conductor (wire or coil) and a magnetic field move relative to one another so the conductor <b>cuts magnetic field lines</b>, a <b>voltage</b> is induced across the conductor — this is <b>electromagnetic induction</b>:</p>
+
+  <div class="grid3" style="margin:12px 0">
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 420 420" style="width:100%;height:auto;display:block" role="img" aria-label="Stage 1: Pushing north pole into coil cuts field lines and deflects meter right (+V)" font-family="Barlow,Arial,sans-serif">
+        <defs><marker id="ntM1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+        <text x="210" y="42" text-anchor="middle" font-size="28" font-weight="900" fill="#1d4ed8">1. PUSHED IN</text>
+        <line x1="56" y1="88" x2="156" y2="88" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round" marker-end="url(#ntM1)"/>
+        <rect x="28" y="132" width="72" height="50" rx="6" fill="#2563eb" stroke="#111" stroke-width="3"/><text x="64" y="166" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">S</text>
+        <rect x="100" y="132" width="72" height="50" rx="6" fill="#dc2626" stroke="#111" stroke-width="3"/><text x="136" y="166" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">N</text>
+        <path d="M172 144 Q215 112 262 128 M172 170 Q215 202 262 186" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="6 4"/>
+        <rect x="214" y="114" width="168" height="86" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+        <g stroke="#b45309" stroke-width="6.5" fill="none" stroke-linecap="round">
+          <path d="M236 112 C246 112 246 202 256 202"/>
+          <path d="M270 112 C280 112 280 202 290 202"/>
+          <path d="M304 112 C314 112 314 202 324 202"/>
+          <path d="M338 112 C348 112 348 202 358 202"/>
+        </g>
+        <path d="M236 202 V288 H160 M358 202 V288 H260" fill="none" stroke="#111" stroke-width="3.5"/>
+        <rect x="150" y="242" width="120" height="92" rx="12" fill="#f8fafc" stroke="#111" stroke-width="3.5"/>
+        <text x="172" y="272" font-size="22" font-weight="900" fill="#64748b">−</text>
+        <text x="210" y="270" text-anchor="middle" font-size="22" font-weight="900" fill="#111">0</text>
+        <text x="246" y="272" font-size="22" font-weight="900" fill="#15803d">+</text>
+        <line x1="210" y1="318" x2="244" y2="274" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="210" cy="318" r="6" fill="#111"/>
+        <text x="210" y="370" text-anchor="middle" font-size="25" font-weight="900" fill="#15803d">Deflects RIGHT (+V)</text>
+        <text x="210" y="398" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">Cuts field lines</text>
+      </svg>
+    </figure>
+
+    <figure class="pic" data-nomatch style="margin:0;background:#fef2f2;border-color:#dc2626">
+      <svg viewBox="0 0 420 420" style="width:100%;height:auto;display:block" role="img" aria-label="Stage 2: Magnet held completely stationary inside coil cuts zero field lines and reads 0 V" font-family="Barlow,Arial,sans-serif">
+        <text x="210" y="42" text-anchor="middle" font-size="28" font-weight="900" fill="#dc2626">2. HELD STILL</text>
+        <rect x="118" y="60" width="184" height="34" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+        <text x="210" y="84" text-anchor="middle" font-size="21" font-weight="900" fill="#b91c1c">STATIONARY (v = 0)</text>
+        <rect x="114" y="114" width="192" height="86" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+        <rect x="138" y="132" width="72" height="50" rx="6" fill="#2563eb" stroke="#111" stroke-width="3"/>
+        <rect x="210" y="132" width="72" height="50" rx="6" fill="#dc2626" stroke="#111" stroke-width="3"/>
+        <g stroke="#b45309" stroke-width="6.5" fill="none" stroke-linecap="round">
+          <path d="M132 112 C142 112 142 202 152 202"/>
+          <path d="M196 112 C206 112 206 202 216 202"/>
+          <path d="M276 112 C286 112 286 202 296 202"/>
+        </g>
+        <text x="174" y="166" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">S</text>
+        <text x="246" y="166" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">N</text>
+        <path d="M132 202 V288 H160 M296 202 V288 H260" fill="none" stroke="#111" stroke-width="3.5"/>
+        <rect x="150" y="242" width="120" height="92" rx="12" fill="#fff" stroke="#111" stroke-width="3.5"/>
+        <text x="172" y="272" font-size="22" font-weight="900" fill="#64748b">−</text>
+        <text x="210" y="270" text-anchor="middle" font-size="24" font-weight="900" fill="#dc2626">0</text>
+        <text x="246" y="272" font-size="22" font-weight="900" fill="#64748b">+</text>
+        <line x1="210" y1="318" x2="210" y2="274" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="210" cy="318" r="6" fill="#111"/>
+        <text x="210" y="370" text-anchor="middle" font-size="27" font-weight="900" fill="#dc2626">READS 0 V!</text>
+        <text x="210" y="398" text-anchor="middle" font-size="20" font-weight="800" fill="#991b1b">NO field lines cut</text>
+      </svg>
+    </figure>
+
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 420 420" style="width:100%;height:auto;display:block" role="img" aria-label="Stage 3: Pulling north pole out of coil cuts field lines in opposite direction and deflects meter left (-V)" font-family="Barlow,Arial,sans-serif">
+        <defs><marker id="ntM3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker></defs>
+        <text x="210" y="42" text-anchor="middle" font-size="28" font-weight="900" fill="#7c3aed">3. PULLED OUT</text>
+        <line x1="156" y1="88" x2="56" y2="88" stroke="#7c3aed" stroke-width="8" stroke-linecap="round" marker-end="url(#ntM3)"/>
+        <rect x="28" y="132" width="72" height="50" rx="6" fill="#2563eb" stroke="#111" stroke-width="3"/><text x="64" y="166" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">S</text>
+        <rect x="100" y="132" width="72" height="50" rx="6" fill="#dc2626" stroke="#111" stroke-width="3"/><text x="136" y="166" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">N</text>
+        <path d="M172 144 Q215 112 262 128 M172 170 Q215 202 262 186" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="6 4"/>
+        <rect x="214" y="114" width="168" height="86" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+        <g stroke="#b45309" stroke-width="6.5" fill="none" stroke-linecap="round">
+          <path d="M236 112 C246 112 246 202 256 202"/>
+          <path d="M270 112 C280 112 280 202 290 202"/>
+          <path d="M304 112 C314 112 314 202 324 202"/>
+          <path d="M338 112 C348 112 348 202 358 202"/>
+        </g>
+        <path d="M236 202 V288 H160 M358 202 V288 H260" fill="none" stroke="#111" stroke-width="3.5"/>
+        <rect x="150" y="242" width="120" height="92" rx="12" fill="#f8fafc" stroke="#111" stroke-width="3.5"/>
+        <text x="172" y="272" font-size="22" font-weight="900" fill="#7c3aed">−</text>
+        <text x="210" y="270" text-anchor="middle" font-size="22" font-weight="900" fill="#111">0</text>
+        <text x="246" y="272" font-size="22" font-weight="900" fill="#64748b">+</text>
+        <line x1="210" y1="318" x2="176" y2="274" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="210" cy="318" r="6" fill="#111"/>
+        <text x="210" y="370" text-anchor="middle" font-size="25" font-weight="900" fill="#7c3aed">Deflects LEFT (−V)</text>
+        <text x="210" y="398" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">Opposite direction</text>
+      </svg>
+    </figure>
+  </div>
+
+  <h3>Motor effect (6c) vs electromagnetic induction (6d)</h3>
+  <ul class="pts">
+    <li><b>The motor effect (6c):</b> an <b>electric current</b> in a magnetic field produces a <b>force (motion)</b> — transfers energy from <i>electrical → kinetic</i>.</li>
+    <li><b>Electromagnetic induction (6d):</b> <b>relative motion</b> between a conductor and a magnetic field induces a <b>voltage</b> — transfers energy from <i>kinetic → electrical</i>.</li>
+    <li><b>Relative motion works either way:</b> moving a <b>magnet</b> through a fixed coil OR moving a <b>wire/coil</b> through a fixed magnetic field both cut field lines and induce a voltage.</li>
+    <li><b>Voltage vs current:</b> cutting magnetic field lines <i>always</i> induces a <b>voltage</b> across the ends of the conductor, even in an open circuit. An <b>induced current</b> only flows if the conductor is part of a <b>complete (closed) circuit</b>.</li>
+  </ul>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Shake-to-charge rechargeable torch</div>
+    <p>Inside an emergency torch, a cylindrical permanent magnet slides back and forth through a fixed copper coil wired to a rechargeable battery. Explain why shaking the torch recharges the battery, and why no charging happens when the torch lies on a table.</p>
+    <ol>
+      <li>When shaken, the magnet moves through the coil so the coil <b>cuts magnetic field lines</b> (the magnetic field through the coil changes).</li>
+      <li>This induces an alternating <b>voltage</b> across the coil; because the charging circuit is <b>complete</b>, an induced <b>current</b> flows to recharge the battery.</li>
+      <li>When lying still on a table, there is <b>no relative movement</b>, so <b>zero field lines are cut</b> and induced voltage = <b>0 V</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a wire inside the torch breaks so the coil forms an open circuit. If you shake the torch rapidly, is a voltage induced, and does a current flow?</summary>
+      <div class="yt-ans">A <b>voltage IS still induced</b> across the ends of the coil (because the moving magnet still cuts field lines), but <b>no current flows</b> because the circuit is incomplete.</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq da-only" data-a="1" data-why="Electromagnetic induction requires relative movement (a changing magnetic field) so field lines are cut; when stationary, 0 V is induced.">
+      <div class="mq-stem">1. A very strong neodymium magnet sits completely still inside a 1000-turn coil. What voltage is induced across the coil?</div>
+      <div class="mq-opts">
+        <button>A large constant voltage</button>
+        <button>0 V (zero voltage)</button>
+        <button>An alternating voltage</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="0" data-why="Cutting field lines always induces a voltage across the rod's ends, even though current cannot flow around an open circuit.">
+      <div class="mq-stem">2. A copper rod with disconnected ends (open circuit) is moved rapidly across a magnetic field. What happens?</div>
+      <div class="mq-opts">
+        <button>A voltage is induced across the rod, but no continuous current flows</button>
+        <button>Neither a voltage nor a current is produced</button>
+        <button>A current flows without any induced voltage</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<section class="step da-only" id="factors" data-toc="Size &amp; direction (DA)">
+  <h2>Size &amp; direction of induced voltage <span class="spec">6.15</span></h2>
+  <p>To induce a voltage, a conductor must move <b>across</b> magnetic field lines rather than sliding parallel along them — and how fast and densely those lines are cut controls the size of the voltage:</p>
+
+  <div class="grid2" style="margin:12px 0">
+    <figure class="pic" data-nomatch style="margin:0;background:#f0fdf4;border-color:#15803d">
+      <svg viewBox="0 0 520 360" style="width:100%;height:auto;display:block" role="img" aria-label="Wire moving at 90 degrees across N to S magnetic field lines cuts lines and induces maximum voltage" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="nfB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+          <marker id="nfU" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+        </defs>
+        <text x="260" y="42" text-anchor="middle" font-size="25" font-weight="900" fill="#15803d">PERPENDICULAR MOTION (90°)</text>
+        <rect x="34" y="102" width="74" height="140" rx="8" fill="#dc2626" stroke="#111" stroke-width="3"/><text x="71" y="186" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">N</text>
+        <rect x="412" y="102" width="74" height="140" rx="8" fill="#2563eb" stroke="#111" stroke-width="3"/><text x="449" y="186" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">S</text>
+        <g stroke="#0f766e" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#nfB)">
+          <line x1="114" y1="128" x2="400" y2="128"/>
+          <line x1="114" y1="172" x2="400" y2="172"/>
+          <line x1="114" y1="216" x2="400" y2="216"/>
+        </g>
+        <circle cx="260" cy="172" r="18" fill="#b45309" stroke="#111" stroke-width="3.5"/>
+        <line x1="260" y1="150" x2="260" y2="74" stroke="#15803d" stroke-width="8" stroke-linecap="round" marker-end="url(#nfU)"/>
+        <rect x="272" y="138" width="18" height="18" fill="none" stroke="#15803d" stroke-width="3"/>
+        <text x="340" y="96" font-size="22" font-weight="900" fill="#15803d">90° cut</text>
+        <text x="260" y="294" text-anchor="middle" font-size="25" font-weight="900" fill="#15803d">✓ MAXIMUM VOLTAGE</text>
+        <text x="260" y="328" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">Cuts straight across field lines</text>
+      </svg>
+    </figure>
+
+    <figure class="pic" data-nomatch style="margin:0;background:#fef2f2;border-color:#dc2626">
+      <svg viewBox="0 0 520 360" style="width:100%;height:auto;display:block" role="img" aria-label="Wire moving parallel along N to S magnetic field lines cuts zero lines and induces 0 V" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="nfB2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+          <marker id="nfP" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+        </defs>
+        <text x="260" y="42" text-anchor="middle" font-size="25" font-weight="900" fill="#dc2626">PARALLEL MOTION (0°)</text>
+        <rect x="34" y="102" width="74" height="140" rx="8" fill="#dc2626" stroke="#111" stroke-width="3"/><text x="71" y="186" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">N</text>
+        <rect x="412" y="102" width="74" height="140" rx="8" fill="#2563eb" stroke="#111" stroke-width="3"/><text x="449" y="186" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">S</text>
+        <g stroke="#0f766e" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#nfB2)">
+          <line x1="114" y1="128" x2="400" y2="128"/>
+          <line x1="114" y1="172" x2="400" y2="172"/>
+          <line x1="114" y1="216" x2="400" y2="216"/>
+        </g>
+        <circle cx="215" cy="172" r="18" fill="#b45309" stroke="#111" stroke-width="3.5"/>
+        <line x1="238" y1="172" x2="334" y2="172" stroke="#dc2626" stroke-width="8" stroke-linecap="round" marker-end="url(#nfP)"/>
+        <text x="286" y="154" text-anchor="middle" font-size="21" font-weight="900" fill="#dc2626">along lines</text>
+        <text x="260" y="294" text-anchor="middle" font-size="25" font-weight="900" fill="#dc2626">✗ 0 V INDUCED</text>
+        <text x="260" y="328" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">Zero field lines cut!</text>
+      </svg>
+    </figure>
+  </div>
+
+  <h3>Factors controlling size and direction</h3>
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>What you want to change</th><th>How to do it</th><th>Why it works</th></tr></thead>
+      <tbody>
+        <tr><th><b>Increase size</b> (magnitude) of induced voltage</th><td><b>1.</b> Move the magnet or wire <b>faster</b><br><b>2.</b> Use a <b>stronger magnet</b><br><b>3.</b> Use a coil with <b>more turns</b> (or add a <b>soft-iron core</b>)</td><td>Cuts more field lines per second; denser field lines; each turn adds to the total induced voltage</td></tr>
+        <tr><th><b>Reverse direction</b> (+ / − sign) of induced voltage</th><td><b>1.</b> Reverse the <b>direction of movement</b> (in vs out)<br><b>2.</b> Reverse the <b>poles of the magnet</b> (N vs S)</td><td>Field lines are cut in the opposite direction (<i>Note: reversing BOTH at once cancels out → same sign!</i>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Predicting size and + / − sign</div>
+    <p>Pushing the <b>north</b> pole of a magnet into a <b>200-turn</b> coil at speed <i>v</i> gives a peak reading of <b>+15 mV</b>. Predict the peak reading (with sign) when:</p>
+    <ol>
+      <li>The <b>north</b> pole is pushed into a <b>600-turn</b> coil at speed <i>v</i>: 3× as many turns → 3 × (+15) = <b>+45 mV</b>.</li>
+      <li>The <b>south</b> pole is pushed into the <b>200-turn</b> coil at speed <b>2<i>v</i></b>: double speed gives 30 mV, and opposite pole flips the sign → <b>−30 mV</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: the SOUTH pole is PULLED OUT of the 200-turn coil at speed 2v. Predict the peak reading and sign.</summary>
+      <div class="yt-ans">Double speed → 30 mV. Compared with pushing N in (+), BOTH the pole (S instead of N) AND the motion (pulling out instead of pushing in) are reversed — two reversals cancel out, giving <b>+30 mV</b>!</div>
+    </details>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Vague wording loses marks</div>
+    <ul class="pts" style="margin-bottom:0">
+      <li>Never write <i>“use a bigger magnet”</i> — examiners require <b>stronger magnet</b> (or stronger magnetic field).</li>
+      <li>When a magnet stops moving inside a coil, never write <i>“the voltage stays the same”</i> — state clearly that the induced voltage drops to <b>0 V (zero)</b>.</li>
+    </ul>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq da-only" data-a="2" data-why="Swapping the magnet poles reverses the sign (+ to −) of the induced voltage, not its magnitude.">
+      <div class="mq-stem">1. Which change reverses the SIGN (+ / −) of the induced voltage without changing its peak size?</div>
+      <div class="mq-opts">
+        <button>Doubling the number of turns on the coil</button>
+        <button>Moving the magnet twice as fast</button>
+        <button>Pushing the opposite pole of the same magnet in at the same speed</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="0" data-why="Moving parallel to the horizontal field lines cuts zero magnetic field lines, so 0 V is induced.">
+      <div class="mq-stem">2. Magnetic field lines run horizontally from left (N) to right (S). Which wire movement induces 0 V?</div>
+      <div class="mq-opts">
+        <button>Moving horizontally from left to right along the field lines</button>
+        <button>Moving vertically upwards across the field lines</button>
+        <button>Moving vertically downwards across the field lines</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<section class="step da-only" id="generators" data-toc="Generators (DA)">
+  <h2>Generators: rotating coils &amp; magnets <span class="spec">6.16</span></h2>
+  <p>An electrical <b>generator</b> transfers <b>kinetic energy → electrical energy</b> by continuously rotating either a <b>coil inside a magnetic field</b> or a <b>magnet inside a fixed coil</b>:</p>
+
+  <div class="grid2" style="margin:12px 0">
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 500 500" style="width:100%;height:auto;display:block" role="img" aria-label="Simple a.c. generator with rotating coil, slip rings and carbon brushes" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="ngFld" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+        </defs>
+        <text x="250" y="38" text-anchor="middle" font-size="27" font-weight="900" fill="#0f766e">Rotating-coil a.c. generator</text>
+        <polygon points="24,102 106,102 126,130 126,270 24,270" fill="#dc2626" stroke="#111" stroke-width="3.5"/><text x="70" y="200" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">N</text>
+        <polygon points="374,130 394,102 476,102 476,270 374,270" fill="#2563eb" stroke="#111" stroke-width="3.5"/><text x="430" y="200" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">S</text>
+        <g stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ngFld)">
+          <line x1="132" y1="146" x2="364" y2="146"/>
+          <line x1="132" y1="190" x2="364" y2="190"/>
+          <line x1="132" y1="234" x2="364" y2="234"/>
+        </g>
+        <line x1="250" y1="60" x2="250" y2="432" stroke="#94a3b8" stroke-width="5" stroke-dasharray="10 6"/>
+        <path d="M166 208 L192 122 L308 122" fill="none" stroke="#1d4ed8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M308 122 L334 208 L266 208 L266 382" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M166 208 L234 208 L234 330" fill="none" stroke="#1d4ed8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Slip rings + brushes (labels cleanly above external wires!) -->
+        <ellipse cx="250" cy="334" rx="36" ry="14" fill="none" stroke="#eab308" stroke-width="10"/>
+        <ellipse cx="250" cy="384" rx="36" ry="14" fill="none" stroke="#eab308" stroke-width="10"/>
+        <rect x="180" y="324" width="32" height="20" rx="3" fill="#334155"/>
+        <rect x="288" y="374" width="32" height="20" rx="3" fill="#334155"/>
+        <text x="172" y="308" text-anchor="end" font-size="22" font-weight="900" fill="#b45309">Slip rings</text>
+        <line x1="176" y1="304" x2="212" y2="328" stroke="#b45309" stroke-width="2.5"/>
+        <text x="328" y="362" font-size="22" font-weight="900" fill="#334155">Brushes</text>
+        <path d="M180 334 H108 V456 H220 M320 384 H392 V456 H280" fill="none" stroke="#111" stroke-width="3.5"/>
+        <circle cx="250" cy="456" r="30" fill="#fff" stroke="#111" stroke-width="3.5"/>
+        <path d="M230 456 Q240 440 250 456 T270 456" fill="none" stroke="#7c3aed" stroke-width="4.5"/>
+      </svg>
+    </figure>
+
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 520 500" style="width:100%;height:auto;display:block" role="img" aria-label="Induced voltage versus time sine wave showing vertical coil gives 0 V and horizontal coil gives peak +V and -V" font-family="Barlow,Arial,sans-serif">
+        <text x="260" y="38" text-anchor="middle" font-size="27" font-weight="900" fill="#c62828">Coil angle vs output voltage</text>
+        <text x="78" y="92" text-anchor="middle" font-size="20" font-weight="900" fill="#475569">0° Vert</text>
+        <text x="178" y="92" text-anchor="middle" font-size="20" font-weight="900" fill="#15803d">90° Horiz</text>
+        <text x="278" y="92" text-anchor="middle" font-size="20" font-weight="900" fill="#475569">180° Vert</text>
+        <text x="378" y="92" text-anchor="middle" font-size="20" font-weight="900" fill="#7c3aed">270° Horiz</text>
+        <text x="476" y="92" text-anchor="middle" font-size="20" font-weight="900" fill="#475569">360°</text>
+        <!-- Axes -->
+        <line x1="78" y1="130" x2="78" y2="424" stroke="#111" stroke-width="4"/>
+        <line x1="62" y1="278" x2="496" y2="278" stroke="#111" stroke-width="4"/>
+        <text x="56" y="160" text-anchor="end" font-size="22" font-weight="900" fill="#15803d">+V</text>
+        <text x="56" y="286" text-anchor="end" font-size="22" font-weight="900" fill="#111">0</text>
+        <text x="56" y="414" text-anchor="end" font-size="22" font-weight="900" fill="#7c3aed">−V</text>
+        <!-- Sine wave -->
+        <path d="M78 278 C112 154, 144 154, 178 154 C212 154, 244 154, 278 278 C312 402, 344 402, 378 402 C412 402, 444 402, 478 278" fill="none" stroke="#c62828" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="78" cy="278" r="8" fill="#fff" stroke="#111" stroke-width="3.5"/>
+        <circle cx="178" cy="154" r="10" fill="#15803d" stroke="#fff" stroke-width="3"/>
+        <circle cx="278" cy="278" r="8" fill="#fff" stroke="#111" stroke-width="3.5"/>
+        <circle cx="378" cy="402" r="10" fill="#7c3aed" stroke="#fff" stroke-width="3"/>
+        <circle cx="478" cy="278" r="8" fill="#fff" stroke="#111" stroke-width="3.5"/>
+        <!-- Bottom key -->
+        <rect x="26" y="440" width="468" height="44" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="260" y="469" text-anchor="middle" font-size="22" font-weight="900" fill="#111"><tspan fill="#15803d">Horizontal = PEAK V</tspan> &nbsp;|&nbsp; <tspan fill="#475569">Vertical = 0 V</tspan></text>
+      </svg>
+    </figure>
+  </div>
+
+  <h3>1. Rotating a coil in a magnetic field (simple a.c. generator)</h3>
+  <ul class="pts">
+    <li>As the coil spins, its two long sides cut through the magnetic field lines, inducing a voltage.</li>
+    <li><b>Slip rings and carbon brushes</b> maintain continuous electrical contact with the external circuit without letting the wires twist and snap.</li>
+    <li>Every <b>half turn (180°)</b>, each side of the coil reverses its direction of motion (up vs down) through the field, so the induced voltage and current <b>reverse direction every half turn</b> (<b>alternating current, a.c.</b>).</li>
+    <li><b>Doubling rotation speed</b> changes the oscilloscope trace in <b>two</b> ways: <b>peak voltage (amplitude) doubles</b> AND <b>frequency doubles</b> (time period halves).</li>
+  </ul>
+
+  <div class="exam-tip">
+    <div class="callout-tag">Exam trap — Why HORIZONTAL coil = maximum voltage!</div>
+    <p style="margin-bottom:0">With horizontal field lines (N on left, S on right), induced voltage is <b>0 V when the coil is vertical</b> (sides move momentarily <i>parallel</i> to field lines, cutting none) and <b>MAXIMUM when the coil is horizontal</b> (sides move vertically at <b>90°</b> straight across the field lines, cutting them fastest!).</p>
+  </div>
+
+  <h3>2. Rotating a magnet inside a fixed coil (dynamos &amp; power stations)</h3>
+  <div class="grid2" style="margin:12px 0;align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <video preload="none" src="img/ind-dynamo.mp4" poster="img/ind-dynamo.webp" autoplay loop muted playsinline style="width:100%;height:220px;object-fit:contain;background:#262626;display:block"></video>
+      <figcaption><b>Bicycle dynamo:</b> the tyre spins a permanent magnet inside a stationary coil on a soft-iron core — no slip rings or brushes needed!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/ind-turbine.webp" alt="Giant steam turbine and electrical generator in a power station">
+      <figcaption><b>Power stations:</b> high-pressure steam, falling water, or wind spins a turbine coupled to a rotating electromagnet inside fixed stator coils.</figcaption>
+    </figure>
+  </div>
+  <ul class="pts">
+    <li>As the magnet spins inside the fixed coil, the magnetic field through the coil <b>changes strength and reverses direction every half turn</b>, inducing an <b>alternating voltage</b>.</li>
+    <li>When a cyclist pedals faster, the field changes faster → <b>larger voltage and brighter headlamp</b>; when stopped, the field stops changing → <b>0 V</b> (lamp goes out).</li>
+  </ul>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> d.c. dynamos (split-ring commutators) &amp; moving-coil microphones</summary>
+    <div style="padding-top:10px">
+      <p><b>Alternator vs d.c. dynamo:</b> Replacing the two slip rings on a spinning-coil generator with a <b>split-ring commutator</b> swaps the brush connections every half turn right as the coil passes vertical (0 V). That keeps current leaving the same brush positive (+), producing pulsing <b>direct current (d.c.)</b> instead of a.c.</p>
+      <figure class="pic" style="max-width:520px;margin:12px auto">
+        <video preload="none" src="img/ind-mic.mp4" poster="img/ind-mic.webp" autoplay loop muted playsinline style="width:100%;height:auto;display:block;border-radius:10px"></video>
+        <figcaption><b>Moving-coil microphone (reverse of a loudspeaker):</b> sound pressure waves make the diaphragm and attached coil vibrate inside a permanent magnet’s field, cutting field lines to induce a matching alternating current with the exact frequency of the sound.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq da-only" data-a="1" data-why="When the coil is horizontal, its long sides travel vertically at 90° across the horizontal N → S field lines, cutting them at the maximum rate.">
+      <div class="mq-stem">1. In a simple a.c. generator with horizontal field lines, at what coil orientation is the induced voltage MAXIMUM?</div>
+      <div class="mq-opts">
+        <button>Vertical (perpendicular to the field lines)</button>
+        <button>Horizontal (parallel to the field lines, so its sides cut across at 90°)</button>
+        <button>Induced voltage is constant at every angle</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="2" data-why="Spinning twice as fast cuts field lines twice as fast (2× peak voltage) and completes twice as many rotations per second (2× frequency, half period).">
+      <div class="mq-stem">2. Spinning an a.c. generator at TWICE the speed produces a trace with:</div>
+      <div class="mq-opts">
+        <button>Twice the peak voltage and the same time period</button>
+        <button>The same peak voltage and twice the frequency</button>
+        <button>Twice the peak voltage AND twice the frequency (half the time period)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="check" data-toc="Summary &amp; test">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li class="da-only"><b>Electromagnetic induction (DA, 6.15):</b> a <b>voltage</b> is induced across a conductor when it <b>cuts magnetic field lines</b> (relative movement or changing field); if the circuit is complete, an induced <b>current</b> flows.</li>
+      <li class="da-only"><b>Stationary = 0 V (DA, 6.15):</b> a magnet held still inside a coil (or a wire moving parallel to field lines) cuts <b>no field lines</b>, so induced voltage is <b>0 V</b>.</li>
+      <li class="da-only"><b>Size &amp; sign (DA, 6.15):</b> increase voltage with <b>faster motion</b>, a <b>stronger magnet</b>, or <b>more turns</b> (plus a soft-iron core); reverse sign (+ / −) by reversing motion OR swapping poles.</li>
+      <li class="da-only"><b>Generators (DA, 6.16):</b> rotating a coil in a magnetic field (with <b>slip rings</b>) or rotating a magnet inside a fixed coil induces <b>a.c.</b> — voltage peaks when a spinning coil is <b>horizontal</b> (cutting horizontal lines at 90°) and is <b>0 V</b> when vertical.</li>
+    </ul>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="P6d"></div>
+
+  <h3 style="margin-top:24px">Diagram questions</h3>
+  <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh question.</p>
+  <div class="da-only" data-comp="dq" data-id="P6.15-d1" data-seed="1048573"></div>
+  <div class="da-only" data-comp="dq" data-id="P6.15-d2" data-seed="2097149"></div>
+  <div class="da-only" data-comp="dq" data-id="P6.16-d1" data-seed="3141593"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Physics 6d</h3>
+    <p style="font-size:15px">Lock electromagnetic induction and generators into long-term memory with flashcards, practice questions, equations, and 6-markers:</p>
+    <div class="next-links">
+      <a href="/Flashcards/?sub=P6d">🃏 Flashcards (6d) →</a>
+      <a href="/quiz/practice.html?sub=P6d">📝 Practice Questions (6d) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=P6d">⚔️ Breadventure Land (6d) →</a>
+      <a href="/interactive/physics-equations/">📐 Physics Equations →</a>
+      <a class="da-only" href="/interactive/physics-long-answer/#magnetism-electromagnetic-induction">✍️ 6-Marker: Electromagnetic induction</a>
+      <a class="da-only" href="/interactive/physics-long-answer/#magnetism-generating-electricity">✍️ 6-Marker: Generating electricity</a>
+      <a class="da-only" href="/printables/worksheets/physics/6e_induction_generators.html">📄 Worksheet: Induction &amp; generators</a>
+      <a href="/lessons/physics/6c/">📖 Prev: 6c Electromagnetism</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="qsrc">
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Induction requires relative movement so magnetic field lines are cut. When the magnet is stationary, no field lines are cut and 0 V is induced."><p>A strong bar magnet is held completely stationary inside a coil connected to a sensitive voltmeter. What does the voltmeter read?</p><ol><li>A steady positive voltage</li><li>0 V, because no magnetic field lines are being cut</li><li>An alternating voltage</li><li>A steady negative voltage</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Reversing the poles reverses the direction (+ or − sign) of the induced voltage, not its magnitude. Faster motion, more turns, and a stronger magnet all increase magnitude."><p>Which change does NOT increase the magnitude of the voltage induced when a magnet is pushed into a coil?</p><ol><li>Moving the magnet faster</li><li>Using a coil with more turns of wire</li><li>Reversing the poles of the magnet</li><li>Using a stronger magnet</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Reversing BOTH the pole (south instead of north) AND the direction of motion (pulling out instead of pushing in) cancels out, giving the same deflection (+)."><p>Pushing a north pole into a coil deflects a centre-zero meter to the right (+). Which action also deflects the meter to the right (+)?</p><ol><li>Pulling a south pole out of the same end of the coil</li><li>Pulling the north pole out of the same end of the coil</li><li>Pushing a south pole into the same end of the coil</li><li>Holding the north pole still inside the coil</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Moving vertically at 90° cuts straight across the horizontal N → S magnetic field lines at the maximum rate; moving horizontally slides parallel to the lines and induces 0 V."><p>A straight wire sits between horizontal N → S magnetic field lines. Which movement induces the LARGEST voltage across the wire?</p><ol><li>Moving horizontally from N towards S</li><li>Moving vertically upwards at 90° across the field lines</li><li>Holding the wire still mid-way between the poles</li><li>Moving horizontally from S towards N</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="At the horizontal position, the long sides of the coil move vertically at 90° across the horizontal field lines, cutting them at the maximum rate."><p>In a simple a.c. generator with horizontal field lines, when is the induced voltage at its MAXIMUM peak value?</p><ol><li>When the coil is vertical</li><li>When the coil is horizontal, cutting field lines at 90°</li><li>Only at the instant the coil starts moving</li><li>At every angle equally</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Doubling rotation speed doubles the rate at which field lines are cut (2× peak voltage) and completes twice as many turns per second (2× frequency, half the period)."><p>The coil of an a.c. generator is rotated at TWICE the speed. How does the oscilloscope voltage–time trace change?</p><ol><li>Peak voltage doubles; period stays the same</li><li>Peak voltage stays the same; frequency doubles</li><li>Peak voltage doubles AND frequency doubles (period halves)</li><li>Peak voltage halves and period doubles</li></ol></div>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/phys.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/study.js"></script>
+</body>
+</html>

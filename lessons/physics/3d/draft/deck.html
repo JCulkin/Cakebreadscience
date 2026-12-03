@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Physics 3d · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-03" data-topic="physics/3d" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Physics · 3 Waves · Class Slides</div>
+  <h1>3d Light and <span>sound</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Class Slides</h2>
+    <p>1600×900 interactive presentation for the board (spec 3.14–3.23). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <div class="l-acts">
+      <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
+      <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
+      <a class="l-btn" href="index.html">📖 Open Revision Notes</a>
+    </div>
+    <div class="l-meta">Shortcuts while presenting: <b>→ / Space / Click</b> next reveal · <b>Shift+→</b> next slide (all revealed) · <b>G</b> slide overview · <b>B</b> blank screen · <b>F</b> full screen · <b>Esc</b> exit.</div>
+  </div>
+</main>
+
+<div id="qsrc">
+<div class="q" data-type="mc" data-a="1"><p>A ray of light hits a flat mirror at an angle of 35° to the mirror surface. What is the angle of reflection?</p><ol><li>35°</li><li>55°</li><li>70°</li><li>110°</li></ol></div>
+<div class="q" data-type="mc" data-a="0"><p>What happens when a ray of light passes from air into a glass block at an angle?</p><ol><li>It slows down and bends towards the normal</li><li>It slows down and bends away from the normal</li><li>It speeds up and bends towards the normal</li><li>It speeds up and bends away from the normal</li></ol></div>
+<div class="q" data-type="mc" data-a="2"><p>What is meant by the critical angle c of glass?</p><ol><li>The angle at which all light is absorbed by the glass</li><li>The smallest angle at which light enters glass from air</li><li>The angle of incidence in glass for which the angle of refraction is 90°</li><li>The angle between the incident ray and the glass surface</li></ol></div>
+<div class="q" data-type="mc" data-a="2"><p>Which wave property makes total internal reflection possible in a curved glass optical fibre?</p><ol><li>Light enters from air at 90° to the cladding</li><li>The outer cladding has a higher refractive index than the core</li><li>Light inside the denser core hits the boundary at an angle greater than the critical angle</li><li>Sound waves push glass molecules along the core</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1"><p>Which statement correctly compares light waves and sound waves?</p><ol><li>Both light and sound are transverse waves</li><li>Light is transverse; sound is longitudinal</li><li>Light is longitudinal; sound is transverse</li><li>Both light and sound need particles to travel</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1"><p>Light enters glass from air with i = 45° and r = 28° (sin 45° = 0.707, sin 28° = 0.469). What is the refractive index n?</p><ol><li>0.66</li><li>1.51</li><li>1.61</li><li>0.33</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1"><p>Diamond has a refractive index of 2.42. Which calculation gives its critical angle c?</p><ol><li>sin⁻¹(2.42)</li><li>1 ÷ sin(2.42°)</li><li>sin⁻¹(1 ÷ 2.42)</li><li>2.42 ÷ sin 90°</li></ol></div>
+</div>
+
+<div id="deck-src">
+
+  <!-- 1: Hero Title Slide -->
+  <section class="ps tslide"><img decoding="async" loading="lazy" class="tbg" src="img/ls-hero-concert.webp" alt="Stage concert beams of light and live rock music filling an arena" style="object-position:center"><div class="tbox" style="top:auto;bottom:56px;transform:none"><div class="tkick">IGCSE Physics · Topic 3d</div><h1>Light and <span class="em">sound</span></h1></div></section>
+
+  <!-- 2: Basics of light (3.14) -->
+  <section class="ps" data-nomatch>
+    <h2>Basics of light</h2>
+    <div class="row" style="gap:44px">
+      <div class="col pt-stack" style="flex:1.05">
+        <div class="pt-item" style="--pc:#d97706">
+          <div class="pt-h">Electromagnetic wave</div>
+          <div class="pt-b">Travels in <b>straight lines</b> at <b>3.0 × 10<sup>8</sup> m/s</b> in a vacuum (transverse wave)</div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#c62828">
+          <div class="pt-h">Luminous objects</div>
+          <div class="pt-b"><b>Emit</b> their own light — e.g. the Sun, stars, a switched-on lamp or laser</div>
+        </div>
+        <div class="pt-item" data-s="2" style="--pc:#1565c0">
+          <div class="pt-h">Non-luminous objects</div>
+          <div class="pt-b">Do not emit light — we see them only when they <b>reflect light into our eyes</b> (e.g. a book, the Moon)</div>
+        </div>
+      </div>
+      <div class="fig" style="flex:.95">
+        <svg viewBox="0 0 640 520" style="width:100%;height:100%;display:block" role="img" aria-label="Luminous lamp emits straight light ray onto a non-luminous book, which reflects the ray into the observer's eye" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <radialGradient id="lsGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#facc15" stop-opacity=".45"/><stop offset="100%" stop-color="#facc15" stop-opacity="0"/></radialGradient>
+            <marker id="lsRayArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+          </defs>
+          <!-- Luminous Lamp -->
+          <circle cx="490" cy="115" r="88" fill="url(#lsGlow)"/>
+          <rect x="470" y="34" width="40" height="24" rx="5" fill="#64748b" stroke="#111" stroke-width="3.5"/>
+          <path d="M462 58 Q442 104 458 136 A36 36 0 1 0 522 136 Q538 104 518 58 Z" fill="#fde047" stroke="#111" stroke-width="4"/>
+          <path d="M478 132 L484 96 L496 96 L502 132" fill="none" stroke="#b45309" stroke-width="3"/>
+          <text x="538" y="218" text-anchor="middle" font-size="27" font-weight="900" fill="#b45309">Luminous source</text>
+          <text x="538" y="246" text-anchor="middle" font-size="22" font-weight="700" fill="#444">(emits light)</text>
+
+          <!-- Non-luminous Book -->
+          <g transform="translate(310 390)">
+            <polygon points="-125,0 -15,-48 125,-6 15,44" fill="#ea580c" stroke="#111" stroke-width="4"/>
+            <polygon points="-125,0 15,44 15,72 -125,28" fill="#fef3c7" stroke="#111" stroke-width="4"/>
+            <polygon points="15,44 125,-6 125,22 15,72" fill="#fed7aa" stroke="#111" stroke-width="4"/>
+          </g>
+          <text x="315" y="498" text-anchor="middle" font-size="27" font-weight="900" fill="#1565c0">Non-luminous book</text>
+
+          <!-- Eye -->
+          <g transform="translate(118 145)">
+            <path d="M-64 0 Q0 -48 64 0 Q0 48 -64 0 Z" fill="#fff" stroke="#111" stroke-width="4.5"/>
+            <circle cx="8" cy="0" r="24" fill="#1d4ed8" stroke="#111" stroke-width="3.5"/>
+            <circle cx="10" cy="0" r="11" fill="#111"/>
+            <circle cx="15" cy="-6" r="4" fill="#fff"/>
+            <path d="M-56 -26 Q0 -58 58 -24" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <text x="118" y="220" text-anchor="middle" font-size="27" font-weight="900" fill="#111">Eye</text>
+
+          <!-- Straight Rays with mid-segment arrowheads -->
+          <g data-s="1">
+            <line x1="454" y1="162" x2="386" y2="274" stroke="#ea580c" stroke-width="6" marker-end="url(#lsRayArr)"/>
+            <line x1="392" y1="264" x2="322" y2="380" stroke="#ea580c" stroke-width="6"/>
+          </g>
+          <g data-s="2">
+            <line x1="322" y1="380" x2="230" y2="274" stroke="#ea580c" stroke-width="6" marker-end="url(#lsRayArr)"/>
+            <line x1="238" y1="283" x2="162" y2="196" stroke="#ea580c" stroke-width="6"/>
+            <text x="174" y="330" text-anchor="middle" font-size="23" font-weight="800" fill="#c2410c">reflected</text>
+            <text x="174" y="356" text-anchor="middle" font-size="23" font-weight="800" fill="#c2410c">into eye</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Single Award vs Double Award note (3.14 &amp; 3.23)</h4>
+      <p>Double Award students must recall that <b>light is transverse</b> and <b>sound is longitudinal</b>. Single Award (4SS0) narrows 3.14 and 3.23 to knowing both waves can be reflected and refracted. Also check the classic misconception that "eyes send out sight rays" — arrows MUST point from lamp → book → eye!</p>
+    </aside>
+  </section>
+
+  <!-- 3: Law of Reflection — Normal-First Stepped Construction (3.15, 3.16) -->
+  <section class="ps" data-nomatch>
+    <h2>Law of reflection</h2>
+    <div class="row" style="gap:42px">
+      <div class="fig" style="flex:1.12">
+        <svg viewBox="0 0 760 560" style="width:100%;height:100%;display:block" role="img" aria-label="Plane mirror ray diagram constructed normal-first showing angle of incidence i equals angle of reflection r measured from the 90 degree normal" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="rfArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+            <marker id="rfArrG" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#005e22"/></marker>
+          </defs>
+          <!-- Plane Mirror + back hatching -->
+          <rect x="70" y="420" width="620" height="22" fill="#cbd5e1" stroke="#111" stroke-width="4"/>
+          <line x1="70" y1="420" x2="690" y2="420" stroke="#111" stroke-width="6"/>
+          <g stroke="#475569" stroke-width="3">
+            <line x1="100" y1="442" x2="82" y2="466"/><line x1="150" y1="442" x2="132" y2="466"/><line x1="200" y1="442" x2="182" y2="466"/><line x1="250" y1="442" x2="232" y2="466"/><line x1="300" y1="442" x2="282" y2="466"/><line x1="350" y1="442" x2="332" y2="466"/><line x1="400" y1="442" x2="382" y2="466"/><line x1="450" y1="442" x2="432" y2="466"/><line x1="500" y1="442" x2="482" y2="466"/><line x1="550" y1="442" x2="532" y2="466"/><line x1="600" y1="442" x2="582" y2="466"/><line x1="650" y1="442" x2="632" y2="466"/>
+          </g>
+          <text x="380" y="508" text-anchor="middle" font-size="28" font-weight="800" fill="#334155">Plane mirror</text>
+
+          <!-- Step 1: 90° Dashed Normal FIRST -->
+          <g data-s="1">
+            <rect x="380" y="392" width="28" height="28" fill="none" stroke="#1d4ed8" stroke-width="3.5"/>
+            <line x1="380" y1="74" x2="380" y2="420" stroke="#1d4ed8" stroke-width="4.5" stroke-dasharray="14 10"/>
+            <text x="380" y="52" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4ed8">Normal (90° dashed line)</text>
+          </g>
+
+          <!-- Step 2: Incident ray + angle i to normal -->
+          <g data-s="2">
+            <path d="M294 316 A135 135 0 0 1 380 285" fill="rgba(234,88,12,.14)" stroke="#ea580c" stroke-width="4"/>
+            <line x1="126" y1="114" x2="262" y2="278" stroke="#ea580c" stroke-width="6.5" marker-end="url(#rfArr)"/>
+            <line x1="250" y1="264" x2="380" y2="420" stroke="#ea580c" stroke-width="6.5"/>
+            <text x="342" y="266" text-anchor="middle" font-size="40" font-weight="900" font-style="italic" fill="#c2410c">i</text>
+            <text x="155" y="96" text-anchor="middle" font-size="28" font-weight="800" fill="#c2410c">Incident ray</text>
+          </g>
+
+          <!-- Step 3: Reflected ray + angle r + trap guard -->
+          <g data-s="3">
+            <path d="M380 285 A135 135 0 0 1 466 316" fill="rgba(0,94,34,.14)" stroke="#005e22" stroke-width="4"/>
+            <line x1="380" y1="420" x2="512" y2="261" stroke="#005e22" stroke-width="6.5" marker-end="url(#rfArrG)"/>
+            <line x1="500" y1="276" x2="634" y2="114" stroke="#005e22" stroke-width="6.5"/>
+            <text x="418" y="266" text-anchor="middle" font-size="40" font-weight="900" font-style="italic" fill="#005e22">r</text>
+            <text x="605" y="96" text-anchor="middle" font-size="28" font-weight="800" fill="#005e22">Reflected ray</text>
+            <!-- Trap contrast on left surface -->
+            <path d="M282 420 A98 98 0 0 1 317 345" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 5"/>
+            <text x="156" y="388" text-anchor="middle" font-size="25" font-weight="900" fill="#dc2626">✗ NOT to the mirror!</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col pt-stack" style="flex:.88">
+        <div class="pt-item" data-s="1" style="--pc:#1d4ed8">
+          <div class="pt-h">1. Draw the normal first</div>
+          <div class="pt-b">Dashed line at <b>90°</b> to the mirror where the ray hits</div>
+        </div>
+        <div class="pt-item" data-s="3" style="--pc:#005e22">
+          <div class="pt-h">2. Law of reflection</div>
+          <div class="pt-b"><b>Angle of incidence (<i>i</i>) = angle of reflection (<i>r</i>)</b></div>
+        </div>
+        <div class="pt-item" data-s="3" style="--pc:#c62828">
+          <div class="pt-h">3. Same wave properties</div>
+          <div class="pt-b">Speed, frequency &amp; wavelength stay <b>unchanged</b></div>
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Board routine: Normal first! (3.15, 3.16)</h4>
+      <p>Model putting the protractor 90° mark on the mirror <b>before</b> drawing any reflected ray. Point out that Double Award (3.16) assesses ruler-drawn ray diagrams with arrows and equal angles to the normal.</p>
+    </aside>
+  </section>
+
+  <!-- 4: Hinge 1 — Surface-angle trap on reflection (3.15) -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">angle of incidence</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.72">
+        <svg viewBox="0 0 520 460" style="width:100%;height:100%;display:block" role="img" aria-label="Incident ray hitting a flat mirror at 35 degrees to the mirror surface, with a dashed 90 degree normal" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="h1Arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+          </defs>
+          <rect x="40" y="360" width="440" height="20" fill="#cbd5e1" stroke="#111" stroke-width="4"/>
+          <line x1="40" y1="360" x2="480" y2="360" stroke="#111" stroke-width="6"/>
+          <rect x="260" y="332" width="28" height="28" fill="none" stroke="#1d4ed8" stroke-width="3.5"/>
+          <line x1="260" y1="60" x2="260" y2="360" stroke="#1d4ed8" stroke-width="4.5" stroke-dasharray="13 9"/>
+          <text x="260" y="42" text-anchor="middle" font-size="27" font-weight="900" fill="#1d4ed8">Normal</text>
+          <!-- Ray at 35° to mirror (55° to normal): dx = -210, dy = -147 -->
+          <line x1="50" y1="213" x2="162" y2="291" stroke="#ea580c" stroke-width="6.5" marker-end="url(#h1Arr)"/>
+          <line x1="150" y1="283" x2="260" y2="360" stroke="#ea580c" stroke-width="6.5"/>
+          <!-- 35° surface arc -->
+          <path d="M148 360 A112 112 0 0 1 168 296" fill="rgba(220,38,38,.14)" stroke="#dc2626" stroke-width="4"/>
+          <text x="112" y="338" text-anchor="middle" font-size="34" font-weight="900" fill="#dc2626">35°</text>
+          <text x="260" y="424" text-anchor="middle" font-size="26" font-weight="800" fill="#334155">Plane mirror</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.28;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:36px">A ray strikes a mirror at <b>35° to the mirror surface</b>. What is the <b>angle of incidence</b>?</div>
+        <div class="opts hinge">
+          <div class="opt"><b>A</b><span><b>35°</b> — measured between the ray and the mirror</span></div>
+          <div class="opt correct" data-s="1"><b>B</b><span><b>55°</b> — measured between the ray and the 90° normal</span></div>
+          <div class="opt"><b>C</b><span><b>70°</b> — double the angle to the mirror surface</span></div>
+          <div class="opt"><b>D</b><span><b>110°</b> — total angle between incident and reflected rays</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">⚠ Always subtract surface angles from 90°: i = 90° − 35° = 55° (and r = 55°).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5: Sound waves (3.23) -->
+  <section class="ps" data-nomatch>
+    <h2>Sound waves</h2>
+    <div class="row" style="gap:40px">
+      <div class="col pt-stack" style="flex:.96">
+        <div class="pt-item" style="--pc:#1565c0">
+          <div class="pt-h">Longitudinal pressure wave</div>
+          <div class="pt-b">Vibrating speaker cone pushes molecules <b>back and forth parallel</b> to wave travel</div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#c62828">
+          <div class="pt-h">Needs a medium (particles)</div>
+          <div class="pt-b">Passes vibrations through solids, liquids &amp; gases — <b>cannot travel through a vacuum</b></div>
+        </div>
+        <div class="pt-item" data-s="2" style="--pc:#005e22">
+          <div class="pt-h">Reflects &amp; refracts</div>
+          <div class="pt-b">Reflected sound = an <b>echo</b>; sound also <b>refracts</b> when its speed changes</div>
+        </div>
+      </div>
+      <div class="fig" style="flex:1.04">
+        <svg viewBox="0 0 700 480" style="width:100%;height:100%;display:block" role="img" aria-label="Loudspeaker cone vibrating back and forth creating longitudinal compressions and rarefactions in air molecules" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="sndArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+            <marker id="sndDir" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker>
+          </defs>
+          <!-- Wave direction arrow at top -->
+          <line x1="170" y1="54" x2="640" y2="54" stroke="#111" stroke-width="5.5" marker-end="url(#sndDir)"/>
+          <text x="405" y="34" text-anchor="middle" font-size="26" font-weight="900" fill="#111">Direction of energy transfer (wave travel)</text>
+
+          <!-- Speaker cone -->
+          <rect x="24" y="188" width="44" height="104" rx="6" fill="#334155" stroke="#111" stroke-width="4"/>
+          <polygon points="68,188 134,132 134,348 68,292" fill="#64748b" stroke="#111" stroke-width="4"/>
+          <path d="M144 152 Q162 240 144 328" fill="none" stroke="#ea580c" stroke-width="4.5" stroke-dasharray="8 6"/>
+          <text x="80" y="394" text-anchor="middle" font-size="25" font-weight="800" fill="#334155">Vibrating</text>
+          <text x="80" y="422" text-anchor="middle" font-size="25" font-weight="800" fill="#334155">speaker</text>
+
+          <!-- Air particle bands: C (195-245), R (265-355), C (375-425), R (445-535), C (555-605) -->
+          <g fill="#1d4ed8">
+            <!-- Compression 1 -->
+            <circle cx="195" cy="155" r="7"/><circle cx="212" cy="175" r="7"/><circle cx="228" cy="150" r="7"/><circle cx="242" cy="182" r="7"/>
+            <circle cx="198" cy="215" r="7"/><circle cx="216" cy="238" r="7"/><circle cx="232" cy="208" r="7"/><circle cx="245" cy="245" r="7"/>
+            <circle cx="194" cy="278" r="7"/><circle cx="210" cy="305" r="7"/><circle cx="226" cy="272" r="7"/><circle cx="240" cy="315" r="7"/>
+            <circle cx="204" cy="332" r="7"/><circle cx="224" cy="336" r="7"/>
+            <!-- Rarefaction 1 -->
+            <circle cx="282" cy="172" r="7"/><circle cx="328" cy="162" r="7"/>
+            <circle cx="305" cy="238" r="7"/><circle cx="276" cy="296" r="7"/><circle cx="334" cy="308" r="7"/>
+            <!-- Compression 2 -->
+            <circle cx="378" cy="152" r="7"/><circle cx="395" cy="178" r="7"/><circle cx="412" cy="156" r="7"/><circle cx="426" cy="185" r="7"/>
+            <circle cx="382" cy="218" r="7"/><circle cx="398" cy="242" r="7"/><circle cx="415" cy="212" r="7"/><circle cx="428" cy="248" r="7"/>
+            <circle cx="376" cy="282" r="7"/><circle cx="394" cy="310" r="7"/><circle cx="410" cy="276" r="7"/><circle cx="424" cy="318" r="7"/>
+            <circle cx="388" cy="334" r="7"/><circle cx="412" cy="332" r="7"/>
+            <!-- Rarefaction 2 -->
+            <circle cx="468" cy="168" r="7"/><circle cx="516" cy="176" r="7"/>
+            <circle cx="492" cy="242" r="7"/><circle cx="464" cy="306" r="7"/><circle cx="520" cy="298" r="7"/>
+            <!-- Compression 3 -->
+            <circle cx="562" cy="156" r="7"/><circle cx="578" cy="180" r="7"/><circle cx="596" cy="152" r="7"/><circle cx="610" cy="186" r="7"/>
+            <circle cx="566" cy="220" r="7"/><circle cx="582" cy="245" r="7"/><circle cx="598" cy="214" r="7"/><circle cx="612" cy="250" r="7"/>
+            <circle cx="560" cy="284" r="7"/><circle cx="578" cy="312" r="7"/><circle cx="594" cy="278" r="7"/><circle cx="608" cy="320" r="7"/>
+            <circle cx="574" cy="334" r="7"/><circle cx="598" cy="332" r="7"/>
+          </g>
+
+          <!-- Single red highlighted molecule oscillating parallel -->
+          <circle cx="305" cy="238" r="11" fill="#dc2626" stroke="#fff" stroke-width="2.5"/>
+          <line x1="266" y1="238" x2="344" y2="238" stroke="#dc2626" stroke-width="4.5" marker-start="url(#sndArr)" marker-end="url(#sndArr)"/>
+          <text x="305" y="214" text-anchor="middle" font-size="21" font-weight="900" fill="#dc2626">oscillates ↔</text>
+
+          <!-- Compression / Rarefaction labels -->
+          <text x="218" y="388" text-anchor="middle" font-size="25" font-weight="900" fill="#1d4ed8">Compression</text>
+          <text x="218" y="414" text-anchor="middle" font-size="21" font-weight="700" fill="#475569">(high pressure)</text>
+          <text x="305" y="454" text-anchor="middle" font-size="25" font-weight="900" fill="#0f766e">Rarefaction (low pressure)</text>
+          <text x="402" y="388" text-anchor="middle" font-size="25" font-weight="900" fill="#1d4ed8">Compression</text>
+          <text x="586" y="388" text-anchor="middle" font-size="25" font-weight="900" fill="#1d4ed8">Compression</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6: Full-screen Interactive Wave Embed (/interactive/waves/) -->
+  <section class="ps" data-nomatch><h2>Interactive: Transverse &amp; Longitudinal Waves</h2><div class="fig nonav" style="flex:1;min-height:0" data-comp="lab-embed" data-scroll="1" data-src="/interactive/waves/" data-title="Transverse and Longitudinal Waves"></div></section>
+
+  <!-- 7: Hearing range, infrasound & ultrasound (Beyond IGCSE — PPTX Slide 11) -->
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2>Hearing range &amp; frequencies</h2>
+    <div class="fig" style="flex:1;min-height:0;margin-bottom:14px">
+      <svg viewBox="0 0 1420 390" style="width:100%;height:100%;display:block" role="img" aria-label="Sound frequency spectrum: Infrasound below 20 Hz (elephants and storms), Human hearing 20 Hz to 20,000 Hz, and Ultrasound above 20,000 Hz (bats and medical scans)" font-family="Barlow,Arial,sans-serif">
+        <!-- 3 Clean Spectrum Zones -->
+        <rect x="20" y="24" width="420" height="340" rx="18" fill="#fef2f2" stroke="#dc2626" stroke-width="4.5"/>
+        <text x="230" y="74" text-anchor="middle" font-size="36" font-weight="900" fill="#b91c1c">INFRASOUND</text>
+        <text x="230" y="114" text-anchor="middle" font-size="30" font-weight="800" fill="#111">Below 20 Hz</text>
+        <path d="M55 185 Q112 130 170 185 T285 185 T400 185" fill="none" stroke="#dc2626" stroke-width="5.5"/>
+        <image href="img/ls-elephant.webp" x="155" y="218" width="150" height="108" preserveAspectRatio="xMidYMid contain"/>
+        <text x="230" y="348" text-anchor="middle" font-size="23" font-weight="700" fill="#7f1d1d">Elephants, whales &amp; distant storms</text>
+
+        <g data-s="1">
+          <rect x="470" y="24" width="480" height="340" rx="18" fill="#f0fdf4" stroke="#15803d" stroke-width="5"/>
+          <text x="710" y="74" text-anchor="middle" font-size="36" font-weight="900" fill="#15803d">HUMAN HEARING</text>
+          <text x="710" y="114" text-anchor="middle" font-size="32" font-weight="900" fill="#111">20 Hz – 20 000 Hz (20 kHz)</text>
+          <path d="M505 185 Q530 128 555 185 T605 185 T655 185 T705 185 T755 185 T805 185 T855 185 T905 185" fill="none" stroke="#15803d" stroke-width="5.5"/>
+          <text x="710" y="268" text-anchor="middle" font-size="27" font-weight="800" fill="#14532d">Higher frequency → higher pitch</text>
+          <text x="710" y="308" text-anchor="middle" font-size="27" font-weight="800" fill="#14532d">Larger amplitude → louder sound</text>
+          <text x="710" y="348" text-anchor="middle" font-size="22" font-weight="600" fill="#334155">(Upper limit drops with age)</text>
+        </g>
+
+        <g data-s="2">
+          <rect x="980" y="24" width="420" height="340" rx="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="4.5"/>
+          <text x="1190" y="74" text-anchor="middle" font-size="36" font-weight="900" fill="#1d4ed8">ULTRASOUND</text>
+          <text x="1190" y="114" text-anchor="middle" font-size="30" font-weight="800" fill="#111">Above 20 000 Hz (&gt; 20 kHz)</text>
+          <path d="M1015 185 Q1026 128 1037 185 T1059 185 T1081 185 T1103 185 T1125 185 T1147 185 T1169 185 T1191 185 T1213 185 T1235 185 T1257 185 T1279 185 T1301 185 T1323 185 T1345 185 T1367 185" fill="none" stroke="#1d4ed8" stroke-width="4.5"/>
+          <text x="1190" y="274" text-anchor="middle" font-size="27" font-weight="800" fill="#1e3a8a">Too rapid for human eardrums</text>
+          <text x="1190" y="316" text-anchor="middle" font-size="25" font-weight="700" fill="#1e40af">Bats, dolphins, sonar &amp; fetal scans</text>
+        </g>
+      </svg>
+    </div>
+    <div class="rule-strip cols2" data-s="2">
+      <div><b>Frequency (Hz)</b> = pushes per second (<b>pitch</b>)</div>
+      <div><b>Amplitude</b> = maximum displacement (<b>loudness</b>)</div>
+    </div>
+  </section>
+
+  <!-- 8: Sound & Shockwave Demos (Beyond IGCSE — PPTX Slides 10, 11, 16, 17) -->
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2>Seeing &amp; testing sound waves</h2>
+    <div class="lcgrid" style="margin:auto 0;gap:18px 30px">
+      <a class="linkcard" href="https://www.youtube.com/watch?v=aPswnDcteS4" target="_blank" rel="noopener">
+        <img decoding="async" loading="lazy" src="img/ls-schlieren-sound.webp" alt="Schlieren imaging of sound waves in air">
+        <span class="lt"><b>Video</b>Seeing sound waves in air<small>youtube.com ↗</small></span>
+      </a>
+      <a class="linkcard" href="http://onlinetonegenerator.com/hearingtest.html" target="_blank" rel="noopener">
+        <span class="ic">🎧</span>
+        <span class="lt"><b>Interactive</b>20 Hz – 20 kHz hearing test<small>onlinetonegenerator.com ↗</small></span>
+      </a>
+      <a class="linkcard" href="https://www.youtube.com/watch?v=2awbKQ2DLRE" target="_blank" rel="noopener">
+        <img decoding="async" loading="lazy" src="img/ls-rubens-table.webp" alt="2D Rubens musical fire table showing standing pressure waves in flames">
+        <span class="lt"><b>Demo video</b>Musical 2D fire table<small>youtube.com ↗</small></span>
+      </a>
+      <a class="linkcard" href="https://www.youtube.com/watch?v=oqSJhrRY-Pc" target="_blank" rel="noopener">
+        <img decoding="async" loading="lazy" src="img/ls-tunnel-shockwave.webp" alt="Visible pressure shockwave racing down a concrete tunnel">
+        <span class="lt"><b>Demo video</b>Shockwaves in a tunnel<small>youtube.com ↗</small></span>
+      </a>
+    </div>
+    <aside class="t-note">
+      <h4>Extra elephant infrasound clip (from PPTX Slide 11)</h4>
+      <p>Optional 2-minute clip on how elephants detect distant rainstorms via low-frequency infrasound: <code>https://www.youtube.com/watch?v=uQfDazQ9Rkg</code>. Keep volume gentle above 12 kHz during the tone-generator test!</p>
+    </aside>
+  </section>
+
+  <!-- 9: Sound travels faster through denser media (Beyond IGCSE — PPTX Slide 13) -->
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2>Sound speed in media</h2>
+    <div class="fig" style="flex:1;min-height:0;margin-bottom:14px">
+      <svg viewBox="0 0 1420 430" style="width:100%;height:100%;display:block" role="img" aria-label="Sound travels at 343 m/s in air, 1480 m/s in water, and 5940 m/s in steel because closely packed particles pass on vibrations much faster" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="spG" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+          <marker id="spL" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+          <marker id="spS" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+        </defs>
+        <!-- Lane 1: Air -->
+        <rect x="20" y="14" width="1380" height="118" rx="16" fill="#fff" stroke="#111" stroke-width="3.5"/>
+        <text x="52" y="64" font-size="36" font-weight="900" fill="#dc2626">Air (gas)</text>
+        <text x="52" y="104" font-size="29" font-weight="800" fill="#334155">≈ 343 m/s</text>
+        <g fill="#dc2626">
+          <circle cx="340" cy="52" r="9"/><circle cx="425" cy="94" r="9"/><circle cx="520" cy="48" r="9"/><circle cx="615" cy="88" r="9"/><circle cx="725" cy="60" r="9"/><circle cx="835" cy="96" r="9"/><circle cx="935" cy="46" r="9"/>
+        </g>
+        <line x1="1010" y1="73" x2="1130" y2="73" stroke="#dc2626" stroke-width="6" marker-end="url(#spG)"/>
+        <text x="1265" y="82" text-anchor="middle" font-size="26" font-weight="800" fill="#991b1b">Slowest (far apart)</text>
+
+        <!-- Lane 2: Water (chaotic touching bottom-settled liquid particles) -->
+        <g data-s="1">
+          <rect x="20" y="156" width="1380" height="118" rx="16" fill="#fff" stroke="#111" stroke-width="3.5"/>
+          <text x="52" y="206" font-size="36" font-weight="900" fill="#1d4ed8">Water (liquid)</text>
+          <text x="52" y="246" font-size="29" font-weight="800" fill="#334155">≈ 1480 m/s</text>
+          <g fill="#1d4ed8">
+            <circle cx="340" cy="242" r="9"/><circle cx="358" cy="244" r="9"/><circle cx="376" cy="241" r="9"/><circle cx="394" cy="245" r="9"/><circle cx="412" cy="242" r="9"/><circle cx="430" cy="244" r="9"/><circle cx="448" cy="241" r="9"/><circle cx="466" cy="245" r="9"/><circle cx="484" cy="242" r="9"/><circle cx="502" cy="244" r="9"/><circle cx="520" cy="241" r="9"/><circle cx="538" cy="245" r="9"/><circle cx="556" cy="242" r="9"/><circle cx="574" cy="244" r="9"/><circle cx="592" cy="241" r="9"/><circle cx="610" cy="245" r="9"/><circle cx="628" cy="242" r="9"/><circle cx="646" cy="244" r="9"/><circle cx="664" cy="241" r="9"/><circle cx="682" cy="244" r="9"/>
+            <circle cx="349" cy="225" r="9"/><circle cx="367" cy="227" r="9"/><circle cx="385" cy="224" r="9"/><circle cx="403" cy="228" r="9"/><circle cx="421" cy="225" r="9"/><circle cx="439" cy="227" r="9"/><circle cx="457" cy="224" r="9"/><circle cx="475" cy="228" r="9"/><circle cx="493" cy="225" r="9"/><circle cx="511" cy="227" r="9"/><circle cx="529" cy="224" r="9"/><circle cx="547" cy="228" r="9"/><circle cx="565" cy="225" r="9"/><circle cx="583" cy="227" r="9"/><circle cx="601" cy="224" r="9"/><circle cx="619" cy="228" r="9"/><circle cx="637" cy="225" r="9"/><circle cx="655" cy="227" r="9"/><circle cx="673" cy="224" r="9"/>
+            <circle cx="358" cy="208" r="9"/><circle cx="377" cy="207" r="9"/><circle cx="395" cy="210" r="9"/><circle cx="414" cy="208" r="9"/><circle cx="432" cy="210" r="9"/><circle cx="450" cy="207" r="9"/><circle cx="469" cy="210" r="9"/><circle cx="487" cy="208" r="9"/><circle cx="505" cy="210" r="9"/><circle cx="524" cy="207" r="9"/><circle cx="542" cy="210" r="9"/><circle cx="560" cy="208" r="9"/><circle cx="579" cy="210" r="9"/><circle cx="597" cy="207" r="9"/><circle cx="615" cy="210" r="9"/><circle cx="634" cy="208" r="9"/><circle cx="652" cy="210" r="9"/>
+          </g>
+          <line x1="740" y1="215" x2="1130" y2="215" stroke="#1d4ed8" stroke-width="7" marker-end="url(#spL)"/>
+          <text x="1265" y="224" text-anchor="middle" font-size="26" font-weight="800" fill="#1e40af">~4× faster (touching)</text>
+        </g>
+
+        <!-- Lane 3: Steel -->
+        <g data-s="2">
+          <rect x="20" y="298" width="1380" height="118" rx="16" fill="#fff" stroke="#111" stroke-width="3.5"/>
+          <text x="52" y="348" font-size="36" font-weight="900" fill="#15803d">Steel (solid)</text>
+          <text x="52" y="388" font-size="29" font-weight="800" fill="#334155">≈ 5940 m/s</text>
+          <g fill="#15803d">
+            <circle cx="340" cy="336" r="9"/><circle cx="358" cy="336" r="9"/><circle cx="376" cy="336" r="9"/><circle cx="394" cy="336" r="9"/><circle cx="412" cy="336" r="9"/><circle cx="430" cy="336" r="9"/><circle cx="448" cy="336" r="9"/><circle cx="466" cy="336" r="9"/><circle cx="484" cy="336" r="9"/><circle cx="502" cy="336" r="9"/><circle cx="520" cy="336" r="9"/><circle cx="538" cy="336" r="9"/><circle cx="556" cy="336" r="9"/><circle cx="574" cy="336" r="9"/><circle cx="592" cy="336" r="9"/><circle cx="610" cy="336" r="9"/><circle cx="628" cy="336" r="9"/><circle cx="646" cy="336" r="9"/><circle cx="664" cy="336" r="9"/>
+            <circle cx="340" cy="355" r="9"/><circle cx="358" cy="355" r="9"/><circle cx="376" cy="355" r="9"/><circle cx="394" cy="355" r="9"/><circle cx="412" cy="355" r="9"/><circle cx="430" cy="355" r="9"/><circle cx="448" cy="355" r="9"/><circle cx="466" cy="355" r="9"/><circle cx="484" cy="355" r="9"/><circle cx="502" cy="355" r="9"/><circle cx="520" cy="355" r="9"/><circle cx="538" cy="355" r="9"/><circle cx="556" cy="355" r="9"/><circle cx="574" cy="355" r="9"/><circle cx="592" cy="355" r="9"/><circle cx="610" cy="355" r="9"/><circle cx="628" cy="355" r="9"/><circle cx="646" cy="355" r="9"/><circle cx="664" cy="355" r="9"/>
+            <circle cx="340" cy="374" r="9"/><circle cx="358" cy="374" r="9"/><circle cx="376" cy="374" r="9"/><circle cx="394" cy="374" r="9"/><circle cx="412" cy="374" r="9"/><circle cx="430" cy="374" r="9"/><circle cx="448" cy="374" r="9"/><circle cx="466" cy="374" r="9"/><circle cx="484" cy="374" r="9"/><circle cx="502" cy="374" r="9"/><circle cx="520" cy="374" r="9"/><circle cx="538" cy="374" r="9"/><circle cx="556" cy="374" r="9"/><circle cx="574" cy="374" r="9"/><circle cx="592" cy="374" r="9"/><circle cx="610" cy="374" r="9"/><circle cx="628" cy="374" r="9"/><circle cx="646" cy="374" r="9"/><circle cx="664" cy="374" r="9"/>
+          </g>
+          <line x1="715" y1="357" x2="1130" y2="357" stroke="#15803d" stroke-width="8" marker-end="url(#spS)"/>
+          <text x="1265" y="366" text-anchor="middle" font-size="26" font-weight="800" fill="#14532d">Fastest (~17× air!)</text>
+        </g>
+      </svg>
+    </div>
+    <div class="tip-line" data-s="2" style="font-size:32px">Opposite of light! Closely packed particles pass mechanical vibrations on faster (light is fastest in a vacuum).</div>
+  </section>
+
+  <!-- 10: Waves hitting boundaries & Absorption (PPTX Slides 14–15) -->
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2>Waves hitting boundaries</h2>
+    <div class="row" style="gap:40px">
+      <div class="fig" style="flex:1.02">
+        <svg viewBox="0 0 680 500" style="width:100%;height:100%;display:block" role="img" aria-label="Incoming wave meeting a material boundary splits into reflected, absorbed (heating the block), and transmitted/refracted waves" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="wbO" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+            <marker id="wbB" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+            <marker id="wbG" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+          </defs>
+          <rect x="60" y="210" width="560" height="150" rx="10" fill="#dbeafe" stroke="#1e3a8a" stroke-width="4"/>
+          <line x1="320" y1="60" x2="320" y2="440" stroke="#64748b" stroke-width="3.5" stroke-dasharray="11 8"/>
+          <text x="320" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#475569">Normal</text>
+
+          <!-- Incident -->
+          <line x1="110" y1="70" x2="225" y2="147" stroke="#ea580c" stroke-width="7" marker-end="url(#wbO)"/>
+          <line x1="215" y1="140" x2="320" y2="210" stroke="#ea580c" stroke-width="7"/>
+          <text x="150" y="62" text-anchor="middle" font-size="26" font-weight="900" fill="#c2410c">Incident wave</text>
+
+          <!-- Reflected -->
+          <g data-s="1">
+            <line x1="320" y1="210" x2="435" y2="133" stroke="#1d4ed8" stroke-width="5.5" marker-end="url(#wbB)"/>
+            <line x1="425" y1="140" x2="530" y2="70" stroke="#1d4ed8" stroke-width="5.5"/>
+            <text x="515" y="62" text-anchor="middle" font-size="26" font-weight="900" fill="#1d4ed8">1. Reflected</text>
+          </g>
+
+          <!-- Absorbed -->
+          <g data-s="2">
+            <path d="M260 278 Q275 262 290 278 T320 278" fill="none" stroke="#dc2626" stroke-width="5"/>
+            <path d="M250 306 Q265 290 280 306 T310 306" fill="none" stroke="#dc2626" stroke-width="5"/>
+            <text x="182" y="296" text-anchor="middle" font-size="26" font-weight="900" fill="#dc2626">2. Absorbed</text>
+            <text x="182" y="324" text-anchor="middle" font-size="21" font-weight="700" fill="#991b1b">(thermal store ↑)</text>
+          </g>
+
+          <!-- Transmitted & Refracted -->
+          <g data-s="3">
+            <line x1="320" y1="210" x2="395" y2="360" stroke="#15803d" stroke-width="6"/>
+            <line x1="395" y1="360" x2="462" y2="405" stroke="#15803d" stroke-width="6" marker-end="url(#wbG)"/>
+            <line x1="450" y1="397" x2="520" y2="444" stroke="#15803d" stroke-width="6"/>
+            <text x="510" y="476" text-anchor="middle" font-size="26" font-weight="900" fill="#15803d">3. Transmitted &amp; refracted</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col pt-stack" style="flex:.98">
+        <div class="pt-item" data-s="1" style="--pc:#1d4ed8">
+          <div class="pt-h">1. Reflection</div>
+          <div class="pt-b">Wave bounces back into the first medium (<i>i = r</i>)</div>
+        </div>
+        <div class="pt-item" data-s="2" style="--pc:#dc2626">
+          <div class="pt-h">2. Absorption</div>
+          <div class="pt-b">Wave energy transfers to the <b>thermal store</b>, heating the material (<b>darker</b> colours absorb more light)</div>
+        </div>
+        <div class="pt-item" data-s="3" style="--pc:#15803d">
+          <div class="pt-h">3. Transmission &amp; refraction</div>
+          <div class="pt-b">Passes into transparent/translucent media — happens to <b>both transverse and longitudinal waves</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11: Section Divider 3d.2 — Refraction & Refractive Index -->
+  <section class="ps tslide"><img decoding="async" loading="lazy" class="tbg" src="img/ls-glass-block.webp" alt="Narrow ray of light refracting as it enters and leaves a rectangular glass block" style="object-position:center"><div class="tbox" style="top:auto;bottom:56px;transform:none"><div class="tkick">IGCSE Physics · 3d.2</div><h1>Refraction &amp; <span class="em">refractive index</span></h1></div></section>
+
+  <!-- 12: Refraction through a rectangular glass block (3.16, 3.17) -->
+  <section class="ps" data-nomatch>
+    <h2>Refraction in a glass block</h2>
+    <div class="row" style="gap:38px">
+      <div class="fig" style="flex:1.12">
+        <svg viewBox="0 0 760 560" style="width:100%;height:100%;display:block" role="img" aria-label="Normal-first ray diagram of light entering a rectangular glass block from air, bending towards the normal, then leaving into air bending away from the normal parallel to the original ray" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="rxArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+          </defs>
+          <!-- Glass Block -->
+          <rect x="140" y="175" width="480" height="210" rx="6" fill="#dbeafe" stroke="#1e3a8a" stroke-width="4.5"/>
+          <text x="505" y="218" text-anchor="middle" font-size="27" font-weight="900" fill="#1e3a8a">Glass (slower)</text>
+          <text x="505" y="148" text-anchor="middle" font-size="26" font-weight="800" fill="#475569">Air (faster)</text>
+          <text x="505" y="426" text-anchor="middle" font-size="26" font-weight="800" fill="#475569">Air (faster)</text>
+
+          <!-- Step 1: Entry 90° Normal FIRST -->
+          <g data-s="1">
+            <rect x="270" y="151" width="24" height="24" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+            <line x1="270" y1="54" x2="270" y2="305" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="12 8"/>
+            <text x="270" y="38" text-anchor="middle" font-size="25" font-weight="900" fill="#1d4ed8">Normal 1</text>
+          </g>
+
+          <!-- Step 2: Air -> Glass bends TOWARDS normal -->
+          <g data-s="2">
+            <path d="M214 119 A78 78 0 0 1 270 97" fill="rgba(234,88,12,.16)" stroke="#ea580c" stroke-width="3.5"/>
+            <text x="246" y="88" text-anchor="middle" font-size="34" font-weight="900" font-style="italic" fill="#c2410c">i</text>
+            <line x1="125" y1="30" x2="205" y2="110" stroke="#ea580c" stroke-width="6.5" marker-end="url(#rxArr)"/>
+            <line x1="195" y1="100" x2="270" y2="175" stroke="#ea580c" stroke-width="6.5"/>
+            <!-- Unbent dashed guide -->
+            <line x1="270" y1="175" x2="365" y2="270" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6"/>
+            <!-- Refracted ray to (380, 385) -->
+            <path d="M270 256 A81 81 0 0 0 308 247" fill="rgba(29,78,216,.18)" stroke="#1d4ed8" stroke-width="3.5"/>
+            <text x="294" y="286" text-anchor="middle" font-size="34" font-weight="900" font-style="italic" fill="#1d4ed8">r</text>
+            <line x1="270" y1="175" x2="332" y2="293" stroke="#ea580c" stroke-width="6.5" marker-end="url(#rxArr)"/>
+            <line x1="324" y1="278" x2="380" y2="385" stroke="#ea580c" stroke-width="6.5"/>
+          </g>
+
+          <!-- Step 3: Glass -> Air bends AWAY (emergent parallel) + i=0° case -->
+          <g data-s="3">
+            <rect x="380" y="385" width="24" height="24" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+            <line x1="380" y1="265" x2="380" y2="515" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="12 8"/>
+            <line x1="380" y1="385" x2="462" y2="467" stroke="#ea580c" stroke-width="6.5" marker-end="url(#rxArr)"/>
+            <line x1="452" y1="457" x2="525" y2="530" stroke="#ea580c" stroke-width="6.5"/>
+            <text x="530" y="492" font-size="25" font-weight="800" fill="#c2410c">Emergent ray</text>
+            <text x="530" y="518" font-size="22" font-weight="700" fill="#475569">(parallel to incident)</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col pt-stack" style="flex:.88">
+        <div class="pt-item" data-s="2" style="--pc:#c2410c">
+          <div class="pt-h">Air → glass (denser)</div>
+          <div class="pt-b">Light <b>slows down</b> → bends <b>TOWARDS</b> the normal (<i>r &lt; i</i>)</div>
+        </div>
+        <div class="pt-item" data-s="3" style="--pc:#1565c0">
+          <div class="pt-h">Glass → air (less dense)</div>
+          <div class="pt-b">Light <b>speeds up</b> → bends <b>AWAY</b> from the normal</div>
+        </div>
+        <div class="pt-item" data-s="3" style="--pc:#005e22">
+          <div class="pt-h">Along the normal (<i>i</i> = 0°)</div>
+          <div class="pt-b">Slows down, but does <b>NOT change direction</b>!</div>
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Analogy &amp; limits (EEF Pillar 3)</h4>
+      <p>Car wheels hitting mud at an angle: the wheel entering mud first slows down first, pivoting the axle towards the normal. <b>Analogy limit:</b> light isn't an axle experiencing friction — wave speed drops, wavelength shortens, while <b>frequency stays constant</b>!</p>
+    </aside>
+  </section>
+
+  <!-- 13: Hinge 2 — Direction & cause of refraction (3.17) -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">air into glass</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.72">
+        <svg viewBox="0 0 520 460" style="width:100%;height:100%;display:block" role="img" aria-label="Ray of light in air meeting a flat glass block at an angle to the 90 degree dashed normal" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="h2Arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+          </defs>
+          <rect x="40" y="230" width="440" height="190" rx="8" fill="#dbeafe" stroke="#1e3a8a" stroke-width="4"/>
+          <text x="115" y="198" text-anchor="middle" font-size="28" font-weight="800" fill="#475569">Air</text>
+          <text x="115" y="278" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">Glass</text>
+          <rect x="260" y="204" width="26" height="26" fill="none" stroke="#1d4ed8" stroke-width="3.5"/>
+          <line x1="260" y1="44" x2="260" y2="405" stroke="#1d4ed8" stroke-width="4.5" stroke-dasharray="12 8"/>
+          <text x="260" y="30" text-anchor="middle" font-size="26" font-weight="900" fill="#1d4ed8">Normal</text>
+          <line x1="86" y1="68" x2="180" y2="156" stroke="#ea580c" stroke-width="6.5" marker-end="url(#h2Arr)"/>
+          <line x1="170" y1="146" x2="260" y2="230" stroke="#ea580c" stroke-width="6.5"/>
+          <line x1="260" y1="230" x2="424" y2="382" stroke="#94a3b8" stroke-width="3.5" stroke-dasharray="8 7"/>
+          <text x="415" y="408" text-anchor="middle" font-size="22" font-weight="700" fill="#64748b">straight path</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.28;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:36px">Light travels from <b>air into glass</b> at an angle. What happens to its <b>speed</b> and <b>direction</b>?</div>
+        <div class="opts hinge">
+          <div class="opt correct" data-s="1"><b>A</b><span><b>Slows down</b> and bends <b>towards</b> the normal</span></div>
+          <div class="opt"><b>B</b><span><b>Slows down</b> and bends <b>away from</b> the normal</span></div>
+          <div class="opt"><b>C</b><span><b>Speeds up</b> and bends <b>towards</b> the normal</span></div>
+          <div class="opt"><b>D</b><span><b>Speeds up</b> and bends <b>away from</b> the normal</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">⚠ FAST: Faster = Away, Slower = Towards the normal!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14: Practical — Investigating refraction (3.17, 3.19) -->
+  <section class="ps" data-nomatch>
+    <h2>Practical: glass block &amp; prism</h2>
+    <div class="row" style="gap:38px">
+      <div class="fig" style="flex:1.05">
+        <svg viewBox="0 0 720 540" style="width:100%;height:100%;display:block" role="img" aria-label="Ray box with narrow slit shining beam through traced rectangular glass block marked with pencil crosses X1 X2 X3 X4, plus triangular prism refraction inset" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="prArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+          </defs>
+          <!-- Ray box -->
+          <g transform="translate(88 86) rotate(42)">
+            <rect x="-46" y="-28" width="92" height="56" rx="6" fill="#334155" stroke="#111" stroke-width="3.5"/>
+            <line x1="46" y1="-7" x2="46" y2="7" stroke="#fde047" stroke-width="5"/>
+          </g>
+          <text x="245" y="54" text-anchor="middle" font-size="24" font-weight="900" fill="#334155">Ray box (narrow slit)</text>
+
+          <!-- Traced block -->
+          <rect x="175" y="190" width="320" height="175" fill="#eff6ff" stroke="#1e293b" stroke-width="3.5" stroke-dasharray="10 6"/>
+          <text x="385" y="226" text-anchor="middle" font-size="22" font-weight="800" fill="#1e3a8a">Pencil outline of block</text>
+
+          <!-- Normal -->
+          <line x1="255" y1="96" x2="255" y2="300" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="10 7"/>
+          <rect x="255" y="168" width="22" height="22" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+
+          <!-- Rays + two X crosses far apart -->
+          <line x1="125" y1="113" x2="255" y2="190" stroke="#ea580c" stroke-width="5.5"/>
+          <line x1="255" y1="190" x2="342" y2="365" stroke="#ea580c" stroke-width="5.5" marker-end="url(#prArr)"/>
+          <line x1="342" y1="365" x2="472" y2="442" stroke="#ea580c" stroke-width="5.5"/>
+
+          <!-- X crosses -->
+          <g stroke="#dc2626" stroke-width="4" stroke-linecap="round">
+            <path d="M148 118 l14 14 m0 -14 l-14 14"/>
+            <path d="M208 154 l14 14 m0 -14 l-14 14"/>
+            <path d="M376 378 l14 14 m0 -14 l-14 14"/>
+            <path d="M440 416 l14 14 m0 -14 l-14 14"/>
+          </g>
+          <text x="114" y="180" text-anchor="middle" font-size="23" font-weight="900" fill="#dc2626">2 crosses far apart</text>
+
+          <!-- Triangular prism mini-inset (3.17) -->
+          <rect x="502" y="334" width="194" height="176" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="3"/>
+          <polygon points="599,356 535,470 663,470" fill="#dbeafe" stroke="#1e3a8a" stroke-width="3.5"/>
+          <polyline points="520,438 566,413 632,417 678,450" fill="none" stroke="#ea580c" stroke-width="4.5"/>
+          <text x="599" y="496" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Triangular prism</text>
+        </svg>
+      </div>
+      <div class="col pt-stack" style="flex:.95;gap:20px">
+        <div class="pt-item" style="--pc:#c2410c">
+          <div class="pt-h">1. Trace &amp; mark crosses</div>
+          <div class="pt-b">Draw around block in pencil; mark <b>two × crosses far apart</b> on incident &amp; emergent rays</div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#1d4ed8">
+          <div class="pt-h">2. Join &amp; measure to normal</div>
+          <div class="pt-b">Remove block, join rays with a ruler, draw <b>90° normal</b>, measure <i>i</i> and <i>r</i> with a protractor</div>
+        </div>
+        <div class="pt-item" data-s="2" style="--pc:#005e22">
+          <div class="pt-h">3. Precision &amp; graph (DA 3.19)</div>
+          <div class="pt-b">Use a <b>narrow beam</b> (mark centre); repeat for 5–6 angles — gradient of <b>sin <i>i</i> vs sin <i>r</i></b> = <b><i>n</i></b>!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15: Refractive index & speed of light (Beyond IGCSE — PPTX Slide 20) -->
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2>Refractive index &amp; wave speed</h2>
+    <div class="row" style="gap:40px;align-items:center">
+      <div class="col" style="flex:.88">
+        <table class="cmp" style="font-size:32px;margin-top:0">
+          <thead><tr><th>Material</th><th><i>n</i></th></tr></thead>
+          <tbody>
+            <tr><td><b>Vacuum / Air</b></td><td>1.00</td></tr>
+            <tr><td><b>Water</b></td><td>1.33</td></tr>
+            <tr style="background:#fef9c3"><td><b>Olive oil</b></td><td><b>1.47</b></td></tr>
+            <tr><td><b>Crown glass</b></td><td>1.52</td></tr>
+            <tr><td><b>Diamond</b></td><td>2.42</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col" style="flex:1.12;display:flex;flex-direction:column;gap:18px">
+        <div class="pt-item" style="--pc:#1565c0">
+          <div class="pt-h">Speed ratio (<i>n = c ÷ v</i>)</div>
+          <div class="pt-b">How many times slower light travels in the material than in a vacuum (<b><i>c</i> = 3.00 × 10<sup>8</sup> m/s</b>)</div>
+        </div>
+        <div class="calc-q" style="margin-bottom:4px;font-size:32px">Calculate the speed of light in <b>olive oil</b> (<i>n</i> = 1.47):</div>
+        <div class="calc-steps" data-s="1" style="gap:12px">
+          <div class="calc-step" style="font-size:32px"><span class="calc-lbl" style="--sc:#1565c0;width:190px">Rearrange</span><span><i>v</i> = <i>c</i> ÷ <i>n</i> = (3.00 × 10<sup>8</sup>) ÷ 1.47</span></div>
+          <div class="calc-final" style="font-size:36px"><i>v</i> = 2.04 × 10<sup>8</sup> m/s</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16: Physical density vs optical density — Olive oil anomaly (Beyond IGCSE — PPTX Slides 21–23) -->
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2>Mass density vs optical density</h2>
+    <div class="row" style="gap:38px;align-items:center">
+      <div class="col" style="flex:1.05;display:flex;flex-direction:column;gap:20px">
+        <div class="calc-q" style="margin-bottom:0;font-size:32px">“The higher the mass density, the more light slows down and refracts.” — <b>Always true?</b></div>
+        <div class="pt-item" data-s="1" style="--pc:#dc2626">
+          <div class="pt-h">Exception: olive oil on water!</div>
+          <div class="pt-b">Olive oil <b>floats</b> on water (lower mass density: <b>0.92 &lt; 1.00 g/cm<sup>3</sup></b>)</div>
+        </div>
+        <div class="pt-item" data-s="2" style="--pc:#005e22">
+          <div class="pt-h">Higher optical density</div>
+          <div class="pt-b">Yet olive oil has a <b>higher refractive index</b> (<b>1.47 &gt; 1.33</b>), so it bends light <b>closer to the normal</b> than water or juice!</div>
+        </div>
+      </div>
+      <div class="fig" style="flex:.95">
+        <svg viewBox="0 0 640 500" style="width:100%;height:100%;display:block" role="img" aria-label="Comparison of ray bending in juice (n = 1.33, larger r) versus olive oil (n = 1.47, smaller r closer to normal, even though oil floats on water)" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="olArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+          </defs>
+          <!-- Panel 1: Water / Juice n = 1.33 -->
+          <rect x="20" y="20" width="285" height="450" rx="16" fill="#fff" stroke="#111" stroke-width="3.5"/>
+          <rect x="22" y="235" width="281" height="233" rx="14" fill="#e0f2fe"/>
+          <line x1="22" y1="235" x2="303" y2="235" stroke="#0284c7" stroke-width="4"/>
+          <line x1="162" y1="68" x2="162" y2="430" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="10 7"/>
+          <line x1="56" y1="108" x2="162" y2="235" stroke="#ea580c" stroke-width="5.5" marker-end="url(#olArr)"/>
+          <line x1="162" y1="235" x2="238" y2="408" stroke="#ea580c" stroke-width="5.5" marker-end="url(#olArr)"/>
+          <text x="162" y="54" text-anchor="middle" font-size="25" font-weight="900" fill="#0369a1">Water / Juice</text>
+          <text x="162" y="454" text-anchor="middle" font-size="24" font-weight="800" fill="#0c4a6e">n = 1.33 (bends less)</text>
+
+          <!-- Panel 2: Olive oil n = 1.47 -->
+          <rect x="335" y="20" width="285" height="450" rx="16" fill="#fff" stroke="#111" stroke-width="3.5"/>
+          <rect x="337" y="235" width="281" height="233" rx="14" fill="#fef08a"/>
+          <line x1="337" y1="235" x2="618" y2="235" stroke="#ca8a04" stroke-width="4"/>
+          <line x1="477" y1="68" x2="477" y2="430" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="10 7"/>
+          <line x1="371" y1="108" x2="477" y2="235" stroke="#ea580c" stroke-width="5.5" marker-end="url(#olArr)"/>
+          <line x1="477" y1="235" x2="536" y2="412" stroke="#ea580c" stroke-width="5.5" marker-end="url(#olArr)"/>
+          <text x="477" y="54" text-anchor="middle" font-size="25" font-weight="900" fill="#a16207">Olive oil (floats!)</text>
+          <text x="477" y="454" text-anchor="middle" font-size="24" font-weight="800" fill="#854d0e">n = 1.47 (bends MORE)</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17: Equation Spine 1 (1/3) — Snell's Law: n = sin i / sin r (DA 3.18) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Refractive index equation</h2>
+    <div class="mid" style="font-size:35px;margin-bottom:18px">When light enters a medium from <b>air or a vacuum</b>, refractive index links <b><i>i</i></b> and <b><i>r</i></b>:</div>
+    <div class="eq-card learn" style="margin-bottom:20px">
+      <div class="eq-words">
+        <span>refractive index =</span>
+        <span class="eq-frac"><span>sin(angle of incidence)</span><span>sin(angle of refraction)</span></span>
+      </div>
+      <div class="eq-sym">
+        <span><i>n</i> =</span>
+        <span class="eq-frac"><span>sin <i>i</i></span><span>sin <i>r</i></span></span>
+      </div>
+    </div>
+    <div class="eq-vars" data-s="1" style="grid-template-columns:1fr 1fr">
+      <div style="--vc:#c2410c"><b><i>i</i></b> = angle of incidence in <b>air/vacuum</b> (to normal, °)</div>
+      <div style="--vc:#1d4ed8"><b><i>r</i></b> = angle of refraction in <b>medium</b> (to normal, °)</div>
+      <div style="--vc:#005e22"><b><i>n</i></b> = refractive index — <b>no units!</b> (always &gt; 1)</div>
+      <div style="--vc:#dc2626"><b>Traps:</b> calculator in <b>DEG</b>; never do <i>i ÷ r</i> without <b>sin</b>!</div>
+    </div>
+  </section>
+
+  <!-- 18: Equation Spine 1 (2/3) — Worked model & Your turn (.ep-pair, DA 3.18) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i><i class="sico wb"></i>
+    <h2>Refractive index: <span class="em">your turn</span></h2>
+    <div class="ep-pair">
+      <div class="ep-ex">
+        <div class="ep-h">Worked example</div>
+        <div class="ep-step">Light in air hits glass at <b><i>i</i> = 50°</b> and refracts to <b><i>r</i> = 30°</b>. Find <b><i>n</i></b> (2 d.p.).</div>
+        <div class="ep-step"><i>n</i> = sin <i>i</i> ÷ sin <i>r</i></div>
+        <div class="ep-step"><i>n</i> = sin 50° ÷ sin 30° = 0.766 ÷ 0.500</div>
+        <div class="ep-ans"><i>n</i> = 1.53 (no units)</div>
+      </div>
+      <div class="ep-try">
+        <div class="ep-h">Your turn (whiteboards)</div>
+        <div class="ep-step"><b>1.</b> Same ray (<i>i</i> = 50°), <span class="ep-chg">diamond (<i>r</i> = 18.5°)</span>. Find <i>n</i>.<div data-s="1" style="color:#005e22;font-weight:800;margin-top:4px">→ sin 50° ÷ sin 18.5° = <b>2.41</b></div></div>
+        <div class="ep-step"><b>2.</b> Hits glass at <span class="ep-chg">30° to the surface</span> (<i>r</i> = 35°). Find <i>n</i>.<div data-s="2" style="color:#005e22;font-weight:800;margin-top:4px">→ <i>i</i> = 90° − 30° = 60°; sin 60° ÷ sin 35° = <b>1.51</b></div></div>
+        <div class="ep-step"><b>3.</b> Glass has <span class="ep-chg"><i>n</i> = 1.50</span>, <i>i</i> = 45°. Find <b><i>r</i></b>.<div data-s="3" style="color:#005e22;font-weight:800;margin-top:4px">→ sin <i>r</i> = sin 45° ÷ 1.50 = 0.471 → <b>28.1°</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19: Equation Spine 1 (3/3) — Calculation drill (.calc-drill, DA 3.18) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i><i class="sico wb"></i>
+    <h2>Whiteboards: <span class="em">n = sin i ÷ sin r</span></h2>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:16px">
+      <div style="font:700 32px/1.25 'Barlow',sans-serif;color:#222">Solve <b>1 → 3</b> algebraically on your whiteboard — check angles are to the normal!</div>
+      <span class="eq-pill learn"><i>n</i> = sin <i>i</i> / sin <i>r</i></span>
+    </div>
+    <div class="calc-drill">
+      <div class="calc-drill-row" style="--pc:#1565c0">
+        <div class="calc-drill-q"><b>1. Direct:</b> Light enters water at <b><i>i</i> = 40°</b> and refracts to <b><i>r</i> = 29°</b>. Calculate <b><i>n</i></b> (2 d.p.).</div>
+        <div class="calc-drill-a" data-s="1"><i>n</i> = sin 40° ÷ sin 29° = 0.643 ÷ 0.485 = <b>1.33</b></div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#a85d00">
+        <div class="calc-drill-q"><b>2. Surface trap:</b> A ray strikes perspex at <b>25° to the block surface</b> and refracts to <b><i>r</i> = 38°</b>. Find <b><i>n</i></b>.</div>
+        <div class="calc-drill-a" data-s="2"><i>i</i> = 90° − 25° = 65° → <i>n</i> = sin 65° ÷ sin 38° = <b>1.47</b></div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#6a1b9a">
+        <div class="calc-drill-q"><b>3. Rearrange:</b> Light in air hits crown glass (<b><i>n</i> = 1.52</b>) at <b><i>i</i> = 60°</b>. Calculate <b><i>r</i></b> (1 d.p.).</div>
+        <div class="calc-drill-a" data-s="3">sin <i>r</i> = sin 60° ÷ 1.52 = 0.570 → <i>r</i> = sin<sup>−1</sup>(0.570) = <b>34.7°</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20: Section Divider 3d.3 — Total Internal Reflection -->
+  <section class="ps tslide"><img decoding="async" loading="lazy" class="tbg" src="img/ls-pool-tir.webp" alt="Freediver underwater mirrored perfectly against the underside of the swimming pool water surface by total internal reflection" style="object-position:center"><div class="tbox" style="top:auto;bottom:56px;transform:none"><div class="tkick">IGCSE Physics · 3d.3</div><h1>Total internal <span class="em">reflection</span></h1></div></section>
+
+  <!-- 21: Critical angle & 3 stages i < c, i = c, i > c (3.21) -->
+  <section class="ps" data-nomatch>
+    <h2>Critical angle &amp; TIR</h2>
+    <div class="fig" style="flex:1;min-height:0;margin-bottom:12px">
+      <svg viewBox="0 0 1420 450" style="width:100%;height:100%;display:block" role="img" aria-label="Three stepped semicircular glass block diagrams: (1) i less than c refracts out with weak reflection, (2) i equals critical angle c refracts at 90 degrees along the boundary, (3) i greater than c undergoes 100% total internal reflection" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="trO" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+          <marker id="trR" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+          <marker id="trG" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#005e22"/></marker>
+        </defs>
+
+        <!-- Panel 1: i < c -->
+        <g transform="translate(20 0)">
+          <text x="220" y="42" text-anchor="middle" font-size="34" font-weight="900" fill="#1d4ed8">1. i &lt; c</text>
+          <path d="M40 190 A180 180 0 0 0 400 190 Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="4"/>
+          <line x1="220" y1="68" x2="220" y2="392" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="10 7"/>
+          <!-- Incident inside glass (28° to normal) -->
+          <line x1="126" y1="366" x2="178" y2="269" stroke="#ea580c" stroke-width="6" marker-end="url(#trO)"/>
+          <line x1="170" y1="284" x2="220" y2="190" stroke="#ea580c" stroke-width="6"/>
+          <!-- Refracted out (45° to normal) -->
+          <line x1="220" y1="190" x2="328" y2="82" stroke="#ea580c" stroke-width="6" marker-end="url(#trO)"/>
+          <!-- Weak internal reflection -->
+          <line x1="220" y1="190" x2="314" y2="366" stroke="#ea580c" stroke-width="3" stroke-dasharray="7 6" opacity=".6"/>
+          <text x="200" y="278" text-anchor="end" font-size="28" font-weight="900" font-style="italic" fill="#c2410c">i</text>
+          <text x="220" y="428" text-anchor="middle" font-size="25" font-weight="800" fill="#334155">Refracts out + weak reflection</text>
+        </g>
+
+        <!-- Panel 2: i = c -->
+        <g transform="translate(490 0)" data-s="1">
+          <text x="220" y="42" text-anchor="middle" font-size="34" font-weight="900" fill="#dc2626">2. i = c (critical angle)</text>
+          <path d="M40 190 A180 180 0 0 0 400 190 Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="4"/>
+          <rect x="220" y="164" width="26" height="26" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+          <line x1="220" y1="68" x2="220" y2="392" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="10 7"/>
+          <!-- Incident at c = 42° -->
+          <path d="M174 241 A68 68 0 0 0 220 258" fill="rgba(220,38,38,.18)" stroke="#dc2626" stroke-width="3.5"/>
+          <line x1="86" y1="338" x2="160" y2="256" stroke="#dc2626" stroke-width="6.5" marker-end="url(#trR)"/>
+          <line x1="150" y1="268" x2="220" y2="190" stroke="#dc2626" stroke-width="6.5"/>
+          <!-- Refracted along boundary r = 90° -->
+          <line x1="220" y1="190" x2="412" y2="190" stroke="#dc2626" stroke-width="7" marker-end="url(#trR)"/>
+          <line x1="220" y1="190" x2="354" y2="338" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 6" opacity=".6"/>
+          <text x="196" y="286" text-anchor="middle" font-size="32" font-weight="900" font-style="italic" fill="#dc2626">c</text>
+          <text x="318" y="152" text-anchor="middle" font-size="25" font-weight="900" fill="#dc2626">r = 90°</text>
+          <text x="220" y="428" text-anchor="middle" font-size="25" font-weight="800" fill="#b91c1c">Skims boundary (r = 90°)</text>
+        </g>
+
+        <!-- Panel 3: i > c -->
+        <g transform="translate(960 0)" data-s="2">
+          <text x="220" y="42" text-anchor="middle" font-size="34" font-weight="900" fill="#005e22">3. i &gt; c (TIR!)</text>
+          <path d="M40 190 A180 180 0 0 0 400 190 Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="4"/>
+          <line x1="220" y1="68" x2="220" y2="392" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="10 7"/>
+          <!-- Incident at 56° > c -->
+          <line x1="54" y1="302" x2="146" y2="240" stroke="#005e22" stroke-width="6.5" marker-end="url(#trG)"/>
+          <line x1="134" y1="248" x2="220" y2="190" stroke="#005e22" stroke-width="6.5"/>
+          <!-- 100% reflected at r = i -->
+          <line x1="220" y1="190" x2="316" y2="255" stroke="#005e22" stroke-width="6.5" marker-end="url(#trG)"/>
+          <line x1="304" y1="247" x2="386" y2="302" stroke="#005e22" stroke-width="6.5"/>
+          <text x="176" y="258" text-anchor="middle" font-size="28" font-weight="900" font-style="italic" fill="#005e22">i</text>
+          <text x="264" y="258" text-anchor="middle" font-size="28" font-weight="900" font-style="italic" fill="#005e22">r</text>
+          <text x="220" y="136" text-anchor="middle" font-size="24" font-weight="900" fill="#005e22">ZERO refraction!</text>
+          <text x="220" y="428" text-anchor="middle" font-size="25" font-weight="800" fill="#005e22">100% reflects inside (i = r)</text>
+        </g>
+      </svg>
+    </div>
+    <div class="rule-strip cols2" data-s="2">
+      <div><b>Critical angle (<i>c</i>):</b> angle <i>i</i> in denser medium where <b><i>r</i> = 90°</b></div>
+      <div><b>TIR requires BOTH:</b> denser → less dense <b>AND</b> <b><i>i &gt; c</i></b></div>
+    </div>
+  </section>
+
+  <!-- 22: Practical — Semicircular block & critical angle (3.17, 3.21, PPTX Slide 28, 31, 36) -->
+  <section class="ps" data-nomatch>
+    <h2>Practical: semicircular block</h2>
+    <div class="row" style="gap:38px;align-items:center">
+      <div class="fig" style="flex:.96">
+        <svg viewBox="0 0 640 500" style="width:100%;height:100%;display:block" role="img" aria-label="Semicircular block practical: aiming ray at midpoint M through the curved face hits along a radius at 90 degrees (i = 0 degrees) so no bending happens at entry" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="scArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+          </defs>
+          <path d="M90 170 A230 230 0 0 0 550 170 Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="4.5"/>
+          <line x1="320" y1="46" x2="320" y2="438" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="12 8"/>
+          <circle cx="320" cy="170" r="7" fill="#111"/>
+          <text x="342" y="154" font-size="27" font-weight="900" fill="#111">M</text>
+          <!-- Radius normal at curved entry (angle 42°: sin42=0.669, cos42=0.743 -> x=320-154=166, y=170+171=341) -->
+          <line x1="115" y1="398" x2="215" y2="287" stroke="#64748b" stroke-width="3" stroke-dasharray="7 6"/>
+          <!-- Incident ray straight through curved boundary -->
+          <line x1="78" y1="439" x2="152" y2="357" stroke="#dc2626" stroke-width="6.5" marker-end="url(#scArr)"/>
+          <line x1="142" y1="368" x2="320" y2="170" stroke="#dc2626" stroke-width="6.5"/>
+          <!-- Critical ray along flat face -->
+          <line x1="320" y1="170" x2="575" y2="170" stroke="#dc2626" stroke-width="7" marker-end="url(#scArr)"/>
+          <!-- Arc c -->
+          <path d="M266 230 A80 80 0 0 0 320 250" fill="rgba(220,38,38,.18)" stroke="#dc2626" stroke-width="3.5"/>
+          <text x="292" y="280" text-anchor="middle" font-size="34" font-weight="900" font-style="italic" fill="#dc2626">c</text>
+          <!-- Curved entry badge clear of ray -->
+          <line x1="164" y1="342" x2="112" y2="292" stroke="#d97706" stroke-width="3"/>
+          <rect x="8" y="216" width="214" height="72" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="3.5"/>
+          <text x="115" y="248" text-anchor="middle" font-size="22" font-weight="900" fill="#92400e">Hits curved side</text>
+          <text x="115" y="275" text-anchor="middle" font-size="21" font-weight="800" fill="#b45309">along radius (i = 0°!)</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.04;display:flex;flex-direction:column;gap:18px">
+        <div class="pt-item" style="--pc:#d97706">
+          <div class="pt-h">Why enter the curved side?</div>
+          <div class="pt-b">Aimed at midpoint <b>M</b>, the ray travels along a <b>radius</b> (90° normal, <i>i</i> = 0°) so it enters <b>without bending</b>!</div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#dc2626">
+          <div class="pt-h">Finding critical angle <i>c</i></div>
+          <div class="pt-b">Rotate ray box until the emerging ray <b>just skims the flat edge</b> (<i>r</i> = 90°); mark two × crosses &amp; measure <b><i>c</i></b></div>
+        </div>
+        <div class="lcsm" data-s="1">
+          <a class="linkcard" href="https://www.youtube.com/watch?v=XrWB0KLXpn8" target="_blank" rel="noopener">
+            <img decoding="async" loading="lazy" src="img/ls-laser-stream.webp" alt="Laser beam trapped inside a curved stream of water">
+            <span class="lt"><b>Demo video</b>Laser trapped in a water stream<small>youtube.com ↗</small></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 23: Hinge 3 — Both conditions for Total Internal Reflection (3.21) -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">will TIR happen?</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.72">
+        <svg viewBox="0 0 520 460" style="width:100%;height:100%;display:block" role="img" aria-label="Glass-air boundary where glass has critical angle c = 42 degrees" font-family="Barlow,Arial,sans-serif">
+          <rect x="30" y="40" width="460" height="180" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="3.5"/>
+          <rect x="30" y="220" width="460" height="200" rx="12" fill="#dbeafe" stroke="#1e3a8a" stroke-width="4"/>
+          <line x1="260" y1="60" x2="260" y2="400" stroke="#1d4ed8" stroke-width="4.5" stroke-dasharray="12 8"/>
+          <text x="120" y="102" text-anchor="middle" font-size="30" font-weight="800" fill="#475569">Air (n = 1.00)</text>
+          <text x="135" y="278" text-anchor="middle" font-size="30" font-weight="900" fill="#1e3a8a">Glass (n = 1.50)</text>
+          <rect x="110" y="326" width="300" height="68" rx="12" fill="#fff" stroke="#dc2626" stroke-width="4"/>
+          <text x="260" y="370" text-anchor="middle" font-size="32" font-weight="900" fill="#dc2626">Critical angle c = 42°</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.28;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:35px">Glass has critical angle <b><i>c</i> = 42°</b>. In which case does <b>total internal reflection</b> occur?</div>
+        <div class="opts hinge">
+          <div class="opt"><b>A</b><span><b>Air → glass</b> at angle of incidence <b>50°</b></span></div>
+          <div class="opt"><b>B</b><span><b>Glass → air</b> at angle of incidence <b>35°</b></span></div>
+          <div class="opt correct" data-s="1"><b>C</b><span><b>Glass → air</b> at angle of incidence <b>50°</b></span></div>
+          <div class="opt"><b>D</b><span><b>Glass → air</b> at angle of incidence <b>42°</b></span></div>
+        </div>
+        <div class="rule-strip" data-s="1">⚠ Needs denser → less dense (not A) AND i &gt; c (50° &gt; 42°, not B or D!).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 24: Equation Spine 2 (1/3) — Critical angle equation: sin c = 1 / n (DA 3.22, PPTX Slide 30) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Critical angle equation</h2>
+    <div class="mid" style="font-size:34px;margin-bottom:16px">At the critical angle (<b><i>i = c</i></b>), the refracted ray skims the boundary at <b><i>r</i> = 90°</b> (and <b>sin 90° = 1</b>):</div>
+    <div class="eq-card learn" style="margin-bottom:20px">
+      <div class="eq-words">
+        <span>sin(critical angle) =</span>
+        <span class="eq-frac"><span>1</span><span>refractive index</span></span>
+      </div>
+      <div class="eq-sym">
+        <span>sin <i>c</i> =</span>
+        <span class="eq-frac"><span>1</span><span><i>n</i></span></span>
+      </div>
+    </div>
+    <div class="eq-vars" data-s="1" style="grid-template-columns:1fr 1fr">
+      <div style="--vc:#dc2626"><b><i>c</i></b> = critical angle in the denser medium (°)</div>
+      <div style="--vc:#005e22"><b><i>n</i></b> = refractive index (no units, <i>n</i> &gt; 1)</div>
+      <div style="--vc:#1565c0"><b>Find <i>c</i>:</b> press <b>sin<sup>−1</sup>(1 ÷ <i>n</i>)</b> on your calculator</div>
+      <div style="--vc:#6a1b9a"><b>Rearranged for <i>n</i>:</b> <b><i>n</i> = 1 ÷ sin <i>c</i></b></div>
+    </div>
+  </section>
+
+  <!-- 25: Equation Spine 2 (2/3) — Worked model & Your turn (.ep-pair, DA 3.22) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i><i class="sico wb"></i>
+    <h2>Critical angle: <span class="em">your turn</span></h2>
+    <div class="ep-pair">
+      <div class="ep-ex">
+        <div class="ep-h">Worked example (water)</div>
+        <div class="ep-step">Water has refractive index <b><i>n</i> = 1.33</b>. Calculate its critical angle <b><i>c</i></b> (1 d.p.).</div>
+        <div class="ep-step">sin <i>c</i> = 1 ÷ <i>n</i> = 1 ÷ 1.33 = 0.7519</div>
+        <div class="ep-step"><i>c</i> = sin<sup>−1</sup>(0.7519)</div>
+        <div class="ep-ans"><i>c</i> = 48.8°</div>
+      </div>
+      <div class="ep-try">
+        <div class="ep-h">Your turn (whiteboards)</div>
+        <div class="ep-step"><b>1.</b> <span class="ep-chg">Crown glass (<i>n</i> = 1.50)</span>. Find <i>c</i>.<div data-s="1" style="color:#005e22;font-weight:800;margin-top:4px">→ sin <i>c</i> = 1 ÷ 1.50 = 0.667 → <b>41.8°</b></div></div>
+        <div class="ep-step"><b>2.</b> <span class="ep-chg">Diamond (<i>n</i> = 2.42)</span>. Find <i>c</i>.<div data-s="2" style="color:#005e22;font-weight:800;margin-top:4px">→ sin <i>c</i> = 1 ÷ 2.42 = 0.413 → <b>24.4°</b> (tiny <i>c</i>!)</div></div>
+        <div class="ep-step"><b>3.</b> A block has <span class="ep-chg"><i>c</i> = 40.0°</span>. Find <b><i>n</i></b>.<div data-s="3" style="color:#005e22;font-weight:800;margin-top:4px">→ <i>n</i> = 1 ÷ sin 40.0° = <b>1.56</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 26: Equation Spine 2 (3/3) — Calculation drill (.calc-drill, DA 3.22) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i><i class="sico wb"></i>
+    <h2>Whiteboards: <span class="em">sin c = 1 ÷ n</span></h2>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:16px">
+      <div style="font:700 32px/1.25 'Barlow',sans-serif;color:#222">Solve <b>1 → 3</b> on your whiteboard — show the algebra step clearly!</div>
+      <span class="eq-pill learn">sin <i>c</i> = 1 / <i>n</i></span>
+    </div>
+    <div class="calc-drill">
+      <div class="calc-drill-row" style="--pc:#1565c0">
+        <div class="calc-drill-q"><b>1. Find <i>c</i>:</b> Olive oil has refractive index <b><i>n</i> = 1.47</b>. Calculate its critical angle <b><i>c</i></b> (1 d.p.).</div>
+        <div class="calc-drill-a" data-s="1">sin <i>c</i> = 1 ÷ 1.47 = 0.680 → <i>c</i> = sin<sup>−1</sup>(0.680) = <b>42.9°</b></div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#a85d00">
+        <div class="calc-drill-q"><b>2. Surface trap:</b> Glass has <b><i>c</i> = 41.1°</b>. A ray inside hits the boundary at <b>40° to the surface</b>. Does TIR occur?</div>
+        <div class="calc-drill-a" data-s="2"><i>i</i> = 90° − 40° = <b>50°</b> (&gt; 41.1°) → <b>Yes, total internal reflection!</b></div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#6a1b9a">
+        <div class="calc-drill-q"><b>3. Rearrange:</b> A gemstone has critical angle <b><i>c</i> = 34.0°</b>. Calculate its refractive index <b><i>n</i></b> (2 d.p.).</div>
+        <div class="calc-drill-a" data-s="3"><i>n</i> = 1 ÷ sin 34.0° = 1 ÷ 0.559 = <b>1.79</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 27: Prisms & Bike Reflectors (3.20, PPTX Slide 32) -->
+  <section class="ps" data-nomatch>
+    <h2>TIR in prisms &amp; bike reflectors</h2>
+    <div class="row" style="gap:36px;align-items:center">
+      <div class="fig" style="flex:1.08">
+        <svg viewBox="0 0 780 520" style="width:100%;height:100%;display:block" role="img" aria-label="45-90-45 glass prisms (c = 42 degrees): single 45 degree bounce turns ray through 90 degrees in a periscope; double 45 degree bounce turns ray through 180 degrees in a bicycle reflector" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="pmArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+          </defs>
+          <!-- Left: 90° turn (Periscope) -->
+          <text x="175" y="44" text-anchor="middle" font-size="29" font-weight="900" fill="#1e3a8a">Periscope (90° turn)</text>
+          <polygon points="85,105 85,325 305,325" fill="#dbeafe" stroke="#1e3a8a" stroke-width="4.5"/>
+          <!-- Normal on hypotenuse at (195,215): slope -1, normal slope +1 -->
+          <line x1="152" y1="258" x2="238" y2="172" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="8 6"/>
+          <line x1="16" y1="215" x2="135" y2="215" stroke="#dc2626" stroke-width="6" marker-end="url(#pmArr)"/>
+          <line x1="120" y1="215" x2="195" y2="215" stroke="#dc2626" stroke-width="6"/>
+          <line x1="195" y1="215" x2="195" y2="380" stroke="#dc2626" stroke-width="6" marker-end="url(#pmArr)"/>
+          <line x1="195" y1="365" x2="195" y2="435" stroke="#dc2626" stroke-width="6"/>
+          <text x="132" y="196" text-anchor="middle" font-size="22" font-weight="900" fill="#dc2626">45° &gt; 42°</text>
+          <text x="185" y="478" text-anchor="middle" font-size="24" font-weight="800" fill="#334155">1 bounce at i = 45°</text>
+
+          <!-- Right: 180° turn (Bike reflector / Binoculars) -->
+          <g data-s="1">
+            <text x="565" y="44" text-anchor="middle" font-size="29" font-weight="900" fill="#b91c1c">Bike reflector (180° return)</text>
+            <polygon points="625,95 445,275 625,455" fill="#fee2e2" stroke="#991b1b" stroke-width="4.5"/>
+            <line x1="500" y1="150" x2="570" y2="220" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="8 6"/>
+            <line x1="500" y1="400" x2="570" y2="330" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="8 6"/>
+            <!-- Incoming car headlight -->
+            <line x1="740" y1="185" x2="655" y2="185" stroke="#dc2626" stroke-width="6" marker-end="url(#pmArr)"/>
+            <line x1="665" y1="185" x2="535" y2="185" stroke="#dc2626" stroke-width="6"/>
+            <!-- Down inside prism -->
+            <line x1="535" y1="185" x2="535" y2="300" stroke="#dc2626" stroke-width="6" marker-end="url(#pmArr)"/>
+            <line x1="535" y1="285" x2="535" y2="365" stroke="#dc2626" stroke-width="6"/>
+            <!-- Returning straight back -->
+            <line x1="535" y1="365" x2="680" y2="365" stroke="#dc2626" stroke-width="6" marker-end="url(#pmArr)"/>
+            <line x1="665" y1="365" x2="740" y2="365" stroke="#dc2626" stroke-width="6"/>
+            <text x="565" y="492" text-anchor="middle" font-size="24" font-weight="800" fill="#334155">2 bounces at i = 45° → straight back!</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col" style="flex:.92;display:flex;flex-direction:column;gap:20px">
+        <div class="pt-item" style="--pc:#1e3a8a">
+          <div class="pt-h">45°–90°–45° glass prisms</div>
+          <div class="pt-b">Glass has <b><i>c</i> ≈ 42°</b> — light hits the inside face at <b><i>i</i> = 45° &gt; 42°</b>, giving <b>100% TIR</b></div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#b91c1c">
+          <div class="pt-h">Better than mirrors</div>
+          <div class="pt-b">No silver coating to tarnish, <b>zero energy loss</b>, and no faint ghost images</div>
+        </div>
+        <div data-s="1" style="display:flex;align-items:center;gap:18px;padding-top:4px">
+          <img decoding="async" loading="lazy" src="img/ls-bike-reflector.webp" alt="Red moulded prism bicycle reflector" style="width:150px;height:114px;object-fit:contain;flex:none">
+          <div style="font:700 32px/1.22 'Barlow',sans-serif;color:#222">Moulded prism grid sends car headlights straight back to the driver’s eyes!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 28: Optical fibres — Core, cladding & uses (3.20, PPTX Slides 33–34) -->
+  <section class="ps" data-nomatch>
+    <h2>Optical fibres: data &amp; endoscopes</h2>
+    <div class="row" style="gap:36px;align-items:center">
+      <div class="fig" style="flex:1.05">
+        <svg viewBox="0 0 720 520" style="width:100%;height:100%;display:block" role="img" aria-label="Cross-section of curved optical fibre with high refractive index inner glass core and low refractive index outer cladding keeping light trapped by repeated total internal reflection" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="fbArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+          </defs>
+          <!-- Outer Cladding -->
+          <path d="M55 280 Q240 120 420 240 T675 200" fill="none" stroke="#94a3b8" stroke-width="126" stroke-linecap="round"/>
+          <!-- Inner Core -->
+          <path d="M55 280 Q240 120 420 240 T675 200" fill="none" stroke="#e0f2fe" stroke="#0284c7" stroke-width="76" stroke-linecap="round"/>
+          <path d="M55 280 Q240 120 420 240 T675 200" fill="none" stroke="#dbeafe" stroke-width="70" stroke-linecap="round"/>
+
+          <!-- Normals at bounce points -->
+          <line x1="176" y1="146" x2="196" y2="218" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="6 5"/>
+          <line x1="308" y1="184" x2="288" y2="256" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="6 5"/>
+          <line x1="444" y1="196" x2="424" y2="268" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="6 5"/>
+          <line x1="564" y1="212" x2="584" y2="282" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="6 5"/>
+
+          <!-- Zigzag TIR Ray inside core -->
+          <polyline points="24,312 184,174 298,228 436,218 574,256 694,182" fill="none" stroke="#ea580c" stroke-width="6"/>
+          <line x1="80" y1="264" x2="140" y2="212" stroke="#ea580c" stroke-width="6" marker-end="url(#fbArr)"/>
+          <line x1="330" y1="225" x2="404" y2="220" stroke="#ea580c" stroke-width="6" marker-end="url(#fbArr)"/>
+          <line x1="594" y1="243" x2="660" y2="203" stroke="#ea580c" stroke-width="6" marker-end="url(#fbArr)"/>
+
+          <!-- Callouts -->
+          <line x1="252" y1="194" x2="220" y2="96" stroke="#111" stroke-width="3"/>
+          <text x="220" y="54" text-anchor="middle" font-size="27" font-weight="900" fill="#0369a1">Inner glass core</text>
+          <text x="220" y="84" text-anchor="middle" font-size="23" font-weight="800" fill="#1e3a8a">(HIGH refractive index n)</text>
+
+          <line x1="395" y1="286" x2="365" y2="392" stroke="#111" stroke-width="3"/>
+          <text x="365" y="428" text-anchor="middle" font-size="27" font-weight="900" fill="#334155">Outer glass cladding</text>
+          <text x="365" y="458" text-anchor="middle" font-size="23" font-weight="800" fill="#475569">(LOWER n — protects &amp; keeps TIR)</text>
+
+          <text x="555" y="96" text-anchor="middle" font-size="26" font-weight="900" fill="#c2410c">Every bounce: i &gt; c</text>
+        </svg>
+      </div>
+      <div class="col pt-stack" style="flex:.95;gap:20px">
+        <div class="pt-item" style="--pc:#0369a1">
+          <div class="pt-h">Core + cladding</div>
+          <div class="pt-b"><b>High-<i>n</i> core</b> inside <b>low-<i>n</i> cladding</b> so every bounce hits at <b><i>i &gt; c</i></b> even round bends</div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#005e22">
+          <div class="pt-h">1. Communications</div>
+          <div class="pt-b">Coded visible/IR light pulses carry huge bandwidth reliably along undersea cables</div>
+        </div>
+        <div class="pt-item" data-s="2" style="--pc:#c62828">
+          <div class="pt-h">2. Medical endoscopes</div>
+          <div class="pt-b">One fibre bundle lights up internal organs; a second bundle carries the image back</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 29–32: Diagram Questions (SA + DA) -->
+  <section class="ps" data-nomatch><h2>Diagram question 1</h2><div data-comp="dq" data-id="P3.15-d1" data-seed="1048573"></div></section>
+  <section class="ps" data-nomatch><h2>Diagram question 2</h2><div data-comp="dq" data-id="P3.17-d1" data-seed="2097149"></div></section>
+  <section class="ps" data-nomatch><h2>Diagram question 3</h2><div data-comp="dq" data-id="P3.21-d1" data-seed="3145721"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Diagram question 4</h2><div data-comp="dq" data-id="P3.18-d1" data-seed="4194301"></div></section>
+
+  <!-- 33–35: Exam Question 1 (P3d-02: glass block practical + refractive index) -->
+  <section class="ps" data-nomatch><h2>Exam question: refraction</h2><div data-comp="examq" data-id="P3d-02" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: refraction (a)</h2><div data-comp="examq" data-id="P3d-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: refraction (b)</h2><div data-comp="examq" data-id="P3d-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <!-- 36–38: Exam Question 2 (P3d-03: critical angle + sin c = 1/n) -->
+  <section class="ps" data-nomatch><h2>Exam question: critical angle</h2><div data-comp="examq" data-id="P3d-03" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: critical angle (a)</h2><div data-comp="examq" data-id="P3d-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: critical angle (b)</h2><div data-comp="examq" data-id="P3d-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <!-- 39: Auto end-of-lesson quiz -->
+  <section class="ps" data-auto="quiz"></section>
+
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/phys.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/lesson.js"></script>
+</body>
+</html>

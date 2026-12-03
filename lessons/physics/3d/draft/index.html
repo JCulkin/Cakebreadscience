@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Physics 3d · Light and sound · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/study.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-03" data-topic="physics/3d">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Physics · 3 Waves</div>
+    <h1>3d Light and <span>sound</span></h1>
+  </div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="wrap">
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 3.14–3.23)</summary>
+  <ol>
+    <li><b>3.14</b><span>know that light waves are transverse waves and that they can be reflected and refracted</span></li>
+    <li><b>3.15</b><span>use the law of reflection (the angle of incidence equals the angle of reflection)</span></li>
+    <li><b>3.16</b><span>draw ray diagrams to illustrate reflection and refraction</span></li>
+    <li><b>3.17</b><span>practical: investigate the refraction of light, using rectangular blocks, semi-circular blocks and triangular prisms</span></li>
+    <li><b>3.18</b><span>know and use the relationship between refractive index, angle of incidence and angle of refraction: n = sin i ÷ sin r</span></li>
+    <li><b>3.19</b><span>practical: investigate the refractive index of glass, using a glass block</span></li>
+    <li><b>3.20</b><span>describe the role of total internal reflection in transmitting information along optical fibres and in prisms</span></li>
+    <li><b>3.21</b><span>explain the meaning of critical angle c</span></li>
+    <li><b>3.22</b><span>know and use the relationship between critical angle and refractive index: sin c = 1 ÷ n</span></li>
+    <li><b>3.23</b><span>know that sound waves are longitudinal waves which can be reflected and refracted</span></li>
+  </ol>
+</details>
+
+<!-- STEP 1: Light, reflection & sound waves -->
+<section class="step" id="reflection-sound" data-toc="Reflection &amp; sound">
+  <h2>Light, reflection &amp; sound waves <span class="spec">3.14</span><span class="spec">3.15</span><span class="spec">3.23</span></h2>
+  <p>Both <b>light waves</b><span class="da-only"> (transverse electromagnetic waves)</span> and <b>sound waves</b><span class="da-only"> (longitudinal mechanical waves)</span> transfer energy and can be <b>reflected</b> and <b>refracted</b> at boundaries:</p>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 920 430" style="width:100%;height:auto;display:block" role="img" aria-label="Plane mirror law of reflection showing 90 degree dashed normal, incident ray, reflected ray, and angle of incidence i equal to angle of reflection r measured from the normal" font-family="Barlow,Arial,sans-serif">
+      <defs>
+        <marker id="nRfO" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+        <marker id="nRfG" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#005e22"/></marker>
+      </defs>
+      <!-- Mirror -->
+      <rect x="110" y="335" width="700" height="18" fill="#cbd5e1" stroke="#111" stroke-width="3.5"/>
+      <line x1="110" y1="335" x2="810" y2="335" stroke="#111" stroke-width="5"/>
+      <g stroke="#475569" stroke-width="2.5">
+        <line x1="140" y1="353" x2="125" y2="373"/><line x1="195" y1="353" x2="180" y2="373"/><line x1="250" y1="353" x2="235" y2="373"/><line x1="305" y1="353" x2="290" y2="373"/><line x1="360" y1="353" x2="345" y2="373"/><line x1="415" y1="353" x2="400" y2="373"/><line x1="470" y1="353" x2="455" y2="373"/><line x1="525" y1="353" x2="510" y2="373"/><line x1="580" y1="353" x2="565" y2="373"/><line x1="635" y1="353" x2="620" y2="373"/><line x1="690" y1="353" x2="675" y2="373"/><line x1="745" y1="353" x2="730" y2="373"/>
+      </g>
+      <text x="460" y="406" text-anchor="middle" font-size="24" font-weight="800" fill="#334155">Flat plane mirror</text>
+
+      <!-- 90° Normal -->
+      <rect x="460" y="311" width="24" height="24" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+      <line x1="460" y1="54" x2="460" y2="335" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="12 8"/>
+      <text x="460" y="38" text-anchor="middle" font-size="25" font-weight="900" fill="#1d4ed8">Normal (90° dashed line)</text>
+
+      <!-- Incident & Reflected Rays -->
+      <path d="M383 243 A120 120 0 0 1 460 215" fill="rgba(234,88,12,.15)" stroke="#ea580c" stroke-width="3.5"/>
+      <path d="M460 215 A120 120 0 0 1 537 243" fill="rgba(0,94,34,.15)" stroke="#005e22" stroke-width="3.5"/>
+      <line x1="230" y1="62" x2="352" y2="207" stroke="#ea580c" stroke-width="6" marker-end="url(#nRfO)"/>
+      <line x1="342" y1="195" x2="460" y2="335" stroke="#ea580c" stroke-width="6"/>
+      <line x1="460" y1="335" x2="582" y2="190" stroke="#005e22" stroke-width="6" marker-end="url(#nRfG)"/>
+      <line x1="572" y1="202" x2="690" y2="62" stroke="#005e22" stroke-width="6"/>
+
+      <text x="424" y="198" text-anchor="middle" font-size="34" font-weight="900" font-style="italic" fill="#c2410c">i</text>
+      <text x="496" y="198" text-anchor="middle" font-size="34" font-weight="900" font-style="italic" fill="#005e22">r</text>
+      <text x="235" y="48" text-anchor="middle" font-size="24" font-weight="800" fill="#c2410c">Incident ray</text>
+      <text x="685" y="48" text-anchor="middle" font-size="24" font-weight="800" fill="#005e22">Reflected ray</text>
+
+      <!-- Surface trap warning badge painted LAST -->
+      <path d="M366 335 A94 94 0 0 1 399 263" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 5"/>
+      <rect x="118" y="256" width="236" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="236" y="285" text-anchor="middle" font-size="20" font-weight="900" fill="#b91c1c">✗ Never measure here!</text>
+    </svg>
+    <figcaption><b>Law of reflection:</b> angle of incidence (<i>i</i>) = angle of reflection (<i>r</i>), always measured between each ray and the <b>90° normal</b>.</figcaption>
+  </figure>
+
+  <ul class="pts">
+    <li><b>Seeing objects:</b> luminous objects (Sun, lamps) emit light; non-luminous objects (a book, the Moon) reflect light into our eyes.</li>
+    <li><b>Law of reflection:</b> <b>angle of incidence (<i>i</i>) = angle of reflection (<i>r</i>)</b>. If a ray makes 35° with a mirror surface, <i>i</i> = 90° − 35° = <b>55°</b> (so <i>r</i> = <b>55°</b>).</li>
+    <li><b>Sound waves:</b> vibrating sources push molecules back and forth; reflected sound waves are heard as an <b>echo</b>, and sound also refracts when wave speed changes (e.g. between warm and cool air layers).</li>
+  </ul>
+
+  <div class="da-block">
+    <span class="tag-pill da">Double Award only · 3.14, 3.16, 3.23</span>
+    <h3 style="margin-top:4px">Wave types &amp; drawing reflection ray diagrams</h3>
+    <ul class="pts" style="margin-bottom:0">
+      <li><b>Light waves are transverse:</b> oscillations are <b>perpendicular (90°)</b> to the direction of energy transfer and can travel through a <b>vacuum</b> (3.0 × 10<sup>8</sup> m/s).</li>
+      <li><b>Sound waves are longitudinal:</b> particles oscillate <b>parallel</b> to the direction of wave travel in alternating <b>compressions</b> and <b>rarefactions</b> (sound needs a medium and cannot cross a vacuum).</li>
+      <li><b>Drawing reflection ray diagrams (3.16):</b> (1) use a protractor to draw the <b>90° dashed normal</b> at the point of incidence first, (2) measure angle <i>i</i> from the normal and mark an equal angle <i>r</i> on the other side, (3) draw straight ruler lines with <b>direction arrows</b> pointing towards and away from the mirror.</li>
+    </ul>
+  </div>
+
+  <a class="linkcard" href="/interactive/waves/">
+    <img decoding="async" loading="lazy" src="img/ls-waves-sim.webp" alt="Interactive transverse and longitudinal waves simulation">
+    <span class="lt"><b>Interactive simulation</b>Compare transverse (light) &amp; longitudinal (sound) particle motion<small>Open Transverse &amp; Longitudinal Waves ↗</small></span>
+  </a>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Human hearing range (20–20 000 Hz), ultrasound &amp; sound speed in solids</summary>
+    <ul class="pts" style="margin-bottom:0;margin-top:8px">
+      <li><b>Human hearing range:</b> <b>20 Hz to 20 000 Hz (20 kHz)</b>. Sound below 20 Hz is <b>infrasound</b> (used by elephants and whales); sound above 20 000 Hz is <b>ultrasound</b> (bats, sonar, medical scans).</li>
+      <li><b>Pitch &amp; loudness:</b> higher <b>frequency</b> gives a higher <b>pitch</b>; larger <b>amplitude</b> gives a <b>louder</b> sound.</li>
+      <li><b>Sound speed in media:</b> unlike light, sound travels <b>faster</b> in denser, stiffer media where particles are packed closer together — about <b>343 m/s</b> in air, <b>1480 m/s</b> in water, and <b>5940 m/s</b> in steel.</li>
+    </ul>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Angles are measured from the 90° normal, not the mirror: i = 90° − 30° = 60°, and by the law of reflection r = i = 60°.">
+      <div class="mq-stem">1. An incident ray makes an angle of 30° with a flat mirror surface. What is the angle of reflection?</div>
+      <div class="mq-opts">
+        <button>30°</button>
+        <button>60°</button>
+        <button>120°</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Echoes happen when sound waves bounce (reflect) off a hard surface such as a cliff or wall.">
+      <div class="mq-stem">2. Which wave behaviour produces an echo when you shout towards a cliff?</div>
+      <div class="mq-opts">
+        <button>Reflection of sound waves</button>
+        <button>Refraction of light waves</button>
+        <button>Total internal reflection of light</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2: Refraction & the glass-block practical -->
+<section class="step" id="refraction" data-toc="Refraction">
+  <h2>Refraction &amp; the glass-block practical <span class="spec da-only">3.16</span><span class="spec">3.17</span></h2>
+  <p><b>Refraction</b> is the change in direction of a wave when it crosses a boundary at an angle into a medium where its <b>speed changes</b>:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 560 440" style="width:100%;height:auto;display:block" role="img" aria-label="Ray of light passing through a rectangular glass block: bends towards the normal entering glass, and bends away from the normal leaving into air" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="nRxA" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+        </defs>
+        <rect x="90" y="135" width="380" height="170" rx="6" fill="#dbeafe" stroke="#1e3a8a" stroke-width="4"/>
+        <text x="395" y="172" text-anchor="middle" font-size="22" font-weight="900" fill="#1e3a8a">Glass (slower)</text>
+        <text x="395" y="112" text-anchor="middle" font-size="21" font-weight="800" fill="#475569">Air (faster)</text>
+
+        <!-- Normals -->
+        <rect x="200" y="115" width="20" height="20" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+        <line x1="200" y1="34" x2="200" y2="245" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="10 7"/>
+        <rect x="290" y="305" width="20" height="20" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+        <line x1="290" y1="195" x2="290" y2="408" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="10 7"/>
+
+        <!-- Incident, Refracted, Emergent -->
+        <path d="M156 91 A62 62 0 0 1 200 73" fill="rgba(234,88,12,.16)" stroke="#ea580c" stroke-width="3"/>
+        <path d="M200 202 A67 67 0 0 0 231 194" fill="rgba(29,78,216,.18)" stroke="#1d4ed8" stroke-width="3"/>
+        <line x1="88" y1="23" x2="152" y2="87" stroke="#ea580c" stroke-width="5.5" marker-end="url(#nRxA)"/>
+        <line x1="142" y1="77" x2="200" y2="135" stroke="#ea580c" stroke-width="5.5"/>
+        <line x1="200" y1="135" x2="250" y2="230" stroke="#ea580c" stroke-width="5.5" marker-end="url(#nRxA)"/>
+        <line x1="242" y1="215" x2="290" y2="305" stroke="#ea580c" stroke-width="5.5"/>
+        <line x1="290" y1="305" x2="358" y2="373" stroke="#ea580c" stroke-width="5.5" marker-end="url(#nRxA)"/>
+        <line x1="348" y1="363" x2="402" y2="417" stroke="#ea580c" stroke-width="5.5"/>
+
+        <text x="180" y="64" text-anchor="middle" font-size="28" font-weight="900" font-style="italic" fill="#c2410c">i</text>
+        <text x="220" y="226" text-anchor="middle" font-size="28" font-weight="900" font-style="italic" fill="#1d4ed8">r</text>
+      </svg>
+      <figcaption><b>Rectangular block:</b> bends <b>towards</b> the normal entering glass (<i>r &lt; i</i>), and <b>away</b> leaving into air (emergent ray parallel to incident ray).</figcaption>
+    </figure>
+
+    <figure class="pic cover">
+      <img decoding="async" loading="lazy" src="img/ls-glass-block.webp" alt="Photograph of a narrow light beam refracting through a rectangular glass block">
+      <figcaption><b>Ray-box beam in glass:</b> notice the sideways shift inside the block while the outgoing beam emerges parallel to the incoming beam.</figcaption>
+    </figure>
+  </div>
+
+  <ul class="pts">
+    <li><b>Air → glass/water (more optically dense):</b> light <b>slows down</b> (wavelength decreases, frequency stays constant) and bends <b>towards the normal</b> (<i>r &lt; i</i>).</li>
+    <li><b>Glass/water → air (less optically dense):</b> light <b>speeds up</b> and bends <b>away from the normal</b> (<i>r &gt; i</i>).</li>
+    <li><b>Along the normal (<i>i</i> = 0°):</b> light hits at 90° to the surface — it still changes speed, so there is <b>no change of direction</b>.</li>
+  </ul>
+
+  <h3>Core practical: rectangular blocks, semicircular blocks &amp; triangular prisms <span class="spec">3.17</span></h3>
+  <div class="prac-vars" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+    <div style="--pc:#c2410c"><b>1. Trace &amp; mark crosses</b>Place block on white paper, draw around it in sharp pencil, shine a narrow ray-box beam, and mark <strong>two pencil × crosses far apart</strong> on both the incident and emergent rays.</div>
+    <div style="--pc:#1d4ed8"><b>2. Normals &amp; protractor</b>Remove the block, join entry and exit points with a ruler to find the refracted ray inside, construct a <strong>90° normal</strong>, and measure <i>i</i> and <i>r</i> from the normal.</div>
+    <div style="--pc:#005e22"><b>3. Prisms &amp; curved blocks</b>In a <strong>triangular prism</strong>, non-parallel faces bend the ray twice towards the thicker base (splitting white light into a spectrum). In a <strong>semicircular block</strong>, aiming through the curved side along a radius gives <i>i</i> = 0° (no entry bending).</div>
+    <div style="--pc:#6a1b9a"><b>4. Precision guards</b>Use a <strong>narrow slit</strong> (measure to the <strong>centre</strong> of the beam), keep pencil crosses sharp and widely spaced, and repeat across several angles to spot anomalies.</div>
+  </div>
+
+  <div class="da-block">
+    <span class="tag-pill da">Double Award only · 3.16</span>
+    <h3 style="margin-top:4px">Constructing refraction ray diagrams</h3>
+    <p style="margin-bottom:0">Always draw the <b>90° dashed normal</b> at every boundary the ray crosses before sketching how it bends. Show continuous straight ruler lines (no gaps at the boundary) with arrows: bend <b>closer to the normal</b> entering glass/water, and bend back to the <b>original angle</b> when leaving a parallel-sided block into air.</p>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Wave speed formula (<i>n = c ÷ v</i>) &amp; the olive-oil density surprise</summary>
+    <p style="margin-top:8px">Refractive index also measures how many times slower light travels in a medium than in a vacuum (<i>c</i> = 3.00 × 10<sup>8</sup> m/s): <b><i>n = c ÷ v</i></b>. For example, in olive oil (<i>n</i> = 1.47), light travels at <i>v</i> = (3.00 × 10<sup>8</sup>) ÷ 1.47 = <b>2.04 × 10<sup>8</sup> m/s</b>.</p>
+    <p style="margin-bottom:0"><b>Mass density is NOT the same as optical density:</b> olive oil <b>floats</b> on water because its mass density is lower (0.92 &lt; 1.00 g/cm<sup>3</sup>), yet olive oil has a <b>higher refractive index</b> than water (1.47 vs 1.33) and bends light <b>more</b>!</p>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="Entering glass slows light down, bending the ray towards the 90° normal so r is smaller than i (remember FAST: Faster = Away, Slower = Towards).">
+      <div class="mq-stem">1. Light travels from air into a glass block at an angle of incidence of 45°. What happens to the ray?</div>
+      <div class="mq-opts">
+        <button>It slows down and bends towards the normal (r &lt; 45°)</button>
+        <button>It slows down and bends away from the normal (r &gt; 45°)</button>
+        <button>It speeds up and bends towards the normal</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="At i = 0° along the normal, the whole wavefront slows down at the same instant, so the ray continues straight without bending.">
+      <div class="mq-stem">2. A ray of light in air hits a flat glass block directly along the 90° normal (i = 0°). What happens?</div>
+      <div class="mq-opts">
+        <button>It reflects back at 45°</button>
+        <button>It bends through 90° along the surface</button>
+        <button>It slows down in the glass without changing direction</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3: Refractive index — WHOLE-PAGE DOUBLE AWARD STEP (3.18, 3.19) -->
+<section class="step da-only" id="snell" data-toc="Refractive index">
+  <h2>Refractive index <span class="spec">3.18</span><span class="spec">3.19</span></h2>
+  <p>When a light ray travels from <b>air (or a vacuum)</b> into a medium, the ratio of <b>sin <i>i</i></b> to <b>sin <i>r</i></b> is constant and equals the material’s <b>refractive index (<i>n</i>)</b>:</p>
+
+  <div class="eq-card learn">
+    <span class="eq-tag">Learn this equation</span>
+    <div class="eq-words">
+      <span>refractive index =</span>
+      <span class="eq-frac"><span>sin(angle of incidence)</span><span>sin(angle of refraction)</span></span>
+    </div>
+    <div class="eq-sym">
+      <span><i>n</i> =</span>
+      <span class="eq-frac"><span>sin <i>i</i></span><span>sin <i>r</i></span></span>
+    </div>
+  </div>
+
+  <div class="grid2" style="align-items:center">
+    <div>
+      <ul class="pts" style="margin-top:0">
+        <li><b><i>i</i></b> = angle of incidence in <b>air/vacuum</b> (measured to the normal, °)</li>
+        <li><b><i>r</i></b> = angle of refraction in the <b>medium</b> (measured to the normal, °)</li>
+        <li><b><i>n</i></b> = refractive index — a pure ratio with <b>no units</b> (always <b>&gt; 1</b> for liquids/solids, e.g. water ≈ 1.33, glass ≈ 1.5)</li>
+        <li><b>Rearranged algebraically:</b> <b>sin <i>r</i> = sin <i>i</i> ÷ <i>n</i></b> &nbsp;(then press <b>sin<sup>−1</sup></b>) &nbsp;|&nbsp; <b>sin <i>i</i> = <i>n</i> × sin <i>r</i></b></li>
+      </ul>
+    </div>
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 500 360" style="width:100%;height:auto;display:block" role="img" aria-label="Straight-line graph of sin i on the vertical axis against sin r on the horizontal axis passing through the origin, where gradient equals refractive index n" font-family="Barlow,Arial,sans-serif">
+        <!-- Axes -->
+        <line x1="78" y1="296" x2="452" y2="296" stroke="#111" stroke-width="3.5"/>
+        <line x1="78" y1="296" x2="78" y2="34" stroke="#111" stroke-width="3.5"/>
+        <!-- Grid -->
+        <g stroke="#e2e8f0" stroke-width="1.8">
+          <line x1="78" y1="230" x2="440" y2="230"/><line x1="78" y1="164" x2="440" y2="164"/><line x1="78" y1="98" x2="440" y2="98"/>
+          <line x1="168" y1="44" x2="168" y2="296"/><line x1="258" y1="44" x2="258" y2="296"/><line x1="348" y1="44" x2="348" y2="296"/>
+        </g>
+        <!-- Line through origin -->
+        <line x1="78" y1="296" x2="378" y2="56" stroke="#005e22" stroke-width="5"/>
+        <!-- Rise / Run triangle -->
+        <polyline points="168,224 318,224 318,104" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="7 5"/>
+        <text x="330" y="172" font-size="20" font-weight="800" fill="#b45309">Δ(sin i)</text>
+        <text x="243" y="250" text-anchor="middle" font-size="20" font-weight="800" fill="#b45309">Δ(sin r)</text>
+        <!-- Plotted points -->
+        <g fill="#dc2626">
+          <circle cx="138" cy="248" r="5.5"/><circle cx="198" cy="200" r="5.5"/><circle cx="258" cy="152" r="5.5"/><circle cx="318" cy="104" r="5.5"/><circle cx="366" cy="66" r="5.5"/>
+        </g>
+        <text x="265" y="340" text-anchor="middle" font-size="24" font-weight="900" fill="#111">sin r</text>
+        <text x="32" y="168" text-anchor="middle" font-size="24" font-weight="900" fill="#111" transform="rotate(-90 32 168)">sin i</text>
+        <text x="62" y="318" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">0</text>
+        <rect x="112" y="42" width="218" height="40" rx="8" fill="#f0fdf4" stroke="#005e22" stroke-width="2.5"/>
+        <text x="221" y="69" text-anchor="middle" font-size="21" font-weight="900" fill="#005e22">Gradient = n</text>
+      </svg>
+      <figcaption><b>Practical 3.19:</b> plotting <b>sin <i>i</i></b> against <b>sin <i>r</i></b> gives a straight line through (0, 0) whose gradient equals <b><i>n</i></b>.</figcaption>
+    </figure>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Finding n &amp; rearranging for r</div>
+    <ol>
+      <li><b>Find <i>n</i>:</b> Light in air strikes glass at <b>30° to the block surface</b> and refracts to <i>r</i> = 35°. First find the angle to the normal: <i>i</i> = 90° − 30° = <b>60°</b>.</li>
+      <li>Substitute: <i>n</i> = sin 60° ÷ sin 35° = 0.866 ÷ 0.574 = <b>1.51</b> (no units).</li>
+      <li><b>Find <i>r</i>:</b> If light enters water (<i>n</i> = 1.33) at <i>i</i> = 40°, rearrange: sin <i>r</i> = sin 40° ÷ 1.33 = 0.643 ÷ 1.33 = 0.483 → <i>r</i> = sin<sup>−1</sup>(0.483) = <b>28.9°</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: light enters a diamond (n = 2.42) from air at i = 50°. Calculate the angle of refraction r (1 d.p.).</summary>
+      <div class="yt-ans">sin <i>r</i> = sin 50° ÷ 2.42 = 0.766 ÷ 2.42 = 0.3165 → <i>r</i> = sin<sup>−1</sup>(0.3165) = <b>18.5°</b>.</div>
+    </details>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Three classic Snell’s law traps</div>
+    <ul class="pts" style="margin-bottom:0">
+      <li>Never divide raw angles (e.g. 50 ÷ 30) — always take the <b>sine</b> of each angle in <b>DEG</b> mode.</li>
+      <li>If your answer for glass or water comes out <b>less than 1</b> (e.g. 0.65), you inverted the fraction (sin <i>r</i> ÷ sin <i>i</i>).</li>
+    </ul>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="n = sin 48° ÷ sin 29° = 0.743 ÷ 0.485 = 1.53 (refractive index is a ratio so it has no units).">
+      <div class="mq-stem">1. Light enters glass from air at i = 48° and refracts at r = 29° (sin 48° = 0.743, sin 29° = 0.485). What is n?</div>
+      <div class="mq-opts">
+        <button>1.66°</button>
+        <button>1.53 (no units)</button>
+        <button>0.65</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="In sin i = n × sin r, y = sin i and x = sin r gives a straight line through the origin with gradient n.">
+      <div class="mq-stem">2. In the glass-block practical, what does the gradient of a graph of sin i (y-axis) against sin r (x-axis) represent?</div>
+      <div class="mq-opts">
+        <button>The critical angle c</button>
+        <button>The speed of light in air</button>
+        <button>The refractive index n of the glass</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 4: Critical angle & total internal reflection -->
+<section class="step" id="tir" data-toc="Critical angle">
+  <h2>Critical angle &amp; total internal reflection <span class="spec">3.21</span><span class="spec da-only">3.22</span></h2>
+  <p>When light travels inside a <b>more optically dense medium</b> towards a <b>less optically dense medium</b> (e.g. glass → air), increasing the angle of incidence <i>i</i> leads to three stages:</p>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 1140 370" style="width:100%;height:auto;display:block" role="img" aria-label="Three stages inside a semicircular glass block: (1) i less than c refracts out away from normal, (2) i equals critical angle c refracts at 90 degrees along the flat boundary, (3) i greater than c undergoes total internal reflection" font-family="Barlow,Arial,sans-serif">
+      <defs>
+        <marker id="nTrO" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+        <marker id="nTrR" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+        <marker id="nTrG" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#005e22"/></marker>
+      </defs>
+      <!-- Stage 1: i < c -->
+      <g transform="translate(15 0)">
+        <text x="180" y="34" text-anchor="middle" font-size="26" font-weight="900" fill="#1d4ed8">1. i &lt; c (refraction)</text>
+        <path d="M35 155 A145 145 0 0 0 325 155 Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="3.5"/>
+        <line x1="180" y1="54" x2="180" y2="318" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="9 6"/>
+        <line x1="104" y1="296" x2="180" y2="155" stroke="#ea580c" stroke-width="5" marker-end="url(#nTrO)"/>
+        <line x1="180" y1="155" x2="274" y2="64" stroke="#ea580c" stroke-width="5" marker-end="url(#nTrO)"/>
+        <line x1="180" y1="155" x2="256" y2="296" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6 5" opacity=".6"/>
+        <text x="180" y="348" text-anchor="middle" font-size="20" font-weight="800" fill="#334155">Emerges + weak reflection</text>
+      </g>
+      <!-- Stage 2: i = c -->
+      <g transform="translate(390 0)">
+        <text x="180" y="34" text-anchor="middle" font-size="26" font-weight="900" fill="#dc2626">2. i = c (critical angle)</text>
+        <path d="M35 155 A145 145 0 0 0 325 155 Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="3.5"/>
+        <rect x="180" y="135" width="20" height="20" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+        <line x1="180" y1="54" x2="180" y2="318" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="9 6"/>
+        <path d="M142 197 A56 56 0 0 0 180 211" fill="rgba(220,38,38,.18)" stroke="#dc2626" stroke-width="3"/>
+        <line x1="72" y1="274" x2="180" y2="155" stroke="#dc2626" stroke-width="5.5" marker-end="url(#nTrR)"/>
+        <line x1="180" y1="155" x2="338" y2="155" stroke="#dc2626" stroke-width="6" marker-end="url(#nTrR)"/>
+        <text x="160" y="234" text-anchor="middle" font-size="25" font-weight="900" font-style="italic" fill="#dc2626">c</text>
+        <text x="266" y="128" text-anchor="middle" font-size="21" font-weight="900" fill="#dc2626">r = 90°</text>
+        <text x="180" y="348" text-anchor="middle" font-size="20" font-weight="800" fill="#b91c1c">Refracted along boundary</text>
+      </g>
+      <!-- Stage 3: i > c -->
+      <g transform="translate(765 0)">
+        <text x="180" y="34" text-anchor="middle" font-size="26" font-weight="900" fill="#005e22">3. i &gt; c (TIR!)</text>
+        <path d="M35 155 A145 145 0 0 0 325 155 Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="3.5"/>
+        <line x1="180" y1="54" x2="180" y2="318" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="9 6"/>
+        <line x1="46" y1="246" x2="180" y2="155" stroke="#005e22" stroke-width="5.5" marker-end="url(#nTrG)"/>
+        <line x1="180" y1="155" x2="314" y2="246" stroke="#005e22" stroke-width="5.5" marker-end="url(#nTrG)"/>
+        <text x="180" y="112" text-anchor="middle" font-size="20" font-weight="900" fill="#005e22">0% refracted</text>
+        <text x="180" y="348" text-anchor="middle" font-size="20" font-weight="800" fill="#005e22">100% reflected inside (i = r)</text>
+      </g>
+    </svg>
+    <figcaption><b>Critical angle (<i>c</i>):</b> the angle of incidence in the denser medium for which the angle of refraction is <b>90°</b> (along the boundary).</figcaption>
+  </figure>
+
+  <ul class="pts">
+    <li><b>Two essential conditions for total internal reflection (TIR):</b>
+      <ol style="margin:4px 0 4px 20px">
+        <li>Light must travel from a <b>more optically dense to a less optically dense medium</b> (e.g. glass → air or water → air, <b>never</b> air → glass).</li>
+        <li>The angle of incidence must be <b>greater than the critical angle</b> (<b><i>i &gt; c</i></b>).</li>
+      </ol>
+    </li>
+    <li><b>Semicircular block method:</b> shine the ray through the <b>curved face</b> aimed at the midpoint of the flat edge. Every radius meets the curved edge at <b>90° (along the normal, <i>i</i> = 0°)</b>, so the ray enters without bending!</li>
+  </ul>
+
+  <div class="da-block">
+    <span class="tag-pill da">Double Award only · 3.22</span>
+    <h3 style="margin-top:4px">Critical angle &amp; refractive index equation</h3>
+    <p>At <i>i = c</i>, the refracted ray travels along the boundary at <i>r</i> = 90° (where sin 90° = 1), giving:</p>
+    <div class="eq-card learn">
+      <span class="eq-tag">Learn this equation</span>
+      <div class="eq-words">
+        <span>sin(critical angle) =</span>
+        <span class="eq-frac"><span>1</span><span>refractive index</span></span>
+      </div>
+      <div class="eq-sym">
+        <span>sin <i>c</i> =</span>
+        <span class="eq-frac"><span>1</span><span><i>n</i></span></span>
+      </div>
+    </div>
+    <p><b>Rearranged for <i>n</i>:</b> <b><i>n</i> = 1 ÷ sin <i>c</i></b>. Higher refractive index means a <b>smaller</b> critical angle (e.g. water <i>n</i> = 1.33 → <i>c</i> = 48.8°; glass <i>n</i> = 1.50 → <i>c</i> = 41.8°; diamond <i>n</i> = 2.42 → <i>c</i> = 24.4°, trapping light inside so diamonds sparkle).</p>
+
+    <div class="worked" style="margin-bottom:0">
+      <div class="callout-tag">Worked example — Critical angle of crown glass</div>
+      <ol>
+        <li>Crown glass has refractive index <b><i>n</i> = 1.52</b>. Calculate its critical angle <i>c</i>.</li>
+        <li>Substitute: sin <i>c</i> = 1 ÷ <i>n</i> = 1 ÷ 1.52 = <b>0.6579</b>.</li>
+        <li>Inverse sine: <i>c</i> = sin<sup>−1</sup>(0.6579) = <b>41.1°</b>.</li>
+      </ol>
+      <details class="your-turn">
+        <summary>Now you try: a transparent plastic block has critical angle c = 38.0° (sin 38.0° = 0.616). Calculate its refractive index n (2 d.p.).</summary>
+        <div class="yt-ans"><i>n</i> = 1 ÷ sin <i>c</i> = 1 ÷ 0.616 = <b>1.62</b> (no units).</div>
+      </details>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 3 done</span></div>
+    <div class="mq" data-a="2" data-why="TIR requires BOTH travelling from denser to less dense medium (glass → air) AND i > c (50° > 42°).">
+      <div class="mq-stem">1. Glass has a critical angle of 42°. Which ray undergoes total internal reflection?</div>
+      <div class="mq-opts">
+        <button>A ray in air hitting glass at i = 50°</button>
+        <button>A ray in glass hitting the air boundary at i = 35°</button>
+        <button>A ray in glass hitting the air boundary at i = 50°</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="At i = c, the refracted ray skims directly along the boundary at an angle of refraction r = 90° to the normal.">
+      <div class="mq-stem">2. What is the angle of refraction r when the angle of incidence equals the critical angle c?</div>
+      <div class="mq-opts">
+        <button>0°</button>
+        <button>90° (along the boundary)</button>
+        <button>45°</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="0" data-why="sin c = 1 ÷ n = 1 ÷ 1.33 = 0.752, so c = sin⁻¹(0.752) = 48.8°.">
+      <div class="mq-stem">3. Water has refractive index n = 1.33. What is its critical angle c? (sin⁻¹ 0.752 = 48.8°)</div>
+      <div class="mq-opts">
+        <button>48.8°</button>
+        <button>41.8°</button>
+        <button>0.75°</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 5: Optical fibres & reflecting prisms -->
+<section class="step" id="fibres-prisms" data-toc="Fibres &amp; prisms">
+  <h2>Optical fibres &amp; reflecting prisms <span class="spec">3.20</span></h2>
+  <p>Total internal reflection transmits light with virtually <b>zero energy loss</b> along curved <b>optical fibres</b> and inside right-angled <b>45°–90°–45° glass prisms</b>:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 560 360" style="width:100%;height:auto;display:block" role="img" aria-label="Curved optical fibre showing inner high refractive index glass core and outer low refractive index cladding guiding light by repeated total internal reflection" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="nFbA" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+        </defs>
+        <path d="M40 215 Q185 85 325 185 T525 150" fill="none" stroke="#94a3b8" stroke-width="96" stroke-linecap="round"/>
+        <path d="M40 215 Q185 85 325 185 T525 150" fill="none" stroke="#dbeafe" stroke-width="54" stroke-linecap="round"/>
+        <polyline points="18,238 142,130 232,174 338,166 446,196 540,136" fill="none" stroke="#ea580c" stroke-width="5"/>
+        <line x1="56" y1="205" x2="108" y2="160" stroke="#ea580c" stroke-width="5" marker-end="url(#nFbA)"/>
+        <line x1="256" y1="172" x2="314" y2="168" stroke="#ea580c" stroke-width="5" marker-end="url(#nFbA)"/>
+        <line x1="462" y1="186" x2="514" y2="153" stroke="#ea580c" stroke-width="5" marker-end="url(#nFbA)"/>
+        <text x="210" y="50" text-anchor="middle" font-size="22" font-weight="900" fill="#0369a1">Inner core (HIGH n)</text>
+        <text x="310" y="318" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Outer cladding (LOWER n) — every bounce i &gt; c</text>
+      </svg>
+      <figcaption><b>Optical fibre:</b> light in the high-<i>n</i> glass core meets the low-<i>n</i> cladding at <b><i>i &gt; c</i></b>, bouncing repeatedly all along the fibre.</figcaption>
+    </figure>
+
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 560 360" style="width:100%;height:auto;display:block" role="img" aria-label="Right-angled 45-90-45 glass prisms turning light through 90 degrees in a periscope and 180 degrees in a bicycle reflector" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="nPmA" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+        </defs>
+        <!-- Left 90° -->
+        <text x="135" y="36" text-anchor="middle" font-size="21" font-weight="900" fill="#1e3a8a">Periscope (90°)</text>
+        <polygon points="65,78 65,248 235,248" fill="#dbeafe" stroke="#1e3a8a" stroke-width="3.5"/>
+        <line x1="118" y1="195" x2="182" y2="131" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <line x1="12" y1="163" x2="150" y2="163" stroke="#dc2626" stroke-width="5" marker-end="url(#nPmA)"/>
+        <line x1="150" y1="163" x2="150" y2="312" stroke="#dc2626" stroke-width="5" marker-end="url(#nPmA)"/>
+        <text x="135" y="340" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">i = 45° &gt; 42°</text>
+
+        <!-- Right 180° -->
+        <text x="415" y="36" text-anchor="middle" font-size="21" font-weight="900" fill="#b91c1c">Reflector (180°)</text>
+        <polygon points="465,68 325,208 465,348" fill="#fee2e2" stroke="#991b1b" stroke-width="3.5"/>
+        <line x1="545" y1="138" x2="395" y2="138" stroke="#dc2626" stroke-width="5" marker-end="url(#nPmA)"/>
+        <line x1="395" y1="138" x2="395" y2="278" stroke="#dc2626" stroke-width="5" marker-end="url(#nPmA)"/>
+        <line x1="395" y1="278" x2="545" y2="278" stroke="#dc2626" stroke-width="5" marker-end="url(#nPmA)"/>
+      </svg>
+      <figcaption><b>45°–90°–45° prisms (<i>c</i> ≈ 42°):</b> rays hit inside faces at <b>45° &gt; 42°</b>, turning 90° (periscopes) or 180° (bike reflectors &amp; binoculars).</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <figure class="pic cover">
+      <img decoding="async" loading="lazy" src="img/ls-subsea-cables.webp" alt="Map of global undersea fibre-optic internet cables">
+      <figcaption><b>Telecommunications:</b> coded visible/infrared pulses carry fast internet &amp; phone data across oceans with minimal signal loss.</figcaption>
+    </figure>
+    <figure class="pic" style="justify-content:center">
+      <img decoding="async" loading="lazy" src="img/ls-bike-reflector.webp" alt="Red moulded prism bicycle reflector" style="max-height:175px">
+      <figcaption><b>Prisms vs mirrors:</b> prism reflectors give 100% reflection with no silver backing to tarnish and no ghost double-images.</figcaption>
+    </figure>
+  </div>
+
+  <ul class="pts">
+    <li><b>Why optical fibres have low-<i>n</i> cladding:</b> keeps a clean denser-to-less-dense boundary (even if fibres touch each other or get wet) and protects the thin glass core from surface scratches that would let light leak out.</li>
+    <li><b>Medical endoscopes:</b> two flexible bundles of optical fibres enable keyhole inspection — one bundle carries bright light <b>into</b> the body cavity, and a coherent bundle brings the reflected image <b>back out</b> to a camera/eyepiece.</li>
+  </ul>
+
+  <div class="exam-tip">
+    <div class="callout-tag">Exam tip — 3-mark optical fibre chain</div>
+    <p style="margin-bottom:0">Always link all three steps: (1) light in the denser glass core strikes the core–cladding boundary at <b><i>i &gt; c</i></b> → (2) <b>total internal reflection</b> occurs (no light refracts out) → (3) this <b>repeats all the way along</b> the fibre.</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="TIR only occurs going from a higher refractive index (more optically dense core) towards a lower refractive index (cladding).">
+      <div class="mq-stem">1. How must the refractive index of an optical fibre’s core compare with its outer cladding?</div>
+      <div class="mq-opts">
+        <button>Core has a lower refractive index than cladding</button>
+        <button>Core has a higher refractive index than cladding</button>
+        <button>Core and cladding must have identical refractive indices</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="The ray enters at 0° along the normal, then hits the 45° glass–air hypotenuse at i = 45°, which is greater than c (42°), causing TIR.">
+      <div class="mq-stem">2. Why does a 45°–90°–45° glass prism (c = 42°) reflect light completely without silvering?</div>
+      <div class="mq-opts">
+        <button>Because 45° is smaller than the critical angle 42°</button>
+        <button>Because glass absorbs 100% of the light</button>
+        <button>Because light hits the inside hypotenuse at i = 45°, which is greater than c (42°)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 6: Summary & end-of-topic test -->
+<section class="step" id="check" data-toc="Summary">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Reflection &amp; sound:</b> both light<span class="da-only"> (transverse)</span> and sound<span class="da-only"> (longitudinal)</span> reflect and refract; for reflection, <b><i>i = r</i></b> measured from the <b>90° normal</b>.</li>
+      <li><b>Refraction:</b> entering a denser medium (air → glass) slows light down so it bends <b>towards the normal</b>; leaving into air speeds it up so it bends <b>away from the normal</b>.</li>
+      <li class="da-only"><b>Refractive index &amp; critical angle (DA):</b> <b><i>n</i> = sin <i>i</i> ÷ sin <i>r</i></b> (no units, <i>n</i> &gt; 1) and <b>sin <i>c</i> = 1 ÷ <i>n</i></b>.</li>
+      <li><b>Critical angle &amp; TIR:</b> at <i>i = c</i>, <i>r</i> = 90°; when light travels from denser → less dense at <b><i>i &gt; c</i></b>, <b>total internal reflection</b> guides signals through <b>optical fibres</b> (data, endoscopes) and <b>45° prisms</b> (periscopes, reflectors).</li>
+    </ul>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="P3d"></div>
+
+  <h3 style="margin-top:24px">Diagram questions</h3>
+  <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh question.</p>
+  <div data-comp="dq" data-id="P3.15-d1" data-seed="1048573"></div>
+  <div data-comp="dq" data-id="P3.17-d1" data-seed="2097149"></div>
+  <div data-comp="dq" data-id="P3.21-d1" data-seed="3145721"></div>
+  <div class="da-only" data-comp="dq" data-id="P3.18-d1" data-seed="4194301"></div>
+  <div class="da-only" data-comp="dq" data-id="P3.22-d1" data-seed="5242883"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Physics 3d</h3>
+    <p style="font-size:15px">Lock reflection, refraction, critical angle and sound waves into long-term memory with flashcards, quiz questions, simulations and 6-markers:</p>
+    <div class="next-links">
+      <a href="/Flashcards/?sub=P3d">🃏 Flashcards (3d) →</a>
+      <a href="/quiz/practice.html?sub=P3d">📝 Practice Questions (3d) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=P3d">⚔️ Breadventure Land (3d) →</a>
+      <a href="/interactive/waves/">🌊 Transverse &amp; Longitudinal Waves →</a>
+      <a href="/interactive/physics-equations/">📐 Physics Equations →</a>
+      <a href="/interactive/physics-long-answer/#waves-transverse-and-longitudinal-waves">✍️ 6-Marker: Transverse &amp; longitudinal</a>
+      <a href="/interactive/physics-long-answer/#waves-refraction-through-a-glass-block">✍️ 6-Marker: Glass block refraction</a>
+      <a class="da-only" href="/interactive/physics-long-answer/#waves-practical-refractive-index-of-a-glass-block">✍️ 6-Marker: Refractive index practical</a>
+      <a href="/interactive/physics-long-answer/#waves-critical-angle-and-optical-fibres">✍️ 6-Marker: Critical angle &amp; fibres</a>
+      <a href="/printables/worksheets/physics/3d_reflection_refraction.html">📄 Worksheet 3d (Reflection &amp; refraction)</a>
+      <a href="/printables/worksheets/physics/3e_sound.html">📄 Worksheet 3e (Sound)</a>
+      <a href="/lessons/physics/3c/">← Prev: 3c Electromagnetic spectrum</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="qsrc">
+<div class="q" data-type="mc" data-a="1" data-why="Angles are measured from the 90° normal, never the mirror surface: i = 90° − 35° = 55°, so r = 55°."><p>A ray of light strikes a flat plane mirror at an angle of 35° to the mirror surface. What is the angle of reflection?</p><ol><li>35°</li><li>55°</li><li>70°</li><li>110°</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-why="Glass is more optically dense than air, so light slows down and bends towards the 90° normal (r < i)."><p>What happens when a ray of light passes at an angle from air into a rectangular glass block?</p><ol><li>It slows down and bends towards the normal</li><li>It slows down and bends away from the normal</li><li>It speeds up and bends towards the normal</li><li>It speeds up and bends away from the normal</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="At the critical angle c inside the denser medium, the emerging refracted ray travels along the boundary at r = 90° to the normal."><p>What is meant by the critical angle c of a transparent block?</p><ol><li>The angle at which all light is absorbed by the block</li><li>The smallest angle at which light enters the block from air</li><li>The angle of incidence in the block for which the angle of refraction is 90°</li><li>The angle between the incident ray and the surface of the block</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="TIR requires light inside a denser core hitting the lower-n cladding boundary at an angle of incidence greater than the critical angle (i > c)."><p>Why does a light pulse stay trapped inside the curved glass core of an optical fibre?</p><ol><li>The outer cladding has a higher refractive index than the core</li><li>Light hits every boundary along the normal at i = 0°</li><li>Light in the denser core hits the boundary at an angle greater than the critical angle</li><li>Mirrors are painted along the outside of the glass core</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Light is a transverse electromagnetic wave (oscillations perpendicular to travel); sound is a longitudinal mechanical wave (oscillations parallel to travel)."><p>Which row correctly identifies the wave types of light and sound?</p><ol><li>Light: transverse; Sound: transverse</li><li>Light: transverse; Sound: longitudinal</li><li>Light: longitudinal; Sound: transverse</li><li>Light: longitudinal; Sound: longitudinal</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Always draw the 90° dashed normal first and measure equal angles i and r between each straight arrowed ray and the normal."><p>When constructing a ray diagram for reflection at a plane mirror, which construction line should be drawn first?</p><ol><li>A solid line at 45° to the mirror</li><li>A curved arc joining the two ends of the mirror</li><li>A dashed normal line at 90° to the mirror at the point of incidence</li><li>Two parallel rays without arrows</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="n = sin i ÷ sin r = sin 45° ÷ sin 28° = 0.707 ÷ 0.469 = 1.51 (no units)."><p>Light enters glass from air with i = 45° and r = 28° (sin 45° = 0.707, sin 28° = 0.469). What is the refractive index n of the glass?</p><ol><li>0.66</li><li>1.51</li><li>1.61</li><li>0.33</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1" data-why="sin c = 1 ÷ n = 1 ÷ 2.42, so c = sin⁻¹(1 ÷ 2.42) = 24.4°."><p>Diamond has a refractive index of 2.42. Which calculation gives its critical angle c?</p><ol><li>sin⁻¹(2.42)</li><li>1 ÷ sin(2.42°)</li><li>sin⁻¹(1 ÷ 2.42)</li><li>2.42 × sin 90°</li></ol></div>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/phys.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/study.js"></script>
+</body>
+</html>

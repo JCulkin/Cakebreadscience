@@ -221,12 +221,20 @@
             {
               "code": "1c",
               "title": "Atomic structure",
-              "spec": "1.14–1.17"
+              "spec": "1.14–1.17",
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-03"
             },
             {
               "code": "1d",
               "title": "The Periodic Table",
-              "spec": "1.18–1.24"
+              "spec": "1.18–1.24",
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-03"
             },
             {
               "code": "1e",
@@ -403,12 +411,20 @@
             {
               "code": "3c",
               "title": "The electromagnetic spectrum",
-              "spec": "3.10–3.13"
+              "spec": "3.10–3.13",
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-03"
             },
             {
               "code": "3d",
               "title": "Light and sound",
-              "spec": "3.14–3.23"
+              "spec": "3.14–3.23",
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-03"
             }
           ]
         },
@@ -461,7 +477,11 @@
             {
               "code": "6d",
               "title": "Electromagnetic induction",
-              "spec": "6.15–6.16"
+              "spec": "6.15–6.16",
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-03"
             }
           ]
         },
