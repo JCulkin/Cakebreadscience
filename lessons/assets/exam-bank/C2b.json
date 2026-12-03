@@ -1,0 +1,333 @@
+{
+  "topic": "C2b",
+  "subject": "chemistry",
+  "title": "Group 7 (halogens)",
+  "spec": "C2.5–C2.7",
+  "questions": [
+    {
+      "id": "C2b-01",
+      "title": "Colours, physical states and boiling-point trend of Group 7 halogens",
+      "spec": ["C2.5"],
+      "level": "foundation",
+      "stimulus": "The diagram shows sealed glass ampoules of chlorine, bromine and iodine kept at room temperature (20 °C).",
+      "diagram": { "source": "dg", "maker": "halogens", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["C2.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the <b>colour</b> and <b>physical state</b> at room temperature of (i) <b>chlorine</b>, (ii) <b>bromine</b>, and (iii) <b>iodine</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Chlorine: <b>pale green gas</b> (accept yellow-green gas)" },
+              { "code": "MP2", "text": "Bromine: <b>red-brown liquid</b>" },
+              { "code": "MP3", "text": "Iodine: <b>dark grey / grey-black solid</b>" }
+            ],
+            "reject": ["iodine is a purple liquid at room temperature (purple is iodine vapour on warming)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["C2.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe what is seen when a few crystals of solid iodine are warmed gently in a boiling tube, and state the trend in <b>boiling points</b> down Group 7.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Dark grey solid iodine sublimes to form a <b>purple vapour</b>" },
+              { "code": "MP2", "text": "Boiling points <b>increase going down Group 7</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C2b-02",
+      "title": "Predicting the properties of fluorine and astatine",
+      "spec": ["C2.5", "C2.6"],
+      "level": "foundation",
+      "stimulus": "Fluorine (F) is above chlorine at the top of Group 7, and astatine (At) is below iodine near the bottom of Group 7.",
+      "table": {
+        "headers": ["Halogen", "Formula", "State at 20 °C", "Boiling point (°C)"],
+        "rows": [
+          ["Fluorine", "F₂", "?", "−188"],
+          ["Chlorine", "Cl₂", "Gas", "−34"],
+          ["Bromine", "Br₂", "Liquid", "59"],
+          ["Iodine", "I₂", "Solid", "184"],
+          ["Astatine", "?", "?", "?"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Predict",
+          "spec": ["C2.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Predict for <b>astatine</b> at room temperature: (i) its molecular formula, (ii) its colour and physical state, and (iii) an approximate boiling point.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Molecular formula: <b>At₂</b> (diatomic)" },
+              { "code": "MP2", "text": "<b>Black / very dark grey solid</b>" },
+              { "code": "MP3", "text": "Any boiling point between <b>250 °C and 400 °C</b> (actual: ~337 °C)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Predict",
+          "spec": ["C2.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Predict the colour and state of <b>fluorine</b> at 20 °C, and compare its chemical reactivity with chlorine.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Pale yellow gas</b>" },
+              { "code": "MP2", "text": "<b>More reactive</b> than chlorine (reactivity decreases going down Group 7)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C2b-03",
+      "title": "Halogen–halide displacement reactions in aqueous solution",
+      "spec": ["C2.7"],
+      "level": "core",
+      "stimulus": "A student adds aqueous chlorine, bromine and iodine separately to colourless solutions of potassium chloride, potassium bromide and potassium iodide on a white spotting tile.",
+      "diagram": { "source": "dg", "maker": "halogens", "hard": true, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C2.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the colour change observed when <b>chlorine water</b> is added to colourless <b>potassium bromide solution</b>, and write the balanced chemical equation for the reaction.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Solution turns from colourless to <b>orange / yellow-orange</b> (as bromine Br₂ is formed)" },
+              { "code": "MP2", "text": "Correct formulae: Cl₂ + KBr → KCl + Br₂" },
+              { "code": "MP3", "text": "Balanced equation: <b>Cl₂ + 2KBr → 2KCl + Br₂</b>" }
+            ],
+            "reject": ["Br displaces Cl"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C2.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain how the results on the spotting tile prove the order of reactivity of chlorine, bromine and iodine.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Chlorine displaces both bromide and iodide; bromine displaces iodide only; iodine displaces neither" },
+              { "code": "MP2", "text": "A more reactive halogen displaces a less reactive halide ion, proving reactivity is <b>Cl₂ &gt; Br₂ &gt; I₂</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "C2b-04",
+      "title": "Ionic equations and redox in halogen displacement",
+      "spec": ["C2.6", "C2.7"],
+      "level": "higher",
+      "stimulus": "When pale-orange bromine water is shaken with colourless sodium iodide solution, the mixture turns dark brown.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": ["C2.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Write the balanced <b>ionic equation</b> (omitting spectator Na⁺ ions) for the reaction between aqueous bromine and iodide ions.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Correct species: Br₂ + I⁻ → Br⁻ + I₂" },
+              { "code": "MP2", "text": "Balanced charges and atoms: <b>Br₂(aq) + 2I⁻(aq) → 2Br⁻(aq) + I₂(aq)</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Predict",
+          "spec": ["C2.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Sodium astatide (NaAt) dissolves in water to form a colourless solution. Predict whether <b>iodine water</b> would react with sodium astatide, giving a reason based on Group 7 trends.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Yes</b> — a reaction occurs (forming astatine and sodium iodide)" },
+              { "code": "MP2", "text": "Iodine sits <b>above astatine</b> in Group 7, so iodine is <b>more reactive</b> than astatine" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 4
+    },
+    {
+      "id": "C2b-05",
+      "title": "Explaining Group 7 physical and chemical trends",
+      "spec": ["C1.48", "C2.5", "C2.6", "C2.7"],
+      "level": "higher",
+      "stimulus": "Unlike Group 1 metals (which become more reactive down the group), Group 7 non-metals become <b>less reactive</b> down the group while their boiling points <b>rise</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["C2.5", "C2.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the formula of the <b>hydrogen halide</b> gas formed when hydrogen reacts with bromine, and state what type of solution forms when this gas dissolves in water.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>HBr</b> (hydrogen bromide)" },
+              { "code": "MP2", "text": "An <b>acidic</b> solution (hydrobromic acid)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C1.48", "C2.5"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain, in terms of intermolecular forces, why iodine (I₂) is a solid at room temperature whereas chlorine (Cl₂) is a gas.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "I₂ has a much <b>greater relative molecular mass</b> than Cl₂, so the <b>intermolecular forces between I₂ molecules are stronger</b>" },
+              { "code": "MP2", "text": "More thermal energy is required to overcome these intermolecular forces, giving I₂ a higher melting/boiling point" }
+            ],
+            "reject": ["covalent I–I bonds are broken during melting or boiling"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 4
+    },
+    {
+      "id": "C2b-06",
+      "title": "Designing a test to identify three unlabelled halide solutions",
+      "spec": ["C2.5", "C2.7"],
+      "level": "core",
+      "stimulus": "Three bottles labelled <b>A, B and C</b> contain colourless aqueous solutions of <b>potassium chloride, potassium bromide and potassium iodide</b>, though not necessarily in that order. Only <b>chlorine water</b> and <b>bromine water</b> are provided.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Design",
+          "spec": ["C2.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 4,
+          "text": "Describe a two-step method using <b>bromine water first</b> and then <b>chlorine water</b> to positively identify all three bottles A, B and C.",
+          "markScheme": {
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "Step 1: Add <b>bromine water</b> to fresh samples of A, B and C" },
+              { "code": "MP2", "text": "Only <b>potassium iodide</b> reacts faster/displaces to turn <b>dark brown</b> (identifying KI)" },
+              { "code": "MP3", "text": "Step 2: Add <b>chlorine water</b> to fresh samples of the remaining two solutions" },
+              { "code": "MP4", "text": "<b>Potassium bromide</b> turns <b>orange</b> (Br₂ displaced), while <b>potassium chloride</b> stays pale/unchanged" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["C2.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State <b>one</b> laboratory safety precaution needed when handling chlorine water or liquid bromine.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "Work in a <b>fume cupboard</b> (toxic/irritant halogen vapours) and wear goggles/gloves" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 5
+    }
+  ]
+}

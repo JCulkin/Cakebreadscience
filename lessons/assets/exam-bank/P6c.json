@@ -1,0 +1,332 @@
+{
+  "topic": "P6c",
+  "subject": "physics",
+  "title": "Electromagnetism",
+  "spec": "P6.8–P6.14",
+  "questions": [
+    {
+      "id": "P6c-01",
+      "title": "Fleming's left-hand rule and the motor effect",
+      "spec": ["P6.8", "P6.12", "P6.13"],
+      "level": "foundation",
+      "stimulus": "The diagram shows a straight copper wire carrying a direct current at right angles to the magnetic field between the North and South poles of a permanent magnet.",
+      "diagram": { "source": "dg", "maker": "motor", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P6.8", "P6.12"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why switching on the electric current causes a mechanical <b>force</b> to act on the copper wire.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The electric current in the wire produces its own <b>circular magnetic field</b> around the wire" },
+              { "code": "MP2", "text": "This magnetic field <b>interacts</b> with the permanent magnet's field, exerting a force on the wire" }
+            ],
+            "reject": ["copper wire is magnetic so it is attracted to the poles"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["P6.13"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State what each of the <b>thumb</b>, <b>first finger</b> and <b>second finger</b> represents in <b>Fleming's left-hand rule</b>, including the exact direction conventions.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Thumb</b> = direction of <b>Thrust / Motion (Force)</b>" },
+              { "code": "MP2", "text": "<b>First finger</b> = direction of magnetic <b>Field (from North to South)</b>" },
+              { "code": "MP3", "text": "<b>Second finger</b> = direction of <b>conventional Current (from positive + to negative −)</b>" }
+            ],
+            "reject": ["electron flow (− to +) for second finger", "right hand"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P6c-02",
+      "title": "Changing the magnitude and direction of the motor force",
+      "spec": ["P6.13", "P6.14"],
+      "level": "foundation",
+      "stimulus": "A horizontal brass rod rests on conducting rails between the poles of a horseshoe magnet. When a current of 2.0 A flows through the rod, the rod rolls to the <b>left</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["P6.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State <b>two</b> changes that would increase the <b>size</b> of the force pushing the brass rod.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Increase the <b>electric current</b> in the rod (e.g. increase power supply voltage)" },
+              { "code": "MP2", "text": "Use a <b>stronger magnet</b> (stronger magnetic field)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Predict",
+          "spec": ["P6.13", "P6.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Predict which way the brass rod moves if the student reverses <b>both</b> the battery connections and the North/South poles of the magnet at the same time. Explain your answer.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The rod still rolls to the <b>left</b> (same original direction)" },
+              { "code": "MP2", "text": "Reversing current reverses the force, and reversing the magnetic field reverses it back again (two reversals cancel out)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 4
+    },
+    {
+      "id": "P6c-03",
+      "title": "How a simple d.c. electric motor rotates continuously",
+      "spec": ["P6.12", "P6.13", "P6.14"],
+      "level": "core",
+      "stimulus": "A rectangular coil of insulated wire is mounted on an axle between opposite poles of a permanent magnet and connected to a d.c. battery via carbon brushes and a <b>split-ring commutator</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P6.12", "P6.13"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why the horizontal coil experiences a <b>turning effect</b> when current flows through it.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Current flows in <b>opposite directions</b> along the left-hand and right-hand sides of the coil", "link": "so by Fleming's left-hand rule" },
+              { "code": "MP2", "text": "One side experiences an <b>upward force</b> while the opposite side experiences an equal <b>downward force</b>", "link": "creating" },
+              { "code": "MP3", "text": "A pair of opposite forces on either side of the central axle that makes the coil <b>rotate</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P6.12"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain the job of the <b>split-ring commutator</b> in keeping the coil spinning in the same direction.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "It <b>reverses the direction of current</b> around the coil every <b>half-turn</b> (180°)" },
+              { "code": "MP2", "text": "So the force on each side pushes in the same rotational sense (clockwise/anticlockwise) instead of flipping the coil back" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P6c-04",
+      "title": "Moving-coil loudspeaker and alternating current",
+      "spec": ["P6.12", "P6.14"],
+      "level": "core",
+      "stimulus": "A moving-coil loudspeaker contains a paper cone attached to a cylindrical wire coil that sits in the radial magnetic field of a permanent magnet. An <b>alternating current (a.c.)</b> of frequency <b>400 Hz</b> is fed into the coil.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P6.12", "P6.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 4,
+          "text": "Explain step-by-step how the <b>400 Hz alternating current</b> makes the loudspeaker emit a 400 Hz sound wave.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "Current in the coil inside the permanent magnetic field experiences a <b>motor-effect force</b>", "link": "and because" },
+              { "code": "MP2", "text": "The alternating current <b>reverses direction</b> 400 times per second, the force on the coil reverses <b>forwards and backwards</b>", "link": "causing" },
+              { "code": "MP3", "text": "The coil and attached <b>paper cone to vibrate</b> at 400 Hz", "link": "which" },
+              { "code": "MP4", "text": "Makes surrounding air particles oscillate as a 400 Hz sound wave" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["P6.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State how increasing the <b>amplitude of the alternating current</b> affects the movement of the paper cone.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "Increases the maximum force on the coil so the cone vibrates with a <b>larger amplitude</b> (producing a louder sound)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P6c-05",
+      "title": "Wire angle relative to magnetic field lines",
+      "spec": ["P6.8", "P6.13", "P6.14"],
+      "level": "higher",
+      "stimulus": "A straight wire carrying a steady current of <b>3.5 A</b> is rotated inside a uniform horizontal magnetic field from <b>90°</b> (perpendicular to the field lines) to <b>0°</b> (parallel to the field lines).",
+      "diagram": { "source": "dg", "maker": "motor", "hard": false, "seed": 4 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["P6.13", "P6.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe what happens to the magnitude of the magnetic force on the wire as it turns from <b>90° to 0°</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Force is at its <b>maximum at 90°</b> (perpendicular to the magnetic field) and decreases as the angle shrinks" },
+              { "code": "MP2", "text": "At <b>0° (parallel to the field lines)</b> the magnetic force on the wire is <b>zero</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["P6.8"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "When the permanent magnet is removed altogether, describe the shape of the magnetic field produced around the straight current-carrying wire alone, and how its strength varies with distance from the wire.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Concentric circles</b> centred on the wire in a plane perpendicular to the wire" },
+              { "code": "MP2", "text": "Strongest closest to the wire (circles drawn closer together near the wire, further apart further out)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 4
+    },
+    {
+      "id": "P6c-06",
+      "title": "Top-pan balance investigation of magnetic force vs current",
+      "spec": ["P6.12", "P6.14"],
+      "level": "higher",
+      "stimulus": "A student places a U-shaped magnet on an electronic balance and clamps a rigid horizontal wire between its poles without touching the magnet. As current in the wire is increased, the balance reading increases steadily.",
+      "table": {
+        "headers": ["Current in wire (A)", "Balance reading (g)", "Apparent extra downward force on magnet (N)"],
+        "rows": [
+          ["0.0", "120.0", "0.00"],
+          ["2.0", "121.6", "0.016"],
+          ["4.0", "123.2", "0.032"],
+          ["6.0", "124.8", "0.048"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": ["P6.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "Use the data in the table to state the quantitative relationship between <b>current</b> and <b>magnetic force</b>, and predict the balance reading if the <b>4.0 A current is reversed</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Magnetic force is <b>directly proportional</b> to current (doubling current from 2.0 A to 4.0 A doubles force from 0.016 N to 0.032 N)" },
+              { "code": "MP2", "text": "Reversing 4.0 A pushes the magnet <b>upwards</b> by 3.2 g instead of downwards, giving 120.0 − 3.2 = <b>116.8 g</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["P6.12"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Since the magnet is pushed <b>downwards</b> onto the balance when current flows forward, state the direction of the motor-effect force acting on the <b>clamped wire</b> and suggest one upgrade to double the force in a motor coil.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The wire experiences an equal and opposite force <b>upwards</b>" },
+              { "code": "MP2", "text": "Wind the wire into a coil with <b>twice as many turns</b> (or double the current / magnetic field strength)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 4
+    }
+  ]
+}

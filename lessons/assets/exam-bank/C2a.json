@@ -1,0 +1,332 @@
+{
+  "topic": "C2a",
+  "subject": "chemistry",
+  "title": "Group 1 (alkali metals)",
+  "spec": "C2.1–C2.3",
+  "questions": [
+    {
+      "id": "C2a-01",
+      "title": "Family similarities when Group 1 metals react with water",
+      "spec": ["C2.1"],
+      "level": "foundation",
+      "stimulus": "A teacher drops small, freshly cut pieces of lithium, sodium and potassium separately into troughs of cold water containing universal indicator.",
+      "diagram": { "source": "dg", "maker": "alkali", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["C2.1"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State <b>three</b> observations that are seen with <b>all three</b> Group 1 metals and provide evidence that they belong to the same chemical family.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "All three <b>float</b> and move on the water surface (densities lower than water)" },
+              { "code": "MP2", "text": "All three <b>fizz / effervesce</b>, releasing colourless bubbles of hydrogen gas (as the metal disappears)" },
+              { "code": "MP3", "text": "Universal indicator turns from green to <b>purple / violet</b> (forming an alkaline metal hydroxide solution)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Write",
+          "spec": ["C2.1"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Write the balanced chemical equation, including state symbols, for the reaction of <b>sodium</b> with cold water.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Correct formulae and balancing: <b>2Na + 2H₂O → 2NaOH + H₂</b>" },
+              { "code": "MP2", "text": "Correct state symbols: <b>2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)</b>" }
+            ],
+            "reject": ["Na₂O or O₂ as products"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C2a-02",
+      "title": "Differences in reactions with air and water: Group 1 reactivity trend",
+      "spec": ["C2.2"],
+      "level": "foundation",
+      "stimulus": "Lithium, sodium and potassium are stored under oil in sealed bottles. When cut with a scalpel on a tile, each exposes a shiny silver surface that tarnishes in air at a different rate.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C2.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why Group 1 metals are stored under oil, and compare how fast freshly cut <b>lithium</b> and <b>potassium</b> tarnish in air.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Oil prevents the metals reacting with <b>oxygen and water vapour</b> in the air" },
+              { "code": "MP2", "text": "<b>Potassium tarnishes much faster</b> (almost immediately) than lithium, showing reactivity increases down Group 1" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Compare",
+          "spec": ["C2.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Contrast the observations when <b>lithium</b>, <b>sodium</b> and <b>potassium</b> each react with cold water.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Lithium</b> fizzes steadily and stays solid (does not melt)" },
+              { "code": "MP2", "text": "<b>Sodium</b> fizzes more rapidly and <b>melts into a silvery ball</b>" },
+              { "code": "MP3", "text": "<b>Potassium</b> reacts most violently, melts immediately and ignites with a <b>lilac flame</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C2a-03",
+      "title": "Predicting physical and chemical properties of rubidium (Rb)",
+      "spec": ["C2.2", "C2.3"],
+      "level": "core",
+      "stimulus": "Rubidium (Rb) sits directly below potassium in Group 1 of the Periodic Table. The table gives physical data for the first four Group 1 elements.",
+      "table": {
+        "headers": ["Element", "Melting point (°C)", "Boiling point (°C)", "Density (g/cm³)"],
+        "rows": [
+          ["Lithium (Li)", "181", "1342", "0.53"],
+          ["Sodium (Na)", "98", "883", "0.97"],
+          ["Potassium (K)", "63", "759", "0.86"],
+          ["Rubidium (Rb)", "?", "688", "1.53"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Predict",
+          "spec": ["C2.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Predict a plausible <b>melting point</b> for rubidium, and state whether rubidium floats or sinks when dropped into water (density 1.00 g/cm³).",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Any value between <b>30 °C and 55 °C</b> (actual value: 39 °C, continuing the downward trend)" },
+              { "code": "MP2", "text": "Rubidium <b>sinks</b> because its density (1.53 g/cm³) is <b>greater than water (1.00 g/cm³)</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Predict",
+          "spec": ["C2.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Predict <b>two</b> observations when a tiny piece of rubidium is dropped into water behind a safety screen, and name the <b>two products</b> formed.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Reacts <b>violently / explosively</b> (much faster than potassium), spitting sparks/flames immediately" },
+              { "code": "MP2", "text": "Products: <b>rubidium hydroxide</b> (RbOH)" },
+              { "code": "MP3", "text": "AND <b>hydrogen</b> gas (H₂)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C2a-04",
+      "title": "Identifying unknown Group 1 metals from experimental observations",
+      "spec": ["C2.1", "C2.2"],
+      "level": "core",
+      "stimulus": "A technician tests three unlabelled Group 1 samples (X, Y and Z) with cold water.",
+      "diagram": { "source": "dg", "maker": "alkali", "hard": true, "seed": 2 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C2.1", "C2.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why sodium melts into a spherical ball during its reaction with cold water whereas lithium remains solid.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The reaction with water is <b>exothermic</b> (releases heat energy)" },
+              { "code": "MP2", "text": "Sodium has a <b>lower melting point</b> (98 °C vs 181 °C for lithium) and reacts faster, so enough heat is released to melt it" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C1.19", "C1.23", "C2.2"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the electronic configurations of <b>lithium</b> and <b>potassium</b>, and explain in terms of atomic structure why potassium is more reactive than lithium.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Lithium = <b>2.1</b> and potassium = <b>2.8.8.1</b> (both lose 1 outer electron to react)" },
+              { "code": "MP2", "text": "Potassium's outer electron is <b>further from the positive nucleus</b> with more inner electron shells shielding it", "link": "so" },
+              { "code": "MP3", "text": "Electrostatic attraction to the nucleus is <b>weaker</b>, meaning the outer electron is <b>lost more easily</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 5
+    },
+    {
+      "id": "C2a-05",
+      "title": "Reactions of Group 1 metals when heated in oxygen",
+      "spec": ["C2.2", "C2.3"],
+      "level": "core",
+      "stimulus": "Small samples of lithium, sodium and caesium are heated on combustion spoons and lowered into gas jars of pure oxygen.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C2.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the colour of the solid oxide formed when lithium or sodium burns in oxygen, and write the word equation for lithium burning in oxygen.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "A <b>white solid</b> (powder / smoke)" },
+              { "code": "MP2", "text": "<b>lithium + oxygen → lithium oxide</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Predict",
+          "spec": ["C2.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Write the chemical formula of <b>caesium oxide</b> (Cs is in Group 1) and predict the pH of the solution formed when it dissolves in water.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Cs₂O</b> (since Cs⁺ and O²⁻)" },
+              { "code": "MP2", "text": "<b>pH 12–14</b> (strongly alkaline, forming CsOH)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 4
+    },
+    {
+      "id": "C2a-06",
+      "title": "Safety precautions and gas collection with alkali metals",
+      "spec": ["C2.1", "C2.2", "C2.3"],
+      "level": "higher",
+      "stimulus": "A teacher demonstrates the reaction of potassium with water to a class, collecting a tube of the gas evolved to test it.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C2.1", "C2.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Give <b>three</b> specific safety precautions the teacher must take during this demonstration and state the reason for one of them.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Use a <b>very small (pea-sized) piece</b> of potassium and place a <b>safety screen</b> between trough and students" },
+              { "code": "MP2", "text": "Handle the metal with <b>tweezers / forceps</b> (never bare fingers) and wear eye protection" },
+              { "code": "MP3", "text": "Reason: moisture on skin reacts to form <b>corrosive potassium hydroxide</b> (or violent reaction spits molten metal/alkali)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Predict",
+          "spec": ["C2.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Francium (Fr) is at the bottom of Group 1. Compare the hardness and reactivity of francium with sodium.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Francium is <b>much softer</b> (and has a lower melting point — nearly liquid at room temperature)" },
+              { "code": "MP2", "text": "Francium is <b>far more reactive</b> than sodium" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    }
+  ]
+}

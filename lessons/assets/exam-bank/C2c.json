@@ -1,0 +1,337 @@
+{
+  "topic": "C2c",
+  "subject": "chemistry",
+  "title": "Gases in the atmosphere",
+  "spec": "C2.9–C2.14",
+  "questions": [
+    {
+      "id": "C2c-01",
+      "title": "Composition of dry air and carbon dioxide as a greenhouse gas",
+      "spec": ["C2.9", "C2.13"],
+      "level": "foundation",
+      "stimulus": "Clean, dry air in Earth's lower atmosphere is a mixture of several gases.",
+      "table": {
+        "headers": ["Gas in dry air", "Approximate percentage by volume (%)"],
+        "rows": [
+          ["Nitrogen (N₂)", "?"],
+          ["Oxygen (O₂)", "?"],
+          ["Argon (Ar)", "0.9"],
+          ["Carbon dioxide (CO₂)", "?"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["C2.9"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the approximate percentage by volume in dry air of (i) <b>nitrogen</b>, (ii) <b>oxygen</b>, and (iii) <b>carbon dioxide</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Nitrogen: <b>78%</b>" },
+              { "code": "MP2", "text": "Oxygen: <b>21%</b>" },
+              { "code": "MP3", "text": "Carbon dioxide: <b>0.04%</b> (accept 0.03–0.04%)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C2.13"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why a small rise in atmospheric <b>carbon dioxide</b> concentration causes environmental concern.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Carbon dioxide is a <b>greenhouse gas</b> that absorbs/traps infrared (thermal) radiation from Earth" },
+              { "code": "MP2", "text": "Increasing levels enhance the greenhouse effect, leading to <b>global warming and climate change</b> (e.g. ice-cap melting, sea-level rise)" }
+            ],
+            "reject": ["carbon dioxide destroys the ozone layer"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C2c-02",
+      "title": "Practical: finding the percentage of oxygen in air using heated copper",
+      "spec": ["C2.10", "C2.14"],
+      "level": "core",
+      "stimulus": "Two gas syringes are connected across a silica tube packed with excess pink-brown copper turnings. Initially, one syringe holds <b>100 cm³ of dry air</b> and the other is empty. The copper is heated strongly while the air is pushed back and forth repeatedly.",
+      "diagram": { "source": "dg", "maker": "airO2", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C2.10", "C2.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the colour change of the copper turnings, explain why an <b>excess</b> of copper is used, and explain why the apparatus must <b>cool back to room temperature</b> before reading the final gas volume.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Pink-brown copper turns <b>black</b> as copper(II) oxide (2Cu + O₂ → 2CuO) forms" },
+              { "code": "MP2", "text": "Excess copper ensures <b>all the oxygen</b> in the 100 cm³ of air reacts completely" },
+              { "code": "MP3", "text": "Hot gas expands to occupy a larger volume, so reading it hot would give a <b>falsely low percentage of oxygen</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["C2.10", "C2.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "In another run starting with <b>80 cm³</b> of air, the cooled gas volume stops decreasing at <b>63.2 cm³</b>. Calculate the percentage by volume of oxygen in this air sample.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "Volume of oxygen reacted = 80 − 63.2 = <b>16.8 cm³</b>" },
+              { "code": "M2", "text": "Percentage O₂ = (16.8 ÷ 80) × 100 = <b>21%</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C2c-03",
+      "title": "Combustion of magnesium, hydrogen and sulfur in oxygen",
+      "spec": ["C2.11"],
+      "level": "core",
+      "stimulus": "Separate samples of <b>magnesium ribbon</b>, <b>hydrogen gas</b> and <b>sulfur powder</b> are burned in gas jars of pure oxygen, and a few drops of water and universal indicator are shaken in each jar afterwards.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C2.11"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the flame/light observation when (i) <b>magnesium</b>, (ii) <b>sulfur</b>, and (iii) <b>hydrogen</b> burn in oxygen.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Magnesium burns with a dazzling <b>bright white light/flame</b> forming a white powder (MgO)" },
+              { "code": "MP2", "text": "Sulfur burns with a <b>bright blue flame</b> forming colourless, choking sulfur dioxide gas (SO₂)" },
+              { "code": "MP3", "text": "Hydrogen burns with a <b>pale blue flame</b> (or squeaky pop) forming water droplets (H₂O)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Compare",
+          "spec": ["C2.11"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Compare the acid–base character (and universal indicator colour) of the aqueous solutions formed by <b>magnesium oxide</b> and <b>sulfur dioxide</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Magnesium oxide (metal oxide) is <b>basic / slightly alkaline</b> — turns universal indicator <b>blue</b>" },
+              { "code": "MP2", "text": "Sulfur dioxide (non-metal oxide) is <b>acidic</b> — dissolves to form sulfurous acid, turning universal indicator <b>red / orange</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C2c-04",
+      "title": "Thermal decomposition of metal carbonates (copper(II) carbonate)",
+      "spec": ["C2.12", "C2.13"],
+      "level": "core",
+      "stimulus": "A student heats 2.5 g of green <b>copper(II) carbonate</b> powder strongly in a boiling tube fitted with a delivery tube bubbling into limewater.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C2.12"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the colour change of the solid in the boiling tube, state what happens to the limewater, and write the balanced chemical equation for the thermal decomposition.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Solid changes from <b>green</b> (CuCO₃) to <b>black</b> (copper(II) oxide, CuO)" },
+              { "code": "MP2", "text": "Limewater turns <b>cloudy / milky</b> (carbon dioxide evolved)" },
+              { "code": "MP3", "text": "<b>CuCO₃(s) → CuO(s) + CO₂(g)</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["C2.12"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Why must the student lift the delivery tube out of the limewater <b>before</b> removing the Bunsen burner flame?",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "To prevent cold limewater <b>sucking back</b> into the hot glass boiling tube and cracking it" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 4
+    },
+    {
+      "id": "C2c-05",
+      "title": "Wet iron filings in an inverted measuring cylinder",
+      "spec": ["C2.10", "C2.14"],
+      "level": "higher",
+      "stimulus": "A student packs damp iron wool at the top of a <b>50.0 cm³</b> measuring cylinder, inverts it into a trough of water so the initial trapped air column reads <b>45.0 cm³</b>, and records the water level every two days.",
+      "table": {
+        "headers": ["Day", "0", "2", "4", "6", "8"],
+        "rows": [
+          ["Volume of trapped gas (cm³)", "45.0", "39.4", "36.2", "35.6", "35.6"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C2.10", "C2.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Explain why the student waited until Day 8 to finish the experiment, and calculate the percentage of oxygen in the air from these results (to 3 significant figures).",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "Two consecutive identical readings (35.6 cm³ on Days 6 and 8) show <b>all oxygen had reacted</b>" },
+              { "code": "M2", "text": "Volume of O₂ used = 45.0 − 35.6 = 9.4 cm³" },
+              { "code": "M3", "text": "(9.4 ÷ 45.0) × 100 = <b>20.9%</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["C2.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "Another student used too little iron wool and obtained an answer of <b>14%</b>. Explain why this happened and state one measurement precaution when reading the water level in the cylinder.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Iron was the limiting reactant (not in excess), so <b>some oxygen remained unreacted</b>" },
+              { "code": "MP2", "text": "Adjust cylinder height so inside and outside water levels match (atmospheric pressure) and read bottom of meniscus at eye level" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C2c-06",
+      "title": "Phosphorus bell-jar method and mass loss on heating carbonates",
+      "spec": ["C2.10", "C2.11", "C2.12"],
+      "level": "higher",
+      "stimulus": "White phosphorus smoulders spontaneously in air to form solid phosphorus(V) oxide, removing oxygen from air trapped inside a graduated bell jar over water.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C2.10", "C2.11"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why burning a wax candle inside the bell jar instead of phosphorus gives an inaccurate value for the percentage of oxygen in air.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Burning hydrocarbon wax produces <b>carbon dioxide gas</b> in place of oxygen consumed (whereas phosphorus oxide is a soluble solid)" },
+              { "code": "MP2", "text": "Also the candle extinguishes before all oxygen is used up" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C2.12"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "When 12.4 g of copper(II) carbonate is heated to constant mass in an open crucible, 8.0 g of black copper(II) oxide remains. Explain why the mass decreases and find the mass of carbon dioxide released.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Carbon dioxide gas escapes</b> from the open crucible into the air" },
+              { "code": "MP2", "text": "By conservation of mass: 12.4 − 8.0 = <b>4.4 g</b> of CO₂" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 4
+    }
+  ]
+}

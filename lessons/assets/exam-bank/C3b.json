@@ -1,0 +1,331 @@
+{
+  "topic": "C3b",
+  "subject": "chemistry",
+  "title": "Rates of reaction",
+  "spec": "C3.9–C3.16",
+  "questions": [
+    {
+      "id": "C3b-01",
+      "title": "Marble chips and hydrochloric acid: surface area and rate curves",
+      "spec": ["C3.9", "C3.10", "C3.15"],
+      "level": "foundation",
+      "stimulus": "A student reacts <b>2.0 g of large marble chips</b> (calcium carbonate) with an <b>excess</b> of dilute hydrochloric acid and measures the volume of carbon dioxide collected in a gas syringe every 20 s. She then repeats the experiment using <b>2.0 g of powdered calcium carbonate</b> and the same volume and concentration of acid.",
+      "diagram": { "source": "dg", "maker": "rate", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Compare",
+          "spec": ["C3.10", "C3.15"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Compare the graph obtained with <b>powdered calcium carbonate</b> against the graph for large marble chips: (i) initial gradient, (ii) time to finish, and (iii) final total volume of gas.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Steeper initial gradient</b> (faster initial rate of reaction with powder)" },
+              { "code": "MP2", "text": "Curve levels off (reaches horizontal plateau) <b>earlier</b>" },
+              { "code": "MP3", "text": "<b>Same final total volume</b> of CO₂ because the same mass (2.0 g) of limiting CaCO₃ reacted" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C3.9", "C3.15"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "If the student tracks mass loss on an electronic balance instead of using a gas syringe, explain why a loose <b>cotton wool plug</b> is placed in the neck of the conical flask.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Allows <b>carbon dioxide gas to escape</b> so mass decreases" },
+              { "code": "MP2", "text": "Traps <b>acid spray / liquid droplets</b> from spitting out and causing an erroneously large mass loss" }
+            ],
+            "reject": ["stops air getting into the flask"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C3b-02",
+      "title": "Particle collision theory: explaining temperature and concentration",
+      "spec": ["C3.10", "C3.11"],
+      "level": "core",
+      "stimulus": "Magnesium ribbon reacts with dilute sulfuric acid to produce hydrogen gas: Mg(s) + H₂SO₄(aq) → MgSO₄(aq) + H₂(g).",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C3.11"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Use <b>particle collision theory</b> to explain why doubling the concentration of sulfuric acid increases the rate of reaction.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "There are <b>more acid (H⁺) particles per unit volume</b> (more crowded)" },
+              { "code": "MP2", "text": "So there are <b>more frequent successful collisions</b> (more collisions per second) with the magnesium surface" }
+            ],
+            "reject": ["just 'more collisions' without 'per second / more frequent'"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C3.11"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Use <b>particle collision theory</b> to give <b>both</b> reasons why warming the sulfuric acid from 20 °C to 40 °C causes a large increase in rate.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Particles have greater kinetic energy and move faster, so they <b>collide more frequently</b>" },
+              { "code": "MP2", "text": "A much <b>higher proportion of colliding particles have energy ≥ activation energy</b>" },
+              { "code": "MP3", "text": "Increasing the <b>frequency of successful collisions</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "C3b-03",
+      "title": "Disappearing cross (sodium thiosulfate) investigation",
+      "spec": ["C3.9", "C3.10"],
+      "level": "core",
+      "stimulus": "Sodium thiosulfate solution reacts with dilute hydrochloric acid to form a cloudy yellow precipitate of sulfur. A student times how long it takes for a black cross underneath the flask to disappear at five temperatures.",
+      "table": {
+        "headers": ["Temperature (°C)", "20", "30", "40", "50", "60"],
+        "rows": [
+          ["Time for cross to disappear (s)", "88", "46", "24", "13", "7"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["C3.9"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State <b>two</b> variables the student must keep constant for a fair test, and identify <b>one</b> source of human error in judging the endpoint.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Keep <b>volumes and concentrations</b> of both sodium thiosulfate and HCl constant" },
+              { "code": "MP2", "text": "Use the <b>same conical flask</b> (same depth of liquid) and the same printed black cross" },
+              { "code": "MP3", "text": "Endpoint is subjective — hard to judge the exact instant the cross disappears (same observer should judge every run)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C3.10"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why shorter times in the table represent a <b>faster</b> rate of reaction, and state how increasing gas pressure affects the rate of a reaction between gases.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Rate is inversely proportional to time (rate ∝ 1 / t): the same fixed mass of sulfur forms in less time" },
+              { "code": "MP2", "text": "Increasing gas pressure <b>increases the rate</b> of reaction" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C3b-04",
+      "title": "How a catalyst works: activation energy and mass check",
+      "spec": ["C3.12", "C3.13", "C3.16"],
+      "level": "core",
+      "stimulus": "Adding <b>0.50 g</b> of black manganese(IV) oxide (MnO₂) powder to aqueous hydrogen peroxide (H₂O₂) causes rapid fizzing of oxygen gas: 2H₂O₂(aq) → 2H₂O(l) + O₂(g).",
+      "diagram": { "source": "dg", "maker": "profile", "hard": false, "seed": 2 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Define",
+          "spec": ["C3.12"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Define the term <b>catalyst</b>, and predict the dry mass of MnO₂ recovered if the mixture is filtered and dried after fizzing stops.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "A substance that <b>increases the rate of a reaction</b> while remaining <b>chemically unchanged</b> at the end" },
+              { "code": "MP2", "text": "<b>0.50 g</b> (none of the catalyst is used up)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C3.13"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain, in terms of activation energy, how MnO₂ increases the rate of decomposition of hydrogen peroxide.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Provides an <b>alternative reaction pathway</b> with a <b>lower activation energy</b>" },
+              { "code": "MP2", "text": "So a greater proportion of colliding H₂O₂ molecules have enough energy to react" }
+            ],
+            "reject": ["catalyst gives kinetic energy to the particles"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 4
+    },
+    {
+      "id": "C3b-05",
+      "title": "Practical: comparing different solid catalysts for H₂O₂ decomposition",
+      "spec": ["C3.9", "C3.12", "C3.16"],
+      "level": "higher",
+      "stimulus": "A student compares the effectiveness of three solid metal oxides — <b>manganese(IV) oxide (MnO₂)</b>, <b>copper(II) oxide (CuO)</b> and <b>zinc oxide (ZnO)</b> — as catalysts for decomposing hydrogen peroxide.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Design",
+          "spec": ["C3.16"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 4,
+          "text": "Design a valid laboratory investigation to find which of the three metal oxides is the <b>best catalyst</b>.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "4 marks",
+            "points": [
+              { "code": "C", "text": "Test separate portions of H₂O₂ with each solid oxide (<b>MnO₂, CuO, ZnO</b>) plus a control tube with no oxide" },
+              { "code": "M1", "text": "Connect to a <b>gas syringe</b> (or inverted measuring cylinder over water) and measure the <b>volume of O₂ collected in a fixed time</b> (e.g. 30 s)" },
+              { "code": "S1", "text": "Control the <b>volume and concentration</b> of H₂O₂ solution AND <b>temperature</b>" },
+              { "code": "S2", "text": "Use the <b>same mass and particle size (fine powder)</b> of each solid oxide; fastest initial gas volume = best catalyst" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["C3.12"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Does using a better catalyst increase the <b>final total volume</b> of oxygen produced once all H₂O₂ has decomposed? Give a reason.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "<b>No</b> — a catalyst only speeds up how fast the reaction finishes; total yield depends only on the initial moles of H₂O₂" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 5
+    },
+    {
+      "id": "C3b-06",
+      "title": "Calculating mean rate and interpreting plateau changes",
+      "spec": ["C3.10", "C3.11", "C3.15"],
+      "level": "higher",
+      "stimulus": "In Run A, <b>50 cm³ of 1.0 mol/dm³ HCl</b> (the limiting reactant) reacts with excess marble chips, collecting <b>60 cm³</b> of CO₂ in the first <b>30 s</b> and finishing at <b>120 cm³</b> at 110 s.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C3.10", "C3.15"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>mean rate of reaction</b> during the first <b>30 s</b> of Run A, including units, and explain why the rate slows down to zero by 110 s.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "Mean rate = 60 ÷ 30 = <b>2.0 cm³/s</b>" },
+              { "code": "M2", "text": "HCl concentration decreases as it reacts until all limiting HCl is used up at 110 s" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Predict",
+          "spec": ["C3.10", "C3.11"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "In Run B, the student uses <b>25 cm³ of 2.0 mol/dm³ HCl</b> with excess marble chips of the same size at the same temperature. Compare the <b>initial gradient</b> and <b>final gas volume</b> of Run B with Run A.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Steeper initial gradient</b> because concentration is doubled (2.0 vs 1.0 mol/dm³ → more frequent collisions)" },
+              { "code": "MP2", "text": "<b>Same final volume (120 cm³)</b> because moles of limiting HCl are identical (0.025 × 2.0 = 0.050 × 1.0 = 0.050 mol)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 4
+    }
+  ]
+}

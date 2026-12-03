@@ -1,0 +1,308 @@
+{
+  "topic": "C3c",
+  "subject": "chemistry",
+  "title": "Reversible reactions and equilibria",
+  "spec": "C3.17–C3.18",
+  "questions": [
+    {
+      "id": "C3c-01",
+      "title": "Understanding the reversible symbol ⇌ and hydrated copper(II) sulfate",
+      "spec": ["C3.17", "C3.18"],
+      "level": "foundation",
+      "stimulus": "When blue crystals of hydrated copper(II) sulfate are heated gently in a boiling tube, steam condenses near the mouth of the tube and a white powder remains:<br><b>CuSO₄·5H₂O(s) ⇌ CuSO₄(s) + 5H₂O(l)</b>",
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["C3.17"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the meaning of the symbol <b>⇌</b> in this chemical equation.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The reaction is <b>reversible</b>" },
+              { "code": "MP2", "text": "It can proceed in <b>both the forward direction AND the reverse (backward) direction</b> depending on conditions" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe <b>two</b> observations when a few drops of cold water are added back to the cool white anhydrous copper(II) sulfate powder.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Solid changes colour from <b>white back to blue</b>" },
+              { "code": "MP2", "text": "Mixture gets <b>hot / steam is seen</b> (temperature rises because the reverse hydration reaction is exothermic)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 4
+    },
+    {
+      "id": "C3c-02",
+      "title": "Energy changes in forward and reverse reversible reactions",
+      "spec": ["C3.17", "C3.18"],
+      "level": "core",
+      "stimulus": "Continuous heating with a Bunsen burner is required to dehydrate blue copper(II) sulfate crystals into white anhydrous copper(II) sulfate.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C3.17", "C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State whether the <b>forward dehydration</b> reaction is exothermic or endothermic, and deduce what this tells you about the <b>reverse hydration</b> reaction.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Forward dehydration requires continuous heating so it is <b>endothermic</b>" },
+              { "code": "MP2", "text": "Therefore the reverse reaction (adding water) must be <b>exothermic</b> (releasing the exact same amount of heat energy)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "A student collects the colourless liquid driven off during heating in an ice-cooled receiver tube. State how she could prove this liquid is <b>pure water</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Measure its <b>boiling point</b> (or freezing point)" },
+              { "code": "MP2", "text": "Pure water boils at a sharp, fixed <b>100 °C</b> (at 1 atm; or freezes sharply at <b>0 °C</b>)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 4
+    },
+    {
+      "id": "C3c-03",
+      "title": "Effect of heat on solid ammonium chloride",
+      "spec": ["C3.17", "C3.18"],
+      "level": "core",
+      "stimulus": "White solid <b>ammonium chloride (NH₄Cl)</b> is heated gently at the bottom of a tilted boiling tube. The white solid disappears from the hot bottom, and a white ring of solid reforms higher up on the cooler glass walls.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": ["C3.17", "C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Name the <b>two colourless gases</b> formed when ammonium chloride is heated, and write the reversible chemical equation (with state symbols) for the reaction.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Ammonia</b> and <b>hydrogen chloride</b>" },
+              { "code": "MP2", "text": "<b>NH₄Cl(s) ⇌ NH₃(g) + HCl(g)</b>" }
+            ],
+            "reject": ["chlorine gas Cl₂ or hydrogen gas H₂", "using a single one-way arrow → instead of ⇌"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why the white ring reforms higher up inside the cooler neck of the boiling tube.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Hot NH₃(g) and HCl(g) diffuse up the tube and cool down near the top" },
+              { "code": "MP2", "text": "On cooling, the <b>reverse reaction occurs</b>: ammonia and hydrogen chloride recombine to form white solid <b>NH₄Cl(s)</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 4
+    },
+    {
+      "id": "C3c-04",
+      "title": "Damp litmus test at the mouth of a heated ammonium chloride tube",
+      "spec": ["C3.18"],
+      "level": "higher",
+      "stimulus": "A teacher places a strip of damp universal indicator (or damp red and blue litmus) paper at the open top of a boiling tube while heating solid ammonium chloride at the bottom. Relative molecular masses: <b>NH₃ = 17</b>, <b>HCl = 36.5</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Predict and explain the <b>sequence of two colour changes</b> seen on damp litmus paper held at the mouth of the tube.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Alkaline <b>ammonia (Mᵣ = 17)</b> is lighter than acidic <b>hydrogen chloride (Mᵣ = 36.5)</b>, so NH₃ diffuses faster up the tube", "link": "causing" },
+              { "code": "MP2", "text": "Damp litmus paper to turn <b>blue first</b>", "link": "followed by" },
+              { "code": "MP3", "text": "Slower HCl gas arriving shortly afterwards and turning the damp litmus <b>red</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State <b>one</b> safety precaution needed when heating ammonium chloride in an open tube.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "Perform in a <b>fume cupboard</b> (or plug loosely with mineral wool) because escaping NH₃ and HCl gases are corrosive/irritant" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 4
+    },
+    {
+      "id": "C3c-05",
+      "title": "Distinguishing reversible chemical reaction from physical sublimation",
+      "spec": ["C3.17", "C3.18"],
+      "level": "higher",
+      "stimulus": "When dark-grey iodine crystals are heated in a tube, purple vapour forms and dark-grey crystals reform on the cold upper glass. When white ammonium chloride is heated, white crystals also reform on the cold upper glass.",
+      "table": {
+        "headers": ["Solid heated", "Hot zone species", "Cold upper wall", "Type of change"],
+        "rows": [
+          ["Iodine", "I₂(g) purple vapour", "I₂(s) grey-black crystals", "Physical sublimation"],
+          ["Ammonium chloride", "NH₃(g) + HCl(g) colourless gases", "NH₄Cl(s) white solid", "Reversible chemical reaction"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C3.17", "C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "A student says: <i>\"Ammonium chloride simply sublimes like iodine — no chemical reaction happens.\"</i> Explain why the student is <b>wrong</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Sublimation of iodine is a <b>physical state change</b> (I₂(s) ⇌ I₂(g)) with the <b>same chemical substance</b> throughout" },
+              { "code": "MP2", "text": "Heating ammonium chloride breaks chemical bonds to form <b>two completely new chemical substances</b> (NH₃ and HCl)" },
+              { "code": "MP3", "text": "Which chemically react together again on cooling to reform NH₄Cl (proven by the two sequential litmus changes)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 3
+    },
+    {
+      "id": "C3c-06",
+      "title": "Comparing reversible hydrated salt indicators for moisture detection",
+      "spec": ["C3.17", "C3.18"],
+      "level": "core",
+      "stimulus": "Silica gel packets in electronics boxes often contain a reversible moisture-indicating salt that changes colour when damp and can be regenerated in a warm oven.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C3.17", "C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "If white <b>anhydrous copper(II) sulfate</b> is used as a moisture indicator, state the colour change in damp air and explain how heating in an oven regenerates it for reuse.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Turns from <b>white to blue</b> as it absorbs water vapour to form hydrated CuSO₄·5H₂O" },
+              { "code": "MP2", "text": "Heating in a warm oven drives the <b>endothermic reverse (dehydration) reaction</b>" },
+              { "code": "MP3", "text": "Removing the water of crystallisation as steam to restore white anhydrous CuSO₄" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["C1.26", "C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Given relative formula masses <b>CuSO₄ = 160</b> and <b>H₂O = 18</b>, calculate the relative formula mass (Mᵣ) of hydrated <b>CuSO₄·5H₂O</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "160 + (5 × 18) = 160 + 90" },
+              { "code": "M2", "text": "<b>250</b>" }
+            ],
+            "reject": ["160 × 90 (multiplying across the dot instead of adding)"]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    }
+  ]
+}

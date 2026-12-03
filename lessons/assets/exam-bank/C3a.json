@@ -1,0 +1,338 @@
+{
+  "topic": "C3a",
+  "subject": "chemistry",
+  "title": "Energetics",
+  "spec": "C3.1–C3.8",
+  "questions": [
+    {
+      "id": "C3a-01",
+      "title": "Exothermic and endothermic reactions in a polystyrene cup",
+      "spec": ["C3.1", "C3.2", "C3.8"],
+      "level": "foundation",
+      "stimulus": "A student investigates temperature changes when four different solids or solutions react with 25 cm³ of liquid inside an insulated polystyrene cup standing in a glass beaker.",
+      "table": {
+        "headers": ["Experiment", "Reactants mixed", "Initial temp (°C)", "Final temp (°C)"],
+        "rows": [
+          ["1", "Ammonium nitrate solid + water", "21.0", "14.5"],
+          ["2", "Dilute HCl + aqueous NaOH", "21.0", "28.0"],
+          ["3", "Zinc powder + copper(II) sulfate(aq)", "20.5", "34.0"],
+          ["4", "Citric acid(aq) + sodium hydrogencarbonate", "21.5", "16.0"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Classify",
+          "spec": ["C3.1", "C3.8"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Identify which experiments are <b>endothermic</b>, and explain your answer in terms of heat energy transfer with the surroundings.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Experiments 1 and 4</b> are endothermic (temperature decreases)" },
+              { "code": "MP2", "text": "Heat energy is <b>taken in (absorbed) from the surrounding solution</b>, causing the thermometer reading to fall" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C3.2", "C3.8"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why a <b>polystyrene cup with a lid</b> is used instead of an open glass beaker, and why standing the cup inside an empty beaker helps.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Polystyrene is a good <b>thermal insulator</b>, reducing heat transfer through the walls" },
+              { "code": "MP2", "text": "A <b>lid</b> reduces heat loss by convection and evaporation from the liquid surface" },
+              { "code": "MP3", "text": "Standing inside a glass beaker provides <b>stability</b> so the lightweight cup does not tip over (and traps an insulating layer of air)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C3a-02",
+      "title": "Calculating heat energy Q = mcΔT in a spirit-burner calorimetry experiment",
+      "spec": ["C3.2", "C3.3", "C3.8"],
+      "level": "core",
+      "stimulus": "A student burns ethanol in a spirit burner beneath a thin copper calorimeter can containing <b>100 g</b> of water. The temperature of the water rises from <b>19.0 °C</b> to <b>44.0 °C</b>. (Specific heat capacity of water <b>c = 4.2 J / (g °C)</b>.)",
+      "diagram": { "source": "dg", "maker": "calorim", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C3.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>heat energy change (Q)</b> transferred to the water in <b>joules (J)</b> and in <b>kilojoules (kJ)</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "ΔT = 44.0 − 19.0 = <b>25.0 °C</b>" },
+              { "code": "M2", "text": "Q = m × c × ΔT = 100 × 4.2 × 25.0 = <b>10 500 J</b>" },
+              { "code": "M3", "text": "10 500 ÷ 1000 = <b>10.5 kJ</b>" }
+            ],
+            "reject": ["substituting mass of ethanol burned for m instead of mass of water heated (100 g)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["C3.2", "C3.8"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "Give <b>two</b> major reasons why the heat energy calculated is much lower than the true chemical energy released by burning the ethanol.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Large <b>heat loss to the surrounding air</b> and into warming the copper can itself" },
+              { "code": "MP2", "text": "<b>Incomplete combustion</b> of ethanol (forming soot/carbon monoxide, releasing less heat) or evaporation of unburnt ethanol from the wick" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C3a-03",
+      "title": "Calculating molar enthalpy change ΔH for combustion",
+      "spec": ["C3.3", "C3.4"],
+      "level": "higher",
+      "stimulus": "In the ethanol combustion experiment in Question C3a-02, <b>10.5 kJ</b> of heat energy was absorbed by the water when <b>0.69 g</b> of ethanol (<b>C₂H₅OH, Mᵣ = 46</b>) burned.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C3.4"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 4,
+          "text": "Calculate the experimental <b>molar enthalpy change of combustion (ΔH)</b> of ethanol in <b>kJ/mol</b>, including the appropriate sign.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "4 marks",
+            "points": [
+              { "code": "M1", "text": "Moles of ethanol burned: n = mass ÷ Mᵣ = 0.69 ÷ 46 = <b>0.015 mol</b>" },
+              { "code": "M2", "text": "Magnitude: Q ÷ n = 10.5 kJ ÷ 0.015 mol" },
+              { "code": "M3", "text": "= 700 kJ/mol" },
+              { "code": "M4", "text": "Negative sign for exothermic reaction: <b>−700 kJ/mol</b>" }
+            ],
+            "reject": ["+700 kJ/mol (loses sign mark M4)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["C3.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Why should a cap be placed over the spirit-burner wick immediately after extinguishing the flame before reweighing?",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "To stop volatile liquid ethanol <b>evaporating</b> before weighing (which would make the mass burned look too large)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 5
+    },
+    {
+      "id": "C3a-04",
+      "title": "Displacement calorimetry and molar enthalpy change",
+      "spec": ["C3.2", "C3.3", "C3.4"],
+      "level": "higher",
+      "stimulus": "Excess magnesium powder is stirred into <b>50 cm³</b> of <b>0.20 mol/dm³</b> copper(II) sulfate solution (containing <b>0.010 mol</b> of CuSO₄) in a polystyrene cup. The temperature rises by <b>20.0 °C</b>. Assume density of solution = <b>1.0 g/cm³</b> and <b>c = 4.2 J / (g °C)</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C3.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the heat energy <b>Q</b> released in <b>kJ</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "Q = 50 × 4.2 × 20.0 = 4200 J" },
+              { "code": "M2", "text": "<b>4.2 kJ</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["C3.4"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Using <b>0.010 mol</b> of limiting reactant CuSO₄, calculate <b>ΔH</b> for the displacement reaction in <b>kJ/mol</b> (include the sign).",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "4.2 kJ ÷ 0.010 mol = 420" },
+              { "code": "M2", "text": "<b>−420 kJ/mol</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 4
+    },
+    {
+      "id": "C3a-05",
+      "title": "Neutralisation calorimetry: step-by-step practical method",
+      "spec": ["C3.1", "C3.2", "C3.8"],
+      "level": "core",
+      "stimulus": "A student measures the temperature rise when <b>25 cm³</b> of dilute hydrochloric acid neutralises <b>25 cm³</b> of aqueous sodium hydroxide.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C3.2", "C3.8"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 4,
+          "text": "Describe a clear, accurate method to determine the <b>maximum temperature change (ΔT)</b> for mixing these two 25 cm³ solutions.",
+          "markScheme": {
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "Measure 25 cm³ of HCl and 25 cm³ of NaOH using separate clean <b>measuring cylinders</b> (or pipettes)" },
+              { "code": "MP2", "text": "Pour one into a <b>polystyrene cup</b> and let both equilibrate / record the <b>initial temperature</b>" },
+              { "code": "MP3", "text": "Add the second solution, fit a <b>lid</b>, and <b>stir gently</b> with the thermometer" },
+              { "code": "MP4", "text": "Record the <b>highest temperature</b> reached and subtract initial temperature to find ΔT" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["C3.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "What total mass <b>m</b> (in grams) must the student substitute into Q = mcΔT for this mixture?",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "<b>50 g</b> (total volume of combined aqueous solution = 25 + 25 = 50 cm³)" }
+            ],
+            "reject": ["25 g"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C3a-06",
+      "title": "Endothermic dissolving of ammonium chloride and sign of ΔH",
+      "spec": ["C3.1", "C3.3", "C3.4", "C3.8"],
+      "level": "higher",
+      "stimulus": "In a sports cold-pack test, <b>0.10 mol</b> of solid ammonium chloride is dissolved in <b>100 g</b> of water in an insulated cup. The temperature falls from <b>22.0 °C</b> to <b>18.5 °C</b>. (<b>c = 4.2 J / (g °C)</b>.)",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C3.1", "C3.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the heat energy <b>Q</b> absorbed from the water in <b>kJ</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "ΔT = 22.0 − 18.5 = 3.5 °C;  Q = 100 × 4.2 × 3.5 = 1470 J" },
+              { "code": "M2", "text": "<b>1.47 kJ</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["C3.4"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the molar enthalpy change <b>ΔH</b> in <b>kJ/mol</b>, making sure to show the correct sign.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "1.47 kJ ÷ 0.10 mol = 14.7 kJ/mol" },
+              { "code": "M2", "text": "<b>+14.7 kJ/mol</b> (positive sign required for an endothermic change)" }
+            ],
+            "reject": ["−14.7 kJ/mol"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 4
+    }
+  ]
+}

@@ -2427,12 +2427,166 @@ const DG = (() => {
       x: `At ${eqV} cm³ (point Y, pH 7), exact neutralisation is reached: H⁺(aq) + OH⁻(aq) → H₂O(l), turning universal indicator green.` };
   };
 
+  /* ---------- Nuclear fission & reactor core (P7c: P7.18 / P7.21) ---------- */
+  M.fission = r => {
+    const W = 450, H = 235;
+    if (r.hard) {
+      let g = T(225, 19, 'Cross-section of a thermal nuclear fission reactor core', { size: 12.5, w: 700 });
+      // Concrete biological shield outer box
+      g += `<rect x="38" y="34" width="374" height="172" rx="6" fill="#d4d4d8" stroke="${INK}" stroke-width="2"/>`;
+      g += `<rect x="58" y="50" width="334" height="140" fill="#fafaf9" stroke="${INK}" stroke-width="1.6"/>`;
+      // Graphite moderator blocks (hatched/shaded columns)
+      [88, 178, 268, 344].forEach(x => {
+        g += `<rect x="${x}" y="66" width="28" height="114" fill="#e5e7eb" stroke="#555" stroke-dasharray="3 2"/>`;
+      });
+      // Uranium-235 fuel rods
+      [134, 224, 312].forEach(x => {
+        g += `<rect x="${x}" y="66" width="16" height="114" fill="#fde68a" stroke="${INK}" stroke-width="1.8"/>`;
+      });
+      // Boron control rods lowered from top
+      const depth = r.pick([54, 72]);
+      [158, 248].forEach(x => {
+        g += `<rect x="${x}" y="28" width="12" height="${38 + depth}" fill="#111" stroke="${INK}"/>`;
+        g += arrow(x + 6, 26, x + 6, 42, '#fff', 1.6);
+      });
+      g += T(209, 25, 'Boron control rods', { size: 10.5, w: 700 });
+      g += T(102, 200, 'Graphite moderator', { size: 10, w: 600 });
+      g += T(232, 200, 'U-235 fuel rods', { size: 10, w: 700 });
+      g += T(362, 200, 'Concrete shield', { size: 10, w: 600 });
+      const svg = wrap(W, H, g);
+      return { title: 'Nuclear reactor control rods and moderator', spec: 'P7.21', kind: 'diagram', svg,
+        q: 'What happens to the nuclear chain reaction when the boron control rods are lowered deeper into the reactor core?',
+        o: ['Boron absorbs more neutrons, so fewer fissions occur per second and power output decreases', 'Boron slows fast neutrons down so uranium-235 nuclei capture them more easily and power rises', 'Boron splits into lighter nuclei, releasing extra kinetic energy to heat the reactor coolant', 'Boron reflects gamma radiation back into the graphite moderator so nuclear fusion can begin'],
+        x: 'Control rods (boron/cadmium) ABSORB neutrons to slow or shut down the chain reaction; it is the graphite moderator that slows fast neutrons down.' };
+    }
+    let g = T(225, 20, 'Induced nuclear fission of a uranium-235 nucleus', { size: 12.5, w: 700 });
+    // Incoming slow neutron
+    g += `<circle cx="48" cy="118" r="7" fill="#111"/>` + T(48, 98, 'slow neutron', { size: 10.5, w: 600 });
+    g += arrow(60, 118, 116, 118, INK, 2);
+    // U-235 nucleus
+    g += `<circle cx="152" cy="118" r="30" fill="#fde68a" stroke="${INK}" stroke-width="2.2"/>` + T(152, 115, 'U-235', { size: 12, w: 700 }) + T(152, 129, 'nucleus', { size: 10 });
+    // Split arrows to two daughter nuclei
+    g += arrow(184, 104, 258, 68, INK, 2) + arrow(184, 132, 258, 168, INK, 2);
+    const dPair = r.pick([['Ba-141', 'Kr-92', 3], ['Xe-140', 'Sr-94', 2]]);
+    g += `<circle cx="284" cy="58" r="21" fill="#dbeafe" stroke="${INK}" stroke-width="2"/>` + T(284, 62, dPair[0], { size: 11, w: 700 });
+    g += `<circle cx="284" cy="178" r="19" fill="#dcfce7" stroke="${INK}" stroke-width="2"/>` + T(284, 182, dPair[1], { size: 11, w: 700 });
+    g += T(284, 118, '2 daughter nuclei', { size: 10, fill: '#444' });
+    // Released neutrons
+    const nYs = dPair[2] === 3 ? [84, 118, 152] : [98, 138];
+    nYs.forEach(ny => {
+      g += arrow(312, 118, 378, ny, '#555', 1.7);
+      g += `<circle cx="390" cy="${ny}" r="6.5" fill="#111"/>`;
+    });
+    g += T(392, 62, `${dPair[2]} neutrons`, { size: 10.5, w: 700 }) + T(392, 206, '+ kinetic energy', { size: 10.5, w: 700 });
+    const svg = wrap(W, H, g);
+    return { title: 'Fission of uranium-235', spec: 'P7.18', kind: 'diagram', svg,
+      q: 'What initiates the fission of the uranium-235 nucleus in this diagram, and in what main store is energy released?',
+      o: ['Absorption of a slow neutron splits U-235, releasing energy in the kinetic store of the fission products', 'Collision with a fast alpha particle joins two nuclei, storing chemical energy inside covalent bonds', 'Spontaneous beta emission cools U-235, storing gravitational potential energy in the daughter nuclei', 'Electrostatic repulsion between electrons splits U-235, releasing energy only as sound waves'],
+      x: 'A slow-moving neutron is absorbed by a U-235 nucleus, making it unstable so it splits into two radioactive daughter nuclei and 2–3 neutrons, transferring energy to their kinetic stores.' };
+  };
+
+  /* ---------- Group 1 alkali metals & water observations (C2a: C2.1 / C2.2) ---------- */
+  M.alkali = r => {
+    const W = 450, H = 225;
+    const items = sh([
+      { m: 'Lithium', obs1: 'Floats & fizzes steadily', obs2: 'Stays solid; disappears slowly', flame: 'No flame on water' },
+      { m: 'Sodium', obs1: 'Floats & fizzes rapidly', obs2: 'Melts into a shiny silver ball', flame: 'Occasional yellow spark' },
+      { m: 'Potassium', obs1: 'Floats & fizzes violently', obs2: 'Melts immediately; darts fast', flame: 'Burns with a lilac flame' }
+    ], r);
+    const ids = ['Trough P', 'Trough Q', 'Trough R'];
+    let g = T(225, 19, 'Three Group 1 metals added to water containing universal indicator', { size: 12, w: 700 });
+    items.forEach((it, i) => {
+      it.id = ids[i];
+      const x0 = 18 + i * 142, cx = x0 + 65;
+      g += `<rect x="${x0}" y="34" width="130" height="174" rx="6" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+      g += T(cx, 52, it.id, { size: 12.5, w: 700 });
+      // Water trough
+      g += `<path d="M${x0 + 16} 78V134H${x0 + 114}V78" fill="none" stroke="${INK}" stroke-width="1.8"/>`;
+      g += `<rect x="${x0 + 18}" y="94" width="94" height="38" fill="#e9d5ff"/>` + T(cx, 124, 'purple (pH 13)', { size: 9.5, w: 600 });
+      // Floating metal + bubbles
+      g += `<ellipse cx="${cx}" cy="93" rx="8" ry="5" fill="#64748b" stroke="${INK}" stroke-width="1.5"/>`;
+      const bCount = it.m === 'Potassium' ? 6 : it.m === 'Sodium' ? 4 : 2;
+      for (let b = 0; b < bCount; b++) g += `<circle cx="${cx - 16 + b * 7}" cy="${84 - (b % 2) * 5}" r="2.3" fill="#fff" stroke="${INK}"/>`;
+      if (it.m === 'Potassium') g += `<path d="M${cx} 70C${cx - 8} 80 ${cx - 5} 88 ${cx} 89C${cx + 5} 88 ${cx + 8} 80 ${cx} 70Z" fill="#d8b4fe" stroke="${INK}" stroke-width="1.3"/>`;
+      g += T(cx, 152, it.obs1, { size: 9.5, w: 600 });
+      g += T(cx, 168, it.obs2, { size: 9, fill: '#333' });
+      g += T(cx, 184, it.flame, { size: 9.5, w: 700 });
+    });
+    const svg = wrap(W, H, g);
+    const kT = items.find(x => x.m === 'Potassium'), liT = items.find(x => x.m === 'Lithium'), naT = items.find(x => x.m === 'Sodium');
+    if (r.hard) return { title: 'Group 1 reactivity trend with water', spec: 'C2.2', kind: 'diagram', svg,
+      q: 'Which trough contains potassium, and what order of reactivity (least to most reactive) do these observations prove?',
+      o: [`${kT.id} is potassium; reactivity increases down Group 1 from ${liT.id} (Li) to ${naT.id} (Na) to ${kT.id} (K)`, `${kT.id} is potassium; reactivity decreases down Group 1 from ${kT.id} (K) to ${naT.id} (Na) to ${liT.id} (Li)`, `${naT.id} is potassium; sodium is the only alkali metal hot enough to ignite hydrogen with a lilac flame`, `${liT.id} is potassium; more reactive Group 1 metals react slowly without melting on cold water`],
+      x: `Potassium reacts most violently and burns with a lilac flame (${kT.id}), sodium melts into a ball (${naT.id}), and lithium fizzes steadily (${liT.id}): reactivity increases down Group 1 (Li < Na < K).` };
+    return { title: 'Alkali metals reacting with water', spec: 'C2.1', kind: 'diagram', svg,
+      q: 'All three Group 1 metals fizz and turn universal indicator purple. Which gas causes the fizzing and why does the solution turn purple?',
+      o: ['Hydrogen gas is evolved and soluble metal hydroxide (OH⁻ ions) makes the solution strongly alkaline', 'Oxygen gas is evolved and insoluble metal oxide makes the water weakly acidic', 'Carbon dioxide gas is evolved and dissolved metal carbonate turns the indicator purple', 'Steam bubbles off and unreacted metal atoms colour the water purple without changing pH'],
+      x: 'Every Group 1 metal reacts with water in the same family pattern: 2M(s) + 2H₂O(l) → 2MOH(aq) + H₂(g), releasing hydrogen gas and alkaline hydroxide (OH⁻) ions.' };
+  };
+
+  /* ---------- Group 7 halogens: physical states & displacement (C2b: C2.5 / C2.7) ---------- */
+  M.halogens = r => {
+    const W = 450, H = 225;
+    if (r.hard) {
+      let g = T(225, 20, 'Spotting-tile displacement tests between halogens and potassium halides', { size: 12, w: 700 });
+      const cell = (x, y, w, h, s, hd) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${hd ? '#eeeae0' : '#fff'}" stroke="${INK}"/>` + T(x + w / 2, y + h / 2 + 4, s, { size: 10.5, w: hd ? 700 : 500 });
+      g += cell(22, 36, 102, 32, 'Halogen added', 1) + cell(124, 36, 100, 32, 'KCl(aq)', 1) + cell(224, 36, 100, 32, 'KBr(aq)', 1) + cell(324, 36, 102, 32, 'KI(aq)', 1);
+      const matrix = [
+        ['Cl₂(aq)', '✗ (same ion)', '✓ turns orange', '✓ turns brown'],
+        ['Br₂(aq)', 'Well Y: ✗ no reaction', '✗ (same ion)', 'Well X: ✓ turns brown'],
+        ['I₂(aq)', '✗ no reaction', '✗ no reaction', '✗ (same ion)']
+      ];
+      matrix.forEach((rw, i) => {
+        const y = 68 + i * 42;
+        g += cell(22, y, 102, 42, rw[0], 1) + cell(124, y, 100, 42, rw[1], 0) + cell(224, y, 100, 42, rw[2], 0) + cell(324, y, 102, 42, rw[3], 0);
+      });
+      g += T(225, 212, '✓ = displacement reaction observed   ✗ = no displacement reaction', { size: 10, fill: '#444' });
+      const svg = wrap(W, H, g);
+      return { title: 'Halogen displacement reactions', spec: 'C2.7', kind: 'table', svg,
+        q: 'Why does aqueous bromine react in Well X (with KI) to form brown iodine, yet show no reaction in Well Y (with KCl)?',
+        o: ['Reactivity decreases down Group 7 (Cl > Br > I), so bromine displaces iodide ions but cannot displace chloride ions', 'Reactivity increases down Group 7 (Cl < Br < I), so bromine only reacts with larger halide ions at the bottom', 'Potassium chloride is an insoluble precipitate in water, preventing bromine molecules colliding with chloride ions', 'Bromine acts as a reducing agent that donates electrons to potassium ions only when iodide catalyst is present'],
+        x: 'Halogen reactivity decreases down Group 7 (Cl₂ > Br₂ > I₂): a more reactive halogen displaces a less reactive halide from solution (Br₂ + 2I⁻ → 2Br⁻ + I₂), so Br₂ displaces I⁻ but not Cl⁻.' };
+    }
+    const jars = sh([
+      { hal: 'Chlorine (Cl₂)', state: 'Pale green gas', kind: 'gas' },
+      { hal: 'Bromine (Br₂)', state: 'Red-brown liquid + orange vapour', kind: 'liq' },
+      { hal: 'Iodine (I₂)', state: 'Dark grey crystalline solid', kind: 'sol' }
+    ], r);
+    const ids = ['Ampoule A', 'Ampoule B', 'Ampoule C'];
+    let g = T(225, 19, 'Three sealed Group 7 halogen samples at room temperature (20 °C)', { size: 12, w: 700 });
+    jars.forEach((j, i) => {
+      j.id = ids[i];
+      const cx = 82 + i * 143;
+      g += T(cx, 42, j.id, { size: 12.5, w: 700 });
+      g += `<rect x="${cx - 34}" y="52" width="68" height="106" rx="10" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+      if (j.kind === 'gas') {
+        g += `<rect x="${cx - 32}" y="54" width="64" height="102" rx="8" fill="#dcfce7" opacity=".75"/>`;
+        for (let k = 0; k < 9; k++) g += `<circle cx="${cx - 20 + (k % 3) * 20}" cy="${72 + Math.floor(k / 3) * 28}" r="2.2" fill="#166534"/>`;
+      } else if (j.kind === 'liq') {
+        g += `<rect x="${cx - 32}" y="54" width="64" height="74" rx="6" fill="#fed7aa" opacity=".65"/>`;
+        g += `<rect x="${cx - 32}" y="126" width="64" height="30" rx="4" fill="#9a3412"/>`;
+      } else {
+        [[-18, 148], [-6, 146], [8, 148], [18, 147], [-11, 139], [3, 140], [13, 139]].forEach(([dx, y]) => {
+          g += `<polygon points="${cx + dx - 6},${y + 6} ${cx + dx},${y - 4} ${cx + dx + 6},${y + 6}" fill="#334155" stroke="${INK}"/>`;
+        });
+      }
+      g += T(cx, 176, j.state.split(' + ')[0], { size: 9.5, w: 600 });
+      if (j.state.includes(' + ')) g += T(cx, 190, '+ ' + j.state.split(' + ')[1], { size: 9, fill: '#444' });
+    });
+    const svg = wrap(W, H, g);
+    const brJ = jars.find(x => x.kind === 'liq'), iJ = jars.find(x => x.kind === 'sol');
+    return { title: 'Physical states of Group 7 halogens', spec: 'C2.5', kind: 'diagram', svg,
+      q: 'Which sealed ampoule contains bromine at room temperature (20 °C), and how do melting and boiling points change down Group 7?',
+      o: [`${brJ.id} is bromine; melting and boiling points increase down Group 7 from gas to liquid to solid`, `${brJ.id} is bromine; melting and boiling points decrease down Group 7 as covalent bonds weaken`, `${iJ.id} is bromine; halogens change from dark solids at the top of Group 7 to pale gases at the bottom`, `${jars.find(x => x.kind === 'gas').id} is bromine; all three halogens are gases at 20 °C unless pressurised`],
+      x: `At room temperature chlorine is a pale green gas, bromine (${brJ.id}) is a red-brown volatile liquid, and iodine (${iJ.id}) is a dark grey solid: melting and boiling points increase down Group 7.` };
+  };
+
   const MAKERS = [
     ['vt', 'P1.8'], ['dt', 'P1.3'], ['forces', 'P1.15'], ['stopping', 'P1.19'], ['fe', 'P1.23'], ['scales', 'P5.4'], ['density', 'P5.3'], ['circuit', 'P2.19'], ['iv', 'P2.9'],
     ['wave', 'P3.3'], ['emspec', 'P3.11'], ['emhazard', 'P3.10'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['fibreprism', 'P3.20'], ['sankey', 'P4.4'], ['thermal', 'P4.8'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
-    ['magnet', 'P6.4'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['dynamo', 'P6.16'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
+    ['magnet', 'P6.4'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['dynamo', 'P6.16'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['fission', 'P7.18'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
     ['particles', 'C1.1'], ['cool', 'C1.1'], ['diffusion', 'C1.3'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['atom', 'C1.22'], ['ionic', 'C1.40'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
-    ['airO2', 'C2.14'], ['displace', 'C2.16'], ['rusting', 'C2.18'], ['ph', 'C2.29'], ['indicators', 'C2.32'], ['solubility', 'C2.34'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['fraccol', 'C4.8'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
+    ['alkali', 'C2.1'], ['halogens', 'C2.5'], ['airO2', 'C2.14'], ['displace', 'C2.16'], ['rusting', 'C2.18'], ['ph', 'C2.29'], ['indicators', 'C2.32'], ['solubility', 'C2.34'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['fraccol', 'C4.8'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
     ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['heart', 'B2.65'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
     ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['bars', '—']];
   /* DG.make(name, hard, seed): seed (a whole number) picks the drawing and the question; leave it out for a random one. The result carries its seed. */

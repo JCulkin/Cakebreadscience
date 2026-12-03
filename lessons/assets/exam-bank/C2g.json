@@ -1,0 +1,330 @@
+{
+  "topic": "C2g",
+  "subject": "chemistry",
+  "title": "Chemical tests",
+  "spec": "C2.44–C2.50",
+  "questions": [
+    {
+      "id": "C2g-01",
+      "title": "Laboratory tests for five common gases",
+      "spec": ["C2.44"],
+      "level": "foundation",
+      "stimulus": "Five unlabelled stoppered test tubes contain <b>hydrogen, oxygen, carbon dioxide, ammonia and chlorine</b> gases.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C2.44"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Give the chemical test and positive result for (i) <b>hydrogen</b>, (ii) <b>oxygen</b>, and (iii) <b>carbon dioxide</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Hydrogen: apply a <b>lighted splint</b> → burns with a <b>squeaky pop</b>" },
+              { "code": "MP2", "text": "Oxygen: insert a <b>glowing splint</b> → <b>relights</b>" },
+              { "code": "MP3", "text": "Carbon dioxide: bubble through <b>limewater</b> (aqueous calcium hydroxide) → turns <b>cloudy / milky</b>" }
+            ],
+            "reject": ["glowing splint for hydrogen", "burning splint blew out for CO₂"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Compare",
+          "spec": ["C2.44"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Both <b>ammonia</b> and <b>chlorine</b> are tested using <b>damp red litmus paper</b>. State why the paper must be damp and state the final colour seen with each gas.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Water allows the gas to dissolve and form ions; <b>ammonia</b> turns damp red litmus <b>blue</b>" },
+              { "code": "MP2", "text": "<b>Chlorine</b> <b>bleaches</b> damp litmus paper <b>white</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C2g-02",
+      "title": "Flame tests and testing for carbonate ions",
+      "spec": ["C2.45", "C2.46", "C2.48"],
+      "level": "foundation",
+      "stimulus": "A student identifies an unknown white crystalline solid <b>X</b> that dissolves in water. She carries out a flame test followed by a carbonate test.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C2.45", "C2.46"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Describe how to carry out an uncontaminated <b>flame test</b> using a nichrome wire loop, and identify the metal ion present if solid <b>X</b> gives a <b>lilac flame</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Clean a nichrome/platinum wire loop by dipping in <b>concentrated hydrochloric acid</b> and heating in a roaring Bunsen flame until no colour shows" },
+              { "code": "MP2", "text": "Dip the moistened loop into solid X and hold in the edge of a <b>non-luminous (blue/roaring) Bunsen flame</b>" },
+              { "code": "MP3", "text": "Lilac flame identifies the <b>potassium ion (K⁺)</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["C2.48"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe how to test solid <b>X</b> to prove it contains <b>carbonate ions (CO₃²⁻)</b>, and hence state the full chemical name of compound <b>X</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Add <b>dilute hydrochloric acid</b> → fizzing / effervescence, and gas bubbled through <b>limewater turns it milky</b>" },
+              { "code": "MP2", "text": "Compound X is <b>potassium carbonate</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C2g-03",
+      "title": "Sodium hydroxide precipitate tests for cations (Cu²⁺, Fe²⁺, Fe³⁺, NH₄⁺)",
+      "spec": ["C2.47"],
+      "level": "core",
+      "stimulus": "Aqueous sodium hydroxide (NaOH) is added dropwise to four test tubes containing unknown cation solutions.",
+      "diagram": { "source": "dg", "maker": "iontest", "hard": false, "seed": 2 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["C2.47"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the colour of the hydroxide precipitate formed when NaOH(aq) is added to solutions containing (i) <b>Cu²⁺</b>, (ii) <b>Fe²⁺</b>, and (iii) <b>Fe³⁺</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Cu²⁺: <b>blue precipitate</b>" },
+              { "code": "MP2", "text": "Fe²⁺: <b>green precipitate</b>" },
+              { "code": "MP3", "text": "Fe³⁺: <b>orange-brown / reddish-brown precipitate</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["C2.47"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "When NaOH(aq) is added to the fourth solution at room temperature, <b>no precipitate</b> forms. Describe how to continue the test to prove <b>ammonium ions (NH₄⁺)</b> are present.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Warm the mixture gently</b>" },
+              { "code": "MP2", "text": "Pungent ammonia gas is evolved that turns <b>damp red litmus paper blue</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "C2g-04",
+      "title": "Testing for halide and sulfate anions (and why never use HCl with AgNO₃)",
+      "spec": ["C2.48"],
+      "level": "core",
+      "stimulus": "A student tests aqueous solutions for chloride (Cl⁻), bromide (Br⁻), iodide (I⁻) and sulfate (SO₄²⁻) ions.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C2.48"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why a sample is acidified with <b>dilute nitric acid (HNO₃)</b> before adding silver nitrate (AgNO₃), and why <b>dilute hydrochloric acid must NEVER be used</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Dilute nitric acid removes any <b>carbonate (CO₃²⁻) ions</b> that would otherwise form a false white precipitate of silver carbonate" },
+              { "code": "MP2", "text": "Hydrochloric acid contains <b>chloride (Cl⁻) ions</b>" },
+              { "code": "MP3", "text": "Which react with Ag⁺ to produce a <b>false positive white precipitate of silver chloride (AgCl)</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["C2.48"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the precipitate colours for <b>Br⁻</b> and <b>I⁻</b> with acidified silver nitrate, and give the reagents and result for the <b>sulfate (SO₄²⁻)</b> test.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Br⁻ = <b>cream precipitate</b>; I⁻ = <b>yellow precipitate</b>" },
+              { "code": "MP2", "text": "Sulfate test: add dilute HCl (or HNO₃) + <b>barium chloride solution (BaCl₂)</b> → <b>white precipitate</b> (BaSO₄)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "C2g-05",
+      "title": "Chemical test for presence of water vs physical test for purity",
+      "spec": ["C2.49", "C2.50"],
+      "level": "core",
+      "stimulus": "A colourless liquid drips from a condenser during combustion of a fuel. A student wants to know (1) whether the liquid contains water, and (2) whether it is <b>pure</b> water.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C2.49"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe the <b>chemical test</b> using copper(II) sulfate to show that the colourless liquid contains water.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Add a drop of the liquid to <b>white anhydrous copper(II) sulfate</b> powder" },
+              { "code": "MP2", "text": "Solid turns from <b>white to blue</b> (forming hydrated copper(II) sulfate)" }
+            ],
+            "reject": ["blue to white", "proves the water is pure"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C2.50"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why anhydrous copper(II) sulfate <b>cannot</b> prove the water is pure, and describe a <b>physical test</b> that does prove purity.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Any aqueous mixture/salt solution also turns anhydrous CuSO₄ blue because water is present" },
+              { "code": "MP2", "text": "Heat the liquid and measure its <b>boiling point</b> (pure water boils at a sharp, fixed <b>100 °C</b>; or freezes at <b>0 °C</b>)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 4
+    },
+    {
+      "id": "C2g-06",
+      "title": "Identifying two unknown ionic compounds from analytical results",
+      "spec": ["C2.46", "C2.47", "C2.48"],
+      "level": "higher",
+      "stimulus": "A chemist analyses two soluble ionic solids, <b>Salt M</b> and <b>Salt N</b>, and records the test table below.",
+      "table": {
+        "headers": ["Test carried out", "Observation with Salt M", "Observation with Salt N"],
+        "rows": [
+          ["Flame test", "Orange-red (brick-red) flame", "Blue-green flame"],
+          ["Add dilute HNO₃ + AgNO₃(aq)", "White precipitate", "No precipitate"],
+          ["Add dilute HCl + BaCl₂(aq)", "No precipitate", "White precipitate"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["C2.46"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Use the <b>flame test</b> results alone to identify the metal cation (formula and charge) in <b>Salt M</b> and in <b>Salt N</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Salt M cation: <b>Ca²⁺</b> (calcium ion — orange-red flame)" },
+              { "code": "MP2", "text": "Salt N cation: <b>Cu²⁺</b> (copper(II) ion — blue-green flame)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Deduce",
+          "spec": ["C2.47", "C2.48"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Deduce the full chemical name and formula of <b>Salt M</b> and <b>Salt N</b>, and state what you would see on adding NaOH(aq) to aqueous <b>Salt N</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Salt M = <b>calcium chloride (CaCl₂)</b>" },
+              { "code": "MP2", "text": "Salt N = <b>copper(II) sulfate (CuSO₄)</b>" },
+              { "code": "MP3", "text": "Adding NaOH(aq) to Salt N produces a <b>blue precipitate</b> of copper(II) hydroxide" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 5
+    }
+  ]
+}
