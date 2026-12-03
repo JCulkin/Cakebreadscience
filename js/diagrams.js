@@ -2176,12 +2176,263 @@ const DG = (() => {
       x: 'Voltage is induced only while the magnetic field through the coil is changing (lines being cut); stationary magnet = zero induced voltage.' };
   };
 
+  /* ---------- EM spectrum speed & hazard boundary (P3c: P3.10 / P3.13) ---------- */
+  M.emhazard = r => {
+    const W = 450, H = 205;
+    const bands = ['Radio', 'Microwave', 'Infrared', 'Visible', 'UV', 'X-ray', 'Gamma'];
+    let g = T(225, 20, 'Electromagnetic spectrum in free space (vacuum)', { size: 13, w: 700 });
+    g += `<defs><pattern id="ionHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#991b1b" stroke-width="1.4"/></pattern></defs>`;
+    bands.forEach((b, i) => {
+      const x = 18 + i * 59, ion = i >= 4;
+      g += `<rect x="${x}" y="52" width="59" height="44" fill="${ion ? '#fee2e2' : '#f4f4f5'}" stroke="${INK}" stroke-width="1.5"/>`;
+      if (ion) g += `<rect x="${x}" y="52" width="59" height="44" fill="url(#ionHatch)" opacity="0.35"/>`;
+      g += T(x + 29.5, 78, b, { size: 10.5, w: 700 });
+    });
+    // Brackets for Non-ionising vs Ionising
+    g += `<path d="M20 104V112H252V104" fill="none" stroke="${INK}" stroke-width="1.5"/>` + T(136, 127, 'Non-ionising (heating effects)', { size: 10.5, w: 700 });
+    g += `<path d="M256 104V112H429V104" fill="none" stroke="${INK}" stroke-width="1.5"/>` + T(342, 127, 'Ionising (DNA mutation / cell damage)', { size: 10.5, w: 700 });
+    // Wavelength & frequency arrows
+    g += arrow(425, 38, 25, 38, INK, 1.6) + T(225, 34, 'Increasing wavelength (λ)', { size: 10, w: 600 });
+    g += arrow(25, 152, 425, 152, INK, 1.6) + T(225, 168, 'Increasing frequency (f)', { size: 10, w: 600 });
+    g += T(225, 192, 'Not to scale', { size: 10, fill: '#555' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'EM spectrum hazards', spec: 'P3.13', kind: 'diagram', svg,
+      q: 'Why can excessive exposure to X-rays or gamma rays cause cancer, whereas microwaves instead cause internal heating?',
+      o: ['X-rays and gamma rays have high frequencies that ionise atoms and mutate DNA, whereas microwaves are non-ionising', 'X-rays and gamma rays travel faster than 3.0 × 10⁸ m/s in tissue, whereas microwaves travel at the speed of sound', 'Microwaves have shorter wavelengths than gamma rays so they stop in dead skin cells without reaching organs', 'Gamma rays heat water molecules by conduction, whereas microwaves strip protons out of atomic nuclei'],
+      x: 'High-frequency UV, X-rays and gamma rays are ionising radiations that damage/mutate cellular DNA; lower-frequency microwaves are non-ionising and heat internal water molecules.' };
+    const p1 = r.pick(['Radio waves', 'Microwaves', 'Infrared waves']), p2 = r.pick(['Ultraviolet waves', 'X-rays', 'Gamma rays']);
+    return { title: 'EM spectrum in free space', spec: 'P3.10', kind: 'diagram', svg,
+      q: `${p1} and ${p2.toLowerCase()} both travel from the Sun through space (a vacuum). How do their speeds compare?`,
+      o: ['Both travel at 3.0 × 10⁸ m/s because all EM waves share the same speed in free space', `${p2} travel faster because higher-frequency waves move faster in a vacuum`, `${p1} travel faster because longer wavelengths take bigger steps each second`, 'Neither can travel through a vacuum because waves require air particles to oscillate'],
+      x: 'All seven regions of the electromagnetic spectrum are transverse waves that travel at the exact same speed (3.0 × 10⁸ m/s) in a vacuum.' };
+  };
+
+  /* ---------- Optical fibre & 45° prism TIR (P3d: P3.20) ---------- */
+  M.fibreprism = r => {
+    const W = 430, H = 210;
+    if (r.hard) {
+      // 45-90-45 glass prism (critical angle 42°)
+      let g = T(215, 20, 'Light ray entering a 45°–90°–45° glass prism (critical angle = 42°)', { size: 12.5, w: 700 });
+      g += `<polygon points="135,52 295,212 135,212" transform="translate(0,-22)" fill="#e0f2fe" stroke="${INK}" stroke-width="2"/>`;
+      // Incident horizontal ray hitting hypotenuse at (215, 110)
+      g += rayLine([55, 110], [215, 110]);
+      // Normal to hypotenuse (slope +1, so normal slope -1: angle 45° / 225°)
+      g += `<line x1="183" y1="142" x2="247" y2="78" stroke="#555" stroke-dasharray="4 3"/>` + T(255, 76, 'normal', { size: 10.5, a: 'start' });
+      // Reflected ray straight down
+      g += rayLine([215, 110], [215, 202]);
+      g += T(194, 103, '45°', { size: 11, w: 700 }) + T(162, 178, 'Glass (c = 42°)', { size: 11, w: 600 });
+      const svg = wrap(W, H, g);
+      return { title: 'Total internal reflection in a prism', spec: 'P3.20', kind: 'diagram', svg,
+        q: 'Why does the ray turn through 90° inside the glass prism without any light refracting out into the air at the slanted face?',
+        o: ['The ray hits the glass–air boundary at 45°, exceeding the 42° critical angle so total internal reflection occurs', 'The ray hits the slanted face along the 90° normal, so it slows down and bends straight downwards', '45° is smaller than the 42° critical angle, so all the light refracts inwards towards the normal', 'The slanted glass surface is coated in opaque black paint that absorbs refracted light rays'],
+        x: 'Inside the denser glass, the ray strikes the hypotenuse at i = 45° to the normal; since 45° > c (42°), total internal reflection reflects it at r = 45° (a 90° turn).' };
+    }
+    // Optical fibre core
+    let g = T(215, 20, 'Light ray travelling along a glass optical fibre core', { size: 13, w: 700 });
+    g += `<rect x="35" y="64" width="360" height="88" fill="#f4f4f5" stroke="${INK}" stroke-width="1.6"/>`;
+    g += `<rect x="35" y="80" width="360" height="56" fill="#e0f2fe" stroke="${INK}" stroke-width="1.8"/>`;
+    const pts = [[40, 122], [115, 80], [215, 136], [315, 80], [390, 122]];
+    for (let k = 0; k < 4; k++) g += rayLine(pts[k], pts[k + 1]);
+    [115, 215, 315].forEach((x, idx) => { const y = idx === 1 ? 136 : 80; g += `<line x1="${x}" y1="${y - 22}" x2="${x}" y2="${y + 22}" stroke="#555" stroke-dasharray="3 2"/>`; });
+    g += T(74, 74, 'Outer cladding (lower n)', { size: 10, a: 'start' }) + T(74, 112, 'Glass core (higher n)', { size: 10.5, w: 700, a: 'start' });
+    g += T(215, 192, 'Dashed lines show normals at each reflection', { size: 10, fill: '#555' });
+    const svg = wrap(W, H, g);
+    return { title: 'Optical fibre transmission', spec: 'P3.20', kind: 'diagram', svg,
+      q: 'What keeps the light pulse trapped inside the glass core all the way along the optical fibre?',
+      o: ['Repeated total internal reflection because the angle of incidence stays greater than the critical angle', 'Repeated refraction towards the normal because the outer cladding is optically denser than the core', 'Shiny aluminium mirror foil wrapped around the outside of the glass core reflecting every ray', 'Diffraction through narrow gaps along the dashed normal lines at the top and bottom walls'],
+      x: 'Light travels in the denser glass core and strikes the core–cladding boundary at i > c each time, undergoing repeated total internal reflection.' };
+  };
+
+  /* ---------- Solubility & acid reactions bench (C2f: C2.34 / C2.37) ---------- */
+  M.solubility = r => {
+    const W = 450, H = 225;
+    if (r.hard) {
+      // 3 tubes reacting solids with dilute sulfuric acid (C2.37)
+      const setups = sh([
+        { key: 'carb', add: 'CuCO₃(s)', obs1: 'Rapid bubbles', obs2: 'Blue solution', fill: '#60a5fa', dots: false },
+        { key: 'ox', add: 'CuO(s), warmed', obs1: 'No bubbles', obs2: 'Blue solution', fill: '#60a5fa', dots: false },
+        { key: 'cu', add: 'Cu(s) metal', obs1: 'No bubbles', obs2: 'Colourless liquid', fill: '#f8fafc', dots: true },
+        { key: 'mg', add: 'Mg(s) ribbon', obs1: 'Rapid bubbles', obs2: 'Colourless solution', fill: '#f8fafc', dots: false }
+      ], r);
+      const ids = ['P', 'Q', 'R', 'S'];
+      let g = T(225, 20, 'Adding four solids to dilute sulfuric acid, H₂SO₄(aq)', { size: 13, w: 700 });
+      setups.forEach((t, i) => {
+        t.id = ids[i];
+        const cx = 62 + i * 108, ty = 50, tw = 36, th = 100;
+        g += T(cx, ty - 8, `Tube ${t.id}`, { size: 13, w: 700 });
+        g += `<path d="M${cx - tw / 2} ${ty}V${ty + th - 16}A18 18 0 0 0 ${cx + tw / 2} ${ty + th - 16}V${ty}" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+        g += `<path d="M${cx - tw / 2 + 2} ${ty + 40}V${ty + th - 16}A16 16 0 0 0 ${cx + tw / 2 - 2} ${ty + th - 16}V${ty + 40}Z" fill="${t.fill}" stroke="#666" stroke-width="0.7"/>`;
+        if (t.obs1.startsWith('Rapid')) [-6, 0, 6].forEach((dx, k) => { g += `<circle cx="${cx + dx}" cy="${ty + 56 + k * 9}" r="2.6" fill="#fff" stroke="${INK}"/>`; });
+        if (t.dots) [-5, 3].forEach(dx => { g += `<circle cx="${cx + dx}" cy="${ty + th - 12}" r="3.5" fill="#b45309" stroke="${INK}"/>`; });
+        g += T(cx, ty + th + 16, t.obs1, { size: 9.5, w: 700 }) + T(cx, ty + th + 30, t.obs2, { size: 9.5, fill: '#444' });
+      });
+      const svg = wrap(W, H, g);
+      const want = r.pick(setups);
+      return { title: 'Acids with metals, oxides and carbonates', spec: 'C2.37', kind: 'diagram', svg,
+        q: `Which tube shows the result of adding ${want.add} to dilute sulfuric acid?`,
+        o: [`Tube ${want.id}`, ...setups.filter(x => x.id !== want.id).map(x => `Tube ${x.id}`)],
+        x: `${want.add} + H₂SO₄ gives: ${want.obs1.toLowerCase()} and ${want.obs2.toLowerCase()} (Tube ${want.id}).` };
+    }
+    // Solubility rules precipitation mix (C2.34)
+    const mixes = sh([
+      { pair: 'AgNO₃(aq) + NaCl(aq)', ppt: true, prod: 'silver chloride (AgCl)' },
+      { pair: 'NaNO₃(aq) + KCl(aq)', ppt: false, prod: 'no precipitate' },
+      { pair: 'K₂CO₃(aq) + Na₂SO₄(aq)', ppt: false, prod: 'no precipitate' },
+      { pair: 'NH₄Cl(aq) + MgSO₄(aq)', ppt: false, prod: 'no precipitate' }
+    ], r);
+    const ids = ['A', 'B', 'C', 'D'];
+    let g = T(225, 20, 'Mixing pairs of colourless aqueous salt solutions', { size: 13, w: 700 });
+    mixes.forEach((m, i) => {
+      m.id = ids[i];
+      const x = 16 + i * 107, y = 44, w = 98, h = 140;
+      g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fafaf9" stroke="${INK}" stroke-width="1.5"/>`;
+      g += T(x + w / 2, y + 20, `Beaker ${m.id}`, { size: 12, w: 700 });
+      const parts = m.pair.split(' + ');
+      g += T(x + w / 2, y + 52, parts[0], { size: 10, w: 600 }) + T(x + w / 2, y + 68, '+', { size: 11, w: 700 }) + T(x + w / 2, y + 84, parts[1], { size: 10, w: 600 });
+      g += T(x + w / 2, y + 118, 'Mix & stir', { size: 9.5, fill: '#555' });
+    });
+    const svg = wrap(W, H, g);
+    const ans = mixes.find(x => x.ppt);
+    return { title: 'Solubility rules', spec: 'C2.34', kind: 'diagram', svg,
+      q: 'Using the solubility rules, in which beaker does a white insoluble precipitate form?',
+      o: [`Beaker ${ans.id}`, ...mixes.filter(x => x.id !== ans.id).map(x => `Beaker ${x.id}`)],
+      x: `All sodium, potassium, ammonium and nitrate salts are soluble, whereas silver chloride (AgCl) in Beaker ${ans.id} is insoluble.` };
+  };
+
+  /* ---------- Generator trace & wire motion in field (P6d: P6.15 / P6.16) ---------- */
+  M.dynamo = r => {
+    if (r.hard) {
+      // Oscilloscope trace: solid A (original speed) vs dashed B (doubled rotation speed: 2x amplitude, 0.5x period)
+      const V0 = r.pick([2, 3, 4]), T0 = 4;
+      const svg = chart({
+        xmax: 8, ymax: V0 * 2.5, xstep: 2, ystep: V0, xl: 'Time (ms)', yl: 'Induced voltage (V)',
+        series: [
+          { pts: curve(t => V0 * Math.abs(Math.sin(Math.PI * t / (T0 / 2))), 0, 8, 80), label: 'A', lab: 10 },
+          { pts: curve(t => 2 * V0 * Math.abs(Math.sin(Math.PI * t / (T0 / 4))), 0, 8, 120), label: 'B', lab: 30, dash: 1 }
+        ]
+      });
+      return { title: 'Generator speed and induced voltage', spec: 'P6.16', kind: 'graph', svg,
+        q: 'Curve A shows the magnitude of voltage from a rotating generator coil. What single change produced dashed curve B?',
+        o: ['Rotating the generator coil at twice the speed', 'Using a coil with twice as many turns at the same speed', 'Using magnets of twice the field strength at half the speed', 'Reversing the north and south poles at the same speed'],
+        x: 'Doubling rotation speed cuts field lines twice as fast (doubling peak voltage) AND completes each revolution in half the time (doubling frequency).' };
+    }
+    // Straight wire moved in 4 directions P, Q, R, S between N and S poles
+    const W = 430, H = 205;
+    let g = T(215, 20, 'Straight wire moved in different directions between magnetic poles', { size: 12.5, w: 700 });
+    g += `<rect x="38" y="64" width="66" height="90" fill="#d4d4d8" stroke="${INK}" stroke-width="2"/>` + T(71, 115, 'N', { size: 20, w: 700 });
+    g += `<rect x="326" y="64" width="66" height="90" fill="#f4f4f5" stroke="${INK}" stroke-width="2"/>` + T(359, 115, 'S', { size: 20, w: 700 });
+    [80, 109, 138].forEach(y => { g += `<line x1="108" y1="${y}" x2="320" y2="${y}" stroke="#888" stroke-dasharray="4 3"/>`; });
+    // Central wire cross-section at (215, 109) with 4 arrows
+    g += `<circle cx="215" cy="109" r="9" fill="#fff" stroke="${INK}" stroke-width="2.2"/><circle cx="215" cy="109" r="2.5" fill="${INK}"/>`;
+    const dirs = sh([
+      { dir: 'horizontally right towards S (parallel to field)', dx: 46, dy: 0, zero: true },
+      { dir: 'vertically upwards across the field', dx: 0, dy: -42, zero: false },
+      { dir: 'vertically downwards across the field', dx: 0, dy: 42, zero: false },
+      { dir: 'diagonally upwards across the field', dx: -34, dy: -34, zero: false }
+    ], r);
+    const ids = ['P', 'Q', 'R', 'S'];
+    dirs.forEach((d, i) => {
+      d.id = ids[i];
+      g += arrow(215 + Math.sign(d.dx) * 11, 109 + Math.sign(d.dy) * 11, 215 + d.dx, 109 + d.dy, INK, 2);
+      g += T(215 + d.dx * 1.28, 109 + d.dy * 1.28 + 4, d.id, { size: 13, w: 700 });
+    });
+    g += T(215, 188, 'Dashed lines show magnetic field lines from N to S', { size: 10.5, fill: '#555' });
+    const svg = wrap(W, H, g);
+    const ans = dirs.find(d => d.zero);
+    return { title: 'Cutting magnetic field lines', spec: 'P6.15', kind: 'diagram', svg,
+      q: 'Moving the wire along which arrow induces ZERO voltage across the wire?',
+      o: [`Arrow ${ans.id}, because moving parallel to field lines cuts none of them`, `Arrow ${dirs.find(d => !d.zero).id}, because vertical motion cancels out gravity`, `Arrow ${dirs.filter(d => !d.zero)[1].id}, because field lines only exist inside the poles`, `Arrow ${dirs.filter(d => !d.zero)[2].id}, because copper is a non-magnetic metal`],
+      x: `Voltage is induced only when the conductor cuts magnetic field lines; Arrow ${ans.id} moves parallel to the N→S field lines so zero lines are cut.` };
+  };
+
+  /* ---------- Iron rusting conditions & sacrificial protection (C2d: C2.18 / C2.19) ---------- */
+  M.rusting = r => {
+    const W = 450, H = 235;
+    const setups = sh([
+      { key: 'rust', top: 'Open to air', liq: 'Tap water', wrap: 'Bare iron nail', oil: false, dry: false, zn: false },
+      { key: 'noO2', top: 'Oil layer', liq: 'Boiled water', wrap: 'Bare iron nail', oil: true, dry: false, zn: false },
+      { key: 'dry', top: 'Bunged dry air', liq: 'Anhydrous CaCl₂', wrap: 'Bare iron nail', oil: false, dry: true, zn: false },
+      { key: 'sac', top: 'Open to air', liq: 'Tap water', wrap: 'Zinc strip coiled on nail', oil: false, dry: false, zn: true }
+    ], r);
+    const ids = ['1', '2', '3', '4'];
+    let g = T(225, 20, 'Four iron nail test tubes left for 7 days', { size: 13, w: 700 });
+    setups.forEach((t, i) => {
+      t.id = ids[i];
+      const cx = 62 + i * 108, ty = 48, tw = 38, th = 108;
+      g += T(cx, ty - 8, `Tube ${t.id}`, { size: 13, w: 700 });
+      g += `<path d="M${cx - tw / 2} ${ty}V${ty + th - 18}A19 19 0 0 0 ${cx + tw / 2} ${ty + th - 18}V${ty}" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+      if (!t.dry) g += `<rect x="${cx - tw / 2 + 2}" y="${ty + 44}" width="${tw - 4}" height="48" fill="#dbeafe"/>`;
+      if (t.oil) g += `<rect x="${cx - tw / 2 + 2}" y="${ty + 34}" width="${tw - 4}" height="10" fill="#fde047" stroke="${INK}"/>`;
+      if (t.dry) g += `<rect x="${cx - tw / 2 + 4}" y="${ty + th - 22}" width="${tw - 8}" height="10" fill="#e5e5e5" stroke="#555"/>`;
+      // Iron nail
+      g += `<line x1="${cx - 6}" y1="${ty + 54}" x2="${cx + 6}" y2="${ty + 90}" stroke="#334155" stroke-width="3.5"/><line x1="${cx - 10}" y1="${ty + 54}" x2="${cx - 2}" y2="${ty + 54}" stroke="#334155" stroke-width="2.5"/>`;
+      if (t.zn) g += `<path d="M${cx - 7} ${ty + 64}L${cx + 5} ${ty + 68}L${cx - 3} ${ty + 76}L${cx + 7} ${ty + 80}" fill="none" stroke="#111" stroke-width="2"/>`;
+      g += T(cx, ty + th + 13, t.top, { size: 9, fill: '#444' });
+      g += T(cx, ty + th + 26, t.liq, { size: 9.5, w: 600 });
+      g += T(cx, ty + th + 39, t.wrap, { size: 9, w: 700 });
+    });
+    const svg = wrap(W, H, g);
+    const rustT = setups.find(x => x.key === 'rust'), oilT = setups.find(x => x.key === 'noO2'), dryT = setups.find(x => x.key === 'dry'), sacT = setups.find(x => x.key === 'sac');
+    if (r.hard) return { title: 'Sacrificial protection of iron', spec: 'C2.19', kind: 'diagram', svg,
+      q: `Both Tube ${rustT.id} and Tube ${sacT.id} contain water and dissolved oxygen, yet the iron nail in Tube ${sacT.id} does NOT rust. Why?`,
+      o: ['Zinc is more reactive than iron, so zinc loses electrons and oxidises sacrificially instead of iron', 'Zinc is less reactive than iron, so zinc forms an insoluble alkaline gas bubble around the nail', 'Coiling any metal strip around iron stops water molecules touching the exposed tip of the nail', 'Zinc acts as a catalyst that decomposes dissolved oxygen gas into harmless nitrogen bubbles'],
+      x: `Zinc sits above iron in the reactivity series, so zinc corrodes (loses electrons) preferentially, providing sacrificial protection even where iron is exposed.` };
+    return { title: 'Conditions needed for rusting', spec: 'C2.18', kind: 'diagram', svg,
+      q: `Comparing bare nails in Tubes ${rustT.id}, ${oilT.id} and ${dryT.id}, why does rust form ONLY in Tube ${rustT.id}?`,
+      o: [`Rusting requires both oxygen and water; Tube ${oilT.id} lacks oxygen and Tube ${dryT.id} lacks water`, `Rusting requires water alone; Tube ${oilT.id} was boiled too strongly and Tube ${dryT.id} is sealed`, `Rusting requires dry oxygen alone; tap water in Tube ${rustT.id} acts only as an acid catalyst`, `Anhydrous calcium chloride in Tube ${dryT.id} removes nitrogen gas needed to oxidise iron`],
+      x: `Iron rusts (forming hydrated iron(III) oxide) only when BOTH water and oxygen are present; boiling + oil excludes oxygen, and anhydrous CaCl₂ absorbs water.` };
+  };
+
+  /* ---------- Acid-alkali neutralisation curve & indicator chart (C2e: C2.28 / C2.32) ---------- */
+  M.indicators = r => {
+    if (r.hard) {
+      // Indicator colour table (DA: litmus, phenolphthalein, methyl orange)
+      const W = 430, H = 185;
+      const rows = sh([
+        { ind: 'Phenolphthalein', acid: 'Colourless', alk: 'Pink' },
+        { ind: 'Methyl orange', acid: 'Red', alk: 'Yellow' },
+        { ind: 'Litmus', acid: 'Red', alk: 'Blue' },
+        { ind: 'Universal indicator', acid: 'Red (pH 1)', alk: 'Purple (pH 13)' }
+      ], r);
+      const ids = ['P', 'Q', 'R', 'S'];
+      let g = T(215, 20, 'Colours of four indicators in strong acid vs strong alkali', { size: 12.5, w: 700 });
+      const cell = (x, y, w, s, hd) => `<rect x="${x}" y="${y}" width="${w}" height="28" fill="${hd ? '#eeeae0' : '#fff'}" stroke="${INK}"/>` + T(x + w / 2, y + 18, s, { size: 11, w: hd ? 700 : 500 });
+      cell;
+      g += cell(25, 34, 90, 'Indicator', 1) + cell(115, 34, 145, 'In HCl(aq) (pH 1)', 1) + cell(260, 34, 145, 'In NaOH(aq) (pH 13)', 1);
+      rows.forEach((rw, i) => {
+        rw.id = ids[i];
+        const y = 62 + i * 28;
+        g += cell(25, y, 90, `Row ${rw.id}`, 0) + cell(115, y, 145, rw.acid, 0) + cell(260, y, 145, rw.alk, 0);
+      });
+      const svg = wrap(W, H, g);
+      const ask = r.pick(rows.filter(x => x.ind === 'Phenolphthalein' || x.ind === 'Methyl orange'));
+      return { title: 'Acid–alkali indicators', spec: 'C2.28', kind: 'table', svg,
+        q: `Which row gives the accurate colours for ${ask.ind.toLowerCase()}?`,
+        o: [`Row ${ask.id}`, ...rows.filter(x => x.id !== ask.id).map(x => `Row ${x.id}`)],
+        x: `${ask.ind} is ${ask.acid.toLowerCase()} in acidic solution and ${ask.alk.toLowerCase()} in alkaline solution (Row ${ask.id}).` };
+    }
+    // SA+DA pH neutralisation graph (C2.32 — no phenolphthalein/methyl orange!)
+    const eqV = r.pick([20, 25, 30]);
+    const phFn = v => v < eqV - 1 ? 1.2 + 0.8 * (v / eqV) : v > eqV + 1 ? 12.6 + 0.4 * ((v - eqV) / 20) : 7;
+    const pts = [[0, 1.2], [eqV - 4, 1.8], [eqV - 1, 2.8], [eqV, 7.0], [eqV + 1, 11.2], [eqV + 5, 12.5], [50, 13.0]];
+    const svg = chart({
+      xmax: 50, ymax: 14, xstep: 10, ystep: 2, xl: 'Volume of NaOH alkali added (cm³)', yl: 'pH of mixture',
+      series: [{ pts }],
+      marks: [[0, 1.2, { t: 'X', dx: 10 }], [eqV, 7.0, { t: 'Y', dx: 12 }], [45, 12.9, { t: 'Z', dx: 0 }]]
+    });
+    void phFn;
+    return { title: 'Neutralisation pH curve', spec: 'C2.32', kind: 'graph', svg,
+      q: `Aqueous NaOH is added to dilute HCl. What happens at point Y (${eqV} cm³, pH 7)?`,
+      o: ['H⁺ ions from the acid and OH⁻ ions from the alkali have reacted completely to form neutral water', 'All chloride and sodium ions have evaporated out of the beaker leaving pure distilled water', 'Hydrogen gas bubbles off rapidly as excess hydroxide ions oxidise the hydrochloric acid', 'Universal indicator turns bright red because equal volumes of acid and alkali double acidity'],
+      x: `At ${eqV} cm³ (point Y, pH 7), exact neutralisation is reached: H⁺(aq) + OH⁻(aq) → H₂O(l), turning universal indicator green.` };
+  };
+
   const MAKERS = [
     ['vt', 'P1.8'], ['dt', 'P1.3'], ['forces', 'P1.15'], ['stopping', 'P1.19'], ['fe', 'P1.23'], ['scales', 'P5.4'], ['density', 'P5.3'], ['circuit', 'P2.19'], ['iv', 'P2.9'],
-    ['wave', 'P3.3'], ['emspec', 'P3.11'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['sankey', 'P4.4'], ['thermal', 'P4.8'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
-    ['magnet', 'P6.4'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
+    ['wave', 'P3.3'], ['emspec', 'P3.11'], ['emhazard', 'P3.10'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['fibreprism', 'P3.20'], ['sankey', 'P4.4'], ['thermal', 'P4.8'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
+    ['magnet', 'P6.4'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['dynamo', 'P6.16'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
     ['particles', 'C1.1'], ['cool', 'C1.1'], ['diffusion', 'C1.3'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['atom', 'C1.22'], ['ionic', 'C1.40'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
-    ['airO2', 'C2.14'], ['displace', 'C2.16'], ['ph', 'C2.29'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['fraccol', 'C4.8'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
+    ['airO2', 'C2.14'], ['displace', 'C2.16'], ['rusting', 'C2.18'], ['ph', 'C2.29'], ['indicators', 'C2.32'], ['solubility', 'C2.34'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['fraccol', 'C4.8'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
     ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['heart', 'B2.65'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
     ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['bars', '—']];
   /* DG.make(name, hard, seed): seed (a whole number) picks the drawing and the question; leave it out for a random one. The result carries its seed. */

@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+#### Added
+- **Next-teaching priority Exam-Bank Batches 1–3 & BEST-style `diagq` expansion (`lessons/assets/exam-bank/{P3c,P3d,C2f,P6d,C2d,C2e,P3b,manifest}.json`, `lessons/assets/exam-bank.js`, `js/{diagrams,diagq,course,spec-index}.js`):** added 6 original Edexcel 4SD0/4SS0 synthetic exam-bank slices (`P3c, P3d, C2f, P6d, C2d, C2e` — 36 multi-part questions, 182 marks, bringing `lessons/assets/exam-bank/` to **30 topics, 181 questions, 973 marks**, `0` errors) with strict `js/spec.js`/`js/course.js` Double/Single Award boundaries (`C2f` & `P6d` 100% `DA`, `P3c` 100% `SA+DA`, exact `P3.16/3.18/3.19/3.22`, `C2.16/2.19–2.21`, and `C2.28` indicator splits, algebraic Physics rearranging only, and `"da"` boolean support in `exam-bank.js`); also added **6 greyscale-safe BEST-style SVG diagram makers** (`emhazard`, `fibreprism`, `solubility`, `dynamo`, `rusting`, `indicators` → `75` makers) and **12 permanent diagnostic diagram questions** (`P3.10-d1`, `P3.13-d1`, `P3.20-d1/d2`, `P6.15-d3`, `P6.16-d2`, `C2.18-d1`, `C2.19-d1`, `C2.28-d1`, `C2.32-d1`, `C2.34-d1`, `C2.37-d1` → **2,828** total bank questions, `339` generators, `0` problems).
+
 ---
 
 ## [6.2.0] - 2026-12-03 — Pre-Expansion Release: 12/12 Standardised Lessons, 2,816-Q Bank, Living Cell & Respiration Labs, World Map Upgrade & Student Home Redesign

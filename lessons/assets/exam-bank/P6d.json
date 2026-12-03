@@ -1,0 +1,332 @@
+{
+  "topic": "P6d",
+  "subject": "physics",
+  "title": "Electromagnetic induction",
+  "spec": "P6.15–P6.16",
+  "questions": [
+    {
+      "id": "P6d-01",
+      "title": "Inducing a voltage with a magnet and coil",
+      "spec": ["P6.15"],
+      "level": "foundation",
+      "stimulus": "The diagram shows a permanent bar magnet being pushed into a solenoid coil connected to a sensitive centre-zero millivoltmeter.",
+      "diagram": { "source": "dg", "maker": "generator", "hard": false, "seed": 1, "daOnly": true },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P6.15"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why the meter needle deflects while the magnet is moving into the coil, and then returns to <b>0 mV</b> when the magnet is held still inside the coil.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Moving magnet causes the coil to <b>cut magnetic field lines</b> (changing magnetic field), inducing a voltage" },
+              { "code": "MP2", "text": "When stationary, <b>no magnetic field lines are being cut</b>, so zero voltage is induced" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["P6.15"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Pushing the north pole into the coil deflects the needle to the <b>right</b>. State two different actions that would deflect the needle to the <b>left</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              { "code": "MP1", "text": "<b>Pulling the north pole out</b> of the same end of the coil" },
+              { "code": "MP2", "text": "<b>Pushing the south pole into</b> the same end of the coil" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 4
+    },
+    {
+      "id": "P6d-02",
+      "title": "Factors affecting the size and sign of induced voltage",
+      "spec": ["P6.15"],
+      "level": "core",
+      "stimulus": "A student drops identical-sized bar magnets through vertical coils and records the peak voltage on a data logger.",
+      "table": {
+        "headers": ["Test", "Magnet pole down", "Number of turns", "Drop speed", "Peak voltage (mV)"],
+        "rows": [
+          ["1", "North", "200", "v", "+12"],
+          ["2", "North", "400", "v", "(i) ………"],
+          ["3", "South", "200", "2v", "(ii) ………"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Predict",
+          "spec": ["P6.15"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Predict the peak voltage, including its <b>+ or − sign</b>, for (i) <b>Test 2</b> and (ii) <b>Test 3</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              { "code": "MP1", "text": "(i) Test 2 (double turns): <b>+24 mV</b>" },
+              { "code": "MP2", "text": "(ii) Test 3 (opposite pole AND double speed): <b>−24 mV</b>" }
+            ],
+            "reject": ["+24 mV for Test 3 (missed sign reversal)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["P6.15"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State <b>three</b> ways of increasing the magnitude of the voltage induced in a coil by a moving magnet.",
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "MP1", "text": "Move the magnet (or coil) <b>faster</b>" },
+              { "code": "MP2", "text": "Use a <b>stronger magnet</b> (stronger magnetic field)" },
+              { "code": "MP3", "text": "Use a coil with <b>more turns</b> of wire (or add a soft iron core)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "P6d-03",
+      "title": "Moving a straight conductor in a uniform magnetic field",
+      "spec": ["P6.15"],
+      "level": "core",
+      "stimulus": "A straight copper rod connected to an ammeter sits horizontally between the north and south poles of a horseshoe magnet, where magnetic field lines run horizontally from left (N) to right (S).",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P6.15"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Compare what happens on the ammeter when the rod is moved: (i) <b>vertically upwards</b>, and (ii) <b>horizontally from N towards S</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "(i) Moving vertically <b>cuts across magnetic field lines</b> at 90°, inducing a voltage and a current" },
+              { "code": "MP2", "text": "(ii) Moving horizontally from N to S moves <b>parallel to the field lines</b>" },
+              { "code": "MP3", "text": "No field lines are cut, so induced voltage and current are <b>zero</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P6.15"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "The ammeter is disconnected so the ends of the copper rod form an <b>open circuit</b>, and the rod is moved rapidly upwards again. State whether a <b>voltage</b> is induced and whether a <b>current</b> flows.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "A <b>voltage IS still induced</b> across the ends of the rod (field lines are still cut)" },
+              { "code": "MP2", "text": "<b>No continuous current flows</b> because the circuit is incomplete" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "P6d-04",
+      "title": "Simple a.c. generator with rotating coil",
+      "spec": ["P6.16"],
+      "level": "core",
+      "stimulus": "The diagram shows a rectangular coil rotating at constant speed between two permanent magnetic poles and connected via slip rings to an oscilloscope.",
+      "diagram": { "source": "dg", "maker": "generator", "hard": false, "seed": 2, "daOnly": true },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P6.16"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why rotating the coil generates an <b>alternating voltage</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "As the coil spins, its long sides <b>cut through the magnetic field lines</b>, inducing a voltage", "link": "and…" },
+              { "code": "MP2", "text": "Every <b>half turn (180°)</b> each side reverses its direction of motion (up vs down) through the field", "link": "so…" },
+              { "code": "MP3", "text": "The induced voltage <b>reverses direction every half turn</b> (alternating voltage)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["P6.16"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "The coil is rotated at <b>twice the speed</b>. Describe <b>two</b> changes seen on the oscilloscope voltage–time trace.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Amplitude (peak voltage) doubles</b> (taller peaks)" },
+              { "code": "MP2", "text": "<b>Frequency doubles / time period halves</b> (twice as many waves on screen)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "P6d-05",
+      "title": "Bicycle dynamo with a rotating magnet",
+      "spec": ["P6.15", "P6.16"],
+      "level": "stretch",
+      "stimulus": "Inside a bicycle headlamp dynamo, the bicycle tyre turns a cylindrical permanent magnet inside a stationary copper coil wound on a soft-iron core.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P6.16"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why the bicycle headlamp shines <b>brighter</b> when the cyclist pedals faster, and goes out completely when the bicycle stops.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Spinning magnet produces a <b>changing magnetic field</b> through the fixed coil" },
+              { "code": "MP2", "text": "Pedalling faster increases the <b>rate of change of magnetic field</b> (faster field-line cutting) → larger induced voltage/current → brighter lamp" },
+              { "code": "MP3", "text": "When stopped, the magnetic field is unchanging so induced voltage = <b>0 V</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Suggest",
+          "spec": ["P6.16"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Suggest one mechanical advantage of rotating the <b>magnet</b> inside a fixed coil rather than rotating the coil.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Output wires attach directly to the <b>stationary coil</b>" },
+              { "code": "MP2", "text": "No sliding <b>slip rings or carbon brushes</b> are needed (less friction/wear/sparking)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "P6d-06",
+      "title": "Coil orientation at peak and zero induced voltage",
+      "spec": ["P6.15", "P6.16"],
+      "level": "stretch",
+      "stimulus": "In a simple a.c. generator with horizontal field lines (N on left, S on right), a student claims: \"The induced voltage is largest when the coil is vertical because the most field lines pass through the loop.\"",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Evaluate",
+          "spec": ["P6.16"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 4,
+          "text": "Evaluate the student's claim, explaining the coil orientations that give <b>zero</b> and <b>maximum</b> induced voltage.",
+          "markScheme": {
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "The student's claim is <b>incorrect</b> — induced voltage is <b>zero</b> when the coil is vertical" },
+              { "code": "MP2", "text": "At the vertical position, the coil sides move momentarily <b>parallel to the horizontal field lines</b> (cutting none)" },
+              { "code": "MP3", "text": "Induced voltage is <b>maximum</b> when the coil is <b>horizontal</b> (parallel to field)" },
+              { "code": "MP4", "text": "Because the coil sides move vertically at <b>90° (perpendicular)</b> to the field lines, cutting them at the maximum rate" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Compare",
+          "spec": ["P6.16"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State how the oscilloscope trace changes if a coil with <b>twice as many turns</b> is rotated at the <b>same speed</b>.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "<b>Peak voltage (amplitude) doubles</b> while <b>frequency / period stays the same</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    }
+  ]
+}

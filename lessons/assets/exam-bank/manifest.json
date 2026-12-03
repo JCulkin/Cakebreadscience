@@ -212,6 +212,45 @@
       "daOnlyMarks": 24
     },
     {
+      "code": "C2d",
+      "subject": "chemistry",
+      "title": "Reactivity series",
+      "spec": "C2.15–C2.21",
+      "file": "C2d.json",
+      "questions": 6,
+      "marks": 31,
+      "saQuestions": 2,
+      "daOnlyQuestions": 4,
+      "saMarks": 8,
+      "daOnlyMarks": 23
+    },
+    {
+      "code": "C2e",
+      "subject": "chemistry",
+      "title": "Acids, alkalis and titrations",
+      "spec": "C2.28–C2.32",
+      "file": "C2e.json",
+      "questions": 6,
+      "marks": 30,
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 24,
+      "daOnlyMarks": 6
+    },
+    {
+      "code": "C2f",
+      "subject": "chemistry",
+      "title": "Acids, bases and salt preparations",
+      "spec": "C2.34–C2.42",
+      "file": "C2f.json",
+      "questions": 6,
+      "marks": 32,
+      "saQuestions": 0,
+      "daOnlyQuestions": 6,
+      "saMarks": 0,
+      "daOnlyMarks": 32
+    },
+    {
       "code": "P1b",
       "subject": "physics",
       "title": "Movement and position",
@@ -277,6 +316,32 @@
       "daOnlyMarks": 12
     },
     {
+      "code": "P3c",
+      "subject": "physics",
+      "title": "The electromagnetic spectrum",
+      "spec": "P3.10–P3.13",
+      "file": "P3c.json",
+      "questions": 6,
+      "marks": 30,
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 30,
+      "daOnlyMarks": 0
+    },
+    {
+      "code": "P3d",
+      "subject": "physics",
+      "title": "Light and sound",
+      "spec": "P3.14–P3.23",
+      "file": "P3d.json",
+      "questions": 6,
+      "marks": 30,
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 17,
+      "daOnlyMarks": 13
+    },
+    {
       "code": "P4b",
       "subject": "physics",
       "title": "Energy transfers",
@@ -301,6 +366,19 @@
       "daOnlyQuestions": 0,
       "saMarks": 31,
       "daOnlyMarks": 0
+    },
+    {
+      "code": "P6d",
+      "subject": "physics",
+      "title": "Electromagnetic induction",
+      "spec": "P6.15–P6.16",
+      "file": "P6d.json",
+      "questions": 6,
+      "marks": 29,
+      "saQuestions": 0,
+      "daOnlyQuestions": 6,
+      "saMarks": 0,
+      "daOnlyMarks": 29
     },
     {
       "code": "P8",
