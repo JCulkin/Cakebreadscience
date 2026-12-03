@@ -718,7 +718,7 @@ initKeyWords();
 initSiteResources();
 initNotesRead();
 L.initComps(document);
-if (!window.CBSTour) { const ts = document.createElement('script'); ts.src = '/js/tour.js'; (document.head || document.documentElement).appendChild(ts); }
+if (!window.CBSTour && !new URLSearchParams(location.search).has('notour')) { const ts = document.createElement('script'); ts.src = '/js/tour.js'; (document.head || document.documentElement).appendChild(ts); }
 
 // Respect initial URL hash (e.g. #dot, #tests, #check)
 const h = location.hash.replace(/^#/, '');

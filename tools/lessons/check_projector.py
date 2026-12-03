@@ -178,6 +178,19 @@ body{{margin:0;width:1600px;height:900px;overflow:hidden}}
         }}
       }}
     }});
+    p.querySelectorAll(':scope > .fig > svg').forEach(function(svg){{
+      try {{
+        if(svg.closest('[data-comp]')) return;
+        var vb=svg.viewBox && svg.viewBox.baseVal;
+        var bb=svg.getBBox();
+        if(vb && vb.width>800 && bb && bb.width>100){{
+          var lGap=bb.x-vb.x, rGap=(vb.x+vb.width)-(bb.x+bb.width);
+          if(Math.abs(lGap-rGap) > vb.width*0.15){{
+            overflows.push({{bottom:Math.round(Math.abs(lGap-rGap)), text:'OFF-CENTRE-SVG(L='+Math.round(lGap)+',R='+Math.round(rGap)+')'}});
+          }}
+        }}
+      }} catch(e){{}}
+    }});
     var out=document.createElement('pre');
     out.id='__audit';
     out.textContent=JSON.stringify({{minFs:Math.round(minFs*10)/10, h2Lines:h2Lines, smalls:smalls, overflows:overflows}});

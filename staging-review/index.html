@@ -1143,9 +1143,9 @@ body.sg-viewing #sgModal{display:flex}
     }
     const bw = document.getElementById('sgBeforeWrap');
     bw.innerHTML = l.beforeGuideUrl
-      ? `<iframe src="${esc(l.beforeGuideUrl + hash)}" title="Before revision notes"></iframe>`
+      ? `<iframe src="${esc(l.beforeGuideUrl + '?notour=1' + hash)}" title="Before revision notes"></iframe>`
       : '<div class="sg-empty"><b>Brand-new Revision Notes</b><p>This lesson has not been frozen yet — inspect the staging draft on the right, or click <b>Full After</b> for full width.</p></div>';
-    document.getElementById('sgAfterWrap').innerHTML = `<iframe src="${esc(l.draftUrl + hash)}" title="After revision notes"></iframe>`;
+    document.getElementById('sgAfterWrap').innerHTML = `<iframe src="${esc(l.draftUrl + '?notour=1' + hash)}" title="After revision notes"></iframe>`;
     if (sgSaOn) {
       applySaToFrame(document.querySelector('#sgBeforeWrap iframe'), true);
       applySaToFrame(document.querySelector('#sgAfterWrap iframe'), true);
