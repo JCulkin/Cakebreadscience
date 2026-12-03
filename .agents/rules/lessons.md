@@ -9,7 +9,7 @@ description: Cakebread Lessons (lessons/) — Class Slides (deck.html) vs. Revis
 ## Model workflow (Carbon vs Neon) & Pre-flight check
 - **Model division of labour:** Use **Carbon** for bulk first-draft builds (`deck.html` + `index.html` from raw `.pptx` + spec), bespoke SVGs, 2×2 hinges, 3-slide Physics equation spines, and cross-layer audits; use **Neon** for fast iterative fine-tuning of individual slides/pages during Staging Review and `freeze.py` runs.
 - **Always inspect 5 shared sources before drafting any topic:**
-  1. **`/js/spec.js` + `/js/course.js`:** verbatim Double Award spec points + exact Single Award exclusions (`CBSCourse.SA` / `SA_TEXT`).
+  1. **`/js/spec.js` + `/js/course.js` (MANDATORY CLI PRE-FLIGHT):** Run `python tools/lessons/verify_lesson.py --spec <subj>/<code>` before drafting a single slide or step to get verbatim Double Award (`4SD0`) points and exact Single Award (`CBSCourse.SA` / `SA_TEXT`) splits — **points omitted from `js/spec.js` (e.g. `P3.24–3.29`, `C2.33`, `C2.40–2.41`, `C3.5–3.7`, `C3.19–3.22`) are *Beyond IGCSE* (`<i class="stag beyond">` / `<details class="beyond-block">`), NEVER `DA-only`.**
   2. **`/js/exam-traps.js`:** shared per-subtopic misconceptions (`EXAM_TRAPS`) + BEST / Taber / IOP Spark (`research-and-design.md` §2; original wording only).
   3. **`/interactive/catalog.json`:** `standalone` interactives (`"live"`/`"staging"`, never `"retire-candidate"`) and `lessonWidgets` (`data-comp` in `bio.js`/`chem.js`/`phys.js` — owned by Interactives chat).
   4. **`/lessons/assets/exam-bank/manifest.json`:** synthetic multi-part exam questions (`data-comp="examq"`, owned by Exam Qs chat — request new `<Topic>.json` slices rather than duplicating inline exam HTML).
