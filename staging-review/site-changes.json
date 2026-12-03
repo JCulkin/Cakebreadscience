@@ -54,6 +54,15 @@
   ],
   "items": [
     {
+      "id": "landing-visuals-showcase",
+      "category": "other",
+      "status": "review",
+      "date": "2026-12-03",
+      "title": "Main Page & Student Home Visuals Showcase (/staging-review/landing-visuals.html)",
+      "summary": "Interactive design comparison (L-01 to L-05 with ✓ Want / ✗ Skip voting) for upgrading the 6 homepage resource boxes (faded UI peek cards vs top window cards vs duotone stamps), Featured Games banner art, and replacing OS emojis on Student Home.",
+      "previewUrl": "/staging-review/landing-visuals.html"
+    },
+    {
       "id": "research-page",
       "category": "other",
       "status": "review",
