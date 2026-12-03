@@ -26,10 +26,10 @@
       "color": "#7b1fa2",
       "summary": "Full visual showcase of everything in Breadventure Land: surface & Underworld maps, bosses, small monsters, dungeons, misconception cards, outfits, items, brews, spells, weekly events, sprites and the 41-sprite pixel-art icon kit.",
       "previewUrl": "/admin/showcase.html",
-      "needsSignOffCount": 1,
-      "needsSignOffNote": "Map Renderer, 24×24 Landmarks, Ch.3 Worlds & Future Assets Showcase (G-01–G-07)",
+      "needsSignOffCount": 0,
+      "needsSignOffNote": "G-01 (2.5D map + shores + paths, classic fog) & G-02 (24×24 landmarks & dungeons) live; G-03–G-07 parked for future chapters",
       "extraLinks": [
-        { "label": "⚑ Map & Future Assets Showcase (G-01–G-07)", "url": "/staging-review/breadventure-graphics.html" },
+        { "label": "✓ Map & Future Assets (G-01/G-02 Live)", "url": "/staging-review/breadventure-graphics.html" },
         { "label": "✓ Icon Overhaul (Approved)", "url": "/staging-review/game-icons.html" }
       ]
     },
