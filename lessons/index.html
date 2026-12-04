@@ -58,13 +58,14 @@ body.cbs-approved .lock-chip{display:none}
   const subj = data.subjects.find(x => x.id === want) || data.subjects[0], base = `/lessons/${subj.id}/`;
   document.body.className = 'subj-' + subj.id;
   document.querySelectorAll('#tabs [data-s]').forEach(b => { b.classList.toggle('on', b.dataset.s === subj.id); b.onclick = () => { try{localStorage.setItem('cbs.lessons.subj', b.dataset.s);}catch(e){} location.hash = b.dataset.s; location.reload(); }; });
+  const isLive = /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
   const html = subj.sections.map(sec => `<div class="sec"><h2>${sec.code} · ${sec.name}</h2>` + sec.topics.map(t => {
     const v = (t.versions||[]).slice().sort().reverse(), latest = v[0], url = base + t.code + '/';
-    if(!t.status) return `<div class="topic none"><div class="code">${t.code}</div><div class="t">${t.title}<small>Spec ${t.spec} · not started</small></div></div>`;
+    if(!t.status || (isLive && !latest)) return `<div class="topic none"><div class="code">${t.code}</div><div class="t">${t.title}<small>Spec ${t.spec} · Coming soon</small></div></div>`;
     const needsReview = t.status === 'draft' || (t.split && t.studentStatus === 'draft');
-    const draftNote = needsReview ? `<span class="status draft">Under review</span>` : '';
+    const draftNote = !isLive && needsReview ? `<span class="status draft">Under review</span>` : '';
     const draftPresent = t.split ? `${url}draft/deck.html#present` : `${url}draft/#present`;
-    const draftLinks = latest && needsReview
+    const draftLinks = !isLive && latest && needsReview
       ? (t.studentStatus === 'draft' || !t.split ? `<a class="dr" href="${url}draft/">Draft notes</a>` : '')
         + (t.status === 'draft' ? `<a class="dr" href="${draftPresent}">▶ Draft slides</a>` : '')
       : '';
