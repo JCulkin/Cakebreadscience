@@ -208,6 +208,12 @@
     return { n: keys.length, sec, started };
   }
   const fmtShort = d => { if (!d) return ''; try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); } catch (e) { return d; } };
+  const SG_IC = {
+    guide: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L18.5 7.5V20.5H6z" fill="#fef3c7"/><path d="M14.5 3.5V7.5h4M9 12h6M9 15.5h4.5"/></svg>',
+    sword: '<svg width="14" height="14" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M9 1h2v2L5 9H3V7z" fill="#38bdf8"/><path d="M2 8h2v2H2zM1 10h2v1H1z" fill="#d97706"/></svg>',
+    cards: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="6.5" y="3.5" width="13" height="15" rx="2" fill="#fff"/><rect x="4" y="6" width="13" height="15" rx="2" fill="#fef08a"/></svg>',
+    pract: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg>'
+  };
   function todoRowsHtml(mine) {
     const plain = !!(window.CBSMode && CBSMode.isPlain());
     return mine.map(g => { const d = daysTo(g.date), ch = chosen(g), k = tokens(ch), pr = progress(g), hasCards = cardCount(ch.flatMap(x => x.pts)) > 0;
@@ -215,9 +221,9 @@
       const bar = pr ? `<div class="sg-prog"><div class="sg-bar" title="${pr.sec} secured, ${pr.started} started, ${pr.n - pr.sec - pr.started} not started"><i class="s" style="width:${pr.sec / pr.n * 100}%"></i><i class="l" style="width:${pr.started / pr.n * 100}%"></i></div>
         <span class="small muted"><b>${pr.sec}/${pr.n}</b> secured${pr.sec === pr.n ? ' ✓' : ''}</span></div>` : '';
       const guideUrl = `/guide/?id=${encodeURIComponent(g.id)}`;
-      const sec = `<a class="sg-btn f" href="${guideUrl}" title="Study guide — what's in this test">📄 Guide</a>${plain ? '' : `<a class="sg-btn q" href="${reviseUrl('quest', k, g.title)}" title="Revise these points in Breadventure Land" aria-label="Quest">⚔️</a>`}${hasCards ? `<a class="sg-btn f" href="${flashcardsUrl(k, g.title)}" title="Flashcards on these points" aria-label="Flashcards">🃏</a>` : ''}`;
+      const sec = `<a class="sg-btn f" href="${guideUrl}" title="Study guide — what's in this test">${SG_IC.guide} Guide</a>${plain ? '' : `<a class="sg-btn q" href="${reviseUrl('quest', k, g.title)}" title="Revise these points in Breadventure Land" aria-label="Quest">${SG_IC.sword}</a>`}${hasCards ? `<a class="sg-btn f" href="${flashcardsUrl(k, g.title)}" title="Flashcards on these points" aria-label="Flashcards">${SG_IC.cards}</a>` : ''}`;
       return `<div class="sg-todo-row"><div class="sg-todo-info"><div class="sg-todo-top"><a class="sg-todo-title" href="${guideUrl}" title="Open study guide">${esc(g.title || 'Test')}</a>${when ? `<span class="sg-todo-date${d !== null && d <= 3 ? ' soon' : ''}">${esc(when)}</span>` : ''}</div>${bar}</div>
-        <div class="sg-todo-acts"><span class="sg-sec">${sec}</span><button type="button" class="more-btn" aria-label="More options" title="More options">⋯</button><a class="sg-btn go" href="${reviseUrl('plain', k, g.title)}" title="Practise ${N} revision questions on these points">📝 Practice</a></div></div>`; }).join('');
+        <div class="sg-todo-acts"><span class="sg-sec">${sec}</span><button type="button" class="more-btn" aria-label="More options" title="More options">⋯</button><a class="sg-btn go" href="${reviseUrl('plain', k, g.title)}" title="Practise ${N} revision questions on these points">${SG_IC.pract} Practice</a></div></div>`; }).join('');
   }
   /* To do: "Upcoming tests" (user, 23 Nov + decluttered 27 Nov; supports inline mode inside unified From your teacher box).
      pre = the guides already loaded (To do keeps them for 30 s so progress can redraw without another read) */
