@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+#### Added
+- **Print / save PDF on every worksheet, mark scheme and topic booklet (`printables/worksheets/sheet-links.js`, `printables/worksheets/science.html`, hand-edited HTML):** a clear outlined **Print / save PDF** button now sits in the screen-only bar of all science worksheets, mark schemes and topic booklets (replacing the booklets' small "Print" text link; hidden on paper, sheet HTML untouched so review fingerprints stay the same), and every row on `/printables/worksheets/science.html` has a **Print** link that opens the sheet with `?print=1` straight into the browser print dialog, plus a one-line note that "Save as PDF" downloads it
+
 ---
 
 ## [6.3.0] - 2026-12-04 — Visual Landing & Interactives Hub Upgrade, 2,834-Q Bank (100% Physics & Chem Exam-Bank) & Live Draft-Lesson Guard
