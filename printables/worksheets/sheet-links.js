@@ -1,13 +1,44 @@
-/* Screen-only cross-layer links for printable science worksheets and topic booklets.
- * Injects Flashcards, Practice, Revision notes and Topic booklet / worksheet links into
- * .screen-links (which css/print-sheet.css hides completely on @media print).
- * Zero print footprint and zero effect on printable A4 pagination. */
+/* Screen-only tools for printable science worksheets, mark schemes and topic booklets:
+ * 1. a clear "Print / save PDF" button (and ?print=1 opens the print dialog straight away,
+ *    used by the Print links on the worksheet lists);
+ * 2. cross-layer Flashcards, Practice, Revision notes and booklet / worksheet links.
+ * Everything goes into .screen-links, which css/print-sheet.css hides completely on @media print,
+ * so there is zero print footprint and no change to the sheet HTML (review fingerprints unaffected). */
 (function () {
   var bar = document.querySelector('.screen-links');
   if (!bar) return;
   var m = location.pathname.match(/\/printables\/worksheets\/(biology|chemistry|physics)\/(ks[34])\/([^/]+)\.html$/i);
   var bm = !m && location.pathname.match(/\/printables\/booklets\/(biology|chemistry|physics)\/([^/]+)\.html$/i);
   if (!m && !bm) return;
+
+  /* ---- 1. Print / save PDF ---- */
+  var old = bar.querySelectorAll('a[href^="javascript:window.print"]');
+  for (var o = 0; o < old.length; o++) old[o].parentNode.removeChild(old[o]);
+  var pb = document.createElement('button');
+  pb.type = 'button';
+  pb.className = 'print-btn';
+  pb.title = 'Print this, or choose "Save as PDF" as the printer to download it';
+  pb.innerHTML = '<img src="/img/icons/ui-print.svg" alt="" style="width:16px;height:16px;display:block">Print / save PDF';
+  pb.style.cssText = 'display:inline-flex;align-items:center;gap:6px;font:700 10pt "Segoe UI",Arial,sans-serif;color:#111;background:#fff;border:1.5px solid #111;border-radius:999px;padding:2px 12px;cursor:pointer;white-space:nowrap';
+  pb.onclick = function () { window.print(); };
+  var chip = bar.querySelector('.review-chip');
+  if (chip) { pb.style.marginLeft = '-3mm'; bar.insertBefore(pb, chip.nextSibling); }
+  else { pb.style.marginLeft = 'auto'; bar.appendChild(pb); }
+
+  if (/[?&]print=1\b/.test(location.search)) {
+    var go = function () {
+      var run = function () {
+        setTimeout(function () {
+          try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+          window.print();
+        }, 500);
+      };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(run, run); else run();
+    };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  }
+
+  /* ---- 2. Cross-layer links ---- */
 
   var subj = (m ? m[1] : bm[1]).toLowerCase();
   var stem = (m ? m[3] : bm[2]).replace(/_ms$/i, '').replace(/_sa$/i, '');
@@ -84,7 +115,7 @@
   }
   if (!items.length) return;
 
-  var anchor = bar.querySelector('.review-chip');
+  var anchor = chip;
   var sep = document.createElement('span');
   sep.textContent = '·';
   sep.setAttribute('aria-hidden', 'true');
