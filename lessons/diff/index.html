@@ -100,14 +100,23 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
 .phead{background:#222;padding:7px 12px;border-bottom:1px solid #333;display:flex;align-items:center;gap:8px;font:700 13px/1.2 'Barlow',sans-serif;flex:none}
 .phead .badge{font:900 12px/1 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;padding:3px 7px;border-radius:3px}
 .phead .badge.before{background:#3f3f46;color:#f4f4f5}
+.phead .badge.pptx{background:#7c3aed;color:#fff}
 .phead .badge.after{background:#15803d;color:#fff}
 .phead .badge.k-changed{background:#d97706;color:#fff}
 .phead .badge.k-added{background:#15803d;color:#fff}
 .phead .badge.k-removed{background:#b91c1c;color:#fff}
 .phead .badge.k-moved{background:#475569;color:#fff}
+.phead .badge.k-pptx{background:#7c3aed;color:#fff}
 .phead .snum{color:#ccc}
 .phead .stitle{color:#fff;margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .phead .snote{color:#facc15;font-weight:600;font-size:12px}
+.pptx-nav{display:inline-flex;align-items:center;gap:4px}
+.pptx-nav[hidden]{display:none}
+.pptx-nav button{font:800 14px/1 'Barlow',sans-serif;padding:3px 8px;border:1px solid #666;background:#2a2a2e;color:#fff;border-radius:3px}
+.pptx-nav button:hover:not(:disabled){background:#7c3aed;border-color:#a855f7}
+.pptx-nav button:disabled{opacity:.35;cursor:default}
+.pptx-nav select{font:700 12.5px/1.1 'Barlow',sans-serif;background:#18181b;color:#f4f4f5;border:1px solid #555;border-radius:3px;padding:3px 6px;max-width:230px}
+.pptx-shot{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;display:block;background:#141414}
 
 .framewrap{flex:1;min-height:0;position:relative;background:#141414;display:flex;align-items:center;justify-content:center}
 .framewrap iframe{width:100%;height:100%;border:0;display:block;background:#141414}
@@ -174,7 +183,12 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
   <div class="split">
     <div class="pane before">
       <div class="phead">
-        <span class="badge before">BEFORE</span>
+        <span class="badge before" id="beforeBadge">BEFORE</span>
+        <span class="pptx-nav" id="pptxNav" hidden>
+          <button type="button" id="btnPptxPrev" title="Previous PPTX slide ([)">‹</button>
+          <select id="selPptx" aria-label="Select PPTX slide"></select>
+          <button type="button" id="btnPptxNext" title="Next PPTX slide (])">›</button>
+        </span>
         <span class="snum" id="beforeNum"></span>
         <span class="stitle" id="beforeTitle"></span>
       </div>
@@ -195,7 +209,7 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
   </div>
   <div class="kbdbar">
     <span>Tap right/left or swipe any slide to skip straight to next/previous (no animations)</span>
-    <span><kbd>←</kbd> <kbd>→</kbd> or <kbd>Space</kbd> step · <kbd>Esc</kbd> back to list</span>
+    <span><kbd>←</kbd> <kbd>→</kbd> or <kbd>Space</kbd> step HTML · <kbd>[</kbd> <kbd>]</kbd> step PPTX · <kbd>Esc</kbd> back to list</span>
   </div>
 </div>
 
@@ -229,15 +243,21 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
     const c = l.counts;
     const unchanged = Math.max(0, l.newTotal - c.changed - c.added - c.moved);
     const pills = [];
-    if (l.beforeLabel) pills.push(`<span class="pill" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe">vs ${esc(l.beforeLabel)}</span>`);
-    if (l.isNew) pills.push(`<span class="pill newl">NEW LESSON · ${l.newTotal} slides</span>`);
-    else {
-      if (l.status === 'checked') pills.push('<span class="pill chk">Checked on staging</span>');
-      if (c.changed) pills.push(`<span class="pill changed">${c.changed} changed</span>`);
-      if (c.added) pills.push(`<span class="pill added">+${c.added} added</span>`);
-      if (c.removed) pills.push(`<span class="pill removed">−${c.removed} removed</span>`);
-      if (c.moved) pills.push(`<span class="pill moved">${c.moved} moved</span>`);
-      if (unchanged) pills.push(`<span class="pill omit">${unchanged} unchanged omitted</span>`);
+    if (l.compareMode === 'pptx') {
+      pills.push(`<span class="pill" style="background:#f3e8ff;color:#6b21a8;border-color:#c084fc">Round 1 · vs PPTX (${l.oldTotal} slides)</span>`);
+      pills.push(`<span class="pill newl">${l.newTotal} draft slides</span>`);
+    } else {
+      if (l.reviewRound === 2) pills.push(`<span class="pill" style="background:#e0f2fe;color:#075985;border-color:#7dd3fc">Round 2 · HTML diff</span>`);
+      if (l.beforeLabel) pills.push(`<span class="pill" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe">vs ${esc(l.beforeLabel)}</span>`);
+      if (l.isNew) pills.push(`<span class="pill newl">NEW LESSON · ${l.newTotal} slides</span>`);
+      else {
+        if (l.status === 'checked') pills.push('<span class="pill chk">Checked on staging</span>');
+        if (c.changed) pills.push(`<span class="pill changed">${c.changed} changed</span>`);
+        if (c.added) pills.push(`<span class="pill added">+${c.added} added</span>`);
+        if (c.removed) pills.push(`<span class="pill removed">−${c.removed} removed</span>`);
+        if (c.moved) pills.push(`<span class="pill moved">${c.moved} moved</span>`);
+        if (unchanged) pills.push(`<span class="pill omit">${unchanged} unchanged omitted</span>`);
+      }
     }
     const col = SUBJ_COLOR[l.subject] || '#111';
     return `<div class="lcard" style="--c:${col}">
@@ -247,7 +267,7 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
         <div class="pills">${pills.join('')}</div>
       </div>
       <div class="acts">
-        <a class="btn primary" href="#${esc(l.id)}">Compare changes →</a>
+        <a class="btn primary" href="#${esc(l.id)}">${l.compareMode === 'pptx' ? 'Compare vs PPTX →' : 'Compare changes →'}</a>
         <a class="btn" href="${esc(l.baseUrl)}#present" target="_blank" rel="noopener">▶ Draft</a>
       </div>
     </div>`;
@@ -465,27 +485,47 @@ window.addEventListener('load', function(){
       if (i === slideIdx) c.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
     });
 
-    const lbl = l.beforeLabel || baseLbl;
-    const beforeLabel = s.oldNum ? `${lbl} · Slide ${s.oldNum} / ${l.oldTotal}` : `Not in ${lbl}`;
+    const isPptx = l.compareMode === 'pptx' && Array.isArray(l.pptxSlides) && l.pptxSlides.length > 0;
+    const bBadge = document.getElementById('beforeBadge');
+    const pNav = document.getElementById('pptxNav');
     const afterLabel = s.newNum ? `Slide ${s.newNum} / ${l.newTotal}` : 'Removed in staging';
-    document.getElementById('beforeNum').textContent = beforeLabel;
-    document.getElementById('beforeTitle').textContent = s.oldHtml ? s.title : '';
-
     const kb = document.getElementById('kindBadge');
-    kb.className = 'badge k-' + s.kind;
-    kb.textContent = s.kind.toUpperCase();
+    kb.className = 'badge k-' + (isPptx ? 'pptx' : s.kind);
+    kb.textContent = isPptx ? 'ROUND 1' : s.kind.toUpperCase();
     document.getElementById('afterNum').textContent = afterLabel;
     document.getElementById('afterNote').textContent = s.note || '';
     document.getElementById('afterTitle').textContent = s.newHtml ? s.title : '';
 
-    mountPane(
-      document.getElementById('beforeWrap'),
-      l, s.oldHtml,
-      s.oldNum ? `${s.oldNum} / ${l.oldTotal}` : '',
-      true,
-      l.isNew ? 'Brand-new lesson' : 'New slide added',
-      l.isNew ? `This lesson did not exist in ${baseLbl}.` : `This slide did not exist in ${baseLbl}.`
-    );
+    if (isPptx) {
+      bBadge.className = 'badge pptx';
+      bBadge.textContent = 'PPTX ORIGINAL';
+      pNav.hidden = false;
+      activePptxLesson = l;
+      const sel = document.getElementById('selPptx');
+      if (sel.dataset.lid !== l.id) {
+        sel.dataset.lid = l.id;
+        sel.innerHTML = l.pptxSlides.map((ps, i) => `<option value="${i}">PPTX ${ps.origNum} · ${esc((ps.title || '').slice(0, 34))}</option>`).join('');
+      }
+      pptxIdx = Math.max(0, Math.min(l.pptxSlides.length - 1, s.pptxIdx != null ? s.pptxIdx : 0));
+      renderPptxPane();
+    } else {
+      activePptxLesson = null;
+      bBadge.className = 'badge before';
+      bBadge.textContent = 'BEFORE';
+      pNav.hidden = true;
+      const lbl = l.beforeLabel || baseLbl;
+      const beforeLabel = s.oldNum ? `${lbl} · Slide ${s.oldNum} / ${l.oldTotal}` : `Not in ${lbl}`;
+      document.getElementById('beforeNum').textContent = beforeLabel;
+      document.getElementById('beforeTitle').textContent = s.oldHtml ? s.title : '';
+      mountPane(
+        document.getElementById('beforeWrap'),
+        l, s.oldHtml,
+        s.oldNum ? `${s.oldNum} / ${l.oldTotal}` : '',
+        true,
+        l.isNew ? 'Brand-new lesson' : 'New slide added',
+        l.isNew ? `This lesson did not exist in ${baseLbl}.` : `This slide did not exist in ${baseLbl}.`
+      );
+    }
     mountPane(
       document.getElementById('afterWrap'),
       l, s.newHtml,
@@ -584,6 +624,28 @@ window.addEventListener('load', function(){
     }
   }
 
+  let activePptxLesson = null, pptxIdx = 0;
+  function renderPptxPane() {
+    if (!activePptxLesson || !activePptxLesson.pptxSlides || !activePptxLesson.pptxSlides.length) return;
+    const list = activePptxLesson.pptxSlides;
+    pptxIdx = Math.max(0, Math.min(list.length - 1, pptxIdx));
+    const ps = list[pptxIdx];
+    document.getElementById('selPptx').value = String(pptxIdx);
+    document.getElementById('btnPptxPrev').disabled = pptxIdx <= 0;
+    document.getElementById('btnPptxNext').disabled = pptxIdx >= list.length - 1;
+    document.getElementById('beforeNum').textContent = `${ps.num} / ${list.length}`;
+    document.getElementById('beforeTitle').textContent = ps.title || '';
+    document.getElementById('beforeWrap').innerHTML = `<img class="pptx-shot" src="${esc(ps.img)}" alt="PPTX slide ${ps.origNum}">`;
+  }
+  function stepPptx(dir) {
+    if (!activePptxLesson) return;
+    pptxIdx += dir;
+    renderPptxPane();
+  }
+  document.getElementById('btnPptxPrev').onclick = () => stepPptx(-1);
+  document.getElementById('btnPptxNext').onclick = () => stepPptx(1);
+  document.getElementById('selPptx').onchange = e => { pptxIdx = +e.target.value; renderPptxPane(); };
+
   document.getElementById('btnBack').onclick = closeCompare;
   document.getElementById('btnPrev').onclick = () => stepSlide(-1);
   document.getElementById('btnNext').onclick = () => stepSlide(1);
@@ -593,11 +655,13 @@ window.addEventListener('load', function(){
     if (!activeLesson && !allMode) return;
     if (key === 'ArrowRight' || key === ' ') stepSlide(1);
     else if (key === 'ArrowLeft') stepSlide(-1);
+    else if (key === '[') stepPptx(-1);
+    else if (key === ']') stepPptx(1);
     else if (key === 'Escape') closeCompare();
   }
   document.addEventListener('keydown', e => {
     if ((!activeLesson && !allMode) || e.target.closest('input,textarea,select')) return;
-    if (['ArrowLeft', 'ArrowRight', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); handleKey(e.key); }
+    if (['ArrowLeft', 'ArrowRight', ' ', 'Escape', '[', ']'].includes(e.key)) { e.preventDefault(); handleKey(e.key); }
   });
   window.addEventListener('message', e => {
     if (!e.data) return;

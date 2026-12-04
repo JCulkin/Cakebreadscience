@@ -1,0 +1,261 @@
+{
+  "topic": "physics/3d",
+  "source": "3d - Light and sound (slides).pptx",
+  "total": 36,
+  "origTotal": 36,
+  "slideRange": "1-36",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 1,
+      "img": "/lessons/diff/pptx/physics-3d/slide-01.webp",
+      "title": "Topic 3d",
+      "text": "Topic 3d Light and sound"
+    },
+    {
+      "num": 2,
+      "origNum": 2,
+      "img": "/lessons/diff/pptx/physics-3d/slide-02.webp",
+      "title": "Green slides – IGCSE knowledge",
+      "text": "Green slides – IGCSE knowledge Blue slides – examples and practice Red slides – beyond IGCSE, not required learning Supporting explanations to aid understanding Examinable information – related to the specification. Focus on these points"
+    },
+    {
+      "num": 3,
+      "origNum": 3,
+      "img": "/lessons/diff/pptx/physics-3d/slide-03.webp",
+      "title": "PPTX Slide 3",
+      "text": ""
+    },
+    {
+      "num": 4,
+      "origNum": 4,
+      "img": "/lessons/diff/pptx/physics-3d/slide-04.webp",
+      "title": "Topic 3d Contents – click to go to the lesson",
+      "text": "Topic 3d Contents – click to go to the lesson"
+    },
+    {
+      "num": 5,
+      "origNum": 5,
+      "img": "/lessons/diff/pptx/physics-3d/slide-05.webp",
+      "title": "PPTX Slide 5",
+      "text": ""
+    },
+    {
+      "num": 6,
+      "origNum": 6,
+      "img": "/lessons/diff/pptx/physics-3d/slide-06.webp",
+      "title": "3d.1 Light and sound",
+      "text": "3d.1 Light and sound"
+    },
+    {
+      "num": 7,
+      "origNum": 7,
+      "img": "/lessons/diff/pptx/physics-3d/slide-07.webp",
+      "title": "Basics of light",
+      "text": "Basics of light Light is electromagnetic waves (which are transverse) that travel in straight lines Luminous objects emit light (e.g. lightbulb or the sun) Non-luminous objects do not emit light. To see them they must reflect light into our eyes (e.g. a book)"
+    },
+    {
+      "num": 8,
+      "origNum": 8,
+      "img": "/lessons/diff/pptx/physics-3d/slide-08.webp",
+      "title": "Reflection",
+      "text": "Reflection Law of reflection: Tip : all angles are with respect to the normal line No change to wave properties"
+    },
+    {
+      "num": 9,
+      "origNum": 9,
+      "img": "/lessons/diff/pptx/physics-3d/slide-09.webp",
+      "title": "Sound waves",
+      "text": "Sound waves Sound is longitudinal waves of pressure. It is caused by molecules vibrating and hitting each other, passing on vibrations Speakers literally push air molecules Usually in air (air molecules work best), but can pass through nearly anything"
+    },
+    {
+      "num": 10,
+      "origNum": 10,
+      "img": "/lessons/diff/pptx/physics-3d/slide-10.webp",
+      "title": "Sound waves",
+      "text": "Sound waves https://www.youtube.com/watch?v=aPswnDcteS4"
+    },
+    {
+      "num": 11,
+      "origNum": 11,
+      "img": "/lessons/diff/pptx/physics-3d/slide-11.webp",
+      "title": "Sound waves",
+      "text": "Sound waves Sound waves come in different frequencies, determined by how quickly molecules are pushed back and forth Humans can hear from 20Hz-20,000Hz Below this: infrasound Above this: ultrasound Click for Hearing test Video on elephants detecting storms"
+    },
+    {
+      "num": 12,
+      "origNum": 12,
+      "img": "/lessons/diff/pptx/physics-3d/slide-12.webp",
+      "title": "PPTX Slide 12",
+      "text": ""
+    },
+    {
+      "num": 13,
+      "origNum": 13,
+      "img": "/lessons/diff/pptx/physics-3d/slide-13.webp",
+      "title": "Sound travels faster through denser things",
+      "text": "Sound travels faster through denser things"
+    },
+    {
+      "num": 14,
+      "origNum": 14,
+      "img": "/lessons/diff/pptx/physics-3d/slide-14.webp",
+      "title": "Waves hitting boundaries",
+      "text": "Waves hitting boundaries Depends on the materials, but usually some amount of absorption and reflection happen If a material is translucent or transparent, light is transmitted and then refraction may occur Happens to all types of waves – transverse AND longitudinal simulation"
+    },
+    {
+      "num": 15,
+      "origNum": 15,
+      "img": "/lessons/diff/pptx/physics-3d/slide-15.webp",
+      "title": "Absorption",
+      "text": "Absorption Some energy of the wave is converted into thermal energy, heating up the material Depends on colour – darker more absorption"
+    },
+    {
+      "num": 16,
+      "origNum": 16,
+      "img": "/lessons/diff/pptx/physics-3d/slide-16.webp",
+      "title": "Musical fire table",
+      "text": "Musical fire table https://www.youtube.com/watch?v=2awbKQ2DLRE"
+    },
+    {
+      "num": 17,
+      "origNum": 17,
+      "img": "/lessons/diff/pptx/physics-3d/slide-17.webp",
+      "title": "Shockwaves in a tunnel",
+      "text": "Shockwaves in a tunnel"
+    },
+    {
+      "num": 18,
+      "origNum": 18,
+      "img": "/lessons/diff/pptx/physics-3d/slide-18.webp",
+      "title": "PPTX Slide 18",
+      "text": ""
+    },
+    {
+      "num": 19,
+      "origNum": 19,
+      "img": "/lessons/diff/pptx/physics-3d/slide-19.webp",
+      "title": "3d.2 Refractive index",
+      "text": "3d.2 Refractive index"
+    },
+    {
+      "num": 20,
+      "origNum": 20,
+      "img": "/lessons/diff/pptx/physics-3d/slide-20.webp",
+      "title": "Refractive index",
+      "text": "Refractive index Refractive index : how much slower light travels in a material compared to the vacuum The greater the change in speed, the more light is refracted – so the greater difference in refractive index, the greater refraction. Question: Use the data in the table to calculate the speed of light in olive oil v = c/n = 3 x 10 8 / 1.47 = 2.04 x 10 8 m/s"
+    },
+    {
+      "num": 21,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/physics-3d/slide-21.webp",
+      "title": "Refractive index",
+      "text": "Refractive index A student summarises refraction as: ¨the more dense the material, the more light is slowed down, so the more it´s refracted.¨ Are they right? Check the table."
+    },
+    {
+      "num": 22,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/physics-3d/slide-22.webp",
+      "title": "Density and optical density",
+      "text": "Density and optical density Generally, denser materials have a higher refractive index.. But there are exceptions, e.g. oil."
+    },
+    {
+      "num": 23,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/physics-3d/slide-23.webp",
+      "title": "Refractive index",
+      "text": "Refractive index The diagrams show refraction from air into a glass of juice and bottle of oil. Which must be which?"
+    },
+    {
+      "num": 24,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/physics-3d/slide-24.webp",
+      "title": "Refractive index - formula",
+      "text": "Refractive index - formula The refractive index determines how much the light ray changes direction. When a light ray travelling in air or a vacuum enters a medium with refractive index n , we can use this formula:"
+    },
+    {
+      "num": 25,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/physics-3d/slide-25.webp",
+      "title": "Refractive index - practical",
+      "text": "Refractive index - practical Use the ray box and plastic block to find the angle of refraction for three different angles of incidence. Use each pair of angles to calculate the refractive index of the block and take an average."
+    },
+    {
+      "num": 26,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/physics-3d/slide-26.webp",
+      "title": "PPTX Slide 26",
+      "text": ""
+    },
+    {
+      "num": 27,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/physics-3d/slide-27.webp",
+      "title": "3d.3 Total internal reflection",
+      "text": "3d.3 Total internal reflection"
+    },
+    {
+      "num": 28,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/physics-3d/slide-28.webp",
+      "title": "Video",
+      "text": "Video"
+    },
+    {
+      "num": 29,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/physics-3d/slide-29.webp",
+      "title": "Total internal reflection",
+      "text": "Incident angle < critical angle Refraction occurs. As the incident angle increases, so does the refracted angle, approaching 90° (along the boundary ). There is some weak reflection. Incident angle = critical angle Refraction angle = 90°, directly along the interface. Incident angle > critical angle Total internal reflection following law of reflection – there is a sudden jump in angle! Total internal reflection"
+    },
+    {
+      "num": 30,
+      "origNum": 30,
+      "img": "/lessons/diff/pptx/physics-3d/slide-30.webp",
+      "title": "Critical angle",
+      "text": "Critical angle When the incident angle ( i ) = critical angle (c) , the refracted angle (r) is exactly 90° - along the boundary. Since sin(90)=1, we can use the formula below to find the c : E.g. check for water critical angle = 48.8° We can use this fact to find out the refractive index n of any material by carefully measuring C"
+    },
+    {
+      "num": 31,
+      "origNum": 31,
+      "img": "/lessons/diff/pptx/physics-3d/slide-31.webp",
+      "title": "Video",
+      "text": "Video"
+    },
+    {
+      "num": 32,
+      "origNum": 32,
+      "img": "/lessons/diff/pptx/physics-3d/slide-32.webp",
+      "title": "Bike reflectors",
+      "text": "Bike reflectors Light enters through straight surface and All light hits prism-like grid and is totally internally reflected back toward the source of light Works better than mirrors (no energy loss)"
+    },
+    {
+      "num": 33,
+      "origNum": 33,
+      "img": "/lessons/diff/pptx/physics-3d/slide-33.webp",
+      "title": "Total internal reflection - Optical fibres",
+      "text": "Total internal reflection - Optical fibres Optical fibres are made of glass The inner core is made of glass of high refractive index (light is very slow) The outer cladding has a low refractive index. Light that enters one end of the fibre if totally internally reflected – even if the fibre is curved."
+    },
+    {
+      "num": 34,
+      "origNum": 34,
+      "img": "/lessons/diff/pptx/physics-3d/slide-34.webp",
+      "title": "Optical fibre uses",
+      "text": "Optical fibre uses Data transmission optical fibres can transmit more data more reliably Endoscopes doctors can use optical fibres to see inside our bodies"
+    },
+    {
+      "num": 35,
+      "origNum": 35,
+      "img": "/lessons/diff/pptx/physics-3d/slide-35.webp",
+      "title": "PPTX Slide 35",
+      "text": ""
+    },
+    {
+      "num": 36,
+      "origNum": 36,
+      "img": "/lessons/diff/pptx/physics-3d/slide-36.webp",
+      "title": "Practical : refractive index and critical angle.",
+      "text": "Practical : refractive index and critical angle. Draw a normal line. Direct the ray box at the plastic block STRAIGHT through the curved boundary toward the point where the normal line meets the boundary Move the ray box until the critical angle is JUST reached. Make sure the ray is entering STRAIGHT . Draw 2 crosses on the incident ray. Remove the block and draw a straight line through the crosses to the normal line. Continue the line along the boundary. Measure the critical angle and label everything."
+    }
+  ]
+}

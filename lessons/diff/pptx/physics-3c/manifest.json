@@ -1,0 +1,499 @@
+{
+  "topic": "physics/3c",
+  "source": "3c - The EM spectrum (slides).pptx",
+  "total": 70,
+  "origTotal": 70,
+  "slideRange": "1-70",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 1,
+      "img": "/lessons/diff/pptx/physics-3c/slide-01.webp",
+      "title": "Topic 3c",
+      "text": "Topic 3c The electromagnetic spectrum"
+    },
+    {
+      "num": 2,
+      "origNum": 2,
+      "img": "/lessons/diff/pptx/physics-3c/slide-02.webp",
+      "title": "Green slides – IGCSE knowledge",
+      "text": "Green slides – IGCSE knowledge Blue slides – examples and practice Red slides – beyond IGCSE, not required learning Supporting explanations to aid understanding Examinable information – related to the specification. Focus on these points"
+    },
+    {
+      "num": 3,
+      "origNum": 3,
+      "img": "/lessons/diff/pptx/physics-3c/slide-03.webp",
+      "title": "PPTX Slide 3",
+      "text": ""
+    },
+    {
+      "num": 4,
+      "origNum": 4,
+      "img": "/lessons/diff/pptx/physics-3c/slide-04.webp",
+      "title": "Topic 3c Contents – click to go to the lesson",
+      "text": "Topic 3c Contents – click to go to the lesson"
+    },
+    {
+      "num": 5,
+      "origNum": 5,
+      "img": "/lessons/diff/pptx/physics-3c/slide-05.webp",
+      "title": "Green slides – GCSE knowledge",
+      "text": "Green slides – GCSE knowledge Blue slides – examples and practice Red slides – beyond course, not required learning"
+    },
+    {
+      "num": 6,
+      "origNum": 6,
+      "img": "/lessons/diff/pptx/physics-3c/slide-06.webp",
+      "title": "PPTX Slide 6",
+      "text": ""
+    },
+    {
+      "num": 7,
+      "origNum": 7,
+      "img": "/lessons/diff/pptx/physics-3c/slide-07.webp",
+      "title": "3c.1 The electromagnetic spectrum",
+      "text": "3c.1 The electromagnetic spectrum"
+    },
+    {
+      "num": 8,
+      "origNum": 8,
+      "img": "/lessons/diff/pptx/physics-3c/slide-08.webp",
+      "title": "Light is electromagnetic waves",
+      "text": "Light is electromagnetic waves Light = electromagnetic waves Light is a transverse wave Speed of ALL electromagnetic waves in vacuum 300,000,000 m/s"
+    },
+    {
+      "num": 9,
+      "origNum": 9,
+      "img": "/lessons/diff/pptx/physics-3c/slide-09.webp",
+      "title": "Sizes and prefixes",
+      "text": "Sizes and prefixes Prefixes are added to the front of a basic unit to make it bigger or smaller. They make it easier to work with very big or very small numbers, without having to write lots of zeros. Example Conversions 12 G Pa = 12 giga pascals = 12 × 10 9 Pa (12,000,000,000 Pa) 5 k N = 5 kilo newtons = 5 × 10 3 N (5,000 N) 0.1 μ A = 0.1 micro amps = 1 × 10 –7 A (0.0000001 A) 7 n C = 7 nano coulombs = 7 × 10 –9 C (0.000000007 C) Scale of the universe – interactive link"
+    },
+    {
+      "num": 10,
+      "origNum": 10,
+      "img": "/lessons/diff/pptx/physics-3c/slide-10.webp",
+      "title": "What exactly IS colour?",
+      "text": "What exactly IS colour?"
+    },
+    {
+      "num": 11,
+      "origNum": 11,
+      "img": "/lessons/diff/pptx/physics-3c/slide-11.webp",
+      "title": "Light is waves",
+      "text": "Light is waves Don’t need to remember the numbers We see some light as colours The colour we perceive depends on the wavelength"
+    },
+    {
+      "num": 12,
+      "origNum": 12,
+      "img": "/lessons/diff/pptx/physics-3c/slide-12.webp",
+      "title": "Learn this mnemonic or your own",
+      "text": "Learn this mnemonic or your own Rinse Out Your Granny’s Boots In Vinegar"
+    },
+    {
+      "num": 13,
+      "origNum": 13,
+      "img": "/lessons/diff/pptx/physics-3c/slide-13.webp",
+      "title": "Colour",
+      "text": "Colour White light is made up of all colours Objects absorb most colours, and reflect some We only see the reflected colour, and so perceive the object as that colour"
+    },
+    {
+      "num": 14,
+      "origNum": 14,
+      "img": "/lessons/diff/pptx/physics-3c/slide-14.webp",
+      "title": "Visible light is a small part of the spectrum",
+      "text": "Visible light is a small part of the spectrum"
+    },
+    {
+      "num": 15,
+      "origNum": 15,
+      "img": "/lessons/diff/pptx/physics-3c/slide-15.webp",
+      "title": "Visible light is a small part of the spectrum",
+      "text": "Visible light is a small part of the spectrum"
+    },
+    {
+      "num": 16,
+      "origNum": 16,
+      "img": "/lessons/diff/pptx/physics-3c/slide-16.webp",
+      "title": "EM spectrum in order",
+      "text": "EM spectrum in order R oman M en In vented V ery U nusual X -ray G uns Learn this mnemonic or your own Increasing frequency/energy Decreasing wavelength"
+    },
+    {
+      "num": 17,
+      "origNum": 17,
+      "img": "/lessons/diff/pptx/physics-3c/slide-17.webp",
+      "title": "The electromagnetic spectrum",
+      "text": "The electromagnetic spectrum All EM waves transfer energy from source to observer EM waves can take any wavelength The shorter the wavelength, the greater the frequency, the greater the energy transferred, the greater the danger You need to remember the EM spectrum in order of wavelength, frequency and energy"
+    },
+    {
+      "num": 18,
+      "origNum": 18,
+      "img": "/lessons/diff/pptx/physics-3c/slide-18.webp",
+      "title": "Wavelength and frequency",
+      "text": "Wavelength and frequency From topic 5 From topic 4 All light travels at the same speed (300,000,000 m/s) Each wavelength therefore has a particular frequency – we can calculate this (using the formula below)"
+    },
+    {
+      "num": 19,
+      "origNum": 19,
+      "img": "/lessons/diff/pptx/physics-3c/slide-19.webp",
+      "title": "Wavelength and frequency",
+      "text": "Wavelength and frequency A light wave has a velocity of 3.0 x 10 8 m/s and a wavelength of 400 nm. What is the frequency of the wave? A light wave has a velocity of 300,000 km/s and a frequency of 6.0 x 10 14 Hz. What is the wavelength of the wave?"
+    },
+    {
+      "num": 20,
+      "origNum": 20,
+      "img": "/lessons/diff/pptx/physics-3c/slide-20.webp",
+      "title": "A light wave has a velocity of 3.0 x 10 8 m/s and a wavelength of 400 nm. What is the freq",
+      "text": "A light wave has a velocity of 3.0 x 10 8 m/s and a wavelength of 400 nm. What is the frequency of the wave? v = fλ Rearranging, we get: f = v/λ f = (3.0 x 10 8 m/s)/(400 x 10 -9 m) = 7.5 x 10^14 Hz A light wave has a velocity of 3.0 x 10 8 m/s and a frequency of 6.0 x 10 14 Hz. What is the wavelength of the wave? v = fλ Rearranging, we get: λ = v/f λ = (3.0 x 10 8 m/s)/(6.0 x 10 14 Hz) = 5.0 x 10 -7 m"
+    },
+    {
+      "num": 21,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/physics-3c/slide-21.webp",
+      "title": "Q1",
+      "text": "Q1"
+    },
+    {
+      "num": 22,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/physics-3c/slide-22.webp",
+      "title": "Q1",
+      "text": "Q1"
+    },
+    {
+      "num": 23,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/physics-3c/slide-23.webp",
+      "title": "Q1",
+      "text": "Q1"
+    },
+    {
+      "num": 24,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/physics-3c/slide-24.webp",
+      "title": "Q2",
+      "text": "Q2"
+    },
+    {
+      "num": 25,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/physics-3c/slide-25.webp",
+      "title": "Q3",
+      "text": "Q3"
+    },
+    {
+      "num": 26,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/physics-3c/slide-26.webp",
+      "title": "PPTX Slide 26",
+      "text": ""
+    },
+    {
+      "num": 27,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/physics-3c/slide-27.webp",
+      "title": "3c.2 Long wavelength light",
+      "text": "3c.2 Long wavelength light"
+    },
+    {
+      "num": 28,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/physics-3c/slide-28.webp",
+      "title": "Uses of radio",
+      "text": "Uses of radio Broadcasting: Radio, TV Communication: mobile phones and Bluetooth"
+    },
+    {
+      "num": 29,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/physics-3c/slide-29.webp",
+      "title": "Uses of radio",
+      "text": "Radio waves are emitted by transmitters (e.g. towers) and detected by antennas. Benefits and drawbacks of longer wavelengths: — The less information they carry — The more they spread out + The further they can travel Short wavelength radio used for e.g. local radio-stations Longer wavelengths used for TV or even satellites communications Uses of radio"
+    },
+    {
+      "num": 30,
+      "origNum": 30,
+      "img": "/lessons/diff/pptx/physics-3c/slide-30.webp",
+      "title": "Which is which?",
+      "text": "Which is which? A B C D E F"
+    },
+    {
+      "num": 31,
+      "origNum": 31,
+      "img": "/lessons/diff/pptx/physics-3c/slide-31.webp",
+      "title": "EM waves & communication",
+      "text": "EM waves & communication Electromagnetic waves can be used to transmit information e.g. for music, speech or for mobile data/using the internet Click for live demo A EM wave transmitting a sound wave"
+    },
+    {
+      "num": 32,
+      "origNum": 32,
+      "img": "/lessons/diff/pptx/physics-3c/slide-32.webp",
+      "title": "Uses of microwaves",
+      "text": "Uses of microwaves Satellites communication Cooking food Microwaves absorbed by water molecules, heating them up Microwaves penetrate into food unlike normal ovens, cooking evenly throughout"
+    },
+    {
+      "num": 33,
+      "origNum": 33,
+      "img": "/lessons/diff/pptx/physics-3c/slide-33.webp",
+      "title": "Antennas",
+      "text": "Antennas Small metal rod that can emit and absorb EM waves Used to encode/decode the information into/out of the electromagnetic waves"
+    },
+    {
+      "num": 34,
+      "origNum": 34,
+      "img": "/lessons/diff/pptx/physics-3c/slide-34.webp",
+      "title": "Transmitting by satellite",
+      "text": "Transmitting by satellite Antenna in a circuit emits electromagnetic waves The waves transmit through air/space to satellite Satellite detects waves and re-emits them where we choose Waves received by antenna on ground 1 2 3 4 Example: transmission USA to Hawaii via satellite"
+    },
+    {
+      "num": 35,
+      "origNum": 35,
+      "img": "/lessons/diff/pptx/physics-3c/slide-35.webp",
+      "title": "Radio/microwaves & electrical circuits",
+      "text": "Radio/microwaves & electrical circuits Works both ways round: Electric currents cause EM waves to be emitted EM waves cause currents (in conductors like metal) This is how radio and microwave communication works: We wiggle electrons with a certain pattern in a circuit – a certain oscillation They emit EM waves EM waves cause distant electrons in another circuit to wiggle in the same pattern"
+    },
+    {
+      "num": 36,
+      "origNum": 36,
+      "img": "/lessons/diff/pptx/physics-3c/slide-36.webp",
+      "title": "Uses of infrared",
+      "text": "Uses of infrared Quick cooking: grills and toasters (metal wires heat up, releasing infrared waves) Thermal imaging (night vision equipment) Heating Remote controllers NOT A REAL FIRE"
+    },
+    {
+      "num": 37,
+      "origNum": 37,
+      "img": "/lessons/diff/pptx/physics-3c/slide-37.webp",
+      "title": "(Nearly) everything emits infrared",
+      "text": "(Nearly) everything emits infrared Nearly all objects emit EM waves As surface temperature increases More infrared waves emitted Greater range of wavelengths emitted – more shorter higher-energy waves PHET simulation From topic 8"
+    },
+    {
+      "num": 38,
+      "origNum": 38,
+      "img": "/lessons/diff/pptx/physics-3c/slide-38.webp",
+      "title": "Greenhouse gases & infrared",
+      "text": "Greenhouse gases & infrared In greenhouses, glass transmits most sunlight, but doesn’t let infra-red EM waves out, causing heat-up Similarly, ‘greenhouse’ gases in the atmosphere don’t let some EM waves out, causing heat-up"
+    },
+    {
+      "num": 39,
+      "origNum": 39,
+      "img": "/lessons/diff/pptx/physics-3c/slide-39.webp",
+      "title": "This graphic shows which parts of the EM spectrum are transmitted through the atmosphere",
+      "text": "This graphic shows which parts of the EM spectrum are transmitted through the atmosphere"
+    },
+    {
+      "num": 40,
+      "origNum": 40,
+      "img": "/lessons/diff/pptx/physics-3c/slide-40.webp",
+      "title": "1) a) to avoid the gamma rays being absorbed by the atmosphere b) + detect more gamma rays",
+      "text": "1) a) to avoid the gamma rays being absorbed by the atmosphere b) + detect more gamma rays - expensive to operate c) Ultraviolet, infrared, microwave 2) nanometre, micrometre, millimetre, centimetre, metre, kilometre 3) a) 100 x 10 -9 = 10 -7 m b) 1 x 10 -6 = 10 -6 m c) 10 x 10 -6 = 10 -5 m d) 1 x 10 3 = 10 3 m"
+    },
+    {
+      "num": 41,
+      "origNum": 41,
+      "img": "/lessons/diff/pptx/physics-3c/slide-41.webp",
+      "title": "4) Gamma & x-rays: 3x10 17 Hz ultravoilet : 3x10 15 Hz visible: 3x10 14 Hz infrared: 3x10 ",
+      "text": "4) Gamma & x-rays: 3x10 17 Hz ultravoilet : 3x10 15 Hz visible: 3x10 14 Hz infrared: 3x10 12 Hz microwave: 3x10 10 Hz radiowaves : 3x10 1 Hz 5) a) Some are yes. Gamma rays go up to 10nm, ultraviolet go up to 1 μ m=1000nm b) Radio waves are up 10,000 times longer than microwaves. 6) v = f x λ = (2.4 x 10 16 ) x ( 5 x 10 -9 ) = 120,000,000 m/s = 1.2 x 10 8 m/s"
+    },
+    {
+      "num": 42,
+      "origNum": 42,
+      "img": "/lessons/diff/pptx/physics-3c/slide-42.webp",
+      "title": "Why are sunsets red?",
+      "text": "Why are sunsets red? Remember prisms refract colours at different angles? All processes depend upon wavelength: reflection, refraction, transmission and absorbance. Angles vary with wavelength. E.g. At sunsets & sunrises more red is transmitted through the atmosphere"
+    },
+    {
+      "num": 43,
+      "origNum": 43,
+      "img": "/lessons/diff/pptx/physics-3c/slide-43.webp",
+      "title": "PPTX Slide 43",
+      "text": ""
+    },
+    {
+      "num": 44,
+      "origNum": 44,
+      "img": "/lessons/diff/pptx/physics-3c/slide-44.webp",
+      "title": "PPTX Slide 44",
+      "text": ""
+    },
+    {
+      "num": 45,
+      "origNum": 45,
+      "img": "/lessons/diff/pptx/physics-3c/slide-45.webp",
+      "title": "PPTX Slide 45",
+      "text": ""
+    },
+    {
+      "num": 46,
+      "origNum": 46,
+      "img": "/lessons/diff/pptx/physics-3c/slide-46.webp",
+      "title": "3c.3 Short wavelength light",
+      "text": "3c.3 Short wavelength light"
+    },
+    {
+      "num": 47,
+      "origNum": 47,
+      "img": "/lessons/diff/pptx/physics-3c/slide-47.webp",
+      "title": "Uses of visible light",
+      "text": "Uses of visible light Uses of visible light: human sight and photography Optical fibres and storing/reading information with lasers , e.g. scanning barcodes or using CDs and DVDs"
+    },
+    {
+      "num": 48,
+      "origNum": 48,
+      "img": "/lessons/diff/pptx/physics-3c/slide-48.webp",
+      "title": "Birds see ultraviolet light",
+      "text": "Birds see ultraviolet light … really we can’t replicate what they see. They see colours we cannot visualise."
+    },
+    {
+      "num": 49,
+      "origNum": 49,
+      "img": "/lessons/diff/pptx/physics-3c/slide-49.webp",
+      "title": "Bees see ultraviolet light",
+      "text": "Bees see ultraviolet light"
+    },
+    {
+      "num": 50,
+      "origNum": 50,
+      "img": "/lessons/diff/pptx/physics-3c/slide-50.webp",
+      "title": "Ultraviolet",
+      "text": "Ultraviolet A small amount of sunlight is ultraviolet (blue bit in graph) This is the most energetic sunlight and hence the most dangerous and cancerous Suncream protects against this by absorbing UV light… sunbeds emit it!"
+    },
+    {
+      "num": 51,
+      "origNum": 51,
+      "img": "/lessons/diff/pptx/physics-3c/slide-51.webp",
+      "title": "Florescence",
+      "text": "Florescence Some chemicals/molecules emit visible light when they are hit by UV light – this is florescence They sometimes continue to emit after the UV source is removed, making them glow in the dark"
+    },
+    {
+      "num": 52,
+      "origNum": 52,
+      "img": "/lessons/diff/pptx/physics-3c/slide-52.webp",
+      "title": "Ultraviolet – detecting fakes",
+      "text": "Ultraviolet – detecting fakes Many banknotes have florescent chemicals inside them. If exposed to UV light, they emit visible light (this bit: ) This is expensive and hard to fake, so can be used to identify real money."
+    },
+    {
+      "num": 53,
+      "origNum": 53,
+      "img": "/lessons/diff/pptx/physics-3c/slide-53.webp",
+      "title": "Ultraviolet – Florescent lighting",
+      "text": "Ultraviolet – Florescent lighting The gas in the tube emits UV rays when the current is switched on This UV light hits a florescent coating on the tube, which absorbs it. The florescent coating emits visible light – very efficiently!"
+    },
+    {
+      "num": 54,
+      "origNum": 54,
+      "img": "/lessons/diff/pptx/physics-3c/slide-54.webp",
+      "title": "X-rays",
+      "text": "X-rays X-rays pass through most things including soft tissues and skin, but not dense bones The light-sensitive plate detects when EM waves hit it, leaving a shadow where the bones blocked the waves"
+    },
+    {
+      "num": 55,
+      "origNum": 55,
+      "img": "/lessons/diff/pptx/physics-3c/slide-55.webp",
+      "title": "Me after a parkour accident",
+      "text": "Me after a parkour accident"
+    },
+    {
+      "num": 56,
+      "origNum": 56,
+      "img": "/lessons/diff/pptx/physics-3c/slide-56.webp",
+      "title": "X-rays",
+      "text": "X-rays X-rays can be used to examine the internal structure of many things E.g. airport security, construction and in industry"
+    },
+    {
+      "num": 57,
+      "origNum": 57,
+      "img": "/lessons/diff/pptx/physics-3c/slide-57.webp",
+      "title": "Gamma rays",
+      "text": "Gamma rays Highest energy electromagnetic waves Used to sterilise medical equipment – kills all bacterial life Used to detect and treat cancer (radiotherapy) Also used to sterilise food, killing microorganisms that would cause food to rot"
+    },
+    {
+      "num": 58,
+      "origNum": 58,
+      "img": "/lessons/diff/pptx/physics-3c/slide-58.webp",
+      "title": "PPTX Slide 58",
+      "text": ""
+    },
+    {
+      "num": 59,
+      "origNum": 59,
+      "img": "/lessons/diff/pptx/physics-3c/slide-59.webp",
+      "title": "PPTX Slide 59",
+      "text": ""
+    },
+    {
+      "num": 60,
+      "origNum": 60,
+      "img": "/lessons/diff/pptx/physics-3c/slide-60.webp",
+      "title": "PPTX Slide 60",
+      "text": ""
+    },
+    {
+      "num": 61,
+      "origNum": 61,
+      "img": "/lessons/diff/pptx/physics-3c/slide-61.webp",
+      "title": "3c.4 Dangers & precautions",
+      "text": "3c.4 Dangers & precautions What caused this?"
+    },
+    {
+      "num": 62,
+      "origNum": 62,
+      "img": "/lessons/diff/pptx/physics-3c/slide-62.webp",
+      "title": "List the EM spectrum in order of increasing energy",
+      "text": "List the EM spectrum in order of increasing energy State at least one use of each Least energy Most energy"
+    },
+    {
+      "num": 63,
+      "origNum": 63,
+      "img": "/lessons/diff/pptx/physics-3c/slide-63.webp",
+      "title": "Uses of each EM wave type",
+      "text": "Uses of each EM wave type Remember one for each"
+    },
+    {
+      "num": 64,
+      "origNum": 64,
+      "img": "/lessons/diff/pptx/physics-3c/slide-64.webp",
+      "title": "Dangers of EM waves",
+      "text": "Higher energy electromagnetic waves can cause more damage to our bodies Danger increases as wavelength gets shorter (or frequency gets higher) Gamma is the most dangerous Dangers of EM waves"
+    },
+    {
+      "num": 65,
+      "origNum": 65,
+      "img": "/lessons/diff/pptx/physics-3c/slide-65.webp",
+      "title": "Dangers of EM waves",
+      "text": "Dangers of EM waves Microwaves Internal heating and damage to organs Infrared Skin burns Ultraviolet Skin/eye damage and cancer X-ray & Gamma Ionisation of atoms causing DNA m utation and damage to cells - cancer"
+    },
+    {
+      "num": 66,
+      "origNum": 66,
+      "img": "/lessons/diff/pptx/physics-3c/slide-66.webp",
+      "title": "Infrared vs ultraviolet",
+      "text": "Infrared vs ultraviolet Infrared Skin burn (like heat burn) Ultraviolet Damage to skin cells (especially surface cells) leading to cancer"
+    },
+    {
+      "num": 67,
+      "origNum": 67,
+      "img": "/lessons/diff/pptx/physics-3c/slide-67.webp",
+      "title": "Protecting against EM waves",
+      "text": "Protecting against EM waves Too much exposure to EM waves can be harmful. In general limiting exposure is the simplest precaution. Microwaves : using shielding materials that reflect or absorb microwaves, such as the metal mesh on microwave ovens Infrared Waves : stand away from sources of infrared radiation like heaters. Ultraviolet Waves : use sunscreen that absorbs UV rays, wear sunglasses with UV filters. X-rays & Gamma Rays : use shielding such as lead or concrete if exposed regularly, e.g. doctors and nurses."
+    },
+    {
+      "num": 68,
+      "origNum": 68,
+      "img": "/lessons/diff/pptx/physics-3c/slide-68.webp",
+      "title": "PPTX Slide 68",
+      "text": ""
+    },
+    {
+      "num": 69,
+      "origNum": 69,
+      "img": "/lessons/diff/pptx/physics-3c/slide-69.webp",
+      "title": "6-marker:",
+      "text": "6-marker: Compare the differences and similarities of X-rays and Sound waves They both transfer energy from source to observer Sound waves are longitudinal Which means oscillations are parallel to direction of movement X-rays are transverse Which means oscillations are perpendicular to direction of movement X-rays are electromagnetic waves Sound waves have a longer wavelength X-rays have a greater frequency X-rays travel much faster than sound waves Sound waves pass through almost anything. X-rays are absorbed by dense things like bones"
+    },
+    {
+      "num": 70,
+      "origNum": 70,
+      "img": "/lessons/diff/pptx/physics-3c/slide-70.webp",
+      "title": "PPTX Slide 70",
+      "text": ""
+    }
+  ]
+}
