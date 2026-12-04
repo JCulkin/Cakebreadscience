@@ -46,29 +46,39 @@ section#resources{margin-top:0}
 .shead h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4.4vw,40px);line-height:1}
 .shead p{color:var(--muted);font-size:15px}
 .new{display:inline-block;background:var(--green2);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:1px 6px;vertical-align:2px;margin-left:6px}
-/* featured games */
-.feature{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:900px){.feature{grid-template-columns:1fr}}
-.fcard{display:flex;flex-direction:column;background:var(--paper);border:2px solid var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
-.fcard:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--ink)}
-.fcard .art{height:118px;background:var(--c);position:relative;overflow:hidden;color:#fff}
-.fcard .art .bg-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;pointer-events:none;transition:transform .2s ease}
-.fcard:hover .art .bg-art{transform:scale(1.03)}
-.fcard .art .kicker{position:absolute;left:16px;top:12px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.92;z-index:2}
-.fcard .art h3{position:absolute;left:16px;bottom:12px;font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:34px;line-height:.95;z-index:2}
-.fcard .body{padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
-.fcard .body p{font-size:15px;color:#333}
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
-.tags span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;background:var(--soft);border:1px solid var(--line)}
-/* subject columns */
-.subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
-@media(max-width:980px){.subjects{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.subjects{grid-template-columns:1fr}}
-.subj{background:var(--paper);border:2px solid var(--ink);border-top:8px solid var(--k)}
-.subj h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:22px;padding:10px 14px 4px;color:var(--k)}
-.subj a{display:flex;align-items:center;gap:9px;padding:8px 14px;text-decoration:none;font-weight:600;border-top:1px solid var(--line)}
-.subj a:hover{background:var(--soft)}
-.subj a .ic{width:18px;height:18px;flex:none;display:block}
+/* Square moving Science Interactives gallery */
+.shead-acts{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ig-arr{width:32px;height:32px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:900 18px/1 Barlow,Arial,sans-serif;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .12s}
+.ig-arr:hover{background:#facc15}
+.ig-all{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border:2px solid var(--ink);background:#facc15;color:#111;box-shadow:0 3px 0 var(--ink);font:900 16px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.4px;text-decoration:none;border-radius:4px;white-space:nowrap}
+.ig-all:hover{background:#fde047}
+.ig-shell{position:relative;margin:0 -6px;padding:4px 6px 10px}
+.ig-shell::before,.ig-shell::after{content:'';position:absolute;top:0;bottom:0;width:34px;z-index:4;pointer-events:none}
+.ig-shell::before{left:0;background:linear-gradient(90deg,var(--cream),rgba(238,234,224,0))}
+.ig-shell::after{right:0;background:linear-gradient(270deg,var(--cream),rgba(238,234,224,0))}
+.ig-rail{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 8px 8px}
+.ig-rail::-webkit-scrollbar{display:none}
+.ig-sq{flex:0 0 248px;width:248px;height:248px;display:flex;flex-direction:column;background:var(--paper);border:2.5px solid var(--ink);border-radius:8px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .16s ease,box-shadow .16s ease}
+.ig-sq:hover{transform:translateY(-4px);box-shadow:0 8px 0 var(--ink)}
+.ig-scene{position:relative;height:156px;background:var(--bg,#14261c);border-bottom:2px solid var(--ink);overflow:hidden;flex:none}
+.ig-scene svg{width:100%;height:100%;display:block}
+.ig-pill{position:absolute;left:9px;top:9px;z-index:2;font:900 11px/1 'Barlow Condensed',sans-serif;letter-spacing:1.1px;text-transform:uppercase;padding:3px 7px;border-radius:3px;background:rgba(17,17,17,.82);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.ig-pill.nw{background:#16a34a;border-color:#86efac;color:#fff}
+.ig-info{padding:9px 12px 10px;display:flex;flex-direction:column;justify-content:center;flex:1;background:#fff}
+.ig-info h3{font:900 21px/1.02 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.2px}
+.ig-info p{font-size:12.5px;color:#4a4a4a;line-height:1.3;margin-top:3px}
+@keyframes ig-spin{to{transform:rotate(360deg)}}
+@keyframes ig-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes ig-pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes ig-wave{0%{transform:translateX(0)}100%{transform:translateX(-48px)}}
+@keyframes ig-drop{0%{transform:translateY(-14px);opacity:.2}20%{opacity:1}80%{opacity:1}100%{transform:translateY(14px);opacity:.2}}
+.ig-spin{transform-box:fill-box;transform-origin:center;animation:ig-spin 14s linear infinite}
+.ig-spin-s{transform-box:fill-box;transform-origin:center;animation:ig-spin 22s linear infinite reverse}
+.ig-float{animation:ig-float 3.4s ease-in-out infinite}
+.ig-pulse{transform-box:fill-box;transform-origin:center;animation:ig-pulse 2.8s ease-in-out infinite}
+.ig-wave{animation:ig-wave 3.6s linear infinite}
+.ig-drop{animation:ig-drop 4.2s linear infinite}
+@media(prefers-reduced-motion:reduce){.ig-spin,.ig-spin-s,.ig-float,.ig-pulse,.ig-wave,.ig-drop{animation:none}}
 /* resources (L-06: 44x44 ink-and-colour stamps + Whisper 22% right-edge UI peek) */
 .res{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:900px){.res{grid-template-columns:repeat(2,1fr)}}
@@ -192,48 +202,198 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
     </div>
   </section>
 
-  <!-- ===== INTERACTIVES ===== -->
+  <!-- ===== INTERACTIVES (Square moving Science gallery) ===== -->
   <section id="interactives">
-    <div class="shead"><h2>Interactives</h2><p>Games and simulations. The new ones work solo or as a team game on the board.</p></div>
-
-    <div class="feature">
-      <a class="fcard" href="interactive/elements-game/" style="--c:#8c0013">
-        <div class="art"><img class="bg-art" src="img/icons/feat-elements.svg" alt=""><span class="kicker">Chemistry · New</span><h3>Elements<br>1–20</h3></div>
-        <div class="body"><p>Symbols, atomic numbers, groups and periods, metals and non-metals, then shells, configurations and ions. Over 900 questions, plus a clickable Explore table.</p>
-          <div class="tags"><span>Solo</span><span>Team</span><span>High scores</span></div></div></a>
-      <a class="fcard" href="interactive/cell-game/" style="--c:#2e7d32">
-        <div class="art"><img class="bg-art" src="img/icons/feat-cell.svg" alt=""><span class="kicker">Biology · New</span><h3>What The<br>Cell</h3></div>
-        <div class="body"><p>Animal, plant, fungus or bacterium? Recognise cells from diagrams and real microscope photos, then name their parts. Nine kinds of round, Normal or Hard.</p>
-          <div class="tags"><span>Solo</span><span>Team</span><span>Gallery</span></div></div></a>
-      <a class="fcard" href="interactive/typing-game/" style="--c:#c2185b">
-        <div class="art"><img class="bg-art" src="img/icons/feat-typing.svg" alt=""><span class="kicker">All sciences · v2</span><h3>Type Fast<br>or Perish</h3></div>
-        <div class="body"><p>Type reviewed IGCSE examiner key words, spelt properly, against the clock. Watch out for the existential teapot. Hard mode rains words from the sky.</p>
-          <div class="tags"><span>Spelling</span><span>2 modes</span><span>High scores</span></div></div></a>
+    <div class="shead">
+      <h2>Interactives</h2>
+      <p>Live science labs, 3D models and solo/team games.</p>
+      <div class="shead-acts">
+        <button type="button" class="ig-arr" id="igPrev" aria-label="Scroll gallery left">‹</button>
+        <button type="button" class="ig-arr" id="igNext" aria-label="Scroll gallery right">›</button>
+        <a class="ig-all" href="/interactive/">All Interactives →</a>
+      </div>
     </div>
 
-    <div class="subjects">
-      <div class="subj" style="--k:var(--bio)"><h3>Biology</h3>
-        <a href="interactive/cell-game/"><img class="ic" src="img/icons/game-cell.svg" alt="">What The Cell</a>
-        <a href="interactive/living-cell/"><img class="ic" src="img/icons/game-living-cell.svg" alt="">Living Cell Explorer<span class="new">New</span></a>
-        <a href="interactive/respiration-lab/"><img class="ic" src="img/icons/game-respiration.svg" alt="">Respiration Lab<span class="new">New</span></a>
-        <a href="interactive/organisms/game.html"><img class="ic" src="img/icons/game-organisms.svg" alt="">Organisms Game</a>
-        <a href="interactive/genetics-game/index.html"><img class="ic" src="img/icons/game-genetics.svg" alt="">Genetics Simulator</a>
-        <a href="interactive/food-webs/index.html"><img class="ic" src="img/icons/game-foodweb.svg" alt="">Food Webs</a>
-        <a href="interactive/ecological-pyramids/index.html"><img class="ic" src="img/icons/game-pyramids.svg" alt="">Ecological Pyramids</a></div>
-      <div class="subj" style="--k:var(--chem)"><h3>Chemistry</h3>
-        <a href="interactive/elements-game/"><img class="ic" src="img/icons/game-elements.svg" alt="">Elements 1–20</a>
-        <a href="interactive/carbon-allotropes/"><img class="ic" src="img/icons/game-carbon.svg" alt="">3D Carbon Allotropes</a>
-        <a href="interactive/chemical-tests/index.html"><img class="ic" src="img/icons/game-tests.svg" alt="">Chemical Tests</a>
-        <a href="interactive/halogen_lab_10.html"><img class="ic" src="img/icons/game-halogens.svg" alt="">Halogens Lab</a></div>
-      <div class="subj" style="--k:var(--phys)"><h3>Physics</h3>
-        <a href="interactive/physics-equations/"><img class="ic" src="img/icons/game-equations.svg" alt="">Physics Equations Trainer</a>
-        <a href="interactive/solar-system/"><img class="ic" src="img/icons/game-solar.svg" alt="">3D Solar System</a>
-        <a href="interactive/star-lifecycle/"><img class="ic" src="img/icons/game-stars.svg" alt="">Star Life-Cycle Lab</a>
-        <a href="interactive/waves/"><img class="ic" src="img/icons/game-waves.svg" alt="">Transverse &amp; Longitudinal Waves</a></div>
-      <div class="subj" style="--k:var(--maths)"><h3>Maths</h3>
-        <a href="interactive/angle-rules/index.html"><img class="ic" src="img/icons/game-angles.svg" alt="">Angle Rules</a>
-        <a href="interactive/triangle-solver_3.html"><img class="ic" src="img/icons/game-triangles.svg" alt="">Triangle Solver</a>
-        <a href="interactive/quadrilaterals/index.html"><img class="ic" src="img/icons/game-quads.svg" alt="">Quadrilaterals</a></div>
+    <div class="ig-shell">
+      <div class="ig-rail" id="igRail" aria-label="Featured science interactives gallery">
+        <a class="ig-sq" href="interactive/living-cell/">
+          <span class="ig-scene" style="--bg:radial-gradient(circle at 50% 45%,#1d4d2f,#0e2417)">
+            <span class="ig-pill nw">Biology · New</span>
+            <svg viewBox="0 0 248 156" fill="none" aria-hidden="true">
+              <rect x="34" y="20" width="180" height="116" rx="28" fill="rgba(74,222,128,.14)" stroke="#86efac" stroke-width="3.5"/>
+              <rect x="44" y="30" width="160" height="96" rx="20" fill="rgba(22,101,52,.42)" stroke="#bbf7d0" stroke-width="1.6"/>
+              <rect x="116" y="42" width="74" height="58" rx="16" fill="rgba(125,211,252,.22)" stroke="#7dd3fc" stroke-width="2" class="ig-pulse"/>
+              <circle cx="80" cy="68" r="22" fill="rgba(216,180,254,.38)" stroke="#e9d5ff" stroke-width="2.2"/>
+              <circle cx="80" cy="68" r="8" fill="#f3e8ff"/>
+              <ellipse cx="86" cy="106" rx="15" ry="7.5" fill="#fb923c" fill-opacity=".55" stroke="#fed7aa" stroke-width="1.8" class="ig-float"/>
+              <ellipse cx="144" cy="112" rx="12" ry="6" fill="#4ade80" class="ig-float"/>
+              <ellipse cx="182" cy="108" rx="10" ry="5.5" fill="#4ade80"/>
+              <circle cx="62" cy="96" r="3" fill="#fde047" class="ig-float"/>
+              <circle cx="106" cy="46" r="2.5" fill="#7dd3fc" class="ig-float"/>
+              <text x="196" y="146" text-anchor="end" fill="#86efac" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">40 µm</text>
+            </svg>
+          </span>
+          <span class="ig-info"><h3>Living Cell Explorer</h3><p>Zoomable 4-kingdom moving cell model with organelle scale bar.</p></span>
+        </a>
+
+        <a class="ig-sq" href="interactive/respiration-lab/">
+          <span class="ig-scene" style="--bg:radial-gradient(circle at 50% 50%,#3b1c26,#170c12)">
+            <span class="ig-pill nw">Biology · New</span>
+            <svg viewBox="0 0 248 156" fill="none" aria-hidden="true">
+              <ellipse cx="124" cy="82" rx="82" ry="44" fill="rgba(251,146,60,.2)" stroke="#fdba74" stroke-width="3"/>
+              <path d="M56 82c12-22 24 22 36 0s24 22 36 0 24 22 36 0 20 14 28 0" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
+              <g class="ig-float">
+                <circle cx="48" cy="48" r="10" fill="#38bdf8" fill-opacity=".3" stroke="#7dd3fc" stroke-width="1.8"/>
+                <text x="48" y="51" text-anchor="middle" fill="#e0f2fe" font-family="Barlow,sans-serif" font-weight="800" font-size="9">O₂</text>
+              </g>
+              <g class="ig-pulse">
+                <polygon points="188,30 194,44 209,46 198,55 201,70 188,62 175,70 178,55 167,46 182,44" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
+                <text x="188" y="56" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="11">32 ATP</text>
+              </g>
+              <text x="124" y="142" text-anchor="middle" fill="#fed7aa" font-family="Barlow,sans-serif" font-size="10.5" font-weight="700">Aerobic · Anaerobic · Yeast</text>
+            </svg>
+          </span>
+          <span class="ig-info"><h3>Respiration Lab</h3><p>Atom-conserving aerobic &amp; anaerobic respiration simulator.</p></span>
+        </a>
+
+        <a class="ig-sq" href="interactive/elements-game/">
+          <span class="ig-scene" style="--bg:radial-gradient(circle at 60% 45%,#7f1d1d,#2b0a0d)">
+            <span class="ig-pill">Chemistry · Solo &amp; Team</span>
+            <svg viewBox="0 0 248 156" fill="none" aria-hidden="true">
+              <g transform="translate(26,42) rotate(-6)">
+                <rect width="58" height="68" rx="6" fill="rgba(255,255,255,.14)" stroke="#fda4af" stroke-width="2.2"/>
+                <text x="9" y="17" fill="#fde047" font-family="Barlow,sans-serif" font-weight="800" font-size="11">11</text>
+                <text x="29" y="45" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="30">Na</text>
+                <text x="29" y="60" text-anchor="middle" fill="#fecdd3" font-family="Barlow,sans-serif" font-weight="700" font-size="9.5">2, 8, 1</text>
+              </g>
+              <g transform="translate(158,82)">
+                <circle r="46" stroke="rgba(255,255,255,.22)" stroke-width="1.6" stroke-dasharray="3 3"/>
+                <circle r="30" stroke="rgba(255,255,255,.42)" stroke-width="1.8"/>
+                <circle r="14" stroke="rgba(255,255,255,.6)" stroke-width="1.8"/>
+                <circle r="6" fill="#fde047"/>
+                <g class="ig-spin"><circle cx="0" cy="-14" r="3.2" fill="#fff"/><circle cx="0" cy="14" r="3.2" fill="#fff"/><circle cx="30" cy="0" r="3.2" fill="#fff"/><circle cx="-30" cy="0" r="3.2" fill="#fff"/><circle cx="0" cy="-30" r="3.2" fill="#fff"/><circle cx="0" cy="30" r="3.2" fill="#fff"/></g>
+                <g class="ig-spin-s"><circle cx="32.5" cy="-32.5" r="4.2" fill="#4ade80"/></g>
+              </g>
+            </svg>
+          </span>
+          <span class="ig-info"><h3>Elements 1–20</h3><p>Symbols, shells, ions &amp; groups — 900+ solo or board questions.</p></span>
+        </a>
+
+        <a class="ig-sq" href="interactive/carbon-allotropes/">
+          <span class="ig-scene" style="--bg:radial-gradient(circle at 50% 45%,#1e293b,#0f172a)">
+            <span class="ig-pill">Chemistry · 3D</span>
+            <svg viewBox="0 0 248 156" fill="none" aria-hidden="true">
+              <g stroke="#94a3b8" stroke-width="2.2" class="ig-float">
+                <line x1="82" y1="78" x2="54" y2="48"/><line x1="82" y1="78" x2="112" y2="54"/>
+                <line x1="82" y1="78" x2="62" y2="114"/><line x1="82" y1="78" x2="108" y2="112"/>
+                <circle cx="82" cy="78" r="9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+                <circle cx="54" cy="48" r="6.5" fill="#e2e8f0"/><circle cx="112" cy="54" r="6.5" fill="#e2e8f0"/>
+                <circle cx="62" cy="114" r="6.5" fill="#e2e8f0"/><circle cx="108" cy="112" r="6.5" fill="#e2e8f0"/>
+              </g>
+              <g transform="translate(136,44)">
+                <polygon points="24,14 48,2 72,14 48,26" fill="rgba(148,163,184,.22)" stroke="#cbd5e1" stroke-width="1.8"/>
+                <polygon points="24,52 48,40 72,52 48,64" fill="rgba(148,163,184,.22)" stroke="#cbd5e1" stroke-width="1.8"/>
+                <line x1="48" y1="26" x2="48" y2="40" stroke="#facc15" stroke-width="1.8" stroke-dasharray="3 3"/>
+                <circle cx="34" cy="34" r="3.5" fill="#facc15" class="ig-pulse"/>
+                <circle cx="64" cy="34" r="3.5" fill="#facc15" class="ig-pulse"/>
+              </g>
+              <text x="124" y="142" text-anchor="middle" fill="#cbd5e1" font-family="Barlow,sans-serif" font-size="10.5" font-weight="700">Diamond · Graphite · C₆₀</text>
+            </svg>
+          </span>
+          <span class="ig-info"><h3>3D Carbon Allotropes</h3><p>Spin diamond, sliding graphite layers &amp; 60-atom C₆₀ fullerene.</p></span>
+        </a>
+
+        <a class="ig-sq" href="interactive/star-lifecycle/">
+          <span class="ig-scene" style="--bg:radial-gradient(circle at 40% 50%,#1e1b4b,#09090b)">
+            <span class="ig-pill nw">Physics · New</span>
+            <svg viewBox="0 0 248 156" fill="none" aria-hidden="true">
+              <circle cx="34" cy="40" r="1.5" fill="#fff"/><circle cx="90" cy="30" r="1.2" fill="#fde047"/><circle cx="212" cy="36" r="1.6" fill="#7dd3fc"/><circle cx="176" cy="126" r="1.3" fill="#fff"/>
+              <path d="M36 96 Q120 42 206 86" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="4 4"/>
+              <circle cx="48" cy="92" r="14" fill="rgba(168,85,247,.38)" stroke="#d8b4fe" stroke-width="1.6"/>
+              <circle cx="106" cy="70" r="16" fill="#facc15" class="ig-pulse"/>
+              <circle cx="168" cy="74" r="24" fill="#ea580c" fill-opacity=".85" stroke="#fdba74" stroke-width="2.2" class="ig-pulse"/>
+              <circle cx="212" cy="92" r="6" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+              <text x="124" y="142" text-anchor="middle" fill="#fde68a" font-family="Barlow,sans-serif" font-size="10.5" font-weight="700">0.5 M☉ → 25 M☉ Evolution</text>
+            </svg>
+          </span>
+          <span class="ig-info"><h3>Star Life-Cycle Lab</h3><p>Slide stellar mass &amp; age from nebula to white dwarf or black hole.</p></span>
+        </a>
+
+        <a class="ig-sq" href="interactive/cell-game/">
+          <span class="ig-scene" style="--bg:radial-gradient(circle at 50% 45%,#14532d,#091f13)">
+            <span class="ig-pill">Biology · Solo &amp; Team</span>
+            <svg viewBox="0 0 248 156" fill="none" aria-hidden="true">
+              <ellipse cx="124" cy="82" rx="76" ry="48" fill="rgba(134,239,172,.18)" stroke="#4ade80" stroke-width="3"/>
+              <circle cx="100" cy="76" r="18" fill="rgba(192,132,252,.45)" stroke="#e9d5ff" stroke-width="2.2"/>
+              <circle cx="100" cy="76" r="6" fill="#fff"/>
+              <ellipse cx="152" cy="68" rx="14" ry="7" fill="#fb923c" stroke="#fed7aa" stroke-width="1.6"/>
+              <ellipse cx="144" cy="102" rx="12" ry="6" fill="#4ade80"/>
+              <g class="ig-pulse">
+                <line x1="114" y1="64" x2="156" y2="38" stroke="#facc15" stroke-width="2"/>
+                <rect x="154" y="25" width="68" height="20" rx="4" fill="#facc15"/>
+                <text x="188" y="39" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="12">NUCLEUS?</text>
+              </g>
+            </svg>
+          </span>
+          <span class="ig-info"><h3>What The Cell</h3><p>Identify cells &amp; organelles from diagrams and real micrographs.</p></span>
+        </a>
+
+        <a class="ig-sq" href="interactive/solar-system/">
+          <span class="ig-scene" style="--bg:radial-gradient(circle at 50% 50%,#172554,#050814)">
+            <span class="ig-pill">Physics · 3D</span>
+            <svg viewBox="0 0 248 156" fill="none" aria-hidden="true">
+              <ellipse cx="124" cy="82" rx="34" ry="18" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+              <ellipse cx="124" cy="82" rx="60" ry="31" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+              <ellipse cx="124" cy="82" rx="90" ry="46" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+              <circle cx="124" cy="82" r="16" fill="#facc15" class="ig-pulse"/>
+              <g class="ig-spin"><circle cx="158" cy="82" r="4.5" fill="#fb923c"/></g>
+              <g class="ig-spin-s"><circle cx="72" cy="64" r="6" fill="#38bdf8"/><circle cx="204" cy="96" r="8" fill="#eab308"/><ellipse cx="204" cy="96" rx="14" ry="4" transform="rotate(-18 204 96)" stroke="#fde68a" stroke-width="1.6"/></g>
+            </svg>
+          </span>
+          <span class="ig-info"><h3>3D Solar System</h3><p>Explore orbits, moons, comets and gravity in interactive 3D.</p></span>
+        </a>
+
+        <a class="ig-sq" href="interactive/waves/">
+          <span class="ig-scene" style="--bg:radial-gradient(circle at 50% 50%,#451a03,#170a02)">
+            <span class="ig-pill">Physics · Lab</span>
+            <svg viewBox="0 0 248 156" fill="none" aria-hidden="true">
+              <line x1="16" y1="68" x2="232" y2="68" stroke="rgba(255,255,255,.22)" stroke-dasharray="4 4" stroke-width="1.4"/>
+              <g class="ig-wave">
+                <path d="M-24 68 Q-12 30 0 68 T24 68 T48 68 T72 68 T96 68 T120 68 T144 68 T168 68 T192 68 T216 68 T240 68 T264 68 T288 68" stroke="#fbbf24" stroke-width="3.5" fill="none"/>
+              </g>
+              <g stroke="#38bdf8" stroke-width="2" opacity=".8">
+                <line x1="34" y1="112" x2="34" y2="132"/><line x1="42" y1="112" x2="42" y2="132"/><line x1="50" y1="112" x2="50" y2="132"/>
+                <line x1="74" y1="112" x2="74" y2="132"/><line x1="98" y1="112" x2="98" y2="132"/>
+                <line x1="124" y1="112" x2="124" y2="132"/><line x1="131" y1="112" x2="131" y2="132"/><line x1="138" y1="112" x2="138" y2="132"/>
+                <line x1="164" y1="112" x2="164" y2="132"/><line x1="190" y1="112" x2="190" y2="132"/>
+                <line x1="214" y1="112" x2="214" y2="132"/><line x1="221" y1="112" x2="221" y2="132"/>
+              </g>
+            </svg>
+          </span>
+          <span class="ig-info"><h3>Transverse &amp; Longitudinal</h3><p>Adjust frequency, amplitude &amp; wave speed in real time.</p></span>
+        </a>
+
+        <a class="ig-sq" href="interactive/typing-game/">
+          <span class="ig-scene" style="--bg:radial-gradient(circle at 50% 45%,#831843,#260816)">
+            <span class="ig-pill">All Sciences · v2</span>
+            <svg viewBox="0 0 248 156" fill="none" aria-hidden="true">
+              <g font-family="ui-monospace,Consolas,monospace" font-weight="800" class="ig-drop">
+                <rect x="28" y="34" width="96" height="24" rx="5" fill="rgba(0,0,0,.45)" stroke="#fbcfe8" stroke-width="1.6"/>
+                <text x="76" y="50" text-anchor="middle" fill="#fde047" font-size="12">OSMOSIS</text>
+              </g>
+              <g font-family="ui-monospace,Consolas,monospace" font-weight="800">
+                <rect x="116" y="72" width="110" height="24" rx="5" fill="rgba(0,0,0,.55)" stroke="#4ade80" stroke-width="1.8"/>
+                <text x="171" y="88" text-anchor="middle" fill="#4ade80" font-size="11.5">CATALYST ✓</text>
+              </g>
+              <g font-family="ui-monospace,Consolas,monospace" font-weight="800" class="ig-float">
+                <rect x="34" y="108" width="116" height="24" rx="5" fill="rgba(0,0,0,.45)" stroke="#fda4af" stroke-width="1.6"/>
+                <text x="92" y="124" text-anchor="middle" fill="#fff" font-size="11.5">EXOTHERMIC</text>
+              </g>
+            </svg>
+          </span>
+          <span class="ig-info"><h3>Type Fast or Perish</h3><p>Spell examiner key words against the clock — beware the teapot.</p></span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -275,5 +435,49 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
 })();
 </script>
 
+<script>
+(function () {
+  var rail = document.getElementById('igRail');
+  if (!rail) return;
+  var prev = document.getElementById('igPrev'), next = document.getElementById('igNext');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused = false, touchTimer = null, last = 0, speed = 26;
+  var origCount = rail.children.length;
+  if (!reduce && origCount > 3) {
+    for (var i = 0; i < origCount; i++) {
+      var cl = rail.children[i].cloneNode(true);
+      cl.setAttribute('aria-hidden', 'true');
+      cl.setAttribute('tabindex', '-1');
+      rail.appendChild(cl);
+    }
+  }
+  function halfWidth() { return rail.scrollWidth / 2; }
+  function step(ts) {
+    if (!last) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000);
+    last = ts;
+    if (!paused && !reduce) {
+      rail.scrollLeft += speed * dt;
+      var hw = halfWidth();
+      if (hw > 0 && rail.scrollLeft >= hw) rail.scrollLeft -= hw;
+    }
+    requestAnimationFrame(step);
+  }
+  if (!reduce) requestAnimationFrame(step);
+  rail.addEventListener('mouseenter', function () { paused = true; });
+  rail.addEventListener('mouseleave', function () { paused = false; });
+  rail.addEventListener('focusin', function () { paused = true; });
+  rail.addEventListener('focusout', function () { paused = false; });
+  rail.addEventListener('touchstart', function () { paused = true; clearTimeout(touchTimer); }, { passive: true });
+  rail.addEventListener('touchend', function () { clearTimeout(touchTimer); touchTimer = setTimeout(function () { paused = false; }, 2200); }, { passive: true });
+  function nudge(dir) {
+    paused = true; clearTimeout(touchTimer);
+    rail.scrollBy({ left: dir * 268, behavior: 'smooth' });
+    touchTimer = setTimeout(function () { paused = false; }, 2400);
+  }
+  if (prev) prev.onclick = function () { nudge(-1); };
+  if (next) next.onclick = function () { nudge(1); };
+})();
+</script>
 </body>
 </html>
