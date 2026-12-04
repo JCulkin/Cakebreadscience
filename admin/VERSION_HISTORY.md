@@ -5,7 +5,7 @@
 ## [Unreleased]
 
 #### Added
-- **Print / save PDF on every worksheet, mark scheme and topic booklet (`printables/worksheets/sheet-links.js`, `printables/worksheets/science.html`, hand-edited HTML):** a clear outlined **Print / save PDF** button now sits in the screen-only bar of all science worksheets, mark schemes and topic booklets (replacing the booklets' small "Print" text link; hidden on paper, sheet HTML untouched so review fingerprints stay the same), and every row on `/printables/worksheets/science.html` has a **Print** link that opens the sheet with `?print=1` straight into the browser print dialog, plus a one-line note that "Save as PDF" downloads it
+- **Print and Save PDF buttons in the top bar of every worksheet, mark scheme and topic booklet (`printables/worksheets/sheet-links.js`):** two buttons, **Print** and **Save PDF**, now sit in the dark Cakebread Science bar at the top of all science worksheets, mark schemes and topic booklets (Save PDF opens the print dialog with a short "choose Save as PDF" prompt); replaces the booklets' small "Print" text link, hidden on paper, and the sheet HTML is untouched so review fingerprints stay the same. The worksheets list page is unchanged (no print icons)
 
 ---
 
