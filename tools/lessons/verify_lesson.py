@@ -36,6 +36,147 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SUBJ_PREFIX = {"biology": "B", "chemistry": "C", "physics": "P"}
+_SPEC_COURSE_CACHE = None
+
+_NODE_SPEC_LOADER = r"""
+const fs = require('fs');
+const vm = require('vm');
+const root = process.argv[1];
+const loc = { pathname: '/admin/', search: '' };
+const ctx = {
+  window: { location: loc, QE_PASSIVE: true },
+  location: loc,
+  localStorage: { getItem: () => null, setItem: () => {} },
+  sessionStorage: { getItem: () => null, setItem: () => {} },
+  document: {
+    documentElement: { classList: { toggle: () => {}, add: () => {}, remove: () => {} } },
+    addEventListener: () => {},
+    querySelectorAll: () => []
+  }
+};
+ctx.self = ctx.window;
+vm.runInNewContext(fs.readFileSync(root + '/js/spec.js', 'utf8') + '\nthis.SPEC = SPEC;', ctx);
+vm.runInNewContext(fs.readFileSync(root + '/js/course.js', 'utf8'), ctx);
+const sa = ctx.window.CBSCourse.SA;
+const saText = ctx.window.CBSCourse.SA_TEXT || {};
+const valid = [];
+const subtopics = {};
+for (const s of ctx.SPEC) {
+  const subj = s.name.toLowerCase();
+  const pref = s.name[0].toUpperCase();
+  for (const t of s.topics) {
+    for (const sub of t.subs) {
+      const code = `${t.n}${sub.l}`;
+      const pts = sub.points.map(pt => {
+        const fid = pref + pt.id;
+        valid.push(fid);
+        return {
+          id: pt.id,
+          full_id: fid,
+          in_sa: sa.has(fid),
+          narrowed: Object.prototype.hasOwnProperty.call(saText, fid),
+          text: pt.text || '',
+          sa_text: saText[fid] || ''
+        };
+      });
+      subtopics[`${subj}/${code}`] = {
+        subj,
+        code,
+        full_code: pref + code,
+        title: sub.name || '',
+        points: pts,
+        all_da: pts.length > 0 && pts.every(p => !p.in_sa)
+      };
+    }
+  }
+}
+process.stdout.write(JSON.stringify({
+  valid_points: valid,
+  sa_points: Array.from(sa),
+  sa_narrowed: Object.keys(saText),
+  subtopics
+}));
+"""
+
+
+def load_spec_and_course() -> dict:
+    global _SPEC_COURSE_CACHE
+    if _SPEC_COURSE_CACHE is None:
+        out = subprocess.check_output(
+            ["node", "-e", _NODE_SPEC_LOADER, str(ROOT)],
+            text=True,
+            encoding="utf-8",
+        )
+        _SPEC_COURSE_CACHE = json.loads(out)
+    return _SPEC_COURSE_CACHE
+
+
+def expand_spec_refs(subj: str, text: str) -> list[str]:
+    """Expand spec numbers/ranges (e.g. '3.16, 3.18-3.19', 'C2.39') into full IDs."""
+    default_pref = SUBJ_PREFIX.get(subj, "")
+    clean = re.sub(r"<[^>]+>", " ", text)
+    out = []
+    for m in re.finditer(
+        r"(?<![A-Za-z0-9.])([BCP])?(\d+)\.(\d+)(?:\s*[–-]\s*(?:([BCP])?(\d+)\.)?(\d+))?(?![0-9])",
+        clean,
+    ):
+        pref = m.group(1) or default_pref
+        u1, n1 = int(m.group(2)), int(m.group(3))
+        if m.group(6) is not None:
+            u2 = int(m.group(5)) if m.group(5) is not None else u1
+            n2 = int(m.group(6))
+            if u2 == u1 and n2 >= n1 and (n2 - n1) <= 40:
+                for n in range(n1, n2 + 1):
+                    out.append(f"{pref}{u1}.{n}")
+            else:
+                out.append(f"{pref}{u1}.{n1}")
+                out.append(f"{(m.group(4) or pref)}{u2}.{n2}")
+        else:
+            out.append(f"{pref}{u1}.{n1}")
+    return out
+
+
+def print_spec_preflight(subj: str, code: str) -> int:
+    sc = load_spec_and_course()
+    key = f"{subj}/{code}"
+    sub = sc["subtopics"].get(key)
+    if not sub:
+        print(f"ERROR: Topic '{key}' not found in /js/spec.js")
+        return 1
+    pts = sub["points"]
+    sa_pure = [p for p in pts if p["in_sa"] and not p["narrowed"]]
+    sa_nar = [p for p in pts if p["in_sa"] and p["narrowed"]]
+    da_only = [p for p in pts if not p["in_sa"]]
+    print(f"=== 4SD0 / 4SS0 Spec Pre-Flight: {key} ({sub['full_code']}) — {sub['title']} ===")
+    if sub["all_da"]:
+        print("SCOPE: 100% DOUBLE AWARD ONLY (tag core steps .da-only, slides <i class='stag da'>, #qsrc .q data-da='1')")
+    elif not da_only and not sa_nar:
+        print(f"SCOPE: 100% SA + DA ({len(sa_pure)} points, zero DA-only exclusions)")
+    else:
+        print(f"SCOPE: MIXED — {len(sa_pure)} pure SA+DA, {len(sa_nar)} narrowed SA, {len(da_only)} DA-only")
+    print()
+    # Detect omitted numeric gaps within each unit
+    by_unit = {}
+    for p in pts:
+        u, n = map(int, p["id"].split("."))
+        by_unit.setdefault(u, []).append(n)
+        tag = "DA ONLY" if not p["in_sa"] else ("SA NARROWED" if p["narrowed"] else "SA + DA")
+        print(f"  [{tag:11s}] {p['full_id']}: {p['text']}")
+        if p["narrowed"]:
+            st = p["sa_text"].get("text", p["sa_text"]) if isinstance(p["sa_text"], dict) else p["sa_text"]
+            print(f"               SA wording: {st}")
+    gaps = []
+    pref = SUBJ_PREFIX.get(subj, "")
+    for u, nums in sorted(by_unit.items()):
+        for n in range(min(nums), max(nums) + 1):
+            if n not in nums:
+                gaps.append(f"{pref}{u}.{n}")
+    print()
+    if gaps:
+        print(f"OMITTED NUMBERS IN RANGE (NOT in 4SD0 spec.js -> Beyond IGCSE, NEVER DA-only): {', '.join(gaps)}")
+    print("RULE: Any point omitted from /js/spec.js (4PH1/4CH1/4BI1 Separate Science) MUST be tagged")
+    print("      'Beyond IGCSE' (<i class=\"stag beyond\"> / <details class=\"beyond-block\">), NEVER 'DA-only'.")
+    return 0
 
 
 def find_browser():
@@ -50,22 +191,6 @@ def find_browser():
         if c and Path(c).exists():
             return str(c)
     return None
-
-
-def parse_spec_range(subj: str, spec_str: str) -> set[str]:
-    pref = SUBJ_PREFIX.get(subj, "")
-    out = set()
-    for part in re.split(r"[,;\s]+", spec_str.strip()):
-        if not part:
-            continue
-        m = re.match(r"^(\d+)\.(\d+)[–-](\d+)\.(\d+)$", part)
-        if m and m.group(1) == m.group(3):
-            u = m.group(1)
-            for n in range(int(m.group(2)), int(m.group(4)) + 1):
-                out.add(f"{pref}{u}.{n}")
-        elif re.match(r"^\d+\.\d+$", part):
-            out.add(f"{pref}{part}")
-    return out
 
 
 def static_audit(subj: str, code: str) -> list[str]:
@@ -135,24 +260,69 @@ def static_audit(subj: str, code: str) -> list[str]:
                 if len(shared) > 2:
                     issues.append(f"[index.html] Shares {len(shared)} identical img/* files with {subj}/{sib.name} Notes: {sorted(shared)}")
 
-    # 5. Catalog interactive coverage check
-    lessons_meta = json.loads((ROOT / "lessons/lessons.json").read_text(encoding="utf-8"))
-    spec_str = ""
-    def find_topic(o):
-        nonlocal spec_str
-        if isinstance(o, dict):
-            if o.get("code") == code and "spec" in o:
-                spec_str = o["spec"]
-            for v in o.values():
-                find_topic(v)
-        elif isinstance(o, list):
-            for v in o:
-                find_topic(v)
-    for s in lessons_meta["subjects"]:
-        if s["id"] == subj:
-            find_topic(s)
-    topic_specs = parse_spec_range(subj, spec_str)
+    # 5. Real /js/spec.js + /js/course.js spec/DA/SA accuracy & catalog interactive coverage
+    sc = load_spec_and_course()
+    valid_pts = set(sc["valid_points"])
+    sa_pts = set(sc["sa_points"])
+    sa_narrowed = set(sc["sa_narrowed"])
+    sub_info = sc["subtopics"].get(f"{subj}/{code}")
     pref_code = f"{SUBJ_PREFIX.get(subj, '')}{code}"
+    topic_specs = {p["full_id"] for p in sub_info["points"]} if sub_info else set()
+
+    # 5a & 5b: Check .tag-pill.da and .spec chips in both deck.html and index.html
+    for label, txt in [("deck.html", deck), ("index.html", notes)]:
+        for m in re.finditer(r'<(?:span|i|div)\b[^>]*class="([^"]*)"[^>]*>([\s\S]*?)</(?:span|i|div)>', txt):
+            cls_tokens = set(m.group(1).split())
+            inner = m.group(2)
+            is_da_pill = ("tag-pill" in cls_tokens and "da" in cls_tokens)
+            is_spec_chip = ("spec" in cls_tokens)
+            if not (is_da_pill or is_spec_chip):
+                continue
+            refs = expand_spec_refs(subj, inner)
+            chip_kind = ".tag-pill.da" if is_da_pill else ".spec"
+            for ref in refs:
+                if ref not in valid_pts:
+                    issues.append(
+                        f"[{label}] {chip_kind} cites '{ref}' which is NOT in /js/spec.js (4SD0) — "
+                        f"omitted/Separate-Science points must be tagged 'Beyond IGCSE', never DA or spec"
+                    )
+                elif is_da_pill and ref in sa_pts and ref not in sa_narrowed:
+                    issues.append(
+                        f"[{label}] .tag-pill.da cites '{ref}' which is pure SA+DA in /js/course.js "
+                        f"(not DA-only and not narrowed in SA_TEXT)"
+                    )
+
+    # 5c: 100% DA-only sub-topics must tag all core .step sections (.da-only) and #qsrc .q items (data-da="1")
+    if sub_info and sub_info["all_da"]:
+        for m in re.finditer(r'<section\b([^>]*)>', notes):
+            attrs = m.group(1)
+            cm = re.search(r'class="([^"]*)"', attrs)
+            if not cm or "step" not in cm.group(1).split():
+                continue
+            im = re.search(r'id="([^"]*)"', attrs)
+            step_id = im.group(1) if im else ""
+            if step_id == "check":
+                continue
+            if "da-only" not in cm.group(1).split():
+                issues.append(
+                    f"[index.html] 100% DA-only topic ({pref_code}) has core step '#{step_id}' missing class 'da-only'"
+                )
+        for label, txt in [("index.html", notes), ("deck.html", deck)]:
+            qm = re.search(r'id="qsrc"[\s\S]*?(?:</div>\s*</section>|</section>|</div>\s*<script)', txt)
+            if qm:
+                missing_da = 0
+                for qtag in re.finditer(r'<div\b([^>]*)>', qm.group(0)):
+                    qattrs = qtag.group(1)
+                    qcm = re.search(r'class="([^"]*)"', qattrs)
+                    if qcm and "q" in qcm.group(1).split():
+                        if not re.search(r'data-da="1"', qattrs):
+                            missing_da += 1
+                if missing_da:
+                    issues.append(
+                        f"[{label}] 100% DA-only topic ({pref_code}) has {missing_da} #qsrc .q item(s) missing data-da=\"1\""
+                    )
+
+    # 5d: Catalog interactive coverage check
     cat = json.loads((ROOT / "interactive/catalog.json").read_text(encoding="utf-8"))
     for item in cat.get("standalone", []):
         if item.get("status") not in ("live", "staging"):
@@ -205,11 +375,15 @@ def capture_notes_shots(subj: str, code: str, shot_dir: Path, browser: str):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("topic", help="<subject>/<code>, e.g. physics/3c")
+    ap.add_argument("--spec", action="store_true", help="Pre-flight print verbatim 4SD0 spec points, SA/DA split, and omitted Separate-Science gaps")
     ap.add_argument("--slides", default="", help="Optional comma-separated slide numbers for check_projector")
     ap.add_argument("--shots", default="", help="Directory to save mandatory visual verification screenshots")
     args = ap.parse_args()
 
     subj, code = args.topic.strip("/").split("/")[-2:]
+    if args.spec:
+        sys.exit(print_spec_preflight(subj, code))
+
     print(f"=== [1/3] Static & Cross-Layer Gate: {subj}/{code} ===")
     issues = static_audit(subj, code)
     if issues:

@@ -10,7 +10,7 @@
       "spec": ["P3.3", "P3.4"],
       "level": "foundation",
       "stimulus": "The diagram shows a water wave passing a floating cork on a pond.",
-      "diagram": { "source": "dg", "maker": "wave", "hard": false, "seed": 2 },
+      "diagram": { "source": "dg", "maker": "wave", "hard": false, "seed": 7 },
       "parts": [
         {
           "label": "a",

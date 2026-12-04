@@ -1,0 +1,342 @@
+{
+  "topic": "P5c",
+  "subject": "physics",
+  "title": "Ideal gas molecules",
+  "spec": "P5.15–P5.22",
+  "questions": [
+    {
+      "id": "P5c-01",
+      "title": "Kinetic theory of gas pressure and heating at constant volume",
+      "spec": ["P5.15", "P5.18", "P5.20"],
+      "level": "foundation",
+      "stimulus": "A rigid, sealed metal canister contains a fixed mass of nitrogen gas. The canister is placed in hot water so the gas temperature increases.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P5.15"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain how the nitrogen molecules exert a <b>pressure</b> on the inside walls of the canister.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Gas molecules move <b>randomly</b> at high speed and <b>collide</b> with the container walls" },
+              { "code": "MP2", "text": "Each collision exerts a <b>force</b> on the wall, and total force per unit area equals <b>pressure</b> (p = F ÷ A)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P5.18", "P5.20"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain, in terms of molecular motion, why heating the fixed volume of gas increases its <b>pressure</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Higher temperature increases the <b>average kinetic energy and average speed</b> of the gas molecules", "link": "so" },
+              { "code": "MP2", "text": "Molecules hit the walls <b>more frequently</b> (more collisions per second) AND hit <b>harder</b> (greater force per collision)", "link": "producing" },
+              { "code": "MP3", "text": "A greater total force on the same wall area, so pressure increases" }
+            ],
+            "reject": ["molecules expand or get bigger when heated"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P5c-02",
+      "title": "Absolute zero and the Kelvin temperature scale",
+      "spec": ["P5.16", "P5.17", "P5.19"],
+      "level": "foundation",
+      "stimulus": "The graph shows how the pressure of a fixed mass of gas in a sealed flask varies with temperature.",
+      "diagram": { "source": "dg", "maker": "gaslaw", "hard": false, "seed": 7 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P5.16"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the value of <b>absolute zero</b> in degrees Celsius (°C) and explain why a gas cannot be cooled below this temperature.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>−273 °C</b> (0 K)" },
+              { "code": "MP2", "text": "At absolute zero molecules have <b>minimum / zero kinetic energy</b> (stop random motion), so no further kinetic energy can be removed" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P5.17", "P5.19"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "A gas sample is heated from <b>27 °C</b> to <b>327 °C</b>. Convert both temperatures to <b>kelvin (K)</b> and state by what factor the <b>average kinetic energy</b> of its molecules increases.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "T₁ = 27 + 273 = <b>300 K</b>" },
+              { "code": "M2", "text": "T₂ = 327 + 273 = <b>600 K</b>" },
+              { "code": "M3", "text": "Average kinetic energy is proportional to Kelvin temperature, so it <b>doubles (increases by a factor of 2)</b>" }
+            ],
+            "reject": ["increases by a factor of 12 (using 327 ÷ 27 in °C)"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P5c-03",
+      "title": "Pressure–temperature law (p₁ / T₁ = p₂ / T₂) in a car tyre",
+      "spec": ["P5.17", "P5.21"],
+      "level": "core",
+      "stimulus": "Before a motorway journey, the air trapped inside a car tyre has a pressure of <b>220 kPa</b> at a temperature of <b>17 °C</b>. After driving, the air temperature inside the tyre rises to <b>47 °C</b> while the tyre volume stays constant.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P5.17", "P5.21"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 4,
+          "text": "Calculate the new <b>pressure</b> of the air inside the tyre in <b>kPa</b>. Give your answer to 3 significant figures.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "4 marks",
+            "points": [
+              { "code": "M1", "text": "Convert to Kelvin: T₁ = 17 + 273 = <b>290 K</b> and T₂ = 47 + 273 = <b>320 K</b>" },
+              { "code": "M2", "text": "p₁ ÷ T₁ = p₂ ÷ T₂  →  220 ÷ 290 = p₂ ÷ 320" },
+              { "code": "M3", "text": "Rearranging: p₂ = (220 × 320) ÷ 290 = 242.758…" },
+              { "code": "M4", "text": "<b>243 kPa</b>" }
+            ],
+            "reject": ["608 kPa (using °C instead of K: 220 × 47 ÷ 17)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["P5.21"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State <b>one</b> quantity, besides tyre volume, that must remain constant for p₁ / T₁ = p₂ / T₂ to apply.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "The <b>mass</b> (or number of moles / molecules) of trapped air (no air leaks)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "P5c-04",
+      "title": "Boyle's law: compressing gas in a syringe at constant temperature",
+      "spec": ["P5.20", "P5.22"],
+      "level": "core",
+      "stimulus": "A sealed gas syringe holds <b>60 cm³</b> of air at atmospheric pressure (<b>100 kPa</b>). The plunger is pushed in slowly so the temperature remains constant until the volume is <b>24 cm³</b>. The graph shows the shape of a pressure–volume curve at constant temperature.",
+      "diagram": { "source": "dg", "maker": "gaslaw", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P5.20"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain, using particle collisions, why decreasing the volume at constant temperature causes the gas pressure to rise.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The same number of molecules move at the <b>same average speed</b> inside a smaller space" },
+              { "code": "MP2", "text": "Molecules collide with the syringe walls <b>more frequently</b>, increasing force per unit area" }
+            ],
+            "reject": ["molecules move faster when compressed at constant temperature"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P5.22"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the new <b>pressure</b> of the air in the syringe when the volume is <b>24 cm³</b>, and explain why the plunger was pushed in <b>slowly</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "p₁ × V₁ = p₂ × V₂  →  100 × 60 = p₂ × 24" },
+              { "code": "M2", "text": "p₂ = 6000 ÷ 24 = <b>250 kPa</b>" },
+              { "code": "M3", "text": "Pushing slowly allows heat transfer with the room so the gas <b>temperature remains constant</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 5
+    },
+    {
+      "id": "P5c-05",
+      "title": "Testing p × V = constant from experimental data",
+      "spec": ["P5.20", "P5.22"],
+      "level": "higher",
+      "stimulus": "A student investigates how the volume of trapped air in an oil-column Boyle's law tube varies with pressure at room temperature.",
+      "table": {
+        "headers": ["Pressure p (kPa)", "Volume V (cm³)", "p × V (kPa·cm³)"],
+        "rows": [
+          ["100", "36.0", "3600"],
+          ["150", "24.0", "3600"],
+          ["200", "18.0", "3600"],
+          ["300", "?", "?"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["P5.20"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe the qualitative relationship between pressure and volume shown by the table, and sketch-describe the shape of a graph of <b>p against V</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "As pressure increases, volume decreases (<b>inversely proportional</b> at constant temperature)" },
+              { "code": "MP2", "text": "A smooth downward-sloping <b>curve</b> that never touches either axis" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P5.22"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the expected <b>volume V</b> when the pressure is increased to <b>300 kPa</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "p × V = 3600  →  V = 3600 ÷ 300" },
+              { "code": "M2", "text": "<b>12.0 cm³</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 4
+    },
+    {
+      "id": "P5c-06",
+      "title": "Weather balloon expansion and rearranging gas equations",
+      "spec": ["P5.17", "P5.21", "P5.22"],
+      "level": "higher",
+      "stimulus": "At ground level, a helium weather balloon has a volume of <b>2.4 m³</b> at a pressure of <b>100 kPa</b>. High in the atmosphere (at the same temperature in a test chamber), the external pressure drops to <b>16 kPa</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P5.22"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>volume</b> of the helium at <b>16 kPa</b> if the temperature stays constant.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "p₁ × V₁ = p₂ × V₂" },
+              { "code": "M2", "text": "Rearranging: V₂ = (p₁ × V₁) ÷ p₂ = (100 × 2.4) ÷ 16" },
+              { "code": "M3", "text": "<b>15 m³</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P5.17", "P5.21"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "A rigid steel cylinder stores helium at <b>400 kPa</b> at <b>300 K</b>. Calculate the temperature in <b>°C</b> at which its pressure drops to <b>320 kPa</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "p₁ ÷ T₁ = p₂ ÷ T₂  →  T₂ = (p₂ × T₁) ÷ p₁ = (320 × 300) ÷ 400 = <b>240 K</b>" },
+              { "code": "M2", "text": "θ (°C) = 240 − 273" },
+              { "code": "M3", "text": "<b>−33 °C</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    }
+  ]
+}

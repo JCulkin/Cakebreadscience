@@ -1,0 +1,345 @@
+{
+  "topic": "P3c",
+  "subject": "physics",
+  "title": "The electromagnetic spectrum",
+  "spec": "P3.10–P3.13",
+  "questions": [
+    {
+      "id": "P3c-01",
+      "title": "Order and vacuum speed of electromagnetic waves",
+      "spec": ["P3.10", "P3.11"],
+      "level": "foundation",
+      "stimulus": "The diagram shows the seven regions of the continuous electromagnetic spectrum arranged in order of wavelength.",
+      "diagram": { "source": "dg", "maker": "emspec", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["P3.11"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Name the electromagnetic wave region with (i) the <b>longest wavelength</b>, and (ii) the <b>highest frequency</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              { "code": "MP1", "text": "(i) Longest wavelength: <b>radio waves</b>" },
+              { "code": "MP2", "text": "(ii) Highest frequency: <b>gamma rays</b>" }
+            ],
+            "reject": ["sound waves / ultrasound (not electromagnetic)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Compare",
+          "spec": ["P3.10"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Compare the speed of <b>radio waves</b> and <b>gamma rays</b> travelling through a vacuum (free space), giving the numerical value and unit.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Both travel at the <b>exact same speed</b> in free space" },
+              { "code": "MP2", "text": "<b>3.0 × 10⁸ m/s</b> (accept 300 000 000 m/s)" }
+            ],
+            "reject": ["gamma rays travel faster than radio waves in a vacuum", "340 m/s (speed of sound)"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 4
+    },
+    {
+      "id": "P3c-02",
+      "title": "Spectrum bands and satellite wavelength calculation",
+      "spec": ["P3.10", "P3.11", "P3.12"],
+      "level": "core",
+      "stimulus": "The table shows four adjacent regions of the electromagnetic spectrum ordered by decreasing wavelength.",
+      "table": {
+        "headers": ["Region", "Infrared", "Visible light", "Region X", "X-rays"],
+        "rows": [
+          ["Typical λ (m)", "10⁻⁵", "5 × 10⁻⁷", "10⁻⁸", "10⁻¹⁰"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["P3.11"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Identify <b>Region X</b>, and state which colour of visible light has the <b>shortest wavelength</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              { "code": "MP1", "text": "Region X: <b>ultraviolet (UV)</b>" },
+              { "code": "MP2", "text": "Shortest visible wavelength: <b>violet</b>" }
+            ],
+            "reject": ["red (red has the longest visible wavelength)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P3.10", "P3.12"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "A communications satellite transmits microwaves of frequency <b>1.2 × 10¹⁰ Hz</b> through space (c = 3.0 × 10⁸ m/s). Calculate the <b>wavelength</b> of these microwaves.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "v = f × λ → rearrange: λ = v ÷ f" },
+              { "code": "M2", "text": "λ = (3.0 × 10⁸) ÷ (1.2 × 10¹⁰)" },
+              { "code": "M3", "text": "<b>0.025 m</b> (2.5 cm)" }
+            ],
+            "reject": ["40 m (f ÷ v inverted)"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P3c-03",
+      "title": "Matching electromagnetic radiations to applications",
+      "spec": ["P3.12"],
+      "level": "core",
+      "stimulus": "Different parts of the electromagnetic spectrum interact differently with matter, making each region suited to specific applications.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["P3.12"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 4,
+          "text": "Complete the table by naming the electromagnetic radiation used in each application.",
+          "table": {
+            "headers": ["Application", "EM radiation"],
+            "rows": [
+              ["Night-vision thermal cameras and electric grill heaters", "(i) ………"],
+              ["Energy-efficient fluorescent lamps and security ink checks", "(ii) ………"],
+              ["Transmitting high-speed data along glass optical fibres", "(iii) ………"],
+              ["Sterilising sealed plastic medical syringes and fresh fruit", "(iv) ………"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per row (max 4)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Infrared (IR)</b>" },
+              { "code": "MP2", "text": "(ii) <b>Ultraviolet (UV)</b>" },
+              { "code": "MP3", "text": "(iii) <b>Visible light</b> (accept infrared)" },
+              { "code": "MP4", "text": "(iv) <b>Gamma rays</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P3.12"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why <b>X-rays</b> produce clear shadow images of broken bones inside the body.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "X-rays <b>pass easily through soft tissue / flesh</b>" },
+              { "code": "MP2", "text": "But are <b>absorbed by dense bone</b> (and metal), leaving unexposed areas on the detector" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "P3c-04",
+      "title": "Thermal hazards versus ionising radiation hazards",
+      "spec": ["P3.11", "P3.13"],
+      "level": "core",
+      "stimulus": "Excessive exposure of the human body to electromagnetic waves causes harm that depends on the frequency of the radiation.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Compare",
+          "spec": ["P3.13"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Contrast the harmful effect on human tissue of (i) <b>microwaves</b>, (ii) <b>infrared radiation</b>, and (iii) <b>gamma rays</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "MP1", "text": "(i) Microwaves cause <b>internal heating of body tissues</b> (absorbed by water molecules)" },
+              { "code": "MP2", "text": "(ii) Infrared causes <b>surface skin burns</b>" },
+              { "code": "MP3", "text": "(iii) Gamma rays are ionising and cause <b>DNA mutations / cell damage / cancer</b>" }
+            ],
+            "reject": ["microwaves mutate DNA / cause cancer (non-ionising)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["P3.13"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State one harmful effect of excessive <b>ultraviolet (UV)</b> exposure and describe one protective measure against it.",
+          "markScheme": {
+            "rule": "1 mark effect + 1 mark protection",
+            "points": [
+              { "code": "MP1", "text": "Harm: <b>damage to surface skin cells</b> (skin cancer / sunburn) or <b>blindness / cataracts</b>" },
+              { "code": "MP2", "text": "Protection: <b>UV-blocking sunglasses</b>, <b>sunscreen</b>, or covering skin / staying in shade" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P3c-05",
+      "title": "Hospital radiographer safety and gamma sterilisation",
+      "spec": ["P3.12", "P3.13"],
+      "level": "stretch",
+      "stimulus": "A hospital uses gamma rays to sterilise pre-sealed plastic surgical packs and X-rays to examine patients.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P3.12"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why <b>gamma rays</b> are better than steam at 120 °C for sterilising sealed plastic syringes.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Gamma rays <b>penetrate straight through sealed packaging</b> to kill all microbes", "link": "without…" },
+              { "code": "MP2", "text": "<b>Melting or deforming heat-sensitive plastic</b> (and syringes stay sterile inside the wrapper)" }
+            ],
+            "reject": ["gamma rays make the plastic syringes radioactive"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P3.13"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "A patient has a single chest X-ray without leaving the room, yet the radiographer stands behind a <b>lead-lined screen</b> every time. Explain why.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Patient receives only a <b>tiny one-off radiation dose</b> (low risk outweighed by medical benefit)" },
+              { "code": "MP2", "text": "Radiographer conducts many scans daily so would accumulate a <b>large cumulative dose</b>, increasing mutation/cancer risk" },
+              { "code": "MP3", "text": "Dense <b>lead absorbs X-rays</b>, shielding the radiographer" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P3c-06",
+      "title": "Evaluating UV claims and frequency calculation",
+      "spec": ["P3.10", "P3.11", "P3.13"],
+      "level": "stretch",
+      "stimulus": "A student writes: \"Ultraviolet radiation damages skin cells whereas visible light does not because ultraviolet travels much faster through air.\"",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Evaluate",
+          "spec": ["P3.10", "P3.11", "P3.13"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Evaluate the student's statement, correcting the physics error.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Incorrect about speed: UV and visible light travel at the <b>same speed</b> in air/vacuum (3.0 × 10⁸ m/s)" },
+              { "code": "MP2", "text": "UV has a <b>higher frequency</b> (shorter wavelength) than visible light" },
+              { "code": "MP3", "text": "Higher frequency transfers more energy (ionising), damaging <b>surface skin cells / DNA</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P3.10"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Germicidal UV-C lamps emit waves of wavelength <b>2.5 × 10⁻⁷ m</b> (c = 3.0 × 10⁸ m/s). Calculate the <b>frequency</b> of this UV radiation.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "v = f × λ → f = v ÷ λ = (3.0 × 10⁸) ÷ (2.5 × 10⁻⁷)" },
+              { "code": "M2", "text": "<b>1.2 × 10¹⁵ Hz</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    }
+  ]
+}

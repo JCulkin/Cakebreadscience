@@ -482,14 +482,20 @@ body.sg-viewing #sgModal{display:flex}
       const d = diffById[l.id];
       const pills = [];
       if (l.status === 'checked') pills.push('<span class="pill chk">Checked ✓</span>');
+      else if (d && d.compareMode === 'pptx') pills.push(`<span class="pill" style="background:#f3e8ff;color:#6b21a8;border-color:#c084fc">Round 1 · vs PPTX (${d.oldTotal})</span>`);
+      else if (d && d.reviewRound === 2) pills.push('<span class="pill" style="background:#e0f2fe;color:#075985;border-color:#7dd3fc">Round 2 · HTML diff</span>');
       else pills.push('<span class="pill rev">Under review</span>');
       if (d) {
-        if (d.beforeLabel) pills.push(`<span class="pill base">vs ${esc(d.beforeLabel)}</span>`);
-        if (d.isNew) pills.push(`<span class="pill newl">NEW · ${d.newTotal} slides</span>`);
-        else {
-          if (d.counts.changed) pills.push(`<span class="pill changed">${d.counts.changed} changed</span>`);
-          if (d.counts.added) pills.push(`<span class="pill added">+${d.counts.added} added</span>`);
-          if (d.counts.removed) pills.push(`<span class="pill removed">−${d.counts.removed} removed</span>`);
+        if (d.compareMode === 'pptx') {
+          pills.push(`<span class="pill newl">${d.newTotal} draft slides</span>`);
+        } else {
+          if (d.beforeLabel) pills.push(`<span class="pill base">vs ${esc(d.beforeLabel)}</span>`);
+          if (d.isNew) pills.push(`<span class="pill newl">NEW · ${d.newTotal} slides</span>`);
+          else {
+            if (d.counts.changed) pills.push(`<span class="pill changed">${d.counts.changed} changed</span>`);
+            if (d.counts.added) pills.push(`<span class="pill added">+${d.counts.added} added</span>`);
+            if (d.counts.removed) pills.push(`<span class="pill removed">−${d.counts.removed} removed</span>`);
+          }
         }
       }
       const col = SUBJ_COL[l.subject] || '#111';
@@ -498,7 +504,7 @@ body.sg-viewing #sgModal{display:flex}
           <div class="code">${esc(l.code)}<small>${esc(l.subjectName)}</small></div>
           <div class="info"><h3>${esc(l.title)}</h3><div class="pills">${pills.join('')}</div></div>
           <div class="acts">
-            ${d ? `<a class="btn primary" href="/lessons/diff/#${esc(l.id)}">⚖️ Side-by-side slides →</a>` : ''}
+            ${d ? `<a class="btn primary" href="/lessons/diff/#${esc(l.id)}">${d.compareMode === 'pptx' ? '⚖️ Compare vs PPTX →' : '⚖️ Side-by-side slides →'}</a>` : ''}
             <a class="btn" href="${esc(l.deckUrl)}" target="_blank" rel="noopener">▶ Present draft</a>
           </div>
         </div>

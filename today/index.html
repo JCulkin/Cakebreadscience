@@ -203,17 +203,56 @@ details.cov-full:not([open]) .cf-top .chev::after{content:'▾'}
 .chip:hover{background:#fef3c7}.chip i{font-style:normal;font-weight:600;color:var(--muted);font-size:11.5px}
 .chip.B{border-color:var(--bio)}.chip.C{border-color:var(--chem)}.chip.P{border-color:var(--phys)}
 
-/* Zone 4: Clean 6-tile Explore the Site dock with site monoline SVG icons */
+/* Zone 4: 6-tile Explore the Site dock (L-06 Whisper: 36x36 duotone stamps + 22% right-edge UI peek) */
 .dock-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
 .dock-head h2{font-size:21px;margin:0}
 .dock{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media(max-width:820px){.dock{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.dock{grid-template-columns:1fr}}
-.dtile{display:flex;gap:11px;align-items:center;background:var(--paper);border:2px solid var(--ink);padding:11px 13px;text-decoration:none;color:var(--ink);transition:background .12s}
-.dtile:hover{background:#fffbe6;box-shadow:inset 5px 0 0 var(--green)}
-.dtile img.ic{width:28px;height:28px;flex:none;display:block}
-.dtile b{font:900 18px/1.05 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;display:block}
+.dtile{position:relative;overflow:hidden;display:flex;gap:11px;align-items:center;background:var(--paper);border:2px solid var(--ink);padding:10px 13px;min-height:66px;text-decoration:none;color:var(--ink);transition:transform .13s ease,background .13s ease,box-shadow .13s ease}
+.dtile:hover{transform:translateY(-2px);background:#fffdf6;box-shadow:0 4px 0 var(--ink),inset 5px 0 0 var(--acc,var(--green))}
+.dtile .stamp{position:relative;z-index:2;width:36px;height:36px;flex:none;border:2px solid var(--ink);border-radius:6px;box-shadow:0 2px 0 var(--ink);background:var(--bg,#fef3c7);display:flex;align-items:center;justify-content:center}
+.dtile .stamp svg{width:23px;height:23px;display:block}
+.dtile .dcopy{position:relative;z-index:2;max-width:62%;min-width:0}
+.dtile b{font:900 18.5px/1.02 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;display:block}
 .dtile small{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
+.dtile .peek{position:absolute;right:-14px;top:2px;bottom:-8px;width:44%;z-index:1;pointer-events:none;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;opacity:.22;transform:scale(.82) rotate(-3deg);transform-origin:right center;transition:opacity .18s ease,transform .18s ease;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.42) 32%,#000 68%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.42) 32%,#000 68%)}
+.dtile:hover .peek{opacity:.78;transform:scale(.85) rotate(-1deg)}
+@media(max-width:420px){.dtile .dcopy{max-width:none}.dtile .peek{display:none}}
+.mui{display:block;width:146px;background:#faf8f2;border:1.5px solid #111;border-radius:5px;padding:5px 6px;font-family:'Barlow',Arial,sans-serif;color:#111}
+.mui-mcq .ql{display:block;height:4px;width:80%;background:#222;border-radius:2px;margin-bottom:4px}
+.mui-mcq .mo{display:flex;align-items:center;gap:4px;font:700 8.5px/1.15 Barlow,sans-serif;padding:2px 4px;border:1px solid #bbb;border-radius:3px;margin-top:2.5px;background:#fff}
+.mui-mcq .mo.ok{background:#dcfce7;border-color:#15803d;color:#14532d}
+.mui-fc{position:relative;display:block;width:142px;height:78px}
+.mui-fc .fb{position:absolute;right:0;top:2px;width:120px;height:66px;background:#fef3c7;border:1.5px solid #111;border-radius:5px;transform:rotate(5deg)}
+.mui-fc .ff{position:absolute;left:4px;top:6px;width:124px;background:#fff;border:1.5px solid #111;border-radius:5px;padding:5px 6px}
+.mui-fc .ft{font:800 7.5px/1 'Barlow Condensed',sans-serif;letter-spacing:.7px;text-transform:uppercase;color:#fff;background:var(--chem);padding:1.5px 4px;border-radius:2px;display:inline-block}
+.mui-fc .fk{display:block;font:800 10px/1.15 Barlow,sans-serif;margin-top:3px}
+.mui-fc .fa{display:block;font:600 8px/1.15 Barlow,sans-serif;color:#15803d;margin-top:2px}
+.mui-les{position:relative;display:block;width:148px;height:80px}
+.mui-les .msl{position:absolute;right:0;top:0;width:120px;height:60px;background:#14261c;color:#fff;border:1.5px solid #111;border-radius:4px;padding:4px 6px}
+.mui-les .msk{display:block;font:800 7px/1 'Barlow Condensed',sans-serif;color:#4ade80;letter-spacing:.8px;text-transform:uppercase}
+.mui-les .mst{display:block;font:900 10.5px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-top:2px}
+.mui-les .mno{position:absolute;left:0;bottom:0;width:114px;background:#fff;border:1.5px solid #111;border-radius:4px;padding:4px 6px}
+.mui-les .mnk{display:block;font:800 7.5px/1 Barlow,sans-serif;color:#005e22;text-transform:uppercase}
+.mui-les .mnc{display:block;margin-top:3px;background:#dcfce7;border-left:2.5px solid #15803d;padding:1.5px 4px;font:700 7.5px/1.1 Barlow,sans-serif;color:#14532d}
+.mui-sh{display:block;width:136px;background:#fff;border:1.5px solid #111;border-radius:3px;padding:5px 6px;box-shadow:3px 3px 0 #d8d3c4}
+.mui-sh .shd{display:flex;justify-content:space-between;border-bottom:1.5px solid #111;padding-bottom:2.5px;font:900 8px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.mui-sh .shq{display:block;font:700 8px/1.15 Barlow,sans-serif;margin-top:3px}
+.mui-sh .shl{display:block;border-bottom:1px dotted #888;height:6px}
+.mui-tk{display:block;width:142px;background:#fff;border:1.5px solid #111;border-radius:4px;padding:5px 6px}
+.mui-tk .tb{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:4px}
+.mui-tk .tb i{height:4.5px;border-radius:2px;display:block;background:#e5e0d4;overflow:hidden;position:relative}
+.mui-tk .tb i::after{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--c)}
+.mui-tk .tr{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:2px 0;border-top:1px solid #ebe6d9;font:700 8px/1 Barlow,sans-serif}
+.mui-tk .tc{background:#2e7d32;color:#fff;padding:1px 3.5px;border-radius:2px;font:900 7.5px/1 'Barlow Condensed',sans-serif}
+.mui-tk .tp{background:#dcfce7;color:#15803d;border:1px solid #86efac;padding:1px 3.5px;border-radius:2px;font-size:7px}
+.mui-gm{display:flex;gap:5px;align-items:center;width:140px;background:#18181b;color:#fff;border:1.5px solid #111;border-radius:5px;padding:5px 6px}
+.mui-gm .el{background:#8c0013;border:1px solid #fda4af;border-radius:3px;padding:2px 5px;text-align:center;font:900 13px/1 'Barlow Condensed',sans-serif}
+.mui-gm .el small{display:block;font:700 6.5px/1 Barlow,sans-serif;color:#fde047}
+.mui-gm .wd{font:800 8px/1.3 ui-monospace,Consolas,monospace;color:#4ade80}
+.uic{display:inline-block;vertical-align:-2px;flex:none}
+.pane-head h2,.sugg-head h3{display:inline-flex;align-items:center;gap:7px}
 .dock-foot{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
 .dock-foot a{font-weight:700;text-decoration:none}.dock-foot a:hover{text-decoration:underline}
 
@@ -262,6 +301,21 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const strip = s => String(s || '').replace(/<[^>]+>/g, '');
 const Q = '/breadventure/', QZ = '/quiz/';
+/* Crisp custom ink & pixel icons (L-05: replaces OS emoji rendering across Windows/Mac/Chromebook) */
+const IC = {
+  todo: '<svg class="uic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5" fill="#fde047"/><path d="M8.5 12l2.5 2.5 4.8-5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cards: '<svg class="uic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="6.5" y="3.5" width="13" height="15" rx="2" fill="#fff"/><rect x="4" y="6" width="13" height="15" rx="2" fill="#fef08a"/></svg>',
+  hw: '<svg class="uic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2.3" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z" fill="#fde68a"/></svg>',
+  cal: '<svg class="uic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2.2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="#dbeafe"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>',
+  sword: '<svg class="uic" width="14" height="14" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M9 1h2v2L5 9H3V7z" fill="#38bdf8"/><path d="M2 8h2v2H2zM1 10h2v1H1z" fill="#d97706"/></svg>',
+  pract: '<svg class="uic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg>',
+  bolt: '<svg class="uic" width="14" height="14" viewBox="0 0 24 24" fill="#facc15" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-12h-7z"/></svg>',
+  target: '<svg class="uic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fee2e2"/><circle cx="12" cy="12" r="5" fill="#fff"/><circle cx="12" cy="12" r="2" fill="#c8001e" stroke="none"/></svg>',
+  book: '<svg class="uic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#005e22" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5z" fill="#dcfce7"/><path d="M8.5 8h7M8.5 11.5h5"/></svg>',
+  map: '<svg class="uic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+  comp: '<svg class="uic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fef3c7"/><polygon points="10,10 16,8 14,14 8,16" fill="#c8001e" stroke="#111" stroke-width="1.4"/></svg>',
+  flame: '<svg class="uic" width="13" height="13" viewBox="0 0 24 24" fill="#f97316" stroke="#9a3412" stroke-width="1.8" aria-hidden="true"><path d="M12 2c1.5 4 5 6 5 11a5 5 0 0 1-10 0c0-3 1.8-5.2 3-7 0 2 1.2 3 2 3-.3-2.5-.5-4.8 0-7z"/></svg>'
+};
 let LESSON_TOTAL = 0;
 fetch('/lessons/lessons.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
   if (!d || !d.subjects) return;
@@ -333,7 +387,7 @@ async function draw() {
   if (land && land.st && land.w) {
     const camp = land.st.camp && land.st.camp.day === land.w.day && land.st.at === land.st.camp.k, mv = BL.movesOf(land.st);
     landDone = mv === 0 || !!camp;
-    landShort = land.st.pending ? '🎁 Loot' : mv ? `${mv} move${mv > 1 ? 's' : ''}` : camp ? '⛺ Camped' : '0 moves';
+    landShort = land.st.pending ? 'Loot waiting' : mv ? `${mv} move${mv > 1 ? 's' : ''}` : camp ? 'Camped' : '0 moves';
   }
 
   /* Curate strictly top 3 highest-leverage spec points across nearly-secured, hard cards, rusty, and unproved-confident */
@@ -370,7 +424,7 @@ async function draw() {
   const active7 = days.slice(-7).filter(did).length;
   /* Friendly consistency streak: allows 1 rest/grace day so one busy evening doesn't wipe motivation to zero */
   const streak = (() => { let n = 0, grace = 1; for (let i = days.length - 1; i >= 0; i--) { if (did(days[i])) n++; else if (i === days.length - 1) continue; else if (grace > 0 && n > 0) grace--; else break; } return n; })();
-  const streakTxt = streak > 1 ? ` · 🔥 ${streak} days (${active7}/7 this week)` : active7 >= 2 ? ` · 📅 ${active7} of last 7 days` : '';
+  const streakTxt = streak > 1 ? ` · ${IC.flame} ${streak} days (${active7}/7 this week)` : active7 >= 2 ? ` · ${active7} of last 7 days` : '';
 
   $('main').innerHTML = `
     <div class="hello">
@@ -379,7 +433,7 @@ async function draw() {
     </div>
 
     <div class="todo-hub" id="todoHub">
-      <div class="todo-pane teach" id="school"><div class="pane-head"><h2>📌 To do</h2></div><p class="small muted">Loading homework &amp; upcoming tests…</p></div>
+      <div class="todo-pane teach" id="school"><div class="pane-head"><h2>${IC.todo} To do</h2></div><p class="small muted">Loading homework &amp; upcoming tests…</p></div>
     </div>
 
     ${plain ? '' : `<section class="quest-hero" id="questHero" aria-label="Breadventure Land">
@@ -388,12 +442,12 @@ async function draw() {
         <p>Explore the fog, raid dungeons and camp at midnight bosses with your class — every right answer powers up your adventurer and helps free the Professor.</p>
         <div class="qstats">
           <span class="qpill hot">Level ${s.l}</span>
-          <span class="qpill">🗺️ ${esc(landShort)}</span>
-          <span class="qpill">${missionDone ? '✓ Daily mission done' : '⚔️ Daily mission ready'}</span>
+          <span class="qpill">${IC.map} ${esc(landShort)}</span>
+          <span class="qpill">${missionDone ? '✓ Daily mission done' : `${IC.sword} Daily mission ready`}</span>
         </div>
         <div class="qacts">
           <a class="play" href="${Q}adventurer-map.html">Play World Map →</a>
-          <a class="play sec" href="${Q}adventurer-home.html">🧭 My Adventurer</a>
+          <a class="play sec" href="${Q}adventurer-home.html">${IC.comp} My Adventurer</a>
         </div>
       </div>
     </section>`}
@@ -412,7 +466,7 @@ async function draw() {
       </div>
       <div class="sugg-block" id="upNextCard">
         <div class="sugg-head">
-          <h3>🎯 Suggested for you</h3>
+          <h3>${IC.target} Suggested for you</h3>
         </div>
         ${top3.length ? `<div class="sugg-list">${top3.map(ptCard).join('')}</div>${check.length ? `<p class="small" style="margin-top:8px"><a href="/specifications/${TRK[check[0].k[0]]}.html?f=check">${check.length} “confident” points to prove →</a></p>` : ''}`
           : `<p class="small muted">${pick ? `Try <b>${esc(pick.sub.subj)} · ${esc(pick.sub.name)}</b>. ` : ''}Finish a quick ${plain ? 'Practice set' : 'mission, Practice set,'} or Flashcards session and your best next targets will show up here.</p>`}
@@ -421,14 +475,38 @@ async function draw() {
     </section>
 
     <div id="exploreDock">
-      <div class="dock-head"><h2>Explore the site</h2><a class="small" href="/how-to-use/" style="font-weight:700">❓ How to use this site →</a></div>
+      <div class="dock-head"><h2>Explore the site</h2><a class="small" href="/how-to-use/" style="font-weight:700">How to use this site →</a></div>
       <div class="dock">
-        <a class="dtile" href="/lessons/"><img class="ic" src="/img/icons/res-lessons.svg" alt=""><span><b>Lessons</b><small id="lessonsReadSub">Revision Notes &amp; Class Slides</small></span></a>
-        <a class="dtile" href="/Flashcards/"><img class="ic" src="/img/icons/res-flashcards.svg" alt=""><span><b>Flashcards</b><small>Spaced recall &amp; examiner key words</small></span></a>
-        <a class="dtile" href="${QZ}practice.html"><img class="ic" src="/img/icons/res-practice.svg" alt=""><span><b>Practice Questions</b><small>Multiple-choice &amp; diagram drills, instant marking</small></span></a>
-        <a class="dtile" href="/specifications/science.html"><img class="ic" src="/img/icons/res-tracker.svg" alt=""><span><b>Spec Trackers</b><small>Check every IGCSE spec point</small></span></a>
-        <a class="dtile" href="/printables/"><img class="ic" src="/img/icons/res-booklets.svg" alt=""><span><b>Worksheets &amp; Booklets</b><small>Topic worksheets, exam booklets &amp; mark schemes</small></span></a>
-        <a class="dtile" href="/?dir=1#interactives"><img class="ic" src="/img/icons/game-cell.svg" alt=""><span><b>Science Games</b><small>Cells, Elements, Typing &amp; more</small></span></a>
+        <a class="dtile" href="/lessons/" style="--acc:#005e22;--bg:#d1fae5">
+          <span class="stamp" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="11" y="5" width="17" height="12" rx="2" fill="#14261c" stroke="#111" stroke-width="2"/><path d="M15 9.5h9M15 12.8h6" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="13" width="15" height="14" rx="2" fill="#fff" stroke="#111" stroke-width="2.2"/><path d="M7.5 17.5h8M7.5 21h8M7.5 24h5" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span class="dcopy"><b>Lessons</b><small id="lessonsReadSub">Revision Notes &amp; Class Slides</small></span>
+          <span class="peek" aria-hidden="true"><span class="mui-les"><span class="msl"><span class="msk">SLIDE 14</span><span class="mst">Active Site</span></span><span class="mno"><span class="mnk">Step 2</span><span class="mnc">✓ Check</span></span></span></span>
+        </a>
+        <a class="dtile" href="/Flashcards/" style="--acc:#c8001e;--bg:#fee2e2">
+          <span class="stamp" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="9" y="5" width="17" height="20" rx="2.5" transform="rotate(7 9 5)" fill="#fca5a5" stroke="#111" stroke-width="2"/><rect x="5" y="7" width="18" height="20" rx="2.5" fill="#fff" stroke="#111" stroke-width="2.2"/><path d="M14 11.5l-2.5 5h4l-2 5" stroke="#c8001e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="dcopy"><b>Flashcards</b><small>Spaced recall &amp; examiner key words</small></span>
+          <span class="peek" aria-hidden="true"><span class="mui-fc"><span class="fb"></span><span class="ff"><span class="ft">C1.42</span><span class="fk">Ionic bond</span><span class="fa">Electrostatic…</span></span></span></span>
+        </a>
+        <a class="dtile" href="${QZ}practice.html" style="--acc:#16a34a;--bg:#dcfce7">
+          <span class="stamp" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="22" height="24" rx="3" fill="#fff" stroke="#111" stroke-width="2.2"/><rect x="8.5" y="8.5" width="15" height="6" rx="1.5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.6"/><path d="M10.5 11.6l1.6 1.6 3.2-3.2" stroke="#14532d" stroke-width="2" stroke-linecap="round"/><path d="M9 18.5h14M9 22.5h9" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="dcopy"><b>Practice Questions</b><small>Multiple-choice &amp; diagram drills</small></span>
+          <span class="peek" aria-hidden="true"><span class="mui mui-mcq"><span class="ql"></span><span class="mo ok"><b>B ✓</b> <span>Mitochondria</span></span><span class="mo"><b>C</b> <span>Vacuole</span></span></span></span>
+        </a>
+        <a class="dtile" href="/specifications/science.html" style="--acc:#2563eb;--bg:#dbeafe">
+          <span class="stamp" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="6" y="5" width="20" height="23" rx="2.5" fill="#fff" stroke="#111" stroke-width="2.2"/><rect x="9.5" y="9" width="13" height="3.2" rx="1" fill="#2e7d32"/><rect x="9.5" y="14.4" width="10" height="3.2" rx="1" fill="#c8001e"/><rect x="9.5" y="19.8" width="11.5" height="3.2" rx="1" fill="#d08000"/></svg></span>
+          <span class="dcopy"><b>Spec Trackers</b><small>Check every IGCSE spec point</small></span>
+          <span class="peek" aria-hidden="true"><span class="mui-tk"><span class="tb"><i style="--w:72%;--c:#2e7d32"></i><i style="--w:54%;--c:#c8001e"></i><i style="--w:46%;--c:#d08000"></i></span><span class="tr"><span class="tc">B 1.1</span><span class="tp">✓ Proved</span></span></span></span>
+        </a>
+        <a class="dtile" href="/printables/" style="--acc:#d97706;--bg:#fef3c7">
+          <span class="stamp" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 4h13l5 5v19H7z" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 4v5h5" stroke="#111" stroke-width="2" stroke-linejoin="round"/><rect x="10.5" y="12" width="11" height="5" rx="1" fill="#fde047" stroke="#111" stroke-width="1.5"/><path d="M10.5 20.5h11M10.5 24h7" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span class="dcopy"><b>Worksheets &amp; Booklets</b><small>Topic sheets, booklets &amp; mark schemes</small></span>
+          <span class="peek" aria-hidden="true"><span class="mui-sh"><span class="shd"><span>2c Enzymes</span><span>[4m]</span></span><span class="shq">1(a) Explain why…</span><span class="shl"></span></span></span>
+        </a>
+        <a class="dtile" href="/interactive/" style="--acc:#7b1fa2;--bg:#f3e8ff">
+          <span class="stamp" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#fff" stroke="#111" stroke-width="2.2"/><ellipse cx="16" cy="16" rx="10" ry="4.2" transform="rotate(-28 16 16)" stroke="#7b1fa2" stroke-width="1.8"/><ellipse cx="16" cy="16" rx="10" ry="4.2" transform="rotate(28 16 16)" stroke="#7b1fa2" stroke-width="1.8"/><circle cx="16" cy="16" r="2.8" fill="#fde047" stroke="#111" stroke-width="1.4"/></svg></span>
+          <span class="dcopy"><b>Science Games</b><small>Cells, Elements, Typing &amp; Labs</small></span>
+          <span class="peek" aria-hidden="true"><span class="mui-gm"><span class="el"><small>11</small>Na</span><span class="wd">OSMOSIS<br>CATALYST ✓</span></span></span>
+        </a>
       </div>
       <div class="dock-foot">
         <a href="/interactive/physics-long-answer/">Physics 6-markers</a>
@@ -436,7 +514,7 @@ async function draw() {
         <a href="/leaderboards/">Leaderboards</a>
         <a href="/?dir=1">Full site directory →</a>
       </div>
-      ${plain ? `<div class="plain-foot"><span><b>Plain mode is on</b> — Breadventure Land is hidden while your IGCSE progress saves the exact same way.</span><button type="button" id="switchGameBtn">⚔️ Switch back to Game mode</button></div>` : ''}
+      ${plain ? `<div class="plain-foot"><span><b>Plain mode is on</b> — Breadventure Land is hidden while your IGCSE progress saves the exact same way.</span><button type="button" id="switchGameBtn">${IC.sword} Switch back to Game mode</button></div>` : ''}
     </div>`;
   if ($('switchGameBtn')) $('switchGameBtn').onclick = () => window.CBSMode && CBSMode.set(false);
   paintLessonsRead();
@@ -485,7 +563,7 @@ function buildCompactCovered(taughtKeys, y) {
     const fullHtml = fullTopics.length ? `<div class="cov-fulls">${fullTopics.map(f => {
       const pc = f.pts ? Math.round(f.sec / f.pts * 100) : 0;
       const mixUrl = `${QZ}practice.html?subs=${encodeURIComponent(f.subs.join(','))}&n=10&t=${encodeURIComponent(`${sName} ${f.code} · ${f.name}`)}`;
-      return `<details class="cov-full" style="--c:${col}"><summary><div class="cf-top"><span>✓ ${f.code}. ${esc(f.name)}</span><span class="chev"></span></div><div class="cf-meta"><div class="cf-bar"><i style="width:${pc}%"></i></div><span>${f.sec}/${f.pts}</span></div></summary><div class="cf-body"><a class="cf-go" href="${mixUrl}">📝 Practise topic</a>${f.subs.map(chip).join('')}</div></details>`;
+      return `<details class="cov-full" style="--c:${col}"><summary><div class="cf-top"><span>✓ ${f.code}. ${esc(f.name)}</span><span class="chev"></span></div><div class="cf-meta"><div class="cf-bar"><i style="width:${pc}%"></i></div><span>${f.sec}/${f.pts}</span></div></summary><div class="cf-body"><a class="cf-go" href="${mixUrl}">${IC.pract} Practise topic</a>${f.subs.map(chip).join('')}</div></details>`;
     }).join('')}</div>` : '';
     const partHtml = partSubs.length ? `<div class="cov-part">${partSubs.map(chip).join('')}</div>` : '';
     return `<div class="cov-sci"><h3 class="${L}">${sName} <span>${meta}</span></h3>${fullHtml}${partHtml}</div>`;
@@ -504,7 +582,7 @@ async function drawSchool() {
   if (hp) {
     hp.insertAdjacentHTML('beforeend',
       (y ? `<span class="yr" id="yrBtn" style="cursor:default">Year ${y}</span>` : '<button class="yr" id="yrBtn">Choose your year</button>') +
-      `<span class="mode-sw" id="modeSw" role="group" aria-label="Revision style"><button type="button" data-plain="0" class="${plain ? '' : 'on'}" title="Show Breadventure Land game">⚔️ Game</button><button type="button" data-plain="1" class="${plain ? 'on' : ''}" title="Hide the game and use Plain Practice">📝 Plain</button></span>`);
+      `<span class="mode-sw" id="modeSw" role="group" aria-label="Revision style"><button type="button" data-plain="0" class="${plain ? '' : 'on'}" title="Show Breadventure Land game">${IC.sword} Game</button><button type="button" data-plain="1" class="${plain ? 'on' : ''}" title="Hide the game and use Plain Practice">${IC.pract} Plain</button></span>`);
     const sw = $('modeSw');
     if (sw) sw.querySelectorAll('button').forEach(b => b.onclick = () => { if (window.CBSMode) CBSMode.set(b.dataset.plain === '1'); });
   }
@@ -520,7 +598,7 @@ async function drawSchool() {
   ]);
 
   if (!SCHOOL) {
-    box.innerHTML = `<div class="card"><h2>📌 To do</h2><p class="small">Couldn't load the work your teacher set just now. Try reloading the page; if it still doesn't come, tell your teacher.</p></div>`;
+    box.innerHTML = `<div class="card"><h2>${IC.todo} To do</h2><p class="small">Couldn't load the work your teacher set just now. Try reloading the page; if it still doesn't come, tell your teacher.</p></div>`;
     slowNote(); return;
   }
 
@@ -575,19 +653,19 @@ async function drawSchool() {
       const cardsUrl = `/Flashcards/?subs=${encSubs}&t=${encT}`;
       if (!r.doneToday && validItems.length && !firstAction) {
         firstAction = plain
-          ? { url: practUrl, label: `Homework: ${a.title || 'Practice'} (Day ${r.daysDone + 1}/${r.daysNeed} · ${r.qPerDay} Qs)`, cta: `📝 Start Day ${r.daysDone + 1} →` }
-          : { url: questUrl, label: `Homework: ${a.title || 'Mission'} (Day ${r.daysDone + 1}/${r.daysNeed} · ${r.qPerDay} Qs)`, cta: `⚔️ Start Day ${r.daysDone + 1} →` };
+          ? { url: practUrl, label: `Homework: ${a.title || 'Practice'} (Day ${r.daysDone + 1}/${r.daysNeed} · ${r.qPerDay} Qs)`, cta: `${IC.pract} Start Day ${r.daysDone + 1} →` }
+          : { url: questUrl, label: `Homework: ${a.title || 'Mission'} (Day ${r.daysDone + 1}/${r.daysNeed} · ${r.qPerDay} Qs)`, cta: `${IC.sword} Start Day ${r.daysDone + 1} →` };
       }
       const secBtns = validItems.length ? (r.doneToday
-        ? (hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards" aria-label="Flashcards">🃏</a>` : '')
+        ? (hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards" aria-label="Flashcards">${IC.cards}</a>` : '')
         : (plain
-          ? (hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : '')
-          : `<a class="ico" href="${practUrl}" title="Do today's mission in Practice (no game)" aria-label="Practice">📝</a>${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : ''}`)) : '';
+          ? (hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">${IC.cards}</a>` : '')
+          : `<a class="ico" href="${practUrl}" title="Do today's mission in Practice (no game)" aria-label="Practice">${IC.pract}</a>${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">${IC.cards}</a>` : ''}`)) : '';
       const priBtn = validItems.length ? (r.doneToday
-        ? `<a class="ico" href="${practUrl}" title="Extra practice">📝 Extra</a>`
+        ? `<a class="ico" href="${practUrl}" title="Extra practice">${IC.pract} Extra</a>`
         : (plain
-          ? `<a class="ico go" href="${practUrl}" title="Do today's questions in Practice">📝 Day ${r.daysDone + 1}</a>`
-          : `<a class="ico go" href="${questUrl}" title="Do today's mission in Breadventure Land">⚔️ Day ${r.daysDone + 1}</a>`)) : '';
+          ? `<a class="ico go" href="${practUrl}" title="Do today's questions in Practice">${IC.pract} Day ${r.daysDone + 1}</a>`
+          : `<a class="ico go" href="${questUrl}" title="Do today's mission in Breadventure Land">${IC.sword} Day ${r.daysDone + 1}</a>`)) : '';
       openItems.push(`<div class="a"><div class="a-info">
         <div class="a-top"><span class="a-title">${esc(a.title || 'Homework')}</span>${r.doneToday ? `<span class="pill cool">Day ${r.daysDone}/${r.daysNeed} done today ✓</span>` : late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}</div>
         <div class="a-meta"><div class="bar" title="${r.daysDone} of ${r.daysNeed} days done"><i style="width:${r.daysDone / r.daysNeed * 100}%;background:${r.doneToday ? 'var(--s)' : 'var(--l)'}"></i></div><span>${r.doneToday ? `Back tomorrow for Day ${r.daysDone + 1}` : `<b>Day ${r.daysDone + 1}/${r.daysNeed}</b> · ${r.qPerDay} Qs`}</span>${detCtrl(!!a.note, 0)}</div>
@@ -609,15 +687,15 @@ async function drawSchool() {
       const questUrl = `${Q}adventurer-mission.html?subs=${encSubs}&n=${nRun}&t=${encT}&hw=${encHw}`;
       const cardsUrl = `/Flashcards/?subs=${encSubs}&t=${encT}`;
       if (validItems.length && !firstAction) {
-        firstAction = { url: practUrl, label: `Homework: ${a.title || 'Work set'} (${p.got}/${p.target} right)`, cta: '📝 Continue →' };
+        firstAction = { url: practUrl, label: `Homework: ${a.title || 'Work set'} (${p.got}/${p.target} right)`, cta: `${IC.pract} Continue →` };
       }
       const secBtns = validItems.length
-        ? `${plain ? '' : `<a class="ico q" href="${questUrl}" title="Revise in Breadventure Land (counts towards homework)" aria-label="Breadventure Land">⚔️</a>`}${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">🃏</a>` : ''}` : '';
+        ? `${plain ? '' : `<a class="ico q" href="${questUrl}" title="Revise in Breadventure Land (counts towards homework)" aria-label="Breadventure Land">${IC.sword}</a>`}${hasCards ? `<a class="ico" href="${cardsUrl}" title="Flashcards on these topics" aria-label="Flashcards">${IC.cards}</a>` : ''}` : '';
       const chipsHtml = validItems.length > 1 ? validItems.map(k => chip(k, a.id)).join('') : '';
       openItems.push(`<div class="a"><div class="a-info">
         <div class="a-top"><span class="a-title">${esc(a.title || 'Work set')}</span>${late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}</div>
         <div class="a-meta"><div class="bar" title="${p.got} of ${p.target} right"><i style="width:${p.got / p.target * 100}%;background:var(--l)"></i></div><span><b>${p.got}/${p.target}</b> right</span>${detCtrl(!!a.note, validItems.length)}</div>
-      </div><div class="a-acts">${secBtns ? `<span class="a-sec">${secBtns}</span><button type="button" class="more-btn" aria-label="More options" title="More options">⋯</button>` : ''}${validItems.length ? `<a class="ico go" href="${practUrl}" title="Practise questions for this homework">📝 Practise</a>` : ''}</div>${extraBox(a.note, chipsHtml)}</div>`);
+      </div><div class="a-acts">${secBtns ? `<span class="a-sec">${secBtns}</span><button type="button" class="more-btn" aria-label="More options" title="More options">⋯</button>` : ''}${validItems.length ? `<a class="ico go" href="${practUrl}" title="Practise questions for this homework">${IC.pract} Practise</a>` : ''}</div>${extraBox(a.note, chipsHtml)}</div>`);
     }
   });
 
@@ -625,7 +703,7 @@ async function drawSchool() {
   if (!firstAction && mineGuides.length && window.CBSGuide) {
     const g0 = mineGuides.find(g => { const pr = CBSGuide.progress(g); return !pr || pr.sec < pr.n; }) || mineGuides[0];
     const ch = CBSGuide.chosen(g0), toks = CBSGuide.tokens(ch);
-    if (toks.length) firstAction = { url: CBSGuide.reviseUrl(plain ? 'plain' : 'quest', toks, g0.title), label: `Upcoming test: ${g0.title || 'Test'}`, cta: plain ? '📝 Revise test →' : '⚔️ Revise test →' };
+    if (toks.length) firstAction = { url: CBSGuide.reviseUrl(plain ? 'plain' : 'quest', toks, g0.title), label: `Upcoming test: ${g0.title || 'Test'}`, cta: plain ? `${IC.pract} Revise test →` : `${IC.sword} Revise test →` };
   }
   const taught = y ? Object.keys(SCHOOL.taught['Y' + y] || {}).filter(k => S.SUBS[k]) : [];
   /* Priority 3: Covered in class (weakest/rustiest covered sub-topic) */
@@ -634,15 +712,15 @@ async function drawSchool() {
     const covSubs = taught.map(k => subMap[k]).filter(x => x && x.st.n > 0);
     const unsec = covSubs.filter(x => x.st.secured < x.st.n);
     const pickCov = (unsec.length ? unsec : covSubs).sort((a, b) => (b.st.rusty - a.st.rusty) || (a.st.secured / a.st.n) - (b.st.secured / b.st.n))[0];
-    if (pickCov) firstAction = { url: `${plain ? QZ + 'practice.html' : Q + 'adventurer-mission.html'}?sub=${encodeURIComponent(pickCov.key)}`, label: `Covered in class: ${pickCov.subj} ${pickCov.key.slice(1)} · ${pickCov.name}`, cta: '⚡ Revise now →' };
+    if (pickCov) firstAction = { url: `${plain ? QZ + 'practice.html' : Q + 'adventurer-mission.html'}?sub=${encodeURIComponent(pickCov.key)}`, label: `Covered in class: ${pickCov.subj} ${pickCov.key.slice(1)} · ${pickCov.name}`, cta: `${IC.bolt} Revise now →` };
   }
   if (!firstAction) {
     const pk = QE.picks()[0];
-    if (pk) firstAction = { url: `${plain ? QZ + 'practice.html' : Q + 'adventurer-mission.html'}?sub=${encodeURIComponent(pk.sub.key)}`, label: `Recommended: ${pk.sub.subj} ${pk.sub.key.slice(1)} · ${pk.sub.name}`, cta: '⚡ Revise now →' };
+    if (pk) firstAction = { url: `${plain ? QZ + 'practice.html' : Q + 'adventurer-mission.html'}?sub=${encodeURIComponent(pk.sub.key)}`, label: `Recommended: ${pk.sub.subj} ${pk.sub.key.slice(1)} · ${pk.sub.name}`, cta: `${IC.bolt} Revise now →` };
   }
   const qg = $('quickGo');
   if (qg && firstAction && y) {
-    qg.innerHTML = `<div class="qgo"><div class="qgo-txt"><b>⚡ Not sure what to do?</b><span>${esc(firstAction.label)}</span></div><a class="btn" href="${firstAction.url}">${firstAction.cta}</a></div>`;
+    qg.innerHTML = `<div class="qgo"><div class="qgo-txt"><b>${IC.bolt} Not sure what to do?</b><span>${esc(firstAction.label)}</span></div><a class="btn" href="${firstAction.url}">${firstAction.cta}</a></div>`;
     if (new URLSearchParams(location.search).get('go') === '1') {
       try { history.replaceState(null, '', '/today/'); } catch (e) {}
       location.href = firstAction.url;
@@ -650,9 +728,9 @@ async function drawSchool() {
     }
   } else if (qg) { qg.innerHTML = ''; }
 
-  /* Render left pane of unified To Do box ("📌 From your teacher": Homework + Upcoming tests) */
+  /* Render left pane of unified To Do box (Homework + Upcoming tests) */
   const noYear = y ? '' : `<div style="background:#fef3c7;border:2px solid #111;padding:10px 12px;margin-bottom:10px"><b>Which year are you in?</b><p class="small" style="margin-top:3px">Choose your year to see your homework, upcoming tests and covered topics.</p><p style="margin-top:8px"><button class="btn" id="yrBtn2" style="font-size:15px;padding:4px 11px">Choose your year</button></p></div>`;
-  const staleNote = SCHOOL.stale ? `<p class="small muted" style="margin-bottom:6px">⚠️ Showing the copy saved on ${new Date(SCHOOL.savedAt).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}: reload to try again.</p>` : '';
+  const staleNote = SCHOOL.stale ? `<p class="small muted" style="margin-bottom:6px">Showing the copy saved on ${new Date(SCHOOL.savedAt).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}: reload to try again.</p>` : '';
   const doneBlock = doneItems.length ? `<details class="done-list"><summary>✓ Completed homework (${doneItems.length})</summary>${doneItems.join('')}</details>` : '';
   const testsHtml = mineGuides.length && window.CBSGuide ? (() => { CBSGuide.style(); return CBSGuide.todoRowsHtml(mineGuides); })() : '';
 
@@ -665,13 +743,13 @@ async function drawSchool() {
     openItems.length ? `<span class="pill ${hasLate ? 'late' : 'open'}">${openItems.length} to do</span>` : (doneItems.length ? '<span class="pill done">All caught up ✓</span>' : ''),
     mineGuides.length ? `<span class="pill open">${mineGuides.length} upcoming test${mineGuides.length > 1 ? 's' : ''}</span>` : ''
   ].filter(Boolean).join('');
-  const fcPill = `<a class="fc-pill ${DAILY_CARDS.done ? 'ok' : DAILY_CARDS.due ? 'due' : ''}" href="/Flashcards/" title="${DAILY_CARDS.done ? 'Daily flashcards completed' : DAILY_CARDS.due ? `${DAILY_CARDS.due} flashcards due for review` : 'Open Flashcards'}">🃏 ${DAILY_CARDS.done ? 'Flashcards ✓' : DAILY_CARDS.due ? `${DAILY_CARDS.due} due` : 'Flashcards'}</a>`;
+  const fcPill = `<a class="fc-pill ${DAILY_CARDS.done ? 'ok' : DAILY_CARDS.due ? 'due' : ''}" href="/Flashcards/" title="${DAILY_CARDS.done ? 'Daily flashcards completed' : DAILY_CARDS.due ? `${DAILY_CARDS.due} flashcards due for review` : 'Open Flashcards'}">${IC.cards} ${DAILY_CARDS.done ? 'Flashcards ✓' : DAILY_CARDS.due ? `${DAILY_CARDS.due} due` : 'Flashcards'}</a>`;
 
   box.innerHTML = `<div id="teacherCard">
-    <div class="pane-head"><h2>📌 To do</h2>${pills}${fcPill}</div>
+    <div class="pane-head"><h2>${IC.todo} To do</h2>${pills}${fcPill}</div>
     ${noYear}${staleNote}
-    ${openItems.length ? `<div class="todo-group hw"><div class="subsec"><span>📝 Homework</span></div>${openItems.join('')}</div>` : (!testsHtml && y ? `<p class="small muted" style="margin:6px 0">No open homework right now — pick a target in <a href="#upNextCard"><b>Suggested for you</b></a>${plain ? ' or open Practice Questions below.' : ' or jump into Breadventure Land below.'}</p>` : '')}
-    ${testsHtml ? `<div class="todo-group tests"><div class="subsec"><span>📅 Upcoming tests</span></div>${testsHtml}</div>` : ''}
+    ${openItems.length ? `<div class="todo-group hw"><div class="subsec"><span>${IC.hw} Homework</span></div>${openItems.join('')}</div>` : (!testsHtml && y ? `<p class="small muted" style="margin:6px 0">No open homework right now — pick a target in <a href="#upNextCard"><b>Suggested for you</b></a>${plain ? ' or open Practice Questions below.' : ' or jump into Breadventure Land below.'}</p>` : '')}
+    ${testsHtml ? `<div class="todo-group tests"><div class="subsec"><span>${IC.cal} Upcoming tests</span></div>${testsHtml}</div>` : ''}
     ${doneBlock}
   </div>`;
   box.onclick = e => {
@@ -698,7 +776,7 @@ async function drawSchool() {
   if (cv) {
     if (taught.length) {
       const built = buildCompactCovered(taught, y);
-      cv.innerHTML = `<details class="covered"><summary>📚 Covered in class <span class="small muted">· ${taught.length} sub-topic${taught.length > 1 ? 's' : ''}${built.totalFull ? ` (${built.totalFull} full topic${built.totalFull > 1 ? 's' : ''})` : ''}</span></summary><p class="small muted" style="margin:5px 0 2px">Full topics collapse into one card — tap any card to open its sub-topics or practise the whole topic.</p>${built.html}</details>`;
+      cv.innerHTML = `<details class="covered"><summary>${IC.book} Covered in class <span class="small muted">· ${taught.length} sub-topic${taught.length > 1 ? 's' : ''}${built.totalFull ? ` (${built.totalFull} full topic${built.totalFull > 1 ? 's' : ''})` : ''}</span></summary><p class="small muted" style="margin:5px 0 2px">Full topics collapse into one card — tap any card to open its sub-topics or practise the whole topic.</p>${built.html}</details>`;
     } else { cv.innerHTML = ''; }
   }
   if ($('yrBtn2')) $('yrBtn2').onclick = () => CBSYear.ask();

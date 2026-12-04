@@ -53,7 +53,7 @@ const EXAM_TRAPS = {
   B2h: [
     ['Veins carry blue blood (and arteries always carry oxygenated blood)', 'Blood is always red (brighter when oxygenated, darker when deoxygenated). Pulmonary artery carries deoxygenated blood; pulmonary vein carries oxygenated blood.', 'B2.65, B2.68'],
     ['The left side of a heart diagram is the left ventricle', 'Heart diagrams face you as if looking at someone’s chest: the left ventricle (thickest muscular wall) is drawn on the RIGHT of the page.', 'B2.65'],
-    ['Antibodies kill pathogens directly by eating them / vaccines contain antibiotics', 'Phagocytes engulf pathogens; lymphocytes release specific antibodies; vaccines contain dead/weakened pathogens so memory cells form faster on re-infection.', 'B2.60, B2.63']
+    ['Antibodies kill pathogens directly by eating them', 'Phagocytes engulf and digest pathogens; lymphocytes release specific antibodies that bind to complementary antigens on the pathogen.', 'B2.62']
   ],
   B2i: [
     ['Plants do not excrete', 'Plants excrete oxygen (from photosynthesis) and carbon dioxide (from respiration) through their stomata.', 'B2.70'],
@@ -62,7 +62,7 @@ const EXAM_TRAPS = {
   B2j: [
     ['Capillaries vasodilate or "move closer to the skin" when hot', 'Capillaries have no muscle and never move. Arterioles leading to skin capillaries dilate (vasodilation), increasing blood flow near the surface so more heat radiates away.', 'B2.93'],
     ['Hormones act faster than nerves', 'Nerves transmit fast electrical impulses with short-lived, localised effects; hormones travel in blood so act more slowly with longer-lasting, wider effects.', 'B2.86'],
-    ['Auxin destroys cells on the lit side of a shoot', 'Auxin redistributes to the shaded side and stimulates cell ELONGATION there, causing the shoot to bend towards the light.', 'B2.83']
+    ['Auxin destroys cells on the lit side of a shoot', 'Auxin redistributes to the shaded side and stimulates cell ELONGATION there, causing the shoot to bend towards the light.', 'B2.85']
   ],
   B3a: [
     ['Pollination and fertilisation are the same event', 'Pollination is transfer of pollen from anther to stigma; fertilisation happens later when the pollen tube grows down the style and the male and female nuclei fuse.', 'B3.3, B3.4'],
@@ -150,16 +150,16 @@ const EXAM_TRAPS = {
   ],
   C2d: [
     ['Iron rusts in water alone or dry air alone', 'Rusting requires BOTH water and oxygen; removing either (oil layer over boiled water, or desiccant in dry air) stops rusting.', 'C2.18, C2.19'],
-    ['Galvanising only works as a barrier — once scratched, iron rusts', 'Zinc is more reactive than iron, so even when scratched zinc oxidises preferentially (sacrificial protection).', 'C2.20'],
-    ['Oxidation only means gaining oxygen', 'In redox reactions, OIL RIG: Oxidation Is Loss of electrons, Reduction Is Gain of electrons (as well as gain/loss of oxygen).', 'C2.21']
+    ['Galvanising only works as a barrier — once scratched, iron rusts', 'Zinc is more reactive than iron, so even when scratched zinc oxidises preferentially (sacrificial protection).', 'C2.19'],
+    ['Oxidation only means gaining oxygen', 'In redox reactions, OIL RIG: Oxidation Is Loss of electrons, Reduction Is Gain of electrons (as well as gain/loss of oxygen).', 'C2.20']
   ],
   C2e: [
     ['Higher pH means a stronger acid', 'pH 0–3 = strong acid, pH 7 = neutral, pH 11–14 = strong alkali.', 'C2.29'],
     ['Acids contain OH− ions / alkalis contain H+ ions', 'Acids are H+ (proton) donors in aqueous solution; alkalis are soluble bases that provide OH− ions.', 'C2.30, C2.31']
   ],
   C2f: [
-    ['Dry hydrated salt crystals by heating to dryness in a hot oven', 'Heating to dryness drives off water of crystallisation (turning blue CuSO4·5H2O into white anhydrous powder); evaporate to the crystallisation point, cool to crystallise, filter, and pat dry with filter paper.', 'C2.39, C2.40'],
-    ['Add excess acid to a metal oxide when making a soluble salt', 'Add EXCESS insoluble base/carbonate/metal to warm acid so ALL the acid reacts, then filter off the unreacted solid to leave pure salt solution.', 'C2.39, C2.40'],
+    ['Dry hydrated salt crystals by heating to dryness in a hot oven', 'Heating to dryness drives off water of crystallisation (turning blue CuSO4·5H2O into white anhydrous powder); evaporate to the crystallisation point, cool to crystallise, filter, and pat dry with filter paper.', 'C2.39, C2.42'],
+    ['Add excess acid to a metal oxide when making a soluble salt', 'Add EXCESS insoluble base/carbonate/metal to warm acid so ALL the acid reacts, then filter off the unreacted solid to leave pure salt solution.', 'C2.39, C2.42'],
     ['"Salt" only means sodium chloride', 'A salt is any ionic compound formed when the H+ of an acid is replaced by a metal ion (or NH4+).', 'C2.37']
   ],
   C2g: [
@@ -168,15 +168,15 @@ const EXAM_TRAPS = {
     ['Anhydrous copper(II) sulfate tests for PURE water', 'White → blue CuSO4 only proves WATER IS PRESENT; test purity by measuring boiling point (sharp 100 °C) or freezing point (0 °C).', 'C2.49, C2.50']
   ],
   C3a: [
-    ['Exothermic reactions make the thermometer drop', 'Exothermic transfers heat OUT to the surroundings, so temperature RISES (ΔH negative); endothermic takes heat IN, so temperature FALLS (ΔH positive).', 'C3.1, C3.5'],
-    ['Bond breaking releases energy', 'Breaking bonds ALWAYS requires energy (endothermic); forming new bonds ALWAYS releases energy (exothermic).', 'C3.6, C3.7']
+    ['Exothermic reactions make the thermometer drop', 'Exothermic transfers heat OUT to the surroundings, so temperature RISES (ΔH negative); endothermic takes heat IN, so temperature FALLS (ΔH positive).', 'C3.1'],
+    ['Use the mass of fuel or solid added as m in Q = mcΔT', 'm is the mass of the WATER or AQUEOUS SOLUTION being heated (in g, matching c = 4.2 J/g°C), NOT the mass of fuel burned or solid dissolved.', 'C3.3']
   ],
   C3b: [
     ['A catalyst increases the total amount of product or gets used up', 'A catalyst speeds up the rate by providing an alternative pathway with LOWER activation energy; it is chemically unchanged and does not change the final yield.', 'C3.12, C3.13'],
     ['Increasing temperature only makes particles collide more often', 'Always state BOTH effects: particles move faster (more frequent collisions) AND a higher proportion have energy ≥ activation energy (more SUCCESSFUL collisions per second).', 'C3.10, C3.11']
   ],
   C3c: [
-    ['At dynamic equilibrium the forward and reverse reactions have stopped', 'Both reactions continue at EQUAL RATES in a closed system, so the concentrations of reactants and products stay constant (not necessarily equal!).', 'C3.18']
+    ['Heating ammonium chloride is just physical sublimation / reversible reactions only go one way', 'Heating NH4Cl(s) ⇌ NH3(g) + HCl(g) is reversible thermal decomposition (chemical), not sublimation; and reversing a reversible reaction reverses the energy change (adding water to white anhydrous CuSO4 is exothermic, turning it blue).', 'C3.17, C3.18']
   ],
   C4a: [
     ['Isomers have different molecular formulae', 'Isomers have the SAME molecular formula but DIFFERENT structural formulae (different arrangement of atoms).', 'C4.3, C4.5'],

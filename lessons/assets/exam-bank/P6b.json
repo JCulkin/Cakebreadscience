@@ -1,0 +1,330 @@
+{
+  "topic": "P6b",
+  "subject": "physics",
+  "title": "Magnetism",
+  "spec": "P6.2–P6.7",
+  "questions": [
+    {
+      "id": "P6b-01",
+      "title": "Magnetic field lines around a permanent bar magnet",
+      "spec": ["P6.4", "P6.6"],
+      "level": "foundation",
+      "stimulus": "The diagram shows magnetic field lines plotted around a permanent bar magnet.",
+      "diagram": { "source": "dg", "maker": "magnet", "hard": false, "seed": 7 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["P6.4"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the direction of magnetic field lines outside a bar magnet, and explain how the pattern shows where the magnetic field is <b>strongest</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Field lines always point from <b>North (N) to South (S)</b> outside the magnet" },
+              { "code": "MP2", "text": "The field is strongest near the <b>poles</b> where the field lines are <b>closest together</b>" }
+            ],
+            "reject": ["field lines cross each other", "South to North"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["P6.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Describe how a student uses a <b>small plotting compass</b> and pencil on paper to trace one complete magnetic field line from one pole of a bar magnet to the other.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Place the bar magnet on paper, draw around it, and put the plotting compass near its <b>North pole</b>" },
+              { "code": "MP2", "text": "Mark a pencil dot at the tip of the compass needle, then move the compass so the <b>tail sits on that dot</b> and mark the new tip" },
+              { "code": "MP3", "text": "Repeat step-by-step around to the South pole, join the dots with a smooth curve, and add an <b>N → S arrow</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P6b-02",
+      "title": "Producing a uniform magnetic field between two bar magnets",
+      "spec": ["P6.6", "P6.7"],
+      "level": "core",
+      "stimulus": "A teacher places two identical bar magnets in a straight line on a bench with a small air gap of 3 cm between their facing poles.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["P6.7"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Describe how the two magnets must be arranged to produce a <b>uniform magnetic field</b> in the gap, and state <b>two</b> visual features of field lines in a uniform field.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Place <b>opposite (unlike) poles facing each other</b> across the narrow gap (North facing South)" },
+              { "code": "MP2", "text": "Field lines in the gap are <b>parallel</b> straight lines" },
+              { "code": "MP3", "text": "Field lines are <b>equally spaced</b> (pointing from N to S)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["P6.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe how <b>iron filings</b> and a sheet of stiff card can be used safely to reveal the shape of this field pattern.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Place stiff card flat over the magnets (so filings do not stick directly to the poles) and sprinkle <b>iron filings thinly</b> on top" },
+              { "code": "MP2", "text": "<b>Tap the card gently</b> so the filings align along the field lines (Note: compass still needed to find direction)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P6b-03",
+      "title": "Magnetic vs non-magnetic materials and repulsion test",
+      "spec": ["P6.2", "P6.5"],
+      "level": "foundation",
+      "stimulus": "A student tests four unlabelled metal rods (<b>copper, aluminium, soft iron, and a permanent steel magnet</b>) using the North pole of a known bar magnet.",
+      "table": {
+        "headers": ["Metal rod", "End 1 brought near N pole", "End 2 brought near N pole"],
+        "rows": [
+          ["Rod P", "No force", "No force"],
+          ["Rod Q", "Attracted", "Attracted"],
+          ["Rod R", "Attracted", "Repelled"],
+          ["Rod S", "No force", "No force"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P6.2"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Identify which rod is the <b>permanent steel magnet</b> and explain why attraction alone cannot prove a rod is a permanent magnet.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Rod R</b> is the permanent steel magnet because End 2 is <b>repelled</b> (only two like poles repel)" },
+              { "code": "MP2", "text": "Both an unmagnetised magnetic material (soft iron, Rod Q) and an opposite pole are <b>attracted</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P6.2", "P6.5"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why <b>both ends</b> of soft iron Rod Q are attracted to the North pole of the bar magnet, whereas Rods P and S experience no force.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Placing iron in the magnetic field causes <b>induced magnetism</b> with an opposite <b>South pole induced</b> at whichever end is closest to the N pole" },
+              { "code": "MP2", "text": "Copper and aluminium (Rods P and S) are <b>non-magnetic metals</b> (only iron, steel, nickel and cobalt are magnetic)" }
+            ],
+            "reject": ["all metals are magnetic"]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 4
+    },
+    {
+      "id": "P6b-04",
+      "title": "Magnetically hard vs magnetically soft materials",
+      "spec": ["P6.3", "P6.5"],
+      "level": "core",
+      "stimulus": "An engineer is choosing between <b>pure soft iron</b> and <b>hardened steel</b> for two jobs: (1) a permanent compass needle, and (2) the core of an electromagnet crane in a scrapyard.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Compare",
+          "spec": ["P6.3"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Compare the magnetic properties of a <b>magnetically soft</b> material (soft iron) and a <b>magnetically hard</b> material (steel).",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Soft iron is <b>easy to magnetise</b> and <b>loses its magnetism quickly</b> (temporary magnet) once the external field is removed" },
+              { "code": "MP2", "text": "Steel is <b>harder to magnetise</b> but <b>retains its magnetism permanently</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P6.3"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why <b>steel would be unsuitable</b> for the core of the scrapyard electromagnet crane.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Steel is magnetically hard so it would <b>stay magnetised</b> when the electric current is switched off", "link": "meaning" },
+              { "code": "MP2", "text": "The crane would be <b>unable to release / drop</b> the scrap iron load" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 4
+    },
+    {
+      "id": "P6b-05",
+      "title": "Chain of induced paperclips hanging from a bar magnet",
+      "spec": ["P6.4", "P6.5"],
+      "level": "core",
+      "stimulus": "A chain of three unmagnetised soft-iron paperclips hangs vertically beneath the <b>South pole</b> of a strong permanent bar magnet.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P6.5"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the magnetic pole induced at the <b>top</b> and <b>bottom</b> of the first paperclip, and explain what happens to the chain if the permanent magnet is lifted away.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>North pole</b> induced at the top of the paperclip (nearest the magnet's S pole) and <b>South pole</b> at its bottom" },
+              { "code": "MP2", "text": "Each paperclip becomes an induced magnet that attracts the next paperclip below it" },
+              { "code": "MP3", "text": "When the bar magnet is removed, soft iron <b>loses its induced magnetism immediately</b> and the paperclips fall apart" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["P6.4"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Why does a fourth paperclip fail to stick at the bottom of the chain?",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "Magnetic field strength decreases with distance from the pole, so the magnetic force is weaker than the paperclip's weight" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 4
+    },
+    {
+      "id": "P6b-06",
+      "title": "Repelling vs attracting field patterns and neutral points",
+      "spec": ["P6.2", "P6.4", "P6.6"],
+      "level": "higher",
+      "stimulus": "Two identical bar magnets are placed end-to-end on a sheet of paper with like poles facing each other 4 cm apart, as shown in the diagram.",
+      "diagram": { "source": "dg", "maker": "magnet", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["P6.4", "P6.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Describe the shape and arrow direction of the magnetic field lines between the two facing North poles, including what happens at the exact midpoint.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Field lines emerge from <b>both North poles</b> (arrows pointing away from both poles)" },
+              { "code": "MP2", "text": "Lines curve sharply <b>outwards away from the gap</b> without ever crossing" },
+              { "code": "MP3", "text": "At the exact midpoint there is a <b>neutral point</b> where the two opposite fields cancel to zero" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["P6.2"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State the direction of the magnetic force acting on each bar magnet in this arrangement.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "They <b>repel</b> (push each other apart)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 4
+    }
+  ]
+}

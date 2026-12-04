@@ -157,6 +157,46 @@ def extract_scripts(html: str) -> list[str]:
     return out
 
 
+def word_set(s: str) -> set[str]:
+    stop = {"the", "and", "for", "with", "that", "this", "from", "are", "you", "your", "into", "what", "when", "how", "why", "not", "can", "all", "its", "have", "has", "slide"}
+    return {w for w in re.findall(r"[a-z0-9]{3,}", (s or "").lower()) if w not in stop}
+
+
+def match_pptx_slides(pptx_slides: list[dict], new_slides: list[dict]) -> list[int]:
+    """Return a 0-based pptxSlides index for each slide in new_slides (monotonic + text similarity)."""
+    if not pptx_slides:
+        return [0] * len(new_slides)
+    n_p = len(pptx_slides)
+    n_h = max(1, len(new_slides))
+    p_title_w = [word_set(p.get("title", "")) for p in pptx_slides]
+    p_text_w = [word_set(p.get("text", "")) for p in pptx_slides]
+    out = []
+    cursor = 0
+    for i, ns in enumerate(new_slides):
+        ht = word_set(ns.get("title", ""))
+        hp = word_set(ns.get("plain", ""))
+        expected = int(round(i * (n_p - 1) / max(1, n_h - 1)))
+        # Search in a generous window around expected/cursor so splits/reorders still find their slide
+        lo = max(0, min(cursor, expected) - 4)
+        hi = min(n_p - 1, max(cursor + 6, expected + 6))
+        best_j = max(0, min(n_p - 1, expected))
+        best_sc = -1.0
+        for j in range(lo, hi + 1):
+            t_ov = len(ht & p_title_w[j]) / max(1, len(ht | p_title_w[j])) if (ht and p_title_w[j]) else 0.0
+            p_ov = len(hp & p_text_w[j]) / max(1, len(hp | p_text_w[j])) if (hp and p_text_w[j]) else 0.0
+            dist_pen = abs(j - expected) / max(1, n_p) * 0.22
+            sc = t_ov * 1.6 + p_ov * 1.1 - dist_pen
+            if sc > best_sc:
+                best_sc = sc
+                best_j = j
+        # Only lock onto a high-confidence match; otherwise follow smooth proportional progression
+        if best_sc < 0.08:
+            best_j = max(0, min(n_p - 1, expected))
+        cursor = max(cursor, best_j)
+        out.append(best_j)
+    return out
+
+
 def slide_similarity(a: dict, b: dict) -> float:
     if a["norm"] == b["norm"]:
         return 1.0
@@ -635,7 +675,47 @@ def main() -> int:
                 old_slides = extract_slides(old_html) if old_html else []
                 is_new_lesson = old_html is None
 
-                if is_new_lesson:
+                pptx_manifest_path = DIFF_DIR / "pptx" / f"{sid}-{code}" / "manifest.json"
+                review_round = t.get("reviewRound")
+                use_pptx_round1 = (
+                    t.get("status") != "checked"
+                    and review_round != 2
+                    and pptx_manifest_path.exists()
+                )
+                pptx_manifest = None
+                pptx_slides_meta = []
+                if use_pptx_round1:
+                    try:
+                        pptx_manifest = json.loads(pptx_manifest_path.read_text(encoding="utf-8"))
+                        pptx_slides_meta = [
+                            {
+                                "num": ps["num"],
+                                "origNum": ps.get("origNum", ps["num"]),
+                                "img": ps["img"],
+                                "title": ps.get("title", f"PPTX Slide {ps['num']}"),
+                            }
+                            for ps in pptx_manifest.get("slides", [])
+                        ]
+                    except Exception as ex:
+                        print(f"  [WARN] Could not read {pptx_manifest_path.name}: {ex}")
+                        use_pptx_round1 = False
+
+                if use_pptx_round1 and pptx_slides_meta:
+                    matched_idx = match_pptx_slides(pptx_manifest.get("slides", []), new_slides)
+                    before_label = f"PPTX ({pptx_manifest.get('source', 'original')})"
+                    entries = [
+                        {
+                            "kind": "added",
+                            "oldNum": pptx_slides_meta[matched_idx[i]]["origNum"],
+                            "pptxIdx": matched_idx[i],
+                            "newNum": s["num"],
+                            "title": s["title"],
+                            "oldHtml": None,
+                            "newHtml": s["html"],
+                        }
+                        for i, s in enumerate(new_slides)
+                    ]
+                elif is_new_lesson:
                     entries = [
                         {
                             "kind": "added",
@@ -720,7 +800,7 @@ def main() -> int:
                                     missing_imgs.append(f"{sid}/{code}: {raw_im}")
 
                 counts = {k: sum(1 for e in entries if e["kind"] == k) for k in ("changed", "added", "removed", "moved")}
-                lessons_out.append({
+                lesson_rec = {
                     "id": f"{sid}-{code}",
                     "subject": sid,
                     "subjectName": sname,
@@ -730,13 +810,15 @@ def main() -> int:
                     "status": t.get("status", "draft"),
                     "draftUpdated": t.get("draftUpdated", ""),
                     "isNew": is_new_lesson,
+                    "compareMode": "pptx" if (use_pptx_round1 and pptx_slides_meta) else "html",
+                    "reviewRound": 1 if (use_pptx_round1 and pptx_slides_meta) else (review_round or None),
                     "baseUrl": f"/lessons/{sid}/{code}/draft/",
                     "deckUrl": f"/lessons/{sid}/{code}/draft/{cur_path.name}",
                     "beforeBaseUrl": before_base_url,
                     "beforeAssetsUrl": before_assets_url,
                     "beforeTagsUrl": before_tags_url,
                     "beforeLabel": before_label,
-                    "oldTotal": len(old_slides),
+                    "oldTotal": len(pptx_slides_meta) if (use_pptx_round1 and pptx_slides_meta) else len(old_slides),
                     "newTotal": len(new_slides),
                     "counts": counts,
                     "oldStyles": extract_head_styles(old_html) if old_html else "",
@@ -744,7 +826,11 @@ def main() -> int:
                     "oldScripts": extract_scripts(old_html) if old_html else [],
                     "newScripts": extract_scripts(new_html),
                     "slides": entries,
-                })
+                }
+                if use_pptx_round1 and pptx_slides_meta:
+                    lesson_rec["pptxSource"] = pptx_manifest.get("source", "")
+                    lesson_rec["pptxSlides"] = pptx_slides_meta
+                lessons_out.append(lesson_rec)
 
     out = {
         "baseRef": args.base,

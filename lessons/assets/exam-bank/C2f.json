@@ -1,0 +1,335 @@
+{
+  "topic": "C2f",
+  "subject": "chemistry",
+  "title": "Acids, bases and salt preparations",
+  "spec": "C2.34–C2.42",
+  "questions": [
+    {
+      "id": "C2f-01",
+      "title": "Predicting solubility of ionic salts in water",
+      "spec": ["C2.34"],
+      "level": "foundation",
+      "stimulus": "A chemist uses solubility rules to predict whether mixing aqueous solutions will leave a dissolved salt or form an insoluble solid precipitate.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["C2.34"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 4,
+          "text": "Complete the table by stating whether each compound is <b>soluble</b> or <b>insoluble</b> in water.",
+          "table": {
+            "headers": ["Ionic compound", "Soluble or insoluble in water?"],
+            "rows": [
+              ["Silver chloride (AgCl)", "(i) ………"],
+              ["Potassium carbonate (K₂CO₃)", "(ii) ………"],
+              ["Barium sulfate (BaSO₄)", "(iii) ………"],
+              ["Copper(II) nitrate, Cu(NO₃)₂", "(iv) ………"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per row (max 4)",
+            "points": [
+              { "code": "MP1", "text": "(i) AgCl: <b>insoluble</b> (exception to soluble chlorides)" },
+              { "code": "MP2", "text": "(ii) K₂CO₃: <b>soluble</b> (all potassium salts are soluble)" },
+              { "code": "MP3", "text": "(iii) BaSO₄: <b>insoluble</b> (exception to soluble sulfates)" },
+              { "code": "MP4", "text": "(iv) Cu(NO₃)₂: <b>soluble</b> (all nitrates are soluble)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["C2.34"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Name <b>one</b> insoluble chloride other than silver chloride.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "<b>Lead(II) chloride</b> (PbCl₂)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "C2f-02",
+      "title": "Proton transfer, bases and alkalis",
+      "spec": ["C2.35", "C2.36", "C2.38"],
+      "level": "core",
+      "stimulus": "Hydrogen chloride gas reacts with ammonia gas to form white ammonium chloride: HCl + NH₃ → NH₄Cl.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C2.35", "C2.36"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Define an <b>acid</b> and a <b>base</b> in terms of proton transfer, and explain why <b>ammonia</b> acts as a base in this reaction.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "An <b>acid</b> is a <b>proton (H⁺) donor</b>" },
+              { "code": "MP2", "text": "A <b>base</b> is a <b>proton (H⁺) acceptor</b>" },
+              { "code": "MP3", "text": "NH₃ <b>accepts a proton (H⁺)</b> from HCl to form NH₄⁺" }
+            ],
+            "reject": ["proton = H atom or H⁻ ion"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C2.38"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Both sodium hydroxide (NaOH) and copper(II) oxide (CuO) neutralise acids, yet only sodium hydroxide is called an <b>alkali</b>. Explain why.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "An <b>alkali</b> is a base that is <b>soluble in water</b> (forming OH⁻ ions)" },
+              { "code": "MP2", "text": "NaOH dissolves in water whereas CuO is an <b>insoluble</b> base" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "C2f-03",
+      "title": "Reactions of dilute acids with metals, bases and carbonates",
+      "spec": ["C2.37"],
+      "level": "core",
+      "stimulus": "Three test tubes contain dilute hydrochloric acid, dilute sulfuric acid and dilute nitric acid respectively.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["C2.37"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Name the salt formed when: (i) <b>magnesium</b> reacts with dilute hydrochloric acid, (ii) <b>zinc oxide</b> reacts with dilute nitric acid, and (iii) <b>calcium carbonate</b> reacts with dilute sulfuric acid.",
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Magnesium chloride</b>" },
+              { "code": "MP2", "text": "(ii) <b>Zinc nitrate</b>" },
+              { "code": "MP3", "text": "(iii) <b>Calcium sulfate</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Write",
+          "spec": ["C2.37"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Write the <b>balanced chemical equation</b> for green copper(II) carbonate reacting with dilute nitric acid, and state <b>two</b> observations.",
+          "markScheme": {
+            "rule": "2 marks equation + 1 mark observations",
+            "points": [
+              { "code": "MP1", "text": "Correct formulae: CuCO₃ + HNO₃ → Cu(NO₃)₂ + H₂O + CO₂" },
+              { "code": "MP2", "text": "Balanced: <b>CuCO₃ + 2HNO₃ → Cu(NO₃)₂ + H₂O + CO₂</b>" },
+              { "code": "MP3", "text": "Two observations: <b>bubbles / effervescence</b>, green solid disappears, <b>blue solution</b> forms" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "C2f-04",
+      "title": "Preparing pure, dry hydrated copper(II) sulfate crystals",
+      "spec": ["C2.39", "C2.42"],
+      "level": "core",
+      "stimulus": "The diagram shows the four laboratory stages used to make hydrated copper(II) sulfate crystals from insoluble black copper(II) oxide and dilute sulfuric acid.",
+      "diagram": { "source": "dg", "maker": "saltprep", "hard": false, "seed": 1, "daOnly": true },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C2.39", "C2.42"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 4,
+          "text": "Describe clearly how a student carries out Stages 1 to 4 to obtain <b>pure, dry hydrated copper(II) sulfate crystals</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Warm</b> dilute sulfuric acid and stir in <b>excess</b> copper(II) oxide until black solid remains unreacted" },
+              { "code": "MP2", "text": "<b>Filter</b> the mixture to remove excess unreacted copper(II) oxide residue" },
+              { "code": "MP3", "text": "Heat the blue filtrate gently (on a water bath) to evaporate water to the <b>crystallisation point</b>, then leave to <b>cool</b>" },
+              { "code": "MP4", "text": "<b>Filter off</b> the crystals and <b>pat dry between filter papers</b> (or leave in a warm place)" }
+            ],
+            "reject": ["boil the solution to dryness", "dry crystals in a hot oven"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C2.39", "C2.42"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why the dilute sulfuric acid is <b>warmed</b> in Stage 1, and why <b>excess</b> copper(II) oxide is used.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Warming <b>increases the rate of reaction</b> (acid + metal oxide is slow when cold)" },
+              { "code": "MP2", "text": "Excess CuO ensures <b>all the sulfuric acid reacts</b> so no acid contaminates the salt solution" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "C2f-05",
+      "title": "Evaluating mistakes in soluble salt preparation",
+      "spec": ["C2.37", "C2.39", "C2.42"],
+      "level": "stretch",
+      "stimulus": "Two students attempt to prepare blue hydrated copper(II) sulfate crystals (CuSO₄·5H₂O): Student A adds copper metal turnings to dilute sulfuric acid; Student B uses copper(II) oxide properly, then heats the evaporating basin strongly over a roaring Bunsen flame until completely dry.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C2.37"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "Explain why <b>Student A</b> observes no reaction at all.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Copper is below hydrogen</b> in the reactivity series (unreactive)" },
+              { "code": "MP2", "text": "So copper cannot displace hydrogen from dilute sulfuric acid" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C2.39", "C2.42"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Describe what <b>Student B</b> obtains instead of blue crystals, and explain how Stage 3 should be modified.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Obtains a <b>white powder</b> of <b>anhydrous copper(II) sulfate</b> (CuSO₄)" },
+              { "code": "MP2", "text": "Roaring flame drives off the <b>water of crystallisation</b> (dehydration)" },
+              { "code": "MP3", "text": "Heat gently on a <b>steam / water bath</b> only until crystals appear at the edge (dip a cold glass rod), then cool" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "C2f-06",
+      "title": "Making magnesium sulfate from magnesium carbonate",
+      "spec": ["C2.34", "C2.37", "C2.39"],
+      "level": "stretch",
+      "stimulus": "A student prepares pure dry magnesium sulfate crystals by adding powdered magnesium carbonate (insoluble) spatula-by-spatula to cold dilute sulfuric acid.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C2.37", "C2.39"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why this reaction does <b>not</b> need warming, and give <b>two</b> visual signs showing that all the acid has reacted.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Metal carbonates react <b>rapidly with dilute acid at room temperature</b>" },
+              { "code": "MP2", "text": "Sign 1: <b>fizzing / effervescence stops</b> when more solid is added" },
+              { "code": "MP3", "text": "Sign 2: unreacted <b>white solid remains</b> at the bottom of the beaker" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C2.34", "C2.39"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why washing the final magnesium sulfate crystals on the filter paper with <b>large volumes of warm water</b> would be a mistake.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Magnesium sulfate is <b>soluble in water</b> (especially warm water)" },
+              { "code": "MP2", "text": "The crystals would <b>redissolve</b> and wash through the filter paper, drastically reducing yield" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    }
+  ]
+}

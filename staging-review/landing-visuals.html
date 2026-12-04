@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Main &amp; Student Landing Visuals Showcase · Staging Review</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111;--cream:#eeeae0;--paper:#fff;--muted:#5a5a5a;--line:#d8d3c4;--soft:#f6f4ee;
+  --green:#005e22;--green2:#00a03a;--bio:#2e7d32;--chem:#c8001e;--phys:#d08000;--maths:#7b1fa2;--ai:#0f766e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Barlow',Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45;font-size:15px;padding-bottom:80px}
+a{color:inherit}
+img.px{image-rendering:pixelated;image-rendering:crisp-edges}
+
+header{background:#111;color:var(--cream);padding:16px 22px;border-bottom:4px solid var(--green2)}
+.head-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.kick{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#86efac}
+header h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4.2vw,40px);line-height:.98;color:#fff}
+header h1 span{color:#facc15}
+.head-links{display:flex;gap:8px;flex-wrap:wrap}
+header a.pill{color:#eeeae0;text-decoration:none;font-weight:700;font-size:13.5px;border:1.5px solid #555;padding:5px 11px;border-radius:6px}
+header a.pill:hover{border-color:#facc15;color:#fff}
+
+/* Sticky jump + voting bar */
+.sbar{position:sticky;top:0;z-index:40;background:rgba(246,244,238,.96);backdrop-filter:blur(8px);border-bottom:2px solid #111}
+.sbar-in{max-width:1240px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.jumps{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.jumps a{font:700 13px/1 'Barlow',Arial,sans-serif;color:#222;text-decoration:none;padding:5px 9px;border-radius:6px;border:1.5px solid #ccc;background:#fff}
+.jumps a:hover{border-color:#111;background:#fff8d6}
+.copy-wrap{display:flex;gap:8px;align-items:center}
+.btn{font:700 13.5px/1 'Barlow',Arial,sans-serif;padding:7px 12px;border:2px solid #111;background:#fff;color:#111;cursor:pointer;box-shadow:0 2px 0 #111}
+.btn:hover{background:#fff8d6}
+.btn.gold{background:#facc15}
+
+.wrap{max-width:1240px;margin:0 auto;padding:22px 18px 0}
+
+/* Audit summary strip */
+.audit{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:24px}
+.acard{background:var(--paper);border:2px solid #111;padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+.acard .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.acard b{font:900 19px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.acard .grade{font:900 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.6px;text-transform:uppercase;padding:3px 7px;border:1.5px solid #111}
+.acard .grade.lo{background:#fee2e2;color:#991b1b}
+.acard .grade.mid{background:#fef3c7;color:#92400e}
+.acard .grade.hi{background:#dcfce7;color:#14532d}
+.acard p{font-size:13px;color:var(--muted);line-height:1.38}
+
+/* Section blocks */
+.sec{margin-top:36px;scroll-margin-top:64px}
+.sec-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:3.5px solid #111;padding-bottom:6px;margin-bottom:10px}
+.sec-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rcode{font:800 13.5px/1 ui-monospace,Consolas,monospace;background:#111;color:#facc15;padding:5px 9px;border-radius:4px}
+.sec h2{font:900 29px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.sec h2 small{font:600 14px 'Barlow',Arial,sans-serif;text-transform:none;color:var(--muted);margin-left:6px}
+.vote{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.vbtn{font:700 13px/1 'Barlow',Arial,sans-serif;padding:6px 11px;border:2px solid #111;background:#fff;cursor:pointer}
+.vbtn.ok.on{background:#16a34a;color:#fff}
+.vbtn.no.on{background:#dc2626;color:#fff}
+.vnote{width:100%;margin-top:8px;display:none}
+.vnote.show{display:block}
+.vnote input{width:100%;padding:7px 10px;border:2px solid #111;font:600 13.5px 'Barlow',Arial,sans-serif;background:#fffdf4}
+.lede{max-width:940px;font-size:15px;color:#222;margin-bottom:14px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:960px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+
+/* Baseline current cards */
+.base-box{background:#e6e1d5;border:2px dashed #888;padding:14px;margin-bottom:18px;border-radius:6px}
+.base-lbl{font:900 12px/1 'Barlow Condensed',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#444;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.rcard-old{display:flex;gap:12px;background:#fff;border:2px solid #111;padding:14px 16px;align-items:flex-start}
+.rcard-old img{width:28px;height:28px;flex:none;margin-top:2px}
+.rcard-old h3{font:900 22px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.rcard-old p{font-size:13.5px;color:var(--muted);margin-top:3px}
+
+/* =======================================================================
+   OPTION L-01: FADED RIGHT-EDGE UI PEEK CARDS (Recommended)
+   ======================================================================= */
+.peek-card{
+  position:relative;overflow:hidden;display:flex;gap:12px;align-items:flex-start;
+  background:#fff;border:2px solid #111;padding:15px 16px;min-height:118px;
+  transition:transform .14s ease,box-shadow .14s ease,background .14s ease;cursor:pointer;
+}
+.peek-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 0 #111,inset 5px 0 0 var(--acc,var(--green2));
+  background:#fffdf7;
+}
+.peek-copy{position:relative;z-index:2;max-width:66%;display:flex;flex-direction:column;gap:3px}
+.peek-top{display:flex;align-items:center;gap:8px}
+.peek-ic{
+  width:28px;height:28px;border-radius:5px;border:1.5px solid #111;
+  background:var(--accBg,#e8f5e9);display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+.peek-ic svg{width:17px;height:17px;display:block}
+.peek-copy h3{font:900 22px/1.02 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.2px}
+.peek-copy p{font-size:13.5px;color:#4a4a4a;line-height:1.35;margin-top:2px}
+
+/* Right-edge faded UI miniature */
+.peek-art{
+  position:absolute;right:-8px;top:6px;bottom:-6px;width:48%;z-index:1;pointer-events:none;
+  display:flex;align-items:center;justify-content:flex-end;padding-right:10px;
+  opacity:.42;transform:rotate(-3.5deg) translateX(4px);
+  transition:opacity .18s ease,transform .18s ease;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 26%,#000 58%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 26%,#000 58%);
+}
+.peek-card:hover .peek-art{opacity:.78;transform:rotate(-1.5deg) translateX(0)}
+
+/* Mini UI snippets shared between L-01 and L-02 */
+.mini-ui{
+  width:152px;background:#faf8f2;border:1.5px solid #111;border-radius:5px;
+  box-shadow:0 3px 0 rgba(0,0,0,.18);padding:6px 7px;font-family:'Barlow',Arial,sans-serif;color:#111;
+}
+.mini-mcq .qline{height:5px;width:82%;background:#222;border-radius:2px;margin-bottom:5px}
+.mini-mcq .opt{display:flex;align-items:center;gap:4px;font:700 9px/1.2 Barlow,sans-serif;padding:2.5px 4px;border:1px solid #bbb;border-radius:3px;margin-top:3px;background:#fff}
+.mini-mcq .opt.ok{background:#dcfce7;border-color:#15803d;color:#14532d}
+.mini-mcq .opt b{font-weight:900}
+
+.mini-fc-stack{position:relative;width:148px;height:88px}
+.mini-fc-back{position:absolute;right:0;top:2px;width:128px;height:76px;background:#fef3c7;border:1.5px solid #111;border-radius:5px;transform:rotate(5deg)}
+.mini-fc-front{position:absolute;left:4px;top:6px;width:132px;background:#fff;border:1.5px solid #111;border-radius:5px;padding:6px 7px;box-shadow:0 2px 0 #111}
+.mini-fc-front .tag{font:800 8px/1 'Barlow Condensed',sans-serif;letter-spacing:.7px;text-transform:uppercase;color:#fff;background:var(--chem);padding:1.5px 4px;border-radius:2px;display:inline-block}
+.mini-fc-front .kw{font:800 10.5px/1.15 Barlow,sans-serif;margin-top:3px}
+.mini-fc-front .ans{font:600 8.5px/1.2 Barlow,sans-serif;color:#15803d;margin-top:3px;border-top:1px dashed #ccc;padding-top:3px}
+.mini-fc-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:4px}
+.mini-fc-btns i{height:5px;border-radius:2px;display:block}
+
+.mini-les{position:relative;width:154px;height:90px}
+.mini-slide{position:absolute;right:0;top:0;width:126px;height:70px;background:#14261c;color:#fff;border:1.5px solid #111;border-radius:4px;padding:5px 6px}
+.mini-slide .sk{font:800 7.5px/1 'Barlow Condensed',sans-serif;color:#4ade80;letter-spacing:.8px;text-transform:uppercase}
+.mini-slide .st{font:900 11px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-top:2px}
+.mini-notes{position:absolute;left:0;bottom:0;width:122px;background:#fff;border:1.5px solid #111;border-radius:4px;padding:5px 6px;box-shadow:0 2px 0 #111}
+.mini-notes .nk{font:800 8px/1 'Barlow',sans-serif;color:var(--green);text-transform:uppercase}
+.mini-notes .nl{height:4px;background:#bbb;border-radius:2px;margin-top:3px}
+.mini-notes .nchk{margin-top:4px;background:#dcfce7;border-left:2.5px solid #15803d;padding:2px 4px;font:700 8px/1.1 Barlow,sans-serif;color:#14532d}
+
+.mini-sheet{width:142px;background:#fff;border:1.5px solid #111;border-radius:3px;padding:6px 7px;box-shadow:3px 3px 0 #d8d3c4,4.5px 4.5px 0 #111}
+.mini-sheet .sh-hd{display:flex;justify-content:space-between;border-bottom:1.5px solid #111;padding-bottom:3px;font:900 8.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.mini-sheet .sh-q{font:700 8.5px/1.2 Barlow,sans-serif;margin-top:4px}
+.mini-sheet .sh-ln{border-bottom:1px dotted #888;height:7px}
+.mini-sheet .sh-ms{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.mini-sheet .sh-ms span{font:800 7.5px/1 Barlow,sans-serif;background:#dcfce7;color:#15803d;border:1px solid #86efac;padding:1.5px 4px;border-radius:2px}
+.mini-sheet .sh-ms b{font:700 8px/1 Barlow,sans-serif;color:#555}
+
+.mini-trk{width:150px;background:#fff;border:1.5px solid #111;border-radius:4px;padding:5px 6px}
+.mini-trk .tbars{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:5px}
+.mini-trk .tbars i{height:5px;border-radius:2px;display:block;background:#e5e0d4;overflow:hidden;position:relative}
+.mini-trk .tbars i::after{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--c)}
+.mini-trk .trow{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:2.5px 0;border-top:1px solid #ebe6d9;font:700 8.5px/1 Barlow,sans-serif}
+.mini-trk .tcode{background:#2e7d32;color:#fff;padding:1.5px 4px;border-radius:2px;font:900 8px/1 'Barlow Condensed',sans-serif}
+.mini-trk .tpill{background:#dcfce7;color:#15803d;border:1px solid #86efac;padding:1px 4px;border-radius:2px;font-size:7.5px}
+
+.mini-ai{width:150px;background:#f4fbf9;border:1.5px solid #111;border-radius:5px;padding:5px 6px;display:flex;flex-direction:column;gap:4px}
+.mini-ai .ubub{align-self:flex-end;background:#111;color:#fff;font:700 8px/1.2 Barlow,sans-serif;padding:3px 5px;border-radius:5px 5px 1px 5px;max-width:88%}
+.mini-ai .abub{align-self:flex-start;background:#fff;border:1px solid #99f6e4;color:#111;font:600 8px/1.25 Barlow,sans-serif;padding:3px 5px;border-radius:5px 5px 5px 1px;max-width:94%}
+.mini-ai .acite{display:inline-block;background:#ccfbf1;color:#0f766e;font:800 7px/1 Barlow,sans-serif;padding:1px 3.5px;border-radius:2px;margin-left:2px}
+
+/* =======================================================================
+   OPTION L-02: TOP WINDOW STRIP CARDS (Editorial Split Preview)
+   ======================================================================= */
+.win-card{
+  background:#fff;border:2px solid #111;display:flex;flex-direction:column;overflow:hidden;
+  transition:transform .14s ease,box-shadow .14s ease;cursor:pointer;
+}
+.win-card:hover{transform:translateY(-3px);box-shadow:0 6px 0 #111}
+.win-top{
+  height:82px;background:var(--bg,#f3efe4);border-bottom:2px solid #111;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;padding:0 14px;
+}
+.win-kicker{
+  font:900 12px/1 'Barlow Condensed',sans-serif;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--acc,#005e22);background:rgba(255,255,255,.9);border:1.5px solid #111;padding:3px 7px;border-radius:3px;z-index:2;
+}
+.win-top .mini-wrap{transform:scale(.92) translateY(6px);transform-origin:right center}
+.win-body{padding:12px 15px 14px}
+.win-body h3{font:900 23px/1.02 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.win-body p{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.36}
+
+/* =======================================================================
+   OPTION L-03: TACTILE INK-AND-COLOUR DUOTONE STAMPS (Compact, Zero Bloat)
+   ======================================================================= */
+.stamp-card{
+  display:flex;gap:13px;align-items:flex-start;background:#fff;border:2px solid #111;padding:14px 15px;
+  transition:background .12s,box-shadow .12s;cursor:pointer;
+}
+.stamp-card:hover{background:#fffdf6;box-shadow:inset 6px 0 0 var(--acc,#00a03a)}
+.stamp{
+  width:46px;height:46px;flex:none;border:2px solid #111;border-radius:8px;box-shadow:0 3px 0 #111;
+  background:var(--bg,#fef3c7);display:flex;align-items:center;justify-content:center;
+}
+.stamp svg{width:30px;height:30px;display:block}
+.stamp-card h3{font:900 22px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.stamp-card p{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+
+/* =======================================================================
+   OPTION L-06: COMBINED L-03 TACTILE STAMP + L-01 FADED UI PEEK
+   ======================================================================= */
+.fade-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:8px 11px;background:#fff;border:1.5px solid #111;border-radius:6px}
+.fade-bar b{font:800 12.5px/1 'Barlow Condensed',sans-serif;letter-spacing:.9px;text-transform:uppercase;color:#333;margin-right:4px}
+.fade-bar button{font:700 12.5px/1 Barlow,sans-serif;padding:5px 10px;border:1.5px solid #bbb;border-radius:4px;background:var(--soft);color:#222;cursor:pointer}
+.fade-bar button:hover{border-color:#111}
+.fade-bar button.on{background:#111;color:#facc15;border-color:#111}
+
+.combo-grid{--peek-op:.34}
+.combo-grid[data-fade="whisper"]{--peek-op:.22}
+.combo-grid[data-fade="balanced"]{--peek-op:.34}
+.combo-grid[data-fade="crisp"]{--peek-op:.50}
+.combo-grid[data-fade="hover"]{--peek-op:0}
+
+.combo-card{
+  position:relative;overflow:hidden;display:flex;gap:13px;align-items:flex-start;
+  background:#fff;border:2px solid #111;padding:14px 15px;min-height:114px;
+  transition:transform .14s ease,box-shadow .14s ease,background .14s ease;cursor:pointer;
+}
+.combo-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 0 #111,inset 5px 0 0 var(--acc,#00a03a);
+  background:#fffdf6;
+}
+.combo-card .stamp{
+  position:relative;z-index:2;width:44px;height:44px;margin-top:1px;
+  transition:transform .15s ease;
+}
+.combo-card:hover .stamp{transform:translateY(-1px) scale(1.03)}
+.combo-copy{position:relative;z-index:2;max-width:57%;min-width:0}
+.combo-copy h3{font:900 22px/1.02 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.2px}
+.combo-copy p{font-size:13.5px;color:#4a4a4a;line-height:1.34;margin-top:3px}
+.combo-art{
+  position:absolute;right:-10px;top:6px;bottom:-6px;width:45%;z-index:1;pointer-events:none;
+  display:flex;align-items:center;justify-content:flex-end;padding-right:9px;
+  opacity:var(--peek-op,.34);transform:rotate(-3.5deg) translateX(6px);
+  transition:opacity .18s ease,transform .18s ease;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.42) 32%,#000 68%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.42) 32%,#000 68%);
+}
+.combo-card:hover .combo-art{opacity:.82;transform:rotate(-1.2deg) translateX(0)}
+
+/* Compact Student Home Explore Dock variant of L-03 + L-01 */
+.dock-subhead{font:900 14px/1 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#444;margin:16px 0 8px}
+.combo-dock{
+  position:relative;overflow:hidden;display:flex;gap:11px;align-items:center;
+  background:#fff;border:2px solid #111;padding:10px 13px;min-height:66px;
+  transition:background .12s,box-shadow .12s;cursor:pointer;
+}
+.combo-dock:hover{background:#fffbe6;box-shadow:inset 5px 0 0 var(--acc,#00a03a)}
+.combo-dock .stamp{position:relative;z-index:2;width:36px;height:36px;border-radius:6px;box-shadow:0 2px 0 #111}
+.combo-dock .stamp svg{width:23px;height:23px}
+.combo-dock .dcopy{position:relative;z-index:2;max-width:62%}
+.combo-dock .dcopy b{font:900 18.5px/1.02 'Barlow Condensed',sans-serif;text-transform:uppercase;display:block}
+.combo-dock .dcopy small{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
+.combo-dock .combo-art{top:2px;bottom:-8px;right:-14px;width:44%;transform:scale(.82) rotate(-3deg);transform-origin:right center}
+.combo-dock:hover .combo-art{opacity:.78;transform:scale(.85) rotate(-1deg)}
+
+/* =======================================================================
+   OPTION L-04: FEATURED INTERACTIVES & SUBJECT HEADERS
+   ======================================================================= */
+.fcard-demo{display:flex;flex-direction:column;background:#fff;border:2px solid #111;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.fcard-demo:hover{transform:translateY(-3px);box-shadow:0 6px 0 #111}
+.fcard-art{height:122px;background:var(--c);position:relative;overflow:hidden;color:#fff}
+.fcard-art .kicker{position:absolute;left:15px;top:11px;font:700 11.5px/1 Barlow,sans-serif;letter-spacing:1.8px;text-transform:uppercase;opacity:.92;z-index:2}
+.fcard-art h3{position:absolute;left:15px;bottom:11px;font:900 32px/.94 'Barlow Condensed',sans-serif;text-transform:uppercase;z-index:2}
+.fcard-art svg.rich{position:absolute;right:0;top:0;height:100%;width:64%;z-index:1}
+.fcard-body{padding:11px 15px 13px;font-size:14px;color:#333}
+
+/* =======================================================================
+   OPTION L-05: STUDENT HOME (/today/) ICON & DOCK COHESION
+   ======================================================================= */
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.split2{grid-template-columns:1fr}}
+.panel{background:#fff;border:2px solid #111;overflow:hidden}
+.panel-hd{padding:8px 13px;background:#151518;color:#fff;font:700 13.5px/1.2 Barlow,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.panel-hd .tag{font:900 11px/1 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;padding:3px 7px;border-radius:3px}
+.panel-hd .tag.old{background:#dc2626}
+.panel-hd .tag.new{background:#22c55e;color:#111}
+.panel-bd{padding:14px}
+
+.sh-head-demo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sh-head-demo h4{font:900 23px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;display:inline-flex;align-items:center;gap:7px}
+.sh-pill{font:700 11.5px/1 Barlow,sans-serif;text-transform:uppercase;padding:3px 7px;border-radius:4px;border:1px solid #eab308;background:#fef08a;color:#713f12}
+.sh-fc{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1.5px solid #ca8a04;border-radius:5px;background:#fef08a;color:#713f12;font:700 12.5px/1 Barlow,sans-serif}
+.sh-grp{padding:8px 11px;border-radius:6px;border-left:4px solid #d97706;background:#fffdf6;margin-top:8px}
+.sh-grp.blue{border-left-color:#2563eb;background:#f7faff}
+.sh-sub{font:900 13px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#92400e;display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.sh-grp.blue .sh-sub{color:#1e40af}
+.sh-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #ebe6d9;font-size:13.5px}
+.sh-row b{font:900 16.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.sh-cta{background:#facc15;border:2px solid #111;padding:4px 10px;border-radius:4px;font:700 12.5px/1 Barlow,sans-serif;display:inline-flex;align-items:center;gap:5px}
+
+.toast{position:fixed;right:18px;bottom:18px;z-index:200;background:#111;color:#fff;border:2px solid #facc15;border-radius:6px;padding:10px 14px;font:700 14px/1.3 Barlow,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);display:none}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div>
+      <div class="kick">v6.3 Design Exploration · Main Page &amp; Student Home</div>
+      <h1>Landing Page &amp; Icon <span>Upgrade Showcase</span></h1>
+    </div>
+    <div class="head-links">
+      <a class="pill" href="/staging-review/#showcases">← Staging Review Hub</a>
+      <a class="pill" href="/?dir=1" target="_blank">Current Main Page ↗</a>
+      <a class="pill" href="/today/" target="_blank">Current Student Home ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="sbar">
+  <div class="sbar-in">
+    <div class="jumps">
+      <a href="#L-06" style="background:#fef08a;border-color:#111">★ L-06 Combined (L-03 + L-01)</a>
+      <a href="#L-01">L-01 Faded UI Peek</a>
+      <a href="#L-02">L-02 Top Window</a>
+      <a href="#L-03">L-03 Duotone Stamps</a>
+      <a href="#L-04">L-04 Featured Games Art</a>
+      <a href="#L-05">L-05 Student Home Icons</a>
+    </div>
+    <div class="copy-wrap">
+      <span id="voteSummary" style="font-size:13px;font-weight:700;color:#444">0 voted</span>
+      <button type="button" class="btn gold" id="copyBtn">📋 Copy choices to paste in chat</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- HONEST VISUAL AUDIT SUMMARY -->
+  <div class="audit">
+    <div class="acard">
+      <div class="top"><b>6 Resource Boxes (`/`)</b><span class="grade lo">Needs love</span></div>
+      <p>All 6 use tiny <code>28×28</code> green wireframes. <b>Lessons</b> uses a TV monitor with a YouTube play triangle; <b>Practice</b> &amp; <b>Trackers</b> are plain lined rectangles with zero hint of what opens.</p>
+    </div>
+    <div class="acard">
+      <div class="top"><b>Featured Game Banners</b><span class="grade mid">Decent · Flat</span></div>
+      <p><code>feat-elements.svg</code>, <code>feat-cell.svg</code>, and <code>feat-typing.svg</code> are 34%-opacity white outlines — nowhere near as rich as the new Living Cell Lab or Breadventure art.</p>
+    </div>
+    <div class="acard">
+      <div class="top"><b>Student Home (`/today/`)</b><span class="grade mid">Emoji Mix</span></div>
+      <p>Layout is now clean, but headings &amp; buttons still rely on OS emojis (<code>📌 📝 📅 🃏 🎯</code>) while Breadventure &amp; Practice just moved to crisp custom pixel/study sprites.</p>
+    </div>
+    <div class="acard">
+      <div class="top"><b>Breadventure Banner (`/`)</b><span class="grade hi">Strong</span></div>
+      <p>The pixel world banner carries real atmosphere — can optionally sync its copy with Student Home and tuck a crisp <code>24×24</code> Cakelab/Professor badge in.</p>
+    </div>
+  </div>
+
+  <!-- CURRENT BASELINE FOR DIRECT COMPARISON -->
+  <div class="base-box">
+    <div class="base-lbl"><span>Current Live Baseline (`v6.2.0`) — What visitors see right now</span></div>
+    <div class="grid3">
+      <div class="rcard-old"><img src="/img/icons/res-practice.svg" alt=""><div><h3>Practice Questions</h3><p>Quick multiple-choice, calculation and diagram questions with instant marking — no game.</p></div></div>
+      <div class="rcard-old"><img src="/img/icons/res-lessons.svg" alt=""><div><h3>Lessons</h3><p>Revision Notes for catch-up at home and Class Slides for the board.</p></div></div>
+      <div class="rcard-old"><img src="/img/icons/res-ai.svg" alt=""><div><h3>IGCSE AI Tutor</h3><p>Ask questions using our Edexcel IGCSE notes (opens NotebookLM).</p></div></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       L-06: COMBINED L-03 TACTILE STAMPS + L-01 FADED RIGHT-EDGE UI PEEK
+       =================================================================== -->
+  <section class="sec" id="L-06" data-code="L-06" data-name="Option D (Combined): L-03 Tactile Duotone Stamps + L-01 Faded UI Peek">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="rcode">L-06</span><h2>Combined · `L-03` Tactile Stamps + `L-01` Faded UI Peek <small>(Bold icon left, soft destination preview right)</small></h2></div>
+      <div class="vote">
+        <button type="button" class="vbtn ok" data-v="want">✓ Want</button>
+        <button type="button" class="vbtn no" data-v="skip">✗ Skip</button>
+      </div>
+      <div class="vnote"><input type="text" placeholder="Optional note for L-06 (e.g. which resting fade level you prefer: Whisper / Balanced / Crisp / Hover-only)…"></div>
+    </div>
+    <p class="lede">Combines the bold <code>44×44</code> neo-brutalist duotone stamps on the left (<code>L-03</code>) with the gradient-masked destination UI snippet tucked into the right edge (<code>L-01</code>). Dropping the tiny inline badge keeps the left side grounded while the right edge whispers what opens — sharpening to 82% on hover. Test the resting snippet strength below:</p>
+
+    <div class="fade-bar" id="fadeBar">
+      <b>Resting snippet fade:</b>
+      <button type="button" data-fade="whisper">Whisper (22%)</button>
+      <button type="button" class="on" data-fade="balanced">Balanced (34%)</button>
+      <button type="button" data-fade="crisp">Crisp (50%)</button>
+      <button type="button" data-fade="hover">Hover-only (0% → 82%)</button>
+    </div>
+
+    <div class="grid3 combo-grid" id="comboMain" data-fade="balanced">
+      <!-- 1. Practice Questions -->
+      <div class="combo-card" style="--acc:#16a34a;--bg:#dcfce7">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="22" height="24" rx="3" fill="#fff" stroke="#111" stroke-width="2.2"/><rect x="8.5" y="8.5" width="15" height="6" rx="1.5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.6"/><path d="M10.5 11.6l1.6 1.6 3.2-3.2" stroke="#14532d" stroke-width="2" stroke-linecap="round"/><path d="M9 18.5h14M9 22.5h9" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="combo-copy">
+          <h3>Practice Questions</h3>
+          <p>Multiple-choice, calculation &amp; diagram drills with instant marking.</p>
+        </div>
+        <div class="combo-art">
+          <div class="mini-ui mini-mcq">
+            <div class="qline"></div>
+            <div class="opt"><b>A</b> <span>Cell wall</span></div>
+            <div class="opt ok"><b>B ✓</b> <span>Mitochondria</span></div>
+            <div class="opt"><b>C</b> <span>Vacuole</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Flashcards -->
+      <div class="combo-card" style="--acc:#c8001e;--bg:#fee2e2">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><rect x="9" y="5" width="17" height="20" rx="2.5" transform="rotate(7 9 5)" fill="#fca5a5" stroke="#111" stroke-width="2"/><rect x="5" y="7" width="18" height="20" rx="2.5" fill="#fff" stroke="#111" stroke-width="2.2"/><path d="M14 11.5l-2.5 5h4l-2 5" stroke="#c8001e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="combo-copy">
+          <h3>Flashcards</h3>
+          <p>Examiner key words, definitions, tests &amp; equations with spaced recall.</p>
+        </div>
+        <div class="combo-art">
+          <div class="mini-fc-stack">
+            <div class="mini-fc-back"></div>
+            <div class="mini-fc-front">
+              <span class="tag">C1.42 · IONIC</span>
+              <div class="kw">Define ionic bond</div>
+              <div class="ans">Electrostatic attraction…</div>
+              <div class="mini-fc-btns"><i style="background:#fca5a5"></i><i style="background:#fde047"></i><i style="background:#86efac"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Lessons -->
+      <div class="combo-card" style="--acc:#005e22;--bg:#d1fae5">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><rect x="11" y="5" width="17" height="12" rx="2" fill="#14261c" stroke="#111" stroke-width="2"/><path d="M15 9.5h9M15 12.8h6" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="13" width="15" height="14" rx="2" fill="#fff" stroke="#111" stroke-width="2.2"/><path d="M7.5 17.5h8M7.5 21h8M7.5 24h5" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div class="combo-copy">
+          <h3>Lessons</h3>
+          <p>Step-by-step Revision Notes for home &amp; 16:9 Class Slides for the board.</p>
+        </div>
+        <div class="combo-art">
+          <div class="mini-les">
+            <div class="mini-slide">
+              <div class="sk">B2.10 · SLIDE 14</div>
+              <div class="st">Active Site &amp; Lock-and-Key</div>
+            </div>
+            <div class="mini-notes">
+              <div class="nk">Step 2 · Notes</div>
+              <div class="nl" style="width:88%"></div>
+              <div class="nchk">✓ Quick check</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Worksheets & Booklets -->
+      <div class="combo-card" style="--acc:#d97706;--bg:#fef3c7">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><path d="M7 4h13l5 5v19H7z" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 4v5h5" stroke="#111" stroke-width="2" stroke-linejoin="round"/><rect x="10.5" y="12" width="11" height="5" rx="1" fill="#fde047" stroke="#111" stroke-width="1.5"/><path d="M10.5 20.5h11M10.5 24h7" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div class="combo-copy">
+          <h3>Worksheets &amp; Booklets</h3>
+          <p>Topic worksheets, whole-topic exam booklets &amp; Physics 6-markers.</p>
+        </div>
+        <div class="combo-art">
+          <div class="mini-sheet">
+            <div class="sh-hd"><span>2c Enzymes</span><span>[4 marks]</span></div>
+            <div class="sh-q">1(a) Explain why rate falls above 45 °C:</div>
+            <div class="sh-ln"></div>
+            <div class="sh-ln"></div>
+            <div class="sh-ms"><span>✓ Mark scheme</span><b>A4 / Web</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Spec Trackers -->
+      <div class="combo-card" style="--acc:#2563eb;--bg:#dbeafe">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><rect x="6" y="5" width="20" height="23" rx="2.5" fill="#fff" stroke="#111" stroke-width="2.2"/><rect x="9.5" y="9" width="13" height="3.2" rx="1" fill="#2e7d32"/><rect x="9.5" y="14.4" width="10" height="3.2" rx="1" fill="#c8001e"/><rect x="9.5" y="19.8" width="11.5" height="3.2" rx="1" fill="#d08000"/></svg></div>
+        <div class="combo-copy">
+          <h3>Spec Trackers</h3>
+          <p>Every IGCSE spec point: track 2-day proof, key words &amp; resources.</p>
+        </div>
+        <div class="combo-art">
+          <div class="mini-trk">
+            <div class="tbars">
+              <i style="--w:72%;--c:#2e7d32"></i>
+              <i style="--w:54%;--c:#c8001e"></i>
+              <i style="--w:46%;--c:#d08000"></i>
+            </div>
+            <div class="trow"><span class="tcode">B 1.1</span><span class="tpill">✓ Proved</span></div>
+            <div class="trow"><span class="tcode">B 1.2</span><span class="tpill">✓ Proved</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. IGCSE AI Tutor -->
+      <div class="combo-card" style="--acc:#0f766e;--bg:#ccfbf1">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><path d="M5 8a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H13l-5 4.5V22H8a3 3 0 0 1-3-3z" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 9.5l1.5 3.3 3.3 1.5-3.3 1.5-1.5 3.3-1.5-3.3-3.3-1.5 3.3-1.5z" fill="#0f766e"/></svg></div>
+        <div class="combo-copy">
+          <h3>IGCSE AI Tutor</h3>
+          <p>Ask questions grounded strictly in our Edexcel IGCSE notes.</p>
+        </div>
+        <div class="combo-art">
+          <div class="mini-ai">
+            <div class="ubub">Why does molten NaCl conduct?</div>
+            <div class="abub"><b>Ions</b> are free to move <span class="acite">C1.42</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Matching compact Explore Dock on Student Home (/today/) -->
+    <div class="dock-subhead">And how the same `L-03 + L-01` combo scales down cleanly for the Student Home (`/today/`) Explore Dock:</div>
+    <div class="grid3 combo-grid" id="comboDock" data-fade="balanced">
+      <div class="combo-dock" style="--acc:#005e22;--bg:#d1fae5">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><rect x="11" y="5" width="17" height="12" rx="2" fill="#14261c" stroke="#111" stroke-width="2"/><path d="M15 9.5h9M15 12.8h6" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="13" width="15" height="14" rx="2" fill="#fff" stroke="#111" stroke-width="2.2"/><path d="M7.5 17.5h8M7.5 21h8M7.5 24h5" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div class="dcopy"><b>Lessons</b><small>Revision Notes (7/12 read) &amp; Slides</small></div>
+        <div class="combo-art"><div class="mini-les"><div class="mini-slide"><div class="sk">SLIDE 14</div><div class="st">Active Site</div></div><div class="mini-notes"><div class="nk">Step 2</div><div class="nchk">✓ Check</div></div></div></div>
+      </div>
+      <div class="combo-dock" style="--acc:#c8001e;--bg:#fee2e2">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><rect x="9" y="5" width="17" height="20" rx="2.5" transform="rotate(7 9 5)" fill="#fca5a5" stroke="#111" stroke-width="2"/><rect x="5" y="7" width="18" height="20" rx="2.5" fill="#fff" stroke="#111" stroke-width="2.2"/><path d="M14 11.5l-2.5 5h4l-2 5" stroke="#c8001e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="dcopy"><b>Flashcards</b><small>Spaced recall &amp; key words</small></div>
+        <div class="combo-art"><div class="mini-fc-stack"><div class="mini-fc-back"></div><div class="mini-fc-front"><span class="tag">C1.42</span><div class="kw">Ionic bond</div></div></div></div>
+      </div>
+      <div class="combo-dock" style="--acc:#16a34a;--bg:#dcfce7">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="22" height="24" rx="3" fill="#fff" stroke="#111" stroke-width="2.2"/><rect x="8.5" y="8.5" width="15" height="6" rx="1.5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.6"/><path d="M10.5 11.6l1.6 1.6 3.2-3.2" stroke="#14532d" stroke-width="2" stroke-linecap="round"/><path d="M9 18.5h14M9 22.5h9" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="dcopy"><b>Practice Questions</b><small>MCQ &amp; diagram drills</small></div>
+        <div class="combo-art"><div class="mini-ui mini-mcq"><div class="qline"></div><div class="opt ok"><b>B ✓</b> <span>Mitochondria</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       L-01: FADED RIGHT-EDGE UI PEEK CARDS
+       =================================================================== -->
+  <section class="sec" id="L-01" data-code="L-01" data-name="Option A: Faded Right-Edge UI Peek Cards">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="rcode">L-01</span><h2>Option A · Faded UI Peek Cards <small>(Recommended — same compact height, instant visual recognition)</small></h2></div>
+      <div class="vote">
+        <button type="button" class="vbtn ok" data-v="want">✓ Want</button>
+        <button type="button" class="vbtn no" data-v="skip">✗ Skip</button>
+      </div>
+      <div class="vnote"><input type="text" placeholder="Optional tweak note for L-01 (e.g. make snippets subtler/stronger, keep or drop small badge icon)…"></div>
+    </div>
+    <p class="lede">Keeps the exact fast 3×2 grid height on <code>/</code>, swaps the generic wireframes for crisp colour-coded badges, and tucks a <b>faded, gradient-masked miniature of the real UI</b> into the right side of every card (sharpening gently when hovered so students &amp; teachers see immediately what awaits inside).</p>
+
+    <div class="grid3">
+      <!-- 1. Practice Questions -->
+      <div class="peek-card" style="--acc:#15803d;--accBg:#dcfce7">
+        <div class="peek-copy">
+          <div class="peek-top">
+            <span class="peek-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="#bbf7d0"/><path d="M8.5 12.3l2.4 2.4 4.8-5"/></svg></span>
+            <h3>Practice Questions</h3>
+          </div>
+          <p>Quick multiple-choice, calculation and diagram questions with instant marking — no game.</p>
+        </div>
+        <div class="peek-art">
+          <div class="mini-ui mini-mcq">
+            <div class="qline"></div>
+            <div class="opt"><b>A</b> <span>Cell wall</span></div>
+            <div class="opt ok"><b>B ✓</b> <span>Mitochondria</span></div>
+            <div class="opt"><b>C</b> <span>Vacuole</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Flashcards -->
+      <div class="peek-card" style="--acc:#c8001e;--accBg:#fee2e2">
+        <div class="peek-copy">
+          <div class="peek-top">
+            <span class="peek-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8c0013" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="13" height="15" rx="2" fill="#fecaca"/><rect x="4" y="6" width="13" height="15" rx="2" fill="#fff"/><path d="M8 12h5M8 15.5h3.5"/></svg></span>
+            <h3>Flashcards</h3>
+          </div>
+          <p>Memorise key words, definitions, tests and equations with spaced recall.</p>
+        </div>
+        <div class="peek-art">
+          <div class="mini-fc-stack">
+            <div class="mini-fc-back"></div>
+            <div class="mini-fc-front">
+              <span class="tag">C1.42 · IONIC</span>
+              <div class="kw">Define ionic bond</div>
+              <div class="ans">Electrostatic attraction between…</div>
+              <div class="mini-fc-btns"><i style="background:#fca5a5"></i><i style="background:#fde047"></i><i style="background:#86efac"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Lessons -->
+      <div class="peek-card" style="--acc:#005e22;--accBg:#dcfce7">
+        <div class="peek-copy">
+          <div class="peek-top">
+            <span class="peek-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#005e22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h8v13H3z" fill="#bbf7d0"/><path d="M11 5.5h10v9H11z" fill="#fff"/><path d="M14 17.5h5"/></svg></span>
+            <h3>Lessons</h3>
+          </div>
+          <p>Step-by-step Revision Notes for home and 16:9 Class Slides for the board.</p>
+        </div>
+        <div class="peek-art">
+          <div class="mini-les">
+            <div class="mini-slide">
+              <div class="sk">B2.10 · SLIDE 14</div>
+              <div class="st">Active Site &amp; Lock-and-Key</div>
+            </div>
+            <div class="mini-notes">
+              <div class="nk">Step 2 · Notes</div>
+              <div class="nl" style="width:88%"></div>
+              <div class="nchk">✓ Quick check</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Worksheets & Booklets -->
+      <div class="peek-card" style="--acc:#b45309;--accBg:#fef3c7">
+        <div class="peek-copy">
+          <div class="peek-top">
+            <span class="peek-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3.5 3.5V20.5H6z" fill="#fde68a"/><path d="M9.5 11h5.5M9.5 14.5h5.5"/></svg></span>
+            <h3>Worksheets &amp; Booklets</h3>
+          </div>
+          <p>Topic worksheets, whole-topic exam booklets &amp; Physics 6-markers with mark schemes.</p>
+        </div>
+        <div class="peek-art">
+          <div class="mini-sheet">
+            <div class="sh-hd"><span>2c Enzymes</span><span>[4 marks]</span></div>
+            <div class="sh-q">1(a) Explain why rate falls above 45 °C:</div>
+            <div class="sh-ln"></div>
+            <div class="sh-ln"></div>
+            <div class="sh-ms"><span>✓ Mark scheme</span><b>A4 / Web</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Spec Trackers -->
+      <div class="peek-card" style="--acc:#1d4ed8;--accBg:#dbeafe">
+        <div class="peek-copy">
+          <div class="peek-top">
+            <span class="peek-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4" width="15" height="16.5" rx="2" fill="#bfdbfe"/><path d="M8 10l1.6 1.6L13 8.4M8 15l1.6 1.6L13 13.4"/></svg></span>
+            <h3>Spec Trackers</h3>
+          </div>
+          <p>Every IGCSE spec point in one place: track 2-day proof, key words and resources.</p>
+        </div>
+        <div class="peek-art">
+          <div class="mini-trk">
+            <div class="tbars">
+              <i style="--w:72%;--c:#2e7d32"></i>
+              <i style="--w:54%;--c:#c8001e"></i>
+              <i style="--w:46%;--c:#d08000"></i>
+            </div>
+            <div class="trow"><span class="tcode">B 1.1</span><span class="tpill">✓ Proved</span></div>
+            <div class="trow"><span class="tcode">B 1.2</span><span class="tpill">✓ Proved</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. IGCSE AI Tutor -->
+      <div class="peek-card" style="--acc:#0f766e;--accBg:#ccfbf1">
+        <div class="peek-copy">
+          <div class="peek-top">
+            <span class="peek-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z" fill="#99f6e4"/><path d="M12 7.5l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="#0f766e" stroke="none"/></svg></span>
+            <h3>IGCSE AI Tutor</h3>
+          </div>
+          <p>Ask questions grounded strictly in our Edexcel IGCSE notes (NotebookLM).</p>
+        </div>
+        <div class="peek-art">
+          <div class="mini-ai">
+            <div class="ubub">Why does molten NaCl conduct?</div>
+            <div class="abub"><b>Ions</b> are free to move and carry charge <span class="acite">C1.42</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       L-02: TOP WINDOW STRIP CARDS
+       =================================================================== -->
+  <section class="sec" id="L-02" data-code="L-02" data-name="Option B: Top Window Strip Cards">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="rcode">L-02</span><h2>Option B · Top "Window Strip" Cards <small>(Boldest — dedicated preview strip above every card title)</small></h2></div>
+      <div class="vote">
+        <button type="button" class="vbtn ok" data-v="want">✓ Want</button>
+        <button type="button" class="vbtn no" data-v="skip">✗ Skip</button>
+      </div>
+      <div class="vnote"><input type="text" placeholder="Optional tweak note for L-02…"></div>
+    </div>
+    <p class="lede">Gives each of the 6 resource cards a <b>dedicated 82px top preview window</b> (like the Featured Games cards below it), so the miniature UI never overlaps text at all — adds ~65px to total grid height in exchange for crystal-clear separation.</p>
+
+    <div class="grid3">
+      <div class="win-card" style="--acc:#15803d;--bg:#eaf7ee">
+        <div class="win-top"><span class="win-kicker">Instant Marking</span><div class="mini-wrap"><div class="mini-ui mini-mcq"><div class="qline"></div><div class="opt ok"><b>B ✓</b> <span>Mitochondria</span></div><div class="opt"><b>C</b> <span>Vacuole</span></div></div></div></div>
+        <div class="win-body"><h3>Practice Questions</h3><p>Multiple-choice, calculation and diagram questions — progress saves automatically.</p></div>
+      </div>
+
+      <div class="win-card" style="--acc:#005e22;--bg:#e7efe9">
+        <div class="win-top"><span class="win-kicker">Notes + Slides</span><div class="mini-wrap"><div class="mini-les"><div class="mini-slide"><div class="sk">SLIDE 14</div><div class="st">Active Site</div></div><div class="mini-notes"><div class="nk">Step 2 · Notes</div><div class="nchk">✓ Quick check</div></div></div></div></div>
+        <div class="win-body"><h3>Lessons</h3><p>Step-by-step Revision Notes for catch-up at home and 16:9 Class Slides for the board.</p></div>
+      </div>
+
+      <div class="win-card" style="--acc:#0f766e;--bg:#e3f6f3">
+        <div class="win-top"><span class="win-kicker">NotebookLM</span><div class="mini-wrap"><div class="mini-ai"><div class="ubub">Why does molten NaCl conduct?</div><div class="abub"><b>Ions</b> are free to move <span class="acite">C1.42</span></div></div></div></div>
+        <div class="win-body"><h3>IGCSE AI Tutor</h3><p>Ask questions grounded strictly in our Edexcel IGCSE notes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       L-03: TACTILE INK-AND-COLOUR DUOTONE STAMPS
+       =================================================================== -->
+  <section class="sec" id="L-03" data-code="L-03" data-name="Option C: 46x46 Ink-and-Colour Duotone Stamps">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="rcode">L-03</span><h2>Option C · Tactile Ink-and-Colour Stamps <small>(Cleanest — replaces generic wireframes without UI miniatures)</small></h2></div>
+      <div class="vote">
+        <button type="button" class="vbtn ok" data-v="want">✓ Want</button>
+        <button type="button" class="vbtn no" data-v="skip">✗ Skip</button>
+      </div>
+      <div class="vnote"><input type="text" placeholder="Optional tweak note for L-03 (note: can also combine L-03 stamps WITH L-01 faded peeks!)…"></div>
+    </div>
+    <p class="lede">If you prefer keeping card backgrounds completely clean, upgrading the tiny <code>28×28</code> single-stroke icons to <b><code>46×46</code> Neo-brutalist `#111`-bordered duotone stamps</b> fixes the misleading TV icon on Lessons and gives each tool its own memorable silhouette and colour.</p>
+
+    <div class="grid3">
+      <div class="stamp-card" style="--acc:#16a34a;--bg:#dcfce7">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="22" height="24" rx="3" fill="#fff" stroke="#111" stroke-width="2.2"/><rect x="8.5" y="8.5" width="15" height="6" rx="1.5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.6"/><path d="M10.5 11.6l1.6 1.6 3.2-3.2" stroke="#14532d" stroke-width="2" stroke-linecap="round"/><path d="M9 18.5h14M9 22.5h9" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h3>Practice Questions</h3><p>Multiple-choice, calculation &amp; diagram drills with instant marking.</p></div>
+      </div>
+
+      <div class="stamp-card" style="--acc:#c8001e;--bg:#fee2e2">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><rect x="9" y="5" width="17" height="20" rx="2.5" transform="rotate(7 9 5)" fill="#fca5a5" stroke="#111" stroke-width="2"/><rect x="5" y="7" width="18" height="20" rx="2.5" fill="#fff" stroke="#111" stroke-width="2.2"/><path d="M14 11.5l-2.5 5h4l-2 5" stroke="#c8001e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><h3>Flashcards</h3><p>Examiner key words, definitions, chemical tests &amp; equations.</p></div>
+      </div>
+
+      <div class="stamp-card" style="--acc:#005e22;--bg:#d1fae5">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><rect x="11" y="5" width="17" height="12" rx="2" fill="#14261c" stroke="#111" stroke-width="2"/><path d="M15 9.5h9M15 12.8h6" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="13" width="15" height="14" rx="2" fill="#fff" stroke="#111" stroke-width="2.2"/><path d="M7.5 17.5h8M7.5 21h8M7.5 24h5" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div><h3>Lessons</h3><p>Split Class Slides + step-by-step Revision Notes icon (no YouTube TV!).</p></div>
+      </div>
+
+      <div class="stamp-card" style="--acc:#d97706;--bg:#fef3c7">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><path d="M7 4h13l5 5v19H7z" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 4v5h5" stroke="#111" stroke-width="2" stroke-linejoin="round"/><rect x="10.5" y="12" width="11" height="5" rx="1" fill="#fde047" stroke="#111" stroke-width="1.5"/><path d="M10.5 20.5h11M10.5 24h7" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div><h3>Worksheets &amp; Booklets</h3><p>Printable A4 topic sheets, exam booklets &amp; mark schemes.</p></div>
+      </div>
+
+      <div class="stamp-card" style="--acc:#2563eb;--bg:#dbeafe">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><rect x="6" y="5" width="20" height="23" rx="2.5" fill="#fff" stroke="#111" stroke-width="2.2"/><rect x="9.5" y="9" width="13" height="3.2" rx="1" fill="#2e7d32"/><rect x="9.5" y="14.4" width="10" height="3.2" rx="1" fill="#c8001e"/><rect x="9.5" y="19.8" width="11.5" height="3.2" rx="1" fill="#d08000"/></svg></div>
+        <div><h3>Spec Trackers</h3><p>Biology, Chemistry &amp; Physics bars + 2-day proved spec points.</p></div>
+      </div>
+
+      <div class="stamp-card" style="--acc:#0f766e;--bg:#ccfbf1">
+        <div class="stamp"><svg viewBox="0 0 32 32" fill="none"><path d="M5 8a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H13l-5 4.5V22H8a3 3 0 0 1-3-3z" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 9.5l1.5 3.3 3.3 1.5-3.3 1.5-1.5 3.3-1.5-3.3-3.3-1.5 3.3-1.5z" fill="#0f766e"/></svg></div>
+        <div><h3>IGCSE AI Tutor</h3><p>Speech bubble + grounding spark instead of a generic robot head.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       L-04: FEATURED INTERACTIVES BANNER ART UPGRADE
+       =================================================================== -->
+  <section class="sec" id="L-04" data-code="L-04" data-name="Richer In-Game Art on Featured Interactives Cards">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="rcode">L-04</span><h2>Featured Interactives · Richer In-Game Art <small>(Replacing faint 34%-opacity white outlines)</small></h2></div>
+      <div class="vote">
+        <button type="button" class="vbtn ok" data-v="want">✓ Want</button>
+        <button type="button" class="vbtn no" data-v="skip">✗ Skip</button>
+      </div>
+      <div class="vnote"><input type="text" placeholder="Optional tweak note for L-04…"></div>
+    </div>
+    <p class="lede">Upgrades the 3 Featured Game headers on <code>/</code> with multi-layered SVG scenes taken directly from the games themselves: periodic table tiles + Bohr electron shells, stained plant/animal organelle cross-section, and falling examiner key words + the existential teapot.</p>
+
+    <div class="grid3">
+      <div class="fcard-demo">
+        <div class="fcard-art" style="--c:#8c0013">
+          <span class="kicker">Chemistry · Solo &amp; Team</span>
+          <h3>Elements<br>1–20</h3>
+          <svg class="rich" viewBox="0 0 240 122" fill="none">
+            <g transform="translate(88,14) rotate(-6)">
+              <rect width="54" height="64" rx="5" fill="rgba(255,255,255,.16)" stroke="#fda4af" stroke-width="2"/>
+              <text x="8" y="16" fill="#fde047" font-family="Barlow,sans-serif" font-weight="800" font-size="11">11</text>
+              <text x="27" y="42" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="28">Na</text>
+              <text x="27" y="56" text-anchor="middle" fill="#fecdd3" font-family="Barlow,sans-serif" font-weight="700" font-size="9">2, 8, 1</text>
+            </g>
+            <g transform="translate(168,61)">
+              <circle r="44" stroke="rgba(255,255,255,.22)" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <circle r="28" stroke="rgba(255,255,255,.38)" stroke-width="1.8"/>
+              <circle r="13" stroke="rgba(255,255,255,.55)" stroke-width="1.8"/>
+              <circle r="5" fill="#fde047"/>
+              <circle cx="0" cy="-13" r="3" fill="#fff"/><circle cx="0" cy="13" r="3" fill="#fff"/>
+              <circle cx="28" cy="0" r="3" fill="#fff"/><circle cx="-28" cy="0" r="3" fill="#fff"/>
+              <circle cx="31" cy="-31" r="3.6" fill="#4ade80"/>
+            </g>
+          </svg>
+        </div>
+        <div class="fcard-body">Periodic tiles + glowing valence shell instead of faint white boxes.</div>
+      </div>
+
+      <div class="fcard-demo">
+        <div class="fcard-art" style="--c:#1d6b2f">
+          <span class="kicker">Biology · Solo &amp; Team</span>
+          <h3>What The<br>Cell</h3>
+          <svg class="rich" viewBox="0 0 240 122" fill="none">
+            <g transform="translate(96,12)">
+              <rect x="0" y="0" width="128" height="98" rx="18" fill="rgba(134,239,172,.18)" stroke="#86efac" stroke-width="3"/>
+              <rect x="8" y="8" width="112" height="82" rx="13" fill="rgba(20,83,45,.45)" stroke="#bbf7d0" stroke-width="1.6"/>
+              <rect x="44" y="22" width="54" height="44" rx="12" fill="rgba(186,230,253,.28)" stroke="#7dd3fc" stroke-width="1.8"/>
+              <circle cx="28" cy="40" r="12" fill="rgba(216,180,254,.45)" stroke="#e9d5ff" stroke-width="2"/>
+              <circle cx="28" cy="40" r="4.5" fill="#f3e8ff"/>
+              <ellipse cx="32" cy="72" rx="11" ry="6" fill="rgba(253,186,116,.5)" stroke="#fed7aa" stroke-width="1.6"/>
+              <ellipse cx="86" cy="76" rx="9" ry="5" fill="#4ade80"/><ellipse cx="104" cy="36" rx="6" ry="10" fill="#4ade80"/>
+            </g>
+          </svg>
+        </div>
+        <div class="fcard-body">Colour-coded cell wall, sap vacuole, nucleus, mitochondria &amp; chloroplasts.</div>
+      </div>
+
+      <div class="fcard-demo">
+        <div class="fcard-art" style="--c:#9d174d">
+          <span class="kicker">All Sciences · v2</span>
+          <h3>Type Fast<br>or Perish</h3>
+          <svg class="rich" viewBox="0 0 240 122" fill="none">
+            <g font-family="ui-monospace,Consolas,monospace" font-weight="800">
+              <rect x="76" y="14" width="88" height="22" rx="4" fill="rgba(0,0,0,.38)" stroke="#fbcfe8" stroke-width="1.5"/>
+              <text x="84" y="29" fill="#fde047" font-size="11">OSMOSIS</text>
+              <rect x="128" y="46" width="98" height="22" rx="4" fill="rgba(0,0,0,.45)" stroke="#4ade80" stroke-width="1.6"/>
+              <text x="135" y="61" fill="#4ade80" font-size="10.5">CATALYST ✓</text>
+              <rect x="86" y="80" width="106" height="22" rx="4" fill="rgba(0,0,0,.38)" stroke="#fda4af" stroke-width="1.5"/>
+              <text x="93" y="95" fill="#fff" font-size="10.5">EXOTHERMIC</text>
+            </g>
+          </svg>
+        </div>
+        <div class="fcard-body">Falling examiner key-word pills with live typed highlight.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       L-05: STUDENT HOME (/today/) CUSTOM ICONS + MATCHING DOCK
+       =================================================================== -->
+  <section class="sec" id="L-05" data-code="L-05" data-name="Student Home (/today/): Replace OS Emojis with Crisp Study Icons + Upgrade Explore Dock">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="rcode">L-05</span><h2>Student Home (`/today/`) · Crisp Icons &amp; Matching Dock <small>(Replacing OS emojis across To do)</small></h2></div>
+      <div class="vote">
+        <button type="button" class="vbtn ok" data-v="want">✓ Want</button>
+        <button type="button" class="vbtn no" data-v="skip">✗ Skip</button>
+      </div>
+      <div class="vnote"><input type="text" placeholder="Optional tweak note for L-05…"></div>
+    </div>
+    <p class="lede">Windows 11 renders emojis like <code>📌 📝 📅 🃏</code> as shiny 3D cartoons that clash with our sharp ink borders and pixel adventurer. Swapping them for <b>crisp custom study icons</b> makes <code>/today/</code> look intentional on every school Chromebook, iPad and PC — and the bottom 6-tile Explore dock inherits whichever card style (<code>L-01</code> or <code>L-03</code>) you pick for the main page.</p>
+
+    <div class="split2">
+      <div class="panel">
+        <div class="panel-hd"><span>Current `/today/` (OS Emoji Soup)</span><span class="tag old">Current</span></div>
+        <div class="panel-bd">
+          <div class="sh-head-demo">
+            <h4>📌 To do</h4><span class="sh-pill">2 to do</span>
+            <span class="sh-fc">🃏 14 due</span>
+          </div>
+          <div class="sh-grp">
+            <div class="sh-sub">📝 Homework</div>
+            <div class="sh-row"><b>1f Ionic Bonding</b><span class="sh-cta">⚔️ Day 1</span></div>
+          </div>
+          <div class="sh-grp blue">
+            <div class="sh-sub">📅 Upcoming tests</div>
+            <div class="sh-row"><b>Year 10 Chemistry Test</b><span class="sh-cta">📝 Practice</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-hd"><span>Upgraded `/today/` (Crisp Custom Ink &amp; Pixel Icons)</span><span class="tag new">Proposed</span></div>
+        <div class="panel-bd">
+          <div class="sh-head-demo">
+            <h4>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2"><rect x="4" y="3.5" width="16" height="17" rx="2.5" fill="#fde047"/><path d="M8.5 12l2.5 2.5 4.8-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              To do
+            </h4>
+            <span class="sh-pill">2 to do</span>
+            <span class="sh-fc">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#713f12" stroke-width="2.2"><rect x="6" y="4" width="13" height="15" rx="2" fill="#fff"/><rect x="4" y="6" width="13" height="15" rx="2" fill="#fef08a"/></svg>
+              14 due
+            </span>
+          </div>
+          <div class="sh-grp">
+            <div class="sh-sub">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2.3"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z" fill="#fde68a"/></svg>
+              Homework
+            </div>
+            <div class="sh-row">
+              <b>1f Ionic Bonding</b>
+              <span class="sh-cta">
+                <svg width="14" height="14" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M9 1h2v2L5 9H3V7z" fill="#38bdf8"/><path d="M2 8h2v2H2zM1 10h2v1H1z" fill="#92400e"/></svg>
+                Day 1
+              </span>
+            </div>
+          </div>
+          <div class="sh-grp blue">
+            <div class="sh-sub">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2.2"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="#dbeafe"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+              Upcoming tests
+            </div>
+            <div class="sh-row">
+              <b>Year 10 Chemistry Test</b>
+              <span class="sh-cta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M5 12.5l4.2 4.2L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Practice
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const KEY = 'cbs.showcase.landing.v1';
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const secs = [...document.querySelectorAll('section.sec')];
+
+  function paint() {
+    let n = 0;
+    secs.forEach(s => {
+      const c = s.dataset.code, cur = state[c] || {};
+      if (cur.v) n++;
+      s.querySelectorAll('.vbtn').forEach(b => b.classList.toggle('on', b.dataset.v === cur.v));
+      const nw = s.querySelector('.vnote'), inp = nw && nw.querySelector('input');
+      if (nw) nw.classList.toggle('show', !!cur.v);
+      if (inp && inp.value !== (cur.note || '')) inp.value = cur.note || '';
+    });
+    document.getElementById('voteSummary').textContent = `${n} of ${secs.length} voted`;
+  }
+
+  secs.forEach(s => {
+    const c = s.dataset.code;
+    s.querySelectorAll('.vbtn').forEach(b => b.onclick = () => {
+      const cur = state[c] || {};
+      cur.v = cur.v === b.dataset.v ? null : b.dataset.v;
+      state[c] = cur; save(); paint();
+    });
+    const inp = s.querySelector('.vnote input');
+    if (inp) inp.oninput = () => { state[c] = Object.assign(state[c] || {}, { note: inp.value }); save(); };
+  });
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  let curFade = state._fade || 'whisper';
+  function applyFade(f) {
+    curFade = f;
+    state._fade = f; save();
+    document.querySelectorAll('#fadeBar button').forEach(b => b.classList.toggle('on', b.dataset.fade === f));
+    document.querySelectorAll('.combo-grid').forEach(g => g.dataset.fade = f);
+  }
+  document.querySelectorAll('#fadeBar button').forEach(b => b.onclick = () => applyFade(b.dataset.fade));
+  applyFade(curFade);
+
+  document.getElementById('copyBtn').onclick = async () => {
+    const lines = ['Landing & Student Home Visuals Choices:'];
+    secs.forEach(s => {
+      const c = s.dataset.code, nm = s.dataset.name, cur = state[c] || {};
+      if (!cur.v && !cur.note) return;
+      const extra = c === 'L-06' ? ` [resting fade: ${curFade}]` : '';
+      lines.push(`- ${c} (${nm}): ${(cur.v || 'note').toUpperCase()}${extra}${cur.note ? ' — ' + cur.note.trim() : ''}`);
+    });
+    if (lines.length === 1) { toast('Click ✓ Want or ✗ Skip on at least one option first.'); return; }
+    try { await navigator.clipboard.writeText(lines.join('\n')); toast('✓ Copied choices — paste straight into chat!'); }
+    catch (e) { toast(lines.join(' | ')); }
+  };
+
+  paint();
+})();
+</script>
+</body>
+</html>

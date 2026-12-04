@@ -1,0 +1,342 @@
+{
+  "topic": "P5b",
+  "subject": "physics",
+  "title": "Density and pressure",
+  "spec": "P5.3–P5.7",
+  "questions": [
+    {
+      "id": "P5b-01",
+      "title": "Measuring the density of an irregular stone",
+      "spec": ["P5.3", "P5.4"],
+      "level": "foundation",
+      "stimulus": "A student determines the density of a small irregular granite pebble using an electronic balance and a measuring cylinder partly filled with water.",
+      "diagram": { "source": "dg", "maker": "density", "hard": false, "seed": 2 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["P5.4"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Describe how the student accurately measures the <b>mass</b> and <b>volume</b> of the pebble.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Measure the mass of the dry pebble first on a zeroed <b>electronic top-pan balance</b>" },
+              { "code": "MP2", "text": "Record initial water volume in a measuring cylinder, gently submerge the pebble completely on a thread, and record final volume (read bottom of <b>meniscus at eye level</b>)" },
+              { "code": "MP3", "text": "Subtract initial volume from final volume to find the volume of water displaced (= pebble volume)" }
+            ],
+            "reject": ["weigh the pebble wet after removing it from water"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P5.3"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Another rock sample has a mass of <b>135 g</b> and displaces <b>50 cm³</b> of water. Calculate the <b>density</b> of the rock in <b>g/cm³</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "density = mass ÷ volume (ρ = m ÷ V)" },
+              { "code": "M2", "text": "ρ = 135 ÷ 50" },
+              { "code": "M3", "text": "<b>2.7 g/cm³</b>" }
+            ],
+            "reject": ["6750 (multiplied mass by volume)"]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "P5b-02",
+      "title": "Solid pressure: snowshoes vs boots",
+      "spec": ["P5.5"],
+      "level": "foundation",
+      "stimulus": "A hiker of weight <b>720 N</b> stands with both feet flat on deep snow. Wearing walking boots, the total contact area of both soles is <b>0.040 m²</b>. Wearing snowshoes, the total contact area increases to <b>0.24 m²</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P5.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>pressure</b> exerted on the snow when the hiker wears walking boots.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "pressure = force ÷ area (p = F ÷ A)" },
+              { "code": "M2", "text": "p = 720 ÷ 0.040" },
+              { "code": "M3", "text": "<b>18 000 Pa</b> (or 18 kPa / 18 000 N/m²)" }
+            ],
+            "reject": ["28.8 Pa (720 × 0.040)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P5.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why wearing snowshoes stops the hiker sinking into soft snow.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The same downward force (weight of 720 N) is spread over a <b>much larger contact area</b>", "link": "therefore" },
+              { "code": "MP2", "text": "Since p = F ÷ A, the <b>pressure on the snow decreases</b> (from 18 kPa to 3 kPa)" }
+            ],
+            "reject": ["snowshoes make the hiker weigh less"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P5b-03",
+      "title": "Liquid pressure with depth and direction",
+      "spec": ["P5.6", "P5.7"],
+      "level": "core",
+      "stimulus": "The diagram shows points at different depths inside a tank of liquid at rest. Take gravitational field strength <b>g = 10 N/kg</b>.",
+      "diagram": { "source": "dg", "maker": "pressure", "hard": false, "seed": 2 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["P5.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "A tiny pressure sensor at a fixed depth is rotated to face upwards, sideways and downwards. State what happens to the pressure reading.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "It stays the <b>same</b> because pressure at a point in a liquid at rest acts <b>equally in all directions</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P5.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "A diver descends to a depth of <b>15 m</b> in sea water of density <b>1030 kg/m³</b>. Calculate the <b>additional pressure</b> due to the sea water at this depth.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "pressure difference = height × density × gravitational field strength (p = h × ρ × g)" },
+              { "code": "M2", "text": "p = 15 × 1030 × 10" },
+              { "code": "M3", "text": "<b>154 500 Pa</b> (or 154.5 kPa)" }
+            ],
+            "accept": ["155 000 Pa (2–3 s.f.)"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 4
+    },
+    {
+      "id": "P5b-04",
+      "title": "Density of a regular metal block and rearranging ρ = m / V",
+      "spec": ["P5.3", "P5.4"],
+      "level": "core",
+      "stimulus": "A rectangular aluminium block measures <b>8.0 cm × 5.0 cm × 2.5 cm</b>. Aluminium has a density of <b>2700 kg/m³</b> (<b>2.7 g/cm³</b>).",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P5.3", "P5.4"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>volume</b> of the block in <b>cm³</b> and hence find its <b>mass</b> in <b>grams</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "V = 8.0 × 5.0 × 2.5 = <b>100 cm³</b>" },
+              { "code": "M2", "text": "Rearranging ρ = m ÷ V gives m = ρ × V = 2.7 × 100" },
+              { "code": "M3", "text": "<b>270 g</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["P5.4"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State a more precise instrument than a millimetre ruler for measuring the 2.5 cm thickness, and give <b>one</b> precaution to improve accuracy.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Vernier callipers</b> (or digital callipers / micrometer screw gauge)" },
+              { "code": "MP2", "text": "Check for <b>zero error</b> before measuring (or measure thickness in several places and calculate a mean)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "P5b-05",
+      "title": "Rearranging p = F / A for a hydraulic floor jack",
+      "spec": ["P5.5", "P5.6"],
+      "level": "core",
+      "stimulus": "Oil inside a sealed hydraulic car jack is at a uniform pressure of <b>4.5 × 10⁵ Pa</b>. The circular lifting piston has a cross-sectional area of <b>0.032 m²</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P5.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the upward <b>force</b> exerted by the oil on the lifting piston.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "p = F ÷ A" },
+              { "code": "M2", "text": "Rearranging gives F = p × A = (4.5 × 10⁵) × 0.032" },
+              { "code": "M3", "text": "<b>14 400 N</b> (or 14.4 kN)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P5.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "A mechanic pushes down on the narrow input piston with a force of <b>180 N</b> to generate the same pressure of <b>4.5 × 10⁵ Pa</b>. Calculate the <b>area</b> of the input piston.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "Rearranging p = F ÷ A gives A = F ÷ p = 180 ÷ (4.5 × 10⁵)" },
+              { "code": "M2", "text": "<b>4.0 × 10⁻⁴ m²</b> (or 0.0004 m²)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P5b-06",
+      "title": "Comparing liquid pressure in tanks of different widths",
+      "spec": ["P5.6", "P5.7"],
+      "level": "higher",
+      "stimulus": "Tank X is narrow (width 0.40 m) and holds fresh water (ρ = 1000 kg/m³) to a depth of <b>1.8 m</b>. Tank Y is much wider (width 2.5 m) and holds fresh water to the <b>same depth of 1.8 m</b>. Atmospheric pressure is <b>101 000 Pa</b> and <b>g = 10 N/kg</b>.",
+      "table": {
+        "headers": ["Container", "Width (m)", "Water depth (m)", "Liquid density (kg/m³)"],
+        "rows": [
+          ["Tank X", "0.40", "1.8", "1000"],
+          ["Tank Y", "2.50", "1.8", "1000"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P5.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A student claims: <i>\"The water pressure at the bottom of Tank Y is much greater because Tank Y holds a larger weight of water.\"</i> Explain why the student is <b>incorrect</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Liquid pressure depends <b>only on vertical depth h, liquid density ρ and g</b> (p = hρg), not on tank width or volume" },
+              { "code": "MP2", "text": "Both tanks have the same depth (1.8 m) of the same liquid (1000 kg/m³), so the pressure at the base is <b>equal</b> (extra weight in Y spreads over a proportionally larger base area)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P5.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>total pressure</b> (including atmospheric pressure) at the bottom of Tank X.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "Liquid pressure = h × ρ × g = 1.8 × 1000 × 10 = 18 000 Pa" },
+              { "code": "M2", "text": "Total pressure = atmospheric pressure + liquid pressure = 101 000 + 18 000" },
+              { "code": "M3", "text": "<b>119 000 Pa</b> (or 119 kPa)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    }
+  ]
+}

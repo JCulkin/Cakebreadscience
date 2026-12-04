@@ -76,9 +76,11 @@ for (const s of LJ.subjects) for (const sec of s.sections) for (const t of sec.t
     const target = vers.length ? `v${vers[vers.length - 1]}/` : 'draft/';
     fs.writeFileSync(rootIdx, `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">\n<title>${t.code} ${t.title} · Cakebread Science</title><meta http-equiv="refresh" content="0; url=${target}">\n<script>location.replace('${target}'+location.search+location.hash)</script></head>\n<body><p><a href="${target}">${t.code} ${t.title}</a></p></body></html>\n`);
   }
+  // Only expose frozen lessons (versions.length > 0) in student-facing spec-index.js
+  if (!(t.versions || []).length) continue;
   if (fs.existsSync(draft)) keys = [...new Set([...fs.readFileSync(draft, 'utf8').matchAll(/class="spec">\s*([\d.,\s–-]+)</g)].flatMap(m => expand(letter, m[1])))];
   if (!keys.length && t.spec) keys = expand(letter, t.spec);
-  addRes('lesson', `${s.name} ${t.code} ${t.title}${t.status === 'draft' && !(t.versions || []).length ? ' (draft)' : ''}`, `/${dir}/`, keys);
+  addRes('lesson', `${s.name} ${t.code} ${t.title}`, `/${dir}/`, keys);
 }
 
 /* ---- worksheets ---- */

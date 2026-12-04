@@ -8,7 +8,7 @@ description: Release checklist for merging staging into main (publishing the sit
 `staging` → `main` or trigger a production deploy, and only when the user says **"release" / "publish to main"**. All other chats
 must stop at `staging` and direct the user to the **MAIN** chat to publish. Each production deploy costs 15 Netlify credits (300 a month,
 renewing on the 29th); previews are free. Versions: major = platform change, minor = new feature, patch = fixes/content.
-Last release: **v6.1.0 "Clean Folder Restructure, 12/12 Checked Lessons, Diagnostic Question Bank & Admin Tools"** (2 Dec 2026, PR #9). **Next staging PR: #10** (`https://deploy-preview-10--cakebreadscience.netlify.app`).
+Last release: **v6.2.0 "Pre-Expansion Release: 12/12 Standardised Lessons, 2,816-Q Bank, Living Cell & Respiration Labs, World Map Upgrade & Student Home Redesign"** (3 Dec 2026, PR #10). **Next staging PR: #11** (`https://deploy-preview-11--cakebreadscience.netlify.app`).
 
 1. `git fetch origin`; list commits since the last release (`git log origin/main..origin/staging`).
 2. **Database paths:** `git diff origin/main..origin/staging | grep -oE "\.ref\(['\`][^'\`]+|collection\(['\"][a-zA-Z]+"` and compare

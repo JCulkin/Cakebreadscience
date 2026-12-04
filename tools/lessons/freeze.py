@@ -157,8 +157,10 @@ def freeze(topic, date, deck_only=False, notes_only=False):
         t['studentStatus'] = 'checked'
     elif deck_only:
         t['status'] = 'checked'
+        t.pop('reviewRound', None)
     else:
         t['status'] = 'checked'
+        t.pop('reviewRound', None)
         if t.get('split'):
             t['studentStatus'] = 'checked'
     t.setdefault('versions', [])
@@ -171,11 +173,15 @@ def freeze(topic, date, deck_only=False, notes_only=False):
             shutil.rmtree(old_dir)
     t['versions'] = [t['versions'][-1]]
     save(m); write_root(topic, t)
-    # Clear any old partial-review checkpoint when Class Slides are frozen so build_diff.py always uses v<latest>/
+    # Clear any old partial-review checkpoint & Round 1 PPTX screenshots when Class Slides are frozen
     if not notes_only:
-        ckpt = os.path.join(ROOT, 'diff', 'checkpoints', topic.replace('/', '-') + '.snap')
+        slug = topic.replace('/', '-')
+        ckpt = os.path.join(ROOT, 'diff', 'checkpoints', slug + '.snap')
         if os.path.isfile(ckpt):
             os.remove(ckpt)
+        pptx_dir = os.path.join(ROOT, 'diff', 'pptx', slug)
+        if os.path.isdir(pptx_dir):
+            shutil.rmtree(pptx_dir)
     mode = ' (deck-only: preserved prior checked index.html)' if (deck_only and prev_dir) else (' (notes-only: preserved prior checked deck.html)' if (notes_only and prev_dir) else '')
     print(f'frozen {topic} -> {dst}{mode}  (assets: {", ".join(used)}; shared img: +{added_img} new, {reused_img} reused)')
 

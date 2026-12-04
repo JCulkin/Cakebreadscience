@@ -1,0 +1,170 @@
+{
+  "topic": "physics/6d",
+  "source": "6 - Magnetism & Electromagnetism (slides).pptx",
+  "total": 23,
+  "origTotal": 68,
+  "slideRange": "46-68",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 46,
+      "img": "/lessons/diff/pptx/physics-6d/slide-01.webp",
+      "title": "6d Electromagnetic induction",
+      "text": "6d Electromagnetic induction"
+    },
+    {
+      "num": 2,
+      "origNum": 47,
+      "img": "/lessons/diff/pptx/physics-6d/slide-02.webp",
+      "title": "Electromagnetic induction",
+      "text": "Electromagnetic induction REMINDER The motor effect : a current-carrying wire in a magnetic field experiences a force Induction : relative movement between a magnet and a conductor induces (causes) a potential difference in the conductor Electromagnet induction is the opposite of the motor effect If the conductor is a part of a circuit, a current flows Magnet field lines: RIGHT Wire induced field lines: LEFT Current: ANTI-CLOCKWISE"
+    },
+    {
+      "num": 3,
+      "origNum": 48,
+      "img": "/lessons/diff/pptx/physics-6d/slide-03.webp",
+      "title": "Relative movement",
+      "text": "Relative movement Induction : relative movement between a magnet and a conductor induces (causes) a potential difference in the conductor It doesn’t matter which moves – the magnet or the conductor Top image – conductor is moving Bottom image – magnet is moving"
+    },
+    {
+      "num": 4,
+      "origNum": 49,
+      "img": "/lessons/diff/pptx/physics-6d/slide-04.webp",
+      "title": "Electromagnetic induction",
+      "text": "Electromagnetic induction The potential difference and current are increased by Number of turns of coil in field Strength of magnetic field Speed of relative movement The direction of the current is such that the field it generates opposes the magnetic field that induced the current. This means moving the magnet back and forth causes the current to switch direction."
+    },
+    {
+      "num": 5,
+      "origNum": 50,
+      "img": "/lessons/diff/pptx/physics-6d/slide-05.webp",
+      "title": "REMINDER : motors",
+      "text": "REMINDER : motors In motors, the motor effect is used transfer energy electrically to kinetic energy Loop of current-carrying wire in a field: force on each side of loop causes rotation Reminder from previous lesson Reminder from previous lesson"
+    },
+    {
+      "num": 6,
+      "origNum": 51,
+      "img": "/lessons/diff/pptx/physics-6d/slide-06.webp",
+      "title": "Generators",
+      "text": "Generators Generators are opposite to motors – they transfer energy electrically from kinetic energy A force is used to rotate a conductor in a field Relative movement of field and conductor causes potential difference and current in conductor"
+    },
+    {
+      "num": 7,
+      "origNum": 52,
+      "img": "/lessons/diff/pptx/physics-6d/slide-07.webp",
+      "title": "Video – See a generator working",
+      "text": "Video – See a generator working"
+    },
+    {
+      "num": 8,
+      "origNum": 53,
+      "img": "/lessons/diff/pptx/physics-6d/slide-08.webp",
+      "title": "The force that rotates the coil",
+      "text": "The force that rotates the coil Examples of what can provide the force that rotates the coil: Steam moving in a piston Water falling in a hydroelectric dam The coil can be moved physically by a person"
+    },
+    {
+      "num": 9,
+      "origNum": 54,
+      "img": "/lessons/diff/pptx/physics-6d/slide-09.webp",
+      "title": "PPTX Slide 54",
+      "text": ""
+    },
+    {
+      "num": 10,
+      "origNum": 55,
+      "img": "/lessons/diff/pptx/physics-6d/slide-10.webp",
+      "title": "PPTX Slide 55",
+      "text": ""
+    },
+    {
+      "num": 11,
+      "origNum": 56,
+      "img": "/lessons/diff/pptx/physics-6d/slide-11.webp",
+      "title": "PPTX Slide 56",
+      "text": ""
+    },
+    {
+      "num": 12,
+      "origNum": 57,
+      "img": "/lessons/diff/pptx/physics-6d/slide-12.webp",
+      "title": "DELIGHT",
+      "text": "DELIGHT GCSE Exam Q The picture below shows a rechargeable torch. When a student shakes the torch, the magnet moves through the coil and back again. This induces a voltage across the ends of the coil. The voltage is used to provide current to recharge the battery. Explain why a voltage is induced. (2 marks) State one way to increase this voltage. (1 mark)"
+    },
+    {
+      "num": 13,
+      "origNum": 58,
+      "img": "/lessons/diff/pptx/physics-6d/slide-13.webp",
+      "title": "LEARNING PIT STOP.......",
+      "text": "LEARNING PIT STOP......."
+    },
+    {
+      "num": 14,
+      "origNum": 59,
+      "img": "/lessons/diff/pptx/physics-6d/slide-14.webp",
+      "title": "Generators (exam Q)",
+      "text": "Generators (exam Q)"
+    },
+    {
+      "num": 15,
+      "origNum": 60,
+      "img": "/lessons/diff/pptx/physics-6d/slide-15.webp",
+      "title": "Two types of Generator",
+      "text": "Two types of Generator Alternators : use slip rings to produce an alternating potential difference – and so an alternating current Dynamos : use commutators to make the potential differennce always positive, and so produces a direct current"
+    },
+    {
+      "num": 16,
+      "origNum": 61,
+      "img": "/lessons/diff/pptx/physics-6d/slide-16.webp",
+      "title": "Two types of Generator",
+      "text": "Two types of Generator"
+    },
+    {
+      "num": 17,
+      "origNum": 62,
+      "img": "/lessons/diff/pptx/physics-6d/slide-17.webp",
+      "title": "Motor",
+      "text": "Motor Generators Alternator (AC) Dynamo (DC) Slip-rings Commutator Commutator Commutator: causes current through loop to switch direction, to keep the loop rotating the same way Carbon brushes: keeps commutator and circuit connected Slip rings : Just keeps contact"
+    },
+    {
+      "num": 18,
+      "origNum": 63,
+      "img": "/lessons/diff/pptx/physics-6d/slide-18.webp",
+      "title": "AC Motors (not in the GCSE!)",
+      "text": "AC Motors (not in the GCSE!)"
+    },
+    {
+      "num": 19,
+      "origNum": 64,
+      "img": "/lessons/diff/pptx/physics-6d/slide-19.webp",
+      "title": "REMINDER: Sound waves",
+      "text": "REMINDER: Sound waves"
+    },
+    {
+      "num": 20,
+      "origNum": 65,
+      "img": "/lessons/diff/pptx/physics-6d/slide-20.webp",
+      "title": "Loudspeakers (applied motor effect)",
+      "text": "Loudspeakers (applied motor effect) A cone is attached to a wire wrapped in a coil around a magnet An alternating current passes through the wire Due to the motor effect there is a force on the wire that changes direction as the current changes direction The changing force makes the coil and attached cone vibrate fast, causing sound waves to be emitted. Video 1 play first Video ( play after without sound, just first bit with cone and wires)"
+    },
+    {
+      "num": 21,
+      "origNum": 66,
+      "img": "/lessons/diff/pptx/physics-6d/slide-21.webp",
+      "title": "Microphones (opposite of loudspeakers)",
+      "text": "Microphones (opposite of loudspeakers) Atoms in the air exert force on the microphone This causes relative movement between a magnet and conductor This generates a varying electric current that matches the sound"
+    },
+    {
+      "num": 22,
+      "origNum": 67,
+      "img": "/lessons/diff/pptx/physics-6d/slide-22.webp",
+      "title": "( 3 marks)",
+      "text": "( 3 marks) Compare and contrast a microphone and a generator. (6 marks) Q1 Q2"
+    },
+    {
+      "num": 23,
+      "origNum": 68,
+      "img": "/lessons/diff/pptx/physics-6d/slide-23.webp",
+      "title": "Compare and contrast a microphone and a generator. (6 marks)",
+      "text": "Compare and contrast a microphone and a generator. (6 marks) Q2"
+    }
+  ]
+}

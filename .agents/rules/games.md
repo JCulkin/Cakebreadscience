@@ -5,7 +5,7 @@ description: Games and interactives (interactive/cell-game, elements-game, typin
 # Games, interactives and Eleven Students (`interactive/*`)
 
 **Owner Chat: Interactives** — owns `/interactive/*` (standalone subject simulations & interactive diagrams ONLY — **NOT `/quiz/`** and **NOT `/breadventure/`**), `/interactive/catalog.json`, `/interactive/review/` (permanent showcase with **⚑ Needs Check & Sign-Off First** at top + full catalogue below), and interactive lesson `data-comp` widgets in `lessons/assets/{bio,chem}.js`. **`Elevenstudents/` is a frozen legacy archive** — do not refactor or upgrade its legacy Firebase games unless the user explicitly asks.
-- **Staging Review rule:** Register every new or changed interactive/widget in `/interactive/catalog.json` (`status: "staging"`) and `/interactive/review/` — it automatically appears at the top of the Interactives & Widgets Showcase. Do **not** duplicate individual interactives/widgets in `staging-review/site-changes.json`'s `Other` tab. Always link previews using the current live URL in `AGENTS.md` (`https://deploy-preview-10--cakebreadscience.netlify.app`, PR #10 — never reuse closed PR #8 or #9).
+- **Staging Review rule:** Register every new or changed interactive/widget in `/interactive/catalog.json` (`status: "staging"`) and `/interactive/review/` — it automatically appears at the top of the Interactives & Widgets Showcase. Do **not** duplicate individual interactives/widgets in `staging-review/site-changes.json`'s `Other` tab. Always link previews using the current live URL in `AGENTS.md` (`https://deploy-preview-11--cakebreadscience.netlify.app`, PR #11 — never reuse closed PR #9 or #10).
 
 ## Role in the site learning strategy
 - **Interactives vs Widgets (strict distinction):**

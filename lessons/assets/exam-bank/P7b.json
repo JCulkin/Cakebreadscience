@@ -1,0 +1,337 @@
+{
+  "topic": "P7b",
+  "subject": "physics",
+  "title": "Radioactivity",
+  "spec": "P7.2–P7.16",
+  "questions": [
+    {
+      "id": "P7b-01",
+      "title": "Atomic structure, isotopes and nuclide notation",
+      "spec": ["P7.2", "P7.3"],
+      "level": "foundation",
+      "stimulus": "The diagram shows the subatomic particles inside an atom. Carbon-12 (<b>¹²₆C</b>) and carbon-14 (<b>¹⁴₆C</b>) are two isotopes of carbon found in living plants.",
+      "diagram": { "source": "dg", "maker": "nucleus", "hard": false, "seed": 2 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["P7.2", "P7.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the number of <b>protons</b> and the number of <b>neutrons</b> in one nucleus of <b>¹⁴₆C</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>6 protons</b> (atomic / proton number = 6)" },
+              { "code": "MP2", "text": "14 − 6 = <b>8 neutrons</b>" }
+            ],
+            "reject": ["14 neutrons"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Define",
+          "spec": ["P7.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Define the term <b>isotopes</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Atoms (or nuclei) of the same element with the <b>same number of protons</b> (same atomic number)" },
+              { "code": "MP2", "text": "But <b>different numbers of neutrons</b> (different mass / nucleon numbers)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 4
+    },
+    {
+      "id": "P7b-02",
+      "title": "Penetrating power and ionising ability of α, β⁻ and γ",
+      "spec": ["P7.4", "P7.5", "P7.6", "P7.9"],
+      "level": "foundation",
+      "stimulus": "The diagram shows an experiment investigating which absorbers stop alpha (α), beta (β⁻) and gamma (γ) radiation.",
+      "diagram": { "source": "dg", "maker": "penetration", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Compare",
+          "spec": ["P7.4", "P7.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the physical nature of <b>alpha (α)</b>, <b>beta (β⁻)</b> and <b>gamma (γ)</b> radiations, and place them in order from <b>most ionising to least ionising</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Alpha = <b>helium nucleus</b> (2 protons + 2 neutrons); Beta = <b>fast-moving electron</b>" },
+              { "code": "MP2", "text": "Gamma = high-frequency <b>electromagnetic wave</b>" },
+              { "code": "MP3", "text": "Ionising power (most → least): <b>alpha (α) &gt; beta (β⁻) &gt; gamma (γ)</b>" }
+            ],
+            "reject": ["alpha is a helium atom (must not include electrons)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["P7.6", "P7.9"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Name a detector connected to a counter to measure count rate in this practical, and state <b>two</b> steps needed to ensure a valid comparison when testing paper, 5 mm aluminium and thick lead.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Geiger-Müller (GM) tube</b>" },
+              { "code": "MP2", "text": "Measure the <b>background count rate</b> first (with no source present) and subtract it from every reading" },
+              { "code": "MP3", "text": "Keep the <b>distance between source and GM tube constant</b> (and count for a long fixed time, e.g. 60 s)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 6
+    },
+    {
+      "id": "P7b-03",
+      "title": "Nuclear decay equations for alpha and beta emission",
+      "spec": ["P7.7", "P7.8"],
+      "level": "core",
+      "stimulus": "Americium-241 (<b>²⁴¹₉₅Am</b>) decays by emitting an <b>alpha particle</b> to form neptunium (Np). Carbon-14 (<b>¹⁴₆C</b>) decays by emitting a <b>beta-minus (β⁻) particle</b> to form nitrogen (N).",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["P7.7", "P7.8"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Determine the <b>mass number</b> and <b>atomic number</b> of the neptunium (Np) nucleus formed when <b>²⁴¹₉₅Am</b> emits one alpha (<b>⁴₂α</b>) particle.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Mass number = 241 − 4 = <b>237</b>" },
+              { "code": "MP2", "text": "Atomic number = 95 − 2 = <b>93</b> (i.e. <b>²³⁷₉₃Np</b>)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P7.7", "P7.8"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Write the mass number and atomic number of the nitrogen nucleus formed when <b>¹⁴₆C</b> emits a <b>β⁻ (⁰₋₁e)</b> particle, and explain why the atomic number changes while the mass number stays the same.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Nitrogen product is <b>¹⁴₇N</b> (mass number = 14, atomic number = 7)" },
+              { "code": "MP2", "text": "Inside the nucleus, a <b>neutron changes into a proton and an electron</b> (which is ejected as β⁻)" },
+              { "code": "MP3", "text": "One extra proton raises atomic number by +1, while total nucleons (protons + neutrons) stays 14" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "P7b-04",
+      "title": "Half-life definition, background radiation and activity calculation",
+      "spec": ["P7.10", "P7.11", "P7.12", "P7.13"],
+      "level": "core",
+      "stimulus": "The decay curve shows how the activity of a radioactive sample changes with time.",
+      "diagram": { "source": "dg", "maker": "half", "hard": false, "seed": 2 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Define",
+          "spec": ["P7.10", "P7.12"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Define the term <b>half-life</b>, and name <b>one</b> natural source of background radiation.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The average time taken for the number of undecayed nuclei (or activity / corrected count rate) to <b>halve</b>" },
+              { "code": "MP2", "text": "<b>Radon gas</b> from rocks/soil (or cosmic rays from space / radioactive isotopes in food and granite)" }
+            ],
+            "reject": ["half the time taken for the sample to decay completely"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P7.11", "P7.13"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "In a laboratory with a constant background count rate of <b>30 counts/min</b>, a fresh medical isotope registers <b>670 counts/min</b>. After <b>18 hours</b>, the detector registers <b>110 counts/min</b>. Calculate the <b>half-life</b> of the isotope.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "Subtract background: initial corrected count = 670 − 30 = <b>640 cpm</b>; final corrected count = 110 − 30 = <b>80 cpm</b>" },
+              { "code": "M2", "text": "Halving steps: 640 → 320 (1) → 160 (2) → 80 (<b>3 half-lives</b>)" },
+              { "code": "M3", "text": "Half-life = 18 ÷ 3 = <b>6 hours</b>" }
+            ],
+            "reject": ["forgetting to subtract 30 cpm background before halving"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 5
+    },
+    {
+      "id": "P7b-05",
+      "title": "Selecting isotopes for medical tracers and foil thickness gauges",
+      "spec": ["P7.5", "P7.12", "P7.14"],
+      "level": "core",
+      "stimulus": "A hospital doctor needs a radioactive tracer to inject into a patient's bloodstream to image kidney function with an external camera. Four isotopes are available.",
+      "table": {
+        "headers": ["Isotope", "Radiation emitted", "Half-life"],
+        "rows": [
+          ["Isotope P", "Alpha (α)", "6 hours"],
+          ["Isotope Q", "Gamma (γ)", "6 hours"],
+          ["Isotope R", "Gamma (γ)", "12 years"],
+          ["Isotope S", "Beta (β⁻)", "28 years"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Evaluate",
+          "spec": ["P7.5", "P7.12", "P7.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Explain why <b>Isotope Q</b> is the safest and most effective choice for the medical tracer, and why <b>Isotopes P and R</b> are unsuitable.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Gamma (Q)</b> passes easily out through body tissue to reach the external camera and is weakly ionising" },
+              { "code": "MP2", "text": "<b>Alpha (P)</b> would be stopped inside the body and is <b>strongly ionising</b>, causing severe cell damage/cancer" },
+              { "code": "MP3", "text": "<b>6 hours (Q)</b> stays active long enough for the scan then decays rapidly, whereas <b>12 years (R)</b> would irradiate the patient for years" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P7.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why <b>Isotope S (beta, 28 years)</b> is ideal for an automatic thickness-control gauge in an aluminium-foil rolling mill.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Beta</b> is partially absorbed by thin aluminium, so small thickness changes alter the count rate (alpha stopped completely; gamma passes straight through unchanged)" },
+              { "code": "MP2", "text": "Long 28-year half-life keeps source activity nearly constant so the gauge does not need frequent recalibration or replacement" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "P7b-06",
+      "title": "Irradiation vs contamination, radiation hazards and nuclear waste",
+      "spec": ["P7.15", "P7.16"],
+      "level": "higher",
+      "stimulus": "Plastic surgical syringes sealed inside airtight packets are sterilised by passing them on a conveyor belt past a sealed cobalt-60 gamma source.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["P7.15"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Distinguish between <b>irradiation</b> and <b>contamination</b>, and explain why the sterilised syringes are completely safe for nurses to touch immediately afterwards.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Irradiation</b> is exposing an object to radiation from an outside source; <b>contamination</b> is unwanted radioactive atoms getting onto or inside an object" },
+              { "code": "MP2", "text": "Irradiation <b>does not make the syringes radioactive</b> (no cobalt-60 touches them, so exposure stops as soon as they leave the beam)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P7.16"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State <b>two</b> biological hazards of excessive ionising radiation to living cells, and describe <b>one</b> problem and precaution in disposing of high-level radioactive waste.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Causes <b>DNA mutations / cancer</b> AND <b>damages or kills living cells/tissue</b> (radiation burns)" },
+              { "code": "MP2", "text": "Waste problem: remains dangerously radioactive for <b>thousands of years</b> (long half-lives) / risk of groundwater leakage" },
+              { "code": "MP3", "text": "Precaution: vitrify in glass, seal inside thick stainless-steel/lead canisters, and bury deep underground in <b>geologically stable rock</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    }
+  ]
+}
