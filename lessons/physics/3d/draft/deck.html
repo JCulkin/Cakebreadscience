@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-03" data-topic="physics/3d" data-deck-ui="v2">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-07" data-topic="physics/3d" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Physics · 3 Waves · Class Slides</div>
@@ -46,7 +46,7 @@
 <div id="deck-src">
 
   <!-- 1: Hero Title Slide -->
-  <section class="ps tslide"><img decoding="async" loading="lazy" class="tbg" src="img/ls-hero-concert.webp" alt="Stage concert beams of light and live rock music filling an arena" style="object-position:center"><div class="tbox" style="top:auto;bottom:56px;transform:none"><div class="tkick">IGCSE Physics · Topic 3d</div><h1>Light and <span class="em">sound</span></h1></div></section>
+  <section class="ps tslide"><img class="tbg" src="img/ls-hero-concert.webp" alt="Stage concert beams of light and live rock music filling an arena" style="object-position:center"><div class="tbox" style="top:auto;bottom:56px;transform:none"><div class="tkick">IGCSE Physics · Topic 3d</div><h1>Light and <span class="em">sound</span></h1></div></section>
 
   <!-- 2: Basics of light (3.14) -->
   <section class="ps" data-nomatch>
@@ -336,9 +336,8 @@
         </g>
       </svg>
     </div>
-    <div class="rule-strip cols2" data-s="2">
-      <div><b>Frequency (Hz)</b> = pushes per second (<b>pitch</b>)</div>
-      <div><b>Amplitude</b> = maximum displacement (<b>loudness</b>)</div>
+    <div class="pt-item" style="--pc:#15803d;margin-top:10px" data-s="2">
+      <div class="pt-b" style="font-size:34px"><b>Frequency (Hz)</b> = vibrations per second (<b>pitch</b>) &nbsp;·&nbsp; <b>Amplitude</b> = maximum displacement (<b>loudness</b>)</div>
     </div>
   </section>
 
@@ -346,27 +345,21 @@
   <section class="ps" data-nomatch>
     <i class="stag beyond"></i>
     <h2>Seeing &amp; testing sound waves</h2>
-    <div class="lcgrid" style="margin:auto 0;gap:18px 30px">
-      <a class="linkcard" href="https://www.youtube.com/watch?v=aPswnDcteS4" target="_blank" rel="noopener">
-        <img decoding="async" loading="lazy" src="img/ls-schlieren-sound.webp" alt="Schlieren imaging of sound waves in air">
-        <span class="lt"><b>Video</b>Seeing sound waves in air<small>youtube.com ↗</small></span>
-      </a>
+    <div style="margin:auto 0;display:flex;flex-direction:column;gap:26px">
+      <div class="mid" style="font-size:38px">Test the class's upper hearing limit live (20 Hz → 20 kHz) — notice how higher frequencies drop off first!</div>
       <a class="linkcard" href="http://onlinetonegenerator.com/hearingtest.html" target="_blank" rel="noopener">
         <span class="ic">🎧</span>
         <span class="lt"><b>Interactive</b>20 Hz – 20 kHz hearing test<small>onlinetonegenerator.com ↗</small></span>
       </a>
-      <a class="linkcard" href="https://www.youtube.com/watch?v=2awbKQ2DLRE" target="_blank" rel="noopener">
-        <img decoding="async" loading="lazy" src="img/ls-rubens-table.webp" alt="2D Rubens musical fire table showing standing pressure waves in flames">
-        <span class="lt"><b>Demo video</b>Musical 2D fire table<small>youtube.com ↗</small></span>
-      </a>
-      <a class="linkcard" href="https://www.youtube.com/watch?v=oqSJhrRY-Pc" target="_blank" rel="noopener">
-        <img decoding="async" loading="lazy" src="img/ls-tunnel-shockwave.webp" alt="Visible pressure shockwave racing down a concrete tunnel">
-        <span class="lt"><b>Demo video</b>Shockwaves in a tunnel<small>youtube.com ↗</small></span>
-      </a>
     </div>
     <aside class="t-note">
-      <h4>Extra elephant infrasound clip (from PPTX Slide 11)</h4>
-      <p>Optional 2-minute clip on how elephants detect distant rainstorms via low-frequency infrasound: <code>https://www.youtube.com/watch?v=uQfDazQ9Rkg</code>. Keep volume gentle above 12 kHz during the tone-generator test!</p>
+      <h4>Extra sound &amp; shockwave demo videos (from PPTX)</h4>
+      <ul>
+        <li><b>Seeing sound waves in air (Schlieren):</b> <code>https://www.youtube.com/watch?v=aPswnDcteS4</code></li>
+        <li><b>Musical 2D Rubens fire table:</b> <code>https://www.youtube.com/watch?v=2awbKQ2DLRE</code></li>
+        <li><b>Shockwaves in a tunnel:</b> <code>https://www.youtube.com/watch?v=oqSJhrRY-Pc</code></li>
+        <li><b>Elephant infrasound:</b> <code>https://www.youtube.com/watch?v=uQfDazQ9Rkg</code> (keep volume gentle above 12 kHz during the tone-generator test!)</li>
+      </ul>
     </aside>
   </section>
 
@@ -486,7 +479,7 @@
   </section>
 
   <!-- 11: Section Divider 3d.2 — Refraction & Refractive Index -->
-  <section class="ps tslide"><img decoding="async" loading="lazy" class="tbg" src="img/ls-glass-block.webp" alt="Narrow ray of light refracting as it enters and leaves a rectangular glass block" style="object-position:center"><div class="tbox" style="top:auto;bottom:56px;transform:none"><div class="tkick">IGCSE Physics · 3d.2</div><h1>Refraction &amp; <span class="em">refractive index</span></h1></div></section>
+  <section class="ps tslide"><img class="tbg" src="img/ls-glass-block.webp" alt="Narrow ray of light refracting as it enters and leaves a rectangular glass block" style="object-position:center"><div class="tbox" style="top:auto;bottom:56px;transform:none"><div class="tkick">IGCSE Physics · 3d.2</div><h1>Refraction &amp; <span class="em">refractive index</span></h1></div></section>
 
   <!-- 12: Refraction through a rectangular glass block (3.16, 3.17) -->
   <section class="ps" data-nomatch>
@@ -799,7 +792,7 @@
   </section>
 
   <!-- 20: Section Divider 3d.3 — Total Internal Reflection -->
-  <section class="ps tslide"><img decoding="async" loading="lazy" class="tbg" src="img/ls-pool-tir.webp" alt="Freediver underwater mirrored perfectly against the underside of the swimming pool water surface by total internal reflection" style="object-position:center"><div class="tbox" style="top:auto;bottom:56px;transform:none"><div class="tkick">IGCSE Physics · 3d.3</div><h1>Total internal <span class="em">reflection</span></h1></div></section>
+  <section class="ps tslide"><img class="tbg" src="img/ls-pool-tir.webp" alt="Freediver underwater mirrored perfectly against the underside of the swimming pool water surface by total internal reflection" style="object-position:center"><div class="tbox" style="top:auto;bottom:56px;transform:none"><div class="tkick">IGCSE Physics · 3d.3</div><h1>Total internal <span class="em">reflection</span></h1></div></section>
 
   <!-- 21: Critical angle & 3 stages i < c, i = c, i > c (3.21) -->
   <section class="ps" data-nomatch>
@@ -864,9 +857,8 @@
         </g>
       </svg>
     </div>
-    <div class="rule-strip cols2" data-s="2">
-      <div><b>Critical angle (<i>c</i>):</b> angle <i>i</i> in denser medium where <b><i>r</i> = 90°</b></div>
-      <div><b>TIR requires BOTH:</b> denser → less dense <b>AND</b> <b><i>i &gt; c</i></b></div>
+    <div class="pt-item" style="--pc:#dc2626;margin-top:8px" data-s="2">
+      <div class="pt-b" style="font-size:33px"><b>Critical angle (<i>c</i>):</b> angle of incidence in the denser medium where <b><i>r</i> = 90°</b>.<br><b>Total internal reflection (TIR)</b> needs BOTH: denser → less dense <b>AND</b> <span style="white-space:nowrap"><b><i>i &gt; c</i></b></span>.</div>
     </div>
   </section>
 
@@ -911,7 +903,7 @@
         </div>
         <div class="lcsm" data-s="1">
           <a class="linkcard" href="https://www.youtube.com/watch?v=XrWB0KLXpn8" target="_blank" rel="noopener">
-            <img decoding="async" loading="lazy" src="img/ls-laser-stream.webp" alt="Laser beam trapped inside a curved stream of water">
+            <img src="img/ls-laser-stream.webp" alt="Laser beam trapped inside a curved stream of water">
             <span class="lt"><b>Demo video</b>Laser trapped in a water stream<small>youtube.com ↗</small></span>
           </a>
         </div>
@@ -1066,7 +1058,7 @@
           <div class="pt-b">No silver coating to tarnish, <b>zero energy loss</b>, and no faint ghost images</div>
         </div>
         <div data-s="1" style="display:flex;align-items:center;gap:18px;padding-top:4px">
-          <img decoding="async" loading="lazy" src="img/ls-bike-reflector.webp" alt="Red moulded prism bicycle reflector" style="width:150px;height:114px;object-fit:contain;flex:none">
+          <img src="img/ls-bike-reflector.webp" alt="Red moulded prism bicycle reflector" style="width:150px;height:114px;object-fit:contain;flex:none">
           <div style="font:700 32px/1.22 'Barlow',sans-serif;color:#222">Moulded prism grid sends car headlights straight back to the driver’s eyes!</div>
         </div>
       </div>
