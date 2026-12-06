@@ -26,10 +26,10 @@
       "color": "#7b1fa2",
       "summary": "Full visual showcase of everything in Breadventure Land: surface & Underworld maps, bosses, small monsters, dungeons, misconception cards, outfits, items, brews, spells, weekly events, sprites and the 41-sprite pixel-art icon kit.",
       "previewUrl": "/admin/showcase.html",
-      "needsSignOffCount": 0,
-      "needsSignOffNote": "G-01 (2.5D map + shores + paths, classic fog) & G-02 (24×24 landmarks & dungeons) live; G-03–G-07 parked for future chapters",
+      "needsSignOffCount": 1,
+      "needsSignOffNote": "NEW: Cleaned-up Expansion, Story (7 Crumbmaw pitches) & Pixel-Art NPC/Monster Gallery ready for review",
       "extraLinks": [
-        { "label": "✓ Map & Future Assets (G-01/G-02 Live)", "url": "/staging-review/breadventure-graphics.html" },
+        { "label": "★ Expansion, Story & Gallery Review", "url": "/staging-review/breadventure-graphics.html" },
         { "label": "✓ Icon Overhaul (Approved)", "url": "/staging-review/game-icons.html" }
       ]
     },

@@ -7,6 +7,9 @@
 #### Added
 - **Print and Save PDF buttons in the top bar of every worksheet, mark scheme and topic booklet (`printables/worksheets/sheet-links.js`):** two buttons, **Print** and **Save PDF**, now sit in the dark Cakebread Science bar at the top of all science worksheets, mark schemes and topic booklets (Save PDF opens the print dialog with a short "choose Save as PDF" prompt); replaces the booklets' small "Print" text link, hidden on paper, and the sheet HTML is untouched so review fingerprints stay the same. The worksheets list page is unchanged (no print icons)
 
+#### Changed
+- **Breadventure Land Expansion, Story & Pixel-Art Gallery Review Showcase (`staging-review/{breadventure-graphics.html,site-changes.json}`):** rebuilt `/staging-review/breadventure-graphics.html` into an 11-section interactive review board clearly tagging `✓ Already in Game`, `★ Liked So Far`, `↺ Promoted to Main Quest`, and `💡 Proposal / Fresh` items with per-card `✓ Want / ? Maybe / ✗ Skip` voting, section notes, status filters, and one-click feedback copy; includes 7 original "Why did Crumbmaw kidnap Professor Cake?" story pitches, 14 live-rendered pixel-art NPCs, 18 new pixel-art monsters & bosses, Skyrim-style 4-faction name picker & moral dilemmas, 12 KoL-style classes, 12 zones (including Clockwork Clockfields & Copper Sulphate Shallows), 9 absurd steeds + Pigeon Post, the IGCSE Biomolecule Lunchbox & Pencil Case charm gallery, Mall/Familiars/Bio-Chem Gear parity prototypes, and 17 side quests
+
 ---
 
 ## [6.3.0] - 2026-12-04 — Visual Landing & Interactives Hub Upgrade, 2,834-Q Bank (100% Physics & Chem Exam-Bank) & Live Draft-Lesson Guard

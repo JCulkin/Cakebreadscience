@@ -4,315 +4,374 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Breadventure Land Graphics, Map &amp; Future Assets Showcase · Staging Review</title>
+<title>Breadventure Land · Expansion, Story &amp; Asset Review Showcase · Staging</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#111;--cream:#eeeae0;--paper:#fff;--muted:#555;--line:#d8d3c4;--soft:#f6f4ee;
-  --green:#005e22;--green2:#00a03a;--bio:#1d6b2f;--chem:#c8001e;--phys:#b45309;--purp:#7c3aed;
+  --ink:#111;--cream:#eeeae0;--paper:#fff;--muted:#52525b;--line:#d8d3c4;--soft:#f6f4ee;
+  --bio:#1d6b2f;--chem:#b91c1c;--phys:#b45309;--purp:#7c3aed;--teal:#0f766e;--gold:#eab308;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Barlow',Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45;font-size:15px;padding-bottom:72px}
+body{font-family:'Barlow',Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45;font-size:15px;padding-bottom:84px}
 img.px{image-rendering:pixelated;image-rendering:crisp-edges}
 
 header{background:#111;color:var(--cream);padding:16px 22px;border-bottom:4px solid #a855f7}
-.head-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.head-in{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
 .kick{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#d8b4fe}
-header h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4.2vw,40px);line-height:.98;color:#fff}
+header h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,42px);line-height:.98;color:#fff}
 header h1 span{color:#facc15}
 .head-links{display:flex;gap:8px;flex-wrap:wrap}
-header a.pill{color:#eeeae0;text-decoration:none;font-weight:700;font-size:13.5px;border:1.5px solid #555;padding:5px 11px;border-radius:6px}
+header a.pill{color:#eeeae0;text-decoration:none;font-weight:700;font-size:13px;border:1.5px solid #555;padding:5px 11px;border-radius:6px}
 header a.pill:hover{border-color:#facc15;color:#fff}
 
-/* Sticky jump + sign-off bar */
-.sbar{position:sticky;top:0;z-index:40;background:rgba(246,244,238,.96);backdrop-filter:blur(8px);border-bottom:2px solid #111}
-.sbar-in{max-width:1280px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
-.jumps{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
-.jumps a{font:700 13px/1 'Barlow',Arial,sans-serif;color:#222;text-decoration:none;padding:5px 9px;border-radius:6px;border:1.5px solid #ccc;background:#fff}
+/* Sticky jump + filter + copy bar */
+.sbar{position:sticky;top:0;z-index:50;background:rgba(246,244,238,.97);backdrop-filter:blur(8px);border-bottom:2.5px solid #111}
+.sbar-in{max-width:1300px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.jumps{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.jumps a{font:700 12.5px/1 'Barlow',Arial,sans-serif;color:#222;text-decoration:none;padding:5px 8px;border-radius:5px;border:1.5px solid #ccc;background:#fff}
 .jumps a:hover{border-color:#111;background:#fff8d6}
-.copy-wrap{display:flex;gap:8px;align-items:center}
-.btn{font:700 13.5px/1 'Barlow',Arial,sans-serif;padding:7px 12px;border:2px solid #111;background:#fff;color:#111;cursor:pointer;box-shadow:0 2px 0 #111}
+.copy-wrap{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.btn{font:700 13px/1 'Barlow',Arial,sans-serif;padding:7px 12px;border:2px solid #111;background:#fff;color:#111;cursor:pointer;box-shadow:0 2px 0 #111}
 .btn:hover{background:#fff8d6}
 .btn.gold{background:#facc15}
-.btn.dark{background:#111;color:#fff}
+.btn.sm{padding:5px 9px;font-size:12px;box-shadow:none}
 
-.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 0}
-.banner{background:#fffdf4;border:2.5px solid #111;border-left:10px solid #a855f7;padding:13px 16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.banner h2{font:900 20px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;border:0;margin:0;padding:0}
-.banner p{font-size:14.5px;color:#333;margin-top:3px;max-width:860px}
+.wrap{max-width:1300px;margin:0 auto;padding:20px 18px 0}
 
-/* Scorecard */
-.scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;margin:14px 0 24px}
-.sc{background:var(--paper);border:2px solid #111;padding:12px 14px;display:flex;flex-direction:column;gap:5px}
-.sc .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.sc b{font:900 20px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
-.sc .grade{font:900 18px/1 'Barlow Condensed',sans-serif;padding:2px 8px;border:1.5px solid #111}
-.sc .grade.hi{background:#dcfce7;color:#14532d}
-.sc .grade.mid{background:#fef3c7;color:#92400e}
-.sc .grade.lo{background:#fee2e2;color:#991b1b}
-.sc p{font-size:13px;color:var(--muted);line-height:1.35}
+/* Legend & Filter strip */
+.intro-bar{background:#fffdf5;border:2.5px solid #111;border-left:10px solid #a855f7;padding:14px 16px;margin-bottom:16px;display:grid;gap:10px}
+.intro-bar h2{font:900 22px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.intro-bar p{font-size:14.5px;color:#27272a;max-width:980px}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fbtn{font:700 12.5px/1 'Barlow',Arial,sans-serif;padding:6px 11px;border:2px solid #111;background:#fff;cursor:pointer;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.fbtn.on{background:#111;color:#facc15}
 
-/* Section headers with G-0X review controls */
-.sec{margin-top:34px;scroll-margin-top:62px}
-.sec-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:3.5px solid #111;padding-bottom:6px;margin-bottom:12px}
+/* Status badges */
+.st{display:inline-flex;align-items:center;gap:4px;font:800 11px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.7px;padding:3px 7px;border-radius:4px;border:1.5px solid #111;white-space:nowrap}
+.st.live{background:#dcfce7;color:#14532d}
+.st.liked{background:#fef08a;color:#713f12}
+.st.new{background:#ede9fe;color:#4c1d95}
+.st.promo{background:#dbeafe;color:#1e3a8a}
+.st.bio{background:#dcfce7;color:#166534;border-color:#166534}
+.st.chem{background:#fee2e2;color:#991b1b;border-color:#991b1b}
+.st.phys{background:#fef3c7;color:#92400e;border-color:#92400e}
+
+/* Sections */
+.sec{margin-top:34px;scroll-margin-top:68px}
+.sec-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;border-bottom:3.5px solid #111;padding-bottom:6px;margin-bottom:12px}
 .sec-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.rcode{font:800 13.5px/1 ui-monospace,Consolas,monospace;background:#111;color:#facc15;padding:5px 9px;border-radius:4px}
+.snum{font:900 13px/1 ui-monospace,Consolas,monospace;background:#111;color:#facc15;padding:5px 8px;border-radius:4px}
 .sec h2{font:900 30px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
 .sec h2 small{font:600 14px 'Barlow',Arial,sans-serif;text-transform:none;color:var(--muted);margin-left:6px}
-.vote{display:flex;gap:6px;align-items:center}
-.vbtn{font:700 13px/1 'Barlow',Arial,sans-serif;padding:6px 11px;border:2px solid #111;background:#fff;cursor:pointer}
-.vbtn.ok.on{background:#16a34a;color:#fff}
-.vbtn.no.on{background:#dc2626;color:#fff}
-.lede{max-width:920px;font-size:15.5px;color:#222;margin-bottom:14px}
+.subh{font:900 21px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:20px 0 10px;padding:5px 10px;background:#111;color:#fff;display:inline-flex;align-items:center;gap:8px}
+.subh span{color:#facc15}
+.lede{max-width:960px;font-size:15px;color:#27272a;margin-bottom:14px}
 
-/* Map Lab */
-.toggles{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;align-items:center}
-.tbtn{font:700 13px/1 'Barlow',Arial,sans-serif;padding:7px 11px;border:2px solid #111;background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.tbtn.on{background:#111;color:#facc15}
-.tbtn .dot{width:9px;height:9px;border-radius:50%;background:#bbb;display:inline-block}
-.tbtn.on .dot{background:#4ade80}
-.ev-group{display:inline-flex;border:2px solid #111;background:#fff;overflow:hidden}
-.ev-group button{font:700 12.5px/1 'Barlow',Arial,sans-serif;padding:7px 10px;border:0;border-right:1.5px solid #ddd;background:transparent;cursor:pointer}
-.ev-group button:last-child{border-right:0}
-.ev-group button.on{background:#facc15;color:#111}
+/* Grids & Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:12px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.grid.compact{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.grid.two{grid-template-columns:1fr}
+@media(min-width:920px){.grid.two{grid-template-columns:1fr 1fr}}
 
-.map-compare{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:980px){.map-compare{grid-template-columns:1fr 1fr}}
-.mpanel{background:#fff;border:2.5px solid #111;overflow:hidden;display:flex;flex-direction:column}
-.mpanel .mhead{padding:8px 12px;background:#151518;color:#fff;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
-.mpanel .mhead .tag{font:900 11.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;padding:3px 7px;border-radius:3px}
-.mpanel.old .mhead .tag{background:#dc2626;color:#fff}
-.mpanel.upg .mhead .tag{background:#22c55e;color:#111}
-.mpanel svg{display:block;width:100%;height:auto;background:#4f9fd1}
-.mpanel .mfoot{padding:9px 12px;font-size:13px;color:#333;background:var(--soft);border-top:1.5px solid var(--line)}
+.card{background:var(--paper);border:2px solid #111;padding:12px 13px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card.hl-liked{border-top:5px solid #eab308;background:#fffef5}
+.card.hl-live{border-top:5px solid #16a34a;background:#f7fef9}
+.card.hl-new{border-top:5px solid #7c3aed}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.card h3{font:900 20px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.card p{font-size:13.5px;color:#3f3f46;line-height:1.4}
+.card .meta{font:700 11.5px/1.2 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:var(--purp)}
+.card ul{padding-left:18px;font-size:13.5px;color:#27272a;display:grid;gap:4px}
 
-@keyframes wv{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+/* Pixel art stage */
+.stage{min-height:102px;display:flex;align-items:center;justify-content:center;gap:12px;background:#1b1824;border:1.5px solid #111;padding:10px;border-radius:4px}
+.stage.day{background:linear-gradient(#cfe8f7 0 64%,#9fcf6e 64%)}
+.stage.sand{background:linear-gradient(#fde68a 0 55%,#d4a359 55%)}
+.stage.blue{background:linear-gradient(#dbeafe 0 52%,#38bdf8 52%)}
+.stage.brass{background:linear-gradient(#fef3c7 0 55%,#b45309 55%)}
+.stage.lab{background:linear-gradient(#f1f5f9 0 65%,#cbd5e1 65%)}
+.stage.soft{background:var(--soft)}
+
+/* Per-card vote buttons */
+.cvote{display:flex;gap:5px;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);align-items:center;justify-content:space-between}
+.cvote-btns{display:flex;gap:4px}
+.vbtn{font:700 11.5px/1 'Barlow',Arial,sans-serif;padding:5px 8px;border:1.5px solid #111;background:#fff;cursor:pointer;border-radius:3px}
+.vbtn:hover{background:#fff8d6}
+.vbtn.want.on{background:#16a34a;color:#fff}
+.vbtn.maybe.on{background:#f59e0b;color:#111}
+.vbtn.skip.on{background:#dc2626;color:#fff}
+.vcode{font:700 11px/1 ui-monospace,Consolas,monospace;color:#71717a}
+
+/* Section notes */
+.sec-note{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--soft);border:1.5px dashed #999;padding:8px 11px}
+.sec-note label{font:700 12.5px/1 'Barlow',Arial,sans-serif;text-transform:uppercase;color:#333}
+.sec-note input{flex:1;min-width:220px;font:400 13.5px 'Barlow',Arial,sans-serif;padding:6px 9px;border:1.5px solid #111;background:#fff}
+
+/* Faction naming picker */
+.name-opts{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.nopt{font:700 12.5px/1.1 'Barlow',Arial,sans-serif;padding:5px 9px;border:1.5px solid #111;background:#fff;cursor:pointer;border-radius:4px}
+.nopt:hover{background:#fff8d6}
+.nopt.on{background:#111;color:#facc15}
+
+/* Biomolecule pipeline */
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0 14px}
+.pstep{background:#fff;border:2px solid #111;padding:11px 12px;position:relative}
+.pstep b{display:block;font:900 18px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:4px}
+.pstep .num{font:900 12px/1 ui-monospace,Consolas,monospace;background:#1d6b2f;color:#fff;padding:2px 6px;border-radius:3px;display:inline-block;margin-bottom:5px}
+
+/* Expansion mini maps */
+.exp-card{background:#fff;border:2px solid #111;overflow:hidden;display:flex;flex-direction:column}
+.exp-head{padding:9px 13px;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.exp-head h3{font:900 22px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.exp-head span{font-size:12px;font-weight:700;opacity:.92}
+.exp-body{padding:10px 13px;background:var(--soft);border-top:2px solid #111;display:grid;gap:7px;font-size:13px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid #111;padding:3px 7px;font-size:12px;font-weight:700}
+
+/* UI Icons mini grid */
+.ui-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:9px}
+.ui-card{background:#fff;border:2px solid #111;padding:9px 10px;display:flex;flex-direction:column;gap:5px}
+.ui-pair{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px;background:var(--soft);border:1.5px solid var(--line);border-radius:4px}
+.ui-card h4{font:900 16px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;display:flex;justify-content:space-between}
+.ui-card h4 code{font:600 11px ui-monospace,Consolas,monospace;color:var(--muted);text-transform:none}
+.ui-card p{font-size:12px;color:var(--muted);line-height:1.3}
+
 @keyframes bob{to{transform:translateY(-2.5px)}}
-@keyframes pulseGlow{from{opacity:.35}to{opacity:.9}}
+@keyframes wv{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+.bob{animation:bob 1.4s steps(2,jump-none) infinite alternate}
 .wv{animation:wv 4.2s ease-in-out infinite alternate}
-.bob{transform-box:fill-box;animation:bob 1.4s steps(2,jump-none) infinite alternate}
-.pglow{animation:pulseGlow 2s ease-in-out infinite alternate}
-
-/* Landmark comparison cards */
-.lm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}
-.lm-card{background:#fff;border:2px solid #111;padding:12px;display:flex;flex-direction:column;gap:8px}
-.lm-stage{display:flex;align-items:center;justify-content:space-around;gap:8px;padding:14px 10px;border:1.5px solid var(--line);border-radius:4px;position:relative}
-.lm-side{display:flex;flex-direction:column;align-items:center;gap:4px}
-.lm-side small{font:700 11px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;color:#fff;padding:2px 6px;border-radius:3px}
-.lm-side.bef small{background:#64748b}
-.lm-side.aft small{background:#005e22}
-.lm-arr{font:900 20px 'Barlow Condensed',sans-serif;color:#555}
-.lm-card h3{font:900 20px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
-.lm-card p{font-size:13px;color:var(--muted);line-height:1.35}
-
-/* Future expansion maps */
-.exp-grid{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:980px){.exp-grid{grid-template-columns:1fr 1fr}}
-.exp-card{background:#fff;border:2.5px solid #111;overflow:hidden;display:flex;flex-direction:column}
-.exp-head{padding:11px 14px;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.exp-head h3{font:900 24px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
-.exp-head span{font-size:12.5px;font-weight:700;opacity:.9}
-.exp-body{padding:12px 14px;display:grid;gap:8px;font-size:13.5px;background:var(--soft);border-top:2px solid #111;flex:1}
-.exp-chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid #111;padding:3px 8px;font-size:12.5px;font-weight:700}
-
-/* Sprite showcase cards */
-.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.sp-card{background:#fff;border:2px solid #111;padding:12px;display:flex;flex-direction:column;gap:7px}
-.sp-stage{min-height:112px;display:flex;align-items:center;justify-content:center;gap:14px;background:#1e1b24;border:1.5px solid #111;padding:12px;border-radius:4px}
-.sp-stage.day{background:linear-gradient(#cfe8f7 0 64%,#9fcf6e 64%)}
-.sp-card h3{font:900 19px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
-.sp-card .meta{font:700 11.5px/1 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--purp)}
-.sp-card p{font-size:13px;color:var(--muted);line-height:1.35}
-
-/* UI Icons grid */
-.ui-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-.ui-card{background:#fff;border:2px solid #111;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
-.ui-pair{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px;background:var(--soft);border:1.5px solid var(--line);border-radius:4px}
-.ui-card h4{font:900 17px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}
-.ui-card h4 code{font:600 11.5px ui-monospace,Consolas,monospace;color:var(--muted);text-transform:none}
-.ui-card p{font-size:12.5px;color:var(--muted);line-height:1.3}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 <header>
   <div class="head-in">
     <div>
-      <div class="kick">Breadventure Land · Visual Assessment &amp; Asset Concepts</div>
-      <h1>Map, Landmarks &amp; <span>Future Worlds Showcase</span></h1>
+      <div class="kick">Breadventure Land · Expansion, Story &amp; Pixel-Art Review</div>
+      <h1>World Expansion, <span>Story &amp; Character Gallery</span></h1>
     </div>
     <div class="head-links">
       <a class="pill" href="/staging-review/#showcases">← Staging Review Hub</a>
+      <a class="pill" href="/admin/showcase.html">Live Game Assets</a>
       <a class="pill" href="/staging-review/game-icons.html">UI Icon Kit (Approved)</a>
-      <a class="pill" href="/admin/showcase.html">Current Live Game Assets</a>
     </div>
   </div>
 </header>
 
-<nav class="sbar" aria-label="Showcase sections and sign-off">
+<nav class="sbar" aria-label="Showcase sections and feedback">
   <div class="sbar-in">
     <div class="jumps">
-      <a href="#audit">Visual Scorecard</a>
-      <a href="#G-01">G-01 Map Upgrade</a>
-      <a href="#G-02">G-02 24×24 Landmarks</a>
-      <a href="#G-03">G-03 Ch.3 Worlds</a>
-      <a href="#G-04">G-04 Crumbmaw &amp; Echoes</a>
-      <a href="#G-05">G-05 Pets &amp; Plinths</a>
-      <a href="#G-06">G-06 Bio/Chem Gear</a>
-      <a href="#G-07">G-07 Future UI Icons</a>
+      <a href="#live">1. Live Now</a>
+      <a href="#story">2. Story &amp; Crumbmaw</a>
+      <a href="#npcs">3. NPCs</a>
+      <a href="#monsters">4. Monsters</a>
+      <a href="#factions">5. Factions</a>
+      <a href="#classes">6. Classes</a>
+      <a href="#zones">7. Zones</a>
+      <a href="#steeds">8. Steeds</a>
+      <a href="#consumables">9. Lunchbox &amp; Pencil Case</a>
+      <a href="#economy">10. Mall, Pets &amp; Gear</a>
+      <a href="#quests">11. Side Quests</a>
     </div>
     <div class="copy-wrap">
-      <span id="voteCount" style="font-size:13px;font-weight:700;color:#444">0 / 7 marked</span>
-      <button type="button" class="btn gold" id="copyVotes">Copy choices</button>
+      <span id="voteCount" style="font-size:12.5px;font-weight:700;color:#444">0 marked</span>
+      <button type="button" class="btn sm" id="clearVotes">Reset</button>
+      <button type="button" class="btn gold" id="copyVotes">Copy feedback</button>
     </div>
   </div>
 </nav>
 
 <main class="wrap">
-  <div class="banner" id="audit">
-    <div>
-      <h2>Honest Graphics Assessment: What Works vs. What Looks Prototype-Grade</h2>
-      <p>Every concept below is rendered live in the browser using Breadventure Land's zero-image-file pixel engine (<code>adventurer-pixel.js</code> + <code>ADV.PAL</code>) so we can ship any approved pack without external PNG bloat. Tick <b>✓ Want</b> or <b>✗ Skip</b> on each pack (<code>G-01</code>–<code>G-07</code>) and click <b>Copy choices</b> when ready.</p>
+  <div class="intro-bar">
+    <h2>One Clean Review Board: What's Live, What You Liked &amp; Fresh Ideas</h2>
+    <p>Everything from our Breadventure Land brainstorm is now in one place with live pixel-art sprites rendered straight in the browser (no broken images, zero copied names from LOTR/KoL/Hitchhiker's/Adventure Time — just the vibe). Mark <b>✓ Want</b>, <b>? Maybe</b>, or <b>✗ Skip</b> on anything below, jot quick notes in any section, then hit <b>Copy feedback</b> to paste your picks straight back to chat.</p>
+    <div class="filter-row" id="statusFilter">
+      <strong style="font-size:12.5px;text-transform:uppercase;letter-spacing:.6px">Filter view:</strong>
+      <button type="button" class="fbtn on" data-f="all">Show All</button>
+      <button type="button" class="fbtn" data-f="live"><span class="st live">✓ Already in Game</span></button>
+      <button type="button" class="fbtn" data-f="liked"><span class="st liked">★ Liked So Far</span></button>
+      <button type="button" class="fbtn" data-f="new"><span class="st new">💡 Proposals &amp; Fresh Ideas</span></button>
     </div>
   </div>
 
-  <div class="scores">
-    <div class="sc">
-      <div class="top"><b>Adventurer &amp; 94 Items</b><span class="grade hi">9 / 10</span></div>
-      <p><b>Strongest system.</b> Auto-outlined 42×54 layers, top-down lighting, two-hand mirroring, and 4-piece science glow read crisply everywhere. Main gap: Bio/Chem item variety &amp; post-Lv 7 visual prestige.</p>
-    </div>
-    <div class="sc">
-      <div class="top"><b>Bosses &amp; UI Icon Kit</b><span class="grade hi">8.5 / 10</span></div>
-      <p><b>Strong.</b> Custom 28×28 3-state bosses (normal/hurt/down) and the 41-sprite 12×12 UI kit are cohesive. Missing: an awake/phase-2 <b>Crumbmaw</b> and a <b>Boss Echo</b> marker on defeated rubble.</p>
-    </div>
-    <div class="sc">
-      <div class="top"><b>Hex Map &amp; Fog Pass</b><span class="grade mid">5.5 / 10</span></div>
-      <p><b>Flat &amp; mismatched edges.</b> Every shoreline draws bright yellow beach sand (even against snow &amp; toxic swamp!), hexes lack 2.5D cliff depth, bridges are raw SVG boxes, and Gaussian-blur fog clashes with crisp pixel art.</p>
-    </div>
-    <div class="sc">
-      <div class="top"><b>Landmarks &amp; Dungeons</b><span class="grade lo">4 / 10</span></div>
-      <p><b>Biggest visual weak spot.</b> Cakelab, Tuck Shop, Puddle, and Mine are tiny <b>unoutlined 12×12</b> icons blown up to 36 px, and all 5 themed dungeons reuse the exact same generic grey cave blob.</p>
-    </div>
-  </div>
-
-  <!-- ==================== G-01 ==================== -->
-  <section class="sec" id="G-01">
+  <!-- ==================== 1. ALREADY LIVE ==================== -->
+  <section class="sec" id="live">
     <div class="sec-hd">
-      <div class="sec-title"><span class="rcode">G-01</span><h2>World Map Renderer Upgrade <small>2.5D hex rims, biome shores, footpaths &amp; outlined scenery (keeping classic soft fog)</small></h2></div>
-      <div class="vote" data-code="G-01"></div>
+      <div class="sec-title"><span class="snum">01</span><h2>Already Live in Breadventure Land <small>shipped on staging — our baseline to build on</small></h2></div>
     </div>
-    <p class="lede">Same grid, coordinates, and performance — upgraded SVG pass while keeping the classic soft fog of war. Toggle individual layers below to preview each upgrade.</p>
-    <div class="toggles" id="mapToggles">
-      <button type="button" class="tbtn on" data-opt="rims"><span class="dot"></span>2.5D Hex Cliff Rims</button>
-      <button type="button" class="tbtn on" data-opt="shores"><span class="dot"></span>Biome-Matched Shores</button>
-      <button type="button" class="tbtn on" data-opt="roads"><span class="dot"></span>Footpaths &amp; Pixel Bridge</button>
-      <button type="button" class="tbtn on" data-opt="landmarks"><span class="dot"></span>24×24 Outlined Landmarks &amp; Trees</button>
-      <button type="button" class="tbtn" data-opt="fog"><span class="dot"></span>Alt Pixel-Cloud Fog</button>
-      <div class="ev-group" id="evSwitch" title="Preview live Weekly Event map atmosphere">
-        <button type="button" class="on" data-ev="none">Normal Day</button>
-        <button type="button" data-ev="rage">Boss Rage Week</button>
-        <button type="button" data-ev="coins">Market Week</button>
-        <button type="button" data-ev="rest">Cosy Dusk</button>
-      </div>
-    </div>
-    <div class="map-compare">
-      <div class="mpanel old">
-        <div class="mhead"><span>Current Live Map Renderer</span><span class="tag">Current</span></div>
-        <svg id="svgOld" viewBox="0 0 540 355"></svg>
-        <div class="mfoot">Flat hexes · tropical sand on snow &amp; acid marsh · unoutlined 12×12 Cakelab/Shop/Cave/`?` · boxy SVG bridge · heavy Gaussian-blur fog.</div>
-      </div>
-      <div class="mpanel upg">
-        <div class="mhead"><span>Proposed Upgraded Renderer (Live Toggles Above)</span><span class="tag">Proposed</span></div>
-        <svg id="svgNew" viewBox="0 0 540 355"></svg>
-        <div class="mfoot">3D elevation skirts · icy/marshy/rocky shores · cobbled paths &amp; arched timber bridge · 24×24 bespoke landmarks · crisp pixel-cloud fog &amp; weekly event mood.</div>
-      </div>
-    </div>
+    <p class="lede">Before picking expansion ideas, here is the quick snapshot of what's already working live (including your approved <b>G-01</b> 2.5D map + classic fog and <b>G-02</b> 24×24 landmarks).</p>
+    <div class="grid" id="liveGrid"></div>
   </section>
 
-  <!-- ==================== G-02 ==================== -->
-  <section class="sec" id="G-02">
+  <!-- ==================== 2. STORY & CRUMBMAW ==================== -->
+  <section class="sec" id="story">
     <div class="sec-hd">
-      <div class="sec-title"><span class="rcode">G-02</span><h2>24×24 Outlined Landmarks &amp; Unique Dungeon Entrances <small>replacing 12×12 unoutlined placeholders</small></h2></div>
-      <div class="vote" data-code="G-02"></div>
+      <div class="sec-title"><span class="snum">02</span><h2>Story Arcs &amp; "Why Did Crumbmaw Kidnap the Professor?" <small>backstory, guild arcs &amp; 7 Crumbmaw twists</small></h2></div>
     </div>
-    <p class="lede">Right now all 5 themed dungeons look identical on the map (<code>ICONS.cave</code>), and the Suspicious Puddle is literally a yellow question mark. Upgrading landmarks to <b>24×24 outlined sprites</b> matches the exact pixel density and <code>#1b1b1f</code> ink outline of the Adventurer and Bosses.</p>
-    <div class="lm-grid" id="landmarkGrid"></div>
+    <p class="lede">Mixing long-road world history, cosmic bureaucracy, pun-dense comedy, and bright-surreal-on-old-ruins — with 100% original names. (<i>Dropped per your feedback: The One Crib Sheet.</i>)</p>
+
+    <div class="subh">2A · <span>World Backstory &amp; Main Quest Spine</span></div>
+    <div class="grid wide" id="storySpineGrid"></div>
+
+    <div class="subh">2B · <span>7 Ideas: Why Did Crumbmaw Kidnap Professor Cake?</span></div>
+    <p class="lede" style="margin-top:-2px">Right now Crumbmaw just sleeps on tile <code>7,0</code> with Professor Cake in a tower. Here are <b>7 completely different ways</b> to wrap Crumbmaw deeply into the whole story — pick your favourite (or mix two!):</p>
+    <div class="grid wide" id="crumbmawGrid"></div>
+
+    <div class="subh">2C · <span>Silly Subplot &amp; Running-Gag Seeds</span></div>
+    <div class="grid" id="subplotGrid"></div>
+
+    <div class="sec-note"><label for="note-story">Story notes:</label><input id="note-story" data-note="Story & Crumbmaw" placeholder="e.g. Combine C1 + C7, love the Spillage backstory..."></div>
   </section>
 
-  <!-- ==================== G-03 ==================== -->
-  <section class="sec" id="G-03">
+  <!-- ==================== 3. NPC GALLERY ==================== -->
+  <section class="sec" id="npcs">
     <div class="sec-hd">
-      <div class="sec-title"><span class="rcode">G-03</span><h2>Future Expansion Worlds (Chapter 3 &amp; Beyond) <small>using the two locked hooks already on the map</small></h2></div>
-      <div class="vote" data-code="G-03"></div>
+      <div class="sec-title"><span class="snum">03</span><h2>NPC, Ally &amp; Villain Pixel-Art Gallery <small>14 quest-givers, guildmasters &amp; rivals across the land</small></h2></div>
     </div>
-    <p class="lede"><code>bland.js</code> already plants two locked mystery tiles on opposite coasts: <b>The Broken Bridge (<code>0,4</code>, West)</b> and <b>The Ancient Gate (<code>18,7</code>, East)</b>. Just as the Abandoned Mine opens Layer 1 (the Underworld), each hook can unlock a compact 12×9 regional sub-map tied to IGCSE topics not yet represented on the surface.</p>
-    <div class="exp-grid">
-      <div class="exp-card">
+    <p class="lede">All sprites rendered live at crisp pixel scale in <code>ADV.PAL</code>. Includes Professor Cake (already in game), the 5 characters you already liked, plus 8 more original NPCs to populate the Mall, Guilds, and Zones.</p>
+    <div class="grid compact" id="npcGrid"></div>
+    <div class="sec-note"><label for="note-npcs">NPC notes:</label><input id="note-npcs" data-note="NPC Gallery" placeholder="e.g. Keep Kevin & Granny Mycelia, tweak Baron Von Beaker..."></div>
+  </section>
+
+  <!-- ==================== 4. MONSTERS & BOSSES GALLERY ==================== -->
+  <section class="sec" id="monsters">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="snum">04</span><h2>Monsters &amp; Bosses Pixel-Art Gallery <small>live cast + 18 potential new bosses &amp; weird encounters</small></h2></div>
+    </div>
+    <p class="lede">First, a quick reference strip of our current live bosses, followed by <b>18 new boss &amp; monster concepts</b> spanning Clockfields, Copper Sulphate Shallows, the Library, Biomolecule mishaps, and Chapter 3.</p>
+    <div class="grid compact" id="liveMonsterGrid" style="margin-bottom:14px"></div>
+    <div class="subh">4B · <span>New Potential Bosses &amp; Monsters (18 Pixel Sprites)</span></div>
+    <div class="grid compact" id="monsterGrid"></div>
+    <div class="sec-note"><label for="note-monsters">Monster notes:</label><input id="note-monsters" data-note="Monsters & Bosses" placeholder="e.g. Love The Pentahydrate & Bag of Air..."></div>
+  </section>
+
+  <!-- ==================== 5. FACTIONS ==================== -->
+  <section class="sec" id="factions">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="snum">05</span><h2>Factions (Max 4 · Skyrim-Style Multi-Guild) <small>pick names + review moral dilemmas</small></h2></div>
+    </div>
+    <p class="lede"><b>How it works:</b> Like Skyrim, you can join all 3 science guilds and climb ranks (<code>Initiate → Apprentice → Journeyman → Fellow → Guild Master</code>) — no lock-out early on! Then in Act 3, a grand world choice asks which guild's solution you back (or whether you broker a fragile truce). Click your favourite name option on each card — <i>"Mycelia" removed from Biology so it stays Granny Mycelia's name!</i></p>
+    <div class="grid wide" id="factionGrid"></div>
+
+    <div class="subh">5B · <span>Morally Grey Faction Dilemmas (No Cartoon Good vs Evil)</span></div>
+    <div class="grid" id="dilemmaGrid"></div>
+    <div class="sec-note"><label for="note-factions">Faction notes:</label><input id="note-factions" data-note="Factions" placeholder="e.g. Canopy Circle + Conical Order + Society of Standard Units..."></div>
+  </section>
+
+  <!-- ==================== 6. CLASSES ==================== -->
+  <section class="sec" id="classes">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="snum">06</span><h2>KoL-Style Absurd Classes (Unlocked at Lv 5) <small>funny school/lab professions tied to stats</small></h2></div>
+    </div>
+    <p class="lede">Dropped generic RPG classes in favour of absurd, punny school &amp; lab professions — 2 per science, each with a signature object, quirky passive, and personal nemesis — plus 6 swap-in alternatives.</p>
+    <div class="grid" id="classGrid"></div>
+    <div class="sec-note"><label for="note-classes">Class notes:</label><input id="note-classes" data-note="Classes" placeholder="e.g. Keep Stapler Brawler & Pond Dipper, swap in Indicator Fortune-Teller..."></div>
+  </section>
+
+  <!-- ==================== 7. ZONES & BIOMES ==================== -->
+  <section class="sec" id="zones">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="snum">07</span><h2>Zones &amp; Expansion Biomes <small>your 2 favourites + 10 funny/sciency pitches</small></h2></div>
+    </div>
+    <p class="lede">Starting with <b>Clockwork Clockfields</b> and <b>Copper Sulphate Shallows</b> (both marked ★ Liked), followed by 8 fresh comedic/sciency zone ideas plus the two coastal hook sub-maps already planted on the live world map.</p>
+    <div class="grid" id="zoneGrid"></div>
+
+    <div class="subh">7B · <span>Coastal Hook Sub-Maps (Using Existing Broken Bridge 0,4 &amp; Ancient Gate 18,7)</span></div>
+    <div class="grid two" style="margin-top:6px">
+      <div class="exp-card" data-status="new">
         <div class="exp-head" style="background:#0f4c5c">
-          <h3>West of Broken Bridge (0,4): The Voltaic Archipelago</h3>
-          <span>Marine Biology · Electrolysis &amp; Salts · Waves &amp; Circuits</span>
+          <h3>West (0,4): The Voltaic Archipelago</h3>
+          <span>Marine Bio · Electrolysis &amp; Salts · Waves</span>
         </div>
         <svg id="svgWest" viewBox="0 0 540 315"></svg>
         <div class="exp-body">
-          <p>Repairing the Broken Bridge opens a chain of tidal islands connected by copper cable-ferries and sandbars that shift with weekly tides:</p>
-          <div class="exp-chips" id="westChips"></div>
+          <p>Repairing the Broken Bridge opens tidal islands linked by copper cable-ferries and shifting sandbars.</p>
+          <div class="chips" id="westChips"></div>
+          <div class="cvote" data-id="Z-WEST" data-title="Zone: Voltaic Archipelago (West Bridge)"></div>
         </div>
       </div>
-      <div class="exp-card">
+      <div class="exp-card" data-status="new">
         <div class="exp-head" style="background:#3b1d5e">
-          <h3>Through Ancient Gate (18,7): Sky-Spire &amp; Prism Peaks</h3>
-          <span>Astrophysics &amp; Optics · Organic Polymers · Gas Exchange</span>
+          <h3>East (18,7): Sky-Spire &amp; Prism Peaks</h3>
+          <span>Astrophysics &amp; Optics · Polymers · Gas Exchange</span>
         </div>
         <svg id="svgEast" viewBox="0 0 540 315"></svg>
         <div class="exp-body">
-          <p>Stepping through the humming stone gate warps adventurers up to high-altitude brass terraces, rainbow dispersion bridges, and pressurized biodomes:</p>
-          <div class="exp-chips" id="eastChips"></div>
+          <p>Stepping through the humming Ancient Gate warps adventurers to brass terraces, rainbow dispersion bridges, and biodomes.</p>
+          <div class="chips" id="eastChips"></div>
+          <div class="cvote" data-id="Z-EAST" data-title="Zone: Sky-Spire & Prism Peaks (East Gate)"></div>
         </div>
       </div>
     </div>
+    <div class="sec-note"><label for="note-zones">Zone notes:</label><input id="note-zones" data-note="Zones" placeholder="e.g. Definitely Clockfields + Copper Sulphate + Great Sandwich..."></div>
   </section>
 
-  <!-- ==================== G-04 ==================== -->
-  <section class="sec" id="G-04">
+  <!-- ==================== 8. STEEDS & FAST TRAVEL ==================== -->
+  <section class="sec" id="steeds">
     <div class="sec-hd">
-      <div class="sec-title"><span class="rcode">G-04</span><h2>Awake Crumbmaw, Boss Echoes &amp; Economy Assets <small>sprites for the Phase 2 mechanics roadmap</small></h2></div>
-      <div class="vote" data-code="G-04"></div>
+      <div class="sec-title"><span class="snum">08</span><h2>Steeds &amp; Fast Travel <small>the Feral Shopping Trolley + 7 absurd mounts &amp; Pigeon Post</small></h2></div>
     </div>
-    <p class="lede">Visual assets ready for the exact gaps identified in our mechanics audit: waking <b>Crumbmaw</b> at the end of Chapter 2, letting latecomers fight a <b>Boss Echo</b> on defeated rubble for missed boss items (like Granitus's <i>Frictionless Slippers</i>), and spending spare coins via <b>Delivery Owls</b> &amp; <b>Mystery Crates</b>.</p>
-    <div class="sp-grid" id="endgameGrid"></div>
+    <p class="lede">Dropped generic fantasy mounts. Every steed here is earned from a silly quest or Mall errand, gives a fun travel perk, and has its own pixel sprite — paired with <b>Pigeon Post</b> flight perches for long-range fast travel.</p>
+    <div class="grid compact" id="steedGrid"></div>
+    <div class="sec-note"><label for="note-steeds">Steed notes:</label><input id="note-steeds" data-note="Steeds" placeholder="e.g. Shopping Trolley + Gerald the Space Hopper + Pigeon Post..."></div>
   </section>
 
-  <!-- ==================== G-05 ==================== -->
-  <section class="sec" id="G-05">
+  <!-- ==================== 9. LUNCHBOX & PENCIL CASE ==================== -->
+  <section class="sec" id="consumables">
     <div class="sec-hd">
-      <div class="sec-title"><span class="rcode">G-05</span><h2>Level 8–20+ Visual Prestige: Lab Companions &amp; Plinths <small>zero-power-creep rewards past Level 7</small></h2></div>
-      <div class="vote" data-code="G-05"></div>
+      <div class="sec-title"><span class="snum">09</span><h2>Biomolecule Lunchbox &amp; Pencil Case Charms <small>IGCSE biology crafting (no unhealthy fizz!) + stationery buffs</small></h2></div>
     </div>
-    <p class="lede">Currently unlocks stop completely at Level 7 (Hector is already Level 10!). Adding a <b>Companion slot</b> (16×16 pixel sidekick bobbing beside your Adventurer) and <b>Display Plinths</b> gives high-achievers visible status on <i>My Adventurer</i>, <i>Mission</i>, and the <i>World Map</i> without breaking combat math.</p>
-    <div class="sp-grid" id="companionGrid"></div>
+
+    <div class="subh">9A · <span>★ The Biomolecule Lunchbox (Forage → Test → Digest → Craft)</span></div>
+    <p class="lede" style="margin-top:-2px">Replaces unhealthy tuck-shop junk with a genuinely educational, surprisingly funny IGCSE biological-molecules crafting loop:</p>
+    <div class="pipe">
+      <div class="pstep"><span class="num">STEP 1 · FORAGE</span><b>Gather Raw Ingredients</b><p style="font-size:13px;color:#444">Collect mystery pods, pond kelp, oats, nuts &amp; egg-pebbles across biomes — you don't know their nutrient profile until you test them.</p></div>
+      <div class="pstep"><span class="num">STEP 2 · FOOD TESTS</span><b>Run Cakelab Reagent Tests</b><p style="font-size:13px;color:#444"><b>Benedict's</b> (brick-red glucose), <b>Iodine</b> (blue-black starch), <b>Biuret</b> (lilac protein), <b>Ethanol</b> (milky lipid emulsion).</p></div>
+      <div class="pstep"><span class="num">STEP 3 · ENZYMES</span><b>Digest with Temp &amp; pH</b><p style="font-size:13px;color:#444">Use <b>Amylase</b>, <b>Protease</b> &amp; <b>Lipase</b>. Overheat above 45 °C or pick wrong pH and the enzyme <i>denatures</i> into useless jelly!</p></div>
+      <div class="pstep"><span class="num">STEP 4 · CRAFT &amp; EAT</span><b>Build Buffs &amp; Balanced Diet</b><p style="font-size:13px;color:#444"><b>Glucose</b> (+moves), <b>Starch</b> (steady stamina), <b>Amino-Acid Proteins</b> (armour/ward — or a <i>Misfolded Protein</i>!), <b>Lipids</b> (cold shield), +<b>Balanced Diet</b> bonus.</p></div>
+    </div>
+    <div class="grid compact" id="bioCraftGrid"></div>
+
+    <div class="subh">9B · <span>★ The Pencil Case (Equip Passive Stationery Charms)</span></div>
+    <p class="lede" style="margin-top:-2px">A 3-slot Pencil Case alongside your main outfit — packed with school-bag comedy and tiny, clever bonuses:</p>
+    <div class="grid compact" id="pencilGrid"></div>
+    <div class="sec-note"><label for="note-consumables">Lunchbox &amp; Pencil Case notes:</label><input id="note-consumables" data-note="Lunchbox & Pencil Case" placeholder="e.g. Love the enzyme denaturation & Lost Lid set..."></div>
   </section>
 
-  <!-- ==================== G-06 ==================== -->
-  <section class="sec" id="G-06">
+  <!-- ==================== 10. MALL, FAMILIARS, GEAR & MECHANICS ==================== -->
+  <section class="sec" id="economy">
     <div class="sec-hd">
-      <div class="sec-title"><span class="rcode">G-06</span><h2>Biology &amp; Chemistry Gear Parity Pack <small>6 live PIXEL-engine item prototypes</small></h2></div>
-      <div class="vote" data-code="G-06"></div>
+      <div class="sec-title"><span class="snum">10</span><h2>Mall, Familiars, Bio/Chem Gear &amp; Boss Trials <small>coin sinks, Lv 8+ companions &amp; live PIXEL gear</small></h2></div>
     </div>
-    <p class="lede">Physics currently has <b>24</b> items vs. only <b>16 Biology</b> and <b>17 Chemistry</b>. Here are 6 new mid/high-tier Biology &amp; Chemistry items drawn directly in <code>PIXEL</code>'s auto-outlined 42×54 coordinate space on live Adventurer figures:</p>
-    <div class="sp-grid" id="gearGrid"></div>
-  </section>
 
-  <!-- ==================== G-07 ==================== -->
-  <section class="sec" id="G-07">
-    <div class="sec-hd">
-      <div class="sec-title"><span class="rcode">G-07</span><h2>Future 12×12 Pixel UI Icon Expansion <small>12 new sprites at 48 px &amp; inline 16 px</small></h2></div>
-      <div class="vote" data-code="G-07"></div>
-    </div>
-    <p class="lede">Matching 12×12 sprites in <code>ADV.PAL</code> for Boss Echoes, Tuck Delivery, Mystery Crates, Companions, Chapter 3 Biomes, and Level Prestige.</p>
+    <div class="subh">10A · <span>The Breadventure Mall, Coin Sinks &amp; Boss Trials</span></div>
+    <div class="grid" id="mallGrid"></div>
+
+    <div class="subh">10B · <span>Lab Companions / Familiars &amp; Display Plinths (Lv 8–20+)</span></div>
+    <p class="lede" style="margin-top:-2px">Zero power-creep prestige sidekicks bobbing beside your Adventurer (fixed synchronous rendering so you can actually see every pet + plinth clearly!):</p>
+    <div class="grid" id="companionGrid"></div>
+
+    <div class="subh">10C · <span>Biology &amp; Chemistry Gear Parity (6 Live PIXEL Prototypes)</span></div>
+    <p class="lede" style="margin-top:-2px">Physics currently has 24 items vs. 16 Bio &amp; 17 Chem. Six live auto-outlined <code>42×54</code> prototypes ready to balance the wardrobe:</p>
+    <div class="grid" id="gearGrid"></div>
+
+    <div class="subh">10D · <span>12 Future 12×12 UI Icons</span></div>
     <div class="ui-grid" id="futureUiGrid"></div>
+    <div class="sec-note"><label for="note-economy">Mall / Pets / Gear notes:</label><input id="note-economy" data-note="Mall, Pets & Gear" placeholder="e.g. Yes to Boss Trials & Tardigrade familiar..."></div>
+  </section>
+
+  <!-- ==================== 11. SIDE QUESTS ==================== -->
+  <section class="sec" id="quests">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="snum">11</span><h2>Side Quests (Collect, Deliver &amp; Oddball) <small>your 7 favourites + 2 promoted + 8 new pitches</small></h2></div>
+    </div>
+    <p class="lede">Your 7 positively-rated side quests are tagged <b>★ Liked</b>, the 2 you promoted to Main Quest are marked <b>↺ Promoted</b>, and 8 new collect/deliver &amp; oddball quests are ready to vote on.</p>
+    <div class="grid" id="questGrid"></div>
+    <div class="sec-note"><label for="note-quests">Side quest notes:</label><input id="note-quests" data-note="Side Quests" placeholder="e.g. Keep all 7 liked + add Trolley Problem & Three Drops of Benedict's..."></div>
   </section>
 </main>
 
@@ -334,16 +393,16 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 (() => {
   const $ = id => document.getElementById(id);
 
-  /* ---------- Extended Pixel Sprite Renderer (uses ADV.PAL + subtle extra tones) ---------- */
-  const XPAL = Object.assign({
+  /* ==================== PALETTE & SYNCHRONOUS PIXEL RENDERER ==================== */
+  const XPAL = {
     K:'#1b1b1f', W:'#ffffff', R:'#e11d48', G:'#22c55e', g:'#166534', B:'#92400e', b:'#2563eb',
     Y:'#facc15', y:'#e9d48b', S:'#9ca3af', s:'#4b5563', P:'#7c3aed', O:'#f97316', C:'#67e8f9',
     c:'#bfe9f5', L:'#a3e635', D:'#334155', N:'#78350f', w:'#cbd5e1', E:'#7f1d1d', A:'#f59e0b',
     V:'#c4b5fd', Q:'#fde68a', T:'#0f766e', M:'#a21caf', U:'#57534e', Z:'#d6d3d1', h:'#ecfccb',
     I:'#f9a8d4', H:'#2dd4bf', F:'#fbbf24', e:'#fff6e3', J:'#f5b840', X:'#d4902a', p:'#f472b6',
-    r:'#9f1239', l:'#fb7185', q:'#4c1d95',
-    d:'#1e293b', t:'#14b8a6', m:'#ec4899', k:'#38bdf8', v:'#a855f7', n:'#451a03'
-  });
+    r:'#9f1239', l:'#fb7185', q:'#4c1d95', d:'#1e293b', t:'#14b8a6', m:'#ec4899', k:'#38bdf8',
+    v:'#a855f7', n:'#451a03'
+  };
 
   const spriteCache = {};
   function renderGrid(grid, key) {
@@ -365,451 +424,268 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     return url;
   }
 
-  /* ==================== NEW 24x24 OUTLINED LANDMARKS & DUNGEONS ==================== */
-  const LANDMARKS_24 = {
-    cakelab24: [
-      '...............cc.......',
-      '..............cWWc......',
-      '.............cW..Wc.....',
-      '............KKKK........',
-      '............KSSK........',
-      '.....KKKKKKKKSSKKKK.....',
-      '....KWWWWWWWWWWWWWWK....',
-      '...KWWpWWpWWWWpWWpWWK...',
-      '..KWWWWpWWWWpWWpWWWWWK..',
-      '.KWWpWWWWpWWWWWWWWpWWWK.',
-      '.KKKKWWKKKKKKKKKKWWKKKK.',
-      '..K..KK..KeeeeK..KK..K..',
-      '..KeeeeeeKeeeeKeeeeeeK..',
-      '..KeKKKKeKeeeeKeKKKKeK..',
-      '..KeKYYKeKeeeeKeKCCKeK..',
-      '..KeKFFKeKeeeeKeKccKeK..',
-      '..KeKKKKeKBBBBKeKKKKeK..',
-      '..KeeeeeeKBnnBKeeeeeeK..',
-      '..KeeeeeeKBYnBKeeeeeeK..',
-      '..KXXXXXXKBnnBKXXXXXXK..',
-      '.KKKKKKKKKKKKKKKKKKKKKK.',
-      '.KUUUUUUUUUUUUUUUUUUUUK.',
-      '..KKKKKKKKKKKKKKKKKKKK..',
-      '........................'
+  const shadeHex = (hex, amt) => {
+    const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v + amt * 255)));
+    return '#' + [f(n >> 16), f((n >> 8) & 255), f(n & 255)].map(v => v.toString(16).padStart(2, '0')).join('');
+  };
+
+  /* ==================== PIXEL SPRITE LIBRARY (ALL SYNCHRONOUS) ==================== */
+  const SPRITES = {
+    /* --- NPCs (16x16) --- */
+    npc_cake: [
+      '....KKKKKKKK....',
+      '...KWWWWWWWWK...',
+      '..KWWWWWWWWWWK..',
+      '..KWWeeWWeeWWK..',
+      '...KKKKKKKKKK...',
+      '...KeeeeeeeeK...',
+      '..KeKWWeeWWKeK..',
+      '..KeKWKeeKWKeK..',
+      '...KeeeeeeeeK...',
+      '...KeWWWWWWeeK..',
+      '..KWWWWWWWWWWK..',
+      '..KWKWWWWWWKWK..',
+      '..KWKWWYYWWKWK..',
+      '...KKWWWWWWKK...',
+      '....KddKKddK....',
+      '....KKKKKKKK....'
     ],
-    tuckshop24: [
-      '........................',
-      '....KKKKKKKKKKKKKKKK....',
-      '...KRRRRWWWWRRRRWWWWK...',
-      '..KRRRRRWWWWRRRRWWWWWK..',
-      '.KRRRRRRWWWWRRRRWWWWWWK.',
-      '.KrrKKKKwwwwKKKKrrrrKKK.',
-      '..KKddddKKKKKKKKddddKK..',
-      '..KBNddddddddddddddNBK..',
-      '..KBNdKKddKKddKKdddNBK..',
-      '..KBNdKCKdKLKdKPKddNBK..',
-      '..KBNdKCKdKLKdKPKddNBK..',
-      '..KKKKKKKKKKKKKKKKKKKK..',
-      '.KJJJJJJJJJJJJJJJJJJJJK.',
-      '.KXXXXXXXXXXXXXXXXXXXXK.',
-      '..KBBBBBBBBBBBBBBBBBBK..',
-      '..KBnBBBBKKYYKKBBBBnBK..',
-      '..KBnBBBBKYYYYKBBBBnBK..',
-      '..KBnBBBBKKYYKKBBBBnBK..',
-      '..KBBBBBBBBBBBBBBBBBBK..',
-      '..KnnnnnnnnnnnnnnnnnnK..',
-      '.KKKKKKKKKKKKKKKKKKKKKK.',
-      '........................',
-      '........................',
-      '........................'
+    npc_mycelia: [
+      '....KKKKKKKK....',
+      '..KKRRRRRRRRKK..',
+      '.KRRWWWRRRWWWRK.',
+      'KRRWWWRRRRRWWWRK',
+      'KRRRRRRRRRRRRRRK',
+      '.KKKKKKKKKKKKKK.',
+      '...KeeeeeeeeK...',
+      '..KeKddKKddKeK..',
+      '..KeeeeppeeeeK..',
+      '...KWWeeeeWWK...',
+      '..KggWWWWWWggK..',
+      '.KggGggWWggGggK.',
+      '.KgggggWWgggggK.',
+      '..KggggggggggK..',
+      '...KBBK..KBBK...',
+      '...KKKK..KKKK...'
     ],
-    puddle24: [
-      '........................',
-      '........................',
-      '..........LL............',
-      '.........LWWL....VV.....',
-      '..........LL....VWWV....',
-      '......KK.........VV.....',
-      '.....KRRK...............',
-      '....KRWWRK...KKKKKK.....',
-      '....KRRRRK.KKPPPPPPKK...',
-      '...KKKKKKK.KPPVVLLPPPK..',
-      '..KPPPPPPKKPPVWWLLLPPPK.',
-      '.KPPVVVPPPPPVPPPLLPPPPPK',
-      'KPPVVWVVPPPPPPPKYYKPPPPK',
-      'KPPVPPPPLLLPPPPKWWKPPPPK',
-      'KPPPPPPPLWWLPPPKYYKPPPPK',
-      '.KPPPPPPPLLLPPPqKKqqPPK.',
-      '..KKPPPPqPPPPqqqqqqqKK..',
-      '....KKKKqqqqqqqqKKKK....',
-      '........KKKKKKKK........',
-      '........................',
-      '........................',
-      '........................',
-      '........................',
-      '........................'
+    npc_kevin: [
+      '.....CC..CC.....',
+      '...CC..KK..CC...',
+      '..C..KKCCKK..C..',
+      '.C..KCWWWWCK..C.',
+      '...KCWCCCCWCK...',
+      '..KCWKCCCKWCK...',
+      '..KCWKWCCKWCK...',
+      '..KCCCCCCCCCK...',
+      '..KCCCWWWWCCK...',
+      '...KCCCCCCCCK...',
+      '.C..KKCCCCKK..C.',
+      '..C...KKKK...C..',
+      '...CC.K..K.CC...',
+      '.....CK..KC.....',
+      '....KK....KK....',
+      '................'
     ],
-    petri24: [
-      '........................',
-      '.......KKKKKKKKKK.......',
-      '.....KKcCCCCCCCCcKK.....',
-      '....KcCCWWWWWWWWCCcK....',
-      '...KcCWWggggggggWWCcK...',
-      '..KcCWggGGGGGGGGggWCcK..',
-      '..KcCWgGLLGGGGLLGgWCcK..',
-      '.KcCCWgGLWGGGGWLGgWCCcK.',
-      '.KcCWggGGGGKKKKGGGggWCcK',
-      '.KcCWgGGGGKddddKGGGgWCcK',
-      '.KcCWgGGGKddddddKGGgWCcK',
-      '.KcCWgGGKddddddddKGgWCcK',
-      '.KKKKKKKddddLLddddKKKKKK',
-      'KgggggGKdddLWWLdddKGgggg',
-      'KGGGGGGKddddLLddddKGGGGG',
-      '.KgggggKddddddddddKggggK',
-      '.KUUUUUKddddddddddKUUUUK',
-      '.KUUUUUKKKKKKKKKKKKUUUUK',
-      '..KKKKKKKKKKKKKKKKKKKK..',
-      '........................',
-      '........................',
-      '........................',
-      '........................',
-      '........................'
+    npc_isotope: [
+      '.....KK..KK.....',
+      '....KLLKKLLK....',
+      '...KLLWWWWLLK...',
+      '...KKKKKKKKKK...',
+      '..KVVVVVVVVVVK..',
+      '..KVeeeeeeeeVK..',
+      '..KVeKdeedKeVK..',
+      '..KVeeeppeeeVK..',
+      '...KKPPPPPPKK...',
+      '..KPPPLLLLPPPK..',
+      '.KPPPLWWWWLPPPK.',
+      '.KPPPLLLLLLPPPK.',
+      '..KPPPPPPPPPPK..',
+      '..KPPqqPPqqPPK..',
+      '...KKKKKKKKKK...',
+      '................'
     ],
-    blackhole24: [
-      '........................',
-      '......KKKKKKKKKKKK......',
-      '....KKddddddddddddKK....',
-      '...KdddsSSSSSSSSsdddK...',
-      '..KddsSKKKKKKKKKKSsddK..',
-      '..KdsSKOOFFFFFFOOKSsdK..',
-      '.KdsSKOFYYYYYYYYFOKSsdK.',
-      '.KdsSKFYKKKKKKKKYFKSsdK.',
-      '.KdsSKYKKKKKKKKKKYKSsdK.',
-      '.KdsSKYKddddddddKYKSsdK.',
-      '.KdsSKYKdKKKKKKdKYKSsdK.',
-      '.KdsSKYKdK....KdKYKSsdK.',
-      '.KdsSKYKdK....KdKYKSsdK.',
-      '..KdsSKYKdKKKKKdKYKSsdK.',
-      '..KdsSKFYKKKKKKYFKsSsdK.',
-      '..KddsSKOFFFFFFOKsSsddK.',
-      '...KddsSKKKKKKKKsSsddK..',
-      '...KddKKSSSSSSSSKKdddK..',
-      '..KKddKwwwwwwwwwwKdddKK.',
-      '.KUUUUUKKKKKKKKKKUUUUUUK',
-      '.KUUUUUKSSSSSSSSKUUUUUUK',
-      '..KKKKKKKKKKKKKKKKKKKK..',
-      '........................',
-      '........................'
+    npc_rote: [
+      '....KKKKKKKK....',
+      '...KddddddddK...',
+      '..KddSSSSSSddK..',
+      '..KdKKKKKKKKdK..',
+      '..KdKddKKddKdK..',
+      '..KdKdRKKRdKdK..',
+      '..KdKddddddKdK..',
+      '...KKddddddKK...',
+      '..KddddddddddK..',
+      '.KddKddWWddKddK.',
+      '.KddKddRRddKddK.',
+      '.KddKddddddKddK.',
+      '..KddddddddddK..',
+      '..KddKKddKKddK..',
+      '..KddKKddKKddK..',
+      '..KKKKKKKKKKKK..'
     ],
-    fume24: [
-      '.......LL......VV.......',
-      '......LhhL....VWWV......',
-      '.......LL......VV.......',
-      '...KKKKKKKKKKKKKKKKKK...',
-      '..KYYKKYYKKYYKKYYKKYYK..',
-      '..KKYYKKYYKKYYKKYYKKYK..',
-      '..KKKKKKKKKKKKKKKKKKKK..',
-      '..KSSKccccccccccccKSSK..',
-      '..KSSKcWWWWWWWWWWcKSSK..',
-      '..KSSKcWddddddddWcKSSK..',
-      '..KSSKcWdLLddVVdWcKSSK..',
-      '..KSSKKKKKKKKKKKKKKSSK..',
-      '..KSSKddddLhhLddddKSSK..',
-      '..KSSKdddLLLLLLdddKSSK..',
-      '..KSSKddLGGGGGGlddKSSK..',
-      '..KSSKddKLLLLLLKddKSSK..',
-      '..KSSKddKKKKKKKKddKSSK..',
-      '..KSSKddddddddddddKSSK..',
-      '.KKKKKKSSSSSSSSSSKKKKKK.',
-      '.KUUUUUUUUUUUUUUUUUUUUK.',
-      '..KKKKKKKKKKKKKKKKKKKK..',
-      '........................',
-      '........................',
-      '........................'
+    npc_starter: [
+      '....KKKKKKKK....',
+      '...KSSSSSSSSK...',
+      '...KKKKKKKKKK...',
+      '..KcWWWWWWWWcK..',
+      '..KcWeeeeeeWcK..',
+      '..KceeeeeeeeecK.',
+      '..KceKKeKKeeecK.',
+      '..KceKWeKWeeecK.',
+      '..KceeeeeeeeecK.',
+      '..KceeeKKeeeecK.',
+      '..KceQeeeeQeecK.',
+      '..KceeeeeeeeecK.',
+      '..KcWeeeeeeWWcK.',
+      '..KcWWWWWWWWcK..',
+      '...KKKKKKKKKK...',
+      '................'
     ],
-    bonelib24: [
-      '........................',
-      '.......KKKKKKKKKK.......',
-      '.....KKZZZZZZZZZZKK.....',
-      '....KZZWWWWWWWWWWZZK....',
-      '...KZWZKKKKKKKKKKZWZK...',
-      '..KZWZKddddddddddKZWZK..',
-      '..KZWZKdKKKKKKKKdKZWZK..',
-      '.KZWZKddKWWWWWWKddKZWZK.',
-      '.KZWZKdKKZZZZZZKKdKZWZK.',
-      '.KZWZKdKddddddddKdKZWZK.',
-      '.KZWZKdKdKKKKKKdKdKZWZK.',
-      '.KZWZKdKdKddddKdKdKZWZK.',
-      '.KZWZKdKdKddddKdKdKZWZK.',
-      '..KZZKdKdKddddKdKdKZZK..',
-      '..KZWKdKdKddddKdKdKWZK..',
-      '.KKZWKdKdKddddKdKdKWZKK.',
-      'KWWZZKdKdKddddKdKdKZZWWK',
-      'KZZZZKKKKKKKKKKKKKKZZZZK',
-      '.KKKKKUUUUUUUUUUUUUKKKK.',
-      '....KKKKKKKKKKKKKKKK....',
-      '........................',
-      '........................',
-      '........................',
-      '........................'
+    npc_beaker: [
+      '.....KKKKKK.....',
+      '....KcWWWWcK....',
+      '....KccCCccK....',
+      '...KccCLLCccK...',
+      '...KcCLLLLCcK...',
+      '..KcCKLKKLKCcK..',
+      '..KcCLLLLLLCcK..',
+      '..KcWWWWWWWWcK..',
+      '..KKKKKKKKKKKK..',
+      '..KWWWWWWWWWWK..',
+      '.KWWKWWbbWWKWWK.',
+      '.KWWKWWbbWWKWWK.',
+      '..KKWWWWWWWWKK..',
+      '....KddKKddK....',
+      '....KKKKKKKK....',
+      '................'
     ],
-    crystal24: [
-      '...........KK...........',
-      '..........KCCK..........',
-      '.........KCWWCK.........',
-      '......KKKKCCCCKKKK......',
-      '....KKddddKKKKddddKK....',
-      '...KddKKVVVVVVVVKKddK...',
-      '..KddKVVWWWWWWWWVVKddK..',
-      '..KdKVVPPKKKKKKPPVVkdK..',
-      '.KdKCVPPKddddddKPPVCKdK.',
-      '.KdKCWPKddKCCKddKPWCKdK.',
-      '.KdKCCPKdKCWWCKdKPCCKdK.',
-      '.KdKCVPKdKCCCCKdKPVCKdK.',
-      '.KdKPPPKdKddddKdKPPPKdK.',
-      '..KdKPPKdKddddKdKPPKdK..',
-      '..KdKCVKdKddddKdKVCKdK..',
-      '..KddKCKdKddddKdKCKddK..',
-      '.KKddKKKdKddddKdKKKddKK.',
-      'KCCddKUUUUUUUUUUUUUKddCC',
-      'KCCCCKKKKKKKKKKKKKKCCCCK',
-      '.KKKK..............KKKK.',
-      '........................',
-      '........................',
-      '........................',
-      '........................'
+    npc_tidy: [
+      '...KK..KK..KK...',
+      '...KYKKYYKKYK...',
+      '...KYYYYYYYYK...',
+      '...KKKKKKKKKK...',
+      '...KeeeeeeeeK...',
+      '..KeKddKKddKeK..',
+      '..KeKddddddKeK..',
+      '...KeeeeeeeeK...',
+      '..KbbbbbbbbbbK..',
+      '.KbbKbbYYbbKbbK.',
+      '.KbbKbbbbbbKbbK.',
+      '..KbbbbbbbbbbK..',
+      '..KbbWWWWWWbbK..',
+      '...KKbbKKbbKK...',
+      '....KKKKKKKK....',
+      '................'
     ],
-    mine24: [
-      '........................',
-      '....KKKKKKKKKKKKKKKK....',
-      '...KNNNNNNNNNNNNNNNNK...',
-      '..KNBBBBBBBBBBBBBBBBnK..',
-      '..KKKKKKKKKKKKKKKKKKKK..',
-      '...KNBKddddddddddKBNK...',
-      '...KNBKddddKKddddKBNK...',
-      '...KNBKdddKYYKdddKBNK...',
-      '...KNBKdddKWWKdddKBNK...',
-      '...KNBKdddKFFKdddKBNK...',
-      '..KKNBKddddKKddddKBNKK..',
-      '.KSSNBKddddddddddKBNSsK.',
-      '.KSsNBKddddddddddKBNSsK.',
-      '.KSsNBKddddddddddKBNSsK.',
-      '.KSsNBKddKKKKKKddKBNSsK.',
-      '..KKNBKdKSSSSSSKdKBNKK..',
-      '...KNBKdKKKKKKKKdKBNK...',
-      '...KNBKKKKnnnnKKKKBNK...',
-      '..KKKKKKKKSSSSKKKKKKKK..',
-      '.KSSSSSSKKnnnnKKSSSSSSK.',
-      '..KKKKKK........KKKKKK..',
-      '........................',
-      '........................',
-      '........................'
+    npc_moth: [
+      '.KKK........KKK.',
+      'KQQQK..KK..KQQQK',
+      'KQYYK.KYYK.KYYQK',
+      'KQYYKKYWWYKKYYQK',
+      'KQQQKYWKKWYKQQQK',
+      '.KKQKYWWWWYKQKK.',
+      '..KKKCCKKCCKKK..',
+      '..KBBKCKKCKBBK..',
+      '.KBBBKBBBBKBBBK.',
+      '.KBBBBKKKKBBBBK.',
+      '..KBBKBBBBKBBK..',
+      '...KKKBBBBKKK...',
+      '....KBBBBBBK....',
+      '.....KBBBBK.....',
+      '......KKKK......',
+      '................'
     ],
-    /* Outlined map scenery upgrades */
-    tree_o: [
-      '....KKKK....',
-      '..KKGGGGKK..',
-      '.KGGLLLLGGK.',
-      'KGGLGGGGGGGK',
-      '.KGGGGGGGGK.',
-      'KGGLLLLGGGGK',
-      'KGGGGGGGGggK',
-      '.KKggggggKK.',
-      '....KBBK....',
-      '....KBBK....',
-      '...KKKKKK...',
-      '............'
+    npc_librarian: [
+      '..KKKKKKKKKKKK..',
+      '..KRRRRRRRRRRK..',
+      '..KWWeeeeeeeeK..',
+      '..KKKKKKKKKKKK..',
+      '..KbbbbbbbbbbK..',
+      '..KWWCCKKCCWWK..',
+      '..KWWCKKKKCWWK..',
+      '..KKKKKKKKKKKK..',
+      '..KGGGGGGGGGGK..',
+      '..KWWeeeeeeeeK..',
+      '..KKKKKKKKKKKK..',
+      '...KPPPPPPPPK...',
+      '...KWWeeeeWWK...',
+      '....KKKKKKKK....',
+      '.....KK..KK.....',
+      '................'
     ],
-    pine_o: [
-      '.....KK.....',
-      '....KGGK....',
-      '...KGLLGK...',
-      '..KGGGGGGK..',
-      '...KGGGGK...',
-      '..KGLLLLGK..',
-      '.KGGGGGGGGK.',
-      'KGGGGGGGGggK',
-      '.KKKKKKKKKK.',
-      '....KBBK....',
-      '....KKKK....',
-      '............'
+    npc_twinshop: [
+      '.KKKKK....KKKKK.',
+      'KBBBBBK..KBBBBBK',
+      'KeeeeeK..KeeeeeK',
+      'KeKeKeK..KeKeKeK',
+      'KeeeeeK..KeeeeeK',
+      '.KKKKKK..KKKKKK.',
+      '..KRRRRRRRRRRK..',
+      '.KRRWWRRRRWWWRK.',
+      '.KRRRRYYYYRRRRK.',
+      '.KRRRRYYYYRRRRK.',
+      '..KRRRRRRRRRRK..',
+      '..KBBBBBBBBBBK..',
+      '..KBnBBBBBBnBK..',
+      '...KKKKKKKKKK...',
+      '....KddKKddK....',
+      '....KKKKKKKK....'
     ],
-    peak_o: [
-      '.....KK.....',
-      '....KWWK....',
-      '...KWWWWK...',
-      '..KWWSSssK..',
-      '.KWSSSSsssK.',
-      'KSSSSSSssssK',
-      'KKKKKKKKKKKK',
-      '............',
-      '............',
-      '............',
-      '............',
-      '............'
+    npc_plumb: [
+      '....KKKKKKKK....',
+      '...KJJJJJJJJK...',
+      '..KJJYYYYYYJJK..',
+      '..KKKKKKKKKKKK..',
+      '...KeeeeeeeeK...',
+      '..KeKddKKddKeK..',
+      '..KeKddddddKeK..',
+      '...KeeeeeeeeK...',
+      '..KOOJJJJJJOOK..',
+      '.KOOKJJYYJJKOOOK',
+      '..KKKJJJJJJKKK..',
+      '....KJJJJJJK....',
+      '.....KJJJJK.....',
+      '......KYYK......',
+      '.......KK.......',
+      '................'
     ],
-    snowpeak_o: [
-      '.....KK.....',
-      '....KWWK....',
-      '...KWWWWK...',
-      '..KWWWWWWK..',
-      '.KWWWWwSSsK.',
-      'KWWwSSSSsssK',
-      'KKKKKKKKKKKK',
-      '............',
-      '............',
-      '............',
-      '............',
-      '............'
+    npc_pip: [
+      '....KKKKKKKK....',
+      '...KGGGGGGGGK...',
+      '..KGGLLLLLLGGK..',
+      '..KKKKKKKKKKKK..',
+      '...KeeeeeeeeK...',
+      '..KeKddKKddKeK..',
+      '..KeKppKKppKeK..',
+      '...KeeeeeeeeK...',
+      '..KWWWWWWWWWWK..',
+      '.KWWKWWGGWWKWWK.',
+      '.KWWKWWLLWWKWWK.',
+      '..KKWWWWWWWWKK..',
+      '....KggKKggK....',
+      '....KKKKKKKK....',
+      '................',
+      '................'
     ],
-    /* Future world landmarks */
-    lighthouse24: [
-      '.........KKKKKK.........',
-      '........KYYYYYYK........',
-      '....YY..KYWWWWYK..YY....',
-      '..YYYYYYKYWWWWYKYYYYYY..',
-      '....YY..KYYYYYYK..YY....',
-      '........KKKKKKKK........',
-      '.......KRRRRRRRRK.......',
-      '.......KRRRRRRRRK.......',
-      '.......KWWWWWWWWK.......',
-      '......KKWWWWWWWWKK......',
-      '......KRRRRRRRRRRK......',
-      '......KRRRRRRRRRRK......',
-      '......KWWWWWWWWWWK......',
-      '.....KKWWWWWWWWWWKK.....',
-      '.....KRRRRRRRRRRRRK.....',
-      '.....KRRRRRRRRRRRRK.....',
-      '.....KWWWWWWWWWWWWK.....',
-      '....KKWWWWKddKWWWWKK....',
-      '....KUUUUUKddKUUUUUK....',
-      '...KUUUUUUKddKUUUUUUK...',
-      '..KKKKKKKKKKKKKKKKKKKK..',
-      '........................',
-      '........................',
-      '........................'
+    npc_pigeon: [
+      '.....KKKKKK.....',
+      '....KSSSSSSK....',
+      '...KSSCCKKCCK...',
+      '...KSSCKWWKCK...',
+      '...KSSSSSSFFFK..',
+      '..KSSGGSSKKKK...',
+      '.KSSGGGGSSSSK...',
+      '.KSSSSSSSSSSK...',
+      'KSSssSSSSSSssK..',
+      'KSSssSSSSSSssK..',
+      '.KSSSSSSSSSSK...',
+      '..KKKKKKKKKK....',
+      '....KO..KO......',
+      '...KOO..KOO.....',
+      '................',
+      '................'
     ],
-    coiltower24: [
-      '..........Y..Y..........',
-      '.........CYKKYC.........',
-      '..........KCCK..........',
-      '........KKCWWCKK........',
-      '.......KCCCCCCCCK.......',
-      '........KKKKKKKK........',
-      '......KKOOOOOOOOkk......',
-      '......KOOFFFFFFOOK......',
-      '.......KKKKKKKKKK.......',
-      '......KKOOOOOOOOkk......',
-      '......KOOFFFFFFOOK......',
-      '.......KKKKKKKKKK.......',
-      '........KSSSSSSK........',
-      '.......KKSSSSSSKK.......',
-      '......KSSKddddKSSK......',
-      '.....KSSKddddddKSSK.....',
-      '....KSSKddddddddKSSK....',
-      '....KKKKKKKKKKKKKKKK....',
-      '...KUUUUUUUUUUUUUUUUK...',
-      '...KKKKKKKKKKKKKKKKKK...',
-      '........................',
-      '........................',
-      '........................',
-      '........................'
-    ],
-    kraken24: [
-      '........KKKKKKKK........',
-      '......KKmmmmmmmmKK......',
-      '.....KmmllllllllmmK.....',
-      '....KmllmmmmmmmmllmK....',
-      '....KmmmmmmmmmmmmmmK....',
-      '...KmmWWKmmmmmmKWWmmK...',
-      '...KmmWKKmmmmmmKKWmmK...',
-      '...KmmmmmmKKKKmmmmmmK...',
-      '....KmmmmKYYYYKmmmmK....',
-      '..KK.KmmmmKKKKmmmmK.KK..',
-      '.KmK..KKKKKKKKKKKK..KmK.',
-      'KmK..KmK..KmmK..KmK..KmK',
-      'KmK.KmK...KmmK...KmK.KmK',
-      '.KmmKmK..KmKKmK..KmKmmK.',
-      '..KKKK..KmK..KmK..KKKK..',
-      '........KmK..KmK........',
-      '.......KmK....KmK.......',
-      '.......KK......KK.......',
-      '........................',
-      '........................',
-      '........................',
-      '........................',
-      '........................',
-      '........................'
-    ],
-    observatory24: [
-      '..............KK........',
-      '.............KCCK.......',
-      '............KCWWCK......',
-      '.......KKKKKKCCCCKK.....',
-      '.....KKJJJJJJKKKK.......',
-      '....KJJYYYYYYJJJJK......',
-      '...KJYYJJJJJJJJXXJK.....',
-      '..KJYJJJKKKKJJJJXXJK....',
-      '..KJJJJKddddKJJJJXJK....',
-      '..KKKKKKKKKKKKKKKKKK....',
-      '..KeeeeeeeeeeeeeeeeK....',
-      '..KeeKKeeeeeeeeKKeeK....',
-      '..KeeKCKeeKKeeKCKeeK....',
-      '..KeeKKeeKddKeeKKeeK....',
-      '..KeeeeeeKddKeeeeeeK....',
-      '.KKKKKKKKKddKKKKKKKKK...',
-      '.KUUUUUUUUUUUUUUUUUUK...',
-      '..KKKKKKKKKKKKKKKKKK....',
-      '........................',
-      '........................',
-      '........................',
-      '........................'
-    ],
-    biodome24: [
-      '........................',
-      '.......KKKKKKKKKK.......',
-      '.....KKcCCCCCCCCcKK.....',
-      '....KcCCWWWWWWWWCCcK....',
-      '...KcCWCCCCCCCCCCWCcK...',
-      '..KcCWCcCCggggCCcCWCcK..',
-      '..KcCCCcCgGGGGgCcCCCcK..',
-      '.KcCCCcCgGLLLLGgCcCCCcK.',
-      '.KcCCcCCgGGGGGGgCCcCCcK.',
-      '.KcCCcCCggGGGGggCCcCCcK.',
-      '.KcCCCcCCCkBBkCCCcCCCcK.',
-      '.KKKKKKKKKKBBKKKKKKKKKK.',
-      '.KSSSSSSSSSSSSSSSSSSSSK.',
-      '.KSSKYYKSSSSSSSSKYYKSSK.',
-      '.KSSKKKKKKKKKKKKKKKKSSK.',
-      '..KKKKKKKKKKKKKKKKKKKK..',
-      '........................',
-      '........................',
-      '........................',
-      '........................'
-    ],
-    automaton24: [
-      '.........KKKKKK.........',
-      '........KJJYYJJK........',
-      '........KJKKKKJK........',
-      '......KKJJJJJJJJKK......',
-      '.....KJJKKKKKKKKJJK.....',
-      '.....KJJKCCKKCCKJJK.....',
-      '.....KJJKCWKKCWKJJK.....',
-      '.....KJJKKKKKKKKJJK.....',
-      '......KKJJJJJJJJKK......',
-      '..KKKK..KKKKKKKK..KKKK..',
-      '.KJJJKKKKJJJJJJKKKKJJJK.',
-      '.KJJXJJJJJKKKKJJJJJXJJK.',
-      '.KJJXJJJJKPPPPKJJJJXJJK.',
-      '..KKKJJJJKPWWPKJJJJKKK..',
-      '....KJJJJKPPPPKJJJJK....',
-      '....KJJJJKKKKKKJJJJK....',
-      '.....KKKKKKKKKKKKKK.....',
-      '.....KJJK......KJJK.....',
-      '....KJJJK......KJJJK....',
-      '....KKKKK......KKKKK....',
-      '........................',
-      '........................',
-      '........................',
-      '........................'
-    ],
-    /* Endgame & Phase 2 sprites */
+
+    /* --- MONSTERS & BOSSES (20x20 / 24x24 / 32x32) --- */
     crumbmaw_awake: [
       '.............OY..YO.............',
       '....K.......OYYOOYYO.......K....',
@@ -885,8 +761,1040 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       '..KKKKKKKKKKKKKKKKKKKK..',
       '........................'
     ],
-    delivery_owl: [
+    mon_pentahydrate: [
+      '...........KK...........',
+      '..........KkkK..........',
+      '.........KkWWkK.........',
+      '......KKKKkkkkKKKK......',
+      '....KKbbbbkkkkbbbbKK....',
+      '...KbbkkWWkkkkWWkkbbK...',
+      '..KbbkCCCCCCCCCCCCkbbK..',
+      '..KbkCCKKCCCCCCKKCCkbK..',
+      '.KbbkCCKWCCCCCCWKCCkbbK.',
+      '.KbbkCCCCCCCCCCCCCCkbbK.',
+      '.KbbkCCCCKKKKKKCCCCkbbK.',
+      '.KbbkCCCkWWkkWWkCCCkbbK.',
+      '..KbbkCCCCCCCCCCCCkbbK..',
+      '..KbbbkCCCCCCCCCCkbbbK..',
+      '...KbbbbkkkkkkkkbbbbK...',
+      '..KKbbbKbbbbbbbbKbbbKK..',
+      '.KkkbbKbbkCCCCkbbKbbkkK.',
+      '.KkkkkKbbkkkkkkbbKkkkkK.',
+      '..KKKK.KKKKKKKKKK.KKKK..',
+      '........................'
+    ],
+    mon_latemayor: [
+      '........KKKK........',
+      '.......KYYYYK.......',
+      '......KKYYYYKK......',
+      '.....KJJWWWWJJK.....',
+      '....KJWWTWWWTWJK....',
+      '...KJWWWTWWWWTWJK...',
+      '...KJWKKKKKKKWWJK...',
+      '...KJWKWKWWKWKWJK...',
+      '...KJWKKWWKKWWJJK...',
+      '...KJWWWWKKWWWWJK...',
+      '...KJWWWKKKKWWWJK...',
+      '....KJWWWWWWWWJK....',
+      '.....KKJJJJJJKK.....',
+      '....KddKRRRRKddK....',
+      '...KdddKRRRRKdddK...',
+      '...KdddKKKKKKdddK...',
+      '....KddK....KddK....',
+      '....KddK....KddK....',
+      '...KKKKK....KKKKK...',
+      '....................'
+    ],
+    kraken24: [
+      '........KKKKKKKK........',
+      '......KKmmmmmmmmKK......',
+      '.....KmmllllllllmmK.....',
+      '....KmllmmmmmmmmllmK....',
+      '....KmmmmmmmmmmmmmmK....',
+      '...KmmWWKmmmmmmKWWmmK...',
+      '...KmmWKKmmmmmmKKWmmK...',
+      '...KmmmmmmKKKKmmmmmmK...',
+      '....KmmmmKYYYYKmmmmK....',
+      '..KK.KmmmmKKKKmmmmK.KK..',
+      '.KmK..KKKKKKKKKKKK..KmK.',
+      'KmK..KmK..KmmK..KmK..KmK',
+      'KmK.KmK...KmmK...KmK.KmK',
+      '.KmmKmK..KmKKmK..KmKmmK.',
+      '..KKKK..KmK..KmK..KKKK..',
+      '........KmK..KmK........',
+      '.......KmK....KmK.......',
+      '.......KK......KK.......',
+      '........................',
+      '........................'
+    ],
+    automaton24: [
+      '.........KKKKKK.........',
+      '........KJJYYJJK........',
+      '........KJKKKKJK........',
+      '......KKJJJJJJJJKK......',
+      '.....KJJKKKKKKKKJJK.....',
+      '.....KJJKCCKKCCKJJK.....',
+      '.....KJJKCWKKCWKJJK.....',
+      '.....KJJKKKKKKKKJJK.....',
+      '......KKJJJJJJJJKK......',
+      '..KKKK..KKKKKKKK..KKKK..',
+      '.KJJJKKKKJJJJJJKKKKJJJK.',
+      '.KJJXJJJJJKKKKJJJJJXJJK.',
+      '.KJJXJJJJKPPPPKJJJJXJJK.',
+      '..KKKJJJJKPWWPKJJJJKKK..',
+      '....KJJJJKPPPPKJJJJK....',
+      '....KJJJJKKKKKKJJJJK....',
+      '.....KKKKKKKKKKKKKK.....',
+      '.....KJJK......KJJK.....',
+      '....KJJJK......KJJJK....',
+      '....KKKKK......KKKKK....'
+    ],
+    mon_hydrate: [
       '....................',
+      '........KKKK........',
+      '......KKkkkkKK......',
+      '.....KkWWkkkkkK.....',
+      '....KkkWkkkkkkkK....',
+      '...KkkkkkkkkkkkkK...',
+      '...KkkKKkkkkKKkkK...',
+      '...KkkKWkkkkWKkkK...',
+      '...KkkkCkkkkCkkkK...',
+      '..KkkkkCkkkkCkkkkK..',
+      '..KkkkkkKKKKkkkkkK..',
+      '.KkkbbkkkkkkkkbbkkK.',
+      '.KbbbbbbbbbbbbbbbbK.',
+      '..KKKKKKKKKKKKKKKK..',
+      '....CC........CC....',
+      '...CWWC......CWWC...',
+      '....CC........CC....',
+      '....................',
+      '....................',
+      '....................'
+    ],
+    mon_paperclip: [
+      '......KKKKKKKK......',
+      '.....KSSSSSSSSK.....',
+      '....KSWWWWWWWWSK....',
+      '....KSKKKKKKKKSK....',
+      '....KSK......KSK....',
+      '....KSK.KKKK.KSK....',
+      '....KSKKSSSSKKSK....',
+      '....KSKSWKKWSKSK....',
+      '....KSKSKWWKSKSK....',
+      '....KSKSKKKKSSSK....',
+      '....KSK.KSSK..KK....',
+      '....KSK..KSK........',
+      '....KSK..KSK........',
+      '....KSK..KSK........',
+      '....KSKKKSSK........',
+      '.....KSSSSK.........',
+      '.....KSSSSK.........',
+      '....KSSKKSSK........',
+      '....KKK..KKK........',
+      '....................'
+    ],
+    mon_damping: [
+      '....................',
+      '...KKKKKKKKKKKKKK...',
+      '..KVVVVVVVVVVVVVVK..',
+      '.KVVWWWWWWWWWWWWVVK.',
+      '.KVWVVVVVVVVVVVVWVK.',
+      '.KVWVVKKVVVVKKVVWVK.',
+      '.KVWVVKWVVVVKWVVWVK.',
+      '.KVWVVVVVVVVVVVVWVK.',
+      '.KVWVVVKKKKKKVVVWVK.',
+      '.KVWVVVVVVVVVVVVWVK.',
+      '.KVVVVVVVVVVVVVVVVK.',
+      '.KVVPPVVVVVVVVPPVVK.',
+      '.KVVPPPPPPPPPPPPVVK.',
+      '..KKKKKKKKKKKKKKKK..',
+      '....KVVVK..KVVVK....',
+      '....KKKKK..KKKKK....',
+      '....................',
+      '....................',
+      '....................',
+      '....................'
+    ],
+    mon_lilypad: [
+      '....................',
+      '....................',
+      '......KKKKKKKK......',
+      '....KKggggggggKK....',
+      '...KggGGGGGGGGggK...',
+      '..KgGGLLLLLLLLGGgK..',
+      '..KgGLGGGGGGGGLGgK..',
+      '.KgGGLGKYYKYYKGGgK..',
+      '.KgGGLGKYKKYKKGGgK..',
+      '.KgGGGGGGGGGGGGGGgK.',
+      '..KgGGGGGGGGGGGGgK..',
+      '..KKggggKKKKggggKK..',
+      '.C..KKKKbbbbKKKK..C.',
+      'CCCbbbbbbbbbbbbbbCCC',
+      '.CCbbbbbbbbbbbbbbCC.',
+      '....CCCCCCCCCCCC....',
+      '....................',
+      '....................',
+      '....................',
+      '....................'
+    ],
+    mon_butterfingers: [
+      '......KK.KK.KK......',
+      '.....KCCKCCKCCK.....',
+      '....KCWWCWWCWWCK....',
+      '...KCWCCCCCCCCWCK...',
+      '...KCWKCCKKCCKWCK...',
+      '...KCWKWCKKCWKWCK...',
+      '...KCCCCCCCCCCCCK...',
+      '...KCCCCKKKKCCCCK...',
+      '....KCCCCCCCCCCK....',
+      '....KCCKYYYYKCCK....',
+      '.....KKKYWWYKKK.....',
+      '.......KYYYYK.......',
+      '......KYYKKYYK......',
+      '.....KYYK..KYYK.....',
+      '.....KKK....KKK.....',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................'
+    ],
+    mon_bagair: [
+      '...KKKKKKKKKKKKKK...',
+      '...KRRRRRRRRRRRRK...',
+      '....KRRRRRRRRRRK....',
+      '...KRRRRWWWWWRRRK...',
+      '..KRRRRWYYYYWRRRRK..',
+      '..KRRRWYYKKYYWRRRK..',
+      '..KRRRWYKYKYKWRRRK..',
+      '..KRRRWYYYYYYWRRRK..',
+      '..KRRRWYKKKKYWRRRK..',
+      '..KRRRRWYYYYWRRRRK..',
+      '..KRRRRRWWWWRRRRRK..',
+      '..KRRRRRRRRRRRRRRK..',
+      '...KRRRRRRRRRRRRK...',
+      '....KKKKKKKKKKKK....',
+      '.....KRK....KRK.....',
+      '....KRRK....KRRK....',
+      '....KKKK....KKKK....',
+      '....................',
+      '....................',
+      '....................'
+    ],
+    mon_misfold: [
+      '.....KKKK..KKKK.....',
+      '....KRRRK..KGGGK....',
+      '...KRRWWKKKKGGWWK...',
+      '..KRRWbbKKKKbbWGK...',
+      '..KRRbbYYYYYYbbGK...',
+      '.KPPbbYYKKKKYYbbPPK.',
+      '.KPPbYYKWYYWKYYbPPK.',
+      '.KPPbYYYYYYYYYYbPPK.',
+      '..KPPbbYKKKKYbbPPK..',
+      '..KOObbYYYYYYbbOOK..',
+      '...KOOKKbbbbKKOOK...',
+      '....KKKKG..GKKKK....',
+      '.....KGGK..KRRK.....',
+      '.....KKKK..KKKK.....',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................'
+    ],
+    mon_bookwyrm: [
+      '....KKKKKKKKKKKK....',
+      '...KRRRRRRRRRRRRK...',
+      '..KRWWeeeeeeeeWWRK..',
+      '..KRWeKYYKKYYKeWRK..',
+      '..KRWeKYKKKYKKeWRK..',
+      '..KRWWeeeeeeeeWWRK..',
+      '...KKKKKKKKKKKKKK...',
+      '..KbbbbbbbbbbbbbbK..',
+      '.KbWWeeeeeeeeeeWWbK.',
+      '..KKKKKKKKKKKKKKKK..',
+      '..KGGGGGGGGGGGGGGK..',
+      '.KgWWeeeeeeeeeeWWgK.',
+      '..KKKKKKKKKKKKKKKK..',
+      '...KRRRRRRRRRRRRK...',
+      '....KRRKKKKKKRRK....',
+      '.....KK......KK.....',
+      '....................',
+      '....................',
+      '....................',
+      '....................'
+    ],
+    mon_anhydrous: [
+      '.......KKKKKK.......',
+      '.....KKZZZZZZKK.....',
+      '....KZZWWWWWWZZK....',
+      '...KZWZWWWWWWZWZK...',
+      '...KZWKWWKKWWKWZK...',
+      '...KZWKWWKKWWKWZK...',
+      '...KZWWWWWWWWWWZK...',
+      '....KZZWWKKWWZZK....',
+      '...KZZZWWWWWWZZZK...',
+      '..KZZWWZZZZZZWWZZK..',
+      '..KZZWZZZZZZZZWZZK..',
+      '...KZZZZZZZZZZZZK...',
+      '....KZZ.KZZK.ZZK....',
+      '....KK...KK...KK....',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................'
+    ],
+    mon_shadow: [
+      '......KKKKKKKK......',
+      '....KKddddddddKK....',
+      '...KddddddddddddK...',
+      '..KddddddddddddddK..',
+      '..KdddYYddddYYdddK..',
+      '..KdddYWddddYWdddK..',
+      '..KddddddddddddddK..',
+      '..KdddddddddddddK...',
+      '...KdddddddddddK....',
+      '..KddddddddddddddK..',
+      '.KddddKddddddKddddK.',
+      '.KdddK.KddddK.KdddK.',
+      '..KKK..KddddK..KKK..',
+      '.......KddddK.......',
+      '......Kdd..ddK......',
+      '.....Kdd....ddK.....',
+      '.....KK......KK.....',
+      '....................',
+      '....................',
+      '....................'
+    ],
+    mon_aether: [
+      '......KKKKKKKK......',
+      '....KKVVVVVVVVKK....',
+      '...KVVWWWWWWWWVVK...',
+      '..KVWWVVVVVVVVWWVK..',
+      '..KVWVVKKVVKKVVWVK..',
+      '..KVWVVWKVVWKVVWVK..',
+      '..KVWVVVVVVVVVVWVK..',
+      '..KVVVVVKKKKVVVVVK..',
+      '...KVVVWWWWWWVVVK...',
+      '...KVVVVVVVVVVVVK...',
+      '..KVV.KVVVVVVk.VVK..',
+      '..KK...KVVVVK...KK..',
+      '........K..K........',
+      '.......K....K.......',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................'
+    ],
+
+    /* --- CLASS ICONS (16x16) --- */
+    cls_stapler: [
+      '................',
+      '................',
+      '....KKKKKKKKKK..',
+      '...KJJJJJJJJJJK.',
+      '..KJJYYYYYYYYJK.',
+      '..KJJJJJJJJJJJK.',
+      '..KKKKKKKKKKKKK.',
+      '........KSSSSK..',
+      '........KSSSSK..',
+      '.KKKKKKKKKKKKKK.',
+      'KddddddddddddddK',
+      'KddSSSSSSSSSSddK',
+      '.KKKKKKKKKKKKKK.',
+      '................',
+      '................',
+      '................'
+    ],
+    cls_pendulum: [
+      '..KKKKKKKKKKKK..',
+      '..KBBBBBBBBBBK..',
+      '..KKKKKKKKKKKK..',
+      '.......KK.......',
+      '.......KK.......',
+      '.......KK.......',
+      '.......KK.......',
+      '......KKKK......',
+      '....KKJJJJKK....',
+      '...KJJYYYYJJK...',
+      '...KJYYWWYYJK...',
+      '...KJJYYYYJJK...',
+      '....KKJJJJKK....',
+      '......KKKK......',
+      '................',
+      '................'
+    ],
+    cls_ponddip: [
+      '..........KKKK..',
+      '.........KccCCK.',
+      '........KcWWWWcK',
+      '.......KcWCCWWcK',
+      '.......KcCWWCCcK',
+      '......KKcCCCCcK.',
+      '.....KBBKKKKKK..',
+      '....KBBK........',
+      '...KBBK.........',
+      '..KBBK..........',
+      '.KBBK...........',
+      'KBBK............',
+      'KKK.............',
+      '................',
+      '................',
+      '................'
+    ],
+    cls_compost: [
+      '......KKKK......',
+      '.....KGGGGK.....',
+      '....KGLLLLGK....',
+      '.....KGGGGK.....',
+      '......KggK......',
+      '....KKKggKKK....',
+      '...KBBBBBBBBK...',
+      '..KBBnnBBnnBBK..',
+      '.KBBBBBBBBBBBBK.',
+      '.KBnnBBLLBBnnBK.',
+      '.KBBBBBBBBBBBBK.',
+      '..KKKKKKKKKKKK..',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    cls_juggler: [
+      '..KKKK....KKKK..',
+      '..KCCK....KPPK..',
+      '..KCCK....KPPK..',
+      '.KCWWCK..KPVVPK.',
+      '.KCCCCK..KPPPPK.',
+      '..KKKK....KKKK..',
+      '......KKKK......',
+      '......KLLK......',
+      '......KLLK......',
+      '.....KLWWLK.....',
+      '.....KLLLLK.....',
+      '......KKKK......',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    cls_crisp: [
+      '..KKKKKKKKKKKK..',
+      '..KRRRRRRRRRRK..',
+      '...KRRRRRRRRK...',
+      '..KRRYYYYYYRRK..',
+      '..KRYYWWWWYYRK..',
+      '..KRYYWKKWYYRK..',
+      '..KRRYYYYYYRRK..',
+      '..KRRRRRRRRRRK..',
+      '...KRRRRRRRRK...',
+      '..KRRRRRRRRRRK..',
+      '..KKKKKKKKKKKK..',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    cls_spring: [
+      '.....KKKKKK.....',
+      '....KSSSSSSK....',
+      '.....KKKKKK.....',
+      '....KSSSSSSK....',
+      '.....KKKKKK.....',
+      '....KSSSSSSK....',
+      '.....KKKKKK.....',
+      '....KSSSSSSK....',
+      '.....KKKKKK.....',
+      '....KSSSSSSK....',
+      '.....KKKKKK.....',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    cls_flower: [
+      '.....KKKKKK.....',
+      '....KmmWWmmK....',
+      '...KmWYYYYWmK...',
+      '...KmWYYYYWmK...',
+      '....KmmWWmmK....',
+      '.....KKggKK.....',
+      '......KggK......',
+      '....KKKggKKK....',
+      '....KGGggGGK....',
+      '.....KKggKK.....',
+      '......KggK......',
+      '......KKKK......',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    cls_litmus: [
+      '....KKKKKKKK....',
+      '...KRRRRRRRRK...',
+      '...KRRRRRRRRK...',
+      '...KRRRRRRRRK...',
+      '...KPPPPPPPPK...',
+      '...KPPPPPPPPK...',
+      '...KbbbbbbbbK...',
+      '...KbbbbbbbbK...',
+      '...KbbbbbbbbK...',
+      '...KbbbbbbbbK...',
+      '....KKKKKKKK....',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    cls_coat: [
+      '....KKKKKKKK....',
+      '...KWWWWWWWWK...',
+      '..KWWKWWWWKWWK..',
+      '.KWWWKWWWWKWWWK.',
+      '.KWWWKWWWWKWWWK.',
+      '.KKKWKWWWWKWKKK.',
+      '...KWKWKKWKWK...',
+      '...KWWKWWKWWK...',
+      '...KWWWWWWWWK...',
+      '...KWKWWWWKWK...',
+      '...KWWWWWWWWK...',
+      '...KKKKKKKKKK...',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    cls_barista: [
+      '......CC..CC....',
+      '.....C..CC..C...',
+      '...KKKKKKKKKK...',
+      '..KWWWWWWWWWWKK.',
+      '..KWWBBBBBBWWKWK',
+      '..KWWBBBBBBWWKWK',
+      '..KWWWWWWWWWWKK.',
+      '...KWWWWWWWWK...',
+      '....KKKKKKKK....',
+      '..KKKKKKKKKKKK..',
+      '..KSSSSSSSSSSK..',
+      '...KKKKKKKKKK...',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    cls_protractor: [
+      '................',
+      '.....KKKKKK.....',
+      '...KKccccccKK...',
+      '..KccWWKKWWccK..',
+      '.KcWWccKKccWWcK.',
+      '.KcWccccccccWcK.',
+      'KcWccKKKKKKccWcK',
+      'KcWccK....KccWcK',
+      'KccccK....KccccK',
+      'KKKKKKKKKKKKKKKK',
+      'KccKccKccKccKccK',
+      'KKKKKKKKKKKKKKKK',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+
+    /* --- STEEDS (16x16) --- */
+    steed_trolley: [
+      'KKKKKKKK........',
+      'KRRRRRRK........',
+      '......KK........',
+      '.....KSSKKKKKKKK',
+      '.....KSWKSWKSWKK',
+      '.....KSSSSSSSSKK',
+      '.....KSWKSWKSWK.',
+      '.....KSSSSSSSSK.',
+      '......KKKKKKKK..',
+      '......KSSSSSSK..',
+      '.....KSSSSSSSSK.',
+      '.....KK......KK.',
+      '....KddK....KddK',
+      '....KKKK....KKKK',
+      '................',
+      '................'
+    ],
+    steed_chair: [
+      '....KKKKKKKK....',
+      '...KbbbbbbbbK...',
+      '...KbWWWWWWbK...',
+      '...KbbbbbbbbK...',
+      '....KKKKKKKK....',
+      '.......KK.......',
+      '...KKKKKKKKKK...',
+      '..KbbbbbbbbbbK..',
+      '...KKKKKKKKKK...',
+      '.......KK.......',
+      '......KKKK......',
+      '...KKKSSSSKKK...',
+      '..KddK.KK.KddK..',
+      '..KKKK.KK.KKKK..',
+      '................',
+      '................'
+    ],
+    steed_bin: [
+      '...KKKKKKKKKK...',
+      '..KGGGGGGGGGGK..',
+      '..KKKKKKKKKKKK..',
+      '...KggggggggK...',
+      '...KgGGGGGGgK...',
+      '...KgGGWWGGgK...',
+      '...KgGGGGGGgK...',
+      '...KgGGGGGGgK...',
+      '...KggggggggK...',
+      '....KggggggK....',
+      '....KKKKKKKK....',
+      '...KddK..KddK...',
+      '...KKKK..KKKK...',
+      '................',
+      '................',
+      '................'
+    ],
+    steed_hopper: [
+      '....KK....KK....',
+      '...KOOK..KOOK...',
+      '....KOOOKKOOK...',
+      '...KKOOOOOOKK...',
+      '..KOOYYYYYYOOK..',
+      '.KOOYKKOOYKKOOK.',
+      '.KOOYKWOOYKWOOK.',
+      '.KOOOOOOOOOOOOK.',
+      '.KOOOOKKKKOOOOK.',
+      '..KOOOOOOOOOOK..',
+      '...KOOOOOOOOK...',
+      '....KKKKKKKK....',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    steed_woodlouse: [
+      '................',
+      '................',
+      '....KKKKKKKK....',
+      '..KKSSSSSSSSKK..',
+      '.KSSsSSsSSsSSsK.',
+      'KSSSsSSsSSsSSssK',
+      'KSKKSSSSSSSSSSsK',
+      'KSSSSSSSSSSSSSsK',
+      '.KKKKKKKKKKKKKK.',
+      '..KK.KK.KK.KK...',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    steed_pogo: [
+      '...KKKKKKKKKK...',
+      '...KRRRRRRRRK...',
+      '....KKKKKKKK....',
+      '.......KK.......',
+      '.......KK.......',
+      '.......KK.......',
+      '.....KKKKKK.....',
+      '....KSSSSSSK....',
+      '.....KKKKKK.....',
+      '....KSSSSSSK....',
+      '.....KKKKKK.....',
+      '.......KK.......',
+      '......KKKK......',
+      '......KddK......',
+      '......KKKK......',
+      '................'
+    ],
+    steed_teatrolley: [
+      '................',
+      '....KKKK..KK....',
+      '...KWWWWKKWWK...',
+      '..KKKKKKKKKKKK..',
+      '..KJJJJJJJJJJK..',
+      '..KJKKKKKKKKJK..',
+      '..KJK......KJK..',
+      '..KJJJJJJJJJJK..',
+      '..KJKKKKKKKKJK..',
+      '..KJK......KJK..',
+      '..KddK....KddK..',
+      '..KKKK....KKKK..',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    steed_wardrobe: [
+      '...KKKKKKKKKK...',
+      '..KBBBBBBBBBBK..',
+      '..KBnnBKKBnnBK..',
+      '..KBBBBKKBBBBK..',
+      '..KBBBBKKBBBBK..',
+      '..KBBBYKKYBBBK..',
+      '..KBBBBKKBBBBK..',
+      '..KBBBBKKBBBBK..',
+      '..KBBBBKKBBBBK..',
+      '..KBnnBKKBnnBK..',
+      '..KKKKKKKKKKKK..',
+      '...KddK..KddK...',
+      '...KKKK..KKKK...',
+      '................',
+      '................',
+      '................'
+    ],
+
+    /* --- BIOMOLECULES & PENCIL CASE (16x16) --- */
+    bio_benedict: [
+      '.....KKKKKK.....',
+      '.....KWWWWK.....',
+      '......KCCK......',
+      '......KCCK......',
+      '.....KCWWCK.....',
+      '....KcWWWWcK....',
+      '...KcOFFFFOcK...',
+      '..KcOORRRROOcK..',
+      '..KcORRRRRROcK..',
+      '..KcORRRRRROcK..',
+      '...KKKKKKKKKK...',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    bio_enzyme: [
+      '....KKKKKKKK....',
+      '..KKGGGGGGGGKK..',
+      '.KGGLLLLLLLLGGK.',
+      'KGGLLGGGGGGLLGGK',
+      'KGGLGGKKKKGGLGGK',
+      'KGGLGK....KGLGGK',
+      'KGGLGK....KGLGGK',
+      'KGGLGGKKKKGGLGGK',
+      '.KGGLLLLLLLLGGK.',
+      '..KKGGGGGGGGKK..',
+      '....KKKKKKKK....',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    bio_protein: [
+      '..KKKK....KKKK..',
+      '.KRRRRK..KbbbbK.',
+      '.KRWWRKKKKbWWbK.',
+      '..KKKKYYYYKKKK..',
+      '.....KYWWYK.....',
+      '.....KYYYYK.....',
+      '..KKKKGGGGKKKK..',
+      '.KPPPPKGWGKOOOK.',
+      '.KPWWPKGGGKOWOK.',
+      '..KKKK.KKK.KKK..',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    bio_lunchbox: [
+      '.....KKKKKK.....',
+      '....KRRRRRRK....',
+      '..KKKKKKKKKKKK..',
+      '.KRRRRRRRRRRRRK.',
+      '.KRWWWWWWWWWWWRK',
+      '.KRWGGWYYWbbWWRK',
+      '.KRWGGWYYWbbWWRK',
+      '.KRWWWWWWWWWWWRK',
+      '.KRRRRRRRRRRRRK.',
+      '..KKKKKKKKKKKK..',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    pc_star: [
+      '.......KK.......',
+      '......KYYK......',
+      '.....KYYYYK.....',
+      '.KKKKYYWWYYKKKK.',
+      'KYYYYYYYYYYYYYYK',
+      '.KYYYYYYYYYYYYK.',
+      '..KYYYYYYYYYYK..',
+      '...KYYYYYYYYK...',
+      '..KYYYYKKYYYYK..',
+      '..KYYKK..KKYYK..',
+      '..KKK......KKK..',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    pc_rubber: [
+      '................',
+      '....KKKKKKKK....',
+      '...KppppppppK...',
+      '..KppWWWWWWppK..',
+      '..KppppppppppK..',
+      '..KbbbbbbbbbbK..',
+      '..KbbWWWWWWbbK..',
+      '..KbbbbbbbbbbK..',
+      '...KKKKKKKKKK...',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    pc_pencil: [
+      '...........KKK..',
+      '..........KppPK.',
+      '.........KSSKppK',
+      '........KYYKSSK.',
+      '.......KYYKYYK..',
+      '......KYYKYYK...',
+      '.....KYYKYYK....',
+      '....KYYKYYK.....',
+      '...KYYKYYK......',
+      '..KeeKYYK.......',
+      '.KdeeeKK........',
+      '.KKK............',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    pc_ruler: [
+      '.KKKKKKKKKKKKKK.',
+      'KLLLLLLLLLLLLLLK',
+      'KLKLLKLLKLLKLLKK',
+      'KLhhhhhhLLLLLLLK',
+      'KLLLLLLLLLLLLLLK',
+      '.KKKKKKKKKKKKKK.',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    pc_highlighter: [
+      '.....KKKKKK.....',
+      '....KYYYYYYK....',
+      '....KYYYYYYK....',
+      '...KKKKKKKKKK...',
+      '...KYYYYYYYYK...',
+      '...KYYWWWWYYK...',
+      '...KYYYYYYYYK...',
+      '...KYYYYYYYYK...',
+      '...KYYYYYYYYK...',
+      '...KKKKKKKKKK...',
+      '....KddddddK....',
+      '....KKKKKKKK....',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    pc_tippex: [
+      '......KKKK......',
+      '.....KRRRRK.....',
+      '.....KRRRRK.....',
+      '....KKKKKKKK....',
+      '...KWWWWWWWWK...',
+      '...KWWbbbbWWK...',
+      '...KWWbWWbWWK...',
+      '...KWWbbbbWWK...',
+      '...KWWWWWWWWK...',
+      '...KKKKKKKKKK...',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    pc_lid: [
+      '.....KKKKKK.....',
+      '....KbbbbbbK....',
+      '....KbWWWWbK....',
+      '....KbbbbbbKK...',
+      '....KbbbbbbKbK..',
+      '....KbbbbbbKbK..',
+      '....KbbbbbbKbK..',
+      '....KbbbbbbKK...',
+      '....KKKKKKKK....',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    pc_glue: [
+      '.....KKKKKK.....',
+      '....KYYYYYYK....',
+      '....KKKKKKKK....',
+      '...KWWWWWWWWK...',
+      '...KWWPPPPWWK...',
+      '...KWWPWWPWWK...',
+      '...KWWPPPPWWK...',
+      '...KWWWWWWWWK...',
+      '...KKKKKKKKKK...',
+      '....KRRRRRRK....',
+      '....KKKKKKKK....',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+
+    /* --- EXPANSION LANDMARKS, PETS, CRATES & UI ICONS (preserved from G-03–G-07) --- */
+    lighthouse24: [
+      '.........KKKKKK.........',
+      '........KYYYYYYK........',
+      '....YY..KYWWWWYK..YY....',
+      '..YYYYYYKYWWWWYKYYYYYY..',
+      '....YY..KYYYYYYK..YY....',
+      '........KKKKKKKK........',
+      '.......KRRRRRRRRK.......',
+      '.......KRRRRRRRRK.......',
+      '.......KWWWWWWWWK.......',
+      '......KKWWWWWWWWKK......',
+      '......KRRRRRRRRRRK......',
+      '......KRRRRRRRRRRK......',
+      '......KWWWWWWWWWWK......',
+      '.....KKWWWWWWWWWWKK.....',
+      '.....KRRRRRRRRRRRRK.....',
+      '.....KRRRRRRRRRRRRK.....',
+      '.....KWWWWWWWWWWWWK.....',
+      '....KKWWWWKddKWWWWKK....',
+      '....KUUUUUKddKUUUUUK....',
+      '...KUUUUUUKddKUUUUUUK...',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '........................'
+    ],
+    coiltower24: [
+      '..........Y..Y..........',
+      '.........CYKKYC.........',
+      '..........KCCK..........',
+      '........KKCWWCKK........',
+      '.......KCCCCCCCCK.......',
+      '........KKKKKKKK........',
+      '......KKOOOOOOOOkk......',
+      '......KOOFFFFFFOOK......',
+      '.......KKKKKKKKKK.......',
+      '......KKOOOOOOOOkk......',
+      '......KOOFFFFFFOOK......',
+      '.......KKKKKKKKKK.......',
+      '........KSSSSSSK........',
+      '.......KKSSSSSSKK.......',
+      '......KSSKddddKSSK......',
+      '.....KSSKddddddKSSK.....',
+      '....KSSKddddddddKSSK....',
+      '....KKKKKKKKKKKKKKKK....',
+      '...KUUUUUUUUUUUUUUUUK...',
+      '...KKKKKKKKKKKKKKKKKK...'
+    ],
+    crystal24: [
+      '...........KK...........',
+      '..........KCCK..........',
+      '.........KCWWCK.........',
+      '......KKKKCCCCKKKK......',
+      '....KKddddKKKKddddKK....',
+      '...KddKKVVVVVVVVKKddK...',
+      '..KddKVVWWWWWWWWVVKddK..',
+      '..KdKVVPPKKKKKKPPVVkdK..',
+      '.KdKCVPPKddddddKPPVCKdK.',
+      '.KdKCWPKddKCCKddKPWCKdK.',
+      '.KdKCCPKdKCWWCKdKPCCKdK.',
+      '.KdKCVPKdKCCCCKdKPVCKdK.',
+      '.KdKPPPKdKddddKdKPPPKdK.',
+      '..KdKPPKdKddddKdKPPKdK..',
+      '..KdKCVKdKddddKdKVCKdK..',
+      '..KddKCKdKddddKdKCKddK..',
+      '.KKddKKKdKddddKdKKKddKK.',
+      'KCCddKUUUUUUUUUUUUUKddCC',
+      'KCCCCKKKKKKKKKKKKKKCCCCK',
+      '.KKKK..............KKKK.'
+    ],
+    observatory24: [
+      '..............KK........',
+      '.............KCCK.......',
+      '............KCWWCK......',
+      '.......KKKKKKCCCCKK.....',
+      '.....KKJJJJJJKKKK.......',
+      '....KJJYYYYYYJJJJK......',
+      '...KJYYJJJJJJJJXXJK.....',
+      '..KJYJJJKKKKJJJJXXJK....',
+      '..KJJJJKddddKJJJJXJK....',
+      '..KKKKKKKKKKKKKKKKKK....',
+      '..KeeeeeeeeeeeeeeeeK....',
+      '..KeeKKeeeeeeeeKKeeK....',
+      '..KeeKCKeeKKeeKCKeeK....',
+      '..KeeKKeeKddKeeKKeeK....',
+      '..KeeeeeeKddKeeeeeeK....',
+      '.KKKKKKKKKddKKKKKKKKK...',
+      '.KUUUUUUUUUUUUUUUUUUK...',
+      '..KKKKKKKKKKKKKKKKKK....'
+    ],
+    biodome24: [
+      '.......KKKKKKKKKK.......',
+      '.....KKcCCCCCCCCcKK.....',
+      '....KcCCWWWWWWWWCCcK....',
+      '...KcCWCCCCCCCCCCWCcK...',
+      '..KcCWCcCCggggCCcCWCcK..',
+      '..KcCCCcCgGGGGgCcCCCcK..',
+      '.KcCCCcCgGLLLLGgCcCCCcK.',
+      '.KcCCcCCgGGGGGGgCCcCCcK.',
+      '.KcCCcCCggGGGGggCCcCCcK.',
+      '.KcCCCcCCCkBBkCCCcCCCcK.',
+      '.KKKKKKKKKKBBKKKKKKKKKK.',
+      '.KSSSSSSSSSSSSSSSSSSSSK.',
+      '.KSSKYYKSSSSSSSSKYYKSSK.',
+      '.KSSKKKKKKKKKKKKKKKKSSK.',
+      '..KKKKKKKKKKKKKKKKKKKK..'
+    ],
+    tree_o: [
+      '....KKKK....',
+      '..KKGGGGKK..',
+      '.KGGLLLLGGK.',
+      'KGGLGGGGGGGK',
+      '.KGGGGGGGGK.',
+      'KGGLLLLGGGGK',
+      'KGGGGGGGGggK',
+      '.KKggggggKK.',
+      '....KBBK....',
+      '....KBBK....',
+      '...KKKKKK...',
+      '............'
+    ],
+    delivery_owl: [
       '....KKK......KKK....',
       '...KWWWK....KWWWK...',
       '..KWWWWWK..KWWWWWK..',
@@ -903,9 +1811,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       '......KWWWWWWK......',
       '.....KWGGLGGGWK.....',
       '.....KGGGGGGGGK.....',
-      '......KKKKKKKK......',
-      '....................',
-      '....................'
+      '......KKKKKKKK......'
     ],
     crate_rare: [
       '..KKKKKKKKKKKK..',
@@ -920,8 +1826,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       '.KCKbbbbbbbbKCK.',
       '.KbKKKKKKKKKKbK.',
       '.KbbCCCCCCCCbbK.',
-      '..KKKKKKKKKKKK..',
-      '................'
+      '..KKKKKKKKKKKK..'
     ],
     crate_mythic: [
       '..KKKKKKKKKKKK..',
@@ -936,12 +1841,9 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       '.KYKPPPPPPPPKYK.',
       '.KPKKKKKKKKKKPK.',
       '.KPPYYYYYYYYPPK.',
-      '..KKKKKKKKKKKK..',
-      '................'
+      '..KKKKKKKKKKKK..'
     ],
-    /* 16x16 Lab Companions */
     pet_tardigrade: [
-      '................',
       '................',
       '....KKKKKKKK....',
       '..KKLLLLLLLLKK..',
@@ -953,7 +1855,6 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       '.KKKKKKKKKKKKKK.',
       '.KLLK.KLLK.KLLK.',
       '.KKKK.KKKK.KKKK.',
-      '................',
       '................'
     ],
     pet_bunsen: [
@@ -985,8 +1886,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       '...KdddddddCCCK.',
       '...KdddddddCCKK.',
       '...KddK..KCCK.CK',
-      '...KKKK..KKKK..K',
-      '................'
+      '...KKKK..KKKK..K'
     ],
     pet_axolotl: [
       '.KK..........KK.',
@@ -1001,8 +1901,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       '...KIKIIIIKIK...',
       '...KK.KKKK.KK...',
       '......KIIK......',
-      '.......KK.......',
-      '................'
+      '.......KK.......'
     ],
     pet_dragonling: [
       '..K..........K..',
@@ -1014,445 +1913,363 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       '...KRYYYYYYRK...',
       '....KYYYYYYK....',
       '....KRK..KRK....',
-      '....KKK..KKK....',
-      '................',
-      '................'
+      '....KKK..KKK....'
     ],
-    /* 12x12 Future UI Icons */
-    ui_echo: [
-      '...KKKKKK...',
-      '..KCCCCCCK..',
-      '.KCWWWWWWCK.',
-      '.KCWKCCKWCK.',
-      '.KCWCCCCWCK.',
-      '.KCCCKKCCCK.',
-      '..KCCCCCCK..',
-      '..KC.CC.CK..',
-      '..K..KK..K..',
-      '.KKKKKKKKKK.',
-      '............',
-      '............'
-    ],
-    ui_owl: [
-      '.KK......KK.',
-      'KWWKKKKKKWWK',
-      'KWKYYWWYYKWK',
-      'KWWWWFFWWWWK',
-      '.KWWWWWWWWK.',
-      '.KWssWWssWK.',
-      '..KKKKKKKK..',
-      '....KYYK....',
-      '...KGGGGK...',
-      '....KKKK....',
-      '............',
-      '............'
-    ],
-    ui_crate: [
-      '.KKKKKKKKKK.',
-      'KYYbbbbbbYYK',
-      'KYKbbbbbbKYK',
-      'KbKbYYYYbKbK',
-      'KbKbYWWYbKbK',
-      'KbKbYYYYbKbK',
-      'KbKbbbbbbKbK',
-      'KYKbbbbbbKYK',
-      'KYYbbbbbbYYK',
-      '.KKKKKKKKKK.',
-      '............',
-      '............'
-    ],
-    ui_paw: [
-      '..KK....KK..',
-      '.KGGK..KGGK.',
-      'KKGGKKKKGGKK',
-      'KGGKGGGGKGGK',
-      'KKKGGGGGGKKK',
-      '..KGGGGGGK..',
-      '.KGGGLLGGGK.',
-      '.KGGGGGGGGK.',
-      '..KKKKKKKK..',
-      '............',
-      '............',
-      '............'
-    ],
-    ui_anvil: [
-      '............',
-      '.KKKKKKKKKK.',
-      'KSSSSSSSSSSK',
-      '.KKKSSSSSSK.',
-      '....KSSSSK..',
-      '...KKSSSSKK.',
-      '..KSSSSSSSSK',
-      '.KKKKKKKKKKK',
-      '............',
-      '............',
-      '............',
-      '............'
-    ],
-    ui_hourglass: [
-      '.KKKKKKKKKK.',
-      '.KYYYYYYYYK.',
-      '..KWWWWWWK..',
-      '...KWFFWK...',
-      '....KFFK....',
-      '....KFFK....',
-      '...KW..WK...',
-      '..KWWFFWWK..',
-      '.KYYYYYYYYK.',
-      '.KKKKKKKKKK.',
-      '............',
-      '............'
-    ],
-    ui_medal: [
-      '..KKK..KKK..',
-      '..KRRKKbbK..',
-      '...KRRRRK...',
-      '...KKKKKK...',
-      '..KYYYYYYK..',
-      '.KYYWWWWYYK.',
-      '.KYYWFFWYYK.',
-      '.KYYYYYYYYK.',
-      '..KYYYYYYK..',
-      '...KKKKKK...',
-      '............',
-      '............'
-    ],
-    ui_prism: [
-      '.....KK.....',
-      '....KCCK....',
-      '...KCWWCK...',
-      '..KCWCCWCKRR',
-      '.KCWCCCCWCKY',
-      'KCWCCCCCCWCG',
-      'KCCCCCCCCCCB',
-      'KKKKKKKKKKKK',
-      '............',
-      '............',
-      '............',
-      '............'
-    ],
-    ui_wave: [
-      '............',
-      '....KKK.....',
-      '...KCCCK..K.',
-      '.KKCWWCKKCK.',
-      'KCCCWWCCCCK.',
-      'KbbbbbbbbbK.',
-      '.KKKKKKKKK..',
-      '..KbbbbbbK..',
-      '...KKKKKK...',
-      '............',
-      '............',
-      '............'
-    ],
-    ui_campfire: [
-      '.....KK.....',
-      '....KFFK....',
-      '...KFOOFK...',
-      '..KFOYYOFK..',
-      '..KFOWWOFK..',
-      '...KYYYYK...',
-      '.KKKKKKKKKK.',
-      'KBBBBKKBBBBK',
-      '.KKKK..KKKK.',
-      '............',
-      '............',
-      '............'
-    ],
-    ui_banner: [
-      '..KKKKKKKK..',
-      '..KRRRRRRK..',
-      '..KRYYYYRK..',
-      '..KRYWWYRK..',
-      '..KRYYYYRK..',
-      '..KRRRRRRK..',
-      '..KRRKKRRK..',
-      '..KRK..KRK..',
-      '..KK....KK..',
-      '..K.........',
-      '..K.........',
-      '............'
-    ],
-    ui_crown: [
-      '............',
-      '.K...KK...K.',
-      'KYK.KYYK.KYK',
-      'KYYKKYYKKYYK',
-      'KYYYYYYYYYYK',
-      'KYRYYCCYYRYK',
-      'KYYYYYYYYYYK',
-      '.KKKKKKKKKK.',
-      '............',
-      '............',
-      '............',
-      '............'
-    ]
+    ui_echo: ['...KKKKKK...','..KCCCCCCK..','.KCWWWWWWCK.','.KCWKCCKWCK.','.KCWCCCCWCK.','.KCCCKKCCCK.','..KCCCCCCK..','..KC.CC.CK..','..K..KK..K..','.KKKKKKKKKK.','............','............'],
+    ui_owl: ['.KK......KK.','KWWKKKKKKWWK','KWKYYWWYYKWK','KWWWWFFWWWWK','.KWWWWWWWWK.','.KWssWWssWK.','..KKKKKKKK..','....KYYK....','...KGGGGK...','....KKKK....','............','............'],
+    ui_crate: ['.KKKKKKKKKK.','KYYbbbbbbYYK','KYKbbbbbbKYK','KbKbYYYYbKbK','KbKbYWWYbKbK','KbKbYYYYbKbK','KbKbbbbbbKbK','KYKbbbbbbKYK','KYYbbbbbbYYK','.KKKKKKKKKK.','............','............'],
+    ui_paw: ['..KK....KK..','.KGGK..KGGK.','KKGGKKKKGGKK','KGGKGGGGKGGK','KKKGGGGGGKKK','..KGGGGGGK..','.KGGGLLGGGK.','.KGGGGGGGGK.','..KKKKKKKK..','............','............','............'],
+    ui_anvil: ['............','.KKKKKKKKKK.','KSSSSSSSSSSK','.KKKSSSSSSK.','....KSSSSK..','...KKSSSSKK.','..KSSSSSSSSK','.KKKKKKKKKKK','............','............','............','............'],
+    ui_hourglass: ['.KKKKKKKKKK.','.KYYYYYYYYK.','..KWWWWWWK..','...KWFFWK...','....KFFK....','....KFFK....','...KW..WK...','..KWWFFWWK..','.KYYYYYYYYK.','.KKKKKKKKKK.','............','............'],
+    ui_medal: ['..KKK..KKK..','..KRRKKbbK..','...KRRRRK...','...KKKKKK...','..KYYYYYYK..','.KYYWWWWYYK.','.KYYWFFWYYK.','.KYYYYYYYYK.','..KYYYYYYK..','...KKKKKK...','............','............'],
+    ui_prism: ['.....KK.....','....KCCK....','...KCWWCK...','..KCWCCWCKRR','.KCWCCCCWCKY','KCWCCCCCCWCG','KCCCCCCCCCCB','KKKKKKKKKKKK','............','............','............','............'],
+    ui_wave: ['............','....KKK.....','...KCCCK..K.','.KKCWWCKKCK.','KCCCWWCCCCK.','KbbbbbbbbbK.','.KKKKKKKKK..','..KbbbbbbK..','...KKKKKK...','............','............','............'],
+    ui_campfire: ['.....KK.....','....KFFK....','...KFOOFK...','..KFOYYOFK..','..KFOWWOFK..','...KYYYYK...','.KKKKKKKKKK.','KBBBBKKBBBBK','.KKKK..KKKK.','............','............','............'],
+    ui_banner: ['..KKKKKKKK..','..KRRRRRRK..','..KRYYYYRK..','..KRYWWYRK..','..KRYYYYRK..','..KRRRRRRK..','..KRRKKRRK..','..KRK..KRK..','..KK....KK..','..K.........','..K.........','............'],
+    ui_crown: ['............','.K...KK...K.','KYK.KYYK.KYK','KYYKKYYKKYYK','KYYYYYYYYYYK','KYRYYCCYYRYK','KYYYYYYYYYYK','.KKKKKKKKKK.','............','............','............','............']
   };
 
-  /* ==================== VOTE / SIGN-OFF CONTROLS ==================== */
-  const STORE_KEY = 'cbs.bv.gfx.votes';
-  let votes = {};
-  try { votes = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
-  const CODES = ['G-01', 'G-02', 'G-03', 'G-04', 'G-05', 'G-06', 'G-07'];
-  const TITLES = {
-    'G-01': '2.5D Hex Map Renderer + Shores + Paths + Cloud Fog',
-    'G-02': '24x24 Outlined Landmarks & Bespoke Dungeon Entrances',
-    'G-03': 'Chapter 3 Expansion Worlds (Voltaic Archipelago & Sky-Spire)',
-    'G-04': 'Awake Crumbmaw, Boss Echo Cairns, Delivery Owl & Crates',
-    'G-05': 'Lv 8-20+ Lab Companions & Display Plinths',
-    'G-06': 'Biology & Chemistry Gear Parity Pack (6 Items)',
-    'G-07': 'Future 12x12 Pixel UI Icon Expansion (12 Sprites)'
-  };
+  /* ==================== HELPERS: STATUS PILLS & FEEDBACK STORE ==================== */
+  const STORE_KEY = 'cbs.bv.expansion.feedback.v2';
+  let fb = { votes: {}, names: {}, notes: {} };
+  try { fb = Object.assign(fb, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch (e) {}
+  const saveFb = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(fb)); } catch (e) {} };
 
-  function renderVotes() {
-    document.querySelectorAll('.vote').forEach(el => {
-      const c = el.dataset.code, v = votes[c] || '';
-      el.innerHTML = `<button type="button" class="vbtn ok ${v === 'want' ? 'on' : ''}" data-v="want">✓ Want</button>`
-        + `<button type="button" class="vbtn no ${v === 'skip' ? 'on' : ''}" data-v="skip">✗ Skip</button>`;
-      el.querySelectorAll('button').forEach(b => b.onclick = () => {
-        votes[c] = votes[c] === b.dataset.v ? '' : b.dataset.v;
-        if (!votes[c]) delete votes[c];
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(votes)); } catch (e) {}
-        renderVotes();
-      });
+  const stPill = (s) => {
+    if (s === 'live') return '<span class="st live">✓ Already in Game</span>';
+    if (s === 'liked') return '<span class="st liked">★ Liked So Far</span>';
+    if (s === 'promo') return '<span class="st promo">↺ Promoted to Main Quest</span>';
+    return '<span class="st new">💡 Proposal / Fresh</span>';
+  };
+  const cardCls = (s) => s === 'liked' ? 'card hl-liked' : s === 'live' ? 'card hl-live' : 'card hl-new';
+  const voteHtml = (id, title) => `<div class="cvote" data-id="${id}" data-title="${title.replace(/"/g, '&quot;')}"></div>`;
+
+  /* ==================== 1. ALREADY LIVE ==================== */
+  const LIVE_CARDS = [
+    {
+      title:'2.5D Hex Map & 24×24 Landmarks (G-01 & G-02)',
+      img: () => ADV.icon('home'),
+      desc:'Shipped live on staging: 2.5D hex cliff skirts, biome-matched shorelines, trodden footpaths, stone-and-timber bridge, classic soft fog, and 9 bespoke 24×24 outlined landmarks & dungeon entrances.'
+    },
+    {
+      title:'Chapter 1 & 2 Story + Underworld',
+      img: () => ADV.icon('dragonzz'),
+      desc:'Crumbmaw snatched Professor Cake to his castle (7,0) and fell asleep. Players clear Ch. 1 monsters, 5 Ch. 2 bosses (Spore Lord, Acid Hydra, Granitus, Cryo-Wraith, Plasma Phantom), 5 dungeons, and the Lv 7 Abandoned Mine Underworld.'
+    },
+    {
+      title:'Wardrobe, 41 UI Icons & Level Curve',
+      img: () => PIXEL.figure({ head:'avogadro', top:'labcoat', bottom:'inertia', shoes:'springs', rhand:'glove', lhand:'shield' }, PIXEL.DEFAULT),
+      w:48, h:62,
+      desc:'94 auto-outlined 42×54 wearable items, 41-sprite 12×12 UI icon kit, Lv 1–5 XP-only ramp, Lv 6+ spec-point mastery, Tuck Shop brews/spells, Weekly Events, Class Squad & Aid.'
+    },
+    {
+      title:'Two Map Expansion Hooks Already Planted',
+      img: () => ADV.icon('gate'),
+      desc:'The Broken Bridge (0,4, West) and The Ancient Gate (18,7, East) already sit on the world map ready to unlock new zones and Chapter 3+ stories.'
+    }
+  ];
+  $('liveGrid').innerHTML = LIVE_CARDS.map(c => `
+    <div class="card hl-live" data-status="live">
+      <div class="card-top">${stPill('live')}</div>
+      <div class="stage soft" style="min-height:76px"><img class="px" src="${c.img()}" width="${c.w || 56}" height="${c.h || 56}" alt=""></div>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+    </div>
+  `).join('');
+
+  /* ==================== 2. STORY & CRUMBMAW ==================== */
+  const STORY_SPINE = [
+    {
+      id:'ST-01', status:'liked', title:'Backstory: The Great Spillage',
+      desc:'1,000 years ago, the First Lab ran one experiment too many and spilled across the land. Everyday lab & school objects woke up into a bright, cheerful, slightly weird world built over ancient, half-buried laboratory ruins.'
+    },
+    {
+      id:'ST-02', status:'liked', title:'Physics Guild Grand Task: The Stolen Units',
+      desc:'After proving yourself in the Physics guild, you discover someone is quietly stealing the world\'s base units (the Kilogram, the Second, the Volt). Things begin floating, clocks drift, and circuits forget their voltage.'
+    },
+    {
+      id:'ST-03', status:'liked', title:'Chemistry Guild Grand Task: Investigating the Spillage',
+      desc:'The Chemistry guild sends you to trace what actually spilled 1,000 years ago, clean up the creeping anhydrous crust, and uncover evidence that the Great Spillage wasn\'t an accident at all.'
+    },
+    {
+      id:'ST-04', status:'new', title:'Biology Guild Grand Task: The Quiet Canopy (Fresh Pitch)',
+      desc:'The Biology guild\'s crisis: enzymes across the land are slowly denaturing! Bread won\'t rise, fallen leaves won\'t decompose, and the Forgotten Sourdough Starter is going quiet — tying straight into the Biomolecule Lunchbox system.'
+    },
+    {
+      id:'ST-05', status:'promo', title:'Main Quest Thread: Overdue Since the Spillage',
+      desc:'Promoted from side quest! Professor Cake (or his great-great-aunt) checked out the First Lab\'s Safety Manual on the morning of the Spillage and never returned it. The Librarian\'s fine has compounded to the mass of a small moon — and you need that manual to stop Act 3.'
+    },
+    {
+      id:'ST-06', status:'promo', title:'Main Quest Thread: Feed the Forgotten Sourdough Starter',
+      desc:'Promoted from side quest! An ancient, googly-eyed jar of living yeast & bacteria in the Cakelab cellar remembers the day of the Spillage. As the class feeds it across chapters, it grows wiser, stranger, and eventually reveals what really happened.'
+    }
+  ];
+  $('storySpineGrid').innerHTML = STORY_SPINE.map(s => `
+    <div class="${cardCls(s.status === 'promo' ? 'liked' : s.status)}" data-status="${s.status === 'promo' ? 'liked' : s.status}">
+      <div class="card-top">${stPill(s.status)}</div>
+      <h3>${s.title}</h3>
+      <p>${s.desc}</p>
+      ${voteHtml(s.id, s.title)}
+    </div>
+  `).join('');
+
+  const CRUMBMAW_PITCHES = [
+    {
+      id:'CM-01', title:'C1 · The Overprotective Guard Dog (Adventure Time Twist)',
+      vibe:'Heartwarming + Funny',
+      desc:'Crumbmaw isn\'t evil at all. He was baked in the First Lab centuries ago as a hearth-guardian for the Cake family. When he sensed Lord Rote (and the stolen units) stirring, he did the only thing his dragon brain knew: scooped Professor Cake up in his jaws, put him in the safest tower on the map "for his own good", and fell asleep on the doormat.'
+    },
+    {
+      id:'CM-02', title:'C2 · The Cooling Furnace (Thermodynamics)',
+      vibe:'Sciency + Comedic',
+      desc:'Crumbmaw\'s internal fire is slowly reaching thermal equilibrium — he\'s going lukewarm! He kidnapped the kingdom\'s greatest baker-scientist to fix his furnace and bake an exothermic scone recipe. When he wakes, he\'s shivering in an enormous woolly scarf and accidentally freezing the north.'
+    },
+    {
+      id:'CM-03', title:'C3 · The Escaped Year-7 Sourdough Experiment',
+      vibe:'Pure KoL Absurdity',
+      desc:'Plot twist: Crumbmaw IS Professor Cake\'s very first sourdough starter from decades ago, accidentally crossed with a roaring Bunsen burner. He grew dragon-sized, flew north in embarrassment, and kidnapped the Professor because he literally cannot bake his own birthday cake without the recipe.'
+    },
+    {
+      id:'CM-04', title:'C4 · Sitting on the Missing Unit / Safety Page',
+      vibe:'Mystery Spine',
+      desc:'Crumbmaw is a compulsive magpie who hoards shiny, important things — and buried under his pile of burnt scones is the stolen Kilogram (or the torn final page of the Safety Manual). He only grabbed Professor Cake because the Professor snuck into his castle at 3 a.m. in slippers to look for it.'
+    },
+    {
+      id:'CM-05', title:'C5 · Cheated by Lord Rote (Reluctant Ally)',
+      vibe:'Morally Grey + Epic',
+      desc:'Lord Rote struck a crooked bargain with Crumbmaw: "Keep the Professor locked up so students only memorise facts instead of experimenting, and I\'ll give you back the Spark." Rote double-crossed him with a sleeping spell — so waking Crumbmaw turns him from Chapter 2 boss into a furious, grumpy ally for Act 3!'
+    },
+    {
+      id:'CM-06', title:'C6 · The Living Lid on the Spillage',
+      vibe:'LOTR-Scale Stakes',
+      desc:'Crumbmaw isn\'t napping out of laziness — he is physically sitting on the main vent of the original Great Spillage to keep it plugged! He snatched Professor Cake because he\'s getting too exhausted to hold it shut alone and needs the Professor (and your class) to engineer a permanent seal before he stands up.'
+    },
+    {
+      id:'CM-07', title:'C7 · The Great Village Fête Rematch',
+      vibe:'Lighthearted Comedy',
+      desc:'Crumbmaw was the undefeated Breadventure Land Village Fête baking champion until Professor Cake\'s "Scientifically Optimal Victoria Sponge" beat him by half a crumb. Kidnapping the Professor was step one of a wildly over-engineered rematch full of oven traps.'
+    }
+  ];
+  $('crumbmawGrid').innerHTML = CRUMBMAW_PITCHES.map(c => `
+    <div class="card hl-new" data-status="new">
+      <div class="card-top">${stPill('new')}<span class="meta">${c.vibe}</span></div>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+      ${voteHtml(c.id, c.title)}
+    </div>
+  `).join('');
+
+  const SUBPLOTS = [
+    { id:'SP-01', status:'liked', title:'The Overdue Book', desc:'A goofy recurring subplot where polite-but-terrifying Library Bailiffs pop up in random dungeons asking if you\'ve seen a dog-eared copy of Lab Safety Vol. 1.' },
+    { id:'SP-02', status:'new', title:'Who Bit 3 cm Off the Standard Metre?', desc:'Someone took a nibble out of the bronze Standard Metre in the Dept. of Weights & Measures, and now every map, ruler, and jump distance in the kingdom is subtly wrong.' },
+    { id:'SP-03', status:'new', title:'The Lukewarm Prophecy', desc:'An ancient chrome toaster in the Mall foretells "one who brings neither too hot nor too cold, but just the right activation energy."' },
+    { id:'SP-04', status:'new', title:'The Stationery Union', desc:'Pencils, rubbers, and protractors in the Mall have formed a tiny union demanding humane sharpening conditions before they\'ll sell you Pencil Case charms.' }
+  ];
+  $('subplotGrid').innerHTML = SUBPLOTS.map(s => `
+    <div class="${cardCls(s.status)}" data-status="${s.status}">
+      <div class="card-top">${stPill(s.status)}</div>
+      <h3>${s.title}</h3>
+      <p>${s.desc}</p>
+      ${voteHtml(s.id, s.title)}
+    </div>
+  `).join('');
+
+  /* ==================== 3. NPC GALLERY ==================== */
+  const NPCS = [
+    { id:'NPC-01', status:'live', sp:'npc_cake', bg:'day', name:'Professor Cake', role:'Cakelab Founder', desc:'Baker-scientist kidnapped by Crumbmaw (though rumour says he\'s been quietly annotating Crumbmaw\'s oven recipes).' },
+    { id:'NPC-02', status:'liked', sp:'npc_mycelia', bg:'day', name:'Granny Mycelia', role:'Biology Elder', desc:'Warm, cryptic fungal matriarch who sends spore-postcards through the soil network and knows every root in the forest.' },
+    { id:'NPC-03', status:'liked', sp:'npc_kevin', bg:'', name:'Kevin the Last Electron', role:'Wandering Quest-Giver', desc:'Anxious, buzzing little particle desperately searching for a stable outer shell. Always has a terrible pun and a weird errand.' },
+    { id:'NPC-04', status:'liked', sp:'npc_isotope', bg:'', name:'Duchess Isotope', role:'Aristocrat / Chemist', desc:'Glamorous, slightly unstable noblewoman who glows faint green when excited and changes her mind every half-life.' },
+    { id:'NPC-05', status:'liked', sp:'npc_rote', bg:'', name:'Lord Rote', role:'Main Antagonist', desc:'Tall, joyless memorisation-zealot who wants students to parrot facts without understanding why. Allergic to curiosity.' },
+    { id:'NPC-06', status:'liked', sp:'npc_starter', bg:'lab', name:'Forgotten Sourdough Starter', role:'Cakelab Oracle', desc:'Sentient, bubbling glass jar in the cellar. Not evil, just endlessly hungry — and remembers the day of the Great Spillage.' },
+    { id:'NPC-07', status:'new', sp:'npc_beaker', bg:'lab', name:'Baron Von Beaker', role:'Chemistry Guildmaster', desc:'Pompous glass-headed chemist who insists on goggles at dinner and frequently boils his own moustache.' },
+    { id:'NPC-08', status:'new', sp:'npc_tidy', bg:'day', name:'The Tidy Monarch', role:'Ruler of Static Hills', desc:'Obsessive perfectionist who irons the grass and has declared war on entropy (spoiler: entropy is winning).' },
+    { id:'NPC-09', status:'new', sp:'npc_moth', bg:'', name:'The Lightbulb Moth', role:'Optics Philosopher', desc:'Spectacled giant moth who guards the Lighthouse, speaks in deep riddles, and loses his train of thought whenever a torch flickers.' },
+    { id:'NPC-10', status:'new', sp:'npc_librarian', bg:'lab', name:'Librarian of the Spilled Stacks', role:'Keeper of Fines', desc:'A floating, sternly-bespectacled tower of overdue textbooks enforcing a 1,000-year late fee.' },
+    { id:'NPC-11', status:'new', sp:'npc_twinshop', bg:'sand', name:'Captains Till & Bell', role:'Mall Proprietors', desc:'Two-headed Mall shopkeeper: Till loves giving discounts, Bell hates parting with stock. They bicker through every transaction.' },
+    { id:'NPC-12', status:'new', sp:'npc_plumb', bg:'brass', name:'Sergeant Plumb-Bob', role:'Physics Quartermaster', desc:'Measures everything twice, refuses to stand on slopes that aren\'t 30°, and guards the guild\'s spare Newtons.' },
+    { id:'NPC-13', status:'new', sp:'npc_pip', bg:'lab', name:'Pip the Enzyme Alchemist', role:'Lunchbox Mentor', desc:'Cheerful Cakelab sous-chef who teaches Food Tests & Digestion — and shrieks if you denature her amylase.' },
+    { id:'NPC-14', status:'new', sp:'npc_pigeon', bg:'day', name:'Barnaby the Retired Pigeon', role:'Pigeon Post Dispatcher', desc:'Grumpy aviator-goggled pigeon who runs the fast-travel perch network and judges your luggage weight.' }
+  ];
+  $('npcGrid').innerHTML = NPCS.map(n => `
+    <div class="${cardCls(n.status)}" data-status="${n.status}">
+      <div class="card-top">${stPill(n.status)}</div>
+      <div class="stage ${n.bg}"><img class="px bob" src="${renderGrid(SPRITES[n.sp], n.sp)}" width="68" height="68" alt="${n.name}"></div>
+      <div class="meta">${n.role}</div>
+      <h3>${n.name}</h3>
+      <p>${n.desc}</p>
+      ${n.status === 'live' ? '' : voteHtml(n.id, 'NPC: ' + n.name)}
+    </div>
+  `).join('');
+
+  /* ==================== 4. MONSTERS & BOSSES GALLERY ==================== */
+  const LIVE_BOSSES = [
+    ['spore', 'Spore Lord (Bio)', 'Live Ch.2 Boss'],
+    ['hydra', 'Acid Hydra (Chem)', 'Live Ch.2 Boss'],
+    ['golem', 'Granitus (Phys)', 'Live Ch.2 Boss'],
+    ['wraith', 'Cryo-Wraith', 'Live Ch.2 Boss'],
+    ['phantom', 'Plasma Phantom', 'Live Ch.2 Boss'],
+    ['dragonzz', 'Sleeping Crumbmaw', 'Live at 7,0']
+  ];
+  $('liveMonsterGrid').innerHTML = LIVE_BOSSES.map(([ic, name, role]) => `
+    <div class="card hl-live" data-status="live">
+      <div class="card-top">${stPill('live')}</div>
+      <div class="stage" style="min-height:82px"><img class="px" src="${ADV.icon(ic)}" width="58" height="58" alt="${name}"></div>
+      <div class="meta">${role}</div>
+      <h3>${name}</h3>
+    </div>
+  `).join('');
+
+  const NEW_MONSTERS = [
+    { id:'MON-01', sp:'crumbmaw_awake', w:84, name:'Awake Crumbmaw (Phase 1)', tag:'World Boss · 32×32', desc:'Spread wings, flame-crowned horns, and glowing furnace belly when he finally wakes on 7,0.' },
+    { id:'MON-02', sp:'crumbmaw_shield', w:84, name:'Tri-Science Barrier Crumbmaw', tag:'World Boss · Phase 2', desc:'Rotating Bio (green), Chem (violet), and Phys (cyan) ward orbs so all 3 science paths matter.' },
+    { id:'MON-03', sp:'boss_echo', w:68, name:'Boss Echo Spirit Cairn', tag:'Catch-Up Boss · 24×24', desc:'Appears over defeated boss rubble so latecomers can still earn missed boss loot (like Frictionless Slippers).' },
+    { id:'MON-04', sp:'mon_pentahydrate', w:72, name:'The Pentahydrate', tag:'Copper Sulphate Boss', desc:'Electric-blue hydrated crystal titan. Heat it up and it crumbles into weak white anhydrous powder!' },
+    { id:'MON-05', sp:'mon_latemayor', w:68, name:'The Late Mayor', tag:'Clockfields Boss', desc:'Frantic pocket-watch gentleman whose attacks speed up or slow down with wave frequency.' },
+    { id:'MON-06', sp:'kraken24', w:72, name:'The Brine Kraken', tag:'Archipelago Boss', desc:'Osmosis & electrolysis sea beast that shifts water potential between turns.' },
+    { id:'MON-07', sp:'automaton24', w:72, name:'Perpetual-Motion Golem', tag:'Sky-Spire Boss', desc:'Claims 110% efficiency — loses its shield the moment you catch its wasted thermal energy.' },
+    { id:'MON-08', sp:'mon_hydrate', w:66, name:'Weeping Hydrate', tag:'Shallows Mob', desc:'Melancholy blue crystal blob that sheds drops of water of crystallisation when poked.' },
+    { id:'MON-09', sp:'mon_paperclip', w:66, name:'Paperclip Pretender', tag:'Mall / Office Mob', desc:'Disguised as helpful stationery until it unfolds into a springy metal nuisance.' },
+    { id:'MON-10', sp:'mon_damping', w:66, name:'Damping Dave', tag:'Clockfields Mob', desc:'Soggy mattress-monster who absorbs all momentum and makes fights feel like wading through custard.' },
+    { id:'MON-11', sp:'mon_lilypad', w:66, name:'Thing Under the Lily Pad', tag:'Bio Marsh Mob', desc:'Two glowing eyes and a crown of duckweed; steals loose coins and pond-dipping nets.' },
+    { id:'MON-12', sp:'mon_butterfingers', w:66, name:'The Butterfingers Ghost', tag:'Lab Ruins Mob', desc:'Spectral hand clutching a cracked beaker; drops your friction to zero!' },
+    { id:'MON-13', sp:'mon_bagair', w:66, name:'The Bag of Air', tag:'Mall / Tuck Mob', desc:'90% nitrogen gas, 10% crisp crumbs, 100% unearned confidence.' },
+    { id:'MON-14', sp:'mon_misfold', w:66, name:'Misfolded Protein Blob', tag:'Lunchbox Mishap Mob', desc:'Chaotic tangly amino-acid beast spawned when someone messes up enzyme pH.' },
+    { id:'MON-15', sp:'mon_bookwyrm', w:66, name:'Overdue Book-Wyrm', tag:'Library Mob', desc:'Accordion-bodied dragon made of dog-eared revision guides and furious red date stamps.' },
+    { id:'MON-16', sp:'mon_anhydrous', w:66, name:'Anhydrous Dust-Wraith', tag:'Shallows Mob', desc:'Chalk-white desert spirit that turns bright blue and sluggish if splashed with water.' },
+    { id:'MON-17', sp:'mon_shadow', w:66, name:'The Stray Shadow', tag:'Optics / Ruins Mob', desc:'Detached umbra that only takes damage when you angle a torch or mirror right.' },
+    { id:'MON-18', sp:'mon_aether', w:66, name:'Ghost of the Aether', tag:'Physics Ruins Mob', desc:'Disproved 19th-century physics concept who still refuses to accept he doesn\'t exist.' }
+  ];
+  $('monsterGrid').innerHTML = NEW_MONSTERS.map(m => `
+    <div class="card hl-new" data-status="new">
+      <div class="card-top">${stPill('new')}</div>
+      <div class="stage"><img class="px bob" src="${renderGrid(SPRITES[m.sp], m.sp)}" width="${m.w}" height="${m.w}" alt="${m.name}"></div>
+      <div class="meta">${m.tag}</div>
+      <h3>${m.name}</h3>
+      <p>${m.desc}</p>
+      ${voteHtml(m.id, 'Monster: ' + m.name)}
+    </div>
+  `).join('');
+
+  /* ==================== 5. FACTIONS ==================== */
+  const FACTIONS = [
+    {
+      key:'bio', badge:'bio', lbl:'Biology Guild (No "Mycelia"!)', status:'new',
+      lead:'Led by Granny Mycelia · Grand Task: The Quiet Canopy (Enzymes & Sourdough Starter)',
+      desc:'Focuses on ecosystems, fermentation, digestion, and keeping the living world connected. Click your favourite name:',
+      opts:['The Canopy Circle', 'The Compost Guild', 'The Root & Rib', 'The Wild Herbarium', 'The Sporekeepers']
+    },
+    {
+      key:'chem', badge:'chem', lbl:'Chemistry Guild', status:'new',
+      lead:'Led by Baron Von Beaker & Duchess Isotope · Grand Task: Investigating the Great Spillage',
+      desc:'Focuses on reagents, crystal reactions, cleaning up the anhydrous crust, and uncovering what actually spilled:',
+      opts:['The Conical Order', 'The Titration Society', 'The Crucible Club', 'The Reagent Ring', 'The Periodic League']
+    },
+    {
+      key:'phys', badge:'phys', lbl:'Physics Guild', status:'new',
+      lead:'Led by Sergeant Plumb-Bob & The Lightbulb Moth · Grand Task: The Stolen Units',
+      desc:'Focuses on recovering the missing Kilogram, Second & Volt before gravity and clocks completely unravel:',
+      opts:['The Pendulum Bench', 'Society of Standard Units', 'The Vector Watch', 'The Lever & Lens', 'The Force Bureau']
+    },
+    {
+      key:'rote', badge:'new', lbl:'4th Faction · Lord Rote\'s Order', status:'liked',
+      lead:'Led by Lord Rote · Antagonist (Not cartoonishly evil — genuinely believes memorisation is safer!)',
+      desc:'Believes uncontrolled experiments caused the Great Spillage, so the safest world is one where nobody experiments ever again:',
+      opts:['The Crammer\'s Guild', 'The Grey Ledger', 'The Parrot Court', 'The Margin Patrol', 'The Red-Pen Syndicate']
+    }
+  ];
+  function renderFactions() {
+    $('factionGrid').innerHTML = FACTIONS.map(f => `
+      <div class="${cardCls(f.status)}" data-status="${f.status}">
+        <div class="card-top"><span class="st ${f.badge}">${f.lbl}</span>${stPill(f.status)}</div>
+        <div class="meta">${f.lead}</div>
+        <p>${f.desc}</p>
+        <div class="name-opts">
+          ${f.opts.map(o => `<button type="button" class="nopt ${fb.names[f.key] === o ? 'on' : ''}" data-fk="${f.key}" data-name="${o}">${o}</button>`).join('')}
+        </div>
+      </div>
+    `).join('');
+    $('factionGrid').querySelectorAll('.nopt').forEach(b => b.onclick = () => {
+      const k = b.dataset.fk, nm = b.dataset.name;
+      fb.names[k] = fb.names[k] === nm ? '' : nm;
+      if (!fb.names[k]) delete fb.names[k];
+      saveFb(); renderFactions(); updateVoteCount();
     });
-    $('voteCount').textContent = `${Object.keys(votes).length} / ${CODES.length} marked`;
   }
-  renderVotes();
+  renderFactions();
 
-  $('copyVotes').onclick = () => {
-    const lines = CODES.map(c => `${c} (${votes[c] === 'want' ? 'WANT' : votes[c] === 'skip' ? 'SKIP' : 'UNDECIDED'}): ${TITLES[c]}`);
-    const txt = 'Breadventure Graphics Showcase choices:\n' + lines.join('\n');
-    try {
-      navigator.clipboard.writeText(txt);
-      $('copyVotes').textContent = 'Copied ✓';
-      setTimeout(() => $('copyVotes').textContent = 'Copy choices', 1800);
-    } catch (e) { prompt('Copy choices:', txt); }
-  };
+  const DILEMMAS = [
+    { id:'DIL-01', title:'Clean the Shallows vs Power the Lighthouse', desc:'Chemistry wants to neutralise the Copper Sulphate Shallows to save the pond ecosystem; Physics needs those exact crystals to run the Voltaic Lighthouse.' },
+    { id:'DIL-02', title:'Return the Safety Manual vs Keep It to Seal the Spillage', desc:'The Librarian demands the 1,000-year-overdue manual back immediately — but returning it locks away the exact instructions you need for Act 3.' },
+    { id:'DIL-03', title:'Wake Crumbmaw vs Leave the Vent Plugged', desc:'Waking Crumbmaw rescues Professor Cake sooner, but if Crumbmaw is sitting on the Spillage vent, standing up unleashes a wave of wild chemistry.' },
+    { id:'DIL-04', title:'Lord Rote\'s Point About Safety', desc:'Lord Rote shows you the ruins of the First Lab: curiosity caused the Spillage. Do you dismantle his Order completely, or adopt his safety checks into the Cakelab?' },
+    { id:'DIL-05', title:'Share the Sourdough Starter or Keep It Wild?', desc:'The Mall wants to bottle the Forgotten Sourdough Starter for everyone; Granny Mycelia warns that taming it will make it forget its ancient memories.' }
+  ];
+  $('dilemmaGrid').innerHTML = DILEMMAS.map(d => `
+    <div class="card hl-new" data-status="new">
+      <div class="card-top">${stPill('new')}</div>
+      <h3>${d.title}</h3>
+      <p>${d.desc}</p>
+      ${voteHtml(d.id, 'Dilemma: ' + d.title)}
+    </div>
+  `).join('');
 
-  /* ==================== G-01: HEX MAP COMPARISON LAB ==================== */
+  /* ==================== 6. KOL-STYLE CLASSES ==================== */
+  const CLASSES = [
+    { id:'CL-01', sp:'cls_stapler', sci:'phys', name:'Stapler Brawler', tier:'Core 6', desc:'Wields a heavy-duty brass stapler. Jams enemy armour on streaks; nemesis: The Paperclip Pretender.' },
+    { id:'CL-02', sp:'cls_pendulum', sci:'phys', name:'Pendulum Swinger', tier:'Core 6', desc:'Swings a calibrated brass bob. Every 2nd consecutive right answer crits in harmonic rhythm.' },
+    { id:'CL-03', sp:'cls_ponddip', sci:'bio', name:'Pond Dipper', tier:'Core 6', desc:'Long net & jam jar. Scoops bonus biomolecule ingredients and heals when crossing watery tiles.' },
+    { id:'CL-04', sp:'cls_compost', sci:'bio', name:'Compost Whisperer', tier:'Core 6', desc:'Wears a warm moss scarf. Boosts Lunchbox digestion yields and summons helpful decomposers.' },
+    { id:'CL-05', sp:'cls_juggler', sci:'chem', name:'Test-Tube Juggler', tier:'Core 6', desc:'Keeps 3 exothermic flasks spinning. Splash damage to bosses, with a tiny chance of comedic fizz.' },
+    { id:'CL-06', sp:'cls_crisp', sci:'chem', name:'Crisp-Packet Prophet', tier:'Core 6', desc:'Reads fortunes in foil wrappers and nitrogen bags. Bonus coins and extra rare-drop rolls.' },
+    { id:'CL-07', sp:'cls_spring', sci:'phys', name:'Spring Flinger', tier:'Swap-In', desc:'Hooke\'s Law specialist: stores elastic potential each turn, then releases a huge proportional crit.' },
+    { id:'CL-08', sp:'cls_flower', sci:'bio', name:'Pressed-Flower Duellist', tier:'Swap-In', desc:'Fights with a dried herbarium rapier and identifies plant-zone weaknesses automatically.' },
+    { id:'CL-09', sp:'cls_litmus', sci:'chem', name:'Indicator Fortune-Teller', tier:'Swap-In', desc:'Litmus cloak shifts red/purple/blue to telegraph boss attacks a turn early.' },
+    { id:'CL-10', sp:'cls_coat', sci:'chem', name:'Lab Coat Collector', tier:'Swap-In', desc:'So many pockets that you unlock +1 extra Pencil Case charm slot.' },
+    { id:'CL-11', sp:'cls_barista', sci:'chem', name:'Bunsen Barista', tier:'Fresh Idea', desc:'Brews precision-temperature teas on a roaring blue flame to buff squadmates\' stats.' },
+    { id:'CL-12', sp:'cls_protractor', sci:'phys', name:'Protractor Ninja', tier:'Fresh Idea', desc:'Measures exact reflection angles to bounce dungeon hits around corners.' }
+  ];
+  $('classGrid').innerHTML = CLASSES.map(c => `
+    <div class="card hl-new" data-status="new">
+      <div class="card-top"><span class="st ${c.sci}">${c.sci.toUpperCase()}</span><span class="meta">${c.tier}</span></div>
+      <div class="stage soft" style="min-height:76px"><img class="px" src="${renderGrid(SPRITES[c.sp], c.sp)}" width="56" height="56" alt="${c.name}"></div>
+      <h3>${c.name}</h3>
+      <p>${c.desc}</p>
+      ${voteHtml(c.id, 'Class: ' + c.name)}
+    </div>
+  `).join('');
+
+  /* ==================== 7. ZONES & BIOMES ==================== */
+  const ZONES = [
+    { id:'ZN-01', status:'liked', bg:'brass', sp:'mon_latemayor', name:'Clockwork Clockfields', sci:'Physics · Waves & Time', desc:'Brass dandelion clocks, ticking hedgerows, and pendulum windmills where time drifts slightly until you defeat The Late Mayor.' },
+    { id:'ZN-02', status:'liked', bg:'blue', sp:'mon_pentahydrate', name:'Copper Sulphate Shallows', sci:'Chemistry · Reversible Reactions', desc:'White anhydrous salt flats that turn dazzling electric-blue whenever it rains (hydrated crystals!). Heating tiles dries them back to white.' },
+    { id:'ZN-03', status:'new', bg:'sand', sp:'bio_lunchbox', name:'The Great Sandwich', sci:'Biology & Geology Layers', desc:'Stratified cliffs of Crust, Lettuce Jungle, and Cheddar Fault — rich foraging ground for Lunchbox ingredients.' },
+    { id:'ZN-04', status:'new', bg:'day', sp:'mon_lilypad', name:'The Jelly Fens', sci:'Biology · Osmosis & Agar', desc:'Wobbly translucent agar-agar marshes where salty puddles shrink or swell your boots.' },
+    { id:'ZN-05', status:'new', bg:'', sp:'npc_kevin', name:'The Static Hills', sci:'Physics · Electrostatics', desc:'Carpeted valleys ruled by The Tidy Monarch where everyone\'s hair stands on end and jumpers spark.' },
+    { id:'ZN-06', status:'new', bg:'blue', sp:'mon_hydrate', name:'The Lukewarm Sea', sci:'Physics · Thermal Equilibrium', desc:'Eerily calm tepid waters where nothing is hot or cold until you bring a heat source or ice block.' },
+    { id:'ZN-07', status:'new', bg:'lab', sp:'npc_librarian', name:'Dept. of Weights & Measures', sci:'Units & Bureaucracy', desc:'Marble labyrinth where corridors require Form 9B and someone has bitten 3 cm off the Standard Metre.' },
+    { id:'ZN-08', status:'new', bg:'day', sp:'cls_flower', name:'The Sneezewoods', sci:'Biology · Pollination', desc:'Golden pollen-storm forest full of wind-pollinated flowers, hay-fever clouds, and giant bees.' },
+    { id:'ZN-09', status:'new', bg:'blue', sp:'ui_wave', name:'Plughole Gorge', sci:'Physics · Fluid & Circular Motion', desc:'A gigantic spiralling canyon draining into the Underworld; ride the rim or get spun dizzy.' },
+    { id:'ZN-10', status:'new', bg:'day', sp:'cls_pendulum', name:'The Upside-Down Orchard', sci:'Physics · Gravity Glitches', desc:'Apples fall UP into the sky thanks to a missing unit; wear heavy boots or anchor yourself to fences.' }
+  ];
+  $('zoneGrid').innerHTML = ZONES.map(z => `
+    <div class="${cardCls(z.status)}" data-status="${z.status}">
+      <div class="card-top">${stPill(z.status)}</div>
+      <div class="stage ${z.bg}" style="min-height:80px"><img class="px bob" src="${renderGrid(SPRITES[z.sp], z.sp)}" width="58" height="58" alt="${z.name}"></div>
+      <div class="meta">${z.sci}</div>
+      <h3>${z.name}</h3>
+      <p>${z.desc}</p>
+      ${voteHtml(z.id, 'Zone: ' + z.name)}
+    </div>
+  `).join('');
+
+  /* Mini hex maps for West & East coastal hooks */
   const R = 26, W3 = Math.sqrt(3) * R;
   const center = (c, r) => [W3 * (c + 0.5 * (r & 1)) + 34, R * 1.5 * r + 34];
   const corner = (x, y, i, rr = R) => { const a = Math.PI / 180 * (60 * i - 30); return [x + rr * Math.cos(a), y + rr * Math.sin(a)]; };
   const hexPts = (x, y, rr = R) => [0, 1, 2, 3, 4, 5].map(i => corner(x, y, i, rr).map(v => v.toFixed(1)).join(',')).join(' ');
-  const nb = (c, r, dir) => {
-    const odd = r & 1;
-    return [[c + 1, r], [c + odd, r + 1], [c - 1 + odd, r + 1], [c - 1, r], [c - 1 + odd, r - 1], [c + odd, r - 1]][dir];
-  };
-  const shadeHex = (hex, amt) => {
-    const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v + amt * 255)));
-    return '#' + [f(n >> 16), f((n >> 8) & 255), f(n & 255)].map(v => v.toString(16).padStart(2, '0')).join('');
-  };
   const hash = (c, r, s = 0) => { let h = (c * 374761393 + r * 668265263 + s * 2246822519) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 
-  /* Representative 11x8 slice showing Snow, Woods, Town/Cakelab, Tuck Shop, River+Bridge, Marsh/Hydra, Peaks, Fog */
-  const SLICE = [
-    '~~FFSSSMMM~',
-    '~FFFPSSMMM~',
-    '~FFfPTBPMM~',
-    '~smfPTP=Pd~',
-    '~smmPPB=dd~',
-    '~~mmmP=Pdd~',
-    '~~~mm~=~~~~'
-  ];
-  const SCOLS = 11, SROWS = SLICE.length;
-  const BIOME_COL = {
-    F:'#5a9e4b', f:'#9fcf6e', P:'#b9d77f', M:'#9ca3af', S:'#e8edf3', m:'#739c6e', d:'#e8cf8f', s:'#efe0b0', T:'#e7d3a1'
-  };
-  const SHORE_COL = {
-    S:['#cbd5e1', '#ffffff'], M:['#64748b', '#cbd5e1'], m:['#4d6b47', '#a3e635'],
-    F:['#84a96b', '#e2e8f0'], default:['#f1e2b4', '#ffffff']
-  };
-  const SLICE_POIS = {
-    '1,1': { oldIc: () => ADV.icon('spore'), newIc: () => ADV.icon('spore'), szOld: 42, szNew: 44, lbl: 'Spore Lord' },
-    '2,2': { oldIc: () => ADV.icon('cave'), newIc: () => renderGrid(LANDMARKS_24.petri24, 'petri24'), szOld: 28, szNew: 36, lbl: 'Petri Pit' },
-    '5,2': { oldIc: () => ADV.icon('home'), newIc: () => renderGrid(LANDMARKS_24.cakelab24, 'cakelab24'), szOld: 30, szNew: 38, lbl: 'Cakelab' },
-    '4,3': { oldIc: () => ADV.icon('shop'), newIc: () => renderGrid(LANDMARKS_24.tuckshop24, 'tuckshop24'), szOld: 28, szNew: 36, lbl: 'Tuck Shop' },
-    '4,4': { oldIc: () => ADV.icon('ask'), newIc: () => renderGrid(LANDMARKS_24.puddle24, 'puddle24'), szOld: 26, szNew: 34, lbl: 'Puddle' },
-    '2,4': { oldIc: () => ADV.icon('hydra'), newIc: () => ADV.icon('hydra'), szOld: 42, szNew: 44, lbl: 'Acid Hydra' },
-    '8,2': { oldIc: () => ADV.icon('mine'), newIc: () => renderGrid(LANDMARKS_24.mine24, 'mine24'), szOld: 28, szNew: 36, lbl: 'Mine' }
-  };
-  const FOG_CELLS = new Set(['9,0','10,0','9,1','10,1','9,2','10,2','9,3','10,3','9,4','10,4','9,5','10,5','0,0','8,0']);
-  const ROAD_PATH = [[5,2],[4,3],[4,4],[5,4],[6,4],[7,4]];
-  const ROAD_PATH2 = [[5,2],[6,2],[7,2],[8,2]];
-
-  const mapOpts = { rims: true, shores: true, roads: true, landmarks: true, fog: false, ev: 'none' };
-
-  function drawMapSlice(svgEl, upgraded) {
-    const o = upgraded ? mapOpts : { rims: false, shores: false, roads: false, landmarks: false, fog: false, ev: 'none' };
-    const fid = upgraded ? 'blurUpg' : 'blurOld';
-    const tAt = (c, r) => (SLICE[r] || '')[c] || '~';
-    const isW = (c, r) => c < 0 || r < 0 || c >= SCOLS || r >= SROWS || '~='.includes(tAt(c, r));
-    let defs = `<defs><filter id="${fid}"><feGaussianBlur stdDeviation="8"/></filter></defs>`;
-    let bg = `<rect width="540" height="355" fill="${o.ev === 'rest' ? '#366f9c' : o.ev === 'rage' ? '#3b5978' : '#4f9fd1'}"/>`;
-    let water = '', rims = '', land = '', shores = '', roads = '', decor = '', pois = '', fog = '', atmo = '';
-
-    for (let r = 0; r < SROWS; r++) for (let c = 0; c < SCOLS; c++) {
-      const t = tAt(c, r), [x, y] = center(c, r), k = c + ',' + r;
-      if ('~='.includes(t)) {
-        if (t === '=') water += `<polygon points="${hexPts(x, y, R + .6)}" fill="#64b3dd"/>`;
-        if (hash(c, r, 1) < .5) water += `<image href="${ADV.icon('wave')}" x="${(x - 10).toFixed(1)}" y="${(y - 9).toFixed(1)}" width="20" height="20" opacity=".5" class="wv" style="image-rendering:pixelated"/>`;
-        continue;
-      }
-      const baseCol = t === 'B' ? '#b9d77f' : BIOME_COL[t] || '#b9d77f';
-      const fill = shadeHex(baseCol, (hash(c, r, 4) - .5) * .07);
-
-      /* 2.5D southern hex cliff skirt */
-      if (o.rims && t !== 'B') {
-        const elev = 'MS'.includes(t) ? 6.5 : 4;
-        const c0 = corner(x, y, 0, R + .4), c1 = corner(x, y, 1, R + .4), c2 = corner(x, y, 2, R + .4), c3 = corner(x, y, 3, R + .4);
-        const skirtPts = `${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1]+elev).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1]+elev).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1]+elev).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1]+elev).toFixed(1)}`;
-        rims += `<polygon points="${skirtPts}" fill="${shadeHex(baseCol, -.24)}" stroke="#1b1b1f" stroke-width=".7"/>`;
-      }
-
-      if (t !== 'B') {
-        land += `<polygon points="${hexPts(x, y, R + .4)}" fill="${fill}" stroke="${o.rims ? '#1b1b1f44' : shadeHex(baseCol, -.12)}" stroke-width="${o.rims ? '1' : '.8'}"/>`;
-        if (o.rims) {
-          const u4 = corner(x, y, 3, R - 1.5), u5 = corner(x, y, 4, R - 1.5), u0 = corner(x, y, 5, R - 1.5), u1 = corner(x, y, 0, R - 1.5);
-          land += `<polyline points="${[u4,u5,u0,u1].map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#ffffff55" stroke-width="1.6" stroke-linecap="round"/>`;
-        }
-      } else {
-        /* River under bridge */
-        water += `<polygon points="${hexPts(x, y, R + .6)}" fill="#64b3dd"/>`;
-        if (!o.roads) {
-          pois += `<g transform="translate(${x},${y})"><rect x="${-W3/2-3}" y="-7" width="${W3+6}" height="14" fill="#a16207" stroke="#451a03" stroke-width="1.5"/></g>`;
-        } else {
-          /* Pixel-styled arched stone & timber bridge */
-          pois += `<g transform="translate(${x},${y})">
-            <rect x="${-W3/2-3}" y="-6" width="${W3+6}" height="15" rx="2" fill="#57534e" stroke="#1b1b1f" stroke-width="1.8"/>
-            <rect x="${-W3/2-3}" y="-9" width="${W3+6}" height="12" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.8"/>
-            ${[-16,-8,0,8,16].map(px => `<line x1="${px}" y1="-8" x2="${px}" y2="2" stroke="#451a03" stroke-width="1.6"/>`).join('')}
-            <line x1="${-W3/2-2}" y1="-7" x2="${W3/2+2}" y2="-7" stroke="#fde68a" stroke-width="1.4"/>
-          </g>`;
-        }
-      }
-
-      /* Coastlines */
-      if (t !== 'B') {
-        const [sandCol, foamCol] = o.shores ? (SHORE_COL[t] || SHORE_COL.default) : SHORE_COL.default;
-        for (let d = 0; d < 6; d++) {
-          const [nc, nr] = nb(c, r, d);
-          if (!isW(nc, nr) || tAt(nc, nr) === 'B') continue;
-          const a = corner(x, y, d), b = corner(x, y, (d + 1) % 6);
-          shores += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${sandCol}" stroke-width="4.2" stroke-linecap="round"/>`;
-          const a2 = corner(x, y, d, R + 3), b2 = corner(x, y, (d + 1) % 6, R + 3);
-          shores += `<line x1="${a2[0].toFixed(1)}" y1="${a2[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="${foamCol}" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="5 4"/>`;
-        }
-      }
-
-      /* Scenery */
-      if (!SLICE_POIS[k] && t !== 'B' && !FOG_CELLS.has(k)) {
-        const sp = t === 'F' ? (o.landmarks ? renderGrid(LANDMARKS_24.tree_o, 'tree_o') : ADV.icon('tree'))
-          : t === 'S' ? (o.landmarks ? renderGrid(LANDMARKS_24.snowpeak_o, 'snow_o') : ADV.icon('snowpeak'))
-          : t === 'M' ? (o.landmarks ? renderGrid(LANDMARKS_24.peak_o, 'peak_o') : ADV.icon('peak'))
-          : t === 'm' ? ADV.icon('bubble')
-          : t === 'd' ? ADV.icon('cactus') : null;
-        if (sp) {
-          decor += `<image href="${sp}" x="${(x - 15).toFixed(1)}" y="${(y - 17).toFixed(1)}" width="20" height="20" style="image-rendering:pixelated"/>`;
-          if ('FMS'.includes(t)) decor += `<image href="${sp}" x="${(x + 1).toFixed(1)}" y="${(y - 8).toFixed(1)}" width="19" height="19" style="image-rendering:pixelated"/>`;
-        }
-      }
-
-      /* POIs */
-      if (SLICE_POIS[k] && !FOG_CELLS.has(k)) {
-        const P = SLICE_POIS[k], href = o.landmarks ? P.newIc() : P.oldIc(), sz = o.landmarks ? P.szNew : P.szOld;
-        pois += `<ellipse cx="${x.toFixed(1)}" cy="${(y + sz * .34).toFixed(1)}" rx="${(sz * .38).toFixed(1)}" ry="3.5" fill="#0004"/>`;
-        pois += `<image href="${href}" x="${(x - sz / 2).toFixed(1)}" y="${(y - sz / 2 - 4).toFixed(1)}" width="${sz}" height="${sz}" class="bob" style="image-rendering:pixelated"/>`;
-      }
-
-      /* Fog */
-      if (FOG_CELLS.has(k)) {
-        if (!o.fog) {
-          fog += `<polygon points="${hexPts(x, y, R * 1.35)}" fill="#dfe4ea"/>`;
-        } else {
-          fog += `<g>
-            <polygon points="${hexPts(x, y, R + 2)}" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
-            <rect x="${(x - 16).toFixed(1)}" y="${(y - 10).toFixed(1)}" width="32" height="16" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
-            <rect x="${(x - 9).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="18" height="12" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
-          </g>`;
-        }
-      }
-    }
-
-    /* Trodden dirt roads */
-    if (o.roads) {
-      [ROAD_PATH, ROAD_PATH2].forEach(rp => {
-        const pts = rp.map(([c, r]) => center(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
-        roads += `<polyline points="${pts}" fill="none" stroke="#78350f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
-        roads += `<polyline points="${pts}" fill="none" stroke="#e7d3a1" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>`;
-      });
-    }
-
-    /* Adventurer standing by Cakelab */
-    {
-      const [ax, ay] = center(5, 3), fig = PIXEL.figure({ head:'avogadro', top:'labcoat', bottom:'inertia', shoes:'springs', rhand:'glove', lhand:'shield' }, PIXEL.DEFAULT);
-      pois += `<image href="${fig}" x="${(ax - 13).toFixed(1)}" y="${(ay - 22).toFixed(1)}" width="26" height="33" class="bob" style="image-rendering:pixelated"/>`;
-    }
-
-    /* Weekly event overlays */
-    if (o.ev === 'rage') {
-      atmo += `<rect width="540" height="355" fill="#dc2626" opacity=".13" pointer-events="none"/>`;
-      [[80,60],[210,140],[370,90],[430,250],[150,280]].forEach(([ex, ey]) => {
-        atmo += `<rect x="${ex}" y="${ey}" width="5" height="5" fill="#f97316" class="pglow"/><rect x="${ex+1}" y="${ey+1}" width="3" height="3" fill="#fde047"/>`;
-      });
-    } else if (o.ev === 'coins') {
-      [[190,115],[260,165],[310,110],[220,235],[350,210]].forEach(([cx, cy]) => {
-        atmo += `<image href="${ADV.icon('coin')}" x="${cx}" y="${cy}" width="14" height="14" class="pglow" style="image-rendering:pixelated"/>`;
-      });
-    } else if (o.ev === 'rest') {
-      atmo += `<rect width="540" height="355" fill="#1e1b4b" opacity=".22" pointer-events="none"/>`;
-      [[130,95],[240,125],[295,180],[185,220],[390,160],[330,260]].forEach(([fx, fy]) => {
-        atmo += `<rect x="${fx}" y="${fy}" width="4" height="4" fill="#fde047" class="pglow"/>`;
-      });
-    }
-
-    const fogWrap = !o.fog ? `<g filter="url(#${fid})" opacity=".96">${fog}</g>` : `<g>${fog}</g>`;
-    svgEl.innerHTML = defs + bg + water + rims + land + shores + roads + decor + pois + fogWrap + atmo;
-  }
-
-  function redrawMaps() {
-    drawMapSlice($('svgOld'), false);
-    drawMapSlice($('svgNew'), true);
-  }
-  redrawMaps();
-
-  $('mapToggles').querySelectorAll('.tbtn').forEach(b => b.onclick = () => {
-    const k = b.dataset.opt;
-    mapOpts[k] = !mapOpts[k];
-    b.classList.toggle('on', mapOpts[k]);
-    drawMapSlice($('svgNew'), true);
-  });
-  $('evSwitch').querySelectorAll('button').forEach(b => b.onclick = () => {
-    mapOpts.ev = b.dataset.ev;
-    $('evSwitch').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    drawMapSlice($('svgNew'), true);
-  });
-
-  /* ==================== G-02: LANDMARK GALLERY ==================== */
-  const LM_ITEMS = [
-    { name:'The Cakelab (Base)', old:'home', nw:'cakelab24', bg:'#e7d3a1', desc:'Upgrades from a generic 12×12 blue roof to an outlined bakery-lab with piped icing eaves, warm lit lab windows, and a bubbling conical-flask chimney.' },
-    { name:'The Tuck Shop', old:'shop', nw:'tuckshop24', bg:'#b9d77f', desc:'Adds a proper red-and-white market awning, timber counter, three glowing potion bottles on display, and a hanging gold-coin trade sign.' },
-    { name:'Suspicious Puddle', old:'ask', nw:'puddle24', bg:'#7fa77a', desc:'Replaces the floating yellow "?" with an actual fizzing green-purple marsh puddle, glinting submerged coin, and one lost red sock.' },
-    { name:'Petri Dish Pit (Bio Dungeon)', old:'cave', nw:'petri24', bg:'#9fcf6e', desc:'Replaces generic grey cave #1 with a cracked glass Petri dome overgrown with glowing green agar colonies.' },
-    { name:'Black Hole Basement (Phys Dungeon)', old:'cave', nw:'blackhole24', bg:'#b8b0a2', desc:'Replaces generic grey cave #2 with an obsidian archway framing a glowing orange gravitational accretion ring and descending stairs.' },
-    { name:'Fume Cupboard of Doom (Chem Dungeon)', old:'cave', nw:'fume24', bg:'#7fa77a', desc:'Replaces generic grey cave #3 with yellow-black hazard striping, a half-raised glass sash, and rising green-violet fumes.' },
-    { name:'The Bone Library (Underworld Bio)', old:'cave', nw:'bonelib24', bg:'#8a7f6a', desc:'Replaces generic grey cave #4 with an ivory fossil ribcage archway set into stratified rock.' },
-    { name:'The Crystal Vault (Underworld Chem)', old:'cave', nw:'crystal24', bg:'#5b6aa8', desc:'Replaces generic grey cave #5 with a split basalt geode doorway lined with cyan and violet ionic crystals.' },
-    { name:'The Abandoned Mine (Lv 7)', old:'mine', nw:'mine24', bg:'#b8b0a2', desc:'Upgrades the flat yellow cross-brace into a proper timber pithead with a hanging warm lantern and iron cart rails.' }
-  ];
-  $('landmarkGrid').innerHTML = LM_ITEMS.map(it => `
-    <div class="lm-card">
-      <div class="lm-stage" style="background:${it.bg}">
-        <div class="lm-side bef"><img class="px" src="${ADV.icon(it.old)}" width="48" height="48" alt=""><small>Now (12×12)</small></div>
-        <span class="lm-arr">→</span>
-        <div class="lm-side aft"><img class="px" src="${renderGrid(LANDMARKS_24[it.nw], it.nw)}" width="64" height="64" alt=""><small>24×24 Outlined</small></div>
-      </div>
-      <h3>${it.name}</h3>
-      <p>${it.desc}</p>
-    </div>
-  `).join('');
-
-  /* ==================== G-03: CHAPTER 3 EXPANSION WORLDS ==================== */
   function drawExpansion(svgEl, grid, palette, seaCol, pois) {
     let out = `<rect width="540" height="315" fill="${seaCol}"/>`, rims = '', land = '', dec = '', top = '';
     for (let r = 0; r < grid.length; r++) for (let c = 0; c < grid[r].length; c++) {
@@ -1462,9 +2279,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
         continue;
       }
       if (ch === '=') {
-        /* Rainbow prism bridge or copper cable bridge */
-        const cols = palette._bridge || ['#ef4444','#facc15','#22c55e','#38bdf8'];
-        cols.forEach((bc, bi) => {
+        (palette._bridge || ['#ef4444','#facc15','#22c55e','#38bdf8']).forEach((bc, bi) => {
           top += `<line x1="${(x - 22).toFixed(1)}" y1="${(y - 6 + bi * 4).toFixed(1)}" x2="${(x + 22).toFixed(1)}" y2="${(y - 6 + bi * 4).toFixed(1)}" stroke="${bc}" stroke-width="3.2"/>`;
         });
         continue;
@@ -1483,119 +2298,129 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     }
     svgEl.innerHTML = out + rims + land + dec + top;
   }
-
-  /* West: Voltaic Archipelago */
-  drawExpansion(
-    $('svgWest'),
-    [
-      '~~rr~~~cc~~',
-      '~rrss=ccLL~',
-      '~rss~~cLLL~',
-      '~~s~=~~LL~~',
-      '~~kk=kss~~~',
-      '~~~kkkk~~~~'
-    ],
-    {
-      r:'#2dd4bf', s:'#f3dfa2', c:'#5eead4', L:'#64748b', k:'#15803d',
-      _bridge:['#b45309','#f59e0b','#b45309'],
-      _decor:{ r: ADV.icon('glowcap'), k: ADV.icon('reeds'), L: ADV.icon('cog') }
-    },
+  drawExpansion($('svgWest'), ['~~rr~~~cc~~','~rrss=ccLL~','~rss~~cLLL~','~~s~=~~LL~~','~~kk=kss~~~','~~~kkkk~~~~'],
+    { r:'#2dd4bf', s:'#f3dfa2', c:'#5eead4', L:'#64748b', k:'#15803d', _bridge:['#b45309','#f59e0b','#b45309'], _decor:{ r:ADV.icon('glowcap'), k:ADV.icon('reeds'), L:ADV.icon('cog') } },
     '#0e5a7a',
-    {
-      '2,1': { img: renderGrid(LANDMARKS_24.lighthouse24, 'lh24'), sz: 40 },
-      '8,1': { img: renderGrid(LANDMARKS_24.coiltower24, 'coil24'), sz: 40 },
-      '4,4': { img: renderGrid(LANDMARKS_24.kraken24, 'krak24'), sz: 44 },
-      '7,2': { img: renderGrid(LANDMARKS_24.crystal24, 'cry24'), sz: 34 }
-    }
+    { '2,1':{ img:renderGrid(SPRITES.lighthouse24,'lh24'), sz:40 }, '8,1':{ img:renderGrid(SPRITES.coiltower24,'coil24'), sz:40 }, '4,4':{ img:renderGrid(SPRITES.kraken24,'krak24'), sz:44 }, '7,2':{ img:renderGrid(SPRITES.crystal24,'cry24'), sz:34 } }
   );
-  $('westChips').innerHTML = [
-    ['lh24', 'Total Internal Lighthouse (Optics)'],
-    ['coil24', 'Faraday Coil Spire (Circuits)'],
-    ['krak24', 'Boss: The Brine Kraken (Osmosis/Salts)'],
-    ['cry24', 'Brine Electrolysis Basin (Chem 1i)']
-  ].map(([k, t]) => `<span class="chip"><img class="px" src="${renderGrid(LANDMARKS_24[k], k)}" width="20" height="20" alt="">${t}</span>`).join('');
+  $('westChips').innerHTML = [['lighthouse24','Total Internal Lighthouse'],['coiltower24','Faraday Coil Spire'],['kraken24','Brine Kraken'],['crystal24','Electrolysis Basin']]
+    .map(([k, t]) => `<span class="chip"><img class="px" src="${renderGrid(SPRITES[k], k)}" width="18" height="18" alt="">${t}</span>`).join('');
 
-  /* East: Sky-Spire & Prism Peaks */
-  drawExpansion(
-    $('svgEast'),
-    [
-      '~~www~~bbb~',
-      '~wwbb==bbbb',
-      '~wbbb~~bbgg',
-      '~~bb~==~ggg',
-      '~~pp==ppgg~',
-      '~~~pppp~~~~'
-    ],
-    {
-      w:'#f1f5f9', b:'#d97706', g:'#4ade80', p:'#c084fc',
-      _bridge:['#ef4444','#facc15','#22c55e','#38bdf8'],
-      _decor:{ w: ADV.icon('spire'), g: renderGrid(LANDMARKS_24.tree_o, 'tree_o'), b: ADV.icon('cog'), p: ADV.icon('gem') }
-    },
+  drawExpansion($('svgEast'), ['~~www~~bbb~','~wwbb==bbbb','~wbbb~~bbgg','~~bb~==~ggg','~~pp==ppgg~','~~~pppp~~~~'],
+    { w:'#f1f5f9', b:'#d97706', g:'#4ade80', p:'#c084fc', _bridge:['#ef4444','#facc15','#22c55e','#38bdf8'], _decor:{ w:ADV.icon('spire'), g:renderGrid(SPRITES.tree_o,'tree_o'), b:ADV.icon('cog'), p:ADV.icon('gem') } },
     '#1e1638',
-    {
-      '3,1': { img: renderGrid(LANDMARKS_24.observatory24, 'obs24'), sz: 42 },
-      '8,2': { img: renderGrid(LANDMARKS_24.biodome24, 'bio24'), sz: 40 },
-      '3,4': { img: renderGrid(LANDMARKS_24.automaton24, 'auto24'), sz: 44 }
-    }
+    { '3,1':{ img:renderGrid(SPRITES.observatory24,'obs24'), sz:42 }, '8,2':{ img:renderGrid(SPRITES.biodome24,'bio24'), sz:40 }, '3,4':{ img:renderGrid(SPRITES.automaton24,'auto24'), sz:44 } }
   );
-  $('eastChips').innerHTML = [
-    ['obs24', 'Red-Shift Observatory (Astrophysics P8)'],
-    ['bio24', 'Sealed Carbon Biodome (Bio 4 / Chem 4)'],
-    ['auto24', 'Boss: Perpetual-Motion Golem (Efficiency)']
-  ].map(([k, t]) => `<span class="chip"><img class="px" src="${renderGrid(LANDMARKS_24[k], k)}" width="20" height="20" alt="">${t}</span>`).join('');
+  $('eastChips').innerHTML = [['observatory24','Red-Shift Observatory'],['biodome24','Carbon Biodome'],['automaton24','Perpetual-Motion Golem']]
+    .map(([k, t]) => `<span class="chip"><img class="px" src="${renderGrid(SPRITES[k], k)}" width="18" height="18" alt="">${t}</span>`).join('');
 
-  /* ==================== G-04: ENDGAME & ECONOMY SPRITES ==================== */
-  const ENDGAME_CARDS = [
-    {
-      title:'Awake Crumbmaw (Phase 1)', meta:'World Boss · 32×32',
-      imgs:[{ src: ADV.icon('dragonzz'), w:56, lbl:'Now (Asleep)' }, { src: renderGrid(LANDMARKS_24.crumbmaw_awake, 'cm1'), w:68, lbl:'Awake' }],
-      desc:'Wakes on tile 7,0 once Chapter 2 falls: spread wings, flame-crowned horns, and glowing furnace belly.'
-    },
-    {
-      title:'Tri-Science Barrier Crumbmaw', meta:'World Boss · Phase 2',
-      imgs:[{ src: renderGrid(LANDMARKS_24.crumbmaw_shield, 'cm2'), w:68 }],
-      desc:'Protected by rotating Biology (green), Chemistry (violet), and Physics (cyan) ward orbs so all 3 science specialists have a role.'
-    },
-    {
-      title:'Boss Echo Spirit Cairn', meta:'Defeated Boss Tile · 24×24',
-      imgs:[{ src: ADV.icon('golem_down'), w:52 }, { src: renderGrid(LANDMARKS_24.boss_echo, 'echo24'), w:58 }],
-      desc:'Appears over defeated boss rubble for players who missed the kill (e.g. the 12 classmates who missed Granitus\'s Frictionless Slippers).'
-    },
-    {
-      title:'Tuck Delivery Owl & Mystery Crates', meta:'Phase 2 Coin Sinks · 20×20 / 16×16',
-      imgs:[
-        { src: renderGrid(LANDMARKS_24.delivery_owl, 'owl20'), w:48 },
-        { src: renderGrid(LANDMARKS_24.crate_rare, 'cr1'), w:42 },
-        { src: renderGrid(LANDMARKS_24.crate_mythic, 'cr2'), w:42 }
-      ],
-      desc:'Remote brew delivery into Chapter 2 / Underworld plus Rare (75c) & Iconic (180c) Tuck Shop gear crates.'
-    }
+  /* ==================== 8. STEEDS & FAST TRAVEL ==================== */
+  const STEEDS = [
+    { id:'SD-01', status:'liked', sp:'steed_trolley', name:'The Feral Shopping Trolley', perk:'+3 moves/day (1 wonky wheel)', desc:'Earned from the Mall\'s "Trolley Problem" quest. Drifts slightly left, unstoppable downhill.' },
+    { id:'SD-02', status:'new', sp:'steed_chair', name:'Swivel Chair of Destiny', perk:'Spin-boost on roads', desc:'Liberated from the Dept. of Weights & Measures. Conserves angular momentum around bends.' },
+    { id:'SD-03', status:'new', sp:'steed_bin', name:'Wheelie Bin with Ambitions', perk:'Ignores swamp/marsh slow', desc:'Rattles thunderously across the Jelly Fens; doubles as emergency rain cover.' },
+    { id:'SD-04', status:'new', sp:'steed_hopper', name:'Gerald the Space Hopper', perk:'Hops over 1 water tile', desc:'Bright orange, fiercely loyal, squeaks on every landing.' },
+    { id:'SD-05', status:'new', sp:'steed_woodlouse', name:'Retired Giant Woodlouse', perk:'Armoured curl in dungeons', desc:'A polite elderly isopod from Granny Mycelia\'s compost heap; slow but unbothered by hazards.' },
+    { id:'SD-06', status:'new', sp:'steed_pogo', name:'Sentient Pogo Stick', perk:'Hooke\'s Law cliff leap', desc:'Compresses with F = kx and launches you cleanly over rocky ridges.' },
+    { id:'SD-07', status:'new', sp:'steed_teatrolley', name:'Staff-Room Tea Trolley', perk:'+2 HP per hex travelled', desc:'Clinks with porcelain cups; everyone steps aside when they hear it coming.' },
+    { id:'SD-08', status:'new', sp:'steed_wardrobe', name:'Wardrobe on Castors', perk:'Swap outfits mid-journey', desc:'Heavy, ridiculous, and lets you change science gear right outside a boss tile.' },
+    { id:'SD-09', status:'new', sp:'npc_pigeon', name:'Pigeon Post Network', perk:'Fast travel between perches', desc:'Unlockable flight perches across zones run by Barnaby the Retired Pigeon.' }
   ];
-  $('endgameGrid').innerHTML = ENDGAME_CARDS.map(c => `
-    <div class="sp-card">
-      <div class="sp-stage">${c.imgs.map(i => `<img class="px" src="${i.src}" width="${i.w}" height="${i.w}" alt="">`).join('')}</div>
-      <div class="meta">${c.meta}</div>
-      <h3>${c.title}</h3>
-      <p>${c.desc}</p>
+  $('steedGrid').innerHTML = STEEDS.map(s => `
+    <div class="${cardCls(s.status)}" data-status="${s.status}">
+      <div class="card-top">${stPill(s.status)}</div>
+      <div class="stage day" style="min-height:78px"><img class="px bob" src="${renderGrid(SPRITES[s.sp], s.sp)}" width="58" height="58" alt="${s.name}"></div>
+      <div class="meta">${s.perk}</div>
+      <h3>${s.name}</h3>
+      <p>${s.desc}</p>
+      ${voteHtml(s.id, 'Steed: ' + s.name)}
     </div>
   `).join('');
 
-  /* ==================== G-05: COMPANIONS & PLINTHS ==================== */
-  /* Render plinth on its own synchronous canvas, then layer DOM <img> elements so PNG decoding never races canvas drawImage() */
-  function renderPlinth(plinthType) {
+  /* ==================== 9. BIOMOLECULE LUNCHBOX & PENCIL CASE ==================== */
+  const BIO_CRAFT = [
+    { id:'BC-01', status:'liked', sp:'bio_benedict', name:'Reagent Food Tests', desc:'Test mystery forage with Benedict\'s, Iodine, Biuret & Ethanol to unlock recipes and earn bonus XP.' },
+    { id:'BC-02', status:'liked', sp:'bio_enzyme', name:'Enzyme Digestion Bench', desc:'Match Amylase/Protease/Lipase to the right temperature & pH — overheat it and the enzyme denatures!' },
+    { id:'BC-03', status:'liked', sp:'bio_protein', name:'Amino-Acid Protein Folding', desc:'Combine colour-coded amino acids into Structural Armour, Enzyme Buffs, or Antibodies (wrong order → Misfolded Protein!).' },
+    { id:'BC-04', status:'liked', sp:'bio_lunchbox', name:'Balanced Diet Daily Bonus', desc:'Cover Carbs, Protein, Lipids, Vitamins, Minerals, Fibre & Water in your Lunchbox for an all-day stat boost.' }
+  ];
+  $('bioCraftGrid').innerHTML = BIO_CRAFT.map(b => `
+    <div class="${cardCls(b.status)}" data-status="${b.status}">
+      <div class="card-top">${stPill(b.status)}</div>
+      <div class="stage lab" style="min-height:76px"><img class="px" src="${renderGrid(SPRITES[b.sp], b.sp)}" width="54" height="54" alt="${b.name}"></div>
+      <h3>${b.name}</h3>
+      <p>${b.desc}</p>
+      ${voteHtml(b.id, 'Lunchbox: ' + b.name)}
+    </div>
+  `).join('');
+
+  const PENCIL_CHARMS = [
+    { id:'PC-01', status:'liked', sp:'pc_star', name:'Gold Star Sticker', desc:'+10% XP on your first 3 correct answers each day.' },
+    { id:'PC-02', status:'liked', sp:'pc_rubber', name:'Scented Rubber', desc:'Erases 1 wrong-answer penalty per dungeon run (smells faintly of strawberry).' },
+    { id:'PC-03', status:'liked', sp:'pc_pencil', name:'Lucky / Bendy Pencil', desc:'Bends dramatically instead of snapping; +1 Luck on loot drops.' },
+    { id:'PC-04', status:'liked', sp:'pc_ruler', name:'Glow-in-the-Dark Ruler', desc:'Reveals 1 extra fog ring in the Underworld and dark dungeons.' },
+    { id:'PC-05', status:'liked', sp:'cls_protractor', name:'Protractor of Righteous Angles', desc:'+15% critical hit chance on Physics & Optics questions.' },
+    { id:'PC-06', status:'liked', sp:'pc_highlighter', name:'Highlighter of Destiny', desc:'Highlights a hint keyword once per boss fight.' },
+    { id:'PC-07', status:'liked', sp:'pc_tippex', name:'Tippex of Second Chances', desc:'Once a day, lets you retry a flubbed boss-camp question.' },
+    { id:'PC-08', status:'liked', sp:'pc_lid', name:'The Lost Lid (3-Piece Set)', desc:'Collect Lid + Barrel + Spring across 3 zones for a surprise mega-charm.' },
+    { id:'PC-09', status:'new', sp:'pc_glue', name:'Emergency Glue Stick', desc:'Sticks a fleeing Crumb Goblin to the hex for 1 extra turn.' }
+  ];
+  $('pencilGrid').innerHTML = PENCIL_CHARMS.map(p => `
+    <div class="${cardCls(p.status)}" data-status="${p.status}">
+      <div class="card-top">${stPill(p.status)}</div>
+      <div class="stage soft" style="min-height:72px"><img class="px" src="${renderGrid(SPRITES[p.sp], p.sp)}" width="52" height="52" alt="${p.name}"></div>
+      <h3>${p.name}</h3>
+      <p>${p.desc}</p>
+      ${voteHtml(p.id, 'Pencil Case: ' + p.name)}
+    </div>
+  `).join('');
+
+  /* ==================== 10. MALL, BOSS TRIALS, FAMILIARS & GEAR ==================== */
+  const MALL_ITEMS = [
+    {
+      id:'EC-01', status:'new',
+      imgs:[['npc_twinshop',56]],
+      title:'The Breadventure Mall',
+      desc:'Multi-stall coin hub run by Captains Till & Bell: Stationery Stall (Pencil Case charms), Lunchbox Deli (reagents), Steed Bay, and rotating rare stock across zones.'
+    },
+    {
+      id:'EC-02', status:'new',
+      imgs:[['delivery_owl',50],['crate_rare',42],['crate_mythic',42]],
+      title:'Delivery Owl & Mystery Crates',
+      desc:'Order remote brew/reagent deliveries deep in dungeons via Delivery Owl, plus Rare (75c) & Iconic (180c) mystery gear crates as late-game coin sinks.'
+    },
+    {
+      id:'EC-03', status:'new',
+      imgs:[['boss_echo',56]],
+      title:'Boss Trials (Subject-Matched Boss Questions)',
+      desc:'Answering your question: right now boss attacks use your general stats. Adding Boss Trials means attacking Granitus pops a quick Physics question (Bio for Spore Lord, Chem for Acid Hydra) for 2× damage!'
+    }
+  ];
+  $('mallGrid').innerHTML = MALL_ITEMS.map(m => `
+    <div class="card hl-new" data-status="new">
+      <div class="card-top">${stPill('new')}</div>
+      <div class="stage">${m.imgs.map(([k, w]) => `<img class="px" src="${renderGrid(SPRITES[k], k)}" width="${w}" height="${w}" alt="">`).join('')}</div>
+      <h3>${m.title}</h3>
+      <p>${m.desc}</p>
+      ${voteHtml(m.id, m.title)}
+    </div>
+  `).join('');
+
+  /* Lab Companions (Synchronous DOM layering — zero async Image() bugs!) */
+  function renderPlinth(type) {
     const cv = document.createElement('canvas'); cv.width = 52; cv.height = 16;
     const cx = cv.getContext('2d');
-    if (plinthType === 'moss') {
+    if (type === 'moss') {
       cx.fillStyle = '#1b1b1f'; cx.fillRect(5, 3, 42, 9);
       cx.fillStyle = '#57534e'; cx.fillRect(6, 5, 40, 6);
       cx.fillStyle = '#22c55e'; cx.fillRect(6, 4, 40, 3);
       cx.fillStyle = '#a3e635'; cx.fillRect(10, 3, 8, 2); cx.fillRect(29, 3, 10, 2);
-    } else if (plinthType === 'coil') {
+    } else if (type === 'coil') {
       cx.fillStyle = '#1b1b1f'; cx.fillRect(4, 3, 44, 9);
       cx.fillStyle = '#b45309'; cx.fillRect(5, 4, 42, 7);
       cx.fillStyle = '#67e8f9'; cx.fillRect(8, 6, 36, 2);
       cx.fillStyle = '#ffffff'; cx.fillRect(15, 6, 6, 1); cx.fillRect(31, 6, 5, 1);
-    } else if (plinthType === 'star') {
+    } else if (type === 'star') {
       cx.fillStyle = '#1b1b1f'; cx.fillRect(2, 3, 48, 5);
       cx.fillStyle = '#7c3aed'; cx.fillRect(7, 6, 38, 5);
       cx.fillStyle = '#c4b5fd'; cx.fillRect(3, 4, 46, 3);
@@ -1606,42 +2431,40 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     return cv.toDataURL();
   }
 
-  const PET_CARDS = [
-    { title:'Lv 8 · Moss Piglet (Tardigrade)', petLbl:'Tardigrade', meta:'Biology Companion + Terrarium Plinth', eq:{ head:'flowercrown', top:'ballgown', bottom:'fossilshorts', shoes:'grass', rhand:'mito', lhand:'syringe' }, look:{ skin:'s4', hair:'curly', hc:'darkbrown', eyes:'happy', mouth:'smile' }, pet:'pet_tardigrade', plinth:'moss', desc:'Indestructible 6-legged microscopic sidekick — survives vacuum, boiling, and Monday Period 1.' },
-    { title:'Lv 10 · Bunsen Flame Sprite', petLbl:'Bunsen Sprite', meta:'Chemistry Companion + Lab Plinth', eq:{ head:'avogadro', top:'chainmail', bottom:'distill', shoes:'crystalshoes', rhand:'wand', lhand:'shield' }, look:{ skin:'s2', hair:'bob', hc:'ginger', eyes:'wink', mouth:'grin' }, pet:'pet_bunsen', plinth:'none', desc:'Roaring blue-cone safety mascot that dances hotter whenever you hit a 5-question streak.' },
-    { title:'Lv 12 · Schrödinger\'s Cat', petLbl:'Quantum Cat', meta:'Physics Companion + Tesla Plinth', eq:{ head:'unicorn', top:'cape', bottom:'kilt', shoes:'frictionless', rhand:'scythe', lhand:'scythe' }, look:{ skin:'s6', hair:'braids', hc:'black', eyes:'fierce', mouth:'smirk' }, pet:'pet_cat', plinth:'coil', desc:'Half classic tabby, half glowing quantum cyan waveform until observed by the examiner.' },
-    { title:'Lv 15 · Regenerating Axolotl', petLbl:'Axolotl', meta:'Mastery Companion + Starlight Dais', eq:{ head:'halo', top:'sequin', bottom:'void', shoes:'springs', rhand:'baguette', lhand:'baguette' }, look:{ skin:'s3', hair:'buns', hc:'purple', eyes:'big', mouth:'smile', extras:['blush'] }, pet:'pet_axolotl', plinth:'star', desc:'Frilly pink amphibian floating beside a levitating starlight dais for 45+ spec-point veterans.' },
-    { title:'World Boss Trophy · Mini-Crumbmaw', petLbl:'Dragonling', meta:'Chapter 2/3 Raid Clear Reward', eq:{ head:'magmacrown', top:'paperarmour', bottom:'inertia', shoes:'magmaboots', rhand:'calc67', lhand:'chicken' }, look:{ skin:'s5', hair:'spiky', hc:'black', eyes:'fierce', mouth:'grin' }, pet:'pet_dragonling', plinth:'star', desc:'Tiny cake-loving dragon hatchling awarded to everyone who helps topple awake Crumbmaw.' }
+  const PETS = [
+    { id:'PET-01', title:'Moss Piglet (Tardigrade)', petLbl:'Tardigrade', meta:'Bio Familiar + Moss Plinth', eq:{ head:'flowercrown', top:'ballgown', bottom:'fossilshorts', shoes:'grass', rhand:'mito', lhand:'syringe' }, look:{ skin:'s4', hair:'curly', hc:'darkbrown', eyes:'happy', mouth:'smile' }, pet:'pet_tardigrade', plinth:'moss', desc:'Indestructible microscopic sidekick — survives vacuum, boiling, and Monday Period 1.' },
+    { id:'PET-02', title:'Bunsen Flame Sprite', petLbl:'Bunsen Sprite', meta:'Chem Familiar + Lab Plinth', eq:{ head:'avogadro', top:'chainmail', bottom:'distill', shoes:'crystalshoes', rhand:'wand', lhand:'shield' }, look:{ skin:'s2', hair:'bob', hc:'ginger', eyes:'wink', mouth:'grin' }, pet:'pet_bunsen', plinth:'none', desc:'Roaring blue-cone mascot that dances hotter whenever you hit a 5-question streak.' },
+    { id:'PET-03', title:'Schrödinger\'s Cat', petLbl:'Quantum Cat', meta:'Phys Familiar + Tesla Plinth', eq:{ head:'unicorn', top:'cape', bottom:'kilt', shoes:'frictionless', rhand:'scythe', lhand:'scythe' }, look:{ skin:'s6', hair:'braids', hc:'black', eyes:'fierce', mouth:'smirk' }, pet:'pet_cat', plinth:'coil', desc:'Half classic tabby, half glowing cyan waveform until observed by the examiner.' },
+    { id:'PET-04', title:'Regenerating Axolotl', petLbl:'Axolotl', meta:'Mastery Familiar + Star Dais', eq:{ head:'halo', top:'sequin', bottom:'void', shoes:'springs', rhand:'baguette', lhand:'baguette' }, look:{ skin:'s3', hair:'buns', hc:'purple', eyes:'big', mouth:'smile', extras:['blush'] }, pet:'pet_axolotl', plinth:'star', desc:'Frilly pink amphibian floating beside a levitating starlight dais for high-level veterans.' },
+    { id:'PET-05', title:'Mini-Crumbmaw', petLbl:'Dragonling', meta:'World Boss Trophy Familiar', eq:{ head:'magmacrown', top:'paperarmour', bottom:'inertia', shoes:'magmaboots', rhand:'calc67', lhand:'chicken' }, look:{ skin:'s5', hair:'spiky', hc:'black', eyes:'fierce', mouth:'grin' }, pet:'pet_dragonling', plinth:'star', desc:'Tiny cake-loving dragon hatchling awarded for helping topple (or befriend!) awake Crumbmaw.' },
+    { id:'PET-06', title:'Pet Sourdough Starter', petLbl:'Mini-Starter', meta:'Cakelab Familiar', eq:{ head:'leafhat', top:'apron', bottom:'genes', shoes:'roothair', rhand:'lollipop' }, look:{ skin:'s1', hair:'pony', hc:'brown', eyes:'happy', mouth:'grin' }, pet:'npc_starter', plinth:'moss', desc:'A pocket-sized offshoot of the Forgotten Starter — bubbles happily whenever you craft in the Lunchbox.' }
   ];
-  $('companionGrid').innerHTML = PET_CARDS.map(c => {
-    const figSrc = PIXEL.figure(c.eq, c.look);
-    const petSrc = renderGrid(LANDMARKS_24[c.pet], c.pet);
-    const plinthSrc = renderPlinth(c.plinth);
-    return `
-    <div class="sp-card">
-      <div class="sp-stage day" style="justify-content:space-around;padding:10px 12px">
-        <div style="position:relative;width:136px;height:122px;flex:none">
-          <img class="px" src="${plinthSrc}" style="position:absolute;left:6px;bottom:4px;width:96px;height:30px" alt="">
-          <img class="px" src="${figSrc}" style="position:absolute;left:14px;bottom:14px;width:80px;height:103px" alt="Adventurer">
-          <img class="px bob" src="${petSrc}" style="position:absolute;right:4px;bottom:18px;width:40px;height:36px" alt="${c.petLbl}">
+  $('companionGrid').innerHTML = PETS.map(c => {
+    const figSrc = PIXEL.figure(c.eq, c.look), petSrc = renderGrid(SPRITES[c.pet], c.pet), plinthSrc = renderPlinth(c.plinth);
+    return `<div class="card hl-new" data-status="new">
+      <div class="card-top">${stPill('new')}</div>
+      <div class="stage day" style="justify-content:space-around;padding:10px">
+        <div style="position:relative;width:132px;height:118px;flex:none">
+          <img class="px" src="${plinthSrc}" style="position:absolute;left:4px;bottom:3px;width:92px;height:28px" alt="">
+          <img class="px" src="${figSrc}" style="position:absolute;left:12px;bottom:13px;width:78px;height:100px" alt="Adventurer">
+          <img class="px bob" src="${petSrc}" style="position:absolute;right:4px;bottom:16px;width:40px;height:36px" alt="${c.petLbl}">
         </div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#151518dd;border:2px solid #111;border-radius:6px;padding:7px 9px">
-          <img class="px bob" src="${petSrc}" width="54" height="50" alt="${c.petLbl} close-up">
-          <span style="font:800 10.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#fde047">${c.petLbl} (4×)</span>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#151518dd;border:2px solid #111;border-radius:6px;padding:6px 8px">
+          <img class="px bob" src="${petSrc}" width="52" height="48" alt="${c.petLbl} zoom">
+          <span style="font:800 10px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fde047">${c.petLbl} (4×)</span>
         </div>
       </div>
       <div class="meta">${c.meta}</div>
       <h3>${c.title}</h3>
       <p>${c.desc}</p>
+      ${voteHtml(c.id, 'Familiar: ' + c.title)}
     </div>`;
   }).join('');
 
-  /* ==================== G-06: BIO & CHEM GEAR PROTOTYPES ==================== */
-  /* Render custom gear overlay onto its own transparent 42x54 canvas + cropped standalone icon, stacked over live PIXEL.figure DOM <img> */
-  function customGearOverlay(customPaintFn) {
+  /* Bio & Chem Gear Parity Prototypes */
+  function customGearOverlay(fn) {
     const cv = document.createElement('canvas'); cv.width = 42; cv.height = 54;
-    const cx = cv.getContext('2d');
-    const fill = new Map(), det = new Map(), K = '#1b1b1f';
+    const cx = cv.getContext('2d'), fill = new Map(), det = new Map(), K = '#1b1b1f';
     let x0 = 42, y0 = 54, x1 = 0, y1 = 0;
     const mark = (px, py) => { if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; };
     const api = {
@@ -1649,7 +2472,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       f(c, ...pts) { pts.forEach(([x, y]) => fill.set(x + ',' + y, c)); return api; },
       d(c, ...pts) { pts.forEach(([x, y]) => det.set(x + ',' + y, c)); return api; }
     };
-    customPaintFn(api);
+    fn(api);
     const has = (x, y) => fill.has(x + ',' + y);
     const put = (x, y, c) => { const px = x + 1, py = y + 12; cx.fillStyle = c; cx.fillRect(px, py, 1, 1); mark(px, py); };
     const out = new Set();
@@ -1660,115 +2483,163 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     out.forEach(k => { const [x, y] = k.split(',').map(Number); put(x, y, K); });
     for (const [k, c] of fill) { const [x, y] = k.split(',').map(Number); put(x, y, !has(x, y - 1) ? shadeHex(c, .16) : !has(x, y + 1) ? shadeHex(c, -.14) : c); }
     for (const [k, c] of det) { const [x, y] = k.split(',').map(Number); put(x, y, c); }
-
-    /* Cropped item-only square icon */
     const s = Math.max(x1 - x0, y1 - y0) + 5;
     const ic = document.createElement('canvas'); ic.width = ic.height = s;
     ic.getContext('2d').drawImage(cv, x0, y0, x1 - x0 + 1, y1 - y0 + 1, Math.floor((s - (x1 - x0 + 1)) / 2), Math.floor((s - (y1 - y0 + 1)) / 2), x1 - x0 + 1, y1 - y0 + 1);
     return { overlay: cv.toDataURL(), icon: ic.toDataURL() };
   }
-
-  const GEAR_PROTOS = [
-    {
-      title:'CRISPR Gene-Scissors', meta:'Biology · Two-Handed · Lowkey Iconic (Lv 5)',
-      desc:'+4 Health, +2 Strength, +15% boss damage. Snips faulty DNA sequences and boss health bars with restriction-enzyme precision.',
-      base: PIXEL.figure({ top:'puffer', bottom:'genes', shoes:'roothair' }, { skin:'s3', hair:'pony', hc:'brown', eyes:'fierce', mouth:'smirk' }),
-      art: customGearOverlay(a => {
-        for (let i = 0; i < 16; i++) { a.f('#cbd5e1', [9 + i, 31 - i], [10 + i, 31 - i]); a.f('#22c55e', [9 + i, 18 + Math.floor(i * .7)]); }
-        a.r(7, 29, 4, 4, '#16a34a').r(23, 27, 4, 4, '#16a34a').d('#a3e635', [16, 24], [17, 23], [18, 22]);
-      })
-    },
-    {
-      title:'Chloroplast Solar Cloak', meta:'Biology · Top · Rare (Lv 4)',
-      desc:'+3 Health, +15% armour. Woven from palisade mesophyll — absorbs sunlight and shrugs off spore clouds.',
-      base: PIXEL.figure({ bottom:'fossilshorts', shoes:'grass', rhand:'lollipop' }, { skin:'s6', hair:'curly', hc:'black', eyes:'happy', mouth:'smile' }),
-      art: customGearOverlay(a => {
-        a.r(13, 19, 14, 12, '#15803d').r(10, 20, 3, 8, '#16a34a').r(27, 20, 3, 8, '#16a34a');
-        a.d('#86efac', [15,21],[16,22],[23,21],[24,22],[19,24],[20,24],[16,27],[23,27]).d('#facc15', [19,19],[20,19]);
-      })
-    },
-    {
-      title:'Mycelium Spore-Stompers', meta:'Biology · Shoes · Lowkey Iconic (Lv 5)',
-      desc:'+3 Health, +1 extra move on first daily revision. Symbiotic fungal network under every step.',
-      base: PIXEL.figure({ head:'leafhat', top:'jumper', bottom:'joggers' }, { skin:'s2', hair:'crop', hc:'blonde', eyes:'dot', mouth:'grin' }),
-      art: customGearOverlay(a => {
-        a.r(14, 35, 5, 4, '#e11d48').r(21, 35, 5, 4, '#e11d48');
-        a.d('#ffffff', [15,36],[17,37],[22,36],[24,37]).d('#fde68a', [15,38],[16,38],[22,38],[23,38]);
-      })
-    },
-    {
-      title:'Mendeleev\'s Periodic Crown', meta:'Chemistry · Head · Lowkey Iconic (Lv 6)',
-      desc:'+4 Magic, spells cost 1 less mana. Every spire is a Group 1 alkali metal — keep dry in the rain.',
-      base: PIXEL.figure({ top:'labcoat', bottom:'phleggings', shoes:'galvboots' }, { skin:'s4', hair:'swoop', hc:'darkbrown', eyes:'big', mouth:'smirk' }),
-      art: customGearOverlay(a => {
-        a.r(13, 1, 14, 4, '#eab308').f('#facc15', [13,-1],[14,0],[17,-2],[18,-1],[20,-3],[21,-2],[24,-1],[26,-1]);
-        a.d('#ef4444', [15,3]).d('#38bdf8', [19,2],[20,2]).d('#22c55e', [24,3]);
-      })
-    },
-    {
-      title:'Exothermic Gauntlets', meta:'Chemistry · Two-Handed · Lowkey Iconic (Lv 5)',
-      desc:'+4 Magic, +2 Strength, +20% boss damage. ΔH is strongly negative: transfers thermal energy straight to bosses.',
-      base: PIXEL.figure({ top:'chainmail', bottom:'distill', shoes:'crystalshoes' }, { skin:'s5', hair:'mohawk', hc:'pink', eyes:'fierce', mouth:'grin' }),
-      art: customGearOverlay(a => {
-        a.r(8, 24, 6, 6, '#dc2626').r(26, 24, 6, 6, '#dc2626');
-        a.f('#f97316', [8,22],[9,21],[11,22],[28,22],[30,21],[31,22]);
-        a.d('#facc15', [9,23],[10,23],[10,26],[29,23],[30,23],[29,26]);
-      })
-    },
-    {
-      title:'Liebig Condenser Staff', meta:'Chemistry · Either Hand · Rare (Lv 4)',
-      desc:'+3 Magic, Patch Up heals +4 more. Water jacket in at the bottom, out at the top — examiners love it.',
-      base: PIXEL.figure({ top:'apron', bottom:'phleggings', shoes:'galvboots' }, { skin:'s1', hair:'hijab', hc:'teal', eyes:'happy', mouth:'smile' }),
-      art: customGearOverlay(a => {
-        a.r(8, 12, 2, 24, '#38bdf8').r(7, 16, 4, 10, '#e0f2fe');
-        a.d('#0284c7', [6,17],[6,24],[8,19],[9,21],[8,23]).d('#a855f7', [8,13],[9,13]);
-      })
-    }
+  const GEAR = [
+    { id:'GR-01', title:'CRISPR Gene-Scissors', meta:'Biology · Two-Handed · Iconic', desc:'+4 Health, +2 Strength, +15% boss damage. Snips faulty DNA and boss health bars.', base:PIXEL.figure({ top:'puffer', bottom:'genes', shoes:'roothair' }, { skin:'s3', hair:'pony', hc:'brown', eyes:'fierce', mouth:'smirk' }), art:customGearOverlay(a => { for (let i = 0; i < 16; i++) { a.f('#cbd5e1', [9+i,31-i], [10+i,31-i]); a.f('#22c55e', [9+i,18+Math.floor(i*.7)]); } a.r(7,29,4,4,'#16a34a').r(23,27,4,4,'#16a34a').d('#a3e635',[16,24],[17,23],[18,22]); }) },
+    { id:'GR-02', title:'Chloroplast Solar Cloak', meta:'Biology · Top · Rare', desc:'+3 Health, +15% armour. Absorbs sunlight and shrugs off spore clouds.', base:PIXEL.figure({ bottom:'fossilshorts', shoes:'grass', rhand:'lollipop' }, { skin:'s6', hair:'curly', hc:'black', eyes:'happy', mouth:'smile' }), art:customGearOverlay(a => { a.r(13,19,14,12,'#15803d').r(10,20,3,8,'#16a34a').r(27,20,3,8,'#16a34a').d('#86efac',[15,21],[16,22],[23,21],[24,22],[19,24],[20,24],[16,27],[23,27]).d('#facc15',[19,19],[20,19]); }) },
+    { id:'GR-03', title:'Mycelium Spore-Stompers', meta:'Biology · Shoes · Iconic', desc:'+3 Health, +1 extra move on first daily revision.', base:PIXEL.figure({ head:'leafhat', top:'jumper', bottom:'joggers' }, { skin:'s2', hair:'crop', hc:'blonde', eyes:'dot', mouth:'grin' }), art:customGearOverlay(a => { a.r(14,35,5,4,'#e11d48').r(21,35,5,4,'#e11d48').d('#ffffff',[15,36],[17,37],[22,36],[24,37]).d('#fde68a',[15,38],[16,38],[22,38],[23,38]); }) },
+    { id:'GR-04', title:'Mendeleev\'s Periodic Crown', meta:'Chemistry · Head · Iconic', desc:'+4 Magic, spells cost 1 less mana. Keep Group 1 spires dry!', base:PIXEL.figure({ top:'labcoat', bottom:'phleggings', shoes:'galvboots' }, { skin:'s4', hair:'swoop', hc:'darkbrown', eyes:'big', mouth:'smirk' }), art:customGearOverlay(a => { a.r(13,1,14,4,'#eab308').f('#facc15',[13,-1],[14,0],[17,-2],[18,-1],[20,-3],[21,-2],[24,-1],[26,-1]).d('#ef4444',[15,3]).d('#38bdf8',[19,2],[20,2]).d('#22c55e',[24,3]); }) },
+    { id:'GR-05', title:'Exothermic Gauntlets', meta:'Chemistry · Two-Handed · Iconic', desc:'+4 Magic, +2 Strength, +20% boss damage. ΔH is strongly negative.', base:PIXEL.figure({ top:'chainmail', bottom:'distill', shoes:'crystalshoes' }, { skin:'s5', hair:'mohawk', hc:'pink', eyes:'fierce', mouth:'grin' }), art:customGearOverlay(a => { a.r(8,24,6,6,'#dc2626').r(26,24,6,6,'#dc2626').f('#f97316',[8,22],[9,21],[11,22],[28,22],[30,21],[31,22]).d('#facc15',[9,23],[10,23],[10,26],[29,23],[30,23],[29,26]); }) },
+    { id:'GR-06', title:'Liebig Condenser Staff', meta:'Chemistry · Hand · Rare', desc:'+3 Magic, Patch Up heals +4 more. Water in at the bottom, out at the top!', base:PIXEL.figure({ top:'apron', bottom:'phleggings', shoes:'galvboots' }, { skin:'s1', hair:'hijab', hc:'teal', eyes:'happy', mouth:'smile' }), art:customGearOverlay(a => { a.r(8,12,2,24,'#38bdf8').r(7,16,4,10,'#e0f2fe').d('#0284c7',[6,17],[6,24],[8,19],[9,21],[8,23]).d('#a855f7',[8,13],[9,13]); }) }
   ];
-  $('gearGrid').innerHTML = GEAR_PROTOS.map(g => `
-    <div class="sp-card">
-      <div class="sp-stage day" style="justify-content:space-around">
-        <div style="position:relative;width:88px;height:113px;flex:none">
-          <img class="px" src="${g.base}" style="position:absolute;inset:0;width:88px;height:113px" alt="Adventurer">
-          <img class="px" src="${g.art.overlay}" style="position:absolute;inset:0;width:88px;height:113px" alt="${g.title}">
+  $('gearGrid').innerHTML = GEAR.map(g => `
+    <div class="card hl-new" data-status="new">
+      <div class="card-top">${stPill('new')}</div>
+      <div class="stage day" style="justify-content:space-around">
+        <div style="position:relative;width:84px;height:108px;flex:none">
+          <img class="px" src="${g.base}" style="position:absolute;inset:0;width:84px;height:108px" alt="">
+          <img class="px" src="${g.art.overlay}" style="position:absolute;inset:0;width:84px;height:108px" alt="${g.title}">
         </div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#151518dd;border:2px solid #111;border-radius:6px;padding:7px 9px">
-          <img class="px" src="${g.art.icon}" width="52" height="52" alt="${g.title} item icon">
-          <span style="font:800 10.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#fde047">Item Tile</span>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#151518dd;border:2px solid #111;border-radius:6px;padding:6px 8px">
+          <img class="px" src="${g.art.icon}" width="48" height="48" alt="">
+          <span style="font:800 10px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fde047">Item Tile</span>
         </div>
       </div>
       <div class="meta">${g.meta}</div>
       <h3>${g.title}</h3>
       <p>${g.desc}</p>
+      ${voteHtml(g.id, 'Gear: ' + g.title)}
     </div>
   `).join('');
 
-  /* ==================== G-07: FUTURE 12x12 UI ICON KIT ==================== */
   const UI_FUTURE = [
-    ['ui_echo', 'echo', 'Boss Echo challenge button & defeated-boss badge'],
-    ['ui_owl', 'owl', 'Remote Tuck Shop carrier-bird brew delivery'],
-    ['ui_crate', 'crate', 'Tuck Shop Uncommon / Rare / Iconic mystery crates'],
-    ['ui_paw', 'paw', 'Wardrobe Lab Companion slot & pet unlocks (Lv 8+)'],
-    ['ui_campfire', 'campfire', 'Active midnight camp status & rest log'],
-    ['ui_banner', 'banner', 'Class rally callout & party damage bonus'],
-    ['ui_medal', 'medal', 'Spec-mastery milestones & seasonal prestige'],
-    ['ui_crown', 'crown_ui', 'Main Character 7-day #1 science holder badge'],
-    ['ui_prism', 'prism', 'Chapter 3B Sky-Spire & Optics dungeons'],
-    ['ui_wave', 'wave_ui', 'Chapter 3A Voltaic Archipelago & tidal events'],
-    ['ui_hourglass', 'hourglass', 'Monster / Crumb Goblin respawn countdown'],
-    ['ui_anvil', 'anvil', 'Duplicate loot scrap / gear upgrade bench']
+    ['ui_echo','echo','Boss Echo button'],['ui_owl','owl','Delivery Owl'],['ui_crate','crate','Mystery Crates'],
+    ['ui_paw','paw','Familiar Slot'],['ui_campfire','campfire','Midnight Camp'],['ui_banner','banner','Squad Rally'],
+    ['ui_medal','medal','Spec Mastery'],['ui_crown','crown_ui','Main Character'],['ui_prism','prism','Sky-Spire'],
+    ['ui_wave','wave_ui','Archipelago'],['ui_hourglass','hourglass','Respawn Timer'],['ui_anvil','anvil','Craft Bench']
   ];
   $('futureUiGrid').innerHTML = UI_FUTURE.map(([k, id, where]) => {
-    const src = renderGrid(LANDMARKS_24[k], k);
-    return `<div class="ui-card">
-      <div class="ui-pair">
-        <img class="px" src="${src}" width="48" height="48" alt="">
-        <img class="px" src="${src}" width="16" height="16" alt="" title="Actual 16px inline UI size">
-      </div>
+    const src = renderGrid(SPRITES[k], k);
+    return `<div class="ui-card" data-status="new">
+      <div class="ui-pair"><img class="px" src="${src}" width="44" height="44" alt=""><img class="px" src="${src}" width="16" height="16" alt=""></div>
       <h4>${id} <code>12×12</code></h4>
       <p>${where}</p>
     </div>`;
   }).join('');
+
+  /* ==================== 11. SIDE QUESTS ==================== */
+  const QUESTS = [
+    { id:'SQ-01', status:'liked', title:'The Great Sock Census', desc:'Find 5 single odd socks hidden in suspicious puddles and swamps across the land (nobody knows where the matching ones go).' },
+    { id:'SQ-02', status:'liked', title:'Bottled Lightning', desc:'Catch a live spark in the Static Hills inside an insulated jar and deliver it to the Lightbulb Moth before it discharges.' },
+    { id:'SQ-03', status:'liked', title:'Love Letter from a Lichen', desc:'Deliver a symbiotic love note between an alga on the sunny cliffs and a fungus in the shady woods.' },
+    { id:'SQ-04', status:'liked', title:'Kevin Needs His Atom', desc:'Help Kevin the Last Electron track down a welcoming outer shell (he rejects three noble gases along the way).' },
+    { id:'SQ-05', status:'liked', title:'Schrödinger\'s Delivery', desc:'Carry a sealed mystery box across 3 tiles without peeking inside — peeking changes what the reward is!' },
+    { id:'SQ-06', status:'liked', title:'The Bureau of Improbable Forms', desc:'Get Form 9B stamped by three hilariously pedantic clerks in the Dept. of Weights & Measures.' },
+    { id:'SQ-07', status:'liked', title:'The Tick-Tock Strike', desc:'The gears in Clockwork Clockfields have gone on strike for better oil; negotiate a compromise with The Late Mayor.' },
+    { id:'SQ-08', status:'promo', title:'Overdue Since the Spillage → Main Quest', desc:'Promoted! The Librarian\'s 1,000-year fine for the First Lab Safety Manual now drives a core story beat.' },
+    { id:'SQ-09', status:'promo', title:'Feed the Starter → Main Quest', desc:'Promoted! Feeding the Forgotten Sourdough Starter across acts unlocks ancient memories of the Great Spillage.' },
+    { id:'SQ-10', status:'new', title:'The Trolley Problem (Mall Steed Quest)', desc:'Herd a runaway feral shopping trolley through the Mall car park without knocking over the pyramid of tins. Reward: Shopping Trolley steed!' },
+    { id:'SQ-11', status:'new', title:'Three Drops of Benedict\'s', desc:'Pip needs three mystery samples from The Great Sandwich tested for reducing sugars before lunch bell.' },
+    { id:'SQ-12', status:'new', title:'Find the Missing 3 cm', desc:'Track down the nibbled-off end of the Standard Metre so Sergeant Plumb-Bob stops hyperventilating.' },
+    { id:'SQ-13', status:'new', title:'A Sample of White Dust', desc:'Collect anhydrous white powder from the Copper Sulphate Shallows and bring it back dry — if it rains, it turns blue and you have to heat it!' },
+    { id:'SQ-14', status:'new', title:'The Coldest Cup of Tea', desc:'Deliver a mug from the Cakelab to the Lukewarm Sea while keeping it above 70 °C using insulating gear.' },
+    { id:'SQ-15', status:'new', title:'The Moth\'s Reading Glasses', desc:'Find the Lightbulb Moth\'s spectacles (he left them on top of his own head — or did a Paperclip Pretender steal them?).' },
+    { id:'SQ-16', status:'new', title:'Sneeze-Proof Parcel', desc:'Carry a fragile crystal vial through the Sneezewoods without triggering a pollen-cloud sneeze.' },
+    { id:'SQ-17', status:'new', title:'Return of the Lost Lid', desc:'Match 3 stray pen lids in the Mall back to their rightful owners to unlock the Lost Lid Pencil Case set.' }
+  ];
+  $('questGrid').innerHTML = QUESTS.map(q => `
+    <div class="${cardCls(q.status === 'promo' ? 'liked' : q.status)}" data-status="${q.status === 'promo' ? 'liked' : q.status}">
+      <div class="card-top">${stPill(q.status)}</div>
+      <h3>${q.title}</h3>
+      <p>${q.desc}</p>
+      ${q.status === 'promo' ? '' : voteHtml(q.id, 'Quest: ' + q.title)}
+    </div>
+  `).join('');
+
+  /* ==================== VOTING, NOTES, FILTER & COPY ==================== */
+  function updateVoteCount() {
+    const nVotes = Object.keys(fb.votes).length;
+    const nNames = Object.keys(fb.names).length;
+    const nNotes = Object.values(fb.notes).filter(v => v && v.trim()).length;
+    $('voteCount').textContent = `${nVotes} votes · ${nNames} faction names · ${nNotes} notes`;
+  }
+
+  function renderVotes() {
+    document.querySelectorAll('.cvote').forEach(el => {
+      const id = el.dataset.id, v = fb.votes[id] || '';
+      el.innerHTML = `<span class="vcode">${id}</span><div class="cvote-btns">`
+        + `<button type="button" class="vbtn want ${v === 'want' ? 'on' : ''}" data-v="want">✓ Want</button>`
+        + `<button type="button" class="vbtn maybe ${v === 'maybe' ? 'on' : ''}" data-v="maybe">? Maybe</button>`
+        + `<button type="button" class="vbtn skip ${v === 'skip' ? 'on' : ''}" data-v="skip">✗ Skip</button>`
+        + `</div>`;
+      el.querySelectorAll('button').forEach(b => b.onclick = () => {
+        fb.votes[id] = fb.votes[id] === b.dataset.v ? '' : b.dataset.v;
+        if (!fb.votes[id]) delete fb.votes[id];
+        saveFb(); renderVotes(); updateVoteCount();
+      });
+    });
+    updateVoteCount();
+  }
+  renderVotes();
+
+  document.querySelectorAll('[data-note]').forEach(inp => {
+    const k = inp.dataset.note;
+    if (fb.notes[k]) inp.value = fb.notes[k];
+    inp.oninput = () => {
+      fb.notes[k] = inp.value;
+      saveFb(); updateVoteCount();
+    };
+  });
+
+  $('statusFilter').querySelectorAll('.fbtn').forEach(b => b.onclick = () => {
+    const f = b.dataset.f;
+    $('statusFilter').querySelectorAll('.fbtn').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('[data-status]').forEach(el => {
+      el.classList.toggle('hidden', f !== 'all' && el.dataset.status !== f);
+    });
+  });
+
+  $('clearVotes').onclick = () => {
+    if (!confirm('Clear all your Want / Maybe / Skip votes, faction names, and notes on this page?')) return;
+    fb = { votes: {}, names: {}, notes: {} };
+    saveFb();
+    document.querySelectorAll('[data-note]').forEach(inp => inp.value = '');
+    renderFactions(); renderVotes();
+  };
+
+  $('copyVotes').onclick = () => {
+    const want = [], maybe = [], skip = [];
+    document.querySelectorAll('.cvote').forEach(el => {
+      const id = el.dataset.id, t = el.dataset.title, v = fb.votes[id];
+      if (v === 'want') want.push(`- [${id}] ${t}`);
+      else if (v === 'maybe') maybe.push(`- [${id}] ${t}`);
+      else if (v === 'skip') skip.push(`- [${id}] ${t}`);
+    });
+    const out = ['=== BREADVENTURE LAND EXPANSION FEEDBACK ==='];
+    if (Object.keys(fb.names).length) {
+      out.push('', 'FACTION NAMES:');
+      Object.entries(fb.names).forEach(([k, v]) => out.push(`- ${k.toUpperCase()}: ${v}`));
+    }
+    if (want.length) out.push('', '✓ WANT:', ...want);
+    if (maybe.length) out.push('', '? MAYBE:', ...maybe);
+    if (skip.length) out.push('', '✗ SKIP:', ...skip);
+    const notes = Object.entries(fb.notes).filter(([, v]) => v && v.trim());
+    if (notes.length) {
+      out.push('', 'NOTES:');
+      notes.forEach(([k, v]) => out.push(`- ${k}: ${v.trim()}`));
+    }
+    if (out.length === 1) out.push('(No items marked yet — click ✓ Want / ? Maybe / ✗ Skip on any cards first!)');
+    const txt = out.join('\n');
+    try {
+      navigator.clipboard.writeText(txt);
+      $('copyVotes').textContent = 'Copied ✓';
+      setTimeout(() => $('copyVotes').textContent = 'Copy feedback', 1800);
+    } catch (e) { prompt('Copy your feedback:', txt); }
+  };
 })();
 </script>
 </body>
