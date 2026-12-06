@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-07",
   "note": "showcases = permanent mini-portal of always-available visual showcases (each puts items needing check/sign-off at the top, then everything else at a glance). items = 'Other' tab for one-off standalone pages to read/check (e.g. /research/, /how-to-use/).",
   "showcases": [
     {
@@ -53,6 +53,15 @@
     }
   ],
   "items": [
+    {
+      "id": "ai-use-page",
+      "category": "other",
+      "status": "review",
+      "date": "2026-12-07",
+      "title": "Public AI Use Disclosure Page (/ai-use/)",
+      "summary": "Plain-English AI transparency page aligned to DAIU (daiu.org), the UK DfE Generative AI Product Safety Standards (Jan 2026), and JCQ / AI Assessment Scale guidance — with a layer-by-layer table, 5 student safeguards, and honest student advice. Linked in the homepage footer, /how-to-use/, and /research/.",
+      "previewUrl": "/ai-use/"
+    },
     {
       "id": "landing-visuals-showcase",
       "category": "other",

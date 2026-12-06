@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How AI Is Used | Cakebread Science</title>
+<meta name="description" content="A clear, plain-English disclosure of how AI tools are — and are not — used to build Cakebread Science, aligned with DAIU, the UK DfE Generative AI Product Safety Standards (2026), and JCQ guidance.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://cakebreadscience.com/ai-use/">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--cream:#eeeae0;--paper:#fff;--muted:#555;--line:#d8d3c4;--soft:#f6f4ee;--green:#00a03a;--dk:#005e22;--gold:#facc15;--bio:#005e22;--chem:#c8001e;--phys:#b45309;--blue:#1d4ed8;--teal:#0f766e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Barlow',Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.58;font-size:17px}
+a{color:var(--dk);text-underline-offset:2px}
+a:hover{color:#111}
+h1,h2,h3,.btn,.badge{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:900;text-transform:uppercase;line-height:1.05}
+header{background:#111;border-bottom:3px solid var(--green);padding:10px 18px;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+header a.home{display:inline-flex;align-items:center;gap:9px;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:900;font-size:clamp(22px,4.5vw,28px);line-height:1;text-transform:uppercase;letter-spacing:-.3px;color:var(--cream);text-decoration:none}
+header a.home img{width:34px;height:34px;object-fit:contain;display:block}
+header a.home span{color:var(--green)}
+header .sub{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#9a968c}
+header #cbs-account{margin-left:auto}
+main{max-width:1020px;margin:0 auto;padding:24px 18px 76px}
+
+.hero{background:#111;color:var(--cream);border:3px solid #111;box-shadow:0 5px 0 #111;padding:24px 26px;margin-bottom:18px}
+.hero .kick{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.hero h1{font-size:clamp(34px,6vw,48px);color:#fff}.hero h1 span{color:var(--green)}
+.hero p{color:#d6d3cb;max-width:66ch;margin-top:8px;font-size:16.5px}
+.hero .cta{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--gold);color:#111;border:2px solid #111;box-shadow:0 3px 0 #000;padding:8px 15px;font-size:18px;text-decoration:none}
+.btn:hover{background:#fde047;color:#111}
+.btn.alt{background:#fff;color:#111}.btn.alt:hover{background:#fef3c7}
+
+/* At-a-glance DAIU summary strip */
+.summary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+@media(max-width:720px){.summary-strip{grid-template-columns:1fr}}
+.sum-box{background:var(--paper);border:2px solid #111;border-top:6px solid var(--c,var(--dk));padding:13px 15px}
+.sum-box .k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+.sum-box b{display:block;font:900 22px/1.1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;color:#111;margin:4px 0}
+.sum-box p{font-size:14.5px;color:#333}
+
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px}
+.toc a{background:var(--paper);border:2px solid #111;padding:5px 11px;text-decoration:none;color:#111;font:700 14px Barlow,Arial,sans-serif}
+.toc a:hover{background:#111;color:var(--cream)}
+
+section{margin-top:34px;scroll-margin-top:18px}
+section h2{font-size:30px;border-bottom:3px solid #111;padding-bottom:5px;margin-bottom:12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+section h2 small{font:600 14.5px Barlow,Arial;text-transform:none;color:var(--muted)}
+.lede{max-width:70ch;margin-bottom:14px;color:#222}
+
+/* Disclosure matrix table */
+.tbl-wrap{overflow-x:auto;background:var(--paper);border:2px solid #111}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#111;color:var(--cream);font:900 16px 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.4px}
+tr:last-child td{border-bottom:0}
+td b{color:#111}
+.lvl{display:inline-block;padding:2px 8px;border-radius:4px;border:1.5px solid #111;font:700 12.5px/1.3 Barlow,Arial,sans-serif;white-space:nowrap}
+.lvl.none{background:#dcfce7;color:#14532d;border-color:#15803d}
+.lvl.assist{background:#fef9c3;color:#713f12;border-color:#ca8a04}
+.lvl.major{background:#dbeafe;color:#1e3a8a;border-color:#1d4ed8}
+.lvl.ext{background:#ccfbf1;color:#115e59;border-color:#0f766e}
+.lvl-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;font-weight:600}
+
+/* Cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--paper);border:2px solid #111;border-top:6px solid var(--c,var(--dk));padding:15px 17px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:22px;color:var(--c,#111)}
+.card p{font-size:15.5px;color:#222}
+.card ul{margin-left:18px;font-size:15px;color:#222;display:grid;gap:5px}
+.ext-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.ext{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;background:var(--soft);border:1.5px solid #111;padding:3px 9px;text-decoration:none;color:#111;border-radius:4px}
+.ext:hover{background:var(--gold)}
+
+/* Safeguards numbered list */
+.prom-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:720px){.prom-grid{grid-template-columns:1fr}}
+.prom{background:var(--paper);border:2px solid #111;border-left:7px solid var(--c,var(--dk));padding:14px 16px}
+.prom .num{display:inline-grid;place-items:center;width:26px;height:26px;background:#111;color:var(--gold);font:900 17px 'Barlow Condensed',Arial,sans-serif;margin-right:8px;vertical-align:1px}
+.prom h3{font-size:21px;display:inline;color:#111}
+.prom p{font-size:15px;color:#222;margin-top:7px}
+.prom.wide{grid-column:1/-1}
+
+/* Student guidance highlight box */
+.stu-box{background:#fffdf5;border:3px solid #111;border-left:9px solid var(--teal);box-shadow:0 4px 0 #111;padding:18px 20px;margin-top:12px}
+.stu-box h3{font-size:24px;color:var(--teal);margin-bottom:6px}
+.stu-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:720px){.stu-cols{grid-template-columns:1fr}}
+.scol{background:#fff;border:2px solid #111;padding:13px 15px}
+.scol.good{border-top:5px solid var(--dk)}
+.scol.bad{border-top:5px solid var(--chem)}
+.scol b.hd{display:block;font:900 19px 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;margin-bottom:6px}
+.scol.good b.hd{color:var(--dk)}
+.scol.bad b.hd{color:var(--chem)}
+.scol ul{margin-left:18px;font-size:14.5px;color:#222;display:grid;gap:5px}
+
+/* Colophon box */
+.colophon{background:var(--soft);border:2px solid #111;padding:16px 18px;margin-top:26px;font-size:15px;color:#222;display:grid;gap:8px}
+.colophon h3{font-size:20px;color:#111}
+
+footer{margin-top:42px;padding-top:16px;border-top:2px solid var(--line);font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media print{header,.toc,.hero .cta{display:none!important}body{background:#fff;font-size:11pt}.hero{background:#fff;color:#111;box-shadow:none}.hero h1,.hero p{color:#111}.card,.prom,.stu-box,.sum-box,.colophon{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="/" title="Cakebread Science home"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
+  <span class="sub">AI Transparency</span>
+  <div id="cbs-account"></div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="kick">Public AI Use Disclosure · Students, Families &amp; Teachers</div>
+    <h1>How AI Is Used on <span>Cakebread Science</span></h1>
+    <p>Cakebread Science is designed, directed, and checked by a real secondary science teacher — and built with AI coding and drafting tools as an assistant. We believe students, families, and colleagues deserve a straight answer about where AI helps behind the scenes, where it is never used, and how we protect learning and privacy.</p>
+    <div class="cta">
+      <a class="btn" href="#matrix">Where AI Is Used</a>
+      <a class="btn alt" href="#safeguards">Our 5 Safeguards</a>
+      <a class="btn alt" href="#students">Guidance for Students</a>
+    </div>
+  </div>
+
+  <div class="summary-strip" aria-label="AI disclosure summary">
+    <div class="sum-box" style="--c:var(--dk)">
+      <span class="k">Direction &amp; Review</span>
+      <b>Human Teacher-Led</b>
+      <p>Curriculum, teaching sequence, and final sign-off of every lesson, question, and feature stay with a human teacher.</p>
+    </div>
+    <div class="sum-box" style="--c:var(--blue)">
+      <span class="k">Building &amp; Drafting</span>
+      <b>AI-Assisted (Verified)</b>
+      <p>AI tools help write website code, interactive labs, SVG diagrams, and draft practice items — all checked before going live.</p>
+    </div>
+    <div class="sum-box" style="--c:var(--teal)">
+      <span class="k">Student Data &amp; Marking</span>
+      <b>Zero AI Involvement</b>
+      <p>Quiz marking, progress tracking, and homework run deterministic code. No student data is sent to AI models or training.</p>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Jump to section">
+    <a href="#standards">Standards We Follow</a>
+    <a href="#matrix">Layer-by-Layer Disclosure</a>
+    <a href="#safeguards">5 Safeguards</a>
+    <a href="#students">Guidance for Students</a>
+    <a href="#colophon">Review &amp; Error Reporting</a>
+  </nav>
+
+  <section id="standards">
+    <h2>The standards we align to <small>open disclosure, UK education safety, and exam integrity</small></h2>
+    <p class="lede">Rather than inventing a vague disclaimer or burying AI mentions in small print, this page follows three established, practical frameworks suited to a teacher-built UK/IGCSE science site:</p>
+    <div class="grid3">
+      <div class="card" style="--c:var(--blue)">
+        <h3>DAIU (Disclose AI Usage)</h3>
+        <p>An open, voluntary transparency standard designed for websites and creators. Instead of a misleading all-or-nothing label, DAIU separates <b>who originates and directs the work</b> from <b>how much AI helped</b> (<i>None, Assist, Remix, Major,</i> or <i>Full</i>) — clearly shown by section.</p>
+        <div class="ext-row"><a class="ext" href="https://daiu.org/" target="_blank" rel="noopener">daiu.org ↗</a></div>
+      </div>
+
+      <div class="card" style="--c:var(--dk)">
+        <h3>UK DfE Product Safety Standards (2026)</h3>
+        <p>The UK Department for Education's formal safety standards for generative AI in schools. Key pillars include <b>human-in-the-loop teacher review</b>, <b>UK GDPR &amp; zero pupil data used for AI training</b>, <b>copyright respect</b>, and child-safety rules against <b>cognitive offloading</b> and simulated AI companions.</p>
+        <div class="ext-row"><a class="ext" href="https://www.gov.uk/government/publications/generative-ai-product-safety-expectations" target="_blank" rel="noopener">DfE Safety Standards ↗</a></div>
+      </div>
+
+      <div class="card" style="--c:var(--phys)">
+        <h3>JCQ &amp; AI Assessment Scale</h3>
+        <p>The Joint Council for Qualifications (JCQ) sets clear academic-integrity rules for GCSE and International GCSE learners, while the <b>AI Assessment Scale (AIAS)</b> gives teachers and students plain vocabulary for when AI helps revision versus when work must be 100% your own.</p>
+        <div class="ext-row">
+          <a class="ext" href="https://www.jcq.org.uk/exams-office/malpractice/artificial-intelligence/" target="_blank" rel="noopener">JCQ AI Guidance ↗</a>
+          <a class="ext" href="https://aiassessmentscale.com/" target="_blank" rel="noopener">AI Assessment Scale ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="matrix">
+    <h2>Exactly where AI is — and isn't — used <small>honest layer-by-layer breakdown</small></h2>
+    <p class="lede">Every part of Cakebread Science uses AI differently. Here is the full picture across all six layers of the site, using DAIU involvement levels:</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Part of the site</th>
+            <th>AI involvement (DAIU)</th>
+            <th>What AI helps with</th>
+            <th>Human control &amp; checks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Curriculum, spec order &amp; teaching approach</b></td>
+            <td><span class="lvl none">None</span><span class="lvl-sub">Human-Led</span></td>
+            <td>Nothing.</td>
+            <td>Chosen by the teacher around Edexcel International GCSE Science (Double &amp; Single Award), classroom pacing, and evidence from <a href="/research/">cognitive science</a>.</td>
+          </tr>
+          <tr>
+            <td><b>Website code, interactive labs, diagrams &amp; Breadventure Land</b></td>
+            <td><span class="lvl major">Major Assist</span><span class="lvl-sub">Human-Directed</span></td>
+            <td>Writing HTML, CSS, and JavaScript for the site, interactive science simulations, procedural SVG diagrams, pixel-art assets, and automated test scripts.</td>
+            <td>Every feature is specified by the teacher, tested on a private staging preview, checked for links and bugs, and approved before release.</td>
+          </tr>
+          <tr>
+            <td><b>Class Slides, Revision Notes, Worksheets &amp; Booklets</b></td>
+            <td><span class="lvl assist">Assist</span><span class="lvl-sub">Human-Verified</span></td>
+            <td>Adapting teacher classroom slide decks into web-friendly Revision Notes, formatting photocopy-ready greyscale worksheets, and checking visual clarity.</td>
+            <td>Lessons start from teacher-authored classroom decks. Unchecked draft lessons stay hidden from live students until reviewed slide-by-slide and signed off.</td>
+          </tr>
+          <tr>
+            <td><b>Practice Questions, Flashcards &amp; Exam Bank</b></td>
+            <td><span class="lvl assist">Assist</span><span class="lvl-sub">Human-Verified</span></td>
+            <td>Drafting original multiple-choice distractors targeting common misconceptions, numeric calculation generators, and mark-scheme explanations.</td>
+            <td>100% original questions (zero copyrighted exam board past papers reproduced). Automated bank checks plus teacher scientific review.</td>
+          </tr>
+          <tr>
+            <td><b>Student accounts, marking, homework &amp; Spec Trackers</b></td>
+            <td><span class="lvl none">None</span><span class="lvl-sub">Deterministic Code</span></td>
+            <td>Nothing. No AI marks your work, reads your profile, or decides your progress.</td>
+            <td>Scoring, 2-day securing, flashcard spacing, and homework checks run plain deterministic code in your browser and Firebase. Zero student data goes to AI.</td>
+          </tr>
+          <tr>
+            <td><b>IGCSE AI Tutor link</b></td>
+            <td><span class="lvl ext">External AI Tool</span><span class="lvl-sub">Clearly Labelled</span></td>
+            <td>Opens a teacher-curated <b>Google NotebookLM</b> workspace loaded with our Edexcel IGCSE Science notes so students can ask clarifying questions.</td>
+            <td>Clearly signposted as an external AI tool (never disguised as a human or built-in companion). Separate Google service; optional to use.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="safeguards">
+    <h2>Our 5 concrete safeguards <small>aligned with DfE 2026 child-safety &amp; privacy expectations</small></h2>
+    <div class="prom-grid">
+      <div class="prom" style="--c:var(--dk)">
+        <span class="num">1</span><h3>A human teacher stays in the loop</h3>
+        <p>Nothing generated by AI is published automatically to students. Every lesson, worksheet, interactive, and question batch is built on a separate staging preview, run through automated checks, and reviewed by a teacher before going live.</p>
+      </div>
+      <div class="prom" style="--c:var(--blue)">
+        <span class="num">2</span><h3>Zero student data is sent to AI</h3>
+        <p>Your Google sign-in, Year group, homework completion, quiz scores, and Spec Tracker progress live strictly in our Firebase database. We never feed student names, emails, or student answers into AI models or AI training datasets.</p>
+      </div>
+      <div class="prom" style="--c:var(--phys)">
+        <span class="num">3</span><h3>Designed against cognitive offloading</h3>
+        <p>Students learn by retrieving ideas themselves, not by watching an AI write the answer. Cakebread Science deliberately uses active recall, attempt-first worksheets, and 2-different-days securing so <i>your</i> brain does the thinking.</p>
+      </div>
+      <div class="prom" style="--c:var(--teal)">
+        <span class="num">4</span><h3>No simulated AI companions</h3>
+        <p>Professor Cakebread is a scripted pixel mascot, never an AI chatbot pretending to be a friend or counsellor. When an external AI tool is offered (the NotebookLM tutor), it is clearly labelled as an AI tool in a separate tab.</p>
+      </div>
+      <div class="prom wide" style="--c:var(--chem)">
+        <span class="num">5</span><h3>Original questions &amp; fast, open error fixing</h3>
+        <p>We respect intellectual property and never copy copyrighted exam-board past papers onto the site. We also accept full human responsibility for accuracy: AI tools (and humans) can occasionally make mistakes in science wording, units, or diagrams, so every error spotted by a student, parent, or teacher is logged and fixed directly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="students">
+    <h2>How students should use AI for science revision <small>plain-English JCQ &amp; learning advice</small></h2>
+    <p class="lede">AI tools — including our external <b>IGCSE AI Tutor</b> on NotebookLM — can be genuinely useful when you are stuck at home, or they can quietly sabotage your exam preparation if they do the thinking for you.</p>
+    <div class="stu-box">
+      <h3>Smart revision vs. shortcuts that backfire</h3>
+      <div class="stu-cols">
+        <div class="scol good">
+          <b class="hd">✓ Helpful ways to use AI</b>
+          <ul>
+            <li>Ask it to explain a tricky concept in simpler words or give a fresh analogy when a note isn't clicking.</li>
+            <li>Ask it to quiz you on key definitions or ask for a <b>hint</b> (not the full answer) on a calculation step.</li>
+            <li>Compare your own written 4–6 mark answer against examiner key words to spot what you missed.</li>
+            <li>Double-check anything surprising against your <a href="/lessons/">Revision Notes</a> or ask your teacher.</li>
+          </ul>
+        </div>
+        <div class="scol bad">
+          <b class="hd">✗ What to avoid (and exam rules)</b>
+          <ul>
+            <li><b>Never copy AI text into homework or assessed work:</b> under JCQ rules, submitting unacknowledged AI work as your own counts as malpractice.</li>
+            <li>Don't just read neat AI summaries and assume you know the topic — exams test cold recall without prompts.</li>
+            <li>Never treat an AI answer as automatically right: AI can invent plausible-sounding science errors ("hallucinations").</li>
+            <li>Never type personal or private details about yourself or classmates into any public AI chatbot.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="colophon">
+    <div class="colophon">
+      <h3>Colophon, updates &amp; flagging an error</h3>
+      <p><b>Last reviewed:</b> December 2026. We review and update this disclosure whenever our use of AI tools changes materially (for example, if we add a new AI-assisted workflow or external tool).</p>
+      <p><b>Spotted a mistake?</b> If any explanation, calculation, flashcard, or diagram on Cakebread Science looks wrong or unclear, tell your science teacher in class or let us know via school email. A human teacher checks every report and fixes the source directly.</p>
+      <p><b>Related pages:</b> <a href="/research/">The Research &amp; Design Behind Cakebread Science</a> · <a href="/how-to-use/">Student Guide</a> · <a href="/how-to-use/science-of-learning.html">Science of Learning (Student Version)</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Cakebread Science · Edexcel International GCSE Double &amp; Single Award</span>
+    <span><a href="/research/">Research &amp; Design</a> · <a href="/how-to-use/">Student Guide</a> · <a href="/">Home</a></span>
+  </footer>
+</main>
+
+<script src="/js/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="/js/admin-config.js"></script>
+<script src="/js/account.js"></script>
+</body>
+</html>
