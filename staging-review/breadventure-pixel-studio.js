@@ -218,72 +218,49 @@ window.BV_STUDIO = (() => {
       }
     ],
 
-    /* Lord Rote: COMPLETELY REBUILT to match the tall, slender, austere grey-robed academic with narrow specs, ledger & red quill! */
+    /* Lord Rote: User liked V2! Fixed "red cane" -> clear feathered quill OR clean ledger-only */
     lord_rote: [
       {
-        label: 'V1 · Tall Austere Scholar',
+        label: 'V2a · Ledger & Small Red Quill (No Cane!)',
         src: () => char42([
-          layer(a => { // tall slender sweeping charcoal-grey academic robe (taller & leaner silhouette!)
-            a.r(14, 16, 12, 24, '#334155').r(12, 26, 16, 14, '#1e293b');
-            a.r(11, 17, 3, 10, '#334155').r(26, 17, 3, 10, '#334155');
-            a.r(11, 11, 3, 7, '#1e293b').r(26, 11, 3, 7, '#1e293b'); // tall crisp collar wings
-            a.r(18, 17, 4, 22, '#0f172a').d('#94a3b8', [19, 19], [20, 19], [19, 24], [20, 24], [19, 29], [20, 29]);
-          }),
-          layer(a => { // gaunt pale face + sleek parted grey hair + narrow glinting silver spectacles
-            a.r(14, 3, 12, 13, '#e2e8f0').cut([14, 3], [25, 3], [14, 15], [25, 15]);
-            a.r(14, 1, 12, 4, '#475569').r(13, 3, 2, 5, '#475569').r(25, 3, 2, 5, '#475569');
-            a.d('#94a3b8', [17, 2], [20, 2], [22, 2]);
-            // narrow rectangular spectacles + cold eyes + thin stern frown
-            a.dr(15, 7, 4, 3, '#cbd5e1').dr(21, 7, 4, 3, '#cbd5e1');
-            a.d(INKC, [15, 7], [18, 7], [19, 8], [20, 8], [21, 7], [24, 7], [17, 8], [22, 8]);
-            a.d('#ffffff', [16, 8], [23, 8]); // cold glass glare
-            a.d(INKC, [17, 13], [18, 12], [19, 12], [20, 12], [21, 12], [22, 13]); // stern frown
-          }),
-          layer(a => { // iron-bound grey ledger + crimson marking quill
-            a.r(27, 20, 8, 11, '#475569').dr(28, 22, 6, 7, '#cbd5e1').r(27, 20, 2, 11, '#1e293b');
-            a.d('#dc2626', [30, 24], [32, 24], [31, 25], [30, 26], [32, 26]);
-            a.line(5, 8, 10, 26, '#b91c1c', 2).line(4, 10, 8, 16, '#ef4444', 2).d('#ffffff', [10, 26]);
-          })
-        ])
-      },
-      {
-        label: 'V2 · Crimson-Trimmed Headmaster',
-        src: () => char42([
-          layer(a => { // tailored slate greatcoat with crimson lining & silver clasp
+          layer(a => {
             a.r(13, 16, 14, 24, '#3f3f46').r(11, 25, 18, 15, '#27272a');
             a.r(17, 17, 6, 18, '#18181b').d('#b91c1c', [16, 18], [16, 22], [16, 26], [23, 18], [23, 22], [23, 26]);
             a.r(11, 10, 3, 8, '#27272a').r(26, 10, 3, 8, '#27272a');
-            a.d('#e4e4e7', [19, 18], [20, 18]); // silver throat pin
+            a.d('#e4e4e7', [19, 18], [20, 18]);
           }),
           layer(a => {
             a.r(14, 3, 12, 13, '#e5e7eb').cut([14, 3], [25, 3], [14, 15], [25, 15]);
-            a.r(13, 0, 14, 4, '#334155').d('#cbd5e1', [15, 2], [24, 2]); // silver temples
+            a.r(13, 0, 14, 4, '#334155').d('#cbd5e1', [15, 2], [24, 2]);
             a.dr(15, 7, 4, 2, '#f8fafc').dr(21, 7, 4, 2, '#f8fafc');
             a.d(INKC, [17, 8], [22, 8], [15, 6], [16, 6], [17, 7], [22, 7], [23, 6], [24, 6]);
             a.d(INKC, [18, 13], [19, 13], [20, 13], [21, 13]);
           }),
-          layer(a => { // holding heavy chained ledger & glowing red-ink quill
+          layer(a => { // heavy ledger on left + clearly curved red feather quill on right!
             a.r(4, 20, 8, 11, '#334155').dr(5, 22, 6, 7, '#e2e8f0').d('#dc2626', [7, 25], [8, 25]);
-            a.line(31, 9, 28, 27, '#dc2626', 2).spark(31, 8, '#f87171');
+            a.e(32, 18, 3, 5, '#dc2626').cutR(29, 20, 3, 4).line(29, 25, 32, 15, '#f87171', 1).d('#ffffff', [28, 26]);
           })
         ])
       },
       {
-        label: 'V3 · Cloaked High Examiner',
+        label: 'V2b · Pure Ledger & Clasped Hand (No Quill)',
         src: () => char42([
           layer(a => {
-            a.tri(19.5, 14, 26, 12, '#1e293b').r(14, 16, 12, 24, '#334155');
-            a.r(10, 12, 4, 12, '#0f172a').r(26, 12, 4, 12, '#0f172a');
-            a.d('#dc2626', [19, 18], [20, 18], [19, 22], [20, 22], [19, 26], [20, 26], [19, 30], [20, 30]);
+            a.r(13, 16, 14, 24, '#3f3f46').r(11, 25, 18, 15, '#27272a');
+            a.r(17, 17, 6, 18, '#18181b').d('#b91c1c', [16, 18], [16, 22], [16, 26], [23, 18], [23, 22], [23, 26]);
+            a.r(11, 10, 3, 8, '#27272a').r(26, 10, 3, 8, '#27272a');
+            a.r(27, 20, 3, 7, '#3f3f46').r(27, 27, 3, 2, '#e5e7eb'); // neat resting hand
+            a.d('#e4e4e7', [19, 18], [20, 18]);
           }),
           layer(a => {
-            a.r(14, 3, 12, 13, '#d4d4d8').cut([14, 3], [25, 3], [14, 15], [25, 15]);
-            a.r(14, 1, 12, 3, '#1e293b');
-            a.dr(15, 8, 4, 2, '#e2e8f0').dr(21, 8, 4, 2, '#e2e8f0').d('#dc2626', [17, 8], [22, 8]);
+            a.r(14, 3, 12, 13, '#e5e7eb').cut([14, 3], [25, 3], [14, 15], [25, 15]);
+            a.r(13, 0, 14, 4, '#334155').d('#cbd5e1', [15, 2], [24, 2]);
+            a.dr(15, 7, 4, 2, '#f8fafc').dr(21, 7, 4, 2, '#f8fafc');
+            a.d(INKC, [17, 8], [22, 8], [15, 6], [16, 6], [17, 7], [22, 7], [23, 6], [24, 6]);
             a.d(INKC, [18, 13], [19, 13], [20, 13], [21, 13]);
           }),
-          layer(a => { // tall iron ruler-staff with red banneret
-            a.r(31, 4, 2, 36, '#64748b').r(33, 6, 5, 7, '#b91c1c').d('#f8fafc', [35, 9]);
+          layer(a => {
+            a.r(4, 20, 8, 11, '#334155').dr(5, 22, 6, 7, '#e2e8f0').d('#dc2626', [7, 25], [8, 25]);
           })
         ])
       }
@@ -329,20 +306,19 @@ window.BV_STUDIO = (() => {
       }
     ],
 
-    /* Baron Von Beaker: 3 BRAND-NEW pixel art concepts! */
+    /* Baron Von Beaker: 3 refined takes built directly off V1 (tall conical flask head)! */
     baron_beaker: [
       {
-        label: 'V1 · Tall Alchemist (Conical Head)',
+        label: 'V1a · Emerald Coat + Violet Conical Flask',
         src: () => char42([
           ...baseHuman('#e0f2fe', '#1f2937'),
-          layer(a => { // grand emerald-and-gold Victorian lab tailcoat
+          layer(a => {
             a.r(12, 19, 16, 19, '#0f766e').r(10, 20, 3, 8, '#115e59').r(27, 20, 3, 8, '#115e59');
-            a.r(17, 19, 6, 14, '#fef3c7').r(18, 20, 4, 2, '#dc2626'); // red bow-tie!
+            a.r(17, 19, 6, 14, '#fef3c7').r(18, 20, 4, 2, '#dc2626');
             a.d('#facc15', [14, 21], [25, 21], [19, 25], [19, 29]);
           }),
-          layer(a => { // sleek crystal conical flask head with bubbling violet reagent + monocle
-            a.r(17, -2, 6, 5, '#bae6fd').tri(19.5, 2, 16, 8, '#e0f2fe');
-            a.tri(19.5, 9, 9, 7, '#a855f7');
+          layer(a => {
+            a.r(17, -2, 6, 5, '#bae6fd').tri(19.5, 2, 16, 8, '#e0f2fe').tri(19.5, 9, 9, 7, '#a855f7');
             a.d('#ffffff', [16, 7], [15, 10]).e(23, 11, 2.5, 2.5, '#facc15').d(INKC, [17, 11], [23, 11]);
             a.r(13, 15, 14, 2, '#f8fafc').f('#f8fafc', [12, 14], [27, 14]);
             a.spark(20, -6, '#e879f9').spark(16, -4, '#67e8f9');
@@ -350,35 +326,34 @@ window.BV_STUDIO = (() => {
         ])
       },
       {
-        label: 'V2 · Round-Bottom Professor',
+        label: 'V1b · White Lab Coat + Amber Conical Flask',
         src: () => char42([
           ...baseHuman('#e0f2fe', '#451a03'),
-          layer(a => { // classic white lab coat + dark burgundy waistcoat
+          layer(a => {
             a.r(12, 19, 16, 19, '#f8fafc').r(10, 20, 3, 8, '#e2e8f0').r(27, 20, 3, 8, '#e2e8f0');
-            a.r(16, 20, 8, 13, '#7f1d1d').d('#facc15', [19, 23], [20, 23], [19, 27], [20, 27]);
+            a.r(16, 20, 8, 13, '#7f1d1d').r(18, 20, 4, 2, '#facc15').d('#facc15', [19, 24], [19, 28]);
           }),
-          layer(a => { // round boiling-flask head with bubbling emerald green fluid + cork hat!
-            a.r(17, 0, 6, 5, '#92400e'); // cork stopper!
-            a.e(19.5, 11, 7.5, 7, '#bae6fd').e(19.5, 13, 6.5, 4.5, '#22c55e');
-            a.d('#ffffff', [14, 8], [15, 7]).dr(16, 9, 2, 3, INKC).dr(22, 9, 2, 3, INKC);
-            a.r(14, 14, 12, 2, '#f8fafc');
-            a.spark(20, -3, '#a3e635').spark(25, -1, '#ffffff');
+          layer(a => {
+            a.r(17, -2, 6, 5, '#bae6fd').tri(19.5, 2, 16, 8, '#e0f2fe').tri(19.5, 9, 9, 7, '#f59e0b');
+            a.d('#ffffff', [16, 7], [15, 10]).e(23, 11, 2.5, 2.5, '#67e8f9').d(INKC, [17, 11], [23, 11]);
+            a.r(13, 15, 14, 2, '#f8fafc').f('#f8fafc', [12, 14], [27, 14]);
+            a.spark(20, -6, '#fde047').spark(24, -4, '#f97316');
           })
         ])
       },
       {
-        label: 'V3 · Copper Condenser Baron',
+        label: 'V1c · Burgundy Tailcoat + Blue CuSO₄ Flask',
         src: () => char42([
           ...baseHuman('#e0f2fe', '#1e293b'),
-          layer(a => { // navy-and-copper steampunk chemist coat + brass belt
-            a.r(12, 19, 16, 19, '#1e3a8a').r(10, 20, 3, 8, '#1d4ed8').r(27, 20, 3, 8, '#1d4ed8');
-            a.r(12, 18, 16, 3, '#d97706').r(13, 28, 14, 2, '#f59e0b');
+          layer(a => {
+            a.r(12, 19, 16, 19, '#881337').r(10, 20, 3, 8, '#9f1239').r(27, 20, 3, 8, '#9f1239');
+            a.r(17, 19, 6, 14, '#fffbeb').r(18, 20, 4, 2, '#0284c7').d('#facc15', [19, 25], [19, 29]);
           }),
-          layer(a => { // tall glass beaker cylinder head with copper coil hat!
-            a.r(14, 3, 12, 15, '#bae6fd').r(15, 9, 10, 8, '#38bdf8');
-            a.r(13, 0, 14, 3, '#d97706').line(26, 2, 32, 8, '#f59e0b', 2).line(32, 8, 29, 14, '#d97706', 2);
-            a.dr(16, 8, 2, 3, INKC).dr(22, 8, 2, 3, INKC).r(14, 13, 12, 2, '#e2e8f0');
-            a.spark(32, 16, '#67e8f9');
+          layer(a => {
+            a.r(17, -2, 6, 5, '#bae6fd').tri(19.5, 2, 16, 8, '#e0f2fe').tri(19.5, 9, 9, 7, '#0ea5e9');
+            a.d('#ffffff', [16, 7], [15, 10]).e(23, 11, 2.5, 2.5, '#facc15').d(INKC, [17, 11], [23, 11]);
+            a.r(13, 15, 14, 2, '#f8fafc').f('#f8fafc', [12, 14], [27, 14]);
+            a.spark(20, -6, '#67e8f9').spark(15, -3, '#38bdf8');
           })
         ])
       }
@@ -477,13 +452,16 @@ window.BV_STUDIO = (() => {
         layer(a => { a.r(4, 18, 6, 12, '#475569').r(6, 15, 2, 5, '#cbd5e1').d('#4ade80', [6, 26]); }) // field microscope!
       ])
     }],
-    chem_tessa: [{
-      label: 'Periodic League · Tessa Titration',
+    chem_chroma: [{
+      label: 'Periodic League · Chroma (Chromatographer)',
       src: () => char42([
-        ...baseHuman('#e0ac69', '#7c3aed'),
-        layer(a => { a.r(13, 19, 14, 18, '#f8fafc').r(15, 20, 10, 15, '#ec4899').r(15, 28, 10, 7, '#a855f7'); }), // phenolphthalein pink-to-purple apron!
-        layer(a => { eyesNormal(a, '#a21caf', true); a.r(12, 3, 16, 5, '#4c1d95').r(26, 5, 4, 9, '#4c1d95'); }), // purple ponytail
-        layer(a => { a.r(30, 6, 2, 28, '#bae6fd').d('#ec4899', [31, 35], [31, 37]); }) // giant glass burette!
+        ...baseHuman('#e0ac69', '#0f766e'),
+        layer(a => { // crisp white lab coat with separating paper-chromatography ink bands!
+          a.r(13, 19, 14, 18, '#f8fafc').r(10, 20, 3, 8, '#e2e8f0').r(27, 20, 3, 8, '#e2e8f0');
+          a.dr(15, 22, 10, 2, '#ec4899').dr(15, 26, 10, 2, '#facc15').dr(15, 30, 10, 2, '#38bdf8');
+        }),
+        layer(a => { eyesNormal(a, '#0f766e', true); a.r(12, 3, 16, 5, '#1e293b').r(26, 5, 4, 9, '#1e293b'); }),
+        layer(a => { a.r(30, 14, 5, 16, '#fffbeb').d('#ef4444', [32, 17]).d('#22c55e', [32, 21]).d('#3b82f6', [32, 25]); }) // chromatography strip!
       ])
     }],
     chem_salty: [{
@@ -594,53 +572,41 @@ window.BV_STUDIO = (() => {
       src: () => art48([layer(a => { a.e(15, 16, 7, 7, '#ef4444').e(32, 15, 7, 7, '#3b82f6').e(24, 24, 9, 8, '#facc15'); a.e(13, 31, 7, 6, '#a855f7').e(34, 30, 7, 6, '#22c55e').e(24, 35, 7, 6, '#f97316'); a.e(20, 22, 3.2, 3.2, '#ffffff').e(28, 23, 2.5, 2.5, '#ffffff').d(INKC, [20, 22], [28, 23]); a.d(INKC, [21, 28], [23, 27], [25, 28], [27, 27]); a.spark(8, 10, '#f472b6').spark(41, 12, '#a3e635'); })])
     }],
 
-    /* 12 BRAND-NEW ORIGINAL MONSTERS & BOSSES! */
-    new_kettle: [{
-      label: 'NEW Boss · Enzyme Denaturer',
-      src: () => art48([layer(a => { a.e(24, 28, 13, 12, '#dc2626').r(17, 12, 14, 6, '#94a3b8').line(36, 22, 43, 14, '#cbd5e1', 4); a.r(7, 20, 5, 12, '#475569'); a.dr(17, 25, 4, 4, '#facc15').dr(27, 25, 4, 4, '#facc15').d(INKC, [19, 26], [28, 26]); a.dr(19, 33, 10, 3, '#f97316'); a.e(42, 8, 5, 4, '#f1f5f9').spark(42, 4, '#ffffff'); })])
+    /* 6 BRAND-NEW DOUBLE-AWARD ORIGINAL MONSTERS & BOSSES! */
+    new_chameleon: [{
+      label: 'NEW · Chromatography Chameleon',
+      src: () => art48([layer(a => { a.e(25, 26, 13, 9, '#22c55e').e(14, 24, 6, 5, '#38bdf8').r(22, 19, 5, 14, '#facc15').r(28, 19, 5, 14, '#ec4899'); a.line(37, 28, 43, 22, '#a855f7', 3).line(43, 22, 39, 17, '#a855f7', 3); a.e(13, 23, 3, 3, '#ffffff').d(INKC, [12, 23]); a.r(15, 34, 4, 6, '#16a34a').r(29, 34, 4, 6, '#db2777'); a.spark(9, 16, '#facc15'); })])
     }],
-    new_titration: [{
-      label: 'NEW Boss · Titration Endpointer',
-      src: () => art48([layer(a => { a.r(20, 4, 8, 8, '#bae6fd').tri(24, 11, 28, 15, '#e0f2fe').tri(24, 20, 19, 13, '#ec4899'); a.dr(18, 25, 4, 4, '#ffffff').dr(26, 25, 4, 4, '#ffffff').d(INKC, [19, 26], [27, 26]); a.e(24, 16, 3, 3, '#f472b6').spark(10, 14, '#ec4899').spark(38, 14, '#a855f7'); })])
+    new_noblegas: [{
+      label: 'NEW · The Noble Gas Snob',
+      src: () => art48([layer(a => { a.e(24, 24, 17, 17, '#c4b5fd').cutR(10, 10, 28, 28); }), layer(a => { a.e(24, 24, 11, 11, '#a78bfa').e(24, 21, 7, 5, '#ede9fe'); a.dr(18, 21, 3, 2, INKC).e(29, 22, 3, 3, '#facc15').d(INKC, [29, 22]); a.d(INKC, [21, 28], [23, 27], [25, 27], [27, 28]); a.r(19, 5, 10, 8, '#1e293b').r(16, 12, 16, 2, '#1e293b'); })])
     }],
-    new_mammoth: [{
-      label: 'NEW Boss · Static Woolly Mammoth',
-      src: () => art48([layer(a => { a.e(25, 25, 14, 12, '#7c3aed').e(14, 21, 9, 9, '#8b5cf6'); a.r(15, 34, 6, 10, '#5b21b6').r(29, 34, 6, 10, '#5b21b6'); a.line(9, 25, 5, 36, '#a78bfa', 4); a.line(9, 29, 4, 24, '#fef3c7', 3); a.dr(12, 18, 3, 3, '#67e8f9').d(INKC, [12, 19]); a.spark(14, 9, '#67e8f9').spark(26, 10, '#38bdf8').spark(37, 15, '#ffffff'); })])
+    new_convection: [{
+      label: 'NEW · Convection Gremlin',
+      src: () => art48([layer(a => { a.e(24, 16, 12, 9, '#f97316').e(24, 34, 12, 8, '#38bdf8'); a.line(12, 26, 12, 16, '#ef4444', 3).line(36, 18, 36, 32, '#0284c7', 3); a.dr(19, 14, 3, 3, '#fef08a').dr(26, 14, 3, 3, '#fef08a').d(INKC, [20, 15], [27, 15]); a.spark(12, 11, '#facc15').spark(36, 38, '#67e8f9'); })])
     }],
-    new_parallax: [{
-      label: 'NEW Mob · Parallax Phantom',
-      src: () => art48([layer(a => { a.e(17, 24, 9, 11, '#38bdf8').e(31, 24, 9, 11, '#ec4899'); a.e(24, 24, 8, 10, '#ffffff'); a.dr(20, 21, 3, 3, INKC).dr(26, 21, 3, 3, INKC); a.spark(10, 12, '#67e8f9').spark(38, 12, '#f472b6'); })])
+    new_crudeslime: [{
+      label: 'NEW · Fractional Crude Slime',
+      src: () => art48([layer(a => { a.e(24, 30, 16, 11, '#1e293b').e(24, 26, 12, 8, '#334155').d('#a855f7', [16, 23], [17, 23]).d('#38bdf8', [20, 21], [21, 21]).d('#facc15', [28, 22], [29, 22]); a.dr(17, 26, 4, 4, '#facc15').dr(27, 26, 4, 4, '#facc15').d(INKC, [19, 27], [28, 27]); a.e(10, 14, 4, 4, '#f97316').e(38, 15, 4, 4, '#22c55e'); })])
     }],
-    new_sublimator: [{
-      label: 'NEW Mob · Sublimator Wisp',
-      src: () => art48([layer(a => { a.r(15, 22, 18, 16, '#e0f2fe').r(17, 24, 14, 12, '#bae6fd'); a.e(24, 14, 12, 8, '#f8fafc').e(14, 11, 6, 5, '#e0f2fe').e(34, 12, 6, 5, '#e0f2fe'); a.dr(19, 27, 3, 3, '#0284c7').dr(27, 27, 3, 3, '#0284c7'); a.spark(24, 4, '#67e8f9'); })])
+    new_echobat: [{
+      label: 'NEW · Echo-Chamber Bat',
+      src: () => art48([layer(a => { a.tri(10, 16, 14, 9, '#4c1d95').tri(38, 16, 14, 9, '#4c1d95'); a.e(24, 23, 8, 9, '#6d28d9').tri(20, 10, 6, 2.5, '#5b21b6').tri(28, 10, 6, 2.5, '#5b21b6'); a.dr(20, 20, 3, 3, '#fef08a').dr(26, 20, 3, 3, '#fef08a'); a.line(18, 36, 30, 36, '#38bdf8', 2).line(14, 41, 34, 41, '#67e8f9', 2); })])
     }],
-    new_redpen: [{
-      label: 'NEW Mob · Red-Pen Specter',
-      src: () => art48([layer(a => { a.tri(24, 6, 36, 12, '#1e293b').line(10, 36, 38, 8, '#dc2626', 5).tri(39, 5, 6, 3, '#f8fafc'); a.dr(19, 16, 3, 3, '#ef4444').dr(26, 16, 3, 3, '#ef4444'); a.spark(39, 5, '#ef4444'); })])
-    }],
-    new_turnip: [{
-      label: 'NEW Mob · Turgid Turnip Brute',
-      src: () => art48([layer(a => { a.tri(24, 4, 10, 9, '#22c55e'); a.e(24, 28, 15, 13, '#a855f7').e(24, 33, 13, 8, '#fef3c7'); a.r(6, 24, 6, 10, '#c084fc').r(36, 24, 6, 10, '#c084fc'); a.dr(18, 24, 4, 3, '#ffffff').dr(26, 24, 4, 3, '#ffffff').d(INKC, [19, 25], [27, 25]); a.dr(20, 31, 8, 2, INKC); })])
-    }],
-    new_bellgolem: [{
-      label: 'NEW Boss · Resonance Bell-Golem',
-      src: () => art48([layer(a => { a.e(24, 16, 11, 10, '#f59e0b').r(13, 18, 22, 16, '#d97706').r(9, 32, 30, 5, '#facc15'); a.e(24, 39, 5, 5, '#78350f'); a.dr(18, 21, 4, 4, '#38bdf8').dr(26, 21, 4, 4, '#38bdf8'); a.spark(6, 22, '#67e8f9').spark(42, 22, '#67e8f9'); })])
+    new_showpigeon: [{
+      label: 'NEW · Selective-Breeding Pigeon',
+      src: () => art48([layer(a => { a.e(33, 22, 11, 13, '#cbd5e1').e(22, 28, 11, 10, '#94a3b8').e(17, 16, 7, 6, '#e2e8f0'); a.e(18, 8, 7, 5, '#f8fafc').r(12, 19, 11, 5, '#22c55e'); a.r(8, 15, 5, 3, '#f59e0b').dr(14, 14, 2, 2, INKC); a.line(19, 38, 17, 43, '#f97316', 2).line(26, 38, 28, 43, '#f97316', 2); })])
     }],
     new_catalyst: [{
-      label: 'NEW Mob · Catalyst Gremlin',
+      label: 'Locked In · Catalyst Gremlin',
       src: () => art48([layer(a => { a.tri(13, 10, 10, 4, '#22c55e').tri(35, 10, 10, 4, '#22c55e'); a.e(24, 25, 11, 10, '#16a34a').e(24, 27, 7, 5, '#a3e635'); a.dr(18, 21, 4, 4, '#facc15').dr(26, 21, 4, 4, '#facc15').d(INKC, [19, 22], [27, 22]); a.line(35, 22, 43, 14, '#facc15', 3).spark(43, 13, '#ffffff'); })])
     }],
     new_halflifehound: [{
-      label: 'NEW Mob · Half-Life Hound',
+      label: 'Locked In · Half-Life Hound',
       src: () => art48([layer(a => { a.r(10, 20, 14, 12, '#475569').r(24, 20, 14, 12, '#84cc16'); a.e(12, 16, 6, 6, '#334155').e(36, 16, 6, 6, '#a3e635'); a.r(11, 32, 4, 9, '#334155').r(33, 32, 4, 9, '#65a30d'); a.dr(10, 15, 2, 2, '#facc15').dr(36, 15, 2, 2, '#ffffff'); a.spark(24, 14, '#a3e635'); })])
     }],
-    new_crow: [{
-      label: 'NEW Mob · Gravity-Flipped Crow',
-      src: () => art48([layer(a => { a.e(24, 28, 10, 9, '#1e293b').tri(10, 20, 14, 8, '#334155').tri(38, 20, 14, 8, '#334155'); a.e(24, 38, 5, 4, '#dc2626'); a.dr(20, 27, 3, 3, '#facc15').dr(26, 27, 3, 3, '#facc15'); a.tri(24, 31, 5, 2, '#f59e0b'); a.line(21, 18, 21, 10, '#f59e0b', 2).line(27, 18, 27, 10, '#f59e0b', 2); })])
-    }],
     new_equation: [{
-      label: 'NEW Boss · Unbalanced Equation',
+      label: 'Unbalanced Equation',
       src: () => art48([layer(a => { a.r(22, 12, 4, 28, '#64748b').r(14, 38, 20, 5, '#475569'); a.line(7, 22, 41, 12, '#f59e0b', 3); a.e(10, 31, 6, 4, '#dc2626').e(38, 20, 6, 4, '#38bdf8'); a.dr(20, 14, 3, 3, '#facc15').dr(25, 14, 3, 3, '#facc15'); a.spark(10, 25, '#f87171').spark(38, 14, '#67e8f9'); })])
     }]
   };
@@ -653,22 +619,7 @@ window.BV_STUDIO = (() => {
     }],
     gh_phys_rainbow: [
       {
-        label: 'V1 · Prism Observatory + Rainbow Arc',
-        src: () => art48([
-          layer(a => { // vibrant refracted rainbow beaming across the sky behind the prism roof!
-            a.line(24, 12, 46, 5, '#ef4444', 2).line(24, 13, 46, 8, '#f97316', 2).line(24, 14, 46, 11, '#facc15', 2);
-            a.line(24, 15, 46, 14, '#22c55e', 2).line(24, 16, 46, 17, '#38bdf8', 2).line(24, 17, 46, 20, '#a855f7', 2);
-            a.line(2, 15, 20, 14, '#ffffff', 2); // incoming white light beam!
-          }),
-          layer(a => {
-            a.tri(24, 5, 16, 12, '#bae6fd').d('#ffffff', [23, 11], [24, 11]);
-            a.r(11, 21, 26, 21, '#1e3a8a').r(14, 25, 8, 8, '#67e8f9').r(26, 25, 8, 8, '#facc15');
-            a.r(20, 33, 8, 9, '#0f172a').d('#facc15', [26, 37]);
-          })
-        ])
-      },
-      {
-        label: 'V2 · Rainbow Bridge & Pendulum Spire',
+        label: 'Locked In · V2 Rainbow Bridge & Pendulum',
         src: () => art48([
           layer(a => {
             a.e(24, 22, 21, 16, '#ef4444').e(24, 22, 19, 14, '#facc15').e(24, 22, 17, 12, '#22c55e').e(24, 22, 15, 10, '#38bdf8').e(24, 22, 13, 8, '#7c3aed').cutR(1, 23, 46, 22);
@@ -682,39 +633,68 @@ window.BV_STUDIO = (() => {
     ],
     gh_chem_new: [
       {
-        label: 'V1 · Periodic-Tile Copper Hall',
+        label: 'V1 · Fractional Distillation Tower',
         src: () => art48([layer(a => {
-          a.e(24, 13, 14, 8, '#d97706').r(9, 19, 30, 23, '#f8fafc');
-          // colourful periodic table tiles across the facade!
-          a.dr(11, 21, 5, 4, '#ef4444').dr(17, 21, 5, 4, '#f59e0b').dr(23, 21, 5, 4, '#22c55e').dr(29, 21, 5, 4, '#38bdf8');
-          a.dr(11, 26, 5, 4, '#a855f7').dr(17, 26, 5, 4, '#ec4899').dr(29, 26, 5, 4, '#14b8a6');
-          a.r(20, 32, 8, 10, '#1e293b').line(38, 14, 44, 26, '#f59e0b', 2).spark(24, 3, '#67e8f9');
+          a.r(15, 6, 18, 36, '#b45309').r(12, 16, 24, 26, '#92400e').r(17, 3, 14, 4, '#d97706');
+          a.dr(17, 10, 14, 3, '#38bdf8').dr(15, 20, 18, 3, '#facc15').dr(15, 26, 18, 3, '#f97316'); // fractional tiers!
+          a.line(36, 18, 43, 28, '#cbd5e1', 2).line(12, 22, 5, 32, '#cbd5e1', 2); // copper fraction pipes
+          a.r(20, 33, 8, 9, '#1e293b').spark(24, 1, '#e0f2fe');
         })])
       },
       {
-        label: 'V2 · Crystal Geode Refinery',
+        label: 'V2 · Conical Glass Conservatory',
         src: () => art48([layer(a => {
-          a.tri(15, 6, 18, 7, '#0ea5e9').tri(33, 6, 18, 7, '#a855f7').tri(24, 2, 22, 8, '#38bdf8');
-          a.r(10, 22, 28, 20, '#334155').r(14, 26, 6, 8, '#67e8f9').r(28, 26, 6, 8, '#e879f9').r(21, 32, 6, 10, '#0f172a');
-          a.spark(24, 1, '#ffffff');
+          a.r(20, 4, 8, 7, '#bae6fd').tri(24, 10, 22, 16, '#e0f2fe').tri(24, 20, 12, 14, '#38bdf8');
+          a.r(8, 32, 32, 10, '#78350f').r(20, 33, 8, 9, '#1e293b').d('#facc15', [12, 36], [35, 36]);
+          a.spark(24, 2, '#facc15').spark(15, 24, '#ffffff');
+        })])
+      },
+      {
+        label: 'V3 · Chromatography & Flame-Test Hall',
+        src: () => art48([layer(a => {
+          a.tri(24, 6, 12, 18, '#475569').r(9, 18, 30, 24, '#fef3c7');
+          a.r(12, 21, 5, 11, '#ec4899').r(18, 21, 5, 11, '#facc15').r(31, 21, 5, 11, '#38bdf8'); // ink-band banners!
+          a.r(21, 30, 6, 12, '#78350f');
+          a.e(7, 36, 3, 4, '#22c55e').e(41, 36, 3, 4, '#a855f7').spark(7, 31, '#a3e635').spark(41, 31, '#e879f9'); // green Cu & lilac K flame-test braziers!
         })])
       }
     ],
     gh_rote_new: [
       {
-        label: 'V1 · Monolithic Chalkboard Fortress',
+        label: 'V1 · The Beige Examination Hall (Sterile)',
         src: () => art48([layer(a => {
-          a.r(7, 8, 34, 34, '#3f3f46').r(10, 12, 28, 14, '#14532d'); // giant dark-green blackboard facade!
-          a.dr(13, 15, 22, 1, '#f8fafc').dr(13, 18, 16, 1, '#f8fafc').dr(13, 21, 20, 1, '#ef4444');
-          a.r(19, 30, 10, 12, '#18181b').r(5, 6, 5, 36, '#27272a').r(38, 6, 5, 36, '#27272a');
+          a.tri(24, 6, 10, 19, '#94a3b8').r(7, 16, 34, 26, '#e7e5e4'); // boringly neat cream-beige brick hall!
+          a.e(24, 13, 4, 4, '#ffffff').d(INKC, [24, 11], [24, 13], [26, 13]); // wall clock
+          a.dr(10, 20, 5, 7, '#bae6fd').dr(17, 20, 5, 7, '#bae6fd').dr(26, 20, 5, 7, '#bae6fd').dr(33, 20, 5, 7, '#bae6fd');
+          a.r(21, 31, 6, 11, '#78350f').r(6, 38, 12, 4, '#16a34a').r(30, 38, 12, 4, '#16a34a'); // overly neat clipped hedges!
+          a.r(24, 2, 1, 5, '#475569').r(25, 2, 4, 3, '#dc2626');
         })])
       },
       {
-        label: 'V2 · Exam-Desk Tower',
+        label: 'V2 · Filing-Cabinet Office Block',
         src: () => art48([layer(a => {
-          a.r(12, 4, 24, 38, '#52525b').r(9, 4, 30, 5, '#27272a');
-          a.dr(16, 12, 4, 6, '#e4e4e7').dr(28, 12, 4, 6, '#e4e4e7').dr(16, 21, 4, 6, '#e4e4e7').dr(28, 21, 4, 6, '#e4e4e7');
-          a.r(21, 13, 6, 14, '#b91c1c').r(19, 32, 10, 10, '#18181b');
+          a.r(10, 6, 28, 36, '#cbd5e1').r(8, 6, 32, 4, '#64748b'); // spotless pale-slate municipal block
+          [13, 20, 27].forEach(y => [13, 20, 27, 32].forEach(x => a.dr(x, y, 3, 4, '#38bdf8')));
+          a.r(19, 34, 10, 8, '#92400e').r(17, 32, 14, 3, '#475569');
+        })])
+      },
+      {
+        label: 'V3 · Quiet Study Cloister',
+        src: () => art48([layer(a => {
+          a.r(6, 14, 36, 4, '#64748b').r(8, 18, 32, 24, '#f1f5f9');
+          a.r(11, 24, 6, 14, '#cbd5e1').r(21, 24, 6, 14, '#475569').r(31, 24, 6, 14, '#cbd5e1');
+          a.r(18, 8, 12, 6, '#94a3b8').d('#dc2626', [23, 10], [24, 10]);
+        })])
+      }
+    ],
+    town_chapter_houses: [
+      {
+        label: 'Town Hub · Mall + 4 Chapter Houses',
+        src: () => art48([layer(a => {
+          a.e(24, 14, 12, 7, '#bae6fd').r(12, 15, 24, 24, '#d97706').r(12, 17, 24, 4, '#dc2626'); // central Mall
+          a.r(2, 24, 10, 15, '#16a34a').e(7, 22, 6, 3, '#dc2626'); // Bio Chapter House (left)
+          a.r(36, 24, 10, 15, '#0284c7').e(41, 22, 6, 3, '#facc15'); // Chem/Phys Chapter House (right)
+          a.r(20, 28, 8, 11, '#1e293b');
         })])
       }
     ],
