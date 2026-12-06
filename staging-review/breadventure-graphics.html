@@ -165,6 +165,15 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 .art-body p{font-size:13.5px;color:#3f3f46;line-height:1.4}
 .zoom-pill{position:absolute;right:8px;bottom:8px;background:rgba(17,17,17,.8);color:#fff;font:700 11px/1 'Barlow',Arial,sans-serif;padding:4px 7px;border-radius:4px;pointer-events:none}
 
+/* Weather toggle & Hex-tile NPC token preview */
+.wx-bar{display:flex;gap:6px;align-items:center}
+.wx-btn{font:800 12px/1 'Barlow',Arial,sans-serif;padding:5px 9px;border:1.5px solid #fff;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;border-radius:4px}
+.wx-btn.on{background:#facc15;color:#111;border-color:#111}
+.qtok-stage{position:relative;min-height:108px;display:flex;align-items:center;justify-content:center;background:#1b1824;border:1.5px solid #111;border-radius:4px;overflow:hidden}
+.qtok-hex{width:86px;height:52px;clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);position:absolute;bottom:10px;border:2px solid #111;box-shadow:0 6px 0 #1b1b1f66}
+.qtok-sp{position:relative;z-index:2;margin-top:12px}
+.qtok-bang{position:absolute;top:5px;left:50%;transform:translateX(-50%);z-index:3}
+
 /* Full-screen Lightbox */
 .lb{position:fixed;inset:0;z-index:200;background:rgba(10,10,14,.92);display:none;align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:12px}
 .lb.on{display:flex}
@@ -279,6 +288,9 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     <div class="art-grid" id="npcArtGrid"></div>
     <div class="subh">3B · <span>More Supporting NPCs (Pixel Concepts)</span></div>
     <div class="grid compact" id="npcGrid"></div>
+    <div class="subh">3C · <span>In-Game Map Quest-Giver Tokens (How They Sit on Hex Tiles)</span></div>
+    <p class="lede" style="margin-top:-2px">Exactly how quest-giving NPCs would stand on the live 2.5D hex map with a bobbing pixel <code>!</code> marker above their heads:</p>
+    <div class="grid compact" id="npcTokenGrid"></div>
     <div class="sec-note"><label for="note-npcs">NPC notes:</label><input id="note-npcs" data-note="NPC Gallery" placeholder="e.g. Keep Kevin & Granny Mycelia, tweak Baron Von Beaker..."></div>
   </section>
 
@@ -310,6 +322,9 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 
     <div class="subh">5B · <span>Morally Grey Faction Dilemmas (No Cartoon Good vs Evil)</span></div>
     <div class="grid" id="dilemmaGrid"></div>
+    <div class="subh">5C · <span>In-Game 24×24 Faction Guildhalls &amp; 12×12 Map Badges</span></div>
+    <p class="lede" style="margin-top:-2px">Bespoke <code>24×24</code> outlined guildhall buildings designed to sit right on the live 2.5D hex map alongside each faction's <code>12×12</code> HUD badge:</p>
+    <div class="grid compact" id="guildHallGrid"></div>
     <div class="sec-note"><label for="note-factions">Faction notes:</label><input id="note-factions" data-note="Factions" placeholder="e.g. Canopy Circle + Conical Order + Society of Standard Units..."></div>
   </section>
 
@@ -376,6 +391,44 @@ header a.pill:hover{border-color:#facc15;color:#fff}
         </div>
       </div>
     </div>
+    <div class="subh">7C · <span>Live In-Game 2.5D Hex-Map Mockups (Clockfields &amp; Interactive Shallows)</span></div>
+    <p class="lede" style="margin-top:-2px">Rendered with Breadventure Land's actual <code>G-01</code> 2.5D hex-cliff renderer and brand-new <code>24×24</code> / <code>12×12</code> pixel sprites. Click the <b>Rain / Dry Sun</b> toggle on Copper Sulphate Shallows to watch the reversible reaction transform the entire hex map!</p>
+    <div class="grid two" style="margin-top:6px;margin-bottom:14px">
+      <div class="exp-card" data-status="liked">
+        <div class="exp-head" style="background:#92400e">
+          <h3>In-Game Map: Clockwork Clockfields</h3>
+          <span>Pendulum Windmill · Clocktower · Late Mayor · Gear Roads</span>
+        </div>
+        <svg id="svgClockfields" viewBox="0 0 540 315"></svg>
+        <div class="exp-body">
+          <p>Golden meadow hexes, brass dandelion clocks, gear hedgerows, trodden paths, and The Late Mayor patrolling the northern ridge.</p>
+          <div class="chips" id="clockChips"></div>
+          <div class="cvote" data-id="MAP-CLK" data-title="In-Game Hex Map: Clockwork Clockfields"></div>
+        </div>
+      </div>
+      <div class="exp-card" data-status="liked">
+        <div class="exp-head" style="background:#0369a1">
+          <h3>In-Game Map: Copper Sulphate Shallows</h3>
+          <div class="wx-bar" id="shallowsWx">
+            <button type="button" class="wx-btn on" data-wx="rain">🌧 Rain (Hydrated Blue)</button>
+            <button type="button" class="wx-btn" data-wx="dry">☀ Dry Sun (Anhydrous White)</button>
+          </div>
+        </div>
+        <svg id="svgShallows" viewBox="0 0 540 315"></svg>
+        <div class="exp-body">
+          <p id="shallowsCaption"><b>Hydrated State (CuSO₄·5H₂O):</b> Rain turns the salt flats dazzling electric blue and awakens <i>The Pentahydrate</i> &amp; blue crystal pools!</p>
+          <div class="chips" id="shallowsChips"></div>
+          <div class="cvote" data-id="MAP-CUSO4" data-title="In-Game Hex Map: Copper Sulphate Shallows (Rain/Dry)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subh">7D · <span>10 New 24×24 Outlined World-Map Landmarks &amp; Buildings</span></div>
+    <p class="lede" style="margin-top:-2px">Matching our approved <code>G-02</code> pixel density and <code>#1b1b1f</code> ink outlines — ready to drop onto surface or expansion hexes:</p>
+    <div class="grid compact" id="mapLandmarkGrid"></div>
+
+    <div class="subh">7E · <span>12 New 12×12 Outlined Biome Scenery &amp; Tile Props</span></div>
+    <div class="ui-grid" id="mapSceneryGrid"></div>
     <div class="sec-note"><label for="note-zones">Zone notes:</label><input id="note-zones" data-note="Zones" placeholder="e.g. Definitely Clockfields + Copper Sulphate + Great Sandwich..."></div>
   </section>
 
@@ -426,6 +479,10 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       <div class="art-cap"><div><b>The Enchanted Pencil Case</b><br><span>Passive stationery charm slots with school-bag comedy</span></div><span class="st liked">★ Liked So Far</span></div>
     </div>
     <div class="grid compact" id="pencilGrid"></div>
+
+    <div class="subh">9C · <span>In-Game 12×12 Forage Nodes &amp; Reagent Bottle Sprites</span></div>
+    <p class="lede" style="margin-top:-2px">Exact <code>12×12</code> map forage markers and Cakelab bench reagent icons (shown at 44 px zoom &amp; actual 16 px UI scale):</p>
+    <div class="ui-grid" id="forageGrid"></div>
     <div class="sec-note"><label for="note-consumables">Lunchbox &amp; Pencil Case notes:</label><input id="note-consumables" data-note="Lunchbox & Pencil Case" placeholder="e.g. Love the enzyme denaturation & Lost Lid set..."></div>
   </section>
 
@@ -2017,7 +2074,344 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     ui_wave: ['............','....KKK.....','...KCCCK..K.','.KKCWWCKKCK.','KCCCWWCCCCK.','KbbbbbbbbbK.','.KKKKKKKKK..','..KbbbbbbK..','...KKKKKK...','............','............','............'],
     ui_campfire: ['.....KK.....','....KFFK....','...KFOOFK...','..KFOYYOFK..','..KFOWWOFK..','...KYYYYK...','.KKKKKKKKKK.','KBBBBKKBBBBK','.KKKK..KKKK.','............','............','............'],
     ui_banner: ['..KKKKKKKK..','..KRRRRRRK..','..KRYYYYRK..','..KRYWWYRK..','..KRYYYYRK..','..KRRRRRRK..','..KRRKKRRK..','..KRK..KRK..','..KK....KK..','..K.........','..K.........','............'],
-    ui_crown: ['............','.K...KK...K.','KYK.KYYK.KYK','KYYKKYYKKYYK','KYYYYYYYYYYK','KYRYYCCYYRYK','KYYYYYYYYYYK','.KKKKKKKKKK.','............','............','............','............']
+    ui_crown: ['............','.K...KK...K.','KYK.KYYK.KYK','KYYKKYYKKYYK','KYYYYYYYYYYK','KYRYYCCYYRYK','KYYYYYYYYYYK','.KKKKKKKKKK.','............','............','............','............'],
+
+    /* --- NEW IN-GAME 24x24 FACTION GUILDHALLS & MAP LANDMARKS --- */
+    guild_bio24: [
+      '.......KKKKKKKKKK.......',
+      '.....KKRRRRRRRRRRKK.....',
+      '....KRRWWWRRRRWWWRRK....',
+      '...KRRRWWWRRRRRWWWRRK...',
+      '..KRRRRRRRRRRRRRRRRRRK..',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '...KggGGGGGGGGGGGGggK...',
+      '..KggGLccccccccGGLGggK..',
+      '..KgGGLcWWWWWWcGGLGgGK..',
+      '..KgGGLcWggggWcGGLGgGK..',
+      '..KgGGLcWgLLgWcGGLGgGK..',
+      '..KgGGLccccccccGGLGgGK..',
+      '..KggGGKKKKKKKKGGggGGK..',
+      '..KggGKBBBBBBBBKGGggGK..',
+      '..KggGKBnnBBnnBKGGggGK..',
+      '..KggGKBBnYYnBBKGGggGK..',
+      '..KggGKBnnBBnnBKGGggGK..',
+      '.KKKKKKBBBBBBBBKKKKKKK..',
+      '.KUUUUUUUUUUUUUUUUUUUUK.',
+      '..KKKKKKKKKKKKKKKKKKKK..'
+    ],
+    guild_chem24: [
+      '..........VV............',
+      '.........VWWV...........',
+      '..........VV............',
+      '........KKKKKK..........',
+      '.......KcCCCCcK.........',
+      '......KcCWWWWCcK........',
+      '......KcCPPPPCcK........',
+      '....KKKKKPPPPKKKKK......',
+      '...KddKKPPPPPPKKddK.....',
+      '..KddKPPPVVVVPPPKddK....',
+      '..KddKKKKKKKKKKKKddK....',
+      '..KddKSSKCCCCKSSKddK....',
+      '..KddKSSKCWWCKSSKddK....',
+      '..KddKSSKKKKKKSSKddK....',
+      '..KddKSSKPPPPKSSKddK....',
+      '..KddKSSKPVVPKSSKddK....',
+      '..KddKSSKPPPPKSSKddK....',
+      '.KKKKKKKKPPPPKKKKKKKK...',
+      '.KUUUUUUUUUUUUUUUUUUUUK.',
+      '..KKKKKKKKKKKKKKKKKKKK..'
+    ],
+    guild_phys24: [
+      '...........YY...........',
+      '..........KYYK..........',
+      '.........KJJJJK.........',
+      '.......KKJJYYJJKK.......',
+      '......KJJYYYYYYJJK......',
+      '.....KJJYWWWWWWYJJK.....',
+      '....KJJYWWKKKKWWYJJK....',
+      '....KJJYWKJJJJWYJJJK....',
+      '....KKKKKKKKKKKKKKKK....',
+      '...KJJJKKccccccKKJJJK...',
+      '...KJJJKcWWWWWWcKJJJK...',
+      '...KJJJKcWCCWWWcKJJJK...',
+      '...KJJJKKKKKKKKKKJJJK...',
+      '...KJJJKKddddKKJJJJJK...',
+      '...KJJJKKdYYdKKJJJJJK...',
+      '...KJJJKKddddKKJJJJJK...',
+      '...KJJJKKddddKKJJJJJK...',
+      '..KKKKKKKddddKKKKKKKK...',
+      '..KUUUUUUUUUUUUUUUUUUK..',
+      '...KKKKKKKKKKKKKKKKKK...'
+    ],
+    guild_rote24: [
+      '....KKKKKKKKKKKKKKKK....',
+      '...KddddddddddddddddK...',
+      '..KddSSSSSSSSSSSSSSddK..',
+      '..KddKKKKKKKKKKKKKKddK..',
+      '..KddKSSKRRRRRRKSSKddK..',
+      '..KddKSSKRWWWWKRSSKddK..',
+      '..KddKSSKRRRRRRKSSKddK..',
+      '..KddKSSKRRKKRRKSSKddK..',
+      '..KddKSSKKKKKKKKSSKddK..',
+      '..KddKSSKddddddKSSKddK..',
+      '..KddKSSKdKdKdKKSSKddK..',
+      '..KddKSSKdKdKdKKSSKddK..',
+      '..KddKSSKdKdKdKKSSKddK..',
+      '..KddKSSKKKKKKKKSSKddK..',
+      '..KddKSSKddddddKSSKddK..',
+      '..KddKSSKddddddKSSKddK..',
+      '..KddKSSKddddddKSSKddK..',
+      '.KKKKKKKKddddddKKKKKKKK.',
+      '.KUUUUUUUUUUUUUUUUUUUUK.',
+      '..KKKKKKKKKKKKKKKKKKKK..'
+    ],
+    mall24: [
+      '......KKKKKKKKKKKK......',
+      '....KKcCCCCCCCCCCcKK....',
+      '...KcCCWWWWWWWWWWCCcK...',
+      '..KcCWCcCCCCCCCCcCWCcK..',
+      '.KKKKKKKKKKKKKKKKKKKKKK.',
+      '.KRRRRWWWWRRRRWWWWRRRRK.',
+      '.KRRRRWWWWRRRRWWWWRRRRK.',
+      '.KKKKKKKKKKKKKKKKKKKKKK.',
+      '.KJJJKddKYYKKYYKddKJJJK.',
+      '.KJJJKddKWWKKWWKddKJJJK.',
+      '.KJJJKddKKKKKKKKddKJJJK.',
+      '.KJJJKccccccccccccKJJJK.',
+      '.KJJJKcWWcKKKKcWWcKJJJK.',
+      '.KJJJKcWWcKddKcWWcKJJJK.',
+      '.KJJJKcWWcKddKcWWcKJJJK.',
+      '.KJJJKccccKddKccccKJJJK.',
+      '.KKKKKKKKKKddKKKKKKKKKK.',
+      '.KUUUUUUUUUUUUUUUUUUUUK.',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '........................'
+    ],
+    pigeonpost24: [
+      '.........KKKKKK.........',
+      '........KSSSSSSK........',
+      '.......KSSWKFFWK........',
+      '........KSSSSSK.........',
+      '......KKKKKKKKKKKK......',
+      '.....KBBBBBBBBBBBBK.....',
+      '....KBBnnBBBBBBnnBBK....',
+      '...KKKKKKKKKKKKKKKKKK...',
+      '....KBBBKKKKKKKKBBBK....',
+      '....KBBBKddddddKBBBK....',
+      '....KBBBKdKKKKdKBBBK....',
+      '....KBBBKddddddKBBBK....',
+      '....KKKKKKKKKKKKKKKK....',
+      '.........KBBBBK.........',
+      '.........KBBBBK.........',
+      '.........KBBBBK.........',
+      '........KKBBBBKK........',
+      '.......KUUUUUUUUK.......',
+      '......KKKKKKKKKKKK......',
+      '........................'
+    ],
+    library24: [
+      '.....KKKKKKKKKKKKKK.....',
+      '....KRRRRRRRRRRRRRRK....',
+      '....KRWWeeeeeeeeWWRK....',
+      '...KKKKKKKKKKKKKKKKKK...',
+      '..KbbbbbbbbbbbbbbbbbbK..',
+      '..KbWWeeeeeeeeeeeeWWbK..',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '...KGGGGGGGGGGGGGGGGK...',
+      '...KgWWeeeeeeeeeeWWgK...',
+      '...KKKKKKKKKKKKKKKKKK...',
+      '...KUUUUUUKKKKUUUUUUK...',
+      '...KUUUUUKYYYYKUUUUUK...',
+      '...KUUUUUKYWWYKUUUUUK...',
+      '...KUUUUUKYYYYKUUUUUK...',
+      '...KUUUUUUKKKKUUUUUUK...',
+      '...KUUUUUKddddKUUUUUK...',
+      '...KUUUUUKddddKUUUUUK...',
+      '..KKKKKKKKddddKKKKKKKK..',
+      '..KUUUUUUUUUUUUUUUUUUK..',
+      '...KKKKKKKKKKKKKKKKKK...'
+    ],
+    windmill24: [
+      '....KK............KK....',
+      '...KYYK..........KYYK...',
+      '....KYYK........KYYK....',
+      '.....KYYK..KK..KYYK.....',
+      '......KYYKKJJKKYYK......',
+      '.......KKJJYYJJKK.......',
+      '........KJYYYYJK........',
+      '.......KKJJYYJJKK.......',
+      '......KYYKKJJKKYYK......',
+      '.....KYYK.KBBK.KYYK.....',
+      '....KYYK..KBBK..KYYK....',
+      '...KYYK..KBBBBK..KYYK...',
+      '....KK...KBBBBK...KK....',
+      '........KBBYYBBK........',
+      '.......KBBYYYYBBK.......',
+      '.......KBBBBBBBBK.......',
+      '......KBBBKddKBBBK......',
+      '......KBBBKddKBBBK......',
+      '.....KKKKKKddKKKKKK.....',
+      '......KKKKKKKKKKKK......'
+    ],
+    clocktower24: [
+      '...........KK...........',
+      '..........KYYK..........',
+      '.........KJJJJK.........',
+      '........KJJYYJJK........',
+      '.......KKKKKKKKKK.......',
+      '.......KJJWWWWJJK.......',
+      '......KJJWWTWWWJJK......',
+      '......KJJWWKKKKJJK......',
+      '......KJJWWWWWWJJK......',
+      '.......KJJWWWWJJK.......',
+      '.......KKKKKKKKKK.......',
+      '.......KJJJJJJJJK.......',
+      '.......KJJXJJXJJK.......',
+      '.......KJJJJJJJJK.......',
+      '.......KJJXJJXJJK.......',
+      '.......KJJKKKKJJK.......',
+      '......KJJJKddKJJJK......',
+      '......KJJJKddKJJJK......',
+      '.....KKKKKKddKKKKKK.....',
+      '......KKKKKKKKKKKK......'
+    ],
+    crystalkiln24: [
+      '........ZZ..WW..........',
+      '.......ZWWZZWWZ.........',
+      '........ZZ..WW..........',
+      '......KKKKKKKKKK........',
+      '.....KSSSSSSSSSSK.......',
+      '....KSSUUUUUUUUSSK......',
+      '...KSSUUKKKKKKUUSSK.....',
+      '...KSSUKOFFFFOKUSSK.....',
+      '..KSSUUKOFYYFOKUUSSK....',
+      '..KSSUUKOYYYYOKUUSSK....',
+      '..KSSUUKKKKKKKKUUSSK....',
+      '..KSSUUUUUUUUUUUUSSK....',
+      '.KKSSUUKZZZZZZKUUSSKK...',
+      'KkkSSUUKZWWWWZKUUSSkkK..',
+      'KkkSSUUKZZZZZZKUUSSkkK..',
+      '.KKKKKKKZZZZZZKKKKKKK...',
+      '.KUUUUUUUUUUUUUUUUUUUK..',
+      '..KKKKKKKKKKKKKKKKKKK...',
+      '........................',
+      '........................'
+    ],
+    sandwicharch24: [
+      '....KKKKKKKKKKKKKKKK....',
+      '..KKJJJJJJJJJJJJJJJJKK..',
+      '.KJJXXXXXXXXXXXXXXXXJJK.',
+      '.KJJJJJJJJJJJJJJJJJJJJK.',
+      '.KKKKKKKKKKKKKKKKKKKKKK.',
+      'KGGGLLLLGGGGLLLLGGGGLLGK',
+      'KKKKKKKKKKKKKKKKKKKKKKKK',
+      '.KYYYYYYYYYYYYYYYYYYYYK.',
+      '.KYYFFYYYYKKKKYYYYFFYYK.',
+      '.KYYYYYYYKddddKYYYYYYYK.',
+      '.KRRRRRRRKddddKRRRRRRRK.',
+      '.KRRRRRRRKddddKRRRRRRRK.',
+      '.KJJJJJJJKddddKJJJJJJJK.',
+      '.KJJXXXXJKddddKJXXXXJJK.',
+      '.KJJJJJJJKddddKJJJJJJJK.',
+      '.KKKKKKKKKddddKKKKKKKKK.',
+      '..KKKKKKKK....KKKKKKKK..',
+      '........................',
+      '........................',
+      '........................'
+    ],
+    statictower24: [
+      '.....C............C.....',
+      '....C.C..KKKKKK..C.C....',
+      '.......KKSSSSSSKK.......',
+      '......KSSWWWWWWSSK......',
+      '.....KSSWWSSSSWWSSK.....',
+      '.....KSSWSSSSSSWSSK.....',
+      '.....KSSSSSSSSSSSSK.....',
+      '......KKSSSSSSSSKK......',
+      '........KKKKKKKK........',
+      '........KCCCCCCK........',
+      '........KCCWWCCK........',
+      '........KCCCCCCK........',
+      '.......KKSSSSSSKK.......',
+      '.......KSSKddKSSK.......',
+      '......KSSSKddKSSSK......',
+      '......KSSSKddKSSSK......',
+      '.....KKKKKKddKKKKKK.....',
+      '.....KUUUUUUUUUUUUK.....',
+      '......KKKKKKKKKKKK......',
+      '........................'
+    ],
+    weightsdept24: [
+      '......KKKKKKKKKKKK......',
+      '.....KJJYYYYYYYYJJK.....',
+      '...KKJJKKKKKKKKKKJJKK...',
+      '..KYYK....KYYK....KYYK..',
+      '..KKKK....KYYK....KKKK..',
+      '....KKKKKKKKKKKKKKKK....',
+      '...KWWWWWWWWWWWWWWWWK...',
+      '..KWWZZZZZZZZZZZZZZWWK..',
+      '..KKKKKKKKKKKKKKKKKKKK..',
+      '...KWWKddKWWWWKddKWWK...',
+      '...KWWKddKWWWWKddKWWK...',
+      '...KWWKddKWWWWKddKWWK...',
+      '...KWWKddKWWWWKddKWWK...',
+      '...KWWKddKWWWWKddKWWK...',
+      '...KWWKddKWWWWKddKWWK...',
+      '..KKKKKKKKWWWWKKKKKKKK..',
+      '.KZZZZZZZZZZZZZZZZZZZZK.',
+      '.KKKKKKKKKKKKKKKKKKKKKK.',
+      '........................',
+      '........................'
+    ],
+    startercellar24: [
+      '........................',
+      '.........Q..Q...........',
+      '........QWWQWWQ.........',
+      '.....KKKKKKKKKKKKKK.....',
+      '....KBBBBBBBBBBBBBBK....',
+      '...KBBnnnnBBBBnnnnBBK...',
+      '..KBBnKeeeeeeeeeeKnBBK..',
+      '..KBBnKeQeeeeQeQeeKnBK..',
+      '..KBBnKeKKeKKeeeeeKnBK..',
+      '..KBBnKeKWeKWeeeeeKnBK..',
+      '..KBBnKeeeeeeeeeeeKnBK..',
+      '..KBBnKeeeeQQeeeeeKnBK..',
+      '..KBBnKeeeeeeeeeeeKnBK..',
+      '..KBBBBKKKKKKKKKKBBBBK..',
+      '..KUUUUUUUUUUUUUUUUUUK..',
+      '.KUUUUUUUUUUUUUUUUUUUUK.',
+      '.KKKKKKKKKKKKKKKKKKKKKK.',
+      '........................',
+      '........................',
+      '........................'
+    ],
+
+    /* --- 12x12 FACTION BADGES, QUEST MARKER, BIOME SCENERY & FORAGE/REAGENTS --- */
+    q_bang: ['....KKKK....','...KYYYYK...','...KYWWYK...','...KYYYYK...','...KYYYYK...','....KYYK....','....KKKK....','............','....KKKK....','...KYYYYK...','....KKKK....','............'],
+    fbadge_bio: ['..KKKKKKKK..','.KggGGGGggK.','KgGGRRRRGGgK','KgGRWWRWRGgK','KgGGRRRRGGgK','KgGKKKKKKGgK','KgGGLeeLGGgK','.KggGGGGggK.','..KggGGggK..','...KggggK...','....KKKK....','............'],
+    fbadge_chem: ['..KKKKKKKK..','.KddPPPPddK.','KdPPKWWKPPdK','KdPPKCCKPPdK','KdPKCCCCKPdK','KdKCCWWCCKdK','KdKCCCCCCKdK','.KddKKKKddK.','..KddPPddK..','...KddddK...','....KKKK....','............'],
+    fbadge_phys: ['..KKKKKKKK..','.KddJJJJddK.','KdJJJKKJJJdK','KdJJJKKJJJdK','KdJJKYYKJJdK','KdJKYWWYJJdK','KdJJKYYKJJdK','.KddJJJJddK.','..KddJJddK..','...KddddK...','....KKKK....','............'],
+    fbadge_rote: ['..KKKKKKKK..','.KddddddddK.','KdSSSSSSSSdK','KdSKRRRRKSdK','KdSKRWWKRSdK','KdSKRRRRKSdK','KdSSSSSSSSdK','.KddddddddK.','..KddddddK..','...KddddK...','....KKKK....','............'],
+    sc_dandelion: ['...KKKKKK...','..KJJYYJJK..','.KJYWWWWYJK.','.KJYWKKWYJK.','..KJJYYJJK..','...KKggKK...','.....KggK...','....KGGgK...','.....KggK...','.....KKKK...','............','............'],
+    sc_gearhedge: ['....KKKK....','..KKGGGGKK..','.KGGKLLKGGK.','KGGKLGGLKGGK','KGGKGGGGKGGK','.KGGKggKGGK.','..KKggggKK..','....KBBK....','....KKKK....','............','............','............'],
+    sc_cu_blue: ['.....KK.....','....KkkK....','...KkWWkK...','..KkkCCkkK..','.KbbkCCkbbK.','KbbkkCCkkbbK','KbbbbbbbbbbK','.KKKKKKKKKK.','............','............','............','............'],
+    sc_cu_white: ['............','............','....KKKK....','..KKZZZZKK..','.KZZWWWWZZK.','KZZWWZZWWZZK','KZZZZZZZZZZK','.KKKKKKKKKK.','............','............','............','............'],
+    sc_lettuce: ['...KKKKKK...','..KLLLLLLK..','.KLGGGGGGGK.','KLGGLLLLGGLK','KLGGGGGGGGLK','.KGGggggGGK.','..KKggggKK..','....KBBK....','....KKKK....','............','............','............'],
+    sc_jelly: ['............','...KKKKKK...','..KmmWWmmK..','.KmWWmmmmmmK','.KmmmmmmmmK.','KmmllmmmmmmK','KmmmmmmmmmmK','.KKKKKKKKKK.','............','............','............','............'],
+    sc_sparkbush: ['..C......C..','.C.KKKKKK.C.','..KVVVVVVK..','.KVVWWWWVVK.','KVVVCCCCVVVK','.KVVVVVVVVK.','..KKKKKKKK..','....KBBK....','....KKKK....','............','............','............'],
+    sc_floatapple: ['..KK....KK..','.KRRK..KRRK.','..KK....KK..','....KKKK....','..KKGGGGKK..','.KGGGGGGGGK.','..KKggggKK..','....KBBK....','....KBBK....','...KKKKKK...','............','............'],
+    sc_pollen: ['...Y....Y...','..Y.KKKK.Y..','...KYYYYK...','..KYWWWWYK..','..KYYFFYYK..','...KYYYYK...','....KggK....','...KGGgGK...','....KggK....','....KKKK....','............','............'],
+    sc_vortex: ['..KKKKKKKK..','.KbbbbbbbbK.','KbCCCCCCCCbK','KbCbbbbbbCbK','KbCbCCCCbCbK','KbCbCWWCbCbK','KbCbCCCCbCbK','KbCbbbbbbCbK','.KbbbbbbbbK.','..KKKKKKKK..','............','............'],
+    sc_signpost: ['..KKKKKKKK..','.KBBBBBBBBK.','KBBYYYYYYBBK','.KBBBBBBBBK.','..KKKKKKKK..','....KBBK....','....KBBK....','....KBBK....','...KKKKKK...','............','............','............'],
+    sc_campfire_map: ['.....KK.....','....KFFK....','...KFOOFK...','..KFOYYOFK..','..KFOWWOFK..','...KYYYYK...','.KKKKKKKKKK.','KBBBBKKBBBBK','.KKKK..KKKK.','............','............','............'],
+    fg_oats: ['.....KK.....','....KYYK....','...KYWWYK...','..KYYKKYYK..','...KYYYYK...','..KYYKKYYK..','...KYYYYK...','....KJJ.....','....KJJ.....','....KKKK....','............','............'],
+    fg_berries: ['....KKKK....','...KGGGGK...','..KKKKKKKK..','.KPPKPPKPPK.','KPWPKPWPKPWK','KPPPKPPPKPPK','.KPPKPPKPPK.','..KKKKKKKK..','............','............','............','............'],
+    fg_kelp: ['...KK..KK...','..KGGKKGGK..','..KGLKKGLK..','...KGGKGGK..','..KGGKKGGK..','..KggKKggK..','...KggKggK..','..KKKKKKKK..','............','............','............','............'],
+    fg_chickpea: ['............','...KKKKKK...','..KQQQQQQK..','.KQWWQQQQQK.','KQQQQQQQQQQK','KQQQQJJQQQQK','.KQQJJJJQQK.','..KKKKKKKK..','............','............','............','............'],
+    rg_benedict: ['....KKKK....','....KCCK....','....KCCK....','...KCWWCK...','..KcOORRcK..','..KcORRRcK..','..KcORRRcK..','...KKKKKK...','............','............','............','............'],
+    rg_iodine: ['....KKKK....','....KBBK....','....KBBK....','...KBJJBK...','..KddbbddK..','..KddbbddK..','..KddddddK..','...KKKKKK...','............','............','............','............'],
+    rg_biuret: ['....KKKK....','....KCCK....','....KCCK....','...KCVVCK...','..KcPVVPcK..','..KcPPPPcK..','..KcPPPPcK..','...KKKKKK...','............','............','............','............'],
+    rg_ethanol: ['....KKKK....','....KCCK....','....KCCK....','...KcWWcK...','..KcWWWWcK..','..KcWZZWcK..','..KcWWWWcK..','...KKKKKK...','............','............','............','............']
   };
 
   /* ==================== HELPERS: STATUS PILLS & FEEDBACK STORE ==================== */
@@ -2206,6 +2600,30 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     </div>
   `).join('');
 
+  /* 3C: In-Game Map Quest-Giver Tokens on Hex Tiles */
+  const NPC_TOKENS = [
+    { sp:'npc_mycelia', hex:'#5a9e4b', name:'Granny Mycelia', tile:'Fungal Woods' },
+    { sp:'npc_kevin', hex:'#c4b5fd', name:'Kevin the Electron', tile:'Static Hills' },
+    { sp:'npc_isotope', hex:'#739c6e', name:'Duchess Isotope', tile:'Shallows Edge' },
+    { sp:'npc_rote', hex:'#9ca3af', name:'Lord Rote', tile:'Grey Citadel' },
+    { sp:'npc_starter', hex:'#e7d3a1', name:'Sourdough Starter', tile:'Cakelab Cellar' },
+    { sp:'npc_beaker', hex:'#93c5fd', name:'Baron Von Beaker', tile:'Chem Guild' },
+    { sp:'npc_moth', hex:'#334155', name:'Lightbulb Moth', tile:'Optics Coast' },
+    { sp:'npc_pigeon', hex:'#b9d77f', name:'Barnaby Pigeon', tile:'Pigeon Perch' }
+  ];
+  const bangSrc = renderGrid(SPRITES.q_bang, 'q_bang');
+  $('npcTokenGrid').innerHTML = NPC_TOKENS.map(t => `
+    <div class="card hl-new" data-status="new">
+      <div class="qtok-stage">
+        <div class="qtok-hex" style="background:${t.hex}"></div>
+        <img class="px bob qtok-bang" src="${bangSrc}" width="22" height="22" alt="!">
+        <img class="px qtok-sp" src="${renderGrid(SPRITES[t.sp], t.sp)}" width="54" height="54" alt="${t.name}">
+      </div>
+      <div class="meta">${t.tile} · Hex Token</div>
+      <h3>${t.name}</h3>
+    </div>
+  `).join('');
+
   /* ==================== 4. MONSTERS & BOSSES GALLERY ==================== */
   const MONSTER_ART = [
     { id:'MON-A1', img:'/staging-review/img/breadventure/boss_crumbmaw_awake.webp', tag:'World Boss · Phase 2', name:'Awake Crumbmaw (Tri-Science Barrier)', desc:'Colossal bakery dragon roaring on tile 7,0 with orbiting Biology (emerald), Chemistry (violet), and Physics (cyan) ward orbs.' },
@@ -2337,6 +2755,23 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     </div>
   `).join('');
 
+  /* 5C: In-Game 24x24 Faction Guildhalls & 12x12 Map Badges */
+  const GUILDHALLS = [
+    { id:'GH-BIO', sci:'bio', bg:'day', sp:'guild_bio24', badge:'fbadge_bio', name:'Biology Guildhall', desc:'Toadstool-roofed greenhouse & spore sanctuary for Granny Mycelia\'s guild.' },
+    { id:'GH-CHEM', sci:'chem', bg:'lab', sp:'guild_chem24', badge:'fbadge_chem', name:'Chemistry Guildhall', desc:'Glass-domed alchemical tower with bubbling violet chimney & condenser coils.' },
+    { id:'GH-PHYS', sci:'phys', bg:'brass', sp:'guild_phys24', badge:'fbadge_phys', name:'Physics Guildhall', desc:'Brass clockwork observatory with lightning spire & prism glass windows.' },
+    { id:'GH-ROTE', sci:'new', bg:'', sp:'guild_rote24', badge:'fbadge_rote', name:'Lord Rote\'s Examination Hall', desc:'Stark grey iron-barred citadel draped in red marking-pen banners.' }
+  ];
+  $('guildHallGrid').innerHTML = GUILDHALLS.map(g => `
+    <div class="card hl-new" data-status="new">
+      <div class="card-top"><span class="st ${g.sci}">${g.sci === 'new' ? '4TH FACTION' : g.sci.toUpperCase()}</span><img class="px" src="${renderGrid(SPRITES[g.badge], g.badge)}" width="24" height="24" alt="Badge" title="12×12 HUD Badge"></div>
+      <div class="stage ${g.bg}" style="min-height:92px"><img class="px bob" src="${renderGrid(SPRITES[g.sp], g.sp)}" width="72" height="62" alt="${g.name}"></div>
+      <h3>${g.name}</h3>
+      <p>${g.desc}</p>
+      ${voteHtml(g.id, 'Map Building: ' + g.name)}
+    </div>
+  `).join('');
+
   /* ==================== 6. KOL-STYLE CLASSES ==================== */
   const CLASSES = [
     { id:'CL-01', sp:'cls_stapler', sci:'phys', name:'Stapler Brawler', tier:'Core 6', desc:'Wields a heavy-duty brass stapler. Jams enemy armour on streaks; nemesis: The Paperclip Pretender.' },
@@ -2437,6 +2872,87 @@ header a.pill:hover{border-color:#facc15;color:#fff}
   $('eastChips').innerHTML = [['observatory24','Red-Shift Observatory'],['biodome24','Carbon Biodome'],['automaton24','Perpetual-Motion Golem']]
     .map(([k, t]) => `<span class="chip"><img class="px" src="${renderGrid(SPRITES[k], k)}" width="18" height="18" alt="">${t}</span>`).join('');
 
+  /* 7C: Live 2.5D Hex-Map Mockups for Clockwork Clockfields & Interactive Copper Sulphate Shallows */
+  drawExpansion($('svgClockfields'), ['~~gg~~~bb~~','~ggmm=mmgg~','~gmmm==mmb~','~~mm=~=bbb~','~~gg=mmbb~~','~~~gggg~~~~'],
+    { g:'#a3c959', m:'#eab308', b:'#d97706', _bridge:['#78350f','#f59e0b','#78350f'],
+      _decor:{ g:renderGrid(SPRITES.sc_gearhedge,'sc_gh'), m:renderGrid(SPRITES.sc_dandelion,'sc_dn'), b:renderGrid(SPRITES.sc_signpost,'sc_sp') } },
+    '#60a5fa',
+    {
+      '2,1':{ img:renderGrid(SPRITES.windmill24,'wm24'), sz:42 },
+      '8,2':{ img:renderGrid(SPRITES.clocktower24,'ct24'), sz:42 },
+      '5,2':{ img:renderGrid(SPRITES.mon_latemayor,'lm20'), sz:40 },
+      '4,4':{ img:renderGrid(SPRITES.steed_trolley,'st16'), sz:32 }
+    }
+  );
+  $('clockChips').innerHTML = [['windmill24','Pendulum Windmill'],['clocktower24','Grand Clocktower'],['mon_latemayor','Boss: The Late Mayor'],['sc_dandelion','Brass Dandelion Clocks']]
+    .map(([k, t]) => `<span class="chip"><img class="px" src="${renderGrid(SPRITES[k], k)}" width="18" height="18" alt="">${t}</span>`).join('');
+
+  function drawShallows(wx) {
+    const rain = wx === 'rain';
+    drawExpansion($('svgShallows'), ['~~cc~~~ss~~','~ccpp=ppcc~','~cppp==pcs~','~~pp=~=sss~','~~cc=ppss~~','~~~cccc~~~~'],
+      rain
+        ? { c:'#38bdf8', p:'#0284c7', s:'#7dd3fc', _bridge:['#1e3a8a','#67e8f9','#1e3a8a'], _decor:{ c:renderGrid(SPRITES.sc_cu_blue,'sc_cb'), p:renderGrid(SPRITES.sc_cu_blue,'sc_cb'), s:renderGrid(SPRITES.mon_hydrate,'mh20') } }
+        : { c:'#f1f5f9', p:'#e2e8f0', s:'#cbd5e1', _bridge:['#64748b','#cbd5e1','#64748b'], _decor:{ c:renderGrid(SPRITES.sc_cu_white,'sc_cw'), p:renderGrid(SPRITES.sc_cu_white,'sc_cw'), s:renderGrid(SPRITES.mon_anhydrous,'ma20') } },
+      rain ? '#0c4a6e' : '#475569',
+      {
+        '2,1':{ img:renderGrid(SPRITES.crystalkiln24,'ck24'), sz:42 },
+        '7,2':{ img:renderGrid(SPRITES[rain ? 'mon_pentahydrate' : 'mon_anhydrous'], rain ? 'ph20' : 'an20'), sz:44 },
+        '4,4':{ img:renderGrid(SPRITES.guild_chem24,'gc24'), sz:40 }
+      }
+    );
+    $('shallowsCaption').innerHTML = rain
+      ? '<b>🌧 Hydrated State (CuSO₄·5H₂O):</b> Rain turns the salt flats dazzling electric blue, filling crystal pools and awakening <i>The Pentahydrate</i>!'
+      : '<b>☀ Anhydrous State (CuSO₄):</b> Dry sun &amp; the Dehydration Kiln bake the crystals into chalky white powder — weakening <i>The Pentahydrate</i> into Dust-Wraiths!';
+  }
+  drawShallows('rain');
+  $('shallowsWx').querySelectorAll('.wx-btn').forEach(b => b.onclick = () => {
+    $('shallowsWx').querySelectorAll('.wx-btn').forEach(x => x.classList.toggle('on', x === b));
+    drawShallows(b.dataset.wx);
+  });
+  $('shallowsChips').innerHTML = [['crystalkiln24','Dehydration Kiln'],['mon_pentahydrate','The Pentahydrate (Wet)'],['mon_anhydrous','Dust-Wraith (Dry)'],['sc_cu_blue','Blue Hydrate Tile']]
+    .map(([k, t]) => `<span class="chip"><img class="px" src="${renderGrid(SPRITES[k], k)}" width="18" height="18" alt="">${t}</span>`).join('');
+
+  /* 7D: 10 New 24x24 Map Landmarks */
+  const MAP_LANDMARKS = [
+    { id:'LM-01', sp:'mall24', bg:'day', name:'The Breadventure Mall', desc:'Victorian glass-and-brass conservatory with striped market stalls.' },
+    { id:'LM-02', sp:'pigeonpost24', bg:'day', name:'Pigeon Post Perch', desc:'Unlockable wooden dovecote fast-travel node in every zone.' },
+    { id:'LM-03', sp:'library24', bg:'lab', name:'The Spilled Library', desc:'Stacked-book archive where the 1,000-year overdue fine awaits.' },
+    { id:'LM-04', sp:'windmill24', bg:'brass', name:'Pendulum Windmill', desc:'Swinging harmonic blades across Clockwork Clockfields.' },
+    { id:'LM-05', sp:'clocktower24', bg:'brass', name:'Grand Clocktower', desc:'The Late Mayor\'s headquarters at the heart of Clockfields.' },
+    { id:'LM-06', sp:'crystalkiln24', bg:'blue', name:'Dehydration Kiln', desc:'Heats blue hydrated copper sulphate back to white anhydrous powder.' },
+    { id:'LM-07', sp:'sandwicharch24', bg:'sand', name:'Crust-Cliff Archway', desc:'Stratified bread, lettuce & cheddar gateway to The Great Sandwich.' },
+    { id:'LM-08', sp:'statictower24', bg:'', name:'Van de Graaff Spire', desc:'Giant crackling silver dome towering over The Static Hills.' },
+    { id:'LM-09', sp:'weightsdept24', bg:'lab', name:'Dept. of Weights & Measures', desc:'Marble bureaucracy temple crowned with giant brass balance scales.' },
+    { id:'LM-10', sp:'startercellar24', bg:'sand', name:'Cakelab Starter Cellar', desc:'Glowing, bubbling trapdoor beneath the Cakelab where the Starter lives.' }
+  ];
+  $('mapLandmarkGrid').innerHTML = MAP_LANDMARKS.map(l => `
+    <div class="card hl-new" data-status="new">
+      <div class="stage ${l.bg}" style="min-height:88px"><img class="px bob" src="${renderGrid(SPRITES[l.sp], l.sp)}" width="72" height="62" alt="${l.name}"></div>
+      <div class="meta">24×24 Outlined Map POI</div>
+      <h3>${l.name}</h3>
+      <p>${l.desc}</p>
+      ${voteHtml(l.id, 'Map Landmark: ' + l.name)}
+    </div>
+  `).join('');
+
+  /* 7E: 12 New 12x12 Map Scenery Props */
+  const MAP_SCENERY = [
+    ['sc_dandelion','Brass Dandelion','Clockfields decor'],['sc_gearhedge','Gear Hedgerow','Clockfields decor'],
+    ['sc_cu_blue','Blue Hydrate Crystal','Shallows (Rain)'],['sc_cu_white','White Anhydrous Mound','Shallows (Dry)'],
+    ['sc_lettuce','Lettuce Jungle Tree','Great Sandwich'],['sc_jelly','Agar Jelly Mound','Jelly Fens'],
+    ['sc_sparkbush','Static Wool Bush','Static Hills'],['sc_floatapple','Floating Apple Tree','Upside-Down Orchard'],
+    ['sc_pollen','Golden Sneeze-Flower','Sneezewoods'],['sc_vortex','Plughole Whirlpool','Plughole Gorge'],
+    ['sc_signpost','Quest Signpost','World Roads'],['sc_campfire_map','Safe Campfire Tile','Field Rest Hex']
+  ];
+  $('mapSceneryGrid').innerHTML = MAP_SCENERY.map(([k, name, where]) => {
+    const src = renderGrid(SPRITES[k], k);
+    return `<div class="ui-card" data-status="new">
+      <div class="ui-pair"><img class="px" src="${src}" width="44" height="44" alt=""><img class="px" src="${src}" width="20" height="20" alt=""></div>
+      <h4>${name} <code>12×12</code></h4>
+      <p>${where}</p>
+    </div>`;
+  }).join('');
+
   /* ==================== 8. STEEDS & FAST TRAVEL ==================== */
   const STEEDS = [
     { id:'SD-01', status:'liked', sp:'steed_trolley', name:'The Feral Shopping Trolley', perk:'+3 moves/day (1 wonky wheel)', desc:'Earned from the Mall\'s "Trolley Problem" quest. Drifts slightly left, unstoppable downhill.' },
@@ -2497,6 +3013,22 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       ${voteHtml(p.id, 'Pencil Case: ' + p.name)}
     </div>
   `).join('');
+
+  /* 9C: 12x12 Forage Nodes & Reagent Bottle Icons */
+  const FORAGE_ICONS = [
+    ['fg_oats','Wild Oats','Starch forage (Clockfields)'],['fg_berries','Glucose Berries','Sugar forage (Woods)'],
+    ['fg_kelp','Pond Kelp','Minerals/Fibre (Jelly Fens)'],['fg_chickpea','Protein Pods','Amino acids (Sandwich)'],
+    ['rg_benedict','Benedict\'s','Brick-red reducing sugar test'],['rg_iodine','Iodine Solution','Blue-black starch test'],
+    ['rg_biuret','Biuret Reagent','Lilac protein test'],['rg_ethanol','Ethanol Emulsion','Milky white lipid test']
+  ];
+  $('forageGrid').innerHTML = FORAGE_ICONS.map(([k, name, where]) => {
+    const src = renderGrid(SPRITES[k], k);
+    return `<div class="ui-card" data-status="liked">
+      <div class="ui-pair"><img class="px" src="${src}" width="44" height="44" alt=""><img class="px" src="${src}" width="18" height="18" alt=""></div>
+      <h4>${name} <code>12×12</code></h4>
+      <p>${where}</p>
+    </div>`;
+  }).join('');
 
   /* ==================== 10. MALL, BOSS TRIALS, FAMILIARS & GEAR ==================== */
   const MALL_ITEMS = [
