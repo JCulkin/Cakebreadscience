@@ -165,13 +165,20 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 .art-body p{font-size:13.5px;color:#3f3f46;line-height:1.4}
 .zoom-pill{position:absolute;right:8px;bottom:8px;background:rgba(17,17,17,.8);color:#fff;font:700 11px/1 'Barlow',Arial,sans-serif;padding:4px 7px;border-radius:4px;pointer-events:none}
 
-/* Inline In-Game Pixel-Art Pairing Strip (on every AI banner & portrait card) */
-.px-dock{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#1b1824;border:2px solid #facc15;border-radius:6px;padding:6px 10px;margin-top:4px}
-.px-dock .px-lbl{font:800 10.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.7px;color:#facc15;margin-right:2px}
-.px-dock img.px{width:auto;height:auto;cursor:default;transform:none!important}
-.art-banner .px-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#0e0d14;border-top:1.5px solid #27272a;padding:7px 13px}
-.art-banner .px-strip .px-lbl{font:800 11px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#facc15;margin-right:4px}
-.art-banner .px-strip img.px{width:auto;height:auto;cursor:default;transform:none!important}
+/* Inline In-Game Pixel-Art Pairing Strip (Multi-Version HD 42x54 & 48x48 Studio Sprites) */
+.px-multi{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;background:#16141f;border:2px solid #facc15;border-radius:6px;padding:9px;margin-top:4px}
+.px-multi-hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font:800 11px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#facc15;padding-bottom:4px;border-bottom:1px solid #2e2a3d}
+.px-ver{display:flex;flex-direction:column;align-items:center;gap:5px;background:linear-gradient(180deg,#262336 0%,#1c1928 72%,#2c3b29 72%);border:1.5px solid #3f3a54;border-radius:5px;padding:7px 5px 6px;text-align:center}
+.px-ver.tall img.px{width:84px;height:108px;cursor:zoom-in}
+.px-ver.sq img.px{width:88px;height:88px;cursor:zoom-in}
+.px-ver span{font:700 11px/1.15 'Barlow',Arial,sans-serif;color:#e4e4e7}
+.art-banner .px-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;background:#0e0d14;border-top:2px solid #facc15;padding:10px 12px}
+.art-banner .px-strip .px-lbl{grid-column:1/-1;font:800 11.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#facc15;display:flex;justify-content:space-between;align-items:center}
+.art-banner .px-strip .px-ver{background:linear-gradient(180deg,#232033 0%,#181624 72%,#263628 72%)}
+.art-banner .px-strip .px-ver img.px{width:88px;height:88px;cursor:zoom-in;transform:none!important}
+.px-mini-row{grid-column:1/-1;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed #2e2a3d}
+.px-mini-row small{font:700 10.5px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#a1a1aa;letter-spacing:.6px;margin-right:2px}
+.px-mini-row img.px{width:auto;height:auto;cursor:default;transform:none!important}
 
 /* Weather toggle & Hex-tile NPC token preview */
 .wx-bar{display:flex;gap:6px;align-items:center}
@@ -267,12 +274,12 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       <div class="art-banner" data-status="liked">
         <div class="art-frame"><img src="/staging-review/img/breadventure/story_spillage.webp" alt="The Great Spillage" data-zoom="The Great Spillage — 1,000 years ago, the First Lab spilled across the valley, awakening everyday lab objects into a bright surreal world."><span class="zoom-pill">Click to zoom</span></div>
         <div class="art-cap"><div><b>The Great Spillage (1,000 Years Ago)</b><br><span>Bright, weird world built over ancient laboratory ruins</span></div><span class="st liked">★ Liked So Far</span></div>
-        <div class="px-strip" data-px="guild_chem24:44,npc_starter:40,sc_cu_blue:34,sc_pollen:34"></div>
+        <div class="px-strip" data-studio="world:story_spillage" data-px="guild_chem24:36,npc_starter:34,sc_cu_blue:28,sc_pollen:28"></div>
       </div>
       <div class="art-banner" data-status="new">
         <div class="art-frame"><img src="/staging-review/img/breadventure/story_crumbmaw_lair.webp" alt="Crumbmaw's Volcano Hearth" data-zoom="Crumbmaw's Volcano Hearth — Coiled on burnt scones and stolen lab gear above a glowing fissure of the original Spillage."><span class="zoom-pill">Click to zoom</span></div>
         <div class="art-cap"><div><b>Crumbmaw's Lair &amp; Secret Hoard</b><br><span>Why did he really snatch Professor Cake? 7 pitches below</span></div><span class="st new">💡 Concept Art</span></div>
-        <div class="px-strip" data-px="ADV:dragonzz:44,crumbmaw_awake:48,startercellar24:44"></div>
+        <div class="px-strip" data-studio="world:story_crumbmaw_lair" data-px="ADV:dragonzz:38,crumbmaw_awake:40,startercellar24:36"></div>
       </div>
     </div>
 
@@ -327,7 +334,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     <div class="art-banner" data-status="new">
       <div class="art-frame"><img src="/staging-review/img/breadventure/factions_crests.webp" alt="The Four Factions Heraldic Crests" data-zoom="The Four Factions Crests — Biology (Leaf & Mushroom), Chemistry (Conical Flask & Crystals), Physics (Brass Pendulum & Prism), and Lord Rote's Order (Iron Ledger & Red Quill)."><span class="zoom-pill">Click to zoom</span></div>
       <div class="art-cap"><div><b>The Four Factions · Heraldic Crest Concept</b><br><span>Biology · Chemistry · Physics · Lord Rote's Order</span></div><span class="st new">💡 Concept Art</span></div>
-      <div class="px-strip" data-px="fbadge_bio:36,guild_bio24:46,fbadge_chem:36,guild_chem24:46,fbadge_phys:36,guild_phys24:46,fbadge_rote:36,guild_rote24:46"></div>
+      <div class="px-strip" data-studio="world:factions" data-px="fbadge_bio:30,guild_bio24:36,fbadge_chem:30,guild_chem24:36,fbadge_phys:30,guild_phys24:36,fbadge_rote:30,guild_rote24:36"></div>
     </div>
     <div class="grid wide" id="factionGrid"></div>
 
@@ -359,22 +366,22 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       <div class="art-banner" data-status="liked">
         <div class="art-frame"><img src="/staging-review/img/breadventure/zone_clockfields.webp" alt="Clockwork Clockfields" data-zoom="Clockwork Clockfields — Giant brass dandelion clocks, ticking pendulum windmills, gear hedgerows, and drifting bronze pocket watches."><span class="zoom-pill">Click to zoom</span></div>
         <div class="art-cap"><div><b>Clockwork Clockfields</b><br><span>Physics · Waves, Frequency &amp; Time</span></div><span class="st liked">★ Liked So Far</span></div>
-        <div class="px-strip" data-px="windmill24:46,clocktower24:46,mon_latemayor:42,sc_dandelion:34,sc_gearhedge:34"></div>
+        <div class="px-strip" data-studio="world:zone_clockfields" data-px="windmill24:36,clocktower24:36,mon_latemayor:34,sc_dandelion:28,sc_gearhedge:28"></div>
       </div>
       <div class="art-banner" data-status="liked">
         <div class="art-frame"><img src="/staging-review/img/breadventure/zone_copper_sulphate.webp" alt="Copper Sulphate Shallows" data-zoom="Copper Sulphate Shallows — Chalk-white anhydrous flats turning dazzling electric-blue hydrated crystals wherever a rain cloud passes!"><span class="zoom-pill">Click to zoom</span></div>
         <div class="art-cap"><div><b>Copper Sulphate Shallows</b><br><span>Chemistry · Reversible Reactions (Rain turns white → blue!)</span></div><span class="st liked">★ Liked So Far</span></div>
-        <div class="px-strip" data-px="crystalkiln24:46,mon_pentahydrate:44,sc_cu_blue:34,sc_cu_white:34,mon_anhydrous:40"></div>
+        <div class="px-strip" data-studio="world:zone_copper_sulphate" data-px="crystalkiln24:36,mon_pentahydrate:36,sc_cu_blue:28,sc_cu_white:28,mon_anhydrous:34"></div>
       </div>
       <div class="art-banner" data-status="new">
         <div class="art-frame"><img src="/staging-review/img/breadventure/zone_great_sandwich.webp" alt="The Great Sandwich & Jelly Fens" data-zoom="The Great Sandwich & Jelly Fens — Stratified bread-crust cliffs, emerald lettuce jungles, cheddar canyons, and wobbly agar jelly marshes below."><span class="zoom-pill">Click to zoom</span></div>
         <div class="art-cap"><div><b>The Great Sandwich &amp; Jelly Fens</b><br><span>Biology &amp; Geology · Foraging + Osmosis Marshes</span></div><span class="st new">💡 Concept Art</span></div>
-        <div class="px-strip" data-px="sandwicharch24:46,sc_lettuce:34,sc_jelly:34,mon_lilypad:40"></div>
+        <div class="px-strip" data-studio="world:zone_great_sandwich" data-px="sandwicharch24:36,sc_lettuce:28,sc_jelly:28,mon_lilypad:34"></div>
       </div>
       <div class="art-banner" data-status="new">
         <div class="art-frame"><img src="/staging-review/img/breadventure/zone_static_hills.webp" alt="The Static Hills & Upside-Down Orchard" data-zoom="The Static Hills & Upside-Down Orchard — Fuzzy crackling electrostatic hills bordering an orchard where red apples float upwards into the sky."><span class="zoom-pill">Click to zoom</span></div>
         <div class="art-cap"><div><b>The Static Hills &amp; Upside-Down Orchard</b><br><span>Physics · Electrostatics &amp; Gravity Glitches</span></div><span class="st new">💡 Concept Art</span></div>
-        <div class="px-strip" data-px="statictower24:46,sc_sparkbush:34,sc_floatapple:34,npc_kevin:40"></div>
+        <div class="px-strip" data-studio="world:zone_static_hills" data-px="statictower24:36,sc_sparkbush:28,sc_floatapple:28,npc_kevin:34"></div>
       </div>
     </div>
     <div class="grid" id="zoneGrid"></div>
@@ -406,8 +413,8 @@ header a.pill:hover{border-color:#facc15;color:#fff}
         </div>
       </div>
     </div>
-    <div class="subh">7C · <span>Live In-Game 2.5D Hex-Map Mockups (Clockfields &amp; Interactive Shallows)</span></div>
-    <p class="lede" style="margin-top:-2px">Rendered with Breadventure Land's actual <code>G-01</code> 2.5D hex-cliff renderer and brand-new <code>24×24</code> / <code>12×12</code> pixel sprites. Click the <b>Rain / Dry Sun</b> toggle on Copper Sulphate Shallows to watch the reversible reaction transform the entire hex map!</p>
+    <div class="subh">7C · <span>Live In-Game 2.5D Hex-Map Mockups (4 New Expansion Zones)</span></div>
+    <p class="lede" style="margin-top:-2px">Rendered live with Breadventure Land's actual <code>G-01</code> 2.5D hex-cliff renderer and outlined pixel sprites. Click the <b>Rain / Dry Sun</b> toggle on Copper Sulphate Shallows to watch the reversible reaction transform the entire hex map!</p>
     <div class="grid two" style="margin-top:6px;margin-bottom:14px">
       <div class="exp-card" data-status="liked">
         <div class="exp-head" style="background:#92400e">
@@ -436,6 +443,30 @@ header a.pill:hover{border-color:#facc15;color:#fff}
           <div class="cvote" data-id="MAP-CUSO4" data-title="In-Game Hex Map: Copper Sulphate Shallows (Rain/Dry)"></div>
         </div>
       </div>
+      <div class="exp-card" data-status="new">
+        <div class="exp-head" style="background:#166534">
+          <h3>In-Game Map: The Great Sandwich &amp; Jelly Fens</h3>
+          <span>Crust Cliffs · Lettuce Jungle · Cheddar Fault · Agar Marshes</span>
+        </div>
+        <svg id="svgSandwich" viewBox="0 0 540 315"></svg>
+        <div class="exp-body">
+          <p>Stratified biome bands descending from golden Crust-Cliff Archways through Lettuce Jungle into shimmering pink-and-teal Jelly Fens.</p>
+          <div class="chips" id="sandwichChips"></div>
+          <div class="cvote" data-id="MAP-SAND" data-title="In-Game Hex Map: Great Sandwich & Jelly Fens"></div>
+        </div>
+      </div>
+      <div class="exp-card" data-status="new">
+        <div class="exp-head" style="background:#5b21b6">
+          <h3>In-Game Map: Static Hills &amp; Upside-Down Orchard</h3>
+          <span>Van de Graaff Spire · Spark Bushes · Floating Apples · Kevin</span>
+        </div>
+        <svg id="svgStatic" viewBox="0 0 540 315"></svg>
+        <div class="exp-body">
+          <p>Crackling violet wool hills around the Van de Graaff Spire, linked across a copper bridge to an orchard where gravity is upside-down.</p>
+          <div class="chips" id="staticChips"></div>
+          <div class="cvote" data-id="MAP-STAT" data-title="In-Game Hex Map: Static Hills & Upside-Down Orchard"></div>
+        </div>
+      </div>
     </div>
 
     <div class="subh">7D · <span>10 New 24×24 Outlined World-Map Landmarks &amp; Buildings</span></div>
@@ -457,12 +488,12 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       <div class="art-banner" data-status="liked">
         <div class="art-frame"><img src="/staging-review/img/breadventure/steed_trolley.webp" alt="The Feral Shopping Trolley" data-zoom="The Feral Shopping Trolley — Earned from the Mall's Trolley Problem quest. One crooked front wheel, leather saddle, crimson pennant, unstoppable downhill!"><span class="zoom-pill">Click to zoom</span></div>
         <div class="art-cap"><div><b>The Feral Shopping Trolley</b><br><span>Mall Quest Mount · +3 moves/day (1 wonky wheel)</span></div><span class="st liked">★ Liked So Far</span></div>
-        <div class="px-strip" data-px="steed_trolley:44"></div>
+        <div class="px-strip" data-studio="world:steed_trolley" data-px="steed_trolley:36"></div>
       </div>
       <div class="art-banner" data-status="new">
         <div class="art-frame"><img src="/staging-review/img/breadventure/steeds_parade.webp" alt="Absurd Quest Steeds" data-zoom="Absurd Quest Steeds — Swivel Chair of Destiny, Gerald the Space Hopper, Retired Giant Woodlouse, and Staff-Room Tea Trolley."><span class="zoom-pill">Click to zoom</span></div>
         <div class="art-cap"><div><b>Absurd Quest Steeds Line-Up</b><br><span>Swivel Chair · Space Hopper · Giant Woodlouse · Tea Trolley</span></div><span class="st new">💡 Concept Art</span></div>
-        <div class="px-strip" data-px="steed_chair:42,steed_hopper:42,steed_woodlouse:42,steed_teatrolley:42"></div>
+        <div class="px-strip" data-studio="world:steeds_parade" data-px="steed_chair:34,steed_hopper:34,steed_woodlouse:34,steed_teatrolley:34"></div>
       </div>
     </div>
     <div class="grid compact" id="steedGrid"></div>
@@ -480,7 +511,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     <div class="art-banner" data-status="liked">
       <div class="art-frame"><img src="/staging-review/img/breadventure/lunchbox_biomolecules.webp" alt="The Biomolecule Lunchbox & Lab Bench" data-zoom="The Biomolecule Lunchbox & Cakelab Bench — Forage ingredients, run Benedict's / Iodine / Biuret / Ethanol tests, digest with enzymes, and fold amino-acid proteins."><span class="zoom-pill">Click to zoom</span></div>
       <div class="art-cap"><div><b>The Biomolecule Lunchbox &amp; Reagent Bench</b><br><span>Forage → Food Tests → Enzyme Digestion → Balanced Diet</span></div><span class="st liked">★ Liked So Far</span></div>
-      <div class="px-strip" data-px="bio_lunchbox:42,bio_benedict:42,bio_enzyme:42,bio_protein:42,rg_iodine:34,rg_biuret:34,rg_ethanol:34"></div>
+      <div class="px-strip" data-studio="world:lunchbox" data-px="bio_lunchbox:34,bio_benedict:34,bio_enzyme:34,bio_protein:34,rg_iodine:28,rg_biuret:28,rg_ethanol:28"></div>
     </div>
     <div class="pipe">
       <div class="pstep"><span class="num">STEP 1 · FORAGE</span><b>Gather Raw Ingredients</b><p style="font-size:13px;color:#444">Collect mystery pods, pond kelp, oats, nuts &amp; egg-pebbles across biomes — you don't know their nutrient profile until you test them.</p></div>
@@ -495,7 +526,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     <div class="art-banner" data-status="liked">
       <div class="art-frame"><img src="/staging-review/img/breadventure/pencil_case_charms.webp" alt="The Enchanted Pencil Case" data-zoom="The Enchanted Pencil Case — Gold Star Sticker, Scented Rubber, Bendy Pencil, Glow-in-the-Dark Ruler, Protractor of Righteous Angles, and The Lost Lid."><span class="zoom-pill">Click to zoom</span></div>
       <div class="art-cap"><div><b>The Enchanted Pencil Case</b><br><span>Passive stationery charm slots with school-bag comedy</span></div><span class="st liked">★ Liked So Far</span></div>
-      <div class="px-strip" data-px="pc_star:40,pc_rubber:40,pc_pencil:40,pc_ruler:40,cls_protractor:40,pc_highlighter:40,pc_tippex:40,pc_lid:40"></div>
+      <div class="px-strip" data-studio="world:pencil_case" data-px="pc_star:32,pc_rubber:32,pc_pencil:32,pc_ruler:32,cls_protractor:32,pc_highlighter:32,pc_tippex:32,pc_lid:32"></div>
     </div>
     <div class="grid compact" id="pencilGrid"></div>
 
@@ -515,7 +546,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     <div class="art-banner" data-status="new">
       <div class="art-frame"><img src="/staging-review/img/breadventure/breadventure_mall.webp" alt="The Breadventure Mall" data-zoom="The Breadventure Mall — Grand glass-and-brass conservatory packed with Stationery, Reagent, Steed, and Mystery Crate stalls, with a Delivery Owl overhead."><span class="zoom-pill">Click to zoom</span></div>
       <div class="art-cap"><div><b>The Breadventure Mall</b><br><span>Multi-stall coin hub · Stationery · Reagents · Steeds · Delivery Owl</span></div><span class="st new">💡 Concept Art</span></div>
-      <div class="px-strip" data-px="mall24:48,npc_twinshop:42,delivery_owl:44,crate_rare:38,crate_mythic:38"></div>
+      <div class="px-strip" data-studio="world:mall" data-px="mall24:38,npc_twinshop:34,delivery_owl:36,crate_rare:32,crate_mythic:32"></div>
     </div>
     <div class="grid" id="mallGrid"></div>
 
@@ -557,6 +588,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 <script src="/breadventure/adventurer-pixel.js"></script>
 <script src="/breadventure/bland.js"></script>
 <script src="/breadventure/adventurer-shell.js"></script>
+<script src="/staging-review/breadventure-pixel-studio.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -2580,26 +2612,27 @@ header a.pill:hover{border-color:#facc15;color:#fff}
   `).join('');
 
   /* ==================== 3. NPC GALLERY ==================== */
+  const safeAdvIcon = (k) => (window.ADV && ADV.ICONS && (ADV.ICONS[k] || (ADV.IMG && ADV.IMG[k]))) ? ADV.icon(k) : renderGrid(SPRITES.ui_echo, 'ui_echo');
+
   const NPC_ART = [
-    { id:'NPC-01', status:'live', mascot:true, img:'/img/mascot/professor.webp', pxUrl:'/img/mascot/professor-pixel.png', name:'Professor Cake', role:'Cakelab Founder · Already in Game', desc:'Our existing hero mascot! Baker-scientist currently "kidnapped" by Crumbmaw (though rumour says he\'s been quietly annotating Crumbmaw\'s oven recipes).' },
-    { id:'NPC-02', status:'liked', img:'/staging-review/img/breadventure/npc_granny_mycelia.webp', px:['npc_mycelia'], name:'Granny Mycelia', role:'Biology Elder', desc:'Warm, cryptic fungal matriarch who sends spore-postcards through the soil network and knows every root in the forest.' },
-    { id:'NPC-03', status:'liked', img:'/staging-review/img/breadventure/npc_kevin_electron.webp', px:['npc_kevin'], name:'Kevin the Last Electron', role:'Wandering Quest-Giver', desc:'Anxious, buzzing little particle desperately searching for a stable outer shell. Always has a terrible pun and a weird errand.' },
-    { id:'NPC-04', status:'liked', img:'/staging-review/img/breadventure/npc_duchess_isotope.webp', px:['npc_isotope'], name:'Duchess Isotope', role:'Aristocrat / Chemist', desc:'Glamorous, slightly unstable noblewoman who glows faint green when excited and changes her mind every half-life.' },
-    { id:'NPC-05', status:'liked', img:'/staging-review/img/breadventure/npc_lord_rote.webp', px:['npc_rote'], name:'Lord Rote', role:'Main Antagonist', desc:'Tall, joyless memorisation-zealot who wants students to parrot facts without understanding why. Believes curiosity caused the Great Spillage.' },
-    { id:'NPC-06', status:'liked', img:'/staging-review/img/breadventure/npc_sourdough_starter.webp', px:['npc_starter'], name:'The Forgotten Sourdough Starter', role:'Cakelab Cellar Oracle', desc:'Sentient, bubbling antique jar in the cellar. Not evil, just endlessly hungry — and remembers the day of the Great Spillage.' },
-    { id:'NPC-07', status:'new', img:'/staging-review/img/breadventure/npc_beaker_moth.webp', px:['npc_beaker','npc_moth'], name:'Baron Von Beaker & The Lightbulb Moth', role:'Chemistry Guildmaster & Optics Sage', desc:'A pompous conical-flask gentleman who keeps boiling his moustache, alongside a spectacled giant moth who guards the Lighthouse.' }
+    { id:'NPC-01', status:'live', mascot:true, img:'/img/mascot/professor.webp', customPx:[{ label:'In-Game Pixel HD', src:'/img/mascot/professor-pixel-hd.webp' }, { label:'Map Sprite', src:'/img/mascot/professor-pixel.png' }], name:'Professor Cake', role:'Cakelab Founder · Already in Game', desc:'Our existing hero mascot! Baker-scientist currently "kidnapped" by Crumbmaw (though rumour says he\'s been quietly annotating Crumbmaw\'s oven recipes).' },
+    { id:'NPC-02', status:'liked', img:'/staging-review/img/breadventure/npc_granny_mycelia.webp', studio:'granny_mycelia', name:'Granny Mycelia', role:'Biology Elder', desc:'Warm, cryptic fungal matriarch who sends spore-postcards through the soil network and knows every root in the forest.' },
+    { id:'NPC-03', status:'liked', img:'/staging-review/img/breadventure/npc_kevin_electron.webp', studio:'kevin_electron', name:'Kevin the Last Electron', role:'Wandering Quest-Giver', desc:'Anxious, buzzing little particle desperately searching for a stable outer shell. Always has a terrible pun and a weird errand.' },
+    { id:'NPC-04', status:'liked', img:'/staging-review/img/breadventure/npc_duchess_isotope.webp', studio:'duchess_isotope', name:'Duchess Isotope', role:'Aristocrat / Chemist', desc:'Glamorous, slightly unstable noblewoman who glows faint green when excited and changes her mind every half-life.' },
+    { id:'NPC-05', status:'liked', img:'/staging-review/img/breadventure/npc_lord_rote.webp', studio:'lord_rote', name:'Lord Rote', role:'Main Antagonist', desc:'Tall, joyless memorisation-zealot who wants students to parrot facts without understanding why. Believes curiosity caused the Great Spillage.' },
+    { id:'NPC-06', status:'liked', img:'/staging-review/img/breadventure/npc_sourdough_starter.webp', studio:'sourdough_starter', name:'The Forgotten Sourdough Starter', role:'Cakelab Cellar Oracle', desc:'Sentient, bubbling antique jar in the cellar. Not evil, just endlessly hungry — and remembers the day of the Great Spillage.' },
+    { id:'NPC-07', status:'new', img:'/staging-review/img/breadventure/npc_beaker_moth.webp', studio:'beaker_moth', name:'Baron Von Beaker & The Lightbulb Moth', role:'Chemistry Guildmaster & Optics Sage', desc:'A pompous conical-flask gentleman who keeps boiling his moustache, alongside a spectacled giant moth who guards the Lighthouse.' }
   ];
   $('npcArtGrid').innerHTML = NPC_ART.map(n => {
-    const pxImgs = n.pxUrl
-      ? `<img class="px bob" src="${n.pxUrl}" width="56" height="56" alt="In-game pixel ${n.name}">`
-      : n.px.map(k => `<img class="px bob" src="${renderGrid(SPRITES[k], k)}" width="56" height="56" alt="Pixel ${n.name}">`).join('');
+    const vers = n.customPx ? n.customPx : BV_STUDIO.resolve('npc', n.studio);
+    const verHtml = vers.map(v => `<div class="px-ver tall"><img class="px bob" src="${v.src}" alt="${n.name} ${v.label}" data-zoom="${n.name} (${v.label}) — 42×54 In-Game Pixel Art"><span>${v.label}</span></div>`).join('');
     return `
     <div class="art-card ${n.status === 'liked' ? 'hl-liked' : n.status === 'live' ? 'hl-live' : 'hl-new'}" data-status="${n.status}">
       <div class="art-shot ${n.mascot ? 'mascot' : ''}"><img src="${n.img}" alt="${n.name}" data-zoom="${n.name} — ${n.desc.replace(/"/g, '&quot;')}"><span class="zoom-pill">Click to zoom</span></div>
       <div class="art-body">
         <div class="card-top">${stPill(n.status)}<span class="meta">${n.role}</span></div>
         <h3>${n.name}</h3>
-        <div class="px-dock"><span class="px-lbl">In-Game Pixel</span>${pxImgs}</div>
+        <div class="px-multi"><div class="px-multi-hd"><span>In-Game 42×54 Pixel Versions</span><span>${vers.length} options</span></div>${verHtml}</div>
         <p>${n.desc}</p>
         ${n.status === 'live' ? '' : voteHtml(n.id, 'NPC: ' + n.name)}
       </div>
@@ -2607,23 +2640,25 @@ header a.pill:hover{border-color:#facc15;color:#fff}
   }).join('');
 
   const NPCS = [
-    { id:'NPC-08', status:'new', sp:'npc_tidy', bg:'day', name:'The Tidy Monarch', role:'Ruler of Static Hills', desc:'Obsessive perfectionist who irons the grass and has declared war on entropy (spoiler: entropy is winning).' },
-    { id:'NPC-10', status:'new', sp:'npc_librarian', bg:'lab', name:'Librarian of the Spilled Stacks', role:'Keeper of Fines', desc:'A floating, sternly-bespectacled tower of overdue textbooks enforcing a 1,000-year late fee.' },
-    { id:'NPC-11', status:'new', sp:'npc_twinshop', bg:'sand', name:'Captains Till & Bell', role:'Mall Proprietors', desc:'Two-headed Mall shopkeeper: Till loves giving discounts, Bell hates parting with stock. They bicker through every transaction.' },
-    { id:'NPC-12', status:'new', sp:'npc_plumb', bg:'brass', name:'Sergeant Plumb-Bob', role:'Physics Quartermaster', desc:'Measures everything twice, refuses to stand on slopes that aren\'t 30°, and guards the guild\'s spare Newtons.' },
-    { id:'NPC-13', status:'new', sp:'npc_pip', bg:'lab', name:'Pip the Enzyme Alchemist', role:'Lunchbox Mentor', desc:'Cheerful Cakelab sous-chef who teaches Food Tests & Digestion — and shrieks if you denature her amylase.' },
-    { id:'NPC-14', status:'new', sp:'npc_pigeon', bg:'day', name:'Barnaby the Retired Pigeon', role:'Pigeon Post Dispatcher', desc:'Grumpy aviator-goggled pigeon who runs the fast-travel perch network and judges your luggage weight.' }
+    { id:'NPC-08', status:'new', studio:'tidy_monarch', bg:'day', name:'The Tidy Monarch', role:'Ruler of Static Hills', desc:'Obsessive perfectionist who irons the grass and has declared war on entropy (spoiler: entropy is winning).' },
+    { id:'NPC-10', status:'new', studio:'librarian', bg:'lab', name:'Librarian of the Spilled Stacks', role:'Keeper of Fines', desc:'A floating, sternly-bespectacled tower of overdue textbooks enforcing a 1,000-year late fee.' },
+    { id:'NPC-11', status:'new', studio:'twinshop', bg:'sand', name:'Captains Till & Bell', role:'Mall Proprietors', desc:'Two-headed Mall shopkeeper: Till loves giving discounts, Bell hates parting with stock. They bicker through every transaction.' },
+    { id:'NPC-12', status:'new', studio:'plumb_bob', bg:'brass', name:'Sergeant Plumb-Bob', role:'Physics Quartermaster', desc:'Measures everything twice, refuses to stand on slopes that aren\'t 30°, and guards the guild\'s spare Newtons.' },
+    { id:'NPC-13', status:'new', studio:'pip_enzyme', bg:'lab', name:'Pip the Enzyme Alchemist', role:'Lunchbox Mentor', desc:'Cheerful Cakelab sous-chef who teaches Food Tests & Digestion — and shrieks if you denature her amylase.' },
+    { id:'NPC-14', status:'new', studio:'barnaby_pigeon', bg:'day', name:'Barnaby the Retired Pigeon', role:'Pigeon Post Dispatcher', desc:'Grumpy aviator-goggled pigeon who runs the fast-travel perch network and judges your luggage weight.' }
   ];
-  $('npcGrid').innerHTML = NPCS.map(n => `
+  $('npcGrid').innerHTML = NPCS.map(n => {
+    const src = BV_STUDIO.resolve('npc', n.studio)[0].src;
+    return `
     <div class="${cardCls(n.status)}" data-status="${n.status}">
       <div class="card-top">${stPill(n.status)}</div>
-      <div class="stage ${n.bg}"><img class="px bob" src="${renderGrid(SPRITES[n.sp], n.sp)}" width="68" height="68" alt="${n.name}"></div>
-      <div class="meta">${n.role}</div>
+      <div class="stage ${n.bg}" style="min-height:126px"><img class="px bob" src="${src}" width="84" height="108" alt="${n.name}" data-zoom="${n.name} — 42×54 In-Game Pixel Art"></div>
+      <div class="meta">${n.role} · 42×54 Pixel</div>
       <h3>${n.name}</h3>
       <p>${n.desc}</p>
       ${voteHtml(n.id, 'NPC: ' + n.name)}
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 
   /* 3C: In-Game Map Quest-Giver Tokens on Hex Tiles */
   const NPC_TOKENS = [
@@ -2651,37 +2686,43 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 
   /* ==================== 4. MONSTERS & BOSSES GALLERY ==================== */
   const MONSTER_ART = [
-    { id:'MON-A1', img:'/staging-review/img/breadventure/boss_crumbmaw_awake.webp', px:['crumbmaw_awake','crumbmaw_shield'], tag:'World Boss · Phase 2', name:'Awake Crumbmaw (Tri-Science Barrier)', desc:'Colossal bakery dragon roaring on tile 7,0 with orbiting Biology (emerald), Chemistry (violet), and Physics (cyan) ward orbs.' },
-    { id:'MON-A2', img:'/staging-review/img/breadventure/boss_pentahydrate.webp', px:['mon_pentahydrate','mon_anhydrous'], tag:'Copper Sulphate Shallows Boss', name:'The Pentahydrate', desc:'Towering electric-blue hydrated crystal titan — heat it up and its armour crumbles into weak white anhydrous powder!' },
-    { id:'MON-A3', img:'/staging-review/img/breadventure/boss_late_mayor.webp', px:['mon_latemayor'], tag:'Clockwork Clockfields Boss', name:'The Late Mayor', desc:'Frantic pocket-watch gentleman whose attacks speed up or slow down with wave frequency across the golden meadow.' },
-    { id:'MON-A4', img:'/staging-review/img/breadventure/boss_brine_kraken.webp', px:['kraken24'], tag:'Voltaic Archipelago Boss', name:'The Brine Kraken', desc:'Giant magenta-and-teal kraken wrapped in glowing copper electrolysis coils and cubic salt crystals.' },
-    { id:'MON-A5', img:'/staging-review/img/breadventure/mob_paperclip_bagair.webp', px:['mon_paperclip','mon_bagair'], tag:'Comedic Encounter Duo', name:'Paperclip Pretender & The Bag of Air', desc:'A mischievous wire gremlin unfolding from a giant paperclip next to a smug, inflated 90%-nitrogen crisp packet.' },
-    { id:'MON-A6', img:'/staging-review/img/breadventure/mob_bookwyrm_misfold.webp', px:['mon_bookwyrm','mon_misfold'], tag:'Dungeon Encounter Duo', name:'Overdue Book-Wyrm & Misfolded Protein Blob', desc:'An accordion textbook dragon with furious red stamps alongside a tangled rainbow amino-acid crafting mishap.' }
+    { id:'MON-A1', img:'/staging-review/img/breadventure/boss_crumbmaw_awake.webp', studio:'crumbmaw', tag:'World Boss · 3 Versions', name:'Awake Crumbmaw', desc:'Colossal bakery dragon roaring on tile 7,0 — compare standard Awake, Tri-Science Barrier Phase 2, and Cooling-Furnace Woolly Scarf!' },
+    { id:'MON-A2', img:'/staging-review/img/breadventure/boss_pentahydrate.webp', studio:'pentahydrate', tag:'Copper Sulphate Boss · 3 States', name:'The Pentahydrate', desc:'Electric-blue hydrated crystal titan — watch all 3 reversible reaction states: Hydrated Blue → Heating/Cracking → Weak White Anhydrous!' },
+    { id:'MON-A3', img:'/staging-review/img/breadventure/boss_late_mayor.webp', studio:'late_mayor', tag:'Clockwork Clockfields Boss', name:'The Late Mayor', desc:'Frantic pocket-watch gentleman whose attacks speed up or slow down with wave frequency — shown in Phase 1 & Pendulum Overdrive!' },
+    { id:'MON-A4', img:'/staging-review/img/breadventure/boss_brine_kraken.webp', studio:'brine_kraken', tag:'Voltaic Archipelago Boss', name:'The Brine Kraken', desc:'Giant magenta-and-teal kraken wrapped in glowing copper electrolysis coils and cubic salt crystals.' },
+    { id:'MON-A5', img:'/staging-review/img/breadventure/mob_paperclip_bagair.webp', studio:'paperclip_bagair', tag:'Comedic Encounter Duo', name:'Paperclip Pretender & The Bag of Air', desc:'A mischievous wire gremlin unfolding from a giant paperclip next to a smug, inflated 90%-nitrogen crisp packet.' },
+    { id:'MON-A6', img:'/staging-review/img/breadventure/mob_bookwyrm_misfold.webp', studio:'bookwyrm_misfold', tag:'Dungeon Encounter Duo', name:'Overdue Book-Wyrm & Misfolded Protein Blob', desc:'An accordion textbook dragon with furious red stamps alongside a tangled rainbow amino-acid crafting mishap.' }
   ];
-  $('monsterArtGrid').innerHTML = MONSTER_ART.map(m => `
+  $('monsterArtGrid').innerHTML = MONSTER_ART.map(m => {
+    const vers = BV_STUDIO.resolve('boss', m.studio);
+    const verHtml = vers.map(v => `<div class="px-ver sq"><img class="px bob" src="${v.src}" alt="${m.name} ${v.label}" data-zoom="${m.name} (${v.label}) — 48×48 In-Game Pixel Art"><span>${v.label}</span></div>`).join('');
+    return `
     <div class="art-card hl-new" data-status="new">
       <div class="art-shot"><img src="${m.img}" alt="${m.name}" data-zoom="${m.name} — ${m.desc.replace(/"/g, '&quot;')}"><span class="zoom-pill">Click to zoom</span></div>
       <div class="art-body">
         <div class="card-top">${stPill('new')}<span class="meta">${m.tag}</span></div>
         <h3>${m.name}</h3>
-        <div class="px-dock"><span class="px-lbl">In-Game Pixel</span>${m.px.map(k => `<img class="px bob" src="${renderGrid(SPRITES[k], k)}" width="58" height="58" alt="Pixel ${m.name}">`).join('')}</div>
+        <div class="px-multi"><div class="px-multi-hd"><span>In-Game 48×48 Shaded Pixel Art</span><span>${vers.length} versions</span></div>${verHtml}</div>
         <p>${m.desc}</p>
         ${voteHtml(m.id, 'Boss/Mob Art: ' + m.name)}
       </div>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
   const LIVE_BOSSES = [
-    ['spore', 'Spore Lord (Bio)', 'Live Ch.2 Boss'],
-    ['hydra', 'Acid Hydra (Chem)', 'Live Ch.2 Boss'],
-    ['golem', 'Granitus (Phys)', 'Live Ch.2 Boss'],
-    ['wraith', 'Cryo-Wraith', 'Live Ch.2 Boss'],
-    ['phantom', 'Plasma Phantom', 'Live Ch.2 Boss'],
+    ['goblin', 'Crumb Goblin', 'Starter Boss'],
+    ['spore', 'Spore Lord (Bio)', 'Surface Boss'],
+    ['hydra', 'Acid Hydra (Chem)', 'Surface Boss'],
+    ['golem', 'Granitus (Phys)', 'Surface Boss'],
+    ['superbug', 'Superbug', 'Ch.2 Bio Boss'],
+    ['magmaw', 'Magmaw', 'Underworld Boss'],
+    ['rustwyrm', 'Rustwyrm', 'Underworld Boss'],
+    ['halflife', 'Half-Life', 'Underworld Boss'],
     ['dragonzz', 'Sleeping Crumbmaw', 'Live at 7,0']
   ];
   $('liveMonsterGrid').innerHTML = LIVE_BOSSES.map(([ic, name, role]) => `
     <div class="card hl-live" data-status="live">
       <div class="card-top">${stPill('live')}</div>
-      <div class="stage" style="min-height:82px"><img class="px" src="${ADV.icon(ic)}" width="58" height="58" alt="${name}"></div>
+      <div class="stage" style="min-height:82px"><img class="px" src="${safeAdvIcon(ic)}" width="62" height="62" alt="${name}"></div>
       <div class="meta">${role}</div>
       <h3>${name}</h3>
     </div>
@@ -2936,6 +2977,34 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     drawShallows(b.dataset.wx);
   });
   $('shallowsChips').innerHTML = [['crystalkiln24','Dehydration Kiln'],['mon_pentahydrate','The Pentahydrate (Wet)'],['mon_anhydrous','Dust-Wraith (Dry)'],['sc_cu_blue','Blue Hydrate Tile']]
+    .map(([k, t]) => `<span class="chip"><img class="px" src="${renderGrid(SPRITES[k], k)}" width="18" height="18" alt="">${t}</span>`).join('');
+
+  /* Live 2.5D Hex Map #3: The Great Sandwich & Jelly Fens */
+  drawExpansion($('svgSandwich'), ['~~bb~~~bb~~','~bbll=llbb~','~blll==lcc~','~~cc=~=jjj~','~~jj=jjjj~~','~~~jjjj~~~~'],
+    { b:'#d97706', l:'#22c55e', c:'#facc15', j:'#f472b6', _bridge:['#78350f','#fde68a','#78350f'],
+      _decor:{ l:renderGrid(SPRITES.sc_lettuce,'sc_lt'), j:renderGrid(SPRITES.sc_jelly,'sc_jl'), b:renderGrid(SPRITES.fg_chickpea,'fg_cp') } },
+    '#0d9488',
+    {
+      '2,1':{ img:renderGrid(SPRITES.sandwicharch24,'sa24'), sz:44 },
+      '7,2':{ img:renderGrid(SPRITES.guild_bio24,'gb24'), sz:42 },
+      '5,4':{ img:renderGrid(SPRITES.mon_lilypad,'lp20'), sz:38 }
+    }
+  );
+  $('sandwichChips').innerHTML = [['sandwicharch24','Crust-Cliff Archway'],['sc_lettuce','Lettuce Jungle'],['sc_jelly','Agar Jelly Mound'],['mon_lilypad','Thing Under Lily Pad']]
+    .map(([k, t]) => `<span class="chip"><img class="px" src="${renderGrid(SPRITES[k], k)}" width="18" height="18" alt="">${t}</span>`).join('');
+
+  /* Live 2.5D Hex Map #4: The Static Hills & Upside-Down Orchard */
+  drawExpansion($('svgStatic'), ['~~vv~~~oo~~','~vvvv=oooo~','~vvv==oooo~','~~vv=~=ooo~','~~vv=vvoo~~','~~~vvvv~~~~'],
+    { v:'#c4b5fd', o:'#86efac', _bridge:['#b45309','#38bdf8','#b45309'],
+      _decor:{ v:renderGrid(SPRITES.sc_sparkbush,'sc_sb'), o:renderGrid(SPRITES.sc_floatapple,'sc_fa') } },
+    '#1e1b4b',
+    {
+      '2,1':{ img:renderGrid(SPRITES.statictower24,'st24'), sz:44 },
+      '8,2':{ img:renderGrid(SPRITES.guild_phys24,'gp24'), sz:42 },
+      '3,4':{ img:renderGrid(SPRITES.npc_kevin,'kv16'), sz:36 }
+    }
+  );
+  $('staticChips').innerHTML = [['statictower24','Van de Graaff Spire'],['sc_sparkbush','Static Wool Bush'],['sc_floatapple','Floating Apple Tree'],['npc_kevin','Kevin the Electron']]
     .map(([k, t]) => `<span class="chip"><img class="px" src="${renderGrid(SPRITES[k], k)}" width="18" height="18" alt="">${t}</span>`).join('');
 
   /* 7D: 10 New 24x24 Map Landmarks */
@@ -3321,18 +3390,26 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       setTimeout(() => $('copyVotes').textContent = 'Copy feedback', 1800);
     } catch (e) { prompt('Copy your feedback:', txt); }
   };
-  /* Populate inline In-Game Pixel strips on every AI concept-art banner */
+  /* Populate inline Multi-Version HD 48x48 In-Game Pixel strips on EVERY AI concept-art banner */
   document.querySelectorAll('.px-strip[data-px]').forEach(el => {
-    const items = el.dataset.px.split(',').map(tok => {
+    let verHtml = '';
+    if (el.dataset.studio) {
+      const [grp, key] = el.dataset.studio.split(':');
+      const vers = BV_STUDIO.resolve(grp, key);
+      verHtml = vers.map(v => `<div class="px-ver sq"><img class="px bob" src="${v.src}" alt="${v.label}" data-zoom="${v.label} — 48×48 In-Game Shaded Pixel Art"><span>${v.label}</span></div>`).join('');
+    }
+    const minis = el.dataset.px.split(',').map(tok => {
       const parts = tok.split(':');
       if (parts[0] === 'ADV') {
         const [, key, sz] = parts;
-        return `<img class="px bob" src="${ADV.icon(key)}" width="${sz}" height="${sz}" alt="${key}">`;
+        return `<img class="px" src="${safeAdvIcon(key)}" width="${sz}" height="${sz}" alt="${key}">`;
       }
       const [key, sz] = parts;
-      return `<img class="px bob" src="${renderGrid(SPRITES[key], key)}" width="${sz}" height="${sz}" alt="${key}">`;
-    });
-    el.innerHTML = `<span class="px-lbl">In-Game Pixel Art:</span>` + items.join('');
+      return `<img class="px" src="${renderGrid(SPRITES[key], key)}" width="${sz}" height="${sz}" alt="${key}">`;
+    }).join('');
+    el.innerHTML = `<div class="px-lbl"><span>In-Game 48×48 Shaded Pixel Versions</span><span>Click any sprite to zoom</span></div>`
+      + verHtml
+      + `<div class="px-mini-row"><small>Map Tiles &amp; Icons:</small>${minis}</div>`;
   });
 
   /* Full-screen Lightbox for all concept art */
