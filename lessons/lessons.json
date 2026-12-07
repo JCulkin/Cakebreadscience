@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-07",
   "subjects": [
     {
       "id": "biology",
@@ -222,11 +222,13 @@
               "code": "1c",
               "title": "Atomic structure",
               "spec": "1.14–1.17",
-              "status": "draft",
+              "status": "checked",
               "studentStatus": "draft",
               "split": true,
               "draftUpdated": "2026-12-06",
-              "reviewRound": 2
+              "versions": [
+                "2026-12-07"
+              ]
             },
             {
               "code": "1d",
