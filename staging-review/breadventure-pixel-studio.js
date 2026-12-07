@@ -503,49 +503,53 @@ window.BV_STUDIO = (() => {
         layer(a => { a.tri(6, 17, 10, 4, '#67e8f9').d('#ffffff', [6, 21]).spark(6, 14, '#38bdf8'); })
       ])
     }],
-    /* 3 BRAND-NEW PHYSICS LEADER ALTERNATIVES (Non-Human & Nothing Blocking Their Faces!) */
+    /* 3 BRAND-NEW FUNNY NON-HUMAN NEWTONIANS LEADER ALTERNATIVES (Round 5!) */
     phys_leaders: [
       {
-        label: 'A · Dame Pendula (Brass Clock-Matriarch)',
+        label: 'A · Admiral Compass (Living Brass Compass-Sailor)',
         src: () => char42([
-          layer(a => { // sweeping indigo-and-brass astronomer dress with visible swinging pendulum inside torso!
-            a.tri(19.5, 18, 21, 11, '#1e3a8a').r(10, 20, 4, 8, '#d97706').r(26, 20, 4, 8, '#d97706');
-            a.r(16, 22, 8, 13, '#0f172a').line(20, 23, 22, 32, '#facc15', 1).e(22, 33, 2.5, 2.5, '#facc15');
+          layer(a => { // navy naval coat with brass epaulettes + compass-rose buttons!
+            a.r(12, 19, 16, 19, '#1e3a8a').r(9, 20, 4, 9, '#1d4ed8').r(27, 20, 4, 9, '#1d4ed8');
+            a.r(11, 18, 5, 3, '#facc15').r(24, 18, 5, 3, '#facc15'); // gold epaulettes!
+            a.r(17, 20, 6, 14, '#fef3c7').d('#dc2626', [19, 23], [20, 23]).d('#38bdf8', [19, 27], [20, 27]);
+            a.r(15, 37, 4, 3, '#0f172a').r(21, 37, 4, 3, '#0f172a');
           }),
-          layer(a => { // polished porcelain-and-gold clockwork face + golden sun-crest ABOVE head!
-            a.e(19.5, 11, 7.5, 7, '#fef3c7').r(15, 1, 9, 4, '#f59e0b').tri(19.5, -3, 5, 3, '#facc15');
-            a.dr(16, 10, 2, 2, '#1e3a8a').dr(22, 10, 2, 2, '#1e3a8a').d('#b45309', [18, 14], [19, 15], [20, 15], [21, 14]);
-          }),
-          layer(a => { a.line(31, 10, 31, 35, '#d97706', 2).e(31, 8, 3.5, 3.5, '#facc15').spark(31, 3, '#ffffff'); }) // tall pendulum staff at her side!
-        ])
-      },
-      {
-        label: 'B · Sir Vector (Cobalt Living-Arrow Spirit)',
-        src: () => char42([
-          layer(a => { // geometric cobalt-and-gold energy-mantle body hovering off the ground!
-            a.tri(19.5, 19, 19, 10, '#2563eb').r(14, 19, 12, 10, '#1d4ed8').r(17, 21, 6, 12, '#facc15');
-            a.spark(19, 39, '#67e8f9').spark(13, 36, '#facc15'); // hovers on vector thrust!
-          }),
-          layer(a => { // sleek crystalline diamond-visor head with glowing golden vector arrow pointing right above!
-            a.e(19.5, 11, 7.5, 7, '#38bdf8').dr(14, 9, 11, 4, '#0f172a').dr(16, 10, 2, 2, '#facc15').dr(22, 10, 2, 2, '#facc15');
-            a.line(12, 1, 27, 1, '#facc15', 2).tri(28, -2, 6, 3, '#fde047'); // floating magnitude-and-direction arrow!
+          layer(a => { // brass compass-dial head with red-and-blue spinning magnetic hat-needle on top!
+            a.e(19.5, 11, 8, 7.5, '#d97706').e(19.5, 11, 6, 5.5, '#fffbeb');
+            a.dr(16, 10, 2, 2, '#1e3a8a').dr(22, 10, 2, 2, '#1e3a8a').d('#78350f', [17, 14], [19, 15], [21, 15], [23, 14]);
+            a.r(11, 2, 18, 3, '#1e293b').line(10, 1, 20, 1, '#dc2626', 2).line(20, 1, 30, 1, '#2563eb', 2); // red N / blue S compass-needle hat!
           })
         ])
       },
       {
-        label: 'C · Professor Joule (Glowing Victorian Lamp-Spirit)',
+        label: 'B · Sir Isaac Pip (Apple-Headed Knight)',
         src: () => char42([
-          layer(a => { // sturdy cast-iron & tweed Victorian coat with copper coil trim
-            a.r(12, 19, 16, 19, '#78350f').r(10, 20, 4, 8, '#92400e').r(26, 20, 4, 8, '#92400e');
-            a.r(16, 20, 8, 14, '#b45309').d('#f59e0b', [19, 23], [20, 23], [19, 27], [20, 27]);
-            a.r(15, 37, 4, 3, '#334155').r(21, 37, 4, 3, '#334155');
+          layer(a => { // gleaming silver plate armour + gold trim!
+            a.r(12, 19, 16, 18, '#94a3b8').r(9, 20, 4, 9, '#cbd5e1').r(27, 20, 4, 9, '#cbd5e1');
+            a.r(15, 20, 10, 13, '#cbd5e1').d('#facc15', [19, 21], [20, 21], [19, 25], [20, 25], [19, 29], [20, 29]);
+            a.r(15, 37, 4, 3, '#475569').r(21, 37, 4, 3, '#475569');
           }),
-          layer(a => { // warm glowing amber glass bulb head with bright filament eyes!
-            a.r(15, 16, 10, 3, '#64748b'); // brass screw-cap neck!
-            a.e(19.5, 9, 8, 8, '#fef08a').e(19.5, 9, 5.5, 5.5, '#fffbeb');
-            a.d('#f97316', [16, 9], [17, 8], [18, 9], [21, 9], [22, 8], [23, 9]); // glowing tungsten-coil eyes!
-            a.d('#d97706', [18, 13], [19, 14], [20, 14], [21, 13]);
-            a.spark(10, 5, '#facc15').spark(29, 5, '#f97316');
+          layer(a => { // crisp red orchard apple head floating slightly above his collar!
+            a.e(19.5, 9, 7.5, 7, '#dc2626').e(16, 7, 2.5, 2, '#fca5a5');
+            a.r(19, 0, 2, 4, '#78350f').e(23, 1, 3, 1.5, '#22c55e'); // stalk + green leaf!
+            a.dr(16, 9, 2, 2, INKC).dr(22, 9, 2, 2, INKC).d(INKC, [18, 13], [19, 14], [20, 14], [21, 13]);
+            a.spark(11, 14, '#38bdf8').spark(28, 14, '#38bdf8'); // tiny gravity-float sparkles under apple!
+          })
+        ])
+      },
+      {
+        label: 'C · Madam Hertz (The Oscillating Bronze Bell)',
+        src: () => char42([
+          layer(a => { // sweeping bronze-and-violet bell-shaped gown + acoustic wave trim!
+            a.tri(19.5, 16, 23, 12, '#b45309').r(13, 21, 14, 15, '#d97706');
+            a.dr(12, 34, 16, 3, '#facc15').e(19.5, 39, 3, 2.5, '#f59e0b'); // golden bell clapper!
+            a.r(9, 21, 3, 7, '#d97706').r(28, 21, 3, 7, '#d97706');
+          }),
+          layer(a => { // gleaming brass tuning-fork crest + smiling sound-wave face!
+            a.e(19.5, 11, 7, 6.5, '#f59e0b').e(19.5, 11, 5, 4.5, '#fef3c7');
+            a.r(15, -1, 2, 7, '#cbd5e1').r(23, -1, 2, 7, '#cbd5e1').r(15, 4, 10, 2, '#cbd5e1'); // tuning-fork crown!
+            a.dr(17, 10, 2, 2, INKC).dr(21, 10, 2, 2, INKC).d(INKC, [18, 13], [19, 14], [20, 14], [21, 13]);
+            a.spark(11, 1, '#38bdf8').spark(29, 1, '#38bdf8'); // 440 Hz hum waves!
           })
         ])
       }
@@ -767,8 +771,33 @@ window.BV_STUDIO = (() => {
       src: () => art48([layer(a => { a.e(10, 26, 5, 7, '#0ea5e9').e(16, 26, 4, 8, '#38bdf8').e(21, 26, 3.5, 8, '#67e8f9').e(29, 26, 6, 5, '#0284c7').e(38, 26, 5, 7, '#0ea5e9'); a.dr(8, 24, 3, 3, '#ffffff').d(INKC, [8, 25]); a.spark(21, 14, '#fde047'); })])
     }],
     new_amoeba: [{
-      label: 'NEW · Over-Qualified Amoeba',
+      label: 'Locked In · Over-Qualified Amoeba',
       src: () => art48([layer(a => { a.e(24, 27, 15, 11, '#4ade80').e(13, 24, 7, 6, '#86efac').e(35, 30, 7, 5, '#22c55e').e(24, 29, 5, 4, '#7c3aed'); a.dr(18, 24, 3, 3, INKC).dr(28, 24, 3, 3, INKC).d('#ffffff', [18, 24], [28, 24]); a.r(15, 11, 18, 3, '#1e293b').r(19, 14, 10, 4, '#334155').line(32, 13, 34, 19, '#facc15', 2); })])
+    }],
+    /* 6 BRAND-NEW ROUND 5 FUNNY DOUBLE-AWARD MONSTERS! */
+    new_thermo: [{
+      label: 'NEW · Passive-Aggressive Thermometer',
+      src: () => art48([layer(a => { a.r(19, 4, 10, 28, '#f8fafc').e(24, 36, 9, 8, '#dc2626').r(22, 15, 4, 20, '#ef4444'); [9, 14, 19, 24].forEach(y => a.dr(26, y, 3, 1, '#334155')); a.dr(18, 34, 3, 2, '#ffffff').dr(27, 34, 3, 2, '#ffffff').d(INKC, [19, 34], [28, 34]).d(INKC, [21, 39], [23, 38], [25, 39]); a.spark(34, 12, '#f97316'); })])
+    }],
+    new_litmus: [{
+      label: 'NEW · Over-Dramatic Litmus Strip',
+      src: () => art48([layer(a => { a.r(14, 6, 20, 14, '#dc2626').r(14, 20, 20, 8, '#a855f7').r(14, 28, 20, 14, '#2563eb'); a.dr(17, 13, 4, 5, '#ffffff').dr(27, 13, 4, 5, '#ffffff').d(INKC, [19, 15], [28, 15]).e(24, 24, 4, 3, '#1e1b4b'); a.line(14, 22, 5, 14, '#ef4444', 3).line(34, 22, 43, 14, '#3b82f6', 3); })])
+    }],
+    new_balance: [{
+      label: 'NEW · The Uncalibrated Balance',
+      src: () => art48([layer(a => { a.r(8, 24, 32, 16, '#e2e8f0').r(12, 18, 24, 6, '#94a3b8').r(14, 29, 20, 8, '#1e293b'); a.d('#4ade80', [17, 32], [18, 32], [20, 32], [23, 32], [26, 32], [29, 32]); a.dr(15, 20, 3, 2, '#facc15').dr(30, 20, 3, 2, '#facc15').d(INKC, [16, 20], [31, 20]); a.spark(37, 14, '#f87171'); })])
+    }],
+    new_gogglesmob: [{
+      label: 'NEW · Sentient Safety Goggles',
+      src: () => art48([layer(a => { a.r(6, 16, 16, 15, '#f59e0b').r(26, 16, 16, 15, '#f59e0b').r(21, 20, 6, 5, '#92400e'); a.r(9, 19, 10, 9, '#bae6fd').r(29, 19, 10, 9, '#bae6fd'); a.dr(13, 22, 3, 3, INKC).dr(32, 22, 3, 3, INKC).d('#ffffff', [12, 20], [31, 20]); a.line(10, 31, 6, 40, '#78350f', 2).line(38, 31, 42, 40, '#78350f', 2); })])
+    }],
+    new_mitosis: [{
+      label: 'NEW · Smug Mitosis Twins',
+      src: () => art48([layer(a => { a.e(14, 25, 11, 11, '#22c55e').e(34, 25, 11, 11, '#22c55e').r(20, 22, 8, 6, '#4ade80'); a.e(14, 27, 4, 4, '#7c3aed').e(34, 27, 4, 4, '#7c3aed'); a.dr(10, 21, 3, 2, INKC).dr(16, 21, 3, 2, INKC).dr(30, 21, 3, 2, INKC).dr(36, 21, 3, 2, INKC); a.d(INKC, [12, 30], [14, 31], [16, 30], [32, 30], [34, 31], [36, 30]); })])
+    }],
+    new_ironfiling: [{
+      label: 'NEW · Rogue Iron Filing Swarm',
+      src: () => art48([layer(a => { a.e(24, 26, 14, 11, '#334155').r(8, 22, 8, 10, '#dc2626').r(32, 22, 8, 10, '#2563eb'); a.dr(18, 22, 4, 4, '#facc15').dr(26, 22, 4, 4, '#facc15').d(INKC, [20, 23], [27, 23]); a.line(12, 12, 24, 8, '#64748b', 2).line(24, 8, 36, 12, '#64748b', 2).spark(24, 5, '#38bdf8'); })])
     }]
   };
 
@@ -792,36 +821,36 @@ window.BV_STUDIO = (() => {
         ])
       }
     ],
-    /* Periodic League Hall: 3 brand-new MEASURING-CYLINDER conservatory designs (per user note "2 but measuring cylinder?")! */
+    /* Periodic League Hall: 3 MORE BUILDING-LIKE Measuring-Cylinder Guildhalls (per user note "yes but slightly more building like")! */
     gh_chem_new: [
       {
-        label: 'V2a · Tall Measuring-Cylinder Tower',
+        label: 'V3a · Measuring-Cylinder Manor',
         src: () => art48([layer(a => {
-          a.r(16, 4, 16, 32, '#e0f2fe').r(14, 3, 20, 3, '#bae6fd').r(18, 16, 12, 20, '#38bdf8'); // tall glass graduated cylinder filled with blue CuSO4!
-          [9, 14, 19, 24, 29].forEach(y => a.dr(17, y, 5, 1, '#1e293b')); // mL graduation marks!
-          a.d('#ffffff', [28, 10], [28, 15], [28, 22]); // glass highlight
-          a.r(9, 36, 30, 7, '#78350f').r(20, 36, 8, 7, '#1e293b').d('#facc15', [13, 39], [34, 39]); // sturdy hex lab plinth
-          a.spark(24, 1, '#67e8f9').spark(13, 20, '#ffffff');
+          a.r(6, 22, 36, 20, '#fef3c7').tri(11, 15, 7, 6, '#0369a1').tri(37, 15, 7, 6, '#0369a1'); // stone guildhouse wings + blue pitched roofs!
+          a.r(18, 4, 12, 26, '#e0f2fe').r(16, 3, 16, 3, '#0284c7').r(19, 14, 10, 16, '#38bdf8'); // central graduated measuring-cylinder belltower!
+          [8, 12, 16, 20, 24].forEach(y => a.dr(19, y, 4, 1, '#1e293b'));
+          a.dr(9, 27, 5, 6, '#bae6fd').dr(34, 27, 5, 6, '#bae6fd').r(20, 31, 8, 11, '#78350f').d('#facc15', [26, 36]); // arched guild door + windows!
+          a.spark(24, 1, '#67e8f9');
         })])
       },
       {
-        label: 'V2b · Measuring Cylinder + Conical Conservatory',
+        label: 'V3b · Brick Labhouse & Twin Cylinder Turrets',
         src: () => art48([layer(a => {
-          a.r(10, 5, 11, 29, '#e0f2fe').r(9, 4, 13, 2, '#bae6fd').r(11, 15, 9, 19, '#0ea5e9'); // tall measuring cylinder spire (left)
-          [9, 13, 17, 21, 25].forEach(y => a.dr(11, y, 4, 1, '#1e293b'));
-          a.r(27, 13, 6, 5, '#bae6fd').tri(30, 17, 17, 11, '#e0f2fe').tri(30, 24, 10, 9, '#a855f7'); // V2 conical glass dome (right)
-          a.r(7, 34, 34, 9, '#78350f').r(20, 35, 8, 8, '#1e293b').d('#facc15', [12, 38], [35, 38]);
-          a.spark(15, 2, '#67e8f9').spark(30, 10, '#e879f9');
+          a.tri(24, 12, 10, 14, '#475569').r(11, 22, 26, 20, '#b91c1c'); // classic Victorian brick labhouse!
+          a.r(5, 8, 8, 34, '#e0f2fe').r(6, 18, 6, 24, '#0ea5e9').r(35, 8, 8, 34, '#e0f2fe').r(36, 21, 6, 21, '#a855f7'); // twin graduated cylinder turrets!
+          [12, 17, 22, 27].forEach(y => { a.dr(6, y, 3, 1, '#1e293b'); a.dr(39, y, 3, 1, '#1e293b'); });
+          a.dr(15, 25, 5, 6, '#fef08a').dr(28, 25, 5, 6, '#fef08a').r(21, 32, 6, 10, '#451a03');
+          a.spark(9, 5, '#38bdf8').spark(39, 5, '#e879f9');
         })])
       },
       {
-        label: 'V2c · Graduated Meniscus Lighthouse',
+        label: 'V3c · Graduated Glass-Atrium Guildhall',
         src: () => art48([layer(a => {
-          a.r(15, 8, 18, 27, '#e0f2fe').r(13, 7, 22, 3, '#f59e0b').r(17, 19, 14, 16, '#2dd4bf'); // glowing teal meniscus column
-          a.e(24, 19, 7, 2, '#0f766e'); // curved meniscus observation deck!
-          [12, 16, 22, 26, 30].forEach(y => a.dr(16, y, 5, 1, '#1e293b'));
-          a.e(24, 4, 5, 3, '#a855f7').spark(24, 2, '#fde047'); // lilac K flame-test beacon on top!
-          a.r(10, 35, 28, 8, '#475569').r(20, 35, 8, 8, '#1e293b');
+          a.r(6, 20, 36, 22, '#cbd5e1').r(4, 18, 40, 3, '#475569'); // grand stone chemistry hall with cornice
+          a.r(15, 5, 18, 22, '#e0f2fe').r(14, 4, 20, 2, '#f59e0b').r(17, 13, 14, 14, '#2dd4bf'); // graduated glass atrium dome with teal meniscus!
+          [9, 13, 17, 21].forEach(y => a.dr(16, y, 5, 1, '#1e293b'));
+          a.dr(8, 25, 5, 7, '#38bdf8').dr(35, 25, 5, 7, '#38bdf8').r(19, 30, 10, 12, '#1e293b').d('#facc15', [23, 35]);
+          a.spark(24, 1, '#fde047');
         })])
       }
     ],
