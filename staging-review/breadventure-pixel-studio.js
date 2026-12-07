@@ -433,80 +433,216 @@ window.BV_STUDIO = (() => {
       }
     ],
 
-    /* NEW GUILD NPCS (1 Leader + Related NPCs per Guild!) */
+    /* NEW NON-HUMAN GUILD NPCS (Unique non-human skins: bark, moss-slime, filter-paper, crystal, brass, ruled-paper!) */
     bio_bramble: [{
-      label: 'Compost Guild · Bramble',
+      label: 'Compost Guild · Bramble (Bark-Skinned Stump-Folk)',
       src: () => char42([
-        ...baseHuman('#c68642', '#3f6212'),
-        layer(a => { a.r(13, 19, 14, 18, '#3f6212').r(10, 20, 4, 8, '#4d7c0f').r(26, 20, 4, 8, '#4d7c0f').d('#a3e635', [15, 23], [24, 26], [17, 31]); }),
-        layer(a => { eyesWarm(a, false); a.e(19.5, 3, 9, 4.5, '#166534').d('#a3e635', [15, 2], [20, 1], [24, 3]); }),
-        layer(a => { a.r(30, 10, 2, 28, '#78350f').r(27, 8, 8, 3, '#94a3b8'); }) // compost pitchfork!
+        layer(a => { // gnarled oak-bark body + root boots + mossy shoulders!
+          a.r(12, 18, 16, 18, '#78350f').r(9, 19, 4, 9, '#92400e').r(27, 19, 4, 9, '#92400e');
+          a.r(13, 36, 5, 4, '#451a03').r(22, 36, 5, 4, '#451a03').r(11, 38, 4, 2, '#78350f').r(25, 38, 4, 2, '#78350f'); // spreading tree-root feet
+          a.r(12, 18, 16, 4, '#16a34a').d('#a3e635', [14, 19], [20, 18], [25, 19]); // living moss mantle
+          a.d('#451a03', [15, 24], [15, 28], [24, 23], [24, 29], [19, 31]); // wood-grain bark fissures
+        }),
+        layer(a => { // wooden-bark head with warm glowing amber knot-eyes + sprouting fern eyebrows!
+          a.r(13, 4, 14, 14, '#92400e').cut([13, 4], [26, 4]);
+          a.r(12, 2, 16, 4, '#15803d').e(16, 1, 4, 2.5, '#22c55e').e(24, 1, 4, 2.5, '#4ade80'); // leafy canopy hair
+          a.dr(16, 9, 2, 3, '#facc15').dr(22, 9, 2, 3, '#facc15').d('#ffffff', [16, 9], [22, 9]);
+          a.d('#a3e635', [15, 8], [16, 8], [17, 8], [22, 8], [23, 8], [24, 8]); // fern eyebrows!
+          a.d('#451a03', [18, 14], [19, 15], [20, 15], [21, 14]);
+        }),
+        layer(a => { a.r(31, 9, 2, 29, '#78350f').r(28, 7, 8, 3, '#94a3b8').spark(32, 5, '#a3e635'); }) // compost pitchfork
       ])
     }],
     bio_moss: [{
-      label: 'Compost Guild · Dr. Moss',
+      label: 'Compost Guild · Dr. Moss (Living Pond-Moss Slime)',
       src: () => char42([
-        ...baseHuman('#f8d0a8', '#14532d'),
-        layer(a => { a.r(13, 19, 14, 18, '#f8fafc').r(15, 21, 10, 13, '#15803d').d('#bbf7d0', [18, 24], [21, 24]); }),
-        layer(a => { eyesNormal(a, '#16a34a', true); a.r(13, 3, 14, 4, '#166534').d('#67e8f9', [16, 10], [22, 10]); }), // magnifying glasses
-        layer(a => { a.r(4, 18, 6, 12, '#475569').r(6, 15, 2, 5, '#cbd5e1').d('#4ade80', [6, 26]); }) // field microscope!
+        layer(a => { // translucent emerald moss-slime body in a crisp white lab coat!
+          a.r(12, 19, 16, 18, '#f8fafc').r(10, 20, 3, 8, '#22c55e').r(27, 20, 3, 8, '#22c55e');
+          a.r(15, 20, 10, 14, '#16a34a').d('#86efac', [17, 23], [22, 26], [19, 30]); // bubbling chlorophyll core
+          a.e(19.5, 37, 9, 3, '#15803d'); // squishy moss-slime base instead of shoes!
+        }),
+        layer(a => { // bouncy emerald slime head with floating chloroplasts + brass jeweller's lens!
+          a.e(19.5, 11, 8, 7.5, '#22c55e').e(17, 8, 3, 2, '#86efac');
+          a.d('#166534', [14, 13], [24, 7], [25, 13]); // tiny leaf flecks inside skin
+          a.dr(16, 10, 2, 3, INKC).e(23, 11, 3, 3, '#facc15').d('#67e8f9', [23, 11]).d('#ffffff', [16, 10]);
+          a.d(INKC, [18, 15], [19, 16], [20, 16], [21, 15]);
+        }),
+        layer(a => { a.e(6, 25, 4.5, 4.5, '#bae6fd').e(6, 25, 3, 3, '#a3e635').d('#16a34a', [5, 24], [7, 26]); }) // glowing petri dish!
       ])
     }],
     chem_chroma: [{
-      label: 'Periodic League · Chroma (Chromatographer)',
+      label: 'Periodic League · Chroma (Living Filter-Paper & Ink)',
       src: () => char42([
-        ...baseHuman('#e0ac69', '#0f766e'),
-        layer(a => { // crisp white lab coat with separating paper-chromatography ink bands!
-          a.r(13, 19, 14, 18, '#f8fafc').r(10, 20, 3, 8, '#e2e8f0').r(27, 20, 3, 8, '#e2e8f0');
-          a.dr(15, 22, 10, 2, '#ec4899').dr(15, 26, 10, 2, '#facc15').dr(15, 30, 10, 2, '#38bdf8');
+        layer(a => { // folded cream filter-paper cloak with rising chromatography solvent bands!
+          a.tri(19.5, 18, 21, 10, '#fffbeb').r(10, 21, 3, 8, '#fef3c7').r(27, 21, 3, 8, '#fef3c7');
+          a.dr(14, 23, 12, 3, '#38bdf8').dr(13, 28, 14, 3, '#facc15').dr(12, 33, 16, 3, '#ec4899'); // vibrant separated Rf bands!
+          a.r(15, 38, 4, 2, '#db2777').r(21, 38, 4, 2, '#db2777');
         }),
-        layer(a => { eyesNormal(a, '#0f766e', true); a.r(12, 3, 16, 5, '#1e293b').r(26, 5, 4, 9, '#1e293b'); }),
-        layer(a => { a.r(30, 14, 5, 16, '#fffbeb').d('#ef4444', [32, 17]).d('#22c55e', [32, 21]).d('#3b82f6', [32, 25]); }) // chromatography strip!
+        layer(a => { // crisp white filter-paper head whose face has soft pastel ink-bleed bands!
+          a.r(13, 4, 14, 14, '#fffbeb').cut([13, 4], [26, 4]);
+          a.dr(14, 5, 12, 3, '#67e8f9').dr(14, 14, 12, 3, '#f9a8d4'); // cyan top bleed, magenta chin bleed!
+          a.dr(16, 9, 2, 3, '#1e293b').dr(22, 9, 2, 3, '#1e293b').d('#ffffff', [16, 9], [22, 9]);
+          a.d('#7c3aed', [18, 14], [19, 15], [20, 15], [21, 14]);
+        }),
+        layer(a => { a.r(31, 13, 5, 17, '#ffffff').d('#ef4444', [33, 16]).d('#facc15', [33, 20]).d('#3b82f6', [33, 24]).spark(33, 10, '#ec4899'); })
       ])
     }],
     chem_salty: [{
-      label: 'Periodic League · Salty Pete',
+      label: 'Periodic League · Salty Pete (Blue CuSO₄ Crystal-Born)',
       src: () => char42([
-        ...baseHuman('#f1c27d', '#0369a1'),
-        layer(a => { a.r(12, 19, 16, 18, '#0284c7').r(10, 20, 4, 8, '#0369a1').r(26, 20, 4, 8, '#0369a1').d('#67e8f9', [15, 22], [24, 25], [18, 30]); }),
-        layer(a => { eyesWarm(a, false); a.r(12, 2, 16, 4, '#f8fafc').r(14, 15, 12, 5, '#f8fafc'); }), // salt-crusted beard!
-        layer(a => { a.tri(6, 16, 10, 4, '#38bdf8').d('#ffffff', [6, 20]); }) // giant blue CuSO4 crystal!
+        layer(a => { // faceted sapphire CuSO4 crystal torso + oilskin sea coat
+          a.r(12, 19, 16, 18, '#0f172a').r(10, 20, 4, 8, '#0284c7').r(26, 20, 4, 8, '#0284c7');
+          a.r(16, 20, 8, 14, '#38bdf8').d('#ffffff', [18, 22], [21, 26], [17, 30]); // crystalline chest facets!
+          a.r(15, 37, 4, 3, '#0369a1').r(21, 37, 4, 3, '#0369a1');
+        }),
+        layer(a => { // jagged electric-blue crystal head + white anhydrous salt-crust beard!
+          a.tri(19.5, 0, 7, 6, '#38bdf8').r(13, 5, 14, 12, '#0284c7').d('#bae6fd', [15, 7], [24, 7], [19, 3]);
+          a.dr(16, 9, 2, 2, '#fef08a').dr(22, 9, 2, 2, '#fef08a'); // bright glowing eyes
+          a.r(13, 13, 14, 6, '#f8fafc').d('#cbd5e1', [15, 17], [19, 18], [23, 17]); // flaky white anhydrous salt beard!
+        }),
+        layer(a => { a.tri(6, 17, 10, 4, '#67e8f9').d('#ffffff', [6, 21]).spark(6, 14, '#38bdf8'); })
       ])
     }],
-    phys_fulcrum: [{
-      label: 'Physics Leader · Master Fulcrum',
-      src: () => char42([
-        ...baseHuman('#c68642', '#78350f'),
-        layer(a => { a.r(12, 19, 16, 19, '#b45309').r(10, 20, 4, 8, '#d97706').r(26, 20, 4, 8, '#d97706').r(17, 19, 6, 18, '#1e3a8a').d('#facc15', [19, 22], [20, 22], [19, 27], [20, 27]); }),
-        layer(a => { eyesNormal(a, '#facc15', true); a.r(13, 3, 14, 4, '#f8fafc').r(15, 16, 10, 4, '#f8fafc'); }),
-        layer(a => { a.line(4, 14, 36, 8, '#facc15', 2).tri(20, 12, 5, 3, '#cbd5e1'); }) // giant golden lever!
-      ])
-    }],
-    phys_mira: [{
-      label: 'Physics Guild · Prism-Maker Mira',
-      src: () => char42([
-        ...baseHuman('#a46a3a', '#1e3a8a'),
-        layer(a => { a.r(13, 19, 14, 18, '#1e1b4b').dr(14, 23, 12, 2, '#ef4444').dr(14, 25, 12, 2, '#facc15').dr(14, 27, 12, 2, '#22c55e').dr(14, 29, 12, 2, '#38bdf8'); }), // rainbow prism robe!
-        layer(a => { eyesWarm(a, true); a.r(12, 3, 16, 5, '#1e293b').r(11, 6, 2, 9, '#1e293b').r(27, 6, 2, 9, '#1e293b'); }),
-        layer(a => { a.tri(32, 18, 9, 5, '#bae6fd').d('#ffffff', [32, 21]).spark(32, 15, '#facc15'); }) // glass prism!
-      ])
-    }],
+    /* 3 BRAND-NEW PHYSICS LEADER ALTERNATIVES (Non-Human & Nothing Blocking Their Faces!) */
+    phys_leaders: [
+      {
+        label: 'A · Dame Pendula (Brass Clock-Matriarch)',
+        src: () => char42([
+          layer(a => { // sweeping indigo-and-brass astronomer dress with visible swinging pendulum inside torso!
+            a.tri(19.5, 18, 21, 11, '#1e3a8a').r(10, 20, 4, 8, '#d97706').r(26, 20, 4, 8, '#d97706');
+            a.r(16, 22, 8, 13, '#0f172a').line(20, 23, 22, 32, '#facc15', 1).e(22, 33, 2.5, 2.5, '#facc15');
+          }),
+          layer(a => { // polished porcelain-and-gold clockwork face + golden sun-crest ABOVE head!
+            a.e(19.5, 11, 7.5, 7, '#fef3c7').r(15, 1, 9, 4, '#f59e0b').tri(19.5, -3, 5, 3, '#facc15');
+            a.dr(16, 10, 2, 2, '#1e3a8a').dr(22, 10, 2, 2, '#1e3a8a').d('#b45309', [18, 14], [19, 15], [20, 15], [21, 14]);
+          }),
+          layer(a => { a.line(31, 10, 31, 35, '#d97706', 2).e(31, 8, 3.5, 3.5, '#facc15').spark(31, 3, '#ffffff'); }) // tall pendulum staff at her side!
+        ])
+      },
+      {
+        label: 'B · Sir Vector (Cobalt Living-Arrow Spirit)',
+        src: () => char42([
+          layer(a => { // geometric cobalt-and-gold energy-mantle body hovering off the ground!
+            a.tri(19.5, 19, 19, 10, '#2563eb').r(14, 19, 12, 10, '#1d4ed8').r(17, 21, 6, 12, '#facc15');
+            a.spark(19, 39, '#67e8f9').spark(13, 36, '#facc15'); // hovers on vector thrust!
+          }),
+          layer(a => { // sleek crystalline diamond-visor head with glowing golden vector arrow pointing right above!
+            a.e(19.5, 11, 7.5, 7, '#38bdf8').dr(14, 9, 11, 4, '#0f172a').dr(16, 10, 2, 2, '#facc15').dr(22, 10, 2, 2, '#facc15');
+            a.line(12, 1, 27, 1, '#facc15', 2).tri(28, -2, 6, 3, '#fde047'); // floating magnitude-and-direction arrow!
+          })
+        ])
+      },
+      {
+        label: 'C · Professor Joule (Glowing Victorian Lamp-Spirit)',
+        src: () => char42([
+          layer(a => { // sturdy cast-iron & tweed Victorian coat with copper coil trim
+            a.r(12, 19, 16, 19, '#78350f').r(10, 20, 4, 8, '#92400e').r(26, 20, 4, 8, '#92400e');
+            a.r(16, 20, 8, 14, '#b45309').d('#f59e0b', [19, 23], [20, 23], [19, 27], [20, 27]);
+            a.r(15, 37, 4, 3, '#334155').r(21, 37, 4, 3, '#334155');
+          }),
+          layer(a => { // warm glowing amber glass bulb head with bright filament eyes!
+            a.r(15, 16, 10, 3, '#64748b'); // brass screw-cap neck!
+            a.e(19.5, 9, 8, 8, '#fef08a').e(19.5, 9, 5.5, 5.5, '#fffbeb');
+            a.d('#f97316', [16, 9], [17, 8], [18, 9], [21, 9], [22, 8], [23, 9]); // glowing tungsten-coil eyes!
+            a.d('#d97706', [18, 13], [19, 14], [20, 14], [21, 13]);
+            a.spark(10, 5, '#facc15').spark(29, 5, '#f97316');
+          })
+        ])
+      }
+    ],
+    phys_mira: [
+      {
+        label: 'V1 Locked · Classic Mira',
+        src: () => char42([
+          ...baseHuman('#a46a3a', '#1e3a8a'),
+          layer(a => { a.r(13, 19, 14, 18, '#1e1b4b').dr(14, 23, 12, 2, '#ef4444').dr(14, 25, 12, 2, '#facc15').dr(14, 27, 12, 2, '#22c55e').dr(14, 29, 12, 2, '#38bdf8'); }),
+          layer(a => { eyesWarm(a, true); a.r(12, 3, 16, 5, '#1e293b').r(11, 6, 2, 9, '#1e293b').r(27, 6, 2, 9, '#1e293b'); }),
+          layer(a => { a.tri(32, 18, 9, 5, '#bae6fd').d('#ffffff', [32, 21]).spark(32, 15, '#facc15'); })
+        ])
+      },
+      {
+        label: 'V2 Alt · Crystal-Glass Prism-Born Mira',
+        src: () => char42([
+          layer(a => { a.r(13, 19, 14, 18, '#1e1b4b').r(10, 20, 3, 8, '#bae6fd').r(27, 20, 3, 8, '#bae6fd').dr(14, 23, 12, 2, '#ef4444').dr(14, 25, 12, 2, '#facc15').dr(14, 27, 12, 2, '#22c55e').dr(14, 29, 12, 2, '#38bdf8').r(15, 37, 4, 2, '#38bdf8').r(21, 37, 4, 2, '#38bdf8'); }),
+          layer(a => { // translucent faceted glass prism head refracting a rainbow halo!
+            a.tri(19.5, 1, 17, 9, '#e0f2fe').d('#ffffff', [18, 6], [17, 10], [21, 5]).d('#ec4899', [13, 14]).d('#facc15', [16, 15]).d('#22c55e', [23, 15]).d('#38bdf8', [26, 14]);
+            a.dr(16, 10, 2, 2, '#4c1d95').dr(22, 10, 2, 2, '#4c1d95');
+          }),
+          layer(a => { a.spark(32, 12, '#facc15').spark(7, 14, '#38bdf8'); })
+        ])
+      }
+    ],
     phys_tock: [{
-      label: 'Physics Guild · Tock the Horologist',
+      label: 'Newtonians · Tock (Brass Automaton)',
       src: () => char42([
-        ...baseHuman('#f4cfa6', '#451a03'),
-        layer(a => { a.r(13, 19, 14, 18, '#78350f').r(16, 20, 8, 14, '#f59e0b').d('#1e293b', [19, 23], [20, 23], [19, 27], [20, 27]); }),
-        layer(a => { eyesNormal(a, '#b45309', true); a.r(12, 2, 16, 4, '#92400e').e(16, 10, 3, 3, '#facc15').d('#38bdf8', [16, 10]); }), // jeweller's loupe!
-        layer(a => { a.e(6, 24, 4.5, 4.5, '#facc15').e(6, 24, 3, 3, '#fffbeb').d(INKC, [6, 22], [6, 24], [8, 24]); }) // pocket watch!
+        layer(a => { // riveted brass-and-copper clockwork automaton body with glowing glass gear chest!
+          a.r(12, 19, 16, 18, '#b45309').r(9, 20, 3, 9, '#d97706').r(28, 20, 3, 9, '#d97706');
+          a.r(15, 22, 10, 11, '#1e293b').e(18, 26, 2.5, 2.5, '#facc15').e(22, 29, 2.5, 2.5, '#38bdf8'); // visible chest cogs!
+          a.r(15, 37, 4, 3, '#78350f').r(21, 37, 4, 3, '#78350f');
+        }),
+        layer(a => { // round brass-bezel clock-face head with wind-up key on top!
+          a.r(18, 0, 4, 4, '#facc15').r(16, 0, 8, 2, '#facc15'); // wind-up key!
+          a.e(19.5, 11, 8, 7.5, '#d97706').e(19.5, 11, 6, 5.5, '#fffbeb');
+          a.dr(16, 10, 2, 2, INKC).dr(22, 10, 2, 2, INKC).line(19.5, 11, 23, 8, '#b91c1c', 1); // ticking clock-hand nose/brow
+          a.d(INKC, [18, 14], [19, 14], [20, 14], [21, 14]);
+        }),
+        layer(a => { a.e(6, 24, 4, 4, '#facc15').e(6, 24, 2.5, 2.5, '#fffbeb').d(INKC, [6, 22], [6, 24]); })
       ])
     }],
     rote_margin: [{
-      label: 'Crammer\'s Guild · Proctor Margin',
+      label: 'Crammer\'s Guild · Proctor Margin (Ruled-Paper Golem — Zero Vampire!)',
       src: () => char42([
-        ...baseHuman('#e5e7eb', '#18181b'),
-        layer(a => { a.r(13, 19, 14, 19, '#52525b').r(18, 19, 4, 19, '#b91c1c').d('#f4f4f5', [15, 22], [24, 22]); }),
-        layer(a => { eyesNormal(a, '#dc2626', false); a.r(11, 2, 18, 3, '#27272a').r(14, 4, 12, 3, '#3f3f46'); }),
-        layer(a => { a.r(30, 12, 2, 24, '#f8fafc').d('#dc2626', [30, 14], [30, 18], [30, 22], [30, 26]); }) // giant margin ruler!
+        layer(a => { // neat beige cardigan + pale slate slacks + sensible brown loafers (NOT a vampire!)
+          a.r(12, 19, 16, 18, '#d6d3d1').r(10, 20, 3, 8, '#e7e5e4').r(27, 20, 3, 8, '#e7e5e4');
+          a.r(17, 19, 6, 14, '#f8fafc').r(19, 20, 2, 10, '#64748b'); // dull grey tie
+          a.r(15, 37, 4, 2, '#78350f').r(21, 37, 4, 2, '#78350f');
+        }),
+        layer(a => { // rectangular lined-notebook-paper head with pale-blue ruled lines & vertical pink margin!
+          a.r(12, 3, 16, 15, '#ffffff');
+          a.dr(13, 6, 14, 1, '#bae6fd').dr(13, 10, 14, 1, '#bae6fd').dr(13, 14, 14, 1, '#bae6fd'); // ruled blue lines
+          a.dr(15, 4, 1, 13, '#fda4af'); // vertical pink margin line!
+          a.dr(17, 8, 2, 2, '#334155').dr(23, 8, 2, 2, '#334155'); // calm dark-grey eyes behind tortoiseshell glasses
+          a.d('#78350f', [16, 8], [19, 8], [20, 9], [21, 9], [22, 8], [25, 8]);
+          a.d('#475569', [19, 13], [20, 13], [21, 13], [22, 13]);
+        }),
+        layer(a => { a.r(30, 18, 6, 10, '#92400e').dr(31, 20, 4, 7, '#fef3c7').d('#64748b', [32, 22], [33, 24]); }) // tidy clipboard!
+      ])
+    }],
+    /* 3 BRAND-NEW WILDCARD NON-HUMAN NPCS */
+    wc_reagentfrog: [{
+      label: 'NEW · Reggie the Reagent Frog',
+      src: () => char42([
+        layer(a => { // plump lab-coated colour-changing reagent frog!
+          a.e(19.5, 28, 10, 8, '#22c55e').r(13, 23, 14, 12, '#f8fafc').r(16, 25, 8, 8, '#f97316'); // Benedict's brick-red belly patch!
+          a.r(11, 35, 6, 3, '#16a34a').r(23, 35, 6, 3, '#16a34a');
+          a.e(19.5, 16, 9, 6, '#22c55e').e(14, 10, 3.5, 3.5, '#4ade80').e(25, 10, 3.5, 3.5, '#4ade80');
+          a.e(14, 10, 2.5, 2.5, '#67e8f9').e(25, 10, 2.5, 2.5, '#67e8f9').d(INKC, [14, 10], [25, 10]); // tiny lab goggles!
+          a.d(INKC, [15, 18], [17, 19], [19, 19], [21, 19], [23, 18]);
+        })
+      ])
+    }],
+    wc_bunsenimp: [{
+      label: 'NEW · Pip the Bunsen Imp',
+      src: () => char42([
+        layer(a => { // brass burner base + roaring blue-cone flame body!
+          a.r(13, 31, 14, 7, '#64748b').r(11, 37, 18, 3, '#334155').r(17, 25, 6, 6, '#94a3b8');
+          a.tri(19.5, 4, 22, 9, '#0284c7').tri(19.5, 11, 14, 5.5, '#67e8f9').tri(19.5, 16, 8, 3, '#ffffff');
+          a.dr(16, 15, 2, 3, '#fef08a').dr(22, 15, 2, 3, '#fef08a').d(INKC, [17, 16], [23, 16]);
+          a.spark(11, 12, '#38bdf8').spark(29, 10, '#fde047');
+        })
+      ])
+    }],
+    wc_cactus: [{
+      label: 'NEW · The Bureaucratic Cactus',
+      src: () => char42([
+        layer(a => { // terracotta pot + grumpy saguaro cactus wearing a tiny red tie & holding a feedback slip!
+          a.r(13, 30, 14, 10, '#c2410c').r(11, 28, 18, 3, '#ea580c');
+          a.r(15, 8, 10, 20, '#16a34a').r(8, 14, 7, 4, '#15803d').r(8, 10, 4, 6, '#15803d').r(25, 16, 7, 4, '#15803d').r(28, 12, 4, 6, '#15803d');
+          a.d('#fef08a', [14, 10], [25, 12], [14, 22], [25, 24]); // cactus spines
+          a.dr(17, 13, 2, 2, INKC).dr(21, 13, 2, 2, INKC).d(INKC, [18, 17], [19, 17], [20, 17], [21, 17]);
+          a.r(19, 20, 2, 7, '#dc2626'); // tiny office tie!
+          a.r(30, 6, 6, 7, '#fef3c7').d('#dc2626', [32, 8], [33, 10]); // passive-aggressive slip!
+        })
       ])
     }]
   };
@@ -608,6 +744,31 @@ window.BV_STUDIO = (() => {
     new_equation: [{
       label: 'Unbalanced Equation',
       src: () => art48([layer(a => { a.r(22, 12, 4, 28, '#64748b').r(14, 38, 20, 5, '#475569'); a.line(7, 22, 41, 12, '#f59e0b', 3); a.e(10, 31, 6, 4, '#dc2626').e(38, 20, 6, 4, '#38bdf8'); a.dr(20, 14, 3, 3, '#facc15').dr(25, 14, 3, 3, '#facc15'); a.spark(10, 25, '#f87171').spark(38, 14, '#67e8f9'); })])
+    }],
+    /* 6 MORE BRAND-NEW ROUND 4 DOUBLE-AWARD MONSTERS! */
+    new_sootimp: [{
+      label: 'NEW · Soot Imp (Incomplete Combustion)',
+      src: () => art48([layer(a => { a.e(24, 28, 12, 11, '#1e293b').e(14, 18, 5, 5, '#334155').e(34, 18, 5, 5, '#334155').e(24, 14, 7, 5, '#f59e0b'); a.dr(18, 25, 4, 4, '#facc15').dr(26, 25, 4, 4, '#facc15').d(INKC, [20, 26], [27, 26]); a.spark(24, 7, '#f97316').spark(10, 12, '#64748b').spark(38, 11, '#64748b'); })])
+    }],
+    new_turnip: [{
+      label: 'NEW · The Turgid Turnip (Osmosis)',
+      src: () => art48([layer(a => { a.tri(24, 3, 12, 9, '#16a34a').e(24, 27, 15, 13, '#a855f7').e(24, 33, 13, 8, '#fef3c7'); a.dr(17, 24, 4, 4, '#ffffff').dr(27, 24, 4, 4, '#ffffff').d(INKC, [19, 25], [28, 25]); a.d(INKC, [21, 31], [23, 32], [25, 32], [27, 31]); a.spark(10, 16, '#38bdf8').spark(38, 18, '#67e8f9'); })])
+    }],
+    new_friction: [{
+      label: 'NEW · Sir Friction (Carpet-Dragger)',
+      src: () => art48([layer(a => { a.r(13, 12, 22, 22, '#94a3b8').r(16, 15, 16, 5, '#1e293b').dr(18, 16, 3, 2, '#f97316').dr(27, 16, 3, 2, '#f97316'); a.r(10, 34, 12, 8, '#dc2626').r(26, 34, 12, 8, '#dc2626'); a.spark(9, 41, '#facc15').spark(39, 41, '#f97316').spark(24, 42, '#ef4444'); })])
+    }],
+    new_toaster: [{
+      label: 'NEW · Exothermic Toaster',
+      src: () => art48([layer(a => { a.r(12, 10, 10, 9, '#78350f').r(26, 8, 10, 11, '#451a03'); a.r(8, 18, 32, 22, '#cbd5e1').r(10, 20, 28, 18, '#e2e8f0').r(39, 26, 4, 5, '#dc2626'); a.dr(15, 25, 4, 4, '#f97316').dr(29, 25, 4, 4, '#f97316').d('#fef08a', [16, 26], [30, 26]); a.spark(16, 5, '#f97316').spark(31, 4, '#facc15'); })])
+    }],
+    new_longworm: [{
+      label: 'NEW · Longitudinal Worm (Waves)',
+      src: () => art48([layer(a => { a.e(10, 26, 5, 7, '#0ea5e9').e(16, 26, 4, 8, '#38bdf8').e(21, 26, 3.5, 8, '#67e8f9').e(29, 26, 6, 5, '#0284c7').e(38, 26, 5, 7, '#0ea5e9'); a.dr(8, 24, 3, 3, '#ffffff').d(INKC, [8, 25]); a.spark(21, 14, '#fde047'); })])
+    }],
+    new_amoeba: [{
+      label: 'NEW · Over-Qualified Amoeba',
+      src: () => art48([layer(a => { a.e(24, 27, 15, 11, '#4ade80').e(13, 24, 7, 6, '#86efac').e(35, 30, 7, 5, '#22c55e').e(24, 29, 5, 4, '#7c3aed'); a.dr(18, 24, 3, 3, INKC).dr(28, 24, 3, 3, INKC).d('#ffffff', [18, 24], [28, 24]); a.r(15, 11, 18, 3, '#1e293b').r(19, 14, 10, 4, '#334155').line(32, 13, 34, 19, '#facc15', 2); })])
     }]
   };
 
@@ -631,59 +792,48 @@ window.BV_STUDIO = (() => {
         ])
       }
     ],
+    /* Periodic League Hall: 3 brand-new MEASURING-CYLINDER conservatory designs (per user note "2 but measuring cylinder?")! */
     gh_chem_new: [
       {
-        label: 'V1 · Fractional Distillation Tower',
+        label: 'V2a · Tall Measuring-Cylinder Tower',
         src: () => art48([layer(a => {
-          a.r(15, 6, 18, 36, '#b45309').r(12, 16, 24, 26, '#92400e').r(17, 3, 14, 4, '#d97706');
-          a.dr(17, 10, 14, 3, '#38bdf8').dr(15, 20, 18, 3, '#facc15').dr(15, 26, 18, 3, '#f97316'); // fractional tiers!
-          a.line(36, 18, 43, 28, '#cbd5e1', 2).line(12, 22, 5, 32, '#cbd5e1', 2); // copper fraction pipes
-          a.r(20, 33, 8, 9, '#1e293b').spark(24, 1, '#e0f2fe');
+          a.r(16, 4, 16, 32, '#e0f2fe').r(14, 3, 20, 3, '#bae6fd').r(18, 16, 12, 20, '#38bdf8'); // tall glass graduated cylinder filled with blue CuSO4!
+          [9, 14, 19, 24, 29].forEach(y => a.dr(17, y, 5, 1, '#1e293b')); // mL graduation marks!
+          a.d('#ffffff', [28, 10], [28, 15], [28, 22]); // glass highlight
+          a.r(9, 36, 30, 7, '#78350f').r(20, 36, 8, 7, '#1e293b').d('#facc15', [13, 39], [34, 39]); // sturdy hex lab plinth
+          a.spark(24, 1, '#67e8f9').spark(13, 20, '#ffffff');
         })])
       },
       {
-        label: 'V2 · Conical Glass Conservatory',
+        label: 'V2b · Measuring Cylinder + Conical Conservatory',
         src: () => art48([layer(a => {
-          a.r(20, 4, 8, 7, '#bae6fd').tri(24, 10, 22, 16, '#e0f2fe').tri(24, 20, 12, 14, '#38bdf8');
-          a.r(8, 32, 32, 10, '#78350f').r(20, 33, 8, 9, '#1e293b').d('#facc15', [12, 36], [35, 36]);
-          a.spark(24, 2, '#facc15').spark(15, 24, '#ffffff');
+          a.r(10, 5, 11, 29, '#e0f2fe').r(9, 4, 13, 2, '#bae6fd').r(11, 15, 9, 19, '#0ea5e9'); // tall measuring cylinder spire (left)
+          [9, 13, 17, 21, 25].forEach(y => a.dr(11, y, 4, 1, '#1e293b'));
+          a.r(27, 13, 6, 5, '#bae6fd').tri(30, 17, 17, 11, '#e0f2fe').tri(30, 24, 10, 9, '#a855f7'); // V2 conical glass dome (right)
+          a.r(7, 34, 34, 9, '#78350f').r(20, 35, 8, 8, '#1e293b').d('#facc15', [12, 38], [35, 38]);
+          a.spark(15, 2, '#67e8f9').spark(30, 10, '#e879f9');
         })])
       },
       {
-        label: 'V3 · Chromatography & Flame-Test Hall',
+        label: 'V2c · Graduated Meniscus Lighthouse',
         src: () => art48([layer(a => {
-          a.tri(24, 6, 12, 18, '#475569').r(9, 18, 30, 24, '#fef3c7');
-          a.r(12, 21, 5, 11, '#ec4899').r(18, 21, 5, 11, '#facc15').r(31, 21, 5, 11, '#38bdf8'); // ink-band banners!
-          a.r(21, 30, 6, 12, '#78350f');
-          a.e(7, 36, 3, 4, '#22c55e').e(41, 36, 3, 4, '#a855f7').spark(7, 31, '#a3e635').spark(41, 31, '#e879f9'); // green Cu & lilac K flame-test braziers!
+          a.r(15, 8, 18, 27, '#e0f2fe').r(13, 7, 22, 3, '#f59e0b').r(17, 19, 14, 16, '#2dd4bf'); // glowing teal meniscus column
+          a.e(24, 19, 7, 2, '#0f766e'); // curved meniscus observation deck!
+          [12, 16, 22, 26, 30].forEach(y => a.dr(16, y, 5, 1, '#1e293b'));
+          a.e(24, 4, 5, 3, '#a855f7').spark(24, 2, '#fde047'); // lilac K flame-test beacon on top!
+          a.r(10, 35, 28, 8, '#475569').r(20, 35, 8, 8, '#1e293b');
         })])
       }
     ],
     gh_rote_new: [
       {
-        label: 'V1 · The Beige Examination Hall (Sterile)',
+        label: 'Locked In · V1 Beige Examination Hall',
         src: () => art48([layer(a => {
-          a.tri(24, 6, 10, 19, '#94a3b8').r(7, 16, 34, 26, '#e7e5e4'); // boringly neat cream-beige brick hall!
-          a.e(24, 13, 4, 4, '#ffffff').d(INKC, [24, 11], [24, 13], [26, 13]); // wall clock
+          a.tri(24, 6, 10, 19, '#94a3b8').r(7, 16, 34, 26, '#e7e5e4');
+          a.e(24, 13, 4, 4, '#ffffff').d(INKC, [24, 11], [24, 13], [26, 13]);
           a.dr(10, 20, 5, 7, '#bae6fd').dr(17, 20, 5, 7, '#bae6fd').dr(26, 20, 5, 7, '#bae6fd').dr(33, 20, 5, 7, '#bae6fd');
-          a.r(21, 31, 6, 11, '#78350f').r(6, 38, 12, 4, '#16a34a').r(30, 38, 12, 4, '#16a34a'); // overly neat clipped hedges!
+          a.r(21, 31, 6, 11, '#78350f').r(6, 38, 12, 4, '#16a34a').r(30, 38, 12, 4, '#16a34a');
           a.r(24, 2, 1, 5, '#475569').r(25, 2, 4, 3, '#dc2626');
-        })])
-      },
-      {
-        label: 'V2 · Filing-Cabinet Office Block',
-        src: () => art48([layer(a => {
-          a.r(10, 6, 28, 36, '#cbd5e1').r(8, 6, 32, 4, '#64748b'); // spotless pale-slate municipal block
-          [13, 20, 27].forEach(y => [13, 20, 27, 32].forEach(x => a.dr(x, y, 3, 4, '#38bdf8')));
-          a.r(19, 34, 10, 8, '#92400e').r(17, 32, 14, 3, '#475569');
-        })])
-      },
-      {
-        label: 'V3 · Quiet Study Cloister',
-        src: () => art48([layer(a => {
-          a.r(6, 14, 36, 4, '#64748b').r(8, 18, 32, 24, '#f1f5f9');
-          a.r(11, 24, 6, 14, '#cbd5e1').r(21, 24, 6, 14, '#475569').r(31, 24, 6, 14, '#cbd5e1');
-          a.r(18, 8, 12, 6, '#94a3b8').d('#dc2626', [23, 10], [24, 10]);
         })])
       }
     ],
