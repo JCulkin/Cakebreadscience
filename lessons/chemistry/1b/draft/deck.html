@@ -35,6 +35,14 @@
 .ps .for-q{border-left:8px solid var(--fc,#1565c0);padding:3px 0 3px 18px}
 .ps .for-qt{font:700 32px/1.2 'Barlow',Arial,sans-serif;color:#111}
 .ps .for-qa{font:800 32px/1.18 'Barlow',Arial,sans-serif;color:#005e22;margin-top:3px}
+/* Interactive Particle Game & Chromatography Simulator */
+.ps .ig-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;background:#fff;border:3px solid #111;border-radius:14px}
+.ps .ig-btn{font:900 28px/1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;padding:12px 20px;border-radius:12px;border:3.5px solid #111;background:#fff;color:#111;cursor:pointer;letter-spacing:.03em;transition:transform .1s}
+.ps .ig-btn:hover{background:#f1f5f9;transform:translateY(-2px)}
+.ps .ig-btn.ok{background:#dcfce7;border-color:#15803d;color:#14532d}
+.ps .ig-btn.bad{background:#fee2e2;border-color:#c8001e;color:#991b1b}
+.ps .ig-btn.pri{background:#1565c0;color:#fff;border-color:#111}
+.ps .ig-fb{font:700 30px/1.22 'Barlow',Arial,sans-serif;padding:12px 18px;border-radius:12px;background:#f8fafc;border:3px solid #cbd5e1;min-height:84px;display:flex;align-items:center}
 </style>
 </head>
 <body class="subj-chemistry" data-status="draft" data-updated="2026-12-07" data-topic="chemistry/1b" data-deck-ui="v2">
@@ -73,123 +81,7 @@
 <div id="deck-src">
   <!-- SLIDE 1: TITLE SLIDE (DARK EDITORIAL CHROMATOGRAPHY + PARTICLE FLASKS — ZERO ATOM SHELLS!) -->
   <section class="ps tslide">
-    <svg class="tbg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 900" role="img" aria-label="Editorial dark chemistry artwork showing an ascending paper chromatogram separating glowing coloured dye spots alongside pure compound and mixture particle flasks" font-family="Barlow,Arial,sans-serif">
-      <defs>
-        <radialGradient id="ecmBg" cx="72%" cy="48%" r="74%">
-          <stop offset="0%" stop-color="#1e293b"/>
-          <stop offset="56%" stop-color="#0f172a"/>
-          <stop offset="100%" stop-color="#060a13"/>
-        </radialGradient>
-        <radialGradient id="ecmGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity=".28"/>
-          <stop offset="52%" stop-color="#f43f5e" stop-opacity=".12"/>
-          <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="paperGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f8fafc"/>
-          <stop offset="78%" stop-color="#e2e8f0"/>
-          <stop offset="100%" stop-color="#bae6fd"/>
-        </linearGradient>
-        <radialGradient id="spBlue" cx="45%" cy="42%" r="55%">
-          <stop offset="0%" stop-color="#38bdf8"/><stop offset="65%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="spPink" cx="45%" cy="42%" r="55%">
-          <stop offset="0%" stop-color="#fb7185"/><stop offset="65%" stop-color="#e11d48"/><stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="spGold" cx="45%" cy="42%" r="55%">
-          <stop offset="0%" stop-color="#fde047"/><stop offset="65%" stop-color="#eab308"/><stop offset="100%" stop-color="#eab308" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="spGreen" cx="45%" cy="42%" r="55%">
-          <stop offset="0%" stop-color="#4ade80"/><stop offset="65%" stop-color="#16a34a"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="spPurp" cx="45%" cy="42%" r="55%">
-          <stop offset="0%" stop-color="#c084fc"/><stop offset="65%" stop-color="#9333ea"/><stop offset="100%" stop-color="#9333ea" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect width="1600" height="900" fill="url(#ecmBg)"/>
-      <circle cx="1160" cy="460" r="450" fill="url(#ecmGlow)"/>
-
-      <!-- Subtle grid lines in background -->
-      <g stroke="#334155" stroke-opacity=".28" stroke-width="1.5">
-        <line x1="780" y1="90" x2="1540" y2="90"/>
-        <line x1="780" y1="230" x2="1540" y2="230"/>
-        <line x1="780" y1="370" x2="1540" y2="370"/>
-        <line x1="780" y1="510" x2="1540" y2="510"/>
-        <line x1="780" y1="650" x2="1540" y2="650"/>
-        <line x1="780" y1="790" x2="1540" y2="790"/>
-      </g>
-
-      <!-- Floating diatomic & triatomic bonded molecules on right edge (CPK spheres, zero orbits) -->
-      <g opacity=".88">
-        <!-- H2O molecule -->
-        <g transform="translate(865,205) rotate(-16)">
-          <line x1="0" y1="0" x2="-34" y2="30" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
-          <line x1="0" y1="0" x2="34" y2="30" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
-          <circle cx="0" cy="0" r="28" fill="#ef4444" stroke="#fff" stroke-opacity=".4" stroke-width="2.5"/>
-          <circle cx="-36" cy="32" r="19" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-          <circle cx="36" cy="32" r="19" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-        </g>
-        <!-- O2 diatomic element -->
-        <g transform="translate(900,385) rotate(22)">
-          <circle cx="-18" cy="0" r="24" fill="#ef4444" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/>
-          <circle cx="18" cy="0" r="24" fill="#ef4444" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/>
-        </g>
-        <!-- CO2 compound -->
-        <g transform="translate(855,580) rotate(-10)">
-          <circle cx="-40" cy="0" r="22" fill="#ef4444"/>
-          <circle cx="0" cy="0" r="24" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
-          <circle cx="40" cy="0" r="22" fill="#ef4444"/>
-        </g>
-        <!-- Gold monatomic cluster -->
-        <g transform="translate(895,735)" fill="#facc15" stroke="#fef08a" stroke-width="2">
-          <circle cx="-22" cy="12" r="18"/><circle cx="14" cy="12" r="18"/><circle cx="-4" cy="-19" r="18"/>
-        </g>
-      </g>
-
-      <!-- Hero Glass Chromatography Tank on Right -->
-      <g transform="translate(1030,105)">
-        <!-- Watch-glass lid -->
-        <ellipse cx="220" cy="16" rx="236" ry="18" fill="#bae6fd" fill-opacity=".18" stroke="#7dd3fc" stroke-width="4"/>
-        <!-- Tank body -->
-        <path d="M12 20 V680 Q12 712 44 712 H396 Q428 712 428 680 V20" fill="#0f172a" fill-opacity=".48" stroke="#94a3b8" stroke-width="5"/>
-        <!-- Solvent pool at bottom (below baseline!) -->
-        <path d="M15 628 H425 V678 Q425 708 395 708 H45 Q15 708 15 678 Z" fill="#38bdf8" fill-opacity=".34"/>
-        <line x1="15" y1="628" x2="425" y2="628" stroke="#7dd3fc" stroke-width="3.5"/>
-
-        <!-- Hanging rod -->
-        <rect x="34" y="48" width="372" height="12" rx="6" fill="#cbd5e1"/>
-        <!-- Chromatography paper -->
-        <rect x="68" y="56" width="304" height="596" rx="4" fill="url(#paperGrad)" stroke="#cbd5e1" stroke-width="2"/>
-
-        <!-- Solvent front dashed line -->
-        <line x1="68" y1="126" x2="372" y2="126" stroke="#0284c7" stroke-width="3.5" stroke-dasharray="10 8"/>
-        <text x="220" y="108" text-anchor="middle" font-size="21" font-weight="800" fill="#0369a1" letter-spacing="1">SOLVENT FRONT</text>
-
-        <!-- Pencil baseline (above solvent!) -->
-        <line x1="68" y1="572" x2="372" y2="572" stroke="#475569" stroke-width="3.5"/>
-        <text x="220" y="602" text-anchor="middle" font-size="20" font-weight="800" fill="#334155" letter-spacing="1">PENCIL BASELINE</text>
-
-        <!-- 4 vertical lanes of ascending separated spots -->
-        <!-- Lane 1: Mixture (3 spots) -->
-        <circle cx="122" cy="572" r="5" fill="#334155"/>
-        <ellipse cx="122" cy="462" rx="22" ry="30" fill="url(#spPink)"/>
-        <ellipse cx="122" cy="322" rx="23" ry="32" fill="url(#spGold)"/>
-        <ellipse cx="122" cy="196" rx="24" ry="34" fill="url(#spBlue)"/>
-
-        <!-- Lane 2: Pure blue -->
-        <circle cx="188" cy="572" r="5" fill="#334155"/>
-        <ellipse cx="188" cy="196" rx="24" ry="34" fill="url(#spBlue)"/>
-
-        <!-- Lane 3: Mixture (2 spots) -->
-        <circle cx="254" cy="572" r="5" fill="#334155"/>
-        <ellipse cx="254" cy="392" rx="23" ry="32" fill="url(#spPurp)"/>
-        <ellipse cx="254" cy="256" rx="23" ry="32" fill="url(#spGreen)"/>
-
-        <!-- Lane 4: Pure pink -->
-        <circle cx="320" cy="572" r="5" fill="#334155"/>
-        <ellipse cx="320" cy="462" rx="22" ry="30" fill="url(#spPink)"/>
-      </g>
-    </svg>
+    <img class="tbg" src="img/ecm-gold-bars.webp" alt="Pure gold bullion bars gleaming under dramatic dark studio lighting" style="object-position:center;object-fit:cover">
     <div class="tbox" style="max-width:860px">
       <div class="tkick">IGCSE Chemistry · Topic 1b</div>
       <h1 style="font-size:106px">Elements,<br>compounds &amp;<br><span class="em">mixtures</span></h1>
@@ -279,10 +171,18 @@
     </div>
     <div class="mol-grid" style="grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)">
       <div class="mol-card" style="--mc:#b45309">
-        <div class="mol-vis"><img src="img/ecm-gold-bars.webp" alt="Pure gold bullion bars made only of gold Au atoms" class="ecm-photo" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="mol-vis">
+          <svg viewBox="0 0 260 150" style="width:100%;height:100%;max-height:150px" role="img" aria-label="Regular lattice of identical gold Au atoms">
+            <g fill="#facc15" stroke="#92400e" stroke-width="3">
+              <circle cx="62" cy="42" r="22"/><circle cx="108" cy="42" r="22"/><circle cx="154" cy="42" r="22"/><circle cx="200" cy="42" r="22"/>
+              <circle cx="85" cy="80" r="22"/><circle cx="131" cy="80" r="22"/><circle cx="177" cy="80" r="22"/>
+              <circle cx="62" cy="118" r="22"/><circle cx="108" cy="118" r="22"/><circle cx="154" cy="118" r="22"/><circle cx="200" cy="118" r="22"/>
+            </g>
+          </svg>
+        </div>
         <div class="mol-meta">
           <div class="mol-top"><span class="mol-name">Gold</span><span class="mol-tag">Au · Element</span></div>
-          <div class="mol-sub">Unreactive metal — pure single element</div>
+          <div class="mol-sub">Identical gold atoms only — pure element</div>
         </div>
       </div>
       <div class="mol-card" style="--mc:#1565c0">
@@ -379,46 +279,61 @@
     </div>
   </section>
 
-  <!-- SLIDE 5: HOW SUBSTANCES FIT TOGETHER — VENN MAP (C1.8, PPTX S6 & S24) -->
+  <!-- SLIDE 5: HOW SUBSTANCES FIT TOGETHER — VENN MAP (C1.8, PPTX S6 & S24; touching Elements/Compounds border inside Molecules) -->
   <section class="ps" data-nomatch>
     <h2>How all <span class="em">substances</span> fit together</h2>
     <div class="fig" style="flex:1">
-      <svg viewBox="0 0 1360 660" style="width:100%;height:100%;display:block" role="img" aria-label="Venn diagram of all substances showing separate Elements and Compounds circles bridged by Molecules, Single Atoms inside Elements, Ionic Compounds inside Compounds, and Mixtures separate below" font-family="Barlow,Arial,sans-serif">
-        <!-- Outer frame: Pure vs Impure -->
+      <svg viewBox="0 0 1360 660" style="width:100%;height:100%;display:block" role="img" aria-label="Venn diagram of all substances showing Elements and Compounds touching cleanly along the centre line inside Molecules so every molecule is either an element molecule or a compound molecule, with Mixtures separate below" font-family="Barlow,Arial,sans-serif">
+        <!-- Outer frame: Pure substances -->
         <rect x="20" y="12" width="1320" height="466" rx="22" fill="#fffdf8" stroke="#111" stroke-width="3.5"/>
         <text x="52" y="54" font-size="28" font-weight="900" fill="#111">PURE SUBSTANCES (single element or single compound)</text>
 
-        <!-- Left circle: ELEMENTS (completely separate from COMPOUNDS!) -->
-        <ellipse cx="330" cy="268" rx="280" ry="188" fill="#dbeafe" fill-opacity=".55" stroke="#1565c0" stroke-width="4.5"/>
-        <text x="275" y="148" text-anchor="middle" font-size="33" font-weight="900" fill="#1565c0">ELEMENTS</text>
+        <!-- Left half: ELEMENTS (x: 42..680, touches centre line cleanly!) -->
+        <rect x="42" y="76" width="638" height="382" rx="28" fill="#dbeafe" fill-opacity=".55" stroke="#1565c0" stroke-width="4.5"/>
+        <text x="220" y="122" text-anchor="middle" font-size="34" font-weight="900" fill="#1565c0">ELEMENTS</text>
+
+        <!-- Right half: COMPOUNDS (x: 680..1318, touches centre line cleanly!) -->
+        <rect x="680" y="76" width="638" height="382" rx="28" fill="#ffe4e6" fill-opacity=".58" stroke="#c8001e" stroke-width="4.5"/>
+        <text x="1140" y="122" text-anchor="middle" font-size="34" font-weight="900" fill="#c8001e">COMPOUNDS</text>
 
         <!-- Inner oval inside Elements: Single atoms -->
-        <ellipse cx="220" cy="316" rx="136" ry="98" fill="#fff" stroke="#1565c0" stroke-width="3" stroke-dasharray="8 6"/>
-        <text x="220" y="278" text-anchor="middle" font-size="26" font-weight="900" fill="#1e3a8a">Single atoms</text>
-        <text x="220" y="314" text-anchor="middle" font-size="24" font-weight="700" fill="#334155">(unbonded)</text>
-        <text x="220" y="356" text-anchor="middle" font-size="26" font-weight="900" fill="#1565c0">He, Ne, Ar, Au</text>
+        <ellipse cx="196" cy="296" rx="134" ry="110" fill="#fff" stroke="#1565c0" stroke-width="3.5" stroke-dasharray="8 6"/>
+        <text x="196" y="256" text-anchor="middle" font-size="26" font-weight="900" fill="#1e3a8a">Single atoms</text>
+        <text x="196" y="294" text-anchor="middle" font-size="24" font-weight="700" fill="#334155">(or metal lattice)</text>
+        <text x="196" y="340" text-anchor="middle" font-size="27" font-weight="900" fill="#1565c0">He, Ne, Ar, Au</text>
 
-        <!-- Right circle: COMPOUNDS -->
-        <ellipse cx="1030" cy="268" rx="280" ry="188" fill="#ffe4e6" fill-opacity=".58" stroke="#c8001e" stroke-width="4.5"/>
-        <text x="1085" y="148" text-anchor="middle" font-size="33" font-weight="900" fill="#c8001e">COMPOUNDS</text>
-        <text x="1146" y="286" text-anchor="middle" font-size="26" font-weight="900" fill="#9f1239">Ionic &amp; giant</text>
-        <text x="1146" y="322" text-anchor="middle" font-size="24" font-weight="700" fill="#334155">(not molecules)</text>
-        <text x="1146" y="364" text-anchor="middle" font-size="26" font-weight="900" fill="#c8001e">NaCl, MgO, FeS</text>
+        <!-- Inner oval inside Compounds: Giant ionic lattices -->
+        <ellipse cx="1164" cy="296" rx="134" ry="110" fill="#fff" stroke="#c8001e" stroke-width="3.5" stroke-dasharray="8 6"/>
+        <text x="1164" y="256" text-anchor="middle" font-size="26" font-weight="900" fill="#9f1239">Ionic &amp; giant</text>
+        <text x="1164" y="294" text-anchor="middle" font-size="24" font-weight="700" fill="#334155">(not molecules)</text>
+        <text x="1164" y="340" text-anchor="middle" font-size="27" font-weight="900" fill="#c8001e">NaCl, MgO, FeS</text>
 
-        <!-- Bridging oval: MOLECULES -->
-        <ellipse cx="680" cy="258" rx="292" ry="132" fill="#ecfdf5" fill-opacity=".86" stroke="#005e22" stroke-width="4.5"/>
-        <text x="680" y="192" text-anchor="middle" font-size="28" font-weight="900" fill="#005e22">MOLECULES (covalently bonded)</text>
-        <line x1="680" y1="206" x2="680" y2="372" stroke="#005e22" stroke-width="3" stroke-dasharray="7 6"/>
-        <text x="536" y="254" text-anchor="middle" font-size="26" font-weight="800" fill="#1565c0">Element molecules</text>
-        <text x="536" y="300" text-anchor="middle" font-size="28" font-weight="900" fill="#111">H₂, O₂, N₂, Cl₂</text>
-        <text x="824" y="254" text-anchor="middle" font-size="26" font-weight="800" fill="#c8001e">Compound molecules</text>
-        <text x="824" y="300" text-anchor="middle" font-size="28" font-weight="900" fill="#111">H₂O, CO₂, CH₄</text>
+        <!-- Bridging oval: MOLECULES cleanly split down the exact Elements|Compounds boundary x=680 -->
+        <ellipse cx="680" cy="292" rx="316" ry="136" fill="#ecfdf5" fill-opacity=".92" stroke="#005e22" stroke-width="5"/>
+        <text x="680" y="218" text-anchor="middle" font-size="29" font-weight="900" fill="#005e22">MOLECULES (covalently bonded)</text>
+        <line x1="680" y1="234" x2="680" y2="424" stroke="#111" stroke-width="3.5" stroke-dasharray="8 6"/>
+        <text x="526" y="286" text-anchor="middle" font-size="26" font-weight="800" fill="#1565c0">Element molecules</text>
+        <text x="526" y="332" text-anchor="middle" font-size="29" font-weight="900" fill="#111">H₂, O₂, N₂, Cl₂</text>
+        <text x="834" y="286" text-anchor="middle" font-size="26" font-weight="800" fill="#c8001e">Compound molecules</text>
+        <text x="834" y="332" text-anchor="middle" font-size="29" font-weight="900" fill="#111">H₂O, CO₂, CH₄</text>
 
         <!-- Bottom separate oval: MIXTURES -->
         <rect x="88" y="504" width="1184" height="140" rx="70" fill="#fef9c3" stroke="#b45309" stroke-width="4.5"/>
         <text x="680" y="558" text-anchor="middle" font-size="33" font-weight="900" fill="#92400e">MIXTURES (impure — two or more substances NOT chemically bonded)</text>
         <text x="680" y="608" text-anchor="middle" font-size="28" font-weight="800" fill="#111">Air (N₂ + O₂ + Ar + CO₂) &nbsp;·&nbsp; Sea water (H₂O + NaCl) &nbsp;·&nbsp; Alloys (18k gold, steel)</text>
       </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 5b: VISUAL COMPARISON — IRON + SULFUR MIXTURE VS IRON(II) SULFIDE COMPOUND -->
+  <section class="ps" data-nomatch>
+    <h2>Before &amp; after heating: <span class="em">iron &amp; sulfur</span></h2>
+    <div style="display:flex;flex-direction:column;gap:18px;flex:1;min-height:0;align-items:center;justify-content:center">
+      <img src="img/ecm-iron-sulfur.webp" alt="Two watch glasses side by side: grey magnetic iron filings and yellow sulfur powder mixture on the left, versus a black solid lump of iron(II) sulfide compound on the right" class="ecm-photo" style="width:100%;max-height:520px;object-fit:cover">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;width:100%;text-align:center;font:900 34px/1.15 'Barlow',Arial,sans-serif">
+        <div style="color:#005e22">Iron + sulfur <b>mixture</b> (unheated)</div>
+        <div style="color:#c8001e">Iron(II) sulfide <b>compound</b> (<span class="nt">FeS</span>, heated)</div>
+      </div>
     </div>
   </section>
 
@@ -527,56 +442,78 @@
     </div>
   </section>
 
-  <!-- SLIDE 8: PURE SUBSTANCES VS MIXTURES — MELTING & BOILING POINTS (C1.9, PPTX S23, S26-27) -->
+  <!-- SLIDE 7b: INTERACTIVE VISUAL PARTICLE CLASSIFIER GAME -->
   <section class="ps" data-nomatch>
-    <h2>Purity: <span class="em">melting point</span> &amp; <span class="em">boiling point</span></h2>
-    <div class="row" style="gap:42px;align-items:center">
-      <div class="fig" style="flex:1.08">
-        <svg viewBox="15 36 645 445" style="width:100%;height:100%;max-height:570px;display:block" role="img" aria-label="Heating curves comparing pure water with sharp horizontal plateaus at melting point 0 degrees Celsius and boiling point 100 degrees Celsius against salty water melting below 0 and boiling over a sloped range above 100 degrees Celsius" font-family="Barlow,Arial,sans-serif">
-          <!-- Axes -->
-          <line x1="96" y1="422" x2="652" y2="422" stroke="#111" stroke-width="4"/>
-          <line x1="96" y1="422" x2="96" y2="48" stroke="#111" stroke-width="4"/>
-          <text x="374" y="468" text-anchor="middle" font-size="26" font-weight="800" fill="#111">Time heated →</text>
-          <text x="38" y="235" text-anchor="middle" font-size="26" font-weight="800" fill="#111" transform="rotate(-90 38 235)">Temperature (°C)</text>
-
-          <!-- Reference 100 °C and 0 °C dashed guides -->
-          <line x1="96" y1="138" x2="646" y2="138" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6"/>
-          <text x="84" y="146" text-anchor="end" font-size="24" font-weight="900" fill="#1565c0">100</text>
-          <line x1="96" y1="342" x2="646" y2="342" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6"/>
-          <text x="84" y="350" text-anchor="end" font-size="24" font-weight="900" fill="#1565c0">0</text>
-
-          <!-- Pure water curve (solid blue, sharp flat plateaus at 0 and 100) -->
-          <polyline points="96,396 156,342 264,342 396,138 536,138 616,74" fill="none" stroke="#1565c0" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-
-          <!-- Impure salty water curve (dashed crimson: lower melting range below 0, higher sloped boiling range above 100) -->
-          <polyline points="96,404 146,368 258,350 388,124 534,100 612,58" fill="none" stroke="#c8001e" stroke-width="5.5" stroke-dasharray="12 8" stroke-linejoin="round" stroke-linecap="round"/>
-
-          <!-- Annotations -->
-          <text x="404" y="172" font-size="22" font-weight="900" fill="#1565c0">Flat boiling plateau (100 °C)</text>
-          <text x="418" y="84" text-anchor="middle" font-size="23" font-weight="900" fill="#c8001e">Sloped range (&gt; 100 °C)</text>
-          <text x="192" y="324" text-anchor="middle" font-size="22" font-weight="900" fill="#1565c0">Flat melting (0 °C)</text>
-          <text x="224" y="388" text-anchor="middle" font-size="22" font-weight="900" fill="#c8001e">Lowered (&lt; 0 °C)</text>
-
-          <!-- Legend bottom-right -->
-          <rect x="378" y="250" width="272" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-          <line x1="394" y1="273" x2="438" y2="273" stroke="#1565c0" stroke-width="6"/>
-          <text x="450" y="280" font-size="22" font-weight="800" fill="#1565c0">Pure water</text>
-          <line x1="394" y1="305" x2="438" y2="305" stroke="#c8001e" stroke-width="5.5" stroke-dasharray="8 5"/>
-          <text x="450" y="312" font-size="22" font-weight="800" fill="#c8001e">Salty water (impure)</text>
+    <h2>Game: <span class="em">atoms, molecules &amp; mixtures</span></h2>
+    <div class="row nonav" style="gap:34px;align-items:center;flex:1;min-height:0" data-ecm-game="1">
+      <div class="fig" style="flex:.92;height:100%">
+        <svg viewBox="0 0 460 390" style="width:100%;height:100%;max-height:500px;display:block;background:#fff;border:4px solid #111;border-radius:20px" role="img" aria-label="Interactive particle box to classify as element atoms, element molecules, compound, or mixture" font-family="Barlow,Arial,sans-serif">
+          <g class="eg-stage">
+            <circle cx="110" cy="110" r="30" fill="#38bdf8" stroke="#111" stroke-width="4"/>
+            <circle cx="290" cy="95" r="30" fill="#38bdf8" stroke="#111" stroke-width="4"/>
+            <circle cx="215" cy="205" r="30" fill="#38bdf8" stroke="#111" stroke-width="4"/>
+            <circle cx="350" cy="255" r="30" fill="#38bdf8" stroke="#111" stroke-width="4"/>
+            <circle cx="115" cy="290" r="30" fill="#38bdf8" stroke="#111" stroke-width="4"/>
+          </g>
         </svg>
       </div>
-      <div class="pt-stack" style="flex:.96;gap:22px">
+      <div class="col" style="flex:1.08;display:flex;flex-direction:column;gap:16px">
+        <div class="ig-bar">
+          <span style="font:900 30px/1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#1565c0" data-eg-num>Box 1 of 8</span>
+          <span style="font:900 30px/1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#005e22" data-eg-score>Score: 0 / 8</span>
+          <button type="button" class="ig-btn pri" data-eg-next>Next ▶</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <button type="button" class="ig-btn" data-eg-ans="elem-atom">Element (single atoms)</button>
+          <button type="button" class="ig-btn" data-eg-ans="elem-mol">Element (molecules)</button>
+          <button type="button" class="ig-btn" data-eg-ans="compound">Compound</button>
+          <button type="button" class="ig-btn" data-eg-ans="mixture">Mixture</button>
+        </div>
+        <div class="ig-fb" data-eg-fb>Click a button to classify the particle box!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: PURE SUBSTANCES VS MIXTURES — MELTING & BOILING POINTS (C1.9; tidied diagram + less text) -->
+  <section class="ps" data-nomatch>
+    <h2>Purity: <span class="em">melting</span> &amp; <span class="em">boiling points</span></h2>
+    <div class="row" style="gap:38px;align-items:center">
+      <div class="fig" style="flex:1.14">
+        <svg viewBox="0 16 690 470" style="width:100%;height:100%;max-height:575px;display:block" role="img" aria-label="Heating curves comparing pure water with sharp horizontal plateaus at 0 and 100 degrees Celsius against impure salty water melting below 0 and boiling over a sloped range above 100" font-family="Barlow,Arial,sans-serif">
+          <line x1="92" y1="422" x2="668" y2="422" stroke="#111" stroke-width="4"/>
+          <line x1="92" y1="422" x2="92" y2="38" stroke="#111" stroke-width="4"/>
+          <text x="380" y="468" text-anchor="middle" font-size="25" font-weight="800" fill="#111">Time heated →</text>
+          <text x="32" y="232" text-anchor="middle" font-size="25" font-weight="800" fill="#111" transform="rotate(-90 32 232)">Temperature (°C)</text>
+
+          <line x1="92" y1="138" x2="660" y2="138" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6"/>
+          <text x="80" y="146" text-anchor="end" font-size="24" font-weight="900" fill="#1565c0">100</text>
+          <line x1="92" y1="342" x2="660" y2="342" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6"/>
+          <text x="80" y="350" text-anchor="end" font-size="24" font-weight="900" fill="#1565c0">0</text>
+
+          <polyline points="92,396 154,342 268,342 396,138 544,138 626,70" fill="none" stroke="#1565c0" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="92,404 146,368 262,350 388,122 540,94 622,50" fill="none" stroke="#c8001e" stroke-width="5.5" stroke-dasharray="12 8" stroke-linejoin="round" stroke-linecap="round"/>
+
+          <text x="515" y="174" text-anchor="middle" font-size="22" font-weight="900" fill="#1565c0">Sharp 100 °C plateau</text>
+          <text x="462" y="72" text-anchor="middle" font-size="22" font-weight="900" fill="#c8001e">Sloped range (&gt; 100 °C)</text>
+          <text x="210" y="322" text-anchor="middle" font-size="22" font-weight="900" fill="#1565c0">Sharp 0 °C</text>
+          <text x="225" y="392" text-anchor="middle" font-size="22" font-weight="900" fill="#c8001e">Lowered (&lt; 0 °C)</text>
+
+          <!-- Clean legend box with generous padding -->
+          <rect x="364" y="256" width="298" height="84" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5"/>
+          <line x1="382" y1="283" x2="426" y2="283" stroke="#1565c0" stroke-width="6"/>
+          <text x="440" y="290" font-size="22" font-weight="800" fill="#1565c0">Pure water</text>
+          <line x1="382" y1="319" x2="426" y2="319" stroke="#c8001e" stroke-width="5.5" stroke-dasharray="8 5"/>
+          <text x="440" y="326" font-size="22" font-weight="800" fill="#c8001e">Salty water (impure)</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.86;gap:26px">
         <div class="pt-item" style="--pc:#1565c0">
-          <div class="pt-h">Chemically pure substance</div>
-          <div class="pt-b">Contains <b>only one element or one compound</b> — melts and boils at <b>sharp, fixed temperatures</b> (“<i>pure orange juice</i>” is still a chemical <b>mixture</b>!).</div>
+          <div class="pt-h">Pure substance</div>
+          <div class="pt-b">Melts and boils at <b>sharp, fixed temperatures</b> (flat horizontal plateaus).</div>
         </div>
         <div class="pt-item" style="--pc:#c8001e" data-s="1">
           <div class="pt-h">Impure mixture</div>
-          <div class="pt-b">Melts and boils <b>over a range of temperatures</b> (a sloped line on a heating curve, never a flat plateau).</div>
-        </div>
-        <div class="pt-item" style="--pc:#005e22" data-s="2">
-          <div class="pt-h">How impurities shift state changes</div>
-          <div class="pt-b">Impurities <b>lower the melting point</b> (seawater melts around <span class="nt">−2 °C</span>; road grit melts ice) and <b>raise the boiling point</b> (above <span class="nt">100 °C</span>).</div>
+          <div class="pt-b">Melts &amp; boils over a <b>range</b> (sloped lines) — <b>lowers</b> melting point and <b>raises</b> boiling point.</div>
         </div>
       </div>
     </div>
@@ -619,6 +556,15 @@
   </section>
 
   <!-- SLIDE 10: SEPARATING MIXTURES VS COMPOUNDS — TOOLKIT OVERVIEW (C1.10, PPTX S32-41) -->
+  <!-- SLIDE 9b: VISUAL INTRO — SEPARATING MIXTURES IN REAL LIFE -->
+  <section class="ps" data-nomatch>
+    <h2>Separating <span class="em">mixtures</span> in real life</h2>
+    <div class="fig" style="flex:1;min-height:0">
+      <img src="img/ecm-sep-collage.webp" alt="Four real-world examples of separating mixtures: coffee filtration, sea-salt evaporation ponds, crude oil fractional distillation towers, and paper chromatography" class="ecm-photo" style="width:100%;height:100%;max-height:640px;object-fit:contain">
+    </div>
+  </section>
+
+  <!-- SLIDE 10: CHOOSING A PHYSICAL SEPARATION METHOD -->
   <section class="ps" data-nomatch>
     <h2>Choosing a <span class="em">physical separation</span> method</h2>
     <div class="small" style="margin-bottom:14px">Mixtures are <b>not chemically bonded</b>, so we separate them physically by matching the property difference:</div>
@@ -683,13 +629,13 @@
           <div class="pt-h">How filter paper works</div>
           <div class="pt-b">Microscopic pores let tiny water and dissolved solute particles pass straight through, while trapping large insoluble solid grains.</div>
         </div>
-        <div class="pt-item" style="--pc:#b45309" data-s="1">
-          <div class="pt-h">Two exam terms to lock in</div>
-          <div class="pt-b"><b>Residue</b> = insoluble solid left behind on the filter paper.<br><b>Filtrate</b> = liquid (or solution) that passes into the flask.</div>
+        <div class="kw-box" data-s="1">
+          <span class="c-tag">Keywords</span>
+          <div><b>Residue</b> = insoluble solid trapped on the filter paper.<br><b>Filtrate</b> = liquid (or solution) that passes into the flask.</div>
         </div>
-        <div class="pt-item" style="--pc:#c8001e" data-s="2">
-          <div class="pt-h">Examiner trap</div>
-          <div class="pt-b">Filtration <b>cannot</b> separate dissolved salt from salty water — dissolved ions are tiny enough to pass straight through the pores!</div>
+        <div class="trap-box" data-s="2">
+          <span class="c-tag">⚠ Examiner trap</span>
+          <div>Filtration <b>cannot</b> separate dissolved salt from salty water — dissolved ions pass straight through the pores!</div>
         </div>
       </div>
     </div>
@@ -757,59 +703,83 @@
     </aside>
   </section>
 
-  <!-- SLIDE 13: MULTI-STEP SEPARATION — PURE SALT FROM ROCK SALT (C1.10, PPTX S47-48) -->
-  <section class="ps" data-nomatch>
-    <h2>Pure salt from <span class="em">rock salt</span></h2>
-    <div class="row" style="gap:36px;align-items:center;flex:none;margin-bottom:10px">
-      <img src="img/ecm-rock-salt-mine.webp" alt="Underground rock salt mine tunnel showing red-brown mineral clay bands mixed with white sodium chloride" class="ecm-photo" style="width:450px;height:255px;flex:none">
-      <div class="pt-item" style="--pc:#b45309">
-        <div class="pt-h">What is rock salt?</div>
-        <div class="pt-b">Mined <b>rock salt</b> is a natural mixture of <b>soluble sodium chloride</b> (<span class="nt">NaCl</span>) and <b>insoluble sand and rock fragments</b>. Combining <b>dissolving + filtration + crystallisation</b> separates both cleanly:</div>
+  <!-- SLIDE 12b: PPTX 44 — COPPER SULFATE CRYSTALS (BIG IMAGE) -->
+  <section class="ps darkbg" data-nomatch>
+    <h2>Growing <span class="em">crystals</span> from solution</h2>
+    <div class="row" style="gap:40px;align-items:center;flex:1;min-height:0">
+      <div class="pt-stack" style="flex:.85;gap:24px">
+        <div class="pt-item" style="--pc:#38bdf8">
+          <div class="pt-h" style="color:#7dd3fc">Copper(II) sulfate crystals</div>
+          <div class="pt-b">As water slowly evaporates from a saturated blue solution, regular <b>crystals</b> grow cleanly out of the liquid.</div>
+        </div>
       </div>
-    </div>
-    <div class="step-flow">
-      <div class="sf-card" style="--sc:#b45309">
-        <div class="sf-num">Step 1</div>
-        <div class="sf-t">Crush &amp; dissolve</div>
-        <div class="sf-b">Grind with a pestle &amp; mortar and stir in <b>warm water</b>: salt dissolves, sand stays insoluble.</div>
-      </div>
-      <div class="sf-card" style="--sc:#1565c0" data-s="1">
-        <div class="sf-num">Step 2</div>
-        <div class="sf-t">Filter the mixture</div>
-        <div class="sf-b">Insoluble sand stays on the paper (<b>residue</b>); clear salt solution passes through (<b>filtrate</b>).</div>
-      </div>
-      <div class="sf-card" style="--sc:#c8001e" data-s="2">
-        <div class="sf-num">Step 3</div>
-        <div class="sf-t">Heat the filtrate</div>
-        <div class="sf-b">Evaporate water gently in an evaporating basin until the <b>crystallisation point</b>.</div>
-      </div>
-      <div class="sf-card" style="--sc:#005e22" data-s="3">
-        <div class="sf-num">Step 4</div>
-        <div class="sf-t">Cool &amp; dry</div>
-        <div class="sf-b">Leave to cool so pure <span class="nt">NaCl</span> crystals form, then filter and pat dry between filter papers.</div>
+      <div class="fig" style="flex:1.15;height:100%">
+        <img src="img/ecm-cuso4-crystal.webp" alt="Glowing blue copper(II) sulfate crystal suspended in a glass beaker of saturated blue solution" class="ecm-photo" style="max-height:620px;width:auto;max-width:100%">
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 14: HOOK — DISTILLING WATER ON A DESERT ISLAND (C1.10, PPTX S51-52) -->
+  <!-- SLIDE 12c: PPTX 45 & 46 — SOLAR SALT EVAPORATION (VERY BIG IMAGES) -->
+  <section class="ps" data-nomatch>
+    <h2>Crystallisation on a <span class="em">giant scale</span></h2>
+    <div class="two" style="gap:24px;flex:1;min-height:0;align-items:stretch">
+      <img src="img/ecm-salt-aerial.webp" alt="Aerial drone view of rows of white salt crystal mounds formed in turquoise solar evaporation ponds" class="ecm-photo" style="width:100%;height:100%;max-height:620px;object-fit:cover">
+      <img src="img/ecm-salt-harvesters.webp" alt="Salt harvesters standing among tall bright white pyramids of sea salt crystallised by sunlight" class="ecm-photo" style="width:100%;height:100%;max-height:620px;object-fit:cover">
+    </div>
+  </section>
+
+  <!-- SLIDE 13a: ROCK SALT MINE (HUGE CAVE PHOTO) -->
+  <section class="ps" data-nomatch>
+    <h2>What is <span class="em">rock salt</span>?</h2>
+    <div class="row" style="gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:1.42;height:100%">
+        <img src="img/ecm-rock-salt-mine.webp" alt="Huge underground rock salt mine cavern showing mineral clay bands mixed with white sodium chloride" class="ecm-photo" style="width:100%;height:100%;max-height:620px;object-fit:cover">
+      </div>
+      <div class="pt-item" style="--pc:#b45309;flex:.58">
+        <div class="pt-h">A natural mixture</div>
+        <div class="pt-b"><b>Soluble</b> salt (<span class="nt">NaCl</span>) mixed with <b>insoluble</b> sand &amp; rock.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13b: SEPARATING PURE SALT FROM ROCK SALT (4 STEPS WITH CRISP VISUAL ICONS) -->
+  <section class="ps" data-nomatch>
+    <h2>Pure salt from <span class="em">rock salt</span></h2>
+    <div class="step-flow" style="flex:1;align-items:stretch">
+      <div class="sf-card" style="--sc:#b45309;justify-content:space-between">
+        <svg viewBox="0 0 120 84" style="width:100px;height:70px;margin:0 auto" aria-hidden="true"><path d="M22,42 Q60,82 98,42 Z" fill="#fef3c7" stroke="#b45309" stroke-width="4"/><line x1="68" y1="48" x2="96" y2="12" stroke="#92400e" stroke-width="10" stroke-linecap="round"/></svg>
+        <div><div class="sf-num">Step 1</div><div class="sf-t">Crush &amp; dissolve</div><div class="sf-b">Grind &amp; stir in warm water: <b>salt dissolves</b>, sand stays solid.</div></div>
+      </div>
+      <div class="sf-card" style="--sc:#1565c0;justify-content:space-between" data-s="1">
+        <svg viewBox="0 0 120 84" style="width:100px;height:70px;margin:0 auto" aria-hidden="true"><polygon points="24,14 96,14 66,52 66,76 54,76 54,52" fill="#e0f2fe" stroke="#1565c0" stroke-width="4"/><polygon points="44,24 76,24 60,44" fill="#d97706"/></svg>
+        <div><div class="sf-num">Step 2</div><div class="sf-t">Filter</div><div class="sf-b">Sand trapped as <b>residue</b>; salt water passes as <b>filtrate</b>.</div></div>
+      </div>
+      <div class="sf-card" style="--sc:#c8001e;justify-content:space-between" data-s="2">
+        <svg viewBox="0 0 120 84" style="width:100px;height:70px;margin:0 auto" aria-hidden="true"><path d="M24,26 Q60,58 96,26 Z" fill="#bae6fd" stroke="#111" stroke-width="4"/><path d="M60,78 Q48,60 60,46 Q72,60 60,78 Z" fill="#f97316"/></svg>
+        <div><div class="sf-num">Step 3</div><div class="sf-t">Heat gently</div><div class="sf-b">Evaporate some water to the <b>crystallisation point</b>.</div></div>
+      </div>
+      <div class="sf-card" style="--sc:#005e22;justify-content:space-between" data-s="3">
+        <svg viewBox="0 0 120 84" style="width:100px;height:70px;margin:0 auto" aria-hidden="true"><g fill="#dcfce7" stroke="#005e22" stroke-width="3.5"><polygon points="36,24 52,14 64,28 48,40"/><polygon points="62,40 82,26 96,44 76,58"/><polygon points="26,56 44,44 58,60 40,72"/></g></svg>
+        <div><div class="sf-num">Step 4</div><div class="sf-t">Cool &amp; dry</div><div class="sf-b">Pure <span class="nt">NaCl</span> <b>crystals</b> grow on cooling; pat dry.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: HOOK — DISTILLING WATER ON A DESERT ISLAND (TRIMMED CRISP TEXT) -->
   <section class="ps" data-nomatch>
     <h2>Desert island: <span class="em">drinking water</span></h2>
     <div class="row" style="gap:42px;align-items:center">
-      <div class="fig" style="flex:1.08">
-        <img src="img/ecm-solar-still.webp" alt="Desert island solar still: bowl of seawater on sand covered with plastic wrap weighted by a central stone so condensed pure water drips into an inner cup" class="ecm-photo" style="width:100%;max-height:560px;object-fit:contain;background:#fff">
+      <div class="fig" style="flex:1.12">
+        <img src="img/ecm-solar-still.webp" alt="Desert island solar still: bowl of seawater covered with plastic wrap weighted by a stone so pure water drips into an inner cup" class="ecm-photo" style="width:100%;max-height:560px;object-fit:contain;background:#fff">
       </div>
-      <div class="pt-stack" style="flex:.92;gap:24px">
-        <div class="pt-item" style="--pc:#b45309">
-          <div class="pt-h">Why crystallisation fails here</div>
-          <div class="pt-b">In crystallisation, the pure water vapour escapes into the sky — leaving you with dry salt and <b>nothing to drink</b>!</div>
+      <div class="pt-stack" style="flex:.88;gap:26px">
+        <div class="pt-item" style="--pc:#1565c0">
+          <div class="pt-h">1. Evaporation</div>
+          <div class="pt-b">Sun heats seawater — <b>water evaporates</b>; salt stays behind.</div>
         </div>
-        <div class="pt-item" style="--pc:#1565c0" data-s="1">
-          <div class="pt-h">1. Evaporation (low boiling point)</div>
-          <div class="pt-b">Sunlight warms the salty water: <b>only pure water</b> evaporates into water vapour; heavy salt ions stay behind in the outer bowl.</div>
-        </div>
-        <div class="pt-item" style="--pc:#005e22" data-s="2">
-          <div class="pt-h">2. Condensation = distillation!</div>
-          <div class="pt-b">Water vapour hits the cooler plastic sheet, <b>condenses</b> back into pure liquid drops, and trickles under the pebble into the cup.</div>
+        <div class="pt-item" style="--pc:#005e22" data-s="1">
+          <div class="pt-h">2. Condensation</div>
+          <div class="pt-b">Vapour cools on the plastic and <b>drips into the cup</b> as pure water.</div>
         </div>
       </div>
     </div>
@@ -1065,6 +1035,22 @@
   </section>
 
   <!-- SLIDE 19: PAPER CHROMATOGRAPHY PRACTICAL SETUP (C1.11, C1.13, PPTX S66-77) -->
+  <!-- SLIDE 18b: REAL PAPER CHROMATOGRAPHY PHOTOS (PPTX S68 & S71) -->
+  <section class="ps" data-nomatch>
+    <h2>Real <span class="em">paper chromatography</span></h2>
+    <div class="two" style="gap:26px;flex:1;min-height:0;align-items:stretch">
+      <div class="fig" style="flex-direction:column;gap:10px;height:100%">
+        <img src="img/ecm-chrom-real-beaker.webp" alt="Real lab beaker showing cyan, blue, magenta and yellow inks separating up chromatography paper" class="ecm-photo" style="width:100%;flex:1;min-height:0;max-height:550px;object-fit:cover">
+        <div style="font:700 28px/1.15 'Barlow',Arial,sans-serif;color:#334155;text-align:center">Inks separate because of different <b>solubilities</b></div>
+      </div>
+      <div class="fig" style="flex-direction:column;gap:10px;height:100%">
+        <img src="img/ecm-chrom-strips.webp" alt="Twenty real chromatography paper strips showing how different felt-tip marker colours split into hidden component dyes" class="ecm-photo" style="width:100%;flex:1;min-height:0;max-height:550px;object-fit:cover">
+        <div style="font:700 28px/1.15 'Barlow',Arial,sans-serif;color:#334155;text-align:center">Black, brown &amp; green pens are <b>mixtures of dyes</b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 19: PAPER CHROMATOGRAPHY SETUP -->
   <section class="ps" data-nomatch>
     <h2>Paper chromatography: <span class="em">practical setup</span></h2>
     <div class="row" style="gap:40px;align-items:center">
@@ -1135,6 +1121,26 @@
         <li>A dye that is <b>more soluble</b> in the solvent and sticks (adheres) less strongly to the paper spends more time moving with the solvent, so it travels <b>further up the paper</b>!</li>
       </ul>
     </aside>
+  </section>
+
+  <!-- SLIDE 19b: MENISCUS & CAPILLARY ACTION (PPTX S72–74) -->
+  <section class="ps" data-nomatch>
+    <h2>The <span class="em">meniscus</span> &amp; capillary action</h2>
+    <div class="row" style="gap:38px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:1.08;height:100%">
+        <img src="img/ecm-meniscus-real.webp" alt="Close-up photographs of concave liquid meniscuses inside graduated glass measuring cylinders" class="ecm-photo" style="width:100%;max-height:540px;object-fit:contain;background:#fff">
+      </div>
+      <div class="pt-stack" style="flex:.92;gap:24px">
+        <div class="pt-item" style="--pc:#0284c7">
+          <div class="pt-h">Reading the meniscus</div>
+          <div class="pt-b">Water sticks to glass walls, curving into a <b>meniscus</b> — always read the <b>bottom of the curve at eye level</b>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#005e22" data-s="1">
+          <div class="pt-h">Capillary action</div>
+          <div class="pt-b">The same <b>adhesive force</b> pulls the solvent upwards through tiny gaps in chromatography paper!</div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- SLIDE 20: HINGE 3 — CHROMATOGRAPHY SETUP ERRORS (C1.13) -->
@@ -1292,6 +1298,51 @@
             <div class="pt-b">Centimetres cancel out (<span class="nt">cm ÷ cm</span>), and a spot can never overtake the solvent front — if you get <span class="nt">&gt; 1</span>, you divided upside down!</div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 22b: INTERACTIVE PAPER CHROMATOGRAPHY LAB WIDGET -->
+  <section class="ps" data-nomatch>
+    <h2>Interactive: <span class="em">chromatography</span> lab</h2>
+    <div class="row nonav" style="gap:34px;align-items:center;flex:1;min-height:0" data-chrom-sim="1">
+      <div class="fig" style="flex:.98;height:100%">
+        <svg viewBox="0 0 560 470" style="width:100%;height:100%;max-height:560px;display:block;background:#fff;border:4px solid #111;border-radius:18px" role="img" aria-label="Interactive paper chromatography tank separating unknown ink X against pure red, blue and yellow reference dyes" font-family="Barlow,Arial,sans-serif">
+          <path d="M72,30 V420 Q72,442 94,442 H466 Q488,442 488,420 V30" fill="#f8fafc" stroke="#111" stroke-width="4.5"/>
+          <path d="M75,388 H485 V419 Q485,439 465,439 H95 Q75,439 75,419 Z" fill="#bae6fd"/>
+          <line x1="75" y1="388" x2="485" y2="388" stroke="#0284c7" stroke-width="3.5"/>
+          <rect x="120" y="42" width="320" height="370" fill="#fffdf8" stroke="#475569" stroke-width="3"/>
+          <rect class="cs-wet" x="122" y="136" width="316" height="274" fill="#e0f2fe" fill-opacity=".55"/>
+          <line class="cs-front" x1="120" y1="136" x2="440" y2="136" stroke="#0284c7" stroke-width="3.5" stroke-dasharray="9 6"/>
+          <text class="cs-ftxt" x="280" y="124" text-anchor="middle" font-size="20" font-weight="900" fill="#0369a1">Solvent front</text>
+          <line x1="120" y1="360" x2="440" y2="360" stroke="#334155" stroke-width="3.5"/>
+          <g font-size="22" font-weight="900" fill="#111" text-anchor="middle">
+            <text x="176" y="386">X</text><text x="248" y="386" fill="#c8001e">R</text><text x="320" y="386" fill="#1565c0">B</text><text x="392" y="386" fill="#ca8a04">Y</text>
+          </g>
+          <circle class="cs-sp" data-rf="0.35" cx="176" cy="282" r="13" fill="#e11d48" stroke="#111" stroke-width="2.5"/>
+          <circle class="cs-sp" data-rf="0.80" cx="176" cy="181" r="13" fill="#0284c7" stroke="#111" stroke-width="2.5"/>
+          <circle class="cs-sp" data-rf="0.35" cx="248" cy="282" r="13" fill="#e11d48" stroke="#111" stroke-width="2.5"/>
+          <circle class="cs-sp" data-rf="0.80" cx="320" cy="181" r="13" fill="#0284c7" stroke="#111" stroke-width="2.5"/>
+          <circle class="cs-sp" data-rf="0.58" cx="392" cy="230" r="13" fill="#eab308" stroke="#111" stroke-width="2.5"/>
+          <g class="cs-ruler" stroke="#111" stroke-width="2" font-size="18" font-weight="800" fill="#334155">
+            <line x1="106" y1="360" x2="106" y2="80"/>
+            <line x1="98" y1="360" x2="114" y2="360"/><text x="92" y="366" text-anchor="end" stroke="none">0</text>
+            <line x1="98" y1="220" x2="114" y2="220"/><text x="92" y="226" text-anchor="end" stroke="none">5</text>
+            <line x1="98" y1="80" x2="114" y2="80"/><text x="92" y="86" text-anchor="end" stroke="none">10</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.02;display:flex;flex-direction:column;gap:18px">
+        <div class="ig-bar">
+          <button type="button" class="ig-btn pri" data-cs-run>▶ Run solvent</button>
+          <input type="range" min="0" max="100" value="80" data-cs-rng style="flex:1;accent-color:#0284c7;height:12px;cursor:pointer" aria-label="Solvent front progress">
+          <button type="button" class="ig-btn" data-cs-reset>↺ Reset</button>
+        </div>
+        <div class="pt-item" style="--pc:#0284c7">
+          <div class="pt-h">Watch Unknown X separate!</div>
+          <div class="pt-b">Click <b>Run solvent</b> or drag the slider: <b>X</b> splits into <b>2 spots</b> matching <b>Red (R)</b> and <b>Blue (B)</b> — so X is a <b>mixture of R + B</b> (no Yellow!).</div>
+        </div>
+        <div class="ig-fb" data-cs-readout style="font-size:29px;display:block">Solvent front: <b>8.0 cm</b> &nbsp;|&nbsp; R: <i>R</i><sub>f</sub> = <b>0.35</b> &nbsp;|&nbsp; B: <i>R</i><sub>f</sub> = <b>0.80</b> &nbsp;|&nbsp; Y: <i>R</i><sub>f</sub> = <b>0.58</b></div>
       </div>
     </div>
   </section>
@@ -1480,5 +1531,96 @@
 <script src="/lessons/assets/chem.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const BOXES = [
+    {ans:'elem-atom', why:'Only single identical blue atoms (e.g. He) → Element (single atoms)!',
+     svg:'<g fill="#38bdf8" stroke="#111" stroke-width="4"><circle cx="110" cy="110" r="30"/><circle cx="290" cy="95" r="30"/><circle cx="215" cy="205" r="30"/><circle cx="350" cy="255" r="30"/><circle cx="115" cy="290" r="30"/></g>'},
+    {ans:'elem-mol', why:'Identical pairs of red atoms bonded together (e.g. O₂) → Element (molecules)!',
+     svg:'<g fill="#ef4444" stroke="#111" stroke-width="4"><g transform="translate(120,105) rotate(-18)"><circle cx="-22" cy="0" r="26"/><circle cx="22" cy="0" r="26"/></g><g transform="translate(320,115) rotate(24)"><circle cx="-22" cy="0" r="26"/><circle cx="22" cy="0" r="26"/></g><g transform="translate(210,255) rotate(12)"><circle cx="-22" cy="0" r="26"/><circle cx="22" cy="0" r="26"/></g><g transform="translate(345,295) rotate(-28)"><circle cx="-22" cy="0" r="26"/><circle cx="22" cy="0" r="26"/></g></g>'},
+    {ans:'compound', why:'Identical molecules of 2 different elements bonded (H₂O) → Compound!',
+     svg:'<g stroke="#111" stroke-width="3.5"><g transform="translate(125,110)"><circle cx="-28" cy="22" r="18" fill="#fff"/><circle cx="28" cy="22" r="18" fill="#fff"/><circle cx="0" cy="0" r="28" fill="#ef4444"/></g><g transform="translate(325,115) rotate(22)"><circle cx="-28" cy="22" r="18" fill="#fff"/><circle cx="28" cy="22" r="18" fill="#fff"/><circle cx="0" cy="0" r="28" fill="#ef4444"/></g><g transform="translate(145,275) rotate(-18)"><circle cx="-28" cy="22" r="18" fill="#fff"/><circle cx="28" cy="22" r="18" fill="#fff"/><circle cx="0" cy="0" r="28" fill="#ef4444"/></g><g transform="translate(320,275) rotate(15)"><circle cx="-28" cy="22" r="18" fill="#fff"/><circle cx="28" cy="22" r="18" fill="#fff"/><circle cx="0" cy="0" r="28" fill="#ef4444"/></g></g>'},
+    {ans:'mixture', why:'Single atoms + diatomic molecules + water molecules NOT bonded together → Mixture!',
+     svg:'<g stroke="#111" stroke-width="3.5"><circle cx="105" cy="100" r="26" fill="#38bdf8"/><g transform="translate(310,98) rotate(16)"><circle cx="-20" cy="0" r="24" fill="#ef4444"/><circle cx="20" cy="0" r="24" fill="#ef4444"/></g><g transform="translate(215,215)"><circle cx="-24" cy="18" r="16" fill="#fff"/><circle cx="24" cy="18" r="16" fill="#fff"/><circle cx="0" cy="0" r="24" fill="#ef4444"/></g><circle cx="110" cy="300" r="26" fill="#38bdf8"/><g transform="translate(335,295) rotate(-20)"><circle cx="-18" cy="0" r="20" fill="#fde047"/><circle cx="18" cy="0" r="20" fill="#fde047"/></g></g>'},
+    {ans:'compound', why:'Alternating bonded 1:1 lattice of two different elements (e.g. NaCl / FeS) → Compound!',
+     svg:'<g stroke="#111" stroke-width="3.5"><circle cx="140" cy="125" r="28" fill="#475569"/><circle cx="198" cy="125" r="28" fill="#eab308"/><circle cx="256" cy="125" r="28" fill="#475569"/><circle cx="314" cy="125" r="28" fill="#eab308"/><circle cx="140" cy="183" r="28" fill="#eab308"/><circle cx="198" cy="183" r="28" fill="#475569"/><circle cx="256" cy="183" r="28" fill="#eab308"/><circle cx="314" cy="183" r="28" fill="#475569"/><circle cx="140" cy="241" r="28" fill="#475569"/><circle cx="198" cy="241" r="28" fill="#eab308"/><circle cx="256" cy="241" r="28" fill="#475569"/><circle cx="314" cy="241" r="28" fill="#eab308"/></g>'},
+    {ans:'mixture', why:'Two different types of unbonded atoms mixed together (e.g. alloy or Fe + S) → Mixture!',
+     svg:'<g stroke="#111" stroke-width="3.5"><circle cx="105" cy="105" r="28" fill="#facc15"/><circle cx="215" cy="95" r="28" fill="#64748b"/><circle cx="340" cy="115" r="28" fill="#facc15"/><circle cx="150" cy="220" r="28" fill="#64748b"/><circle cx="275" cy="210" r="28" fill="#facc15"/><circle cx="360" cy="280" r="28" fill="#64748b"/><circle cx="110" cy="300" r="28" fill="#facc15"/><circle cx="235" cy="305" r="28" fill="#64748b"/></g>'},
+    {ans:'elem-atom', why:'Regular metallic lattice of identical gold atoms only (Au) → Element (single atoms)!',
+     svg:'<g fill="#facc15" stroke="#92400e" stroke-width="3.5"><circle cx="120" cy="125" r="28"/><circle cx="178" cy="125" r="28"/><circle cx="236" cy="125" r="28"/><circle cx="294" cy="125" r="28"/><circle cx="352" cy="125" r="28"/><circle cx="149" cy="176" r="28"/><circle cx="207" cy="176" r="28"/><circle cx="265" cy="176" r="28"/><circle cx="323" cy="176" r="28"/><circle cx="120" cy="227" r="28"/><circle cx="178" cy="227" r="28"/><circle cx="236" cy="227" r="28"/><circle cx="294" cy="227" r="28"/><circle cx="352" cy="227" r="28"/></g>'},
+    {ans:'compound', why:'Identical CO₂ molecules (1 C bonded to 2 O atoms) → Compound!',
+     svg:'<g stroke="#111" stroke-width="3.5"><g transform="translate(150,120) rotate(-14)"><circle cx="-38" cy="0" r="20" fill="#ef4444"/><circle cx="0" cy="0" r="24" fill="#334155"/><circle cx="38" cy="0" r="20" fill="#ef4444"/></g><g transform="translate(320,145) rotate(22)"><circle cx="-38" cy="0" r="20" fill="#ef4444"/><circle cx="0" cy="0" r="24" fill="#334155"/><circle cx="38" cy="0" r="20" fill="#ef4444"/></g><g transform="translate(225,275) rotate(8)"><circle cx="-38" cy="0" r="20" fill="#ef4444"/><circle cx="0" cy="0" r="24" fill="#334155"/><circle cx="38" cy="0" r="20" fill="#ef4444"/></g></g>'}
+  ];
+  let idx = 0, score = 0, answered = false;
+  function renderGame(){
+    const b = BOXES[idx];
+    document.querySelectorAll('[data-ecm-game]').forEach(g => {
+      const st = g.querySelector('.eg-stage'); if(st) st.innerHTML = b.svg;
+      const nm = g.querySelector('[data-eg-num]'); if(nm) nm.textContent = 'Box ' + (idx+1) + ' of ' + BOXES.length;
+      const sc = g.querySelector('[data-eg-score]'); if(sc) sc.textContent = 'Score: ' + score + ' / ' + BOXES.length;
+      g.querySelectorAll('[data-eg-ans]').forEach(btn => btn.classList.remove('ok','bad'));
+      const fb = g.querySelector('[data-eg-fb]');
+      if(fb && !answered) fb.textContent = 'Click a button to classify the particle box!';
+    });
+  }
+  document.addEventListener('click', e => {
+    const ab = e.target.closest('[data-eg-ans]');
+    if(ab && !answered){
+      answered = true;
+      const pick = ab.getAttribute('data-eg-ans'), b = BOXES[idx], ok = pick === b.ans;
+      if(ok) score++;
+      document.querySelectorAll('[data-ecm-game]').forEach(g => {
+        g.querySelectorAll('[data-eg-ans]').forEach(btn => {
+          if(btn.getAttribute('data-eg-ans') === b.ans) btn.classList.add('ok');
+          else if(btn.getAttribute('data-eg-ans') === pick) btn.classList.add('bad');
+        });
+        const sc = g.querySelector('[data-eg-score]'); if(sc) sc.textContent = 'Score: ' + score + ' / ' + BOXES.length;
+        const fb = g.querySelector('[data-eg-fb]'); if(fb) fb.innerHTML = (ok ? '✓ Correct! ' : '✗ Not quite — ') + b.why;
+      });
+    }
+    if(e.target.closest('[data-eg-next]')){
+      idx = (idx + 1) % BOXES.length;
+      if(idx === 0) score = 0;
+      answered = false;
+      renderGame();
+    }
+  });
+  let cPos = 0.80, cRun = false, cLast = performance.now();
+  function renderChrom(){
+    const rise = cPos * 280, fy = 360 - rise, cm = (cPos * 10).toFixed(1);
+    document.querySelectorAll('[data-chrom-sim]').forEach(w => {
+      const wet = w.querySelector('.cs-wet'), fr = w.querySelector('.cs-front'), ft = w.querySelector('.cs-ftxt');
+      if(wet){ wet.setAttribute('y', fy.toFixed(1)); wet.setAttribute('height', (410 - fy).toFixed(1)); }
+      if(fr){ fr.setAttribute('y1', fy.toFixed(1)); fr.setAttribute('y2', fy.toFixed(1)); }
+      if(ft){ ft.setAttribute('y', (fy - 10).toFixed(1)); }
+      w.querySelectorAll('.cs-sp').forEach(sp => {
+        const rf = parseFloat(sp.getAttribute('data-rf'));
+        sp.setAttribute('cy', (360 - rise * rf).toFixed(1));
+      });
+      const rng = w.querySelector('[data-cs-rng]'); if(rng && document.activeElement !== rng) rng.value = Math.round(cPos * 100);
+      const btn = w.querySelector('[data-cs-run]'); if(btn) btn.textContent = cRun ? '⏸ Pause' : '▶ Run solvent';
+      const ro = w.querySelector('[data-cs-readout]');
+      if(ro) ro.innerHTML = 'Solvent front: <b>' + cm + ' cm</b> &nbsp;|&nbsp; R: <i>R</i><sub>f</sub> = <b>0.35</b> &nbsp;|&nbsp; B: <i>R</i><sub>f</sub> = <b>0.80</b> &nbsp;|&nbsp; Y: <i>R</i><sub>f</sub> = <b>0.58</b>';
+    });
+  }
+  function cTick(t){
+    const dt = Math.min(0.05, (t - cLast)/1000); cLast = t;
+    if(cRun){
+      cPos += dt * 0.22;
+      if(cPos >= 0.92){ cPos = 0.92; cRun = false; }
+      renderChrom();
+    }
+    requestAnimationFrame(cTick);
+  }
+  document.addEventListener('click', e => {
+    if(e.target.closest('[data-cs-run]')){ if(cPos >= 0.9) cPos = 0.05; cRun = !cRun; renderChrom(); }
+    if(e.target.closest('[data-cs-reset]')){ cRun = false; cPos = 0.0; renderChrom(); }
+  });
+  document.addEventListener('input', e => {
+    if(e.target.matches('[data-cs-rng]')){ cRun = false; cPos = (+e.target.value)/100; renderChrom(); }
+  });
+  renderGame(); renderChrom(); requestAnimationFrame(cTick);
+})();
+</script>
 </body>
 </html>
