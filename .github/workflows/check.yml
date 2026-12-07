@@ -111,6 +111,12 @@ jobs:
           print('Config, sitemap, and copyright guards OK')
           PY
 
+      - name: Check staging diff data.json freshness
+        if: github.ref == 'refs/heads/staging'
+        run: |
+          git fetch origin main --depth=1
+          python tools/lessons/build_diff.py --check
+
       - name: Install Playwright (Chromium)
         run: |
           python -m pip install --upgrade pip playwright

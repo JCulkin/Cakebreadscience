@@ -182,22 +182,57 @@ try {{
     return int(m.group(1))
 
 
-def advance_to_round2(sid: str, code: str, run_diff: bool) -> int:
+def get_latest_frozen_version(sid: str, code: str) -> str | None:
+    data = json.loads(LESSONS_JSON.read_text(encoding="utf-8"))
+    for s in data.get("subjects", []):
+        if s.get("id") != sid:
+            continue
+        for sec in s.get("sections", []):
+            for t in sec.get("topics", []):
+                if t.get("code", "").lower() == code:
+                    vers = sorted(t.get("versions") or [])
+                    return vers[-1] if vers else None
+    return None
+
+
+def advance_to_round2(sid: str, code: str, run_diff: bool, from_ref: str | None = None) -> int:
     draft_deck = LESSONS_DIR / sid / code / "draft" / "deck.html"
     if not draft_deck.exists():
         draft_deck = LESSONS_DIR / sid / code / "draft" / "index.html"
     if not draft_deck.exists():
         sys.exit(f"Draft deck not found for {sid}/{code}")
 
+    rel_deck = draft_deck.relative_to(ROOT).as_posix()
+    html_txt = None
+    src_desc = "working tree"
+
+    # Guard against accidentally snapshotting already-edited Round 2 changes
+    if not from_ref:
+        st = subprocess.run(["git", "status", "--porcelain", "--", rel_deck], cwd=ROOT, capture_output=True, text=True)
+        if st.returncode == 0 and st.stdout.strip():
+            from_ref = "HEAD"
+            print(f"  [SAFEGUARD] {rel_deck} has uncommitted edits — snapshotting pre-edit HEAD instead of dirty working tree.")
+
+    if from_ref:
+        gs = subprocess.run(["git", "show", f"{from_ref}:{rel_deck}"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if gs.returncode != 0 or not gs.stdout.strip():
+            sys.exit(f"Could not read {from_ref}:{rel_deck} from git:\n{gs.stderr}")
+        html_txt = gs.stdout
+        src_desc = f"git {from_ref}"
+    else:
+        html_txt = draft_deck.read_text(encoding="utf-8", errors="replace")
+
     CKPT_DIR.mkdir(parents=True, exist_ok=True)
     ckpt_path = CKPT_DIR / f"{sid}-{code}.snap"
-    html_txt = draft_deck.read_text(encoding="utf-8", errors="replace")
+    latest_v = get_latest_frozen_version(sid, code)
     header = "<!-- checkpoint-round: 2 -->\n"
+    if latest_v:
+        header += f"<!-- checkpoint-after: v{latest_v} -->\n"
     ckpt_path.write_text(header + html_txt, encoding="utf-8")
 
     if not update_lessons_json_round(sid, code, 2):
         print(f"  [WARN] {sid}/{code} not found in lessons/lessons.json")
-    print(f"Switched {sid}/{code} -> Round 2 (normal HTML diff; Round 1 draft saved to {ckpt_path.relative_to(ROOT)})")
+    print(f"Switched {sid}/{code} -> Round 2 (normal HTML diff; Round 1 draft from {src_desc} saved to {ckpt_path.relative_to(ROOT)})")
 
     if run_diff:
         subprocess.run([sys.executable, str(ROOT / "tools" / "lessons" / "build_diff.py")], check=True)
@@ -272,6 +307,7 @@ def main() -> int:
     ap.add_argument("topic", help="Topic id, e.g. chemistry/1c")
     ap.add_argument("pptx", nargs="?", help="Path to source .pptx file (required for Round 1)")
     ap.add_argument("--round2", action="store_true", help="Advance lesson from Round 1 (vs PPTX) to Round 2 (normal HTML diff)")
+    ap.add_argument("--from-ref", default=None, help="Optional git ref (e.g. HEAD or commit SHA) to snapshot as the Round 1 baseline when using --round2")
     ap.add_argument("--slides", default=None, help="Optional 1-based PPTX slide range, e.g. '25-48' or '1-10,15-20'")
     ap.add_argument("--width", type=int, default=1280, help="Export width in px (default 1280)")
     ap.add_argument("--height", type=int, default=720, help="Export height in px (default 720)")
@@ -281,7 +317,7 @@ def main() -> int:
 
     sid, code = parse_topic(args.topic)
     if args.round2:
-        return advance_to_round2(sid, code, run_diff=not args.no_diff)
+        return advance_to_round2(sid, code, run_diff=not args.no_diff, from_ref=args.from_ref)
     if not args.pptx:
         sys.exit("Please provide the path to the source .pptx file (or use --round2).")
     return render_round1(sid, code, pathlib.Path(args.pptx), args.slides, args.width, args.height, args.quality, run_diff=not args.no_diff)

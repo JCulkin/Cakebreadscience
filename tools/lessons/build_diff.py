@@ -479,8 +479,9 @@ def align_and_diff(old_slides: list[dict], new_slides: list[dict], changed_chem_
     return entries
 
 
-def snapshot_base_assets(base_ref: str) -> dict[str, bool]:
-    BASE_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+def snapshot_base_assets(base_ref: str, write: bool = True) -> dict[str, bool]:
+    if write:
+        BASE_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     changed_flags = {}
     asset_map = {
         "lesson.css": "lessons/assets/lesson.css",
@@ -497,7 +498,7 @@ def snapshot_base_assets(base_ref: str) -> dict[str, bool]:
         cur_txt = cur_p.read_text(encoding="utf-8", errors="replace") if cur_p.exists() else None
         is_changed = old_txt is not None and old_txt != cur_txt
         changed_flags[name] = is_changed
-        if old_txt is not None:
+        if write and old_txt is not None:
             (BASE_ASSETS_DIR / name).write_text(old_txt, encoding="utf-8")
     return changed_flags
 
@@ -608,12 +609,13 @@ def main() -> int:
     ap.add_argument("--base", default="origin/main", help="Fallback git ref for lessons that have never been frozen yet")
     ap.add_argument("--label", default=None, help="Human-readable fallback baseline label")
     ap.add_argument("--force-git-base", action="store_true", help="Ignore approved frozen v<latest>/ versions and diff strictly against --base")
+    ap.add_argument("--check", action="store_true", help="Verify committed lessons/diff/data.json is up-to-date without modifying files (exit 1 if stale)")
     args = ap.parse_args()
 
     base_label = args.label or ("live main" if args.base in ("origin/main", "main") else args.base)
 
     DIFF_DIR.mkdir(parents=True, exist_ok=True)
-    asset_changed = snapshot_base_assets(args.base)
+    asset_changed = snapshot_base_assets(args.base, write=not args.check)
     old_chem_js = git_show(args.base, "lessons/assets/chem.js")
     cur_chem_p = ROOT / "lessons/assets/chem.js"
     cur_chem_js = cur_chem_p.read_text(encoding="utf-8", errors="replace") if cur_chem_p.exists() else None
@@ -766,6 +768,8 @@ def main() -> int:
 
                 pptx_manifest_path = DIFF_DIR / "pptx" / f"{sid}-{code}" / "manifest.json"
                 review_round = t.get("reviewRound")
+                if review_round == 2 and not ckpt_valid and not latest_v and t.get("status") != "checked":
+                    print(f"  [WARN] {sid}/{code} has reviewRound=2 but no valid checkpoint (.snap) or frozen version — diff will treat all slides as NEW")
                 use_pptx_round1 = (
                     t.get("status") != "checked"
                     and review_round != 2
@@ -939,6 +943,36 @@ def main() -> int:
         "notes": notes_out,
     }
     data_path = DIFF_DIR / "data.json"
+    if args.check:
+        if not data_path.exists():
+            print("STALE: lessons/diff/data.json is missing! Run: python tools/lessons/build_diff.py")
+            return 1
+        cur = json.loads(data_path.read_text(encoding="utf-8"))
+        # Compare lesson list (id, compareMode, reviewRound, oldTotal, newTotal, counts, slides) and notes
+        cur_map = {l["id"]: l for l in cur.get("lessons", [])}
+        new_map = {l["id"]: l for l in lessons_out}
+        diffs = []
+        for lid in sorted(set(cur_map) | set(new_map)):
+            if lid not in cur_map:
+                diffs.append(f"  + {lid}: missing from data.json")
+            elif lid not in new_map:
+                diffs.append(f"  - {lid}: stale entry still in data.json")
+            else:
+                a, b = cur_map[lid], new_map[lid]
+                if (a.get("compareMode") != b.get("compareMode") or a.get("reviewRound") != b.get("reviewRound")
+                        or a.get("oldTotal") != b.get("oldTotal") or a.get("newTotal") != b.get("newTotal")
+                        or a.get("counts") != b.get("counts") or a.get("slides") != b.get("slides")):
+                    diffs.append(f"  ~ {lid}: data.json out of date (committed mode={a.get('compareMode')}/r={a.get('reviewRound')}/new={a.get('newTotal')} vs current mode={b.get('compareMode')}/r={b.get('reviewRound')}/new={b.get('newTotal')})")
+        if cur.get("notes") != notes_out:
+            diffs.append("  ~ notes: Notes diff section out of date")
+        if diffs:
+            print("STALE lessons/diff/data.json detected! Run `python tools/lessons/build_diff.py` and commit lessons/diff/data.json:")
+            for d in diffs:
+                print(d)
+            return 1
+        print(f"OK: lessons/diff/data.json is fresh ({len(lessons_out)} lessons match current staging drafts).")
+        return 0
+
     data_text = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     data_path.write_text(data_text, encoding="utf-8")
 
