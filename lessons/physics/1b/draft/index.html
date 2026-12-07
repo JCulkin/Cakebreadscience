@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Physics 1b · Movement and position · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/study.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-07" data-topic="physics/1b">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Physics · 1 Forces and motion</div>
+    <h1>1b Movement and <span>position</span></h1>
+  </div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="wrap">
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 1.3–1.10)</summary>
+  <ol>
+    <li><b>1.3</b><span>plot and explain distance–time graphs</span></li>
+    <li><b>1.4</b><span>know and use the relationship between average speed, distance moved and time taken: average speed = distance moved ÷ time taken</span></li>
+    <li><b>1.5</b><span>practical: investigate the motion of everyday objects such as toy cars or tennis balls</span></li>
+    <li><b>1.6</b><span>know and use the relationship between acceleration, change in velocity and time taken: acceleration = change in velocity ÷ time taken, <i>a</i> = (<i>v</i> − <i>u</i>) ÷ <i>t</i></span></li>
+    <li><b>1.7</b><span>plot and explain velocity–time graphs</span></li>
+    <li><b>1.8</b><span>determine acceleration from the gradient of a velocity–time graph</span></li>
+    <li><b>1.9</b><span>determine the distance travelled from the area between a velocity–time graph and the time axis</span></li>
+    <li class="da-only"><b>1.10</b><span><b>(Double Award only)</b> use the relationship between final speed, initial speed, acceleration and distance moved: (final speed)<sup>2</sup> = (initial speed)<sup>2</sup> + (2 × acceleration × distance moved), <i>v</i><sup>2</sup> = <i>u</i><sup>2</sup> + (2 × <i>a</i> × <i>s</i>)</span></li>
+  </ol>
+</details>
+
+<!-- STEP 1: Average speed & distance–time graphs (1.3, 1.4) -->
+<section class="step" id="speed-dt" data-toc="Speed &amp; d–t graphs">
+  <h2>Average speed &amp; distance–time graphs <span class="spec">1.3</span><span class="spec">1.4</span></h2>
+  <p><b>Speed</b> measures how much distance an object covers per unit time, and its motion can be represented by the slope (<b>gradient</b>) of a <b>distance–time (d–t) graph</b>:</p>
+
+  <div class="eq-card learn">
+    <span class="eq-tag">Learn this equation</span>
+    <div class="eq-words">
+      <span>average speed (m/s) =</span>
+      <span class="eq-frac"><span>distance moved (m)</span><span>time taken (s)</span></span>
+    </div>
+    <div class="eq-sym">
+      <span><i>v</i> =</span>
+      <span class="eq-frac"><span><i>s</i></span><span><i>t</i></span></span>
+    </div>
+  </div>
+
+  <ul class="pts">
+    <li><b>Symbols &amp; SI units:</b> <b><i>v</i></b> = average speed (<span style="white-space:nowrap">m/s</span>), <b><i>s</i></b> (or <b><i>d</i></b>) = distance moved (<span style="white-space:nowrap">m</span>), and <b><i>t</i></b> = time taken (<span style="white-space:nowrap">s</span>).</li>
+    <li><b>Rearranged algebraically:</b> <span style="white-space:nowrap"><b><i>s</i> = <i>v</i> × <i>t</i></b></span> (multiply both sides by <i>t</i>) &nbsp;and&nbsp; <span style="white-space:nowrap"><b><i>t</i> = <i>s</i> ÷ <i>v</i></b></span>.</li>
+    <li><b>Unit-conversion traps:</b> always convert before substituting — <span style="white-space:nowrap"><b>km → × 1000 m</b></span>, <span style="white-space:nowrap"><b>cm → ÷ 100 m</b></span>, <span style="white-space:nowrap"><b>minutes → × 60 s</b></span>, and <span style="white-space:nowrap"><b>hours → × 3600 s</b></span> (or <span style="white-space:nowrap">km/h ÷ 3.6 = m/s</span>).</li>
+  </ul>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 920 430" style="width:100%;height:auto;display:block" role="img" aria-label="Distance-time graph comparing fast steady speed (steep straight line), steady speed with rise over run gradient triangle, stationary (horizontal flat line), accelerating (upward curve), and returning to start" font-family="Barlow,Arial,sans-serif">
+      <defs>
+        <marker id="nDtAx" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker>
+      </defs>
+      <g stroke="#e5e0d3" stroke-width="1.8">
+        <line x1="95" y1="300" x2="855" y2="300"/><line x1="95" y1="220" x2="855" y2="220"/><line x1="95" y1="140" x2="855" y2="140"/><line x1="95" y1="60" x2="855" y2="60"/>
+        <line x1="245" y1="36" x2="245" y2="375"/><line x1="395" y1="36" x2="395" y2="375"/><line x1="545" y1="36" x2="545" y2="375"/><line x1="695" y1="36" x2="695" y2="375"/>
+      </g>
+      <line x1="95" y1="375" x2="875" y2="375" stroke="#111" stroke-width="4" marker-end="url(#nDtAx)"/>
+      <line x1="95" y1="375" x2="95" y2="28" stroke="#111" stroke-width="4" marker-end="url(#nDtAx)"/>
+      <text x="485" y="418" text-anchor="middle" font-size="23" font-weight="900" fill="#111">Time (s)</text>
+      <text x="34" y="205" text-anchor="middle" font-size="23" font-weight="900" fill="#111" transform="rotate(-90 34 205)">Distance (m)</text>
+      <text x="76" y="396" text-anchor="middle" font-size="20" font-weight="800" fill="#475569">0</text>
+
+      <!-- Fast steady speed -->
+      <line x1="95" y1="375" x2="285" y2="48" stroke="#0284c7" stroke-width="5.5" stroke-dasharray="11 7"/>
+      <text x="296" y="58" font-size="21" font-weight="900" fill="#0369a1">Steeper straight slope = faster steady speed</text>
+
+      <!-- Steady -> Stationary -> Return -->
+      <polyline points="95,375 305,220 555,220 745,375" fill="none" stroke="#dc2626" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- Gradient triangle on first section -->
+      <polyline points="165,323 305,323 305,220" fill="rgba(217,119,6,.12)" stroke="#b45309" stroke-width="3" stroke-dasharray="7 5"/>
+      <text x="235" y="348" text-anchor="middle" font-size="19" font-weight="900" fill="#b45309">Δt (run)</text>
+      <text x="315" y="282" font-size="19" font-weight="900" fill="#b45309">Δs (rise)</text>
+      <text x="695" y="302" font-size="20" font-weight="900" fill="#b91c1c">Returning to start</text>
+
+      <!-- Accelerating upward curve -->
+      <path d="M95 375 Q465 362 665 78" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+      <text x="678" y="96" font-size="21" font-weight="900" fill="#15803d">Curving steeper</text>
+      <text x="678" y="122" font-size="20" font-weight="800" fill="#15803d">= accelerating</text>
+
+      <!-- Stationary badge painted LAST so no curve crosses over it -->
+      <rect x="342" y="170" width="186" height="38" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="435" y="196" text-anchor="middle" font-size="20" font-weight="900" fill="#b91c1c">FLAT = STATIONARY</text>
+    </svg>
+    <figcaption><b>Reading a distance–time graph:</b> <b>gradient = Δdistance ÷ Δtime = speed</b>. A horizontal flat line means the object is <b>stationary</b> (<span style="white-space:nowrap">speed = 0</span>).</figcaption>
+  </figure>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Unit conversions &amp; multi-stage average speed</div>
+    <ol>
+      <li>A student walks <span style="white-space:nowrap"><b>500 m</b></span> to a bus stop in <span style="white-space:nowrap"><b>10 minutes</b></span>, waits for <span style="white-space:nowrap"><b>5 minutes</b></span>, then rides the bus <span style="white-space:nowrap"><b>1.0 km</b></span> in <span style="white-space:nowrap"><b>5 minutes</b></span>. Calculate the average speed for the whole journey in <span style="white-space:nowrap"><b>m/s</b></span>.</li>
+      <li>Convert total distance and total time (including the stationary wait!) to SI units: <span style="white-space:nowrap"><i>s</i> = 500 + 1000 = <b>1500 m</b></span>; &nbsp;<span style="white-space:nowrap"><i>t</i> = (10 + 5 + 5) × 60 = 20 × 60 = <b>1200 s</b></span>.</li>
+      <li>Substitute: <span style="white-space:nowrap"><i>v</i> = <i>s</i> ÷ <i>t</i> = 1500 ÷ 1200 = <b>1.25 m/s</b></span>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a cyclist travels 1.8 km in 5.0 minutes. Calculate her average speed in m/s.</summary>
+      <div class="yt-ans">Convert first: <span style="white-space:nowrap"><i>s</i> = 1.8 × 1000 = 1800 m</span> and <span style="white-space:nowrap"><i>t</i> = 5.0 × 60 = 300 s</span> → <span style="white-space:nowrap"><i>v</i> = 1800 ÷ 300 = <b>6.0 m/s</b></span>.</div>
+    </details>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Knots, Mach numbers, cosmic speed &amp; the flying-bee puzzle</summary>
+    <div class="grid2" style="align-items:center;margin-top:10px">
+      <ul class="pts" style="margin:0">
+        <li><b>Relative motion:</b> even sitting “still”, Earth’s equator spins at <span style="white-space:nowrap">~460 m/s</span> and Earth orbits the Sun at <span style="white-space:nowrap">~30 000 m/s</span> (<a href="https://neal.fun/speed/" target="_blank" rel="noopener">neal.fun/speed ↗</a>).</li>
+        <li><b>Knots &amp; Mach:</b> 1 <b>knot</b> = 1 nautical mile/hour (<span style="white-space:nowrap">≈ 0.51 m/s</span>, from sailors counting knots on a trailing log line). <b>Mach 1</b> is the speed of sound (<span style="white-space:nowrap">≈ 343 m/s</span> in air); <b>light</b> travels at <span style="white-space:nowrap">3.0 × 10<sup>8</sup> m/s</span>.</li>
+        <li><b>Two bikes &amp; a bee puzzle:</b> two cyclists <span style="white-space:nowrap">20 km</span> apart approach each other at <span style="white-space:nowrap">10 km/h</span> each while a bee zigzags between them at <span style="white-space:nowrap">30 km/h</span>. Don’t add every bounce — the bikes close <span style="white-space:nowrap">20 km</span> at <span style="white-space:nowrap">20 km/h</span>, taking <span style="white-space:nowrap"><b>1.0 hour</b></span>, so the bee travels <span style="white-space:nowrap">30 × 1.0 = <b>30 km</b></span>!</li>
+      </ul>
+      <figure class="pic cover" style="margin:0">
+        <img decoding="async" loading="lazy" src="img/mp-mach-jet.webp" alt="Supersonic fighter jet creating a white vapour cone near Mach 1">
+        <figcaption><b>Breaking the sound barrier:</b> a jet reaching <b>Mach 1</b> (<span style="white-space:nowrap">~343 m/s</span>) compresses moist air into a visible shock cone.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="Distance is unchanging over time, so Δs = 0 and gradient (speed) = 0 m/s — the object is stationary.">
+      <div class="mq-stem">1. What does a horizontal flat section on a distance–time graph show?</div>
+      <div class="mq-opts">
+        <button>Constant non-zero speed</button>
+        <button>Uniform acceleration</button>
+        <button>The object is stationary (not moving)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="Rearrange v = s ÷ t algebraically to s = v × t = 12 × 30 = 360 m.">
+      <div class="mq-stem">2. A car travels at an average speed of 12 m/s for 30 s. How far does it move?</div>
+      <div class="mq-opts">
+        <button>2.5 m</button>
+        <button>360 m</button>
+        <button>0.40 m</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2: Practical — investigating the motion of everyday objects (1.5) -->
+<section class="step" id="practical" data-toc="Motion practical">
+  <h2>Practical: investigating motion <span class="spec">1.5</span></h2>
+  <p>To investigate how ramp height (or slope angle) affects the average speed of a <b>toy car</b> or <b>tennis ball</b>, measure distance and time accurately along an inclined runway:</p>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 880 390" style="width:100%;height:auto;display:block" role="img" aria-label="Inclined wooden ramp supported by blocks of height h, showing a toy car released from rest at a start mark, passing through two electronic light gates separated by distance s measured with a metre rule and connected to a data logger" font-family="Barlow,Arial,sans-serif">
+      <line x1="40" y1="336" x2="840" y2="336" stroke="#111" stroke-width="4"/>
+      <rect x="95" y="146" width="58" height="190" fill="#cbd5e1" stroke="#111" stroke-width="3"/>
+      <line x1="68" y1="146" x2="68" y2="336" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="7 5"/>
+      <text x="48" y="244" text-anchor="middle" font-size="22" font-weight="900" fill="#dc2626" transform="rotate(-90 48 244)">Height h</text>
+
+      <!-- Ramp: (95,146) -> (785,336), slope = 190/690 -> angle = 15.4 deg -->
+      <polygon points="95,132 785,322 785,336 95,146" fill="#fed7aa" stroke="#111" stroke-width="3.5"/>
+
+      <!-- Toy car at start mark -->
+      <g transform="translate(205 148) rotate(15.4)">
+        <line x1="-40" y1="-20" x2="-40" y2="18" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="5 4"/>
+        <rect x="-34" y="-22" width="68" height="24" rx="6" fill="#dc2626" stroke="#111" stroke-width="3"/>
+        <rect x="-8" y="-38" width="9" height="16" fill="#0f172a"/>
+        <circle cx="-16" cy="5" r="9.5" fill="#334155" stroke="#111" stroke-width="2.5"/>
+        <circle cx="18" cy="5" r="9.5" fill="#334155" stroke="#111" stroke-width="2.5"/>
+      </g>
+      <text x="215" y="96" text-anchor="middle" font-size="20" font-weight="900" fill="#b91c1c">Release from rest (same line)</text>
+
+      <!-- Two light gates -->
+      <g transform="translate(325 196) rotate(15.4)">
+        <path d="M-10 0 V-56 H10 V0" fill="none" stroke="#1d4ed8" stroke-width="6"/>
+        <circle cx="0" cy="-36" r="4.5" fill="#ef4444"/>
+      </g>
+      <g transform="translate(675 292) rotate(15.4)">
+        <path d="M-10 0 V-56 H10 V0" fill="none" stroke="#1d4ed8" stroke-width="6"/>
+        <circle cx="0" cy="-36" r="4.5" fill="#ef4444"/>
+      </g>
+      <text x="358" y="176" text-anchor="start" font-size="20" font-weight="900" fill="#1d4ed8">Light gate 1</text>
+      <text x="668" y="226" text-anchor="end" font-size="20" font-weight="900" fill="#1d4ed8">Light gate 2</text>
+
+      <!-- Data logger -->
+      <rect x="550" y="34" width="215" height="82" rx="12" fill="#0f172a" stroke="#111" stroke-width="3.5"/>
+      <rect x="570" y="48" width="175" height="36" rx="6" fill="#dcfce7"/>
+      <text x="657" y="74" text-anchor="middle" font-size="22" font-weight="900" fill="#14532d">t = 0.84 s</text>
+      <text x="657" y="104" text-anchor="middle" font-size="17" font-weight="800" fill="#cbd5e1">DATA LOGGER</text>
+      <path d="M352 145 Q435 76 550 76 M702 242 Q748 168 725 116" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="7 5"/>
+
+      <!-- Metre rule distance s -->
+      <line x1="316" y1="216" x2="666" y2="312" stroke="#005e22" stroke-width="4.5"/>
+      <text x="486" y="288" text-anchor="middle" font-size="21" font-weight="900" fill="#005e22" transform="rotate(15.4 486 288)">Metre rule: fixed distance s</text>
+    </svg>
+    <figcaption><b>Core practical 1.5:</b> electronic light gates start and stop the timer automatically as the interrupt card cuts each infrared beam.</figcaption>
+  </figure>
+
+  <div class="prac-vars" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+    <div style="--pc:#c2410c"><b>1. Measurements &amp; tools</b>Measure distance <i>s</i> between markers with a <strong>metre rule</strong> (or <strong>trundle wheel / tape</strong> outdoors). Measure time <i>t</i> with <strong>light gates + data logger</strong> (or a stopwatch over longer distances), then calculate <span style="white-space:nowrap"><strong><i>v</i> = <i>s</i> ÷ <i>t</i></strong></span>.</div>
+    <div style="--pc:#1d4ed8"><b>2. Independent &amp; dependent</b><strong>Independent variable:</strong> ramp height <i>h</i> (or distance along track when plotting a <strong>d–t graph</strong>).<br><strong>Dependent variable:</strong> time taken <i>t</i> (and calculated average speed <i>v</i>).</div>
+    <div style="--pc:#005e22"><b>3. Control variables</b>Use the <strong>same toy car</strong> (same mass and wheel friction), the <strong>same ramp surface</strong>, and release from <strong>rest (zero push)</strong> with the front wheels aligned to the <strong>same start line</strong>.</div>
+    <div style="--pc:#6a1b9a"><b>4. Precision &amp; error guards</b><strong>Light gates</strong> eliminate <strong>human reaction-time error</strong> (<span style="white-space:nowrap">~0.2–0.3 s</span>), which would be a huge percentage error on short, fast runs. Read rulers at <strong>90°</strong> to avoid <strong>parallax error</strong>, and repeat <strong>3 times</strong> to spot anomalies and calculate a <strong>mean</strong>.</div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="A short steep ramp takes less than ~1 s, so human reaction time (~0.25 s) with a stopwatch causes a large percentage uncertainty; electronic light gates trigger automatically.">
+      <div class="mq-stem">1. Why do electronic light gates give more accurate timings than a stopwatch for a fast toy car on a 1.0 m ramp?</div>
+      <div class="mq-opts">
+        <button>They eliminate human reaction-time error when starting and stopping</button>
+        <button>They reduce air resistance acting on the toy car</button>
+        <button>They keep the gradient of the ramp constant</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Pushing the car gives different initial speeds u on different trials; releasing from rest (u = 0) at the same start mark keeps initial conditions controlled.">
+      <div class="mq-stem">2. Which precaution is an essential control variable when testing how ramp height affects average speed?</div>
+      <div class="mq-opts">
+        <button>Using a heavier car each time the ramp is raised</button>
+        <button>Giving the car a firm push at the start line</button>
+        <button>Releasing the same car from rest at the exact same start line</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3: Velocity, acceleration & deceleration (1.6) -->
+<section class="step" id="acceleration" data-toc="Acceleration">
+  <h2>Velocity, acceleration &amp; deceleration <span class="spec">1.6</span></h2>
+  <p><b>Velocity</b> is speed in a specified direction (a <b>vector</b>), and <b>acceleration</b> is the rate of change of velocity per second:</p>
+
+  <div class="eq-card learn">
+    <span class="eq-tag">Learn this equation</span>
+    <div class="eq-words">
+      <span>acceleration (m/s<sup>2</sup>) =</span>
+      <span class="eq-frac"><span>change in velocity (m/s)</span><span>time taken (s)</span></span>
+    </div>
+    <div class="eq-sym">
+      <span><i>a</i> =</span>
+      <span class="eq-frac"><span><i>v</i> − <i>u</i></span><span><i>t</i></span></span>
+    </div>
+  </div>
+
+  <div class="grid2" style="align-items:center">
+    <ul class="pts" style="margin:0">
+      <li><b>Symbols &amp; units:</b> <b><i>u</i></b> = initial velocity (<span style="white-space:nowrap">m/s</span>; “from rest” → <span style="white-space:nowrap"><i>u</i> = 0</span>), <b><i>v</i></b> = final velocity (<span style="white-space:nowrap">m/s</span>; “comes to rest” → <span style="white-space:nowrap"><i>v</i> = 0</span>), <b><i>t</i></b> = time (<span style="white-space:nowrap">s</span>), and <b><i>a</i></b> = acceleration (<span style="white-space:nowrap"><b>m/s<sup>2</sup></b></span>).</li>
+      <li><b>Sign &amp; subtraction order:</b> always subtract <b>final <i>v</i> minus initial <i>u</i></b>. Speeding up gives a <b>positive</b> acceleration; slowing down (<b>deceleration</b>) gives a <b>negative</b> acceleration.</li>
+      <li><b>Changing direction:</b> a car rounding a corner at steady speed is still <b>accelerating</b> because its direction — and therefore its velocity — is changing.</li>
+      <li><b>Free-fall gravity:</b> near Earth’s surface (ignoring air resistance), gravity accelerates falling objects downwards at <span style="white-space:nowrap"><b><i>g</i> = 10 m/s<sup>2</sup></b></span>.</li>
+      <li><b>Rearranged algebraically:</b> <span style="white-space:nowrap"><b><i>v</i> = <i>u</i> + (<i>a</i> × <i>t</i>)</b></span> &nbsp;and&nbsp; <span style="white-space:nowrap"><b><i>t</i> = (<i>v</i> − <i>u</i>) ÷ <i>a</i></b></span>.</li>
+    </ul>
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/mp-mars-insight.webp" alt="Artist impression of NASA Mars InSight lander on the surface of Mars">
+      <figcaption><b>Real-world deceleration:</b> NASA’s Mars InSight lander slowed from <span style="white-space:nowrap">5500 m/s</span> to <span style="white-space:nowrap">2 m/s</span> in <span style="white-space:nowrap">420 s</span> — an average acceleration of <span style="white-space:nowrap"><b>−13.1 m/s<sup>2</sup></b></span>.</figcaption>
+    </figure>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Acceleration &amp; braking deceleration</div>
+    <ol>
+      <li><b>Speeding up:</b> A train pulls out of a station from rest (<span style="white-space:nowrap"><i>u</i> = 0 m/s</span>) and reaches <span style="white-space:nowrap"><b>24 m/s</b></span> in <span style="white-space:nowrap"><b>30 s</b></span>: &nbsp;<span style="white-space:nowrap"><i>a</i> = (24 − 0) ÷ 30 = <b>+0.80 m/s<sup>2</sup></b></span>.</li>
+      <li><b>Braking (watch the order!):</b> Approaching the next station, the train slows from <span style="white-space:nowrap"><b>24 m/s</b></span> to <span style="white-space:nowrap"><b>6.0 m/s</b></span> in <span style="white-space:nowrap"><b>12 s</b></span>.</li>
+      <li>Substitute <span style="white-space:nowrap"><i>u</i> = 24</span> and <span style="white-space:nowrap"><i>v</i> = 6.0</span>: &nbsp;<span style="white-space:nowrap"><i>a</i> = (6.0 − 24) ÷ 12 = −18 ÷ 12 = <b>−1.5 m/s<sup>2</sup></b></span> (a deceleration of <span style="white-space:nowrap">1.5 m/s<sup>2</sup></span>).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a runner moving at 2.0 m/s accelerates at 3.0 m/s² for 2.5 s. Calculate her final velocity v.</summary>
+      <div class="yt-ans">Rearrange <span style="white-space:nowrap"><i>a</i> = (<i>v</i> − <i>u</i>) ÷ <i>t</i></span> to <span style="white-space:nowrap"><i>v</i> = <i>u</i> + (<i>a</i> × <i>t</i>) = 2.0 + (3.0 × 2.5) = 2.0 + 7.5 = <b>9.5 m/s</b></span>.</div>
+    </details>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Fastest speed vs greatest acceleration in the natural world</summary>
+    <div class="grid2" style="margin-top:10px">
+      <figure class="pic cover" style="margin:0">
+        <img decoding="async" loading="lazy" src="img/mp-falcon.webp" alt="Peregrine falcon" style="object-position:top">
+        <figcaption><b>Greatest speed:</b> a diving <b>peregrine falcon</b> reaches <span style="white-space:nowrap"><b>~90 m/s</b></span> (<span style="white-space:nowrap">&gt; 320 km/h</span>).</figcaption>
+      </figure>
+      <figure class="pic cover" style="margin:0">
+        <img decoding="async" loading="lazy" src="img/mp-pilobolus.webp" alt="Pilobolus hat-thrower fungus sporangia">
+        <figcaption><b>Greatest acceleration:</b> the microscopic <b><i>Pilobolus</i> fungus</b> blasts its spore cap from <span style="white-space:nowrap">0 to 9 m/s</span> in millionths of a second — <span style="white-space:nowrap"><b>~200 000 m/s<sup>2</sup></b></span>!</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="a = (v − u) ÷ t = (2.0 − 10) ÷ 4.0 = −8.0 ÷ 4.0 = −2.0 m/s². The negative sign indicates deceleration.">
+      <div class="mq-stem">1. A cyclist slows uniformly from 10 m/s to 2.0 m/s in 4.0 s. What is her acceleration?</div>
+      <div class="mq-opts">
+        <button>+2.0 m/s²</button>
+        <button>−2.0 m/s²</button>
+        <button>−3.0 m/s</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="t = (v − u) ÷ a = (20 − 60) ÷ (−5.0) = −40 ÷ −5.0 = 8.0 s.">
+      <div class="mq-stem">2. A car decelerates from 60 m/s to 20 m/s at −5.0 m/s². How long does the braking take?</div>
+      <div class="mq-opts">
+        <button>4.0 s</button>
+        <button>12 s</button>
+        <button>8.0 s</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 4: Velocity–time graphs: gradient & area (1.7, 1.8, 1.9) -->
+<section class="step" id="vt-graphs" data-toc="v–t graphs">
+  <h2>Velocity–time graphs: gradient &amp; area <span class="spec">1.7</span><span class="spec">1.8</span><span class="spec">1.9</span></h2>
+  <p>Always check the vertical axis label first — the <b>exact same journey</b> looks completely different on a <b>distance–time (d–t)</b> graph versus a <b>velocity–time (v–t)</b> graph:</p>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 1120 380" style="width:100%;height:auto;display:block" role="img" aria-label="Side-by-side comparison of the exact same 3-stage journey on a distance-time graph versus a velocity-time graph: Stage 1 accelerating (0-4 s), Stage 2 constant velocity 12 m/s (4-10 s), Stage 3 stopped (10-14 s)" font-family="Barlow,Arial,sans-serif">
+      <!-- Left: d-t -->
+      <rect x="14" y="10" width="530" height="356" rx="14" fill="#fff" stroke="#111" stroke-width="3"/>
+      <rect x="14" y="10" width="530" height="48" rx="12" fill="#005e22"/>
+      <text x="279" y="42" text-anchor="middle" font-size="23" font-weight="900" fill="#fff">DISTANCE–TIME (d–t) — Same Journey</text>
+      <line x1="88" y1="312" x2="514" y2="312" stroke="#111" stroke-width="3.5"/>
+      <line x1="88" y1="312" x2="88" y2="82" stroke="#111" stroke-width="3.5"/>
+      <line x1="208" y1="82" x2="208" y2="312" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <line x1="388" y1="82" x2="388" y2="312" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <path d="M88 312 Q160 310 208 270" fill="none" stroke="#7c3aed" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="208" y1="270" x2="388" y2="112" stroke="#1d4ed8" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="388" y1="112" x2="504" y2="112" stroke="#dc2626" stroke-width="6.5" stroke-linecap="round"/>
+      <text x="148" y="256" text-anchor="middle" font-size="18" font-weight="900" fill="#6d28d9">1. Curve ↑</text>
+      <text x="278" y="178" text-anchor="end" font-size="18" font-weight="900" fill="#1d4ed8">2. Straight slope</text>
+      <text x="446" y="96" text-anchor="middle" font-size="18" font-weight="900" fill="#dc2626">3. FLAT = STOPPED</text>
+      <text x="295" y="348" text-anchor="middle" font-size="19" font-weight="800" fill="#111">0–4 s (accel)  |  4–10 s (12 m/s)  |  10–14 s (stop)</text>
+      <text x="42" y="198" text-anchor="middle" font-size="20" font-weight="900" fill="#005e22" transform="rotate(-90 42 198)">Distance (m)</text>
+
+      <!-- Right: v-t -->
+      <rect x="576" y="10" width="530" height="356" rx="14" fill="#fff" stroke="#111" stroke-width="3"/>
+      <rect x="576" y="10" width="530" height="48" rx="12" fill="#1d4ed8"/>
+      <text x="841" y="42" text-anchor="middle" font-size="23" font-weight="900" fill="#fff">VELOCITY–TIME (v–t) — Same Journey</text>
+      <line x1="650" y1="312" x2="1076" y2="312" stroke="#111" stroke-width="3.5"/>
+      <line x1="650" y1="312" x2="650" y2="82" stroke="#111" stroke-width="3.5"/>
+      <line x1="770" y1="82" x2="770" y2="312" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <line x1="950" y1="82" x2="950" y2="312" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <line x1="650" y1="312" x2="770" y2="142" stroke="#7c3aed" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="770" y1="142" x2="950" y2="142" stroke="#1d4ed8" stroke-width="6.5" stroke-linecap="round"/>
+      <line x1="950" y1="142" x2="950" y2="312" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 4"/>
+      <line x1="950" y1="312" x2="1066" y2="312" stroke="#dc2626" stroke-width="6.5" stroke-linecap="round"/>
+      <text x="688" y="196" text-anchor="middle" font-size="18" font-weight="900" fill="#6d28d9">1. Slope ↑</text>
+      <rect x="780" y="94" width="160" height="34" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="860" y="118" text-anchor="middle" font-size="17" font-weight="900" fill="#1d4ed8">2. FLAT = 12 m/s!</text>
+      <text x="1010" y="292" text-anchor="middle" font-size="18" font-weight="900" fill="#dc2626">3. v = 0 (stop)</text>
+      <text x="857" y="348" text-anchor="middle" font-size="19" font-weight="800" fill="#111">0–4 s (accel)  |  4–10 s (12 m/s)  |  10–14 s (stop)</text>
+      <text x="604" y="198" text-anchor="middle" font-size="20" font-weight="900" fill="#1d4ed8" transform="rotate(-90 604 198)">Velocity (m/s)</text>
+    </svg>
+    <figcaption><b>Compare Stage 2 (<span style="white-space:nowrap">4–10 s</span>):</b> constant <span style="white-space:nowrap">12 m/s</span> is a <b>sloping straight line</b> on a <b>d–t</b> graph, vs a <b>horizontal flat line at <span style="white-space:nowrap">12 m/s</span></b> on a <b>v–t</b> graph!</figcaption>
+  </figure>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 520 360" style="width:100%;height:auto;display:block" role="img" aria-label="Velocity-time graph showing gradient equals acceleration: rising from 4 m/s at 1 s to 10 m/s at 4 s gives +6 / 3 = +2.0 m/s²" font-family="Barlow,Arial,sans-serif">
+        <line x1="78" y1="295" x2="475" y2="295" stroke="#111" stroke-width="3.5"/>
+        <line x1="78" y1="295" x2="78" y2="38" stroke="#111" stroke-width="3.5"/>
+        <line x1="78" y1="255" x2="458" y2="65" stroke="#005e22" stroke-width="5.5"/>
+        <polyline points="154,217 382,217 382,103" fill="rgba(0,94,34,.12)" stroke="#005e22" stroke-width="3" stroke-dasharray="8 5"/>
+        <circle cx="154" cy="217" r="6" fill="#005e22"/><circle cx="382" cy="103" r="6" fill="#005e22"/>
+        <text x="154" y="322" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">1 s</text>
+        <text x="382" y="322" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">4 s</text>
+        <text x="64" y="223" text-anchor="end" font-size="19" font-weight="800" fill="#334155">4</text>
+        <text x="64" y="109" text-anchor="end" font-size="19" font-weight="800" fill="#334155">10</text>
+        <text x="268" y="246" text-anchor="middle" font-size="20" font-weight="900" fill="#005e22">Δt = 4 − 1 = 3 s</text>
+        <text x="394" y="168" font-size="20" font-weight="900" fill="#005e22">Δv = +6 m/s</text>
+        <text x="275" y="350" text-anchor="middle" font-size="21" font-weight="900" fill="#111">Time (s)</text>
+        <text x="26" y="170" text-anchor="middle" font-size="21" font-weight="900" fill="#111" transform="rotate(-90 26 170)">Velocity (m/s)</text>
+      </svg>
+      <figcaption><b>1.8 Gradient = acceleration:</b> <span style="white-space:nowrap">(10 − 4) ÷ (4 − 1) = <b>+2.0 m/s<sup>2</sup></b></span> (downward slope gives negative acceleration).</figcaption>
+    </figure>
+
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 520 360" style="width:100%;height:auto;display:block" role="img" aria-label="Velocity-time graph split into a rectangle (0 to 3 s at 6 m/s = 18 m) and a triangle (3 to 7 s from 6 to 0 m/s = 1/2 x 4 x 6 = 12 m) giving total distance 30 m" font-family="Barlow,Arial,sans-serif">
+        <rect x="78" y="85" width="165" height="210" fill="rgba(225,29,72,.20)" stroke="#e11d48" stroke-width="3"/>
+        <polygon points="243,85 463,295 243,295" fill="rgba(22,163,74,.22)" stroke="#15803d" stroke-width="3"/>
+        <line x1="78" y1="295" x2="485" y2="295" stroke="#111" stroke-width="3.5"/>
+        <line x1="78" y1="295" x2="78" y2="38" stroke="#111" stroke-width="3.5"/>
+        <polyline points="78,85 243,85 463,295" fill="none" stroke="#111" stroke-width="5.5" stroke-linejoin="round"/>
+        <text x="78" y="322" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">0</text>
+        <text x="243" y="322" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">3</text>
+        <text x="463" y="322" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">7</text>
+        <text x="64" y="92" text-anchor="end" font-size="20" font-weight="900" fill="#111">6</text>
+        <text x="160" y="182" text-anchor="middle" font-size="20" font-weight="900" fill="#be123c">Rectangle</text>
+        <text x="160" y="210" text-anchor="middle" font-size="19" font-weight="800" fill="#9f1239">3 × 6 = 18 m</text>
+        <text x="322" y="232" text-anchor="middle" font-size="20" font-weight="900" fill="#15803d">Triangle</text>
+        <text x="336" y="260" text-anchor="middle" font-size="18" font-weight="800" fill="#14532d">½ × 4 × 6 = 12 m</text>
+        <text x="275" y="350" text-anchor="middle" font-size="21" font-weight="900" fill="#111">Time (s)</text>
+        <text x="26" y="170" text-anchor="middle" font-size="21" font-weight="900" fill="#111" transform="rotate(-90 26 170)">Velocity (m/s)</text>
+      </svg>
+      <figcaption><b>1.9 Area under graph = distance:</b> split into <b>rectangles</b> (<span style="white-space:nowrap"><i>b</i> × <i>h</i></span>) and <b>triangles</b> (<span style="white-space:nowrap"><b>½</b> × <i>b</i> × <i>h</i></span>): <span style="white-space:nowrap">18 + 12 = <b>30 m</b></span>.</figcaption>
+    </figure>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Sprinter gradient &amp; total distance</div>
+    <ol>
+      <li>A sprinter accelerates uniformly from <span style="white-space:nowrap"><b>0 m/s</b></span> to <span style="white-space:nowrap"><b>10 m/s</b></span> in <span style="white-space:nowrap"><b>4.0 s</b></span>, then maintains <span style="white-space:nowrap"><b>10 m/s</b></span> for a further <span style="white-space:nowrap"><b>6.0 s</b></span>.</li>
+      <li><b>Acceleration in first 4.0 s (gradient):</b> <span style="white-space:nowrap"><i>a</i> = (10 − 0) ÷ 4.0 = <b>2.5 m/s<sup>2</sup></b></span>.</li>
+      <li><b>Total distance in 10 s (area):</b> Triangle (<span style="white-space:nowrap">½ × 4.0 × 10 = 20 m</span>) + Rectangle (<span style="white-space:nowrap">6.0 × 10 = 60 m</span>) = <span style="white-space:nowrap"><b>80 m</b></span>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a car travels at a constant 15 m/s for 6.0 s, then decelerates uniformly to rest in a further 4.0 s. Calculate the total distance travelled.</summary>
+      <div class="yt-ans">Rectangle (<span style="white-space:nowrap">6.0 × 15 = 90 m</span>) + Triangle (<span style="white-space:nowrap">½ × 4.0 × 15 = 30 m</span>) = <span style="white-space:nowrap"><b>120 m</b></span>.</div>
+    </details>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Two classic v–t graph traps</div>
+    <ul class="pts" style="margin-bottom:0">
+      <li><b>Horizontal line trap:</b> a flat line at <span style="white-space:nowrap"><i>v</i> = 12 m/s</span> means <b>constant velocity</b> (<span style="white-space:nowrap"><i>a</i> = 0</span>), <b>never</b> stationary! Stationary on a v–t graph sits on the axis at <span style="white-space:nowrap"><b><i>v</i> = 0 m/s</b></span>.</li>
+      <li><b>Area vs gradient &amp; missing ½:</b> on a v–t graph, <b>gradient = acceleration</b> and <b>area = distance</b> — always include <b>½</b> on every sloping triangle (<span style="white-space:nowrap">½ × base × height</span>) and subtract <span style="white-space:nowrap"><i>t</i><sub>2</sub> − <i>t</i><sub>1</sub></span> to find the triangle’s base!</li>
+    </ul>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Negative velocity: ball thrown vertically upwards</summary>
+    <p style="margin-top:8px;margin-bottom:0">If a ball is thrown straight up at <span style="white-space:nowrap"><b>+30 m/s</b></span> (<span style="white-space:nowrap"><i>g</i> = −10 m/s<sup>2</sup></span>), its v–t graph is one continuous straight line of gradient <span style="white-space:nowrap"><b>−10 m/s<sup>2</sup></b></span>: it crosses <span style="white-space:nowrap"><b>0 m/s</b></span> at <span style="white-space:nowrap"><i>t</i> = 3.0 s</span> (its peak height, upper triangle = <span style="white-space:nowrap">½ × 3.0 × 30 = <b>45 m</b></span>) and reaches <span style="white-space:nowrap"><b>−30 m/s</b></span> at <span style="white-space:nowrap"><i>t</i> = 6.0 s</span> as it falls back (lower triangle = <span style="white-space:nowrap">45 m</span> downwards). Over the <span style="white-space:nowrap">6.0 s</span> flight, total <b>distance</b> travelled is <span style="white-space:nowrap">45 + 45 = <b>90 m</b></span>, while total <b>displacement</b> from the thrower’s hand is <span style="white-space:nowrap">+45 − 45 = <b>0 m</b></span>.</p>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 3 done</span></div>
+    <div class="mq" data-a="1" data-why="A horizontal line above zero on a velocity–time graph means velocity is unchanging (constant velocity, zero acceleration).">
+      <div class="mq-stem">1. On a velocity–time graph, a van’s line is horizontal at 14 m/s from t = 5 s to t = 15 s. What is the van doing?</div>
+      <div class="mq-opts">
+        <button>Parked stationary 14 m from the start</button>
+        <button>Moving at a constant velocity of 14 m/s (zero acceleration)</button>
+        <button>Accelerating uniformly at 14 m/s²</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Acceleration = gradient of v–t graph = (16 − 4) ÷ (7 − 1) = 12 ÷ 6 = 2.0 m/s².">
+      <div class="mq-stem">2. On a v–t graph, a straight line rises from 4.0 m/s at t = 1.0 s to 16 m/s at t = 7.0 s. What is the acceleration?</div>
+      <div class="mq-opts">
+        <button>2.0 m/s²</button>
+        <button>2.3 m/s²</button>
+        <button>72 m/s²</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="Distance = area of triangle under v–t graph = ½ × base × height = ½ × 4.0 × 8.0 = 16 m.">
+      <div class="mq-stem">3. A runner accelerates uniformly from rest to 8.0 m/s in 4.0 s. How far does she travel during those 4.0 s?</div>
+      <div class="mq-opts">
+        <button>32 m</button>
+        <button>16 m</button>
+        <button>2.0 m</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 5: Uniform acceleration v² = u² + 2as — WHOLE-PAGE DOUBLE AWARD STEP (1.10) -->
+<section class="step da-only" id="suvat" data-toc="v² = u² + 2as">
+  <h2>Uniform acceleration without time <span class="spec">1.10</span></h2>
+  <p>When a problem involves constant acceleration and distance moved <b>without giving the time <i>t</i></b>, use the uniform-acceleration equation printed on your Edexcel exam formula sheet:</p>
+
+  <div class="eq-card given">
+    <span class="eq-tag">Given on exam formula sheet</span>
+    <div class="eq-words">
+      <span>(final speed)<sup>2</sup> = (initial speed)<sup>2</sup> + (2 × acceleration × distance moved)</span>
+    </div>
+    <div class="eq-sym">
+      <span><i>v</i><sup>2</sup> = <i>u</i><sup>2</sup> + (2 × <i>a</i> × <i>s</i>)</span>
+    </div>
+  </div>
+
+  <div class="grid2" style="align-items:center">
+    <ul class="pts" style="margin:0">
+      <li><b>Symbols &amp; units:</b> <b><i>u</i></b> = initial speed (<span style="white-space:nowrap">m/s</span>), <b><i>v</i></b> = final speed (<span style="white-space:nowrap">m/s</span>), <b><i>a</i></b> = uniform acceleration (<span style="white-space:nowrap">m/s<sup>2</sup></span>), and <b><i>s</i></b> = distance moved (<span style="white-space:nowrap">m</span>).</li>
+      <li><b>Find <i>v</i>:</b> evaluate <span style="white-space:nowrap"><i>u</i><sup>2</sup> + (2 × <i>a</i> × <i>s</i>)</span>, then remember to take the <b>square root (<span style="white-space:nowrap">√</span>)</b>!</li>
+      <li><b>Rearranged for <i>a</i>:</b> subtract <span style="white-space:nowrap"><i>u</i><sup>2</sup></span> then divide by <span style="white-space:nowrap">2<i>s</i></span> → <span style="white-space:nowrap"><b><i>a</i> = (<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>) ÷ (2 × <i>s</i>)</b></span>.</li>
+      <li><b>Rearranged for <i>s</i>:</b> <span style="white-space:nowrap"><b><i>s</i> = (<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>) ÷ (2 × <i>a</i>)</b></span> (keep the minus sign on <i>a</i> when braking so <i>s</i> comes out positive!).</li>
+      <li><b>Free-fall drops:</b> released from rest gives <span style="white-space:nowrap"><b><i>u</i> = 0 m/s</b></span> and <span style="white-space:nowrap"><b><i>a</i> = <i>g</i> = 10 m/s<sup>2</sup></b></span>.</li>
+    </ul>
+
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 460 350" style="width:100%;height:auto;display:block" role="img" aria-label="Free-fall light-gate setup: interrupt card of length L dropped from rest (u = 0) through height s into a clamp-stand light gate, giving g = v² / (2s)" font-family="Barlow,Arial,sans-serif">
+        <rect x="44" y="34" width="24" height="284" fill="#fef08a" stroke="#111" stroke-width="2.8"/>
+        <rect x="215" y="314" width="175" height="16" rx="4" fill="#475569" stroke="#111" stroke-width="2.8"/>
+        <rect x="355" y="42" width="14" height="272" fill="#64748b" stroke="#111" stroke-width="2.8"/>
+        <rect x="245" y="234" width="118" height="12" fill="#334155" stroke="#111" stroke-width="2.5"/>
+        <path d="M165 220 H245 V260 H165" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linejoin="round"/>
+        <line x1="173" y1="240" x2="237" y2="240" stroke="#ef4444" stroke-width="3" stroke-dasharray="5 4"/>
+        <rect x="188" y="54" width="28" height="54" rx="3" fill="#dc2626" stroke="#111" stroke-width="2.8"/>
+        <line x1="108" y1="108" x2="108" y2="240" stroke="#005e22" stroke-width="3.5" stroke-dasharray="7 5"/>
+        <text x="120" y="180" text-anchor="start" font-size="20" font-weight="900" fill="#005e22">Drop s</text>
+        <text x="230" y="76" font-size="18" font-weight="900" fill="#b91c1c">Card (length L)</text>
+        <text x="230" y="98" font-size="17" font-weight="800" fill="#334155">u = 0 m/s</text>
+        <text x="292" y="218" text-anchor="middle" font-size="19" font-weight="900" fill="#1d4ed8">Light gate → v</text>
+        <rect x="135" y="274" width="204" height="32" rx="7" fill="#f0f4ff" stroke="#0018c8" stroke-width="2"/>
+        <text x="237" y="296" text-anchor="middle" font-size="18" font-weight="900" fill="#0018c8">a = v² ÷ (2s) ≈ 10 m/s²</text>
+      </svg>
+      <figcaption><b>Measuring <i>g</i> with one light gate:</b> drop a card of length <i>L</i> from height <i>s</i> (<span style="white-space:nowrap"><i>u</i> = 0</span>); the gate records <span style="white-space:nowrap"><i>v</i> = <i>L</i> ÷ <i>t</i></span>, giving <span style="white-space:nowrap"><b><i>a</i> = <i>v</i><sup>2</sup> ÷ (2<i>s</i>)</b></span>.</figcaption>
+    </figure>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Emergency braking &amp; free-fall drop</div>
+    <ol>
+      <li><b>Braking distance:</b> A car travelling at <span style="white-space:nowrap"><b>20 m/s</b></span> brakes with uniform deceleration <span style="white-space:nowrap"><b><i>a</i> = −5.0 m/s<sup>2</sup></b></span> until it stops (<span style="white-space:nowrap"><i>v</i> = 0 m/s</span>). Substitute into <span style="white-space:nowrap"><i>v</i><sup>2</sup> = <i>u</i><sup>2</sup> + 2<i>as</i></span>: &nbsp;<span style="white-space:nowrap">0<sup>2</sup> = 20<sup>2</sup> + (2 × −5.0 × <i>s</i>)</span> → <span style="white-space:nowrap">10<i>s</i> = 400</span> → <span style="white-space:nowrap"><b><i>s</i> = 40 m</b></span>.</li>
+      <li><b>Free-fall speed:</b> A ball is dropped from rest (<span style="white-space:nowrap"><i>u</i> = 0</span>) from a <span style="white-space:nowrap"><b>50 m</b></span> window (<span style="white-space:nowrap"><i>g</i> = 10 m/s<sup>2</sup></span>): &nbsp;<span style="white-space:nowrap"><i>v</i><sup>2</sup> = 0<sup>2</sup> + (2 × 10 × 50) = 1000</span> → <span style="white-space:nowrap"><i>v</i> = √1000 = <b>31.6 m/s</b></span> (3 s.f.).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: an aircraft starts from rest and accelerates uniformly at 2.5 m/s² until reaching a take-off speed of 75 m/s. Calculate the minimum runway distance s.</summary>
+      <div class="yt-ans"><span style="white-space:nowrap"><i>s</i> = (<i>v</i><sup>2</sup> − <i>u</i><sup>2</sup>) ÷ (2 × <i>a</i>) = (75<sup>2</sup> − 0<sup>2</sup>) ÷ (2 × 2.5) = 5625 ÷ 5.0 = <b>1125 m</b></span>.</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="v² = u² + 2as = 0 + (2 × 10 × 20) = 400, so v = √400 = 20 m/s (remember to take the square root!).">
+      <div class="mq-stem">1. A stone is dropped from rest (u = 0) and falls 20 m freely (g = 10 m/s²). What is its speed just before impact?</div>
+      <div class="mq-opts">
+        <button>400 m/s</button>
+        <button>14.1 m/s</button>
+        <button>20 m/s</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="a = (v² − u²) ÷ (2s) = (10² − 5.0²) ÷ (2 × 50) = (100 − 25) ÷ 100 = 0.75 m/s².">
+      <div class="mq-stem">2. A car accelerates uniformly from 5.0 m/s to 10 m/s over a distance of 50 m. What is its acceleration?</div>
+      <div class="mq-opts">
+        <button>0.75 m/s²</button>
+        <button>0.10 m/s²</button>
+        <button>1.5 m/s²</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 6: Summary & end-of-topic test (Locked #check order) -->
+<section class="step" id="check" data-toc="Summary">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Speed &amp; distance–time (d–t) graphs:</b> <span style="white-space:nowrap"><b><i>v</i> = <i>s</i> ÷ <i>t</i></b></span> (memorise; convert <span style="white-space:nowrap">km → m</span> and <span style="white-space:nowrap">min/h → s</span>). On a <b>d–t</b> graph, <b>horizontal = stationary</b>, straight slope = constant speed, upward curve = accelerating, and <b>gradient = speed</b>.</li>
+      <li><b>Motion practical (1.5):</b> release the same toy car from <b>rest</b> at the <b>same start line</b>; use <b>light gates</b> to eliminate human reaction-time error and repeat 3 times for a mean.</li>
+      <li><b>Acceleration &amp; velocity–time (v–t) graphs:</b> <span style="white-space:nowrap"><b><i>a</i> = (<i>v</i> − <i>u</i>) ÷ <i>t</i></b></span> in <span style="white-space:nowrap"><b>m/s<sup>2</sup></b></span> (memorise; braking gives negative <i>a</i>; free-fall <span style="white-space:nowrap"><i>g</i> = 10 m/s<sup>2</sup></span>). On a <b>v–t</b> graph, <b>horizontal above zero = constant velocity</b>, <b>gradient = acceleration</b>, and <b>area under the graph = distance travelled</b>.</li>
+      <li class="da-only"><b>Uniform acceleration without time (DA 1.10):</b> <span style="white-space:nowrap"><b><i>v</i><sup>2</sup> = <i>u</i><sup>2</sup> + (2 × <i>a</i> × <i>s</i>)</b></span> (given on the formula sheet — don’t forget <span style="white-space:nowrap">√</span> for <i>v</i> or the minus sign on deceleration!).</li>
+    </ul>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="P1b"></div>
+
+  <h3 style="margin-top:24px">Diagram questions</h3>
+  <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh question.</p>
+  <div data-comp="dq" data-id="P1.3-d1" data-seed="1010301"></div>
+  <div data-comp="dq" data-id="P1.3-d2" data-seed="1010302"></div>
+  <div data-comp="dq" data-id="P1.8-d1" data-seed="1010801"></div>
+  <div data-comp="dq" data-id="P1.8-d2" data-seed="1010802"></div>
+  <div data-comp="dq" data-id="P1.9-d1" data-seed="1010901"></div>
+  <div data-comp="dq" data-id="P1.9-d2" data-seed="1010902"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Physics 1b</h3>
+    <p style="font-size:15px">Lock motion graphs, equations, and practicals into long-term memory with flashcards, practice questions, worksheets, and 6-markers:</p>
+    <div class="next-links">
+      <a href="/Flashcards/?sub=P1b">🃏 Flashcards (1b) →</a>
+      <a href="/quiz/practice.html?sub=P1b">📝 Practice Questions (1b) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=P1b">⚔️ Breadventure Land (1b) →</a>
+      <a href="/interactive/physics-equations/">📐 Physics Equations →</a>
+      <a href="/interactive/physics-long-answer/#forces-practical-investigating-the-motion-of-a-toy-car">✍️ 6-Marker: Toy car ramp practical</a>
+      <a href="/interactive/physics-long-answer/#forces-velocity-time-graphs-a-car-journey">✍️ 6-Marker: Velocity–time car journey</a>
+      <a class="da-only" href="/interactive/physics-long-answer/#forces-braking-distance-using-v-u-2as">✍️ 6-Marker: Braking with v² = u² + 2as</a>
+      <a href="/printables/worksheets/physics/1b_distance_time.html">📄 Worksheet 1b (Distance–time graphs)</a>
+      <a href="/printables/worksheets/physics/1c_velocity_time_suvat.html">📄 Worksheet (Velocity–time &amp; equations)</a>
+      <a href="/lessons/physics/1c/">Next: 1c Forces, movement, shape &amp; momentum →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="qsrc">
+<div class="q" data-type="mc" data-a="1" data-why="On a distance–time graph, a horizontal line means distance is not changing with time, so the object is stationary (speed = 0)."><p>What does a <b>horizontal flat section</b> on a <b>distance–time</b> graph represent?</p><ol><li>Moving at constant speed</li><li>Stationary (not moving)</li><li>Constant positive acceleration</li><li>Returning towards the start</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="Convert to SI first: s = 1.8 × 1000 = 1800 m and t = 5.0 × 60 = 300 s, so v = 1800 ÷ 300 = 6.0 m/s."><p>A cyclist rides <b>1.8 km</b> in <b>5.0 minutes</b>. What is her average speed in <b>m/s</b>?</p><ol><li>0.36 m/s</li><li>3.6 m/s</li><li>6.0 m/s</li><li>360 m/s</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-why="Human reaction time (~0.2–0.3 s) causes a large percentage error on short, fast runs; electronic light gates trigger automatically without human reaction time."><p>Why do electronic <b>light gates</b> give more accurate timings than a handheld stopwatch for a toy car on a short steep ramp?</p><ol><li>They eliminate human reaction-time error</li><li>They remove friction between the wheels and ramp</li><li>They keep the mass of the car constant</li><li>They prevent air resistance acting on the car</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Always calculate final velocity minus initial velocity: a = (v − u) ÷ t = (2.0 − 10) ÷ 4.0 = −8.0 ÷ 4.0 = −2.0 m/s²."><p>A cyclist travelling at <b>10 m/s</b> brakes uniformly to <b>2.0 m/s</b> in <b>4.0 s</b>. What is her acceleration?</p><ol><li>+2.0 m/s²</li><li>−2.0 m/s²</li><li>−3.0 m/s²</li><li>+3.0 m/s²</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="On a velocity–time graph, a horizontal flat line above zero means velocity is constant (15 m/s) and acceleration is 0 m/s²."><p>What does a horizontal flat line at <b>v = 15 m/s</b> on a <b>velocity–time</b> graph represent?</p><ol><li>Stationary at 15 m from the start</li><li>Uniform acceleration of 15 m/s²</li><li>Constant velocity of 15 m/s (zero acceleration)</li><li>Uniform deceleration</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Gradient of a v–t graph gives acceleration; the area between the v–t line and the time axis gives distance travelled."><p>Which quantity is equal to the <b>area between a velocity–time graph and the time axis</b>?</p><ol><li>Acceleration</li><li>Distance travelled</li><li>Resultant force</li><li>Change in velocity</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Distance = area of the triangle under the v–t graph = ½ × base × height = ½ × 4.0 × 8.0 = 16 m."><p>A sprinter accelerates uniformly from <b>0 m/s</b> to <b>8.0 m/s</b> in <b>4.0 s</b>. How far does she travel during those 4.0 s?</p><ol><li>2.0 m</li><li>16 m</li><li>32 m</li><li>12 m</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Using v² = u² + 2as with u = 0 and g = 10 m/s²: v² = 0 + (2 × 10 × 20) = 400, so v = √400 = 20 m/s."><p>A ball is dropped from rest (<b>u = 0</b>) and falls <b>20 m</b> freely (<b>g = 10 m/s²</b>). What is its speed just before hitting the ground?</p><ol><li>14 m/s</li><li>200 m/s</li><li>20 m/s</li><li>400 m/s</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Rearrange v² = u² + 2as: s = (v² − u²) ÷ (2a) = (0² − 20²) ÷ (2 × −5.0) = −400 ÷ −10 = 40 m."><p>A car travelling at <b>20 m/s</b> brakes uniformly at <b>−5.0 m/s²</b> until it comes to rest. What is its braking distance?</p><ol><li>40 m</li><li>80 m</li><li>20 m</li><li>4.0 m</li></ol></div>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/phys.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/study.js"></script>
+</body>
+</html>

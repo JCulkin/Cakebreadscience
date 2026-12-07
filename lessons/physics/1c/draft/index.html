@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Physics 1c — Forces, movement, shape and momentum — Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/study.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>.nt{text-transform:none!important}</style>
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-07" data-topic="physics/1c">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Physics — 1 Forces and motion</div>
+    <h1>1c Forces, movement, shape and <span>momentum</span></h1>
+  </div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="wrap">
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 1.11–1.24)</summary>
+  <ol>
+    <li><b>1.11</b><span>describe the effects of forces between bodies such as changes in speed, shape or direction</span></li>
+    <li><b>1.12</b><span>identify different types of force such as gravitational or electrostatic</span></li>
+    <li class="da-only"><b>1.13</b><span>understand how vector quantities differ from scalar quantities</span></li>
+    <li class="da-only"><b>1.14</b><span>understand that force is a vector quantity</span></li>
+    <li class="da-only"><b>1.15</b><span>calculate the resultant force of forces that act along a line</span></li>
+    <li><b>1.16</b><span>know that friction is a force that opposes motion</span></li>
+    <li><b>1.17</b><span>know and use the relationship between unbalanced force, mass and acceleration: force = mass × acceleration (<i>F</i> = <i>m</i> × <i>a</i>)</span></li>
+    <li><b>1.18</b><span>know and use the relationship between weight, mass and gravitational field strength: weight = mass × gravitational field strength (<i>W</i> = <i>m</i> × <i>g</i>)</span></li>
+    <li><b>1.19</b><span>know that the stopping distance of a vehicle is made up of the sum of the thinking distance and the braking distance</span></li>
+    <li><b>1.20</b><span>describe the factors affecting vehicle stopping distance, including speed, mass, road condition and reaction time</span></li>
+    <li class="da-only"><b>1.21</b><span>describe the forces acting on falling objects (and explain why falling objects reach a terminal velocity)</span></li>
+    <li class="da-only"><b>1.22</b><span>practical: investigate how extension varies with applied force for helical springs, metal wires and rubber bands</span></li>
+    <li class="da-only"><b>1.23</b><span>know that the initial linear region of a force–extension graph is associated with Hooke’s law</span></li>
+    <li class="da-only"><b>1.24</b><span>describe elastic behaviour as the ability of a material to recover its original shape after the forces causing deformation have been removed</span></li>
+  </ol>
+</details>
+
+<!-- STEP 1: Types of force, friction & vectors -->
+<section class="step" id="forces-friction" data-toc="Forces &amp; friction">
+  <h2>Types of force, friction &amp; vectors <span class="spec">1.11</span><span class="spec">1.12</span><span class="spec da-only">1.13</span><span class="spec da-only">1.14</span><span class="spec da-only">1.15</span><span class="spec">1.16</span></h2>
+  <p>A <b>force</b> is a push or pull measured in <b>newtons (<span style="white-space:nowrap">N</span>)</b> that arises when two bodies interact — an unbalanced force can change an object’s <b>speed</b>, <b>direction of motion</b>, or <b>shape</b>:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 560 340" style="width:100%;height:auto;display:block" role="img" aria-label="Free-body diagram of a block moving right along a surface: upward normal reaction at 90 degrees, downward weight, forward thrust, and backward friction opposing motion" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="nF1R" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+          <marker id="nF1G" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#005e22"/></marker>
+          <marker id="nF1B" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+        </defs>
+        <rect x="30" y="216" width="500" height="18" rx="4" fill="#d6d3d1" stroke="#111" stroke-width="3"/>
+        <rect x="205" y="136" width="150" height="80" rx="8" fill="#fde68a" stroke="#111" stroke-width="3.5"/>
+        <rect x="280" y="196" width="20" height="20" fill="none" stroke="#005e22" stroke-width="2.5"/>
+        <!-- Motion -->
+        <line x1="210" y1="106" x2="355" y2="106" stroke="#1d4ed8" stroke-width="4.5" stroke-dasharray="9 6" marker-end="url(#nF1B)"/>
+        <text x="282" y="90" text-anchor="middle" font-size="19" font-weight="900" fill="#1d4ed8">Motion →</text>
+        <!-- Normal reaction -->
+        <line x1="280" y1="136" x2="280" y2="32" stroke="#005e22" stroke-width="6" marker-end="url(#nF1G)"/>
+        <text x="392" y="48" text-anchor="middle" font-size="20" font-weight="900" fill="#005e22">Normal reaction (90°)</text>
+        <!-- Thrust -->
+        <line x1="355" y1="176" x2="495" y2="176" stroke="#005e22" stroke-width="6" marker-end="url(#nF1G)"/>
+        <text x="448" y="156" text-anchor="middle" font-size="20" font-weight="900" fill="#005e22">Thrust</text>
+        <!-- Friction opposing motion -->
+        <line x1="205" y1="206" x2="75" y2="206" stroke="#dc2626" stroke-width="6" marker-end="url(#nF1R)"/>
+        <text x="125" y="186" text-anchor="middle" font-size="20" font-weight="900" fill="#dc2626">Friction</text>
+        <!-- Weight -->
+        <line x1="280" y1="216" x2="280" y2="314" stroke="#dc2626" stroke-width="6" marker-end="url(#nF1R)"/>
+        <text x="348" y="302" font-size="20" font-weight="900" fill="#dc2626">Weight</text>
+      </svg>
+      <figcaption><b>Contact &amp; non-contact forces:</b> normal reaction pushes at <b>90°</b> to the surface; <b>friction</b> always acts opposite to motion.</figcaption>
+    </figure>
+
+    <figure class="pic cover">
+      <img decoding="async" loading="lazy" src="img/fc-wind-tunnel.webp" alt="Car inside a wind tunnel with smoke streamlines illustrating air resistance">
+      <figcaption><b>Air resistance (drag):</b> fluid friction caused by colliding with air molecules — increases with <b>speed</b> and frontal <b>surface area</b> (streamlining reduces drag).</figcaption>
+    </figure>
+  </div>
+
+  <ul class="pts">
+    <li><b>Non-contact forces</b> (act at a distance without touching): <b>gravitational force (weight)</b> between masses, <b>electrostatic force</b> between electric charges, and <b>magnetic force</b> between poles/magnetic metals.</li>
+    <li><b>Contact forces</b> (objects must touch): <b>normal reaction</b> (perpendicular 90° support from a surface), <b>friction</b>, <b>air resistance / water drag</b>, <b>thrust</b> (driving push from engines/tyres), <b>tension</b> (pull in a taut rope/spring), and <b>upthrust</b> (upward fluid push on a submerged or floating object).</li>
+    <li><b>Friction always opposes motion (<span class="nt">1.16</span>):</b> microscopic surface ridges rub past one another, opposing sliding motion and transferring energy mechanically from the <b>kinetic store</b> to the <b>thermal store</b> of the surfaces and surroundings.</li>
+    <li><b>Examiner wording guard:</b> always label the downward pull on an object <b>weight</b> or <b>gravitational force</b> (examiners reject writing <i>“gravity”</i> alone for a force), and never confuse forces in <b>newtons (<span style="white-space:nowrap">N</span>)</b> with energy stores such as <i>kinetic</i> or <i>thermal</i> energy in <b>joules (<span style="white-space:nowrap">J</span>)</b>.</li>
+  </ul>
+
+  <div class="da-block">
+    <span class="tag-pill da">Double Award only · 1.13, 1.14, 1.15</span>
+    <h3 style="margin-top:4px">Scalars, vectors &amp; resultant force along a line</h3>
+    <ul class="pts">
+      <li><b>Scalar quantities</b> have <b>magnitude (size) only</b>: <b>distance</b>, <b>speed</b>, <b>mass</b>, <b>time</b>, and <b>energy</b>.</li>
+      <li><b>Vector quantities</b> have <b>both magnitude and direction</b>: <b>displacement</b>, <b>velocity</b>, <b>acceleration</b>, <b>force</b>, and <b>weight</b>.</li>
+      <li><b>Resultant force along a line (<span class="nt">1.15</span>):</b> the single force that has the same effect as all forces acting on the object combined. <b>Add</b> forces acting in the <b>same direction</b> and <b>subtract</b> forces acting in <b>opposite directions</b> — always state both the size (<span style="white-space:nowrap">N</span>) and direction!</li>
+    </ul>
+
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 880 220" style="width:100%;height:auto;display:block" role="img" aria-label="Length-scaled free-body diagram of a car: 2700 N forward thrust right and 900 N backward drag left combine into 1800 N resultant force to the right" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="nResG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#005e22"/></marker>
+          <marker id="nResR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+        </defs>
+        <rect x="155" y="92" width="120" height="54" rx="12" fill="#3b82f6" stroke="#111" stroke-width="3.5"/>
+        <circle cx="182" cy="148" r="12" fill="#111"/><circle cx="248" cy="148" r="12" fill="#111"/>
+        <!-- 2700 N = 180 px; 900 N = 60 px (exact 3:1 length ratio!) -->
+        <line x1="275" y1="119" x2="455" y2="119" stroke="#005e22" stroke-width="7" marker-end="url(#nResG)"/>
+        <text x="365" y="92" text-anchor="middle" font-size="21" font-weight="900" fill="#005e22">Thrust = 2700 N</text>
+        <line x1="155" y1="119" x2="95" y2="119" stroke="#dc2626" stroke-width="7" marker-end="url(#nResR)"/>
+        <text x="102" y="92" text-anchor="middle" font-size="21" font-weight="900" fill="#dc2626">Drag = 900 N</text>
+        <text x="515" y="132" text-anchor="middle" font-size="40" font-weight="900" fill="#111">=</text>
+        <!-- Resultant 1800 N = 120 px -->
+        <rect x="575" y="92" width="120" height="54" rx="12" fill="#dcfce7" stroke="#005e22" stroke-width="3.5"/>
+        <line x1="695" y1="119" x2="815" y2="119" stroke="#005e22" stroke-width="7.5" marker-end="url(#nResG)"/>
+        <text x="720" y="72" text-anchor="middle" font-size="22" font-weight="900" fill="#005e22">Resultant = 1800 N forwards</text>
+        <text x="440" y="198" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">Arrow lengths drawn to scale (3 : 1 → resultant 2 units forwards)</text>
+      </svg>
+    </figure>
+
+    <div class="worked" style="margin-bottom:0">
+      <div class="callout-tag">Worked example — Resultant force along a line</div>
+      <ol>
+        <li>A hot-air balloon experiences an upward <b>upthrust of 14 500 N</b> and a downward <b>weight of 12 000 N</b>.</li>
+        <li>Forces act in opposite vertical directions, so subtract: <i>R</i> = 14 500 − 12 000 = <b>2500 N upwards</b>.</li>
+      </ol>
+      <details class="your-turn">
+        <summary>Now you try: two tugboats pull a barge east with 4000 N and 3500 N while water drag acts west with 2200 N. Find the resultant force.</summary>
+        <div class="yt-ans">Total east = 4000 + 3500 = 7500 N → subtract opposing west drag: 7500 − 2200 = <b>5300 N east</b>.</div>
+      </details>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 3 done</span></div>
+    <div class="mq" data-a="2" data-why="Gravitational, electrostatic and magnetic forces are non-contact forces acting across space without physical contact.">
+      <div class="mq-stem">1. Which list contains ONLY non-contact forces?</div>
+      <div class="mq-opts">
+        <button>Friction, normal reaction and tension</button>
+        <button>Weight, upthrust and air resistance</button>
+        <button>Gravitational force, electrostatic force and magnetic force</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Friction always acts opposite to the direction of sliding motion and transfers kinetic energy to thermal energy.">
+      <div class="mq-stem">2. A crate slides to the left across a rough warehouse floor. In which direction does friction act on the crate?</div>
+      <div class="mq-opts">
+        <button>To the right (opposing motion)</button>
+        <button>To the left (same direction as motion)</button>
+        <button>Vertically upwards at 90° to the floor</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="1" data-why="Vectors have both magnitude and direction (velocity, force, weight); scalars have magnitude only (speed, mass, energy).">
+      <div class="mq-stem">3. Why is force classified as a vector quantity whereas mass is a scalar?</div>
+      <div class="mq-opts">
+        <button>Force is measured in kilograms whereas mass is measured in newtons</button>
+        <button>Force has both magnitude and direction, whereas mass has magnitude only</button>
+        <button>Force stays constant everywhere, whereas mass changes on different planets</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2: Balanced forces & F = m × a -->
+<section class="step" id="newton-fma" data-toc="F = m × a">
+  <h2>Balanced forces &amp; <span class="nt"><i>F</i> = <i>m</i> × <i>a</i></span> <span class="spec">1.17</span></h2>
+  <p>An <b>unbalanced (resultant) force</b> causes an object to <b>accelerate</b> in the direction of that force — proportional to the force and inversely proportional to the object’s mass:</p>
+
+  <div class="eq-card learn">
+    <span class="eq-tag">Learn this equation</span>
+    <div class="eq-words"><span>unbalanced force (N) = mass (kg) × acceleration (m/s²)</span></div>
+    <div class="eq-sym"><i>F</i> = <i>m</i> × <i>a</i></div>
+  </div>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 1120 310" style="width:100%;height:auto;display:block" role="img" aria-label="Side-by-side misconception buster: BOTH a parked car at rest (v = 0 m/s) AND a car travelling at constant velocity (v = 20 m/s right, thrust 900 N equals drag 900 N) have zero resultant force R = 0 N and zero acceleration a = 0 m/s squared" font-family="Barlow,Arial,sans-serif">
+      <defs>
+        <marker id="nBfG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#005e22"/></marker>
+        <marker id="nBfR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+        <marker id="nBfB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+      </defs>
+      <!-- Left: At Rest -->
+      <rect x="16" y="14" width="525" height="282" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="3.5"/>
+      <text x="278" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#15803d">1. At rest (v = 0 m/s) — BALANCED</text>
+      <line x1="65" y1="196" x2="490" y2="196" stroke="#334155" stroke-width="3.5"/>
+      <rect x="208" y="146" width="140" height="44" rx="12" fill="#3b82f6" stroke="#111" stroke-width="3.5"/>
+      <circle cx="236" cy="192" r="13" fill="#111"/><circle cx="320" cy="192" r="13" fill="#111"/>
+      <line x1="278" y1="146" x2="278" y2="82" stroke="#005e22" stroke-width="6" marker-end="url(#nBfG)"/>
+      <text x="382" y="108" text-anchor="middle" font-size="19" font-weight="900" fill="#005e22">Normal = 12 kN</text>
+      <line x1="278" y1="196" x2="278" y2="260" stroke="#dc2626" stroke-width="6" marker-end="url(#nBfR)"/>
+      <text x="382" y="246" text-anchor="middle" font-size="19" font-weight="900" fill="#dc2626">Weight = 12 kN</text>
+      <text x="135" y="274" text-anchor="middle" font-size="21" font-weight="900" fill="#111">R = 0 N → a = 0</text>
+
+      <!-- Right: Steady Velocity -->
+      <rect x="579" y="14" width="525" height="282" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3.5"/>
+      <text x="841" y="50" text-anchor="middle" font-size="23" font-weight="900" fill="#1d4ed8">2. Steady velocity (20 m/s →) — BALANCED!</text>
+      <line x1="628" y1="196" x2="1055" y2="196" stroke="#334155" stroke-width="3.5"/>
+      <line x1="770" y1="104" x2="925" y2="104" stroke="#1d4ed8" stroke-width="4.5" stroke-dasharray="8 6" marker-end="url(#nBfB)"/>
+      <text x="845" y="88" text-anchor="middle" font-size="19" font-weight="900" fill="#1d4ed8">Constant 20 m/s →</text>
+      <rect x="771" y="146" width="140" height="44" rx="12" fill="#3b82f6" stroke="#111" stroke-width="3.5"/>
+      <circle cx="799" cy="192" r="13" fill="#111"/><circle cx="883" cy="192" r="13" fill="#111"/>
+      <line x1="911" y1="168" x2="1025" y2="168" stroke="#005e22" stroke-width="6.5" marker-end="url(#nBfG)"/>
+      <text x="995" y="140" text-anchor="middle" font-size="19" font-weight="900" fill="#005e22">Thrust = 900 N</text>
+      <line x1="771" y1="168" x2="657" y2="168" stroke="#dc2626" stroke-width="6.5" marker-end="url(#nBfR)"/>
+      <text x="692" y="140" text-anchor="middle" font-size="19" font-weight="900" fill="#dc2626">Drag = 900 N</text>
+      <text x="841" y="274" text-anchor="middle" font-size="21" font-weight="900" fill="#1e3a8a">Thrust = Drag → R = 0 N → a = 0 m/s²!</text>
+    </svg>
+    <figcaption><b>Crucial physics rule:</b> steady motion in a straight line requires <b>ZERO resultant force</b> — a forward resultant force causes <b>acceleration</b>, not constant speed!</figcaption>
+  </figure>
+
+  <ul class="pts">
+    <li><b>Balanced forces (<span style="white-space:nowrap"><i>R</i> = 0 N</span> → <span style="white-space:nowrap"><i>a</i> = 0 m/s²</span>):</b> a stationary object stays at rest, and an already-moving object keeps moving at <b>constant velocity</b> (same speed and straight-line direction).</li>
+    <li><b>Unbalanced forces (<span style="white-space:nowrap"><i>R</i> ≠ 0 N</span> → accelerates):</b> the object speeds up, slows down, or <b>changes direction</b> (e.g. a satellite orbiting Earth at steady speed is continuously accelerating because its direction changes).</li>
+    <li><b>Rearranged algebraically:</b> <b><i>a</i> = <i>F</i> ÷ <i>m</i></b> &nbsp;|&nbsp; <b><i>m</i> = <i>F</i> ÷ <i>a</i></b>. Convert units before substituting: <span style="white-space:nowrap"><b>g</b> → ÷ 1000 kg</span>, <span style="white-space:nowrap"><b>tonnes</b> → × 1000 kg</span>, and <span style="white-space:nowrap"><b>kN</b> → × 1000 N</span>.</li>
+  </ul>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Unbalanced force &amp; acceleration</div>
+    <ol>
+      <li>A <b>1.5 tonne</b> delivery van has a forward engine thrust of <b>3900 N</b> while total friction and air resistance equal <b>1200 N</b>. Calculate its acceleration.</li>
+      <li>Convert mass to SI: <i>m</i> = 1.5 × 1000 = <b>1500 kg</b>. Find resultant force first: <i>F</i> = 3900 − 1200 = <b>2700 N forwards</b>.</li>
+      <li>Rearrange algebraically: <i>a</i> = <i>F</i> ÷ <i>m</i> = 2700 ÷ 1500 = <b>1.8 m/s²</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a 250 kg motorbike accelerates at 5.0 m/s² while backward drag is 350 N. Calculate (a) the resultant force and (b) the forward driving thrust.</summary>
+      <div class="yt-ans">(a) Resultant force <i>F</i> = <i>m</i> × <i>a</i> = 250 × 5.0 = <b>1250 N</b>. &nbsp;(b) Driving thrust = resultant + drag = 1250 + 350 = <b>1600 N</b>.</div>
+    </details>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Galileo vs Aristotle, Newton’s 1665 lockdown &amp; inertia</summary>
+    <ul class="pts" style="margin-bottom:0;margin-top:8px">
+      <li><b>Why flying arrows don’t need a forward force:</b> Aristotle assumed moving objects must carry a continuous forward push because a shoved book stops on a table. Galileo realised the book only stops because <b>friction opposes motion</b> — without drag or friction, an arrow or spacecraft coasts at constant velocity forever with zero driving force.</li>
+      <li><b>Inertia:</b> an object’s tendency to resist any change in its state of motion. Greater <b>mass</b> means greater inertia, which is why dividing by a huge supertanker mass (<span style="white-space:nowrap">300 000 tonnes = 3.0 × 10⁸ kg</span>) gives a tiny deceleration even under millions of newtons of reverse thrust.</li>
+    </ul>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Constant velocity in a straight line means zero acceleration (a = 0), so resultant force R = 0 N: forward thrust must equal the 650 N backward drag.">
+      <div class="mq-stem">1. A submarine cruises horizontally in a straight line at a steady 8 m/s against 650 N of water drag. What is its propeller thrust?</div>
+      <div class="mq-opts">
+        <button>More than 650 N</button>
+        <button>Exactly 650 N</button>
+        <button>0 N</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Convert 800 g to 0.80 kg first: a = F ÷ m = 4.0 ÷ 0.80 = 5.0 m/s².">
+      <div class="mq-stem">2. An unbalanced resultant force of 4.0 N acts on an 800 g trolley. What is its acceleration?</div>
+      <div class="mq-opts">
+        <button>0.005 m/s²</button>
+        <button>3.2 m/s²</button>
+        <button>5.0 m/s²</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3: Mass, weight & gravity -->
+<section class="step" id="mass-weight" data-toc="Mass &amp; weight">
+  <h2>Mass, weight &amp; gravitational field strength <span class="spec">1.18</span></h2>
+  <p><b>Mass</b> is the amount of matter in an object (<span style="white-space:nowrap">kg</span>, constant everywhere), whereas <b>weight</b> is the downward gravitational pull force on that mass (<span style="white-space:nowrap">N</span>):</p>
+
+  <div class="eq-card learn">
+    <span class="eq-tag">Learn this equation</span>
+    <div class="eq-words"><span>weight (N) = mass (kg) × gravitational field strength (N/kg)</span></div>
+    <div class="eq-sym"><i>W</i> = <i>m</i> × <i>g</i></div>
+  </div>
+
+  <div class="grid2" style="align-items:stretch">
+    <table class="cmp" style="margin:0">
+      <thead>
+        <tr><th>Feature</th><th>Mass (<span class="nt"><i>m</i></span>)</th><th>Weight (<span class="nt"><i>W</i></span>)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>What it is</b></td><td>Amount of matter</td><td>Gravitational force on mass</td></tr>
+        <tr><td><b>Unit</b></td><td><b>kilogram (<span style="white-space:nowrap">kg</span>)</b></td><td><b>newton (<span style="white-space:nowrap">N</span>)</b></td></tr>
+        <tr><td><b>Instrument</b></td><td>Top-pan balance</td><td>Newtonmeter</td></tr>
+        <tr><td><b>Changes on Moon?</b></td><td><b>Never changes!</b></td><td><b>Changes with <i>g</i></b></td></tr>
+      </tbody>
+    </table>
+
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/fc-div-moon.webp" alt="Apollo astronaut beside the Lunar Rover on the Moon">
+      <figcaption><b>Earth (<span style="white-space:nowrap"><i>g</i> = 10 N/kg</span>) vs Moon (<span style="white-space:nowrap"><i>g</i> = 1.6 N/kg</span>):</b> a <span style="white-space:nowrap">120 kg</span> suited astronaut still has mass <b>120 kg</b> on the Moon, while weight drops from <b>1200 N</b> to <b>192 N</b>.</figcaption>
+    </figure>
+  </div>
+
+  <ul class="pts">
+    <li><b>Edexcel IGCSE Earth value:</b> always use <b><span style="white-space:nowrap"><i>g</i> = 10 N/kg</span></b> on Earth (equivalent to free-fall acceleration <span style="white-space:nowrap"><b>10 m/s²</b></span> in a vacuum). An everyday <span style="white-space:nowrap">100 g</span> (<span style="white-space:nowrap">0.10 kg</span>) apple weighs 0.10 × 10 = <b>1.0 N</b> on Earth.</li>
+    <li><b>Rearranged algebraically:</b> <b><i>m</i> = <i>W</i> ÷ <i>g</i></b> &nbsp;|&nbsp; <b><i>g</i> = <i>W</i> ÷ <i>m</i></b>. Convert grams or milligrams first: <span style="white-space:nowrap"><b>g</b> → ÷ 1000 kg</span>; <span style="white-space:nowrap"><b>mg</b> → ÷ 1 000 000 kg</span>.</li>
+  </ul>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Mass &amp; weight across planets</div>
+    <ol>
+      <li>A geological hammer has a weight of <b>2.0 N</b> on the Moon, where <span style="white-space:nowrap"><b><i>g</i> = 1.6 N/kg</b></span>. Calculate (a) its mass and (b) its weight on Earth (<span style="white-space:nowrap"><i>g</i> = 10 N/kg</span>).</li>
+      <li>(a) Rearrange for mass: <i>m</i> = <i>W</i> ÷ <i>g</i> = 2.0 ÷ 1.6 = <b>1.25 kg</b> (same mass everywhere).</li>
+      <li>(b) On Earth: <i>W</i> = <i>m</i> × <i>g</i> = 1.25 × 10 = <b>12.5 N</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a 3.0 g falcon feather is taken to Mars (g = 3.7 N/kg). State its mass in kg and calculate its weight on Mars.</summary>
+      <div class="yt-ans"><i>m</i> = 3.0 ÷ 1000 = <b>0.0030 kg</b> → <i>W</i> = 0.0030 × 3.7 = <b>0.0111 N</b> (<span style="white-space:nowrap">1.1 × 10⁻² N</span>).</div>
+    </details>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Hammer &amp; feather in a vacuum and universal gravitation</summary>
+    <p style="margin-top:8px">In a vacuum (such as on the Moon), zero air resistance acts, so weight is the only force: <i>a</i> = <i>F</i> ÷ <i>m</i> = (<i>m</i> × <i>g</i>) ÷ <i>m</i> = <b><i>g</i></b>. Mass cancels out, so a heavy hammer and a light feather fall side-by-side at the exact same rate!</p>
+    <p style="margin-bottom:0"><b>Universal gravitation:</b> every mass attracts every other mass with equal and opposite forces — stronger for larger masses and weaker with the square of distance (<span style="white-space:nowrap">1 ÷ <i>r</i>²</span>).</p>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Mass (45 kg) is the amount of matter and never changes with location; weight on Earth is W = m × g = 45 × 10 = 450 N.">
+      <div class="mq-stem">1. An instrument box has a mass of 45 kg. What is its weight on Earth (g = 10 N/kg) and its mass in deep space?</div>
+      <div class="mq-opts">
+        <button>Weight on Earth = 4.5 N; mass in space = 0 kg</button>
+        <button>Weight on Earth = 450 N; mass in space = 45 kg</button>
+        <button>Weight on Earth = 450 kg; mass in space = 450 N</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Rearrange W = m × g algebraically: g = W ÷ m = 740 ÷ 200 = 3.7 N/kg.">
+      <div class="mq-stem">2. A 200 kg lander weighs 740 N on the surface of Mars. What is the gravitational field strength g on Mars?</div>
+      <div class="mq-opts">
+        <button>0.27 N/kg</button>
+        <button>10 N/kg</button>
+        <button>3.7 N/kg</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 4: Vehicle stopping, thinking & braking distances -->
+<section class="step" id="stopping-distance" data-toc="Stopping distance">
+  <h2>Stopping, thinking &amp; braking distances <span class="spec">1.19</span><span class="spec">1.20</span></h2>
+  <p>The total <b>stopping distance</b> of a vehicle is the sum of the distance travelled during the driver’s reaction time (<b>thinking distance</b>) and the distance travelled while the brakes decelerate the car to rest (<b>braking distance</b>):</p>
+
+  <div class="eq-card learn">
+    <span class="eq-tag">Learn this equation</span>
+    <div class="eq-words"><span>stopping distance = thinking distance + braking distance</span></div>
+  </div>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 960 310" style="width:100%;height:auto;display:block" role="img" aria-label="Typical stopping distance bars at 20 mph (6 m thinking + 6 m braking = 12 m), 40 mph (12 m + 24 m = 36 m), and 60 mph (18 m + 55 m = 73 m)" font-family="Barlow,Arial,sans-serif">
+      <rect x="140" y="14" width="24" height="20" rx="4" fill="#3b82f6" stroke="#111" stroke-width="2"/>
+      <text x="172" y="31" font-size="20" font-weight="800" fill="#1e3a8a">Thinking distance (reaction time, ∝ v)</text>
+      <rect x="530" y="14" width="24" height="20" rx="4" fill="#ef4444" stroke="#111" stroke-width="2"/>
+      <text x="562" y="31" font-size="20" font-weight="800" fill="#991b1b">Braking distance (brake friction, ∝ v²)</text>
+
+      <!-- 20 mph (9 px/m) -->
+      <text x="125" y="98" text-anchor="end" font-size="22" font-weight="900" fill="#111">20 mph</text>
+      <rect x="140" y="68" width="54" height="44" fill="#3b82f6" stroke="#111" stroke-width="2.5"/>
+      <rect x="194" y="68" width="54" height="44" fill="#ef4444" stroke="#111" stroke-width="2.5"/>
+      <text x="262" y="98" font-size="21" font-weight="900" fill="#111">6 m + 6 m = 12 m</text>
+
+      <!-- 40 mph -->
+      <text x="125" y="182" text-anchor="end" font-size="22" font-weight="900" fill="#111">40 mph</text>
+      <rect x="140" y="152" width="108" height="44" fill="#3b82f6" stroke="#111" stroke-width="2.5"/>
+      <text x="194" y="181" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">12 m</text>
+      <rect x="248" y="152" width="216" height="44" fill="#ef4444" stroke="#111" stroke-width="2.5"/>
+      <text x="356" y="181" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">24 m (×4!)</text>
+      <text x="478" y="182" font-size="21" font-weight="900" fill="#111">= 36 m</text>
+
+      <!-- 60 mph -->
+      <text x="125" y="266" text-anchor="end" font-size="22" font-weight="900" fill="#111">60 mph</text>
+      <rect x="140" y="236" width="162" height="44" fill="#3b82f6" stroke="#111" stroke-width="2.5"/>
+      <text x="221" y="265" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">18 m (×3)</text>
+      <rect x="302" y="236" width="495" height="44" fill="#ef4444" stroke="#111" stroke-width="2.5"/>
+      <text x="550" y="265" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">55 m (≈ ×9!)</text>
+      <text x="810" y="266" font-size="21" font-weight="900" fill="#111">= 73 m</text>
+    </svg>
+    <figcaption><b>Speed scaling:</b> doubling vehicle speed <b>doubles thinking distance</b> (<i>d = v × t</i>), whereas <b>braking distance quadruples (×4)</b> because kinetic energy scales with <b><i>v</i>²</b>.</figcaption>
+  </figure>
+
+  <table class="cmp">
+    <thead>
+      <tr>
+        <th>Increases THINKING distance only (reaction time)</th>
+        <th>Increases BRAKING distance only (friction &amp; mass)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Tiredness / fatigue</b> or illness</td>
+        <td><b>Wet, icy, snowy or oily road</b> (reduces tyre–road friction)</td>
+      </tr>
+      <tr>
+        <td><b>Alcohol</b>, drugs or certain medications</td>
+        <td><b>Worn tyres</b> (poor tread depth) or <b>worn brake pads</b></td>
+      </tr>
+      <tr>
+        <td><b>Distractions</b> (mobile phone, passengers, sat-nav)</td>
+        <td><b>Greater vehicle mass</b> (heavy cargo/passengers → smaller deceleration for same braking force)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Don’t cross-wire driver vs road factors!</div>
+    <p style="margin-bottom:0"><b>Higher speed</b> increases <b>BOTH</b> thinking and braking distances. However, <b>wet or icy roads NEVER change thinking distance</b> (rain does not slow the driver’s brain!), and <b>alcohol or tiredness NEVER changes braking distance</b> once the pedal is fully pressed.</p>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Measuring human reaction time accurately</summary>
+    <p style="margin-top:8px;margin-bottom:0">You cannot measure a <span style="white-space:nowrap">0.25 s</span> reaction time with a handheld stopwatch because the tester’s own reaction delay ruins the reading. Instead, either use an <b>electronic computer/light-gate timer</b> (millisecond precision) or the <b>ruler-drop test</b>: a partner drops a vertical metre ruler from the <span style="white-space:nowrap">0 cm</span> mark between your open thumb and forefinger without warning, and the catch distance <i>x</i> (in <span style="white-space:nowrap">m</span>) converts to reaction time via <b><i>t</i> = √(2<i>x</i> ÷ 10)</b> (e.g. catching at <span style="white-space:nowrap">0.20 m</span> gives <i>t</i> = √0.04 = <b>0.20 s</b>).</p>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="Ice reduces friction between tyres and the road, increasing braking distance, while driver reaction time (thinking distance) is unchanged.">
+      <div class="mq-stem">1. How does black ice on a road surface affect thinking distance and braking distance at the same initial speed?</div>
+      <div class="mq-opts">
+        <button>Both thinking distance and braking distance increase</button>
+        <button>Thinking distance increases; braking distance stays the same</button>
+        <button>Thinking distance is unchanged; braking distance increases</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="Thinking distance is proportional to v (×2 → 9 × 2 = 18 m), while braking distance is proportional to v² (×4 → 14 × 4 = 56 m).">
+      <div class="mq-stem">2. At 30 mph a car’s thinking distance is 9 m and braking distance is 14 m. Roughly what are they at 60 mph (double the speed)?</div>
+      <div class="mq-opts">
+        <button>Thinking = 18 m; Braking = 28 m</button>
+        <button>Thinking = 18 m; Braking = 56 m</button>
+        <button>Thinking = 36 m; Braking = 56 m</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 5: Falling objects & terminal velocity — WHOLE-PAGE DOUBLE AWARD STEP (1.21) -->
+<section class="step da-only" id="terminal-velocity" data-toc="Terminal velocity">
+  <h2>Falling objects &amp; terminal velocity <span class="spec">1.21</span></h2>
+  <p>Two vertical forces act on a skydiver falling through air: a <b>constant downward weight (<span class="nt"><i>W</i> = <i>m</i> × <i>g</i></span>)</b> and an <b>upward air resistance (drag)</b> that increases with speed and surface area:</p>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 1080 420" style="width:100%;height:auto;display:block" role="img" aria-label="Velocity-time graph of a skydiver paired with free-body force diagrams across four stages: jump (a = 10 m/s squared), accelerating as drag grows, first terminal velocity (drag equals weight, 55 m/s), parachute opening (drag greater than weight, upward resultant decelerates skydiver), and lower terminal velocity (5 m/s)" font-family="Barlow,Arial,sans-serif">
+      <defs>
+        <marker id="nSkW" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+        <marker id="nSkD" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker>
+      </defs>
+      <!-- Left: v-t curve -->
+      <line x1="78" y1="360" x2="645" y2="360" stroke="#111" stroke-width="3.5"/>
+      <line x1="78" y1="360" x2="78" y2="32" stroke="#111" stroke-width="3.5"/>
+      <text x="360" y="404" text-anchor="middle" font-size="21" font-weight="900" fill="#111">Time (s)</text>
+      <text x="26" y="196" text-anchor="middle" font-size="21" font-weight="900" fill="#111" transform="rotate(-90 26 196)">Downward velocity (m/s)</text>
+      <text x="64" y="96" text-anchor="end" font-size="18" font-weight="800" fill="#334155">55</text>
+      <text x="64" y="324" text-anchor="end" font-size="18" font-weight="800" fill="#334155">5</text>
+
+      <path d="M78 360 C115 155, 195 92, 275 90" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+      <line x1="275" y1="90" x2="430" y2="90" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+      <path d="M430 90 C448 210, 470 315, 510 318" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/>
+      <path d="M510 318 L615 318 L632 360" fill="none" stroke="#7c3aed" stroke-width="6" stroke-linecap="round"/>
+
+      <text x="218" y="218" text-anchor="middle" font-size="18" font-weight="900" fill="#15803d">1–2. W &gt; Drag</text>
+      <text x="352" y="70" text-anchor="middle" font-size="18" font-weight="900" fill="#b91c1c">3. Terminal v₁ (R = 0)</text>
+      <text x="530" y="195" text-anchor="middle" font-size="18" font-weight="900" fill="#1d4ed8">4. Chute opens</text>
+      <text x="565" y="300" text-anchor="middle" font-size="18" font-weight="900" fill="#5b21b6">5. Terminal v₂</text>
+
+      <!-- Right: 3 key free-body snapshots -->
+      <g transform="translate(680,26)">
+        <rect x="0" y="0" width="118" height="350" rx="12" fill="#fff" stroke="#d5cfc0" stroke-width="2.5"/>
+        <text x="59" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#111">1. Jump</text>
+        <circle cx="59" cy="175" r="14" fill="#f97316" stroke="#111" stroke-width="2.5"/>
+        <line x1="59" y1="189" x2="59" y2="275" stroke="#dc2626" stroke-width="5.5" marker-end="url(#nSkW)"/>
+        <text x="59" y="304" text-anchor="middle" font-size="16" font-weight="900" fill="#dc2626">Weight</text>
+        <text x="59" y="334" text-anchor="middle" font-size="16" font-weight="900" fill="#15803d">a = 10 m/s²</text>
+      </g>
+      <g transform="translate(812,26)">
+        <rect x="0" y="0" width="118" height="350" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="3"/>
+        <text x="59" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#15803d">3. Terminal</text>
+        <circle cx="59" cy="175" r="14" fill="#f97316" stroke="#111" stroke-width="2.5"/>
+        <line x1="59" y1="161" x2="59" y2="75" stroke="#1565c0" stroke-width="5.5" marker-end="url(#nSkD)"/>
+        <text x="59" y="62" text-anchor="middle" font-size="16" font-weight="900" fill="#1565c0">Drag = W</text>
+        <line x1="59" y1="189" x2="59" y2="275" stroke="#dc2626" stroke-width="5.5" marker-end="url(#nSkW)"/>
+        <text x="59" y="304" text-anchor="middle" font-size="16" font-weight="900" fill="#dc2626">Weight</text>
+        <text x="59" y="334" text-anchor="middle" font-size="16" font-weight="900" fill="#15803d">R = 0 N</text>
+      </g>
+      <g transform="translate(944,26)">
+        <rect x="0" y="0" width="118" height="350" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
+        <text x="59" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#1d4ed8">4. Chute!</text>
+        <circle cx="59" cy="198" r="14" fill="#f97316" stroke="#111" stroke-width="2.5"/>
+        <line x1="59" y1="184" x2="59" y2="74" stroke="#1565c0" stroke-width="6.5" marker-end="url(#nSkD)"/>
+        <text x="59" y="60" text-anchor="middle" font-size="16" font-weight="900" fill="#1565c0">Drag &gt; W</text>
+        <line x1="59" y1="212" x2="59" y2="296" stroke="#dc2626" stroke-width="5.5" marker-end="url(#nSkW)"/>
+        <text x="59" y="334" text-anchor="middle" font-size="16" font-weight="900" fill="#1d4ed8">R ↑ slows ↓</text>
+      </g>
+    </svg>
+    <figcaption><b>Skydiver forces &amp; <i>v–t</i> curve:</b> gradient equals acceleration (starts at <span style="white-space:nowrap">10 m/s²</span>, flattens to 0 at terminal velocity, goes negative during parachute deceleration).</figcaption>
+  </figure>
+
+  <ul class="pts">
+    <li><b>1. Stepping out (<span style="white-space:nowrap"><i>v</i> = 0</span>):</b> air resistance is zero; downward <b>weight</b> acts alone (<span style="white-space:nowrap"><i>R</i> = <i>W</i></span>), giving maximum downward acceleration of <b><span style="white-space:nowrap">10 m/s²</span></b>.</li>
+    <li><b>2. Accelerating freefall:</b> as downward speed increases, collisions with air molecules make upward <b>air resistance increase</b> (while weight stays constant). Downward resultant force (<span style="white-space:nowrap"><i>W</i> − Drag</span>) <b>decreases</b>, so <b>acceleration decreases</b> even while speed is still rising.</li>
+    <li><b>3. First terminal velocity (<span style="white-space:nowrap">~55 m/s</span>):</b> eventually upward <b>air resistance equals downward weight</b> → <b>resultant force = 0 N</b> → acceleration = 0, so the skydiver falls at a steady maximum speed.</li>
+    <li><b>4. Parachute opens → lower terminal velocity (<span style="white-space:nowrap">~5 m/s</span>):</b> the huge canopy area makes upward <b>air resistance much greater than weight</b>, giving an <b>upward resultant force</b> that <b>decelerates</b> the skydiver. As speed drops, air resistance shrinks until <b>air resistance = weight</b> once again at a safe landing speed.</li>
+  </ul>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Two fatal skydiver misconceptions</div>
+    <ul class="pts" style="margin-bottom:0">
+      <li><b>Gravity never “switches off”:</b> weight (<span style="white-space:nowrap"><i>W</i> = <i>m</i> × <i>g</i></span>) stays <b>constant</b> from jump to landing — terminal velocity happens because drag grows to balance weight.</li>
+      <li><b>Opening the parachute NEVER sends the skydiver upwards:</b> on camera another filming skydiver keeps plummeting at <span style="white-space:nowrap">55 m/s</span>, creating an optical illusion! Velocity stays positive (downwards) the entire jump.</li>
+    </ul>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="As speed rises, drag increases while weight stays constant, so resultant force (W − Drag) decreases and acceleration decreases.">
+      <div class="mq-stem">1. Five seconds after jumping, a skydiver is still speeding up before reaching terminal velocity. What is happening to her acceleration and weight?</div>
+      <div class="mq-opts">
+        <button>Acceleration increases; weight stays constant</button>
+        <button>Acceleration decreases; weight decreases</button>
+        <button>Acceleration decreases; weight stays constant</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="Larger surface area makes upward drag > downward weight, creating an upward resultant force that slows her downward fall.">
+      <div class="mq-stem">2. Immediately after a falling skydiver opens her parachute, which statement is true?</div>
+      <div class="mq-opts">
+        <button>She moves upwards because air resistance is greater than weight</button>
+        <button>She keeps moving downwards while decelerating because upward drag exceeds downward weight</button>
+        <button>Resultant force is immediately zero</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 6: Hooke's law & elastic behaviour — WHOLE-PAGE DOUBLE AWARD STEP (1.22–1.24) -->
+<section class="step da-only" id="hookes-law" data-toc="Hooke’s law">
+  <h2>Hooke’s law &amp; elastic behaviour <span class="spec">1.22</span><span class="spec">1.23</span><span class="spec">1.24</span></h2>
+  <p>Stretching, compressing or bending a stationary object requires <b>at least two opposing forces</b> — and up to the <b>limit of proportionality</b>, a helical spring’s extension increases in direct proportion to applied load:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 540 380" style="width:100%;height:auto;display:block" role="img" aria-label="Clamp stand with G-clamp on bench holding unstretched spring length l0 alongside loaded spring length l next to a vertical millimetre ruler with horizontal eye-level pointer showing extension e = l minus l0" font-family="Barlow,Arial,sans-serif">
+        <!-- Bench + G-clamp -->
+        <rect x="20" y="335" width="350" height="18" rx="4" fill="#a8a29e" stroke="#111" stroke-width="3"/>
+        <rect x="52" y="36" width="14" height="299" fill="#64748b" stroke="#111" stroke-width="3"/>
+        <rect x="52" y="42" width="210" height="12" fill="#64748b" stroke="#111" stroke-width="3"/>
+        <path d="M36 325 L82 325 L82 368 L36 368" fill="none" stroke="#dc2626" stroke-width="5"/>
+        <text x="148" y="370" font-size="17" font-weight="900" fill="#b91c1c">G-clamp secures stand</text>
+
+        <!-- Unstretched spring l0 -->
+        <polyline points="120,54 106,68 134,82 106,96 134,110 106,124 134,138 120,152 120,170" fill="none" stroke="#475569" stroke-width="4"/>
+        <text x="96" y="118" text-anchor="end" font-size="20" font-weight="900" fill="#1d4ed8">l₀</text>
+
+        <!-- Stretched spring l + pointer + ruler -->
+        <polyline points="215,54 201,78 229,102 201,126 229,150 201,174 229,198 215,222 215,248" fill="none" stroke="#005e22" stroke-width="4.5"/>
+        <rect x="195" y="248" width="40" height="32" rx="4" fill="#eab308" stroke="#111" stroke-width="2.5"/>
+        <!-- Pointer to mm ruler -->
+        <line x1="235" y1="248" x2="298" y2="248" stroke="#dc2626" stroke-width="3.5"/>
+        <rect x="298" y="54" width="26" height="260" fill="#fef9c3" stroke="#111" stroke-width="2.5"/>
+        <line x1="115" y1="170" x2="298" y2="170" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <!-- Extension e -->
+        <line x1="344" y1="170" x2="344" y2="248" stroke="#dc2626" stroke-width="4.5"/>
+        <text x="435" y="206" text-anchor="middle" font-size="22" font-weight="900" fill="#dc2626">Extension e</text>
+        <text x="435" y="232" text-anchor="middle" font-size="20" font-weight="900" fill="#111">= l − l₀</text>
+        <text x="435" y="286" text-anchor="middle" font-size="17" font-weight="800" fill="#334155">Read pointer at eye level</text>
+      </svg>
+      <figcaption><b>Measuring extension:</b> always subtract original unstretched length (<b><i>e</i> = <i>l</i> − <i>l</i>₀</b>) and read the pointer at <b>eye level</b> to prevent parallax error.</figcaption>
+    </figure>
+
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 540 380" style="width:100%;height:auto;display:block" role="img" aria-label="Force-extension curves comparing metal wire (steep initial straight line then yield), helical spring (straight line through origin obeying Hooke's law up to limit P), and rubber band (S-shaped curve)" font-family="Barlow,Arial,sans-serif">
+        <line x1="72" y1="322" x2="500" y2="322" stroke="#111" stroke-width="3.5"/>
+        <line x1="72" y1="322" x2="72" y2="28" stroke="#111" stroke-width="3.5"/>
+        <!-- Metal wire -->
+        <path d="M72 322 L152 80 Q180 48 250 44" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+        <text x="235" y="34" font-size="19" font-weight="900" fill="#1d4ed8">Metal wire</text>
+        <!-- Helical spring -->
+        <path d="M72 322 L300 118 Q360 78 445 72" fill="none" stroke="#005e22" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="300" cy="118" r="7" fill="#dc2626"/>
+        <text x="292" y="100" text-anchor="end" font-size="19" font-weight="900" fill="#dc2626">Limit P</text>
+        <text x="395" y="58" text-anchor="middle" font-size="19" font-weight="900" fill="#005e22">Helical spring</text>
+        <!-- Rubber band -->
+        <path d="M72 322 C145 295, 345 270, 420 175 Q460 120 482 65" fill="none" stroke="#dc2626" stroke-width="5" stroke-dasharray="10 6" stroke-linecap="round"/>
+        <text x="398" y="268" text-anchor="middle" font-size="19" font-weight="900" fill="#dc2626">Rubber band</text>
+
+        <text x="286" y="364" text-anchor="middle" font-size="21" font-weight="900" fill="#111">Extension e (mm)</text>
+        <text x="24" y="175" text-anchor="middle" font-size="21" font-weight="900" fill="#111" transform="rotate(-90 24 175)">Force F (N)</text>
+        <text x="56" y="344" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">0</text>
+      </svg>
+      <figcaption><b>Three materials compared:</b> springs &amp; metal wires have an initial straight-line Hooke’s-law region through (0, 0); rubber bands curve throughout.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <figure class="pic" style="justify-content:center">
+      <img decoding="async" loading="lazy" src="img/fc-rubber-bands.webp" alt="Elastic rubber bands" style="max-height:160px">
+      <figcaption><b>Elastic behaviour (<span class="nt">1.24</span>):</b> returns to its <b>original shape and length</b> when forces are removed — a rubber band is <b>elastic</b> even though its curved graph does <b>not</b> obey Hooke’s law!</figcaption>
+    </figure>
+    <figure class="pic" style="justify-content:center">
+      <img decoding="async" loading="lazy" src="img/fc-crushed-can.webp" alt="Permanently crushed aluminium can" style="max-height:160px">
+      <figcaption><b>Inelastic (plastic) deformation:</b> stretched or squashed beyond its <b>elastic limit</b>, the object retains a <b>permanent</b> change of shape when unloaded.</figcaption>
+    </figure>
+  </div>
+
+  <ul class="pts">
+    <li><b>Hooke’s law (<span class="nt">1.23</span>):</b> in the <b>initial linear region</b> of a force–extension graph (a straight line passing through the <b>origin 0, 0</b>), extension is <b>directly proportional</b> to applied force — doubling the force doubles the extension.</li>
+    <li><b>Limit of proportionality (<i>P</i>):</b> the point where the force–extension graph begins to curve and Hooke’s law is no longer obeyed.</li>
+  </ul>
+
+  <h3>Core practical: helical springs, metal wires &amp; rubber bands <span class="spec">1.22</span></h3>
+  <div class="prac-vars" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+    <div style="--pc:#1565c0"><b>1. Independent &amp; dependent</b>Add known slotted weights in <strong>1.0 N</strong> steps (<span style="white-space:nowrap">100 g</span> at <span style="white-space:nowrap"><i>g</i> = 10 N/kg</span>, independent) and calculate <strong>extension = loaded length − original length</strong> (dependent).</div>
+    <div style="--pc:#005e22"><b>2. Parallax &amp; zero guards</b>Clamp a <strong>millimetre ruler</strong> vertically (check vertical with set square), attach a horizontal <strong>fiducial pointer</strong>, and read at <strong>eye level</strong>.</div>
+    <div style="--pc:#c2410c"><b>3. Safety &amp; unloading test</b>Secure the stand base to the bench with a <strong>G-clamp</strong> so heavy loads cannot topple it, wear <strong>safety goggles</strong> (especially for taut metal wires), and remove masses after each load to check whether the specimen returns to <i>l</i>₀ (elastic limit check).</div>
+    <div style="--pc:#6a1b9a"><b>4. Comparing the 3 graphs</b><strong>Helical spring:</strong> straight line through (0, 0) up to <i>P</i>. <strong>Metal wire:</strong> much steeper straight line (tiny mm extensions over a long wire) then permanent plastic yield. <strong>Rubber band:</strong> non-linear S-curve (stiffens sharply at the end), yet recovers <i>l</i>₀ when unloaded.</div>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Spring constant (<i>F</i> = <i>k</i> × <i>e</i>), momentum &amp; moments</summary>
+    <ul class="pts" style="margin-bottom:0;margin-top:8px">
+      <li><b>Spring constant (<i>k</i>):</b> in the linear Hooke’s-law region, <b><i>F</i> = <i>k</i> × <i>e</i></b>, where <i>k</i> (<span style="white-space:nowrap">N/m</span> or <span style="white-space:nowrap">N/cm</span>) equals the gradient of a Force (<i>y</i>) vs Extension (<i>x</i>) graph. A stiffer spring has a larger <i>k</i> and steeper gradient.</li>
+      <li><b>Why “momentum” is in the Topic 1c heading:</b> linear <b>momentum</b> (<b><i>p</i> = <i>m</i> × <i>v</i></b> in <span style="white-space:nowrap">kg m/s</span>, conserved in collisions, with crumple zones/seatbelts increasing impact time <i>t</i> in <i>F</i> = Δ<i>p</i> ÷ <i>t</i> to reduce force) and turning <b>moments</b> (<b><i>M</i> = <i>F</i> × <i>d</i></b> about a pivot, plus centre of gravity) sit in the wider physics syllabus beyond Double Award (<span class="nt">4SD0</span>) — they are <b>not</b> examined on <span class="nt">4SD0</span> or <span class="nt">4SS0</span> papers!</li>
+    </ul>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 3 done</span></div>
+    <div class="mq" data-a="1" data-why="Extension = stretched length − original unstretched length = 18.5 − 12.0 = 6.5 cm.">
+      <div class="mq-stem">1. An unloaded spring has length 12.0 cm. Hanging a 3.0 N weight stretches it to a total length of 18.5 cm. What is its extension?</div>
+      <div class="mq-opts">
+        <button>18.5 cm</button>
+        <button>6.5 cm</button>
+        <button>30.5 cm</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Hooke’s law requires direct proportionality — a straight line passing through the origin (0, 0).">
+      <div class="mq-stem">2. How can you tell from a force–extension graph that a spring obeys Hooke’s law up to point P?</div>
+      <div class="mq-opts">
+        <button>The graph is a straight line passing through the origin (0, 0) up to P</button>
+        <button>The graph is an S-shaped curve passing through (0, 0)</button>
+        <button>The graph is horizontal after point P</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Curved force–extension means it does NOT obey Hooke’s law, yet returning to its original length when unloaded is the definition of elastic behaviour.">
+      <div class="mq-stem">3. A rubber band produces a curved force–extension graph and returns to its exact original length when unloaded. Which is right?</div>
+      <div class="mq-opts">
+        <button>Obeys Hooke’s law and is elastic</button>
+        <button>Does not obey Hooke’s law and shows plastic deformation</button>
+        <button>Does not obey Hooke’s law, yet shows elastic behaviour</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 7: Summary & end-of-topic test -->
+<section class="step" id="check" data-toc="Summary">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Forces, friction &amp; <span class="nt"><i>F</i> = <i>m</i> × <i>a</i></span>:</b> forces change speed, direction or shape; <b>friction</b> opposes motion; balanced forces (<span style="white-space:nowrap"><i>R</i> = 0 N</span>) keep an object at rest <b>or at steady velocity</b>, whereas an unbalanced force gives acceleration <b><i>a</i> = <i>F</i> ÷ <i>m</i></b>.</li>
+      <li><b>Mass, weight &amp; stopping distance:</b> mass (<span style="white-space:nowrap">kg</span>) is constant everywhere while weight (<span style="white-space:nowrap">N</span>) is <b><i>W</i> = <i>m</i> × <i>g</i></b> (<span style="white-space:nowrap"><b><i>g</i> = 10 N/kg</b></span> on Earth); <b>stopping distance = thinking + braking</b> (driver reaction factors affect thinking; road/tyre/brake/mass factors affect braking; speed affects both, with braking <span class="nt">∝ <i>v</i>²</span>).</li>
+      <li class="da-only"><b>Vectors &amp; terminal velocity (DA):</b> vectors (force, weight, velocity, displacement, acceleration) have magnitude and direction; a falling skydiver accelerates at <span style="white-space:nowrap">10 m/s²</span> initially, then growing drag reduces resultant force until <b>drag = weight</b> (<span style="white-space:nowrap"><i>R</i> = 0 N</span>, steady terminal velocity).</li>
+      <li class="da-only"><b>Hooke’s law &amp; elasticity (DA):</b> <b>extension = loaded length − original length</b>; springs and wires show an initial straight-line Hooke’s-law region through (0, 0) up to the limit of proportionality, whereas rubber bands curve throughout yet still show <b>elastic behaviour</b> (recovering original shape when unloaded).</li>
+    </ul>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="P1c"></div>
+
+  <h3 style="margin-top:24px">Diagram questions</h3>
+  <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh question.</p>
+  <div data-comp="dq" data-id="P1.16-d1" data-seed="3145721"></div>
+  <div data-comp="dq" data-id="P1.19-d1" data-seed="4194301"></div>
+  <div data-comp="dq" data-id="P1.20-d1" data-seed="6291457"></div>
+  <div data-comp="dq" data-id="P1.20-d2" data-seed="7340033"></div>
+  <div class="da-only" data-comp="dq" data-id="P1.15-d1" data-seed="1048573"></div>
+  <div class="da-only" data-comp="dq" data-id="P1.15-d2" data-seed="2097149"></div>
+  <div class="da-only" data-comp="dq" data-id="P1.22-d1" data-seed="8388617"></div>
+  <div class="da-only" data-comp="dq" data-id="P1.22-d2" data-seed="9437179"></div>
+  <div class="da-only" data-comp="dq" data-id="P1.23-d1" data-seed="5242883"></div>
+  <div class="da-only" data-comp="dq" data-id="P1.23-d2" data-seed="1572869"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Physics 1c</h3>
+    <p style="font-size:15px">Lock forces, <span class="nt"><i>F</i> = <i>m</i> × <i>a</i></span>, <span class="nt"><i>W</i> = <i>m</i> × <i>g</i></span>, stopping distances, terminal velocity and Hooke’s law into long-term memory:</p>
+    <div class="next-links">
+      <a href="/Flashcards/?sub=P1c">🃏 Flashcards (1c) →</a>
+      <a href="/quiz/practice.html?sub=P1c">📝 Practice Questions (1c) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=P1c">⚔️ Breadventure Land (1c) →</a>
+      <a href="/interactive/physics-equations/">📐 Physics Equations →</a>
+      <a href="/interactive/physics-long-answer/#forces-stopping-distances">✍️ 6-Marker: Stopping distances</a>
+      <a class="da-only" href="/interactive/physics-long-answer/#forces-resultant-force-and-acceleration">✍️ 6-Marker: Resultant force &amp; acceleration</a>
+      <a class="da-only" href="/interactive/physics-long-answer/#forces-forces-on-a-skydiver">✍️ 6-Marker: Forces on a skydiver</a>
+      <a class="da-only" href="/interactive/physics-long-answer/#forces-scalars-vectors-and-forces">✍️ 6-Marker: Scalars, vectors &amp; forces</a>
+      <a href="/printables/worksheets/physics/1c_velocity_time_suvat.html">📄 Worksheet 1c (Velocity–time &amp; motion)</a>
+      <a href="/printables/worksheets/physics/1d_forces_stopping_distance.html">📄 Worksheet 1d (Forces &amp; stopping distance)</a>
+      <a class="da-only" href="/printables/worksheets/physics/1e_momentum_elasticity.html">📄 Worksheet 1e (Elasticity &amp; extension)</a>
+      <a href="/lessons/physics/1b/">← Prev: 1b Movement and position</a>
+      <a href="/lessons/physics/8b/">Next: 8b Motion in the universe →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="qsrc">
+<div class="q" data-type="mc" data-a="1" data-why="An unbalanced force can change an object’s speed (accelerate/decelerate), direction of motion, or shape/size."><p>Which set lists the three effects an unbalanced force can have on an object?</p><ol><li>Change its mass, temperature or volume</li><li>Change its speed, direction of motion or shape</li><li>Change its weight, density or mass</li><li>Keep it moving at a steady velocity in a straight line</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Steady speed in a straight line means zero acceleration (a = 0), so resultant force R = 0 N: forward driving force equals backward drag (700 N)."><p>A car travels at a constant speed of 15 m/s along a straight, level road while total friction and drag equal 700 N. What is the forward driving force?</p><ol><li>More than 700 N</li><li>Exactly 700 N</li><li>0 N</li><li>Less than 700 N</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="Rearrange F = m × a algebraically: a = F ÷ m = 1800 ÷ 1200 = 1.5 m/s²."><p>An unbalanced resultant force of 1800 N acts on a car of mass 1200 kg. What is its acceleration?</p><ol><li>0.67 m/s²</li><li>2 160 000 m/s²</li><li>1.5 m/s²</li><li>600 m/s²</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Weight on Earth is W = m × g = 250 × 10 = 2500 N; mass (250 kg) is the amount of matter and stays identical on Mars."><p>A space probe has a mass of 250 kg. What is its weight on Earth (g = 10 N/kg) and its mass on Mars (g = 3.7 N/kg)?</p><ol><li>Weight on Earth = 25 N; mass on Mars = 92.5 kg</li><li>Weight on Earth = 2500 N; mass on Mars = 250 kg</li><li>Weight on Earth = 2500 N; mass on Mars = 925 kg</li><li>Weight on Earth = 250 kg; mass on Mars = 2500 N</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="Ice reduces friction between the tyres and the road, increasing braking distance, without changing driver reaction time (thinking distance)."><p>Which change increases a vehicle’s braking distance WITHOUT changing the driver’s thinking distance?</p><ol><li>The driver is tired</li><li>The car is driven at a higher speed</li><li>Ice on the road surface</li><li>The driver is distracted by a mobile phone</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Speed has magnitude only (scalar), whereas velocity has both magnitude and direction (vector)."><p>Which row gives one scalar quantity and one vector quantity?</p><ol><li>Scalar: velocity | Vector: speed</li><li>Scalar: force | Vector: mass</li><li>Scalar: weight | Vector: energy</li><li>Scalar: speed | Vector: velocity</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Weight stays constant; upward air resistance grows with speed until air resistance = weight, giving zero resultant force and zero acceleration."><p>Why does a falling skydiver eventually reach a constant terminal velocity?</p><ol><li>Earth’s gravitational pull drops to zero high in the air</li><li>Upward air resistance increases with speed until it equals downward weight, giving zero resultant force</li><li>Air resistance stays constant while weight decreases</li><li>Upward air resistance becomes permanently greater than weight</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Hooke’s law requires a straight line through (0, 0), which a curved rubber-band graph violates — yet recovering its original length when unloaded is elastic behaviour."><p>A stretched rubber band produces a curved force–extension graph, then returns to its exact original length when unloaded. Which statement is true?</p><ol><li>It obeys Hooke’s law and is inelastic</li><li>It obeys Hooke’s law and is elastic</li><li>It does not obey Hooke’s law, but shows elastic behaviour</li><li>It does not obey Hooke’s law and shows plastic deformation</li></ol></div>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/phys.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/study.js"></script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+{
+  "topic": "physics/1b",
+  "source": "1b - Movement and position (slides).pptx",
+  "total": 79,
+  "origTotal": 79,
+  "slideRange": "1-79",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 1,
+      "img": "/lessons/diff/pptx/physics-1b/slide-01.webp",
+      "title": "Unit 1",
+      "text": "Unit 1 Forces and motion"
+    },
+    {
+      "num": 2,
+      "origNum": 2,
+      "img": "/lessons/diff/pptx/physics-1b/slide-02.webp",
+      "title": "PPTX Slide 2",
+      "text": ""
+    },
+    {
+      "num": 3,
+      "origNum": 3,
+      "img": "/lessons/diff/pptx/physics-1b/slide-03.webp",
+      "title": "Green slides – IGCSE knowledge",
+      "text": "Green slides – IGCSE knowledge Blue slides – examples and practice Red slides – beyond IGCSE, not required learning Supporting explanations to aid understanding Examinable information – related to the specification. Focus on these points"
+    },
+    {
+      "num": 4,
+      "origNum": 4,
+      "img": "/lessons/diff/pptx/physics-1b/slide-04.webp",
+      "title": "Topic 1b",
+      "text": "Topic 1b Movement and position"
+    },
+    {
+      "num": 5,
+      "origNum": 5,
+      "img": "/lessons/diff/pptx/physics-1b/slide-05.webp",
+      "title": "Topic 1b: Movement and position click to go to the lesson",
+      "text": "Topic 1b: Movement and position click to go to the lesson"
+    },
+    {
+      "num": 6,
+      "origNum": 6,
+      "img": "/lessons/diff/pptx/physics-1b/slide-06.webp",
+      "title": "All-in-one page",
+      "text": "All-in-one page"
+    },
+    {
+      "num": 7,
+      "origNum": 7,
+      "img": "/lessons/diff/pptx/physics-1b/slide-07.webp",
+      "title": "PPTX Slide 7",
+      "text": ""
+    },
+    {
+      "num": 8,
+      "origNum": 8,
+      "img": "/lessons/diff/pptx/physics-1b/slide-08.webp",
+      "title": "1b.1 Speed and distance-time graphs",
+      "text": "1b.1 Speed and distance-time graphs How fast are you moving ? How far have you travelled since you started reading this?"
+    },
+    {
+      "num": 9,
+      "origNum": 9,
+      "img": "/lessons/diff/pptx/physics-1b/slide-09.webp",
+      "title": "1",
+      "text": "1 3 5 4 2"
+    },
+    {
+      "num": 10,
+      "origNum": 10,
+      "img": "/lessons/diff/pptx/physics-1b/slide-10.webp",
+      "title": "Speed",
+      "text": "Speed Speed is the rate of change of distance Need to use equations both ways, v=s/t and s= vt Other units Mph Miles per hour kph Kilometers per hour kn Knots Mach number"
+    },
+    {
+      "num": 11,
+      "origNum": 11,
+      "img": "/lessons/diff/pptx/physics-1b/slide-11.webp",
+      "title": "Speed - example",
+      "text": "Speed - example"
+    },
+    {
+      "num": 12,
+      "origNum": 12,
+      "img": "/lessons/diff/pptx/physics-1b/slide-12.webp",
+      "title": "1",
+      "text": "1 3 5 4 2"
+    },
+    {
+      "num": 13,
+      "origNum": 13,
+      "img": "/lessons/diff/pptx/physics-1b/slide-13.webp",
+      "title": "1. 0.08 m/s",
+      "text": "1. 0.08 m/s 3. 5 m/s 5. 14 m/s 4. 10.4 m/s 2. 54 m/s"
+    },
+    {
+      "num": 14,
+      "origNum": 14,
+      "img": "/lessons/diff/pptx/physics-1b/slide-14.webp",
+      "title": "PPTX Slide 14",
+      "text": ""
+    },
+    {
+      "num": 15,
+      "origNum": 15,
+      "img": "/lessons/diff/pptx/physics-1b/slide-15.webp",
+      "title": "Speed of light - video",
+      "text": "Speed of light - video"
+    },
+    {
+      "num": 16,
+      "origNum": 16,
+      "img": "/lessons/diff/pptx/physics-1b/slide-16.webp",
+      "title": "Distance-time graphs",
+      "text": "Distance-time graphs Slope indicates speed of object: Straight diagonal: constant speed Straight flat: no movement Curved: changing speed (acceleration) SOMETIMES the lines also go down, though this should only happen on DISPLACEMENT-time graphs."
+    },
+    {
+      "num": 17,
+      "origNum": 17,
+      "img": "/lessons/diff/pptx/physics-1b/slide-17.webp",
+      "title": "Distance-time graphs",
+      "text": "Distance-time graphs"
+    },
+    {
+      "num": 18,
+      "origNum": 18,
+      "img": "/lessons/diff/pptx/physics-1b/slide-18.webp",
+      "title": "PPTX Slide 18",
+      "text": ""
+    },
+    {
+      "num": 19,
+      "origNum": 19,
+      "img": "/lessons/diff/pptx/physics-1b/slide-19.webp",
+      "title": "PPTX Slide 19",
+      "text": ""
+    },
+    {
+      "num": 20,
+      "origNum": 20,
+      "img": "/lessons/diff/pptx/physics-1b/slide-20.webp",
+      "title": "PPTX Slide 20",
+      "text": ""
+    },
+    {
+      "num": 21,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/physics-1b/slide-21.webp",
+      "title": "PPTX Slide 21",
+      "text": ""
+    },
+    {
+      "num": 22,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/physics-1b/slide-22.webp",
+      "title": "PPTX Slide 22",
+      "text": ""
+    },
+    {
+      "num": 23,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/physics-1b/slide-23.webp",
+      "title": "PPTX Slide 23",
+      "text": ""
+    },
+    {
+      "num": 24,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/physics-1b/slide-24.webp",
+      "title": "1) Draw a graph for the following Walk 500 metres to the bus stop in 10 minutes Wait for t",
+      "text": "1) Draw a graph for the following Walk 500 metres to the bus stop in 10 minutes Wait for the bus for 5 minutes Bus travels 1000m in 5 minutes Total distance: Total time: 2) Plot your own journey to school 3) Annotate with the speeds Calculate the speed for each section in each graph and add to the graph. Use any units you like. Metres perminute is fine."
+    },
+    {
+      "num": 25,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/physics-1b/slide-25.webp",
+      "title": "1) Draw a graph for the following Walk 500 metres to the bus stop in 10 minutes Wait for t",
+      "text": "1) Draw a graph for the following Walk 500 metres to the bus stop in 10 minutes Wait for the bus for 5 minutes Bus travels 1000m in 5 minutes Total distance: Total time:"
+    },
+    {
+      "num": 26,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/physics-1b/slide-26.webp",
+      "title": "PPTX Slide 26",
+      "text": ""
+    },
+    {
+      "num": 27,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/physics-1b/slide-27.webp",
+      "title": "PPTX Slide 27",
+      "text": ""
+    },
+    {
+      "num": 28,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/physics-1b/slide-28.webp",
+      "title": "Manhole cover – fastest object ever",
+      "text": "Manhole cover – fastest object ever Video Video"
+    },
+    {
+      "num": 29,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/physics-1b/slide-29.webp",
+      "title": "1b. 2 Velocity and acceleration",
+      "text": "1b. 2 Velocity and acceleration What creatures have the greatest Speed? Acceleration?"
+    },
+    {
+      "num": 30,
+      "origNum": 30,
+      "img": "/lessons/diff/pptx/physics-1b/slide-30.webp",
+      "title": "Greatest speed",
+      "text": "Greatest speed 90 m/s ~200,000 m/s 2 Greatest acceleration In the natural world"
+    },
+    {
+      "num": 31,
+      "origNum": 31,
+      "img": "/lessons/diff/pptx/physics-1b/slide-31.webp",
+      "title": "Acceleration",
+      "text": "Acceleration Acceleration is the rate of change of velocity. Acceleration is a vector! Direction matters. Positive acceleration – speeding up Negative acceleration – slowing down (sometimes called deceleration)"
+    },
+    {
+      "num": 32,
+      "origNum": 32,
+      "img": "/lessons/diff/pptx/physics-1b/slide-32.webp",
+      "title": "Acceleration",
+      "text": "Acceleration a is the acceleration (measured in metres per second squared) v is the final velocity u is the initial velocity t is the time taken for the change in velocity."
+    },
+    {
+      "num": 33,
+      "origNum": 33,
+      "img": "/lessons/diff/pptx/physics-1b/slide-33.webp",
+      "title": "Which has greatest acceleration?",
+      "text": "Which has greatest acceleration?"
+    },
+    {
+      "num": 34,
+      "origNum": 34,
+      "img": "/lessons/diff/pptx/physics-1b/slide-34.webp",
+      "title": "PPTX Slide 34",
+      "text": ""
+    },
+    {
+      "num": 35,
+      "origNum": 35,
+      "img": "/lessons/diff/pptx/physics-1b/slide-35.webp",
+      "title": "Example",
+      "text": "Example 1 A car is travelling at 5 m/s. It accelerates to 15 m/s in 2 seconds. Calculate the acceleration. Write the equation: Substitute the numbers: Calculate: a = 5 m/s 2 Make sure you write the two velocities in the correct order. The starting velocity is always last."
+    },
+    {
+      "num": 36,
+      "origNum": 36,
+      "img": "/lessons/diff/pptx/physics-1b/slide-36.webp",
+      "title": "Example 2",
+      "text": "Example 2 2 A cyclist is travelling at 10 m/s and applies the brakes. She slows down to 2 m/s in 4 seconds. Calculate her acceleration. Write the equation: Substitute the numbers: Calculate: Make sure you write the two velocities in the correct order. The starting velocity is always last. a = −2 m/s 2 If the object is slowing down, the acceleration will be negative."
+    },
+    {
+      "num": 37,
+      "origNum": 37,
+      "img": "/lessons/diff/pptx/physics-1b/slide-37.webp",
+      "title": "Acceleration questions",
+      "text": "Acceleration questions A car changes its velocity by 30 m/s in 5 seconds, what is the acceleration of the car? A bike starts from rest and accelerates to 20 m/s over a period of 6 seconds. What is the acceleration of the car? A man moving at 2 m/s accelerates at a rate of 3 m/s 2 for 2.5 seconds. What is the new velocity of the man? A car decelerates from 60 m/s to 20 m/s at a rate of -5 m/s 2 . How long does this deceleration take the car? 6 m/s 2 3.33 m/s 2 9.5 m/s 8 seconds"
+    },
+    {
+      "num": 38,
+      "origNum": 38,
+      "img": "/lessons/diff/pptx/physics-1b/slide-38.webp",
+      "title": "Acceleration – extra question",
+      "text": "Mars INSIGHT lander actual figures. Initial speed = 5,500 m/s Final speed = 2 m/s Time = 420 s What was the acceleration of the lander? Acceleration – extra question"
+    },
+    {
+      "num": 39,
+      "origNum": 39,
+      "img": "/lessons/diff/pptx/physics-1b/slide-39.webp",
+      "title": "a = change in v = 14 = 7 m/s 2 t 2",
+      "text": "a = change in v = 14 = 7 m/s 2 t 2 a = change in v = 30 = 2.5 m/s 2 t 12 a = change in v = 37-22 = 15 = 7.5 m/s 2 t 2 2"
+    },
+    {
+      "num": 40,
+      "origNum": 40,
+      "img": "/lessons/diff/pptx/physics-1b/slide-40.webp",
+      "title": "a = change in v = 12,000 = 1500 m/s 2 t 8",
+      "text": "a = change in v = 12,000 = 1500 m/s 2 t 8 a = change in v = 8 = 2.6 m/s 2 t 3 a = change in v = 30 = 3.75 m/s 2 t 8"
+    },
+    {
+      "num": 41,
+      "origNum": 41,
+      "img": "/lessons/diff/pptx/physics-1b/slide-41.webp",
+      "title": "70km/h = 70,000 m/h = 19.4 m/s",
+      "text": "70km/h = 70,000 m/h = 19.4 m/s a = change in v = 19.4 = 2.7 m/s 2 t 7 a = v – u t v = 10 + (50 x 3 ) = 160 m/s at = v – u at + u = v"
+    },
+    {
+      "num": 42,
+      "origNum": 42,
+      "img": "/lessons/diff/pptx/physics-1b/slide-42.webp",
+      "title": "Acceleration – extra question",
+      "text": "Mars INSIGHT lander actual figures. Initial speed = 5,500 m/s Final speed = 2 m/s Time = 420 s What was the acceleration of the lander? Acceleration – extra question a = v – u = 2 -5500 = -13.09 m/s 2 t 420"
+    },
+    {
+      "num": 43,
+      "origNum": 43,
+      "img": "/lessons/diff/pptx/physics-1b/slide-43.webp",
+      "title": "Acceleration due to gravity",
+      "text": "Acceleration due to gravity On Earth, gravity causes all object to accelerate downwards at 10m/s 2 …but air resistance affects each object differently"
+    },
+    {
+      "num": 44,
+      "origNum": 44,
+      "img": "/lessons/diff/pptx/physics-1b/slide-44.webp",
+      "title": "PPTX Slide 44",
+      "text": ""
+    },
+    {
+      "num": 45,
+      "origNum": 45,
+      "img": "/lessons/diff/pptx/physics-1b/slide-45.webp",
+      "title": "PPTX Slide 45",
+      "text": ""
+    },
+    {
+      "num": 46,
+      "origNum": 46,
+      "img": "/lessons/diff/pptx/physics-1b/slide-46.webp",
+      "title": "Practical : Trollies & ramps",
+      "text": "Practical : Trollies & ramps Aim: Find the relationship between average speed and height of ramp Set up a ramp and measure the distance between the starting point and pulley. Also measure the height of the starting point. Let go of the car at the top of the ramp. Time how long this takes, repeat the experiment 3 times and get an average for the car (to make results more reliable). Using s=d/t, calculate the car’s average speed. Repeat for 5 different heights. Plot a graph of average speed against height. GCSE physics online"
+    },
+    {
+      "num": 47,
+      "origNum": 47,
+      "img": "/lessons/diff/pptx/physics-1b/slide-47.webp",
+      "title": "Practical : Acceleration",
+      "text": "Practical : Acceleration Aim: To measure the acceleration in free fall. Set up the apparatus as shown. Measure the length of the object dropped. Enter its length in the datalogger app. Hold the object from a known height S (Write this down) and drop it Write down the final velocity V measured by the light gate. Repeat three times and take an average Repeat for other heights. Use the equation above to calculate the acceleration"
+    },
+    {
+      "num": 48,
+      "origNum": 48,
+      "img": "/lessons/diff/pptx/physics-1b/slide-48.webp",
+      "title": "Practical : Acceleration",
+      "text": "Practical : Acceleration Aim: To measure the acceleration in free fall. Hold the object from a known height S (Write this down) and drop it Write down the final velocity V measured by the light gate. Repeat three times and take an average You need to rearrange this to find out the acceleration"
+    },
+    {
+      "num": 49,
+      "origNum": 49,
+      "img": "/lessons/diff/pptx/physics-1b/slide-49.webp",
+      "title": "PPTX Slide 49",
+      "text": ""
+    },
+    {
+      "num": 50,
+      "origNum": 50,
+      "img": "/lessons/diff/pptx/physics-1b/slide-50.webp",
+      "title": "1b. 3 Velocity-time graphs",
+      "text": "1b. 3 Velocity-time graphs"
+    },
+    {
+      "num": 51,
+      "origNum": 51,
+      "img": "/lessons/diff/pptx/physics-1b/slide-51.webp",
+      "title": "Velocity-time graphs",
+      "text": "Velocity-time graphs On a velocity-time graph: A horizontal line shows a constant velocity A sloping line shows an acceleration the steeper the line the greater the acceleration Sloping up – acceleration Sloping down - deceleration"
+    },
+    {
+      "num": 52,
+      "origNum": 52,
+      "img": "/lessons/diff/pptx/physics-1b/slide-52.webp",
+      "title": "Velocity-time graphs",
+      "text": "Velocity-time graphs"
+    },
+    {
+      "num": 53,
+      "origNum": 53,
+      "img": "/lessons/diff/pptx/physics-1b/slide-53.webp",
+      "title": "PPTX Slide 53",
+      "text": ""
+    },
+    {
+      "num": 54,
+      "origNum": 54,
+      "img": "/lessons/diff/pptx/physics-1b/slide-54.webp",
+      "title": "PPTX Slide 54",
+      "text": ""
+    },
+    {
+      "num": 55,
+      "origNum": 55,
+      "img": "/lessons/diff/pptx/physics-1b/slide-55.webp",
+      "title": "Velocity-time graphs - distance",
+      "text": "Velocity-time graphs - distance To find area of shapes on the v-t graph we multiply horizontal x vertical height . But this is time x velocity , so the area is the same as the distance! Distance travelled in this graph in is 4 m/s × 5 s = 20m, the same as the area of the rectangle. Always possible to break up shape into rectangles and triangles. area = 4 × 5 = 20"
+    },
+    {
+      "num": 56,
+      "origNum": 56,
+      "img": "/lessons/diff/pptx/physics-1b/slide-56.webp",
+      "title": "Velocity-time graph - example",
+      "text": "Velocity-time graph - example How far did the person go in this velocity-time graph? RECTANGLE : 3 x 6 = 18m TRIANGLE : Height = 6 Base = 7-3 = 4 ½ x 4 x 6 = 12m TOTAL: 18 + 12 = 30m"
+    },
+    {
+      "num": 57,
+      "origNum": 57,
+      "img": "/lessons/diff/pptx/physics-1b/slide-57.webp",
+      "title": "Velocity-time graph - example",
+      "text": "Velocity-time graph - example Calculate the acceleration for each section of the graph RECTANGLE : Change in velocity = 0 m/s time = 3 s a = 0 m/s 2 TRIANGLE : Change in velocity = 0-6 = -6 m/s time = 7-3 = 4s a = -6 = m/s 2 4"
+    },
+    {
+      "num": 58,
+      "origNum": 58,
+      "img": "/lessons/diff/pptx/physics-1b/slide-58.webp",
+      "title": "PPTX Slide 58",
+      "text": ""
+    },
+    {
+      "num": 59,
+      "origNum": 59,
+      "img": "/lessons/diff/pptx/physics-1b/slide-59.webp",
+      "title": "PPTX Slide 59",
+      "text": ""
+    },
+    {
+      "num": 60,
+      "origNum": 60,
+      "img": "/lessons/diff/pptx/physics-1b/slide-60.webp",
+      "title": "PPTX Slide 60",
+      "text": ""
+    },
+    {
+      "num": 61,
+      "origNum": 61,
+      "img": "/lessons/diff/pptx/physics-1b/slide-61.webp",
+      "title": " At 3 seconds . Calculate gradient anywhere: e.g. 30/3 = 10 m/s 2 45m . After 3 seconds i",
+      "text": " At 3 seconds . Calculate gradient anywhere: e.g. 30/3 = 10 m/s 2 45m . After 3 seconds it’s going down again. Distance = 90m. Displacement = 0m . Because it is exactly where it started."
+    },
+    {
+      "num": 62,
+      "origNum": 62,
+      "img": "/lessons/diff/pptx/physics-1b/slide-62.webp",
+      "title": "PPTX Slide 62",
+      "text": ""
+    },
+    {
+      "num": 63,
+      "origNum": 63,
+      "img": "/lessons/diff/pptx/physics-1b/slide-63.webp",
+      "title": "1b.4 One more equation of motion",
+      "text": "1b.4 One more equation of motion"
+    },
+    {
+      "num": 64,
+      "origNum": 64,
+      "img": "/lessons/diff/pptx/physics-1b/slide-64.webp",
+      "title": "Rearrangement",
+      "text": "Rearrangement When we need to change the subject of the equation we need to rearrange What you do to one side you do to the other In each example here we want t = …"
+    },
+    {
+      "num": 65,
+      "origNum": 65,
+      "img": "/lessons/diff/pptx/physics-1b/slide-65.webp",
+      "title": "One more equation of motion",
+      "text": "One more equation of motion When you don’t know the time taken but do know the distance travelled… Blue box – given in exam. v is the final velocity u is the initial velocity - (often 0 m/s) a is the acceleration s is the distance travelled"
+    },
+    {
+      "num": 66,
+      "origNum": 66,
+      "img": "/lessons/diff/pptx/physics-1b/slide-66.webp",
+      "title": "Example",
+      "text": "Example 1 A car begins at a speed of 1 m/s and accelerates at 5 m/s² over a distance of 100m, calculate the final speed of the car."
+    },
+    {
+      "num": 67,
+      "origNum": 67,
+      "img": "/lessons/diff/pptx/physics-1b/slide-67.webp",
+      "title": "Example",
+      "text": "Example 1 A girl drop a ball from a window and it falls 50m. At what speed does it hit the floor?"
+    },
+    {
+      "num": 68,
+      "origNum": 68,
+      "img": "/lessons/diff/pptx/physics-1b/slide-68.webp",
+      "title": "Example",
+      "text": "Example 3 A car travels 50 metres while accelerating from 5 m/s to 10 m/s. What is its acceleration ? Write the equation: Rearrange to make acceleration the subject: v 2 – u 2 = 2 × a × s Substitute the numbers: v 2 – u 2 = 2 × a × s (÷ 2 × s ) (÷ 2 × s ) a = 0.75 m/s 2"
+    },
+    {
+      "num": 69,
+      "origNum": 69,
+      "img": "/lessons/diff/pptx/physics-1b/slide-69.webp",
+      "title": "Example",
+      "text": "Example A skydiver accelerates from 0 m/s to 5 m/s at an acceleration of 10 m/s 2 . How far do they fall during this acceleration? Write the equation: Rearrange to make distance the subject: v 2 – u 2 = 2 × a × x Substitute the numbers: v 2 – u 2 = 2 × a × x (÷ 2 × a) (÷ 2 × a) x = 1.25 m"
+    },
+    {
+      "num": 70,
+      "origNum": 70,
+      "img": "/lessons/diff/pptx/physics-1b/slide-70.webp",
+      "title": "PPTX Slide 70",
+      "text": ""
+    },
+    {
+      "num": 71,
+      "origNum": 71,
+      "img": "/lessons/diff/pptx/physics-1b/slide-71.webp",
+      "title": "1b.5 Gradients of graphs",
+      "text": "1b.5 Gradients of graphs"
+    },
+    {
+      "num": 72,
+      "origNum": 72,
+      "img": "/lessons/diff/pptx/physics-1b/slide-72.webp",
+      "title": "PPTX Slide 72",
+      "text": ""
+    },
+    {
+      "num": 73,
+      "origNum": 73,
+      "img": "/lessons/diff/pptx/physics-1b/slide-73.webp",
+      "title": "Gradient or slope",
+      "text": "Gradient or slope"
+    },
+    {
+      "num": 74,
+      "origNum": 74,
+      "img": "/lessons/diff/pptx/physics-1b/slide-74.webp",
+      "title": "PPTX Slide 74",
+      "text": ""
+    },
+    {
+      "num": 75,
+      "origNum": 75,
+      "img": "/lessons/diff/pptx/physics-1b/slide-75.webp",
+      "title": "Gradient of distance-time graphs",
+      "text": "Gradient of distance-time graphs The gradient of the line on a distance-time graph is equivalent to the object’s velocity (or speed) Distance Time"
+    },
+    {
+      "num": 76,
+      "origNum": 76,
+      "img": "/lessons/diff/pptx/physics-1b/slide-76.webp",
+      "title": "Gradient of velocity-time graphs",
+      "text": "Gradient of velocity-time graphs The gradient of the line on a velocity-time graph is equivalent to the object’s acceleration Velocity Time"
+    },
+    {
+      "num": 77,
+      "origNum": 77,
+      "img": "/lessons/diff/pptx/physics-1b/slide-77.webp",
+      "title": "Finding gradients",
+      "text": "To find the gradient of a line on a graph: pick any two points on the line – it doesn't matter where these are, but the calculation is easier if you choose whole numbers find the vertical distance between the points find the horizontal distance between the points divide the vertical distance by the horizontal distance gradient = = 2 m/s 2 10 m/s – 4 m/s = 6 m/s 4 s – 1 s = 3 s Finding gradients"
+    },
+    {
+      "num": 78,
+      "origNum": 78,
+      "img": "/lessons/diff/pptx/physics-1b/slide-78.webp",
+      "title": "Finding gradients",
+      "text": "This also works if the line is sloping the other way. The negative sign on the gradient shows the line is sloping down to the right. 4 m/s – 10 m/s = -6 m/s 4 s – 1 s = 3 s find the vertical distance between the points this is the final velocity (4 m/s in this example) – initial velocity (10 m/s) find the horizontal distance between the points divide the vertical distance by the horizontal distance gradient = = −2 m/s 2 Finding gradients"
+    },
+    {
+      "num": 79,
+      "origNum": 79,
+      "img": "/lessons/diff/pptx/physics-1b/slide-79.webp",
+      "title": "Q. Calculate the acceleration shown in each graph .",
+      "text": "Q. Calculate the acceleration shown in each graph ."
+    }
+  ]
+}

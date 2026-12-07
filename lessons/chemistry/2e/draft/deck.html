@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Chemistry 2e · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.ps .aa-split{display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1;min-height:0;align-items:stretch}
+.ps .aa-half{padding:4px 36px 4px 0;display:flex;flex-direction:column;gap:18px;min-height:0;justify-content:center}
+.ps .aa-half + .aa-half{border-left:3px solid #d5cfc0;padding:4px 0 4px 36px}
+.ps .aa-hd{font:900 42px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--pc,var(--acc));letter-spacing:.3px}
+.ps .aa-media{display:flex;align-items:center;gap:24px;min-height:0}
+.ps .aa-photo{width:236px;height:250px;object-fit:contain;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.1);flex:none;padding:8px}
+.ps .aa-photo.cover{object-fit:cover;padding:0}
+.ps .aa-list{display:flex;flex-direction:column;gap:12px;font:600 32px/1.26 'Barlow',Arial,sans-serif;color:#111}
+.ps .ind-stack{display:flex;flex-direction:column;gap:22px;justify-content:center}
+.ps .ind-row{display:flex;align-items:center;gap:24px;border-left:10px solid var(--pc,var(--acc));padding:6px 0 6px 22px}
+.ps .ind-swatches{display:flex;align-items:center;gap:12px;flex:none}
+.ps .ind-pill{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:154px;height:88px;border-radius:14px;border:3.5px solid #111;font:800 28px/1.05 'Barlow',Arial,sans-serif;text-align:center}
+.ps .ind-pill small{font:700 28px/1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;opacity:.88;margin-bottom:3px}
+.ps .chem-eq{background:#fff;border:4.5px solid #111;border-radius:20px}
+</style>
+</head>
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-07" data-topic="chemistry/2e" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Chemistry · 2 Inorganic chemistry · Class Slides</div>
+  <h1>2e Acids, alkalis &amp; <span>titrations</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Class Slides</h2>
+    <p>1600×900 interactive presentation for the board (spec 2.28–2.32). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <div class="l-acts">
+      <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
+      <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
+      <a class="l-btn" href="index.html">📖 Open Revision Notes</a>
+    </div>
+    <div class="l-meta">Shortcuts while presenting: <b>→ / Space / Click</b> next reveal · <b>Shift+→</b> next slide (all revealed) · <b>G</b> slide overview · <b>B</b> blank screen · <b>F</b> full screen · <b>Esc</b> exit.</div>
+  </div>
+</main>
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="1" data-why="Litmus is red in acidic solutions (pH below 7) and blue in alkaline solutions (pH above 7)."><p>What colours does <b>litmus</b> show in an acidic solution and in an alkaline solution?</p><ol><li>Blue in acid, red in alkali</li><li>Red in acid, blue in alkali</li><li>Colourless in acid, pink in alkali</li><li>Green in acid, purple in alkali</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="On the 0–14 pH scale: 0–3 is strongly acidic, 4–6 is weakly acidic, 7 is neutral, 8–10 is weakly alkaline, and 11–14 is strongly alkaline."><p>A solution has a pH of <b>9</b>. How is this solution classified?</p><ol><li>Weakly acidic</li><li>Neutral</li><li>Weakly alkaline</li><li>Strongly alkaline</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Lower pH values mean a higher concentration of H⁺ ions and a more acidic solution, so pH 1 is much more acidic than pH 5."><p>Solution P has <b>pH 1</b> and Solution Q has <b>pH 5</b>. Which statement is correct?</p><ol><li>Solution P is strongly acidic and more acidic than Solution Q</li><li>Solution Q is strongly acidic because 5 is larger than 1</li><li>Solution Q is weakly alkaline</li><li>Both solutions are neutral</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="Universal indicator turns red in strong acid (pH 0–3), yellow/orange in weak acid (pH 4–6), green at neutral pH 7, blue in weak alkali (pH 8–10), and purple/violet in strong alkali (pH 11–14)."><p>Universal indicator is added to pure distilled water (pH 7) and to aqueous sodium hydroxide (pH 13). What colours are seen?</p><ol><li>Red in water, blue in sodium hydroxide</li><li>Colourless in water, pink in sodium hydroxide</li><li>Blue in water, red in sodium hydroxide</li><li>Green in water, purple in sodium hydroxide</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="All acids in aqueous solution are a source of hydrogen ions (H⁺), and all alkalis in aqueous solution are a source of hydroxide ions (OH⁻)."><p>Which ions are produced by all <b>acids</b> and all <b>alkalis</b> in aqueous solution?</p><ol><li>Acids produce OH<sup>−</sup>; alkalis produce H<sup>+</sup></li><li>Acids produce H<sup>+</sup>; alkalis produce OH<sup>−</sup></li><li>Acids produce H<sub>2</sub>; alkalis produce O<sup>2−</sup></li><li>Acids produce Cl<sup>−</sup>; alkalis produce Na<sup>+</sup></li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="During neutralisation, hydrogen ions from the acid react with hydroxide ions from the alkali to form neutral water molecules: H⁺(aq) + OH⁻(aq) → H₂O(l)."><p>Which ionic equation represents <b>neutralisation</b> between any aqueous acid and aqueous alkali?</p><ol><li>H<sub>2</sub>(g) + O<sub>2</sub>(g) → H<sub>2</sub>O(l)</li><li>Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq) → NaCl(aq)</li><li>H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)</li><li>2H<sup>+</sup>(aq) + O<sup>2−</sup>(aq) → H<sub>2</sub>O(g)</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="Phenolphthalein is colourless in acidic solutions (never write 'clear' or 'white') and turns bright pink in alkaline solutions."><p>What colour is <b>phenolphthalein</b> in dilute hydrochloric acid and in aqueous sodium hydroxide?</p><ol><li>Colourless in acid, pink in alkali</li><li>Pink in acid, colourless in alkali</li><li>Red in acid, yellow in alkali</li><li>Red in acid, blue in alkali</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="Methyl orange is red in acidic solutions and yellow in alkaline solutions."><p>A few drops of <b>methyl orange</b> are added to aqueous potassium hydroxide (pH 13). What colour is the solution?</p><ol><li>Colourless</li><li>Pink</li><li>Blue</li><li>Yellow</li></ol></div>
+</div>
+
+<div id="deck-src">
+  <!-- SLIDE 1: TITLE SLIDE -->
+  <section class="ps tslide">
+    <svg class="tbg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 900" role="img" aria-label="Glowing 0 to 14 pH rainbow arc with red H+ and blue OH- ions combining into green neutral H2O" font-family="Barlow,Arial,sans-serif">
+      <defs>
+        <radialGradient id="tsBg" cx="68%" cy="50%" r="75%">
+          <stop offset="0%" stop-color="#1e293b"/>
+          <stop offset="55%" stop-color="#0f172a"/>
+          <stop offset="100%" stop-color="#050811"/>
+        </radialGradient>
+        <radialGradient id="tsGlowG" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#22c55e" stop-opacity=".35"/>
+          <stop offset="55%" stop-color="#38bdf8" stop-opacity=".12"/>
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="tsH" cx="32%" cy="28%" r="70%">
+          <stop offset="0%" stop-color="#fda4af"/>
+          <stop offset="52%" stop-color="#e11d48"/>
+          <stop offset="100%" stop-color="#881337"/>
+        </radialGradient>
+        <radialGradient id="tsOH" cx="32%" cy="28%" r="70%">
+          <stop offset="0%" stop-color="#c4b5fd"/>
+          <stop offset="52%" stop-color="#6366f1"/>
+          <stop offset="100%" stop-color="#312e81"/>
+        </radialGradient>
+        <radialGradient id="tsW" cx="32%" cy="28%" r="70%">
+          <stop offset="0%" stop-color="#86efac"/>
+          <stop offset="52%" stop-color="#16a34a"/>
+          <stop offset="100%" stop-color="#14532d"/>
+        </radialGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#tsBg)"/>
+      <circle cx="1150" cy="450" r="420" fill="url(#tsGlowG)"/>
+      <!-- 15 glowing pH 0-14 tiles arranged in a sweeping vertical column / curve on right -->
+      <g transform="translate(850,104)" font-weight="800" text-anchor="middle">
+        <rect x="0" y="0" width="84" height="40" rx="10" fill="#b91c1c"/><text x="42" y="28" font-size="24" fill="#fff">0</text>
+        <rect x="42" y="46" width="84" height="40" rx="10" fill="#dc2626"/><text x="84" y="74" font-size="24" fill="#fff">1</text>
+        <rect x="82" y="92" width="84" height="40" rx="10" fill="#ef4444"/><text x="124" y="120" font-size="24" fill="#fff">2</text>
+        <rect x="118" y="138" width="84" height="40" rx="10" fill="#f97316"/><text x="160" y="166" font-size="24" fill="#fff">3</text>
+        <rect x="148" y="184" width="84" height="40" rx="10" fill="#f59e0b"/><text x="190" y="212" font-size="24" fill="#111">4</text>
+        <rect x="172" y="230" width="84" height="40" rx="10" fill="#eab308"/><text x="214" y="258" font-size="24" fill="#111">5</text>
+        <rect x="188" y="276" width="84" height="40" rx="10" fill="#84cc16"/><text x="230" y="304" font-size="24" fill="#111">6</text>
+        <rect x="194" y="322" width="96" height="46" rx="12" fill="#16a34a" stroke="#fff" stroke-width="3"/><text x="242" y="354" font-size="26" fill="#fff">pH 7</text>
+        <rect x="188" y="374" width="84" height="40" rx="10" fill="#0d9488"/><text x="230" y="402" font-size="24" fill="#fff">8</text>
+        <rect x="172" y="420" width="84" height="40" rx="10" fill="#0891b2"/><text x="214" y="448" font-size="24" fill="#fff">9</text>
+        <rect x="148" y="466" width="84" height="40" rx="10" fill="#0284c7"/><text x="190" y="494" font-size="24" fill="#fff">10</text>
+        <rect x="118" y="512" width="84" height="40" rx="10" fill="#2563eb"/><text x="160" y="540" font-size="24" fill="#fff">11</text>
+        <rect x="82" y="558" width="84" height="40" rx="10" fill="#4f46e5"/><text x="124" y="586" font-size="24" fill="#fff">12</text>
+        <rect x="42" y="604" width="84" height="40" rx="10" fill="#7c3aed"/><text x="84" y="632" font-size="24" fill="#fff">13</text>
+        <rect x="0" y="650" width="84" height="40" rx="10" fill="#581c87"/><text x="42" y="678" font-size="24" fill="#fff">14</text>
+      </g>
+      <!-- Ion neutralisation emblem on far right -->
+      <g transform="translate(1335,456)" text-anchor="middle" font-weight="900">
+        <path d="M-24 -175 L0 -58 M-24 175 L0 58" stroke="#94a3b8" stroke-width="5" stroke-dasharray="10 8"/>
+        <circle cx="-30" cy="-215" r="56" fill="url(#tsH)" stroke="#fff" stroke-width="3.5"/>
+        <text x="-30" y="-201" font-size="40" fill="#fff">H⁺</text>
+        <circle cx="12" cy="0" r="66" fill="url(#tsW)" stroke="#fff" stroke-width="4"/>
+        <text x="12" y="14" font-size="38" fill="#fff">H₂O</text>
+        <circle cx="-30" cy="215" r="56" fill="url(#tsOH)" stroke="#fff" stroke-width="3.5"/>
+        <text x="-30" y="229" font-size="36" fill="#fff">OH⁻</text>
+      </g>
+    </svg>
+    <div class="tbox">
+      <div class="tkick">IGCSE Chemistry · Topic 2e</div>
+      <h1>Acids &amp;<br><span class="em">alkalis</span></h1>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: THE pH SCALE (0-14) (C2.29, PPTX SLIDES 1, 3 & 6) -->
+  <section class="ps" data-nomatch>
+    <h2>The <span class="em nt">pH</span> scale (0–14)</h2>
+    <div class="fig" style="flex:1.05;max-height:330px">
+      <svg viewBox="0 0 1420 290" style="width:100%;height:100%;display:block" role="img" aria-label="Universal indicator pH scale from 0 to 14 classified into strongly acidic 0-3, weakly acidic 4-6, neutral 7, weakly alkaline 8-10, and strongly alkaline 11-14" font-family="Barlow,Arial,sans-serif">
+        <!-- Direction arrows at top -->
+        <text x="330" y="34" text-anchor="middle" font-size="27" font-weight="900" fill="#b91c1c">← MORE ACIDIC (lower pH)</text>
+        <text x="710" y="34" text-anchor="middle" font-size="27" font-weight="900" fill="#15803d">NEUTRAL</text>
+        <text x="1090" y="34" text-anchor="middle" font-size="27" font-weight="900" fill="#4338ca">MORE ALKALINE (higher pH) →</text>
+        <!-- 15 pH colour blocks: x = 35 + i*90, width = 88 -->
+        <g transform="translate(35,52)" font-weight="900" font-size="34" text-anchor="middle">
+          <rect x="0" y="0" width="88" height="96" rx="10" fill="#b91c1c" stroke="#111" stroke-width="3"/><text x="44" y="60" fill="#fff">0</text>
+          <rect x="90" y="0" width="88" height="96" rx="10" fill="#dc2626" stroke="#111" stroke-width="3"/><text x="134" y="60" fill="#fff">1</text>
+          <rect x="180" y="0" width="88" height="96" rx="10" fill="#ef4444" stroke="#111" stroke-width="3"/><text x="224" y="60" fill="#fff">2</text>
+          <rect x="270" y="0" width="88" height="96" rx="10" fill="#f97316" stroke="#111" stroke-width="3"/><text x="314" y="60" fill="#fff">3</text>
+          <rect x="360" y="0" width="88" height="96" rx="10" fill="#f59e0b" stroke="#111" stroke-width="3"/><text x="404" y="60" fill="#111">4</text>
+          <rect x="450" y="0" width="88" height="96" rx="10" fill="#eab308" stroke="#111" stroke-width="3"/><text x="494" y="60" fill="#111">5</text>
+          <rect x="540" y="0" width="88" height="96" rx="10" fill="#84cc16" stroke="#111" stroke-width="3"/><text x="584" y="60" fill="#111">6</text>
+          <rect x="630" y="-6" width="88" height="108" rx="12" fill="#16a34a" stroke="#111" stroke-width="4.5"/><text x="674" y="60" fill="#fff">7</text>
+          <rect x="720" y="0" width="88" height="96" rx="10" fill="#0d9488" stroke="#111" stroke-width="3"/><text x="764" y="60" fill="#fff">8</text>
+          <rect x="810" y="0" width="88" height="96" rx="10" fill="#0891b2" stroke="#111" stroke-width="3"/><text x="854" y="60" fill="#fff">9</text>
+          <rect x="900" y="0" width="88" height="96" rx="10" fill="#0284c7" stroke="#111" stroke-width="3"/><text x="944" y="60" fill="#fff">10</text>
+          <rect x="990" y="0" width="88" height="96" rx="10" fill="#2563eb" stroke="#111" stroke-width="3"/><text x="1034" y="60" fill="#fff">11</text>
+          <rect x="1080" y="0" width="88" height="96" rx="10" fill="#4f46e5" stroke="#111" stroke-width="3"/><text x="1124" y="60" fill="#fff">12</text>
+          <rect x="1170" y="0" width="88" height="96" rx="10" fill="#7c3aed" stroke="#111" stroke-width="3"/><text x="1214" y="60" fill="#fff">13</text>
+          <rect x="1260" y="0" width="88" height="96" rx="10" fill="#581c87" stroke="#111" stroke-width="3"/><text x="1304" y="60" fill="#fff">14</text>
+        </g>
+        <!-- 5 Edexcel classification bands below -->
+        <g transform="translate(35,168)" text-anchor="middle" font-weight="900">
+          <rect x="0" y="0" width="358" height="96" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3.5"/>
+          <text x="179" y="42" font-size="27" fill="#b91c1c">STRONGLY ACIDIC</text>
+          <text x="179" y="78" font-size="26" fill="#7f1d1d">pH 0–3</text>
+
+          <rect x="364" y="0" width="262" height="96" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3.5"/>
+          <text x="495" y="42" font-size="26" fill="#b45309">WEAKLY ACIDIC</text>
+          <text x="495" y="78" font-size="26" fill="#78350f">pH 4–6</text>
+
+          <rect x="632" y="0" width="84" height="96" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3.5"/>
+          <text x="674" y="42" font-size="23" fill="#15803d">NEUT.</text>
+          <text x="674" y="78" font-size="26" fill="#14532d">7</text>
+
+          <rect x="722" y="0" width="262" height="96" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="3.5"/>
+          <text x="853" y="42" font-size="25" fill="#0369a1">WEAKLY ALKALINE</text>
+          <text x="853" y="78" font-size="26" fill="#0c4a6e">pH 8–10</text>
+
+          <rect x="990" y="0" width="358" height="96" rx="12" fill="#ede9fe" stroke="#5b21b6" stroke-width="3.5"/>
+          <text x="1169" y="42" font-size="27" fill="#5b21b6">STRONGLY ALKALINE</text>
+          <text x="1169" y="78" font-size="26" fill="#3b0764">pH 11–14</text>
+        </g>
+      </svg>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:26px">
+      <div class="pt-item" style="--pc:#c8001e">
+        <div class="pt-h">Acidic (<span class="nt">pH</span> 0–6)</div>
+        <div class="pt-b">Lower <b>pH</b> = <b>more acidic</b>. Memorise both bands: <b>0–3 strongly acidic</b>, <b>4–6 weakly acidic</b>.</div>
+      </div>
+      <div class="pt-item" style="--pc:#005e22" data-s="1">
+        <div class="pt-h">Neutral (<span class="nt">pH</span> 7)</div>
+        <div class="pt-b">Neither acidic nor alkaline — e.g. <b>pure distilled water</b> or neutral salt solutions like <b>NaCl(aq)</b>.</div>
+      </div>
+      <div class="pt-item" style="--pc:#5b21b6" data-s="2">
+        <div class="pt-h">Alkaline (<span class="nt">pH</span> 8–14)</div>
+        <div class="pt-b">Higher <b>pH</b> = <b>more alkaline</b>: <b>8–10 weakly alkaline</b>, <b>11–14 strongly alkaline</b> (also corrosive!).</div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>BEST diagnostic hooks (PPTX Slides 3–5)</h4>
+      <ul>
+        <li><b>Misconception 1:</b> <i>"The lower the pH, the more dangerous — so pH 14 is harmless."</i> Clarify that <b>both extremes</b> (<code>pH 0–1</code> battery acid and <code>pH 13–14</code> caustic soda drain cleaner) are fiercely corrosive.</li>
+        <li><b>Misconception 2:</b> Examiners reject bare <i>"acidic"</i> or <i>"alkaline"</i> when a question asks you to classify from the pH scale — students must write <b>strongly</b> or <b>weakly</b>!</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- SLIDE 3: STRONG VS WEAK ACIDS (C2.29, PPTX SLIDES 7 & 8) -->
+  <section class="ps" data-nomatch>
+    <h2>Strong vs weak <span class="em">acids</span></h2>
+    <div class="aa-split">
+      <div class="aa-half" style="--pc:#c8001e">
+        <div class="aa-hd">Strongly acidic (<span class="nt">pH</span> 0–3)</div>
+        <div class="aa-media">
+          <img class="aa-photo cover" src="img/aa-hcl-bottle.webp" alt="Reagent bottle of dilute hydrochloric acid">
+          <div class="aa-list">
+            <div><b>Hydrochloric acid (<span class="nt">HCl</span>)</b> — lab &amp; stomach acid (<b>pH 1–2</b>).</div>
+            <div><b>Nitric acid (<span class="nt">HNO<sub>3</sub></span>)</b> and <b>sulfuric acid (<span class="nt">H<sub>2</sub>SO<sub>4</sub></span>)</b> (car batteries).</div>
+          </div>
+        </div>
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-h">High <span class="nt">H<sup>+</sup></span> concentration</div>
+          <div class="pt-b">Corrosive in concentrated form — turns universal indicator <b>red</b>.</div>
+        </div>
+      </div>
+
+      <div class="aa-half" style="--pc:#d97706" data-s="1">
+        <div class="aa-hd">Weakly acidic (<span class="nt">pH</span> 4–6)</div>
+        <div class="aa-media">
+          <img class="aa-photo cover" src="img/aa-lemons-citric.webp" alt="Whole and sliced yellow lemons containing citric acid">
+          <div class="aa-list">
+            <div><b>Citric acid</b> in citrus fruits such as lemons &amp; oranges (<b>pH ~4</b>).</div>
+            <div><b>Ethanoic acid</b> in vinegar, plus carbonic acid in fizzy drinks &amp; rainwater (<b>pH ~5.5</b>).</div>
+          </div>
+        </div>
+        <div class="pt-item" style="--pc:#d97706">
+          <div class="pt-h">Not all acids burn you!</div>
+          <div class="pt-b">Many weak acids are safely eaten, yet still turn blue litmus <b>red</b> and universal indicator <b>orange / yellow</b>.</div>
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>BEST Probe — "Acid features"</h4>
+      <p>Students frequently assume an acid must "melt metals" or "burn skin", leading them to deny that vinegar or lemon juice are real acids. Emphasise that weak acids in food are genuine acids (<code>pH 4–6</code>).</p>
+    </aside>
+  </section>
+
+  <!-- SLIDE 4: WEAK VS STRONG ALKALIS (C2.29, PPTX SLIDES 1, 9 & 10) -->
+  <section class="ps" data-nomatch>
+    <h2>Weak vs strong <span class="em">alkalis</span></h2>
+    <div class="row" style="gap:44px;align-items:center">
+      <div style="flex:.92;display:flex;gap:22px;align-items:center;justify-content:center">
+        <figure style="flex:1;margin:0;text-align:center">
+          <img src="img/aa-naoh-pellets.webp" alt="White crystals and pellets of solid sodium hydroxide on a watch glass" style="width:100%;height:370px;object-fit:cover;border:0;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.12)">
+          <figcaption style="font:700 29px/1.2 'Barlow',Arial,sans-serif;color:#111;margin-top:10px">Solid <b>NaOH</b> white pellets</figcaption>
+        </figure>
+        <figure style="flex:1;margin:0;text-align:center">
+          <img src="img/aa-naoh-bottle.webp" alt="Corrosive laboratory bottle of aqueous sodium hydroxide solution" style="width:100%;height:370px;object-fit:cover;border:0;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.12)">
+          <figcaption style="font:700 29px/1.2 'Barlow',Arial,sans-serif;color:#111;margin-top:10px">Dissolved <b>NaOH(aq)</b> (pH 12–14)</figcaption>
+        </figure>
+      </div>
+      <div class="pt-stack" style="flex:1.08;gap:26px">
+        <div class="pt-item" style="--pc:#0284c7">
+          <div class="pt-h">Weakly alkaline (<span class="nt">pH</span> 8–10)</div>
+          <div class="pt-b">Toothpaste, baking soda (<b>NaHCO<sub>3</sub></b>), indigestion tablets, soap, and household <b>ammonia solution (NH<sub>3</sub>(aq))</b>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#5b21b6" data-s="1">
+          <div class="pt-h">Strongly alkaline (<span class="nt">pH</span> 11–14)</div>
+          <div class="pt-b"><b>Sodium hydroxide (NaOH)</b> forms white crystals that dissolve in water to make a corrosive solution (<b>pH 12–14</b>, drain cleaner &amp; bleach).</div>
+        </div>
+        <div class="pt-item" style="--pc:#005e22" data-s="2">
+          <div class="pt-h">What is an alkali?</div>
+          <div class="pt-b">An <b>alkali</b> is a <b>soluble base</b> — a base that dissolves in water to form a solution with <b>pH &gt; 7</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: HINGE 1 — READING THE pH SCALE (C2.29) -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: reading the <span class="em nt">pH</span> scale</h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.62;height:100%">
+        <svg viewBox="0 0 420 460" style="width:100%;height:100%;display:block" role="img" aria-label="Results table showing four colourless solutions W at pH 1, X at pH 5, Y at pH 7, and Z at pH 13" font-family="Barlow,Arial,sans-serif">
+          <rect x="18" y="24" width="384" height="412" rx="18" fill="#fff" stroke="#111" stroke-width="4.5"/>
+          <rect x="18" y="24" width="384" height="72" rx="18" fill="#1e293b"/>
+          <rect x="18" y="68" width="384" height="28" fill="#1e293b"/>
+          <text x="125" y="70" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">Solution</text>
+          <text x="305" y="70" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">Measured pH</text>
+          <line x1="220" y1="24" x2="220" y2="436" stroke="#cbd5e1" stroke-width="3"/>
+          <g font-size="34" font-weight="800" fill="#111" text-anchor="middle">
+            <line x1="18" y1="180" x2="402" y2="180" stroke="#cbd5e1" stroke-width="3"/>
+            <text x="120" y="150">W</text><text x="310" y="150">1</text>
+            <line x1="18" y1="265" x2="402" y2="265" stroke="#cbd5e1" stroke-width="3"/>
+            <text x="120" y="235">X</text><text x="310" y="235">5</text>
+            <line x1="18" y1="350" x2="402" y2="350" stroke="#cbd5e1" stroke-width="3"/>
+            <text x="120" y="320">Y</text><text x="310" y="320">7</text>
+            <text x="120" y="405">Z</text><text x="310" y="405">13</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.38;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:36px">Which statement comparing solutions <b>W</b>, <b>X</b> and <b>Z</b> is correct?</div>
+        <div class="opts hinge">
+          <div class="opt"><b>A</b><span><b>X (pH 5)</b> is a stronger acid than <b>W (pH 1)</b> because 5 is larger than 1</span></div>
+          <div class="opt"><b>B</b><span><b>W (pH 1)</b> is strongly acidic, whereas <b>Z (pH 13)</b> is harmless neutral water</span></div>
+          <div class="opt correct" data-s="1"><b>C</b><span><b>W (pH 1)</b> is more acidic than <b>X (pH 5)</b>, and <b>Z (pH 13)</b> is strongly alkaline</span></div>
+          <div class="opt"><b>D</b><span><b>X (pH 5)</b> is weakly alkaline because it sits near the middle of the scale</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Further from pH 7 = stronger! Lower pH (0–3) = strongly acidic; higher pH (11–14) = strongly alkaline.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: LITMUS INDICATOR — SA + DA (C2.28, PPTX SLIDES 3 & 11) -->
+  <section class="ps" data-nomatch>
+    <h2>Litmus indicator: acid or <span class="em">alkali</span>?</h2>
+    <div class="row" style="gap:42px;align-items:center">
+      <div class="fig" style="flex:1.06">
+        <svg viewBox="0 0 700 490" style="width:100%;height:100%;max-height:570px;display:block" role="img" aria-label="Three test tubes showing litmus paper in acid turning red, in neutral water staying unchanged, and in alkali turning blue" font-family="Barlow,Arial,sans-serif">
+          <!-- Tube 1: Acid -->
+          <g transform="translate(120,50)">
+            <text x="0" y="0" text-anchor="middle" font-size="30" font-weight="900" fill="#c8001e">ACID (pH &lt; 7)</text>
+            <path d="M-54 110 V330 A54 54 0 0 0 54 330 V110" fill="#fff" stroke="#111" stroke-width="4.5"/>
+            <path d="M-50 220 V330 A50 50 0 0 0 50 330 V220 Z" fill="#e2e8f0"/>
+            <!-- Blue litmus strip turning red at bottom -->
+            <rect x="-18" y="42" width="36" height="196" fill="#60a5fa" stroke="#111" stroke-width="3"/>
+            <rect x="-18" y="220" width="36" height="92" fill="#ef4444" stroke="#111" stroke-width="3"/>
+            <text x="0" y="422" text-anchor="middle" font-size="27" font-weight="800" fill="#111">Blue litmus →</text>
+            <text x="0" y="456" text-anchor="middle" font-size="30" font-weight="900" fill="#c8001e">TURNS RED</text>
+          </g>
+          <!-- Tube 2: Neutral -->
+          <g transform="translate(350,50)">
+            <text x="0" y="0" text-anchor="middle" font-size="30" font-weight="900" fill="#15803d">NEUTRAL (pH 7)</text>
+            <path d="M-64 110 V330 A64 64 0 0 0 64 330 V110" fill="#fff" stroke="#111" stroke-width="4.5"/>
+            <path d="M-60 220 V330 A60 60 0 0 0 60 330 V220 Z" fill="#e2e8f0"/>
+            <!-- Both red and blue strips stay unchanged -->
+            <rect x="-38" y="42" width="30" height="270" fill="#f87171" stroke="#111" stroke-width="3"/>
+            <rect x="8" y="42" width="30" height="270" fill="#60a5fa" stroke="#111" stroke-width="3"/>
+            <text x="0" y="422" text-anchor="middle" font-size="27" font-weight="800" fill="#111">Red stays red,</text>
+            <text x="0" y="456" text-anchor="middle" font-size="28" font-weight="900" fill="#15803d">blue stays blue!</text>
+          </g>
+          <!-- Tube 3: Alkali -->
+          <g transform="translate(580,50)">
+            <text x="0" y="0" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4ed8">ALKALI (pH &gt; 7)</text>
+            <path d="M-54 110 V330 A54 54 0 0 0 54 330 V110" fill="#fff" stroke="#111" stroke-width="4.5"/>
+            <path d="M-50 220 V330 A50 50 0 0 0 50 330 V220 Z" fill="#e2e8f0"/>
+            <!-- Red litmus strip turning blue at bottom -->
+            <rect x="-18" y="42" width="36" height="196" fill="#f87171" stroke="#111" stroke-width="3"/>
+            <rect x="-18" y="220" width="36" height="92" fill="#2563eb" stroke="#111" stroke-width="3"/>
+            <text x="0" y="422" text-anchor="middle" font-size="27" font-weight="800" fill="#111">Red litmus →</text>
+            <text x="0" y="456" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4ed8">TURNS BLUE</text>
+          </g>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.94;gap:26px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-h">Acidic solutions (<span class="nt">pH</span> &lt; 7)</div>
+          <div class="pt-b">Litmus is <b>red</b> — blue litmus paper turns <b>red</b> (and red litmus stays red).</div>
+        </div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="1">
+          <div class="pt-h">Alkaline solutions (<span class="nt">pH</span> &gt; 7)</div>
+          <div class="pt-b">Litmus is <b>blue</b> — red litmus paper turns <b>blue</b>. Memory hook: <b>b</b>lue = <b>b</b>ase / alkali!</div>
+        </div>
+        <div class="pt-item" style="--pc:#b45309" data-s="2">
+          <div class="pt-h">Limit of litmus</div>
+          <div class="pt-b">Litmus only tells you <b>acid vs alkali</b> — it cannot tell <b>pH 1</b> from <b>pH 5</b>, and red litmus stays red in neutral water too!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: PHENOLPHTHALEIN & METHYL ORANGE — DOUBLE AWARD ONLY (C2.28, PPTX SLIDES 11, 12 & 13) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Synthetic <span class="em">indicators</span></h2>
+    <div class="row" style="gap:40px;align-items:center">
+      <div class="ind-stack" style="flex:1.12">
+        <!-- Phenolphthalein row -->
+        <div class="ind-row" style="--pc:#db2777">
+          <img src="img/aa-phenolphthalein-pink.webp" alt="Conical flask of phenolphthalein turning bright pink in alkali" style="width:138px;height:184px;object-fit:cover;border-radius:14px;border:3px solid #111;flex:none">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="font:900 38px/1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#be185d">Phenolphthalein</div>
+            <div class="ind-swatches">
+              <span class="ind-pill" style="background:#ffffff;color:#111"><small>In acid</small>Colourless</span>
+              <span style="font:900 36px/1 'Barlow',sans-serif">→</span>
+              <span class="ind-pill" style="background:#ec4899;color:#fff"><small>In alkali</small>Pink</span>
+            </div>
+            <div style="font:700 28px/1.2 'Barlow',Arial,sans-serif;color:#8c0013">⚠ Write <b>colourless</b> in acid — NEVER “clear” or “white”!</div>
+          </div>
+        </div>
+        <!-- Methyl orange row -->
+        <div class="ind-row" style="--pc:#ea580c" data-s="1">
+          <img src="img/aa-methyl-orange-tones.webp" alt="Four beakers showing methyl orange shifting from red in acid to yellow in alkali" style="width:176px;height:140px;object-fit:contain;background:#d8dde2;padding:4px;border-radius:14px;border:3px solid #111;flex:none">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="font:900 38px/1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#c2410c">Methyl orange</div>
+            <div class="ind-swatches">
+              <span class="ind-pill" style="background:#dc2626;color:#fff"><small>In acid</small>Red</span>
+              <span style="font:900 36px/1 'Barlow',sans-serif">→</span>
+              <span class="ind-pill" style="background:#facc15;color:#111"><small>In alkali</small>Yellow</span>
+            </div>
+            <div style="font:600 28px/1.2 'Barlow',Arial,sans-serif;color:#334155">Shows orange right at the neutralisation transition!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col" style="flex:.88;display:flex;flex-direction:column;gap:22px">
+        <table class="cmp" style="margin:0;font-size:32px">
+          <thead><tr><th>Indicator</th><th>In acid</th><th>In alkali</th></tr></thead>
+          <tbody>
+            <tr><th>Litmus</th><td><b style="color:#c8001e">Red</b></td><td><b style="color:#1d4ed8">Blue</b></td></tr>
+            <tr><th>Phenolphthalein</th><td><b>Colourless</b></td><td><b style="color:#db2777">Pink</b></td></tr>
+            <tr><th>Methyl orange</th><td><b style="color:#c8001e">Red</b></td><td><b style="color:#b45309">Yellow</b></td></tr>
+          </tbody>
+        </table>
+        <div class="pt-item" style="--pc:#005e22" data-s="2">
+          <div class="pt-h">Why single indicators win at end-points</div>
+          <div class="pt-b">Each gives <b>one sharp colour flip</b> at the end-point, whereas universal indicator blurs gradually through many colours.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: UNIVERSAL INDICATOR (C2.30, PPTX SLIDES 14 & 15) -->
+  <section class="ps" data-nomatch>
+    <h2>Universal indicator: approximate <span class="em nt">pH</span></h2>
+    <div class="row" style="gap:42px;align-items:center">
+      <div style="flex:1.06;display:flex;flex-direction:column;gap:18px;align-items:center">
+        <img src="img/aa-universal-beakers.webp" alt="Row of seven glass beakers containing universal indicator from red strong acid through green neutral to purple strong alkali" style="width:100%;max-height:310px;object-fit:cover;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.14)">
+        <svg viewBox="0 0 740 132" style="width:100%;max-height:140px;display:block" role="img" aria-label="Universal indicator colour chart matching red to pH 0-3, orange and yellow to pH 4-6, green to pH 7, blue to pH 8-10, and purple to pH 11-14" font-family="Barlow,Arial,sans-serif">
+          <g font-weight="900" text-anchor="middle">
+            <rect x="4" y="6" width="166" height="72" rx="10" fill="#dc2626" stroke="#111" stroke-width="3"/>
+            <text x="87" y="42" font-size="25" fill="#fff">Red</text>
+            <text x="87" y="68" font-size="22" fill="#fee2e2">pH 0–3</text>
+
+            <rect x="176" y="6" width="168" height="72" rx="10" fill="#f59e0b" stroke="#111" stroke-width="3"/>
+            <text x="260" y="42" font-size="23" fill="#111">Orange / Yellow</text>
+            <text x="260" y="68" font-size="22" fill="#111">pH 4–6</text>
+
+            <rect x="350" y="6" width="96" height="72" rx="10" fill="#16a34a" stroke="#111" stroke-width="3"/>
+            <text x="398" y="42" font-size="25" fill="#fff">Green</text>
+            <text x="398" y="68" font-size="22" fill="#dcfce7">pH 7</text>
+
+            <rect x="452" y="6" width="132" height="72" rx="10" fill="#0284c7" stroke="#111" stroke-width="3"/>
+            <text x="518" y="42" font-size="25" fill="#fff">Blue</text>
+            <text x="518" y="68" font-size="22" fill="#e0f2fe">pH 8–10</text>
+
+            <rect x="590" y="6" width="146" height="72" rx="10" fill="#6b21a8" stroke="#111" stroke-width="3"/>
+            <text x="663" y="42" font-size="25" fill="#fff">Purple</text>
+            <text x="663" y="68" font-size="22" fill="#f3e8ff">pH 11–14</text>
+          </g>
+          <text x="370" y="114" text-anchor="middle" font-size="25" font-weight="800" fill="#334155">Match solution colour against the chart → approximate pH</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.94;gap:26px">
+        <div class="pt-item" style="--pc:#005e22">
+          <div class="pt-h">Full-spectrum mixture of dyes</div>
+          <div class="pt-b"><b>Universal indicator</b> (solution or paper) changes through a rainbow of colours to measure the <b>approximate pH</b> of an aqueous solution.</div>
+        </div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="1">
+          <div class="pt-h">Advantage over litmus</div>
+          <div class="pt-b">Tells you <b>how strongly</b> acidic or alkaline a solution is — and identifies <b>neutral (green, pH 7)</b> directly.</div>
+        </div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="2">
+          <div class="pt-h">Why only approximate?</div>
+          <div class="pt-b">Wide-range colours blend gradually by eye (and muddy/coloured samples must be <b>filtered</b> first; use a <b>pH probe</b> for decimals).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: HINGE 2 — MYSTERY COLOURLESS LIQUIDS (C2.28 & C2.30, SA + DA) -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: mystery <span class="em">liquid</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.6;height:100%">
+        <svg viewBox="0 0 400 470" style="width:100%;height:100%;display:block" role="img" aria-label="Test tube containing a colourless mystery liquid with a dipped red litmus strip staying red" font-family="Barlow,Arial,sans-serif">
+          <text x="200" y="42" text-anchor="middle" font-size="29" font-weight="900" fill="#111">Unknown colourless liquid</text>
+          <path d="M126 140 V356 A74 74 0 0 0 274 356 V140" fill="#fff" stroke="#111" stroke-width="5"/>
+          <path d="M131 245 V356 A69 69 0 0 0 269 356 V245 Z" fill="#e2e8f0"/>
+          <rect x="178" y="68" width="44" height="270" fill="#f87171" stroke="#111" stroke-width="3.5"/>
+          <text x="200" y="454" text-anchor="middle" font-size="28" font-weight="900" fill="#c8001e">Red litmus paper stays RED</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.4;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:35px">Red litmus paper dipped into a colourless solution <b>stays red</b>. What can you conclude?</div>
+        <div class="opts hinge">
+          <div class="opt"><b>A</b><span>Definitely an <b>acid</b> — red litmus only stays red in acidic solutions</span></div>
+          <div class="opt"><b>B</b><span>Definitely <b>neutral water</b> — acids always bleach litmus paper white</span></div>
+          <div class="opt correct" data-s="1"><b>C</b><span><b>Acidic OR neutral</b> — add universal indicator (red/yellow = acid, green = pH 7)</span></div>
+          <div class="opt"><b>D</b><span><b>Acidic OR alkaline</b> — dip a second strip of red litmus paper to check</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Red litmus only spots alkalis (turns blue) — use blue litmus or universal indicator to separate acid from water!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: IONS IN ACIDS & ALKALIS (C2.31, PPTX SLIDES 16, 17 & 18) -->
+  <section class="ps" data-nomatch>
+    <h2>Ions in aqueous acids &amp; <span class="em">alkalis</span></h2>
+    <div class="row" style="gap:40px;align-items:center">
+      <div class="fig" style="flex:1.08">
+        <svg viewBox="0 0 760 500" style="width:100%;height:100%;max-height:575px;display:block" role="img" aria-label="Two beakers comparing hydrochloric acid releasing H+ and Cl- ions in water versus sodium hydroxide releasing Na+ and OH- ions in water" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <radialGradient id="ionH" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#fda4af"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
+            <radialGradient id="ionCl" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></radialGradient>
+            <radialGradient id="ionNa" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#9333ea"/><stop offset="100%" stop-color="#581c87"/></radialGradient>
+            <radialGradient id="ionOH" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#bae6fd"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient>
+          </defs>
+          <!-- Left Beaker: Acid HCl(aq) -->
+          <g transform="translate(30,20)">
+            <text x="165" y="28" text-anchor="middle" font-size="30" font-weight="900" fill="#c8001e">ACID IN WATER: HCl(aq)</text>
+            <text x="165" y="64" text-anchor="middle" font-size="25" font-weight="800" fill="#334155">HCl(aq) → H⁺(aq) + Cl⁻(aq)</text>
+            <path d="M24 96 V390 Q24 416 50 416 H280 Q306 416 306 390 V96" fill="none" stroke="#111" stroke-width="5"/>
+            <path d="M27 156 V388 Q27 413 50 413 H280 Q303 413 303 388 V156 Z" fill="#fee2e2" opacity=".7"/>
+            <!-- 3 H+ and 3 Cl- ions (electrically neutral 1:1 ratio) -->
+            <g font-weight="900" text-anchor="middle">
+              <circle cx="88" cy="212" r="31" fill="url(#ionH)" stroke="#111" stroke-width="3"/><text x="88" y="223" font-size="27" fill="#fff">H⁺</text>
+              <circle cx="226" cy="208" r="33" fill="url(#ionCl)" stroke="#111" stroke-width="3"/><text x="226" y="219" font-size="25" fill="#fff">Cl⁻</text>
+              <circle cx="156" cy="282" r="31" fill="url(#ionH)" stroke="#111" stroke-width="3"/><text x="156" y="293" font-size="27" fill="#fff">H⁺</text>
+              <circle cx="244" cy="296" r="33" fill="url(#ionCl)" stroke="#111" stroke-width="3"/><text x="244" y="307" font-size="25" fill="#fff">Cl⁻</text>
+              <circle cx="84" cy="356" r="33" fill="url(#ionCl)" stroke="#111" stroke-width="3"/><text x="84" y="367" font-size="25" fill="#fff">Cl⁻</text>
+              <circle cx="192" cy="364" r="31" fill="url(#ionH)" stroke="#111" stroke-width="3"/><text x="192" y="375" font-size="27" fill="#fff">H⁺</text>
+            </g>
+            <text x="165" y="458" text-anchor="middle" font-size="27" font-weight="900" fill="#c8001e">Source of H⁺ (hydrogen ions)</text>
+          </g>
+
+          <!-- Right Beaker: Alkali NaOH(aq) -->
+          <g transform="translate(400,20)">
+            <text x="165" y="28" text-anchor="middle" font-size="30" font-weight="900" fill="#0369a1">ALKALI IN WATER: NaOH(aq)</text>
+            <text x="165" y="64" text-anchor="middle" font-size="25" font-weight="800" fill="#334155">NaOH(aq) → Na⁺(aq) + OH⁻(aq)</text>
+            <path d="M24 96 V390 Q24 416 50 416 H280 Q306 416 306 390 V96" fill="none" stroke="#111" stroke-width="5"/>
+            <path d="M27 156 V388 Q27 413 50 413 H280 Q303 413 303 388 V156 Z" fill="#e0f2fe" opacity=".8"/>
+            <!-- 3 Na+ and 3 OH- ions (electrically neutral 1:1 ratio) -->
+            <g font-weight="900" text-anchor="middle">
+              <circle cx="90" cy="212" r="34" fill="url(#ionOH)" stroke="#111" stroke-width="3"/><text x="90" y="222" font-size="24" fill="#fff">OH⁻</text>
+              <circle cx="228" cy="210" r="31" fill="url(#ionNa)" stroke="#111" stroke-width="3"/><text x="228" y="221" font-size="24" fill="#fff">Na⁺</text>
+              <circle cx="156" cy="284" r="34" fill="url(#ionOH)" stroke="#111" stroke-width="3"/><text x="156" y="294" font-size="24" fill="#fff">OH⁻</text>
+              <circle cx="244" cy="298" r="31" fill="url(#ionNa)" stroke="#111" stroke-width="3"/><text x="244" y="309" font-size="24" fill="#fff">Na⁺</text>
+              <circle cx="86" cy="358" r="31" fill="url(#ionNa)" stroke="#111" stroke-width="3"/><text x="86" y="369" font-size="24" fill="#fff">Na⁺</text>
+              <circle cx="194" cy="364" r="34" fill="url(#ionOH)" stroke="#111" stroke-width="3"/><text x="194" y="374" font-size="24" fill="#fff">OH⁻</text>
+            </g>
+            <text x="165" y="458" text-anchor="middle" font-size="27" font-weight="900" fill="#0369a1">Source of OH⁻ (hydroxide ions)</text>
+          </g>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.92;gap:24px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-h">Acids release <span class="nt">H<sup>+</sup>(aq)</span></div>
+          <div class="pt-b">Acids in aqueous solution are a source of <b>hydrogen ions (H<sup>+</sup>)</b> — e.g. <b>HCl</b>, <b>HNO<sub>3</sub></b>, <b>H<sub>2</sub>SO<sub>4</sub></b>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#0369a1" data-s="1">
+          <div class="pt-h">Alkalis release <span class="nt">OH<sup>−</sup>(aq)</span></div>
+          <div class="pt-b">Alkalis in aqueous solution are a source of <b>hydroxide ions (OH<sup>−</sup>)</b> — e.g. <b>NaOH</b>, <b>KOH</b>, <b>NH<sub>3</sub>(aq)</b>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#005e22" data-s="2">
+          <div class="pt-h">Never forget the charges!</div>
+          <div class="pt-b">Examiners reject bare <b>H</b> or <b>OH</b> — always write the ion charges <b>H<sup>+</sup></b> and <b>OH<sup>−</sup></b>, and remember water (<b>aq</b>) is essential.</div>
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Pure water balance (PPTX Slide 16)</h4>
+      <p>Pure water self-ionises slightly (<code>H₂O(l) ⇌ H⁺(aq) + OH⁻(aq)</code>) with tiny, <b>equal</b> amounts of <code>H⁺</code> and <code>OH⁻</code>, giving neutral <code>pH 7</code>. Acids create an excess of <code>H⁺</code>; alkalis create an excess of <code>OH⁻</code>.</p>
+    </aside>
+  </section>
+
+  <!-- SLIDE 11: NEUTRALISATION & IONIC EQUATION (C2.32, PPTX SLIDE 17) -->
+  <section class="ps" data-nomatch>
+    <h2>Neutralisation: <span class="nt">H<sup>+</sup></span> meets <span class="em nt">OH<sup>−</sup></span></h2>
+    <div class="eq-card chem-eq">
+      <div class="eq-words"><span>acid</span><span>+</span><span>alkali</span><span>→</span><span>salt</span><span>+</span><span>water</span></div>
+      <div class="eq-sym"><span>H<sup>+</sup>(aq)</span><span>+</span><span>OH<sup>−</sup>(aq)</span><span>→</span><span>H<sub>2</sub>O(l)</span></div>
+    </div>
+    <div class="row" style="gap:40px;align-items:center;margin-top:18px">
+      <div class="fig" style="flex:1.04">
+        <svg viewBox="0 0 700 280" style="width:100%;height:100%;max-height:310px;display:block" role="img" aria-label="Hydrogen ion H+ and hydroxide ion OH- combining to form neutral water molecule H2O while Na+ and Cl- remain dissolved as salt" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <radialGradient id="nH" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#fda4af"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
+            <radialGradient id="nOH" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#bae6fd"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient>
+            <radialGradient id="nW" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#86efac"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></radialGradient>
+          </defs>
+          <g font-weight="900" text-anchor="middle">
+            <circle cx="96" cy="116" r="54" fill="url(#nH)" stroke="#111" stroke-width="3.5"/>
+            <text x="96" y="129" font-size="38" fill="#fff">H⁺</text>
+            <text x="96" y="206" font-size="25" fill="#c8001e">from acid</text>
+
+            <text x="192" y="129" font-size="48" fill="#111">+</text>
+
+            <circle cx="292" cy="116" r="54" fill="url(#nOH)" stroke="#111" stroke-width="3.5"/>
+            <text x="292" y="129" font-size="34" fill="#fff">OH⁻</text>
+            <text x="292" y="206" font-size="25" fill="#0369a1">from alkali</text>
+
+            <path d="M376 116 H458 m-16 -14 l18 14 l-18 14" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <circle cx="566" cy="116" r="64" fill="url(#nW)" stroke="#111" stroke-width="4"/>
+            <text x="566" y="129" font-size="38" fill="#fff">H₂O(l)</text>
+            <text x="566" y="212" font-size="26" fill="#15803d">neutral water (pH 7)</text>
+          </g>
+          <text x="350" y="262" text-anchor="middle" font-size="25" font-weight="800" fill="#475569">Example: HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.96;gap:22px">
+        <div class="pt-item" style="--pc:#005e22">
+          <div class="pt-h">Alkalis neutralise acids</div>
+          <div class="pt-b">When exact amounts mix, <b>H<sup>+</sup>(aq)</b> and <b>OH<sup>−</sup>(aq)</b> combine to form neutral <b>H<sub>2</sub>O(l)</b> (<b>pH 7</b>).</div>
+        </div>
+        <div class="pt-item" style="--pc:#475569" data-s="1">
+          <div class="pt-h">Spectator ions form the salt</div>
+          <div class="pt-b">The remaining metal ion (e.g. <b>Na<sup>+</sup></b>) and acid anion (e.g. <b>Cl<sup>−</sup></b>, <b>NO<sub>3</sub><sup>−</sup></b>, <b>SO<sub>4</sub><sup>2−</sup></b>) stay dissolved as the <b>salt</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: MONITORING pH DURING NEUTRALISATION (C2.29, C2.30, C2.32) -->
+  <section class="ps" data-nomatch>
+    <h2>Monitoring <span class="nt">pH</span> during <span class="em">neutralisation</span></h2>
+    <div class="row" style="gap:42px;align-items:center">
+      <div class="fig" style="flex:1.06">
+        <svg viewBox="0 0 680 480" style="width:100%;height:100%;max-height:560px;display:block" role="img" aria-label="pH neutralisation curve as aqueous NaOH is added to 25 cm3 of dilute HCl, jumping steeply through pH 7 at 25 cm3" font-family="Barlow,Arial,sans-serif">
+          <!-- Axes -->
+          <rect x="86" y="28" width="554" height="364" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- pH 7 neutral dashed line -->
+          <line x1="86" y1="210" x2="640" y2="210" stroke="#16a34a" stroke-width="3" stroke-dasharray="10 7"/>
+          <text x="628" y="200" text-anchor="end" font-size="23" font-weight="900" fill="#15803d">Neutral (pH 7)</text>
+          <!-- Vertical equivalence dashed line at 25 cm3 (x = 86 + 277 = 363) -->
+          <line x1="363" y1="28" x2="363" y2="392" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6"/>
+          <!-- Axes lines -->
+          <path d="M86 28 V392 H640" fill="none" stroke="#111" stroke-width="4.5"/>
+          <!-- Y labels (pH 0, 7, 14) -->
+          <g font-size="24" font-weight="800" fill="#111" text-anchor="end">
+            <text x="72" y="398">0</text>
+            <text x="72" y="348">2</text>
+            <text x="72" y="218" fill="#15803d">7</text>
+            <text x="72" y="88">12</text>
+            <text x="72" y="38">14</text>
+          </g>
+          <text x="26" y="210" text-anchor="middle" font-size="26" font-weight="900" fill="#111" transform="rotate(-90 26 210)">pH of mixture</text>
+          <!-- X labels (0 to 50 cm3) -->
+          <g font-size="24" font-weight="800" fill="#111" text-anchor="middle">
+            <text x="86" y="426">0</text>
+            <text x="197" y="426">10</text>
+            <text x="308" y="426">20</text>
+            <text x="363" y="426" fill="#15803d">25</text>
+            <text x="418" y="426">30</text>
+            <text x="529" y="426">40</text>
+            <text x="640" y="426">50</text>
+          </g>
+          <text x="363" y="466" text-anchor="middle" font-size="26" font-weight="900" fill="#111">Volume of NaOH(aq) added (cm³)</text>
+          <!-- S-curve -->
+          <path d="M86 366 C200 362, 325 350, 348 318 C358 295, 361 245, 363 210 C365 170, 369 115, 382 92 C405 66, 510 60, 640 56" fill="none" stroke="#c8001e" stroke-width="7" stroke-linecap="round"/>
+          <!-- Key points with universal indicator colours -->
+          <circle cx="86" cy="366" r="11" fill="#dc2626" stroke="#111" stroke-width="3"/>
+          <text x="114" y="330" font-size="23" font-weight="900" fill="#b91c1c">Excess H⁺ (red)</text>
+          <circle cx="363" cy="210" r="13" fill="#16a34a" stroke="#111" stroke-width="3.5"/>
+          <rect x="206" y="162" width="142" height="36" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+          <text x="277" y="188" text-anchor="middle" font-size="22" font-weight="900" fill="#15803d">End-point!</text>
+          <circle cx="529" cy="60" r="11" fill="#7c3aed" stroke="#111" stroke-width="3"/>
+          <text x="515" y="96" text-anchor="middle" font-size="23" font-weight="900" fill="#5b21b6">Excess OH⁻ (purple)</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.94;gap:24px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-h">Start (0 <span class="nt">cm<sup>3</sup></span>): excess <span class="nt">H<sup>+</sup></span></div>
+          <div class="pt-b">Dilute <b>HCl(aq)</b> starts around <b>pH 1</b> (universal indicator = <b>red</b>). Adding <b>NaOH</b> uses up <b>H<sup>+</sup></b> so pH rises.</div>
+        </div>
+        <div class="pt-item" style="--pc:#005e22" data-s="1">
+          <div class="pt-h">End-point (25 <span class="nt">cm<sup>3</sup></span>): exact <span class="nt">pH</span> 7</div>
+          <div class="pt-b">All <b>H<sup>+</sup></b> and <b>OH<sup>−</sup></b> have formed <b>H<sub>2</sub>O</b> — steep jump through <b>pH 7</b> (universal indicator = <b>green</b>).</div>
+        </div>
+        <div class="pt-item" style="--pc:#5b21b6" data-s="2">
+          <div class="pt-h">Overshoot (&gt; 25 <span class="nt">cm<sup>3</sup></span>): excess <span class="nt">OH<sup>−</sup></span></div>
+          <div class="pt-b">Extra <b>NaOH</b> adds unreacted <b>OH<sup>−</sup></b> ions, shooting pH up to <b>12–13</b> (<b>purple</b>) — why farmers lime acidic soil carefully with <b>Ca(OH)<sub>2</sub></b>!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: HINGE 3 — OVERSHOOTING NEUTRALISATION (C2.31 & C2.32, SA + DA) -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: why did <span class="nt">pH</span> shoot past <span class="em">7</span>?</h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.62;height:100%">
+        <svg viewBox="0 0 420 470" style="width:100%;height:100%;display:block" role="img" aria-label="Beaker showing 25 cm3 of dilute HCl mixed with 35 cm3 of aqueous NaOH of equal concentration, with digital meter reading pH 12.8" font-family="Barlow,Arial,sans-serif">
+          <rect x="108" y="30" width="204" height="74" rx="14" fill="#1e293b" stroke="#111" stroke-width="4"/>
+          <text x="210" y="80" text-anchor="middle" font-size="38" font-weight="900" fill="#fde047">pH 12.8</text>
+          <line x1="210" y1="104" x2="210" y2="335" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+          <path d="M68 164 V392 Q68 422 98 422 H322 Q352 422 352 392 V164" fill="none" stroke="#111" stroke-width="5"/>
+          <path d="M71 228 V390 Q71 419 98 419 H322 Q349 419 349 390 V228 Z" fill="#cbd5e1" opacity=".65"/>
+          <circle cx="210" cy="340" r="14" fill="#0284c7" stroke="#111" stroke-width="3"/>
+          <text x="210" y="276" text-anchor="middle" font-size="26" font-weight="900" fill="#111">25 cm³ HCl(aq)</text>
+          <text x="210" y="310" text-anchor="middle" font-size="26" font-weight="900" fill="#111">+ 35 cm³ NaOH(aq)</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.38;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:35px">Equal-concentration solutions were mixed (<b>25 cm<sup>3</sup> HCl + 35 cm<sup>3</sup> NaOH</b>). Why is the mixture at <b>pH 12.8</b>?</div>
+        <div class="opts hinge">
+          <div class="opt correct" data-s="1"><b>A</b><span>All <b>H<sup>+</sup></b> formed <b>H<sub>2</sub>O</b> at 25 cm<sup>3</sup>, leaving <b>excess OH<sup>−</sup> ions</b> from extra NaOH</span></div>
+          <div class="opt"><b>B</b><span>The <b>Na<sup>+</sup></b> and <b>Cl<sup>−</sup></b> ions reacted to form an alkaline salt of pH 12.8</span></div>
+          <div class="opt"><b>C</b><span>Adding extra NaOH increased the <b>H<sup>+</sup></b> concentration, raising the pH</span></div>
+          <div class="opt"><b>D</b><span><b>H<sup>+</sup></b> and <b>OH<sup>−</sup></b> ions do not react until the solution is boiled dry</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ NaCl is neutral (pH 7) — pH rises above 7 only because unreacted OH⁻(aq) ions remain in excess!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: BEYOND IGCSE ENRICHMENT — ACID-ALKALI TITRATIONS -->
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2>Acid–alkali <span class="em">titrations</span></h2>
+    <div class="row" style="gap:42px;align-items:center">
+      <div class="fig" style="flex:.88">
+        <svg viewBox="0 0 560 540" style="width:100%;height:100%;max-height:580px;display:block" role="img" aria-label="Titration apparatus showing vertical burette filled with acid clamped above a conical flask of alkali with phenolphthalein on a white tile" font-family="Barlow,Arial,sans-serif">
+          <!-- Retort stand -->
+          <rect x="74" y="492" width="230" height="20" rx="6" fill="#475569" stroke="#111" stroke-width="3.5"/>
+          <rect x="96" y="34" width="16" height="458" fill="#64748b" stroke="#111" stroke-width="3"/>
+          <rect x="112" y="148" width="128" height="12" fill="#64748b" stroke="#111" stroke-width="3"/>
+          <!-- Burette -->
+          <rect x="236" y="28" width="28" height="270" fill="#fff" stroke="#111" stroke-width="3.5"/>
+          <rect x="239" y="72" width="22" height="224" fill="#fee2e2"/>
+          <!-- Meniscus & graduations -->
+          <g stroke="#111" stroke-width="2">
+            <line x1="236" y1="80" x2="250" y2="80"/><line x1="236" y1="115" x2="248" y2="115"/>
+            <line x1="236" y1="150" x2="250" y2="150"/><line x1="236" y1="185" x2="248" y2="185"/>
+            <line x1="236" y1="220" x2="250" y2="220"/><line x1="236" y1="255" x2="248" y2="255"/>
+          </g>
+          <!-- Tap -->
+          <rect x="224" y="298" width="52" height="14" rx="4" fill="#dc2626" stroke="#111" stroke-width="3"/>
+          <polygon points="243,312 257,312 253,344 247,344" fill="#fff" stroke="#111" stroke-width="3"/>
+          <circle cx="250" cy="360" r="5" fill="#dc2626"/>
+          <!-- White tile -->
+          <rect x="158" y="480" width="186" height="14" rx="4" fill="#fff" stroke="#111" stroke-width="3.5"/>
+          <!-- Conical flask -->
+          <path d="M230 356 V392 L182 472 Q176 480 188 480 H312 Q324 480 318 472 L270 392 V356" fill="#fff" stroke="#111" stroke-width="4"/>
+          <path d="M196 446 L184 470 Q180 477 190 477 H310 Q320 477 316 470 L304 446 Z" fill="#f472b6" opacity=".82"/>
+          <!-- Labels -->
+          <g font-size="25" font-weight="900" fill="#111">
+            <line x1="268" y1="98" x2="318" y2="98" stroke="#111" stroke-width="3"/>
+            <text x="326" y="94">Burette (acid)</text>
+            <text x="326" y="122" font-size="22" font-weight="700" fill="#475569">0.05 cm³ precision</text>
+
+            <line x1="294" y1="426" x2="338" y2="426" stroke="#111" stroke-width="3"/>
+            <text x="346" y="420">Conical flask</text>
+            <text x="346" y="448" font-size="22" font-weight="700" fill="#be185d">25.0 cm³ pipette</text>
+
+            <line x1="344" y1="487" x2="376" y2="487" stroke="#111" stroke-width="3"/>
+            <text x="384" y="495">White tile</text>
+          </g>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:1.12;gap:24px">
+        <div class="pt-item" style="--pc:#8e24aa">
+          <div class="pt-h">1. Volumetric pipette + single indicator</div>
+          <div class="pt-b">Measure <b>25.0 cm<sup>3</sup></b> of alkali into a <b>conical flask</b> on a <b>white tile</b> with a <b>pipette</b>, and add phenolphthalein or methyl orange (never universal indicator!).</div>
+        </div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="1">
+          <div class="pt-h">2. Rough titre, then drop-by-drop</div>
+          <div class="pt-b">Add acid from the <b>burette</b> (read bottom of meniscus at eye level), swirling the flask and going <b>drop-by-drop</b> near the sharp colour flip.</div>
+        </div>
+        <div class="pt-item" style="--pc:#005e22" data-s="2">
+          <div class="pt-h">3. Concordant titres (within 0.20 <span class="nt">cm<sup>3</sup></span>)</div>
+          <div class="pt-b">Repeat until titres are <b>concordant</b> (within <b>0.20 cm<sup>3</sup></b>) and calculate the <b>mean titre</b> using only the concordant results.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 15: PRINTABLE WORKSHEET (MAX 1 LINKCARD PER SLIDE) -->
+  <section class="ps" data-nomatch>
+    <h2>Practise: acids &amp; <span class="em">alkalis</span></h2>
+    <div style="margin:auto 0;display:flex;flex-direction:column;gap:28px">
+      <div class="pt-item" style="--pc:#005e22">
+        <div class="pt-h">Core checklist (<span class="nt">2.28–2.32</span>)</div>
+        <div class="pt-b">Classify all five <b>pH 0–14</b> bands, state indicator colours in acid vs alkali, identify <b>H<sup>+</sup>(aq)</b> and <b>OH<sup>−</sup>(aq)</b>, and write <b>H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)</b>.</div>
+      </div>
+      <a class="linkcard" href="/printables/worksheets/chemistry/2e_acids_alkalis_titrations.html" target="_blank" rel="noopener">
+        <span class="ic">🧪</span>
+        <span class="lt"><b>Printable worksheet</b><span>Chemistry 2e: Indicators, the pH scale, ions &amp; neutralisation</span><small>/printables/worksheets/chemistry/2e_acids_alkalis_titrations.html ↗</small></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- SLIDES 16–19: DIAGRAM QUESTIONS (C2.28-d1 [DA], C2.29-d1, C2.30-d1, C2.32-d1) -->
+  <section class="ps"><i class="stag da"></i><h2>Diagram question 1</h2><div data-comp="dq" data-id="C2.28-d1" data-seed="418293"></div></section>
+  <section class="ps"><h2>Diagram question 2</h2><div data-comp="dq" data-id="C2.29-d1" data-seed="729104"></div></section>
+  <section class="ps"><h2>Diagram question 3</h2><div data-comp="dq" data-id="C2.30-d1" data-seed="583920"></div></section>
+  <section class="ps"><h2>Diagram question 4</h2><div data-comp="dq" data-id="C2.32-d1" data-seed="914627"></div></section>
+
+  <!-- SLIDES 20–40: EXAM QUESTIONS & SPLIT MARK SCHEMES (C2e-01..C2e-06) -->
+  <section class="ps" data-nomatch><h2>Exam question: <span class="nt">pH</span> classification (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2e-01" data-part="a" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="nt">pH</span> classification (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2e-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam question: universal indicator (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2e-01" data-part="b" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: universal indicator (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2e-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam question: litmus (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2e-02" data-part="a" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: litmus (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2e-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: indicators (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2e-02" data-part="b" data-view="question" data-nohd="1" data-img="img/aa-phenolphthalein-pink.webp" data-alt="Conical flask with phenolphthalein turning bright pink in alkaline solution" data-cap="Phenolphthalein in alkaline solution"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: indicators (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2e-02" data-part="b" data-view="answer" data-nohd="1" data-img="img/aa-phenolphthalein-pink.webp" data-alt="Conical flask with phenolphthalein turning bright pink in alkaline solution" data-cap="Phenolphthalein in alkaline solution"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam question: ions &amp; neutralisation</h2><div data-comp="examq" data-id="C2e-03" data-view="question" data-nohd="1" data-img="img/aa-naoh-bottle.webp" data-alt="Corrosive reagent bottle of aqueous sodium hydroxide" data-cap="Aqueous alkali + dilute acid"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: acid &amp; alkali ions (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2e-03" data-part="a" data-view="answer" data-nohd="1" data-img="img/aa-naoh-bottle.webp" data-alt="Corrosive reagent bottle of aqueous sodium hydroxide" data-cap="Aqueous alkali + dilute acid"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: neutralisation (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2e-03" data-part="b" data-view="answer" data-nohd="1" data-img="img/aa-naoh-bottle.webp" data-alt="Corrosive reagent bottle of aqueous sodium hydroxide" data-cap="Aqueous alkali + dilute acid"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam question: monitoring <span class="nt">pH</span></h2><div data-comp="examq" data-id="C2e-04" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: indicator colours (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2e-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: excess <span class="nt">NaOH</span> (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2e-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam question: acidic farmland soil</h2><div data-comp="examq" data-id="C2e-05" data-view="question" data-nohd="1" data-img="img/aa-universal-beakers.webp" data-alt="Seven glass beakers showing universal indicator colours across the pH scale" data-cap="Universal indicator across pH 0–14"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: filtering soil (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2e-05" data-part="a" data-view="answer" data-nohd="1" data-img="img/aa-universal-beakers.webp" data-alt="Seven glass beakers showing universal indicator colours across the pH scale" data-cap="Universal indicator across pH 0–14"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: liming soil (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2e-05" data-part="b" data-view="answer" data-nohd="1" data-img="img/aa-universal-beakers.webp" data-alt="Seven glass beakers showing universal indicator colours across the pH scale" data-cap="Universal indicator across pH 0–14"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam question: red litmus test (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2e-06" data-part="a" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: red litmus test (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2e-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: end-point (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2e-06" data-part="b" data-view="question" data-nohd="1" data-img="img/aa-methyl-orange-tones.webp" data-alt="Four beakers showing methyl orange changing from red in acid to yellow in alkali" data-cap="Methyl orange: red (acid) → yellow (alkali)" data-fit="contain" data-bg="#ffffff"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: end-point (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2e-06" data-part="b" data-view="answer" data-nohd="1" data-img="img/aa-methyl-orange-tones.webp" data-alt="Four beakers showing methyl orange changing from red in acid to yellow in alkali" data-cap="Methyl orange: red (acid) → yellow (alkali)" data-fit="contain" data-bg="#ffffff"></div></section>
+
+  <section class="ps" data-auto="quiz"></section>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/chem.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/lesson.js"></script>
+</body>
+</html>
