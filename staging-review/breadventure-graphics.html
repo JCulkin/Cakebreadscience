@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Breadventure Land · Expansion Blueprint (Round 6) · Staging</title>
+<title>Breadventure Land · Expansion Blueprint (Round 7) · Staging</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,8 +175,8 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 <header>
   <div class="head-in">
     <div>
-      <div class="kick">Breadventure Land · Round 6 Blueprint · 10× Seamless 2.5D Hex Continent</div>
-      <h1>The Full 10× Continent, <span>All 4 Leaders &amp; Halls Locked</span></h1>
+      <div class="kick">Breadventure Land · Round 7 Blueprint · Untouched Act 1 Island + 3-Science Balance Pass</div>
+      <h1>Cakeland Island in the 10× Continent &amp; <span>Bio/Chem Balance Pass</span></h1>
     </div>
     <div class="head-links">
       <a class="pill" href="/staging-review/#showcases">← Staging Review Hub</a>
@@ -210,15 +210,15 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 
 <main class="wrap">
   <div class="intro-bar">
-    <h2>Round 6: Full 54×34 Seamless 2.5D Hex Continent (~10× Bigger · Zero Bridge Spam!) &amp; All 4 Factions Complete</h2>
-    <p>Locked in <b>Sir Isaac Pip</b> (Apple-Headed Knight!) as Newtonians Leader, <b>V3b Brick Labhouse &amp; Twin Cylinder Turrets</b> as Periodic League Hall (all 4 leaders &amp; all 4 grand guildhalls are now locked!), <b>Passive-Aggressive Thermometer</b>, <b>4 funny gear items</b>, and <b>2 side quests</b>; dropped the "cooling vent / Spillage 2" plot while keeping the mysterious <b>Leak in Lab City</b>; and built the <b>full, continuous, zoomable 54×34 2.5D hex continent (~10× the Heartland!)</b> with all 13 zones stitched seamlessly together by land, mountains, canyons &amp; cliffs — jump straight to <b>Section 6</b> to explore it!</p>
+    <h2>Round 7: Live Act 1 Untouched (Cakeland Island in the Great Lake), <i>The Syllabus</i> Locked &amp; Bio/Chem Balance Pass</h2>
+    <p><b>Zero changes to live Act 1 / Chapter 2:</b> Cakeland Island sits untouched inside the Great Inland Lake and connects post-Crumbmaw via its two existing locked exits in <code>bland.js</code> — <b>(0,4) The Broken Bridge</b> (west → Lab City) &amp; <b>(18,7) The Ancient Gate</b> (east → Shallows/Clockfields)! Locked in <b>The Syllabus</b>, <b>The Cobblestone Leak</b> (bubbling up from the late-game Buried First Lab), <b>6 new mobs</b>, <b>5 new local NPCs</b>, <b>Roaming NPCs</b>, <b>Weekly Zero-Admin Noticeboard</b>, <b>Roadside Oddities</b>, <b>14 Sticky Notes</b>, and <b>5 Future Expansion Hooks</b> — plus a full <b>Biology &amp; Chemistry balance pass</b> (new bosses, NPCs, familiars, gear, quests &amp; 3 fresh Jungle pitches) and your remaining fence-sitters ready to vote on!</p>
     <div class="filter-row" id="statusFilter">
       <strong style="font-size:12.5px;text-transform:uppercase;letter-spacing:.6px">Filter:</strong>
       <button type="button" class="fbtn on" data-f="all">Show All</button>
       <button type="button" class="fbtn" data-f="live"><span class="st live">✓ Already in Game</span></button>
       <button type="button" class="fbtn" data-f="liked"><span class="st liked">★ Locked In</span></button>
-      <button type="button" class="fbtn" data-f="maybe"><span class="st maybe">? Maybe / Tweaking</span></button>
-      <button type="button" class="fbtn" data-f="new"><span class="st new">💡 Brand-New (Round 6)</span></button>
+      <button type="button" class="fbtn" data-f="maybe"><span class="st maybe">? Maybe / Fence-Sitters</span></button>
+      <button type="button" class="fbtn" data-f="new"><span class="st new">💡 Brand-New (Round 7)</span></button>
     </div>
   </div>
 
@@ -252,8 +252,11 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     <div class="subh">3A · <span>✓ Currently Live Bosses (Reference)</span></div>
     <div class="grid compact" id="liveMonsterGrid" style="margin-bottom:14px"></div>
 
-    <div class="subh">3B · <span>★ All 15 Locked-In Expansion Bosses &amp; Mobs</span></div>
+    <div class="subh">3B · <span>★ All 21 Locked-In Expansion Bosses &amp; Mobs (Including 6 Round-7 Locks!)</span></div>
     <div class="grid" id="lockedMonsterGrid" style="margin-bottom:14px"></div>
+
+    <div class="subh">3C · <span>💡 Brand-New Zone Bosses &amp; Bio/Chem Balance Mobs (8 To Vote On!)</span></div>
+    <div class="grid" id="newMonsterGrid" style="margin-bottom:14px"></div>
     <div class="sec-note"><label for="note-monsters">Monster notes:</label><input id="note-monsters" data-note="Monsters & Bosses" placeholder="Any monster tweaks or new ideas..."></div>
   </section>
 
@@ -325,7 +328,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       </div>
     </div>
 
-    <div class="subh">6B · <span>Zone Roster, Crammer's HQ Name Picker &amp; Funnier Jungle Pitch</span></div>
+    <div class="subh">6B · <span>Zone Roster, 3 Fresh Jungle Pitches, New Chem Reef &amp; Oil-Fields Fence-Sitter</span></div>
     <div class="grid" id="newZoneGrid"></div>
     <div class="sec-note"><label for="note-zones">Full Map &amp; Zone notes:</label><input id="note-zones" data-note="Zones & Full Map" placeholder="How does the 10× seamless continent feel? Any regions to shift or resize?"></div>
   </section>
@@ -478,12 +481,17 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     pet_dragonling:['..K..........K..','.KrK..KKKK..KrK.','KlrrKKRRRRKKrrlK','KlRRKRWWRWWRRRlK','.KKKRWKRRKWRKKK.','...KRRRRRRRRK...','...KRYYYYYYRK...','....KYYYYYYK....','....KRK..KRK....','....KKK..KKK....'],
     pet_petri:['................','....KKKKKKKK....','..KKcCCCCCCcKK..','.KcCCGGGGGGCCcK.','KcCGGLLLLLLGGCcK','KcCGLKGGGGKGLCcK','KcCGGGGKKGGGGCcK','.KcCCGGGGGGCCcK.','..KKcCCCCCCcKK..','....KKKKKKKK....','................','................'],
     pet_kg:['.....KKKKKK.....','....KSSSSSSK....','.....KSSSSK.....','...KKKKKKKKKK...','..KSSSSSSSSSSK..','..KSSWWSSWWSSK..','..KSSWKSSKWSSK..','..KSSSSSSSSSSK..','..KSSKKKKKKSSK..','..KSSSSSSSSSSK..','...KKKKKKKKKK...','................'],
-    pet_litmus:['....KKKKKKKK....','....KccccccK....','...KcWWWWWWcK...','..KcRRRRRRRRcK..','..KcPPWPPWPPcK..','..KcPPKPPKPPcK..','..KcbbbbbbbbcK..','..KcbbbbbbbbcK..','...KKKKKKKKKK...','................','................','................']
+    pet_litmus:['....KKKKKKKK....','....KccccccK....','...KcWWWWWWcK...','..KcRRRRRRRRcK..','..KcPPWPPWPPcK..','..KcPPKPPKPPcK..','..KcbbbbbbbbcK..','..KcbbbbbbbbcK..','...KKKKKKKKKK...','................','................','................'],
+    pet_potassium:['..KK........KK..','.KOOOKKKKKKOOOK.','.KOOKSSSSSSKOOK.','.KOOKSWSSWSKOOK.','.KOOOKSKKSKOOOK.','..KKKSSSSSSKKK..','....KSSKKSSK....','....KSSSSSSK....','.....KKKKKK.....','...C........C...','................','................'],
+    pet_saltcrystal:['......KKKK......','....KKWWWWKK....','...KWWccccWWK...','..KWccWWWWccWK..','..KWcWKWWKWcWK..','..KWccWWWWccWK..','..KWWccKKccWWK..','...KWWccccWWK...','....KKWWWWKK....','......KKKK......','................','................'],
+    pet_pendulum:['...KKKKKKKKKK...','...KBBBBBBBBK...','...KKKKKKKKKK...','.......KK.......','.......KK.......','......KJJk......','.....KJYYJK.....','....KJYWWYJK....','....KJYKKYJK....','.....KJYYJK.....','......KKKK......','................'],
+    sc_alkali:['...C....C.......','....KKKK....C...','..KKWWWWKK......','.KWWPVVVWWK.....','KWWVVWWVVWWK....','KbbVVVVVVbbK....','KbbbbbbbbbbK....','.KKKKKKKKKK.....','................','................','................','................'],
+    sc_exphook:['...KKKKKKKKKK...','..KPPPPPPPPPPK..','.KPPVVVVVVVVPPK.','.KPPVYYYYYYVPPK.','.KPPVYKKKKYVPPK.','.KPPVYKYYKYVPPK.','.KPPVYKKKKYVPPK.','.KPPVYYYYYYVPPK.','..KKKKKKKKKKKK..','................','................','................']
   };
 
   /* ==================== FEEDBACK STORE ==================== */
-  const STORE_KEY = 'cbs.bv.expansion.r6.v1';
-  let fb = { votes: {}, roteZoneName: '', notes: {}, cnotes: {} };
+  const STORE_KEY = 'cbs.bv.expansion.r7.v1';
+  let fb = { votes: {}, notes: {}, cnotes: {} };
   try { fb = Object.assign(fb, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch (e) {}
   const saveFb = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(fb)); } catch (e) {} };
 
@@ -494,20 +502,22 @@ header a.pill:hover{border-color:#facc15;color:#fff}
   const cardCls = s => s === 'liked' ? 'card hl-liked' : s === 'live' ? 'card hl-live' : s === 'maybe' ? 'card hl-maybe' : 'card hl-new';
   const voteHtml = (id, title) => `<div class="cvote" data-id="${id}" data-title="${title.replace(/"/g, '&quot;')}"></div>`;
 
-  /* ==================== 1. STORY ==================== */
+  /* ==================== 1. STORY & WORLD-ALIVE SYSTEMS ==================== */
   const STORIES = [
+    { id:'ST-ACT1', status:'live', title:'Untouched Act 1 & Ch. 2: Live Cakeland Island (Great Inland Lake)', desc:'Zero changes to anything before Crumbmaw! Your existing 20×13 island sits untouched inside the Great Inland Lake. Once Professor Cake is freed & Crumbmaw\'s arc triggers, your two existing locked exits in bland.js — (0,4) The Broken Bridge (west → Lab City) & (18,7) The Ancient Gate (east → Shallows/Clockfields) — open onto the 10× mainland!' },
     { id:'ST-01', status:'liked', title:'Backstory: The Great Spillage', desc:'1,000 years ago, the First Lab spilled across the continent — waking up everyday lab objects over ancient laboratory ruins.' },
-    { id:'ST-HUB', status:'liked', title:'Lab City (Locked ★) — Secretly Built Over the First Lab!', desc:'1 zone north of the Heartland: all 4 Factions have Chapter Houses right beside the Mall so every guild is equally easy to start. SECRET TWIST: nobody knows Lab City sits directly on top of the buried First Lab until Act 2/3!' },
-    { id:'ST-LEAK', status:'new', title:'The Mysterious Leak in Lab City (Replaces Spillage 2!)', desc:'Per your note (dropped "second spillage" & "cooling vent"): a strange glowing chemical-and-spore leak bubbles up through the cobblestones in Lab City Square — investigating it with the guilds is the clue that slowly reveals the buried First Lab underneath!' },
+    { id:'ST-HUB', status:'liked', title:'Lab City (Locked ★) — Secretly Built Over the First Lab!', desc:'Just across the western shore from (0,4) The Broken Bridge: all 4 Factions have Chapter Houses right beside the Mall so every guild is equally easy to start. SECRET TWIST: nobody knows Lab City sits directly on top of the buried First Lab until late in the campaign!' },
+    { id:'ST-LEAK', status:'liked', title:'The Cobblestone Leak → Late-Game Buried First Lab (Locked ★)', desc:'Bubbling UP from the buried First Lab directly underneath Lab City Square! Investigating it across the outer guilds is the clue trail that finally unlocks the late-game subterranean First Lab dungeon (staffed by M.A.R.V.-42, Half-Finished Lab Reports & Unattended Bunsens).' },
     { id:'CM-COMB', status:'liked', title:'Crumbmaw Arc (C1 + C6): Overprotective Guard Dog & Living Lid',
       imgs: () => [BV_STUDIO.resolve('boss', 'crumbmaw_combined')[0]],
-      desc:'Cleanly trimmed per your note (no cooling vent!): Crumbmaw was baked in the First Lab as an overprotective guardian (C1) who sits over the main Spillage seal to keep it safely plugged (C6) — and snatched Professor Cake to protect him from Lord Rote and help repair the ancient seal!' },
+      desc:'Crumbmaw stays right at (7,0) on Cakeland Island! Baked in the First Lab as an overprotective guardian (C1) who sits over the ancient Spillage seal like a living lid (C6) — and snatched Professor Cake to protect him from Lord Rote and help repair the seal!' },
     { id:'ST-02', status:'liked', title:'The Newtonians Grand Task: The Stolen Units (+ Missing 3 cm)', desc:'Someone stole the base units (kg, m, s, N, V) AND took a 3 cm bite out of the Standard Metre — gravity glitches and clocks drift until you recover them.' },
-    { id:'ST-03', status:'liked', title:'The Periodic League Grand Task: Investigating the Spillage', desc:'Trace what actually spilled 1,000 years ago across Copper Sulphate Shallows & Sublimation Crags, clean up the anhydrous crust, and find out who triggered it.' },
+    { id:'ST-03', status:'liked', title:'The Periodic League Grand Task: Investigating the Spillage', desc:'Trace what actually spilled 1,000 years ago across Copper Sulphate Shallows, Reactivity Reef & Sublimation Crags — discovering it erupted UP from beneath Lab City!' },
     { id:'BIO-GT2', status:'liked', title:'Compost Guild Grand Task A: The Great Decomposer Strike (Locked ★)', desc:'Fungi and decomposers stop breaking down dead leaves after a chemical leak — the forest begins piling sky-high in unrotted autumn foliage!' },
-    { id:'BIO-GT3', status:'liked', title:'Compost Guild Grand Task B: The Dormant Seed Vault (Locked ★)', desc:'Granny Mycelia reveals a sealed First-Lab seed vault beneath the Fungal Woods that can re-green Crammer\'s HQ via germination, osmosis & photosynthesis trials.' },
+    { id:'BIO-GT3', status:'liked', title:'Compost Guild Grand Task B: The Dormant Seed Vault (Locked ★)', desc:'Granny Mycelia reveals a sealed First-Lab seed vault beneath Deep Fungal Woods that can re-green The Syllabus via germination, osmosis & photosynthesis trials.' },
     { id:'ST-05', status:'liked', title:'Main Threads: Overdue Since the Spillage & Feed the Starter', desc:'Settle the 1,000-year overdue First Lab Safety Manual with the Librarian, and feed the solemn Forgotten Sourdough Starter to unlock its ancient memories.' },
-    { id:'ST-OIL', status:'maybe', title:'Lore Link: The Cracking Oil-Fields (Ancient Buried Plankton)', desc:'Granny Mycelia reveals the Oil-Fields south of the Shallows are millions-of-years-old buried plankton — linking Biology (ancient biomass) & Chemistry (fractional distillation + cracking, C4b)!' }
+    { id:'SYS-ALIVE', status:'liked', title:'World-Alive Systems (All Locked ★ — Zero Ongoing Teacher Admin!)', desc:'(1) Roaming NPCs: Kevin the Last Electron, Lost Examiner & quest characters literally patrol deterministic hex routes! (2) Weekly Noticeboard: pre-written pool of ~40 errands rotated automatically by hash(week). (3) Roadside Oddities: funny 1-click road encounters. (4) 14 First-Lab Sticky Notes hidden 1 per zone. (5) Continent-Wide Daily Weather. (6) 5 Locked Future Expansion Hooks!' },
+    { id:'ST-OIL', status:'maybe', title:'Fence-Sitter: The Cracking Oil-Fields (Ancient Buried Plankton)', desc:'Granny Mycelia reveals the Oil-Fields south of the Shallows are millions-of-years-old buried plankton — linking Bio & Chem (C4b) and home to your locked Fractional Sloth!' }
   ];
   $('storyGrid').innerHTML = STORIES.map(s => `
     <div class="${cardCls(s.status)}" data-status="${s.status}">
@@ -550,7 +560,14 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     { id:'GN-07', status:'liked', sci:'phys', studio:'phys_tock', name:'Tock the Horologist (Brass Automaton · Locked ★)', role:'The Newtonians · Clockfields Scout', desc:'Riveted brass automaton with a wind-up key on his head and ticking gears visible behind his chest glass!' },
     { id:'GN-08', status:'liked', sci:'new', studio:'rote_margin', name:'Proctor Margin (Ruled-Paper Golem · Locked ★)', role:'The Crammer\'s Guild · Deputy', desc:'Beige-cardigan ruled-notebook-paper golem with pale-blue lines, pink margin stripe & clipboard!' },
     { id:'GN-06', status:'liked', sci:'phys', studio:'phys_mira', multi:true, name:'Prism-Maker Mira (V1 Locked + Crystal-Glass V2 Alt)', role:'The Newtonians · Optics Artisan', desc:'Compare your locked V1 Mira alongside the translucent crystal-glass Prism-Born V2!' },
-    { id:'GN-05R5', status:'liked', sci:'phys', studio:'phys_leaders', name:'Sir Isaac Pip (Apple-Headed Knight · Locked ★)', role:'The Newtonians · Leader ★', desc:'Your pick! Dignified silver-armoured knight whose head is a crisp red orchard apple floating 3 cm above his collar.' }
+    { id:'GN-05R5', status:'liked', sci:'phys', studio:'phys_leaders', name:'Sir Isaac Pip (Apple-Headed Knight · Locked ★)', role:'The Newtonians · Leader ★', desc:'Your pick! Dignified silver-armoured knight whose head is a crisp red orchard apple floating 3 cm above his collar.' },
+    { id:'LN-01', status:'liked', sci:'new', studio:'marv42', name:'M.A.R.V.-42 (Buried First Lab · Locked ★)', role:'First Lab Reception Terminal', desc:'Hitchhiker\'s vibe: depressed, overly polite 1,000-year-old brass terminal who insists you sign the visitor\'s book before saving the continent.' },
+    { id:'LN-02', status:'liked', sci:'bio', studio:'tide_sal', name:'Tide-Watcher Sal (Osmosis Fjord · Locked ★)', role:'Bio Local · Pickled Hermit', desc:'Pickled-cucumber lighthouse hermit who speaks exclusively in concentration metaphors ("You look a bit dilute today, kid").' },
+    { id:'LN-03', status:'liked', sci:'phys', studio:'magnet_bernie', name:'Scrap-Magnet Bernie (Magnetic Badlands · Locked ★)', role:'Phys Local · Scavenger', desc:'Friendly tin-plated scavenger permanently stuck sideways to a basalt cliff because he refused to drop a really nice spanner.' },
+    { id:'LN-04', status:'liked', sci:'phys', studio:'hark_toad', name:'Hark the Unheard (Echo Canyons · Locked ★)', role:'Phys Local · Sandstone Toad', desc:'Tiny acoustic toad who whispers profound secrets that bounce off the canyon walls and come back as terrible puns.' },
+    { id:'LN-06', status:'liked', sci:'new', studio:'lost_examiner', name:'The Lost Examiner (ROAMING · Locked ★)', role:'The Syllabus · Lost Scout', desc:'Literally roams the Sublimation Crags! Took a wrong turn 3 years ago and refuses to ask for directions because "maps weren\'t on the specification."' },
+    { id:'LN-C1', status:'new', sci:'chem', studio:'skipper_mendel', name:'NEW Chem: Skipper Mendeleev-ish', role:'Chem Local · Reef Angler', desc:'Salt-crusted angler in the Reactivity Reef who insists there are "still three missing lures in his tackle box" and predicts their properties before catching them (C1d).' },
+    { id:'LN-C2', status:'new', sci:'chem', studio:'distilla_chem', name:'NEW Chem: Distilla the Barista-Alchemist', role:'Chem Local · Fractional Café', desc:'Runs a towering fractional-distillation coffee rig in the Shallows/Oil-Fields that separates espressos strictly by boiling point (C4b).' }
   ];
   $('npcGuildGrid').innerHTML = NPC_GUILDS.map(n => {
     const vers = BV_STUDIO.resolve('npc', n.studio);
@@ -590,6 +607,12 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     { id:'NM-23', status:'liked', studio:'new_longworm', tag:'Phys P3b · Locked ★', name:'The Longitudinal Worm', desc:'Bunches into compressions and stretches into rarefactions — deeply offended if asked to wiggle sideways.' },
     { id:'NM-24', status:'liked', studio:'new_amoeba', tag:'Bio B2a · Locked ★', name:'The Over-Qualified Amoeba', desc:'Literally one single cell, yet wears a tiny graduation cap and insists on doing every life process itself.' },
     { id:'NM-25', status:'liked', studio:'new_thermo', tag:'Phys/Chem · Locked ★', name:'The Passive-Aggressive Thermometer', desc:'Clicks its tongue and mutters "well, it feels like 19 °C to ME" every time you try to read the scale.' },
+    { id:'M7-01', status:'liked', studio:'mob_invigilator', tag:'The Syllabus · Locked ★', name:'The Silent Invigilator', desc:'Creaks one single wooden floorboard behind you whenever you hesitate on an answer.' },
+    { id:'M7-02', status:'liked', studio:'mob_highlighted', tag:'The Syllabus · Locked ★', name:'The Rogue Highlighted Paragraph', desc:'A neon-yellow floating block of text where EVERY word has been highlighted, making it completely unreadable.' },
+    { id:'M7-04', status:'liked', studio:'mob_raisin', tag:'Osmosis Fjord · Bio B2d · Locked ★', name:'The Plasmolysed Raisin', desc:'Formerly proud grape now shrivelled with existential dread; desperately tries to steal your drinking water.' },
+    { id:'M7-08', status:'liked', studio:'mob_labreport', tag:'Buried First Lab · Locked ★', name:'The Half-Finished Lab Report', desc:'Shambling 1,000-year-old damp paper stack missing its conclusion, begging you to "just write human error and let me rest."' },
+    { id:'M7-09', status:'liked', studio:'mob_bunsen', tag:'Buried First Lab · Chem · Locked ★', name:'The Unattended Bunsen', desc:'Left on the yellow safety flame for a millennium; deeply lonely and delighted to see visitors.' },
+    { id:'M7-10', status:'liked', studio:'mob_sloth', tag:'Oil-Fields · Chem C4b · Locked ★', name:'The Fractional Sloth', desc:'Viscous, sleepy long-chain hydrocarbon creature that only speeds up when you "crack" it into shorter alkenes.' },
     { id:'MON-04', status:'maybe', studio:'damping_dave', tag:'Clockfields Mob', name:'Damping Dave', desc:'Soggy mattress-monster who absorbs momentum and slows every strike.' }
   ];
   $('lockedMonsterGrid').innerHTML = LOCKED_MONSTERS.map(m => {
@@ -601,12 +624,31 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     </div>`;
   }).join('');
 
+  const NEW_MONSTERS = [
+    { id:'ZB-BIO1', status:'new', studio:'boss_decomposer', tag:'NEW Bio Boss · Fungal Woods (B4b)', name:'The Chief Decomposer (Union Rep)', desc:'Towering shelf-fungus in a high-vis waistcoat waving a clipboard — refuses to rot a single leaf until soil pH & temp are "within contract!"' },
+    { id:'ZB-BIO2', status:'new', studio:'boss_turgid', tag:'NEW Bio Boss · Osmosis Fjord (B2d)', name:'The Turgid King', desc:'Dangerously over-inflated water-balloon crab in pure freshwater — shift the fjord to concentrated brine so he plasmolyses down to fightable size!' },
+    { id:'ZB-BIO3', status:'new', studio:'boss_banyan', tag:'NEW Bio Boss · Jungle Zone (B2f)', name:'Grandpa Banyan, Hoarder of Lux', desc:'Smug ancient canopy tree hoarding 99% of the sunlight with giant solar-panel leaves — beat him by manipulating limiting factors!' },
+    { id:'ZB-CHM1', status:'new', studio:'boss_halides', tag:'NEW Chem Boss · Reactivity Reef (C2b)', name:'The Halide Bullies (Chlorine & Bromine)', desc:'A pair of aggressive Group 7 thugs who shove weaker halides straight out of their own compounds just to prove a point.' },
+    { id:'ZM-CHM2', status:'new', studio:'mob_kettle', tag:'NEW Chem Mob · Shallows / Lab (C3b)', name:'The Exothermic Kettle', desc:'Boils itself out of sheer indignation, warming the entire hex and whistling sarcastically whenever you miss a question.' },
+    { id:'ZB-PHY1', status:'new', studio:'boss_fridgemag', tag:'NEW Phys Boss · Magnetic Badlands (P6b)', name:'Baron Von Fridge-Magnet', desc:'Pompous iron knight plastered in 400 souvenir magnets from places he\'s never visited; flips his N/S polarity every 2 turns!' },
+    { id:'ZB-PHY2', status:'new', studio:'boss_reverb', tag:'NEW Phys Boss · Echo Canyons (P3d)', name:'The Infinite Reverb', desc:'Disembodied stone amphitheatre mouth that echoes your own attacks back at you 1 turn later unless damped with soft materials.' },
+    { id:'ZB-SYL1', status:'new', studio:'boss_timer90', tag:'NEW Syllabus Boss · Exam Hall', name:'The 90-Minute Invigilator', desc:'Giant walking digital exam clock with brass spectacles that glides silently down the aisles, shushing spells and docking marks for not showing working.' }
+  ];
+  $('newMonsterGrid').innerHTML = NEW_MONSTERS.map(m => {
+    const vers = BV_STUDIO.resolve('boss', m.studio);
+    return `<div class="${cardCls(m.status)}" data-status="${m.status}">
+      <div class="card-top">${stPill(m.status)}<span class="meta">${m.tag}</span></div>
+      <div class="px-multi">${vers.map(v => `<div class="px-ver sq"><img class="px bob" src="${v.src}" alt="${m.name}" data-zoom="${m.name} (${v.label})"><span>${v.label}</span></div>`).join('')}</div>
+      <h3>${m.name}</h3><p>${m.desc}</p>${voteHtml(m.id, 'NEW Monster/Boss: ' + m.name)}
+    </div>`;
+  }).join('');
+
   /* ==================== 4. FACTIONS & REDESIGNED HALLS ==================== */
   const FACTIONS = [
     { badge:'bio', name:'The Compost Guild', lead:'Leader: Granny Mycelia · Cast: Bramble, Dr. Moss', desc:'Chapter House in the Town Hub · Grand Guildhall in Deep Fungal Woods (West).' },
     { badge:'chem', name:'The Periodic League', lead:'Leader: Baron Von Beaker · Cast: Chroma, Salty Pete', desc:'Chapter House in the Town Hub · Grand Guildhall bordering Copper Sulphate Shallows (South-West).' },
     { badge:'phys', name:'The Newtonians', lead:'Leader: Sir Isaac Pip (Locked ★) · Cast: Kevin, Mira, Tock', desc:'Chapter House in Lab City · Grand Rainbow Guildhall in Prism Peaks / Clockfields (East).' },
-    { badge:'new', name:'The Crammer\'s Guild', lead:'Leader: Lord Rote · Cast: Proctor Margin', desc:'Suspiciously tidy Recruitment Office in the Town Hub · Grand Examination Hall in The Grey Marches (North).' }
+    { badge:'new', name:'The Crammer\'s Guild', lead:'Leader: Lord Rote · Cast: Proctor Margin, Lost Examiner', desc:'Suspiciously tidy Recruitment Office in Lab City · Grand Examination Hall in The Syllabus (North — Locked ★).' }
   ];
   $('factionGrid').innerHTML = FACTIONS.map(f => `
     <div class="card hl-liked" data-status="liked">
@@ -656,8 +698,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
   ];
   $('classGrid').innerHTML = CLASSES.map(c => `<div class="${cardCls(c.status)}" data-status="${c.status}"><div class="card-top"><span class="st ${c.sci}">${c.sci.toUpperCase()}</span>${stPill(c.status)}</div><div class="stage soft" style="min-height:76px"><img class="px" src="${renderGrid(SPRITES[c.sp], c.sp)}" width="56" height="56" alt="${c.name}"></div><h3>${c.name}</h3><p>${c.desc}</p>${voteHtml(c.id, 'Class: ' + c.name)}</div>`).join('');
 
-  /* ==================== 6. FULL 10× SEAMLESS 54×34 CONTINENT MAP (ZERO BRIDGE SPAM!) ==================== */
-  const ROTE_ZONE_NAMES = ['The Ruled Margins', 'The Beige Expanse', 'Form 4B-North', 'The Quiet Quadrant', 'The Blank Syllabus', 'The Marginlands'];
+  /* ==================== 6. FULL 10× SEAMLESS 54×34 CONTINENT MAP (UNTOUCHED CAKELAND ISLAND IN GREAT INLAND LAKE!) ==================== */
   const CCOLS = 54, CROWS = 34, HR = 20, HW3 = Math.sqrt(3) * HR;
   const hPos = (c, r) => [HW3 * (c + 0.5 * (r & 1)) + 34, HR * 1.5 * r + 32];
   const hCorner = (x, y, i, rr = HR) => { const a = Math.PI / 180 * (60 * i - 30); return [x + rr * Math.cos(a), y + rr * Math.sin(a)]; };
@@ -666,114 +707,125 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 
   let mapWx = 'rain', showHeartBox = true, mapZoom = 'fit';
 
-  /* Organic 54×34 continent shape (~1,500+ land hexes = ~10× the live Heartland!) */
+  /* Organic 54×34 continent shape (~1,500+ land hexes = ~10× the live Cakeland Island!) */
   function biomeAt(c, r) {
     const nx = (c - 26.5) / 25.5, ny = (r - 16.5) / 15.8;
     const coastNoise = (hash(Math.floor(c / 2), Math.floor(r / 2), 11) - 0.5) * 0.19 + Math.sin(c * 0.28) * 0.06 + Math.cos(r * 0.35) * 0.05;
     if (nx * nx + ny * ny + coastNoise > 1.04) return 'sea';
     if (r < 1 || r > 32 || c < 1 || c > 52) return 'sea';
-    const jx = c + (hash(c, r, 3) - 0.5) * 1.6, jy = r + (hash(c, r, 5) - 0.5) * 1.4;
 
-    /* Single natural River Tangent ONLY inside the Heartland (with its 2 classic bridges!) */
-    if (r >= 21 && r <= 31 && Math.abs(c - (25 + Math.round(Math.sin((r - 21) * 0.45) * 1.3))) === 0) {
-      return (r === 24 || r === 28) ? 'bridge' : 'river';
+    /* UNTOUCHED LIVE CAKELAND ISLAND sitting inside the Great Inland Lake! */
+    const lx = (c - 26) / 6.2, ly = (r - 25.5) / 4.8;
+    const inIsland = (lx * lx + ly * ly) <= 0.72;
+    const inLakeRing = !inIsland && (lx * lx + ly * ly) <= 1.24;
+    if (inLakeRing) {
+      // ONLY the 2 existing bland.js expansion exits cross the Great Inland Lake!
+      if (r === 25 && c >= 19 && c <= 21) return 'bridge'; // (0,4) The Broken Bridge (west -> Lab City!)
+      if (r === 26 && c >= 31 && c <= 33) return 'gate_path'; // (18,7) The Ancient Gate (east -> Shallows!)
+      return 'lake';
     }
-    /* Natural mountain range borders (zero sea-island bridges!) */
-    if (r === 6 && c >= 15 && c <= 38 && !(c >= 25 && c <= 27)) return 'mtn'; // Crammer's Northern Wall (Obsidian Pass at c=25..27)
-    if (r === 12 && c >= 33 && c <= 46 && !(c >= 38 && c <= 39)) return 'mtn'; // Granite Ridge between Clockfields & Static Hills
+    if (inIsland) {
+      if (Math.abs(c - 26) === 0 && r >= 22 && r <= 29) return (r === 24 || r === 27) ? 'bridge' : 'river';
+      return 'heart';
+    }
+
+    const jx = c + (hash(c, r, 3) - 0.5) * 1.6, jy = r + (hash(c, r, 5) - 0.5) * 1.4;
+    /* Natural mountain range borders */
+    if (r === 6 && c >= 15 && c <= 38 && !(c >= 25 && c <= 27)) return 'mtn'; // Northern Wall into The Syllabus (Obsidian Pass)
+    if (r === 12 && c >= 33 && c <= 46 && !(c >= 38 && c <= 39)) return 'mtn'; // Granite Ridge
     if (c === 44 && r >= 20 && r <= 25 && r !== 22) return 'mtn'; // Prism Peaks Switchback Ridge
     if (r === 26 && c >= 42 && c <= 50 && c !== 45) return 'cliff'; // Echo Canyon Rim
 
     if (jy <= 6.2 && jx >= 14 && jx <= 39) return 'crammer';
     if (jy <= 12.2 && jx >= 12 && jx <= 30) return 'sublimation';
     if (jy <= 12.5 && jx > 30) return jx >= 39 ? 'orchard' : 'static';
-    if (jy >= 12.5 && jy <= 20.5 && jx >= 22 && jx <= 32.5) return 'labcity';
-    if (jy >= 20.5 && jx >= 18.5 && jx <= 33) return 'heart';
+    if (jy >= 12.5 && jy <= 20.5 && jx >= 21 && jx <= 32.5) return 'labcity';
     if (jy < 20.5 && jx < 12.5) return 'jungle';
-    if (jy < 20.5 && jx < 22) return 'fungal';
-    if (jy >= 20.5 && jx < 18.5) return 'osmosis';
+    if (jy < 20.5 && jx < 21) return 'fungal';
+    if (jy >= 20.5 && jx < 20) return 'osmosis';
     if (jy >= 12.5 && jy <= 19.8 && jx > 32.5 && jx <= 44.5) return 'clock';
     if (jy >= 11 && jy <= 19.8 && jx > 44.5) return 'magnetic';
-    if (jy >= 19.8 && jy <= 26.2 && jx > 33 && jx <= 43.8) return 'shallows';
+    if (jy >= 19.8 && jy <= 25.8 && jx > 32.5 && jx <= 43.8) return 'shallows';
     if (jy >= 19.8 && jy <= 25.8 && jx > 43.8) return 'prism';
-    if (jy > 26.2 && jx > 33 && jx <= 41.2) return 'oil';
-    if (jy > 25.8 && jx > 41.2) return 'echo';
-    return 'heart';
+    if (jy > 25.8 && jx > 31 && jx <= 38.5) return 'oil';
+    if (jy > 25.8 && jx > 38.5 && jx <= 43.5) return 'reef';
+    if (jy > 25.8 && jx > 43.5) return 'echo';
+    return 'labcity';
   }
 
   const BIOME_PAL = () => ({
     heart: '#7ec850', labcity: '#e7dfd1', fungal: '#2e7d32', jungle: '#4ade80', osmosis: '#14b8a6',
     sublimation: '#dbeafe', crammer: '#e2e8f0', static: '#c4b5fd', orchard: '#86efac',
     clock: '#eab308', magnetic: '#a87654', shallows: mapWx === 'rain' ? '#0ea5e9' : '#f1f5f9',
-    prism: '#a78bfa', oil: '#475569', echo: '#d97706', mtn: '#64748b', cliff: '#9a3412',
-    river: '#38bdf8', bridge: '#b45309'
+    prism: '#a78bfa', oil: '#475569', reef: '#38bdf8', echo: '#d97706', mtn: '#64748b', cliff: '#9a3412',
+    river: '#38bdf8', lake: '#1d4ed8', bridge: '#b45309', gate_path: '#6366f1'
   });
 
   const ZONES_META = [
-    { id:'heart', name:'Start: The Heartland (1× Live Map)', c:26, r:26, tag:'✓ LIVE NOW', desc:'Your existing starting map! Cakelab, Tuck Shop, River Tangent (the only 2 bridges!) & starter bosses. Walk 1 border north straight into Lab City!' },
-    { id:'labcity', name:'Lab City (Town Hub · 1 Zone Out)', c:27, r:16, tag:'★ LOCKED HUB', desc:'Dead-centre of the continent! Houses The Breadventure Mall, Barnaby\'s Main Perch, all 4 Faction Chapter Houses & the mysterious glowing Cobblestone Leak (secretly built on top of the buried First Lab!).' },
-    { id:'fungal', name:'Deep Fungal Woods (Compost HQ)', c:17, r:16, tag:'★ LOCKED HQ', desc:'Seamless westward expansion of Fungal Woods — Granny Mycelia\'s Compost Guildhall, Bramble & the Great Decomposer Strike.' },
-    { id:'jungle', name:'Over-Photosynthesising Jungle', c:7, r:15, tag:'💡 FUNNY JUNGLE', desc:'Aggressively sunny tropical canopy where hyperactive plants burp pure O₂ bubbles — home to Dr. Moss & the Over-Qualified Amoeba!' },
-    { id:'osmosis', name:'The Osmosis Fjord', c:11, r:24, tag:'★ LOCKED', desc:'Semi-permeable coastal cliffs SW of Fungal Woods where shifting water potential alters tiles daily — Thing Under the Lily Pad!' },
-    { id:'sublimation', name:'The Sublimation Crags & Crumbmaw', c:21, r:9, tag:'★ LOCKED', desc:'Dry-ice ridges curving past Crumbmaw\'s Volcano (c=26, r=9) up to the Obsidian Mountain Pass!' },
-    { id:'crammer', name:'Crammer\'s HQ (Beige Exam Hall)', c:26, r:3, tag:'★ LOCKED HQ', desc:'North beyond the Obsidian Pass: sterile ruled-paper moorland leading to Lord Rote\'s V1 Beige Examination Hall & Proctor Margin.' },
-    { id:'static', name:'Static Hills & Upside-Down Orchard', c:38, r:8, tag:'★ LOCKED', desc:'NE of Lab City: sparking circuit-hills (Kevin, Voltage Spire) grading smoothly into the gravity-flipped Upside-Down Orchard!' },
-    { id:'clock', name:'Clockwork Clockfields', c:38, r:16, tag:'★ LOCKED', desc:'Directly East of Lab City: golden brass dandelion meadows, Pendulum Windmill, Grand Clocktower, Tock & The Late Mayor!' },
-    { id:'magnetic', name:'The Magnetic Badlands', c:48, r:15, tag:'★ LOCKED', desc:'Far East beyond Clockfields: iron-filing dunes, red/blue magnetic pole mesas & Sir Friction the Carpet-Dragger!' },
-    { id:'shallows', name:'Copper Sulphate Shallows (Periodic HQ)', c:38, r:23, tag:'★ LOCKED HQ', desc:'SE of Lab City: rain turns white anhydrous flats electric blue! Houses Periodic League V3b Brick Labhouse & Twin Cylinders, Pentahydrate, Salty Pete & Chroma.' },
-    { id:'prism', name:'Prism Peaks (Newtonians Rainbow HQ)', c:48, r:22, tag:'★ LOCKED HQ', desc:'High-altitude peaks east of Shallows crowned by The Newtonians\' Rainbow Guildhall (V2), Sir Isaac Pip, Mira, Observatory & Perpetual-Motion Golem!' },
-    { id:'oil', name:'The Cracking Oil-Fields', c:37, r:29, tag:'? MAYBE', desc:'Southern hydrocarbon basins (ancient buried plankton linking Bio & Chem C4b) feeding Periodic kilns.' },
-    { id:'echo', name:'The Echo Canyons', c:46, r:28, tag:'★ LOCKED', desc:'Acoustic terracotta sandstone gorges in the far SE — Echo-Chamber Bat, Longitudinal Worm & The Echo That Talks Back!' }
+    { id:'heart', name:'Untouched Live Cakeland Island (Great Lake)', c:26, r:26, tag:'✓ LIVE ACT 1–2', desc:'100% untouched live 20×13 island! Cakelab, Tuck Shop, Crumbmaw at (7,0) & Underworld. Connects post-Crumbmaw via (0,4) Broken Bridge (west → Lab City) & (18,7) Ancient Gate (east → Shallows)!' },
+    { id:'labcity', name:'Lab City (Town Hub · Buried First Lab Beneath!)', c:26, r:16, tag:'★ LOCKED HUB', desc:'Just north-west across Broken Bridge! Mall (Till & Bell), 4 Chapter Houses, Weekly Zero-Admin Noticeboard & the Cobblestone Leak bubbling UP from the late-game Buried First Lab!' },
+    { id:'fungal', name:'Deep Fungal Woods (Compost HQ)', c:16, r:16, tag:'★ LOCKED HQ', desc:'Granny Mycelia\'s Compost Guildhall, Bramble, Decomposer Strike, Dormant Seed Vault & NEW Bio Boss pitch: Chief Decomposer (Union Rep)!' },
+    { id:'jungle', name:'Jungle Zone (3 Fresh Pitches!)', c:7, r:15, tag:'💡 PICK PITCH', desc:'Dr. Moss, Over-Qualified Amoeba & NEW Bio Boss pitch: Grandpa Banyan, Hoarder of Lux — vote on the 3 funnier names below!' },
+    { id:'osmosis', name:'The Osmosis Fjord', c:11, r:24, tag:'★ LOCKED', desc:'Tide-Watcher Sal (locked!), Thing Under the Lily Pad, Plasmolysed Raisin (locked!), NEW Bio Boss pitch: The Turgid King & Coastal Ferry Pier expansion hook!' },
+    { id:'sublimation', name:'The Sublimation Crags', c:21, r:9, tag:'★ LOCKED', desc:'Dry-ice ridges north of Lab City — patrolled by the ROAMING Lost Examiner (locked!) leading up to Obsidian Pass!' },
+    { id:'crammer', name:'The Syllabus (Crammer\'s HQ)', c:26, r:3, tag:'★ LOCKED NAME', desc:'Your pick! Sterile ruled-paper moorland beyond Obsidian Pass — Lord Rote, Proctor Margin, Silent Invigilator, Rogue Highlighted Paragraph & Misty Northern Causeway hook!' },
+    { id:'static', name:'Static Hills & Upside-Down Orchard', c:38, r:8, tag:'★ LOCKED', desc:'Patrolled by ROAMING Kevin the Last Electron! Sparking circuit-hills grading smoothly into the gravity-flipped Upside-Down Orchard.' },
+    { id:'clock', name:'Clockwork Clockfields', c:38, r:16, tag:'★ LOCKED', desc:'Golden brass dandelion meadows, Pendulum Windmill, Grand Clocktower, Tock & The Late Mayor!' },
+    { id:'magnetic', name:'The Magnetic Badlands', c:48, r:15, tag:'★ LOCKED', desc:'Scrap-Magnet Bernie (locked!), Sir Friction & NEW Phys Boss pitch: Baron Von Fridge-Magnet!' },
+    { id:'shallows', name:'Copper Sulphate Shallows (Periodic HQ)', c:38, r:22, tag:'★ LOCKED HQ', desc:'Rain turns anhydrous flats blue! Periodic League V3b Brick Labhouse & Twin Cylinders, Pentahydrate, Salty Pete, Chroma & Distilla (new Chem NPC!).' },
+    { id:'prism', name:'Prism Peaks (Newtonians Rainbow HQ)', c:48, r:22, tag:'★ LOCKED HQ', desc:'Newtonians\' Rainbow Hall (V2), Sir Isaac Pip, Mira, Observatory & Perpetual-Motion Golem!' },
+    { id:'oil', name:'The Cracking Oil-Fields', c:35, r:29, tag:'? FENCE-SITTER', desc:'Ancient buried plankton linking Bio & Chem (C4b) — home to your locked Fractional Sloth & Passive-Aggressive Thermometer!' },
+    { id:'reef', name:'The Reactivity Reef (NEW Chem Zone!)', c:41, r:29, tag:'💡 NEW CHEM', desc:'Coastal alkali salt-flats balancing Chemistry! Home to Skipper Mendeleev-ish & NEW Chem Boss pitch: The Halide Bullies (Cl & Br)!' },
+    { id:'echo', name:'The Echo Canyons', c:47, r:28, tag:'★ LOCKED', desc:'Hark the Unheard (locked!), Echo-Chamber Bat, Longitudinal Worm, NEW Phys Boss pitch: The Infinite Reverb & Sunken Echo Rift expansion hook!' }
   ];
 
   const CONTINENT_POIS = [
-    // Heartland
-    { c:26, r:26, sz:40, img: () => safeAdvIcon('home'), title:'The Cakelab (Start)', desc:'Your live starting base in the Heartland — Professor Cake\'s lab & Cakelab Cellar (Forgotten Sourdough Starter).' },
-    { c:22, r:27, sz:34, img: () => safeAdvIcon('shop'), title:'Tuck Shop', desc:'Original Heartland Tuck Shop selling early brews.' },
-    { c:29, r:24, sz:36, img: () => safeAdvIcon('golem'), title:'Granitus (Live Boss)', desc:'Classic Heartland starter/Chapter 1 Physics boss.' },
-    // Lab City (Dead Centre Hub!)
-    { c:27, r:16, sz:50, img: () => BV_STUDIO.resolve('world', 'town_chapter_houses')[0].src, title:'Lab City · Breadventure Mall & 4 Chapter Houses', desc:'Central hub 1 zone north of Heartland! Mall (Till & Bell), all 4 Faction Chapter Houses & the mysterious glowing Cobblestone Leak.' },
-    { c:24, r:17, sz:34, img: () => renderGrid(SPRITES.pigeonpost24, 'pp24'), title:'Barnaby\'s Main Pigeon Perch', desc:'Fast-travel hub operated by Barnaby the Retired Pigeon.' },
-    { c:30, r:17, sz:32, img: () => renderGrid(SPRITES.sc_fountain, 'sc_fn'), title:'Lab City Fountain (Snooty Noble Gas)', desc:'Blocked by a top-hatted Noble Gas who refuses to react with anyone!' },
+    // Untouched Cakeland Island (Great Inland Lake)
+    { c:26, r:26, sz:40, img: () => safeAdvIcon('home'), title:'The Cakelab (Live Start · Untouched!)', desc:'Your live Act 1 starting base on Cakeland Island — zero changes before Crumbmaw!' },
+    { c:26, r:22, sz:40, img: () => BV_STUDIO.resolve('boss', 'crumbmaw_combined')[0].src, title:'Crumbmaw at (7,0) (Stays on Cakeland Island!)', desc:'Stays right on the northern edge of Cakeland Island — waking & resolving Crumbmaw opens the exits to the 10× mainland!' },
+    { c:20, r:25, sz:32, img: () => renderGrid(SPRITES.sc_signpost, 'sc_sp'), title:'Live Exit (0,4): The Broken Bridge', desc:'Your existing bland.js west exit! Professor Cake repairs it onto the western shore road straight to Lab City!' },
+    { c:32, r:26, sz:32, img: () => renderGrid(SPRITES.sc_exphook, 'sc_eh'), title:'Live Exit (18,7): The Ancient Gate', desc:'Your existing bland.js east exit! Humming blue gate opening onto the eastern mainland (Shallows & Clockfields)!' },
+    // Lab City + Secret Buried First Lab underneath
+    { c:26, r:16, sz:50, img: () => BV_STUDIO.resolve('world', 'town_chapter_houses')[0].src, title:'Lab City · Mall, 4 Chapter Houses & Cobblestone Leak', desc:'Central hub! Weekly Zero-Admin Noticeboard, Mall (Till & Bell), 4 Chapter Houses & the Cobblestone Leak bubbling UP from the late-game Buried First Lab!' },
+    { c:23, r:17, sz:34, img: () => BV_STUDIO.resolve('npc', 'marv42')[0].src, title:'Secret Act 3 Trapdoor → Buried First Lab (M.A.R.V.-42)', desc:'Unlocks late-game beneath Lab City Fountain! Subterranean First Lab with M.A.R.V.-42, Half-Finished Lab Reports, Unattended Bunsens & Sub-Level 2 expansion lift!' },
+    { c:29, r:17, sz:32, img: () => renderGrid(SPRITES.pigeonpost24, 'pp24'), title:'Barnaby\'s Main Pigeon Perch', desc:'Fast-travel hub operated by Barnaby the Retired Pigeon.' },
     // Compost Guild & Bio West
-    { c:16, r:15, sz:48, img: () => BV_STUDIO.resolve('world', 'gh_bio')[0].src, title:'The Compost Guildhall (Locked ★)', desc:'Granny Mycelia & Bramble\'s toadstool greenhouse sanctuary in Deep Fungal Woods.' },
-    { c:19, r:17, sz:36, img: () => BV_STUDIO.resolve('npc', 'granny_mycelia')[0].src, title:'Granny Mycelia', desc:'Leader of The Compost Guild — oversees the Decomposer Strike & Dormant Seed Vault.' },
-    { c:7, r:15, sz:40, img: () => BV_STUDIO.resolve('boss', 'new_amoeba')[0].src, title:'Over-Photosynthesising Jungle (Over-Qualified Amoeba)', desc:'Aggressively sunny jungle burping pure oxygen bubbles — home to Dr. Moss & the Over-Qualified Amoeba!' },
-    { c:11, r:24, sz:42, img: () => BV_STUDIO.resolve('boss', 'lilypad_thing')[0].src, title:'Osmosis Fjord (Thing Under the Lily Pad)', desc:'Semi-permeable tidal cliffs where water potential shifts every day.' },
-    // North: Sublimation, Crumbmaw & Crammer's HQ
-    { c:26, r:9, sz:48, img: () => BV_STUDIO.resolve('boss', 'crumbmaw_combined')[0].src, title:'Crumbmaw\'s Volcano (Living Lid)', desc:'Overprotective First-Lab guardian sitting over the ancient Spillage seal with Professor Cake!' },
-    { c:19, r:9, sz:36, img: () => renderGrid(SPRITES.sc_dryice, 'sc_di'), title:'Sublimation Crags', desc:'Solid dry-ice ridges sublimating straight into cold mist.' },
-    { c:26, r:3, sz:50, img: () => BV_STUDIO.resolve('world', 'gh_rote_new')[0].src, title:'Crammer\'s Guildhall — Beige Exam Hall (Locked ★)', desc:'Lord Rote & Proctor Margin\'s unsettlingly tidy examination hall north of Obsidian Pass.' },
-    { c:30, r:4, sz:36, img: () => BV_STUDIO.resolve('npc', 'lord_rote')[0].src, title:'Lord Rote', desc:'Austere leader of The Crammer\'s Guild.' },
+    { c:16, r:15, sz:48, img: () => BV_STUDIO.resolve('world', 'gh_bio')[0].src, title:'The Compost Guildhall (Locked ★)', desc:'Granny Mycelia, Bramble & NEW Bio Boss pitch: The Chief Decomposer (Union Rep)!' },
+    { c:7, r:15, sz:42, img: () => BV_STUDIO.resolve('boss', 'boss_banyan')[0].src, title:'Jungle Zone (Grandpa Banyan · NEW Bio Boss Pitch)', desc:'Dr. Moss, Over-Qualified Amoeba & Grandpa Banyan, Hoarder of Lux!' },
+    { c:11, r:24, sz:42, img: () => BV_STUDIO.resolve('npc', 'tide_sal')[0].src, title:'Osmosis Fjord (Tide-Watcher Sal ★ & Turgid King)', desc:'Tide-Watcher Sal, Plasmolysed Raisin, Thing Under the Lily Pad & NEW Bio Boss: The Turgid King!' },
+    // North: Sublimation & The Syllabus (Locked!)
+    { c:21, r:9, sz:36, img: () => BV_STUDIO.resolve('npc', 'lost_examiner')[0].src, title:'ROAMING NPC: The Lost Examiner ★', desc:'Patrols Sublimation Crags deterministically each day — refuses to use a map!' },
+    { c:26, r:3, sz:50, img: () => BV_STUDIO.resolve('world', 'gh_rote_new')[0].src, title:'The Syllabus · Beige Exam Hall (Locked ★)', desc:'Lord Rote, Proctor Margin, Silent Invigilator ★, Rogue Highlighted Paragraph ★ & 90-Minute Invigilator!' },
     // NE: Static Hills & Upside-Down Orchard
-    { c:35, r:8, sz:40, img: () => renderGrid(SPRITES.statictower24, 'st24'), title:'Static Hills Voltage Spire', desc:'Sparking circuit towers & Kevin the Last Electron.' },
-    { c:33, r:10, sz:34, img: () => BV_STUDIO.resolve('npc', 'kevin_electron')[0].src, title:'Kevin the Last Electron', desc:'Anxious cyan electron searching for a welcoming outer shell.' },
+    { c:34, r:9, sz:36, img: () => BV_STUDIO.resolve('npc', 'kevin_electron')[0].src, title:'ROAMING NPC: Kevin the Last Electron ★', desc:'Literally zips along a daily hex patrol across Static Hills & Lab City!' },
     { c:42, r:8, sz:38, img: () => renderGrid(SPRITES.sc_floatapple, 'sc_fa'), title:'The Upside-Down Orchard', desc:'Gravity-flipped orchard where crisp apples float gently into the sky!' },
     // East: Clockfields & Magnetic Badlands
-    { c:36, r:15, sz:42, img: () => renderGrid(SPRITES.windmill24, 'wm24'), title:'Pendulum Windmill', desc:'Swings in harmonic rhythm across the golden Clockfields.' },
-    { c:41, r:15, sz:42, img: () => renderGrid(SPRITES.clocktower24, 'ct24'), title:'Grand Clocktower (The Late Mayor)', desc:'Headquarters of the frantic Late Mayor & Tock the Horologist.' },
-    { c:39, r:17, sz:40, img: () => BV_STUDIO.resolve('boss', 'late_mayor')[0].src, title:'The Late Mayor (Clockfields Boss)', desc:'Attacks speed up and slow down with wave frequency.' },
-    { c:48, r:15, sz:42, img: () => BV_STUDIO.resolve('boss', 'new_friction')[0].src, title:'Magnetic Badlands (Sir Friction)', desc:'Iron-filing dunes & magnetic pole mesas where Sir Friction shuffles up thermal heat.' },
-    // SE: Copper Sulphate Shallows, Prism Peaks, Oil-Fields & Echo Canyons
-    { c:37, r:22, sz:50, img: () => BV_STUDIO.resolve('world', 'gh_chem_new')[0].src, title:'Periodic League Hall — V3b Brick & Cylinders (Locked ★)', desc:'Baron Von Beaker, Chroma & Salty Pete\'s Victorian brick chemistry hall with twin graduated cylinder turrets!' },
-    { c:41, r:23, sz:44, img: () => BV_STUDIO.resolve('boss', 'pentahydrate')[mapWx === 'rain' ? 0 : 1].src, title:'The Pentahydrate (Shallows Boss)', desc:'Electric blue in rain (CuSO₄·5H₂O); weakens into white anhydrous powder when dry!' },
-    { c:35, r:24, sz:36, img: () => renderGrid(SPRITES.crystalkiln24, 'ck24'), title:'Dehydration Kiln', desc:'Heats hydrated blue crystals into white anhydrous powder.' },
-    { c:48, r:22, sz:50, img: () => BV_STUDIO.resolve('world', 'gh_phys_rainbow')[0].src, title:'The Newtonians\' Rainbow Hall (Locked ★)', desc:'Sir Isaac Pip & Prism-Maker Mira\'s rainbow-arched pendulum hall atop Prism Peaks!' },
-    { c:50, r:21, sz:36, img: () => BV_STUDIO.resolve('npc', 'phys_leaders')[0].src, title:'Sir Isaac Pip (Locked ★)', desc:'Apple-headed knight leading The Newtonians.' },
-    { c:46, r:24, sz:38, img: () => renderGrid(SPRITES.observatory24, 'obs24'), title:'Stellar Observatory', desc:'Orbits, nebulae & stellar evolution (100% Double Award P8b/c).' },
-    { c:37, r:29, sz:40, img: () => BV_STUDIO.resolve('boss', 'new_thermo')[0].src, title:'Cracking Oil-Fields (Passive-Aggressive Thermometer)', desc:'Ancient buried-plankton hydrocarbon basins & distillation rigs.' },
-    { c:46, r:28, sz:44, img: () => BV_STUDIO.resolve('boss', 'new_echobat')[0].src, title:'Echo Canyons (Echo-Chamber Bat)', desc:'Acoustic terracotta gorges echoing with Bats & Longitudinal Worms!' }
+    { c:39, r:16, sz:42, img: () => BV_STUDIO.resolve('boss', 'late_mayor')[0].src, title:'Clockwork Clockfields (The Late Mayor ★)', desc:'Pendulum Windmill, Grand Clocktower, Tock & The Late Mayor!' },
+    { c:48, r:15, sz:42, img: () => BV_STUDIO.resolve('npc', 'magnet_bernie')[0].src, title:'Magnetic Badlands (Scrap-Magnet Bernie ★)', desc:'Scrap-Magnet Bernie stuck to a cliff, Sir Friction & Baron Von Fridge-Magnet!' },
+    // SE: Shallows, Prism Peaks, Oil-Fields, Reactivity Reef & Echo Canyons
+    { c:37, r:22, sz:50, img: () => BV_STUDIO.resolve('world', 'gh_chem_new')[0].src, title:'Periodic League Hall — V3b Brick & Cylinders ★', desc:'Baron Von Beaker, Chroma, Salty Pete, Distilla & The Pentahydrate!' },
+    { c:41, r:23, sz:42, img: () => BV_STUDIO.resolve('boss', 'pentahydrate')[mapWx === 'rain' ? 0 : 1].src, title:'The Pentahydrate (Shallows Boss ★)', desc:'Electric blue in rain; weakens into white anhydrous powder when dry!' },
+    { c:48, r:22, sz:50, img: () => BV_STUDIO.resolve('world', 'gh_phys_rainbow')[0].src, title:'The Newtonians\' Rainbow Hall ★', desc:'Sir Isaac Pip, Mira, Observatory & Perpetual-Motion Golem!' },
+    { c:35, r:29, sz:40, img: () => BV_STUDIO.resolve('boss', 'mob_sloth')[0].src, title:'Cracking Oil-Fields (Fractional Sloth ★)', desc:'Ancient buried plankton basins — Fractional Sloth ★ & Passive-Aggressive Thermometer ★!' },
+    { c:41, r:29, sz:40, img: () => BV_STUDIO.resolve('npc', 'skipper_mendel')[0].src, title:'NEW Chem Zone: Reactivity Reef (Skipper Mendeleev-ish)', desc:'Fizzing Group 1 tide-pools — Skipper Mendeleev-ish & Halide Bullies (Cl & Br)!' },
+    { c:47, r:28, sz:40, img: () => BV_STUDIO.resolve('npc', 'hark_toad')[0].src, title:'Echo Canyons (Hark the Unheard ★)', desc:'Hark the Unheard, Echo-Chamber Bat, Longitudinal Worm & The Infinite Reverb!' },
+    // 4 Edge Future Expansion Hooks (+ 5th Sub-Level 2 inside Buried First Lab!)
+    { c:4, r:24, sz:28, img: () => renderGrid(SPRITES.sc_exphook, 'sc_eh'), title:'EXPANSION HOOK 1: Osmosis Ferry Pier', desc:'Locked coastal dock ready for future sea-island chapters!' },
+    { c:3, r:14, sz:28, img: () => renderGrid(SPRITES.sc_exphook, 'sc_eh'), title:'EXPANSION HOOK 2: Overgrown Greenhouse Gate', desc:'Sealed western conservatory door for future Biology dungeons!' },
+    { c:26, r:1, sz:28, img: () => renderGrid(SPRITES.sc_exphook, 'sc_eh'), title:'EXPANSION HOOK 3: Misty Northern Causeway', desc:'Beyond The Syllabus — reserved for Year 11 / post-game expansion!' },
+    { c:50, r:29, sz:28, img: () => renderGrid(SPRITES.sc_exphook, 'sc_eh'), title:'EXPANSION HOOK 4: Sunken Echo Rift', desc:'Deep subterranean canyon crack for future Physics dungeons!' }
   ];
 
   const CONTINENT_ROADS = [
-    [[26,26],[26,23],[27,20],[27,16]], // Heartland -> Lab City (1 border north!)
-    [[27,16],[23,16],[19,16],[16,15],[12,15],[7,15]], // Lab City -> Compost HQ -> Jungle
+    [[21,25],[18,24],[19,20],[23,18],[26,16]], // Exit 1: (0,4) Broken Bridge -> western shore -> Lab City!
+    [[32,26],[35,24],[37,22],[39,16]], // Exit 2: (18,7) Ancient Gate -> Shallows & Clockfields!
+    [[26,16],[21,16],[16,15],[11,15],[7,15]], // Lab City -> Compost HQ -> Jungle
     [[16,15],[14,19],[11,24]], // Compost HQ -> Osmosis Fjord
-    [[27,16],[27,12],[26,9],[26,6],[26,3]], // Lab City -> Crumbmaw -> Obsidian Pass -> Crammer's HQ
-    [[27,16],[31,13],[35,8],[42,8]], // Lab City -> Static Hills -> Upside-Down Orchard
-    [[27,16],[32,16],[36,15],[41,15],[45,15],[48,15]], // Lab City -> Clockfields -> Magnetic Badlands
-    [[27,16],[32,19],[37,22],[41,23],[45,22],[48,22]], // Lab City -> Shallows (Periodic HQ) -> Prism Peaks (Newtonians HQ)
-    [[37,22],[37,26],[37,29],[42,29],[46,28]] // Shallows -> Oil-Fields -> Echo Canyons
+    [[26,16],[25,12],[21,9],[26,6],[26,3]], // Lab City -> Sublimation -> Obsidian Pass -> The Syllabus
+    [[26,16],[31,13],[34,9],[42,8]], // Lab City -> Static Hills -> Upside-Down Orchard
+    [[26,16],[32,16],[39,16],[44,15],[48,15]], // Lab City -> Clockfields -> Magnetic Badlands
+    [[26,16],[32,19],[37,22],[41,23],[45,22],[48,22]], // Lab City -> Shallows -> Prism Peaks
+    [[37,22],[35,26],[35,29],[41,29],[47,28]] // Shallows -> Oil-Fields -> Reactivity Reef -> Echo Canyons
   ];
 
   function renderFullContinent() {
@@ -789,6 +841,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       clock: renderGrid(SPRITES.sc_dandelion, 'sc_dn'),
       magnetic: renderGrid(SPRITES.sc_magpole, 'sc_mp'),
       shallows: mapWx === 'rain' ? renderGrid(SPRITES.sc_cu_blue, 'sc_cb') : renderGrid(SPRITES.sc_cu_white, 'sc_cw'),
+      reef: renderGrid(SPRITES.sc_alkali, 'sc_al'),
       echo: renderGrid(SPRITES.sc_tuning, 'sc_tn')
     };
     const poiSet = new Set(CONTINENT_POIS.map(p => p.c + ',' + p.r));
@@ -802,12 +855,12 @@ header a.pill:hover{border-color:#facc15;color:#fff}
           continue;
         }
         const col = pal[b] || '#7ec850';
-        if (b !== 'river') {
+        if (b !== 'river' && b !== 'lake') {
           const c0 = hCorner(x, y, 0, HR + 0.4), c1 = hCorner(x, y, 1, HR + 0.4), c2 = hCorner(x, y, 2, HR + 0.4), c3 = hCorner(x, y, 3, HR + 0.4);
           const lift = b === 'mtn' ? 8 : b === 'cliff' ? 7 : 4.5;
           rims += `<polygon points="${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1]+lift).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1]+lift).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1]+lift).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1]+lift).toFixed(1)}" fill="${shadeHex(col, -0.28)}" stroke="#1b1b1f" stroke-width="0.6"/>`;
         }
-        const jitter = (hash(c, r, 7) - 0.5) * (b === 'crammer' ? 0.02 : 0.08);
+        const jitter = (hash(c, r, 7) - 0.5) * (b === 'crammer' || b === 'lake' ? 0.02 : 0.08);
         land += `<polygon points="${hPts(x, y, HR + 0.4)}" fill="${shadeHex(col, jitter)}" stroke="#1b1b1f44" stroke-width="0.8"/>`;
         if (b === 'bridge') {
           decor += `<rect x="${(x - 14).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="28" height="10" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.4"/><line x1="${(x - 12).toFixed(1)}" y1="${(y - 3).toFixed(1)}" x2="${(x + 12).toFixed(1)}" y2="${(y - 3).toFixed(1)}" stroke="#fde68a" stroke-width="1.2"/>`;
@@ -819,20 +872,20 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       }
     }
 
-    // Continuous trodden dirt/cobble roads across the continent (zero island bridges!)
+    // Continuous trodden dirt/cobble roads across the continent
     CONTINENT_ROADS.forEach(path => {
       const pts = path.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
       roads += `<polyline points="${pts}" fill="none" stroke="#78350f" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><polyline points="${pts}" fill="none" stroke="#fef08a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>`;
     });
 
-    // Optional 1× Live Heartland Scale Comparison Box!
+    // Optional 1× Live Cakeland Island Scale Comparison Box!
     let scaleOverlay = '';
     if (showHeartBox) {
-      const [x1, y1] = hPos(18, 20), [x2, y2] = hPos(33, 31);
-      scaleOverlay = `<rect x="${(x1 - 12).toFixed(1)}" y="${(y1 - 8).toFixed(1)}" width="${(x2 - x1 + 24).toFixed(1)}" height="${(y2 - y1 + 16).toFixed(1)}" rx="10" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="10 7"/><rect x="${(x1 - 4).toFixed(1)}" y="${(y1 - 24).toFixed(1)}" width="210" height="22" rx="4" fill="#16a34a" stroke="#111" stroke-width="1.6"/><text x="${(x1 + 101).toFixed(1)}" y="${(y1 - 9).toFixed(1)}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="13.5">CURRENT LIVE HEARTLAND (1× SCALE)</text>`;
+      const [x1, y1] = hPos(20, 21), [x2, y2] = hPos(32, 30);
+      scaleOverlay = `<rect x="${(x1 - 10).toFixed(1)}" y="${(y1 - 6).toFixed(1)}" width="${(x2 - x1 + 20).toFixed(1)}" height="${(y2 - y1 + 12).toFixed(1)}" rx="10" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="10 7"/><rect x="${(x1 - 4).toFixed(1)}" y="${(y1 - 24).toFixed(1)}" width="248" height="22" rx="4" fill="#16a34a" stroke="#111" stroke-width="1.6"/><text x="${(x1 + 120).toFixed(1)}" y="${(y1 - 9).toFixed(1)}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="13">UNTOUCHED LIVE CAKELAND ISLAND (1×)</text>`;
     }
 
-    // Landmarks, Guildhalls & Bosses
+    // Landmarks, Guildhalls, Roaming NPCs & Expansion Hooks
     CONTINENT_POIS.forEach((p, idx) => {
       const [x, y] = hPos(p.c, p.r);
       pois += `<g class="map-poi" data-poi="${idx}"><ellipse cx="${x.toFixed(1)}" cy="${(y + p.sz * 0.34).toFixed(1)}" rx="${(p.sz * 0.36).toFixed(1)}" ry="4.5" fill="#0006"/><image href="${p.img()}" x="${(x - p.sz / 2).toFixed(1)}" y="${(y - p.sz / 2 - 4).toFixed(1)}" width="${p.sz}" height="${p.sz}" class="bob" style="image-rendering:pixelated"/></g>`;
@@ -841,9 +894,9 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     // Clickable Region Nameplates
     ZONES_META.forEach(z => {
       const [x, y] = hPos(z.c, z.r);
-      const disp = z.id === 'crammer' && fb.roteZoneName ? fb.roteZoneName : z.name.split(' (')[0];
+      const disp = z.name.split(' (')[0];
       const w = Math.max(122, disp.length * 7.6 + 22);
-      labels += `<g class="map-poi" data-zone="${z.id}"><rect x="${(x - w / 2).toFixed(1)}" y="${(y + 18).toFixed(1)}" width="${w.toFixed(1)}" height="21" rx="4" fill="#111111dd" stroke="${z.id === 'labcity' ? '#fb923c' : '#facc15'}" stroke-width="1.4"/><text x="${x.toFixed(1)}" y="${(y + 32.5).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="13">${disp.toUpperCase()}</text></g>`;
+      labels += `<g class="map-poi" data-zone="${z.id}"><rect x="${(x - w / 2).toFixed(1)}" y="${(y + 18).toFixed(1)}" width="${w.toFixed(1)}" height="21" rx="4" fill="#111111dd" stroke="${z.id === 'labcity' ? '#fb923c' : z.id === 'reef' ? '#38bdf8' : '#facc15'}" stroke-width="1.4"/><text x="${x.toFixed(1)}" y="${(y + 32.5).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="13">${disp.toUpperCase()}</text></g>`;
     });
 
     $('svgFullContinent').innerHTML = sea + rims + land + roads + decor + scaleOverlay + pois + labels;
@@ -854,7 +907,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     });
     $('svgFullContinent').querySelectorAll('[data-zone]').forEach(el => el.onclick = () => {
       const z = ZONES_META.find(x => x.id === el.dataset.zone); if (!z) return;
-      $('gmapInfo').innerHTML = `<div><b>${z.id === 'crammer' && fb.roteZoneName ? fb.roteZoneName : z.name}</b> — ${z.desc}</div><span class="st ${z.tag.includes('LIVE') ? 'live' : z.tag.includes('LOCKED') ? 'liked' : z.tag.includes('MAYBE') ? 'maybe' : 'new'}">${z.tag}</span>`;
+      $('gmapInfo').innerHTML = `<div><b>${z.name}</b> — ${z.desc}</div><span class="st ${z.tag.includes('LIVE') ? 'live' : z.tag.includes('LOCKED') ? 'liked' : z.tag.includes('FENCE') ? 'maybe' : 'new'}">${z.tag}</span>`;
     });
   }
 
@@ -873,19 +926,17 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     }
   }
 
-  // Zone quick-jump pills
   $('zoneJumps').innerHTML = '<span>Jump to zone:</span>' + ZONES_META.map(z => `<button type="button" class="mbtn" data-jz="${z.id}">${z.name.split(' (')[0]}</button>`).join('');
   $('zoneJumps').querySelectorAll('[data-jz]').forEach(b => b.onclick = () => {
     const z = ZONES_META.find(x => x.id === b.dataset.jz); if (!z) return;
     applyMapZoom('2.2', z.c, z.r);
-    $('gmapInfo').innerHTML = `<div><b>${z.id === 'crammer' && fb.roteZoneName ? fb.roteZoneName : z.name}</b> — ${z.desc}</div><span class="st ${z.tag.includes('LIVE') ? 'live' : z.tag.includes('LOCKED') ? 'liked' : z.tag.includes('MAYBE') ? 'maybe' : 'new'}">${z.tag}</span>`;
+    $('gmapInfo').innerHTML = `<div><b>${z.name}</b> — ${z.desc}</div><span class="st ${z.tag.includes('LIVE') ? 'live' : z.tag.includes('LOCKED') ? 'liked' : z.tag.includes('FENCE') ? 'maybe' : 'new'}">${z.tag}</span>`;
   });
   $('zoomBar').querySelectorAll('.mbtn').forEach(b => b.onclick = () => applyMapZoom(b.dataset.z));
   $('toggleScale').onclick = () => { showHeartBox = !showHeartBox; $('toggleScale').classList.toggle('on', showHeartBox); renderFullContinent(); };
   $('wxRainBtn').onclick = () => { mapWx = 'rain'; $('wxRainBtn').classList.add('on'); $('wxDryBtn').classList.remove('on'); renderFullContinent(); };
   $('wxDryBtn').onclick = () => { mapWx = 'dry'; $('wxDryBtn').classList.add('on'); $('wxRainBtn').classList.remove('on'); renderFullContinent(); };
 
-  // Click-and-drag panning on the giant viewport
   (() => {
     const vp = $('gmapVp');
     let down = false, sx = 0, sy = 0, sl = 0, st = 0;
@@ -898,32 +949,26 @@ header a.pill:hover{border-color:#facc15;color:#fff}
   applyMapZoom('fit');
 
   const EXTRA_ZONES = [
-    { id:'NZ-04', status:'liked', sci:'chem', bg:'blue', img: () => renderGrid(SPRITES.sc_dryice, 'sc_di'), name:'The Sublimation Crags (Locked ★)', desc:'Dry-ice mountain ridge curving north of Lab City past Crumbmaw\'s Volcano (C1a).' },
-    { id:'NZ-06', status:'liked', sci:'bio', bg:'blue', img: () => BV_STUDIO.resolve('boss', 'lilypad_thing')[0].src, name:'The Osmosis Fjord (Locked ★)', desc:'Semi-permeable coastal cliffs SW of Deep Fungal Woods where shifting water potential alters tiles daily (B2d).' },
-    { id:'NZ-09', status:'liked', sci:'phys', bg:'', img: () => BV_STUDIO.resolve('boss', 'new_echobat')[0].src, name:'The Echo Canyons (Locked ★ · P3d)', desc:'Acoustic sandstone gorges in the far SE — home to Echo-Chamber Bats & Longitudinal Worms!' },
-    { id:'NZ-11', status:'liked', sci:'phys', bg:'', img: () => BV_STUDIO.resolve('boss', 'new_friction')[0].src, name:'The Magnetic Badlands (Locked ★ · P6b)', desc:'Iron-filing dunes & magnetic pole mesas in the far East — home to Sir Friction!' },
-    { id:'NZ-05', status:'maybe', sci:'new', bg:'', isRoteZone:true, img: () => BV_STUDIO.resolve('world', 'gh_rote_new')[0].src, name:'Crammer\'s HQ Zone — Pick a Name!', desc:'Far north beyond Obsidian Pass — unsettlingly tidy ruled-paper moorland leading to Lord Rote\'s Beige Examination Hall. Click a name below:' },
-    { id:'NZ-07', status:'maybe', sci:'chem', bg:'lab', img: () => BV_STUDIO.resolve('boss', 'new_thermo')[0].src, name:'The Cracking Oil-Fields (C4b)', desc:'Southern hydrocarbon basins formed from ancient buried plankton — linking Bio & Chem!' },
-    { id:'NZ-J1', status:'new', sci:'bio', bg:'day', img: () => BV_STUDIO.resolve('boss', 'new_amoeba')[0].src, name:'Funnier Jungle: The Over-Photosynthesising Jungle (B2f/B4c)', desc:'Per your note ("make it funnier"): plants here absorbed so much sunlight they are aggressively polite, hyperactive, and burping pure oxygen bubbles that make visitors giggly — while sun-lounging ferns argue over the sunniest hexes!' }
+    { id:'NZ-05', status:'liked', sci:'new', bg:'', img: () => BV_STUDIO.resolve('world', 'gh_rote_new')[0].src, name:'The Syllabus (Crammer\'s HQ · Locked ★)', desc:'Your pick! Far north beyond Obsidian Pass — ruled-paper moorland leading to Lord Rote\'s Beige Examination Hall, Silent Invigilators & Rogue Highlighted Paragraphs.' },
+    { id:'NZ-04', status:'liked', sci:'chem', bg:'blue', img: () => renderGrid(SPRITES.sc_dryice, 'sc_di'), name:'The Sublimation Crags (Locked ★)', desc:'Dry-ice mountain ridge curving north of Lab City — patrolled by the ROAMING Lost Examiner (C1a).' },
+    { id:'NZ-06', status:'liked', sci:'bio', bg:'blue', img: () => BV_STUDIO.resolve('boss', 'boss_turgid')[0].src, name:'The Osmosis Fjord (Locked ★)', desc:'Semi-permeable coastal cliffs SW of Deep Fungal Woods — Tide-Watcher Sal, Plasmolysed Raisin & The Turgid King (B2d).' },
+    { id:'NZ-09', status:'liked', sci:'phys', bg:'', img: () => BV_STUDIO.resolve('boss', 'new_echobat')[0].src, name:'The Echo Canyons (Locked ★ · P3d)', desc:'Acoustic sandstone gorges in the far SE — Hark the Unheard, Echo-Chamber Bats, Longitudinal Worms & The Infinite Reverb!' },
+    { id:'NZ-11', status:'liked', sci:'phys', bg:'', img: () => BV_STUDIO.resolve('boss', 'new_friction')[0].src, name:'The Magnetic Badlands (Locked ★ · P6b)', desc:'Iron-filing dunes & magnetic pole mesas in the far East — Scrap-Magnet Bernie, Sir Friction & Baron Von Fridge-Magnet!' },
+    { id:'NZ-CHEM2', status:'new', sci:'chem', bg:'blue', img: () => BV_STUDIO.resolve('boss', 'boss_halides')[0].src, name:'NEW Chem Zone: The Reactivity Reef / Alkali Flats (C2a/C2d)', desc:'Balancing Chemistry zones! Coastal salt-flats where Group 1 metals hiss, fizz & wear tiny umbrellas to avoid sea spray — Skipper Mendeleev-ish & The Halide Bullies!' },
+    { id:'NZ-J1A', status:'new', sci:'bio', bg:'day', img: () => BV_STUDIO.resolve('boss', 'boss_banyan')[0].src, name:'Jungle Pitch A: The Photosynthetic Panic (B2f)', desc:'Trees are so desperate for sunlight they elbow each other for hexes and loudly brag about their glucose yields!' },
+    { id:'NZ-J1B', status:'new', sci:'bio', bg:'day', img: () => BV_STUDIO.resolve('boss', 'new_amoeba')[0].src, name:'Jungle Pitch B: The Aggressive Greenhouse (B2f/B4c)', desc:'Formerly the First Lab\'s neat herb box; now a feral 300-foot jungle still wearing giant plastic plant-labels and demanding to be watered on Tuesdays!' },
+    { id:'NZ-J1C', status:'new', sci:'bio', bg:'day', img: () => renderGrid(SPRITES.sc_gearhedge, 'sc_gh'), name:'Jungle Pitch C: Oxygen Overload Jungle (B2f)', desc:'So much pure O₂ that everyone\'s voice goes slightly squeaky and even the ferns act like over-enthusiastic life coaches!' },
+    { id:'NZ-07', status:'maybe', sci:'chem', bg:'lab', img: () => BV_STUDIO.resolve('boss', 'mob_sloth')[0].src, name:'Fence-Sitter: The Cracking Oil-Fields (C4b)', desc:'Ancient buried-plankton hydrocarbon basins linking Bio & Chem — now home to your locked Fractional Sloth & Distilla\'s Fractional Café!' }
   ];
-  function renderExtraZones() {
-    $('newZoneGrid').innerHTML = EXTRA_ZONES.map(z => `
-      <div class="${cardCls(z.status)}" data-status="${z.status}">
-        <div class="card-top"><span class="st ${z.sci}">${z.sci === 'new' ? 'ENDGAME' : z.sci.toUpperCase()}</span>${stPill(z.status)}</div>
-        <div class="stage ${z.bg}"><img class="px bob" src="${z.img()}" width="84" height="84" alt="${z.name}" data-zoom="${z.name}"></div>
-        <h3>${z.isRoteZone && fb.roteZoneName ? `Crammer's HQ: ${fb.roteZoneName}` : z.name}</h3>
-        <p>${z.desc}</p>
-        ${z.isRoteZone ? `<div class="name-opts" id="roteNameOpts">${ROTE_ZONE_NAMES.map(n => `<button type="button" class="nopt ${fb.roteZoneName === n ? 'on' : ''}" data-rn="${n}">${n}</button>`).join('')}</div>` : ''}
-        ${voteHtml(z.id, 'Zone: ' + z.name)}
-      </div>
-    `).join('');
-    const rBox = $('roteNameOpts');
-    if (rBox) rBox.querySelectorAll('.nopt').forEach(b => b.onclick = () => {
-      fb.roteZoneName = fb.roteZoneName === b.dataset.rn ? '' : b.dataset.rn;
-      saveFb(); renderExtraZones(); renderFullContinent(); renderVotes();
-    });
-  }
-  renderExtraZones();
+  $('newZoneGrid').innerHTML = EXTRA_ZONES.map(z => `
+    <div class="${cardCls(z.status)}" data-status="${z.status}">
+      <div class="card-top"><span class="st ${z.sci}">${z.sci === 'new' ? 'ENDGAME' : z.sci.toUpperCase()}</span>${stPill(z.status)}</div>
+      <div class="stage ${z.bg}"><img class="px bob" src="${z.img()}" width="84" height="84" alt="${z.name}" data-zoom="${z.name}"></div>
+      <h3>${z.name}</h3>
+      <p>${z.desc}</p>
+      ${voteHtml(z.id, 'Zone: ' + z.name)}
+    </div>
+  `).join('');
 
   /* ==================== 7. STEEDS ==================== */
   const STEEDS = [
@@ -978,7 +1023,10 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     { id:'PET-04', status:'liked', title:'Regenerating Axolotl', petLbl:'Axolotl', meta:'Mastery Familiar + Star Dais', eq:{ head:'halo', top:'sequin', bottom:'void', shoes:'springs', rhand:'baguette', lhand:'baguette' }, look:{ skin:'s3', hair:'buns', hc:'purple', eyes:'big', mouth:'smile', extras:['blush'] }, pet:'pet_axolotl', plinth:'star', desc:'Frilly pink amphibian floating beside a starlight dais.' },
     { id:'PET-05', status:'maybe', title:'Mini-Crumbmaw', petLbl:'Dragonling', meta:'World Boss Trophy Familiar', eq:{ head:'magmacrown', top:'paperarmour', bottom:'inertia', shoes:'magmaboots', rhand:'calc67', lhand:'chicken' }, look:{ skin:'s5', hair:'spiky', hc:'black', eyes:'fierce', mouth:'grin' }, pet:'pet_dragonling', plinth:'star', desc:'Tiny cake-loving dragon hatchling awarded after resolving Crumbmaw\'s story.' },
     { id:'PET-06', status:'liked', title:'A Slightly Sentient Petri Dish (Locked ★)', petLbl:'Petri Pal', meta:'Bio Familiar · KoL Vibe', eq:{ head:'leafhat', top:'puffer', bottom:'genes', shoes:'wellies', rhand:'lollipop', lhand:'stethoscope' }, look:{ skin:'s2', hair:'crop', hc:'brown', eyes:'dot', mouth:'smirk' }, pet:'pet_petri', plinth:'moss', desc:'Has developed opinions on jazz and a thriving colony of mild sarcasm.' },
-    { id:'PET-07', status:'liked', title:'The Floating Standard Kilogram (Locked ★)', petLbl:'1.000 kg', meta:'Phys Familiar · Hitchhiker\'s Vibe', eq:{ head:'beanie', top:'cape', bottom:'inertia', shoes:'rollers', rhand:'slinky', lhand:'slinky' }, look:{ skin:'s4', hair:'swoop', hc:'black', eyes:'wink', mouth:'smile' }, pet:'pet_kg', plinth:'coil', desc:'Refuses to weigh 999 g. Floats behind you silently judging everyone else\'s mass.' }
+    { id:'PET-07', status:'liked', title:'The Floating Standard Kilogram (Locked ★)', petLbl:'1.000 kg', meta:'Phys Familiar · Hitchhiker\'s Vibe', eq:{ head:'beanie', top:'cape', bottom:'inertia', shoes:'rollers', rhand:'slinky', lhand:'slinky' }, look:{ skin:'s4', hair:'swoop', hc:'black', eyes:'wink', mouth:'smile' }, pet:'pet_kg', plinth:'coil', desc:'Refuses to weigh 999 g. Floats behind you silently judging everyone else\'s mass.' },
+    { id:'PET-C1', status:'new', title:'NEW Chem: A Nervous Lump of Potassium', petLbl:'K (Group 1)', meta:'Chem Familiar · C2a Balance', eq:{ head:'avogadro', top:'apron', bottom:'phleggings', shoes:'galvboots', rhand:'wand', lhand:'shield' }, look:{ skin:'s3', hair:'bob', hc:'black', eyes:'big', mouth:'grin' }, pet:'pet_potassium', plinth:'none', desc:'Terrified of puddles. Floats behind you wearing tiny orange inflatable armbands and lilac-sparking whenever it rains.' },
+    { id:'PET-C2', status:'new', title:'NEW Chem: The Petty Salt Crystal', petLbl:'NaCl Cube', meta:'Chem Familiar · C1f Balance', eq:{ head:'halo', top:'labcoat', bottom:'distill', shoes:'crystalshoes', rhand:'lollipop', lhand:'shield' }, look:{ skin:'s5', hair:'curly', hc:'brown', eyes:'fierce', mouth:'smirk' }, pet:'pet_saltcrystal', plinth:'none', desc:'Rigid giant ionic lattice that refuses to bend on any argument and shatters dramatically if you disagree.' },
+    { id:'PET-P3', status:'new', title:'NEW Phys: A Tiny Rogue Pendulum', petLbl:'T = 2π√(l/g)', meta:'Phys Familiar · 3/3/3 Balance', eq:{ head:'beanie', top:'hoodie', bottom:'kilt', shoes:'springs', rhand:'slinky', lhand:'calc67' }, look:{ skin:'s2', hair:'spiky', hc:'ginger', eyes:'wink', mouth:'smirk' }, pet:'pet_pendulum', plinth:'coil', desc:'Swings behind you with infuriatingly steady rhythm, tutting whenever you walk off-beat.' }
   ];
   $('companionGrid').innerHTML = PETS.map(c => {
     const figSrc = PIXEL.figure(c.eq, c.look), petSrc = renderGrid(SPRITES[c.pet], c.pet), plinthSrc = renderPlinth(c.plinth);
@@ -1015,7 +1063,10 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     { id:'GR-R5A', status:'liked', title:'The Suspiciously Warm Brick (Locked ★)', meta:'KoL/Hitchhiker\'s · Hand · Phys P4b', desc:'"High specific heat capacity. Still warm from Tuesday. Refuses to cool down out of sheer stubbornness." +3 Str, +2 HP.', base:PIXEL.figure({ top:'hoodie', bottom:'joggers', shoes:'crocs' }, { skin:'s2', hair:'crop', hc:'brown', eyes:'dot', mouth:'smirk' }), art:customGearOverlay(a => { a.r(27,23,9,6,'#b91c1c').r(28,24,7,4,'#dc2626').d('#facc15',[29,21],[33,21]).d('#f97316',[31,20]); }) },
     { id:'GR-R5C', status:'liked', title:'The Unreasonably Long Metre Stick (Locked ★)', meta:'AT/KoL · Two-Handed · Phys P1a', desc:'"Marked to the nearest millimetre. Still somehow misses the edge of the desk." +4 Str, +15% monster dmg.', base:PIXEL.figure({ top:'jumper', bottom:'inertia', shoes:'springs' }, { skin:'s3', hair:'spiky', hc:'ginger', eyes:'wink', mouth:'grin' }), art:customGearOverlay(a => { a.r(5,22,30,3,'#f59e0b').d('#1b1b1f',[8,23],[12,23],[16,23],[20,23],[24,23],[28,23],[32,23]); }) },
     { id:'GR-R5D', status:'liked', title:'Hat of Thermal Radiation — Matte Black (Locked ★)', meta:'Hitchhiker\'s · Head · Phys P4b', desc:'"Best absorber AND emitter of infrared — and every awkward silence in the room." +2 Str, +2 Magic.', base:PIXEL.figure({ top:'cape', bottom:'void', shoes:'doomboots' }, { skin:'s6', hair:'braids', hc:'black', eyes:'fierce', mouth:'smirk' }), art:customGearOverlay(a => { a.r(10,6,20,3,'#1e293b').r(13,1,14,6,'#0f172a').d('#f97316',[11,3],[28,3],[19,0]); }) },
-    { id:'GR-R5F', status:'liked', title:'Wellies of Active Transport (Locked ★)', meta:'Bio B2d · Shoes · KoL Vibe', desc:'"Walk uphill against the concentration gradient purely out of spite. Requires ATP and snacks." +3 HP, +1 move on wet hexes.', base:PIXEL.figure({ top:'hivis', bottom:'fossilshorts' }, { skin:'s5', hair:'pony', hc:'darkbrown', eyes:'happy', mouth:'grin' }), art:customGearOverlay(a => { a.r(13,32,6,7,'#facc15').r(21,32,6,7,'#facc15').d('#16a34a',[15,34],[23,34]).d('#ffffff',[14,33],[22,33]); }) }
+    { id:'GR-R5F', status:'liked', title:'Wellies of Active Transport (Locked ★)', meta:'Bio B2d · Shoes · KoL Vibe', desc:'"Walk uphill against the concentration gradient purely out of spite. Requires ATP and snacks." +3 HP, +1 move on wet hexes.', base:PIXEL.figure({ top:'hivis', bottom:'fossilshorts' }, { skin:'s5', hair:'pony', hc:'darkbrown', eyes:'happy', mouth:'grin' }), art:customGearOverlay(a => { a.r(13,32,6,7,'#facc15').r(21,32,6,7,'#facc15').d('#16a34a',[15,34],[23,34]).d('#ffffff',[14,33],[22,33]); }) },
+    { id:'GR-B7A', status:'new', title:'NEW Bio: Stomata Bucket Hat (B2f)', meta:'Bio · Head · KoL/Hitchhiker\'s', desc:'"Opens tiny vents in bright sunlight; snaps shut in a huff if you look even slightly thirsty." +3 HP, +15% sun-weather bonus.', base:PIXEL.figure({ top:'jumper', bottom:'genes', shoes:'grass' }, { skin:'s4', hair:'crop', hc:'darkbrown', eyes:'happy', mouth:'smile' }), art:customGearOverlay(a => { a.r(10,6,20,3,'#16a34a').r(13,1,14,6,'#22c55e').d('#a3e635',[15,3],[19,3],[23,3]).d('#14532d',[16,4],[20,4],[24,4]); }) },
+    { id:'GR-B7B', status:'new', title:'NEW Bio: Over-Enthusiastic Xylem Straw (B2e)', meta:'Bio · Hand · KoL Vibe', desc:'"Transpires your entire drink straight into the atmosphere before you can take a sip." +3 HP, +2 Magic.', base:PIXEL.figure({ top:'puffer', bottom:'fossilshorts', shoes:'wellies' }, { skin:'s2', hair:'bob', hc:'blonde', eyes:'big', mouth:'grin' }), art:customGearOverlay(a => { a.r(28,12,3,20,'#22c55e').r(25,10,6,3,'#4ade80').d('#38bdf8',[29,14],[29,18],[29,22],[24,8],[22,6]); }) },
+    { id:'GR-B7C', status:'new', title:'NEW Bio: Ribosome Knitting Needles (B5a)', meta:'Bio · Two-Handed · KoL/AT', desc:'"Aggressively knits amino acids into lumpy, slightly judgmental protein jumpers." +3 HP, +2 Str.', base:PIXEL.figure({ top:'hoodie', bottom:'joggers', shoes:'roothair' }, { skin:'s6', hair:'braids', hc:'black', eyes:'wink', mouth:'smirk' }), art:customGearOverlay(a => { for (let i = 0; i < 14; i++) { a.f('#f472b6', [8+i,30-i]); a.f('#a855f7', [24-i,30-i]); } a.r(7,29,3,3,'#ec4899').r(23,29,3,3,'#7c3aed'); }) }
   ];
   $('gearGrid').innerHTML = GEAR.map(g => `<div class="${cardCls(g.status)}" data-status="${g.status}"><div class="card-top">${stPill(g.status)}<span class="meta">${g.meta}</span></div><div class="stage day" style="justify-content:space-around"><div style="position:relative;width:84px;height:108px;flex:none"><img class="px" src="${g.base}" style="position:absolute;inset:0;width:84px;height:108px" alt=""><img class="px" src="${g.art.overlay}" style="position:absolute;inset:0;width:84px;height:108px" alt="${g.title}"></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#151518dd;border:2px solid #111;border-radius:6px;padding:6px 8px"><img class="px" src="${g.art.icon}" width="48" height="48" alt=""><span style="font:800 10px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fde047">Item Tile</span></div></div><h3>${g.title}</h3><p>${g.desc}</p>${voteHtml(g.id, 'Gear: ' + g.title)}</div>`).join('');
 
@@ -1044,14 +1095,22 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     { id:'SQ-N7B', status:'maybe', title:'Fleshed Out: Captains Till & Bell\'s Mall Permit (Lab City Intro!)', desc:'Proctor Margin tapes a beige "CLOSED PENDING EDUCATIONAL AUDIT (FORM 9-B)" banner across the Mall! Till & Bell hire you to get 4 counter-signatures from all 4 Chapter Houses around Lab City Square — each asks for 1 silly 30-second favour. Reopens the Mall, introduces all 4 factions equally on Day 1, and keeps the buried First Lab 100% secret!' },
     { id:'SQ-N9', status:'maybe', title:'The Snooty Noble Gas — 3 Ways to Manage Him (Group 0 · C1d)', desc:'Refuses to speak or react with anyone! Pick your favourite way to shift him from Lab City fountain: (A) Wire a circuit so he glows like a neon sign and floats off to admire himself; (B) Pop his lead cane so helium buoyancy lifts him; or (C) Post "FREE ELECTRONS — UNSTABLE ATOMS ONLY" until he huffs off!' },
     { id:'SQ-N10', status:'maybe', title:'Explained: The Missing 42nd Millilitre (What Players Actually Do!)', desc:'(1) Three apprentices argue over 3 readings of the same giant measuring cylinder (stepladder → 41 mL; crouching → 43 mL; eye-level → 42 mL). (2) Fetch a Step-Stool from the Mall + answer 3 quick meniscus/parallax questions. (3) Reward: 42 mL Measuring Cup + Periodic League rep!' },
-    { id:'SQ-N17', status:'maybe', title:'The Pollinator Union Dispute (Bio B3a)', desc:'The bees in the Jungle Zone are refusing to pollinate any flower that doesn\'t advertise its nectar in legible font.' }
+    { id:'SQ-N17', status:'maybe', title:'The Pollinator Union Dispute (Bio B3a)', desc:'The bees in the Jungle Zone are refusing to pollinate any flower that doesn\'t advertise its nectar in legible font.' },
+    { id:'SQ-B7A', status:'new', title:'NEW Bio Quest: The Turgid Turnip Crisis (Osmosis Fjord · B2d)', desc:'A farmer\'s prize turnips went floppy in salty spray — re-hydrate them in pure water before the county fair judging!' },
+    { id:'SQ-B7B', status:'new', title:'NEW Bio Quest: Guard Cell Shift Change (Jungle · B2f)', desc:'Two exhausted guard cells are arguing over whether it\'s sunny enough to open the stoma gate into the deep canopy.' },
+    { id:'SQ-B7C', status:'new', title:'NEW Bio Quest: The Over-Bred Pigeon Pageant (Lab City · B5b)', desc:'Barnaby\'s cousin enters a ridiculously selectively-bred fancy pigeon with feathers so poofy it can only fly in circles.' },
+    { id:'SQ-B7D', status:'new', title:'NEW Bio Quest: Who Ate the Quadrat? (Fungal Woods · B4a)', desc:'Someone\'s random-sampling quadrat walked off by itself — track it across 3 clearings while estimating wild mushroom density!' },
+    { id:'SQ-C7A', status:'new', title:'NEW Chem Quest: The Displacement Squatting Dispute (Reef · C2d)', desc:'Magnesium moved into Copper Sulphate\'s flat and refuses to leave because it\'s "higher up the reactivity series."' },
+    { id:'SQ-C7B', status:'new', title:'NEW Chem Quest: The Great Neutralisation Spill (Lab City · C2e)', desc:'An acidic puddle is slowly dissolving Captains Till & Bell\'s welcome mat — balance it to pH 7 without overshooting into alkali!' },
+    { id:'RO-01', status:'new', title:'Sample Roadside Oddity: The Polite First-Lab Vending Machine', desc:'Hums cheerfully on the road to Clockfields; dispenses a free mystery biscuit ONLY if you compliment its thermal insulation.' },
+    { id:'RO-02', status:'new', title:'Sample Roadside Oddity: Kevin House-Hunting', desc:'You bump into roaming Kevin trying to rent a spare bedroom from a snooty Neon atom who insists its outer shell is "already full, thank you."' }
   ];
   $('questGrid').innerHTML = QUESTS.map(q => `<div class="${cardCls(q.status)}" data-status="${q.status}"><div class="card-top">${stPill(q.status)}</div><h3>${q.title}</h3><p>${q.desc}</p>${voteHtml(q.id, 'Quest: ' + q.title)}</div>`).join('');
 
   /* ==================== VOTING, NOTES, FILTER, COPY & LIGHTBOX ==================== */
   function updateVoteCount() {
     const nV = Object.keys(fb.votes).length, nC = Object.values(fb.cnotes).filter(v => v && v.trim()).length, nS = Object.values(fb.notes).filter(v => v && v.trim()).length;
-    $('voteCount').textContent = `${nV} votes · ${nC + nS} notes${fb.roteZoneName ? ' · HQ named' : ''}`;
+    $('voteCount').textContent = `${nV} votes · ${nC + nS} notes`;
   }
   function renderVotes() {
     document.querySelectorAll('.cvote').forEach(el => {
@@ -1073,10 +1132,10 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     document.querySelectorAll('[data-status]').forEach(el => el.classList.toggle('hidden', f !== 'all' && el.dataset.status !== f));
   });
   $('clearVotes').onclick = () => {
-    if (!confirm('Clear all Round 6 votes, notes, and Crammer\'s HQ name?')) return;
-    fb = { votes: {}, roteZoneName: '', notes: {}, cnotes: {} }; saveFb();
+    if (!confirm('Clear all Round 7 votes and notes?')) return;
+    fb = { votes: {}, notes: {}, cnotes: {} }; saveFb();
     document.querySelectorAll('[data-note]').forEach(inp => inp.value = '');
-    renderExtraZones(); renderFullContinent(); renderVotes();
+    renderFullContinent(); renderVotes();
   };
   $('copyVotes').onclick = () => {
     const want = [], maybe = [], skip = [], itemNotes = [];
@@ -1087,7 +1146,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
       else if (v === 'skip') skip.push(`- [${id}] ${t}${suf}`);
       else if (n) itemNotes.push(`- [${id}] ${t}: ${n}`);
     });
-    const out = ['=== BREADVENTURE LAND ROUND 6 FEEDBACK ===', '', `CRAMMER'S HQ ZONE NAME: ${fb.roteZoneName || '(not picked yet)'}`];
+    const out = ['=== BREADVENTURE LAND ROUND 7 FEEDBACK ==='];
     if (want.length) out.push('', '✓ WANT:', ...want);
     if (maybe.length) out.push('', '? MAYBE:', ...maybe);
     if (skip.length) out.push('', '✗ SKIP:', ...skip);

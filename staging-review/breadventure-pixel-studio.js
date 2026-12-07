@@ -616,6 +616,92 @@ window.BV_STUDIO = (() => {
           a.r(30, 6, 6, 7, '#fef3c7').d('#dc2626', [32, 8], [33, 10]); // passive-aggressive slip!
         })
       ])
+    }],
+    /* ROUND 7 LOCKED LOCAL NPCS + NEW CHEMISTRY NPCS */
+    marv42: [{
+      label: 'Locked ★ · M.A.R.V.-42 (First-Lab Terminal)',
+      src: () => char42([
+        layer(a => { // brass-cased antique CRT terminal on stubby legs with depressed green screen face
+          a.r(10, 8, 20, 17, '#b45309').r(12, 10, 16, 12, '#0f172a').r(14, 25, 12, 11, '#78350f');
+          a.dr(15, 14, 3, 2, '#4ade80').dr(22, 14, 3, 2, '#4ade80').d('#4ade80', [17, 19], [18, 18], [19, 18], [20, 18], [21, 18], [22, 19]); // weary frown
+          a.r(12, 36, 4, 4, '#475569').r(24, 36, 4, 4, '#475569').r(18, 3, 4, 5, '#64748b').spark(20, 1, '#facc15');
+          a.r(30, 22, 6, 8, '#fef3c7').d('#0284c7', [32, 24], [33, 26]); // visitor sign-in book
+        })
+      ])
+    }],
+    tide_sal: [{
+      label: 'Locked ★ · Tide-Watcher Sal (Pickled Hermit)',
+      src: () => char42([
+        layer(a => { // pickled-cucumber lighthouse hermit in yellow oilskin rain hat & coat!
+          a.r(11, 19, 18, 18, '#eab308').r(9, 21, 3, 10, '#ca8a04').r(28, 21, 3, 10, '#ca8a04');
+          a.r(14, 37, 4, 3, '#1e293b').r(22, 37, 4, 3, '#1e293b');
+          a.e(19.5, 12, 6.5, 7, '#16a34a').d('#14532d', [15, 10], [23, 13], [16, 15], [22, 16]); // pickle bumps
+          a.dr(16, 11, 2, 2, '#ffffff').dr(21, 11, 2, 2, '#ffffff').d(INKC, [17, 11], [22, 11]);
+          a.r(10, 4, 20, 4, '#facc15').r(13, 1, 14, 4, '#eab308'); // sou'wester hat!
+          a.r(4, 22, 5, 7, '#38bdf8').d('#ffffff', [6, 24]).spark(6, 19, '#67e8f9'); // brine lantern
+        })
+      ])
+    }],
+    magnet_bernie: [{
+      label: 'Locked ★ · Scrap-Magnet Bernie',
+      src: () => char42([
+        layer(a => { // tin-plated scavenger stuck with red/blue magnets & holding a giant spanner!
+          a.r(12, 18, 16, 18, '#64748b').r(10, 20, 3, 9, '#94a3b8').r(27, 20, 3, 9, '#94a3b8');
+          a.r(14, 36, 4, 4, '#334155').r(22, 36, 4, 4, '#334155');
+          a.r(13, 6, 14, 12, '#cbd5e1').dr(16, 10, 2, 2, '#facc15').dr(22, 10, 2, 2, '#facc15').d(INKC, [17, 14], [19, 15], [21, 14]);
+          a.r(9, 10, 4, 4, '#dc2626').r(27, 11, 4, 4, '#2563eb').r(14, 23, 5, 4, '#dc2626').r(21, 26, 5, 4, '#2563eb'); // stuck magnets!
+          a.r(31, 14, 3, 16, '#94a3b8').r(29, 11, 7, 4, '#cbd5e1'); // giant spanner
+        })
+      ])
+    }],
+    hark_toad: [{
+      label: 'Locked ★ · Hark the Unheard (Sandstone Toad)',
+      src: () => char42([
+        layer(a => { // terracotta canyon toad with giant cupped acoustic ears & sound rings!
+          a.e(19.5, 28, 11, 9, '#d97706').e(19.5, 30, 7, 5, '#fde68a');
+          a.r(10, 35, 6, 4, '#b45309').r(24, 35, 6, 4, '#b45309');
+          a.e(19.5, 16, 9, 6, '#ea580c').e(9, 15, 4, 5, '#f59e0b').e(30, 15, 4, 5, '#f59e0b'); // acoustic ears
+          a.dr(15, 13, 3, 3, '#fef08a').dr(22, 13, 3, 3, '#fef08a').d(INKC, [16, 14], [23, 14]);
+          a.spark(5, 8, '#38bdf8').spark(34, 8, '#38bdf8');
+        })
+      ])
+    }],
+    lost_examiner: [{
+      label: 'Locked ★ · The Lost Examiner (Sublimation Crags)',
+      src: () => char42([
+        layer(a => { // Crammer's scout bundled in beige winter parka & snow goggles holding upside-down syllabus!
+          a.r(11, 18, 18, 18, '#d6d3d1').r(9, 20, 3, 9, '#a8a29e').r(28, 20, 3, 9, '#a8a29e');
+          a.r(14, 36, 4, 4, '#57534e').r(22, 36, 4, 4, '#57534e');
+          a.e(19.5, 11, 8, 7, '#e7e5e4').r(14, 8, 12, 5, '#bae6fd').d('#0284c7', [16, 10], [23, 10]); // snow goggles
+          a.r(13, 16, 14, 3, '#dc2626'); // red wool scarf
+          a.r(30, 19, 7, 10, '#ffffff').d('#94a3b8', [32, 22], [34, 24], [32, 26]); // upside-down syllabus
+        })
+      ])
+    }],
+    skipper_mendel: [{
+      label: 'NEW Chem · Skipper Mendeleev-ish',
+      src: () => char42([
+        layer(a => { // salt-crusted angler in striped knit jumper with periodic tackle box!
+          a.r(12, 19, 16, 17, '#1e3a8a').dr(12, 23, 16, 2, '#f8fafc').dr(12, 29, 16, 2, '#f8fafc');
+          a.r(14, 36, 4, 4, '#78350f').r(22, 36, 4, 4, '#78350f');
+          a.r(14, 7, 12, 11, '#f1c27d').r(12, 14, 16, 6, '#e2e8f0'); // salty white beard!
+          a.r(13, 3, 14, 5, '#0f766e').dr(16, 10, 2, 2, INKC).dr(22, 10, 2, 2, INKC);
+          a.r(30, 24, 8, 7, '#dc2626').dr(31, 25, 2, 2, '#facc15').dr(35, 25, 2, 2, '#38bdf8'); // periodic tackle box!
+          a.line(8, 22, 4, 4, '#92400e', 2).spark(4, 3, '#67e8f9');
+        })
+      ])
+    }],
+    distilla_chem: [{
+      label: 'NEW Chem · Distilla the Barista-Alchemist',
+      src: () => char42([
+        layer(a => { // copper-coil distillation barista with glowing fractional espresso flask!
+          a.r(12, 19, 16, 18, '#78350f').r(14, 21, 12, 14, '#15803d'); // green barista apron
+          a.r(14, 37, 4, 3, '#1e293b').r(22, 37, 4, 3, '#1e293b');
+          a.e(19.5, 11, 7, 7, '#f59e0b').r(14, 5, 12, 4, '#b45309'); // copper kettle-head & steam cap
+          a.dr(16, 11, 2, 2, '#ffffff').dr(22, 11, 2, 2, '#ffffff').d(INKC, [17, 11], [23, 11]);
+          a.r(29, 20, 7, 10, '#bae6fd').r(30, 25, 5, 4, '#451a03').spark(32, 17, '#fde047'); // fractional coffee!
+        })
+      ])
     }]
   };
 
@@ -766,6 +852,63 @@ window.BV_STUDIO = (() => {
     new_ironfiling: [{
       label: 'NEW · Rogue Iron Filing Swarm',
       src: () => art48([layer(a => { a.e(24, 26, 14, 11, '#334155').r(8, 22, 8, 10, '#dc2626').r(32, 22, 8, 10, '#2563eb'); a.dr(18, 22, 4, 4, '#facc15').dr(26, 22, 4, 4, '#facc15').d(INKC, [20, 23], [27, 23]); a.line(12, 12, 24, 8, '#64748b', 2).line(24, 8, 36, 12, '#64748b', 2).spark(24, 5, '#38bdf8'); })])
+    }],
+    /* ROUND 7 LOCKED MOBS (6) + NEW BALANCED BIO/CHEM/ZONE BOSSES (8) */
+    mob_invigilator: [{
+      label: 'Locked ★ · The Silent Invigilator',
+      src: () => art48([layer(a => { a.tri(24, 8, 32, 13, '#d6d3d1').r(16, 10, 16, 12, '#e7e5e4'); a.dr(19, 14, 3, 2, '#1e293b').dr(26, 14, 3, 2, '#1e293b'); a.r(23, 18, 2, 5, '#94a3b8'); a.r(8, 38, 32, 4, '#92400e').spark(36, 36, '#facc15'); })])
+    }],
+    mob_highlighted: [{
+      label: 'Locked ★ · Rogue Highlighted Paragraph',
+      src: () => art48([layer(a => { a.r(8, 10, 32, 28, '#fef08a').dr(11, 14, 26, 3, '#facc15').dr(11, 21, 26, 3, '#facc15').dr(11, 28, 20, 3, '#facc15'); a.dr(16, 17, 4, 4, '#ffffff').dr(28, 17, 4, 4, '#ffffff').d(INKC, [18, 18], [29, 18]); a.d(INKC, [20, 26], [22, 25], [24, 25], [26, 26]); a.spark(6, 10, '#fde047').spark(41, 10, '#fde047'); })])
+    }],
+    mob_raisin: [{
+      label: 'Locked ★ · The Plasmolysed Raisin',
+      src: () => art48([layer(a => { a.e(24, 27, 13, 11, '#581c87').e(21, 25, 6, 5, '#7e22ce').e(28, 29, 5, 4, '#4c1d95'); a.dr(18, 22, 4, 4, '#ffffff').dr(26, 22, 4, 4, '#ffffff').d(INKC, [20, 24], [27, 24]); a.d('#e9d5ff', [20, 31], [22, 30], [24, 30], [26, 31]); a.e(38, 14, 3, 4, '#38bdf8'); })])
+    }],
+    mob_labreport: [{
+      label: 'Locked ★ · Half-Finished Lab Report',
+      src: () => art48([layer(a => { a.r(11, 9, 26, 32, '#f8fafc').dr(14, 14, 20, 2, '#94a3b8').dr(14, 19, 16, 2, '#94a3b8'); a.r(15, 29, 18, 6, '#dc2626').d('#ffffff', [18, 31], [21, 31], [24, 31], [27, 31]); a.dr(17, 12, 3, 3, INKC).dr(28, 12, 3, 3, INKC); a.line(11, 24, 5, 20, '#cbd5e1', 3).line(37, 24, 43, 20, '#cbd5e1', 3); })])
+    }],
+    mob_bunsen: [{
+      label: 'Locked ★ · The Unattended Bunsen',
+      src: () => art48([layer(a => { a.r(13, 33, 22, 8, '#64748b').r(20, 22, 8, 11, '#94a3b8'); a.tri(24, 4, 20, 9, '#f59e0b').tri(24, 10, 12, 5, '#fef08a'); a.dr(20, 14, 3, 3, '#ffffff').dr(26, 14, 3, 3, '#ffffff').d(INKC, [21, 15], [27, 15]); a.spark(14, 10, '#fde047').spark(34, 10, '#f97316'); })])
+    }],
+    mob_sloth: [{
+      label: 'Locked ★ · The Fractional Sloth',
+      src: () => art48([layer(a => { a.r(4, 10, 40, 4, '#94a3b8'); a.e(24, 26, 14, 10, '#1e293b').r(13, 13, 5, 12, '#334155').r(30, 13, 5, 12, '#334155'); a.e(24, 23, 8, 6, '#475569').dr(20, 22, 3, 2, '#facc15').dr(26, 22, 3, 2, '#facc15'); a.spark(38, 22, '#f97316'); })])
+    }],
+    boss_decomposer: [{
+      label: 'NEW Bio Boss · Chief Decomposer (Union Rep)',
+      src: () => art48([layer(a => { a.e(24, 12, 18, 7, '#b45309').e(24, 15, 14, 5, '#fef3c7'); a.r(13, 18, 22, 22, '#facc15').dr(13, 26, 22, 3, '#e2e8f0').dr(13, 32, 22, 3, '#e2e8f0'); a.dr(18, 20, 3, 3, INKC).dr(27, 20, 3, 3, INKC); a.r(35, 20, 8, 12, '#92400e').dr(36, 22, 6, 8, '#ffffff'); })])
+    }],
+    boss_turgid: [{
+      label: 'NEW Bio Boss · The Turgid King',
+      src: () => art48([layer(a => { a.e(24, 26, 17, 14, '#38bdf8').e(20, 21, 6, 4, '#bae6fd'); a.r(18, 7, 12, 6, '#facc15').d('#dc2626', [24, 9]); a.dr(16, 22, 4, 4, '#ffffff').dr(28, 22, 4, 4, '#ffffff').d(INKC, [18, 23], [29, 23]); a.r(4, 20, 7, 6, '#ef4444').r(37, 20, 7, 6, '#ef4444'); })])
+    }],
+    boss_banyan: [{
+      label: 'NEW Bio Boss · Grandpa Banyan, Hoarder of Lux',
+      src: () => art48([layer(a => { a.e(24, 14, 19, 11, '#15803d').r(9, 10, 12, 7, '#1d4ed8').r(27, 10, 12, 7, '#1d4ed8'); a.r(16, 23, 16, 18, '#78350f'); a.r(17, 26, 6, 4, '#111111').r(25, 26, 6, 4, '#111111').r(23, 27, 2, 2, '#111111'); a.spark(24, 4, '#facc15'); })])
+    }],
+    boss_halides: [{
+      label: 'NEW Chem Boss · The Halide Bullies (Cl & Br)',
+      src: () => art48([layer(a => { a.e(15, 26, 11, 11, '#a3e635').e(33, 26, 11, 11, '#c2410c'); a.dr(11, 22, 3, 3, INKC).dr(17, 22, 3, 3, INKC).dr(29, 22, 3, 3, INKC).dr(35, 22, 3, 3, INKC); a.d('#ffffff', [12, 29], [15, 29], [18, 29], [30, 29], [33, 29], [36, 29]); a.spark(15, 12, '#bef264').spark(33, 12, '#f97316'); })])
+    }],
+    mob_kettle: [{
+      label: 'NEW Chem Mob · The Exothermic Kettle',
+      src: () => art48([layer(a => { a.e(24, 28, 14, 12, '#dc2626').e(24, 28, 10, 8, '#f97316').r(17, 14, 14, 4, '#78350f'); a.line(36, 24, 43, 16, '#b45309', 4); a.dr(18, 25, 4, 4, '#fef08a').dr(26, 25, 4, 4, '#fef08a').d(INKC, [20, 26], [27, 26]); a.e(43, 10, 4, 3, '#f8fafc').spark(24, 9, '#facc15'); })])
+    }],
+    boss_fridgemag: [{
+      label: 'NEW Phys Boss · Baron Von Fridge-Magnet',
+      src: () => art48([layer(a => { a.r(13, 12, 22, 28, '#64748b').r(16, 6, 16, 8, '#94a3b8'); a.r(15, 16, 6, 5, '#dc2626').r(26, 16, 6, 5, '#2563eb').r(17, 25, 5, 5, '#facc15').r(25, 27, 6, 4, '#22c55e'); a.dr(19, 9, 3, 2, '#facc15').dr(26, 9, 3, 2, '#facc15'); })])
+    }],
+    boss_reverb: [{
+      label: 'NEW Phys Boss · The Infinite Reverb',
+      src: () => art48([layer(a => { a.e(24, 24, 18, 16, '#b45309').e(24, 24, 12, 10, '#451a03').e(24, 24, 6, 5, '#facc15'); a.spark(6, 12, '#38bdf8').spark(42, 12, '#38bdf8').spark(6, 36, '#38bdf8').spark(42, 36, '#38bdf8'); })])
+    }],
+    boss_timer90: [{
+      label: 'NEW Syllabus Boss · The 90-Minute Invigilator',
+      src: () => art48([layer(a => { a.r(8, 12, 32, 20, '#e7e5e4').r(11, 15, 26, 14, '#111111'); a.d('#ef4444', [14, 19], [15, 19], [16, 19], [16, 21], [16, 23], [20, 19], [20, 21], [20, 23], [22, 19], [22, 21], [22, 23], [25, 20], [25, 23], [29, 19], [29, 21], [29, 23], [33, 19], [33, 21], [33, 23]); a.r(15, 32, 5, 9, '#475569').r(28, 32, 5, 9, '#475569'); })])
     }]
   };
 
