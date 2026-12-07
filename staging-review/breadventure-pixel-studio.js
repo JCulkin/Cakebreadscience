@@ -503,26 +503,10 @@ window.BV_STUDIO = (() => {
         layer(a => { a.tri(6, 17, 10, 4, '#67e8f9').d('#ffffff', [6, 21]).spark(6, 14, '#38bdf8'); })
       ])
     }],
-    /* 3 BRAND-NEW FUNNY NON-HUMAN NEWTONIANS LEADER ALTERNATIVES (Round 5!) */
+    /* Locked Newtonians Leader: Sir Isaac Pip (Apple-Headed Knight!) */
     phys_leaders: [
       {
-        label: 'A · Admiral Compass (Living Brass Compass-Sailor)',
-        src: () => char42([
-          layer(a => { // navy naval coat with brass epaulettes + compass-rose buttons!
-            a.r(12, 19, 16, 19, '#1e3a8a').r(9, 20, 4, 9, '#1d4ed8').r(27, 20, 4, 9, '#1d4ed8');
-            a.r(11, 18, 5, 3, '#facc15').r(24, 18, 5, 3, '#facc15'); // gold epaulettes!
-            a.r(17, 20, 6, 14, '#fef3c7').d('#dc2626', [19, 23], [20, 23]).d('#38bdf8', [19, 27], [20, 27]);
-            a.r(15, 37, 4, 3, '#0f172a').r(21, 37, 4, 3, '#0f172a');
-          }),
-          layer(a => { // brass compass-dial head with red-and-blue spinning magnetic hat-needle on top!
-            a.e(19.5, 11, 8, 7.5, '#d97706').e(19.5, 11, 6, 5.5, '#fffbeb');
-            a.dr(16, 10, 2, 2, '#1e3a8a').dr(22, 10, 2, 2, '#1e3a8a').d('#78350f', [17, 14], [19, 15], [21, 15], [23, 14]);
-            a.r(11, 2, 18, 3, '#1e293b').line(10, 1, 20, 1, '#dc2626', 2).line(20, 1, 30, 1, '#2563eb', 2); // red N / blue S compass-needle hat!
-          })
-        ])
-      },
-      {
-        label: 'B · Sir Isaac Pip (Apple-Headed Knight)',
+        label: 'Locked In · Sir Isaac Pip (Apple-Headed Knight)',
         src: () => char42([
           layer(a => { // gleaming silver plate armour + gold trim!
             a.r(12, 19, 16, 18, '#94a3b8').r(9, 20, 4, 9, '#cbd5e1').r(27, 20, 4, 9, '#cbd5e1');
@@ -534,22 +518,6 @@ window.BV_STUDIO = (() => {
             a.r(19, 0, 2, 4, '#78350f').e(23, 1, 3, 1.5, '#22c55e'); // stalk + green leaf!
             a.dr(16, 9, 2, 2, INKC).dr(22, 9, 2, 2, INKC).d(INKC, [18, 13], [19, 14], [20, 14], [21, 13]);
             a.spark(11, 14, '#38bdf8').spark(28, 14, '#38bdf8'); // tiny gravity-float sparkles under apple!
-          })
-        ])
-      },
-      {
-        label: 'C · Madam Hertz (The Oscillating Bronze Bell)',
-        src: () => char42([
-          layer(a => { // sweeping bronze-and-violet bell-shaped gown + acoustic wave trim!
-            a.tri(19.5, 16, 23, 12, '#b45309').r(13, 21, 14, 15, '#d97706');
-            a.dr(12, 34, 16, 3, '#facc15').e(19.5, 39, 3, 2.5, '#f59e0b'); // golden bell clapper!
-            a.r(9, 21, 3, 7, '#d97706').r(28, 21, 3, 7, '#d97706');
-          }),
-          layer(a => { // gleaming brass tuning-fork crest + smiling sound-wave face!
-            a.e(19.5, 11, 7, 6.5, '#f59e0b').e(19.5, 11, 5, 4.5, '#fef3c7');
-            a.r(15, -1, 2, 7, '#cbd5e1').r(23, -1, 2, 7, '#cbd5e1').r(15, 4, 10, 2, '#cbd5e1'); // tuning-fork crown!
-            a.dr(17, 10, 2, 2, INKC).dr(21, 10, 2, 2, INKC).d(INKC, [18, 13], [19, 14], [20, 14], [21, 13]);
-            a.spark(11, 1, '#38bdf8').spark(29, 1, '#38bdf8'); // 440 Hz hum waves!
           })
         ])
       }
@@ -821,36 +789,16 @@ window.BV_STUDIO = (() => {
         ])
       }
     ],
-    /* Periodic League Hall: 3 MORE BUILDING-LIKE Measuring-Cylinder Guildhalls (per user note "yes but slightly more building like")! */
+    /* Locked Periodic League Hall: V3b Brick Labhouse & Twin Cylinder Turrets! */
     gh_chem_new: [
       {
-        label: 'V3a · Measuring-Cylinder Manor',
-        src: () => art48([layer(a => {
-          a.r(6, 22, 36, 20, '#fef3c7').tri(11, 15, 7, 6, '#0369a1').tri(37, 15, 7, 6, '#0369a1'); // stone guildhouse wings + blue pitched roofs!
-          a.r(18, 4, 12, 26, '#e0f2fe').r(16, 3, 16, 3, '#0284c7').r(19, 14, 10, 16, '#38bdf8'); // central graduated measuring-cylinder belltower!
-          [8, 12, 16, 20, 24].forEach(y => a.dr(19, y, 4, 1, '#1e293b'));
-          a.dr(9, 27, 5, 6, '#bae6fd').dr(34, 27, 5, 6, '#bae6fd').r(20, 31, 8, 11, '#78350f').d('#facc15', [26, 36]); // arched guild door + windows!
-          a.spark(24, 1, '#67e8f9');
-        })])
-      },
-      {
-        label: 'V3b · Brick Labhouse & Twin Cylinder Turrets',
+        label: 'Locked In · V3b Brick Labhouse & Twin Cylinder Turrets',
         src: () => art48([layer(a => {
           a.tri(24, 12, 10, 14, '#475569').r(11, 22, 26, 20, '#b91c1c'); // classic Victorian brick labhouse!
           a.r(5, 8, 8, 34, '#e0f2fe').r(6, 18, 6, 24, '#0ea5e9').r(35, 8, 8, 34, '#e0f2fe').r(36, 21, 6, 21, '#a855f7'); // twin graduated cylinder turrets!
           [12, 17, 22, 27].forEach(y => { a.dr(6, y, 3, 1, '#1e293b'); a.dr(39, y, 3, 1, '#1e293b'); });
           a.dr(15, 25, 5, 6, '#fef08a').dr(28, 25, 5, 6, '#fef08a').r(21, 32, 6, 10, '#451a03');
           a.spark(9, 5, '#38bdf8').spark(39, 5, '#e879f9');
-        })])
-      },
-      {
-        label: 'V3c · Graduated Glass-Atrium Guildhall',
-        src: () => art48([layer(a => {
-          a.r(6, 20, 36, 22, '#cbd5e1').r(4, 18, 40, 3, '#475569'); // grand stone chemistry hall with cornice
-          a.r(15, 5, 18, 22, '#e0f2fe').r(14, 4, 20, 2, '#f59e0b').r(17, 13, 14, 14, '#2dd4bf'); // graduated glass atrium dome with teal meniscus!
-          [9, 13, 17, 21].forEach(y => a.dr(16, y, 5, 1, '#1e293b'));
-          a.dr(8, 25, 5, 7, '#38bdf8').dr(35, 25, 5, 7, '#38bdf8').r(19, 30, 10, 12, '#1e293b').d('#facc15', [23, 35]);
-          a.spark(24, 1, '#fde047');
         })])
       }
     ],
