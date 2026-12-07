@@ -907,8 +907,25 @@ window.BV_STUDIO = (() => {
       src: () => art48([layer(a => { a.e(24, 24, 18, 16, '#b45309').e(24, 24, 12, 10, '#451a03').e(24, 24, 6, 5, '#facc15'); a.spark(6, 12, '#38bdf8').spark(42, 12, '#38bdf8').spark(6, 36, '#38bdf8').spark(42, 36, '#38bdf8'); })])
     }],
     boss_timer90: [{
-      label: 'NEW Syllabus Boss · The 90-Minute Invigilator',
+      label: 'Locked ★ · The 90-Minute Invigilator',
       src: () => art48([layer(a => { a.r(8, 12, 32, 20, '#e7e5e4').r(11, 15, 26, 14, '#111111'); a.d('#ef4444', [14, 19], [15, 19], [16, 19], [16, 21], [16, 23], [20, 19], [20, 21], [20, 23], [22, 19], [22, 21], [22, 23], [25, 20], [25, 23], [29, 19], [29, 21], [29, 23], [33, 19], [33, 21], [33, 23]); a.r(15, 32, 5, 9, '#475569').r(28, 32, 5, 9, '#475569'); })])
+    }],
+    /* ROUND 8 NEW BOSSES (Adventure Time / KoL dry-weird tone!) */
+    boss_mito: [{
+      label: 'NEW Bio Boss · The Misplaced Mitochondrion',
+      src: () => art48([layer(a => { a.e(24, 25, 19, 12, '#ea580c').e(24, 25, 15, 8, '#fbbf24'); a.line(13, 25, 17, 19, '#b45309', 2).line(17, 19, 21, 30, '#b45309', 2).line(21, 30, 27, 19, '#b45309', 2).line(27, 19, 32, 30, '#b45309', 2).line(32, 30, 35, 23, '#b45309', 2); a.dr(18, 22, 3, 3, '#ffffff').dr(27, 22, 3, 3, '#ffffff').d(INKC, [19, 23], [28, 23]); a.spark(8, 13, '#facc15').spark(40, 13, '#facc15').spark(24, 8, '#fde047'); })])
+    }],
+    boss_stoma: [{
+      label: 'NEW Bio Boss · The Sunken Stoma',
+      src: () => art48([layer(a => { a.e(24, 25, 19, 15, '#57534e').e(14, 25, 7, 12, '#16a34a').e(34, 25, 7, 12, '#16a34a').e(24, 25, 6, 11, '#0f172a'); a.dr(12, 21, 3, 3, '#fef08a').dr(33, 21, 3, 3, '#fef08a').d(INKC, [13, 22], [34, 22]); a.spark(24, 8, '#67e8f9').spark(20, 12, '#bae6fd').spark(28, 11, '#bae6fd'); })])
+    }],
+    boss_fluffington: [{
+      label: 'NEW Bio Boss · Sir Fluffington IV (Over-Bred Pigeon)',
+      src: () => art48([layer(a => { a.e(24, 27, 18, 13, '#f8fafc').e(11, 22, 9, 9, '#e2e8f0').e(37, 22, 9, 9, '#e2e8f0').e(24, 15, 8, 7, '#ffffff'); a.r(20, 6, 8, 5, '#facc15').d('#dc2626', [24, 8]); a.dr(20, 14, 2, 2, INKC).dr(26, 14, 2, 2, INKC).tri(24, 17, 3, 2, '#f97316'); a.r(19, 39, 3, 5, '#f97316').r(26, 39, 3, 5, '#f97316'); })])
+    }],
+    boss_compass: [{
+      label: 'NEW Phys Boss · The North-Pole Monolith',
+      src: () => art48([layer(a => { a.e(24, 25, 16, 16, '#b45309').e(24, 25, 13, 13, '#fffbeb'); a.tri(24, 7, 18, 6, '#dc2626').tri(24, 43, -18, 6, '#2563eb'); a.e(24, 25, 4, 4, '#facc15').dr(18, 22, 2, 2, INKC).dr(28, 22, 2, 2, INKC); a.spark(24, 4, '#ef4444').spark(41, 25, '#38bdf8'); })])
     }]
   };
 
