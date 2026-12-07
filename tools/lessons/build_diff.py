@@ -8,9 +8,11 @@ baseline into lessons/diff/base-assets/ so the Before pane renders old CSS/JS
 diagrams faithfully without duplicating any lesson images.
 """
 import argparse
+from collections import Counter
 import difflib
 import html as html_lib
 import json
+import math
 import pathlib
 import re
 import subprocess
@@ -158,42 +160,129 @@ def extract_scripts(html: str) -> list[str]:
 
 
 def word_set(s: str) -> set[str]:
-    stop = {"the", "and", "for", "with", "that", "this", "from", "are", "you", "your", "into", "what", "when", "how", "why", "not", "can", "all", "its", "have", "has", "slide"}
-    return {w for w in re.findall(r"[a-z0-9]{3,}", (s or "").lower()) if w not in stop}
+    stop = {
+        "the", "and", "for", "with", "that", "this", "from", "are", "you", "your",
+        "into", "what", "when", "how", "why", "not", "can", "all", "its", "have",
+        "has", "slide", "pptx", "lesson", "edexcel", "igcse", "mark", "marks",
+        "scheme", "question", "exam", "check", "diagram", "true", "false", "answer",
+    }
+    return {w for w in re.findall(r"[a-z0-9]{2,}", (s or "").lower()) if w not in stop and not w.isdigit()}
 
 
-def match_pptx_slides(pptx_slides: list[dict], new_slides: list[dict]) -> list[int]:
-    """Return a 0-based pptxSlides index for each slide in new_slides (monotonic + text similarity)."""
-    if not pptx_slides:
-        return [0] * len(new_slides)
-    n_p = len(pptx_slides)
-    n_h = max(1, len(new_slides))
-    p_title_w = [word_set(p.get("title", "")) for p in pptx_slides]
-    p_text_w = [word_set(p.get("text", "")) for p in pptx_slides]
-    out = []
-    cursor = 0
-    for i, ns in enumerate(new_slides):
-        ht = word_set(ns.get("title", ""))
-        hp = word_set(ns.get("plain", ""))
-        expected = int(round(i * (n_p - 1) / max(1, n_h - 1)))
-        # Search in a generous window around expected/cursor so splits/reorders still find their slide
-        lo = max(0, min(cursor, expected) - 4)
-        hi = min(n_p - 1, max(cursor + 6, expected + 6))
-        best_j = max(0, min(n_p - 1, expected))
-        best_sc = -1.0
-        for j in range(lo, hi + 1):
-            t_ov = len(ht & p_title_w[j]) / max(1, len(ht | p_title_w[j])) if (ht and p_title_w[j]) else 0.0
-            p_ov = len(hp & p_text_w[j]) / max(1, len(hp | p_text_w[j])) if (hp and p_text_w[j]) else 0.0
-            dist_pen = abs(j - expected) / max(1, n_p) * 0.22
-            sc = t_ov * 1.6 + p_ov * 1.1 - dist_pen
-            if sc > best_sc:
-                best_sc = sc
-                best_j = j
-        # Only lock onto a high-confidence match; otherwise follow smooth proportional progression
-        if best_sc < 0.08:
-            best_j = max(0, min(n_p - 1, expected))
-        cursor = max(cursor, best_j)
-        out.append(best_j)
+def _clean_pptx_title(t: str) -> str:
+    # Strip multi-file source prefixes like "[Plants] " added by render_pptx.py so they don't distort similarity
+    return re.sub(r"^\[[^\]]+\]\s*", "", t or "").strip()
+
+
+def align_pptx_slides(pptx_slides: list[dict], new_slides: list[dict]) -> list[tuple[str, int | None, int | None]]:
+    """Build a unified, strictly monotonic walkthrough visiting EVERY PPTX slide and EVERY HTML slide.
+
+    Returns a list of (step_kind, pptx_idx, html_idx) tuples where:
+      - step_kind == 'both': both PPTX[pptx_idx] and HTML[html_idx] advance together
+      - step_kind == 'pptx': PPTX[pptx_idx] advances while HTML holds on html_idx
+      - step_kind == 'html': HTML[html_idx] advances while PPTX holds on pptx_idx
+
+    Guarantees:
+      - Every PPTX slide 0..m-1 is advanced onto exactly once, in order.
+      - Every HTML slide 0..n-1 is advanced onto exactly once, in order.
+    """
+    m, n = len(pptx_slides), len(new_slides)
+    if m == 0:
+        return [("html", None, j) for j in range(n)]
+    if n == 0:
+        return [("pptx", i, None) for i in range(m)]
+
+    p_tw = [word_set(_clean_pptx_title(p.get("title", ""))) for p in pptx_slides]
+    p_bw = [word_set(p.get("text", "")) | p_tw[i] for i, p in enumerate(pptx_slides)]
+    h_tw = [word_set(s.get("title", "")) for s in new_slides]
+    h_bw = [word_set(s.get("plain", "")) | h_tw[j] for j, s in enumerate(new_slides)]
+
+    # IDF weighting so distinctive science vocabulary (e.g. "villus", "commutator") anchors alignment
+    df: Counter[str] = Counter()
+    for d in p_bw + h_bw:
+        for w in d:
+            df[w] += 1
+    total_docs = max(1, m + n)
+    idf = {w: math.log((total_docs + 1) / (c + 1)) + 1.0 for w, c in df.items()}
+
+    # Appended HTML Exam Q / Mark Scheme / Diagram Check slides should not greedily steal unrelated PPTX slides
+    tail_re = re.compile(r"^(exam\s*q|exam\s+question|mark\s*scheme|diagram\s+(check|question))", re.I)
+    h_is_tail_q = [bool(tail_re.match((s.get("title", "") or "").strip())) for s in new_slides]
+
+    def wcos(a: set[str], b: set[str]) -> float:
+        if not a or not b:
+            return 0.0
+        inter = sum(idf.get(w, 1.0) for w in (a & b))
+        if inter == 0.0:
+            return 0.0
+        da = sum(idf.get(w, 1.0) for w in a)
+        db = sum(idf.get(w, 1.0) for w in b)
+        return inter / math.sqrt(da * db)
+
+    sim = [[0.0] * n for _ in range(m)]
+    for i in range(m):
+        for j in range(n):
+            val = 0.50 * wcos(p_tw[i], h_tw[j]) + 0.50 * wcos(p_bw[i], h_bw[j])
+            if h_is_tail_q[j]:
+                val *= 0.20
+            sim[i][j] = val
+
+    # Needleman-Wunsch with bounded hold-affinity bonus:
+    # - Genuine content overlap scores strongly (+1.8 * sim)
+    # - Between matched anchors, image-only slides pair 1-to-1 (PAIR_BASE = -0.075 > 2 * GAP = -0.090)
+    # - Unmatched tail Exam Q/Mark Scheme slides prefer holding PPTX (TAIL_PAIR_BASE = -0.11 < 2 * GAP)
+    # - HOLD_W (0.025) < abs(GAP) so DP never stalls on one slide to farm points
+    GAP = -0.045
+    PAIR_BASE = -0.075
+    TAIL_PAIR_BASE = -0.11
+    SIM_W = 1.8
+    HOLD_W = 0.025
+
+    neg = -1e9
+    dp = [[neg] * (n + 1) for _ in range(m + 1)]
+    bt = [[0] * (n + 1) for _ in range(m + 1)]  # 1=both, 2=pptx, 3=html
+    dp[0][0] = 0.0
+    for i in range(1, m + 1):
+        dp[i][0] = dp[i - 1][0] + GAP
+        bt[i][0] = 2
+    for j in range(1, n + 1):
+        dp[0][j] = dp[0][j - 1] + GAP
+        bt[0][j] = 3
+
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            sc = sim[i - 1][j - 1]
+            pbase = TAIL_PAIR_BASE if (h_is_tail_q[j - 1] and sc < 0.05) else PAIR_BASE
+            s_both = dp[i - 1][j - 1] + pbase + SIM_W * sc
+            s_pptx = dp[i - 1][j] + GAP + HOLD_W * sc
+            s_html = dp[i][j - 1] + GAP + HOLD_W * sc
+            best, move = s_both, 1
+            if s_pptx > best:
+                best, move = s_pptx, 2
+            if s_html > best:
+                best, move = s_html, 3
+            dp[i][j] = best
+            bt[i][j] = move
+
+    out: list[tuple[str, int | None, int | None]] = []
+    i, j = m, n
+    while i > 0 or j > 0:
+        mv = bt[i][j]
+        if mv == 1:
+            out.append(("both", i - 1, j - 1))
+            i -= 1
+            j -= 1
+        elif mv == 2:
+            out.append(("pptx", i - 1, max(0, j - 1) if j > 0 else 0))
+            i -= 1
+        else:
+            out.append(("html", max(0, i - 1) if i > 0 else 0, j - 1))
+            j -= 1
+    out.reverse()
+
+    # Hard invariants: every PPTX slide and every HTML slide is stepped onto once, in order
+    assert [p for mv, p, _ in out if mv in ("both", "pptx")] == list(range(m))
+    assert [h for mv, _, h in out if mv in ("both", "html")] == list(range(n))
     return out
 
 
@@ -701,20 +790,27 @@ def main() -> int:
                         use_pptx_round1 = False
 
                 if use_pptx_round1 and pptx_slides_meta:
-                    matched_idx = match_pptx_slides(pptx_manifest.get("slides", []), new_slides)
+                    aligned = align_pptx_slides(pptx_manifest.get("slides", []), new_slides)
                     before_label = f"PPTX ({pptx_manifest.get('source', 'original')})"
-                    entries = [
-                        {
-                            "kind": "added",
-                            "oldNum": pptx_slides_meta[matched_idx[i]]["origNum"],
-                            "pptxIdx": matched_idx[i],
-                            "newNum": s["num"],
-                            "title": s["title"],
+                    entries = []
+                    for step_kind, p_idx, h_idx in aligned:
+                        ps_meta = pptx_slides_meta[p_idx] if p_idx is not None else None
+                        ns = new_slides[h_idx] if h_idx is not None else None
+                        kind = "changed" if step_kind == "both" else ("removed" if step_kind == "pptx" else "added")
+                        title = (
+                            ps_meta["title"] if step_kind == "pptx" and ps_meta
+                            else (ns["title"] if ns else (ps_meta["title"] if ps_meta else ""))
+                        )
+                        entries.append({
+                            "kind": kind,
+                            "stepKind": step_kind,
+                            "oldNum": ps_meta["origNum"] if ps_meta else None,
+                            "pptxIdx": p_idx,
+                            "newNum": ns["num"] if ns else None,
+                            "title": title,
                             "oldHtml": None,
-                            "newHtml": s["html"],
-                        }
-                        for i, s in enumerate(new_slides)
-                    ]
+                            "newHtml": None,
+                        })
                 elif is_new_lesson:
                     entries = [
                         {
@@ -830,6 +926,7 @@ def main() -> int:
                 if use_pptx_round1 and pptx_slides_meta:
                     lesson_rec["pptxSource"] = pptx_manifest.get("source", "")
                     lesson_rec["pptxSlides"] = pptx_slides_meta
+                    lesson_rec["htmlByNum"] = {str(s["num"]): s["html"] for s in new_slides}
                 lessons_out.append(lesson_rec)
 
     out = {
