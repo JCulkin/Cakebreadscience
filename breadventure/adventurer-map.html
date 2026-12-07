@@ -565,7 +565,7 @@ function renderHud() {
     ${!ADV.can('spells') ? `<div class="hp mana lk" title="Mana and spells unlock at level ${ADV.unlockLv('spells')}">${ui('mana')} <span>${ui('lock', 13)} Lv ${ADV.unlockLv('spells')}</span></div>` : `<div class="hp mana" title="Mana for spells: +1 per flashcard, +1 per 3 right mission answers, plus overnight refill (+1 + 1 per 10 Magic). Holds up to 10 + Magic.">${ui('mana')} <div class="bar"><i style="width:${S.mana / s.mana * 100}%;background:#8b5cf6"></i></div>${S.mana}/${s.mana}<button class="btn alt" id="spellBtn" style="padding:2px 8px;font-size:13px;margin-left:4px" ${shared ? '' : 'disabled title="Connect to the shared world to cast spells or drink brews"'}>Spells${ADV.can('shop') && brewN ? ` &amp; ${brewN} brew${brewN === 1 ? '' : 's'}` : ''}${S.shield ? ` · ${ui('shield', 14)}` : ''}${['aura','fizz','calm'].filter(b => S[b]).map(b => ` · ${ui(BL.BREWS[b].px, 14)}`).join('')}</button></div>`}
     <div class="st"><span title="Coins">${ui('coin')} ${S.coins}</span></div>
     <div class="moves" title="${S.bonus ? `Includes ${S.bonus} extra from your teacher (kept until you use them)` : ''}">Moves ${S.moves > 8 ? `<b style="font-size:15px">${S.moves} left</b>` : S.moves ? [...Array(S.moves)].map((_, i) => `<span>${i + 1}</span>`).join('') : '<span class="used" style="width:auto;border-radius:11px;padding:0 7px">none left</span>'}${S.bonus ? ' ' + ui('gift', 15) : ''}</div></div>
-    <div class="hud-r">${conn === 'live' ? `<span class="conn ok" title="Synced with the shared world · boss fights happen at midnight">● Live · ${PEOPLE.length + 1} player${PEOPLE.length ? 's' : ''}</span>` : conn === 'connecting' ? `<span class="conn wait" title="Connecting to the shared world">◌ Connecting…</span>` : `<span class="conn off" title="Viewing map only — actions locked until reconnected">● Offline (view only)</span>`}
+    <div class="hud-r">${conn === 'live' ? `<span class="conn ok" title="Synced with the shared world · boss fights happen at midnight">● Live · ${PEOPLE.length + 1} player${PEOPLE.length ? 's' : ''}</span>` : conn === 'connecting' ? `<span class="conn wait" title="Connecting to the shared world">◌ Connecting…</span>` : conn === 'other-tab' ? `<span class="conn off" title="Paused because the map is open in another window">● Open in another window</span>` : `<span class="conn off" title="Viewing map only — actions locked until reconnected">● Offline (view only)</span>`}
     <div class="tools"><button class="btn alt" id="meBtn" title="Find me on the map">${ui('pin', 15)}<span class="t"> Find me</span></button><button class="btn alt" id="repBtn" title="Morning report">${ui('scroll', 15)}<span class="t"> Report</span></button>${IS_ADMIN() ? `<button class="btn alt" id="peekBtn" title="Admin: look at the other layer">${LAYER ? '⬆' : '⬇'}<span class="t"> ${LAYER ? 'Surface' : 'Underworld'}</span></button><button class="btn alt" id="fogBtn" title="Admin: see the whole map">${revealAll ? `${ui('fog', 15)}<span class="t"> Fog on</span>` : `${ui('eye', 15)}<span class="t"> Whole map</span>`}</button>` : ''}</div></div>`;
   $('questbar').innerHTML = S.chapter < 2 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 1 · everyone's quest</small><b>Free the Professor</b><span>${[0, 1, 2].map(i => `<span style="opacity:${i < ADV.keys() ? 1 : .22}">${ui('key', 15)}</span>`).join('')} ${ADV.keys()}/3 key pieces</span></div>`
     : `<img src="${icon('prof')}" alt=""><div><small>Chapter 2</small><b>The monsters wake</b><span>Superbug · Rust Wyrm · Half-Life Horror</span></div>`;
@@ -613,8 +613,17 @@ const SPELLS = BL.SPELL_INFO.map(sp => Object.assign({}, sp, SPELL_FN[sp.id])); 
    floor = up to 4 questions; 3 right clears it (coins; floor 3 also a brew and a loot item); 2 wrong ends the run.
    Answers go through QE.recordAnswer, so they count towards securing spec points like a mission. */
 const FLOOR_COINS = BL.FLOOR_COINS;
-function delve(k) {
-  if (!shared) return;
+let actionBusy = false;
+async function delve(k) {
+  if (!shared || !isActiveTab() || actionBusy) return;
+  if ((S.delve || {})[k] === QE.TODAY) { renderAll(); return; }
+  actionBusy = true;
+  /* Lock today's dungeon entry immediately so refreshing on Q1 cannot reroll questions or replay */
+  S.delve = S.delve || {};
+  S.delve[k] = QE.TODAY;
+  const lockedOk = await persist();
+  actionBusy = false;
+  if (!lockedOk) { renderAll(); return; }
   const P = PLACES[k], keys = new Set(); QE.allSubs().filter(s => P.subs.includes(s.key)).forEach(s => s.keys.forEach(x => keys.add(x)));
   let all = QUESTIONS.filter(q => keys.has(q.s));
   /* a Single Award course (/js/course.js) can leave a dungeon's theme thin: top up from the same topics, then the same science */
@@ -628,28 +637,29 @@ function delve(k) {
   const one = want => { for (const l of [want, want - 1, want + 1, want - 2, want + 2]) { const p = LV[l - 1]; if (p && p.length) return p.shift(); } return null; };
   const take = n => PLAN[Math.min(n, 2)].map(one).filter(Boolean).sort((a, b) => (a.lv || 1) - (b.lv || 1)).map(QE.inst);
   const NF = P.rooms.length, first = P.keep ? Math.min((S.depth || {})[k] || 0, NF - 1) : 0;   // the mine remembers how deep you got
-  const D = { k, P, floor: first, qs: take(first), i: 0, ok: 0, no: 0, coins: 0, got: [], right: 0, started: false };
+  const D = { k, P, floor: first, qs: take(first), i: 0, ok: 0, no: 0, coins: 0, got: [], right: 0 };
   QE.busy = true;
   const body = $('dunBody'), m = $('dunModal'); m.classList.add('on');
   const stairs = () => `<div class="stairs">${P.rooms.map((_, f) => `<span class="${f < D.floor ? 'done' : f === D.floor ? 'on' : ''}">${NF > 3 ? '' : 'Floor '}${f + 1}</span>`).join('')}</div>`;
-  const close = () => {
+  const close = async () => {
     m.classList.remove('on'); QE.busy = false;
     const p = QE.takePool(), stNow = ADV.stats();
     if (p.hp) S.health = Math.min(stNow.hp, S.health + p.hp);
     if (p.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + p.mana);
-    QE.gameChanged(); persist(); renderAll();
+    QE.gameChanged(); await persist(); renderAll();
   };
   function ask() {
     const q = D.qs[D.i]; let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : sh(q.o.map((o, j) => [o, j === 0]));
     if (q.svg && typeof DQ !== 'undefined') opts = DQ.order(opts, o => o[0]).opts;
     body.innerHTML = `${stairs()}<h2 style="margin:0">${P.name}</h2><div class="small">Floor ${D.floor + 1}: ${P.rooms[D.floor]} · 3 right to clear it · ${lvLabel(q)}</div>
       <div class="pips">${[0, 1, 2].map(j => `<i class="${j < D.ok ? 'ok' : ''}"></i>`).join('')}<span style="width:10px"></span>${[0, 1].map(j => `<i class="${j < D.no ? 'no' : ''}" style="border-color:#ef4444"></i>`).join('')}</div>
-      ${typeof DQ !== 'undefined' ? DQ.fig(q) : ''}<div class="dq">${nuc((q.tf !== undefined ? 'True or false? ' : '') + q.q)}</div><div class="dopts">${opts.map(([t, ok]) => `<button class="dopt" data-ok="${ok ? 1 : 0}">${nuc(t)}</button>`).join('')}</div><div id="dunFb"></div>`;
+      ${typeof DQ !== 'undefined' ? DQ.fig(q) : ''}<div class="dq">${nuc((q.tf !== undefined ? 'True or false? ' : '') + q.q)}</div><div class="dopts">${opts.map(([t], j) => `<button class="dopt" data-idx="${j}">${nuc(t)}</button>`).join('')}</div><div id="dunFb"></div>`;
     body.querySelectorAll('.dopt').forEach(b => b.onclick = () => {
-      if (!D.started) { D.started = true; S.delve = S.delve || {}; S.delve[k] = QE.TODAY; persist(); }
-      const ok = b.dataset.ok === '1'; body.querySelectorAll('.dopt').forEach(o => { o.disabled = true; if (o.dataset.ok === '1') o.classList.add('right'); }); if (!ok) b.classList.add('wrong');
+      if (!shared || !isActiveTab()) return;
+      const idx = +b.dataset.idx, ok = !!(opts[idx] && opts[idx][1]);
+      body.querySelectorAll('.dopt').forEach((o, j) => { o.disabled = true; if (opts[j] && opts[j][1]) o.classList.add('right'); }); if (!ok) b.classList.add('wrong');
       QE.recordAnswer(q, ok); let hurt = 0;
-      if (ok) { D.ok++; D.right++; if (D.right % 3 === 0) QE.earn({ mana: 1 }); } else { D.no++; hurt = Math.min(2, Math.max(0, S.health - 1)); S.health -= hurt; }
+      if (ok) { D.ok++; D.right++; if (D.right % 3 === 0) QE.earn({ mana: 1 }); } else { D.no++; hurt = Math.min(2, Math.max(0, S.health - 1)); S.health -= hurt; if (hurt > 0) persist(); }
       const cleared = D.ok >= 3, out = D.no >= 2;
       $('dunFb').innerHTML = `<div class="dx"><b class="${ok ? 'good' : 'bad'}">${ok ? 'Right.' : `Wrong${hurt ? `: a trap nips you (−${hurt} Health)` : ''}.`}</b> ${nuc(q.x || '')}</div><button class="btn gold" id="dunNext">${cleared ? 'Floor cleared →' : out ? 'Uh oh →' : 'Next →'}</button>`;
       $('dunNext').onclick = () => { if (cleared) floorDone(); else if (out) end(false); else { D.i++; ask(); } }; $('dunNext').focus();
@@ -685,7 +695,7 @@ function delve(k) {
   ask();
 }
 function showSpells() {
-  if (!shared) return;
+  if (!shared || !isActiveTab()) return;
   $('spellClose').onclick = () => $('spellModal').classList.remove('on');
   const m = $('spellModal'), s = ADV.stats();
   const LK = { heal: 'spells', shield: 'shield', fog: 'fog' };
@@ -697,16 +707,28 @@ function showSpells() {
   $('spellBody').innerHTML = `<h2 style="margin-top:0">${ui('mana', 22)} Spells & brews</h2><p>You have <b>${S.mana}</b> of ${s.mana} mana. Mana comes from revision (<b>+1 per flashcard</b>, <b>+1 per 3 right mission answers</b>) and refills by <b>+${1 + Math.floor(s.mag / 10)}</b> each night. More Magic raises max mana, Patch Up healing and overnight refill.</p>
     ${SPELLS.map(row).join('')}${ADV.can('shop') ? brewRows() : `<h3 style="margin:14px 0 4px;opacity:.5">${ui('flask', 18)} Brews · ${ui('lock', 14)} Level ${ADV.unlockLv('shop')}</h3><p class="small">Brews and the Tuck Shop open at level ${ADV.unlockLv('shop')}.${Object.values(S.brews).some(n => n > 0) ? ' The ones you have are kept for you.' : ''}</p>`}`;
   m.classList.add('on');
-  $('spellBody').querySelectorAll('[data-brew]').forEach(b => b.onclick = () => {
-    const id = b.dataset.brew, br = BL.BREWS[id]; if (!(S.brews[id] > 0)) return;
-    S.brews[id]--; QE.tally('brews'); LOG('•', `Drank ${br.name}`); let msg;
-    if (id === 'slushie') { const b0 = S.health; S.health = ADV.stats().hp; msg = `${ui('slushie')} Health refilled (+${S.health - b0}).`; }
+  $('spellBody').querySelectorAll('[data-brew]').forEach(b => b.onclick = async () => {
+    if (!shared || !isActiveTab() || actionBusy) return;
+    const id = b.dataset.brew, br = BL.BREWS[id]; if (!(S.brews[id] > 0) || (br.when === 'night' && S[id])) return;
+    actionBusy = true; b.disabled = true;
+    S.brews[id]--; let msg, extraOpts = {};
+    if (id === 'slushie') { const b0 = S.health; S.health = ADV.stats().hp; extraOpts = { healthSet: S.health }; msg = `${ui('slushie')} Health refilled (+${S.health - b0}).`; }
     else { S[id] = true; msg = `${ui(br.px)} ${br.name}: ${br.what}`; }
-    persist(); renderAll(); showSpells();
+    const ok = await persist(extraOpts);
+    actionBusy = false;
+    if (!ok) { if (shared) showSpells(); return; }
+    QE.tally('brews'); LOG('•', `Drank ${br.name}`); renderAll(); showSpells();
     $('spellBody').insertAdjacentHTML('afterbegin', `<p style="background:#dcfce7;color:#14532d;font-weight:700;padding:6px 10px;border:2px solid #16a34a">${msg}</p>`);
   });
-  $('spellBody').querySelectorAll('[data-sp]').forEach(b => b.onclick = () => {
-    const sp = SPELLS.find(x => x.id === b.dataset.sp); S.mana -= costOf(sp.cost); QE.tally('spells'); const msg = sp.cast(); LOG('•', `Cast ${sp.name}: ${String(msg).replace(/<[^>]+>/g, '').trim()}`); persist(); renderAll(); showSpells();
+  $('spellBody').querySelectorAll('[data-sp]').forEach(b => b.onclick = async () => {
+    if (!shared || !isActiveTab() || actionBusy) return;
+    const sp = SPELLS.find(x => x.id === b.dataset.sp); if (!sp || S.mana < costOf(sp.cost) || !sp.ok()) return;
+    actionBusy = true; b.disabled = true;
+    S.mana -= costOf(sp.cost); const msg = sp.cast();
+    const ok = await persist();
+    actionBusy = false;
+    if (!ok) { if (shared) showSpells(); return; }
+    QE.tally('spells'); LOG('•', `Cast ${sp.name}: ${String(msg).replace(/<[^>]+>/g, '').trim()}`); renderAll(); showSpells();
     $('spellBody').insertAdjacentHTML('afterbegin', `<p style="background:#dcfce7;color:#14532d;font-weight:700;padding:6px 10px;border:2px solid #16a34a">${msg}</p>`);
   });
 }
@@ -779,7 +801,7 @@ function renderPanel() {
   if (people.length || mine) h += `<div class="loot"><b>Here now:</b></div><div class="people">${mine ? `<img class="px" src="${ME_FACE}" title="You" style="border-color:#00a03a">` : ''}${people.map(p => `<img class="px" src="${p.face}" title="${esc(p.nick)}" alt="${esc(p.nick)}">`).join('')}</div>`;
   const left = S.moves, stay = sel === last, path = stay ? (stayUseful(sel) ? [sel] : null) : left > 0 ? pathTo(sel) : null;
   if (!shared) {
-    h += `<div class="no">${conn === 'connecting' ? 'Connecting to Breadventure Land… moving and actions unlock once synced.' : conn === 'signed-out' ? `${ui('lock')} Sign in to move and play on the shared map.` : 'Connectivity issue — view-only mode. Moves and actions are locked so nothing gets lost.'}</div>`;
+    h += `<div class="no">${conn === 'connecting' ? 'Connecting to Breadventure Land… moving and actions unlock once synced.' : conn === 'signed-out' ? `${ui('lock')} Sign in to move and play on the shared map.` : conn === 'other-tab' ? `${ui('lock')} Open in another window — click “Use this window instead” above to play here.` : 'Connectivity issue — view-only mode. Moves and actions are locked so nothing gets lost.'}</div>`;
   } else if (left > 0 && path && path.length && !walking) {
     const far = path.length > left, endK = path[Math.min(path.length, left) - 1], endP = PLACES[endK];
     const what = far ? 'Head that way' : stay ? (P.type === 'boss' ? `${ui('camp')} Add an attack for tonight` : P.type === 'monster' ? `${ui('sword')} Fight it` : P.type === 'home' ? `${ui('bed')} Rest` : 'Poke it')
@@ -793,14 +815,35 @@ function renderPanel() {
   else if (S.moves <= 0) h += `<div class="no">No moves left today. You get 2 more at midnight, and +1 for your first mission or flashcards of the day.</div>`;
   else if (sel !== last) h += `<div class="cap" style="margin-top:8px">No way there yet through the squares you've uncovered. Explore closer first.</div>`;
   pn.innerHTML = h; pn.classList.add('on');
-  if ($('dunGo')) $('dunGo').onclick = () => { if (shared) delve(sel); };
-  if ($('rideBtn')) $('rideBtn').onclick = () => { if (shared) ride($('rideBtn').dataset.to); };
+  if ($('dunGo')) $('dunGo').onclick = () => { if (shared && isActiveTab()) delve(sel); };
+  if ($('rideBtn')) $('rideBtn').onclick = () => { if (shared && isActiveTab()) ride($('rideBtn').dataset.to); };
   $('pClose').onclick = () => { sel = null; renderAll(); };
-  if ($('goBtn')) $('goBtn').onclick = () => { if (shared) walk(path.slice(0, left)); };
-  pn.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
-    if (!shared) return;
-    const id = b.dataset.buy, br = BL.BREWS[id]; if (S.coins < br.cost) return;
-    S.coins = S.coins - br.cost; S.brews[id] = (S.brews[id] || 0) + 1; QE.tally('bought'); LOG('•', `Bought ${br.name} (${br.cost} coins)`); persist(); renderAll();
+  if ($('goBtn')) $('goBtn').onclick = () => { if (shared && isActiveTab()) walk(path.slice(0, left)); };
+  pn.querySelectorAll('[data-buy]').forEach(b => b.onclick = async () => {
+    if (!shared || !isActiveTab() || actionBusy || S.at !== sel) return;
+    if (QE.reconcileLocal) QE.reconcileLocal();
+    const id = b.dataset.buy, br = BL.BREWS[id];
+    if (!br || S.coins < br.cost) { renderAll(); return; }
+    actionBusy = true;
+    pn.querySelectorAll('[data-buy]').forEach(x => x.disabled = true);
+    S.coins = S.coins - br.cost;
+    await QE.save(true);
+    if (QE.online && QE.status === 'error') {
+      S.coins = S.coins + br.cost; QE.gameChanged();
+      actionBusy = false; renderAll();
+      toast('Could not reach your account to spend coins. Try again.');
+      return;
+    }
+    S.brews[id] = (S.brews[id] || 0) + 1;
+    const ok = await persist();
+    actionBusy = false;
+    if (!ok) {
+      S.coins = S.coins + br.cost;
+      await QE.save(true);
+      renderAll();
+      return;
+    }
+    QE.tally('bought'); LOG('•', `Bought ${br.name} (${br.cost} coins)`); renderAll();
     toast(`${ui(br.px)} Bought a ${br.name}. Drink it from <b>Spells & brews</b>.`);
   });
 }
@@ -821,13 +864,33 @@ function renderPerson(who) {
       ${Object.entries(BL.BREWS).filter(([id]) => S.brews[id] > 0).map(([id, b]) => `<button class="btn gold" data-aid="${id}">Give ${ui(b.px)} ${b.name}</button>`).join('')}</div><div class="cap" id="aidMsg"></div>`
       : !me && shared && at !== S.at && ADV.can('help') ? `<p class="cap">Stand on the same square to patch them up or give them a brew.</p>` : ''}`;
   $('panel').querySelectorAll('[data-aid]').forEach(b => b.onclick = async () => {
-    const id = b.dataset.aid; $('panel').querySelectorAll('[data-aid]').forEach(x => x.disabled = true);
+    if (!shared || !isActiveTab() || actionBusy) return;
+    const id = b.dataset.aid;
+    if (id === 'heal' && S.mana < costOf(3)) return;
+    if (id !== 'heal' && !(S.brews[id] > 0)) return;
+    actionBusy = true;
+    $('panel').querySelectorAll('[data-aid]').forEach(x => x.disabled = true);
+    const healAmt = patchHeal();
+    /* Commit sender's mana/brew deduction in RTDB first so two tabs can never duplicate gifts */
+    if (id === 'heal') S.mana -= costOf(3);
+    else S.brews[id]--;
+    const ok = await persist();
+    if (!ok) { actionBusy = false; if (shared) renderPerson(who); return; }
     try {
+      if (id === 'heal') await BL.aid(p.uid, { heal: healAmt }, ADV.nick());
+      else await BL.aid(p.uid, { brew: id }, ADV.nick());
       QE.tally('helped'); LOG('•', id === 'heal' ? `Patched up ${p.nick}` : `Gave ${p.nick} a ${BL.BREWS[id].name}`);
-      if (id === 'heal') { if (S.mana < costOf(3)) return; S.mana -= costOf(3); await BL.aid(p.uid, { heal: patchHeal() }, ADV.nick()); }
-      else { if (!(S.brews[id] > 0)) return; S.brews[id]--; await BL.aid(p.uid, { brew: id }, ADV.nick()); }
-      persist(); renderHud(); renderPerson(who); $('aidMsg').textContent = id === 'heal' ? `Done: ${p.nick} gets +${patchHeal()} Health.` : `Done: ${p.nick} gets your ${BL.BREWS[id].name}.`;
-    } catch (e) { $('aidMsg').textContent = 'That did not go through. Try again.'; }
+      actionBusy = false;
+      renderHud(); renderPerson(who);
+      if ($('aidMsg')) $('aidMsg').textContent = id === 'heal' ? `Done: ${p.nick} gets +${healAmt} Health.` : `Done: ${p.nick} gets your ${BL.BREWS[id].name}.`;
+    } catch (e) {
+      if (id === 'heal') S.mana += costOf(3);
+      else S.brews[id] = (S.brews[id] || 0) + 1;
+      await persist();
+      actionBusy = false;
+      renderHud(); renderPerson(who);
+      if ($('aidMsg')) $('aidMsg').textContent = 'That did not go through. Try again.';
+    }
   });
   $('panel').classList.add('on');
   $('pClose').onclick = () => { $('panel').classList.remove('on'); };
@@ -884,9 +947,9 @@ function spendMove() {   // normal moves first, then the teacher's extra ones
   if (S.moves - (S.bonus || 0) <= 0) S.bonus = Math.max(0, (S.bonus || 0) - 1);
   S.moves--; return true;
 }
-function knockOut(where) {
+function knockOut(where, quiet) {
   S.at = BL.HOME; S.camp = null; S.health = Math.max(1, Math.round(ADV.stats().hp / 4)); QE.tally('knockouts'); LOG('•', `Knocked out by ${String(where).replace(/<[^>]+>/g, '')}: back in the Cakelab on ${S.health} Health`);
-  toast(`${where} knocks you out. You wake up in the Cakelab on ${S.health} Health. Missions and flashcards heal you.`);
+  if (!quiet) toast(`${where} knocks you out. You wake up in the Cakelab on ${S.health} Health. Missions and flashcards heal you.`);
 }
 const hurtMe = h => { if (FX().armour) h = Math.max(1, Math.round(h * (1 - FX().armour / 100))); h = S.shield ? Math.ceil(h / 2) : h; S.health = Math.max(S.calm ? 1 : 0, S.health - h); return h; };
 const fightStr = sci => {
@@ -896,18 +959,18 @@ const fightStr = sci => {
 };
 const pause = ms => new Promise(r => setTimeout(r, ms));
 async function walk(steps) {
-  if (walking || !shared) return;
+  if (walking || !shared || !isActiveTab()) return;
   walking = true; sel = null; let nWalk = 0;
   try {
     for (const k of steps) {
-      if (!shared || !spendMove()) break;
+      if (!shared || !isActiveTab() || !spendMove()) break;
       QE.tally('steps'); nWalk++;
       const from = S.at, stop = await arrive(k, from);
       const saved = await persist(); renderAll(); if (k !== from) centreOnMe();
       if (!saved || stop) break;
       await pause(160);
     }
-  } finally { walking = false; if (nWalk && shared) LOG('•', `Walked ${nWalk} square${nWalk > 1 ? 's' : ''} to ${sqName(S.at)} (${S.moves} move${S.moves === 1 ? '' : 's'} left)`); if (shared) await persist(); sel = S.at; renderAll(); }
+  } finally { walking = false; if (nWalk && shared && isActiveTab()) LOG('•', `Walked ${nWalk} square${nWalk > 1 ? 's' : ''} to ${sqName(S.at)} (${S.moves} move${S.moves === 1 ? '' : 's'} left)`); if (shared && isActiveTab()) await persist(); sel = S.at; renderAll(); }
 }
 /* one step onto k: returns true if the walk should stop there */
 async function arrive(k, from) {
@@ -920,7 +983,13 @@ async function arrive(k, from) {
     QE.tally('attacks'); LOG('•', `Camped at ${P.name}: ${S.camp.n} attack${S.camp.n > 1 ? 's' : ''} ready for midnight`); toast(`${ui('camp')} ${S.camp.n === 1 ? `You make camp by ${P.name}, ready for battle at midnight.` : `Another attack ready for midnight: ${S.camp.n} in all.`}`);
     return true;
   }
-  if (P && P.type === 'monster' && denHp(k) > 0) { await fightMonster(k); return true; }
+  if (P && P.type === 'monster' && denHp(k) > 0) {
+    /* Commit spent move and position before showing the question so page refreshes cannot reroll or refund moves */
+    if (!(await persist())) return true;
+    renderAll(); centreOnMe();
+    await fightMonster(k);
+    return true;
+  }
   if (P && P.type === 'home') {
     if (S.restDay !== QE.TODAY) { const b = S.health; S.health = Math.min(ADV.stats().hp, S.health + HEAL.rest * (EVNOW() === 'rest' ? 2 : 1) + (FX().rest || 0)); S.restDay = QE.TODAY; QE.tally('rests'); if (S.health > b) LOG('•', `Rested in the Cakelab: +${S.health - b} Health`); toast(`${ui('bed')} You rest in the Cakelab: +${S.health - b} Health.`); }
     return true;
@@ -963,8 +1032,10 @@ async function openChest(k) {
   if (L.item) { QE.game.bag = QE.game.bag || []; QE.game.bag.push(L.item.id); QE.game.lastLoot = L.item.id; QE.gameChanged(); }
   if (L.brew) { S.brews = S.brews || {}; S.brews[L.brew] = (S.brews[L.brew] || 0) + 1; }
   let bit = 0; if (L.mimic) { bit = FX().mimic ? 0 : hurtMe(3); QE.tally('mimics'); } else QE.tally('chest_' + ch.t);
+  const mimicKo = S.health === 0;
   LOG('•', L.mimic ? `Opened a mimic${bit ? `: bitten for ${bit}` : ' (spotted it)'}, +${L.coins} coins` : `Opened a ${C.name.toLowerCase()}: ${L.item ? L.item.name + ', ' : ''}+${L.coins} coins${L.brew ? ', ' + BL.BREWS[L.brew].name : ''}`);
-  persist();   // saved before the pop-up, in case they head straight to the Wardrobe
+  if (mimicKo) knockOut('A mimic', true);
+  persist(mimicKo ? { healthSet: S.health } : {});   // saved before the pop-up (including mimic knockout), so refreshing never skips consequences
   BL.logFind({ n: (QE.boardName() || 'Someone').split(' ')[0], t: ch.t, it: L.mimic ? 'it was a mimic' : L.item ? L.item.name : '', day: BL.world.day }).catch(() => {});
   const eq = L.item ? ADV_PUT(ADV.eq(), L.item) : ADV.eq();
   const lock = L.item && ADV.stats().l < (L.item.lv || 1) ? L.item.lv : 0;
@@ -977,7 +1048,7 @@ async function openChest(k) {
         <div class="dx">${ui('coin')} +${L.coins} coins${L.brew ? ` · ${ui(BL.BREWS[L.brew].px)} ${BL.BREWS[L.brew].name}` : ''}</div>`;
     body.innerHTML += `<div class="act" style="display:flex;gap:8px;margin-top:10px">${L.item ? `<a class="btn alt" href="adventurer-wardrobe.html">Wardrobe →</a>` : ''}<button class="btn gold" id="dunNext">Back to the map →</button></div>`;
     $('dunNext').focus();
-    $('dunNext').onclick = () => { m.classList.remove('on'); QE.busy = false; if (S.health === 0) knockOut('A mimic'); res(); };
+    $('dunNext').onclick = () => { m.classList.remove('on'); QE.busy = false; if (mimicKo) toast(`A mimic knocks you out. You wake up in the Cakelab on ${S.health} Health. Missions and flashcards heal you.`); res(); };
   });
 }
 /* a small monster: one question from its science. Right = you hit it; wrong = it hits you. */
@@ -993,9 +1064,11 @@ function fightMonster(k) {
     QE.busy = true; m.classList.add('on');
     body.innerHTML = `<div style="display:flex;gap:12px;align-items:center"><img class="px" src="${icon(P.icon, P.col)}" width="72" style="image-rendering:pixelated" alt=""><div style="flex:1"><h2 style="margin:0">${P.name}</h2>
       <div style="height:12px;border:2px solid #facc15;background:#222;margin:6px 0"><i id="mHp" style="display:block;height:100%;width:${hp0 / P.max * 100}%;background:#f59e0b;transition:width .4s"></i></div><div class="small">${hp0} / ${P.max} health · ${ADV.SCI[P.science] || ''} · ${lvLabel(q)}</div></div></div>
-      ${typeof DQ !== 'undefined' ? DQ.fig(q) : ''}<div class="dq">${nuc((q.tf !== undefined ? 'True or false? ' : '') + q.q)}</div><div class="dopts">${opts.map(([t, ok]) => `<button class="dopt" data-ok="${ok ? 1 : 0}">${nuc(t)}</button>`).join('')}</div><div id="dunFb"></div>`;
+      ${typeof DQ !== 'undefined' ? DQ.fig(q) : ''}<div class="dq">${nuc((q.tf !== undefined ? 'True or false? ' : '') + q.q)}</div><div class="dopts">${opts.map(([t], j) => `<button class="dopt" data-idx="${j}">${nuc(t)}</button>`).join('')}</div><div id="dunFb"></div>`;
     body.querySelectorAll('.dopt').forEach(b => b.onclick = () => {
-      const ok = b.dataset.ok === '1'; body.querySelectorAll('.dopt').forEach(o => { o.disabled = true; if (o.dataset.ok === '1') o.classList.add('right'); }); if (!ok) b.classList.add('wrong');
+      if (!shared || !isActiveTab()) return;
+      const idx = +b.dataset.idx, ok = !!(opts[idx] && opts[idx][1]);
+      body.querySelectorAll('.dopt').forEach((o, j) => { o.disabled = true; if (opts[j] && opts[j][1]) o.classList.add('right'); }); if (!ok) b.classList.add('wrong');
       QE.recordAnswer(q, ok); QE.tally('monsterQs');
       let msg, done = false, out = false;
       if (ok) {
@@ -1009,22 +1082,78 @@ function fightMonster(k) {
         LOG('•', `${P.name}: wrong answer, it hit back for ${h}`);
         msg = `<b class="bad">Wrong: ${P.name} hits you (−${h} Health).</b>`; if (S.health === 0) out = true;
       }
+      /* Persist combat outcome immediately on answer click so refreshing before closing the modal cannot undo damage */
+      const gainedPool = QE.takePool(), stNow = ADV.stats();
+      if (gainedPool.hp && !out) S.health = Math.min(stNow.hp, S.health + gainedPool.hp);
+      if (gainedPool.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + gainedPool.mana);
+      if (out) knockOut(P.name, true);
+      QE.gameChanged();
+      persist(out ? { healthSet: S.health } : {});
       $('dunFb').innerHTML = `<div class="dx">${msg} ${nuc(q.x || '')}</div><button class="btn gold" id="dunNext">${out ? 'Ouch →' : 'Back to the map →'}</button>`;
       $('dunNext').focus();
       $('dunNext').onclick = () => {
         m.classList.remove('on'); QE.busy = false;
-        const pool = QE.takePool(), stNow = ADV.stats();
-        if (pool.hp && !out) S.health = Math.min(stNow.hp, S.health + pool.hp);
-        if (pool.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + pool.mana);
-        if (out) knockOut(P.name); else if (done) toast(`★ ${P.name} beaten! ${ui('coin')} +${monsterCoins()}`);
-        QE.gameChanged(); resolve();
+        if (out) toast(`${P.name} knocks you out. You wake up in the Cakelab on ${S.health} Health. Missions and flashcards heal you.`);
+        else if (done) toast(`★ ${P.name} beaten! ${ui('coin')} +${monsterCoins()}`);
+        resolve();
       };
     });
   });
 }
 
-/* ===================== the shared world: sync, connectivity safeguards, diagnostics ===================== */
-let shared = false, conn = 'connecting', starting = false, pollTimer = null, lastSyncAt = 0;
+/* ===================== the shared world: single-window lock, optimistic concurrency, sync, diagnostics ===================== */
+let shared = false, conn = 'connecting', starting = false, pollTimer = null, lastSyncAt = 0, tabLocked = false;
+const TAB_ID = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+const TAB_KEY = 'cbs.bland.activeTab';
+const tabChan = typeof BroadcastChannel === 'function' ? new BroadcastChannel('cbs.bland.map') : null;
+function curTabUid() { return BL.uid || (QE.user && QE.user.uid) || ''; }
+function claimTab() {
+  tabLocked = false;
+  const payload = { id: TAB_ID, uid: curTabUid(), t: Date.now() };
+  try { localStorage.setItem(TAB_KEY, JSON.stringify(payload)); } catch (e) {}
+  if (tabChan) { try { tabChan.postMessage(payload); } catch (e) {} }
+}
+function lockOtherTab() {
+  if (tabLocked) return;
+  tabLocked = true; shared = false; conn = 'other-tab';
+  if ($('dunModal')) $('dunModal').classList.remove('on');
+  if ($('spellModal')) $('spellModal').classList.remove('on');
+  QE.busy = false;
+  gate('<b>Breadventure Land is open in another window.</b> This window is paused so your moves and items stay in sync. <button class="btn gold" id="takeOverBtn">Use this window instead</button>', 'wait');
+  if ($('takeOverBtn')) $('takeOverBtn').onclick = async () => {
+    claimTab(); starting = false;
+    if (QE.reloadRemote) await QE.reloadRemote().catch(() => {});
+    start(true);
+  };
+  renderAll(); renderDiag();
+}
+function isActiveTab() {
+  if (tabLocked) return false;
+  try {
+    const raw = localStorage.getItem(TAB_KEY);
+    if (raw) {
+      const cur = JSON.parse(raw), me = curTabUid();
+      if (cur && cur.id && cur.id !== TAB_ID && (!me || !cur.uid || cur.uid === me)) {
+        lockOtherTab();
+        return false;
+      }
+    }
+  } catch (e) {}
+  return true;
+}
+if (tabChan) {
+  tabChan.onmessage = e => {
+    const d = e && e.data, me = curTabUid();
+    if (d && d.id && d.id !== TAB_ID && (!me || !d.uid || d.uid === me)) lockOtherTab();
+  };
+}
+window.addEventListener('storage', e => {
+  if (!e || e.key !== TAB_KEY || !e.newValue) return;
+  try {
+    const d = JSON.parse(e.newValue), me = curTabUid();
+    if (d && d.id && d.id !== TAB_ID && (!me || !d.uid || d.uid === me)) lockOtherTab();
+  } catch (_) {}
+});
 const connErrors = [];
 function noteConnError(step, e) {
   const msg = (e && e.message) ? e.message : String(e || 'unknown error');
@@ -1036,40 +1165,80 @@ function lockOffline(step, e) {
   shared = false; conn = 'offline';
   noteConnError(step, e);
   gate('<b>Connectivity issue — view-only mode.</b> You can look around the map, but moves and actions are paused so nothing gets lost. <button class="btn" id="retryConn">Try again</button> <a href="#netDiag" style="color:inherit;font-weight:700;font-size:14px">See what failed ↓</a>', 'err');
-  if ($('retryConn')) $('retryConn').onclick = () => { starting = false; start(true); };
+  if ($('retryConn')) $('retryConn').onclick = () => { claimTab(); starting = false; start(true); };
   renderAll(); renderDiag(true);
 }
-let syncedWorldDay = null, savedHealth = null, savedBrews = null;
-async function persist() {
-  ADV.save();
-  if (!shared) return false;
-  if (BL.world && syncedWorldDay && BL.world.day !== syncedWorldDay) return false;   // world rolled over at midnight: don't clobber new day
-  const fields = { at: S.at, visited: S.visited.slice(), moves: Math.max(0, S.moves - (S.bonus || 0)), bonus: S.bonus || null, camp: S.camp || null, dens: S.dens || {}, restDay: S.restDay || null, puddleDay: S.puddleDay || null, mana: S.mana || 0, shield: !!S.shield, lifted: S.lifted || [], delve: S.delve || {}, depth: S.depth || {}, under: !!S.under, aura: !!S.aura, fizz: !!S.fizz, calm: !!S.calm };
-  /* Only write health / brews when changed locally so concurrent teammate aid() heals or gifts are never clobbered */
-  const curBrews = JSON.stringify(S.brews || {});
-  if (S.health !== savedHealth) fields.health = S.health;
-  if (curBrews !== savedBrews) fields.brews = S.brews || {};
-  for (let i = 0; i < 2; i++) {
-    try {
-      await BL.saveMine(fields);
-      savedHealth = S.health; savedBrews = curBrews;
-      return true;
+let syncedWorldDay = null, savedHealth = null, savedBrews = {}, savedBonus = 0, persistChain = Promise.resolve();
+async function recoverStale() {
+  try {
+    if (QE.reloadRemote) await QE.reloadRemote().catch(() => {});
+    await BL.load();
+    if (BL.world && BL.me()) {
+      fromShared();
+      renderAll();
+      toast('Your adventurer moved in another window — map updated.');
     }
-    catch (e) {
-      if (i === 0) { await pause(600); continue; }
-      console.warn('state not saved', e);
-      lockOffline('Saving your move to Breadventure Land', e);
-      return false;
+  } catch (e) { lockOffline('Syncing latest map state', e); }
+}
+function persist(extraOpts = {}) {
+  const run = async () => {
+    ADV.save();
+    if (!shared || !isActiveTab()) return false;
+    if (BL.world && syncedWorldDay && BL.world.day !== syncedWorldDay) return false;   // world rolled over at midnight: don't clobber new day
+    const sMax = ADV.stats();
+    const fields = { at: S.at, visited: S.visited.slice(), moves: Math.max(0, S.moves - (S.bonus || 0)), bonus: S.bonus || null, camp: S.camp || null, dens: S.dens || {}, restDay: S.restDay || null, puddleDay: S.puddleDay || null, mana: S.mana || 0, shield: !!S.shield, lifted: S.lifted || [], delve: S.delve || {}, depth: S.depth || {}, under: !!S.under, aura: !!S.aura, fizz: !!S.fizz, calm: !!S.calm };
+    const opts = { bonusSpent: Math.max(0, (savedBonus || 0) - (S.bonus || 0)) };
+    if (extraOpts.healthSet != null) {
+      fields.health = extraOpts.healthSet;
+      opts.healthDelta = 0;
+      opts.healthSet = extraOpts.healthSet;
+      opts.healthCap = sMax.hp;
+    } else if (S.health !== savedHealth) {
+      fields.health = S.health;
+      opts.healthDelta = S.health - (savedHealth != null ? savedHealth : S.health);
+      opts.healthFloor = S.calm ? 1 : 0;
+      opts.healthCap = sMax.hp;
     }
-  }
-  return false;
+    const curBrews = S.brews || {}, bDelta = {};
+    for (const k of new Set([...Object.keys(savedBrews || {}), ...Object.keys(curBrews)])) {
+      const d = (curBrews[k] || 0) - ((savedBrews || {})[k] || 0);
+      if (d !== 0) bDelta[k] = d;
+    }
+    if (Object.keys(bDelta).length) { fields.brews = Object.assign({}, curBrews); opts.brewDelta = bDelta; }
+    for (let i = 0; i < 2; i++) {
+      try {
+        const st = await BL.saveMine(fields, opts);
+        if (st) {
+          if (st.health != null) S.health = st.health;
+          S.brews = Object.assign({}, st.brews || {});
+          S.bonus = st.bonus || 0;
+          S.moves = BL.movesOf(st);
+        }
+        savedHealth = S.health; savedBrews = Object.assign({}, S.brews || {}); savedBonus = S.bonus || 0;
+        ADV.save();
+        return true;
+      } catch (e) {
+        if (e && e.stale) { await recoverStale(); return false; }
+        if (i === 0) { await pause(600); continue; }
+        console.warn('state not saved', e);
+        lockOffline('Saving your move to Breadventure Land', e);
+        return false;
+      }
+    }
+    return false;
+  };
+  persistChain = persistChain.then(run, run);
+  return persistChain;
 }
 /* the lift between the mine and the Underworld: instant and free */
 async function ride(to) {
-  if (!shared) return;
-  S.at = to; if (!S.visited.includes(to)) S.visited.push(to); sel = null; peek = null; ADV.save();
-  try { await BL.saveMine({ at: to, visited: S.visited.slice() }); }
-  catch (e) { lockOffline('Saving lift travel', e); return; }
+  if (!shared || !isActiveTab() || actionBusy) return;
+  actionBusy = true;
+  const prevAt = S.at;
+  S.at = to; if (!S.visited.includes(to)) S.visited.push(to); sel = null; peek = null;
+  const ok = await persist();
+  actionBusy = false;
+  if (!ok) { S.at = prevAt; renderAll(); return; }
   renderAll(); renderLegend(); centreOnMe(); window.scrollTo({ top: 0 });
   LOG('•', layerOf(to) ? 'Took the lift down to the Underworld' : 'Took the lift back up');
   toast(layerOf(to) ? `${ui('lift')} The lift rattles down for a very long time. <b>Welcome to the Underworld.</b>` : `${ui('lift')} The lift hauls you back up into the daylight.`);
@@ -1084,14 +1253,15 @@ function fromShared() {
     shield: !!st.shield, aura: !!st.aura, fizz: !!st.fizz, calm: !!st.calm, dens: st.dens || {}, delve: st.delve || {}, depth: st.depth || {}, under: !!st.under, brews: st.brews || {}, report: st.report || null, reportDay: st.reportDay || null, big: !!st.big,
     camp: st.camp && st.camp.day === w.day && st.at === st.camp.k ? st.camp : null, restDay: st.restDay || null, puddleDay: st.puddleDay || null });
   S.plan = [];   // (no more planning: kept empty for older readers)
-  savedHealth = S.health; savedBrews = JSON.stringify(S.brews || {});
+  savedHealth = S.health; savedBrews = Object.assign({}, S.brews || {}); savedBonus = S.bonus || 0;
   buildPeople(); ADV.save(); noteBossHits();
 }
 /* lightweight live sync so classmates in the same room actually see each other move */
 async function syncWorld() {
-  if (!shared || walking || QE.busy || document.visibilityState !== 'visible' || Date.now() - lastSyncAt < 8000) return;
+  if (!shared || tabLocked || !isActiveTab() || walking || actionBusy || QE.busy || document.visibilityState !== 'visible' || Date.now() - lastSyncAt < 8000) return;
   lastSyncAt = Date.now();
   try {
+    const prevRev = BL.myRev;
     await BL.load();
     if (!BL.world) return;
     if (syncedWorldDay && BL.world.day !== syncedWorldDay) {
@@ -1104,15 +1274,26 @@ async function syncWorld() {
       else toast('A new day has dawned on Breadventure Land!');
       return;
     }
-    S.chapter = BL.world.chapter; S.boss = BL.bossNow(BL.world); S.chests = Object.assign({}, BL.world.chests || {});
-    buildPeople();
     const my = BL.me();
-    if (my) {
-      /* Reconcile remote teammate aid() heals / gifted brews into local state */
-      if (my.health != null) { S.health = my.health; savedHealth = S.health; }
-      S.brews = Object.assign({}, my.brews || {}); savedBrews = JSON.stringify(S.brews);
-      ADV.save();
-      if (my.inbox && my.inbox.length) { await BL.saveMine({ inbox: null }); my.inbox.forEach((m, i) => setTimeout(() => toast(m), i * 1200)); }
+    if (my && prevRev !== null && (my.rev || 0) !== prevRev) {
+      /* Another device or teacher admin updated our state: reconcile everything cleanly */
+      if (QE.reloadRemote) await QE.reloadRemote().catch(() => {});
+      fromShared();
+    } else {
+      S.chapter = BL.world.chapter; S.boss = BL.bossNow(BL.world); S.chests = Object.assign({}, BL.world.chests || {});
+      buildPeople();
+      if (my) {
+        /* Reconcile remote teammate aid() heals / gifted brews / teacher bonus moves into local state */
+        if (my.health != null) { S.health = my.health; savedHealth = S.health; }
+        S.brews = Object.assign({}, my.brews || {}); savedBrews = Object.assign({}, S.brews);
+        S.bonus = my.bonus || 0; savedBonus = S.bonus; S.moves = BL.movesOf(my);
+        ADV.save();
+      }
+    }
+    if (my && my.inbox && my.inbox.length) {
+      const msgs = my.inbox.slice();
+      await BL.saveMine({ inbox: null }, { raw: true });
+      msgs.forEach((m, i) => setTimeout(() => toast(esc(m)), i * 1200));
     }
     renderAll();
   } catch (e) { /* transient background poll glitch: keep current view; actual moves check saveMine */ }
@@ -1130,7 +1311,10 @@ function toast(msg) {
   t.innerHTML = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 5000);
 }
 async function claimPending() {
-  const p = BL.me().pending; if (!p) return;
+  if (!BL.me() || !BL.me().pending) return;
+  const p = await BL.takePending();
+  if (!p) return;
+  if (QE.reloadRemote) await QE.reloadRemote().catch(() => {});
   const items = (p.items || []).filter(id => typeof ADV_ITEMS === 'undefined' || ADV_ITEMS.some(i => i.id === id));
   const got = []; let totalCoins = p.coins || 0;
   QE.game.coins = (QE.game.coins || 0) + totalCoins;
@@ -1138,7 +1322,10 @@ async function claimPending() {
   items.forEach(id => { if (!QE.game.bag.includes(id)) { QE.game.bag.push(id); QE.game.lastLoot = id; got.push(ADV_ITEMS.find(i => i.id === id).name); } else { QE.game.coins += 20; totalCoins += 20; } });
   QE.game.updatedAt = Date.now();
   await QE.save(true);
-  await BL.saveMine({ pending: null });
+  if (QE.online && QE.status === 'error') {
+    await BL.restorePending(p);
+    return;
+  }
   toast(`From Breadventure Land: ${ui('coin')} +${totalCoins} coins${got.length ? ' · ' + got.join(', ') : ''}`);
   LOG('•', `Collected rewards from the night: +${totalCoins} coins${got.length ? ', ' + got.join(', ') : ''}`);
 }
@@ -1146,12 +1333,9 @@ async function applyOutbox() {
   const o = ADV.collect(true);
   if (!o || !(o.hp || o.mana || o.move)) return;
   const st = BL.me(), s = ADV.stats(), extra = s.gear.fx.revise ? 1 : 0;
-  const curMoves = st.moves || 0;
   /* Day-1 players start with 6 moves (FIRST_MOVES), so capping at MOVE_BANK + 1 (5) used to subtract a move */
   const cap = (st.joined === QE.TODAY ? BL.FIRST_MOVES : BL.MOVE_BANK) + 1 + extra;
-  const nextMoves = o.move ? Math.max(curMoves, Math.min(cap, curMoves + o.move)) : curMoves;
-  const f = { health: Math.min(s.hp, (st.health ?? s.hp) + (o.hp || 0)), mana: Math.min(s.mana, (st.mana || 0) + (o.mana || 0)), moves: nextMoves };
-  await BL.saveMine(f);
+  await BL.applyRevision({ hp: o.hp || 0, mana: o.mana || 0, move: o.move || 0, day: QE.TODAY, cap, maxHp: s.hp, maxMana: s.mana });
   await QE.save(true);
 }
 const FIRST_REPORT = [
@@ -1160,7 +1344,7 @@ const FIRST_REPORT = [
   '<p class="new">Tip: follow the cake crumbs north from the Cakelab, and win the three key pieces together to free the Professor. Missions and flashcards refill your Health and give an extra move each day.</p>'];
 function showReport() {
   $('repTitle').textContent = `Last night · day ${S.dayNo || 1}`;
-  $('report').innerHTML = (S.report || FIRST_REPORT).join('');
+  $('report').innerHTML = (S.report ? BL.safeReport(S.report) : FIRST_REPORT).join('');
   $('modal').classList.add('on');
   S.seenRep = S.seenRep || {}; S.seenRep[BL.uid || 'anon'] = S.reportDay || 'first'; ADV.save();
   $('repClose').focus();
@@ -1194,7 +1378,7 @@ function renderDiag(forceOpen) {
     if (window.CBSNet && CBSNet.probe) probeRows = await CBSNet.probe();
     renderDiag(true);
   };
-  if ($('diagRetry')) $('diagRetry').onclick = () => { starting = false; start(true); };
+  if ($('diagRetry')) $('diagRetry').onclick = () => { claimTab(); starting = false; start(true); };
   if ($('diagCopy')) $('diagCopy').onclick = () => {
     const txt = [`Host: ${location.href}`, `Status: ${conn}`, `RTDB via: ${tr.rtdb} | FS via: ${tr.fs}`,
       ...connErrors.map(x => `ERR [${x.t}] ${x.step}: ${x.msg}`),
@@ -1225,25 +1409,28 @@ async function start(manual) {
     $('gateIn').onclick = () => QE.signIn().catch(() => {});
     renderAll(); renderDiag(); return;
   }
+  if (tabLocked && !manual) return;
   if ((shared && !manual) || starting) return;
   starting = true; shared = false; conn = 'connecting';
   gate('<b>Connecting to Breadventure Land…</b> Syncing with the shared world.', 'wait');
   renderAll();
   try {
     BL.init(firebase.database(), QE.user);
+    claimTab();
     await BL.load();
     await BL.join(profile());
     const night = await BL.runNightIfDue(false);
     if (night) await BL.load();
     await applyOutbox();
     await claimPending();
-    { const inbox = BL.me().inbox; if (inbox && inbox.length) { await BL.saveMine({ inbox: null }); inbox.forEach((m, i) => setTimeout(() => toast(m), i * 1200)); } }
+    { const inbox = BL.me().inbox; if (inbox && inbox.length) { const msgs = inbox.slice(); await BL.saveMine({ inbox: null }, { raw: true }); msgs.forEach((m, i) => setTimeout(() => toast(esc(m)), i * 1200)); } }
+    if (tabLocked) return;
     shared = true; conn = 'live'; lastSyncAt = Date.now();
     gate('');
     fromShared(); renderAll(); renderDiag(); centreOnMe(); startPolling();
     const rescueNow = S.chapter >= 2 && !S.rescueSeen;
     const showRep = () => { if ((S.seenRep || {})[BL.uid] === (S.reportDay || 'first')) return;
-      if (S.report && !S.big) { S.seenRep = S.seenRep || {}; S.seenRep[BL.uid] = S.reportDay; ADV.save(); toast((S.report[S.report.length - 1] || '').replace(/<\/?p[^>]*>/g, '') + (S.report.some(l => /chests? ha(s|ve) appeared/.test(l)) ? `<br>${ui('chest')} New treasure on the map!` : '')); }   // a quiet night: just the new moves
+      if (S.report && !S.big) { S.seenRep = S.seenRep || {}; S.seenRep[BL.uid] = S.reportDay; ADV.save(); const safeLines = BL.safeReport(S.report); toast((safeLines[safeLines.length - 1] || '').replace(/<\/?p[^>]*>/g, '') + (safeLines.some(l => /chests? ha(s|ve) appeared/.test(l)) ? `<br>${ui('chest')} New treasure on the map!` : '')); }   // a quiet night: just the new moves
       else showReport(); };
     if (!S.storySeen) ADV.storyIntro(() => rescueNow ? ADV.storyRescue(showRep) : showRep());
     else if (rescueNow) ADV.storyRescue(showRep);
@@ -1259,7 +1446,7 @@ setTimeout(() => {
     lockOffline('Account sign-in / Firestore load', 'Timed out waiting for Firebase Auth/Firestore (8s)');
   }
 }, 8000);
-QE.onChange(() => start(false)); start(false);
+QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false); }); start(false);
 </script>
 </body>
 </html>

@@ -56,14 +56,48 @@ window.firebaseConfig = {
     if (log.length > 25) log.shift();
   }
 
-  /* Track whether RTDB WebSocket SDK is actually connected */
-  let rtConnected = false, rtWatched = false, fsConfigured = false;
+  /* Track whether RTDB WebSocket SDK is actually connected + tamper-resistant server clock offset */
+  let rtConnected = false, rtWatched = false, fsConfigured = false, serverOffsetMs = 0, clockCalibrated = false;
+  const ADMIN_SET = new Set(['culkincakebread@gmail.com', 'stem@elevenschool.com']);
+  function noteDateHeader(res) {
+    try {
+      if (!res || !res.headers || typeof res.headers.get !== 'function') return;
+      const raw = res.headers.get('date');
+      if (!raw) return;
+      const srv = Date.parse(raw);
+      if (isFinite(srv)) { serverOffsetMs = srv - Date.now(); clockCalibrated = true; }
+    } catch (e) {}
+  }
+  function nowMs() { return Date.now() + serverOffsetMs; }
+  function localDstr(ms) {
+    const d = new Date(ms);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function allowDateOverride() {
+    if (typeof location === 'undefined') return false;
+    if (/^(www\.)?cakebreadscience\.com$/i.test(location.hostname || '')) return false;
+    if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname || '') || window.CBSSim) return true;
+    const u = window.firebase && firebase.auth && firebase.auth().currentUser;
+    const em = u && u.email ? String(u.email).toLowerCase() : '';
+    return !!(em && (ADMIN_SET.has(em) || (Array.isArray(window.ADMIN_EMAILS) && window.ADMIN_EMAILS.some(x => String(x).toLowerCase() === em))));
+  }
+  function todayStr() {
+    if (allowDateOverride() && typeof location !== 'undefined') {
+      const m = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search || '');
+      if (m) return m[1];
+    }
+    return localDstr(nowMs());
+  }
   function watchRt() {
     if (rtWatched || !window.firebase || !firebase.database) return;
     try {
       if (!firebase.apps.length) firebase.initializeApp(CFG);
       rtWatched = true;
       firebase.database().ref('.info/connected').on('value', s => { rtConnected = !!s.val(); });
+      firebase.database().ref('.info/serverTimeOffset').on('value', s => {
+        const v = Number(s && s.val());
+        if (isFinite(v)) { serverOffsetMs = v; clockCalibrated = true; }
+      });
     } catch (e) {}
   }
   function fsDb() {
@@ -107,6 +141,7 @@ window.firebaseConfig = {
       try {
         const res = await within(fetch(url, Object.assign({ cache: 'no-store' }, opts, ac ? { signal: ac.signal } : {})), ms, `HTTP timeout (${i === 0 && USE_PROXY ? 'proxy' : 'direct'})`);
         if (timer) clearTimeout(timer);
+        noteDateHeader(res);
         if (res.status === 412) return { status: 412, etag: res.headers.get('etag'), data: await res.json().catch(() => null), via: base === RTDB_PROXY ? 'proxy' : 'direct' };
         if (res.status === 404 && base === RTDB_PROXY && i + 1 < bases.length) { lastErr = new Error('proxy 404'); continue; }
         if (!res.ok) {
@@ -344,6 +379,7 @@ window.firebaseConfig = {
         const headers = Object.assign({ Authorization: 'Bearer ' + tok }, opts.headers || {});
         const res = await within(fetch(url, Object.assign({ cache: 'no-store' }, opts, { headers }, ac ? { signal: ac.signal } : {})), ms, `Firestore HTTP timeout (${base === FS_PROXY ? 'proxy' : 'direct'})`);
         if (timer) clearTimeout(timer);
+        noteDateHeader(res);
         if (res.status === 404) {
           const txt = await res.text().catch(() => '');
           if (base === FS_PROXY && !/NOT_FOUND|"error"/.test(txt) && i + 1 < bases.length) { lastErr = new Error('proxy 404'); continue; }
@@ -483,9 +519,15 @@ window.firebaseConfig = {
     return out;
   }
 
+  if (USE_PROXY && typeof fetch === 'function') {
+    fetch('/favicon.png', { method: 'HEAD', cache: 'no-store' }).then(noteDateHeader).catch(() => {});
+  }
+
   window.CBSNet = {
     USE_PROXY, RTDB_PROXY, FS_PROXY, RTDB_DIRECT, FS_DIRECT,
     within, fsDb, rtDb, token, hasRealAuth,
+    now: nowMs, today: todayStr, allowDateOverride,
+    get clockCalibrated() { return clockCalibrated; }, get serverOffsetMs() { return serverOffsetMs; },
     rtGet, rtSet, rtUpdate, rtPush, rtTx,
     fsGet, fsSetMerge, toFsVal, fromFsVal, fromFsDoc,
     probe, note, get log() { return log.slice(); }, get transport() { return Object.assign({}, lastTransport); },

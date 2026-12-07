@@ -166,12 +166,12 @@ function drawBland(msg) {
   $('blChSave').onclick = async () => { try { await RT.ref('bland/world/chapter').set(+$('blCh').value); await BL.load(); drawBland('Chapter saved.'); } catch (e) { fail(e); } };
   $('blRun').onclick = async () => { try { const r = await BL.runNightIfDue(false); await BL.load(); drawBland(r ? `Night run for ${Object.keys(r.states).length} players.` : 'Someone else ran it just now.'); } catch (e) { fail(e); } };
   $('blReset').onclick = async () => { if (!confirm('Reset Breadventure Land for everyone? Bosses, chapter, positions, fog and banked moves all start again. Coins and items already collected stay.')) return;
-    try { const upd = { world: BL.newWorld() }; Object.entries(BL.states).forEach(([u, st]) => { upd['state/' + u] = Object.assign(BL.newState((BL.pubs[u] || {}).hp || 15), { pending: st.pending || null }); });
+    try { const upd = { world: BL.newWorld() }; Object.entries(BL.states).forEach(([u, st]) => { upd['state/' + u] = Object.assign(BL.newState((BL.pubs[u] || {}).hp || 15), { pending: st.pending || null, rev: ((st && st.rev) || 0) + 1 }); });
       await RT.ref('bland').update(upd); await BL.load(); drawBland('The world has been reset.'); } catch (e) { fail(e); } };
   grantWire(el, fail);
   if ($('chDrop')) $('chDrop').onclick = async () => { try { const made = await BL.dropChests(1, $('chKind').value || undefined); await BL.load(); drawBland(made.length ? `Dropped a ${(BL.CHESTS[BL.world.chests[made[0]].t] || {}).name.toLowerCase()} at ${placeName(made[0])}.` : 'No free square for a chest.'); } catch (e) { fail(e); } };
   el.querySelectorAll('[data-chdel]').forEach(b => b.onclick = async () => { try { await RT.ref('bland/world/chests/' + b.dataset.chdel).remove(); await BL.load(); drawBland('Chest removed.'); } catch (e) { fail(e); } });
-  el.querySelectorAll('[data-bheal]').forEach(b => b.onclick = async () => { const u = b.dataset.bheal; try { await RT.ref('bland/state/' + u).update({ at: BL.HOME, health: (BL.pubs[u] || {}).hp || 15 }); await BL.load(); drawBland('Sent to the Cakelab with full Health.'); } catch (e) { fail(e); } });
+  el.querySelectorAll('[data-bheal]').forEach(b => b.onclick = async () => { const u = b.dataset.bheal, cur = BL.states[u] || {}; try { await RT.ref('bland/state/' + u).update({ at: BL.HOME, camp: null, health: (BL.pubs[u] || {}).hp || 15, rev: (cur.rev || 0) + 1 }); await BL.load(); drawBland('Sent to the Cakelab with full Health.'); } catch (e) { fail(e); } });
   el.querySelectorAll('[data-bdel]').forEach(b => b.onclick = async () => { const u = b.dataset.bdel; if (!confirm('Remove this player from Breadventure Land? They start again in the Cakelab next time they open the map.')) return;
     try { await RT.ref('bland/state/' + u).remove(); await RT.ref('bland/pub/' + u).remove(); await BL.load(); drawBland('Player removed.'); } catch (e) { fail(e); } });
 }

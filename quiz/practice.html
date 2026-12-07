@@ -290,7 +290,7 @@ function show() {
   if (q.svg && typeof DQ !== 'undefined') ({ opts, keys } = DQ.order(opts, o => o[0]));   // letter answers in order, numbered keys
   PS.keys = keys;
   $('opts').className = 'opts' + (opts.length === 2 ? ' n2' : '');
-  $('opts').innerHTML = opts.map(([t, ok], j) => `<button class="opt" data-ok="${ok ? 1 : 0}"><span class="key">${keys[j]}</span><span>${nuc(t)}</span></button>`).join('');
+  $('opts').innerHTML = opts.map(([t], j) => `<button class="opt" data-idx="${j}"><span class="key">${keys[j]}</span><span>${nuc(t)}</span></button>`).join('');
   $('fb').innerHTML = ''; $('nextBtn').classList.add('hidden');
   PS.opts = opts; PS.picked = -1;
   $('repBtn').disabled = REPORTED.has(q.id); $('repBtn').textContent = REPORTED.has(q.id) ? 'Reported, thank you' : 'Report this question';
@@ -298,10 +298,11 @@ function show() {
 }
 $('opts').addEventListener('click', e => {
   const b = e.target.closest('.opt'); if (!b || b.disabled) return;
-  const q = PS.qs[PS.i], ok = b.dataset.ok === '1';
-  [...$('opts').children].forEach(o => { o.disabled = true; if (o.dataset.ok === '1') o.classList.add('right'); });
+  const idx = +b.dataset.idx, opts = PS.opts || [];
+  const q = PS.qs[PS.i], ok = !!(opts[idx] && opts[idx][1]);
+  [...$('opts').children].forEach((o, j) => { o.disabled = true; if (opts[j] && opts[j][1]) o.classList.add('right'); });
   if (!ok) b.classList.add('wrong');
-  PS.picked = [...$('opts').children].indexOf(b);
+  PS.picked = idx;
   PS.res.push({ q, ok });
   const notes = QE.recordAnswer(q, ok).filter(n => !/XP/.test(n) || /secured/i.test(n)).map(n => n.replace(/\s*\+\d+ XP/, ''));
   renderHwBar();

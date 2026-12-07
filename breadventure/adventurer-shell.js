@@ -39,6 +39,16 @@ const ADV = (() => {
   if (stored && stored.v !== 2) stored = null;   // the mock-up's pretend game: start again from the real numbers
   let S = attach(Object.assign(DEF(), stored || {}));
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('storage', e => {
+      if (e && e.key === KEY && e.newValue) {
+        try {
+          const next = JSON.parse(e.newValue);
+          if (next && next.v === 2 && (!QE.user || !next.owner || next.owner === QE.user.uid)) Object.assign(S, next);
+        } catch (_) {}
+      }
+    });
+  }
   /* 17 Nov fix: this copy is one per browser, so on a shared school computer the next student saw the last one's moves
      ("No moves left today") and lost their +1 revision move. It now belongs to one account and starts fresh for another. */
   function claim() {
@@ -53,7 +63,20 @@ const ADV = (() => {
   const look = () => load('cbs.adventurer.base') || PIXEL.DEFAULT;
   const hasLook = () => !!load('cbs.adventurer.base');
   const nick = () => { const n = localStorage.getItem('cbs.adventurer.nick'); return n && !QE.checkName(n) ? n : QE.user ? QE.googleName() : 'Adventurer'; };
-  const eq = () => load('cbs.adventurer.eq') || Object.assign({}, STARTER);
+  const eq = () => {
+    const raw = load('cbs.adventurer.eq') || Object.assign({}, STARTER);
+    if (typeof ADV_BY === 'undefined' || !QE.known || !QE.user) return raw;
+    const bag = new Set(QE.game.bag || []);
+    const out = Object.assign({}, raw);
+    for (const k in out) {
+      const id = out[k], it = id && ADV_BY[id];
+      if (!id) continue;
+      if (!it || (it.from !== 'Starter outfit' && !it.legend && !bag.has(id))) {
+        out[k] = STARTER[k] || null;
+      }
+    }
+    return out;
+  };
 
   /* stats = quiz half (secured spec points) + level + gear. Level comes from XP, capped by spec points secured.
      22 Nov: gear = what each worn item adds (adventurer-items.js ADV_GEAR; the starter outfit adds the old flat +2 Strength),

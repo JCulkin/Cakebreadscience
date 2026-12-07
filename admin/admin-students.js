@@ -210,7 +210,7 @@ async function drawChar(s) {
       ${st.pending ? `<tr><td>Waiting</td><td>🎁 ${st.pending.coins || 0} coins${(st.pending.items || []).length ? ' + ' + st.pending.items.map(i => esc((ADV_BY[i] || { name: i }).name)).join(', ') : ''} (collected next time they open the map)</td></tr>` : ''}
       ${(st.inbox || []).length ? `<tr><td>Unread</td><td class="small">${st.inbox.map(esc).join('<br>')}</td></tr>` : ''}
       ${pub ? `<tr><td>Last map visit</td><td>${ago(pub.t)} · stats then: 💪 ${pub.str} ❤ ${pub.hp} ✨ ${pub.mag}, level ${pub.lvl}</td></tr>` : ''}</table>
-      ${st.report ? `<details style="margin-top:8px"${st.reportDay === w.day ? ' open' : ''}><summary><b>Their last night's report</b> <span class="small muted">(${esc(st.reportDay || '')})</span></summary><div class="crep">${Array.isArray(st.report) ? st.report.join('') : st.report}</div></details>` : ''}`;
+      ${st.report ? `<details style="margin-top:8px"${st.reportDay === w.day ? ' open' : ''}><summary><b>Their last night's report</b> <span class="small muted">(${esc(st.reportDay || '')})</span></summary><div class="crep">${BL.safeReport(st.report).join('')}</div></details>` : ''}`;
   }
   const log = (g.log || []).slice().reverse();
   el.innerHTML = `<h3 style="margin-top:0">Their character</h3>
@@ -225,7 +225,7 @@ async function drawChar(s) {
     <div class="cbag">${bag.map(i => `<img class="px r-${i.r}" src="${pic(i.id)}" alt="${esc(i.name)}" title="${esc(i.name)} · ${ADV_TAG(i)}${eq.head === i.id || Object.values(eq).includes(i.id) ? ' · wearing' : ''}">`).join('')}</div>
     <h4>Breadventure Land</h4>${land}
     <h4>What they've been doing</h4>
-    ${log.length ? `<ul class="clog">${log.slice(0, 25).map(e => `<li><span title="${new Date(e.t).toLocaleString('en-GB')}">${ago(e.t)}</span> ${e.i || ''} ${esc(e.m)}</li>`).join('')}</ul>${log.length > 25 ? `<details><summary class="small">${log.length - 25} older</summary><ul class="clog">${log.slice(25).map(e => `<li><span>${new Date(e.t).toLocaleString('en-GB')}</span> ${e.i || ''} ${esc(e.m)}</li>`).join('')}</ul></details>` : ''}`
+    ${log.length ? `<ul class="clog">${log.slice(0, 25).map(e => `<li><span title="${new Date(e.t).toLocaleString('en-GB')}">${ago(e.t)}</span> ${esc(e.i || '')} ${esc(e.m)}</li>`).join('')}</ul>${log.length > 25 ? `<details><summary class="small">${log.length - 25} older</summary><ul class="clog">${log.slice(25).map(e => `<li><span>${new Date(e.t).toLocaleString('en-GB')}</span> ${esc(e.i || '')} ${esc(e.m)}</li>`).join('')}</ul></details>` : ''}`
       : '<p class="muted small">Nothing logged yet. The log started on 22 Nov 2026 and fills up as they play (missions, practice, flashcards, the map, the Wardrobe).</p>'}`;
 }
 let openUid = null;
