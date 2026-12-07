@@ -1,0 +1,177 @@
+{
+  "topic": "physics/6b",
+  "source": "6 - Magnetism & Electromagnetism (slides).pptx",
+  "total": 24,
+  "origTotal": 68,
+  "slideRange": "1-24",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 1,
+      "img": "/lessons/diff/pptx/physics-6b/slide-01.webp",
+      "title": "Unit 6",
+      "text": "Unit 6 Magnetism & electromagnetism"
+    },
+    {
+      "num": 2,
+      "origNum": 2,
+      "img": "/lessons/diff/pptx/physics-6b/slide-02.webp",
+      "title": "PPTX Slide 2",
+      "text": ""
+    },
+    {
+      "num": 3,
+      "origNum": 3,
+      "img": "/lessons/diff/pptx/physics-6b/slide-03.webp",
+      "title": "Unit 6: Magnetism & electromagnetism click to go to the lesson",
+      "text": "Unit 6: Magnetism & electromagnetism click to go to the lesson"
+    },
+    {
+      "num": 4,
+      "origNum": 4,
+      "img": "/lessons/diff/pptx/physics-6b/slide-04.webp",
+      "title": "6b Magnetism",
+      "text": "6b Magnetism"
+    },
+    {
+      "num": 5,
+      "origNum": 5,
+      "img": "/lessons/diff/pptx/physics-6b/slide-05.webp",
+      "title": "Magnetic and non-magnetic materials",
+      "text": "Magnetic and non-magnetic materials Magnets attract only magnetic materials. Some metals are magnetic."
+    },
+    {
+      "num": 6,
+      "origNum": 6,
+      "img": "/lessons/diff/pptx/physics-6b/slide-06.webp",
+      "title": "PPTX Slide 6",
+      "text": ""
+    },
+    {
+      "num": 7,
+      "origNum": 7,
+      "img": "/lessons/diff/pptx/physics-6b/slide-07.webp",
+      "title": "Magnetic poles",
+      "text": "Magnetic poles The strongest parts of a magnet (at its ends) are called the magnetic poles: One end is north (N) , the other is south (S) Opposites attract and likes repel each other"
+    },
+    {
+      "num": 8,
+      "origNum": 8,
+      "img": "/lessons/diff/pptx/physics-6b/slide-08.webp",
+      "title": "Magnetic field lines",
+      "text": "Magnetic field lines Field lines tell you which way a north pole is pulled South poles are pulled the opposite way Denser (more lines) means stronger field Field lines NEVER cross"
+    },
+    {
+      "num": 9,
+      "origNum": 9,
+      "img": "/lessons/diff/pptx/physics-6b/slide-09.webp",
+      "title": "How to find the field of a bar magnet",
+      "text": "How to find the field of a bar magnet Write step-by step instructions: Explain what to do with the magnet, the blue tac and the compasses Explain how and where to make each mark."
+    },
+    {
+      "num": 10,
+      "origNum": 10,
+      "img": "/lessons/diff/pptx/physics-6b/slide-10.webp",
+      "title": "How to find the field of a bar magnet",
+      "text": "Place a plotting compass at one of the poles of the magnet. Mark with a dot the direction of the magnet needle pointing away from the magnet. Move the compass so the needle now points to the dot, repeating until you can no longer continue Join the dots with a smooth line Draw an arrow on the line pointing to the south pole Repeat the entire process a few times to reveal more field lines How to find the field of a bar magnet"
+    },
+    {
+      "num": 11,
+      "origNum": 11,
+      "img": "/lessons/diff/pptx/physics-6b/slide-11.webp",
+      "title": "How to find the field of a bar magnet",
+      "text": "Compasses Place a plotting compass at the side of the magnet Mark the direction of the magnet needle pointing away from the magnet Move the compass to a different position and repeat Join the directions to see the direction of the field Iron Filings Place a bar magnet under a piece of paper Sprinkle iron filings onto the piece of paper Tap the paper gently The closer the lines the stronger the field How to find the field of a bar magnet"
+    },
+    {
+      "num": 12,
+      "origNum": 12,
+      "img": "/lessons/diff/pptx/physics-6b/slide-12.webp",
+      "title": "Hard magnets (permanent)",
+      "text": "Hard magnets (permanent) They become magnetised when placed in another magnetic field... But demagnetise when they leave it Many metallic elements are magnetically soft, e.g. pure iron Always magnetic. Contain iron, cobalt and/or nickel Soft magnetism (Temporary/induced) Two types of magnet"
+    },
+    {
+      "num": 13,
+      "origNum": 13,
+      "img": "/lessons/diff/pptx/physics-6b/slide-13.webp",
+      "title": "Electromagnets",
+      "text": "Electromagnets An electromagnet is temporary magnet that can be switched off and on using electricity Video Video"
+    },
+    {
+      "num": 14,
+      "origNum": 14,
+      "img": "/lessons/diff/pptx/physics-6b/slide-14.webp",
+      "title": "Induced magnetism",
+      "text": "Induced magnetism Induction : When some metals are placed in a magnetic field they can become temporary magnets"
+    },
+    {
+      "num": 15,
+      "origNum": 15,
+      "img": "/lessons/diff/pptx/physics-6b/slide-15.webp",
+      "title": "Uniform fields",
+      "text": "Uniform fields In a uniform field the strength and direction of the field is the same everywhere. This happens when a north and south pole are placed close together"
+    },
+    {
+      "num": 16,
+      "origNum": 16,
+      "img": "/lessons/diff/pptx/physics-6b/slide-16.webp",
+      "title": "Magnetic field lines",
+      "text": "Magnetic field lines YOU should be able to sketch the magnetic fields on this slide Uniform field Bar magnet fields"
+    },
+    {
+      "num": 17,
+      "origNum": 17,
+      "img": "/lessons/diff/pptx/physics-6b/slide-17.webp",
+      "title": "The Earth is a magnet",
+      "text": "The Earth is a magnet Compasses are just small magnets free to rotate When placed in field the magnet’s poles feel attraction, causing rotation until aligned with field All compasses react the same, showing Earth has a magnetic field… a south pole at the top and a north pole at the bottom (named confusingly!)"
+    },
+    {
+      "num": 18,
+      "origNum": 18,
+      "img": "/lessons/diff/pptx/physics-6b/slide-18.webp",
+      "title": "Earth’s magnetic field",
+      "text": "Earth’s magnetic field BEYOND GCSE"
+    },
+    {
+      "num": 19,
+      "origNum": 19,
+      "img": "/lessons/diff/pptx/physics-6b/slide-19.webp",
+      "title": "PPTX Slide 19",
+      "text": ""
+    },
+    {
+      "num": 20,
+      "origNum": 20,
+      "img": "/lessons/diff/pptx/physics-6b/slide-20.webp",
+      "title": "PPTX Slide 20",
+      "text": ""
+    },
+    {
+      "num": 21,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/physics-6b/slide-21.webp",
+      "title": "PPTX Slide 21",
+      "text": ""
+    },
+    {
+      "num": 22,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/physics-6b/slide-22.webp",
+      "title": "PPTX Slide 22",
+      "text": ""
+    },
+    {
+      "num": 23,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/physics-6b/slide-23.webp",
+      "title": "PPTX Slide 23",
+      "text": ""
+    },
+    {
+      "num": 24,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/physics-6b/slide-24.webp",
+      "title": "PPTX Slide 24",
+      "text": ""
+    }
+  ]
+}

@@ -91,7 +91,12 @@
             {
               "code": "2e",
               "title": "Nutrition",
-              "spec": "2.18–2.32"
+              "spec": "2.18–2.32",
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-07",
+              "reviewRound": 1
             },
             {
               "code": "2f",
@@ -216,7 +221,12 @@
             {
               "code": "1b",
               "title": "Elements, compounds and mixtures",
-              "spec": "1.8–1.13"
+              "spec": "1.8–1.13",
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-07",
+              "reviewRound": 1
             },
             {
               "code": "1c",
@@ -435,7 +445,12 @@
             {
               "code": "3b",
               "title": "Properties of waves",
-              "spec": "3.2–3.9"
+              "spec": "3.2–3.9",
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-07",
+              "reviewRound": 1
             },
             {
               "code": "3c",
@@ -498,12 +513,22 @@
             {
               "code": "6b",
               "title": "Magnetism",
-              "spec": "6.2–6.7"
+              "spec": "6.2–6.7",
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-07",
+              "reviewRound": 1
             },
             {
               "code": "6c",
               "title": "Electromagnetism",
-              "spec": "6.8–6.14"
+              "spec": "6.8–6.14",
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-07",
+              "reviewRound": 1
             },
             {
               "code": "6d",

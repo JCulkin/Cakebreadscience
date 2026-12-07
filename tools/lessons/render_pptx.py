@@ -79,18 +79,36 @@ def parse_slide_range(spec: str | None, total: int) -> list[int]:
 
 
 def extract_pptx_text(pptx_path: pathlib.Path) -> list[dict]:
-    """Read slide titles and plain text directly from .pptx zip XML (no python-pptx needed)."""
+    """Read slide titles and plain text directly from .pptx zip XML in presentation.xml order."""
     slides = []
     ns = {
         "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
         "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
+        "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
     }
     with zipfile.ZipFile(pptx_path, "r") as zf:
-        slide_names = [
-            n for n in zf.namelist()
-            if re.match(r"^ppt/slides/slide(\d+)\.xml$", n)
-        ]
-        slide_names.sort(key=lambda n: int(re.search(r"slide(\d+)\.xml$", n).group(1)))
+        slide_names = []
+        if "ppt/presentation.xml" in zf.namelist() and "ppt/_rels/presentation.xml.rels" in zf.namelist():
+            rels_root = ET.fromstring(zf.read("ppt/_rels/presentation.xml.rels"))
+            rid_to_target = {}
+            for rel in rels_root:
+                rid = rel.attrib.get("Id", "")
+                tgt = rel.attrib.get("Target", "").lstrip("/")
+                if not tgt.startswith("ppt/"):
+                    tgt = "ppt/" + tgt
+                rid_to_target[rid] = tgt
+            pres_root = ET.fromstring(zf.read("ppt/presentation.xml"))
+            for sld_id in pres_root.findall(".//p:sldIdLst/p:sldId", ns):
+                rid = sld_id.attrib.get(f"{{{ns['r']}}}id", "")
+                tgt = rid_to_target.get(rid, "")
+                if tgt and tgt in zf.namelist():
+                    slide_names.append(tgt)
+        if not slide_names:
+            slide_names = [
+                n for n in zf.namelist()
+                if re.match(r"^ppt/slides/slide(\d+)\.xml$", n)
+            ]
+            slide_names.sort(key=lambda n: int(re.search(r"slide(\d+)\.xml$", n).group(1)))
         for idx, name in enumerate(slide_names, start=1):
             root = ET.fromstring(zf.read(name))
             title = ""
@@ -118,10 +136,12 @@ def extract_pptx_text(pptx_path: pathlib.Path) -> list[dict]:
 
 def export_pptx_via_powerpoint(pptx_path: pathlib.Path, out_png_dir: pathlib.Path, slide_nums: list[int], width: int = 1280, height: int = 720) -> int:
     """Export requested slide numbers as crisp PNGs using native Microsoft PowerPoint COM."""
+    local_pptx = out_png_dir / "_source.pptx"
+    shutil.copy2(pptx_path, local_pptx)
     nums_csv = ",".join(str(n) for n in slide_nums)
     ps_script = f"""
 $ErrorActionPreference = 'Stop'
-$src = '{str(pptx_path).replace("'", "''")}'
+$src = '{str(local_pptx).replace("'", "''")}'
 $dst = '{str(out_png_dir).replace("'", "''")}'
 $nums = @({nums_csv})
 $wasRunning = @(Get-Process -Name POWERPNT -ErrorAction SilentlyContinue).Count -gt 0
