@@ -18,6 +18,14 @@
 .ps .nu-ch{font:900 36px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--nc,#2e7d32)}
 .ps .nu-cb{font:600 32px/1.24 'Barlow',Arial,sans-serif;color:#111;display:flex;flex-direction:column;gap:10px}
 .ps .nu-cap{font:700 28px/1.18 'Barlow',Arial,sans-serif;color:#334155;text-align:center}
+.ps .nu-part{display:flex;flex-direction:column;gap:5px;padding-top:10px;border-top:2px solid #e2e8f0}
+.ps .nu-part:first-child{padding-top:0;border-top:0}
+.ps .nu-tag{display:inline-block;align-self:flex-start;font:900 28px/1 'Barlow Condensed',Arial Narrow,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:5px 14px;border-radius:8px;color:#fff;background:var(--tg,#15803d)}
+.ps .peri-ctrl{display:flex;align-items:center;gap:18px;margin-top:10px;padding:10px 18px;background:#fff;border:3px solid #111;border-radius:14px}
+.ps .peri-btn{font:900 28px/1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;padding:10px 22px;border-radius:10px;border:3px solid #111;background:#2e7d32;color:#fff;cursor:pointer;letter-spacing:.04em}
+.ps .peri-btn:hover{filter:brightness(1.08)}
+.ps .peri-rng{flex:1;accent-color:#c8001e;height:12px;cursor:pointer}
+.ps .peri-lbl{font:800 28px/1.1 'Barlow',Arial,sans-serif;color:#111;min-width:210px;text-align:right}
 .ps .cmp.nu-tbl th,.ps .cmp.nu-tbl td{font-size:32px;line-height:1.22;padding:11px 16px}
 .ps .cmp.nu-tbl thead th{font-size:32px;padding:11px 16px}
 .ps .pdb-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
@@ -121,19 +129,13 @@
     </aside>
   </section>
 
-  <!-- S3: LIVE STANDALONE INTERACTIVE EMBED — LIVING CELL EXPLORER (B2.18) -->
-  <section class="ps" data-nomatch>
-    <h2>Interactive: Living Cell Explorer</h2>
-    <div class="fig nonav" style="flex:1;min-height:0" data-comp="lab-embed" data-src="/interactive/living-cell/?embed=1" data-title="Living Cell Explorer — Switch to Plant Cell and toggle Light ON vs OFF"></div>
-  </section>
-
-  <!-- S4: WORD & BALANCED SYMBOL EQUATION (B2.19; Plants S6–7) -->
+  <!-- S3: WORD & BALANCED SYMBOL EQUATION (B2.19; Plants S6–7) -->
   <section class="ps" data-nomatch>
     <h2>Equations for <span class="em">photosynthesis</span></h2>
     <div class="eq-card learn" style="margin:6px 0 16px">
       <div class="eq-words" style="font-size:38px">
         <span style="color:#475569">carbon dioxide</span> + <span style="color:#0284c7">water</span>
-        <span class="eq-stack" style="font-size:28px;margin:0 12px"><span style="color:#ca8a04">light</span><span style="border-top:4px solid #111;padding-top:2px;color:#15803d">chlorophyll</span></span>
+        <span class="eq-stack" style="font-size:28px;margin:0 12px"><span style="color:#ca8a04">light energy</span><span style="border-top:4px solid #111;display:block;width:100%"></span></span>
         <span>→</span>
         <span style="color:#c0611b">glucose</span> + <span style="color:#0f766e">oxygen</span>
       </div>
@@ -155,59 +157,37 @@
     </div>
   </section>
 
-  <!-- S5: FIVE WAYS PLANTS USE GLUCOSE (B2.18; Plants S8) -->
+  <!-- S4: FIVE WAYS PLANTS USE GLUCOSE (B2.18; Plants S8) -->
   <section class="ps" data-nomatch>
     <h2>How plants use <span class="em">glucose</span></h2>
-    <div class="fig" style="flex:1;min-height:0">
-      <svg viewBox="0 0 1480 650" style="width:100%;height:100%;display:block" role="img" aria-label="Five uses of glucose made in photosynthesis: respiration, stored as insoluble starch, cellulose cell walls, sucrose in fruit and phloem, and amino acids plus proteins using nitrate ions" font-family="Barlow,Arial,sans-serif">
-        <!-- Connectors painted first -->
-        <g stroke="#15803d" stroke-width="6" stroke-linecap="round">
-          <line x1="600" y1="280" x2="430" y2="145"/>
-          <line x1="880" y1="280" x2="1050" y2="145"/>
-          <line x1="585" y1="365" x2="395" y2="415"/>
-          <line x1="895" y1="365" x2="1085" y2="415"/>
-          <line x1="740" y1="415" x2="740" y2="500"/>
-        </g>
-        <!-- 1. Respiration (top-left) -->
-        <g>
-          <rect x="40" y="34" width="460" height="156" rx="18" fill="#fff" stroke="#c8001e" stroke-width="5"/>
-          <text x="270" y="84" text-anchor="middle" font-size="34" font-weight="900" fill="#c8001e">1. Respiration</text>
-          <text x="270" y="128" text-anchor="middle" font-size="28" font-weight="700" fill="#111">Broken down immediately to</text>
-          <text x="270" y="164" text-anchor="middle" font-size="28" font-weight="800" fill="#111">release energy (ATP) for cells</text>
-        </g>
-        <!-- 2. Stored as starch (top-right) -->
-        <g data-s="1">
-          <rect x="980" y="34" width="460" height="156" rx="18" fill="#fff" stroke="#1d4ed8" stroke-width="5"/>
-          <text x="1210" y="84" text-anchor="middle" font-size="34" font-weight="900" fill="#1d4ed8">2. Stored as starch</text>
-          <text x="1210" y="128" text-anchor="middle" font-size="28" font-weight="700" fill="#111">Insoluble energy store in leaves,</text>
-          <text x="1210" y="164" text-anchor="middle" font-size="28" font-weight="800" fill="#111">seeds &amp; tubers (no osmotic swell)</text>
-        </g>
-        <!-- 3. Cellulose cell walls (mid-left) -->
-        <g data-s="2">
-          <rect x="40" y="328" width="440" height="156" rx="18" fill="#fff" stroke="#2e7d32" stroke-width="5"/>
-          <text x="260" y="378" text-anchor="middle" font-size="34" font-weight="900" fill="#2e7d32">3. Cellulose</text>
-          <text x="260" y="422" text-anchor="middle" font-size="28" font-weight="700" fill="#111">Long chains build strong</text>
-          <text x="260" y="458" text-anchor="middle" font-size="28" font-weight="800" fill="#111">plant cell walls for support</text>
-        </g>
-        <!-- 4. Sucrose in fruit & phloem (mid-right) -->
-        <g data-s="3">
-          <rect x="1000" y="328" width="440" height="156" rx="18" fill="#fff" stroke="#d97706" stroke-width="5"/>
-          <text x="1220" y="378" text-anchor="middle" font-size="34" font-weight="900" fill="#b45309">4. Sucrose (&amp; lipids)</text>
-          <text x="1220" y="422" text-anchor="middle" font-size="28" font-weight="700" fill="#111">Transported in phloem &amp; stored</text>
-          <text x="1220" y="458" text-anchor="middle" font-size="28" font-weight="800" fill="#111">in sweet fruits (oils in seeds)</text>
-        </g>
-        <!-- 5. Amino acids & proteins (bottom-centre) -->
-        <g data-s="4">
-          <rect x="430" y="492" width="620" height="142" rx="18" fill="#fff" stroke="#7c3aed" stroke-width="5"/>
-          <text x="740" y="542" text-anchor="middle" font-size="34" font-weight="900" fill="#7c3aed">5. Amino acids → Proteins</text>
-          <text x="740" y="584" text-anchor="middle" font-size="28" font-weight="700" fill="#111">Combined with <tspan font-weight="900" fill="#7c3aed">nitrate ions (NO₃⁻)</tspan> from soil</text>
-          <text x="740" y="618" text-anchor="middle" font-size="28" font-weight="800" fill="#111">to build proteins &amp; enzymes for growth</text>
-        </g>
-        <!-- Centre hub painted LAST so it never gets covered -->
-        <rect x="570" y="232" width="340" height="176" rx="28" fill="#ecfdf5" stroke="#15803d" stroke-width="7"/>
-        <text x="740" y="308" text-anchor="middle" font-size="46" font-weight="900" fill="#15803d">GLUCOSE</text>
-        <text x="740" y="362" text-anchor="middle" font-size="34" font-weight="800" fill="#111">C₆H₁₂O₆</text>
-      </svg>
+    <div class="row" style="gap:28px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:.62;flex-direction:column;gap:14px">
+        <img src="/lessons/assets/molecules/svg/glucose.svg" alt="Glucose C6H12O6 ring molecule" style="width:100%;max-height:260px;object-fit:contain">
+        <div style="font:900 40px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#15803d;text-transform:uppercase;text-align:center">Glucose (<span class="nt">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span>)</div>
+        <img class="nu-photo" src="img/nu-produce-spread.webp" alt="Fresh plant produce storing starch, sucrose, cellulose and oils" style="max-height:220px">
+      </div>
+      <div style="flex:1.38;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:center">
+        <div class="nu-card" style="--nc:#c8001e;padding:16px 18px">
+          <div class="nu-ch" style="font-size:32px">1. Respiration</div>
+          <div class="nu-cb" style="font-size:30px">Releases <b>energy</b> immediately for cells.</div>
+        </div>
+        <div class="nu-card" style="--nc:#1d4ed8;padding:16px 18px" data-s="1">
+          <div class="nu-ch" style="font-size:32px">2. Stored as starch</div>
+          <div class="nu-cb" style="font-size:30px"><b>Insoluble</b> store in leaves, seeds &amp; tubers.</div>
+        </div>
+        <div class="nu-card" style="--nc:#2e7d32;padding:16px 18px" data-s="2">
+          <div class="nu-ch" style="font-size:32px">3. Cellulose</div>
+          <div class="nu-cb" style="font-size:30px">Builds strong <b>cell walls</b>.</div>
+        </div>
+        <div class="nu-card" style="--nc:#d97706;padding:16px 18px" data-s="3">
+          <div class="nu-ch" style="font-size:32px">4. Sucrose &amp; lipids</div>
+          <div class="nu-cb" style="font-size:30px">Transported in <b>phloem</b>; stored in fruits &amp; seeds.</div>
+        </div>
+        <div class="nu-card" style="--nc:#7c3aed;padding:16px 18px;grid-column:1 / -1" data-s="4">
+          <div class="nu-ch" style="font-size:32px">5. Amino acids → Proteins</div>
+          <div class="nu-cb" style="font-size:30px">Combined with soil <b>nitrate ions (NO<sub>3</sub><sup>−</sup>)</b> for growth &amp; enzymes.</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -343,22 +323,49 @@
     </div>
   </section>
 
-  <!-- S7: HOW THE LEAF IS ADAPTED FOR PHOTOSYNTHESIS (B2.21; Plants S10–11) -->
+  <!-- S6: HOW THE LEAF IS ADAPTED FOR PHOTOSYNTHESIS (B2.21; Plants S10–11) -->
   <section class="ps" data-nomatch>
     <h2>Leaf <span class="em">adaptations</span> for photosynthesis</h2>
-    <table class="cmp nu-tbl" style="margin-top:8px">
-      <thead>
-        <tr><th style="width:31%">Feature / layer</th><th>How it maximises photosynthesis</th></tr>
-      </thead>
-      <tbody>
-        <tr><th><b>Broad, flat shape</b></th><td>Provides a <b>large surface area</b> to absorb sunlight and carbon dioxide</td></tr>
-        <tr data-s="1"><th><b>Very thin</b></th><td>Gives a <b>short diffusion distance</b> for CO<sub>2</sub> to reach mesophyll cells rapidly</td></tr>
-        <tr data-s="2"><th><b>Waxy cuticle &amp; upper epidermis</b></th><td>Waterproof cuticle cuts <b>water loss by evaporation</b>; epidermis is <b>transparent</b> (no chloroplasts) so light passes straight through</td></tr>
-        <tr data-s="3"><th><b>Palisade mesophyll</b></th><td>Tall cells <b>tightly packed with many chloroplasts</b> right near the top of the leaf</td></tr>
-        <tr data-s="4"><th><b>Spongy mesophyll &amp; stomata</b></th><td><b>Air spaces</b> + <b>stomata</b> (controlled by <b>guard cells</b>) allow rapid CO<sub>2</sub> / O<sub>2</sub> diffusion</td></tr>
-        <tr data-s="5"><th><b>Vascular bundle (veins)</b></th><td><b>Xylem</b> delivers water &amp; mineral ions; <b>phloem</b> carries dissolved sucrose away</td></tr>
-      </tbody>
-    </table>
+    <div class="row" style="gap:32px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:.62;flex-direction:column;gap:14px;height:100%">
+        <img class="nu-photo" src="img/nu-hero-leaf.webp" alt="Sunlit green leaf blade showing broad flat surface and branching veins" style="flex:1;min-height:0;max-height:460px">
+        <div class="nu-cap">Broad, thin, sunlit &amp; veined for rapid gas exchange</div>
+      </div>
+      <div style="flex:1.38">
+        <table class="cmp nu-tbl" style="margin:0">
+          <thead>
+            <tr><th style="width:34%">Feature</th><th>How it helps photosynthesis</th></tr>
+          </thead>
+          <tbody>
+            <tr><th><b>Broad &amp; thin</b></th><td><b>Large surface area</b> for light + <b>short diffusion distance</b> for CO<sub>2</sub></td></tr>
+            <tr data-s="1"><th><b>Cuticle &amp; epidermis</b></th><td>Waterproof cuticle cuts water loss; <b>transparent</b> epidermis lets light through</td></tr>
+            <tr data-s="2"><th><b>Palisade layer</b></th><td>Packed with <b>chloroplasts</b> right at the top of the leaf</td></tr>
+            <tr data-s="3"><th><b>Spongy &amp; stomata</b></th><td><b>Air spaces</b> + <b>stomata</b> (guard cells) speed up CO<sub>2</sub> / O<sub>2</sub> diffusion</td></tr>
+            <tr data-s="4"><th><b>Veins (xylem / phloem)</b></th><td><b>Xylem</b> brings water; <b>phloem</b> carries sucrose away</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: THREE FACTORS AFFECTING PHOTOSYNTHESIS (B2.20; Original PPTX S12) -->
+  <section class="ps" data-nomatch>
+    <h2>Factors affecting <span class="em">photosynthesis</span></h2>
+    <div class="mid" style="margin-bottom:18px">The rate of photosynthesis relies on <b>three</b> main factors:</div>
+    <div style="display:flex;flex-direction:column;gap:24px;flex:1;justify-content:center;max-width:1120px;margin:0 auto;width:100%">
+      <div style="display:flex;align-items:center;gap:30px;padding:22px 32px;background:#fff;border:4px solid #111;border-left:16px solid #eab308;border-radius:18px">
+        <span style="font:900 84px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#ca8a04;min-width:64px;text-align:center">1</span>
+        <span style="font:900 62px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#111">Light intensity</span>
+      </div>
+      <div data-s="1" style="display:flex;align-items:center;gap:30px;padding:22px 32px;background:#fff;border:4px solid #111;border-left:16px solid #0284c7;border-radius:18px">
+        <span style="font:900 84px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#0284c7;min-width:64px;text-align:center">2</span>
+        <span style="font:900 62px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#111">Amount of <span class="nt">CO<sub>2</sub></span></span>
+      </div>
+      <div data-s="2" style="display:flex;align-items:center;gap:30px;padding:22px 32px;background:#fff;border:4px solid #111;border-left:16px solid #c8001e;border-radius:18px">
+        <span style="font:900 84px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#c8001e;min-width:64px;text-align:center">3</span>
+        <span style="font:900 62px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#111">Temperature</span>
+      </div>
+    </div>
   </section>
 
   <!-- S8: LIMITING FACTORS — LIGHT INTENSITY & CO2 (B2.20; Plants S12–14, 16) -->
@@ -652,6 +659,28 @@
     </div>
   </section>
 
+  <!-- REPEAT TO MAKE IT MORE RELIABLE (Original PPTX S31) -->
+  <section class="ps" data-nomatch>
+    <h2>Golden practical <span class="em">rule</span></h2>
+    <div class="fig" style="flex:1;min-height:0;position:relative">
+      <svg viewBox="0 0 1200 540" style="width:100%;height:100%;display:block" role="img" aria-label="Repeat the experiment to make it more reliable" font-family="Barlow,Arial,sans-serif">
+        <!-- Subtle circular repeat arrows behind text -->
+        <g fill="none" stroke="#dbeafe" stroke-width="46" stroke-linecap="round">
+          <path d="M460,120 A210,210 0 0,1 775,165"/>
+          <path d="M800,325 A210,210 0 0,1 485,435"/>
+          <path d="M395,335 A210,210 0 0,1 430,155"/>
+        </g>
+        <g fill="#dbeafe">
+          <polygon points="815,205 730,185 785,120"/>
+          <polygon points="445,455 510,390 520,470"/>
+          <polygon points="455,115 390,175 468,185"/>
+        </g>
+        <text x="600" y="245" text-anchor="middle" font-size="86" font-weight="900" fill="#111"><tspan fill="#2e7d32">REPEAT</tspan> the experiment</text>
+        <text x="600" y="348" text-anchor="middle" font-size="86" font-weight="900" fill="#111">to make it more <tspan fill="#2e7d32">RELIABLE</tspan></text>
+      </svg>
+    </div>
+  </section>
+
   <!-- S15: MINERAL IONS FOR PLANT GROWTH — NITRATES & MAGNESIUM (B2.22 DA; Plants S32–36) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
@@ -659,49 +688,63 @@
     <div class="two" style="flex:1;min-height:0;gap:28px;margin-top:6px">
       <div class="nu-card" style="--nc:#7c3aed">
         <div class="nu-ch">Nitrate ions (<span class="nt">NO₃⁻</span>)</div>
-        <img class="nu-photo" src="img/nu-nitrate-shoot.webp" alt="Plant leaves yellowing from lack of nitrate mineral ions" style="max-height:255px">
+        <img class="nu-photo" src="img/nu-nitrate-shoot.webp" alt="Plant leaves yellowing from lack of nitrate mineral ions" style="max-height:225px">
         <div class="nu-cb">
-          <div><b>Role:</b> supplies nitrogen to convert glucose into <b>amino acids → proteins</b> (and DNA) for cell growth.</div>
-          <div data-s="1"><b>Deficiency:</b> <b>stunted growth</b> and <b>yellow older (bottom) leaves</b>.</div>
+          <div class="nu-part"><span class="nu-tag" style="--tg:#7c3aed">Role</span><div>Makes <b>amino acids → proteins</b> (and DNA) for growth.</div></div>
+          <div class="nu-part" data-s="1"><span class="nu-tag" style="--tg:#c8001e">Deficiency</span><div><b>Stunted growth</b> and <b>yellow older leaves</b>.</div></div>
         </div>
       </div>
       <div class="nu-card" style="--nc:#15803d">
         <div class="nu-ch">Magnesium ions (<span class="nt">Mg²⁺</span>)</div>
-        <img class="nu-photo" src="img/nu-mg-chlorosis.webp" alt="Leaf showing interveinal chlorosis with yellow blade tissue between bright green veins due to magnesium deficiency" style="max-height:255px">
+        <img class="nu-photo" src="img/nu-mg-chlorosis.webp" alt="Leaf showing interveinal chlorosis with yellow blade tissue between bright green veins due to magnesium deficiency" style="max-height:225px">
         <div class="nu-cb">
-          <div><b>Role:</b> needed to build green <b>chlorophyll</b> molecules inside chloroplasts.</div>
-          <div data-s="1"><b>Deficiency:</b> <b>yellow leaves (chlorosis)</b> between green veins → less light absorbed → less glucose.</div>
+          <div class="nu-part"><span class="nu-tag" style="--tg:#15803d">Role</span><div>Builds green <b>chlorophyll</b> inside chloroplasts.</div></div>
+          <div class="nu-part" data-s="1"><span class="nu-tag" style="--tg:#c8001e">Deficiency</span><div><b>Yellow leaves (chlorosis)</b> → less light absorbed → less glucose.</div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S16: BEYOND IGCSE — POTASSIUM, PHOSPHATE & ORGANIC FERTILISERS (Plants S37–41) -->
+  <!-- S16a: BEYOND IGCSE — POTASSIUM & PHOSPHATE (NOT IN 4SD0 2.22) -->
   <section class="ps" data-nomatch>
     <i class="stag beyond"></i>
-    <h2>Extension: <span class="em nt">NPK</span> &amp; organic feeds</h2>
-    <div class="nu-grid3" style="margin-top:6px">
+    <h2>Extension: <span class="em nt">K⁺</span> &amp; <span class="em nt">PO₄³⁻</span></h2>
+    <div class="two" style="flex:1;min-height:0;gap:28px;margin-top:6px">
       <div class="nu-card" style="--nc:#d97706">
         <div class="nu-ch">Potassium (<span class="nt">K⁺</span>)</div>
-        <img class="nu-photo" src="img/nu-k-deficiency.webp" alt="Leaf showing discoloured scorched spots from potassium deficiency" style="max-height:208px">
+        <img class="nu-photo" src="img/nu-k-deficiency.webp" alt="Leaf showing discoloured scorched spots from potassium deficiency" style="max-height:225px">
         <div class="nu-cb">
-          <div>Supports <b>enzymes</b> in photosynthesis &amp; respiration.</div>
-          <div><b>Deficiency:</b> patchy discoloured / scorched edges.</div>
+          <div class="nu-part"><span class="nu-tag" style="--tg:#d97706">Role</span><div>Supports <b>enzymes</b> in photosynthesis &amp; respiration.</div></div>
+          <div class="nu-part" data-s="1"><span class="nu-tag" style="--tg:#c8001e">Deficiency</span><div>Patchy discoloured or <b>scorched leaf edges</b>.</div></div>
         </div>
       </div>
       <div class="nu-card" style="--nc:#9333ea" data-s="1">
         <div class="nu-ch">Phosphate (<span class="nt">PO₄³⁻</span>)</div>
-        <img class="nu-photo" src="img/nu-p-purple-leaves.webp" alt="Seedling leaves turning purple due to phosphate deficiency" style="max-height:208px">
+        <img class="nu-photo" src="img/nu-p-purple-leaves.webp" alt="Seedling leaves turning purple due to phosphate deficiency" style="max-height:225px">
         <div class="nu-cb">
-          <div>Builds <b>DNA, ATP &amp; cell membranes</b> for root growth.</div>
-          <div><b>Deficiency:</b> <b>purple leaves</b> &amp; poor root systems.</div>
+          <div class="nu-part"><span class="nu-tag" style="--tg:#9333ea">Role</span><div>Builds <b>DNA, ATP &amp; cell membranes</b> for root growth.</div></div>
+          <div class="nu-part" data-s="2"><span class="nu-tag" style="--tg:#c8001e">Deficiency</span><div><b>Purple leaves</b> &amp; poor root systems.</div></div>
         </div>
       </div>
-      <div class="nu-card" style="--nc:#15803d" data-s="2">
-        <div class="nu-ch">Organic plant feeds</div>
-        <img class="nu-photo" src="img/nu-nettle-fertiliser.webp" alt="Steeping stinging nettles in a bucket of water to brew nitrogen- and magnesium-rich liquid plant fertiliser" style="max-height:208px">
-        <div class="nu-cb">
-          <div>Steeping <b>stinging nettles</b>, clover or comfrey in water releases soluble <b>NO<sub>3</sub><sup>−</sup>, Mg<sup>2+</sup>, K<sup>+</sup> &amp; PO<sub>4</sub><sup>3−</sup></b>!</div>
+    </div>
+  </section>
+
+  <!-- S16b: BEYOND IGCSE — ORGANIC PLANT FEEDS -->
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2>Extension: <span class="em">organic</span> plant feeds</h2>
+    <div class="row" style="gap:38px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:1.05;height:100%">
+        <img class="nu-photo" src="img/nu-nettle-fertiliser.webp" alt="Steeping stinging nettles in a bucket of water to brew nitrogen- and magnesium-rich liquid plant fertiliser" style="max-height:540px">
+      </div>
+      <div class="pt-stack" style="flex:.95;gap:24px">
+        <div class="pt-item" style="--pc:#15803d">
+          <div class="pt-h">DIY Liquid Fertiliser</div>
+          <div class="pt-b">Steeping <b>stinging nettles</b>, clover or comfrey in water for 2–3 weeks releases soluble mineral ions.</div>
+        </div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="1">
+          <div class="pt-h">Natural <span class="nt">N · P · K · Mg</span></div>
+          <div class="pt-b">Provides <b>NO<sub>3</sub><sup>−</sup>, Mg<sup>2+</sup>, K<sup>+</sup> &amp; PO<sub>4</sub><sup>3−</sup></b> directly to roots without synthetic fertilisers.</div>
         </div>
       </div>
     </div>
@@ -750,91 +793,177 @@
     </div>
   </section>
 
-  <!-- S19: MACRONUTRIENTS — CARBOHYDRATES, LIPIDS & PROTEINS (B2.25 DA; Humans S8–10) -->
+  <!-- S19a: CARBOHYDRATES (B2.25 DA; split with food photo + clear Sources vs Function) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <h2><span class="em">Macronutrients</span> (<span class="nt">2.25</span>)</h2>
-    <div class="nu-grid3" style="margin-top:6px">
-      <div class="nu-card" style="--nc:#c0611b">
+    <h2><span class="em">Carbohydrates</span></h2>
+    <div class="row" style="gap:38px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:1.05;height:100%">
+        <img class="nu-photo" src="img/nu-carbs-food.webp" alt="Carbohydrate food sources: potatoes, white rice, pasta, wholemeal bread and fresh fruit" style="max-height:550px">
+      </div>
+      <div class="nu-card" style="--nc:#c0611b;flex:.95">
         <div class="nu-ch">Carbohydrates</div>
-        <img src="/lessons/assets/molecules/svg/starch_context.svg" alt="Starch glucose polymer chain" style="width:100%;max-height:135px;object-fit:contain">
         <div class="nu-cb">
-          <div><b>Sources:</b> pasta, rice, potatoes, bread (starch); fruit &amp; sugar.</div>
-          <div data-s="1"><b>Function:</b> broken down in <b>respiration to release energy</b>.</div>
+          <div class="nu-part">
+            <span class="nu-tag" style="--tg:#c0611b">Sources</span>
+            <div><b>Starch:</b> potatoes, rice, pasta, bread.<br><b>Simple sugars:</b> fruit, milk, table sugar.</div>
+          </div>
+          <div class="nu-part" data-s="1">
+            <span class="nu-tag" style="--tg:#15803d">Function</span>
+            <div>Broken down in <b>respiration</b> to <b>release energy</b> for cells.</div>
+          </div>
         </div>
       </div>
-      <div class="nu-card" style="--nc:#d97706">
+    </div>
+  </section>
+
+  <!-- S19b: LIPIDS — FATS & OILS (B2.25 DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Lipids</span> (fats &amp; oils)</h2>
+    <div class="row" style="gap:38px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:1.08;height:100%">
+        <img class="nu-photo" src="img/nu-lipids-food.webp" alt="Lipid food sources: olive oil, olives, cheese, butter, avocado, walnuts and salmon" style="max-height:520px;object-fit:contain;background:#f5efe0">
+      </div>
+      <div class="nu-card" style="--nc:#d97706;flex:.92">
         <div class="nu-ch">Lipids (fats &amp; oils)</div>
-        <img src="/lessons/assets/molecules/svg/glycerol.svg" alt="Glycerol backbone of a lipid" style="width:100%;max-height:135px;object-fit:contain">
         <div class="nu-cb">
-          <div><b>Sources:</b> butter, cheese, meat, oily fish, olive &amp; plant oils.</div>
-          <div data-s="1"><b>Function:</b> long-term <b>energy store</b>, <b>thermal insulation</b>, protecting organs &amp; <b>cell membranes</b>.</div>
+          <div class="nu-part">
+            <span class="nu-tag" style="--tg:#d97706">Sources</span>
+            <div><b>Animal fats:</b> butter, cheese, meat, oily fish.<br><b>Plant oils:</b> olive oil, sunflower oil, nuts, avocado.</div>
+          </div>
+          <div class="nu-part" data-s="1">
+            <span class="nu-tag" style="--tg:#15803d">Function</span>
+            <div>Long-term <b>energy store</b>, <b>thermal insulation</b>, organ protection &amp; <b>cell membranes</b>.</div>
+          </div>
         </div>
       </div>
-      <div class="nu-card" style="--nc:#1d4ed8">
+    </div>
+  </section>
+
+  <!-- S19c: PROTEINS (B2.25 DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Proteins</span></h2>
+    <div class="row" style="gap:38px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:1.05;height:100%">
+        <img class="nu-photo" src="img/nu-proteins-food.webp" alt="Protein food sources: salmon, chicken, boiled eggs, green peas, kidney beans and mixed nuts" style="max-height:550px">
+      </div>
+      <div class="nu-card" style="--nc:#1d4ed8;flex:.95">
         <div class="nu-ch">Proteins</div>
-        <img src="/lessons/assets/molecules/svg/alanine.svg" alt="Amino acid monomer alanine" style="width:100%;max-height:135px;object-fit:contain">
         <div class="nu-cb">
-          <div><b>Sources:</b> meat, fish, eggs, cheese, beans, peas &amp; nuts.</div>
-          <div data-s="1"><b>Function:</b> <b>growth and repair</b> of cells &amp; tissues (+ making enzymes &amp; antibodies).</div>
+          <div class="nu-part">
+            <span class="nu-tag" style="--tg:#1d4ed8">Sources</span>
+            <div><b>Animal:</b> meat, fish, eggs, cheese.<br><b>Plant:</b> beans, peas, lentils &amp; nuts.</div>
+          </div>
+          <div class="nu-part" data-s="1">
+            <span class="nu-tag" style="--tg:#15803d">Function</span>
+            <div><b>Growth and repair</b> of cells &amp; tissues (plus making <b>enzymes</b> &amp; antibodies).</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S20: VITAMINS (A, C, D) & MINERAL IONS (CALCIUM, IRON) (B2.25 DA; Humans S11–14) -->
+  <!-- S20a: VITAMINS A, C & D (B2.25 DA; split cleanly with food photo) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <h2>Vitamins &amp; <span class="em">minerals</span> (<span class="nt">2.25</span>)</h2>
-    <table class="cmp nu-tbl" style="margin-top:6px">
-      <thead>
-        <tr><th>Nutrient</th><th>Rich sources</th><th>Function in body</th><th>If deficient</th></tr>
-      </thead>
-      <tbody>
-        <tr><th><b>Vitamin A</b></th><td>Carrots, liver, fish oil, dairy</td><td>Makes <b>retina pigment</b> for vision in dim light</td><td><b>Night blindness</b></td></tr>
-        <tr data-s="1"><th><b>Vitamin C</b></th><td>Citrus fruits, green veg</td><td>Makes <b>collagen</b> (skin, gums &amp; blood vessels)</td><td><b>Scurvy</b> (bleeding gums)</td></tr>
-        <tr data-s="2"><th><b>Vitamin D</b></th><td>Oily fish, dairy, <b>sunlight</b> on skin</td><td>Helps gut <b>absorb calcium</b> into bones</td><td><b>Rickets</b> (soft, bent bones)</td></tr>
-        <tr data-s="3"><th><b>Calcium</b></th><td>Milk, cheese, fish, bread</td><td>Builds strong <b>bones &amp; teeth</b> (+ blood clotting)</td><td><b>Rickets</b> / brittle bones</td></tr>
-        <tr data-s="4"><th><b>Iron</b></th><td>Red meat, liver, spinach, eggs</td><td>Makes <b>haemoglobin</b> in red blood cells (carries O<sub>2</sub>)</td><td><b>Anaemia</b> (fatigue / pale)</td></tr>
-      </tbody>
-    </table>
-    <div style="display:flex;gap:36px;align-items:center;justify-content:center;margin-top:10px" data-s="4">
-      <div style="display:flex;align-items:center;gap:12px"><img src="/lessons/assets/molecules/pdb/collagen.webp" alt="Collagen triple helix" style="width:68px;height:68px;object-fit:contain"><span style="font:800 28px/1.1 'Barlow',sans-serif">Vitamin C → Collagen fibres</span></div>
-      <div style="display:flex;align-items:center;gap:12px"><img src="/lessons/assets/molecules/pdb/haemoglobin.webp" alt="Haemoglobin protein with iron haem groups" style="width:68px;height:68px;object-fit:contain"><span style="font:800 28px/1.1 'Barlow',sans-serif">Iron → Haemoglobin (O<sub>2</sub> transport)</span></div>
+    <h2><span class="em">Vitamins</span> A, C &amp; D (<span class="nt">2.25</span>)</h2>
+    <div class="row" style="gap:30px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:.68;height:100%">
+        <img class="nu-photo" src="img/nu-vitamins-food.webp" alt="Vitamin and mineral food sources: oranges, red peppers, carrots, spinach, milk, cheese, salmon and eggs" style="max-height:540px">
+      </div>
+      <div style="flex:1.32">
+        <table class="cmp nu-tbl" style="margin:0">
+          <thead>
+            <tr><th>Vitamin</th><th>Sources</th><th>Function &amp; deficiency</th></tr>
+          </thead>
+          <tbody>
+            <tr><th><b>Vitamin A</b></th><td>Carrots, liver, dairy</td><td><b>Retina pigment</b> (dim light) · lack → <b>night blindness</b></td></tr>
+            <tr data-s="1"><th><b>Vitamin C</b></th><td>Citrus fruits, peppers</td><td>Makes <b>collagen</b> (skin &amp; gums) · lack → <b>scurvy</b></td></tr>
+            <tr data-s="2"><th><b>Vitamin D</b></th><td>Oily fish, eggs, <b>sunlight</b></td><td>Helps gut <b>absorb calcium</b> · lack → <b>rickets</b></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <!-- S21: WATER, DIETARY FIBRE & VARYING ENERGY REQUIREMENTS (B2.25, B2.26 DA; Humans S16, 17, 19) -->
+  <!-- S20b: MINERAL IONS — CALCIUM & IRON (B2.25 DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <h2>Water, fibre &amp; <span class="em">energy needs</span></h2>
-    <div class="row" style="gap:34px;align-items:stretch;flex:1;min-height:0">
-      <div class="pt-stack" style="flex:.96;gap:22px;justify-content:center">
-        <div class="pt-item" style="--pc:#0284c7">
-          <div class="pt-h">Water (~70% of body mass)</div>
-          <div class="pt-b">Essential <b>solvent</b> for chemical reactions, digestion &amp; blood plasma; replaces water lost in sweat, urine &amp; breath.</div>
-        </div>
-        <div class="pt-item" style="--pc:#15803d" data-s="1">
-          <div class="pt-h">Dietary fibre (plant cellulose)</div>
-          <div class="pt-b">Indigestible plant cell walls (wholegrains, vegetables) add <b>bulk</b> for gut muscles to push against — prevents <b>constipation</b>.</div>
+    <h2>Minerals: <span class="em">calcium</span> &amp; <span class="em">iron</span> (<span class="nt">2.25</span>)</h2>
+    <div class="two" style="flex:1;min-height:0;gap:28px;margin-top:6px">
+      <div class="nu-card" style="--nc:#0284c7">
+        <div class="nu-ch">Calcium (<span class="nt">Ca²⁺</span>)</div>
+        <div class="nu-cb">
+          <div class="nu-part"><span class="nu-tag" style="--tg:#0284c7">Sources</span><div>Milk, cheese, dairy, fish &amp; fortified bread.</div></div>
+          <div class="nu-part" data-s="1"><span class="nu-tag" style="--tg:#15803d">Function</span><div>Builds strong <b>bones &amp; teeth</b> (plus blood clotting).</div></div>
+          <div class="nu-part" data-s="1"><span class="nu-tag" style="--tg:#c8001e">Deficiency</span><div><b>Rickets</b> (soft, bent bones) or brittle bones.</div></div>
         </div>
       </div>
-      <div class="nu-card" style="--nc:#c0611b;flex:1.04;justify-content:space-between" data-s="2">
-        <div class="nu-ch">Why daily energy (<span class="nt">kJ</span>) varies (<span class="nt">2.26</span>)</div>
-        <svg viewBox="0 0 600 245" style="width:100%;max-height:230px;display:block" role="img" aria-label="Bar chart comparing daily energy needs in kilojoules across child, office worker, pregnant woman, growing teenager and manual athlete" font-family="Barlow,Arial,sans-serif">
+      <div class="nu-card" style="--nc:#c8001e" data-s="2">
+        <div class="nu-ch">Iron (<span class="nt">Fe²⁺</span>)</div>
+        <div class="nu-cb">
+          <div class="nu-part"><span class="nu-tag" style="--tg:#c8001e">Sources</span><div>Red meat, liver, spinach &amp; eggs.</div></div>
+          <div class="nu-part"><span class="nu-tag" style="--tg:#15803d">Function</span><div>Makes <b>haemoglobin</b> in red blood cells to carry O<sub>2</sub>.</div></div>
+          <div class="nu-part"><span class="nu-tag" style="--tg:#9333ea">Deficiency</span><div><b>Anaemia</b> (pale skin, fatigue from poor O<sub>2</sub> delivery).</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S21a: WATER & DIETARY FIBRE (B2.25 DA; split from energy needs) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Water</span> &amp; dietary <span class="em">fibre</span> (<span class="nt">2.25</span>)</h2>
+    <div class="two" style="flex:1;min-height:0;gap:30px;margin-top:8px">
+      <div class="nu-card" style="--nc:#0284c7">
+        <div class="nu-ch">Water (~70% of body mass)</div>
+        <div class="nu-cb">
+          <div class="nu-part"><span class="nu-tag" style="--tg:#0284c7">Sources</span><div>Drinks, fruit, vegetables &amp; moist foods.</div></div>
+          <div class="nu-part"><span class="nu-tag" style="--tg:#15803d">Function</span><div>Essential <b>solvent</b> for reactions, digestion &amp; blood plasma; replaces water lost in sweat, urine &amp; breath.</div></div>
+        </div>
+      </div>
+      <div class="nu-card" style="--nc:#15803d" data-s="1">
+        <div class="nu-ch">Dietary fibre (cellulose)</div>
+        <div class="nu-cb">
+          <div class="nu-part"><span class="nu-tag" style="--tg:#15803d">Sources</span><div>Wholegrain bread, cereals, fruit &amp; vegetables.</div></div>
+          <div class="nu-part"><span class="nu-tag" style="--tg:#c0611b">Function</span><div>Indigestible plant cell walls add <b>bulk</b> for gut muscles to push against — prevents <b>constipation</b>.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S21b: VARYING ENERGY REQUIREMENTS (B2.26 DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Varying <span class="em">energy needs</span> (<span class="nt">2.26</span>)</h2>
+    <div class="row" style="gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:1.12;background:#fff;border:4px solid #111;border-radius:18px;padding:18px">
+        <svg viewBox="0 0 600 280" style="width:100%;height:100%;display:block" role="img" aria-label="Bar chart comparing daily energy needs in kilojoules across child, office worker, pregnant woman, growing teenager and manual athlete" font-family="Barlow,Arial,sans-serif">
+          <text x="300" y="28" text-anchor="middle" font-size="25" font-weight="900" fill="#111">Typical daily energy requirement (kJ / day)</text>
           <g font-size="23" font-weight="800" fill="#111">
-            <text x="195" y="38" text-anchor="end">Child (age 2)</text><rect x="208" y="16" width="135" height="30" rx="6" fill="#94a3b8"/><text x="353" y="38" fill="#334155">5 000 kJ</text>
-            <text x="195" y="88" text-anchor="end">Office adult</text><rect x="208" y="66" width="235" height="30" rx="6" fill="#0284c7"/><text x="453" y="88" fill="#0284c7">9 000 kJ</text>
-            <text x="195" y="138" text-anchor="end">Pregnant</text><rect x="208" y="116" width="275" height="30" rx="6" fill="#9333ea"/><text x="493" y="138" fill="#9333ea">10 500 kJ</text>
-            <text x="195" y="188" text-anchor="end">Teen (age 15)</text><rect x="208" y="166" width="310" height="30" rx="6" fill="#15803d"/><text x="526" y="188" fill="#15803d">12 000 kJ</text>
-            <text x="195" y="236" text-anchor="end">Manual / athlete</text><rect x="208" y="214" width="350" height="30" rx="6" fill="#c8001e"/><text x="546" y="236" text-anchor="end" fill="#fff" font-size="21">14 000 kJ</text>
+            <text x="195" y="72" text-anchor="end">Child (age 2)</text><rect x="208" y="48" width="135" height="32" rx="6" fill="#94a3b8"/><text x="353" y="72" fill="#334155">5 000 kJ</text>
+            <text x="195" y="122" text-anchor="end">Office adult</text><rect x="208" y="98" width="235" height="32" rx="6" fill="#0284c7"/><text x="453" y="122" fill="#0284c7">9 000 kJ</text>
+            <text x="195" y="172" text-anchor="end">Pregnant</text><rect x="208" y="148" width="275" height="32" rx="6" fill="#9333ea"/><text x="493" y="172" fill="#9333ea">10 500 kJ</text>
+            <text x="195" y="222" text-anchor="end">Teen (age 15)</text><rect x="208" y="198" width="310" height="32" rx="6" fill="#15803d"/><text x="526" y="222" fill="#15803d">12 000 kJ</text>
+            <text x="195" y="270" text-anchor="end">Athlete</text><rect x="208" y="246" width="350" height="32" rx="6" fill="#c8001e"/><text x="546" y="270" text-anchor="end" fill="#fff" font-size="21">14 000 kJ</text>
           </g>
         </svg>
-        <ul class="ilist" style="font-size:32px;margin:0;gap:6px">
-          <li><b>Activity:</b> active muscles respire more glucose.</li>
-          <li><b>Age:</b> peaks in rapid growth (teens); falls in old age.</li>
-          <li><b>Pregnancy:</b> energy for fetal growth + extra mass.</li>
-        </ul>
+      </div>
+      <div class="pt-stack" style="flex:.88;gap:22px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-h">Activity level</div>
+          <div class="pt-b">More active muscles <b>respire more glucose</b> to release energy.</div>
+        </div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1">
+          <div class="pt-h">Age</div>
+          <div class="pt-b">Peaks during rapid <b>teenage growth</b>; falls in older age.</div>
+        </div>
+        <div class="pt-item" style="--pc:#9333ea" data-s="2">
+          <div class="pt-h">Pregnancy</div>
+          <div class="pt-b">Extra energy needed for <b>fetal growth</b> and carrying extra mass.</div>
+        </div>
       </div>
     </div>
   </section>
@@ -886,120 +1015,129 @@
     </div>
   </section>
 
-  <!-- S23: DIGESTION & HUMAN ALIMENTARY CANAL STRUCTURE (B2.27; Humans S20–23) -->
+  <!-- S23: DIGESTION & HUMAN ALIMENTARY CANAL STRUCTURE (B2.27; clean anatomy + our crisp labels) -->
   <section class="ps" data-nomatch>
     <h2>The human <span class="em">alimentary canal</span> (<span class="nt">2.27</span>)</h2>
-    <div class="row" style="gap:34px;align-items:center">
-      <div class="fig" style="flex:1.06;min-height:0">
-        <svg viewBox="0 0 760 610" style="width:100%;height:100%;display:block" role="img" aria-label="Labelled diagram of the human digestive system showing mouth, salivary glands, oesophagus, liver, gall bladder, stomach, pancreas, duodenum, ileum, colon, rectum and anus" font-family="Barlow,Arial,sans-serif">
-          <!-- Torso silhouette -->
-          <path d="M315,24 Q380,14 445,24 L460,96 Q545,118 555,215 V565 H205 V215 Q215,118 300,96 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="4"/>
-          <!-- Mouth + Salivary gland + Oesophagus -->
-          <path d="M342,68 H382 V222" fill="none" stroke="#e11d48" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-          <ellipse cx="338" cy="88" rx="16" ry="10" fill="#fbbf24" stroke="#92400e" stroke-width="2.5"/>
-          <!-- Liver & Gall bladder (anatomical right = viewer left) -->
-          <path d="M248,212 Q315,198 370,234 L344,296 Q275,302 248,268 Z" fill="#991b1b" stroke="#450a0a" stroke-width="3.5"/>
-          <ellipse cx="316" cy="288" rx="18" ry="11" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
-          <!-- Stomach (viewer right) -->
-          <path d="M382,218 C448,214 482,258 462,306 C444,344 388,342 365,326" fill="#fda4af" stroke="#9f1239" stroke-width="4"/>
-          <!-- Pancreas (leaf behind/below stomach) -->
-          <path d="M372,334 Q432,324 462,342 Q432,364 372,352 Z" fill="#fde047" stroke="#a16207" stroke-width="3"/>
-          <!-- Duodenum C-loop -->
-          <path d="M365,326 C334,326 332,374 368,382" fill="none" stroke="#fb7185" stroke-width="16" stroke-linecap="round"/>
-          <!-- Colon (wide pouched frame around ileum) -->
-          <path d="M292,492 V384 H468 V496 H382 V554" fill="none" stroke="#b45309" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M292,492 V384 H468 V496 H382 V554" fill="none" stroke="#fcd34d" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Coiled Ileum inside colon frame -->
-          <path d="M368,382 C424,388 332,418 424,428 C332,442 426,464 342,476" fill="none" stroke="#f43f5e" stroke-width="15" stroke-linecap="round"/>
-          <!-- Anus dot -->
-          <circle cx="382" cy="564" r="9" fill="#78350f"/>
-
-          <!-- Left Labels -->
-          <g font-size="24" font-weight="800" fill="#111" text-anchor="end">
-            <line x1="200" y1="88" x2="322" y2="88" stroke="#111" stroke-width="2.5"/><text x="192" y="96">Salivary glands</text>
-            <line x1="200" y1="238" x2="262" y2="238" stroke="#991b1b" stroke-width="2.5"/><text x="192" y="246" fill="#991b1b">Liver (makes bile)</text>
-            <line x1="200" y1="292" x2="298" y2="292" stroke="#15803d" stroke-width="2.5"/><text x="192" y="300" fill="#15803d">Gall bladder</text>
-            <line x1="200" y1="356" x2="338" y2="356" stroke="#e11d48" stroke-width="2.5"/><text x="192" y="364" fill="#be123c">Duodenum</text>
-            <line x1="200" y1="436" x2="278" y2="436" stroke="#92400e" stroke-width="2.5"/><text x="192" y="444" fill="#92400e">Colon (large int.)</text>
-            <line x1="200" y1="530" x2="370" y2="530" stroke="#78350f" stroke-width="2.5"/><text x="192" y="538">Rectum &amp; anus</text>
+    <div class="row" style="gap:28px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:1.18;height:100%">
+        <svg viewBox="0 0 840 620" style="width:100%;height:100%;display:block" role="img" aria-label="Anatomical diagram of the human alimentary canal labelled with salivary glands, liver, gall bladder, duodenum, colon, rectum, anus, mouth, oesophagus, stomach, pancreas and ileum" font-family="Barlow,Arial,sans-serif">
+          <image href="img/nu-gut-anatomy.webp" x="195" y="5" width="450" height="610" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:multiply"/>
+          <!-- Left labels -->
+          <g font-size="23" font-weight="900" fill="#111" text-anchor="end">
+            <line x1="212" y1="128" x2="412" y2="128" stroke="#b45309" stroke-width="3"/><circle cx="412" cy="128" r="5" fill="#b45309"/><text x="204" y="136" fill="#92400e">Salivary glands</text>
+            <line x1="212" y1="335" x2="368" y2="335" stroke="#991b1b" stroke-width="3"/><circle cx="368" cy="335" r="5" fill="#991b1b"/><text x="204" y="343" fill="#991b1b">Liver</text>
+            <line x1="212" y1="382" x2="375" y2="382" stroke="#15803d" stroke-width="3"/><circle cx="375" cy="382" r="5" fill="#15803d"/><text x="204" y="390" fill="#15803d">Gall bladder</text>
+            <line x1="212" y1="432" x2="395" y2="415" stroke="#be123c" stroke-width="3"/><circle cx="395" cy="415" r="5" fill="#be123c"/><text x="204" y="440" fill="#be123c">Duodenum</text>
+            <line x1="212" y1="485" x2="345" y2="485" stroke="#4d7c0f" stroke-width="3"/><circle cx="345" cy="485" r="5" fill="#4d7c0f"/><text x="204" y="493" fill="#3f6212">Colon (large int.)</text>
+            <line x1="212" y1="572" x2="415" y2="572" stroke="#334155" stroke-width="3"/><circle cx="415" cy="572" r="5" fill="#334155"/><text x="204" y="580">Rectum &amp; anus</text>
           </g>
-          <!-- Right Labels -->
-          <g font-size="24" font-weight="800" fill="#111" text-anchor="start">
-            <line x1="364" y1="66" x2="564" y2="66" stroke="#111" stroke-width="2.5"/><text x="572" y="74">Mouth</text>
-            <line x1="391" y1="154" x2="564" y2="154" stroke="#111" stroke-width="2.5"/><text x="572" y="162">Oesophagus</text>
-            <line x1="468" y1="268" x2="564" y2="268" stroke="#9f1239" stroke-width="2.5"/><text x="572" y="276" fill="#9f1239">Stomach (HCl)</text>
-            <line x1="458" y1="344" x2="564" y2="344" stroke="#a16207" stroke-width="2.5"/><text x="572" y="352" fill="#a16207">Pancreas</text>
-            <line x1="406" y1="436" x2="564" y2="436" stroke="#be123c" stroke-width="2.5"/><text x="572" y="444" fill="#be123c">Ileum (small int.)</text>
+          <!-- Right labels -->
+          <g font-size="23" font-weight="900" fill="#111" text-anchor="start">
+            <line x1="468" y1="142" x2="625" y2="142" stroke="#111" stroke-width="3"/><circle cx="468" cy="142" r="5" fill="#111"/><text x="633" y="150">Mouth</text>
+            <line x1="425" y1="226" x2="625" y2="226" stroke="#111" stroke-width="3"/><circle cx="425" cy="226" r="5" fill="#111"/><text x="633" y="234">Oesophagus</text>
+            <line x1="468" y1="358" x2="625" y2="358" stroke="#be123c" stroke-width="3"/><circle cx="468" cy="358" r="5" fill="#be123c"/><text x="633" y="366" fill="#be123c">Stomach</text>
+            <line x1="468" y1="398" x2="625" y2="398" stroke="#a16207" stroke-width="3"/><circle cx="468" cy="398" r="5" fill="#a16207"/><text x="633" y="406" fill="#a16207">Pancreas</text>
+            <line x1="455" y1="478" x2="625" y2="478" stroke="#c2410c" stroke-width="3"/><circle cx="455" cy="478" r="5" fill="#c2410c"/><text x="633" y="486" fill="#c2410c">Ileum (small int.)</text>
           </g>
         </svg>
       </div>
-      <div class="pt-stack" style="flex:.94;gap:22px">
+      <div class="pt-stack" style="flex:.82;gap:22px">
         <div class="pt-item" style="--pc:#be123c">
           <div class="pt-h">What is <span class="em">digestion</span>?</div>
-          <div class="pt-b">Breaking down <b>large, insoluble</b> food molecules into <b>small, soluble</b> molecules so they can be absorbed into the blood.</div>
+          <div class="pt-b">Breaking <b>large, insoluble</b> food molecules into <b>small, soluble</b> ones for absorption into blood.</div>
         </div>
         <div class="pt-item" style="--pc:#0284c7" data-s="1">
           <div class="pt-h">Mechanical vs chemical</div>
-          <div class="pt-b"><b>Mechanical</b> (teeth chewing, stomach churning, bile emulsifying) increases <b>surface area</b>; <b>chemical</b> uses <b>enzymes</b> to break bonds.</div>
+          <div class="pt-b"><b>Mechanical</b> (chewing, churning, bile) increases <b>surface area</b>; <b>chemical</b> uses <b>enzymes</b>.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S24: FUNCTIONS ALONG THE ALIMENTARY CANAL (B2.27; Humans S22–24, 28, 35–36) -->
+  <!-- S24: FUNCTIONS ALONG THE ALIMENTARY CANAL (B2.27; concise, zero wall of text) -->
   <section class="ps" data-nomatch>
-    <h2>Functions from <span class="em">mouth to anus</span> (<span class="nt">2.27</span>)</h2>
-    <table class="cmp nu-tbl" style="margin-top:6px">
+    <h2>Functions: <span class="em">mouth to anus</span> (<span class="nt">2.27</span>)</h2>
+    <table class="cmp nu-tbl" style="margin-top:8px">
       <thead>
-        <tr><th style="width:27%">Organ</th><th>Key digestive role</th></tr>
+        <tr><th style="width:28%">Organ</th><th>Main job</th></tr>
       </thead>
       <tbody>
-        <tr><th><b>Mouth &amp; salivary glands</b></th><td>Teeth chew food (larger surface area); saliva moistens &amp; <b>amylase</b> digests starch → maltose</td></tr>
-        <tr data-s="1"><th><b>Oesophagus &amp; stomach</b></th><td>Muscular tube carries bolus to stomach; stomach churns food, secretes <b>pepsin</b> + <b>HCl</b> (kills bacteria &amp; gives acidic pH 2)</td></tr>
-        <tr data-s="2"><th><b>Pancreas &amp; duodenum</b></th><td>Pancreas secretes <b>amylase, protease (trypsin) &amp; lipase</b> into the <b>duodenum</b> (first part of small intestine)</td></tr>
-        <tr data-s="3"><th><b>Ileum (small intestine)</b></th><td>Lining makes <b>maltase</b>; absorbs <b>small soluble food molecules</b> into the blood &amp; lymph</td></tr>
-        <tr data-s="4"><th><b>Colon, rectum &amp; anus</b></th><td><b>Colon</b> absorbs <b>water</b>; <b>rectum</b> stores undigested faeces; expelled via <b>anus</b> (<b>egestion</b> — NOT excretion!)</td></tr>
+        <tr><th><b>Mouth &amp; saliva</b></th><td>Teeth chew food; <b>amylase</b> digests starch → maltose</td></tr>
+        <tr data-s="1"><th><b>Oesophagus</b></th><td>Muscular tube pushes food bolus to stomach (<b>peristalsis</b>)</td></tr>
+        <tr data-s="2"><th><b>Stomach</b></th><td>Churns food; secretes <b>HCl</b> (kills bacteria) + <b>pepsin</b> (protease)</td></tr>
+        <tr data-s="3"><th><b>Pancreas &amp; duodenum</b></th><td>Pancreas adds <b>amylase, protease &amp; lipase</b> into duodenum</td></tr>
+        <tr data-s="4"><th><b>Ileum (small int.)</b></th><td>Makes <b>maltase</b>; <b>absorbs</b> digested molecules into blood</td></tr>
+        <tr data-s="5"><th><b>Colon &amp; rectum</b></th><td><b>Colon</b> absorbs water; <b>rectum</b> stores faeces → <b>egestion</b></td></tr>
       </tbody>
     </table>
-    <aside class="t-note">
-      <h4>Egestion vs Excretion trap (Humans S36)</h4>
-      <p><b>Egestion</b> is expelling undigested dietary fibre/bacteria as faeces from the anus (it never entered body cells). <b>Excretion</b> (Topic 2i) is removing metabolic waste made inside cells, such as CO<sub>2</sub> (lungs) and urea (kidneys).</p>
-    </aside>
   </section>
 
-  <!-- S25: PERISTALSIS ALONG THE GUT (B2.28 DA; Humans S25–27) -->
+  <!-- S24b: OESOPHAGUS VS TRACHEA (Original PPTX S66–67) -->
+  <section class="ps" data-nomatch>
+    <h2>The <span class="em">oesophagus</span>: food vs air</h2>
+    <div class="row" style="gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:1.05;height:100%">
+        <svg viewBox="0 0 820 610" style="width:100%;height:100%;display:block" role="img" aria-label="Sagittal cross-section of head and throat showing oral cavity, epiglottis, oesophagus behind and trachea in front" font-family="Barlow,Arial,sans-serif">
+          <image href="img/nu-throat-oesophagus.webp" x="195" y="5" width="460" height="600" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:multiply"/>
+          <g font-size="24" font-weight="900" fill="#111">
+            <line x1="525" y1="225" x2="625" y2="205" stroke="#334155" stroke-width="3"/><text x="633" y="213">Nasal cavity</text>
+            <line x1="515" y1="315" x2="625" y2="305" stroke="#111" stroke-width="3"/><text x="633" y="313">Oral cavity</text>
+            <line x1="441" y1="358" x2="625" y2="382" stroke="#d97706" stroke-width="3"/><circle cx="441" cy="358" r="5" fill="#d97706"/><text x="633" y="390" fill="#b45309">Epiglottis</text>
+            <line x1="451" y1="510" x2="625" y2="510" stroke="#0284c7" stroke-width="3"/><circle cx="451" cy="510" r="5" fill="#0284c7"/><text x="633" y="518" fill="#0284c7">Trachea (air)</text>
+            <line x1="400" y1="525" x2="232" y2="525" stroke="#c8001e" stroke-width="3"/><circle cx="400" cy="525" r="5" fill="#c8001e"/><text x="224" y="533" text-anchor="end" fill="#c8001e">Oesophagus (food)</text>
+          </g>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.95;gap:24px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-h">Food pipe behind windpipe</div>
+          <div class="pt-b">The chewed lump of food (<b>bolus</b>) travels down the muscular <b>oesophagus</b> into the stomach.</div>
+        </div>
+        <div class="pt-item" style="--pc:#b45309" data-s="1">
+          <div class="pt-h">Epiglottis flap</div>
+          <div class="pt-b">Automatically folds over the <b>trachea</b> when you swallow so food never goes “down the wrong way”.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S25: INTERACTIVE ANIMATED PERISTALSIS WIDGET (B2.28 DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Peristalsis: <span class="em">muscular waves</span></h2>
-    <div class="row" style="gap:36px;align-items:center">
-      <div class="fig" style="flex:1.05">
-        <svg viewBox="0 0 700 450" style="width:100%;height:100%;display:block" role="img" aria-label="Peristalsis along the gut wall showing circular muscles contracting and longitudinal muscles relaxing behind the food bolus to squeeze it forward" font-family="Barlow,Arial,sans-serif">
-          <text x="350" y="42" text-anchor="middle" font-size="29" font-weight="900" fill="#111">Wave of contraction pushes bolus →</text>
-          <!-- Top gut wall (pinched at x=190, wide around bolus at x=410) -->
-          <path d="M50,155 C120,155 150,192 210,192 C280,192 325,118 415,118 C500,118 550,152 650,152" fill="none" stroke="#9f1239" stroke-width="28" stroke-linecap="round"/>
-          <!-- Bottom gut wall -->
-          <path d="M50,295 C120,295 150,258 210,258 C280,258 325,332 415,332 C500,332 550,298 650,298" fill="none" stroke="#9f1239" stroke-width="28" stroke-linecap="round"/>
+    <div class="row" style="gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="col" style="flex:1.18;display:flex;flex-direction:column;height:100%;justify-content:center" data-peristalsis="1">
+        <svg viewBox="0 0 740 380" style="width:100%;height:auto;max-height:430px;display:block;background:#fff;border:4px solid #111;border-radius:18px" role="img" aria-label="Animated peristalsis showing circular muscles contracting behind a food bolus and relaxing ahead to squeeze it along the gut" font-family="Barlow,Arial,sans-serif">
+          <text x="370" y="38" text-anchor="middle" font-size="25" font-weight="900" fill="#111">Live peristalsis wave (circular vs longitudinal muscles)</text>
+          <!-- Gut tube fill + outer walls (valid initial path + updated live by JS) -->
+          <path class="p-lumen" d="M40,139 C95,139 115,172 155,172 C205,172 225,97 280,97 C345,97 380,139 460,139 L700,139 L700,251 L460,251 C380,251 345,293 280,293 C225,293 205,218 155,218 C115,218 95,251 40,251 Z" fill="#ffe4e6"/>
+          <path class="p-top" d="M40,139 C95,139 115,172 155,172 C205,172 225,97 280,97 C345,97 380,139 460,139 L700,139" fill="none" stroke="#9f1239" stroke-width="24" stroke-linecap="round"/>
+          <path class="p-bot" d="M40,251 C95,251 115,218 155,218 C205,218 225,293 280,293 C345,293 380,251 460,251 L700,251" fill="none" stroke="#9f1239" stroke-width="24" stroke-linecap="round"/>
           <!-- Food bolus -->
-          <ellipse cx="415" cy="225" rx="88" ry="66" fill="#d97706" stroke="#78350f" stroke-width="4.5"/>
-          <text x="415" y="234" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">Food bolus</text>
-          <!-- Motion arrow -->
-          <path d="M522,225 H614" stroke="#15803d" stroke-width="10" stroke-linecap="round"/><polygon points="636,225 608,207 608,243" fill="#15803d"/>
+          <ellipse class="p-bolus" cx="300" cy="195" rx="64" ry="48" fill="#d97706" stroke="#78350f" stroke-width="4.5"/>
+          <text class="p-btxt" x="300" y="204" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">Bolus</text>
           <!-- Squeeze arrows behind bolus -->
-          <path d="M205,108 V162" stroke="#c8001e" stroke-width="7"/><polygon points="205,176 193,156 217,156" fill="#c8001e"/>
-          <path d="M205,342 V288" stroke="#c8001e" stroke-width="7"/><polygon points="205,274 193,294 217,294" fill="#c8001e"/>
-          <text x="205" y="88" text-anchor="middle" font-size="25" font-weight="900" fill="#c8001e">Circular muscles CONTRACT</text>
-          <text x="205" y="388" text-anchor="middle" font-size="24" font-weight="800" fill="#475569">(longitudinal muscles relax)</text>
-          <text x="415" y="422" text-anchor="middle" font-size="24" font-weight="800" fill="#0284c7">Ahead: circular muscles RELAX (lumen widens)</text>
+          <g class="p-sq" fill="#c8001e" stroke="#c8001e">
+            <line x1="160" y1="88" x2="160" y2="142" stroke-width="7"/><polygon points="160,156 148,136 172,136" stroke="none"/>
+            <line x1="160" y1="302" x2="160" y2="248" stroke-width="7"/><polygon points="160,234 148,254 172,254" stroke="none"/>
+          </g>
+          <text class="p-lbl-c" x="160" y="76" text-anchor="middle" font-size="22" font-weight="900" fill="#c8001e">Circular CONTRACT</text>
+          <text class="p-lbl-r" x="450" y="348" text-anchor="middle" font-size="22" font-weight="900" fill="#0284c7">Ahead: circular RELAX (widens)</text>
         </svg>
+        <div class="peri-ctrl nonav">
+          <button type="button" class="peri-btn" data-peri-toggle>⏸ Pause</button>
+          <input type="range" class="peri-rng" min="0" max="100" value="25" data-peri-rng aria-label="Peristalsis wave position">
+          <span class="peri-lbl" data-peri-phase>Squeezing bolus →</span>
+        </div>
       </div>
-      <div class="pt-stack" style="flex:.95;gap:22px">
+      <div class="pt-stack" style="flex:.82;gap:22px">
         <div class="pt-item" style="--pc:#c8001e">
-          <div class="pt-h">Two antagonistic muscle layers</div>
-          <div class="pt-b">The gut wall has inner <b>circular muscles</b> and outer <b>longitudinal muscles</b> working together.</div>
+          <div class="pt-h">Antagonistic muscles</div>
+          <div class="pt-b">Inner <b>circular</b> and outer <b>longitudinal</b> muscles work in opposite pairs.</div>
         </div>
         <div class="pt-item" style="--pc:#15803d" data-s="1">
-          <div class="pt-h">Squeezing wave (not gravity!)</div>
-          <div class="pt-b"><b>Circular muscles contract</b> behind the bolus while longitudinal muscles relax, narrowing the lumen and pushing food along the <b>entire gut</b> — even upside-down!</div>
+          <div class="pt-h">Squeezed — not gravity!</div>
+          <div class="pt-b"><b>Circular muscles contract</b> behind the bolus while relaxing ahead, pushing food along the <b>entire gut</b> — even upside-down!</div>
         </div>
       </div>
     </div>
@@ -1026,54 +1164,35 @@
     </div>
   </section>
 
-  <!-- S27: BILE — PRODUCTION, STORAGE & TWO ROLES (B2.30, B2.31 DA; Humans S29) -->
+  <!-- S27: BILE — PRODUCTION, STORAGE & TWO ROLES (B2.30, B2.31 DA; clean anatomical diagram) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Bile: <span class="em">alkaline</span> &amp; emulsifies fat</h2>
-    <div class="row" style="gap:34px;align-items:center">
-      <div class="fig" style="flex:.95">
-        <svg viewBox="20 20 620 455" style="width:100%;height:100%;display:block" role="img" aria-label="Liver produces alkaline bile stored in gall bladder, then emulsifies one large lipid globule into many tiny droplets with huge surface area for lipase" font-family="Barlow,Arial,sans-serif">
-          <!-- Top: Liver -> Gall bladder -> Duodenum -->
-          <path d="M28,42 Q142,22 222,70 L192,152 Q92,162 28,122 Z" fill="#991b1b" stroke="#111" stroke-width="4"/>
-          <text x="120" y="96" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">1. LIVER</text>
-          <text x="120" y="126" text-anchor="middle" font-size="21" font-weight="700" fill="#fecaca">(produces bile)</text>
-          <path d="M206,114 H238 M442,128 H484" stroke="#15803d" stroke-width="8"/>
-          <ellipse cx="340" cy="128" rx="104" ry="45" fill="#16a34a" stroke="#111" stroke-width="4"/>
-          <text x="340" y="123" text-anchor="middle" font-size="20.5" font-weight="900" fill="#fff">2. GALL BLADDER</text>
-          <text x="340" y="149" text-anchor="middle" font-size="19" font-weight="700" fill="#dcfce7">(stores bile)</text>
-          <rect x="484" y="88" width="144" height="80" rx="14" fill="#fce7f3" stroke="#be123c" stroke-width="4"/>
-          <text x="556" y="124" text-anchor="middle" font-size="23" font-weight="900" fill="#be123c">Duodenum</text>
-          <text x="556" y="152" text-anchor="middle" font-size="21" font-weight="800" fill="#15803d">pH 2 → pH 8</text>
-
-          <line x1="36" y1="212" x2="624" y2="212" stroke="#cbd5e1" stroke-width="3"/>
-
-          <!-- Bottom: Emulsification -->
-          <text x="330" y="252" text-anchor="middle" font-size="26.5" font-weight="900" fill="#111">Emulsification increases surface area for lipase</text>
-          <circle cx="132" cy="356" r="68" fill="#facc15" stroke="#a16207" stroke-width="4.5"/>
-          <text x="132" y="350" text-anchor="middle" font-size="22" font-weight="900" fill="#713f12">Large fat</text>
-          <text x="132" y="376" text-anchor="middle" font-size="22" font-weight="900" fill="#713f12">globule</text>
-          <path d="M228,356 H342" stroke="#15803d" stroke-width="9" stroke-linecap="round"/><polygon points="364,356 338,338 338,374" fill="#15803d"/>
-          <text x="292" y="334" text-anchor="middle" font-size="25" font-weight="900" fill="#15803d">+ Bile</text>
-          <g fill="#facc15" stroke="#a16207" stroke-width="3">
-            <circle cx="424" cy="312" r="20"/><circle cx="484" cy="302" r="18"/><circle cx="542" cy="316" r="21"/>
-            <circle cx="412" cy="368" r="19"/><circle cx="472" cy="358" r="22"/><circle cx="534" cy="372" r="18"/>
-            <circle cx="446" cy="414" r="18"/><circle cx="508" cy="414" r="20"/>
+    <div class="row" style="gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:.96;height:100%">
+        <svg viewBox="0 0 680 560" style="width:100%;height:100%;display:block" role="img" aria-label="Anatomical diagram showing liver, gall bladder, stomach, pancreas and duodenum where alkaline bile neutralises acid and emulsifies fat" font-family="Barlow,Arial,sans-serif">
+          <image href="img/nu-bile-organs.webp" x="20" y="10" width="470" height="540" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:multiply"/>
+          <g font-size="24" font-weight="900" fill="#111" text-anchor="start">
+            <line x1="255" y1="120" x2="488" y2="92" stroke="#991b1b" stroke-width="3"/><circle cx="255" cy="120" r="5" fill="#991b1b"/><text x="496" y="100" fill="#991b1b">Liver</text>
+            <line x1="205" y1="192" x2="488" y2="174" stroke="#15803d" stroke-width="3"/><circle cx="205" cy="192" r="5" fill="#15803d"/><text x="496" y="182" fill="#15803d">Gall bladder</text>
+            <line x1="348" y1="206" x2="488" y2="246" stroke="#be123c" stroke-width="3"/><circle cx="348" cy="206" r="5" fill="#be123c"/><text x="496" y="254" fill="#be123c">Stomach</text>
+            <line x1="335" y1="264" x2="488" y2="324" stroke="#a16207" stroke-width="3"/><circle cx="335" cy="264" r="5" fill="#a16207"/><text x="496" y="332" fill="#a16207">Pancreas</text>
+            <line x1="248" y1="312" x2="488" y2="404" stroke="#c2410c" stroke-width="3"/><circle cx="248" cy="312" r="5" fill="#c2410c"/><text x="496" y="412" fill="#c2410c">Duodenum</text>
           </g>
-          <text x="468" y="458" text-anchor="middle" font-size="22" font-weight="900" fill="#15803d">Tiny droplets = HUGE surface area!</text>
         </svg>
       </div>
-      <div class="pt-stack" style="flex:1.05;gap:20px">
+      <div class="pt-stack" style="flex:1.04;gap:20px">
         <div class="pt-item" style="--pc:#991b1b">
-          <div class="pt-h">Where made vs stored (<span class="nt">2.30</span>)</div>
-          <div class="pt-b">Produced in the <b>liver</b>, stored in the <b>gall bladder</b>, and released down the bile duct into the <b>duodenum</b>.</div>
+          <div class="pt-h">Made vs stored (<span class="nt">2.30</span>)</div>
+          <div class="pt-b">Made in the <b>liver</b>, stored in the <b>gall bladder</b>, released into the <b>duodenum</b>.</div>
         </div>
         <div class="pt-item" style="--pc:#0284c7" data-s="1">
           <div class="pt-h">1. Neutralises stomach acid (<span class="nt">2.31</span>)</div>
-          <div class="pt-b">Bile is <b>alkaline</b> — it neutralises acidic HCl from the stomach to give the <b>optimum alkaline pH (~8)</b> for pancreatic enzymes.</div>
+          <div class="pt-b">Bile is <b>alkaline</b> — neutralises stomach HCl to give the <b>optimum pH (~8)</b> for pancreatic enzymes.</div>
         </div>
         <div class="pt-item" style="--pc:#15803d" data-s="2">
           <div class="pt-h">2. Emulsifies lipids (<span class="nt">2.31</span>)</div>
-          <div class="pt-b">Physically breaks large fat globules into <b>tiny droplets</b> → <b>larger surface area</b> for faster digestion by <b>lipase</b>.</div>
+          <div class="pt-b">Breaks large fat globules into <b>tiny droplets</b> → <b>huge surface area</b> for faster digestion by <b>lipase</b>.</div>
         </div>
       </div>
     </div>
@@ -1110,6 +1229,61 @@
         </div>
         <div class="rule-strip" data-s="1">⚠ <b>Top IGCSE trap:</b> Bile is <b>NOT an enzyme</b> — emulsification is physical (smaller droplets); <b>lipase</b> breaks the chemical bonds!</div>
       </div>
+    </div>
+  </section>
+
+  <!-- S29a: SURFACE AREA ANALOGY — GREAT BRITAIN COASTLINE (Original PPTX S72) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Folds &amp; <span class="em">surface area</span></h2>
+    <div style="display:flex;flex-direction:column;gap:22px;flex:1;min-height:0;justify-content:center;align-items:center">
+      <img src="img/nu-coastline-sa.webp" alt="Outline of Great Britain measured with progressively finer folds showing how folding multiplies perimeter and surface area" style="width:100%;max-height:390px;object-fit:contain;border:0;border-radius:16px;mix-blend-mode:multiply">
+      <div class="mid" style="text-align:center;font-size:38px;max-width:1240px">More folds = a <b>vastly larger surface area</b> packed into the exact same space — the secret of your <b>small intestine</b>!</div>
+    </div>
+  </section>
+
+  <!-- S29b: SITUATING THE VILLI — CONTEXT ZOOM-IN (Few words, pure visual context) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Inside the <span class="em">ileum</span>: villi</h2>
+    <div class="fig" style="flex:1;min-height:0">
+      <svg viewBox="0 0 1440 540" style="width:100%;height:100%;display:block" role="img" aria-label="Three-step zoom from the coiled small intestine (ileum) to its folded inner lining to finger-like villi and microscopic microvilli" font-family="Barlow,Arial,sans-serif">
+        <!-- Step 1: Small intestine tube -->
+        <rect x="20" y="40" width="380" height="440" rx="22" fill="#fff" stroke="#111" stroke-width="4"/>
+        <text x="210" y="90" text-anchor="middle" font-size="32" font-weight="900" fill="#be123c">1. Small intestine</text>
+        <path d="M90,150 C290,150 290,225 110,225 C290,225 290,305 110,305 C290,305 290,380 210,380" fill="none" stroke="#fb7185" stroke-width="34" stroke-linecap="round"/>
+        <circle cx="235" cy="265" r="36" fill="none" stroke="#111" stroke-width="5" stroke-dasharray="8 6"/>
+        <text x="210" y="445" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">~6 m long (ileum)</text>
+
+        <!-- Arrow 1 -->
+        <path d="M418,260 H492" stroke="#15803d" stroke-width="10" stroke-linecap="round"/><polygon points="514,260 486,242 486,278" fill="#15803d"/>
+
+        <!-- Step 2: Folded inner wall -->
+        <g data-s="1">
+          <rect x="530" y="40" width="380" height="440" rx="22" fill="#fff" stroke="#111" stroke-width="4"/>
+          <text x="720" y="90" text-anchor="middle" font-size="32" font-weight="900" fill="#0284c7">2. Folded lining</text>
+          <path d="M570,350 Q605,180 640,350 Q675,180 710,350 Q745,180 780,350 Q815,180 850,350" fill="#ffe4e6" stroke="#be123c" stroke-width="8" stroke-linecap="round"/>
+          <line x1="565" y1="352" x2="855" y2="352" stroke="#9f1239" stroke-width="10"/>
+          <circle cx="710" cy="245" r="38" fill="none" stroke="#111" stroke-width="5" stroke-dasharray="8 6"/>
+          <text x="720" y="445" text-anchor="middle" font-size="27" font-weight="800" fill="#334155">Thousands of folds</text>
+        </g>
+
+        <!-- Arrow 2 -->
+        <g data-s="2">
+          <path d="M928,260 H1002" stroke="#15803d" stroke-width="10" stroke-linecap="round"/><polygon points="1024,260 996,242 996,278" fill="#15803d"/>
+          <!-- Step 3: Millions of villi -->
+          <rect x="1040" y="40" width="380" height="440" rx="22" fill="#fff" stroke="#111" stroke-width="4"/>
+          <text x="1230" y="90" text-anchor="middle" font-size="32" font-weight="900" fill="#15803d">3. Millions of villi</text>
+          <g fill="#fce7f3" stroke="#9f1239" stroke-width="6">
+            <path d="M1085,360 V220 A32,32 0 0,1 1149,220 V360"/>
+            <path d="M1165,360 V195 A32,32 0 0,1 1229,195 V360"/>
+            <path d="M1245,360 V210 A32,32 0 0,1 1309,210 V360"/>
+            <path d="M1325,360 V225 A32,32 0 0,1 1389,225 V360"/>
+          </g>
+          <line x1="1075" y1="360" x2="1395" y2="360" stroke="#9f1239" stroke-width="10"/>
+          <text x="1230" y="445" text-anchor="middle" font-size="27" font-weight="800" fill="#15803d">Finger-like projections</text>
+        </g>
+      </svg>
     </div>
   </section>
 
@@ -1176,6 +1350,30 @@
       <h4>Coastline paradox analogy (Humans S31)</h4>
       <p>Just like measuring the coastline of Great Britain with shorter and shorter rulers reveals bays within bays and multiplies the length, folding the ileum wall → finger-like <b>villi</b> → microscopic <b>microvilli</b> packs ~30 m<sup>2</sup> of absorbing surface into one compact abdomen!</p>
     </aside>
+  </section>
+
+  <!-- S29c: LARGE INTESTINE — COLON, RECTUM & EGESTION (B2.27; Original PPTX S76) -->
+  <section class="ps" data-nomatch>
+    <h2>Large intestine: <span class="em">colon &amp; rectum</span></h2>
+    <div class="row" style="gap:38px;align-items:center;flex:1;min-height:0">
+      <div class="pt-stack" style="flex:1.05;gap:24px">
+        <div class="pt-item" style="--pc:#0284c7">
+          <div class="pt-h">Colon</div>
+          <div class="pt-b">First part of the large intestine — <b>absorbs water</b> from undigested food back into the blood.</div>
+        </div>
+        <div class="pt-item" style="--pc:#b45309" data-s="1">
+          <div class="pt-h">Rectum</div>
+          <div class="pt-b">Stores leftover indigestible material (mostly <b>fibre</b> &amp; bacteria) as <b>faeces</b>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="2">
+          <div class="pt-h">Anus — Egestion (NOT excretion!)</div>
+          <div class="pt-b">Expels faeces from the gut — this is <b>egestion</b> (undigested food never entered body cells).</div>
+        </div>
+      </div>
+      <div class="fig" style="flex:.95;height:100%">
+        <img class="nu-photo contain" src="img/nu-large-intestine.webp" alt="Large intestine diagram showing colon, small intestine, rectum and anus" style="max-height:540px">
+      </div>
+    </div>
   </section>
 
   <!-- S30: CONCEPT CHECK — HUMAN NUTRITION TRUE / FALSE (Humans S38–39) -->
@@ -1252,5 +1450,60 @@
 <script src="/lessons/assets/bio.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  let playing = true, pos = 0.25, lastT = performance.now();
+  function buildWave(cx){
+    // cx in [150..590]; pinch sits 125px behind cx
+    const p = Math.max(70, cx - 125);
+    let topPts = [], botPts = [];
+    for(let x = 40; x <= 700; x += 15){
+      const dBol = Math.exp(-Math.pow((x - cx) / 72, 2));
+      const dPin = Math.exp(-Math.pow((x - p) / 56, 2));
+      const half = 56 + 46 * dBol - 36 * dPin;
+      topPts.push(x + ',' + (195 - half).toFixed(1));
+      botPts.push(x + ',' + (195 + half).toFixed(1));
+    }
+    const topD = 'M' + topPts.join(' L');
+    const botD = 'M' + botPts.join(' L');
+    const lumD = 'M' + topPts.join(' L') + ' L' + botPts.slice().reverse().join(' L') + ' Z';
+    return {topD, botD, lumD, p};
+  }
+  function renderAll(){
+    const cx = 165 + pos * 410;
+    const {topD, botD, lumD, p} = buildWave(cx);
+    document.querySelectorAll('[data-peristalsis]').forEach(w => {
+      const lum = w.querySelector('.p-lumen'), tp = w.querySelector('.p-top'), bt = w.querySelector('.p-bot');
+      const bol = w.querySelector('.p-bolus'), btx = w.querySelector('.p-btxt');
+      const sq = w.querySelector('.p-sq'), lc = w.querySelector('.p-lbl-c'), lr = w.querySelector('.p-lbl-r');
+      const rng = w.querySelector('[data-peri-rng]'), btn = w.querySelector('[data-peri-toggle]');
+      if(lum) lum.setAttribute('d', lumD);
+      if(tp) tp.setAttribute('d', topD);
+      if(bt) bt.setAttribute('d', botD);
+      if(bol) bol.setAttribute('cx', cx.toFixed(1));
+      if(btx) btx.setAttribute('x', cx.toFixed(1));
+      if(sq) sq.setAttribute('transform', 'translate(' + (p - 160).toFixed(1) + ',0)');
+      if(lc) lc.setAttribute('x', Math.max(125, Math.min(615, p)).toFixed(1));
+      if(lr) lr.setAttribute('x', Math.max(210, Math.min(545, cx + 110)).toFixed(1));
+      if(rng && document.activeElement !== rng) rng.value = Math.round(pos * 100);
+      if(btn) btn.textContent = playing ? '⏸ Pause' : '▶ Play';
+    });
+  }
+  function tick(t){
+    const dt = Math.min(0.05, (t - lastT) / 1000);
+    lastT = t;
+    if(playing){ pos = (pos + dt * 0.22) % 1; renderAll(); }
+    requestAnimationFrame(tick);
+  }
+  document.addEventListener('click', e => {
+    if(e.target.closest('[data-peri-toggle]')){ playing = !playing; renderAll(); }
+  });
+  document.addEventListener('input', e => {
+    if(e.target.matches('[data-peri-rng]')){ playing = false; pos = (+e.target.value) / 100; renderAll(); }
+  });
+  renderAll();
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
