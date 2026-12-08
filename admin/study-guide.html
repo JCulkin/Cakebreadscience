@@ -222,6 +222,7 @@ $('printBtn').onclick = () => { draw(); const t = document.title; document.title
 $('saveBtn').onclick = async () => {
   const g = guide(); if (!g.subs.length) { $('msg').textContent = 'Tick at least one spec point first.'; return; }
   g.at = Date.now(); g.by = (SGA.user && SGA.user.email) || '';
+  g.hidden = !Object.keys(g.years || {}).length;
   try { if (SGA.id) await RT.ref('school/guides/' + SGA.id).set(g); else { const r = RT.ref('school/guides').push(); await r.set(g); SGA.id = r.key; } }
   catch (e) { $('msg').textContent = 'Not saved — check your connection.'; return; }
   await loadSaved(); edit(SGA.id);

@@ -25,7 +25,7 @@
         .cchip.da { color:#111; } .cchip.end { color:#5b2a86; }
         .cchip.adm, .cchip.sa-too, .admbar { display:none; }
         body.c-admin .cchip.adm, body.c-admin .cchip.sa-too, body.c-sa .cchip.sa-too { display:inline-block; }
-        body.c-admin .admbar { display:flex; }
+        body.c-admin .admbar, body.is-admin .admbar { display:flex; }
         body.c-da [data-c="sa"], body.c-sa [data-c="da"], body.c-sa [data-c="skip"] { display:none; }
         body.c-sa [data-c="sa"] a { padding-left:0; } body.c-sa .cchip.sa { display:none; }
         body.c-admin [data-c="sa"] a { padding-left:28px; }
@@ -263,13 +263,18 @@
   document.querySelectorAll('#admbar button').forEach(b => b.onclick = () => set(b.dataset.v));
   /* preview deploys (deploy-preview-N--…netlify.app) and localhost: admin view, since signing in there is awkward (user, 19 Nov) */
   const preview = /--cakebreadscience\.netlify\.app$|^localhost$|^127\./.test(location.hostname);
-  if (preview) { set('admin'); return; }
+  if (preview) { document.body.classList.add('is-admin'); set('admin'); return; }
   try {
     firebase.auth().onAuthStateChanged(u => {
-      if (!u) return set('da');
-      if ((window.ADMIN_EMAILS || []).includes(u.email)) return set('admin');
-      firebase.firestore().collection('users').doc(u.uid).get()
-        .then(d => set(d.exists && (d.data() || {}).course === 'SA' ? 'sa' : 'da')).catch(() => set('da'));
+      if (!u) { document.body.classList.remove('is-admin'); return set('da'); }
+      if ((window.ADMIN_EMAILS || []).includes(u.email)) { document.body.classList.add('is-admin'); return set('admin'); }
+      document.body.classList.remove('is-admin');
+      const fallbackCourse = () => {
+        try { const c = JSON.parse(localStorage.getItem('cbs.course') || 'null'); if (c && c.u === u.uid && c.c === 'SA') return 'sa'; } catch (e) {}
+        return 'da';
+      };
+      const req = window.CBSNet && CBSNet.fsGet ? CBSNet.fsGet('users', u.uid, 7000) : firebase.firestore().collection('users').doc(u.uid).get();
+      req.then(d => set(d && d.exists && ((d.data() || {}).course === 'SA') ? 'sa' : 'da')).catch(() => set(fallbackCourse()));
     });
   } catch (e) {}
 })();

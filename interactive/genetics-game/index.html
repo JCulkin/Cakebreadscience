@@ -2296,7 +2296,7 @@ document.getElementById('board-toggle').addEventListener('click', ()=>{
 // ================================================================
 //  SAVE / LOAD
 // ================================================================
-const SAVE_KEY = 'genetics-game-save';
+function saveKey() { try { return 'genetics-game-save:' + (JSON.parse(localStorage.getItem('cbs.questing.uid') || 'null') || 'anon'); } catch (e) { return 'genetics-game-save:anon'; } }
 
 function saveState() {
   const data = {
@@ -2315,12 +2315,12 @@ function saveState() {
       fastSleep: c.fastSleep, sleepTimer: c.sleepTimer,
     })),
   };
-  localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+  localStorage.setItem(saveKey(), JSON.stringify(data));
   showMsg('\uD83D\uDCBE Game saved!', 1600);
 }
 
 function loadState() {
-  const raw = localStorage.getItem(SAVE_KEY);
+  const raw = localStorage.getItem(saveKey());
   if (!raw) { showMsg('No saved game found!', 1800); return; }
   const data = JSON.parse(raw);
 

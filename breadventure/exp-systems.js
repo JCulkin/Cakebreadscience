@@ -2,7 +2,9 @@
    Zero changes to live Act 1 / Chapter 2 state. Stores expansion progress under its own localStorage/ADV.S.exp slice.
    100% Edexcel IGCSE Double Award (4SD0). */
 const BL_SYS = (() => {
-  const KEY = 'cbs.bv.exp.p2.v1';
+  const KEY_BASE = 'cbs.bv.exp.p2.v1';
+  const storageKey = () => KEY_BASE + '.' + ((typeof QE !== 'undefined' && QE.user && QE.user.uid) ? QE.user.uid : 'anon');
+  const todayStr = () => (window.CBSNet && CBSNet.today) ? CBSNet.today() : new Date().toLocaleDateString('en-CA');
 
   const GUILDS = [
     { id: 'bio', name: 'The Compost Guild', col: '#16a34a', leader: 'Granny Mycelia', hq: 'Deep Fungal Woods',
@@ -127,7 +129,8 @@ const BL_SYS = (() => {
   function load() {
     let s = defaultState();
     try {
-      const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+      const k = storageKey();
+      const raw = JSON.parse(localStorage.getItem(k) || '{}');
       s = Object.assign(s, raw);
       s.guilds = Object.assign({ bio: 0, chem: 0, phys: 0, rote: 0 }, raw.guilds || {});
       s.rep = Object.assign({ bio: 0, chem: 0, phys: 0, rote: 0 }, raw.rep || {});
@@ -141,23 +144,22 @@ const BL_SYS = (() => {
       if (!Array.isArray(s.familiars) || !s.familiars.length) s.familiars = ['tardigrade'];
       if (!Array.isArray(s.charms)) s.charms = [];
       if (!Array.isArray(s.visited) || !s.visited.length) s.visited = ['23,28'];
-      // Daily move refresh (2 base moves/day + Feral Shopping Trolley +3 bonus, capped at 10 per Firebase RTDB rules)
-      const today = new Date().toISOString().slice(0, 10);
-      if (s.moveDay && s.moveDay !== today) {
+      // Daily move refresh (2 base moves/day + Feral Shopping Trolley +3 + Grease +1; wait for BL.uid if signed in so RTDB sync never clobbers)
+      const today = todayStr();
+      const signedInWaiting = typeof QE !== 'undefined' && QE.user && (typeof BL === 'undefined' || !BL.uid);
+      if (s.moveDay && s.moveDay !== today && !signedInWaiting) {
         const bonus = s.activeSteed === 'trolley' ? 3 : 0;
         const grease = s.shopBuffs.grease ? 1 : 0;
         if (s.shopBuffs.grease) delete s.shopBuffs.grease;
         s.moves = Math.min(10, (s.moves || 0) + 2 + bonus + grease);
         s.moveDay = today;
-        try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+        try { localStorage.setItem(k, JSON.stringify(s)); } catch (e) {}
         if ((bonus + grease) > 0 && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
-          ADV.S.moves = Math.min(10, ADV.S.moves + bonus + grease);
-          try { if (ADV.save) ADV.save(); } catch (e) {}
-          try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ moves: ADV.S.moves })).catch(() => {}); } catch (e) {}
+          addMoves(bonus + grease);
         }
       } else if (!s.moveDay) {
         s.moveDay = today;
-        try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+        try { localStorage.setItem(k, JSON.stringify(s)); } catch (e) {}
       }
     } catch (e) {}
     return s;
@@ -170,7 +172,7 @@ const BL_SYS = (() => {
     // Always clamp moves <= 10 to satisfy Firebase RTDB bland/exp/$uid/moves validation rule!
     s.moves = Math.max(0, Math.min(10, Math.round(s.moves || 0)));
     s.updatedAt = Date.now();
-    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+    try { localStorage.setItem(storageKey(), JSON.stringify(s)); } catch (e) {}
     if (typeof ADV !== 'undefined' && ADV.S) { ADV.S.exp = s; }
     // Persist to Firebase RTDB bland/exp/{uid} when signed in & online!
     try {
@@ -239,7 +241,7 @@ const BL_SYS = (() => {
     return true;
   }
   function award({ coins = 0, sci = null, rep = 0, onceKey = null } = {}) {
-    const s = load(), today = new Date().toISOString().slice(0, 10);
+    const s = load(), today = todayStr();
     if (onceKey) {
       if (s.claimedToday[onceKey] === today) return { ok: false, msg: 'Already claimed today!' };
       s.claimedToday[onceKey] = today;
@@ -262,6 +264,7 @@ const BL_SYS = (() => {
       const cap = (ADV.stats && ADV.stats().hp) || 30;
       ADV.S.health = Math.min(cap, ADV.S.health + 2);
       try { if (ADV.save) ADV.save(); } catch (e) {}
+      try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: 2, healthCap: cap })).catch(() => {}); } catch (e) {}
     }
     if (finalCoins > 0) {
       if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') {
@@ -286,18 +289,32 @@ const BL_SYS = (() => {
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) return ADV.S.moves;
     return load().moves || 0;
   }
-  function spendMove() {
-    if (getMoves() <= 0) return false;
+  let moveSaveChain = Promise.resolve();
+  function spendMoves(count = 1) {
+    count = Math.max(1, Math.round(count || 1));
+    if (getMoves() < count) return false;
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
-      ADV.S.moves = Math.max(0, ADV.S.moves - 1);
+      let bonusSpent = 0;
+      for (let i = 0; i < count; i++) {
+        if (ADV.S.moves - (ADV.S.bonus || 0) <= 0 && (ADV.S.bonus || 0) > 0) {
+          ADV.S.bonus = Math.max(0, (ADV.S.bonus || 0) - 1);
+          bonusSpent++;
+        }
+        ADV.S.moves = Math.max(0, ADV.S.moves - 1);
+      }
+      const normalMoves = Math.max(0, Math.min(10, ADV.S.moves - (ADV.S.bonus || 0)));
       try { if (ADV.save) ADV.save(); } catch (e) {}
-      // Persist immediately to Firebase RTDB so page reloads cannot restore spent moves!
-      try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ moves: ADV.S.moves })).catch(() => {}); } catch (e) {}
+      try {
+        if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) {
+          moveSaveChain = moveSaveChain.then(() => BL.saveMine({ moves: normalMoves }, bonusSpent ? { bonusSpent } : {})).catch(() => {});
+        }
+      } catch (e) {}
       return true;
     }
-    const s = load(); s.moves = Math.max(0, (s.moves || 0) - 1); save(s);
+    const s = load(); s.moves = Math.max(0, (s.moves || 0) - count); save(s);
     return true;
   }
+  const spendMove = () => spendMoves(1);
 
   /* Live Gate Evaluator — directly connects Guild Ranks & Steeds to the 8 Pacing Gates on the 60×38 Map! */
   function checkGate(gateId, st) {
@@ -406,7 +423,8 @@ const BL_SYS = (() => {
           </div>`;
         }).join('') + `</div>`;
     } else if (tab === 'lunchbox') {
-      body = `<div style="margin-bottom:8px;font-size:13px"><b>Biomolecule Lunchbox Lab (IGCSE Double Award B2c)</b> — Test each mystery forage sample with the right reagent to unlock the <b>Balanced Lunchbox All-Day Buff</b>! ${allDone ? '<span style="color:#16a34a;font-weight:800">✓ ALL 4 TESTED!</span>' : ''}</div>
+      const courseLbl = (window.CBSCourse && CBSCourse.label) || 'Science (Double Award)';
+      body = `<div style="margin-bottom:8px;font-size:13px"><b>Biomolecule Lunchbox Lab (${courseLbl} · B2c)</b> — Test each mystery forage sample with the right reagent to unlock the <b>Balanced Lunchbox All-Day Buff</b>! ${allDone ? '<span style="color:#16a34a;font-weight:800">✓ ALL 4 TESTED!</span>' : ''}</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px">` +
         FOOD_SAMPLES.map(f => {
           const ok = !!s.lunchbox.tested[f.id];
@@ -521,16 +539,22 @@ const BL_SYS = (() => {
   function addMoves(n) {
     n = Math.max(0, Math.round(n || 0));
     if (!n) return getMoves();
-    // Cap at 10 to match Firebase RTDB bland/state/$uid/moves & bland/exp/$uid/moves <= 10!
+    // Cap normal moves at 10 to match Firebase RTDB bland/state/$uid/moves <= 10 (keeping teacher bonus separate)
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
-      ADV.S.moves = Math.min(10, ADV.S.moves + n);
+      const curNormal = Math.max(0, ADV.S.moves - (ADV.S.bonus || 0));
+      const nextNormal = Math.min(10, curNormal + n);
+      ADV.S.moves = nextNormal + (ADV.S.bonus || 0);
       try { if (ADV.save) ADV.save(); } catch (e) {}
-      try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ moves: ADV.S.moves })).catch(() => {}); } catch (e) {}
+      try {
+        if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) {
+          moveSaveChain = moveSaveChain.then(() => BL.saveMine({ moves: nextNormal })).catch(() => {});
+        }
+      } catch (e) {}
       return ADV.S.moves;
     }
     const s = load(); s.moves = Math.min(10, (s.moves || 0) + n); save(s);
     return s.moves;
   }
 
-  return { GUILDS, STEEDS, FAMILIARS, CHARMS, FOOD_SAMPLES, REAGENTS, load, save, syncFromCloud, getCoins, spendCoins, award, getMoves, spendMove, addMoves, checkGate, testFood, claimLostFound, renderHub };
+  return { GUILDS, STEEDS, FAMILIARS, CHARMS, FOOD_SAMPLES, REAGENTS, load, save, syncFromCloud, getCoins, spendCoins, award, getMoves, spendMove, spendMoves, addMoves, checkGate, testFood, claimLostFound, renderHub };
 })();

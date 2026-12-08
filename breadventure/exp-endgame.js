@@ -1,13 +1,14 @@
 /* Breadventure Land — Phase 4: Multi-Zone Quest Chains, Zone Boss Battles & Act 3 Finale (The Buried First Lab + 5 Dilemmas)
    100% Edexcel IGCSE Double Award (4SD0). Zero impact on live Act 1 / Chapter 2. */
 const BL_END = (() => {
-  const KEY = 'cbs.bv.exp.p4.v1';
+  const KEY_BASE = 'cbs.bv.exp.p4.v1';
+  const storageKey = () => KEY_BASE + '.' + ((typeof QE !== 'undefined' && QE.user && QE.user.uid) ? QE.user.uid : 'anon');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nuc = h => String(h || '').replace(/<span class="nuc"><sup>(.*?)<\/sup><sub>(.*?)<\/sub>/g, '<span class="nuc"><span class="ns"><i>$1</i><i>$2</i></span>');
   function recordSpecQ(q, ok) {
     if (!q || q.recorded || !q.raw || !q.raw.id) return;
     q.recorded = true;
-    try { if (typeof QE !== 'undefined' && QE.recordAnswer) QE.recordAnswer(q.raw, !!ok); } catch (e) {}
+    try { if (typeof QE !== 'undefined' && QE.recordAnswer) { QE.recordAnswer(q.raw, !!ok); if (QE.save) QE.save(); } } catch (e) {}
   }
 
   const CHAINS = [
@@ -96,12 +97,12 @@ const BL_END = (() => {
   function load() {
     if (typeof BL_SYS !== 'undefined' && BL_SYS.load) return BL_SYS.load();
     let s = { chains: { mailbag: 0, weights: 0, notes14: 0 }, bossesDefeated: [], firstLabStage: 0, dilemmas: {} };
-    try { s = Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+    try { s = Object.assign(s, JSON.parse(localStorage.getItem(storageKey()) || '{}')); } catch (e) {}
     return s;
   }
   function save(s) {
     if (typeof BL_SYS !== 'undefined' && BL_SYS.save) return BL_SYS.save(s);
-    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+    try { localStorage.setItem(storageKey(), JSON.stringify(s)); } catch (e) {}
     return s;
   }
 
@@ -319,7 +320,7 @@ const BL_END = (() => {
       let body = '';
       if (gateQuiz) {
         body = `<div style="border:2px solid #dc2626;background:#fff5f5;padding:10px 12px;margin-bottom:8px">
-          <div style="font-size:13px;font-weight:800;color:#991b1b;margin-bottom:5px">🔐 M.A.R.V.-42 First-Lab Security Check (Double Award Science)</div>
+          <div style="font-size:13px;font-weight:800;color:#991b1b;margin-bottom:5px">🔐 M.A.R.V.-42 First-Lab Security Check (${(window.CBSCourse && CBSCourse.label) || 'Science (Double Award)'})</div>
           <div style="font-size:14px;font-weight:700;margin-bottom:7px">${gateQuiz.q}</div>
           <div style="display:grid;gap:5px">${gateQuiz.opts.map((o, i) => `<button type="button" data-flq="${i}" style="text-align:left;padding:6px 9px;font:700 13px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
           <div id="flqFb" style="margin-top:5px;font-size:12.5px;font-weight:700;color:#dc2626"></div>
@@ -385,8 +386,13 @@ const BL_END = (() => {
         curS.dilemmas = curS.dilemmas || {}; curS.dilemmas[btn.dataset.dil] = btn.dataset.v;
         save(curS);
         if (Object.keys(curS.dilemmas).length >= 5 && typeof BL_SYS !== 'undefined') {
-          const aw = BL_SYS.award({ coins: 150, sci: 'bio', rep: 50, onceKey: 'act3_finale' });
-          if (aw.ok) finaleAwardMsg = `(+${aw.coins}c & +${aw.rep} Rep claimed!)`;
+          curS.questsDone = curS.questsDone || [];
+          if (!curS.questsDone.includes('act3_finale')) {
+            curS.questsDone.push('act3_finale');
+            save(curS);
+            const aw = BL_SYS.award({ coins: 150, sci: 'bio', rep: 50, onceKey: 'act3_finale' });
+            if (aw.ok) finaleAwardMsg = `(+${aw.coins}c & +${aw.rep} Rep claimed!)`;
+          }
         }
         draw(); if (onUpdate) onUpdate();
       });

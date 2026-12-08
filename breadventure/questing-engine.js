@@ -153,9 +153,9 @@ const QE = (() => {
   function readLookLocal() { return { look: ls.get(LOOK_KEYS.look), eq: ls.get(LOOK_KEYS.eq), nick: localStorage.getItem(LOOK_KEYS.nick) }; }
   function writeLookLocal(g) {
     try {
-      if (g.look) localStorage.setItem(LOOK_KEYS.look, JSON.stringify(g.look));
-      if (g.eq) localStorage.setItem(LOOK_KEYS.eq, JSON.stringify(g.eq));
-      if (g.nick) localStorage.setItem(LOOK_KEYS.nick, g.nick);
+      if (g && g.look) localStorage.setItem(LOOK_KEYS.look, JSON.stringify(g.look)); else localStorage.removeItem(LOOK_KEYS.look);
+      if (g && g.eq) localStorage.setItem(LOOK_KEYS.eq, JSON.stringify(g.eq)); else localStorage.removeItem(LOOK_KEYS.eq);
+      if (g && g.nick) localStorage.setItem(LOOK_KEYS.nick, g.nick); else localStorage.removeItem(LOOK_KEYS.nick);
     } catch (e) {}
   }
   function syncLookIntoGame() {
@@ -328,16 +328,20 @@ const QE = (() => {
     const before = sig();
     if (!u) {
       ls.del(UID_KEY); uid0 = null; if (window.CBSCourse) CBSCourse.update(null, null);
-      PROG = readProg(null); cardsV++; GAME = readGame(null); syncLookIntoGame(); writeLocal(); FB.status = 'local';
+      writeLookLocal(null);
+      PROG = readProg(null); cardsV++; GAME = readGame(null); FB.status = 'local';
     } else {
       FB.status = 'loading'; emit();
       try {
         const snap = window.CBSNet ? await CBSNet.fsGet('users', u.uid, 10000) : await within(FB.db.collection('users').doc(u.uid).get(), 10000);
         const data = (snap.exists && snap.data()) || {};
         const remote = Object.assign(blank(), data.specQuiz || {}), remoteG = Object.assign(gblank(), data.questing || {});
+        const anonG = readGame(null);
+        const hasAnonGame = !!(anonG.coins || (anonG.bag && anonG.bag.length) || (anonG.pool && (anonG.pool.hp || anonG.pool.mana)));
         PROG = mergeProg(mergeProg(remote, readProg(u.uid)), readProg(null)); cardsV++;
-        GAME = mergeGame(mergeGame(remoteG, readGame(u.uid)), readGame(null), true);
-        if ((remoteG.updatedAt || 0) >= (GAME.updatedAt || 0)) writeLookLocal(GAME); else syncLookIntoGame();
+        GAME = mergeGame(remoteG, readGame(u.uid), false);
+        if (hasAnonGame) GAME = mergeGame(GAME, anonG, true);
+        writeLookLocal(GAME);
         ls.del(progKey(null)); ls.del(gameKey(null));
         ls.set(UID_KEY, u.uid); uid0 = u.uid;
         lastRemoteSync = Date.now();
@@ -528,10 +532,13 @@ const QE = (() => {
 
   /* ---------- flashcards ---------- */
   const HEAL_MISSION = 2, CARD = { xp: 2, xpCap: 60, hp: 1, mana: 1, coinEvery: 5, coinCap: 6, doneAt: 15 };
-  function earn({ hp = 0, mana = 0 } = {}) {
+  function earn({ hp = 0, mana = 0, xp = 0 } = {}) {
     GAME.pool = GAME.pool || { hp: 0, mana: 0 };
-    GAME.pool.hp = Math.min(200, (GAME.pool.hp || 0) + hp); GAME.pool.mana = Math.min(200, (GAME.pool.mana || 0) + mana);
+    if (hp) GAME.pool.hp = Math.min(200, (GAME.pool.hp || 0) + hp);
+    if (mana) GAME.pool.mana = Math.min(200, (GAME.pool.mana || 0) + mana);
+    if (xp > 0) { PROG.xp = Math.min(500000, (PROG.xp || 0) + Math.round(xp)); PROG.updatedAt = Date.now(); }
     GAME.updatedAt = Date.now();
+    if (xp > 0) save();
   }
   /* the map takes what's waiting in the pool (it caps Health/mana itself) */
   function takePool() { reconcileLocal(); const p = Object.assign({ hp: 0, mana: 0 }, GAME.pool); if (p.hp || p.mana) { GAME.pool = { hp: 0, mana: 0 }; GAME.updatedAt = Date.now(); save(); } return p; }

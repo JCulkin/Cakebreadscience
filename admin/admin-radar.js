@@ -30,7 +30,7 @@ function drawTeachRadar() {
         if (v !== 3 || !QE.POINT_QS[pk]) return;
         if (R.subj && pk[0] !== R.subj) return;
         const ps = s.a && s.a.points && s.a.points[pk];
-        if (ps && ps.secured) return;
+        if (ps === 's') return;
         ensure(pk).overConf.add(s.uid);
       });
     }
@@ -47,7 +47,7 @@ function drawTeachRadar() {
     .slice(0, 35);
 
   const grpLabel = R.grp === 'all' ? 'All years' : R.grp === 'ks3' ? 'KS3 (Y8–9)' : R.grp === 'ks4' ? 'KS4 (Y10–11)' : 'Year ' + R.grp;
-  const hwYear = ['8', '9', '10', '11'].includes(R.grp) ? +R.grp : R.grp === 'ks3' ? 8 : 10;
+  const hwYear = ['8', '9', '10', '11'].includes(R.grp) ? +R.grp : (R.grp === 'ks3' || R.grp === 'ks4') ? R.grp : 10;
   const rowHtml = b => {
     const pt = S.POINT[b.k] || { id: b.k.slice(1), text: '', sub: '' };
     const sub = pt.sub && S.SUBS[pt.sub];

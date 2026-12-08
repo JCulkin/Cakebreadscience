@@ -272,7 +272,7 @@ const BL_DUN = (() => {
         const fb = panelEl.querySelector('#dunFeedback');
         if (!q.recorded && q.raw && q.raw.id && typeof QE !== 'undefined' && QE.recordAnswer) {
           q.recorded = true;
-          try { QE.recordAnswer(q.raw, !!(picked && picked.ok)); } catch (e) {}
+          try { QE.recordAnswer(q.raw, !!(picked && picked.ok)); if (QE.save) QE.save(); } catch (e) {}
         }
         if (picked && picked.ok) {
           qIdx++;
@@ -342,9 +342,10 @@ const BL_DUN = (() => {
         s.shopBuffs = s.shopBuffs || {};
         if (it.id === 'turgid' || it.id === 'rations') {
           if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
-            const cap = (ADV.stats && ADV.stats().hp) || 30;
-            ADV.S.health = Math.min(cap, ADV.S.health + (it.id === 'turgid' ? 8 : 6));
+            const cap = (ADV.stats && ADV.stats().hp) || 30, delta = it.id === 'turgid' ? 8 : 6;
+            ADV.S.health = Math.min(cap, ADV.S.health + delta);
             try { if (ADV.save) ADV.save(); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: delta, healthCap: cap })).catch(() => {}); } catch (e) {}
           }
           BL_SYS.addMoves(1);
           eff = `Restored HP & +1 Bonus Move (now ${BL_SYS.getMoves()} moves)!`;
@@ -372,7 +373,14 @@ const BL_DUN = (() => {
           }
         } else if (it.id === 'footnote') {
           s.notesFound = s.notesFound || [];
-          const missing = Array.from({ length: 14 }, (_, idx) => idx + 1).filter(n => !s.notesFound.includes(n));
+          const noteBiomes = ['labcity', 'fungal', 'valley', 'osmosis', 'jungle', 'sublimation', 'clock', 'shallows', 'reef', 'static', 'prism', 'magnetic', 'echo', 'crammer'];
+          const visitedBiomes = new Set();
+          if (typeof BL_EXP !== 'undefined' && BL_EXP.biomeAt) {
+            (s.visited || []).forEach(k => { const [vc, vr] = k.split(',').map(Number); if (!isNaN(vc)) visitedBiomes.add(BL_EXP.biomeAt(vc, vr)); });
+          }
+          const alreadyHave = new Set(s.notesFound);
+          noteBiomes.forEach((bm, idx) => { if (visitedBiomes.has(bm)) alreadyHave.add(idx + 1); });
+          const missing = Array.from({ length: 14 }, (_, idx) => idx + 1).filter(n => !alreadyHave.has(n));
           if (missing.length) {
             const n = missing[0];
             s.notesFound.push(n); BL_SYS.save(s);
@@ -389,6 +397,7 @@ const BL_DUN = (() => {
             const cap = (ADV.stats && ADV.stats().mana) || 20;
             ADV.S.mana = Math.min(cap, ADV.S.mana + 4);
             try { if (ADV.save) ADV.save(); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
           }
           BL_SYS.addMoves(1);
           eff = `+4 Mana & +1 Bonus Move (total ${BL_SYS.getMoves()})!`;

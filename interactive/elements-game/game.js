@@ -2,7 +2,8 @@
 (function(){
 const $=id=>document.getElementById(id);
 const D=window.EL,R=window.ER,{ROUNDS,make,table,bohr,shuffle,esc,chg}=R;
-const store={get(k){try{return JSON.parse(localStorage.getItem('el20:'+k));}catch(e){return null;}},set(k,v){try{localStorage.setItem('el20:'+k,JSON.stringify(v));}catch(e){}}};
+const _uid=()=>{try{return JSON.parse(localStorage.getItem('cbs.questing.uid')||'null')||'anon';}catch(e){return 'anon';}};
+const store={get(k){try{return JSON.parse(localStorage.getItem('el20:'+_uid()+':'+k));}catch(e){return null;}},set(k,v){try{localStorage.setItem('el20:'+_uid()+':'+k,JSON.stringify(v));}catch(e){}}};
 const STAGES={1:{name:'Stage 1 · The table',col:'#005e22'},2:{name:'Stage 2 · Electrons',col:'#1d4ed8'},3:{name:'Boss round',col:'#b45309'}};
 const TEAM_COLS=['#d62828','#1d4ed8','#2e7d32','#f59e0b','#7b1fa2','#0e7490'];
 const TEAM_NAMES=['Red','Blue','Green','Gold','Purple','Teal'];

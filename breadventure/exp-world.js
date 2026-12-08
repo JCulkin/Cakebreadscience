@@ -16,8 +16,9 @@ const BL_EXP = (() => {
 
   /* ==================== ZERO-ADMIN DETERMINISTIC WORLD SYSTEMS ==================== */
   function todayKey(d) {
+    if (!d && window.CBSNet && CBSNet.today) return CBSNet.today();
     const dt = d ? new Date(d) : new Date();
-    return dt.toISOString().slice(0, 10);
+    return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
   }
   function weekKey(d) {
     const dt = d ? new Date(d) : new Date();
@@ -393,6 +394,11 @@ const BL_EXP = (() => {
             return;
           }
           softWarn = ' · ⚠️ Fizzing Alkali Mist (−2 HP! Get Periodic Rank 2 to immunise!)';
+          if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
+            ADV.S.health = Math.max(1, ADV.S.health - 2);
+            try { if (ADV.save) ADV.save(); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: -2, healthFloor: 1 })).catch(() => {}); } catch (e) {}
+          }
         }
       }
       const isBogSlow = b === 'bog' && !(st.steeds || []).includes('bin');
@@ -404,7 +410,7 @@ const BL_EXP = (() => {
           : `<b>Out of moves for today!</b> Come back tomorrow (or do a revision mission / equip a Steed) for more moves!`;
         return;
       }
-      for (let i = 0; i < costMoves; i++) BL_SYS.spendMove();
+      if (costMoves > 0) (BL_SYS.spendMoves ? BL_SYS.spendMoves(costMoves) : BL_SYS.spendMove());
       // Reload fresh state AFTER spendMove() so we never overwrite the decremented moves count!
       const nextSt = BL_SYS.load();
       const nextKey = c + ',' + r;
@@ -531,7 +537,7 @@ const BL_EXP = (() => {
         const [x, y] = hPos(z.c, z.r);
         const disp = z.name.split(' (')[0];
         const w = Math.max(118, disp.length * 7.4 + 20);
-        labels += `<g style="cursor:pointer" data-zone="${z.id}"><rect x="${(x - w / 2).toFixed(1)}" y="${(y + 17).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="4" fill="#111111dd" stroke="${z.id === 'valley' ? '#34d399' : z.id === 'labcity' ? '#fb923c' : '#facc15'}" stroke-width="1.4"/><text x="${x.toFixed(1)}" y="${(y + 31).toFixed(1)}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="12.5">${disp.toUpperCase()}</text></g>`;
+        labels += `<g pointer-events="none" data-zone="${z.id}"><rect x="${(x - w / 2).toFixed(1)}" y="${(y + 17).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="4" fill="#111111dd" stroke="${z.id === 'valley' ? '#34d399' : z.id === 'labcity' ? '#fb923c' : '#facc15'}" stroke-width="1.4"/><text x="${x.toFixed(1)}" y="${(y + 31).toFixed(1)}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="12.5">${disp.toUpperCase()}</text></g>`;
       });
       svg.innerHTML = sea + rims + land + roads + markers + labels;
 
@@ -550,13 +556,17 @@ const BL_EXP = (() => {
         }
         const needStand = !!(p.cove || p.spring);
         const maxDist = needStand ? 0 : 1;
-        if ((isDev && !fogOn) || hexDist(cur, [p.c, p.r]) <= maxDist) triggerPoi(p);
+        const dHere = hexDist(cur, [p.c, p.r]);
+        if ((isDev && !fogOn) || dHere <= maxDist) triggerPoi(p);
+        else if (needStand && (dHere === 1 || (dHere === 2 && st.activeSteed === 'hopper'))) stepTo(p.c, p.r);
         else info.innerHTML = `<b>${p.ic} ${p.name}</b> — ${needStand ? 'Step onto this hex' : 'Walk right up next to it (distance ≤ 1)'} to interact!`;
       });
       svg.querySelectorAll('[data-gate]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
         const g = GATES[+el.dataset.gate]; if (!g) return;
-        const st = (typeof BL_SYS !== 'undefined') ? BL_SYS.checkGate(g.id) : { open: false, why: g.req };
-        info.innerHTML = `<b>${st.open ? '🔓 UNLOCKED' : '🔒 LOCKED'}: ${g.name}</b> (${g.type.toUpperCase()} GATE) — <b>Status:</b> ${st.why} ${g.desc}`;
+        const gst = (typeof BL_SYS !== 'undefined') ? BL_SYS.checkGate(g.id) : { open: false, why: g.req };
+        if ((gst.open || g.type === 'soft') && hexDist(cur, [g.c, g.r]) === 1) { stepTo(g.c, g.r); return; }
+        info.innerHTML = `<b>${gst.open ? '🔓 UNLOCKED' : '🔒 LOCKED'}: ${g.name}</b> (${g.type.toUpperCase()} GATE) — <b>Status:</b> ${gst.why} ${g.desc}`;
       });
       svg.querySelectorAll('[data-uw]').forEach(el => el.onclick = () => {
         if (didDrag) return;

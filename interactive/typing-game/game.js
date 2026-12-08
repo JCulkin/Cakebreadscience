@@ -4,7 +4,8 @@ const $=id=>document.getElementById(id);
 const W=window.TW;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const store={get(k){try{return JSON.parse(localStorage.getItem('tfp:'+k));}catch(e){return null;}},set(k,v){try{localStorage.setItem('tfp:'+k,JSON.stringify(v));}catch(e){}}};
+const _uid=()=>{try{return JSON.parse(localStorage.getItem('cbs.questing.uid')||'null')||'anon';}catch(e){return 'anon';}};
+const store={get(k){try{return JSON.parse(localStorage.getItem('tfp:'+_uid()+':'+k));}catch(e){return null;}},set(k,v){try{localStorage.setItem('tfp:'+_uid()+':'+k,JSON.stringify(v));}catch(e){}}};
 const KCOL={b:'var(--bio)',c:'var(--chem)',p:'var(--phys)',s:'var(--silly)'};
 const KNAME={b:'Biology',c:'Chemistry',p:'Physics',s:'Nonsense'};
 const QUIPS=['Splendid!','Marvellous!','Improbable!','Bravo!','Tremendous!','Utterly absurd!','Jolly good!','Most irregular!','Ridiculous!','Fish-tastic!'];
@@ -47,7 +48,8 @@ function runSprint(){const st=$('stage');
     if(v.length>G.prev.length){G.keys+=v.length-G.prev.length;if(!t.startsWith(lv)){G.errors++;G.dirty=true;inp.classList.remove('err');void inp.offsetWidth;inp.classList.add('err');}}
     G.prev=v;
     if(lv===t){const w=G.line[G.pos];const clean=!G.dirty;G.streak=clean?G.streak+1:0;const m=multOf(G.streak),pts=w.w.length*10*m;
-      G.score+=pts;G.chars+=w.w.length+1;G.done++; // +1 = the space a typing test counts between wordsif(!clean&&w.t!=='s')G.missed[w.w]=w.t;
+      G.score+=pts;G.chars+=w.w.length+1;G.done++; // +1 = the space a typing test counts between words
+      if(!clean&&w.t!=='s')G.missed[w.w]=w.t;
       const old=multOf(G.streak-1);if(clean&&m>old){toast($('stage'),'Combo ×'+m+'!','var(--green)',1);const c=$('combo');c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),200);}
       else if(w.t==='s')toast($('stage'),pick(QUIPS),null,1);
       G.pos++;if(G.pos>=G.line.length){newLine();const L=$('line');L.classList.remove('fresh');void L.offsetWidth;L.classList.add('fresh');}

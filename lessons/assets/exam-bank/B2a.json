@@ -433,7 +433,11 @@
             "points": [
               {
                 "code": "MP1",
-                "text": "Any <b>two</b> of: <b>stomach</b>, <b>small intestine</b> (duodenum / ileum), <b>large intestine</b> (colon), <b>oesophagus</b>, <b>liver</b>, <b>pancreas</b>, <b>salivary gland</b>"
+                "text": "<b>First valid organ</b> from: <b>stomach</b>, <b>small intestine</b> (duodenum / ileum), <b>large intestine</b> (colon), <b>oesophagus</b>, <b>liver</b>, <b>pancreas</b>, <b>salivary gland</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Second different valid organ</b> from the same list"
               }
             ],
             "ignore": [

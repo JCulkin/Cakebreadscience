@@ -135,7 +135,8 @@
           "markScheme": {
             "rule": "Any 2 from list (max 2)",
             "points": [
-              { "code": "MP1", "text": "Any two of: <b>carbon dioxide</b>, <b>digested food</b> (glucose / amino acids), <b>urea</b>, <b>hormones</b>, <b>antibodies</b> (accept heat energy)" }
+              { "code": "MP1", "text": "<b>First valid substance</b> from: <b>carbon dioxide</b>, <b>digested food</b> (glucose / amino acids), <b>urea</b>, <b>hormones</b>, <b>antibodies</b> (accept heat energy)" },
+              { "code": "MP2", "text": "<b>Second different valid substance</b> from the same list" }
             ],
             "reject": ["starch", "faeces"]
           }

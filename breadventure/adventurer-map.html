@@ -980,7 +980,14 @@ async function walk(steps) {
 /* one step onto k: returns true if the walk should stop there */
 async function arrive(k, from) {
   const P = PLACES[k], [c, r] = unkey(k);
-  if (S.camp && S.camp.k !== k) { const n = S.camp.n; S.moves += n; S.camp = null; toast(`${ui('camp')} You break camp: ${n} move${n > 1 ? 's' : ''} back.`); LOG('•', `Broke camp (${n} move${n > 1 ? 's' : ''} back)`); }
+  if (S.camp && S.camp.k !== k) {
+    const n = S.camp.n;
+    const maxNormal = Math.min(10, (S.moves - (S.bonus || 0)) + n);
+    S.moves = maxNormal + (S.bonus || 0);
+    S.camp = null;
+    toast(`${ui('camp')} You break camp: ${n} move${n > 1 ? 's' : ''} back.`);
+    LOG('•', `Broke camp (${n} move${n > 1 ? 's' : ''} back)`);
+  }
   S.at = k; if (!S.visited.includes(k)) S.visited.push(k);
   if (chestAt(k)) { await openChest(k); return true; }
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && S.boss[k] > 0) {
@@ -1191,7 +1198,7 @@ function persist(extraOpts = {}) {
     if (!shared || !isActiveTab()) return false;
     if (BL.world && syncedWorldDay && BL.world.day !== syncedWorldDay) return false;   // world rolled over at midnight: don't clobber new day
     const sMax = ADV.stats();
-    const fields = { at: S.at, visited: S.visited.slice(), moves: Math.max(0, S.moves - (S.bonus || 0)), bonus: S.bonus || null, camp: S.camp || null, dens: S.dens || {}, restDay: S.restDay || null, puddleDay: S.puddleDay || null, mana: S.mana || 0, shield: !!S.shield, lifted: S.lifted || [], delve: S.delve || {}, depth: S.depth || {}, under: !!S.under, aura: !!S.aura, fizz: !!S.fizz, calm: !!S.calm };
+    const fields = { at: S.at, visited: S.visited.slice(), moves: Math.max(0, Math.min(10, S.moves - (S.bonus || 0))), bonus: S.bonus || null, camp: S.camp || null, dens: S.dens || {}, restDay: S.restDay || null, puddleDay: S.puddleDay || null, mana: S.mana || 0, shield: !!S.shield, lifted: S.lifted || [], delve: S.delve || {}, depth: S.depth || {}, under: !!S.under, aura: !!S.aura, fizz: !!S.fizz, calm: !!S.calm };
     const opts = { bonusSpent: Math.max(0, (savedBonus || 0) - (S.bonus || 0)) };
     if (extraOpts.healthSet != null) {
       fields.health = extraOpts.healthSet;
@@ -1316,31 +1323,36 @@ function toast(msg) {
   t.innerHTML = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 5000);
 }
 async function claimPending() {
-  if (!BL.me() || !BL.me().pending) return;
-  const p = await BL.takePending();
-  if (!p) return;
+  const me = BL.me();
+  if (!me || !me.pending) return;
+  const p = me.pending;
+  const claimId = `${me.reportDay || QE.TODAY}:${p.coins || 0}:${(p.items || []).join(',')}`;
   if (QE.reloadRemote) await QE.reloadRemote().catch(() => {});
   const items = (p.items || []).filter(id => typeof ADV_ITEMS === 'undefined' || ADV_ITEMS.some(i => i.id === id));
   const got = []; let totalCoins = p.coins || 0;
-  QE.game.coins = (QE.game.coins || 0) + totalCoins;
-  QE.game.bag = QE.game.bag || [];
-  items.forEach(id => { if (!QE.game.bag.includes(id)) { QE.game.bag.push(id); QE.game.lastLoot = id; got.push(ADV_ITEMS.find(i => i.id === id).name); } else { QE.game.coins += 20; totalCoins += 20; } });
-  QE.game.updatedAt = Date.now();
-  await QE.save(true);
-  if (QE.online && QE.status === 'error') {
-    await BL.restorePending(p);
-    return;
+  if (QE.game.lastPendingClaim !== claimId) {
+    QE.game.coins = (QE.game.coins || 0) + totalCoins;
+    QE.game.bag = QE.game.bag || [];
+    items.forEach(id => { if (!QE.game.bag.includes(id)) { QE.game.bag.push(id); QE.game.lastLoot = id; got.push(ADV_ITEMS.find(i => i.id === id).name); } else { QE.game.coins += 20; totalCoins += 20; } });
+    QE.game.lastPendingClaim = claimId;
+    QE.game.updatedAt = Date.now();
+    await QE.save(true);
+    if (QE.online && QE.status === 'error') return;   // keep pending in RTDB so rewards are never lost
   }
+  const taken = await BL.takePending();
+  if (!taken) return;
   toast(`From Breadventure Land: ${ui('coin')} +${totalCoins} coins${got.length ? ' · ' + got.join(', ') : ''}`);
   LOG('•', `Collected rewards from the night: +${totalCoins} coins${got.length ? ', ' + got.join(', ') : ''}`);
 }
 async function applyOutbox() {
-  const o = ADV.collect(true);
+  const o = ADV.pending();
   if (!o || !(o.hp || o.mana || o.move)) return;
-  const st = BL.me(), s = ADV.stats(), extra = s.gear.fx.revise ? 1 : 0;
-  /* Day-1 players start with 6 moves (FIRST_MOVES), so capping at MOVE_BANK + 1 (5) used to subtract a move */
-  const cap = (st.joined === QE.TODAY ? BL.FIRST_MOVES : BL.MOVE_BANK) + 1 + extra;
-  await BL.applyRevision({ hp: o.hp || 0, mana: o.mana || 0, move: o.move || 0, day: QE.TODAY, cap, maxHp: s.hp, maxMana: s.mana });
+  const st = BL.me(), s = ADV.stats(), extra = s.gear.fx.revise ? 1 : 0, moveFx = Math.min(1, s.gear.fx.move || 0);
+  /* Day-1 players start with 6 moves (FIRST_MOVES); Frictionless Slippers add +1 to the move bank */
+  const cap = Math.min(10, (st.joined === QE.TODAY ? BL.FIRST_MOVES : BL.MOVE_BANK + moveFx) + 1 + extra);
+  const res = await BL.applyRevision({ hp: o.hp || 0, mana: o.mana || 0, move: o.move || 0, day: QE.TODAY, cap, maxHp: s.hp, maxMana: s.mana });
+  if (!res) return;
+  ADV.collect(true);
   await QE.save(true);
 }
 const FIRST_REPORT = [
