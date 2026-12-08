@@ -47,13 +47,13 @@ const BL_SYS = (() => {
   ];
 
   const FAMILIARS = [
-    { id: 'tardigrade', sci: 'bio', ic: '🐻', name: 'Moss Piglet (Tardigrade)', perk: 'Survives lethal hazards once per week.' },
-    { id: 'axolotl', sci: 'bio', ic: '🦎', name: 'Regenerating Axolotl', perk: 'Regenerates +2 HP after every fight.' },
-    { id: 'petri', sci: 'bio', ic: '🧫', name: 'Slightly Sentient Petri Dish', perk: 'Comments sarcastically & boosts forage drops.' },
-    { id: 'potassium', sci: 'chem', ic: '⚡', name: 'Nervous Lump of Potassium', perk: '+15% damage on wet hexes (wears tiny inflatable armbands).' },
-    { id: 'saltcrystal', sci: 'chem', ic: '🧊', name: 'The Petty Salt Crystal', perk: 'Refuses to bend; +10% armour vs elemental hits.' },
-    { id: 'cat', sci: 'phys', ic: '🐱', name: 'Schrödinger\'s Cat', perk: '50% chance to dodge an attack until observed.' },
-    { id: 'kg', sci: 'phys', ic: '⚖️', name: 'Floating Standard Kilogram', perk: 'Weighs exactly 1.000 kg; +10% crit on Physics.' }
+    { id: 'tardigrade', sci: 'bio', ic: '🐻', cost: 0, name: 'Moss Piglet (Tardigrade)', perk: 'Survives lethal hazards once per week.' },
+    { id: 'axolotl', sci: 'bio', ic: '🦎', cost: 50, name: 'Regenerating Axolotl', perk: 'Regenerates +2 HP after every fight.' },
+    { id: 'petri', sci: 'bio', ic: '🧫', cost: 45, name: 'Slightly Sentient Petri Dish', perk: 'Comments sarcastically & boosts forage drops.' },
+    { id: 'potassium', sci: 'chem', ic: '⚡', cost: 55, name: 'Nervous Lump of Potassium', perk: '+15% damage on wet hexes (wears tiny inflatable armbands).' },
+    { id: 'saltcrystal', sci: 'chem', ic: '🧊', cost: 50, name: 'The Petty Salt Crystal', perk: 'Refuses to bend; +10% armour vs elemental hits.' },
+    { id: 'cat', sci: 'phys', ic: '🐱', cost: 60, name: 'Schrödinger\'s Cat', perk: '50% chance to dodge an attack until observed.' },
+    { id: 'kg', sci: 'phys', ic: '⚖️', cost: 55, name: 'Floating Standard Kilogram', perk: 'Weighs exactly 1.000 kg; +10% crit on Physics.' }
   ];
 
   const CHARMS = [
@@ -106,6 +106,10 @@ const BL_SYS = (() => {
       lostFoundDay: '',
       questsDone: [],
       claimedToday: {},
+      chains: { mailbag: 0, weights: 0, notes14: 0 },
+      bossesDefeated: [],
+      firstLabStage: 0,
+      dilemmas: {},
       localCoins: 100
     };
   }
@@ -126,6 +130,11 @@ const BL_SYS = (() => {
       s.rep = Object.assign({ bio: 0, chem: 0, phys: 0, rote: 0 }, raw.rep || {});
       s.lunchbox = Object.assign({ tested: {}, day: '' }, raw.lunchbox || {});
       s.claimedToday = raw.claimedToday || {};
+      s.chains = Object.assign({ mailbag: 0, weights: 0, notes14: 0 }, raw.chains || {});
+      s.bossesDefeated = Array.isArray(raw.bossesDefeated) ? raw.bossesDefeated : [];
+      s.dilemmas = raw.dilemmas || {};
+      if (!Array.isArray(s.familiars) || !s.familiars.length) s.familiars = ['tardigrade'];
+      if (!Array.isArray(s.charms)) s.charms = [];
       if (!Array.isArray(s.visited) || !s.visited.length) s.visited = ['23,28'];
       // Daily move refresh (2 base moves/day + steed bonus, capped at 6 banked)
       const today = new Date().toISOString().slice(0, 10);
@@ -163,7 +172,10 @@ const BL_SYS = (() => {
           const merged = Object.assign(defaultState(), local, remote);
           merged.visited = [...new Set([...(local.visited || []), ...(remote.visited || [])])];
           merged.steeds = [...new Set([...(local.steeds || []), ...(remote.steeds || [])])];
+          merged.familiars = [...new Set([...(local.familiars || ['tardigrade']), ...(remote.familiars || [])])];
+          merged.charms = [...new Set([...(local.charms || []), ...(remote.charms || [])])];
           merged.questsDone = [...new Set([...(local.questsDone || []), ...(remote.questsDone || [])])];
+          merged.bossesDefeated = [...new Set([...(local.bossesDefeated || []), ...(remote.bossesDefeated || [])])];
           try { localStorage.setItem(KEY, JSON.stringify(merged)); } catch (e) {}
           return true;
         }
@@ -181,6 +193,7 @@ const BL_SYS = (() => {
     if (getCoins() < cost) return false;
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') {
       ADV.S.coins = Math.max(0, ADV.S.coins - cost);
+      try { if (ADV.save) ADV.save(); } catch (e) {}
       return true;
     }
     const s = load(); s.localCoins = Math.max(0, (s.localCoins || 0) - cost); save(s);
@@ -193,8 +206,12 @@ const BL_SYS = (() => {
       s.claimedToday[onceKey] = today;
     }
     if (coins > 0) {
-      if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') ADV.S.coins += coins;
-      else s.localCoins = (s.localCoins || 0) + coins;
+      if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') {
+        ADV.S.coins += coins;
+        try { if (ADV.save) ADV.save(); } catch (e) {}
+      } else {
+        s.localCoins = (s.localCoins || 0) + coins;
+      }
     }
     let rankedUp = '';
     if (sci && rep > 0 && s.rep[sci] != null) {
@@ -216,6 +233,8 @@ const BL_SYS = (() => {
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
       ADV.S.moves = Math.max(0, ADV.S.moves - 1);
       if (ADV.save) ADV.save();
+      // Persist immediately to Firebase RTDB so page reloads cannot restore spent moves!
+      try { if (typeof BL !== 'undefined' && BL.saveMine) BL.saveMine({ moves: ADV.S.moves }); } catch (e) {}
       return true;
     }
     const s = load(); s.moves = Math.max(0, (s.moves || 0) - 1); save(s);
@@ -230,20 +249,20 @@ const BL_SYS = (() => {
     if (gateId === 'G3') return (s.guilds.bio >= 2 || s.steeds.includes('mower'))
       ? { open: true, why: s.steeds.includes('mower') ? 'Cleared with Overclocked Lawnmower!' : 'Cleared with Compost Rank 2 Shears!' }
       : { open: false, why: 'Needs Compost Guild Rank 2 OR Overclocked Lawnmower steed.' };
-    if (gateId === 'G4') return (s.guilds.bio >= 2 || s.questsDone.includes('mito'))
+    if (gateId === 'G4') return (s.guilds.bio >= 2 || s.questsDone.includes('mito') || (s.bossesDefeated || []).includes('mito'))
       ? { open: true, why: 'Tidal sluice opened!' }
       : { open: false, why: 'Needs Compost Rank 2 OR beating The Misplaced Mitochondrion.' };
     if (gateId === 'G5') return (s.guilds.chem >= 2 || s.questsDone.includes('neut'))
       ? { open: true, why: 'Protected by Periodic League Rank 2 Gear!' }
       : { open: false, soft: true, why: 'Soft Gate: Needs Periodic Rank 2 Gear (or brave hazard HP drain!).' };
     if (gateId === 'G6') return (s.steeds.includes('pogo') || s.questsDone.includes('faultline'))
-      ? { open: true, why: 'Cleared with Sentient Pogo Stick (F = kx)!' }
+      ? { open: true, why: 'Cleared with Sentient Pogo Stick (F = kx) or Fault-Line Passage!' }
       : { open: false, why: 'Needs Sentient Pogo Stick OR clearing Fault-Line Passage dungeon.' };
     if (gateId === 'G7') return (s.guilds.phys >= 2)
       ? { open: true, why: 'Switchbacks aligned with Newtonians Rank 2 Tool!' }
       : { open: false, why: 'Needs Newtonians Guild Rank 2.' };
-    if (gateId === 'G8') return (maxRank >= 3)
-      ? { open: true, why: 'Valid Guild Rank 3 Candidate Number accepted!' }
+    if (gateId === 'G8') return (maxRank >= 3 || s.questsDone.includes('obsidian'))
+      ? { open: true, why: maxRank >= 3 ? 'Valid Guild Rank 3 Candidate Number accepted!' : 'Bypassed via Obsidian Smugglers\' Tunnel!' }
       : { open: false, why: 'Needs Rank 3 in any Guild (OR sneak via Obsidian Smugglers\' Tunnel).' };
     return { open: true, why: '' };
   }
@@ -301,18 +320,29 @@ const BL_SYS = (() => {
             <button type="button" data-steed="${st.id}" style="padding:3px 8px;font:700 11.5px Barlow;border:1.5px solid #111;background:${act ? '#111' : own ? '#dcfce7' : '#fde047'};color:${act ? '#facc15' : '#111'};cursor:pointer">${act ? 'Equipped ✓' : own ? 'Equip Steed' : `Buy (${st.cost}c)`}</button>
           </div>`;
         }).join('') + `</div>
+        <div style="margin-top:10px;border-top:1px dashed #ccc;padding-top:8px">
+          <b style="font-size:13px">✏️ Pencil Case Charms (Passive Perks)</b>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin-top:5px">` +
+        CHARMS.map(ch => {
+          const own = (s.charms || []).includes(ch.id);
+          return `<div style="border:1.5px solid #111;padding:6px 8px;background:${own ? '#dcfce7' : '#fff'}">
+            <b>${ch.ic} ${ch.name}</b><div style="font-size:11.5px;color:#52525b;margin:2px 0 4px">${ch.perk}</div>
+            <button type="button" data-charm="${ch.id}" ${own ? 'disabled' : ''} style="padding:3px 7px;font:700 11px Barlow;border:1.5px solid #111;background:${own ? '#16a34a' : '#fde047'};color:${own ? '#fff' : '#111'};cursor:${own ? 'default' : 'pointer'}">${own ? 'Owned ✓' : `Buy (${ch.cost}c)`}</button>
+          </div>`;
+        }).join('') + `</div></div>
         <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
           <button type="button" id="hubLostBtn" style="padding:5px 10px;font:700 12.5px Barlow;border:2px solid #111;background:#ede9fe;cursor:pointer">📦 Rummage Lab City Lost &amp; Found (Daily)</button>
           <span id="hubLostOut" style="font-size:12.5px;font-weight:700;color:#4c1d95"></span>
         </div>`;
     } else if (tab === 'familiars') {
-      body = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:7px">` +
+      body = `<div style="margin-bottom:6px;font-size:13px"><b>Lab Companions / Familiars · Coins: <span style="color:#b45309">${getCoins()}c</span></b> <span id="famMsg" style="color:#dc2626;font-weight:700;margin-left:6px"></span></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:7px">` +
         FAMILIARS.map(f => {
-          const act = s.activeFamiliar === f.id;
+          const own = (s.familiars || ['tardigrade']).includes(f.id), act = s.activeFamiliar === f.id;
           return `<div style="border:1.5px solid #111;padding:7px 9px;background:${act ? '#fef9c3' : '#fff'}">
             <b>${f.ic} ${f.name}</b> <span style="font-size:11px;text-transform:uppercase;color:#7c3aed;font-weight:700">${f.sci}</span>
             <div style="font-size:12px;color:#52525b;margin:2px 0 5px">${f.perk}</div>
-            <button type="button" data-fam="${f.id}" style="padding:3px 8px;font:700 11.5px Barlow;border:1.5px solid #111;background:${act ? '#111' : '#dcfce7'};color:${act ? '#facc15' : '#111'};cursor:pointer">${act ? 'Active Familiar ✓' : 'Set Active'}</button>
+            <button type="button" data-fam="${f.id}" style="padding:3px 8px;font:700 11.5px Barlow;border:1.5px solid #111;background:${act ? '#111' : own ? '#dcfce7' : '#fde047'};color:${act ? '#facc15' : '#111'};cursor:pointer">${act ? 'Active Familiar ✓' : own ? 'Set Active' : `Adopt (${f.cost}c)`}</button>
           </div>`;
         }).join('') + `</div>`;
     } else if (tab === 'lunchbox') {
@@ -327,16 +357,19 @@ const BL_SYS = (() => {
         }).join('') + `</div><div id="hubFoodOut" style="margin-top:7px;font-size:13px;font-weight:700;color:#14532d"></div>`;
     } else if (tab === 'pigeon') {
       const perches = [
-        { id: 'labcity', name: 'Lab City (Main Perch)' },
-        { id: 'valley', name: 'The Equilibrium Valley (Rivendell)' },
-        { id: 'fungal', name: 'Deep Fungal Woods (Compost HQ)' },
-        { id: 'shallows', name: 'Copper Sulphate Shallows (Periodic HQ)' },
-        { id: 'clock', name: 'Clockwork Clockfields' },
-        { id: 'prism', name: 'Prism Peaks (Newtonians HQ)' },
-        { id: 'crammer', name: 'The Syllabus (Crammer\'s HQ)' }
+        { id: 'labcity', name: 'Lab City (Main Perch)', gate: null },
+        { id: 'valley', name: 'The Equilibrium Valley (Rivendell)', gate: null },
+        { id: 'fungal', name: 'Deep Fungal Woods (Compost HQ)', gate: null },
+        { id: 'shallows', name: 'Copper Sulphate Shallows (Periodic HQ)', gate: null },
+        { id: 'clock', name: 'Clockwork Clockfields', gate: null },
+        { id: 'prism', name: 'Prism Peaks (Newtonians HQ)', gate: 'G7' },
+        { id: 'crammer', name: 'The Syllabus (Crammer\'s HQ)', gate: 'G8' }
       ];
-      body = `<div style="margin-bottom:6px;font-size:13px"><b>🕊️ Barnaby's Pigeon Post Fast-Travel Network</b> — Click any perch to fly straight there on the 60×38 continent:</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">${perches.map(p => `<button type="button" data-fly="${p.id}" style="padding:6px 10px;font:700 12.5px Barlow;border:2px solid #111;background:#fffdf5;cursor:pointer">🕊️ Fly to ${p.name}</button>`).join('')}</div>`;
+      body = `<div style="margin-bottom:6px;font-size:13px"><b>🕊️ Barnaby's Pigeon Post Fast-Travel Network</b> — Fly to any unlocked Ring perch (locked outer perches open once their Pacing Gate is cleared!):</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">${perches.map(p => {
+          const ok = !p.gate || checkGate(p.gate, s).open;
+          return `<button type="button" data-fly="${p.id}" ${ok ? '' : 'disabled'} title="${ok ? 'Fly here now' : checkGate(p.gate, s).why}" style="padding:6px 10px;font:700 12.5px Barlow;border:2px solid #111;background:${ok ? '#fffdf5' : '#e5e7eb'};opacity:${ok ? '1' : '.55'};cursor:${ok ? 'pointer' : 'not-allowed'}">${ok ? '🕊️ Fly to ' : '🔒 Locked: '}${p.name}</button>`;
+        }).join('')}</div>`;
     }
 
     panelEl.innerHTML = `
@@ -381,8 +414,29 @@ const BL_SYS = (() => {
       }
       s.activeSteed = id; save(s); renderHub(panelEl, 'mall', onStateChange, onJumpZone); if (onStateChange) onStateChange();
     });
+    panelEl.querySelectorAll('[data-charm]').forEach(b => b.onclick = () => {
+      const id = b.dataset.charm, ch = CHARMS.find(x => x.id === id);
+      if (!ch || (s.charms || []).includes(id)) return;
+      if (!spendCoins(ch.cost)) {
+        const m = panelEl.querySelector('#mallMsg');
+        if (m) m.textContent = `Not enough coins! Need ${ch.cost}c (you have ${getCoins()}c).`;
+        return;
+      }
+      s.charms = s.charms || []; s.charms.push(id); save(s);
+      renderHub(panelEl, 'mall', onStateChange, onJumpZone); if (onStateChange) onStateChange();
+    });
     panelEl.querySelectorAll('[data-fam]').forEach(b => b.onclick = () => {
-      s.activeFamiliar = b.dataset.fam; save(s); renderHub(panelEl, 'familiars', onStateChange, onJumpZone); if (onStateChange) onStateChange();
+      const id = b.dataset.fam, f = FAMILIARS.find(x => x.id === id);
+      s.familiars = s.familiars || ['tardigrade'];
+      if (!s.familiars.includes(id)) {
+        if (f && f.cost > 0 && !spendCoins(f.cost)) {
+          const m = panelEl.querySelector('#famMsg');
+          if (m) m.textContent = `Need ${f.cost}c to adopt ${f.name} (you have ${getCoins()}c)!`;
+          return;
+        }
+        s.familiars.push(id);
+      }
+      s.activeFamiliar = id; save(s); renderHub(panelEl, 'familiars', onStateChange, onJumpZone); if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => {
       const res = testFood(b.dataset.fs, b.dataset.rg);
@@ -397,5 +451,18 @@ const BL_SYS = (() => {
     });
   }
 
-  return { GUILDS, STEEDS, FAMILIARS, CHARMS, FOOD_SAMPLES, REAGENTS, load, save, syncFromCloud, getCoins, spendCoins, award, getMoves, spendMove, checkGate, testFood, claimLostFound, renderHub };
+  function addMoves(n) {
+    n = Math.max(0, Math.round(n || 0));
+    if (!n) return getMoves();
+    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
+      ADV.S.moves = Math.min(20, ADV.S.moves + n);
+      try { if (ADV.save) ADV.save(); } catch (e) {}
+      try { if (typeof BL !== 'undefined' && BL.saveMine) BL.saveMine({ moves: ADV.S.moves }); } catch (e) {}
+      return ADV.S.moves;
+    }
+    const s = load(); s.moves = Math.min(20, (s.moves || 0) + n); save(s);
+    return s.moves;
+  }
+
+  return { GUILDS, STEEDS, FAMILIARS, CHARMS, FOOD_SAMPLES, REAGENTS, load, save, syncFromCloud, getCoins, spendCoins, award, getMoves, spendMove, addMoves, checkGate, testFood, claimLostFound, renderHub };
 })();

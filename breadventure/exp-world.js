@@ -66,7 +66,7 @@ const BL_EXP = (() => {
   /* Deterministic Roaming NPCs — patrol real hex routes every day! */
   const ROAMERS = [
     { id: 'kevin', name: 'Kevin the Last Electron', role: 'Roaming · Static Hills ↔ Lab City', route: [[36,10],[34,12],[31,15],[33,13],[38,10],[40,11]], desc: 'Zips daily between Static Hills & Lab City looking for a welcoming outer shell (insists he is NOT one of those unruly Rogue Electrons back on Cakeland Island!).' },
-    { id: 'examiner', name: 'The Lost Examiner', role: 'Roaming · Sublimation Crags', route: [[23,10],[25,11],[22,12],[19,10],[21,9]], desc: 'Took a wrong turn at Obsidian Pass 3 years ago and refuses to ask for directions because "maps weren\'t on the specification."' }
+    { id: 'examiner', name: 'The Lost Examiner', role: 'Roaming · Sublimation Crags', route: [[23,10],[25,11],[23,12],[19,10],[21,9]], desc: 'Took a wrong turn at Obsidian Pass 3 years ago and refuses to ask for directions because "maps weren\'t on the specification."' }
   ];
   function roamingPos(id, dateStr) {
     const r = ROAMERS.find(x => x.id === id);
@@ -81,9 +81,9 @@ const BL_EXP = (() => {
   function biomeAt(c, r) {
     if (r < 1 || r > 36 || c < 1 || c > 58) return 'sea';
 
-    // Ruler-straight northern plateau for The Syllabus
+    // Ruler-straight northern plateau for The Syllabus (1-hex Obsidian Pass at c=29, r=7 + Smugglers' Tunnel entrance at c=25, r=8!)
     if (r >= 2 && r <= 7 && c >= 20 && c <= 39) {
-      if (r === 7 && !(c >= 28 && c <= 30)) return 'mtn';
+      if (r === 7 && c !== 29) return 'mtn';
       return 'crammer';
     }
 
@@ -95,9 +95,14 @@ const BL_EXP = (() => {
     const bayDx = (c - 39) / 7.5, bayDy = (r - 36.5) / 5.2;
     if (bayDx * bayDx + bayDy * bayDy < 0.92) return 'sea';
 
-    // Eastern sea-inlet & offshore sea-stacks
+    // Eastern sea-inlet & true 1-hex offshore treasure islets (surrounded by sea, reachable ONLY by Space Hopper!)
     if (c >= 51 && r >= 20 && r <= 21) return 'sea';
-    if ((c === 57 && r === 15) || (c === 56 && r === 24)) return 'mtn';
+    if (c === 58 && r === 15) return 'magnetic';
+    if ((c === 57 && r === 15) || (c === 58 && (r === 14 || r === 16))) return 'sea';
+    if (c === 58 && r === 24) return 'prism';
+    if ((c === 57 && (r === 23 || r === 24 || r === 25)) || (c === 58 && (r === 23 || r === 25))) return 'sea';
+    // Fjord Cliff Alcove (reachable ONLY with Sentient Pogo Stick!)
+    if (c === 17 && r === 27) return 'cliff';
 
     // Organic continent boundary with peninsulas
     const nx = (c - 29.5) / 27.8, ny = (r - 19.2) / 17.2;
@@ -124,7 +129,7 @@ const BL_EXP = (() => {
     }
 
     // Impassable Northern Mountain Spine + 2 Real Rivers + The Equilibrium Valley (Rivendell!)
-    if ((r === 8 && c >= 14 && c <= 42 && !(c >= 28 && c <= 30) && c !== 21) || (r === 7 && (c < 20 || c > 39) && c >= 14 && c <= 44)) return 'mtn';
+    if ((r === 8 && c >= 14 && c <= 42 && c !== 29 && c !== 25 && c !== 21) || (r === 7 && (c < 20 || c > 39) && c >= 14 && c <= 44)) return 'mtn';
     const glacialCol = Math.round(21 + Math.max(0, (r - 9) * 0.42) + Math.sin(r * 0.45) * 0.9);
     if (r >= 9 && r <= 23 && Math.abs(c - glacialCol) === 0) return (r === 13 || r === 18) ? 'bridge' : 'river';
     const brookRow = Math.round(23 + Math.sin(c * 0.4) * 0.8);
@@ -157,10 +162,10 @@ const BL_EXP = (() => {
 
   /* ==================== ZONES, PACING GATES & UNDERWORLD LOOPBACKS ==================== */
   const ZONES = [
-    { id: 'heart', ring: 0, name: 'Cakeland Island (Live Act 1–2)', c: 29, r: 29, desc: 'Untouched 20×13 starter island inside the Great Inland Lake. Connects post-Crumbmaw via (0,4) Broken Bridge & (18,7) Ancient Gate.' },
+    { id: 'heart', ring: 0, name: 'Cakeland Island (Live Act 1–2)', c: 28, r: 29, desc: 'Untouched 20×13 starter island inside the Great Inland Lake. Connects post-Crumbmaw via (0,4) Broken Bridge & (18,7) Ancient Gate.' },
     { id: 'labcity', ring: 1, name: 'Lab City (Town Hub)', c: 29, r: 18, desc: 'Breadventure Mall (Till & Bell), 4 Chapter Houses, Lost & Found, Weekly Noticeboard & the Cobblestone Leak bubbling up from the late-game Buried First Lab.' },
     { id: 'valley', ring: 1, name: 'The Equilibrium Valley', c: 21, r: 12, desc: 'Hidden Rivendell-style waterfall sanctuary where the Glacial River meets mossy foothills — bioluminescent bridges, First-Lab waterwheel & full-heal spring!' },
-    { id: 'fungal', ring: 1, name: 'Deep Fungal Woods', c: 18, r: 18, desc: 'Compost Guildhall (Granny Mycelia & Bramble), Dormant Seed Vault, The Misplaced Mitochondrion & Moss-Brook.' },
+    { id: 'fungal', ring: 1, name: 'Deep Fungal Woods', c: 19, r: 18, desc: 'Compost Guildhall (Granny Mycelia & Bramble), Dormant Seed Vault, The Misplaced Mitochondrion & Moss-Brook.' },
     { id: 'shallows', ring: 1, name: 'Copper Sulphate Shallows', c: 42, r: 25, desc: 'Periodic League Hall (Baron Von Beaker, Chroma, Salty Pete), Distilla\'s Fractional Café & The Pentahydrate (blue in rain, white when dry!).' },
     { id: 'clock', ring: 1, name: 'Clockwork Clockfields', c: 42, r: 18, desc: 'Pendulum Windmill, Tock\'s Steed Tuning Bench, Grand Clocktower & The Late Mayor.' },
     { id: 'jungle', ring: 2, name: 'The Old Mini Greenhouse', c: 8, r: 16, desc: '300-foot feral jungle cape still stubbornly called "The Old Mini Greenhouse" — Dr. Moss, Shattered Terracotta Ruins & The Sunken Stoma.' },
@@ -168,7 +173,7 @@ const BL_EXP = (() => {
     { id: 'reef', ring: 2, name: 'The Alkali Flats', c: 44, r: 32, desc: 'Southern crescent Salt-Bay — Fizzing Lithium Pebbles, Tarnished Copper Pennies & The Halide Bullies (Chlorine & Bromine).' },
     { id: 'static', ring: 2, name: 'Static Hills & Upside-Down Orchard', c: 41, r: 9, desc: 'Patrolled by ROAMING Kevin the Last Electron! Voltage Spire, Fallen Apple Crater & Floating Picnic.' },
     { id: 'sublimation', ring: 2, name: 'The Sublimation Crags', c: 23, r: 10, desc: 'Dry-ice ridges north of Equilibrium Valley — Overdue Library Annex, Book-Drop & ROAMING Lost Examiner.' },
-    { id: 'oil', ring: 2, name: 'The Cracking Oil-Fields', c: 38, r: 32, desc: 'Ancient buried-plankton hydrocarbon basins linking Bio & Chem (C4b) — Fractional Sloth & Passive-Aggressive Thermometer.' },
+    { id: 'oil', ring: 2, name: 'The Cracking Oil-Fields', c: 39, r: 29, desc: 'Ancient buried-plankton hydrocarbon basins linking Bio & Chem (C4b) — Fractional Sloth & Passive-Aggressive Thermometer.' },
     { id: 'magnetic', ring: 3, name: 'The Magnetic Badlands', c: 53, r: 16, desc: 'Eastern headland — Lodestone Quarry (Scrap-Magnet Bernie), Sir Friction & The North-Pole Monolith.' },
     { id: 'prism', ring: 3, name: 'Prism Peaks', c: 53, r: 24, desc: 'Newtonians\' Rainbow Hall (Sir Isaac Pip & Mira), Stellar Observatory & Perpetual-Motion Golem.' },
     { id: 'echo', ring: 3, name: 'The Echo Canyons', c: 51, r: 31, desc: 'Whispering Amphitheatre (Hark the Unheard), Echo-Chamber Bat, Longitudinal Worm, Pedantic Echo & The Infinite Reverb.' },
@@ -187,17 +192,17 @@ const BL_EXP = (() => {
   ];
 
   const UNDERWORLD_LINKS = [
-    { id: 'UW1', name: 'Glowshroom Grove ↔ Dormant Seed Vault', path: [[29,29],[23,24],[15,19]], req: 'Unlock from the Seed Vault surface side (Deep Fungal Woods)!' },
-    { id: 'UW2', name: 'Crystal Gallery ↔ Anhydrous Cavern', path: [[29,29],[35,27],[40,24]], req: 'Unlock from Periodic HQ (Copper Sulphate Shallows)!' },
-    { id: 'UW3', name: 'Underworld Deep Vault ↔ The Buried First Lab', path: [[29,29],[28,23],[26,19]], req: 'Act 3 Finale — unlocks once the 3 Guild Grand Tasks solve the Cobblestone Leak!' }
+    { id: 'UW1', name: 'Glowshroom Grove ↔ Dormant Seed Vault', path: [[28,29],[23,24],[15,19]], req: 'Unlock from the Seed Vault surface side (Deep Fungal Woods)!' },
+    { id: 'UW2', name: 'Crystal Gallery ↔ Anhydrous Cavern', path: [[28,29],[35,27],[40,24]], req: 'Unlock from Periodic HQ (Copper Sulphate Shallows)!' },
+    { id: 'UW3', name: 'Underworld Deep Vault ↔ The Buried First Lab', path: [[28,29],[28,23],[28,19]], req: 'Act 3 Finale — unlocks once the 3 Guild Grand Tasks solve the Cobblestone Leak!' }
   ];
 
   const POIS = [
-    { ly: 'place', c: 29, r: 29, ic: '🏠', name: 'The Cakelab (Live Start)', desc: 'Untouched live Act 1 base on Cakeland Island.' },
-    { ly: 'place', c: 29, r: 18, ic: '🏛️', name: 'Lab City · Mall & 4 Chapter Houses', desc: 'Central hub! Till & Bell\'s Mall, 4 Faction Chapter Houses, Weekly Noticeboard & Cobblestone Leak.' },
-    { ly: 'place', c: 26, r: 19, ic: '🕳️', firstlab: true, name: 'Buried First Lab Hatch (Act 3 Finale)', desc: 'Beneath Lab City Fountain — M.A.R.V.-42, Half-Finished Lab Reports, Unattended Bunsens & Runaway Plasmids!' },
-    { ly: 'place', c: 32, r: 19, ic: '🕊️', name: 'Barnaby\'s Perch & Lost-and-Found', desc: 'Pigeon Post fast-travel hub + daily lucky-dip Lost & Found micro-shop.' },
-    { ly: 'place', c: 21, r: 12, ic: '🌿', name: 'The Equilibrium Valley (Rivendell)', desc: 'Hidden waterfall sanctuary on the Glacial River — glowing footbridges, First-Lab waterwheel & full-heal spring!' },
+    { ly: 'place', c: 28, r: 29, ic: '🏠', name: 'The Cakelab (Live Start)', desc: 'Untouched live Act 1 base on Cakeland Island.' },
+    { ly: 'place', c: 29, r: 18, ic: '🏛️', hubTab: 'guilds', name: 'Lab City · Mall & 4 Chapter Houses', desc: 'Central hub! Till & Bell\'s Mall, 4 Faction Chapter Houses, Weekly Noticeboard & Cobblestone Leak.' },
+    { ly: 'place', c: 28, r: 19, ic: '🕳️', firstlab: true, name: 'Buried First Lab Hatch (Act 3 Finale)', desc: 'Beneath Lab City Fountain — M.A.R.V.-42, Half-Finished Lab Reports, Unattended Bunsens & Runaway Plasmids!' },
+    { ly: 'place', c: 32, r: 19, ic: '🕊️', hubTab: 'pigeon', name: 'Barnaby\'s Perch & Lost-and-Found', desc: 'Pigeon Post fast-travel hub + daily lucky-dip Lost & Found micro-shop.' },
+    { ly: 'place', c: 21, r: 12, ic: '🌿', spring: true, name: 'The Equilibrium Valley (Rivendell)', desc: 'Hidden waterfall sanctuary on the Glacial River — glowing footbridges, First-Lab waterwheel & full-heal spring!' },
     { ly: 'place', c: 19, r: 17, ic: '🍄', name: 'The Compost Guildhall', desc: 'Granny Mycelia & Bramble\'s toadstool greenhouse HQ.' },
     { ly: 'place', c: 15, r: 19, ic: '🚪', dun: 'seedvault', name: 'Dungeon v2: Dormant Seed Vault', desc: '3-node floors + unlocks Underworld Loopback Shortcut 1!' },
     { ly: 'place', c: 6, r: 14, ic: '🏺', dun: 'terracotta', name: 'Dungeon v2: Shattered Terracotta Ruins', desc: 'Giant cracked plant-pot ruins inside The Old Mini Greenhouse.' },
@@ -212,7 +217,7 @@ const BL_EXP = (() => {
     { ly: 'place', c: 53, r: 24, ic: '🌈', name: 'The Newtonians\' Rainbow Hall', desc: 'Sir Isaac Pip & Prism-Maker Mira\'s rainbow-arched pendulum spire.' },
     { ly: 'place', c: 51, r: 31, ic: '🐸', name: 'Whispering Amphitheatre (Hark)', desc: 'Hark the Unheard\'s acoustic bowl in Echo Canyons.' },
     // Pathway Dungeons
-    { ly: 'gate', c: 25, r: 7, ic: '⛏️', dun: 'obsidian', name: 'Pathway Dungeon: Obsidian Smugglers\' Tunnel', desc: '3-floor shortcut under Obsidian Wall bypassing the Over-Polite Turnstile into The Syllabus!' },
+    { ly: 'gate', c: 25, r: 8, ic: '⛏️', dun: 'obsidian', name: 'Pathway Dungeon: Obsidian Smugglers\' Tunnel', desc: '3-floor shortcut under Obsidian Wall bypassing the Over-Polite Turnstile into The Syllabus!' },
     { ly: 'gate', c: 46, r: 21, ic: '💎', dun: 'faultline', name: 'Pathway Dungeon: Fault-Line Passage', desc: 'Crystal cave linking Clockfields ↔ Prism Peaks under Granite Ridge.' },
     { ly: 'gate', c: 46, r: 30, ic: '📯', dun: 'pneumatic', name: 'Pathway Dungeon: First-Lab Pneumatic Tube', desc: '1,000-year-old brass delivery pipe linking Alkali Flats ↔ Echo Canyons.' },
     // Zone Bosses
@@ -227,15 +232,15 @@ const BL_EXP = (() => {
     { ly: 'boss', c: 44, r: 31, ic: '☣️', boss: 'halides', name: 'BOSS: The Halide Bullies (Cl & Br)', desc: 'The Alkali Flats (Chem) — Group 7 displacement thugs.' },
     { ly: 'boss', c: 49, r: 30, ic: '🔊', boss: 'reverb', name: 'BOSS: The Infinite Reverb', desc: 'Echo Canyons (Phys) — eerie stone mouth echoing your own attacks 1 turn later.' },
     // Events & Treasure Coves
-    { ly: 'event', c: 26, r: 22, ic: '❓', odd: 'bench', name: 'Oddity: Suspiciously Warm Bench', desc: 'High specific heat capacity; still warm from last Tuesday. Sit for +2 Mana!' },
+    { ly: 'event', c: 25, r: 22, ic: '❓', odd: 'bench', name: 'Oddity: Suspiciously Warm Bench', desc: 'High specific heat capacity; still warm from last Tuesday. Sit for +2 Mana!' },
     { ly: 'event', c: 31, r: 16, ic: '❓', odd: 'coatrack', name: 'Oddity: Unclaimed Lab Coat Rack', desc: 'Rummage 1,000-year-old pockets for stray Pencil Case charms or lore notes.' },
     { ly: 'event', c: 25, r: 12, ic: '❓', odd: 'signpost', name: 'Oddity: Slightly Tilted Signpost', desc: 'Four arrows all painted "PROBABLY NORTH."' },
     { ly: 'event', c: 44, r: 11, ic: '❓', odd: 'picnic', name: 'Oddity: The Floating Picnic', desc: 'Hovering cucumber sandwiches in Upside-Down Orchard (+5 HP!).' },
     { ly: 'event', c: 38, r: 22, ic: '❓', odd: 'cart', name: 'Oddity: Unlabelled Reagent Cart', desc: 'Three suspiciously clear bottles — test one with indicator for a free brew!' },
     { ly: 'event', c: 50, r: 29, ic: '❓', odd: 'echo', name: 'Oddity: The Pedantic Echo', desc: 'Corrects your units ("metres per second, actually!") and drops 10 coins.' },
-    { ly: 'event', c: 57, r: 15, ic: '📦', name: 'Treasure Cove: Magnetic Sea-Stack', desc: 'Hop 1 water tile with Gerald the Space Hopper for a Cursed Chest!' },
-    { ly: 'event', c: 56, r: 24, ic: '📦', name: 'Treasure Cove: Prism Islet', desc: 'Space-Hopper islet holding First-Lab Sticky Note #11 & optics loot!' },
-    { ly: 'event', c: 17, r: 27, ic: '📦', name: 'Treasure Cove: Fjord Cliff Alcove', desc: 'Sentient Pogo Stick cliff-leap alcove overlooking Osmosis Fjord!' },
+    { ly: 'event', c: 58, r: 15, ic: '📦', cove: 'magstack', sci: 'phys', name: 'Treasure Cove: Magnetic Sea-Stack', desc: 'Hop 1 water tile with Gerald the Space Hopper for a Cursed Chest (+60c & +15 Phys Rep)!' },
+    { ly: 'event', c: 58, r: 24, ic: '📦', cove: 'prismislet', sci: 'phys', name: 'Treasure Cove: Prism Islet', desc: 'Space-Hopper islet holding First-Lab Sticky Note #11 & optics loot (+60c & +15 Phys Rep)!' },
+    { ly: 'event', c: 17, r: 27, ic: '📦', cove: 'fjordalcove', sci: 'bio', name: 'Treasure Cove: Fjord Cliff Alcove', desc: 'Sentient Pogo Stick cliff-leap alcove overlooking Osmosis Fjord (+60c & +15 Bio Rep)!' },
     // 9 Locked Round 9 Solo Den Mobs (3-Hex Rule!)
     { ly: 'boss', c: 10, r: 15, ic: '🐝', den: 'bee', name: 'Solo Den: The Pollinator Bouncer', desc: 'Old Mini Greenhouse (Bio B3a) · +25c & +15 Bio Rep.' },
     { ly: 'boss', c: 14, r: 24, ic: '🥬', den: 'celery', name: 'Solo Den: The Wilted Celery Stalk', desc: 'Osmosis Fjord (Bio B2d) · +25c & +15 Bio Rep.' },
@@ -263,7 +268,21 @@ const BL_EXP = (() => {
   /* Hex cube distance & odd-r neighbours for real hex-by-hex walking & fog-of-war */
   const cube = (c, r) => { const x = c - (r - (r & 1)) / 2; return [x, r, -x - r]; };
   const hexDist = (a, b) => { const p = cube(a[0], a[1]), q = cube(b[0], b[1]); return Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), Math.abs(p[2] - q[2])); };
+  const oddNb = (c, r) => { const o = r & 1; return [[c+1,r],[c+o,r+1],[c-1+o,r+1],[c-1,r],[c-1+o,r-1],[c+o,r-1]].filter(([x,y]) => x >= 0 && y >= 0 && x < CCOLS && y < CROWS); };
   const unkey = k => String(k || '23,28').split(',').map(Number);
+
+  /* Strict Zone-Boundary Gate Map — makes EVERY Pacing Gate impossible to walk around! */
+  const BIOME_GATE = { jungle: 'G3', osmosis: 'G4', reef: 'G5', magnetic: 'G6', prism: 'G7', echo: 'G7', crammer: 'G8' };
+  function zoneGateFor(c, r) {
+    const gOnTile = GATES.find(g => g.c === c && g.r === r);
+    if (gOnTile) return gOnTile;
+    const gid = BIOME_GATE[biomeAt(c, r)];
+    return gid ? GATES.find(g => g.id === gid) : null;
+  }
+  function hasWaterBetween(a, b) {
+    const nA = oddNb(a[0], a[1]), nB = new Set(oddNb(b[0], b[1]).map(([x, y]) => x + ',' + y));
+    return nA.some(([x, y]) => nB.has(x + ',' + y) && ['sea', 'lake', 'river'].includes(biomeAt(x, y)));
+  }
 
   /* ==================== INTERACTIVE 60×38 VIEWPORT RENDERER ==================== */
   function mount(containerEl, opts = {}) {
@@ -288,7 +307,7 @@ const BL_EXP = (() => {
             <button type="button" class="btn" id="expChainsBtn" style="padding:4px 9px;font-size:12.5px;background:#ede9fe;color:#4c1d95">⛓️ Chains &amp; 14 Notes</button>
             <button type="button" class="btn" id="expLabBtn" style="padding:4px 9px;font-size:12.5px;background:#fee2e2;color:#7f1d1d">🕳️ Act 3: First Lab</button>
             <button type="button" class="btn" id="expNoticeBtn" style="padding:4px 9px;font-size:12.5px;background:#fde047;color:#111">📋 Noticeboard (${board.week})</button>
-            <button type="button" class="btn" id="expFogBtn" style="padding:4px 9px;font-size:12.5px;background:#334155;color:#fff">🌫️ Fog: ON</button>
+            ${isDev ? '<button type="button" class="btn" id="expFogBtn" style="padding:4px 9px;font-size:12.5px;background:#334155;color:#fff">🌫️ Fog: ON</button>' : ''}
             ${isDev ? '<button type="button" class="btn" id="expDevBtn" style="padding:4px 9px;font-size:12px;background:#fef9c3;color:#111;border-style:dashed">🛠 +5 Moves / +100c</button>' : ''}
             ${opts.onBack ? '<button type="button" class="btn" id="expBackBtn" style="padding:4px 9px;font-size:12.5px">← Back to Cakeland</button>' : ''}
           </div>
@@ -342,20 +361,24 @@ const BL_EXP = (() => {
       if (typeof BL_SYS === 'undefined') return;
       const st = BL_SYS.load(), cur = unkey(st.at), b = biomeAt(c, r);
       const d = hexDist(cur, [c, r]);
-      // Allow 1-step adjacent walk, OR 2-step water-hop with Gerald the Space Hopper!
-      const canHop = d === 2 && st.steeds.includes('hopper') && isWalkableBiome(b, st);
+      // Space Hopper ONLY hops across 1 water tile (sea/lake/river), NEVER over impassable mountains!
+      const canHop = d === 2 && st.steeds.includes('hopper') && isWalkableBiome(b, st) && hasWaterBetween(cur, [c, r]);
       if (d !== 1 && !canHop) return;
       if (!isWalkableBiome(b, st)) {
         info.innerHTML = `<b>Blocked terrain (${b}):</b> Cannot walk here${b === 'cliff' ? ' without Sentient Pogo Stick!' : '.'}`;
         return;
       }
-      // Enforce Pacing Gates!
-      const gate = GATES.find(g => g.c === c && g.r === r);
+      // Enforce BOTH exact-hex AND zone-boundary Pacing Gates (impossible to walk around!)
+      let softWarn = '';
+      const gate = zoneGateFor(c, r);
       if (gate) {
         const gSt = BL_SYS.checkGate(gate.id, st);
-        if (!gSt.open && gate.type === 'hard') {
-          info.innerHTML = `<b>🔒 BLOCKED by ${gate.name}:</b> ${gSt.why}`;
-          return;
+        if (!gSt.open) {
+          if (gate.type === 'hard') {
+            info.innerHTML = `<b>🔒 BLOCKED by ${gate.name}:</b> ${gSt.why}`;
+            return;
+          }
+          softWarn = ' · ⚠️ Fizzing Alkali Mist (−2 HP! Get Periodic Rank 2 to immunise!)';
         }
       }
       if (!BL_SYS.spendMove()) {
@@ -366,23 +389,44 @@ const BL_EXP = (() => {
       st.at = nextKey;
       if (!st.visited.includes(nextKey)) st.visited.push(nextKey);
       BL_SYS.save(st);
-      info.innerHTML = `<b>Stepped to (${c},${r})</b> · Biome: <b>${b.toUpperCase()}</b> · Moves left: <b>${BL_SYS.getMoves()}</b>`;
+      info.innerHTML = `<b>${canHop ? '🟠 Hopped' : 'Stepped'} to (${c},${r})</b> · Biome: <b>${b.toUpperCase()}</b> · Moves left: <b>${BL_SYS.getMoves()}</b>${softWarn}`;
       draw();
-      // Auto-trigger POI if stepping directly onto one!
       const hit = POIS.find(p => p.c === c && p.r === r);
       if (hit) triggerPoi(hit);
     }
 
     function triggerPoi(p) {
       info.innerHTML = `<b>${p.ic} ${p.name}</b> — ${p.desc} <span style="color:#6b7280">(${p.c},${p.r})</span>`;
+      if (p.cove && typeof BL_SYS !== 'undefined') {
+        const res = BL_SYS.award({ coins: 60, sci: p.sci || 'phys', rep: 15, onceKey: 'cove:' + p.cove });
+        info.innerHTML = res.ok
+          ? `<b>📦 ${p.name} Looted!</b> +60 coins &amp; +15 Guild Rep${res.rankedUp || ''}!`
+          : `<b>📦 ${p.name}:</b> Already looted today — come back tomorrow for a fresh tide!`;
+        draw();
+        return;
+      }
+      if (p.spring && typeof BL_SYS !== 'undefined') {
+        const res = BL_SYS.award({ coins: 0, onceKey: 'valley_spring' });
+        if (res.ok) {
+          BL_SYS.addMoves(2);
+          info.innerHTML = `<b>🌿 Equilibrium Valley Spring!</b> You drink from the glowing Rivendell waterfall — <b>+2 Bonus Moves</b> restored!`;
+          draw();
+        } else {
+          info.innerHTML = `<b>🌿 Equilibrium Valley Spring:</b> Already refreshed at the spring today — enjoy the bioluminescent view!`;
+        }
+        return;
+      }
       if (!hubPanel) return;
-      if (p.firstlab && typeof BL_END !== 'undefined') BL_END.openFirstLab(hubPanel, draw);
+      if (p.hubTab && typeof BL_SYS !== 'undefined') {
+        hubPanel.hidden = false;
+        BL_SYS.renderHub(hubPanel, p.hubTab, draw, jumpZone);
+      } else if (p.firstlab && typeof BL_END !== 'undefined') BL_END.openFirstLab(hubPanel, draw);
       else if (p.boss && typeof BL_END !== 'undefined') BL_END.openBoss(p.boss, hubPanel, draw);
       else if (p.den && typeof BL_END !== 'undefined') BL_END.openDen(p.den, hubPanel, draw);
       else if (typeof BL_DUN !== 'undefined') {
         if (p.dun) BL_DUN.openDungeon(p.dun, hubPanel, () => draw());
-        else if (p.shop) BL_DUN.openShop(p.shop, hubPanel);
-        else if (p.odd) BL_DUN.openOddity(p.odd, hubPanel);
+        else if (p.shop) BL_DUN.openShop(p.shop, hubPanel, draw);
+        else if (p.odd) BL_DUN.openOddity(p.odd, hubPanel, draw);
       }
     }
 
@@ -400,7 +444,9 @@ const BL_EXP = (() => {
       for (let r = 0; r < CROWS; r++) {
         for (let c = 0; c < CCOLS; c++) {
           const b = biomeAt(c, r); if (b === 'sea') continue;
-          const [x, y] = hPos(c, r), seen = isVis(c, r), adj = hexDist(cur, [c, r]) === 1 && isWalkableBiome(b, st);
+          const [x, y] = hPos(c, r), seen = isVis(c, r), dCur = hexDist(cur, [c, r]);
+          const adj = dCur === 1 && isWalkableBiome(b, st);
+          const hop = !adj && dCur === 2 && st.steeds && st.steeds.includes('hopper') && isWalkableBiome(b, st) && hasWaterBetween(cur, [c, r]);
           const col = seen ? (pal[b] || '#7ec850') : '#1e293b';
           if (b !== 'river' && b !== 'lake' && b !== 'bog') {
             const c0 = hCorner(x, y, 0, HR + 0.4), c1 = hCorner(x, y, 1, HR + 0.4), c2 = hCorner(x, y, 2, HR + 0.4), c3 = hCorner(x, y, 3, HR + 0.4);
@@ -408,7 +454,7 @@ const BL_EXP = (() => {
             rims += `<polygon points="${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1]+lift).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1]+lift).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1]+lift).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1]+lift).toFixed(1)}" fill="${shadeHex(col, -0.28)}" stroke="#1b1b1f" stroke-width="0.6"/>`;
           }
           const jit = seen ? (hash(c, r, 7) - 0.5) * (b === 'crammer' || b === 'lake' ? 0.02 : 0.08) : 0;
-          land += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.4)}" fill="${shadeHex(col, jit)}" stroke="${adj ? '#facc15' : '#1b1b1f44'}" stroke-width="${adj ? '2.4' : '0.8'}" style="${adj ? 'cursor:pointer' : ''}"/>`;
+          land += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.4)}" fill="${shadeHex(col, jit)}" stroke="${adj ? '#facc15' : hop ? '#fb923c' : '#1b1b1f44'}" stroke-width="${adj || hop ? '2.4' : '0.8'}" style="${adj || hop ? 'cursor:pointer' : ''}"/>`;
           if (seen && b === 'mtn') {
             land += `<polygon points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-11).toFixed(1)},${(y+7).toFixed(1)} ${(x+11).toFixed(1)},${(y+7).toFixed(1)}" fill="#475569" stroke="#1b1b1f" stroke-width="1.2"/><polygon points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-4.5).toFixed(1)},${(y-5).toFixed(1)} ${(x+4.5).toFixed(1)},${(y-5).toFixed(1)}" fill="#f8fafc"/>`;
           } else if (seen && b === 'bridge') {
@@ -464,13 +510,22 @@ const BL_EXP = (() => {
       svg.innerHTML = sea + rims + land + roads + markers + labels;
 
       svg.querySelectorAll('[data-hex]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
         const [hc, hr] = el.dataset.hex.split(',').map(Number);
         stepTo(hc, hr);
       });
       svg.querySelectorAll('[data-poi]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
         const p = POIS[+el.dataset.poi]; if (!p) return;
-        if (!fogOn || hexDist(cur, [p.c, p.r]) <= 2) triggerPoi(p);
-        else info.innerHTML = `<b>${p.ic} ${p.name}</b> — Walk closer (or fly via Pigeon Post / toggle Fog) to enter!`;
+        const g = zoneGateFor(p.c, p.r);
+        if ((!isDev || fogOn) && g && g.type === 'hard' && typeof BL_SYS !== 'undefined' && !BL_SYS.checkGate(g.id, st).open) {
+          info.innerHTML = `<b>🔒 ${p.name} is behind ${g.name}:</b> ${BL_SYS.checkGate(g.id, st).why}`;
+          return;
+        }
+        const needStand = !!(p.cove || p.spring);
+        const maxDist = needStand ? 0 : 1;
+        if ((isDev && !fogOn) || hexDist(cur, [p.c, p.r]) <= maxDist) triggerPoi(p);
+        else info.innerHTML = `<b>${p.ic} ${p.name}</b> — ${needStand ? 'Step onto this hex' : 'Walk right up next to it (distance ≤ 1)'} to interact!`;
       });
       svg.querySelectorAll('[data-gate]').forEach(el => el.onclick = () => {
         const g = GATES[+el.dataset.gate]; if (!g) return;
@@ -522,7 +577,13 @@ const BL_EXP = (() => {
     const jumpZone = zid => {
       const z = ZONES.find(x => x.id === zid); if (!z) return;
       if (typeof BL_SYS !== 'undefined') {
-        const s = BL_SYS.load(), k = z.c + ',' + z.r;
+        const s = BL_SYS.load();
+        const g = zoneGateFor(z.c, z.r);
+        if (g && g.type === 'hard' && !BL_SYS.checkGate(g.id, s).open) {
+          info.innerHTML = `<b>🔒 Barnaby cannot fly to ${z.name} yet:</b> ${BL_SYS.checkGate(g.id, s).why}`;
+          return;
+        }
+        const k = z.c + ',' + z.r;
         s.at = k; if (!s.visited.includes(k)) s.visited.push(k);
         BL_SYS.save(s); draw();
       }
@@ -538,7 +599,7 @@ const BL_EXP = (() => {
     };
     const devBtn = containerEl.querySelector('#expDevBtn');
     if (devBtn && typeof BL_SYS !== 'undefined') devBtn.onclick = () => {
-      const s = BL_SYS.load(); s.moves = (s.moves || 0) + 5; BL_SYS.save(s);
+      BL_SYS.addMoves(5);
       BL_SYS.award({ coins: 100 });
       draw();
       info.innerHTML = `<b>🛠 Staging Test Boost:</b> +5 moves &amp; +100 coins added!`;
@@ -564,11 +625,15 @@ const BL_EXP = (() => {
     const backBtn = containerEl.querySelector('#expBackBtn');
     if (backBtn && opts.onBack) backBtn.onclick = opts.onBack;
 
-    let down = false, sx = 0, sy = 0, sl = 0, st = 0;
-    const onMove = e => { if (!down) return; vp.scrollLeft = sl - (e.clientX - sx); vp.scrollTop = st - (e.clientY - sy); };
-    const onUp = () => { down = false; };
+    let down = false, didDrag = false, sx = 0, sy = 0, sl = 0, st = 0;
+    const onMove = e => {
+      if (!down) return;
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > 5) didDrag = true;
+      vp.scrollLeft = sl - (e.clientX - sx); vp.scrollTop = st - (e.clientY - sy);
+    };
+    const onUp = () => { down = false; setTimeout(() => { didDrag = false; }, 0); };
     if (containerEl._expCleanup) containerEl._expCleanup();
-    vp.addEventListener('mousedown', e => { if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone]')) return; down = true; sx = e.clientX; sy = e.clientY; sl = vp.scrollLeft; st = vp.scrollTop; });
+    vp.addEventListener('mousedown', e => { if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone]')) return; down = true; didDrag = false; sx = e.clientX; sy = e.clientY; sl = vp.scrollLeft; st = vp.scrollTop; });
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
     containerEl._expCleanup = () => { window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp); };
@@ -581,5 +646,5 @@ const BL_EXP = (() => {
     }
   }
 
-  return { CCOLS, CROWS, ZONES, GATES, UNDERWORLD_LINKS, POIS, ROAMERS, biomeAt, dailyWeather, weeklyBounties, roamingPos, mount };
+  return { CCOLS, CROWS, ZONES, GATES, UNDERWORLD_LINKS, POIS, ROAMERS, BIOME_GATE, zoneGateFor, hasWaterBetween, biomeAt, dailyWeather, weeklyBounties, roamingPos, mount };
 })();

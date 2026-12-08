@@ -293,7 +293,7 @@ const BL_DUN = (() => {
     draw();
   }
 
-  function openShop(id, panelEl) {
+  function openShop(id, panelEl, onUpdate) {
     const sh = SHOPS[id]; if (!sh || !panelEl) return;
     panelEl.hidden = false;
     panelEl.innerHTML = `<div style="background:#fffdf5;color:#111;border-bottom:2px solid #111;padding:11px 14px">
@@ -320,10 +320,11 @@ const BL_DUN = (() => {
       }
       out.style.color = '#15803d';
       out.textContent = `✓ Bought ${it.name} for ${it.cost}c! (${it.desc})`;
+      if (onUpdate) onUpdate();
     });
   }
 
-  function openOddity(id, panelEl) {
+  function openOddity(id, panelEl, onUpdate) {
     const o = ODDITIES[id]; if (!o || !panelEl) return;
     panelEl.hidden = false;
     panelEl.innerHTML = `<div style="background:#fefce8;color:#111;border-bottom:2px solid #111;padding:11px 14px">
@@ -344,6 +345,7 @@ const BL_DUN = (() => {
         note = aw.ok ? ' (+10c added!)' : ' (Already claimed today!)';
       }
       out.textContent = '★ ' + o.opts[+b.dataset.od].out + note;
+      if (onUpdate) onUpdate();
     });
   }
 

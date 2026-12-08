@@ -83,11 +83,16 @@ const BL_END = (() => {
   };
 
   function load() {
+    if (typeof BL_SYS !== 'undefined' && BL_SYS.load) return BL_SYS.load();
     let s = { chains: { mailbag: 0, weights: 0, notes14: 0 }, bossesDefeated: [], firstLabStage: 0, dilemmas: {} };
     try { s = Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
     return s;
   }
-  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} return s; }
+  function save(s) {
+    if (typeof BL_SYS !== 'undefined' && BL_SYS.save) return BL_SYS.save(s);
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+    return s;
+  }
 
   function shuffleOpts(arr) {
     // In quiz/questions.js, q.o[0] is ALWAYS the correct answer — shuffle into { text, ok } pairs!

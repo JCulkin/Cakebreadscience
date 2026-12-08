@@ -1453,11 +1453,12 @@ setTimeout(() => {
 }, 8000);
 QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false); }); start(false);
 
-/* Phase 1 Act 2+ Continent Integration (Zero impact on live Act 1 / Chapter 2!) */
+/* Phase 1-4 Act 2+ Continent Integration (Zero impact on live Act 1 / Chapter 2!) */
 (() => {
   if (typeof BL_EXP === 'undefined') return;
   const qp = new URLSearchParams(location.search);
-  const wantExp = (IS_STAGING || IS_ADMIN()) && qp.get('exp') === '1';
+  const canOpen = IS_STAGING || IS_ADMIN() || (S && S.chapter >= 3);
+  const wantExp = canOpen && qp.get('exp') === '1';
   const wrap = $('expWrap'), liveWrap = $('liveMapWrap');
   function openExp() {
     if (!wrap || !liveWrap) return;
@@ -1467,6 +1468,14 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
     });
   }
   window.openExpContinent = openExp;
+  if (canOpen && liveWrap && !document.getElementById('expLaunchBanner')) {
+    const bar = document.createElement('div');
+    bar.id = 'expLaunchBanner';
+    bar.style.cssText = 'margin:0 0 8px;padding:7px 11px;background:#fef9c3;border:2px solid #111;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px';
+    bar.innerHTML = '<span><b>🗺️ Act 2+ Expanded Continent (60×38)</b> ready on staging / Chapter 3+</span><button type="button" class="btn gold" id="expLaunchBtn" style="padding:4px 10px;font-size:13px">Enter Expanded Continent →</button>';
+    liveWrap.parentNode.insertBefore(bar, liveWrap);
+    bar.querySelector('#expLaunchBtn').onclick = openExp;
+  }
   if (wantExp) openExp();
 })();
 </script>
