@@ -77,7 +77,10 @@ window.firebaseConfig = {
     if (typeof location === 'undefined') return false;
     if (/^(www\.)?cakebreadscience\.com$/i.test(location.hostname || '')) return false;
     if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname || '') || window.CBSSim) return true;
-    const u = window.firebase && firebase.auth && firebase.auth().currentUser;
+    let u = null;
+    try {
+      if (window.firebase && firebase.apps && firebase.apps.length && firebase.auth) u = firebase.auth().currentUser;
+    } catch (e) {}
     const em = u && u.email ? String(u.email).toLowerCase() : '';
     return !!(em && (ADMIN_SET.has(em) || (Array.isArray(window.ADMIN_EMAILS) && window.ADMIN_EMAILS.some(x => String(x).toLowerCase() === em))));
   }
