@@ -401,7 +401,9 @@ window.addEventListener('load', function(){
     }
   }
   document.addEventListener('keydown', function(e){
-    if (['ArrowLeft','ArrowRight',' ','Escape','[',']'].indexOf(e.key) !== -1) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target && e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (['ArrowLeft','ArrowRight',' ','Escape','[',']','n','N'].indexOf(e.key) !== -1) {
       e.preventDefault();
       parent.postMessage({ type: 'cmp-key', key: e.key }, '*');
     }
@@ -780,11 +782,15 @@ window.addEventListener('load', function(){
     else if (key === 'ArrowLeft') stepSlide(-1);
     else if (key === '[') stepPptx(-1);
     else if (key === ']') stepPptx(1);
+    else if (key === 'n' || key === 'N') {
+      const p = document.getElementById('afterTNotePill');
+      if (p && p.style.display !== 'none') p.click();
+    }
     else if (key === 'Escape') closeCompare();
   }
   document.addEventListener('keydown', e => {
-    if ((!activeLesson && !allMode) || e.target.closest('input,textarea,select')) return;
-    if (['ArrowLeft', 'ArrowRight', ' ', 'Escape', '[', ']'].includes(e.key)) { e.preventDefault(); handleKey(e.key); }
+    if ((!activeLesson && !allMode) || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select')) return;
+    if (['ArrowLeft', 'ArrowRight', ' ', 'Escape', '[', ']', 'n', 'N'].includes(e.key)) { e.preventDefault(); handleKey(e.key); }
   });
   window.addEventListener('message', e => {
     if (!e.data) return;
@@ -815,7 +821,7 @@ window.addEventListener('load', function(){
     }, { passive: true });
     split.addEventListener('click', e => {
       if (Date.now() - lastTouchNav < 450 || moved) { moved = false; return; }
-      if (e.target.closest('button,a,input,select,.phead')) return;
+      if (e.target.closest('button,a,input,select,.phead,details,summary,.tnote-bar')) return;
       const r = split.getBoundingClientRect();
       stepSlide((e.clientX - r.left) < r.width * 0.25 ? -1 : 1);
     });

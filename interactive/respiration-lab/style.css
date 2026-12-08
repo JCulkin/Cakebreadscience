@@ -106,9 +106,13 @@ html,body{
 
 .hidden{display:none!important}
 
+@media(max-width:780px){
+  .hud-top{padding-right:54px}
+  body .cbs-home-float.bottom{left:auto;right:10px;top:10px;bottom:auto}
+}
 @media(max-width:740px){
-  .hud-top{padding:10px 12px;gap:6px}
+  .hud-top{padding:10px 54px 10px 12px;gap:6px}
   .eq-pill{font-size:13.5px;padding:7px 10px}
-  .atom-key{left:8px;top:auto;bottom:112px;transform:none;flex-direction:row;padding:6px 9px;gap:10px}
-  .hud-bottom{bottom:10px;padding:9px 12px}
+  .atom-key{left:8px;top:auto;bottom:136px;transform:none;flex-direction:row;flex-wrap:wrap;max-width:calc(100% - 16px);padding:5px 9px;gap:4px 10px}
+  .hud-bottom{bottom:8px;padding:8px 11px;gap:7px}
 }

@@ -965,8 +965,9 @@ body.mode-all .step-foot{display:none}
 
 /* ---------- print: always print all steps cleanly ---------- */
 @media print{
-  .study-nav,.step-foot,.micro-check button,.dq-bar,.q-next-row,.score-bar .q-toggle,.cell-sw-nav,.cell-sw-nextbtn{display:none!important}
+  .study-nav,.step-foot,.micro-check .flip-rate,.dq-bar,.q-next-row,.score-bar .q-toggle,.cell-sw-nav,.cell-sw-nextbtn{display:none!important}
   .q.q-locked{display:block!important}
-  body.mode-steps .wrap > section.step{display:block!important;box-shadow:none;page-break-inside:avoid}
+  body.mode-steps .wrap > section.step{display:block;box-shadow:none}
+  body.hide-da .wrap > section.step.da-only{display:none!important}
   body{background:#fff}
 }

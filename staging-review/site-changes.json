@@ -95,7 +95,7 @@
     {
       "id": "how-to-use-page",
       "category": "other",
-      "status": "approved",
+      "status": "checked",
       "date": "2026-11-27",
       "title": "Student Guide Page (/how-to-use/)",
       "summary": "Standalone student-facing guide explaining how each part of the site works, how spec points turn green, revision mode switching, and page tour replays.",

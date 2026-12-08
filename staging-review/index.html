@@ -279,8 +279,9 @@ body.sg-viewing #sgModal{display:flex}
   const guidesChecked = ALL_LESSONS.filter(l => l.split && l.studentStatus === 'checked');
   const printablesToReview = SHEETS.filter(s => s.underReview || !s.checked);
   const printablesChecked = SHEETS.filter(s => !s.underReview && s.checked);
-  const otherToReview = OTHER_ITEMS.filter(x => x.status !== 'checked');
-  const otherChecked = OTHER_ITEMS.filter(x => x.status === 'checked');
+  const isOtherChecked = x => x.status === 'checked' || x.status === 'approved';
+  const otherToReview = OTHER_ITEMS.filter(x => !isOtherChecked(x));
+  const otherChecked = OTHER_ITEMS.filter(isOtherChecked);
   const catPendingStandalone = CAT
     ? (CAT.standalone || []).filter(x => x.status === 'staging' || x.status === 'retire-candidate').length
     : 0;
@@ -871,7 +872,7 @@ body.sg-viewing #sgModal{display:flex}
             <h3>${esc(x.title)}</h3>
             <p style="margin-top:4px;font-size:14.5px;color:#333;line-height:1.45">${esc(x.summary)}</p>
             <div class="pills">
-              <span class="pill ${x.status === 'checked' ? 'chk' : 'rev'}">${x.status === 'checked' ? '✓ Checked' : 'Needs review'}</span>
+              <span class="pill ${isOtherChecked(x) ? 'chk' : 'rev'}">${isOtherChecked(x) ? '✓ Checked' : 'Needs review'}</span>
               <span class="pill tier">One-off page</span>
               ${x.date ? `<span class="pill base">${esc(x.date)}</span>` : ''}
             </div>
@@ -931,7 +932,11 @@ body.sg-viewing #sgModal{display:flex}
         savePrMarks();
         if (activeFilter !== 'good' && cardEl) {
           cardEl.classList.add('dismissing');
-          setTimeout(() => { cardEl.remove(); renderPrFiltersAndToolbar(); }, 180);
+          setTimeout(() => {
+            cardEl.remove();
+            if (!document.querySelector('#content .card')) renderPrintables();
+            else renderPrFiltersAndToolbar();
+          }, 180);
         } else {
           renderPrintables();
         }
@@ -985,7 +990,11 @@ body.sg-viewing #sgModal{display:flex}
       saveFcMarks();
       if (activeFilter !== 'good' && cardEl) {
         cardEl.classList.add('dismissing');
-        setTimeout(() => { cardEl.remove(); renderFcFiltersAndToolbar(); }, 180);
+        setTimeout(() => {
+          cardEl.remove();
+          if (!document.querySelector('#content .fc-card')) renderFlashcards();
+          else renderFcFiltersAndToolbar();
+        }, 180);
       } else {
         renderFlashcards();
       }
@@ -1046,7 +1055,7 @@ body.sg-viewing #sgModal{display:flex}
   });
   window.addEventListener('focus', () => {
     loadPrMarks(); updatePrTabCount();
-    if (activeTab === 'printables' && !document.activeElement.closest('textarea')) renderPrintables();
+    if (activeTab === 'printables' && !(document.activeElement && document.activeElement.closest('textarea'))) renderPrintables();
   });
 
   let sgCur = null;

@@ -707,8 +707,11 @@ body {
 /* Equation / fraction & idea-unit helpers for card markup */
 .fc-eq {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 4px 6px;
+  max-width: 100%;
   margin: 10px 0;
   padding: 6px 14px;
   background: #faf8f2;
