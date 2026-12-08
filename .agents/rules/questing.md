@@ -60,7 +60,7 @@ description: Breadventure Land (breadventure/) — the revision game, its engine
   L5 dungeons · L6 shield, helping · L7 fog, the Abandoned Mine → the Underworld. Common/Uncommon non-hat single-hand items, boss drops and Main Character items (the 3 weekly legendaries) have no level limit. Nothing owned is ever taken away.
 - Level from XP: **Levels 1–5 uncapped** (early momentum); **Level 6+** graduated spec-point cap (`3` pts for Lv 6, `7` for Lv 7, then `+5`/level on Double Award; `2 / 5 / +4` on Single Award). Stats: Strength (Physics), Health (Biology), Magic (Chemistry) + per level + gear.
   Science affinity: Biology/Chemistry specialists hit matching-science monsters and bosses as hard as Strength; Magic also boosts Patch Up (+1 per 5 Magic) and overnight mana regen (+1 + floor(mag/10) a night).
-- Items (94): `slot` head/top/bottom/shoes/hand, `side`, `two` (two-handed), `r` rarity (**Common · Uncommon · Rare · Lowkey Iconic · Mythic**;
+- Items (`ADV.ITEMS`): `slot` head/top/bottom/shoes/hand, `side`, `two` (two-handed), `r` rarity (**Common · Uncommon · Rare · Lowkey Iconic · Mythic**;
   weekly science items are **Main Character** items), `lv`, `s` science, `str/hp/mag`, `fx` ability, `from`, `d` joke, `dark` (cursed chests).
   A science set (≥ 4 slots from one science; remaining slots can hold anything) = +15% and a coloured glow.
 - `ADV.S` = this browser's copy of the map state, owned by one account (`S.owner`; shared school computers reset it).
