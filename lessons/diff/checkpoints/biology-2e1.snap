@@ -1,0 +1,784 @@
+<!-- checkpoint-round: 2 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Biology 2e1 · Nutrition in plants · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.ps .nu-photo{width:100%;height:100%;object-fit:cover;border:0;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:block}
+.ps .nu-photo.contain{object-fit:contain;background:#fff;padding:10px}
+.ps .nu-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;flex:1;min-height:0;align-items:stretch}
+.ps .nu-card{background:#fff;border:4px solid #111;border-top:12px solid var(--nc,#2e7d32);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.ps .nu-ch{font:900 36px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--nc,#2e7d32)}
+.ps .nu-cb{font:600 32px/1.24 'Barlow',Arial,sans-serif;color:#111;display:flex;flex-direction:column;gap:10px}
+.ps .nu-cap{font:700 28px/1.18 'Barlow',Arial,sans-serif;color:#334155;text-align:center}
+.ps .nu-part{display:flex;flex-direction:column;gap:5px;padding-top:10px;border-top:2px solid #e2e8f0}
+.ps .nu-part:first-child{padding-top:0;border-top:0}
+.ps .nu-tag{display:inline-block;align-self:flex-start;font:900 28px/1 'Barlow Condensed',Arial Narrow,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:5px 14px;border-radius:8px;color:#fff;background:var(--tg,#15803d)}
+.ps .peri-ctrl{display:flex;align-items:center;gap:18px;margin-top:10px;padding:10px 18px;background:#fff;border:3px solid #111;border-radius:14px}
+.ps .peri-btn{font:900 28px/1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;padding:10px 22px;border-radius:10px;border:3px solid #111;background:#2e7d32;color:#fff;cursor:pointer;letter-spacing:.04em}
+.ps .peri-btn:hover{filter:brightness(1.08)}
+.ps .peri-rng{flex:1;accent-color:#c8001e;height:12px;cursor:pointer}
+.ps .peri-lbl{font:800 28px/1.1 'Barlow',Arial,sans-serif;color:#111;min-width:210px;text-align:right}
+.ps .cmp.nu-tbl th,.ps .cmp.nu-tbl td{font-size:32px;line-height:1.22;padding:11px 16px}
+.ps .cmp.nu-tbl thead th{font-size:32px;padding:11px 16px}
+.ps .pdb-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.ps .pdb-chip{display:flex;align-items:center;gap:14px;padding:8px 14px;border-left:8px solid var(--pc,#2e7d32)}
+.ps .pdb-chip img{width:84px;height:84px;object-fit:contain;flex:none}
+.ps [data-comp="cell"]{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.ps [data-comp="cell"] > svg{width:100%!important;height:auto!important;max-height:540px;display:block}
+.ps .eba-ref-box{overflow:visible!important}
+.ps .eba-ref-box svg{max-height:440px!important;width:auto!important;max-width:100%!important}
+.ps .eba-wrap.med .eba-side.eba-ref-dg,.ps .eba-wrap.dense .eba-side.eba-ref-dg{flex:0 0 430px!important}
+.ps .eba-wrap{gap:6px!important}
+.ps .eba-main{gap:5px!important}
+.ps .eba-qbar{padding-bottom:5px!important}
+.ps .eba-kicker{margin:0!important}
+.ps .eba-spine{justify-content:flex-start!important}
+.ps .eba-spine.chain{gap:0!important}
+.ps .eba-step{padding:1px 0!important}
+.ps .eba-wrap.med .eba-txt{font-size:32px!important;line-height:1.15!important}
+.ps .eba-conn{height:18px!important;margin:0!important;padding:0 0 0 18px!important;line-height:1!important}
+.ps .eba-trap{padding:5px 14px!important;margin-top:2px!important}
+.ps .ebq-wrap:has(.ebq-ptbl){gap:24px!important;align-items:center!important}
+.ps .ebq-wrap:has(.ebq-ptbl) .ebq-text{flex:1.45!important;justify-content:center!important;gap:8px!important;padding:0 0 0 20px!important}
+.ps .ebq-wrap:has(.ebq-ptbl) .ebq-vis{flex:.88!important}
+.ps .ebq-wrap:has(.ebq-ptbl) .ebq-stim{font-size:32px!important;line-height:1.16!important;margin:0!important}
+.ps .ebq-wrap:has(.ebq-ptbl) .ebq-qs{gap:6px!important}
+.ps .ebq-wrap:has(.ebq-ptbl) .ebq-part{font-size:32px!important;line-height:1.16!important}
+.ps .ebq-wrap:has(.ebq-ptbl) .ebq-ptbl{margin-top:6px!important}
+.ps .ebq-wrap:has(.ebq-ptbl) .eb-slide-tbl th,.ps .ebq-wrap:has(.ebq-ptbl) .eb-slide-tbl td{padding:5px 12px!important;font-size:32px!important;line-height:1.13!important}
+</style>
+</head>
+<body class="subj-biology" data-status="draft" data-updated="2026-12-08" data-topic="biology/2e1" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Biology · 2 Structures and functions in living organisms · Class Slides</div>
+  <h1>2e1 <span>Nutrition in plants</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Class Slides</h2>
+    <p>1600×900 interactive presentation for the board (spec 2.18–2.23: Plant Nutrition &amp; Photosynthesis). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <div class="l-acts">
+      <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
+      <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
+      <a class="l-btn" href="index.html">📖 Open Revision Notes</a>
+    </div>
+    <div class="l-meta">Shortcuts while presenting: <b>→ / Space / Click</b> next reveal · <b>Shift+→</b> next slide (all revealed) · <b>G</b> slide overview · <b>B</b> blank screen · <b>F</b> full screen · <b>Esc</b> exit.</div>
+  </div>
+</main>
+
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="2" data-why="Photosynthesis uses green chlorophyll inside chloroplasts to transfer light energy into chemical energy stored in glucose: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂."><p>Which balanced symbol equation represents <b>photosynthesis</b>?</p><ol><li>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O</li><li>CO<sub>2</sub> + H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + O<sub>2</sub></li><li>6CO<sub>2</sub> + 6H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub></li><li>6CO<sub>2</sub> + 6O<sub>2</sub> → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6H<sub>2</sub>O</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Above ~45 °C, the enzymes controlling photosynthesis denature: their active sites permanently change shape so substrates can no longer bind."><p>Why does the rate of photosynthesis fall rapidly to zero above <b>45 °C</b>?</p><ol><li>The chloroplasts melt and evaporate</li><li>Photosynthesis enzymes denature as their active sites change shape</li><li>Stomata permanently dissolve in the heat</li><li>Light waves move more slowly in hot air</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Palisade mesophyll cells are tall, tightly packed near the upper surface, and crammed with chloroplasts to absorb maximum sunlight."><p>Which leaf layer contains tall, tightly packed cells packed with the most <b>chloroplasts</b>?</p><ol><li>Palisade mesophyll</li><li>Upper epidermis</li><li>Waxy cuticle</li><li>Lower epidermis</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Hot ethanol dissolves green chlorophyll out of the leaf so the iodine colour change is easy to read, and a hot water bath (flame OFF) prevents flammable ethanol catching fire."><p>When testing a leaf for starch, why is the boiled leaf heated in <b>ethanol inside a hot water bath</b>?</p><ol><li>To convert glucose into starch before adding Biuret reagent</li><li>To kill bacteria on the leaf using a roaring Bunsen flame</li><li>To remove green chlorophyll safely without igniting flammable ethanol</li><li>To turn starch blue-black without needing iodine solution</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="Magnesium ions (Mg²⁺) are needed to make green chlorophyll (deficiency = yellow chlorosis), whereas nitrate ions (NO₃⁻) are needed to make amino acids and proteins for growth."><p>What are <b>magnesium ions (Mg<sup>2+</sup>)</b> and <b>nitrate ions (NO<sub>3</sub><sup>−</sup>)</b> needed for in plants?</p><ol><li>Mg<sup>2+</sup> = amino acids; NO<sub>3</sub><sup>−</sup> = chlorophyll</li><li>Mg<sup>2+</sup> = chlorophyll; NO<sub>3</sub><sup>−</sup> = amino acids and proteins</li><li>Mg<sup>2+</sup> = cellulose cell walls; NO<sub>3</sub><sup>−</sup> = waxy cuticle</li><li>Mg<sup>2+</sup> = osmosis; NO<sub>3</sub><sup>−</sup> = starch only</li></ol></div>
+</div>
+
+<div id="deck-src">
+  <!-- S1: HERO TITLE SLIDE (Plants S3 & Humans S4) -->
+  <section class="ps tslide">
+    <img class="tbg" src="img/nu-hero-leaf.webp" alt="Sunlit green leaf venation close-up showing veins supplying water to photosynthesising mesophyll cells" style="object-position:center;object-fit:cover">
+    <div class="tbox" style="top:54px;left:58px;transform:none">
+      <div class="tkick">IGCSE Biology · Topic 2e1 · Spec 2.18–2.23</div>
+      <h1><span class="em">Nutrition</span><br>in Plants</h1>
+    </div>
+  </section>
+
+  <!-- S2: PHOTOSYNTHESIS — LIGHT TO CHEMICAL ENERGY (B2.18; Plants S5–6) -->
+  <section class="ps" data-nomatch>
+    <h2>Photosynthesis: <span class="em">light</span> to chemical energy</h2>
+    <div class="row" style="gap:38px;align-items:center">
+      <div class="fig" style="flex:.92;min-height:0">
+        <div data-comp="cell" data-type="plant" data-labels="chloro,wall,vacuole,nucleus" data-seed="11" data-zoom="1.25"></div>
+      </div>
+      <div class="pt-stack" style="flex:1.08;gap:22px">
+        <div class="pt-item" style="--pc:#2e7d32">
+          <div class="pt-h">Inside <span class="em">chloroplasts</span> (<span class="nt">2.18</span>)</div>
+          <div class="pt-b">Chloroplasts contain the green pigment <b>chlorophyll</b>, which absorbs <b>light energy</b> from the Sun.</div>
+        </div>
+        <div class="pt-item" style="--pc:#c0611b" data-s="1">
+          <div class="pt-h">Endothermic energy conversion</div>
+          <div class="pt-b">Transfers <b>light energy → chemical energy</b> stored inside <b>glucose</b> molecules, built from <b>CO<sub>2</sub></b> and <b>water</b>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="2">
+          <div class="pt-h">Watch out: plants don’t eat soil!</div>
+          <div class="pt-b">Plants build their biomass from <b>air (CO<sub>2</sub>) and water</b> — soil only supplies water and mineral ions.</div>
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>BEST / Taber misconception — “Plants get food from soil” (B2.18)</h4>
+      <p>Many students picture roots sucking “food” out of compost. Remind them of Jan Baptista van Helmont’s willow-tree experiment: almost all the dry mass of a giant oak tree comes from carbon atoms fixed from <b>carbon dioxide gas in the air</b> plus hydrogen from water!</p>
+    </aside>
+  </section>
+
+  <!-- S3: WORD & BALANCED SYMBOL EQUATION (B2.19; Plants S6–7) -->
+  <section class="ps" data-nomatch>
+    <h2>Equations for <span class="em">photosynthesis</span></h2>
+    <div class="eq-card learn" style="margin:0 0 18px;padding:20px 28px">
+      <div class="eq-words" style="font-size:40px">
+        <span style="color:#475569">carbon dioxide</span> + <span style="color:#0284c7">water</span>
+        <span class="eq-stack" style="font-size:28px;margin:0 14px"><span style="color:#ca8a04">light energy</span><span style="border-top:4px solid #111;display:block;width:100%"></span></span>
+        <span>→</span>
+        <span style="color:#c0611b">glucose</span> + <span style="color:#0f766e">oxygen</span>
+      </div>
+    </div>
+    <div data-s="1" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:18px;padding:6px 12px">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+        <img src="/lessons/assets/molecules/svg/co2.svg" alt="CO2 molecule" style="width:100%;max-height:175px;object-fit:contain">
+        <div style="font:900 44px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#334155"><span style="color:#15803d">6</span>CO<sub>2</sub></div>
+        <div class="nu-cap">from air</div>
+      </div>
+      <div style="font:900 64px/1 'Barlow Condensed',sans-serif;color:#111;padding-bottom:46px">+</div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+        <img src="/lessons/assets/molecules/svg/h2o.svg" alt="H2O molecule" style="width:100%;max-height:175px;object-fit:contain">
+        <div style="font:900 44px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#0284c7"><span style="color:#15803d">6</span>H<sub>2</sub>O</div>
+        <div class="nu-cap">from soil</div>
+      </div>
+      <div style="font:900 68px/1 'Barlow Condensed',sans-serif;color:#15803d;padding-bottom:46px">→</div>
+      <div style="flex:1.15;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+        <img src="/lessons/assets/molecules/svg/glucose.svg" alt="Glucose C6H12O6 ring" style="width:100%;max-height:185px;object-fit:contain">
+        <div style="font:900 44px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#c0611b">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></div>
+        <div class="nu-cap">glucose</div>
+      </div>
+      <div style="font:900 64px/1 'Barlow Condensed',sans-serif;color:#111;padding-bottom:46px">+</div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+        <img src="/lessons/assets/molecules/svg/o2.svg" alt="O2 molecule" style="width:100%;max-height:175px;object-fit:contain">
+        <div style="font:900 44px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#0f766e"><span style="color:#15803d">6</span>O<sub>2</sub></div>
+        <div class="nu-cap">oxygen gas</div>
+      </div>
+    </div>
+    <div class="rule-strip" data-s="2" style="margin-top:8px;font-size:31px">💡 <b>6 – 6 – 6 trick:</b> put a <b>6</b> in front of every small molecule except glucose (<b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></b>) — it is aerobic respiration backwards!</div>
+  </section>
+
+  <!-- S4: FIVE WAYS PLANTS USE GLUCOSE (B2.18; Plants S8) -->
+  <section class="ps" data-nomatch>
+    <h2>How plants use <span class="em">glucose</span></h2>
+    <div class="row" style="gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:.64;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:0">
+        <img src="/lessons/assets/molecules/svg/glucose.svg" alt="Glucose C6H12O6 ring molecule" style="width:100%;max-height:240px;object-fit:contain">
+        <div style="font:900 44px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#15803d;text-transform:uppercase;text-align:center">Glucose (<span class="nt">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span>)</div>
+        <img class="nu-photo" src="img/nu-produce-spread.webp" alt="Fresh plant produce storing starch, sucrose, cellulose and oils" style="max-height:245px">
+      </div>
+      <div style="flex:1.36;display:flex;flex-direction:column;gap:16px;justify-content:center">
+        <div style="display:flex;align-items:center;gap:22px;padding:15px 24px;background:#fff;border:3.5px solid #111;border-left:14px solid #c8001e;border-radius:14px">
+          <span style="font:900 46px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#c8001e;min-width:34px;text-align:center">1</span>
+          <div style="font:600 32px/1.2 'Barlow',Arial,sans-serif;color:#111"><b style="color:#c8001e">Respiration</b> — releases <b>energy</b> immediately for cells.</div>
+        </div>
+        <div data-s="1" style="display:flex;align-items:center;gap:22px;padding:15px 24px;background:#fff;border:3.5px solid #111;border-left:14px solid #1d4ed8;border-radius:14px">
+          <span style="font:900 46px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#1d4ed8;min-width:34px;text-align:center">2</span>
+          <div style="font:600 32px/1.2 'Barlow',Arial,sans-serif;color:#111"><b style="color:#1d4ed8">Stored as starch</b> — <b>insoluble</b> store in leaves, seeds &amp; tubers.</div>
+        </div>
+        <div data-s="2" style="display:flex;align-items:center;gap:22px;padding:15px 24px;background:#fff;border:3.5px solid #111;border-left:14px solid #15803d;border-radius:14px">
+          <span style="font:900 46px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#15803d;min-width:34px;text-align:center">3</span>
+          <div style="font:600 32px/1.2 'Barlow',Arial,sans-serif;color:#111"><b style="color:#15803d">Cellulose</b> — builds strong plant <b>cell walls</b>.</div>
+        </div>
+        <div data-s="3" style="display:flex;align-items:center;gap:22px;padding:15px 24px;background:#fff;border:3.5px solid #111;border-left:14px solid #d97706;border-radius:14px">
+          <span style="font:900 46px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#d97706;min-width:34px;text-align:center">4</span>
+          <div style="font:600 32px/1.2 'Barlow',Arial,sans-serif;color:#111"><b style="color:#d97706">Sucrose &amp; lipids</b> — moved in <b>phloem</b>; stored in fruits &amp; seeds.</div>
+        </div>
+        <div data-s="4" style="display:flex;align-items:center;gap:22px;padding:15px 24px;background:#fff;border:3.5px solid #111;border-left:14px solid #7c3aed;border-radius:14px">
+          <span style="font:900 46px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#7c3aed;min-width:34px;text-align:center">5</span>
+          <div style="font:600 32px/1.2 'Barlow',Arial,sans-serif;color:#111"><b style="color:#7c3aed">Amino acids → Proteins</b> — combined with soil <b>nitrates (NO<sub>3</sub><sup>−</sup>)</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: STRUCTURE OF A LEAF CROSS-SECTION (B2.21; Plants S9–10) -->
+  <section class="ps" data-nomatch>
+    <h2>Structure of a <span class="em">leaf</span> (<span class="nt">2.21</span>)</h2>
+    <div class="fig" style="flex:1;min-height:0">
+      <svg viewBox="0 0 1500 690" style="width:100%;height:100%;display:block" role="img" aria-label="Labelled transverse cross-section of a dicotyledonous leaf showing waxy cuticle, upper epidermis, palisade mesophyll, spongy mesophyll with air spaces, vascular bundle xylem and phloem, lower epidermis, guard cells and stoma" font-family="Barlow,Arial,sans-serif">
+        <!-- Sunlight rays entering top -->
+        <g stroke="#eab308" stroke-width="6" fill="#eab308">
+          <line x1="540" y1="14" x2="540" y2="56"/><polygon points="540,68 530,50 550,50"/>
+          <line x1="740" y1="14" x2="740" y2="56"/><polygon points="740,68 730,50 750,50"/>
+          <line x1="940" y1="14" x2="940" y2="56"/><polygon points="940,68 930,50 950,50"/>
+        </g>
+        <text x="640" y="42" text-anchor="middle" font-size="27" font-weight="900" fill="#a16207">SUNLIGHT</text>
+
+        <!-- 1. Waxy cuticle (y=76..94, x=410..1070) -->
+        <rect x="410" y="76" width="660" height="18" rx="4" fill="#fef08a" stroke="#111" stroke-width="3"/>
+        <!-- 2. Upper epidermis (y=94..144) -->
+        <g fill="#f1f5f9" stroke="#111" stroke-width="3">
+          <rect x="410" y="94" width="110" height="50" rx="6"/><rect x="520" y="94" width="110" height="50" rx="6"/>
+          <rect x="630" y="94" width="110" height="50" rx="6"/><rect x="740" y="94" width="110" height="50" rx="6"/>
+          <rect x="850" y="94" width="110" height="50" rx="6"/><rect x="960" y="94" width="110" height="50" rx="6"/>
+        </g>
+        <!-- 3. Palisade mesophyll (y=144..314): tall column cells packed with green chloroplasts -->
+        <g>
+          <g fill="#dcfce7" stroke="#14532d" stroke-width="3.5">
+            <rect x="414" y="146" width="80" height="166" rx="14"/><rect x="496" y="146" width="80" height="166" rx="14"/>
+            <rect x="578" y="146" width="80" height="166" rx="14"/><rect x="660" y="146" width="80" height="166" rx="14"/>
+            <rect x="742" y="146" width="80" height="166" rx="14"/><rect x="824" y="146" width="80" height="166" rx="14"/>
+            <rect x="906" y="146" width="80" height="166" rx="14"/><rect x="988" y="146" width="80" height="166" rx="14"/>
+          </g>
+          <g fill="#bae6fd" stroke="#0369a1" stroke-width="2">
+            <rect x="434" y="176" width="40" height="106" rx="12"/><rect x="516" y="176" width="40" height="106" rx="12"/>
+            <rect x="598" y="176" width="40" height="106" rx="12"/><rect x="680" y="176" width="40" height="106" rx="12"/>
+            <rect x="762" y="176" width="40" height="106" rx="12"/><rect x="844" y="176" width="40" height="106" rx="12"/>
+            <rect x="926" y="176" width="40" height="106" rx="12"/><rect x="1008" y="176" width="40" height="106" rx="12"/>
+          </g>
+          <!-- Dense chloroplasts around edges of palisade cells -->
+          <g fill="#15803d">
+            <ellipse cx="425" cy="166" rx="7" ry="11"/><ellipse cx="425" cy="204" rx="7" ry="11"/><ellipse cx="425" cy="244" rx="7" ry="11"/><ellipse cx="425" cy="284" rx="7" ry="11"/>
+            <ellipse cx="483" cy="166" rx="7" ry="11"/><ellipse cx="483" cy="204" rx="7" ry="11"/><ellipse cx="483" cy="244" rx="7" ry="11"/><ellipse cx="483" cy="284" rx="7" ry="11"/>
+            <ellipse cx="507" cy="166" rx="7" ry="11"/><ellipse cx="507" cy="215" rx="7" ry="11"/><ellipse cx="507" cy="268" rx="7" ry="11"/><ellipse cx="565" cy="176" rx="7" ry="11"/><ellipse cx="565" cy="235" rx="7" ry="11"/><ellipse cx="565" cy="284" rx="7" ry="11"/>
+            <ellipse cx="589" cy="170" rx="7" ry="11"/><ellipse cx="589" cy="228" rx="7" ry="11"/><ellipse cx="589" cy="282" rx="7" ry="11"/><ellipse cx="647" cy="170" rx="7" ry="11"/><ellipse cx="647" cy="228" rx="7" ry="11"/><ellipse cx="647" cy="282" rx="7" ry="11"/>
+            <ellipse cx="671" cy="168" rx="7" ry="11"/><ellipse cx="671" cy="226" rx="7" ry="11"/><ellipse cx="671" cy="284" rx="7" ry="11"/><ellipse cx="729" cy="168" rx="7" ry="11"/><ellipse cx="729" cy="226" rx="7" ry="11"/><ellipse cx="729" cy="284" rx="7" ry="11"/>
+            <ellipse cx="753" cy="170" rx="7" ry="11"/><ellipse cx="753" cy="228" rx="7" ry="11"/><ellipse cx="753" cy="282" rx="7" ry="11"/><ellipse cx="811" cy="170" rx="7" ry="11"/><ellipse cx="811" cy="228" rx="7" ry="11"/><ellipse cx="811" cy="282" rx="7" ry="11"/>
+            <ellipse cx="835" cy="168" rx="7" ry="11"/><ellipse cx="835" cy="226" rx="7" ry="11"/><ellipse cx="835" cy="284" rx="7" ry="11"/><ellipse cx="893" cy="168" rx="7" ry="11"/><ellipse cx="893" cy="226" rx="7" ry="11"/><ellipse cx="893" cy="284" rx="7" ry="11"/>
+            <ellipse cx="917" cy="170" rx="7" ry="11"/><ellipse cx="917" cy="228" rx="7" ry="11"/><ellipse cx="917" cy="282" rx="7" ry="11"/><ellipse cx="975" cy="170" rx="7" ry="11"/><ellipse cx="975" cy="228" rx="7" ry="11"/><ellipse cx="975" cy="282" rx="7" ry="11"/>
+            <ellipse cx="999" cy="168" rx="7" ry="11"/><ellipse cx="999" cy="226" rx="7" ry="11"/><ellipse cx="999" cy="284" rx="7" ry="11"/><ellipse cx="1057" cy="168" rx="7" ry="11"/><ellipse cx="1057" cy="226" rx="7" ry="11"/><ellipse cx="1057" cy="284" rx="7" ry="11"/>
+          </g>
+        </g>
+
+        <!-- 4. Spongy mesophyll + large air spaces + vascular bundle (y=314..534) -->
+        <rect x="410" y="314" width="660" height="220" fill="#f8fafc"/>
+        <!-- Spongy cells loosely arranged leaving clear air cavity above stoma at x=610..690 -->
+        <g fill="#bbf7d0" stroke="#14532d" stroke-width="3.5">
+          <ellipse cx="468" cy="364" rx="46" ry="34"/><ellipse cx="566" cy="356" rx="42" ry="30"/>
+          <ellipse cx="458" cy="448" rx="44" ry="34"/><ellipse cx="548" cy="472" rx="40" ry="30"/>
+          <ellipse cx="732" cy="362" rx="44" ry="32"/><ellipse cx="754" cy="466" rx="44" ry="34"/>
+          <ellipse cx="1018" cy="366" rx="42" ry="32"/><ellipse cx="1012" cy="464" rx="44" ry="34"/>
+        </g>
+        <!-- Fewer chloroplasts in spongy cells -->
+        <g fill="#15803d">
+          <circle cx="448" cy="356" r="6"/><circle cx="486" cy="372" r="6"/><circle cx="556" cy="350" r="6"/>
+          <circle cx="446" cy="452" r="6"/><circle cx="548" cy="476" r="6"/><circle cx="724" cy="358" r="6"/>
+          <circle cx="758" cy="462" r="6"/><circle cx="1014" cy="364" r="6"/><circle cx="1008" cy="466" r="6"/>
+        </g>
+
+        <!-- Vascular bundle (vein) at x=885, y=424 -->
+        <circle cx="885" cy="424" r="76" fill="#fef3c7" stroke="#78350f" stroke-width="4.5"/>
+        <path d="M812,424 A73,73 0 0,1 958,424 Z" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="3"/>
+        <path d="M812,424 A73,73 0 0,0 958,424 Z" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+        <text x="885" y="394" text-anchor="middle" font-size="25" font-weight="900" fill="#1e3a8a">Xylem</text>
+        <text x="885" y="464" text-anchor="middle" font-size="25" font-weight="900" fill="#92400e">Phloem</text>
+
+        <!-- 5. Lower epidermis + guard cells + open stoma pore at x=650 (y=534..584) -->
+        <g fill="#f1f5f9" stroke="#111" stroke-width="3">
+          <rect x="410" y="534" width="95" height="50" rx="6"/><rect x="505" y="534" width="95" height="50" rx="6"/>
+          <rect x="700" y="534" width="123" height="50" rx="6"/><rect x="823" y="534" width="123" height="50" rx="6"/><rect x="946" y="534" width="124" height="50" rx="6"/>
+        </g>
+        <!-- Lower thin cuticle (split around stoma) -->
+        <rect x="410" y="584" width="190" height="10" fill="#fef08a" stroke="#111" stroke-width="2"/>
+        <rect x="700" y="584" width="370" height="10" fill="#fef08a" stroke="#111" stroke-width="2"/>
+        <!-- Guard cells flanking open stoma (x=600..634 and x=666..700; pore x=634..666) -->
+        <ellipse cx="617" cy="560" rx="17" ry="26" fill="#86efac" stroke="#14532d" stroke-width="3.5"/>
+        <ellipse cx="683" cy="560" rx="17" ry="26" fill="#86efac" stroke="#14532d" stroke-width="3.5"/>
+        <circle cx="617" cy="552" r="4.5" fill="#14532d"/><circle cx="683" cy="552" r="4.5" fill="#14532d"/>
+
+        <!-- CO2 IN & O2 / H2O OUT arrows through stoma -->
+        <path d="M640,664 V480" fill="none" stroke="#c8001e" stroke-width="6"/><polygon points="640,464 630,484 650,484" fill="#c8001e"/>
+        <text x="580" y="662" text-anchor="end" font-size="28" font-weight="900" fill="#c8001e">CO₂ diffuses IN</text>
+        <path d="M662,488 V660" fill="none" stroke="#0284c7" stroke-width="6"/><polygon points="662,676 652,656 672,656" fill="#0284c7"/>
+        <text x="720" y="662" text-anchor="start" font-size="28" font-weight="900" fill="#0284c7">O₂ &amp; H₂O vapour OUT</text>
+
+        <!-- LEFT LEADER LABELS (x=370, symmetric with right x=1110) -->
+        <g font-size="29" font-weight="800" fill="#111" text-anchor="end">
+          <line x1="378" y1="84" x2="410" y2="84" stroke="#111" stroke-width="3"/>
+          <text x="368" y="93">Waxy cuticle</text>
+
+          <line x1="378" y1="120" x2="410" y2="120" stroke="#111" stroke-width="3"/>
+          <text x="368" y="129">Upper epidermis</text>
+
+          <line x1="378" y1="228" x2="414" y2="228" stroke="#15803d" stroke-width="3.5"/>
+          <text x="368" y="224" fill="#15803d" font-weight="900">Palisade mesophyll</text>
+          <text x="368" y="256" font-size="24" font-weight="700" fill="#475569">(packed with chloroplasts)</text>
+
+          <line x1="378" y1="366" x2="422" y2="366" stroke="#15803d" stroke-width="3"/>
+          <text x="368" y="375">Spongy mesophyll</text>
+
+          <line x1="378" y1="454" x2="608" y2="454" stroke="#475569" stroke-width="3" stroke-dasharray="7 5"/>
+          <text x="368" y="463" fill="#334155">Air space (diffusion)</text>
+
+          <line x1="378" y1="560" x2="410" y2="560" stroke="#111" stroke-width="3"/>
+          <text x="368" y="569">Lower epidermis</text>
+        </g>
+
+        <!-- RIGHT LEADER LABELS (x=1132) -->
+        <g font-size="29" font-weight="800" fill="#111" text-anchor="start">
+          <line x1="1070" y1="228" x2="1120" y2="228" stroke="#15803d" stroke-width="3"/>
+          <text x="1130" y="237" fill="#15803d">Chloroplasts</text>
+
+          <line x1="961" y1="392" x2="1120" y2="362" stroke="#1e3a8a" stroke-width="3"/>
+          <text x="1130" y="358" fill="#1e3a8a" font-weight="900">Xylem (H₂O &amp; ions in)</text>
+
+          <line x1="961" y1="452" x2="1120" y2="442" stroke="#92400e" stroke-width="3"/>
+          <text x="1130" y="450" fill="#92400e" font-weight="900">Phloem (sucrose out)</text>
+
+          <line x1="700" y1="564" x2="1120" y2="564" stroke="#15803d" stroke-width="3"/>
+          <text x="1130" y="562" fill="#15803d" font-weight="900">Guard cells &amp; stoma</text>
+          <text x="1130" y="594" font-size="24" font-weight="700" fill="#475569">(open &amp; close pore)</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- S6: HOW THE LEAF IS ADAPTED FOR PHOTOSYNTHESIS (B2.21; Plants S10–11) -->
+  <section class="ps" data-nomatch>
+    <h2>Leaf <span class="em">adaptations</span> for photosynthesis</h2>
+    <div class="row" style="gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:.62;display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0">
+        <img class="nu-photo" src="img/nu-hero-leaf.webp" alt="Sunlit green leaf blade showing broad flat surface and branching veins" style="max-height:470px">
+        <div class="nu-cap">Broad, thin, sunlit &amp; veined for rapid gas exchange</div>
+      </div>
+      <div style="flex:1.38">
+        <table class="cmp nu-tbl" style="margin:0">
+          <thead>
+            <tr><th style="width:34%">Feature</th><th>How it helps photosynthesis</th></tr>
+          </thead>
+          <tbody>
+            <tr><th><b>Broad &amp; thin</b></th><td><b>Large surface area</b> for light + <b>short diffusion distance</b> for CO<sub>2</sub></td></tr>
+            <tr data-s="1"><th><b>Cuticle &amp; epidermis</b></th><td>Waterproof cuticle cuts water loss; <b>transparent</b> epidermis lets light through</td></tr>
+            <tr data-s="2"><th><b>Palisade layer</b></th><td>Packed with <b>chloroplasts</b> right at the top of the leaf</td></tr>
+            <tr data-s="3"><th><b>Spongy &amp; stomata</b></th><td><b>Air spaces</b> + <b>stomata</b> (guard cells) speed up CO<sub>2</sub> / O<sub>2</sub> diffusion</td></tr>
+            <tr data-s="4"><th><b>Veins (xylem / phloem)</b></th><td><b>Xylem</b> brings water; <b>phloem</b> carries sucrose away</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: THREE FACTORS AFFECTING PHOTOSYNTHESIS (B2.20; Original PPTX S12) -->
+  <section class="ps" data-nomatch>
+    <h2>Factors affecting <span class="em">photosynthesis</span></h2>
+    <div class="mid" style="margin-bottom:18px">The rate of photosynthesis relies on <b>three</b> main factors:</div>
+    <div style="display:flex;flex-direction:column;gap:24px;flex:1;justify-content:center;max-width:1120px;margin:0 auto;width:100%">
+      <div style="display:flex;align-items:center;gap:30px;padding:22px 32px;background:#fff;border:4px solid #111;border-left:16px solid #eab308;border-radius:18px">
+        <span style="font:900 84px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#ca8a04;min-width:64px;text-align:center">1</span>
+        <span style="font:900 62px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#111">Light intensity</span>
+      </div>
+      <div data-s="1" style="display:flex;align-items:center;gap:30px;padding:22px 32px;background:#fff;border:4px solid #111;border-left:16px solid #0284c7;border-radius:18px">
+        <span style="font:900 84px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#0284c7;min-width:64px;text-align:center">2</span>
+        <span style="font:900 62px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#111">Amount of <span class="nt">CO<sub>2</sub></span></span>
+      </div>
+      <div data-s="2" style="display:flex;align-items:center;gap:30px;padding:22px 32px;background:#fff;border:4px solid #111;border-left:16px solid #c8001e;border-radius:18px">
+        <span style="font:900 84px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#c8001e;min-width:64px;text-align:center">3</span>
+        <span style="font:900 62px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#111">Temperature</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8: LIMITING FACTORS — LIGHT INTENSITY & CO2 (B2.20; Plants S12–14, 16) -->
+  <section class="ps" data-nomatch>
+    <h2>Limiting factors: light &amp; <span class="em nt">CO₂</span></h2>
+    <div class="mid" style="margin-bottom:10px">A <b class="em">limiting factor</b> is the factor in shortest supply that prevents the rate increasing further:</div>
+    <div class="row" style="gap:28px;align-items:stretch;flex:1;min-height:0">
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;min-height:0">
+        <div style="display:flex;align-items:center;gap:20px;padding:10px 22px;background:#fff;border:3.5px solid #111;border-left:14px solid #eab308;border-radius:14px">
+          <span style="font:900 50px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#ca8a04;min-width:34px;text-align:center">1</span>
+          <span style="font:900 40px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#111">Light intensity</span>
+        </div>
+        <div class="fig" style="flex:1;min-height:0;background:#fff;border:3.5px solid #111;border-radius:14px;padding:10px">
+          <svg viewBox="0 0 660 410" style="width:100%;height:100%;display:block" role="img" aria-label="Rate of photosynthesis versus light intensity showing rising linear slope where light is limiting and flat plateau where CO2 or temperature limits" font-family="Barlow,Arial,sans-serif">
+            <path d="M88,36 V328 H618" fill="none" stroke="#111" stroke-width="4.5"/>
+            <path d="M88,328 C175,200 250,110 355,104 L596,104" fill="none" stroke="#ca8a04" stroke-width="8" stroke-linecap="round"/>
+            <line x1="345" y1="44" x2="345" y2="328" stroke="#64748b" stroke-width="3" stroke-dasharray="9 7"/>
+            <text x="242" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#b45309">Light is limiting</text>
+            <text x="242" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#475569">(more light → faster)</text>
+            <text x="480" y="78" text-anchor="middle" font-size="26" font-weight="900" fill="#1e3a8a">Plateau: CO₂ or temp</text>
+            <text x="480" y="144" text-anchor="middle" font-size="24" font-weight="700" fill="#334155">now limits the rate</text>
+            <text x="352" y="384" text-anchor="middle" font-size="29" font-weight="800" fill="#111">Light intensity →</text>
+            <text x="34" y="184" text-anchor="middle" font-size="29" font-weight="800" fill="#111" transform="rotate(-90 34 184)">Rate →</text>
+          </svg>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;min-height:0" data-s="1">
+        <div style="display:flex;align-items:center;gap:20px;padding:10px 22px;background:#fff;border:3.5px solid #111;border-left:14px solid #0284c7;border-radius:14px">
+          <span style="font:900 50px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#0284c7;min-width:34px;text-align:center">2</span>
+          <span style="font:900 40px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#111">Amount of <span class="nt">CO<sub>2</sub></span></span>
+        </div>
+        <div class="fig" style="flex:1;min-height:0;background:#fff;border:3.5px solid #111;border-radius:14px;padding:10px">
+          <svg viewBox="0 0 660 410" style="width:100%;height:100%;display:block" role="img" aria-label="Rate of photosynthesis versus carbon dioxide concentration showing rising slope where CO2 limits and flat plateau where light or temperature limits" font-family="Barlow,Arial,sans-serif">
+            <path d="M88,36 V328 H618" fill="none" stroke="#111" stroke-width="4.5"/>
+            <path d="M88,328 C175,200 250,110 355,104 L596,104" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/>
+            <line x1="345" y1="44" x2="345" y2="328" stroke="#64748b" stroke-width="3" stroke-dasharray="9 7"/>
+            <text x="242" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#0369a1">CO₂ is limiting</text>
+            <text x="242" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#475569">(air is only ~0.04% CO₂!)</text>
+            <text x="480" y="78" text-anchor="middle" font-size="26" font-weight="900" fill="#1e3a8a">Plateau: light or temp</text>
+            <text x="480" y="144" text-anchor="middle" font-size="24" font-weight="700" fill="#334155">now limits the rate</text>
+            <text x="352" y="384" text-anchor="middle" font-size="29" font-weight="800" fill="#111">CO₂ concentration →</text>
+            <text x="34" y="184" text-anchor="middle" font-size="29" font-weight="800" fill="#111" transform="rotate(-90 34 184)">Rate →</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9a: TEMPERATURE & RATE OF PHOTOSYNTHESIS (B2.20; Plants S15) -->
+  <section class="ps" data-nomatch>
+    <h2>Limiting factors: <span class="em">temperature</span> (<span class="nt">2.20</span>)</h2>
+    <div style="display:flex;align-items:center;gap:22px;padding:10px 24px;background:#fff;border:3.5px solid #111;border-left:14px solid #c8001e;border-radius:14px;margin-bottom:14px">
+      <span style="font:900 50px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#c8001e;min-width:34px;text-align:center">3</span>
+      <span style="font:900 40px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#111">Temperature</span>
+    </div>
+    <div class="row" style="gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:1.08;background:#fff;border:3.5px solid #111;border-radius:14px;padding:12px">
+        <svg viewBox="0 0 700 450" style="width:100%;height:100%;display:block" role="img" aria-label="Asymmetric temperature curve for photosynthesis rising up to optimum near 35 degrees Celsius then dropping steeply to zero past 45 degrees Celsius as enzymes denature" font-family="Barlow,Arial,sans-serif">
+          <rect x="456" y="42" width="194" height="316" fill="#fef2f2"/>
+          <text x="556" y="84" text-anchor="middle" font-size="26" font-weight="900" fill="#c8001e">DENATURED</text>
+          <text x="556" y="116" text-anchor="middle" font-size="22" font-weight="700" fill="#991b1b">(&gt; 45 °C → rate = 0)</text>
+          <path d="M88,42 V358 H646" fill="none" stroke="#111" stroke-width="4.5"/>
+          <line x1="406" y1="62" x2="406" y2="358" stroke="#15803d" stroke-width="3.5" stroke-dasharray="8 6"/>
+          <text x="392" y="54" text-anchor="middle" font-size="26" font-weight="900" fill="#15803d">Optimum (~30–37 °C)</text>
+          <path d="M92,344 C185,314 305,164 406,82 C462,82 510,234 562,358" fill="none" stroke="#c8001e" stroke-width="8" stroke-linecap="round"/>
+          <g font-size="24" font-weight="800" fill="#334155" text-anchor="middle">
+            <text x="92" y="392">0</text><text x="186" y="392">10</text><text x="280" y="392">20</text>
+            <text x="374" y="392">30</text><text x="468" y="392">40</text><text x="562" y="392">50</text>
+          </g>
+          <text x="366" y="434" text-anchor="middle" font-size="29" font-weight="800" fill="#111">Temperature (°C)</text>
+          <text x="34" y="200" text-anchor="middle" font-size="29" font-weight="800" fill="#111" transform="rotate(-90 34 200)">Rate →</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.92;gap:24px">
+        <div class="pt-item" style="--pc:#15803d">
+          <div class="pt-b"><b>Warming up (0 → ~35 °C):</b> particles gain <b>kinetic energy</b> → more frequent enzyme–substrate collisions → faster rate.</div>
+        </div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="1">
+          <div class="pt-b"><b>Too hot (&gt; 45 °C):</b> unlike light &amp; CO<sub>2</sub>, rate does <b>not</b> plateau — enzymes <b>denature</b> and rate plunges to <b>zero</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9b: WHY ENZYMES DENATURE & EXAMINER TRAP (B2.20) -->
+  <section class="ps" data-nomatch>
+    <h2>Why high heat <span class="em">denatures</span> enzymes</h2>
+    <div class="row" style="gap:38px;align-items:center;flex:1;min-height:0">
+      <div style="flex:.72;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+        <img src="/lessons/assets/molecules/pdb/rubisco.webp" alt="3D molecular structure of Rubisco photosynthesis enzyme" style="width:100%;max-height:360px;object-fit:contain">
+        <div class="nu-cap"><b>Rubisco</b> — a key photosynthesis enzyme</div>
+      </div>
+      <div class="pt-stack" style="flex:1.28;gap:26px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-b">Photosynthesis is controlled by <b>enzymes</b>. Above ~45 °C, excess thermal energy breaks bonds inside the protein, permanently <b>changing the shape of its active site</b>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#334155" data-s="1">
+          <div class="pt-b">Substrates can <b>no longer bind</b> to the active site, so photosynthesis stops completely.</div>
+        </div>
+        <div class="trap-box" data-s="2">
+          <div class="trap-h">⚠ Examiner Trap</div>
+          <div class="trap-b">Never write <b>“enzymes die”</b> or <b>“are killed”</b> — enzymes are protein molecules, not living cells! Always write <b>denatured</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10: HINGE 1 — LIMITING FACTOR PLATEAU SHIFT (B2.20) -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">plateau</span> on a rate graph</h2>
+    <div class="row" style="gap:28px;align-items:center">
+      <div class="fig" style="flex:.68;background:#fff;border:4px solid #111;border-radius:16px;padding:14px">
+        <svg viewBox="0 0 560 470" style="width:100%;height:100%;display:block" role="img" aria-label="Two photosynthesis rate curves against light intensity at 25 degrees Celsius: lower curve at 0.04 percent CO2 with point P on rising slope and point Q on flat plateau, and upper curve at 0.40 percent CO2 rising much higher" font-family="Barlow,Arial,sans-serif">
+          <path d="M76,46 V384 H526" fill="none" stroke="#111" stroke-width="4.5"/>
+          <!-- High CO2 curve -->
+          <path d="M76,384 C160,245 270,112 390,104 L510,104" fill="none" stroke="#15803d" stroke-width="6" stroke-dasharray="12 8"/>
+          <text x="415" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#15803d">0.40% CO₂ (25 °C)</text>
+          <!-- Low CO2 curve -->
+          <path d="M76,384 C145,270 210,236 275,234 L510,234" fill="none" stroke="#1d4ed8" stroke-width="7"/>
+          <text x="415" y="272" text-anchor="middle" font-size="24" font-weight="900" fill="#1d4ed8">0.04% CO₂ (25 °C)</text>
+          <!-- Point P and Point Q -->
+          <circle cx="132" cy="304" r="11" fill="#ca8a04" stroke="#111" stroke-width="3"/>
+          <text x="112" y="288" text-anchor="end" font-size="30" font-weight="900" fill="#b45309">P</text>
+          <circle cx="400" cy="234" r="12" fill="#c8001e" stroke="#111" stroke-width="3"/>
+          <text x="400" y="212" text-anchor="middle" font-size="32" font-weight="900" fill="#c8001e">Q</text>
+          <text x="300" y="438" text-anchor="middle" font-size="26" font-weight="800" fill="#111">Light intensity →</text>
+          <text x="28" y="218" text-anchor="middle" font-size="26" font-weight="800" fill="#111" transform="rotate(-90 28 218)">Rate →</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.32;display:flex;flex-direction:column;gap:12px">
+        <div class="mid" style="font-size:34px">At <b>point Q</b> (0.04% CO<sub>2</sub>), what happens if you make the lamp even brighter — and why?</div>
+        <div class="opts hinge" style="grid-template-columns:1fr;gap:11px;margin-top:0">
+          <div class="opt" style="padding:11px 18px;font-size:32px"><b>A</b><span><b>Rate increases</b> — light intensity is always the limiting factor</span></div>
+          <div class="opt" style="padding:11px 18px;font-size:32px"><b>B</b><span><b>Rate stays constant</b> — all photosynthesis enzymes have denatured</span></div>
+          <div class="opt correct" data-s="1" style="padding:11px 18px;font-size:32px"><b>C</b><span><b>Rate stays constant</b> — <b>CO<sub>2</sub> concentration</b> is now the limiting factor</span></div>
+          <div class="opt" style="padding:11px 18px;font-size:32px"><b>D</b><span><b>Rate increases</b> — raising light automatically raises CO<sub>2</sub> to 0.40%</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Flat plateau = the x-axis factor (<b>light</b>) is <b>no longer limiting</b>; jumping to 0.40% CO<sub>2</sub> proves <b>CO<sub>2</sub></b> was holding it back!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S11: PRACTICAL — 4-STEP LEAF STARCH TEST WITH IODINE (B2.23; Plants S17–24) -->
+  <section class="ps" data-nomatch>
+    <h2>Testing a <span class="em">leaf</span> for starch (<span class="nt">2.23</span>)</h2>
+    <div class="mid" style="margin-bottom:10px">First <b>destarch</b> the plant in a <b>dark cupboard for 24–48 h</b> so any starch found was made during the test:</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;flex:1;min-height:0;align-items:stretch">
+      <div class="nu-card" style="--nc:#c8001e;padding:14px 16px;gap:10px">
+        <div class="nu-ch" style="font-size:31px">1. Boil in water</div>
+        <img class="nu-photo" src="img/nu-starch-step1.webp" alt="Green leaf boiled in a beaker of water over a tripod and lit Bunsen burner" style="height:245px;flex:none">
+        <div class="nu-cb" style="font-size:28px;line-height:1.22"><div>Kills cells, breaks membranes &amp; stops <b style="color:#c8001e">chemical reactions</b>.</div></div>
+      </div>
+      <div class="nu-card" style="--nc:#d97706;padding:14px 16px;gap:10px" data-s="1">
+        <div class="nu-ch" style="font-size:31px">2. Hot ethanol bath</div>
+        <img class="nu-photo" src="img/nu-starch-step2.webp" alt="Boiling tube of green ethanol with pale leaf standing in a beaker of steaming hot water with no flame" style="height:245px;flex:none">
+        <div class="nu-cb" style="font-size:28px;line-height:1.22"><div style="align-self:flex-start;background:#fef2f2;color:#c8001e;border:2.5px solid #c8001e;border-radius:8px;padding:2px 10px;font-weight:900;font-size:28px;line-height:1.1">FLAME OFF!</div><div>Removes green <b style="color:#15803d">chlorophyll</b> safely.</div></div>
+      </div>
+      <div class="nu-card" style="--nc:#0284c7;padding:14px 16px;gap:10px" data-s="2">
+        <div class="nu-ch" style="font-size:31px">3. Rinse in water</div>
+        <img class="nu-photo" src="img/nu-starch-step3.webp" alt="Forceps dipping pale white decolorised leaf into a beaker of warm clear water" style="height:245px;flex:none">
+        <div class="nu-cb" style="font-size:28px;line-height:1.22"><div>Ethanol makes leaf brittle — warm water <b style="color:#0284c7">softens it</b> to spread flat.</div></div>
+      </div>
+      <div class="nu-card" style="--nc:#1e1b4b;padding:14px 16px;gap:10px" data-s="3">
+        <div class="nu-ch" style="font-size:31px">4. Iodine solution</div>
+        <img class="nu-photo" src="img/nu-starch-step4.webp" alt="Dropper adding amber iodine solution onto a leaf on a white tile turning deep blue-black" style="height:245px;flex:none">
+        <div class="nu-cb" style="font-size:28px;line-height:1.22"><div><b style="color:#1e1b4b">Starch: blue-black</b>.</div><div>No starch: <b style="color:#b45309">orange-brown</b>.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S12: HINGE 2 — STARCH TEST ETHANOL & CHLOROPHYLL CONTROL (B2.23) -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">ethanol</span> water bath</h2>
+    <div class="row" style="gap:28px;align-items:center">
+      <div class="fig" style="flex:.62;background:#fff;border:4px solid #111;border-radius:16px;padding:16px">
+        <svg viewBox="0 0 440 460" style="width:100%;height:100%;display:block" role="img" aria-label="Boiling tube of ethanol containing a leaf placed inside a beaker of hot water with Bunsen burner crossed out below" font-family="Barlow,Arial,sans-serif">
+          <text x="220" y="42" text-anchor="middle" font-size="29" font-weight="900" fill="#111">Step 2 apparatus</text>
+          <path d="M110,120 V320 Q110,342 132,342 H308 Q330,342 330,320 V120" fill="none" stroke="#111" stroke-width="5"/>
+          <rect x="115" y="175" width="210" height="162" rx="10" fill="#bae6fd"/>
+          <text x="220" y="324" text-anchor="middle" font-size="23" font-weight="800" fill="#0369a1">Hot water bath</text>
+          <path d="M188,76 V252 A32,32 0 0,0 252,252 V76" fill="#bbf7d0" stroke="#111" stroke-width="4.5"/>
+          <ellipse cx="220" cy="198" rx="18" ry="40" fill="#fefce8" stroke="#15803d" stroke-width="3"/>
+          <text x="338" y="102" font-size="25" font-weight="900" fill="#15803d">Ethanol</text>
+          <line x1="252" y1="96" x2="330" y2="96" stroke="#15803d" stroke-width="3.5"/>
+          <rect x="75" y="378" width="290" height="54" rx="12" fill="#fef2f2" stroke="#c8001e" stroke-width="4"/>
+          <text x="220" y="414" text-anchor="middle" font-size="27" font-weight="900" fill="#c8001e">✗ Bunsen burner OFF</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.38;display:flex;flex-direction:column;gap:12px">
+        <div class="mid" style="font-size:34px">Why is the leaf heated in <b>ethanol</b>, and why inside a <b>hot water bath</b> (flame OFF)?</div>
+        <div class="opts hinge" style="grid-template-columns:1fr;gap:11px;margin-top:0">
+          <div class="opt" style="padding:11px 18px;font-size:32px"><b>A</b><span><b>Dissolves starch out</b> — water bath keeps enzymes alive at 37 °C</span></div>
+          <div class="opt correct" data-s="1" style="padding:11px 18px;font-size:32px"><b>B</b><span><b>Removes green chlorophyll</b> — water bath prevents <b>flammable ethanol</b> igniting</span></div>
+          <div class="opt" style="padding:11px 18px;font-size:32px"><b>C</b><span><b>Removes green chlorophyll</b> — ethanol only boils below 20 °C</span></div>
+          <div class="opt" style="padding:11px 18px;font-size:32px"><b>D</b><span><b>Softens the brittle leaf</b> — direct flame would turn iodine purple</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Green chlorophyll masks iodine’s colour change, and ethanol vapour catches fire over a naked flame!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S13: PROVING CHLOROPHYLL, LIGHT & CO2 ARE NEEDED (B2.23; Plants S25–27) -->
+  <section class="ps" data-nomatch>
+    <h2>Proving <span class="em">light</span>, chlorophyll &amp; <span class="nt">CO₂</span></h2>
+    <div class="nu-grid3" style="margin-top:6px">
+      <!-- 1. Chlorophyll: real variegated leaf photos from Plants S25-26 -->
+      <div class="nu-card" style="--nc:#15803d">
+        <div class="nu-ch">1. Chlorophyll (variegated)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;flex:1;min-height:0">
+          <div style="text-align:center"><img src="img/nu-variegated-before.webp" alt="Variegated leaf with green centre and white edge before testing" style="width:100%;max-height:220px;object-fit:contain"><div class="nu-cap">Before</div></div>
+          <div style="text-align:center"><img src="img/nu-variegated-iodine.webp" alt="Variegated leaf after iodine test showing blue-black centre and yellow-brown margin" style="width:100%;max-height:220px;object-fit:contain"><div class="nu-cap">With iodine</div></div>
+        </div>
+        <div class="nu-cb">
+          <div><b>Green centre:</b> blue-black (starch).</div>
+          <div><b>White edge:</b> stays orange-brown (no chlorophyll).</div>
+        </div>
+      </div>
+
+      <!-- 2. Light: black foil stencil -->
+      <div class="nu-card" style="--nc:#1e293b" data-s="1">
+        <div class="nu-ch">2. Light (foil stencil)</div>
+        <img class="nu-photo" src="img/nu-foil-leaf-test.webp" alt="Iodine-tested leaf on white tile showing deep blue-black exposed halves and pale yellow-brown middle band where black foil strip blocked light" style="height:240px;flex:none">
+        <div class="nu-cb">
+          <div><b>Exposed leaf:</b> blue-black (starch).</div>
+          <div><b>Under foil:</b> orange-brown (no light → no starch).</div>
+        </div>
+      </div>
+
+      <!-- 3. CO2: Soda lime bell jar (Plants S27) -->
+      <div class="nu-card" style="--nc:#0284c7" data-s="2">
+        <div class="nu-ch">3. <span class="nt">CO₂</span> (soda lime jar)</div>
+        <img class="nu-photo" src="img/nu-soda-lime-jar.webp" alt="Potted green plant sealed inside transparent glass bell jar next to a dish of white soda lime granules absorbing carbon dioxide" style="height:240px;flex:none">
+        <div class="nu-cb">
+          <div><b>Soda lime</b> (or KOH) absorbs <b>CO<sub>2</sub></b> from the air.</div>
+          <div>Leaf stays <b>orange-brown</b> (no starch made).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S14: PRACTICAL — PONDWEED OXYGEN EVOLUTION & VARIABLES (B2.23; Plants S28–31) -->
+  <section class="ps" data-nomatch>
+    <h2>Practical: pondweed <span class="em nt">O₂</span> rate (<span class="nt">2.23</span>)</h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div style="flex:.88;display:flex;flex-direction:column;gap:10px;min-height:0">
+        <img class="nu-photo" src="img/nu-pondweed-lab.webp" alt="Aquatic pondweed Cabomba in sodium hydrogencarbonate solution illuminated by an LED lamp at measured distance d, releasing oxygen gas bubbles into an inverted graduated tube" style="max-height:560px">
+      </div>
+      <div class="pt-stack" style="flex:1.12;gap:20px">
+        <div class="pt-item" style="--pc:#ca8a04">
+          <div class="pt-h">Independent variable (change)</div>
+          <div class="pt-b">Lamp <b>distance</b> from <i>Elodea</i> / <i>Cabomba</i> (e.g. 10, 20, 30, 40, 50 cm) to vary <b>light intensity</b>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1">
+          <div class="pt-h">Dependent variable (measure)</div>
+          <div class="pt-b"><b>O<sub>2</sub> bubbles per minute</b> — or <b>volume of O<sub>2</sub></b> in a gas syringe / graduated tube (more accurate: bubbles vary in size!).</div>
+        </div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2">
+          <div class="pt-h">Control variables &amp; repeats</div>
+          <div class="pt-b">Same shoot, constant <b>temperature</b> (LED lamp / water bath) &amp; excess <b>NaHCO<sub>3</sub></b> (constant CO<sub>2</sub>). <b>Repeat 3×</b> and take a mean!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPEAT TO MAKE IT MORE RELIABLE (Original PPTX S31) -->
+  <section class="ps" data-nomatch>
+    <h2>Golden practical <span class="em">rule</span></h2>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding:10px 40px">
+      <div style="width:116px;height:116px;border-radius:50%;background:#dcfce7;border:5px solid #2e7d32;display:flex;align-items:center;justify-content:center;font:900 66px/1 'Barlow',sans-serif;color:#15803d">↻</div>
+      <div style="font:900 94px/1.08 'Barlow Condensed',Arial Narrow,sans-serif;color:#111;letter-spacing:.01em">
+        <span style="color:#2e7d32">REPEAT</span> the experiment<br>to make it more <span style="color:#2e7d32">RELIABLE</span>
+      </div>
+      <div class="mid" style="font-size:34px;color:#334155">Take at least <b>3 repeats</b> and calculate a <b>mean</b> so you can spot anomalous results.</div>
+    </div>
+  </section>
+
+  <!-- S15: MINERAL IONS FOR PLANT GROWTH — NITRATES & MAGNESIUM (B2.22 DA; Plants S32–36) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Plant mineral ions: <span class="em nt">NO₃⁻</span> &amp; <span class="em nt">Mg²⁺</span></h2>
+    <div class="two" style="flex:1;min-height:0;gap:28px;margin-top:6px">
+      <div class="nu-card" style="--nc:#7c3aed">
+        <div class="nu-ch">Nitrate ions (<span class="nt">NO₃⁻</span>)</div>
+        <img class="nu-photo" src="img/nu-nitrate-shoot.webp" alt="Plant leaves yellowing from lack of nitrate mineral ions" style="max-height:225px">
+        <div class="nu-cb">
+          <div class="nu-part"><span class="nu-tag" style="--tg:#7c3aed">Role</span><div>Makes <b>amino acids → proteins</b> (and DNA) for growth.</div></div>
+          <div class="nu-part" data-s="1"><span class="nu-tag" style="--tg:#c8001e">Deficiency</span><div><b>Stunted growth</b> and <b>yellow older leaves</b>.</div></div>
+        </div>
+      </div>
+      <div class="nu-card" style="--nc:#15803d">
+        <div class="nu-ch">Magnesium ions (<span class="nt">Mg²⁺</span>)</div>
+        <img class="nu-photo" src="img/nu-mg-chlorosis.webp" alt="Leaf showing interveinal chlorosis with yellow blade tissue between bright green veins due to magnesium deficiency" style="max-height:225px">
+        <div class="nu-cb">
+          <div class="nu-part"><span class="nu-tag" style="--tg:#15803d">Role</span><div>Builds green <b>chlorophyll</b> inside chloroplasts.</div></div>
+          <div class="nu-part" data-s="1"><span class="nu-tag" style="--tg:#c8001e">Deficiency</span><div><b>Yellow leaves (chlorosis)</b> → less light absorbed → less glucose.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S16a: BEYOND IGCSE — POTASSIUM & PHOSPHATE (NOT IN 4SD0 2.22) -->
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2>Extension: <span class="em nt">K⁺</span> &amp; <span class="em nt">PO₄³⁻</span></h2>
+    <div class="two" style="flex:1;min-height:0;gap:28px;margin-top:6px">
+      <div class="nu-card" style="--nc:#d97706">
+        <div class="nu-ch">Potassium (<span class="nt">K⁺</span>)</div>
+        <img class="nu-photo" src="img/nu-k-deficiency.webp" alt="Leaf showing discoloured scorched spots from potassium deficiency" style="max-height:225px">
+        <div class="nu-cb">
+          <div class="nu-part"><span class="nu-tag" style="--tg:#d97706">Role</span><div>Supports <b>enzymes</b> in photosynthesis &amp; respiration.</div></div>
+          <div class="nu-part" data-s="1"><span class="nu-tag" style="--tg:#c8001e">Deficiency</span><div>Patchy discoloured or <b>scorched leaf edges</b>.</div></div>
+        </div>
+      </div>
+      <div class="nu-card" style="--nc:#9333ea" data-s="1">
+        <div class="nu-ch">Phosphate (<span class="nt">PO₄³⁻</span>)</div>
+        <img class="nu-photo" src="img/nu-p-purple-leaves.webp" alt="Seedling leaves turning purple due to phosphate deficiency" style="max-height:225px">
+        <div class="nu-cb">
+          <div class="nu-part"><span class="nu-tag" style="--tg:#9333ea">Role</span><div>Builds <b>DNA, ATP &amp; cell membranes</b> for root growth.</div></div>
+          <div class="nu-part" data-s="2"><span class="nu-tag" style="--tg:#c8001e">Deficiency</span><div><b>Purple leaves</b> &amp; poor root systems.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S16b: BEYOND IGCSE — ORGANIC PLANT FEEDS -->
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2>Extension: <span class="em">organic</span> plant feeds</h2>
+    <div class="row" style="gap:38px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.05;display:flex;align-items:center;justify-content:center;min-height:0">
+        <img class="nu-photo" src="img/nu-nettle-fertiliser.webp" alt="Steeping stinging nettles in a bucket of water to brew nitrogen- and magnesium-rich liquid plant fertiliser" style="max-height:540px">
+      </div>
+      <div class="pt-stack" style="flex:.95;gap:24px">
+        <div class="pt-item" style="--pc:#15803d">
+          <div class="pt-h">DIY Liquid Fertiliser</div>
+          <div class="pt-b">Steeping <b>stinging nettles</b>, clover or comfrey in water for 2–3 weeks releases soluble mineral ions.</div>
+        </div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="1">
+          <div class="pt-h">Natural <span class="nt">N · P · K · Mg</span></div>
+          <div class="pt-b">Provides <b>NO<sub>3</sub><sup>−</sup>, Mg<sup>2+</sup>, K<sup>+</sup> &amp; PO<sub>4</sub><sup>3−</sup></b> directly to roots without synthetic fertilisers.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S17: CONCEPT CHECK — PLANT NUTRITION TRUE / FALSE (Plants S42–43) -->
+  <section class="ps">
+    <h2>True or false: <span class="em">plant nutrition</span></h2>
+    <div class="tfmid">
+      <div data-comp="tf">
+        <div class="tfi" data-a="t" data-why="6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ releases oxygen gas.">Oxygen is produced during photosynthesis.</div>
+        <div class="tfi" data-a="t" data-why="Chloroplasts contain green chlorophyll to absorb light energy.">Photosynthesis takes place inside chloroplasts.</div>
+        <div class="tfi" data-a="t" data-why="Insoluble starch stores energy without affecting osmosis.">Plants store excess glucose as insoluble starch.</div>
+        <div class="tfi" data-a="f" data-why="Iodine solution tests for starch (orange-brown → blue-black); Biuret tests for protein.">You test a leaf for starch using Biuret solution.</div>
+        <div class="tfi" data-a="f" data-why="Magnesium makes chlorophyll; nitrates make amino acids and proteins.">Nitrate ions are used directly to build chlorophyll.</div>
+        <div class="tfi" data-a="f" data-why="The independent variable is the one you change; dependent is the one you measure.">The dependent variable is the one you deliberately change.</div>
+        <div class="tfi" data-a="f" data-why="Above ~45 °C, photosynthesis enzymes denature and the rate drops to zero.">Higher temperature always speeds up photosynthesis indefinitely.</div>
+        <div class="tfi" data-a="t" data-why="Guard cells change shape to open and close stomata for gas exchange.">Guard cells control whether stomata are open or closed.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAGRAM QUESTIONS (diagq.js) -->
+  <section class="ps"><h2>Diagram check 1: <span class="em">limiting factors</span></h2><div data-comp="dq" data-id="B2.20-d1" data-seed="202618"></div></section>
+  <section class="ps"><h2>Diagram check 2: <span class="em">leaf layers</span></h2><div data-comp="dq" data-id="B2.21-d1" data-seed="202621"></div></section>
+  <section class="ps"><h2>Diagram check 3: <span class="em">starch test</span></h2><div data-comp="dq" data-id="B2.23-d3" data-seed="202623"></div></section>
+
+  <!-- EXAM-BANK QUESTIONS (B2e1-01..B2e1-04) -->
+  <!-- B2e-01 (SA+DA, DG.photo) -->
+  <section class="ps" data-nomatch><h2>Exam Q1: photosynthesis (<span class="nt">a–b</span>)</h2><div data-comp="examq" data-id="B2e1-01" data-parts="a,b" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: Q1 (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2e1-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: Q1 (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2e1-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q1: glasshouse at 50 <span class="nt">°C</span> (<span class="nt">c</span>)</h2><div data-comp="examq" data-id="B2e1-01" data-part="c" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: Q1 (<span class="nt">c</span>)</h2><div data-comp="examq" data-id="B2e1-01" data-part="c" data-view="answer" data-nohd="1"></div></section>
+
+  <!-- B2e-02 (MIXED: a=SA+DA, b=DA; DG.leaf) -->
+  <section class="ps" data-nomatch><h2>Exam Q2: leaf layers (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2e1-02" data-part="a" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: Q2 (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2e1-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q2: mineral ions (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2e1-02" data-part="b" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Q2 (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2e1-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <!-- B2e-03 (SA+DA, DG.starchleaf) -->
+  <section class="ps" data-nomatch><h2>Exam Q3: starch method (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2e1-03" data-part="a" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: Q3 (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2e1-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q3: iodine table (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2e1-03" data-part="b" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: Q3 (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2e1-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q3: valid control (<span class="nt">c</span>)</h2><div data-comp="examq" data-id="B2e1-03" data-part="c" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: Q3 (<span class="nt">c</span>)</h2><div data-comp="examq" data-id="B2e1-03" data-part="c" data-view="answer" data-nohd="1"></div></section>
+
+  <!-- B2e-04 (SA+DA, CORMS pondweed — repeat data-img identically across Q & MS!) -->
+  <section class="ps" data-nomatch><h2>Exam Q4: pondweed <span class="nt">CORMS</span> (<span class="nt">a–b</span>)</h2><div data-comp="examq" data-id="B2e1-04" data-view="question" data-nohd="1" data-img="img/nu-pondweed-lab.webp" data-cap="Cabomba pondweed releasing oxygen bubbles"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: Q4 <span class="nt">CORMS</span> (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2e1-04" data-part="a" data-view="answer" data-nohd="1" data-img="img/nu-pondweed-lab.webp" data-cap="Cabomba pondweed releasing oxygen bubbles"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: Q4 syringe (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2e1-04" data-part="b" data-view="answer" data-nohd="1" data-img="img/nu-pondweed-lab.webp" data-cap="Cabomba pondweed releasing oxygen bubbles"></div></section>
+
+  <!-- AUTO END-OF-LESSON QUIZ -->
+  <section class="ps" data-auto="quiz"></section>
+</div>
+
+<script src="/js/cells.js"></script>
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/bio.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/lesson.js"></script>
+</body>
+</html>

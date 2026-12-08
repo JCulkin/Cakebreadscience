@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "subjects": [
     {
       "id": "biology",
@@ -96,7 +96,7 @@
               "studentStatus": "draft",
               "split": true,
               "draftUpdated": "2026-12-08",
-              "reviewRound": 1
+              "reviewRound": 2
             },
             {
               "code": "2e2",
@@ -254,11 +254,13 @@
               "code": "1d",
               "title": "The Periodic Table",
               "spec": "1.18–1.24",
-              "status": "draft",
+              "status": "checked",
               "studentStatus": "draft",
               "split": true,
               "draftUpdated": "2026-12-07",
-              "reviewRound": 2
+              "versions": [
+                "2026-12-08"
+              ]
             },
             {
               "code": "1e",
