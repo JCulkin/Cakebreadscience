@@ -405,10 +405,12 @@ const BL_EXP = (() => {
         return;
       }
       for (let i = 0; i < costMoves; i++) BL_SYS.spendMove();
+      // Reload fresh state AFTER spendMove() so we never overwrite the decremented moves count!
+      const nextSt = BL_SYS.load();
       const nextKey = c + ',' + r;
-      st.at = nextKey;
-      if (!st.visited.includes(nextKey)) st.visited.push(nextKey);
-      BL_SYS.save(st);
+      nextSt.at = nextKey;
+      if (!nextSt.visited.includes(nextKey)) nextSt.visited.push(nextKey);
+      BL_SYS.save(nextSt);
       const stepNote = freeChair ? ' · 🪑 Swivel Chair free spin!' : isBogSlow ? ' · 🫧 Bog slow (−2 moves; Wheelie Bin ignores!)' : '';
       info.innerHTML = `<b>${canHop ? '🟠 Hopped' : 'Stepped'} to (${c},${r})</b> · Biome: <b>${b.toUpperCase()}</b> · Moves left: <b>${BL_SYS.getMoves()}</b>${stepNote}${softWarn}`;
       draw();
@@ -472,20 +474,20 @@ const BL_EXP = (() => {
           if (b !== 'river' && b !== 'lake' && b !== 'bog') {
             const c0 = hCorner(x, y, 0, HR + 0.4), c1 = hCorner(x, y, 1, HR + 0.4), c2 = hCorner(x, y, 2, HR + 0.4), c3 = hCorner(x, y, 3, HR + 0.4);
             const lift = b === 'mtn' ? 8 : b === 'cliff' ? 7 : 4.5;
-            rims += `<polygon points="${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1]+lift).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1]+lift).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1]+lift).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1]+lift).toFixed(1)}" fill="${shadeHex(col, -0.28)}" stroke="#1b1b1f" stroke-width="0.6"/>`;
+            rims += `<polygon pointer-events="none" points="${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1]+lift).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1]+lift).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1]+lift).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1]+lift).toFixed(1)}" fill="${shadeHex(col, -0.28)}" stroke="#1b1b1f" stroke-width="0.6"/>`;
           }
           const jit = seen ? (hash(c, r, 7) - 0.5) * (b === 'crammer' || b === 'lake' ? 0.02 : 0.08) : 0;
           land += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.4)}" fill="${shadeHex(col, jit)}" stroke="${adj ? '#facc15' : hop ? '#fb923c' : '#1b1b1f44'}" stroke-width="${adj || hop ? '2.4' : '0.8'}" style="${adj || hop ? 'cursor:pointer' : ''}"/>`;
           if (seen && b === 'mtn') {
-            land += `<polygon points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-11).toFixed(1)},${(y+7).toFixed(1)} ${(x+11).toFixed(1)},${(y+7).toFixed(1)}" fill="#475569" stroke="#1b1b1f" stroke-width="1.2"/><polygon points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-4.5).toFixed(1)},${(y-5).toFixed(1)} ${(x+4.5).toFixed(1)},${(y-5).toFixed(1)}" fill="#f8fafc"/>`;
+            land += `<polygon pointer-events="none" points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-11).toFixed(1)},${(y+7).toFixed(1)} ${(x+11).toFixed(1)},${(y+7).toFixed(1)}" fill="#475569" stroke="#1b1b1f" stroke-width="1.2"/><polygon pointer-events="none" points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-4.5).toFixed(1)},${(y-5).toFixed(1)} ${(x+4.5).toFixed(1)},${(y-5).toFixed(1)}" fill="#f8fafc"/>`;
           } else if (seen && b === 'bridge') {
-            land += `<rect x="${(x - 13).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="26" height="10" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.3"/>`;
+            land += `<rect pointer-events="none" x="${(x - 13).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="26" height="10" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.3"/>`;
           }
         }
       }
       ROADS.forEach(p => {
         const pts = p.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
-        roads += `<polyline points="${pts}" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round" opacity="${fogOn ? '.22' : '.55'}"/><polyline points="${pts}" fill="none" stroke="#fef08a" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 5" opacity="${fogOn ? '.32' : '1'}"/>`;
+        roads += `<polyline pointer-events="none" points="${pts}" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round" opacity="${fogOn ? '.22' : '.55'}"/><polyline pointer-events="none" points="${pts}" fill="none" stroke="#fef08a" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 5" opacity="${fogOn ? '.32' : '1'}"/>`;
       });
       if (layers.gate) {
         UNDERWORLD_LINKS.forEach((u, idx) => {

@@ -464,39 +464,46 @@ const BL_SYS = (() => {
     });
     panelEl.querySelectorAll('[data-steed]').forEach(b => b.onclick = () => {
       const id = b.dataset.steed, item = STEEDS.find(x => x.id === id);
-      if (!s.steeds.includes(id)) {
+      let cur = load();
+      if (!cur.steeds.includes(id)) {
         if (!spendCoins(item ? item.cost : 50)) {
           const m = panelEl.querySelector('#mallMsg');
           if (m) m.textContent = `Not enough coins! Need ${item.cost}c (you have ${getCoins()}c). Earn coins from Solo Dens, Bosses & Dungeons!`;
           return;
         }
-        s.steeds.push(id);
+        cur = load(); // Reload fresh state after spendCoins() so localCoins isn't overwritten!
+        cur.steeds.push(id);
       }
-      s.activeSteed = id; save(s); renderHub(panelEl, 'mall', onStateChange, onJumpZone); if (onStateChange) onStateChange();
+      cur.activeSteed = id; save(cur); renderHub(panelEl, 'mall', onStateChange, onJumpZone); if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-charm]').forEach(b => b.onclick = () => {
       const id = b.dataset.charm, ch = CHARMS.find(x => x.id === id);
-      if (!ch || (s.charms || []).includes(id)) return;
+      let cur = load();
+      if (!ch || (cur.charms || []).includes(id)) return;
       if (!spendCoins(ch.cost)) {
         const m = panelEl.querySelector('#mallMsg');
         if (m) m.textContent = `Not enough coins! Need ${ch.cost}c (you have ${getCoins()}c).`;
         return;
       }
-      s.charms = s.charms || []; s.charms.push(id); save(s);
+      cur = load(); // Reload fresh state after spendCoins()!
+      cur.charms = cur.charms || []; cur.charms.push(id); save(cur);
       renderHub(panelEl, 'mall', onStateChange, onJumpZone); if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-fam]').forEach(b => b.onclick = () => {
       const id = b.dataset.fam, f = FAMILIARS.find(x => x.id === id);
-      s.familiars = s.familiars || ['tardigrade'];
-      if (!s.familiars.includes(id)) {
+      let cur = load();
+      cur.familiars = cur.familiars || ['tardigrade'];
+      if (!cur.familiars.includes(id)) {
         if (f && f.cost > 0 && !spendCoins(f.cost)) {
           const m = panelEl.querySelector('#famMsg');
           if (m) m.textContent = `Need ${f.cost}c to adopt ${f.name} (you have ${getCoins()}c)!`;
           return;
         }
-        s.familiars.push(id);
+        cur = load(); // Reload fresh state after spendCoins()!
+        cur.familiars = cur.familiars || ['tardigrade'];
+        cur.familiars.push(id);
       }
-      s.activeFamiliar = id; save(s); renderHub(panelEl, 'familiars', onStateChange, onJumpZone); if (onStateChange) onStateChange();
+      cur.activeFamiliar = id; save(cur); renderHub(panelEl, 'familiars', onStateChange, onJumpZone); if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => {
       const res = testFood(b.dataset.fs, b.dataset.rg);
