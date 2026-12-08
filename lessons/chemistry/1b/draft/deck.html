@@ -1305,46 +1305,7 @@
   <!-- SLIDE 22b: INTERACTIVE PAPER CHROMATOGRAPHY LAB WIDGET -->
   <section class="ps" data-nomatch>
     <h2>Interactive: <span class="em">chromatography</span> lab</h2>
-    <div class="row nonav" style="gap:34px;align-items:center;flex:1;min-height:0" data-chrom-sim="1">
-      <div class="fig" style="flex:.98;height:100%">
-        <svg viewBox="0 0 560 470" style="width:100%;height:100%;max-height:560px;display:block;background:#fff;border:4px solid #111;border-radius:18px" role="img" aria-label="Interactive paper chromatography tank separating unknown ink X against pure red, blue and yellow reference dyes" font-family="Barlow,Arial,sans-serif">
-          <path d="M72,30 V420 Q72,442 94,442 H466 Q488,442 488,420 V30" fill="#f8fafc" stroke="#111" stroke-width="4.5"/>
-          <path d="M75,388 H485 V419 Q485,439 465,439 H95 Q75,439 75,419 Z" fill="#bae6fd"/>
-          <line x1="75" y1="388" x2="485" y2="388" stroke="#0284c7" stroke-width="3.5"/>
-          <rect x="120" y="42" width="320" height="370" fill="#fffdf8" stroke="#475569" stroke-width="3"/>
-          <rect class="cs-wet" x="122" y="136" width="316" height="274" fill="#e0f2fe" fill-opacity=".55"/>
-          <line class="cs-front" x1="120" y1="136" x2="440" y2="136" stroke="#0284c7" stroke-width="3.5" stroke-dasharray="9 6"/>
-          <text class="cs-ftxt" x="280" y="124" text-anchor="middle" font-size="20" font-weight="900" fill="#0369a1">Solvent front</text>
-          <line x1="120" y1="360" x2="440" y2="360" stroke="#334155" stroke-width="3.5"/>
-          <g font-size="22" font-weight="900" fill="#111" text-anchor="middle">
-            <text x="176" y="386">X</text><text x="248" y="386" fill="#c8001e">R</text><text x="320" y="386" fill="#1565c0">B</text><text x="392" y="386" fill="#ca8a04">Y</text>
-          </g>
-          <circle class="cs-sp" data-rf="0.35" cx="176" cy="282" r="13" fill="#e11d48" stroke="#111" stroke-width="2.5"/>
-          <circle class="cs-sp" data-rf="0.80" cx="176" cy="181" r="13" fill="#0284c7" stroke="#111" stroke-width="2.5"/>
-          <circle class="cs-sp" data-rf="0.35" cx="248" cy="282" r="13" fill="#e11d48" stroke="#111" stroke-width="2.5"/>
-          <circle class="cs-sp" data-rf="0.80" cx="320" cy="181" r="13" fill="#0284c7" stroke="#111" stroke-width="2.5"/>
-          <circle class="cs-sp" data-rf="0.58" cx="392" cy="230" r="13" fill="#eab308" stroke="#111" stroke-width="2.5"/>
-          <g class="cs-ruler" stroke="#111" stroke-width="2" font-size="18" font-weight="800" fill="#334155">
-            <line x1="106" y1="360" x2="106" y2="80"/>
-            <line x1="98" y1="360" x2="114" y2="360"/><text x="92" y="366" text-anchor="end" stroke="none">0</text>
-            <line x1="98" y1="220" x2="114" y2="220"/><text x="92" y="226" text-anchor="end" stroke="none">5</text>
-            <line x1="98" y1="80" x2="114" y2="80"/><text x="92" y="86" text-anchor="end" stroke="none">10</text>
-          </g>
-        </svg>
-      </div>
-      <div class="col" style="flex:1.02;display:flex;flex-direction:column;gap:18px">
-        <div class="ig-bar">
-          <button type="button" class="ig-btn pri" data-cs-run>▶ Run solvent</button>
-          <input type="range" min="0" max="100" value="80" data-cs-rng style="flex:1;accent-color:#0284c7;height:12px;cursor:pointer" aria-label="Solvent front progress">
-          <button type="button" class="ig-btn" data-cs-reset>↺ Reset</button>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7">
-          <div class="pt-h">Watch Unknown X separate!</div>
-          <div class="pt-b">Click <b>Run solvent</b> or drag the slider: <b>X</b> splits into <b>2 spots</b> matching <b>Red (R)</b> and <b>Blue (B)</b> — so X is a <b>mixture of R + B</b> (no Yellow!).</div>
-        </div>
-        <div class="ig-fb" data-cs-readout style="font-size:29px;display:block">Solvent front: <b>8.0 cm</b> &nbsp;|&nbsp; R: <i>R</i><sub>f</sub> = <b>0.35</b> &nbsp;|&nbsp; B: <i>R</i><sub>f</sub> = <b>0.80</b> &nbsp;|&nbsp; Y: <i>R</i><sub>f</sub> = <b>0.58</b></div>
-      </div>
-    </div>
+    <div data-comp="chromatography" class="nonav" style="flex:1;min-height:0;display:flex;flex-direction:column"></div>
   </section>
 
   <!-- SLIDE 23: WORKED EXAMPLE & YOUR TURN — CALCULATING Rf (C1.12, PPTX S81) -->
@@ -1585,41 +1546,7 @@
       renderGame();
     }
   });
-  let cPos = 0.80, cRun = false, cLast = performance.now();
-  function renderChrom(){
-    const rise = cPos * 280, fy = 360 - rise, cm = (cPos * 10).toFixed(1);
-    document.querySelectorAll('[data-chrom-sim]').forEach(w => {
-      const wet = w.querySelector('.cs-wet'), fr = w.querySelector('.cs-front'), ft = w.querySelector('.cs-ftxt');
-      if(wet){ wet.setAttribute('y', fy.toFixed(1)); wet.setAttribute('height', (410 - fy).toFixed(1)); }
-      if(fr){ fr.setAttribute('y1', fy.toFixed(1)); fr.setAttribute('y2', fy.toFixed(1)); }
-      if(ft){ ft.setAttribute('y', (fy - 10).toFixed(1)); }
-      w.querySelectorAll('.cs-sp').forEach(sp => {
-        const rf = parseFloat(sp.getAttribute('data-rf'));
-        sp.setAttribute('cy', (360 - rise * rf).toFixed(1));
-      });
-      const rng = w.querySelector('[data-cs-rng]'); if(rng && document.activeElement !== rng) rng.value = Math.round(cPos * 100);
-      const btn = w.querySelector('[data-cs-run]'); if(btn) btn.textContent = cRun ? '⏸ Pause' : '▶ Run solvent';
-      const ro = w.querySelector('[data-cs-readout]');
-      if(ro) ro.innerHTML = 'Solvent front: <b>' + cm + ' cm</b> &nbsp;|&nbsp; R: <i>R</i><sub>f</sub> = <b>0.35</b> &nbsp;|&nbsp; B: <i>R</i><sub>f</sub> = <b>0.80</b> &nbsp;|&nbsp; Y: <i>R</i><sub>f</sub> = <b>0.58</b>';
-    });
-  }
-  function cTick(t){
-    const dt = Math.min(0.05, (t - cLast)/1000); cLast = t;
-    if(cRun){
-      cPos += dt * 0.22;
-      if(cPos >= 0.92){ cPos = 0.92; cRun = false; }
-      renderChrom();
-    }
-    requestAnimationFrame(cTick);
-  }
-  document.addEventListener('click', e => {
-    if(e.target.closest('[data-cs-run]')){ if(cPos >= 0.9) cPos = 0.05; cRun = !cRun; renderChrom(); }
-    if(e.target.closest('[data-cs-reset]')){ cRun = false; cPos = 0.0; renderChrom(); }
-  });
-  document.addEventListener('input', e => {
-    if(e.target.matches('[data-cs-rng]')){ cRun = false; cPos = (+e.target.value)/100; renderChrom(); }
-  });
-  renderGame(); renderChrom(); requestAnimationFrame(cTick);
+  renderGame();
 })();
 </script>
 </body>
