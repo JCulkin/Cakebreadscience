@@ -145,7 +145,8 @@ table.st th{background:var(--soft)}
 <div class="wrap">
   <div class="gate" id="gate" hidden></div>
   <div class="hud" id="hud"></div>
-  <div class="mapwrap">
+  <div id="expWrap" hidden style="margin-bottom:12px"></div>
+  <div class="mapwrap" id="liveMapWrap">
     <div class="questbar" id="questbar"></div>
     <div class="mapscroll" id="scroll"><svg id="map" role="img" aria-label="Hex map of Breadventure Land. Tap a square for details."></svg></div>
     <div class="tip" id="tip"></div>
@@ -217,6 +218,7 @@ table.st th{background:var(--soft)}
 <script src="adventurer-items.js"></script>
 <script src="adventurer-pixel.js"></script>
 <script src="bland.js"></script>
+<script src="exp-world.js"></script>
 <script src="adventurer-shell.js"></script>
 <script>
 ADV.nav('map');
@@ -276,7 +278,7 @@ const LOG = (i, m) => { try { QE.log(i, m); } catch (e) {} };
 const coinsX = n => Math.round(n * (1 + (FX().coins || 0) / 100));
 const costOf = c => Math.max(1, c - (FX().spell || 0));
 const SIGHT = 2 + (FX().sight || 0);
-const IS_STAGING = /^staging--|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const IS_STAGING = /^staging--|^deploy-preview-|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 let revealAll = IS_STAGING && new URLSearchParams(location.search).get('reveal') === '1';
 function visibleSet() {
   const v = new Set();
@@ -1447,6 +1449,23 @@ setTimeout(() => {
   }
 }, 8000);
 QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false); }); start(false);
+
+/* Phase 1 Act 2+ Continent Integration (Zero impact on live Act 1 / Chapter 2!) */
+(() => {
+  if (typeof BL_EXP === 'undefined') return;
+  const qp = new URLSearchParams(location.search);
+  const wantExp = (IS_STAGING || IS_ADMIN()) && qp.get('exp') === '1';
+  const wrap = $('expWrap'), liveWrap = $('liveMapWrap');
+  function openExp() {
+    if (!wrap || !liveWrap) return;
+    liveWrap.hidden = true; wrap.hidden = false;
+    BL_EXP.mount(wrap, {
+      onBack: () => { wrap.hidden = true; liveWrap.hidden = false; }
+    });
+  }
+  window.openExpContinent = openExp;
+  if (wantExp) openExp();
+})();
 </script>
 </body>
 </html>

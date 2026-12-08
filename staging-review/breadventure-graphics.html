@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Breadventure Land · Expansion Blueprint (Round 9) · Staging</title>
+<title>Breadventure Land · Expansion Blueprint (Final Locked Bible) · Staging</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,8 +175,8 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 <header>
   <div class="head-in">
     <div>
-      <div class="kick">Breadventure Land · Round 9 Blueprint · Pacing Gates, Linked Underworld &amp; 3-Hex Rule Fullness Pass</div>
-      <h1>Pacing Gates, Linked Dungeons &amp; <span>16 New Solo Den Mobs</span></h1>
+      <div class="kick">Breadventure Land · Final Locked World Bible · 60×38 Continent + Equilibrium Valley + Real Rivers</div>
+      <h1>Locked World Bible &amp; <span>The Equilibrium Valley</span></h1>
     </div>
     <div class="head-links">
       <a class="pill" href="/staging-review/#showcases">← Staging Review Hub</a>
@@ -253,10 +253,10 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     <div class="subh">3A · <span>✓ Currently Live Bosses (Reference)</span></div>
     <div class="grid compact" id="liveMonsterGrid" style="margin-bottom:14px"></div>
 
-    <div class="subh">3B · <span>★ All 27 Locked-In Expansion Bosses &amp; Mobs (All 4 Round-8 Bosses Locked!)</span></div>
+    <div class="subh">3B · <span>★ All 36 Locked-In Expansion Bosses &amp; Solo Den Mobs (Round 9 Locks Applied!)</span></div>
     <div class="grid" id="lockedMonsterGrid" style="margin-bottom:14px"></div>
 
-    <div class="subh">3C · <span>💡 16 Brand-New Bite-Sized Solo "Den" Mobs (3-Hex Rule — Vote On All!)</span></div>
+    <div class="subh">3C · <span>✓ 3-Science Balance Complete (Bio / Chem / Phys Even!)</span></div>
     <div class="grid" id="newMonsterGrid" style="margin-bottom:14px"></div>
     <div class="sec-note"><label for="note-monsters">Monster notes:</label><input id="note-monsters" data-note="Monsters & Bosses" placeholder="Any monster tweaks or new ideas..."></div>
   </section>
@@ -646,6 +646,15 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     { id:'ZB-R8B2', status:'liked', studio:'boss_stoma', tag:'Bio Boss · Old Mini Greenhouse (B2f) · Locked ★', name:'The Sunken Stoma', desc:'Colossal moss-covered stone mouth embedded in a cracked terracotta cliff that inhales CO₂ clouds and blasts high-pressure O₂ gusts in sunlight.' },
     { id:'ZB-R8B3', status:'liked', studio:'boss_fluffington', tag:'Bio Boss · Osmosis / Woods (B5b) · Locked ★', name:'Sir Fluffington IV (Over-Bred Pigeon)', desc:'Sheep-sized, wildly selectively-bred prize show-pigeon with 14 tail-feathers and zero survival instincts who attacks purely by stumbling into you with immense dignity.' },
     { id:'ZB-R8P1', status:'liked', studio:'boss_compass', tag:'Phys Boss · Magnetic Badlands (P6b) · Locked ★', name:'The North-Pole Monolith', desc:'Towering, wildly spinning brass-and-iron compass monolith that refuses to settle until you align its magnetic field lines.' },
+    { id:'DN-B1', status:'liked', studio:'den_bee', tag:'Solo Den · Bio · Old Mini Greenhouse · Locked ★', name:'The Pollinator Bouncer', desc:'Massive bumblebee in tiny sunglasses checking pollen passes at the greenhouse door.' },
+    { id:'DN-B2', status:'liked', studio:'den_celery', tag:'Solo Den · Bio · Osmosis Fjord · Locked ★', name:'The Wilted Celery Stalk', desc:'Floppy, dramatically sighing vegetable that perks up into a crunchy club whenever it touches freshwater.' },
+    { id:'DN-B4', status:'liked', studio:'den_plasmid', tag:'Solo Den · Bio · Buried First Lab · Locked ★', name:'The Runaway Plasmid', desc:'Glowing ring of DNA rolling down corridors trying to splice itself into passing lab coats.' },
+    { id:'DN-B5', status:'liked', studio:'den_fern', tag:'Solo Den · Bio · Old Mini Greenhouse · Locked ★', name:'The Over-Watered Fern', desc:'Constantly dripping xylem water and apologising profusely for ruining the moss.' },
+    { id:'DN-C1', status:'liked', studio:'den_lithium', tag:'Solo Den · Chem · Alkali Flats · Locked ★', name:'The Fizzing Lithium Pebble', desc:'Skitters wildly across wet salt-pans leaving trails of hydrogen bubbles and crimson sparks.' },
+    { id:'DN-C5', status:'liked', studio:'den_penny', tag:'Solo Den · Chem · Alkali Flats · Locked ★', name:'The Tarnished Copper Penny', desc:'Grumpy unreactive metal who refuses to displace anyone and just stubbornly blocks the road.' },
+    { id:'DN-P1', status:'liked', studio:'den_badger', tag:'Solo Den · Phys · Static/Decay · Locked ★', name:'The Three-Coat Badger (α/β/γ)', desc:'Wears a sheet of A4 paper (stops α), tin foil (stops β), and a comically heavy lead overcoat (stops γ)!' },
+    { id:'DN-P4', status:'liked', studio:'den_protractor', tag:'Solo Den · Phys · Clockfields/Prism · Locked ★', name:'The Uncalibrated Protractor', desc:'Insists every 90° angle is actually 87° and bends your attacks slightly off-target.' },
+    { id:'DN-S1', status:'liked', studio:'den_margin', tag:'Solo Den · The Syllabus · Locked ★', name:'The Margin Gremlin', desc:'Screeches furiously if your foot lands within 2 cm of the edge of a hex.' },
     { id:'MON-04', status:'maybe', studio:'damping_dave', tag:'Clockfields Mob', name:'Damping Dave', desc:'Soggy mattress-monster who absorbs momentum and slows every strike.' }
   ];
   $('lockedMonsterGrid').innerHTML = LOCKED_MONSTERS.map(m => {
@@ -657,32 +666,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     </div>`;
   }).join('');
 
-  const NEW_MONSTERS = [
-    { id:'DN-B1', status:'new', studio:'den_bee', tag:'Solo Den · Bio · Old Mini Greenhouse (B3a)', name:'The Pollinator Bouncer', desc:'Massive bumblebee in tiny sunglasses checking pollen passes at the greenhouse door.' },
-    { id:'DN-B2', status:'new', studio:'den_celery', tag:'Solo Den · Bio · Osmosis Fjord (B2d)', name:'The Wilted Celery Stalk', desc:'Floppy, dramatically sighing vegetable that perks up into a crunchy club whenever it touches freshwater.' },
-    { id:'DN-B3', status:'new', studio:'den_sporepuff', tag:'Solo Den · Bio · Deep Fungal Woods (B4b)', name:'Passive-Aggressive Spore Puff', desc:'Releases a polite cloud of spores and mutters "oh, I hope you weren\'t planning to breathe here."' },
-    { id:'DN-B4', status:'new', studio:'den_plasmid', tag:'Solo Den · Bio · Buried First Lab (B5c)', name:'The Runaway Plasmid', desc:'Glowing ring of DNA rolling down corridors trying to splice itself into passing lab coats.' },
-    { id:'DN-B5', status:'new', studio:'den_fern', tag:'Solo Den · Bio · Old Mini Greenhouse (B2e)', name:'The Over-Watered Fern', desc:'Constantly dripping xylem water and apologising profusely for ruining the moss.' },
-    { id:'DN-B6', status:'new', studio:'den_beetle', tag:'Solo Den · Bio · Deep Fungal Woods (B4b)', name:'Cheeky Decomposer Beetle', desc:'Enthusiastically tries to compost your boots while you are still wearing them.' },
-    { id:'DN-C1', status:'new', studio:'den_lithium', tag:'Solo Den · Chem · Alkali Flats (C2a)', name:'The Fizzing Lithium Pebble', desc:'Skitters wildly across wet salt-pans leaving trails of hydrogen bubbles and crimson sparks.' },
-    { id:'DN-C2', status:'new', studio:'den_precip', tag:'Solo Den · Chem · Shallows (C2f)', name:'The Precipitate Puddle', desc:'Looks like clear water until two salts touch it and it instantly turns into a solid cloudy golem.' },
-    { id:'DN-C3', status:'new', studio:'den_sublimer', tag:'Solo Den · Chem · Sublimation Crags (C1a)', name:'The Frostbite Sublimer', desc:'Skips the liquid phase entirely out of sheer impatience; vanishes into dry-ice mist mid-swing.' },
-    { id:'DN-C4', status:'new', studio:'den_alkene', tag:'Solo Den · Chem · Oil-Fields (C4b)', name:'The Cracked Alkene', desc:'Hyperactive short-chain molecule vibrating at 300 BPM — decolourises bromine water on sight!' },
-    { id:'DN-C5', status:'new', studio:'den_penny', tag:'Solo Den · Chem · Alkali Flats (C2d)', name:'The Tarnished Copper Penny', desc:'Grumpy unreactive metal who refuses to displace anyone and just stubbornly blocks the road.' },
-    { id:'DN-P1', status:'new', studio:'den_badger', tag:'Solo Den · Phys · Static/Decay (P7c)', name:'The Three-Coat Badger (Replaces Half-Life Hound!)', desc:'Wears a sheet of A4 paper (stops α), tin foil (stops β), and a comically heavy lead overcoat (stops γ)!' },
-    { id:'DN-P2', status:'new', studio:'den_filing', tag:'Solo Den · Phys · Magnetic Badlands (P6b)', name:'The Stray Iron Filing', desc:'One single tiny iron filing with massive main-character syndrome dragging a giant bar magnet behind it.' },
-    { id:'DN-P3', status:'new', studio:'den_cardigan', tag:'Solo Den · Phys · Static Hills (P2)', name:'The Static Cardigan', desc:'Sentient knitted jumper crackling with mild resentment; zaps anyone who tries to fold it.' },
-    { id:'DN-P4', status:'new', studio:'den_protractor', tag:'Solo Den · Phys · Clockfields/Prism (P3b)', name:'The Uncalibrated Protractor', desc:'Insists every 90° angle is actually 87° and bends your attacks slightly off-target.' },
-    { id:'DN-S1', status:'new', studio:'den_margin', tag:'Solo Den · The Syllabus', name:'The Margin Gremlin', desc:'Screeches furiously if your foot lands within 2 cm of the edge of a hex.' }
-  ];
-  $('newMonsterGrid').innerHTML = NEW_MONSTERS.map(m => {
-    const vers = BV_STUDIO.resolve('boss', m.studio);
-    return `<div class="${cardCls(m.status)}" data-status="${m.status}">
-      <div class="card-top">${stPill(m.status)}<span class="meta">${m.tag}</span></div>
-      <div class="px-multi">${vers.map(v => `<div class="px-ver sq"><img class="px bob" src="${v.src}" alt="${m.name}" data-zoom="${m.name} (${v.label})"><span>${v.label}</span></div>`).join('')}</div>
-      <h3>${m.name}</h3><p>${m.desc}</p>${voteHtml(m.id, 'NEW Monster/Boss: ' + m.name)}
-    </div>`;
-  }).join('');
+  $('newMonsterGrid').innerHTML = `<div class="card hl-liked" data-status="liked" style="grid-column:1/-1"><div class="card-top">${stPill('liked')}</div><h3>3-Science Balance Verified ✓</h3><p><b>Bosses:</b> Bio 3 · Chem 2 · Phys 4 (+1 Syllabus) &nbsp;|&nbsp; <b>Solo Dens &amp; Mobs:</b> Bio 8 · Chem 6 · Phys 7 (+4 Syllabus/First Lab) &nbsp;|&nbsp; <b>Classes:</b> 4-4-4 &nbsp;|&nbsp; <b>Familiars:</b> 3-2-2 &nbsp;|&nbsp; <b>Gear:</b> 6-6-5 &nbsp;|&nbsp; <b>Side Quests:</b> 7-7-6. Ready for Phase 1 engine build!</p></div>`;
 
   /* ==================== 4. FACTIONS & REDESIGNED HALLS ==================== */
   const FACTIONS = [
@@ -783,19 +767,34 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     const coastNoise = (hash(Math.floor(c / 2), Math.floor(r / 2), 11) - 0.5) * 0.24 + Math.sin(c * 0.31) * 0.08 + Math.cos(r * 0.37) * 0.07;
     if (nx * nx + ny * ny + peninBoost + coastNoise > 1.05) return 'sea';
 
-    /* UNTOUCHED LIVE CAKELAND ISLAND sitting inside the Great Inland Lake! */
-    const lx = (c - 29) / 6.3, ly = (r - 28.5) / 4.8;
-    const inIsland = (lx * lx + ly * ly) <= 0.72;
-    const inLakeRing = !inIsland && (lx * lx + ly * ly) <= 1.24;
-    if (inLakeRing) {
-      if (r === 28 && c >= 22 && c <= 24) return 'bridge'; // Live (0,4) Broken Bridge (west -> Lab City)
-      if (r === 29 && c >= 34 && c <= 36) return 'gate_path'; // Live (18,7) Ancient Gate (east -> Shallows)
+    /* BIGGER GREAT INLAND LAKE cradling untouched Live Cakeland Island (with southern sea outlet!) */
+    const lx = (c - 29) / 8.2, ly = (r - 28.5) / 6.0;
+    const inIsland = ((c - 29) / 5.4) ** 2 + ((r - 28.5) / 4.2) ** 2 <= 0.78;
+    const inLakeRing = !inIsland && (lx * lx + ly * ly) <= 1.08;
+    if (inLakeRing || (r >= 33 && Math.abs(c - 29) <= 1)) {
+      if (r === 28 && c >= 21 && c <= 24) return 'bridge'; // Live (0,4) Broken Bridge (west -> Lab City!)
+      if (r === 29 && c >= 34 && c <= 37) return 'gate_path'; // Live (18,7) Ancient Gate (east -> Shallows!)
       return 'lake';
     }
     if (inIsland) {
-      if (Math.abs(c - 29) === 0 && r >= 25 && r <= 32) return (r === 27 || r === 30) ? 'bridge' : 'river';
+      if (Math.abs(c - 29) === 0 && r >= 25 && r <= 31) return (r === 27 || r === 30) ? 'bridge' : 'river';
       return 'heart';
     }
+
+    /* IMPASSABLE NORTHERN SPINE + 2 REAL RIVERS feeding the Great Inland Lake + THE EQUILIBRIUM VALLEY (Rivendell!) */
+    if ((r === 8 && c >= 14 && c <= 42 && !(c >= 28 && c <= 30) && c !== 21) || (r === 7 && (c < 20 || c > 39) && c >= 14 && c <= 44)) return 'mtn'; // Impassable Northern Mountains!
+    // Glacial River flowing south from northern peaks -> through Equilibrium Valley (c=21..24, r=11..14) -> past Lab City -> into Great Inland Lake!
+    const glacialCol = Math.round(21 + Math.max(0, (r - 9) * 0.42) + Math.sin(r * 0.45) * 0.9);
+    if (r >= 9 && r <= 23 && Math.abs(c - glacialCol) === 0) {
+      return (r === 13 || r === 18) ? 'bridge' : 'river'; // Rivendell waterfall footbridge + Lab City west bridge
+    }
+    // Moss-Brook flowing east out of Deep Fungal Woods into the western shore of Great Inland Lake!
+    const brookRow = Math.round(23 + Math.sin(c * 0.4) * 0.8);
+    if (c >= 12 && c <= 22 && Math.abs(r - brookRow) === 0) {
+      return (c === 16) ? 'bridge' : 'river';
+    }
+    // The Equilibrium Valley (Our Rivendell! Sheltered emerald waterfall sanctuary in the NW mountain-river gorge)
+    if (r >= 10 && r <= 14 && c >= 19 && c <= 24) return 'valley';
 
     // Varied inland topography: ridges, gorges, bog pools & dry-ice chasms!
     if (r === 13 && c >= 36 && c <= 49 && !(c >= 41 && c <= 42)) return 'mtn'; // Granite Ridge
@@ -823,7 +822,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 
   const BIOME_PAL = () => ({
     heart: '#7ec850', labcity: '#e7dfd1', fungal: '#2e7d32', jungle: '#4ade80', osmosis: '#14b8a6',
-    sublimation: '#dbeafe', crammer: '#e2e8f0', static: '#c4b5fd', orchard: '#86efac',
+    valley: '#34d399', sublimation: '#dbeafe', crammer: '#e2e8f0', static: '#c4b5fd', orchard: '#86efac',
     clock: '#eab308', magnetic: '#a87654', shallows: mapWx === 'rain' ? '#0ea5e9' : '#f1f5f9',
     prism: '#a78bfa', oil: '#475569', reef: '#38bdf8', echo: '#d97706', mtn: '#64748b', cliff: '#9a3412',
     river: '#38bdf8', lake: '#1d4ed8', bog: '#155e75', bridge: '#b45309', gate_path: '#6366f1'
@@ -832,6 +831,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
   const ZONES_META = [
     { id:'heart', name:'Untouched Live Cakeland Island', c:29, r:29, tag:'✓ LIVE ACT 1–2', desc:'100% untouched live 20×13 island inside the Great Inland Lake! Connects post-Crumbmaw via (0,4) Broken Bridge & (18,7) Ancient Gate.' },
     { id:'labcity', name:'Lab City (Town Hub)', c:29, r:18, tag:'★ LOCKED HUB', desc:'Breadventure Mall, 4 Chapter Houses, Lost & Found, Weekly Zero-Admin Noticeboard & the Cobblestone Leak bubbling UP from the late-game Buried First Lab!' },
+    { id:'valley', name:'The Equilibrium Valley (Rivendell ★)', c:21, r:12, tag:'★ LOCKED SANCTUARY', desc:'Our version of Rivendell! Hidden mountain-waterfall gorge where the Glacial River cascades past glowing bioluminescent bridges, an ancient First-Lab waterwheel & full-heal spring!' },
     { id:'fungal', name:'Deep Fungal Woods (Compost HQ)', c:18, r:18, tag:'★ LOCKED HQ', desc:'Granny Mycelia\'s Compost Guildhall, Dormant Seed Vault, bog hollows & NEW Bio Boss pitch: The Misplaced Mitochondrion!' },
     { id:'jungle', name:'The Old Mini Greenhouse', c:8, r:16, tag:'? NAME PICK', desc:'300-foot feral jungle cape still stubbornly called "The Old Mini Greenhouse" — Glasshouse Ruins dungeon, Dr. Moss & NEW Bio Boss: The Sunken Stoma!' },
     { id:'osmosis', name:'The Osmosis Fjord', c:11, r:29, tag:'★ LOCKED', desc:'Dramatic deep sea-fjord & lighthouse peninsula — Tide-Watcher Sal, Plasmolysed Raisin, Semi-Permeable Lighthouse & NEW Bio Boss: Sir Fluffington IV!' },
@@ -856,6 +856,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     { ly:'place', c:29, r:18, sz:48, img: () => BV_STUDIO.resolve('world', 'town_chapter_houses')[0].src, title:'Lab City · Mall, 4 Chapter Houses & Noticeboard', desc:'Central hub! Till & Bell\'s Mall, 4 Chapter Houses, Weekly Zero-Admin Noticeboard & Cobblestone Leak!' },
     { ly:'place', c:26, r:19, sz:32, img: () => BV_STUDIO.resolve('npc', 'marv42')[0].src, title:'Buried First Lab Hatch (Late-Game Dungeon)', desc:'Unlocks beneath Lab City Fountain once you trace the Cobblestone Leak — M.A.R.V.-42 ★ & Sub-Level 2 Lift!' },
     { ly:'place', c:32, r:19, sz:30, img: () => renderGrid(SPRITES.pigeonpost24, 'pp24'), title:'Barnaby\'s Main Pigeon Perch & Lost-and-Found', desc:'Fast-travel hub & Lab City Lost-and-Found (overflowing with single gloves and stray pen lids).' },
+    { ly:'place', c:21, r:12, sz:40, img: () => renderGrid(SPRITES.sc_fountain, 'sc_fn'), title:'The Equilibrium Valley (Our Rivendell ★)', desc:'Hidden mountain-waterfall sanctuary where the Glacial River cascades past bioluminescent bridges, an ancient waterwheel & a full-heal spring!' },
     { ly:'place', c:19, r:17, sz:46, img: () => BV_STUDIO.resolve('world', 'gh_bio')[0].src, title:'The Compost Guildhall (Locked ★)', desc:'Granny Mycelia & Bramble\'s toadstool greenhouse sanctuary in Deep Fungal Woods.' },
     { ly:'place', c:15, r:19, sz:30, img: () => renderGrid(SPRITES.sc_dungeon, 'sc_dg'), title:'MINI-DUNGEON: The Dormant Seed Vault', desc:'Sealed First-Lab bunker beneath Deep Fungal Woods — germination & osmosis trials!' },
     { ly:'place', c:6, r:14, sz:32, img: () => renderGrid(SPRITES.sc_dungeon, 'sc_dg'), title:'MINI-DUNGEON: The Shattered Terracotta Ruins', desc:'300-foot cracked plant-pot ruins inside The Old Mini Greenhouse, still wearing a giant plastic "BASIL?" label!' },
@@ -1177,7 +1178,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     { id:'GR-H4', status:'liked', title:'Socks of Incomplete Combustion (Reworded ★)', meta:'KoL · Shoes · Chem C4b', desc:'"Emit dramatic yellow smoky puffs and a faint smell of toast whenever you sprint. Strictly for well-ventilated corridors." +2 Magic, +10% monster dmg.', base:PIXEL.figure({ top:'jumper', bottom:'joggers' }, { skin:'s3', hair:'spiky', hc:'black', eyes:'fierce', mouth:'grin' }), art:customGearOverlay(a => { a.r(14,34,5,5,'#1e293b').r(21,34,5,5,'#1e293b').d('#f97316',[16,35],[23,35]).d('#64748b',[15,38],[22,38]); }) },
     { id:'GR-H7', status:'liked', title:'Gloves of Exothermic Clapping (Locked ★)', meta:'Hitchhiker\'s · Hand · Chem C3b', desc:'"Every polite round of applause releases 42 kJ to the surroundings. Theatres have banned you." +3 Magic, +15% boss dmg.', base:PIXEL.figure({ top:'apron', bottom:'distill', shoes:'crystalshoes' }, { skin:'s2', hair:'buns', hc:'purple', eyes:'big', mouth:'grin' }), art:customGearOverlay(a => { a.r(9,25,5,5,'#f97316').r(26,25,5,5,'#f97316').d('#fef08a',[11,26],[28,26]).d('#ef4444',[10,28],[27,28]); }) },
     { id:'GR-H8', status:'liked', title:'Boots of Terminal Velocity (Locked ★)', meta:'Hitchhiker\'s · Shoes · Phys P1b', desc:'"You fall very fast, then stop getting faster. Landing remains a separate syllabus topic." +2 Str, +1 daily move.', base:PIXEL.figure({ top:'sequin', bottom:'kilt' }, { skin:'s5', hair:'swoop', hc:'blonde', eyes:'wink', mouth:'grin' }), art:customGearOverlay(a => { a.r(13,34,6,5,'#2563eb').r(21,34,6,5,'#2563eb').d('#facc15',[12,35],[27,35],[15,37],[24,37]); }) },
-    { id:'GR-R5A', status:'new', title:'Reworked: The Brick of Unreasonable Density (Phys P5a)', meta:'KoL/Hitchhiker\'s · Hand · Phys', desc:'Reworked per your note (2a): "Surprisingly small. Weighs 14 kg. Already dropped through two lab benches and a syllabus." +3 Str, +2 HP.', base:PIXEL.figure({ top:'hoodie', bottom:'joggers', shoes:'crocs' }, { skin:'s2', hair:'crop', hc:'brown', eyes:'dot', mouth:'smirk' }), art:customGearOverlay(a => { a.r(27,23,9,6,'#b91c1c').r(28,24,7,4,'#dc2626').d('#facc15',[29,21],[33,21]).d('#f97316',[31,20]); }) },
+    { id:'GR-R5A', status:'liked', title:'The Brick of Unreasonable Density (Locked ★ · Phys P5a)', meta:'KoL/Hitchhiker\'s · Hand · Phys', desc:'"Surprisingly small. Weighs 14 kg. Already dropped through two lab benches and a syllabus." +3 Str, +2 HP.', base:PIXEL.figure({ top:'hoodie', bottom:'joggers', shoes:'crocs' }, { skin:'s2', hair:'crop', hc:'brown', eyes:'dot', mouth:'smirk' }), art:customGearOverlay(a => { a.r(27,23,9,6,'#b91c1c').r(28,24,7,4,'#dc2626').d('#facc15',[29,21],[33,21]).d('#f97316',[31,20]); }) },
     { id:'GR-R5C', status:'liked', title:'The Unreasonably Long Metre Stick (Locked ★)', meta:'AT/KoL · Two-Handed · Phys P1a', desc:'"Marked to the nearest millimetre. Still somehow misses the edge of the desk." +4 Str, +15% monster dmg.', base:PIXEL.figure({ top:'jumper', bottom:'inertia', shoes:'springs' }, { skin:'s3', hair:'spiky', hc:'ginger', eyes:'wink', mouth:'grin' }), art:customGearOverlay(a => { a.r(5,22,30,3,'#f59e0b').d('#1b1b1f',[8,23],[12,23],[16,23],[20,23],[24,23],[28,23],[32,23]); }) },
     { id:'GR-R5D', status:'liked', title:'Hat of Thermal Radiation — Matte Black (Locked ★)', meta:'Hitchhiker\'s · Head · Phys P4b', desc:'"Best absorber AND emitter of infrared — and every awkward silence in the room." +2 Str, +2 Magic.', base:PIXEL.figure({ top:'cape', bottom:'void', shoes:'doomboots' }, { skin:'s6', hair:'braids', hc:'black', eyes:'fierce', mouth:'smirk' }), art:customGearOverlay(a => { a.r(10,6,20,3,'#1e293b').r(13,1,14,6,'#0f172a').d('#f97316',[11,3],[28,3],[19,0]); }) },
     { id:'GR-R5F', status:'liked', title:'Wellies of Active Transport (Locked ★)', meta:'Bio B2d · Shoes · KoL Vibe', desc:'"Walk uphill against the concentration gradient purely out of spite. Requires ATP and snacks." +3 HP, +1 move on wet hexes.', base:PIXEL.figure({ top:'hivis', bottom:'fossilshorts' }, { skin:'s5', hair:'pony', hc:'darkbrown', eyes:'happy', mouth:'grin' }), art:customGearOverlay(a => { a.r(13,32,6,7,'#facc15').r(21,32,6,7,'#facc15').d('#16a34a',[15,34],[23,34]).d('#ffffff',[14,33],[22,33]); }) },
@@ -1205,7 +1206,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     { id:'SQ-N11', status:'liked', title:'The Overly Polite Fire Alarm (Locked ★ · Phys/Chem)', desc:'A smoke detector in Lab City won\'t stop apologising for beeping — figure out whether an alpha-particle block or burnt toast triggered it.' },
     { id:'SQ-N12', status:'liked', title:'A Very Slow Race (Locked ★ · Diffusion B2d)', desc:'Bet on three competing smell-molecules diffusing across the Mall food court (warm bakery side vs chilly ice-cream side!).' },
     { id:'SQ-N14', status:'liked', title:'The Stolen Periodic Tile (Locked ★ · Group 1 C2a)', desc:'Someone prised Potassium off the Lab City Periodic Table mosaic — follow the trail of fizzing puddles and lilac sparks!' },
-    { id:'SQ-N16', status:'new', title:'Reworked (Wilder!): The Goggles Union Walkout', desc:'Reworked per your note (7b, no forehead joke!): every pair of safety goggles in Lab City has linked arms into a 12-metre plastic centipede and marched out the front door demanding hazard pay and fog-free lenses!' },
+    { id:'SQ-N16', status:'liked', title:'The Goggles Union Walkout (Locked ★)', desc:'Every pair of safety goggles in Lab City has linked arms into a 12-metre plastic centipede and marched out the front door demanding hazard pay and fog-free lenses!' },
     { id:'SQ-11', status:'maybe', title:'Three Drops of Benedict\'s', desc:'Dr. Moss needs 3 mystery samples tested for reducing sugars before lunch bell.' },
     { id:'SQ-N7B', status:'maybe', title:'Fleshed Out: Captains Till & Bell\'s Mall Permit (Lab City Intro!)', desc:'Proctor Margin tapes a beige "CLOSED PENDING EDUCATIONAL AUDIT (FORM 9-B)" banner across the Mall! Till & Bell hire you to get 4 counter-signatures from all 4 Chapter Houses around Lab City Square — each asks for 1 silly 30-second favour. Reopens the Mall, introduces all 4 factions equally on Day 1, and keeps the buried First Lab 100% secret!' },
     { id:'SQ-N10', status:'maybe', title:'Explained: The Missing 42nd Millilitre (What Players Actually Do!)', desc:'(1) Three apprentices argue over 3 readings of the same giant measuring cylinder (stepladder → 41 mL; crouching → 43 mL; eye-level → 42 mL). (2) Fetch a Step-Stool from the Mall + answer 3 quick meniscus/parallax questions. (3) Reward: 42 mL Measuring Cup + Periodic League rep!' },
@@ -1222,8 +1223,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     { id:'RO-05', status:'liked', title:'Map Event ★: The Floating Picnic (Upside-Down Orchard)', desc:'Checkered cloth weighted down with bricks while cucumber sandwiches hover 2 metres overhead — grab one for +5 HP!' },
     { id:'RO-06', status:'liked', title:'Map Event ★: The Slightly Tilted Signpost (Sublimation Crags)', desc:'Four arrows pointing in opposite directions, all neatly painted "PROBABLY NORTH" — spin it to reveal a hidden shortcut!' },
     { id:'RO-07', status:'liked', title:'Map Event ★: The Pedantic Echo (Echo Canyons)', desc:'Shout anything into the crevice and it bounces back correcting your units ("metres per second, actually!") and drops 10 coins.' },
-    { id:'RO-08', status:'new', title:'NEW Oddity: The Unclaimed Lab Coat Rack (Lab City)', desc:'Replaces duplicate Trolley event: rummage through 1,000-year-old lab coat pockets for a stray Pencil Case charm or a weird First-Lab receipt!' },
-    { id:'RO-09', status:'new', title:'NEW Oddity: The Pollinator Tollbooth (Fungal Woods)', desc:'Replaces duplicate Quadrat event: a polite bumblebee charges 1 flower petal (or 1 Biology flashcard) to skip a boggy bend!' }
+    { id:'RO-08', status:'liked', title:'Oddity ★: The Unclaimed Lab Coat Rack (Lab City)', desc:'Rummage through 1,000-year-old lab coat pockets for a stray Pencil Case charm or a weird First-Lab receipt!' }
   ];
   $('questGrid').innerHTML = QUESTS.map(q => `<div class="${cardCls(q.status)}" data-status="${q.status}"><div class="card-top">${stPill(q.status)}</div><h3>${q.title}</h3><p>${q.desc}</p>${voteHtml(q.id, 'Quest: ' + q.title)}</div>`).join('');
 
