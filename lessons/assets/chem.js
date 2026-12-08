@@ -2761,34 +2761,45 @@ C['conduct-test'] = el => {
 
 /* ---- 1b: interactive paper chromatography lab (random starts, realistic ink smearing, Rf guides) ---- */
 C['chromatography'] = el => {
-  el.classList.add('tool', 'nonav');
   const deck = isDeck(el);
-  const bSt = deck ? 'font-size:24px;padding:8px 16px' : 'font-size:13.5px;padding:6px 12px';
+  el.classList.add('nonav');
+  el.addEventListener('click', e => e.stopPropagation());
+  el.style.cssText += `;display:flex;flex-direction:column;gap:${deck?12:10}px;width:100%;${deck?'height:100%;':''}min-height:0;font-family:Barlow,Arial,sans-serif`;
 
-  el.innerHTML = `<div class="bar" style="flex-wrap:wrap;gap:8px;align-items:center">
-      <button type="button" class="btn ch-run on" style="${bSt}">▶ Run</button>
-      <button type="button" class="btn ch-rst" style="${bSt}">↺ Reset</button>
-      <button type="button" class="btn ch-new" style="${bSt}">↻ New sample</button>
+  const bSt = deck
+    ? 'font:800 26px/1.05 Barlow,Arial,sans-serif;padding:9px 18px;border:3px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    : 'font:800 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 12px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+  const gridCols = deck ? '1.35fr 0.65fr' : 'repeat(auto-fit,minmax(260px,1fr))';
+
+  el.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?10:7}px;align-items:center;flex:none">
+      <button type="button" class="ch-run" style="${bSt};background:#0284c7;border-color:#0284c7;color:#fff">▶ Run</button>
+      <button type="button" class="ch-rst" style="${bSt}">↺ Reset</button>
+      <button type="button" class="ch-new" style="${bSt}">↻ New sample</button>
       <span style="flex:1"></span>
-      <button type="button" class="btn ch-rf" style="${bSt}">Guides &amp; R<sub>f</sub></button>
-      <button type="button" class="btn ch-rev" style="${bSt}">Reveal X</button>
+      <button type="button" class="ch-rf" style="${bSt}">Guides &amp; R<sub>f</sub></button>
+      <button type="button" class="ch-rev" style="${bSt}">Reveal X</button>
     </div>
-    <div style="display:grid;grid-template-columns:minmax(280px,1.55fr) minmax(200px,.95fr);gap:${deck?'20px':'14px'};padding:${deck?'14px 18px':'12px 14px'};align-items:center;${deck?'flex:1;min-height:0':''}">
-      <div style="width:100%;display:flex;justify-content:center;align-items:center;min-height:0">
-        <canvas class="ch-cv" style="width:100%;max-width:${deck?'780px':'520px'};aspect-ratio:560/440;display:block;border:${deck?'3.5px':'2px'} solid #111;border-radius:14px;background:#fff"></canvas>
+    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?22:14}px;flex:1;min-height:0;align-items:stretch">
+      <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:12px;overflow:hidden;background:#fff;min-height:${deck?0:320}px;display:flex">
+        <canvas class="ch-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:560/440'}"></canvas>
       </div>
-      <div style="display:flex;flex-direction:column;gap:${deck?'16px':'11px'};min-width:0">
-        <div class="ch-sf" style="font:800 ${deck?'26px':'16px'}/1.15 'Barlow',Arial,sans-serif;color:#0369a1">Solvent front: <b>0.0 cm</b></div>
-        <input type="range" class="ch-rng" min="0" max="95" step="0.5" value="0" style="width:100%;accent-color:#0284c7;cursor:pointer;height:${deck?'14px':'8px'}" aria-label="Solvent front distance in cm">
-        <div class="ch-rflist" style="display:none;flex-wrap:wrap;gap:${deck?'8px':'6px'}"></div>
-        <div class="ch-ans" style="display:none;padding:${deck?'12px 16px':'9px 12px'};border-radius:10px;border:${deck?'3px':'2px'} solid #111;background:#f0fdf4;color:#14532d;font:800 ${deck?'28px':'17px'}/1.2 'Barlow',Arial,sans-serif"></div>
+      <div style="display:flex;flex-direction:column;gap:${deck?16:10}px;justify-content:center;min-width:0">
+        <div style="padding:${deck?'14px 18px':'10px 12px'};border-radius:10px;border:${deck?3:2}px solid #cbd5e1;background:#f8fafc">
+          <div class="ch-sf" style="font:800 ${deck?'30px':'16px'}/1.15 'Barlow',Arial,sans-serif;color:#0369a1">Solvent front: <b>0.0 cm</b></div>
+          <div style="height:${deck?12:8}px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:${deck?10:6}px">
+            <div class="ch-bar" style="height:100%;width:0%;background:#0284c7;border-radius:99px"></div>
+          </div>
+        </div>
+        <div class="ch-rflist" style="display:none;flex-wrap:wrap;gap:${deck?'10px':'6px'}"></div>
+        <div class="ch-ans" style="display:none;padding:${deck?'14px 18px':'10px 12px'};border-radius:10px;border:${deck?'3px':'2px'} solid #15803d;border-left:${deck?'10px':'6px'} solid #15803d;background:#f0fdf4;color:#14532d;font:800 ${deck?'30px':'17px'}/1.2 'Barlow',Arial,sans-serif"></div>
       </div>
     </div>`;
 
   const cv = $('.ch-cv', el), ctx = cv.getContext('2d');
   const btnRun = $('.ch-run', el), btnRst = $('.ch-rst', el), btnNew = $('.ch-new', el);
   const btnRf = $('.ch-rf', el), btnRev = $('.ch-rev', el);
-  const rng = $('.ch-rng', el), sfEl = $('.ch-sf', el), rfList = $('.ch-rflist', el), ansEl = $('.ch-ans', el);
+  const sfEl = $('.ch-sf', el), barEl = $('.ch-bar', el), rfList = $('.ch-rflist', el), ansEl = $('.ch-ans', el);
 
   const DYES = [
     { name:'Red',    rgb:[220,38,38],  hex:'#dc2626' },
@@ -2801,7 +2812,7 @@ C['chromatography'] = el => {
     { name:'Pink',   rgb:[219,39,119], hex:'#db2777' }
   ];
 
-  // Logical canvas coordinates: 560 x 440
+  // Logical canvas coordinates: 560 x 440 (uniformly scaled inside any container!)
   const CW = 560, CH = 440;
   const PAPER_X = 112, PAPER_W = 368, PAPER_TOP = 50, PAPER_BOT = 408;
   const BASE_Y = 360, TOP_CM_Y = 80; // 280 px = 10.0 cm (28 px/cm)
@@ -2820,7 +2831,7 @@ C['chromatography'] = el => {
     for (let tries = 0; tries < 80; tries++) {
       const vals = hasInsol ? [0] : [];
       while (vals.length < n) {
-        const v = Math.round((0.16 + Math.random() * 0.72) * 50) / 50; // 0.02 steps in [0.16, 0.88]
+        const v = Math.round((0.16 + Math.random() * 0.72) * 50) / 50;
         if (vals.every(u => Math.abs(u - v) >= 0.14)) vals.push(v);
       }
       if (vals.length === n) return vals.sort(() => Math.random() - 0.5);
@@ -2878,27 +2889,33 @@ C['chromatography'] = el => {
       verdict = `Mixture: ${picks.map(p => p.lbl).join(' + ')}`;
     }
 
-    // Random realistic target finish height (8.2 to 9.2 cm)
     const targetCm = Math.round((8.2 + Math.random() * 1.0) * 10) / 10;
     sample = { refs, xSpots, verdict, targetCm, grainSeed: Math.random() * 100 };
     cm = 0; running = false; showGuides = false; showReveal = false;
     syncUI();
   }
 
+  function styleToggle(btn, on, bg) {
+    btn.style.background = on ? bg : '#fff';
+    btn.style.borderColor = on ? bg : '#111';
+    btn.style.color = on ? '#fff' : '#111';
+  }
+
   function syncUI() {
-    rng.value = cm.toFixed(1);
     sfEl.innerHTML = `Solvent front: <b>${cm.toFixed(1)} cm</b>`;
+    barEl.style.width = Math.min(100, (cm / sample.targetCm) * 100).toFixed(1) + '%';
     btnRun.textContent = running ? '⏸ Pause' : (cm >= sample.targetCm - 0.05 ? '▶ Replay' : '▶ Run');
-    btnRf.classList.toggle('on', showGuides);
-    btnRev.classList.toggle('on', showReveal);
+    styleToggle(btnRf, showGuides, '#111');
+    styleToggle(btnRev, showReveal, '#15803d');
 
     if (showGuides) {
-      const pillSt = deck ? 'font-size:20px;padding:5px 11px' : 'font-size:13px;padding:3px 8px';
+      const pillSt = deck ? 'font-size:24px;padding:6px 12px' : 'font-size:13.5px;padding:4px 9px';
+      const dotSz = deck ? 14 : 10;
       rfList.style.display = 'flex';
       rfList.innerHTML = sample.refs.map(r =>
-        `<span style="display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-weight:800;${pillSt}"><i style="width:10px;height:10px;border-radius:50%;background:${r.hex};display:inline-block"></i>${r.lbl}: ${r.rf.toFixed(2)}</span>`
+        `<span style="display:inline-flex;align-items:center;gap:7px;border:2px solid #cbd5e1;border-radius:8px;background:#fff;font-weight:800;color:#111;${pillSt}"><i style="width:${dotSz}px;height:${dotSz}px;border-radius:50%;background:${r.hex};display:inline-block"></i>${r.lbl}: ${r.rf.toFixed(2)}</span>`
       ).join('') + sample.xSpots.filter(s => s.refLbl === '?').map(s =>
-        `<span style="display:inline-flex;align-items:center;gap:6px;border:1.5px dashed #94a3b8;border-radius:8px;background:#fff;font-weight:800;${pillSt}"><i style="width:10px;height:10px;border-radius:50%;background:${s.hex};display:inline-block"></i>?: ${s.rf.toFixed(2)}</span>`
+        `<span style="display:inline-flex;align-items:center;gap:7px;border:2px dashed #64748b;border-radius:8px;background:#fff;font-weight:800;color:#111;${pillSt}"><i style="width:${dotSz}px;height:${dotSz}px;border-radius:50%;background:${s.hex};display:inline-block"></i>?: ${s.rf.toFixed(2)}</span>`
       ).join('');
     } else {
       rfList.style.display = 'none';
@@ -2923,7 +2940,6 @@ C['chromatography'] = el => {
     ctx.globalCompositeOperation = 'multiply';
 
     if (!moved) {
-      // Dry / insoluble spot on pencil baseline: concentrated dot with tiny feathered bleed
       const rad = 8.2;
       const gr = ctx.createRadialGradient(x, BASE_Y, 1.5, x, BASE_Y, rad + 2.5);
       gr.addColorStop(0, `rgba(${r},${g},${b},0.92)`);
@@ -2935,16 +2951,14 @@ C['chromatography'] = el => {
       return;
     }
 
-    // Natural vertical diffusion & comet-tail smearing behind spot centre
     const prog = Math.min(1, travel / 140);
     const rx = (8.5 + prog * 5.2) * spot.wide;
     const ry = (8.5 + prog * (10.5 + spot.smear * 12));
     const tailLen = Math.min(travel * 0.72, (16 + spot.smear * 46) * Math.min(1, travel / 55));
 
-    // 1. Soft smeared tail trailing below the spot toward baseline
     const steps = 8;
     for (let k = steps; k >= 1; k--) {
-      const f = k / steps; // 1 = far tail tip, 0 = near centre
+      const f = k / steps;
       const ty = cy + f * tailLen;
       if (ty > BASE_Y + 3) continue;
       const trx = rx * (0.94 - f * 0.42);
@@ -2957,7 +2971,6 @@ C['chromatography'] = el => {
       ctx.fill();
     }
 
-    // 2. Main diffused ink blot centred cleanly at exact Rf height (cy)
     const rg = ctx.createRadialGradient(x, cy - ry * 0.08, 1.5, x, cy, Math.max(rx, ry) * 1.15);
     rg.addColorStop(0, `rgba(${r},${g},${b},0.84)`);
     rg.addColorStop(0.52, `rgba(${r},${g},${b},0.56)`);
@@ -2968,7 +2981,6 @@ C['chromatography'] = el => {
     ctx.ellipse(x, cy, rx * 1.15, ry * 1.12, 0, 0, 6.283);
     ctx.fill();
 
-    // 3. Subtle denser pigment core slightly near leading edge (realistic solvent-front concentration)
     ctx.fillStyle = `rgba(${r},${g},${b},0.28)`;
     ctx.beginPath();
     ctx.ellipse(x + Math.sin(spot.seed) * 0.8, cy - ry * 0.12, rx * 0.62, ry * 0.52, 0, 0, 6.283);
@@ -2979,24 +2991,31 @@ C['chromatography'] = el => {
 
   function draw() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (cv.width !== CW * dpr || cv.height !== CH * dpr) { cv.width = CW * dpr; cv.height = CH * dpr; }
-    ctx.save(); ctx.scale(dpr, dpr);
+    const rw = cv.clientWidth > 20 ? cv.clientWidth : CW;
+    const rh = cv.clientHeight > 20 ? cv.clientHeight : CH;
+    const tw = Math.round(rw * dpr), th = Math.round(rh * dpr);
+    if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
 
-    // Background
+    ctx.save();
+    ctx.scale(dpr, dpr);
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, CW, CH);
+    ctx.fillRect(0, 0, rw, rh);
+
+    // Uniform centered fit — zero stretching or clipping at any viewport/slide ratio!
+    const sc = Math.min(rw / CW, rh / CH);
+    ctx.translate((rw - CW * sc) / 2, (rh - CH * sc) / 2);
+    ctx.scale(sc, sc);
 
     const risePx = cm * PX_PER_CM;
     const frontY = BASE_Y - risePx;
 
-    // 1. Glass Beaker + Lid + Solvent Pool (below baseline!)
+    // 1. Glass Beaker + Lid + Solvent Pool
     ctx.fillStyle = '#f8fafc';
     ctx.beginPath();
     ctx.moveTo(86, 36); ctx.lineTo(86, 404); ctx.quadraticCurveTo(86, 424, 108, 424);
     ctx.lineTo(484, 424); ctx.quadraticCurveTo(506, 424, 506, 404); ctx.lineTo(506, 36);
     ctx.fill();
 
-    // Solvent pool at bottom (y = 386..422, safely below BASE_Y = 360)
     ctx.fillStyle = '#bae6fd';
     ctx.beginPath();
     ctx.moveTo(88, 386); ctx.lineTo(504, 386); ctx.lineTo(504, 404);
@@ -3005,18 +3024,15 @@ C['chromatography'] = el => {
     ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.moveTo(88, 386); ctx.lineTo(504, 386); ctx.stroke();
 
-    // Top glass lid + hanging rod
     ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2.6;
     ctx.beginPath(); ctx.roundRect(74, 24, 444, 12, 5); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(100, 50); ctx.lineTo(492, 50); ctx.stroke();
 
-    // 2. Chromatography Paper Strip (warm cream + subtle paper fibres)
+    // 2. Chromatography Paper Strip + Wet Wavefront
     ctx.fillStyle = '#fdfbf5';
-    ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.2;
     ctx.fillRect(PAPER_X, PAPER_TOP, PAPER_W, PAPER_BOT - PAPER_TOP);
 
-    // Subtle wet paper tint climbing from solvent pool up to wavy solvent front
     const wetTop = cm > 0.02 ? frontY : 384;
     ctx.save();
     ctx.beginPath();
@@ -3032,7 +3048,6 @@ C['chromatography'] = el => {
     ctx.fill();
     ctx.restore();
 
-    // Subtle paper grain vertical streaks
     ctx.strokeStyle = 'rgba(148,163,184,0.12)'; ctx.lineWidth = 1;
     for (let gx = PAPER_X + 14; gx < PAPER_X + PAPER_W; gx += 18) {
       ctx.beginPath(); ctx.moveTo(gx, PAPER_TOP + 2); ctx.lineTo(gx, PAPER_BOT - 2); ctx.stroke();
@@ -3040,11 +3055,11 @@ C['chromatography'] = el => {
     ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.2;
     ctx.strokeRect(PAPER_X, PAPER_TOP, PAPER_W, PAPER_BOT - PAPER_TOP);
 
-    // 3. Graphite Pencil Baseline (clearly above solvent)
+    // 3. Graphite Pencil Baseline
     ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.2;
     ctx.beginPath(); ctx.moveTo(PAPER_X + 4, BASE_Y); ctx.lineTo(PAPER_X + PAPER_W - 4, BASE_Y); ctx.stroke();
 
-    // 4. Solvent front dashed line (when moving)
+    // 4. Solvent Front Dashed Line
     if (cm > 0.05) {
       ctx.save();
       ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.2; ctx.setLineDash([7, 5]);
@@ -3055,14 +3070,14 @@ C['chromatography'] = el => {
       ctx.restore();
     }
 
-    // 5. Realistic Smeared Spots (clip cleanly to paper)
+    // 5. Realistic Smeared Spots
     ctx.save();
     ctx.beginPath(); ctx.rect(PAPER_X + 1, PAPER_TOP + 1, PAPER_W - 2, PAPER_BOT - PAPER_TOP - 2); ctx.clip();
     sample.xSpots.forEach(sp => drawSmearedSpot(LANES[0], risePx, sp));
     sample.refs.forEach((rf, i) => drawSmearedSpot(LANES[i + 1], risePx, rf));
     ctx.restore();
 
-    // 6. Optional Alignment Guides & Spot-Centre Crosshairs (when Guides & Rf OR Reveal is ON)
+    // 6. Optional Alignment Guides & Spot-Centre Crosshairs
     if ((showGuides || showReveal) && cm > 0.3) {
       ctx.save();
       sample.xSpots.forEach(sp => {
@@ -3072,7 +3087,6 @@ C['chromatography'] = el => {
         ctx.setLineDash([5, 4]);
         ctx.beginPath(); ctx.moveTo(PAPER_X, y); ctx.lineTo(PAPER_X + PAPER_W, y); ctx.stroke();
         ctx.setLineDash([]);
-        // Spot-centre dot
         ctx.fillStyle = '#fff'; ctx.strokeStyle = '#111'; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.arc(LANES[0], y, 3.2, 0, 6.283); ctx.fill(); ctx.stroke();
       });
@@ -3086,7 +3100,7 @@ C['chromatography'] = el => {
       ctx.restore();
     }
 
-    // 7. Lane Labels (X, A, B, C, D) right under baseline
+    // 7. Lane Labels (X, A, B, C, D)
     ctx.font = '900 18px Barlow,Arial,sans-serif'; ctx.textAlign = 'center';
     ctx.fillStyle = '#111';
     ctx.fillText('X', LANES[0], BASE_Y + 21);
@@ -3095,14 +3109,14 @@ C['chromatography'] = el => {
       ctx.fillText(rf.lbl, LANES[i + 1], BASE_Y + 21);
     });
 
-    // 8. Outer Beaker Glass Outline (drawn on top for crisp glassware look)
+    // 8. Outer Beaker Glass Outline
     ctx.strokeStyle = '#111'; ctx.lineWidth = 3.8;
     ctx.beginPath();
     ctx.moveTo(86, 36); ctx.lineTo(86, 404); ctx.quadraticCurveTo(86, 424, 108, 424);
     ctx.lineTo(484, 424); ctx.quadraticCurveTo(506, 424, 506, 404); ctx.lineTo(506, 36);
     ctx.stroke();
 
-    // 9. Clean 0–10 cm Ruler along left side of beaker
+    // 9. Clean 0–10 cm Ruler
     ctx.strokeStyle = '#334155'; ctx.fillStyle = '#334155'; ctx.lineWidth = 1.8;
     ctx.beginPath(); ctx.moveTo(64, BASE_Y); ctx.lineTo(64, TOP_CM_Y); ctx.stroke();
     ctx.font = '800 13px Barlow,Arial,sans-serif'; ctx.textAlign = 'right';
@@ -3128,22 +3142,23 @@ C['chromatography'] = el => {
   btnNew.onclick = e => { e.stopPropagation(); makeSample(); draw(); };
   btnRf.onclick  = e => { e.stopPropagation(); showGuides = !showGuides; syncUI(); draw(); };
   btnRev.onclick = e => { e.stopPropagation(); showReveal = !showReveal; syncUI(); draw(); };
-  rng.oninput    = () => { running = false; cm = +rng.value; syncUI(); draw(); };
 
   if (window.IntersectionObserver) {
-    new IntersectionObserver(es => { active = es[0].isIntersecting; }, { threshold: 0.05 }).observe(el);
+    new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) draw(); }, { threshold: 0.05 }).observe(el);
   }
 
   makeSample();
   draw();
 
-  let lastT = performance.now();
+  let lastT = performance.now(), lastW = 0, lastH = 0;
   (function tick(now) {
     requestAnimationFrame(tick);
     const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
-    if (!active || document.hidden || !el.isConnected) return;
-    if (running) {
-      // Natural capillary slowdown: brisk off the baseline, slower near the top
+    if (!el.isConnected || document.hidden) return;
+    const cw = cv.clientWidth, ch = cv.clientHeight;
+    if (cw < 20 || ch < 20) return;
+    if (cw !== lastW || ch !== lastH) { lastW = cw; lastH = ch; draw(); }
+    if (active && running) {
       const rate = 2.6 / (0.55 + cm * 0.22);
       cm += dt * rate;
       if (cm >= sample.targetCm) { cm = sample.targetCm; running = false; }
