@@ -235,7 +235,17 @@ const BL_EXP = (() => {
     { ly: 'event', c: 50, r: 29, ic: '❓', odd: 'echo', name: 'Oddity: The Pedantic Echo', desc: 'Corrects your units ("metres per second, actually!") and drops 10 coins.' },
     { ly: 'event', c: 57, r: 15, ic: '📦', name: 'Treasure Cove: Magnetic Sea-Stack', desc: 'Hop 1 water tile with Gerald the Space Hopper for a Cursed Chest!' },
     { ly: 'event', c: 56, r: 24, ic: '📦', name: 'Treasure Cove: Prism Islet', desc: 'Space-Hopper islet holding First-Lab Sticky Note #11 & optics loot!' },
-    { ly: 'event', c: 17, r: 27, ic: '📦', name: 'Treasure Cove: Fjord Cliff Alcove', desc: 'Sentient Pogo Stick cliff-leap alcove overlooking Osmosis Fjord!' }
+    { ly: 'event', c: 17, r: 27, ic: '📦', name: 'Treasure Cove: Fjord Cliff Alcove', desc: 'Sentient Pogo Stick cliff-leap alcove overlooking Osmosis Fjord!' },
+    // 9 Locked Round 9 Solo Den Mobs (3-Hex Rule!)
+    { ly: 'boss', c: 10, r: 15, ic: '🐝', den: 'bee', name: 'Solo Den: The Pollinator Bouncer', desc: 'Old Mini Greenhouse (Bio B3a) · +25c & +15 Bio Rep.' },
+    { ly: 'boss', c: 14, r: 24, ic: '🥬', den: 'celery', name: 'Solo Den: The Wilted Celery Stalk', desc: 'Osmosis Fjord (Bio B2d) · +25c & +15 Bio Rep.' },
+    { ly: 'boss', c: 27, r: 19, ic: '🧬', den: 'plasmid', name: 'Solo Den: The Runaway Plasmid', desc: 'Lab City / First Lab (Bio B5c) · +25c & +15 Bio Rep.' },
+    { ly: 'boss', c: 7, r: 19, ic: '🌿', den: 'fern', name: 'Solo Den: The Over-Watered Fern', desc: 'Old Mini Greenhouse (Bio B2e) · +25c & +15 Bio Rep.' },
+    { ly: 'boss', c: 43, r: 30, ic: '🫧', den: 'lithium', name: 'Solo Den: The Fizzing Lithium Pebble', desc: 'Alkali Flats (Chem C2a) · +25c & +15 Chem Rep.' },
+    { ly: 'boss', c: 42, r: 27, ic: '🪙', den: 'penny', name: 'Solo Den: The Tarnished Copper Penny', desc: 'Shallows / Alkali Flats (Chem C2d) · +25c & +15 Chem Rep.' },
+    { ly: 'boss', c: 37, r: 11, ic: '🦡', den: 'badger', name: 'Solo Den: The Three-Coat Badger (α/β/γ)', desc: 'Static Hills (Phys P7c) · +25c & +15 Phys Rep.' },
+    { ly: 'boss', c: 43, r: 20, ic: '📐', den: 'protractor', name: 'Solo Den: The Uncalibrated Protractor', desc: 'Clockfields / Prism (Phys P3b) · +25c & +15 Phys Rep.' },
+    { ly: 'boss', c: 32, r: 5, ic: '📏', den: 'margin', name: 'Solo Den: The Margin Gremlin', desc: 'The Syllabus · +25c & +15 Phys/Syllabus Rep.' }
   ];
 
   const ROADS = [
@@ -250,6 +260,11 @@ const BL_EXP = (() => {
     [[40,24],[38,29],[38,32],[44,32],[51,31]]
   ];
 
+  /* Hex cube distance & odd-r neighbours for real hex-by-hex walking & fog-of-war */
+  const cube = (c, r) => { const x = c - (r - (r & 1)) / 2; return [x, r, -x - r]; };
+  const hexDist = (a, b) => { const p = cube(a[0], a[1]), q = cube(b[0], b[1]); return Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), Math.abs(p[2] - q[2])); };
+  const unkey = k => String(k || '23,28').split(',').map(Number);
+
   /* ==================== INTERACTIVE 60×38 VIEWPORT RENDERER ==================== */
   function mount(containerEl, opts = {}) {
     const wx = dailyWeather(opts.date);
@@ -257,31 +272,38 @@ const BL_EXP = (() => {
     const kevin = roamingPos('kevin', opts.date);
     const exam = roamingPos('examiner', opts.date);
     const layers = { place: true, boss: true, gate: true, event: true, roam: true };
-    let zoom = 'fit';
+    const isDev = (typeof location !== 'undefined' && /^staging--|^deploy-preview-|^localhost$|^127\.0\.0\.1$/.test(location.hostname));
+    let zoom = '1.4', fogOn = true;
 
     containerEl.innerHTML = `
       <div style="background:#14131d;color:#fff;border:2px solid #111;font-family:Barlow,Arial,sans-serif">
         <div style="padding:8px 12px;background:#1d1b29;border-bottom:2px solid #312e44;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
-          <div><b style="font:900 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15">Act 2+ Expanded Continent (60×38)</b> <span style="font-size:12.5px;color:#cbd5e1;margin-left:6px">${wx.icon} <b>${wx.name}</b> · ${wx.effect}</span></div>
+          <div>
+            <b style="font:900 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15">Act 2+ Continent (60×38)</b>
+            <span id="expHudStats" style="font-size:12.5px;color:#fef08a;font-weight:700;margin-left:8px"></span>
+            <span style="font-size:12px;color:#cbd5e1;margin-left:8px">${wx.icon} <b>${wx.name}</b></span>
+          </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button type="button" class="btn" id="expHubBtn" style="padding:4px 9px;font-size:12.5px;background:#dcfce7;color:#14532d">🏛 Lab City Hub</button>
             <button type="button" class="btn" id="expChainsBtn" style="padding:4px 9px;font-size:12.5px;background:#ede9fe;color:#4c1d95">⛓️ Chains &amp; 14 Notes</button>
             <button type="button" class="btn" id="expLabBtn" style="padding:4px 9px;font-size:12.5px;background:#fee2e2;color:#7f1d1d">🕳️ Act 3: First Lab</button>
             <button type="button" class="btn" id="expNoticeBtn" style="padding:4px 9px;font-size:12.5px;background:#fde047;color:#111">📋 Noticeboard (${board.week})</button>
-            ${opts.onBack ? '<button type="button" class="btn" id="expBackBtn" style="padding:4px 9px;font-size:12.5px">← Back to Live Cakeland Island</button>' : ''}
+            <button type="button" class="btn" id="expFogBtn" style="padding:4px 9px;font-size:12.5px;background:#334155;color:#fff">🌫️ Fog: ON</button>
+            ${isDev ? '<button type="button" class="btn" id="expDevBtn" style="padding:4px 9px;font-size:12px;background:#fef9c3;color:#111;border-style:dashed">🛠 +5 Moves / +100c</button>' : ''}
+            ${opts.onBack ? '<button type="button" class="btn" id="expBackBtn" style="padding:4px 9px;font-size:12.5px">← Back to Cakeland</button>' : ''}
           </div>
         </div>
         <div id="expHubPanel" hidden></div>
         <div style="padding:6px 12px;background:#232132;border-bottom:1.5px solid #312e44;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between">
           <div id="expZoomBar" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">
             <span style="font-size:11px;color:#a1a1aa;text-transform:uppercase;font-weight:700">Zoom:</span>
-            <button type="button" data-z="fit" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">Fit</button>
-            <button type="button" data-z="1.4" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #555;background:#181820;color:#fff;cursor:pointer">1.4×</button>
+            <button type="button" data-z="fit" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #555;background:#181820;color:#fff;cursor:pointer">Fit</button>
+            <button type="button" data-z="1.4" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">1.4×</button>
             <button type="button" data-z="2.2" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #555;background:#181820;color:#fff;cursor:pointer">2.2×</button>
           </div>
           <div id="expLayerBar" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">
             <button type="button" data-ly="place" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">🏛 Places</button>
-            <button type="button" data-ly="boss" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">⚔ Bosses</button>
+            <button type="button" data-ly="boss" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">⚔ Bosses &amp; Dens</button>
             <button type="button" data-ly="gate" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">🚧 Gates &amp; Underworld</button>
             <button type="button" data-ly="event" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">❓ Events &amp; Coves</button>
             <button type="button" data-ly="roam" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">👣 Roaming</button>
@@ -292,7 +314,7 @@ const BL_EXP = (() => {
           <svg id="expSvg" viewBox="0 0 ${VB_W} ${VB_H}" width="${VB_W}" height="${VB_H}" style="display:block;background:#23577a"></svg>
         </div>
         <div id="expInfo" style="padding:10px 14px;background:#fffdf5;color:#111;border-top:2px solid #111;font-size:14px">
-          <b>Phase 1 Live Engine Active:</b> Drag to pan, zoom in, or click any Zone, Pacing Gate, Boss, Underworld Shortcut, or Roaming NPC!
+          <b>Walk hex-by-hex!</b> Click any golden-outlined neighbouring hex to step there (1 move), clear fog-of-war, fight Solo Dens/Bosses, or toggle <b>🌫️ Fog</b> to inspect the full 60×38 continent!
         </div>
       </div>
     `;
@@ -308,54 +330,130 @@ const BL_EXP = (() => {
     const vp = containerEl.querySelector('#expVp');
     const svg = containerEl.querySelector('#expSvg');
     const info = containerEl.querySelector('#expInfo');
+    const hudStats = containerEl.querySelector('#expHudStats');
+
+    function isWalkableBiome(b, st) {
+      if (['sea', 'lake', 'mtn', 'river'].includes(b)) return false;
+      if (b === 'cliff') return !!(st && st.steeds && st.steeds.includes('pogo'));
+      return true;
+    }
+
+    function stepTo(c, r) {
+      if (typeof BL_SYS === 'undefined') return;
+      const st = BL_SYS.load(), cur = unkey(st.at), b = biomeAt(c, r);
+      const d = hexDist(cur, [c, r]);
+      // Allow 1-step adjacent walk, OR 2-step water-hop with Gerald the Space Hopper!
+      const canHop = d === 2 && st.steeds.includes('hopper') && isWalkableBiome(b, st);
+      if (d !== 1 && !canHop) return;
+      if (!isWalkableBiome(b, st)) {
+        info.innerHTML = `<b>Blocked terrain (${b}):</b> Cannot walk here${b === 'cliff' ? ' without Sentient Pogo Stick!' : '.'}`;
+        return;
+      }
+      // Enforce Pacing Gates!
+      const gate = GATES.find(g => g.c === c && g.r === r);
+      if (gate) {
+        const gSt = BL_SYS.checkGate(gate.id, st);
+        if (!gSt.open && gate.type === 'hard') {
+          info.innerHTML = `<b>🔒 BLOCKED by ${gate.name}:</b> ${gSt.why}`;
+          return;
+        }
+      }
+      if (!BL_SYS.spendMove()) {
+        info.innerHTML = `<b>Out of moves for today!</b> Come back tomorrow (or do a revision mission / equip a Steed) for more moves!`;
+        return;
+      }
+      const nextKey = c + ',' + r;
+      st.at = nextKey;
+      if (!st.visited.includes(nextKey)) st.visited.push(nextKey);
+      BL_SYS.save(st);
+      info.innerHTML = `<b>Stepped to (${c},${r})</b> · Biome: <b>${b.toUpperCase()}</b> · Moves left: <b>${BL_SYS.getMoves()}</b>`;
+      draw();
+      // Auto-trigger POI if stepping directly onto one!
+      const hit = POIS.find(p => p.c === c && p.r === r);
+      if (hit) triggerPoi(hit);
+    }
+
+    function triggerPoi(p) {
+      info.innerHTML = `<b>${p.ic} ${p.name}</b> — ${p.desc} <span style="color:#6b7280">(${p.c},${p.r})</span>`;
+      if (!hubPanel) return;
+      if (p.firstlab && typeof BL_END !== 'undefined') BL_END.openFirstLab(hubPanel, draw);
+      else if (p.boss && typeof BL_END !== 'undefined') BL_END.openBoss(p.boss, hubPanel, draw);
+      else if (p.den && typeof BL_END !== 'undefined') BL_END.openDen(p.den, hubPanel, draw);
+      else if (typeof BL_DUN !== 'undefined') {
+        if (p.dun) BL_DUN.openDungeon(p.dun, hubPanel, () => draw());
+        else if (p.shop) BL_DUN.openShop(p.shop, hubPanel);
+        else if (p.odd) BL_DUN.openOddity(p.odd, hubPanel);
+      }
+    }
 
     function draw() {
+      const st = (typeof BL_SYS !== 'undefined') ? BL_SYS.load() : { at: '23,28', visited: ['23,28'], steeds: [] };
+      const cur = unkey(st.at);
+      const visPts = (st.visited || ['23,28']).map(unkey);
+      const sight = (st.charms && st.charms.includes('ruler')) ? 3 : 2;
+      const isVis = (c, r) => !fogOn || visPts.some(p => hexDist(p, [c, r]) <= sight);
+      if (hudStats && typeof BL_SYS !== 'undefined') {
+        hudStats.textContent = `🪙 ${BL_SYS.getCoins()}c · 👣 ${BL_SYS.getMoves()} moves · 📍 (${cur[0]},${cur[1]})`;
+      }
+
       let sea = `<rect width="${VB_W}" height="${VB_H}" fill="#23577a"/>`, rims = '', land = '', roads = '', markers = '', labels = '';
       for (let r = 0; r < CROWS; r++) {
         for (let c = 0; c < CCOLS; c++) {
           const b = biomeAt(c, r); if (b === 'sea') continue;
-          const [x, y] = hPos(c, r), col = pal[b] || '#7ec850';
+          const [x, y] = hPos(c, r), seen = isVis(c, r), adj = hexDist(cur, [c, r]) === 1 && isWalkableBiome(b, st);
+          const col = seen ? (pal[b] || '#7ec850') : '#1e293b';
           if (b !== 'river' && b !== 'lake' && b !== 'bog') {
             const c0 = hCorner(x, y, 0, HR + 0.4), c1 = hCorner(x, y, 1, HR + 0.4), c2 = hCorner(x, y, 2, HR + 0.4), c3 = hCorner(x, y, 3, HR + 0.4);
             const lift = b === 'mtn' ? 8 : b === 'cliff' ? 7 : 4.5;
             rims += `<polygon points="${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1]+lift).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1]+lift).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1]+lift).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1]+lift).toFixed(1)}" fill="${shadeHex(col, -0.28)}" stroke="#1b1b1f" stroke-width="0.6"/>`;
           }
-          const jit = (hash(c, r, 7) - 0.5) * (b === 'crammer' || b === 'lake' ? 0.02 : 0.08);
-          land += `<polygon points="${hPts(x, y, HR + 0.4)}" fill="${shadeHex(col, jit)}" stroke="#1b1b1f44" stroke-width="0.8"/>`;
-          if (b === 'mtn') {
+          const jit = seen ? (hash(c, r, 7) - 0.5) * (b === 'crammer' || b === 'lake' ? 0.02 : 0.08) : 0;
+          land += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.4)}" fill="${shadeHex(col, jit)}" stroke="${adj ? '#facc15' : '#1b1b1f44'}" stroke-width="${adj ? '2.4' : '0.8'}" style="${adj ? 'cursor:pointer' : ''}"/>`;
+          if (seen && b === 'mtn') {
             land += `<polygon points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-11).toFixed(1)},${(y+7).toFixed(1)} ${(x+11).toFixed(1)},${(y+7).toFixed(1)}" fill="#475569" stroke="#1b1b1f" stroke-width="1.2"/><polygon points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-4.5).toFixed(1)},${(y-5).toFixed(1)} ${(x+4.5).toFixed(1)},${(y-5).toFixed(1)}" fill="#f8fafc"/>`;
-          } else if (b === 'bridge') {
+          } else if (seen && b === 'bridge') {
             land += `<rect x="${(x - 13).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="26" height="10" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.3"/>`;
           }
         }
       }
       ROADS.forEach(p => {
         const pts = p.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
-        roads += `<polyline points="${pts}" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round" opacity=".55"/><polyline points="${pts}" fill="none" stroke="#fef08a" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 5"/>`;
+        roads += `<polyline points="${pts}" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round" opacity="${fogOn ? '.22' : '.55'}"/><polyline points="${pts}" fill="none" stroke="#fef08a" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 5" opacity="${fogOn ? '.32' : '1'}"/>`;
       });
       if (layers.gate) {
         UNDERWORLD_LINKS.forEach(u => {
           const pts = u.path.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
-          roads += `<polyline points="${pts}" fill="none" stroke="#1e1b4b" stroke-width="6.5" stroke-linecap="round" opacity=".75"/><polyline points="${pts}" fill="none" stroke="#c084fc" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 6"/>`;
+          roads += `<polyline points="${pts}" fill="none" stroke="#1e1b4b" stroke-width="6.5" stroke-linecap="round" opacity=".6"/><polyline points="${pts}" fill="none" stroke="#c084fc" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 6"/>`;
         });
         GATES.forEach((g, idx) => {
           const [x, y] = hPos(g.c, g.r);
-          const st = (typeof BL_SYS !== 'undefined') ? BL_SYS.checkGate(g.id) : { open: false };
-          const col = st.open ? '#16a34a' : g.type === 'soft' ? '#f59e0b' : '#dc2626';
-          markers += `<g style="cursor:pointer" data-gate="${idx}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="${col}" stroke="#111" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="14">${st.open ? '🔓' : '🔒'}</text></g>`;
+          const gst = (typeof BL_SYS !== 'undefined') ? BL_SYS.checkGate(g.id, st) : { open: false };
+          const col = gst.open ? '#16a34a' : g.type === 'soft' ? '#f59e0b' : '#dc2626';
+          markers += `<g style="cursor:pointer" data-gate="${idx}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="${col}" stroke="#111" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="14">${gst.open ? '🔓' : '🔒'}</text></g>`;
         });
       }
       POIS.forEach((p, idx) => {
-        if (!layers[p.ly]) return;
+        if (!layers[p.ly] || (!isVis(p.c, p.r) && p.ly !== 'place')) return;
         const [x, y] = hPos(p.c, p.r);
-        const bg = p.ly === 'boss' ? '#991b1b' : p.ly === 'event' ? '#facc15' : p.ly === 'gate' ? '#7c3aed' : '#111827';
-        markers += `<g style="cursor:pointer" data-poi="${idx}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.ly === 'event' ? 12 : 15}" fill="${bg}" stroke="#fff" stroke-width="1.8"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="${p.ly === 'event' ? 13 : 16}">${p.ic}</text></g>`;
+        const bg = p.den ? '#0284c7' : p.ly === 'boss' ? '#991b1b' : p.ly === 'event' ? '#facc15' : p.ly === 'gate' ? '#7c3aed' : '#111827';
+        const op = isVis(p.c, p.r) ? '1' : '0.42';
+        markers += `<g style="cursor:pointer" opacity="${op}" data-poi="${idx}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.ly === 'event' || p.den ? 12 : 15}" fill="${bg}" stroke="#fff" stroke-width="1.8"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="${p.ly === 'event' || p.den ? 13 : 16}">${p.ic}</text></g>`;
       });
       if (layers.roam) {
         [kevin, exam].filter(Boolean).forEach((rm, idx) => {
+          if (!isVis(rm.c, rm.r)) return;
           const [x, y] = hPos(rm.c, rm.r);
           markers += `<g style="cursor:pointer" data-roam="${idx}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" fill="#0ea5e9" stroke="#fef08a" stroke-width="2.4"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="15">👣</text></g>`;
         });
+      }
+      // Live Player Pixel Avatar on current hex!
+      {
+        const [px, py] = hPos(cur[0], cur[1]);
+        let figUrl = '';
+        try { if (typeof PIXEL !== 'undefined' && typeof ADV !== 'undefined') figUrl = PIXEL.figure(ADV.eq(), ADV.look()); } catch (e) {}
+        markers += figUrl
+          ? `<g pointer-events="none"><ellipse cx="${px.toFixed(1)}" cy="${(py + 12).toFixed(1)}" rx="13" ry="5" fill="#0007"/><image href="${figUrl}" x="${(px - 19).toFixed(1)}" y="${(py - 32).toFixed(1)}" width="38" height="48" style="image-rendering:pixelated"/></g>`
+          : `<g pointer-events="none"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="13" fill="#facc15" stroke="#111" stroke-width="2.5"/><text x="${px.toFixed(1)}" y="${(py + 5).toFixed(1)}" text-anchor="middle" font-size="14">🧑</text></g>`;
       }
       ZONES.forEach(z => {
         const [x, y] = hPos(z.c, z.r);
@@ -365,18 +463,14 @@ const BL_EXP = (() => {
       });
       svg.innerHTML = sea + rims + land + roads + markers + labels;
 
+      svg.querySelectorAll('[data-hex]').forEach(el => el.onclick = () => {
+        const [hc, hr] = el.dataset.hex.split(',').map(Number);
+        stepTo(hc, hr);
+      });
       svg.querySelectorAll('[data-poi]').forEach(el => el.onclick = () => {
         const p = POIS[+el.dataset.poi]; if (!p) return;
-        info.innerHTML = `<b>${p.ic} ${p.name}</b> — ${p.desc} <span style="color:#6b7280">(${p.c},${p.r})</span>`;
-        if (hubPanel) {
-          if (p.firstlab && typeof BL_END !== 'undefined') BL_END.openFirstLab(hubPanel, draw);
-          else if (p.boss && typeof BL_END !== 'undefined') BL_END.openBoss(p.boss, hubPanel, draw);
-          else if (typeof BL_DUN !== 'undefined') {
-            if (p.dun) BL_DUN.openDungeon(p.dun, hubPanel, () => draw());
-            else if (p.shop) BL_DUN.openShop(p.shop, hubPanel);
-            else if (p.odd) BL_DUN.openOddity(p.odd, hubPanel);
-          }
-        }
+        if (!fogOn || hexDist(cur, [p.c, p.r]) <= 2) triggerPoi(p);
+        else info.innerHTML = `<b>${p.ic} ${p.name}</b> — Walk closer (or fly via Pigeon Post / toggle Fog) to enter!`;
       });
       svg.querySelectorAll('[data-gate]').forEach(el => el.onclick = () => {
         const g = GATES[+el.dataset.gate]; if (!g) return;
@@ -427,8 +521,27 @@ const BL_EXP = (() => {
     const hubBtn = containerEl.querySelector('#expHubBtn');
     const jumpZone = zid => {
       const z = ZONES.find(x => x.id === zid); if (!z) return;
+      if (typeof BL_SYS !== 'undefined') {
+        const s = BL_SYS.load(), k = z.c + ',' + z.r;
+        s.at = k; if (!s.visited.includes(k)) s.visited.push(k);
+        BL_SYS.save(s); draw();
+      }
       applyZoom('2.2', z.c, z.r);
-      info.innerHTML = `<b>🕊️ Landed at ${z.name}</b> (Ring ${z.ring}) — ${z.desc}`;
+      info.innerHTML = `<b>🕊️ Flew to ${z.name}</b> (Ring ${z.ring}) — ${z.desc}`;
+    };
+    const fogBtn = containerEl.querySelector('#expFogBtn');
+    if (fogBtn) fogBtn.onclick = () => {
+      fogOn = !fogOn;
+      fogBtn.textContent = fogOn ? '🌫️ Fog: ON' : '👁️ Fog: REVEALED';
+      fogBtn.style.background = fogOn ? '#334155' : '#16a34a';
+      draw();
+    };
+    const devBtn = containerEl.querySelector('#expDevBtn');
+    if (devBtn && typeof BL_SYS !== 'undefined') devBtn.onclick = () => {
+      const s = BL_SYS.load(); s.moves = (s.moves || 0) + 5; BL_SYS.save(s);
+      BL_SYS.award({ coins: 100 });
+      draw();
+      info.innerHTML = `<b>🛠 Staging Test Boost:</b> +5 moves &amp; +100 coins added!`;
     };
     if (hubBtn && hubPanel && typeof BL_SYS !== 'undefined') {
       hubBtn.onclick = () => {
@@ -460,8 +573,12 @@ const BL_EXP = (() => {
     window.addEventListener('mouseup', onUp);
     containerEl._expCleanup = () => { window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp); };
 
+    const startPos = (typeof BL_SYS !== 'undefined') ? unkey(BL_SYS.load().at) : [23, 28];
     draw();
-    applyZoom('fit');
+    applyZoom('1.4', startPos[0], startPos[1]);
+    if (typeof BL_SYS !== 'undefined' && BL_SYS.syncFromCloud) {
+      BL_SYS.syncFromCloud().then(updated => { if (updated) draw(); });
+    }
   }
 
   return { CCOLS, CROWS, ZONES, GATES, UNDERWORLD_LINKS, POIS, ROAMERS, biomeAt, dailyWeather, weeklyBounties, roamingPos, mount };

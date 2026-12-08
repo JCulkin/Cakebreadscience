@@ -279,6 +279,10 @@ const BL_DUN = (() => {
         if (typeof BL_SYS !== 'undefined') {
           const st = BL_SYS.load();
           if (!st.questsDone.includes(d.unlockQuest)) { st.questsDone.push(d.unlockQuest); BL_SYS.save(st); }
+          const sciKey = d.sci === 'b' ? 'bio' : d.sci === 'c' ? 'chem' : 'phys';
+          const aw = BL_SYS.award({ coins: 60, sci: sciKey, rep: 25, onceKey: 'dun:' + d.id });
+          if (aw.ok) choiceOut += ` (+60c & +25 ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''})`;
+          else choiceOut += ' (Daily dungeon reward already claimed!)';
         }
         draw();
         if (onComplete) onComplete(d);
@@ -308,8 +312,14 @@ const BL_DUN = (() => {
     </div>`;
     panelEl.querySelector('#shCloseBtn').onclick = () => { panelEl.hidden = true; };
     panelEl.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
-      const it = sh.stock[+b.dataset.buy];
-      panelEl.querySelector('#shOut').textContent = `✓ Bought ${it.name}! (${it.desc})`;
+      const it = sh.stock[+b.dataset.buy], out = panelEl.querySelector('#shOut');
+      if (typeof BL_SYS !== 'undefined' && !BL_SYS.spendCoins(it.cost)) {
+        out.style.color = '#dc2626';
+        out.textContent = `Not enough coins! Need ${it.cost}c (you have ${BL_SYS.getCoins()}c).`;
+        return;
+      }
+      out.style.color = '#15803d';
+      out.textContent = `✓ Bought ${it.name} for ${it.cost}c! (${it.desc})`;
     });
   }
 
@@ -327,7 +337,13 @@ const BL_DUN = (() => {
     </div>`;
     panelEl.querySelector('#odCloseBtn').onclick = () => { panelEl.hidden = true; };
     panelEl.querySelectorAll('[data-od]').forEach(b => b.onclick = () => {
-      panelEl.querySelector('#odOut').textContent = '★ ' + o.opts[+b.dataset.od].out;
+      const out = panelEl.querySelector('#odOut');
+      let note = '';
+      if (typeof BL_SYS !== 'undefined') {
+        const aw = BL_SYS.award({ coins: 10, onceKey: 'odd:' + id });
+        note = aw.ok ? ' (+10c added!)' : ' (Already claimed today!)';
+      }
+      out.textContent = '★ ' + o.opts[+b.dataset.od].out + note;
     });
   }
 

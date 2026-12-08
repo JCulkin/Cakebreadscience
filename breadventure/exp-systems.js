@@ -91,7 +91,12 @@ const BL_SYS = (() => {
 
   function defaultState() {
     return {
+      at: '23,28',
+      visited: ['23,28', '22,27', '24,28'],
+      moves: 6,
+      moveDay: '',
       guilds: { bio: 0, chem: 0, phys: 0, rote: 0 },
+      rep: { bio: 0, chem: 0, phys: 0, rote: 0 },
       activeClass: null,
       steeds: [], activeSteed: null,
       familiars: ['tardigrade'], activeFamiliar: 'tardigrade',
@@ -99,8 +104,17 @@ const BL_SYS = (() => {
       lunchbox: { tested: {}, day: '' },
       perches: ['labcity', 'valley'],
       lostFoundDay: '',
-      questsDone: []
+      questsDone: [],
+      claimedToday: {},
+      localCoins: 100
     };
+  }
+
+  const RANK_THRESH = [0, 1, 40, 100, 180, 280];
+  function rankFromRep(r) {
+    let rk = 0;
+    for (let i = 1; i < RANK_THRESH.length; i++) if ((r || 0) >= RANK_THRESH[i]) rk = i;
+    return rk;
   }
 
   function load() {
@@ -109,14 +123,103 @@ const BL_SYS = (() => {
       const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
       s = Object.assign(s, raw);
       s.guilds = Object.assign({ bio: 0, chem: 0, phys: 0, rote: 0 }, raw.guilds || {});
+      s.rep = Object.assign({ bio: 0, chem: 0, phys: 0, rote: 0 }, raw.rep || {});
       s.lunchbox = Object.assign({ tested: {}, day: '' }, raw.lunchbox || {});
+      s.claimedToday = raw.claimedToday || {};
+      if (!Array.isArray(s.visited) || !s.visited.length) s.visited = ['23,28'];
+      // Daily move refresh (2 base moves/day + steed bonus, capped at 6 banked)
+      const today = new Date().toISOString().slice(0, 10);
+      if (s.moveDay && s.moveDay !== today) {
+        const bonus = s.activeSteed === 'trolley' ? 3 : 0;
+        s.moves = Math.min(8, (s.moves || 0) + 2 + bonus);
+        s.moveDay = today;
+      } else if (!s.moveDay) { s.moveDay = today; }
     } catch (e) {}
     return s;
   }
   function save(s) {
+    // Sync guild ranks from rep (never demote)
+    for (const k of ['bio', 'chem', 'phys', 'rote']) {
+      s.guilds[k] = Math.max(s.guilds[k] || 0, rankFromRep(s.rep[k] || 0));
+    }
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
     if (typeof ADV !== 'undefined' && ADV.S) { ADV.S.exp = s; }
+    // Persist to Firebase RTDB bland/exp/{uid} when signed in & online!
+    try {
+      if (typeof QE !== 'undefined' && QE.online && QE.user && QE.user.uid && window.CBSNet && CBSNet.rtSet) {
+        CBSNet.rtSet('bland/exp/' + QE.user.uid, Object.assign({}, s, { updatedAt: Date.now() })).catch(() => {});
+      }
+    } catch (e) {}
     return s;
+  }
+
+  async function syncFromCloud() {
+    try {
+      if (typeof QE === 'undefined' || !QE.online || !QE.user || !QE.user.uid || !window.CBSNet || !CBSNet.rtGet) return false;
+      const remote = await CBSNet.rtGet('bland/exp/' + QE.user.uid);
+      if (remote && typeof remote === 'object') {
+        const local = load();
+        if ((remote.updatedAt || 0) > (local.updatedAt || 0)) {
+          const merged = Object.assign(defaultState(), local, remote);
+          merged.visited = [...new Set([...(local.visited || []), ...(remote.visited || [])])];
+          merged.steeds = [...new Set([...(local.steeds || []), ...(remote.steeds || [])])];
+          merged.questsDone = [...new Set([...(local.questsDone || []), ...(remote.questsDone || [])])];
+          try { localStorage.setItem(KEY, JSON.stringify(merged)); } catch (e) {}
+          return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function getCoins() {
+    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') return ADV.S.coins;
+    return load().localCoins || 0;
+  }
+  function spendCoins(cost) {
+    cost = Math.max(0, Math.round(cost || 0));
+    if (getCoins() < cost) return false;
+    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') {
+      ADV.S.coins = Math.max(0, ADV.S.coins - cost);
+      return true;
+    }
+    const s = load(); s.localCoins = Math.max(0, (s.localCoins || 0) - cost); save(s);
+    return true;
+  }
+  function award({ coins = 0, sci = null, rep = 0, onceKey = null } = {}) {
+    const s = load(), today = new Date().toISOString().slice(0, 10);
+    if (onceKey) {
+      if (s.claimedToday[onceKey] === today) return { ok: false, msg: 'Already claimed today!' };
+      s.claimedToday[onceKey] = today;
+    }
+    if (coins > 0) {
+      if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') ADV.S.coins += coins;
+      else s.localCoins = (s.localCoins || 0) + coins;
+    }
+    let rankedUp = '';
+    if (sci && rep > 0 && s.rep[sci] != null) {
+      const before = s.guilds[sci] || 0;
+      s.rep[sci] = (s.rep[sci] || 0) + rep;
+      const after = Math.max(before, rankFromRep(s.rep[sci]));
+      s.guilds[sci] = after;
+      if (after > before) rankedUp = ` 🎉 Promoted to Rank ${after}!`;
+    }
+    save(s);
+    return { ok: true, rankedUp };
+  }
+  function getMoves() {
+    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) return ADV.S.moves;
+    return load().moves || 0;
+  }
+  function spendMove() {
+    if (getMoves() <= 0) return false;
+    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
+      ADV.S.moves = Math.max(0, ADV.S.moves - 1);
+      if (ADV.save) ADV.save();
+      return true;
+    }
+    const s = load(); s.moves = Math.max(0, (s.moves || 0) - 1); save(s);
+    return true;
   }
 
   /* Live Gate Evaluator — directly connects Guild Ranks & Steeds to the 8 Pacing Gates on the 60×38 Map! */
@@ -169,30 +272,33 @@ const BL_SYS = (() => {
   /* Interactive Lab City Hub Modal/Drawer */
   function renderHub(panelEl, tab, onStateChange, onJumpZone) {
     const s = load();
+    const isDev = (typeof location !== 'undefined' && /^staging--|^deploy-preview-|^localhost$|^127\.0\.0\.1$/.test(location.hostname));
     const allDone = FOOD_SAMPLES.every(x => s.lunchbox.tested[x.id]);
     const tabBtn = (id, lbl) => `<button type="button" data-htab="${id}" style="padding:5px 9px;font:700 12px Barlow;border:1.5px solid #111;background:${tab === id ? '#facc15' : '#fff'};cursor:pointer">${lbl}</button>`;
 
     let body = '';
     if (tab === 'guilds') {
       body = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px">` + GUILDS.map(g => {
-        const rk = s.guilds[g.id] || 0;
+        const rk = s.guilds[g.id] || 0, rep = s.rep[g.id] || 0, nextReq = RANK_THRESH[Math.min(5, rk + 1)] || 280;
         return `<div style="border:2px solid #111;border-top:5px solid ${g.col};padding:8px 10px;background:#fff">
-          <div style="display:flex;justify-content:space-between;align-items:center"><b>${g.name}</b><span style="font:800 11px ui-monospace,monospace;background:#111;color:#facc15;padding:2px 6px">RANK ${rk}/5</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><b>${g.name}</b><span style="font:800 11px ui-monospace,monospace;background:#111;color:#facc15;padding:2px 6px">RANK ${rk}/5 · ${rep}/${nextReq} REP</span></div>
           <div style="font-size:12px;color:#52525b;margin:2px 0 6px">${g.leader} · ${g.hq}</div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">
-            <button type="button" data-gup="${g.id}" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#dcfce7;cursor:pointer">${rk === 0 ? 'Join Guild (Rank 1)' : rk < 5 ? 'Promote +1 Rank (Test Gate Unlock!)' : 'Master Rank ✓'}</button>
+            ${rk === 0 ? `<button type="button" data-gjoin="${g.id}" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#dcfce7;cursor:pointer">Join Guild (Rank 1)</button>` : '<span style="font-size:11.5px;color:#15803d;font-weight:700">Earn Rep from Solo Dens, Bosses &amp; Dungeons!</span>'}
+            ${isDev && rk < 5 ? `<button type="button" data-gup="${g.id}" style="padding:3px 7px;font:700 11px Barlow;border:1px dashed #666;background:#fef9c3;cursor:pointer">🛠 Staging +1 Rank</button>` : ''}
           </div>
-          ${rk >= 3 ? `<div style="font-size:12px;border-top:1px dashed #ccc;padding-top:5px"><b>Rank 3 Class:</b><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${g.classes.map(c => `<button type="button" data-cls="${c.id}" title="${c.perk}" style="padding:3px 6px;font:700 11.5px Barlow;border:1.5px solid #111;background:${s.activeClass === c.id ? '#111' : '#f6f4ee'};color:${s.activeClass === c.id ? '#facc15' : '#111'};cursor:pointer">${c.name}</button>`).join('')}</div></div>` : '<div style="font-size:11.5px;color:#71717a">Reach Rank 3 to unlock Class Specialisations (and Gate 8 Candidate Number!).</div>'}
+          ${rk >= 3 ? `<div style="font-size:12px;border-top:1px dashed #ccc;padding-top:5px"><b>Rank 3 Class:</b><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${g.classes.map(c => `<button type="button" data-cls="${c.id}" title="${c.perk}" style="padding:3px 6px;font:700 11.5px Barlow;border:1.5px solid #111;background:${s.activeClass === c.id ? '#111' : '#f6f4ee'};color:${s.activeClass === c.id ? '#facc15' : '#111'};cursor:pointer">${c.name}</button>`).join('')}</div></div>` : '<div style="font-size:11.5px;color:#71717a">Reach Rank 3 (100 Rep) to unlock Class Specialisations &amp; Gate 8 Candidate Number!</div>'}
         </div>`;
       }).join('') + `</div>`;
     } else if (tab === 'mall') {
-      body = `<div style="margin-bottom:8px;font-size:13px"><b>Captains Till &amp; Bell's Mall · Steeds &amp; Pencil Case Charms</b> (Unlocking <b>Overclocked Lawnmower</b> opens Gate 3; <b>Sentient Pogo Stick</b> opens Gate 6 live on the map!)</div>
+      body = `<div style="margin-bottom:8px;font-size:13px"><b>Captains Till &amp; Bell's Mall · Your Coins: <span style="color:#b45309">${getCoins()}c</span></b> (Buy <b>Overclocked Lawnmower</b> to open Gate 3; <b>Sentient Pogo Stick</b> to open Gate 6!)</div>
+        <div id="mallMsg" style="font-size:12.5px;font-weight:700;color:#dc2626;margin-bottom:6px"></div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px">` +
         STEEDS.map(st => {
           const own = s.steeds.includes(st.id), act = s.activeSteed === st.id;
           return `<div style="border:1.5px solid #111;padding:7px 9px;background:${act ? '#fef9c3' : '#fff'}">
             <b>${st.ic} ${st.name}</b><div style="font-size:12px;color:#52525b;margin:2px 0 5px">${st.perk}</div>
-            <button type="button" data-steed="${st.id}" style="padding:3px 8px;font:700 11.5px Barlow;border:1.5px solid #111;background:${act ? '#111' : own ? '#dcfce7' : '#fde047'};color:${act ? '#facc15' : '#111'};cursor:pointer">${act ? 'Equipped ✓' : own ? 'Equip Steed' : `Unlock (${st.cost}c)`}</button>
+            <button type="button" data-steed="${st.id}" style="padding:3px 8px;font:700 11.5px Barlow;border:1.5px solid #111;background:${act ? '#111' : own ? '#dcfce7' : '#fde047'};color:${act ? '#facc15' : '#111'};cursor:pointer">${act ? 'Equipped ✓' : own ? 'Equip Steed' : `Buy (${st.cost}c)`}</button>
           </div>`;
         }).join('') + `</div>
         <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
@@ -251,15 +357,28 @@ const BL_SYS = (() => {
 
     panelEl.querySelectorAll('[data-htab]').forEach(b => b.onclick = () => renderHub(panelEl, b.dataset.htab, onStateChange, onJumpZone));
     panelEl.querySelector('#hubCloseBtn').onclick = () => { panelEl.hidden = true; };
+    panelEl.querySelectorAll('[data-gjoin]').forEach(b => b.onclick = () => {
+      const id = b.dataset.gjoin; s.guilds[id] = Math.max(1, s.guilds[id] || 0); s.rep[id] = Math.max(1, s.rep[id] || 0);
+      save(s); renderHub(panelEl, 'guilds', onStateChange, onJumpZone); if (onStateChange) onStateChange();
+    });
     panelEl.querySelectorAll('[data-gup]').forEach(b => b.onclick = () => {
-      const id = b.dataset.gup; s.guilds[id] = Math.min(5, (s.guilds[id] || 0) + 1);
+      const id = b.dataset.gup; const next = Math.min(5, (s.guilds[id] || 0) + 1);
+      s.guilds[id] = next; s.rep[id] = Math.max(s.rep[id] || 0, RANK_THRESH[next]);
       save(s); renderHub(panelEl, 'guilds', onStateChange, onJumpZone); if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-cls]').forEach(b => b.onclick = () => {
       s.activeClass = b.dataset.cls; save(s); renderHub(panelEl, 'guilds', onStateChange, onJumpZone); if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-steed]').forEach(b => b.onclick = () => {
-      const id = b.dataset.steed; if (!s.steeds.includes(id)) s.steeds.push(id);
+      const id = b.dataset.steed, item = STEEDS.find(x => x.id === id);
+      if (!s.steeds.includes(id)) {
+        if (!spendCoins(item ? item.cost : 50)) {
+          const m = panelEl.querySelector('#mallMsg');
+          if (m) m.textContent = `Not enough coins! Need ${item.cost}c (you have ${getCoins()}c). Earn coins from Solo Dens, Bosses & Dungeons!`;
+          return;
+        }
+        s.steeds.push(id);
+      }
       s.activeSteed = id; save(s); renderHub(panelEl, 'mall', onStateChange, onJumpZone); if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-fam]').forEach(b => b.onclick = () => {
@@ -278,5 +397,5 @@ const BL_SYS = (() => {
     });
   }
 
-  return { GUILDS, STEEDS, FAMILIARS, CHARMS, FOOD_SAMPLES, REAGENTS, load, save, checkGate, testFood, claimLostFound, renderHub };
+  return { GUILDS, STEEDS, FAMILIARS, CHARMS, FOOD_SAMPLES, REAGENTS, load, save, syncFromCloud, getCoins, spendCoins, award, getMoves, spendMove, checkGate, testFood, claimLostFound, renderHub };
 })();

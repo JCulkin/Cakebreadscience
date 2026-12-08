@@ -69,6 +69,19 @@ const BL_END = (() => {
     reverb: { name: 'The Infinite Reverb', sci: 'p', mech: 'Stone amphitheatre mouth echoing your attacks back 1 turn later unless damped (P3d)!' }
   };
 
+  /* 9 Locked Round 9 Solo Den Mobs (2-question bite-sized fights, +25c & +15 Rep!) */
+  const DEN_INFO = {
+    bee: { name: 'The Pollinator Bouncer', sci: 'b', mech: 'Massive bumblebee in sunglasses checking pollen passes (B3a).' },
+    celery: { name: 'The Wilted Celery Stalk', sci: 'b', mech: 'Floppy vegetable that perks up into a crunchy club in freshwater (B2d).' },
+    plasmid: { name: 'The Runaway Plasmid', sci: 'b', mech: 'Glowing DNA ring rolling down corridors trying to splice into lab coats (B5c).' },
+    fern: { name: 'The Over-Watered Fern', sci: 'b', mech: 'Dripping xylem water everywhere and apologising profusely (B2e).' },
+    lithium: { name: 'The Fizzing Lithium Pebble', sci: 'c', mech: 'Skitters across wet salt-pans leaving hydrogen bubbles (C2a).' },
+    penny: { name: 'The Tarnished Copper Penny', sci: 'c', mech: 'Grumpy unreactive metal who refuses to displace anyone (C2d).' },
+    badger: { name: 'The Three-Coat Badger (α/β/γ)', sci: 'p', mech: 'Wears paper, tin foil, and a comically heavy lead overcoat (P7c).' },
+    protractor: { name: 'The Uncalibrated Protractor', sci: 'p', mech: 'Insists every 90° angle is 87° and bends attacks off-target (P3b).' },
+    margin: { name: 'The Margin Gremlin', sci: 'p', mech: 'Screeches furiously if your foot crosses within 2 cm of a hex edge.' }
+  };
+
   function load() {
     let s = { chains: { mailbag: 0, weights: 0, notes14: 0 }, bossesDefeated: [], firstLabStage: 0, dilemmas: {} };
     try { s = Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
@@ -159,7 +172,14 @@ const BL_END = (() => {
         const picked = q.opts[+btn.dataset.ba];
         if (picked && picked.ok) {
           hp--; qi++;
-          if (hp <= 0 && !s.bossesDefeated.includes(bossId)) { s.bossesDefeated.push(bossId); save(s); if (onUpdate) onUpdate(); }
+          if (hp <= 0) {
+            if (!s.bossesDefeated.includes(bossId)) { s.bossesDefeated.push(bossId); save(s); }
+            if (typeof BL_SYS !== 'undefined') {
+              const sciKey = b.sci === 'b' ? 'bio' : b.sci === 'c' ? 'chem' : 'phys';
+              BL_SYS.award({ coins: 85, sci: sciKey, rep: 45, onceKey: 'boss:' + bossId });
+            }
+            if (onUpdate) onUpdate();
+          }
           draw();
         } else {
           const m = panelEl.querySelector('#bsMsg'); if (m) m.textContent = 'Blocked by the boss! Try again.' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : '');
@@ -223,5 +243,46 @@ const BL_END = (() => {
     draw();
   }
 
-  return { CHAINS, ALL_14_NOTES, DILEMMAS, BOSS_INFO, load, save, openChains, openBoss, openFirstLab };
+  function openDen(denId, panelEl, onUpdate) {
+    const d = DEN_INFO[denId]; if (!d || !panelEl) return;
+    panelEl.hidden = false;
+    const qs = pickQs(d.sci, 2);
+    let hp = 2, qi = 0, rewardNote = '';
+    function draw() {
+      const done = hp <= 0, q = qs[qi % qs.length];
+      panelEl.innerHTML = `<div style="background:#18181b;color:#fff;border-bottom:2px solid #38bdf8;padding:11px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <b style="color:#38bdf8;font-size:15.5px">👾 SOLO DEN: ${d.name}</b>
+          <button type="button" id="dnClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #38bdf8;background:#111;color:#fff;cursor:pointer">✕ Retreat</button>
+        </div>
+        <div style="font-size:13px;color:#e5e5e5;margin-bottom:8px">${d.mech} · <b>HP:</b> ${'💙'.repeat(Math.max(0, hp)) || '✓ CLEARED!'}</div>
+        ${done
+          ? `<div style="padding:9px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>✓ SOLO DEN CLEARED!</b> ${rewardNote}</div>`
+          : `<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
+             <div style="display:grid;gap:6px">${q.opts.map((opt, i) => `<button type="button" data-da="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #52525b;background:#27272a;color:#fff;cursor:pointer">${opt.text}</button>`).join('')}</div>
+             <div id="dnMsg" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
+      </div>`;
+      panelEl.querySelector('#dnClose').onclick = () => { panelEl.hidden = true; };
+      panelEl.querySelectorAll('[data-da]').forEach(btn => btn.onclick = () => {
+        const picked = q.opts[+btn.dataset.da];
+        if (picked && picked.ok) {
+          hp--; qi++;
+          if (hp <= 0) {
+            if (typeof BL_SYS !== 'undefined') {
+              const sciKey = d.sci === 'b' ? 'bio' : d.sci === 'c' ? 'chem' : 'phys';
+              const aw = BL_SYS.award({ coins: 25, sci: sciKey, rep: 15, onceKey: 'den:' + denId });
+              rewardNote = aw.ok ? `+25c & +15 ${sciKey.toUpperCase()} Rep!${aw.rankedUp || ''}` : 'Already cleared today — respawns tomorrow!';
+            }
+            if (onUpdate) onUpdate();
+          }
+          draw();
+        } else {
+          const m = panelEl.querySelector('#dnMsg'); if (m) m.textContent = 'Missed! Try again.' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : '');
+        }
+      });
+    }
+    draw();
+  }
+
+  return { CHAINS, ALL_14_NOTES, DILEMMAS, BOSS_INFO, DEN_INFO, load, save, openChains, openBoss, openDen, openFirstLab };
 })();

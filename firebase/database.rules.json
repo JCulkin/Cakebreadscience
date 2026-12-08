@@ -70,6 +70,14 @@
           ".write": "auth != null"
         }
       },
+      "exp": {
+        "$uid": {
+          ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
+          "moves": {
+            ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.isNumber() && newData.val() >= 0 && newData.val() <= 10)"
+          }
+        }
+      },
       "state": {
         "$uid": {
           ".write": "auth != null && (auth.uid === $uid || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val() && now - root.child('bland/world/lock/at').val() < 120000))",
