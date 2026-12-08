@@ -139,7 +139,7 @@
   }
   if (!items.length) return;
 
-  var anchor = chip;
+  var anchor = bar.querySelector('.review-chip');
   var sep = document.createElement('span');
   sep.textContent = '·';
   sep.setAttribute('aria-hidden', 'true');

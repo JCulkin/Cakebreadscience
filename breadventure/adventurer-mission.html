@@ -537,7 +537,7 @@ async function finish() {
   $('done').classList.remove('hidden');
   $('done').innerHTML = `${hwBanner}<div class="victory">
     <img class="px" src="${won ? PIXEL.figure(ADV.eq(), ADV.look()) : MS.foe.img}" style="width:${won ? 130 : 110}px" alt="">
-    <h1>${won ? `${MS.foe.name}: defeated!` : `${MS.foe.name} got away`}</h1>
+    <h1>${won ? `${esc(MS.foe.name)}: defeated!` : `${esc(MS.foe.name)} got away`}</h1>
     <div class="score">${right} of ${MS.qs.length} right first time${MS.fixed ? ` · ${MS.fixed} more corrected in the second wind` : ''}${won ? '' : ' — it needed 7 hits. It will be back.'}</div></div>
     ${verdict(right, won)}
     ${MS.foe.t ? `<div class="card truth"><span class="kick">${won ? 'Misconception busted' : 'The misconception'}: “${esc(MS.foe.name)}”</span><p><b>What's actually true:</b> ${esc(MS.foe.t)}</p></div>` : ''}

@@ -711,8 +711,8 @@ window.firebaseConfig = {
   }
 
   function syncFromDoc(doc) {
-    if (!doc || !doc.settings || typeof doc.settings.plainMode !== 'boolean') return false;
-    const on = !!doc.settings.plainMode;
+    if (!doc) return false;
+    const on = !!(doc.settings && doc.settings.plainMode === true);
     const prev = readLocal();
     try { on ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {}
     applyClass(on);
@@ -735,13 +735,21 @@ window.firebaseConfig = {
     try {
       if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
       firebase.auth().onAuthStateChanged(u => {
-        if (!u || !u.uid || u.uid === syncedUid) return;
+        if (!u || !u.uid) {
+          syncedUid = null;
+          const prev = readLocal();
+          try { localStorage.removeItem(KEY); } catch (e) {}
+          applyClass(false);
+          if (prev) emit(false);
+          return;
+        }
+        if (u.uid === syncedUid) return;
         syncedUid = u.uid;
         if (!window.CBSNet && !firebase.firestore) return;
         const p = window.CBSNet && CBSNet.fsGet
           ? CBSNet.fsGet('users', u.uid, 6000)
           : (firebase.firestore ? firebase.firestore().collection('users').doc(u.uid).get() : Promise.resolve(null));
-        p.then(d => { if (d && d.exists) syncFromDoc(d.data()); }).catch(() => {});
+        p.then(d => { if (syncedUid === u.uid) syncFromDoc(d && d.exists ? (d.data() || {}) : {}); }).catch(() => {});
       });
     } catch (e) {}
   }

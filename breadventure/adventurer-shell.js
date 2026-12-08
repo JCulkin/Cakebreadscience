@@ -321,7 +321,8 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
       if (!u && !QE.known) { acct.innerHTML = ''; return; }
       if (!u) { acct.innerHTML = `<span class="sv">Not signed in</span><button type="button" id="advIn">Sign in</button>`; acct.querySelector('#advIn').onclick = () => QE.signIn().catch(e => { if (e && e.code !== 'auth/popup-closed-by-user') alert('Sign-in did not work: ' + (e.message || e)); }); return; }
       const st = { saving: 'Saving…', saved: 'Saved ✓', error: 'Not saved', loading: 'Loading…' }[QE.status] || '';
-      acct.innerHTML = `<span class="sv">${st}</span><span class="nm">${(u.displayName || 'Student').split(' ')[0]}</span><button type="button" class="out" id="advOut">Sign out</button>`;
+      const firstEsc = String((u.displayName || 'Student').split(' ')[0]).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      acct.innerHTML = `<span class="sv">${st}</span><span class="nm">${firstEsc}</span><button type="button" class="out" id="advOut">Sign out</button>`;
       acct.querySelector('#advOut').onclick = () => QE.signOut();
     };
     draw(); QE.onChange(draw);

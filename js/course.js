@@ -53,7 +53,7 @@
   const KEY = 'cbs.course', UID = 'cbs.questing.uid', GUARD = 'cbs.course.reloaded';
   const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   const cache = get(KEY);
-  const teacherPage = /^\/admin\//.test(location.pathname) || window.QE_PASSIVE;
+  const teacherPage = /^\/(admin|guide)(\/|$)/.test(location.pathname) || window.QE_PASSIVE;
   const sa = !teacherPage && !!cache && cache.c === 'SA' && cache.u && cache.u === get(UID);
   const C = window.CBSCourse = {
     sa, SA, DA_ONLY, SA_TEXT,
@@ -77,9 +77,20 @@
       for (let i = s.topics.length - 1; i >= 0; i--) if (!s.topics[i].subs.length) s.topics.splice(i, 1); }); }
     if (!done.qs && typeof QUESTIONS !== 'undefined') { done.qs = true;
       for (let i = QUESTIONS.length - 1; i >= 0; i--) if (!C.keepQ(QUESTIONS[i])) QUESTIONS.splice(i, 1); }
+    /* daOnly flashcards on narrowed SA points: subtract so SA students don't see dead links (e.g. C4.45 has 1 DA-only card) */
+    const SA_DA_CARDS = { 'B2.3': 1, 'C2.19': 1, 'C2.28': 3, 'C2.48': 2, 'C4.2': 1, 'C4.45': 1, 'P2.9': 4 };
     if (!done.cards && typeof CARD_COUNTS !== 'undefined') { done.cards = true;
-      Object.keys(CARD_COUNTS).forEach(k => { if (/^[BCP]\d/.test(k) && !SA.has(k)) delete CARD_COUNTS[k]; }); }
-    if (window.SPEC_INDEX && SPEC_INDEX.pts) Object.keys(SPEC_INDEX.pts).forEach(k => { if (!SA.has(k)) delete SPEC_INDEX.pts[k]; });
+      Object.keys(CARD_COUNTS).forEach(k => {
+        if (/^[BCP]\d/.test(k)) {
+          if (!SA.has(k)) delete CARD_COUNTS[k];
+          else if (SA_DA_CARDS[k]) { const rem = (CARD_COUNTS[k] || 0) - SA_DA_CARDS[k]; if (rem > 0) CARD_COUNTS[k] = rem; else delete CARD_COUNTS[k]; }
+        }
+      }); }
+    const sidx = typeof SPEC_INDEX !== 'undefined' ? SPEC_INDEX : window.SPEC_INDEX;
+    if (sidx && sidx.pts) Object.keys(sidx.pts).forEach(k => {
+      if (!SA.has(k)) delete sidx.pts[k];
+      else if (SA_DA_CARDS[k] && sidx.pts[k].c) { const rem = sidx.pts[k].c - SA_DA_CARDS[k]; if (rem > 0) sidx.pts[k].c = rem; else delete sidx.pts[k].c; }
+    });
   }
   /* the engine tells us the signed-in account's course (null when signed out); redraw once if the page was built for the other course */
   function update(uid, course) {

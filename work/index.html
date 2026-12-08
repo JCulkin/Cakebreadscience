@@ -89,16 +89,29 @@ const saveW = () => (window.CBSNet ? CBSNet.fsSetMerge('users', QE.user.uid, { w
     if (window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Set Work', detail: (e && e.message) || e, retry: saveW });
   });
 
-let waited = false; setTimeout(() => { waited = true; boot(); }, 5000);
+let waited = false, bootedKey = null; setTimeout(() => { waited = true; boot(); }, 5000);
 async function boot() {
   if ((!QE.known || QE.status === 'loading') && !waited) return;
-  if (!QE.user) { booted = false; $('main').innerHTML = `<div class="card"><h2>Sign in</h2><p>Sign in to do the work your teacher set.</p><p style="margin-top:12px"><button class="btn" id="si">Sign in with Google</button></p></div>`; $('si').onclick = () => QE.signIn().catch(() => {}); return; }
-  if (booted) return; booted = true;
+  if (!QE.user) { booted = false; bootedKey = null; A = null; W = null; RUN = null; QE.busy = false; $('main').innerHTML = `<div class="card"><h2>Sign in</h2><p>Sign in to do the work your teacher set.</p><p style="margin-top:12px"><button class="btn" id="si">Sign in with Google</button></p></div>`; $('si').onclick = () => QE.signIn().catch(() => {}); return; }
+  if (!ID) { $('main').innerHTML = `<div class="card"><h2>No work selected</h2><p>Open set work from your <a href="/today/">To do list</a>.</p></div>`; return; }
+  const bKey = QE.user.uid + ':' + (QE.status === 'loading' ? 'loading' : 'ready');
+  if (booted && (bootedKey === bKey || RUN)) return;
+  booted = true; bootedKey = bKey;
+  const meUid = QE.user.uid;
   let failed = false;
   try { A = await CBSSchool.rtGet(firebase.database(), 'school/assign/' + ID, 16000); } catch (e) { A = ((CBSSchool.cached() || {}).assign || {})[ID] || null; failed = !A; }
-  if (failed) { booted = false; $('main').innerHTML = `<div class="card"><h2>Couldn't load the work</h2><p>The work your teacher set couldn't be reached just now (the school network may be blocking part of Firebase). Try reloading; if it keeps happening, tell your teacher.</p><p style="margin-top:12px"><button class="btn" onclick="location.reload()">Try again</button></p></div>`; return; }
+  if (!QE.user || QE.user.uid !== meUid) return;
+  if (failed) { booted = false; bootedKey = null; $('main').innerHTML = `<div class="card"><h2>Couldn't load the work</h2><p>The work your teacher set couldn't be reached just now (the school network may be blocking part of Firebase). Try reloading; if it keeps happening, tell your teacher.</p><p style="margin-top:12px"><button class="btn" onclick="location.reload()">Try again</button></p></div>`; return; }
   if (!A) { $('main').innerHTML = `<div class="card"><h2>Not found</h2><p>This piece of work doesn't exist any more. <a href="/today/">Back to your To do list</a></p></div>`; return; }
-  try { const snap = window.CBSNet ? await CBSNet.fsGet('users', QE.user.uid, 6000) : await within(ref().get(), 5000); W = (((snap && snap.exists && snap.data()) || {}).work || {})[ID] || null; } catch (e) { W = null; }
+  try {
+    const snap = window.CBSNet ? await CBSNet.fsGet('users', meUid, 8000) : await within(ref().get(), 8000);
+    if (!QE.user || QE.user.uid !== meUid) return;
+    W = (((snap && snap.exists && snap.data()) || {}).work || {})[ID] || null;
+  } catch (e) {
+    booted = false; bootedKey = null;
+    $('main').innerHTML = `<div class="card"><h2>Couldn't load your saved progress</h2><p>Your account couldn't be reached just now, so we paused this work to make sure none of your previous answers get overwritten. Tap <b>Try again</b> or tell your teacher.</p><p style="margin-top:12px"><button class="btn" onclick="location.reload()">Try again</button> <a class="btn alt" href="/today/">← To do</a></p></div>`;
+    return;
+  }
   if (A.type === 'test') { if (W && W.done) results(); else intro(); }
   else if (A.type === 'spaced') spaced();
   else practise();
@@ -175,7 +188,7 @@ function show() {
     $('nx').onclick = () => { RUN.i = RUN.qids.findIndex(id => !(id in W.ans)); if (RUN.i < 0) finish(); else show(); };
   };
 }
-document.addEventListener('keydown', e => { const o = $('opts'); if (!o) return; const k = e.key.toLowerCase(); let i = 'abcd'.indexOf(k); if (i < 0) i = '1234'.indexOf(k); const bs = [...o.children]; if (i >= 0 && bs[i] && !bs[i].disabled) bs[i].click(); });
+document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const o = $('opts'); if (!o) return; const k = e.key.toLowerCase(); let i = 'abcd'.indexOf(k); if (i < 0) i = '1234'.indexOf(k); const bs = [...o.children]; if (i >= 0 && bs[i] && !bs[i].disabled) bs[i].click(); });
 async function finish() {
   const qids = (RUN && RUN.qids) || testQids();
   W.done = true; W.n = qids.length; W.score = qids.filter(id => W.ans && W.ans[id]).length; W.at = Date.now();

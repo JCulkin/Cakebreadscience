@@ -77,9 +77,15 @@
     const td = todayStr(), ref = fs && fs.collection ? fs.collection('users').doc(uid) : null;
     let cur = {};
     try {
-      const doc = window.CBSNet ? await CBSNet.fsGet('users', uid, 8000) : (ref ? (await ref.get()).data() : null);
+      const snap = window.CBSNet ? await CBSNet.fsGet('users', uid, 8000) : (ref ? await ref.get() : null);
+      const doc = snap && snap.exists ? (typeof snap.data === 'function' ? (snap.data() || {}) : snap) : {};
       cur = ((doc || {}).work || {})[id] || {};
-    } catch (e) {}
+    } catch (e) {
+      if (window.CBSNet && CBSNet.reportSaveFailure) {
+        CBSNet.reportSaveFailure({ area: 'Homework', detail: (e && e.message) || e, retry: () => recordSpaced(fs, uid, id, a, info) });
+      }
+      throw e;
+    }
     const days = Object.assign({}, cur.days || {});
     const prev = days[td];
     const entry = { n: info.n || a.qPerDay || 10, right: info.right || 0, mode: info.mode || 'quest', at: Date.now() };
@@ -87,8 +93,16 @@
     const daysNeed = Math.max(1, +a.days || 2);
     const done = Object.keys(days).length >= daysNeed;
     const next = { days, done, at: Date.now() };
-    if (window.CBSNet) await CBSNet.fsSetMerge('users', uid, { work: { [id]: next } }, { ms: 8000, mergeMaps: ['work'] });
-    else if (ref) await ref.set({ work: { [id]: next } }, { merge: true });
+    try {
+      if (window.CBSNet) await CBSNet.fsSetMerge('users', uid, { work: { [id]: next } }, { ms: 8000, mergeMaps: ['work'] });
+      else if (ref) await ref.set({ work: { [id]: next } }, { merge: true });
+      if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Homework');
+    } catch (e) {
+      if (window.CBSNet && CBSNet.reportSaveFailure) {
+        CBSNet.reportSaveFailure({ area: 'Homework', detail: (e && e.message) || e, retry: () => recordSpaced(fs, uid, id, a, info) });
+      }
+      throw e;
+    }
     return spacedOf({ work: { [id]: next } }, Object.assign({ id }, a), td);
   }
   function testOf(userDoc, a, course) {   // {state: 'todo'|'started'|'done', answered, n, score}

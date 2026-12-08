@@ -114,40 +114,42 @@
     writeLocal(uid, data);
     emit();
 
+    const reqUid = u.uid;
     let remoteDoc = null;
     try {
       if (window.CBSNet && CBSNet.fsGet) {
-        const snap = await CBSNet.fsGet('users', uid, 7000);
+        const snap = await CBSNet.fsGet('users', reqUid, 7000);
         remoteDoc = snap && snap.exists ? snap.data() : null;
       } else if (window.firebase && firebase.apps && firebase.apps.length && firebase.firestore) {
-        const snap = await firebase.firestore().collection('users').doc(uid).get();
+        const snap = await firebase.firestore().collection('users').doc(reqUid).get();
         remoteDoc = snap && snap.exists ? snap.data() : null;
       }
     } catch (e) {
       console.warn('[notes-read] Firestore load failed', e);
       return;
     }
+    if (uid !== reqUid) return;
 
-    const remote = cleanMap(remoteDoc && remoteDoc.notesRead);
-    const merged = Object.assign({}, localU, remote);
+    const rawRemote = (remoteDoc && remoteDoc.notesRead && typeof remoteDoc.notesRead === 'object') ? remoteDoc.notesRead : {};
+    const remote = cleanMap(rawRemote);
+    const merged = Object.assign({}, remote);
     const toPush = {};
     Object.keys(localAnon).forEach(k => {
-      if (!merged[k]) { merged[k] = localAnon[k]; toPush[k] = localAnon[k]; }
-    });
-    Object.keys(localU).forEach(k => {
-      if (!remote[k]) toPush[k] = localU[k];
+      if (!merged[k] && rawRemote[k] !== null) { merged[k] = localAnon[k]; toPush[k] = localAnon[k]; }
     });
     data = merged;
-    writeLocal(uid, data);
+    writeLocal(reqUid, data);
     if (Object.keys(toPush).length) {
+      const clearAnon = () => { try { localStorage.removeItem(LS_PREFIX + 'anon'); } catch (e) {} };
       if (window.CBSNet && CBSNet.fsSetMerge) {
-        CBSNet.fsSetMerge('users', uid, { notesRead: toPush }, { mergeMaps: ['notesRead'], ms: 8000 })
+        CBSNet.fsSetMerge('users', reqUid, { notesRead: toPush }, { mergeMaps: ['notesRead'], ms: 8000 })
+          .then(clearAnon)
           .catch(e => console.warn('[notes-read] anon merge failed', e));
       } else if (window.firebase && firebase.firestore) {
-        firebase.firestore().collection('users').doc(uid).set({ notesRead: toPush }, { merge: true })
+        firebase.firestore().collection('users').doc(reqUid).set({ notesRead: toPush }, { merge: true })
+          .then(clearAnon)
           .catch(e => console.warn('[notes-read] anon merge failed', e));
       }
-      try { localStorage.removeItem(LS_PREFIX + 'anon'); } catch (e) {}
     }
     emit();
   }
