@@ -263,10 +263,12 @@ const BL_EXP = (() => {
         <div style="padding:8px 12px;background:#1d1b29;border-bottom:2px solid #312e44;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
           <div><b style="font:900 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15">Act 2+ Expanded Continent (60×38)</b> <span style="font-size:12.5px;color:#cbd5e1;margin-left:6px">${wx.icon} <b>${wx.name}</b> · ${wx.effect}</span></div>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button type="button" class="btn" id="expHubBtn" style="padding:4px 9px;font-size:12.5px;background:#dcfce7;color:#14532d">🏛 Lab City Hub (Guilds · Mall · Lunchbox)</button>
             <button type="button" class="btn" id="expNoticeBtn" style="padding:4px 9px;font-size:12.5px;background:#fde047;color:#111">📋 Weekly Noticeboard (${board.week})</button>
             ${opts.onBack ? '<button type="button" class="btn" id="expBackBtn" style="padding:4px 9px;font-size:12.5px">← Back to Live Cakeland Island</button>' : ''}
           </div>
         </div>
+        <div id="expHubPanel" hidden></div>
         <div style="padding:6px 12px;background:#232132;border-bottom:1.5px solid #312e44;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between">
           <div id="expZoomBar" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">
             <span style="font-size:11px;color:#a1a1aa;text-transform:uppercase;font-weight:700">Zoom:</span>
@@ -335,7 +337,9 @@ const BL_EXP = (() => {
         });
         GATES.forEach((g, idx) => {
           const [x, y] = hPos(g.c, g.r);
-          markers += `<g style="cursor:pointer" data-gate="${idx}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="${g.type === 'soft' ? '#f59e0b' : '#dc2626'}" stroke="#111" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="14">🔒</text></g>`;
+          const st = (typeof BL_SYS !== 'undefined') ? BL_SYS.checkGate(g.id) : { open: false };
+          const col = st.open ? '#16a34a' : g.type === 'soft' ? '#f59e0b' : '#dc2626';
+          markers += `<g style="cursor:pointer" data-gate="${idx}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="${col}" stroke="#111" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="14">${st.open ? '🔓' : '🔒'}</text></g>`;
         });
       }
       POIS.forEach((p, idx) => {
@@ -364,7 +368,8 @@ const BL_EXP = (() => {
       });
       svg.querySelectorAll('[data-gate]').forEach(el => el.onclick = () => {
         const g = GATES[+el.dataset.gate]; if (!g) return;
-        info.innerHTML = `<b>🔒 ${g.name}</b> (${g.type.toUpperCase()} GATE) — <b>Unlock:</b> ${g.req}. ${g.desc}`;
+        const st = (typeof BL_SYS !== 'undefined') ? BL_SYS.checkGate(g.id) : { open: false, why: g.req };
+        info.innerHTML = `<b>${st.open ? '🔓 UNLOCKED' : '🔒 LOCKED'}: ${g.name}</b> (${g.type.toUpperCase()} GATE) — <b>Status:</b> ${st.why} ${g.desc}`;
       });
       svg.querySelectorAll('[data-roam]').forEach(el => el.onclick = () => {
         const rm = [kevin, exam][+el.dataset.roam]; if (!rm) return;
@@ -406,6 +411,19 @@ const BL_EXP = (() => {
       b.style.background = layers[k] ? '#facc15' : '#181820'; b.style.color = layers[k] ? '#111' : '#fff';
       draw();
     });
+    const hubPanel = containerEl.querySelector('#expHubPanel');
+    const hubBtn = containerEl.querySelector('#expHubBtn');
+    const jumpZone = zid => {
+      const z = ZONES.find(x => x.id === zid); if (!z) return;
+      applyZoom('2.2', z.c, z.r);
+      info.innerHTML = `<b>🕊️ Landed at ${z.name}</b> (Ring ${z.ring}) — ${z.desc}`;
+    };
+    if (hubBtn && hubPanel && typeof BL_SYS !== 'undefined') {
+      hubBtn.onclick = () => {
+        hubPanel.hidden = !hubPanel.hidden;
+        if (!hubPanel.hidden) BL_SYS.renderHub(hubPanel, 'guilds', draw, jumpZone);
+      };
+    }
     containerEl.querySelector('#expNoticeBtn').onclick = () => {
       info.innerHTML = `<b>📋 Weekly Noticeboard (${board.week} · Zero-Admin Auto-Rotation):</b> ` +
         board.items.map(b => `<b>${b.title}</b> (${b.reward})`).join(' &nbsp;|&nbsp; ');

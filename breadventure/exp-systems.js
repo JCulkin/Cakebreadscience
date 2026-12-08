@@ -1,0 +1,282 @@
+/* Breadventure Land — Phase 2 Hub & Progression Systems (Guilds, Classes, Steeds, Familiars, Lunchbox, Mall & Gate Checks)
+   Zero changes to live Act 1 / Chapter 2 state. Stores expansion progress under its own localStorage/ADV.S.exp slice.
+   100% Edexcel IGCSE Double Award (4SD0). */
+const BL_SYS = (() => {
+  const KEY = 'cbs.bv.exp.p2.v1';
+
+  const GUILDS = [
+    { id: 'bio', name: 'The Compost Guild', col: '#16a34a', leader: 'Granny Mycelia', hq: 'Deep Fungal Woods',
+      classes: [
+        { id: 'ponddip', name: 'Pond Dipper', perk: '+1 bonus forage on wet hexes; Active: Scoop Sample (+6 HP).' },
+        { id: 'compost', name: 'Compost Whisperer', perk: '+25% Lunchbox duration; Active: Decomposer Swarm (-15% boss armour).' },
+        { id: 'symbiont', name: 'Symbiont Ranger', perk: '+10% squad Aid bonus; Active: Mutualism (shares half your heal).' },
+        { id: 'enzyme', name: 'Enzyme Brewer', perk: 'Prevents 1 denaturation/day; Active: Optimal Temp (2× next heal).' }
+      ]
+    },
+    { id: 'chem', name: 'The Periodic League', col: '#dc2626', leader: 'Baron Von Beaker', hq: 'Copper Sulphate Shallows',
+      classes: [
+        { id: 'juggler', name: 'Test-Tube Juggler', perk: '+15% splash damage on boss streaks; Active: Exothermic Toss.' },
+        { id: 'litmus', name: 'Indicator Fortune-Teller', perk: 'Telegraphs boss attack element early; Active: Neutralise (blocks 1 debuff).' },
+        { id: 'barista', name: 'Bunsen Barista', perk: 'Rests restore +3 Mana; Active: Precision Brew (+2 moves to teammate).' },
+        { id: 'exo', name: 'Exothermic Alchemist', perk: 'Banks heat from missed hits and dumps it back as a reaction-profile spike.' }
+      ]
+    },
+    { id: 'phys', name: 'The Newtonians', col: '#d97706', leader: 'Sir Isaac Pip', hq: 'Prism Peaks',
+      classes: [
+        { id: 'pendulum', name: 'Pendulum Swinger', perk: 'Every 2nd consecutive right answer crits in harmonic rhythm (+25%).' },
+        { id: 'spring', name: 'Spring Flinger', perk: 'Stores elastic charge each turn; Active: Hooke\'s Release (F = kx hit).' },
+        { id: 'protractor', name: 'Protractor Ninja', perk: '+15% crit on Light/Waves; Active: Ricochet (hits through shields).' },
+        { id: 'prism', name: 'Prism Striker', perk: 'Splits 1 attack into 3 multi-science hits to crack boss barriers.' }
+      ]
+    },
+    { id: 'rote', name: 'The Crammer\'s Guild', col: '#64748b', leader: 'Lord Rote', hq: 'The Syllabus',
+      classes: [
+        { id: 'candidate', name: 'Certified Candidate', perk: 'Grants an official 4-digit Candidate Number & +10% exam-hall defence.' }
+      ]
+    }
+  ];
+
+  const STEEDS = [
+    { id: 'trolley', ic: '🛒', name: 'Feral Shopping Trolley', cost: 40, perk: '+3 moves/day (drifts slightly left downhill)' },
+    { id: 'chair', ic: '🪑', name: 'Swivel Chair of Destiny', cost: 55, perk: 'Spin-boost on continent roads' },
+    { id: 'bin', ic: '🗑️', name: 'Wheelie Bin with Ambitions', cost: 65, perk: 'Ignores marsh & bog slow' },
+    { id: 'hopper', ic: '🟠', name: 'Gerald the Space Hopper', cost: 80, perk: 'Hops 1 water tile (unlocks offshore Sea-Stack Treasure Coves!)' },
+    { id: 'woodlouse', ic: '🪲', name: 'Retired Giant Woodlouse', cost: 75, perk: 'Armoured curl inside Dungeons v2' },
+    { id: 'pogo', ic: '🦘', name: 'Sentient Pogo Stick', cost: 95, perk: 'Hooke\'s Law cliff leap (unlocks Gate 6 Granite Ridge & Cliff Alcoves!)' },
+    { id: 'mower', ic: '🚜', name: 'Overclocked Lawnmower', cost: 90, perk: 'Clears fungal brambles (unlocks Gate 3 Old Mini Greenhouse!)' }
+  ];
+
+  const FAMILIARS = [
+    { id: 'tardigrade', sci: 'bio', ic: '🐻', name: 'Moss Piglet (Tardigrade)', perk: 'Survives lethal hazards once per week.' },
+    { id: 'axolotl', sci: 'bio', ic: '🦎', name: 'Regenerating Axolotl', perk: 'Regenerates +2 HP after every fight.' },
+    { id: 'petri', sci: 'bio', ic: '🧫', name: 'Slightly Sentient Petri Dish', perk: 'Comments sarcastically & boosts forage drops.' },
+    { id: 'potassium', sci: 'chem', ic: '⚡', name: 'Nervous Lump of Potassium', perk: '+15% damage on wet hexes (wears tiny inflatable armbands).' },
+    { id: 'saltcrystal', sci: 'chem', ic: '🧊', name: 'The Petty Salt Crystal', perk: 'Refuses to bend; +10% armour vs elemental hits.' },
+    { id: 'cat', sci: 'phys', ic: '🐱', name: 'Schrödinger\'s Cat', perk: '50% chance to dodge an attack until observed.' },
+    { id: 'kg', sci: 'phys', ic: '⚖️', name: 'Floating Standard Kilogram', perk: 'Weighs exactly 1.000 kg; +10% crit on Physics.' }
+  ];
+
+  const CHARMS = [
+    { id: 'star', ic: '⭐', name: 'Gold Star Sticker', cost: 25, perk: '+10% XP on first 3 correct answers daily.' },
+    { id: 'rubber', ic: '🧽', name: 'Scented Rubber', cost: 30, perk: 'Erases 1 wrong-answer penalty per dungeon run.' },
+    { id: 'pencil', ic: '✏️', name: 'Lucky Bendy Pencil', cost: 25, perk: '+1 Luck on loot drops.' },
+    { id: 'ruler', ic: '📏', name: 'Glow-in-the-Dark Ruler', cost: 35, perk: '+1 fog sight ring in dark zones.' },
+    { id: 'highlighter', ic: '🖍️', name: 'Highlighter of Destiny', cost: 40, perk: 'Highlights a hint keyword once per boss fight.' },
+    { id: 'tippex', ic: '🧴', name: 'Tippex of Second Chances', cost: 45, perk: 'Retry 1 flubbed boss-camp question per day.' },
+    { id: 'glue', ic: '🧴', name: 'Emergency Glue Stick', cost: 30, perk: 'Sticks a fleeing monster for 1 extra turn.' }
+  ];
+
+  /* Biomolecule Lunchbox — 100% Double Award Biology B2c Food Tests! */
+  const FOOD_SAMPLES = [
+    { id: 'oats', name: 'Wild Oats', reagent: 'iodine', result: 'Blue-black → Starch confirmed!', group: 'Carbohydrate (Starch)' },
+    { id: 'berries', name: 'Glucose Berries', reagent: 'benedict', result: 'Brick-red (heated) → Reducing sugar confirmed!', group: 'Simple Sugar' },
+    { id: 'pods', name: 'Protein Pods', reagent: 'biuret', result: 'Lilac / Purple → Protein confirmed!', group: 'Protein' },
+    { id: 'kelp', name: 'Pond Kelp Oil', reagent: 'ethanol', result: 'Cloudy white emulsion → Lipid confirmed!', group: 'Lipid' }
+  ];
+  const REAGENTS = [
+    { id: 'iodine', name: 'Iodine Solution' },
+    { id: 'benedict', name: 'Benedict\'s (Heated)' },
+    { id: 'biuret', name: 'Biuret Reagent' },
+    { id: 'ethanol', name: 'Ethanol + Water' }
+  ];
+
+  const LOST_FOUND_POOL = [
+    'a single damp left-handed lab glove (+5 coins)',
+    'a slightly chewed 2B pencil (+1 Luck today)',
+    'an expired 1998 Breadventure Mall voucher (+8 coins)',
+    'a mysterious brass bolt from the First Lab (+10 coins)',
+    'a laminated Periodic Table bookmark (+2 Mana)',
+    'a tiny apologetic note from Barnaby (+6 coins)'
+  ];
+
+  function defaultState() {
+    return {
+      guilds: { bio: 0, chem: 0, phys: 0, rote: 0 },
+      activeClass: null,
+      steeds: [], activeSteed: null,
+      familiars: ['tardigrade'], activeFamiliar: 'tardigrade',
+      charms: [],
+      lunchbox: { tested: {}, day: '' },
+      perches: ['labcity', 'valley'],
+      lostFoundDay: '',
+      questsDone: []
+    };
+  }
+
+  function load() {
+    let s = defaultState();
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+      s = Object.assign(s, raw);
+      s.guilds = Object.assign({ bio: 0, chem: 0, phys: 0, rote: 0 }, raw.guilds || {});
+      s.lunchbox = Object.assign({ tested: {}, day: '' }, raw.lunchbox || {});
+    } catch (e) {}
+    return s;
+  }
+  function save(s) {
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+    if (typeof ADV !== 'undefined' && ADV.S) { ADV.S.exp = s; }
+    return s;
+  }
+
+  /* Live Gate Evaluator — directly connects Guild Ranks & Steeds to the 8 Pacing Gates on the 60×38 Map! */
+  function checkGate(gateId, st) {
+    const s = st || load();
+    const maxRank = Math.max(s.guilds.bio, s.guilds.chem, s.guilds.phys, s.guilds.rote);
+    if (gateId === 'G1W' || gateId === 'G1E') return { open: true, why: 'Preview / Post-Crumbmaw unlocked!' };
+    if (gateId === 'G3') return (s.guilds.bio >= 2 || s.steeds.includes('mower'))
+      ? { open: true, why: s.steeds.includes('mower') ? 'Cleared with Overclocked Lawnmower!' : 'Cleared with Compost Rank 2 Shears!' }
+      : { open: false, why: 'Needs Compost Guild Rank 2 OR Overclocked Lawnmower steed.' };
+    if (gateId === 'G4') return (s.guilds.bio >= 2 || s.questsDone.includes('mito'))
+      ? { open: true, why: 'Tidal sluice opened!' }
+      : { open: false, why: 'Needs Compost Rank 2 OR beating The Misplaced Mitochondrion.' };
+    if (gateId === 'G5') return (s.guilds.chem >= 2 || s.questsDone.includes('neut'))
+      ? { open: true, why: 'Protected by Periodic League Rank 2 Gear!' }
+      : { open: false, soft: true, why: 'Soft Gate: Needs Periodic Rank 2 Gear (or brave hazard HP drain!).' };
+    if (gateId === 'G6') return (s.steeds.includes('pogo') || s.questsDone.includes('faultline'))
+      ? { open: true, why: 'Cleared with Sentient Pogo Stick (F = kx)!' }
+      : { open: false, why: 'Needs Sentient Pogo Stick OR clearing Fault-Line Passage dungeon.' };
+    if (gateId === 'G7') return (s.guilds.phys >= 2)
+      ? { open: true, why: 'Switchbacks aligned with Newtonians Rank 2 Tool!' }
+      : { open: false, why: 'Needs Newtonians Guild Rank 2.' };
+    if (gateId === 'G8') return (maxRank >= 3)
+      ? { open: true, why: 'Valid Guild Rank 3 Candidate Number accepted!' }
+      : { open: false, why: 'Needs Rank 3 in any Guild (OR sneak via Obsidian Smugglers\' Tunnel).' };
+    return { open: true, why: '' };
+  }
+
+  function testFood(sampleId, reagentId) {
+    const s = load();
+    const f = FOOD_SAMPLES.find(x => x.id === sampleId);
+    if (!f) return { ok: false, msg: 'Unknown sample.' };
+    if (f.reagent !== reagentId) return { ok: false, msg: `No colour change on ${f.name} with that reagent — check your B2c food tests!` };
+    s.lunchbox.tested[sampleId] = true;
+    save(s);
+    const done = FOOD_SAMPLES.every(x => s.lunchbox.tested[x.id]);
+    return { ok: true, msg: f.result + (done ? ' 🍱 BALANCED LUNCHBOX COMPLETE (+15% All-Day Stat Buff!)' : ''), allDone: done };
+  }
+
+  function claimLostFound(dateStr) {
+    const s = load();
+    const d = dateStr || new Date().toISOString().slice(0, 10);
+    if (s.lostFoundDay === d) return { ok: false, msg: 'You already rummaged the Lost & Found bin today — come back tomorrow!' };
+    s.lostFoundDay = d; save(s);
+    let h = 2166136261; for (let i = 0; i < d.length; i++) { h ^= d.charCodeAt(i); h = Math.imul(h, 16777619); }
+    const prize = LOST_FOUND_POOL[(h >>> 0) % LOST_FOUND_POOL.length];
+    return { ok: true, msg: 'You fished out ' + prize + '!' };
+  }
+
+  /* Interactive Lab City Hub Modal/Drawer */
+  function renderHub(panelEl, tab, onStateChange, onJumpZone) {
+    const s = load();
+    const allDone = FOOD_SAMPLES.every(x => s.lunchbox.tested[x.id]);
+    const tabBtn = (id, lbl) => `<button type="button" data-htab="${id}" style="padding:5px 9px;font:700 12px Barlow;border:1.5px solid #111;background:${tab === id ? '#facc15' : '#fff'};cursor:pointer">${lbl}</button>`;
+
+    let body = '';
+    if (tab === 'guilds') {
+      body = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px">` + GUILDS.map(g => {
+        const rk = s.guilds[g.id] || 0;
+        return `<div style="border:2px solid #111;border-top:5px solid ${g.col};padding:8px 10px;background:#fff">
+          <div style="display:flex;justify-content:space-between;align-items:center"><b>${g.name}</b><span style="font:800 11px ui-monospace,monospace;background:#111;color:#facc15;padding:2px 6px">RANK ${rk}/5</span></div>
+          <div style="font-size:12px;color:#52525b;margin:2px 0 6px">${g.leader} · ${g.hq}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">
+            <button type="button" data-gup="${g.id}" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#dcfce7;cursor:pointer">${rk === 0 ? 'Join Guild (Rank 1)' : rk < 5 ? 'Promote +1 Rank (Test Gate Unlock!)' : 'Master Rank ✓'}</button>
+          </div>
+          ${rk >= 3 ? `<div style="font-size:12px;border-top:1px dashed #ccc;padding-top:5px"><b>Rank 3 Class:</b><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${g.classes.map(c => `<button type="button" data-cls="${c.id}" title="${c.perk}" style="padding:3px 6px;font:700 11.5px Barlow;border:1.5px solid #111;background:${s.activeClass === c.id ? '#111' : '#f6f4ee'};color:${s.activeClass === c.id ? '#facc15' : '#111'};cursor:pointer">${c.name}</button>`).join('')}</div></div>` : '<div style="font-size:11.5px;color:#71717a">Reach Rank 3 to unlock Class Specialisations (and Gate 8 Candidate Number!).</div>'}
+        </div>`;
+      }).join('') + `</div>`;
+    } else if (tab === 'mall') {
+      body = `<div style="margin-bottom:8px;font-size:13px"><b>Captains Till &amp; Bell's Mall · Steeds &amp; Pencil Case Charms</b> (Unlocking <b>Overclocked Lawnmower</b> opens Gate 3; <b>Sentient Pogo Stick</b> opens Gate 6 live on the map!)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px">` +
+        STEEDS.map(st => {
+          const own = s.steeds.includes(st.id), act = s.activeSteed === st.id;
+          return `<div style="border:1.5px solid #111;padding:7px 9px;background:${act ? '#fef9c3' : '#fff'}">
+            <b>${st.ic} ${st.name}</b><div style="font-size:12px;color:#52525b;margin:2px 0 5px">${st.perk}</div>
+            <button type="button" data-steed="${st.id}" style="padding:3px 8px;font:700 11.5px Barlow;border:1.5px solid #111;background:${act ? '#111' : own ? '#dcfce7' : '#fde047'};color:${act ? '#facc15' : '#111'};cursor:pointer">${act ? 'Equipped ✓' : own ? 'Equip Steed' : `Unlock (${st.cost}c)`}</button>
+          </div>`;
+        }).join('') + `</div>
+        <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <button type="button" id="hubLostBtn" style="padding:5px 10px;font:700 12.5px Barlow;border:2px solid #111;background:#ede9fe;cursor:pointer">📦 Rummage Lab City Lost &amp; Found (Daily)</button>
+          <span id="hubLostOut" style="font-size:12.5px;font-weight:700;color:#4c1d95"></span>
+        </div>`;
+    } else if (tab === 'familiars') {
+      body = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:7px">` +
+        FAMILIARS.map(f => {
+          const act = s.activeFamiliar === f.id;
+          return `<div style="border:1.5px solid #111;padding:7px 9px;background:${act ? '#fef9c3' : '#fff'}">
+            <b>${f.ic} ${f.name}</b> <span style="font-size:11px;text-transform:uppercase;color:#7c3aed;font-weight:700">${f.sci}</span>
+            <div style="font-size:12px;color:#52525b;margin:2px 0 5px">${f.perk}</div>
+            <button type="button" data-fam="${f.id}" style="padding:3px 8px;font:700 11.5px Barlow;border:1.5px solid #111;background:${act ? '#111' : '#dcfce7'};color:${act ? '#facc15' : '#111'};cursor:pointer">${act ? 'Active Familiar ✓' : 'Set Active'}</button>
+          </div>`;
+        }).join('') + `</div>`;
+    } else if (tab === 'lunchbox') {
+      body = `<div style="margin-bottom:8px;font-size:13px"><b>Biomolecule Lunchbox Lab (IGCSE Double Award B2c)</b> — Test each mystery forage sample with the right reagent to unlock the <b>Balanced Lunchbox All-Day Buff</b>! ${allDone ? '<span style="color:#16a34a;font-weight:800">✓ ALL 4 TESTED!</span>' : ''}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px">` +
+        FOOD_SAMPLES.map(f => {
+          const ok = !!s.lunchbox.tested[f.id];
+          return `<div style="border:1.5px solid #111;padding:8px 9px;background:${ok ? '#dcfce7' : '#fff'}">
+            <b>${f.name}</b> ${ok ? `<span style="color:#15803d;font-size:12px;font-weight:800">✓ ${f.group}</span>` : ''}
+            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:5px">${REAGENTS.map(r => `<button type="button" data-fs="${f.id}" data-rg="${r.id}" style="padding:3px 6px;font:700 11px Barlow;border:1px solid #111;background:#f8fafc;cursor:pointer">${r.name}</button>`).join('')}</div>
+          </div>`;
+        }).join('') + `</div><div id="hubFoodOut" style="margin-top:7px;font-size:13px;font-weight:700;color:#14532d"></div>`;
+    } else if (tab === 'pigeon') {
+      const perches = [
+        { id: 'labcity', name: 'Lab City (Main Perch)' },
+        { id: 'valley', name: 'The Equilibrium Valley (Rivendell)' },
+        { id: 'fungal', name: 'Deep Fungal Woods (Compost HQ)' },
+        { id: 'shallows', name: 'Copper Sulphate Shallows (Periodic HQ)' },
+        { id: 'clock', name: 'Clockwork Clockfields' },
+        { id: 'prism', name: 'Prism Peaks (Newtonians HQ)' },
+        { id: 'crammer', name: 'The Syllabus (Crammer\'s HQ)' }
+      ];
+      body = `<div style="margin-bottom:6px;font-size:13px"><b>🕊️ Barnaby's Pigeon Post Fast-Travel Network</b> — Click any perch to fly straight there on the 60×38 continent:</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">${perches.map(p => `<button type="button" data-fly="${p.id}" style="padding:6px 10px;font:700 12.5px Barlow;border:2px solid #111;background:#fffdf5;cursor:pointer">🕊️ Fly to ${p.name}</button>`).join('')}</div>`;
+    }
+
+    panelEl.innerHTML = `
+      <div style="background:#f6f4ee;color:#111;border-bottom:2px solid #111;padding:10px 12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            ${tabBtn('guilds', '🏛 4 Guilds & Classes')}
+            ${tabBtn('mall', '🛍️ Mall, Steeds & Lost/Found')}
+            ${tabBtn('familiars', '🐾 Familiars')}
+            ${tabBtn('lunchbox', '🍱 Biomolecule Lunchbox')}
+            ${tabBtn('pigeon', '🕊️ Pigeon Post')}
+          </div>
+          <button type="button" id="hubCloseBtn" style="padding:4px 9px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close Hub</button>
+        </div>
+        ${body}
+      </div>
+    `;
+
+    panelEl.querySelectorAll('[data-htab]').forEach(b => b.onclick = () => renderHub(panelEl, b.dataset.htab, onStateChange, onJumpZone));
+    panelEl.querySelector('#hubCloseBtn').onclick = () => { panelEl.hidden = true; };
+    panelEl.querySelectorAll('[data-gup]').forEach(b => b.onclick = () => {
+      const id = b.dataset.gup; s.guilds[id] = Math.min(5, (s.guilds[id] || 0) + 1);
+      save(s); renderHub(panelEl, 'guilds', onStateChange, onJumpZone); if (onStateChange) onStateChange();
+    });
+    panelEl.querySelectorAll('[data-cls]').forEach(b => b.onclick = () => {
+      s.activeClass = b.dataset.cls; save(s); renderHub(panelEl, 'guilds', onStateChange, onJumpZone); if (onStateChange) onStateChange();
+    });
+    panelEl.querySelectorAll('[data-steed]').forEach(b => b.onclick = () => {
+      const id = b.dataset.steed; if (!s.steeds.includes(id)) s.steeds.push(id);
+      s.activeSteed = id; save(s); renderHub(panelEl, 'mall', onStateChange, onJumpZone); if (onStateChange) onStateChange();
+    });
+    panelEl.querySelectorAll('[data-fam]').forEach(b => b.onclick = () => {
+      s.activeFamiliar = b.dataset.fam; save(s); renderHub(panelEl, 'familiars', onStateChange, onJumpZone); if (onStateChange) onStateChange();
+    });
+    panelEl.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => {
+      const res = testFood(b.dataset.fs, b.dataset.rg);
+      renderHub(panelEl, 'lunchbox', onStateChange, onJumpZone);
+      const out = panelEl.querySelector('#hubFoodOut'); if (out) out.textContent = res.msg;
+      if (onStateChange) onStateChange();
+    });
+    const lf = panelEl.querySelector('#hubLostBtn');
+    if (lf) lf.onclick = () => { const r = claimLostFound(); const o = panelEl.querySelector('#hubLostOut'); if (o) o.textContent = r.msg; };
+    panelEl.querySelectorAll('[data-fly]').forEach(b => b.onclick = () => {
+      panelEl.hidden = true; if (onJumpZone) onJumpZone(b.dataset.fly);
+    });
+  }
+
+  return { GUILDS, STEEDS, FAMILIARS, CHARMS, FOOD_SAMPLES, REAGENTS, load, save, checkGate, testFood, claimLostFound, renderHub };
+})();
