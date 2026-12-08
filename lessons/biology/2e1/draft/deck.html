@@ -128,12 +128,19 @@
   <!-- S3: WORD & BALANCED SYMBOL EQUATION (B2.19; Plants S6–7) -->
   <section class="ps" data-nomatch>
     <h2>Equations for <span class="em">photosynthesis</span></h2>
-    <div class="eq-card learn" style="margin:0 0 18px;padding:20px 28px">
-      <div class="eq-words" style="font-size:40px">
-        <span style="color:#475569">carbon dioxide</span> + <span style="color:#0284c7">water</span>
-        <span class="eq-stack" style="font-size:28px;margin:0 14px"><span style="color:#ca8a04">light energy</span><span style="border-top:4px solid #111;display:block;width:100%"></span></span>
-        <span>→</span>
-        <span style="color:#c0611b">glucose</span> + <span style="color:#0f766e">oxygen</span>
+    <div class="eq-card learn" style="margin:0 0 18px;padding:20px 30px">
+      <div style="display:flex;align-items:center;justify-content:center;gap:18px;font:900 46px/1.1 'Barlow',Arial,sans-serif;white-space:nowrap">
+        <span style="color:#475569">carbon dioxide</span>
+        <span style="color:#111">+</span>
+        <span style="color:#0284c7">water</span>
+        <svg viewBox="0 0 210 64" style="width:210px;height:64px;flex:none;display:block" role="img" aria-label="with light energy arrow" font-family="Barlow,Arial,sans-serif">
+          <text x="100" y="24" text-anchor="middle" font-size="25" font-weight="900" fill="#ca8a04">light energy</text>
+          <line x1="8" y1="42" x2="182" y2="42" stroke="#111" stroke-width="5.5" stroke-linecap="round"/>
+          <polygon points="202,42 176,30 176,54" fill="#111"/>
+        </svg>
+        <span style="color:#c0611b">glucose</span>
+        <span style="color:#111">+</span>
+        <span style="color:#0f766e">oxygen</span>
       </div>
     </div>
     <div data-s="1" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:18px;padding:6px 12px">
@@ -478,6 +485,12 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- S10b: LIVE INTERACTIVE — ENZYME DENATURATION WIDGET (bio.js: enzyme-denat) -->
+  <section class="ps" data-nomatch>
+    <h2>Interactive: <span class="em">Enzymes &amp; Denaturation</span></h2>
+    <div data-comp="enzyme-denat" style="flex:1;min-height:0"></div>
   </section>
 
   <!-- S10: HINGE 1 — LIMITING FACTOR PLATEAU SHIFT (B2.20) -->
