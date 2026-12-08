@@ -84,7 +84,14 @@
       else await within(firebase.firestore().collection('specProgress').doc(uid).set(body, { merge: true }), 8000);
       const left = readLocal(unKey()); Object.keys(sent).forEach(k => { if (left[k] === sent[k]) delete left[k]; });
       try { Object.keys(left).length ? localStorage.setItem(unKey(), JSON.stringify(left)) : localStorage.removeItem(unKey()); } catch (e) {}
-    } catch (e) { console.warn('tracker: confidence not saved yet (will retry)', e); }
+      if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Spec Tracker');
+    } catch (e) {
+      console.warn('tracker: confidence not saved yet (will retry)', e);
+      pending = Object.assign({}, sent, pending);
+      if (window.CBSNet && CBSNet.reportSaveFailure) {
+        CBSNet.reportSaveFailure({ area: 'Spec Tracker', detail: (e && e.message) || e, retry: () => saveRemote(migrated) });
+      }
+    }
   }
   function setConf(k, v) {
     CONF[k] = CONF[k] === v ? 0 : v; pending[k] = CONF[k]; writeLocal();

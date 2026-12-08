@@ -212,7 +212,8 @@ section h2 small{font:600 14px Barlow,Arial;text-transform:none;color:var(--mute
     </div>
   </section>
 
-  <p style="margin-top:28px;font-size:14px;color:var(--muted);text-align:center">Curious about the memory science behind this site? <a href="/how-to-use/science-of-learning.html">Read the deeper guide →</a> · Wondering how AI is used here? <a href="/ai-use/">How AI is used →</a></p>
+  <p class="staging-only" style="display:none;margin-top:28px;font-size:14px;color:var(--muted);text-align:center">Curious about the memory science behind this site? <a href="/how-to-use/science-of-learning.html">Read the deeper guide →</a> · Wondering how AI is used here? <a href="/ai-use/">How AI is used →</a></p>
+  <script>if(!/^(www\.)?cakebreadscience\.com$/i.test(location.hostname)){document.querySelectorAll('.staging-only').forEach(function(el){el.style.display='block';});}</script>
 </main>
 
 <script src="/js/firebase-config.js"></script>

@@ -522,6 +522,138 @@ window.firebaseConfig = {
     return out;
   }
 
+  /* ---------- Clear cloud-save failure screen (school Wi-Fi / offline) ---------- */
+  const saveFails = new Map();   // area -> { detail, retry }
+  let failDismissed = false, failStyled = false, failOverlay = null, failBar = null;
+  const escHtml = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function ensureFailStyle() {
+    if (failStyled || typeof document === 'undefined') return;
+    failStyled = true;
+    const st = document.createElement('style');
+    st.id = 'cbs-savefail-style';
+    st.textContent =
+      '#cbs-savefail-overlay{position:fixed;inset:0;z-index:2147483630;background:rgba(238,234,224,.97);color:#111;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Barlow,Arial,sans-serif;overflow:auto;text-align:center}' +
+      '#cbs-savefail-overlay .card{background:#fff;border:3px solid #111;box-shadow:0 6px 0 #111;max-width:500px;width:100%;padding:26px 24px;text-align:center}' +
+      '#cbs-savefail-overlay img.prof{width:86px;height:86px;object-fit:contain;display:block;margin:0 auto 8px}' +
+      '#cbs-savefail-overlay h2{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(28px,6vw,36px);line-height:1.05;margin:4px 0 10px;color:#b91c1c}' +
+      '#cbs-savefail-overlay p{font-size:16px;line-height:1.45;color:#222;margin:0 auto 12px;max-width:44ch}' +
+      '#cbs-savefail-overlay .det{font:600 12.5px/1.4 ui-monospace,Consolas,monospace;color:#666;background:#f6f4ee;border:1.5px solid #d8d3c4;padding:8px 10px;margin:10px 0 14px;text-align:left;word-break:break-word}' +
+      '#cbs-savefail-overlay .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}' +
+      '#cbs-savefail-overlay .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#facc15;color:#111;border:2px solid #111;box-shadow:0 3px 0 #111;font:900 18px "Barlow Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.4px;padding:9px 18px;cursor:pointer;border-radius:4px}' +
+      '#cbs-savefail-overlay .btn:hover{background:#fde047}' +
+      '#cbs-savefail-overlay .btn.alt{background:#fff;box-shadow:none}' +
+      '#cbs-savefail-overlay .btn.alt:hover{background:#f3f0e7}' +
+      '#cbs-savefail-overlay .skip{margin-top:14px;background:none;border:0;color:#555;text-decoration:underline;font:600 13.5px Barlow,Arial,sans-serif;cursor:pointer;padding:4px 6px}' +
+      '#cbs-savefail-overlay .probe{margin-top:12px;text-align:left;font-size:13.5px;border:1.5px solid #111;background:#faf8f2;padding:10px 12px}' +
+      '#cbs-savefail-overlay .probe div{padding:3px 0;border-bottom:1px dashed #d8d3c4}' +
+      '#cbs-savefail-overlay .probe div:last-child{border-bottom:0}' +
+      '#cbs-savefail-bar{position:fixed;top:0;left:0;right:0;z-index:2147483625;background:#b91c1c;color:#fff;border-bottom:3px solid #111;padding:9px 14px;font:700 14.5px/1.3 Barlow,Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center}' +
+      '#cbs-savefail-bar button{background:#facc15;color:#111;border:2px solid #111;padding:4px 12px;font:900 15px "Barlow Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase;cursor:pointer;border-radius:4px}' +
+      '@media print{#cbs-savefail-overlay,#cbs-savefail-bar{display:none!important}}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function hideSaveFailUI() {
+    if (failOverlay && failOverlay.parentNode) failOverlay.parentNode.removeChild(failOverlay);
+    failOverlay = null;
+    if (failBar && failBar.parentNode) failBar.parentNode.removeChild(failBar);
+    failBar = null;
+  }
+
+  function renderSaveFailUI() {
+    if (typeof document === 'undefined' || !document.body) return;
+    if (!saveFails.size) { hideSaveFailUI(); failDismissed = false; return; }
+    ensureFailStyle();
+    const areas = [...saveFails.keys()];
+    const last = saveFails.get(areas[areas.length - 1]) || {};
+    const areaText = areas.join(' & ');
+
+    const runRetries = async btn => {
+      if (btn) { btn.disabled = true; btn.textContent = 'Trying again…'; }
+      const tasks = [...saveFails.values()].map(x => x.retry).filter(fn => typeof fn === 'function');
+      if (!tasks.length) { location.reload(); return; }
+      for (const fn of tasks) { try { await fn(); } catch (e) {} }
+      if (btn && btn.isConnected) { btn.disabled = false; btn.textContent = 'Try saving again'; }
+      renderSaveFailUI();
+    };
+
+    if (failDismissed) {
+      if (failOverlay && failOverlay.parentNode) { failOverlay.parentNode.removeChild(failOverlay); failOverlay = null; }
+      if (!failBar) {
+        failBar = document.createElement('div');
+        failBar.id = 'cbs-savefail-bar';
+        failBar.setAttribute('role', 'alert');
+        document.body.appendChild(failBar);
+      }
+      failBar.innerHTML = `<span>⚠️ Not saving ${escHtml(areaText)} to your account (school Wi-Fi or network blocked).</span>` +
+        `<button type="button" data-act="retry">Try saving again</button>` +
+        `<button type="button" data-act="open" style="background:#fff">Details</button>`;
+      failBar.querySelector('[data-act="retry"]').onclick = function () { runRetries(this); };
+      failBar.querySelector('[data-act="open"]').onclick = function () { failDismissed = false; renderSaveFailUI(); };
+      return;
+    }
+
+    if (failBar && failBar.parentNode) { failBar.parentNode.removeChild(failBar); failBar = null; }
+    if (!failOverlay) {
+      failOverlay = document.createElement('div');
+      failOverlay.id = 'cbs-savefail-overlay';
+      failOverlay.setAttribute('role', 'alertdialog');
+      failOverlay.setAttribute('aria-modal', 'true');
+      document.body.appendChild(failOverlay);
+    }
+    failOverlay.innerHTML = `<div class="card">` +
+      `<img class="prof" src="/img/mascot/head-worried.webp" alt="">` +
+      `<h2>Progress could not be saved</h2>` +
+      `<p>Your <b>${escHtml(areaText)}</b> progress did not reach your Cakebread Science account. This usually happens when school Wi-Fi blocks or drops the connection.</p>` +
+      `<p><b>Do not close this tab yet</b> — tap <b>Try saving again</b>, or show this screen to your teacher.</p>` +
+      (last.detail ? `<div class="det">Detail: ${escHtml(last.detail)}</div>` : '') +
+      `<div class="acts">` +
+        `<button type="button" class="btn" id="cbsSfRetry">Try saving again</button>` +
+        `<button type="button" class="btn alt" id="cbsSfProbe">Test school Wi-Fi</button>` +
+      `</div>` +
+      `<div class="probe" id="cbsSfProbeOut" hidden></div>` +
+      `<button type="button" class="skip" id="cbsSfSkip">Continue offline (will not save to account)</button>` +
+      `</div>`;
+    failOverlay.querySelector('#cbsSfRetry').onclick = function () { runRetries(this); };
+    failOverlay.querySelector('#cbsSfProbe').onclick = async function () {
+      const outEl = failOverlay.querySelector('#cbsSfProbeOut');
+      this.disabled = true; this.textContent = 'Testing…';
+      outEl.hidden = false; outEl.innerHTML = 'Checking connection to Cakebread Science &amp; Firebase…';
+      try {
+        const rows = await probe();
+        outEl.innerHTML = rows.map(r => `<div><b style="color:${r.ok ? '#005e22' : '#b91c1c'}">${r.ok ? '✓' : '✗'} ${escHtml(r.name)}</b> — ${escHtml(r.detail)} (${r.ms} ms)</div>`).join('');
+      } catch (e) {
+        outEl.innerHTML = `<div style="color:#b91c1c">Test failed: ${escHtml(e && e.message || e)}</div>`;
+      }
+      this.disabled = false; this.textContent = 'Test school Wi-Fi';
+    };
+    failOverlay.querySelector('#cbsSfSkip').onclick = function () {
+      failDismissed = true;
+      renderSaveFailUI();
+    };
+  }
+
+  function reportSaveFailure(opts) {
+    const u = window.firebase && firebase.auth && firebase.auth().currentUser;
+    if (!u) return;
+    const o = typeof opts === 'string' ? { area: opts } : (opts || {});
+    const area = o.area || 'Account';
+    const detail = o.detail ? String(o.detail).slice(0, 220) : 'Connection blocked or timed out';
+    saveFails.set(area, { detail, retry: typeof o.retry === 'function' ? o.retry : null });
+    note('saveFail', area, detail);
+    if (typeof document !== 'undefined') {
+      if (document.body) renderSaveFailUI();
+      else document.addEventListener('DOMContentLoaded', renderSaveFailUI, { once: true });
+    }
+  }
+
+  function clearSaveFailure(area) {
+    if (!area) saveFails.clear();
+    else saveFails.delete(area);
+    renderSaveFailUI();
+  }
+
   if (USE_PROXY && typeof fetch === 'function') {
     fetch('/favicon.png', { method: 'HEAD', cache: 'no-store' }).then(noteDateHeader).catch(() => {});
   }
@@ -533,6 +665,7 @@ window.firebaseConfig = {
     get clockCalibrated() { return clockCalibrated; }, get serverOffsetMs() { return serverOffsetMs; },
     rtGet, rtSet, rtUpdate, rtPush, rtTx,
     fsGet, fsSetMerge, toFsVal, fromFsVal, fromFsDoc,
+    reportSaveFailure, clearSaveFailure,
     probe, note, get log() { return log.slice(); }, get transport() { return Object.assign({}, lastTransport); },
     get rtConnected() { return rtConnected; }
   };

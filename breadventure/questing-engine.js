@@ -300,7 +300,13 @@ const QE = (() => {
       else await within(FB.db.collection('users').doc(FB.user.uid).set(body, { merge: true }), 10000);
       lastRemoteSync = Date.now();
       FB.status = 'saved';
-    } catch (e) { console.error('Questing save failed', e); FB.status = 'error'; }
+      if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Quiz & Breadventure');
+    } catch (e) {
+      console.error('Questing save failed', e); FB.status = 'error';
+      if (window.CBSNet && CBSNet.reportSaveFailure) {
+        CBSNet.reportSaveFailure({ area: 'Quiz & Breadventure', detail: (e && e.message) || e, retry: () => saveRemote() });
+      }
+    }
     emit();
     if (FB.rtdb || window.CBSNet) {
       const row = { name: boardName(), xp: PROG.xp, rank: rankIndex(PROG.xp), pts: st.securedP, wk: WEEK, wkCorrect: PROG.weeks[WEEK] || 0,

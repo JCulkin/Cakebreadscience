@@ -69,14 +69,22 @@
     if (!uid) return;
     const payload = { notesRead: {} };
     payload.notesRead[k] = val;
+    const retry = () => persistKey(k, val);
     if (window.CBSNet && CBSNet.fsSetMerge) {
-      CBSNet.fsSetMerge('users', uid, payload, { mergeMaps: ['notesRead'], ms: 8000 })
-        .catch(e => console.warn('[notes-read] Firestore save failed', e));
-      return;
+      return CBSNet.fsSetMerge('users', uid, payload, { mergeMaps: ['notesRead'], ms: 8000 })
+        .then(() => { if (CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Revision Notes'); })
+        .catch(e => {
+          console.warn('[notes-read] Firestore save failed', e);
+          if (CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Revision Notes', detail: (e && e.message) || e, retry });
+        });
     }
     if (window.firebase && firebase.apps && firebase.apps.length && firebase.firestore) {
-      firebase.firestore().collection('users').doc(uid).set(payload, { merge: true })
-        .catch(e => console.warn('[notes-read] Firestore SDK save failed', e));
+      return firebase.firestore().collection('users').doc(uid).set(payload, { merge: true })
+        .then(() => { if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Revision Notes'); })
+        .catch(e => {
+          console.warn('[notes-read] Firestore SDK save failed', e);
+          if (window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Revision Notes', detail: (e && e.message) || e, retry });
+        });
     }
   }
 
@@ -109,7 +117,8 @@
     let remoteDoc = null;
     try {
       if (window.CBSNet && CBSNet.fsGet) {
-        remoteDoc = await CBSNet.fsGet('users', uid, 7000);
+        const snap = await CBSNet.fsGet('users', uid, 7000);
+        remoteDoc = snap && snap.exists ? snap.data() : null;
       } else if (window.firebase && firebase.apps && firebase.apps.length && firebase.firestore) {
         const snap = await firebase.firestore().collection('users').doc(uid).get();
         remoteDoc = snap && snap.exists ? snap.data() : null;
@@ -120,10 +129,13 @@
     }
 
     const remote = cleanMap(remoteDoc && remoteDoc.notesRead);
-    const merged = Object.assign({}, remote);
+    const merged = Object.assign({}, localU, remote);
     const toPush = {};
     Object.keys(localAnon).forEach(k => {
       if (!merged[k]) { merged[k] = localAnon[k]; toPush[k] = localAnon[k]; }
+    });
+    Object.keys(localU).forEach(k => {
+      if (!remote[k]) toPush[k] = localU[k];
     });
     data = merged;
     writeLocal(uid, data);

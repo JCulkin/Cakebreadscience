@@ -14,11 +14,11 @@ service cloud.firestore {
       // Only the student themselves or an admin can read a student's account (protects emails, names & test scores)
       allow read: if isOwner(uid) || isAdmin();
 
-      // Students can create their own doc, but cannot self-assign course (DA/SA), an invalid year, or an unapproved nickname
+      // Students can create their own doc, but cannot self-assign course (DA/SA), an invalid year, admin yearBy, or an unapproved nickname
       allow create: if isAdmin() || (isOwner(uid) &&
         request.resource.data.get('course', null) == null &&
-        request.resource.data.get('yearBy', null) == null &&
-        (request.resource.data.get('year', null) == null || request.resource.data.year in [8, 9, 10, 11]) &&
+        ((request.resource.data.get('year', null) == null && request.resource.data.get('yearBy', null) == null) ||
+         (request.resource.data.year in [8, 9, 10, 11] && request.resource.data.get('yearBy', null) in [null, 'self'])) &&
         request.resource.data.get('questing', {}).get('nick', null) in [null, '-'] &&
         request.resource.data.get('questing', {}).get('coins', 0) >= 0 &&
         request.resource.data.get('questing', {}).get('coins', 0) <= 100000 &&
@@ -28,9 +28,11 @@ service cloud.firestore {
       // Students can't change their course, year once set, or admin-approved nickname (only request via nickPending or reset to '-')
       allow update: if isAdmin() || (isOwner(uid) &&
         request.resource.data.get('course', null) == resource.data.get('course', null) &&
-        request.resource.data.get('yearBy', null) == resource.data.get('yearBy', null) &&
-        (request.resource.data.get('year', null) == resource.data.get('year', null) ||
-         (resource.data.get('year', null) == null && request.resource.data.year in [8, 9, 10, 11])) &&
+        ((request.resource.data.get('year', null) == resource.data.get('year', null) &&
+          request.resource.data.get('yearBy', null) == resource.data.get('yearBy', null)) ||
+         (resource.data.get('year', null) == null &&
+          request.resource.data.year in [8, 9, 10, 11] &&
+          request.resource.data.get('yearBy', null) in [null, 'self'])) &&
         (request.resource.data.get('questing', {}).get('nick', null) in [null, '-'] ||
          request.resource.data.get('questing', {}).get('nick', null) == resource.data.get('questing', {}).get('nick', null)) &&
         request.resource.data.get('questing', {}).get('coins', 0) >= 0 &&

@@ -594,7 +594,8 @@ async function runNightIfDue(force) {
   const tNow = todayNow();
   if (!force && world.day >= tNow) return null;
   const tNum = dayNum(tNow);
-  const lock = await rtTx('bland/world/lock', cur => (cur && cur.day === tNow && Date.now() - cur.at < 120000) ? undefined : { day: tNow, dayNum: tNum, by: uid, at: Date.now() }, 12000).catch(e => { throw stepErr('Night lock (bland/world/lock)', e); });
+  const nowRef = () => (window.CBSNet && CBSNet.now ? CBSNet.now() : Date.now());
+  const lock = await rtTx('bland/world/lock', cur => (cur && cur.day === tNow && nowRef() - cur.at < 120000) ? undefined : { day: tNow, dayNum: tNum, by: uid, at: { '.sv': 'timestamp' } }, 12000).catch(e => { throw stepErr('Night lock (bland/world/lock)', e); });
   if (!lock.committed) return null;
   await load();
   const tNow2 = todayNow();

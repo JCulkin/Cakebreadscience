@@ -83,25 +83,41 @@ window.LongAnswerStore = (() => {
   // ---------- remote ----------
   const flush = async () => {
     timer = null;
-    if (!firebaseReady || !user || !db || pending.size === 0) return;
+    if (!firebaseReady || !user || (!db && !(window.CBSNet && CBSNet.fsSetMerge)) || pending.size === 0) return;
     const ids = [...pending];
     pending = new Set();
     const subjectMap = {};
     ids.forEach(id => { subjectMap[id] = data[id]; });
     setStatus("saving");
+    const restBody = {
+      email: user.email || null,
+      displayName: user.displayName || null,
+      lastAccess: new Date().toISOString(),
+      longAnswers: { [SUBJECT]: data },
+      longAnswersSummary: { [SUBJECT]: summary() }
+    };
+    const sdkBody = {
+      email: user.email || null,
+      displayName: user.displayName || null,
+      lastAccess: new Date().toISOString(),
+      longAnswers: { [SUBJECT]: subjectMap },
+      longAnswersSummary: { [SUBJECT]: summary() }
+    };
     try {
-      await db.collection("users").doc(user.uid).set({
-        email: user.email || null,
-        displayName: user.displayName || null,
-        lastAccess: new Date().toISOString(),
-        longAnswers: { [SUBJECT]: subjectMap },
-        longAnswersSummary: { [SUBJECT]: summary() }
-      }, { merge: true });
+      if (window.CBSNet && CBSNet.fsSetMerge) {
+        await CBSNet.fsSetMerge("users", user.uid, restBody, { ms: 10000, mergeMaps: ["longAnswers", "longAnswersSummary"] });
+      } else {
+        await db.collection("users").doc(user.uid).set(sdkBody, { merge: true });
+      }
+      if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure("Physics 6-markers");
       setStatus(pending.size ? "saving" : "saved");
     } catch (err) {
       console.error("Long answer save failed", err);
       ids.forEach(id => pending.add(id));   // try again on the next change
       setStatus("error");
+      if (window.CBSNet && CBSNet.reportSaveFailure) {
+        CBSNet.reportSaveFailure({ area: "Physics 6-markers", detail: (err && err.message) || err, retry: flush });
+      }
     }
   };
   const queue = id => {
@@ -112,8 +128,10 @@ window.LongAnswerStore = (() => {
   };
 
   const loadRemote = async uid => {
-    const snap = await db.collection("users").doc(uid).get();
-    const d = snap.exists ? snap.data() : {};
+    const snap = (window.CBSNet && CBSNet.fsGet)
+      ? await CBSNet.fsGet("users", uid, 8000)
+      : await db.collection("users").doc(uid).get();
+    const d = snap && snap.exists ? snap.data() : {};
     return (d.longAnswers && d.longAnswers[SUBJECT]) || {};
   };
 

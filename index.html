@@ -464,7 +464,8 @@ footer a:hover{color:#111}
 </main>
 
 <div class="stripes"><i style="height:3px;background:#111"></i><i style="height:2px;background:#005e22"></i><i style="height:9px;background:#111"></i><i style="height:4px;background:#005e22"></i></div>
-<footer>Cakebread Science v6.3.0 · <a href="/how-to-use/">How to use</a> · <a href="/research/">Research &amp; Design</a> · <a href="/ai-use/">How AI is used</a></footer>
+<footer>Cakebread Science v6.3.0 · <a href="/how-to-use/">How to use</a><span class="staging-only" style="display:none"> · <a href="/research/">Research &amp; Design</a> · <a href="/ai-use/">How AI is used</a></span></footer>
+<script>if(!/^(www\.)?cakebreadscience\.com$/i.test(location.hostname)){document.querySelectorAll('.staging-only').forEach(function(el){el.style.display='inline';});}</script>
 
 
 <script src="js/firebase-config.js"></script>

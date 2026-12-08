@@ -67,7 +67,8 @@
           }
         },
         "finds": {
-          ".write": "auth != null"
+          ".write": "auth != null",
+          ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || newData.hasChildren()"
         }
       },
       "exp": {
@@ -104,7 +105,8 @@
             }
           },
           "inbox": {
-            ".write": "auth != null"
+            ".write": "auth != null",
+            ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || auth.uid === $uid || newData.hasChildren()"
           }
         }
       },

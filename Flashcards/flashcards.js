@@ -205,18 +205,27 @@ function rollDayIfNeeded() {
 async function syncSettingsToFirestore() {
   saveLocal();
   const ref = userDocRef();
-  if (!ref) return;
+  if (!ref && !(currentUser && window.CBSNet && CBSNet.fsSetMerge)) return;
   try {
-    await withTimeout(ref.set({ settings }, { merge: true }), 8000);
-  } catch (e) {}
+    if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, { settings }, { ms: 8000, mergeMaps: ['settings'] });
+    else await withTimeout(ref.set({ settings }, { merge: true }), 8000);
+    if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
+  } catch (e) {
+    console.warn('[FC] Settings save failed:', e.message || e);
+    if (window.CBSNet && CBSNet.reportSaveFailure) {
+      CBSNet.reportSaveFailure({ area: 'Flashcards', detail: (e && e.message) || e, retry: () => syncSettingsToFirestore() });
+    }
+  }
 }
 
 async function syncUserFromFirestore() {
   const ref = userDocRef();
-  if (!ref) return;
+  if (!ref && !(currentUser && window.CBSNet && CBSNet.fsGet)) return;
   try {
-    const snap = await withTimeout(ref.get(), 8000);
-    const data = snap.exists ? snap.data() : null;
+    const snap = (window.CBSNet && CBSNet.fsGet)
+      ? await CBSNet.fsGet('users', currentUser.uid, 8000)
+      : await withTimeout(ref.get(), 8000);
+    const data = snap && snap.exists ? snap.data() : null;
     if (data) {
       userYear = data.year || null;
       // Merge any local anonymous progress if user just signed in and cloud has none for that key
@@ -236,33 +245,42 @@ async function syncUserFromFirestore() {
       if (window.CBSCourse && currentUser) CBSCourse.update(currentUser.uid, data.course || null);
     } else {
       rollDayIfNeeded();
-      await withTimeout(ref.set({
+      const initBody = {
         email: currentUser.email,
         displayName: currentUser.displayName,
         createdAt: Date.now(),
         progress: userProgress,
         settings
-      }, { merge: true }), 8000);
+      };
+      if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, initBody, { ms: 8000 });
+      else await withTimeout(ref.set(initBody, { merge: true }), 8000);
     }
+    if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
     saveLocal();
     await loadTaughtTopics();
   } catch (e) {
     console.warn('[FC] Firestore load failed, using browser copy:', e.message || e);
     showSyncBanner('offline');
+    if (window.CBSNet && CBSNet.reportSaveFailure) {
+      CBSNet.reportSaveFailure({ area: 'Flashcards', detail: (e && e.message) || e, retry: () => syncUserFromFirestore() });
+    }
   }
 }
 
 async function saveCardToFirestore(cardKey, cardProg) {
   saveLocal();
   const ref = userDocRef();
-  if (!ref) return;
+  if (!ref && !(currentUser && window.CBSNet && CBSNet.fsSetMerge)) return;
+  const body = { progress: { [cardKey]: cardProg }, settings };
   try {
-    await withTimeout(ref.set({
-      progress: { [cardKey]: cardProg },
-      settings
-    }, { merge: true }), 8000);
+    if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, body, { ms: 8000, mergeMaps: ['progress'] });
+    else await withTimeout(ref.set(body, { merge: true }), 8000);
+    if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
   } catch (e) {
     console.warn('[FC] Could not sync card to cloud (saved in browser):', e.message || e);
+    if (window.CBSNet && CBSNet.reportSaveFailure) {
+      CBSNet.reportSaveFailure({ area: 'Flashcards', detail: (e && e.message) || e, retry: () => saveCardToFirestore(cardKey, cardProg) });
+    }
   }
 }
 
@@ -1272,17 +1290,33 @@ window.undoLast = async function () {
 
   saveLocal();
   const ref = userDocRef();
-  if (ref) {
-    try {
-      if (u.oldProgress) {
-        await withTimeout(ref.set({ progress: { [u.cardKey]: u.oldProgress }, settings }, { merge: true }), 8000);
-      } else {
-        await withTimeout(ref.update({
-          [`progress.${u.cardKey}`]: firebase.firestore.FieldValue.delete(),
-          settings
-        }), 8000);
+  if (ref || (currentUser && window.CBSNet && CBSNet.fsSetMerge)) {
+    const persistUndo = async () => {
+      try {
+        if (u.oldProgress) {
+          const body = { progress: { [u.cardKey]: u.oldProgress }, settings };
+          if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, body, { ms: 8000, mergeMaps: ['progress'] });
+          else await withTimeout(ref.set(body, { merge: true }), 8000);
+        } else if (ref && firebase.firestore && firebase.firestore.FieldPath) {
+          /* FieldPath avoids splitting cardKeys that contain spec-point dots (e.g. keywords_B2.11_...) */
+          await withTimeout(ref.update(
+            new firebase.firestore.FieldPath('progress', u.cardKey),
+            firebase.firestore.FieldValue.delete(),
+            'settings',
+            settings
+          ), 8000);
+        } else if (window.CBSNet && CBSNet.fsSetMerge) {
+          await CBSNet.fsSetMerge('users', currentUser.uid, { progress: userProgress, settings }, { ms: 8000 });
+        }
+        if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
+      } catch (e) {
+        console.warn('[FC] Undo sync failed:', e.message || e);
+        if (window.CBSNet && CBSNet.reportSaveFailure) {
+          CBSNet.reportSaveFailure({ area: 'Flashcards', detail: (e && e.message) || e, retry: persistUndo });
+        }
       }
-    } catch (e) {}
+    };
+    await persistUndo();
   }
   gain('↩ Undid last rating');
   showNextCard();
@@ -1322,8 +1356,17 @@ window.saveSettings = async function () {
   }
   saveLocal();
   const ref = userDocRef();
-  if (ref) {
-    try { await withTimeout(ref.set({ settings }, { merge: true }), 8000); } catch (e) { console.warn('[flashcards] settings save failed', e); }
+  if (ref || (currentUser && window.CBSNet && CBSNet.fsSetMerge)) {
+    try {
+      if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, { settings }, { ms: 8000, mergeMaps: ['settings'] });
+      else await withTimeout(ref.set({ settings }, { merge: true }), 8000);
+      if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
+    } catch (e) {
+      console.warn('[flashcards] settings save failed', e);
+      if (window.CBSNet && CBSNet.reportSaveFailure) {
+        CBSNet.reportSaveFailure({ area: 'Flashcards', detail: (e && e.message) || e, retry: () => syncSettingsToFirestore() });
+      }
+    }
   }
   closeSettings();
   renderAllDeckUI();

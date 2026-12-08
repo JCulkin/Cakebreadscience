@@ -59,7 +59,7 @@
       "status": "review",
       "date": "2026-12-07",
       "title": "Public AI Use Disclosure Page (/ai-use/)",
-      "summary": "Plain-English AI transparency page aligned to DAIU (daiu.org), the UK DfE Generative AI Product Safety Standards (Jan 2026), and JCQ / AI Assessment Scale guidance — with a layer-by-layer table, 5 student safeguards, and honest student advice. Linked in the homepage footer, /how-to-use/, and /research/.",
+      "summary": "Plain-English AI transparency page aligned to DAIU (daiu.org), the UK DfE Generative AI Product Safety Standards (Jan 2026), and JCQ / AI Assessment Scale guidance — with a layer-by-layer table, 5 student safeguards, and honest student advice. Blocked on live cakebreadscience.com until approved.",
       "previewUrl": "/ai-use/"
     },
     {
@@ -77,7 +77,7 @@
       "status": "review",
       "date": "2026-11-27",
       "title": "Teacher & Family Research Page (/research/)",
-      "summary": "Standalone public page explaining the cognitive science, UK classroom pedagogy, print/web clarity, game motivation, and family learning routines behind Cakebread Science, with verified external links.",
+      "summary": "Standalone page explaining the cognitive science, UK classroom pedagogy, print/web clarity, game motivation, and family learning routines behind Cakebread Science, with verified external links. Kept noindex and blocked on live cakebreadscience.com until approved.",
       "previewUrl": "/research/",
       "extraLinks": [
         { "label": "Families section", "url": "/research/#families" }
@@ -89,13 +89,13 @@
       "status": "review",
       "date": "2026-11-27",
       "title": "Curious-Student Science of Learning Page (/how-to-use/science-of-learning.html)",
-      "summary": "Standalone plain-English deep dive for Years 8–11 students on memory science, 2-day spacing, interleaving, and family quizzing (subtly linked at the bottom of /how-to-use/).",
+      "summary": "Standalone plain-English deep dive for Years 8–11 students on memory science, 2-day spacing, interleaving, and family quizzing. Kept noindex and blocked on live cakebreadscience.com until approved.",
       "previewUrl": "/how-to-use/science-of-learning.html"
     },
     {
       "id": "how-to-use-page",
       "category": "other",
-      "status": "review",
+      "status": "approved",
       "date": "2026-11-27",
       "title": "Student Guide Page (/how-to-use/)",
       "summary": "Standalone student-facing guide explaining how each part of the site works, how spec points turn green, revision mode switching, and page tour replays.",
