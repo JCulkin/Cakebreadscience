@@ -199,20 +199,20 @@ const BL_EXP = (() => {
     { ly: 'place', c: 32, r: 19, ic: '🕊️', name: 'Barnaby\'s Perch & Lost-and-Found', desc: 'Pigeon Post fast-travel hub + daily lucky-dip Lost & Found micro-shop.' },
     { ly: 'place', c: 21, r: 12, ic: '🌿', name: 'The Equilibrium Valley (Rivendell)', desc: 'Hidden waterfall sanctuary on the Glacial River — glowing footbridges, First-Lab waterwheel & full-heal spring!' },
     { ly: 'place', c: 19, r: 17, ic: '🍄', name: 'The Compost Guildhall', desc: 'Granny Mycelia & Bramble\'s toadstool greenhouse HQ.' },
-    { ly: 'place', c: 15, r: 19, ic: '🚪', name: 'Dungeon v2: Dormant Seed Vault', desc: '3-node floors + unlocks Underworld Loopback Shortcut 1!' },
-    { ly: 'place', c: 6, r: 14, ic: '🏺', name: 'Dungeon v2: Shattered Terracotta Ruins', desc: 'Giant cracked plant-pot ruins inside The Old Mini Greenhouse.' },
-    { ly: 'place', c: 5, r: 31, ic: '🗼', name: 'Semi-Permeable Lighthouse & Brine Barrel', desc: 'Tide-Watcher Sal\'s micro-shop selling osmotic brews at the tip of Osmosis Fjord.' },
-    { ly: 'place', c: 18, r: 10, ic: '📚', name: 'Dungeon v2: Overdue Annex & Book-Drop', desc: 'Frozen Spilled Stacks branch + Pencil Case charm swap micro-shop.' },
+    { ly: 'place', c: 15, r: 19, ic: '🚪', dun: 'seedvault', name: 'Dungeon v2: Dormant Seed Vault', desc: '3-node floors + unlocks Underworld Loopback Shortcut 1!' },
+    { ly: 'place', c: 6, r: 14, ic: '🏺', dun: 'terracotta', name: 'Dungeon v2: Shattered Terracotta Ruins', desc: 'Giant cracked plant-pot ruins inside The Old Mini Greenhouse.' },
+    { ly: 'place', c: 5, r: 31, ic: '🗼', shop: 'sal', name: 'Semi-Permeable Lighthouse & Brine Barrel', desc: 'Tide-Watcher Sal\'s micro-shop selling osmotic brews at the tip of Osmosis Fjord.' },
+    { ly: 'place', c: 18, r: 10, ic: '📚', dun: 'overdue', shop: 'bookdrop', name: 'Dungeon v2: Overdue Annex & Book-Drop', desc: 'Frozen Spilled Stacks branch + Pencil Case charm swap micro-shop.' },
     { ly: 'place', c: 29, r: 4, ic: '🏫', name: 'The Syllabus · Beige Exam Hall', desc: 'Lord Rote & Proctor Margin\'s sterile examination hall.' },
-    { ly: 'place', c: 34, r: 5, ic: '📝', name: 'Dungeon v2: Exam Hall Resit Shed', desc: 'Patrolled by Silent Invigilators, Margin Gremlins & Rogue Highlighted Paragraphs.' },
-    { ly: 'place', c: 39, r: 17, ic: '⚙️', name: 'Pendulum Windmill & Tock\'s Steed Bench', desc: 'Tune your Steed for extra moves & terrain hops!' },
-    { ly: 'place', c: 40, r: 24, ic: '🧪', name: 'Periodic League Hall & Kiln Forge', desc: 'V3b Brick Labhouse & Twin Cylinders + Salt-Pan Kiln Forge micro-shop.' },
-    { ly: 'place', c: 37, r: 26, ic: '☕', name: 'Distilla\'s Fractional Espresso Café', desc: 'Boiling-point coffee brews bridging Shallows & Oil-Fields (C4b).' },
+    { ly: 'place', c: 34, r: 5, ic: '📝', dun: 'resit', name: 'Dungeon v2: Exam Hall Resit Shed', desc: 'Patrolled by Silent Invigilators, Margin Gremlins & Rogue Highlighted Paragraphs.' },
+    { ly: 'place', c: 39, r: 17, ic: '⚙️', shop: 'tock', name: 'Pendulum Windmill & Tock\'s Steed Bench', desc: 'Tune your Steed for extra moves & terrain hops!' },
+    { ly: 'place', c: 40, r: 24, ic: '🧪', shop: 'kiln', name: 'Periodic League Hall & Kiln Forge', desc: 'V3b Brick Labhouse & Twin Cylinders + Salt-Pan Kiln Forge micro-shop.' },
+    { ly: 'place', c: 37, r: 26, ic: '☕', shop: 'distilla', name: 'Distilla\'s Fractional Espresso Café', desc: 'Boiling-point coffee brews bridging Shallows & Oil-Fields (C4b).' },
     { ly: 'place', c: 53, r: 24, ic: '🌈', name: 'The Newtonians\' Rainbow Hall', desc: 'Sir Isaac Pip & Prism-Maker Mira\'s rainbow-arched pendulum spire.' },
     { ly: 'place', c: 53, r: 32, ic: '🐸', name: 'Whispering Amphitheatre (Hark)', desc: 'Hark the Unheard\'s acoustic bowl in Echo Canyons.' },
     // Pathway Dungeons
-    { ly: 'gate', c: 25, r: 7, ic: '⛏️', name: 'Pathway Dungeon: Obsidian Smugglers\' Tunnel', desc: '3-floor shortcut under Obsidian Wall bypassing the Over-Polite Turnstile into The Syllabus!' },
-    { ly: 'gate', c: 46, r: 21, ic: '💎', name: 'Pathway Dungeon: Fault-Line Passage', desc: 'Crystal cave linking Clockfields ↔ Prism Peaks under Granite Ridge.' },
+    { ly: 'gate', c: 25, r: 7, ic: '⛏️', dun: 'obsidian', name: 'Pathway Dungeon: Obsidian Smugglers\' Tunnel', desc: '3-floor shortcut under Obsidian Wall bypassing the Over-Polite Turnstile into The Syllabus!' },
+    { ly: 'gate', c: 46, r: 21, ic: '💎', dun: 'faultline', name: 'Pathway Dungeon: Fault-Line Passage', desc: 'Crystal cave linking Clockfields ↔ Prism Peaks under Granite Ridge.' },
     { ly: 'gate', c: 47, r: 32, ic: '📯', name: 'Pathway Dungeon: First-Lab Pneumatic Tube', desc: '1,000-year-old brass delivery pipe linking Alkali Flats ↔ Echo Canyons.' },
     // Zone Bosses
     { ly: 'boss', c: 15, r: 15, ic: '⚡', name: 'BOSS: The Misplaced Mitochondrion', desc: 'Deep Fungal Woods (Bio) — aggressively respiring fallen logs & sandwiches into ATP.' },
@@ -226,12 +226,12 @@ const BL_EXP = (() => {
     { ly: 'boss', c: 44, r: 31, ic: '☣️', name: 'BOSS: The Halide Bullies (Cl & Br)', desc: 'The Alkali Flats (Chem) — Group 7 displacement thugs.' },
     { ly: 'boss', c: 49, r: 30, ic: '🔊', name: 'BOSS: The Infinite Reverb', desc: 'Echo Canyons (Phys) — eerie stone mouth echoing your own attacks 1 turn later.' },
     // Events & Treasure Coves
-    { ly: 'event', c: 26, r: 22, ic: '❓', name: 'Oddity: Suspiciously Warm Bench', desc: 'High specific heat capacity; still warm from last Tuesday. Sit for +2 Mana!' },
-    { ly: 'event', c: 31, r: 16, ic: '❓', name: 'Oddity: Unclaimed Lab Coat Rack', desc: 'Rummage 1,000-year-old pockets for stray Pencil Case charms or lore notes.' },
-    { ly: 'event', c: 25, r: 12, ic: '❓', name: 'Oddity: Slightly Tilted Signpost', desc: 'Four arrows all painted "PROBABLY NORTH."' },
-    { ly: 'event', c: 44, r: 11, ic: '❓', name: 'Oddity: The Floating Picnic', desc: 'Hovering cucumber sandwiches in Upside-Down Orchard (+5 HP!).' },
-    { ly: 'event', c: 38, r: 22, ic: '❓', name: 'Oddity: Unlabelled Reagent Cart', desc: 'Three suspiciously clear bottles — test one with indicator for a free brew!' },
-    { ly: 'event', c: 48, r: 33, ic: '❓', name: 'Oddity: The Pedantic Echo', desc: 'Corrects your units ("metres per second, actually!") and drops 10 coins.' },
+    { ly: 'event', c: 26, r: 22, ic: '❓', odd: 'bench', name: 'Oddity: Suspiciously Warm Bench', desc: 'High specific heat capacity; still warm from last Tuesday. Sit for +2 Mana!' },
+    { ly: 'event', c: 31, r: 16, ic: '❓', odd: 'coatrack', name: 'Oddity: Unclaimed Lab Coat Rack', desc: 'Rummage 1,000-year-old pockets for stray Pencil Case charms or lore notes.' },
+    { ly: 'event', c: 25, r: 12, ic: '❓', odd: 'signpost', name: 'Oddity: Slightly Tilted Signpost', desc: 'Four arrows all painted "PROBABLY NORTH."' },
+    { ly: 'event', c: 44, r: 11, ic: '❓', odd: 'picnic', name: 'Oddity: The Floating Picnic', desc: 'Hovering cucumber sandwiches in Upside-Down Orchard (+5 HP!).' },
+    { ly: 'event', c: 38, r: 22, ic: '❓', odd: 'cart', name: 'Oddity: Unlabelled Reagent Cart', desc: 'Three suspiciously clear bottles — test one with indicator for a free brew!' },
+    { ly: 'event', c: 48, r: 33, ic: '❓', odd: 'echo', name: 'Oddity: The Pedantic Echo', desc: 'Corrects your units ("metres per second, actually!") and drops 10 coins.' },
     { ly: 'event', c: 57, r: 15, ic: '📦', name: 'Treasure Cove: Magnetic Sea-Stack', desc: 'Hop 1 water tile with Gerald the Space Hopper for a Cursed Chest!' },
     { ly: 'event', c: 56, r: 24, ic: '📦', name: 'Treasure Cove: Prism Islet', desc: 'Space-Hopper islet holding First-Lab Sticky Note #11 & optics loot!' },
     { ly: 'event', c: 17, r: 27, ic: '📦', name: 'Treasure Cove: Fjord Cliff Alcove', desc: 'Sentient Pogo Stick cliff-leap alcove overlooking Osmosis Fjord!' }
@@ -264,6 +264,7 @@ const BL_EXP = (() => {
           <div><b style="font:900 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15">Act 2+ Expanded Continent (60×38)</b> <span style="font-size:12.5px;color:#cbd5e1;margin-left:6px">${wx.icon} <b>${wx.name}</b> · ${wx.effect}</span></div>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button type="button" class="btn" id="expHubBtn" style="padding:4px 9px;font-size:12.5px;background:#dcfce7;color:#14532d">🏛 Lab City Hub (Guilds · Mall · Lunchbox)</button>
+            <button type="button" class="btn" id="expNotesBtn" style="padding:4px 9px;font-size:12.5px;background:#ede9fe;color:#4c1d95">📜 Sticky Notes</button>
             <button type="button" class="btn" id="expNoticeBtn" style="padding:4px 9px;font-size:12.5px;background:#fde047;color:#111">📋 Weekly Noticeboard (${board.week})</button>
             ${opts.onBack ? '<button type="button" class="btn" id="expBackBtn" style="padding:4px 9px;font-size:12.5px">← Back to Live Cakeland Island</button>' : ''}
           </div>
@@ -365,6 +366,11 @@ const BL_EXP = (() => {
       svg.querySelectorAll('[data-poi]').forEach(el => el.onclick = () => {
         const p = POIS[+el.dataset.poi]; if (!p) return;
         info.innerHTML = `<b>${p.ic} ${p.name}</b> — ${p.desc} <span style="color:#6b7280">(${p.c},${p.r})</span>`;
+        if (typeof BL_DUN !== 'undefined' && hubPanel) {
+          if (p.dun) BL_DUN.openDungeon(p.dun, hubPanel, () => draw());
+          else if (p.shop) BL_DUN.openShop(p.shop, hubPanel);
+          else if (p.odd) BL_DUN.openOddity(p.odd, hubPanel);
+        }
       });
       svg.querySelectorAll('[data-gate]').forEach(el => el.onclick = () => {
         const g = GATES[+el.dataset.gate]; if (!g) return;
@@ -423,6 +429,10 @@ const BL_EXP = (() => {
         hubPanel.hidden = !hubPanel.hidden;
         if (!hubPanel.hidden) BL_SYS.renderHub(hubPanel, 'guilds', draw, jumpZone);
       };
+    }
+    const notesBtn = containerEl.querySelector('#expNotesBtn');
+    if (notesBtn && hubPanel && typeof BL_DUN !== 'undefined') {
+      notesBtn.onclick = () => BL_DUN.openNotes(hubPanel);
     }
     containerEl.querySelector('#expNoticeBtn').onclick = () => {
       info.innerHTML = `<b>📋 Weekly Noticeboard (${board.week} · Zero-Admin Auto-Rotation):</b> ` +
