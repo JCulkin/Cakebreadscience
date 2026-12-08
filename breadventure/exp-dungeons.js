@@ -76,6 +76,18 @@ const BL_DUN = (() => {
           { lbl: 'Follow the red beam (least refracted)', out: 'Leads to a small alcove with a spare brass gear (+10 coins) before looping back to the Vault!' }
         ]
       }
+    },
+    pneumatic: {
+      id: 'pneumatic', name: 'First-Lab Pneumatic Tube', zone: 'Alkali Flats ↔ Echo Canyons', sci: 'c', reward: '+75 coins · Unlocks SE Tube Shortcut!',
+      unlockQuest: 'pneumatic',
+      choice: {
+        title: 'Node 2 · The Jammed Brass Capsule',
+        prompt: 'A 1,000-year-old brass message canister is wedged halfway down the tube, rattling with acoustic echoes from the canyon beyond.',
+        opts: [
+          { lbl: 'Release the pressure valve slowly', out: 'The canister pops loose with a crisp whoosh — inside is a vintage First-Lab stamp (+20 coins!).' },
+          { lbl: 'Tap it gently with a rubber bung', out: 'It slides cleanly down the greased brass pipe, clearing the shortcut to Echo Canyons!' }
+        ]
+      }
     }
   };
 
@@ -185,19 +197,31 @@ const BL_DUN = (() => {
     '#6 (Sublimation Crags): "Left 4 kg of dry ice on the shelf. Came back after lunch. Shelf is empty. No puddle. Suspicious."'
   ];
 
+  function shuffleOpts(arr) {
+    // In quiz/questions.js, q.o[0] is ALWAYS the correct answer — shuffle into { text, ok } pairs!
+    const pairs = arr.map((text, i) => ({ text, ok: i === 0 }));
+    for (let i = pairs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+    }
+    return pairs;
+  }
+
   function pickQuestions(sci, count = 2) {
     const pool = (typeof QUESTIONS !== 'undefined' && Array.isArray(QUESTIONS))
-      ? QUESTIONS.filter(q => !q.gen && q.o && q.o.length >= 2 && (!sci || (q.s || '').toLowerCase().startsWith(sci)))
+      ? QUESTIONS.filter(q => !q.gen && !q.dg && Array.isArray(q.o) && q.o.length >= 2 && (!sci || (q.s || '').toLowerCase().startsWith(sci)))
       : [];
+    const chosen = [];
     if (pool.length >= count) {
-      const copy = pool.slice(), out = [];
-      for (let i = 0; i < count; i++) out.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
-      return out;
+      const copy = pool.slice();
+      for (let i = 0; i < count; i++) chosen.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
+    } else {
+      chosen.push(
+        { q: 'Which reagent turns blue-black in the presence of starch?', o: ['Iodine solution', 'Biuret reagent', 'Ethanol', 'Limewater'], x: 'Iodine turns blue-black with starch.' },
+        { q: 'What is the unit of force in IGCSE Physics?', o: ['Newton (N)', 'Joule (J)', 'Watt (W)', 'Pascal (Pa)'], x: 'Force is measured in newtons (N).' }
+      );
     }
-    return [
-      { q: 'Which reagent turns blue-black in the presence of starch?', o: ['Iodine solution', 'Biuret reagent', 'Ethanol', 'Limewater'], a: 0 },
-      { q: 'What is the unit of force in IGCSE Physics?', o: ['Newton (N)', 'Joule (J)', 'Watt (W)', 'Pascal (Pa)'], a: 0 }
-    ].slice(0, count);
+    return chosen.slice(0, count).map(q => ({ q: q.q, opts: shuffleOpts(q.o), x: q.x || '' }));
   }
 
   function openDungeon(id, panelEl, onComplete) {
@@ -215,8 +239,8 @@ const BL_DUN = (() => {
       let body = '';
       if (step === 0) {
         const q = qs[qIdx];
-        body = `<div style="font-size:15px;font-weight:700;margin-bottom:8px">Q${qIdx + 1}/2: ${esc(q.q)}</div>
-          <div style="display:grid;gap:6px">${q.o.map((opt, i) => `<button type="button" data-ans="${i}" style="text-align:left;padding:7px 10px;font:700 13.5px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${esc(opt)}</button>`).join('')}</div>
+        body = `<div style="font-size:15px;font-weight:700;margin-bottom:8px">Q${qIdx + 1}/2: ${q.q}</div>
+          <div style="display:grid;gap:6px">${q.opts.map((opt, i) => `<button type="button" data-ans="${i}" style="text-align:left;padding:7px 10px;font:700 13.5px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${opt.text}</button>`).join('')}</div>
           <div id="dunFeedback" style="margin-top:6px;font-size:13px;font-weight:700"></div>`;
       } else if (step === 1) {
         body = `<div style="font-size:15px;font-weight:800;margin-bottom:4px">${d.choice.title}</div>
@@ -240,13 +264,13 @@ const BL_DUN = (() => {
 
       panelEl.querySelector('#dunCloseBtn').onclick = () => { panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
-        const q = qs[qIdx], picked = +b.dataset.ans, ok = picked === q.a;
+        const q = qs[qIdx], picked = q.opts[+b.dataset.ans];
         const fb = panelEl.querySelector('#dunFeedback');
-        if (ok) {
+        if (picked && picked.ok) {
           qIdx++;
           if (qIdx >= qs.length) { step = 1; draw(); } else draw();
         } else {
-          if (fb) { fb.style.color = '#dc2626'; fb.textContent = 'Not quite — try another answer!'; }
+          if (fb) { fb.style.color = '#dc2626'; fb.textContent = 'Not quite — try another answer!' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : ''); }
         }
       });
       panelEl.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => {

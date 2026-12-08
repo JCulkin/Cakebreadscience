@@ -76,20 +76,32 @@ const BL_END = (() => {
   }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} return s; }
 
+  function shuffleOpts(arr) {
+    // In quiz/questions.js, q.o[0] is ALWAYS the correct answer — shuffle into { text, ok } pairs!
+    const pairs = arr.map((text, i) => ({ text, ok: i === 0 }));
+    for (let i = pairs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+    }
+    return pairs;
+  }
+
   function pickQs(sci, n = 3) {
     const pool = (typeof QUESTIONS !== 'undefined' && Array.isArray(QUESTIONS))
-      ? QUESTIONS.filter(q => !q.gen && q.o && q.o.length >= 2 && (!sci || (q.s || '').toLowerCase().startsWith(sci)))
+      ? QUESTIONS.filter(q => !q.gen && !q.dg && Array.isArray(q.o) && q.o.length >= 2 && (!sci || (q.s || '').toLowerCase().startsWith(sci)))
       : [];
+    const chosen = [];
     if (pool.length >= n) {
-      const copy = pool.slice(), out = [];
-      for (let i = 0; i < n; i++) out.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
-      return out;
+      const copy = pool.slice();
+      for (let i = 0; i < n; i++) chosen.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
+    } else {
+      chosen.push(
+        { q: 'Which gas is produced when a Group 1 metal reacts with water?', o: ['Hydrogen', 'Carbon dioxide', 'Oxygen', 'Nitrogen'] },
+        { q: 'What is the equation linking wave speed, frequency and wavelength?', o: ['v = f × λ', 'v = f ÷ λ', 'v = f + λ', 'v = λ ÷ f'] },
+        { q: 'Where does aerobic respiration mainly take place in a eukaryotic cell?', o: ['Mitochondria', 'Chloroplast', 'Cell wall', 'Vacuole'] }
+      );
     }
-    return [
-      { q: 'Which gas is produced when a Group 1 metal reacts with water?', o: ['Hydrogen', 'Carbon dioxide', 'Oxygen', 'Nitrogen'], a: 0 },
-      { q: 'What is the equation linking wave speed, frequency and wavelength?', o: ['v = f × λ', 'v = f ÷ λ', 'v = f + λ', 'v = λ ÷ f'], a: 0 },
-      { q: 'Where does aerobic respiration mainly take place in a eukaryotic cell?', o: ['Mitochondria', 'Chloroplast', 'Cell wall', 'Vacuole'], a: 0 }
-    ].slice(0, n);
+    return chosen.slice(0, n).map(q => ({ q: q.q, opts: shuffleOpts(q.o), x: q.x || '' }));
   }
 
   function openChains(panelEl, onUpdate) {
@@ -124,31 +136,33 @@ const BL_END = (() => {
   function openBoss(bossId, panelEl, onUpdate) {
     const b = BOSS_INFO[bossId]; if (!b || !panelEl) return;
     panelEl.hidden = false;
-    const s = load(), qs = pickQs(b.sci, 3);
-    let hp = 3, qi = 0;
+    const isDryPent = bossId === 'pentahydrate' && typeof BL_EXP !== 'undefined' && BL_EXP.dailyWeather().id === 'sun';
+    const s = load(), qs = pickQs(b.sci, isDryPent ? 2 : 3);
+    let hp = isDryPent ? 2 : 3, qi = 0;
     function draw() {
       const done = hp <= 0;
       const q = qs[qi % qs.length];
       panelEl.innerHTML = `<div style="background:#1c1917;color:#fff;border-bottom:2px solid #facc15;padding:12px 14px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
-          <b style="color:#facc15;font-size:16px">⚔️ ZONE BOSS: ${b.name}</b>
+          <b style="color:#facc15;font-size:16px">⚔️ ZONE BOSS: ${b.name}${isDryPent ? ' (☀️ Weakened — White Anhydrous Form!)' : ''}</b>
           <button type="button" id="bsClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #facc15;background:#111;color:#fff;cursor:pointer">✕ Retreat</button>
         </div>
         <div style="font-size:13px;color:#e5e5e5;margin-bottom:8px">${b.mech} · <b>Boss HP:</b> ${'❤️'.repeat(Math.max(0, hp)) || '💀 DEFEATED!'}</div>
         ${done
           ? `<div style="padding:10px;background:#14532d;border:2px solid #22c55e;font-size:14px"><b>🏆 VICTORY!</b> You defeated ${b.name} (+85 coins &amp; Guild Rank progress)!</div>`
-          : `<div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${esc(q.q)}</div>
-             <div style="display:grid;gap:6px">${q.o.map((opt, i) => `<button type="button" data-ba="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #666;background:#292524;color:#fff;cursor:pointer">${esc(opt)}</button>`).join('')}</div>
+          : `<div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
+             <div style="display:grid;gap:6px">${q.opts.map((opt, i) => `<button type="button" data-ba="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #666;background:#292524;color:#fff;cursor:pointer">${opt.text}</button>`).join('')}</div>
              <div id="bsMsg" style="margin-top:6px;font-size:13px;font-weight:700;color:#fca5a5"></div>`}
       </div>`;
       panelEl.querySelector('#bsClose').onclick = () => { panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-ba]').forEach(btn => btn.onclick = () => {
-        if (+btn.dataset.ba === q.a) {
+        const picked = q.opts[+btn.dataset.ba];
+        if (picked && picked.ok) {
           hp--; qi++;
           if (hp <= 0 && !s.bossesDefeated.includes(bossId)) { s.bossesDefeated.push(bossId); save(s); if (onUpdate) onUpdate(); }
           draw();
         } else {
-          const m = panelEl.querySelector('#bsMsg'); if (m) m.textContent = 'Blocked by the boss! Try again.';
+          const m = panelEl.querySelector('#bsMsg'); if (m) m.textContent = 'Blocked by the boss! Try again.' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : '');
         }
       });
     }
