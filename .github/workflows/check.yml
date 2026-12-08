@@ -39,6 +39,9 @@ jobs:
             exit 1
           fi
 
+      - name: Run static bug-catcher
+        run: node tools/test/audit_static.js
+
       - name: Check internal links
         run: |
           python - <<'PY'
@@ -122,7 +125,7 @@ jobs:
           python -m pip install --upgrade pip playwright
           python -m playwright install --with-deps chromium
 
-      - name: Run browser smoke test (~40 pages)
+      - name: Run browser smoke & E2E journey tests (~50 pages + 390px mobile)
         run: |
           python -m http.server 8765 >/tmp/http.log 2>&1 &
           SRV_PID=$!
@@ -138,3 +141,4 @@ jobs:
             echo "::error::Smoke test reported page errors (expected 3 clean runs, got $COUNT)"
             exit 1
           fi
+          python tools/test/e2e_journeys.py
