@@ -1433,6 +1433,7 @@ async function start(manual) {
     shared = true; conn = 'live'; lastSyncAt = Date.now();
     gate('');
     fromShared(); renderAll(); renderDiag(); centreOnMe(); startPolling();
+    if (window.refreshExpEntry) window.refreshExpEntry();
     const rescueNow = S.chapter >= 2 && !S.rescueSeen;
     const showRep = () => { if ((S.seenRep || {})[BL.uid] === (S.reportDay || 'first')) return;
       if (S.report && !S.big) { S.seenRep = S.seenRep || {}; S.seenRep[BL.uid] = S.reportDay; ADV.save(); const safeLines = BL.safeReport(S.report); toast((safeLines[safeLines.length - 1] || '').replace(/<\/?p[^>]*>/g, '') + (safeLines.some(l => /chests? ha(s|ve) appeared/.test(l)) ? `<br>${ui('chest')} New treasure on the map!` : '')); }   // a quiet night: just the new moves
@@ -1451,32 +1452,42 @@ setTimeout(() => {
     lockOffline('Account sign-in / Firestore load', 'Timed out waiting for Firebase Auth/Firestore (8s)');
   }
 }, 8000);
-QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false); }); start(false);
+QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false); if (window.refreshExpEntry) window.refreshExpEntry(); }); start(false);
 
 /* Phase 1-4 Act 2+ Continent Integration (Zero impact on live Act 1 / Chapter 2!) */
 (() => {
   if (typeof BL_EXP === 'undefined') return;
   const qp = new URLSearchParams(location.search);
-  const canOpen = IS_STAGING || IS_ADMIN() || (S && S.chapter >= 3);
-  const wantExp = canOpen && qp.get('exp') === '1';
   const wrap = $('expWrap'), liveWrap = $('liveMapWrap');
+  let mounted = false, autoOpened = false;
   function openExp() {
     if (!wrap || !liveWrap) return;
     liveWrap.hidden = true; wrap.hidden = false;
+    mounted = true;
     BL_EXP.mount(wrap, {
-      onBack: () => { wrap.hidden = true; liveWrap.hidden = false; }
+      onBack: () => { wrap.hidden = true; liveWrap.hidden = false; mounted = false; renderAll(); }
     });
   }
-  window.openExpContinent = openExp;
-  if (canOpen && liveWrap && !document.getElementById('expLaunchBanner')) {
-    const bar = document.createElement('div');
-    bar.id = 'expLaunchBanner';
-    bar.style.cssText = 'margin:0 0 8px;padding:7px 11px;background:#fef9c3;border:2px solid #111;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px';
-    bar.innerHTML = '<span><b>🗺️ Act 2+ Expanded Continent (60×38)</b> ready on staging / Chapter 3+</span><button type="button" class="btn gold" id="expLaunchBtn" style="padding:4px 10px;font-size:13px">Enter Expanded Continent →</button>';
-    liveWrap.parentNode.insertBefore(bar, liveWrap);
-    bar.querySelector('#expLaunchBtn').onclick = openExp;
+  function refreshExpEntry() {
+    const canOpen = IS_STAGING || IS_ADMIN() || (S && S.chapter >= 3);
+    if (canOpen && liveWrap && !document.getElementById('expLaunchBanner')) {
+      const bar = document.createElement('div');
+      bar.id = 'expLaunchBanner';
+      bar.style.cssText = 'margin:0 0 8px;padding:7px 11px;background:#fef9c3;border:2px solid #111;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px';
+      bar.innerHTML = '<span><b>🗺️ Act 2+ Expanded Continent (60×38)</b> ready on staging / Chapter 3+</span><button type="button" class="btn gold" id="expLaunchBtn" style="padding:4px 10px;font-size:13px">Enter Expanded Continent →</button>';
+      liveWrap.parentNode.insertBefore(bar, liveWrap);
+      bar.querySelector('#expLaunchBtn').onclick = openExp;
+    }
+    if (canOpen && qp.get('exp') === '1' && !autoOpened) {
+      autoOpened = true;
+      openExp();
+    } else if (mounted && !wrap.hidden && BL_EXP.refresh) {
+      BL_EXP.refresh();
+    }
   }
-  if (wantExp) openExp();
+  window.openExpContinent = openExp;
+  window.refreshExpEntry = refreshExpEntry;
+  refreshExpEntry();
 })();
 </script>
 </body>

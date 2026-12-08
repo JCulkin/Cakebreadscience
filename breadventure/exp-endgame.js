@@ -6,7 +6,8 @@ const BL_END = (() => {
 
   const CHAINS = [
     {
-      id: 'mailbag', name: 'Chain 1 · Barnaby\'s Missing Mailbag', reward: 'Unlocks Northern Syllabus Pigeon Perch + 80 coins!',
+      id: 'mailbag', sci: 'b', unlockQuest: 'mailbag', name: 'Chain 1 · Barnaby\'s Missing Mailbag', reward: 'Unlocks Northern Syllabus Pigeon Perch + 80 coins & +30 Rep!',
+      biomes: ['labcity', 'sublimation', 'crammer'],
       steps: [
         'Lab City: Recover Barnaby\'s torn leather satchel behind the Breadventure Mall.',
         'Sublimation Crags: Catch 3 frost-covered letters drifting past the Overdue Annex.',
@@ -14,7 +15,8 @@ const BL_END = (() => {
       ]
     },
     {
-      id: 'weights', name: 'Chain 2 · The Three Calibration Weights', reward: 'Opens Fault-Line Passage Shortcut + 80 coins!',
+      id: 'weights', sci: 'p', unlockQuest: 'faultline', name: 'Chain 2 · The Three Calibration Weights', reward: 'Opens Fault-Line Passage Shortcut + 80 coins & +30 Rep!',
+      biomes: ['clock', 'magnetic', 'prism'],
       steps: [
         'Clockwork Clockfields: Retrieve the 100 g brass weight from Tock\'s Pendulum Windmill.',
         'Magnetic Badlands: Unstick the 500 g iron weight from the cliff beside Scrap-Magnet Bernie.',
@@ -22,7 +24,8 @@ const BL_END = (() => {
       ]
     },
     {
-      id: 'notes14', name: 'Chain 3 · The 14 First-Lab Sticky Notes', reward: 'Unlocks M.A.R.V.-42\'s Secret Archive + Master Historian Title!',
+      id: 'notes14', sci: 'c', unlockQuest: 'notes14', name: 'Chain 3 · The 14 First-Lab Sticky Notes', reward: 'Unlocks M.A.R.V.-42\'s Secret Archive + 80 coins & +30 Rep!',
+      biomes: ['labcity', 'fungal', 'prism'],
       steps: [
         'Collect Notes #1–5 across Ring 1 (Lab City, Equilibrium Valley, Fungal Woods, Shallows, Clockfields).',
         'Collect Notes #6–10 across Ring 2 (Old Mini Greenhouse, Osmosis Fjord, Alkali Flats, Static Hills, Sublimation).',
@@ -30,6 +33,8 @@ const BL_END = (() => {
       ]
     }
   ];
+
+  const NOTE_BIOMES = ['labcity', 'fungal', 'valley', 'osmosis', 'jungle', 'sublimation', 'clock', 'shallows', 'reef', 'static', 'prism', 'magnetic', 'echo', 'crammer'];
 
   const ALL_14_NOTES = [
     '#1 Lab City: "Whoever tiled over the First Lab hatch with cobblestones, please tell me you left the key under the fountain."',
@@ -122,72 +127,166 @@ const BL_END = (() => {
     return chosen.slice(0, n).map(q => ({ q: q.q, opts: shuffleOpts(q.o), x: q.x || '' }));
   }
 
+  function hasVisitedBiome(s, biome) {
+    if (!biome || typeof BL_EXP === 'undefined') return true;
+    return (s.visited || []).some(k => {
+      const [c, r] = String(k).split(',').map(Number);
+      return BL_EXP.biomeAt(c, r) === biome;
+    });
+  }
+
   function openChains(panelEl, onUpdate) {
     if (!panelEl) return;
     panelEl.hidden = false;
-    const s = load();
-    panelEl.innerHTML = `<div style="background:#f6f4ee;color:#111;border-bottom:2px solid #111;padding:11px 14px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <b>⛓️ Multi-Zone Quest Chains &amp; All 14 First-Lab Sticky Notes</b>
-        <button type="button" id="chClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-bottom:10px">${CHAINS.map(c => {
+    const isDev = (typeof location !== 'undefined' && /^staging--|^deploy-preview-|^localhost$|^127\.0\.0\.1$/.test(location.hostname));
+    let activeQuiz = null, chainMsg = '';
+
+    function draw() {
+      const s = load();
+      const foundSet = new Set(s.notesFound || []);
+      NOTE_BIOMES.forEach((b, idx) => { if (hasVisitedBiome(s, b)) foundSet.add(idx + 1); });
+
+      const quizHtml = activeQuiz ? `<div style="border:2px solid #7c3aed;background:#faf5ff;padding:10px 12px;margin-bottom:10px">
+        <div style="font-size:13px;font-weight:800;color:#5b21b6;margin-bottom:5px">🔬 Science Check for ${activeQuiz.chain.name} (Step ${activeQuiz.step + 1}/3)</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:7px">${activeQuiz.q.q}</div>
+        <div style="display:grid;gap:5px">${activeQuiz.q.opts.map((o, i) => `<button type="button" data-cq="${i}" style="text-align:left;padding:6px 9px;font:700 13px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+        <div id="cqFb" style="margin-top:5px;font-size:12.5px;font-weight:700;color:#dc2626"></div>
+      </div>` : '';
+
+      panelEl.innerHTML = `<div style="background:#f6f4ee;color:#111;border-bottom:2px solid #111;padding:11px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <b>⛓️ Multi-Zone Quest Chains &amp; 14 First-Lab Sticky Notes (${foundSet.size}/14 Found)</b>
+          <button type="button" id="chClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
+        </div>
+        ${chainMsg ? `<div style="padding:6px 9px;background:#dcfce7;border:1.5px solid #16a34a;font-size:12.5px;font-weight:700;color:#14532d;margin-bottom:8px">${chainMsg}</div>` : ''}
+        ${quizHtml}
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-bottom:10px">${CHAINS.map(c => {
+          const prog = s.chains[c.id] || 0;
+          const needBiome = c.biomes[prog];
+          const visitedOk = prog >= 3 || isDev || hasVisitedBiome(s, needBiome);
+          return `<div style="border:2px solid #111;background:#fff;padding:8px 10px">
+            <div style="display:flex;justify-content:space-between"><b>${c.name}</b><span style="font:800 11px ui-monospace,monospace;background:#111;color:#facc15;padding:2px 6px">${prog}/3</span></div>
+            <ol style="margin:5px 0 6px 18px;font-size:12.5px">${c.steps.map((st, i) => `<li style="color:${i < prog ? '#16a34a' : '#27272a'};text-decoration:${i < prog ? 'line-through' : 'none'}">${st}</li>`).join('')}</ol>
+            <div style="font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:6px">${c.reward}</div>
+            <button type="button" data-cadv="${c.id}" ${prog >= 3 || !visitedOk ? 'disabled' : ''} style="padding:4px 9px;font:700 12px Barlow;border:1.5px solid #111;background:${prog >= 3 ? '#dcfce7' : visitedOk ? '#fde047' : '#e5e7eb'};cursor:${prog >= 3 || !visitedOk ? 'default' : 'pointer'}">${prog >= 3 ? 'Chain Complete ✓' : visitedOk ? `Solve Step ${prog + 1} Check →` : `🔒 Explore ${needBiome.toUpperCase()} first`}</button>
+          </div>`;
+        }).join('')}</div>
+        <details><summary style="font-weight:800;cursor:pointer;font-size:13px">📜 First-Lab Sticky Notes Archive (${foundSet.size}/14 uncovered)</summary>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;margin-top:6px">${ALL_14_NOTES.map((n, idx) => {
+            const unlocked = foundSet.has(idx + 1) || (s.chains.notes14 >= 3);
+            return unlocked
+              ? `<div style="background:#fef9c3;border:1px solid #ca8a04;padding:6px 8px;font-size:12px">${n}</div>`
+              : `<div style="background:#e5e7eb;border:1px dashed #71717a;padding:6px 8px;font-size:12px;color:#52525b">🔒 Sticky Note #${idx + 1} — Explore <b>${NOTE_BIOMES[idx].toUpperCase()}</b> or buy a Footnote at the Book-Drop!</div>`;
+          }).join('')}</div>
+        </details>
+      </div>`;
+
+      panelEl.querySelector('#chClose').onclick = () => { panelEl.hidden = true; };
+      panelEl.querySelectorAll('[data-cadv]').forEach(b => b.onclick = () => {
+        const c = CHAINS.find(x => x.id === b.dataset.cadv);
+        if (!c) return;
         const prog = s.chains[c.id] || 0;
-        return `<div style="border:2px solid #111;background:#fff;padding:8px 10px">
-          <div style="display:flex;justify-content:space-between"><b>${c.name}</b><span style="font:800 11px ui-monospace,monospace;background:#111;color:#facc15;padding:2px 6px">${prog}/3</span></div>
-          <ol style="margin:5px 0 6px 18px;font-size:12.5px">${c.steps.map((st, i) => `<li style="color:${i < prog ? '#16a34a' : '#27272a'};text-decoration:${i < prog ? 'line-through' : 'none'}">${st}</li>`).join('')}</ol>
-          <div style="font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:6px">${c.reward}</div>
-          <button type="button" data-cadv="${c.id}" style="padding:4px 9px;font:700 12px Barlow;border:1.5px solid #111;background:${prog >= 3 ? '#dcfce7' : '#fde047'};cursor:pointer">${prog >= 3 ? 'Chain Complete ✓' : `Complete Step ${prog + 1} →`}</button>
-        </div>`;
-      }).join('')}</div>
-      <details><summary style="font-weight:800;cursor:pointer;font-size:13px">📜 Read All 14 First-Lab Sticky Notes</summary>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;margin-top:6px">${ALL_14_NOTES.map(n => `<div style="background:#fef9c3;border:1px solid #ca8a04;padding:6px 8px;font-size:12px">${n}</div>`).join('')}</div>
-      </details>
-    </div>`;
-    panelEl.querySelector('#chClose').onclick = () => { panelEl.hidden = true; };
-    panelEl.querySelectorAll('[data-cadv]').forEach(b => b.onclick = () => {
-      const id = b.dataset.cadv; s.chains[id] = Math.min(3, (s.chains[id] || 0) + 1);
-      save(s); openChains(panelEl, onUpdate); if (onUpdate) onUpdate();
-    });
+        if (prog >= 3) return;
+        activeQuiz = { chain: c, step: prog, q: pickQs(c.sci, 1)[0] };
+        draw();
+      });
+      panelEl.querySelectorAll('[data-cq]').forEach(b => b.onclick = () => {
+        if (!activeQuiz) return;
+        const picked = activeQuiz.q.opts[+b.dataset.cq];
+        if (picked && picked.ok) {
+          const curS = load();
+          const c = activeQuiz.chain;
+          const next = Math.min(3, (curS.chains[c.id] || 0) + 1);
+          curS.chains[c.id] = next;
+          if (next >= 3 && c.unlockQuest && !curS.questsDone.includes(c.unlockQuest)) curS.questsDone.push(c.unlockQuest);
+          save(curS);
+          if (next >= 3 && typeof BL_SYS !== 'undefined') {
+            const sciKey = c.sci === 'b' ? 'bio' : c.sci === 'c' ? 'chem' : 'phys';
+            const aw = BL_SYS.award({ coins: 80, sci: sciKey, rep: 30, onceKey: 'chain:' + c.id });
+            chainMsg = `🏆 ${c.name} COMPLETE! ${aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Reward already claimed!'}`;
+          } else {
+            chainMsg = `✓ Completed Step ${next}/3 of ${c.name}!`;
+          }
+          activeQuiz = null;
+          draw();
+          if (onUpdate) onUpdate();
+        } else {
+          const fb = panelEl.querySelector('#cqFb');
+          if (fb) fb.textContent = 'Not quite — try again!' + (activeQuiz.q.x ? ' Hint: ' + activeQuiz.q.x.replace(/<[^>]+>/g, '') : '');
+        }
+      });
+    }
+    draw();
   }
 
   function openBoss(bossId, panelEl, onUpdate) {
     const b = BOSS_INFO[bossId]; if (!b || !panelEl) return;
     panelEl.hidden = false;
+    const s = load();
     const isDryPent = bossId === 'pentahydrate' && typeof BL_EXP !== 'undefined' && BL_EXP.dailyWeather().id === 'sun';
-    const s = load(), qs = pickQs(b.sci, isDryPent ? 2 : 3);
-    let hp = isDryPent ? 2 : 3, qi = 0;
+    const useAnhydrous = !!(s.shopBuffs && s.shopBuffs.anhydrous && ['pentahydrate', 'halides', 'stoma'].includes(bossId));
+    const useMocha = !!(s.shopBuffs && s.shopBuffs.mocha);
+    const hasHighlighter = (s.charms || []).includes('highlighter');
+    if (useAnhydrous) { delete s.shopBuffs.anhydrous; save(s); }
+    const startHp = Math.max(1, (isDryPent ? 2 : 3) - (useAnhydrous ? 1 : 0));
+    const qs = pickQs(b.sci, startHp);
+    let hp = startHp, qi = 0, rewardNote = '', mochaLeft = useMocha, hintUsed = false;
+    if (useMocha) { delete s.shopBuffs.mocha; save(s); }
+
     function draw() {
       const done = hp <= 0;
       const q = qs[qi % qs.length];
+      const buffs = [
+        isDryPent ? '☀️ Dry Sun (−1 HP)' : '',
+        useAnhydrous ? '🧪 Anhydrous Pouch (−1 HP)' : '',
+        mochaLeft ? '☕ Bitumen Mocha Armour Active' : ''
+      ].filter(Boolean).join(' · ');
       panelEl.innerHTML = `<div style="background:#1c1917;color:#fff;border-bottom:2px solid #facc15;padding:12px 14px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
-          <b style="color:#facc15;font-size:16px">⚔️ ZONE BOSS: ${b.name}${isDryPent ? ' (☀️ Weakened — White Anhydrous Form!)' : ''}</b>
+          <b style="color:#facc15;font-size:16px">⚔️ ZONE BOSS: ${b.name}${buffs ? ` <span style="font-size:12px;color:#fde68a">(${buffs})</span>` : ''}</b>
           <button type="button" id="bsClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #facc15;background:#111;color:#fff;cursor:pointer">✕ Retreat</button>
         </div>
         <div style="font-size:13px;color:#e5e5e5;margin-bottom:8px">${b.mech} · <b>Boss HP:</b> ${'❤️'.repeat(Math.max(0, hp)) || '💀 DEFEATED!'}</div>
         ${done
-          ? `<div style="padding:10px;background:#14532d;border:2px solid #22c55e;font-size:14px"><b>🏆 VICTORY!</b> You defeated ${b.name} (+85 coins &amp; Guild Rank progress)!</div>`
+          ? `<div style="padding:10px;background:#14532d;border:2px solid #22c55e;font-size:14px"><b>🏆 VICTORY!</b> You defeated ${b.name} — ${rewardNote || 'Victory recorded!'}</div>`
           : `<div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
              <div style="display:grid;gap:6px">${q.opts.map((opt, i) => `<button type="button" data-ba="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #666;background:#292524;color:#fff;cursor:pointer">${opt.text}</button>`).join('')}</div>
-             <div id="bsMsg" style="margin-top:6px;font-size:13px;font-weight:700;color:#fca5a5"></div>`}
+             <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+               ${hasHighlighter && !hintUsed ? '<button type="button" id="bsHintBtn" style="padding:3px 8px;font:700 12px Barlow;border:1.5px solid #facc15;background:#fef08a;color:#111;cursor:pointer">🖍️ Use Highlighter Hint (1/fight)</button>' : ''}
+               <span id="bsMsg" style="font-size:13px;font-weight:700;color:#fca5a5"></span>
+             </div>`}
       </div>`;
       panelEl.querySelector('#bsClose').onclick = () => { panelEl.hidden = true; };
+      const hb = panelEl.querySelector('#bsHintBtn');
+      if (hb) hb.onclick = () => {
+        hintUsed = true;
+        const m = panelEl.querySelector('#bsMsg');
+        const rightOpt = q.opts.find(o => o.ok);
+        if (m) { m.style.color = '#fef08a'; m.textContent = '🖍️ Highlighter Clue: ' + (q.x ? q.x.replace(/<[^>]+>/g, '') : `Look for "${String(rightOpt ? rightOpt.text : '').slice(0, 18)}…"`); }
+        hb.remove();
+      };
       panelEl.querySelectorAll('[data-ba]').forEach(btn => btn.onclick = () => {
         const picked = q.opts[+btn.dataset.ba];
         if (picked && picked.ok) {
           hp--; qi++;
           if (hp <= 0) {
-            if (!s.bossesDefeated.includes(bossId)) { s.bossesDefeated.push(bossId); save(s); }
+            const curS = load();
+            if (!curS.bossesDefeated.includes(bossId)) { curS.bossesDefeated.push(bossId); save(curS); }
             if (typeof BL_SYS !== 'undefined') {
               const sciKey = b.sci === 'b' ? 'bio' : b.sci === 'c' ? 'chem' : 'phys';
-              BL_SYS.award({ coins: 85, sci: sciKey, rep: 45, onceKey: 'boss:' + bossId });
+              const aw = BL_SYS.award({ coins: 85, sci: sciKey, rep: 45, onceKey: 'boss:' + bossId });
+              rewardNote = aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Daily boss loot already claimed — respawns tomorrow!';
             }
             if (onUpdate) onUpdate();
           }
           draw();
+        } else if (mochaLeft) {
+          mochaLeft = false;
+          btn.disabled = true; btn.style.opacity = '0.35';
+          const m = panelEl.querySelector('#bsMsg');
+          if (m) { m.style.color = '#fde047'; m.textContent = '☕ Bitumen Mocha absorbed that hit! Pick again.' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : ''); }
         } else {
-          const m = panelEl.querySelector('#bsMsg'); if (m) m.textContent = 'Blocked by the boss! Try again.' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : '');
+          const m = panelEl.querySelector('#bsMsg'); if (m) { m.style.color = '#fca5a5'; m.textContent = 'Blocked by the boss! Try again.' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : ''); }
         }
       });
     }
@@ -197,17 +296,30 @@ const BL_END = (() => {
   function openFirstLab(panelEl, onUpdate) {
     if (!panelEl) return;
     panelEl.hidden = false;
-    const s = load();
+    const isDev = (typeof location !== 'undefined' && /^staging--|^deploy-preview-|^localhost$|^127\.0\.0\.1$/.test(location.hostname));
+    let gateQuiz = null, finaleAwardMsg = '';
     function draw() {
+      const s = load();
       const st = s.firstLabStage || 0;
+      const rank2Guilds = ['bio', 'chem', 'phys', 'rote'].filter(k => (s.guilds && s.guilds[k] || 0) >= 2).length;
+      const canUnseal = isDev || rank2Guilds >= 2 || (s.bossesDefeated || []).length >= 3;
       const stages = ['1. M.A.R.V.-42 Reception', '2. First-Lab Corridors', '3. Crumbmaw\'s Seal', '4. Faction Dilemmas'];
       let body = '';
-      if (st === 0) {
+      if (gateQuiz) {
+        body = `<div style="border:2px solid #dc2626;background:#fff5f5;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:13px;font-weight:800;color:#991b1b;margin-bottom:5px">🔐 M.A.R.V.-42 First-Lab Security Check (Double Award Science)</div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:7px">${gateQuiz.q}</div>
+          <div style="display:grid;gap:5px">${gateQuiz.opts.map((o, i) => `<button type="button" data-flq="${i}" style="text-align:left;padding:6px 9px;font:700 13px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+          <div id="flqFb" style="margin-top:5px;font-size:12.5px;font-weight:700;color:#dc2626"></div>
+        </div>`;
+      } else if (st === 0) {
         body = `<p style="font-size:14px;margin-bottom:8px"><b>M.A.R.V.-42 (Brass CRT Terminal):</b> <i>"Oh, splendid. Another visitor. Only 1,000 years late. Before you inspect the Cobblestone Leak or save the continent, please sign the Visitor's Book. Brain the size of a planet and I'm still checking lanyards."</i></p>
-          <button type="button" id="flNext" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;cursor:pointer">✍️ Sign the 1,000-Year Visitor's Book →</button>`;
+          <button type="button" id="flNext" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;cursor:pointer">✍️ Sign Visitor's Book (Security Check) →</button>`;
       } else if (st === 1) {
         body = `<p style="font-size:14px;margin-bottom:8px">You descend past glowing glassware, a lonely <b>Unattended Bunsen</b> still on its yellow safety flame, a shambling <b>Half-Finished Lab Report</b> begging you to write "human error", and a <b>Runaway Plasmid</b> rolling past the sealed Underworld blast door!</p>
-          <button type="button" id="flNext" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;cursor:pointer">🔓 Unseal the Underworld Blast Door →</button>`;
+          ${canUnseal
+            ? `<button type="button" id="flNext" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;cursor:pointer">🔓 Unseal the Underworld Blast Door (Security Check) →</button>`
+            : `<div style="padding:8px 10px;background:#fee2e2;border:1.5px solid #dc2626;font-size:13px;font-weight:700;color:#7f1d1d">🔒 Blast Door Sealed! Reach Rank 2 in at least 2 Guilds (${rank2Guilds}/2) OR defeat 3 Zone Bosses (${(s.bossesDefeated || []).length}/3) to unlock Act 3!</div>`}`;
       } else if (st === 2) {
         body = `<p style="font-size:14px;margin-bottom:8px"><b>THE TRUTH OF CRUMBMAW:</b> The Cobblestone Leak drains straight into the central First-Lab Seal — directly linked to Cakeland's Underworld! You discover Crumbmaw was baked right here as an overprotective guard dog, dragged the cracked lid up to Cakeland to sit on it safely, and snatched Professor Cake to <i>protect</i> him from Lord Rote while they repair it together!</p>
           <button type="button" id="flNext" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;cursor:pointer">⚖️ Choose Your Act 3 Faction Dilemmas →</button>`;
@@ -223,7 +335,7 @@ const BL_END = (() => {
             </div>
           </div>`;
         }).join('')}</div>` +
-        (chosenCount >= 5 ? `<div style="padding:9px 11px;background:#dcfce7;border:2px solid #16a34a;font-size:13.5px"><b>🌟 ACT 3 FINALE COMPLETE!</b> Your 5 choices have reshaped Breadventure Land — Professor Cake, Granny Mycelia, Baron Von Beaker, Sir Isaac Pip, and even a slightly relieved Lord Rote toast your victory in Equilibrium Valley!</div>` : `<div style="font-size:12.5px;color:#52525b">Pick all 5 dilemmas (${chosenCount}/5 chosen) to lock your Act 3 Finale epilogue!</div>`);
+        (chosenCount >= 5 ? `<div style="padding:9px 11px;background:#dcfce7;border:2px solid #16a34a;font-size:13.5px"><b>🌟 ACT 3 FINALE COMPLETE!</b> ${finaleAwardMsg} Your 5 choices have reshaped Breadventure Land — Professor Cake, Granny Mycelia, Baron Von Beaker, Sir Isaac Pip, and even a slightly relieved Lord Rote toast your victory in Equilibrium Valley!</div>` : `<div style="font-size:12.5px;color:#52525b">Pick all 5 dilemmas (${chosenCount}/5 chosen) to lock your Act 3 Finale epilogue &amp; claim +150 coins!</div>`);
       }
 
       panelEl.innerHTML = `<div style="background:#f6f4ee;color:#111;border-bottom:2px solid #111;padding:12px 14px">
@@ -239,10 +351,31 @@ const BL_END = (() => {
 
       panelEl.querySelector('#flClose').onclick = () => { panelEl.hidden = true; };
       const nx = panelEl.querySelector('#flNext');
-      if (nx) nx.onclick = () => { s.firstLabStage = st + 1; save(s); draw(); if (onUpdate) onUpdate(); };
+      if (nx) nx.onclick = () => {
+        if (st < 2) { gateQuiz = pickQs('', 1)[0]; draw(); }
+        else { s.firstLabStage = st + 1; save(s); draw(); if (onUpdate) onUpdate(); }
+      };
+      panelEl.querySelectorAll('[data-flq]').forEach(btn => btn.onclick = () => {
+        if (!gateQuiz) return;
+        const picked = gateQuiz.opts[+btn.dataset.flq];
+        if (picked && picked.ok) {
+          const curS = load();
+          curS.firstLabStage = (curS.firstLabStage || 0) + 1;
+          save(curS); gateQuiz = null; draw(); if (onUpdate) onUpdate();
+        } else {
+          const fb = panelEl.querySelector('#flqFb');
+          if (fb) fb.textContent = 'M.A.R.V.-42 sighs: "Incorrect." Try again!' + (gateQuiz.x ? ' Hint: ' + gateQuiz.x.replace(/<[^>]+>/g, '') : '');
+        }
+      });
       panelEl.querySelectorAll('[data-dil]').forEach(btn => btn.onclick = () => {
-        s.dilemmas = s.dilemmas || {}; s.dilemmas[btn.dataset.dil] = btn.dataset.v;
-        save(s); draw(); if (onUpdate) onUpdate();
+        const curS = load();
+        curS.dilemmas = curS.dilemmas || {}; curS.dilemmas[btn.dataset.dil] = btn.dataset.v;
+        save(curS);
+        if (Object.keys(curS.dilemmas).length >= 5 && typeof BL_SYS !== 'undefined') {
+          const aw = BL_SYS.award({ coins: 150, sci: 'bio', rep: 50, onceKey: 'act3_finale' });
+          if (aw.ok) finaleAwardMsg = `(+${aw.coins}c & +${aw.rep} Rep claimed!)`;
+        }
+        draw(); if (onUpdate) onUpdate();
       });
     }
     draw();

@@ -284,6 +284,14 @@ const BL_EXP = (() => {
     return nA.some(([x, y]) => nB.has(x + ',' + y) && ['sea', 'lake', 'river'].includes(biomeAt(x, y)));
   }
 
+  let _activeDraw = null;
+  function refresh() {
+    if (typeof BL_SYS !== 'undefined' && BL_SYS.syncFromCloud) {
+      BL_SYS.syncFromCloud().then(() => { if (_activeDraw) _activeDraw(); });
+    }
+    if (_activeDraw) _activeDraw();
+  }
+
   /* ==================== INTERACTIVE 60×38 VIEWPORT RENDERER ==================== */
   function mount(containerEl, opts = {}) {
     const wx = dailyWeather(opts.date);
@@ -579,7 +587,8 @@ const BL_EXP = (() => {
       if (typeof BL_SYS !== 'undefined') {
         const s = BL_SYS.load();
         const g = zoneGateFor(z.c, z.r);
-        if (g && g.type === 'hard' && !BL_SYS.checkGate(g.id, s).open) {
+        const mailbagBypass = zid === 'crammer' && (s.questsDone || []).includes('mailbag');
+        if (g && g.type === 'hard' && !mailbagBypass && !BL_SYS.checkGate(g.id, s).open) {
           info.innerHTML = `<b>🔒 Barnaby cannot fly to ${z.name} yet:</b> ${BL_SYS.checkGate(g.id, s).why}`;
           return;
         }
@@ -639,6 +648,7 @@ const BL_EXP = (() => {
     containerEl._expCleanup = () => { window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp); };
 
     const startPos = (typeof BL_SYS !== 'undefined') ? unkey(BL_SYS.load().at) : [23, 28];
+    _activeDraw = draw;
     draw();
     applyZoom('1.4', startPos[0], startPos[1]);
     if (typeof BL_SYS !== 'undefined' && BL_SYS.syncFromCloud) {
@@ -646,5 +656,5 @@ const BL_EXP = (() => {
     }
   }
 
-  return { CCOLS, CROWS, ZONES, GATES, UNDERWORLD_LINKS, POIS, ROAMERS, BIOME_GATE, zoneGateFor, hasWaterBetween, biomeAt, dailyWeather, weeklyBounties, roamingPos, mount };
+  return { CCOLS, CROWS, ZONES, GATES, UNDERWORLD_LINKS, POIS, ROAMERS, BIOME_GATE, zoneGateFor, hasWaterBetween, biomeAt, dailyWeather, weeklyBounties, roamingPos, mount, refresh };
 })();

@@ -6,131 +6,131 @@ const BL_DUN = (() => {
   /* ==================== DUNGEONS V2 (3-NODE FLOOR LOOP) ==================== */
   const DUNGEONS = {
     seedvault: {
-      id: 'seedvault', name: 'The Dormant Seed Vault', zone: 'Deep Fungal Woods', sci: 'b', reward: '+60 coins · Unlocks Underworld Shortcut 1!',
+      id: 'seedvault', name: 'The Dormant Seed Vault', zone: 'Deep Fungal Woods', sci: 'b', coins: 60, reward: '+60 coins · Unlocks Underworld Shortcut 1!',
       unlockQuest: 'uw1',
       choice: {
         title: 'Node 2 · The Humid Control Console',
         prompt: 'A 1,000-year-old brass thermostat hums nervously. A sticky note on it reads: "DO NOT SET ABOVE 45 °C — ENZYMES GET DRAMATIC."',
         opts: [
-          { lbl: 'Set to 25 °C & mist with pure water', out: 'Optimal germination conditions! A tray of glowing First-Lab oats pops open (+15 coins & +4 HP!).' },
-          { lbl: 'Tap the glass politely and compliment its wiring', out: 'The console purrs and prints out First-Lab Sticky Note #2 (+10 coins!).' }
+          { lbl: 'Set to 25 °C & mist with pure water', out: 'Optimal germination conditions! A tray of glowing First-Lab oats pops open (+15 bonus coins!).', bonusCoins: 15 },
+          { lbl: 'Tap the glass politely and compliment its wiring', out: 'The console purrs and prints out First-Lab Sticky Note #2 (+10 bonus coins!).', bonusCoins: 10, note: 2 }
         ]
       }
     },
     terracotta: {
-      id: 'terracotta', name: 'Shattered Terracotta Ruins', zone: 'The Old Mini Greenhouse', sci: 'b', reward: '+65 coins · Guard Cell Pass!',
+      id: 'terracotta', name: 'Shattered Terracotta Ruins', zone: 'The Old Mini Greenhouse', sci: 'b', coins: 65, reward: '+65 coins · Guard Cell Pass!',
       unlockQuest: 'terracotta',
       choice: {
         title: 'Node 2 · The Giant Plastic Label',
         prompt: 'You climb past a 40-foot faded plastic plant label reading "BASIL? (PLEASE WATER TUESDAYS)". Two exhausted guard cells are arguing beside a cracked pot.',
         opts: [
-          { lbl: 'Angle a sunbeam onto the guard cells', out: 'They absorb water by osmosis, become turgid, and swing the stoma gate wide open (+20 coins!).' },
-          { lbl: 'Offer them a sip from your canteen', out: 'They thank you profusely and point out a hidden shelf of Glucose Berries (+4 HP!).' }
+          { lbl: 'Angle a sunbeam onto the guard cells', out: 'They absorb water by osmosis, become turgid, and swing the stoma gate wide open (+20 bonus coins!).', bonusCoins: 20 },
+          { lbl: 'Offer them a sip from your canteen', out: 'They thank you profusely and hand you Sticky Note #5 (+10 bonus coins!).', bonusCoins: 10, note: 5 }
         ]
       }
     },
     overdue: {
-      id: 'overdue', name: 'The Overdue Annex', zone: 'Sublimation Crags', sci: 'c', reward: '+65 coins · Librarian Receipt!',
+      id: 'overdue', name: 'The Overdue Annex', zone: 'Sublimation Crags', sci: 'c', coins: 65, reward: '+65 coins · Librarian Receipt!',
       unlockQuest: 'overdue',
       choice: {
         title: 'Node 2 · The Frozen Returns Slot',
         prompt: 'A solid block of dry ice is wedged in the library returns chute, sublimating straight into cold white mist.',
         opts: [
-          { lbl: 'Wait patiently for it to sublime completely', out: 'No messy puddle left behind! A 1,000-year-old overdue slip floats out (+15 coins & Sticky Note #6!).' },
-          { lbl: 'Gently warm the brass chute with a hand-warmer', out: 'The dry ice vanishes in a dramatic theatre-fog puff, revealing a spare Gold Star Sticker!' }
+          { lbl: 'Wait patiently for it to sublime completely', out: 'No messy puddle left behind! A 1,000-year-old overdue slip & Sticky Note #6 float out (+15 bonus coins!).', bonusCoins: 15, note: 6 },
+          { lbl: 'Gently warm the brass chute with a hand-warmer', out: 'The dry ice vanishes in a dramatic theatre-fog puff (+10 bonus coins!).', bonusCoins: 10 }
         ]
       }
     },
     resit: {
-      id: 'resit', name: 'Exam Hall Annex B (The Resit Shed)', zone: 'The Syllabus', sci: 'p', reward: '+80 coins · Margin Pass!',
+      id: 'resit', name: 'Exam Hall Annex B (The Resit Shed)', zone: 'The Syllabus', sci: 'p', coins: 80, reward: '+80 coins · Margin Pass!',
       unlockQuest: 'resit',
       choice: {
         title: 'Node 2 · The Squeaky Floorboard',
         prompt: 'A Silent Invigilator glides past row 4. A Rogue Highlighted Paragraph (every single word neon yellow) blocks the aisle.',
         opts: [
-          { lbl: 'Show your working neatly on scrap paper', out: 'The Invigilator gives a microscopic nod of approval and steps aside (+20 coins!).' },
-          { lbl: 'Tiptoe strictly 3 cm inside the pink margin', out: 'The Margin Gremlin has zero grounds to complain — you slip straight into the Vault!' }
+          { lbl: 'Show your working neatly on scrap paper', out: 'The Invigilator gives a microscopic nod of approval and steps aside (+20 bonus coins!).', bonusCoins: 20 },
+          { lbl: 'Tiptoe strictly 3 cm inside the pink margin', out: 'The Margin Gremlin has zero grounds to complain — you spot Sticky Note #14 (+10 bonus coins!).', bonusCoins: 10, note: 14 }
         ]
       }
     },
     obsidian: {
-      id: 'obsidian', name: 'Obsidian Smugglers\' Tunnel', zone: 'Crags ↔ The Syllabus', sci: 'c', reward: '+75 coins · Bypasses Gate 8 Turnstile!',
+      id: 'obsidian', name: 'Obsidian Smugglers\' Tunnel', zone: 'Crags ↔ The Syllabus', sci: 'c', coins: 75, reward: '+75 coins · Bypasses Gate 8 Turnstile!',
       unlockQuest: 'obsidian',
       choice: {
         title: 'Node 2 · The Smugglers\' Kettle',
         prompt: 'An antique copper lab tunnel bends under the Obsidian Wall. Someone left a thermos of suspiciously hot tea beside a sign: "NO CANDIDATE NUMBERS REQUIRED."',
         opts: [
-          { lbl: 'Check the tunnel ventilation first', out: 'Smart lab safety! You spot a concealed lever that opens the northern exit hatch (+15 coins!).' },
-          { lbl: 'Leave a polite thank-you note for the smugglers', out: 'You find 20 coins taped under the saucer and breeze through to the Vault!' }
+          { lbl: 'Check the tunnel ventilation first', out: 'Smart lab safety! You spot a concealed lever that opens the northern exit hatch (+15 bonus coins!).', bonusCoins: 15 },
+          { lbl: 'Leave a polite thank-you note for the smugglers', out: 'You find 20 bonus coins taped under the saucer and breeze through to the Vault!', bonusCoins: 20 }
         ]
       }
     },
     faultline: {
-      id: 'faultline', name: 'The Fault-Line Passage', zone: 'Clockfields ↔ Prism Peaks', sci: 'p', reward: '+75 coins · Bypasses Gate 6 Granite Ridge!',
+      id: 'faultline', name: 'The Fault-Line Passage', zone: 'Clockfields ↔ Prism Peaks', sci: 'p', coins: 75, reward: '+75 coins · Bypasses Gate 6 Granite Ridge!',
       unlockQuest: 'faultline',
       choice: {
         title: 'Node 2 · The Crystal Echo Chamber',
         prompt: 'A narrow shaft of white light hits a natural quartz prism hanging from the cave ceiling, splitting into a vivid spectrum across three doors.',
         opts: [
-          { lbl: 'Follow the violet beam (most refracted!)', out: 'Correct! Violet slows down most in glass — the secret door clicks open (+20 coins!).' },
-          { lbl: 'Follow the red beam (least refracted)', out: 'Leads to a small alcove with a spare brass gear (+10 coins) before looping back to the Vault!' }
+          { lbl: 'Follow the violet beam (most refracted!)', out: 'Correct! Violet slows down most in glass — the secret door clicks open (+20 bonus coins!).', bonusCoins: 20 },
+          { lbl: 'Follow the red beam (least refracted)', out: 'Leads to a small alcove with Sticky Note #11 (+10 bonus coins) before looping back to the Vault!', bonusCoins: 10, note: 11 }
         ]
       }
     },
     pneumatic: {
-      id: 'pneumatic', name: 'First-Lab Pneumatic Tube', zone: 'Alkali Flats ↔ Echo Canyons', sci: 'c', reward: '+75 coins · Unlocks SE Tube Shortcut!',
+      id: 'pneumatic', name: 'First-Lab Pneumatic Tube', zone: 'Alkali Flats ↔ Echo Canyons', sci: 'c', coins: 75, reward: '+75 coins · Unlocks SE Tube Shortcut!',
       unlockQuest: 'pneumatic',
       choice: {
         title: 'Node 2 · The Jammed Brass Capsule',
         prompt: 'A 1,000-year-old brass message canister is wedged halfway down the tube, rattling with acoustic echoes from the canyon beyond.',
         opts: [
-          { lbl: 'Release the pressure valve slowly', out: 'The canister pops loose with a crisp whoosh — inside is a vintage First-Lab stamp (+20 coins!).' },
-          { lbl: 'Tap it gently with a rubber bung', out: 'It slides cleanly down the greased brass pipe, clearing the shortcut to Echo Canyons!' }
+          { lbl: 'Release the pressure valve slowly', out: 'The canister pops loose with a crisp whoosh — inside is a vintage First-Lab stamp (+20 bonus coins!).', bonusCoins: 20 },
+          { lbl: 'Tap it gently with a rubber bung', out: 'It slides cleanly down the greased brass pipe, revealing Sticky Note #13 (+10 bonus coins)!', bonusCoins: 10, note: 13 }
         ]
       }
     }
   };
 
-  /* ==================== 5 WEIRD ZONE MICRO-SHOPS ==================== */
+  /* ==================== 5 WEIRD ZONE MICRO-SHOPS (REAL GAMEPLAY EFFECTS!) ==================== */
   const SHOPS = {
     sal: {
       name: 'Tide-Watcher Sal\'s Brine Barrel', zone: 'Osmosis Fjord', npc: 'Tide-Watcher Sal',
       line: '"You look a bit dilute today, kid. Fancy something concentrated?"',
       stock: [
-        { name: 'Pure-Water Turgid Tonic', cost: 20, desc: 'Restores +8 HP by osmosis (B2d).' },
-        { name: 'Salt-Spray Poncho Wax', cost: 30, desc: 'Protects forage from wilting on coastal tiles.' }
+        { id: 'turgid', name: 'Pure-Water Turgid Tonic', cost: 20, desc: 'Restores +8 HP immediately by osmosis (B2d) & +1 Bonus Move!' },
+        { id: 'wax', name: 'Salt-Spray Poncho Wax', cost: 30, desc: 'Protects against Alkali Flats mist & grants +10 Bio Rep!' }
       ]
     },
     tock: {
       name: 'Tock\'s Steed Tuning Bench', zone: 'Clockwork Clockfields', npc: 'Tock the Horologist',
       line: '"Tick-tock! Every wonky shopping-trolley wheel is just a pendulum out of phase."',
       stock: [
-        { name: 'Brass Bearing Grease', cost: 35, desc: '+1 bonus Steed move tomorrow.' },
-        { name: 'Hooke\'s Calibration Spring', cost: 40, desc: 'Boosts Pogo & Space Hopper leap range.' }
+        { id: 'grease', name: 'Brass Bearing Grease', cost: 35, desc: '+2 immediate Bonus Moves + +1 Steed move tomorrow!' },
+        { id: 'spring', name: 'Hooke\'s Calibration Spring', cost: 40, desc: '+15 Newtonians Rep & tunes your Steed (+1 Move now)!' }
       ]
     },
     bookdrop: {
       name: 'The Overdue Book-Drop', zone: 'Sublimation Crags', npc: 'The Librarian\'s Chute',
       line: '"Return one stray charm; receive something equally questionable."',
       stock: [
-        { name: 'Mystery Pencil Case Charm', cost: 25, desc: 'Random revision buff for your next dungeon.' },
-        { name: 'First-Lab Safety Footnote', cost: 20, desc: 'Reveals 1 clue toward the Buried First Lab.' }
+        { id: 'mystcharm', name: 'Mystery Pencil Case Charm', cost: 25, desc: 'Unlocks 1 random unowned Pencil Case Charm (or +20 Rep if all owned)!' },
+        { id: 'footnote', name: 'First-Lab Safety Footnote', cost: 20, desc: 'Uncovers 1 locked First-Lab Sticky Note in your Archive!' }
       ]
     },
     kiln: {
       name: 'The Salt-Pan Kiln Forge', zone: 'Copper Sulphate Shallows', npc: 'Salty Pete',
       line: '"Keep your copper sulphate dry, friend, or the Pentahydrate\'ll have it!"',
       stock: [
-        { name: 'Dehydrated Travel Rations', cost: 20, desc: 'Compact lunchbox snack (+6 HP).' },
-        { name: 'Anhydrous Dust Pouch', cost: 30, desc: 'Weakens water-based bosses by 10%.' }
+        { id: 'rations', name: 'Dehydrated Travel Rations', cost: 20, desc: 'Restores +6 HP & +1 Bonus Move!' },
+        { id: 'anhydrous', name: 'Anhydrous Dust Pouch', cost: 30, desc: 'Weakens your next Chem/Water Boss by −1 HP right away!' }
       ]
     },
     distilla: {
       name: 'Distilla\'s Fractional Espresso Café', zone: 'Shallows / Oil-Fields', npc: 'Distilla the Barista-Alchemist',
       line: '"Short-chain light roast at the top of the column; thick bitumen hot chocolate at the bottom!"',
       stock: [
-        { name: 'Top-Fraction Espresso (C4b)', cost: 25, desc: '+4 Mana immediately — low boiling point, high energy!' },
-        { name: 'Bitumen Mocha', cost: 30, desc: 'Slow-release +10% boss armour all night.' }
+        { id: 'espresso', name: 'Top-Fraction Espresso (C4b)', cost: 25, desc: '+4 Mana & +1 Bonus Move immediately!' },
+        { id: 'mocha', name: 'Bitumen Mocha', cost: 30, desc: 'Boss Armour Buff: absorbs your next wrong answer in a Boss fight!' }
       ]
     }
   };
@@ -228,7 +228,8 @@ const BL_DUN = (() => {
     const d = DUNGEONS[id]; if (!d || !panelEl) return;
     panelEl.hidden = false;
     const qs = pickQuestions(d.sci, 2);
-    let step = 0, qIdx = 0, choiceOut = '';
+    const hasRubber = typeof BL_SYS !== 'undefined' && (BL_SYS.load().charms || []).includes('rubber');
+    let step = 0, qIdx = 0, choiceOut = '', rewardSummary = '', rubberUsed = false;
 
     function draw() {
       const bar = `<div style="display:flex;gap:5px;margin-bottom:8px;font:800 11.5px Barlow;text-transform:uppercase">
@@ -239,7 +240,7 @@ const BL_DUN = (() => {
       let body = '';
       if (step === 0) {
         const q = qs[qIdx];
-        body = `<div style="font-size:15px;font-weight:700;margin-bottom:8px">Q${qIdx + 1}/2: ${q.q}</div>
+        body = `<div style="font-size:15px;font-weight:700;margin-bottom:8px">Q${qIdx + 1}/2: ${q.q}${hasRubber && !rubberUsed ? ' <span style="font-size:11.5px;background:#fef9c3;border:1px solid #ca8a04;padding:1px 5px">🧽 Scented Rubber Active</span>' : ''}</div>
           <div style="display:grid;gap:6px">${q.opts.map((opt, i) => `<button type="button" data-ans="${i}" style="text-align:left;padding:7px 10px;font:700 13.5px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${opt.text}</button>`).join('')}</div>
           <div id="dunFeedback" style="margin-top:6px;font-size:13px;font-weight:700"></div>`;
       } else if (step === 1) {
@@ -249,7 +250,7 @@ const BL_DUN = (() => {
       } else {
         body = `<div style="padding:10px;background:#dcfce7;border:2px solid #16a34a;margin-bottom:8px">
           <b>🏆 DUNGEON CLEARED: ${d.name}!</b><div style="font-size:13.5px;margin-top:4px">${choiceOut}</div>
-          <div style="font-size:13.5px;font-weight:800;color:#14532d;margin-top:6px">Reward: ${d.reward}</div>
+          <div style="font-size:13.5px;font-weight:800;color:#14532d;margin-top:6px">${rewardSummary || d.reward}</div>
         </div>
         <button type="button" id="dunDoneBtn" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;cursor:pointer">Claim &amp; Return to Map →</button>`;
       }
@@ -269,20 +270,30 @@ const BL_DUN = (() => {
         if (picked && picked.ok) {
           qIdx++;
           if (qIdx >= qs.length) { step = 1; draw(); } else draw();
+        } else if (hasRubber && !rubberUsed) {
+          rubberUsed = true;
+          b.disabled = true; b.style.opacity = '0.4';
+          if (fb) { fb.style.color = '#b45309'; fb.textContent = '🧽 Scented Rubber erased that mistake! Pick again.' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : ''); }
         } else {
           if (fb) { fb.style.color = '#dc2626'; fb.textContent = 'Not quite — try another answer!' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : ''); }
         }
       });
       panelEl.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => {
-        choiceOut = d.choice.opts[+b.dataset.ch].out;
+        const chosen = d.choice.opts[+b.dataset.ch];
+        choiceOut = chosen.out;
         step = 2;
         if (typeof BL_SYS !== 'undefined') {
           const st = BL_SYS.load();
-          if (!st.questsDone.includes(d.unlockQuest)) { st.questsDone.push(d.unlockQuest); BL_SYS.save(st); }
+          let dirty = false;
+          if (!st.questsDone.includes(d.unlockQuest)) { st.questsDone.push(d.unlockQuest); dirty = true; }
+          if (chosen.note && !(st.notesFound || []).includes(chosen.note)) { st.notesFound = (st.notesFound || []).concat(chosen.note); dirty = true; }
+          if (dirty) BL_SYS.save(st);
           const sciKey = d.sci === 'b' ? 'bio' : d.sci === 'c' ? 'chem' : 'phys';
-          const aw = BL_SYS.award({ coins: 60, sci: sciKey, rep: 25, onceKey: 'dun:' + d.id });
-          if (aw.ok) choiceOut += ` (+60c & +25 ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''})`;
-          else choiceOut += ' (Daily dungeon reward already claimed!)';
+          const totalCoins = (d.coins || 60) + (chosen.bonusCoins || 0);
+          const aw = BL_SYS.award({ coins: totalCoins, sci: sciKey, rep: 25, onceKey: 'dun:' + d.id });
+          rewardSummary = aw.ok
+            ? `Claimed: +${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!`
+            : 'Daily dungeon coin reward already claimed today (shortcut stays unlocked!).';
         }
         draw();
         if (onComplete) onComplete(d);
@@ -318,8 +329,69 @@ const BL_DUN = (() => {
         out.textContent = `Not enough coins! Need ${it.cost}c (you have ${BL_SYS.getCoins()}c).`;
         return;
       }
+      let eff = it.desc;
+      if (typeof BL_SYS !== 'undefined') {
+        const s = BL_SYS.load();
+        s.shopBuffs = s.shopBuffs || {};
+        if (it.id === 'turgid' || it.id === 'rations') {
+          if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
+            const cap = (ADV.stats && ADV.stats().hp) || 30;
+            ADV.S.health = Math.min(cap, ADV.S.health + (it.id === 'turgid' ? 8 : 6));
+            try { if (ADV.save) ADV.save(); } catch (e) {}
+          }
+          BL_SYS.addMoves(1);
+          eff = `Restored HP & +1 Bonus Move (now ${BL_SYS.getMoves()} moves)!`;
+        } else if (it.id === 'wax') {
+          s.shopBuffs.wax = true; BL_SYS.save(s);
+          BL_SYS.award({ sci: 'bio', rep: 10 });
+          eff = 'Alkali mist wax applied & +10 Compost Rep!';
+        } else if (it.id === 'grease') {
+          s.shopBuffs.grease = true; BL_SYS.save(s);
+          BL_SYS.addMoves(2);
+          eff = `+2 Bonus Moves now (total ${BL_SYS.getMoves()}) + +1 Steed move tomorrow!`;
+        } else if (it.id === 'spring') {
+          BL_SYS.addMoves(1);
+          BL_SYS.award({ sci: 'phys', rep: 15 });
+          eff = '+15 Newtonians Rep & +1 Bonus Move!';
+        } else if (it.id === 'mystcharm') {
+          const unowned = (BL_SYS.CHARMS || []).filter(c => !(s.charms || []).includes(c.id));
+          if (unowned.length) {
+            const pick = unowned[Math.floor(Math.random() * unowned.length)];
+            s.charms = (s.charms || []).concat(pick.id); BL_SYS.save(s);
+            eff = `Unlocked Pencil Case Charm: ${pick.ic} ${pick.name}!`;
+          } else {
+            BL_SYS.award({ sci: 'chem', rep: 20 });
+            eff = 'All charms already owned — gained +20 Periodic Rep instead!';
+          }
+        } else if (it.id === 'footnote') {
+          s.notesFound = s.notesFound || [];
+          const missing = Array.from({ length: 14 }, (_, idx) => idx + 1).filter(n => !s.notesFound.includes(n));
+          if (missing.length) {
+            const n = missing[0];
+            s.notesFound.push(n); BL_SYS.save(s);
+            eff = `Uncovered First-Lab Sticky Note #${n} in your Chains & 14 Notes archive!`;
+          } else {
+            BL_SYS.award({ sci: 'phys', rep: 15 });
+            eff = 'All 14 Sticky Notes already found — gained +15 Rep!';
+          }
+        } else if (it.id === 'anhydrous') {
+          s.shopBuffs.anhydrous = true; BL_SYS.save(s);
+          eff = 'Equipped! Your next Chem/Water Boss starts with −1 HP!';
+        } else if (it.id === 'espresso') {
+          if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
+            const cap = (ADV.stats && ADV.stats().mana) || 20;
+            ADV.S.mana = Math.min(cap, ADV.S.mana + 4);
+            try { if (ADV.save) ADV.save(); } catch (e) {}
+          }
+          BL_SYS.addMoves(1);
+          eff = `+4 Mana & +1 Bonus Move (total ${BL_SYS.getMoves()})!`;
+        } else if (it.id === 'mocha') {
+          s.shopBuffs.mocha = true; BL_SYS.save(s);
+          eff = 'Equipped! Absorbs your next wrong answer in a Zone Boss fight!';
+        }
+      }
       out.style.color = '#15803d';
-      out.textContent = `✓ Bought ${it.name} for ${it.cost}c! (${it.desc})`;
+      out.textContent = `✓ Bought ${it.name} for ${it.cost}c! ${eff}`;
       if (onUpdate) onUpdate();
     });
   }
@@ -350,6 +422,7 @@ const BL_DUN = (() => {
   }
 
   function openNotes(panelEl) {
+    if (typeof BL_END !== 'undefined' && BL_END.openChains) return BL_END.openChains(panelEl);
     if (!panelEl) return;
     panelEl.hidden = false;
     panelEl.innerHTML = `<div style="background:#f6f4ee;color:#111;border-bottom:2px solid #111;padding:11px 14px">

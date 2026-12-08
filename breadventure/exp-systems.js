@@ -81,12 +81,12 @@ const BL_SYS = (() => {
   ];
 
   const LOST_FOUND_POOL = [
-    'a single damp left-handed lab glove (+5 coins)',
-    'a slightly chewed 2B pencil (+1 Luck today)',
-    'an expired 1998 Breadventure Mall voucher (+8 coins)',
-    'a mysterious brass bolt from the First Lab (+10 coins)',
-    'a laminated Periodic Table bookmark (+2 Mana)',
-    'a tiny apologetic note from Barnaby (+6 coins)'
+    { text: 'a single damp left-handed lab glove (+5 coins)', coins: 5 },
+    { text: 'a slightly chewed 2B pencil (+1 Bonus Move!)', moves: 1 },
+    { text: 'an expired 1998 Breadventure Mall voucher (+8 coins)', coins: 8 },
+    { text: 'a mysterious brass bolt from the First Lab (+10 coins)', coins: 10 },
+    { text: 'a laminated Periodic Table bookmark (+1 Bonus Move & +4 coins)', coins: 4, moves: 1 },
+    { text: 'a tiny apologetic note from Barnaby (+6 coins)', coins: 6 }
   ];
 
   function defaultState() {
@@ -110,6 +110,9 @@ const BL_SYS = (() => {
       bossesDefeated: [],
       firstLabStage: 0,
       dilemmas: {},
+      shopBuffs: {},
+      notesFound: [],
+      updatedAt: 0,
       localCoins: 100
     };
   }
@@ -133,16 +136,29 @@ const BL_SYS = (() => {
       s.chains = Object.assign({ mailbag: 0, weights: 0, notes14: 0 }, raw.chains || {});
       s.bossesDefeated = Array.isArray(raw.bossesDefeated) ? raw.bossesDefeated : [];
       s.dilemmas = raw.dilemmas || {};
+      s.shopBuffs = raw.shopBuffs || {};
+      s.notesFound = Array.isArray(raw.notesFound) ? raw.notesFound : [];
       if (!Array.isArray(s.familiars) || !s.familiars.length) s.familiars = ['tardigrade'];
       if (!Array.isArray(s.charms)) s.charms = [];
       if (!Array.isArray(s.visited) || !s.visited.length) s.visited = ['23,28'];
-      // Daily move refresh (2 base moves/day + steed bonus, capped at 6 banked)
+      // Daily move refresh (2 base moves/day + Feral Shopping Trolley +3 bonus, capped at 10 per Firebase RTDB rules)
       const today = new Date().toISOString().slice(0, 10);
       if (s.moveDay && s.moveDay !== today) {
         const bonus = s.activeSteed === 'trolley' ? 3 : 0;
-        s.moves = Math.min(8, (s.moves || 0) + 2 + bonus);
+        const grease = s.shopBuffs.grease ? 1 : 0;
+        if (s.shopBuffs.grease) delete s.shopBuffs.grease;
+        s.moves = Math.min(10, (s.moves || 0) + 2 + bonus + grease);
         s.moveDay = today;
-      } else if (!s.moveDay) { s.moveDay = today; }
+        try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+        if ((bonus + grease) > 0 && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
+          ADV.S.moves = Math.min(10, ADV.S.moves + bonus + grease);
+          try { if (ADV.save) ADV.save(); } catch (e) {}
+          try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ moves: ADV.S.moves })).catch(() => {}); } catch (e) {}
+        }
+      } else if (!s.moveDay) {
+        s.moveDay = today;
+        try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+      }
     } catch (e) {}
     return s;
   }
@@ -151,12 +167,15 @@ const BL_SYS = (() => {
     for (const k of ['bio', 'chem', 'phys', 'rote']) {
       s.guilds[k] = Math.max(s.guilds[k] || 0, rankFromRep(s.rep[k] || 0));
     }
+    // Always clamp moves <= 10 to satisfy Firebase RTDB bland/exp/$uid/moves validation rule!
+    s.moves = Math.max(0, Math.min(10, Math.round(s.moves || 0)));
+    s.updatedAt = Date.now();
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
     if (typeof ADV !== 'undefined' && ADV.S) { ADV.S.exp = s; }
     // Persist to Firebase RTDB bland/exp/{uid} when signed in & online!
     try {
       if (typeof QE !== 'undefined' && QE.online && QE.user && QE.user.uid && window.CBSNet && CBSNet.rtSet) {
-        CBSNet.rtSet('bland/exp/' + QE.user.uid, Object.assign({}, s, { updatedAt: Date.now() })).catch(() => {});
+        Promise.resolve(CBSNet.rtSet('bland/exp/' + QE.user.uid, Object.assign({}, s))).catch(() => {});
       }
     } catch (e) {}
     return s;
@@ -168,22 +187,42 @@ const BL_SYS = (() => {
       const remote = await CBSNet.rtGet('bland/exp/' + QE.user.uid);
       if (remote && typeof remote === 'object') {
         const local = load();
-        if ((remote.updatedAt || 0) > (local.updatedAt || 0)) {
-          const merged = Object.assign(defaultState(), local, remote);
-          merged.visited = [...new Set([...(local.visited || []), ...(remote.visited || [])])];
-          merged.steeds = [...new Set([...(local.steeds || []), ...(remote.steeds || [])])];
-          merged.familiars = [...new Set([...(local.familiars || ['tardigrade']), ...(remote.familiars || [])])];
-          merged.charms = [...new Set([...(local.charms || []), ...(remote.charms || [])])];
-          merged.questsDone = [...new Set([...(local.questsDone || []), ...(remote.questsDone || [])])];
-          merged.bossesDefeated = [...new Set([...(local.bossesDefeated || []), ...(remote.bossesDefeated || [])])];
-          try { localStorage.setItem(KEY, JSON.stringify(merged)); } catch (e) {}
-          return true;
+        const remoteNewer = (remote.updatedAt || 0) > (local.updatedAt || 0);
+        const merged = Object.assign(defaultState(), remoteNewer ? local : remote, remoteNewer ? remote : local);
+        // Never lose monotonic progress or unlocked sets across devices!
+        merged.visited = [...new Set([...(local.visited || []), ...(remote.visited || [])])];
+        merged.steeds = [...new Set([...(local.steeds || []), ...(remote.steeds || [])])];
+        merged.familiars = [...new Set([...(local.familiars || ['tardigrade']), ...(remote.familiars || [])])];
+        merged.charms = [...new Set([...(local.charms || []), ...(remote.charms || [])])];
+        merged.questsDone = [...new Set([...(local.questsDone || []), ...(remote.questsDone || [])])];
+        merged.bossesDefeated = [...new Set([...(local.bossesDefeated || []), ...(remote.bossesDefeated || [])])];
+        merged.notesFound = [...new Set([...(local.notesFound || []), ...(remote.notesFound || [])])];
+        for (const k of ['bio', 'chem', 'phys', 'rote']) {
+          merged.guilds[k] = Math.max((local.guilds && local.guilds[k]) || 0, (remote.guilds && remote.guilds[k]) || 0);
+          merged.rep[k] = Math.max((local.rep && local.rep[k]) || 0, (remote.rep && remote.rep[k]) || 0);
         }
+        for (const ck of ['mailbag', 'weights', 'notes14']) {
+          merged.chains[ck] = Math.max((local.chains && local.chains[ck]) || 0, (remote.chains && remote.chains[ck]) || 0);
+        }
+        merged.firstLabStage = Math.max(local.firstLabStage || 0, remote.firstLabStage || 0);
+        merged.claimedToday = Object.assign({}, local.claimedToday || {}, remote.claimedToday || {});
+        merged.dilemmas = Object.assign({}, local.dilemmas || {}, remote.dilemmas || {});
+        merged.shopBuffs = Object.assign({}, local.shopBuffs || {}, remote.shopBuffs || {});
+        merged.lunchbox = { tested: Object.assign({}, (local.lunchbox && local.lunchbox.tested) || {}, (remote.lunchbox && remote.lunchbox.tested) || {}), day: (remote.lunchbox && remote.lunchbox.day) || local.lunchbox.day || '' };
+        merged.moves = Math.max(0, Math.min(10, Math.round(merged.moves || 0)));
+        merged.updatedAt = Math.max(local.updatedAt || 0, remote.updatedAt || 0);
+        try { localStorage.setItem(KEY, JSON.stringify(merged)); } catch (e) {}
+        if (typeof ADV !== 'undefined' && ADV.S) ADV.S.exp = merged;
+        return true;
       }
     } catch (e) {}
     return false;
   }
 
+  function flushCoins() {
+    try { if (typeof ADV !== 'undefined' && ADV.save) ADV.save(); } catch (e) {}
+    try { if (typeof QE !== 'undefined' && QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {}); } catch (e) {}
+  }
   function getCoins() {
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') return ADV.S.coins;
     return load().localCoins || 0;
@@ -193,7 +232,7 @@ const BL_SYS = (() => {
     if (getCoins() < cost) return false;
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') {
       ADV.S.coins = Math.max(0, ADV.S.coins - cost);
-      try { if (ADV.save) ADV.save(); } catch (e) {}
+      flushCoins();
       return true;
     }
     const s = load(); s.localCoins = Math.max(0, (s.localCoins || 0) - cost); save(s);
@@ -205,24 +244,29 @@ const BL_SYS = (() => {
       if (s.claimedToday[onceKey] === today) return { ok: false, msg: 'Already claimed today!' };
       s.claimedToday[onceKey] = today;
     }
-    if (coins > 0) {
+    // Apply real progression multipliers: Balanced Lunchbox (+15%) + Lucky Bendy Pencil (+10%)!
+    const lunchDone = FOOD_SAMPLES.every(x => s.lunchbox && s.lunchbox.tested && s.lunchbox.tested[x.id]);
+    const mult = 1 + (lunchDone ? 0.15 : 0) + ((s.charms || []).includes('pencil') ? 0.10 : 0);
+    const finalCoins = coins > 0 ? Math.round(coins * mult) : 0;
+    const finalRep = rep > 0 ? Math.round(rep * (lunchDone ? 1.15 : 1)) : 0;
+    if (finalCoins > 0) {
       if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') {
-        ADV.S.coins += coins;
-        try { if (ADV.save) ADV.save(); } catch (e) {}
+        ADV.S.coins += finalCoins;
+        flushCoins();
       } else {
-        s.localCoins = (s.localCoins || 0) + coins;
+        s.localCoins = (s.localCoins || 0) + finalCoins;
       }
     }
     let rankedUp = '';
-    if (sci && rep > 0 && s.rep[sci] != null) {
+    if (sci && finalRep > 0 && s.rep[sci] != null) {
       const before = s.guilds[sci] || 0;
-      s.rep[sci] = (s.rep[sci] || 0) + rep;
+      s.rep[sci] = (s.rep[sci] || 0) + finalRep;
       const after = Math.max(before, rankFromRep(s.rep[sci]));
       s.guilds[sci] = after;
       if (after > before) rankedUp = ` 🎉 Promoted to Rank ${after}!`;
     }
     save(s);
-    return { ok: true, rankedUp };
+    return { ok: true, coins: finalCoins, rep: finalRep, rankedUp };
   }
   function getMoves() {
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) return ADV.S.moves;
@@ -232,9 +276,9 @@ const BL_SYS = (() => {
     if (getMoves() <= 0) return false;
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
       ADV.S.moves = Math.max(0, ADV.S.moves - 1);
-      if (ADV.save) ADV.save();
+      try { if (ADV.save) ADV.save(); } catch (e) {}
       // Persist immediately to Firebase RTDB so page reloads cannot restore spent moves!
-      try { if (typeof BL !== 'undefined' && BL.saveMine) BL.saveMine({ moves: ADV.S.moves }); } catch (e) {}
+      try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ moves: ADV.S.moves })).catch(() => {}); } catch (e) {}
       return true;
     }
     const s = load(); s.moves = Math.max(0, (s.moves || 0) - 1); save(s);
@@ -252,9 +296,9 @@ const BL_SYS = (() => {
     if (gateId === 'G4') return (s.guilds.bio >= 2 || s.questsDone.includes('mito') || (s.bossesDefeated || []).includes('mito'))
       ? { open: true, why: 'Tidal sluice opened!' }
       : { open: false, why: 'Needs Compost Rank 2 OR beating The Misplaced Mitochondrion.' };
-    if (gateId === 'G5') return (s.guilds.chem >= 2 || s.questsDone.includes('neut'))
-      ? { open: true, why: 'Protected by Periodic League Rank 2 Gear!' }
-      : { open: false, soft: true, why: 'Soft Gate: Needs Periodic Rank 2 Gear (or brave hazard HP drain!).' };
+    if (gateId === 'G5') return (s.guilds.chem >= 2 || s.questsDone.includes('neut') || (s.shopBuffs && s.shopBuffs.wax))
+      ? { open: true, why: (s.shopBuffs && s.shopBuffs.wax) ? 'Protected by Salt-Spray Poncho Wax!' : 'Protected by Periodic League Rank 2 Gear!' }
+      : { open: false, soft: true, why: 'Soft Gate: Needs Periodic Rank 2 Gear or Poncho Wax (or brave hazard HP drain!).' };
     if (gateId === 'G6') return (s.steeds.includes('pogo') || s.questsDone.includes('faultline'))
       ? { open: true, why: 'Cleared with Sentient Pogo Stick (F = kx) or Fault-Line Passage!' }
       : { open: false, why: 'Needs Sentient Pogo Stick OR clearing Fault-Line Passage dungeon.' };
@@ -285,7 +329,9 @@ const BL_SYS = (() => {
     s.lostFoundDay = d; save(s);
     let h = 2166136261; for (let i = 0; i < d.length; i++) { h ^= d.charCodeAt(i); h = Math.imul(h, 16777619); }
     const prize = LOST_FOUND_POOL[(h >>> 0) % LOST_FOUND_POOL.length];
-    return { ok: true, msg: 'You fished out ' + prize + '!' };
+    if (prize.coins) award({ coins: prize.coins });
+    if (prize.moves) addMoves(prize.moves);
+    return { ok: true, msg: 'You fished out ' + prize.text + '!' };
   }
 
   /* Interactive Lab City Hub Modal/Drawer */
@@ -367,7 +413,7 @@ const BL_SYS = (() => {
       ];
       body = `<div style="margin-bottom:6px;font-size:13px"><b>🕊️ Barnaby's Pigeon Post Fast-Travel Network</b> — Fly to any unlocked Ring perch (locked outer perches open once their Pacing Gate is cleared!):</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">${perches.map(p => {
-          const ok = !p.gate || checkGate(p.gate, s).open;
+          const ok = !p.gate || checkGate(p.gate, s).open || (p.id === 'crammer' && (s.questsDone || []).includes('mailbag'));
           return `<button type="button" data-fly="${p.id}" ${ok ? '' : 'disabled'} title="${ok ? 'Fly here now' : checkGate(p.gate, s).why}" style="padding:6px 10px;font:700 12.5px Barlow;border:2px solid #111;background:${ok ? '#fffdf5' : '#e5e7eb'};opacity:${ok ? '1' : '.55'};cursor:${ok ? 'pointer' : 'not-allowed'}">${ok ? '🕊️ Fly to ' : '🔒 Locked: '}${p.name}</button>`;
         }).join('')}</div>`;
     }
@@ -445,7 +491,7 @@ const BL_SYS = (() => {
       if (onStateChange) onStateChange();
     });
     const lf = panelEl.querySelector('#hubLostBtn');
-    if (lf) lf.onclick = () => { const r = claimLostFound(); const o = panelEl.querySelector('#hubLostOut'); if (o) o.textContent = r.msg; };
+    if (lf) lf.onclick = () => { const r = claimLostFound(); const o = panelEl.querySelector('#hubLostOut'); if (o) o.textContent = r.msg; if (r.ok && onStateChange) onStateChange(); };
     panelEl.querySelectorAll('[data-fly]').forEach(b => b.onclick = () => {
       panelEl.hidden = true; if (onJumpZone) onJumpZone(b.dataset.fly);
     });
@@ -454,13 +500,14 @@ const BL_SYS = (() => {
   function addMoves(n) {
     n = Math.max(0, Math.round(n || 0));
     if (!n) return getMoves();
+    // Cap at 10 to match Firebase RTDB bland/state/$uid/moves & bland/exp/$uid/moves <= 10!
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
-      ADV.S.moves = Math.min(20, ADV.S.moves + n);
+      ADV.S.moves = Math.min(10, ADV.S.moves + n);
       try { if (ADV.save) ADV.save(); } catch (e) {}
-      try { if (typeof BL !== 'undefined' && BL.saveMine) BL.saveMine({ moves: ADV.S.moves }); } catch (e) {}
+      try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ moves: ADV.S.moves })).catch(() => {}); } catch (e) {}
       return ADV.S.moves;
     }
-    const s = load(); s.moves = Math.min(20, (s.moves || 0) + n); save(s);
+    const s = load(); s.moves = Math.min(10, (s.moves || 0) + n); save(s);
     return s.moves;
   }
 
