@@ -3,6 +3,12 @@
 const BL_END = (() => {
   const KEY = 'cbs.bv.exp.p4.v1';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const nuc = h => String(h || '').replace(/<span class="nuc"><sup>(.*?)<\/sup><sub>(.*?)<\/sub>/g, '<span class="nuc"><span class="ns"><i>$1</i><i>$2</i></span>');
+  function recordSpecQ(q, ok) {
+    if (!q || q.recorded || !q.raw || !q.raw.id) return;
+    q.recorded = true;
+    try { if (typeof QE !== 'undefined' && QE.recordAnswer) QE.recordAnswer(q.raw, !!ok); } catch (e) {}
+  }
 
   const CHAINS = [
     {
@@ -124,7 +130,7 @@ const BL_END = (() => {
         { q: 'Where does aerobic respiration mainly take place in a eukaryotic cell?', o: ['Mitochondria', 'Chloroplast', 'Cell wall', 'Vacuole'] }
       );
     }
-    return chosen.slice(0, n).map(q => ({ q: q.q, opts: shuffleOpts(q.o), x: q.x || '' }));
+    return chosen.slice(0, n).map(q => ({ q: nuc(q.q), opts: shuffleOpts(q.o).map(o => ({ text: nuc(o.text), ok: o.ok })), x: nuc(q.x || ''), raw: q, recorded: false }));
   }
 
   function hasVisitedBiome(s, biome) {
@@ -193,6 +199,7 @@ const BL_END = (() => {
       panelEl.querySelectorAll('[data-cq]').forEach(b => b.onclick = () => {
         if (!activeQuiz) return;
         const picked = activeQuiz.q.opts[+b.dataset.cq];
+        recordSpecQ(activeQuiz.q, !!(picked && picked.ok));
         if (picked && picked.ok) {
           const curS = load();
           const c = activeQuiz.chain;
@@ -224,13 +231,16 @@ const BL_END = (() => {
     panelEl.hidden = false;
     const s = load();
     const isDryPent = bossId === 'pentahydrate' && typeof BL_EXP !== 'undefined' && BL_EXP.dailyWeather().id === 'sun';
+    const isWetBonus = s.activeFamiliar === 'potassium' && (['pentahydrate', 'halides', 'stoma', 'fluffington'].includes(bossId) || (typeof BL_EXP !== 'undefined' && BL_EXP.dailyWeather().id === 'rain'));
     const useAnhydrous = !!(s.shopBuffs && s.shopBuffs.anhydrous && ['pentahydrate', 'halides', 'stoma'].includes(bossId));
     const useMocha = !!(s.shopBuffs && s.shopBuffs.mocha);
+    const hasTippex = (s.charms || []).includes('tippex');
+    const hasCatOrSalt = s.activeFamiliar === 'cat' || s.activeFamiliar === 'saltcrystal';
     const hasHighlighter = (s.charms || []).includes('highlighter');
     if (useAnhydrous) { delete s.shopBuffs.anhydrous; save(s); }
-    const startHp = Math.max(1, (isDryPent ? 2 : 3) - (useAnhydrous ? 1 : 0));
+    const startHp = Math.max(1, (isDryPent ? 2 : 3) - (useAnhydrous ? 1 : 0) - (isWetBonus ? 1 : 0));
     const qs = pickQs(b.sci, startHp);
-    let hp = startHp, qi = 0, rewardNote = '', mochaLeft = useMocha, hintUsed = false;
+    let hp = startHp, qi = 0, rewardNote = '', shieldLeft = (useMocha ? 1 : 0) + (hasTippex ? 1 : 0) + (hasCatOrSalt ? 1 : 0), hintUsed = false;
     if (useMocha) { delete s.shopBuffs.mocha; save(s); }
 
     function draw() {
@@ -239,7 +249,8 @@ const BL_END = (() => {
       const buffs = [
         isDryPent ? '☀️ Dry Sun (−1 HP)' : '',
         useAnhydrous ? '🧪 Anhydrous Pouch (−1 HP)' : '',
-        mochaLeft ? '☕ Bitumen Mocha Armour Active' : ''
+        isWetBonus ? '⚡ Nervous Potassium (−1 HP)' : '',
+        shieldLeft > 0 ? `🛡️ ${shieldLeft} Boss Shield${shieldLeft > 1 ? 's' : ''}` : ''
       ].filter(Boolean).join(' · ');
       panelEl.innerHTML = `<div style="background:#1c1917;color:#fff;border-bottom:2px solid #facc15;padding:12px 14px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
@@ -267,6 +278,7 @@ const BL_END = (() => {
       };
       panelEl.querySelectorAll('[data-ba]').forEach(btn => btn.onclick = () => {
         const picked = q.opts[+btn.dataset.ba];
+        recordSpecQ(q, !!(picked && picked.ok));
         if (picked && picked.ok) {
           hp--; qi++;
           if (hp <= 0) {
@@ -280,13 +292,13 @@ const BL_END = (() => {
             if (onUpdate) onUpdate();
           }
           draw();
-        } else if (mochaLeft) {
-          mochaLeft = false;
+        } else if (shieldLeft > 0) {
+          shieldLeft--;
           btn.disabled = true; btn.style.opacity = '0.35';
           const m = panelEl.querySelector('#bsMsg');
-          if (m) { m.style.color = '#fde047'; m.textContent = '☕ Bitumen Mocha absorbed that hit! Pick again.' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : ''); }
+          if (m) { m.style.color = '#fde047'; m.innerHTML = '🛡️ Shield absorbed that hit! Pick again.' + (q.x ? ' Hint: ' + q.x : ''); }
         } else {
-          const m = panelEl.querySelector('#bsMsg'); if (m) { m.style.color = '#fca5a5'; m.textContent = 'Blocked by the boss! Try again.' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : ''); }
+          const m = panelEl.querySelector('#bsMsg'); if (m) { m.style.color = '#fca5a5'; m.innerHTML = 'Blocked by the boss! Try again.' + (q.x ? ' Hint: ' + q.x : ''); }
         }
       });
     }
@@ -358,6 +370,7 @@ const BL_END = (() => {
       panelEl.querySelectorAll('[data-flq]').forEach(btn => btn.onclick = () => {
         if (!gateQuiz) return;
         const picked = gateQuiz.opts[+btn.dataset.flq];
+        recordSpecQ(gateQuiz, !!(picked && picked.ok));
         if (picked && picked.ok) {
           const curS = load();
           curS.firstLabStage = (curS.firstLabStage || 0) + 1;
@@ -385,12 +398,13 @@ const BL_END = (() => {
     const d = DEN_INFO[denId]; if (!d || !panelEl) return;
     panelEl.hidden = false;
     const qs = pickQs(d.sci, 2);
-    let hp = 2, qi = 0, rewardNote = '';
+    const hasGlue = typeof BL_SYS !== 'undefined' && (BL_SYS.load().charms || []).includes('glue');
+    let hp = 2, qi = 0, rewardNote = '', glueLeft = hasGlue ? 1 : 0;
     function draw() {
       const done = hp <= 0, q = qs[qi % qs.length];
       panelEl.innerHTML = `<div style="background:#18181b;color:#fff;border-bottom:2px solid #38bdf8;padding:11px 14px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
-          <b style="color:#38bdf8;font-size:15.5px">👾 SOLO DEN: ${d.name}</b>
+          <b style="color:#38bdf8;font-size:15.5px">👾 SOLO DEN: ${d.name}${glueLeft ? ' <span style="font-size:11.5px;color:#fde047">(🧴 Glue Stick Ready)</span>' : ''}</b>
           <button type="button" id="dnClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #38bdf8;background:#111;color:#fff;cursor:pointer">✕ Retreat</button>
         </div>
         <div style="font-size:13px;color:#e5e5e5;margin-bottom:8px">${d.mech} · <b>HP:</b> ${'💙'.repeat(Math.max(0, hp)) || '✓ CLEARED!'}</div>
@@ -403,24 +417,70 @@ const BL_END = (() => {
       panelEl.querySelector('#dnClose').onclick = () => { panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-da]').forEach(btn => btn.onclick = () => {
         const picked = q.opts[+btn.dataset.da];
+        recordSpecQ(q, !!(picked && picked.ok));
         if (picked && picked.ok) {
           hp--; qi++;
           if (hp <= 0) {
             if (typeof BL_SYS !== 'undefined') {
               const sciKey = d.sci === 'b' ? 'bio' : d.sci === 'c' ? 'chem' : 'phys';
               const aw = BL_SYS.award({ coins: 25, sci: sciKey, rep: 15, onceKey: 'den:' + denId });
-              rewardNote = aw.ok ? `+25c & +15 ${sciKey.toUpperCase()} Rep!${aw.rankedUp || ''}` : 'Already cleared today — respawns tomorrow!';
+              rewardNote = aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep!${aw.rankedUp || ''}` : 'Already cleared today — respawns tomorrow!';
             }
             if (onUpdate) onUpdate();
           }
           draw();
+        } else if (glueLeft > 0) {
+          glueLeft--;
+          btn.disabled = true; btn.style.opacity = '0.35';
+          const m = panelEl.querySelector('#dnMsg'); if (m) { m.style.color = '#fde047'; m.innerHTML = '🧴 Emergency Glue Stick held it still! Try another answer.' + (q.x ? ' Hint: ' + q.x : ''); }
         } else {
-          const m = panelEl.querySelector('#dnMsg'); if (m) m.textContent = 'Missed! Try again.' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : '');
+          const m = panelEl.querySelector('#dnMsg'); if (m) m.innerHTML = 'Missed! Try again.' + (q.x ? ' Hint: ' + q.x : '');
         }
       });
     }
     draw();
   }
 
-  return { CHAINS, ALL_14_NOTES, DILEMMAS, BOSS_INFO, DEN_INFO, load, save, openChains, openBoss, openDen, openFirstLab };
+  function openRoamer(rm, panelEl, onUpdate) {
+    if (!rm || !rm.npc || !panelEl) return;
+    panelEl.hidden = false;
+    const sci = rm.npc.id === 'kevin' ? 'p' : 'c';
+    const q = pickQs(sci, 1)[0];
+    let done = false, outMsg = '';
+    function draw() {
+      panelEl.innerHTML = `<div style="background:#0f172a;color:#fff;border-bottom:2px solid #38bdf8;padding:11px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <b style="color:#38bdf8;font-size:15.5px">👣 ROAMING ENCOUNTER: ${rm.npc.name}</b>
+          <button type="button" id="rmClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #38bdf8;background:#111;color:#fff;cursor:pointer">✕ Close</button>
+        </div>
+        <div style="font-size:13px;color:#cbd5e1;margin-bottom:8px">${rm.npc.desc}</div>
+        ${done
+          ? `<div style="padding:9px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>✓ ENCOUNTER COMPLETE!</b> ${outMsg}</div>`
+          : `<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
+             <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-ra="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #475569;background:#1e293b;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+             <div id="rmFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
+      </div>`;
+      panelEl.querySelector('#rmClose').onclick = () => { panelEl.hidden = true; };
+      panelEl.querySelectorAll('[data-ra]').forEach(btn => btn.onclick = () => {
+        const picked = q.opts[+btn.dataset.ra];
+        recordSpecQ(q, !!(picked && picked.ok));
+        if (picked && picked.ok) {
+          done = true;
+          if (typeof BL_SYS !== 'undefined') {
+            const sciKey = sci === 'p' ? 'phys' : 'chem';
+            const aw = BL_SYS.award({ coins: 35, sci: sciKey, rep: 20, onceKey: 'roam:' + rm.npc.id });
+            outMsg = aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Already helped this roamer today — find them again tomorrow!';
+          }
+          draw();
+          if (onUpdate) onUpdate();
+        } else {
+          const fb = panelEl.querySelector('#rmFb');
+          if (fb) fb.innerHTML = 'Not quite! Try again.' + (q.x ? ' Hint: ' + q.x : '');
+        }
+      });
+    }
+    draw();
+  }
+
+  return { CHAINS, ALL_14_NOTES, DILEMMAS, BOSS_INFO, DEN_INFO, load, save, openChains, openBoss, openDen, openRoamer, openFirstLab };
 })();

@@ -2,6 +2,7 @@
    100% Edexcel IGCSE Double Award (4SD0). Pulls live questions directly from window.QUESTIONS when available. */
 const BL_DUN = (() => {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const nuc = h => String(h || '').replace(/<span class="nuc"><sup>(.*?)<\/sup><sub>(.*?)<\/sub>/g, '<span class="nuc"><span class="ns"><i>$1</i><i>$2</i></span>');
 
   /* ==================== DUNGEONS V2 (3-NODE FLOOR LOOP) ==================== */
   const DUNGEONS = {
@@ -221,15 +222,17 @@ const BL_DUN = (() => {
         { q: 'What is the unit of force in IGCSE Physics?', o: ['Newton (N)', 'Joule (J)', 'Watt (W)', 'Pascal (Pa)'], x: 'Force is measured in newtons (N).' }
       );
     }
-    return chosen.slice(0, count).map(q => ({ q: q.q, opts: shuffleOpts(q.o), x: q.x || '' }));
+    return chosen.slice(0, count).map(q => ({ q: nuc(q.q), opts: shuffleOpts(q.o).map(o => ({ text: nuc(o.text), ok: o.ok })), x: nuc(q.x || ''), raw: q, recorded: false }));
   }
 
   function openDungeon(id, panelEl, onComplete) {
     const d = DUNGEONS[id]; if (!d || !panelEl) return;
     panelEl.hidden = false;
     const qs = pickQuestions(d.sci, 2);
-    const hasRubber = typeof BL_SYS !== 'undefined' && (BL_SYS.load().charms || []).includes('rubber');
-    let step = 0, qIdx = 0, choiceOut = '', rewardSummary = '', rubberUsed = false;
+    const st0 = typeof BL_SYS !== 'undefined' ? BL_SYS.load() : {};
+    const hasRubber = (st0.charms || []).includes('rubber');
+    const hasWoodlouse = (st0.steeds || []).includes('woodlouse');
+    let step = 0, qIdx = 0, choiceOut = '', rewardSummary = '', shieldLeft = (hasRubber ? 1 : 0) + (hasWoodlouse ? 1 : 0);
 
     function draw() {
       const bar = `<div style="display:flex;gap:5px;margin-bottom:8px;font:800 11.5px Barlow;text-transform:uppercase">
@@ -240,7 +243,7 @@ const BL_DUN = (() => {
       let body = '';
       if (step === 0) {
         const q = qs[qIdx];
-        body = `<div style="font-size:15px;font-weight:700;margin-bottom:8px">Q${qIdx + 1}/2: ${q.q}${hasRubber && !rubberUsed ? ' <span style="font-size:11.5px;background:#fef9c3;border:1px solid #ca8a04;padding:1px 5px">🧽 Scented Rubber Active</span>' : ''}</div>
+        body = `<div style="font-size:15px;font-weight:700;margin-bottom:8px">Q${qIdx + 1}/2: ${q.q}${shieldLeft > 0 ? ` <span style="font-size:11.5px;background:#fef9c3;border:1px solid #ca8a04;padding:1px 5px">🛡️ ${shieldLeft} Mistake Shield${shieldLeft > 1 ? 's' : ''} (${hasWoodlouse ? 'Woodlouse' : ''}${hasWoodlouse && hasRubber ? '+' : ''}${hasRubber ? 'Rubber' : ''})</span>` : ''}</div>
           <div style="display:grid;gap:6px">${q.opts.map((opt, i) => `<button type="button" data-ans="${i}" style="text-align:left;padding:7px 10px;font:700 13.5px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${opt.text}</button>`).join('')}</div>
           <div id="dunFeedback" style="margin-top:6px;font-size:13px;font-weight:700"></div>`;
       } else if (step === 1) {
@@ -267,15 +270,19 @@ const BL_DUN = (() => {
       panelEl.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
         const q = qs[qIdx], picked = q.opts[+b.dataset.ans];
         const fb = panelEl.querySelector('#dunFeedback');
+        if (!q.recorded && q.raw && q.raw.id && typeof QE !== 'undefined' && QE.recordAnswer) {
+          q.recorded = true;
+          try { QE.recordAnswer(q.raw, !!(picked && picked.ok)); } catch (e) {}
+        }
         if (picked && picked.ok) {
           qIdx++;
           if (qIdx >= qs.length) { step = 1; draw(); } else draw();
-        } else if (hasRubber && !rubberUsed) {
-          rubberUsed = true;
+        } else if (shieldLeft > 0) {
+          shieldLeft--;
           b.disabled = true; b.style.opacity = '0.4';
-          if (fb) { fb.style.color = '#b45309'; fb.textContent = '🧽 Scented Rubber erased that mistake! Pick again.' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : ''); }
+          if (fb) { fb.style.color = '#b45309'; fb.innerHTML = '🛡️ Mistake erased! Pick again.' + (q.x ? ' Hint: ' + q.x : ''); }
         } else {
-          if (fb) { fb.style.color = '#dc2626'; fb.textContent = 'Not quite — try another answer!' + (q.x ? ' Hint: ' + q.x.replace(/<[^>]+>/g, '') : ''); }
+          if (fb) { fb.style.color = '#dc2626'; fb.innerHTML = 'Not quite — try another answer!' + (q.x ? ' Hint: ' + q.x : ''); }
         }
       });
       panelEl.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => {

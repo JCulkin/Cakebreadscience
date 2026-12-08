@@ -244,11 +244,25 @@ const BL_SYS = (() => {
       if (s.claimedToday[onceKey] === today) return { ok: false, msg: 'Already claimed today!' };
       s.claimedToday[onceKey] = today;
     }
-    // Apply real progression multipliers: Balanced Lunchbox (+15%) + Lucky Bendy Pencil (+10%)!
+    // Apply real progression multipliers: Balanced Lunchbox (+15%), Lucky Pencil (+10%), Petri Dish (+15% on dens/oddities), Standard Kg (+20% Physics Rep)!
     const lunchDone = FOOD_SAMPLES.every(x => s.lunchbox && s.lunchbox.tested && s.lunchbox.tested[x.id]);
-    const mult = 1 + (lunchDone ? 0.15 : 0) + ((s.charms || []).includes('pencil') ? 0.10 : 0);
+    const petriBonus = (s.activeFamiliar === 'petri' && onceKey && /^(den|odd):/.test(onceKey)) ? 0.15 : 0;
+    const kgBonus = (s.activeFamiliar === 'kg' && sci === 'phys') ? 0.20 : 0;
+    const mult = 1 + (lunchDone ? 0.15 : 0) + ((s.charms || []).includes('pencil') ? 0.10 : 0) + petriBonus;
     const finalCoins = coins > 0 ? Math.round(coins * mult) : 0;
-    const finalRep = rep > 0 ? Math.round(rep * (lunchDone ? 1.15 : 1)) : 0;
+    const finalRep = rep > 0 ? Math.round(rep * (1 + (lunchDone ? 0.15 : 0) + kgBonus)) : 0;
+    // Gold Star Sticker charm: +10 real revision XP on first 3 rewards/day!
+    if ((s.charms || []).includes('star') && typeof QE !== 'undefined' && QE.earn) {
+      const starKey = 'star:' + today;
+      const used = s.claimedToday[starKey] || 0;
+      if (used < 3) { s.claimedToday[starKey] = used + 1; try { QE.earn({ xp: 10 }); } catch (e) {} }
+    }
+    // Regenerating Axolotl familiar: restores +2 real HP after Solo Den or Boss victories!
+    if (s.activeFamiliar === 'axolotl' && onceKey && /^(den|boss):/.test(onceKey) && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
+      const cap = (ADV.stats && ADV.stats().hp) || 30;
+      ADV.S.health = Math.min(cap, ADV.S.health + 2);
+      try { if (ADV.save) ADV.save(); } catch (e) {}
+    }
     if (finalCoins > 0) {
       if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') {
         ADV.S.coins += finalCoins;
@@ -296,15 +310,15 @@ const BL_SYS = (() => {
     if (gateId === 'G4') return (s.guilds.bio >= 2 || s.questsDone.includes('mito') || (s.bossesDefeated || []).includes('mito'))
       ? { open: true, why: 'Tidal sluice opened!' }
       : { open: false, why: 'Needs Compost Rank 2 OR beating The Misplaced Mitochondrion.' };
-    if (gateId === 'G5') return (s.guilds.chem >= 2 || s.questsDone.includes('neut') || (s.shopBuffs && s.shopBuffs.wax))
-      ? { open: true, why: (s.shopBuffs && s.shopBuffs.wax) ? 'Protected by Salt-Spray Poncho Wax!' : 'Protected by Periodic League Rank 2 Gear!' }
-      : { open: false, soft: true, why: 'Soft Gate: Needs Periodic Rank 2 Gear or Poncho Wax (or brave hazard HP drain!).' };
+    if (gateId === 'G5') return (s.guilds.chem >= 2 || s.questsDone.includes('neut') || (s.shopBuffs && s.shopBuffs.wax) || s.activeFamiliar === 'tardigrade')
+      ? { open: true, why: s.activeFamiliar === 'tardigrade' ? 'Protected by Moss Piglet (Tardigrade) hazard resistance!' : (s.shopBuffs && s.shopBuffs.wax) ? 'Protected by Salt-Spray Poncho Wax!' : 'Protected by Periodic League Rank 2 Gear!' }
+      : { open: false, soft: true, why: 'Soft Gate: Needs Periodic Rank 2 Gear, Poncho Wax, or Tardigrade familiar (or brave hazard HP drain!).' };
     if (gateId === 'G6') return (s.steeds.includes('pogo') || s.questsDone.includes('faultline'))
       ? { open: true, why: 'Cleared with Sentient Pogo Stick (F = kx) or Fault-Line Passage!' }
       : { open: false, why: 'Needs Sentient Pogo Stick OR clearing Fault-Line Passage dungeon.' };
-    if (gateId === 'G7') return (s.guilds.phys >= 2)
-      ? { open: true, why: 'Switchbacks aligned with Newtonians Rank 2 Tool!' }
-      : { open: false, why: 'Needs Newtonians Guild Rank 2.' };
+    if (gateId === 'G7') return (s.guilds.phys >= 2 || s.questsDone.includes('pneumatic'))
+      ? { open: true, why: s.questsDone.includes('pneumatic') ? 'Unlocked via First-Lab Pneumatic Tube!' : 'Switchbacks aligned with Newtonians Rank 2 Tool!' }
+      : { open: false, why: 'Needs Newtonians Guild Rank 2 OR clearing First-Lab Pneumatic Tube.' };
     if (gateId === 'G8') return (maxRank >= 3 || s.questsDone.includes('obsidian'))
       ? { open: true, why: maxRank >= 3 ? 'Valid Guild Rank 3 Candidate Number accepted!' : 'Bypassed via Obsidian Smugglers\' Tunnel!' }
       : { open: false, why: 'Needs Rank 3 in any Guild (OR sneak via Obsidian Smugglers\' Tunnel).' };

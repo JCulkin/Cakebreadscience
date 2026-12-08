@@ -284,10 +284,16 @@ const BL_EXP = (() => {
     return nA.some(([x, y]) => nB.has(x + ',' + y) && ['sea', 'lake', 'river'].includes(biomeAt(x, y)));
   }
 
-  let _activeDraw = null;
+  let _activeDraw = null, _activeCenter = null;
   function refresh() {
     if (typeof BL_SYS !== 'undefined' && BL_SYS.syncFromCloud) {
-      BL_SYS.syncFromCloud().then(() => { if (_activeDraw) _activeDraw(); });
+      BL_SYS.syncFromCloud().then(updated => {
+        if (_activeDraw) _activeDraw();
+        if (updated && _activeCenter) {
+          const pos = unkey(BL_SYS.load().at);
+          _activeCenter(pos[0], pos[1]);
+        }
+      });
     }
     if (_activeDraw) _activeDraw();
   }
@@ -389,15 +395,22 @@ const BL_EXP = (() => {
           softWarn = ' · ⚠️ Fizzing Alkali Mist (−2 HP! Get Periodic Rank 2 to immunise!)';
         }
       }
-      if (!BL_SYS.spendMove()) {
-        info.innerHTML = `<b>Out of moves for today!</b> Come back tomorrow (or do a revision mission / equip a Steed) for more moves!`;
+      const isBogSlow = b === 'bog' && !(st.steeds || []).includes('bin');
+      const freeChair = st.activeSteed === 'chair' && (b === 'bridge' || b === 'gate_path');
+      const costMoves = freeChair ? 0 : isBogSlow ? 2 : 1;
+      if (costMoves > 0 && BL_SYS.getMoves() < costMoves) {
+        info.innerHTML = isBogSlow
+          ? `<b>Sticky Bog!</b> Needs 2 moves to trudge through (or buy <b>Wheelie Bin with Ambitions</b> to glide across for 1 move!).`
+          : `<b>Out of moves for today!</b> Come back tomorrow (or do a revision mission / equip a Steed) for more moves!`;
         return;
       }
+      for (let i = 0; i < costMoves; i++) BL_SYS.spendMove();
       const nextKey = c + ',' + r;
       st.at = nextKey;
       if (!st.visited.includes(nextKey)) st.visited.push(nextKey);
       BL_SYS.save(st);
-      info.innerHTML = `<b>${canHop ? '🟠 Hopped' : 'Stepped'} to (${c},${r})</b> · Biome: <b>${b.toUpperCase()}</b> · Moves left: <b>${BL_SYS.getMoves()}</b>${softWarn}`;
+      const stepNote = freeChair ? ' · 🪑 Swivel Chair free spin!' : isBogSlow ? ' · 🫧 Bog slow (−2 moves; Wheelie Bin ignores!)' : '';
+      info.innerHTML = `<b>${canHop ? '🟠 Hopped' : 'Stepped'} to (${c},${r})</b> · Biome: <b>${b.toUpperCase()}</b> · Moves left: <b>${BL_SYS.getMoves()}</b>${stepNote}${softWarn}`;
       draw();
       const hit = POIS.find(p => p.c === c && p.r === r);
       if (hit) triggerPoi(hit);
@@ -475,9 +488,12 @@ const BL_EXP = (() => {
         roads += `<polyline points="${pts}" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round" opacity="${fogOn ? '.22' : '.55'}"/><polyline points="${pts}" fill="none" stroke="#fef08a" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 5" opacity="${fogOn ? '.32' : '1'}"/>`;
       });
       if (layers.gate) {
-        UNDERWORLD_LINKS.forEach(u => {
+        UNDERWORLD_LINKS.forEach((u, idx) => {
           const pts = u.path.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
-          roads += `<polyline points="${pts}" fill="none" stroke="#1e1b4b" stroke-width="6.5" stroke-linecap="round" opacity=".6"/><polyline points="${pts}" fill="none" stroke="#c084fc" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 6"/>`;
+          const unlocked = (u.id === 'UW1' && (st.questsDone || []).includes('uw1'))
+            || (u.id === 'UW2' && ((st.guilds && st.guilds.chem >= 2) || (st.bossesDefeated || []).includes('pentahydrate')))
+            || (u.id === 'UW3' && (st.firstLabStage || 0) >= 2);
+          roads += `<g style="cursor:pointer" data-uw="${idx}"><polyline points="${pts}" fill="none" stroke="${unlocked ? '#4c1d95' : '#1e1b4b'}" stroke-width="8" stroke-linecap="round" opacity="${unlocked ? '.85' : '.45'}"/><polyline points="${pts}" fill="none" stroke="${unlocked ? '#34d399' : '#c084fc'}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="5 6"/></g>`;
         });
         GATES.forEach((g, idx) => {
           const [x, y] = hPos(g.c, g.r);
@@ -540,9 +556,34 @@ const BL_EXP = (() => {
         const st = (typeof BL_SYS !== 'undefined') ? BL_SYS.checkGate(g.id) : { open: false, why: g.req };
         info.innerHTML = `<b>${st.open ? '🔓 UNLOCKED' : '🔒 LOCKED'}: ${g.name}</b> (${g.type.toUpperCase()} GATE) — <b>Status:</b> ${st.why} ${g.desc}`;
       });
+      svg.querySelectorAll('[data-uw]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
+        const u = UNDERWORLD_LINKS[+el.dataset.uw]; if (!u || typeof BL_SYS === 'undefined') return;
+        const curS = BL_SYS.load(), pos = unkey(curS.at);
+        const unlocked = (u.id === 'UW1' && (curS.questsDone || []).includes('uw1'))
+          || (u.id === 'UW2' && ((curS.guilds && curS.guilds.chem >= 2) || (curS.bossesDefeated || []).includes('pentahydrate')))
+          || (u.id === 'UW3' && (curS.firstLabStage || 0) >= 2);
+        if (!unlocked) { info.innerHTML = `<b>🔒 Underworld Shortcut Locked (${u.name}):</b> ${u.req}`; return; }
+        const a = u.path[0], b = u.path[u.path.length - 1];
+        const nearA = hexDist(pos, a) <= 2, nearB = hexDist(pos, b) <= 2;
+        if (!nearA && !nearB && !(isDev && !fogOn)) {
+          info.innerHTML = `<b>🚇 ${u.name} (UNLOCKED!):</b> Stand near either entrance (${a[0]},${a[1]}) or (${b[0]},${b[1]}) and click this tunnel for free 0-move travel!`;
+          return;
+        }
+        const dest = nearA ? b : a, dk = dest[0] + ',' + dest[1];
+        curS.at = dk; if (!curS.visited.includes(dk)) curS.visited.push(dk);
+        BL_SYS.save(curS); draw(); applyZoom(zoom, dest[0], dest[1]);
+        info.innerHTML = `<b>🚇 Travelled Underworld Shortcut (${u.name}) to (${dest[0]},${dest[1]}) for 0 moves!</b>`;
+      });
       svg.querySelectorAll('[data-roam]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
         const rm = [kevin, exam][+el.dataset.roam]; if (!rm) return;
-        info.innerHTML = `<b>👣 ROAMING TODAY (${rm.c},${rm.r}): ${rm.npc.name}</b> — ${rm.npc.desc}`;
+        if ((isDev && !fogOn) || hexDist(cur, [rm.c, rm.r]) <= 1) {
+          if (typeof BL_END !== 'undefined' && BL_END.openRoamer && hubPanel) BL_END.openRoamer(rm, hubPanel, draw);
+          else info.innerHTML = `<b>👣 ROAMING TODAY (${rm.c},${rm.r}): ${rm.npc.name}</b> — ${rm.npc.desc}`;
+        } else {
+          info.innerHTML = `<b>👣 ROAMING TODAY (${rm.c},${rm.r}): ${rm.npc.name}</b> — Walk right up next to them (distance ≤ 1) for a +35c roaming encounter! ${rm.npc.desc}`;
+        }
       });
       svg.querySelectorAll('[data-zone]').forEach(el => el.onclick = () => {
         const z = ZONES.find(x => x.id === el.dataset.zone); if (!z) return;
@@ -642,17 +683,24 @@ const BL_EXP = (() => {
     };
     const onUp = () => { down = false; setTimeout(() => { didDrag = false; }, 0); };
     if (containerEl._expCleanup) containerEl._expCleanup();
-    vp.addEventListener('mousedown', e => { if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone]')) return; down = true; didDrag = false; sx = e.clientX; sy = e.clientY; sl = vp.scrollLeft; st = vp.scrollTop; });
+    vp.addEventListener('mousedown', e => { if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw]')) return; down = true; didDrag = false; sx = e.clientX; sy = e.clientY; sl = vp.scrollLeft; st = vp.scrollTop; });
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
     containerEl._expCleanup = () => { window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp); };
 
     const startPos = (typeof BL_SYS !== 'undefined') ? unkey(BL_SYS.load().at) : [23, 28];
     _activeDraw = draw;
+    _activeCenter = (fc, fr) => applyZoom(zoom, fc, fr);
     draw();
     applyZoom('1.4', startPos[0], startPos[1]);
     if (typeof BL_SYS !== 'undefined' && BL_SYS.syncFromCloud) {
-      BL_SYS.syncFromCloud().then(updated => { if (updated) draw(); });
+      BL_SYS.syncFromCloud().then(updated => {
+        if (updated) {
+          draw();
+          const p = unkey(BL_SYS.load().at);
+          applyZoom(zoom, p[0], p[1]);
+        }
+      });
     }
   }
 
