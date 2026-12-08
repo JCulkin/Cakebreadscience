@@ -89,13 +89,23 @@
               "studentStatus": "checked"
             },
             {
-              "code": "2e",
-              "title": "Nutrition",
-              "spec": "2.18–2.32",
+              "code": "2e1",
+              "title": "Nutrition in plants",
+              "spec": "2.18–2.23",
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-07",
+              "draftUpdated": "2026-12-08",
+              "reviewRound": 1
+            },
+            {
+              "code": "2e2",
+              "title": "Nutrition in humans",
+              "spec": "2.24–2.32",
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-08",
               "reviewRound": 1
             },
             {

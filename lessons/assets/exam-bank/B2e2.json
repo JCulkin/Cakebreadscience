@@ -1,0 +1,271 @@
+{
+  "topic": "B2e2",
+  "title": "Nutrition in humans",
+  "questions": [
+    {
+      "id": "B2e2-01",
+      "title": "Human alimentary canal, enzymes and peristalsis",
+      "spec": [
+        "B2.27",
+        "B2.28",
+        "B2.29"
+      ],
+      "level": "core",
+      "stimulus": "The diagram shows organs of the human digestive system.",
+      "diagram": {
+        "source": "dg",
+        "maker": "gut",
+        "hard": false,
+        "seed": 3
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": [
+            "B2.27",
+            "B2.29"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Name organ <b>C</b> and describe how starch is completely digested to glucose as food passes through the alimentary canal.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Organ <b>C = pancreas</b> (makes amylase, protease and lipase)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Amylase</b> (from salivary glands and pancreas) digests <b>starch into maltose</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Maltase</b> (on the small intestine lining) digests <b>maltose into glucose</b>"
+              }
+            ],
+            "reject": [
+              "C = liver or stomach",
+              "amylase digests starch straight to glucose in one step without maltase for full marks"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": [
+            "B2.28"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Describe how muscles in the wall of tube <b>A</b> (oesophagus) push a bolus of food down to the stomach by <b>peristalsis</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Circular muscles contract</b> behind the bolus while <b>longitudinal muscles relax</b>",
+                "link": "which…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Narrows / squeezes the lumen</b> in a wave of muscular contraction, pushing food forward"
+              }
+            ],
+            "accept": [
+              "antagonistic action of circular and longitudinal muscle layers"
+            ],
+            "reject": [
+              "gravity alone pulls food down",
+              "cilia waft food down the oesophagus"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": [
+            "B2.27"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State the main function of organ <b>E</b> (large intestine / colon).",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Absorbs water</b> from undigested food / remaining material (forming faeces)"
+              }
+            ],
+            "reject": [
+              "absorbs digested glucose and amino acids (small intestine)",
+              "stores faeces (rectum)"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 6
+    },
+    {
+      "id": "B2e2-02",
+      "title": "Bile action on lipids and villus absorption",
+      "spec": [
+        "B2.29",
+        "B2.30",
+        "B2.31",
+        "B2.32"
+      ],
+      "level": "stretch",
+      "stimulus": "A student investigates lipid digestion at 37 °C by recording the pH of two test tubes over 20 minutes. Tube 1 contains milk, lipase and water. Tube 2 contains milk, lipase and bile.",
+      "table": {
+        "headers": [
+          "Tube",
+          "Contents",
+          "pH at 0 min",
+          "pH at 20 min"
+        ],
+        "rows": [
+          [
+            "1",
+            "Milk + lipase + distilled water",
+            "7.2",
+            "6.6"
+          ],
+          [
+            "2",
+            "Milk + lipase + bile",
+            "8.2",
+            "5.4"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "B2.30"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State the organ that <b>produces</b> bile and the organ that <b>stores</b> bile.",
+          "markScheme": {
+            "rule": "1 mark (both required)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Produced by the <b>liver</b> AND stored in the <b>gall bladder</b>"
+              }
+            ],
+            "reject": [
+              "produced by gall bladder or pancreas"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.29",
+            "B2.31"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why the pH fell in both tubes and why it fell much further in <b>Tube 2</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Lipase digests lipids into <b>fatty acids</b> and glycerol, and fatty acids <b>lower the pH</b>",
+                "link": "while…"
+              },
+              {
+                "code": "MP2",
+                "text": "Bile is <b>alkaline</b> (giving optimum alkaline pH ~8 at start / neutralising stomach acid in vivo)",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "Bile <b>emulsifies</b> large lipid globules into tiny droplets, giving a <b>much larger surface area</b>",
+                "link": "so…"
+              },
+              {
+                "code": "MP4",
+                "text": "Lipase digests lipid <b>faster</b>, releasing more fatty acids in 20 minutes"
+              }
+            ],
+            "reject": [
+              "bile is an enzyme that digests fat chemically"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "B2.32"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "In coeliac disease, the finger-like <b>villi</b> lining the ileum become flattened. Explain why people with untreated coeliac disease often lose body mass.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Flattened villi (and loss of microvilli) drastically <b>reduce the surface area</b> of the small intestine",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Less <b>glucose and amino acids</b> are absorbed into <b>blood capillaries</b> (by diffusion / active transport)",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "Fewer <b>fatty acids and glycerol</b> enter the <b>lacteals</b>",
+                "link": "causing…"
+              },
+              {
+                "code": "MP4",
+                "text": "Body cells respire stored fat / protein reserves to meet energy needs, reducing mass"
+              }
+            ],
+            "accept": [
+              "thin one-cell-thick epithelium / steep concentration gradient disrupted"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "course": "DA",
+      "marks": 7
+    }
+  ]
+}
