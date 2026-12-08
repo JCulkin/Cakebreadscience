@@ -31,7 +31,7 @@ All content, UI, print sheets, games, and teacher/family features on **cakebread
 - **Homework (EEF Secondary Toolkit, +5 months):** Quality and curriculum link beat volume. Keep homework short, completable independently (practising already-taught classwork), and tightly tied to feedback.
 
 ## 4. Cognitively Clear Web & UI Design (NN/g, GOV.UK, WCAG, Caviglioli)
-- **Minimise extraneous cognitive load (Sweller; NN/g):** One clear primary action per screen (e.g. `⚡ Start now` on Student Home); progressive disclosure (`<details>` drawers) for secondary lists; avoid competing banners, sidebars, or walls of choices (Hick's Law).
+- **Minimise extraneous cognitive load & visual clutter (Sweller; NN/g):** One clear primary action per screen (e.g. `⚡ Start now` on Student Home); progressive disclosure (hover/click drawers) for secondary details; never repeat counts/labels in two adjacent places; drop redundant section headings when cards speak for themselves; prefer custom SVG/pixel icons and subtle UI peeks (`Whisper`) over OS emojis or text-only tiles on hubs. For significant visual redesigns, present 2–4 concrete options in a staging showcase/mockup first rather than guessing once.
 - **Scannable typography (WCAG 2.2 / BDA / GOV.UK):**
   - Body text ≥ `16px` on web (`17px` for reading-heavy study guides), line-height `1.45–1.6`, prose line length `55–75ch`, left-aligned (never justified).
   - Use **bold** for emphasis; avoid long blocks of ALL CAPS, heavy italics, or non-link underlining. Reserve `Barlow Condensed` uppercase strictly for short headings/buttons.
@@ -63,8 +63,10 @@ All content, UI, print sheets, games, and teacher/family features on **cakebread
   - Worksheets & Topic Booklets → `printables/worksheets/diff/data.json` (`#printables`).
   - Flashcards → `staging-review/flashcards-diff.json` (`#flashcards`, pinned baseline in `staging-review/flashcards-baseline.txt`).
   - **Showcases (`staging-review/site-changes.json` → `showcases[]` → `#showcases`):** permanent mini-portal of always-available visual showcases (`/interactive/review/`, `/admin/showcase.html` + `/staging-review/game-icons.html`, `/lessons/assets/exam-bank/preview.html`). Every showcase puts **⚑ Needs Check & Sign-Off First** at its top, followed by **Everything at a Glance** below.
-  - **Other (`staging-review/site-changes.json` → `items[]` → `#other`):** **ONLY** one-off standalone pages to read end-to-end (e.g. `/research/`, `/how-to-use/`, `/how-to-use/science-of-learning.html`). **Do NOT log** general in-situ UI tweaks, buttons, filters, or individual interactives/widgets (those live in `/interactive/catalog.json` + `/interactive/review/`).
+  - **Other (`staging-review/site-changes.json` → `items[]` → `#other`):** **ONLY** one-off standalone pages to read end-to-end (e.g. `/research/`, `/ai-use/`, `/how-to-use/`, `/how-to-use/science-of-learning.html`). **Do NOT log** general in-situ UI tweaks, buttons, filters, or individual interactives/widgets (those live in `/interactive/catalog.json` + `/interactive/review/`).
+- **Review-tool ergonomics:** Every diff/review tool must work cleanly one-handed on phone (tap/swipe to advance, zero slide animations) and support fast `Good` / `Bad + note` + top `Copy` handoff where applicable; Round 1 PPTX comparisons must walk a single unified monotonic timeline covering 100% of both PPTX and Draft slides when advancing from either side.
 
 ## 9. Public Reference Pages (Keep Aligned)
 - **Teacher & family guide (with external links):** `/research/`
+- **Public AI transparency disclosure (DAIU + UK DfE 2026 + JCQ):** `/ai-use/`
 - **Curious-student deep dive (subtle link from `/how-to-use/`):** `/how-to-use/science-of-learning.html`

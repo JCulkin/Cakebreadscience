@@ -5,8 +5,9 @@ This file is always loaded. Topic rules in `.agents/rules/` load on demand (inde
 ## The site and the user
 - **cakebreadscience.com**: one teacher's science site (Years 8–11 at one school). Static HTML/CSS/JS, **no build step**, Netlify hosting, Firebase sign-in/data. Repo `github.com/JCulkin/Cakebreadscience` is **public**.
 - Course: **Pearson Edexcel International GCSE Science (Double Award)**, B / C / P, **no tiers**. **Single Award** = subset of Double Award with the same point numbers (`/js/course.js`). KS3 (Years 8–9) = simpler version of the same spec. **Never mention or teach Separate Science.**
-- **"The user"** = the teacher. Blunt, direct answers — no flattery, no hedging; lead with the answer. If he is wrong, say so and why. Fix mistakes in his material and tell him.
+- **"The user"** = the teacher (not a developer). Blunt, direct, plain-English answers — no flattery, no hedging, no unexplained dev/git jargon; lead with the answer and explain technical choices in 1 plain sentence. If he is wrong, say so and why. Fix mistakes in his material and tell him.
 - Student copy: plain British English, short sentences, zero jargon.
+- **Ignore `recipes/` completely** — it is a separate personal project and must never be touched, audited, or mentioned in Cakebread Science work.
 
 ## Learning strategy & research principles
 Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Application & Calculations (~40%)**, and **AO3 Practical & Data (~20%)**. Each area owns one job — never duplicate another layer:
@@ -31,7 +32,7 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
 
 ## Chat roles & agent limitations
 - **7-chat ownership (stay in your lane; do not edit another chat's files unless asked):**
-  - **MAIN:** `index.html`, `/today/`, `/admin/`, `/guide/`, `/work/`, `/specifications/`, `/how-to-use/`, `/research/`, `/staging-review/`, `/quiz/{practice,quiz,reports,diagram-lab}.html` & `quiz.js`, shared `/js/` & `/css/`, `netlify.toml`, `.github/`, `AGENTS.md`, `.agents/rules/*.md`, and **the ONLY chat allowed to release `staging` → `main`**.
+  - **MAIN:** `index.html`, `/today/`, `/admin/`, `/guide/`, `/work/`, `/specifications/`, `/how-to-use/`, `/research/`, `/ai-use/`, `/staging-review/`, `/quiz/{practice,quiz,reports,diagram-lab}.html` & `quiz.js`, shared `/js/` & `/css/`, `netlify.toml`, `.github/`, `AGENTS.md`, `.agents/rules/*.md`, and **the ONLY chat allowed to release `staging` → `main`**.
   - **Lessons:** `/lessons/` (Class Slides `deck.html`, Revision Notes `index.html`, `lessons.json`, `lessons/diff/`). Never duplicate `/js/` libs.
   - **Printables:** `/printables/` (`index.html`, `worksheets/`, `booklets/`, `worksheets/diff/`).
   - **Exam Qs:** `/quiz/questions*.js`, `/quiz/gens.js`, `/js/diagrams.js`, `/js/diagq.js`, `lessons/assets/exam-bank/` (+ local-only `exams-local.md`). Never edits lesson HTML or runner UIs.
@@ -40,8 +41,7 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
   - **Interactives:** `/interactive/*` simulations/diagrams, `/interactive/catalog.json`, `/interactive/review/`, and `data-comp` widgets in `lessons/assets/{bio,chem}.js`. **Not `/quiz/`, not `/breadventure/`, not `Elevenstudents/` (frozen archive).**
 - **Real agent limitations (never fake or bypass these):**
   - **No live Firebase read/write from CLI/agents:** Firestore (`users/*`, `specProgress/*`) & RTDB (`school/*`, `gameAccess`, `bland`, `gameScores`) need the teacher's signed-in admin browser session. Build safe admin UI tools (e.g. `/admin/#teach` `⇄ Merge`) or provide exact Firebase Console rules.
-  - **No local Playwright on Windows:** `smoke.py` runs in GitHub Actions (`.github/workflows/check.yml`, once per push to `staging`/`main`). Locally run `node --check`, `check_bank.js`, `links.py`, `py_compile`, and state honestly what ran in CI/fake Firebase only.
-  - **GitHub PR UI fallback:** If an MCP PR form doesn't appear, give the direct compare URL (`https://github.com/JCulkin/Cakebreadscience/compare/main...staging?expand=1`).
+  - **No local Playwright or `gh` CLI on Windows:** `smoke.py` runs in GitHub Actions (`.github/workflows/check.yml`, once per push); PRs/merges use GitHub MCP or the compare URL (`https://github.com/JCulkin/Cakebreadscience/compare/main...staging?expand=1`). Locally run `node --check`, `check_bank.js`, `links.py`, and CI guards; state what ran locally vs CI/fake Firebase.
 
 ## Git workflow (multiple AI chats share ONE local folder & `staging`)
 - **Push safely to `staging`:** Before starting and pushing run `git fetch origin && git pull --rebase --autostash origin staging`. **Always check for conflict markers (`<<<<<<<`) after any `--autostash` rebase** before committing! Stage **only your own files** (`git add -- <paths>`) and `git push origin staging` when verified. **NEVER** run `git checkout -- .`, `git reset --hard`, `git clean`, or whole-repo `git add -A` — another chat may be editing the same working tree! Never force-push or reformat untouched files.
@@ -71,11 +71,11 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 Knowledge (~40%)**, **AO2 Applic
 - School filter allowlist: `gstatic.com`, `elevenstudents-76f31.firebaseapp.com`, `accounts.google.com`, `apis.google.com`, `identitytoolkit.googleapis.com`, `securetoken.googleapis.com`, `firestore.googleapis.com`, `*.firebasedatabase.app`, `*.firebaseio.com` (incl. `wss://`), `fonts.googleapis.com`, `fonts.gstatic.com`. Don't add external domains without telling the user.
 
 ## Look & Testing
-- Cream `#eeeae0`, black `#111`, Barlow / Barlow Condensed. Subject colours (`css/{subject}.css`): Physics `#d08000` 🚀, Chemistry `#c8001e` 🧪, Biology `#005e22` 🌿, Maths 🧮. Mascot `/img/mascot/`. Check 390 px phone width; no hover-only UI.
-- Before pushing: `node --check` on edited JS/inline scripts · `node tools/spec-quiz/check_bank.js quiz` (**problems 0**) · `python tools/test/links.py .` · `python tools/test/smoke.py` (with `python -m http.server 8765`, fake Firebase `tools/test/fakefb.js`, 0 page errors) · `python tools/test/homelinks.py . list.txt`. **Always state what was only tested against fake Firebase or not run locally.**
+- Cream `#eeeae0`, black `#111`, Barlow / Barlow Condensed. Subject colours (`css/{subject}.css`): Physics `#d08000`, Chemistry `#c8001e`, Biology `#005e22`. Mascot `/img/mascot/`. Use custom SVG/pixel icons + `Whisper` peeks over OS emojis/text-only hub tiles; cut duplicate counts/redundant headings; show 2–4 staging showcase options before big visual redesigns. Check 390 px width; no hover-only UI.
+- **Before every push (no CI failure emails):** `node --check` on edited JS · `node tools/spec-quiz/check_bank.js quiz` (**problems 0**) · `python tools/test/links.py .` · verify `sitemap.xml`/`noindex`, `AGENTS.md <= 15 KB`, and **zero `4SD0`/`4BI1`/`4CH1`/`4PH1` codes in `.html`**. Playwright (`smoke.py`) runs in GitHub Actions — state what ran locally vs CI/fake Firebase.
 
 ## Repo map & `.agents/rules/` index
-- `index.html` · `today/` · `specifications/` · `lessons/` · `printables/` (`worksheets/`, `booklets/`) · `Flashcards/` · `quiz/` · `breadventure/` · `interactive/*` · `work/` · `guide/` · `admin/` · `js/` · `css/` · `firebase/` · `staging-review/` · `Elevenstudents/` (frozen archive) · `leaderboards/` · `play/` · `tools/` · `test.html`.
+- `index.html` · `today/` · `specifications/` · `lessons/` · `printables/` (`worksheets/`, `booklets/`) · `Flashcards/` · `quiz/` · `breadventure/` · `interactive/*` · `work/` · `guide/` · `admin/` · `js/` · `css/` · `firebase/` · `staging-review/` · `how-to-use/` · `research/` · `ai-use/` · `Elevenstudents/` (frozen archive) · `leaderboards/` · `play/` · `tools/` · `test.html`.
 - `research-and-design.md` — *(always_on)* pedagogy, Misconception→Hinge→Refutation, UI/print/game design & Staging Review scope.
 - `release.md` — merging `staging` → `main` (release chat only).
 - `questing.md` — Cakebread Questing engine, securing rules, Breadventure Land, script order, globals.
