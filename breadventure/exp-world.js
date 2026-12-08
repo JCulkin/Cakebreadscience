@@ -195,7 +195,7 @@ const BL_EXP = (() => {
   const POIS = [
     { ly: 'place', c: 29, r: 29, ic: '🏠', name: 'The Cakelab (Live Start)', desc: 'Untouched live Act 1 base on Cakeland Island.' },
     { ly: 'place', c: 29, r: 18, ic: '🏛️', name: 'Lab City · Mall & 4 Chapter Houses', desc: 'Central hub! Till & Bell\'s Mall, 4 Faction Chapter Houses, Weekly Noticeboard & Cobblestone Leak.' },
-    { ly: 'place', c: 26, r: 19, ic: '🕳️', name: 'Buried First Lab Hatch (Act 3 Finale)', desc: 'Beneath Lab City Fountain — M.A.R.V.-42, Half-Finished Lab Reports, Unattended Bunsens & Runaway Plasmids!' },
+    { ly: 'place', c: 26, r: 19, ic: '🕳️', firstlab: true, name: 'Buried First Lab Hatch (Act 3 Finale)', desc: 'Beneath Lab City Fountain — M.A.R.V.-42, Half-Finished Lab Reports, Unattended Bunsens & Runaway Plasmids!' },
     { ly: 'place', c: 32, r: 19, ic: '🕊️', name: 'Barnaby\'s Perch & Lost-and-Found', desc: 'Pigeon Post fast-travel hub + daily lucky-dip Lost & Found micro-shop.' },
     { ly: 'place', c: 21, r: 12, ic: '🌿', name: 'The Equilibrium Valley (Rivendell)', desc: 'Hidden waterfall sanctuary on the Glacial River — glowing footbridges, First-Lab waterwheel & full-heal spring!' },
     { ly: 'place', c: 19, r: 17, ic: '🍄', name: 'The Compost Guildhall', desc: 'Granny Mycelia & Bramble\'s toadstool greenhouse HQ.' },
@@ -215,16 +215,16 @@ const BL_EXP = (() => {
     { ly: 'gate', c: 46, r: 21, ic: '💎', dun: 'faultline', name: 'Pathway Dungeon: Fault-Line Passage', desc: 'Crystal cave linking Clockfields ↔ Prism Peaks under Granite Ridge.' },
     { ly: 'gate', c: 47, r: 32, ic: '📯', name: 'Pathway Dungeon: First-Lab Pneumatic Tube', desc: '1,000-year-old brass delivery pipe linking Alkali Flats ↔ Echo Canyons.' },
     // Zone Bosses
-    { ly: 'boss', c: 15, r: 15, ic: '⚡', name: 'BOSS: The Misplaced Mitochondrion', desc: 'Deep Fungal Woods (Bio) — aggressively respiring fallen logs & sandwiches into ATP.' },
-    { ly: 'boss', c: 9, r: 17, ic: '🌱', name: 'BOSS: The Sunken Stoma', desc: 'Old Mini Greenhouse (Bio) — inhales CO₂ and blasts high-pressure O₂ gusts.' },
-    { ly: 'boss', c: 12, r: 31, ic: '🐦', name: 'BOSS: Sir Fluffington IV', desc: 'Osmosis Fjord (Bio) — sheep-sized over-bred prize pigeon attacking with immense dignity.' },
-    { ly: 'boss', c: 25, r: 4, ic: '⏱️', name: 'BOSS: The 90-Minute Invigilator', desc: 'The Syllabus — giant walking exam timer docking marks for not showing working.' },
-    { ly: 'boss', c: 44, r: 18, ic: '🕰️', name: 'BOSS: The Late Mayor', desc: 'Clockfields (Phys) — attacks speed up & slow down with wave frequency.' },
-    { ly: 'boss', c: 55, r: 17, ic: '🧭', name: 'BOSS: The North-Pole Monolith', desc: 'Magnetic Badlands (Phys) — wildly spinning brass compass monolith.' },
-    { ly: 'boss', c: 44, r: 25, ic: '💠', name: 'BOSS: The Pentahydrate', desc: 'Copper Sulphate Shallows (Chem) — blue titan in rain, white anhydrous powder when dry.' },
-    { ly: 'boss', c: 55, r: 23, ic: '♾️', name: 'BOSS: Perpetual-Motion Golem', desc: 'Prism Peaks (Phys) — claims 110% efficiency until you expose wasted thermal heat.' },
-    { ly: 'boss', c: 44, r: 31, ic: '☣️', name: 'BOSS: The Halide Bullies (Cl & Br)', desc: 'The Alkali Flats (Chem) — Group 7 displacement thugs.' },
-    { ly: 'boss', c: 49, r: 30, ic: '🔊', name: 'BOSS: The Infinite Reverb', desc: 'Echo Canyons (Phys) — eerie stone mouth echoing your own attacks 1 turn later.' },
+    { ly: 'boss', c: 15, r: 15, ic: '⚡', boss: 'mito', name: 'BOSS: The Misplaced Mitochondrion', desc: 'Deep Fungal Woods (Bio) — aggressively respiring fallen logs & sandwiches into ATP.' },
+    { ly: 'boss', c: 9, r: 17, ic: '🌱', boss: 'stoma', name: 'BOSS: The Sunken Stoma', desc: 'Old Mini Greenhouse (Bio) — inhales CO₂ and blasts high-pressure O₂ gusts.' },
+    { ly: 'boss', c: 12, r: 31, ic: '🐦', boss: 'fluffington', name: 'BOSS: Sir Fluffington IV', desc: 'Osmosis Fjord (Bio) — sheep-sized over-bred prize pigeon attacking with immense dignity.' },
+    { ly: 'boss', c: 25, r: 4, ic: '⏱️', boss: 'timer90', name: 'BOSS: The 90-Minute Invigilator', desc: 'The Syllabus — giant walking exam timer docking marks for not showing working.' },
+    { ly: 'boss', c: 44, r: 18, ic: '🕰️', boss: 'mayor', name: 'BOSS: The Late Mayor', desc: 'Clockfields (Phys) — attacks speed up & slow down with wave frequency.' },
+    { ly: 'boss', c: 55, r: 17, ic: '🧭', boss: 'compass', name: 'BOSS: The North-Pole Monolith', desc: 'Magnetic Badlands (Phys) — wildly spinning brass compass monolith.' },
+    { ly: 'boss', c: 44, r: 25, ic: '💠', boss: 'pentahydrate', name: 'BOSS: The Pentahydrate', desc: 'Copper Sulphate Shallows (Chem) — blue titan in rain, white anhydrous powder when dry.' },
+    { ly: 'boss', c: 55, r: 23, ic: '♾️', boss: 'perpetual', name: 'BOSS: Perpetual-Motion Golem', desc: 'Prism Peaks (Phys) — claims 110% efficiency until you expose wasted thermal heat.' },
+    { ly: 'boss', c: 44, r: 31, ic: '☣️', boss: 'halides', name: 'BOSS: The Halide Bullies (Cl & Br)', desc: 'The Alkali Flats (Chem) — Group 7 displacement thugs.' },
+    { ly: 'boss', c: 49, r: 30, ic: '🔊', boss: 'reverb', name: 'BOSS: The Infinite Reverb', desc: 'Echo Canyons (Phys) — eerie stone mouth echoing your own attacks 1 turn later.' },
     // Events & Treasure Coves
     { ly: 'event', c: 26, r: 22, ic: '❓', odd: 'bench', name: 'Oddity: Suspiciously Warm Bench', desc: 'High specific heat capacity; still warm from last Tuesday. Sit for +2 Mana!' },
     { ly: 'event', c: 31, r: 16, ic: '❓', odd: 'coatrack', name: 'Oddity: Unclaimed Lab Coat Rack', desc: 'Rummage 1,000-year-old pockets for stray Pencil Case charms or lore notes.' },
@@ -263,9 +263,10 @@ const BL_EXP = (() => {
         <div style="padding:8px 12px;background:#1d1b29;border-bottom:2px solid #312e44;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
           <div><b style="font:900 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15">Act 2+ Expanded Continent (60×38)</b> <span style="font-size:12.5px;color:#cbd5e1;margin-left:6px">${wx.icon} <b>${wx.name}</b> · ${wx.effect}</span></div>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
-            <button type="button" class="btn" id="expHubBtn" style="padding:4px 9px;font-size:12.5px;background:#dcfce7;color:#14532d">🏛 Lab City Hub (Guilds · Mall · Lunchbox)</button>
-            <button type="button" class="btn" id="expNotesBtn" style="padding:4px 9px;font-size:12.5px;background:#ede9fe;color:#4c1d95">📜 Sticky Notes</button>
-            <button type="button" class="btn" id="expNoticeBtn" style="padding:4px 9px;font-size:12.5px;background:#fde047;color:#111">📋 Weekly Noticeboard (${board.week})</button>
+            <button type="button" class="btn" id="expHubBtn" style="padding:4px 9px;font-size:12.5px;background:#dcfce7;color:#14532d">🏛 Lab City Hub</button>
+            <button type="button" class="btn" id="expChainsBtn" style="padding:4px 9px;font-size:12.5px;background:#ede9fe;color:#4c1d95">⛓️ Chains &amp; 14 Notes</button>
+            <button type="button" class="btn" id="expLabBtn" style="padding:4px 9px;font-size:12.5px;background:#fee2e2;color:#7f1d1d">🕳️ Act 3: First Lab</button>
+            <button type="button" class="btn" id="expNoticeBtn" style="padding:4px 9px;font-size:12.5px;background:#fde047;color:#111">📋 Noticeboard (${board.week})</button>
             ${opts.onBack ? '<button type="button" class="btn" id="expBackBtn" style="padding:4px 9px;font-size:12.5px">← Back to Live Cakeland Island</button>' : ''}
           </div>
         </div>
@@ -366,10 +367,14 @@ const BL_EXP = (() => {
       svg.querySelectorAll('[data-poi]').forEach(el => el.onclick = () => {
         const p = POIS[+el.dataset.poi]; if (!p) return;
         info.innerHTML = `<b>${p.ic} ${p.name}</b> — ${p.desc} <span style="color:#6b7280">(${p.c},${p.r})</span>`;
-        if (typeof BL_DUN !== 'undefined' && hubPanel) {
-          if (p.dun) BL_DUN.openDungeon(p.dun, hubPanel, () => draw());
-          else if (p.shop) BL_DUN.openShop(p.shop, hubPanel);
-          else if (p.odd) BL_DUN.openOddity(p.odd, hubPanel);
+        if (hubPanel) {
+          if (p.firstlab && typeof BL_END !== 'undefined') BL_END.openFirstLab(hubPanel, draw);
+          else if (p.boss && typeof BL_END !== 'undefined') BL_END.openBoss(p.boss, hubPanel, draw);
+          else if (typeof BL_DUN !== 'undefined') {
+            if (p.dun) BL_DUN.openDungeon(p.dun, hubPanel, () => draw());
+            else if (p.shop) BL_DUN.openShop(p.shop, hubPanel);
+            else if (p.odd) BL_DUN.openOddity(p.odd, hubPanel);
+          }
         }
       });
       svg.querySelectorAll('[data-gate]').forEach(el => el.onclick = () => {
@@ -430,9 +435,13 @@ const BL_EXP = (() => {
         if (!hubPanel.hidden) BL_SYS.renderHub(hubPanel, 'guilds', draw, jumpZone);
       };
     }
-    const notesBtn = containerEl.querySelector('#expNotesBtn');
-    if (notesBtn && hubPanel && typeof BL_DUN !== 'undefined') {
-      notesBtn.onclick = () => BL_DUN.openNotes(hubPanel);
+    const chainsBtn = containerEl.querySelector('#expChainsBtn');
+    if (chainsBtn && hubPanel && typeof BL_END !== 'undefined') {
+      chainsBtn.onclick = () => BL_END.openChains(hubPanel, draw);
+    }
+    const labBtn = containerEl.querySelector('#expLabBtn');
+    if (labBtn && hubPanel && typeof BL_END !== 'undefined') {
+      labBtn.onclick = () => BL_END.openFirstLab(hubPanel, draw);
     }
     containerEl.querySelector('#expNoticeBtn').onclick = () => {
       info.innerHTML = `<b>📋 Weekly Noticeboard (${board.week} · Zero-Admin Auto-Rotation):</b> ` +
