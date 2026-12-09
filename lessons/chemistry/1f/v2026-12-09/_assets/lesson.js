@@ -103,11 +103,12 @@ L.comps['lab-embed'] = el => {
     try {
       const doc = ifr.contentDocument; if (!doc || !doc.head) return;
       const st = doc.createElement('style');
+      const allowScroll = el.dataset.scroll === '1';
       st.textContent = `
-        header, .stripes, main > h1, main > .lede, main > .spec-row, .q-card, #cbs-home-link { display: none !important; }
-        html, body { background: transparent !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; height: 100% !important; }
+        header:not(.hud-top), .stripes, main > h1, main > .lede, main > .spec, main > .spec-row, .q-card, #cbs-home-link, .cbs-home-bar, .cbs-home-float { display: none !important; }
+        html, body { margin: 0 !important; padding: 0 !important; overflow-x: hidden !important; overflow-y: ${allowScroll ? 'auto' : 'hidden'} !important; height: 100% !important; }
         ${zoom !== 1 ? `body { zoom: ${zoom}; }` : ''}
-        main.wrap { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; height: 100% !important; display: flex !important; flex-direction: column !important; }
+        main.wrap { max-width: 100% !important; width: 100% !important; padding: ${allowScroll ? '16px 28px 36px' : '0'} !important; margin: 0 !important; height: ${allowScroll ? 'auto' : '100%'} !important; ${allowScroll ? '' : 'display: flex !important; flex-direction: column !important;'} }
       `;
       doc.head.appendChild(st);
       setTimeout(() => { try { ifr.contentWindow.dispatchEvent(new Event('resize')); } catch(e){} }, 60);
