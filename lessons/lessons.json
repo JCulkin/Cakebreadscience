@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "subjects": [
     {
       "id": "biology",
@@ -92,21 +92,25 @@
               "code": "2e1",
               "title": "Nutrition in plants",
               "spec": "2.18–2.23",
-              "status": "draft",
+              "status": "checked",
               "studentStatus": "draft",
               "split": true,
               "draftUpdated": "2026-12-08",
-              "reviewRound": 2
+              "versions": [
+                "2026-12-09"
+              ]
             },
             {
               "code": "2e2",
               "title": "Nutrition in humans",
               "spec": "2.24–2.32",
-              "status": "draft",
+              "status": "checked",
               "studentStatus": "draft",
               "split": true,
               "draftUpdated": "2026-12-08",
-              "reviewRound": 2
+              "versions": [
+                "2026-12-09"
+              ]
             },
             {
               "code": "2f",
