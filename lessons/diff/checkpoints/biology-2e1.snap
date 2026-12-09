@@ -326,9 +326,9 @@
     </div>
   </section>
 
-  <!-- S5: STRUCTURE OF A LEAF — ANIMATED LAYER-BY-LAYER BUILD-UP (B2.21) -->
+  <!-- S5: LEAF STRUCTURE — ANIMATED LAYER-BY-LAYER BUILD-UP -->
   <section class="ps" data-nomatch>
-    <h2>Structure of a <span class="em">leaf</span> (<span class="nt">2.21</span>)</h2>
+    <h2><span class="em">Leaf</span> structure</h2>
     <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
       <svg viewBox="0 0 1500 680" style="width:100%;height:100%;display:block" role="img" aria-label="Animated step-by-step cross-section of a dicot leaf building from waxy cuticle and upper epidermis, to palisade mesophyll, to spongy mesophyll and vascular bundle, to lower epidermis with guard cells and stoma" font-family="Barlow,Arial,sans-serif">
         <!-- STEP 0: Sunlight + Waxy cuticle + Upper epidermis -->
@@ -447,62 +447,61 @@
     </div>
   </section>
 
-  <!-- S6: 3D BOTANICAL CUTAWAY + CHLOROPLAST KEY & STEPPED LABELS (B2.21) -->
+  <!-- S6: LEAF STRUCTURE — 3D BOTANICAL CUTAWAY + CHLOROPLAST KEY & STEPPED LABELS -->
   <section class="ps" data-nomatch>
-    <h2>Inside a <span class="em">leaf</span> (3D cutaway)</h2>
+    <h2><span class="em">Leaf</span> structure</h2>
     <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
       <svg viewBox="0 0 1500 660" style="width:100%;height:100%;display:block" role="img" aria-label="3D botanical cutaway of a dicot leaf with a chloroplast key and stepped IGCSE labels for waxy cuticle, upper epidermis, palisade mesophyll, spongy mesophyll, air spaces, xylem, phloem, lower epidermis and guard cells with stoma" font-family="Barlow,Arial,sans-serif">
         <image href="img/nu-leaf-cutaway.webp" x="190" y="10" width="1120" height="630" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:multiply"/>
 
         <!-- Chloroplast KEY on the right side (always visible) -->
         <g>
-          <rect x="1150" y="96" width="328" height="122" rx="16" fill="#fff" stroke="#15803d" stroke-width="4"/>
-          <text x="1174" y="132" font-size="23" font-weight="900" fill="#15803d" letter-spacing="1">KEY</text>
-          <ellipse cx="1196" cy="176" rx="16" ry="10" fill="#2e7d32" stroke="#14532d" stroke-width="2.5" transform="rotate(-18 1196 176)"/>
-          <text x="1228" y="172" font-size="27" font-weight="900" fill="#111">Chloroplast</text>
-          <text x="1228" y="200" font-size="21" font-weight="700" fill="#475569">(absorbs light energy)</text>
+          <rect x="1150" y="92" width="328" height="122" rx="16" fill="#fff" stroke="#15803d" stroke-width="4"/>
+          <text x="1174" y="128" font-size="23" font-weight="900" fill="#15803d" letter-spacing="1">KEY</text>
+          <ellipse cx="1196" cy="172" rx="16" ry="10" fill="#2e7d32" stroke="#14532d" stroke-width="2.5" transform="rotate(-18 1196 172)"/>
+          <text x="1228" y="168" font-size="27" font-weight="900" fill="#111">Chloroplast</text>
+          <text x="1228" y="196" font-size="21" font-weight="700" fill="#475569">(absorbs light energy)</text>
         </g>
 
-        <!-- Step 1: Waxy cuticle & Upper epidermis (exact cell indicators) -->
+        <!-- Step 1: Waxy cuticle & Upper epidermis -->
         <g data-s="1" font-size="28" font-weight="900">
-          <line x1="335" y1="168" x2="455" y2="168" stroke="#a16207" stroke-width="3.5"/><circle cx="455" cy="168" r="6" fill="#a16207"/>
-          <text x="325" y="177" text-anchor="end" fill="#a16207">Waxy cuticle</text>
+          <line x1="335" y1="162" x2="444" y2="162" stroke="#a16207" stroke-width="3.5"/><circle cx="444" cy="162" r="6" fill="#a16207"/>
+          <text x="325" y="171" text-anchor="end" fill="#a16207">Waxy cuticle</text>
 
-          <line x1="335" y1="210" x2="465" y2="210" stroke="#111" stroke-width="3.5"/><circle cx="465" cy="210" r="6" fill="#111"/>
-          <text x="325" y="219" text-anchor="end" fill="#111">Upper epidermis</text>
+          <line x1="335" y1="202" x2="444" y2="196" stroke="#111" stroke-width="3.5"/><circle cx="444" cy="196" r="6" fill="#111"/>
+          <text x="325" y="211" text-anchor="end" fill="#111">Upper epidermis</text>
         </g>
 
-        <!-- Step 2: Palisade mesophyll (vertical layer bracket spanning the whole palisade column) -->
+        <!-- Step 2: Palisade mesophyll (uniform straight line + dot like every other label) -->
         <g data-s="2" font-size="28" font-weight="900">
-          <path d="M432,232 H418 V324 H432" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
-          <line x1="335" y1="278" x2="418" y2="278" stroke="#15803d" stroke-width="3.5"/>
-          <text x="325" y="274" text-anchor="end" fill="#15803d">Palisade mesophyll</text>
-          <text x="325" y="304" text-anchor="end" font-size="23" font-weight="700" fill="#475569">(packed with chloroplasts)</text>
+          <line x1="335" y1="274" x2="482" y2="274" stroke="#15803d" stroke-width="3.5"/><circle cx="482" cy="274" r="6" fill="#15803d"/>
+          <text x="325" y="270" text-anchor="end" fill="#15803d">Palisade mesophyll</text>
+          <text x="325" y="300" text-anchor="end" font-size="23" font-weight="700" fill="#475569">(packed with chloroplasts)</text>
         </g>
 
-        <!-- Step 3: Spongy mesophyll + Air spaces (pointing straight into the open white cavity) + Xylem & Phloem -->
+        <!-- Step 3: Spongy mesophyll + Air spaces (centred in the open gap) + Xylem & Phloem -->
         <g data-s="3" font-size="28" font-weight="900">
-          <line x1="335" y1="382" x2="472" y2="382" stroke="#15803d" stroke-width="3.5"/><circle cx="472" cy="382" r="6" fill="#15803d"/>
-          <text x="325" y="391" text-anchor="end" fill="#111">Spongy mesophyll</text>
+          <line x1="335" y1="354" x2="442" y2="354" stroke="#15803d" stroke-width="3.5"/><circle cx="442" cy="354" r="6" fill="#15803d"/>
+          <text x="325" y="363" text-anchor="end" fill="#111">Spongy mesophyll</text>
 
-          <line x1="335" y1="436" x2="622" y2="458" stroke="#334155" stroke-width="3.5" stroke-dasharray="7 5"/><circle cx="622" cy="458" r="6.5" fill="#334155"/>
-          <text x="325" y="445" text-anchor="end" fill="#334155">Air spaces</text>
+          <line x1="335" y1="414" x2="472" y2="414" stroke="#334155" stroke-width="3.5" stroke-dasharray="7 5"/><circle cx="472" cy="414" r="6.5" fill="#334155"/>
+          <text x="325" y="423" text-anchor="end" fill="#334155">Air spaces</text>
 
-          <line x1="922" y1="348" x2="1150" y2="338" stroke="#1d4ed8" stroke-width="3.5"/><circle cx="922" cy="348" r="6" fill="#1d4ed8"/>
-          <text x="1160" y="347" fill="#1d4ed8">Xylem (water in)</text>
+          <line x1="998" y1="334" x2="1150" y2="334" stroke="#1d4ed8" stroke-width="3.5"/><circle cx="998" cy="334" r="6" fill="#1d4ed8"/>
+          <text x="1160" y="343" fill="#1d4ed8">Xylem (water in)</text>
 
-          <line x1="922" y1="406" x2="1150" y2="416" stroke="#b45309" stroke-width="3.5"/><circle cx="922" cy="406" r="6" fill="#b45309"/>
-          <text x="1160" y="425" fill="#b45309">Phloem (sucrose out)</text>
+          <line x1="1008" y1="376" x2="1150" y2="414" stroke="#b45309" stroke-width="3.5"/><circle cx="1008" cy="376" r="6" fill="#b45309"/>
+          <text x="1160" y="423" fill="#b45309">Phloem (sucrose out)</text>
         </g>
 
         <!-- Step 4: Lower epidermis + Guard cells & stoma -->
         <g data-s="4" font-size="28" font-weight="900">
-          <line x1="335" y1="496" x2="472" y2="476" stroke="#111" stroke-width="3.5"/><circle cx="472" cy="476" r="6" fill="#111"/>
-          <text x="325" y="505" text-anchor="end" fill="#111">Lower epidermis</text>
+          <line x1="335" y1="478" x2="444" y2="474" stroke="#111" stroke-width="3.5"/><circle cx="444" cy="474" r="6" fill="#111"/>
+          <text x="325" y="487" text-anchor="end" fill="#111">Lower epidermis</text>
 
-          <line x1="616" y1="518" x2="1150" y2="538" stroke="#15803d" stroke-width="3.5"/><circle cx="616" cy="518" r="6" fill="#15803d"/>
-          <text x="1160" y="534" fill="#15803d">Guard cells &amp; stoma</text>
-          <text x="1160" y="564" font-size="23" font-weight="700" fill="#475569">(gas exchange pore)</text>
+          <line x1="612" y1="506" x2="1150" y2="536" stroke="#15803d" stroke-width="3.5"/><circle cx="612" cy="506" r="6" fill="#15803d"/>
+          <text x="1160" y="532" fill="#15803d">Guard cells &amp; stoma</text>
+          <text x="1160" y="562" font-size="23" font-weight="700" fill="#475569">(gas exchange pore)</text>
         </g>
       </svg>
     </div>
