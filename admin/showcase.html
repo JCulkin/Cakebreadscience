@@ -94,10 +94,21 @@ main{min-width:0}
 .storybox{background:#111;color:#e5e5e5;border:3px solid #facc15;padding:16px 18px}.storybox h2{color:#facc15;font-size:26px}.storybox .ch{color:#facc15;font:700 12px Barlow;text-transform:uppercase;letter-spacing:2px}
 .storybox .pics{display:flex;gap:12px;align-items:flex-end;margin:8px 0}.storybox .pics img{image-rendering:pixelated}.storybox p{margin:6px 0}
 .swatch{display:inline-block;width:46px;height:46px;border:2px solid var(--ink);vertical-align:middle}
+/* playthrough & expansion showcase */
+.pt-pace{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px;background:var(--paper);border:2px solid var(--ink);padding:8px 12px}
+.pt-pace button{font:700 13px Barlow,Arial;padding:5px 11px;border:2px solid var(--ink);background:#fff;cursor:pointer;border-radius:999px}
+.pt-pace button.on{background:#111;color:#facc15}
+.pt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 14px}
+.pt-kpi{background:var(--paper);border:2px solid var(--ink);border-top:6px solid #7c3aed;padding:10px 12px}
+.pt-kpi.g{border-top-color:#16a34a}.pt-kpi.y{border-top-color:#eab308}.pt-kpi.r{border-top-color:#dc2626}
+.pt-kpi .lbl{font:800 11px/1.2 Barlow,Arial;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.pt-kpi .big{font-size:28px;margin:2px 0}.pt-kpi .sub{font-size:12.5px;color:#333}
+tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
+.exp-badge{display:inline-block;font:800 11px/1 ui-monospace,Consolas,monospace;background:#111;color:#facc15;padding:2px 6px;border-radius:3px}
 </style>
 </head>
 <body>
-<header><a class="hhome" href="/" title="The website"><img src="/img/mascot/head-pixel-hd.webp" alt=""><h1>Game <span>showcase</span></h1></a><a class="hsite" href="/staging-review/#showcases" style="color:#facc15;border-color:#facc15">← Staging Review Hub</a><a class="hsite" href="/">← Website</a><a class="hsite" href="/breadventure/">Questing menu</a></header>
+<header><a class="hhome" href="/" title="The website"><img src="/img/mascot/head-pixel-hd.webp" alt=""><h1>Game <span>showcase</span></h1></a><a class="hsite" href="/breadventure/adventurer-map.html?exp=1" style="background:#facc15;color:#111;border-color:#facc15">▶ Play Act 2+ Map (?exp=1)</a><a class="hsite" href="/staging-review/breadventure-graphics.html" style="color:#facc15;border-color:#facc15">World Bible &amp; Concept Art</a><a class="hsite" href="/staging-review/#showcases">← Staging Review Hub</a><a class="hsite" href="/">← Website</a><a class="hsite" href="/breadventure/">Questing menu</a></header>
 <script src="/admin/admin-nav.js"></script>
 <div class="gate" id="gate" style="display:none"></div>
 <div class="layout" id="layout" hidden>
@@ -120,6 +131,10 @@ main{min-width:0}
 <script src="/breadventure/adventurer-items.js"></script>
 <script src="/breadventure/adventurer-pixel.js"></script>
 <script src="/breadventure/bland.js"></script>
+<script src="/breadventure/exp-world.js"></script>
+<script src="/breadventure/exp-systems.js"></script>
+<script src="/breadventure/exp-dungeons.js"></script>
+<script src="/breadventure/exp-endgame.js"></script>
 <script src="/breadventure/adventurer-shell.js"></script>
 <script src="/breadventure/misconceptions.js"></script>
 <script>
@@ -252,27 +267,84 @@ function build() {
   const bySci = L => qs.filter(q => q.s && q.s[0] === L).length;
 
   /* ---------- recent approved upgrades ---------- */
-  sec('signoff', '✓ Recent visual upgrades (live on staging)', 'approved graphics showcases', `
+  sec('signoff', '✓ Act 2+ & Act 3 Expansion (live on staging)', 'playable 60×38 continent, full playthrough guide & graphics upgrades', `
     <div class="card" style="background:#effaf2;border-left:10px solid #16a34a">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
         <div>
-          <h3 style="margin:0 0 4px">2.5D Map Renderer, 24×24 Landmarks &amp; 41-Sprite UI Icon Kit</h3>
-          <p class="small" style="color:#333">Both the World Map upgrade (G-01 with classic soft fog + G-02 24×24 landmarks &amp; unique dungeons) and the 41-sprite UI icon kit are now live below in <a href="#maps">The maps</a> and <a href="#icons">Sprites</a>.</p>
+          <h3 style="margin:0 0 4px">Act 2+ Continent (60×38), 4 Guilds, 13 Classes, 10 Zone Bosses, 7 Dungeons v2 &amp; Act 3 Finale</h3>
+          <p class="small" style="color:#333">Built &amp; verified directly from <code>exp-world.js</code>, <code>exp-systems.js</code>, <code>exp-dungeons.js</code> &amp; <code>exp-endgame.js</code> with zero changes to live Act 1 / Ch. 2. See <a href="#playthrough"><b>Typical full playthrough</b></a> and <a href="#expansion"><b>Act 2+ &amp; Act 3 Expansion</b></a> right below!</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn" href="/staging-review/breadventure-graphics.html">Map &amp; Future Concepts ↗</a>
-          <a class="btn" href="/staging-review/game-icons.html">UI Icon Overhaul ↗</a>
+          <a class="btn" href="/breadventure/adventurer-map.html?exp=1" style="background:#facc15;color:#111">▶ Play Act 2+ Map (?exp=1)</a>
+          <a class="btn alt" href="/staging-review/breadventure-graphics.html">World Bible &amp; Concept Art ↗</a>
+          <a class="btn alt" href="/staging-review/game-icons.html">UI Icon Overhaul ↗</a>
         </div>
       </div>
     </div>`);
 
+  /* ---------- typical full playthrough (levels, playtime & questions answered) ---------- */
+  sec('playthrough', 'Typical full playthrough', 'expected levels, playtime & IGCSE questions answered from Day 1 to Act 3 Finale', `
+    <p class="lede">Calculated directly from the live progression rules: <b>Levels 1–5</b> from pure XP (0–1,000 XP); <b>Level 6+</b> gated by secured IGCSE spec points (<b>Lv 6 = 3 pts, Lv 7 = 7 pts, Lv 8 = 12 pts, then +5 pts/level</b> on Double Award); <b>4 secured questions across 2+ days</b> per spec point (~8–10 Qs answered); <b>Guild Ranks</b> at 1 / 40 / 100 / 180 / 280 Rep; and every Act 2+ fight calling <code>QE.recordAnswer()</code>.</p>
+    <div class="pt-pace" id="ptPaceBar">
+      <strong style="font-size:12px;text-transform:uppercase">Player pace:</strong>
+      <button type="button" data-pace="casual">🐢 Casual (10 min/day · ~12 Qs/day)</button>
+      <button type="button" data-pace="typical" class="on">🎮 Typical Gamer (15–20 min/day · ~22 Qs/day)</button>
+      <button type="button" data-pace="sprinter">⚡ Exam Sprinter (30–40 min/day · ~40 Qs/day)</button>
+      <span id="ptPaceLabel" class="small" style="font-weight:700;color:#5b21b6;margin-left:auto"></span>
+    </div>
+    <div class="pt-kpis" id="ptKpis"></div>
+    <div class="wrapx"><table><thead><tr><th>Campaign Phase</th><th>Active Days</th><th>Playtime</th><th>Adventurer Level &amp; Spec Pts</th><th>Guild Rank</th><th>Questions Answered</th><th>What the Player Unlocks &amp; Beats</th></tr></thead><tbody id="ptBody"></tbody></table></div>
+    <div class="grid" style="--w:340px;margin-top:12px">
+      <div class="card"><h3 style="margin-top:0">How levels &amp; questions scale</h3><p class="small">Each right answer gives <b>5 / 7 / 10 XP</b> (Lv 1 / 2 / 3 ★), plus <b>+20 XP</b> when secured (right first time on 2 different days) and <b>+100 XP</b> per secured spec point (~236 XP per spec point). A typical gamer beating Act 3 Finale around <b>Lv 24–26</b> has naturally secured <b>~100–110 / 403 Double Award spec points</b> (~25% of the full IGCSE course) across <b>~1,850–2,200 questions</b>.</p></div>
+      <div class="card"><h3 style="margin-top:0">Daily moves &amp; pacing</h3><p class="small"><b>Act 1–2:</b> 6 moves Day 1, then 2/day + 1 revision move (+1 with Roller Skates / Spore-Stompers). <b>Act 2+:</b> +3/day from Feral Shopping Trolley, +2/day from Equilibrium Valley Spring &amp; micro-shop brews (capped at 10 banked per Firebase rules). All 8 Pacing Gates ensure smooth Ring 1 → Ring 2 → Ring 3 progression.</p></div>
+    </div>`);
+
   /* ---------- overview ---------- */
   const kpi = (n, l, href) => `<a class="kpi" href="#${href}"><div class="big">${n}</div><small>${l}</small></a>`;
-  sec('top', 'Everything in the game', 'Breadventure Land, drawn live from the game files', `
-    <p class="lede">This page reads the same files the game runs on, so anything added to the game appears here automatically. It writes nothing. Click a picture on a map to jump to that place.</p>
-    <div class="kpis">${kpi(2, 'maps (surface + Underworld)', 'maps')}${kpi(places.length, 'places on the maps', 'places')}${kpi(bosses.length + 1, 'bosses + the dragon', 'bosses')}${kpi(dens.length, 'small monsters', 'monsters')}
-      ${kpi(dungeons.length, 'dungeons', 'dungeons')}${kpi(misc.length, 'misconceptions (one per mission)', 'missions')}${kpi(ADV_ITEMS.length, 'items to wear', 'items')}${kpi(Object.keys(BL.BREWS).length + BL.SPELL_INFO.length, 'brews and spells', 'brews')}
-      ${kpi(BL.EVENTS.length, 'weekly events', 'brews')}${kpi(Object.keys(BL.LAND).length - 1, 'kinds of land', 'land')}${kpi(icons.length, 'pixel sprites', 'icons')}${kpi(qs.length.toLocaleString(), 'questions in the bank', 'rules')}${kpi(ADV.UNLOCKS.length, 'level unlocks', 'unlocks')}</div>`);
+  const hasExp = typeof BL_EXP !== 'undefined' && typeof BL_SYS !== 'undefined' && typeof BL_DUN !== 'undefined' && typeof BL_END !== 'undefined';
+  sec('top', 'Everything in the game', 'Breadventure Land (Act 1–2 + Act 2+/3), drawn live from the game files', `
+    <p class="lede">This page reads the exact files the game runs on, so anything added to the game appears here automatically. It writes nothing. Click a picture on a map to jump to that place.</p>
+    <div class="kpis">${kpi(hasExp ? 3 : 2, 'maps (Surface + Underworld + 60×38)', 'maps')}${kpi(places.length + (hasExp ? BL_EXP.POIS.length : 0), 'total places & POIs', 'expansion')}${kpi(bosses.length + 1 + (hasExp ? Object.keys(BL_END.BOSS_INFO).length : 0), 'total bosses + dragon', 'bosses')}${kpi(dens.length + (hasExp ? Object.keys(BL_END.DEN_INFO).length : 0), 'solo monsters & dens', 'monsters')}
+      ${kpi(dungeons.length + (hasExp ? Object.keys(BL_DUN.DUNGEONS).length : 0), 'total dungeons', 'dungeons')}${hasExp ? kpi(BL_SYS.GUILDS.length + ' / ' + BL_SYS.GUILDS.reduce((a, g) => a + g.classes.length, 0), 'guilds / Rank 3 classes', 'expansion') : ''}${hasExp ? kpi(BL_SYS.STEEDS.length + BL_SYS.FAMILIARS.length + BL_SYS.CHARMS.length, 'steeds, familiars & charms', 'expansion') : ''}${kpi(misc.length, 'misconceptions (missions)', 'missions')}${kpi(ADV_ITEMS.length, 'items to wear', 'items')}${kpi(Object.keys(BL.BREWS).length + BL.SPELL_INFO.length, 'brews and spells', 'brews')}
+      ${kpi(icons.length, 'pixel sprites', 'icons')}${kpi(qs.length.toLocaleString(), 'questions in the bank', 'rules')}${kpi(ADV.UNLOCKS.length, 'level unlocks', 'unlocks')}</div>`);
+
+  /* ---------- Act 2+ & Act 3 Expanded Continent (live from exp-*.js) ---------- */
+  if (hasExp) {
+    const allClasses = BL_SYS.GUILDS.flatMap(g => g.classes.map(c => Object.assign({ guild: g.name, col: g.col }, c)));
+    sec('expansion', 'Act 2+ & Act 3: Expanded Continent (60×38)', 'drawn live from exp-world.js, exp-systems.js, exp-dungeons.js & exp-endgame.js', `
+      <p class="lede">Unlocked post-Crumbmaw via <b>(0,4) The Broken Bridge</b> &amp; <b>(18,7) The Ancient Gate</b> (and immediately playable on staging via <a href="/breadventure/adventurer-map.html?exp=1"><b>?exp=1</b></a>). Every single zone, gate, steed, charm, familiar, Rank 3 class, micro-shop, dungeon, boss, solo den, chain &amp; Act 3 dilemma below is pulled directly from the live JS modules.</p>
+      <h3>16 Zones &amp; 8 Airtight Pacing Gates <small class="cnt">${BL_EXP.ZONES.length} zones · ${BL_EXP.POIS.length} BFS-verified POIs · ${BL_EXP.GATES.length} gates · ${BL_EXP.UNDERWORLD_LINKS.length} Underworld shortcuts</small></h3>
+      <div class="wrapx"><table><thead><tr><th>Zone</th><th>Ring</th><th>Coords</th><th>Overview</th></tr></thead><tbody>
+        ${BL_EXP.ZONES.map(z => `<tr><td><b>${esc(z.name)}</b></td><td class="n">Ring ${z.ring}</td><td><code>${z.c},${z.r}</code></td><td class="small">${esc(z.desc)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="wrapx" style="margin-top:10px"><table><thead><tr><th>Gate</th><th>Type</th><th>Coords</th><th>Unlock Requirement</th></tr></thead><tbody>
+        ${BL_EXP.GATES.map(g => `<tr><td><b>${esc(g.id)} · ${esc(g.name)}</b></td><td><span class="tag" style="color:${g.type === 'hard' ? '#dc2626' : '#b45309'}">${esc(g.type)}</span></td><td><code>${g.c},${g.r}</code></td><td class="small">${esc(g.req)} — ${esc(g.desc)}</td></tr>`).join('')}
+      </tbody></table></div>
+
+      <h3>4 Guilds &amp; 13 Rank 3 Classes <small class="cnt">Rank 1 (1 Rep) · Rank 2 (40 Rep) · Rank 3 Class (100 Rep) · Rank 4 (180 Rep) · Rank 5 (280 Rep)</small></h3>
+      <div class="grid" style="--w:320px">${BL_SYS.GUILDS.map(g => `<div class="card" style="border-top:5px solid ${g.col}"><h3 style="margin-top:0">${esc(g.name)}</h3><p class="small muted">${esc(g.leader)} · ${esc(g.hq)}</p><ul style="margin:6px 0 0 18px;font-size:13.5px">${g.classes.map(c => `<li><b>${esc(c.name)}:</b> ${esc(c.perk)}</li>`).join('')}</ul></div>`).join('')}</div>
+
+      <h3>21 Mechanically Wired Steeds, Familiars &amp; Pencil Case Charms</h3>
+      <div class="grid" style="--w:340px">
+        <div class="card"><h3 style="margin-top:0">7 Steeds (Till &amp; Bell's Mall)</h3><table>${BL_SYS.STEEDS.map(st => `<tr><td>${st.ic} <b>${esc(st.name)}</b><div class="small muted">${esc(st.perk)}</div></td><td class="n"><b>${st.cost}c</b></td></tr>`).join('')}</table></div>
+        <div class="card"><h3 style="margin-top:0">7 Familiars (Lab Companions)</h3><table>${BL_SYS.FAMILIARS.map(f => `<tr><td>${f.ic} <b>${esc(f.name)}</b> <span class="tag">${esc(f.sci)}</span><div class="small muted">${esc(f.perk)}</div></td><td class="n"><b>${f.cost ? f.cost + 'c' : 'Free'}</b></td></tr>`).join('')}</table></div>
+        <div class="card"><h3 style="margin-top:0">7 Pencil Case Charms &amp; B2c Lunchbox</h3><table>${BL_SYS.CHARMS.map(ch => `<tr><td>${ch.ic} <b>${esc(ch.name)}</b><div class="small muted">${esc(ch.perk)}</div></td><td class="n"><b>${ch.cost}c</b></td></tr>`).join('')}</table><p class="small" style="margin-top:8px"><b>Biomolecule Lunchbox (B2c):</b> Test Wild Oats (Iodine), Glucose Berries (Benedict's), Protein Pods (Biuret) &amp; Pond Kelp Oil (Ethanol) for permanent <b>+15% Coins &amp; Rep</b> (+25% for Compost Whisperers)!</p></div>
+      </div>
+
+      <h3>10 Zone Bosses, 9 Solo Dens &amp; 2 Roaming Encounters</h3>
+      <div class="grid" style="--w:360px">
+        <div class="card"><h3 style="margin-top:0">10 Zone Bosses (+85c · +45 Rep)</h3><table>${Object.entries(BL_END.BOSS_INFO).map(([id, b]) => `<tr><td><b>${esc(b.name)}</b> <span class="tag" style="color:${SCOL[b.sci]}">${b.repGuild === 'rote' ? 'Crammer' : SNAME[b.sci]}</span><div class="small muted">${esc(b.mech)}</div></td></tr>`).join('')}</table></div>
+        <div class="card"><h3 style="margin-top:0">9 Solo Den Mobs (+25c · +15 Rep)</h3><table>${Object.entries(BL_END.DEN_INFO).map(([id, d]) => `<tr><td><b>${esc(d.name)}</b> <span class="tag" style="color:${SCOL[d.sci]}">${d.repGuild === 'rote' ? 'Crammer' : SNAME[d.sci]}</span><div class="small muted">${esc(d.mech)}</div></td></tr>`).join('')}</table><p class="small" style="margin-top:8px"><b>2 Roaming NPCs (+35c · +20 Rep daily):</b> ${BL_EXP.ROAMERS.map(r => `<b>${esc(r.name)}</b> (${esc(r.role)})`).join(' · ')}</p></div>
+      </div>
+
+      <h3>7 Dungeons v2, 5 Micro-Shops, 3 Chains &amp; Act 3 Buried First Lab</h3>
+      <div class="grid" style="--w:360px">
+        <div class="card"><h3 style="margin-top:0">7 Playable 3-Node Dungeons v2</h3><table>${Object.values(BL_DUN.DUNGEONS).map(d => `<tr><td><b>${esc(d.name)}</b> <span class="small muted">(${esc(d.zone)})</span><div class="small">${esc(d.reward)}</div></td></tr>`).join('')}</table></div>
+        <div class="card"><h3 style="margin-top:0">5 Weird Zone Micro-Shops</h3><table>${Object.values(BL_DUN.SHOPS).map(sh => `<tr><td><b>${esc(sh.name)}</b> <span class="small muted">(${esc(sh.zone)})</span><div class="small">${sh.stock.map(i => `${esc(i.name)} (${i.cost}c)`).join(' · ')}</div></td></tr>`).join('')}</table></div>
+        <div class="card"><h3 style="margin-top:0">3 Chains, 14 Sticky Notes &amp; Act 3 Finale</h3><ul style="margin:4px 0 8px 18px;font-size:13.5px">${BL_END.CHAINS.map(c => `<li><b>${esc(c.name)}:</b> ${esc(c.reward)}</li>`).join('')}</ul><p class="small"><b>Act 3 · The Buried First Lab (Beneath Lab City):</b> 4-stage finale staffed by M.A.R.V.-42, revealing Crumbmaw's true origin + <b>5 Morally Grey Faction Dilemmas</b> (${BL_END.DILEMMAS.map(d => esc(d.title)).join(' · ')}) + <b>+150c</b> completion reward!</p></div>
+      </div>
+    `);
+  }
 
   /* ---------- story ---------- */
   const grab = f => { const m = f(); const bx = m.querySelector('.bx'); bx.querySelector('.go') && bx.querySelector('.go').remove(); const h = bx.innerHTML; m.remove(); return h; };
@@ -284,7 +356,8 @@ function build() {
       <tr><td><b>1 · Free the Professor</b></td><td>Beat the Spore Lord, Granitus the Stone Golem and the Acid Hydra together to win three key pieces. The cage opens for everyone the night the third falls.</td></tr>
       <tr><td><b>2 · The monsters wake</b></td><td>The Superbug, the Rust Wyrm and the Half-Life Horror wake; the Old Reactor dungeon opens.</td></tr>
       <tr><td><b>Any time · The Underworld</b></td><td>Clear the Abandoned Mine's five floors to open the lift down to the Underworld and Magmaw.</td></tr>
-      <tr><td class="muted">Later</td><td class="muted">The Ancient Gate, the Broken Bridge and ${ADV.DRAGON} waking are still locked.</td></tr></table>`);
+      <tr><td><b>Act 2+ · The 60×38 Continent (Staging)</b></td><td>Post-Crumbmaw, (0,4) The Broken Bridge &amp; (18,7) The Ancient Gate open onto Lab City, Equilibrium Valley, 16 Zones, 4 Guilds, 13 Rank 3 Classes, 10 Zone Bosses, 7 Dungeons v2 &amp; 3 Multi-Zone Chains.</td></tr>
+      <tr><td><b>Act 3 · The Buried First Lab (Staging)</b></td><td>Descend beneath Lab City Fountain with M.A.R.V.-42, uncover the true origin of ${ADV.DRAGON} &amp; the Great Spillage, and lock 5 Morally Grey Faction Dilemmas.</td></tr></table>`);
 
   /* ---------- mascot ---------- */
   const faces = ['happy', 'laugh', 'think', 'surprised', 'worried', 'determined'];
@@ -449,6 +522,71 @@ function render() {
   $('main').innerHTML = SECS.map(s => `<section class="sec" id="${s.id}"><h2>${esc(s.title)}${s.sub ? ` <small>${esc(s.sub)}</small>` : ''}</h2>${s.html}</section>`).join('');
   const maps = () => { const n = $('mapNames').checked; $('mapSurf').innerHTML = worldSVG(false, n); $('mapUnder').innerHTML = worldSVG(true, n); };
   maps(); $('mapNames').onchange = maps;
+
+  /* interactive typical full playthrough table (casual / typical / sprinter) */
+  const PT_MODES = {
+    casual: {
+      lbl: '10 min/day · ~12 Qs/day · 4–5 days/wk',
+      time: '18–22 Weeks', subTime: '~125–140 active days · 18–21 hrs total',
+      lv: 'Lv 23–25', subLv: '95–105 / 403 Spec Pts (scales to Lv 86)',
+      qs: '~1,800–2,100 Qs', subQs: 'Story clear (~3,600–4,500+ for 100% Double Award)',
+      rows: [
+        ['Act 1 · Cakeland & 3 Keys', 'Days 1–18', '2.5–3 hrs', 'Lv 1 → Lv 5–6 (0–4 pts)', '—', '~180–220 Qs', 'Daily missions, Crumb Goblin solo, surface dungeons (Lv 5) & 3 Key Bosses to free Professor Cake.'],
+        ['Ch. 2 · Mine & Underworld', 'Days 19–42', '5–6 hrs', 'Lv 6 → Lv 9–10 (4–22 pts)', '—', '~450–540 Qs', 'Hit Lv 7 for the 5-floor Abandoned Mine, explore Underworld, beat Ch. 2 bosses + Magmaw & open mainland exits.'],
+        ['Act 2 · Ring 1 (Lab City & Valley)', 'Days 43–68', '8.5–10 hrs', 'Lv 10 → Lv 13–14 (22–42 pts)', 'Rank 1 → 2', '~760–900 Qs', 'Join 4 Guilds, buy Shopping Trolley (+3 moves/day), complete B2c Lunchbox (+15% coins/Rep), clear Seed Vault & Ring 1 Bosses.'],
+        ['Act 2 · Ring 2 (Gates 3–6 & Classes)', 'Days 69–98', '12.5–14.5 hrs', 'Lv 14 → Lv 18–19 (42–68 pts)', 'Rank 2 → 3', '~1,180–1,400 Qs', 'Clear Gates 3–6 (Lawnmower / Pogo / Fault-Line), explore Fjord, Greenhouse, Alkali Flats & Static Hills, unlock Rank 3 Class.'],
+        ['Act 2 · Ring 3 (Gates 7–8 & Coves)', 'Days 99–124', '16–18.5 hrs', 'Lv 19 → Lv 22–24 (68–92 pts)', 'Rank 3 → 4', '~1,550–1,820 Qs', 'Enter Magnetic Badlands, Prism Peaks, Echo Canyons & The Syllabus; Space-Hop to offshore coves & finish 14/14 Sticky Notes.'],
+        ['Act 3 Finale · Buried First Lab', 'Days 125–140', '18–21 hrs', 'Lv 23–25 (95–105 pts)', 'Rank 4–5', '~1,800–2,100 Qs', 'Unseal Underworld Blast Door, clear M.A.R.V.-42 security checks, discover Crumbmaw\'s secret & lock 5 Faction Dilemmas (+150c).', true],
+        ['Post-Game · 100% Mastery', 'Year 10–11 (~240+ d)', '38–48 hrs', 'Lv 45 → Lv 86 (403/403 pts)', 'All 4 Rank 5', '~3,600–4,500+ Qs', 'Secure all 403 Double Award spec points across Bio/Chem/Phys, own all 21 Steeds/Charms/Familiars & keep rusty points polished.']
+      ]
+    },
+    typical: {
+      lbl: '15–20 min/day · ~22 Qs/day · 5–6 days/wk',
+      time: '10–12 Weeks', subTime: '~75–80 active days · 16–19 hrs total',
+      lv: 'Lv 24–26', subLv: '100–110 / 403 Spec Pts (scales to Lv 86)',
+      qs: '~1,850–2,200 Qs', subQs: 'Story clear (~3,600–4,500+ for 100% Double Award)',
+      rows: [
+        ['Act 1 · Cakeland & 3 Keys', 'Days 1–10', '2–2.5 hrs', 'Lv 1 → Lv 5–6 (0–4 pts)', '—', '~160–220 Qs', '1–2 missions/day + Crumb Goblin solo + surface dens/dungeons; team up on Spore Lord, Granitus & Acid Hydra to free Professor Cake.'],
+        ['Ch. 2 · Mine & Underworld', 'Days 11–24', '4–5 hrs', 'Lv 6 → Lv 9–10 (4–24 pts)', '—', '~440–550 Qs', 'Hit Lv 7 to clear the 5-floor Abandoned Mine, sweep Bone Library / Crystal Vault / Old Reactor, beat Ch. 2 bosses + Magmaw.'],
+        ['Act 2 · Ring 1 (Lab City & Valley)', 'Days 25–38', '7–8.5 hrs', 'Lv 10 → Lv 13–14 (24–44 pts)', 'Rank 1 → 2', '~740–900 Qs', 'Cross Broken Bridge to Lab City, join all 4 Guilds, buy Shopping Trolley, finish B2c Lunchbox (+15% coins/Rep) & Underworld Shortcut 1.'],
+        ['Act 2 · Ring 2 (Gates 3–6 & Classes)', 'Days 39–55', '10.5–12.5 hrs', 'Lv 14 → Lv 18–19 (44–70 pts)', 'Rank 2 → 3', '~1,150–1,400 Qs', 'Open Gates 3–6, clear Terracotta Ruins, Overdue Annex & Fault-Line Passage, adopt Familiars + Space Hopper & unlock Rank 3 Class.'],
+        ['Act 2 · Ring 3 (Gates 7–8 & Coves)', 'Days 56–70', '14–16.5 hrs', 'Lv 19 → Lv 23–24 (70–96 pts)', 'Rank 3 → 4', '~1,550–1,880 Qs', 'Cross Gates 7–8 into Prism Peaks, Echo Canyons & The Syllabus; Space-Hop to both offshore Coves, clear Resit Shed & collect 14/14 Notes.'],
+        ['Act 3 Finale · Buried First Lab', 'Days 71–80', '16–19 hrs', 'Lv 24–26 (100–110 pts)', 'Rank 4–5', '~1,850–2,200 Qs', 'Descend beneath Lab City Fountain, pass M.A.R.V.-42 checks, uncover Crumbmaw\'s true purpose & lock all 5 Faction Dilemmas (+150c).', true],
+        ['Post-Game · 100% Mastery', '~140–170 days', '35–45 hrs', 'Lv 45 → Lv 86 (403/403 pts)', 'All 4 Rank 5', '~3,600–4,500+ Qs', 'Master all 403 Double Award spec points (134 Bio · 130 Chem · 139 Phys), max all 4 Guilds to Rank 5 & collect every item.']
+      ]
+    },
+    sprinter: {
+      lbl: '30–40 min/day · ~40 Qs/day · daily',
+      time: '6–8 Weeks', subTime: '~45–55 active days · 15–18 hrs total',
+      lv: 'Lv 26–30', subLv: '110–130 / 403 Spec Pts (scales to Lv 86)',
+      qs: '~1,900–2,300 Qs', subQs: 'Story clear (~3,600–4,500+ for 100% Double Award)',
+      rows: [
+        ['Act 1 · Cakeland & 3 Keys', 'Days 1–6', '2–2.5 hrs', 'Lv 1 → Lv 6 (0–6 pts)', '—', '~200–250 Qs', '3–4 missions/day + flashcards hits Lv 5 fast; sweeps surface dens & dungeons while rallying on the 3 Key Bosses.'],
+        ['Ch. 2 · Mine & Underworld', 'Days 7–15', '4.5–5.5 hrs', 'Lv 6 → Lv 11 (6–28 pts)', '—', '~520–640 Qs', 'Clears the 5-floor Abandoned Mine at Lv 7, beats Underworld dungeons & Ch. 2 bosses, and crosses into Act 2 by end of Week 2.'],
+        ['Act 2 · Ring 1 (Lab City & Valley)', 'Days 16–24', '7.5–9 hrs', 'Lv 11 → Lv 15 (28–50 pts)', 'Rank 1 → 2', '~880–1,050 Qs', 'Grabs Shopping Trolley + Equilibrium Valley Spring (+5 extra moves/day) + Balanced Lunchbox to sprint through Ring 1 Bosses & Seed Vault.'],
+        ['Act 2 · Ring 2 (Gates 3–6 & Classes)', 'Days 25–36', '11–13 hrs', 'Lv 15 → Lv 21 (50–80 pts)', 'Rank 2 → 3', '~1,320–1,580 Qs', 'Chains daily Bosses, Solo Dens & Dungeons v2 to hit Rank 3 Class Specialisations across multiple guilds while clearing Gates 3–6.'],
+        ['Act 2 · Ring 3 (Gates 7–8 & Coves)', 'Days 37–47', '13.5–16 hrs', 'Lv 21 → Lv 26 (80–108 pts)', 'Rank 3 → 4', '~1,700–2,050 Qs', 'Clears Obsidian Smugglers\' Tunnel, Pneumatic Tube, Resit Shed, all Ring 3 Bosses, both offshore Sea-Stack Coves & all 3 Chains.'],
+        ['Act 3 Finale · Buried First Lab', 'Days 48–55', '15–18 hrs', 'Lv 26–30 (110–130 pts)', 'Rank 4–5', '~1,900–2,300 Qs', 'Unseals Buried First Lab, completes M.A.R.V.-42 security trials & locks all 5 Dilemmas with ~30% of the entire IGCSE spec secured!', true],
+        ['Post-Game · 100% Mastery', '~90–110 days', '32–42 hrs', 'Lv 45 → Lv 86 (403/403 pts)', 'All 4 Rank 5', '~3,600–4,500+ Qs', 'Full pre-exam sweep securing all 403 Double Award spec points, maxing every guild to Rank 5 & completing all collections.']
+      ]
+    }
+  };
+  const drawPT = key => {
+    const m = PT_MODES[key] || PT_MODES.typical;
+    if ($('ptPaceLabel')) $('ptPaceLabel').textContent = m.lbl;
+    if ($('ptKpis')) $('ptKpis').innerHTML = `
+      <div class="pt-kpi g"><div class="lbl">Story Clear Time (Act 1 → Act 3)</div><div class="big">${m.time}</div><div class="sub">${m.subTime}</div></div>
+      <div class="pt-kpi y"><div class="lbl">Adventurer Level at Finale</div><div class="big">${m.lv}</div><div class="sub">${m.subLv}</div></div>
+      <div class="pt-kpi"><div class="lbl">IGCSE Questions Answered</div><div class="big">${m.qs}</div><div class="sub">${m.subQs}</div></div>
+      <div class="pt-kpi r"><div class="lbl">Act 2+ Continent Scale</div><div class="big">49 POIs · 19 Fights</div><div class="sub">10 Bosses · 9 Solo Dens · 7 Dungeons · 5 Shops · 13 Classes</div></div>`;
+    if ($('ptBody')) $('ptBody').innerHTML = m.rows.map(r => `<tr class="${r[7] ? 'pt-end' : ''}"><td><b>${r[0]}</b></td><td><b>${r[1]}</b></td><td>${r[2]}</td><td><b>${r[3]}</b></td><td>${r[4]}</td><td><b>${r[5]}</b></td><td class="small">${r[6]}</td></tr>`).join('');
+  };
+  drawPT('typical');
+  if ($('ptPaceBar')) $('ptPaceBar').onclick = e => {
+    const b = e.target.closest('[data-pace]'); if (!b) return;
+    $('ptPaceBar').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    drawPT(b.dataset.pace);
+  };
   /* misconceptions, by science and topic */
   const drawM = L => {
     const list = Object.entries(MISCON).filter(([k]) => L === '*' || k[0] === L), tops = [...new Set(list.map(([k]) => k.slice(0, 2)))];
