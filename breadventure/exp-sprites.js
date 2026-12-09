@@ -1112,14 +1112,14 @@ window.BV_STUDIO = (() => {
     if (p.firstlab) { const a = resolve('npc', 'marv42'); if (a[0]) return { src: a[0].src, sz: 36 }; }
     if (p.spring) return { src: mini('sc_fountain'), sz: 34 };
     if (p.c === 19 && p.r === 17) { const a = resolve('world', 'gh_bio'); if (a[0]) return { src: a[0].src, sz: 46 }; }
-    if (p.c === 40 && p.r === 24) { const a = resolve('world', 'gh_chem_new'); if (a[0]) return { src: a[0].src, sz: 46 }; }
+    if (p.shop === 'kiln' || (p.c === 41 && p.r === 24)) { const a = resolve('world', 'gh_chem_new'); if (a[0]) return { src: a[0].src, sz: 46 }; }
     if (p.c === 53 && p.r === 24) { const a = resolve('world', 'gh_phys_rainbow'); if (a[0]) return { src: a[0].src, sz: 46 }; }
     if (p.c === 29 && p.r === 4) { const a = resolve('world', 'gh_rote_new'); if (a[0]) return { src: a[0].src, sz: 46 }; }
     if (p.shop === 'sal') { const a = resolve('npc', 'tide_sal'); if (a[0]) return { src: a[0].src, sz: 36 }; }
     if (p.shop === 'tock') return { src: mini('windmill24'), sz: 38 };
     if (p.shop === 'distilla') { const a = resolve('npc', 'distilla_chem'); if (a[0]) return { src: a[0].src, sz: 36 }; }
     if (p.c === 51 && p.r === 31) { const a = resolve('npc', 'hark_toad'); if (a[0]) return { src: a[0].src, sz: 36 }; }
-    if (p.c === 28 && p.r === 29 && typeof ADV !== 'undefined' && ADV.ICONS && ADV.ICONS.home && ADV.icon) return { src: ADV.icon('home'), sz: 40 };
+    if ((p.c === 27 && p.r === 28) && typeof ADV !== 'undefined' && ADV.ICONS && ADV.ICONS.home && ADV.icon) return { src: ADV.icon('home'), sz: 40 };
     if (p.shop === 'bookdrop') return { src: mini('sc_event'), sz: 28 };
     if (p.dun) return { src: mini('sc_dungeon'), sz: 30 };
     if (p.odd) return { src: mini('sc_event'), sz: 26 };

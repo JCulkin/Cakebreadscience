@@ -93,8 +93,8 @@ const BL_SYS = (() => {
 
   function defaultState() {
     return {
-      at: '23,28',
-      visited: ['23,28', '22,27', '24,28'],
+      at: '20,28',
+      visited: ['20,28', '19,28', '21,28'],
       moves: 6,
       moveDay: '',
       guilds: { bio: 0, chem: 0, phys: 0, rote: 0 },
@@ -143,7 +143,15 @@ const BL_SYS = (() => {
       s.notesFound = Array.isArray(raw.notesFound) ? raw.notesFound : [];
       if (!Array.isArray(s.familiars) || !s.familiars.length) s.familiars = ['tardigrade'];
       if (!Array.isArray(s.charms)) s.charms = [];
-      if (!Array.isArray(s.visited) || !s.visited.length) s.visited = ['23,28'];
+      if (!Array.isArray(s.visited) || !s.visited.length) s.visited = ['20,28'];
+      // If a legacy saved position now sits on water (e.g. old 23,28 -> Lost Property Lake), safely place on Broken Bridge (20,28)
+      if (typeof BL_EXP !== 'undefined' && BL_EXP.biomeAt && s.at) {
+        const [ac, ar] = String(s.at).split(',').map(Number);
+        if (['sea', 'lake', 'river', 'mtn'].includes(BL_EXP.biomeAt(ac, ar))) {
+          s.at = '20,28';
+          if (!s.visited.includes('20,28')) s.visited.push('20,28');
+        }
+      }
       // Daily move refresh (2 base moves/day + Feral Shopping Trolley +3 + Grease +1; wait for BL.uid if signed in so RTDB sync never clobbers)
       const today = todayStr();
       const signedInWaiting = typeof QE !== 'undefined' && QE.user && (typeof BL === 'undefined' || !BL.uid);

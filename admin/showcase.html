@@ -343,106 +343,11 @@ const EXP_BIOME_META = {
 };
 
 function continentSVG(wxId, layers, showNames, showHeartBox) {
-  if (typeof BL_EXP === 'undefined') return '';
-  const HR = 20, HW3 = Math.sqrt(3) * HR, VB_W = 2140, VB_H = 1200;
-  const hPos = (c, r) => [HW3 * (c + 0.5 * (r & 1)) + 34, HR * 1.5 * r + 32];
-  const hCorner = (x, y, i, rr = HR) => { const a = Math.PI / 180 * (60 * i - 30); return [x + rr * Math.cos(a), y + rr * Math.sin(a)]; };
-  const hPts = (x, y, rr = HR) => [0, 1, 2, 3, 4, 5].map(i => hCorner(x, y, i, rr).map(v => v.toFixed(1)).join(',')).join(' ');
-  const hash = (a, b, s = 0) => { let h = (a * 374761393 + b * 668265263 + s * 2246822519) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-  const poiSet = new Set(BL_EXP.POIS.map(p => p.c + ',' + p.r));
-  const hasStudio = typeof BV_STUDIO !== 'undefined';
-
-  let sea = `<rect width="${VB_W}" height="${VB_H}" fill="#4f9fd1"/>`, rims = '', land = '', coast = '', decor = '', roads = '', scaleBox = '', markers = '', labels = '';
-  const isWaterB = bm => bm === 'sea' || bm === 'lake' || bm === 'river';
-  for (let r = 0; r < BL_EXP.CROWS; r++) {
-    for (let c = 0; c < BL_EXP.CCOLS; c++) {
-      const b = BL_EXP.biomeAt(c, r); if (b === 'sea') continue;
-      const [x, y] = hPos(c, r);
-      const col = b === 'shallows' ? (wxId === 'rain' ? '#38bdf8' : '#f1f5f9') : ((EXP_BIOME_META[b] && EXP_BIOME_META[b].col) || '#9fcf6e');
-      if (!isWaterB(b) && b !== 'bog') {
-        const c0 = hCorner(x, y, 0, HR + 0.4), c1 = hCorner(x, y, 1, HR + 0.4), c2 = hCorner(x, y, 2, HR + 0.4), c3 = hCorner(x, y, 3, HR + 0.4);
-        const lift = b === 'mtn' ? 8 : b === 'cliff' ? 7 : 4.5;
-        rims += `<polygon pointer-events="none" points="${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1] + lift).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1] + lift).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1] + lift).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1] + lift).toFixed(1)}" fill="${shade(col, -0.24)}" stroke="#1b1b1f88" stroke-width="0.6"/>`;
-      }
-      const jit = (hash(c, r, 7) - 0.5) * (b === 'crammer' || b === 'lake' || b === 'river' ? 0.02 : 0.07);
-      land += `<polygon data-chex="${c},${r}" points="${hPts(x, y, HR + 0.4)}" fill="${shade(col, jit)}" stroke="#1b1b1f33" stroke-width="0.75" style="cursor:pointer"/>`;
-      if (!isWaterB(b) && b !== 'bridge' && b !== 'gate_path') {
-        const o = r & 1, dirs = [[c+1,r],[c+o,r+1],[c-1+o,r+1],[c-1,r],[c-1+o,r-1],[c+o,r-1]];
-        for (let d = 0; d < 6; d++) {
-          const nbB = BL_EXP.biomeAt(dirs[d][0], dirs[d][1]);
-          if (nbB === 'sea' || nbB === 'lake') {
-            const a = hCorner(x, y, d), b2 = hCorner(x, y, (d + 1) % 6);
-            coast += `<line pointer-events="none" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="#f1e2b4" stroke-width="3.6" stroke-linecap="round"/>`;
-          }
-        }
-      }
-      if (b === 'mtn') {
-        land += `<polygon pointer-events="none" points="${x.toFixed(1)},${(y - 13).toFixed(1)} ${(x - 11).toFixed(1)},${(y + 7).toFixed(1)} ${(x + 11).toFixed(1)},${(y + 7).toFixed(1)}" fill="#475569" stroke="#1b1b1f" stroke-width="1.2"/><polygon pointer-events="none" points="${x.toFixed(1)},${(y - 13).toFixed(1)} ${(x - 4.5).toFixed(1)},${(y - 5).toFixed(1)} ${(x + 4.5).toFixed(1)},${(y - 5).toFixed(1)}" fill="#f8fafc"/>`;
-      } else if (b === 'bridge') {
-        land += `<rect pointer-events="none" x="${(x - 13).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="26" height="10" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.3"/>`;
-      } else if (hasStudio && !poiSet.has(c + ',' + r) && hash(c, r, 17) < 0.25) {
-        const dk = b === 'shallows' ? (wxId === 'rain' ? 'sc_cu_blue' : 'sc_cu_white')
-          : b === 'fungal' || b === 'jungle' || b === 'valley' || b === 'heart' ? 'tree_o'
-          : b === 'orchard' ? 'sc_floatapple' : b === 'static' ? 'sc_sparkbush'
-          : b === 'sublimation' ? 'sc_dryice' : b === 'magnetic' ? 'sc_magpole'
-          : b === 'echo' ? 'sc_tuning' : b === 'reef' ? 'sc_alkali' : '';
-        const dsrc = dk ? miniSrc(dk) : '';
-        if (dsrc) decor += `<image pointer-events="none" href="${dsrc}" x="${(x - 11).toFixed(1)}" y="${(y - 12).toFixed(1)}" width="22" height="22" style="image-rendering:pixelated" opacity=".9"/>`;
-      }
-    }
-  }
-  (BL_EXP.ROADS || []).forEach(p => {
-    const pts = p.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
-    roads += `<polyline pointer-events="none" points="${pts}" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round" opacity=".55"/><polyline pointer-events="none" points="${pts}" fill="none" stroke="#fef08a" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 5"/>`;
+  if (typeof BL_EXP === 'undefined' || !BL_EXP.renderContinentSVG) return '';
+  const inner = BL_EXP.renderContinentSVG({
+    wxId, fogOn: false, layers, showNames, showHeartBox, showRoamRoutes: true, showcase: true
   });
-  if (layers.gate) {
-    BL_EXP.UNDERWORLD_LINKS.forEach((u, idx) => {
-      const pts = u.path.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
-      roads += `<g style="cursor:pointer" data-cuw="${idx}"><title>${esc(u.id + ': ' + u.name)}</title><polyline points="${pts}" fill="none" stroke="#4c1d95" stroke-width="8" stroke-linecap="round" opacity=".82"/><polyline points="${pts}" fill="none" stroke="#c084fc" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="5 6"/></g>`;
-    });
-    BL_EXP.GATES.forEach((g, idx) => {
-      const [x, y] = hPos(g.c, g.r);
-      const col = g.type === 'soft' ? '#f59e0b' : '#dc2626';
-      markers += `<g style="cursor:pointer" data-cgate="${idx}"><title>${esc(g.id + ' · ' + g.name)} (${g.c},${g.r})</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="${col}" stroke="#111" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y + 4.5).toFixed(1)}" text-anchor="middle" font-size="13">🔒</text></g>`;
-      if (showNames) labels += `<text class="cmap-pname" x="${x.toFixed(1)}" y="${(y + 23).toFixed(1)}" text-anchor="middle">${esc(g.id)}</text>`;
-    });
-  }
-  if (showHeartBox) {
-    const [x1, y1] = hPos(23, 24), [x2, y2] = hPos(35, 33);
-    scaleBox = `<g pointer-events="none"><rect x="${(x1 - 10).toFixed(1)}" y="${(y1 - 6).toFixed(1)}" width="${(x2 - x1 + 20).toFixed(1)}" height="${(y2 - y1 + 12).toFixed(1)}" rx="10" fill="none" stroke="#fff" stroke-width="3.2" stroke-dasharray="10 7"/><rect x="${(x1 - 4).toFixed(1)}" y="${(y1 - 24).toFixed(1)}" width="246" height="21" rx="4" fill="#16a34a" stroke="#111" stroke-width="1.5"/><text x="${(x1 + 119).toFixed(1)}" y="${(y1 - 9).toFixed(1)}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="12.5">UNTOUCHED LIVE CAKELAND ISLAND (1×)</text></g>`;
-  }
-  BL_EXP.POIS.forEach((p, idx) => {
-    if (!layers[p.ly]) return;
-    const [x, y] = hPos(p.c, p.r);
-    const sp = hasStudio && BV_STUDIO.poiSprite ? BV_STUDIO.poiSprite(p) : null;
-    if (sp && sp.src) {
-      markers += `<g style="cursor:pointer" data-cpoi="${idx}"><title>${esc(p.name)} (${p.c},${p.r})</title><ellipse cx="${x.toFixed(1)}" cy="${(y + sp.sz * 0.34).toFixed(1)}" rx="${(sp.sz * 0.34).toFixed(1)}" ry="4.5" fill="#0006"/><image href="${sp.src}" x="${(x - sp.sz / 2).toFixed(1)}" y="${(y - sp.sz / 2 - 4).toFixed(1)}" width="${sp.sz}" height="${sp.sz}" style="image-rendering:pixelated"/></g>`;
-    } else {
-      const bg = p.den ? '#0284c7' : p.ly === 'boss' ? '#991b1b' : p.ly === 'event' ? '#facc15' : p.ly === 'gate' ? '#7c3aed' : '#111827';
-      markers += `<g style="cursor:pointer" data-cpoi="${idx}"><title>${esc(p.name)} (${p.c},${p.r})</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.ly === 'event' || p.den ? 12 : 15}" fill="${bg}" stroke="#fff" stroke-width="1.8"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="${p.ly === 'event' || p.den ? 13 : 16}">${p.ic}</text></g>`;
-    }
-    if (showNames) labels += `<text class="cmap-pname" x="${x.toFixed(1)}" y="${(y + 26).toFixed(1)}" text-anchor="middle">${esc(p.name.replace(/^(BOSS|Solo Den|Oddity|Dungeon v2|Pathway Dungeon|Micro-Shop|Treasure Cove):\s*/i, ''))}</text>`;
-  });
-  if (layers.roam) {
-    BL_EXP.ROAMERS.forEach((npc, idx) => {
-      const rpts = npc.route.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
-      roads += `<polyline pointer-events="none" points="${rpts}" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4 5" opacity=".9"/>`;
-      const pos = BL_EXP.roamingPos(npc.id);
-      const [x, y] = hPos(pos ? pos.c : npc.route[0][0], pos ? pos.r : npc.route[0][1]);
-      const rsrc = hasStudio && BV_STUDIO.roamerSprite ? BV_STUDIO.roamerSprite(npc.id) : '';
-      markers += rsrc
-        ? `<g style="cursor:pointer" data-croam="${idx}"><title>${esc(npc.name)} — ${esc(npc.role)}</title><ellipse cx="${x.toFixed(1)}" cy="${(y + 16).toFixed(1)}" rx="13" ry="4.5" fill="#0007"/><image href="${rsrc}" x="${(x - 19).toFixed(1)}" y="${(y - 28).toFixed(1)}" width="38" height="46" style="image-rendering:pixelated"/></g>`
-        : `<g style="cursor:pointer" data-croam="${idx}"><title>${esc(npc.name)}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" fill="#0ea5e9" stroke="#fef08a" stroke-width="2.4"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="15">👣</text></g>`;
-      if (showNames) labels += `<text class="cmap-pname" x="${x.toFixed(1)}" y="${(y - 28).toFixed(1)}" text-anchor="middle">${esc(npc.name)}</text>`;
-    });
-  }
-  BL_EXP.ZONES.forEach(z => {
-    const [x, y] = hPos(z.c, z.r);
-    const disp = z.name.split(' (')[0];
-    const w = Math.max(118, disp.length * 7.4 + 20);
-    labels += `<g style="cursor:pointer" data-czone="${z.id}"><rect x="${(x - w / 2).toFixed(1)}" y="${(y + 18).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="4" fill="#111111dd" stroke="${z.id === 'valley' ? '#34d399' : z.id === 'labcity' ? '#fb923c' : '#facc15'}" stroke-width="1.4"/><text x="${x.toFixed(1)}" y="${(y + 32).toFixed(1)}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="12.5">${esc(disp.toUpperCase())}</text></g>`;
-  });
-  return `<svg id="cmapSvg" viewBox="0 0 ${VB_W} ${VB_H}" width="${VB_W}" height="${VB_H}" role="img" aria-label="Act 2+ Expanded Continent 60 by 38 map">${sea}${rims}${land}${coast}${decor}${roads}${scaleBox}${markers}${labels}</svg>`;
+  return `<svg id="cmapSvg" viewBox="0 0 2140 1200" width="2140" height="1200" role="img" aria-label="Act 2+ Expanded Continent 60 by 38 map">${inner}</svg>`;
 }
 
 /* Custom Pixel Gear Overlay helper for the 17 Approved Act 2+ Gear designs */
@@ -511,10 +416,11 @@ function build() {
             <span>Layers:</span>
             <button type="button" data-cly="place" class="on">🏛 Places &amp; Dungeons</button>
             <button type="button" data-cly="boss" class="on">⚔ Bosses &amp; Dens</button>
-            <button type="button" data-cly="gate" class="on">🚧 Gates &amp; Tunnels</button>
+            <button type="button" data-cly="gate" class="on">🚧 Gates</button>
+            <button type="button" data-cly="uw">🚇 Underworld Tunnels</button>
             <button type="button" data-cly="event" class="on">❓ Oddities &amp; Coves</button>
             <button type="button" data-cly="roam" class="on">👣 Roamers &amp; Routes</button>
-            <button type="button" id="cmapHeartBtn" class="on">📦 1× Cakeland Box</button>
+            <button type="button" id="cmapHeartBtn" class="on">📦 1:1 Cakeland Box</button>
             <button type="button" id="cmapNamesBtn">🏷 POI Names</button>
           </div>
         </div>
@@ -1088,7 +994,7 @@ function render() {
   /* Act 2+ 60x38 Continent Map (Studio Pixel Art, Fog-Free) */
   if (typeof BL_EXP !== 'undefined' && $('cmapVp')) {
     const vp = $('cmapVp'), info = $('cmapInfo');
-    const cState = { wx: 'rain', zoom: 'fit', names: false, heart: true, layers: { place: true, boss: true, gate: true, event: true, roam: true } };
+    const cState = { wx: 'rain', zoom: 'fit', names: false, heart: true, layers: { place: true, boss: true, gate: true, uw: false, event: true, roam: true } };
     const VB_W = 2140, VB_H = 1200, HR = 20, HW3 = Math.sqrt(3) * HR;
     const hPos = (c, r) => [HW3 * (c + 0.5 * (r & 1)) + 34, HR * 1.5 * r + 32];
     let cDown = false, cDrag = false, csx = 0, csy = 0, csl = 0, cst = 0;
@@ -1112,39 +1018,46 @@ function render() {
       vp.innerHTML = continentSVG(cState.wx, cState.layers, cState.names, cState.heart);
       applyCZoom(cState.zoom);
       const svg = $('cmapSvg'); if (!svg) return;
-      svg.querySelectorAll('[data-chex]').forEach(el => el.onclick = () => {
+      svg.querySelectorAll('[data-hex]').forEach(el => el.onclick = () => {
         if (cDrag) return;
-        const [c, r] = el.dataset.chex.split(',').map(Number), b = BL_EXP.biomeAt(c, r);
+        const [c, r] = el.dataset.hex.split(',').map(Number), b = BL_EXP.biomeAt(c, r);
+        const ch = BL_EXP.heartTileAt ? BL_EXP.heartTileAt(c, r) : null;
+        const liveName = (b === 'heart' && ch && BL.LAND[ch]) ? `Live Cakeland · ${BL.LAND[ch].name}` : null;
         const m = EXP_BIOME_META[b] || { name: b, note: '' };
         const g = BL_EXP.zoneGateFor ? BL_EXP.zoneGateFor(c, r) : null;
-        info.innerHTML = `<b>Hex (${c},${r})</b> · Biome: <b>${esc(m.name)}</b> — ${esc(m.note)}${g ? ` · <span class="tag" style="color:#dc2626">Gated by ${esc(g.id)} (${esc(g.name)})</span>` : ''}`;
+        info.innerHTML = `<b>Hex (${c},${r})</b> · Biome: <b>${esc(liveName || m.name)}</b> — ${esc(m.note)}${g ? ` · <span class="tag" style="color:#dc2626">Gated by ${esc(g.id)} (${esc(g.name)})</span>` : ''}`;
       });
-      svg.querySelectorAll('[data-cpoi]').forEach(el => el.onclick = () => {
+      svg.querySelectorAll('[data-livek]').forEach(el => el.onclick = () => {
         if (cDrag) return;
-        const p = BL_EXP.POIS[+el.dataset.cpoi]; if (!p) return;
+        const P = BL.PLACES[el.dataset.livek]; if (!P) return;
+        info.innerHTML = `<b>🏝️ Live Cakeland · ${esc(P.name)}</b> (square <code>${el.dataset.livek}</code>) — ${esc(P.text)} <a href="#pl-${el.dataset.livek.replace(',', '-')}" style="font-weight:700;margin-left:6px">Jump to entry ↓</a>`;
+      });
+      svg.querySelectorAll('[data-poi]').forEach(el => el.onclick = () => {
+        if (cDrag) return;
+        const p = BL_EXP.POIS[+el.dataset.poi]; if (!p) return;
         const b = BL_EXP.biomeAt(p.c, p.r), m = EXP_BIOME_META[b] || { name: b };
         const secLink = p.boss ? '#gal-bosses' : p.den ? '#gal-monsters' : p.dun ? '#gal-dungeons' : p.shop || p.odd || p.cove ? '#gal-places' : p.firstlab ? '#plot' : '#gal-zones';
         info.innerHTML = `<b>${p.ic} ${esc(p.name)}</b> <code>(${p.c},${p.r})</code> · <span class="tag">${esc(m.name)}</span> — ${esc(p.desc)} <a href="${secLink}" style="font-weight:700;margin-left:6px">See in Gallery ↓</a>`;
       });
-      svg.querySelectorAll('[data-cgate]').forEach(el => el.onclick = () => {
+      svg.querySelectorAll('[data-gate]').forEach(el => el.onclick = () => {
         if (cDrag) return;
-        const g = BL_EXP.GATES[+el.dataset.cgate]; if (!g) return;
+        const g = BL_EXP.GATES[+el.dataset.gate]; if (!g) return;
         info.innerHTML = `<b>🔒 ${esc(g.id)} · ${esc(g.name)}</b> <code>(${g.c},${g.r})</code> <span class="tag" style="color:${g.type === 'hard' ? '#dc2626' : '#b45309'}">${esc(g.type)} gate</span> — <b>Requires:</b> ${esc(g.req)}. ${esc(g.desc)}`;
       });
-      svg.querySelectorAll('[data-cuw]').forEach(el => el.onclick = () => {
+      svg.querySelectorAll('[data-uw]').forEach(el => el.onclick = () => {
         if (cDrag) return;
-        const u = BL_EXP.UNDERWORLD_LINKS[+el.dataset.cuw]; if (!u) return;
+        const u = BL_EXP.UNDERWORLD_LINKS[+el.dataset.uw]; if (!u) return;
         info.innerHTML = `<b>🚇 Underworld Shortcut ${esc(u.id)} · ${esc(u.name)}</b> (<code>${u.path[0].join(',')}</code> ↔ <code>${u.path[u.path.length - 1].join(',')}</code>) — ${esc(u.req)}`;
       });
-      svg.querySelectorAll('[data-croam]').forEach(el => el.onclick = () => {
+      svg.querySelectorAll('[data-roam]').forEach(el => el.onclick = () => {
         if (cDrag) return;
-        const npc = BL_EXP.ROAMERS[+el.dataset.croam]; if (!npc) return;
+        const npc = BL_EXP.ROAMERS[+el.dataset.roam]; if (!npc) return;
         const pos = BL_EXP.roamingPos(npc.id);
         info.innerHTML = `<b>👣 Roaming NPC: ${esc(npc.name)}</b> (${esc(npc.role)} · Today at <code>${pos ? pos.c + ',' + pos.r : ''}</code>) — ${esc(npc.desc)} <b>Route:</b> ${npc.route.map(pt => `(${pt[0]},${pt[1]})`).join(' → ')}`;
       });
-      svg.querySelectorAll('[data-czone]').forEach(el => el.onclick = () => {
+      svg.querySelectorAll('[data-zone]').forEach(el => el.onclick = () => {
         if (cDrag) return;
-        const z = BL_EXP.ZONES.find(x => x.id === el.dataset.czone); if (!z) return;
+        const z = BL_EXP.ZONES.find(x => x.id === el.dataset.zone); if (!z) return;
         info.innerHTML = `<b>${esc(z.name)}</b> (Ring ${z.ring} · Centre <code>${z.c},${z.r}</code>) — ${esc(z.desc)}`;
       });
     }
@@ -1173,7 +1086,7 @@ function render() {
       info.innerHTML = `<b>${esc(z.name)}</b> (Ring ${z.ring} · Centre <code>${z.c},${z.r}</code>) — ${esc(z.desc)}`;
     };
     vp.addEventListener('mousedown', e => {
-      if (e.target.closest('[data-cpoi],[data-cgate],[data-croam],[data-czone],[data-cuw]')) return;
+      if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw],[data-livek]')) return;
       cDown = true; cDrag = false; csx = e.clientX; csy = e.clientY; csl = vp.scrollLeft; cst = vp.scrollTop; vp.style.cursor = 'grabbing';
     });
     window.addEventListener('mousemove', e => {
