@@ -40,7 +40,7 @@ const BL_SYS = (() => {
 
   const STEEDS = [
     { id: 'trolley', ic: '🛒', name: 'Feral Shopping Trolley', cost: 40, perk: '+3 moves/day (drifts slightly left downhill)' },
-    { id: 'chair', ic: '🪑', name: 'Swivel Chair of Destiny', cost: 55, perk: 'Spin-boost on continent roads' },
+    { id: 'chair', ic: '🪑', name: 'Swivel Chair of Destiny', cost: 55, perk: '0-move spin across bridges & Ancient Gate causeways' },
     { id: 'bin', ic: '🗑️', name: 'Wheelie Bin with Ambitions', cost: 65, perk: 'Ignores marsh & bog slow' },
     { id: 'hopper', ic: '🟠', name: 'Gerald the Space Hopper', cost: 80, perk: 'Hops 1 water tile (unlocks offshore Sea-Stack Treasure Coves!)' },
     { id: 'woodlouse', ic: '🪲', name: 'Retired Giant Woodlouse', cost: 75, perk: 'Armoured curl inside Dungeons v2' },
@@ -144,24 +144,25 @@ const BL_SYS = (() => {
       if (!Array.isArray(s.familiars) || !s.familiars.length) s.familiars = ['tardigrade'];
       if (!Array.isArray(s.charms)) s.charms = [];
       if (!Array.isArray(s.visited) || !s.visited.length) s.visited = ['20,28'];
-      // If a legacy saved position now sits on water (e.g. old 23,28 -> Lost Property Lake), safely place on Broken Bridge (20,28)
+      // Rescue any invalid/legacy saved position (water, mountain, NaN, or cliff without Pogo Stick) safely onto Broken Bridge (20,28)
       if (typeof BL_EXP !== 'undefined' && BL_EXP.biomeAt && s.at) {
         const [ac, ar] = String(s.at).split(',').map(Number);
-        if (['sea', 'lake', 'river', 'mtn'].includes(BL_EXP.biomeAt(ac, ar))) {
+        const bm = (isNaN(ac) || isNaN(ar)) ? 'sea' : BL_EXP.biomeAt(ac, ar);
+        if (['sea', 'lake', 'river', 'mtn'].includes(bm) || (bm === 'cliff' && !(s.steeds || []).includes('pogo'))) {
           s.at = '20,28';
           if (!s.visited.includes('20,28')) s.visited.push('20,28');
         }
       }
-      // Daily move refresh (2 base moves/day + Feral Shopping Trolley +3 + Grease +1; wait for BL.uid if signed in so RTDB sync never clobbers)
+      // Daily move refresh (2 base moves/day + Feral Shopping Trolley +3 + Grease +1; wait for signed-in live state so RTDB sync never clobbers or double-grants)
       const today = todayStr();
-      const signedInWaiting = typeof QE !== 'undefined' && QE.user && (typeof BL === 'undefined' || !BL.uid);
-      if (s.moveDay && s.moveDay !== today && !signedInWaiting) {
+      const signedInWaiting = typeof QE !== 'undefined' && QE.user && (typeof BL === 'undefined' || !BL.uid || typeof ADV === 'undefined' || !ADV.S);
+      if (s.moveDay && s.moveDay !== today && !signedInWaiting && canActNow()) {
         const bonus = s.activeSteed === 'trolley' ? 3 : 0;
         const grease = s.shopBuffs.grease ? 1 : 0;
         if (s.shopBuffs.grease) delete s.shopBuffs.grease;
         s.moves = Math.min(10, (s.moves || 0) + 2 + bonus + grease);
         s.moveDay = today;
-        try { localStorage.setItem(k, JSON.stringify(s)); } catch (e) {}
+        save(s);
         if ((bonus + grease) > 0 && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
           addMoves(bonus + grease);
         }
@@ -230,6 +231,14 @@ const BL_SYS = (() => {
         merged.shopBuffs = Object.assign({}, local.shopBuffs || {}, remote.shopBuffs || {});
         merged.lunchbox = { tested: Object.assign({}, (local.lunchbox && local.lunchbox.tested) || {}, (remote.lunchbox && remote.lunchbox.tested) || {}), day: (remote.lunchbox && remote.lunchbox.day) || local.lunchbox.day || '' };
         merged.moves = Math.max(0, Math.min(10, Math.round(merged.moves || 0)));
+        if (typeof BL_EXP !== 'undefined' && BL_EXP.biomeAt && merged.at) {
+          const [ac, ar] = String(merged.at).split(',').map(Number);
+          const bm = (isNaN(ac) || isNaN(ar)) ? 'sea' : BL_EXP.biomeAt(ac, ar);
+          if (['sea', 'lake', 'river', 'mtn'].includes(bm) || (bm === 'cliff' && !(merged.steeds || []).includes('pogo'))) {
+            merged.at = '20,28';
+            if (!merged.visited.includes('20,28')) merged.visited.push('20,28');
+          }
+        }
         merged.updatedAt = Math.max(local.updatedAt || 0, remote.updatedAt || 0);
         try { localStorage.setItem(storageKey(), JSON.stringify(merged)); } catch (e) {}
         if (typeof ADV !== 'undefined' && ADV.S) ADV.S.exp = merged;
@@ -264,6 +273,7 @@ const BL_SYS = (() => {
     return true;
   }
   function award({ coins = 0, sci = null, rep = 0, onceKey = null, permanent = false } = {}) {
+    if (!canActNow()) return { ok: false, msg: 'View-only mode — reconnect to save progress!' };
     const s = load(), today = todayStr();
     if (onceKey) {
       const prev = s.claimedToday[onceKey];
@@ -387,6 +397,7 @@ const BL_SYS = (() => {
   }
 
   function claimLostFound(dateStr) {
+    if (!canActNow()) return { ok: false, msg: '🔒 View-only mode — reconnect to rummage Lost & Found.' };
     const s = load();
     const d = dateStr || todayStr();
     if (s.lostFoundDay === d) return { ok: false, msg: 'You already rummaged the Lost & Found bin today — come back tomorrow!' };
@@ -503,16 +514,21 @@ const BL_SYS = (() => {
     const hcBtn = panelEl.querySelector('#hubCloseBtn');
     if (hcBtn) hcBtn.onclick = () => { panelEl.hidden = true; };
     panelEl.querySelectorAll('[data-gjoin]').forEach(b => b.onclick = () => {
-      const id = b.dataset.gjoin; s.guilds[id] = Math.max(1, s.guilds[id] || 0); s.rep[id] = Math.max(1, s.rep[id] || 0);
-      save(s); renderHub(panelEl, 'guilds', onStateChange, onJumpZone); if (onStateChange) onStateChange();
+      if (!canActNow()) return;
+      const cur = load(), id = b.dataset.gjoin;
+      cur.guilds[id] = Math.max(1, cur.guilds[id] || 0); cur.rep[id] = Math.max(1, cur.rep[id] || 0);
+      save(cur); renderHub(panelEl, 'guilds', onStateChange, onJumpZone); if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-gup]').forEach(b => b.onclick = () => {
-      const id = b.dataset.gup; const next = Math.min(5, (s.guilds[id] || 0) + 1);
-      s.guilds[id] = next; s.rep[id] = Math.max(s.rep[id] || 0, RANK_THRESH[next]);
-      save(s); renderHub(panelEl, 'guilds', onStateChange, onJumpZone); if (onStateChange) onStateChange();
+      if (!canActNow()) return;
+      const cur = load(), id = b.dataset.gup, next = Math.min(5, (cur.guilds[id] || 0) + 1);
+      cur.guilds[id] = next; cur.rep[id] = Math.max(cur.rep[id] || 0, RANK_THRESH[next]);
+      save(cur); renderHub(panelEl, 'guilds', onStateChange, onJumpZone); if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-cls]').forEach(b => b.onclick = () => {
-      s.activeClass = b.dataset.cls; save(s); renderHub(panelEl, 'guilds', onStateChange, onJumpZone); if (onStateChange) onStateChange();
+      if (!canActNow()) return;
+      const cur = load();
+      cur.activeClass = b.dataset.cls; save(cur); renderHub(panelEl, 'guilds', onStateChange, onJumpZone); if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-steed]').forEach(b => b.onclick = () => {
       const id = b.dataset.steed, item = STEEDS.find(x => x.id === id);
@@ -571,6 +587,7 @@ const BL_SYS = (() => {
   }
 
   function addMoves(n) {
+    if (!canActNow()) return getMoves();
     n = Math.max(0, Math.round(n || 0));
     if (!n) return getMoves();
     // Cap normal moves at 10 to match Firebase RTDB bland/state/$uid/moves <= 10 (keeping teacher bonus separate)

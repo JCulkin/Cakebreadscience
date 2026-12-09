@@ -169,21 +169,21 @@ const BL_EXP = (() => {
 
   /* ==================== ZONES, PACING GATES & UNDERWORLD LOOPBACKS ==================== */
   const ZONES = [
-    { id: 'heart', ring: 0, name: 'Cakeland Island (Live Act 1–2)', c: 28, r: 29, lc: 29, lr: 34, desc: 'Your real 1:1 20×13 live Cakeland Island inside the Great Inland Lake — connects post-Crumbmaw via (0,4) Broken Bridge & (18,7) Ancient Gate.' },
+    { id: 'heart', ring: 0, name: 'Cakeland Island (Live Act 1–2)', c: 27, r: 28, lc: 29, lr: 34.4, desc: 'Your real 1:1 20×13 live Cakeland Island inside the Great Inland Lake — connects post-Crumbmaw via (0,4) Broken Bridge & (18,7) Ancient Gate.' },
     { id: 'labcity', ring: 1, name: 'Lab City (Town Hub)', c: 29, r: 17, lc: 29, lr: 15, desc: 'Breadventure Mall (Till & Bell), 4 Chapter Houses, Lost & Found, Weekly Noticeboard & the Cobblestone Leak bubbling up from the late-game Buried First Lab.' },
-    { id: 'valley', ring: 1, name: 'The Equilibrium Valley', c: 22, r: 12, lc: 22, lr: 14, desc: 'Hidden Rivendell-style waterfall sanctuary where the Glacial River meets mossy foothills — bioluminescent bridges, First-Lab waterwheel & full-heal spring!' },
+    { id: 'valley', ring: 1, name: 'The Equilibrium Valley', c: 22, r: 12, lc: 22, lr: 9.6, desc: 'Hidden Rivendell-style waterfall sanctuary where the Glacial River meets mossy foothills — bioluminescent bridges, First-Lab waterwheel & full-heal spring!' },
     { id: 'fungal', ring: 1, name: 'Deep Fungal Woods', c: 17, r: 17, lc: 16, lr: 21, desc: 'Compost Guildhall (Granny Mycelia & Bramble), Dormant Seed Vault, The Misplaced Mitochondrion & Moss-Brook.' },
-    { id: 'shallows', ring: 1, name: 'Copper Sulphate Shallows', c: 41, r: 24, lc: 43, lr: 23, desc: 'Periodic League Hall (Baron Von Beaker, Chroma, Salty Pete), Distilla\'s Fractional Café & The Pentahydrate (blue in rain, white when dry!).' },
-    { id: 'clock', ring: 1, name: 'Clockwork Clockfields', c: 42, r: 17, lc: 41, lr: 14, desc: 'Pendulum Windmill, Tock\'s Steed Tuning Bench, Grand Clocktower & The Late Mayor.' },
+    { id: 'shallows', ring: 1, name: 'Copper Sulphate Shallows', c: 41, r: 24, lc: 43, lr: 22.8, desc: 'Periodic League Hall (Baron Von Beaker, Chroma, Salty Pete), Distilla\'s Fractional Café & The Pentahydrate (blue in rain, white when dry!).' },
+    { id: 'clock', ring: 1, name: 'Clockwork Clockfields', c: 42, r: 17, lc: 41, lr: 19.4, desc: 'Pendulum Windmill, Tock\'s Steed Tuning Bench, Grand Clocktower & The Late Mayor.' },
     { id: 'jungle', ring: 2, name: 'The Old Mini Greenhouse', c: 8, r: 16, lc: 7, lr: 18, desc: '300-foot feral jungle cape still stubbornly called "The Old Mini Greenhouse" — Dr. Moss, Shattered Terracotta Ruins & The Sunken Stoma.' },
     { id: 'osmosis', ring: 2, name: 'The Osmosis Fjord', c: 9, r: 31, lc: 7, lr: 33, desc: 'Deep coastal fjord — Semi-Permeable Lighthouse (Tide-Watcher Sal), Brine Barrel micro-shop, Wilted Celery, Plasmolysed Raisin & Sir Fluffington IV.' },
-    { id: 'reef', ring: 2, name: 'The Alkali Flats', c: 45, r: 32, lc: 46, lr: 34, desc: 'Southern crescent Salt-Bay — Fizzing Lithium Pebbles, Tarnished Copper Pennies & The Halide Bullies (Chlorine & Bromine).' },
-    { id: 'static', ring: 2, name: 'Static Hills & Upside-Down Orchard', c: 37, r: 10, lc: 40, lr: 7, desc: 'Patrolled by ROAMING Kevin the Last Electron! Voltage Spire, Fallen Apple Crater & Floating Picnic.' },
-    { id: 'sublimation', ring: 2, name: 'The Sublimation Crags', c: 18, r: 10, lc: 15, lr: 8, desc: 'Dry-ice ridges north of Equilibrium Valley — Overdue Library Annex, Book-Drop & ROAMING Lost Examiner.' },
-    { id: 'oil', ring: 2, name: 'The Cracking Oil-Fields', c: 42, r: 28, lc: 42, lr: 32, desc: 'Ancient buried-plankton hydrocarbon basins linking Bio & Chem (C4b) — Fractional Sloth & Distilla\'s Fractional Café.' },
+    { id: 'reef', ring: 2, name: 'The Alkali Flats', c: 45, r: 32, lc: 46, lr: 34.2, desc: 'Southern crescent Salt-Bay — Fizzing Lithium Pebbles, Tarnished Copper Pennies & The Halide Bullies (Chlorine & Bromine).' },
+    { id: 'static', ring: 2, name: 'Static Hills & Upside-Down Orchard', mapLabel: 'STATIC HILLS & ORCHARD', c: 37, r: 10, lc: 40, lr: 8.2, desc: 'Patrolled by ROAMING Kevin the Last Electron! Voltage Spire, Fallen Apple Crater & Floating Picnic.' },
+    { id: 'sublimation', ring: 2, name: 'The Sublimation Crags', c: 16, r: 9, lc: 15, lr: 7.4, desc: 'Dry-ice ridges north of Equilibrium Valley — Overdue Library Annex, Book-Drop & ROAMING Lost Examiner.' },
+    { id: 'oil', ring: 2, name: 'The Cracking Oil-Fields', c: 42, r: 28, lc: 42, lr: 29.8, desc: 'Ancient buried-plankton hydrocarbon basins linking Bio & Chem (C4b) — Fractional Sloth & Distilla\'s Fractional Café.' },
     { id: 'magnetic', ring: 3, name: 'The Magnetic Badlands', c: 53, r: 16, lc: 53, lr: 19, desc: 'Eastern headland — Lodestone Quarry (Scrap-Magnet Bernie), Sir Friction & The North-Pole Monolith.' },
     { id: 'prism', ring: 3, name: 'Prism Peaks', c: 53, r: 24, lc: 53, lr: 26, desc: 'Newtonians\' Rainbow Hall (Sir Isaac Pip & Mira), Stellar Observatory & Perpetual-Motion Golem.' },
-    { id: 'echo', ring: 3, name: 'The Echo Canyons', c: 52, r: 31, lc: 52, lr: 33, desc: 'Whispering Amphitheatre (Hark the Unheard), Echo-Chamber Bat, Longitudinal Worm, Pedantic Echo & The Infinite Reverb.' },
+    { id: 'echo', ring: 3, name: 'The Echo Canyons', c: 52, r: 31, lc: 52, lr: 33.2, desc: 'Whispering Amphitheatre (Hark the Unheard), Echo-Chamber Bat, Longitudinal Worm, Pedantic Echo & The Infinite Reverb.' },
     { id: 'crammer', ring: 3, name: 'The Syllabus', c: 29, r: 4, lc: 29, lr: 2, desc: 'Cliff-ringed northern plateau — Beige Exam Hall (Lord Rote & Proctor Margin), Resit Shed, Margin Gremlins & The 90-Minute Invigilator.' }
   ];
 
@@ -222,8 +222,8 @@ const BL_EXP = (() => {
     { ly: 'place', c: 15, r: 19, ic: '🚪', dun: 'seedvault', name: 'Dungeon v2: Dormant Seed Vault', desc: '3-node floors + unlocks Underworld Loopback Shortcut 1!' },
     { ly: 'place', c: 6, r: 15, ic: '🏺', dun: 'terracotta', name: 'Dungeon v2: Shattered Terracotta Ruins', desc: 'Giant cracked plant-pot ruins inside The Old Mini Greenhouse.' },
     { ly: 'place', c: 9, r: 31, ic: '🗼', shop: 'sal', name: 'Semi-Permeable Lighthouse & Brine Barrel', desc: 'Tide-Watcher Sal\'s micro-shop selling osmotic brews at the tip of Osmosis Fjord.' },
-    { ly: 'place', c: 18, r: 10, ic: '📚', dun: 'overdue', name: 'Dungeon v2: Overdue Annex', desc: 'Frozen Spilled Stacks branch in Sublimation Crags.' },
-    { ly: 'place', c: 19, r: 11, ic: '📮', shop: 'bookdrop', name: 'Micro-Shop: The Overdue Book-Drop', desc: 'Swap stray Pencil Case charms & First-Lab footnotes beside the Overdue Annex.' },
+    { ly: 'place', c: 16, r: 9, ic: '📚', dun: 'overdue', name: 'Dungeon v2: Overdue Annex', desc: 'Frozen Spilled Stacks branch in Sublimation Crags.' },
+    { ly: 'place', c: 15, r: 10, ic: '📮', shop: 'bookdrop', name: 'Micro-Shop: The Overdue Book-Drop', desc: 'Swap stray Pencil Case charms & First-Lab footnotes beside the Overdue Annex.' },
     { ly: 'place', c: 29, r: 4, ic: '🏫', guildhall: 'gh_rote_new', name: 'The Syllabus · Beige Exam Hall', desc: 'Lord Rote & Proctor Margin\'s sterile examination hall.' },
     { ly: 'place', c: 34, r: 5, ic: '📝', dun: 'resit', name: 'Dungeon v2: Exam Hall Resit Shed', desc: 'Patrolled by Silent Invigilators, Margin Gremlins & Rogue Highlighted Paragraphs.' },
     { ly: 'place', c: 39, r: 17, ic: '⚙️', shop: 'tock', name: 'Pendulum Windmill & Tock\'s Steed Bench', desc: 'Tune your Steed for extra moves & terrain hops!' },
@@ -249,7 +249,7 @@ const BL_EXP = (() => {
     // Events & Treasure Coves
     { ly: 'event', c: 25, r: 20, ic: '❓', odd: 'bench', name: 'Oddity: Suspiciously Warm Bench', desc: 'High specific heat capacity; still warm from last Tuesday. Sit for +2 Mana!' },
     { ly: 'event', c: 31, r: 15, ic: '❓', odd: 'coatrack', name: 'Oddity: Unclaimed Lab Coat Rack', desc: 'Rummage 1,000-year-old pockets for stray Pencil Case charms or lore notes.' },
-    { ly: 'event', c: 25, r: 12, ic: '❓', odd: 'signpost', name: 'Oddity: Slightly Tilted Signpost', desc: 'Four arrows all painted "PROBABLY NORTH."' },
+    { ly: 'event', c: 28, r: 10, ic: '❓', odd: 'signpost', name: 'Oddity: Slightly Tilted Signpost', desc: 'Four arrows all painted "PROBABLY NORTH."' },
     { ly: 'event', c: 44, r: 11, ic: '❓', odd: 'picnic', name: 'Oddity: The Floating Picnic', desc: 'Hovering cucumber sandwiches in Upside-Down Orchard (+5 HP!).' },
     { ly: 'event', c: 39, r: 22, ic: '❓', odd: 'cart', name: 'Oddity: Unlabelled Reagent Cart', desc: 'Three suspiciously clear bottles — test one with indicator for a free brew!' },
     { ly: 'event', c: 51, r: 29, ic: '❓', odd: 'echo', name: 'Oddity: The Pedantic Echo', desc: 'Corrects your units ("metres per second, actually!") and drops 10 coins.' },
@@ -716,9 +716,9 @@ const BL_EXP = (() => {
     // Classic Breadventure Land cartographic region typography in verified negative space!
     ZONES.forEach(z => {
       const lc = z.lc != null ? z.lc : z.c, lr = z.lr != null ? z.lr : z.r;
-      if (fogOn && !isVis(z.c, z.r) && !isVis(lc, lr)) return;
+      if (fogOn && !isVis(z.c, z.r) && !isVis(Math.round(lc), Math.round(lr))) return;
       const [x, y] = hPos(lc, lr);
-      const disp = z.name.split(' (')[0].toUpperCase();
+      const disp = (z.mapLabel || z.name.split(' (')[0]).toUpperCase();
       labels += `<text data-zone="${z.id}" style="cursor:pointer;font:900 13.5px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:2px;fill:#ffffff;stroke:#1f2937;stroke-opacity:.82;stroke-width:3.4px;paint-order:stroke;opacity:.94" x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle">${escSvg(disp)}</text>`;
     });
 
@@ -785,14 +785,6 @@ const BL_EXP = (() => {
       </div>
     `;
 
-    const pal = {
-      heart: '#9fcf6e', labcity: '#e7dfd1', fungal: '#4d8b55', jungle: '#65b867', osmosis: '#4fb3a5',
-      valley: '#52c498', sublimation: '#dbeafe', crammer: '#e2e8f0', static: '#c4b5fd', orchard: '#95df9b',
-      clock: '#e5c158', magnetic: '#b58663', shallows: wx.id === 'rain' ? '#38bdf8' : '#f1f5f9',
-      prism: '#b79cf7', oil: '#64748b', reef: '#67c6eb', echo: '#df9547', mtn: '#8c96a4', cliff: '#a85a3a',
-      river: '#64b3dd', lake: '#64b3dd', bog: '#4c8078', bridge: '#b45309', gate_path: '#818cf8'
-    };
-
     const vp = containerEl.querySelector('#expVp');
     const svg = containerEl.querySelector('#expSvg');
     const info = containerEl.querySelector('#expInfo');
@@ -846,7 +838,7 @@ const BL_EXP = (() => {
           : `<b>Out of moves for today!</b> Come back tomorrow (or do a revision mission / equip a Steed) for more moves!`;
         return;
       }
-      if (costMoves > 0) (BL_SYS.spendMoves ? BL_SYS.spendMoves(costMoves) : BL_SYS.spendMove());
+      if (costMoves > 0 && !(BL_SYS.spendMoves ? BL_SYS.spendMoves(costMoves) : BL_SYS.spendMove())) return;
       // Reload fresh state AFTER spendMove() so we never overwrite the decremented moves count!
       const nextSt = BL_SYS.load();
       const nextKey = c + ',' + r;
@@ -938,7 +930,7 @@ const BL_EXP = (() => {
         const maxDist = needStand ? 0 : 1;
         const dHere = hexDist(cur, [p.c, p.r]);
         if ((isDev && !fogOn) || dHere <= maxDist) triggerPoi(p);
-        else if (needStand && (dHere === 1 || (dHere === 2 && st.activeSteed === 'hopper'))) stepTo(p.c, p.r);
+        else if (needStand && (dHere === 1 || (dHere === 2 && (st.steeds || []).includes('hopper')))) stepTo(p.c, p.r);
         else info.innerHTML = `<b>${p.ic} ${p.name}</b> — ${needStand ? 'Step onto this hex' : 'Walk right up next to it (distance ≤ 1)'} to interact!`;
       });
       svg.querySelectorAll('[data-gate]').forEach(el => el.onclick = () => {

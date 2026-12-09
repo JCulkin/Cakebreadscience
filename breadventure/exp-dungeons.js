@@ -142,48 +142,48 @@ const BL_DUN = (() => {
       title: 'The Suspiciously Warm Bench',
       text: 'A stone bench outside Lab City radiating gentle heat. A brass plaque says: "High specific heat capacity. Still warm from last Tuesday."',
       opts: [
-        { lbl: 'Sit for 5 minutes and absorb infrared', out: 'Delightfully cosy! You gain +2 Mana and feel oddly prepared for P4b.' },
-        { lbl: 'Check underneath for dropped coins', out: 'You find 8 warm coins and a forgotten paperclip!' }
+        { lbl: 'Sit for 5 minutes and absorb infrared', out: 'Delightfully cosy! You gain +2 Mana and feel oddly prepared for P4b.', mana: 2, coins: 0 },
+        { lbl: 'Check underneath for dropped coins', out: 'You find 8 warm coins and a forgotten paperclip!', coins: 8 }
       ]
     },
     coatrack: {
       title: 'The Unclaimed Lab Coat Rack',
       text: 'A dusty coat stand outside Lab City Mall draped in 1,000-year-old white lab coats. Something crinkles in the left pocket.',
       opts: [
-        { lbl: 'Rummage through the pockets', out: 'You pull out a vintage First-Lab receipt and +10 coins!' },
-        { lbl: 'Check the name tags', out: 'Every single tag reads "A. CAKE (DO NOT BORROW)" — intriguing!' }
+        { lbl: 'Rummage through the pockets', out: 'You pull out a vintage First-Lab receipt and +10 coins!', coins: 10 },
+        { lbl: 'Check the name tags', out: 'Every single tag reads "A. CAKE (DO NOT BORROW)" — intriguing! (+5 coins tucked behind the collar)', coins: 5 }
       ]
     },
     signpost: {
       title: 'The Slightly Tilted Signpost',
       text: 'Four wooden arrows pointing in four opposite directions, all carefully painted "PROBABLY NORTH."',
       opts: [
-        { lbl: 'Spin it until it stops creaking', out: 'A hidden brass latch pops open inside the post — +12 coins!' },
-        { lbl: 'Ignore it and trust your compass', out: 'Smart! You spot a clear shortcut path along the dry-ice ridge.' }
+        { lbl: 'Spin it until it stops creaking', out: 'A hidden brass latch pops open inside the post — +12 coins!', coins: 12 },
+        { lbl: 'Ignore it and trust your compass', out: 'Smart! You spot a clear shortcut path along the dry-ice ridge (+1 Bonus Move!).', moves: 1, coins: 0 }
       ]
     },
     picnic: {
       title: 'The Floating Picnic',
       text: 'In the Upside-Down Orchard, a checkered cloth is pinned down with bricks while cucumber sandwiches hover peacefully two metres overhead.',
       opts: [
-        { lbl: 'Jump and snag a floating sandwich', out: 'Crisp, gravity-defying, and delicious (+5 HP!).' },
-        { lbl: 'Leave a coin on the cloth as payment', out: 'A floating apple drifts down into your pocket as a thank-you!' }
+        { lbl: 'Jump and snag a floating sandwich', out: 'Crisp, gravity-defying, and delicious (+5 HP!).', hp: 5, coins: 0 },
+        { lbl: 'Leave a polite note on the cloth', out: 'A floating apple drifts down with +8 coins pinned to the stem!', coins: 8 }
       ]
     },
     cart: {
       title: 'The Unlabelled Reagent Cart',
       text: 'Three suspiciously clear bottles sit on a wooden cart beside the Shallows road. Their labels dissolved in 1998.',
       opts: [
-        { lbl: 'Dip a drop of Universal Indicator in Bottle B', out: 'Turns bright green — pure neutral water! Safe to drink (+5 HP & +10 coins!).' },
-        { lbl: 'Politely wheel the cart off the road', out: 'Periodic League scouts thank you for good lab etiquette (+12 coins!).' }
+        { lbl: 'Dip a drop of Universal Indicator in Bottle B', out: 'Turns bright green — pure neutral water! Safe to drink (+5 HP & +10 coins!).', hp: 5, coins: 10 },
+        { lbl: 'Politely wheel the cart off the road', out: 'Periodic League scouts thank you for good lab etiquette (+12 coins!).', coins: 12 }
       ]
     },
     echo: {
       title: 'The Pedantic Echo',
       text: 'You peer into a terracotta Echo Canyon crevice and say "Hello!" The canyon waits 1.2 seconds and replies: "Actually, at 340 m/s, that cliff is 204 metres away."',
       opts: [
-        { lbl: 'Shout back "Distance = speed × time ÷ 2!"', out: 'The echo murmurs "Acceptable. Full marks." and rattles 10 coins down the ledge!' },
-        { lbl: 'Whisper a terrible pun instead', out: 'The canyon groans for 4 full seconds, shaking loose a shiny pebble (+8 coins!).' }
+        { lbl: 'Shout back "Distance = speed × time ÷ 2!"', out: 'The echo murmurs "Acceptable. Full marks." and rattles 10 coins down the ledge!', coins: 10 },
+        { lbl: 'Whisper a terrible pun instead', out: 'The canyon groans for 4 full seconds, shaking loose a shiny pebble (+8 coins!).', coins: 8 }
       ]
     }
   };
@@ -246,7 +246,8 @@ const BL_DUN = (() => {
       let body = '';
       if (step === 0) {
         const q = qs[qIdx];
-        body = `<div style="font-size:15px;font-weight:700;margin-bottom:8px">Q${qIdx + 1}/2: ${q.q}${shieldLeft > 0 ? ` <span style="font-size:11.5px;background:#fef9c3;border:1px solid #ca8a04;padding:1px 5px">🛡️ ${shieldLeft} Mistake Shield${shieldLeft > 1 ? 's' : ''} (${hasWoodlouse ? 'Woodlouse' : ''}${hasWoodlouse && hasRubber ? '+' : ''}${hasRubber ? 'Rubber' : ''})</span>` : ''}</div>
+        const shieldSrc = [hasWoodlouse && 'Woodlouse', hasRubber && 'Rubber', hasEnzyme && 'Enzyme'].filter(Boolean).join('+');
+        body = `<div style="font-size:15px;font-weight:700;margin-bottom:8px">Q${qIdx + 1}/2: ${q.q}${shieldLeft > 0 ? ` <span style="font-size:11.5px;background:#fef9c3;border:1px solid #ca8a04;padding:1px 5px">🛡️ ${shieldLeft} Mistake Shield${shieldLeft > 1 ? 's' : ''}${shieldSrc ? ` (${shieldSrc})` : ''}</span>` : ''}</div>
           <div style="display:grid;gap:6px">${q.opts.map((opt, i) => `<button type="button" data-ans="${i}" style="text-align:left;padding:7px 10px;font:700 13.5px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${opt.text}</button>`).join('')}</div>
           <div id="dunFeedback" style="margin-top:6px;font-size:13px;font-weight:700"></div>`;
       } else if (step === 1) {
@@ -460,12 +461,36 @@ const BL_DUN = (() => {
     if (oc) oc.onclick = () => { panelEl.hidden = true; };
     panelEl.querySelectorAll('[data-od]').forEach(b => b.onclick = () => {
       const out = panelEl.querySelector('#odOut');
+      const op = o.opts[+b.dataset.od];
+      if (!op) return;
+      panelEl.querySelectorAll('[data-od]').forEach(x => { x.disabled = true; x.style.opacity = x === b ? '1' : '0.45'; });
       let note = '';
       if (typeof BL_SYS !== 'undefined') {
-        const aw = BL_SYS.award({ coins: 10, onceKey: 'odd:' + id });
-        note = aw.ok ? ' (+10c added!)' : ' (Already claimed today!)';
+        const aw = BL_SYS.award({ coins: op.coins || 0, onceKey: 'odd:' + id });
+        if (aw.ok) {
+          const bits = [];
+          if (aw.coins > 0) bits.push(`+${aw.coins}c`);
+          if (op.hp && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
+            const cap = (ADV.stats && ADV.stats().hp) || 30;
+            ADV.S.health = Math.min(cap, ADV.S.health + op.hp);
+            try { if (ADV.save) ADV.save(); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: op.hp, healthCap: cap })).catch(() => {}); } catch (e) {}
+            bits.push(`+${op.hp} HP`);
+          }
+          if (op.mana && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
+            const cap = (ADV.stats && ADV.stats().mana) || 20;
+            ADV.S.mana = Math.min(cap, ADV.S.mana + op.mana);
+            try { if (ADV.save) ADV.save(); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
+            bits.push(`+${op.mana} Mana`);
+          }
+          if (op.moves) { BL_SYS.addMoves(op.moves); bits.push(`+${op.moves} Move`); }
+          note = bits.length ? ` (${bits.join(' & ')} applied!)` : '';
+        } else {
+          note = ` (${aw.msg || 'Already claimed today!'})`;
+        }
       }
-      out.textContent = '★ ' + o.opts[+b.dataset.od].out + note;
+      out.textContent = '★ ' + op.out + note;
       if (onUpdate) onUpdate();
     });
   }

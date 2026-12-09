@@ -34,9 +34,9 @@ const BL_END = (() => {
       id: 'notes14', sci: 'c', unlockQuest: 'notes14', name: 'Chain 3 · The 14 First-Lab Sticky Notes', reward: 'Unlocks M.A.R.V.-42\'s Secret Archive + 80 coins & +30 Rep!',
       biomes: ['labcity', 'sublimation', 'prism'],
       steps: [
-        'Collect Notes #1–5 across Ring 1 (Lab City, Equilibrium Valley, Fungal Woods, Shallows, Clockfields).',
-        'Collect Notes #6–10 across Ring 2 (Old Mini Greenhouse, Osmosis Fjord, Alkali Flats, Static Hills, Sublimation).',
-        'Collect Notes #11–14 across Ring 3 (Magnetic Badlands, Prism Peaks, Echo Canyons, The Syllabus).'
+        'Collect Notes #1–5 across Lab City, Deep Fungal Woods, Equilibrium Valley, Osmosis Fjord & Old Mini Greenhouse.',
+        'Collect Notes #6–10 across Sublimation Crags, Clockfields, Shallows, Alkali Flats & Static Hills.',
+        'Collect Notes #11–14 across Prism Peaks, Magnetic Badlands, Echo Canyons & The Syllabus.'
       ]
     }
   ];
@@ -318,7 +318,8 @@ const BL_END = (() => {
           draw();
         } else if (shieldLeft > 0) {
           shieldLeft--;
-          if (mochaAvail) {
+          // Burn free permanent shields first; only consume the paid 30c Bitumen Mocha on the final shield!
+          if (mochaAvail && shieldLeft === 0) {
             mochaAvail = false;
             const curS = load();
             if (curS.shopBuffs && curS.shopBuffs.mocha) { delete curS.shopBuffs.mocha; save(curS); }
@@ -415,8 +416,9 @@ const BL_END = (() => {
       if (flCl) flCl.onclick = () => { panelEl.hidden = true; };
       const nx = panelEl.querySelector('#flNext');
       if (nx) nx.onclick = () => {
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) return;
         if (st < 2) { gateQuiz = pickQs('', 1)[0]; draw(); }
-        else { s.firstLabStage = st + 1; save(s); draw(); if (onUpdate) onUpdate(); }
+        else { const curS = load(); curS.firstLabStage = (curS.firstLabStage || 0) + 1; save(curS); draw(); if (onUpdate) onUpdate(); }
       };
       panelEl.querySelectorAll('[data-flq]').forEach(btn => btn.onclick = () => {
         if (!gateQuiz) return;
@@ -441,6 +443,7 @@ const BL_END = (() => {
         }
       });
       panelEl.querySelectorAll('[data-dil]').forEach(btn => btn.onclick = () => {
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) return;
         const curS = load();
         curS.dilemmas = curS.dilemmas || {}; curS.dilemmas[btn.dataset.dil] = btn.dataset.v;
         save(curS);
