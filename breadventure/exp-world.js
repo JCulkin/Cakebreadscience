@@ -739,5 +739,5 @@ const BL_EXP = (() => {
     }
   }
 
-  return { CCOLS, CROWS, ZONES, GATES, UNDERWORLD_LINKS, POIS, ROAMERS, BIOME_GATE, zoneGateFor, hasWaterBetween, biomeAt, dailyWeather, weeklyBounties, roamingPos, mount, refresh };
+  return { CCOLS, CROWS, ZONES, GATES, UNDERWORLD_LINKS, POIS, ROAMERS, ROADS, WEATHER_MODES, NOTICE_POOL, BIOME_GATE, zoneGateFor, hasWaterBetween, biomeAt, dailyWeather, weeklyBounties, roamingPos, mount, refresh };
 })();

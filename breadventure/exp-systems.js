@@ -582,5 +582,5 @@ const BL_SYS = (() => {
     return s.moves;
   }
 
-  return { GUILDS, STEEDS, FAMILIARS, CHARMS, FOOD_SAMPLES, REAGENTS, load, save, syncFromCloud, getCoins, spendCoins, award, getMoves, spendMove, spendMoves, addMoves, checkGate, testFood, claimLostFound, renderHub };
+  return { GUILDS, STEEDS, FAMILIARS, CHARMS, FOOD_SAMPLES, REAGENTS, LOST_FOUND_POOL, RANK_THRESH, load, save, syncFromCloud, getCoins, spendCoins, award, getMoves, spendMove, spendMoves, addMoves, checkGate, testFood, claimLostFound, renderHub };
 })();
