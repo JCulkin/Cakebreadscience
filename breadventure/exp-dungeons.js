@@ -234,7 +234,8 @@ const BL_DUN = (() => {
     const st0 = typeof BL_SYS !== 'undefined' ? BL_SYS.load() : {};
     const hasRubber = (st0.charms || []).includes('rubber');
     const hasWoodlouse = (st0.steeds || []).includes('woodlouse');
-    let step = 0, qIdx = 0, choiceOut = '', rewardSummary = '', shieldLeft = (hasRubber ? 1 : 0) + (hasWoodlouse ? 1 : 0);
+    const hasEnzyme = st0.activeClass === 'enzyme';
+    let step = 0, qIdx = 0, choiceOut = '', rewardSummary = '', shieldLeft = (hasRubber ? 1 : 0) + (hasWoodlouse ? 1 : 0) + (hasEnzyme ? 1 : 0);
 
     function draw() {
       const bar = `<div style="display:flex;gap:5px;margin-bottom:8px;font:800 11.5px Barlow;text-transform:uppercase">
@@ -268,7 +269,8 @@ const BL_DUN = (() => {
         ${bar}${body}
       </div>`;
 
-      panelEl.querySelector('#dunCloseBtn').onclick = () => { panelEl.hidden = true; };
+      const dcBtn = panelEl.querySelector('#dunCloseBtn');
+      if (dcBtn) dcBtn.onclick = () => { panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
         const q = qs[qIdx], picked = q.opts[+b.dataset.ans];
         const fb = panelEl.querySelector('#dunFeedback');
@@ -327,102 +329,119 @@ const BL_DUN = (() => {
   function openShop(id, panelEl, onUpdate) {
     const sh = SHOPS[id]; if (!sh || !panelEl) return;
     panelEl.hidden = false;
-    panelEl.innerHTML = `<div style="background:#fffdf5;color:#111;border-bottom:2px solid #111;padding:11px 14px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-        <b>🛍️ ${sh.name} (${sh.zone})</b>
-        <button type="button" id="shCloseBtn" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
-      </div>
-      <div style="font-size:13px;font-style:italic;color:#52525b;margin-bottom:8px">${sh.npc}: ${sh.line}</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">${sh.stock.map((it, i) => `
-        <div style="border:1.5px solid #111;padding:7px 9px;background:#fff">
-          <b>${it.name}</b> <span style="font-size:12px;color:#b45309;font-weight:800">${it.cost}c</span>
-          <div style="font-size:12px;color:#52525b;margin:2px 0 6px">${it.desc}</div>
-          <button type="button" data-buy="${i}" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#fde047;cursor:pointer">Buy (${it.cost}c)</button>
-        </div>`).join('')}</div>
-      <div id="shOut" style="margin-top:6px;font-size:13px;font-weight:700;color:#15803d"></div>
-    </div>`;
-    panelEl.querySelector('#shCloseBtn').onclick = () => { panelEl.hidden = true; };
-    panelEl.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
-      const it = sh.stock[+b.dataset.buy], out = panelEl.querySelector('#shOut');
-      if (typeof BL_SYS !== 'undefined' && !BL_SYS.spendCoins(it.cost)) {
-        out.style.color = '#dc2626';
-        out.textContent = `Not enough coins! Need ${it.cost}c (you have ${BL_SYS.getCoins()}c).`;
-        return;
-      }
-      let eff = it.desc;
-      if (typeof BL_SYS !== 'undefined') {
-        const s = BL_SYS.load();
-        s.shopBuffs = s.shopBuffs || {};
-        if (it.id === 'turgid' || it.id === 'rations') {
-          if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
-            const cap = (ADV.stats && ADV.stats().hp) || 30, delta = it.id === 'turgid' ? 8 : 6;
-            ADV.S.health = Math.min(cap, ADV.S.health + delta);
-            try { if (ADV.save) ADV.save(); } catch (e) {}
-            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: delta, healthCap: cap })).catch(() => {}); } catch (e) {}
-          }
-          BL_SYS.addMoves(1);
-          eff = `Restored HP & +1 Bonus Move (now ${BL_SYS.getMoves()} moves)!`;
-        } else if (it.id === 'wax') {
-          s.shopBuffs.wax = true; BL_SYS.save(s);
-          BL_SYS.award({ sci: 'bio', rep: 10 });
-          eff = 'Alkali mist wax applied & +10 Compost Rep!';
-        } else if (it.id === 'grease') {
-          s.shopBuffs.grease = true; BL_SYS.save(s);
-          BL_SYS.addMoves(2);
-          eff = `+2 Bonus Moves now (total ${BL_SYS.getMoves()}) + +1 Steed move tomorrow!`;
-        } else if (it.id === 'spring') {
-          BL_SYS.addMoves(1);
-          BL_SYS.award({ sci: 'phys', rep: 15 });
-          eff = '+15 Newtonians Rep & +1 Bonus Move!';
-        } else if (it.id === 'mystcharm') {
-          const unowned = (BL_SYS.CHARMS || []).filter(c => !(s.charms || []).includes(c.id));
-          if (unowned.length) {
-            const pick = unowned[Math.floor(Math.random() * unowned.length)];
-            s.charms = (s.charms || []).concat(pick.id); BL_SYS.save(s);
-            eff = `Unlocked Pencil Case Charm: ${pick.ic} ${pick.name}!`;
-          } else {
-            BL_SYS.award({ sci: 'chem', rep: 20 });
-            eff = 'All charms already owned — gained +20 Periodic Rep instead!';
-          }
-        } else if (it.id === 'footnote') {
-          s.notesFound = s.notesFound || [];
-          const noteBiomes = ['labcity', 'fungal', 'valley', 'osmosis', 'jungle', 'sublimation', 'clock', 'shallows', 'reef', 'static', 'prism', 'magnetic', 'echo', 'crammer'];
-          const visitedBiomes = new Set();
-          if (typeof BL_EXP !== 'undefined' && BL_EXP.biomeAt) {
-            (s.visited || []).forEach(k => { const [vc, vr] = k.split(',').map(Number); if (!isNaN(vc)) visitedBiomes.add(BL_EXP.biomeAt(vc, vr)); });
-          }
-          const alreadyHave = new Set(s.notesFound);
-          noteBiomes.forEach((bm, idx) => { if (visitedBiomes.has(bm)) alreadyHave.add(idx + 1); });
-          const missing = Array.from({ length: 14 }, (_, idx) => idx + 1).filter(n => !alreadyHave.has(n));
-          if (missing.length) {
-            const n = missing[0];
-            s.notesFound.push(n); BL_SYS.save(s);
-            eff = `Uncovered First-Lab Sticky Note #${n} in your Chains & 14 Notes archive!`;
-          } else {
-            BL_SYS.award({ sci: 'phys', rep: 15 });
-            eff = 'All 14 Sticky Notes already found — gained +15 Rep!';
-          }
-        } else if (it.id === 'anhydrous') {
-          s.shopBuffs.anhydrous = true; BL_SYS.save(s);
-          eff = 'Equipped! Your next Chem/Water Boss starts with −1 HP!';
-        } else if (it.id === 'espresso') {
-          if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
-            const cap = (ADV.stats && ADV.stats().mana) || 20;
-            ADV.S.mana = Math.min(cap, ADV.S.mana + 4);
-            try { if (ADV.save) ADV.save(); } catch (e) {}
-            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
-          }
-          BL_SYS.addMoves(1);
-          eff = `+4 Mana & +1 Bonus Move (total ${BL_SYS.getMoves()})!`;
-        } else if (it.id === 'mocha') {
-          s.shopBuffs.mocha = true; BL_SYS.save(s);
-          eff = 'Equipped! Absorbs your next wrong answer in a Zone Boss fight!';
+    function drawShop(msg, err) {
+      const curSt = typeof BL_SYS !== 'undefined' ? BL_SYS.load() : {};
+      const buffs = curSt.shopBuffs || {};
+      const oneTimeBuffs = new Set(['wax', 'grease', 'anhydrous', 'mocha']);
+      panelEl.innerHTML = `<div style="background:#fffdf5;color:#111;border-bottom:2px solid #111;padding:11px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <b>🛍️ ${sh.name} (${sh.zone})</b>
+          <button type="button" id="shCloseBtn" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
+        </div>
+        <div style="font-size:13px;font-style:italic;color:#52525b;margin-bottom:8px">${sh.npc}: ${sh.line}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">${sh.stock.map((it, i) => {
+          const active = oneTimeBuffs.has(it.id) && !!buffs[it.id];
+          return `<div style="border:1.5px solid #111;padding:7px 9px;background:${active ? '#dcfce7' : '#fff'}">
+            <b>${it.name}</b> <span style="font-size:12px;color:#b45309;font-weight:800">${it.cost}c</span>
+            <div style="font-size:12px;color:#52525b;margin:2px 0 6px">${it.desc}</div>
+            <button type="button" data-buy="${i}" ${active ? 'disabled' : ''} style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:${active ? '#16a34a' : '#fde047'};color:${active ? '#fff' : '#111'};cursor:${active ? 'default' : 'pointer'}">${active ? 'Active Buff ✓' : `Buy (${it.cost}c)`}</button>
+          </div>`;
+        }).join('')}</div>
+        <div id="shOut" style="margin-top:6px;font-size:13px;font-weight:700;color:${err ? '#dc2626' : '#15803d'}">${msg || ''}</div>
+      </div>`;
+      const sc = panelEl.querySelector('#shCloseBtn');
+      if (sc) sc.onclick = () => { panelEl.hidden = true; };
+      panelEl.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
+        const it = sh.stock[+b.dataset.buy];
+        if (!it) return;
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+          drawShop('🔒 View-only mode (offline or open in another tab) — reconnect to buy items.', true);
+          return;
         }
-      }
-      out.style.color = '#15803d';
-      out.textContent = `✓ Bought ${it.name} for ${it.cost}c! ${eff}`;
-      if (onUpdate) onUpdate();
-    });
+        const checkS = typeof BL_SYS !== 'undefined' ? BL_SYS.load() : {};
+        if (oneTimeBuffs.has(it.id) && checkS.shopBuffs && checkS.shopBuffs[it.id]) {
+          drawShop(`${it.name} is already active! Use it before buying another.`, true);
+          return;
+        }
+        if (typeof BL_SYS !== 'undefined' && !BL_SYS.spendCoins(it.cost)) {
+          drawShop(`Not enough coins! Need ${it.cost}c (you have ${BL_SYS.getCoins()}c).`, true);
+          return;
+        }
+        let eff = it.desc;
+        if (typeof BL_SYS !== 'undefined') {
+          const s = BL_SYS.load();
+          s.shopBuffs = s.shopBuffs || {};
+          if (it.id === 'turgid' || it.id === 'rations') {
+            if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
+              const cap = (ADV.stats && ADV.stats().hp) || 30, delta = it.id === 'turgid' ? 8 : 6;
+              ADV.S.health = Math.min(cap, ADV.S.health + delta);
+              try { if (ADV.save) ADV.save(); } catch (e) {}
+              try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: delta, healthCap: cap })).catch(() => {}); } catch (e) {}
+            }
+            BL_SYS.addMoves(1);
+            eff = `Restored HP & +1 Bonus Move (now ${BL_SYS.getMoves()} moves)!`;
+          } else if (it.id === 'wax') {
+            s.shopBuffs.wax = true; BL_SYS.save(s);
+            BL_SYS.award({ sci: 'bio', rep: 10 });
+            eff = 'Alkali mist wax applied & +10 Compost Rep!';
+          } else if (it.id === 'grease') {
+            s.shopBuffs.grease = true; BL_SYS.save(s);
+            BL_SYS.addMoves(2);
+            eff = `+2 Bonus Moves now (total ${BL_SYS.getMoves()}) + +1 Steed move tomorrow!`;
+          } else if (it.id === 'spring') {
+            BL_SYS.addMoves(1);
+            BL_SYS.award({ sci: 'phys', rep: 15 });
+            eff = '+15 Newtonians Rep & +1 Bonus Move!';
+          } else if (it.id === 'mystcharm') {
+            const unowned = (BL_SYS.CHARMS || []).filter(c => !(s.charms || []).includes(c.id));
+            if (unowned.length) {
+              const pick = unowned[Math.floor(Math.random() * unowned.length)];
+              s.charms = (s.charms || []).concat(pick.id); BL_SYS.save(s);
+              eff = `Unlocked Pencil Case Charm: ${pick.ic} ${pick.name}!`;
+            } else {
+              BL_SYS.award({ sci: 'chem', rep: 20 });
+              eff = 'All charms already owned — gained +20 Periodic Rep instead!';
+            }
+          } else if (it.id === 'footnote') {
+            s.notesFound = s.notesFound || [];
+            const noteBiomes = ['labcity', 'fungal', 'valley', 'osmosis', 'jungle', 'sublimation', 'clock', 'shallows', 'reef', 'static', 'prism', 'magnetic', 'echo', 'crammer'];
+            const visitedBiomes = new Set();
+            if (typeof BL_EXP !== 'undefined' && BL_EXP.biomeAt) {
+              (s.visited || []).forEach(k => { const [vc, vr] = k.split(',').map(Number); if (!isNaN(vc)) visitedBiomes.add(BL_EXP.biomeAt(vc, vr)); });
+            }
+            const alreadyHave = new Set(s.notesFound);
+            noteBiomes.forEach((bm, idx) => { if (visitedBiomes.has(bm)) alreadyHave.add(idx + 1); });
+            const missing = Array.from({ length: 14 }, (_, idx) => idx + 1).filter(n => !alreadyHave.has(n));
+            if (missing.length) {
+              const n = missing[0];
+              s.notesFound.push(n); BL_SYS.save(s);
+              eff = `Uncovered First-Lab Sticky Note #${n} in your Chains & 14 Notes archive!`;
+            } else {
+              BL_SYS.award({ sci: 'phys', rep: 15 });
+              eff = 'All 14 Sticky Notes already found — gained +15 Rep!';
+            }
+          } else if (it.id === 'anhydrous') {
+            s.shopBuffs.anhydrous = true; BL_SYS.save(s);
+            eff = 'Equipped! Your next Chem/Water Boss starts with −1 HP!';
+          } else if (it.id === 'espresso') {
+            if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
+              const cap = (ADV.stats && ADV.stats().mana) || 20;
+              ADV.S.mana = Math.min(cap, ADV.S.mana + 4);
+              try { if (ADV.save) ADV.save(); } catch (e) {}
+              try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
+            }
+            BL_SYS.addMoves(1);
+            eff = `+4 Mana & +1 Bonus Move (total ${BL_SYS.getMoves()})!`;
+          } else if (it.id === 'mocha') {
+            s.shopBuffs.mocha = true; BL_SYS.save(s);
+            eff = 'Equipped! Absorbs your next wrong answer in a Zone Boss fight!';
+          }
+        }
+        drawShop(`✓ Bought ${it.name} for ${it.cost}c! ${eff}`, false);
+        if (onUpdate) onUpdate();
+      });
+    }
+    drawShop('', false);
   }
 
   function openOddity(id, panelEl, onUpdate) {
@@ -437,7 +456,8 @@ const BL_DUN = (() => {
       <div style="display:grid;gap:6px">${o.opts.map((op, i) => `<button type="button" data-od="${i}" style="text-align:left;padding:6px 10px;font:700 13px Barlow;border:2px solid #111;background:#fff;cursor:pointer">▸ ${op.lbl}</button>`).join('')}</div>
       <div id="odOut" style="margin-top:8px;font-size:13.5px;font-weight:700;color:#14532d"></div>
     </div>`;
-    panelEl.querySelector('#odCloseBtn').onclick = () => { panelEl.hidden = true; };
+    const oc = panelEl.querySelector('#odCloseBtn');
+    if (oc) oc.onclick = () => { panelEl.hidden = true; };
     panelEl.querySelectorAll('[data-od]').forEach(b => b.onclick = () => {
       const out = panelEl.querySelector('#odOut');
       let note = '';
@@ -463,7 +483,8 @@ const BL_DUN = (() => {
         ${STICKY_NOTES.map(n => `<div style="background:#fef9c3;border:1.5px solid #ca8a04;padding:7px 9px;font-size:12.5px">${n}</div>`).join('')}
       </div>
     </div>`;
-    panelEl.querySelector('#ntCloseBtn').onclick = () => { panelEl.hidden = true; };
+    const nc = panelEl.querySelector('#ntCloseBtn');
+    if (nc) nc.onclick = () => { panelEl.hidden = true; };
   }
 
   return { DUNGEONS, SHOPS, ODDITIES, STICKY_NOTES, openDungeon, openShop, openOddity, openNotes };

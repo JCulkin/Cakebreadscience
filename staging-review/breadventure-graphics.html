@@ -380,13 +380,13 @@ table.pt-tbl tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
   <!-- ==================== 6. GIANT 10× SEAMLESS 2.5D HEX CONTINENT ==================== -->
   <section class="sec" id="zones">
     <div class="sec-hd">
-      <div class="sec-title"><span class="snum">06</span><h2>The Full 60×38 (+10% Bigger) Varied-Geometry Continent <small>fjords, headlands, salt-bay, 54 clickable POIs &amp; 14 event pins!</small></h2></div>
+      <div class="sec-title"><span class="snum">06</span><h2>The Full 60×38 (+10% Bigger) Varied-Geometry Continent <small>fjords, headlands, salt-bay, 49 BFS-verified POIs &amp; 8 airtight gates!</small></h2></div>
     </div>
-    <p class="lede">Expanded <b>+10% to 60×38 hexes</b> with dramatic, varied coastline &amp; inland geometry (deep carving Osmosis Fjord, twin jagged eastern headlands, southern crescent Alkali Salt-Bay, ruler-straight Syllabus plateau, and untouched Live Cakeland Island in the Great Inland Lake) — packed with <b>54 clickable towns, mini-dungeons, bosses, roaming NPCs &amp; roadside event pins</b>! Use the layer toggles below to inspect everything.</p>
+    <p class="lede">Expanded <b>+10% to 60×38 hexes</b> with dramatic, varied coastline &amp; inland geometry (deep carving Osmosis Fjord, twin jagged eastern headlands, southern crescent Alkali Salt-Bay, ruler-straight Syllabus plateau, and untouched Live Cakeland Island in the Great Inland Lake) — packed with <b>49 BFS-verified clickable towns, mini-dungeons, bosses, solo dens, roaming NPCs &amp; roadside event pins</b>! Use the layer toggles below to inspect everything.</p>
 
     <div class="gmap-box">
       <div class="gmap-top">
-        <b>Full Expanded Breadventure Land · 60×38 Varied-Geometry Hex Continent (54 Clickable Places &amp; Events!)</b>
+        <b>Full Expanded Breadventure Land · 60×38 Varied-Geometry Hex Continent (49 Verified Playable POIs!)</b>
         <span style="font-size:12.5px;color:#cbd5e1">Drag map to pan · Toggle layers · Click any landmark or ❓ event pin!</span>
       </div>
       <div class="gmap-tools">
@@ -418,7 +418,7 @@ table.pt-tbl tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
         <svg id="svgFullContinent" class="gmap-svg" viewBox="0 0 2140 1200" width="2140" height="1200"></svg>
       </div>
       <div class="gmap-info" id="gmapInfo">
-        <div><b>Click any of the 54 landmarks, mini-dungeons, bosses or ❓ event pins!</b> Toggle layers above or click any zone jump button to zoom right in.</div>
+        <div><b>Click any of the landmarks, mini-dungeons, bosses or ❓ event pins!</b> Toggle layers above or click any zone jump button to zoom right in.</div>
         <span class="st liked">60×38 Varied Continent</span>
       </div>
     </div>
@@ -998,7 +998,7 @@ table.pt-tbl tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
   });
 
   const ZONES_META = [
-    { id:'heart', name:'Untouched Live Cakeland Island', c:29, r:29, tag:'✓ LIVE ACT 1–2', desc:'100% untouched live 20×13 island inside the Great Inland Lake! Connects post-Crumbmaw via (0,4) Broken Bridge & (18,7) Ancient Gate.' },
+    { id:'heart', name:'Untouched Live Cakeland Island', c:28, r:29, tag:'✓ LIVE ACT 1–2', desc:'100% untouched live 20×13 island inside the Great Inland Lake! Connects post-Crumbmaw via (0,4) Broken Bridge & (18,7) Ancient Gate.' },
     { id:'labcity', name:'Lab City (Town Hub)', c:29, r:18, tag:'★ LOCKED HUB', desc:'Breadventure Mall, 4 Chapter Houses, Lost & Found, Weekly Zero-Admin Noticeboard & the Cobblestone Leak bubbling UP from the late-game Buried First Lab!' },
     { id:'valley', name:'The Equilibrium Valley (Rivendell ★)', c:21, r:12, tag:'★ LOCKED SANCTUARY', desc:'Our version of Rivendell! Hidden mountain-waterfall gorge where the Glacial River cascades past glowing bioluminescent bridges, an ancient First-Lab waterwheel & full-heal spring!' },
     { id:'fungal', name:'Deep Fungal Woods (Compost HQ)', c:18, r:18, tag:'★ LOCKED HQ', desc:'Granny Mycelia\'s Compost Guildhall, Dormant Seed Vault, bog hollows & NEW Bio Boss pitch: The Misplaced Mitochondrion!' },
@@ -1019,7 +1019,7 @@ table.pt-tbl tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
   /* 54 CLICKABLE POIS ACROSS 4 LAYERS: place | boss | event | roam */
   const CONTINENT_POIS = [
     // --- PLACES, HALLS & MINI-DUNGEONS (22) ---
-    { ly:'place', c:29, r:29, sz:38, img: () => safeAdvIcon('home'), title:'The Cakelab (Live Start · Untouched)', desc:'Your live Act 1 starting base on Cakeland Island — zero changes before Crumbmaw!' },
+    { ly:'place', c:28, r:29, sz:38, img: () => safeAdvIcon('home'), title:'The Cakelab (Live Start · Untouched)', desc:'Your live Act 1 starting base on Cakeland Island — zero changes before Crumbmaw!' },
     { ly:'place', c:23, r:28, sz:30, img: () => renderGrid(SPRITES.sc_signpost, 'sc_sp'), title:'Live Exit (0,4): The Broken Bridge', desc:'Your existing bland.js west exit — repaired post-Crumbmaw onto the road to Lab City!' },
     { ly:'place', c:35, r:29, sz:30, img: () => renderGrid(SPRITES.sc_exphook, 'sc_eh'), title:'Live Exit (18,7): The Ancient Gate', desc:'Your existing bland.js east exit — opens onto Shallows & Clockfields!' },
     { ly:'place', c:29, r:18, sz:48, img: () => BV_STUDIO.resolve('world', 'town_chapter_houses')[0].src, title:'Lab City · Mall, 4 Chapter Houses & Noticeboard', desc:'Central hub! Till & Bell\'s Mall, 4 Chapter Houses, Weekly Zero-Admin Noticeboard & Cobblestone Leak!' },
@@ -1059,7 +1059,7 @@ table.pt-tbl tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
 
     // --- 8 POKEMON/WOW PACING GATES & 3 PATHWAY DUNGEONS (11) ---
     { ly:'gate', c:13, r:16, sz:26, img: () => renderGrid(SPRITES.sc_gate, 'sc_gt'), title:'GATE 3 (Hard · Tool/Steed): Dense Bramble Wall', desc:'Blocks The Old Mini Greenhouse! Clear with Compost Rank 2 Pruning Shears OR Overclocked Lawnmower steed!' },
-    { ly:'gate', c:15, r:23, sz:26, img: () => renderGrid(SPRITES.sc_gate, 'sc_gt'), title:'GATE 4 (Hard · Boss/Quest): Brackish Sluice Gate', desc:'Blocks Osmosis Fjord! Unlocked by beating The Misplaced Mitochondrion or fetching Tide-Watcher Sal\'s Osmosis Key.' },
+    { ly:'gate', c:16, r:23, sz:26, img: () => renderGrid(SPRITES.sc_gate, 'sc_gt'), title:'GATE 4 (Hard · Boss/Quest): Brackish Sluice Gate', desc:'Bridge sluice controlling the tidal path into Osmosis Fjord! Unlocked by beating The Misplaced Mitochondrion or fetching Tide-Watcher Sal\'s Osmosis Key.' },
     { ly:'gate', c:41, r:30, sz:26, img: () => renderGrid(SPRITES.sc_gate, 'sc_gt'), title:'GATE 5 (Soft · Hazard): Fizzing Alkali Mist', desc:'Pokémon-style Soft Gate! Deals hazard damage per step into The Alkali Flats until you hold Periodic Rank 2 Gear or clear Great Neutralisation Spill!' },
     { ly:'gate', c:48, r:16, sz:26, img: () => renderGrid(SPRITES.sc_gate, 'sc_gt'), title:'GATE 6 (Steed OR Dungeon): Granite Ridge Rockfall', desc:'Blocks Magnetic Badlands! Leap it with Sentient Pogo Stick (F = kx) OR clear the Fault-Line Passage dungeon!' },
     { ly:'gate', c:48, r:24, sz:26, img: () => renderGrid(SPRITES.sc_gate, 'sc_gt'), title:'GATE 7 (Hard · Guild Tool): Broken Prism Switchbacks', desc:'Blocks Prism Peaks & Echo Canyons! Requires Newtonians Rank 2 Tool or recovering 2 Stolen Units.' },
@@ -1082,8 +1082,8 @@ table.pt-tbl tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
     { ly:'event', c:38, r:22, sz:24, img: () => renderGrid(SPRITES.sc_event, 'sc_ev'), title:'EVENT ★: The Unlabelled Reagent Cart', desc:'Three suspiciously clear bottles left beside the Shallows road — test one with indicator or walk quietly away?' },
     { ly:'event', c:42, r:33, sz:24, img: () => renderGrid(SPRITES.sc_event, 'sc_ev'), title:'EVENT: The Fizzing Lilac Puddle', desc:'Something Group-1 just jumped into an Alkali Flats tide-pool! Grab a potassium shard before it vanishes!' },
     { ly:'event', c:48, r:33, sz:24, img: () => renderGrid(SPRITES.sc_event, 'sc_ev'), title:'EVENT ★: The Pedantic Echo', desc:'Shout anything into this Echo Canyon crevice and it bounces back correcting your units ("metres per second, actually!").' },
-    { ly:'event', c:57, r:15, sz:26, img: () => renderGrid(SPRITES.sc_chest, 'sc_ch'), title:'TREASURE COVE 1 (Space Hopper Hop!): Magnetic Sea-Stack', desc:'Offshore rock off Magnetic Badlands — hop 1 water tile with Gerald the Space Hopper for a Cursed Chest!' },
-    { ly:'event', c:56, r:24, sz:26, img: () => renderGrid(SPRITES.sc_chest, 'sc_ch'), title:'TREASURE COVE 2 (Space Hopper Hop!): Prism Islet', desc:'Tiny glowing islet off Prism Peaks hiding First-Lab Sticky Note #11 & rare optics loot!' },
+    { ly:'event', c:58, r:15, sz:26, img: () => renderGrid(SPRITES.sc_chest, 'sc_ch'), title:'TREASURE COVE 1 (Space Hopper Hop!): Magnetic Sea-Stack', desc:'Offshore rock off Magnetic Badlands — hop 1 water tile with Gerald the Space Hopper for a Cursed Chest!' },
+    { ly:'event', c:58, r:24, sz:26, img: () => renderGrid(SPRITES.sc_chest, 'sc_ch'), title:'TREASURE COVE 2 (Space Hopper Hop!): Prism Islet', desc:'Tiny glowing islet off Prism Peaks hiding First-Lab Sticky Note #11 & rare optics loot!' },
     { ly:'event', c:17, r:27, sz:26, img: () => renderGrid(SPRITES.sc_chest, 'sc_ch'), title:'TREASURE COVE 3 (Pogo Cliff Leap!): Fjord Cliff Alcove', desc:'Dead-end cliff shelf overlooking Osmosis Fjord — leap up with Sentient Pogo Stick for rare Bio gear!' },
 
     // --- ROAMING NPCS & FUTURE EXPANSION HOOKS (6) ---

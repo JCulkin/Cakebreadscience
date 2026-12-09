@@ -1497,6 +1497,7 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
       BL_EXP.refresh();
     }
   }
+  window.BL_EXP_CAN_ACT = () => !QE.user || (shared && !tabLocked);
   window.openExpContinent = openExp;
   window.refreshExpEntry = refreshExpEntry;
   refreshExpEntry();

@@ -169,6 +169,16 @@ const BL_SYS = (() => {
     for (const k of ['bio', 'chem', 'phys', 'rote']) {
       s.guilds[k] = Math.max(s.guilds[k] || 0, rankFromRep(s.rep[k] || 0));
     }
+    // Prune expired daily keys from claimedToday so RTDB/localStorage never grow unbounded over a school year!
+    if (s.claimedToday && typeof s.claimedToday === 'object') {
+      const today = todayStr();
+      for (const ck of Object.keys(s.claimedToday)) {
+        const v = s.claimedToday[ck];
+        if (v === 'forever') continue;
+        if (ck.startsWith('star:') && ck !== 'star:' + today) { delete s.claimedToday[ck]; continue; }
+        if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && v < today) delete s.claimedToday[ck];
+      }
+    }
     // Always clamp moves <= 10 to satisfy Firebase RTDB bland/exp/$uid/moves validation rule!
     s.moves = Math.max(0, Math.min(10, Math.round(s.moves || 0)));
     s.updatedAt = Date.now();
@@ -221,6 +231,10 @@ const BL_SYS = (() => {
     return false;
   }
 
+  function canActNow() {
+    if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function') return !!window.BL_EXP_CAN_ACT();
+    return true;
+  }
   function flushCoins() {
     try { if (typeof ADV !== 'undefined' && ADV.save) ADV.save(); } catch (e) {}
     try { if (typeof QE !== 'undefined' && QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {}); } catch (e) {}
@@ -230,6 +244,7 @@ const BL_SYS = (() => {
     return load().localCoins || 0;
   }
   function spendCoins(cost) {
+    if (!canActNow()) return false;
     cost = Math.max(0, Math.round(cost || 0));
     if (getCoins() < cost) return false;
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number' && typeof QE !== 'undefined' && QE.user) {
@@ -240,31 +255,40 @@ const BL_SYS = (() => {
     const s = load(); s.localCoins = Math.max(0, (s.localCoins || 0) - cost); save(s);
     return true;
   }
-  function award({ coins = 0, sci = null, rep = 0, onceKey = null } = {}) {
+  function award({ coins = 0, sci = null, rep = 0, onceKey = null, permanent = false } = {}) {
     const s = load(), today = todayStr();
     if (onceKey) {
-      if (s.claimedToday[onceKey] === today) return { ok: false, msg: 'Already claimed today!' };
-      s.claimedToday[onceKey] = today;
+      const prev = s.claimedToday[onceKey];
+      if (prev === 'forever' || (!permanent && prev === today)) return { ok: false, msg: permanent ? 'Already claimed!' : 'Already claimed today!' };
+      s.claimedToday[onceKey] = permanent ? 'forever' : today;
     }
-    // Apply real progression multipliers: Balanced Lunchbox (+15%), Lucky Pencil (+10%), Petri Dish (+15% on dens/oddities), Standard Kg (+20% Physics Rep)!
+    // Apply real progression multipliers: Balanced Lunchbox (+15%, or +25% for Compost Whisperer!), Lucky Pencil (+10%), Familiars & Rank 3 Classes!
     const lunchDone = FOOD_SAMPLES.every(x => s.lunchbox && s.lunchbox.tested && s.lunchbox.tested[x.id]);
+    const lunchPct = lunchDone ? (s.activeClass === 'compost' ? 0.25 : 0.15) : 0;
     const petriBonus = (s.activeFamiliar === 'petri' && onceKey && /^(den|odd):/.test(onceKey)) ? 0.15 : 0;
     const kgBonus = (s.activeFamiliar === 'kg' && sci === 'phys') ? 0.20 : 0;
-    const mult = 1 + (lunchDone ? 0.15 : 0) + ((s.charms || []).includes('pencil') ? 0.10 : 0) + petriBonus;
+    const clsCoinBonus = (s.activeClass === 'juggler' && onceKey && /^boss:/.test(onceKey) ? 0.20 : 0)
+      + (s.activeClass === 'protractor' && sci === 'phys' ? 0.25 : 0)
+      + (s.activeClass === 'ponddip' && onceKey && /^cove:/.test(onceKey) ? 0.25 : 0);
+    const clsRepBonus = (s.activeClass === 'pendulum' ? 0.20 : 0)
+      + (s.activeClass === 'ponddip' && onceKey && /^(cove|den):/.test(onceKey) ? 0.20 : 0);
+    const mult = 1 + lunchPct + ((s.charms || []).includes('pencil') ? 0.10 : 0) + petriBonus + clsCoinBonus;
     const finalCoins = coins > 0 ? Math.round(coins * mult) : 0;
-    const finalRep = rep > 0 ? Math.round(rep * (1 + (lunchDone ? 0.15 : 0) + kgBonus)) : 0;
+    const finalRep = rep > 0 ? Math.round(rep * (1 + lunchPct + kgBonus + clsRepBonus)) : 0;
     // Gold Star Sticker charm: +10 real revision XP on first 3 rewards/day!
     if ((s.charms || []).includes('star') && typeof QE !== 'undefined' && QE.earn) {
       const starKey = 'star:' + today;
       const used = s.claimedToday[starKey] || 0;
       if (used < 3) { s.claimedToday[starKey] = used + 1; try { QE.earn({ xp: 10 }); } catch (e) {} }
     }
-    // Regenerating Axolotl familiar: restores +2 real HP after Solo Den or Boss victories!
-    if (s.activeFamiliar === 'axolotl' && onceKey && /^(den|boss):/.test(onceKey) && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
+    // Regenerating Axolotl (+2 HP) & Symbiont Ranger Class (+3 HP) after Den/Boss/Dungeon victories!
+    const healWin = (s.activeFamiliar === 'axolotl' && onceKey && /^(den|boss):/.test(onceKey) ? 2 : 0)
+      + (s.activeClass === 'symbiont' && onceKey && /^(den|boss|dun):/.test(onceKey) ? 3 : 0);
+    if (healWin > 0 && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
       const cap = (ADV.stats && ADV.stats().hp) || 30;
-      ADV.S.health = Math.min(cap, ADV.S.health + 2);
+      ADV.S.health = Math.min(cap, ADV.S.health + healWin);
       try { if (ADV.save) ADV.save(); } catch (e) {}
-      try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: 2, healthCap: cap })).catch(() => {}); } catch (e) {}
+      try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: healWin, healthCap: cap })).catch(() => {}); } catch (e) {}
     }
     if (finalCoins > 0) {
       if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number' && typeof QE !== 'undefined' && QE.user) {
@@ -291,6 +315,7 @@ const BL_SYS = (() => {
   }
   let moveSaveChain = Promise.resolve();
   function spendMoves(count = 1) {
+    if (!canActNow()) return false;
     count = Math.max(1, Math.round(count || 1));
     if (getMoves() < count) return false;
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
@@ -467,7 +492,8 @@ const BL_SYS = (() => {
     `;
 
     panelEl.querySelectorAll('[data-htab]').forEach(b => b.onclick = () => renderHub(panelEl, b.dataset.htab, onStateChange, onJumpZone));
-    panelEl.querySelector('#hubCloseBtn').onclick = () => { panelEl.hidden = true; };
+    const hcBtn = panelEl.querySelector('#hubCloseBtn');
+    if (hcBtn) hcBtn.onclick = () => { panelEl.hidden = true; };
     panelEl.querySelectorAll('[data-gjoin]').forEach(b => b.onclick = () => {
       const id = b.dataset.gjoin; s.guilds[id] = Math.max(1, s.guilds[id] || 0); s.rep[id] = Math.max(1, s.rep[id] || 0);
       save(s); renderHub(panelEl, 'guilds', onStateChange, onJumpZone); if (onStateChange) onStateChange();

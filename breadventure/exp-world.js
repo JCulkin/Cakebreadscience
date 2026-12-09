@@ -345,7 +345,7 @@ const BL_EXP = (() => {
           </div>
         </div>
         <div id="expJumps" style="padding:5px 12px;background:#181820;border-bottom:1.5px solid #312e44;display:flex;gap:4px;flex-wrap:wrap;align-items:center"></div>
-        <div id="expVp" style="width:100%;height:580px;overflow:auto;background:#23577a;cursor:grab;user-select:none">
+        <div id="expVp" style="width:100%;height:min(580px,68vh);overflow:auto;background:#23577a;cursor:grab;user-select:none">
           <svg id="expSvg" viewBox="0 0 ${VB_W} ${VB_H}" width="${VB_W}" height="${VB_H}" style="display:block;background:#23577a"></svg>
         </div>
         <div id="expInfo" style="padding:10px 14px;background:#fffdf5;color:#111;border-top:2px solid #111;font-size:14px">
@@ -375,6 +375,10 @@ const BL_EXP = (() => {
 
     function stepTo(c, r) {
       if (typeof BL_SYS === 'undefined') return;
+      if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+        info.innerHTML = `<b>🔒 View-only mode:</b> Open in another window or offline — reconnect so moves &amp; progress never get lost.`;
+        return;
+      }
       const st = BL_SYS.load(), cur = unkey(st.at), b = biomeAt(c, r);
       const d = hexDist(cur, [c, r]);
       // Space Hopper ONLY hops across 1 water tile (sea/lake/river), NEVER over impassable mountains!
@@ -403,7 +407,7 @@ const BL_EXP = (() => {
         }
       }
       const isBogSlow = b === 'bog' && !(st.steeds || []).includes('bin');
-      const freeChair = st.activeSteed === 'chair' && (b === 'bridge' || b === 'gate_path');
+      const freeChair = (st.activeSteed === 'chair' && (b === 'bridge' || b === 'gate_path')) || (st.activeClass === 'spring' && (b === 'cliff' || b === 'bridge'));
       const costMoves = freeChair ? 0 : isBogSlow ? 2 : 1;
       if (costMoves > 0 && BL_SYS.getMoves() < costMoves) {
         info.innerHTML = isBogSlow
@@ -439,7 +443,15 @@ const BL_EXP = (() => {
         const res = BL_SYS.award({ coins: 0, onceKey: 'valley_spring' });
         if (res.ok) {
           BL_SYS.addMoves(2);
-          info.innerHTML = `<b>🌿 Equilibrium Valley Spring!</b> You drink from the glowing Rivendell waterfall — <b>+2 Bonus Moves</b> restored!`;
+          let manaNote = '';
+          if (BL_SYS.load().activeClass === 'barista' && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
+            const cap = (ADV.stats && ADV.stats().mana) || 20;
+            ADV.S.mana = Math.min(cap, ADV.S.mana + 3);
+            try { if (ADV.save) ADV.save(); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
+            manaNote = ' &amp; <b>+3 Mana</b> (Bunsen Barista)';
+          }
+          info.innerHTML = `<b>🌿 Equilibrium Valley Spring!</b> You drink from the glowing Rivendell waterfall — <b>+2 Bonus Moves</b>${manaNote} restored!`;
           draw();
         } else {
           info.innerHTML = `<b>🌿 Equilibrium Valley Spring:</b> Already refreshed at the spring today — enjoy the bioluminescent view!`;
@@ -621,8 +633,11 @@ const BL_EXP = (() => {
       }
     }
 
-    containerEl.querySelector('#expJumps').innerHTML = '<span style="font-size:11px;color:#a1a1aa;text-transform:uppercase;font-weight:700;margin-right:3px">Jump:</span>' +
-      ZONES.map(z => `<button type="button" data-jz="${z.id}" style="padding:3px 7px;font:700 11.5px Barlow;border:1px solid #52525b;background:#181820;color:#e4e4e7;cursor:pointer;border-radius:3px">${z.name.split(' (')[0]}</button>`).join('');
+    const jumpsEl = containerEl.querySelector('#expJumps');
+    if (jumpsEl) {
+      jumpsEl.innerHTML = '<span style="font-size:11px;color:#a1a1aa;text-transform:uppercase;font-weight:700;margin-right:3px">Jump:</span>' +
+        ZONES.map(z => `<button type="button" data-jz="${z.id}" style="padding:3px 7px;font:700 11.5px Barlow;border:1px solid #52525b;background:#181820;color:#e4e4e7;cursor:pointer;border-radius:3px">${z.name.split(' (')[0]}</button>`).join('');
+    }
     containerEl.querySelectorAll('[data-jz]').forEach(b => b.onclick = () => {
       const z = ZONES.find(x => x.id === b.dataset.jz); if (!z) return;
       applyZoom('2.2', z.c, z.r);
@@ -681,9 +696,14 @@ const BL_EXP = (() => {
     if (labBtn && hubPanel && typeof BL_END !== 'undefined') {
       labBtn.onclick = () => BL_END.openFirstLab(hubPanel, draw);
     }
-    containerEl.querySelector('#expNoticeBtn').onclick = () => {
-      info.innerHTML = `<b>📋 Weekly Noticeboard (${board.week} · Zero-Admin Auto-Rotation):</b> ` +
-        board.items.map(b => `<b>${b.title}</b> (${b.reward})`).join(' &nbsp;|&nbsp; ');
+    const noticeBtn = containerEl.querySelector('#expNoticeBtn');
+    if (noticeBtn) noticeBtn.onclick = () => {
+      if (hubPanel && typeof BL_END !== 'undefined' && BL_END.openNoticeboard) {
+        BL_END.openNoticeboard(board, hubPanel, draw);
+      } else {
+        info.innerHTML = `<b>📋 Weekly Noticeboard (${board.week} · Zero-Admin Auto-Rotation):</b> ` +
+          board.items.map(b => `<b>${b.title}</b> (${b.reward})`).join(' &nbsp;|&nbsp; ');
+      }
     };
     const backBtn = containerEl.querySelector('#expBackBtn');
     if (backBtn && opts.onBack) backBtn.onclick = opts.onBack;
@@ -695,11 +715,13 @@ const BL_EXP = (() => {
       vp.scrollLeft = sl - (e.clientX - sx); vp.scrollTop = st - (e.clientY - sy);
     };
     const onUp = () => { down = false; setTimeout(() => { didDrag = false; }, 0); };
+    const onKey = e => { if (e.key === 'Escape' && hubPanel && !hubPanel.hidden) hubPanel.hidden = true; };
     if (containerEl._expCleanup) containerEl._expCleanup();
     vp.addEventListener('mousedown', e => { if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw]')) return; down = true; didDrag = false; sx = e.clientX; sy = e.clientY; sl = vp.scrollLeft; st = vp.scrollTop; });
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
-    containerEl._expCleanup = () => { window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp); };
+    window.addEventListener('keydown', onKey);
+    containerEl._expCleanup = () => { window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp); window.removeEventListener('keydown', onKey); };
 
     const startPos = (typeof BL_SYS !== 'undefined') ? unkey(BL_SYS.load().at) : [23, 28];
     _activeDraw = draw;

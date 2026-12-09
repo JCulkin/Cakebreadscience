@@ -188,7 +188,8 @@ const BL_END = (() => {
         </details>
       </div>`;
 
-      panelEl.querySelector('#chClose').onclick = () => { panelEl.hidden = true; };
+      const chCl = panelEl.querySelector('#chClose');
+      if (chCl) chCl.onclick = () => { panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-cadv]').forEach(b => b.onclick = () => {
         const c = CHAINS.find(x => x.id === b.dataset.cadv);
         if (!c) return;
@@ -210,7 +211,7 @@ const BL_END = (() => {
           save(curS);
           if (next >= 3 && typeof BL_SYS !== 'undefined') {
             const sciKey = c.sci === 'b' ? 'bio' : c.sci === 'c' ? 'chem' : 'phys';
-            const aw = BL_SYS.award({ coins: 80, sci: sciKey, rep: 30, onceKey: 'chain:' + c.id });
+            const aw = BL_SYS.award({ coins: 80, sci: sciKey, rep: 30, onceKey: 'chain:' + c.id, permanent: true });
             chainMsg = `🏆 ${c.name} COMPLETE! ${aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Reward already claimed!'}`;
           } else {
             chainMsg = `✓ Completed Step ${next}/3 of ${c.name}!`;
@@ -246,14 +247,17 @@ const BL_END = (() => {
     const useMocha = !!(s.shopBuffs && s.shopBuffs.mocha);
     const hasTippex = (s.charms || []).includes('tippex');
     const hasCatOrSalt = s.activeFamiliar === 'cat' || s.activeFamiliar === 'saltcrystal';
-    const hasHighlighter = (s.charms || []).includes('highlighter');
-    if (useAnhydrous) { delete s.shopBuffs.anhydrous; save(s); }
-    const startHp = Math.max(1, (isDryPent ? 2 : 3) - (useAnhydrous ? 1 : 0) - (isWetBonus ? 1 : 0));
+    const hasHighlighter = (s.charms || []).includes('highlighter') || s.activeClass === 'litmus';
+    const isPrismClass = s.activeClass === 'prism' && ['perpetual', 'compass', 'reverb', 'timer90'].includes(bossId);
+    const isCandClass = s.activeClass === 'candidate';
+    const isExoClass = s.activeClass === 'exo';
+    const startHp = Math.max(1, (isDryPent ? 2 : 3) - (useAnhydrous ? 1 : 0) - (isWetBonus ? 1 : 0) - (isPrismClass ? 1 : 0));
     const seenIds = new Set();
     const qs = pickQs(b.sci, startHp);
     qs.forEach(x => { if (x.raw && x.raw.id) seenIds.add(x.raw.id); });
-    let hp = startHp, qi = 0, rewardNote = '', shieldLeft = (useMocha ? 1 : 0) + (hasTippex ? 1 : 0) + (hasCatOrSalt ? 1 : 0), hintUsed = false;
-    if (useMocha) { delete s.shopBuffs.mocha; save(s); }
+    let hp = startHp, qi = 0, rewardNote = '', hintUsed = false, exoCharged = false;
+    let mochaAvail = useMocha, anhSpent = false;
+    let shieldLeft = (useMocha ? 1 : 0) + (hasTippex ? 1 : 0) + (hasCatOrSalt ? 1 : 0) + (isCandClass && bossId === 'timer90' ? 1 : 0);
 
     function draw() {
       const done = hp <= 0;
@@ -262,6 +266,8 @@ const BL_END = (() => {
         isDryPent ? '☀️ Dry Sun (−1 HP)' : '',
         useAnhydrous ? '🧪 Anhydrous Pouch (−1 HP)' : '',
         isWetBonus ? '⚡ Nervous Potassium (−1 HP)' : '',
+        isPrismClass ? '🌈 Prism Striker (−1 HP)' : '',
+        exoCharged ? '🔥 Exothermic Spike Ready (2× hit!)' : '',
         shieldLeft > 0 ? `🛡️ ${shieldLeft} Boss Shield${shieldLeft > 1 ? 's' : ''}` : ''
       ].filter(Boolean).join(' · ');
       panelEl.innerHTML = `<div style="background:#1c1917;color:#fff;border-bottom:2px solid #facc15;padding:12px 14px">
@@ -279,7 +285,8 @@ const BL_END = (() => {
                <span id="bsMsg" style="font-size:13px;font-weight:700;color:#fca5a5"></span>
              </div>`}
       </div>`;
-      panelEl.querySelector('#bsClose').onclick = () => { panelEl.hidden = true; };
+      const bsCl = panelEl.querySelector('#bsClose');
+      if (bsCl) bsCl.onclick = () => { panelEl.hidden = true; };
       const hb = panelEl.querySelector('#bsHintBtn');
       if (hb) hb.onclick = () => {
         hintUsed = true;
@@ -292,7 +299,12 @@ const BL_END = (() => {
         const picked = q.opts[+btn.dataset.ba];
         recordSpecQ(q, !!(picked && picked.ok));
         if (picked && picked.ok) {
-          hp--; qi++;
+          if (useAnhydrous && !anhSpent) {
+            anhSpent = true;
+            const curS = load();
+            if (curS.shopBuffs && curS.shopBuffs.anhydrous) { delete curS.shopBuffs.anhydrous; save(curS); }
+          }
+          hp -= exoCharged ? 2 : 1; exoCharged = false; qi++;
           if (hp <= 0) {
             const curS = load();
             if (!curS.bossesDefeated.includes(bossId)) { curS.bossesDefeated.push(bossId); save(curS); }
@@ -306,17 +318,24 @@ const BL_END = (() => {
           draw();
         } else if (shieldLeft > 0) {
           shieldLeft--;
+          if (mochaAvail) {
+            mochaAvail = false;
+            const curS = load();
+            if (curS.shopBuffs && curS.shopBuffs.mocha) { delete curS.shopBuffs.mocha; save(curS); }
+          }
           btn.disabled = true; btn.style.opacity = '0.35';
           const m = panelEl.querySelector('#bsMsg');
           if (m) { m.style.color = '#fde047'; m.innerHTML = '🛡️ Shield absorbed that hit! Pick again.' + (q.x ? ' Hint: ' + q.x : ''); }
         } else {
+          if (isExoClass) exoCharged = true;
           panelEl.querySelectorAll('[data-ba]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
           let hpTxt = '';
+          const dmg = isCandClass ? 1 : 2;
           if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number' && typeof QE !== 'undefined' && QE.user) {
-            ADV.S.health = Math.max(1, ADV.S.health - 2);
+            ADV.S.health = Math.max(1, ADV.S.health - dmg);
             try { if (ADV.save) ADV.save(); } catch (e) {}
-            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: -2, healthFloor: 1 })).catch(() => {}); } catch (e) {}
-            hpTxt = ' (−2 HP!)';
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: -dmg, healthFloor: 1 })).catch(() => {}); } catch (e) {}
+            hpTxt = ` (−${dmg} HP!)`;
           }
           const m = panelEl.querySelector('#bsMsg');
           if (m) {
@@ -392,7 +411,8 @@ const BL_END = (() => {
         ${body}
       </div>`;
 
-      panelEl.querySelector('#flClose').onclick = () => { panelEl.hidden = true; };
+      const flCl = panelEl.querySelector('#flClose');
+      if (flCl) flCl.onclick = () => { panelEl.hidden = true; };
       const nx = panelEl.querySelector('#flNext');
       if (nx) nx.onclick = () => {
         if (st < 2) { gateQuiz = pickQs('', 1)[0]; draw(); }
@@ -429,7 +449,7 @@ const BL_END = (() => {
           if (!curS.questsDone.includes('act3_finale')) {
             curS.questsDone.push('act3_finale');
             save(curS);
-            const aw = BL_SYS.award({ coins: 150, sci: 'bio', rep: 50, onceKey: 'act3_finale' });
+            const aw = BL_SYS.award({ coins: 150, sci: 'bio', rep: 50, onceKey: 'act3_finale', permanent: true });
             if (aw.ok) finaleAwardMsg = `(+${aw.coins}c & +${aw.rep} Rep claimed!)`;
           }
         }
@@ -461,7 +481,8 @@ const BL_END = (() => {
              <div style="display:grid;gap:6px">${q.opts.map((opt, i) => `<button type="button" data-da="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #52525b;background:#27272a;color:#fff;cursor:pointer">${opt.text}</button>`).join('')}</div>
              <div id="dnMsg" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
       </div>`;
-      panelEl.querySelector('#dnClose').onclick = () => { panelEl.hidden = true; };
+      const dnCl = panelEl.querySelector('#dnClose');
+      if (dnCl) dnCl.onclick = () => { panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-da]').forEach(btn => btn.onclick = () => {
         const picked = q.opts[+btn.dataset.da];
         recordSpecQ(q, !!(picked && picked.ok));
@@ -520,7 +541,8 @@ const BL_END = (() => {
              <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-ra="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #475569;background:#1e293b;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
              <div id="rmFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
       </div>`;
-      panelEl.querySelector('#rmClose').onclick = () => { panelEl.hidden = true; };
+      const rmCl = panelEl.querySelector('#rmClose');
+      if (rmCl) rmCl.onclick = () => { panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-ra]').forEach(btn => btn.onclick = () => {
         const picked = q.opts[+btn.dataset.ra];
         recordSpecQ(q, !!(picked && picked.ok));
@@ -551,5 +573,77 @@ const BL_END = (() => {
     draw();
   }
 
-  return { CHAINS, ALL_14_NOTES, DILEMMAS, BOSS_INFO, DEN_INFO, load, save, openChains, openBoss, openDen, openRoamer, openFirstLab };
+  function openNoticeboard(board, panelEl, onUpdate) {
+    if (!board || !panelEl) return;
+    panelEl.hidden = false;
+    let activeB = null, activeQ = null, msg = '';
+    const seenIds = new Set();
+    function draw() {
+      const s = load();
+      const quizBox = activeB && activeQ ? `<div style="border:2px solid #b45309;background:#fffbeb;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:13px;font-weight:800;color:#92400e;margin-bottom:4px">📋 Bounty Check: ${activeB.title}</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:6px">${activeQ.q}</div>
+        <div style="display:grid;gap:5px">${activeQ.opts.map((o, i) => `<button type="button" data-nbq="${i}" style="text-align:left;padding:6px 9px;font:700 13px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+        <div id="nbFb" style="margin-top:5px;font-size:12.5px;font-weight:700;color:#dc2626"></div>
+      </div>` : '';
+      panelEl.innerHTML = `<div style="background:#fefce8;color:#111;border-bottom:2px solid #111;padding:11px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <b>📋 Weekly Noticeboard (${board.week} · Zero-Admin Auto-Rotation)</b>
+          <button type="button" id="nbClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
+        </div>
+        ${msg ? `<div style="padding:6px 9px;background:#dcfce7;border:1.5px solid #16a34a;font-size:12.5px;font-weight:700;color:#14532d;margin-bottom:8px">${msg}</div>` : ''}
+        ${quizBox}
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px">${board.items.map((b, i) => {
+          const wkKey = 'nb:' + board.week + ':' + b.id;
+          const done = !!(s.claimedToday && s.claimedToday[wkKey]);
+          return `<div style="border:1.5px solid #111;background:${done ? '#dcfce7' : '#fff'};padding:8px 10px">
+            <b>${b.title}</b>
+            <div style="font-size:12.5px;color:#52525b;margin:3px 0 5px">${b.desc}</div>
+            <div style="font-size:12px;font-weight:700;color:#b45309;margin-bottom:6px">${b.reward}</div>
+            <button type="button" data-nbs="${i}" ${done ? 'disabled' : ''} style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:${done ? '#16a34a' : '#fde047'};color:${done ? '#fff' : '#111'};cursor:${done ? 'default' : 'pointer'}">${done ? 'Claimed This Week ✓' : 'Accept Bounty →'}</button>
+          </div>`;
+        }).join('')}</div>
+      </div>`;
+      const nbCl = panelEl.querySelector('#nbClose');
+      if (nbCl) nbCl.onclick = () => { panelEl.hidden = true; };
+      panelEl.querySelectorAll('[data-nbs]').forEach(btn => btn.onclick = () => {
+        activeB = board.items[+btn.dataset.nbs];
+        if (!activeB) return;
+        const sc = activeB.sci === 'bio' ? 'b' : activeB.sci === 'chem' ? 'c' : 'p';
+        activeQ = pickQs(sc, 1, seenIds)[0];
+        if (activeQ.raw && activeQ.raw.id) seenIds.add(activeQ.raw.id);
+        draw();
+      });
+      panelEl.querySelectorAll('[data-nbq]').forEach(btn => btn.onclick = () => {
+        if (!activeB || !activeQ) return;
+        const picked = activeQ.opts[+btn.dataset.nbq];
+        recordSpecQ(activeQ, !!(picked && picked.ok));
+        if (picked && picked.ok) {
+          const wkKey = 'nb:' + board.week + ':' + activeB.id;
+          if (typeof BL_SYS !== 'undefined') {
+            const aw = BL_SYS.award({ coins: 40, sci: activeB.sci, rep: 20, onceKey: wkKey, permanent: true });
+            msg = aw.ok ? `✓ Bounty Complete (${activeB.title})! +${aw.coins}c & +${aw.rep} ${activeB.sci.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Already claimed this week!';
+          }
+          activeB = null; activeQ = null; draw();
+          if (onUpdate) onUpdate();
+        } else {
+          panelEl.querySelectorAll('[data-nbq]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+          const fb = panelEl.querySelector('#nbFb');
+          if (fb) {
+            fb.innerHTML = `Not quite! ${activeQ.x ? '<span style="color:#111">' + activeQ.x + '</span> ' : ''}<button type="button" id="nbFresh" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#fde047;color:#111;cursor:pointer">Try fresh question →</button>`;
+            const nf = panelEl.querySelector('#nbFresh');
+            if (nf) nf.onclick = () => {
+              const sc = activeB.sci === 'bio' ? 'b' : activeB.sci === 'chem' ? 'c' : 'p';
+              activeQ = pickQs(sc, 1, seenIds)[0];
+              if (activeQ.raw && activeQ.raw.id) seenIds.add(activeQ.raw.id);
+              draw();
+            };
+          }
+        }
+      });
+    }
+    draw();
+  }
+
+  return { CHAINS, ALL_14_NOTES, DILEMMAS, BOSS_INFO, DEN_INFO, load, save, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard };
 })();
