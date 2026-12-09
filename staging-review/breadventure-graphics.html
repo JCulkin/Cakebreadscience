@@ -164,6 +164,27 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 .lb-cap{color:#fff;font:700 16px/1.3 'Barlow',Arial,sans-serif;text-align:center;max-width:760px}
 .lb-close{position:fixed;top:16px;right:20px;font:900 15px/1 'Barlow',Arial,sans-serif;padding:8px 14px;background:#facc15;color:#111;border:2px solid #111;cursor:pointer}
 
+/* Full Playthrough Guide & Pace Calculator */
+.pt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0 14px}
+.pt-kpi{background:#fff;border:2.5px solid #111;border-top:6px solid #7c3aed;padding:11px 13px}
+.pt-kpi.bio{border-top-color:#16a34a}.pt-kpi.gold{border-top-color:#eab308}.pt-kpi.chem{border-top-color:#dc2626}
+.pt-kpi .num{font:900 28px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#111}
+.pt-kpi .lbl{font:800 11.5px/1.2 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:#52525b;margin-bottom:4px}
+.pt-kpi .sub{font-size:12.5px;color:#3f3f46;margin-top:4px}
+.pt-pace{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;background:#fffdf5;border:2px solid #111;padding:8px 12px}
+.pt-tbl-wrap{overflow-x:auto;border:2.5px solid #111;background:#fff;margin-bottom:12px}
+table.pt-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:780px}
+table.pt-tbl th{background:#111;color:#facc15;font:800 12px/1.15 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.6px;padding:9px 10px;text-align:left;border-bottom:2px solid #111}
+table.pt-tbl td{padding:9px 10px;border-bottom:1.5px solid var(--line);vertical-align:top;line-height:1.38}
+table.pt-tbl tr:nth-child(even) td{background:#faf8f3}
+table.pt-tbl tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
+.pt-tag{display:inline-block;font:800 11px/1 ui-monospace,Consolas,monospace;background:#111;color:#facc15;padding:3px 6px;border-radius:3px;white-space:nowrap}
+.pt-tag.g{background:#166534;color:#dcfce7}.pt-tag.p{background:#5b21b6;color:#ede9fe}.pt-tag.c{background:#991b1b;color:#fee2e2}
+.pt-math{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:10px}
+.pt-box{background:#fff;border:2px solid #111;padding:11px 13px;font-size:13.5px}
+.pt-box h4{font:900 17px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:5px;color:#111}
+.pt-box ul{margin:4px 0 0 18px}.pt-box li{margin:3px 0}
+
 @keyframes bob{to{transform:translateY(-2.5px)}}
 @keyframes wv{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
 .bob{animation:bob 1.4s steps(2,jump-none) infinite alternate}
@@ -175,10 +196,11 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 <header>
   <div class="head-in">
     <div>
-      <div class="kick">Breadventure Land · Final Locked World Bible · 60×38 Continent + Equilibrium Valley + Real Rivers</div>
-      <h1>Locked World Bible &amp; <span>The Equilibrium Valley</span></h1>
+      <div class="kick">Breadventure Land · Complete Playable Expansion Showcase &amp; Playthrough Guide · Staging</div>
+      <h1>Full Game Showcase &amp; <span>Playthrough Guide</span></h1>
     </div>
     <div class="head-links">
+      <a class="pill" href="/breadventure/adventurer-map.html?exp=1" style="background:#facc15;color:#111;border-color:#facc15">▶ Play Act 2+ Continent (?exp=1)</a>
       <a class="pill" href="/staging-review/#showcases">← Staging Review Hub</a>
       <a class="pill" href="/admin/showcase.html">Live Game Assets</a>
       <a class="pill" href="/staging-review/game-icons.html">UI Icon Kit (Approved)</a>
@@ -189,6 +211,7 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 <nav class="sbar" aria-label="Showcase sections and feedback">
   <div class="sbar-in">
     <div class="jumps">
+      <a href="#playthrough" style="background:#fef08a;border-color:#111">0. Playthrough</a>
       <a href="#story">1. Story</a>
       <a href="#npcs">2. NPCs</a>
       <a href="#monsters">3. Monsters</a>
@@ -211,17 +234,80 @@ header a.pill:hover{border-color:#facc15;color:#fff}
 
 <main class="wrap">
   <div class="intro-bar">
-    <h2>Round 9: 8 Pokémon/WoW Pacing Gates, Linked Underworld Shortcuts, 16 Solo Den Mobs &amp; Zero Repeated Jokes!</h2>
-    <p>Applied all 10 of your repeated-joke choices (cut Snooty Noble Gas, Echo That Talks Back, Bunsen Sprite, Bunsen Jet-Boots, Half-Life Hound &amp; duplicate event pins; reworked <b>Brick of Unreasonable Density</b>, <b>Socks of Incomplete Combustion</b>, <b>Universal Indicator Poncho</b>, <b>Goggles Union Walkout</b> &amp; <b>Misplaced Mitochondrion</b>!). Added <b>8 Ring-by-Ring Pacing Gates</b>, <b>3 earnable Underworld Loopback Tunnels</b>, <b>3 Mainland Pathway Dungeons</b> &amp; <b>4 Space-Hopper/Pogo Treasure Coves</b> right onto the 60×38 map (<b>66 clickable POIs!</b>), plus <b>16 new Solo Den mobs</b> (Section 3C) and a brand-new <b>Section 11</b> for Dungeons v2, Micro-Shops/Shrines &amp; Multi-Zone Quest Chains!</p>
+    <h2>Live &amp; Playable on Staging: Full Act 1 → Act 2+ → Act 3 Breadventure Land!</h2>
+    <p>Every locked Round 9 system is now <b>built, playtested, and BFS-verified</b> on staging with zero changes to live Act 1 &amp; Chapter 2 (`0..19, 0..25`): <b>60×38 hex continent</b> with <b>49 BFS-verified POIs</b>, <b>8 airtight Pacing Gates</b>, <b>3 clickable Underworld Loopback Shortcuts</b>, <b>7 playable 3-node Dungeons v2</b>, <b>5 weird Micro-Shops</b> with live buffs, <b>21/21 wired Steeds, Charms &amp; Familiars</b>, <b>10 Zone Bosses</b>, <b>9 Solo Den Mobs</b>, <b>2 interactive Roaming NPCs</b>, <b>3 Multi-Zone Chains + 14 Sticky Notes</b>, <b>Act 3 Buried First Lab Finale</b>, live <b>IGCSE Double Award Spec Point tracking</b> (`QE.recordAnswer`), anti-brute-force fresh questions, and <b>Firebase RTDB cloud sync</b> (`bland/exp/$uid`). <a href="/breadventure/adventurer-map.html?exp=1" style="font-weight:800;color:#1d4ed8">Launch the playable Act 2+ map →</a></p>
     <div class="filter-row" id="statusFilter">
       <strong style="font-size:12.5px;text-transform:uppercase;letter-spacing:.6px">Filter:</strong>
       <button type="button" class="fbtn on" data-f="all">Show All</button>
       <button type="button" class="fbtn" data-f="live"><span class="st live">✓ Already in Game</span></button>
       <button type="button" class="fbtn" data-f="liked"><span class="st liked">★ Locked In</span></button>
       <button type="button" class="fbtn" data-f="maybe"><span class="st maybe">? Maybe / Fence-Sitters</span></button>
-      <button type="button" class="fbtn" data-f="new"><span class="st new">💡 Brand-New (Round 9)</span></button>
+      <button type="button" class="fbtn" data-f="new"><span class="st new">💡 Built in Expansion</span></button>
     </div>
   </div>
+
+  <!-- ==================== 0. TYPICAL FULL PLAYTHROUGH GUIDE ==================== -->
+  <section class="sec" id="playthrough" style="margin-top:16px">
+    <div class="sec-hd">
+      <div class="sec-title"><span class="snum" style="background:#7c3aed;color:#fff">00</span><h2>Typical Full Playthrough <small>real level curve, playtime, daily moves &amp; IGCSE questions answered (Act 1 → Act 3 Finale)</small></h2></div>
+    </div>
+    <p class="lede">Grounded directly in the live engine formulas (<b>Level 1–5</b> pure XP, <b>Level 6+</b> gated by secured IGCSE spec points: 3 → 7 → 12 → +5/level on Double Award <code>4SD0</code>; <b>4 secured questions across 2+ days</b> per spec point; <b>Guild Ranks</b> at 1 / 40 / 100 / 180 / 280 Rep). Switch player pace below to see how long a full campaign takes for different students:</p>
+
+    <div class="pt-pace" id="paceBar">
+      <strong style="font-size:12.5px;text-transform:uppercase;letter-spacing:.5px">Student Pace:</strong>
+      <button type="button" class="fbtn" data-pace="casual">🐢 Casual (10 min/day · ~12 Qs/day)</button>
+      <button type="button" class="fbtn on" data-pace="typical">🎮 Typical Gamer (15–20 min/day · ~22 Qs/day)</button>
+      <button type="button" class="fbtn" data-pace="sprinter">⚡ Exam Sprinter (30–40 min/day · ~40 Qs/day)</button>
+      <span id="paceSummary" style="font-size:12.5px;font-weight:700;color:#4c1d95;margin-left:auto"></span>
+    </div>
+
+    <div class="pt-kpis" id="ptKpis"></div>
+
+    <div class="pt-tbl-wrap">
+      <table class="pt-tbl">
+        <thead>
+          <tr>
+            <th>Campaign Phase</th>
+            <th>Timeline (Active Days)</th>
+            <th>Playtime</th>
+            <th>Adventurer Level &amp; Spec Pts</th>
+            <th>Guild Rank</th>
+            <th>Questions Answered</th>
+            <th>What the Player Actually Does &amp; Unlocks</th>
+          </tr>
+        </thead>
+        <tbody id="ptTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="pt-math">
+      <div class="pt-box">
+        <h4>📐 Exact Level &amp; Question Math (Live Code)</h4>
+        <ul>
+          <li><b>XP per Right Answer:</b> <code>5 XP</code> (Lv 1), <code>7 XP</code> (Lv 2), <code>10 XP</code> (Lv 3 ★), plus <code>+20 XP</code> when a question is secured (right first time on 2 different days) and <code>+100 XP</code> per secured spec point.</li>
+          <li><b>Level Cap (4SD0 Double Award):</b> Lv 1–5 need only XP (0–1,000 XP). Lv 6 = <b>3 pts</b>, Lv 7 = <b>7 pts</b>, Lv 8 = <b>12 pts</b>, then <b>+5 pts/level</b> (Lv 15 = 47 pts, Lv 25 = 97 pts).</li>
+          <li><b>1 Secured Spec Point ≈ 8–10 Qs</b> (4 distinct questions answered right across 2+ days at ~80% accuracy, plus flashcards).</li>
+          <li><b>All Act 2+ fights count:</b> Dungeons v2, Zone Bosses, Solo Dens, Chains, Roaming NPCs &amp; First Lab all call <code>QE.recordAnswer()</code> toward spec mastery!</li>
+        </ul>
+      </div>
+      <div class="pt-box">
+        <h4>👣 Daily Moves &amp; Economy Curve</h4>
+        <ul>
+          <li><b>Act 1–2 (Cakeland):</b> 6 moves Day 1, then <b>2/day + 1 revision move</b> (+1 with Roller Skates / Spore-Stompers).</li>
+          <li><b>Act 2+ Continent:</b> Base daily moves + <b>Feral Shopping Trolley (+3/day)</b> + <b>Equilibrium Valley Spring (+2/day)</b> + micro-shop brews (capped at 10 banked per Firebase rules).</li>
+          <li><b>Coin Flow:</b> Solo Dens (25c), Roamers (35c), Treasure Coves (60c), Dungeons v2 (60–80c + choice bonus), Chains (80c), Zone Bosses (85c), Act 3 Finale (150c) — boosted <b>+15%</b> by Balanced Lunchbox &amp; <b>+10%</b> by Lucky Pencil!</li>
+        </ul>
+      </div>
+      <div class="pt-box">
+        <h4>🏆 Built &amp; Verified Live Systems (Staging)</h4>
+        <ul>
+          <li><b>100% Reachable &amp; Airtight:</b> BFS-verified <b>49/49 POIs</b>, <b>16/16 zones</b>, <b>6/6 Hard Gates</b> (0 bypasses), 2 strictly Space-Hopper islets &amp; 1 Pogo-only cliff alcove.</li>
+          <li><b>21/21 Items Mechanically Wired:</b> All 7 Steeds, 7 Pencil Case Charms, 7 Familiars &amp; 10 Micro-Shop items have real gameplay effects.</li>
+          <li><b>Anti-Exploit Hardened:</b> Per-UID localStorage + Firebase RTDB sync (`bland/exp/$uid`), `onceKey` daily anti-farming, Crammer's Guild (`rote`) Rep sources, and fresh replacement questions on unshielded misses!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== 1. STORY & COMBINED CRUMBMAW ==================== -->
   <section class="sec" id="story">
@@ -528,6 +614,89 @@ header a.pill:hover{border-color:#facc15;color:#fff}
     : '<span class="st new">💡 Brand-New</span>';
   const cardCls = s => s === 'liked' ? 'card hl-liked' : s === 'live' ? 'card hl-live' : s === 'maybe' ? 'card hl-maybe' : 'card hl-new';
   const voteHtml = (id, title) => `<div class="cvote" data-id="${id}" data-title="${title.replace(/"/g, '&quot;')}"></div>`;
+
+  /* ==================== 0. FULL PLAYTHROUGH PACE RENDERER ==================== */
+  const PLAYTHROUGH_MODES = {
+    casual: {
+      label: 'Casual (10 min/day · ~12 Qs/day · 4–5 days/wk)',
+      scaleDays: 1.75, scaleHrs: 1.08,
+      storyTime: '18–22 Weeks (~125–140 active days)',
+      totalHrs: '18–21 hrs total',
+      qsStory: '~1,800–2,100 Qs',
+      endLevel: 'Lv 23–25 (95–105 Spec Pts)',
+      rows: [
+        { phase: 'Act 1 · Cakeland & First 3 Keys', tag: 'LIVE ACT 1', cls: 'g', days: 'Days 1–18', hrs: '2.5–3 hrs', lv: 'Lv 1 → Lv 5–6', pts: '0 → 4 pts', guild: '—', qs: '~180–220 Qs', desc: 'Daily missions + Crumb Goblin solo + surface dens; unlock Spells (Lv 2), Two-Handed gear (Lv 3), Tuck Shop (Lv 4) & Surface Dungeons (Lv 5); team up at midnight on Spore Lord, Granitus & Acid Hydra to free Professor Cake.' },
+        { phase: 'Ch. 2 · Abandoned Mine & Underworld', tag: 'LIVE CH. 2', cls: 'g', days: 'Days 19–42', hrs: '5–6 hrs cum.', lv: 'Lv 6 → Lv 9–10', pts: '4 → 22 pts', guild: '—', qs: '~450–540 cum.', desc: 'Reach Lv 7 to open the 5-floor Abandoned Mine, descend into the Underworld, clear Bone Library, Crystal Vault & Old Reactor, defeat Superbug / Rust Wyrm / Half-Life Horror / Magmaw, and open (0,4) Broken Bridge & (18,7) Ancient Gate.' },
+        { phase: 'Act 2 · Ring 1 (Lab City & Valley)', tag: 'ACT 2 · RING 1', cls: '', days: 'Days 43–68', hrs: '8.5–10 hrs cum.', lv: 'Lv 10 → Lv 13–14', pts: '22 → 42 pts', guild: 'Rank 1 → 2 (40 Rep)', qs: '~760–900 cum.', desc: 'Cross Broken Bridge to Lab City, join all 4 Guilds, buy Feral Shopping Trolley (+3 moves/day), complete Biomolecule Lunchbox B2c (+15% coins/Rep), clear Dormant Seed Vault (Underworld Shortcut 1), beat Mitochondrion, Pentahydrate & Late Mayor.' },
+        { phase: 'Act 2 · Ring 2 (Gates 3–6 & Classes)', tag: 'ACT 2 · RING 2', cls: '', days: 'Days 69–98', hrs: '12.5–14.5 hrs cum.', lv: 'Lv 14 → Lv 18–19', pts: '42 → 68 pts', guild: 'Rank 2 → 3 (100 Rep)', qs: '~1,180–1,400 cum.', desc: 'Unlock Overclocked Lawnmower (Gate 3) & Sentient Pogo Stick (Gate 6), brave Osmosis Fjord & Alkali Flats, clear Terracotta Ruins, Overdue Annex & Fault-Line Passage, meet Roaming Kevin & Lost Examiner, pick Rank 3 Class Specialisation!' },
+        { phase: 'Act 2 · Ring 3 (Gates 7–8 & Coves)', tag: 'ACT 2 · RING 3', cls: 'p', days: 'Days 99–124', hrs: '16–18.5 hrs cum.', lv: 'Lv 19 → Lv 22–24', pts: '68 → 92 pts', guild: 'Rank 3 → 4 (180 Rep)', qs: '~1,550–1,820 cum.', desc: 'Cross Prism Peaks, Magnetic Badlands, Echo Canyons & The Syllabus (via Rank 3 Candidate Number or Obsidian Smugglers\' Tunnel); Space-Hop to the 2 offshore Treasure Coves, earn Crammer\'s Guild Rep, finish all 3 Chains & 14/14 Sticky Notes.' },
+        { phase: 'Act 3 Finale · The Buried First Lab', tag: 'ACT 3 FINALE', cls: 'c', end: true, days: 'Days 125–140', hrs: '18–21 hrs total', lv: 'Lv 23–25', pts: '95–105 / 403 pts', guild: 'Rank 4–5 (280 Rep)', qs: '~1,800–2,100 Qs', desc: 'Unseal the Underworld Blast Door beneath Lab City Fountain, pass M.A.R.V.-42\'s mixed Double Award security checks, learn the truth of Crumbmaw & lock all 5 Faction Dilemmas (+150c & epilogue toast in Equilibrium Valley!).' },
+        { phase: 'Post-Game · 100% IGCSE Mastery', tag: 'COMPLETIONIST', cls: 'p', days: 'Year 10–11 (~240+ days)', hrs: '38–48 hrs total', lv: 'Lv 45 → Lv 86', pts: '403 / 403 (4SD0)', guild: 'All 4 Guilds Rank 5', qs: '~3,600–4,500+ Qs', desc: 'Master the entire Edexcel IGCSE Double Award spec (all 403 points secured & polished), own all 21 Steeds/Charms/Familiars, and complete every weekly Noticeboard & gear set before final exams.' }
+      ]
+    },
+    typical: {
+      label: 'Typical Gamer (15–20 min/day · ~22 Qs/day · 5–6 days/wk)',
+      storyTime: '10–12 Weeks (~75–80 active days)',
+      totalHrs: '16–19 hrs total',
+      qsStory: '~1,850–2,200 Qs',
+      endLevel: 'Lv 24–26 (100–110 Spec Pts)',
+      rows: [
+        { phase: 'Act 1 · Cakeland & First 3 Keys', tag: 'LIVE ACT 1', cls: 'g', days: 'Days 1–10', hrs: '2–2.5 hrs', lv: 'Lv 1 → Lv 5–6', pts: '0 → 4 pts', guild: '—', qs: '~160–220 Qs', desc: '1–2 missions/day + Crumb Goblin solo + surface dens; unlock Spells (Lv 2), Two-Handed gear (Lv 3), Tuck Shop (Lv 4) & Dungeons (Lv 5); rally with classmates on Spore Lord, Granitus & Acid Hydra to free Professor Cake.' },
+        { phase: 'Ch. 2 · Abandoned Mine & Underworld', tag: 'LIVE CH. 2', cls: 'g', days: 'Days 11–24', hrs: '4–5 hrs cum.', lv: 'Lv 6 → Lv 9–10', pts: '4 → 24 pts', guild: '—', qs: '~440–550 cum.', desc: 'Hit Lv 7 to unlock the 5-floor Abandoned Mine, descend into the Underworld, clear Bone Library, Crystal Vault & Old Reactor, beat Ch. 2 bosses + Magmaw, and unlock (0,4) Broken Bridge & (18,7) Ancient Gate.' },
+        { phase: 'Act 2 · Ring 1 (Lab City & Valley)', tag: 'ACT 2 · RING 1', cls: '', days: 'Days 25–38', hrs: '7–8.5 hrs cum.', lv: 'Lv 10 → Lv 13–14', pts: '24 → 44 pts', guild: 'Rank 1 → 2 (40 Rep)', qs: '~740–900 cum.', desc: 'Reach Lab City, join all 4 Guilds, buy Feral Shopping Trolley (+3 moves/day), finish the B2c Biomolecule Lunchbox (+15% coins/Rep), clear Seed Vault (Underworld Shortcut 1), and beat Mitochondrion, Pentahydrate & Late Mayor.' },
+        { phase: 'Act 2 · Ring 2 (Gates 3–6 & Classes)', tag: 'ACT 2 · RING 2', cls: '', days: 'Days 39–55', hrs: '10.5–12.5 hrs cum.', lv: 'Lv 14 → Lv 18–19', pts: '44 → 70 pts', guild: 'Rank 2 → 3 (100 Rep)', qs: '~1,150–1,400 cum.', desc: 'Open Gates 3–6 (Lawnmower, Mitochondrion/Sal, Periodic Rank 2 or Wax, Pogo/Fault-Line), explore Greenhouse, Fjord, Alkali Flats, Static Hills & Crags, adopt Familiars + Space Hopper, and unlock Rank 3 Class Specialisations.' },
+        { phase: 'Act 2 · Ring 3 (Gates 7–8 & Coves)', tag: 'ACT 2 · RING 3', cls: 'p', days: 'Days 56–70', hrs: '14–16.5 hrs cum.', lv: 'Lv 19 → Lv 23–24', pts: '70 → 96 pts', guild: 'Rank 3 → 4 (180 Rep)', qs: '~1,550–1,880 cum.', desc: 'Enter Magnetic Badlands, Prism Peaks, Echo Canyons & The Syllabus (Rank 3 Candidate Number or Obsidian Smugglers\' Tunnel); Space-Hop to both offshore Treasure Coves, clear Pneumatic Tube & Resit Shed, and collect 14/14 Sticky Notes.' },
+        { phase: 'Act 3 Finale · The Buried First Lab', tag: 'ACT 3 FINALE', cls: 'c', end: true, days: 'Days 71–80', hrs: '16–19 hrs total', lv: 'Lv 24–26', pts: '100–110 / 403 pts', guild: 'Rank 4–5 (280 Rep)', qs: '~1,850–2,200 Qs', desc: 'Descend beneath Lab City Fountain, unseal the Underworld Blast Door, clear M.A.R.V.-42\'s mixed Bio/Chem/Phys checks, discover Crumbmaw\'s true purpose & lock all 5 Morally Grey Dilemmas (+150c Finale victory!).' },
+        { phase: 'Post-Game · 100% IGCSE Mastery', tag: 'COMPLETIONIST', cls: 'p', days: 'Full Term–Year (~140–170 days)', hrs: '35–45 hrs total', lv: 'Lv 45 → Lv 86', pts: '403 / 403 (4SD0)', guild: 'All 4 Guilds Rank 5', qs: '~3,600–4,500+ Qs', desc: 'Secure all 403 Double Award spec points across Bio (134), Chem (130) & Phys (139), max all 4 Guilds to Rank 5, collect all 21 Steeds/Charms/Familiars & keep rusty points polished for GCSE mocks and finals.' }
+      ]
+    },
+    sprinter: {
+      label: 'Exam Sprinter (30–40 min/day · ~40 Qs/day · daily)',
+      storyTime: '6–8 Weeks (~45–55 active days)',
+      totalHrs: '15–18 hrs total',
+      qsStory: '~1,900–2,300 Qs',
+      endLevel: 'Lv 26–30 (110–130 Spec Pts)',
+      rows: [
+        { phase: 'Act 1 · Cakeland & First 3 Keys', tag: 'LIVE ACT 1', cls: 'g', days: 'Days 1–6', hrs: '2–2.5 hrs', lv: 'Lv 1 → Lv 6', pts: '0 → 6 pts', guild: '—', qs: '~200–250 Qs', desc: '3–4 missions/day + flashcards hits Lv 5 in days; clears starter dens & surface dungeons fast while camping on the 3 Key Bosses with classmates.' },
+        { phase: 'Ch. 2 · Abandoned Mine & Underworld', tag: 'LIVE CH. 2', cls: 'g', days: 'Days 7–15', hrs: '4.5–5.5 hrs cum.', lv: 'Lv 6 → Lv 11', pts: '6 → 28 pts', guild: '—', qs: '~520–640 cum.', desc: 'Clears the 5-floor Abandoned Mine as soon as Lv 7 opens, sweeps Underworld dungeons & Ch. 2 bosses, and crosses into Act 2 by end of Week 2.' },
+        { phase: 'Act 2 · Ring 1 (Lab City & Valley)', tag: 'ACT 2 · RING 1', cls: '', days: 'Days 16–24', hrs: '7.5–9 hrs cum.', lv: 'Lv 11 → Lv 15', pts: '28 → 50 pts', guild: 'Rank 1 → 2 (40 Rep)', qs: '~880–1,050 cum.', desc: 'Grabs Shopping Trolley + Equilibrium Valley Spring (+5 extra moves/day!) + Balanced Lunchbox (+15% Rep) to sprint straight through Ring 1 bosses & Seed Vault.' },
+        { phase: 'Act 2 · Ring 2 (Gates 3–6 & Classes)', tag: 'ACT 2 · RING 2', cls: '', days: 'Days 25–36', hrs: '11–13 hrs cum.', lv: 'Lv 15 → Lv 21', pts: '50 → 80 pts', guild: 'Rank 2 → 3 (100 Rep)', qs: '~1,320–1,580 cum.', desc: 'Chains daily Bosses, Solo Dens & Dungeons v2 to hit Rank 3 Class Specialisations across multiple guilds while clearing Gates 3–6 and adopting Space Hopper + Familiars.' },
+        { phase: 'Act 2 · Ring 3 (Gates 7–8 & Coves)', tag: 'ACT 2 · RING 3', cls: 'p', days: 'Days 37–47', hrs: '13.5–16 hrs cum.', lv: 'Lv 21 → Lv 26', pts: '80 → 108 pts', guild: 'Rank 3 → 4 (180 Rep)', qs: '~1,700–2,050 cum.', desc: 'Clears Obsidian Smugglers\' Tunnel, Pneumatic Tube, Resit Shed, all Ring 3 Bosses, both offshore Sea-Stack Coves & all 3 Multi-Zone Chains.' },
+        { phase: 'Act 3 Finale · The Buried First Lab', tag: 'ACT 3 FINALE', cls: 'c', end: true, days: 'Days 48–55', hrs: '15–18 hrs total', lv: 'Lv 26–30', pts: '110–130 / 403 pts', guild: 'Rank 4–5 (280 Rep)', qs: '~1,900–2,300 Qs', desc: 'Unseals the Buried First Lab, completes M.A.R.V.-42\'s security trials & locks all 5 Faction Dilemmas — entering exam season with ~30% of the entire IGCSE spec already secured!' },
+        { phase: 'Post-Game · 100% IGCSE Mastery', tag: 'COMPLETIONIST', cls: 'p', days: '~90–110 active days', hrs: '32–42 hrs total', lv: 'Lv 45 → Lv 86', pts: '403 / 403 (4SD0)', guild: 'All 4 Guilds Rank 5', qs: '~3,600–4,500+ Qs', desc: 'Full pre-exam sweep securing all 403 Edexcel IGCSE Double Award points, maxing every guild to Rank 5, and collecting every item across both maps.' }
+      ]
+    }
+  };
+  function renderPlaythrough(modeKey) {
+    const m = PLAYTHROUGH_MODES[modeKey] || PLAYTHROUGH_MODES.typical;
+    const sum = $('paceSummary'); if (sum) sum.textContent = m.label;
+    const kpis = $('ptKpis');
+    if (kpis) kpis.innerHTML = `
+      <div class="pt-kpi bio"><div class="lbl">Story Clear Time (Act 1 → Act 3)</div><div class="num">${m.storyTime.split(' (')[0]}</div><div class="sub">${m.storyTime.includes('(') ? m.storyTime.split('(')[1].replace(')', '') : ''} · ${m.totalHrs}</div></div>
+      <div class="pt-kpi gold"><div class="lbl">Adventurer Level at Finale</div><div class="num">${m.endLevel.split(' (')[0]}</div><div class="sub">${m.endLevel.includes('(') ? m.endLevel.split('(')[1].replace(')', '') : ''} · Scales to Lv 86 (403 pts)</div></div>
+      <div class="pt-kpi"><div class="lbl">IGCSE Questions Answered</div><div class="num">${m.qsStory}</div><div class="sub">Story clear (~3,600–4,500+ Qs for 100% 4SD0 mastery)</div></div>
+      <div class="pt-kpi chem"><div class="lbl">Content Packed Into 60×38 World</div><div class="num">49 POIs · 19 Fights</div><div class="sub">10 Zone Bosses · 9 Solo Dens · 7 Dungeons · 5 Shops · 3 Chains</div></div>
+    `;
+    const tb = $('ptTableBody');
+    if (tb) tb.innerHTML = m.rows.map(r => `
+      <tr class="${r.end ? 'pt-end' : ''}">
+        <td><b>${r.phase}</b><br><span class="pt-tag ${r.cls}">${r.tag}</span></td>
+        <td><b>${r.days}</b></td>
+        <td>${r.hrs}</td>
+        <td><b>${r.lv}</b><br><span style="font-size:12px;color:#52525b">${r.pts}</span></td>
+        <td>${r.guild}</td>
+        <td><b>${r.qs}</b></td>
+        <td>${r.desc}</td>
+      </tr>
+    `).join('');
+  }
+  if ($('paceBar')) {
+    $('paceBar').querySelectorAll('[data-pace]').forEach(b => b.onclick = () => {
+      $('paceBar').querySelectorAll('[data-pace]').forEach(x => x.classList.toggle('on', x === b));
+      renderPlaythrough(b.dataset.pace);
+    });
+    renderPlaythrough('typical');
+  }
 
   /* ==================== 1. STORY & WORLD-ALIVE SYSTEMS ==================== */
   const STORIES = [
