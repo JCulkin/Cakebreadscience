@@ -43,7 +43,7 @@ const BL_DUN = (() => {
       }
     },
     resit: {
-      id: 'resit', name: 'Exam Hall Annex B (The Resit Shed)', zone: 'The Syllabus', sci: 'p', coins: 80, reward: '+80 coins · Margin Pass!',
+      id: 'resit', name: 'Exam Hall Annex B (The Resit Shed)', zone: 'The Syllabus', sci: 'p', repGuild: 'rote', coins: 80, reward: '+80 coins · Margin Pass!',
       unlockQuest: 'resit',
       choice: {
         title: 'Node 2 · The Squeaky Floorboard',
@@ -208,9 +208,9 @@ const BL_DUN = (() => {
     return pairs;
   }
 
-  function pickQuestions(sci, count = 2) {
+  function pickQuestions(sci, count = 2, excludeIds = null) {
     const pool = (typeof QUESTIONS !== 'undefined' && Array.isArray(QUESTIONS))
-      ? QUESTIONS.filter(q => !q.gen && !q.dg && Array.isArray(q.o) && q.o.length >= 2 && (!sci || (q.s || '').toLowerCase().startsWith(sci)))
+      ? QUESTIONS.filter(q => !q.gen && !q.dg && Array.isArray(q.o) && q.o.length >= 2 && (!sci || (q.s || '').toLowerCase().startsWith(sci)) && (!excludeIds || !excludeIds.has(q.id)))
       : [];
     const chosen = [];
     if (pool.length >= count) {
@@ -228,7 +228,9 @@ const BL_DUN = (() => {
   function openDungeon(id, panelEl, onComplete) {
     const d = DUNGEONS[id]; if (!d || !panelEl) return;
     panelEl.hidden = false;
+    const seenIds = new Set();
     const qs = pickQuestions(d.sci, 2);
+    qs.forEach(x => { if (x.raw && x.raw.id) seenIds.add(x.raw.id); });
     const st0 = typeof BL_SYS !== 'undefined' ? BL_SYS.load() : {};
     const hasRubber = (st0.charms || []).includes('rubber');
     const hasWoodlouse = (st0.steeds || []).includes('woodlouse');
@@ -282,7 +284,18 @@ const BL_DUN = (() => {
           b.disabled = true; b.style.opacity = '0.4';
           if (fb) { fb.style.color = '#b45309'; fb.innerHTML = '🛡️ Mistake erased! Pick again.' + (q.x ? ' Hint: ' + q.x : ''); }
         } else {
-          if (fb) { fb.style.color = '#dc2626'; fb.innerHTML = 'Not quite — try another answer!' + (q.x ? ' Hint: ' + q.x : ''); }
+          panelEl.querySelectorAll('[data-ans]').forEach(x => { x.disabled = true; x.style.opacity = '0.5'; });
+          if (fb) {
+            fb.style.color = '#dc2626';
+            fb.innerHTML = `Not quite! ${q.x ? '<span style="color:#111">' + q.x + '</span> ' : ''}<button type="button" id="dunNextQ" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#fde047;cursor:pointer">Try a fresh question →</button>`;
+            const nq = panelEl.querySelector('#dunNextQ');
+            if (nq) nq.onclick = () => {
+              const fresh = pickQuestions(d.sci, 1, seenIds)[0];
+              if (fresh.raw && fresh.raw.id) seenIds.add(fresh.raw.id);
+              qs[qIdx] = fresh;
+              draw();
+            };
+          }
         }
       });
       panelEl.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => {
@@ -295,7 +308,7 @@ const BL_DUN = (() => {
           if (!st.questsDone.includes(d.unlockQuest)) { st.questsDone.push(d.unlockQuest); dirty = true; }
           if (chosen.note && !(st.notesFound || []).includes(chosen.note)) { st.notesFound = (st.notesFound || []).concat(chosen.note); dirty = true; }
           if (dirty) BL_SYS.save(st);
-          const sciKey = d.sci === 'b' ? 'bio' : d.sci === 'c' ? 'chem' : 'phys';
+          const sciKey = d.repGuild || (d.sci === 'b' ? 'bio' : d.sci === 'c' ? 'chem' : 'phys');
           const totalCoins = (d.coins || 60) + (chosen.bonusCoins || 0);
           const aw = BL_SYS.award({ coins: totalCoins, sci: sciKey, rep: 25, onceKey: 'dun:' + d.id });
           rewardSummary = aw.ok

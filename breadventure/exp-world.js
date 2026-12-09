@@ -21,7 +21,8 @@ const BL_EXP = (() => {
     return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
   }
   function weekKey(d) {
-    const dt = d ? new Date(d) : new Date();
+    const k = d ? todayKey(d) : todayKey();
+    const dt = new Date(k + 'T12:00:00Z');
     const jan1 = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
     const wk = Math.ceil((((dt - jan1) / 86400000) + jan1.getUTCDay() + 1) / 7);
     return dt.getUTCFullYear() + '-W' + String(wk).padStart(2, '0');
@@ -185,7 +186,7 @@ const BL_EXP = (() => {
     { id: 'G1W', c: 23, r: 28, type: 'hard', name: 'Exit (0,4): The Broken Bridge', req: 'Beat Crumbmaw / Free Professor Cake (Chapter 3)', desc: 'Professor Cake repairs the western bridge across the Great Inland Lake straight to Lab City.' },
     { id: 'G1E', c: 35, r: 29, type: 'hard', name: 'Exit (18,7): The Ancient Gate', req: 'Complete Chapter 2 Bosses', desc: 'Humming blue gate opening onto the eastern shore near Copper Sulphate Shallows.' },
     { id: 'G3', c: 13, r: 16, type: 'hard', name: 'Dense Bramble Wall', req: 'Compost Rank 2 Shears OR Overclocked Lawnmower steed', desc: 'Blocks The Old Mini Greenhouse until you can trim the feral undergrowth.' },
-    { id: 'G4', c: 15, r: 23, type: 'hard', name: 'Brackish Sluice Gate', req: 'Beat The Misplaced Mitochondrion OR Sal\'s Osmosis Key', desc: 'Controls the tidal path down into Osmosis Fjord.' },
+    { id: 'G4', c: 16, r: 23, type: 'hard', name: 'Brackish Sluice Gate', req: 'Beat The Misplaced Mitochondrion OR Sal\'s Osmosis Key', desc: 'Controls the tidal bridge down into Osmosis Fjord.' },
     { id: 'G5', c: 41, r: 30, type: 'soft', name: 'Fizzing Alkali Mist (Soft Gate)', req: 'Periodic Rank 2 Gear OR clear Great Neutralisation Spill (or brave hazard HP drain!)', desc: 'Pokémon-style soft barrier — daring players can chug brews and dash in early.' },
     { id: 'G6', c: 48, r: 16, type: 'hard', name: 'Granite Ridge Rockfall', req: 'Sentient Pogo Stick (F = kx leap) OR clear Fault-Line Passage dungeon', desc: 'Blocks the eastern Magnetic Badlands headland.' },
     { id: 'G7', c: 48, r: 24, type: 'hard', name: 'Broken Prism Switchbacks', req: 'Newtonians Rank 2 Tool OR 2 Stolen Units recovered', desc: 'Blocks the climb up to Prism Peaks & Echo Canyons.' },

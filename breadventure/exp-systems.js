@@ -213,7 +213,7 @@ const BL_SYS = (() => {
         merged.lunchbox = { tested: Object.assign({}, (local.lunchbox && local.lunchbox.tested) || {}, (remote.lunchbox && remote.lunchbox.tested) || {}), day: (remote.lunchbox && remote.lunchbox.day) || local.lunchbox.day || '' };
         merged.moves = Math.max(0, Math.min(10, Math.round(merged.moves || 0)));
         merged.updatedAt = Math.max(local.updatedAt || 0, remote.updatedAt || 0);
-        try { localStorage.setItem(KEY, JSON.stringify(merged)); } catch (e) {}
+        try { localStorage.setItem(storageKey(), JSON.stringify(merged)); } catch (e) {}
         if (typeof ADV !== 'undefined' && ADV.S) ADV.S.exp = merged;
         return true;
       }
@@ -226,13 +226,13 @@ const BL_SYS = (() => {
     try { if (typeof QE !== 'undefined' && QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {}); } catch (e) {}
   }
   function getCoins() {
-    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') return ADV.S.coins;
+    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number' && typeof QE !== 'undefined' && QE.user) return ADV.S.coins;
     return load().localCoins || 0;
   }
   function spendCoins(cost) {
     cost = Math.max(0, Math.round(cost || 0));
     if (getCoins() < cost) return false;
-    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') {
+    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number' && typeof QE !== 'undefined' && QE.user) {
       ADV.S.coins = Math.max(0, ADV.S.coins - cost);
       flushCoins();
       return true;
@@ -267,7 +267,7 @@ const BL_SYS = (() => {
       try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: 2, healthCap: cap })).catch(() => {}); } catch (e) {}
     }
     if (finalCoins > 0) {
-      if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number') {
+      if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number' && typeof QE !== 'undefined' && QE.user) {
         ADV.S.coins += finalCoins;
         flushCoins();
       } else {
@@ -355,7 +355,7 @@ const BL_SYS = (() => {
 
   function claimLostFound(dateStr) {
     const s = load();
-    const d = dateStr || new Date().toISOString().slice(0, 10);
+    const d = dateStr || todayStr();
     if (s.lostFoundDay === d) return { ok: false, msg: 'You already rummaged the Lost & Found bin today — come back tomorrow!' };
     s.lostFoundDay = d; save(s);
     let h = 2166136261; for (let i = 0; i < d.length; i++) { h ^= d.charCodeAt(i); h = Math.imul(h, 16777619); }

@@ -32,7 +32,7 @@ const BL_END = (() => {
     },
     {
       id: 'notes14', sci: 'c', unlockQuest: 'notes14', name: 'Chain 3 · The 14 First-Lab Sticky Notes', reward: 'Unlocks M.A.R.V.-42\'s Secret Archive + 80 coins & +30 Rep!',
-      biomes: ['labcity', 'fungal', 'prism'],
+      biomes: ['labcity', 'sublimation', 'prism'],
       steps: [
         'Collect Notes #1–5 across Ring 1 (Lab City, Equilibrium Valley, Fungal Woods, Shallows, Clockfields).',
         'Collect Notes #6–10 across Ring 2 (Old Mini Greenhouse, Osmosis Fjord, Alkali Flats, Static Hills, Sublimation).',
@@ -72,7 +72,7 @@ const BL_END = (() => {
     mito: { name: 'The Misplaced Mitochondrion', sci: 'b', mech: 'Aggressively respires fallen logs & sandwiches into ATP — expose its oxygen limit (B2g)!' },
     stoma: { name: 'The Sunken Stoma', sci: 'b', mech: 'Inhales CO₂ and blasts high-pressure O₂ gusts — answer B2f photosynthesis & guard-cell questions!' },
     fluffington: { name: 'Sir Fluffington IV', sci: 'b', mech: 'Over-bred prize show-pigeon with immense dignity — outwit selective breeding (B5b)!' },
-    timer90: { name: 'The 90-Minute Invigilator', sci: 'p', mech: 'Glides silently down exam aisles docking marks — show full working!' },
+    timer90: { name: 'The 90-Minute Invigilator', sci: 'p', repGuild: 'rote', mech: 'Glides silently down exam aisles docking marks — show full working!' },
     mayor: { name: 'The Late Mayor', sci: 'p', mech: 'Attacks speed up and slow down with wave frequency (v = fλ, P3b)!' },
     compass: { name: 'The North-Pole Monolith', sci: 'p', mech: 'Wildly spinning iron compass monolith — align its magnetic field lines (P6b)!' },
     pentahydrate: { name: 'The Pentahydrate', sci: 'c', mech: 'Electric blue CuSO₄·5H₂O in rain; weakens into white anhydrous powder on Bright Sun days!' },
@@ -91,7 +91,7 @@ const BL_END = (() => {
     penny: { name: 'The Tarnished Copper Penny', sci: 'c', mech: 'Grumpy unreactive metal who refuses to displace anyone (C2d).' },
     badger: { name: 'The Three-Coat Badger (α/β/γ)', sci: 'p', mech: 'Wears paper, tin foil, and a comically heavy lead overcoat (P7c).' },
     protractor: { name: 'The Uncalibrated Protractor', sci: 'p', mech: 'Insists every 90° angle is 87° and bends attacks off-target (P3b).' },
-    margin: { name: 'The Margin Gremlin', sci: 'p', mech: 'Screeches furiously if your foot crosses within 2 cm of a hex edge.' }
+    margin: { name: 'The Margin Gremlin', sci: 'p', repGuild: 'rote', mech: 'Screeches furiously if your foot crosses within 2 cm of a hex edge.' }
   };
 
   function load() {
@@ -116,9 +116,9 @@ const BL_END = (() => {
     return pairs;
   }
 
-  function pickQs(sci, n = 3) {
+  function pickQs(sci, n = 3, excludeIds = null) {
     const pool = (typeof QUESTIONS !== 'undefined' && Array.isArray(QUESTIONS))
-      ? QUESTIONS.filter(q => !q.gen && !q.dg && Array.isArray(q.o) && q.o.length >= 2 && (!sci || (q.s || '').toLowerCase().startsWith(sci)))
+      ? QUESTIONS.filter(q => !q.gen && !q.dg && Array.isArray(q.o) && q.o.length >= 2 && (!sci || (q.s || '').toLowerCase().startsWith(sci)) && (!excludeIds || !excludeIds.has(q.id)))
       : [];
     const chosen = [];
     if (pool.length >= n) {
@@ -219,8 +219,17 @@ const BL_END = (() => {
           draw();
           if (onUpdate) onUpdate();
         } else {
+          panelEl.querySelectorAll('[data-cq]').forEach(x => { x.disabled = true; x.style.opacity = '0.5'; });
           const fb = panelEl.querySelector('#cqFb');
-          if (fb) fb.textContent = 'Not quite — try again!' + (activeQuiz.q.x ? ' Hint: ' + activeQuiz.q.x.replace(/<[^>]+>/g, '') : '');
+          if (fb) {
+            fb.innerHTML = `Not quite! ${activeQuiz.q.x ? '<span style="color:#111">' + activeQuiz.q.x + '</span> ' : ''}<button type="button" id="cqFresh" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#fde047;color:#111;cursor:pointer">Try fresh question →</button>`;
+            const nf = panelEl.querySelector('#cqFresh');
+            if (nf) nf.onclick = () => {
+              const ex = new Set(activeQuiz.q.raw && activeQuiz.q.raw.id ? [activeQuiz.q.raw.id] : []);
+              activeQuiz.q = pickQs(activeQuiz.chain.sci, 1, ex)[0];
+              draw();
+            };
+          }
         }
       });
     }
@@ -240,7 +249,9 @@ const BL_END = (() => {
     const hasHighlighter = (s.charms || []).includes('highlighter');
     if (useAnhydrous) { delete s.shopBuffs.anhydrous; save(s); }
     const startHp = Math.max(1, (isDryPent ? 2 : 3) - (useAnhydrous ? 1 : 0) - (isWetBonus ? 1 : 0));
+    const seenIds = new Set();
     const qs = pickQs(b.sci, startHp);
+    qs.forEach(x => { if (x.raw && x.raw.id) seenIds.add(x.raw.id); });
     let hp = startHp, qi = 0, rewardNote = '', shieldLeft = (useMocha ? 1 : 0) + (hasTippex ? 1 : 0) + (hasCatOrSalt ? 1 : 0), hintUsed = false;
     if (useMocha) { delete s.shopBuffs.mocha; save(s); }
 
@@ -286,7 +297,7 @@ const BL_END = (() => {
             const curS = load();
             if (!curS.bossesDefeated.includes(bossId)) { curS.bossesDefeated.push(bossId); save(curS); }
             if (typeof BL_SYS !== 'undefined') {
-              const sciKey = b.sci === 'b' ? 'bio' : b.sci === 'c' ? 'chem' : 'phys';
+              const sciKey = b.repGuild || (b.sci === 'b' ? 'bio' : b.sci === 'c' ? 'chem' : 'phys');
               const aw = BL_SYS.award({ coins: 85, sci: sciKey, rep: 45, onceKey: 'boss:' + bossId });
               rewardNote = aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Daily boss loot already claimed — respawns tomorrow!';
             }
@@ -299,7 +310,26 @@ const BL_END = (() => {
           const m = panelEl.querySelector('#bsMsg');
           if (m) { m.style.color = '#fde047'; m.innerHTML = '🛡️ Shield absorbed that hit! Pick again.' + (q.x ? ' Hint: ' + q.x : ''); }
         } else {
-          const m = panelEl.querySelector('#bsMsg'); if (m) { m.style.color = '#fca5a5'; m.innerHTML = 'Blocked by the boss! Try again.' + (q.x ? ' Hint: ' + q.x : ''); }
+          panelEl.querySelectorAll('[data-ba]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+          let hpTxt = '';
+          if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number' && typeof QE !== 'undefined' && QE.user) {
+            ADV.S.health = Math.max(1, ADV.S.health - 2);
+            try { if (ADV.save) ADV.save(); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: -2, healthFloor: 1 })).catch(() => {}); } catch (e) {}
+            hpTxt = ' (−2 HP!)';
+          }
+          const m = panelEl.querySelector('#bsMsg');
+          if (m) {
+            m.style.color = '#fca5a5';
+            m.innerHTML = `Blocked by ${b.name}${hpTxt}! ${q.x ? '<span style="color:#e5e5e5">' + q.x + '</span> ' : ''}<button type="button" id="bsNextQ" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #facc15;background:#facc15;color:#111;cursor:pointer">Next question →</button>`;
+            const nq = panelEl.querySelector('#bsNextQ');
+            if (nq) nq.onclick = () => {
+              const fresh = pickQs(b.sci, 1, seenIds)[0];
+              if (fresh.raw && fresh.raw.id) seenIds.add(fresh.raw.id);
+              qs[qi % qs.length] = fresh;
+              draw();
+            };
+          }
         }
       });
     }
@@ -377,8 +407,17 @@ const BL_END = (() => {
           curS.firstLabStage = (curS.firstLabStage || 0) + 1;
           save(curS); gateQuiz = null; draw(); if (onUpdate) onUpdate();
         } else {
+          panelEl.querySelectorAll('[data-flq]').forEach(x => { x.disabled = true; x.style.opacity = '0.5'; });
           const fb = panelEl.querySelector('#flqFb');
-          if (fb) fb.textContent = 'M.A.R.V.-42 sighs: "Incorrect." Try again!' + (gateQuiz.x ? ' Hint: ' + gateQuiz.x.replace(/<[^>]+>/g, '') : '');
+          if (fb) {
+            fb.innerHTML = `M.A.R.V.-42 sighs: "Incorrect." ${gateQuiz.x ? '<span style="color:#111">' + gateQuiz.x + '</span> ' : ''}<button type="button" id="flqFresh" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#fde047;color:#111;cursor:pointer">Try fresh question →</button>`;
+            const nf = panelEl.querySelector('#flqFresh');
+            if (nf) nf.onclick = () => {
+              const ex = new Set(gateQuiz.raw && gateQuiz.raw.id ? [gateQuiz.raw.id] : []);
+              gateQuiz = pickQs('', 1, ex)[0];
+              draw();
+            };
+          }
         }
       });
       panelEl.querySelectorAll('[data-dil]').forEach(btn => btn.onclick = () => {
@@ -403,7 +442,9 @@ const BL_END = (() => {
   function openDen(denId, panelEl, onUpdate) {
     const d = DEN_INFO[denId]; if (!d || !panelEl) return;
     panelEl.hidden = false;
+    const seenIds = new Set();
     const qs = pickQs(d.sci, 2);
+    qs.forEach(x => { if (x.raw && x.raw.id) seenIds.add(x.raw.id); });
     const hasGlue = typeof BL_SYS !== 'undefined' && (BL_SYS.load().charms || []).includes('glue');
     let hp = 2, qi = 0, rewardNote = '', glueLeft = hasGlue ? 1 : 0;
     function draw() {
@@ -428,7 +469,7 @@ const BL_END = (() => {
           hp--; qi++;
           if (hp <= 0) {
             if (typeof BL_SYS !== 'undefined') {
-              const sciKey = d.sci === 'b' ? 'bio' : d.sci === 'c' ? 'chem' : 'phys';
+              const sciKey = d.repGuild || (d.sci === 'b' ? 'bio' : d.sci === 'c' ? 'chem' : 'phys');
               const aw = BL_SYS.award({ coins: 25, sci: sciKey, rep: 15, onceKey: 'den:' + denId });
               rewardNote = aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep!${aw.rankedUp || ''}` : 'Already cleared today — respawns tomorrow!';
             }
@@ -440,7 +481,18 @@ const BL_END = (() => {
           btn.disabled = true; btn.style.opacity = '0.35';
           const m = panelEl.querySelector('#dnMsg'); if (m) { m.style.color = '#fde047'; m.innerHTML = '🧴 Emergency Glue Stick held it still! Try another answer.' + (q.x ? ' Hint: ' + q.x : ''); }
         } else {
-          const m = panelEl.querySelector('#dnMsg'); if (m) m.innerHTML = 'Missed! Try again.' + (q.x ? ' Hint: ' + q.x : '');
+          panelEl.querySelectorAll('[data-da]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+          const m = panelEl.querySelector('#dnMsg');
+          if (m) {
+            m.innerHTML = `Missed! ${q.x ? '<span style="color:#e5e5e5">' + q.x + '</span> ' : ''}<button type="button" id="dnNextQ" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #38bdf8;background:#38bdf8;color:#111;cursor:pointer">Next question →</button>`;
+            const nq = panelEl.querySelector('#dnNextQ');
+            if (nq) nq.onclick = () => {
+              const fresh = pickQs(d.sci, 1, seenIds)[0];
+              if (fresh.raw && fresh.raw.id) seenIds.add(fresh.raw.id);
+              qs[qi % qs.length] = fresh;
+              draw();
+            };
+          }
         }
       });
     }
@@ -451,7 +503,9 @@ const BL_END = (() => {
     if (!rm || !rm.npc || !panelEl) return;
     panelEl.hidden = false;
     const sci = rm.npc.id === 'kevin' ? 'p' : 'c';
-    const q = pickQs(sci, 1)[0];
+    const seenIds = new Set();
+    let q = pickQs(sci, 1)[0];
+    if (q.raw && q.raw.id) seenIds.add(q.raw.id);
     let done = false, outMsg = '';
     function draw() {
       panelEl.innerHTML = `<div style="background:#0f172a;color:#fff;border-bottom:2px solid #38bdf8;padding:11px 14px">
@@ -480,8 +534,17 @@ const BL_END = (() => {
           draw();
           if (onUpdate) onUpdate();
         } else {
+          panelEl.querySelectorAll('[data-ra]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
           const fb = panelEl.querySelector('#rmFb');
-          if (fb) fb.innerHTML = 'Not quite! Try again.' + (q.x ? ' Hint: ' + q.x : '');
+          if (fb) {
+            fb.innerHTML = `Not quite! ${q.x ? '<span style="color:#e5e5e5">' + q.x + '</span> ' : ''}<button type="button" id="rmNextQ" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #38bdf8;background:#38bdf8;color:#111;cursor:pointer">Try fresh question →</button>`;
+            const nq = panelEl.querySelector('#rmNextQ');
+            if (nq) nq.onclick = () => {
+              q = pickQs(sci, 1, seenIds)[0];
+              if (q.raw && q.raw.id) seenIds.add(q.raw.id);
+              draw();
+            };
+          }
         }
       });
     }
