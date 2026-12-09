@@ -1013,7 +1013,45 @@ window.BV_STUDIO = (() => {
     steed_mower: [{ label: 'NEW · Overclocked Lawnmower', src: () => art48([layer(a => { a.line(10, 10, 17, 24, '#94a3b8', 3).r(14, 22, 24, 12, '#dc2626').r(18, 15, 12, 8, '#facc15'); a.e(17, 36, 5, 5, '#1e293b').e(35, 36, 4, 4, '#1e293b'); a.spark(38, 18, '#f97316').spark(42, 28, '#22c55e'); })]) }],
     steed_magboat: [{ label: 'NEW · Giant Magnetic Paperboat', src: () => art48([layer(a => { a.tri(24, 8, 18, 12, '#f8fafc').r(8, 26, 32, 10, '#e2e8f0').r(8, 26, 10, 10, '#dc2626').r(30, 26, 10, 10, '#2563eb'); a.spark(24, 5, '#67e8f9'); })]) }],
     steed_stool: [{ label: 'NEW · Spring-Loaded Lab Stool', src: () => art48([layer(a => { a.e(24, 15, 13, 4, '#92400e').line(16, 19, 12, 36, '#64748b', 3).line(32, 19, 36, 36, '#64748b', 3).r(19, 22, 10, 3, '#facc15').r(19, 28, 10, 3, '#facc15'); a.spark(12, 40, '#facc15').spark(36, 40, '#facc15'); })]) }],
-    steed_badgers: [{ label: 'NEW · Two Badgers Pulling a Tray', src: () => art48([layer(a => { a.r(24, 24, 18, 10, '#d97706').e(28, 36, 3, 3, '#1e293b').e(39, 36, 3, 3, '#1e293b'); a.e(13, 28, 9, 6, '#334155').r(6, 25, 12, 3, '#f8fafc').dr(7, 26, 2, 2, INKC); a.line(18, 28, 25, 28, '#f59e0b', 2); })]) }]
+    steed_badgers: [{ label: 'NEW · Two Badgers Pulling a Tray', src: () => art48([layer(a => { a.r(24, 24, 18, 10, '#d97706').e(28, 36, 3, 3, '#1e293b').e(39, 36, 3, 3, '#1e293b'); a.e(13, 28, 9, 6, '#334155').r(6, 25, 12, 3, '#f8fafc').dr(7, 26, 2, 2, INKC); a.line(18, 28, 25, 28, '#f59e0b', 2); })]) }],
+
+    /* 7 BESPOKE DUNGEON V2 ENTRANCES (48x48 auto-outlined studio pixel art!) */
+    dun_seedvault: [{ label: 'Dormant Seed Vault', src: () => art48([layer(a => { a.e(24, 26, 17, 13, '#15803d').e(24, 27, 13, 10, '#64748b').e(24, 28, 8, 8, '#1e293b').r(21, 21, 6, 3, '#facc15').r(23, 25, 2, 7, '#a3e635').e(14, 16, 5, 3, '#22c55e').e(34, 16, 5, 3, '#22c55e').spark(24, 15, '#bef264'); })]) }],
+    dun_terracotta: [{ label: 'Shattered Terracotta Ruins', src: () => art48([layer(a => { a.r(10, 14, 28, 5, '#c2410c').r(13, 19, 22, 21, '#ea580c').line(22, 16, 26, 28, '#1b1b1f', 2).line(26, 28, 20, 38, '#1b1b1f', 2).r(18, 27, 12, 13, '#1e293b').e(15, 11, 5, 4, '#22c55e').e(32, 11, 6, 4, '#16a34a').e(24, 9, 5, 4, '#84cc16'); })]) }],
+    dun_overdue: [{ label: 'The Overdue Annex', src: () => art48([layer(a => { a.tri(24, 8, 9, 17, '#bae6fd').r(10, 17, 28, 23, '#94a3b8').r(12, 19, 24, 3, '#e0f2fe').r(18, 26, 12, 14, '#1e293b').r(13, 24, 3, 14, '#e2e8f0').r(32, 24, 3, 14, '#e2e8f0').spark(15, 13, '#ffffff').spark(33, 12, '#38bdf8'); })]) }],
+    dun_resit: [{ label: 'Exam Hall Resit Shed', src: () => art48([layer(a => { a.r(9, 16, 30, 5, '#64748b').r(11, 21, 26, 19, '#e7e5e4').r(19, 27, 10, 13, '#475569').r(14, 11, 20, 5, '#fef08a').dr(17, 13, 14, 1, '#1b1b1f').dr(14, 25, 3, 5, '#bae6fd').dr(31, 25, 3, 5, '#bae6fd'); })]) }],
+    dun_obsidian: [{ label: 'Obsidian Smugglers Tunnel', src: () => art48([layer(a => { a.e(24, 28, 17, 14, '#334155').e(24, 30, 10, 11, '#0f172a').r(11, 36, 26, 5, '#475569').r(11, 24, 3, 8, '#92400e').spark(12, 21, '#f97316', '#fef08a').r(34, 24, 3, 8, '#92400e').spark(35, 21, '#f97316', '#fef08a'); })]) }],
+    dun_faultline: [{ label: 'Fault-Line Passage', src: () => art48([layer(a => { a.e(24, 28, 17, 14, '#64748b').e(24, 30, 9, 10, '#1e1b4b').tri(13, 14, 14, 4, '#a855f7').tri(35, 13, 15, 4, '#38bdf8').tri(24, 10, 11, 4, '#f472b6').spark(24, 8, '#ffffff'); })]) }],
+    dun_pneumatic: [{ label: 'First-Lab Pneumatic Tube', src: () => art48([layer(a => { a.e(24, 24, 14, 14, '#b45309').e(24, 24, 10, 10, '#f59e0b').e(24, 24, 6, 6, '#1e293b').r(12, 34, 24, 7, '#92400e').r(21, 10, 6, 5, '#dc2626').spark(24, 8, '#fef08a'); })]) }],
+
+    /* 6 BESPOKE ENVIRONMENTAL PACING GATE SPRITES */
+    gate_bramble: [{ label: 'Dense Bramble Wall', src: () => art48([layer(a => { a.e(14, 26, 9, 10, '#14532d').e(34, 26, 9, 10, '#14532d').e(24, 22, 12, 12, '#166534').line(8, 28, 40, 20, '#78350f', 2).line(10, 18, 38, 32, '#78350f', 2).d('#ef4444', [16, 20], [28, 17], [32, 28], [19, 30]); })]) }],
+    gate_sluice: [{ label: 'Brackish Sluice Gate', src: () => art48([layer(a => { a.r(8, 12, 6, 28, '#64748b').r(34, 12, 6, 28, '#64748b').r(14, 16, 20, 18, '#92400e').r(14, 22, 20, 3, '#475569').r(14, 28, 20, 3, '#475569').r(14, 34, 20, 6, '#38bdf8').e(24, 11, 5, 5, '#f59e0b'); })]) }],
+    gate_mist: [{ label: 'Fizzing Alkali Mist', src: () => art48([layer(a => { a.e(16, 28, 10, 8, '#38bdf8').e(32, 28, 10, 8, '#a855f7').e(24, 22, 12, 9, '#c084fc').e(24, 31, 13, 6, '#e0f2fe').spark(15, 16, '#f472b6').spark(33, 15, '#38bdf8').spark(24, 11, '#ffffff'); })]) }],
+    gate_rockfall: [{ label: 'Granite Ridge Rockfall', src: () => art48([layer(a => { a.e(15, 32, 10, 8, '#64748b').e(33, 32, 10, 8, '#475569').e(24, 25, 11, 9, '#94a3b8').e(20, 17, 7, 6, '#cbd5e1').e(31, 20, 6, 5, '#64748b'); })]) }],
+    gate_switchback: [{ label: 'Broken Prism Switchbacks', src: () => art48([layer(a => { a.r(8, 30, 12, 8, '#78350f').r(28, 24, 12, 8, '#78350f').r(14, 18, 8, 6, '#a855f7').line(12, 32, 24, 22, '#ef4444', 2).line(24, 22, 36, 28, '#facc15', 2).spark(24, 15, '#38bdf8'); })]) }],
+    gate_turnstile: [{ label: 'Over-Polite Turnstile', src: () => art48([layer(a => { a.r(10, 20, 8, 20, '#94a3b8').r(30, 20, 8, 20, '#94a3b8').r(18, 25, 12, 4, '#dc2626').r(18, 31, 12, 4, '#facc15').r(16, 10, 16, 8, '#fffdf5').dr(19, 13, 10, 2, '#dc2626'); })]) }],
+
+    /* 6 BESPOKE ROADSIDE ODDITY SPRITES */
+    odd_bench: [{ label: 'Suspiciously Warm Bench', src: () => art48([layer(a => { a.r(10, 22, 28, 6, '#92400e').r(8, 28, 32, 4, '#b45309').r(11, 32, 4, 8, '#475569').r(33, 32, 4, 8, '#475569').spark(16, 15, '#f97316', '#fef08a').spark(30, 14, '#f97316', '#fef08a'); })]) }],
+    odd_coatrack: [{ label: 'Unclaimed Lab Coat Rack', src: () => art48([layer(a => { a.r(22, 10, 4, 30, '#78350f').r(14, 38, 20, 3, '#78350f').r(13, 14, 10, 18, '#f8fafc').r(25, 16, 10, 17, '#e2e8f0').dr(16, 22, 4, 4, '#bae6fd').dr(28, 24, 4, 4, '#fef08a'); })]) }],
+    odd_signpost: [{ label: 'Slightly Tilted Signpost', src: () => art48([layer(a => { a.line(22, 40, 25, 10, '#78350f', 3).r(10, 12, 16, 5, '#fde047').r(22, 19, 16, 5, '#f59e0b').r(11, 25, 15, 5, '#fde047'); })]) }],
+    odd_picnic: [{ label: 'The Floating Picnic', src: () => art48([layer(a => { a.r(10, 32, 28, 8, '#ef4444').dr(14, 32, 4, 4, '#ffffff').dr(22, 32, 4, 4, '#ffffff').dr(30, 32, 4, 4, '#ffffff').r(10, 37, 5, 3, '#991b1b').r(33, 37, 5, 3, '#991b1b').tri(20, 14, 8, 6, '#fde68a').r(16, 21, 8, 2, '#22c55e').e(32, 16, 4, 4, '#dc2626'); })]) }],
+    odd_cart: [{ label: 'Unlabelled Reagent Cart', src: () => art48([layer(a => { a.r(10, 25, 28, 9, '#92400e').e(15, 37, 4, 4, '#1e293b').e(33, 37, 4, 4, '#1e293b').r(13, 14, 5, 11, '#e0f2fe').r(21, 12, 6, 13, '#bae6fd').r(30, 15, 5, 10, '#e0f2fe').spark(24, 9, '#22c55e'); })]) }],
+    odd_echo: [{ label: 'The Pedantic Echo', src: () => art48([layer(a => { a.e(24, 27, 16, 13, '#c2410c').e(24, 28, 8, 9, '#1e293b').line(34, 20, 40, 15, '#fde047', 2).line(36, 26, 43, 26, '#fde047', 2).line(34, 32, 40, 37, '#fde047', 2); })]) }],
+
+    /* ICONIC LORE FLAVOUR LANDMARKS (Dense environmental storytelling across the 60x38 continent!) */
+    lm_waterwheel: [{ label: 'First-Lab Waterwheel', src: () => art48([layer(a => { a.r(10, 14, 18, 24, '#78350f').tri(19, 6, 9, 12, '#15803d').e(32, 28, 10, 10, '#b45309').e(32, 28, 5, 5, '#38bdf8').line(22, 28, 42, 28, '#fde68a', 2).line(32, 18, 32, 38, '#fde68a', 2).r(16, 26, 6, 12, '#451a03'); })]) }],
+    lm_crater: [{ label: 'Fallen Apple Crater', src: () => art48([layer(a => { a.e(24, 30, 17, 9, '#78350f').e(24, 30, 12, 6, '#451a03').e(24, 20, 7, 7, '#dc2626').r(23, 11, 2, 4, '#78350f').e(28, 12, 3, 2, '#22c55e').spark(15, 16, '#facc15'); })]) }],
+    lm_clocktower: [{ label: 'Grand Clocktower', src: () => art48([layer(a => { a.tri(24, 4, 10, 9, '#b45309').r(16, 14, 16, 28, '#d97706').e(24, 22, 6, 6, '#fffbeb').line(24, 22, 24, 18, '#1b1b1f', 2).line(24, 22, 28, 22, '#dc2626', 2).r(21, 33, 6, 9, '#451a03'); })]) }],
+    lm_voltage: [{ label: 'The Voltage Spire', src: () => art48([layer(a => { a.r(19, 18, 10, 22, '#475569').r(15, 36, 18, 5, '#334155').e(24, 13, 7, 7, '#cbd5e1').e(24, 13, 4, 4, '#38bdf8').spark(12, 11, '#c084fc', '#ffffff').spark(36, 11, '#38bdf8', '#ffffff'); })]) }],
+    lm_observatory: [{ label: 'Stellar Observatory', src: () => art48([layer(a => { a.e(24, 22, 14, 12, '#e2e8f0').r(10, 24, 28, 16, '#cbd5e1').line(24, 18, 38, 8, '#b45309', 4).r(20, 31, 8, 9, '#475569').spark(40, 6, '#facc15', '#ffffff'); })]) }],
+    lm_biodome: [{ label: 'Cracked Glasshouse Dome', src: () => art48([layer(a => { a.e(24, 28, 17, 13, '#bae6fd').e(24, 30, 12, 9, '#22c55e').r(7, 30, 34, 10, '#64748b').line(19, 17, 25, 29, '#1b1b1f', 2).e(22, 14, 5, 4, '#16a34a').e(29, 15, 5, 4, '#84cc16'); })]) }],
+    lm_quarry: [{ label: 'Lodestone Quarry', src: () => art48([layer(a => { a.e(24, 32, 17, 9, '#475569').e(24, 32, 11, 5, '#1e293b').r(14, 14, 6, 16, '#dc2626').r(28, 14, 6, 16, '#2563eb').r(14, 14, 20, 5, '#94a3b8').spark(24, 24, '#38bdf8'); })]) }],
+    lm_lighthouse: [{ label: 'Semi-Permeable Lighthouse', src: () => art48([layer(a => { a.r(18, 12, 12, 28, '#f8fafc').r(18, 18, 12, 5, '#14b8a6').r(18, 28, 12, 5, '#14b8a6').tri(24, 4, 8, 8, '#0f766e').r(20, 9, 8, 5, '#fef08a').spark(10, 11, '#fde047').spark(38, 11, '#fde047'); })]) }],
+    lm_bookdrop: [{ label: 'Overdue Book-Drop', src: () => art48([layer(a => { a.r(14, 14, 20, 24, '#1d4ed8').r(12, 12, 24, 5, '#1e40af').r(17, 19, 14, 4, '#0f172a').r(19, 17, 9, 4, '#facc15').r(16, 38, 16, 3, '#475569'); })]) }],
+    lm_oilrig: [{ label: 'Fractional Cracking Tower', src: () => art48([layer(a => { a.r(18, 8, 12, 32, '#475569').r(14, 36, 20, 5, '#1e293b').r(16, 14, 16, 3, '#f59e0b').r(16, 22, 16, 3, '#f97316').r(16, 30, 16, 3, '#dc2626').spark(24, 5, '#fef08a'); })]) }],
+    lm_canyonarch: [{ label: 'Acoustic Stone Arch', src: () => art48([layer(a => { a.e(24, 26, 18, 14, '#c2410c').e(24, 32, 10, 9, '#f59e0b').cutR(16, 28, 16, 14).r(8, 28, 8, 12, '#9a3412').r(32, 28, 8, 12, '#9a3412'); })]) }]
   };
 
   const XPAL = {
@@ -1079,6 +1117,8 @@ window.BV_STUDIO = (() => {
     pet_potassium:['..KK........KK..','.KOOOKKKKKKOOOK.','.KOOKSSSSSSKOOK.','.KOOKSWSSWSKOOK.','.KOOOKSKKSKOOOK.','..KKKSSSSSSKKK..','....KSSKKSSK....','....KSSSSSSK....','.....KKKKKK.....','...C........C...','................','................'],
     pet_saltcrystal:['......KKKK......','....KKWWWWKK....','...KWWccccWWK...','..KWccWWWWccWK..','..KWcWKWWKWcWK..','..KWccWWWWccWK..','..KWWccKKccWWK..','...KWWccccWWK...','....KKWWWWKK....','......KKKK......','................','................'],
     sc_event:['....KKKKKKKK....','..KKYYYYYYYYKK..','.KYYWWWWWWWWYYK.','.KYWWKKKKKKWWYK.','.KYWWKYYYYKWWYK.','.KYWWWWWWYKWWYK.','.KYWWWWWYYKWWYK.','.KYWWWWKWWKWWYK.','.KYWWWWWWWWWWYK.','.KYYWWWKWWWWYYK.','..KKYYYYYYYYKK..','....KKKKKKKK....'],
+    sc_hedge:['................','...KKKKKKKKKK...','..KggggGGGGggK..','.KgGLLGGGGGGggK.','.KGGGGGGGGGGggK.','.KggGGGGGGGGggK.','..KKKKKKKKKKKK..','....KBBBBBBK....','....KKKKKKKK....','................','................','................'],
+    sc_terrapot:['................','..KKKKKKKKKKKK..','.KOOOOOOOOOOOOK.','..KOOrrrrrrOOK..','..KOrrrrrrrrOK..','...KrrrrrrrrK...','...KKKKKKKKKK...','................','................','................','................','................'],
     sc_dungeon:['...KKKKKKKKKK...','..KSSSSSSSSSSK..','.KSSUUUUUUUUSSK.','.KSUKKKKKKKKUSK.','.KSUKddddddKUSK.','.KSUKdKKKKdKUSK.','.KSUKdKYYKdKUSK.','.KSUKdKKKKdKUSK.','.KSUKddddddKUSK.','.KSSUUUUUUUUSSK.','..KKKKKKKKKKKK..','................'],
     sc_gate:['....KKKKKKKK....','...KRRRRRRRRK...','..KRKWWWWWWKRK..','..KRKWKKKKWKRK..','..KKKKKKKKKKKK..','.KOOOOOOOOOOOOK.','.KOOYYYYYYYYOOK.','.KOOYYKKKKYYOOK.','.KOOYYKYYKYYOOK.','.KOOYYYYYYYYOOK.','..KKKKKKKKKKKK..','................'],
     sc_chest:['................','..KKKKKKKKKKKK..','.KBBBBBBBBBBBBK.','.KBYYYYYYYYYYBK.','.KBBBBKKKKBBBBK.','.KBBBBKYYKBBBBK.','.KBBBBKKKKBBBBK.','.KBBBBBBBBBBBBK.','..KKKKKKKKKKKK..','................','................','................']
@@ -1103,6 +1143,9 @@ window.BV_STUDIO = (() => {
 
   const BOSS_MAP = { mito:'boss_mito', stoma:'boss_stoma', fluffington:'boss_fluffington', timer90:'boss_timer90', mayor:'late_mayor', compass:'boss_compass', pentahydrate:'pentahydrate', perpetual:'perpetual_golem', halides:'boss_halides', reverb:'boss_reverb' };
   const DEN_MAP = { bee:'den_bee', celery:'den_celery', plasmid:'den_plasmid', fern:'den_fern', lithium:'den_lithium', penny:'den_penny', badger:'den_badger', protractor:'den_protractor', margin:'den_margin' };
+  const DUN_MAP = { seedvault:'dun_seedvault', terracotta:'dun_terracotta', overdue:'dun_overdue', resit:'dun_resit', obsidian:'dun_obsidian', faultline:'dun_faultline', pneumatic:'dun_pneumatic' };
+  const ODD_MAP = { bench:'odd_bench', coatrack:'odd_coatrack', signpost:'odd_signpost', picnic:'odd_picnic', cart:'odd_cart', echo:'odd_echo' };
+  const GATE_MAP = { G3:'gate_bramble', G4:'gate_sluice', G5:'gate_mist', G6:'gate_rockfall', G7:'gate_switchback', G8:'gate_turnstile' };
   function poiSprite(p) {
     if (!p) return null;
     if (p.boss && BOSS_MAP[p.boss]) { const a = resolve('boss', BOSS_MAP[p.boss]); if (a[0]) return { src: a[0].src, sz: 44 }; }
@@ -1111,20 +1154,25 @@ window.BV_STUDIO = (() => {
     if (p.hubTab === 'pigeon') return { src: mini('pigeonpost24'), sz: 34 };
     if (p.firstlab) { const a = resolve('npc', 'marv42'); if (a[0]) return { src: a[0].src, sz: 36 }; }
     if (p.spring) return { src: mini('sc_fountain'), sz: 34 };
-    if (p.c === 19 && p.r === 17) { const a = resolve('world', 'gh_bio'); if (a[0]) return { src: a[0].src, sz: 46 }; }
-    if (p.shop === 'kiln' || (p.c === 41 && p.r === 24)) { const a = resolve('world', 'gh_chem_new'); if (a[0]) return { src: a[0].src, sz: 46 }; }
-    if (p.c === 53 && p.r === 24) { const a = resolve('world', 'gh_phys_rainbow'); if (a[0]) return { src: a[0].src, sz: 46 }; }
-    if (p.c === 29 && p.r === 4) { const a = resolve('world', 'gh_rote_new'); if (a[0]) return { src: a[0].src, sz: 46 }; }
-    if (p.shop === 'sal') { const a = resolve('npc', 'tide_sal'); if (a[0]) return { src: a[0].src, sz: 36 }; }
-    if (p.shop === 'tock') return { src: mini('windmill24'), sz: 38 };
-    if (p.shop === 'distilla') { const a = resolve('npc', 'distilla_chem'); if (a[0]) return { src: a[0].src, sz: 36 }; }
-    if (p.c === 51 && p.r === 31) { const a = resolve('npc', 'hark_toad'); if (a[0]) return { src: a[0].src, sz: 36 }; }
-    if ((p.c === 27 && p.r === 28) && typeof ADV !== 'undefined' && ADV.ICONS && ADV.ICONS.home && ADV.icon) return { src: ADV.icon('home'), sz: 40 };
-    if (p.shop === 'bookdrop') return { src: mini('sc_event'), sz: 28 };
-    if (p.dun) return { src: mini('sc_dungeon'), sz: 30 };
-    if (p.odd) return { src: mini('sc_event'), sz: 26 };
+    if (p.guildhall) { const a = resolve('world', p.guildhall); if (a[0]) return { src: a[0].src, sz: 46 }; }
+    if (p.shop === 'sal') { const a = resolve('world', 'lm_lighthouse'); if (a[0]) return { src: a[0].src, sz: 42 }; }
+    if (p.shop === 'tock') return { src: mini('windmill24'), sz: 40 };
+    if (p.shop === 'kiln') { const a = resolve('world', 'gh_chem_new'); if (a[0]) return { src: a[0].src, sz: 46 }; }
+    if (p.shop === 'distilla') { const a = resolve('npc', 'distilla_chem'); if (a[0]) return { src: a[0].src, sz: 38 }; }
+    if (p.shop === 'bookdrop') { const a = resolve('world', 'lm_bookdrop'); if (a[0]) return { src: a[0].src, sz: 32 }; }
+    if (p.landmark) { const a = resolve('world', p.landmark); if (a[0]) return { src: a[0].src, sz: 40 }; }
+    if (p.npcSprite) { const a = resolve('npc', p.npcSprite); if (a[0]) return { src: a[0].src, sz: 38 }; }
+    if (p.cakelab && typeof ADV !== 'undefined' && ADV.ICONS && ADV.ICONS.home && ADV.icon) return { src: ADV.icon('home'), sz: 40 };
+    if (p.dun && DUN_MAP[p.dun]) { const a = resolve('world', DUN_MAP[p.dun]); if (a[0]) return { src: a[0].src, sz: 36 }; }
+    if (p.odd && ODD_MAP[p.odd]) { const a = resolve('world', ODD_MAP[p.odd]); if (a[0]) return { src: a[0].src, sz: 32 }; }
     if (p.cove) return { src: mini('sc_chest'), sz: 28 };
     return null;
+  }
+  function gateSprite(gid) {
+    const k = GATE_MAP[gid];
+    if (!k) return '';
+    const a = resolve('world', k);
+    return a[0] ? a[0].src : '';
   }
   function roamerSprite(id) {
     const k = id === 'kevin' ? 'kevin_electron' : 'lost_examiner';
@@ -1132,5 +1180,5 @@ window.BV_STUDIO = (() => {
     return a[0] ? a[0].src : '';
   }
 
-  return { NPCS, BOSSES, WORLD, MINI, resolve, mini, poiSprite, roamerSprite };
+  return { NPCS, BOSSES, WORLD, MINI, resolve, mini, poiSprite, gateSprite, roamerSprite };
 })();

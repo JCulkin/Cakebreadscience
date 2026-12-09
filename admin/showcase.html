@@ -315,30 +315,30 @@ function worldSVG(under, names) {
 
 /* ===================== Act 2+ 60x38 Continent SVG (Studio Pixel Art, Fog-Free) ===================== */
 const EXP_BIOME_META = {
-  heart:       { name: 'Cakeland Island (Act 1–2)', col: '#9fcf6e', note: 'Untouched live starter island inside the Great Inland Lake' },
-  labcity:     { name: 'Lab City Cobblestones', col: '#e7dfd1', note: 'Central hub, Mall, 4 Chapter Houses & Buried First Lab hatch' },
-  valley:      { name: 'Equilibrium Valley (Rivendell)', col: '#52c498', note: 'Bioluminescent waterfall gorge & daily +2 Moves Spring' },
-  fungal:      { name: 'Deep Fungal Woods', col: '#4d8b55', note: 'Ring 1 Biology · Compost Guildhall & Dormant Seed Vault' },
-  jungle:      { name: 'The Old Mini Greenhouse', col: '#65b867', note: 'Ring 2 Biology (Gate 3) · 300-ft feral conservatory jungle' },
-  osmosis:     { name: 'The Osmosis Fjord', col: '#4fb3a5', note: 'Ring 2 Biology (Gate 4) · Tidal fjord & Semi-Permeable Lighthouse' },
-  sublimation: { name: 'Sublimation Crags', col: '#dbeafe', note: 'Ring 2 Chemistry · Dry-ice cliffs & Overdue Library Annex' },
-  crammer:     { name: 'The Syllabus Plateau', col: '#e2e8f0', note: 'Ring 3 Exam Hall (Gate 8) · Ruler-straight beige plateau' },
-  static:      { name: 'Static Hills', col: '#c4b5fd', note: 'Ring 2 Physics · Patrolled by Kevin the Last Electron' },
-  orchard:     { name: 'Upside-Down Orchard', col: '#95df9b', note: 'Ring 2 Physics · Floating Picnic & Fallen Apple Crater' },
-  clock:       { name: 'Clockwork Clockfields', col: '#e5c158', note: 'Ring 1 Physics · Pendulum Windmill & Tock\'s Steed Bench' },
-  magnetic:    { name: 'Magnetic Badlands', col: '#b58663', note: 'Ring 3 Physics (Gate 6) · Lodestone Quarry & Sea-Stack Cove' },
-  shallows:    { name: 'Copper Sulphate Shallows', col: '#38bdf8', note: 'Ring 1 Chemistry · Blue in Rain, white anhydrous powder in Sun' },
-  prism:       { name: 'Prism Peaks', col: '#b79cf7', note: 'Ring 3 Physics (Gate 7) · Newtonians\' Rainbow Hall & Prism Islet' },
-  oil:         { name: 'Cracking Oil-Fields', col: '#64748b', note: 'Ring 2 Bio/Chem · Fractional Espresso Café & hydrocarbon basins' },
-  reef:        { name: 'The Alkali Flats', col: '#67c6eb', note: 'Ring 2 Chemistry (Soft Gate 5) · Fizzing salt-bay & Halide Bullies' },
-  echo:        { name: 'The Echo Canyons', col: '#df9547', note: 'Ring 3 Physics (Gate 7) · Whispering Amphitheatre & Infinite Reverb' },
-  mtn:         { name: 'Impassable Mountains', col: '#8c96a4', note: 'Cannot be walked or hopped over — use passes & pathway dungeons' },
-  cliff:       { name: 'Steep Cliff Wall', col: '#a85a3a', note: 'Requires Sentient Pogo Stick (F = kx cliff leap) to traverse' },
-  bog:         { name: 'Sticky Bog', col: '#4c8078', note: 'Costs 2 moves to cross unless riding Wheelie Bin with Ambitions' },
+  heart:       { name: 'Cakeland Island (Act 1–2)', col: '#9fcf6e', note: 'Untouched live 1:1 20×13 starter island inside the Great Inland Lake' },
+  labcity:     { name: 'Lab City & Leafy Outskirts', col: '#e7dfd1', note: 'Cobbled hub, Mall, 4 Chapter Houses, leafy lakeside promenade & Buried First Lab hatch' },
+  valley:      { name: 'Equilibrium Valley (Rivendell)', col: '#63c48a', note: 'Bioluminescent waterfall gorge, First-Lab Waterwheel & daily +2 Moves Spring' },
+  fungal:      { name: 'Deep Fungal Woods', col: '#569748', note: 'Ring 1 Biology · Compost Guildhall, glowing spore glades & Dormant Seed Vault' },
+  jungle:      { name: 'The Old Mini Greenhouse', col: '#367c47', note: 'Ring 2 Biology (Gate 3) · 300-ft feral conservatory rainforest & terracotta clearings' },
+  osmosis:     { name: 'The Osmosis Fjord', col: '#5ca89a', note: 'Ring 2 Biology (Gate 4) · Deep coastal fjord & Semi-Permeable Lighthouse' },
+  sublimation: { name: 'Sublimation Crags', col: '#e4effa', note: 'Ring 2 Chemistry · Dry-ice cliffs, alpine shale & Overdue Library Annex' },
+  crammer:     { name: 'The Syllabus Plateau', col: '#e5e2d8', note: 'Ring 3 Exam Hall (Gate 8) · Cliff-ringed beige exam courtyards & clipped hedges' },
+  static:      { name: 'Static Hills', col: '#9aa5d6', note: 'Ring 2 Physics · Storm-slate hills & Voltage Spire, patrolled by Kevin the Last Electron' },
+  orchard:     { name: 'Upside-Down Orchard', col: '#8bd683', note: 'Ring 2 Physics · Floating Picnic & Giant Fallen Apple Crater' },
+  clock:       { name: 'Clockwork Clockfields', col: '#ebd48e', note: 'Ring 1 Physics · Sunlit golden plains, Pendulum Windmill & Grand Clocktower' },
+  magnetic:    { name: 'Magnetic Badlands', col: '#b87b60', note: 'Ring 3 Physics (Gate 6) · Iron-red badlands, Lodestone Quarry & Sea-Stack Cove' },
+  shallows:    { name: 'Copper Sulphate Shallows', col: '#38bdf8', note: 'Ring 1 Chemistry · Electric blue in Rain, white anhydrous powder in Sun + sandy bars' },
+  prism:       { name: 'Prism Peaks', col: '#d4b5ff', note: 'Ring 3 Physics (Gate 7) · Pale quartz peaks, rainbow meadows, Stellar Observatory & Prism Islet' },
+  oil:         { name: 'Cracking Oil-Fields', col: '#838b96', note: 'Ring 2 Bio/Chem · Fractional Espresso Café, Cracking Tower & hydrocarbon basins' },
+  reef:        { name: 'The Alkali Flats', col: '#74d4f5', note: 'Ring 2 Chemistry (Soft Gate 5) · Fizzing salt-bay & Halide Bullies' },
+  echo:        { name: 'The Echo Canyons', col: '#df944d', note: 'Ring 3 Physics (Gate 7) · Terracotta mesas, Acoustic Stone Arch & Whispering Amphitheatre' },
+  mtn:         { name: 'Impassable Mountains', col: '#b8b0a2', note: 'Snow-capped peaks & rocky foothills — use passes & pathway dungeons' },
+  cliff:       { name: 'Steep Cliff Wall', col: '#a86b4c', note: 'Requires Sentient Pogo Stick (F = kx cliff leap) to traverse' },
+  bog:         { name: 'Sticky Bog', col: '#6a9685', note: 'Costs 2 moves to cross unless riding Wheelie Bin with Ambitions' },
   bridge:      { name: 'Wooden Bridge', col: '#b45309', note: 'Crosses rivers & Great Inland Lake (0 moves on Swivel Chair)' },
-  gate_path:   { name: 'Ancient Gate Causeway', col: '#818cf8', note: 'Eastern exit from Cakeland (18,7) across the Great Inland Lake' },
+  gate_path:   { name: 'Ancient Gate Causeway', col: '#6366f1', note: 'Eastern exit from Cakeland (18,7) across the Great Inland Lake' },
   river:       { name: 'Glacial River / Moss-Brook', col: '#64b3dd', note: 'Waterway — cross by bridge or Space Hopper 1-tile water hop' },
-  lake:        { name: 'Great Inland Lake', col: '#64b3dd', note: 'Cradles untouched Cakeland Island with southern sea outlet' },
+  lake:        { name: 'Great Inland Lake', col: '#64b3dd', note: 'Cradles live 1:1 Cakeland Island with southern sea outlet' },
   sea:         { name: 'Open Sea / Fjord Water', col: '#4f9fd1', note: 'Cross 1-hex sea gaps to offshore Treasure Coves with Space Hopper' }
 };
 
@@ -1055,6 +1055,11 @@ function render() {
         const pos = BL_EXP.roamingPos(npc.id);
         info.innerHTML = `<b>👣 Roaming NPC: ${esc(npc.name)}</b> (${esc(npc.role)} · Today at <code>${pos ? pos.c + ',' + pos.r : ''}</code>) — ${esc(npc.desc)} <b>Route:</b> ${npc.route.map(pt => `(${pt[0]},${pt[1]})`).join(' → ')}`;
       });
+      svg.querySelectorAll('[data-flavour]').forEach(el => el.onclick = () => {
+        if (cDrag) return;
+        const f = BL_EXP.FLAVOUR_LANDMARKS && BL_EXP.FLAVOUR_LANDMARKS[+el.dataset.flavour]; if (!f) return;
+        info.innerHTML = `<b>🏛️ Scenic Landmark · ${esc(f.name)}</b> <code>(${f.c},${f.r})</code> — ${esc(f.desc)}`;
+      });
       svg.querySelectorAll('[data-zone]').forEach(el => el.onclick = () => {
         if (cDrag) return;
         const z = BL_EXP.ZONES.find(x => x.id === el.dataset.zone); if (!z) return;
@@ -1086,7 +1091,7 @@ function render() {
       info.innerHTML = `<b>${esc(z.name)}</b> (Ring ${z.ring} · Centre <code>${z.c},${z.r}</code>) — ${esc(z.desc)}`;
     };
     vp.addEventListener('mousedown', e => {
-      if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw],[data-livek]')) return;
+      if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw],[data-livek],[data-flavour]')) return;
       cDown = true; cDrag = false; csx = e.clientX; csy = e.clientY; csl = vp.scrollLeft; cst = vp.scrollTop; vp.style.cursor = 'grabbing';
     });
     window.addEventListener('mousemove', e => {
