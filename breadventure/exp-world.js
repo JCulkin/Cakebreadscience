@@ -171,7 +171,7 @@ const BL_EXP = (() => {
   const ZONES = [
     { id: 'heart', ring: 0, name: 'Cakeland Island (Live Act 1–2)', c: 27, r: 28, lc: 29, lr: 34.4, desc: 'Your real 1:1 20×13 live Cakeland Island inside the Great Inland Lake — connects post-Crumbmaw via (0,4) Broken Bridge & (18,7) Ancient Gate.' },
     { id: 'labcity', ring: 1, name: 'Lab City (Town Hub)', c: 29, r: 17, lc: 29, lr: 15, desc: 'Breadventure Mall (Till & Bell), 4 Chapter Houses, Lost & Found, Weekly Noticeboard & the Cobblestone Leak bubbling up from the late-game Buried First Lab.' },
-    { id: 'valley', ring: 1, name: 'The Equilibrium Valley', c: 22, r: 12, lc: 22, lr: 9.6, desc: 'Hidden Rivendell-style waterfall sanctuary where the Glacial River meets mossy foothills — bioluminescent bridges, First-Lab waterwheel & full-heal spring!' },
+    { id: 'valley', ring: 1, name: 'The Equilibrium Valley', c: 22, r: 12, lc: 22, lr: 9.6, desc: 'Hidden Rivendell-style waterfall sanctuary founded by First-Lab peacekeepers who refused to pick a side in the Great Schism — lantern bridge, First-Lab waterwheel & full-heal spring!' },
     { id: 'fungal', ring: 1, name: 'Deep Fungal Woods', c: 17, r: 17, lc: 16, lr: 21, desc: 'Compost Guildhall (Granny Mycelia & Bramble), Dormant Seed Vault, The Misplaced Mitochondrion & Moss-Brook.' },
     { id: 'shallows', ring: 1, name: 'Copper Sulphate Shallows', c: 41, r: 24, lc: 43, lr: 22.8, desc: 'Periodic League Hall (Baron Von Beaker, Chroma, Salty Pete), Distilla\'s Fractional Café & The Pentahydrate (blue in rain, white when dry!).' },
     { id: 'clock', ring: 1, name: 'Clockwork Clockfields', c: 42, r: 17, lc: 41, lr: 19.4, desc: 'Pendulum Windmill, Tock\'s Steed Tuning Bench, Grand Clocktower & The Late Mayor.' },
@@ -184,7 +184,7 @@ const BL_EXP = (() => {
     { id: 'magnetic', ring: 3, name: 'The Magnetic Badlands', c: 53, r: 16, lc: 53, lr: 19, desc: 'Eastern headland — Lodestone Quarry (Scrap-Magnet Bernie), Sir Friction & The North-Pole Monolith.' },
     { id: 'prism', ring: 3, name: 'Prism Peaks', c: 53, r: 24, lc: 53, lr: 26, desc: 'Newtonians\' Rainbow Hall (Sir Isaac Pip & Mira), Stellar Observatory & Perpetual-Motion Golem.' },
     { id: 'echo', ring: 3, name: 'The Echo Canyons', c: 52, r: 31, lc: 52, lr: 33.2, desc: 'Whispering Amphitheatre (Hark the Unheard), Echo-Chamber Bat, Longitudinal Worm, Pedantic Echo & The Infinite Reverb.' },
-    { id: 'crammer', ring: 3, name: 'The Syllabus', c: 29, r: 4, lc: 29, lr: 2, desc: 'Cliff-ringed northern plateau — Beige Exam Hall (Lord Rote & Proctor Margin), Resit Shed, Margin Gremlins & The 90-Minute Invigilator.' }
+    { id: 'crammer', ring: 3, name: 'The Syllabus', c: 29, r: 4, lc: 29, lr: 2, desc: 'Cliff-ringed northern fortress built by Inspector Rote\'s descendants after the Great Schism — Beige Exam Hall (Lord Rote & Proctor Margin), Resit Shed, Margin Gremlins & The 90-Minute Invigilator.' }
   ];
 
   const WATER_LABELS = [
@@ -196,8 +196,8 @@ const BL_EXP = (() => {
   ];
 
   const GATES = [
-    { id: 'G1W', c: 20, r: 28, type: 'hard', name: 'Exit (0,4): The Broken Bridge', req: 'Beat Crumbmaw / Free Professor Cake (Chapter 3)', desc: 'Professor Cake repairs the western bridge across the Great Inland Lake straight to Lab City.' },
-    { id: 'G1E', c: 39, r: 31, type: 'hard', name: 'Exit (18,7): The Ancient Gate', req: 'Complete Chapter 2 Bosses', desc: 'Humming blue gate opening onto the eastern shore near Copper Sulphate Shallows & Oil-Fields.' },
+    { id: 'G1W', c: 20, r: 28, type: 'hard', name: 'Exit (0,4): The Broken Bridge', req: 'Beat Chapter 2 Bosses & Uncover the Mainland Blueprints', desc: 'Shattered during the Great Schism 1,000 years ago — Professor Cake rebuilds the western crossing across the Great Inland Lake straight to Lab City.' },
+    { id: 'G1E', c: 39, r: 31, type: 'hard', name: 'Exit (18,7): The Ancient Gate', req: 'Complete Chapter 2 Bosses', desc: 'Sealed with blue containment runes during the First-Lab evacuation — opens onto the eastern shore near Copper Sulphate Shallows & Oil-Fields.' },
     { id: 'G3', c: 13, r: 16, type: 'hard', name: 'Dense Bramble Wall', req: 'Compost Rank 2 Shears OR Overclocked Lawnmower steed', desc: 'Blocks The Old Mini Greenhouse until you can trim the feral undergrowth.' },
     { id: 'G4', c: 13, r: 23, type: 'hard', name: 'Brackish Sluice Gate', req: 'Beat The Misplaced Mitochondrion OR Sal\'s Osmosis Key', desc: 'Controls the tidal sluice bridge down into Osmosis Fjord.' },
     { id: 'G5', c: 44, r: 30, type: 'soft', name: 'Fizzing Alkali Mist (Soft Gate)', req: 'Periodic Rank 2 Gear OR clear Great Neutralisation Spill (or brave hazard HP drain!)', desc: 'Pokémon-style soft barrier — daring players can chug brews and dash in early.' },

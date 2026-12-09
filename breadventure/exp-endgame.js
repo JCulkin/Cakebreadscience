@@ -44,28 +44,28 @@ const BL_END = (() => {
   const NOTE_BIOMES = ['labcity', 'fungal', 'valley', 'osmosis', 'jungle', 'sublimation', 'clock', 'shallows', 'reef', 'static', 'prism', 'magnetic', 'echo', 'crammer'];
 
   const ALL_14_NOTES = [
-    '#1 Lab City: "Whoever tiled over the First Lab hatch with cobblestones, please tell me you left the key under the fountain."',
-    '#2 Deep Fungal Woods: "Day 412: The sourdough starter is humming in B-flat again. Nobody eat it."',
-    '#3 Equilibrium Valley: "Built the waterwheel in the gorge so we\'d have somewhere quiet when the Periodic League tests Group 1."',
-    '#4 Osmosis Fjord: "Note to self: do NOT store pickled cucumbers next to pure freshwater tanks."',
-    '#5 Old Mini Greenhouse: "Just a small terracotta herb box for the windowsill. Should never get bigger than 30 cm."',
-    '#6 Sublimation Crags: "Left 4 kg of dry ice on the shelf. Came back after lunch. Shelf is empty. No puddle. Suspicious."',
-    '#7 Clockfields: "Someone changed the pendulum length by 4 cm and now Tuesday is 11 minutes late."',
-    '#8 Shallows: "Whoever knocked over the 50-litre carboy of copper(II) sulphate — please sweep it up before it rains."',
-    '#9 Alkali Flats: "Reminder: lithium, sodium and potassium are NOT bath bombs."',
-    '#10 Static Hills: "Kevin escaped his outer shell again. If found, please do not offer him a Noble Gas flatmate."',
-    '#11 Prism Peaks: "The Rainbow Arch is strictly for dispersion experiments, NOT for showing off to the Compost Guild."',
-    '#12 Magnetic Badlands: "Lost my favourite spanner near the basalt ridge. Also lost my compass. And my belt buckle."',
-    '#13 Echo Canyons: "Note: the canyon now knows the speed of sound in air (340 m/s) and will judge you if you round it."',
-    '#14 The Syllabus: "Crumbmaw wasn\'t a mistake. We baked him to sit on the Spillage seal if anything ever went wrong. Good boy."'
+    '#1 Lab City (A. Cake, Year 0): "If the Inspectorate locks us out of the First Lab hatch, tell whoever settles above the cobblestones that the bypass key is under the central fountain."',
+    '#2 Deep Fungal Woods: "Day 412: The Cakelab sourdough starter has been humming in B-flat ever since the lower vents rattled. It remembers the First Lab better than we do. Nobody eat it."',
+    '#3 Equilibrium Valley: "We built the waterwheel and lantern bridge in the gorge for the scientists who refused to pick a side in the Great Schism. Meet here if the Containment Vessel blows."',
+    '#4 Osmosis Fjord: "Note to self: do NOT store pickled cucumbers next to pure freshwater tanks — and never tell Tide-Watcher Sal we accidentally leaked hypertonic brine into the bay."',
+    '#5 Old Mini Greenhouse: "Just a small terracotta windowsill herb box for B2f photosynthesis trials. Should never grow taller than 30 cm unless the First-Lab nutrient line ruptures."',
+    '#6 Sublimation Crags: "Left 4 kg of dry ice on the shelf during the Schism evacuation. Came back a week later. Shelf is empty. No puddle. Suspicious. Also the Librarian locked the Safety Manual inside."',
+    '#7 Clockfields: "The First Lab\'s maintenance drones stole our 100 g brass calibration weight and clipped 3 cm off the Standard Metre. Without base units, Tuesday is already 11 minutes late."',
+    '#8 Shallows: "Whoever knocked over the 50-litre carboy of copper(II) sulphate during the lockdown — it is flowing straight out of the Crystal Gallery vents. Sweep it up before it rains."',
+    '#9 Alkali Flats: "Safety Bulletin #9 (Inspector Rote): Lithium, sodium and potassium are NOT bath bombs. This is precisely why I called for Exam-Conditions Containment!"',
+    '#10 Static Hills: "Kevin escaped his outer shell again when the Van de Graaff mast discharged. If found, please do not offer him a Noble Gas flatmate — they never share."',
+    '#11 Prism Peaks: "The Rainbow Arch was built to align the First Lab\'s optical relays, NOT for showing off to the Compost Guild. Also, stop blaming the Newtonians for the floating apples."',
+    '#12 Magnetic Badlands: "Lost my favourite spanner near the basalt ridge after the monopole canister cracked. Also lost my compass. And my belt buckle."',
+    '#13 Echo Canyons: "The canyon now remembers the speed of sound in air (340 m/s) and echoes the First Lab\'s old warning siren every time the subterranean vents rumble beneath Magmaw."',
+    '#14 The Syllabus (A. Cake\'s Final Log): "Crumbmaw is NO monster we made. He is the last Ancient Calorimetric Dragon — cousin to Underworld\'s Magmaw. Gold has 0 kJ/g; cake has glorious chemical energy. Our Pact kept him fed and sleeping over the deep pressure vent. If the Seal ever cracks, he will come looking for a Cake."'
   ];
 
   const DILEMMAS = [
-    { id: 'DIL-01', title: 'Clean the Shallows vs Power the Prism Beacon', a: 'Neutralise the Shallows (Compost & Periodic win)', b: 'Keep crystals to power the Prism Beacon (Newtonians win)' },
-    { id: 'DIL-02', title: 'Return the Safety Manual vs Keep It for the Seal', a: 'Return the 1,000-year overdue Manual to the Librarian', b: 'Keep the diagrams to reinforce Crumbmaw\'s seal' },
-    { id: 'DIL-03', title: 'Wake Crumbmaw vs Leave the Seal Plugged', a: 'Wake Crumbmaw & free Professor Cake immediately', b: 'Build a replacement lid first so the Spillage stays sealed' },
-    { id: 'DIL-04', title: 'Lord Rote\'s Point About Lab Safety', a: 'Adopt Rote\'s sensible safety checks into all 3 Science Guilds', b: 'Dismantle The Crammer\'s Guild and turn Exam Hall into a library' },
-    { id: 'DIL-05', title: 'Share the Forgotten Sourdough Starter or Keep It Wild?', a: 'Keep the Starter wild & solemn in the Cakelab Cellar', b: 'Share a tiny wild culture with Equilibrium Valley' }
+    { id: 'DIL-01', title: 'Clean the Shallows vs Power the Prism Beacon', a: 'Neutralise the Shallows so life recovers (Compost & Periodic win)', b: 'Channel the CuSO₄ crystals to stabilise the Prism Energy Grid (Newtonians win)' },
+    { id: 'DIL-02', title: 'Return the Safety Manual vs Reinforce the Seal Now', a: 'Return the 1,000-year overdue First-Lab Safety Manual to The Librarian', b: 'Use its containment schematics immediately to reinforce the Underworld Blast Door' },
+    { id: 'DIL-03', title: 'Honour Crumbmaw\'s Ancient Pact vs Build a Mechanical Valve', a: 'Restore the Cakelab Hearth Pact — feed the Calorimetric Dragon peacefully so he guards the deep vent', b: 'Engineer a permanent Mechanical Pressure Valve so the continent never depends on a sleeping dragon again' },
+    { id: 'DIL-04', title: 'Lord Rote\'s Point About Lab Safety', a: 'Adopt Rote\'s sensible safety checks across all 3 Science Guilds — officially healing the 1,000-year Schism', b: 'Dissolve The Crammer\'s Guild and turn The Syllabus Exam Hall into an open Public Science Library' },
+    { id: 'DIL-05', title: 'Share the Forgotten Sourdough Starter or Keep It Wild?', a: 'Keep the 1,000-year-old Starter wild & solemn in the Cakelab Cellar as living memory of the First Lab', b: 'Share a living culture with Equilibrium Valley to unite all four Guilds in a continent-wide feast' }
   ];
 
   const BOSS_INFO = {
@@ -366,7 +366,7 @@ const BL_END = (() => {
       const st = s.firstLabStage || 0;
       const rank2Guilds = ['bio', 'chem', 'phys', 'rote'].filter(k => (s.guilds && s.guilds[k] || 0) >= 2).length;
       const canUnseal = isDev || rank2Guilds >= 2 || (s.bossesDefeated || []).length >= 3;
-      const stages = ['1. M.A.R.V.-42 Reception', '2. First-Lab Corridors', '3. Crumbmaw\'s Seal', '4. Faction Dilemmas'];
+      const stages = ['1. M.A.R.V.-42 Reception', '2. Corridor of the Schism', '3. The Truth of Crumbmaw', '4. Five Continent Dilemmas'];
       let body = '';
       if (gateQuiz) {
         body = `<div style="border:2px solid #dc2626;background:#fff5f5;padding:10px 12px;margin-bottom:8px">
@@ -376,16 +376,17 @@ const BL_END = (() => {
           <div id="flqFb" style="margin-top:5px;font-size:12.5px;font-weight:700;color:#dc2626"></div>
         </div>`;
       } else if (st === 0) {
-        body = `<p style="font-size:14px;margin-bottom:8px"><b>M.A.R.V.-42 (Brass CRT Terminal):</b> <i>"Oh, splendid. Another visitor. Only 1,000 years late. Before you inspect the Cobblestone Leak or save the continent, please sign the Visitor's Book. Brain the size of a planet and I'm still checking lanyards."</i></p>
+        body = `<p style="font-size:14px;margin-bottom:8px"><b>M.A.R.V.-42 (Brass CRT Terminal):</b> <i>"Oh, splendid. Someone finally answered the containment alarm. Only 1,000 years late. The Naturalists, Alchemists, Mechanists and Inspector Rote all stormed out mid-experiment during the Great Schism, slammed the lockdown lever, and left me down here watching the pressure gauges. Brain the size of a planet and I'm still checking visitor lanyards."</i></p>
           <button type="button" id="flNext" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;cursor:pointer">✍️ Sign Visitor's Book (Security Check) →</button>`;
       } else if (st === 1) {
-        body = `<p style="font-size:14px;margin-bottom:8px">You descend past glowing glassware, a lonely <b>Unattended Bunsen</b> still on its yellow safety flame, a shambling <b>Half-Finished Lab Report</b> begging you to write "human error", and a <b>Runaway Plasmid</b> rolling past the sealed Underworld blast door!</p>
+        body = `<p style="font-size:14px;margin-bottom:8px">You descend into the exact moment the <b>Great Schism</b> froze time 1,000 years ago — past a lonely <b>Unattended Bunsen</b> still humming on its yellow safety flame, a shambling <b>Half-Finished Lab Report</b> muttering <i>"just blame human error"</i>, and a <b>Runaway Plasmid</b> rolling past the roaring geothermal Blast Door leading straight down to Cakeland's Underworld and <b>Magmaw's Ember Flats</b>!</p>
           ${canUnseal
             ? `<button type="button" id="flNext" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;cursor:pointer">🔓 Unseal the Underworld Blast Door (Security Check) →</button>`
             : `<div style="padding:8px 10px;background:#fee2e2;border:1.5px solid #dc2626;font-size:13px;font-weight:700;color:#7f1d1d">🔒 Blast Door Sealed! Reach Rank 2 in at least 2 Guilds (${rank2Guilds}/2) OR defeat 3 Zone Bosses (${(s.bossesDefeated || []).length}/3) to unlock Act 3!</div>`}`;
       } else if (st === 2) {
-        body = `<p style="font-size:14px;margin-bottom:8px"><b>THE TRUTH OF CRUMBMAW:</b> The Cobblestone Leak drains straight into the central First-Lab Seal — directly linked to Cakeland's Underworld! You discover Crumbmaw was baked right here as an overprotective guard dog, dragged the cracked lid up to Cakeland to sit on it safely, and snatched Professor Cake to <i>protect</i> him from Lord Rote while they repair it together!</p>
-          <button type="button" id="flNext" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;cursor:pointer">⚖️ Choose Your Act 3 Faction Dilemmas →</button>`;
+        body = `<p style="font-size:14px;margin-bottom:8px"><b>ARCHIMEDES CAKE'S FINAL LOG — THE TRUE NATURE OF CRUMBMAW:</b> M.A.R.V.-42 projects a flickering brass-green hologram of the continent's crust. <b>Crumbmaw was never baked and never built in a lab.</b> He is the last <b>Ancient Calorimetric Dragon</b> — a primordial deep-earth reptile (and tectonic cousin to Underworld's <b>Magmaw</b>) who evolved to feed on pure <b>chemical energy</b> instead of useless 0 kJ/g gold!</p>
+          <p style="font-size:14px;margin-bottom:8px">A millennium ago, Professor Cake's ancestor <b>Archimedes Cake</b> forged an <b>Ancient Pact</b>: the First Lab's hearth kept Crumbmaw well-fed on high-calorie sponges and sourdough, and in return the dragon slept peacefully atop the subterranean pressure vent, acting as a living heat-sink keeping the Underworld and Containment Vessel calm. When the <b>Great Schism</b> ruptured the vessel and unleashed the <b>Great Spillage</b> (and the cloud of <b>Misconceptions</b> onto Cakeland Island!), Crumbmaw retreated north to Cold Store Hills. When he carried off Professor Cake in Act 1, he wasn't just hungry — he recognised the Cakelab scent, felt the Underworld Seal failing beneath his lair, and dragged the last Cake straight to his hoard to demand the Caretakers fix the Seal before he wakes in full fury!</p>
+          <button type="button" id="flNext" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;cursor:pointer">⚖️ Decide the 5 Continent Dilemmas →</button>`;
       } else {
         const chosenCount = Object.keys(s.dilemmas || {}).length;
         body = `<div style="display:grid;gap:7px;margin-bottom:8px">${DILEMMAS.map(d => {
@@ -398,7 +399,7 @@ const BL_END = (() => {
             </div>
           </div>`;
         }).join('')}</div>` +
-        (chosenCount >= 5 ? `<div style="padding:9px 11px;background:#dcfce7;border:2px solid #16a34a;font-size:13.5px"><b>🌟 ACT 3 FINALE COMPLETE!</b> ${finaleAwardMsg} Your 5 choices have reshaped Breadventure Land — Professor Cake, Granny Mycelia, Baron Von Beaker, Sir Isaac Pip, and even a slightly relieved Lord Rote toast your victory in Equilibrium Valley!</div>` : `<div style="font-size:12.5px;color:#52525b">Pick all 5 dilemmas (${chosenCount}/5 chosen) to lock your Act 3 Finale epilogue &amp; claim +150 coins!</div>`);
+        (chosenCount >= 5 ? `<div style="padding:9px 11px;background:#dcfce7;border:2px solid #16a34a;font-size:13.5px"><b>🌟 ACT 3 FINALE COMPLETE — THE GREAT SCHISM HEALS!</b> ${finaleAwardMsg} Your 5 choices have reshaped Breadventure Land — Professor Cake, Granny Mycelia, Baron Von Beaker, Sir Isaac Pip, and even a quietly relieved Lord Rote raise a toast beside the Equilibrium Valley waterfall, while high atop Cold Store Hills, <b>Crumbmaw the Calorimetric Dragon</b> opens one amber eye in approval!</div>` : `<div style="font-size:12.5px;color:#52525b">Pick all 5 dilemmas (${chosenCount}/5 chosen) to lock your Act 3 Finale epilogue &amp; claim +150 coins!</div>`);
       }
 
       panelEl.innerHTML = `<div style="background:#f6f4ee;color:#111;border-bottom:2px solid #111;padding:12px 14px">

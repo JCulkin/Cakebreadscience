@@ -198,12 +198,12 @@ const BL_DUN = (() => {
 
   /* ==================== SAMPLE FIRST-LAB STICKY NOTES ==================== */
   const STICKY_NOTES = [
-    '#1 (Lab City): "Whoever tiled over the First Lab hatch with cobblestones, please tell me you left the key under the fountain."',
-    '#2 (Deep Fungal Woods): "Day 412: The sourdough starter is humming in B-flat again. Nobody eat it."',
-    '#3 (Equilibrium Valley): "Built the waterwheel in the gorge so we\'d have somewhere quiet when the Periodic League tests Group 1."',
-    '#4 (Osmosis Fjord): "Note to self: do NOT store pickled cucumbers next to pure freshwater tanks."',
-    '#5 (The Old Mini Greenhouse): "Just a small terracotta herb box for the windowsill. Should never get bigger than 30 cm."',
-    '#6 (Sublimation Crags): "Left 4 kg of dry ice on the shelf. Came back after lunch. Shelf is empty. No puddle. Suspicious."'
+    '#1 (Lab City · A. Cake, Year 0): "If the Inspectorate locks us out of the First Lab hatch, tell whoever settles above the cobblestones that the bypass key is under the central fountain."',
+    '#2 (Deep Fungal Woods): "Day 412: The Cakelab sourdough starter has been humming in B-flat ever since the lower vents rattled. It remembers the First Lab better than we do. Nobody eat it."',
+    '#3 (Equilibrium Valley): "We built the waterwheel and lantern bridge in the gorge for the scientists who refused to pick a side in the Great Schism. Meet here if the Containment Vessel blows."',
+    '#4 (Osmosis Fjord): "Note to self: do NOT store pickled cucumbers next to pure freshwater tanks — and never tell Tide-Watcher Sal we accidentally leaked hypertonic brine into the bay."',
+    '#5 (The Old Mini Greenhouse): "Just a small terracotta windowsill herb box for B2f photosynthesis trials. Should never grow taller than 30 cm unless the First-Lab nutrient line ruptures."',
+    '#6 (Sublimation Crags): "Left 4 kg of dry ice on the shelf during the Schism evacuation. Came back a week later. Shelf is empty. No puddle. Suspicious. Also the Librarian locked the Safety Manual inside."'
   ];
 
   function shuffleOpts(arr) {
