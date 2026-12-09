@@ -170,7 +170,7 @@
             <text x="56" y="83">O</text><text x="140" y="83">C</text><text x="224" y="83">O</text>
           </g>
         </svg>
-        <div style="font:900 46px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#334155"><span style="color:#15803d">6</span>CO<sub>2</sub></div>
+        <div style="font:900 46px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#334155"><span data-s="2" style="display:inline-block;background:#c8001e;color:#fff;padding:2px 11px;border-radius:9px;margin-right:4px">6</span>CO<sub>2</sub></div>
         <div class="nu-cap">from air</div>
       </div>
       <div style="font:900 64px/1 'Barlow Condensed',sans-serif;color:#111;padding-bottom:46px">+</div>
@@ -190,28 +190,28 @@
             <text x="120" y="70" fill="#fff">O</text><text x="62" y="124" fill="#1e293b">H</text><text x="178" y="124" fill="#1e293b">H</text>
           </g>
         </svg>
-        <div style="font:900 46px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#0284c7"><span style="color:#15803d">6</span>H<sub>2</sub>O</div>
+        <div style="font:900 46px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#0284c7"><span data-s="2" style="display:inline-block;background:#c8001e;color:#fff;padding:2px 11px;border-radius:9px;margin-right:4px">6</span>H<sub>2</sub>O</div>
         <div class="nu-cap">from soil</div>
       </div>
       <div style="font:900 68px/1 'Barlow Condensed',sans-serif;color:#15803d;padding-bottom:46px">→</div>
       <!-- Glucose C6H12O6 -->
       <div style="flex:1.18;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
-        <svg viewBox="0 0 300 205" style="width:100%;height:205px;display:block" role="img" aria-label="Glucose C6H12O6 ring molecule">
+        <svg viewBox="0 0 300 224" style="width:100%;height:208px;display:block" role="img" aria-label="Glucose C6H12O6 ring molecule">
           <!-- Ring & side bonds behind atoms -->
           <g stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
             <polygon points="105,68 175,68 212,118 175,168 105,168 68,118"/>
             <line x1="105" y1="68" x2="78" y2="30"/>
             <line x1="68" y1="118" x2="30" y2="118"/>
-            <line x1="105" y1="168" x2="88" y2="195"/>
-            <line x1="175" y1="168" x2="192" y2="195"/>
+            <line x1="105" y1="168" x2="88" y2="198"/>
+            <line x1="175" y1="168" x2="192" y2="198"/>
             <line x1="212" y1="118" x2="255" y2="118"/>
           </g>
           <g stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
             <polygon points="105,68 175,68 212,118 175,168 105,168 68,118"/>
             <line x1="105" y1="68" x2="78" y2="30"/>
             <line x1="68" y1="118" x2="30" y2="118"/>
-            <line x1="105" y1="168" x2="88" y2="195"/>
-            <line x1="175" y1="168" x2="192" y2="195"/>
+            <line x1="105" y1="168" x2="88" y2="198"/>
+            <line x1="175" y1="168" x2="192" y2="198"/>
             <line x1="212" y1="118" x2="255" y2="118"/>
           </g>
           <!-- Ring atoms: 5 carbons + 1 ring oxygen at top-right -->
@@ -225,8 +225,8 @@
           <circle cx="78" cy="30" r="18" fill="url(#b2e-C)" stroke="#0f172a" stroke-width="2"/>
           <circle cx="30" cy="118" r="15" fill="url(#b2e-O)" stroke="#1e293b" stroke-width="2"/>
           <circle cx="255" cy="118" r="15" fill="url(#b2e-O)" stroke="#1e293b" stroke-width="2"/>
-          <circle cx="88" cy="195" r="12" fill="url(#b2e-O)" stroke="#1e293b" stroke-width="2"/>
-          <circle cx="192" cy="195" r="12" fill="url(#b2e-O)" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="88" cy="198" r="13" fill="url(#b2e-O)" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="192" cy="198" r="13" fill="url(#b2e-O)" stroke="#1e293b" stroke-width="2"/>
           <g font-family="Barlow,Arial,sans-serif" font-weight="900" font-size="16" fill="#fff" text-anchor="middle">
             <text x="105" y="74">C</text><text x="175" y="74">O</text><text x="212" y="124">C</text>
             <text x="175" y="174">C</text><text x="105" y="174">C</text><text x="68" y="124">C</text>
@@ -252,19 +252,52 @@
             <text x="66" y="84">O</text><text x="154" y="84">O</text>
           </g>
         </svg>
-        <div style="font:900 46px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#0f766e"><span style="color:#15803d">6</span>O<sub>2</sub></div>
+        <div style="font:900 46px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#0f766e"><span data-s="2" style="display:inline-block;background:#c8001e;color:#fff;padding:2px 11px;border-radius:9px;margin-right:4px">6</span>O<sub>2</sub></div>
         <div class="nu-cap">oxygen gas</div>
       </div>
     </div>
-    <div class="rule-strip" data-s="2" style="margin-top:8px;font-size:31px">💡 <b>6 – 6 – 6 trick:</b> put a <b>6</b> in front of every small molecule except glucose (<b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></b>) — it is aerobic respiration backwards!</div>
+    <div class="rule-strip" data-s="3" style="margin-top:8px;font-size:31px">💡 <b>6 – 6 – 6 trick:</b> put a <b>6</b> in front of every small molecule except glucose (<b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></b>) — it is aerobic respiration backwards!</div>
   </section>
 
   <!-- S4: FIVE WAYS PLANTS USE GLUCOSE (B2.18; Plants S8) -->
   <section class="ps" data-nomatch>
     <h2>How plants use <span class="em">glucose</span></h2>
     <div class="row" style="gap:34px;align-items:center;flex:1;min-height:0">
-      <div style="flex:.64;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:0">
-        <img src="/lessons/assets/molecules/svg/glucose.svg" alt="Glucose C6H12O6 ring molecule" style="width:100%;max-height:240px;object-fit:contain">
+      <div style="flex:.64;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0">
+        <svg viewBox="0 0 300 224" style="width:100%;max-height:235px;display:block" role="img" aria-label="Glucose C6H12O6 ring molecule">
+          <defs>
+            <radialGradient id="b2e4-C" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#64748b"/><stop offset="55%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></radialGradient>
+            <radialGradient id="b2e4-O" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#f87171"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
+          </defs>
+          <g stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <polygon points="105,68 175,68 212,118 175,168 105,168 68,118"/>
+            <line x1="105" y1="68" x2="78" y2="30"/><line x1="68" y1="118" x2="30" y2="118"/>
+            <line x1="105" y1="168" x2="88" y2="198"/><line x1="175" y1="168" x2="192" y2="198"/>
+            <line x1="212" y1="118" x2="255" y2="118"/>
+          </g>
+          <g stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <polygon points="105,68 175,68 212,118 175,168 105,168 68,118"/>
+            <line x1="105" y1="68" x2="78" y2="30"/><line x1="68" y1="118" x2="30" y2="118"/>
+            <line x1="105" y1="168" x2="88" y2="198"/><line x1="175" y1="168" x2="192" y2="198"/>
+            <line x1="212" y1="118" x2="255" y2="118"/>
+          </g>
+          <circle cx="105" cy="68" r="20" fill="url(#b2e4-C)" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="175" cy="68" r="20" fill="url(#b2e4-O)" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="212" cy="118" r="20" fill="url(#b2e4-C)" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="175" cy="168" r="20" fill="url(#b2e4-C)" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="105" cy="168" r="20" fill="url(#b2e4-C)" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="68" cy="118" r="20" fill="url(#b2e4-C)" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="78" cy="30" r="18" fill="url(#b2e4-C)" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="30" cy="118" r="15" fill="url(#b2e4-O)" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="255" cy="118" r="15" fill="url(#b2e4-O)" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="88" cy="198" r="13" fill="url(#b2e4-O)" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="192" cy="198" r="13" fill="url(#b2e4-O)" stroke="#1e293b" stroke-width="2"/>
+          <g font-family="Barlow,Arial,sans-serif" font-weight="900" font-size="16" fill="#fff" text-anchor="middle">
+            <text x="105" y="74">C</text><text x="175" y="74">O</text><text x="212" y="124">C</text>
+            <text x="175" y="174">C</text><text x="105" y="174">C</text><text x="68" y="124">C</text>
+            <text x="78" y="36" font-size="15">C</text>
+          </g>
+        </svg>
         <div style="font:900 44px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#15803d;text-transform:uppercase;text-align:center">Glucose (<span class="nt">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span>)</div>
         <img class="nu-photo" src="img/nu-produce-spread.webp" alt="Fresh plant produce storing starch, sucrose, cellulose and oils" style="max-height:245px">
       </div>
@@ -293,9 +326,9 @@
     </div>
   </section>
 
-  <!-- S5 · OPTION A: ANIMATED LAYER-BY-LAYER VECTOR BUILD-UP (B2.21) -->
+  <!-- S5: STRUCTURE OF A LEAF — ANIMATED LAYER-BY-LAYER BUILD-UP (B2.21) -->
   <section class="ps" data-nomatch>
-    <h2><span class="em">Leaf</span> structure · Option A</h2>
+    <h2>Structure of a <span class="em">leaf</span> (<span class="nt">2.21</span>)</h2>
     <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
       <svg viewBox="0 0 1500 680" style="width:100%;height:100%;display:block" role="img" aria-label="Animated step-by-step cross-section of a dicot leaf building from waxy cuticle and upper epidermis, to palisade mesophyll, to spongy mesophyll and vascular bundle, to lower epidermis with guard cells and stoma" font-family="Barlow,Arial,sans-serif">
         <!-- STEP 0: Sunlight + Waxy cuticle + Upper epidermis -->
@@ -414,80 +447,62 @@
     </div>
   </section>
 
-  <!-- S5 · OPTION B: WIKIMEDIA COMMONS 3D DIAGRAM + STEPPED CALLOUTS (B2.21) -->
+  <!-- S6: 3D BOTANICAL CUTAWAY + CHLOROPLAST KEY & STEPPED LABELS (B2.21) -->
   <section class="ps" data-nomatch>
-    <h2><span class="em">Leaf</span> structure · Option B</h2>
-    <div class="row" style="gap:28px;align-items:center;flex:1;min-height:0">
-      <div style="flex:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0">
-        <img src="img/nu-leaf-wikimedia.webp" alt="3D cross-section diagram of leaf tissue structure showing cuticle, upper epidermis, palisade and spongy mesophyll, chloroplasts, lower epidermis, guard cells and stoma" style="width:100%;max-height:510px;object-fit:contain;mix-blend-mode:multiply">
-        <div style="font:600 28px/1.1 'Barlow',Arial,sans-serif;color:#64748b">Zephyris · Wikimedia Commons (CC BY-SA 3.0)</div>
-      </div>
-      <div class="pt-stack" style="flex:.75;gap:14px">
-        <div class="pt-item" style="--pc:#ca8a04">
-          <div class="pt-b" style="font-size:29px"><b>Cuticle &amp; upper epidermis:</b> waterproof &amp; transparent so light passes straight in.</div>
-        </div>
-        <div class="pt-item" style="--pc:#15803d" data-s="1">
-          <div class="pt-b" style="font-size:29px"><b>Palisade mesophyll:</b> tall cells crammed with <b>chloroplasts</b> right at the top.</div>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="2">
-          <div class="pt-b" style="font-size:29px"><b>Spongy mesophyll:</b> loose cells with large <b>air spaces</b> for fast CO<sub>2</sub> diffusion.</div>
-        </div>
-        <div class="pt-item" style="--pc:#7c3aed" data-s="3">
-          <div class="pt-b" style="font-size:29px"><b>Guard cells &amp; stoma:</b> open and close pores on the underside for gas exchange.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S5 · OPTION C: 3D BOTANICAL CUTAWAY + STEPPED ANIMATED LABELS (B2.21) -->
-  <section class="ps" data-nomatch>
-    <h2><span class="em">Leaf</span> structure · Option C</h2>
+    <h2>Inside a <span class="em">leaf</span> (3D cutaway)</h2>
     <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
-      <svg viewBox="0 0 1500 660" style="width:100%;height:100%;display:block" role="img" aria-label="3D botanical cutaway of a dicot leaf with stepped IGCSE labels for waxy cuticle, upper epidermis, palisade mesophyll, spongy mesophyll, xylem, phloem, lower epidermis and guard cells with stoma" font-family="Barlow,Arial,sans-serif">
+      <svg viewBox="0 0 1500 660" style="width:100%;height:100%;display:block" role="img" aria-label="3D botanical cutaway of a dicot leaf with a chloroplast key and stepped IGCSE labels for waxy cuticle, upper epidermis, palisade mesophyll, spongy mesophyll, air spaces, xylem, phloem, lower epidermis and guard cells with stoma" font-family="Barlow,Arial,sans-serif">
         <image href="img/nu-leaf-cutaway.webp" x="190" y="10" width="1120" height="630" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:multiply"/>
 
-        <!-- Step 1: Cuticle & Upper epidermis -->
+        <!-- Chloroplast KEY on the right side (always visible) -->
+        <g>
+          <rect x="1150" y="96" width="328" height="122" rx="16" fill="#fff" stroke="#15803d" stroke-width="4"/>
+          <text x="1174" y="132" font-size="23" font-weight="900" fill="#15803d" letter-spacing="1">KEY</text>
+          <ellipse cx="1196" cy="176" rx="16" ry="10" fill="#2e7d32" stroke="#14532d" stroke-width="2.5" transform="rotate(-18 1196 176)"/>
+          <text x="1228" y="172" font-size="27" font-weight="900" fill="#111">Chloroplast</text>
+          <text x="1228" y="200" font-size="21" font-weight="700" fill="#475569">(absorbs light energy)</text>
+        </g>
+
+        <!-- Step 1: Waxy cuticle & Upper epidermis (exact cell indicators) -->
         <g data-s="1" font-size="28" font-weight="900">
-          <line x1="325" y1="158" x2="460" y2="158" stroke="#a16207" stroke-width="3.5"/><circle cx="460" cy="158" r="6" fill="#a16207"/>
-          <text x="315" y="167" text-anchor="end" fill="#a16207">Waxy cuticle</text>
+          <line x1="335" y1="168" x2="455" y2="168" stroke="#a16207" stroke-width="3.5"/><circle cx="455" cy="168" r="6" fill="#a16207"/>
+          <text x="325" y="177" text-anchor="end" fill="#a16207">Waxy cuticle</text>
 
-          <line x1="325" y1="205" x2="455" y2="205" stroke="#111" stroke-width="3.5"/><circle cx="455" cy="205" r="6" fill="#111"/>
-          <text x="315" y="214" text-anchor="end" fill="#111">Upper epidermis</text>
+          <line x1="335" y1="210" x2="465" y2="210" stroke="#111" stroke-width="3.5"/><circle cx="465" cy="210" r="6" fill="#111"/>
+          <text x="325" y="219" text-anchor="end" fill="#111">Upper epidermis</text>
         </g>
 
-        <!-- Step 2: Palisade mesophyll + Chloroplasts -->
+        <!-- Step 2: Palisade mesophyll (vertical layer bracket spanning the whole palisade column) -->
         <g data-s="2" font-size="28" font-weight="900">
-          <line x1="325" y1="286" x2="455" y2="286" stroke="#15803d" stroke-width="3.5"/><circle cx="455" cy="286" r="6" fill="#15803d"/>
-          <text x="315" y="282" text-anchor="end" fill="#15803d">Palisade mesophyll</text>
-          <text x="315" y="312" text-anchor="end" font-size="23" font-weight="700" fill="#475569">(packed with chloroplasts)</text>
-
-          <line x1="1032" y1="265" x2="1155" y2="265" stroke="#15803d" stroke-width="3.5"/><circle cx="1032" cy="265" r="6" fill="#15803d"/>
-          <text x="1165" y="274" fill="#15803d">Chloroplasts</text>
+          <path d="M432,232 H418 V324 H432" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+          <line x1="335" y1="278" x2="418" y2="278" stroke="#15803d" stroke-width="3.5"/>
+          <text x="325" y="274" text-anchor="end" fill="#15803d">Palisade mesophyll</text>
+          <text x="325" y="304" text-anchor="end" font-size="23" font-weight="700" fill="#475569">(packed with chloroplasts)</text>
         </g>
 
-        <!-- Step 3: Spongy mesophyll + Air spaces + Xylem & Phloem -->
+        <!-- Step 3: Spongy mesophyll + Air spaces (pointing straight into the open white cavity) + Xylem & Phloem -->
         <g data-s="3" font-size="28" font-weight="900">
-          <line x1="325" y1="392" x2="495" y2="392" stroke="#15803d" stroke-width="3.5"/><circle cx="495" cy="392" r="6" fill="#15803d"/>
-          <text x="315" y="401" text-anchor="end" fill="#111">Spongy mesophyll</text>
+          <line x1="335" y1="382" x2="472" y2="382" stroke="#15803d" stroke-width="3.5"/><circle cx="472" cy="382" r="6" fill="#15803d"/>
+          <text x="325" y="391" text-anchor="end" fill="#111">Spongy mesophyll</text>
 
-          <line x1="325" y1="455" x2="535" y2="455" stroke="#475569" stroke-width="3.5" stroke-dasharray="7 5"/><circle cx="535" cy="455" r="6" fill="#475569"/>
-          <text x="315" y="464" text-anchor="end" fill="#334155">Air spaces</text>
+          <line x1="335" y1="436" x2="622" y2="458" stroke="#334155" stroke-width="3.5" stroke-dasharray="7 5"/><circle cx="622" cy="458" r="6.5" fill="#334155"/>
+          <text x="325" y="445" text-anchor="end" fill="#334155">Air spaces</text>
 
-          <line x1="742" y1="372" x2="1155" y2="360" stroke="#1d4ed8" stroke-width="3.5"/><circle cx="742" cy="372" r="6" fill="#1d4ed8"/>
-          <text x="1165" y="369" fill="#1d4ed8">Xylem (water in)</text>
+          <line x1="922" y1="348" x2="1150" y2="338" stroke="#1d4ed8" stroke-width="3.5"/><circle cx="922" cy="348" r="6" fill="#1d4ed8"/>
+          <text x="1160" y="347" fill="#1d4ed8">Xylem (water in)</text>
 
-          <line x1="742" y1="432" x2="1155" y2="432" stroke="#b45309" stroke-width="3.5"/><circle cx="742" cy="432" r="6" fill="#b45309"/>
-          <text x="1165" y="441" fill="#b45309">Phloem (sucrose out)</text>
+          <line x1="922" y1="406" x2="1150" y2="416" stroke="#b45309" stroke-width="3.5"/><circle cx="922" cy="406" r="6" fill="#b45309"/>
+          <text x="1160" y="425" fill="#b45309">Phloem (sucrose out)</text>
         </g>
 
         <!-- Step 4: Lower epidermis + Guard cells & stoma -->
         <g data-s="4" font-size="28" font-weight="900">
-          <line x1="325" y1="518" x2="482" y2="496" stroke="#111" stroke-width="3.5"/><circle cx="482" cy="496" r="6" fill="#111"/>
-          <text x="315" y="527" text-anchor="end" fill="#111">Lower epidermis</text>
+          <line x1="335" y1="496" x2="472" y2="476" stroke="#111" stroke-width="3.5"/><circle cx="472" cy="476" r="6" fill="#111"/>
+          <text x="325" y="505" text-anchor="end" fill="#111">Lower epidermis</text>
 
-          <line x1="595" y1="516" x2="1155" y2="538" stroke="#15803d" stroke-width="3.5"/><circle cx="595" cy="516" r="6" fill="#15803d"/>
-          <text x="1165" y="534" fill="#15803d">Guard cells &amp; stoma</text>
-          <text x="1165" y="564" font-size="23" font-weight="700" fill="#475569">(gas exchange pore)</text>
+          <line x1="616" y1="518" x2="1150" y2="538" stroke="#15803d" stroke-width="3.5"/><circle cx="616" cy="518" r="6" fill="#15803d"/>
+          <text x="1160" y="534" fill="#15803d">Guard cells &amp; stoma</text>
+          <text x="1160" y="564" font-size="23" font-weight="700" fill="#475569">(gas exchange pore)</text>
         </g>
       </svg>
     </div>
