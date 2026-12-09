@@ -66,7 +66,7 @@ q{font-style:italic}q::before,q::after{content:''}
 .cmap-jumps{padding:6px 12px;background:#181820;border-bottom:1.5px solid #312e44;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .cmap-jumps button{padding:3px 7px;font:700 11.5px Barlow,Arial;border:1px solid #52525b;background:#232132;color:#e4e4e7;cursor:pointer;border-radius:3px}
 .cmap-jumps button:hover{background:#facc15;color:#111;border-color:#111}
-.cmap-vp{width:100%;height:min(620px,72vh);overflow:auto;background:#23577a;cursor:grab;user-select:none}
+.cmap-vp{width:100%;height:min(620px,72vh);overflow:auto;background:#4f9fd1;cursor:grab;user-select:none}
 .cmap-vp svg{display:block;min-width:0;width:auto}
 .cmap-info{padding:10px 14px;background:#fffdf5;color:#111;border-top:2px solid var(--ink);font-size:14px}
 .cmap-pname{font:700 9.5px Barlow,Arial,sans-serif;fill:#111;stroke:#fff;stroke-width:2.8px;paint-order:stroke;pointer-events:none}
@@ -315,31 +315,31 @@ function worldSVG(under, names) {
 
 /* ===================== Act 2+ 60x38 Continent SVG (Studio Pixel Art, Fog-Free) ===================== */
 const EXP_BIOME_META = {
-  heart:       { name: 'Cakeland Island (Act 1–2)', col: '#7ec850', note: 'Untouched live starter island inside the Great Inland Lake' },
+  heart:       { name: 'Cakeland Island (Act 1–2)', col: '#9fcf6e', note: 'Untouched live starter island inside the Great Inland Lake' },
   labcity:     { name: 'Lab City Cobblestones', col: '#e7dfd1', note: 'Central hub, Mall, 4 Chapter Houses & Buried First Lab hatch' },
-  valley:      { name: 'Equilibrium Valley (Rivendell)', col: '#34d399', note: 'Bioluminescent waterfall gorge & daily +2 Moves Spring' },
-  fungal:      { name: 'Deep Fungal Woods', col: '#2e7d32', note: 'Ring 1 Biology · Compost Guildhall & Dormant Seed Vault' },
-  jungle:      { name: 'The Old Mini Greenhouse', col: '#4ade80', note: 'Ring 2 Biology (Gate 3) · 300-ft feral conservatory jungle' },
-  osmosis:     { name: 'The Osmosis Fjord', col: '#14b8a6', note: 'Ring 2 Biology (Gate 4) · Tidal fjord & Semi-Permeable Lighthouse' },
+  valley:      { name: 'Equilibrium Valley (Rivendell)', col: '#52c498', note: 'Bioluminescent waterfall gorge & daily +2 Moves Spring' },
+  fungal:      { name: 'Deep Fungal Woods', col: '#4d8b55', note: 'Ring 1 Biology · Compost Guildhall & Dormant Seed Vault' },
+  jungle:      { name: 'The Old Mini Greenhouse', col: '#65b867', note: 'Ring 2 Biology (Gate 3) · 300-ft feral conservatory jungle' },
+  osmosis:     { name: 'The Osmosis Fjord', col: '#4fb3a5', note: 'Ring 2 Biology (Gate 4) · Tidal fjord & Semi-Permeable Lighthouse' },
   sublimation: { name: 'Sublimation Crags', col: '#dbeafe', note: 'Ring 2 Chemistry · Dry-ice cliffs & Overdue Library Annex' },
   crammer:     { name: 'The Syllabus Plateau', col: '#e2e8f0', note: 'Ring 3 Exam Hall (Gate 8) · Ruler-straight beige plateau' },
   static:      { name: 'Static Hills', col: '#c4b5fd', note: 'Ring 2 Physics · Patrolled by Kevin the Last Electron' },
-  orchard:     { name: 'Upside-Down Orchard', col: '#86efac', note: 'Ring 2 Physics · Floating Picnic & Fallen Apple Crater' },
-  clock:       { name: 'Clockwork Clockfields', col: '#eab308', note: 'Ring 1 Physics · Pendulum Windmill & Tock\'s Steed Bench' },
-  magnetic:    { name: 'Magnetic Badlands', col: '#a87654', note: 'Ring 3 Physics (Gate 6) · Lodestone Quarry & Sea-Stack Cove' },
-  shallows:    { name: 'Copper Sulphate Shallows', col: '#0ea5e9', note: 'Ring 1 Chemistry · Blue in Rain, white anhydrous powder in Sun' },
-  prism:       { name: 'Prism Peaks', col: '#a78bfa', note: 'Ring 3 Physics (Gate 7) · Newtonians\' Rainbow Hall & Prism Islet' },
-  oil:         { name: 'Cracking Oil-Fields', col: '#475569', note: 'Ring 2 Bio/Chem · Fractional Espresso Café & hydrocarbon basins' },
-  reef:        { name: 'The Alkali Flats', col: '#38bdf8', note: 'Ring 2 Chemistry (Soft Gate 5) · Fizzing salt-bay & Halide Bullies' },
-  echo:        { name: 'The Echo Canyons', col: '#d97706', note: 'Ring 3 Physics (Gate 7) · Whispering Amphitheatre & Infinite Reverb' },
-  mtn:         { name: 'Impassable Mountains', col: '#64748b', note: 'Cannot be walked or hopped over — use passes & pathway dungeons' },
-  cliff:       { name: 'Steep Cliff Wall', col: '#9a3412', note: 'Requires Sentient Pogo Stick (F = kx cliff leap) to traverse' },
-  bog:         { name: 'Sticky Bog', col: '#155e75', note: 'Costs 2 moves to cross unless riding Wheelie Bin with Ambitions' },
+  orchard:     { name: 'Upside-Down Orchard', col: '#95df9b', note: 'Ring 2 Physics · Floating Picnic & Fallen Apple Crater' },
+  clock:       { name: 'Clockwork Clockfields', col: '#e5c158', note: 'Ring 1 Physics · Pendulum Windmill & Tock\'s Steed Bench' },
+  magnetic:    { name: 'Magnetic Badlands', col: '#b58663', note: 'Ring 3 Physics (Gate 6) · Lodestone Quarry & Sea-Stack Cove' },
+  shallows:    { name: 'Copper Sulphate Shallows', col: '#38bdf8', note: 'Ring 1 Chemistry · Blue in Rain, white anhydrous powder in Sun' },
+  prism:       { name: 'Prism Peaks', col: '#b79cf7', note: 'Ring 3 Physics (Gate 7) · Newtonians\' Rainbow Hall & Prism Islet' },
+  oil:         { name: 'Cracking Oil-Fields', col: '#64748b', note: 'Ring 2 Bio/Chem · Fractional Espresso Café & hydrocarbon basins' },
+  reef:        { name: 'The Alkali Flats', col: '#67c6eb', note: 'Ring 2 Chemistry (Soft Gate 5) · Fizzing salt-bay & Halide Bullies' },
+  echo:        { name: 'The Echo Canyons', col: '#df9547', note: 'Ring 3 Physics (Gate 7) · Whispering Amphitheatre & Infinite Reverb' },
+  mtn:         { name: 'Impassable Mountains', col: '#8c96a4', note: 'Cannot be walked or hopped over — use passes & pathway dungeons' },
+  cliff:       { name: 'Steep Cliff Wall', col: '#a85a3a', note: 'Requires Sentient Pogo Stick (F = kx cliff leap) to traverse' },
+  bog:         { name: 'Sticky Bog', col: '#4c8078', note: 'Costs 2 moves to cross unless riding Wheelie Bin with Ambitions' },
   bridge:      { name: 'Wooden Bridge', col: '#b45309', note: 'Crosses rivers & Great Inland Lake (0 moves on Swivel Chair)' },
-  gate_path:   { name: 'Ancient Gate Causeway', col: '#6366f1', note: 'Eastern exit from Cakeland (18,7) across the Great Inland Lake' },
-  river:       { name: 'Glacial River / Moss-Brook', col: '#38bdf8', note: 'Waterway — cross by bridge or Space Hopper 1-tile water hop' },
-  lake:        { name: 'Great Inland Lake', col: '#1d4ed8', note: 'Cradles untouched Cakeland Island with southern sea outlet' },
-  sea:         { name: 'Open Sea / Fjord Water', col: '#23577a', note: 'Cross 1-hex sea gaps to offshore Treasure Coves with Space Hopper' }
+  gate_path:   { name: 'Ancient Gate Causeway', col: '#818cf8', note: 'Eastern exit from Cakeland (18,7) across the Great Inland Lake' },
+  river:       { name: 'Glacial River / Moss-Brook', col: '#64b3dd', note: 'Waterway — cross by bridge or Space Hopper 1-tile water hop' },
+  lake:        { name: 'Great Inland Lake', col: '#64b3dd', note: 'Cradles untouched Cakeland Island with southern sea outlet' },
+  sea:         { name: 'Open Sea / Fjord Water', col: '#4f9fd1', note: 'Cross 1-hex sea gaps to offshore Treasure Coves with Space Hopper' }
 };
 
 function continentSVG(wxId, layers, showNames, showHeartBox) {
@@ -352,19 +352,30 @@ function continentSVG(wxId, layers, showNames, showHeartBox) {
   const poiSet = new Set(BL_EXP.POIS.map(p => p.c + ',' + p.r));
   const hasStudio = typeof BV_STUDIO !== 'undefined';
 
-  let sea = `<rect width="${VB_W}" height="${VB_H}" fill="#23577a"/>`, rims = '', land = '', decor = '', roads = '', scaleBox = '', markers = '', labels = '';
+  let sea = `<rect width="${VB_W}" height="${VB_H}" fill="#4f9fd1"/>`, rims = '', land = '', coast = '', decor = '', roads = '', scaleBox = '', markers = '', labels = '';
+  const isWaterB = bm => bm === 'sea' || bm === 'lake' || bm === 'river';
   for (let r = 0; r < BL_EXP.CROWS; r++) {
     for (let c = 0; c < BL_EXP.CCOLS; c++) {
       const b = BL_EXP.biomeAt(c, r); if (b === 'sea') continue;
       const [x, y] = hPos(c, r);
-      const col = b === 'shallows' ? (wxId === 'rain' ? '#0ea5e9' : '#f1f5f9') : ((EXP_BIOME_META[b] && EXP_BIOME_META[b].col) || '#7ec850');
-      if (b !== 'river' && b !== 'lake' && b !== 'bog') {
+      const col = b === 'shallows' ? (wxId === 'rain' ? '#38bdf8' : '#f1f5f9') : ((EXP_BIOME_META[b] && EXP_BIOME_META[b].col) || '#9fcf6e');
+      if (!isWaterB(b) && b !== 'bog') {
         const c0 = hCorner(x, y, 0, HR + 0.4), c1 = hCorner(x, y, 1, HR + 0.4), c2 = hCorner(x, y, 2, HR + 0.4), c3 = hCorner(x, y, 3, HR + 0.4);
         const lift = b === 'mtn' ? 8 : b === 'cliff' ? 7 : 4.5;
-        rims += `<polygon pointer-events="none" points="${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1] + lift).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1] + lift).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1] + lift).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1] + lift).toFixed(1)}" fill="${shade(col, -0.28)}" stroke="#1b1b1f" stroke-width="0.6"/>`;
+        rims += `<polygon pointer-events="none" points="${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1] + lift).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1] + lift).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1] + lift).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1] + lift).toFixed(1)}" fill="${shade(col, -0.24)}" stroke="#1b1b1f88" stroke-width="0.6"/>`;
       }
-      const jit = (hash(c, r, 7) - 0.5) * (b === 'crammer' || b === 'lake' ? 0.02 : 0.08);
-      land += `<polygon data-chex="${c},${r}" points="${hPts(x, y, HR + 0.4)}" fill="${shade(col, jit)}" stroke="#1b1b1f44" stroke-width="0.8" style="cursor:pointer"/>`;
+      const jit = (hash(c, r, 7) - 0.5) * (b === 'crammer' || b === 'lake' || b === 'river' ? 0.02 : 0.07);
+      land += `<polygon data-chex="${c},${r}" points="${hPts(x, y, HR + 0.4)}" fill="${shade(col, jit)}" stroke="#1b1b1f33" stroke-width="0.75" style="cursor:pointer"/>`;
+      if (!isWaterB(b) && b !== 'bridge' && b !== 'gate_path') {
+        const o = r & 1, dirs = [[c+1,r],[c+o,r+1],[c-1+o,r+1],[c-1,r],[c-1+o,r-1],[c+o,r-1]];
+        for (let d = 0; d < 6; d++) {
+          const nbB = BL_EXP.biomeAt(dirs[d][0], dirs[d][1]);
+          if (nbB === 'sea' || nbB === 'lake') {
+            const a = hCorner(x, y, d), b2 = hCorner(x, y, (d + 1) % 6);
+            coast += `<line pointer-events="none" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="#f1e2b4" stroke-width="3.6" stroke-linecap="round"/>`;
+          }
+        }
+      }
       if (b === 'mtn') {
         land += `<polygon pointer-events="none" points="${x.toFixed(1)},${(y - 13).toFixed(1)} ${(x - 11).toFixed(1)},${(y + 7).toFixed(1)} ${(x + 11).toFixed(1)},${(y + 7).toFixed(1)}" fill="#475569" stroke="#1b1b1f" stroke-width="1.2"/><polygon pointer-events="none" points="${x.toFixed(1)},${(y - 13).toFixed(1)} ${(x - 4.5).toFixed(1)},${(y - 5).toFixed(1)} ${(x + 4.5).toFixed(1)},${(y - 5).toFixed(1)}" fill="#f8fafc"/>`;
       } else if (b === 'bridge') {
@@ -431,7 +442,7 @@ function continentSVG(wxId, layers, showNames, showHeartBox) {
     const w = Math.max(118, disp.length * 7.4 + 20);
     labels += `<g style="cursor:pointer" data-czone="${z.id}"><rect x="${(x - w / 2).toFixed(1)}" y="${(y + 18).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="4" fill="#111111dd" stroke="${z.id === 'valley' ? '#34d399' : z.id === 'labcity' ? '#fb923c' : '#facc15'}" stroke-width="1.4"/><text x="${x.toFixed(1)}" y="${(y + 32).toFixed(1)}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="12.5">${esc(disp.toUpperCase())}</text></g>`;
   });
-  return `<svg id="cmapSvg" viewBox="0 0 ${VB_W} ${VB_H}" width="${VB_W}" height="${VB_H}" role="img" aria-label="Act 2+ Expanded Continent 60 by 38 map">${sea}${rims}${land}${decor}${roads}${scaleBox}${markers}${labels}</svg>`;
+  return `<svg id="cmapSvg" viewBox="0 0 ${VB_W} ${VB_H}" width="${VB_W}" height="${VB_H}" role="img" aria-label="Act 2+ Expanded Continent 60 by 38 map">${sea}${rims}${land}${coast}${decor}${roads}${scaleBox}${markers}${labels}</svg>`;
 }
 
 /* Custom Pixel Gear Overlay helper for the 17 Approved Act 2+ Gear designs */

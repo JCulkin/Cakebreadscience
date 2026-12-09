@@ -1119,7 +1119,8 @@ window.BV_STUDIO = (() => {
     if (p.shop === 'tock') return { src: mini('windmill24'), sz: 38 };
     if (p.shop === 'distilla') { const a = resolve('npc', 'distilla_chem'); if (a[0]) return { src: a[0].src, sz: 36 }; }
     if (p.c === 51 && p.r === 31) { const a = resolve('npc', 'hark_toad'); if (a[0]) return { src: a[0].src, sz: 36 }; }
-    if (p.c === 28 && p.r === 29 && typeof ADV !== 'undefined' && ADV.icon) return { src: ADV.icon('lab'), sz: 40 };
+    if (p.c === 28 && p.r === 29 && typeof ADV !== 'undefined' && ADV.ICONS && ADV.ICONS.home && ADV.icon) return { src: ADV.icon('home'), sz: 40 };
+    if (p.shop === 'bookdrop') return { src: mini('sc_event'), sz: 28 };
     if (p.dun) return { src: mini('sc_dungeon'), sz: 30 };
     if (p.odd) return { src: mini('sc_event'), sz: 26 };
     if (p.cove) return { src: mini('sc_chest'), sz: 28 };

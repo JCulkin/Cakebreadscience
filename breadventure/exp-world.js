@@ -308,58 +308,63 @@ const BL_EXP = (() => {
     const exam = roamingPos('examiner', opts.date);
     const layers = { place: true, boss: true, gate: true, event: true, roam: true };
     const isDev = (typeof location !== 'undefined' && /^staging--|^deploy-preview-|^localhost$|^127\.0\.0\.1$/.test(location.hostname));
-    let zoom = '1.4', fogOn = true;
+    let zoom = isDev ? 'fit' : '1.4', fogOn = !isDev;
 
     containerEl.innerHTML = `
       <div style="background:#14131d;color:#fff;border:2px solid #111;font-family:Barlow,Arial,sans-serif;max-width:100%;overflow:hidden;box-sizing:border-box">
-        <div style="padding:8px 12px;background:#1d1b29;border-bottom:2px solid #312e44;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
-          <div>
+        <div style="padding:7px 10px;background:#1d1b29;border-bottom:1.5px solid #312e44;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
             <b style="font:900 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15">Act 2+ Continent (60×38)</b>
-            <span id="expHudStats" style="font-size:12.5px;color:#fef08a;font-weight:700;margin-left:8px"></span>
-            <span style="font-size:12px;color:#cbd5e1;margin-left:8px">${wx.icon} <b>${wx.name}</b></span>
+            <span id="expHudStats" style="font-size:12.5px;color:#fef08a;font-weight:700"></span>
+            <span style="font-size:12px;color:#cbd5e1">${wx.icon} <b>${wx.name}</b></span>
           </div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap">
-            <button type="button" class="btn" id="expHubBtn" style="padding:4px 9px;font-size:12.5px;background:#dcfce7;color:#14532d">🏛 Lab City Hub</button>
-            <button type="button" class="btn" id="expChainsBtn" style="padding:4px 9px;font-size:12.5px;background:#ede9fe;color:#4c1d95">⛓️ Chains &amp; 14 Notes</button>
-            <button type="button" class="btn" id="expLabBtn" style="padding:4px 9px;font-size:12.5px;background:#fee2e2;color:#7f1d1d">🕳️ Act 3: First Lab</button>
-            <button type="button" class="btn" id="expNoticeBtn" style="padding:4px 9px;font-size:12.5px;background:#fde047;color:#111">📋 Noticeboard (${board.week})</button>
-            ${isDev ? '<button type="button" class="btn" id="expFogBtn" style="padding:4px 9px;font-size:12.5px;background:#334155;color:#fff">🌫️ Fog: ON</button>' : ''}
-            ${isDev ? '<button type="button" class="btn" id="expDevBtn" style="padding:4px 9px;font-size:12px;background:#fef9c3;color:#111;border-style:dashed">🛠 +5 Moves / +100c</button>' : ''}
-            ${opts.onBack ? '<button type="button" class="btn" id="expBackBtn" style="padding:4px 9px;font-size:12.5px">← Back to Cakeland</button>' : ''}
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="btn" id="expHubBtn" style="padding:4px 8px;font-size:12px;background:#dcfce7;color:#14532d">🏛 Hub</button>
+            <button type="button" class="btn" id="expChainsBtn" style="padding:4px 8px;font-size:12px;background:#ede9fe;color:#4c1d95">⛓️ Chains</button>
+            <button type="button" class="btn" id="expLabBtn" style="padding:4px 8px;font-size:12px;background:#fee2e2;color:#7f1d1d">🕳️ Act 3</button>
+            <button type="button" class="btn" id="expNoticeBtn" style="padding:4px 8px;font-size:12px;background:#fde047;color:#111">📋 Bounties</button>
+            ${isDev ? `<button type="button" class="btn" id="expFogBtn" style="padding:4px 8px;font-size:12px;background:${fogOn ? '#334155' : '#16a34a'};color:#fff">${fogOn ? '🌫️ Fog: ON' : '👁️ Fog: OFF'}</button>` : ''}
+            ${isDev ? '<button type="button" class="btn" id="expDevBtn" style="padding:4px 8px;font-size:12px;background:#fef9c3;color:#111;border-style:dashed">🛠 +5 Moves/+100c</button>' : ''}
+            ${opts.onBack ? '<button type="button" class="btn" id="expBackBtn" style="padding:4px 8px;font-size:12px">← Cakeland</button>' : ''}
           </div>
         </div>
         <div id="expHubPanel" hidden></div>
-        <div style="padding:6px 12px;background:#232132;border-bottom:1.5px solid #312e44;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between">
-          <div id="expZoomBar" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">
-            <span style="font-size:11px;color:#a1a1aa;text-transform:uppercase;font-weight:700">Zoom:</span>
-            <button type="button" data-z="fit" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #555;background:#181820;color:#fff;cursor:pointer">Fit</button>
-            <button type="button" data-z="1.4" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">1.4×</button>
-            <button type="button" data-z="2.2" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #555;background:#181820;color:#fff;cursor:pointer">2.2×</button>
+        <div style="padding:5px 10px;background:#232132;border-bottom:1.5px solid #312e44;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <div id="expZoomBar" style="display:flex;gap:3px;align-items:center">
+              <span style="font-size:11px;color:#a1a1aa;text-transform:uppercase;font-weight:700">Zoom:</span>
+              <button type="button" data-z="fit" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:${zoom === 'fit' ? '#facc15' : '#181820'};color:${zoom === 'fit' ? '#111' : '#fff'};cursor:pointer">Fit</button>
+              <button type="button" data-z="1.4" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:${zoom === '1.4' ? '#facc15' : '#181820'};color:${zoom === '1.4' ? '#111' : '#fff'};cursor:pointer">1.4×</button>
+              <button type="button" data-z="2.2" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #555;background:#181820;color:#fff;cursor:pointer">2.2×</button>
+            </div>
+            <select id="expZoneSelect" aria-label="Jump to zone" style="padding:3px 7px;font:700 12px Barlow;border:1.5px solid #52525b;background:#181820;color:#facc15;border-radius:3px;cursor:pointer">
+              <option value="">📍 Jump to zone…</option>
+              ${ZONES.map(z => `<option value="${z.id}">${z.name.split(' (')[0]} (Ring ${z.ring})</option>`).join('')}
+            </select>
           </div>
           <div id="expLayerBar" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">
-            <button type="button" data-ly="place" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">🏛 Places</button>
-            <button type="button" data-ly="boss" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">⚔ Bosses &amp; Dens</button>
-            <button type="button" data-ly="gate" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">🚧 Gates &amp; Underworld</button>
-            <button type="button" data-ly="event" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">❓ Events &amp; Coves</button>
-            <button type="button" data-ly="roam" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">👣 Roaming</button>
+            <button type="button" data-ly="place" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">🏛 Places</button>
+            <button type="button" data-ly="boss" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">⚔ Bosses</button>
+            <button type="button" data-ly="gate" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">🚧 Gates</button>
+            <button type="button" data-ly="event" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">❓ Events</button>
+            <button type="button" data-ly="roam" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">👣 Roamers</button>
           </div>
         </div>
-        <div id="expJumps" style="padding:5px 12px;background:#181820;border-bottom:1.5px solid #312e44;display:flex;gap:4px;flex-wrap:wrap;align-items:center"></div>
-        <div id="expVp" style="width:100%;height:min(580px,68vh);overflow:auto;background:#23577a;cursor:grab;user-select:none">
-          <svg id="expSvg" viewBox="0 0 ${VB_W} ${VB_H}" width="${VB_W}" height="${VB_H}" style="display:block;background:#23577a"></svg>
+        <div id="expVp" style="width:100%;height:min(620px,74vh);overflow:auto;background:#4f9fd1;cursor:grab;user-select:none">
+          <svg id="expSvg" viewBox="0 0 ${VB_W} ${VB_H}" width="${VB_W}" height="${VB_H}" style="display:block;background:#4f9fd1"></svg>
         </div>
-        <div id="expInfo" style="padding:10px 14px;background:#fffdf5;color:#111;border-top:2px solid #111;font-size:14px">
-          <b>Walk hex-by-hex!</b> Click any golden-outlined neighbouring hex to step there (1 move), clear fog-of-war, fight Solo Dens/Bosses, or toggle <b>🌫️ Fog</b> to inspect the full 60×38 continent!
+        <div id="expInfo" style="padding:8px 12px;background:#fffdf5;color:#111;border-top:2px solid #111;font-size:13.5px">
+          <b>Walk hex-by-hex!</b> Click any golden-outlined neighbouring hex to step there (1 move), click any nearby landmark/boss/dungeon, or toggle <b>👁️ Fog</b> to test exploration fog.
         </div>
       </div>
     `;
 
     const pal = {
-      heart: '#7ec850', labcity: '#e7dfd1', fungal: '#2e7d32', jungle: '#4ade80', osmosis: '#14b8a6',
-      valley: '#34d399', sublimation: '#dbeafe', crammer: '#e2e8f0', static: '#c4b5fd', orchard: '#86efac',
-      clock: '#eab308', magnetic: '#a87654', shallows: wx.id === 'rain' ? '#0ea5e9' : '#f1f5f9',
-      prism: '#a78bfa', oil: '#475569', reef: '#38bdf8', echo: '#d97706', mtn: '#64748b', cliff: '#9a3412',
-      river: '#38bdf8', lake: '#1d4ed8', bog: '#155e75', bridge: '#b45309', gate_path: '#6366f1'
+      heart: '#9fcf6e', labcity: '#e7dfd1', fungal: '#4d8b55', jungle: '#65b867', osmosis: '#4fb3a5',
+      valley: '#52c498', sublimation: '#dbeafe', crammer: '#e2e8f0', static: '#c4b5fd', orchard: '#95df9b',
+      clock: '#e5c158', magnetic: '#b58663', shallows: wx.id === 'rain' ? '#38bdf8' : '#f1f5f9',
+      prism: '#b79cf7', oil: '#64748b', reef: '#67c6eb', echo: '#df9547', mtn: '#8c96a4', cliff: '#a85a3a',
+      river: '#64b3dd', lake: '#64b3dd', bog: '#4c8078', bridge: '#b45309', gate_path: '#818cf8'
     };
 
     const vp = containerEl.querySelector('#expVp');
@@ -482,27 +487,38 @@ const BL_EXP = (() => {
         hudStats.textContent = `🪙 ${BL_SYS.getCoins()}c · 👣 ${BL_SYS.getMoves()} moves · 📍 (${cur[0]},${cur[1]})`;
       }
 
-      let sea = `<rect width="${VB_W}" height="${VB_H}" fill="#23577a"/>`, rims = '', land = '', decor = '', roads = '', markers = '', labels = '';
+      let sea = `<rect width="${VB_W}" height="${VB_H}" fill="#4f9fd1"/>`, rims = '', land = '', coast = '', decor = '', roads = '', markers = '', labels = '';
       const poiSet = new Set(POIS.map(p => p.c + ',' + p.r));
       const hasStudio = typeof window !== 'undefined' && !!window.BV_STUDIO;
+      const isWaterB = bm => bm === 'sea' || bm === 'lake' || bm === 'river';
       for (let r = 0; r < CROWS; r++) {
         for (let c = 0; c < CCOLS; c++) {
           const b = biomeAt(c, r); if (b === 'sea') continue;
           const [x, y] = hPos(c, r), seen = isVis(c, r), dCur = hexDist(cur, [c, r]);
           const adj = dCur === 1 && isWalkableBiome(b, st);
           const hop = !adj && dCur === 2 && st.steeds && st.steeds.includes('hopper') && isWalkableBiome(b, st) && hasWaterBetween(cur, [c, r]);
-          const col = seen ? (pal[b] || '#7ec850') : '#1e293b';
-          if (b !== 'river' && b !== 'lake' && b !== 'bog') {
+          const col = seen ? (pal[b] || '#9fcf6e') : '#dfe4ea';
+          if (seen && !isWaterB(b) && b !== 'bog') {
             const c0 = hCorner(x, y, 0, HR + 0.4), c1 = hCorner(x, y, 1, HR + 0.4), c2 = hCorner(x, y, 2, HR + 0.4), c3 = hCorner(x, y, 3, HR + 0.4);
             const lift = b === 'mtn' ? 8 : b === 'cliff' ? 7 : 4.5;
-            rims += `<polygon pointer-events="none" points="${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1]+lift).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1]+lift).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1]+lift).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1]+lift).toFixed(1)}" fill="${shadeHex(col, -0.28)}" stroke="#1b1b1f" stroke-width="0.6"/>`;
+            rims += `<polygon pointer-events="none" points="${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1]+lift).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1]+lift).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1]+lift).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1]+lift).toFixed(1)}" fill="${shadeHex(col, -0.24)}" stroke="#1b1b1f88" stroke-width="0.6"/>`;
           }
-          const jit = seen ? (hash(c, r, 7) - 0.5) * (b === 'crammer' || b === 'lake' ? 0.02 : 0.08) : 0;
-          land += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.4)}" fill="${shadeHex(col, jit)}" stroke="${adj ? '#facc15' : hop ? '#fb923c' : seen ? '#1b1b1f44' : '#0f172a'}" stroke-width="${adj || hop ? '2.4' : '0.8'}" style="${adj || hop ? 'cursor:pointer' : ''}"/>`;
+          const jit = seen ? (hash(c, r, 7) - 0.5) * (b === 'crammer' || b === 'lake' || b === 'river' ? 0.02 : 0.07) : (hash(c, r, 9) - 0.5) * 0.03;
+          land += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.4)}" fill="${shadeHex(col, jit)}" stroke="${adj ? '#facc15' : hop ? '#fb923c' : seen ? '#1b1b1f33' : '#cbd5e1'}" stroke-width="${adj || hop ? '2.6' : '0.75'}" style="${adj || hop ? 'cursor:pointer' : ''}"/>`;
+          if (seen && !isWaterB(b) && b !== 'bridge' && b !== 'gate_path') {
+            const o = r & 1, dirs = [[c+1,r],[c+o,r+1],[c-1+o,r+1],[c-1,r],[c-1+o,r-1],[c+o,r-1]];
+            for (let d = 0; d < 6; d++) {
+              const nbB = biomeAt(dirs[d][0], dirs[d][1]);
+              if (nbB === 'sea' || nbB === 'lake') {
+                const a = hCorner(x, y, d), b2 = hCorner(x, y, (d + 1) % 6);
+                coast += `<line pointer-events="none" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="#f1e2b4" stroke-width="3.6" stroke-linecap="round"/>`;
+              }
+            }
+          }
           if (seen && b === 'mtn') {
-            land += `<polygon pointer-events="none" points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-11).toFixed(1)},${(y+7).toFixed(1)} ${(x+11).toFixed(1)},${(y+7).toFixed(1)}" fill="#475569" stroke="#1b1b1f" stroke-width="1.2"/><polygon pointer-events="none" points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-4.5).toFixed(1)},${(y-5).toFixed(1)} ${(x+4.5).toFixed(1)},${(y-5).toFixed(1)}" fill="#f8fafc"/>`;
+            land += `<polygon pointer-events="none" points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-11).toFixed(1)},${(y+7).toFixed(1)} ${(x+11).toFixed(1)},${(y+7).toFixed(1)}" fill="#64748b" stroke="#1b1b1f" stroke-width="1.2"/><polygon pointer-events="none" points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-4.5).toFixed(1)},${(y-5).toFixed(1)} ${(x+4.5).toFixed(1)},${(y-5).toFixed(1)}" fill="#f8fafc"/>`;
           } else if (seen && b === 'bridge') {
-            land += `<rect pointer-events="none" x="${(x - 13).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="26" height="10" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.3"/>`;
+            land += `<rect pointer-events="none" x="${(x - 13).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="26" height="10" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.3"/><line pointer-events="none" x1="${(x - 11).toFixed(1)}" y1="${(y - 3).toFixed(1)}" x2="${(x + 11).toFixed(1)}" y2="${(y - 3).toFixed(1)}" stroke="#fde68a" stroke-width="1.2"/>`;
           } else if (seen && hasStudio && !poiSet.has(c + ',' + r) && hash(c, r, 17) < 0.24) {
             const dk = b === 'shallows' ? (wx.id === 'rain' ? 'sc_cu_blue' : 'sc_cu_white')
               : b === 'fungal' || b === 'jungle' || b === 'valley' || b === 'heart' ? 'tree_o'
@@ -510,14 +526,14 @@ const BL_EXP = (() => {
               : b === 'sublimation' ? 'sc_dryice' : b === 'magnetic' ? 'sc_magpole'
               : b === 'echo' ? 'sc_tuning' : b === 'reef' ? 'sc_alkali' : '';
             const dsrc = dk ? window.BV_STUDIO.mini(dk) : '';
-            if (dsrc) decor += `<image pointer-events="none" href="${dsrc}" x="${(x - 11).toFixed(1)}" y="${(y - 12).toFixed(1)}" width="22" height="22" style="image-rendering:pixelated" opacity=".88"/>`;
+            if (dsrc) decor += `<image pointer-events="none" href="${dsrc}" x="${(x - 11).toFixed(1)}" y="${(y - 12).toFixed(1)}" width="22" height="22" style="image-rendering:pixelated" opacity=".9"/>`;
           }
         }
       }
       ROADS.forEach(p => {
         for (let i = 0; i < p.length - 1; i++) {
           const [c1, r1] = p[i], [c2, r2] = p[i + 1];
-          if (fogOn && !isVis(c1, r1) && !isVis(c2, r2)) continue;
+          if (fogOn && (!isVis(c1, r1) || !isVis(c2, r2))) continue;
           const [x1, y1] = hPos(c1, r1), [x2, y2] = hPos(c2, r2);
           roads += `<line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#78350f" stroke-width="6.5" stroke-linecap="round" opacity=".55"/><line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#fef08a" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5"/>`;
         }
@@ -576,7 +592,7 @@ const BL_EXP = (() => {
         const w = Math.max(118, disp.length * 7.4 + 20);
         labels += `<g pointer-events="none" data-zone="${z.id}"><rect x="${(x - w / 2).toFixed(1)}" y="${(y + 17).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="4" fill="#111111dd" stroke="${z.id === 'valley' ? '#34d399' : z.id === 'labcity' ? '#fb923c' : '#facc15'}" stroke-width="1.4"/><text x="${x.toFixed(1)}" y="${(y + 31).toFixed(1)}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="12.5">${disp.toUpperCase()}</text></g>`;
       });
-      svg.innerHTML = sea + rims + land + decor + roads + markers + labels;
+      svg.innerHTML = sea + rims + land + coast + decor + roads + markers + labels;
 
       svg.querySelectorAll('[data-hex]').forEach(el => el.onclick = () => {
         if (didDrag) return;
@@ -657,16 +673,13 @@ const BL_EXP = (() => {
       }
     }
 
-    const jumpsEl = containerEl.querySelector('#expJumps');
-    if (jumpsEl) {
-      jumpsEl.innerHTML = '<span style="font-size:11px;color:#a1a1aa;text-transform:uppercase;font-weight:700;margin-right:3px">Jump:</span>' +
-        ZONES.map(z => `<button type="button" data-jz="${z.id}" style="padding:3px 7px;font:700 11.5px Barlow;border:1px solid #52525b;background:#181820;color:#e4e4e7;cursor:pointer;border-radius:3px">${z.name.split(' (')[0]}</button>`).join('');
-    }
-    containerEl.querySelectorAll('[data-jz]').forEach(b => b.onclick = () => {
-      const z = ZONES.find(x => x.id === b.dataset.jz); if (!z) return;
-      applyZoom('2.2', z.c, z.r);
+    const zSel = containerEl.querySelector('#expZoneSelect');
+    if (zSel) zSel.onchange = () => {
+      const z = ZONES.find(x => x.id === zSel.value); if (!z) return;
+      applyZoom('1.4', z.c, z.r);
       info.innerHTML = `<b>${z.name}</b> (Ring ${z.ring}) — ${z.desc}`;
-    });
+      zSel.value = '';
+    };
     containerEl.querySelectorAll('#expZoomBar button').forEach(b => b.onclick = () => applyZoom(b.dataset.z));
     containerEl.querySelectorAll('#expLayerBar button').forEach(b => b.onclick = () => {
       const k = b.dataset.ly; layers[k] = !layers[k];
@@ -695,7 +708,7 @@ const BL_EXP = (() => {
     const fogBtn = containerEl.querySelector('#expFogBtn');
     if (fogBtn) fogBtn.onclick = () => {
       fogOn = !fogOn;
-      fogBtn.textContent = fogOn ? '🌫️ Fog: ON' : '👁️ Fog: REVEALED';
+      fogBtn.textContent = fogOn ? '🌫️ Fog: ON' : '👁️ Fog: OFF';
       fogBtn.style.background = fogOn ? '#334155' : '#16a34a';
       draw();
     };
@@ -751,7 +764,7 @@ const BL_EXP = (() => {
     _activeDraw = draw;
     _activeCenter = (fc, fr) => applyZoom(zoom, fc, fr);
     draw();
-    applyZoom('1.4', startPos[0], startPos[1]);
+    applyZoom(zoom, startPos[0], startPos[1]);
     if (typeof BL_SYS !== 'undefined' && BL_SYS.syncFromCloud) {
       BL_SYS.syncFromCloud().then(updated => {
         if (updated) {
