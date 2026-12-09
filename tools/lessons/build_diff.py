@@ -124,6 +124,7 @@ def extract_slides(html: str) -> list[dict]:
         norm = re.sub(r'((?:src|href|poster|data-img)=["\'])/interactive/lessons/', r'\1/lessons/', norm, flags=re.I)
         norm = re.sub(r'((?:src|href|poster|data-img)=["\']img/[^"\'.]+)\.(?:jpe?g|png|webp)(["\'])', r'\1.IMG\2', norm, flags=re.I)
         norm = re.sub(r'\s+(?:decoding|loading)=["\'][^"\']*["\']', '', norm, flags=re.I)
+        norm = re.sub(r'\s+data-img=["\']img/["\']', '', norm, flags=re.I)
         imgs = sorted(set(re.findall(r'(?:src|href|data-img)=["\'](?:\.\./)?(img/[^"\']+)["\']', block, re.I)))
         comps = sorted(set(re.findall(r'data-comp=["\']([^"\']+)["\']', block, re.I)))
         slides.append({
