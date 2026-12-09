@@ -386,6 +386,7 @@ const BL_SYS = (() => {
   }
 
   function testFood(sampleId, reagentId) {
+    if (!canActNow()) return { ok: false, msg: '🔒 View-only mode — reconnect to save lab tests.' };
     const s = load();
     const f = FOOD_SAMPLES.find(x => x.id === sampleId);
     if (!f) return { ok: false, msg: 'Unknown sample.' };

@@ -97,13 +97,13 @@ const BL_EXP = (() => {
     '~~~~JJjJJJjjJ^VVVVVVv=VVVVvllllsSSnn^nOOoOoOO^~~~~~~~~~~~~~~', // 12  Equilibrium Valley
     '~~~JJJJjJJJJJFFVVVVVvBVVVvllllllssnn^^n^noOo^^n^^MMmMM~~~~~~', // 13  Valley Bridge + NE Pass
     '~~JJjJJJjjJJJFFfVVVV=vVllLLLLLllllKKkKKkKKkKKKn^MMmMMmMM~~~~', // 14  Lab City + Clockfields
-    '~~JJJJJJJjJJJFFfFFff=llLLLLLLLLlllKKKkKKkKKkKKkK^nMmMMmMM~M~', // 15  Magnetic Sea-Stack (58,15)
+    '~~JJJJJJJjJJJFFfFFff=llLLLLLLLLlllKKKWKKkKKkKKkK^nMmMMmMM~M~', // 15  Pendulum Pond + Magnetic Sea-Stack (58,15)
     '~~~JJjJJJJjjJJFfFFff=lLLLLLLLLLLlllKKkKKkKKkKKkKMMMmMMmMM~~~', // 16  G3=(13,16), G6=(48,16)
-    '~~~~JJJJJjJJJFFFfFF=llLLLLLLLLLLlllKKkKKkKKkKKKn^MmMMmMMm~~~', // 17
+    '~~~~jWjJJjJJJFFFfFF=llLLLLLLLLLLlllKKkKKkKKkKKKn^MmMMmMMm~~~', // 17  Jungle Lagoon (5,17)
     '~~~~JJjJJJjjJFFfFFfBlllLLLLLLLLlllKKKkKKkKKkKKkK^nMMmMMm~~~~', // 18  Glacial Bridge (19,18)
     '~~~~~JJJJjJJJFFffFF=llllLLLLLLllllKKKkKKkKKkKKKn^MmMMmM~~~~~', // 19
     '~~~~~~JJJjJJJFFfbFFf=llllLLLLllllKKkKKkKKkKKkKKnn^^n~~~~~~~~', // 20  Eastern sea inlet
-    '~~~~~~~JJjJJJFFfFbFf=llllWWWWWWWllluUUuUUuUUuUUu^ppPPpP~~~~~', // 21  Great Inland Lake
+    '~~~~~~~JJjJJJFFfFbFf=llllWWWBWWWllluUUuUUuUUuUUu^ppPPpP~~~~~', // 21  Lab City Pier (28,21) & Great Inland Lake
     '~~~~~~~~~^JJFFffFFFf=WWWWWWWWWWWWWWUUuUUuUUuUUun^pPPppPPp~~~', // 22
     '~~~~~~~~~~======B=B=WWWWWWWWWWWWWWWUUuUUuUUuUUuU^nPPppPPp~~~', // 23  Moss-Brook, G4=(16,23), Ring-1=(18,23)
     '~~~~~~~~~~ttTTTTTnFWWWWWWWWWWWWWWWWWWWWWWUUuUUuUpPPppPPpp~P~', // 24  G7=(48,24), Prism Islet (58,24)
@@ -268,17 +268,28 @@ const BL_EXP = (() => {
     { ly: 'boss', c: 32, r: 4, ic: '📏', den: 'margin', name: 'Solo Den: The Margin Gremlin', desc: 'The Syllabus · +25c & +15 Phys/Syllabus Rep.' }
   ];
 
-  // 9 Bespoke Lore Flavour Landmarks — scenic world-building props on walkable hexes (click to inspect!)
+  // 14 Bespoke Lore Flavour Landmarks — scenic world-building props on walkable hexes (click to inspect!)
   const FLAVOUR_LANDMARKS = [
     { id: 'waterwheel', c: 23, r: 11, key: 'lm_waterwheel', name: 'First-Lab Waterwheel', desc: 'An ancient wooden hydro-wheel turning gently beside the Equilibrium Valley tarn — still converting GPE to KE 1,000 years later.' },
     { id: 'crater', c: 41, r: 10, key: 'lm_crater', name: 'Giant Fallen Apple Crater', desc: 'The historic impact crater from the day gravity briefly forgot which way was down in the Upside-Down Orchard.' },
     { id: 'clocktower', c: 42, r: 16, key: 'lm_clocktower', name: 'The Grand Clocktower', desc: 'Chimes slightly early whenever the wind blows east — Tock insists its pendulum period is "within experimental uncertainty."' },
+    { id: 'sundial', c: 45, r: 15, key: 'lm_sundial', name: 'Giant Brass Sundial', desc: 'Cast in bronze by the First Lab horologists — only accurate on Bright Sun days (refuses to comment during Rainy Fronts).' },
     { id: 'voltage', c: 39, r: 8, key: 'lm_voltage', name: 'The Voltage Spire', desc: 'A crackling brass Van de Graaff mast that makes every traveller\'s hair stand straight up within 2 hexes.' },
     { id: 'observatory', c: 51, r: 22, key: 'lm_observatory', name: 'Stellar Observatory', desc: 'Prism-Maker Mira\'s brass-domed telescope perched high on Prism Peaks, splitting starlight into bright spectral lines.' },
     { id: 'biodome', c: 7, r: 12, key: 'lm_biodome', name: 'Cracked Glasshouse Dome', desc: 'The original "Mini Greenhouse" roof — now burst wide open by 300-foot tropical ferns and enthusiastic guard cells.' },
     { id: 'quarry', c: 52, r: 15, key: 'lm_quarry', name: 'Scrap-Magnet Bernie\'s Lodestone Quarry', desc: 'Every spanner within half a mile is stuck firmly to the north wall of this iron-rich pit.' },
     { id: 'oilrig', c: 43, r: 28, key: 'lm_oilrig', name: 'Fractional Cracking Tower', desc: 'Separates long-chain hydrocarbons by boiling point — coolest gases at the top, thick bitumen at the bottom (C4b).' },
-    { id: 'canyonarch', c: 54, r: 30, key: 'lm_canyonarch', name: 'Acoustic Stone Arch', desc: 'Shout a formula at the west pillar and a crisp echo replies with the rearranged version 1.2 seconds later.' }
+    { id: 'canyonarch', c: 54, r: 30, key: 'lm_canyonarch', name: 'Acoustic Stone Arch', desc: 'Shout a formula at the west pillar and a crisp echo replies with the rearranged version 1.2 seconds later.' },
+    { id: 'geyser', c: 13, r: 9, key: 'lm_geyser', name: 'Frozen Dry-Ice Geyser', desc: 'Periodically vents dramatic clouds of solid-to-gas CO₂ mist across Sublimation Crags — zero liquid puddle left behind.' },
+    { id: 'shipwreck', c: 6, r: 31, key: 'lm_shipwreck', name: 'The S.S. Beaker Shipwreck', desc: 'Ran aground on the Osmosis Fjord shoals in 1998 when the crew tried to desalinate the sea using a tea strainer.' },
+    { id: 'belltower', c: 33, r: 3, key: 'lm_belltower', name: 'The Exam-Bell Tower', desc: 'Tolls precisely every 90 minutes across The Syllabus plateau — Lord Rote sets his pocket watch by it.' },
+    { id: 'alkaligeyser', c: 47, r: 33, key: 'lm_alkaligeyser', name: 'Fizzing Alkali Basin', desc: 'A bubbling lilac-and-cyan salt pool where stray Group 1 pebbles sizzle loudly into hydrogen gas (C2a).' }
+  ];
+
+  // Scenic maritime Easter eggs floating out in The Revision Sea (purely visual, clickable for lore!)
+  const SEA_DETAILS = [
+    { id: 'sloop', c: 3, r: 24, key: 'sea_sailboat', name: 'Skipper Mendel\'s Pea-Pod Sloop', desc: 'Sailing out in the Revision Sea sorting tall and dwarf sea-peas by punnett-square wind charts.' },
+    { id: 'serpent', c: 54, r: 4, key: 'sea_serpent', name: 'Loch Labby (Distant Sea-Serpent)', desc: 'Shy northern sea-serpent who only surfaces when nobody has a camera or a control variable.' }
   ];
 
   // 21 Verified Hex-by-Hex Dry Walking Roads (cross water ONLY over Bridges / Ancient Gate causeway!)
@@ -328,12 +339,8 @@ const BL_EXP = (() => {
   let _activeDraw = null, _activeCenter = null;
   function refresh() {
     if (typeof BL_SYS !== 'undefined' && BL_SYS.syncFromCloud) {
-      BL_SYS.syncFromCloud().then(updated => {
+      BL_SYS.syncFromCloud().then(() => {
         if (_activeDraw) _activeDraw();
-        if (updated && _activeCenter) {
-          const pos = unkey(BL_SYS.load().at);
-          _activeCenter(pos[0], pos[1]);
-        }
       });
     }
     if (_activeDraw) _activeDraw();
@@ -468,7 +475,18 @@ const BL_EXP = (() => {
       }
       return `<use href="#${id}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${sz}" height="${sz}" ${extra}/>`;
     };
-    let sea = `<rect width="${VB_W}" height="${VB_H}" fill="#4f9fd1"/>`, water = '', rims = '', land = '', ridges = '', coast = '', roads = '', decor = '', liveThings = '', scaleOverlay = '', markers = '', labels = '';
+    // Precompute 2-ring coastal bathymetry depth so shallow turquoise water hugs every coast, fjord, bay & islet!
+    const seaDepth = Array.from({ length: CROWS }, () => new Uint8Array(CCOLS));
+    for (let r = 0; r < CROWS; r++) for (let c = 0; c < CCOLS; c++) {
+      if (biomeAt(c, r) !== 'sea') continue;
+      if (oddNb(c, r).some(([nc, nr]) => !isWaterB(biomeAt(nc, nr)))) seaDepth[r][c] = 1;
+    }
+    for (let r = 0; r < CROWS; r++) for (let c = 0; c < CCOLS; c++) {
+      if (biomeAt(c, r) !== 'sea' || seaDepth[r][c]) continue;
+      if (oddNb(c, r).some(([nc, nr]) => seaDepth[nr][nc] === 1)) seaDepth[r][c] = 2;
+    }
+
+    let sea = `<rect width="${VB_W}" height="${VB_H}" fill="#3b8ec2"/>`, water = '', rims = '', land = '', ridges = '', coast = '', roads = '', decor = '', liveThings = '', scaleOverlay = '', markers = '', atmo = '', labels = '';
 
     for (let r = 0; r < CROWS; r++) {
       for (let c = 0; c < CCOLS; c++) {
@@ -478,14 +496,21 @@ const BL_EXP = (() => {
         const ch = heartTileAt(c, r);
 
         if (b === 'sea') {
-          if (waveUrl && hash(c, r, 1) < 0.34) {
-            water += useProp(waveUrl, x - 10 + hash(c, r, 2) * 8, y - 10 + hash(c, r, 3) * 8, 19, 'pointer-events="none" opacity=".5"');
+          const sd = seaDepth[r][c];
+          if (sd === 1) water += `<polygon pointer-events="none" points="${hPts(x, y, HR + 0.6)}" fill="#57b2de"/>`;
+          else if (sd === 2) water += `<polygon pointer-events="none" points="${hPts(x, y, HR + 0.6)}" fill="#469fd0"/>`;
+          if (waveUrl && hash(c, r, 1) < (sd ? 0.36 : 0.24)) {
+            water += useProp(waveUrl, x - 10 + hash(c, r, 2) * 8, y - 10 + hash(c, r, 3) * 8, 19, `pointer-events="none" opacity="${sd ? '.52' : '.38'}"`);
           }
           continue;
         }
         if (b === 'lake' || b === 'river') {
-          water += `<polygon pointer-events="none" points="${hPts(x, y, HR + 0.5)}" fill="#64b3dd"/>`;
-          if (waveUrl && hash(c, r, 1) < 0.38) {
+          const wCol = b === 'river' ? '#5bc5e8' : '#64b3dd';
+          water += `<polygon pointer-events="none" points="${hPts(x, y, HR + 0.55)}" fill="${wCol}"/>`;
+          if (b === 'river') {
+            // Subtle flowing whitewater current strokes on river hexes
+            water += `<path pointer-events="none" d="M${(x - 6).toFixed(1)},${(y - 3).toFixed(1)} q6,-3 12,0 M${(x - 4).toFixed(1)},${(y + 4).toFixed(1)} q5,-2.5 10,0" fill="none" stroke="#e0f2fe" stroke-width="1.3" stroke-linecap="round" opacity=".72"/>`;
+          } else if (waveUrl && hash(c, r, 1) < 0.38) {
             water += useProp(waveUrl, x - 9 + hash(c, r, 2) * 7, y - 9 + hash(c, r, 3) * 7, 18, 'pointer-events="none" opacity=".48"');
           }
           continue;
@@ -495,11 +520,16 @@ const BL_EXP = (() => {
         const adj = cur && dCur === 1 && isWalkable(b, st);
         const hop = cur && !adj && dCur === 2 && st && st.steeds && st.steeds.includes('hopper') && isWalkable(b, st) && hasWaterBetween(cur, [c, r]);
 
-        // Bridges & Ancient Gate causeways render OVER #64b3dd water (never flat brown hexagons!)
+        // Bridges & Ancient Gate causeways render OVER water (never flat brown hexagons!)
         if (b === 'bridge' || b === 'gate_path') {
           water += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.5)}" fill="${seen ? '#64b3dd' : '#dfe4ea'}" stroke="${adj ? '#facc15' : hop ? '#fb923c' : 'none'}" stroke-width="${adj || hop ? '2.6' : '0'}" style="${adj || hop ? 'cursor:pointer' : ''}"/>`;
           if (seen && b === 'bridge') {
-            decor += `<g pointer-events="none" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-5" width="${(HW3 + 4).toFixed(1)}" height="12" rx="2" fill="#57534e" stroke="#1b1b1f" stroke-width="1.3"/><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-8" width="${(HW3 + 4).toFixed(1)}" height="10" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.3"/>${[0,1,2,3,4,5].map(i => `<line x1="${(-HW3 / 2 + (i + 1) * (HW3 + 1) / 7).toFixed(1)}" y1="-7" x2="${(-HW3 / 2 + (i + 1) * (HW3 + 1) / 7).toFixed(1)}" y2="1" stroke="#451a03" stroke-width="1.2"/>`).join('')}<line x1="${(-HW3 / 2).toFixed(1)}" y1="-6.5" x2="${(HW3 / 2).toFixed(1)}" y2="-6.5" stroke="#fde68a" stroke-width="1.2"/></g>`;
+            if (c === 21 && r === 13) {
+              // Elegant Rivendell stone-and-glowing-lantern bridge in Equilibrium Valley!
+              decor += `<g pointer-events="none" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-5" width="${(HW3 + 4).toFixed(1)}" height="11" rx="3" fill="#64748b" stroke="#1b1b1f" stroke-width="1.2"/><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-8" width="${(HW3 + 4).toFixed(1)}" height="9" rx="3" fill="#cbd5e1" stroke="#1b1b1f" stroke-width="1.2"/><circle cx="-11" cy="-9" r="2.6" fill="#fef08a" stroke="#15803d" stroke-width="1"/><circle cx="11" cy="-9" r="2.6" fill="#fef08a" stroke="#15803d" stroke-width="1"/></g>`;
+            } else {
+              decor += `<g pointer-events="none" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-5" width="${(HW3 + 4).toFixed(1)}" height="12" rx="2" fill="#57534e" stroke="#1b1b1f" stroke-width="1.3"/><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-8" width="${(HW3 + 4).toFixed(1)}" height="10" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.3"/>${[0,1,2,3,4,5].map(i => `<line x1="${(-HW3 / 2 + (i + 1) * (HW3 + 1) / 7).toFixed(1)}" y1="-7" x2="${(-HW3 / 2 + (i + 1) * (HW3 + 1) / 7).toFixed(1)}" y2="1" stroke="#451a03" stroke-width="1.2"/>`).join('')}<line x1="${(-HW3 / 2).toFixed(1)}" y1="-6.5" x2="${(HW3 / 2).toFixed(1)}" y2="-6.5" stroke="#fde68a" stroke-width="1.2"/></g>`;
+            }
           } else if (seen && b === 'gate_path') {
             decor += `<g pointer-events="none" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-5" width="${(HW3 + 4).toFixed(1)}" height="11" rx="2" fill="#312e81" stroke="#1b1b1f" stroke-width="1.3"/><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-7.5" width="${(HW3 + 4).toFixed(1)}" height="9" rx="2" fill="#6366f1" stroke="#1b1b1f" stroke-width="1.3"/><line x1="${(-HW3 / 2 + 2).toFixed(1)}" y1="-3" x2="${(HW3 / 2 - 2).toFixed(1)}" y2="-3" stroke="#e0e7ff" stroke-width="2" stroke-dasharray="4 3"/></g>`;
           }
@@ -611,13 +641,23 @@ const BL_EXP = (() => {
       });
     }
 
-    // Mainland Continent Roads (only drawn between visible endpoints!)
+    // Rivendell Glacial Waterfall cascade plunging from the snowy peaks into Equilibrium Tarn (20,9 -> 20,11)!
+    if (!fogOn || isVis(20, 10) || isVis(20, 11)) {
+      const [wx1, wy1] = hPos(20, 9), [wx2, wy2] = hPos(20, 11);
+      decor += `<g pointer-events="none"><path d="M${(wx1 - 5).toFixed(1)},${(wy1 - 4).toFixed(1)} L${(wx2 - 8).toFixed(1)},${(wy2 + 2).toFixed(1)} L${(wx2 + 9).toFixed(1)},${(wy2 + 2).toFixed(1)} L${(wx1 + 6).toFixed(1)},${(wy1 - 4).toFixed(1)} Z" fill="#e0f2fe" opacity=".62"/><line x1="${(wx1 - 2).toFixed(1)}" y1="${(wy1 - 2).toFixed(1)}" x2="${(wx2 - 3).toFixed(1)}" y2="${(wy2 + 1).toFixed(1)}" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="5 3" opacity=".9"/><line x1="${(wx1 + 3).toFixed(1)}" y1="${(wy1 + 1).toFixed(1)}" x2="${(wx2 + 4).toFixed(1)}" y2="${(wy2 + 1).toFixed(1)}" stroke="#bae6fd" stroke-width="1.8" stroke-dasharray="4 3" opacity=".85"/><ellipse cx="${wx2.toFixed(1)}" cy="${(wy2 + 4).toFixed(1)}" rx="15" ry="5.5" fill="#ffffff" opacity=".65"/><ellipse cx="${wx2.toFixed(1)}" cy="${(wy2 + 4).toFixed(1)}" rx="21" ry="7.5" fill="none" stroke="#e0f2fe" stroke-width="1.4" stroke-dasharray="4 3" opacity=".75"/></g>`;
+    }
+
+    // Mainland Continent Roads (deduplicated hex-by-hex edges so crossroads never double-stack!)
+    const seenRoadEdge = new Set();
     ROADS.forEach(p => {
       for (let i = 0; i < p.length - 1; i++) {
         const [c1, r1] = p[i], [c2, r2] = p[i + 1];
         if (fogOn && (!isVis(c1, r1) || !isVis(c2, r2))) continue;
+        const a = `${c1},${r1}`, b = `${c2},${r2}`, ek = a < b ? `${a}|${b}` : `${b}|${a}`;
+        if (seenRoadEdge.has(ek)) continue;
+        seenRoadEdge.add(ek);
         const [x1, y1] = hPos(c1, r1), [x2, y2] = hPos(c2, r2);
-        roads += `<line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#78350f" stroke-width="6" stroke-linecap="round" opacity=".5"/><line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f3e1b4" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="6 4"/>`;
+        roads += `<line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#78350f" stroke-width="5.6" stroke-linecap="round" opacity=".46"/><line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f5e6c4" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 3.5"/>`;
       }
     });
 
@@ -642,11 +682,11 @@ const BL_EXP = (() => {
       GATES.forEach((g, idx) => {
         if (fogOn && !isVis(g.c, g.r)) return;
         const [x, y] = hPos(g.c, g.r);
-        const gst = (st && typeof BL_SYS !== 'undefined') ? BL_SYS.checkGate(g.id, st) : { open: false };
-        const gSrc = (!gst.open && hasStudio && window.BV_STUDIO.gateSprite) ? window.BV_STUDIO.gateSprite(g.id) : '';
-        if (gSrc) {
-          const badgeCol = g.type === 'soft' ? '#f59e0b' : '#dc2626';
-          markers += `<g style="cursor:pointer" data-gate="${idx}"><title>${escSvg(g.id + ' · ' + g.name)} (${g.c},${g.r})</title><ellipse cx="${x.toFixed(1)}" cy="${(y + 13).toFixed(1)}" rx="13" ry="4" fill="#0005"/><image href="${gSrc}" x="${(x - 19).toFixed(1)}" y="${(y - 21).toFixed(1)}" width="38" height="38" style="image-rendering:pixelated"/><circle cx="${(x + 12).toFixed(1)}" cy="${(y - 12).toFixed(1)}" r="7.5" fill="${badgeCol}" stroke="#111" stroke-width="1.4"/>${lockUrl ? `<image href="${lockUrl}" x="${(x + 7.5).toFixed(1)}" y="${(y - 16.5).toFixed(1)}" width="9" height="9" style="image-rendering:pixelated"/>` : `<text x="${(x + 12).toFixed(1)}" y="${(y - 9).toFixed(1)}" text-anchor="middle" font-size="8.5">🔒</text>`}</g>`;
+        const gst = (st && typeof BL_SYS !== 'undefined') ? BL_SYS.checkGate(g.id, st) : { open: g.id === 'G1W' || g.id === 'G1E' };
+        const gSrc = (hasStudio && window.BV_STUDIO.gateSprite) ? window.BV_STUDIO.gateSprite(g.id) : '';
+        if (gSrc && (!gst.open || g.id === 'G1W' || g.id === 'G1E')) {
+          const badgeCol = gst.open ? '#16a34a' : g.type === 'soft' ? '#f59e0b' : '#dc2626';
+          markers += `<g style="cursor:pointer" data-gate="${idx}"><title>${escSvg(g.id + ' · ' + g.name)} (${g.c},${g.r})</title><ellipse cx="${x.toFixed(1)}" cy="${(y + 13).toFixed(1)}" rx="13" ry="4" fill="#0005"/><image href="${gSrc}" x="${(x - 19).toFixed(1)}" y="${(y - 21).toFixed(1)}" width="38" height="38" style="image-rendering:pixelated"/>${!gst.open ? `<circle cx="${(x + 12).toFixed(1)}" cy="${(y - 12).toFixed(1)}" r="7.5" fill="${badgeCol}" stroke="#111" stroke-width="1.4"/>${lockUrl ? `<image href="${lockUrl}" x="${(x + 7.5).toFixed(1)}" y="${(y - 16.5).toFixed(1)}" width="9" height="9" style="image-rendering:pixelated"/>` : `<text x="${(x + 12).toFixed(1)}" y="${(y - 9).toFixed(1)}" text-anchor="middle" font-size="8.5">🔒</text>`}` : ''}</g>`;
         } else {
           const col = gst.open ? '#16a34a' : g.type === 'soft' ? '#f59e0b' : '#dc2626';
           markers += `<g style="cursor:pointer" data-gate="${idx}"><title>${escSvg(g.id + ' · ' + g.name)} (${g.c},${g.r})</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="${col}" stroke="#111" stroke-width="1.8"/>${lockUrl && !gst.open ? `<image href="${lockUrl}" x="${(x - 7).toFixed(1)}" y="${(y - 7).toFixed(1)}" width="14" height="14" style="image-rendering:pixelated"/>` : `<text x="${x.toFixed(1)}" y="${(y + 4.5).toFixed(1)}" text-anchor="middle" font-size="12">${gst.open ? '🔓' : '🔒'}</text>`}</g>`;
@@ -655,7 +695,7 @@ const BL_EXP = (() => {
       });
     }
 
-    // 9 Bespoke Lore Flavour Landmarks (scenic world-building props!)
+    // 14 Bespoke Lore Flavour Landmarks + Maritime Sea Easter Eggs + Cartographic Brass Compass Rose!
     if (layers.place && hasStudio && window.BV_STUDIO.resolve) {
       FLAVOUR_LANDMARKS.forEach((f, idx) => {
         if (fogOn && !isVis(f.c, f.r)) return;
@@ -665,6 +705,32 @@ const BL_EXP = (() => {
         markers += `<g style="cursor:pointer" data-flavour="${idx}"><title>${escSvg(f.name)} — ${escSvg(f.desc)}</title><ellipse cx="${x.toFixed(1)}" cy="${(y + 13).toFixed(1)}" rx="13" ry="4" fill="#0004"/><image href="${arr[0].src}" x="${(x - 18).toFixed(1)}" y="${(y - 22).toFixed(1)}" width="36" height="36" style="image-rendering:pixelated"/></g>`;
         if (showNames) labels += `<text class="cmap-pname" x="${x.toFixed(1)}" y="${(y + 22).toFixed(1)}" text-anchor="middle">${escSvg(f.name)}</text>`;
       });
+      if (!fogOn) {
+        SEA_DETAILS.forEach((sd, idx) => {
+          const arr = window.BV_STUDIO.resolve('world', sd.key);
+          if (!arr || !arr[0] || !arr[0].src) return;
+          const [x, y] = hPos(sd.c, sd.r);
+          markers += `<g style="cursor:pointer" data-seadet="${idx}"><title>${escSvg(sd.name)} — ${escSvg(sd.desc)}</title><image href="${arr[0].src}" x="${(x - 20).toFixed(1)}" y="${(y - 22).toFixed(1)}" width="40" height="40" style="image-rendering:pixelated"/></g>`;
+        });
+      }
+    }
+    // Classic Cartographic Brass Compass Rose in the quiet SW sea corner!
+    if (!fogOn) {
+      const [cx, cy] = hPos(2.8, 34.2);
+      labels += `<g pointer-events="none" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)})" opacity=".84"><circle r="34" fill="#0c4a6e38" stroke="#fef08a" stroke-width="1.6"/><circle r="28" fill="none" stroke="#bae6fd" stroke-width="1" stroke-dasharray="3 3"/><polygon points="0,-30 6,-6 0,0 -6,-6" fill="#facc15" stroke="#1b1b1f" stroke-width="1"/><polygon points="0,30 6,6 0,0 -6,6" fill="#e2e8f0" stroke="#1b1b1f" stroke-width="1"/><polygon points="30,0 6,6 0,0 6,-6" fill="#e2e8f0" stroke="#1b1b1f" stroke-width="1"/><polygon points="-30,0 -6,6 0,0 -6,-6" fill="#e2e8f0" stroke="#1b1b1f" stroke-width="1"/><circle r="4.5" fill="#f59e0b" stroke="#1b1b1f" stroke-width="1.2"/><text y="-37" text-anchor="middle" fill="#fef08a" stroke="#0c4a6e" stroke-width="2.5" paint-order="stroke" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="13">N</text><text y="46" text-anchor="middle" fill="#e0f2fe" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="10">S</text><text x="41" y="4" text-anchor="middle" fill="#e0f2fe" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="10">E</text><text x="-41" y="4" text-anchor="middle" fill="#e0f2fe" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="10">W</text></g>`;
+    }
+
+    // Subtle non-obstructive Weather Atmosphere accents (Rain streaks / Golden Sunbeams / Still-Air Echo Mist!)
+    if (!fogOn) {
+      if (wxId === 'rain') {
+        const [sx, sy] = hPos(43, 24);
+        atmo = `<g pointer-events="none" opacity=".32">${[-180,-120,-60,0,60,120,180].map((dx, i) => `<line x1="${(sx + dx).toFixed(1)}" y1="${(sy - 90 + (i % 3) * 18).toFixed(1)}" x2="${(sx + dx - 16).toFixed(1)}" y2="${(sy - 56 + (i % 3) * 18).toFixed(1)}" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/>`).join('')}</g>`;
+      } else if (wxId === 'sun') {
+        atmo = `<g pointer-events="none" opacity=".16"><polygon points="${VB_W},0 ${VB_W - 440},0 ${VB_W - 680},420 ${VB_W},260" fill="#fef08a"/><polygon points="${VB_W},0 ${VB_W - 220},0 ${VB_W - 360},340 ${VB_W},120" fill="#ffffff"/></g>`;
+      } else if (wxId === 'still') {
+        const [ex, ey] = hPos(51, 31), [vx, vy] = hPos(21, 11);
+        atmo = `<g pointer-events="none" opacity=".45"><ellipse cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" rx="74" ry="44" fill="none" stroke="#fef08a" stroke-width="2" stroke-dasharray="6 7"/><ellipse cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" rx="108" ry="64" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-dasharray="5 9"/><ellipse cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" rx="68" ry="38" fill="#ffffff" opacity=".24"/></g>`;
+      }
     }
 
     POIS.forEach((p, idx) => {
@@ -722,7 +788,7 @@ const BL_EXP = (() => {
       labels += `<text data-zone="${z.id}" style="cursor:pointer;font:900 13.5px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:2px;fill:#ffffff;stroke:#1f2937;stroke-opacity:.82;stroke-width:3.4px;paint-order:stroke;opacity:.94" x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle">${escSvg(disp)}</text>`;
     });
 
-    return (defs ? `<defs>${defs}</defs>` : '') + sea + water + rims + land + ridges + coast + roads + decor + liveThings + scaleOverlay + markers + labels;
+    return (defs ? `<defs>${defs}</defs>` : '') + sea + water + rims + land + ridges + coast + roads + decor + liveThings + scaleOverlay + markers + atmo + labels;
   }
 
   /* ==================== INTERACTIVE 60×38 VIEWPORT RENDERER ==================== */
@@ -776,8 +842,8 @@ const BL_EXP = (() => {
             <button type="button" data-ly="roam" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">👣 Roamers</button>
           </div>
         </div>
-        <div id="expVp" style="width:100%;height:min(620px,74vh);overflow:auto;background:#4f9fd1;cursor:grab;user-select:none">
-          <svg id="expSvg" viewBox="0 0 ${VB_W} ${VB_H}" width="${VB_W}" height="${VB_H}" style="display:block;background:#4f9fd1"></svg>
+        <div id="expVp" style="width:100%;height:min(620px,74vh);overflow:auto;background:#3b8ec2;cursor:grab;user-select:none">
+          <svg id="expSvg" viewBox="0 0 ${VB_W} ${VB_H}" width="${VB_W}" height="${VB_H}" style="display:block;background:#3b8ec2"></svg>
         </div>
         <div id="expInfo" style="padding:8px 12px;background:#fffdf5;color:#111;border-top:2px solid #111;font-size:13.5px">
           <b>Walk hex-by-hex!</b> Your real 20×13 Cakeland Island sits inside the Great Inland Lake — cross <b>The Broken Bridge</b> (west) or <b>The Ancient Gate</b> (east) to explore the 60×38 continent!
@@ -954,6 +1020,10 @@ const BL_EXP = (() => {
           info.innerHTML = `<b>🚇 ${u.name} (UNLOCKED!):</b> Stand near either entrance (${a[0]},${a[1]}) or (${b[0]},${b[1]}) and click this tunnel for free 0-move travel!`;
           return;
         }
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+          info.innerHTML = `<b>🔒 View-only mode:</b> Reconnect to travel through Underworld shortcuts.`;
+          return;
+        }
         const dest = nearA ? b : a, dk = dest[0] + ',' + dest[1];
         curS.at = dk; if (!curS.visited.includes(dk)) curS.visited.push(dk);
         BL_SYS.save(curS); draw(); applyZoom(zoom, dest[0], dest[1]);
@@ -973,6 +1043,11 @@ const BL_EXP = (() => {
         if (didDrag) return;
         const f = FLAVOUR_LANDMARKS[+el.dataset.flavour]; if (!f) return;
         info.innerHTML = `<b>🏛️ Landmark · ${escSvg(f.name)}</b> (${f.c},${f.r}) — ${escSvg(f.desc)}`;
+      });
+      svg.querySelectorAll('[data-seadet]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
+        const sd = SEA_DETAILS[+el.dataset.seadet]; if (!sd) return;
+        info.innerHTML = `<b>⛵ Revision Sea · ${escSvg(sd.name)}</b> — ${escSvg(sd.desc)}`;
       });
       svg.querySelectorAll('[data-zone]').forEach(el => el.onclick = () => {
         const z = ZONES.find(x => x.id === el.dataset.zone); if (!z) return;
@@ -1014,6 +1089,10 @@ const BL_EXP = (() => {
     const hubBtn = containerEl.querySelector('#expHubBtn');
     const jumpZone = zid => {
       const z = ZONES.find(x => x.id === zid); if (!z) return;
+      if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+        info.innerHTML = `<b>🔒 View-only mode:</b> Reconnect to fly via Barnaby's Pigeon Post.`;
+        return;
+      }
       if (typeof BL_SYS !== 'undefined') {
         const s = BL_SYS.load();
         const g = zoneGateFor(z.c, z.r);
@@ -1078,7 +1157,7 @@ const BL_EXP = (() => {
     const onUp = () => { down = false; setTimeout(() => { didDrag = false; }, 0); };
     const onKey = e => { if (e.key === 'Escape' && hubPanel && !hubPanel.hidden) hubPanel.hidden = true; };
     if (containerEl._expCleanup) containerEl._expCleanup();
-    vp.addEventListener('mousedown', e => { if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw],[data-flavour]')) return; down = true; didDrag = false; sx = e.clientX; sy = e.clientY; sl = vp.scrollLeft; st = vp.scrollTop; });
+    vp.addEventListener('mousedown', e => { if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw],[data-flavour],[data-seadet]')) return; down = true; didDrag = false; sx = e.clientX; sy = e.clientY; sl = vp.scrollLeft; st = vp.scrollTop; });
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
     window.addEventListener('keydown', onKey);
@@ -1100,5 +1179,5 @@ const BL_EXP = (() => {
     }
   }
 
-  return { CCOLS, CROWS, HEART_C0, HEART_R0, EXP_ROWS_TXT, heartTileAt, subTileAt, ZONES, WATER_LABELS, GATES, UNDERWORLD_LINKS, POIS, FLAVOUR_LANDMARKS, ROAMERS, ROADS, WEATHER_MODES, NOTICE_POOL, BIOME_GATE, zoneGateFor, hasWaterBetween, biomeAt, dailyWeather, weeklyBounties, roamingPos, renderContinentSVG, mount, refresh };
+  return { CCOLS, CROWS, HEART_C0, HEART_R0, EXP_ROWS_TXT, heartTileAt, subTileAt, ZONES, WATER_LABELS, GATES, UNDERWORLD_LINKS, POIS, FLAVOUR_LANDMARKS, SEA_DETAILS, ROAMERS, ROADS, WEATHER_MODES, NOTICE_POOL, BIOME_GATE, zoneGateFor, hasWaterBetween, biomeAt, dailyWeather, weeklyBounties, roamingPos, renderContinentSVG, mount, refresh };
 })();

@@ -1051,7 +1051,18 @@ window.BV_STUDIO = (() => {
     lm_lighthouse: [{ label: 'Semi-Permeable Lighthouse', src: () => art48([layer(a => { a.r(18, 12, 12, 28, '#f8fafc').r(18, 18, 12, 5, '#14b8a6').r(18, 28, 12, 5, '#14b8a6').tri(24, 4, 8, 8, '#0f766e').r(20, 9, 8, 5, '#fef08a').spark(10, 11, '#fde047').spark(38, 11, '#fde047'); })]) }],
     lm_bookdrop: [{ label: 'Overdue Book-Drop', src: () => art48([layer(a => { a.r(14, 14, 20, 24, '#1d4ed8').r(12, 12, 24, 5, '#1e40af').r(17, 19, 14, 4, '#0f172a').r(19, 17, 9, 4, '#facc15').r(16, 38, 16, 3, '#475569'); })]) }],
     lm_oilrig: [{ label: 'Fractional Cracking Tower', src: () => art48([layer(a => { a.r(18, 8, 12, 32, '#475569').r(14, 36, 20, 5, '#1e293b').r(16, 14, 16, 3, '#f59e0b').r(16, 22, 16, 3, '#f97316').r(16, 30, 16, 3, '#dc2626').spark(24, 5, '#fef08a'); })]) }],
-    lm_canyonarch: [{ label: 'Acoustic Stone Arch', src: () => art48([layer(a => { a.e(24, 26, 18, 14, '#c2410c').e(24, 32, 10, 9, '#f59e0b').cutR(16, 28, 16, 14).r(8, 28, 8, 12, '#9a3412').r(32, 28, 8, 12, '#9a3412'); })]) }]
+    lm_canyonarch: [{ label: 'Acoustic Stone Arch', src: () => art48([layer(a => { a.e(24, 26, 18, 14, '#c2410c').e(24, 32, 10, 9, '#f59e0b').cutR(16, 28, 16, 14).r(8, 28, 8, 12, '#9a3412').r(32, 28, 8, 12, '#9a3412'); })]) }],
+    lm_sundial: [{ label: 'Giant Brass Sundial', src: () => art48([layer(a => { a.e(24, 32, 16, 8, '#cbd5e1').e(24, 30, 13, 6, '#facc15').tri(24, 14, 8, 16, '#b45309').r(23, 14, 2, 16, '#fef08a').spark(34, 14, '#fde047'); })]) }],
+    lm_geyser: [{ label: 'Frozen Dry-Ice Geyser', src: () => art48([layer(a => { a.e(24, 34, 14, 6, '#94a3b8').r(19, 14, 10, 20, '#e0f2fe').e(24, 11, 10, 6, '#ffffff').e(16, 16, 6, 4, '#bae6fd').e(32, 16, 6, 4, '#bae6fd').spark(24, 5, '#38bdf8'); })]) }],
+    lm_shipwreck: [{ label: 'S.S. Beaker Shipwreck', src: () => art48([layer(a => { a.r(8, 26, 30, 10, '#78350f').r(12, 22, 22, 6, '#92400e').line(22, 10, 26, 28, '#451a03', 3).tri(28, 12, 8, 10, '#f8fafc').e(14, 36, 8, 3, '#38bdf8').e(30, 36, 9, 3, '#bae6fd'); })]) }],
+    lm_belltower: [{ label: 'Exam-Bell Tower', src: () => art48([layer(a => { a.r(15, 14, 18, 26, '#cbd5e1').tri(24, 4, 11, 10, '#64748b').r(18, 18, 12, 10, '#1e293b').e(24, 24, 5, 5, '#facc15').r(22, 27, 4, 3, '#b45309').r(21, 32, 6, 8, '#475569'); })]) }],
+    lm_alkaligeyser: [{ label: 'Fizzing Alkali Basin', src: () => art48([layer(a => { a.e(24, 32, 17, 8, '#38bdf8').e(24, 31, 12, 5, '#e0f2fe').e(19, 20, 5, 5, '#a855f7').e(28, 16, 6, 6, '#c084fc').e(23, 10, 4, 4, '#f5d0fe').spark(14, 15, '#ffffff').spark(35, 12, '#38bdf8'); })]) }],
+
+    /* MARITIME & GATEWAY DETAILS */
+    sea_sailboat: [{ label: 'Skipper Mendel\'s Pea-Pod Sloop', src: () => art48([layer(a => { a.r(11, 29, 26, 7, '#92400e').r(14, 34, 20, 4, '#78350f').r(23, 10, 2, 20, '#451a03').tri(25, 10, 12, 16, '#ffffff').tri(22, 14, 8, 12, '#fef08a').r(23, 8, 6, 3, '#22c55e').e(24, 38, 16, 2.5, '#bae6fd'); })]) }],
+    sea_serpent: [{ label: 'Loch Labby (Distant Sea-Serpent)', src: () => art48([layer(a => { a.e(14, 29, 6, 5, '#0f766e').e(24, 27, 7, 6, '#14b8a6').r(31, 16, 6, 16, '#0f766e').e(34, 15, 6, 4.5, '#14b8a6').d('#facc15', [36, 14]).e(24, 34, 18, 2.5, '#bae6fd'); })]) }],
+    gate_bridge_post: [{ label: 'Broken Bridge Toll Arch', src: () => art48([layer(a => { a.r(10, 16, 6, 24, '#78350f').r(32, 16, 6, 24, '#78350f').r(8, 12, 32, 7, '#b45309').r(14, 14, 20, 3, '#fde68a').e(24, 15, 3, 3, '#22c55e'); })]) }],
+    gate_ancient_arch: [{ label: 'The Ancient Gate Portal', src: () => art48([layer(a => { a.r(9, 14, 8, 26, '#475569').r(31, 14, 8, 26, '#475569').r(7, 10, 34, 8, '#64748b').e(24, 26, 9, 12, '#6366f1').e(24, 26, 5, 8, '#e0e7ff').spark(24, 8, '#818cf8'); })]) }]
   };
 
   const XPAL = {
@@ -1145,7 +1156,7 @@ window.BV_STUDIO = (() => {
   const DEN_MAP = { bee:'den_bee', celery:'den_celery', plasmid:'den_plasmid', fern:'den_fern', lithium:'den_lithium', penny:'den_penny', badger:'den_badger', protractor:'den_protractor', margin:'den_margin' };
   const DUN_MAP = { seedvault:'dun_seedvault', terracotta:'dun_terracotta', overdue:'dun_overdue', resit:'dun_resit', obsidian:'dun_obsidian', faultline:'dun_faultline', pneumatic:'dun_pneumatic' };
   const ODD_MAP = { bench:'odd_bench', coatrack:'odd_coatrack', signpost:'odd_signpost', picnic:'odd_picnic', cart:'odd_cart', echo:'odd_echo' };
-  const GATE_MAP = { G3:'gate_bramble', G4:'gate_sluice', G5:'gate_mist', G6:'gate_rockfall', G7:'gate_switchback', G8:'gate_turnstile' };
+  const GATE_MAP = { G1W:'gate_bridge_post', G1E:'gate_ancient_arch', G3:'gate_bramble', G4:'gate_sluice', G5:'gate_mist', G6:'gate_rockfall', G7:'gate_switchback', G8:'gate_turnstile' };
   function poiSprite(p) {
     if (!p) return null;
     if (p.boss && BOSS_MAP[p.boss]) { const a = resolve('boss', BOSS_MAP[p.boss]); if (a[0]) return { src: a[0].src, sz: 44 }; }

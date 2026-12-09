@@ -66,7 +66,7 @@ q{font-style:italic}q::before,q::after{content:''}
 .cmap-jumps{padding:6px 12px;background:#181820;border-bottom:1.5px solid #312e44;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .cmap-jumps button{padding:3px 7px;font:700 11.5px Barlow,Arial;border:1px solid #52525b;background:#232132;color:#e4e4e7;cursor:pointer;border-radius:3px}
 .cmap-jumps button:hover{background:#facc15;color:#111;border-color:#111}
-.cmap-vp{width:100%;height:min(620px,72vh);overflow:auto;background:#4f9fd1;cursor:grab;user-select:none}
+.cmap-vp{width:100%;height:min(620px,72vh);overflow:auto;background:#3b8ec2;cursor:grab;user-select:none}
 .cmap-vp svg{display:block;min-width:0;width:auto}
 .cmap-info{padding:10px 14px;background:#fffdf5;color:#111;border-top:2px solid var(--ink);font-size:14px}
 .cmap-pname{font:700 9.5px Barlow,Arial,sans-serif;fill:#111;stroke:#fff;stroke-width:2.8px;paint-order:stroke;pointer-events:none}
@@ -396,7 +396,7 @@ function build() {
     ${hasExp ? `
       <div class="cmap-wrap" id="cmapWrap">
         <div class="cmap-head">
-          <b>Full Act 2+ Continent (60×38) · ${BL_EXP.ZONES.length} Zones · ${BL_EXP.POIS.length} Clickable POIs · ${BL_EXP.GATES.length} Pacing Gates · ${BL_EXP.UNDERWORLD_LINKS.length} Underworld Tunnels</b>
+          <b>Full Act 2+ Continent (60×38) · ${BL_EXP.ZONES.length} Zones · ${BL_EXP.POIS.length} Clickable POIs · ${(BL_EXP.FLAVOUR_LANDMARKS || []).length} Scenic Landmarks · ${BL_EXP.GATES.length} Pacing Gates</b>
           <a class="btn gold sm" href="/breadventure/adventurer-map.html?exp=1">▶ Play This Map Live (?exp=1)</a>
         </div>
         <div class="cmap-bar">
@@ -411,6 +411,7 @@ function build() {
             <span>Weather:</span>
             <button type="button" data-cwx="rain" class="on">🌧️ Rain (Blue Shallows)</button>
             <button type="button" data-cwx="sun">☀️ Sun (White Anhydrous)</button>
+            <button type="button" data-cwx="still">🌫️ Still Air (Echo Mist)</button>
           </div>
           <div class="cmap-grp" id="cmapLayerBar">
             <span>Layers:</span>
@@ -1060,6 +1061,11 @@ function render() {
         const f = BL_EXP.FLAVOUR_LANDMARKS && BL_EXP.FLAVOUR_LANDMARKS[+el.dataset.flavour]; if (!f) return;
         info.innerHTML = `<b>🏛️ Scenic Landmark · ${esc(f.name)}</b> <code>(${f.c},${f.r})</code> — ${esc(f.desc)}`;
       });
+      svg.querySelectorAll('[data-seadet]').forEach(el => el.onclick = () => {
+        if (cDrag) return;
+        const sd = BL_EXP.SEA_DETAILS && BL_EXP.SEA_DETAILS[+el.dataset.seadet]; if (!sd) return;
+        info.innerHTML = `<b>⛵ Revision Sea · ${esc(sd.name)}</b> — ${esc(sd.desc)}`;
+      });
       svg.querySelectorAll('[data-zone]').forEach(el => el.onclick = () => {
         if (cDrag) return;
         const z = BL_EXP.ZONES.find(x => x.id === el.dataset.zone); if (!z) return;
@@ -1091,7 +1097,7 @@ function render() {
       info.innerHTML = `<b>${esc(z.name)}</b> (Ring ${z.ring} · Centre <code>${z.c},${z.r}</code>) — ${esc(z.desc)}`;
     };
     vp.addEventListener('mousedown', e => {
-      if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw],[data-livek],[data-flavour]')) return;
+      if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw],[data-livek],[data-flavour],[data-seadet]')) return;
       cDown = true; cDrag = false; csx = e.clientX; csy = e.clientY; csl = vp.scrollLeft; cst = vp.scrollTop; vp.style.cursor = 'grabbing';
     });
     window.addEventListener('mousemove', e => {
