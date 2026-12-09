@@ -218,6 +218,7 @@ table.st th{background:var(--soft)}
 <script src="adventurer-items.js"></script>
 <script src="adventurer-pixel.js"></script>
 <script src="bland.js"></script>
+<script src="exp-sprites.js"></script>
 <script src="exp-world.js"></script>
 <script src="exp-systems.js"></script>
 <script src="exp-dungeons.js"></script>
@@ -1470,15 +1471,24 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
 (() => {
   if (typeof BL_EXP === 'undefined') return;
   const qp = new URLSearchParams(location.search);
-  const wrap = $('expWrap'), liveWrap = $('liveMapWrap');
+  const wrap = $('expWrap'), liveWrap = $('liveMapWrap'), liveHud = $('hud'), liveLegend = $('legend');
   let mounted = false, autoOpened = false;
+  function setLiveVisible(show) {
+    if (liveWrap) liveWrap.hidden = !show;
+    if (liveHud) liveHud.hidden = !show;
+    if (liveLegend) liveLegend.hidden = !show;
+    const ban = document.getElementById('expLaunchBanner');
+    if (ban) ban.hidden = !show;
+  }
   function openExp() {
     if (!wrap || !liveWrap) return;
-    liveWrap.hidden = true; wrap.hidden = false;
+    setLiveVisible(false);
+    wrap.hidden = false;
     mounted = true;
     BL_EXP.mount(wrap, {
-      onBack: () => { wrap.hidden = true; liveWrap.hidden = false; mounted = false; renderAll(); }
+      onBack: () => { wrap.hidden = true; setLiveVisible(true); mounted = false; renderAll(); }
     });
+    window.scrollTo(0, 0);
   }
   function refreshExpEntry() {
     const canOpen = IS_STAGING || IS_ADMIN() || (S && S.chapter >= 3);
@@ -1489,6 +1499,7 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
       bar.innerHTML = '<span><b>🗺️ Act 2+ Expanded Continent (60×38)</b> ready on staging / Chapter 3+</span><button type="button" class="btn gold" id="expLaunchBtn" style="padding:4px 10px;font-size:13px">Enter Expanded Continent →</button>';
       liveWrap.parentNode.insertBefore(bar, liveWrap);
       bar.querySelector('#expLaunchBtn').onclick = openExp;
+      if (mounted) bar.hidden = true;
     }
     if (canOpen && qp.get('exp') === '1' && !autoOpened) {
       autoOpened = true;

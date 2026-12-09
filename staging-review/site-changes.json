@@ -22,16 +22,12 @@
     },
     {
       "id": "breadventure-showcase",
-      "title": "Breadventure Land (Everything)",
+      "title": "Breadventure Land (Single Unified Showcase)",
       "color": "#7b1fa2",
-      "summary": "Full visual showcase of everything in Breadventure Land: surface & Underworld maps, bosses, small monsters, dungeons, misconception cards, outfits, items, brews, spells, weekly events, sprites and the 41-sprite pixel-art icon kit.",
+      "summary": "The one unified Breadventure Land showcase: working interactive 60×38 Continent + Surface + Underworld maps right at the top, followed by the full linked Act 1 → Act 3 plot & playthrough guide, the complete approved gallery (bosses, monsters, NPCs, guildhalls, classes, dungeons, items, steeds, familiars, charms, misconceptions & sprites), and pending items yet to be approved at the bottom.",
       "previewUrl": "/admin/showcase.html",
       "needsSignOffCount": 1,
-      "needsSignOffNote": "NEW: Cleaned-up Expansion, Story (7 Crumbmaw pitches) & Pixel-Art NPC/Monster Gallery ready for review",
-      "extraLinks": [
-        { "label": "★ Expansion, Story & Gallery Review", "url": "/staging-review/breadventure-graphics.html" },
-        { "label": "✓ Icon Overhaul (Approved)", "url": "/staging-review/game-icons.html" }
-      ]
+      "needsSignOffNote": "Working 60×38 map, full linked plot, approved gallery & final unapproved picks at the bottom"
     },
     {
       "id": "exam-bank-showcase",

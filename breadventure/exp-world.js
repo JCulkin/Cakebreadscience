@@ -311,7 +311,7 @@ const BL_EXP = (() => {
     let zoom = '1.4', fogOn = true;
 
     containerEl.innerHTML = `
-      <div style="background:#14131d;color:#fff;border:2px solid #111;font-family:Barlow,Arial,sans-serif">
+      <div style="background:#14131d;color:#fff;border:2px solid #111;font-family:Barlow,Arial,sans-serif;max-width:100%;overflow:hidden;box-sizing:border-box">
         <div style="padding:8px 12px;background:#1d1b29;border-bottom:2px solid #312e44;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
           <div>
             <b style="font:900 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15">Act 2+ Continent (60×38)</b>
@@ -482,7 +482,9 @@ const BL_EXP = (() => {
         hudStats.textContent = `🪙 ${BL_SYS.getCoins()}c · 👣 ${BL_SYS.getMoves()} moves · 📍 (${cur[0]},${cur[1]})`;
       }
 
-      let sea = `<rect width="${VB_W}" height="${VB_H}" fill="#23577a"/>`, rims = '', land = '', roads = '', markers = '', labels = '';
+      let sea = `<rect width="${VB_W}" height="${VB_H}" fill="#23577a"/>`, rims = '', land = '', decor = '', roads = '', markers = '', labels = '';
+      const poiSet = new Set(POIS.map(p => p.c + ',' + p.r));
+      const hasStudio = typeof window !== 'undefined' && !!window.BV_STUDIO;
       for (let r = 0; r < CROWS; r++) {
         for (let c = 0; c < CCOLS; c++) {
           const b = biomeAt(c, r); if (b === 'sea') continue;
@@ -496,27 +498,41 @@ const BL_EXP = (() => {
             rims += `<polygon pointer-events="none" points="${c0[0].toFixed(1)},${c0[1].toFixed(1)} ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c3[0].toFixed(1)},${(c3[1]+lift).toFixed(1)} ${c2[0].toFixed(1)},${(c2[1]+lift).toFixed(1)} ${c1[0].toFixed(1)},${(c1[1]+lift).toFixed(1)} ${c0[0].toFixed(1)},${(c0[1]+lift).toFixed(1)}" fill="${shadeHex(col, -0.28)}" stroke="#1b1b1f" stroke-width="0.6"/>`;
           }
           const jit = seen ? (hash(c, r, 7) - 0.5) * (b === 'crammer' || b === 'lake' ? 0.02 : 0.08) : 0;
-          land += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.4)}" fill="${shadeHex(col, jit)}" stroke="${adj ? '#facc15' : hop ? '#fb923c' : '#1b1b1f44'}" stroke-width="${adj || hop ? '2.4' : '0.8'}" style="${adj || hop ? 'cursor:pointer' : ''}"/>`;
+          land += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.4)}" fill="${shadeHex(col, jit)}" stroke="${adj ? '#facc15' : hop ? '#fb923c' : seen ? '#1b1b1f44' : '#0f172a'}" stroke-width="${adj || hop ? '2.4' : '0.8'}" style="${adj || hop ? 'cursor:pointer' : ''}"/>`;
           if (seen && b === 'mtn') {
             land += `<polygon pointer-events="none" points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-11).toFixed(1)},${(y+7).toFixed(1)} ${(x+11).toFixed(1)},${(y+7).toFixed(1)}" fill="#475569" stroke="#1b1b1f" stroke-width="1.2"/><polygon pointer-events="none" points="${x.toFixed(1)},${(y-13).toFixed(1)} ${(x-4.5).toFixed(1)},${(y-5).toFixed(1)} ${(x+4.5).toFixed(1)},${(y-5).toFixed(1)}" fill="#f8fafc"/>`;
           } else if (seen && b === 'bridge') {
             land += `<rect pointer-events="none" x="${(x - 13).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="26" height="10" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.3"/>`;
+          } else if (seen && hasStudio && !poiSet.has(c + ',' + r) && hash(c, r, 17) < 0.24) {
+            const dk = b === 'shallows' ? (wx.id === 'rain' ? 'sc_cu_blue' : 'sc_cu_white')
+              : b === 'fungal' || b === 'jungle' || b === 'valley' || b === 'heart' ? 'tree_o'
+              : b === 'orchard' ? 'sc_floatapple' : b === 'static' ? 'sc_sparkbush'
+              : b === 'sublimation' ? 'sc_dryice' : b === 'magnetic' ? 'sc_magpole'
+              : b === 'echo' ? 'sc_tuning' : b === 'reef' ? 'sc_alkali' : '';
+            const dsrc = dk ? window.BV_STUDIO.mini(dk) : '';
+            if (dsrc) decor += `<image pointer-events="none" href="${dsrc}" x="${(x - 11).toFixed(1)}" y="${(y - 12).toFixed(1)}" width="22" height="22" style="image-rendering:pixelated" opacity=".88"/>`;
           }
         }
       }
       ROADS.forEach(p => {
-        const pts = p.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
-        roads += `<polyline pointer-events="none" points="${pts}" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round" opacity="${fogOn ? '.22' : '.55'}"/><polyline pointer-events="none" points="${pts}" fill="none" stroke="#fef08a" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 5" opacity="${fogOn ? '.32' : '1'}"/>`;
+        for (let i = 0; i < p.length - 1; i++) {
+          const [c1, r1] = p[i], [c2, r2] = p[i + 1];
+          if (fogOn && !isVis(c1, r1) && !isVis(c2, r2)) continue;
+          const [x1, y1] = hPos(c1, r1), [x2, y2] = hPos(c2, r2);
+          roads += `<line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#78350f" stroke-width="6.5" stroke-linecap="round" opacity=".55"/><line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#fef08a" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5"/>`;
+        }
       });
       if (layers.gate) {
         UNDERWORLD_LINKS.forEach((u, idx) => {
-          const pts = u.path.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
           const unlocked = (u.id === 'UW1' && (st.questsDone || []).includes('uw1'))
             || (u.id === 'UW2' && ((st.guilds && st.guilds.chem >= 2) || (st.bossesDefeated || []).includes('pentahydrate')))
             || (u.id === 'UW3' && (st.firstLabStage || 0) >= 2);
+          if (fogOn && !unlocked) return;
+          const pts = u.path.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
           roads += `<g style="cursor:pointer" data-uw="${idx}"><polyline points="${pts}" fill="none" stroke="${unlocked ? '#4c1d95' : '#1e1b4b'}" stroke-width="8" stroke-linecap="round" opacity="${unlocked ? '.85' : '.45'}"/><polyline points="${pts}" fill="none" stroke="${unlocked ? '#34d399' : '#c084fc'}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="5 6"/></g>`;
         });
         GATES.forEach((g, idx) => {
+          if (fogOn && !isVis(g.c, g.r)) return;
           const [x, y] = hPos(g.c, g.r);
           const gst = (typeof BL_SYS !== 'undefined') ? BL_SYS.checkGate(g.id, st) : { open: false };
           const col = gst.open ? '#16a34a' : g.type === 'soft' ? '#f59e0b' : '#dc2626';
@@ -524,17 +540,24 @@ const BL_EXP = (() => {
         });
       }
       POIS.forEach((p, idx) => {
-        if (!layers[p.ly] || (!isVis(p.c, p.r) && p.ly !== 'place')) return;
+        if (!layers[p.ly] || !isVis(p.c, p.r)) return;
         const [x, y] = hPos(p.c, p.r);
-        const bg = p.den ? '#0284c7' : p.ly === 'boss' ? '#991b1b' : p.ly === 'event' ? '#facc15' : p.ly === 'gate' ? '#7c3aed' : '#111827';
-        const op = isVis(p.c, p.r) ? '1' : '0.42';
-        markers += `<g style="cursor:pointer" opacity="${op}" data-poi="${idx}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.ly === 'event' || p.den ? 12 : 15}" fill="${bg}" stroke="#fff" stroke-width="1.8"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="${p.ly === 'event' || p.den ? 13 : 16}">${p.ic}</text></g>`;
+        const sp = hasStudio && window.BV_STUDIO.poiSprite ? window.BV_STUDIO.poiSprite(p) : null;
+        if (sp && sp.src) {
+          markers += `<g style="cursor:pointer" data-poi="${idx}"><title>${p.name}</title><ellipse cx="${x.toFixed(1)}" cy="${(y + sp.sz * 0.34).toFixed(1)}" rx="${(sp.sz * 0.34).toFixed(1)}" ry="4.5" fill="#0006"/><image href="${sp.src}" x="${(x - sp.sz / 2).toFixed(1)}" y="${(y - sp.sz / 2 - 4).toFixed(1)}" width="${sp.sz}" height="${sp.sz}" style="image-rendering:pixelated"/></g>`;
+        } else {
+          const bg = p.den ? '#0284c7' : p.ly === 'boss' ? '#991b1b' : p.ly === 'event' ? '#facc15' : p.ly === 'gate' ? '#7c3aed' : '#111827';
+          markers += `<g style="cursor:pointer" data-poi="${idx}"><title>${p.name}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.ly === 'event' || p.den ? 12 : 15}" fill="${bg}" stroke="#fff" stroke-width="1.8"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="${p.ly === 'event' || p.den ? 13 : 16}">${p.ic}</text></g>`;
+        }
       });
       if (layers.roam) {
         [kevin, exam].filter(Boolean).forEach((rm, idx) => {
           if (!isVis(rm.c, rm.r)) return;
           const [x, y] = hPos(rm.c, rm.r);
-          markers += `<g style="cursor:pointer" data-roam="${idx}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" fill="#0ea5e9" stroke="#fef08a" stroke-width="2.4"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="15">👣</text></g>`;
+          const rsrc = hasStudio && window.BV_STUDIO.roamerSprite ? window.BV_STUDIO.roamerSprite(rm.npc.id) : '';
+          markers += rsrc
+            ? `<g style="cursor:pointer" data-roam="${idx}"><title>${rm.npc.name}</title><ellipse cx="${x.toFixed(1)}" cy="${(y + 15).toFixed(1)}" rx="13" ry="4.5" fill="#0007"/><image href="${rsrc}" x="${(x - 19).toFixed(1)}" y="${(y - 28).toFixed(1)}" width="38" height="46" style="image-rendering:pixelated"/></g>`
+            : `<g style="cursor:pointer" data-roam="${idx}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" fill="#0ea5e9" stroke="#fef08a" stroke-width="2.4"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="15">👣</text></g>`;
         });
       }
       // Live Player Pixel Avatar on current hex!
@@ -547,12 +570,13 @@ const BL_EXP = (() => {
           : `<g pointer-events="none"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="13" fill="#facc15" stroke="#111" stroke-width="2.5"/><text x="${px.toFixed(1)}" y="${(py + 5).toFixed(1)}" text-anchor="middle" font-size="14">🧑</text></g>`;
       }
       ZONES.forEach(z => {
+        if (fogOn && !isVis(z.c, z.r)) return;
         const [x, y] = hPos(z.c, z.r);
         const disp = z.name.split(' (')[0];
         const w = Math.max(118, disp.length * 7.4 + 20);
         labels += `<g pointer-events="none" data-zone="${z.id}"><rect x="${(x - w / 2).toFixed(1)}" y="${(y + 17).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="4" fill="#111111dd" stroke="${z.id === 'valley' ? '#34d399' : z.id === 'labcity' ? '#fb923c' : '#facc15'}" stroke-width="1.4"/><text x="${x.toFixed(1)}" y="${(y + 31).toFixed(1)}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="12.5">${disp.toUpperCase()}</text></g>`;
       });
-      svg.innerHTML = sea + rims + land + roads + markers + labels;
+      svg.innerHTML = sea + rims + land + decor + roads + markers + labels;
 
       svg.querySelectorAll('[data-hex]').forEach(el => el.onclick = () => {
         if (didDrag) return;

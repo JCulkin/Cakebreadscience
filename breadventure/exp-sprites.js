@@ -1016,10 +1016,120 @@ window.BV_STUDIO = (() => {
     steed_badgers: [{ label: 'NEW · Two Badgers Pulling a Tray', src: () => art48([layer(a => { a.r(24, 24, 18, 10, '#d97706').e(28, 36, 3, 3, '#1e293b').e(39, 36, 3, 3, '#1e293b'); a.e(13, 28, 9, 6, '#334155').r(6, 25, 12, 3, '#f8fafc').dr(7, 26, 2, 2, INKC); a.line(18, 28, 25, 28, '#f59e0b', 2); })]) }]
   };
 
-  function resolve(group, key) {
-    const bank = group === 'npc' ? NPCS : group === 'boss' ? BOSSES : WORLD;
-    return (bank[key] || []).map(v => ({ label: v.label, src: v.src() }));
+  const XPAL = {
+    K:'#1b1b1f', W:'#ffffff', Z:'#e2e8f0', S:'#94a3b8', U:'#475569',
+    B:'#92400e', b:'#1d4ed8', O:'#f97316', Y:'#facc15', G:'#22c55e',
+    g:'#15803d', L:'#84cc16', h:'#bef264', R:'#dc2626', P:'#7c3aed',
+    V:'#c084fc', C:'#38bdf8', c:'#bae6fd',
+    I:'#f9a8d4', H:'#2dd4bf', F:'#fbbf24', e:'#fff6e3', J:'#f5b840', X:'#d4902a', p:'#f472b6',
+    r:'#9f1239', l:'#fb7185', q:'#4c1d95', d:'#1e293b', t:'#14b8a6', m:'#ec4899', k:'#38bdf8',
+    v:'#a855f7', n:'#451a03', Q:'#fde68a'
+  };
+  const MINI = {
+    cls_pendulum:['..KKKKKKKKKKKK..','..KBBBBBBBBBBK..','..KKKKKKKKKKKK..','.......KK.......','.......KK.......','.......KK.......','.......KK.......','......KKKK......','....KKJJJJKK....','...KJJYYYYJJK...','...KJYYWWYYJK...','...KJJYYYYJJK...','....KKJJJJKK....','......KKKK......','................','................'],
+    cls_ponddip:['..........KKKK..','.........KccCCK.','........KcWWWWcK','.......KcWCCWWcK','.......KcCWWCCcK','......KKcCCCCcK.','.....KBBKKKKKK..','....KBBK........','...KBBK.........','..KBBK..........','.KBBK...........','KBBK............','KKK.............','................','................','................'],
+    cls_compost:['......KKKK......','.....KGGGGK.....','....KGLLLLGK....','.....KGGGGK.....','......KggK......','....KKKggKKK....','...KBBBBBBBBK...','..KBBnnBBnnBBK..','.KBBBBBBBBBBBBK.','.KBnnBBLLBBnnBK.','.KBBBBBBBBBBBBK.','..KKKKKKKKKKKK..','................','................','................','................'],
+    cls_juggler:['..KKKK....KKKK..','..KCCK....KPPK..','..KCCK....KPPK..','.KCWWCK..KPVVPK.','.KCCCCK..KPPPPK.','..KKKK....KKKK..','......KKKK......','......KLLK......','......KLLK......','.....KLWWLK.....','.....KLLLLK.....','......KKKK......','................','................','................','................'],
+    cls_spring:['.....KKKKKK.....','....KSSSSSSK....','.....KKKKKK.....','....KSSSSSSK....','.....KKKKKK.....','....KSSSSSSK....','.....KKKKKK.....','....KSSSSSSK....','.....KKKKKK.....','....KSSSSSSK....','.....KKKKKK.....','................','................','................','................','................'],
+    cls_litmus:['....KKKKKKKK....','...KRRRRRRRRK...','...KRRRRRRRRK...','...KRRRRRRRRK...','...KPPPPPPPPK...','...KPPPPPPPPK...','...KbbbbbbbbK...','...KbbbbbbbbK...','...KbbbbbbbbK...','...KbbbbbbbbK...','....KKKKKKKK....','................','................','................','................','................'],
+    cls_barista:['......CC..CC....','.....C..CC..C...','...KKKKKKKKKK...','..KWWWWWWWWWWKK.','..KWWBBBBBBWWKWK','..KWWBBBBBBWWKWK','..KWWWWWWWWWWKK.','...KWWWWWWWWK...','....KKKKKKKK....','..KKKKKKKKKKKK..','..KSSSSSSSSSSK..','...KKKKKKKKKK...','................','................','................','................'],
+    cls_protractor:['................','.....KKKKKK.....','...KKccccccKK...','..KccWWKKWWccK..','.KcWWccKKccWWcK.','.KcWccccccccWcK.','KcWccKKKKKKccWcK','KcWccK....KccWcK','KccccK....KccccK','KKKKKKKKKKKKKKKK','KccKccKccKccKccK','KKKKKKKKKKKKKKKK','................','................','................','................'],
+    cls_enzyme:['....KKKKKKKK....','..KKGGGGGGGGKK..','.KGGLLLLLLLLGGK.','KGGLLGGGGGGLLGGK','KGGLGGKKKKGGLGGK','KGGLGK....KGLGGK','KGGLGK....KGLGGK','KGGLGGKKKKGGLGGK','.KGGLLLLLLLLGGK.','..KKGGGGGGGGKK..','....KKKKKKKK....','................','................','................','................','................'],
+    cls_symbiont:['..KKKK....KKKK..','.KGGGGK..KRRRRK.','KGLLGGKKKKRRWWRK','KGGGGGK..KRRRRRK','.KKKKK....KKKKK.','....KKggggKK....','...KggGGGGggK...','..KggGLLLLGggK..','...KggGGGGggK...','....KKKKKKKK....','................','................','................','................','................','................'],
+    cls_prism:['......KKKK......','.....KCCCCK.....','....KCWWWWCK....','...KCWCCCCWCKRRR','..KCWCCCCCCWCKYY','.KCWCCCCCCCCWCGG','KCCCCCCCCCCCCWbb','KKKKKKKKKKKKKKKK','................','................','................','................','................','................','................','................'],
+    cls_exo:['......KK........','.....KRRK.......','....KROORK......','...KROYYORK.....','..KROYWWYORK....','..KROYYYYORK....','...KROOOORK.....','....KRRRRK......','..KKKKKKKKKK....','.KccWWccWWccK...','..KccccccccK....','...KKKKKKKK.....','................','................','................','................'],
+    cls_candidate:['....KKKKKKKK....','...KWWWWWWWWK...','...KWWKKKKWWK...','...KWWKWWKWWK...','...KWWKKKKWWK...','...KWWWWWWWWK...','...KWWKKKKWWK...','...KWWWWWWWWK...','...KWWppppWWK...','...KWWWWWWWWK...','....KKKKKKKK....','................','................','................','................','................'],
+    bio_benedict:['.....KKKKKK.....','.....KWWWWK.....','......KCCK......','......KCCK......','.....KCWWCK.....','....KcWWWWcK....','...KcOFFFFOcK...','..KcOORRRROOcK..','..KcORRRRRROcK..','..KcORRRRRROcK..','...KKKKKKKKKK...','................','................','................','................','................'],
+    bio_protein:['..KKKK....KKKK..','.KRRRRK..KbbbbK.','.KRWWRKKKKbWWbK.','..KKKKYYYYKKKK..','.....KYWWYK.....','.....KYYYYK.....','..KKKKGGGGKKKK..','.KPPPPKGWGKOOOK.','.KPWWPKGGGKOWOK.','..KKKK.KKK.KKK..','................','................','................','................','................','................'],
+    bio_lunchbox:['.....KKKKKK.....','....KRRRRRRK....','..KKKKKKKKKKKK..','.KRRRRRRRRRRRRK.','.KRWWWWWWWWWWWRK','.KRWGGWYYWbbWWRK','.KRWGGWYYWbbWWRK','.KRWWWWWWWWWWWRK','.KRRRRRRRRRRRRK.','..KKKKKKKKKKKK..','................','................','................','................','................','................'],
+    pc_star:['.......KK.......','......KYYK......','.....KYYYYK.....','.KKKKYYWWYYKKKK.','KYYYYYYYYYYYYYYK','.KYYYYYYYYYYYYK.','..KYYYYYYYYYYK..','...KYYYYYYYYK...','..KYYYYKKYYYYK..','..KYYKK..KKYYK..','..KKK......KKK..','................','................','................','................','................'],
+    pc_rubber:['................','....KKKKKKKK....','...KppppppppK...','..KppWWWWWWppK..','..KppppppppppK..','..KbbbbbbbbbbK..','..KbbWWWWWWbbK..','..KbbbbbbbbbbK..','...KKKKKKKKKK...','................','................','................','................','................','................','................'],
+    pc_pencil:['...........KKK..','..........KppPK.','.........KSSKppK','........KYYKSSK.','.......KYYKYYK..','......KYYKYYK...','.....KYYKYYK....','....KYYKYYK.....','...KYYKYYK......','..KeeKYYK.......','.KdeeeKK........','.KKK............','................','................','................','................'],
+    pc_ruler:['.KKKKKKKKKKKKKK.','KLLLLLLLLLLLLLLK','KLKLLKLLKLLKLLKK','KLhhhhhhLLLLLLLK','KLLLLLLLLLLLLLLK','.KKKKKKKKKKKKKK.','................','................','................','................','................','................','................','................','................','................'],
+    pc_highlighter:['.....KKKKKK.....','....KYYYYYYK....','....KYYYYYYK....','...KKKKKKKKKK...','...KYYYYYYYYK...','...KYYWWWWYYK...','...KYYYYYYYYK...','...KYYYYYYYYK...','...KYYYYYYYYK...','...KKKKKKKKKK...','....KddddddK....','....KKKKKKKK....','................','................','................','................'],
+    pc_tippex:['......KKKK......','.....KRRRRK.....','.....KRRRRK.....','....KKKKKKKK....','...KWWWWWWWWK...','...KWWbbbbWWK...','...KWWbWWbWWK...','...KWWbbbbWWK...','...KWWWWWWWWK...','...KKKKKKKKKK...','................','................','................','................','................','................'],
+    pc_lid:['.....KKKKKK.....','....KbbbbbbK....','....KbWWWWbK....','....KbbbbbbKK...','....KbbbbbbKbK..','....KbbbbbbKbK..','....KbbbbbbKbK..','....KbbbbbbKK...','....KKKKKKKK....','................','................','................','................','................','................','................'],
+    pc_glue:['.....KKKKKK.....','....KYYYYYYK....','....KKKKKKKK....','...KWWWWWWWWK...','...KWWPPPPWWK...','...KWWPWWPWWK...','...KWWPPPPWWK...','...KWWWWWWWWK...','...KKKKKKKKKK...','....KRRRRRRK....','....KKKKKKKK....','................','................','................','................','................'],
+    windmill24:['....KK............KK....','...KYYK..........KYYK...','....KYYK........KYYK....','.....KYYK..KK..KYYK.....','......KYYKKJJKKYYK......','.......KKJJYYJJKK.......','........KJYYYYJK........','.......KKJJYYJJKK.......','......KYYKKJJKKYYK......','.....KYYK.KBBK.KYYK.....','....KYYK..KBBK..KYYK....','...KYYK..KBBBBK..KYYK...','....KK...KBBBBK...KK....','........KBBYYBBK........','.......KBBYYYYBBK.......','.......KBBBBBBBBK.......','......KBBBKddKBBBK......','......KBBBKddKBBBK......','.....KKKKKKddKKKKKK.....','......KKKKKKKKKKKK......'],
+    pigeonpost24:['.........KKKKKK.........','........KSSSSSSK........','.......KSSWKFFWK........','........KSSSSSK.........','......KKKKKKKKKKKK......','.....KBBBBBBBBBBBBK.....','....KBBnnBBBBBBnnBBK....','...KKKKKKKKKKKKKKKKKK...','....KBBBKKKKKKKKBBBK....','....KBBBKddddddKBBBK....','....KBBBKdKKKKdKBBBK....','....KBBBKddddddKBBBK....','....KKKKKKKKKKKKKKKK....','.........KBBBBK.........','.........KBBBBK.........','.........KBBBBK.........','........KKBBBBKK........','.......KUUUUUUUUK.......','......KKKKKKKKKKKK......','........................'],
+    sc_cu_blue:['.....KK.....','....KkkK....','...KkWWkK...','..KkkCCkkK..','.KbbkCCkbbK.','KbbkkCCkkbbK','KbbbbbbbbbbK','.KKKKKKKKKK.','............','............','............','............'],
+    sc_cu_white:['............','............','....KKKK....','..KKZZZZKK..','.KZZWWWWZZK.','KZZWWZZWWZZK','KZZZZZZZZZZK','.KKKKKKKKKK.','............','............','............','............'],
+    sc_sparkbush:['..C......C..','.C.KKKKKK.C.','..KVVVVVVK..','.KVVWWWWVVK.','KVVVCCCCVVVK','.KVVVVVVVVK.','..KKKKKKKK..','....KBBK....','....KKKK....','............','............','............'],
+    sc_floatapple:['..KK....KK..','.KRRK..KRRK.','..KK....KK..','....KKKK....','..KKGGGGKK..','.KGGGGGGGGK.','..KKggggKK..','....KBBK....','....KBBK....','...KKKKKK...','............','............'],
+    sc_magpole:['..KKKKKKKK..','.KRRRRRRRRK.','.KRWWWWWWWRK','.KRRRRRRRRK.','.KbbbbbbbbK.','.KbWWWWWWbK.','.KbbbbbbbbK.','..KKKKKKKK..','....KSSK....','....KSSK....','...KKKKKK...','............'],
+    sc_tuning:['..KK....KK..','.KSSK..KSSK.','.KSSK..KSSK.','.KSSK..KSSK.','.KSSKKKKSSK.','..KKKKKKKK..','....KSSK....','....KSSK....','....KSSK....','...KKKKKK...','............','............'],
+    sc_fountain:['....KKKK....','..KKCCCCKK..','.KCCWWWWCCK.','KCCWWCCWWCCK','.KKKKKKKKKK.','..KSSSSSSK..','.KSSWWWWSSK.','KSSSSSSSSSSK','.KKKKKKKKKK.','............','............','............'],
+    sc_dryice:['...C....C...','..C..KK..C..','....KWWK....','..KKWWWWKK..','.KWWccccWWK.','KWWccccccWWK','KccccccccccK','.KKKKKKKKKK.','............','............','............','............'],
+    sc_alkali:['...C....C.......','....KKKK....C...','..KKWWWWKK......','.KWWPVVVWWK.....','KWWVVWWVVWWK....','KbbVVVVVVbbK....','KbbbbbbbbbbK....','.KKKKKKKKKK.....','................','................','................','................'],
+    tree_o:['....KKKK....','..KKGGGGKK..','.KGGLLLLGGK.','KGGLGGGGGGGK','.KGGGGGGGGK.','KGGLLLLGGGGK','KGGGGGGGGggK','.KKggggggKK.','....KBBK....','....KBBK....','...KKKKKK...','............'],
+    fg_oats:['.....KK.....','....KYYK....','...KYWWYK...','..KYYKKYYK..','...KYYYYK...','..KYYKKYYK..','...KYYYYK...','....KJJ.....','....KJJ.....','....KKKK....','............','............'],
+    fg_berries:['....KKKK....','...KGGGGK...','..KKKKKKKK..','.KPPKPPKPPK.','KPWPKPWPKPWK','KPPPKPPPKPPK','.KPPKPPKPPK.','..KKKKKKKK..','............','............','............','............'],
+    fg_kelp:['...KK..KK...','..KGGKKGGK..','..KGLKKGLK..','...KGGKGGK..','..KGGKKGGK..','..KggKKggK..','...KggKggK..','..KKKKKKKK..','............','............','............','............'],
+    fg_chickpea:['............','...KKKKKK...','..KQQQQQQK..','.KQWWQQQQQK.','KQQQQQQQQQQK','KQQQQJJQQQQK','.KQQJJJJQQK.','..KKKKKKKK..','............','............','............','............'],
+    rg_benedict:['....KKKK....','....KCCK....','....KCCK....','...KCWWCK...','..KcOORRcK..','..KcORRRcK..','..KcORRRcK..','...KKKKKK...','............','............','............','............'],
+    rg_iodine:['....KKKK....','....KBBK....','....KBBK....','...KBJJBK...','..KddbbddK..','..KddbbddK..','..KddddddK..','...KKKKKK...','............','............','............','............'],
+    rg_biuret:['....KKKK....','....KCCK....','....KCCK....','...KCVVCK...','..KcPVVPcK..','..KcPPPPcK..','..KcPPPPcK..','...KKKKKK...','............','............','............','............'],
+    rg_ethanol:['....KKKK....','....KCCK....','....KCCK....','...KcWWcK...','..KcWWWWcK..','..KcWZZWcK..','..KcWWWWcK..','...KKKKKK...','............','............','............','............'],
+    pet_tardigrade:['................','....KKKKKKKK....','..KKLLLLLLLLKK..','.KLLhhhhhhhhLLK.','KLLhGGGGGGGGhLLK','KLhGGKGGGGKGGhLK','KLhGGGGKKGGGGhLK','KLLGGGGGGGGGGLLK','.KKKKKKKKKKKKKK.','.KLLK.KLLK.KLLK.','.KKKK.KKKK.KKKK.','................'],
+    pet_cat:['..KK........KK..','.KddK......KCCK.','.KdddKKKKKKCCCk.','.KddddddddCCCCK.','KddWWKddddKCWWCK','KddWKKddddKKCWCK','KddddddKKddCCCCK','.KddddddddCCCCK.','..KKKKddddCCCCK.','...KdddddddCCCK.','...KdddddddCCKK.','...KddK..KCCK.CK','...KKKK..KKKK..K'],
+    pet_axolotl:['.KK..........KK.','KmmK.KKKKKK.KmmK','.KmmKIIIIIIKmmK.','KmmKIIIIIIIIKmmK','.KKIIKIIIIKIIKK.','..KIIIIIIIIIIK..','..KIIIIppIIIIK..','...KKKKKKKKKK...','....KIIIIIIK....','...KIKIIIIKIK...','...KK.KKKK.KK...','......KIIK......','.......KK.......'],
+    pet_dragonling:['..K..........K..','.KrK..KKKK..KrK.','KlrrKKRRRRKKrrlK','KlRRKRWWRWWRRRlK','.KKKRWKRRKWRKKK.','...KRRRRRRRRK...','...KRYYYYYYRK...','....KYYYYYYK....','....KRK..KRK....','....KKK..KKK....'],
+    pet_petri:['................','....KKKKKKKK....','..KKcCCCCCCcKK..','.KcCCGGGGGGCCcK.','KcCGGLLLLLLGGCcK','KcCGLKGGGGKGLCcK','KcCGGGGKKGGGGCcK','.KcCCGGGGGGCCcK.','..KKcCCCCCCcKK..','....KKKKKKKK....','................','................'],
+    pet_kg:['.....KKKKKK.....','....KSSSSSSK....','.....KSSSSK.....','...KKKKKKKKKK...','..KSSSSSSSSSSK..','..KSSWWSSWWSSK..','..KSSWKSSKWSSK..','..KSSSSSSSSSSK..','..KSSKKKKKKSSK..','..KSSSSSSSSSSK..','...KKKKKKKKKK...','................'],
+    pet_potassium:['..KK........KK..','.KOOOKKKKKKOOOK.','.KOOKSSSSSSKOOK.','.KOOKSWSSWSKOOK.','.KOOOKSKKSKOOOK.','..KKKSSSSSSKKK..','....KSSKKSSK....','....KSSSSSSK....','.....KKKKKK.....','...C........C...','................','................'],
+    pet_saltcrystal:['......KKKK......','....KKWWWWKK....','...KWWccccWWK...','..KWccWWWWccWK..','..KWcWKWWKWcWK..','..KWccWWWWccWK..','..KWWccKKccWWK..','...KWWccccWWK...','....KKWWWWKK....','......KKKK......','................','................'],
+    sc_event:['....KKKKKKKK....','..KKYYYYYYYYKK..','.KYYWWWWWWWWYYK.','.KYWWKKKKKKWWYK.','.KYWWKYYYYKWWYK.','.KYWWWWWWYKWWYK.','.KYWWWWWYYKWWYK.','.KYWWWWKWWKWWYK.','.KYWWWWWWWWWWYK.','.KYYWWWKWWWWYYK.','..KKYYYYYYYYKK..','....KKKKKKKK....'],
+    sc_dungeon:['...KKKKKKKKKK...','..KSSSSSSSSSSK..','.KSSUUUUUUUUSSK.','.KSUKKKKKKKKUSK.','.KSUKddddddKUSK.','.KSUKdKKKKdKUSK.','.KSUKdKYYKdKUSK.','.KSUKdKKKKdKUSK.','.KSUKddddddKUSK.','.KSSUUUUUUUUSSK.','..KKKKKKKKKKKK..','................'],
+    sc_gate:['....KKKKKKKK....','...KRRRRRRRRK...','..KRKWWWWWWKRK..','..KRKWKKKKWKRK..','..KKKKKKKKKKKK..','.KOOOOOOOOOOOOK.','.KOOYYYYYYYYOOK.','.KOOYYKKKKYYOOK.','.KOOYYKYYKYYOOK.','.KOOYYYYYYYYOOK.','..KKKKKKKKKKKK..','................'],
+    sc_chest:['................','..KKKKKKKKKKKK..','.KBBBBBBBBBBBBK.','.KBYYYYYYYYYYBK.','.KBBBBKKKKBBBBK.','.KBBBBKYYKBBBBK.','.KBBBBKKKKBBBBK.','.KBBBBBBBBBBBBK.','..KKKKKKKKKKKK..','................','................','................']
+  };
+  const miniCache = {}, resCache = {};
+  function mini(key) {
+    if (miniCache[key]) return miniCache[key];
+    const grid = MINI[key]; if (!grid) return '';
+    const h = grid.length, w = Math.max(...grid.map(r => r.length));
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const cx = cv.getContext('2d');
+    grid.forEach((row, y) => { for (let x = 0; x < row.length; x++) { const ch = row[x]; if (ch === '.' || ch === ' ') continue; cx.fillStyle = XPAL[ch] || '#ff00ff'; cx.fillRect(x, y, 1, 1); } });
+    return (miniCache[key] = cv.toDataURL());
   }
 
-  return { NPCS, BOSSES, WORLD, resolve };
+  function resolve(group, key) {
+    const ck = group + ':' + key;
+    if (resCache[ck]) return resCache[ck];
+    const bank = group === 'npc' ? NPCS : group === 'boss' ? BOSSES : WORLD;
+    return (resCache[ck] = (bank[key] || []).map(v => ({ label: v.label, src: v.src() })));
+  }
+
+  const BOSS_MAP = { mito:'boss_mito', stoma:'boss_stoma', fluffington:'boss_fluffington', timer90:'boss_timer90', mayor:'late_mayor', compass:'boss_compass', pentahydrate:'pentahydrate', perpetual:'perpetual_golem', halides:'boss_halides', reverb:'boss_reverb' };
+  const DEN_MAP = { bee:'den_bee', celery:'den_celery', plasmid:'den_plasmid', fern:'den_fern', lithium:'den_lithium', penny:'den_penny', badger:'den_badger', protractor:'den_protractor', margin:'den_margin' };
+  function poiSprite(p) {
+    if (!p) return null;
+    if (p.boss && BOSS_MAP[p.boss]) { const a = resolve('boss', BOSS_MAP[p.boss]); if (a[0]) return { src: a[0].src, sz: 44 }; }
+    if (p.den && DEN_MAP[p.den]) { const a = resolve('boss', DEN_MAP[p.den]); if (a[0]) return { src: a[0].src, sz: 34 }; }
+    if (p.hubTab === 'guilds') { const a = resolve('world', 'town_chapter_houses'); if (a[0]) return { src: a[0].src, sz: 46 }; }
+    if (p.hubTab === 'pigeon') return { src: mini('pigeonpost24'), sz: 34 };
+    if (p.firstlab) { const a = resolve('npc', 'marv42'); if (a[0]) return { src: a[0].src, sz: 36 }; }
+    if (p.spring) return { src: mini('sc_fountain'), sz: 34 };
+    if (p.c === 19 && p.r === 17) { const a = resolve('world', 'gh_bio'); if (a[0]) return { src: a[0].src, sz: 46 }; }
+    if (p.c === 40 && p.r === 24) { const a = resolve('world', 'gh_chem_new'); if (a[0]) return { src: a[0].src, sz: 46 }; }
+    if (p.c === 53 && p.r === 24) { const a = resolve('world', 'gh_phys_rainbow'); if (a[0]) return { src: a[0].src, sz: 46 }; }
+    if (p.c === 29 && p.r === 4) { const a = resolve('world', 'gh_rote_new'); if (a[0]) return { src: a[0].src, sz: 46 }; }
+    if (p.shop === 'sal') { const a = resolve('npc', 'tide_sal'); if (a[0]) return { src: a[0].src, sz: 36 }; }
+    if (p.shop === 'tock') return { src: mini('windmill24'), sz: 38 };
+    if (p.shop === 'distilla') { const a = resolve('npc', 'distilla_chem'); if (a[0]) return { src: a[0].src, sz: 36 }; }
+    if (p.c === 51 && p.r === 31) { const a = resolve('npc', 'hark_toad'); if (a[0]) return { src: a[0].src, sz: 36 }; }
+    if (p.c === 28 && p.r === 29 && typeof ADV !== 'undefined' && ADV.icon) return { src: ADV.icon('lab'), sz: 40 };
+    if (p.dun) return { src: mini('sc_dungeon'), sz: 30 };
+    if (p.odd) return { src: mini('sc_event'), sz: 26 };
+    if (p.cove) return { src: mini('sc_chest'), sz: 28 };
+    return null;
+  }
+  function roamerSprite(id) {
+    const k = id === 'kevin' ? 'kevin_electron' : 'lost_examiner';
+    const a = resolve('npc', k);
+    return a[0] ? a[0].src : '';
+  }
+
+  return { NPCS, BOSSES, WORLD, MINI, resolve, mini, poiSprite, roamerSprite };
 })();
