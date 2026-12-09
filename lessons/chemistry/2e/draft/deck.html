@@ -16,7 +16,7 @@
 .ps .aa-half + .aa-half{border-left:3px solid #d5cfc0;padding:4px 0 4px 36px}
 .ps .aa-hd{font:900 42px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--pc,var(--acc));letter-spacing:.3px}
 .ps .aa-media{display:flex;align-items:center;gap:24px;min-height:0}
-.ps .aa-photo{width:236px;height:250px;object-fit:contain;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.1);flex:none;padding:8px}
+.ps .aa-photo{width:236px;height:250px;object-fit:contain;border-radius:16px;background:transparent;flex:none;padding:0}
 .ps .aa-photo.cover{object-fit:cover;padding:0}
 .ps .aa-list{display:flex;flex-direction:column;gap:12px;font:600 32px/1.26 'Barlow',Arial,sans-serif;color:#111}
 .ps .ind-stack{display:flex;flex-direction:column;gap:22px;justify-content:center}
@@ -181,16 +181,13 @@
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:26px">
       <div class="pt-item" style="--pc:#c8001e">
-        <div class="pt-h">Acidic (<span class="nt">pH</span> 0–6)</div>
-        <div class="pt-b">Lower <b>pH</b> = <b>more acidic</b>. Memorise both bands: <b>0–3 strongly acidic</b>, <b>4–6 weakly acidic</b>.</div>
+        <div class="pt-b"><b style="color:var(--pc,var(--acc))">Acidic (<span class="nt">pH</span> 0–6)</b>: Lower <b>pH</b> = <b>more acidic</b>. Memorise both bands: <b>0–3 strongly acidic</b>, <b>4–6 weakly acidic</b>.</div>
       </div>
       <div class="pt-item" style="--pc:#005e22" data-s="1">
-        <div class="pt-h">Neutral (<span class="nt">pH</span> 7)</div>
-        <div class="pt-b">Neither acidic nor alkaline — e.g. <b>pure distilled water</b> or neutral salt solutions like <b>NaCl(aq)</b>.</div>
+        <div class="pt-b"><b style="color:var(--pc,var(--acc))">Neutral (<span class="nt">pH</span> 7)</b>: Neither acidic nor alkaline — e.g. <b>pure distilled water</b> or neutral salt solutions like <b>NaCl(aq)</b>.</div>
       </div>
       <div class="pt-item" style="--pc:#5b21b6" data-s="2">
-        <div class="pt-h">Alkaline (<span class="nt">pH</span> 8–14)</div>
-        <div class="pt-b">Higher <b>pH</b> = <b>more alkaline</b>: <b>8–10 weakly alkaline</b>, <b>11–14 strongly alkaline</b> (also corrosive!).</div>
+        <div class="pt-b"><b style="color:var(--pc,var(--acc))">Alkaline (<span class="nt">pH</span> 8–14)</b>: Higher <b>pH</b> = <b>more alkaline</b>: <b>8–10 weakly alkaline</b>, <b>11–14 strongly alkaline</b> (also corrosive!).</div>
       </div>
     </div>
     <aside class="t-note">
@@ -258,16 +255,13 @@
       </div>
       <div class="pt-stack" style="flex:1.08;gap:26px">
         <div class="pt-item" style="--pc:#0284c7">
-          <div class="pt-h">Weakly alkaline (<span class="nt">pH</span> 8–10)</div>
-          <div class="pt-b">Toothpaste, baking soda (<b>NaHCO<sub>3</sub></b>), indigestion tablets, soap, and household <b>ammonia solution (NH<sub>3</sub>(aq))</b>.</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Weakly alkaline (<span class="nt">pH</span> 8–10)</b>: Toothpaste, baking soda (<b>NaHCO<sub>3</sub></b>), indigestion tablets, soap, and household <b>ammonia solution (NH<sub>3</sub>(aq))</b>.</div>
         </div>
         <div class="pt-item" style="--pc:#5b21b6" data-s="1">
-          <div class="pt-h">Strongly alkaline (<span class="nt">pH</span> 11–14)</div>
-          <div class="pt-b"><b>Sodium hydroxide (NaOH)</b> forms white crystals that dissolve in water to make a corrosive solution (<b>pH 12–14</b>, drain cleaner &amp; bleach).</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Strongly alkaline (<span class="nt">pH</span> 11–14)</b>: <b>Sodium hydroxide (NaOH)</b> forms white crystals that dissolve in water to make a corrosive solution (<b>pH 12–14</b>, drain cleaner &amp; bleach).</div>
         </div>
         <div class="pt-item" style="--pc:#005e22" data-s="2">
-          <div class="pt-h">What is an alkali?</div>
-          <div class="pt-b">An <b>alkali</b> is a <b>soluble base</b> — a base that dissolves in water to form a solution with <b>pH &gt; 7</b>.</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">What is an alkali?</b> An <b>alkali</b> is a <b>soluble base</b> — a base that dissolves in water to form a solution with <b>pH &gt; 7</b>.</div>
         </div>
       </div>
     </div>
@@ -353,16 +347,13 @@
       </div>
       <div class="pt-stack" style="flex:.94;gap:26px">
         <div class="pt-item" style="--pc:#c8001e">
-          <div class="pt-h">Acidic solutions (<span class="nt">pH</span> &lt; 7)</div>
-          <div class="pt-b">Litmus is <b>red</b> — blue litmus paper turns <b>red</b> (and red litmus stays red).</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Acidic solutions (<span class="nt">pH</span> &lt; 7)</b>: Litmus is <b>red</b> — blue litmus paper turns <b>red</b> (and red litmus stays red).</div>
         </div>
         <div class="pt-item" style="--pc:#1565c0" data-s="1">
-          <div class="pt-h">Alkaline solutions (<span class="nt">pH</span> &gt; 7)</div>
-          <div class="pt-b">Litmus is <b>blue</b> — red litmus paper turns <b>blue</b>. Memory hook: <b>b</b>lue = <b>b</b>ase / alkali!</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Alkaline solutions (<span class="nt">pH</span> &gt; 7)</b>: Litmus is <b>blue</b> — red litmus paper turns <b>blue</b>. Memory hook: <b>b</b>lue = <b>b</b>ase / alkali!</div>
         </div>
         <div class="pt-item" style="--pc:#b45309" data-s="2">
-          <div class="pt-h">Limit of litmus</div>
-          <div class="pt-b">Litmus only tells you <b>acid vs alkali</b> — it cannot tell <b>pH 1</b> from <b>pH 5</b>, and red litmus stays red in neutral water too!</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Limit of litmus</b>: Litmus only tells you <b>acid vs alkali</b> — it cannot tell <b>pH 1</b> from <b>pH 5</b>, and red litmus stays red in neutral water too!</div>
         </div>
       </div>
     </div>
@@ -412,8 +403,7 @@
           </tbody>
         </table>
         <div class="pt-item" style="--pc:#005e22" data-s="2">
-          <div class="pt-h">Why single indicators win at end-points</div>
-          <div class="pt-b">Each gives <b>one sharp colour flip</b> at the end-point, whereas universal indicator blurs gradually through many colours.</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Why single indicators win at end-points</b>: Each gives <b>one sharp colour flip</b> at the end-point, whereas universal indicator blurs gradually through many colours.</div>
         </div>
       </div>
     </div>
@@ -452,16 +442,13 @@
       </div>
       <div class="pt-stack" style="flex:.94;gap:26px">
         <div class="pt-item" style="--pc:#005e22">
-          <div class="pt-h">Full-spectrum mixture of dyes</div>
-          <div class="pt-b"><b>Universal indicator</b> (solution or paper) changes through a rainbow of colours to measure the <b>approximate pH</b> of an aqueous solution.</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Full-spectrum mixture of dyes</b>: <b>Universal indicator</b> (solution or paper) changes through a rainbow of colours to measure the <b>approximate pH</b> of an aqueous solution.</div>
         </div>
         <div class="pt-item" style="--pc:#1565c0" data-s="1">
-          <div class="pt-h">Advantage over litmus</div>
-          <div class="pt-b">Tells you <b>how strongly</b> acidic or alkaline a solution is — and identifies <b>neutral (green, pH 7)</b> directly.</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Advantage over litmus</b>: Tells you <b>how strongly</b> acidic or alkaline a solution is — and identifies <b>neutral (green, pH 7)</b> directly.</div>
         </div>
         <div class="pt-item" style="--pc:#c8001e" data-s="2">
-          <div class="pt-h">Why only approximate?</div>
-          <div class="pt-b">Wide-range colours blend gradually by eye (and muddy/coloured samples must be <b>filtered</b> first; use a <b>pH probe</b> for decimals).</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Why only approximate?</b> Wide-range colours blend gradually by eye (and muddy/coloured samples must be <b>filtered</b> first; use a <b>pH probe</b> for decimals).</div>
         </div>
       </div>
     </div>
@@ -545,16 +532,13 @@
       </div>
       <div class="pt-stack" style="flex:.92;gap:24px">
         <div class="pt-item" style="--pc:#c8001e">
-          <div class="pt-h">Acids release <span class="nt">H<sup>+</sup>(aq)</span></div>
-          <div class="pt-b">Acids in aqueous solution are a source of <b>hydrogen ions (H<sup>+</sup>)</b> — e.g. <b>HCl</b>, <b>HNO<sub>3</sub></b>, <b>H<sub>2</sub>SO<sub>4</sub></b>.</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Acids release <span class="nt">H<sup>+</sup>(aq)</span></b>: Acids in aqueous solution are a source of <b>hydrogen ions (H<sup>+</sup>)</b> — e.g. <b>HCl</b>, <b>HNO<sub>3</sub></b>, <b>H<sub>2</sub>SO<sub>4</sub></b>.</div>
         </div>
         <div class="pt-item" style="--pc:#0369a1" data-s="1">
-          <div class="pt-h">Alkalis release <span class="nt">OH<sup>−</sup>(aq)</span></div>
-          <div class="pt-b">Alkalis in aqueous solution are a source of <b>hydroxide ions (OH<sup>−</sup>)</b> — e.g. <b>NaOH</b>, <b>KOH</b>, <b>NH<sub>3</sub>(aq)</b>.</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Alkalis release <span class="nt">OH<sup>−</sup>(aq)</span></b>: Alkalis in aqueous solution are a source of <b>hydroxide ions (OH<sup>−</sup>)</b> — e.g. <b>NaOH</b>, <b>KOH</b>, <b>NH<sub>3</sub>(aq)</b>.</div>
         </div>
         <div class="pt-item" style="--pc:#005e22" data-s="2">
-          <div class="pt-h">Never forget the charges!</div>
-          <div class="pt-b">Examiners reject bare <b>H</b> or <b>OH</b> — always write the ion charges <b>H<sup>+</sup></b> and <b>OH<sup>−</sup></b>, and remember water (<b>aq</b>) is essential.</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Never forget the charges!</b> Examiners reject bare <b>H</b> or <b>OH</b> — always write the ion charges <b>H<sup>+</sup></b> and <b>OH<sup>−</sup></b>, and remember water (<b>aq</b>) is essential.</div>
         </div>
       </div>
     </div>
@@ -661,16 +645,13 @@
       </div>
       <div class="pt-stack" style="flex:.94;gap:24px">
         <div class="pt-item" style="--pc:#c8001e">
-          <div class="pt-h">Start (0 <span class="nt">cm<sup>3</sup></span>): excess <span class="nt">H<sup>+</sup></span></div>
-          <div class="pt-b">Dilute <b>HCl(aq)</b> starts around <b>pH 1</b> (universal indicator = <b>red</b>). Adding <b>NaOH</b> uses up <b>H<sup>+</sup></b> so pH rises.</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Start (0 <span class="nt">cm<sup>3</sup></span>): excess <span class="nt">H<sup>+</sup></span></b> — Dilute <b>HCl(aq)</b> starts around <b>pH 1</b> (universal indicator = <b>red</b>). Adding <b>NaOH</b> uses up <b>H<sup>+</sup></b> so pH rises.</div>
         </div>
         <div class="pt-item" style="--pc:#005e22" data-s="1">
-          <div class="pt-h">End-point (25 <span class="nt">cm<sup>3</sup></span>): exact <span class="nt">pH</span> 7</div>
-          <div class="pt-b">All <b>H<sup>+</sup></b> and <b>OH<sup>−</sup></b> have formed <b>H<sub>2</sub>O</b> — steep jump through <b>pH 7</b> (universal indicator = <b>green</b>).</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">End-point (25 <span class="nt">cm<sup>3</sup></span>): exact <span class="nt">pH</span> 7</b> — All <b>H<sup>+</sup></b> and <b>OH<sup>−</sup></b> have formed <b>H<sub>2</sub>O</b> — steep jump through <b>pH 7</b> (universal indicator = <b>green</b>).</div>
         </div>
         <div class="pt-item" style="--pc:#5b21b6" data-s="2">
-          <div class="pt-h">Overshoot (&gt; 25 <span class="nt">cm<sup>3</sup></span>): excess <span class="nt">OH<sup>−</sup></span></div>
-          <div class="pt-b">Extra <b>NaOH</b> adds unreacted <b>OH<sup>−</sup></b> ions, shooting pH up to <b>12–13</b> (<b>purple</b>) — why farmers lime acidic soil carefully with <b>Ca(OH)<sub>2</sub></b>!</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Overshoot (&gt; 25 <span class="nt">cm<sup>3</sup></span>): excess <span class="nt">OH<sup>−</sup></span></b> — Extra <b>NaOH</b> adds unreacted <b>OH<sup>−</sup></b> ions, shooting pH up to <b>12–13</b> (<b>purple</b>) — why farmers lime acidic soil carefully with <b>Ca(OH)<sub>2</sub></b>!</div>
         </div>
       </div>
     </div>
@@ -752,16 +733,13 @@
       </div>
       <div class="pt-stack" style="flex:1.12;gap:24px">
         <div class="pt-item" style="--pc:#8e24aa">
-          <div class="pt-h">1. Volumetric pipette + single indicator</div>
-          <div class="pt-b">Measure <b>25.0 cm<sup>3</sup></b> of alkali into a <b>conical flask</b> on a <b>white tile</b> with a <b>pipette</b>, and add phenolphthalein or methyl orange (never universal indicator!).</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">1. Volumetric pipette + single indicator</b>: Measure <b>25.0 cm<sup>3</sup></b> of alkali into a <b>conical flask</b> on a <b>white tile</b> with a <b>pipette</b>, and add phenolphthalein or methyl orange (never universal indicator!).</div>
         </div>
         <div class="pt-item" style="--pc:#1565c0" data-s="1">
-          <div class="pt-h">2. Rough titre, then drop-by-drop</div>
-          <div class="pt-b">Add acid from the <b>burette</b> (read bottom of meniscus at eye level), swirling the flask and going <b>drop-by-drop</b> near the sharp colour flip.</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">2. Rough titre, then drop-by-drop</b>: Add acid from the <b>burette</b> (read bottom of meniscus at eye level), swirling the flask and going <b>drop-by-drop</b> near the sharp colour flip.</div>
         </div>
         <div class="pt-item" style="--pc:#005e22" data-s="2">
-          <div class="pt-h">3. Concordant titres (within 0.20 <span class="nt">cm<sup>3</sup></span>)</div>
-          <div class="pt-b">Repeat until titres are <b>concordant</b> (within <b>0.20 cm<sup>3</sup></b>) and calculate the <b>mean titre</b> using only the concordant results.</div>
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">3. Concordant titres (within 0.20 <span class="nt">cm<sup>3</sup></span>)</b>: Repeat until titres are <b>concordant</b> (within <b>0.20 cm<sup>3</sup></b>) and calculate the <b>mean titre</b> using only the concordant results.</div>
         </div>
       </div>
     </div>
@@ -772,7 +750,7 @@
     <h2>Practise: acids &amp; <span class="em">alkalis</span></h2>
     <div style="margin:auto 0;display:flex;flex-direction:column;gap:28px">
       <div class="pt-item" style="--pc:#005e22">
-        <div class="pt-h">Core checklist (<span class="nt">2.28–2.32</span>)</div>
+        <div class="pt-h">Core checklist</div>
         <div class="pt-b">Classify all five <b>pH 0–14</b> bands, state indicator colours in acid vs alkali, identify <b>H<sup>+</sup>(aq)</b> and <b>OH<sup>−</sup>(aq)</b>, and write <b>H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)</b>.</div>
       </div>
       <a class="linkcard" href="/printables/worksheets/chemistry/2e_acids_alkalis_titrations.html" target="_blank" rel="noopener">
