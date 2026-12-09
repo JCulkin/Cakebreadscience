@@ -332,8 +332,8 @@ const EXP_BIOME_META = {
   oil:         { name: 'Cracking Oil-Fields', col: '#838b96', note: 'Ring 2 Bio/Chem · Fractional Espresso Café, Cracking Tower & hydrocarbon basins' },
   reef:        { name: 'The Alkali Flats', col: '#74d4f5', note: 'Ring 2 Chemistry (Soft Gate 5) · Fizzing salt-bay & Halide Bullies' },
   echo:        { name: 'The Echo Canyons', col: '#df944d', note: 'Ring 3 Physics (Gate 7) · Terracotta mesas, Acoustic Stone Arch & Whispering Amphitheatre' },
-  mtn:         { name: 'Impassable Mountains', col: '#b8b0a2', note: 'Snow-capped peaks & rocky foothills — use passes & pathway dungeons' },
-  cliff:       { name: 'Steep Cliff Wall', col: '#a86b4c', note: 'Requires Sentient Pogo Stick (F = kx cliff leap) to traverse' },
+  mtn:         { name: 'Impassable Mountains (Blocked)', col: '#636e7c', note: 'COMPLETELY BLOCKED — cannot walk or hop over; use passes & pathway dungeons' },
+  cliff:       { name: 'Steep Cliff Wall (Pogo Only)', col: '#8f4a2e', note: 'BLOCKED without Sentient Pogo Stick (F = kx cliff leap)' },
   bog:         { name: 'Sticky Bog', col: '#6a9685', note: 'Costs 2 moves to cross unless riding Wheelie Bin with Ambitions' },
   bridge:      { name: 'Wooden Bridge', col: '#b45309', note: 'Crosses rivers & Great Inland Lake (0 moves on Swivel Chair)' },
   gate_path:   { name: 'Ancient Gate Causeway', col: '#6366f1', note: 'Eastern exit from Cakeland (18,7) across the Great Inland Lake' },
@@ -1026,7 +1026,14 @@ function render() {
         const liveName = (b === 'heart' && ch && BL.LAND[ch]) ? `Live Cakeland · ${BL.LAND[ch].name}` : null;
         const m = EXP_BIOME_META[b] || { name: b, note: '' };
         const g = BL_EXP.zoneGateFor ? BL_EXP.zoneGateFor(c, r) : null;
-        info.innerHTML = `<b>Hex (${c},${r})</b> · Biome: <b>${esc(liveName || m.name)}</b> — ${esc(m.note)}${g ? ` · <span class="tag" style="color:#dc2626">Gated by ${esc(g.id)} (${esc(g.name)})</span>` : ''}`;
+        const walkTag = b === 'mtn'
+          ? '<span class="tag" style="color:#dc2626">⛔ COMPLETELY BLOCKED</span>'
+          : b === 'cliff'
+            ? '<span class="tag" style="color:#b45309">🦘 BLOCKED (Pogo Stick Only)</span>'
+            : ['sea', 'lake', 'river'].includes(b)
+              ? '<span class="tag" style="color:#0284c7">💧 WATER (Bridge / Space Hopper)</span>'
+              : '<span class="tag" style="color:#15803d">✓ Walkable</span>';
+        info.innerHTML = `<b>Hex (${c},${r})</b> ${walkTag} · Biome: <b>${esc(liveName || m.name)}</b> — ${esc(m.note)}${g ? ` · <span class="tag" style="color:#dc2626">Gated by ${esc(g.id)} (${esc(g.name)})</span>` : ''}`;
       });
       svg.querySelectorAll('[data-livek]').forEach(el => el.onclick = () => {
         if (cDrag) return;

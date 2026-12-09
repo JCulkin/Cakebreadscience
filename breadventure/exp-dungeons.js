@@ -185,6 +185,14 @@ const BL_DUN = (() => {
         { lbl: 'Shout back "Distance = speed × time ÷ 2!"', out: 'The echo murmurs "Acceptable. Full marks." and rattles 10 coins down the ledge!', coins: 10 },
         { lbl: 'Whisper a terrible pun instead', out: 'The canyon groans for 4 full seconds, shaking loose a shiny pebble (+8 coins!).', coins: 8 }
       ]
+    },
+    mendel: {
+      title: 'Skipper Mendel\'s Pea-Pod Sloop',
+      text: 'Moored at the end of the Osmosis Fjord jetty, Skipper Mendel leans over a barrel of wrinkled and smooth green peas. "Ahoy! Cross two heterozygous Tt tall sea-peas for me — what ratio of tall to dwarf seedlings do I pack for the voyage?"',
+      opts: [
+        { lbl: 'Answer "3 Tall : 1 Dwarf (TT, Tt, Tt, tt)"', out: 'Skipper Mendel beams! "Spot-on B5b Punnett square!" He tosses you a pouch of 15 coins & +1 Bonus Move!', coins: 15, moves: 1 },
+        { lbl: 'Help him sort the recessive tt dwarf pods into sacks', out: 'Tidy genetics work! Mendel hands you 12 coins and a warm mug of pea-soup (+4 HP!).', coins: 12, hp: 4 }
+      ]
     }
   };
 
