@@ -93,11 +93,11 @@ const PLACES = {
   '7,1': { type: 'cage', name: 'The Professor\'s Cage', icon: 'prof', text: 'The Professor is locked in here, looking cross and slightly crumbly. The lock needs all three key pieces — win them from the Spore Lord, the Stone Golem and the Acid Hydra.' },
   /* chapter 2: wake up once the Professor is free */
   '3,10': { type: 'boss', ch: 2, science: 'b', name: 'The Superbug', icon: 'superbug', max: 1000, power: 6, tier: 'Tough',
-    text: 'A bacterium that has survived every antibiotic thrown at it, so now it is enormous and very smug. Lives in the Petri Swamp. Natural selection made it; you lot will unmake it.', item: 'grass', loot: ['Touch-Grass Boots (Rare)', 'Electrolyte Slushie', '+50 coins each'] },
+    text: 'A bacterium that has survived every antibiotic thrown at it, so now it is enormous and very smug. Lives in the Petri Swamp. Natural selection made it; you lot will unmake it.', item: 'grass', brew: 'slushie', loot: ['Touch-Grass Boots (Rare)', 'Electrolyte Slushie', '+50 coins each'] },
   '16,4': { type: 'boss', ch: 2, science: 'c', name: 'The Rust Wyrm', icon: 'rustwyrm', max: 1000, power: 7, tier: 'Tough',
-    text: 'A great iron serpent in Scrap Heap Hills, slowly oxidising. Every rainy night it gets a bit flakier and a lot angrier.', item: 'chainmail', loot: ['Chainmail of Covalent Bonds (Rare)', 'Fizzy Courage', '+50 coins each'] },
+    text: 'A great iron serpent in Scrap Heap Hills, slowly oxidising. Every rainy night it gets a bit flakier and a lot angrier.', item: 'chainmail', brew: 'fizz', loot: ['Chainmail of Covalent Bonds (Rare)', 'Fizzy Courage', '+50 coins each'] },
   '17,6': { type: 'boss', ch: 2, science: 'p', name: 'The Half-Life Horror', icon: 'halflife', max: 1200, power: 8, tier: 'Very tough',
-    text: 'Something leaked out of the old reactor. Half of it has already decayed. The other half is very much still here.', item: 'kilt', loot: ['Kilt of Kinetic Energy (Rare)', 'Bottled Aura', '+50 coins each'] },
+    text: 'Something leaked out of the old reactor. Half of it has already decayed. The other half is very much still here.', item: 'kilt', brew: 'aura', loot: ['Kilt of Kinetic Energy (Rare)', 'Bottled Aura', '+50 coins each'] },
   '16,7': { type: 'dungeon', ch: 2, science: 'p', name: 'The Old Reactor', icon: 'reactor', subs: ['P7b', 'P7c'], rooms: ['the control room', 'the turbine hall', 'the reactor core'], text: 'A broken-down nuclear power station, cracked and humming. Three floors of radioactivity questions (wear a very sensible lead suit).' },
   '2,5': { type: 'dungeon', science: 'b', name: 'The Petri Dish Pit', icon: 'petri', subs: ['B1b', 'B2b', 'B2c', 'B5a', 'B5c'], rooms: ['the agar slopes', 'the colony caves', 'the incubator'], text: 'Three floors deep and faintly warm. Every floor is a room of questions on cells, microbes and enzymes.' },
   '12,6': { type: 'dungeon', science: 'p', name: 'Black Hole Basement', icon: 'blackhole', subs: ['P8b', 'P8c', 'P1c'], rooms: ['the orbit stairs', 'the red giant gallery', 'the event horizon'], text: 'Things go in. Some come out. Three floors of questions on gravity, orbits and stars.' },
@@ -177,10 +177,27 @@ const visibleOf = (st, sight = SIGHT) => { const v = new Set(), seen = (st.visit
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (seen.some(p => dist(p, [c, r]) <= sight) || lifted.some(p => dist(p, [c, r]) <= 4)) v.add(key(c, r));
   return v; };
 
-/* ===================== dates ===================== */
+/* ===================== dates (server-calibrated via CBSNet; ?today= gated to localhost/sim/admin) ===================== */
 const dstr = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const TODAY = (() => { const m = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search); return m ? m[1] : dstr(new Date()); })();
+const todayNow = () => (window.CBSNet && typeof CBSNet.today === 'function') ? CBSNet.today() : dstr(new Date());
 const dayNum = s => Math.round(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5);
+/* Strict whitelist sanitizer for overnight report lines so untrusted RTDB strings can never inject scripts/HTML */
+function safeReportLine(s) {
+  const e = String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  return e
+    .replace(/&lt;p class=&quot;(good|bad|lt|new)&quot;&gt;/g, '<p class="$1">')
+    .replace(/&lt;p&gt;/g, '<p>')
+    .replace(/&lt;\/p&gt;/g, '</p>')
+    .replace(/&lt;b&gt;/g, '<b>')
+    .replace(/&lt;\/b&gt;/g, '</b>')
+    .replace(/&lt;i&gt;/g, '<i>')
+    .replace(/&lt;\/i&gt;/g, '</i>')
+    .replace(/&lt;br&gt;/g, '<br>');
+}
+function safeReport(rep) {
+  const list = Array.isArray(rep) ? rep : (rep ? [String(rep)] : []);
+  return list.map(safeReportLine);
+}
 const BOSS_MAX = {}; Object.entries(PLACES).forEach(([k, P]) => { if (P.type === 'boss') BOSS_MAX[k] = P.max; });
 /* 17 Nov balance pass: bosses already hurt in the live world keep the same share of damage under their new maximum */
 const OLD_MAX = { '2,2': 900, '11,2': 1000, '4,7': 820, '3,10': 1000, '16,4': 950, '17,6': 1100, '18,21': 1300 };
@@ -190,11 +207,11 @@ function bossNow(w) {
   Object.keys(b).forEach(k => { if (BOSS_MAX[k] != null) b[k] = Math.min(b[k], BOSS_MAX[k]); });
   return b;
 }
-const newWorld = () => ({ started: TODAY, day: TODAY, chapter: 1, boss: Object.assign({}, BOSS_MAX), hit: {}, log: [], bal: 1 });
+const newWorld = () => { const t = todayNow(); return { started: t, day: t, dayNum: dayNum(t), chapter: 1, boss: Object.assign({}, BOSS_MAX), hit: {}, log: [], bal: 1 }; };
 /* bonus = extra moves given by the teacher (admin console): no cap, kept until used, spent after the normal moves */
 const movesOf = st => ((st && st.moves) || 0) + ((st && st.bonus) || 0);
-const newState = hp => ({ at: HOME, health: hp, mana: 0, moves: FIRST_MOVES, visited: [HOME], lifted: [], shield: false, dens: {}, brews: {},
-  report: null, reportDay: null, pending: null, joined: TODAY });
+const newState = hp => { const t = todayNow(); return ({ at: HOME, health: hp, mana: 0, moves: FIRST_MOVES, visited: [HOME], lifted: [], shield: false, dens: {}, brews: {},
+  report: null, reportDay: null, pending: null, joined: t, rev: 1 }); };
 
 /* ---------- boss stories (16 Nov): a few lines each, used in the morning report and the map panel.
    meet = the first time you fight it, taunt = when it is hit, low = when it drops under a third, fall = its defeat.
@@ -367,14 +384,15 @@ function resolve(w0, pubs, st0, today) {
     const ev1 = eventOf(today); if (ev1.id !== EV || dayNum(today) % 7 === 4) lines[u].push(`<p class="lt">This week is <b>${ev1.name}</b>: ${ev1.text}</p>`);
     lines[u].push(`<p>A new day: you have <b>${movesOf(st)}</b> move${movesOf(st) === 1 ? '' : 's'}${manaUp > 0 && (P_(u).lvl || 1) >= 2 ? ` · +${manaUp} mana` : ''}.</p>`);
     st.report = lines[u]; st.reportDay = today; st.big = !!(fought[u] || rescued || lines[u].some(l => /defeated!/.test(l)));   // big = worth a pop-up
+    st.rev = (st.rev || 0) + 1;
   });
-  w.day = today; delete w.lock;
+  w.day = today; w.dayNum = dayNum(today); delete w.lock;
   w.lastNight = { day: today, players: ids.length, moved: Object.keys(fought).length };
   return { world: w, states: S, rescued };
 }
 
 /* ===================== reading and writing the shared world ===================== */
-let db = null, uid = null, world = null, pubs = {}, states = {};
+let db = null, uid = null, world = null, pubs = {}, states = {}, myRev = null;
 const ref = p => db.ref('bland' + (p ? '/' + p : ''));
 const within = (p, ms = 12000) => new Promise((ok, no) => {
   const t = setTimeout(() => no(new Error('timeout')), ms);
@@ -405,10 +423,11 @@ async function rtTx(path, fn, ms = 12000) {
   const r = await within(db.ref(path).transaction(fn), ms);
   return { committed: !!(r && r.committed), value: r && r.snapshot ? r.snapshot.val() : null };
 }
-function init(rtdb, user) { db = rtdb; uid = user ? user.uid : null; }
+function init(rtdb, user) { db = rtdb; const nextUid = user ? user.uid : null; if (nextUid !== uid) myRev = null; uid = nextUid; }
 async function load() {
   const v = (await rtGet('bland', 15000).catch(e => { throw stepErr('Load shared world (bland)', e); })) || {};
   world = v.world ? Object.assign(newWorld(), v.world) : null; pubs = v.pub || {}; states = v.state || {};
+  if (uid && states[uid] && states[uid].at) myRev = states[uid].rev || 0;
   return { world, pubs, states };
 }
 /* first player ever creates the world; a new player gets a state in the Cakelab */
@@ -418,9 +437,15 @@ async function join(profile) {
     world = Object.assign(newWorld(), r.value || {});
   }
   if (!states[uid] || !states[uid].at) {
-    const st = Object.assign(newState(profile.hp), states[uid] || {});
-    await rtSet('bland/state/' + uid, st, 12000).catch(e => { throw stepErr('Create player state (bland/state)', e); });   // (may already hold extra moves from the teacher)
+    const r = await rtTx('bland/state/' + uid, cur => {
+      if (cur && cur.at) return cur;
+      return Object.assign(newState(profile.hp), cur || {}, { rev: ((cur && cur.rev) || 0) + 1 });
+    }, 12000).catch(e => { throw stepErr('Create player state (bland/state)', e); });   // (may already hold extra moves from the teacher)
+    const st = r.value || Object.assign(newState(profile.hp), states[uid] || {});
     states[uid] = st;
+    myRev = st.rev || 1;
+  } else {
+    myRev = states[uid].rev || 0;
   }
   await publish(profile).catch(e => { throw stepErr('Publish adventurer profile (bland/pub)', e); });
 }
@@ -435,7 +460,7 @@ const savePlan = steps => publish({}, steps);
 /* teamwork (16 Nov): give a brew to, or patch up, another player (their state is writable by any signed-in player) */
 async function aid(to, what, from) {
   if (what.brew) await rtTx(`bland/state/${to}/brews/${what.brew}`, n => (n || 0) + 1, 10000).catch(e => { throw stepErr('Send brew (bland/state)', e); });
-  if (what.heal) await rtTx(`bland/state/${to}/health`, h => Math.min((pubs[to] || {}).hp || 15, (h || 0) + what.heal), 10000).catch(e => { throw stepErr('Patch up player (bland/state)', e); });
+  if (what.heal) await rtTx(`bland/state/${to}/health`, h => Math.max(h || 0, Math.min((pubs[to] || {}).hp || 15, (h || 0) + what.heal)), 10000).catch(e => { throw stepErr('Patch up player (bland/state)', e); });
   await rtTx(`bland/state/${to}/inbox`, a => (Array.isArray(a) ? a : []).concat(what.brew ? `${from} gave you ${BREWS[what.brew].name}.` : `${from} patched you up: +${what.heal} Health.`).slice(-5), 10000).catch(() => {});
   if (states[to]) { if (what.brew) { states[to].brews = states[to].brews || {}; states[to].brews[what.brew] = (states[to].brews[what.brew] || 0) + 1; } }
 }
@@ -450,39 +475,150 @@ const logFind = f => rtTx('bland/world/finds', a => (Array.isArray(a) ? a : []).
 /* admin: drop chests on the surface now (or one cursed chest in the Underworld) */
 async function dropChests(n, kind) {
   await load(); if (!world) return [];
+  const tNow = todayNow();
   const w = { chests: Object.assign({}, world.chests || {}), chapter: world.chapter, boss: world.boss };
-  const made = spawnChests(w, states, TODAY, Math.random, n, kind), upd = {};
+  const made = spawnChests(w, states, tNow, Math.random, n, kind), upd = {};
   made.forEach(k => { upd['world/chests/' + k] = w.chests[k]; }); if (made.length) await rtUpdate('bland', upd, 12000);
   world.chests = w.chests; return made;
 }
-async function saveMine(fields) {
-  await rtUpdate('bland/state/' + uid, fields, 12000).catch(e => { throw stepErr('Save map state (bland/state)', e); });
-  if (states[uid]) Object.assign(states[uid], fields);
+/* Atomic claim-and-clear of overnight boss rewards so multiple tabs/devices can never double-collect */
+async function takePending() {
+  let took = null;
+  const r = await rtTx(`bland/state/${uid}/pending`, cur => { took = cur; return cur ? null : undefined; }, 10000).catch(e => { throw stepErr('Claim overnight rewards (bland/state/pending)', e); });
+  if (r.committed && took) { if (states[uid]) states[uid].pending = null; return took; }
+  return null;
+}
+async function restorePending(p) {
+  if (!p) return;
+  await rtTx(`bland/state/${uid}/pending`, cur => cur || p, 8000).catch(() => {});
+  if (states[uid] && !states[uid].pending) states[uid].pending = p;
+}
+/* Atomic application of revision Health/mana/+1 move into RTDB so two tabs/devices never credit the daily move twice */
+async function applyRevision({ hp = 0, mana = 0, move = 0, day, cap = 5, maxHp = 15, maxMana = 10 } = {}) {
+  let applied = false;
+  const r = await rtTx('bland/state/' + uid, cur => {
+    if (!cur || !cur.at) return undefined;
+    applied = true;
+    const next = Object.assign({}, cur);
+    const curMoves = next.moves || 0;
+    if (move > 0 && day && next.revDay !== day) {
+      next.moves = Math.max(curMoves, Math.min(cap, curMoves + move));
+      next.revDay = day;
+    }
+    if (hp > 0) next.health = Math.min(maxHp, (next.health ?? maxHp) + hp);
+    if (mana > 0) next.mana = Math.min(maxMana, (next.mana || 0) + mana);
+    next.rev = (next.rev || 0) + 1;
+    return next;
+  }, 12000).catch(e => { throw stepErr('Apply revision bonus (bland/state)', e); });
+  if (r.committed && applied && r.value) {
+    states[uid] = r.value;
+    myRev = r.value.rev || 0;
+  }
+  return r.committed && applied ? r.value : null;
+}
+/* Optimistic-concurrency (rev) state save: rejects stale tabs/windows instead of clobbering newer moves,
+   while preserving concurrent teammate aid() heals/gifts and teacher bonus grants. */
+async function saveMine(fields, opts = {}) {
+  if (opts.raw) {
+    await rtUpdate('bland/state/' + uid, fields, 12000).catch(e => { throw stepErr('Save map state (bland/state)', e); });
+    if (states[uid]) Object.assign(states[uid], fields);
+    return states[uid];
+  }
+  let conflict = false, insufficient = false, missing = false;
+  const r = await rtTx('bland/state/' + uid, cur => {
+    conflict = false; insufficient = false; missing = false;
+    if (!cur || !cur.at) { missing = true; return undefined; }
+    const curRev = cur.rev || 0;
+    if (myRev !== null && curRev !== myRev) { conflict = true; return undefined; }
+    const next = Object.assign({}, cur);
+    Object.entries(fields || {}).forEach(([k, v]) => {
+      if (k === 'bonus' && typeof opts.bonusSpent === 'number') return;
+      if (k === 'brews' && opts.brewDelta) return;
+      if (k === 'health' && typeof opts.healthDelta === 'number') return;
+      if (v === null || v === undefined) delete next[k];
+      else next[k] = v;
+    });
+    if (typeof opts.bonusSpent === 'number') {
+      const nb = Math.max(0, (cur.bonus || 0) - opts.bonusSpent);
+      if (nb > 0) next.bonus = nb; else delete next.bonus;
+    }
+    if (typeof opts.healthDelta === 'number') {
+      const baseH = cur.health != null ? cur.health : (fields.health != null ? fields.health : 15);
+      const minH = opts.healthFloor != null ? opts.healthFloor : 0;
+      const maxH = opts.healthCap != null ? opts.healthCap : 999;
+      next.health = opts.healthSet != null ? opts.healthSet : Math.max(minH, Math.min(maxH, baseH + opts.healthDelta));
+    }
+    if (opts.brewDelta) {
+      const nb = Object.assign({}, cur.brews || {});
+      for (const [b, d] of Object.entries(opts.brewDelta)) {
+        const after = (nb[b] || 0) + d;
+        if (d < 0 && after < 0) { insufficient = true; return undefined; }
+        if (after > 0) nb[b] = after; else delete nb[b];
+      }
+      if (Object.keys(nb).length) next.brews = nb; else delete next.brews;
+    }
+    next.rev = curRev + 1;
+    return next;
+  }, 12000).catch(e => { throw stepErr('Save map state (bland/state)', e); });
+  if (conflict) {
+    const err = new Error('Your adventurer moved in another window or device.');
+    err.stale = true;
+    throw err;
+  }
+  if (insufficient) {
+    const err = new Error('Brew count changed in another window.');
+    err.stale = true;
+    throw err;
+  }
+  if (missing || !r.committed || !r.value) {
+    const err = new Error('Player state changed remotely.');
+    err.stale = true;
+    throw err;
+  }
+  states[uid] = r.value;
+  myRev = r.value.rev || 0;
+  return r.value;
+}
+function isAdminOrLocal() {
+  if (window.CBSNet && typeof CBSNet.allowDateOverride === 'function') return CBSNet.allowDateOverride();
+  return false;
 }
 /* the night: run if the world's day is before today. A transaction on the lock stops two visitors running it at once. */
 async function runNightIfDue(force) {
-  if (!world || (!force && world.day >= TODAY)) return null;
-  const lock = await rtTx('bland/world/lock', cur => (cur && cur.day === TODAY && Date.now() - cur.at < 120000) ? undefined : { day: TODAY, by: uid, at: Date.now() }, 12000).catch(e => { throw stepErr('Night lock (bland/world/lock)', e); });
+  if (force && !isAdminOrLocal()) force = false;
+  if (!world) return null;
+  /* Ensure server clock is calibrated before allowing a client browser to advance the shared world's day */
+  if (!force && !isAdminOrLocal() && window.CBSNet && CBSNet.USE_PROXY && !CBSNet.clockCalibrated && typeof fetch === 'function') {
+    try { await within(fetch('/favicon.png', { method: 'HEAD', cache: 'no-store' }), 3500); } catch (e) {}
+  }
+  const tNow = todayNow();
+  if (!force && world.day >= tNow) return null;
+  const tNum = dayNum(tNow);
+  const nowRef = () => (window.CBSNet && CBSNet.now ? CBSNet.now() : Date.now());
+  const lock = await rtTx('bland/world/lock', cur => (cur && cur.day === tNow && nowRef() - cur.at < 120000) ? undefined : { day: tNow, dayNum: tNum, by: uid, at: { '.sv': 'timestamp' } }, 12000).catch(e => { throw stepErr('Night lock (bland/world/lock)', e); });
   if (!lock.committed) return null;
   await load();
-  if (!force && world.day >= TODAY) return null;
-  if (force && world.day >= TODAY) world.day = dstr(new Date(Date.parse(TODAY + 'T12:00:00') - 864e5));   // admin: replay tonight
-  const res = resolve(world, pubs, states, TODAY);
+  const tNow2 = todayNow();
+  if (!force && world.day >= tNow2) return null;
+  if (force && world.day >= tNow2) world.day = dstr(new Date(Date.parse(tNow2 + 'T12:00:00') - 864e5));   // admin: replay tonight
+  const res = resolve(world, pubs, states, tNow2);
   const upd = {}, c0 = world.chests || {}, c1 = res.world.chests || {};
   Object.keys(res.world).forEach(f => { if (f !== 'chests' && f !== 'finds') upd['world/' + f] = res.world[f]; });
   Object.keys(world).forEach(f => { if (!(f in res.world)) upd['world/' + f] = null; });   // e.g. the lock
   Object.keys(c0).forEach(k => { if (!c1[k]) upd['world/chests/' + k] = null; });
   Object.keys(c1).forEach(k => { if (!c0[k]) upd['world/chests/' + k] = c1[k]; });
-  const NIGHT_FIELDS = ['at', 'health', 'mana', 'moves', 'bonus', 'camp', 'report', 'reportDay', 'big', 'pending', 'shield', 'aura', 'fizz', 'calm', 'brews', 'bFought', 'bBeat'];
+  const NIGHT_FIELDS = ['at', 'health', 'mana', 'moves', 'bonus', 'camp', 'report', 'reportDay', 'big', 'pending', 'shield', 'aura', 'fizz', 'calm', 'brews', 'bFought', 'bBeat', 'rev'];
   Object.entries(res.states).forEach(([u, st]) => { if (!st || !st.at) return; NIGHT_FIELDS.forEach(f => { upd[`state/${u}/${f}`] = st[f] === undefined ? null : st[f]; }); });
   await rtUpdate('bland', upd, 15000).catch(e => { throw stepErr('Save overnight update (bland)', e); });
   world = res.world; states = res.states;
+  if (uid && states[uid] && states[uid].at) myRev = states[uid].rev || 0;
   return res;
 }
 const me = () => states[uid];
 
 return { SURF_ROWS, UNDER0, MINE, LIFT, ROWS_TXT, COLS, ROWS, T_AT, WATER, LAND, WATER_NAME, PLACES, DENS, WILD, HEAL, CRUMBS, CH1, HOME, SIGHT, MOVE_BANK,
-  FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, SPELL_INFO, FLOOR_COINS, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf, TODAY, dayNum, dstr, BOSS_MAX,
-  newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, aid, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
-  get world() { return world; }, get pubs() { return pubs; }, get states() { return states; }, get uid() { return uid; } };
+  FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, SPELL_INFO, FLOOR_COINS, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
+  get TODAY() { return todayNow(); }, dayNum, dstr, safeReport, safeReportLine, BOSS_MAX,
+  newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, restorePending, applyRevision, aid, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
+  get world() { return world; }, get pubs() { return pubs; }, get states() { return states; }, get uid() { return uid; }, get myRev() { return myRev; } };
 })();

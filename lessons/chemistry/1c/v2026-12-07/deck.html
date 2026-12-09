@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Chemistry 1c · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="_assets/exam-bank.css">
+<style>
+.ps .nnot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;flex:1;align-content:center}
+.ps .nnot-row{display:flex;align-items:center;justify-content:space-between;gap:24px;border-left:10px solid var(--pc,var(--acc));padding:10px 22px;background:#fff;border-top:2px solid #e5e0d2;border-right:2px solid #e5e0d2;border-bottom:2px solid #e5e0d2;border-radius:0 14px 14px 0}
+.ps .nnot-txt{display:flex;flex-direction:column;gap:6px}
+.ps .nnot-q{font:700 34px/1.2 'Barlow',Arial,sans-serif;color:#111}
+.ps .nnot-sub{font:700 30px/1.2 'Barlow',Arial,sans-serif;color:#1b5e20}
+.ps .nucl-sym{display:inline-flex;align-items:center;gap:4px;font-family:'Barlow',Arial,sans-serif;color:#111;line-height:1}
+.ps .nucl-nums{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:34px;font-weight:900;line-height:1.02}
+.ps .nucl-nums .na{color:#c8001e}
+.ps .nucl-nums .nz{color:#1565c0}
+.ps .nucl-el{font:900 68px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#111}
+.ps .iso-showcase{display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1;min-height:0;align-items:stretch}
+.ps .iso-panel{padding:6px 34px 6px 0;display:flex;flex-direction:column;gap:18px;min-height:0;justify-content:center}
+.ps .iso-panel + .iso-panel{border-left:3px solid #d5cfc0;padding:6px 0 6px 34px}
+.ps .iso-top{display:flex;align-items:center;gap:24px;min-height:0}
+.ps .iso-top img{width:230px;height:210px;object-fit:cover;border-radius:14px;flex:none;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.ps .iso-bars{display:flex;flex-direction:column;gap:16px;flex:1;min-width:0}
+.ps .iso-bar-row{display:flex;flex-direction:column;gap:6px}
+.ps .iso-bar-lbl{display:flex;justify-content:space-between;font:800 32px/1.15 'Barlow',Arial,sans-serif;color:#111}
+.ps .iso-bar-trk{height:24px;background:#e4dfd2;border-radius:999px;overflow:hidden}
+.ps .iso-bar-fill{height:100%;background:var(--pc,var(--acc));border-radius:999px}
+.ps .iso-foot{border-left:8px solid var(--pc,var(--acc));padding:4px 0 4px 18px;font:700 33px/1.24 'Barlow',Arial,sans-serif;color:#111}
+.ps .h2-nucl{display:inline-flex;align-items:center;gap:5px;line-height:1}
+.ps .h2-nums{display:inline-flex;flex-direction:column;align-items:flex-end;font:900 38px/.92 'Barlow Condensed',Arial Narrow,sans-serif}
+.ps .mol-row{display:flex;gap:28px;flex:1;min-height:0;align-items:stretch}
+.ps .mol-group{flex:2.05;background:#fff;border:4px solid #111;border-top:10px solid #005e22;border-radius:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.ps .mol-group-hd{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 24px 12px;border-bottom:3px solid #ece7dc;background:#f7fbf8}
+.ps .mol-group-title{font:900 38px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#005e22;letter-spacing:.3px}
+.ps .mol-group-desc{font:700 30px/1.15 'Barlow',Arial,sans-serif;color:#111}
+.ps .mol-split{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.ps .mol-half{display:flex;flex-direction:column;padding:14px 22px 18px;min-height:0}
+.ps .mol-half + .mol-half{border-left:3px dashed #cbd5e1}
+.ps .p-ico{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:3px solid #111;color:#fff;font:900 28px/1 'Barlow',Arial,sans-serif;vertical-align:middle;margin-right:14px;flex:none}
+.ps .ar-box{background:#fff;border:5px solid #111;border-radius:20px;padding:34px 44px;display:flex;align-items:center;justify-content:center;gap:20px;font:800 44px/1.2 'Barlow',Arial,sans-serif;color:#111;margin:auto 0}
+.ps .ar-frac{display:inline-flex;flex-direction:column;align-items:center;text-align:center}
+.ps .ar-frac > span:first-child{border-bottom:4.5px solid #111;padding:0 18px 10px}
+.ps .ar-frac > span:last-child{padding:10px 18px 0}
+</style>
+</head>
+<body class="subj-chemistry" data-status="checked" data-version="2026-12-07" data-topic="chemistry/1c" data-updated="2026-12-07" data-topic="chemistry/1c" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Chemistry · 1 Principles of chemistry · Class Slides</div>
+  <h1>1c Atomic <span>structure</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Class Slides</h2>
+    <p>1600×900 interactive presentation for the board (spec 1.14–1.17). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <div class="l-acts">
+      <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
+      <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
+      <a class="l-btn" href="index.html">📖 Open Revision Notes</a>
+    </div>
+    <div class="l-meta">Shortcuts while presenting: <b>→ / Space / Click</b> next reveal · <b>Shift+→</b> next slide (all revealed) · <b>G</b> slide overview · <b>B</b> blank screen · <b>F</b> full screen · <b>Esc</b> exit.</div>
+  </div>
+</main>
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="1" data-why="A molecule is two or more atoms chemically bonded together. O₂ has two bonded oxygen atoms (same element), whereas He is a single atom and H₂O is a molecule of a compound."><p>Which of these represents a <b>molecule of an element</b>?</p><ol><li>He</li><li>O<sub>2</sub></li><li>H<sub>2</sub>O</li><li>NaCl</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Neutrons sit in the nucleus with a relative mass of 1 (same as a proton) and are electrically neutral (relative charge = 0)."><p>Which row gives the <b>relative mass</b> and <b>relative charge</b> of a neutron?</p><ol><li>Relative mass = 1, relative charge = +1</li><li>Relative mass = 1/1836, relative charge = −1</li><li>Relative mass = 1, relative charge = 0</li><li>Relative mass = 0, relative charge = 0</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Each proton has a +1 charge and each electron has a −1 charge. Equal numbers of protons and electrons cancel out to give zero overall charge."><p>Why does a neutral atom have <b>no overall electrical charge</b>?</p><ol><li>It has equal numbers of protons (+1) and electrons (−1)</li><li>It has equal numbers of protons and neutrons</li><li>Neutrons cancel out the charge of the protons</li><li>Electrons sit inside the nucleus with the protons</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Atomic number = 19, giving 19 protons and 19 electrons. Neutrons = mass number − atomic number = 39 − 19 = 20."><p>How many protons, neutrons and electrons are in a neutral atom of <sup>39</sup><sub>19</sub>K?</p><ol><li>19 protons, 39 neutrons, 19 electrons</li><li>20 protons, 19 neutrons, 20 electrons</li><li>19 protons, 20 neutrons, 19 electrons</li><li>39 protons, 19 neutrons, 39 electrons</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Isotopes are atoms of the same element, so they always have the same number of protons (atomic number) and different numbers of neutrons (mass number)."><p>What are <b>isotopes</b>?</p><ol><li>Atoms with the same mass number and different numbers of protons</li><li>Atoms of the same element with the same number of protons and different numbers of neutrons</li><li>Atoms of the same element with different numbers of electrons</li><li>Molecules made of two or more different elements</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="Chemical reactions depend on how outer-shell electrons are shared or transferred. Both isotopes have 17 electrons (2.8.7); extra neutrons only change mass."><p>Why do <sup>35</sup><sub>17</sub>Cl and <sup>37</sup><sub>17</sub>Cl undergo the <b>exact same chemical reactions</b>?</p><ol><li>They have the same mass number</li><li>They have the same number of neutrons</li><li>Neutrons control how atoms bond</li><li>They have the same number of electrons and identical electronic configurations</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Aᵣ = [(10 × 20) + (11 × 80)] ÷ 100 = (200 + 880) ÷ 100 = 10.8 (pulled closer to 11 because ¹¹B is 80% abundant)."><p>Natural boron is 20% <sup>10</sup><sub>5</sub>B and 80% <sup>11</sup><sub>5</sub>B. What is its relative atomic mass (<i>A</i><sub>r</sub>)?</p><ol><li>10.2</li><li>10.5</li><li>10.8</li><li>21.0</li></ol></div>
+</div>
+
+<div id="deck-src">
+  <!-- SLIDE 1: TITLE SLIDE -->
+  <section class="ps tslide">
+    <svg class="tbg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 900" role="img" aria-label="Glowing lithium atom model with protons and neutrons in a tiny central nucleus surrounded by orbiting electrons" font-family="Barlow,Arial,sans-serif">
+      <defs>
+        <radialGradient id="tsBg" cx="68%" cy="50%" r="72%">
+          <stop offset="0%" stop-color="#1e293b"/>
+          <stop offset="55%" stop-color="#0f172a"/>
+          <stop offset="100%" stop-color="#060913"/>
+        </radialGradient>
+        <radialGradient id="tsGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff4d5e" stop-opacity=".42"/>
+          <stop offset="45%" stop-color="#38bdf8" stop-opacity=".14"/>
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="tsP" cx="32%" cy="28%" r="70%">
+          <stop offset="0%" stop-color="#ff8a95"/>
+          <stop offset="52%" stop-color="#e11d48"/>
+          <stop offset="100%" stop-color="#7f1d1d"/>
+        </radialGradient>
+        <radialGradient id="tsN" cx="32%" cy="28%" r="70%">
+          <stop offset="0%" stop-color="#fde68a"/>
+          <stop offset="55%" stop-color="#d97706"/>
+          <stop offset="100%" stop-color="#78350f"/>
+        </radialGradient>
+        <radialGradient id="tsE" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#e0f2fe"/>
+          <stop offset="50%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#0369a1"/>
+        </radialGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#tsBg)"/>
+      <!-- Subtle background nuclear tiles -->
+      <g opacity=".13" fill="none" stroke="#94a3b8" stroke-width="2.5">
+        <rect x="86" y="72" width="128" height="148" rx="14"/>
+        <rect x="1408" y="68" width="128" height="148" rx="14"/>
+        <rect x="1396" y="694" width="136" height="148" rx="14"/>
+      </g>
+      <g opacity=".18" fill="#e2e8f0" text-anchor="middle" font-weight="900">
+        <text x="150" y="114" font-size="28">12</text><text x="150" y="168" font-size="56">C</text><text x="150" y="204" font-size="26">6</text>
+        <text x="1472" y="110" font-size="28">7</text><text x="1472" y="164" font-size="56">Li</text><text x="1472" y="200" font-size="26">3</text>
+        <text x="1464" y="736" font-size="28">35.5</text><text x="1464" y="790" font-size="56">Cl</text><text x="1464" y="826" font-size="26">17</text>
+      </g>
+      <!-- Central glow & concentric Bohr shells (2,1 for lithium — no Rutherford ellipses) -->
+      <circle cx="1140" cy="455" r="410" fill="url(#tsGlow)"/>
+      <g transform="translate(1140,455)">
+        <circle r="170" fill="none" stroke="#7dd3fc" stroke-opacity=".55" stroke-width="4" stroke-dasharray="14 10"/>
+        <circle r="315" fill="none" stroke="#38bdf8" stroke-opacity=".42" stroke-width="4"/>
+        <!-- Nucleus cluster (3 protons + 4 neutrons) -->
+        <circle cx="-22" cy="-20" r="30" fill="url(#tsN)" stroke="#111" stroke-width="2.5"/>
+        <circle cx="24" cy="-22" r="30" fill="url(#tsP)" stroke="#111" stroke-width="2.5"/>
+        <text x="24" y="-11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff">+</text>
+        <circle cx="-32" cy="18" r="30" fill="url(#tsP)" stroke="#111" stroke-width="2.5"/>
+        <text x="-32" y="29" text-anchor="middle" font-size="32" font-weight="900" fill="#fff">+</text>
+        <circle cx="28" cy="20" r="30" fill="url(#tsN)" stroke="#111" stroke-width="2.5"/>
+        <circle cx="0" cy="-2" r="31" fill="url(#tsN)" stroke="#111" stroke-width="2.5"/>
+        <circle cx="2" cy="34" r="30" fill="url(#tsP)" stroke="#111" stroke-width="2.5"/>
+        <text x="2" y="45" text-anchor="middle" font-size="32" font-weight="900" fill="#fff">+</text>
+        <circle cx="-2" cy="-38" r="28" fill="url(#tsN)" stroke="#111" stroke-width="2.5"/>
+        <!-- 2 inner-shell electrons + 1 outer-shell electron (Li: 2,1) -->
+        <g>
+          <circle cx="0" cy="-170" r="25" fill="#38bdf8" opacity=".32"/>
+          <circle cx="0" cy="-170" r="15" fill="url(#tsE)" stroke="#fff" stroke-width="2.5"/>
+          <circle cx="0" cy="170" r="25" fill="#38bdf8" opacity=".32"/>
+          <circle cx="0" cy="170" r="15" fill="url(#tsE)" stroke="#fff" stroke-width="2.5"/>
+          <circle cx="273" cy="-157" r="27" fill="#38bdf8" opacity=".35"/>
+          <circle cx="273" cy="-157" r="16" fill="url(#tsE)" stroke="#fff" stroke-width="2.5"/>
+        </g>
+      </g>
+    </svg>
+    <div class="tbox">
+      <div class="tkick">IGCSE Chemistry · Topic 1c</div>
+      <h1>Atomic<br><span class="em">structure</span></h1>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: ATOMS VS MOLECULES (1.14, PPTX SLIDES 4 & 6) -->
+  <section class="ps" data-nomatch>
+    <h2>Atoms vs <span class="em">molecules</span></h2>
+    <div class="mol-row">
+      <!-- Left: Single atoms -->
+      <div class="mol-card" style="--mc:#1565c0;flex:.92;padding:18px 22px">
+        <div class="mol-vis">
+          <svg viewBox="0 0 360 240" style="width:100%;height:100%;max-height:310px" role="img" aria-label="Separate single atoms of helium and neon" font-family="Barlow,Arial,sans-serif">
+            <defs>
+              <radialGradient id="s2He" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#bae6fd"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient>
+              <radialGradient id="s2Au" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#eab308"/><stop offset="100%" stop-color="#854d0e"/></radialGradient>
+            </defs>
+            <circle cx="92" cy="84" r="38" fill="url(#s2He)" stroke="#111" stroke-width="3"/><text x="92" y="94" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">He</text>
+            <circle cx="256" cy="68" r="38" fill="url(#s2He)" stroke="#111" stroke-width="3"/><text x="256" y="78" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">He</text>
+            <circle cx="176" cy="166" r="42" fill="url(#s2Au)" stroke="#111" stroke-width="3"/><text x="176" y="176" text-anchor="middle" font-size="28" font-weight="900" fill="#111">Ne</text>
+          </svg>
+        </div>
+        <div class="mol-meta">
+          <div class="mol-top"><span class="mol-name" style="color:#1565c0;font-size:34px">Single atoms</span></div>
+          <div class="mol-sub" style="font-size:30px;margin-top:6px">Smallest particle of an element — <b>unbonded</b> single spheres.</div>
+        </div>
+      </div>
+
+      <!-- Right: Unified Molecules box splitting into Element molecules | Compound molecules -->
+      <div class="mol-group" data-s="1">
+        <div class="mol-group-hd">
+          <span class="mol-group-title">Molecules</span>
+          <span class="mol-group-desc">Two or more atoms <b>chemically bonded</b> together</span>
+        </div>
+        <div class="mol-split">
+          <!-- Half 1: Element molecules -->
+          <div class="mol-half">
+            <div class="mol-vis">
+              <svg viewBox="0 0 360 220" style="width:100%;height:100%;max-height:260px" role="img" aria-label="Hydrogen molecule H2 and oxygen molecule O2" font-family="Barlow,Arial,sans-serif">
+                <defs>
+                  <radialGradient id="s2H" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/></radialGradient>
+                  <radialGradient id="s2O" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#ff8a80"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
+                </defs>
+                <g transform="translate(92,92)">
+                  <line x1="-28" y1="0" x2="28" y2="0" stroke="#334155" stroke-width="11"/>
+                  <circle cx="-30" cy="0" r="24" fill="url(#s2H)" stroke="#111" stroke-width="2.8"/><text x="-30" y="8" text-anchor="middle" font-size="22" font-weight="900" fill="#111">H</text>
+                  <circle cx="30" cy="0" r="24" fill="url(#s2H)" stroke="#111" stroke-width="2.8"/><text x="30" y="8" text-anchor="middle" font-size="22" font-weight="900" fill="#111">H</text>
+                  <text x="0" y="56" text-anchor="middle" font-size="26" font-weight="900" fill="#005e22">H₂</text>
+                </g>
+                <g transform="translate(262,92)">
+                  <line x1="-34" y1="-6" x2="34" y2="-6" stroke="#334155" stroke-width="7"/>
+                  <line x1="-34" y1="6" x2="34" y2="6" stroke="#334155" stroke-width="7"/>
+                  <circle cx="-36" cy="0" r="30" fill="url(#s2O)" stroke="#111" stroke-width="2.8"/><text x="-36" y="10" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">O</text>
+                  <circle cx="36" cy="0" r="30" fill="url(#s2O)" stroke="#111" stroke-width="2.8"/><text x="36" y="10" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">O</text>
+                  <text x="0" y="60" text-anchor="middle" font-size="26" font-weight="900" fill="#005e22">O₂</text>
+                </g>
+              </svg>
+            </div>
+            <div class="mol-meta">
+              <div class="mol-top"><span class="mol-name" style="color:#005e22;font-size:34px">Element molecules</span></div>
+              <div class="mol-sub" style="font-size:30px;margin-top:6px">All bonded atoms are the <b>same</b> element.</div>
+            </div>
+          </div>
+
+          <!-- Half 2: Compound molecules -->
+          <div class="mol-half" data-s="2">
+            <div class="mol-vis">
+              <svg viewBox="0 0 360 220" style="width:100%;height:100%;max-height:260px" role="img" aria-label="Water molecule H2O and carbon dioxide molecule CO2" font-family="Barlow,Arial,sans-serif">
+                <defs>
+                  <radialGradient id="s2C" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#94a3b8"/><stop offset="55%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></radialGradient>
+                </defs>
+                <g transform="translate(86,78)">
+                  <line x1="0" y1="0" x2="-38" y2="34" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+                  <line x1="0" y1="0" x2="38" y2="34" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+                  <circle cx="0" cy="0" r="29" fill="url(#s2O)" stroke="#111" stroke-width="2.8"/><text x="0" y="10" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">O</text>
+                  <circle cx="-40" cy="36" r="20" fill="url(#s2H)" stroke="#111" stroke-width="2.5"/><text x="-40" y="43" text-anchor="middle" font-size="19" font-weight="900" fill="#111">H</text>
+                  <circle cx="40" cy="36" r="20" fill="url(#s2H)" stroke="#111" stroke-width="2.5"/><text x="40" y="43" text-anchor="middle" font-size="19" font-weight="900" fill="#111">H</text>
+                  <text x="0" y="86" text-anchor="middle" font-size="26" font-weight="900" fill="#c8001e">H₂O</text>
+                </g>
+                <g transform="translate(256,92)">
+                  <line x1="-58" y1="-5" x2="58" y2="-5" stroke="#334155" stroke-width="6"/>
+                  <line x1="-58" y1="5" x2="58" y2="5" stroke="#334155" stroke-width="6"/>
+                  <circle cx="0" cy="0" r="27" fill="url(#s2C)" stroke="#111" stroke-width="2.8"/><text x="0" y="9" text-anchor="middle" font-size="23" font-weight="900" fill="#fff">C</text>
+                  <circle cx="-62" cy="0" r="25" fill="url(#s2O)" stroke="#111" stroke-width="2.8"/><text x="-62" y="9" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">O</text>
+                  <circle cx="62" cy="0" r="25" fill="url(#s2O)" stroke="#111" stroke-width="2.8"/><text x="62" y="9" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">O</text>
+                  <text x="0" y="72" text-anchor="middle" font-size="26" font-weight="900" fill="#c8001e">CO₂</text>
+                </g>
+              </svg>
+            </div>
+            <div class="mol-meta">
+              <div class="mol-top"><span class="mol-name" style="color:#c8001e;font-size:34px">Compound molecules</span></div>
+              <div class="mol-sub" style="font-size:30px;margin-top:6px">Bonded atoms from <b>different</b> elements.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: EVERYTHING IS MADE OF ATOMS & SUBSCRIPTS (1.14, PPTX SLIDES 4 & 6) -->
+  <section class="ps" data-nomatch>
+    <h2>Everything is made of <span class="em">atoms</span></h2>
+    <div class="row" style="gap:44px;align-items:center">
+      <div style="flex:.98;display:flex;flex-direction:column;gap:22px;align-items:center">
+        <img src="../img/gold-atoms-zoom.webp" alt="Gold bar zooming in to show millions of identical gold atoms packed together" style="width:100%;max-height:270px;object-fit:contain">
+        <svg viewBox="0 0 660 205" style="width:100%;max-height:205px;display:block" role="img" aria-label="One water molecule H2O made of 2 hydrogen atoms and 1 oxygen atom bonded together" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <radialGradient id="s3O" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#ff7961"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
+            <radialGradient id="s3H" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/></radialGradient>
+          </defs>
+          <rect x="8" y="8" width="644" height="189" rx="16" fill="#fff" stroke="#111" stroke-width="4"/>
+          <g transform="translate(142,86)">
+            <line x1="0" y1="0" x2="-66" y2="54" stroke="#334155" stroke-width="14" stroke-linecap="round"/>
+            <line x1="0" y1="0" x2="66" y2="54" stroke="#334155" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="42" fill="url(#s3O)" stroke="#111" stroke-width="3"/><text x="0" y="12" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">O</text>
+            <circle cx="-70" cy="58" r="28" fill="url(#s3H)" stroke="#111" stroke-width="3"/><text x="-70" y="68" text-anchor="middle" font-size="26" font-weight="900" fill="#111">H</text>
+            <circle cx="70" cy="58" r="28" fill="url(#s3H)" stroke="#111" stroke-width="3"/><text x="70" y="68" text-anchor="middle" font-size="26" font-weight="900" fill="#111">H</text>
+          </g>
+          <text x="278" y="68" font-size="34" font-weight="900" fill="#c8001e">1 molecule of H₂O</text>
+          <text x="278" y="114" font-size="28" font-weight="700" fill="#111">= 2 H atoms + 1 O atom</text>
+          <text x="278" y="154" font-size="27" font-weight="800" fill="#005e22">= 3 atoms bonded together</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:1.05;gap:28px">
+        <div class="pt-item" style="--pc:#b45309">
+          <div class="pt-h">Zoom in on any material</div>
+          <div class="pt-b">Everything around you is made of <b>atoms</b> — a bar of pure gold is billions of identical <b>Au</b> atoms packed together.</div>
+        </div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="1">
+          <div class="pt-h">Subscripts count the atoms</div>
+          <div class="pt-b">A small number <b>after</b> a symbol counts only that element: in <b>H<sub>2</sub>O</b>, the <b>2</b> applies only to <b>H</b> (2 H + 1 O = <b>3 atoms</b>).</div>
+        </div>
+        <div class="pt-item" style="--pc:#005e22" data-s="2">
+          <div class="pt-h">No number written means 1</div>
+          <div class="pt-b"><b>CO<sub>2</sub></b> = 1 C + 2 O (<b>3 atoms</b>) &nbsp;|&nbsp; <b>CH<sub>4</sub></b> = 1 C + 4 H (<b>5 atoms</b>).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: HINGE 1 — ATOM, ELEMENT OR MOLECULE? -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: what is in the <span class="em">jar</span>?</h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.65;height:100%">
+        <svg viewBox="0 0 420 480" style="width:100%;height:100%;display:block" role="img" aria-label="Gas jar containing separate red diatomic O2 particles" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <radialGradient id="h1O" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#ff8a80"/><stop offset="55%" stop-color="#e53935"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
+          </defs>
+          <text x="210" y="42" text-anchor="middle" font-size="30" font-weight="900" fill="#111">Gas jar of oxygen (O₂)</text>
+          <rect x="44" y="66" width="332" height="34" rx="8" fill="#475569" stroke="#111" stroke-width="4"/>
+          <rect x="58" y="100" width="304" height="354" rx="18" fill="#f8fafc" stroke="#111" stroke-width="4.5"/>
+          <!-- 4 diatomic O2 molecules -->
+          <g transform="translate(138,178) rotate(-22)">
+            <circle cx="-22" cy="0" r="25" fill="url(#h1O)" stroke="#111" stroke-width="3"/><text x="-22" y="9" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">O</text>
+            <circle cx="22" cy="0" r="25" fill="url(#h1O)" stroke="#111" stroke-width="3"/><text x="22" y="9" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">O</text>
+          </g>
+          <g transform="translate(284,208) rotate(34)">
+            <circle cx="-22" cy="0" r="25" fill="url(#h1O)" stroke="#111" stroke-width="3"/><text x="-22" y="9" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">O</text>
+            <circle cx="22" cy="0" r="25" fill="url(#h1O)" stroke="#111" stroke-width="3"/><text x="22" y="9" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">O</text>
+          </g>
+          <g transform="translate(148,326) rotate(18)">
+            <circle cx="-22" cy="0" r="25" fill="url(#h1O)" stroke="#111" stroke-width="3"/><text x="-22" y="9" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">O</text>
+            <circle cx="22" cy="0" r="25" fill="url(#h1O)" stroke="#111" stroke-width="3"/><text x="22" y="9" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">O</text>
+          </g>
+          <g transform="translate(276,374) rotate(-30)">
+            <circle cx="-22" cy="0" r="25" fill="url(#h1O)" stroke="#111" stroke-width="3"/><text x="-22" y="9" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">O</text>
+            <circle cx="22" cy="0" r="25" fill="url(#h1O)" stroke="#111" stroke-width="3"/><text x="22" y="9" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">O</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.35;display:flex;flex-direction:column;gap:16px">
+        <div class="mid" style="font-size:38px">Which statement best describes <b>one O<sub>2</sub> particle</b> in this jar?</div>
+        <div class="opts hinge">
+          <div class="opt"><b>A</b><span>Single atom of an element — both spheres are oxygen</span></div>
+          <div class="opt correct" data-s="1"><b>B</b><span>Molecule of an element — two O atoms chemically bonded</span></div>
+          <div class="opt"><b>C</b><span>Molecule of a compound — all molecules are compounds</span></div>
+          <div class="opt"><b>D</b><span>Mixture of two unbonded oxygen atoms</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Same type of atom = element; two atoms chemically joined = molecule!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: INSIDE AN ATOM — HELIUM (1.15, PPTX SLIDE 5) -->
+  <section class="ps" data-nomatch>
+    <h2>Inside an atom: <span class="em">helium</span></h2>
+    <div class="row" style="gap:44px;align-items:center">
+      <div class="fig" style="flex:.92">
+        <svg viewBox="0 0 480 480" style="width:100%;height:100%;max-height:590px;display:block" role="img" aria-label="Helium atom showing 2 red protons and 2 amber neutrons in the central nucleus and 2 blue electrons on the outer shell" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <radialGradient id="s5P" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#ff8a95"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
+            <radialGradient id="s5N" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></radialGradient>
+            <radialGradient id="s5E" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#bae6fd"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient>
+          </defs>
+          <!-- Electron shell -->
+          <circle cx="240" cy="240" r="196" fill="none" stroke="#334155" stroke-width="5" stroke-dasharray="14 9"/>
+          <!-- Nucleus highlight -->
+          <circle cx="240" cy="240" r="76" fill="#fef3c7" stroke="#d97706" stroke-width="3.5" stroke-dasharray="7 5"/>
+          <!-- 2 protons + 2 neutrons -->
+          <circle cx="216" cy="218" r="30" fill="url(#s5P)" stroke="#111" stroke-width="3.2"/><text x="216" y="229" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">+</text>
+          <circle cx="264" cy="218" r="30" fill="url(#s5N)" stroke="#111" stroke-width="3.2"/><text x="264" y="228" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">0</text>
+          <circle cx="216" cy="264" r="30" fill="url(#s5N)" stroke="#111" stroke-width="3.2"/><text x="216" y="274" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">0</text>
+          <circle cx="264" cy="264" r="30" fill="url(#s5P)" stroke="#111" stroke-width="3.2"/><text x="264" y="275" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">+</text>
+          <!-- 2 shell electrons -->
+          <circle cx="240" cy="44" r="22" fill="url(#s5E)" stroke="#111" stroke-width="3.2"/><text x="240" y="54" text-anchor="middle" font-size="32" font-weight="900" fill="#fff">−</text>
+          <circle cx="240" cy="436" r="22" fill="url(#s5E)" stroke="#111" stroke-width="3.2"/><text x="240" y="446" text-anchor="middle" font-size="32" font-weight="900" fill="#fff">−</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:1.05;gap:28px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-h">Protons (+)</div>
+          <div class="pt-b"><b>Heavy</b> and <b>positively charged</b> — tightly packed in the central <b>nucleus</b>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#b45309" data-s="1">
+          <div class="pt-h">Neutrons (0)</div>
+          <div class="pt-b"><b>Heavy</b> and <b>neutral</b> (zero charge) — packed alongside protons in the <b>nucleus</b>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2">
+          <div class="pt-h">Electrons (−)</div>
+          <div class="pt-b"><b>Very light</b> and <b>negatively charged</b> — found in <b>shells</b> (energy levels) around the nucleus.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: THE NUCLEUS & SHELLS — SCALE & MASS VS VOLUME (1.15, PPTX SLIDES 7 & 9 + T-NOTE 1) -->
+  <section class="ps" data-nomatch>
+    <h2>The nucleus &amp; <span class="em">electron shells</span></h2>
+    <div class="row" style="gap:40px;align-items:center">
+      <div class="fig" style="flex:1.05">
+        <svg viewBox="0 0 680 540" style="width:100%;height:100%;max-height:610px;display:block" role="img" aria-label="Oxygen atom showing tiny dense positive nucleus containing almost all mass and wide electron shells occupying almost all volume" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <radialGradient id="s6Glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#bae6fd" stop-opacity=".42"/><stop offset="100%" stop-color="#bae6fd" stop-opacity=".04"/></radialGradient>
+          </defs>
+          <!-- Wide volume cloud + 2 shells of oxygen (2.6) -->
+          <circle cx="340" cy="255" r="205" fill="url(#s6Glow)" stroke="#0284c7" stroke-width="4"/>
+          <circle cx="340" cy="255" r="120" fill="none" stroke="#475569" stroke-width="3.5" stroke-dasharray="10 7"/>
+          <!-- Tiny nucleus -->
+          <circle cx="340" cy="255" r="16" fill="#dc2626" stroke="#111" stroke-width="3"/>
+          <text x="340" y="262" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">+</text>
+          <!-- Inner shell: 2e -->
+          <g fill="#0284c7" stroke="#111" stroke-width="2.5">
+            <circle cx="340" cy="135" r="11"/><circle cx="340" cy="375" r="11"/>
+            <!-- Outer shell: 6e -->
+            <circle cx="328" cy="51" r="11"/><circle cx="352" cy="51" r="11"/>
+            <circle cx="328" cy="459" r="11"/><circle cx="352" cy="459" r="11"/>
+            <circle cx="135" cy="255" r="11"/><circle cx="545" cy="255" r="11"/>
+          </g>
+          <!-- Zoom callout to nucleus -->
+          <line x1="354" y1="244" x2="482" y2="118" stroke="#c8001e" stroke-width="3.5" stroke-dasharray="6 4"/>
+          <rect x="438" y="34" width="234" height="92" rx="14" fill="#fff1f2" stroke="#c8001e" stroke-width="4"/>
+          <text x="555" y="70" text-anchor="middle" font-size="24" font-weight="900" fill="#c8001e">TINY NUCLEUS</text>
+          <text x="555" y="102" text-anchor="middle" font-size="21.5" font-weight="800" fill="#111">8 p⁺ + 8 n⁰ (all mass!)</text>
+          <!-- Diameter span bracket at bottom -->
+          <line x1="135" y1="498" x2="545" y2="498" stroke="#0369a1" stroke-width="4"/>
+          <line x1="135" y1="486" x2="135" y2="510" stroke="#0369a1" stroke-width="4"/>
+          <line x1="545" y1="486" x2="545" y2="510" stroke="#0369a1" stroke-width="4"/>
+          <text x="340" y="530" text-anchor="middle" font-size="24" font-weight="900" fill="#0369a1">Shells set the size of the atom (mostly empty space)</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:1;gap:26px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-h">Tiny, dense nucleus</div>
+          <div class="pt-b">Sits at the centre and holds <b>almost all the mass</b> (protons + neutrons), yet is tiny compared with the whole atom.</div>
+        </div>
+        <div class="pt-item" style="--pc:#b45309" data-s="1">
+          <div class="pt-h">Always positively charged</div>
+          <div class="pt-b">Protons are <b>+1</b> and neutrons are <b>0</b>, giving the nucleus an overall <b>positive charge</b>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2">
+          <div class="pt-h">Wide electron shells</div>
+          <div class="pt-b">Electrons have <b>almost no mass</b>, yet their orbits sweep out a huge volume and set the <b>overall size of the atom</b>.</div>
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Wembley Stadium &amp; marble scale analogy (EEF Pillar 3)</h4>
+      <p>Textbook diagrams have to draw the nucleus <b>thousands of times too large</b> just so we can see it! Give students the real scale:</p>
+      <ul>
+        <li><b>Real diameter ratio (~100,000 : 1):</b> An atom is roughly <code>1 × 10⁻¹⁰ m</code> across; its nucleus is roughly <code>1 × 10⁻¹⁵ m</code> across.</li>
+        <li><b>Classroom picture:</b> Blow an atom up to the size of a <b>football stadium</b> — the nucleus is a <b>single glass marble</b> sitting on the centre spot holding <b>99.97% of the stadium's mass</b>, and the electrons are tiny gnats buzzing round the back rows of the stands. Almost all of every solid object is empty space held apart by electrostatic forces!</li>
+        <li><b>Analogy limit:</b> Unlike planets orbiting a stadium on flat tracks, electrons occupy 3D shells (regions of space) and cannot sit "between" allowed energy levels.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- SLIDE 7: RELATIVE MASS & RELATIVE CHARGE TABLE (1.15, PPTX SLIDE 8 + T-NOTE 2) -->
+  <section class="ps" data-nomatch>
+    <h2>Relative mass &amp; <span class="em">relative charge</span></h2>
+    <div class="small grey" style="margin-bottom:14px">Measured <b>relative to a proton</b> (memorise every cell of this table for 1.15!):</div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px">
+      <table class="cmp" style="font-size:38px;margin-top:0">
+        <thead>
+          <tr>
+            <th>Subatomic particle</th>
+            <th>Position in atom</th>
+            <th>Relative mass</th>
+            <th>Relative charge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th><span class="p-ico" style="width:42px;height:42px;background:radial-gradient(circle at 32% 28%,#ff8a95,#dc2626 55%,#7f1d1d)">+</span>Proton</th>
+            <td>In the <b>nucleus</b></td>
+            <td><b>1</b></td>
+            <td><b class="em" data-s="1">+1</b></td>
+          </tr>
+          <tr>
+            <th><span class="p-ico" style="width:42px;height:42px;background:radial-gradient(circle at 32% 28%,#fde68a,#d97706 55%,#78350f)">0</span>Neutron</th>
+            <td>In the <b>nucleus</b></td>
+            <td><b class="em" data-s="1">1</b></td>
+            <td><b>0</b></td>
+          </tr>
+          <tr>
+            <th><span class="p-ico" style="width:36px;height:36px;margin-left:3px;margin-right:17px;background:radial-gradient(circle at 35% 30%,#bae6fd,#0284c7 55%,#0c4a6e)">−</span>Electron</th>
+            <td>In <b>shells</b> around nucleus</td>
+            <td><b class="em" data-s="2">1/1836</b> <span style="font-size:32px;color:#444" data-s="2">(negligible)</span></td>
+            <td><b class="em" data-s="2">−1</b></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="rule-strip" data-s="2">⚠ Always write the + or − sign on relative charges (+1 and −1, never just "1") — and never write 0 for electron mass!</div>
+    </div>
+    <aside class="t-note">
+      <h4>Edexcel IGCSE mark-scheme rules for this table (Double &amp; Single Award)</h4>
+      <ul>
+        <li><b>Electron relative mass:</b> Official Edexcel mark schemes accept <code>1/1836</code>, <code>1/1840</code>, <code>1/2000</code>, <code>0.0005</code>, or <code>"negligible"</code> / <code>"almost nothing"</code>. However, they <b>REJECT <code>0</code></b>! Teaching <code>1/1836 (or negligible)</code> gives students the exact gold-standard figure while reassuring anyone who revises <code>1/1840</code> or <code>1/2000</code> from older resources that both still score full marks.</li>
+        <li><b>Relative charge signs:</b> Examiners <b>reject <code>1</code> without the <code>+</code> sign</b> for a proton, and reject <code>"positive"</code> / <code>"negative"</code> without <code>1</code> when the column heading says <i>Relative charge</i>.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- SLIDE 8: NUCLEAR NOTATION — LITHIUM-7 & PERIODIC TABLE (1.16, PPTX SLIDES 10 & 11) -->
+  <section class="ps" data-nomatch>
+    <h2 style="display:flex;align-items:center;gap:18px"><span>Nuclear notation:</span><span class="em nt h2-nucl"><span class="h2-nums"><span>7</span><span>3</span></span><span>Li</span></span></h2>
+    <div class="row" style="gap:40px;align-items:center">
+      <div class="fig" style="flex:1.1">
+        <svg viewBox="0 0 700 500" style="width:100%;height:100%;max-height:580px;display:block" role="img" aria-label="Nuclear notation for lithium-7 showing mass number 7 at top left, atomic number 3 at bottom left, and nucleus of 3 protons and 4 neutrons" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <radialGradient id="s8P" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#ff8a95"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
+            <radialGradient id="s8N" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></radialGradient>
+          </defs>
+          <!-- Nuclear symbol card -->
+          <rect x="24" y="96" width="236" height="300" rx="22" fill="#fff" stroke="#111" stroke-width="5"/>
+          <text x="86" y="192" text-anchor="middle" font-size="76" font-weight="900" fill="#c8001e">7</text>
+          <text x="86" y="346" text-anchor="middle" font-size="76" font-weight="900" fill="#1565c0">3</text>
+          <text x="176" y="286" text-anchor="middle" font-size="124" font-weight="900" fill="#111">Li</text>
+          <!-- Callout top: Mass number A -->
+          <line x1="124" y1="156" x2="292" y2="82" stroke="#c8001e" stroke-width="4"/>
+          <text x="304" y="76" font-size="30" font-weight="900" fill="#c8001e">Mass number (A) = 7</text>
+          <text x="304" y="110" font-size="25" font-weight="700" fill="#333">protons + neutrons (3 + 4)</text>
+          <!-- Callout bottom: Atomic number Z -->
+          <line x1="124" y1="340" x2="292" y2="418" stroke="#1565c0" stroke-width="4"/>
+          <text x="304" y="422" font-size="30" font-weight="900" fill="#1565c0">Atomic number (Z) = 3</text>
+          <text x="304" y="456" font-size="25" font-weight="700" fill="#333">number of protons (= 3 e⁻)</text>
+          <!-- Lithium nucleus visual (3 protons + 4 neutrons) -->
+          <g transform="translate(495,258)">
+            <circle cx="-26" cy="-26" r="28" fill="url(#s8N)" stroke="#111" stroke-width="2.8"/>
+            <circle cx="24" cy="-28" r="28" fill="url(#s8P)" stroke="#111" stroke-width="2.8"/><text x="24" y="-18" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">+</text>
+            <circle cx="-36" cy="18" r="28" fill="url(#s8P)" stroke="#111" stroke-width="2.8"/><text x="-36" y="28" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">+</text>
+            <circle cx="32" cy="16" r="28" fill="url(#s8N)" stroke="#111" stroke-width="2.8"/>
+            <circle cx="0" cy="-2" r="29" fill="url(#s8N)" stroke="#111" stroke-width="2.8"/>
+            <circle cx="0" cy="36" r="28" fill="url(#s8P)" stroke="#111" stroke-width="2.8"/><text x="0" y="46" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">+</text>
+            <circle cx="-4" cy="-42" r="26" fill="url(#s8N)" stroke="#111" stroke-width="2.8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.94;gap:26px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-h">Mass number (A)</div>
+          <div class="pt-b">Total number of <b>protons + neutrons</b> in the nucleus.</div>
+        </div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="1">
+          <div class="pt-h">Atomic number (Z)</div>
+          <div class="pt-b">Number of <b>protons</b> in the nucleus — also equals <b>electrons</b> in a neutral atom.</div>
+        </div>
+        <div class="pt-item" style="--pc:#005e22" data-s="2">
+          <div class="pt-h">Finding neutrons</div>
+          <div class="pt-b"><b>Neutrons = mass number − atomic number</b><br>(bigger number − smaller number: <b>7 − 3 = 4</b>).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: WHITEBOARD PRACTICE — NUCLEAR SYMBOLS (1.16, PPTX SLIDE 12) -->
+  <section class="ps" data-nomatch>
+    <i class="sico wb"></i>
+    <h2>Your turn: <span class="em">nuclear symbols</span></h2>
+    <div class="small grey" style="margin-bottom:10px">Write the nuclear symbol (<span class="nt"><sup>A</sup><sub>Z</sub>X</span>) on your whiteboard for each atom, then click to check:</div>
+    <div class="nnot-grid">
+      <div class="nnot-row" style="--pc:#c8001e">
+        <div class="nnot-txt">
+          <div class="nnot-q"><b>(a) Sulfur (S)</b> — 16 protons, 16 neutrons</div>
+          <div class="nnot-sub" data-s="1">Mass number = 16 + 16 = <b>32</b></div>
+        </div>
+        <div class="nucl-sym" data-s="1"><span class="nucl-nums"><span class="na">32</span><span class="nz">16</span></span><span class="nucl-el">S</span></div>
+      </div>
+
+      <div class="nnot-row" style="--pc:#1565c0">
+        <div class="nnot-txt">
+          <div class="nnot-q"><b>(b) Nickel (Ni)</b> — 28 protons, 32 neutrons</div>
+          <div class="nnot-sub" data-s="2">Mass number = 28 + 32 = <b>60</b></div>
+        </div>
+        <div class="nucl-sym" data-s="2"><span class="nucl-nums"><span class="na">60</span><span class="nz">28</span></span><span class="nucl-el">Ni</span></div>
+      </div>
+
+      <div class="nnot-row" style="--pc:#005e22">
+        <div class="nnot-txt">
+          <div class="nnot-q"><b>(c) Potassium (K)</b> — 19 protons, 22 neutrons</div>
+          <div class="nnot-sub" data-s="3">Mass number = 19 + 22 = <b>41</b></div>
+        </div>
+        <div class="nucl-sym" data-s="3"><span class="nucl-nums"><span class="na">41</span><span class="nz">19</span></span><span class="nucl-el">K</span></div>
+      </div>
+
+      <div class="nnot-row" style="--pc:#6a1b9a">
+        <div class="nnot-txt">
+          <div class="nnot-q"><b>(d) Lead (Pb)</b> — 82 protons, 125 neutrons</div>
+          <div class="nnot-sub" data-s="4">Mass number = 82 + 125 = <b>207</b></div>
+        </div>
+        <div class="nucl-sym" data-s="4"><span class="nucl-nums"><span class="na">207</span><span class="nz">82</span></span><span class="nucl-el">Pb</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: PROTONS, ELECTRONS & IONS PREVIEW (1.15, PPTX SLIDE 13) -->
+  <section class="ps" data-nomatch>
+    <h2>Protons, electrons &amp; <span class="em">ions</span></h2>
+    <div class="row" style="gap:38px;align-items:center">
+      <div class="fig" style="flex:1.1">
+        <svg viewBox="0 0 740 460" style="width:100%;height:100%;max-height:540px;display:block" role="img" aria-label="Comparison of neutral boron atom with 5 protons and 5 electrons versus positive boron ion with 5 protons and 4 electrons" font-family="Barlow,Arial,sans-serif">
+          <!-- Left: Neutral Boron atom -->
+          <rect x="14" y="18" width="336" height="424" rx="18" fill="#fff" stroke="#111" stroke-width="4.5"/>
+          <text x="182" y="58" text-anchor="middle" font-size="28" font-weight="900" fill="#1565c0">NEUTRAL ATOM (¹¹₅B)</text>
+          <circle cx="182" cy="226" r="68" fill="none" stroke="#94a3b8" stroke-width="3.5"/>
+          <circle cx="182" cy="226" r="118" fill="none" stroke="#1565c0" stroke-width="4"/>
+          <circle cx="182" cy="226" r="32" fill="#dc2626" stroke="#111" stroke-width="3"/>
+          <text x="182" y="235" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">5 p⁺</text>
+          <!-- 2 inner + 3 outer electrons -->
+          <g fill="#0284c7" stroke="#111" stroke-width="2.5">
+            <circle cx="182" cy="158" r="10"/><circle cx="182" cy="294" r="10"/>
+            <circle cx="182" cy="108" r="11"/><circle cx="80" cy="285" r="11"/><circle cx="284" cy="285" r="11"/>
+          </g>
+          <text x="182" y="384" text-anchor="middle" font-size="22.5" font-weight="800" fill="#111">5 protons (+) = 5 electrons (−)</text>
+          <text x="182" y="418" text-anchor="middle" font-size="24" font-weight="900" fill="#005e22">Overall charge = 0</text>
+
+          <!-- Right: Positive Boron ion -->
+          <rect x="390" y="18" width="336" height="424" rx="18" fill="#fff7ed" stroke="#c8001e" stroke-width="4.5"/>
+          <text x="558" y="58" text-anchor="middle" font-size="28" font-weight="900" fill="#c8001e">ION — LOST 1 e⁻ (¹¹₅B⁺)</text>
+          <circle cx="558" cy="226" r="68" fill="none" stroke="#94a3b8" stroke-width="3.5"/>
+          <circle cx="558" cy="226" r="118" fill="none" stroke="#c8001e" stroke-width="4" stroke-dasharray="9 6"/>
+          <circle cx="558" cy="226" r="32" fill="#dc2626" stroke="#111" stroke-width="3"/>
+          <text x="558" y="235" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">5 p⁺</text>
+          <!-- 2 inner + 2 outer electrons (1 missing!) -->
+          <g fill="#0284c7" stroke="#111" stroke-width="2.5">
+            <circle cx="558" cy="158" r="10"/><circle cx="558" cy="294" r="10"/>
+            <circle cx="558" cy="108" r="11"/><circle cx="456" cy="285" r="11"/>
+          </g>
+          <circle cx="660" cy="285" r="12" fill="#fef08a" stroke="#c8001e" stroke-width="3" stroke-dasharray="4 3"/>
+          <text x="558" y="384" text-anchor="middle" font-size="22.5" font-weight="800" fill="#111">5 protons (+), 4 electrons (−)</text>
+          <text x="558" y="418" text-anchor="middle" font-size="24" font-weight="900" fill="#c8001e">Overall charge = 1+</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.92;gap:26px">
+        <div class="pt-item" style="--pc:#1565c0">
+          <div class="pt-h">Neutral atoms</div>
+          <div class="pt-b"><b>Protons = electrons</b>, so the positive and negative charges cancel out completely.</div>
+        </div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="1">
+          <div class="pt-h">Ions (preview of Topic 1f)</div>
+          <div class="pt-b">An <b>ion</b> is an atom (or group of atoms) that has <b>lost or gained electrons</b>, giving it an overall charge.</div>
+        </div>
+        <div class="pt-item" style="--pc:#005e22" data-s="2">
+          <div class="pt-h">Protons never change!</div>
+          <div class="pt-b">Changing the proton count changes the <b>element itself</b> (5 protons is always <b>boron</b>).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: ISOTOPES OF HYDROGEN (1.16, PPTX SLIDE 15 + T-NOTE 3) -->
+  <section class="ps" data-nomatch>
+    <h2>Isotopes: <span class="em">hydrogen's three forms</span></h2>
+    <div class="three" style="align-items:stretch">
+      <!-- Protium -->
+      <div class="mol-card" style="--mc:#1565c0;padding:14px 18px">
+        <div class="mol-vis">
+          <svg viewBox="0 0 280 240" style="width:100%;height:100%;max-height:245px" role="img" aria-label="Protium 1H with 1 proton, 0 neutrons, and 1 electron" font-family="Barlow,Arial,sans-serif">
+            <circle cx="150" cy="126" r="82" fill="none" stroke="#334155" stroke-width="3.5" stroke-dasharray="8 6"/>
+            <circle cx="150" cy="126" r="24" fill="#dc2626" stroke="#111" stroke-width="3"/><text x="150" y="135" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">+</text>
+            <circle cx="150" cy="44" r="13" fill="#0284c7" stroke="#111" stroke-width="2.5"/><text x="150" y="51" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">−</text>
+            <text x="18" y="48" font-size="40" font-weight="900" fill="#1565c0">¹₁H</text>
+          </svg>
+        </div>
+        <div class="mol-meta">
+          <div class="mol-top"><span class="mol-name">Hydrogen-1 (protium)</span><span class="mol-tag">A = 1</span></div>
+          <div class="mol-sub"><b>1 proton</b>, <b>0 neutrons</b>, 1 e⁻</div>
+        </div>
+      </div>
+
+      <!-- Deuterium -->
+      <div class="mol-card" style="--mc:#005e22;padding:14px 18px" data-s="1">
+        <div class="mol-vis">
+          <svg viewBox="0 0 280 240" style="width:100%;height:100%;max-height:245px" role="img" aria-label="Deuterium 2H with 1 proton, 1 neutron, and 1 electron" font-family="Barlow,Arial,sans-serif">
+            <circle cx="150" cy="126" r="82" fill="none" stroke="#334155" stroke-width="3.5" stroke-dasharray="8 6"/>
+            <circle cx="135" cy="126" r="23" fill="#dc2626" stroke="#111" stroke-width="3"/><text x="135" y="135" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">+</text>
+            <circle cx="167" cy="126" r="23" fill="#d97706" stroke="#111" stroke-width="3"/><text x="167" y="134" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">0</text>
+            <circle cx="150" cy="44" r="13" fill="#0284c7" stroke="#111" stroke-width="2.5"/><text x="150" y="51" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">−</text>
+            <text x="18" y="48" font-size="40" font-weight="900" fill="#005e22">²₁H</text>
+          </svg>
+        </div>
+        <div class="mol-meta">
+          <div class="mol-top"><span class="mol-name">Hydrogen-2 (deuterium)</span><span class="mol-tag">A = 2</span></div>
+          <div class="mol-sub"><b>1 proton</b>, <b class="em">1 neutron</b>, 1 e⁻</div>
+        </div>
+      </div>
+
+      <!-- Tritium -->
+      <div class="mol-card" style="--mc:#c8001e;padding:14px 18px" data-s="2">
+        <div class="mol-vis">
+          <svg viewBox="0 0 280 240" style="width:100%;height:100%;max-height:245px" role="img" aria-label="Tritium 3H with 1 proton, 2 neutrons, and 1 electron" font-family="Barlow,Arial,sans-serif">
+            <circle cx="150" cy="126" r="82" fill="none" stroke="#334155" stroke-width="3.5" stroke-dasharray="8 6"/>
+            <circle cx="150" cy="107" r="22" fill="#dc2626" stroke="#111" stroke-width="3"/><text x="150" y="116" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">+</text>
+            <circle cx="132" cy="140" r="22" fill="#d97706" stroke="#111" stroke-width="3"/><text x="132" y="148" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0</text>
+            <circle cx="168" cy="140" r="22" fill="#d97706" stroke="#111" stroke-width="3"/><text x="168" y="148" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0</text>
+            <circle cx="150" cy="44" r="13" fill="#0284c7" stroke="#111" stroke-width="2.5"/><text x="150" y="51" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">−</text>
+            <text x="18" y="48" font-size="40" font-weight="900" fill="#c8001e">³₁H</text>
+          </svg>
+        </div>
+        <div class="mol-meta">
+          <div class="mol-top"><span class="mol-name">Hydrogen-3 (tritium)</span><span class="mol-tag">A = 3</span></div>
+          <div class="mol-sub"><b>1 proton</b>, <b class="em">2 neutrons</b>, 1 e⁻</div>
+        </div>
+      </div>
+    </div>
+    <div class="pt-item" style="--pc:#c8001e;margin-top:24px;padding:4px 0 4px 26px" data-s="2">
+      <div class="pt-h" style="font-size:40px">Isotopes</div>
+      <div class="pt-b" style="font-size:36px;line-height:1.25">Atoms of the <b>same element</b> with the <b>same number of protons</b>, but <b>different numbers of neutrons</b> (different mass numbers).</div>
+    </div>
+    <aside class="t-note">
+      <h4>Chemical vs physical properties of isotopes</h4>
+      <ul>
+        <li><b>Identical chemical reactions:</b> All three hydrogen isotopes have <b>1 electron</b> in their outer shell, so all three react with oxygen in the exact same ratio to form water (<code>H₂O</code>, <code>D₂O</code>, <code>T₂O</code>). Examiners love asking <i>"Why do isotopes have the same chemical properties?"</i> → <b>same number of electrons / same electronic configuration</b>.</li>
+        <li><b>Slightly different physical properties:</b> Extra neutrons make the atoms heavier! Heavy water (<code>D₂O</code>) has a density of <code>1.11 g/cm³</code>, freezes at <code>3.8 °C</code>, and boils at <code>101.4 °C</code> — so an ice cube made of <code>D₂O</code> actually <b>sinks</b> in a glass of normal water. Tritium (<code>³₁H</code>) has an unstable nucleus and is radioactive (Physics Topic 7).</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- SLIDE 12: HINGE 2 — SPOT THE ISOTOPE! -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Spot the <span class="em">isotope</span>!</h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.62;height:100%">
+        <svg viewBox="0 0 380 430" style="width:100%;height:100%;display:block" role="img" aria-label="Reference card for Atom X having 6 protons, 6 neutrons, and 6 electrons" font-family="Barlow,Arial,sans-serif">
+          <rect x="18" y="18" width="344" height="394" rx="18" fill="#faf8f3" stroke="#111" stroke-width="4"/>
+          <text x="190" y="72" text-anchor="middle" font-size="38" font-weight="900" fill="#c8001e">ATOM X</text>
+          <line x1="48" y1="96" x2="332" y2="96" stroke="#d5cfc0" stroke-width="3"/>
+          <g font-size="34" font-weight="700" fill="#111">
+            <circle cx="78" cy="162" r="22" fill="#dc2626" stroke="#111" stroke-width="2.5"/><text x="78" y="171" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">+</text>
+            <text x="118" y="173"><tspan font-weight="900">6</tspan> protons</text>
+            <circle cx="78" cy="244" r="22" fill="#d97706" stroke="#111" stroke-width="2.5"/><text x="78" y="252" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">0</text>
+            <text x="118" y="255"><tspan font-weight="900">6</tspan> neutrons</text>
+            <circle cx="78" cy="326" r="22" fill="#0284c7" stroke="#111" stroke-width="2.5"/><text x="78" y="335" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">−</text>
+            <text x="118" y="337"><tspan font-weight="900">6</tspan> electrons</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.38;display:flex;flex-direction:column;gap:16px">
+        <div class="mid" style="font-size:38px">Which particle below is an <b>isotope</b> of Atom X?</div>
+        <div class="opts hinge">
+          <div class="opt"><b>A</b><span><b>7 protons</b>, 6 neutrons, 7 electrons</span></div>
+          <div class="opt"><b>B</b><span>6 protons, 6 neutrons, <b>4 electrons</b></span></div>
+          <div class="opt correct" data-s="1"><b>C</b><span><b>6 protons</b>, <b>8 neutrons</b>, 6 electrons</span></div>
+          <div class="opt"><b>D</b><span><b>5 protons</b>, 7 neutrons, 5 electrons</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Same 6 protons (still carbon!) + different neutrons (8 instead of 6) = carbon-14!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: REAL ELEMENTS ARE MIXTURES OF ISOTOPES (1.16, PPTX SLIDES 17 & 18) -->
+  <section class="ps" data-nomatch>
+    <h2>Pure elements are <span class="em">isotope mixtures</span></h2>
+    <div class="iso-showcase">
+      <!-- Copper (PPTX Slide 17) -->
+      <div class="iso-panel" style="--pc:#b45309">
+        <div style="font:900 40px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;color:#92400e">Copper (Cu) — two stable isotopes</div>
+        <div class="iso-top">
+          <img src="../img/iso-copper-swords.webp" alt="Ancient copper-alloy swords">
+          <div class="iso-bars">
+            <div class="iso-bar-row">
+              <div class="iso-bar-lbl"><span><sup>63</sup><sub>29</sub>Cu (34 n)</span><span>69.2%</span></div>
+              <div class="iso-bar-trk"><div class="iso-bar-fill" style="width:69.2%"></div></div>
+            </div>
+            <div class="iso-bar-row">
+              <div class="iso-bar-lbl"><span><sup>65</sup><sub>29</sub>Cu (36 n)</span><span>30.8%</span></div>
+              <div class="iso-bar-trk"><div class="iso-bar-fill" style="width:30.8%;opacity:.65"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="iso-foot">Periodic Table value: <b><i>A</i><sub>r</sub> = 63.6</b> (closer to 63 than 65!)</div>
+      </div>
+
+      <!-- Chlorine (PPTX Slide 18) -->
+      <div class="iso-panel" style="--pc:#005e22" data-s="1">
+        <div style="font:900 40px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;color:#005e22">Chlorine (Cl) — disinfectant isotopes</div>
+        <div class="iso-top">
+          <img src="../img/iso-chlorine-pool.webp" alt="Swimming pool chlorine test kit">
+          <div class="iso-bars">
+            <div class="iso-bar-row">
+              <div class="iso-bar-lbl"><span><sup>35</sup><sub>17</sub>Cl (18 n)</span><span>75% (3 in 4)</span></div>
+              <div class="iso-bar-trk"><div class="iso-bar-fill" style="width:75%"></div></div>
+            </div>
+            <div class="iso-bar-row">
+              <div class="iso-bar-lbl"><span><sup>37</sup><sub>17</sub>Cl (20 n)</span><span>25% (1 in 4)</span></div>
+              <div class="iso-bar-trk"><div class="iso-bar-fill" style="width:25%;opacity:.65"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="iso-foot">Periodic Table value: <b><i>A</i><sub>r</sub> = 35.5</b> (3 atoms of <sup>35</sup>Cl per 1 of <sup>37</sup>Cl)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: 100 BALLS CONCRETE ANALOGY (1.17, PPTX SLIDE 16) -->
+  <section class="ps" data-nomatch>
+    <h2>Weighted average: the <span class="em">100 balls</span></h2>
+    <div class="row" style="gap:42px;align-items:center">
+      <div class="fig" style="flex:.88">
+        <svg viewBox="0 0 460 470" style="width:100%;height:100%;max-height:560px;display:block" role="img" aria-label="10 by 10 grid of 100 balls: 90 blue 200g balls in top 9 rows and 10 red 300g balls in the bottom row" font-family="Barlow,Arial,sans-serif">
+          <rect x="10" y="10" width="440" height="450" rx="18" fill="#fff" stroke="#111" stroke-width="4.5"/>
+          <text x="230" y="46" text-anchor="middle" font-size="26" font-weight="900" fill="#1565c0">90 balls × 200 g (90%)</text>
+          <!-- 9 rows of 10 blue balls (200 g) -->
+          <g fill="#2563eb" stroke="#1e3a8a" stroke-width="2">
+            <g transform="translate(52,76)"><circle cx="0" cy="0" r="14"/><circle cx="39" cy="0" r="14"/><circle cx="78" cy="0" r="14"/><circle cx="117" cy="0" r="14"/><circle cx="156" cy="0" r="14"/><circle cx="195" cy="0" r="14"/><circle cx="234" cy="0" r="14"/><circle cx="273" cy="0" r="14"/><circle cx="312" cy="0" r="14"/><circle cx="351" cy="0" r="14"/></g>
+            <g transform="translate(52,111)"><circle cx="0" cy="0" r="14"/><circle cx="39" cy="0" r="14"/><circle cx="78" cy="0" r="14"/><circle cx="117" cy="0" r="14"/><circle cx="156" cy="0" r="14"/><circle cx="195" cy="0" r="14"/><circle cx="234" cy="0" r="14"/><circle cx="273" cy="0" r="14"/><circle cx="312" cy="0" r="14"/><circle cx="351" cy="0" r="14"/></g>
+            <g transform="translate(52,146)"><circle cx="0" cy="0" r="14"/><circle cx="39" cy="0" r="14"/><circle cx="78" cy="0" r="14"/><circle cx="117" cy="0" r="14"/><circle cx="156" cy="0" r="14"/><circle cx="195" cy="0" r="14"/><circle cx="234" cy="0" r="14"/><circle cx="273" cy="0" r="14"/><circle cx="312" cy="0" r="14"/><circle cx="351" cy="0" r="14"/></g>
+            <g transform="translate(52,181)"><circle cx="0" cy="0" r="14"/><circle cx="39" cy="0" r="14"/><circle cx="78" cy="0" r="14"/><circle cx="117" cy="0" r="14"/><circle cx="156" cy="0" r="14"/><circle cx="195" cy="0" r="14"/><circle cx="234" cy="0" r="14"/><circle cx="273" cy="0" r="14"/><circle cx="312" cy="0" r="14"/><circle cx="351" cy="0" r="14"/></g>
+            <g transform="translate(52,216)"><circle cx="0" cy="0" r="14"/><circle cx="39" cy="0" r="14"/><circle cx="78" cy="0" r="14"/><circle cx="117" cy="0" r="14"/><circle cx="156" cy="0" r="14"/><circle cx="195" cy="0" r="14"/><circle cx="234" cy="0" r="14"/><circle cx="273" cy="0" r="14"/><circle cx="312" cy="0" r="14"/><circle cx="351" cy="0" r="14"/></g>
+            <g transform="translate(52,251)"><circle cx="0" cy="0" r="14"/><circle cx="39" cy="0" r="14"/><circle cx="78" cy="0" r="14"/><circle cx="117" cy="0" r="14"/><circle cx="156" cy="0" r="14"/><circle cx="195" cy="0" r="14"/><circle cx="234" cy="0" r="14"/><circle cx="273" cy="0" r="14"/><circle cx="312" cy="0" r="14"/><circle cx="351" cy="0" r="14"/></g>
+            <g transform="translate(52,286)"><circle cx="0" cy="0" r="14"/><circle cx="39" cy="0" r="14"/><circle cx="78" cy="0" r="14"/><circle cx="117" cy="0" r="14"/><circle cx="156" cy="0" r="14"/><circle cx="195" cy="0" r="14"/><circle cx="234" cy="0" r="14"/><circle cx="273" cy="0" r="14"/><circle cx="312" cy="0" r="14"/><circle cx="351" cy="0" r="14"/></g>
+            <g transform="translate(52,321)"><circle cx="0" cy="0" r="14"/><circle cx="39" cy="0" r="14"/><circle cx="78" cy="0" r="14"/><circle cx="117" cy="0" r="14"/><circle cx="156" cy="0" r="14"/><circle cx="195" cy="0" r="14"/><circle cx="234" cy="0" r="14"/><circle cx="273" cy="0" r="14"/><circle cx="312" cy="0" r="14"/><circle cx="351" cy="0" r="14"/></g>
+            <g transform="translate(52,356)"><circle cx="0" cy="0" r="14"/><circle cx="39" cy="0" r="14"/><circle cx="78" cy="0" r="14"/><circle cx="117" cy="0" r="14"/><circle cx="156" cy="0" r="14"/><circle cx="195" cy="0" r="14"/><circle cx="234" cy="0" r="14"/><circle cx="273" cy="0" r="14"/><circle cx="312" cy="0" r="14"/><circle cx="351" cy="0" r="14"/></g>
+          </g>
+          <!-- 1 bottom row of 10 red balls (300 g) -->
+          <g transform="translate(52,400)" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5">
+            <circle cx="0" cy="0" r="15.5"/><circle cx="39" cy="0" r="15.5"/><circle cx="78" cy="0" r="15.5"/><circle cx="117" cy="0" r="15.5"/><circle cx="156" cy="0" r="15.5"/><circle cx="195" cy="0" r="15.5"/><circle cx="234" cy="0" r="15.5"/><circle cx="273" cy="0" r="15.5"/><circle cx="312" cy="0" r="15.5"/><circle cx="351" cy="0" r="15.5"/>
+          </g>
+          <text x="230" y="444" text-anchor="middle" font-size="26" font-weight="900" fill="#c8001e">10 balls × 300 g (10%)</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.12">
+        <div class="calc-q">There are <b>100 balls</b>: 90 balls are <b>200 g</b> and 10 balls are <b>300 g</b>. What is the average mass of one ball?</div>
+        <div class="calc-steps">
+          <div class="calc-step" data-s="1"><span class="calc-lbl" style="--sc:#c8001e">Trap</span><span><b>NOT 250 g!</b> (There are 9× more 200 g balls)</span></div>
+          <div class="calc-step" data-s="2"><span class="calc-lbl" style="--sc:#1565c0">Total mass</span><span>(90 × 200) + (10 × 300) = <b>21 000 g</b></span></div>
+          <div class="calc-step" data-s="2"><span class="calc-lbl" style="--sc:#1565c0">Divide by 100</span><span>21 000 g ÷ 100 balls</span></div>
+          <div class="calc-final" data-s="3">Weighted mean = 210 g &nbsp;(atoms work the exact same way!)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 15: WHAT IS RELATIVE ATOMIC MASS (Ar)? — VISUAL INTUITION (1.16, PPTX SLIDE 19) -->
+  <section class="ps" data-nomatch>
+    <h2>Relative atomic mass (<span class="em nt"><i>A</i><sub>r</sub></span>)</h2>
+    <div class="row" style="gap:44px;align-items:center">
+      <div class="fig" style="flex:1.08">
+        <svg viewBox="0 0 680 480" style="width:100%;height:100%;max-height:570px;display:block" role="img" aria-label="Visual abundance balance of chlorine showing three Cl-35 atoms and one Cl-37 atom pulling the weighted average mass to 35.5" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <radialGradient id="arCl35" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#86efac"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></radialGradient>
+            <radialGradient id="arCl37" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></radialGradient>
+          </defs>
+          <text x="340" y="38" text-anchor="middle" font-size="30" font-weight="900" fill="#111">Example: 4 typical chlorine atoms</text>
+          <!-- 3 green Cl-35 atoms on left -->
+          <g transform="translate(88,150)">
+            <circle cx="0" cy="0" r="46" fill="url(#arCl35)" stroke="#111" stroke-width="3.5"/>
+            <text x="0" y="12" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">35</text>
+          </g>
+          <g transform="translate(204,150)">
+            <circle cx="0" cy="0" r="46" fill="url(#arCl35)" stroke="#111" stroke-width="3.5"/>
+            <text x="0" y="12" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">35</text>
+          </g>
+          <g transform="translate(320,150)">
+            <circle cx="0" cy="0" r="46" fill="url(#arCl35)" stroke="#111" stroke-width="3.5"/>
+            <text x="0" y="12" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">35</text>
+          </g>
+          <!-- 1 amber Cl-37 atom on right -->
+          <g transform="translate(556,150)">
+            <circle cx="0" cy="0" r="49" fill="url(#arCl37)" stroke="#111" stroke-width="3.5"/>
+            <text x="0" y="12" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">37</text>
+          </g>
+          <text x="204" y="232" text-anchor="middle" font-size="27" font-weight="900" fill="#15803d">75% are ³⁵Cl (3 in 4)</text>
+          <text x="556" y="232" text-anchor="middle" font-size="27" font-weight="900" fill="#b45309">25% are ³⁷Cl</text>
+
+          <!-- Number line 35 to 37 -->
+          <line x1="88" y1="336" x2="592" y2="336" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+          <line x1="88" y1="316" x2="88" y2="356" stroke="#111" stroke-width="5"/>
+          <line x1="340" y1="322" x2="340" y2="350" stroke="#94a3b8" stroke-width="4"/>
+          <line x1="592" y1="316" x2="592" y2="356" stroke="#111" stroke-width="5"/>
+          <text x="88" y="394" text-anchor="middle" font-size="30" font-weight="900" fill="#15803d">35</text>
+          <text x="340" y="394" text-anchor="middle" font-size="27" font-weight="700" fill="#64748b">36 (halfway)</text>
+          <text x="592" y="394" text-anchor="middle" font-size="30" font-weight="900" fill="#b45309">37</text>
+
+          <!-- Weighted average marker at 35.5 (x = 214) -->
+          <polygon points="214,324 198,292 230,292" fill="#c8001e"/>
+          <rect x="108" y="416" width="212" height="52" rx="12" fill="#c8001e"/>
+          <text x="214" y="451" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">Aᵣ = 35.5</text>
+          <line x1="214" y1="350" x2="214" y2="416" stroke="#c8001e" stroke-width="4" stroke-dasharray="6 4"/>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.96;gap:28px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-h">Weighted average mass</div>
+          <div class="pt-b"><b><i>A</i><sub>r</sub></b> is the average mass of all the isotopes of an element, taking into account how common (<b>abundant</b>) each isotope is.</div>
+        </div>
+        <div class="pt-item" style="--pc:#005e22" data-s="1">
+          <div class="pt-h">Pulled towards the common isotope</div>
+          <div class="pt-b">Chlorine has <b>3× more <sup>35</sup>Cl</b> than <sup>37</sup>Cl, so its <i>A</i><sub>r</sub> is <b>35.5</b> — much closer to 35 than 37.</div>
+        </div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="2">
+          <div class="pt-h">No units</div>
+          <div class="pt-b"><i>A</i><sub>r</sub> is a relative mass — never write <b>g</b> at the end.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 16: CALCULATING RELATIVE ATOMIC MASS (1.17, PPTX SLIDES 20–21) -->
+  <section class="ps" data-nomatch>
+    <h2>Calculating <span class="em nt"><i>A</i><sub>r</sub></span></h2>
+    <div class="small" style="margin-bottom:14px">Multiply each isotope's mass by its abundance, add them up, then divide by the total abundance:</div>
+    <div class="ar-box">
+      <span><i>A</i><sub>r</sub> =</span>
+      <span class="ar-frac">
+        <span>(mass<sub>1</sub> × abundance<sub>1</sub>) + (mass<sub>2</sub> × abundance<sub>2</sub>) + …</span>
+        <span>total abundance</span>
+      </span>
+    </div>
+    <div class="eq-vars" style="margin-top:26px" data-s="1">
+      <div style="--vc:#005e22"><b>Given percentages?</b> Total abundance = <b>100</b> (e.g. 75% + 25% = 100).</div>
+      <div style="--vc:#c8001e"><b>Given a ratio?</b> Add the ratio parts (e.g. 3 : 1 → divide by <b>3 + 1 = 4</b>).</div>
+      <div style="--vc:#1565c0"><b>Sanity check:</b> Your answer must lie <b>between</b> the lightest and heaviest isotope!</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 16: WORKED EXAMPLE & YOUR TURN — CALCULATING Ar (1.17, PPTX SLIDES 17, 20 & 21) -->
+  <section class="ps" data-nomatch>
+    <i class="sico wb"></i>
+    <h2>Worked &amp; your turn: <span class="em nt"><i>A</i><sub>r</sub></span></h2>
+    <div class="ep-pair">
+      <div class="ep-ex">
+        <div class="ep-h">Worked example — Chlorine</div>
+        <div class="ep-step">Chlorine is <b>75% <sup>35</sup>Cl</b> and <b>25% <sup>37</sup>Cl</b> (a 3 : 1 ratio).</div>
+        <div class="ep-step"><b>1. Multiply &amp; add:</b><br>(35 × 75) + (37 × 25) = 2625 + 925 = <b>3550</b></div>
+        <div class="ep-step"><b>2. Divide by total abundance (100):</b><br>3550 ÷ 100 = <b>35.5</b></div>
+        <div class="ep-ans"><i>A</i><sub>r</sub> of Cl = 35.5 (no units ✓)</div>
+      </div>
+      <div class="ep-try">
+        <div class="ep-h">Your turn (whiteboards — to 1 d.p.)</div>
+        <div class="ep-step">
+          <b>1. Copper:</b> <span class="ep-chg">69.2% <sup>63</sup>Cu</span> and <span class="ep-chg">30.8% <sup>65</sup>Cu</span>
+          <div style="color:#005e22;font-weight:800;margin-top:6px" data-s="1">→ (63 × 69.2 + 65 × 30.8) ÷ 100 = <b>63.6</b></div>
+        </div>
+        <div class="ep-step">
+          <b>2. Magnesium (3 isotopes!):</b><br><span class="ep-chg">79% <sup>24</sup>Mg, 10% <sup>25</sup>Mg, 11% <sup>26</sup>Mg</span>
+          <div style="color:#005e22;font-weight:800;margin-top:6px" data-s="2">→ (24×79 + 25×10 + 26×11) ÷ 100 = 2432 ÷ 100 = <b>24.3</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 17: HINGE 3 — WHY IS CHLORINE 35.5? -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Why is chlorine <span class="em">35.5</span>?</h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.58;height:100%">
+        <svg viewBox="0 0 360 440" style="width:100%;height:100%;display:block" role="img" aria-label="Periodic table tile for Chlorine showing relative atomic mass 35.5 and atomic number 17" font-family="Barlow,Arial,sans-serif">
+          <rect x="26" y="24" width="308" height="392" rx="20" fill="#fefce8" stroke="#111" stroke-width="5"/>
+          <text x="180" y="108" text-anchor="middle" font-size="68" font-weight="900" fill="#c8001e">35.5</text>
+          <text x="180" y="244" text-anchor="middle" font-size="132" font-weight="900" fill="#111">Cl</text>
+          <text x="180" y="308" text-anchor="middle" font-size="38" font-weight="700" fill="#334155">chlorine</text>
+          <text x="180" y="384" text-anchor="middle" font-size="68" font-weight="900" fill="#1565c0">17</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.42;display:flex;flex-direction:column;gap:16px">
+        <div class="mid" style="font-size:38px">Why is the relative atomic mass of chlorine <b>35.5</b>?</div>
+        <div class="opts hinge">
+          <div class="opt"><b>A</b><span>Every chlorine atom contains 17 protons and <b>18.5 neutrons</b></span></div>
+          <div class="opt"><b>B</b><span>50% of chlorine atoms are <sup>35</sup>Cl and 50% are <sup>36</sup>Cl</span></div>
+          <div class="opt correct" data-s="1"><b>C</b><span>Weighted mean of <b>75% <sup>35</sup>Cl</b> (18 n) and <b>25% <sup>37</sup>Cl</b> (20 n)</span></div>
+          <div class="opt"><b>D</b><span>The 17 orbiting electrons add 0.5 to the mass of <sup>35</sup>Cl</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">⚠ An atom can NEVER have half a neutron — decimal <i>A</i><sub>r</sub> values always come from isotope mixtures!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 18: INTERACTIVE PRACTICE & PRINTABLE WORKSHEET -->
+  <section class="ps" data-nomatch>
+    <h2>Practise: <span class="em">Elements 1–20</span></h2>
+    <div style="margin:auto 0;display:flex;flex-direction:column;gap:24px">
+      <a class="linkcard" href="/interactive/elements-game/" target="_blank" rel="noopener">
+        <span class="ic">⚛️</span>
+        <span class="lt"><b>Interactive game</b><span>Elements 1–20: fast atomic number, mass number &amp; particle fluency</span><small>/interactive/elements-game/ · Solo &amp; team modes ↗</small></span>
+      </a>
+      <a class="linkcard" href="/printables/worksheets/chemistry/ks4/1c_atomic_structure.html" target="_blank" rel="noopener">
+        <span class="ic">📄</span>
+        <span class="lt"><b>Printable worksheet</b><span>Chemistry 1c: Atomic structure, isotopes &amp; <i>A</i><sub>r</sub> calculations</span><small>/printables/worksheets/chemistry/ks4/1c_atomic_structure.html ↗</small></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- SLIDES 19–21: DIAGRAM QUESTIONS (C1.15-d1, C1.16-d1, C1.16-d2) -->
+  <section class="ps"><h2>Diagram question 1</h2><div data-comp="dq" data-id="C1.15-d1" data-seed="911878215"></div></section>
+  <section class="ps"><h2>Diagram question 2</h2><div data-comp="dq" data-id="C1.16-d1" data-seed="1288744788"></div></section>
+  <section class="ps"><h2>Diagram question 3</h2><div data-comp="dq" data-id="C1.16-d2" data-seed="1833321177"></div></section>
+
+  <!-- SLIDES 22–33: EXAM QUESTIONS & CLEANLY SPLIT MARK SCHEMES -->
+  <section class="ps" data-nomatch><h2>Exam question: subatomic table</h2><div data-comp="examq" data-id="C1c-01" data-part="a" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: subatomic table</h2><div data-comp="examq" data-id="C1c-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam question: neutral atoms</h2><div data-comp="examq" data-id="C1c-01" data-part="b" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: neutral atoms</h2><div data-comp="examq" data-id="C1c-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam question: nuclear symbols</h2><div data-comp="examq" data-id="C1c-03" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: fluorine (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C1c-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: nuclear mass (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C1c-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam question: copper isotopes</h2><div data-comp="examq" data-id="C1c-04" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: copper (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C1c-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: copper (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C1c-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam question: magnesium <span class="nt"><i>A</i><sub>r</sub></span></h2><div data-comp="examq" data-id="C1c-05" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: magnesium (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C1c-05" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: magnesium (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C1c-05" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-auto="quiz"></section>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="_assets/chem.js"></script>
+<script src="_assets/exam-bank.js"></script>
+<script src="_assets/lesson.js"></script>
+</body>
+</html>

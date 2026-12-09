@@ -4,106 +4,178 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Game showcase | Cakebread Admin</title>
+<title>Breadventure Land · Complete Game Showcase</title>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Admin-only showcase of everything in Breadventure Land (17 Nov 2026). Everything is drawn from the game's own files
-   (bland.js, adventurer-shell.js, adventurer-items.js, adventurer-pixel.js, misconceptions.js, questions.js), so it stays
-   up to date as the game grows. Nothing here writes anything. */
-:root{--ink:#111;--cream:#eeeae0;--paper:#fff;--muted:#5a5a5a;--line:#d8d3c4;--soft:#f6f4ee;--green:#00a03a;--dk:#005e22;--b:#16a34a;--c:#dc2626;--p:#d97706}
+/* Single unified showcase of everything in Breadventure Land (Act 1, Ch. 2, Act 2+ & Act 3).
+   Drawn live directly from the game files (bland.js, exp-sprites.js, exp-world.js, exp-systems.js,
+   exp-dungeons.js, exp-endgame.js, adventurer-shell.js, adventurer-items.js, adventurer-pixel.js,
+   misconceptions.js, questions.js). Writes nothing to student data. */
+:root{--ink:#111;--cream:#eeeae0;--paper:#fff;--muted:#5a5a5a;--line:#d8d3c4;--soft:#f6f4ee;--green:#00a03a;--dk:#005e22;--b:#16a34a;--c:#dc2626;--p:#d97706;--purp:#7c3aed}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Barlow',Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.4;font-size:15px}
+body{font-family:'Barlow',Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45;font-size:15px}
 a{color:var(--dk)}
 h1,h2,h3,.big{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:900;text-transform:uppercase;line-height:1.05}
-header{background:#111;color:var(--cream);padding:12px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header img{width:44px}header h1{font-size:28px}header h1 span{color:var(--green)}
-.hhome{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
-.hsite{color:#bbb;font-size:14px;font-weight:700;text-decoration:none;border:1px solid #444;padding:3px 10px}.hsite:hover{color:#fff;border-color:#888}
-.gate{max-width:460px;margin:60px auto;background:var(--paper);border:2px solid var(--ink);padding:24px;text-align:center}.gate p{margin:10px 0 16px;color:var(--muted)}
+header{background:#111;color:var(--cream);padding:12px 22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:4px solid #facc15}
+header img{width:42px}header h1{font-size:28px}header h1 span{color:#facc15}
+.hhome{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;margin-right:auto}
+.hsite{color:#ddd;font-size:13.5px;font-weight:700;text-decoration:none;border:1.5px solid #444;padding:5px 11px;border-radius:4px}.hsite:hover{color:#fff;border-color:#facc15}
+.hsite.play{background:#facc15;color:#111;border-color:#facc15}.hsite.play:hover{background:#fde047}
 .btn{display:inline-block;background:var(--ink);color:var(--cream);border:2px solid var(--ink);padding:7px 14px;font:700 14px 'Barlow',Arial;cursor:pointer;text-decoration:none}
-.btn.alt{background:var(--paper);color:var(--ink)}.btn.sm{padding:3px 9px;font-size:13px}
-.layout{display:grid;grid-template-columns:200px 1fr;gap:22px;max-width:1500px;margin:0 auto;padding:18px 22px 80px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.btn.alt{background:var(--paper);color:var(--ink)}.btn.gold{background:#facc15;color:#111}.btn.sm{padding:4px 9px;font-size:12.5px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:22px;max-width:1540px;margin:0 auto;padding:18px 22px 90px}
+@media(max-width:940px){.layout{grid-template-columns:1fr}}
 nav.toc{position:sticky;top:12px;align-self:start;background:var(--paper);border:2px solid var(--ink);padding:10px 12px;max-height:calc(100vh - 24px);overflow:auto}
-nav.toc b{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:17px;display:block;margin-bottom:4px}
-nav.toc a{display:block;padding:3px 0;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}nav.toc a:hover{color:var(--green)}
-nav.toc a small{color:var(--muted);font-weight:400}
-@media(max-width:900px){nav.toc{position:static;display:flex;flex-wrap:wrap;gap:4px 12px;max-height:none}nav.toc b{width:100%}}
-section.sec{margin-bottom:34px;scroll-margin-top:10px}
-section.sec>h2{font-size:34px;border-bottom:4px solid var(--ink);padding-bottom:4px;margin-bottom:6px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+nav.toc b{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:16px;display:block;margin:8px 0 3px;color:var(--purp);border-bottom:1.5px solid var(--line);padding-bottom:2px}
+nav.toc b:first-child{margin-top:0}
+nav.toc a{display:block;padding:3px 0;text-decoration:none;color:var(--ink);font-weight:600;font-size:13.5px}nav.toc a:hover{color:var(--green)}
+@media(max-width:940px){nav.toc{position:static;display:flex;flex-wrap:wrap;gap:4px 12px;max-height:none}nav.toc b{width:100%}}
+main{min-width:0}
+section.sec{margin-bottom:38px;scroll-margin-top:12px}
+section.sec>h2{font-size:34px;border-bottom:4px solid var(--ink);padding-bottom:4px;margin-bottom:8px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 section.sec>h2 small{font-family:'Barlow',Arial;font-size:15px;font-weight:600;text-transform:none;color:var(--muted)}
-.lede{color:#333;margin-bottom:12px;max-width:900px}
-h3{font-size:22px;margin:18px 0 8px}
+.part-banner{background:#111;color:#fff;padding:10px 16px;margin:34px 0 18px;border-left:10px solid #facc15;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.part-banner.green{border-left-color:#16a34a}.part-banner.orange{border-left-color:#f97316}
+.part-banner h2{font-size:28px;color:#facc15;margin:0}.part-banner.green h2{color:#86efac}.part-banner.orange h2{color:#fdba74}
+.part-banner span{font-size:14px;color:#d4d4d8}
+.lede{color:#27272a;margin-bottom:12px;max-width:960px}
+h3{font-size:22px;margin:20px 0 8px}
 .card{background:var(--paper);border:2px solid var(--ink);padding:12px 14px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(var(--w,300px),100%),1fr))}
-.storybox .pics{flex-wrap:wrap}.storybox .pics img{max-width:30%;height:auto}
 img.px,.px img{image-rendering:pixelated;image-rendering:crisp-edges}
-.muted{color:var(--muted)}.small{font-size:13px}
+.muted{color:var(--muted)}.small{font-size:13.5px}
 .tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border:1.5px solid currentColor;margin:0 4px 2px 0;white-space:nowrap}
-.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0 24px}
-.kpi{background:var(--paper);border:2px solid var(--ink);padding:8px 12px;text-decoration:none;color:var(--ink)}.kpi .big{font-size:36px}.kpi small{display:block;color:var(--muted);font-size:13px}
-a.kpi:hover{background:#fffbe6}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px;margin-top:6px}.kv dt{font-weight:700;color:var(--muted)}
 table{border-collapse:collapse;width:100%;background:var(--paper)}
-th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--soft)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .wrapx{overflow-x:auto;border:2px solid var(--ink)}
 q{font-style:italic}q::before,q::after{content:''}
-/* maps */
+
+/* Working 60x38 Continent Map + Act 1-2 Maps */
+.cmap-wrap{border:3px solid var(--ink);background:#14131d;color:#fff;margin-bottom:10px}
+.cmap-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:9px 14px;background:#111;border-bottom:2px solid #312e44}
+.cmap-head b{font:900 20px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15}
+.cmap-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:7px 12px;background:#1d1b29;border-bottom:1.5px solid #312e44}
+.cmap-grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.cmap-grp span{font-size:11px;font-weight:700;text-transform:uppercase;color:#a1a1aa;margin-right:3px}
+.cmap-bar button{padding:4px 8px;font:700 12px Barlow,Arial;border:1.5px solid #52525b;background:#181820;color:#e4e4e7;cursor:pointer;border-radius:3px}
+.cmap-bar button.on{background:#facc15;color:#111;border-color:#111}
+.cmap-jumps{padding:6px 12px;background:#181820;border-bottom:1.5px solid #312e44;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.cmap-jumps button{padding:3px 7px;font:700 11.5px Barlow,Arial;border:1px solid #52525b;background:#232132;color:#e4e4e7;cursor:pointer;border-radius:3px}
+.cmap-jumps button:hover{background:#facc15;color:#111;border-color:#111}
+.cmap-vp{width:100%;height:min(620px,72vh);overflow:auto;background:#3b8ec2;cursor:grab;user-select:none}
+.cmap-vp svg{display:block;min-width:0;width:auto}
+.cmap-info{padding:10px 14px;background:#fffdf5;color:#111;border-top:2px solid var(--ink);font-size:14px}
+.cmap-pname{font:700 9.5px Barlow,Arial,sans-serif;fill:#111;stroke:#fff;stroke-width:2.8px;paint-order:stroke;pointer-events:none}
 .mapbox{border:3px solid var(--ink);background:#4f9fd1;overflow:auto;position:relative}
 .mapbox.dark{background:#2b2733}
-.mapbox svg{display:block;width:100%;min-width:900px;height:auto}
-.mapbox svg a:hover image{filter:drop-shadow(0 0 3px #fde047) drop-shadow(0 0 2px #fde047)}
+.mapbox svg{display:block;width:100%;min-width:860px;height:auto}
+.mapbox svg a:hover image{filter:drop-shadow(0 0 3px #fde047)}
 .rgn{font:900 12.5px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase;letter-spacing:2.5px;fill:#fff;stroke:#1f2937;stroke-opacity:.6;stroke-width:2.6px;paint-order:stroke;pointer-events:none;opacity:.85}
 .rgn.wtr{fill:#e0f2fe;stroke:#1e5a85;font-style:italic;font-size:11.5px}
 .pname{font:700 9.5px Barlow,Arial,sans-serif;fill:#111;stroke:#fff;stroke-width:2.6px;paint-order:stroke;pointer-events:none}
 .dark .pname{fill:#fff;stroke:#111}
 .lava{animation:lava 2.4s ease-in-out infinite alternate}@keyframes lava{from{opacity:.15}to{opacity:.75}}
-.maptools{display:flex;gap:8px;align-items:center;margin:6px 0 8px;flex-wrap:wrap}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:6px}.legend i{display:inline-block;width:12px;height:12px;border:1px solid #0003;vertical-align:-2px;margin-right:4px}
-/* bosses */
+.maptools{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:6px}.legend i{display:inline-block;width:12px;height:12px;border:1px solid #0003;vertical-align:-2px;margin-right:4px}
+
+/* Linked Plot Timeline */
+.plot-wrap{display:grid;gap:14px}
+.plot-act{background:var(--paper);border:2.5px solid var(--ink);border-left:10px solid var(--act-col,#7c3aed);padding:15px 18px}
+.plot-act .akick{font:800 12px/1 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:1px;color:var(--act-col,#7c3aed);margin-bottom:4px}
+.plot-act h3{margin:0 0 8px;font-size:25px}
+.plot-act p{margin:0 0 8px;font-size:15px;color:#27272a}
+.plot-act p:last-child{margin-bottom:0}
+.plot-link{display:inline-block;margin-top:4px;padding:4px 9px;background:#fef9c3;border:1.5px solid #ca8a04;font-size:13px;font-weight:700;color:#713f12}
+.plot-threads{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+.plot-thread{background:var(--soft);border:1.5px solid var(--ink);border-top:4px solid var(--tc,#111);padding:9px 11px;font-size:13.5px}
+.plot-thread b{display:block;font:900 16px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:3px}
+.note-card{background:#fef9c3;border:1.5px solid #ca8a04;padding:8px 10px;font-size:13px}
+.storybox{background:#111;color:#e5e5e5;border:3px solid #facc15;padding:15px 17px}.storybox h2{color:#facc15;font-size:24px}.storybox .ch{color:#facc15;font:700 12px Barlow;text-transform:uppercase;letter-spacing:2px}
+.storybox .pics{display:flex;gap:12px;align-items:flex-end;margin:8px 0;flex-wrap:wrap}.storybox .pics img{image-rendering:pixelated;max-width:30%;height:auto}.storybox p{margin:6px 0}
+
+/* Playthrough Pace Bar */
+.pt-pace{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 12px;background:var(--paper);border:2px solid var(--ink);padding:8px 12px}
+.pt-pace button{font:700 13px Barlow,Arial;padding:5px 11px;border:2px solid var(--ink);background:#fff;cursor:pointer;border-radius:999px}
+.pt-pace button.on{background:#111;color:#facc15}
+.pt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 12px}
+.pt-kpi{background:var(--paper);border:2px solid var(--ink);border-top:6px solid #7c3aed;padding:10px 12px}
+.pt-kpi.g{border-top-color:#16a34a}.pt-kpi.y{border-top-color:#eab308}.pt-kpi.r{border-top-color:#dc2626}
+.pt-kpi .lbl{font:800 11px/1.2 Barlow,Arial;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.pt-kpi .big{font-size:28px;margin:2px 0}.pt-kpi .sub{font-size:12.5px;color:#333}
+tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
+
+/* Gallery cards & Pixel stages */
+.stage{min-height:102px;display:flex;align-items:center;justify-content:center;gap:10px;background:#1b1824;border:1.5px solid var(--ink);padding:9px;border-radius:4px;margin-bottom:8px}
+.stage.day{background:linear-gradient(#cfe8f7 0 65%,#9fcf6e 65%)}
+.stage.lab{background:linear-gradient(#f1f5f9 0 65%,#cbd5e1 65%)}
+.stage.soft{background:var(--soft)}
+.px-multi{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;background:#16141f;border:2px solid var(--ink);border-radius:4px;padding:8px;margin-bottom:8px}
+.px-ver{display:flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(180deg,#262336 0%,#1c1928 73%,#2c3b29 73%);border:1.5px solid #3f3a54;border-radius:4px;padding:6px 4px;text-align:center}
+.px-ver img{cursor:zoom-in}
+.px-ver span{font:700 11px/1.15 Barlow,Arial;color:#f4f4f5}
 .boss{display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
-.frames{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}.frames figure{text-align:center}.frames img{width:112px;height:112px;background:#b9d77f;border:2px solid var(--ink)}
+.frames{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}.frames figure{text-align:center}.frames img{width:min(108px,28vw);height:auto;background:#b9d77f;border:2px solid var(--ink)}
 .frames figcaption{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted)}
-.frames img{width:min(112px,28vw);height:auto}
 .story{margin-top:8px;border-left:5px solid #7c3aed;background:#f5f3ff;padding:6px 10px;font-size:14px}.story p{margin:3px 0}
-.hp{height:12px;border:2px solid var(--ink);background:#eee;margin:4px 0}.hp i{display:block;height:100%;background:#e11d48}
+.hp{height:11px;border:2px solid var(--ink);background:#eee;margin:4px 0}.hp i{display:block;height:100%;background:#f59e0b}
 .mon{display:flex;gap:12px;align-items:flex-start}.mon img{width:80px;height:80px;flex:none;background:var(--soft);border:2px solid var(--ink)}
 .mon b{font-family:'Barlow Condensed',sans-serif;font-size:20px;text-transform:uppercase;display:block;line-height:1.05}
-/* misconceptions */
 .misc{border-left:10px solid var(--sc)}.misc .top{display:flex;gap:10px;align-items:center}.misc .top img{width:64px;height:64px;flex:none}
 .misc .top b{font-family:'Barlow Condensed',sans-serif;font-size:20px;text-transform:uppercase;line-height:1.05;display:block}
 .misc ul{margin:4px 0 0 18px;font-size:14px}.misc .truth{margin-top:6px;background:#f0fdf4;border-left:4px solid #16a34a;padding:5px 8px;font-size:14px}
 .sci-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.sci-tabs button{font:700 15px Barlow,Arial;padding:5px 12px;border:2px solid var(--ink);background:#fff;cursor:pointer;color:var(--sc)}.sci-tabs button.on{background:var(--sc);color:#fff}
-/* sprites, items, looks */
 .tiles{display:flex;flex-wrap:wrap;gap:10px}
-.tile{background:var(--paper);border:2px solid var(--ink);padding:6px;text-align:center;width:var(--tw,120px)}
-.tile img{display:block;margin:0 auto;width:var(--iw,88px);height:auto}
+.tile{background:var(--paper);border:2px solid var(--ink);padding:6px;text-align:center;width:var(--tw,116px)}
+.tile img{display:block;margin:0 auto;width:var(--iw,84px);height:auto}
 .tile span{display:block;font-size:12px;font-weight:700;margin-top:3px;word-break:break-word}.tile small{display:block;font-size:11px;color:var(--muted)}
 .item{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:start}
-.item .ic{width:72px;height:72px;background:var(--soft);border:2px solid var(--ink);padding:4px}
-.item .fig{width:66px;height:auto;background:#b9d77f;border:2px solid var(--ink)}
+.item .ic{width:70px;height:70px;background:var(--soft);border:2px solid var(--ink);padding:4px}
+.item .fig{width:64px;height:auto;background:#b9d77f;border:2px solid var(--ink)}
 .item b{font-family:'Barlow Condensed',sans-serif;font-size:19px;text-transform:uppercase;line-height:1.05;display:block}
 .r-common{color:#475569}.r-uncommon{color:#16a34a}.r-rare{color:#2563eb}.r-lowkey{color:#7c3aed}.r-unhinged{color:#db2777}.r-legend{color:#b45309}
-.stats{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;font-weight:700;margin-top:3px}.stats span{white-space:nowrap}
 .cnt{font-family:'Barlow',Arial,sans-serif;font-size:14px;font-weight:600;text-transform:none;color:var(--muted)}
-main{min-width:0}
-.faces{display:flex;flex-wrap:wrap;gap:12px}.faces figure{text-align:center}.faces img{height:120px;background:#fff;border:2px solid var(--ink)}.faces figcaption{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted)}
-.storybox{background:#111;color:#e5e5e5;border:3px solid #facc15;padding:16px 18px}.storybox h2{color:#facc15;font-size:26px}.storybox .ch{color:#facc15;font:700 12px Barlow;text-transform:uppercase;letter-spacing:2px}
-.storybox .pics{display:flex;gap:12px;align-items:flex-end;margin:8px 0}.storybox .pics img{image-rendering:pixelated}.storybox p{margin:6px 0}
-.swatch{display:inline-block;width:46px;height:46px;border:2px solid var(--ink);vertical-align:middle}
+.faces{display:flex;flex-wrap:wrap;gap:12px}.faces figure{text-align:center}.faces img{height:116px;background:#fff;border:2px solid var(--ink)}.faces figcaption{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted)}
+.swatch{display:inline-block;width:42px;height:42px;border:2px solid var(--ink);vertical-align:middle}
+.choice-box{margin-top:6px;padding:7px 9px;background:#f8fafc;border-left:4px solid #7c3aed;font-size:13px}.choice-box ul{margin:4px 0 0 18px}
+.exp-badge{display:inline-block;font:800 11px/1 ui-monospace,Consolas,monospace;background:#111;color:#facc15;padding:2px 6px;border-radius:3px}
+
+/* Pending / Yet to be approved review cards */
+.pend-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff7ed;border:2.5px solid #ea580c;padding:10px 14px;margin-bottom:14px}
+.pend-card{background:#fffef8;border:2px solid var(--ink);border-top:6px solid #f97316;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.pend-card.ok{border-top-color:#16a34a;background:#f0fdf4}.pend-card.no{border-top-color:#dc2626;background:#fef2f2}
+.pvote{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px}
+.pvote-row{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.pbtn{font:700 12px Barlow,Arial;padding:5px 10px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;border-radius:3px}
+.pbtn.yes.on{background:#16a34a;color:#fff}.pbtn.no.on{background:#dc2626;color:#fff}
+.pnote{width:100%;font:400 13px Barlow,Arial;padding:5px 8px;border:1.5px solid #cbd5e1;border-radius:4px}
+
+/* Lightbox for clicking sprites */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(10,10,14,.92);display:none;align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:12px}
+.lb.on{display:flex}
+.lb img{width:min(76vw,340px);height:auto;border:3px solid #facc15;background:#1b1824;padding:12px;image-rendering:pixelated;image-rendering:crisp-edges}
+.lb-cap{color:#fff;font:700 16px/1.3 Barlow,Arial;text-align:center;max-width:760px}
+.lb-close{position:fixed;top:16px;right:20px;font:900 15px/1 Barlow,Arial;padding:8px 14px;background:#facc15;color:#111;border:2px solid #111;cursor:pointer}
 </style>
 </head>
 <body>
-<header><a class="hhome" href="/" title="The website"><img src="/img/mascot/head-pixel-hd.webp" alt=""><h1>Game <span>showcase</span></h1></a><a class="hsite" href="/staging-review/#showcases" style="color:#facc15;border-color:#facc15">← Staging Review Hub</a><a class="hsite" href="/">← Website</a><a class="hsite" href="/breadventure/">Questing menu</a></header>
+<header>
+  <a class="hhome" href="/" title="Cakebread Science"><img src="/img/mascot/head-pixel-hd.webp" alt=""><h1>Breadventure Land · <span>Complete Showcase</span></h1></a>
+  <a class="hsite play" href="/breadventure/adventurer-map.html?exp=1">▶ Play Act 2+ Map (?exp=1)</a>
+  <a class="hsite" href="/staging-review/#showcases">← Staging Review Hub</a>
+  <a class="hsite" href="/breadventure/">Questing menu</a>
+  <a class="hsite" href="/">← Website</a>
+</header>
 <script src="/admin/admin-nav.js"></script>
-<div class="gate" id="gate" style="display:none"></div>
-<div class="layout" id="layout" hidden>
+<div class="layout" id="layout">
   <nav class="toc" id="toc"></nav>
   <main id="main"></main>
 </div>
+<div class="lb" id="lb"><button type="button" class="lb-close" id="lbClose">✕ Close</button><img id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div></div>
+
 <script>window.QE_PASSIVE = true;</script>
 <script src="/js/firebase-config.js"></script>
 <script src="/js/admin-config.js"></script>
@@ -120,28 +192,39 @@ main{min-width:0}
 <script src="/breadventure/adventurer-items.js"></script>
 <script src="/breadventure/adventurer-pixel.js"></script>
 <script src="/breadventure/bland.js"></script>
+<script src="/breadventure/exp-sprites.js"></script>
+<script src="/breadventure/exp-world.js"></script>
+<script src="/breadventure/exp-systems.js"></script>
+<script src="/breadventure/exp-dungeons.js"></script>
+<script src="/breadventure/exp-endgame.js"></script>
 <script src="/breadventure/adventurer-shell.js"></script>
 <script src="/breadventure/misconceptions.js"></script>
 <script>
-/* NB: questions.js / gens.js own the globals M, T, MH, TH, G, R, sub, QUESTIONS… — don't declare those here. */
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ic = (n, sw) => ADV.icon(n, sw);
-const SCOL = { B: '#16a34a', C: '#dc2626', P: '#d97706', b: '#16a34a', c: '#dc2626', p: '#d97706' }, SNAME = { b: 'Biology', c: 'Chemistry', p: 'Physics', B: 'Biology', C: 'Chemistry', P: 'Physics' };
+const SCOL = { B: '#16a34a', C: '#dc2626', P: '#d97706', b: '#16a34a', c: '#dc2626', p: '#d97706' };
+const SNAME = { b: 'Biology', c: 'Chemistry', p: 'Physics', B: 'Biology', C: 'Chemistry', P: 'Physics' };
 const P_ = BL.PLACES, layerOf = k => BL.unkey(k)[1] >= BL.UNDER0 ? 'Underworld' : 'Surface';
 const SUBS = {}; QE.allSubs().forEach(s => SUBS[s.key] = s);
 const subName = k => SUBS[k] ? SUBS[k].name : k;
 const TOPIC = {}; SPEC.forEach(sc => sc.topics.forEach(t => TOPIC[sc.name[0] + t.n] = t.name));
 const ITEM = id => ADV_ITEMS.find(i => i.id === id);
-const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const studioSrc = (grp, key, idx = 0) => {
+  if (typeof BV_STUDIO === 'undefined') return '';
+  const a = BV_STUDIO.resolve(grp, key);
+  return (a[idx] && a[idx].src) || (a[0] && a[0].src) || '';
+};
+const miniSrc = key => (typeof BV_STUDIO !== 'undefined' && BV_STUDIO.mini) ? BV_STUDIO.mini(key) : '';
 
-/* ===================== the world maps (drawn like the real map, without fog) ===================== */
+/* ===================== Act 1-2 World Map Renderer (fog-free) ===================== */
 const HX = 30, W3 = Math.sqrt(3) * HX, VBW = Math.ceil(W3 * (BL.COLS + 0.5) + 8);
 const ctr = (c, r) => [W3 * (c + 0.5 * (r & 1)) + W3 / 2 + 4, HX * 1.5 * r + HX + 4];
 const corner = (x, y, i, rr = HX) => { const a = Math.PI / 180 * (60 * i - 30); return [x + rr * Math.cos(a), y + rr * Math.sin(a)]; };
 const hexPts = (x, y, rr = HX) => [0, 1, 2, 3, 4, 5].map(i => corner(x, y, i, rr).map(v => v.toFixed(1)).join(',')).join(' ');
 const shade = (hex, amt) => { const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v + amt * 255))); return '#' + [f(n >> 16), f((n >> 8) & 255), f(n & 255)].map(v => v.toString(16).padStart(2, '0')).join(''); };
 const im = (href, x, y, w, extra = '') => `<image href="${href}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w}" height="${w}" style="image-rendering:pixelated" ${extra}/>`;
+
 function regions(R0, R1) {
   const seen = new Set(), out = [];
   for (let r = R0; r < R1; r++) for (let c = 0; c < BL.COLS; c++) {
@@ -160,16 +243,8 @@ function regions(R0, R1) {
   });
   return h;
 }
-const SHORE_COL = {
-  S: ['#cbd5e1', '#ffffff'], M: ['#64748b', '#e2e8f0'], m: ['#4d6b47', '#bef264'],
-  b: ['#3f7668', '#99f6e4'], j: ['#785946', '#e2e8f0'], r: ['#848a47', '#d9f99d'],
-  F: ['#7da668', '#ffffff'], _: ['#f1e2b4', '#ffffff']
-};
-const ROADS = [
-  ['7,4', '8,4', '9,4', '10,4', '11,4', '12,4'],
-  ['7,4', '6,5', '6,6', '7,6', '7,7', '8,7', '9,7'],
-  ['6,5', '5,5', '4,5', '3,5', '2,5']
-];
+const SHORE_COL = { S: ['#cbd5e1', '#ffffff'], M: ['#64748b', '#e2e8f0'], m: ['#4d6b47', '#bef264'], b: ['#3f7668', '#99f6e4'], j: ['#785946', '#e2e8f0'], r: ['#848a47', '#d9f99d'], F: ['#7da668', '#ffffff'], _: ['#f1e2b4', '#ffffff'] };
+const SURF_ROADS = [['7,4','8,4','9,4','10,4','11,4','12,4'], ['7,4','6,5','6,6','7,6','7,7','8,7','9,7'], ['6,5','5,5','4,5','3,5','2,5']];
 const elevOf = t => 'MSj'.includes(t) ? 2 : (!t || BL.WATER.has(t) || t === 'B') ? 0 : 1;
 
 function worldSVG(under, names) {
@@ -193,11 +268,8 @@ function worldSVG(under, names) {
       const c1 = corner(x, y, 1, HX + .5), c2 = corner(x, y, 2, HX + .5), c3 = corner(x, y, 3, HX + .5);
       for (const [d, a, b] of [[1, c1, c2], [2, c2, c3]]) {
         const [nc, nr] = BL.nb(c, r, d), nt = T(nc, nr);
-        if (BL.WATER.has(nt) && (!under || nt !== '#')) {
-          land += `<polygon points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${b[0].toFixed(1)},${(b[1] + drop).toFixed(1)} ${a[0].toFixed(1)},${(a[1] + drop).toFixed(1)}" fill="${skCol}" stroke="#1b1b1f" stroke-width=".75"/>`;
-        } else if (!under && el > elevOf(nt) && !BL.WATER.has(nt)) {
-          ridges += `<polygon points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${b[0].toFixed(1)},${(b[1] + 5).toFixed(1)} ${a[0].toFixed(1)},${(a[1] + 5).toFixed(1)}" fill="${skCol}" stroke="#1b1b1f66" stroke-width=".7"/>`;
-        }
+        if (BL.WATER.has(nt) && (!under || nt !== '#')) land += `<polygon points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${b[0].toFixed(1)},${(b[1] + drop).toFixed(1)} ${a[0].toFixed(1)},${(a[1] + drop).toFixed(1)}" fill="${skCol}" stroke="#1b1b1f" stroke-width=".75"/>`;
+        else if (!under && el > elevOf(nt) && !BL.WATER.has(nt)) ridges += `<polygon points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${b[0].toFixed(1)},${(b[1] + 5).toFixed(1)} ${a[0].toFixed(1)},${(a[1] + 5).toFixed(1)}" fill="${skCol}" stroke="#1b1b1f66" stroke-width=".7"/>`;
       }
       land += `<polygon points="${hexPts(x, y, HX + .5)}" fill="${shade(L.col, (BL.hash(c, r, 4) - .5) * .09)}" stroke="${shade(L.col, -.14)}" stroke-width=".9"/>`;
       const u4 = corner(x, y, 4, HX - 1.3), u5 = corner(x, y, 5, HX - 1.3), u0 = corner(x, y, 0, HX - 1.3);
@@ -230,7 +302,7 @@ function worldSVG(under, names) {
     if (!under && BL.CRUMBS.includes(k)) things += im(ic('crumbs'), x - 18, y - 14, 36);
   }
   if (!under) {
-    ROADS.forEach(rp => {
+    SURF_ROADS.forEach(rp => {
       for (let i = 0; i < rp.length - 1; i++) {
         const [x1, y1] = ctr(...BL.unkey(rp[i])), [x2, y2] = ctr(...BL.unkey(rp[i + 1]));
         roads += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#78350f" stroke-width="6.5" stroke-linecap="round" opacity=".5"/><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e7d3a1" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="6 4"/>`;
@@ -241,231 +313,932 @@ function worldSVG(under, names) {
   return `<svg viewBox="0 ${y0.toFixed(1)} ${VBW} ${h}" role="img" aria-label="${under ? 'The Underworld' : 'Breadventure Land'}, whole map"><rect y="${y0 - 60}" width="${VBW}" height="${h + 120}" fill="${under ? '#2b2733' : '#4f9fd1'}"/>${water}${land}${ridges}${coast}<g>${roads}</g>${decor}<g>${regions(R0, R1)}</g>${things}${labels}</svg>`;
 }
 
-/* ===================== sections ===================== */
-const SECS = [];
-const sec = (id, title, sub, html) => SECS.push({ id, title, sub, html });
+/* ===================== Act 2+ 60x38 Continent SVG (Studio Pixel Art, Fog-Free) ===================== */
+const EXP_BIOME_META = {
+  heart:       { name: 'Cakeland Island (Act 1–2)', col: '#9fcf6e', note: 'Untouched live 1:1 20×13 starter island inside the Great Inland Lake' },
+  labcity:     { name: 'Lab City & Leafy Outskirts', col: '#e7dfd1', note: 'Cobbled hub, Mall, 4 Chapter Houses, leafy lakeside promenade & Buried First Lab hatch' },
+  valley:      { name: 'Equilibrium Valley (Rivendell)', col: '#63c48a', note: 'Bioluminescent waterfall gorge, First-Lab Waterwheel & daily +2 Moves Spring' },
+  fungal:      { name: 'Deep Fungal Woods', col: '#569748', note: 'Ring 1 Biology · Compost Guildhall, glowing spore glades & Dormant Seed Vault' },
+  jungle:      { name: 'The Old Mini Greenhouse', col: '#367c47', note: 'Ring 2 Biology (Gate 3) · 300-ft feral conservatory rainforest & terracotta clearings' },
+  osmosis:     { name: 'The Osmosis Fjord', col: '#5ca89a', note: 'Ring 2 Biology (Gate 4) · Deep coastal fjord & Semi-Permeable Lighthouse' },
+  sublimation: { name: 'Sublimation Crags', col: '#e4effa', note: 'Ring 2 Chemistry · Dry-ice cliffs, alpine shale & Overdue Library Annex' },
+  crammer:     { name: 'The Syllabus Plateau', col: '#e5e2d8', note: 'Ring 3 Exam Hall (Gate 8) · Cliff-ringed beige exam courtyards & clipped hedges' },
+  static:      { name: 'Static Hills', col: '#9aa5d6', note: 'Ring 2 Physics · Storm-slate hills & Voltage Spire, patrolled by Kevin the Last Electron' },
+  orchard:     { name: 'Upside-Down Orchard', col: '#8bd683', note: 'Ring 2 Physics · Floating Picnic & Giant Fallen Apple Crater' },
+  clock:       { name: 'Clockwork Clockfields', col: '#ebd48e', note: 'Ring 1 Physics · Sunlit golden plains, Pendulum Windmill & Grand Clocktower' },
+  magnetic:    { name: 'Magnetic Badlands', col: '#b87b60', note: 'Ring 3 Physics (Gate 6) · Iron-red badlands, Lodestone Quarry & Sea-Stack Cove' },
+  shallows:    { name: 'Copper Sulphate Shallows', col: '#38bdf8', note: 'Ring 1 Chemistry · Electric blue in Rain, white anhydrous powder in Sun + sandy bars' },
+  prism:       { name: 'Prism Peaks', col: '#d4b5ff', note: 'Ring 3 Physics (Gate 7) · Pale quartz peaks, rainbow meadows, Stellar Observatory & Prism Islet' },
+  oil:         { name: 'Cracking Oil-Fields', col: '#838b96', note: 'Ring 2 Bio/Chem · Fractional Espresso Café, Cracking Tower & hydrocarbon basins' },
+  reef:        { name: 'The Alkali Flats', col: '#74d4f5', note: 'Ring 2 Chemistry (Soft Gate 5) · Fizzing salt-bay & Halide Bullies' },
+  echo:        { name: 'The Echo Canyons', col: '#df944d', note: 'Ring 3 Physics (Gate 7) · Terracotta mesas, Acoustic Stone Arch & Whispering Amphitheatre' },
+  mtn:         { name: 'Impassable Mountains (Blocked)', col: '#636e7c', note: 'COMPLETELY BLOCKED — cannot walk or hop over; use passes & pathway dungeons' },
+  cliff:       { name: 'Steep Cliff Wall (Pogo Only)', col: '#8f4a2e', note: 'BLOCKED without Sentient Pogo Stick (F = kx cliff leap)' },
+  bog:         { name: 'Sticky Bog', col: '#6a9685', note: 'Costs 2 moves to cross unless riding Wheelie Bin with Ambitions' },
+  bridge:      { name: 'Wooden Bridge', col: '#b45309', note: 'Crosses rivers & Great Inland Lake (0 moves on Swivel Chair)' },
+  gate_path:   { name: 'Ancient Gate Causeway', col: '#6366f1', note: 'Eastern exit from Cakeland (18,7) across the Great Inland Lake' },
+  river:       { name: 'Glacial River / Moss-Brook', col: '#64b3dd', note: 'Waterway — cross by bridge or Space Hopper 1-tile water hop' },
+  lake:        { name: 'Great Inland Lake', col: '#64b3dd', note: 'Cradles live 1:1 Cakeland Island with southern sea outlet' },
+  sea:         { name: 'Open Sea / Fjord Water', col: '#4f9fd1', note: 'Cross 1-hex sea gaps to offshore Treasure Coves with Space Hopper' }
+};
+
+function continentSVG(wxId, layers, showNames, showHeartBox) {
+  if (typeof BL_EXP === 'undefined' || !BL_EXP.renderContinentSVG) return '';
+  const inner = BL_EXP.renderContinentSVG({
+    wxId, fogOn: false, layers, showNames, showHeartBox, showRoamRoutes: true, showcase: true
+  });
+  return `<svg id="cmapSvg" viewBox="0 0 2140 1200" width="2140" height="1200" role="img" aria-label="Act 2+ Expanded Continent 60 by 38 map">${inner}</svg>`;
+}
+
+/* Custom Pixel Gear Overlay helper for the 17 Approved Act 2+ Gear designs */
+function customGearOverlay(fn) {
+  const cv = document.createElement('canvas'); cv.width = 42; cv.height = 54; const cx = cv.getContext('2d'), fill = new Map(), det = new Map(), K = '#1b1b1f';
+  let x0 = 42, y0 = 54, x1 = 0, y1 = 0; const mark = (px, py) => { if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; };
+  const api = { r(x,y,w,h,c){ for(let i=x;i<x+w;i++) for(let j=y;j<y+h;j++) fill.set(i+','+j,c); return api; }, f(c,...pts){ pts.forEach(([x,y])=>fill.set(x+','+y,c)); return api; }, d(c,...pts){ pts.forEach(([x,y])=>det.set(x+','+y,c)); return api; } };
+  fn(api);
+  const has = (x, y) => fill.has(x + ',' + y), put = (x, y, c) => { const px = x + 1, py = y + 12; cx.fillStyle = c; cx.fillRect(px, py, 1, 1); mark(px, py); };
+  const out = new Set(); for (const k of fill.keys()) { const [x, y] = k.split(',').map(Number); [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b]) => { if (!has(x+a, y+b)) out.add((x+a)+','+(y+b)); }); }
+  out.forEach(k => { const [x, y] = k.split(',').map(Number); put(x, y, K); });
+  for (const [k, c] of fill) { const [x, y] = k.split(',').map(Number); put(x, y, !has(x, y - 1) ? shade(c, .16) : !has(x, y + 1) ? shade(c, -.14) : c); }
+  for (const [k, c] of det) { const [x, y] = k.split(',').map(Number); put(x, y, c); }
+  const s = Math.max(x1 - x0, y1 - y0) + 5, icv = document.createElement('canvas'); icv.width = icv.height = s;
+  icv.getContext('2d').drawImage(cv, x0, y0, x1 - x0 + 1, y1 - y0 + 1, Math.floor((s - (x1 - x0 + 1)) / 2), Math.floor((s - (y1 - y0 + 1)) / 2), x1 - x0 + 1, y1 - y0 + 1);
+  return { overlay: cv.toDataURL(), icon: icv.toDataURL() };
+}
+
+/* ===================== Build the 4-Part Unified Showcase ===================== */
+const TOC_GROUPS = [];
+const BLOCKS = [];
+const addGroup = title => TOC_GROUPS.push({ title, items: [] });
+const addPartBanner = (cls, title, sub) => BLOCKS.push(`<div class="part-banner ${cls}"><h2>${esc(title)}</h2><span>${esc(sub)}</span></div>`);
+const sec = (id, title, sub, html) => {
+  if (TOC_GROUPS.length) TOC_GROUPS[TOC_GROUPS.length - 1].items.push({ id, title });
+  BLOCKS.push(`<section class="sec" id="${id}"><h2>${esc(title)}${sub ? ` <small>${esc(sub)}</small>` : ''}</h2>${html}</section>`);
+};
 
 function build() {
   const places = Object.entries(P_), bosses = places.filter(([, P]) => P.type === 'boss'), dens = places.filter(([, P]) => P.type === 'monster'), dungeons = places.filter(([, P]) => P.type === 'dungeon');
   const icons = Object.keys(ADV.ICONS), monsters20 = icons.filter(n => ADV.ICONS[n].length === 20 && !/_/.test(n));
   const qs = QUESTIONS, misc = Object.entries(MISCON);
   const bySci = L => qs.filter(q => q.s && q.s[0] === L).length;
+  const hasExp = typeof BL_EXP !== 'undefined' && typeof BL_SYS !== 'undefined' && typeof BL_DUN !== 'undefined' && typeof BL_END !== 'undefined';
 
-  /* ---------- recent approved upgrades ---------- */
-  sec('signoff', '✓ Recent visual upgrades (live on staging)', 'approved graphics showcases', `
-    <div class="card" style="background:#effaf2;border-left:10px solid #16a34a">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
-        <div>
-          <h3 style="margin:0 0 4px">2.5D Map Renderer, 24×24 Landmarks &amp; 41-Sprite UI Icon Kit</h3>
-          <p class="small" style="color:#333">Both the World Map upgrade (G-01 with classic soft fog + G-02 24×24 landmarks &amp; unique dungeons) and the 41-sprite UI icon kit are now live below in <a href="#maps">The maps</a> and <a href="#icons">Sprites</a>.</p>
+  const expBiomeCounts = {};
+  if (hasExp) {
+    for (let r = 0; r < BL_EXP.CROWS; r++) for (let c = 0; c < BL_EXP.CCOLS; c++) {
+      const bm = BL_EXP.biomeAt(c, r); expBiomeCounts[bm] = (expBiomeCounts[bm] || 0) + 1;
+    }
+  }
+
+  /* ==================== PART 1: WORKING MAPS RIGHT AT THE TOP ==================== */
+  addGroup('1. The Working Maps');
+  sec('maps', 'The Working Maps', 'fog-free · studio pixel art · click anything to inspect', `
+    ${hasExp ? `
+      <div class="cmap-wrap" id="cmapWrap">
+        <div class="cmap-head">
+          <b>Full Act 2+ Continent (60×38) · ${BL_EXP.ZONES.length} Zones · ${BL_EXP.POIS.length} Clickable POIs · ${(BL_EXP.FLAVOUR_LANDMARKS || []).length} Scenic Landmarks · ${BL_EXP.GATES.length} Pacing Gates</b>
+          <a class="btn gold sm" href="/breadventure/adventurer-map.html?exp=1">▶ Play This Map Live (?exp=1)</a>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn" href="/staging-review/breadventure-graphics.html">Map &amp; Future Concepts ↗</a>
-          <a class="btn" href="/staging-review/game-icons.html">UI Icon Overhaul ↗</a>
+        <div class="cmap-bar">
+          <div class="cmap-grp" id="cmapZoomBar">
+            <span>Zoom:</span>
+            <button type="button" data-cz="fit" class="on">Fit Whole Continent</button>
+            <button type="button" data-cz="1.2">1.2×</button>
+            <button type="button" data-cz="1.8">1.8×</button>
+            <button type="button" data-cz="2.4">2.4×</button>
+          </div>
+          <div class="cmap-grp" id="cmapWxBar">
+            <span>Weather:</span>
+            <button type="button" data-cwx="rain" class="on">🌧️ Rain (Blue Shallows)</button>
+            <button type="button" data-cwx="sun">☀️ Sun (White Anhydrous)</button>
+            <button type="button" data-cwx="still">🌫️ Still Air (Echo Mist)</button>
+          </div>
+          <div class="cmap-grp" id="cmapLayerBar">
+            <span>Layers:</span>
+            <button type="button" data-cly="place" class="on">🏛 Places &amp; Dungeons</button>
+            <button type="button" data-cly="boss" class="on">⚔ Bosses &amp; Dens</button>
+            <button type="button" data-cly="gate" class="on">🚧 Gates</button>
+            <button type="button" data-cly="uw">🚇 Underworld Tunnels</button>
+            <button type="button" data-cly="event" class="on">❓ Oddities &amp; Coves</button>
+            <button type="button" data-cly="roam" class="on">👣 Roamers &amp; Routes</button>
+            <button type="button" id="cmapHeartBtn" class="on">📦 1:1 Cakeland Box</button>
+            <button type="button" id="cmapNamesBtn">🏷 POI Names</button>
+          </div>
         </div>
+        <div class="cmap-jumps" id="cmapJumps">
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:#a1a1aa;margin-right:3px">Jump to zone:</span>
+          ${BL_EXP.ZONES.map(z => `<button type="button" data-cjz="${z.id}">${esc(z.name.split(' (')[0])}</button>`).join('')}
+        </div>
+        <div class="cmap-vp" id="cmapVp"></div>
+        <div class="cmap-info" id="cmapInfo"><b>Drag to pan · Click any hex, pixel-art landmark, boss, den, gate, Underworld tunnel, roaming NPC or zone label</b> to inspect its exact details.</div>
       </div>
-    </div>`);
+      <div class="legend" style="margin-bottom:18px">${Object.entries(EXP_BIOME_META).filter(([k]) => expBiomeCounts[k]).map(([k, m]) => `<span><i style="background:${m.col}"></i>${esc(m.name)} (${expBiomeCounts[k]})</span>`).join('')}</div>
+    ` : ''}
 
-  /* ---------- overview ---------- */
-  const kpi = (n, l, href) => `<a class="kpi" href="#${href}"><div class="big">${n}</div><small>${l}</small></a>`;
-  sec('top', 'Everything in the game', 'Breadventure Land, drawn live from the game files', `
-    <p class="lede">This page reads the same files the game runs on, so anything added to the game appears here automatically. It writes nothing. Click a picture on a map to jump to that place.</p>
-    <div class="kpis">${kpi(2, 'maps (surface + Underworld)', 'maps')}${kpi(places.length, 'places on the maps', 'places')}${kpi(bosses.length + 1, 'bosses + the dragon', 'bosses')}${kpi(dens.length, 'small monsters', 'monsters')}
-      ${kpi(dungeons.length, 'dungeons', 'dungeons')}${kpi(misc.length, 'misconceptions (one per mission)', 'missions')}${kpi(ADV_ITEMS.length, 'items to wear', 'items')}${kpi(Object.keys(BL.BREWS).length + BL.SPELL_INFO.length, 'brews and spells', 'brews')}
-      ${kpi(BL.EVENTS.length, 'weekly events', 'brews')}${kpi(Object.keys(BL.LAND).length - 1, 'kinds of land', 'land')}${kpi(icons.length, 'pixel sprites', 'icons')}${kpi(qs.length.toLocaleString(), 'questions in the bank', 'rules')}${kpi(ADV.UNLOCKS.length, 'level unlocks', 'unlocks')}</div>`);
+    <details open style="border:2px solid var(--ink);background:var(--paper);padding:10px 14px">
+      <summary style="font:900 20px 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:pointer">Act 1 &amp; Chapter 2 Live Maps · Cakeland Surface (${BL.COLS}×${BL.SURF_ROWS}) &amp; The Underworld</summary>
+      <div class="maptools"><label><input type="checkbox" id="mapNames"> Show every place name</label><span class="small muted">Hover a sprite for its name; click it to jump to its card below.</span></div>
+      <h3 style="margin-top:8px">Cakeland Island — Surface <small class="cnt">sits inside the Great Inland Lake on the 60×38 continent</small></h3>
+      <div class="mapbox" id="mapSurf"></div>
+      <div class="legend">${Object.entries(BL.LAND).filter(([t, L]) => L.col && !'cgxak'.includes(t)).map(([, L]) => `<span><i style="background:${L.col}"></i>${esc(L.name)}</span>`).join('')}<span><i style="background:#4f9fd1"></i>Water</span></div>
+      <h3>The Underworld <small class="cnt">rows ${BL.UNDER0}–${BL.ROWS - 1}, linked to Act 2+ via 3 Metroidvania loopback shortcuts</small></h3>
+      <div class="mapbox dark" id="mapUnder"></div>
+      <div class="legend">${Object.entries(BL.LAND).filter(([t]) => 'cgxak'.includes(t)).map(([, L]) => `<span><i style="background:${L.col}"></i>${esc(L.name)}</span>`).join('')}<span><i style="background:#2b2733"></i>Rock</span><span><i style="background:#ea580c"></i>Lava</span><span><i style="background:#17384a"></i>Sunless Lake</span></div>
+    </details>
+  `);
 
-  /* ---------- story ---------- */
+  /* ==================== PART 2: THE WHOLE LINKED PLOT ==================== */
+  addGroup('2. The Complete Plot');
+  addPartBanner('', 'Part 2 · The Complete Linked Plot (Day 1 → Act 3 Finale)', 'How every chapter, guild, mystery, sticky note & Crumbmaw\'s true purpose connect together');
+
   const grab = f => { const m = f(); const bx = m.querySelector('.bx'); bx.querySelector('.go') && bx.querySelector('.go').remove(); const h = bx.innerHTML; m.remove(); return h; };
   const intro = grab(() => ADV.storyIntro()), rescue = grab(() => ADV.storyRescue());
-  sec('story', 'The story', 'what students see', `
-    <div class="grid" style="--w:420px"><div class="storybox">${intro}</div><div class="storybox">${rescue}</div></div>
-    <h3>Boss lines, chapter by chapter</h3><p class="lede">Every boss has a first-meeting line, taunts, a line when it's under a third of its health and a line when it falls (see <a href="#bosses">Bosses</a>). Each is built on a real misconception from its science.</p>
-    <h3>Chapters</h3><table><tr><th>Chapter</th><th>What happens</th></tr>
-      <tr><td><b>1 · Free the Professor</b></td><td>Beat the Spore Lord, Granitus the Stone Golem and the Acid Hydra together to win three key pieces. The cage opens for everyone the night the third falls.</td></tr>
-      <tr><td><b>2 · The monsters wake</b></td><td>The Superbug, the Rust Wyrm and the Half-Life Horror wake; the Old Reactor dungeon opens.</td></tr>
-      <tr><td><b>Any time · The Underworld</b></td><td>Clear the Abandoned Mine's five floors to open the lift down to the Underworld and Magmaw.</td></tr>
-      <tr><td class="muted">Later</td><td class="muted">The Ancient Gate, the Broken Bridge and ${ADV.DRAGON} waking are still locked.</td></tr></table>`);
 
-  /* ---------- mascot ---------- */
-  const faces = ['happy', 'laugh', 'think', 'surprised', 'worried', 'determined'];
-  sec('mascot', 'The Professor and the dragon', '', `
-    <div class="faces">
-      <figure><img loading="lazy" decoding="async" src="/img/mascot/professor-pixel-hd.webp" alt=""><figcaption>Professor (map, HD)</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" class="px" src="/img/mascot/professor-pixel.png" alt=""><figcaption>Professor (pixel)</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" src="/img/mascot/professor.webp" alt=""><figcaption>Professor (smooth)</figcaption></figure>
-      ${['front', 'three-quarter', 'side', 'back'].map(t => `<figure><img loading="lazy" decoding="async" src="/img/mascot/turn-${t}.webp" alt=""><figcaption>Turnaround: ${t}</figcaption></figure>`).join('')}
+  sec('plot', 'The Whole Story, Linked Together', 'Prologue → Act 1 → Chapter 2 → Act 2 Continent → Act 3 Buried First Lab', `
+    <div class="plot-wrap">
+      <div class="plot-act" style="--act-col:#7c3aed">
+        <div class="akick">Prologue · 1,000 Years Before Day 1</div>
+        <h3>The First Lab, The Great Spillage &amp; Why Crumbmaw Was Baked</h3>
+        <p>A thousand years ago, a brilliant (and slightly chaotic) team of scientists ran <b>The First Lab</b> — a sprawling underground research facility beneath what is now the centre of the continent. During a catastrophic accident known as <b>The Great Spillage</b>, reagents, cultures, magnets, dry ice, and experimental sourdough burst out across the land, waking up everyday laboratory objects into sentient creatures and twisting the surrounding biomes.</p>
+        <p>To stop the Spillage from leaking forever, the First Lab's founders baked <b>Crumbmaw</b>: not an evil monster, but an overprotective guard dog designed to sit on the ancient Spillage Seal like a living lid. When the seal later cracked, Crumbmaw dragged the damaged lid north-west onto Cakeland Island — and over the centuries, settlers unknowingly built <b>Lab City</b> right on top of the buried First Lab cobblestones, keeping its existence a complete secret from new adventurers.</p>
+        <span class="plot-link">🔗 Connects to: The 14 First-Lab Sticky Notes scattered 1 per zone + The Forgotten Sourdough Starter in the Cakelab Cellar (who remembers it all!).</span>
+      </div>
+
+      <div class="plot-act" style="--act-col:#16a34a">
+        <div class="akick">Act 1 · Live Cakeland Island (Days 1–10 · Levels 1–6)</div>
+        <h3>The Kidnapping of Professor Cake &amp; The Three Keys</h3>
+        <p>Students begin on untouched <b>Cakeland Island</b> (inside the Great Inland Lake). Professor Cake is locked in a cage near <code>(7,0)</code> where ${ADV.DRAGON} sleeps on its hoard. Following the crumb trail, students run daily science missions, fight small monsters solo, unlock spells/dungeons as they level up, and rally together at midnight to defeat the three key bosses — <b>The Spore Lord</b>, <b>Granitus the Stone Golem</b>, and <b>The Acid Hydra</b>. When the third key boss falls, the cage opens for the whole school.</p>
+        <p><b>The Hidden Twist (revealed later in Act 3):</b> Crumbmaw didn't abduct Professor Cake out of malice — it snatched him to <i>protect</i> him from Lord Rote's interference while the two of them quietly worked out how to repair the cracked Spillage Seal!</p>
+        <div class="grid" style="--w:400px;margin-top:10px"><div class="storybox">${intro}</div><div class="storybox">${rescue}</div></div>
+      </div>
+
+      <div class="plot-act" style="--act-col:#b45309">
+        <div class="akick">Chapter 2 · The Awakening &amp; The Underworld (Days 11–24 · Levels 6–10)</div>
+        <h3>The Monsters Wake, The Abandoned Mine &amp; Opening the Mainland Exits</h3>
+        <p>Freeing Professor Cake wakes the tougher Chapter 2 bosses — <b>The Superbug</b>, <b>The Rust Wyrm</b>, and <b>The Half-Life Horror</b> — and opens the Old Reactor dungeon. Meanwhile, at Level 7, players dig down five floors in <b>The Abandoned Mine</b> to unlock the lift to <b>The Underworld</b> (home to <b>Magmaw</b>, Bone Library, and Crystal Vault).</p>
+        <p>Down in the Underworld, players spot mysterious sealed blast doors and tunnels heading outward beneath the Great Inland Lake. Back on the surface, clearing Chapter 2 &amp; Crumbmaw's Cakeland arc finally repairs <b>(0,4) The Broken Bridge</b> (west to Lab City) and opens <b>(18,7) The Ancient Gate</b> (east to Copper Sulphate Shallows), launching players onto the 60×38 mainland.</p>
+        <span class="plot-link">🔗 Connects to: The 3 Metroidvania Underworld Loopback Shortcuts (UW1 Glowshroom ↔ Seed Vault · UW2 Crystal Gallery ↔ Shallows · UW3 Deep Vault ↔ Buried First Lab).</span>
+      </div>
+
+      <div class="plot-act" style="--act-col:#0284c7">
+        <div class="akick">Act 2 · The 60×38 Continent (Days 25–70 · Levels 10–24 · Rings 1 → 2 → 3)</div>
+        <h3>Lab City, The Cobblestone Leak &amp; The Four Faction Grand Tasks</h3>
+        <p>Crossing the Broken Bridge brings players straight into <b>Lab City</b> — the bustling hub with Captains Till &amp; Bell's Mall (Steeds &amp; Pencil Case Charms), Barnaby's Pigeon Post, the Weekly Noticeboard, Lost &amp; Found, and all <b>4 Faction Chapter Houses</b> right around the square so every guild is equally easy to join on Day 1. Just north-west lies <b>The Equilibrium Valley</b> — a hidden Rivendell-style waterfall sanctuary on the Glacial River where tired adventurers drink for +2 daily moves.</p>
+        <p>In the centre of Lab City Square, something strange is bubbling <i>up</i> through the cobblestones — <b>The Cobblestone Leak</b>. Nobody realises it is venting straight from the buried First Lab underneath them! As players rank up through the 4 Guilds (unlocking field tools at Rank 2 and 13 Class Specialisations at Rank 3) and push past the 8 Pacing Gates into Rings 2 and 3, each Guild's Grand Task reveals a different piece of the 1,000-year-old puzzle:</p>
+        <div class="plot-threads">
+          <div class="plot-thread" style="--tc:#16a34a"><b>🍄 Compost Guild (Granny Mycelia)</b>A chemical leak has triggered <i>The Great Decomposer Strike</i> — autumn leaves are piling sky-high in Deep Fungal Woods! Exploring <i>The Dormant Seed Vault</i> opens Underworld Shortcut 1 and reveals the Vault was built by the First Lab to re-green the continent.</div>
+          <div class="plot-thread" style="--tc:#dc2626"><b>🧪 Periodic League (Baron Von Beaker)</b>Tracing <i>The Great Spillage</i> across Copper Sulphate Shallows, Sublimation Crags &amp; Alkali Flats proves the spilled chemicals didn't fall from the sky — they erupted UP from directly beneath Lab City! Opens Underworld Shortcut 2.</div>
+          <div class="plot-thread" style="--tc:#d97706"><b>🌈 The Newtonians (Sir Isaac Pip)</b>Someone stole the base units (<code>kg, m, s, N, V</code>) and bit 3 cm off the Standard Metre! Clocks drift in Clockfields and apples float in the Upside-Down Orchard until players recover the units across Magnetic Badlands, Prism Peaks &amp; Echo Canyons.</div>
+          <div class="plot-thread" style="--tc:#64748b"><b>🏫 Crammer's Guild (Lord Rote)</b>Behind the Over-Polite Turnstile on The Syllabus plateau, Lord Rote demands Candidate Numbers, chases the 1,000-year overdue <i>First-Lab Safety Manual</i> from the Librarian, and — awkwardly — turns out to have a genuinely fair point about lab safety!</div>
+        </div>
+        <p style="margin-top:10px">Along the way, <b>3 Multi-Zone Quest Chains</b> weave the outer rings together: <b>Barnaby's Missing Mailbag</b> (Lab City → Sublimation Crags → Resit Shed, unlocking the Syllabus Pigeon Perch), <b>The Three Calibration Weights</b> (Clockfields → Magnetic Badlands → Prism Peaks, opening the Fault-Line Passage), and collecting <b>All 14 First-Lab Sticky Notes</b> — funny 1,000-year-old lab-partner notes that gradually spell out the truth of Crumbmaw.</p>
+        ${hasExp ? `<details style="margin-top:8px;border:1.5px solid #ca8a04;background:#fffbeb;padding:8px 12px"><summary style="font-weight:800;cursor:pointer">📜 Read the Full 14 First-Lab Sticky Notes Clue Trail (#1 → #14)</summary>
+          <div class="grid" style="--w:300px;margin-top:8px">${BL_END.ALL_14_NOTES.map(n => `<div class="note-card">${esc(n)}</div>`).join('')}</div></details>` : ''}
+      </div>
+
+      <div class="plot-act" style="--act-col:#dc2626">
+        <div class="akick">Act 3 Finale · Beneath Lab City Fountain (Days 71–80 · Levels 24–26)</div>
+        <h3>The Buried First Lab, Crumbmaw's True Origin &amp; The 5 Morally Grey Dilemmas</h3>
+        <p>Once players reach <b>Rank 2 in at least 2 Guilds</b> (or defeat <b>3 Zone Bosses</b>), the clues from the Cobblestone Leak converge on the hatch hidden directly beneath Lab City Fountain <code>(28,19)</code> — opening the 4-stage Finale and <b>Underworld Shortcut 3</b>:</p>
+        <ol style="margin:6px 0 10px 20px;font-size:14.5px">
+          <li><b>Stage 1 · M.A.R.V.-42 Reception:</b> A depressed, overly polite 1,000-year-old brass CRT terminal greets you (<q>"Brain the size of a planet and I'm still checking lanyards"</q>) and requires a mixed Double Award Security Check to sign the Visitor's Book.</li>
+          <li><b>Stage 2 · First-Lab Corridors:</b> Walk past a lonely <b>Unattended Bunsen</b> still on its yellow safety flame, a shambling <b>Half-Finished Lab Report</b> begging you to just write "human error", and a <b>Runaway Plasmid</b> rolling past the sealed Underworld Blast Door.</li>
+          <li><b>Stage 3 · Crumbmaw's Seal Reveal:</b> You discover the Cobblestone Leak drains straight into the central First-Lab Seal — linked directly to Cakeland's Underworld! You learn Crumbmaw was baked right here as an overprotective guardian, dragged the cracked lid to Cakeland to sit on it safely, and snatched Professor Cake to protect him from Lord Rote while they fixed it together.</li>
+          <li><b>Stage 4 · The 5 Morally Grey Faction Dilemmas (+150 coins &amp; Finale Epilogue):</b> There is no cartoon villain to punch — instead, players make 5 real science-and-community trade-offs that reshape the continent, ending with Professor Cake, Granny Mycelia, Baron Von Beaker, Sir Isaac Pip, and even a slightly relieved Lord Rote toasting your victory in Equilibrium Valley!</li>
+        </ol>
+        ${hasExp ? `<div class="wrapx" style="border-width:1.5px"><table><thead><tr><th>Dilemma</th><th>Choice A</th><th>Choice B</th></tr></thead><tbody>
+          ${BL_END.DILEMMAS.map(d => `<tr><td><b>${esc(d.id)} · ${esc(d.title)}</b></td><td class="small"><b>A:</b> ${esc(d.a)}</td><td class="small"><b>B:</b> ${esc(d.b)}</td></tr>`).join('')}
+        </tbody></table></div>` : ''}
+      </div>
     </div>
-    <h3>Reaction faces <small class="cnt">(missions and flashcards)</small></h3>
-    <div class="faces">${faces.map(f => `<figure><img loading="lazy" decoding="async" src="${ADV.face(f)}" alt=""><figcaption>${f}</figcaption></figure>`).join('')}<figure><img loading="lazy" decoding="async" src="/img/mascot/head-pixel-hd.webp" alt=""><figcaption>pixel head</figcaption></figure></div>
-    <h3>${ADV.DRAGON} the dragon</h3>
-    <div class="faces"><figure><img loading="lazy" decoding="async" class="px" src="${ic('dragon')}" style="height:192px;background:#b9d77f" alt=""><figcaption>Awake</figcaption></figure><figure><img loading="lazy" decoding="async" class="px" src="${ic('dragonzz')}" style="height:192px;background:#b9d77f" alt=""><figcaption>Asleep on its hoard</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" class="px" src="${ic('prof')}" style="height:192px;background:#b9d77f" alt=""><figcaption>In the cage (map)</figcaption></figure></div>
-    <p class="small muted" style="margin-top:6px">${esc(P_['7,0'].text)}</p>`);
+  `);
 
-  /* ---------- maps ---------- */
-  sec('maps', 'The maps', 'no fog: what the admin “Whole map” button shows', `
-    <div class="maptools"><label><input type="checkbox" id="mapNames"> Show every place name</label><span class="small muted">Hover a picture for its name; click it for the details.</span></div>
-    <h3>Breadventure Land <small class="cnt">${BL.COLS} × ${BL.SURF_ROWS} squares</small></h3>
-    <div class="mapbox" id="mapSurf"></div>
-    <div class="legend">${Object.entries(BL.LAND).filter(([t, L]) => L.col && !'cgxak'.includes(t)).map(([, L]) => `<span><i style="background:${L.col}"></i>${esc(L.name)}</span>`).join('')}<span><i style="background:#4f9fd1"></i>Water</span></div>
-    <h3>The Underworld <small class="cnt">rows ${BL.UNDER0}–${BL.ROWS - 1}, under 4 rows of solid rock</small></h3>
-    <div class="mapbox dark" id="mapUnder"></div>
-    <div class="legend">${Object.entries(BL.LAND).filter(([t]) => 'cgxak'.includes(t)).map(([, L]) => `<span><i style="background:${L.col}"></i>${esc(L.name)}</span>`).join('')}<span><i style="background:#2b2733"></i>Rock</span><span><i style="background:#ea580c"></i>Lava</span><span><i style="background:#17384a"></i>Sunless Lake</span></div>`);
+  sec('playthrough', 'Typical Full Playthrough Pacing', 'expected levels, hours, active days & IGCSE questions answered across the plot', `
+    <p class="lede">Grounded directly in live progression math: <b>Levels 1–5</b> pure XP; <b>Level 6+</b> gated by secured Double Award spec points (Lv 6 = 3 pts, Lv 7 = 7 pts, Lv 8 = 12 pts, then +5 pts/level); <b>~8–10 Qs answered</b> per secured spec point; and every Act 2+ encounter recording real spec mastery via <code>QE.recordAnswer()</code>.</p>
+    <div class="pt-pace" id="ptPaceBar">
+      <strong style="font-size:12px;text-transform:uppercase">Player pace:</strong>
+      <button type="button" data-pace="casual">🐢 Casual (10 min/day · ~12 Qs/day)</button>
+      <button type="button" data-pace="typical" class="on">🎮 Typical Gamer (15–20 min/day · ~22 Qs/day)</button>
+      <button type="button" data-pace="sprinter">⚡ Exam Sprinter (30–40 min/day · ~40 Qs/day)</button>
+      <span id="ptPaceLabel" class="small" style="font-weight:700;color:#5b21b6;margin-left:auto"></span>
+    </div>
+    <div class="pt-kpis" id="ptKpis"></div>
+    <div class="wrapx"><table><thead><tr><th>Story Phase</th><th>Active Days</th><th>Playtime</th><th>Level &amp; Spec Pts</th><th>Guild Rank</th><th>Questions Answered</th><th>What the Player Unlocks &amp; Beats</th></tr></thead><tbody id="ptBody"></tbody></table></div>
+  `);
 
-  /* ---------- bosses ---------- */
-  const lootOf = P => `${P.item && ITEM(P.item) ? `<span style="display:inline-flex;gap:6px;align-items:center"><img class="px" src="${PIXEL.item(P.item)}" style="width:34px;height:34px;background:var(--soft);border:1.5px solid var(--ink)" alt=""><b>${esc(ITEM(P.item).name)}</b> <span class="tag r-${ITEM(P.item).r}">${ADV_RARITY[ITEM(P.item).r]}</span></span>` : ''}`;
+  /* ==================== PART 3: THE APPROVED GALLERY ==================== */
+  addGroup('3. Approved Gallery');
+  addPartBanner('green', 'Part 3 · The Approved Gallery (Live + Locked-In Expansion)', 'Everything currently live or approved, broken cleanly into Zones, Bosses, Monsters, NPCs, Factions, Dungeons, Items, Shops, Missions & Sprites');
+
+  /* 3.1 Zones, Gates, Shortcuts & All 49 POIs */
+  if (hasExp) {
+    const poiGroup = p => p.boss ? 'Zone Bosses (10)' : p.den ? 'Solo Den Mobs (9)' : p.dun ? 'Dungeons v2 & Pathways (7)' : p.shop ? 'Zone Micro-Shops (5)' : p.odd ? 'Roadside Oddities (6)' : p.cove ? 'Secret Treasure Coves (3)' : 'Landmarks, Hubs & Guildhalls (9)';
+    const poiGroups = ['Landmarks, Hubs & Guildhalls (9)', 'Zone Bosses (10)', 'Solo Den Mobs (9)', 'Dungeons v2 & Pathways (7)', 'Zone Micro-Shops (5)', 'Roadside Oddities (6)', 'Secret Treasure Coves (3)'];
+    const perches = [
+      { name: 'Lab City (Main Perch)', req: 'Unlocked on arrival' },
+      { name: 'The Equilibrium Valley (Rivendell)', req: 'Unlocked on arrival' },
+      { name: 'Deep Fungal Woods (Compost HQ)', req: 'Unlocked on arrival' },
+      { name: 'Copper Sulphate Shallows (Periodic HQ)', req: 'Unlocked on arrival' },
+      { name: 'Clockwork Clockfields', req: 'Unlocked on arrival' },
+      { name: 'Prism Peaks (Newtonians HQ)', req: 'Clear Gate G7 (Broken Prism Switchbacks)' },
+      { name: 'The Syllabus (Crammer\'s HQ)', req: 'Clear Gate G8 OR finish Chain 1 (Barnaby\'s Mailbag)' }
+    ];
+    sec('gal-zones', 'Zones, Pacing Gates & All 49 POIs', `${BL_EXP.ZONES.length} zones · ${BL_EXP.GATES.length} gates · ${BL_EXP.UNDERWORLD_LINKS.length} Underworld tunnels · ${BL_EXP.POIS.length} POIs`, `
+      <div class="wrapx"><table><thead><tr><th>Zone</th><th class="n">Ring</th><th>Centre</th><th>Overview</th></tr></thead><tbody>
+        ${BL_EXP.ZONES.map(z => `<tr><td><b>${esc(z.name)}</b></td><td class="n">Ring ${z.ring}</td><td><code>${z.c},${z.r}</code></td><td class="small">${esc(z.desc)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <h3>8 Airtight Pacing Gates</h3>
+      <div class="wrapx"><table><thead><tr><th>Gate</th><th>Type</th><th>Coords</th><th>Unlock Requirement</th></tr></thead><tbody>
+        ${BL_EXP.GATES.map(g => `<tr><td><b>${esc(g.id)} · ${esc(g.name)}</b></td><td><span class="tag" style="color:${g.type === 'hard' ? '#dc2626' : '#b45309'}">${esc(g.type)}</span></td><td><code>${g.c},${g.r}</code></td><td class="small"><b>${esc(g.req)}</b> — ${esc(g.desc)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="grid" style="--w:420px;margin-top:12px">
+        <div class="card"><h3 style="margin-top:0">3 Underworld Loopback Shortcuts (0-Move Travel)</h3><table><thead><tr><th>Tunnel</th><th>Endpoints</th><th>Unlock</th></tr></thead><tbody>
+          ${BL_EXP.UNDERWORLD_LINKS.map(u => `<tr><td><b>${esc(u.id)} · ${esc(u.name)}</b></td><td><code>${u.path[0].join(',')}</code> ↔ <code>${u.path[u.path.length - 1].join(',')}</code></td><td class="small">${esc(u.req)}</td></tr>`).join('')}
+        </tbody></table></div>
+        <div class="card"><h3 style="margin-top:0">7 Barnaby's Pigeon Post Perches</h3><table><thead><tr><th>Perch</th><th>Access</th></tr></thead><tbody>
+          ${perches.map(p => `<tr><td>🕊️ <b>${esc(p.name)}</b></td><td class="small">${esc(p.req)}</td></tr>`).join('')}
+        </tbody></table></div>
+      </div>
+      <h3>All ${BL_EXP.POIS.length} Clickable POIs on the 60×38 Map</h3>
+      ${poiGroups.map(gn => {
+        const list = BL_EXP.POIS.filter(p => poiGroup(p) === gn);
+        return `<details style="margin-bottom:6px;border:2px solid var(--ink);background:var(--paper);padding:8px 12px"><summary style="font:900 17px 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:pointer">${esc(gn)} <span class="cnt">(${list.length})</span></summary>
+          <div class="wrapx" style="margin-top:8px;border-width:1px"><table><thead><tr><th>POI</th><th>Coords</th><th>Biome</th><th>Description</th></tr></thead><tbody>
+            ${list.map(p => { const bm = BL_EXP.biomeAt(p.c, p.r); return `<tr><td>${p.ic} <b>${esc(p.name)}</b></td><td><code>${p.c},${p.r}</code></td><td><span class="tag">${esc((EXP_BIOME_META[bm] && EXP_BIOME_META[bm].name) || bm)}</span></td><td class="small">${esc(p.desc)}</td></tr>`; }).join('')}
+          </tbody></table></div></details>`;
+      }).join('')}
+    `);
+  }
+
+  /* 3.2 Bosses (Act 1-2 Live + Act 2+ 10 Zone Bosses) */
+  const lootOf = P => `${P.item && ITEM(P.item) ? `<span style="display:inline-flex;gap:6px;align-items:center"><img class="px" src="${PIXEL.item(P.item)}" style="width:32px;height:32px;background:var(--soft);border:1.5px solid var(--ink)" alt=""><b>${esc(ITEM(P.item).name)}</b> <span class="tag r-${ITEM(P.item).r}">${ADV_RARITY[ITEM(P.item).r]}</span></span>` : ''}`;
   const storyOf = k => { const s = BL.BOSS_STORY[k]; return s ? `<div class="story"><p><b>Meeting it:</b> ${s.meet}</p><p><b>Taunts:</b> ${s.taunt.map(t => `<q>${t}</q>`).join(' · ')}</p><p><b>Under a third:</b> ${s.low}</p><p><b>Falls:</b> ${s.fall}</p></div>` : ''; };
-  sec('bosses', 'Bosses', `${bosses.length} bosses, fought together on the map at night`, `
-    <p class="lede">Boss fights happen at midnight. Step onto a boss to make camp; each move spent there is one attack, and everyone camped at the same boss fights it together, round by round. Damage = each player's Strength × 0.6–1.4, +${Math.round(BL.RALLY * 100)}% for each ally on the square at the same move (rally, up to +40%). The boss hits back for about its power × 0.5–1.5. Health is fixed and never goes back up.</p>
-    <div class="grid" style="--w:560px">${bosses.map(([k, P]) => `<div class="card boss" id="pl-${k.replace(',', '-')}">
+  const BOSS_STUDIO = { mito:'boss_mito', stoma:'boss_stoma', fluffington:'boss_fluffington', timer90:'boss_timer90', mayor:'late_mayor', compass:'boss_compass', pentahydrate:'pentahydrate', perpetual:'perpetual_golem', halides:'boss_halides', reverb:'boss_reverb' };
+  sec('gal-bosses', 'Bosses', `${bosses.length} Act 1–2 bosses + Crumbmaw + ${hasExp ? Object.keys(BL_END.BOSS_INFO).length : 0} Act 2+ Zone Bosses`, `
+    ${hasExp ? `
+      <h3>Act 2+ Continent Zone Bosses (10 Approved · Studio Pixel Art) <small class="cnt">3 HP base · +85c &amp; +45 Rep daily · reacts to Weather, Charms, Familiars &amp; Classes</small></h3>
+      <div class="grid" style="--w:310px">${Object.entries(BL_END.BOSS_INFO).map(([id, b]) => {
+        const poi = BL_EXP.POIS.find(p => p.boss === id);
+        const vers = typeof BV_STUDIO !== 'undefined' && BOSS_STUDIO[id] ? BV_STUDIO.resolve('boss', BOSS_STUDIO[id]) : [];
+        return `<div class="card">
+          ${vers.length ? `<div class="px-multi">${vers.map(v => `<div class="px-ver"><img class="px" src="${v.src}" width="84" height="84" alt="${esc(b.name)}" data-zoom="${esc(b.name)}"><span>${esc(v.label)}</span></div>`).join('')}</div>` : ''}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><h3 style="margin:0">${esc(b.name)}</h3>${poi ? `<code>${poi.c},${poi.r}</code>` : ''}</div>
+          <div style="margin:4px 0"><span class="tag" style="color:${SCOL[b.sci]}">${SNAME[b.sci]}</span><span class="tag">${b.repGuild === 'rote' ? 'Crammer Rep' : SNAME[b.sci] + ' Rep'}</span><span class="tag" style="color:#b45309">+85c · +45 Rep</span></div>
+          <p class="small">${esc(b.mech)}</p>
+        </div>`;
+      }).join('')}</div>
+    ` : ''}
+    <h3>Act 1 &amp; Chapter 2 Live Bosses &amp; ${ADV.DRAGON} <small class="cnt">fought together at midnight (+${Math.round(BL.RALLY * 100)}% rally bonus per ally)</small></h3>
+    <div class="grid" style="--w:540px">${bosses.map(([k, P]) => `<div class="card boss" id="pl-${k.replace(',', '-')}">
       <div class="frames">${['', '_hurt', '_down'].map((f, i) => `<figure><img class="px" src="${ic(P.icon + f)}" alt=""><figcaption>${['Normal', 'Hurt', 'Defeated'][i]}</figcaption></figure>`).join('')}</div>
-      <div><h3 style="margin:0">${esc(P.name)}</h3><span class="tag" style="color:${SCOL[P.science]}">${SNAME[P.science]}</span><span class="tag">${P.deep ? 'Underworld' : P.starter ? 'Near the Cakelab' : 'Chapter ' + (P.ch || 1)}</span>${P.tier ? `<span class="tag" style="color:${{ Starter: '#16a34a', 'Next step': '#0284c7', Tough: '#b45309', 'Very tough': '#dc2626', Hardest: '#7c3aed' }[P.tier]}">${P.tier}</span>` : ''}${P.respawn ? `<span class="tag">back ${P.respawn} days after it falls</span>` : ''}${(BL.CH1 || []).includes(k) ? '<span class="tag" style="color:#b45309">🔑 key piece</span>' : ''}<span class="tag">square ${k}</span>
+      <div><h3 style="margin:0">${esc(P.name)}</h3><span class="tag" style="color:${SCOL[P.science]}">${SNAME[P.science]}</span><span class="tag">${P.deep ? 'Underworld' : P.starter ? 'Near Cakelab' : 'Chapter ' + (P.ch || 1)}</span>${P.tier ? `<span class="tag">${P.tier}</span>` : ''}${(BL.CH1 || []).includes(k) ? '<span class="tag" style="color:#b45309">🔑 key piece</span>' : ''}<span class="tag">square ${k}</span>
         <dl class="kv"><dt>Health</dt><dd>${P.max.toLocaleString()}</dd><dt>Power</dt><dd>${P.power} (hits for ${Math.round(P.power * .5)}–${Math.round(P.power * 1.5)})</dd><dt>Loot</dt><dd>${esc(P.loot.join(' · '))}</dd>${P.item ? `<dt>Item</dt><dd>${lootOf(P)}</dd>` : ''}</dl>
         <p class="small" style="margin-top:6px">${esc(P.text)}</p></div>
       <div style="grid-column:1/-1">${storyOf(k)}</div></div>`).join('')}
-      <div class="card boss" id="pl-7-0"><div class="frames"><figure><img class="px" src="${ic('dragonzz')}" alt=""><figcaption>Asleep</figcaption></figure><figure><img class="px" src="${ic('dragon')}" alt=""><figcaption>Awake</figcaption></figure></div>
-        <div><h3 style="margin:0">${esc(P_['7,0'].name)}</h3><span class="tag">World boss</span><span class="tag">square 7,0</span><span class="tag muted">not fightable yet</span><p class="small" style="margin-top:6px">${esc(P_['7,0'].text)}</p></div></div></div>`);
+      <div class="card boss" id="pl-7-0"><div class="frames"><figure><img class="px" src="${ic('dragonzz')}" alt=""><figcaption>Asleep</figcaption></figure><figure><img class="px" src="${ic('dragon')}" alt=""><figcaption>Awake</figcaption></figure>${studioSrc('boss','crumbmaw_combined') ? `<figure><img class="px" src="${studioSrc('boss','crumbmaw_combined')}" alt=""><figcaption>First-Lab Guardian</figcaption></figure>` : ''}</div>
+        <div><h3 style="margin:0">${esc(P_['7,0'].name)}</h3><span class="tag">World boss</span><span class="tag">square 7,0</span><p class="small" style="margin-top:6px">${esc(P_['7,0'].text)}</p></div></div>
+    </div>
+  `);
 
-  /* ---------- small monsters ---------- */
-  sec('monsters', 'Small monsters', `${dens.length} on the maps, beaten alone in a night or two`, `
-    <p class="lede">Each player has their own copy, fought straight away: each move on it is one question from its science (right = you hit it for Strength × 1.2–1.8, wrong = it hits you). Beaten → +8 coins (16 in Market week) and back two days later. Wild critters can also jump you on open land (30% a step): see <a href="#land">Land</a>.</p>
-    <div class="grid" style="--w:330px">${dens.map(([k, P]) => `<div class="card mon" id="pl-${k.replace(',', '-')}"><img class="px" src="${ic(P.icon, P.col)}" alt=""><div><b>${esc(P.name)}</b>
+  /* 3.3 Solo Monsters, Den Mobs & Approved Expansion Creatures */
+  const DEN_STUDIO = { bee:'den_bee', celery:'den_celery', plasmid:'den_plasmid', fern:'den_fern', lithium:'den_lithium', penny:'den_penny', badger:'den_badger', protractor:'den_protractor', margin:'den_margin' };
+  const EXP_MOBS = [
+    { studio:'lilypad_thing', sci:'b', name:'Thing Under the Lily Pad', zone:'Fungal Marsh', desc:'Two glowing eyes and a crown of duckweed; steals loose coins and pond nets.' },
+    { studio:'denatured_protein', sci:'b', name:'The Denatured Protein', zone:'Biology Zones', desc:'Tangled amino-acid monster born when heat or extreme pH changes an enzyme\'s active site.' },
+    { studio:'new_amoeba', sci:'b', name:'The Over-Qualified Amoeba', zone:'Biology Zones (B2a)', desc:'One single cell wearing a tiny graduation cap, insisting on doing every life process itself.' },
+    { studio:'mob_raisin', sci:'b', name:'The Plasmolysed Raisin', zone:'Osmosis Fjord (B2d)', desc:'Formerly proud grape now shrivelled with existential dread; tries to steal your drinking water.' },
+    { studio:'new_catalyst', sci:'c', name:'Catalyst Gremlin', zone:'Chemistry Zones', desc:'Speeds up every monster on the tile by lowering activation energy — take it out first!' },
+    { studio:'new_chameleon', sci:'c', name:'The Chromatography Chameleon', zone:'Shallows (C1b)', desc:'Splits into 4 coloured ink bands when hit — track the highest Rf band to hit the real body!' },
+    { studio:'mob_bunsen', sci:'c', name:'The Unattended Bunsen', zone:'Buried First Lab', desc:'Left on the yellow safety flame for a millennium; deeply lonely and delighted to see visitors.' },
+    { studio:'mob_sloth', sci:'c', name:'The Fractional Sloth', zone:'Oil-Fields (C4b)', desc:'Viscous, sleepy long-chain hydrocarbon creature that only speeds up when cracked into alkenes.' },
+    { studio:'stray_shadow', sci:'p', name:'The Stray Shadow', zone:'Optics / Prism Peaks', desc:'Detached umbra that only takes damage when you angle a mirror or torch correctly.' },
+    { studio:'aether_ghost', sci:'p', name:'Ghost of the Aether', zone:'Physics Ruins', desc:'Disproved 19th-century physics concept who refuses to accept he doesn\'t exist.' },
+    { studio:'new_echobat', sci:'p', name:'The Echo-Chamber Bat', zone:'Echo Canyons (P3d)', desc:'Fires bouncing sound waves off cliff walls; vulnerable whenever you damp the echo.' },
+    { studio:'new_friction', sci:'p', name:'Sir Friction the Carpet-Dragger', zone:'Magnetic Badlands (P1b)', desc:'Shuffles aggressively, wasting half his own attack energy as useless thermal heat.' },
+    { studio:'new_longworm', sci:'p', name:'The Longitudinal Worm', zone:'Echo Canyons (P3b)', desc:'Bunches into compressions and stretches into rarefactions — deeply offended if asked to wiggle sideways.' },
+    { studio:'new_thermo', sci:'c', name:'The Passive-Aggressive Thermometer', zone:'Oil-Fields / Crags', desc:'Mutters "well, it feels like 19 °C to ME" every time you try to read the scale.' },
+    { studio:'mob_invigilator', sci:'p', name:'The Silent Invigilator', zone:'The Syllabus', desc:'Creaks one single wooden floorboard behind you whenever you hesitate on an answer.' },
+    { studio:'mob_highlighted', sci:'p', name:'The Rogue Highlighted Paragraph', zone:'The Syllabus', desc:'A neon-yellow floating block of text where EVERY word has been highlighted, making it unreadable.' },
+    { studio:'mob_labreport', sci:'b', name:'The Half-Finished Lab Report', zone:'Buried First Lab', desc:'Shambling 1,000-year-old damp paper stack begging you to "just write human error and let me rest."' }
+  ];
+  sec('gal-monsters', 'Solo Monsters & Expansion Creatures', `${dens.length} Act 1–2 dens + ${hasExp ? Object.keys(BL_END.DEN_INFO).length : 0} Act 2+ Solo Dens + ${EXP_MOBS.length} Approved Expansion Creatures`, `
+    ${hasExp ? `
+      <h3>Act 2+ Solo Den Mobs (9 Approved · 2 HP · +25c &amp; +15 Rep daily)</h3>
+      <div class="grid" style="--w:280px">${Object.entries(BL_END.DEN_INFO).map(([id, d]) => {
+        const poi = BL_EXP.POIS.find(p => p.den === id), src = studioSrc('boss', DEN_STUDIO[id]);
+        return `<div class="card">
+          ${src ? `<div class="stage"><img class="px" src="${src}" width="84" height="84" alt="${esc(d.name)}" data-zoom="${esc(d.name)}"></div>` : ''}
+          <div style="display:flex;justify-content:space-between;align-items:center"><b>${esc(d.name)}</b>${poi ? `<code>${poi.c},${poi.r}</code>` : ''}</div>
+          <div style="margin:4px 0"><span class="tag" style="color:${SCOL[d.sci]}">${SNAME[d.sci]}</span><span class="tag">${d.repGuild === 'rote' ? 'Crammer Rep' : SNAME[d.sci] + ' Rep'}</span></div>
+          <p class="small">${esc(d.mech)}</p>
+        </div>`;
+      }).join('')}</div>
+      <h3>Approved Expansion Regular &amp; Dungeon Creatures (${EXP_MOBS.length})</h3>
+      <div class="grid" style="--w:260px">${EXP_MOBS.map(m => {
+        const src = studioSrc('boss', m.studio);
+        return `<div class="card">
+          ${src ? `<div class="stage"><img class="px" src="${src}" width="78" height="78" alt="${esc(m.name)}" data-zoom="${esc(m.name)}"></div>` : ''}
+          <b>${esc(m.name)}</b>
+          <div style="margin:3px 0"><span class="tag" style="color:${SCOL[m.sci]}">${SNAME[m.sci]}</span><span class="tag">${esc(m.zone)}</span></div>
+          <p class="small">${esc(m.desc)}</p>
+        </div>`;
+      }).join('')}</div>
+    ` : ''}
+    <h3>Act 1 &amp; Chapter 2 Live Small Monsters (${dens.length})</h3>
+    <div class="grid" style="--w:320px">${dens.map(([k, P]) => `<div class="card mon" id="pl-${k.replace(',', '-')}"><img class="px" src="${ic(P.icon, P.col)}" alt=""><div><b>${esc(P.name)}</b>
       <span class="tag" style="color:${SCOL[P.science]}">${SNAME[P.science]}</span><span class="tag">${layerOf(k)} · ${k}</span>
-      <div class="hp"><i style="width:${P.max / 75 * 100}%;background:#f59e0b"></i></div><div class="small"><b>${P.max}</b> health · hits for about <b>${P.power}</b> · sprite <code>${P.icon}</code></div>
-      <p class="small" style="margin-top:4px">${esc(P.text)}</p></div></div>`).join('')}</div>`);
+      <div class="hp"><i style="width:${P.max / 75 * 100}%"></i></div><div class="small"><b>${P.max}</b> health · hits for ~<b>${P.power}</b></div>
+      <p class="small" style="margin-top:4px">${esc(P.text)}</p></div></div>`).join('')}</div>
+  `);
 
-  /* ---------- dungeons ---------- */
-  sec('dungeons', 'Dungeons', 'question floors, played awake on the map', `
-    <p class="lede">Walk to the door and go in. A floor = up to 4 questions: 3 right clears it, 2 wrong ends the run (a wrong answer costs 2 Health, never below 1). Floor coins: ${BL.FLOOR_COINS.map((c, i) => `floor ${i + 1} ${c}`).join(', ')}. The bottom floor also gives a brew and an unowned Common/Uncommon item. Once a day per dungeon.</p>
-    <div class="grid" style="--w:420px">${dungeons.map(([k, P]) => `<div class="card" id="pl-${k.replace(',', '-')}"><div class="mon"><img class="px" src="${ic(P.icon)}" alt="" style="background:${layerOf(k) === 'Underworld' ? '#6b6475' : '#b9d77f'}"><div><b>${esc(P.name)}</b>
-      ${P.science ? `<span class="tag" style="color:${SCOL[P.science]}">${SNAME[P.science]}</span>` : '<span class="tag">Mixed</span>'}<span class="tag">${layerOf(k)} · ${k}</span>${P.ch > 1 ? `<span class="tag">Chapter ${P.ch}</span>` : ''}${P.keep ? '<span class="tag" style="color:#b45309">keeps your depth</span>' : ''}<span class="tag" style="color:#7c3aed">🔓 level ${ADV.unlockLv(k === BL.MINE ? 'mine' : 'dungeons')}</span>
+  /* 3.4 NPCs & Guild Casts */
+  const faces = ['happy', 'laugh', 'think', 'surprised', 'worried', 'determined'];
+  const APPROVED_NPCS = [
+    { studio:'granny_mycelia', name:'Granny Mycelia', role:'Leader · The Compost Guild', desc:'Warm brown coat, red-spotted toadstool cap & glowing bioluminescent mushroom lantern.' },
+    { studio:'bio_bramble', name:'Bramble (Stump-Folk)', role:'Compost Guild · Quartermaster', desc:'Gnarled oak-bark skin, moss-mantle shoulders, glowing amber knot-eyes & root boots.' },
+    { studio:'bio_moss', name:'Dr. Moss (Pond-Moss Slime)', role:'Compost Guild · Microscopist', desc:'Translucent emerald slime-biologist with floating chloroplasts inside his skin.' },
+    { studio:'chem_chroma', name:'Chroma (Filter-Paper Spirit)', role:'Periodic League · Lab Officer', desc:'Living filter-paper spirit separating into vibrant cyan, yellow & magenta ink bands.' },
+    { studio:'chem_salty', name:'Salty Pete (CuSO₄ Crystal-Born)', role:'Periodic League · Shallows Scout', desc:'Electric-blue copper sulphate crystal skin and flaky white anhydrous beard.' },
+    { studio:'phys_leaders', name:'Sir Isaac Pip', role:'Leader · The Newtonians', desc:'Dignified silver-armoured knight whose head is a crisp red orchard apple floating 3 cm above his collar.' },
+    { studio:'phys_tock', name:'Tock the Horologist', role:'The Newtonians · Clockfields Scout', desc:'Riveted brass automaton with a wind-up key and ticking gears behind his chest glass.' },
+    { studio:'rote_margin', name:'Proctor Margin', role:'Crammer\'s Guild · Deputy', desc:'Beige-cardigan ruled-notebook-paper golem with pale-blue lines, pink margin stripe & clipboard.' },
+    { studio:'twinshop', name:'Captains Till & Bell', role:'Lab City · Breadventure Mall', desc:'Two-headed Mall shopkeeper who bicker cheerfully through every steed & charm sale.' },
+    { studio:'barnaby_pigeon', name:'Barnaby the Retired Pigeon', role:'Lab City · Pigeon Post', desc:'Aviator-goggled pigeon running the continent fast-travel perch network.' },
+    { studio:'sourdough_starter', name:'The Forgotten Sourdough Starter', role:'Cakelab Cellar Oracle', desc:'Solemn, ancient, heavy-lidded cellar jar remembering the Great Spillage.' },
+    { studio:'marv42', name:'M.A.R.V.-42', role:'Act 3 · Buried First Lab Terminal', desc:'Depressed, overly polite 1,000-year-old brass CRT terminal who checks visitor lanyards.' },
+    { studio:'tide_sal', name:'Tide-Watcher Sal', role:'Osmosis Fjord · Pickled Hermit', desc:'Pickled-cucumber lighthouse keeper speaking exclusively in concentration metaphors.' },
+    { studio:'magnet_bernie', name:'Scrap-Magnet Bernie', role:'Magnetic Badlands · Scavenger', desc:'Tin-plated scavenger stuck sideways to a basalt cliff because he won\'t drop a nice spanner.' },
+    { studio:'hark_toad', name:'Hark the Unheard', role:'Echo Canyons · Sandstone Toad', desc:'Tiny acoustic toad whose profound whispers bounce off canyon walls as terrible puns.' },
+    { studio:'distilla_chem', name:'Distilla the Barista-Alchemist', role:'Shallows / Oil-Fields · Café', desc:'Runs a towering fractional-distillation coffee rig separating espressos by boiling point.' },
+    { studio:'kevin_electron', name:'Kevin the Last Electron (ROAMING)', role:'Roaming · Static Hills ↔ Lab City', desc:'Anxious electric-cyan particle patrolling 6 hexes daily searching for a welcoming outer shell (+35c & +20 Rep).' },
+    { studio:'lost_examiner', name:'The Lost Examiner (ROAMING)', role:'Roaming · Sublimation Crags', desc:'Patrols 5 hexes daily refusing to ask directions because "maps weren\'t on the specification" (+35c & +20 Rep).' }
+  ];
+  sec('gal-npcs', 'NPCs & Guild Casts', `Professor Cake + ${APPROVED_NPCS.length} Approved Expansion NPCs & Roamers`, `
+    <h3>Professor Cake (Live Hero Mascot &amp; Reaction Faces)</h3>
+    <div class="faces" style="margin-bottom:10px">
+      <figure><img loading="lazy" src="/img/mascot/professor-pixel-hd.webp" alt=""><figcaption>Professor (HD)</figcaption></figure>
+      <figure><img loading="lazy" class="px" src="/img/mascot/professor-pixel.png" alt=""><figcaption>Map Pixel</figcaption></figure>
+      <figure><img loading="lazy" src="/img/mascot/professor.webp" alt=""><figcaption>Smooth</figcaption></figure>
+      ${['front','three-quarter','side','back'].map(t => `<figure><img loading="lazy" src="/img/mascot/turn-${t}.webp" alt=""><figcaption>${t}</figcaption></figure>`).join('')}
+      ${faces.map(f => `<figure><img loading="lazy" src="${ADV.face(f)}" alt=""><figcaption>Face: ${f}</figcaption></figure>`).join('')}
+    </div>
+    <h3>Approved Expansion NPCs &amp; Both Deterministic Roaming NPCs (${APPROVED_NPCS.length})</h3>
+    <p class="small muted" style="margin-bottom:10px">Note: Baron Von Beaker, The Librarian, Lord Rote V2a/V2b, Mira V1/V2 &amp; Skipper Mendeleev-ish are in <a href="#pending"><b>Part 4 · Yet to Be Approved</b></a> at the bottom so you can pick your favourite visual takes.</p>
+    <div class="grid" style="--w:260px">${APPROVED_NPCS.map(n => {
+      const src = studioSrc('npc', n.studio);
+      return `<div class="card">
+        ${src ? `<div class="stage" style="min-height:118px"><img class="px" src="${src}" width="84" height="108" alt="${esc(n.name)}" data-zoom="${esc(n.name)} — ${esc(n.role)}"></div>` : ''}
+        <b>${esc(n.name)}</b><div class="small" style="color:var(--purp);font-weight:700;margin:2px 0">${esc(n.role)}</div>
+        <p class="small">${esc(n.desc)}</p>
+      </div>`;
+    }).join('')}</div>
+  `);
+
+  /* 3.5 Factions, Guildhalls & 13 Rank 3 Classes */
+  if (hasExp) {
+    const GH_STUDIO = { bio:'gh_bio', chem:'gh_chem_new', phys:'gh_phys_rainbow', rote:'gh_rote_new' };
+    const CLS_MINI = { ponddip:'cls_ponddip', compost:'cls_compost', symbiont:'cls_symbiont', enzyme:'cls_enzyme', juggler:'cls_juggler', litmus:'cls_litmus', barista:'cls_barista', exo:'cls_exo', pendulum:'cls_pendulum', spring:'cls_spring', protractor:'cls_protractor', prism:'cls_prism', candidate:'cls_candidate' };
+    const rankNames = ['Unjoined', 'Rank 1 · Apprentice', 'Rank 2 · Field Tech', 'Rank 3 · Specialist Class', 'Rank 4 · Senior Fellow', 'Rank 5 · Grand Laureate'];
+    sec('gal-factions', 'Factions, Guildhalls & 13 Rank 3 Classes', '4 locked factions, 4 studio-art Guildhalls & 13 mechanically wired classes', `
+      <div class="wrapx" style="margin-bottom:12px"><table><thead><tr>${(BL_SYS.RANK_THRESH || [0,1,40,100,180,280]).slice(1).map((t, i) => `<th>${esc(rankNames[i + 1])}</th>`).join('')}</tr></thead><tbody>
+        <tr>${(BL_SYS.RANK_THRESH || [0,1,40,100,180,280]).slice(1).map(t => `<td><b>${t} Rep</b></td>`).join('')}</tr>
+      </tbody></table></div>
+      <div class="grid" style="--w:340px">${BL_SYS.GUILDS.map(g => {
+        const ghSrc = studioSrc('world', GH_STUDIO[g.id]);
+        return `<div class="card" style="border-top:6px solid ${g.col}">
+          ${ghSrc ? `<div class="stage day"><img class="px" src="${ghSrc}" width="92" height="92" alt="${esc(g.name)} Guildhall" data-zoom="${esc(g.name)} Guildhall"></div>` : ''}
+          <h3 style="margin:0">${esc(g.name)}</h3>
+          <p class="small muted"><b>Leader:</b> ${esc(g.leader)} · <b>HQ:</b> ${esc(g.hq)}</p>
+          <div style="display:grid;gap:6px;margin-top:8px">${g.classes.map(c => `<div style="display:flex;gap:8px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);padding:6px 8px">
+            ${miniSrc(CLS_MINI[c.id]) ? `<img class="px" src="${miniSrc(CLS_MINI[c.id])}" width="32" height="32" alt="">` : ''}
+            <div class="small"><b>${esc(c.name)}</b><br>${esc(c.perk)}</div>
+          </div>`).join('')}</div>
+        </div>`;
+      }).join('')}</div>
+    `);
+  }
+
+  /* 3.6 Dungeons (Act 1-2 + All 7 Dungeons v2) */
+  sec('gal-dungeons', 'Dungeons', `${dungeons.length} Act 1–2 Dungeons + ${hasExp ? Object.keys(BL_DUN.DUNGEONS).length : 0} Act 2+ 3-Node Dungeons v2`, `
+    ${hasExp ? `
+      <h3>7 Playable 3-Node Dungeons v2 (Act 2+ · Node 1: 2 Qs → Node 2: Weird Choice Room → Node 3: Vault + Shortcut)</h3>
+      <div class="grid" style="--w:420px">${Object.values(BL_DUN.DUNGEONS).map(d => {
+        const poi = BL_EXP.POIS.find(p => p.dun === d.id);
+        return `<div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">${poi ? poi.ic + ' ' : '🚪 '}${esc(d.name)}</h3>${poi ? `<code>${poi.c},${poi.r}</code>` : ''}</div>
+          <div style="margin:4px 0"><span class="tag" style="color:${SCOL[d.sci]}">${SNAME[d.sci]}</span><span class="tag">${esc(d.zone)}</span><span class="tag" style="color:#16a34a">${esc(d.reward)}</span></div>
+          <div class="choice-box"><b>${esc(d.choice.title)}</b><p style="margin:3px 0">${esc(d.choice.prompt)}</p>
+            <ul>${d.choice.opts.map(o => `<li><b>${esc(o.lbl)}</b> → ${esc(o.out)}${o.note ? ` <span class="exp-badge">Sticky Note #${o.note}</span>` : ''}</li>`).join('')}</ul>
+          </div>
+        </div>`;
+      }).join('')}</div>
+    ` : ''}
+    <h3>Act 1 &amp; Chapter 2 Live Dungeons (${dungeons.length})</h3>
+    <div class="grid" style="--w:400px">${dungeons.map(([k, P]) => `<div class="card" id="pl-${k.replace(',', '-')}"><div class="mon"><img class="px" src="${ic(P.icon)}" alt="" style="background:${layerOf(k) === 'Underworld' ? '#6b6475' : '#b9d77f'}"><div><b>${esc(P.name)}</b>
+      ${P.science ? `<span class="tag" style="color:${SCOL[P.science]}">${SNAME[P.science]}</span>` : '<span class="tag">Mixed</span>'}<span class="tag">${layerOf(k)} · ${k}</span><span class="tag" style="color:#7c3aed">🔓 Lv ${ADV.unlockLv(k === BL.MINE ? 'mine' : 'dungeons')}</span>
       <p class="small" style="margin-top:4px">${esc(P.text)}</p></div></div>
-      <dl class="kv"><dt>Floors</dt><dd>${P.rooms.map((r, i) => `${i + 1}. ${esc(r)}`).join('<br>')}</dd><dt>Questions on</dt><dd>${P.subs.map(s => `<span class="tag" style="color:${SCOL[s[0]]}">${s.slice(1)}</span>${esc(subName(s))}`).join('<br>')}</dd>
-        <dt>Pool</dt><dd>${(() => { const keys = new Set(); P.subs.forEach(s => SUBS[s] && SUBS[s].keys.forEach(x => keys.add(x))); const n = qs.filter(q => keys.has(q.s)); return `${n.length} questions (levels 1/2/3: ${[1, 2, 3].map(l => n.filter(q => q.lv === l).length).join(' / ')})`; })()}</dd>
-        ${k === BL.MINE ? `<dt>Bottom floor</dt><dd>The first clear opens the lift to the Underworld.</dd>` : ''}</dl></div>`).join('')}</div>`);
+      <dl class="kv"><dt>Floors</dt><dd>${P.rooms.map((r, i) => `${i + 1}. ${esc(r)}`).join('<br>')}</dd><dt>Sub-topics</dt><dd>${P.subs.map(s => `<span class="tag" style="color:${SCOL[s[0]]}">${s.slice(1)}</span>${esc(subName(s))}`).join('<br>')}</dd></dl></div>`).join('')}</div>
+  `);
 
-  /* ---------- every other place ---------- */
-  const others = places.filter(([, P]) => !['boss', 'monster', 'dungeon', 'worldboss'].includes(P.type));
-  sec('places', 'Every other place', 'safe places, shops, mysteries and locked doors', `
-    <div class="grid" style="--w:330px">${others.map(([k, P]) => `<div class="card mon" id="pl-${k.replace(',', '-')}"><img class="px" src="${ic(P.icon)}" alt="" style="background:${layerOf(k) === 'Underworld' ? '#6b6475' : '#b9d77f'}"><div><b>${esc(P.name)}</b>
-      ${P.stock ? `<span class="tag" style="color:#7c3aed">🔓 level ${ADV.unlockLv('shop')}</span>` : ''}<span class="tag">${esc({ home: 'Safe place', shop: 'Shop', event: 'Mystery', cage: 'Rescue', locked: 'Locked', lift: 'Lift' }[P.type] || P.type)}</span><span class="tag">${layerOf(k)} · ${k}</span>
-      <p class="small" style="margin-top:4px">${esc(P.text)}</p></div></div>`).join('')}
-      <div class="card mon"><img class="px" src="${ic('crumbs')}" alt="" style="background:#b9d77f"><div><b>The crumb trail</b><span class="tag">Clue</span><span class="tag">${BL.CRUMBS.join(' → ')}</span><p class="small" style="margin-top:4px">Shows through the fog in chapter 1, leading from the Cakelab towards the dragon's lair.</p></div></div></div>`);
-
-  /* ---------- land ---------- */
-  sec('land', 'Land, water and wild critters', '', `
-    <div class="wrapx"><table><thead><tr><th></th><th>Land</th><th>Map</th><th>Scenery</th><th>Wild critter (30% a step)</th><th class="n">Squares</th></tr></thead><tbody>
-      ${Object.entries(BL.LAND).filter(([, L]) => L.col).map(([t, L]) => { let n = 0; for (let r = 0; r < BL.ROWS; r++) for (let c = 0; c < BL.COLS; c++) if (BL.T_AT(c, r) === t) n++;
-        return `<tr><td><span class="swatch" style="background:${L.col}"></span></td><td><b>${esc(L.name)}</b></td><td>${'cgxak'.includes(t) ? 'Underworld' : 'Surface'}</td><td>${L.decor.map(([d, a]) => `<img class="px" src="${ic(d)}" width="36" title="${d} ×${a}" alt="${d}">`).join(' ')}</td><td>${esc(BL.WILD[t] || '–')}</td><td class="n">${n}</td></tr>`; }).join('')}
-      <tr><td></td><td><b>${esc(BL.LAND.B.name)}</b></td><td>Surface</td><td colspan="3" class="small">The only ways across the River Tangent.</td></tr>
-      ${Object.entries(BL.WATER_NAME).map(([t, [n, d]]) => `<tr><td><span class="swatch" style="background:${{ '~': '#4f9fd1', o: '#64b3dd', '=': '#64b3dd', '#': '#2b2733', L: '#ea580c', u: '#17384a' }[t] || '#999'}"></span></td><td><b>${esc(n)}</b></td><td>${'#Lu'.includes(t) ? 'Underworld' : 'Surface'}</td><td colspan="3" class="small">Can't be crossed. ${esc(d)}</td></tr>`).join('')}</tbody></table></div>`);
-
-  /* ---------- mission misconceptions ---------- */
-  sec('missions', 'Missions: the misconceptions', `${misc.length}, one per sub-topic`, `
-    <p class="lede">Each mission is 10 questions against one misconception. 7 hits defeat it (a ★ question hits 1.5×); a second wind gives half-hits for corrected answers. The results card shows “What's actually true”.</p>
-    <div class="sci-tabs" id="mTabs">${['B', 'C', 'P'].map((L, i) => `<button style="--sc:${SCOL[L]}" data-l="${L}" class="${i ? '' : 'on'}">${SNAME[L]} · ${misc.filter(([k]) => k[0] === L).length}</button>`).join('')}<button style="--sc:#111" data-l="*">All</button></div>
-    <div id="mList"></div>`);
-
-  /* ---------- monster sprites ---------- */
-  const used = n => [...misc.filter(([, m]) => m.s === n).map(([, m]) => m.n), ...dens.filter(([, P]) => P.icon === n).map(([, P]) => P.name)];
-  sec('sprites', 'Monster sprites', `${monsters20.length} monsters (20 × 20), recoloured for each science and place`, `
-    <div class="grid" style="--w:300px">${monsters20.map(n => `<div class="card"><div style="display:flex;gap:4px">${[SCOL.B, SCOL.C, SCOL.P, '#7c3aed'].map(col => `<img class="px" src="${ic(n, col)}" style="width:25%;background:var(--soft);border:1.5px solid var(--line)" alt="">`).join('')}</div>
-      <b style="font-family:'Barlow Condensed',sans-serif;font-size:19px;text-transform:uppercase"><code>${n}</code></b><div class="small muted">${used(n).length ? 'Used by: ' + used(n).map(esc).join(' · ') : 'Not used yet'}</div></div>`).join('')}</div>`);
-
-  /* ---------- items ---------- */
-  /* 22 Nov: one tag = rarity + level; stats and what it does on their own lines */
-  const one = it => { const fig = PIXEL.figure(ADV_PUT({}, it), PIXEL.DEFAULT), fx = ADV_FX_TXT(it.fx);
-    return `<div class="card item"><img loading="lazy" decoding="async" class="px ic" src="${PIXEL.item(it.id)}" alt=""><img loading="lazy" decoding="async" class="px fig" src="${fig}" alt="">
+  /* 3.7 Items, Approved Expansion Gear, Steeds, Familiars, Charms & Lunchbox */
+  const oneItem = it => {
+    const fig = PIXEL.figure(ADV_PUT({}, it), PIXEL.DEFAULT), fx = ADV_FX_TXT(it.fx);
+    return `<div class="card item"><img loading="lazy" class="px ic" src="${PIXEL.item(it.id)}" alt=""><img loading="lazy" class="px fig" src="${fig}" alt="">
       <div><b>${esc(it.name)}</b> <span class="tag r-${it.r}">${ADV_TAG(it)}</span>
-      <p class="small" style="margin-top:2px">${ADV_WHERE(it)}${it.s ? ` · <span style="font-weight:700;color:${SCOL[it.s]}">${SNAME[it.s]}</span>` : ''}${ADV_STATS_TXT(it) ? ' · <span style="font-weight:700">' + ADV_STATS_TXT(it) + '</span>' : ''}</p>
+      <p class="small" style="margin-top:2px">${ADV_WHERE(it)}${it.s ? ` · <span style="font-weight:700;color:${SCOL[it.s]}">${SNAME[it.s]}</span>` : ''}${ADV_STATS_TXT(it) ? ' · <b>' + ADV_STATS_TXT(it) + '</b>' : ''}</p>
       ${fx.map(f => `<p class="small" style="color:#7c2d12;font-weight:700">★ ${esc(f)}</p>`).join('')}
-      <p class="small" style="margin-top:3px"><i>${esc(it.d)}</i></p><p class="small muted">From: ${esc(it.from)}${it.dark ? ' (☠ also cursed chests)' : ''}</p></div></div>`; };
-  const starter = ADV_ITEMS.filter(i => i.from === 'Starter outfit').reduce((e, i) => ADV_PUT(e, i), {});
-  const legend = ADV_ITEMS.filter(i => (i.r === 'legend' || i.r === 'unhinged') && !i.two).reduce((e, i) => ADV_PUT(e, i, i.slot === 'hand' ? (e.rhand ? 'lhand' : 'rhand') : null), {});
-  const SETFIG = { b: ['leafhat', 'puffer', 'genes', 'wellies', 'net'], c: ['goggles', 'labcoat', 'distill', 'galvboots', 'burette'], p: ['beanie', 'sequin', 'kilt', 'springs', 'glove', 'mirror'] };
-  const setEq = k => SETFIG[k].reduce((e, id) => ADV_PUT(e, ADV_BY[id], ADV_BY[id].slot === 'hand' && !ADV_BY[id].two ? (e.rhand ? 'lhand' : 'rhand') : null), {});
-  /* ---------- treasure chests (17 Nov) ---------- */
-  const chestPool = C => { const no = new Set([...Object.values(BL.PLACES).map(P => P.item).filter(Boolean), 'calc67']);
-    return ADV_ITEMS.filter(i => i.r !== 'legend' && i.from !== 'Starter outfit' && !no.has(i.id) && (C.dark ? i.dark : C.rar.includes(i.r))); };
-  sec('chests', 'Treasure chests', 'appear on the map every night; everyone can see them through the fog', `
-    <p class="lede">Each night tops the surface up to ${BL.CHEST_TARGET} chests (at most 2 new a night) and, half the time, the Underworld up to ${BL.CHEST_UNDER}. A chest lasts ${BL.CHEST_DAYS} days. Every player sees every chest, even through the fog, with a glowing outline in the chest's colour, and can head straight for it. <b>The first player to step on it opens it</b> (no extra move); the next morning's report tells everyone who found what. Loot is one item you don't own yet (coins instead if you own them all), coins, and sometimes a brew. About 1 in ${Math.round(1 / BL.MIMIC)} wooden chests is a mimic: it bites for 3 and coughs up 5 coins. Admins can drop a chest from the admin Breadventure Land tab.</p>
-    <div class="grid" style="--w:300px">${Object.entries(BL.CHESTS).map(([id, C]) => `<div class="card" style="text-align:center"><div style="display:flex;justify-content:center;gap:10px;background:${id === 'cursed' ? '#2b2733' : '#b9d77f'};padding:8px;border:2px solid ${C.glow}"><img class="px" src="${ADV.icon('chest', C.col)}" style="width:64px" alt=""><img class="px" src="${ADV.icon('chest_open', C.col)}" style="width:64px" alt="">${id === 'wood' ? `<img class="px" src="${ADV.icon('mimic', C.col)}" style="width:64px" alt="">` : ''}</div>
-      <h3>${esc(C.name)}</h3><p class="small">${id === 'cursed' ? 'Underworld only (60%), ' : id === 'wood' ? '60% of surface chests, ' : id === 'silver' ? '30% on top, 25% below, ' : '10% on top, 15% below, '}🪙 ${C.coins[0]}–${C.coins[1]} · ${esc(C.odds)}${C.brew ? ` · brew ${Math.round(C.brew * 100)}%` : ''}</p>
-      <p class="small muted">${chestPool(C).length} items can come out of it</p></div>`).join('')}</div>`);
+      <p class="small" style="margin-top:2px"><i>${esc(it.d)}</i></p><p class="small muted">From: ${esc(it.from)}</p></div></div>`;
+  };
+  const chestPool = C => { const no = new Set([...Object.values(BL.PLACES).map(P => P.item).filter(Boolean), 'calc67']); return ADV_ITEMS.filter(i => i.r !== 'legend' && i.from !== 'Starter outfit' && !no.has(i.id) && (C.dark ? i.dark : C.rar.includes(i.r))); };
+  const STEED_STUDIO = { trolley:'steed_trolley', chair:'steed_chair', bin:'steed_bin', hopper:'steed_hopper', woodlouse:'steed_woodlouse', pogo:'steed_pogo', mower:'steed_mower' };
+  const FAM_MINI = { tardigrade:'pet_tardigrade', axolotl:'pet_axolotl', petri:'pet_petri', potassium:'pet_potassium', saltcrystal:'pet_saltcrystal', cat:'pet_cat', kg:'pet_kg' };
+  const CHARM_MINI = { star:'pc_star', rubber:'pc_rubber', pencil:'pc_pencil', ruler:'pc_ruler', highlighter:'pc_highlighter', tippex:'pc_tippex', glue:'pc_glue' };
+  const FOOD_MINI = { oats:'fg_oats', berries:'fg_berries', pods:'fg_chickpea', kelp:'fg_kelp' };
+  const REAG_MINI = { iodine:'rg_iodine', benedict:'rg_benedict', biuret:'rg_biuret', ethanol:'rg_ethanol' };
+  const APPROVED_EXP_GEAR = [
+    { title:'CRISPR Gene-Scissors', meta:'Bio · B5c', desc:'+4 HP, +2 Str, +15% boss dmg.', base:PIXEL.figure({ top:'puffer', bottom:'genes', shoes:'roothair' }, { skin:'s3', hair:'pony', hc:'brown', eyes:'fierce', mouth:'smirk' }), art:customGearOverlay(a => { for (let i = 0; i < 16; i++) { a.f('#cbd5e1', [9+i,31-i], [10+i,31-i]); a.f('#22c55e', [9+i,18+Math.floor(i*.7)]); } a.r(7,29,4,4,'#16a34a').r(23,27,4,4,'#16a34a'); }) },
+    { title:'Chloroplast Solar Cloak', meta:'Bio · Top', desc:'+3 HP, +15% armour. Shrugs off spore clouds.', base:PIXEL.figure({ bottom:'fossilshorts', shoes:'grass', rhand:'lollipop' }, { skin:'s6', hair:'curly', hc:'black', eyes:'happy', mouth:'smile' }), art:customGearOverlay(a => { a.r(13,19,14,12,'#15803d').r(10,20,3,8,'#16a34a').r(27,20,3,8,'#16a34a').d('#86efac',[15,21],[23,21],[19,24]); }) },
+    { title:'Mycelium Spore-Stompers', meta:'Bio · Shoes', desc:'+3 HP, +1 extra move on first daily revision.', base:PIXEL.figure({ head:'leafhat', top:'jumper', bottom:'joggers' }, { skin:'s2', hair:'crop', hc:'blonde', eyes:'dot', mouth:'grin' }), art:customGearOverlay(a => { a.r(14,35,5,4,'#e11d48').r(21,35,5,4,'#e11d48').d('#ffffff',[15,36],[22,36]); }) },
+    { title:'Stomata Bucket Hat', meta:'Bio · Head (B2f)', desc:'+3 HP, +15% sun-weather bonus.', base:PIXEL.figure({ top:'jumper', bottom:'genes', shoes:'grass' }, { skin:'s4', hair:'crop', hc:'darkbrown', eyes:'happy', mouth:'smile' }), art:customGearOverlay(a => { a.r(10,6,20,3,'#16a34a').r(13,1,14,6,'#22c55e').d('#a3e635',[15,3],[19,3],[23,3]); }) },
+    { title:'Wellies of Active Transport', meta:'Bio · Shoes (B2d)', desc:'Walk uphill against the concentration gradient purely out of spite. +3 HP, +1 wet move.', base:PIXEL.figure({ top:'hivis', bottom:'fossilshorts' }, { skin:'s5', hair:'pony', hc:'darkbrown', eyes:'happy', mouth:'grin' }), art:customGearOverlay(a => { a.r(13,32,6,7,'#facc15').r(21,32,6,7,'#facc15').d('#16a34a',[15,34],[23,34]); }) },
+    { title:'Gloves of Selective Permeability', meta:'Bio · Hands (B2d)', desc:'Let water and snacks through; firmly block awkward conversations. +3 HP, +15% resist.', base:PIXEL.figure({ top:'puffer', bottom:'fossilshorts', shoes:'wellies' }, { skin:'s2', hair:'bob', hc:'blonde', eyes:'big', mouth:'grin' }), art:customGearOverlay(a => { a.r(9,25,5,5,'#14b8a6').r(26,25,5,5,'#14b8a6').d('#67e8f9',[10,26],[27,26]); }) },
+    { title:'Universal Indicator Poncho', meta:'Chem · Top', desc:'Shifts colour dynamically with zone pH — red in acid, violet on Alkali Flats! +3 Magic.', base:PIXEL.figure({ bottom:'distill', shoes:'crystalshoes' }, { skin:'s5', hair:'bob', hc:'black', eyes:'happy', mouth:'smile' }), art:customGearOverlay(a => { a.r(12,19,16,4,'#dc2626').r(11,23,18,4,'#22c55e').r(10,27,20,4,'#7c3aed'); }) },
+    { title:'Group-1 Alkali Spark-Staff', meta:'Chem · Hand (C2a)', desc:'"Do not drop in puddles. Definitely drop in puddles." +4 Magic, +20% wet dmg.', base:PIXEL.figure({ top:'labcoat', bottom:'phleggings', shoes:'galvboots' }, { skin:'s4', hair:'swoop', hc:'darkbrown', eyes:'fierce', mouth:'smirk' }), art:customGearOverlay(a => { a.r(8,10,2,24,'#92400e').r(6,6,6,5,'#a855f7').d('#ffffff',[8,7]).d('#facc15',[5,5],[12,5]); }) },
+    { title:'Flame-Test Goggles', meta:'Chem · Head (C2g)', desc:'Turns every boring fire into artisanal lilac, yellow or green. +3 Magic.', base:PIXEL.figure({ top:'chainmail', bottom:'distill', shoes:'galvboots' }, { skin:'s3', hair:'hijab', hc:'teal', eyes:'big', mouth:'smile' }), art:customGearOverlay(a => { a.r(13,9,6,5,'#f59e0b').r(21,9,6,5,'#f59e0b').r(19,11,2,2,'#92400e').d('#22c55e',[15,11]).d('#a855f7',[23,11]); }) },
+    { title:'Beaker of Suspiciously Clear Liquid', meta:'Chem · Hand', desc:'Could be water. Could be HCl. Label fell off in 1998. +3 Magic, +10% boss dmg.', base:PIXEL.figure({ top:'labcoat', bottom:'jeans', shoes:'oddsocks' }, { skin:'s1', hair:'bob', hc:'ginger', eyes:'big', mouth:'smirk' }), art:customGearOverlay(a => { a.r(28,21,7,9,'#e0f2fe').r(29,25,5,4,'#bae6fd').d('#ffffff',[29,23]); }) },
+    { title:'Socks of Incomplete Combustion', meta:'Chem · Shoes (C4b)', desc:'Emit dramatic yellow smoky puffs and a faint smell of toast when sprinting. +2 Magic.', base:PIXEL.figure({ top:'jumper', bottom:'joggers' }, { skin:'s3', hair:'spiky', hc:'black', eyes:'fierce', mouth:'grin' }), art:customGearOverlay(a => { a.r(14,34,5,5,'#1e293b').r(21,34,5,5,'#1e293b').d('#f97316',[16,35],[23,35]); }) },
+    { title:'Gloves of Exothermic Clapping', meta:'Chem · Hands (C3b)', desc:'Every polite round of applause releases 42 kJ to the surroundings. +3 Magic.', base:PIXEL.figure({ top:'apron', bottom:'distill', shoes:'crystalshoes' }, { skin:'s2', hair:'buns', hc:'purple', eyes:'big', mouth:'grin' }), art:customGearOverlay(a => { a.r(9,25,5,5,'#f97316').r(26,25,5,5,'#f97316').d('#fef08a',[11,26],[28,26]); }) },
+    { title:'The Slightly Too Accurate Stopwatch', meta:'Phys · Hand', desc:'Measures reaction time to 0.0001 s. +2 Str, +15% crit on streaks.', base:PIXEL.figure({ top:'hoodie', bottom:'inertia', shoes:'rollers' }, { skin:'s5', hair:'curly', hc:'black', eyes:'wink', mouth:'grin' }), art:customGearOverlay(a => { a.r(6,22,7,7,'#facc15').r(7,23,5,5,'#fffbeb').r(8,20,3,2,'#94a3b8').d('#dc2626',[9,24],[10,25]); }) },
+    { title:'Boots of Terminal Velocity', meta:'Phys · Shoes (P1b)', desc:'You fall very fast, then stop getting faster. +2 Str, +1 daily move.', base:PIXEL.figure({ top:'sequin', bottom:'kilt' }, { skin:'s5', hair:'swoop', hc:'blonde', eyes:'wink', mouth:'grin' }), art:customGearOverlay(a => { a.r(13,34,6,5,'#2563eb').r(21,34,6,5,'#2563eb').d('#facc15',[12,35],[27,35]); }) },
+    { title:'The Brick of Unreasonable Density', meta:'Phys · Hand (P5a)', desc:'Surprisingly small. Weighs 14 kg. Dropped through two lab benches. +3 Str, +2 HP.', base:PIXEL.figure({ top:'hoodie', bottom:'joggers', shoes:'crocs' }, { skin:'s2', hair:'crop', hc:'brown', eyes:'dot', mouth:'smirk' }), art:customGearOverlay(a => { a.r(27,23,9,6,'#b91c1c').r(28,24,7,4,'#dc2626').d('#facc15',[29,21],[33,21]); }) },
+    { title:'The Unreasonably Long Metre Stick', meta:'Phys · Two-Handed (P1a)', desc:'Marked to the nearest millimetre. Still misses the edge of the desk. +4 Str.', base:PIXEL.figure({ top:'jumper', bottom:'inertia', shoes:'springs' }, { skin:'s3', hair:'spiky', hc:'ginger', eyes:'wink', mouth:'grin' }), art:customGearOverlay(a => { a.r(5,22,30,3,'#f59e0b').d('#1b1b1f',[8,23],[14,23],[20,23],[26,23],[32,23]); }) },
+    { title:'Hat of Thermal Radiation (Matte Black)', meta:'Phys · Head (P4b)', desc:'Best absorber AND emitter of infrared — and every awkward silence. +2 Str, +2 Magic.', base:PIXEL.figure({ top:'cape', bottom:'void', shoes:'doomboots' }, { skin:'s6', hair:'braids', hc:'black', eyes:'fierce', mouth:'smirk' }), art:customGearOverlay(a => { a.r(10,6,20,3,'#1e293b').r(13,1,14,6,'#0f172a').d('#f97316',[11,3],[28,3]); }) }
+  ];
+  const reagentName = id => (BL_SYS.REAGENTS.find(r => r.id === id) || {}).name || id;
+  sec('gal-items', 'Items, Steeds, Familiars, Charms & Lunchbox', `${ADV_ITEMS.length} live wearables + ${APPROVED_EXP_GEAR.length} approved expansion gear + 21 Steeds/Familiars/Charms`, `
+    ${hasExp ? `
+      <h3>7 Approved Steeds (Till &amp; Bell's Mall · Studio Pixel Art)</h3>
+      <div class="grid" style="--w:240px">${BL_SYS.STEEDS.map(st => `<div class="card">
+        <div class="stage day"><img class="px" src="${studioSrc('world', STEED_STUDIO[st.id])}" width="84" height="84" alt="${esc(st.name)}" data-zoom="${esc(st.name)}"></div>
+        <div style="display:flex;justify-content:space-between"><b>${esc(st.name)}</b><span class="exp-badge">${st.cost}c</span></div>
+        <p class="small" style="margin-top:3px">${esc(st.perk)}</p>
+      </div>`).join('')}</div>
 
-  sec('items', 'Items', `${ADV_ITEMS.length} things to wear`, `
-    <p class="lede">Common and Uncommon clothes and single-hand items, boss drops and Main Character items have no level limit; hats need level ${ADV.unlockLv('hats')}+, two-handed items ${ADV.unlockLv('hands')}+, Rare 3–4, Lowkey Iconic 5–6, and Mythic chest drops 7. Items add Strength, Health or Magic (budget: common 1, uncommon 2, rare 3, lowkey iconic 4, mythic 5, Main Character 6 points; two-handed items double; a special ability costs about 1). Some also do something (★). Things to hold go in either hand; some need both. <b>Science sets:</b> 4 or more slots from one science (your other slots can hold anything) → +${Math.round(ADV.SET_PCT * 100)}% of that science's stat (at least 3), a small extra and a glow: ${Object.values(ADV_SETS).map(S => `<b style="color:${S.col}">${S.name}</b> ${ADV_STAT[S.stat][1]}, ${ADV_FX_TXT(S.fx)[0].toLowerCase()}`).join(' · ')}. Rarity: ${Object.entries(ADV_RARITY).map(([r, n]) => `<span class="tag r-${r}">${n} · ${ADV_ITEMS.filter(i => i.r === r).length}</span>`).join('')}</p>
-    <div class="faces" style="margin-bottom:10px"><figure><img class="px" src="${PIXEL.figure(starter, PIXEL.DEFAULT)}" style="height:160px;background:#b9d77f" alt=""><figcaption>Starter outfit</figcaption></figure>
-      <figure><img class="px" src="${PIXEL.figure(legend, PIXEL.DEFAULT)}" style="height:160px;background:#b9d77f" alt=""><figcaption>Rarest of each slot</figcaption></figure>${Object.keys(ADV_SETS).map(k => `<figure><img class="px" src="${PIXEL.figure(setEq(k), PIXEL.DEFAULT)}" style="height:160px;background:#b9d77f" alt=""><figcaption>${ADV_SETS[k].name} set</figcaption></figure>`).join('')}</div>
-    ${ADV_GROUPS.map(sl => { const a = ADV_ITEMS.filter(i => i.slot === sl.k).sort((x, y) => (x.lv || 1) - (y.lv || 1)); return `<h3>${sl.name} <small class="cnt">${a.length}</small></h3><div class="grid" style="--w:360px">${a.map(one).join('')}</div>`; }).join('')}`);
+      <h3>7 Approved Lab Familiars &amp; 7 Pencil Case Charms</h3>
+      <div class="grid" style="--w:240px">${BL_SYS.FAMILIARS.map(f => `<div class="card">
+        <div class="stage day" style="min-height:82px"><img class="px" src="${miniSrc(FAM_MINI[f.id])}" width="64" height="60" alt="${esc(f.name)}" data-zoom="${esc(f.name)}"></div>
+        <div style="display:flex;justify-content:space-between"><b>${esc(f.name)}</b><span class="exp-badge">${f.cost ? f.cost + 'c' : 'Free'}</span></div>
+        <span class="tag">${esc(f.sci)}</span><p class="small" style="margin-top:2px">${esc(f.perk)}</p>
+      </div>`).join('')}</div>
+      <div class="grid" style="--w:230px;margin-top:10px">${BL_SYS.CHARMS.map(ch => `<div class="card">
+        <div class="stage soft" style="min-height:68px"><img class="px" src="${miniSrc(CHARM_MINI[ch.id])}" width="48" height="48" alt="${esc(ch.name)}"></div>
+        <div style="display:flex;justify-content:space-between"><b>${esc(ch.name)}</b><span class="exp-badge">${ch.cost}c</span></div>
+        <p class="small" style="margin-top:2px">${esc(ch.perk)}</p>
+      </div>`).join('')}</div>
 
-  /* ---------- character creator ---------- */
+      <h3>Biomolecule Lunchbox (B2c Food Tests) &amp; Lab City Lost &amp; Found</h3>
+      <div class="grid" style="--w:420px">
+        <div class="card">
+          <h3 style="margin-top:0">🍱 Biomolecule Lunchbox (+15% Coins &amp; Rep; +25% Compost Whisperers)</h3>
+          <table><thead><tr><th>Sample</th><th>Reagent</th><th>Positive Colour Change</th></tr></thead><tbody>
+            ${BL_SYS.FOOD_SAMPLES.map(f => `<tr><td><img class="px" src="${miniSrc(FOOD_MINI[f.id])}" width="26" style="vertical-align:middle;margin-right:6px" alt=""><b>${esc(f.name)}</b></td><td><img class="px" src="${miniSrc(REAG_MINI[f.reagent])}" width="26" style="vertical-align:middle;margin-right:4px" alt="">${esc(reagentName(f.reagent))}</td><td class="small">${esc(f.result)}</td></tr>`).join('')}
+          </tbody></table>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">📦 Lab City Lost &amp; Found (All ${(BL_SYS.LOST_FOUND_POOL || []).length} Daily Lucky-Dip Prizes)</h3>
+          <ul style="margin:6px 0 0 18px;font-size:13.5px">${(BL_SYS.LOST_FOUND_POOL || []).map(p => `<li>${esc(p.text)}</li>`).join('')}</ul>
+        </div>
+      </div>
+
+      <h3>17 Approved Expansion Wearable Gear Designs (Ready to Add to Wardrobe)</h3>
+      <div class="grid" style="--w:280px">${APPROVED_EXP_GEAR.map(g => `<div class="card">
+        <div class="stage day" style="justify-content:space-around">
+          <div style="position:relative;width:78px;height:100px"><img class="px" src="${g.base}" style="position:absolute;inset:0;width:78px;height:100px" alt=""><img class="px" src="${g.art.overlay}" style="position:absolute;inset:0;width:78px;height:100px" alt="${esc(g.title)}"></div>
+          <img class="px" src="${g.art.icon}" width="46" height="46" style="background:#151518;border:2px solid #111;padding:4px" alt="">
+        </div>
+        <b>${esc(g.title)}</b> <span class="tag">${esc(g.meta)}</span>
+        <p class="small" style="margin-top:2px">${esc(g.desc)}</p>
+      </div>`).join('')}</div>
+    ` : ''}
+
+    <h3>Treasure Chests (Live)</h3>
+    <div class="grid" style="--w:260px">${Object.entries(BL.CHESTS).map(([id, C]) => `<div class="card" style="text-align:center"><div style="display:flex;justify-content:center;gap:10px;background:${id === 'cursed' ? '#2b2733' : '#b9d77f'};padding:8px;border:2px solid ${C.glow}"><img class="px" src="${ADV.icon('chest', C.col)}" style="width:58px" alt=""><img class="px" src="${ADV.icon('chest_open', C.col)}" style="width:58px" alt="">${id === 'wood' ? `<img class="px" src="${ADV.icon('mimic', C.col)}" style="width:58px" alt="">` : ''}</div>
+      <h3 style="margin:6px 0 2px">${esc(C.name)}</h3><p class="small">🪙 ${C.coins[0]}–${C.coins[1]} · ${esc(C.odds)} · ${chestPool(C).length} items</p></div>`).join('')}</div>
+
+    <h3>All ${ADV_ITEMS.length} Live Wearable Items</h3>
+    ${ADV_GROUPS.map(sl => {
+      const a = ADV_ITEMS.filter(i => i.slot === sl.k).sort((x, y) => (x.lv || 1) - (y.lv || 1));
+      return `<details style="margin-bottom:8px;border:2px solid var(--ink);background:var(--paper);padding:8px 12px"><summary style="font:900 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:pointer">${esc(sl.name)} <span class="cnt">(${a.length} items)</span></summary><div class="grid" style="--w:340px;margin-top:10px">${a.map(oneItem).join('')}</div></details>`;
+    }).join('')}
+  `);
+
+  /* 3.8 Micro-Shops, Roadside Oddities, Coves & Act 1-2 Places */
+  const others = places.filter(([, P]) => !['boss', 'monster', 'dungeon', 'worldboss'].includes(P.type));
+  sec('gal-places', 'Micro-Shops, Oddities, Secret Coves & Landmarks', 'all 5 Act 2+ micro-shops, 6 oddities, 3 coves & Act 1–2 places', `
+    ${hasExp ? `
+      <h3>5 Zone Micro-Shops (10 Unique Items)</h3>
+      <div class="grid" style="--w:380px">${Object.entries(BL_DUN.SHOPS).map(([id, sh]) => {
+        const poi = BL_EXP.POIS.find(p => p.shop === id);
+        return `<div class="card"><div style="display:flex;justify-content:space-between"><h3 style="margin:0">${poi ? poi.ic + ' ' : ''}${esc(sh.name)}</h3>${poi ? `<code>${poi.c},${poi.r}</code>` : ''}</div>
+          <p class="small muted">${esc(sh.zone)} · <b>${esc(sh.npc)}:</b> <q>${esc(sh.line)}</q></p>
+          <table style="margin-top:6px">${sh.stock.map(it => `<tr><td><b>${esc(it.name)}</b><div class="small muted">${esc(it.desc)}</div></td><td class="n"><b>${it.cost}c</b></td></tr>`).join('')}</table></div>`;
+      }).join('')}</div>
+
+      <h3>6 Interactive Roadside Oddities (+10c daily) &amp; 3 Secret Treasure Coves (+60c daily)</h3>
+      <div class="grid" style="--w:380px">${Object.entries(BL_DUN.ODDITIES).map(([id, o]) => {
+        const poi = BL_EXP.POIS.find(p => p.odd === id);
+        return `<div class="card"><div style="display:flex;justify-content:space-between"><b>❓ ${esc(o.title)}</b>${poi ? `<code>${poi.c},${poi.r}</code>` : ''}</div>
+          <p class="small" style="margin:4px 0">${esc(o.text)}</p>
+          <div class="choice-box"><ul>${o.opts.map(op => `<li><b>${esc(op.lbl)}</b> → ${esc(op.out)}</li>`).join('')}</ul></div></div>`;
+      }).join('')}</div>
+      <div class="grid" style="--w:300px;margin-top:10px">
+        ${BL_EXP.POIS.filter(p => p.cove).map(c => `<div class="card"><div style="display:flex;justify-content:space-between"><b>${c.ic} ${esc(c.name)}</b><code>${c.c},${c.r}</code></div><p class="small" style="margin-top:4px">${esc(c.desc)}</p></div>`).join('')}
+        <div class="card" style="border-left:6px solid #34d399"><div style="display:flex;justify-content:space-between"><b>🌿 Equilibrium Valley Spring</b><code>21,12</code></div><p class="small" style="margin-top:4px">Daily +2 Bonus Moves (+3 Mana for Bunsen Baristas) at the Rivendell waterfall.</p></div>
+      </div>
+    ` : ''}
+    <h3>Act 1 &amp; Chapter 2 Live Places</h3>
+    <div class="grid" style="--w:310px">${others.map(([k, P]) => `<div class="card mon" id="pl-${k.replace(',', '-')}"><img class="px" src="${ic(P.icon)}" alt="" style="background:${layerOf(k) === 'Underworld' ? '#6b6475' : '#b9d77f'}"><div><b>${esc(P.name)}</b>
+      <span class="tag">${layerOf(k)} · ${k}</span><p class="small" style="margin-top:4px">${esc(P.text)}</p></div></div>`).join('')}</div>
+  `);
+
+  /* 3.9 Misconceptions */
+  sec('gal-missions', 'Missions: The Misconceptions', `${misc.length} bosses, one per sub-topic`, `
+    <p class="lede">Each mission is 10 questions against one misconception. 7 hits defeat it (a ★ question hits 1.5×); a second wind gives half-hits for corrected answers.</p>
+    <div class="sci-tabs" id="mTabs">${['B','C','P'].map((L, i) => `<button style="--sc:${SCOL[L]}" data-l="${L}" class="${i ? '' : 'on'}">${SNAME[L]} · ${misc.filter(([k]) => k[0] === L).length}</button>`).join('')}<button style="--sc:#111" data-l="*">All</button></div>
+    <div id="mList"></div>
+  `);
+
+  /* 3.10 Brews, Spells, Weather & Weekly Bounties */
+  const todayWx = hasExp ? BL_EXP.dailyWeather() : null;
+  const thisWeekBoard = hasExp ? BL_EXP.weeklyBounties() : { week: '', items: [] };
+  const activeBIds = new Set((thisWeekBoard.items || []).map(x => x.id));
+  sec('gal-brews', 'Brews, Spells, Weather & Weekly Bounties', 'Tuck Shop brews, live spells, weekly events, 3 daily weather modes & 12 auto-rotating bounties', `
+    <div class="grid" style="--w:380px">
+      <div class="card"><h3 style="margin-top:0">Tuck Shop Brews</h3><table>${Object.values(BL.BREWS).map(b => `<tr><td>${ADV.ui(b.px, 26)}</td><td><b>${esc(b.name)}</b><div class="small">${esc(b.what)}</div></td><td class="n">${ADV.ui('coin', 15)} ${b.cost}</td></tr>`).join('')}</table></div>
+      <div class="card"><h3 style="margin-top:0">Spells</h3><table>${BL.SPELL_INFO.map(s => `<tr><td>${ADV.ui(s.px, 26)}</td><td><b>${esc(s.name)}</b><div class="small">${esc(s.what)}</div></td><td class="n">${ADV.ui('mana', 15)} ${s.cost}</td></tr>`).join('')}</table></div>
+      <div class="card"><h3 style="margin-top:0">Act 1–2 Weekly Events</h3><table>${BL.EVENTS.map(e => `<tr><td>${ADV.ui(e.px, 26)}</td><td><b>${esc(e.name)}</b>${BL.eventOf(BL.TODAY).id === e.id ? ' <span class="tag" style="color:#16a34a">this week</span>' : ''}<div class="small">${esc(e.text)}</div></td></tr>`).join('')}</table></div>
+    </div>
+    ${hasExp ? `
+      <h3>3 Deterministic Daily Weather Modes <small class="cnt">today (${esc(todayWx.day)}) is ${todayWx.icon} ${esc(todayWx.name)}</small></h3>
+      <div class="grid" style="--w:300px">${(BL_EXP.WEATHER_MODES || []).map(w => `<div class="card" style="${w.id === todayWx.id ? 'border-left:8px solid #16a34a;background:#f0fdf4' : ''}"><h3 style="margin-top:0">${w.icon} ${esc(w.name)}${w.id === todayWx.id ? ' <span class="tag" style="color:#16a34a">Today</span>' : ''}</h3><p class="small">${esc(w.effect)}</p></div>`).join('')}</div>
+      <h3>All ${(BL_EXP.NOTICE_POOL || []).length} Auto-Rotating Weekly Noticeboard Bounties <small class="cnt">3 active per week (${esc(thisWeekBoard.week)} highlighted)</small></h3>
+      <div class="wrapx"><table><thead><tr><th>ID</th><th>Science</th><th>Bounty &amp; Objective</th><th>Reward</th></tr></thead><tbody>
+        ${(BL_EXP.NOTICE_POOL || []).map(b => `<tr style="${activeBIds.has(b.id) ? 'background:#fefce8' : ''}"><td><code>${esc(b.id)}</code>${activeBIds.has(b.id) ? '<br><span class="tag" style="color:#b45309">Active</span>' : ''}</td><td><span class="tag" style="color:${SCOL[b.sci[0]]}">${SNAME[b.sci[0]]}</span></td><td><b>${esc(b.title)}</b><div class="small muted">${esc(b.desc)}</div></td><td class="small"><b>${esc(b.reward)}</b></td></tr>`).join('')}
+      </tbody></table></div>
+    ` : ''}
+  `);
+
+  /* 3.11 Character Creator, Terrain, Approved UI Icon Kit & Every Pixel Sprite */
   const O = PIXEL.OPTIONS, D0 = PIXEL.DEFAULT, look = o => PIXEL.portrait(Object.assign({}, D0, o));
-  const row = (title, list, mk, lab = o => o.name) => `<h3>${title} <small class="cnt">${list.length}</small></h3><div class="tiles" style="--tw:96px;--iw:78px">${list.map(o => `<div class="tile"><img loading="lazy" decoding="async" class="px" src="${look(mk(o))}" alt=""><span>${esc(lab(o))}</span></div>`).join('')}</div>`;
-  sec('looks', 'Character creator', 'every option on the My look page', `
-    <p class="lede">One body for everyone, no gender field, no pronouns. Hijab and turban/patka use the cloth colours.</p>
-    ${row('Skin tones', O.skin, o => ({ skin: o.id }))}${row('Hair', O.hair, o => ({ hair: o.id }))}${row('Hair colours', O.hc, o => ({ hair: 'long', hc: o.id }))}
-    ${row('Cloth colours (hijab)', O.cloth, o => ({ hair: 'hijab', hc: o.id }))}${row('Eyes', O.eyes, o => ({ eyes: o.id }))}${row('Mouths', O.mouth, o => ({ mouth: o.id }))}${row('Extras', O.extras, o => ({ extras: [o.id], hair: o.id === 'kippah' ? 'crop' : D0.hair }))}`);
+  const lookRow = (title, list, mk) => `<h4 style="margin:10px 0 4px;font:900 16px 'Barlow Condensed',sans-serif;text-transform:uppercase">${title} (${list.length})</h4><div class="tiles" style="--tw:88px;--iw:68px">${list.map(o => `<div class="tile"><img loading="lazy" class="px" src="${look(mk(o))}" alt=""><span>${esc(o.name)}</span></div>`).join('')}</div>`;
+  const uiKeys = ['sword','heart','spark','coin','mana','shield','camp','key','lock','chest','mine','lift','torch','fog','patch','bed','slushie','fizz','aura','calm','calendar','compass','map','shirt','stats','hat','gauntlet'];
+  sec('gal-sprites', 'Character Creator, Terrain, Approved UI Icons & Pixel Sprites', `${icons.length} map sprites + approved 12×12 UI icon kit`, `
+    <h3>Approved Pixel-Art UI Icon Kit (Live across Breadventure Land)</h3>
+    <div class="tiles" style="--tw:96px;--iw:44px;margin-bottom:14px">${uiKeys.map(k => `<div class="tile"><div style="padding:6px;background:var(--soft);display:inline-block">${ADV.ui(k, 40)}</div><span>${k}</span></div>`).join('')}</div>
+    <details style="margin-bottom:10px;border:2px solid var(--ink);background:var(--paper);padding:8px 12px"><summary style="font:900 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:pointer">Character Creator Options (My Look)</summary>
+      ${lookRow('Skin tones', O.skin, o => ({ skin: o.id }))}${lookRow('Hair', O.hair, o => ({ hair: o.id }))}${lookRow('Hair colours', O.hc, o => ({ hair: 'long', hc: o.id }))}${lookRow('Cloth colours (hijab)', O.cloth, o => ({ hair: 'hijab', hc: o.id }))}${lookRow('Eyes', O.eyes, o => ({ eyes: o.id }))}${lookRow('Mouths', O.mouth, o => ({ mouth: o.id }))}${lookRow('Extras', O.extras, o => ({ extras: [o.id], hair: o.id === 'kippah' ? 'crop' : D0.hair }))}
+    </details>
+    <details style="margin-bottom:10px;border:2px solid var(--ink);background:var(--paper);padding:8px 12px"><summary style="font:900 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:pointer">Act 1–2 Land, Water &amp; Wild Critters + Act 2+ 25 Biomes</summary>
+      <div class="wrapx" style="margin-top:8px;border-width:1px"><table><thead><tr><th></th><th>Terrain</th><th>Map</th><th>Wild Critter / Rule</th></tr></thead><tbody>
+        ${Object.entries(BL.LAND).filter(([, L]) => L.col).map(([t, L]) => `<tr><td><span class="swatch" style="background:${L.col}"></span></td><td><b>${esc(L.name)}</b></td><td>${'cgxak'.includes(t) ? 'Underworld' : 'Cakeland'}</td><td class="small">${esc(BL.WILD[t] || '–')}</td></tr>`).join('')}
+        ${hasExp ? Object.entries(EXP_BIOME_META).filter(([k]) => expBiomeCounts[k]).map(([k, m]) => `<tr><td><span class="swatch" style="background:${m.col}"></span></td><td><b>${esc(m.name)}</b> (${expBiomeCounts[k]})</td><td>Act 2+ Continent</td><td class="small">${esc(m.note)}</td></tr>`).join('') : ''}
+      </tbody></table></div>
+    </details>
+    <details style="border:2px solid var(--ink);background:var(--paper);padding:8px 12px"><summary style="font:900 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:pointer">All ${icons.length} Base Map &amp; Monster Pixel Sprites</summary>
+      <div class="tiles" style="--tw:104px;--iw:76px;margin-top:10px">${icons.map(n => `<div class="tile"><img loading="lazy" class="px" src="${ic(n)}" alt="" style="background:var(--soft)"><span>${n}</span></div>`).join('')}</div>
+    </details>
+  `);
 
-  /* ---------- brews, spells, events ---------- */
-  sec('brews', 'Brews, spells and weekly events', '', `
-    <div class="grid" style="--w:420px">
-      <div class="card"><h3 style="margin-top:0">Brews <small class="cnt">Tuck Shop, real coins</small></h3><table>${Object.values(BL.BREWS).map(b => `<tr><td>${ADV.ui(b.px, 28)}</td><td><b>${esc(b.name)}</b><div class="small">${esc(b.what)}</div></td><td class="n">${ADV.ui('coin', 16)} ${b.cost}</td><td class="small muted">${b.when === 'now' ? 'straight away' : 'tonight'}</td></tr>`).join('')}</table></div>
-      <div class="card"><h3 style="margin-top:0">Spells <small class="cnt">mana: +1 per flashcard, +1 per 3 right answers</small></h3><table>${BL.SPELL_INFO.map(s => `<tr><td>${ADV.ui(s.px, 28)}</td><td><b>${esc(s.name)}</b><div class="small">${esc(s.what)}</div></td><td class="n">${ADV.ui('mana', 16)} ${s.cost}</td></tr>`).join('')}</table>
-        <p class="small" style="margin-top:8px"><b>Helping:</b> on the same square as another player you can patch them up (3 mana, +5 Health + 1 per 5 Magic) or give them a brew.</p></div>
-      <div class="card"><h3 style="margin-top:0">Weekly events <small class="cnt">one a week, Monday to Sunday</small></h3><table>${BL.EVENTS.map(e => `<tr><td>${ADV.ui(e.px, 28)}</td><td><b>${esc(e.name)}</b>${BL.eventOf(BL.TODAY).id === e.id ? ' <span class="tag" style="color:#16a34a">this week</span>' : ''}<div class="small">${esc(e.text)}</div></td></tr>`).join('')}</table></div></div>`);
-
-  /* ---------- rules & numbers ---------- */
+  /* 3.12 Rules, Question Bank & Level Unlocks */
   const lv = [...Array(16)].map((_, i) => i + 1);
-  sec('rules', 'Rules and numbers', 'everything a student can earn, and how', `
-    <div class="grid" style="--w:420px">
-      <div class="card"><h3 style="margin-top:0">Stats</h3><dl class="kv"><dt>Strength</dt><dd>${ADV.BASE.str} + Physics spec points secured + ${ADV.LV.str} per level + gear</dd><dt>Health</dt><dd>${ADV.BASE.hp} + Biology spec points secured + ${ADV.LV.hp} per level + gear</dd>
-        <dt>Magic</dt><dd>Chemistry spec points secured + ${ADV.LV.mag} per level + gear</dd><dt>Mana</dt><dd>up to 10 + Magic (+1 per flashcard, +1 per 3 right answers, +1 per night plus +1 per 10 Magic)</dd><dt>Affinity</dt><dd>Biology &amp; Chemistry specialists hit matching-science monsters and bosses as hard as Strength</dd><dt>Level cap</dt><dd>Levels 1–5 from XP only; then Lv 6 at 3 pts, Lv 7 at 7 pts, then +5 per level (2 / 5 / +4 on Single Award)</dd><dt>Spec points</dt><dd>Biology ${ADV.TOTAL.b} · Chemistry ${ADV.TOTAL.c} · Physics ${ADV.TOTAL.p}</dd></dl>
-        <div class="wrapx" style="margin-top:8px;border-width:1px"><table><tr><th>Level</th>${lv.map(l => `<td class="n">${l}</td>`).join('')}</tr><tr><th>XP</th>${lv.map(l => `<td class="n small">${ADV.xpFor(l)}</td>`).join('')}</tr></table></div></div>
-      <div class="card"><h3 style="margin-top:0">Securing and XP</h3><dl class="kv"><dt>Question</dt><dd>right first time on two different days (true/false counts half)</dd><dt>Spec point</dt><dd>secured questions + cards ≥ its value (max 4)</dd><dt>Rusty</dt><dd>${QE.RUST_DAYS} days without a correct answer</dd>
-        <dt>XP</dt><dd>5 per right answer (10 for ★), +20 per secured question, +100 per new spec point</dd><dt>Flashcards</dt><dd>+${QE.CARD.xp} XP (max ${QE.CARD.xpCap} a day), +${QE.CARD.hp} Health, +${QE.CARD.mana} mana per due card; 1 coin per ${QE.CARD.coinEvery}; ${QE.CARD.doneAt} cards = today's revision</dd></dl></div>
-      <div class="card"><h3 style="margin-top:0">Missions</h3><dl class="kv"><dt>Length</dt><dd>${QE.MISSION_LEN} questions</dd><dt>Defeat</dt><dd>7 hits (★ = 1.5 hits); second wind: half a hit per corrected answer, a quarter for true/false</dd><dt>Coins</dt><dd>10, +10 if defeated, +10 if flawless</dd><dt>Loot</dt><dd>one Common/Uncommon item every mission</dd><dt>Health</dt><dd>+${QE.HEAL_MISSION} per right answer</dd></dl></div>
-      <div class="card"><h3 style="margin-top:0">Moves and the night</h3><dl class="kv"><dt>First day</dt><dd>${BL.FIRST_MOVES} moves</dd><dt>When</dt><dd>moves happen as you make them; only boss fights wait for midnight (camp on the boss: one attack per move spent there; walking away gives them back)</dd><dt>Every night</dt><dd>+${BL.DAILY_MOVES}, banked up to ${BL.MOVE_BANK}</dd><dt>Revision</dt><dd>+1 for the day's first mission, practice set or flashcards (cap ${ADV.MOVE_CAP})</dd><dt>Extra</dt><dd>moves you give from the admin console: no cap, kept until used</dd>
-        <dt>Sight</dt><dd>${BL.SIGHT} squares round anywhere visited (Lift the Fog: 4)</dd><dt>Healing</dt><dd>+${BL.HEAL.rest} once a day for resting in the Cakelab (double in Cosy week)</dd><dt>Knocked out</dt><dd>back to the Cakelab on a quarter of Health; nothing lost</dd><dt>Puddle</dt><dd>once a day, 40%: 5 coins</dd></dl></div>
-      <div class="card"><h3 style="margin-top:0">The question bank</h3><dl class="kv"><dt>Questions</dt><dd>${qs.length.toLocaleString()}</dd><dt>Biology</dt><dd>${bySci('B')}</dd><dt>Chemistry</dt><dd>${bySci('C')}</dd><dt>Physics</dt><dd>${bySci('P')}</dd><dt>Levels 1 / 2 / 3 ★</dt><dd>${[1, 2, 3].map(l => qs.filter(q => q.lv === l).length).join(' / ')}</dd>
-        <dt>True/false</dt><dd>${qs.filter(q => q.tf !== undefined).length}</dd><dt>Generated</dt><dd>${qs.filter(q => q.gen || /-g\d/.test(q.id)).length} (new numbers every time)</dd><dt>Spec points</dt><dd>${Object.keys(QE.POINT_QS).length} with questions</dd></dl></div></div>`);
+  sec('gal-rules', 'Rules, Question Bank & Level Unlocks', `${qs.length.toLocaleString()} questions · ${ADV.UNLOCKS.length} level unlocks`, `
+    <div class="grid" style="--w:400px">
+      <div class="card"><h3 style="margin-top:0">Stats &amp; Level Formula</h3><dl class="kv">
+        <dt>Strength</dt><dd>${ADV.BASE.str} + Physics spec pts + ${ADV.LV.str}/level + gear</dd>
+        <dt>Health</dt><dd>${ADV.BASE.hp} + Biology spec pts + ${ADV.LV.hp}/level + gear</dd>
+        <dt>Magic</dt><dd>Chemistry spec pts + ${ADV.LV.mag}/level + gear</dd>
+        <dt>Level cap</dt><dd>Lv 1–5 XP only; Lv 6 = 3 pts, Lv 7 = 7 pts, then +5 pts/level (2 / 5 / +4 Single Award)</dd>
+        <dt>Spec bank</dt><dd>${qs.length.toLocaleString()} Qs (Bio ${bySci('B')} · Chem ${bySci('C')} · Phys ${bySci('P')} · ${Object.keys(QE.POINT_QS).length} spec points)</dd>
+      </dl>
+      <div class="wrapx" style="margin-top:8px;border-width:1px"><table><tr><th>Lv</th>${lv.map(l => `<td class="n">${l}</td>`).join('')}</tr><tr><th>XP</th>${lv.map(l => `<td class="n small">${ADV.xpFor(l)}</td>`).join('')}</tr></table></div></div>
+      <div class="card"><h3 style="margin-top:0">Level Unlocks</h3><table><thead><tr><th class="n">Lv</th><th class="n">Spec Pts</th><th>Unlocks</th></tr></thead><tbody>
+        ${[...new Set(ADV.UNLOCKS.map(u => u.lv))].map(l => `<tr><td class="n"><b>${l}</b></td><td class="n">${ADV.capFor(l)}</td><td class="small">${ADV.UNLOCKS.filter(u => u.lv === l).map(u => `${ADV.ui(u.px, 15)} <b>${esc(u.name)}</b>`).join('<br>')}</td></tr>`).join('')}
+      </tbody></table></div>
+    </div>
+  `);
 
-  /* ---------- level unlocks ---------- */
-  sec('unlocks', 'Level unlocks', 'the game starts simple; these open as students level up', `
-    <p class="lede">Levels 1–5 are earned purely from XP so early players unlock hats, two-handed items, the Tuck Shop, weekly events and dungeons smoothly. From level 6 onwards, level is capped by secured spec points (Lv 6 at 3 pts, Lv 7 at 7 pts, then +5 per level; 2 / 5 / +4 on Single Award). Nothing a student already owns is taken away; a pop-up shows what's new at each level.</p>
-    <div class="wrapx"><table><thead><tr><th class="n">Level</th><th class="n">XP</th><th class="n">Spec points</th><th>Unlocks</th></tr></thead><tbody>
-      ${[...new Set(ADV.UNLOCKS.map(u => u.lv))].map(lv => { const da = ADV.capFor(lv), sa = lv <= ADV.CAP_BASE ? 0 : (lv === 6 ? 2 : lv === 7 ? 5 : 5 + (lv - 7) * 4); return `<tr><td class="n"><b>${lv}</b></td><td class="n">${ADV.xpFor(lv)}</td><td class="n">${da}${da > 0 ? ` <span class="small muted">(${sa} SA)</span>` : ''}</td><td>${ADV.UNLOCKS.filter(u => u.lv === lv).map(u => `${ADV.ui(u.px, 16)} <b>${esc(u.name)}</b> <span class="small muted">${esc(u.what)}</span>`).join('<br>')}</td></tr>`; }).join('')}</tbody></table></div>`);
+  /* ==================== PART 4: YET TO BE APPROVED (AT THE VERY BOTTOM) ==================== */
+  addGroup('4. Yet to Be Approved');
+  addPartBanner('orange', 'Part 4 · Yet to Be Approved (Pending Picks & Final Sign-Off)', 'Everything that still needs a quick thumbs-up, visual pick, or skip before final lock');
 
-  /* ---------- every sprite ---------- */
-  const bySize = {}; icons.forEach(n => { const g = ADV.ICONS[n], s = Math.max(g.length, ...g.map(r => r.length)); (bySize[s] = bySize[s] || []).push(n); });
-  sec('icons', 'Every pixel sprite', `${icons.length} drawn in code, plus the Professor`, Object.keys(bySize).sort((a, b) => b - a).map(s => `<h3>${s} × ${s} <small class="cnt">${bySize[s].length}</small></h3>
-    <div class="tiles" style="--tw:${s >= 28 ? 132 : s >= 20 ? 110 : 92}px;--iw:${s >= 28 ? 112 : s >= 20 ? 90 : 60}px">${bySize[s].map(n => `<div class="tile"><img loading="lazy" decoding="async" class="px" src="${ic(n)}" alt="" style="background:var(--soft)"><span>${n}</span></div>`).join('')}</div>`).join(''));
+  const PENDING_ITEMS = [
+    { id:'PEND-BARON', cat:'NPC Visual Pick', title:'Baron Von Beaker — Pick 1 of 3 Conical-Flask Takes', studioGrp:'npc', studioKey:'baron_beaker', desc:'Built off your V1 preference: compare Take A (Emerald/Violet), Take B (White Coat/Amber), and Take C (Burgundy/CuSO₄ Blue).' },
+    { id:'PEND-LIB', cat:'NPC Visual Pick', title:'The Librarian of the Spilled Stacks — Pick 1 of 3 Non-Book Takes', studioGrp:'npc', studioKey:'librarian', desc:'3 non-book designs for the keeper of the 1,000-year overdue First-Lab Safety Manual: Candle-Keeper, Spectral Barn-Owl, or Quill Phantom.' },
+    { id:'PEND-ROTE', cat:'NPC Visual Pick', title:'Lord Rote — Pick V2a (Red Feathered Quill) vs V2b (Pure Ledger)', studioGrp:'npc', studioKey:'lord_rote', desc:'Fixed your note by removing the confusing red cane. Pick between small curved feathered quill + ledger (V2a) or pure ledger & clasped hand (V2b).' },
+    { id:'PEND-MIRA', cat:'NPC Visual Pick', title:'Prism-Maker Mira — Keep Classic V1 or Crystal-Glass V2?', studioGrp:'npc', studioKey:'phys_mira', desc:'Compare your original V1 Mira alongside the translucent crystal-glass Prism-Born V2 alt.' },
+    { id:'PEND-SKIPPER', cat:'Fence-Sitter NPC', title:'Skipper Mendeleev-ish (Alkali Flats Chem Angler)', studioGrp:'npc', studioKey:'skipper_mendel', desc:'Salt-crusted angler on The Alkali Flats who insists there are "still three missing lures in his tackle box" (C1d).' },
+    { id:'PEND-DAVE', cat:'Fence-Sitter Mob', title:'Damping Dave (Clockfields Mattress-Monster)', studioGrp:'boss', studioKey:'damping_dave', desc:'Soggy mattress-monster in Clockfields who absorbs momentum and slows every strike.' },
+    { id:'PEND-MINICRUMB', cat:'Fence-Sitter Familiar', title:'Mini-Crumbmaw (Post-Act 3 Trophy Familiar)', mini:'pet_dragonling', desc:'Tiny cake-loving dragon hatchling awarded after finishing Act 3 and resolving Crumbmaw\'s story.' },
+    { id:'PEND-ENZYME', cat:'Fence-Sitter Mechanic', title:'Enzyme & Denatured Protein Lunchbox Crafting', mini:'bio_protein', desc:'Optional extra Lunchbox mini-mechanic: match optimal temp/pH or overheat it into a Denatured Protein.' },
+    { id:'PEND-OIL', cat:'Fence-Sitter Zone', title:'Confirm "The Cracking Oil-Fields" (Buried Plankton Tie-In)', studioGrp:'boss', studioKey:'mob_sloth', desc:'Currently on the 60×38 map linking Bio & Chem (C4b) with Distilla\'s Fractional Café & Fractional Sloth — confirm keeping it permanently!' },
+    { id:'PEND-GREENHOUSE', cat:'Final Name Lock', title:'Confirm Final Name: "The Old Mini Greenhouse"', studioGrp:'boss', studioKey:'boss_stoma', desc:'300-foot feral conservatory jungle cape still stubbornly called "The Old Mini Greenhouse" — confirm locking this exact name.' },
+    { id:'PEND-Q1', cat:'Fence-Sitter Side Quest', title:'Captains Till & Bell\'s Mall Permit (Lab City Intro Quest)', desc:'Proctor Margin tapes Form 9-B over the Mall; collect 4 quick counter-signatures from all 4 Chapter Houses to reopen it & introduce every faction equally.' },
+    { id:'PEND-Q2', cat:'Fence-Sitter Side Quest', title:'The Missing 42nd Millilitre (Parallax & Meniscus Quest)', desc:'Settle three apprentices arguing over 41 mL / 43 mL / 42 mL on a giant measuring cylinder using a Mall step-stool and 3 meniscus questions.' },
+    { id:'PEND-Q3', cat:'Fence-Sitter Side Quest', title:'Three Drops of Benedict\'s & Pollinator Union Dispute', desc:'Two small Bio side quests: testing 3 samples for Dr. Moss before lunch bell, and resolving the Old Mini Greenhouse bees\' legible-font nectar strike.' },
+    { id:'PEND-GEAR', cat:'Implementation Next Step', title:'Wire the 17 Approved Expansion Gear Items into Live Wardrobe', desc:'The 17 approved Act 2+ wearable gear designs shown in Part 3 are art-complete — approve adding them into adventurer-items.js as Act 2+ boss/dungeon drops.' },
+    { id:'PEND-RELEASE', cat:'Release Gate (Staging → Main)', title:'Final Go-Live Switch (Firebase Notes + Main Merge)', desc:'Currently kept strictly on staging (?exp=1). When ready for students, follow firebase/RELEASE_TO_MAIN_NOTES.md before merging staging → main.' }
+  ];
+
+  sec('pending', 'Yet to Be Approved', `${PENDING_ITEMS.length} remaining decisions — mark Approve / Skip & copy your summary`, `
+    <div class="pend-bar">
+      <div><b>Review the last ${PENDING_ITEMS.length} open items:</b> click <b>✓ Approve</b> or <b>✗ Skip</b> (and add any note like "Baron Take B"), then click <b>Copy Review Notes</b> to paste straight back in chat.</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span id="pendCount" class="small" style="font-weight:700">0 marked</span>
+        <button type="button" class="btn alt sm" id="pendClear">Reset</button>
+        <button type="button" class="btn gold sm" id="pendCopy">📋 Copy Review Notes</button>
+      </div>
+    </div>
+    <div class="grid" style="--w:340px" id="pendGrid">${PENDING_ITEMS.map(it => {
+      let media = '';
+      if (it.studioGrp && it.studioKey && typeof BV_STUDIO !== 'undefined') {
+        const vers = BV_STUDIO.resolve(it.studioGrp, it.studioKey);
+        if (vers.length) media = `<div class="px-multi">${vers.map(v => `<div class="px-ver"><img class="px" src="${v.src}" width="${it.studioGrp === 'npc' ? 78 : 84}" height="${it.studioGrp === 'npc' ? 100 : 84}" alt="${esc(it.title)}" data-zoom="${esc(it.title)} — ${esc(v.label)}"><span>${esc(v.label)}</span></div>`).join('')}</div>`;
+      } else if (it.mini && miniSrc(it.mini)) {
+        media = `<div class="stage day" style="min-height:84px"><img class="px" src="${miniSrc(it.mini)}" width="64" height="64" alt="${esc(it.title)}" data-zoom="${esc(it.title)}"></div>`;
+      }
+      return `<div class="pend-card" data-pid="${esc(it.id)}" data-ptitle="${esc(it.title)}">
+        <div><span class="tag" style="color:#c2410c">${esc(it.cat)}</span></div>
+        ${media}
+        <h3 style="margin:0;font-size:20px">${esc(it.title)}</h3>
+        <p class="small">${esc(it.desc)}</p>
+        <div class="pvote">
+          <div class="pvote-row">
+            <div style="display:flex;gap:5px"><button type="button" class="pbtn yes" data-pv="yes">✓ Approve</button><button type="button" class="pbtn no" data-pv="no">✗ Skip</button></div>
+            <span class="small muted">${esc(it.id)}</span>
+          </div>
+          <input type="text" class="pnote" placeholder="Optional note (e.g. pick Take B, tweak name...)">
+        </div>
+      </div>`;
+    }).join('')}</div>
+  `);
 }
 
-/* ===================== render ===================== */
 function render() {
   build();
-  $('toc').innerHTML = '<b>On this page</b>' + SECS.map(s => `<a href="#${s.id}">${esc(s.title)}</a>`).join('');
-  $('main').innerHTML = SECS.map(s => `<section class="sec" id="${s.id}"><h2>${esc(s.title)}${s.sub ? ` <small>${esc(s.sub)}</small>` : ''}</h2>${s.html}</section>`).join('');
-  const maps = () => { const n = $('mapNames').checked; $('mapSurf').innerHTML = worldSVG(false, n); $('mapUnder').innerHTML = worldSVG(true, n); };
-  maps(); $('mapNames').onchange = maps;
-  /* misconceptions, by science and topic */
+  $('toc').innerHTML = TOC_GROUPS.map(g => `<b>${esc(g.title)}</b>` + g.items.map(it => `<a href="#${it.id}">${esc(it.title)}</a>`).join('')).join('');
+  $('main').innerHTML = BLOCKS.join('');
+
+  /* Act 1-2 maps */
+  const drawLiveMaps = () => { const n = $('mapNames').checked; $('mapSurf').innerHTML = worldSVG(false, n); $('mapUnder').innerHTML = worldSVG(true, n); };
+  drawLiveMaps(); $('mapNames').onchange = drawLiveMaps;
+
+  /* Act 2+ 60x38 Continent Map (Studio Pixel Art, Fog-Free) */
+  if (typeof BL_EXP !== 'undefined' && $('cmapVp')) {
+    const vp = $('cmapVp'), info = $('cmapInfo');
+    const cState = { wx: 'rain', zoom: 'fit', names: false, heart: true, layers: { place: true, boss: true, gate: true, uw: false, event: true, roam: true } };
+    const VB_W = 2140, VB_H = 1200, HR = 20, HW3 = Math.sqrt(3) * HR;
+    const hPos = (c, r) => [HW3 * (c + 0.5 * (r & 1)) + 34, HR * 1.5 * r + 32];
+    let cDown = false, cDrag = false, csx = 0, csy = 0, csl = 0, cst = 0;
+
+    function applyCZoom(zMode, fc, fr) {
+      cState.zoom = zMode;
+      const svg = $('cmapSvg'); if (!svg) return;
+      const vw = vp.clientWidth || 1100;
+      const sc = zMode === 'fit' ? Math.max(0.45, vw / VB_W) : parseFloat(zMode);
+      svg.style.width = Math.round(VB_W * sc) + 'px';
+      svg.style.height = Math.round(VB_H * sc) + 'px';
+      $('cmapZoomBar').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.cz === String(zMode)));
+      if (fc != null && fr != null) {
+        const [px, py] = hPos(fc, fr);
+        vp.scrollLeft = Math.max(0, px * sc - vp.clientWidth / 2);
+        vp.scrollTop = Math.max(0, py * sc - vp.clientHeight / 2);
+      }
+    }
+
+    function drawCMap() {
+      vp.innerHTML = continentSVG(cState.wx, cState.layers, cState.names, cState.heart);
+      applyCZoom(cState.zoom);
+      const svg = $('cmapSvg'); if (!svg) return;
+      svg.querySelectorAll('[data-hex]').forEach(el => el.onclick = () => {
+        if (cDrag) return;
+        const [c, r] = el.dataset.hex.split(',').map(Number), b = BL_EXP.biomeAt(c, r);
+        const ch = BL_EXP.heartTileAt ? BL_EXP.heartTileAt(c, r) : null;
+        const liveName = (b === 'heart' && ch && BL.LAND[ch]) ? `Live Cakeland · ${BL.LAND[ch].name}` : null;
+        const m = EXP_BIOME_META[b] || { name: b, note: '' };
+        const g = BL_EXP.zoneGateFor ? BL_EXP.zoneGateFor(c, r) : null;
+        const walkTag = b === 'mtn'
+          ? '<span class="tag" style="color:#dc2626">⛔ COMPLETELY BLOCKED</span>'
+          : b === 'cliff'
+            ? '<span class="tag" style="color:#b45309">🦘 BLOCKED (Pogo Stick Only)</span>'
+            : ['sea', 'lake', 'river'].includes(b)
+              ? '<span class="tag" style="color:#0284c7">💧 WATER (Bridge / Space Hopper)</span>'
+              : '<span class="tag" style="color:#15803d">✓ Walkable</span>';
+        info.innerHTML = `<b>Hex (${c},${r})</b> ${walkTag} · Biome: <b>${esc(liveName || m.name)}</b> — ${esc(m.note)}${g ? ` · <span class="tag" style="color:#dc2626">Gated by ${esc(g.id)} (${esc(g.name)})</span>` : ''}`;
+      });
+      svg.querySelectorAll('[data-livek]').forEach(el => el.onclick = () => {
+        if (cDrag) return;
+        const P = BL.PLACES[el.dataset.livek]; if (!P) return;
+        info.innerHTML = `<b>🏝️ Live Cakeland · ${esc(P.name)}</b> (square <code>${el.dataset.livek}</code>) — ${esc(P.text)} <a href="#pl-${el.dataset.livek.replace(',', '-')}" style="font-weight:700;margin-left:6px">Jump to entry ↓</a>`;
+      });
+      svg.querySelectorAll('[data-poi]').forEach(el => el.onclick = () => {
+        if (cDrag) return;
+        const p = BL_EXP.POIS[+el.dataset.poi]; if (!p) return;
+        const b = BL_EXP.biomeAt(p.c, p.r), m = EXP_BIOME_META[b] || { name: b };
+        const secLink = p.boss ? '#gal-bosses' : p.den ? '#gal-monsters' : p.dun ? '#gal-dungeons' : p.shop || p.odd || p.cove ? '#gal-places' : p.firstlab ? '#plot' : '#gal-zones';
+        info.innerHTML = `<b>${p.ic} ${esc(p.name)}</b> <code>(${p.c},${p.r})</code> · <span class="tag">${esc(m.name)}</span> — ${esc(p.desc)} <a href="${secLink}" style="font-weight:700;margin-left:6px">See in Gallery ↓</a>`;
+      });
+      svg.querySelectorAll('[data-gate]').forEach(el => el.onclick = () => {
+        if (cDrag) return;
+        const g = BL_EXP.GATES[+el.dataset.gate]; if (!g) return;
+        info.innerHTML = `<b>🔒 ${esc(g.id)} · ${esc(g.name)}</b> <code>(${g.c},${g.r})</code> <span class="tag" style="color:${g.type === 'hard' ? '#dc2626' : '#b45309'}">${esc(g.type)} gate</span> — <b>Requires:</b> ${esc(g.req)}. ${esc(g.desc)}`;
+      });
+      svg.querySelectorAll('[data-uw]').forEach(el => el.onclick = () => {
+        if (cDrag) return;
+        const u = BL_EXP.UNDERWORLD_LINKS[+el.dataset.uw]; if (!u) return;
+        info.innerHTML = `<b>🚇 Underworld Shortcut ${esc(u.id)} · ${esc(u.name)}</b> (<code>${u.path[0].join(',')}</code> ↔ <code>${u.path[u.path.length - 1].join(',')}</code>) — ${esc(u.req)}`;
+      });
+      svg.querySelectorAll('[data-roam]').forEach(el => el.onclick = () => {
+        if (cDrag) return;
+        const npc = BL_EXP.ROAMERS[+el.dataset.roam]; if (!npc) return;
+        const pos = BL_EXP.roamingPos(npc.id);
+        info.innerHTML = `<b>👣 Roaming NPC: ${esc(npc.name)}</b> (${esc(npc.role)} · Today at <code>${pos ? pos.c + ',' + pos.r : ''}</code>) — ${esc(npc.desc)} <b>Route:</b> ${npc.route.map(pt => `(${pt[0]},${pt[1]})`).join(' → ')}`;
+      });
+      svg.querySelectorAll('[data-flavour]').forEach(el => el.onclick = () => {
+        if (cDrag) return;
+        const f = BL_EXP.FLAVOUR_LANDMARKS && BL_EXP.FLAVOUR_LANDMARKS[+el.dataset.flavour]; if (!f) return;
+        info.innerHTML = `<b>🏛️ Scenic Landmark · ${esc(f.name)}</b> <code>(${f.c},${f.r})</code> — ${esc(f.desc)}`;
+      });
+      svg.querySelectorAll('[data-seadet]').forEach(el => el.onclick = () => {
+        if (cDrag) return;
+        const sd = BL_EXP.SEA_DETAILS && BL_EXP.SEA_DETAILS[+el.dataset.seadet]; if (!sd) return;
+        info.innerHTML = `<b>⛵ Revision Sea · ${esc(sd.name)}</b> — ${esc(sd.desc)}`;
+      });
+      svg.querySelectorAll('[data-zone]').forEach(el => el.onclick = () => {
+        if (cDrag) return;
+        const z = BL_EXP.ZONES.find(x => x.id === el.dataset.zone); if (!z) return;
+        info.innerHTML = `<b>${esc(z.name)}</b> (Ring ${z.ring} · Centre <code>${z.c},${z.r}</code>) — ${esc(z.desc)}`;
+      });
+    }
+
+    $('cmapZoomBar').onclick = e => { const b = e.target.closest('[data-cz]'); if (b) applyCZoom(b.dataset.cz); };
+    $('cmapWxBar').onclick = e => {
+      const b = e.target.closest('[data-cwx]'); if (!b) return;
+      cState.wx = b.dataset.cwx;
+      $('cmapWxBar').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      drawCMap();
+    };
+    $('cmapLayerBar').onclick = e => {
+      const nb = e.target.closest('#cmapNamesBtn');
+      if (nb) { cState.names = !cState.names; nb.classList.toggle('on', cState.names); drawCMap(); return; }
+      const hb = e.target.closest('#cmapHeartBtn');
+      if (hb) { cState.heart = !cState.heart; hb.classList.toggle('on', cState.heart); drawCMap(); return; }
+      const b = e.target.closest('[data-cly]'); if (!b) return;
+      cState.layers[b.dataset.cly] = !cState.layers[b.dataset.cly];
+      b.classList.toggle('on', cState.layers[b.dataset.cly]);
+      drawCMap();
+    };
+    $('cmapJumps').onclick = e => {
+      const b = e.target.closest('[data-cjz]'); if (!b) return;
+      const z = BL_EXP.ZONES.find(x => x.id === b.dataset.cjz); if (!z) return;
+      applyCZoom('1.8', z.c, z.r);
+      info.innerHTML = `<b>${esc(z.name)}</b> (Ring ${z.ring} · Centre <code>${z.c},${z.r}</code>) — ${esc(z.desc)}`;
+    };
+    vp.addEventListener('mousedown', e => {
+      if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw],[data-livek],[data-flavour],[data-seadet]')) return;
+      cDown = true; cDrag = false; csx = e.clientX; csy = e.clientY; csl = vp.scrollLeft; cst = vp.scrollTop; vp.style.cursor = 'grabbing';
+    });
+    window.addEventListener('mousemove', e => {
+      if (!cDown) return;
+      if (Math.hypot(e.clientX - csx, e.clientY - csy) > 5) cDrag = true;
+      vp.scrollLeft = csl - (e.clientX - csx); vp.scrollTop = cst - (e.clientY - csy);
+    });
+    window.addEventListener('mouseup', () => { cDown = false; vp.style.cursor = 'grab'; setTimeout(() => { cDrag = false; }, 0); });
+    drawCMap();
+  }
+
+  /* Typical Full Playthrough table */
+  const PT_MODES = {
+    casual: {
+      lbl: '10 min/day · ~12 Qs/day · 4–5 days/wk', time: '18–22 Weeks', subTime: '~125–140 active days · 18–21 hrs', lv: 'Lv 23–25', subLv: '95–105 / 403 Spec Pts (scales to Lv 86)', qs: '~1,800–2,100 Qs', subQs: 'Story clear (~3,600–4,500+ for 100% Double Award)',
+      rows: [
+        ['Act 1 · Cakeland & 3 Keys', 'Days 1–18', '2.5–3 hrs', 'Lv 1 → 5–6 (0–4 pts)', '—', '~180–220 Qs', 'Daily missions, Crumb Goblin solo, surface dungeons (Lv 5) & 3 Key Bosses to free Professor Cake.'],
+        ['Ch. 2 · Mine & Underworld', 'Days 19–42', '5–6 hrs', 'Lv 6 → 9–10 (4–22 pts)', '—', '~450–540 Qs', 'Clear 5-floor Abandoned Mine at Lv 7, sweep Underworld & Ch. 2 bosses, and open mainland exits.'],
+        ['Act 2 · Ring 1 (Lab City & Valley)', 'Days 43–68', '8.5–10 hrs', 'Lv 10 → 13–14 (22–42 pts)', 'Rank 1 → 2', '~760–900 Qs', 'Join 4 Guilds, buy Shopping Trolley (+3 moves/day), finish B2c Lunchbox (+15% coins/Rep) & Seed Vault.'],
+        ['Act 2 · Ring 2 (Gates 3–6 & Classes)', 'Days 69–98', '12.5–14.5 hrs', 'Lv 14 → 18–19 (42–68 pts)', 'Rank 2 → 3', '~1,180–1,400 Qs', 'Clear Gates 3–6, explore Fjord, Greenhouse, Alkali Flats & Static Hills, unlock Rank 3 Class.'],
+        ['Act 2 · Ring 3 (Gates 7–8 & Coves)', 'Days 99–124', '16–18.5 hrs', 'Lv 19 → 22–24 (68–92 pts)', 'Rank 3 → 4', '~1,550–1,820 Qs', 'Enter Magnetic Badlands, Prism Peaks, Echo Canyons & The Syllabus; Space-Hop to coves & collect 14/14 Notes.'],
+        ['Act 3 Finale · Buried First Lab', 'Days 125–140', '18–21 hrs', 'Lv 23–25 (95–105 pts)', 'Rank 4–5', '~1,800–2,100 Qs', 'Unseal Underworld Blast Door, clear M.A.R.V.-42 checks, learn Crumbmaw\'s secret & lock 5 Dilemmas (+150c).', true],
+        ['Post-Game · 100% Mastery', 'Year 10–11 (~240+ d)', '38–48 hrs', 'Lv 45 → 86 (403/403 pts)', 'All 4 Rank 5', '~3,600–4,500+ Qs', 'Secure all 403 Double Award spec points across Bio/Chem/Phys and complete every collection.']
+      ]
+    },
+    typical: {
+      lbl: '15–20 min/day · ~22 Qs/day · 5–6 days/wk', time: '10–12 Weeks', subTime: '~75–80 active days · 16–19 hrs', lv: 'Lv 24–26', subLv: '100–110 / 403 Spec Pts (scales to Lv 86)', qs: '~1,850–2,200 Qs', subQs: 'Story clear (~3,600–4,500+ for 100% Double Award)',
+      rows: [
+        ['Act 1 · Cakeland & 3 Keys', 'Days 1–10', '2–2.5 hrs', 'Lv 1 → 5–6 (0–4 pts)', '—', '~160–220 Qs', '1–2 missions/day + Crumb Goblin + surface dens/dungeons; rally on Spore Lord, Granitus & Acid Hydra.'],
+        ['Ch. 2 · Mine & Underworld', 'Days 11–24', '4–5 hrs', 'Lv 6 → 9–10 (4–24 pts)', '—', '~440–550 Qs', 'Hit Lv 7 for the 5-floor Abandoned Mine, clear Underworld dungeons, beat Ch. 2 bosses + Magmaw.'],
+        ['Act 2 · Ring 1 (Lab City & Valley)', 'Days 25–38', '7–8.5 hrs', 'Lv 10 → 13–14 (24–44 pts)', 'Rank 1 → 2', '~740–900 Qs', 'Cross Broken Bridge to Lab City, join 4 Guilds, buy Shopping Trolley, finish B2c Lunchbox & UW Shortcut 1.'],
+        ['Act 2 · Ring 2 (Gates 3–6 & Classes)', 'Days 39–55', '10.5–12.5 hrs', 'Lv 14 → 18–19 (44–70 pts)', 'Rank 2 → 3', '~1,150–1,400 Qs', 'Open Gates 3–6, clear Terracotta Ruins, Overdue Annex & Fault-Line Passage, unlock Rank 3 Class.'],
+        ['Act 2 · Ring 3 (Gates 7–8 & Coves)', 'Days 56–70', '14–16.5 hrs', 'Lv 19 → 23–24 (70–96 pts)', 'Rank 3 → 4', '~1,550–1,880 Qs', 'Cross Gates 7–8 into Prism Peaks, Echo Canyons & The Syllabus; Space-Hop to coves & collect 14/14 Notes.'],
+        ['Act 3 Finale · Buried First Lab', 'Days 71–80', '16–19 hrs', 'Lv 24–26 (100–110 pts)', 'Rank 4–5', '~1,850–2,200 Qs', 'Descend beneath Lab City Fountain, pass M.A.R.V.-42 checks, uncover Crumbmaw\'s origin & lock 5 Dilemmas (+150c).', true],
+        ['Post-Game · 100% Mastery', '~140–170 days', '35–45 hrs', 'Lv 45 → 86 (403/403 pts)', 'All 4 Rank 5', '~3,600–4,500+ Qs', 'Master all 403 Double Award spec points (134 Bio · 130 Chem · 139 Phys) & max all 4 Guilds to Rank 5.']
+      ]
+    },
+    sprinter: {
+      lbl: '30–40 min/day · ~40 Qs/day · daily', time: '6–8 Weeks', subTime: '~45–55 active days · 15–18 hrs', lv: 'Lv 26–30', subLv: '110–130 / 403 Spec Pts (scales to Lv 86)', qs: '~1,900–2,300 Qs', subQs: 'Story clear (~3,600–4,500+ for 100% Double Award)',
+      rows: [
+        ['Act 1 · Cakeland & 3 Keys', 'Days 1–6', '2–2.5 hrs', 'Lv 1 → 6 (0–6 pts)', '—', '~200–250 Qs', '3–4 missions/day + flashcards hits Lv 5 fast; clears surface dens & rallies on the 3 Key Bosses.'],
+        ['Ch. 2 · Mine & Underworld', 'Days 7–15', '4.5–5.5 hrs', 'Lv 6 → 11 (6–28 pts)', '—', '~520–640 Qs', 'Clears 5-floor Abandoned Mine at Lv 7, beats Underworld & Ch. 2 bosses, crosses to Act 2 by Week 2.'],
+        ['Act 2 · Ring 1 (Lab City & Valley)', 'Days 16–24', '7.5–9 hrs', 'Lv 11 → 15 (28–50 pts)', 'Rank 1 → 2', '~880–1,050 Qs', 'Shopping Trolley + Equilibrium Valley Spring (+5 extra moves/day) + Lunchbox to blitz Ring 1.'],
+        ['Act 2 · Ring 2 (Gates 3–6 & Classes)', 'Days 25–36', '11–13 hrs', 'Lv 15 → 21 (50–80 pts)', 'Rank 2 → 3', '~1,320–1,580 Qs', 'Chains daily Bosses, Solo Dens & Dungeons v2 to unlock Rank 3 Classes across multiple guilds.'],
+        ['Act 2 · Ring 3 (Gates 7–8 & Coves)', 'Days 37–47', '13.5–16 hrs', 'Lv 21 → 26 (80–108 pts)', 'Rank 3 → 4', '~1,700–2,050 Qs', 'Clears Obsidian Tunnel, Pneumatic Tube, Resit Shed, Ring 3 Bosses, both offshore coves & all 3 Chains.'],
+        ['Act 3 Finale · Buried First Lab', 'Days 48–55', '15–18 hrs', 'Lv 26–30 (110–130 pts)', 'Rank 4–5', '~1,900–2,300 Qs', 'Unseals Buried First Lab, completes M.A.R.V.-42 trials & locks all 5 Dilemmas with ~30% of the spec secured!', true],
+        ['Post-Game · 100% Mastery', '~90–110 days', '32–42 hrs', 'Lv 45 → 86 (403/403 pts)', 'All 4 Rank 5', '~3,600–4,500+ Qs', 'Full pre-exam sweep securing all 403 Double Award spec points and maxing every guild to Rank 5.']
+      ]
+    }
+  };
+  const drawPT = key => {
+    const m = PT_MODES[key] || PT_MODES.typical;
+    if ($('ptPaceLabel')) $('ptPaceLabel').textContent = m.lbl;
+    if ($('ptKpis')) $('ptKpis').innerHTML = `
+      <div class="pt-kpi g"><div class="lbl">Story Clear Time (Act 1 → Act 3)</div><div class="big">${m.time}</div><div class="sub">${m.subTime}</div></div>
+      <div class="pt-kpi y"><div class="lbl">Adventurer Level at Finale</div><div class="big">${m.lv}</div><div class="sub">${m.subLv}</div></div>
+      <div class="pt-kpi"><div class="lbl">IGCSE Questions Answered</div><div class="big">${m.qs}</div><div class="sub">${m.subQs}</div></div>
+      <div class="pt-kpi r"><div class="lbl">Act 2+ Continent Scale</div><div class="big">49 POIs · 19 Fights</div><div class="sub">10 Bosses · 9 Solo Dens · 7 Dungeons · 5 Shops · 13 Classes</div></div>`;
+    if ($('ptBody')) $('ptBody').innerHTML = m.rows.map(r => `<tr class="${r[7] ? 'pt-end' : ''}"><td><b>${r[0]}</b></td><td><b>${r[1]}</b></td><td>${r[2]}</td><td><b>${r[3]}</b></td><td>${r[4]}</td><td><b>${r[5]}</b></td><td class="small">${r[6]}</td></tr>`).join('');
+  };
+  drawPT('typical');
+  if ($('ptPaceBar')) $('ptPaceBar').onclick = e => {
+    const b = e.target.closest('[data-pace]'); if (!b) return;
+    $('ptPaceBar').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    drawPT(b.dataset.pace);
+  };
+
+  /* Misconceptions tabs */
   const drawM = L => {
     const list = Object.entries(MISCON).filter(([k]) => L === '*' || k[0] === L), tops = [...new Set(list.map(([k]) => k.slice(0, 2)))];
     $('mList').innerHTML = tops.map(t => `<h3>${SNAME[t[0]]} ${t.slice(1)} · ${esc(TOPIC[t] || '')}</h3><div class="grid" style="--w:380px">${list.filter(([k]) => k.slice(0, 2) === t).map(([k, m]) => `<div class="card misc" style="--sc:${SCOL[k[0]]}">
       <div class="top"><img class="px" src="${ic(ADV.ICONS[m.s] ? m.s : 'boss', SCOL[k[0]])}" alt=""><div><b>${esc(m.n)}</b><span class="small muted">${k.slice(1)} · ${esc(subName(k))}${SUBS[k] ? ` · ${SUBS[k].nq} questions` : ''}</span></div></div>
       <p class="small" style="margin-top:6px"><b>Opens:</b> <q>${esc(m.o)}</q></p>
-      <ul><li><b>When you're wrong:</b> ${m.w.map(x => `<q>${esc(x)}</q>`).join(' · ')}</li><li><b>When hit:</b> ${m.h.map(x => `<q>${esc(x)}</q>`).join(' · ')}</li><li><b>Last words:</b> <q>${esc(m.d)}</q></li></ul>
+      <ul><li><b>Wrong:</b> ${m.w.map(x => `<q>${esc(x)}</q>`).join(' · ')}</li><li><b>Hit:</b> ${m.h.map(x => `<q>${esc(x)}</q>`).join(' · ')}</li><li><b>Last words:</b> <q>${esc(m.d)}</q></li></ul>
       <div class="truth"><b>What's actually true:</b> ${esc(m.t)}</div></div>`).join('')}</div>`).join('');
   };
   drawM('B');
   $('mTabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; $('mTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); drawM(b.dataset.l); };
+
+  /* Pending (Yet to be approved) interactive store */
+  const PKEY = 'cbs.bv.pending.v1';
+  let pStore = { v: {}, n: {} };
+  try { pStore = Object.assign(pStore, JSON.parse(localStorage.getItem(PKEY) || '{}')); } catch (e) {}
+  const saveP = () => { try { localStorage.setItem(PKEY, JSON.stringify(pStore)); } catch (e) {} };
+  const syncPend = () => {
+    let cnt = 0;
+    document.querySelectorAll('[data-pid]').forEach(card => {
+      const id = card.dataset.pid, v = pStore.v[id] || '';
+      if (v) cnt++;
+      card.classList.toggle('ok', v === 'yes'); card.classList.toggle('no', v === 'no');
+      card.querySelectorAll('[data-pv]').forEach(b => b.classList.toggle('on', b.dataset.pv === v));
+      const inp = card.querySelector('.pnote'); if (inp && inp.value !== (pStore.n[id] || '')) inp.value = pStore.n[id] || '';
+    });
+    if ($('pendCount')) $('pendCount').textContent = `${cnt} marked`;
+  };
+  if ($('pendGrid')) {
+    $('pendGrid').addEventListener('click', e => {
+      const b = e.target.closest('[data-pv]'); if (!b) return;
+      const card = b.closest('[data-pid]'), id = card.dataset.pid;
+      pStore.v[id] = pStore.v[id] === b.dataset.pv ? '' : b.dataset.pv;
+      saveP(); syncPend();
+    });
+    $('pendGrid').addEventListener('input', e => {
+      const inp = e.target.closest('.pnote'); if (!inp) return;
+      pStore.n[inp.closest('[data-pid]').dataset.pid] = inp.value; saveP();
+    });
+    syncPend();
+  }
+  if ($('pendClear')) $('pendClear').onclick = () => { pStore = { v: {}, n: {} }; saveP(); syncPend(); };
+  if ($('pendCopy')) $('pendCopy').onclick = () => {
+    const yes = [], no = [], notes = [];
+    document.querySelectorAll('[data-pid]').forEach(card => {
+      const id = card.dataset.pid, t = card.dataset.ptitle, v = pStore.v[id], n = (pStore.n[id] || '').trim();
+      const line = `- [${id}] ${t}${n ? ' — Note: ' + n : ''}`;
+      if (v === 'yes') yes.push(line); else if (v === 'no') no.push(line); else if (n) notes.push(line);
+    });
+    const txt = ['=== BREADVENTURE LAND PENDING APPROVALS ===', '', '✓ APPROVE:', ...(yes.length ? yes : ['(none)']), '', '✗ SKIP:', ...(no.length ? no : ['(none)']), ...(notes.length ? ['', 'NOTES:', ...notes] : [])].join('\n');
+    navigator.clipboard ? navigator.clipboard.writeText(txt).then(() => { $('pendCopy').textContent = 'Copied ✓'; setTimeout(() => $('pendCopy').textContent = '📋 Copy Review Notes', 1600); }) : prompt('Copy review notes:', txt);
+  };
+
+  /* Sprite zoom lightbox */
+  document.addEventListener('click', e => {
+    const img = e.target.closest('img[data-zoom]');
+    if (!img) return;
+    $('lbImg').src = img.src; $('lbCap').textContent = img.dataset.zoom; $('lb').classList.add('on');
+  });
+  $('lbClose').onclick = () => $('lb').classList.remove('on');
+  $('lb').onclick = e => { if (e.target === $('lb')) $('lb').classList.remove('on'); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('lb').classList.remove('on'); });
+
   if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
 }
 
-/* open to anyone with the link (user, 17 Nov: "let me access it without admin login"). It only shows game content
-   that is already public in the game's files; it reads and writes no student data. Still noindex and unlinked for students. */
-$('gate').style.display = 'none'; $('layout').hidden = false; render();
+render();
 </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-07",
   "note": "showcases = permanent mini-portal of always-available visual showcases (each puts items needing check/sign-off at the top, then everything else at a glance). items = 'Other' tab for one-off standalone pages to read/check (e.g. /research/, /how-to-use/).",
   "showcases": [
     {
@@ -22,16 +22,12 @@
     },
     {
       "id": "breadventure-showcase",
-      "title": "Breadventure Land (Everything)",
+      "title": "Breadventure Land (Single Unified Showcase)",
       "color": "#7b1fa2",
-      "summary": "Full visual showcase of everything in Breadventure Land: surface & Underworld maps, bosses, small monsters, dungeons, misconception cards, outfits, items, brews, spells, weekly events, sprites and the 41-sprite pixel-art icon kit.",
+      "summary": "The one unified Breadventure Land showcase: working interactive 60×38 Continent + Surface + Underworld maps right at the top, followed by the full linked Act 1 → Act 3 plot & playthrough guide, the complete approved gallery (bosses, monsters, NPCs, guildhalls, classes, dungeons, items, steeds, familiars, charms, misconceptions & sprites), and pending items yet to be approved at the bottom.",
       "previewUrl": "/admin/showcase.html",
-      "needsSignOffCount": 0,
-      "needsSignOffNote": "G-01 (2.5D map + shores + paths, classic fog) & G-02 (24×24 landmarks & dungeons) live; G-03–G-07 parked for future chapters",
-      "extraLinks": [
-        { "label": "✓ Map & Future Assets (G-01/G-02 Live)", "url": "/staging-review/breadventure-graphics.html" },
-        { "label": "✓ Icon Overhaul (Approved)", "url": "/staging-review/game-icons.html" }
-      ]
+      "needsSignOffCount": 1,
+      "needsSignOffNote": "Working 60×38 map, full linked plot, approved gallery & final unapproved picks at the bottom"
     },
     {
       "id": "exam-bank-showcase",
@@ -54,6 +50,15 @@
   ],
   "items": [
     {
+      "id": "ai-use-page",
+      "category": "other",
+      "status": "review",
+      "date": "2026-12-07",
+      "title": "Public AI Use Disclosure Page (/ai-use/)",
+      "summary": "Plain-English AI transparency page aligned to DAIU (daiu.org), the UK DfE Generative AI Product Safety Standards (Jan 2026), and JCQ / AI Assessment Scale guidance — with a layer-by-layer table, 5 student safeguards, and honest student advice. Blocked on live cakebreadscience.com until approved.",
+      "previewUrl": "/ai-use/"
+    },
+    {
       "id": "landing-visuals-showcase",
       "category": "other",
       "status": "review",
@@ -68,7 +73,7 @@
       "status": "review",
       "date": "2026-11-27",
       "title": "Teacher & Family Research Page (/research/)",
-      "summary": "Standalone public page explaining the cognitive science, UK classroom pedagogy, print/web clarity, game motivation, and family learning routines behind Cakebread Science, with verified external links.",
+      "summary": "Standalone page explaining the cognitive science, UK classroom pedagogy, print/web clarity, game motivation, and family learning routines behind Cakebread Science, with verified external links. Kept noindex and blocked on live cakebreadscience.com until approved.",
       "previewUrl": "/research/",
       "extraLinks": [
         { "label": "Families section", "url": "/research/#families" }
@@ -80,13 +85,13 @@
       "status": "review",
       "date": "2026-11-27",
       "title": "Curious-Student Science of Learning Page (/how-to-use/science-of-learning.html)",
-      "summary": "Standalone plain-English deep dive for Years 8–11 students on memory science, 2-day spacing, interleaving, and family quizzing (subtly linked at the bottom of /how-to-use/).",
+      "summary": "Standalone plain-English deep dive for Years 8–11 students on memory science, 2-day spacing, interleaving, and family quizzing. Kept noindex and blocked on live cakebreadscience.com until approved.",
       "previewUrl": "/how-to-use/science-of-learning.html"
     },
     {
       "id": "how-to-use-page",
       "category": "other",
-      "status": "review",
+      "status": "checked",
       "date": "2026-11-27",
       "title": "Student Guide Page (/how-to-use/)",
       "summary": "Standalone student-facing guide explaining how each part of the site works, how spec points turn green, revision mode switching, and page tour replays.",

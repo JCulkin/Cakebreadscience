@@ -1,0 +1,926 @@
+{
+  "topic": "physics/1c",
+  "source": "1c - Forces (slides).pptx",
+  "total": 131,
+  "origTotal": 131,
+  "slideRange": "1-131",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 1,
+      "img": "/lessons/diff/pptx/physics-1c/slide-01.webp",
+      "title": "Topic 1c",
+      "text": "Topic 1c Forces"
+    },
+    {
+      "num": 2,
+      "origNum": 2,
+      "img": "/lessons/diff/pptx/physics-1c/slide-02.webp",
+      "title": "PPTX Slide 2",
+      "text": ""
+    },
+    {
+      "num": 3,
+      "origNum": 3,
+      "img": "/lessons/diff/pptx/physics-1c/slide-03.webp",
+      "title": "PPTX Slide 3",
+      "text": ""
+    },
+    {
+      "num": 4,
+      "origNum": 4,
+      "img": "/lessons/diff/pptx/physics-1c/slide-04.webp",
+      "title": "Green slides – GCSE knowledge",
+      "text": "Green slides – GCSE knowledge Blue slides – examples and practice Red slides – beyond GCSE, not required learning Supporting explanations to aid understanding Examinable information – related to the specification. Focus on these points"
+    },
+    {
+      "num": 5,
+      "origNum": 5,
+      "img": "/lessons/diff/pptx/physics-1c/slide-05.webp",
+      "title": "Topic 1c Contents – click to go to the lesson",
+      "text": "Topic 1c Contents – click to go to the lesson"
+    },
+    {
+      "num": 6,
+      "origNum": 6,
+      "img": "/lessons/diff/pptx/physics-1c/slide-06.webp",
+      "title": "PPTX Slide 6",
+      "text": ""
+    },
+    {
+      "num": 7,
+      "origNum": 7,
+      "img": "/lessons/diff/pptx/physics-1c/slide-07.webp",
+      "title": "1c.1 Introduction to forces",
+      "text": "1c.1 Introduction to forces What forces are acting on the arrow in flight? Why does it keep moving?"
+    },
+    {
+      "num": 8,
+      "origNum": 8,
+      "img": "/lessons/diff/pptx/physics-1c/slide-08.webp",
+      "title": "Force types",
+      "text": "Force types Weight (gravity) Static electric force Magnetic force Thrust Friction Air resistance Upthrust/buoyancy Normal force"
+    },
+    {
+      "num": 9,
+      "origNum": 9,
+      "img": "/lessons/diff/pptx/physics-1c/slide-09.webp",
+      "title": "Force types",
+      "text": "Force types Weight (gravity) Static electric force Magnetic force"
+    },
+    {
+      "num": 10,
+      "origNum": 10,
+      "img": "/lessons/diff/pptx/physics-1c/slide-10.webp",
+      "title": "Force types : thrust",
+      "text": "Force types : thrust Due to engines and objects propelling themselves"
+    },
+    {
+      "num": 11,
+      "origNum": 11,
+      "img": "/lessons/diff/pptx/physics-1c/slide-11.webp",
+      "title": "Force types : air resistance/drag",
+      "text": "Force types : air resistance/drag Opposes objects moving through air Depends on speed, shape, but not mass"
+    },
+    {
+      "num": 12,
+      "origNum": 12,
+      "img": "/lessons/diff/pptx/physics-1c/slide-12.webp",
+      "title": "Force types : water resistance",
+      "text": "Force types : water resistance Same as air resistance but in water"
+    },
+    {
+      "num": 13,
+      "origNum": 13,
+      "img": "/lessons/diff/pptx/physics-1c/slide-13.webp",
+      "title": "Force types : upthrust/buoyancy",
+      "text": "Force types : upthrust/buoyancy Acts on objects less dense than surrounding medium (water or air) Size of force only depends on volume"
+    },
+    {
+      "num": 14,
+      "origNum": 14,
+      "img": "/lessons/diff/pptx/physics-1c/slide-14.webp",
+      "title": "Why do most balloons sink to the floor?",
+      "text": "Why do most balloons sink to the floor?"
+    },
+    {
+      "num": 15,
+      "origNum": 15,
+      "img": "/lessons/diff/pptx/physics-1c/slide-15.webp",
+      "title": "Force types : friction",
+      "text": "Force types : friction Happens when touching objects move apart/together. Always acts opposite direction to movement It’s due to surfaces being rough at microscopic level"
+    },
+    {
+      "num": 16,
+      "origNum": 16,
+      "img": "/lessons/diff/pptx/physics-1c/slide-16.webp",
+      "title": "Force types : normal or contact force",
+      "text": "Force types : normal or contact force Acts whenever two surfaces are in contact Acts perpendicular (90 degrees) to surface Stops objects moving through each other"
+    },
+    {
+      "num": 17,
+      "origNum": 17,
+      "img": "/lessons/diff/pptx/physics-1c/slide-17.webp",
+      "title": "Which forces require contact between objects?",
+      "text": "Which forces require contact between objects? Weight (gravity) Static electric force Magnetic force Thrust Friction Air resistance Upthrust/buoyancy Normal force"
+    },
+    {
+      "num": 18,
+      "origNum": 18,
+      "img": "/lessons/diff/pptx/physics-1c/slide-18.webp",
+      "title": "Which forces require contact between objects?",
+      "text": "Which forces require contact between objects? Weight (gravity) Static electric force Magnetic force Thrust Friction Air resistance Upthrust/buoyancy Normal force"
+    },
+    {
+      "num": 19,
+      "origNum": 19,
+      "img": "/lessons/diff/pptx/physics-1c/slide-19.webp",
+      "title": "PPTX Slide 19",
+      "text": ""
+    },
+    {
+      "num": 20,
+      "origNum": 20,
+      "img": "/lessons/diff/pptx/physics-1c/slide-20.webp",
+      "title": "Energies & forces",
+      "text": "Energies & forces friction gravity tension kinetic chemical weight nuclear magnetic electrical elastic potential strain upthrust thermal drag light electrostatic sound compressive spring gravitational potential van der Waals centripetal torsion dark matter vacuum pressure"
+    },
+    {
+      "num": 21,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/physics-1c/slide-21.webp",
+      "title": "Energies & forces",
+      "text": "Energies & forces friction gravity tension kinetic chemical weight nuclear mag netic electrical elastic potential strain upthrust thermal drag light electro static sound compressive spring gravitational potential van der Waals centripetal torsion dark matter vacuum pressure"
+    },
+    {
+      "num": 22,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/physics-1c/slide-22.webp",
+      "title": "1c.2 – Force is a vector!",
+      "text": "1c.2 – Force is a vector! What forces are there? Which way do they point?"
+    },
+    {
+      "num": 23,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/physics-1c/slide-23.webp",
+      "title": "Vectors and scalars",
+      "text": "Vectors and scalars All quantities are either vectors or scalars Scalars just have magnitude (bigness) Vectors have magnitude and a direction. Examples: 10 metres 3 hours 2 kilometres North 10 Newton toward the Earth 6 mph 6 mph East Scalars Vectors No questions on this in IGCSE"
+    },
+    {
+      "num": 24,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/physics-1c/slide-24.webp",
+      "title": "Distance/ displacement & speed/velocity (2.5)",
+      "text": "Distance/ displacement & speed/velocity (2.5) These quantities come in pairs One has direction (vector), the other doesn’t (scalar)"
+    },
+    {
+      "num": 25,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/physics-1c/slide-25.webp",
+      "title": "PPTX Slide 25",
+      "text": ""
+    },
+    {
+      "num": 26,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/physics-1c/slide-26.webp",
+      "title": "Forces",
+      "text": "Forces A force is a push or a pull on an object Forces point in a direction – they are vectors Forces are due to two objects interacting with each other Forces do one of two things Accelerate objects Change an object’s shape"
+    },
+    {
+      "num": 27,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/physics-1c/slide-27.webp",
+      "title": "Match the forces and descriptions",
+      "text": "Match the forces and descriptions"
+    },
+    {
+      "num": 28,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/physics-1c/slide-28.webp",
+      "title": "Free-body diagrams",
+      "text": "Free-body diagrams Arrows represent size and direction of force (it’s a vector!) Forces add/subtract, ending up in one resultant force Example: For a rising balloon, the upthrust is greater than weight pushing down – the resultant force is upwards . upthrust weight (or gravity) resultant force Hot air balloon Hot air balloon"
+    },
+    {
+      "num": 29,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/physics-1c/slide-29.webp",
+      "title": "What forces are on each object?",
+      "text": "What forces are on each object?"
+    },
+    {
+      "num": 30,
+      "origNum": 30,
+      "img": "/lessons/diff/pptx/physics-1c/slide-30.webp",
+      "title": "What forces are on each object?",
+      "text": "What forces are on each object?"
+    },
+    {
+      "num": 31,
+      "origNum": 31,
+      "img": "/lessons/diff/pptx/physics-1c/slide-31.webp",
+      "title": "Why the arrow keeps flying",
+      "text": "Why the arrow keeps flying Aristotle : The arrow must have its own forward-force! Otherwise it should come to a stop like a book shoved along a table Galileo : The arrow doesn’t have it’s own force! The book and the arrow are different! You’re missing something!"
+    },
+    {
+      "num": 32,
+      "origNum": 32,
+      "img": "/lessons/diff/pptx/physics-1c/slide-32.webp",
+      "title": "PPTX Slide 32",
+      "text": ""
+    },
+    {
+      "num": 33,
+      "origNum": 33,
+      "img": "/lessons/diff/pptx/physics-1c/slide-33.webp",
+      "title": "Scale diagrams",
+      "text": "Scale diagrams Sketches of situations (below) help us understand forces and their effects Scale diagrams are used to measure and calculate forces in more complex situations. Must include a scale, e.g. 1N 1N"
+    },
+    {
+      "num": 34,
+      "origNum": 34,
+      "img": "/lessons/diff/pptx/physics-1c/slide-34.webp",
+      "title": "PPTX Slide 34",
+      "text": ""
+    },
+    {
+      "num": 35,
+      "origNum": 35,
+      "img": "/lessons/diff/pptx/physics-1c/slide-35.webp",
+      "title": "PPTX Slide 35",
+      "text": ""
+    },
+    {
+      "num": 36,
+      "origNum": 36,
+      "img": "/lessons/diff/pptx/physics-1c/slide-36.webp",
+      "title": "PPTX Slide 36",
+      "text": ""
+    },
+    {
+      "num": 37,
+      "origNum": 37,
+      "img": "/lessons/diff/pptx/physics-1c/slide-37.webp",
+      "title": "PPTX Slide 37",
+      "text": ""
+    },
+    {
+      "num": 38,
+      "origNum": 38,
+      "img": "/lessons/diff/pptx/physics-1c/slide-38.webp",
+      "title": "PPTX Slide 38",
+      "text": ""
+    },
+    {
+      "num": 39,
+      "origNum": 39,
+      "img": "/lessons/diff/pptx/physics-1c/slide-39.webp",
+      "title": "PPTX Slide 39",
+      "text": ""
+    },
+    {
+      "num": 40,
+      "origNum": 40,
+      "img": "/lessons/diff/pptx/physics-1c/slide-40.webp",
+      "title": "1c.3 Newton’s first law",
+      "text": "1c.3 Newton’s first law Why did he have to wear eye patches?"
+    },
+    {
+      "num": 41,
+      "origNum": 41,
+      "img": "/lessons/diff/pptx/physics-1c/slide-41.webp",
+      "title": "1665",
+      "text": "1665"
+    },
+    {
+      "num": 42,
+      "origNum": 42,
+      "img": "/lessons/diff/pptx/physics-1c/slide-42.webp",
+      "title": "1665",
+      "text": "1665 1642-1727"
+    },
+    {
+      "num": 43,
+      "origNum": 43,
+      "img": "/lessons/diff/pptx/physics-1c/slide-43.webp",
+      "title": "Newton’s first law",
+      "text": "Newton’s first law If forces are balanced , there is zero resultant force, so there is no acceleration. If it’s at rest it stays at rest If it’s in motion it stays in motion If forces are unbalanced , there is a resultant force, so it is accelerated. The object may speed up, slow down and/or change direction. Just changing direction is still acceleration!"
+    },
+    {
+      "num": 44,
+      "origNum": 44,
+      "img": "/lessons/diff/pptx/physics-1c/slide-44.webp",
+      "title": "Free-body diagrams",
+      "text": "Free-body diagrams Sketch a free-body diagram with labelled arrows roughly proportional to the sizes of forces for the following situations: A man standing on the ground A skydiver just after they jump from a plane A skydiver once the parachute has been opened A submarine travelling at a constant speed (to the right) A car with the brakes on, coming to a stop. normal weight (or gravity) 1"
+    },
+    {
+      "num": 45,
+      "origNum": 45,
+      "img": "/lessons/diff/pptx/physics-1c/slide-45.webp",
+      "title": "Free-body diagrams",
+      "text": "Free-body diagrams Sketch a free-body diagram with labelled arrows roughly proportional to the sizes of forces for the following situations: A man standing on the ground A skydiver just after they jump from a plane A skydiver once the parachute has been opened A submarine travelling at a constant speed (to the right) A car with the brakes on, coming to a stop. weight (or gravity) 2"
+    },
+    {
+      "num": 46,
+      "origNum": 46,
+      "img": "/lessons/diff/pptx/physics-1c/slide-46.webp",
+      "title": "Free-body diagrams",
+      "text": "Free-body diagrams Sketch a free-body diagram with labelled arrows roughly proportional to the sizes of forces for the following situations: A man standing on the ground A skydiver just after they jump from a plane A skydiver once the parachute has been opened A submarine travelling at a constant speed (to the right) A car with the brakes on, coming to a stop. Air resistance weight (or gravity) 3"
+    },
+    {
+      "num": 47,
+      "origNum": 47,
+      "img": "/lessons/diff/pptx/physics-1c/slide-47.webp",
+      "title": "Free-body diagrams",
+      "text": "Free-body diagrams Sketch a free-body diagram with labelled arrows roughly proportional to the sizes of forces for the following situations: A man standing on the ground A skydiver just after they jump from a plane A skydiver once the parachute has been opened A submarine travelling at a constant speed (to the right) A car with the brakes on, coming to a stop. Upthrust weight (or gravity) thrust water resistance 4"
+    },
+    {
+      "num": 48,
+      "origNum": 48,
+      "img": "/lessons/diff/pptx/physics-1c/slide-48.webp",
+      "title": "Free-body diagrams",
+      "text": "Free-body diagrams Sketch a free-body diagram with labelled arrows roughly proportional to the sizes of forces for the following situations: A man standing on the ground A skydiver just after they jump from a plane A skydiver once the parachute has been opened A submarine travelling at a constant speed (to the right) A car with the brakes on, coming to a stop. normal weight (or gravity) friction air resistance 5"
+    },
+    {
+      "num": 49,
+      "origNum": 49,
+      "img": "/lessons/diff/pptx/physics-1c/slide-49.webp",
+      "title": "Odd one out: which isn’t accelerating?",
+      "text": "Odd one out: which isn’t accelerating?"
+    },
+    {
+      "num": 50,
+      "origNum": 50,
+      "img": "/lessons/diff/pptx/physics-1c/slide-50.webp",
+      "title": "0",
+      "text": "0 Stays the same 3000 Acceleration: upwards speed will increase"
+    },
+    {
+      "num": 51,
+      "origNum": 51,
+      "img": "/lessons/diff/pptx/physics-1c/slide-51.webp",
+      "title": "PPTX Slide 51",
+      "text": ""
+    },
+    {
+      "num": 52,
+      "origNum": 52,
+      "img": "/lessons/diff/pptx/physics-1c/slide-52.webp",
+      "title": "Which four are true?",
+      "text": "Which four are true?"
+    },
+    {
+      "num": 53,
+      "origNum": 53,
+      "img": "/lessons/diff/pptx/physics-1c/slide-53.webp",
+      "title": "Balanced / unbalanced forces",
+      "text": "Balanced / unbalanced forces If forces are unbalanced – there is a resultant force."
+    },
+    {
+      "num": 54,
+      "origNum": 54,
+      "img": "/lessons/diff/pptx/physics-1c/slide-54.webp",
+      "title": "Resultant forces",
+      "text": "Resultant forces Question A hot air balloon is pulled down by 10N weight . It’s pushed up by 20N of upthrust . Draw a free-body diagram. What is the resultant force? F resultant = 20N – 10N = 10N upwards (Unbalanced) F upthrust F gravity = 20N = 10N"
+    },
+    {
+      "num": 55,
+      "origNum": 55,
+      "img": "/lessons/diff/pptx/physics-1c/slide-55.webp",
+      "title": "Resultant forces",
+      "text": "Resultant forces 20 - 20 = 0N No resultant force 40 - 25 = 15N upwards 5 - 5 = 0N horizontally 3 - 3 = 0N vertically No resultant force 3-3 = 0N vertically 5 N to the left"
+    },
+    {
+      "num": 56,
+      "origNum": 56,
+      "img": "/lessons/diff/pptx/physics-1c/slide-56.webp",
+      "title": "PPTX Slide 56",
+      "text": ""
+    },
+    {
+      "num": 57,
+      "origNum": 57,
+      "img": "/lessons/diff/pptx/physics-1c/slide-57.webp",
+      "title": "Sketch a force diagram for the skydiver",
+      "text": "Sketch a force diagram for the skydiver"
+    },
+    {
+      "num": 58,
+      "origNum": 58,
+      "img": "/lessons/diff/pptx/physics-1c/slide-58.webp",
+      "title": "PPTX Slide 58",
+      "text": ""
+    },
+    {
+      "num": 59,
+      "origNum": 59,
+      "img": "/lessons/diff/pptx/physics-1c/slide-59.webp",
+      "title": "1c.4 Newton’s second law",
+      "text": "1c.4 Newton’s second law If they have exactly the same engine, which accelerates quicker?"
+    },
+    {
+      "num": 60,
+      "origNum": 60,
+      "img": "/lessons/diff/pptx/physics-1c/slide-60.webp",
+      "title": "PPTX Slide 60",
+      "text": ""
+    },
+    {
+      "num": 61,
+      "origNum": 61,
+      "img": "/lessons/diff/pptx/physics-1c/slide-61.webp",
+      "title": "Newton’s first law -> Newton’s second law",
+      "text": "Newton’s first law -> Newton’s second law Newton’s first law told us… if there is a resultant force on an object it will accelerate Newton’s second law tells us HOW the object will accelerate If they have exactly the same engine, which accelerates quicker?"
+    },
+    {
+      "num": 62,
+      "origNum": 62,
+      "img": "/lessons/diff/pptx/physics-1c/slide-62.webp",
+      "title": "Newton’s second law",
+      "text": "Newton’s second law If forces are unbalanced, there is a non-zero resultant force on an object, so it will be accelerated . The magnitude of the acceleration depends on the force applied and the mass of the object. Greater force -> greater acceleration Greater mass -> smaller acceleration"
+    },
+    {
+      "num": 63,
+      "origNum": 63,
+      "img": "/lessons/diff/pptx/physics-1c/slide-63.webp",
+      "title": "Inertia",
+      "text": "Inertia The greater an object’s mass, the greater its inertia Inertia measures how much an object resists change in its movement or position. The bigger boulder here has a greater inertia, so the man struggles to move it"
+    },
+    {
+      "num": 64,
+      "origNum": 64,
+      "img": "/lessons/diff/pptx/physics-1c/slide-64.webp",
+      "title": "PPTX Slide 64",
+      "text": ""
+    },
+    {
+      "num": 65,
+      "origNum": 65,
+      "img": "/lessons/diff/pptx/physics-1c/slide-65.webp",
+      "title": "PPTX Slide 65",
+      "text": ""
+    },
+    {
+      "num": 66,
+      "origNum": 66,
+      "img": "/lessons/diff/pptx/physics-1c/slide-66.webp",
+      "title": "PPTX Slide 66",
+      "text": ""
+    },
+    {
+      "num": 67,
+      "origNum": 67,
+      "img": "/lessons/diff/pptx/physics-1c/slide-67.webp",
+      "title": "1 tonne = 1000kg",
+      "text": "1 tonne = 1000kg"
+    },
+    {
+      "num": 68,
+      "origNum": 68,
+      "img": "/lessons/diff/pptx/physics-1c/slide-68.webp",
+      "title": "F = m x a = 250 x 5 = 1250 N",
+      "text": "F = m x a = 250 x 5 = 1250 N F = m x a = 125 x 120 = 15,000 N a = F/m = 1000/300 = 3.3 m/s 2 m = F/a = 1000/2.5 = 400 kg m = F/a = 1200/15 = 80 kg"
+    },
+    {
+      "num": 69,
+      "origNum": 69,
+      "img": "/lessons/diff/pptx/physics-1c/slide-69.webp",
+      "title": "This is setting an UPPER LIMIT on acceleration to make it safer . Engines can’t be too pow",
+      "text": "This is setting an UPPER LIMIT on acceleration to make it safer . Engines can’t be too powerful, and cars can’t be too light, so acceleration cannot be too high. a = F/m = 6000/500 = 12 m/s 2 a = change in speed / time Working in seconds speed 22 km/h = 22,000 m/h 22,000 m/h = 22,000/60 = 366.6 m/min 366.6 m/min = 366.6/60 = 6.1 m/s time 14 mins = 14 x 60 = 840 s a = 6.1 / 840 = 0.0073 m/s 2 1 tonne = 1000kg 300,000 tonnes = 300,000 x 1,000 = 300,000,000 kg F = m x a = 300,000,000 x 0.0073 = 2,190,000 N 1 tonne = 1000kg"
+    },
+    {
+      "num": 70,
+      "origNum": 70,
+      "img": "/lessons/diff/pptx/physics-1c/slide-70.webp",
+      "title": "PPTX Slide 70",
+      "text": ""
+    },
+    {
+      "num": 71,
+      "origNum": 71,
+      "img": "/lessons/diff/pptx/physics-1c/slide-71.webp",
+      "title": "PPTX Slide 71",
+      "text": ""
+    },
+    {
+      "num": 72,
+      "origNum": 72,
+      "img": "/lessons/diff/pptx/physics-1c/slide-72.webp",
+      "title": "PPTX Slide 72",
+      "text": ""
+    },
+    {
+      "num": 73,
+      "origNum": 73,
+      "img": "/lessons/diff/pptx/physics-1c/slide-73.webp",
+      "title": "PPTX Slide 73",
+      "text": ""
+    },
+    {
+      "num": 74,
+      "origNum": 74,
+      "img": "/lessons/diff/pptx/physics-1c/slide-74.webp",
+      "title": "1c.5 - Mass and weight",
+      "text": "1c.5 - Mass and weight"
+    },
+    {
+      "num": 75,
+      "origNum": 75,
+      "img": "/lessons/diff/pptx/physics-1c/slide-75.webp",
+      "title": "PPTX Slide 75",
+      "text": ""
+    },
+    {
+      "num": 76,
+      "origNum": 76,
+      "img": "/lessons/diff/pptx/physics-1c/slide-76.webp",
+      "title": "Weight",
+      "text": "Weight Mass is how much matter there is in an object. It doesn’t change. Measured in kilograms (kg) Weight is the force due to gravity pulling on a mass. It changes on different planets. Like all forces, measured in newtons (N)"
+    },
+    {
+      "num": 77,
+      "origNum": 77,
+      "img": "/lessons/diff/pptx/physics-1c/slide-77.webp",
+      "title": "An apple’s weight is 1N",
+      "text": "An apple’s weight is 1N = = 1N"
+    },
+    {
+      "num": 78,
+      "origNum": 78,
+      "img": "/lessons/diff/pptx/physics-1c/slide-78.webp",
+      "title": "Grams, kilograms and milligrams",
+      "text": "Grams, kilograms and milligrams 1kg = 1,000g 1g = 1,000mg So… 1 kg = 1,000 x 1,000 mg = 1,000,000mg"
+    },
+    {
+      "num": 79,
+      "origNum": 79,
+      "img": "/lessons/diff/pptx/physics-1c/slide-79.webp",
+      "title": "PPTX Slide 79",
+      "text": ""
+    },
+    {
+      "num": 80,
+      "origNum": 80,
+      "img": "/lessons/diff/pptx/physics-1c/slide-80.webp",
+      "title": "PPTX Slide 80",
+      "text": ""
+    },
+    {
+      "num": 81,
+      "origNum": 81,
+      "img": "/lessons/diff/pptx/physics-1c/slide-81.webp",
+      "title": "PPTX Slide 81",
+      "text": ""
+    },
+    {
+      "num": 82,
+      "origNum": 82,
+      "img": "/lessons/diff/pptx/physics-1c/slide-82.webp",
+      "title": "5x10 = 50N",
+      "text": "5x10 = 50N 1200x10 = 12000N 15x10 = 150N 0.2x10 = 2N 0.1x10 = 1N 0.00005 x 10= 0.0005N 400/10 = 40kg 850/10 = 85kg 0.2/10 = 0.02kg 125,000/10 = 12,500kg 8,000,000/10 = 800,000kg 1500/10 = 150kg WS2"
+    },
+    {
+      "num": 83,
+      "origNum": 83,
+      "img": "/lessons/diff/pptx/physics-1c/slide-83.webp",
+      "title": "2/1.6 = 1.25kg",
+      "text": "2/1.6 = 1.25kg 1.25 x 10 = 12.5N 1.25 x 9.8 = 12.25N or 1.25 x 3.7 = 4.625N 0.003 x 1.6 = 0.0048 Its mass: 8/3.7 = 2.162kg 2.162 x 10 = 21.62N 2.162 x 3.7 = 8N 2.162 x 1.6 = 5N London: 5 x 9.816 = 49.08N Mexico: 5 x 9.766 = 48.83N 49.08-48.83 = 0.25 N WS2"
+    },
+    {
+      "num": 84,
+      "origNum": 84,
+      "img": "/lessons/diff/pptx/physics-1c/slide-84.webp",
+      "title": "Question Using these numbers and the formula above, what’s the gravitational field strengt",
+      "text": "Question Using these numbers and the formula above, what’s the gravitational field strength on the moon?"
+    },
+    {
+      "num": 85,
+      "origNum": 85,
+      "img": "/lessons/diff/pptx/physics-1c/slide-85.webp",
+      "title": "Free-body diagrams for the feather and hammer",
+      "text": "Free-body diagrams for the feather and hammer Sketch free-body diagrams for the feather and hammer Before they’re released – on Earth. One second after they’re released – on Earth One second after they’re released – on the Moon."
+    },
+    {
+      "num": 86,
+      "origNum": 86,
+      "img": "/lessons/diff/pptx/physics-1c/slide-86.webp",
+      "title": "Newton’s law of gravitation",
+      "text": "Newton’s law of gravitation W=mg is just Newton’s at the surface of the Earth BEYOND GCSE BEYOND GCSE All objects attract each other Greater mass, greater attraction Closer together, greater attraction BOTH objects attract, e.g. you attract the other towards you, very slightly"
+    },
+    {
+      "num": 87,
+      "origNum": 87,
+      "img": "/lessons/diff/pptx/physics-1c/slide-87.webp",
+      "title": "PPTX Slide 87",
+      "text": ""
+    },
+    {
+      "num": 88,
+      "origNum": 88,
+      "img": "/lessons/diff/pptx/physics-1c/slide-88.webp",
+      "title": "force",
+      "text": "force gravity newtons mass strength gravitational N/kg matter kilograms weight mass Gravitational field strength Mass Gravitational field strength WS1"
+    },
+    {
+      "num": 89,
+      "origNum": 89,
+      "img": "/lessons/diff/pptx/physics-1c/slide-89.webp",
+      "title": "W = m x g = 3,000 x 10 = 30,000 N",
+      "text": "W = m x g = 3,000 x 10 = 30,000 N 34,000 – 30,000 = 4,000N UPWARDS It will accelerate upwards m = W ÷ g = 28,000 ÷ 10 = 2,800 kg WS1 30,000 N"
+    },
+    {
+      "num": 90,
+      "origNum": 90,
+      "img": "/lessons/diff/pptx/physics-1c/slide-90.webp",
+      "title": "Water in falling bottle",
+      "text": "Water in falling bottle"
+    },
+    {
+      "num": 91,
+      "origNum": 91,
+      "img": "/lessons/diff/pptx/physics-1c/slide-91.webp",
+      "title": "PPTX Slide 91",
+      "text": ""
+    },
+    {
+      "num": 92,
+      "origNum": 92,
+      "img": "/lessons/diff/pptx/physics-1c/slide-92.webp",
+      "title": "1c.6 Weight & terminal velocity",
+      "text": "1c.6 Weight & terminal velocity How fast do skydivers fall?"
+    },
+    {
+      "num": 93,
+      "origNum": 93,
+      "img": "/lessons/diff/pptx/physics-1c/slide-93.webp",
+      "title": "Explain what’s happening. Can you change your speed? How?",
+      "text": "Explain what’s happening. Can you change your speed? How?"
+    },
+    {
+      "num": 94,
+      "origNum": 94,
+      "img": "/lessons/diff/pptx/physics-1c/slide-94.webp",
+      "title": "Air resistance (or drag)",
+      "text": "Air resistance (or drag) Acts in the opposite direction to movement Due to collisions with air particles Increases with speed Depends on shape, but not mass."
+    },
+    {
+      "num": 95,
+      "origNum": 95,
+      "img": "/lessons/diff/pptx/physics-1c/slide-95.webp",
+      "title": "PPTX Slide 95",
+      "text": ""
+    },
+    {
+      "num": 96,
+      "origNum": 96,
+      "img": "/lessons/diff/pptx/physics-1c/slide-96.webp",
+      "title": "Sketch free body diagrams for the skydiver:",
+      "text": "Sketch free body diagrams for the skydiver: The moment the skydiver jumps A few seconds later Once terminal velocity is reached"
+    },
+    {
+      "num": 97,
+      "origNum": 97,
+      "img": "/lessons/diff/pptx/physics-1c/slide-97.webp",
+      "title": "Resultant force – falling objects",
+      "text": "Resultant force – falling objects Weight and air resistance act on falling objects Objects accelerate if there is a resultant force – if weight is greater than air resistance The faster an object falls, the greater the air resistance Terminal velocity : the speed at which air resistance and weight are equal, forces are balanced and speed no longer changes."
+    },
+    {
+      "num": 98,
+      "origNum": 98,
+      "img": "/lessons/diff/pptx/physics-1c/slide-98.webp",
+      "title": "What´s happening in these graphs ?",
+      "text": "What´s happening in these graphs ?"
+    },
+    {
+      "num": 99,
+      "origNum": 99,
+      "img": "/lessons/diff/pptx/physics-1c/slide-99.webp",
+      "title": "PPTX Slide 99",
+      "text": ""
+    },
+    {
+      "num": 100,
+      "origNum": 100,
+      "img": "/lessons/diff/pptx/physics-1c/slide-100.webp",
+      "title": "Sketch and annotate the graph to briefly describe what is happening at every point. Highli",
+      "text": "Sketch and annotate the graph to briefly describe what is happening at every point. Highlight the line: Highlight green if weight > air resistance Highlight blue if air resistance > weight Draw free-body diagrams for two different points on the graph – choose which."
+    },
+    {
+      "num": 101,
+      "origNum": 101,
+      "img": "/lessons/diff/pptx/physics-1c/slide-101.webp",
+      "title": "Pulling the parachute",
+      "text": "Pulling the parachute The parachute has a much greater surface area, so the air resistance on it is massive . If air resistance > weight , then the resultant force is upwards and the skydiver decelerates Terminal velocity : as the skydiver slows down, air resistance decreases until terminal velocity is reached once more."
+    },
+    {
+      "num": 102,
+      "origNum": 102,
+      "img": "/lessons/diff/pptx/physics-1c/slide-102.webp",
+      "title": "PPTX Slide 102",
+      "text": ""
+    },
+    {
+      "num": 103,
+      "origNum": 103,
+      "img": "/lessons/diff/pptx/physics-1c/slide-103.webp",
+      "title": "1c.7 Stopping distance",
+      "text": "1c.7 Stopping distance Why do we say ‘Deer caught in the headlights?’"
+    },
+    {
+      "num": 104,
+      "origNum": 104,
+      "img": "/lessons/diff/pptx/physics-1c/slide-104.webp",
+      "title": "What’s the difference?",
+      "text": "What’s the difference?"
+    },
+    {
+      "num": 105,
+      "origNum": 105,
+      "img": "/lessons/diff/pptx/physics-1c/slide-105.webp",
+      "title": "Stopping distance",
+      "text": "Stopping distance Stopping distance is the total distance travelled after seeing stimulus (deer, person etc.) Thinking distance is distance travelled between seeing the stimulus and pressing the brakes Braking distance is distance travelled between pressing brakes and stopping"
+    },
+    {
+      "num": 106,
+      "origNum": 106,
+      "img": "/lessons/diff/pptx/physics-1c/slide-106.webp",
+      "title": "Stopping distance",
+      "text": "Stopping distance As speed increases Thinking distance increases a little Braking distance increases massively (exponentially) Factors affecting distances Road condition, car condition, weather, car mass, car speed, reaction time (tiredness, illness, drugs)"
+    },
+    {
+      "num": 107,
+      "origNum": 107,
+      "img": "/lessons/diff/pptx/physics-1c/slide-107.webp",
+      "title": "Which factors affect what?",
+      "text": "Which factors affect what? Does each factor affect thinking distance , braking distance , or both ? Vehicle speed Mass of vehicle Reaction time Alcohol Tiredness Road condition Conditions of brakes BOTH Braking Thinking Thinking Thinking Braking Braking"
+    },
+    {
+      "num": 108,
+      "origNum": 108,
+      "img": "/lessons/diff/pptx/physics-1c/slide-108.webp",
+      "title": "Practical - Measuring reaction time",
+      "text": "Practical - Measuring reaction time A rough way to measure reaction time is by catching a falling ruler. Use the markings on the ruler to find how far it travels (X), and use this formula to find the time: Your reaction time is the average time"
+    },
+    {
+      "num": 109,
+      "origNum": 109,
+      "img": "/lessons/diff/pptx/physics-1c/slide-109.webp",
+      "title": "Measuring reaction time",
+      "text": "Measuring reaction time We need to be precise to measure reaction time – obviously we can’t use manual timers, as that relies on reaction time itself. We can use computers, circuits & light gates for more accuracy"
+    },
+    {
+      "num": 110,
+      "origNum": 110,
+      "img": "/lessons/diff/pptx/physics-1c/slide-110.webp",
+      "title": "Measuring reaction time",
+      "text": "Measuring reaction time We can also catch a falling ruler, and use the distance travelled to find the time taken."
+    },
+    {
+      "num": 111,
+      "origNum": 111,
+      "img": "/lessons/diff/pptx/physics-1c/slide-111.webp",
+      "title": "PPTX Slide 111",
+      "text": ""
+    },
+    {
+      "num": 112,
+      "origNum": 112,
+      "img": "/lessons/diff/pptx/physics-1c/slide-112.webp",
+      "title": "PPTX Slide 112",
+      "text": ""
+    },
+    {
+      "num": 113,
+      "origNum": 113,
+      "img": "/lessons/diff/pptx/physics-1c/slide-113.webp",
+      "title": "1c.8 Forces & Elasticity",
+      "text": "1c.8 Forces & Elasticity"
+    },
+    {
+      "num": 114,
+      "origNum": 114,
+      "img": "/lessons/diff/pptx/physics-1c/slide-114.webp",
+      "title": "Robert Hooke",
+      "text": "Robert Hooke First to visualise and draw microorganisms with microscopes Built advanced telescopes Created a ‘wave theory’ of light Described heat properly Discovered formula for strength of gravity Theory of age of Earth (against biblical accounts – dangerous at the time) Theory of evolution Modern mapmaping"
+    },
+    {
+      "num": 115,
+      "origNum": 115,
+      "img": "/lessons/diff/pptx/physics-1c/slide-115.webp",
+      "title": "Elastic vs inelastic deformation",
+      "text": "Elastic vs inelastic deformation Inelastic – stays in new shape Elastic – returns to its original shape"
+    },
+    {
+      "num": 116,
+      "origNum": 116,
+      "img": "/lessons/diff/pptx/physics-1c/slide-116.webp",
+      "title": "Elastics - Hooke’s Law",
+      "text": "Elastics - Hooke’s Law Extension is the change in length from the resting length The spring constant measures stiffness: it tells you what force (N) is needed for each metre of extension. 1635-1703 Stiffer, greater spring constant x"
+    },
+    {
+      "num": 117,
+      "origNum": 117,
+      "img": "/lessons/diff/pptx/physics-1c/slide-117.webp",
+      "title": "PPTX Slide 117",
+      "text": ""
+    },
+    {
+      "num": 118,
+      "origNum": 118,
+      "img": "/lessons/diff/pptx/physics-1c/slide-118.webp",
+      "title": "Linear & non-linear extension",
+      "text": "Linear & non-linear extension Linear extension follows Hooke’s Law If a spring is stretched too much, it permanently deforms and no longer follows Hooke’s law"
+    },
+    {
+      "num": 119,
+      "origNum": 119,
+      "img": "/lessons/diff/pptx/physics-1c/slide-119.webp",
+      "title": "Types of graph",
+      "text": "Types of graph"
+    },
+    {
+      "num": 120,
+      "origNum": 120,
+      "img": "/lessons/diff/pptx/physics-1c/slide-120.webp",
+      "title": "Which is linear?",
+      "text": "Which is linear?"
+    },
+    {
+      "num": 121,
+      "origNum": 121,
+      "img": "/lessons/diff/pptx/physics-1c/slide-121.webp",
+      "title": "A special kind of linear graph: directly proportional",
+      "text": "A special kind of linear graph: directly proportional Directly proportional graphs are linear graphs that go through 0,0 y = x"
+    },
+    {
+      "num": 122,
+      "origNum": 122,
+      "img": "/lessons/diff/pptx/physics-1c/slide-122.webp",
+      "title": "PPTX Slide 122",
+      "text": ""
+    },
+    {
+      "num": 123,
+      "origNum": 123,
+      "img": "/lessons/diff/pptx/physics-1c/slide-123.webp",
+      "title": "PPTX Slide 123",
+      "text": ""
+    },
+    {
+      "num": 124,
+      "origNum": 124,
+      "img": "/lessons/diff/pptx/physics-1c/slide-124.webp",
+      "title": "E",
+      "text": "E E I I E E"
+    },
+    {
+      "num": 125,
+      "origNum": 125,
+      "img": "/lessons/diff/pptx/physics-1c/slide-125.webp",
+      "title": "B & C",
+      "text": "B & C A C A C 0 0.5 2.0 4.0 6.0 7.0 7.5"
+    },
+    {
+      "num": 126,
+      "origNum": 126,
+      "img": "/lessons/diff/pptx/physics-1c/slide-126.webp",
+      "title": "PPTX Slide 126",
+      "text": ""
+    },
+    {
+      "num": 127,
+      "origNum": 127,
+      "img": "/lessons/diff/pptx/physics-1c/slide-127.webp",
+      "title": "PPTX Slide 127",
+      "text": ""
+    },
+    {
+      "num": 128,
+      "origNum": 128,
+      "img": "/lessons/diff/pptx/physics-1c/slide-128.webp",
+      "title": "PPTX Slide 128",
+      "text": ""
+    },
+    {
+      "num": 129,
+      "origNum": 129,
+      "img": "/lessons/diff/pptx/physics-1c/slide-129.webp",
+      "title": "Hooke’s law practical",
+      "text": "Aim: Draw graphs of force against extension for both a spring and a rubber band. Add weights 1N at a time. Record extension . Do this for the rubber band too. Plot scatter graphs of both. For the spring only: k (spring constant) = gradient. Calculate this. = = 1N Hooke’s law practical Extension : repeat for a different spring. Is it stiffer? Do you expect the gradient to be steeper or more shallow?"
+    },
+    {
+      "num": 130,
+      "origNum": 130,
+      "img": "/lessons/diff/pptx/physics-1c/slide-130.webp",
+      "title": "PPTX Slide 130",
+      "text": ""
+    },
+    {
+      "num": 131,
+      "origNum": 131,
+      "img": "/lessons/diff/pptx/physics-1c/slide-131.webp",
+      "title": "Hooke’s law practical",
+      "text": "Hooke’s law practical"
+    }
+  ]
+}

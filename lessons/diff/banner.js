@@ -27,7 +27,7 @@
     }
     var pCount = (wd && wd.sheets) ? wd.sheets.filter(function(s){ return s.underReview || !s.checked; }).length : 0;
     var fCount = (fd && fd.total) ? fd.total : 0;
-    var sCount = (sd && sd.items) ? sd.items.filter(function(x){ return x.status !== 'checked'; }).length : 0;
+    var sCount = (sd && sd.items) ? sd.items.filter(function(x){ return x.status !== 'checked' && x.status !== 'approved'; }).length : 0;
     var parts = [];
     if (deckRev) parts.push(deckRev + ' class slide' + (deckRev === 1 ? '' : 's'));
     if (guideRev) parts.push(guideRev + ' revision notes');

@@ -30,7 +30,7 @@ if(auth)auth.onAuthStateChanged(async u=>{user=u;ready=true;
   subs.forEach(f=>{try{f(u);}catch(e){}});});
 else ready=true;
 // the student's chosen Cakebread Questing name (checked when they set it on the My look page), else first name + initial
-function nameOf(u){let c='';try{c=(localStorage.getItem('cbs.adventurer.nick')||'').trim().replace(/\s+/g,' ');}catch(e){}
+function nameOf(u){let c='';try{const owner=JSON.parse(localStorage.getItem('cbs.questing.uid')||'null');if(u&&owner===u.uid)c=(localStorage.getItem('cbs.adventurer.nick')||'').trim().replace(/\s+/g,' ');}catch(e){}
   if(c&&c.length>=2&&c.length<=16&&/^[\p{L}][\p{L}' \-]*$/u.test(c))return c;
   const n=(u&&u.displayName||'Student').trim().split(/\s+/);return n[0]+(n.length>1?' '+n[n.length-1][0]+'.':'');}
 function signIn(){if(!auth)return Promise.reject(new Error('offline'));return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}

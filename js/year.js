@@ -86,16 +86,18 @@
         /* Use cached year immediately so To do / Upcoming tests never vanish while school Wi-Fi is slow */
         const cached = readYearCache(u.uid);
         if (cached) { Y.year = cached; emit(); }
-        const p = window.CBSNet ? CBSNet.fsGet('users', u.uid, 6000) : (fs ? fs.collection('users').doc(u.uid).get() : Promise.reject(new Error('no firestore')));
+        const reqUid = u.uid;
+        const p = window.CBSNet ? CBSNet.fsGet('users', reqUid, 6000) : (fs ? fs.collection('users').doc(reqUid).get() : Promise.reject(new Error('no firestore')));
         p.then(d => {
+          if (Y.uid !== reqUid) return;
           const data = d && d.exists ? (d.data() || {}) : {};
           if (window.CBSMode && d && d.exists) CBSMode.syncFromDoc(data);
           const y = data.year || null;
-          if ([8, 9, 10, 11].includes(y)) { Y.year = y; writeYearCache(u.uid, y); }
-          else if (!cached) Y.year = null;
+          if ([8, 9, 10, 11].includes(y)) { Y.year = y; writeYearCache(reqUid, y); }
+          else { Y.year = null; try { localStorage.removeItem(CACHE_KEY); } catch (e) {} }
           emit();
           if (!Y.year && !isAdmin(u)) ask();
-        }).catch(() => emit());
+        }).catch(() => { if (Y.uid === reqUid) emit(); });
       });
     });
   }

@@ -137,13 +137,15 @@ L.comps.rolodex = el => {
   }
 };
 
-/* ---------- progress persistence ---------- */
-const topicKey = 'cbs.study.' + (body.dataset.topic || location.pathname);
+/* ---------- progress persistence (keyed by signed-in UID on shared school PCs) ---------- */
+function studyUid(){ try{ return JSON.parse(localStorage.getItem('cbs.questing.uid') || 'null') || 'anon'; }catch(e){ return 'anon'; } }
+const topicSlug = body.dataset.topic || location.pathname;
+const topicKey = () => 'cbs.study.' + studyUid() + '.' + topicSlug;
 function loadState(){
-  try{ return JSON.parse(localStorage.getItem(topicKey) || '{}'); }catch(e){ return {}; }
+  try{ return JSON.parse(localStorage.getItem(topicKey()) || '{}'); }catch(e){ return {}; }
 }
 function saveState(st){
-  try{ localStorage.setItem(topicKey, JSON.stringify(st)); }catch(e){}
+  try{ localStorage.setItem(topicKey(), JSON.stringify(st)); }catch(e){}
 }
 const state = loadState();
 state.done = state.done || {};
@@ -534,8 +536,8 @@ function applyCourse(){
         const key = letter + num;
         if(!CBSCourse.SA.has(key)) li.style.display = 'none';
         else if(CBSCourse.SA_TEXT && CBSCourse.SA_TEXT[key]){
-          const sp = $('span', li);
-          if(sp) sp.textContent = CBSCourse.SA_TEXT[key].text;
+          const sp = $('span', li), saInfo = CBSCourse.SA_TEXT[key];
+          if(sp) sp.textContent = saInfo.text + (Array.isArray(saInfo.bullets) && saInfo.bullets.length ? ' ' + saInfo.bullets.join('; ') : '');
         }
       });
       // Hide DA-only diagram questions and spec-point practise chips on Single Award

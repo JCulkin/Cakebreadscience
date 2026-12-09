@@ -372,7 +372,7 @@ function show() {
   if (q.svg && typeof DQ !== 'undefined') ({ opts, keys } = DQ.order(opts, o => o[0]));   // letter answers in order, numbered keys
   MS.keys = keys;
   $('opts').className = 'opts' + (opts.length === 2 ? ' n2' : '');
-  $('opts').innerHTML = opts.map(([t, ok], j) => `<button class="opt" data-ok="${ok ? 1 : 0}"><span class="key">${keys[j]}</span><span>${nuc(t)}</span></button>`).join('');
+  $('opts').innerHTML = opts.map(([t], j) => `<button class="opt" data-idx="${j}"><span class="key">${keys[j]}</span><span>${nuc(t)}</span></button>`).join('');
   $('fb').innerHTML = ''; $('nextBtn').classList.add('hidden');
   MS.opts = opts; MS.picked = -1;
   $('repBtn').disabled = REPORTED.has(q.id); $('repBtn').innerHTML = REPORTED.has(q.id) ? `${ui('flag', 13)} Reported, thank you` : `${ui('flag', 13)} Report this question`;
@@ -380,10 +380,11 @@ function show() {
 }
 $('opts').addEventListener('click', e => {
   const b = e.target.closest('.opt'); if (!b || b.disabled) return;
-  const q = cur(), ok = b.dataset.ok === '1', again = !!MS.retry;
-  [...$('opts').children].forEach(o => { o.disabled = true; if (o.dataset.ok === '1') o.classList.add('right'); });
+  const idx = +b.dataset.idx, opts = MS.opts || [];
+  const q = cur(), ok = !!(opts[idx] && opts[idx][1]), again = !!MS.retry;
+  [...$('opts').children].forEach((o, j) => { o.disabled = true; if (opts[j] && opts[j][1]) o.classList.add('right'); });
   if (!ok) b.classList.add('wrong');
-  MS.picked = [...$('opts').children].indexOf(b);
+  MS.picked = idx;
   /* second wind: not recorded (only first-time answers count towards securing), half damage */
   if (!again) MS.res.push({ q, ok });
   const notes = again ? [ok ? 'Corrected. It only counts towards securing when you get it right first time, on another day.' : 'Read the explanation once more: this one will come round again in a later mission.'] : QE.recordAnswer(q, ok);
@@ -536,7 +537,7 @@ async function finish() {
   $('done').classList.remove('hidden');
   $('done').innerHTML = `${hwBanner}<div class="victory">
     <img class="px" src="${won ? PIXEL.figure(ADV.eq(), ADV.look()) : MS.foe.img}" style="width:${won ? 130 : 110}px" alt="">
-    <h1>${won ? `${MS.foe.name}: defeated!` : `${MS.foe.name} got away`}</h1>
+    <h1>${won ? `${esc(MS.foe.name)}: defeated!` : `${esc(MS.foe.name)} got away`}</h1>
     <div class="score">${right} of ${MS.qs.length} right first time${MS.fixed ? ` · ${MS.fixed} more corrected in the second wind` : ''}${won ? '' : ' — it needed 7 hits. It will be back.'}</div></div>
     ${verdict(right, won)}
     ${MS.foe.t ? `<div class="card truth"><span class="kick">${won ? 'Misconception busted' : 'The misconception'}: “${esc(MS.foe.name)}”</span><p><b>What's actually true:</b> ${esc(MS.foe.t)}</p></div>` : ''}

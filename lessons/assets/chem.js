@@ -118,7 +118,9 @@ const IONIC = {
   MgO:{f:'MgO',name:'Magnesium oxide',atoms:[['Mg',0,0],['O',1,0]]},
   CaS:{f:'CaS',name:'Calcium sulfide',atoms:[['Ca',0,0],['S',1,0]]},
   CaCl2:{f:'CaCl<sub>2</sub>',name:'Calcium chloride',atoms:[['Cl',-1,0],['Ca',0,0],['Cl',1,0]]},
+  CaF2:{f:'CaF<sub>2</sub>',name:'Calcium fluoride',atoms:[['F',-1,0],['Ca',0,0],['F',1,0]]},
   MgCl2:{f:'MgCl<sub>2</sub>',name:'Magnesium chloride',atoms:[['Cl',-1,0],['Mg',0,0],['Cl',1,0]]},
+  Li2O:{f:'Li<sub>2</sub>O',name:'Lithium oxide',atoms:[['Li',-1,0],['O',0,0],['Li',1,0]]},
   Na2O:{f:'Na<sub>2</sub>O',name:'Sodium oxide',atoms:[['Na',-1,0],['O',0,0],['Na',1,0]]},
   Li3N:{f:'Li<sub>3</sub>N',name:'Lithium nitride',atoms:[['Li',-1,0],['N',0,0],['Li',1,0],['Li',0,-1]]},
   AlF3:{f:'AlF<sub>3</sub>',name:'Aluminium fluoride',atoms:[['F',-1,0],['Al',0,0],['F',1,0],['F',0,1]]},
@@ -2757,5 +2759,414 @@ C['conduct-test'] = el => {
   };
   $$('.ct-bar button', el).forEach(b => b.onclick = e => { e.stopPropagation(); cur = b.dataset.k; draw(); });
   draw();
+};
+
+/* ---- 1b: interactive paper chromatography lab (random starts, realistic ink smearing, Rf guides) ---- */
+C['chromatography'] = el => {
+  const deck = isDeck(el);
+  el.classList.add('nonav');
+  el.addEventListener('click', e => e.stopPropagation());
+  el.style.cssText += `;display:flex;flex-direction:column;gap:${deck?12:10}px;width:100%;${deck?'height:100%;':''}min-height:0;font-family:Barlow,Arial,sans-serif`;
+
+  const bSt = deck
+    ? 'font:800 26px/1.05 Barlow,Arial,sans-serif;padding:9px 18px;border:3px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    : 'font:800 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 12px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+  const gridCols = deck ? '1.35fr 0.65fr' : 'repeat(auto-fit,minmax(260px,1fr))';
+
+  el.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?10:7}px;align-items:center;flex:none">
+      <button type="button" class="ch-run" style="${bSt};background:#0284c7;border-color:#0284c7;color:#fff">▶ Run</button>
+      <button type="button" class="ch-rst" style="${bSt}">↺ Reset</button>
+      <button type="button" class="ch-new" style="${bSt}">↻ New sample</button>
+      <span style="flex:1"></span>
+      <button type="button" class="ch-rf" style="${bSt}">Guides &amp; R<sub>f</sub></button>
+      <button type="button" class="ch-rev" style="${bSt}">Reveal X</button>
+    </div>
+    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?22:14}px;flex:1;min-height:0;align-items:stretch">
+      <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:12px;overflow:hidden;background:#fff;min-height:${deck?0:320}px;display:flex">
+        <canvas class="ch-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:560/440'}"></canvas>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:${deck?16:10}px;justify-content:center;min-width:0">
+        <div style="padding:${deck?'14px 18px':'10px 12px'};border-radius:10px;border:${deck?3:2}px solid #cbd5e1;background:#f8fafc">
+          <div class="ch-sf" style="font:800 ${deck?'30px':'16px'}/1.15 'Barlow',Arial,sans-serif;color:#0369a1">Solvent front: <b>0.0 cm</b></div>
+          <div style="height:${deck?12:8}px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:${deck?10:6}px">
+            <div class="ch-bar" style="height:100%;width:0%;background:#0284c7;border-radius:99px"></div>
+          </div>
+        </div>
+        <div class="ch-rflist" style="display:none;flex-wrap:wrap;gap:${deck?'10px':'6px'}"></div>
+        <div class="ch-ans" style="display:none;padding:${deck?'14px 18px':'10px 12px'};border-radius:10px;border:${deck?'3px':'2px'} solid #15803d;border-left:${deck?'10px':'6px'} solid #15803d;background:#f0fdf4;color:#14532d;font:800 ${deck?'30px':'17px'}/1.2 'Barlow',Arial,sans-serif"></div>
+      </div>
+    </div>`;
+
+  const cv = $('.ch-cv', el), ctx = cv.getContext('2d');
+  const btnRun = $('.ch-run', el), btnRst = $('.ch-rst', el), btnNew = $('.ch-new', el);
+  const btnRf = $('.ch-rf', el), btnRev = $('.ch-rev', el);
+  const sfEl = $('.ch-sf', el), barEl = $('.ch-bar', el), rfList = $('.ch-rflist', el), ansEl = $('.ch-ans', el);
+
+  const DYES = [
+    { name:'Red',    rgb:[220,38,38],  hex:'#dc2626' },
+    { name:'Blue',   rgb:[29,78,216],  hex:'#1d4ed8' },
+    { name:'Yellow', rgb:[234,179,8],  hex:'#ca8a04' },
+    { name:'Green',  rgb:[22,163,74],  hex:'#16a34a' },
+    { name:'Violet', rgb:[147,51,234], hex:'#9333ea' },
+    { name:'Orange', rgb:[234,88,12],  hex:'#ea580c' },
+    { name:'Teal',   rgb:[13,148,136], hex:'#0d9488' },
+    { name:'Pink',   rgb:[219,39,119], hex:'#db2777' }
+  ];
+
+  // Logical canvas coordinates: 560 x 440 (uniformly scaled inside any container!)
+  const CW = 560, CH = 440;
+  const PAPER_X = 112, PAPER_W = 368, PAPER_TOP = 50, PAPER_BOT = 408;
+  const BASE_Y = 360, TOP_CM_Y = 80; // 280 px = 10.0 cm (28 px/cm)
+  const PX_PER_CM = (BASE_Y - TOP_CM_Y) / 10;
+  const LANES = [158, 224, 290, 356, 422]; // X, A, B, C, D
+
+  let sample = null, cm = 0, running = false, showGuides = false, showReveal = false, active = true;
+  let scenarioBag = [];
+
+  function pickScenario() {
+    if (!scenarioBag.length) scenarioBag = ['pair', 'pair', 'triple', 'pure', 'unknown', 'insoluble'].sort(() => Math.random() - 0.5);
+    return scenarioBag.pop();
+  }
+
+  function genSpacedRfs(n, hasInsol) {
+    for (let tries = 0; tries < 80; tries++) {
+      const vals = hasInsol ? [0] : [];
+      while (vals.length < n) {
+        const v = Math.round((0.16 + Math.random() * 0.72) * 50) / 50;
+        if (vals.every(u => Math.abs(u - v) >= 0.14)) vals.push(v);
+      }
+      if (vals.length === n) return vals.sort(() => Math.random() - 0.5);
+    }
+    return hasInsol ? [0, 0.28, 0.56, 0.82] : [0.22, 0.44, 0.66, 0.84];
+  }
+
+  function makeSample() {
+    const scen = pickScenario();
+    const pool = DYES.slice().sort(() => Math.random() - 0.5);
+    const hasInsol = scen === 'insoluble' || Math.random() < 0.22;
+    const rfs = genSpacedRfs(4, hasInsol);
+    const labels = ['A', 'B', 'C', 'D'];
+    const refs = labels.map((lbl, i) => ({
+      lbl,
+      rgb: rfs[i] === 0 ? [45, 55, 72] : pool[i].rgb,
+      hex: rfs[i] === 0 ? '#334155' : pool[i].hex,
+      rf: rfs[i],
+      smear: 0.28 + Math.random() * 0.34,
+      wide: 0.92 + Math.random() * 0.24,
+      seed: Math.random() * 10
+    }));
+
+    let xSpots = [], verdict = '';
+    const idx = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+    const cloneSpot = r => ({ rgb: r.rgb, hex: r.hex, rf: r.rf, refLbl: r.lbl, smear: r.smear + (Math.random() - 0.5) * 0.08, wide: r.wide, seed: Math.random() * 10 });
+
+    if (scen === 'pure') {
+      const pick = refs.find(r => r.rf > 0) || refs[0];
+      xSpots = [cloneSpot(pick)];
+      verdict = `Pure substance: ${pick.lbl} only`;
+    } else if (scen === 'triple') {
+      const picks = idx.slice(0, 3).map(i => refs[i]).sort((a, b) => a.lbl.localeCompare(b.lbl));
+      xSpots = picks.map(cloneSpot);
+      verdict = `Mixture: ${picks.map(p => p.lbl).join(' + ')}`;
+    } else if (scen === 'unknown') {
+      const match = refs.find(r => r.rf > 0) || refs[0];
+      let uRf = 0.5;
+      for (let t = 0; t < 60; t++) {
+        const cand = Math.round((0.18 + Math.random() * 0.70) * 50) / 50;
+        if (refs.every(r => Math.abs(r.rf - cand) >= 0.12)) { uRf = cand; break; }
+      }
+      const uDye = pool[4];
+      xSpots = [cloneSpot(match), { rgb: uDye.rgb, hex: uDye.hex, rf: uRf, refLbl: '?', smear: 0.34 + Math.random() * 0.28, wide: 1.0, seed: Math.random() * 10 }];
+      verdict = `Mixture: ${match.lbl} + unknown dye`;
+    } else if (scen === 'insoluble') {
+      const insol = refs.find(r => r.rf === 0) || refs[0];
+      const sol = refs.find(r => r.rf > 0) || refs[1];
+      const picks = [insol, sol].sort((a, b) => a.lbl.localeCompare(b.lbl));
+      xSpots = picks.map(cloneSpot);
+      verdict = `Mixture: ${picks.map(p => p.lbl).join(' + ')} (${insol.lbl} insoluble)`;
+    } else {
+      const picks = idx.slice(0, 2).map(i => refs[i]).sort((a, b) => a.lbl.localeCompare(b.lbl));
+      xSpots = picks.map(cloneSpot);
+      verdict = `Mixture: ${picks.map(p => p.lbl).join(' + ')}`;
+    }
+
+    const targetCm = Math.round((8.2 + Math.random() * 1.0) * 10) / 10;
+    sample = { refs, xSpots, verdict, targetCm, grainSeed: Math.random() * 100 };
+    cm = 0; running = false; showGuides = false; showReveal = false;
+    syncUI();
+  }
+
+  function styleToggle(btn, on, bg) {
+    btn.style.background = on ? bg : '#fff';
+    btn.style.borderColor = on ? bg : '#111';
+    btn.style.color = on ? '#fff' : '#111';
+  }
+
+  function syncUI() {
+    sfEl.innerHTML = `Solvent front: <b>${cm.toFixed(1)} cm</b>`;
+    barEl.style.width = Math.min(100, (cm / sample.targetCm) * 100).toFixed(1) + '%';
+    btnRun.textContent = running ? '⏸ Pause' : (cm >= sample.targetCm - 0.05 ? '▶ Replay' : '▶ Run');
+    styleToggle(btnRf, showGuides, '#111');
+    styleToggle(btnRev, showReveal, '#15803d');
+
+    if (showGuides) {
+      const pillSt = deck ? 'font-size:24px;padding:6px 12px' : 'font-size:13.5px;padding:4px 9px';
+      const dotSz = deck ? 14 : 10;
+      rfList.style.display = 'flex';
+      rfList.innerHTML = sample.refs.map(r =>
+        `<span style="display:inline-flex;align-items:center;gap:7px;border:2px solid #cbd5e1;border-radius:8px;background:#fff;font-weight:800;color:#111;${pillSt}"><i style="width:${dotSz}px;height:${dotSz}px;border-radius:50%;background:${r.hex};display:inline-block"></i>${r.lbl}: ${r.rf.toFixed(2)}</span>`
+      ).join('') + sample.xSpots.filter(s => s.refLbl === '?').map(s =>
+        `<span style="display:inline-flex;align-items:center;gap:7px;border:2px dashed #64748b;border-radius:8px;background:#fff;font-weight:800;color:#111;${pillSt}"><i style="width:${dotSz}px;height:${dotSz}px;border-radius:50%;background:${s.hex};display:inline-block"></i>?: ${s.rf.toFixed(2)}</span>`
+      ).join('');
+    } else {
+      rfList.style.display = 'none';
+    }
+
+    if (showReveal) {
+      ansEl.style.display = 'block';
+      ansEl.textContent = sample.verdict;
+    } else {
+      ansEl.style.display = 'none';
+    }
+  }
+
+  // Realistic smeared chromatography blot with vertical tailing & multiply pigment blending
+  function drawSmearedSpot(x, risePx, spot) {
+    const [r, g, b] = spot.rgb;
+    const travel = risePx * spot.rf;
+    const cy = BASE_Y - travel;
+    const moved = travel > 2;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'multiply';
+
+    if (!moved) {
+      const rad = 8.2;
+      const gr = ctx.createRadialGradient(x, BASE_Y, 1.5, x, BASE_Y, rad + 2.5);
+      gr.addColorStop(0, `rgba(${r},${g},${b},0.92)`);
+      gr.addColorStop(0.68, `rgba(${r},${g},${b},0.78)`);
+      gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.ellipse(x, BASE_Y, rad + 2.5, rad + 1.5, 0, 0, 6.283); ctx.fill();
+      ctx.restore();
+      return;
+    }
+
+    const prog = Math.min(1, travel / 140);
+    const rx = (8.5 + prog * 5.2) * spot.wide;
+    const ry = (8.5 + prog * (10.5 + spot.smear * 12));
+    const tailLen = Math.min(travel * 0.72, (16 + spot.smear * 46) * Math.min(1, travel / 55));
+
+    const steps = 8;
+    for (let k = steps; k >= 1; k--) {
+      const f = k / steps;
+      const ty = cy + f * tailLen;
+      if (ty > BASE_Y + 3) continue;
+      const trx = rx * (0.94 - f * 0.42);
+      const tryy = Math.max(4, ry * (0.72 - f * 0.25));
+      const a = (1 - f) * (0.11 + spot.smear * 0.14);
+      const tx = x + Math.sin(spot.seed + k * 1.4) * (1.1 * f);
+      ctx.fillStyle = `rgba(${r},${g},${b},${a.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.ellipse(tx, ty, trx, tryy, 0, 0, 6.283);
+      ctx.fill();
+    }
+
+    const rg = ctx.createRadialGradient(x, cy - ry * 0.08, 1.5, x, cy, Math.max(rx, ry) * 1.15);
+    rg.addColorStop(0, `rgba(${r},${g},${b},0.84)`);
+    rg.addColorStop(0.52, `rgba(${r},${g},${b},0.56)`);
+    rg.addColorStop(0.84, `rgba(${r},${g},${b},0.18)`);
+    rg.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.ellipse(x, cy, rx * 1.15, ry * 1.12, 0, 0, 6.283);
+    ctx.fill();
+
+    ctx.fillStyle = `rgba(${r},${g},${b},0.28)`;
+    ctx.beginPath();
+    ctx.ellipse(x + Math.sin(spot.seed) * 0.8, cy - ry * 0.12, rx * 0.62, ry * 0.52, 0, 0, 6.283);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function draw() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rw = cv.clientWidth > 20 ? cv.clientWidth : CW;
+    const rh = cv.clientHeight > 20 ? cv.clientHeight : CH;
+    const tw = Math.round(rw * dpr), th = Math.round(rh * dpr);
+    if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, rw, rh);
+
+    // Uniform centered fit — zero stretching or clipping at any viewport/slide ratio!
+    const sc = Math.min(rw / CW, rh / CH);
+    ctx.translate((rw - CW * sc) / 2, (rh - CH * sc) / 2);
+    ctx.scale(sc, sc);
+
+    const risePx = cm * PX_PER_CM;
+    const frontY = BASE_Y - risePx;
+
+    // 1. Glass Beaker + Lid + Solvent Pool
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.moveTo(86, 36); ctx.lineTo(86, 404); ctx.quadraticCurveTo(86, 424, 108, 424);
+    ctx.lineTo(484, 424); ctx.quadraticCurveTo(506, 424, 506, 404); ctx.lineTo(506, 36);
+    ctx.fill();
+
+    ctx.fillStyle = '#bae6fd';
+    ctx.beginPath();
+    ctx.moveTo(88, 386); ctx.lineTo(504, 386); ctx.lineTo(504, 404);
+    ctx.quadraticCurveTo(504, 422, 484, 422); ctx.lineTo(108, 422);
+    ctx.quadraticCurveTo(88, 422, 88, 404); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(88, 386); ctx.lineTo(504, 386); ctx.stroke();
+
+    ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.roundRect(74, 24, 444, 12, 5); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(100, 50); ctx.lineTo(492, 50); ctx.stroke();
+
+    // 2. Chromatography Paper Strip + Wet Wavefront
+    ctx.fillStyle = '#fdfbf5';
+    ctx.fillRect(PAPER_X, PAPER_TOP, PAPER_W, PAPER_BOT - PAPER_TOP);
+
+    const wetTop = cm > 0.02 ? frontY : 384;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(PAPER_X, PAPER_BOT);
+    ctx.lineTo(PAPER_X, wetTop);
+    for (let x = PAPER_X; x <= PAPER_X + PAPER_W; x += 12) {
+      const wave = cm > 0.02 ? Math.sin(x * 0.045 + sample.grainSeed) * 2.2 + Math.cos(x * 0.11) * 1.1 : 0;
+      ctx.lineTo(x, wetTop + wave);
+    }
+    ctx.lineTo(PAPER_X + PAPER_W, PAPER_BOT);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(186,230,253,0.34)';
+    ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.12)'; ctx.lineWidth = 1;
+    for (let gx = PAPER_X + 14; gx < PAPER_X + PAPER_W; gx += 18) {
+      ctx.beginPath(); ctx.moveTo(gx, PAPER_TOP + 2); ctx.lineTo(gx, PAPER_BOT - 2); ctx.stroke();
+    }
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.2;
+    ctx.strokeRect(PAPER_X, PAPER_TOP, PAPER_W, PAPER_BOT - PAPER_TOP);
+
+    // 3. Graphite Pencil Baseline
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(PAPER_X + 4, BASE_Y); ctx.lineTo(PAPER_X + PAPER_W - 4, BASE_Y); ctx.stroke();
+
+    // 4. Solvent Front Dashed Line
+    if (cm > 0.05) {
+      ctx.save();
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.2; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(PAPER_X, frontY); ctx.lineTo(PAPER_X + PAPER_W, frontY); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#0369a1'; ctx.font = '800 13px Barlow,Arial,sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText('Solvent front', PAPER_X + PAPER_W - 6, Math.max(PAPER_TOP + 14, frontY - 6));
+      ctx.restore();
+    }
+
+    // 5. Realistic Smeared Spots
+    ctx.save();
+    ctx.beginPath(); ctx.rect(PAPER_X + 1, PAPER_TOP + 1, PAPER_W - 2, PAPER_BOT - PAPER_TOP - 2); ctx.clip();
+    sample.xSpots.forEach(sp => drawSmearedSpot(LANES[0], risePx, sp));
+    sample.refs.forEach((rf, i) => drawSmearedSpot(LANES[i + 1], risePx, rf));
+    ctx.restore();
+
+    // 6. Optional Alignment Guides & Spot-Centre Crosshairs
+    if ((showGuides || showReveal) && cm > 0.3) {
+      ctx.save();
+      sample.xSpots.forEach(sp => {
+        const y = BASE_Y - risePx * sp.rf;
+        ctx.strokeStyle = showReveal ? sp.hex : 'rgba(15,23,42,0.45)';
+        ctx.lineWidth = showReveal ? 2.0 : 1.4;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(PAPER_X, y); ctx.lineTo(PAPER_X + PAPER_W, y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#111'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(LANES[0], y, 3.2, 0, 6.283); ctx.fill(); ctx.stroke();
+      });
+      if (showGuides) {
+        sample.refs.forEach((rf, i) => {
+          const y = BASE_Y - risePx * rf.rf;
+          ctx.fillStyle = '#fff'; ctx.strokeStyle = '#111'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(LANES[i + 1], y, 3.2, 0, 6.283); ctx.fill(); ctx.stroke();
+        });
+      }
+      ctx.restore();
+    }
+
+    // 7. Lane Labels (X, A, B, C, D)
+    ctx.font = '900 18px Barlow,Arial,sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#111';
+    ctx.fillText('X', LANES[0], BASE_Y + 21);
+    sample.refs.forEach((rf, i) => {
+      ctx.fillStyle = rf.hex;
+      ctx.fillText(rf.lbl, LANES[i + 1], BASE_Y + 21);
+    });
+
+    // 8. Outer Beaker Glass Outline
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 3.8;
+    ctx.beginPath();
+    ctx.moveTo(86, 36); ctx.lineTo(86, 404); ctx.quadraticCurveTo(86, 424, 108, 424);
+    ctx.lineTo(484, 424); ctx.quadraticCurveTo(506, 424, 506, 404); ctx.lineTo(506, 36);
+    ctx.stroke();
+
+    // 9. Clean 0–10 cm Ruler
+    ctx.strokeStyle = '#334155'; ctx.fillStyle = '#334155'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(64, BASE_Y); ctx.lineTo(64, TOP_CM_Y); ctx.stroke();
+    ctx.font = '800 13px Barlow,Arial,sans-serif'; ctx.textAlign = 'right';
+    for (let c = 0; c <= 10; c++) {
+      const y = BASE_Y - c * PX_PER_CM;
+      const maj = c % 2 === 0;
+      ctx.beginPath(); ctx.moveTo(maj ? 52 : 57, y); ctx.lineTo(64, y); ctx.stroke();
+      if (maj) ctx.fillText(String(c), 48, y + 4.5);
+    }
+    ctx.font = '800 12px Barlow,Arial,sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('cm', 46, TOP_CM_Y - 12);
+
+    ctx.restore();
+  }
+
+  btnRun.onclick = e => {
+    e.stopPropagation();
+    if (cm >= sample.targetCm - 0.05) cm = 0;
+    running = !running;
+    syncUI();
+  };
+  btnRst.onclick = e => { e.stopPropagation(); running = false; cm = 0; syncUI(); draw(); };
+  btnNew.onclick = e => { e.stopPropagation(); makeSample(); draw(); };
+  btnRf.onclick  = e => { e.stopPropagation(); showGuides = !showGuides; syncUI(); draw(); };
+  btnRev.onclick = e => { e.stopPropagation(); showReveal = !showReveal; syncUI(); draw(); };
+
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) draw(); }, { threshold: 0.05 }).observe(el);
+  }
+
+  makeSample();
+  draw();
+
+  let lastT = performance.now(), lastW = 0, lastH = 0;
+  (function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
+    if (!el.isConnected || document.hidden) return;
+    const cw = cv.clientWidth, ch = cv.clientHeight;
+    if (cw < 20 || ch < 20) return;
+    if (cw !== lastW || ch !== lastH) { lastW = cw; lastH = ch; draw(); }
+    if (active && running) {
+      const rate = 2.6 / (0.55 + cm * 0.22);
+      cm += dt * rate;
+      if (cm >= sample.targetCm) { cm = sample.targetCm; running = false; }
+      syncUI();
+      draw();
+    }
+  })(performance.now());
 };
 })();

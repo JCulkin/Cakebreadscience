@@ -69,17 +69,30 @@
       "daOnlyMarks": 18
     },
     {
-      "code": "B2e",
+      "code": "B2e1",
       "subject": "biology",
-      "title": "Nutrition",
-      "spec": "B2.18–B2.32",
-      "file": "B2e.json",
-      "questions": 6,
-      "marks": 40,
-      "saQuestions": 5,
+      "title": "Nutrition in plants",
+      "spec": "B2.18–B2.23",
+      "file": "B2e1.json",
+      "questions": 4,
+      "marks": 27,
+      "saQuestions": 4,
+      "daOnlyQuestions": 0,
+      "saMarks": 24,
+      "daOnlyMarks": 3
+    },
+    {
+      "code": "B2e2",
+      "subject": "biology",
+      "title": "Nutrition in humans",
+      "spec": "B2.24–B2.32",
+      "file": "B2e2.json",
+      "questions": 2,
+      "marks": 13,
+      "saQuestions": 1,
       "daOnlyQuestions": 1,
-      "saMarks": 28,
-      "daOnlyMarks": 12
+      "saMarks": 4,
+      "daOnlyMarks": 9
     },
     {
       "code": "B2f",

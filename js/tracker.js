@@ -56,13 +56,16 @@
      that haven't reached the account yet (offline / school filter); those are pushed on the next load. */
   const unKey = () => 'cbs.tracker.conf.unsynced.' + uid;
   async function loadConf(user) {
+    clearTimeout(saveT); pending = {};
     uid = user ? user.uid : null;
     CONF = readLocal(lsKey()); drawAll();
-    if (!user || !window.firebase || !firebase.firestore) return;
+    if (!user || (!window.CBSNet && (!window.firebase || !firebase.firestore))) return;
+    const reqUid = user.uid;
     const anon = readLocal('cbs.tracker.conf.anon'), uns = readLocal(unKey());
     try {
-      const snap = window.CBSNet ? await CBSNet.fsGet('specProgress', user.uid, 7000) : await within(firebase.firestore().collection('specProgress').doc(user.uid).get(), 6000);
-      const d = (snap.exists && snap.data()) || {};
+      const snap = window.CBSNet ? await CBSNet.fsGet('specProgress', reqUid, 7000) : await within(firebase.firestore().collection('specProgress').doc(reqUid).get(), 6000);
+      if (uid !== reqUid) return;
+      const d = (snap && snap.exists && snap.data()) || {};
       let remote = d.conf || null, fresh = false;
       if (!remote) { remote = migrate(d.subjects); fresh = true; }
       CONF = Object.assign({}, remote, uns, anon);          // unsaved ratings from this browser win, then the account
@@ -71,7 +74,7 @@
       if (Object.keys(push).length) { pending = push; saveRemote(fresh); }
       try { localStorage.removeItem('cbs.tracker.conf.anon'); } catch (e) {}
     } catch (e) { console.warn('tracker: confidence not loaded', e); }
-    drawAll();
+    if (uid === reqUid) drawAll();
   }
   async function saveRemote(migrated) {
     if (!uid || !Object.keys(pending).length) return;
@@ -84,7 +87,14 @@
       else await within(firebase.firestore().collection('specProgress').doc(uid).set(body, { merge: true }), 8000);
       const left = readLocal(unKey()); Object.keys(sent).forEach(k => { if (left[k] === sent[k]) delete left[k]; });
       try { Object.keys(left).length ? localStorage.setItem(unKey(), JSON.stringify(left)) : localStorage.removeItem(unKey()); } catch (e) {}
-    } catch (e) { console.warn('tracker: confidence not saved yet (will retry)', e); }
+      if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Spec Tracker');
+    } catch (e) {
+      console.warn('tracker: confidence not saved yet (will retry)', e);
+      pending = Object.assign({}, sent, pending);
+      if (window.CBSNet && CBSNet.reportSaveFailure) {
+        CBSNet.reportSaveFailure({ area: 'Spec Tracker', detail: (e && e.message) || e, retry: () => saveRemote(migrated) });
+      }
+    }
   }
   function setConf(k, v) {
     CONF[k] = CONF[k] === v ? 0 : v; pending[k] = CONF[k]; writeLocal();
@@ -174,7 +184,7 @@
     const box = $('trSum'); if (!box) return;
     const c = counts(LET[subject]), q = c.total - c.na;
     box.innerHTML = `${bar(c)}<div class="snums"><span><b class="c-secured">${c.secured}</b> secured</span><span><b class="c-learning">${c.learning}</b> learning</span><span><b class="c-rusty">${c.rusty}</b> rusty</span><span><b>${c.none}</b> not started</span></div>
-      <div class="snote">${uid ? '' : '<b>Not signed in:</b> progress is kept in this browser only. Sign in (top right) to save it to your account. · '}You rated <b>${c.conf}</b> point${c.conf === 1 ? '' : 's'} "Confident"${c.check ? ` — <a href="#" data-goto="check"><b>${c.check} to check</b></a> (not proved yet)` : ''}.${YEAR ? ` Year ${YEAR}: <b>${Object.keys(TAUGHT).filter(k => k[0] === LET[subject]).length}</b> sub-topics covered in class.` : ''}</div>`;
+      <div class="snote">${uid ? '' : '<b>Not signed in:</b> progress is kept in this browser only. Sign in (top right) to save it to your account. · '}You rated <b>${c.conf}</b> point${c.conf === 1 ? '' : 's'} "Confident"${c.check ? ` — <a href="#" data-goto="check"><b>${c.check} to check</b></a> (not proved yet)` : ''}.${YEAR ? ` Year ${YEAR}: <b>${Object.keys(TAUGHT).filter(k => k[0] === LET[subject] && (!window.CBSSchool || CBSSchool.SUBS[k])).length}</b> sub-topics covered in class.` : ''}</div>`;
     const g = box.querySelector('[data-goto]'); if (g) g.onclick = e => { e.preventDefault(); root.querySelector('[data-f="check"]').click(); };
     const F = { all: c.total, none: c.none, learning: c.learning, rusty: c.rusty, secured: c.secured, check: c.check, class: root.querySelectorAll('.tr-pt.taught').length };
     root.querySelectorAll('[data-f]').forEach(b => { b.querySelector('span').textContent = F[b.dataset.f] != null ? ' ' + F[b.dataset.f] : ''; });

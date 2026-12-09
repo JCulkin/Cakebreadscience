@@ -1,0 +1,177 @@
+{
+  "topic": "physics/6c",
+  "source": "6 - Magnetism & Electromagnetism (slides).pptx",
+  "total": 24,
+  "origTotal": 68,
+  "slideRange": "25-45,64-66",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/physics-6c/slide-01.webp",
+      "title": "6c Electromagnetism",
+      "text": "6c Electromagnetism"
+    },
+    {
+      "num": 2,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/physics-6c/slide-02.webp",
+      "title": "Key example : currents in wires cause circular magnetic fields, stronger near wire If curr",
+      "text": "Key example : currents in wires cause circular magnetic fields, stronger near wire If current switches direction, so does field Greater current, stronger field Use compasses to find the shape of the field wire carrying current magnetic field compass Currents in conductors cause magnetic fields"
+    },
+    {
+      "num": 3,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/physics-6c/slide-03.webp",
+      "title": "The right-hand rule",
+      "text": "The right-hand rule Grip the wire with thumb in the direction of the current The direction the fingers curl gives the magnetic field"
+    },
+    {
+      "num": 4,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/physics-6c/slide-04.webp",
+      "title": "The right-hand rule",
+      "text": "The right-hand rule"
+    },
+    {
+      "num": 5,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/physics-6c/slide-05.webp",
+      "title": "The motor effect",
+      "text": "Place a current-carrying wire in a magnetic field, e.g a uniform field. The wire feels a force due to the two fields interacting: Field lines deform each other, but don’t cross The motor-effect force tries to return the fields to their natural shapes. The motor effect"
+    },
+    {
+      "num": 6,
+      "origNum": 30,
+      "img": "/lessons/diff/pptx/physics-6c/slide-06.webp",
+      "title": "The motor effect",
+      "text": "Size of the force increased by Larger current in the wire Stronger magnetic field Size of the force depends on angle θ between wire and field: Greatest when wire is perpendicular (90°) Smallest when wire is parallel (0°) The motor effect"
+    },
+    {
+      "num": 7,
+      "origNum": 31,
+      "img": "/lessons/diff/pptx/physics-6c/slide-07.webp",
+      "title": "Which way is which",
+      "text": "Which way is which The direction of current is from the + to the – terminal The direction of the magnetic field between the poles is from N to S"
+    },
+    {
+      "num": 8,
+      "origNum": 32,
+      "img": "/lessons/diff/pptx/physics-6c/slide-08.webp",
+      "title": "PPTX Slide 32",
+      "text": ""
+    },
+    {
+      "num": 9,
+      "origNum": 33,
+      "img": "/lessons/diff/pptx/physics-6c/slide-09.webp",
+      "title": "Fleming’s left-hand rule",
+      "text": "Shows which way the force is due to the motor effect Remember: FBI from thumb to middle finger the direction of current is from the + to the – terminal the direction of the magnetic field is from N to S. Fleming’s left-hand rule"
+    },
+    {
+      "num": 10,
+      "origNum": 34,
+      "img": "/lessons/diff/pptx/physics-6c/slide-10.webp",
+      "title": "PPTX Slide 34",
+      "text": ""
+    },
+    {
+      "num": 11,
+      "origNum": 35,
+      "img": "/lessons/diff/pptx/physics-6c/slide-11.webp",
+      "title": "In which direction will the force act here? current direction = magnetic field direction =",
+      "text": "In which direction will the force act here? current direction = magnetic field direction = The force acts upwards. force magnetic field current"
+    },
+    {
+      "num": 12,
+      "origNum": 36,
+      "img": "/lessons/diff/pptx/physics-6c/slide-12.webp",
+      "title": "In which direction will the force act here? current direction = magnetic field direction =",
+      "text": "In which direction will the force act here? current direction = magnetic field direction = The force acts downwards. force magnetic field current"
+    },
+    {
+      "num": 13,
+      "origNum": 37,
+      "img": "/lessons/diff/pptx/physics-6c/slide-13.webp",
+      "title": "FORCE = INTO THE PAGE",
+      "text": "FORCE = INTO THE PAGE FORCE = OUT OF THE PAGE"
+    },
+    {
+      "num": 14,
+      "origNum": 38,
+      "img": "/lessons/diff/pptx/physics-6c/slide-14.webp",
+      "title": "Electric motors",
+      "text": "Electric motors Motor effect can be used to transfer energy electrically to kinetic energy Loop of current-carrying wire in a field: force on each side of loop causes rotation To keep the wire rotating the same way the current switches direction as it rotates."
+    },
+    {
+      "num": 15,
+      "origNum": 39,
+      "img": "/lessons/diff/pptx/physics-6c/slide-15.webp",
+      "title": "Simulation",
+      "text": "Simulation"
+    },
+    {
+      "num": 16,
+      "origNum": 40,
+      "img": "/lessons/diff/pptx/physics-6c/slide-16.webp",
+      "title": "Electric motors",
+      "text": "Electric motors"
+    },
+    {
+      "num": 17,
+      "origNum": 41,
+      "img": "/lessons/diff/pptx/physics-6c/slide-17.webp",
+      "title": "Electric motor parts",
+      "text": "Electric motor parts These parts make sure the current changes direction every half-turn so the force is constant. Split-ring commutator : Metal/graphite brushes :"
+    },
+    {
+      "num": 18,
+      "origNum": 42,
+      "img": "/lessons/diff/pptx/physics-6c/slide-18.webp",
+      "title": "https://www.youtube.com/watch?v=x78mi794b8k",
+      "text": "https://www.youtube.com/watch?v=x78mi794b8k"
+    },
+    {
+      "num": 19,
+      "origNum": 43,
+      "img": "/lessons/diff/pptx/physics-6c/slide-19.webp",
+      "title": "Electric motor parts",
+      "text": "Electric motor parts These parts make sure the current changes direction every half-turn so the force is constant. Split-ring commutator : Connected to loop, rotates with it. Each side touches one of the brushes connecting to the wires. Metal/graphite brushes : Soft conductive material that keeps contact with commutator ring but allows movement."
+    },
+    {
+      "num": 20,
+      "origNum": 44,
+      "img": "/lessons/diff/pptx/physics-6c/slide-20.webp",
+      "title": "Electric motor parts",
+      "text": "Electric motor parts Explain why the coil starts to turn when a current passes through it. Current induces magnetic field around coil of wire Coil’s field interacts with permanent magnets Force produced on wire according to Fleming´s LHR Describe how the split ring commutator enables the coil to turn continuously Changes direction of the current every half turn Changes direction of wire’s field Changes direction of the force"
+    },
+    {
+      "num": 21,
+      "origNum": 45,
+      "img": "/lessons/diff/pptx/physics-6c/slide-21.webp",
+      "title": "PPTX Slide 45",
+      "text": ""
+    },
+    {
+      "num": 22,
+      "origNum": 64,
+      "img": "/lessons/diff/pptx/physics-6c/slide-22.webp",
+      "title": "REMINDER: Sound waves",
+      "text": "REMINDER: Sound waves"
+    },
+    {
+      "num": 23,
+      "origNum": 65,
+      "img": "/lessons/diff/pptx/physics-6c/slide-23.webp",
+      "title": "Loudspeakers (applied motor effect)",
+      "text": "Loudspeakers (applied motor effect) A cone is attached to a wire wrapped in a coil around a magnet An alternating current passes through the wire Due to the motor effect there is a force on the wire that changes direction as the current changes direction The changing force makes the coil and attached cone vibrate fast, causing sound waves to be emitted. Video 1 play first Video ( play after without sound, just first bit with cone and wires)"
+    },
+    {
+      "num": 24,
+      "origNum": 66,
+      "img": "/lessons/diff/pptx/physics-6c/slide-24.webp",
+      "title": "Microphones (opposite of loudspeakers)",
+      "text": "Microphones (opposite of loudspeakers) Atoms in the air exert force on the microphone This causes relative movement between a magnet and conductor This generates a varying electric current that matches the sound"
+    }
+  ]
+}

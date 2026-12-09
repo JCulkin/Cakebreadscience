@@ -8,16 +8,30 @@
   const clone = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
   let user = null; try { user = JSON.parse(localStorage.getItem(UK)); } catch (e) {}
   const subs = [];
+  const DEL_SENTINEL = '__fake_delete__';
   const auth = {
     get currentUser() { return user; },
     onAuthStateChanged(cb) { subs.push(cb); setTimeout(() => cb(user), 30); return () => {}; },
-    signInWithPopup() { user = { uid: 'u1', displayName: 'Test Student', email: 'test@example.com' }; localStorage.setItem(UK, JSON.stringify(user)); subs.forEach(f => setTimeout(() => f(user), 10)); return Promise.resolve({ user }); },
+    signInWithPopup() { user = { uid: 'u1', displayName: 'Test Student', email: 'test@example.com', getIdToken: () => Promise.resolve('fake-tok') }; localStorage.setItem(UK, JSON.stringify({ uid: user.uid, displayName: user.displayName, email: user.email })); subs.forEach(f => setTimeout(() => f(user), 10)); return Promise.resolve({ user }); },
     signOut() { user = null; localStorage.removeItem(UK); subs.forEach(f => setTimeout(() => f(null), 10)); return Promise.resolve(); },
   };
+  if (user && !user.getIdToken) user.getIdToken = () => Promise.resolve('fake-tok');
   function doc(col, id) {
     return {
       get() { const d = load(); const v = (d.fs[col] || {})[id]; return Promise.resolve({ exists: !!v, data: () => clone(v), id }); },
-      update(val) { const d = load(); d.fs[col] = d.fs[col] || {}; const o = d.fs[col][id] = d.fs[col][id] || {}; Object.entries(val).forEach(([k, v]) => { const ks = k.split('.'); let a = o; ks.slice(0, -1).forEach(x => { a[x] = a[x] && typeof a[x] === 'object' ? a[x] : {}; a = a[x]; }); a[ks[ks.length - 1]] = clone(v); }); store(d); return Promise.resolve(); },
+      update(...args) {
+        const d = load(); d.fs[col] = d.fs[col] || {}; const o = d.fs[col][id] = d.fs[col][id] || {};
+        const pairs = (typeof args[0] === 'object' && args[0] && !args[0]._parts)
+          ? Object.entries(args[0]).map(([k, v]) => [k.split('.'), v])
+          : Array.from({ length: Math.floor(args.length / 2) }, (_, i) => [args[i * 2]._parts || String(args[i * 2]).split('.'), args[i * 2 + 1]]);
+        pairs.forEach(([ks, v]) => {
+          let a = o;
+          ks.slice(0, -1).forEach(x => { a[x] = a[x] && typeof a[x] === 'object' ? a[x] : {}; a = a[x]; });
+          if (v === DEL_SENTINEL) delete a[ks[ks.length - 1]];
+          else a[ks[ks.length - 1]] = clone(v);
+        });
+        store(d); return Promise.resolve();
+      },
       set(val, opt) { const d = load(); d.fs[col] = d.fs[col] || {}; d.fs[col][id] = opt && opt.merge ? Object.assign(d.fs[col][id] || {}, clone(val)) : clone(val); store(d); return Promise.resolve(); },
     };
   }
@@ -41,7 +55,10 @@
   window.firebase = {
     apps: [], initializeApp() { this.apps.push(app); return app; }, app: () => app,
     auth: Object.assign(() => auth, { GoogleAuthProvider: function () {} }),
-    firestore: Object.assign(() => firestore(), { FieldValue: { serverTimestamp: () => Date.now() } }),
+    firestore: Object.assign(() => firestore(), {
+      FieldValue: { serverTimestamp: () => Date.now(), delete: () => DEL_SENTINEL },
+      FieldPath: function (...parts) { return { _parts: parts, toString: () => parts.join('.') }; },
+    }),
     database: Object.assign(() => ({ ref }), { ServerValue: { get TIMESTAMP() { return Date.now(); } } }),
   };
 })();

@@ -10,7 +10,7 @@
 
 | Area | Path | Purpose |
 |---|---|---|
-| **Student Home & Guides** | `today/`, `guide/`, `work/`, `how-to-use/`, `research/` | Daily revision loop, upcoming test Study Guides, set homework, student tutorial |
+| **Student Home & Guides** | `today/`, `guide/`, `work/`, `how-to-use/`, `research/`, `ai-use/` | Daily revision loop, upcoming test Study Guides, set homework, student tutorial & public AI disclosure |
 | **Spec Trackers** | `specifications/` | Biology, Chemistry, Physics & Maths spec browsers with confidence vs 2-day proof |
 | **Lessons** | `lessons/` | Teacher **Class Slides** (`deck.html`) + student **Revision Notes** (`index.html`) + synthetic exam bank |
 | **Printables** | `printables/` (`worksheets/`, `booklets/`) | Printable A4 worksheets, mark schemes (KS4 / SA / KS3) & Topic Booklets |
@@ -55,11 +55,10 @@
 ## Running Checks & Releasing
 
 1. **Always work on `staging`** (`main` costs 15 Netlify credits per deploy; `staging` PR previews are free).
-2. **Checks run automatically on every push** via `.github/workflows/check.yml`, or locally:
+2. **Checks run automatically on every push** via `.github/workflows/check.yml` (including Playwright `smoke.py` in CI), or run locally on Windows:
    ```bash
    node tools/spec-quiz/check_bank.js quiz
    python tools/test/links.py .
-   python tools/test/smoke.py
    ```
 3. **Releasing to `cakebreadscience.com`:** Tell the **MAIN** chat **"release"** when `staging` is ready. It runs the checklist in `.agents/rules/release.md`, merges the open release PR into `main` pinned to the verified SHA, confirms Netlify is `ready`, and fast-forwards `staging` to `main`.
 4. **Full agent instructions:** See `AGENTS.md` and `.agents/rules/*.md`. Full changelog: `admin/VERSION_HISTORY.md`.

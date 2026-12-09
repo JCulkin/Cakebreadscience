@@ -46,7 +46,7 @@
     cakelab: {
       waitFor: '#tMap',
       steps: [
-        { sel: '#tMap', title: '🗺️ Breadventure Land', body: 'Your class\'s shared map! Use moves to explore, grab treasure chests and camp at bosses for tonight\'s fight.' },
+        { sel: '#tMap', title: '🗺️ Breadventure Land', body: 'Everyone\'s shared map! Use moves to explore, grab treasure chests and camp at bosses for tonight\'s fight.' },
         { sel: '#tMission', title: '⚔️ Today\'s mission', body: '10 questions against a science misconception. Getting questions right on two different days secures spec points — and your first revision each day gives +1 map move.' },
         { sel: '#tCards', title: '🃏 Flashcards count too', body: 'Reviewing flashcards refills your Health and Mana and counts up to half of securing each spec point.' },
         { sel: '#sci', title: '💪 Spec points power you up', body: 'Biology boosts Health, Chemistry boosts Magic, Physics boosts Strength — and securing points raises your level cap.' }
@@ -57,7 +57,7 @@
       steps: [
         { sel: '#hud', title: '🗺️ Moves, Health & Mana', body: 'You get 2 fresh moves each day plus +1 move for your first revision. Revision also tops up your Health and Mana automatically.' },
         { sel: '#map', title: '👣 Tap glowing squares', body: 'Move around the map to clear the fog, open treasure chests, or reach a boss and camp there before midnight.' },
-        { sel: '#questbar, #panel', title: '🏆 Work as a class', body: 'Everyone fights the same bosses together — check here to see who\'s camped and what\'s next.' }
+        { sel: '#questbar, #panel', title: '🏆 Work together', body: 'Everyone fights the same bosses together — check here to see who\'s camped and what\'s next.' }
       ]
     },
     practice: {

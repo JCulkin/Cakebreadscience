@@ -7,7 +7,8 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const seed=()=>Math.floor(Math.random()*1e9);
 const gname=g=>G[g].name;
-const store={get(k){try{return JSON.parse(localStorage.getItem('cellspotter:'+k));}catch(e){return null;}},set(k,v){try{localStorage.setItem('cellspotter:'+k,JSON.stringify(v));}catch(e){}}};
+const _uid=()=>{try{return JSON.parse(localStorage.getItem('cbs.questing.uid')||'null')||'anon';}catch(e){return 'anon';}};
+const store={get(k){try{return JSON.parse(localStorage.getItem('cellspotter:'+_uid()+':'+k));}catch(e){return null;}},set(k,v){try{localStorage.setItem('cellspotter:'+_uid()+':'+k,JSON.stringify(v));}catch(e){}}};
 
 /* ---------------- media pools ---------------- */
 const PHOTOS=[
@@ -152,10 +153,12 @@ const stage=()=>$('stage');
 function groupButtons(){return `<div class="groups">${GK.map(g=>`<button class="gbtn" data-g="${g}" style="--g:${G[g].col}">${G[g].name}</button>`).join('')}</div>`;}
 function mediaBox(it,extra=''){return `<div class="media ${it.white?'white':''} ${extra}">${it.html}</div>`;}
 function feedback(ok,pts,html){return `<div class="fb ${ok?'':'bad'}"><span class="pts">+${pts}</span><b>${ok?pick(['Correct!','Yes!','Spot on.','Nice.']):'Not quite.'}</b> ${html}</div>`;}
-let NOTIMER=false; // team games can switch the countdowns off
-function timer(sec,onEnd){if(NOTIMER){const el=document.createElement('div');return {el,left:()=>sec,stop:()=>{}};}const el=document.createElement('div');el.className='timer';el.innerHTML='<i></i>';const bar=el.firstChild;const t0=performance.now();let stop=false,raf;
-  const tick=now=>{if(stop)return;const f=Math.max(0,1-(now-t0)/1000/sec);bar.style.width=(f*100)+'%';if(f<=0){stop=true;onEnd&&onEnd();return;}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);
-  return {el,left:()=>Math.max(0,sec-(performance.now()-t0)/1000),stop:()=>{stop=true;cancelAnimationFrame(raf);}};}
+let NOTIMER=false,ACTIVE_TIMER=null; // team games can switch the countdowns off
+function stopActiveTimer(){if(ACTIVE_TIMER){try{ACTIVE_TIMER.stop();}catch(e){}ACTIVE_TIMER=null;}}
+function timer(sec,onEnd){stopActiveTimer();if(NOTIMER){const el=document.createElement('div');return {el,left:()=>sec,stop:()=>{}};}const el=document.createElement('div');el.className='timer';el.innerHTML='<i></i>';const bar=el.firstChild;const t0=performance.now();let stop=false,raf;
+  const tick=now=>{if(stop)return;const f=Math.max(0,1-(now-t0)/1000/sec);bar.style.width=(f*100)+'%';if(f<=0){stop=true;if(ACTIVE_TIMER===api)ACTIVE_TIMER=null;onEnd&&onEnd();return;}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);
+  const api={el,left:()=>Math.max(0,sec-(performance.now()-t0)/1000),stop:()=>{stop=true;cancelAnimationFrame(raf);if(ACTIVE_TIMER===api)ACTIVE_TIMER=null;}};
+  ACTIVE_TIMER=api;return api;}
 /* Team steals: on a wrong answer the round asks tryStealHook(); if it returns true, a random other team gets one more go (the answer isn't revealed). */
 let STEAL=null;const tryStealHook=()=>STEAL?STEAL():false;
 function bindGroups(root,correct,onAnswer,onSteal){const bs=[...root.querySelectorAll('.gbtn')];bs.forEach(b=>b.onclick=()=>{if(b.dataset.g!==correct&&tryStealHook()){b.disabled=true;b.classList.add('wrong');onSteal&&onSteal();return;}bs.forEach(x=>{x.disabled=true;if(x.dataset.g===correct)x.classList.add('right');});if(b.dataset.g!==correct)b.classList.add('wrong');onAnswer(b.dataset.g===correct,b.dataset.g);});return ()=>{bs.forEach(x=>{x.disabled=true;if(x.dataset.g===correct)x.classList.add('right');});};}
@@ -300,7 +303,7 @@ function bindOpts(s,attr,correct,cb){const bs=[...s.querySelectorAll('.opt')];bs
 let GAME=null,TEAM=null;
 function show(id){['menu','solo','play','results','teamsetup'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.body.classList.toggle('proj',!!TEAM&&(id==='play'||id==='results'));
   $('teamhud').classList.toggle('hidden',!TEAM);$('solohud').classList.toggle('hidden',!!TEAM);window.scrollTo(0,0);}
-function startGame(mode,roundIds){TEAM=null;NOTIMER=false;STEAL=null;GAME={mode,rounds:roundIds.map(id=>ROUNDS.find(r=>r.id===id)),ri:-1,score:0,max:0,per:[],revise:{}};nextRound();show('play');}
+function startGame(mode,roundIds){stopActiveTimer();TEAM=null;NOTIMER=false;STEAL=null;GAME={mode,rounds:roundIds.map(id=>ROUNDS.find(r=>r.id===id)),ri:-1,score:0,max:0,per:[],revise:{}};nextRound();show('play');}
 function nextRound(){GAME.ri++;if(GAME.ri>=GAME.rounds.length)return finish();const R=GAME.rounds[GAME.ri];GAME.cur={R,qs:R.make(),qi:-1,score:0,max:0,res:[]};GAME.per.push(GAME.cur);nextQ();}
 function nextQ(){const cur=GAME.cur;cur.qi++;if(cur.qi>=cur.qs.length)return nextRound();hud();
   const run=cur.qs[cur.qi]();run((pts,max,tags)=>{cur.score+=pts;cur.max+=max;GAME.score+=pts;GAME.max+=max;cur.res.push(pts>=max*0.75?'done':'miss');(tags||[]).forEach(t=>GAME.revise[t]=(GAME.revise[t]||0)+1);hud();
@@ -324,8 +327,8 @@ function finish(){if(GAME.mode.startsWith('round:'))GAME.mode='round:'+GAME.roun
   const again=GAME.rounds.map(r=>r.id),mode=GAME.mode;
   $('again').onclick=()=>startGame(mode,mode==='full'?shuffle(ROUNDS.map(r=>r.id)).slice(0,5):again);$('toMenu').onclick=soloMenu;show('results');}
 function dtag(){return `<span class="dtag ${DIFF}">${DIFF==='hard'?'Hard':'Normal'}</span>`;}
-function menu(){GAME=null;TEAM=null;STEAL=null;document.querySelectorAll('.diff').forEach(b=>b.classList.toggle('on',b.dataset.d===DIFF));show('menu');}
-function soloMenu(){GAME=null;TEAM=null;$('soloDiff').outerHTML=`<span class="dtag ${DIFF}" id="soloDiff">${DIFF==='hard'?'Hard':'Normal'}</span>`;
+function menu(){stopActiveTimer();GAME=null;TEAM=null;STEAL=null;document.querySelectorAll('.diff').forEach(b=>b.classList.toggle('on',b.dataset.d===DIFF));show('menu');}
+function soloMenu(){stopActiveTimer();GAME=null;TEAM=null;$('soloDiff').outerHTML=`<span class="dtag ${DIFF}" id="soloDiff">${DIFF==='hard'?'Hard':'Normal'}</span>`;
   $('roundList').innerHTML=ROUNDS.map((r,i)=>{const b=store.get('best:'+DIFF+':round:'+r.id);return `<button class="rcard" data-id="${r.id}"><div class="bar6"><i style="flex:4;background:#005e22"></i><i style="flex:1;background:#111"></i><i style="flex:6;background:#005e22"></i><i style="flex:2;background:#111"></i></div><div class="in"><span class="rnum">${i+1}</span><span><h3>${r.name}</h3><p>${r.desc}</p>${b?`<div class="best">Best: ${b} / 500</div>`:''}</span></div></button>`;}).join('');
   $('roundList').querySelectorAll('.rcard').forEach(b=>b.onclick=()=>startGame('round:'+b.dataset.id,[b.dataset.id]));
   const bf=store.get('best:'+DIFF+':full'),ba=store.get('best:'+DIFF+':all');$('bestLine').textContent=[bf?`Full game best: ${bf} / 2500`:'',ba?`Marathon best: ${ba} / 4500`:''].filter(Boolean).join(' · ');if(window.LB){LB.panel($('soloBoard'),'cell_'+DIFF+'_full',{title:'Leaderboard · '+(DIFF==='hard'?'Hard':'Normal')+' · Full game'});}show('solo');}
@@ -362,7 +365,7 @@ function teamSetup(){const s=store.get('teamcfg')||{};s.n=s.n||4;s.names=s.names
     box.querySelectorAll('.teamnames input').forEach(i=>i.oninput=()=>{s.names[+i.dataset.i]=i.value;});
     box.querySelector('#tsGo').onclick=()=>{store.set('teamcfg',s);startTeam(s);};};
   draw();show('teamsetup');}
-function startTeam(s){const total=s.n*s.per,bank={},qs=[];let order=shuffle(s.rounds),k=0;
+function startTeam(s){stopActiveTimer();const total=s.n*s.per,bank={},qs=[];let order=shuffle(s.rounds),k=0;
   while(qs.length<total){if(k===order.length){order=shuffle(s.rounds);k=0;}const id=order[k++];const R=ROUNDS.find(r=>r.id===id);
     if(!bank[id]||!bank[id].length)bank[id]=R.make();qs.push({R,q:bank[id].shift()});}
   GAME=null;NOTIMER=s.timer===false;TEAM={cfg:s,teams:Array.from({length:s.n},(_,i)=>({name:(s.names[i]||TEAM_NAMES[i]).trim()||TEAM_NAMES[i],col:TEAM_COLS[i],score:0})),qs,qi:-1};

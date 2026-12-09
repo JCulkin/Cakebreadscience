@@ -1,13 +1,68 @@
-/* Screen-only cross-layer links for printable science worksheets and topic booklets.
- * Injects Flashcards, Practice, Revision notes and Topic booklet / worksheet links into
- * .screen-links (which css/print-sheet.css hides completely on @media print).
- * Zero print footprint and zero effect on printable A4 pagination. */
+/* Screen-only tools for printable science worksheets, mark schemes and topic booklets:
+ * 1. "Print" and "Save PDF" buttons in the dark Cakebread Science bar at the top of the page
+ *    (drawn by /js/home-link.js; hidden when printing);
+ * 2. cross-layer Flashcards, Practice, Revision notes and booklet / worksheet links in .screen-links,
+ *    which css/print-sheet.css hides completely on @media print.
+ * Zero print footprint and no change to the sheet HTML (review fingerprints unaffected). */
 (function () {
   var bar = document.querySelector('.screen-links');
   if (!bar) return;
   var m = location.pathname.match(/\/printables\/worksheets\/(biology|chemistry|physics)\/(ks[34])\/([^/]+)\.html$/i);
   var bm = !m && location.pathname.match(/\/printables\/booklets\/(biology|chemistry|physics)\/([^/]+)\.html$/i);
   if (!m && !bm) return;
+
+  /* ---- 1. Print and Save PDF in the top bar ---- */
+  var old = bar.querySelectorAll('a[href^="javascript:window.print"]');
+  for (var o = 0; o < old.length; o++) old[o].parentNode.removeChild(old[o]);
+
+  var toast = function (msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:9999;background:#111;color:#eeeae0;font:700 14px Barlow,Arial,sans-serif;padding:10px 16px;border-radius:6px;border-left:4px solid #00a03a;box-shadow:0 4px 14px rgba(0,0,0,.25)';
+    document.body.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 4500);
+  };
+  var mkBtn = function (label, solid) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.style.cssText = 'font:700 13px/1 Barlow,Arial,sans-serif;border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap;' +
+      (solid ? 'background:#eeeae0;color:#111;border:1.5px solid #eeeae0' : 'background:transparent;color:#eeeae0;border:1.5px solid #888');
+    return b;
+  };
+  var printBtn = mkBtn('Print', true);
+  printBtn.title = 'Print this sheet (A4)';
+  printBtn.onclick = function () { window.print(); };
+  var pdfBtn = mkBtn('Save PDF', false);
+  pdfBtn.title = 'Download as a PDF';
+  pdfBtn.onclick = function () {
+    toast('Choose "Save as PDF" as the printer, then press Save.');
+    setTimeout(function () { window.print(); }, 350);
+  };
+
+  var placeButtons = function () {
+    var top = document.querySelector('.cbs-home-bar') || document.querySelector('.cbs-sitebar');
+    if (!top) return false;
+    var grp = document.createElement('span');
+    grp.className = 'cbs-print-tools';
+    grp.style.cssText = 'margin-left:auto;display:inline-flex;gap:8px;align-items:center';
+    grp.appendChild(printBtn);
+    grp.appendChild(pdfBtn);
+    var home = top.querySelector('.homebtn');
+    if (home) { home.style.marginLeft = '0'; top.insertBefore(grp, home); } else top.appendChild(grp);
+    return true;
+  };
+  if (!placeButtons()) {
+    /* no site bar on this page: fall back to the screen-only link row */
+    var grp2 = document.createElement('span');
+    grp2.style.cssText = 'margin-left:auto;display:inline-flex;gap:8px';
+    printBtn.style.cssText += ';background:#111;color:#fff;border-color:#111';
+    pdfBtn.style.cssText += ';color:#111;border-color:#111';
+    grp2.appendChild(printBtn); grp2.appendChild(pdfBtn);
+    bar.appendChild(grp2);
+  }
+
+  /* ---- 2. Cross-layer links ---- */
 
   var subj = (m ? m[1] : bm[1]).toLowerCase();
   var stem = (m ? m[3] : bm[2]).replace(/_ms$/i, '').replace(/_sa$/i, '');

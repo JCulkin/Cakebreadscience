@@ -10,7 +10,17 @@ const dstr = t => { const d = new Date(t); return d.getFullYear() + '-' + String
 const lastDays = n => { const t = new Date(TODAY + 'T12:00:00').getTime(); return [...Array(n)].map((_, i) => dstr(t - (n - 1 - i) * DAY)); };
 const ago = window.CBSUI ? CBSUI.ago : (t => { if (!t) return 'never'; const d = (Date.now() - t) / DAY; return d < 1 / 24 ? 'just now' : d < 1 ? Math.round(d * 24) + 'h ago' : d < 2 ? 'yesterday' : d < 30 ? Math.floor(d) + ' days ago' : new Date(t).toLocaleDateString('en-GB'); });
 const xpFor = l => 100 * l * (l - 1) / 2;
-const levelOf = (xp, pts, course) => { let l = 1; while (xpFor(l + 1) <= xp) l++; return Math.min(l, 2 + Math.floor(pts / (course === 'SA' ? 4 : 5))); };
+const capForPts = (l, course) => {
+  if (l <= 5) return 0;
+  const sa = course === 'SA', early = sa ? [2, 5] : [3, 7], step = sa ? 4 : 5;
+  const k = l - 5;
+  return k <= early.length ? early[k - 1] : early[early.length - 1] + (k - early.length) * step;
+};
+const levelOf = (xp, pts, course) => {
+  let l = 1; while (xpFor(l + 1) <= xp) l++;
+  let cap = 5; while (pts >= capForPts(cap + 1, course)) cap++;
+  return Math.min(l, cap);
+};
 const QBYID = {}; QUESTIONS.forEach(q => QBYID[q.id] = q);
 const TOPICS = []; SPEC.forEach(s => s.topics.forEach(t => { const keys = []; t.subs.forEach(sb => { if (sb.name === 'Units') return; sb.points.forEach(p => { if (QE.POINT_QS[p.key]) keys.push(p.key); }); }); if (keys.length) TOPICS.push({ key: s.name[0] + t.n, sci: s.name, name: t.name, keys }); }));
 

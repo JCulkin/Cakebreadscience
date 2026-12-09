@@ -136,10 +136,48 @@ def expand_spec_refs(subj: str, text: str) -> list[str]:
     return out
 
 
+def resolve_subtopic(sc: dict, subj: str, code: str) -> dict | None:
+    key = f"{subj}/{code}"
+    sub = sc["subtopics"].get(key)
+    if sub:
+        return sub
+    # Support split sub-topics like biology/2e1, biology/2e2 using lessons.json spec range
+    m = re.match(r'^(\d+[a-z])\d+$', code)
+    if not m:
+        return None
+    base_sub = sc["subtopics"].get(f"{subj}/{m.group(1)}")
+    if not base_sub:
+        return None
+    lj_path = ROOT / "lessons" / "lessons.json"
+    spec_str = ""
+    title = base_sub["title"]
+    if lj_path.exists():
+        lj = json.loads(lj_path.read_text(encoding="utf-8"))
+        for s in lj.get("subjects", []):
+            if s.get("id") != subj:
+                continue
+            for sec in s.get("sections", []):
+                for t in sec.get("topics", []):
+                    if t.get("code") == code:
+                        spec_str = t.get("spec", "")
+                        title = t.get("title", title)
+    allowed = set(expand_spec_refs(subj, spec_str)) if spec_str else set()
+    pts = [p for p in base_sub["points"] if not allowed or p["full_id"] in allowed]
+    pref = SUBJ_PREFIX.get(subj, "")
+    return {
+        "subj": subj,
+        "code": code,
+        "full_code": f"{pref}{code}",
+        "title": title,
+        "points": pts,
+        "all_da": len(pts) > 0 and all(not p["in_sa"] for p in pts),
+    }
+
+
 def print_spec_preflight(subj: str, code: str) -> int:
     sc = load_spec_and_course()
     key = f"{subj}/{code}"
-    sub = sc["subtopics"].get(key)
+    sub = resolve_subtopic(sc, subj, code)
     if not sub:
         print(f"ERROR: Topic '{key}' not found in /js/spec.js")
         return 1
@@ -265,7 +303,7 @@ def static_audit(subj: str, code: str) -> list[str]:
     valid_pts = set(sc["valid_points"])
     sa_pts = set(sc["sa_points"])
     sa_narrowed = set(sc["sa_narrowed"])
-    sub_info = sc["subtopics"].get(f"{subj}/{code}")
+    sub_info = resolve_subtopic(sc, subj, code)
     pref_code = f"{SUBJ_PREFIX.get(subj, '')}{code}"
     topic_specs = {p["full_id"] for p in sub_info["points"]} if sub_info else set()
 

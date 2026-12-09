@@ -38,8 +38,8 @@
 
   /* Free taster patterns */
   var OPEN_EXACT = new Set([
-    '/', '/404.html', '/test.html', '/recipes.html', '/recipes', '/how-to-use/', '/how-to-use/science-of-learning.html', '/research/',
-    '/lessons/',
+    '/', '/404.html', '/test.html', '/recipes.html', '/recipes', '/how-to-use/', '/how-to-use/science-of-learning.html', '/research/', '/ai-use/',
+    '/lessons/', '/interactive/',
     '/printables/', '/printables/worksheets/', '/printables/worksheets/science.html', '/printables/worksheets/maths.html',
     '/printables/worksheets/archive.html',
     '/printables/booklets/',
@@ -426,6 +426,7 @@
 
         var checkedGrandfather = false;
         var handleAccess = function (v) {
+          if (state.user !== u) return;
           rtHeard = true;
           if (rtTimer) { clearTimeout(rtTimer); rtTimer = null; }
           if (v && v.status === 'approved') {
@@ -463,6 +464,7 @@
             ? CBSNet.fsGet('users', u.uid, 6000).catch(function () { return null; })
             : (firebase.firestore ? firebase.firestore().collection('users').doc(u.uid).get().catch(function () { return null; }) : Promise.resolve(null));
           fsCheck.then(function (doc) {
+            if (state.user !== u) return;
             if (hasExistingActivity(doc)) {
               stopPoll();
               writeCache(u.uid);

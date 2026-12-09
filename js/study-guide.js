@@ -163,7 +163,7 @@
 .sg-todo-title:hover{color:#005e22;text-decoration:underline}
 .sg-todo-date{font:700 11.5px Barlow,Arial;padding:2px 7px;border-radius:4px;background:#f6f4ee;border:1px solid #d8d3c4;color:#555;white-space:nowrap}
 .sg-todo-date.soon{background:#fef08a;border-color:#eab308;color:#713f12}
-.sg-todo-acts{display:flex;flex-wrap:nowrap;gap:5px;align-items:center}
+.sg-todo-acts{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .sg-todo-acts .sg-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 9px;font-size:13px;border-width:1.5px;white-space:nowrap}
 .sg-todo-acts .sg-btn.go{border-width:2px;padding:0 12px;font-size:13.5px}
 .sg-sec{display:inline-flex;gap:5px;align-items:center;transition:opacity .15s,transform .15s}
@@ -181,12 +181,12 @@
   let styled = false;
   function style() { if (styled || typeof document === 'undefined') return; styled = true; const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); }
 
-  /* guides for a student: their year (or any year if the guide has none ticked) and their course; until the day after the exam */
+  /* guides for a student: only guides explicitly assigned to their year (empty years = print-only) and matching their course */
   function forMe(all, year, sa) {
     return Object.entries(all || {}).map(([id, g]) => Object.assign({ id }, g))
       .filter(g => g && !g.hidden && (g.subs || []).length && (!g.pts || g.pts.length))
       .filter(g => (g.course === 'SA') === !!sa)
-      .filter(g => !g.years || !Object.keys(g.years).length || (year && g.years['Y' + year]))
+      .filter(g => year && g.years && g.years['Y' + year])
       .filter(g => { const d = daysTo(g.date); return d === null || d >= -1; })
       .sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
   }

@@ -79,18 +79,36 @@ def parse_slide_range(spec: str | None, total: int) -> list[int]:
 
 
 def extract_pptx_text(pptx_path: pathlib.Path) -> list[dict]:
-    """Read slide titles and plain text directly from .pptx zip XML (no python-pptx needed)."""
+    """Read slide titles and plain text directly from .pptx zip XML in presentation.xml order."""
     slides = []
     ns = {
         "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
         "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
+        "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
     }
     with zipfile.ZipFile(pptx_path, "r") as zf:
-        slide_names = [
-            n for n in zf.namelist()
-            if re.match(r"^ppt/slides/slide(\d+)\.xml$", n)
-        ]
-        slide_names.sort(key=lambda n: int(re.search(r"slide(\d+)\.xml$", n).group(1)))
+        slide_names = []
+        if "ppt/presentation.xml" in zf.namelist() and "ppt/_rels/presentation.xml.rels" in zf.namelist():
+            rels_root = ET.fromstring(zf.read("ppt/_rels/presentation.xml.rels"))
+            rid_to_target = {}
+            for rel in rels_root:
+                rid = rel.attrib.get("Id", "")
+                tgt = rel.attrib.get("Target", "").lstrip("/")
+                if not tgt.startswith("ppt/"):
+                    tgt = "ppt/" + tgt
+                rid_to_target[rid] = tgt
+            pres_root = ET.fromstring(zf.read("ppt/presentation.xml"))
+            for sld_id in pres_root.findall(".//p:sldIdLst/p:sldId", ns):
+                rid = sld_id.attrib.get(f"{{{ns['r']}}}id", "")
+                tgt = rid_to_target.get(rid, "")
+                if tgt and tgt in zf.namelist():
+                    slide_names.append(tgt)
+        if not slide_names:
+            slide_names = [
+                n for n in zf.namelist()
+                if re.match(r"^ppt/slides/slide(\d+)\.xml$", n)
+            ]
+            slide_names.sort(key=lambda n: int(re.search(r"slide(\d+)\.xml$", n).group(1)))
         for idx, name in enumerate(slide_names, start=1):
             root = ET.fromstring(zf.read(name))
             title = ""
@@ -118,10 +136,12 @@ def extract_pptx_text(pptx_path: pathlib.Path) -> list[dict]:
 
 def export_pptx_via_powerpoint(pptx_path: pathlib.Path, out_png_dir: pathlib.Path, slide_nums: list[int], width: int = 1280, height: int = 720) -> int:
     """Export requested slide numbers as crisp PNGs using native Microsoft PowerPoint COM."""
+    local_pptx = out_png_dir / "_source.pptx"
+    shutil.copy2(pptx_path, local_pptx)
     nums_csv = ",".join(str(n) for n in slide_nums)
     ps_script = f"""
 $ErrorActionPreference = 'Stop'
-$src = '{str(pptx_path).replace("'", "''")}'
+$src = '{str(local_pptx).replace("'", "''")}'
 $dst = '{str(out_png_dir).replace("'", "''")}'
 $nums = @({nums_csv})
 $wasRunning = @(Get-Process -Name POWERPNT -ErrorAction SilentlyContinue).Count -gt 0
@@ -162,22 +182,57 @@ try {{
     return int(m.group(1))
 
 
-def advance_to_round2(sid: str, code: str, run_diff: bool) -> int:
+def get_latest_frozen_version(sid: str, code: str) -> str | None:
+    data = json.loads(LESSONS_JSON.read_text(encoding="utf-8"))
+    for s in data.get("subjects", []):
+        if s.get("id") != sid:
+            continue
+        for sec in s.get("sections", []):
+            for t in sec.get("topics", []):
+                if t.get("code", "").lower() == code:
+                    vers = sorted(t.get("versions") or [])
+                    return vers[-1] if vers else None
+    return None
+
+
+def advance_to_round2(sid: str, code: str, run_diff: bool, from_ref: str | None = None) -> int:
     draft_deck = LESSONS_DIR / sid / code / "draft" / "deck.html"
     if not draft_deck.exists():
         draft_deck = LESSONS_DIR / sid / code / "draft" / "index.html"
     if not draft_deck.exists():
         sys.exit(f"Draft deck not found for {sid}/{code}")
 
+    rel_deck = draft_deck.relative_to(ROOT).as_posix()
+    html_txt = None
+    src_desc = "working tree"
+
+    # Guard against accidentally snapshotting already-edited Round 2 changes
+    if not from_ref:
+        st = subprocess.run(["git", "status", "--porcelain", "--", rel_deck], cwd=ROOT, capture_output=True, text=True)
+        if st.returncode == 0 and st.stdout.strip():
+            from_ref = "HEAD"
+            print(f"  [SAFEGUARD] {rel_deck} has uncommitted edits — snapshotting pre-edit HEAD instead of dirty working tree.")
+
+    if from_ref:
+        gs = subprocess.run(["git", "show", f"{from_ref}:{rel_deck}"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if gs.returncode != 0 or not gs.stdout.strip():
+            sys.exit(f"Could not read {from_ref}:{rel_deck} from git:\n{gs.stderr}")
+        html_txt = gs.stdout
+        src_desc = f"git {from_ref}"
+    else:
+        html_txt = draft_deck.read_text(encoding="utf-8", errors="replace")
+
     CKPT_DIR.mkdir(parents=True, exist_ok=True)
     ckpt_path = CKPT_DIR / f"{sid}-{code}.snap"
-    html_txt = draft_deck.read_text(encoding="utf-8", errors="replace")
+    latest_v = get_latest_frozen_version(sid, code)
     header = "<!-- checkpoint-round: 2 -->\n"
+    if latest_v:
+        header += f"<!-- checkpoint-after: v{latest_v} -->\n"
     ckpt_path.write_text(header + html_txt, encoding="utf-8")
 
     if not update_lessons_json_round(sid, code, 2):
         print(f"  [WARN] {sid}/{code} not found in lessons/lessons.json")
-    print(f"Switched {sid}/{code} -> Round 2 (normal HTML diff; Round 1 draft saved to {ckpt_path.relative_to(ROOT)})")
+    print(f"Switched {sid}/{code} -> Round 2 (normal HTML diff; Round 1 draft from {src_desc} saved to {ckpt_path.relative_to(ROOT)})")
 
     if run_diff:
         subprocess.run([sys.executable, str(ROOT / "tools" / "lessons" / "build_diff.py")], check=True)
@@ -252,6 +307,7 @@ def main() -> int:
     ap.add_argument("topic", help="Topic id, e.g. chemistry/1c")
     ap.add_argument("pptx", nargs="?", help="Path to source .pptx file (required for Round 1)")
     ap.add_argument("--round2", action="store_true", help="Advance lesson from Round 1 (vs PPTX) to Round 2 (normal HTML diff)")
+    ap.add_argument("--from-ref", default=None, help="Optional git ref (e.g. HEAD or commit SHA) to snapshot as the Round 1 baseline when using --round2")
     ap.add_argument("--slides", default=None, help="Optional 1-based PPTX slide range, e.g. '25-48' or '1-10,15-20'")
     ap.add_argument("--width", type=int, default=1280, help="Export width in px (default 1280)")
     ap.add_argument("--height", type=int, default=720, help="Export height in px (default 720)")
@@ -261,7 +317,7 @@ def main() -> int:
 
     sid, code = parse_topic(args.topic)
     if args.round2:
-        return advance_to_round2(sid, code, run_diff=not args.no_diff)
+        return advance_to_round2(sid, code, run_diff=not args.no_diff, from_ref=args.from_ref)
     if not args.pptx:
         sys.exit("Please provide the path to the source .pptx file (or use --round2).")
     return render_round1(sid, code, pathlib.Path(args.pptx), args.slides, args.width, args.height, args.quality, run_diff=not args.no_diff)

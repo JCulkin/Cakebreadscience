@@ -116,7 +116,7 @@ function build() {
   const pts = Object.keys(QE.POINT_QS), perTot = { Biology: 0, Chemistry: 0, Physics: 0 };
   pts.forEach(k => { const sj = QE.POINTS[k] ? QE.POINTS[k].subject : 'Physics'; perTot[sj] = (perTot[sj] || 0) + 1; });
   const cardTot = Object.values(typeof CARD_COUNTS !== 'undefined' ? CARD_COUNTS : {}).reduce((a, b) => a + b, 0);
-  const cardSec = Object.values(P.cards || {}).filter(c => c.s && c.c === 2).length;
+  const cardSec = Object.values(P.cards || {}).filter(c => c.s && c.c === 2 && (!window.CBSCourse || CBSCourse.has(c.s))).length;
   const subs = QE.allSubs(), busted = subs.filter(x => ((G.best || {})[x.key] || {}).w).length;
   const days = new Set([...Object.keys(P.dc || {}), ...Object.keys(G.days || {}), ...Object.keys(G.cd || {}).filter(d => (G.cd[d].n || 0) > 0)]);
   R('rev', 'Spec points secured', st.securedP, pts.length, st.rustyP ? `${st.rustyP} gone rusty right now: one right answer polishes each` : '');

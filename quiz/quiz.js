@@ -167,12 +167,19 @@ function scopeText() {
   return Object.keys(by).join(' · ');
 }
 
-/* build a quiz of n questions spread evenly over the selected spec points */
-function buildQuiz(n, lv = null, calc = true, diag = true) {
-  const groups = shuffle([...SEL].filter(k => QBY[k]).map(k => shuffle(QBY[k].filter(q => keepQ(q, lv, calc, diag)))).filter(g => g.length));
-  const out = [], cap = Math.ceil(n / 3); let nd = 0;   // diagram questions: at most a third of the quiz
-  const can = q => !q.dg || nd < cap;
-  while (out.length < n && groups.some(g => g.some(can))) groups.forEach(g => { if (out.length >= n) return; const j = g.map(can).lastIndexOf(true); if (j < 0) return; const q = g.splice(j, 1)[0]; if (q.dg) nd++; out.push(q); });
+/* build a quiz of n questions spread evenly over the selected spec points (optional keys overrides global SEL) */
+function buildQuiz(n, lv = null, calc = true, diag = true, keys = null) {
+  const src = keys ? [...keys] : [...SEL];
+  const groups = shuffle(src.filter(k => QBY[k]).map(k => shuffle(QBY[k].filter(q => keepQ(q, lv, calc, diag)))).filter(g => g.length));
+  const out = [], cap = Math.ceil(n / 3); let nd = 0;   // diagram questions: aim for at most a third of the quiz, then relax if needed
+  const draw = relax => {
+    const can = q => relax || !q.dg || nd < cap;
+    while (out.length < n && groups.some(g => g.some(can))) {
+      groups.forEach(g => { if (out.length >= n) return; const j = g.map(can).lastIndexOf(true); if (j < 0) return; const q = g.splice(j, 1)[0]; if (q.dg) nd++; out.push(q); });
+    }
+  };
+  draw(false);
+  if (out.length < n) draw(true);
   return shuffle(out).sort((a, b) => (a.lv || 1) - (b.lv || 1)).map(inst);   // climbs from level 1 to level 3
 }
 
@@ -670,15 +677,14 @@ async function launchWarmup(ksKey, excludeCode) {
       `<p>Warm-Up only draws questions from topics covered by <b>both</b> ${p.yA.replace('Y', 'Year ')} and ${p.yB.replace('Y', 'Year ')}. ${detail} Tick shared topics in <b>Admin → Teaching</b> and refresh.</p>`);
     return;
   }
-  SEL = new Set(p.pts);
-  // Strictly draw from SEL (covered by both) — prefer Level 1 recall first, top up within SEL only if needed
-  let qs = buildQuiz(5, [1], false, false);
+  // Strictly draw from p.pts (covered by both) without mutating global SEL — prefer Level 1 recall first
+  let qs = buildQuiz(5, [1], false, false, p.pts);
   if (qs.length < 5) {
-    const q12 = buildQuiz(5, [1, 2], false, false);
+    const q12 = buildQuiz(5, [1, 2], false, false, p.pts);
     if (q12.length > qs.length) qs = q12;
   }
   if (qs.length < 5) {
-    const qAll = buildQuiz(5, [1, 2, 3], true, true);
+    const qAll = buildQuiz(5, [1, 2, 3], true, true, p.pts);
     if (qAll.length > qs.length) qs = qAll;
   }
   if (!qs.length) {

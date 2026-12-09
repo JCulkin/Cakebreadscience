@@ -166,7 +166,7 @@ const nuc = h => String(h || '').replace(/<span class="nuc"><sup>(.*?)<\/sup><su
 /* L2/L3 calculation misses: format generator explanations into a scannable 3-step worked card (Formula → Substitute → Answer) */
 function calcFbHtml(q, ok) {
   const raw = nuc(q.x || '');
-  if (ok || (!q.gen && !/-g\d+$/.test(q.id || ''))) return raw;
+  if (ok || q.dg || (!q.gen && !/-g\d+$/.test(q.id || '')) || /<[^>]*=/.test(raw)) return raw;
   const parts = raw.split(/\s*=\s*/);
   if (parts.length < 3) return raw;
   const formula = parts.slice(0, parts.length - 2).join(' = ');
@@ -187,9 +187,10 @@ async function loadHw() {
   if (!HW.id || HW.loaded || !window.firebase || !firebase.database) return;
   HW.loaded = true;
   HW.a = await CBSSchool.loadOne(firebase.database(), HW.id);
-  if (HW.a && CBSSchool.isSpaced(HW.a) && QE.user && firebase.firestore) {
+  if (HW.a && CBSSchool.isSpaced(HW.a) && QE.user && (window.CBSNet || firebase.firestore)) {
     try {
-      const doc = (await firebase.firestore().collection('users').doc(QE.user.uid).get()).data() || {};
+      const snap = window.CBSNet ? await CBSNet.fsGet('users', QE.user.uid, 6000) : await firebase.firestore().collection('users').doc(QE.user.uid).get();
+      const doc = (snap && snap.exists ? snap.data() : null) || {};
       HW.spaced = CBSSchool.spacedOf(doc, HW.a);
     } catch (e) {}
   }
@@ -290,7 +291,7 @@ function show() {
   if (q.svg && typeof DQ !== 'undefined') ({ opts, keys } = DQ.order(opts, o => o[0]));   // letter answers in order, numbered keys
   PS.keys = keys;
   $('opts').className = 'opts' + (opts.length === 2 ? ' n2' : '');
-  $('opts').innerHTML = opts.map(([t, ok], j) => `<button class="opt" data-ok="${ok ? 1 : 0}"><span class="key">${keys[j]}</span><span>${nuc(t)}</span></button>`).join('');
+  $('opts').innerHTML = opts.map(([t], j) => `<button class="opt" data-idx="${j}"><span class="key">${keys[j]}</span><span>${nuc(t)}</span></button>`).join('');
   $('fb').innerHTML = ''; $('nextBtn').classList.add('hidden');
   PS.opts = opts; PS.picked = -1;
   $('repBtn').disabled = REPORTED.has(q.id); $('repBtn').textContent = REPORTED.has(q.id) ? 'Reported, thank you' : 'Report this question';
@@ -298,10 +299,11 @@ function show() {
 }
 $('opts').addEventListener('click', e => {
   const b = e.target.closest('.opt'); if (!b || b.disabled) return;
-  const q = PS.qs[PS.i], ok = b.dataset.ok === '1';
-  [...$('opts').children].forEach(o => { o.disabled = true; if (o.dataset.ok === '1') o.classList.add('right'); });
+  const idx = +b.dataset.idx, opts = PS.opts || [];
+  const q = PS.qs[PS.i], ok = !!(opts[idx] && opts[idx][1]);
+  [...$('opts').children].forEach((o, j) => { o.disabled = true; if (opts[j] && opts[j][1]) o.classList.add('right'); });
   if (!ok) b.classList.add('wrong');
-  PS.picked = [...$('opts').children].indexOf(b);
+  PS.picked = idx;
   PS.res.push({ q, ok });
   const notes = QE.recordAnswer(q, ok).filter(n => !/XP/.test(n) || /secured/i.test(n)).map(n => n.replace(/\s*\+\d+ XP/, ''));
   renderHwBar();
@@ -352,8 +354,8 @@ async function finish() {
   let hwRes = null;
   if (HW.a) {
     if (CBSSchool.isSpaced(HW.a)) {
-      if (QE.user && firebase.firestore) {
-        try { hwRes = await CBSSchool.recordSpaced(firebase.firestore(), QE.user.uid, HW.id, HW.a, { n: PS.qs.length, right, mode: 'practice' }); HW.spaced = hwRes; } catch (e) {}
+      if (QE.user && (window.CBSNet || firebase.firestore)) {
+        try { hwRes = await CBSSchool.recordSpaced(firebase.firestore ? firebase.firestore() : null, QE.user.uid, HW.id, HW.a, { n: PS.qs.length, right, mode: 'practice' }); HW.spaced = hwRes; } catch (e) {}
       }
       if (!hwRes) { const prev = HW.spaced || { daysDone: 0, daysNeed: HW.a.days || 2, doneToday: false }; const dDone = prev.doneToday ? prev.daysDone : prev.daysDone + 1; hwRes = { state: dDone >= prev.daysNeed ? 'done' : 'started', daysDone: dDone, daysNeed: prev.daysNeed, doneToday: true }; }
     } else {
@@ -413,7 +415,7 @@ async function drawSet() {
   const y = window.CBSYear && CBSYear.year;
   if (!QE.user || !window.firebase || !firebase.database) { box.innerHTML = ''; return; }
   if (!SCH) { try { SCH = await withinP(CBSSchool.load(firebase.database()), 16000); } catch (e) { SCH = CBSSchool.cached(); if (!SCH) { box.innerHTML = ''; return; } } }
-  let udoc = {}; try { udoc = (await withinP(firebase.firestore().collection('users').doc(QE.user.uid).get(), 5000)).data() || {}; } catch (e) {}
+  let udoc = {}; try { const usnap = window.CBSNet ? await CBSNet.fsGet('users', QE.user.uid, 6000) : await withinP(firebase.firestore().collection('users').doc(QE.user.uid).get(), 5000); udoc = (usnap && usnap.exists ? usnap.data() : null) || {}; } catch (e) {}
   const S = CBSSchool, today = QE.TODAY;
   const fmt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
   const open = S.forMe(SCH.assign, y, QE.user.uid).map(a => ({ a, t: S.isTest(a) ? S.testOf(udoc, a) : null, sp: S.isSpaced(a) ? S.spacedOf(udoc, a, today) : null, p: !S.isTest(a) && !S.isSpaced(a) ? S.progress(QE.prog, a) : null }))

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Physics 3b · Properties of waves · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/study.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-07" data-topic="physics/3b">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Physics · 3 Waves</div>
+    <h1>3b Properties of <span>waves</span></h1>
+  </div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="wrap">
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 3.2–3.9)</summary>
+  <ol>
+    <li class="da-only"><b>3.2</b><span>explain the difference between longitudinal and transverse waves</span></li>
+    <li><b>3.3</b><span>know the definitions of amplitude, wavefront, frequency, wavelength and period of a wave</span></li>
+    <li><b>3.4</b><span>know that waves transfer energy and information without transferring matter</span></li>
+    <li><b>3.5</b><span>know and use the relationship between the speed, frequency and wavelength of a wave: wave speed = frequency × wavelength (<i>v = f × λ</i>)</span></li>
+    <li class="da-only"><b>3.6</b><span>use the relationship between frequency and time period: frequency = 1 ÷ time period (<i>f = 1 / T</i>)</span></li>
+    <li><b>3.7</b><span>use the above relationships in different contexts, including sound waves and electromagnetic waves</span></li>
+    <li class="da-only"><b>3.8</b><span>explain why there is a change in the observed frequency and wavelength of a wave when its source is moving relative to an observer, and that this is known as the Doppler effect</span></li>
+    <li><b>3.9</b><span>explain that all waves can be reflected and refracted</span></li>
+  </ol>
+</details>
+
+<!-- ==================== STEP 1: Energy transfer, wave definitions & graphs ==================== -->
+<section class="step" id="wave-basics" data-toc="Waves &amp; graphs">
+  <h2>Energy transfer, wave definitions &amp; graphs <span class="spec da-only">3.2</span><span class="spec">3.3</span><span class="spec">3.4</span></h2>
+  <p>Waves transfer <b>energy and information without transferring matter</b> — particles in a medium (or a floating cork on a pond) only oscillate about fixed rest positions:</p>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 1140 430" style="width:100%;height:auto;display:block" role="img" aria-label="Left: displacement-distance graph showing amplitude A from rest line to crest, wavelength lambda crest-to-crest, and warning not to measure trough-to-crest 2A. Right: displacement-time graph showing time period T, and top-down wavefronts spaced 1 wavelength apart" font-family="Barlow,Arial,sans-serif">
+      <defs>
+        <marker id="nAnG" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#005e22"/></marker>
+        <marker id="nAnB" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+        <marker id="nAnO" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+        <marker id="nAnR" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+      </defs>
+
+      <!-- Left card: Displacement vs DISTANCE (m) -->
+      <rect x="14" y="14" width="600" height="402" rx="14" fill="#fff" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="314" y="48" text-anchor="middle" font-size="25" font-weight="900" fill="#1e3a8a">1. Displacement vs DISTANCE (m) → gives λ</text>
+      <line x1="68" y1="74" x2="68" y2="366" stroke="#111" stroke-width="3.5"/>
+      <line x1="68" y1="224" x2="584" y2="224" stroke="#64748b" stroke-width="2.5" stroke-dasharray="9 6"/>
+      <text x="34" y="224" text-anchor="middle" font-size="21" font-weight="900" fill="#111" transform="rotate(-90 34 224)">Displacement</text>
+      <text x="530" y="252" text-anchor="end" font-size="19" font-weight="800" fill="#334155">Distance (m)</text>
+
+      <!-- Wave path: crests at x=126, 358 (y=124), troughs at x=242, 474 (y=324) -->
+      <path d="M68 224 C88 224, 100 124, 126 124 C152 124, 164 224, 184 224 C204 224, 216 324, 242 324 C268 324, 280 224, 300 224 C320 224, 332 124, 358 124 C384 124, 396 224, 416 224 C436 224, 448 324, 474 324 C500 324, 512 224, 532 224" fill="none" stroke="#1565c0" stroke-width="6" stroke-linecap="round"/>
+
+      <text x="126" y="160" text-anchor="middle" font-size="20" font-weight="900" fill="#1e3a8a">Crest</text>
+      <text x="242" y="356" text-anchor="middle" font-size="21" font-weight="900" fill="#1e3a8a">Trough</text>
+
+      <!-- Wavelength λ -->
+      <line x1="126" y1="118" x2="126" y2="76" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="358" y1="118" x2="358" y2="76" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="134" y1="84" x2="350" y2="84" stroke="#1d4ed8" stroke-width="4.5" marker-start="url(#nAnB)" marker-end="url(#nAnB)"/>
+      <rect x="172" y="64" width="140" height="36" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+      <text x="242" y="89" text-anchor="middle" font-size="21" font-weight="900" fill="#1d4ed8">Wavelength λ</text>
+
+      <!-- Amplitude A (rest 224 to crest 124) -->
+      <line x1="358" y1="218" x2="358" y2="130" stroke="#005e22" stroke-width="5" marker-start="url(#nAnG)" marker-end="url(#nAnG)"/>
+      <rect x="372" y="156" width="144" height="36" rx="8" fill="#f0fdf4" stroke="#005e22" stroke-width="2.5"/>
+      <text x="444" y="181" text-anchor="middle" font-size="20" font-weight="900" fill="#005e22">Amplitude A</text>
+
+      <!-- 2A Trap badge painted LAST on left card -->
+      <line x1="474" y1="124" x2="564" y2="124" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="474" y1="324" x2="564" y2="324" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="554" y1="132" x2="554" y2="316" stroke="#dc2626" stroke-width="4" marker-start="url(#nAnR)" marker-end="url(#nAnR)"/>
+      <rect x="372" y="366" width="224" height="38" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="484" y="392" text-anchor="middle" font-size="20" font-weight="900" fill="#b91c1c">✗ NOT this! (2 × A)</text>
+
+      <!-- Top-right card: Displacement vs TIME (s) -->
+      <rect x="634" y="14" width="492" height="192" rx="14" fill="#fff" stroke="#c2410c" stroke-width="3"/>
+      <text x="880" y="46" text-anchor="middle" font-size="23" font-weight="900" fill="#9a3412">2. Displacement vs TIME (s) → gives T</text>
+      <line x1="674" y1="64" x2="674" y2="184" stroke="#111" stroke-width="3"/>
+      <line x1="674" y1="130" x2="1096" y2="130" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+      <path d="M674 130 C694 64, 750 64, 770 130 C790 196, 846 196, 866 130 C886 64, 942 64, 962 130 C982 196, 1038 196, 1058 130" fill="none" stroke="#ea580c" stroke-width="5.5"/>
+      <line x1="728" y1="74" x2="908" y2="74" stroke="#c2410c" stroke-width="4" marker-start="url(#nAnO)" marker-end="url(#nAnO)"/>
+      <rect x="748" y="54" width="142" height="34" rx="7" fill="#ffedd5"/>
+      <text x="819" y="78" text-anchor="middle" font-size="20" font-weight="900" fill="#9a3412">Period T (s)</text>
+      <text x="1096" y="192" text-anchor="end" font-size="19" font-weight="900" fill="#9a3412">Time (s)</text>
+
+      <!-- Bottom-right card: Wavefronts (top-down view) -->
+      <rect x="634" y="224" width="492" height="192" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="880" y="256" text-anchor="middle" font-size="23" font-weight="900" fill="#1e3a8a">3. Wavefronts (top-down crests)</text>
+      <g stroke="#1d4ed8" stroke-width="5.5" stroke-linecap="round">
+        <line x1="704" y1="276" x2="704" y2="386"/>
+        <line x1="784" y1="276" x2="784" y2="386"/>
+        <line x1="864" y1="276" x2="864" y2="386"/>
+        <line x1="944" y1="276" x2="944" y2="386"/>
+      </g>
+      <line x1="676" y1="332" x2="1046" y2="332" stroke="#dc2626" stroke-width="5" marker-end="url(#nAnR)"/>
+      <text x="1054" y="339" font-size="21" font-weight="900" fill="#dc2626">v</text>
+      <line x1="790" y1="296" x2="858" y2="296" stroke="#005e22" stroke-width="4" marker-start="url(#nAnG)" marker-end="url(#nAnG)"/>
+      <text x="824" y="286" text-anchor="middle" font-size="22" font-weight="900" fill="#005e22">λ</text>
+      <text x="880" y="404" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">Lines joining points in phase — ray is at 90°</text>
+    </svg>
+    <figcaption><b>Reading wave diagrams:</b> always check whether the horizontal axis shows <b>distance</b> (giving wavelength <i>λ</i>) or <b>time</b> (giving time period <i>T</i>).</figcaption>
+  </figure>
+
+  <ul class="pts">
+    <li><b>Amplitude (<i>A</i>):</b> maximum displacement of a point from its <b>rest (undisturbed) position</b> to a crest or trough (in m or cm).</li>
+    <li><b>Wavelength (<i>λ</i>):</b> distance of <b>one complete wave</b> — measured from crest to adjacent crest, trough to trough, or compression to compression (SI unit: <b>metres, m</b>).</li>
+    <li><b>Frequency (<i>f</i>):</b> number of complete waves passing a fixed point <b>per second</b>, measured in <b>hertz (Hz)</b> (1 Hz = 1 wave per second).</li>
+    <li><b>Time period (<i>T</i>):</b> time taken for <b>one complete wave</b> to pass a point (or one full particle oscillation), measured in <b>seconds (s)</b>.</li>
+    <li><b>Wavefront:</b> an imaginary line joining adjacent points on a wave that are oscillating <b>in phase</b> (such as the tops of wave crests in a ripple tank), spaced <b>1 wavelength</b> apart and moving at 90° to the wavefronts.</li>
+  </ul>
+
+  <div class="da-block">
+    <span class="tag-pill da">Double Award only · 3.2</span>
+    <h3 style="margin-top:4px">Transverse vs longitudinal waves</h3>
+    <p>Waves are classified into two types by comparing the direction of <b>oscillations (vibrations)</b> with the direction of <b>energy transfer</b>:</p>
+    <figure class="pic" data-nomatch style="margin:10px 0">
+      <svg viewBox="0 0 980 290" style="width:100%;height:auto;display:block" role="img" aria-label="Transverse wave with perpendicular 90 degree oscillations (crests and troughs) compared with longitudinal wave with parallel back-and-forth oscillations (compressions and rarefactions)" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="nWvD" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker>
+          <marker id="nWvO" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+        </defs>
+        <!-- Transverse -->
+        <rect x="10" y="10" width="960" height="126" rx="12" fill="#fff" stroke="#1565c0" stroke-width="2.5"/>
+        <text x="30" y="48" font-size="23" font-weight="900" fill="#1565c0">Transverse (90°)</text>
+        <text x="30" y="80" font-size="18" font-weight="700" fill="#334155">EM waves, water ripples,</text>
+        <text x="30" y="104" font-size="18" font-weight="700" fill="#334155">seismic S-waves</text>
+        <line x1="300" y1="30" x2="930" y2="30" stroke="#111" stroke-width="3.5" marker-end="url(#nWvD)"/>
+        <text x="615" y="23" text-anchor="middle" font-size="17" font-weight="900" fill="#111">Direction of energy transfer</text>
+        <line x1="295" y1="84" x2="940" y2="84" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 5"/>
+        <path d="M305 84 Q345 34 385 84 T465 84 T545 84 T625 84 T705 84 T785 84 T865 84 T935 84" fill="none" stroke="#1565c0" stroke-width="5"/>
+        <line x1="545" y1="40" x2="545" y2="128" stroke="#dc2626" stroke-width="3.5" marker-start="url(#nWvO)" marker-end="url(#nWvO)"/>
+        <circle cx="545" cy="84" r="8" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+        <text x="610" y="122" font-size="18" font-weight="900" fill="#dc2626">Oscillations perpendicular (90°)</text>
+
+        <!-- Longitudinal -->
+        <rect x="10" y="152" width="960" height="128" rx="12" fill="#fff" stroke="#c2410c" stroke-width="2.5"/>
+        <text x="30" y="190" font-size="23" font-weight="900" fill="#c2410c">Longitudinal (parallel)</text>
+        <text x="30" y="222" font-size="18" font-weight="700" fill="#334155">Sound, ultrasound,</text>
+        <text x="30" y="246" font-size="18" font-weight="700" fill="#334155">seismic P-waves</text>
+        <g stroke="#ea580c" stroke-width="3.5" stroke-linecap="round">
+          <line x1="310" y1="176" x2="310" y2="238"/><line x1="322" y1="176" x2="322" y2="238"/><line x1="334" y1="176" x2="334" y2="238"/><line x1="346" y1="176" x2="346" y2="238"/><line x1="358" y1="176" x2="358" y2="238"/>
+          <line x1="394" y1="176" x2="394" y2="238"/><line x1="432" y1="176" x2="432" y2="238"/><line x1="470" y1="176" x2="470" y2="238"/><line x1="508" y1="176" x2="508" y2="238"/>
+          <line x1="542" y1="176" x2="542" y2="238"/><line x1="554" y1="176" x2="554" y2="238"/><line x1="566" y1="176" x2="566" y2="238"/><line x1="578" y1="176" x2="578" y2="238"/><line x1="590" y1="176" x2="590" y2="238"/>
+          <line x1="626" y1="176" x2="626" y2="238"/><line x1="664" y1="176" x2="664" y2="238"/><line x1="702" y1="176" x2="702" y2="238"/><line x1="740" y1="176" x2="740" y2="238"/>
+          <line x1="774" y1="176" x2="774" y2="238"/><line x1="786" y1="176" x2="786" y2="238"/><line x1="798" y1="176" x2="798" y2="238"/><line x1="810" y1="176" x2="810" y2="238"/><line x1="822" y1="176" x2="822" y2="238"/>
+          <line x1="862" y1="176" x2="862" y2="238"/><line x1="902" y1="176" x2="902" y2="238"/>
+        </g>
+        <line x1="430" y1="207" x2="510" y2="207" stroke="#dc2626" stroke-width="4" marker-start="url(#nWvO)" marker-end="url(#nWvO)"/>
+        <circle cx="470" cy="207" r="8" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+        <text x="334" y="266" text-anchor="middle" font-size="18" font-weight="900" fill="#9a3412">Compression</text>
+        <text x="470" y="266" text-anchor="middle" font-size="18" font-weight="900" fill="#0f766e">Rarefaction</text>
+        <text x="566" y="266" text-anchor="middle" font-size="18" font-weight="900" fill="#9a3412">Compression</text>
+        <text x="798" y="266" text-anchor="middle" font-size="18" font-weight="900" fill="#9a3412">Compression</text>
+      </svg>
+    </figure>
+    <ul class="pts" style="margin-bottom:0">
+      <li><b>Transverse waves:</b> oscillations are <b>perpendicular (at 90°)</b> to the direction of energy transfer, forming <b>crests</b> and <b>troughs</b> (e.g. all electromagnetic waves, water surface ripples, seismic S-waves, waves on a rope).</li>
+      <li><b>Longitudinal waves:</b> oscillations are <b>parallel</b> to the direction of energy transfer, forming <b>compressions</b> (particles pushed close together, high pressure) and <b>rarefactions</b> (particles spread further apart, low pressure) — e.g. <b>sound</b>, ultrasound, seismic P-waves, and a pushed slinky.</li>
+    </ul>
+  </div>
+
+  <a class="linkcard" href="/interactive/waves/">
+    <img decoding="async" loading="lazy" src="img/pw-waves-sim.webp" alt="Interactive transverse and longitudinal waves simulation">
+    <span class="lt"><b>Interactive simulation</b>Explore transverse &amp; longitudinal particle motion, live displacement–time traces and <i>v = fλ</i><small>Open Transverse &amp; Longitudinal Waves ↗</small></span>
+  </a>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Trough-to-crest &amp; horizontal axis traps</div>
+    <ul class="pts" style="margin-bottom:0">
+      <li><b>Never give full trough-to-crest height as amplitude:</b> if a wave measures 10 cm from trough to crest, its amplitude from the middle rest line is <b>5 cm</b> (half!).</li>
+      <li><b>Check the x-axis label before reading <i>λ</i> or <i>T</i>:</b> peak-to-peak on a <b>distance</b> graph is wavelength <b><i>λ</i></b>; peak-to-peak on a <b>time</b> graph is time period <b><i>T</i></b>.</li>
+    </ul>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 3 done</span></div>
+    <div class="mq" data-a="1" data-why="Waves transfer energy and information without transferring matter — the leaf only bobs up and down about a fixed spot.">
+      <div class="mq-stem">1. Ripples spread across a calm pond past a floating leaf. What happens to the leaf?</div>
+      <div class="mq-opts">
+        <button>It travels steadily across to the far bank with the wave crests</button>
+        <button>It bobs up and down on the spot because waves transfer energy without matter</button>
+        <button>It sinks because waves remove water particles beneath it</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Amplitude is measured from the middle rest line to a crest (half of 16 cm = 8 cm), and a horizontal Time axis gives time period T = 0.40 s.">
+      <div class="mq-stem">2. On a displacement–time graph, the vertical distance from trough to crest is 16 cm and adjacent crests are 0.40 s apart. What can you read directly?</div>
+      <div class="mq-opts">
+        <button>Amplitude = 8 cm and time period T = 0.40 s</button>
+        <button>Amplitude = 16 cm and time period T = 0.40 s</button>
+        <button>Amplitude = 8 cm and wavelength λ = 0.40 m</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="2" data-why="Sound is a longitudinal wave (oscillations parallel to energy transfer); light and radio waves are transverse (oscillations perpendicular to energy transfer).">
+      <div class="mq-stem">3. Which row correctly compares sound waves and visible light waves?</div>
+      <div class="mq-opts">
+        <button>Both are transverse waves with perpendicular oscillations</button>
+        <button>Sound: transverse (90°) | Light: longitudinal (parallel)</button>
+        <button>Sound: longitudinal (parallel) | Light: transverse (90°)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 2: Wave speed & time period equations ==================== -->
+<section class="step" id="wave-speed" data-toc="Wave speed">
+  <h2>Wave speed &amp; time period equations <span class="spec">3.5</span><span class="spec da-only">3.6</span></h2>
+  <p>If <b><i>f</i></b> complete waves each of length <b><i>λ</i></b> pass a point every second, the wave advances <b><i>f × λ</i> metres every second</b>:</p>
+
+  <div class="eq-card learn">
+    <span class="eq-tag">Learn this equation</span>
+    <div class="eq-words"><span>wave speed (m/s) = frequency (Hz) × wavelength (m)</span></div>
+    <div class="eq-sym"><i>v</i> = <i>f</i> × <i>λ</i></div>
+  </div>
+
+  <ul class="pts">
+    <li><b>Rearranged algebraically:</b> <b><i>f</i> = <i>v</i> ÷ <i>λ</i></b> &nbsp;|&nbsp; <b><i>λ</i> = <i>v</i> ÷ <i>f</i></b> (you can also find wave speed from distance and time using <b><i>v</i> = <i>d</i> ÷ <i>t</i></b>).</li>
+    <li><b>Convert to SI units BEFORE multiplying or dividing:</b>
+      <b>cm</b> → ÷ 100 m &nbsp;|&nbsp; <b>mm</b> → ÷ 1000 m &nbsp;|&nbsp; <b>km</b> → × 1000 m &nbsp;|&nbsp; <b>kHz</b> → × 10<sup>3</sup> Hz &nbsp;|&nbsp; <b>MHz</b> → × 10<sup>6</sup> Hz.</li>
+  </ul>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Converting kHz and mm</div>
+    <p>A vibrating source of frequency <b>2.0 kHz</b> produces waves of wavelength <b>170 mm</b> in air. Calculate the speed of the waves.</p>
+    <ol>
+      <li>Convert to SI units: <i>f</i> = 2.0 × 1000 = <b>2000 Hz</b>; <i>λ</i> = 170 ÷ 1000 = <b>0.170 m</b>.</li>
+      <li>Substitute into <i>v = f × λ</i>: <i>v</i> = 2000 × 0.170 = <b>340 m/s</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: 15 ripples pass a marker in 3.0 s in a ripple tank, with crests spaced 2.4 cm apart. Calculate the wave speed in m/s.</summary>
+      <div class="yt-ans">First find frequency: <i>f</i> = 15 ÷ 3.0 = <b>5.0 Hz</b>. Convert wavelength: <i>λ</i> = 2.4 ÷ 100 = <b>0.024 m</b>. Wave speed: <i>v = f × λ</i> = 5.0 × 0.024 = <b>0.12 m/s</b>.</div>
+    </details>
+  </div>
+
+  <div class="da-block">
+    <span class="tag-pill da">Double Award only · 3.6</span>
+    <h3 style="margin-top:4px">Frequency &amp; time period equation</h3>
+    <p>Frequency (waves per second) and time period (seconds per wave) are reciprocals of each other — this equation is <b>given on the exam formula sheet</b>:</p>
+
+    <div class="eq-card given">
+      <span class="eq-tag">Given on exam sheet</span>
+      <div class="eq-words">
+        <span>frequency (Hz) =</span>
+        <span class="eq-frac"><span>1</span><span>time period (s)</span></span>
+      </div>
+      <div class="eq-sym">
+        <span><i>f</i> =</span>
+        <span class="eq-frac"><span>1</span><span><i>T</i></span></span>
+      </div>
+    </div>
+
+    <ul class="pts">
+      <li><b>Rearranged for time period:</b> <b><i>T</i> = 1 ÷ <i>f</i></b> (e.g. 5.0 Hz → <i>T</i> = 1 ÷ 5.0 = <b>0.20 s</b>).</li>
+      <li><b>Oscilloscope millisecond trap:</b> oscilloscope timebases often measure <i>T</i> in <b>milliseconds (ms)</b> — always divide by <b>1000</b> to get seconds first!</li>
+    </ul>
+
+    <div class="worked" style="margin-bottom:0">
+      <div class="callout-tag">Worked example — Oscilloscope trace period</div>
+      <ol>
+        <li>A microphone connected to an oscilloscope displays a sound wave with time period <b><i>T</i> = 4.0 ms</b>. Calculate its frequency.</li>
+        <li>Convert ms to seconds: <i>T</i> = 4.0 ÷ 1000 = <b>0.0040 s</b>.</li>
+        <li>Substitute: <i>f</i> = 1 ÷ <i>T</i> = 1 ÷ 0.0040 = <b>250 Hz</b>.</li>
+      </ol>
+      <details class="your-turn">
+        <summary>Now you try: an ultrasound wave has frequency 40 kHz. Calculate its time period T in seconds.</summary>
+        <div class="yt-ans">Convert kHz to Hz: <i>f</i> = 40 × 1000 = 40 000 Hz. Rearrange: <i>T = 1 ÷ f</i> = 1 ÷ 40 000 = <b>2.5 × 10<sup>−5</sup> s</b> (0.025 ms).</div>
+      </details>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 3 done</span></div>
+    <div class="mq" data-a="1" data-why="Convert λ = 5.0 cm = 0.050 m, then v = f × λ = 4.0 × 0.050 = 0.20 m/s.">
+      <div class="mq-stem">1. Water waves of frequency 4.0 Hz have a wavelength of 5.0 cm. What is their speed in m/s?</div>
+      <div class="mq-opts">
+        <button>20 m/s</button>
+        <button>0.20 m/s</button>
+        <button>0.80 m/s</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Rearrange v = f × λ to λ = v ÷ f = 1500 ÷ 30 = 50 m.">
+      <div class="mq-stem">2. A 30 Hz whale call travels through seawater at 1500 m/s. What is its wavelength?</div>
+      <div class="mq-opts">
+        <button>0.02 m</button>
+        <button>45 000 m</button>
+        <button>50 m</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="0" data-why="Convert 2.5 ms = 0.0025 s, then f = 1 ÷ T = 1 ÷ 0.0025 = 400 Hz.">
+      <div class="mq-stem">3. A wave trace on an oscilloscope has a time period of 2.5 ms. What is its frequency?</div>
+      <div class="mq-opts">
+        <button>400 Hz</button>
+        <button>0.40 Hz</button>
+        <button>2500 Hz</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: Sound, EM waves & measuring wave speed ==================== -->
+<section class="step" id="measuring-waves" data-toc="Sound &amp; practicals">
+  <h2>Sound, EM waves &amp; measuring wave speed <span class="spec">3.7</span></h2>
+  <p>The wave relationships <b><i>v = f × λ</i></b> and <b><i>v = d ÷ t</i></b> apply across water waves, mechanical sound waves and electromagnetic waves:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 560 320" style="width:100%;height:auto;display:block" role="img" aria-label="Measuring speed of sound in air: Person A makes visible clash and sound across measured distance d >= 100 m to Person B with stopwatch, or two microphones wired to a digital timer" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="nPsD" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker>
+        </defs>
+        <rect x="12" y="12" width="536" height="156" rx="12" fill="#fff" stroke="#1565c0" stroke-width="2.5"/>
+        <text x="280" y="38" text-anchor="middle" font-size="20" font-weight="900" fill="#1e3a8a">Field method: flash-to-bang (v = d ÷ t)</text>
+        <circle cx="68" cy="86" r="16" fill="#fed7aa" stroke="#111" stroke-width="2.5"/>
+        <line x1="68" y1="102" x2="68" y2="146" stroke="#111" stroke-width="4"/>
+        <polygon points="92,68 106,52 110,72 128,66 114,82 128,94 108,92 102,110 94,90" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+        <circle cx="492" cy="86" r="16" fill="#fed7aa" stroke="#111" stroke-width="2.5"/>
+        <line x1="492" y1="102" x2="492" y2="146" stroke="#111" stroke-width="4"/>
+        <line x1="108" y1="132" x2="452" y2="132" stroke="#111" stroke-width="3.5" marker-start="url(#nPsD)" marker-end="url(#nPsD)"/>
+        <text x="280" y="80" text-anchor="middle" font-size="18" font-weight="800" fill="#a16207">Start on SEEING flash → stop on HEARING bang</text>
+        <text x="280" y="122" text-anchor="middle" font-size="19" font-weight="900" fill="#111">d ≥ 100 m (trundle wheel)</text>
+
+        <rect x="12" y="182" width="536" height="126" rx="12" fill="#f0fdf4" stroke="#005e22" stroke-width="2.5"/>
+        <text x="280" y="210" text-anchor="middle" font-size="20" font-weight="900" fill="#005e22">Lab upgrade: 2 microphones + digital timer</text>
+        <rect x="224" y="224" width="112" height="40" rx="8" fill="#0f172a"/>
+        <text x="280" y="251" text-anchor="middle" font-size="19" font-weight="900" fill="#4ade80">0.0029 s</text>
+        <circle cx="110" cy="276" r="13" fill="#334155"/><text x="60" y="282" font-size="18" font-weight="800" fill="#111">Mic 1</text>
+        <circle cx="450" cy="276" r="13" fill="#334155"/><text x="472" y="282" font-size="18" font-weight="800" fill="#111">Mic 2</text>
+        <line x1="130" y1="276" x2="430" y2="276" stroke="#005e22" stroke-width="3.5" marker-start="url(#nPsD)" marker-end="url(#nPsD)"/>
+        <text x="280" y="298" text-anchor="middle" font-size="17" font-weight="800" fill="#14532d">Eliminates ~0.2 s human reaction time!</text>
+      </svg>
+      <figcaption><b>Speed of sound in air:</b> stand ≥ 100 m apart outdoors, or wire two microphones to an electronic timer indoors.</figcaption>
+    </figure>
+
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 560 320" style="width:100%;height:auto;display:block" role="img" aria-label="Ripple tank practical setup with overhead lamp projecting water wave crest shadows onto white screen alongside a metre ruler and stopwatch" font-family="Barlow,Arial,sans-serif">
+        <rect x="242" y="14" width="76" height="26" rx="6" fill="#334155" stroke="#111" stroke-width="2.5"/>
+        <polygon points="252,40 308,40 324,62 236,62" fill="#fde047" stroke="#111" stroke-width="2.5"/>
+        <text x="386" y="46" font-size="20" font-weight="900" fill="#a16207">Lamp</text>
+        <line x1="244" y1="64" x2="120" y2="230" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <line x1="316" y1="64" x2="440" y2="230" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <line x1="104" y1="152" x2="104" y2="276" stroke="#475569" stroke-width="6"/>
+        <line x1="456" y1="152" x2="456" y2="276" stroke="#475569" stroke-width="6"/>
+        <rect x="90" y="112" width="380" height="42" rx="5" fill="#dbeafe" stroke="#1e3a8a" stroke-width="3"/>
+        <path d="M98 124 Q122 110 146 124 T194 124 T242 124 T290 124 T338 124 T386 124 T434 124 T462 124" fill="none" stroke="#0284c7" stroke-width="4"/>
+        <rect x="112" y="80" width="64" height="32" rx="6" fill="#ea580c" stroke="#111" stroke-width="2.5"/>
+        <text x="144" y="72" text-anchor="middle" font-size="18" font-weight="900" fill="#9a3412">Dipper</text>
+        <polygon points="104,234 456,234 494,284 66,284" fill="#fff" stroke="#111" stroke-width="3"/>
+        <g stroke="#1d4ed8" stroke-width="5.5" opacity=".75">
+          <line x1="156" y1="240" x2="136" y2="278"/><line x1="206" y1="240" x2="192" y2="278"/><line x1="256" y1="240" x2="248" y2="278"/><line x1="306" y1="240" x2="306" y2="278"/><line x1="356" y1="240" x2="364" y2="278"/><line x1="406" y1="240" x2="420" y2="278"/>
+        </g>
+        <rect x="106" y="288" width="348" height="22" rx="4" fill="#fef08a" stroke="#111" stroke-width="2"/>
+        <text x="280" y="305" text-anchor="middle" font-size="16" font-weight="900" fill="#111">Ruler: measure 10 shadow bars ÷ 10 = λ</text>
+      </svg>
+      <figcaption><b>Ripple tank:</b> measure across 10 wavefront shadows with a ruler for <i>λ</i>, and count waves in 10 s for <i>f</i>.</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll" style="margin-top:14px">
+    <table class="cmp">
+      <thead><tr><th>Wave context</th><th>Typical wave speed</th><th>Key physics notes</th></tr></thead>
+      <tbody>
+        <tr><th><b>Sound in air (gas)</b></th><td><b>≈ 330–340 m/s</b></td><td>Slowest in gases because gas molecules are far apart. Seeing lightning before hearing thunder: <b>3 s delay ≈ 1 km</b> distance</td></tr>
+        <tr><th><b>Sound in water &amp; solids</b></th><td><b>≈ 1500 m/s</b> (water)<br><b>≈ 5000–6000 m/s</b> (steel)</td><td>Travels <b>faster</b> in liquids and fastest in solids (closely packed particles pass vibrations on rapidly); <b>0 m/s in a vacuum</b></td></tr>
+        <tr><th><b>Electromagnetic waves</b></th><td><b>3.0 × 10<sup>8</sup> m/s</b> (vacuum / air)</td><td>Nearly a million times faster than sound in air; require no particles and slow down slightly in water or glass</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Core 6-marker methods: measuring wave speed</h3>
+  <div class="prac-vars" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div style="--pc:#1565c0"><b>1. Sound in air (flash-to-bang)</b>Measure <strong><i>d</i> ≥ 100 m</strong> with a trundle wheel. Start stopwatch on <strong>seeing</strong> the pistol flash/cymbal clash, stop on <strong>hearing</strong> the bang, and use <strong><i>v</i> = <i>d</i> ÷ <i>t</i></strong>. Repeat &amp; calculate a mean (or swap ends to cancel wind).</div>
+    <div style="--pc:#005e22"><b>2. Sound echo &amp; 2-mic methods</b>Clapping at distance <i>d</i> from a flat wall requires the sound to travel <strong>there and back (2<i>d</i>)</strong>, so <strong><i>v</i> = 2<i>d</i> ÷ <i>t</i></strong>. Indoors, two microphones connected to a digital timer remove reaction-time error.</div>
+    <div style="--pc:#1d4ed8"><b>3. Ripple tank (<i>v = f × λ</i>)</b>Photograph wavefront shadows alongside a <strong>ruler</strong>; measure across <strong>10 wavelengths and divide by 10</strong> for <i>λ</i> (in m). Count waves passing a point in <strong>10 s and divide by 10</strong> (or use slow-mo video) for <i>f</i>, then multiply <strong><i>v</i> = <i>f</i> × <i>λ</i></strong>.</div>
+    <div style="--pc:#a85d00"><b>4. Water waves (<i>v = d ÷ t</i>)</b>Time a single crest with a stopwatch as it travels between <strong>two fixed markers / buoys</strong> a measured distance <i>d</i> apart, repeat several times to find a mean time, and calculate <strong><i>v</i> = <i>d</i> ÷ <i>t</i></strong>.</div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Sonar pulse echo (don’t forget to halve!)</div>
+    <p>A survey boat sends a <b>40 kHz</b> ultrasound pulse vertically down through seawater (<i>v</i> = <b>1500 m/s</b>) and detects the seabed echo <b>0.30 s</b> later. Calculate (a) the ultrasound wavelength and (b) the depth of the seabed.</p>
+    <ol>
+      <li><b>Wavelength:</b> convert <i>f</i> = 40 kHz = 40 000 Hz → <i>λ = v ÷ f</i> = 1500 ÷ 40 000 = <b>0.0375 m</b> (3.75 cm).</li>
+      <li><b>Seabed depth:</b> in 0.30 s the pulse travels down <i>and</i> back up (2<i>d</i>), so <i>d</i> = (<i>v × t</i>) ÷ 2 = (1500 × 0.30) ÷ 2 = <b>225 m</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: you see a lightning flash and hear thunder 4.5 s later (speed of sound in air = 340 m/s). How far away was the strike?</summary>
+      <div class="yt-ans">Lightning light arrives virtually instantly, so this is a one-way journey (do NOT halve!): <i>d = v × t</i> = 340 × 4.5 = <b>1530 m</b> (~1.5 km).</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="Measuring across 10 wavelengths (or timing 10 waves) spreads your reading uncertainty across 10 cycles, dividing the percentage error by 10.">
+      <div class="mq-stem">1. Why should you measure across 10 wavefront shadows and divide by 10 in a ripple tank rather than measuring just 1 wavelength?</div>
+      <div class="mq-opts">
+        <button>To make the waves travel faster across the tray</button>
+        <button>To increase the frequency of the dipper</button>
+        <button>To reduce percentage uncertainty in measuring small wavelengths</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="An echo travels to the cliff and back (total distance = 2d). Total distance = 340 × 1.2 = 408 m, so cliff distance d = 408 ÷ 2 = 204 m.">
+      <div class="mq-stem">2. A hiker claps facing a cliff and hears the echo 1.2 s later (speed of sound = 340 m/s). How far away is the cliff?</div>
+      <div class="mq-opts">
+        <button>408 m</button>
+        <button>204 m</button>
+        <button>283 m</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: WHOLE-PAGE DOUBLE AWARD STEP — The Doppler effect ==================== -->
+<section class="step da-only" id="doppler" data-toc="Doppler effect">
+  <h2>The Doppler effect <span class="spec">3.8</span></h2>
+  <p>When a wave source moves relative to an observer, there is a change in the <b>observed wavelength</b> and <b>observed frequency</b> — called the <b>Doppler effect</b>:</p>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 980 390" style="width:100%;height:auto;display:block" role="img" aria-label="Ambulance sounding an 800 Hz siren moving right towards Observer B and away from Observer A: wavefronts bunch together in front (shorter wavelength, higher frequency and pitch) and stretch apart behind (longer wavelength, lower frequency and pitch), while wave speed v in air stays constant" font-family="Barlow,Arial,sans-serif">
+      <defs>
+        <marker id="nDpV" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+      </defs>
+      <rect x="20" y="10" width="940" height="44" rx="10" fill="#0f172a"/>
+      <text x="490" y="39" text-anchor="middle" font-size="22" font-weight="900" fill="#facc15">Wave speed v in air (~340 m/s) is UNCHANGED — set only by the medium!</text>
+
+      <!-- Nested shifted wavefronts -->
+      <circle cx="430" cy="204" r="144" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+      <circle cx="464" cy="204" r="110" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+      <circle cx="498" cy="204" r="76" fill="none" stroke="#2563eb" stroke-width="4"/>
+      <circle cx="532" cy="204" r="42" fill="none" stroke="#2563eb" stroke-width="4"/>
+
+      <!-- Ambulance -->
+      <rect x="506" y="184" width="66" height="38" rx="7" fill="#fff" stroke="#111" stroke-width="3"/>
+      <path d="M524 203 H542 M533 194 V212" stroke="#dc2626" stroke-width="4.5"/>
+      <circle cx="520" cy="224" r="7" fill="#111"/><circle cx="558" cy="224" r="7" fill="#111"/>
+      <line x1="608" y1="142" x2="696" y2="142" stroke="#dc2626" stroke-width="5" marker-end="url(#nDpV)"/>
+      <text x="650" y="128" text-anchor="middle" font-size="19" font-weight="900" fill="#dc2626">Moving →</text>
+
+      <!-- Observer A (Behind / Receding) -->
+      <circle cx="110" cy="184" r="16" fill="#fed7aa" stroke="#111" stroke-width="3"/>
+      <line x1="110" y1="200" x2="110" y2="248" stroke="#111" stroke-width="4"/>
+      <rect x="16" y="302" width="448" height="74" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="240" y="332" text-anchor="middle" font-size="21" font-weight="900" fill="#b91c1c">Behind (moving away / receding)</text>
+      <text x="240" y="360" text-anchor="middle" font-size="18.5" font-weight="800" fill="#111">Wavefronts stretched → longer λ, LOWER f (pitch)</text>
+
+      <!-- Observer B (In front / Approaching) -->
+      <circle cx="870" cy="184" r="16" fill="#fed7aa" stroke="#111" stroke-width="3"/>
+      <line x1="870" y1="200" x2="870" y2="248" stroke="#111" stroke-width="4"/>
+      <rect x="516" y="302" width="448" height="74" rx="10" fill="#f0fdf4" stroke="#005e22" stroke-width="2.5"/>
+      <text x="740" y="332" text-anchor="middle" font-size="21" font-weight="900" fill="#005e22">In front (moving towards / approaching)</text>
+      <text x="740" y="360" text-anchor="middle" font-size="18.5" font-weight="800" fill="#111">Wavefronts bunched → shorter λ, HIGHER f (pitch)</text>
+    </svg>
+    <figcaption><b>Doppler effect:</b> motion of the source shifts spacing between wavefronts, changing observed <i>λ</i> and <i>f</i> while wave speed <i>v</i> stays constant.</figcaption>
+  </figure>
+
+  <ul class="pts">
+    <li><b>Source moving TOWARDS observer:</b> between emitting one crest and the next, the source moves forward towards the wavefronts it just emitted → <b>wavefronts bunch closer together (shorter observed <i>λ</i>)</b> → since wave speed <i>v</i> in air is constant (<i>v = fλ</i>), more waves arrive per second → <b>higher observed frequency <i>f</i></b> (higher pitch).</li>
+    <li><b>Source moving AWAY from observer:</b> the source moves away between emitted crests → <b>wavefronts are stretched further apart (longer observed <i>λ</i>)</b> → fewer waves arrive per second → <b>lower observed frequency <i>f</i></b> (lower pitch).</li>
+    <li><b>Driver sitting inside the vehicle:</b> zero relative motion between driver and siren, so the driver hears the <b>unchanged emitted frequency</b>.</li>
+    <li><b>Do NOT confuse loudness with pitch:</b> a siren getting louder as it gets closer is an <b>amplitude</b> increase, <b>not</b> the Doppler effect!</li>
+  </ul>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Cosmological red-shift, rotating galaxies &amp; Andromeda (“Milkomeda”)</summary>
+    <p style="margin-top:10px">Because light is also a wave, moving stars and galaxies show the Doppler effect too:</p>
+    <ul class="pts">
+      <li><b>Red-shift &amp; blue-shift:</b> light from a star or galaxy moving <b>away</b> is stretched to a <b>longer wavelength</b> (shifted towards the red end of the spectrum). Light from an object moving <b>towards</b> Earth is squashed to a <b>shorter wavelength</b> (<b>blue-shifted</b>).</li>
+      <li><b>Rotating galaxies:</b> one side of a spinning spiral galaxy rotates towards us (slightly blue-shifted) while the opposite edge rotates away (slightly red-shifted), allowing astronomers to measure how fast it spins!</li>
+      <li><b>Andromeda &amp; the expanding universe:</b> our neighbour galaxy <b>Andromeda</b> is <b>blue-shifted</b> because gravity is pulling it towards the Milky Way (set to merge into <i>“Milkomeda”</i> in ~4.5 billion years). By contrast, almost <b>every distant galaxy is red-shifted</b> — proving that galaxies are moving apart and the <b>universe is expanding</b>!</li>
+    </ul>
+    <figure class="pic" style="margin-bottom:0">
+      <img decoding="async" loading="lazy" src="img/pw-milkomeda.webp" alt="Simulated night sky showing the approaching blue-shifted Andromeda galaxy looming above Earth">
+      <figcaption><b>Approaching neighbour:</b> Andromeda is one of the very few blue-shifted galaxies in our sky.</figcaption>
+    </figure>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Wavefronts behind a receding car are stretched further apart (longer λ), so fewer waves reach your ear per second (lower frequency / lower pitch), while sound speed in air stays ~340 m/s.">
+      <div class="mq-stem">1. After a racing car passes you and speeds away down the track, how does the sound reaching you compare with the sound emitted by the engine?</div>
+      <div class="mq-opts">
+        <button>Shorter wavelength, higher frequency, faster wave speed</button>
+        <button>Longer wavelength, lower frequency, same wave speed in air</button>
+        <button>Longer wavelength, lower frequency, slower wave speed in air</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="There is zero relative motion between the paramedic inside the cab and the siren on the roof, so the observed frequency equals the emitted 750 Hz.">
+      <div class="mq-stem">2. An ambulance driving at 30 m/s sounds a 750 Hz siren. What frequency is heard by the paramedic sitting inside the ambulance?</div>
+      <div class="mq-opts">
+        <button>Higher than 750 Hz</button>
+        <button>Lower than 750 Hz</button>
+        <button>Exactly 750 Hz</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 5: Reflection & wavefront refraction ==================== -->
+<section class="step" id="refraction" data-toc="Reflection &amp; refraction">
+  <h2>Reflection &amp; wavefront refraction <span class="spec">3.9</span></h2>
+  <p><b>All waves</b> — transverse and longitudinal alike — can be <b>reflected</b> at a barrier and <b>refracted</b> when they cross into a medium where their <b>speed changes</b>:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 560 390" style="width:100%;height:auto;display:block" role="img" aria-label="Wavefronts passing at an angle from deep fast water into shallow slow water: frequency stays constant, wavelength shrinks, and wavefronts pivot so the wave bends towards the 90 degree normal" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="nRfA" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+        </defs>
+        <rect x="14" y="14" width="532" height="174" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <rect x="14" y="188" width="532" height="186" rx="10" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/>
+        <text x="424" y="86" text-anchor="middle" font-size="20" font-weight="900" fill="#0c4a6e">Fast medium (deep)</text>
+        <text x="424" y="112" text-anchor="middle" font-size="18" font-weight="800" fill="#0369a1">Longer λ</text>
+        <text x="32" y="338" font-size="19.5" font-weight="900" fill="#0c4a6e">Slow medium (shallow)</text>
+        <text x="32" y="362" font-size="18" font-weight="800" fill="#0369a1">Shorter λ, SAME f!</text>
+
+        <!-- Normal -->
+        <rect x="280" y="168" width="20" height="20" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+        <line x1="280" y1="30" x2="280" y2="358" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="10 7"/>
+        <text x="332" y="46" font-size="19" font-weight="900" fill="#1d4ed8">Normal</text>
+
+        <!-- Wavefronts (wide spacing above, tight less-tilted spacing below) -->
+        <g stroke="#0284c7" stroke-width="4.5">
+          <line x1="150" y1="118" x2="218" y2="50"/>
+          <line x1="192" y1="160" x2="260" y2="92"/>
+          <line x1="234" y1="188" x2="298" y2="124"/>
+          <line x1="252" y1="226" x2="338" y2="188"/>
+          <line x1="268" y1="262" x2="358" y2="222"/>
+          <line x1="284" y1="298" x2="374" y2="258"/>
+          <line x1="300" y1="334" x2="390" y2="294"/>
+        </g>
+
+        <!-- Ray -->
+        <line x1="160" y1="68" x2="280" y2="188" stroke="#ea580c" stroke-width="5.5" marker-end="url(#nRfA)"/>
+        <line x1="280" y1="188" x2="354" y2="354" stroke="#ea580c" stroke-width="5.5" marker-end="url(#nRfA)"/>
+        <text x="452" y="276" text-anchor="middle" font-size="19" font-weight="900" fill="#c2410c">Bends TOWARDS</text>
+        <text x="452" y="300" text-anchor="middle" font-size="19" font-weight="900" fill="#c2410c">normal</text>
+      </svg>
+      <figcaption><b>Slowing down (car-in-sandpit rule):</b> the first edge of each wavefront slows down first, bunching <i>λ</i> closer and pivoting <b>towards</b> the normal.</figcaption>
+    </figure>
+
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 560 390" style="width:100%;height:auto;display:block" role="img" aria-label="Apparent depth illusion: ray from underwater fish speeds up entering air and bends away from normal into fisherman's eye; brain traces straight line back to a shallower apparent fish" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="nFsA" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+        </defs>
+        <rect x="14" y="14" width="532" height="156" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5"/>
+        <rect x="14" y="170" width="532" height="204" rx="10" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+        <line x1="275" y1="74" x2="275" y2="300" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="9 6"/>
+        <circle cx="468" cy="64" r="16" fill="#fed7aa" stroke="#111" stroke-width="2.5"/>
+        <line x1="468" y1="80" x2="468" y2="156" stroke="#111" stroke-width="4.5"/>
+
+        <!-- Real fish -->
+        <ellipse cx="132" cy="326" rx="34" ry="15" fill="#0284c7" stroke="#111" stroke-width="2.5"/>
+        <polygon points="98,326 78,312 78,340" fill="#0284c7" stroke="#111" stroke-width="2.5"/>
+        <text x="132" y="362" text-anchor="middle" font-size="19" font-weight="900" fill="#0c4a6e">Real fish (deeper)</text>
+
+        <!-- Ray out of water bends AWAY -->
+        <line x1="156" y1="316" x2="275" y2="170" stroke="#ea580c" stroke-width="5" marker-end="url(#nFsA)"/>
+        <line x1="275" y1="170" x2="450" y2="66" stroke="#ea580c" stroke-width="5" marker-end="url(#nFsA)"/>
+
+        <!-- Virtual sight-line -->
+        <line x1="275" y1="170" x2="146" y2="247" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="7 5"/>
+        <ellipse cx="122" cy="258" rx="32" ry="14" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 4"/>
+        <text x="126" y="232" text-anchor="middle" font-size="19" font-weight="900" fill="#b91c1c">Apparent fish</text>
+        <text x="415" y="346" text-anchor="middle" font-size="19" font-weight="900" fill="#005e22">Aim BELOW image!</text>
+      </svg>
+      <figcaption><b>Speeding up (“Up, up and away!”):</b> rays leaving water bend <b>away</b> from the normal, making fish and pool floors look shallower.</figcaption>
+    </figure>
+  </div>
+
+  <ul class="pts">
+    <li><b>Reflection:</b> waves bounce off a boundary back into the first medium (mirror reflection, cliff echoes, ultrasound sonar). <b>Wave speed, frequency and wavelength all stay unchanged.</b></li>
+    <li><b>Refraction when slowing down</b> (e.g. light entering glass/water from air, or water waves entering shallow water): wave speed <b><i>v</i> decreases</b> → wavelength <b><i>λ</i> decreases</b> → wave bends <b>towards the 90° normal</b>.</li>
+    <li><b>Refraction when speeding up</b> (e.g. light leaving water into air): wave speed <b><i>v</i> increases</b> → wavelength <b><i>λ</i> increases</b> → wave bends <b>away from the normal</b> (remember Superman: <i>“speeds UP, UP and AWAY!”</i>).</li>
+    <li><b>Hitting along the normal (<i>i</i> = 0°):</b> the whole wavefront changes speed at the same instant, so the wave slows down or speeds up <b>without changing direction</b>.</li>
+    <li><b>Where next in Unit 3:</b> you will explore all 7 electromagnetic wave regions in <a href="/lessons/physics/3c/">3c The electromagnetic spectrum</a>, and measure ray angles, Snell’s law (<i>n</i> = sin <i>i</i> ÷ sin <i>r</i>) and total internal reflection in <a href="/lessons/physics/3d/">3d Light and sound</a>.</li>
+  </ul>
+
+  <div class="exam-tip">
+    <div class="callout-tag">Exam tip — Frequency NEVER changes during refraction</div>
+    <p style="margin-bottom:0">Always state that <b>frequency stays constant</b> across a boundary (it is set by the vibrating source/dipper). Because <b><i>v = f × λ</i></b>, wavelength <b><i>λ</i> changes in direct proportion to wave speed <i>v</i></b>!</p>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Prisms, Newton’s rainbow proof &amp; hot-road / Fata Morgana mirages</summary>
+    <p style="margin-top:10px"><b>Dispersion &amp; rainbows:</b> inside glass or water raindrops, shorter-wavelength <b>violet</b> light slows down slightly more and refracts through a <b>larger angle</b> than longer-wavelength <b>red</b> light, splitting white light into a spectrum. <b>Isaac Newton</b> proved glass does not “stain” light by using a second inverted prism to recombine the 7 colours back into white light, while <b>René Descartes</b> showed rainbows form when sunlight refracts into raindrops, reflects off the back, and refracts out at ~42°.</p>
+    <p><b>Mirages by continuous refraction in air:</b> hot air is less dense than cool air, so light travels slightly <b>faster</b> in hot air. Above sun-baked tarmac, light from the sky speeds up and curves <b>upward</b> into your eyes, creating a shimmering “water puddle” (inferior mirage). Over icy seas beneath warm air aloft, light curves <b>downward</b> over the horizon, making distant ships appear stretched and floating in mid-air (a <b>Fata Morgana</b> superior mirage — origin of <i>Flying Dutchman</i> legends)!</p>
+    <div class="grid2" style="margin-bottom:0">
+      <figure class="pic cover" style="margin:0"><img decoding="async" loading="lazy" src="img/pw-road-mirage.webp" alt="Hot-road inferior mirage reflecting sky and car on tarmac"><figcaption><b>Hot-road mirage:</b> sky light refracted upward by hot air near the road.</figcaption></figure>
+      <figure class="pic cover" style="margin:0"><img decoding="async" loading="lazy" src="img/pw-fata-morgana.webp" alt="Superior looming ship mirages over cold seawater"><figcaption><b>Fata Morgana at sea:</b> downward refraction over cold water creates “floating” ships.</figcaption></figure>
+    </div>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="Frequency is fixed by the dipper at 4.0 Hz. Slowing from 0.32 m/s to 0.20 m/s shrinks λ = v ÷ f = 0.20 ÷ 4.0 = 0.050 m and bends waves towards the normal.">
+      <div class="mq-stem">1. Water waves of frequency 4.0 Hz pass at an angle from deep water (0.32 m/s) into shallow water (0.20 m/s). What are their new frequency and wavelength?</div>
+      <div class="mq-opts">
+        <button>f = 4.0 Hz (unchanged) and λ = 0.050 m</button>
+        <button>f = 2.5 Hz and λ = 0.080 m (unchanged)</button>
+        <button>f = 4.0 Hz (unchanged) and λ = 0.80 m</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Along the 90° normal (i = 0°), both sides of each wavefront slow down simultaneously, so the wave slows down and λ shrinks without any change in direction.">
+      <div class="mq-stem">2. What happens when a wave hits a boundary into a slower medium head-on along the 90° normal (i = 0°)?</div>
+      <div class="mq-opts">
+        <button>It bends through 45° towards the surface</button>
+        <button>Its speed and wavelength stay completely unchanged</button>
+        <button>It slows down and its wavelength decreases without changing direction</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 6: Summary & end-of-topic test ==================== -->
+<section class="step" id="check" data-toc="Summary">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Energy &amp; definitions (3.3, 3.4):</b> waves transfer <b>energy and information without transferring matter</b>; learn <b>amplitude</b> (rest → crest), <b>wavelength <i>λ</i></b> (m), <b>frequency <i>f</i></b> (Hz, waves/s), <b>time period <i>T</i></b> (s, time for 1 wave) and <b>wavefront</b>.</li>
+      <li class="da-only"><b>Wave types (3.2, DA):</b> <b>transverse</b> waves oscillate <b>perpendicular (90°)</b> to energy transfer (EM waves, water ripples, S-waves); <b>longitudinal</b> waves oscillate <b>parallel</b> in compressions &amp; rarefactions (sound, P-waves).</li>
+      <li><b>Equations &amp; contexts (3.5–3.7):</b> <b><i>v = f × λ</i></b> (memorise)<span class="da-only"> and <b><i>f = 1 ÷ T</i></b> (given on exam sheet)</span>; sound travels at ~340 m/s in air (faster in liquids/solids), while EM waves travel at <b>3.0 × 10<sup>8</sup> m/s</b> in a vacuum.</li>
+      <li class="da-only"><b>Doppler effect (3.8, DA):</b> approaching source bunches wavefronts (<b>shorter <i>λ</i>, higher <i>f</i> / pitch</b>); receding source stretches wavefronts (<b>longer <i>λ</i>, lower <i>f</i> / pitch</b>); wave speed in air is unchanged.</li>
+      <li><b>Reflection &amp; refraction (3.9):</b> all waves reflect and refract; during refraction <b>frequency stays constant</b>, while slowing down shrinks <i>λ</i> and bends waves <b>towards the normal</b>.</li>
+    </ul>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="P3b"></div>
+
+  <h3 style="margin-top:24px">Diagram questions</h3>
+  <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh wave diagram question.</p>
+  <div class="da-only" data-comp="dq" data-id="P3.2-d1" data-seed="1030201"></div>
+  <div data-comp="dq" data-id="P3.3-d1" data-seed="1030301"></div>
+  <div data-comp="dq" data-id="P3.3-d2" data-seed="1030302"></div>
+  <div data-comp="dq" data-id="P3.3-d3" data-seed="1030303"></div>
+  <div data-comp="dq" data-id="P3.5-d1" data-seed="1030501"></div>
+  <div data-comp="dq" data-id="P3.5-d2" data-seed="1030502"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Physics 3b</h3>
+    <p style="font-size:15px">Lock wave definitions, <i>v = fλ</i> calculations, Doppler shifts and wavefront refraction into long-term memory:</p>
+    <div class="next-links">
+      <a href="/Flashcards/?sub=P3b">🃏 Flashcards (3b) →</a>
+      <a href="/quiz/practice.html?sub=P3b">📝 Practice Questions (3b) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=P3b">⚔️ Breadventure Land (3b) →</a>
+      <a href="/interactive/waves/">🌊 Transverse &amp; Longitudinal Waves →</a>
+      <a href="/interactive/physics-equations/">📐 Physics Equations →</a>
+      <a class="da-only" href="/interactive/physics-long-answer/#waves-transverse-and-longitudinal-waves">✍️ 6-Marker: Transverse &amp; longitudinal</a>
+      <a href="/interactive/physics-long-answer/#waves-wave-speed-frequency-and-period">✍️ 6-Marker: Wave speed, f &amp; T</a>
+      <a class="da-only" href="/interactive/physics-long-answer/#waves-the-doppler-effect">✍️ 6-Marker: The Doppler effect</a>
+      <a href="/printables/worksheets/physics/3b_wave_speed.html">📄 Worksheet 3b (Wave speed)</a>
+      <a class="da-only" href="/printables/worksheets/physics/ks4/3b2_wave_speed.html">📄 KS4 Worksheet 3b.2 (DA)</a>
+      <a href="/printables/worksheets/physics/ks4/3b2_wave_speed_sa.html">📄 KS4 Worksheet 3b.2 (Single Award)</a>
+      <a href="/lessons/#physics">📚 All Physics lessons</a>
+      <a href="/lessons/physics/3c/">📖 Next: 3c Electromagnetic spectrum →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="1" data-why="Waves transfer energy and information without transferring matter — particles (and a floating duck) only oscillate about their fixed rest position."><p>A water wave passes a rubber duck floating on a pond. What does the wave transfer across the pond?</p><ol><li>Both water and energy</li><li>Energy and information without transferring matter</li><li>Matter only, while energy stays at the source</li><li>The rubber duck along with the wave crests</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Amplitude is the maximum displacement from the undisturbed rest position (middle line) to a crest or trough: half of 12 cm = 6 cm."><p>The vertical distance from the bottom of a wave trough to the top of a wave crest is 12 cm. What is the <b>amplitude</b> of the wave?</p><ol><li>24 cm</li><li>12 cm</li><li>6 cm</li><li>3 cm</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="In a longitudinal wave (such as sound or seismic P-waves), oscillations are parallel to the direction of energy transfer, forming compressions and rarefactions."><p>Which statement correctly describes a <b>longitudinal wave</b>?</p><ol><li>Oscillations are at 90° to energy transfer; e.g. visible light</li><li>Oscillations are parallel to energy transfer; e.g. sound waves</li><li>Oscillations are parallel to energy transfer; e.g. radio waves</li><li>It transfers particles of matter through a vacuum</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Convert kHz and cm to SI units first: f = 2.0 kHz = 2000 Hz, λ = 17 cm = 0.17 m, so v = f × λ = 2000 × 0.17 = 340 m/s."><p>A sound wave in air has a frequency of 2.0 kHz and a wavelength of 17 cm. What is its wave speed?</p><ol><li>34 m/s</li><li>118 m/s</li><li>340 m/s</li><li>34 000 m/s</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="Convert 5.0 ms to seconds first: T = 5.0 ÷ 1000 = 0.0050 s. Using f = 1 ÷ T = 1 ÷ 0.0050 = 200 Hz."><p>An oscilloscope trace shows a sound wave with a time period of 5.0 ms. What is its frequency?</p><ol><li>0.20 Hz</li><li>200 Hz</li><li>500 Hz</li><li>2000 Hz</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="An echo travels down to the seabed and back up (2d). Total distance = 1500 × 0.40 = 600 m, so depth d = 600 ÷ 2 = 300 m."><p>A ship sends an ultrasound pulse downwards into seawater (speed = 1500 m/s) and receives the reflected echo 0.40 s later. What is the depth of the seabed?</p><ol><li>600 m</li><li>300 m</li><li>3750 m</li><li>150 m</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="As the ambulance approaches, each wavefront is emitted closer to the previous one, bunching wavefronts together (shorter λ) so more arrive per second (higher f), while wave speed in air stays constant."><p>An ambulance with its siren sounding drives rapidly <b>towards</b> a stationary observer. Compared with the emitted sound, what does the observer detect?</p><ol><li>Shorter wavelength, higher frequency, same wave speed in air</li><li>Shorter wavelength, higher frequency, faster wave speed in air</li><li>Longer wavelength, lower frequency, same wave speed in air</li><li>Unchanged frequency, larger amplitude only</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Frequency is set by the vibrating source and NEVER changes during refraction. Since v = f × λ and wave speed v decreases in shallow water, wavelength λ decreases and wavefronts bend towards the normal."><p>Water waves travel at an angle from deep water (fast) into shallow water (slow). What happens to their frequency, wavelength and direction?</p><ol><li>Frequency decreases, wavelength stays constant, bends away from normal</li><li>Frequency stays constant, wavelength increases, bends towards normal</li><li>Frequency stays constant, wavelength decreases, bends towards normal</li><li>Frequency decreases, wavelength decreases, no change of direction</li></ol></div>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/phys.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/study.js"></script>
+</body>
+</html>

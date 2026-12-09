@@ -86,7 +86,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
 .todo-pane .a-title{font:900 18px/1.1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase}
 .todo-pane .a-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px;font-size:12.5px;color:var(--muted)}
 .todo-pane .a-meta .bar{flex:0 0 92px;height:7px;border-width:1px;border-color:#aaa;border-radius:4px}
-.todo-pane .a-acts{display:flex;flex-wrap:nowrap;gap:5px;align-items:center}
+.todo-pane .a-acts{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .todo-pane .a-sec{display:inline-flex;gap:5px;align-items:center;transition:opacity .15s,transform .15s}
 @media(hover:hover){
   .todo-pane .a-sec{opacity:0;transform:translateX(4px);pointer-events:none}
@@ -349,6 +349,7 @@ function slowNote() {
   $('main').insertAdjacentHTML('beforeend', `<p id="slowNote" class="small muted" style="margin-top:16px">⚠️ Couldn't reach ${[...SLOW].join(', ')}. If this keeps happening at school, the school network is probably blocking part of Firebase — tell your teacher.</p>`);
 }
 
+let drawnKey = null, lastUserDoc = null, lastUserUid = null;
 async function draw() {
   if ((!QE.known || QE.status === 'loading') && !waited) return;
   const u = QE.user;
@@ -356,19 +357,22 @@ async function draw() {
     $('main').innerHTML = `<div class="gate"><b>Sign in to open your Student Home.</b> One Google account covers homework, Breadventure Land, Flashcards, Revision Notes and Spec Trackers. <button id="si">Sign in</button></div>
       <h2 style="margin:22px 0 8px">Or jump in</h2><div class="links"><a href="/how-to-use/">❓ How to use this site</a><a href="${Q}">⚔️ Breadventure Land</a><a href="/Flashcards/">🃏 Flashcards</a><a href="/specifications/science.html">📋 Spec trackers</a><a href="/?dir=1">📂 Full site directory</a></div>`;
     $('si').onclick = () => QE.signIn().catch(() => {});
-    drawn = false; return;
+    drawn = false; drawnKey = null; lastUserDoc = null; lastUserUid = null; return;
   }
-  if (drawn) return; drawn = true;
+  const curKey = u.uid + ':' + (QE.status === 'loading' ? 'loading' : 'ready');
+  if (drawn && drawnKey === curKey) return;
+  drawn = true; drawnKey = curKey;
   let doc = {}, spec = {};
   const fs = firebase.firestore(), rt0 = firebase.database();
   const [dR, sR, lR] = await Promise.allSettled([
-    within(fs.collection('users').doc(u.uid).get(), 6000, 'your account (Firestore)'),
-    within(fs.collection('specProgress').doc(u.uid).get(), 6000, 'the spec trackers (Firestore)'),
+    within(window.CBSNet ? CBSNet.fsGet('users', u.uid, 6000) : fs.collection('users').doc(u.uid).get(), 6000, 'your account (Firestore)'),
+    within(window.CBSNet ? CBSNet.fsGet('specProgress', u.uid, 6000) : fs.collection('specProgress').doc(u.uid).get(), 6000, 'the spec trackers (Firestore)'),
     within(Promise.all(['bland/world', 'bland/state/' + u.uid, 'bland/pub/' + u.uid].map(p => CBSSchool.rtGet(rt0, p, 15000))), 15000, 'Breadventure Land (Realtime Database)')]);
-  if (dR.status === 'fulfilled') { doc = dR.value.data() || {}; if (window.CBSMode) CBSMode.syncFromDoc(doc); }
+  if (!QE.user || QE.user.uid !== u.uid) return;
+  if (dR.status === 'fulfilled') { doc = (dR.value && dR.value.exists ? dR.value.data() : null) || {}; lastUserDoc = doc; lastUserUid = u.uid; if (window.CBSMode) CBSMode.syncFromDoc(doc); }
   const plain = !!(window.CBSMode && CBSMode.isPlain());
   let conf = null;
-  if (sR.status === 'fulfilled') { const s = sR.value; spec = (s.exists && s.data().subjects) || doc.specSubjects || {}; conf = (s.exists && s.data().conf) || null; } else spec = doc.specSubjects || {};
+  if (sR.status === 'fulfilled') { const s = sR.value; const sd = (s && s.exists && s.data()) || {}; spec = sd.subjects || doc.specSubjects || {}; conf = sd.conf || null; } else spec = doc.specSubjects || {};
   const now = Date.now(), prog = doc.progress || {};
   const due = Object.values(prog).filter(p => p && p.repetitions > 0 && p.nextReview <= now).length;
   let land = null;
@@ -588,6 +592,7 @@ async function drawSchool() {
   }
   if (!y && $('yrBtn')) $('yrBtn').onclick = () => CBSYear.ask();
 
+  const meUid = QE.user.uid;
   const [, guidesAll] = await Promise.all([
     (async () => {
       if (SCHOOL) return;
@@ -596,15 +601,24 @@ async function drawSchool() {
     })(),
     ensureGuides()
   ]);
+  if (!QE.user || QE.user.uid !== meUid) return;
 
   if (!SCHOOL) {
     box.innerHTML = `<div class="card"><h2>${IC.todo} To do</h2><p class="small">Couldn't load the work your teacher set just now. Try reloading the page; if it still doesn't come, tell your teacher.</p></div>`;
     slowNote(); return;
   }
 
-  let udoc = {}; try { udoc = (await within(firebase.firestore().collection('users').doc(QE.user.uid).get(), 5000, 'your account (Firestore)')).data() || {}; } catch (e) {}
+  let udoc = (lastUserUid === meUid && lastUserDoc) ? lastUserDoc : {};
+  if (lastUserUid !== meUid || !lastUserDoc) {
+    try {
+      const usnap = await within(window.CBSNet ? CBSNet.fsGet('users', meUid, 6000) : firebase.firestore().collection('users').doc(meUid).get(), 6000, 'your account (Firestore)');
+      if (!QE.user || QE.user.uid !== meUid) return;
+      udoc = (usnap && usnap.exists ? usnap.data() : null) || {};
+      lastUserDoc = udoc; lastUserUid = meUid;
+    } catch (e) {}
+  }
   const S = CBSSchool, prog = QE.prog, today = QE.TODAY, sa = !!(window.CBSCourse && CBSCourse.sa);
-  const set = S.forMe(SCHOOL.assign, y, QE.user.uid);
+  const set = S.forMe(SCHOOL.assign, y, meUid);
   const mineGuides = window.CBSGuide && guidesAll ? CBSGuide.forMe(guidesAll, y, sa) : [];
   if (window.CBSWork) CBSWork.refresh();
   const secured = k => QE.pointState(k).secured;

@@ -37,7 +37,7 @@ function qSample(q) {
 const easyFlag = (q, x) => q && q.lv >= 2 && x.n >= 10 && x.pct >= 0.95;
 function qRow(x, compact) {
   const q = QBYID[x.id], smp = qSample(q), p = Math.round(x.pct * 100);
-  return `<tr><td class="small"><b>${x.id}</b>${q && q.lv ? `<div class="muted">Level ${q.lv}</div>` : ''}${x.rep ? ` <span class="tag red">⚑ ${x.rep}</span>` : ''}</td><td class="qtext small">${smp.text}${compact ? '' : `<br><span class="ans">✓ ${smp.ans}</span>`}</td>
+  return `<tr><td class="small"><b>${esc(x.id)}</b>${q && q.lv ? `<div class="muted">Level ${q.lv}</div>` : ''}${x.rep ? ` <span class="tag red">⚑ ${x.rep}</span>` : ''}</td><td class="qtext small">${smp.text}${compact ? '' : `<br><span class="ans">✓ ${smp.ans}</span>`}</td>
     <td class="n"><span class="pct ${p < 40 ? 'low' : ''}">${p}%</span>${easyFlag(q, x) ? '<div class="tag" title="Almost everyone gets this right: toughen the wrong answers or lower its level">too easy?</div>' : ''}<div class="small muted">${x.r}/${x.n}${compact ? '' : ` · ${x.who} student${x.who === 1 ? '' : 's'}`}</div></td></tr>`;
 }
 function drawQuestions() {
@@ -61,11 +61,11 @@ function drawBoards() {
     <div class="card"><h2>Main Character items · last 7 days</h2><table>${leg}</table></div>
     <div class="card"><h2>Breadventure Land board</h2><div class="wrapx"><table><thead><tr><th>Name on the board</th><th class="n">XP</th><th class="n">Points secured</th><th class="n">Last 7 days B / C / P</th><th>Last saved</th><th></th></tr></thead><tbody>
       ${rows.map(r => `<tr><td><b>${esc(r.name)}</b>${r.hide ? ' <span class="tag">hidden</span>' : ''}</td><td class="n">${r.xp || 0}</td><td class="n">${r.pts || 0}</td><td class="n">${r.l7.t ? `${r.l7.B} / ${r.l7.C} / ${r.l7.P}` : '–'}</td><td class="small">${ago(r.t)}</td><td><button class="btn alt sm" data-del="specQuizBoard/${r.uid}">Delete</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">Empty.</td></tr>'}</tbody></table></div></div>
-    <div class="card"><h2>Game leaderboards</h2><div class="toolbar"><select id="gb">${boards.map(b => `<option>${b}</option>`).join('')}</select></div><div id="gbt"></div></div>
+    <div class="card"><h2>Game leaderboards</h2><div class="toolbar"><select id="gb">${boards.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('')}</select></div><div id="gbt"></div></div>
     <div class="msg" id="lbMsg"></div>`;
   const drawG = () => { const b = $('gb') && $('gb').value; if (!b) { $('gbt').innerHTML = '<p class="muted">No scores yet.</p>'; return; }
     const r = Object.entries(D.games[b] || {}).map(([uid, x]) => Object.assign({ uid }, x)).sort((a, c) => (c.score || 0) - (a.score || 0));
-    $('gbt').innerHTML = `<table><thead><tr><th>#</th><th>Name</th><th class="n">Score</th><th>When</th><th></th></tr></thead><tbody>${r.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td class="n">${x.score}${x.extra ? ` <span class="small muted">${esc(x.extra)}</span>` : ''}</td><td class="small">${ago(x.t)}</td><td><button class="btn alt sm" data-del="gameScores/${b}/${x.uid}">Delete</button></td></tr>`).join('')}</tbody></table>`; };
+    $('gbt').innerHTML = `<table><thead><tr><th>#</th><th>Name</th><th class="n">Score</th><th>When</th><th></th></tr></thead><tbody>${r.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td class="n">${x.score}${x.extra ? ` <span class="small muted">${esc(x.extra)}</span>` : ''}</td><td class="small">${ago(x.t)}</td><td><button class="btn alt sm" data-del="gameScores/${esc(b)}/${esc(x.uid)}">Delete</button></td></tr>`).join('')}</tbody></table>`; };
   if ($('gb')) $('gb').onchange = drawG; drawG();
 }
 $('p-boards').addEventListener('click', async e => {
@@ -166,12 +166,12 @@ function drawBland(msg) {
   $('blChSave').onclick = async () => { try { await RT.ref('bland/world/chapter').set(+$('blCh').value); await BL.load(); drawBland('Chapter saved.'); } catch (e) { fail(e); } };
   $('blRun').onclick = async () => { try { const r = await BL.runNightIfDue(false); await BL.load(); drawBland(r ? `Night run for ${Object.keys(r.states).length} players.` : 'Someone else ran it just now.'); } catch (e) { fail(e); } };
   $('blReset').onclick = async () => { if (!confirm('Reset Breadventure Land for everyone? Bosses, chapter, positions, fog and banked moves all start again. Coins and items already collected stay.')) return;
-    try { const upd = { world: BL.newWorld() }; Object.entries(BL.states).forEach(([u, st]) => { upd['state/' + u] = Object.assign(BL.newState((BL.pubs[u] || {}).hp || 15), { pending: st.pending || null }); });
+    try { const upd = { world: BL.newWorld() }; Object.entries(BL.states).forEach(([u, st]) => { upd['state/' + u] = Object.assign(BL.newState((BL.pubs[u] || {}).hp || 15), { pending: st.pending || null, rev: ((st && st.rev) || 0) + 1 }); });
       await RT.ref('bland').update(upd); await BL.load(); drawBland('The world has been reset.'); } catch (e) { fail(e); } };
   grantWire(el, fail);
   if ($('chDrop')) $('chDrop').onclick = async () => { try { const made = await BL.dropChests(1, $('chKind').value || undefined); await BL.load(); drawBland(made.length ? `Dropped a ${(BL.CHESTS[BL.world.chests[made[0]].t] || {}).name.toLowerCase()} at ${placeName(made[0])}.` : 'No free square for a chest.'); } catch (e) { fail(e); } };
   el.querySelectorAll('[data-chdel]').forEach(b => b.onclick = async () => { try { await RT.ref('bland/world/chests/' + b.dataset.chdel).remove(); await BL.load(); drawBland('Chest removed.'); } catch (e) { fail(e); } });
-  el.querySelectorAll('[data-bheal]').forEach(b => b.onclick = async () => { const u = b.dataset.bheal; try { await RT.ref('bland/state/' + u).update({ at: BL.HOME, health: (BL.pubs[u] || {}).hp || 15 }); await BL.load(); drawBland('Sent to the Cakelab with full Health.'); } catch (e) { fail(e); } });
+  el.querySelectorAll('[data-bheal]').forEach(b => b.onclick = async () => { const u = b.dataset.bheal, cur = BL.states[u] || {}; try { await RT.ref('bland/state/' + u).update({ at: BL.HOME, camp: null, health: (BL.pubs[u] || {}).hp || 15, rev: (cur.rev || 0) + 1 }); await BL.load(); drawBland('Sent to the Cakelab with full Health.'); } catch (e) { fail(e); } });
   el.querySelectorAll('[data-bdel]').forEach(b => b.onclick = async () => { const u = b.dataset.bdel; if (!confirm('Remove this player from Breadventure Land? They start again in the Cakelab next time they open the map.')) return;
     try { await RT.ref('bland/state/' + u).remove(); await RT.ref('bland/pub/' + u).remove(); await BL.load(); drawBland('Player removed.'); } catch (e) { fail(e); } });
 }

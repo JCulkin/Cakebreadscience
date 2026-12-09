@@ -91,6 +91,7 @@ function groups() {
 }
 
 function current(qid) {
+  if (String(qid).startsWith('fc:')) return '<div class="cur"><i>Flashcard report: front and back shown with each report below.</i></div>';
   const q = BYID[qid];
   if (!q) return '<p class="cur">(This question id is no longer in the bank.)</p>';
   if (q.dg) return '<div class="cur"><i>Diagram question (diagq.js): each student saw their own drawing, redrawn from its seed with each report.</i></div>';
@@ -110,7 +111,7 @@ function draw() {
     <div class="qb">${current(g.qid)}
       ${g.reps.filter(r => showDone || !r.resolved).map(r => `<div class="rep"><span class="why">${esc(r.reason)}</span>${r.comment ? ` – “${esc(r.comment)}”` : ''}
         <div class="meta">${new Date(r.t).toLocaleString()} · ${esc(r.mode || '')} · ${esc(r.name || 'not signed in')}${r.picked >= 0 && r.options ? ` · picked “${esc(r.options[r.picked])}”` : ''}${r.resolved ? ' · fixed' : ''}</div>
-        ${BYID[g.qid] && BYID[g.qid].dg && r.seed && typeof DQ !== 'undefined' ? `<div style="max-width:420px">${DQ.fig(DQ.make(g.qid, r.seed))}</div>` : ''}${BYID[g.qid] && BYID[g.qid].gen ? `<div class="shown">Saw: ${esc(r.shown)} [${(r.options || []).map((o, i) => (i === r.correct ? '✓' : '') + esc(o)).join(' | ')}]</div>` : ''}</div>`).join('')}
+        ${BYID[g.qid] && BYID[g.qid].dg && r.seed && typeof DQ !== 'undefined' ? `<div style="max-width:420px">${DQ.fig(DQ.make(g.qid, r.seed))}</div>` : ''}${r.shown && ((BYID[g.qid] && BYID[g.qid].gen) || !BYID[g.qid]) ? `<div class="shown">Saw: ${esc(strip(r.shown))} [${(r.options || []).map((o, i) => (i === r.correct ? '✓' : '') + esc(strip(o))).join(' | ')}]</div>` : ''}</div>`).join('')}
     </div></div>`).join('');
   out.querySelectorAll('[data-fix]').forEach(b => b.onclick = async () => {
     const qid = b.dataset.fix, upd = {};
@@ -124,8 +125,8 @@ function copyForClaude() {
   const text = 'Breadventure Land reported questions (please check each, fix what is wrong in questions.js without changing ids, and tell me what you changed):\n\n' +
     gs.map(g => {
       const q = BYID[g.qid];
-      const cur = q && !q.gen ? `Current: ${strip(q.q)} | Options: ${('tf' in q ? ['True', 'False'] : q.o).map(strip).join(' / ')} | Marked answer: ${'tf' in q ? (q.tf ? 'True' : 'False') : strip(q.o[0])}` : q ? 'Randomised calculation' : 'Not in bank';
-      return `${g.qid} (${g.open} report${g.open > 1 ? 's' : ''})\n  ${cur}\n` + g.reps.filter(r => !r.resolved).map(r => `  - ${r.reason}${r.comment ? ': "' + r.comment + '"' : ''}${q && q.gen ? ` [saw: ${r.shown} | ${(r.options || []).join(' / ')}${r.seed ? ` | ${q.dg ? 'diagram' : ''} seed ${r.seed}` : ''}]` : ''}`).join('\n');
+      const cur = q && !q.gen ? `Current: ${strip(q.q)} | Options: ${('tf' in q ? ['True', 'False'] : q.o).map(strip).join(' / ')} | Marked answer: ${'tf' in q ? (q.tf ? 'True' : 'False') : strip(q.o[0])}` : q ? 'Randomised calculation' : String(g.qid).startsWith('fc:') ? 'Flashcard' : 'Not in bank';
+      return `${g.qid} (${g.open} report${g.open > 1 ? 's' : ''})\n  ${cur}\n` + g.reps.filter(r => !r.resolved).map(r => `  - ${r.reason}${r.comment ? ': "' + r.comment + '"' : ''}${r.shown && ((q && q.gen) || !q) ? ` [saw: ${strip(r.shown)} | ${(r.options || []).map(strip).join(' / ')}${r.seed ? ` | ${q && q.dg ? 'diagram' : ''} seed ${r.seed}` : ''}]` : ''}`).join('\n');
     }).join('\n\n');
   navigator.clipboard.writeText(text).then(() => alert('Copied ' + gs.length + ' questions. Paste them into a chat.'), () => {
     $('out').insertAdjacentHTML('afterbegin', `<textarea>${esc(text)}</textarea>`);

@@ -1,0 +1,611 @@
+{
+  "topic": "physics/3b",
+  "source": "3b - Properties of waves (slides).pptx",
+  "total": 86,
+  "origTotal": 86,
+  "slideRange": "1-86",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 1,
+      "img": "/lessons/diff/pptx/physics-3b/slide-01.webp",
+      "title": "Unit 3",
+      "text": "Unit 3 Waves"
+    },
+    {
+      "num": 2,
+      "origNum": 2,
+      "img": "/lessons/diff/pptx/physics-3b/slide-02.webp",
+      "title": "PPTX Slide 2",
+      "text": ""
+    },
+    {
+      "num": 3,
+      "origNum": 3,
+      "img": "/lessons/diff/pptx/physics-3b/slide-03.webp",
+      "title": "PPTX Slide 3",
+      "text": ""
+    },
+    {
+      "num": 4,
+      "origNum": 4,
+      "img": "/lessons/diff/pptx/physics-3b/slide-04.webp",
+      "title": "Green slides – IGCSE knowledge",
+      "text": "Green slides – IGCSE knowledge Blue slides – examples and practice Red slides – beyond IGCSE, not required learning Supporting explanations to aid understanding Examinable information – related to the specification. Focus on these points"
+    },
+    {
+      "num": 5,
+      "origNum": 5,
+      "img": "/lessons/diff/pptx/physics-3b/slide-05.webp",
+      "title": "Topic 3b",
+      "text": "Topic 3b Properties of Waves"
+    },
+    {
+      "num": 6,
+      "origNum": 6,
+      "img": "/lessons/diff/pptx/physics-3b/slide-06.webp",
+      "title": "Topic 3b Contents – click to go to the lesson",
+      "text": "Topic 3b Contents – click to go to the lesson"
+    },
+    {
+      "num": 7,
+      "origNum": 7,
+      "img": "/lessons/diff/pptx/physics-3b/slide-07.webp",
+      "title": "Introduction",
+      "text": "Introduction Newton’s laws worked for simple situations just involving movement and collision of objects Energy concept extends our understanding to more complex situations involving gravity, heat etc. Waves concept extends us still further to movement within a continuous medium (made of many little objects), e.g. sound and light in air or water"
+    },
+    {
+      "num": 8,
+      "origNum": 8,
+      "img": "/lessons/diff/pptx/physics-3b/slide-08.webp",
+      "title": "3b.1 – Properties of waves",
+      "text": "3b.1 – Properties of waves"
+    },
+    {
+      "num": 9,
+      "origNum": 9,
+      "img": "/lessons/diff/pptx/physics-3b/slide-09.webp",
+      "title": "Longitudinal & transverse waves",
+      "text": "Longitudinal & transverse waves Longitudinal Particle motion is in the same direction as wave motion, e.g. sound and seismic P-waves Transverse Particle motion is perpendicular to direction of the wave, e.g. water waves, electromagnetic waves (light) and seismic S-waves"
+    },
+    {
+      "num": 10,
+      "origNum": 10,
+      "img": "/lessons/diff/pptx/physics-3b/slide-10.webp",
+      "title": "Waves transfer energy",
+      "text": "Waves transfer energy Particles in the medium pass on energy but themselves only: Vibrate in position Or move about in little loops “Waves do not transfer matter”"
+    },
+    {
+      "num": 11,
+      "origNum": 11,
+      "img": "/lessons/diff/pptx/physics-3b/slide-11.webp",
+      "title": "Sound waves",
+      "text": "Sound waves Sound is waves of pressure. It is caused by molecules vibrating and hitting each other, passing on vibrations Speakers literally push air molecules Usually in air (air molecules work best), but can pass through nearly anything"
+    },
+    {
+      "num": 12,
+      "origNum": 12,
+      "img": "/lessons/diff/pptx/physics-3b/slide-12.webp",
+      "title": "Sound waves",
+      "text": "Sound waves Video"
+    },
+    {
+      "num": 13,
+      "origNum": 13,
+      "img": "/lessons/diff/pptx/physics-3b/slide-13.webp",
+      "title": "Sound travels faster through denser things",
+      "text": "Sound travels faster through denser things"
+    },
+    {
+      "num": 14,
+      "origNum": 14,
+      "img": "/lessons/diff/pptx/physics-3b/slide-14.webp",
+      "title": "Waves",
+      "text": "Waves Frequency Number of waves that pass per second Easier to find how many pass in 10s, and divide by 10. Measured in Hertz (Hz) which just means ‘per second’ About 5 waves pass in 10s f = 5/10 = 0.5 Hz period = 2 seconds Period Time taken for one complete wave Time for a single point to go up, down and then back up to the starting point."
+    },
+    {
+      "num": 15,
+      "origNum": 15,
+      "img": "/lessons/diff/pptx/physics-3b/slide-15.webp",
+      "title": "Amplitude of a longitudinal wave",
+      "text": "Amplitude of a longitudinal wave The amplitude is the maximum displacement of particles in a wave from their resting positions Amplitude of a transverse wave is clear to see and measure Amplitude: How far does the red particle move from resting place BEYOND GCSE BEYOND GCSE Amplitude of a longitudinal wave is less clear, as the particle move in the same direction as the wave. Greater compression and rarefaction mean greater amplitude"
+    },
+    {
+      "num": 16,
+      "origNum": 16,
+      "img": "/lessons/diff/pptx/physics-3b/slide-16.webp",
+      "title": "Frequency and period",
+      "text": "Frequency and period E.g. if the period of a wave is 10s, what is it´s frequency? How many waves pass per second? What about a wave with a period of 0.5s? What is its frequency?"
+    },
+    {
+      "num": 17,
+      "origNum": 17,
+      "img": "/lessons/diff/pptx/physics-3b/slide-17.webp",
+      "title": "Waves",
+      "text": "Waves Wavefronts spread at the wave speed Top-down view"
+    },
+    {
+      "num": 18,
+      "origNum": 18,
+      "img": "/lessons/diff/pptx/physics-3b/slide-18.webp",
+      "title": "PPTX Slide 18",
+      "text": ""
+    },
+    {
+      "num": 19,
+      "origNum": 19,
+      "img": "/lessons/diff/pptx/physics-3b/slide-19.webp",
+      "title": "PPTX Slide 19",
+      "text": ""
+    },
+    {
+      "num": 20,
+      "origNum": 20,
+      "img": "/lessons/diff/pptx/physics-3b/slide-20.webp",
+      "title": "PPTX Slide 20",
+      "text": ""
+    },
+    {
+      "num": 21,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/physics-3b/slide-21.webp",
+      "title": "PPTX Slide 21",
+      "text": ""
+    },
+    {
+      "num": 22,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/physics-3b/slide-22.webp",
+      "title": "3b.2 Wavespeed",
+      "text": "3b.2 Wavespeed"
+    },
+    {
+      "num": 23,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/physics-3b/slide-23.webp",
+      "title": "Video",
+      "text": "Video"
+    },
+    {
+      "num": 24,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/physics-3b/slide-24.webp",
+      "title": "PPTX Slide 24",
+      "text": ""
+    },
+    {
+      "num": 25,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/physics-3b/slide-25.webp",
+      "title": "Wave speed",
+      "text": "Wave speed Can calculate speed using the regular formula for all object motion, s=d/t Also another way to calculate speed just for waves If in doubt, check units. Speed must be m/s"
+    },
+    {
+      "num": 26,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/physics-3b/slide-26.webp",
+      "title": "Wave speed",
+      "text": "Wave speed Two ways of saying the same thing, since Frequency measured in Hertz, which just means ‘per second’. Frequency is waves per second, period is time for single wave λ = 20m T = 25s V = 20/25 = 0.8m/s Also… f = 1/T = 0.04 Hz"
+    },
+    {
+      "num": 27,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/physics-3b/slide-27.webp",
+      "title": "Wave speed - example",
+      "text": "Wave speed - example"
+    },
+    {
+      "num": 28,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/physics-3b/slide-28.webp",
+      "title": "Wave speed – example 2",
+      "text": "Wave speed – example 2"
+    },
+    {
+      "num": 29,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/physics-3b/slide-29.webp",
+      "title": "What is the speed of a wave if the frequency is 20Hz and the wavelength is 0.25m 5m/s What",
+      "text": "What is the speed of a wave if the frequency is 20Hz and the wavelength is 0.25m 5m/s What is the speed of a wave if the frequency is 2Hz and the wavelength is 5cm 0.1m/s What is the speed of a wave if the frequency is 15Hz and the wavelength is 65mm 0.975m/s A wave moves with a speed 30m/s and has a frequency of 3Hz. Find the length of the wave. 10m What is the speed of a wave if the frequency is 2KHz and the wavelength is 30mm? 60m/s A wave has wavelength 2m and a speed 20m/s. Find the frequency of the wave. 10Hz Stretch: Q3 and Q4 in booklet"
+    },
+    {
+      "num": 30,
+      "origNum": 30,
+      "img": "/lessons/diff/pptx/physics-3b/slide-30.webp",
+      "title": "EXAM-style questions",
+      "text": "EXAM-style questions 1 2 3 (2 marks) (4 marks)"
+    },
+    {
+      "num": 31,
+      "origNum": 31,
+      "img": "/lessons/diff/pptx/physics-3b/slide-31.webp",
+      "title": "(2)",
+      "text": "(2) (2) (1 for answer, 1 for unit) (1 for answer, 1 for unit) 1 2 3"
+    },
+    {
+      "num": 32,
+      "origNum": 32,
+      "img": "/lessons/diff/pptx/physics-3b/slide-32.webp",
+      "title": "Video",
+      "text": "Video"
+    },
+    {
+      "num": 33,
+      "origNum": 33,
+      "img": "/lessons/diff/pptx/physics-3b/slide-33.webp",
+      "title": "Measuring the distance of lightning",
+      "text": "Measuring the distance of lightning Note lightning is usually blueish, not yellow as often imagined. We probably think this because most light we see is yellowish. Lightning has a lot more energy, making is bluer. You see lightning before you hear it (i.e. thunder). So count the seconds between seeing and hearing it. Sound travels at about 343m/s. Use the formula below, rearranged for time About 1km for every 3s. 6-Marker material"
+    },
+    {
+      "num": 34,
+      "origNum": 34,
+      "img": "/lessons/diff/pptx/physics-3b/slide-34.webp",
+      "title": "Measuring the speed of sound waves",
+      "text": "Measuring the speed of sound waves Person A fires gun Person B sees gunfire and starts timer. When they hear it they stop the timer. This works because light travels practically instantly 6-Marker material"
+    },
+    {
+      "num": 35,
+      "origNum": 35,
+      "img": "/lessons/diff/pptx/physics-3b/slide-35.webp",
+      "title": "PPTX Slide 35",
+      "text": ""
+    },
+    {
+      "num": 36,
+      "origNum": 36,
+      "img": "/lessons/diff/pptx/physics-3b/slide-36.webp",
+      "title": "Measuring the speed of water waves",
+      "text": "Measuring the speed of water waves Pick two fixed reference points, e.g. two buoys or the front and end of a ship Measure distance and time taken for wave to pass. 6-Marker material"
+    },
+    {
+      "num": 37,
+      "origNum": 37,
+      "img": "/lessons/diff/pptx/physics-3b/slide-37.webp",
+      "title": "General structure : 6-markers on practicals",
+      "text": "General structure : 6-markers on practicals You should write 6-8 bullet points, each a full sentence worth 1 mark. Measurements – Measure WHAT with a WHAT, e.g. distance with a ruler Formula – Mention any relevant formula, names of variables, and rearrange Method – How to actually do the experiment (lots of marks possible) Safety and improvements – Depends on experiment, though “repeat experiment and take an average” is very common."
+    },
+    {
+      "num": 38,
+      "origNum": 38,
+      "img": "/lessons/diff/pptx/physics-3b/slide-38.webp",
+      "title": "Explain how a ripple tank can be used to determine the wave speed of a water wave (6 marks",
+      "text": "Explain how a ripple tank can be used to determine the wave speed of a water wave (6 marks) Measure the wavelength with a ruler (1 MARK) Measure the time for waves to pass a point with a stopwatch (1 MARK) Calculate wave speed using the equation (1 MARK) Wave speed = frequency x wavelength OR Wave speed = distance / time Safety – clean up any spilled water (1 MARK) Repeating – Repeat the experiment with different frequencies for waves AND take an average (1 MARK) Accuracy – Use slow motion camera to time multiple waves, not just one (1 MARK) To find wavelength, take a picture of shadow of wave"
+    },
+    {
+      "num": 39,
+      "origNum": 39,
+      "img": "/lessons/diff/pptx/physics-3b/slide-39.webp",
+      "title": "S = d/t = 10 /16 = 0.625 m/s",
+      "text": "S = d/t = 10 /16 = 0.625 m/s Distance travelled S = d/t 2000m S = d/t = 2000/2.5 = 800 m/s t = d/s = 10,000 / 3000 = 3.3 s"
+    },
+    {
+      "num": 40,
+      "origNum": 40,
+      "img": "/lessons/diff/pptx/physics-3b/slide-40.webp",
+      "title": "λ = v/f = 1500/30 = 50m",
+      "text": "λ = v/f = 1500/30 = 50m d = s x t = 1500 x 300 = 450,000 m or 450km"
+    },
+    {
+      "num": 41,
+      "origNum": 41,
+      "img": "/lessons/diff/pptx/physics-3b/slide-41.webp",
+      "title": "Measure the time with a stopwatch Measure the distance with a tape measure Use the equatio",
+      "text": "Measure the time with a stopwatch Measure the distance with a tape measure Use the equation s=d/t to find the speed Repeat the experiment and take an average Pistol is fired far away from students Students start stopwatch when they see the flash, and stop when they hear the bang Light travels faster than sound it is seen before it is heard"
+    },
+    {
+      "num": 42,
+      "origNum": 42,
+      "img": "/lessons/diff/pptx/physics-3b/slide-42.webp",
+      "title": "Speed of sound practical",
+      "text": "Speed of sound practical Assuming light travels instantly… the delay between seeing and hearing the cymbal crash is the time taken for the sound wave to travel Individually: For each trial record the time taken Calculate the speed each time Calculate an average speed"
+    },
+    {
+      "num": 43,
+      "origNum": 43,
+      "img": "/lessons/diff/pptx/physics-3b/slide-43.webp",
+      "title": "Speed of sound practical - analysis",
+      "text": "Speed of sound practical - analysis Together Range: Accuracy : calculate our percentage error (true value: ____ m/s) Precision : how close are all our values to the mean? How big is our range? Types of error : random vs systematic. Do we have either?"
+    },
+    {
+      "num": 44,
+      "origNum": 44,
+      "img": "/lessons/diff/pptx/physics-3b/slide-44.webp",
+      "title": "PPTX Slide 44",
+      "text": ""
+    },
+    {
+      "num": 45,
+      "origNum": 45,
+      "img": "/lessons/diff/pptx/physics-3b/slide-45.webp",
+      "title": "3b.3 The Doppler effect",
+      "text": "3b.3 The Doppler effect Doppler effect video Redshift video"
+    },
+    {
+      "num": 46,
+      "origNum": 46,
+      "img": "/lessons/diff/pptx/physics-3b/slide-46.webp",
+      "title": "What do you notice? – Car beeping video",
+      "text": "What do you notice? – Car beeping video"
+    },
+    {
+      "num": 47,
+      "origNum": 47,
+      "img": "/lessons/diff/pptx/physics-3b/slide-47.webp",
+      "title": "PPTX Slide 47",
+      "text": ""
+    },
+    {
+      "num": 48,
+      "origNum": 48,
+      "img": "/lessons/diff/pptx/physics-3b/slide-48.webp",
+      "title": "Doppler effect",
+      "text": "Doppler effect When moving objects emit waves the wavelengths appear to get squashed or stretched to observers This is because as each wave is emitted, the source of the wave moves itself With sound, we can clearly hear this as cars move past us"
+    },
+    {
+      "num": 49,
+      "origNum": 49,
+      "img": "/lessons/diff/pptx/physics-3b/slide-49.webp",
+      "title": "Doppler effect",
+      "text": "Doppler effect Waves emitted from moving objects: Moving away: wavelength increases frequency/pitch decreases Moving toward: wavelength decreases frequency/pitch increases"
+    },
+    {
+      "num": 50,
+      "origNum": 50,
+      "img": "/lessons/diff/pptx/physics-3b/slide-50.webp",
+      "title": "DELIGHT",
+      "text": "DELIGHT"
+    },
+    {
+      "num": 51,
+      "origNum": 51,
+      "img": "/lessons/diff/pptx/physics-3b/slide-51.webp",
+      "title": "A car is beeping tis horn and driving past you. Complete the following paragraphs to expla",
+      "text": "A car is beeping tis horn and driving past you. Complete the following paragraphs to explain the sound: When the car is travelling toward me the sound has a _______ pitch. This is because the sound waves are bunched together. When the car is travelling away from me the sound has a _______ pitch. This is because the sound wave are spreading out. Draw a car and show the sound waves at the front and back of the car. The light from other galaxies in our universe appears red in colour. Explain what this means about the universe."
+    },
+    {
+      "num": 52,
+      "origNum": 52,
+      "img": "/lessons/diff/pptx/physics-3b/slide-52.webp",
+      "title": "Separate science only",
+      "text": "Separate science only Separate science only"
+    },
+    {
+      "num": 53,
+      "origNum": 53,
+      "img": "/lessons/diff/pptx/physics-3b/slide-53.webp",
+      "title": "Redshift",
+      "text": "Redshift Light is an electromagnetic wave, do the Doppler effect is observed with it as well When objects move very quickly away from us, they appear more red (longer wavelength) When objects move very quickly towards us, they appear more blue (shorter wavelength) Separate science only Separate science only"
+    },
+    {
+      "num": 54,
+      "origNum": 54,
+      "img": "/lessons/diff/pptx/physics-3b/slide-54.webp",
+      "title": "Example: red-shift & blue-shift in rotating galaxies",
+      "text": "Example: red-shift & blue-shift in rotating galaxies One part always moving away from us – gets red-shifted (slightly) One part always moving towards us – gets blue-shifted (slightly) Can tell from colours how fast it’s rotating Separate science only Separate science only"
+    },
+    {
+      "num": 55,
+      "origNum": 55,
+      "img": "/lessons/diff/pptx/physics-3b/slide-55.webp",
+      "title": "PPTX Slide 55",
+      "text": ""
+    },
+    {
+      "num": 56,
+      "origNum": 56,
+      "img": "/lessons/diff/pptx/physics-3b/slide-56.webp",
+      "title": "Andromeda & the end of our galaxy",
+      "text": "Andromeda & the end of our galaxy Andromeda is moving towards us Wavelength is decreasing ( blueshifted ) … milkomeda Separate science only Separate science only"
+    },
+    {
+      "num": 57,
+      "origNum": 57,
+      "img": "/lessons/diff/pptx/physics-3b/slide-57.webp",
+      "title": "The universe is expanding",
+      "text": "The universe is expanding Nearly all starlight appears red-shifted – all stars are moving away from us. From this we know the universe is expanding."
+    },
+    {
+      "num": 58,
+      "origNum": 58,
+      "img": "/lessons/diff/pptx/physics-3b/slide-58.webp",
+      "title": "PPTX Slide 58",
+      "text": ""
+    },
+    {
+      "num": 59,
+      "origNum": 59,
+      "img": "/lessons/diff/pptx/physics-3b/slide-59.webp",
+      "title": "Sketch and label every part",
+      "text": "Sketch and label every part Amplitude Wavelength Trough Crest/peak Direction of oscillation Direction of energy transfer"
+    },
+    {
+      "num": 60,
+      "origNum": 60,
+      "img": "/lessons/diff/pptx/physics-3b/slide-60.webp",
+      "title": "For each graph, what is the: Amplitude Wavelength",
+      "text": "For each graph, what is the: Amplitude Wavelength LEARNING PIT STOP....... 1. 4. 3. 2."
+    },
+    {
+      "num": 61,
+      "origNum": 61,
+      "img": "/lessons/diff/pptx/physics-3b/slide-61.webp",
+      "title": "LEARNING PIT STOP.......",
+      "text": "LEARNING PIT STOP....... What is the wavelength of this wave ? (2 marks) What is the amplitude of this wave ? (2 marks) The speed of the wave is 40 cm/s. What is the frequency of the wave ? (4 marks)"
+    },
+    {
+      "num": 62,
+      "origNum": 62,
+      "img": "/lessons/diff/pptx/physics-3b/slide-62.webp",
+      "title": "PPTX Slide 62",
+      "text": ""
+    },
+    {
+      "num": 63,
+      "origNum": 63,
+      "img": "/lessons/diff/pptx/physics-3b/slide-63.webp",
+      "title": "Units: 1m = ____mm 1m = ____cm 1km = ____m 1KHz = ____Hz",
+      "text": "Units: 1m = ____mm 1m = ____cm 1km = ____m 1KHz = ____Hz"
+    },
+    {
+      "num": 64,
+      "origNum": 64,
+      "img": "/lessons/diff/pptx/physics-3b/slide-64.webp",
+      "title": "3b.4 Refraction",
+      "text": "3b.4 Refraction"
+    },
+    {
+      "num": 65,
+      "origNum": 65,
+      "img": "/lessons/diff/pptx/physics-3b/slide-65.webp",
+      "title": "Refraction",
+      "text": "Refraction"
+    },
+    {
+      "num": 66,
+      "origNum": 66,
+      "img": "/lessons/diff/pptx/physics-3b/slide-66.webp",
+      "title": "Refraction",
+      "text": "Refraction"
+    },
+    {
+      "num": 67,
+      "origNum": 67,
+      "img": "/lessons/diff/pptx/physics-3b/slide-67.webp",
+      "title": "Refraction",
+      "text": "Refraction"
+    },
+    {
+      "num": 68,
+      "origNum": 68,
+      "img": "/lessons/diff/pptx/physics-3b/slide-68.webp",
+      "title": "Refraction",
+      "text": "Refraction Waves change speed when they are transmitted to a material with a different optical density Entering denser medium: slows and bends toward normal line Entering less dense medium: speeds up and bends away from normal line"
+    },
+    {
+      "num": 69,
+      "origNum": 69,
+      "img": "/lessons/diff/pptx/physics-3b/slide-69.webp",
+      "title": "Refraction",
+      "text": "Refraction Car in sandpit analogy It’s hard to move in the sandpit The first wheel to enter moves slowly whilst the other wheel moves unchanged. The car will change direction as it enters the car pit."
+    },
+    {
+      "num": 70,
+      "origNum": 70,
+      "img": "/lessons/diff/pptx/physics-3b/slide-70.webp",
+      "title": "Up, up and away !",
+      "text": "Up, up and away ! To help remember: Superman goes FAST er – speeds up, up… …and AWAY from the normal"
+    },
+    {
+      "num": 71,
+      "origNum": 71,
+      "img": "/lessons/diff/pptx/physics-3b/slide-71.webp",
+      "title": "Refraction - example",
+      "text": "Refraction - example Where should the fisherman aim if they see a fish? Further or closer?"
+    },
+    {
+      "num": 72,
+      "origNum": 72,
+      "img": "/lessons/diff/pptx/physics-3b/slide-72.webp",
+      "title": "Refraction - practice",
+      "text": "Slower Sketch 3 ray diagrams Show light travelling from one medium to another. Choose different pairs of mediums from the table, and choose different angles. Show how the light changes direction. Refraction - practice"
+    },
+    {
+      "num": 73,
+      "origNum": 73,
+      "img": "/lessons/diff/pptx/physics-3b/slide-73.webp",
+      "title": "Refraction angle depends on wavelength",
+      "text": "Refraction angle depends on wavelength Shorter wavelength / higher frequency: Refracted more strongly, wave speed slowed more, bent more This light to split up, causing rainbows! 1642-1727"
+    },
+    {
+      "num": 74,
+      "origNum": 74,
+      "img": "/lessons/diff/pptx/physics-3b/slide-74.webp",
+      "title": "Refraction angle depends on wavelength",
+      "text": "Refraction angle depends on wavelength Old thought: colours are altered forms of the true pure white light; passing through materials like prisms degrades light Newton proved this wrong using two prisms: separation can be undone; and pure colours aren’t affected by further prisms. He chose there to be 7 pure colours, due to mystical leanings about that number linked to music and harmony in the universe 1642-1727"
+    },
+    {
+      "num": 75,
+      "origNum": 75,
+      "img": "/lessons/diff/pptx/physics-3b/slide-75.webp",
+      "title": "Rainbows are due to refraction (and reflection)",
+      "text": "1596-1650 Rainbows are due to refraction (and reflection) Simulation"
+    },
+    {
+      "num": 76,
+      "origNum": 76,
+      "img": "/lessons/diff/pptx/physics-3b/slide-76.webp",
+      "title": "Refraction - practice",
+      "text": "Refraction - practice"
+    },
+    {
+      "num": 77,
+      "origNum": 77,
+      "img": "/lessons/diff/pptx/physics-3b/slide-77.webp",
+      "title": "It continues moving in a straight line but slows down",
+      "text": "It continues moving in a straight line but slows down It slows down and changes angle. It bends TOWARDS the normal line."
+    },
+    {
+      "num": 78,
+      "origNum": 78,
+      "img": "/lessons/diff/pptx/physics-3b/slide-78.webp",
+      "title": "Refraction – change in speed means change in wavelength",
+      "text": "Refraction – change in speed means change in wavelength The frequency stays constant Otherwise the rate of waves entering and leaving an interface would be different"
+    },
+    {
+      "num": 79,
+      "origNum": 79,
+      "img": "/lessons/diff/pptx/physics-3b/slide-79.webp",
+      "title": "Medium 1 : e.g. air",
+      "text": "Medium 1 : e.g. air Medium 2 : optically denser e.g. glass"
+    },
+    {
+      "num": 80,
+      "origNum": 80,
+      "img": "/lessons/diff/pptx/physics-3b/slide-80.webp",
+      "title": "Refraction - practice",
+      "text": "Refraction - practice"
+    },
+    {
+      "num": 81,
+      "origNum": 81,
+      "img": "/lessons/diff/pptx/physics-3b/slide-81.webp",
+      "title": "PPTX Slide 81",
+      "text": ""
+    },
+    {
+      "num": 82,
+      "origNum": 82,
+      "img": "/lessons/diff/pptx/physics-3b/slide-82.webp",
+      "title": "Refraction - mirages",
+      "text": "Refraction - mirages Hotter air is less dense, so light travels slightly faster through it This causes light from the sky to refract on hot air over road surfaces causing an ‘inferior image’ mirage"
+    },
+    {
+      "num": 83,
+      "origNum": 83,
+      "img": "/lessons/diff/pptx/physics-3b/slide-83.webp",
+      "title": "Refraction - mirages",
+      "text": "At sea sometimes air it hotter further from water, causing the opposite effect Refraction - mirages"
+    },
+    {
+      "num": 84,
+      "origNum": 84,
+      "img": "/lessons/diff/pptx/physics-3b/slide-84.webp",
+      "title": "Refraction - mirages",
+      "text": "Refraction - mirages If there is a thin band of cool air, light can be continuously refracted back into it Can travel very far Can become very distorted in size and shape Sailors would say objects were looming. Fata Morgana, Flying Dutchman, phantom islands, etc."
+    },
+    {
+      "num": 85,
+      "origNum": 85,
+      "img": "/lessons/diff/pptx/physics-3b/slide-85.webp",
+      "title": "PPTX Slide 85",
+      "text": ""
+    },
+    {
+      "num": 86,
+      "origNum": 86,
+      "img": "/lessons/diff/pptx/physics-3b/slide-86.webp",
+      "title": "Refraction practical",
+      "text": "Refraction practical Direct the ray box at the plastic block at an angle to boundary Draw 2 crosses on the incident ray and the ray coming out of the block Remove the block and draw straight lines through the crosses to the boundaries. Draw a line connecting the lines inside the block Add a no rmal line on the incident boundary and use a protractor to find the incident and refraction angles. Label everything! Repeat three times for different angles."
+    }
+  ]
+}

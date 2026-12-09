@@ -1,0 +1,1241 @@
+/* Breadventure Land — Act 2+ Expanded Continent Engine & World Data (Phase 1)
+   Loaded alongside bland.js with ZERO changes to live Act 1 / Chapter 2 (Cakeland Island 0..19, 0..25).
+   100% Edexcel IGCSE Double Award (4SD0). Zero-admin deterministic Weekly Noticeboard, Daily Weather & Roaming NPCs. */
+const BL_EXP = (() => {
+  const CCOLS = 60, CROWS = 38, HR = 20, HW3 = Math.sqrt(3) * HR;
+  const VB_W = 2140, VB_H = 1200;
+  const hPos = (c, r) => [HW3 * (c + 0.5 * (r & 1)) + 34, HR * 1.5 * r + 32];
+  const hCorner = (x, y, i, rr = HR) => { const a = Math.PI / 180 * (60 * i - 30); return [x + rr * Math.cos(a), y + rr * Math.sin(a)]; };
+  const hPts = (x, y, rr = HR) => [0, 1, 2, 3, 4, 5].map(i => hCorner(x, y, i, rr).map(v => v.toFixed(1)).join(',')).join(' ');
+  const hash = (a, b, s = 0) => { let h = (a * 374761393 + b * 668265263 + s * 2246822519) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const strHash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+  const shadeHex = (hex, amt) => {
+    const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v + amt * 255)));
+    return '#' + [f(n >> 16), f((n >> 8) & 255), f(n & 255)].map(v => v.toString(16).padStart(2, '0')).join('');
+  };
+
+  /* ==================== ZERO-ADMIN DETERMINISTIC WORLD SYSTEMS ==================== */
+  function todayKey(d) {
+    if (!d && window.CBSNet && CBSNet.today) return CBSNet.today();
+    const dt = d ? new Date(d) : new Date();
+    return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+  }
+  function weekKey(d) {
+    const k = d ? todayKey(d) : todayKey();
+    const dt = new Date(k + 'T12:00:00Z');
+    const jan1 = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+    const wk = Math.ceil((((dt - jan1) / 86400000) + jan1.getUTCDay() + 1) / 7);
+    return dt.getUTCFullYear() + '-W' + String(wk).padStart(2, '0');
+  }
+
+  const WEATHER_MODES = [
+    { id: 'rain', icon: '🌧️', name: 'Rainy Front', effect: 'Copper Sulphate Shallows turn electric blue (Pentahydrate at full strength!); Pond Dippers gain +1 forage.' },
+    { id: 'sun', icon: '☀️', name: 'Bright Sun', effect: 'Shallows dry into weak white anhydrous powder! Stomata Bucket Hat & Old Mini Greenhouse buffs active.' },
+    { id: 'still', icon: '🌫️', name: 'Still Air', effect: 'Echo Canyons reverberate louder (+15% Waves XP); Lab City diffusion & scent quests shift slower.' }
+  ];
+  function dailyWeather(dateStr) {
+    const k = dateStr || todayKey();
+    const idx = Math.floor(strHash('wx:' + k) * WEATHER_MODES.length);
+    return Object.assign({ day: k }, WEATHER_MODES[idx]);
+  }
+
+  /* Deterministic Weekly Noticeboard — pre-written pool, zero teacher maintenance! */
+  const NOTICE_POOL = [
+    { id: 'NB-01', sci: 'bio', title: 'Floating Apples in the Shallows', desc: 'Three apples drifted south out of the Upside-Down Orchard. Fish them out before they turn blue.', reward: '+35 coins · Compost Rep' },
+    { id: 'NB-02', sci: 'chem', title: 'Dry CuSO₄ Delivery', desc: 'Collect anhydrous white powder from the Shallows and reach Lab City before it rains.', reward: '+40 coins · Periodic Rep' },
+    { id: 'NB-03', sci: 'phys', title: 'Clockfields Pendulum Drift', desc: 'Tock says the east windmill is running 0.4 s slow. Recalibrate its length.', reward: '+35 coins · Newtonian Rep' },
+    { id: 'NB-04', sci: 'bio', title: 'Turgid Turnip Emergency', desc: 'Salty spray wilted 3 turnip crates in Osmosis Fjord. Soak them in pure water.', reward: '+35 coins · +1 Brew' },
+    { id: 'NB-05', sci: 'chem', title: 'Fizzing Puddle Patrol', desc: 'Sweep 2 stray lithium pebbles off the Alkali Flats boardwalk before high tide.', reward: '+40 coins · Periodic Rep' },
+    { id: 'NB-06', sci: 'phys', title: 'Echo Canyon Noise Complaint', desc: 'A rogue echo is correcting hikers\' units. Damp 2 canyon reflectors.', reward: '+35 coins · Newtonian Rep' },
+    { id: 'NB-07', sci: 'bio', title: 'Over-Watered Fern Mop-Up', desc: 'Clear 2 soggy ferns flooding the Old Mini Greenhouse footpath.', reward: '+35 coins · Compost Rep' },
+    { id: 'NB-08', sci: 'chem', title: 'Distilla\'s Boiling-Point Rush', desc: 'Deliver 2 flasks of fractional espresso from Shallows Café to Lab City warm.', reward: '+45 coins · +2 Mana Brew' },
+    { id: 'NB-09', sci: 'phys', title: 'Bernie\'s Missing Spanner', desc: 'Magnetically unstick Scrap-Magnet Bernie\'s favourite spanner from the Lodestone Quarry.', reward: '+40 coins · Newtonian Rep' },
+    { id: 'NB-10', sci: 'bio', title: 'Equilibrium Valley Spring Sample', desc: 'Bring a crystal-clear vial from the Equilibrium Valley waterfall to Granny Mycelia.', reward: '+35 coins · Full Heal' },
+    { id: 'NB-11', sci: 'chem', title: 'Lab City Welcome Mat Spill', desc: 'Neutralise an acid drip outside Captains Till & Bell\'s Mall without overshooting pH 7.', reward: '+35 coins · Mall Discount' },
+    { id: 'NB-12', sci: 'phys', title: 'Margin Inspection Dodging', desc: 'Deliver 3 un-highlighted revision sheets past a Margin Gremlin in The Syllabus.', reward: '+50 coins · +1 Charm' }
+  ];
+  function weeklyBounties(dateStr) {
+    const wk = weekKey(dateStr);
+    const pool = NOTICE_POOL.slice();
+    const out = [];
+    for (let i = 0; i < 3 && pool.length; i++) {
+      const idx = Math.floor(strHash(wk + ':' + i) * pool.length);
+      out.push(pool.splice(idx, 1)[0]);
+    }
+    return { week: wk, items: out };
+  }
+
+  /* Deterministic Roaming NPCs — patrol real hex routes every day! */
+  const ROAMERS = [
+    { id: 'kevin', name: 'Kevin the Last Electron', role: 'Roaming · Static Hills ↔ Lab City', route: [[36,10],[34,11],[31,14],[33,13],[38,10],[40,11]], desc: 'Zips daily between Static Hills & Lab City looking for a welcoming outer shell (insists he is NOT one of those unruly Rogue Electrons back on Cakeland Island!).' },
+    { id: 'examiner', name: 'The Lost Examiner', role: 'Roaming · Sublimation Crags', route: [[17,9],[18,9],[25,9],[27,9],[26,10],[25,10]], desc: 'Took a wrong turn at Obsidian Pass 3 years ago and refuses to ask for directions because "maps weren\'t on the specification."' }
+  ];
+  function roamingPos(id, dateStr) {
+    const r = ROAMERS.find(x => x.id === id);
+    if (!r) return null;
+    const k = dateStr || todayKey();
+    const idx = Math.floor(strHash('roam:' + id + ':' + k) * r.route.length);
+    const [c, row] = r.route[idx];
+    return { c, r: row, npc: r };
+  }
+
+  /* ==================== 60×38 HAND-PAINTED CONTINENT (WITH REAL 1:1 LIVE CAKELAND EMBEDDED!) ==================== */
+  const HEART_C0 = 20, HEART_R0 = 24; // Even row offset preserves exact odd-r hex parity of BL.ROWS_TXT (20x13)!
+  const EXP_ROWS_TXT = [
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~', // 00
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~', // 01
+    '~~~~~~~~~~~~~~~~~~~~~~~^yYYYyYYy^~~~~~~~~~~~~~~~~~~~~~~~~~~~', // 02  The Syllabus
+    '~~~~~~~~~~~~~~~~~~~~~^yYYYYYYYYYYy^~~~~~~~~~~~~~~~~~~~~~~~~~', // 03
+    '~~~~~~~~~~~~~~~~~~~~^YYYYyYYYYyYYYY^~~~~~~~~~~~~~~~~~~~~~~~~', // 04
+    '~~~~~~~~~~~~~~~~~~~~^yYYYYYYYYYYYYy^~~~~~~~~~~~~~~~~~~~~~~~~', // 05
+    '~~~~~~~~~~~~~~^~~^^~^nYYYyyYYyyYYYn^~~~^^~~~~~~~~~~~~~~~~~~~', // 06
+    '~~~~~~~~~~~~^II^^II^^^nnn^^^^Y^nnn^^^ssSSs^~~~~~~~~~~~~~~~~~', // 07  G8=(29,7)
+    '~~~~~~~~~~~^IIiIIiII^nVVVIIiIi^nnssSSssSOo~~~~~~~~~~~~~~~~~~', // 08  obsidian=(25,8)
+    '~~~~~~~~~^^IIiIIiIVV=VVVViiiIIinssSSSsSSsOOOo~~~~~~~~~~~~~~~', // 09  Glacial River
+    '~~~~~~~^JJJ^IIiIVVVV=VVVVViiIIIisSSSSsSOoOOoOo~~~~~~~~~~~~~~', // 10
+    '~~~~~^JJjJJJ^iIVVVVVWWVVVVViiIillsSSssOOOoOOoOo~~~~~~~~~~~~~', // 11  Equilibrium Tarn
+    '~~~~JJjJJJjjJ^VVVVVVv=VVVVvllllsSSnn^nOOoOoOO^~~~~~~~~~~~~~~', // 12  Equilibrium Valley
+    '~~~JJJJjJJJJJFFVVVVVvBVVVvllllllssnn^^n^noOo^^n^^MMmMM~~~~~~', // 13  Valley Bridge + NE Pass
+    '~~JJjJJJjjJJJFFfVVVV=vVllLLLLLllllKKkKKkKKkKKKn^MMmMMmMM~~~~', // 14  Lab City + Clockfields
+    '~~JJJJJJJjJJJFFfFFff=llLLLLLLLLlllKKKWKKkKKkKKkK^nMmMMmMM~M~', // 15  Pendulum Pond + Magnetic Sea-Stack (58,15)
+    '~~~JJjJJJJjjJJFfFFff=lLLLLLLLLLLlllKKkKKkKKkKKkKMMMmMMmMM~~~', // 16  G3=(13,16), G6=(48,16)
+    '~~~~jWjJJjJJJFFFfFF=llLLLLLLLLLLlllKKkKKkKKkKKKn^MmMMmMMm~~~', // 17  Jungle Lagoon (5,17)
+    '~~~~JJjJJJjjJFFfFFfBlllLLLLLLLLlllKKKkKKkKKkKKkK^nMMmMMm~~~~', // 18  Glacial Bridge (19,18)
+    '~~~~~JJJJjJJJFFffFF=llllLLLLLLllllKKKkKKkKKkKKKn^MmMMmM~~~~~', // 19
+    '~~~~~~JJJjJJJFFfbFFf=llllLLLLllllKKkKKkKKkKKkKKnn^^n~~~~~~~~', // 20  Eastern sea inlet
+    '~~~~~~~JJjJJJFFfFbFf=llllWWWBWWWllluUUuUUuUUuUUu^ppPPpP~~~~~', // 21  Lab City Pier (28,21) & Great Inland Lake
+    '~~~~~~~~~^JJFFffFFFf=WWWWWWWWWWWWWWUUuUUuUUuUUun^pPPppPPp~~~', // 22
+    '~~~~~~~~~~===B====B=WWWWWWWWWWWWWWWUUuUUuUUuUUuU^nPPppPPp~~~', // 23  Moss-Brook: G4 Sluice=(13,23), Main Hwy=(18,23)
+    '~~~~~~~~~~ttTTTTnnFWWWWWWWWWWWWWWWWWWWWWWUUuUUuUpPPppPPpp~P~', // 24  Cliff headland divides Fjord from Ring-1; G7=(48,24)
+    '~~~~~~~~~tTTTTTtnFWWWWWWWWWWWWWWWWWWWWWWWUUuUUuU^nPPppPPp~~~', // 25
+    '~~~~~~~~tTTTttTC~FWWWWWWWWWWWWWWWWWWWWWWWuUUuUUun^ppPPppPP~~', // 26  Fjord Cliff Alcove (15,26)
+    '~~~~~~~tTTt~~~~~~FWWWWWWWWWWWWWWWWWWWWWWWdDDdDuU^CEeCCnn~~~~', // 27  Osmosis Fjord inlet
+    '~~~~~~tTT~~~~~~~~FBBBWWWWWWWWWWWWWWWWWWWWDDdDDdDCeEEeEEeE~~~', // 28  Broken Bridge (18..20,28)
+    '~~~~TBtTTt~~~~~~~WWWWWWWWWWWWWWWWWWWWWWWWdDDdAaACeEEeEEeE~~~', // 29  Mendel's Atoll (4,29) + Jetty (5,29)!
+    '~~~~~tTTTTt~~~~~~WWWWWWWWWWWWWWWWWWWWWWWWDDdAAaAAeEEeEEeE~~~', // 30  G5=(44,30), Pneumatic=(48,30)
+    '~~~~tTTTTTTt~~~~~WWWWWWWWWWWWWWWWWWWWWGGGDDAAaAAaeEEeEEeE~~~', // 31  Ancient Gate (38..40,31)
+    '~~~~tTTtTTTt~~~~~WWWWWWWWWWWWWWWWWWWWWWWWdDAAaAAaAeEEeEEe~~~', // 32
+    '~~~~~ttTTTt~~~~~~~WWWWWWWWWWWWWWWWWWWWWWWDDAAaAAaAeEEeEE~~~~', // 33
+    '~~~~~~~tt~~~~~~~~~~WWWWWWWWWWWWWWWWWWWWWW~~AAaAAa~eEEeE~~~~~', // 34  Alkali Salt-Bay
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aAa~~~~~~~~~~~~~', // 35
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~', // 36
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~'  // 37
+  ];
+  const CHAR_TO_BIOME = {
+    '~': 'sea', 'W': 'lake', '=': 'river', 'B': 'bridge', 'G': 'gate_path',
+    '^': 'mtn', 'n': 'mtn', 'C': 'cliff', 'b': 'bog',
+    'Y': 'crammer', 'y': 'crammer',
+    'I': 'sublimation', 'i': 'sublimation',
+    'V': 'valley', 'v': 'valley',
+    'L': 'labcity', 'l': 'labcity',
+    'F': 'fungal', 'f': 'fungal',
+    'J': 'jungle', 'j': 'jungle',
+    'T': 'osmosis', 't': 'osmosis',
+    'S': 'static', 's': 'static',
+    'O': 'orchard', 'o': 'orchard',
+    'K': 'clock', 'k': 'clock',
+    'M': 'magnetic', 'm': 'magnetic',
+    'U': 'shallows', 'u': 'shallows',
+    'P': 'prism', 'p': 'prism',
+    'D': 'oil', 'd': 'oil',
+    'A': 'reef', 'a': 'reef',
+    'E': 'echo', 'e': 'echo'
+  };
+  function heartTileAt(c, r) {
+    const lc = c - HEART_C0, lr = r - HEART_R0;
+    if (lc < 0 || lc >= 20 || lr < 0 || lr >= 13) return null;
+    if (typeof BL !== 'undefined' && BL.ROWS_TXT && BL.ROWS_TXT[lr]) return BL.ROWS_TXT[lr][lc] || '~';
+    return null;
+  }
+  function subTileAt(c, r) {
+    if (r < 0 || r >= CROWS || c < 0 || c >= CCOLS) return '~';
+    return (EXP_ROWS_TXT[r] && EXP_ROWS_TXT[r][c]) || '~';
+  }
+  function biomeAt(c, r) {
+    if (r < 0 || r >= CROWS || c < 0 || c >= CCOLS) return 'sea';
+    if (c >= HEART_C0 && c < HEART_C0 + 20 && r >= HEART_R0 && r < HEART_R0 + 13) {
+      if (r === 28 && c === 20) return 'bridge';
+      if (r === 31 && (c === 38 || c === 39)) return 'gate_path';
+      const ch = heartTileAt(c, r);
+      if (ch && ch !== '~') {
+        if (ch === 'B') return 'bridge';
+        if (ch === 'o' || ch === '=') return 'river';
+        return 'heart';
+      }
+      return r >= 35 ? 'sea' : 'lake';
+    }
+    return CHAR_TO_BIOME[subTileAt(c, r)] || 'sea';
+  }
+
+  /* ==================== ZONES, PACING GATES & UNDERWORLD LOOPBACKS ==================== */
+  const ZONES = [
+    { id: 'heart', ring: 0, name: 'Cakeland Island (Live Act 1–2)', c: 27, r: 28, lc: 29, lr: 34.4, desc: 'Your real 1:1 20×13 live Cakeland Island inside the Great Inland Lake — connects post-Crumbmaw via (0,4) Broken Bridge & (18,7) Ancient Gate.' },
+    { id: 'labcity', ring: 1, name: 'Lab City (Town Hub)', c: 29, r: 17, lc: 29, lr: 15, desc: 'Breadventure Mall (Till & Bell), 4 Chapter Houses, Lost & Found, Weekly Noticeboard & the Cobblestone Leak bubbling up from the late-game Buried First Lab.' },
+    { id: 'valley', ring: 1, name: 'The Equilibrium Valley', c: 22, r: 12, lc: 22, lr: 9.6, desc: 'Hidden Rivendell-style waterfall sanctuary where the Glacial River meets mossy foothills — bioluminescent bridges, First-Lab waterwheel & full-heal spring!' },
+    { id: 'fungal', ring: 1, name: 'Deep Fungal Woods', c: 17, r: 17, lc: 16, lr: 21, desc: 'Compost Guildhall (Granny Mycelia & Bramble), Dormant Seed Vault, The Misplaced Mitochondrion & Moss-Brook.' },
+    { id: 'shallows', ring: 1, name: 'Copper Sulphate Shallows', c: 41, r: 24, lc: 43, lr: 22.8, desc: 'Periodic League Hall (Baron Von Beaker, Chroma, Salty Pete), Distilla\'s Fractional Café & The Pentahydrate (blue in rain, white when dry!).' },
+    { id: 'clock', ring: 1, name: 'Clockwork Clockfields', c: 42, r: 17, lc: 41, lr: 19.4, desc: 'Pendulum Windmill, Tock\'s Steed Tuning Bench, Grand Clocktower & The Late Mayor.' },
+    { id: 'jungle', ring: 2, name: 'The Old Mini Greenhouse', c: 8, r: 16, lc: 7, lr: 18, desc: '300-foot feral jungle cape still stubbornly called "The Old Mini Greenhouse" — Dr. Moss, Shattered Terracotta Ruins & The Sunken Stoma.' },
+    { id: 'osmosis', ring: 2, name: 'The Osmosis Fjord', c: 9, r: 31, lc: 7, lr: 33, desc: 'Deep coastal fjord — Semi-Permeable Lighthouse (Tide-Watcher Sal), Brine Barrel micro-shop, Wilted Celery, Plasmolysed Raisin & Sir Fluffington IV.' },
+    { id: 'reef', ring: 2, name: 'The Alkali Flats', c: 45, r: 32, lc: 46, lr: 34.2, desc: 'Southern crescent Salt-Bay — Fizzing Lithium Pebbles, Tarnished Copper Pennies & The Halide Bullies (Chlorine & Bromine).' },
+    { id: 'static', ring: 2, name: 'Static Hills & Upside-Down Orchard', mapLabel: 'STATIC HILLS & ORCHARD', c: 37, r: 10, lc: 40, lr: 8.2, desc: 'Patrolled by ROAMING Kevin the Last Electron! Voltage Spire, Fallen Apple Crater & Floating Picnic.' },
+    { id: 'sublimation', ring: 2, name: 'The Sublimation Crags', c: 16, r: 9, lc: 15, lr: 7.4, desc: 'Dry-ice ridges north of Equilibrium Valley — Overdue Library Annex, Book-Drop & ROAMING Lost Examiner.' },
+    { id: 'oil', ring: 2, name: 'The Cracking Oil-Fields', c: 42, r: 28, lc: 42, lr: 29.8, desc: 'Ancient buried-plankton hydrocarbon basins linking Bio & Chem (C4b) — Fractional Sloth & Distilla\'s Fractional Café.' },
+    { id: 'magnetic', ring: 3, name: 'The Magnetic Badlands', c: 53, r: 16, lc: 53, lr: 19, desc: 'Eastern headland — Lodestone Quarry (Scrap-Magnet Bernie), Sir Friction & The North-Pole Monolith.' },
+    { id: 'prism', ring: 3, name: 'Prism Peaks', c: 53, r: 24, lc: 53, lr: 26, desc: 'Newtonians\' Rainbow Hall (Sir Isaac Pip & Mira), Stellar Observatory & Perpetual-Motion Golem.' },
+    { id: 'echo', ring: 3, name: 'The Echo Canyons', c: 52, r: 31, lc: 52, lr: 33.2, desc: 'Whispering Amphitheatre (Hark the Unheard), Echo-Chamber Bat, Longitudinal Worm, Pedantic Echo & The Infinite Reverb.' },
+    { id: 'crammer', ring: 3, name: 'The Syllabus', c: 29, r: 4, lc: 29, lr: 2, desc: 'Cliff-ringed northern plateau — Beige Exam Hall (Lord Rote & Proctor Margin), Resit Shed, Margin Gremlins & The 90-Minute Invigilator.' }
+  ];
+
+  const WATER_LABELS = [
+    { name: 'THE REVISION SEA', c: 4.5, r: 6.5, sz: 15 },
+    { name: 'THE REVISION SEA', c: 53, r: 6.5, sz: 15 },
+    { name: 'GREAT INLAND LAKE', c: 29, r: 22.8, sz: 12 },
+    { name: 'OSMOSIS FJORD', c: 13.5, r: 28.5, sz: 11.5 },
+    { name: 'ALKALI SALT-BAY', c: 39.5, r: 35.8, sz: 11.5 }
+  ];
+
+  const GATES = [
+    { id: 'G1W', c: 20, r: 28, type: 'hard', name: 'Exit (0,4): The Broken Bridge', req: 'Beat Crumbmaw / Free Professor Cake (Chapter 3)', desc: 'Professor Cake repairs the western bridge across the Great Inland Lake straight to Lab City.' },
+    { id: 'G1E', c: 39, r: 31, type: 'hard', name: 'Exit (18,7): The Ancient Gate', req: 'Complete Chapter 2 Bosses', desc: 'Humming blue gate opening onto the eastern shore near Copper Sulphate Shallows & Oil-Fields.' },
+    { id: 'G3', c: 13, r: 16, type: 'hard', name: 'Dense Bramble Wall', req: 'Compost Rank 2 Shears OR Overclocked Lawnmower steed', desc: 'Blocks The Old Mini Greenhouse until you can trim the feral undergrowth.' },
+    { id: 'G4', c: 13, r: 23, type: 'hard', name: 'Brackish Sluice Gate', req: 'Beat The Misplaced Mitochondrion OR Sal\'s Osmosis Key', desc: 'Controls the tidal sluice bridge down into Osmosis Fjord.' },
+    { id: 'G5', c: 44, r: 30, type: 'soft', name: 'Fizzing Alkali Mist (Soft Gate)', req: 'Periodic Rank 2 Gear OR clear Great Neutralisation Spill (or brave hazard HP drain!)', desc: 'Pokémon-style soft barrier — daring players can chug brews and dash in early.' },
+    { id: 'G6', c: 48, r: 16, type: 'hard', name: 'Granite Ridge Rockfall', req: 'Sentient Pogo Stick (F = kx leap) OR clear Fault-Line Passage dungeon', desc: 'Blocks the eastern Magnetic Badlands headland.' },
+    { id: 'G7', c: 48, r: 24, type: 'hard', name: 'Broken Prism Switchbacks', req: 'Newtonians Rank 2 Tool OR 2 Stolen Units recovered', desc: 'Blocks the climb up to Prism Peaks & Echo Canyons.' },
+    { id: 'G8', c: 29, r: 7, type: 'hard', name: 'The Over-Polite Turnstile (Obsidian Pass)', req: 'Guild Rank 3 Candidate Number OR sneak via Obsidian Smugglers\' Tunnel', desc: 'Apologises profusely while refusing entry into The Syllabus without Rank 3.' }
+  ];
+
+  const UNDERWORLD_LINKS = [
+    { id: 'UW1', name: 'Glowshroom Grove ↔ Dormant Seed Vault', path: [[32,28],[23,23],[15,19]], req: 'Unlock from the Seed Vault surface side (Deep Fungal Woods)!' },
+    { id: 'UW2', name: 'Crystal Gallery ↔ Anhydrous Cavern', path: [[32,28],[37,26],[41,24]], req: 'Unlock from Periodic HQ (Copper Sulphate Shallows)!' },
+    { id: 'UW3', name: 'Underworld Deep Vault ↔ The Buried First Lab', path: [[32,28],[30,23],[28,19]], req: 'Act 3 Finale — unlocks once the 3 Guild Grand Tasks solve the Cobblestone Leak!' }
+  ];
+
+  const POIS = [
+    { ly: 'place', c: 27, r: 28, ic: '🏠', cakelab: true, name: 'The Cakelab (Live Start)', desc: 'Untouched live Act 1 base at (7,4) on Cakeland Island.' },
+    { ly: 'place', c: 29, r: 17, ic: '🏛️', hubTab: 'guilds', name: 'Lab City · Mall & 4 Chapter Houses', desc: 'Central hub! Till & Bell\'s Mall, 4 Faction Chapter Houses, Weekly Noticeboard & Cobblestone Leak.' },
+    { ly: 'place', c: 28, r: 19, ic: '🕳️', firstlab: true, name: 'Buried First Lab Hatch (Act 3 Finale)', desc: 'Beneath Lab City Fountain — M.A.R.V.-42, Half-Finished Lab Reports, Unattended Bunsens & Runaway Plasmids!' },
+    { ly: 'place', c: 32, r: 18, ic: '🕊️', hubTab: 'pigeon', name: 'Barnaby\'s Perch & Lost-and-Found', desc: 'Pigeon Post fast-travel hub + daily lucky-dip Lost & Found micro-shop.' },
+    { ly: 'place', c: 22, r: 12, ic: '🌿', spring: true, name: 'The Equilibrium Valley (Rivendell)', desc: 'Hidden waterfall sanctuary on the Glacial River — glowing footbridges, First-Lab waterwheel & full-heal spring!' },
+    { ly: 'place', c: 17, r: 17, ic: '🍄', guildhall: 'gh_bio', name: 'The Compost Guildhall', desc: 'Granny Mycelia & Bramble\'s toadstool greenhouse HQ.' },
+    { ly: 'place', c: 15, r: 19, ic: '🚪', dun: 'seedvault', name: 'Dungeon v2: Dormant Seed Vault', desc: '3-node floors + unlocks Underworld Loopback Shortcut 1!' },
+    { ly: 'place', c: 6, r: 15, ic: '🏺', dun: 'terracotta', name: 'Dungeon v2: Shattered Terracotta Ruins', desc: 'Giant cracked plant-pot ruins inside The Old Mini Greenhouse.' },
+    { ly: 'place', c: 9, r: 31, ic: '🗼', shop: 'sal', name: 'Semi-Permeable Lighthouse & Brine Barrel', desc: 'Tide-Watcher Sal\'s micro-shop selling osmotic brews at the tip of Osmosis Fjord.' },
+    { ly: 'place', c: 16, r: 9, ic: '📚', dun: 'overdue', name: 'Dungeon v2: Overdue Annex', desc: 'Frozen Spilled Stacks branch in Sublimation Crags.' },
+    { ly: 'place', c: 15, r: 10, ic: '📮', shop: 'bookdrop', name: 'Micro-Shop: The Overdue Book-Drop', desc: 'Swap stray Pencil Case charms & First-Lab footnotes beside the Overdue Annex.' },
+    { ly: 'place', c: 29, r: 4, ic: '🏫', guildhall: 'gh_rote_new', name: 'The Syllabus · Beige Exam Hall', desc: 'Lord Rote & Proctor Margin\'s sterile examination hall.' },
+    { ly: 'place', c: 34, r: 5, ic: '📝', dun: 'resit', name: 'Dungeon v2: Exam Hall Resit Shed', desc: 'Patrolled by Silent Invigilators, Margin Gremlins & Rogue Highlighted Paragraphs.' },
+    { ly: 'place', c: 39, r: 17, ic: '⚙️', shop: 'tock', name: 'Pendulum Windmill & Tock\'s Steed Bench', desc: 'Tune your Steed for extra moves & terrain hops!' },
+    { ly: 'place', c: 41, r: 24, ic: '🧪', shop: 'kiln', name: 'Periodic League Hall & Kiln Forge', desc: 'V3b Brick Labhouse & Twin Cylinders + Salt-Pan Kiln Forge micro-shop.' },
+    { ly: 'place', c: 42, r: 28, ic: '☕', shop: 'distilla', name: 'Distilla\'s Fractional Espresso Café', desc: 'Boiling-point coffee brews bridging Shallows & Oil-Fields (C4b).' },
+    { ly: 'place', c: 53, r: 24, ic: '🌈', guildhall: 'gh_phys_rainbow', name: 'The Newtonians\' Rainbow Hall', desc: 'Sir Isaac Pip & Prism-Maker Mira\'s rainbow-arched pendulum spire.' },
+    { ly: 'place', c: 52, r: 31, ic: '🐸', npcSprite: 'hark_toad', name: 'Whispering Amphitheatre (Hark)', desc: 'Hark the Unheard\'s acoustic bowl in Echo Canyons.' },
+    // Pathway Dungeons
+    { ly: 'gate', c: 25, r: 8, ic: '⛏️', dun: 'obsidian', name: 'Pathway Dungeon: Obsidian Smugglers\' Tunnel', desc: '3-floor shortcut under Obsidian Wall bypassing the Over-Polite Turnstile into The Syllabus!' },
+    { ly: 'gate', c: 47, r: 21, ic: '💎', dun: 'faultline', name: 'Pathway Dungeon: Fault-Line Passage', desc: 'Crystal cave linking Clockfields ↔ Prism Peaks under Granite Ridge.' },
+    { ly: 'gate', c: 48, r: 30, ic: '📯', dun: 'pneumatic', name: 'Pathway Dungeon: First-Lab Pneumatic Tube', desc: '1,000-year-old brass delivery pipe linking Alkali Flats ↔ Echo Canyons.' },
+    // Zone Bosses
+    { ly: 'boss', c: 15, r: 15, ic: '⚡', boss: 'mito', name: 'BOSS: The Misplaced Mitochondrion', desc: 'Deep Fungal Woods (Bio) — aggressively respiring fallen logs & sandwiches into ATP.' },
+    { ly: 'boss', c: 9, r: 17, ic: '🌱', boss: 'stoma', name: 'BOSS: The Sunken Stoma', desc: 'Old Mini Greenhouse (Bio) — inhales CO₂ and blasts high-pressure O₂ gusts.' },
+    { ly: 'boss', c: 11, r: 32, ic: '🐦', boss: 'fluffington', name: 'BOSS: Sir Fluffington IV', desc: 'Osmosis Fjord (Bio) — sheep-sized over-bred prize pigeon attacking with immense dignity.' },
+    { ly: 'boss', c: 24, r: 4, ic: '⏱️', boss: 'timer90', name: 'BOSS: The 90-Minute Invigilator', desc: 'The Syllabus — giant walking exam timer docking marks for not showing working.' },
+    { ly: 'boss', c: 44, r: 18, ic: '🕰️', boss: 'mayor', name: 'BOSS: The Late Mayor', desc: 'Clockfields (Phys) — attacks speed up & slow down with wave frequency.' },
+    { ly: 'boss', c: 54, r: 17, ic: '🧭', boss: 'compass', name: 'BOSS: The North-Pole Monolith', desc: 'Magnetic Badlands (Phys) — wildly spinning brass compass monolith.' },
+    { ly: 'boss', c: 45, r: 25, ic: '💠', boss: 'pentahydrate', name: 'BOSS: The Pentahydrate', desc: 'Copper Sulphate Shallows (Chem) — blue titan in rain, white anhydrous powder when dry.' },
+    { ly: 'boss', c: 55, r: 22, ic: '♾️', boss: 'perpetual', name: 'BOSS: Perpetual-Motion Golem', desc: 'Prism Peaks (Phys) — claims 110% efficiency until you expose wasted thermal heat.' },
+    { ly: 'boss', c: 45, r: 32, ic: '☣️', boss: 'halides', name: 'BOSS: The Halide Bullies (Cl & Br)', desc: 'The Alkali Flats (Chem) — Group 7 displacement thugs.' },
+    { ly: 'boss', c: 50, r: 30, ic: '🔊', boss: 'reverb', name: 'BOSS: The Infinite Reverb', desc: 'Echo Canyons (Phys) — eerie stone mouth echoing your own attacks 1 turn later.' },
+    // Events & Treasure Coves
+    { ly: 'event', c: 25, r: 20, ic: '❓', odd: 'bench', name: 'Oddity: Suspiciously Warm Bench', desc: 'High specific heat capacity; still warm from last Tuesday. Sit for +2 Mana!' },
+    { ly: 'event', c: 31, r: 15, ic: '❓', odd: 'coatrack', name: 'Oddity: Unclaimed Lab Coat Rack', desc: 'Rummage 1,000-year-old pockets for stray Pencil Case charms or lore notes.' },
+    { ly: 'event', c: 28, r: 10, ic: '❓', odd: 'signpost', name: 'Oddity: Slightly Tilted Signpost', desc: 'Four arrows all painted "PROBABLY NORTH."' },
+    { ly: 'event', c: 44, r: 11, ic: '❓', odd: 'picnic', name: 'Oddity: The Floating Picnic', desc: 'Hovering cucumber sandwiches in Upside-Down Orchard (+5 HP!).' },
+    { ly: 'event', c: 39, r: 22, ic: '❓', odd: 'cart', name: 'Oddity: Unlabelled Reagent Cart', desc: 'Three suspiciously clear bottles — test one with indicator for a free brew!' },
+    { ly: 'event', c: 51, r: 29, ic: '❓', odd: 'echo', name: 'Oddity: The Pedantic Echo', desc: 'Corrects your units ("metres per second, actually!") and drops 10 coins.' },
+    { ly: 'place', c: 4, r: 29, ic: '⛵', odd: 'mendel', name: 'Skipper Mendel\'s Pea-Pod Sloop', desc: 'Walk out across the Osmosis Fjord wooden jetty to visit Skipper Mendel and test his B5b tall/dwarf pea-plant genetics!' },
+    { ly: 'event', c: 58, r: 15, ic: '📦', cove: 'magstack', sci: 'phys', name: 'Treasure Cove: Magnetic Sea-Stack', desc: 'Hop 1 water tile with Gerald the Space Hopper for a Cursed Chest (+60c & +15 Phys Rep)!' },
+    { ly: 'event', c: 58, r: 24, ic: '📦', cove: 'prismislet', sci: 'phys', name: 'Treasure Cove: Prism Islet', desc: 'Space-Hopper islet holding First-Lab Sticky Note #11 & optics loot (+60c & +15 Phys Rep)!' },
+    { ly: 'event', c: 15, r: 26, ic: '📦', cove: 'fjordalcove', sci: 'bio', name: 'Treasure Cove: Fjord Cliff Alcove', desc: 'Sentient Pogo Stick cliff-leap alcove overlooking Osmosis Fjord (+60c & +15 Bio Rep)!' },
+    // 9 Locked Round 9 Solo Den Mobs (3-Hex Rule!)
+    { ly: 'boss', c: 10, r: 14, ic: '🐝', den: 'bee', name: 'Solo Den: The Pollinator Bouncer', desc: 'Old Mini Greenhouse (Bio B3a) · +25c & +15 Bio Rep.' },
+    { ly: 'boss', c: 14, r: 24, ic: '🥬', den: 'celery', name: 'Solo Den: The Wilted Celery Stalk', desc: 'Osmosis Fjord (Bio B2d) · +25c & +15 Bio Rep.' },
+    { ly: 'boss', c: 26, r: 18, ic: '🧬', den: 'plasmid', name: 'Solo Den: The Runaway Plasmid', desc: 'Lab City / First Lab (Bio B5c) · +25c & +15 Bio Rep.' },
+    { ly: 'boss', c: 8, r: 20, ic: '🌿', den: 'fern', name: 'Solo Den: The Over-Watered Fern', desc: 'Old Mini Greenhouse (Bio B2e) · +25c & +15 Bio Rep.' },
+    { ly: 'boss', c: 45, r: 30, ic: '🫧', den: 'lithium', name: 'Solo Den: The Fizzing Lithium Pebble', desc: 'Alkali Flats (Chem C2a) · +25c & +15 Chem Rep.' },
+    { ly: 'boss', c: 43, r: 26, ic: '🪙', den: 'penny', name: 'Solo Den: The Tarnished Copper Penny', desc: 'Shallows / Alkali Flats (Chem C2d) · +25c & +15 Chem Rep.' },
+    { ly: 'boss', c: 37, r: 10, ic: '🦡', den: 'badger', name: 'Solo Den: The Three-Coat Badger (α/β/γ)', desc: 'Static Hills (Phys P7c) · +25c & +15 Phys Rep.' },
+    { ly: 'boss', c: 42, r: 20, ic: '📐', den: 'protractor', name: 'Solo Den: The Uncalibrated Protractor', desc: 'Clockfields / Prism (Phys P3b) · +25c & +15 Phys Rep.' },
+    { ly: 'boss', c: 32, r: 4, ic: '📏', den: 'margin', name: 'Solo Den: The Margin Gremlin', desc: 'The Syllabus · +25c & +15 Phys/Syllabus Rep.' }
+  ];
+
+  // 22 Bespoke Lore Flavour Landmarks — rich environmental storytelling across every zone (click to inspect!)
+  const FLAVOUR_LANDMARKS = [
+    { id: 'waterwheel', c: 23, r: 11, key: 'lm_waterwheel', name: 'First-Lab Waterwheel', desc: 'An ancient wooden hydro-wheel turning gently beside the Equilibrium Valley tarn — still converting GPE to KE 1,000 years later.' },
+    { id: 'crater', c: 41, r: 10, key: 'lm_crater', name: 'Giant Fallen Apple Crater', desc: 'The historic impact crater from the day gravity briefly forgot which way was down in the Upside-Down Orchard.' },
+    { id: 'clocktower', c: 42, r: 16, key: 'lm_clocktower', name: 'The Grand Clocktower', desc: 'Chimes slightly early whenever the wind blows east — Tock insists its pendulum period is "within experimental uncertainty."' },
+    { id: 'sundial', c: 45, r: 15, key: 'lm_sundial', name: 'Giant Brass Sundial', desc: 'Cast in bronze by the First Lab horologists — only accurate on Bright Sun days (refuses to comment during Rainy Fronts).' },
+    { id: 'voltage', c: 39, r: 8, key: 'lm_voltage', name: 'The Voltage Spire', desc: 'A crackling brass Van de Graaff mast that makes every traveller\'s hair stand straight up within 2 hexes.' },
+    { id: 'observatory', c: 51, r: 22, key: 'lm_observatory', name: 'Stellar Observatory', desc: 'Prism-Maker Mira\'s brass-domed telescope perched high on Prism Peaks, splitting starlight into bright spectral lines.' },
+    { id: 'biodome', c: 7, r: 12, key: 'lm_biodome', name: 'Cracked Glasshouse Dome', desc: 'The original "Mini Greenhouse" roof — now burst wide open by 300-foot tropical ferns and enthusiastic guard cells.' },
+    { id: 'vinearch', c: 4, r: 14, key: 'lm_vinearch', name: 'Overgrown Conservatory Arch', desc: 'A mossy stone greenhouse archway swallowed by climbing vines and giant orchids — marks the deep western trail toward the Jungle Lagoon.' },
+    { id: 'quarry', c: 52, r: 15, key: 'lm_quarry', name: 'Scrap-Magnet Bernie\'s Lodestone Quarry', desc: 'Every spanner within half a mile is stuck firmly to the north wall of this iron-rich pit.' },
+    { id: 'oilrig', c: 43, r: 28, key: 'lm_oilrig', name: 'Fractional Cracking Tower', desc: 'Separates long-chain hydrocarbons by boiling point — coolest gases at the top, thick bitumen at the bottom (C4b).' },
+    { id: 'canyonarch', c: 54, r: 30, key: 'lm_canyonarch', name: 'Acoustic Stone Arch', desc: 'Shout a formula at the west pillar and a crisp echo replies with the rearranged version 1.2 seconds later.' },
+    { id: 'geyser', c: 13, r: 9, key: 'lm_geyser', name: 'Frozen Dry-Ice Geyser', desc: 'Periodically vents dramatic clouds of solid-to-gas CO₂ mist across Sublimation Crags — zero liquid puddle left behind.' },
+    { id: 'shipwreck', c: 6, r: 31, key: 'lm_shipwreck', name: 'The S.S. Beaker Shipwreck', desc: 'Ran aground on the Osmosis Fjord shoals in 1998 when the crew tried to desalinate the sea using a tea strainer.' },
+    { id: 'turnippatch', c: 10, r: 25, key: 'lm_turnippatch', name: 'The Turgid Turnip Patch', desc: 'Freshwater spring turnips swollen taut by osmosis (B2d) — strictly walled off from the salty fjord spray.' },
+    { id: 'visking', c: 7, r: 27, key: 'lm_visking', name: 'Visking Tubing Tidal Gate', desc: 'A giant semi-permeable membrane stretched across the tidal rock pool — lets water molecules slip through while blocking starch!' },
+    { id: 'belltower', c: 33, r: 3, key: 'lm_belltower', name: 'The Exam-Bell Tower', desc: 'Tolls precisely every 90 minutes across The Syllabus plateau — Lord Rote sets his pocket watch by it.' },
+    { id: 'alkaligeyser', c: 47, r: 33, key: 'lm_alkaligeyser', name: 'Fizzing Alkali Basin', desc: 'A bubbling lilac-and-cyan salt pool where stray Group 1 pebbles sizzle loudly into hydrogen gas (C2a).' },
+    { id: 'sporetree', c: 14, r: 18, key: 'lm_sporetree', name: 'The Great Mother Toadstool', desc: 'A glowing 60-foot fungal canopy that releases bioluminescent spores across Deep Fungal Woods at dusk.' },
+    { id: 'noticeboard', c: 30, r: 18, key: 'lm_noticeboard', name: 'Lab City Weekly Noticeboard', desc: 'Covered in pinned guild bounties, lost-spanner flyers, and Baron Von Beaker\'s safety warnings.' },
+    { id: 'botanypark', c: 25, r: 16, key: 'lm_botanypark', name: 'Lab City Botanical Gardens', desc: 'A sunlit glass conservatory and flower park on Lab City\'s west avenue tended by Compost Guild apprentices.' },
+    { id: 'alchemtower', c: 33, r: 16, key: 'lm_alchemtower', name: 'Periodic Glassworks & Market', desc: 'Striped market awnings and cobalt-roofed alchemy workshops lining Lab City\'s east quarter.' },
+    { id: 'harbour', c: 28, r: 20, key: 'lm_harbour', name: 'Great Lake Harbour Boathouse', desc: 'The timber boathouse overseeing Lab City Pier and watching across the Great Inland Lake toward Cakeland Island.' }
+  ];
+
+  // Scenic maritime Easter egg out in the northern Revision Sea (clickable for lore!)
+  const SEA_DETAILS = [
+    { id: 'serpent', c: 54, r: 4, key: 'sea_serpent', name: 'Loch Labby (Distant Sea-Serpent)', desc: 'Shy northern sea-serpent who only surfaces when nobody has a camera or a control variable.' }
+  ];
+
+  // 22 Verified Hex-by-Hex Dry Walking Roads (cross water ONLY over Bridges / Ancient Gate causeway!)
+  const ROADS = [
+    [[20,28],[19,28],[18,28],[17,28]],
+    [[17,28],[17,27],[17,26],[17,25],[18,24],[18,23],[18,22],[17,21],[18,20],[18,19],[19,18],[20,18],[21,18],[22,18],[23,18],[24,18],[25,18],[26,18],[27,18],[28,18],[29,18],[29,17]],
+    [[29,17],[29,18],[28,18],[27,18],[26,18],[25,18],[24,18],[23,18],[22,18],[21,18],[20,18],[19,18],[18,18],[17,17]],
+    [[17,17],[16,17],[15,17],[14,17],[13,17],[13,16]],
+    [[13,16],[12,16],[11,16],[10,16],[9,16],[8,16],[7,16],[6,15]],
+    [[17,17],[17,18],[16,19],[16,20],[15,21],[15,22],[14,22],[13,23]],
+    [[13,23],[13,24],[12,25],[12,26],[11,26],[10,27],[9,27],[8,27],[8,28],[8,29],[9,30],[9,31]],
+    [[8,29],[7,29],[6,29],[5,29],[4,29]],
+    [[29,17],[28,17],[27,17],[26,17],[25,17],[24,17],[24,16],[23,15],[23,14],[22,13],[22,12]],
+    [[22,12],[23,12],[24,12],[25,12],[26,12],[27,12],[27,11],[28,10],[28,9],[29,8],[29,7],[29,6],[28,5],[29,4]],
+    [[29,17],[30,17],[31,17],[32,17],[33,17],[34,17],[35,17],[36,17],[37,17],[38,17],[39,17]],
+    [[39,17],[40,17],[41,17],[42,17],[43,17],[44,18]],
+    [[44,18],[45,18],[46,18],[46,17],[47,16],[48,16],[49,16],[50,16],[51,16],[52,16],[53,16],[54,16],[54,17]],
+    [[39,17],[40,17],[41,17],[42,16],[42,15],[43,14],[43,13],[44,12],[44,11]],
+    [[29,17],[30,17],[31,16],[31,15],[32,14],[32,13],[33,12],[33,11],[34,11],[35,11],[36,11],[37,10]],
+    [[29,17],[30,17],[31,17],[32,17],[33,18],[33,19],[34,20],[34,21]],
+    [[34,21],[35,21],[36,21],[37,21],[38,21],[39,21],[40,22],[40,23],[41,24]],
+    [[41,24],[42,24],[43,24],[44,24],[45,24],[46,24],[47,24],[48,24],[49,24],[50,24],[51,24],[52,24],[53,24]],
+    [[38,31],[39,31],[40,31],[41,30],[41,29],[42,28]],
+    [[42,28],[41,27],[41,26],[41,25],[41,24]],
+    [[42,28],[43,28],[43,29],[44,30],[44,31],[45,32]],
+    [[45,32],[46,32],[47,32],[48,32],[49,32],[50,32],[51,32],[52,32],[52,31]]
+  ];
+
+  /* Hex cube distance & odd-r neighbours for real hex-by-hex walking & fog-of-war */
+  const cube = (c, r) => { const x = c - (r - (r & 1)) / 2; return [x, r, -x - r]; };
+  const hexDist = (a, b) => { const p = cube(a[0], a[1]), q = cube(b[0], b[1]); return Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), Math.abs(p[2] - q[2])); };
+  const oddNb = (c, r) => { const o = r & 1; return [[c+1,r],[c+o,r+1],[c-1+o,r+1],[c-1,r],[c-1+o,r-1],[c+o,r-1]].filter(([x,y]) => x >= 0 && y >= 0 && x < CCOLS && y < CROWS); };
+  const unkey = k => String(k || '20,28').split(',').map(Number);
+
+  /* Strict Zone-Boundary Gate Map — makes EVERY Pacing Gate impossible to walk around! */
+  const BIOME_GATE = { jungle: 'G3', osmosis: 'G4', reef: 'G5', magnetic: 'G6', prism: 'G7', echo: 'G7', crammer: 'G8' };
+  function zoneGateFor(c, r) {
+    const gOnTile = GATES.find(g => g.c === c && g.r === r);
+    if (gOnTile) return gOnTile;
+    const gid = BIOME_GATE[biomeAt(c, r)];
+    return gid ? GATES.find(g => g.id === gid) : null;
+  }
+  function hasWaterBetween(a, b) {
+    const nA = oddNb(a[0], a[1]), nB = new Set(oddNb(b[0], b[1]).map(([x, y]) => x + ',' + y));
+    return nA.some(([x, y]) => nB.has(x + ',' + y) && ['sea', 'lake', 'river'].includes(biomeAt(x, y)));
+  }
+
+  let _activeDraw = null, _activeCenter = null;
+  function refresh() {
+    if (typeof BL_SYS !== 'undefined' && BL_SYS.syncFromCloud) {
+      BL_SYS.syncFromCloud().then(() => {
+        if (_activeDraw) _activeDraw();
+      });
+    }
+    if (_activeDraw) _activeDraw();
+  }
+
+  /* ==================== SHARED RICH BREADVENTURE-LAND SVG RENDERER (PLAYABLE + SHOWCASE) ==================== */
+  const SHORE_COL = {
+    sublimation: ['#cbd5e1', '#ffffff'], mtn: ['#64748b', '#e2e8f0'], fungal: ['#4d6b47', '#bef264'],
+    osmosis: ['#3f7668', '#99f6e4'], magnetic: ['#785946', '#e2e8f0'], oil: ['#64748b', '#cbd5e1'],
+    jungle: ['#366942', '#dcfce7'], valley: ['#52c498', '#dcfce7'], _: ['#f1e2b4', '#ffffff']
+  };
+  const SUB_PAL = wxId => ({
+    L: '#e7dfd1', l: '#b8d8a0',
+    F: '#569748', f: '#7ab865',
+    J: '#367c47', j: '#78a85e',
+    T: '#5ca89a', t: '#7ec4b5',
+    V: '#63c48a', v: '#96dfa5',
+    I: '#e4effa', i: '#c5d6e8',
+    Y: '#e5e2d8', y: '#c7d6b5',
+    S: '#9aa5d6', s: '#7f8ec4',
+    O: '#8bd683', o: '#b8e38a',
+    K: '#ebd48e', k: '#d9b566',
+    M: '#b87b60', m: '#8f7468',
+    U: wxId === 'rain' ? '#38bdf8' : '#f1f5f9', u: '#e8dec0',
+    P: '#d4b5ff', p: '#f3c4e8',
+    D: '#838b96', d: '#8a947a',
+    A: '#74d4f5', a: '#c2eefc',
+    E: '#df944d', e: '#eab676',
+    '^': '#636e7c', n: '#6e665c', C: '#8f4a2e', b: '#6a9685'
+  });
+  const BIOME_PAL = wxId => ({
+    heart: '#9fcf6e', labcity: '#e7dfd1', fungal: '#569748', jungle: '#367c47', osmosis: '#5ca89a',
+    valley: '#63c48a', sublimation: '#e4effa', crammer: '#e5e2d8', static: '#9aa5d6', orchard: '#8bd683',
+    clock: '#ebd48e', magnetic: '#b87b60', shallows: wxId === 'rain' ? '#38bdf8' : '#f1f5f9',
+    prism: '#d4b5ff', oil: '#838b96', reef: '#74d4f5', echo: '#df944d', mtn: '#636e7c', cliff: '#8f4a2e',
+    river: '#5bc5e8', lake: '#64b3dd', bog: '#6a9685', bridge: '#64b3dd', gate_path: '#64b3dd'
+  });
+  const SUB_DECOR = wxId => ({
+    L: [['sc_civic', .45], ['sc_stall', .38], ['sc_lamp', .48], ['house', .22], ['flower', .35]],
+    l: [['tree', 1.05], ['flower', .9], ['sc_lamp', .36], ['sc_civic', .2]],
+    V: [['tree', 1.5], ['glowcap', 1.0], ['flower', .85]],
+    v: [['flower', 1.15], ['tree', .85], ['grass', .65]],
+    F: [['mushroom', 1.5], ['tree', 1.35], ['pine', .55]],
+    f: [['glowcap', 1.25], ['mushroom', .95], ['flower', .65]],
+    J: [['tree_o', 1.75], ['tree', 1.2], ['sc_fern', .65]],
+    j: [['sc_fern', 1.05], ['sc_orchid', .85], ['tree_o', .65]],
+    T: [['reeds', 1.25], ['flower', .45], ['rock', .45]],
+    t: [['reeds', 1.45], ['bubble', .9], ['sc_fern', .35]],
+    I: [['sc_dryice', 1.25], ['snowpeak', .85]],
+    i: [['rock', .75], ['sc_dryice', .8]],
+    Y: [['sc_desk', .38], ['rock', .2]],
+    y: [['sc_hedge', 1.2]],
+    S: [['sc_sparkbush', 1.15], ['rock', .45]],
+    s: [['sc_sparkbush', .85], ['grass', .7]],
+    O: [['sc_floatapple', 1.55], ['tree', .7]],
+    o: [['flower', .95], ['grass', .8], ['sc_floatapple', .4]],
+    K: [['sc_wheat', .9], ['flower', .55], ['cog', .32]],
+    k: [['cog', .95], ['rock', .45]],
+    M: [['peak', .8], ['rock', .65], ['sc_magpole', .42]],
+    m: [['sc_magpole', .9], ['rock', .65]],
+    U: wxId === 'rain' ? [['sc_cu_blue', 1.45], ['gem', .5], ['bubble', .38]] : [['sc_cu_white', 1.3], ['rock', .45]],
+    u: [['rock', .4], ['bubble', .4]],
+    P: [['gem', 1.4], ['peak', .8]],
+    p: [['gem', .9], ['flower', .8]],
+    D: [['barrel', .9], ['rock', .55]],
+    d: [['deadtree', .8], ['bubble', .55]],
+    A: [['sc_alkali', 1.25], ['bubble', .9]],
+    a: [['bubble', .75], ['rock', .38]],
+    E: [['peak', .85], ['sc_tuning', .85]],
+    e: [['cactus', .75], ['rock', .5]],
+    '^': [['snowpeak', 1.6]],
+    n: [['peak', 1.45]],
+    C: [['peak', 1.2]],
+    b: [['reeds', 1.5], ['bubble', 1.15]]
+  });
+  const propSrc = name => {
+    if (typeof ADV !== 'undefined' && ADV.ICONS && ADV.ICONS[name] && ADV.icon) return ADV.icon(name);
+    if (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.mini) return window.BV_STUDIO.mini(name);
+    return '';
+  };
+  const liveElev = (b, ch) => {
+    if (b === 'mtn' || b === 'cliff' || (ch && 'MSj'.includes(ch))) return 2;
+    if (b === 'sea' || b === 'lake' || b === 'river' || b === 'bridge' || b === 'gate_path') return 0;
+    return 1;
+  };
+  const escSvg = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function renderContinentSVG(o = {}) {
+    const wxId = o.wxId || 'rain';
+    const fogOn = !!o.fogOn;
+    const isVis = o.isVis || (() => true);
+    const layers = Object.assign({ place: true, boss: true, gate: true, event: true, roam: true, uw: false }, o.layers || {});
+    const showNames = !!o.showNames;
+    const showHeartBox = !!o.showHeartBox;
+    const st = o.state || null;
+    const cur = o.cur || null;
+    const isWalkable = o.isWalkable || (() => false);
+    const kevin = o.kevin !== undefined ? o.kevin : roamingPos('kevin');
+    const exam = o.exam !== undefined ? o.exam : roamingPos('examiner');
+    const pal = BIOME_PAL(wxId);
+    const subPal = SUB_PAL(wxId);
+    const subDecor = SUB_DECOR(wxId);
+    const hasStudio = typeof window !== 'undefined' && !!window.BV_STUDIO;
+    const hasBL = typeof BL !== 'undefined' && BL.LAND && BL.PLACES;
+    const hasAdv = typeof ADV !== 'undefined' && ADV.ICONS && ADV.icon;
+    const waveUrl = hasAdv && ADV.ICONS.wave ? ADV.icon('wave') : '';
+    const lockUrl = hasAdv && ADV.ICONS.lock ? ADV.icon('lock') : '';
+    const crumbsUrl = hasAdv && ADV.ICONS.crumbs ? ADV.icon('crumbs') : '';
+    const isWaterB = bm => bm === 'sea' || bm === 'lake' || bm === 'river';
+
+    // Track occupied hexes & road hexes so scenery never clutters under landmarks or awkwardly blocks roads
+    const occSet = new Set([
+      ...POIS.map(p => p.c + ',' + p.r),
+      ...GATES.map(g => g.c + ',' + g.r),
+      ...FLAVOUR_LANDMARKS.map(f => f.c + ',' + f.r)
+    ]);
+    const roadHexSet = new Set();
+    ROADS.forEach(rp => rp.forEach(([rc, rr]) => roadHexSet.add(rc + ',' + rr)));
+    if (hasBL) {
+      Object.keys(BL.PLACES).forEach(k => {
+        const [lc, lr] = k.split(',').map(Number);
+        if (lr < BL.SURF_ROWS) occSet.add((lc + HEART_C0) + ',' + (lr + HEART_R0));
+      });
+    }
+
+    // Lightweight CSS animations inside SVG <defs> so the map feels alive like Cakeland Island!
+    let defs = `<style>
+      @keyframes expBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+      @keyframes expIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4px)}}
+      @keyframes expFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5px,-3px)}}
+      @keyframes expFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-16}}
+      @keyframes expPulse{0%,100%{opacity:.6}50%{opacity:1}}
+      .exp-bob{animation:expBob 1.35s ease-in-out infinite}
+      .exp-idle{animation:expIdle 2.1s ease-in-out infinite}
+      .exp-float{animation:expFloat 2.8s ease-in-out infinite}
+      .exp-flow{animation:expFlow 1.2s linear infinite}
+      .exp-pulse{animation:expPulse 2s ease-in-out infinite}
+      @media(prefers-reduced-motion:reduce){.exp-bob,.exp-idle,.exp-float,.exp-flow,.exp-pulse{animation:none}}
+    </style>`, defMap = new Map(), defIdx = 0;
+    const useProp = (href, x, y, sz, extra = '') => {
+      if (!href) return '';
+      let id = defMap.get(href);
+      if (!id) {
+        id = 'ep' + (defIdx++);
+        defMap.set(href, id);
+        defs += `<symbol id="${id}" viewBox="0 0 16 16"><image href="${href}" width="16" height="16" style="image-rendering:pixelated"/></symbol>`;
+      }
+      return `<use href="#${id}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${sz}" height="${sz}" ${extra}/>`;
+    };
+    // Precompute 2-ring coastal bathymetry depth so shallow turquoise water hugs every coast, fjord, bay & islet!
+    const seaDepth = Array.from({ length: CROWS }, () => new Uint8Array(CCOLS));
+    for (let r = 0; r < CROWS; r++) for (let c = 0; c < CCOLS; c++) {
+      if (biomeAt(c, r) !== 'sea') continue;
+      if (oddNb(c, r).some(([nc, nr]) => !isWaterB(biomeAt(nc, nr)))) seaDepth[r][c] = 1;
+    }
+    for (let r = 0; r < CROWS; r++) for (let c = 0; c < CCOLS; c++) {
+      if (biomeAt(c, r) !== 'sea' || seaDepth[r][c]) continue;
+      if (oddNb(c, r).some(([nc, nr]) => seaDepth[nr][nc] === 1)) seaDepth[r][c] = 2;
+    }
+
+    let sea = `<rect width="${VB_W}" height="${VB_H}" fill="#3b8ec2"/>`, water = '', rims = '', land = '', ridges = '', coast = '', roads = '', bridges = '', decor = '', liveThings = '', scaleOverlay = '', reachLayer = '', markers = '', atmo = '', labels = '';
+
+    for (let r = 0; r < CROWS; r++) {
+      for (let c = 0; c < CCOLS; c++) {
+        const b = biomeAt(c, r);
+        const [x, y] = hPos(c, r);
+        const seen = isVis(c, r);
+        const ch = heartTileAt(c, r);
+
+        if (b === 'sea') {
+          const sd = seaDepth[r][c];
+          if (sd === 1) water += `<polygon pointer-events="none" points="${hPts(x, y, HR + 0.6)}" fill="#57b2de"/>`;
+          else if (sd === 2) water += `<polygon pointer-events="none" points="${hPts(x, y, HR + 0.6)}" fill="#469fd0"/>`;
+          if (waveUrl && hash(c, r, 1) < (sd ? 0.36 : 0.24)) {
+            water += useProp(waveUrl, x - 10 + hash(c, r, 2) * 8, y - 10 + hash(c, r, 3) * 8, 19, `pointer-events="none" opacity="${sd ? '.52' : '.38'}"`);
+          }
+          continue;
+        }
+        if (b === 'lake' || b === 'river') {
+          const wCol = b === 'river' ? '#5bc5e8' : '#64b3dd';
+          water += `<polygon pointer-events="none" points="${hPts(x, y, HR + 0.55)}" fill="${wCol}"/>`;
+          if (b === 'river') {
+            // Subtle flowing whitewater current strokes on river hexes
+            water += `<path pointer-events="none" d="M${(x - 6).toFixed(1)},${(y - 3).toFixed(1)} q6,-3 12,0 M${(x - 4).toFixed(1)},${(y + 4).toFixed(1)} q5,-2.5 10,0" fill="none" stroke="#e0f2fe" stroke-width="1.3" stroke-linecap="round" opacity=".72"/>`;
+          } else if (waveUrl && hash(c, r, 1) < 0.38) {
+            water += useProp(waveUrl, x - 9 + hash(c, r, 2) * 7, y - 9 + hash(c, r, 3) * 7, 18, 'pointer-events="none" opacity=".48"');
+          }
+          continue;
+        }
+
+        const dCur = cur ? hexDist(cur, [c, r]) : 99;
+        const adj = cur && dCur === 1 && isWalkable(b, st);
+        const hop = cur && !adj && dCur === 2 && st && st.steeds && st.steeds.includes('hopper') && isWalkable(b, st) && hasWaterBetween(cur, [c, r]);
+
+        // Auto-oriented Bridges (N-S vertical planks across E-W rivers/moats; E-W horizontal planks across N-S rivers/moats!) & Ancient Gate causeways
+        if (b === 'bridge' || b === 'gate_path') {
+          water += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.5)}" fill="${seen ? '#64b3dd' : '#dfe4ea'}" style="${adj || hop ? 'cursor:pointer' : ''}"/>`;
+          if (adj || hop) {
+            reachLayer += `<polygon pointer-events="none" points="${hPts(x, y, HR - 1.5)}" fill="${adj ? '#facc1528' : '#fb923c28'}" stroke="${adj ? '#facc15' : '#fb923c'}" stroke-width="2.8" stroke-dasharray="6 4"><animate attributeName="stroke-dashoffset" from="0" to="20" dur="1.2s" repeatCount="indefinite"/></polygon>`;
+          }
+          if (seen && b === 'bridge') {
+            const verticalBridge = (isWaterB(biomeAt(c - 1, r)) || isWaterB(biomeAt(c + 1, r))) && !(biomeAt(c - 1, r) === 'bridge' || biomeAt(c + 1, r) === 'bridge');
+            if (c === 21 && r === 13) {
+              // Elegant Rivendell stone-and-glowing-lantern bridge in Equilibrium Valley!
+              bridges += `<g pointer-events="none" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-5" width="${(HW3 + 4).toFixed(1)}" height="11" rx="3" fill="#64748b" stroke="#1b1b1f" stroke-width="1.2"/><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-8" width="${(HW3 + 4).toFixed(1)}" height="9" rx="3" fill="#cbd5e1" stroke="#1b1b1f" stroke-width="1.2"/><circle class="exp-pulse" cx="-11" cy="-9" r="2.8" fill="#fef08a" stroke="#15803d" stroke-width="1"/><circle class="exp-pulse" cx="11" cy="-9" r="2.8" fill="#fef08a" stroke="#15803d" stroke-width="1"/></g>`;
+            } else if (verticalBridge) {
+              // True N-S Vertical Wooden Plank Bridge (Moss-Brook Sluice, Moss-Brook Hwy, Lab City Pier!)
+              bridges += `<g pointer-events="none" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="-7" y="${(-HR - 1).toFixed(1)}" width="14" height="${(HR * 2 + 2).toFixed(1)}" rx="2" fill="#57534e" stroke="#1b1b1f" stroke-width="1.3"/><rect x="-6" y="${(-HR - 2).toFixed(1)}" width="12" height="${(HR * 2 + 2).toFixed(1)}" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.3"/>${[-14,-8,-2,4,10,16].map(py => `<line x1="-5" y1="${py}" x2="5" y2="${py}" stroke="#451a03" stroke-width="1.2"/>`).join('')}<line x1="-5.2" y1="${(-HR).toFixed(1)}" x2="-5.2" y2="${(HR - 1).toFixed(1)}" stroke="#fde68a" stroke-width="1.2"/><line x1="5.2" y1="${(-HR).toFixed(1)}" x2="5.2" y2="${(HR - 1).toFixed(1)}" stroke="#fde68a" stroke-width="1.2"/></g>`;
+            } else {
+              // True E-W Horizontal Wooden Plank Bridge (Broken Bridge, Glacial Bridge, Mendel's Jetty!)
+              bridges += `<g pointer-events="none" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-5" width="${(HW3 + 4).toFixed(1)}" height="12" rx="2" fill="#57534e" stroke="#1b1b1f" stroke-width="1.3"/><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-8" width="${(HW3 + 4).toFixed(1)}" height="10" rx="2" fill="#b45309" stroke="#1b1b1f" stroke-width="1.3"/>${[0,1,2,3,4,5].map(i => `<line x1="${(-HW3 / 2 + (i + 1) * (HW3 + 1) / 7).toFixed(1)}" y1="-7" x2="${(-HW3 / 2 + (i + 1) * (HW3 + 1) / 7).toFixed(1)}" y2="1" stroke="#451a03" stroke-width="1.2"/>`).join('')}<line x1="${(-HW3 / 2).toFixed(1)}" y1="-6.5" x2="${(HW3 / 2).toFixed(1)}" y2="-6.5" stroke="#fde68a" stroke-width="1.2"/></g>`;
+            }
+          } else if (seen && b === 'gate_path') {
+            bridges += `<g pointer-events="none" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-5" width="${(HW3 + 4).toFixed(1)}" height="11" rx="2" fill="#312e81" stroke="#1b1b1f" stroke-width="1.3"/><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-7.5" width="${(HW3 + 4).toFixed(1)}" height="9" rx="2" fill="#6366f1" stroke="#1b1b1f" stroke-width="1.3"/><line class="exp-flow" x1="${(-HW3 / 2 + 2).toFixed(1)}" y1="-3" x2="${(HW3 / 2 - 2).toFixed(1)}" y2="-3" stroke="#e0e7ff" stroke-width="2" stroke-dasharray="4 3"/></g>`;
+          }
+          continue;
+        }
+
+        const sch = subTileAt(c, r);
+        const liveL = (b === 'heart' && hasBL && ch && BL.LAND[ch] && BL.LAND[ch].col) ? BL.LAND[ch] : null;
+        const baseCol = liveL ? liveL.col : (subPal[sch] || pal[b] || '#9fcf6e');
+        const col = seen ? baseCol : '#dfe4ea';
+        const el = liveElev(b, ch);
+        const isBlocked = b === 'mtn' || b === 'cliff';
+
+        // 2.5D cliff drops & high-contrast elevation ridges (blocked mountains & cliffs rise dramatically!)
+        if (seen && b !== 'bog') {
+          const drop = isBlocked ? 9.5 : el === 2 ? 7 : 4.5, skCol = shadeHex(col, isBlocked ? -0.32 : -0.25);
+          const c1 = hCorner(x, y, 1, HR + 0.4), c2 = hCorner(x, y, 2, HR + 0.4), c3 = hCorner(x, y, 3, HR + 0.4);
+          const o = r & 1, nb1 = [c + o, r + 1], nb2 = [c - 1 + o, r + 1];
+          for (const [nb, pA, pB] of [[nb1, c1, c2], [nb2, c2, c3]]) {
+            const nt = biomeAt(nb[0], nb[1]), nch = heartTileAt(nb[0], nb[1]);
+            if (isWaterB(nt)) {
+              rims += `<polygon pointer-events="none" points="${pA[0].toFixed(1)},${pA[1].toFixed(1)} ${pB[0].toFixed(1)},${pB[1].toFixed(1)} ${pB[0].toFixed(1)},${(pB[1] + drop).toFixed(1)} ${pA[0].toFixed(1)},${(pA[1] + drop).toFixed(1)}" fill="${skCol}" stroke="#1b1b1f99" stroke-width=".75"/>`;
+            } else if (el > liveElev(nt, nch)) {
+              ridges += `<polygon pointer-events="none" points="${pA[0].toFixed(1)},${pA[1].toFixed(1)} ${pB[0].toFixed(1)},${pB[1].toFixed(1)} ${pB[0].toFixed(1)},${(pB[1] + (isBlocked ? 7 : 4.5)).toFixed(1)} ${pA[0].toFixed(1)},${(pA[1] + (isBlocked ? 7 : 4.5)).toFixed(1)}" fill="${skCol}" stroke="#1b1b1f88" stroke-width=".75"/>`;
+            }
+          }
+        }
+
+        const jit = seen ? (hash(c, r, 7) - 0.5) * (b === 'crammer' ? 0.02 : 0.08) : (hash(c, r, 9) - 0.5) * 0.03;
+        const strokeCol = seen ? (isBlocked ? '#1f2937' : shadeHex(col, -0.14)) : '#cbd5e1';
+        const strokeW = seen && isBlocked ? '1.5' : '0.8';
+        land += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.45)}" fill="${shadeHex(col, jit)}" stroke="${strokeCol}" stroke-width="${strokeW}" style="${adj || hop || o.showcase ? 'cursor:pointer' : ''}"/>`;
+        if (adj || hop) {
+          reachLayer += `<polygon pointer-events="none" points="${hPts(x, y, HR - 1.5)}" fill="${adj ? '#facc1526' : '#fb923c26'}" stroke="${adj ? '#facc15' : '#fb923c'}" stroke-width="2.8" stroke-dasharray="6 4"><animate attributeName="stroke-dashoffset" from="0" to="20" dur="1.2s" repeatCount="indefinite"/></polygon>`;
+        }
+        // Subtle sheer cliff ledges on Pogo-only cliff walls so they stand out sharply from walkable terrain!
+        if (seen && b === 'cliff') {
+          land += `<path pointer-events="none" d="M${(x - 10).toFixed(1)},${(y - 4).toFixed(1)} h20 M${(x - 8).toFixed(1)},${(y + 3).toFixed(1)} h16" stroke="#451a03" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>`;
+        }
+
+        // Sunlit top-left bevel highlight (makes hexes feel 3D like live Cakeland!)
+        if (seen) {
+          const u4 = hCorner(x, y, 4, HR - 1.0), u5 = hCorner(x, y, 5, HR - 1.0), u0 = hCorner(x, y, 0, HR - 1.0);
+          land += `<polyline pointer-events="none" points="${[u4, u5, u0].map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#ffffff42" stroke-width="1.2" stroke-linecap="round"/>`;
+        }
+
+        // Biome-matched shorelines + dashed white foam along every water edge!
+        if (seen) {
+          const o = r & 1, dirs = [[c + 1, r], [c + o, r + 1], [c - 1 + o, r + 1], [c - 1, r], [c - 1 + o, r - 1], [c + o, r - 1]];
+          const [shoreCol, foamCol] = SHORE_COL[b] || SHORE_COL._;
+          for (let d = 0; d < 6; d++) {
+            const nt = biomeAt(dirs[d][0], dirs[d][1]);
+            if (!isWaterB(nt)) continue;
+            const pA = hCorner(x, y, d), pB = hCorner(x, y, (d + 1) % 6);
+            coast += `<line pointer-events="none" x1="${pA[0].toFixed(1)}" y1="${pA[1].toFixed(1)}" x2="${pB[0].toFixed(1)}" y2="${pB[1].toFixed(1)}" stroke="${shoreCol}" stroke-width="3.6" stroke-linecap="round"/>`;
+            const fA = hCorner(x, y, d, HR + 2.8), fB = hCorner(x, y, (d + 1) % 6, HR + 2.8);
+            coast += `<line pointer-events="none" x1="${fA[0].toFixed(1)}" y1="${fA[1].toFixed(1)}" x2="${fB[0].toFixed(1)}" y2="${fB[1].toFixed(1)}" stroke="${foamCol}" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4"/>`;
+          }
+        }
+
+        // Rich multi-prop sub-biome scenery (keeps roads clean & makes impassable mountains tower unmistakably!)
+        if (seen && !occSet.has(c + ',' + r)) {
+          if (b === 'mtn') {
+            // Bold towering impassable mountain peaks — immediately obvious you cannot walk through!
+            const pSrc = propSrc(sch === '^' ? 'snowpeak' : 'peak');
+            if (pSrc) {
+              decor += useProp(pSrc, x - 14, y - 18, 28, 'pointer-events="none"');
+              if (hash(c, r, 15) < 0.55) decor += useProp(propSrc('peak'), x - 3 + (hash(c, r, 16) - 0.5) * 10, y - 9, 18, 'pointer-events="none"');
+            }
+          } else {
+            const onRoad = roadHexSet.has(c + ',' + r);
+            const dList = liveL ? liveL.decor : (subDecor[sch] || []);
+            const lightOnly = new Set(['flower', 'grass', 'sc_lamp', 'sc_orchid', 'sc_wheat']);
+            let placed = 0;
+            for (let j = 0; j < dList.length && placed < (onRoad ? 1 : 3); j++) {
+              const [pName, amt] = dList[j];
+              if (onRoad && !lightOnly.has(pName)) continue;
+              const cnt = Math.floor(amt * 0.72 + hash(c, r, 10 + j));
+              const src = cnt > 0 ? propSrc(pName) : '';
+              if (!src) continue;
+              for (let q = 0; q < cnt && placed < (onRoad ? 1 : 3); q++, placed++) {
+                const ang = hash(c, r, 20 + placed) * Math.PI * 2;
+                const rad = (onRoad ? 9 : 3.5) + hash(c, r, 30 + placed) * (onRoad ? 4 : 8.5);
+                const sz = ['house', 'sc_civic', 'snowpeak', 'peak', 'sc_floatapple', 'tree_o', 'sc_hedge', 'sc_stall'].includes(pName) ? 17 : 15;
+                decor += useProp(src, x + Math.cos(ang) * rad - sz / 2, y + Math.sin(ang) * rad * 0.75 - sz / 2 - 2, sz, 'pointer-events="none"');
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // Live Cakeland Island internal roads + crumb trail + ALL 24 live Cakeland places/bosses/dungeons/dens!
+    if (hasBL && hasAdv) {
+      const liveRoads = [
+        [[7,4],[8,4],[9,4],[10,4],[11,4],[12,4]],
+        [[7,4],[6,5],[6,6],[7,6],[7,7],[8,7],[9,7]],
+        [[6,5],[5,5],[4,5],[3,5],[2,5]]
+      ];
+      liveRoads.forEach(rp => {
+        for (let i = 0; i < rp.length - 1; i++) {
+          const c1 = rp[i][0] + HEART_C0, r1 = rp[i][1] + HEART_R0, c2 = rp[i + 1][0] + HEART_C0, r2 = rp[i + 1][1] + HEART_R0;
+          if (fogOn && (!isVis(c1, r1) || !isVis(c2, r2))) continue;
+          const [x1, y1] = hPos(c1, r1), [x2, y2] = hPos(c2, r2);
+          roads += `<line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#78350f" stroke-width="5" stroke-linecap="round" opacity=".5"/><line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e7d3a1" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 3"/>`;
+        }
+      });
+      if (crumbsUrl && BL.CRUMBS) {
+        BL.CRUMBS.forEach(k => {
+          const [lc, lr] = k.split(',').map(Number), cc = lc + HEART_C0, rr = lr + HEART_R0;
+          if (fogOn && !isVis(cc, rr)) return;
+          const [x, y] = hPos(cc, rr);
+          liveThings += `<image pointer-events="none" href="${crumbsUrl}" x="${(x - 12).toFixed(1)}" y="${(y - 10).toFixed(1)}" width="24" height="24" style="image-rendering:pixelated"/>`;
+        });
+      }
+      Object.entries(BL.PLACES).forEach(([k, P]) => {
+        const [lc, lr] = k.split(',').map(Number);
+        if (lr >= BL.SURF_ROWS) return; // Surface Cakeland only
+        if (k === '7,4' || k === '0,4' || k === '18,7') return; // Drawn as continent POIs / Gates
+        const cc = lc + HEART_C0, rr = lr + HEART_R0;
+        if (fogOn && !isVis(cc, rr)) return;
+        if (!ADV.ICONS[P.icon] && !(ADV.IMG && ADV.IMG[P.icon])) return;
+        const [x, y] = hPos(cc, rr);
+        const big = P.type === 'worldboss' ? 42 : P.type === 'boss' ? 36 : ['cage', 'locked'].includes(P.type) || P.icon === 'reactor' ? 30 : P.type === 'monster' ? 26 : 28;
+        const src = ADV.icon(P.icon, P.type === 'monster' ? P.col : undefined);
+        liveThings += `<g style="cursor:pointer" data-livek="${k}"><title>${escSvg(P.name)} (Live Cakeland ${k})</title><ellipse cx="${x.toFixed(1)}" cy="${(y + big * 0.36).toFixed(1)}" rx="${(big * 0.34).toFixed(1)}" ry="3.5" fill="#0004"/><image href="${src}" x="${(x - big / 2).toFixed(1)}" y="${(y - big / 2 - 3).toFixed(1)}" width="${big}" height="${big}" style="image-rendering:pixelated"/>`;
+        if (P.type === 'boss') liveThings += `<rect x="${(x - 14).toFixed(1)}" y="${(y + 11).toFixed(1)}" width="28" height="4.5" fill="#fff" stroke="#111" stroke-width="1"/><rect x="${(x - 13.5).toFixed(1)}" y="${(y + 11.5).toFixed(1)}" width="27" height="3.5" fill="#e11d48"/>`;
+        if (P.type === 'monster') liveThings += `<rect x="${(x - 10).toFixed(1)}" y="${(y + 9).toFixed(1)}" width="20" height="4" fill="#fff" stroke="#111" stroke-width=".8"/><rect x="${(x - 9.5).toFixed(1)}" y="${(y + 9.5).toFixed(1)}" width="19" height="3" fill="#f59e0b"/>`;
+        liveThings += `</g>`;
+        if (showNames) labels += `<text class="cmap-pname" x="${x.toFixed(1)}" y="${(y + 22).toFixed(1)}" text-anchor="middle">${escSvg(P.name)}</text>`;
+      });
+    }
+
+    // Rivendell Glacial Waterfall cascade plunging from the snowy peaks into Equilibrium Tarn (20,9 -> 20,11)!
+    if (!fogOn || isVis(20, 10) || isVis(20, 11)) {
+      const [wx1, wy1] = hPos(20, 9), [wx2, wy2] = hPos(20, 11);
+      decor += `<g pointer-events="none"><path d="M${(wx1 - 5).toFixed(1)},${(wy1 - 4).toFixed(1)} L${(wx2 - 8).toFixed(1)},${(wy2 + 2).toFixed(1)} L${(wx2 + 9).toFixed(1)},${(wy2 + 2).toFixed(1)} L${(wx1 + 6).toFixed(1)},${(wy1 - 4).toFixed(1)} Z" fill="#e0f2fe" opacity=".62"/><line class="exp-flow" x1="${(wx1 - 2).toFixed(1)}" y1="${(wy1 - 2).toFixed(1)}" x2="${(wx2 - 3).toFixed(1)}" y2="${(wy2 + 1).toFixed(1)}" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="5 3" opacity=".92"/><line class="exp-flow" x1="${(wx1 + 3).toFixed(1)}" y1="${(wy1 + 1).toFixed(1)}" x2="${(wx2 + 4).toFixed(1)}" y2="${(wy2 + 1).toFixed(1)}" stroke="#bae6fd" stroke-width="1.8" stroke-dasharray="4 3" opacity=".85"/><ellipse class="exp-pulse" cx="${wx2.toFixed(1)}" cy="${(wy2 + 4).toFixed(1)}" rx="15" ry="5.5" fill="#ffffff" opacity=".68"/><ellipse cx="${wx2.toFixed(1)}" cy="${(wy2 + 4).toFixed(1)}" rx="21" ry="7.5" fill="none" stroke="#e0f2fe" stroke-width="1.4" stroke-dasharray="4 3" opacity=".75"/></g>`;
+    }
+
+    // Mainland Continent Roads (deduplicated hex-by-hex edges so crossroads never double-stack!)
+    const seenRoadEdge = new Set();
+    ROADS.forEach(p => {
+      for (let i = 0; i < p.length - 1; i++) {
+        const [c1, r1] = p[i], [c2, r2] = p[i + 1];
+        if (fogOn && (!isVis(c1, r1) || !isVis(c2, r2))) continue;
+        const a = `${c1},${r1}`, b = `${c2},${r2}`, ek = a < b ? `${a}|${b}` : `${b}|${a}`;
+        if (seenRoadEdge.has(ek)) continue;
+        seenRoadEdge.add(ek);
+        const [x1, y1] = hPos(c1, r1), [x2, y2] = hPos(c2, r2);
+        roads += `<line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#78350f" stroke-width="5.6" stroke-linecap="round" opacity=".46"/><line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f5e6c4" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 3.5"/>`;
+      }
+    });
+
+    // Optional Underworld Shortcut Tunnels (separate toggle so they never clutter Cakeland by default!)
+    if (layers.uw) {
+      UNDERWORLD_LINKS.forEach((u, idx) => {
+        const unlocked = st && ((u.id === 'UW1' && (st.questsDone || []).includes('uw1'))
+          || (u.id === 'UW2' && ((st.guilds && st.guilds.chem >= 2) || (st.bossesDefeated || []).includes('pentahydrate')))
+          || (u.id === 'UW3' && (st.firstLabStage || 0) >= 2));
+        if (fogOn && !unlocked) return;
+        const pts = u.path.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
+        roads += `<g style="cursor:pointer" data-uw="${idx}"><title>${escSvg(u.id + ': ' + u.name)}</title><polyline points="${pts}" fill="none" stroke="${unlocked ? '#14532d' : '#3b0764'}" stroke-width="6.5" stroke-linecap="round" opacity=".75"/><polyline points="${pts}" fill="none" stroke="${unlocked ? '#34d399' : '#c084fc'}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 6"/></g>`;
+      });
+    }
+
+    if (showHeartBox) {
+      const [x1, y1] = hPos(HEART_C0, HEART_R0), [x2, y2] = hPos(HEART_C0 + 19, HEART_R0 + 12);
+      scaleOverlay = `<g pointer-events="none"><rect x="${(x1 - 14).toFixed(1)}" y="${(y1 - 14).toFixed(1)}" width="${(x2 - x1 + 28).toFixed(1)}" height="${(y2 - y1 + 28).toFixed(1)}" rx="10" fill="none" stroke="#ffffffcc" stroke-width="2.8" stroke-dasharray="9 6"/><rect x="${(x1 - 4).toFixed(1)}" y="${(y1 - 28).toFixed(1)}" width="248" height="20" rx="4" fill="#16a34a" stroke="#111" stroke-width="1.4"/><text x="${(x1 + 120).toFixed(1)}" y="${(y1 - 13.5).toFixed(1)}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="12.5">LIVE CAKELAND ISLAND (1:1 · 20×13)</text></g>`;
+    }
+
+    if (layers.gate) {
+      GATES.forEach((g, idx) => {
+        if (fogOn && !isVis(g.c, g.r)) return;
+        const [x, y] = hPos(g.c, g.r);
+        const gst = (st && typeof BL_SYS !== 'undefined') ? BL_SYS.checkGate(g.id, st) : { open: g.id === 'G1W' || g.id === 'G1E' };
+        const gSrc = (hasStudio && window.BV_STUDIO.gateSprite) ? window.BV_STUDIO.gateSprite(g.id) : '';
+        if (gSrc && (!gst.open || g.id === 'G1W' || g.id === 'G1E')) {
+          const badgeCol = gst.open ? '#16a34a' : g.type === 'soft' ? '#f59e0b' : '#dc2626';
+          markers += `<g style="cursor:pointer" data-gate="${idx}"><title>${escSvg(g.id + ' · ' + g.name)} (${g.c},${g.r})</title><ellipse cx="${x.toFixed(1)}" cy="${(y + 13).toFixed(1)}" rx="13" ry="4" fill="#0005"/><image href="${gSrc}" x="${(x - 19).toFixed(1)}" y="${(y - 21).toFixed(1)}" width="38" height="38" style="image-rendering:pixelated"/>${!gst.open ? `<circle cx="${(x + 12).toFixed(1)}" cy="${(y - 12).toFixed(1)}" r="7.5" fill="${badgeCol}" stroke="#111" stroke-width="1.4"/>${lockUrl ? `<image href="${lockUrl}" x="${(x + 7.5).toFixed(1)}" y="${(y - 16.5).toFixed(1)}" width="9" height="9" style="image-rendering:pixelated"/>` : `<text x="${(x + 12).toFixed(1)}" y="${(y - 9).toFixed(1)}" text-anchor="middle" font-size="8.5">🔒</text>`}` : ''}</g>`;
+        } else {
+          const col = gst.open ? '#16a34a' : g.type === 'soft' ? '#f59e0b' : '#dc2626';
+          markers += `<g style="cursor:pointer" data-gate="${idx}"><title>${escSvg(g.id + ' · ' + g.name)} (${g.c},${g.r})</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="${col}" stroke="#111" stroke-width="1.8"/>${lockUrl && !gst.open ? `<image href="${lockUrl}" x="${(x - 7).toFixed(1)}" y="${(y - 7).toFixed(1)}" width="14" height="14" style="image-rendering:pixelated"/>` : `<text x="${x.toFixed(1)}" y="${(y + 4.5).toFixed(1)}" text-anchor="middle" font-size="12">${gst.open ? '🔓' : '🔒'}</text>`}</g>`;
+        }
+        if (showNames) labels += `<text class="cmap-pname" x="${x.toFixed(1)}" y="${(y + 22).toFixed(1)}" text-anchor="middle">${escSvg(g.id)}</text>`;
+      });
+    }
+
+    // 14 Bespoke Lore Flavour Landmarks + Maritime Sea Easter Eggs + Cartographic Brass Compass Rose!
+    if (layers.place && hasStudio && window.BV_STUDIO.resolve) {
+      FLAVOUR_LANDMARKS.forEach((f, idx) => {
+        if (fogOn && !isVis(f.c, f.r)) return;
+        const arr = window.BV_STUDIO.resolve('world', f.key);
+        if (!arr || !arr[0] || !arr[0].src) return;
+        const [x, y] = hPos(f.c, f.r);
+        markers += `<g style="cursor:pointer" data-flavour="${idx}"><title>${escSvg(f.name)} — ${escSvg(f.desc)}</title><ellipse cx="${x.toFixed(1)}" cy="${(y + 13).toFixed(1)}" rx="13" ry="4" fill="#0004"/><image href="${arr[0].src}" x="${(x - 18).toFixed(1)}" y="${(y - 22).toFixed(1)}" width="36" height="36" style="image-rendering:pixelated"/></g>`;
+        if (showNames) labels += `<text class="cmap-pname" x="${x.toFixed(1)}" y="${(y + 22).toFixed(1)}" text-anchor="middle">${escSvg(f.name)}</text>`;
+      });
+      if (!fogOn) {
+        SEA_DETAILS.forEach((sd, idx) => {
+          const arr = window.BV_STUDIO.resolve('world', sd.key);
+          if (!arr || !arr[0] || !arr[0].src) return;
+          const [x, y] = hPos(sd.c, sd.r);
+          markers += `<g style="cursor:pointer" data-seadet="${idx}"><title>${escSvg(sd.name)} — ${escSvg(sd.desc)}</title><image class="exp-float" href="${arr[0].src}" x="${(x - 20).toFixed(1)}" y="${(y - 22).toFixed(1)}" width="40" height="40" style="image-rendering:pixelated"/></g>`;
+        });
+      }
+    }
+    // Classic Cartographic Brass Compass Rose in the quiet SW sea corner!
+    if (!fogOn) {
+      const [cx, cy] = hPos(2.8, 34.2);
+      labels += `<g pointer-events="none" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)})" opacity=".84"><circle r="34" fill="#0c4a6e38" stroke="#fef08a" stroke-width="1.6"/><circle r="28" fill="none" stroke="#bae6fd" stroke-width="1" stroke-dasharray="3 3"/><polygon points="0,-30 6,-6 0,0 -6,-6" fill="#facc15" stroke="#1b1b1f" stroke-width="1"/><polygon points="0,30 6,6 0,0 -6,6" fill="#e2e8f0" stroke="#1b1b1f" stroke-width="1"/><polygon points="30,0 6,6 0,0 6,-6" fill="#e2e8f0" stroke="#1b1b1f" stroke-width="1"/><polygon points="-30,0 -6,6 0,0 -6,-6" fill="#e2e8f0" stroke="#1b1b1f" stroke-width="1"/><circle r="4.5" fill="#f59e0b" stroke="#1b1b1f" stroke-width="1.2"/><text y="-37" text-anchor="middle" fill="#fef08a" stroke="#0c4a6e" stroke-width="2.5" paint-order="stroke" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="13">N</text><text y="46" text-anchor="middle" fill="#e0f2fe" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="10">S</text><text x="41" y="4" text-anchor="middle" fill="#e0f2fe" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="10">E</text><text x="-41" y="4" text-anchor="middle" fill="#e0f2fe" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="10">W</text></g>`;
+    }
+
+    // Subtle non-obstructive Weather Atmosphere accents (Rain streaks / Golden Sunbeams / Still-Air Echo Mist!)
+    if (!fogOn) {
+      if (wxId === 'rain') {
+        const [sx, sy] = hPos(43, 24);
+        atmo = `<g pointer-events="none" opacity=".32">${[-180,-120,-60,0,60,120,180].map((dx, i) => `<line x1="${(sx + dx).toFixed(1)}" y1="${(sy - 90 + (i % 3) * 18).toFixed(1)}" x2="${(sx + dx - 16).toFixed(1)}" y2="${(sy - 56 + (i % 3) * 18).toFixed(1)}" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/>`).join('')}</g>`;
+      } else if (wxId === 'sun') {
+        atmo = `<g pointer-events="none" opacity=".16"><polygon points="${VB_W},0 ${VB_W - 440},0 ${VB_W - 680},420 ${VB_W},260" fill="#fef08a"/><polygon points="${VB_W},0 ${VB_W - 220},0 ${VB_W - 360},340 ${VB_W},120" fill="#ffffff"/></g>`;
+      } else if (wxId === 'still') {
+        const [ex, ey] = hPos(51, 31), [vx, vy] = hPos(21, 11);
+        atmo = `<g pointer-events="none" opacity=".45"><ellipse cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" rx="74" ry="44" fill="none" stroke="#fef08a" stroke-width="2" stroke-dasharray="6 7"/><ellipse cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" rx="108" ry="64" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-dasharray="5 9"/><ellipse cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" rx="68" ry="38" fill="#ffffff" opacity=".24"/></g>`;
+      }
+    }
+
+    POIS.forEach((p, idx) => {
+      if (!layers[p.ly] || (fogOn && !isVis(p.c, p.r))) return;
+      const [x, y] = hPos(p.c, p.r);
+      const sp = hasStudio && window.BV_STUDIO.poiSprite ? window.BV_STUDIO.poiSprite(p) : null;
+      const animCls = (p.boss || p.den) ? 'exp-idle' : p.cove ? 'exp-bob' : p.odd === 'mendel' ? 'exp-float' : '';
+      const animDel = animCls ? `animation-delay:-${(hash(p.c, p.r, 6) * 2.2).toFixed(2)}s;` : '';
+      if (sp && sp.src) {
+        markers += `<g style="cursor:pointer" data-poi="${idx}"><title>${escSvg(p.name)} (${p.c},${p.r})</title><ellipse cx="${x.toFixed(1)}" cy="${(y + sp.sz * 0.34).toFixed(1)}" rx="${(sp.sz * 0.34).toFixed(1)}" ry="4.5" fill="#0005"/><image ${animCls ? `class="${animCls}"` : ''} href="${sp.src}" x="${(x - sp.sz / 2).toFixed(1)}" y="${(y - sp.sz / 2 - 4).toFixed(1)}" width="${sp.sz}" height="${sp.sz}" style="${animDel}image-rendering:pixelated"/></g>`;
+      } else {
+        const bg = p.den ? '#0284c7' : p.ly === 'boss' ? '#991b1b' : p.ly === 'event' ? '#facc15' : p.ly === 'gate' ? '#7c3aed' : '#111827';
+        markers += `<g style="cursor:pointer" data-poi="${idx}"><title>${escSvg(p.name)} (${p.c},${p.r})</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.ly === 'event' || p.den ? 12 : 14}" fill="${bg}" stroke="#fff" stroke-width="1.8"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="${p.ly === 'event' || p.den ? 12 : 15}">${p.ic}</text></g>`;
+      }
+      if (showNames) labels += `<text class="cmap-pname" x="${x.toFixed(1)}" y="${(y + 25).toFixed(1)}" text-anchor="middle">${escSvg(p.name.replace(/^(BOSS|Solo Den|Oddity|Dungeon v2|Pathway Dungeon|Micro-Shop|Treasure Cove):\s*/i, ''))}</text>`;
+    });
+
+    if (layers.roam) {
+      [kevin, exam].filter(Boolean).forEach((rm, idx) => {
+        if (o.showRoamRoutes && rm.npc && rm.npc.route) {
+          const rpts = rm.npc.route.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
+          roads += `<polyline pointer-events="none" points="${rpts}" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="4 5" opacity=".75"/>`;
+        }
+        if (fogOn && !isVis(rm.c, rm.r)) return;
+        const [x, y] = hPos(rm.c, rm.r);
+        const rsrc = hasStudio && window.BV_STUDIO.roamerSprite ? window.BV_STUDIO.roamerSprite(rm.npc.id) : '';
+        markers += rsrc
+          ? `<g style="cursor:pointer" data-roam="${idx}"><title>${escSvg(rm.npc.name)} — ${escSvg(rm.npc.role)}</title><ellipse cx="${x.toFixed(1)}" cy="${(y + 15).toFixed(1)}" rx="12" ry="4" fill="#0006"/><image class="exp-bob" href="${rsrc}" x="${(x - 18).toFixed(1)}" y="${(y - 26).toFixed(1)}" width="36" height="44" style="animation-delay:-${(idx * 0.7).toFixed(1)}s;image-rendering:pixelated"/></g>`
+          : `<g style="cursor:pointer" data-roam="${idx}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="#0ea5e9" stroke="#fef08a" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="14">👣</text></g>`;
+        if (showNames) labels += `<text class="cmap-pname" x="${x.toFixed(1)}" y="${(y - 26).toFixed(1)}" text-anchor="middle">${escSvg(rm.npc.name)}</text>`;
+      });
+    }
+
+    // Live Player Pixel Avatar (playable mode only — bobs gently like live Cakeland!)
+    if (cur) {
+      const [px, py] = hPos(cur[0], cur[1]);
+      let figUrl = '';
+      try { if (typeof PIXEL !== 'undefined' && typeof ADV !== 'undefined') figUrl = PIXEL.figure(ADV.eq(), ADV.look()); } catch (e) {}
+      markers += figUrl
+        ? `<g pointer-events="none"><ellipse cx="${px.toFixed(1)}" cy="${(py + 12).toFixed(1)}" rx="13" ry="5" fill="#00a03a88"/><image class="exp-bob" href="${figUrl}" x="${(px - 19).toFixed(1)}" y="${(py - 32).toFixed(1)}" width="38" height="48" style="image-rendering:pixelated"/></g>`
+        : `<g pointer-events="none"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="13" fill="#facc15" stroke="#111" stroke-width="2.5"/><text x="${px.toFixed(1)}" y="${(py + 5).toFixed(1)}" text-anchor="middle" font-size="14">🧑</text></g>`;
+    }
+
+    // Subtle italic cartographic water-body titles (matching live Cakeland's .rgn.wtr style!)
+    WATER_LABELS.forEach(w => {
+      if (fogOn && !isVis(Math.round(w.c), Math.round(w.r))) return;
+      const [x, y] = hPos(w.c, w.r);
+      labels += `<text pointer-events="none" style="font:italic 900 ${w.sz}px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:2.6px;fill:#e0f2fe;stroke:#0c4a6e;stroke-opacity:.58;stroke-width:2.6px;paint-order:stroke;opacity:.86" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle">${escSvg(w.name)}</text>`;
+    });
+
+    // Classic Breadventure Land cartographic region typography in verified negative space!
+    ZONES.forEach(z => {
+      const lc = z.lc != null ? z.lc : z.c, lr = z.lr != null ? z.lr : z.r;
+      if (fogOn && !isVis(z.c, z.r) && !isVis(Math.round(lc), Math.round(lr))) return;
+      const [x, y] = hPos(lc, lr);
+      const disp = (z.mapLabel || z.name.split(' (')[0]).toUpperCase();
+      labels += `<text data-zone="${z.id}" style="cursor:pointer;font:900 13.5px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:2px;fill:#ffffff;stroke:#1f2937;stroke-opacity:.82;stroke-width:3.4px;paint-order:stroke;opacity:.94" x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle">${escSvg(disp)}</text>`;
+    });
+
+    return (defs ? `<defs>${defs}</defs>` : '') + sea + water + rims + land + ridges + coast + roads + bridges + decor + liveThings + scaleOverlay + reachLayer + markers + atmo + labels;
+  }
+
+  /* ==================== INTERACTIVE 60×38 VIEWPORT RENDERER ==================== */
+  function mount(containerEl, opts = {}) {
+    const wx = dailyWeather(opts.date);
+    const board = weeklyBounties(opts.date);
+    const kevin = roamingPos('kevin', opts.date);
+    const exam = roamingPos('examiner', opts.date);
+    const layers = { place: true, boss: true, gate: true, event: true, roam: true, uw: false };
+    const isDev = (typeof location !== 'undefined' && /^staging--|^deploy-preview-|^localhost$|^127\.0\.0\.1$/.test(location.hostname));
+    let zoom = isDev ? 'fit' : '1.4', fogOn = !isDev;
+
+    containerEl.innerHTML = `
+      <div style="background:#14131d;color:#fff;border:2px solid #111;font-family:Barlow,Arial,sans-serif;max-width:100%;overflow:hidden;box-sizing:border-box">
+        <div style="padding:7px 10px;background:#1d1b29;border-bottom:1.5px solid #312e44;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <b style="font:900 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15">Act 2+ Continent (60×38)</b>
+            <span id="expHudStats" style="font-size:12.5px;color:#fef08a;font-weight:700"></span>
+            <span style="font-size:12px;color:#cbd5e1">${wx.icon} <b>${wx.name}</b></span>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="btn" id="expHubBtn" style="padding:4px 8px;font-size:12px;background:#dcfce7;color:#14532d">🏛 Hub</button>
+            <button type="button" class="btn" id="expChainsBtn" style="padding:4px 8px;font-size:12px;background:#ede9fe;color:#4c1d95">⛓️ Chains</button>
+            <button type="button" class="btn" id="expLabBtn" style="padding:4px 8px;font-size:12px;background:#fee2e2;color:#7f1d1d">🕳️ Act 3</button>
+            <button type="button" class="btn" id="expNoticeBtn" style="padding:4px 8px;font-size:12px;background:#fde047;color:#111">📋 Bounties</button>
+            ${isDev ? `<button type="button" class="btn" id="expFogBtn" style="padding:4px 8px;font-size:12px;background:${fogOn ? '#334155' : '#16a34a'};color:#fff">${fogOn ? '🌫️ Fog: ON' : '👁️ Fog: OFF'}</button>` : ''}
+            ${isDev ? '<button type="button" class="btn" id="expDevBtn" style="padding:4px 8px;font-size:12px;background:#fef9c3;color:#111;border-style:dashed">🛠 +5 Moves/+100c</button>' : ''}
+            ${opts.onBack ? '<button type="button" class="btn" id="expBackBtn" style="padding:4px 8px;font-size:12px">← Cakeland</button>' : ''}
+          </div>
+        </div>
+        <div id="expHubPanel" hidden></div>
+        <div style="padding:5px 10px;background:#232132;border-bottom:1.5px solid #312e44;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <div id="expZoomBar" style="display:flex;gap:3px;align-items:center">
+              <span style="font-size:11px;color:#a1a1aa;text-transform:uppercase;font-weight:700">Zoom:</span>
+              <button type="button" data-z="fit" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:${zoom === 'fit' ? '#facc15' : '#181820'};color:${zoom === 'fit' ? '#111' : '#fff'};cursor:pointer">Fit</button>
+              <button type="button" data-z="1.4" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:${zoom === '1.4' ? '#facc15' : '#181820'};color:${zoom === '1.4' ? '#111' : '#fff'};cursor:pointer">1.4×</button>
+              <button type="button" data-z="2.2" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #555;background:#181820;color:#fff;cursor:pointer">2.2×</button>
+            </div>
+            <select id="expZoneSelect" aria-label="Jump to zone" style="padding:3px 7px;font:700 12px Barlow;border:1.5px solid #52525b;background:#181820;color:#facc15;border-radius:3px;cursor:pointer">
+              <option value="">📍 Jump to zone…</option>
+              ${ZONES.map(z => `<option value="${z.id}">${z.name.split(' (')[0]} (Ring ${z.ring})</option>`).join('')}
+            </select>
+          </div>
+          <div id="expLayerBar" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">
+            <button type="button" data-ly="place" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">🏛 Places</button>
+            <button type="button" data-ly="boss" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">⚔ Bosses</button>
+            <button type="button" data-ly="gate" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">🚧 Gates</button>
+            <button type="button" data-ly="uw" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #555;background:#181820;color:#fff;cursor:pointer">🚇 Tunnels</button>
+            <button type="button" data-ly="event" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">❓ Events</button>
+            <button type="button" data-ly="roam" style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">👣 Roamers</button>
+          </div>
+        </div>
+        <div id="expVp" style="width:100%;height:min(620px,74vh);overflow:auto;background:#3b8ec2;cursor:grab;user-select:none">
+          <svg id="expSvg" viewBox="0 0 ${VB_W} ${VB_H}" width="${VB_W}" height="${VB_H}" style="display:block;background:#3b8ec2"></svg>
+        </div>
+        <div id="expInfo" style="padding:8px 12px;background:#fffdf5;color:#111;border-top:2px solid #111;font-size:13.5px">
+          <b>Walk hex-by-hex!</b> Your real 20×13 Cakeland Island sits inside the Great Inland Lake — cross <b>The Broken Bridge</b> (west) or <b>The Ancient Gate</b> (east) to explore the 60×38 continent!
+        </div>
+      </div>
+    `;
+
+    const vp = containerEl.querySelector('#expVp');
+    const svg = containerEl.querySelector('#expSvg');
+    const info = containerEl.querySelector('#expInfo');
+    const hudStats = containerEl.querySelector('#expHudStats');
+
+    function isWalkableBiome(b, st) {
+      if (['sea', 'lake', 'mtn', 'river'].includes(b)) return false;
+      if (b === 'cliff') return !!(st && st.steeds && st.steeds.includes('pogo'));
+      return true;
+    }
+
+    function stepTo(c, r) {
+      if (typeof BL_SYS === 'undefined') return;
+      if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+        info.innerHTML = `<b>🔒 View-only mode:</b> Open in another window or offline — reconnect so moves &amp; progress never get lost.`;
+        return;
+      }
+      const st = BL_SYS.load(), cur = unkey(st.at), b = biomeAt(c, r);
+      const d = hexDist(cur, [c, r]);
+      // Space Hopper ONLY hops across 1 water tile (sea/lake/river), NEVER over impassable mountains!
+      const canHop = d === 2 && st.steeds.includes('hopper') && isWalkableBiome(b, st) && hasWaterBetween(cur, [c, r]);
+      if (d !== 1 && !canHop) return;
+      if (!isWalkableBiome(b, st)) {
+        info.innerHTML = b === 'cliff'
+          ? `<b>🦘 Steep Cliff (${c},${r}):</b> Blocked without the <b>Sentient Pogo Stick</b> (F = kx cliff leap)!`
+          : `<b>⛔ Completely Blocked (${b === 'mtn' ? 'Impassable Mountain' : b}):</b> Cannot walk or hop onto this hex — follow a road, bridge, or mountain pass.`;
+        return;
+      }
+      // Enforce BOTH exact-hex AND zone-boundary Pacing Gates (impossible to walk around!)
+      let softWarn = '';
+      const gate = zoneGateFor(c, r);
+      if (gate) {
+        const gSt = BL_SYS.checkGate(gate.id, st);
+        if (!gSt.open) {
+          if (gate.type === 'hard') {
+            info.innerHTML = `<b>🔒 BLOCKED by ${gate.name}:</b> ${gSt.why}`;
+            return;
+          }
+          softWarn = ' · ⚠️ Fizzing Alkali Mist (−2 HP! Get Periodic Rank 2 to immunise!)';
+          if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
+            ADV.S.health = Math.max(1, ADV.S.health - 2);
+            try { if (ADV.save) ADV.save(); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: -2, healthFloor: 1 })).catch(() => {}); } catch (e) {}
+          }
+        }
+      }
+      const isBogSlow = b === 'bog' && !(st.steeds || []).includes('bin');
+      const freeChair = (st.activeSteed === 'chair' && (b === 'bridge' || b === 'gate_path')) || (st.activeClass === 'spring' && (b === 'cliff' || b === 'bridge'));
+      const costMoves = freeChair ? 0 : isBogSlow ? 2 : 1;
+      if (costMoves > 0 && BL_SYS.getMoves() < costMoves) {
+        info.innerHTML = isBogSlow
+          ? `<b>Sticky Bog!</b> Needs 2 moves to trudge through (or buy <b>Wheelie Bin with Ambitions</b> to glide across for 1 move!).`
+          : `<b>Out of moves for today!</b> Come back tomorrow (or do a revision mission / equip a Steed) for more moves!`;
+        return;
+      }
+      if (costMoves > 0 && !(BL_SYS.spendMoves ? BL_SYS.spendMoves(costMoves) : BL_SYS.spendMove())) return;
+      // Reload fresh state AFTER spendMove() so we never overwrite the decremented moves count!
+      const nextSt = BL_SYS.load();
+      const nextKey = c + ',' + r;
+      nextSt.at = nextKey;
+      if (!nextSt.visited.includes(nextKey)) nextSt.visited.push(nextKey);
+      BL_SYS.save(nextSt);
+      const stepNote = freeChair ? ' · 🪑 Swivel Chair free spin!' : isBogSlow ? ' · 🫧 Bog slow (−2 moves; Wheelie Bin ignores!)' : '';
+      info.innerHTML = `<b>${canHop ? '🟠 Hopped' : 'Stepped'} to (${c},${r})</b> · Biome: <b>${b.toUpperCase()}</b> · Moves left: <b>${BL_SYS.getMoves()}</b>${stepNote}${softWarn}`;
+      draw();
+      const hit = POIS.find(p => p.c === c && p.r === r);
+      if (hit) triggerPoi(hit);
+    }
+
+    function triggerPoi(p) {
+      info.innerHTML = `<b>${p.ic} ${p.name}</b> — ${p.desc} <span style="color:#6b7280">(${p.c},${p.r})</span>`;
+      if (p.cove && typeof BL_SYS !== 'undefined') {
+        const res = BL_SYS.award({ coins: 60, sci: p.sci || 'phys', rep: 15, onceKey: 'cove:' + p.cove });
+        info.innerHTML = res.ok
+          ? `<b>📦 ${p.name} Looted!</b> +60 coins &amp; +15 Guild Rep${res.rankedUp || ''}!`
+          : `<b>📦 ${p.name}:</b> Already looted today — come back tomorrow for a fresh tide!`;
+        draw();
+        return;
+      }
+      if (p.spring && typeof BL_SYS !== 'undefined') {
+        const res = BL_SYS.award({ coins: 0, onceKey: 'valley_spring' });
+        if (res.ok) {
+          BL_SYS.addMoves(2);
+          let manaNote = '';
+          if (BL_SYS.load().activeClass === 'barista' && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
+            const cap = (ADV.stats && ADV.stats().mana) || 20;
+            ADV.S.mana = Math.min(cap, ADV.S.mana + 3);
+            try { if (ADV.save) ADV.save(); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
+            manaNote = ' &amp; <b>+3 Mana</b> (Bunsen Barista)';
+          }
+          info.innerHTML = `<b>🌿 Equilibrium Valley Spring!</b> You drink from the glowing Rivendell waterfall — <b>+2 Bonus Moves</b>${manaNote} restored!`;
+          draw();
+        } else {
+          info.innerHTML = `<b>🌿 Equilibrium Valley Spring:</b> Already refreshed at the spring today — enjoy the bioluminescent view!`;
+        }
+        return;
+      }
+      if (!hubPanel) return;
+      if (p.hubTab && typeof BL_SYS !== 'undefined') {
+        hubPanel.hidden = false;
+        BL_SYS.renderHub(hubPanel, p.hubTab, draw, jumpZone);
+      } else if (p.firstlab && typeof BL_END !== 'undefined') BL_END.openFirstLab(hubPanel, draw);
+      else if (p.boss && typeof BL_END !== 'undefined') BL_END.openBoss(p.boss, hubPanel, draw);
+      else if (p.den && typeof BL_END !== 'undefined') BL_END.openDen(p.den, hubPanel, draw);
+      else if (typeof BL_DUN !== 'undefined') {
+        if (p.dun) BL_DUN.openDungeon(p.dun, hubPanel, () => draw());
+        else if (p.shop) BL_DUN.openShop(p.shop, hubPanel, draw);
+        else if (p.odd) BL_DUN.openOddity(p.odd, hubPanel, draw);
+      }
+    }
+
+    function draw() {
+      const st = (typeof BL_SYS !== 'undefined') ? BL_SYS.load() : { at: '20,28', visited: ['20,28'], steeds: [] };
+      const cur = unkey(st.at);
+      const visPts = (st.visited || ['20,28']).map(unkey);
+      const sight = (st.charms && st.charms.includes('ruler')) ? 3 : 2;
+      const isVis = (c, r) => !fogOn || visPts.some(p => hexDist(p, [c, r]) <= sight);
+      if (hudStats && typeof BL_SYS !== 'undefined') {
+        hudStats.textContent = `🪙 ${BL_SYS.getCoins()}c · 👣 ${BL_SYS.getMoves()} moves · 📍 (${cur[0]},${cur[1]})`;
+      }
+      svg.innerHTML = renderContinentSVG({
+        wxId: wx.id, fogOn, isVis, layers, state: st, cur, isWalkable: isWalkableBiome, kevin, exam
+      });
+
+      svg.querySelectorAll('[data-hex]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
+        const [hc, hr] = el.dataset.hex.split(',').map(Number);
+        stepTo(hc, hr);
+      });
+      svg.querySelectorAll('[data-livek]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
+        const P = (typeof BL !== 'undefined' && BL.PLACES) ? BL.PLACES[el.dataset.livek] : null;
+        if (P) info.innerHTML = `<b>🏝️ Live Cakeland · ${escSvg(P.name)}</b> (square <code>${el.dataset.livek}</code>) — ${escSvg(P.text)}`;
+      });
+      svg.querySelectorAll('[data-poi]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
+        const p = POIS[+el.dataset.poi]; if (!p) return;
+        const g = zoneGateFor(p.c, p.r);
+        if ((!isDev || fogOn) && g && g.type === 'hard' && typeof BL_SYS !== 'undefined' && !BL_SYS.checkGate(g.id, st).open) {
+          info.innerHTML = `<b>🔒 ${p.name} is behind ${g.name}:</b> ${BL_SYS.checkGate(g.id, st).why}`;
+          return;
+        }
+        const needStand = !!(p.cove || p.spring);
+        const maxDist = needStand ? 0 : 1;
+        const dHere = hexDist(cur, [p.c, p.r]);
+        if ((isDev && !fogOn) || dHere <= maxDist) triggerPoi(p);
+        else if (needStand && (dHere === 1 || (dHere === 2 && (st.steeds || []).includes('hopper')))) stepTo(p.c, p.r);
+        else info.innerHTML = `<b>${p.ic} ${p.name}</b> — ${needStand ? 'Step onto this hex' : 'Walk right up next to it (distance ≤ 1)'} to interact!`;
+      });
+      svg.querySelectorAll('[data-gate]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
+        const g = GATES[+el.dataset.gate]; if (!g) return;
+        const gst = (typeof BL_SYS !== 'undefined') ? BL_SYS.checkGate(g.id) : { open: false, why: g.req };
+        if ((gst.open || g.type === 'soft') && hexDist(cur, [g.c, g.r]) === 1) { stepTo(g.c, g.r); return; }
+        info.innerHTML = `<b>${gst.open ? '🔓 UNLOCKED' : '🔒 LOCKED'}: ${g.name}</b> (${g.type.toUpperCase()} GATE) — <b>Status:</b> ${gst.why} ${g.desc}`;
+      });
+      svg.querySelectorAll('[data-uw]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
+        const u = UNDERWORLD_LINKS[+el.dataset.uw]; if (!u || typeof BL_SYS === 'undefined') return;
+        const curS = BL_SYS.load(), pos = unkey(curS.at);
+        const unlocked = (u.id === 'UW1' && (curS.questsDone || []).includes('uw1'))
+          || (u.id === 'UW2' && ((curS.guilds && curS.guilds.chem >= 2) || (curS.bossesDefeated || []).includes('pentahydrate')))
+          || (u.id === 'UW3' && (curS.firstLabStage || 0) >= 2);
+        if (!unlocked) { info.innerHTML = `<b>🔒 Underworld Shortcut Locked (${u.name}):</b> ${u.req}`; return; }
+        const a = u.path[0], b = u.path[u.path.length - 1];
+        const nearA = hexDist(pos, a) <= 2, nearB = hexDist(pos, b) <= 2;
+        if (!nearA && !nearB && !(isDev && !fogOn)) {
+          info.innerHTML = `<b>🚇 ${u.name} (UNLOCKED!):</b> Stand near either entrance (${a[0]},${a[1]}) or (${b[0]},${b[1]}) and click this tunnel for free 0-move travel!`;
+          return;
+        }
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+          info.innerHTML = `<b>🔒 View-only mode:</b> Reconnect to travel through Underworld shortcuts.`;
+          return;
+        }
+        const dest = nearA ? b : a, dk = dest[0] + ',' + dest[1];
+        curS.at = dk; if (!curS.visited.includes(dk)) curS.visited.push(dk);
+        BL_SYS.save(curS); draw(); applyZoom(zoom, dest[0], dest[1]);
+        info.innerHTML = `<b>🚇 Travelled Underworld Shortcut (${u.name}) to (${dest[0]},${dest[1]}) for 0 moves!</b>`;
+      });
+      svg.querySelectorAll('[data-roam]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
+        const rm = [kevin, exam][+el.dataset.roam]; if (!rm) return;
+        if ((isDev && !fogOn) || hexDist(cur, [rm.c, rm.r]) <= 1) {
+          if (typeof BL_END !== 'undefined' && BL_END.openRoamer && hubPanel) BL_END.openRoamer(rm, hubPanel, draw);
+          else info.innerHTML = `<b>👣 ROAMING TODAY (${rm.c},${rm.r}): ${rm.npc.name}</b> — ${rm.npc.desc}`;
+        } else {
+          info.innerHTML = `<b>👣 ROAMING TODAY (${rm.c},${rm.r}): ${rm.npc.name}</b> — Walk right up next to them (distance ≤ 1) for a +35c roaming encounter! ${rm.npc.desc}`;
+        }
+      });
+      svg.querySelectorAll('[data-flavour]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
+        const f = FLAVOUR_LANDMARKS[+el.dataset.flavour]; if (!f) return;
+        info.innerHTML = `<b>🏛️ Landmark · ${escSvg(f.name)}</b> (${f.c},${f.r}) — ${escSvg(f.desc)}`;
+      });
+      svg.querySelectorAll('[data-seadet]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
+        const sd = SEA_DETAILS[+el.dataset.seadet]; if (!sd) return;
+        info.innerHTML = `<b>⛵ Revision Sea · ${escSvg(sd.name)}</b> — ${escSvg(sd.desc)}`;
+      });
+      svg.querySelectorAll('[data-zone]').forEach(el => el.onclick = () => {
+        const z = ZONES.find(x => x.id === el.dataset.zone); if (!z) return;
+        info.innerHTML = `<b>${z.name}</b> (Ring ${z.ring}) — ${z.desc}`;
+      });
+    }
+
+    function applyZoom(zMode, fc, fr) {
+      zoom = zMode;
+      const vw = vp.clientWidth || 1200;
+      const sc = zMode === 'fit' ? Math.max(0.52, vw / VB_W) : parseFloat(zMode);
+      svg.style.width = Math.round(VB_W * sc) + 'px';
+      svg.style.height = Math.round(VB_H * sc) + 'px';
+      containerEl.querySelectorAll('#expZoomBar button').forEach(b => {
+        const on = b.dataset.z === String(zMode);
+        b.style.background = on ? '#facc15' : '#181820'; b.style.color = on ? '#111' : '#fff';
+      });
+      if (fc != null && fr != null) {
+        const [px, py] = hPos(fc, fr);
+        vp.scrollLeft = Math.max(0, px * sc - vp.clientWidth / 2);
+        vp.scrollTop = Math.max(0, py * sc - vp.clientHeight / 2);
+      }
+    }
+
+    const zSel = containerEl.querySelector('#expZoneSelect');
+    if (zSel) zSel.onchange = () => {
+      const z = ZONES.find(x => x.id === zSel.value); if (!z) return;
+      applyZoom('1.4', z.c, z.r);
+      info.innerHTML = `<b>${z.name}</b> (Ring ${z.ring}) — ${z.desc}`;
+      zSel.value = '';
+    };
+    containerEl.querySelectorAll('#expZoomBar button').forEach(b => b.onclick = () => applyZoom(b.dataset.z));
+    containerEl.querySelectorAll('#expLayerBar button').forEach(b => b.onclick = () => {
+      const k = b.dataset.ly; layers[k] = !layers[k];
+      b.style.background = layers[k] ? '#facc15' : '#181820'; b.style.color = layers[k] ? '#111' : '#fff';
+      draw();
+    });
+    const hubPanel = containerEl.querySelector('#expHubPanel');
+    const hubBtn = containerEl.querySelector('#expHubBtn');
+    const jumpZone = zid => {
+      const z = ZONES.find(x => x.id === zid); if (!z) return;
+      if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+        info.innerHTML = `<b>🔒 View-only mode:</b> Reconnect to fly via Barnaby's Pigeon Post.`;
+        return;
+      }
+      if (typeof BL_SYS !== 'undefined') {
+        const s = BL_SYS.load();
+        const g = zoneGateFor(z.c, z.r);
+        const mailbagBypass = zid === 'crammer' && (s.questsDone || []).includes('mailbag');
+        if (g && g.type === 'hard' && !mailbagBypass && !BL_SYS.checkGate(g.id, s).open) {
+          info.innerHTML = `<b>🔒 Barnaby cannot fly to ${z.name} yet:</b> ${BL_SYS.checkGate(g.id, s).why}`;
+          return;
+        }
+        const k = z.c + ',' + z.r;
+        s.at = k; if (!s.visited.includes(k)) s.visited.push(k);
+        BL_SYS.save(s); draw();
+      }
+      applyZoom('2.2', z.c, z.r);
+      info.innerHTML = `<b>🕊️ Flew to ${z.name}</b> (Ring ${z.ring}) — ${z.desc}`;
+    };
+    const fogBtn = containerEl.querySelector('#expFogBtn');
+    if (fogBtn) fogBtn.onclick = () => {
+      fogOn = !fogOn;
+      fogBtn.textContent = fogOn ? '🌫️ Fog: ON' : '👁️ Fog: OFF';
+      fogBtn.style.background = fogOn ? '#334155' : '#16a34a';
+      draw();
+    };
+    const devBtn = containerEl.querySelector('#expDevBtn');
+    if (devBtn && typeof BL_SYS !== 'undefined') devBtn.onclick = () => {
+      BL_SYS.addMoves(5);
+      BL_SYS.award({ coins: 100 });
+      draw();
+      info.innerHTML = `<b>🛠 Staging Test Boost:</b> +5 moves &amp; +100 coins added!`;
+    };
+    if (hubBtn && hubPanel && typeof BL_SYS !== 'undefined') {
+      hubBtn.onclick = () => {
+        hubPanel.hidden = !hubPanel.hidden;
+        if (!hubPanel.hidden) BL_SYS.renderHub(hubPanel, 'guilds', draw, jumpZone);
+      };
+    }
+    const chainsBtn = containerEl.querySelector('#expChainsBtn');
+    if (chainsBtn && hubPanel && typeof BL_END !== 'undefined') {
+      chainsBtn.onclick = () => BL_END.openChains(hubPanel, draw);
+    }
+    const labBtn = containerEl.querySelector('#expLabBtn');
+    if (labBtn && hubPanel && typeof BL_END !== 'undefined') {
+      labBtn.onclick = () => BL_END.openFirstLab(hubPanel, draw);
+    }
+    const noticeBtn = containerEl.querySelector('#expNoticeBtn');
+    if (noticeBtn) noticeBtn.onclick = () => {
+      if (hubPanel && typeof BL_END !== 'undefined' && BL_END.openNoticeboard) {
+        BL_END.openNoticeboard(board, hubPanel, draw);
+      } else {
+        info.innerHTML = `<b>📋 Weekly Noticeboard (${board.week} · Zero-Admin Auto-Rotation):</b> ` +
+          board.items.map(b => `<b>${b.title}</b> (${b.reward})`).join(' &nbsp;|&nbsp; ');
+      }
+    };
+    const backBtn = containerEl.querySelector('#expBackBtn');
+    if (backBtn && opts.onBack) backBtn.onclick = opts.onBack;
+
+    let down = false, didDrag = false, sx = 0, sy = 0, sl = 0, st = 0;
+    const onMove = e => {
+      if (!down) return;
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > 5) didDrag = true;
+      vp.scrollLeft = sl - (e.clientX - sx); vp.scrollTop = st - (e.clientY - sy);
+    };
+    const onUp = () => { down = false; setTimeout(() => { didDrag = false; }, 0); };
+    const onKey = e => { if (e.key === 'Escape' && hubPanel && !hubPanel.hidden) hubPanel.hidden = true; };
+    if (containerEl._expCleanup) containerEl._expCleanup();
+    vp.addEventListener('mousedown', e => { if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw],[data-flavour],[data-seadet]')) return; down = true; didDrag = false; sx = e.clientX; sy = e.clientY; sl = vp.scrollLeft; st = vp.scrollTop; });
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+    window.addEventListener('keydown', onKey);
+    containerEl._expCleanup = () => { window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp); window.removeEventListener('keydown', onKey); };
+
+    const startPos = (typeof BL_SYS !== 'undefined') ? unkey(BL_SYS.load().at) : [20, 28];
+    _activeDraw = draw;
+    _activeCenter = (fc, fr) => applyZoom(zoom, fc, fr);
+    draw();
+    applyZoom(zoom, startPos[0], startPos[1]);
+    if (typeof BL_SYS !== 'undefined' && BL_SYS.syncFromCloud) {
+      BL_SYS.syncFromCloud().then(updated => {
+        if (updated) {
+          draw();
+          const p = unkey(BL_SYS.load().at);
+          applyZoom(zoom, p[0], p[1]);
+        }
+      });
+    }
+  }
+
+  return { CCOLS, CROWS, HEART_C0, HEART_R0, EXP_ROWS_TXT, heartTileAt, subTileAt, ZONES, WATER_LABELS, GATES, UNDERWORLD_LINKS, POIS, FLAVOUR_LANDMARKS, SEA_DETAILS, ROAMERS, ROADS, WEATHER_MODES, NOTICE_POOL, BIOME_GATE, zoneGateFor, hasWaterBetween, biomeAt, dailyWeather, weeklyBounties, roamingPos, renderContinentSVG, mount, refresh };
+})();

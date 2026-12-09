@@ -44,18 +44,27 @@ const QE = (() => {
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const inst = q => (q.gen ? { ...q, ...q.gen(R) } : q);
 
-  /* ---------- dates ---------- */
-  const TODAY = (() => { const m = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search); if (m) return m[1]; const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+  /* ---------- dates (calibrated against network clock via CBSNet; ?today= gated to localhost/sim/admin) ---------- */
+  function calcToday() {
+    if (window.CBSNet && typeof CBSNet.today === 'function') return CBSNet.today();
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
   const dayNum = s => Math.round(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5);
   function isoWeek(s) {
     const d = new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10))); const day = d.getUTCDay() || 7;
     d.setUTCDate(d.getUTCDate() + 4 - day); const y0 = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
     return d.getUTCFullYear() + '-W' + String(Math.ceil(((d - y0) / 864e5 + 1) / 7)).padStart(2, '0');
   }
-  const WEEK = isoWeek(TODAY);
   /* rolling 7 days: today and the 6 days before (user, 16 Nov: "a running last 7 days" instead of Monday–Sunday) */
   const dstrOf = n => { const d = new Date(n * 864e5); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); };
-  const LAST7 = [...Array(7)].map((_, i) => dstrOf(dayNum(TODAY) - i));
+  const makeLast7 = t => [...Array(7)].map((_, i) => dstrOf(dayNum(t) - i));
+  let TODAY = calcToday(), WEEK = isoWeek(TODAY), LAST7 = makeLast7(TODAY);
+  function refreshClock() {
+    const next = calcToday();
+    if (next !== TODAY) { TODAY = next; WEEK = isoWeek(TODAY); LAST7 = makeLast7(TODAY); }
+    return TODAY;
+  }
   /* right answers per day per science { 'YYYY-MM-DD': { B, C, P } }; days before PROG.dc existed are
      backfilled from each question's last-correct date (a lower bound), taking the larger of the two */
   function dayCounts(p) {
@@ -144,9 +153,9 @@ const QE = (() => {
   function readLookLocal() { return { look: ls.get(LOOK_KEYS.look), eq: ls.get(LOOK_KEYS.eq), nick: localStorage.getItem(LOOK_KEYS.nick) }; }
   function writeLookLocal(g) {
     try {
-      if (g.look) localStorage.setItem(LOOK_KEYS.look, JSON.stringify(g.look));
-      if (g.eq) localStorage.setItem(LOOK_KEYS.eq, JSON.stringify(g.eq));
-      if (g.nick) localStorage.setItem(LOOK_KEYS.nick, g.nick);
+      if (g && g.look) localStorage.setItem(LOOK_KEYS.look, JSON.stringify(g.look)); else localStorage.removeItem(LOOK_KEYS.look);
+      if (g && g.eq) localStorage.setItem(LOOK_KEYS.eq, JSON.stringify(g.eq)); else localStorage.removeItem(LOOK_KEYS.eq);
+      if (g && g.nick) localStorage.setItem(LOOK_KEYS.nick, g.nick); else localStorage.removeItem(LOOK_KEYS.nick);
     } catch (e) {}
   }
   function syncLookIntoGame() {
@@ -173,7 +182,42 @@ const QE = (() => {
     return within(FB.rtdb.ref(path).once('value').then(x => x.val()), ms);
   }
 
-  function writeLocal() { const u = FB.user ? FB.user.uid : (FB.known ? null : uid0); ls.set(progKey(u), PROG); ls.set(gameKey(u), GAME); }
+  function activeUid() { return FB.user ? FB.user.uid : (FB.known ? null : uid0); }
+  function reconcileLocal() {
+    const u = activeUid();
+    const diskP = ls.get(progKey(u)), diskG = ls.get(gameKey(u));
+    let changed = false;
+    if (diskP) {
+      const beforeP = PROG.updatedAt || 0;
+      PROG = mergeProg(PROG, Object.assign(blank(), diskP));
+      if ((diskP.updatedAt || 0) > beforeP) { cardsV++; changed = true; }
+    }
+    if (diskG) {
+      const beforeG = GAME.updatedAt || 0;
+      GAME = mergeGame(GAME, Object.assign(gblank(), diskG), false);
+      if ((diskG.updatedAt || 0) > beforeG) { writeLookLocal(GAME); changed = true; }
+    }
+    return changed;
+  }
+  function writeLocal() {
+    const u = activeUid();
+    const diskP = ls.get(progKey(u)), diskG = ls.get(gameKey(u));
+    if (diskP) { PROG = mergeProg(Object.assign(blank(), diskP), PROG); cardsV++; }
+    if (diskG) GAME = mergeGame(Object.assign(gblank(), diskG), GAME, false);
+    ls.set(progKey(u), PROG); ls.set(gameKey(u), GAME);
+  }
+  if (typeof window !== 'undefined' && window.addEventListener && !window.QE_PASSIVE) {
+    window.addEventListener('storage', e => {
+      if (!e || !e.key) return;
+      const u = activeUid();
+      if (e.key === progKey(u) || e.key === gameKey(u)) {
+        if (reconcileLocal()) emit();
+      } else if (e.key === LOOK_KEYS.look || e.key === LOOK_KEYS.eq) {
+        const diskG = ls.get(gameKey(u));
+        if (diskG && (diskG.updatedAt || 0) >= (GAME.updatedAt || 0)) { if (reconcileLocal()) emit(); }
+      }
+    });
+  }
 
   function securedStats() {
     let securedQ = 0, securedP = 0;
@@ -215,9 +259,36 @@ const QE = (() => {
   function pointSummary() { const o = {}; for (const k in POINT_QS) { const st = pointState(k); if (st.started) o[k] = st.rusty ? 'r' : st.secured ? 's' : 'l'; } return o; }
   const googleName = () => { const n = (FB.user && FB.user.displayName || 'Student').trim().split(/\s+/); return n[0] + (n.length > 1 ? ' ' + n[n.length - 1][0] + '.' : ''); };
   function boardName() { return GAME.nick && !checkName(GAME.nick) ? cleanName(GAME.nick) : googleName(); }
+  let lastRemoteSync = 0;
+  async function reloadRemote(ms = 6000) {
+    if (!FB.ok || !FB.user) return false;
+    refreshClock();
+    const snap = window.CBSNet ? await CBSNet.fsGet('users', FB.user.uid, ms) : await within(FB.db.collection('users').doc(FB.user.uid).get(), ms);
+    const data = (snap && snap.exists && snap.data()) || {};
+    const remote = Object.assign(blank(), data.specQuiz || {}), remoteG = Object.assign(gblank(), data.questing || {});
+    PROG = mergeProg(PROG, remote); cardsV++;
+    GAME = mergeGame(GAME, remoteG, false);
+    if ((remoteG.updatedAt || 0) >= (GAME.updatedAt || 0)) writeLookLocal(GAME);
+    lastRemoteSync = Date.now();
+    ls.set(progKey(FB.user.uid), PROG); ls.set(gameKey(FB.user.uid), GAME);
+    emit();
+    return true;
+  }
   async function saveRemote() {
     if (!FB.ok || !FB.user) return;
+    refreshClock();
+    reconcileLocal();
     FB.status = 'saving'; emit();
+    /* Guard against cross-device / incognito split-brain: merge fresher remote state before overwriting */
+    if (lastRemoteSync && Date.now() - lastRemoteSync > 15000) {
+      try {
+        const snap = window.CBSNet ? await CBSNet.fsGet('users', FB.user.uid, 3500) : await within(FB.db.collection('users').doc(FB.user.uid).get(), 3500);
+        const data = (snap && snap.exists && snap.data()) || {};
+        if (data.specQuiz) { PROG = mergeProg(Object.assign(blank(), data.specQuiz), PROG); cardsV++; }
+        if (data.questing) GAME = mergeGame(Object.assign(gblank(), data.questing), GAME, false);
+        ls.set(progKey(FB.user.uid), PROG); ls.set(gameKey(FB.user.uid), GAME);
+      } catch (e) { /* proceed with local merge if read times out */ }
+    }
     const st = securedStats();
     const body = {
       email: FB.user.email || null, displayName: FB.user.displayName || null, lastAccess: new Date().toISOString(),
@@ -227,8 +298,15 @@ const QE = (() => {
     try {
       if (window.CBSNet) await CBSNet.fsSetMerge('users', FB.user.uid, body, { ms: 10000 });
       else await within(FB.db.collection('users').doc(FB.user.uid).set(body, { merge: true }), 10000);
+      lastRemoteSync = Date.now();
       FB.status = 'saved';
-    } catch (e) { console.error('Questing save failed', e); FB.status = 'error'; }
+      if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Quiz & Breadventure');
+    } catch (e) {
+      console.error('Questing save failed', e); FB.status = 'error';
+      if (window.CBSNet && CBSNet.reportSaveFailure) {
+        CBSNet.reportSaveFailure({ area: 'Quiz & Breadventure', detail: (e && e.message) || e, retry: () => saveRemote() });
+      }
+    }
     emit();
     if (FB.rtdb || window.CBSNet) {
       const row = { name: boardName(), xp: PROG.xp, rank: rankIndex(PROG.xp), pts: st.securedP, wk: WEEK, wkCorrect: PROG.weeks[WEEK] || 0,
@@ -250,18 +328,23 @@ const QE = (() => {
     const before = sig();
     if (!u) {
       ls.del(UID_KEY); uid0 = null; if (window.CBSCourse) CBSCourse.update(null, null);
-      PROG = readProg(null); cardsV++; GAME = readGame(null); syncLookIntoGame(); writeLocal(); FB.status = 'local';
+      writeLookLocal(null);
+      PROG = readProg(null); cardsV++; GAME = readGame(null); FB.status = 'local';
     } else {
       FB.status = 'loading'; emit();
       try {
         const snap = window.CBSNet ? await CBSNet.fsGet('users', u.uid, 10000) : await within(FB.db.collection('users').doc(u.uid).get(), 10000);
         const data = (snap.exists && snap.data()) || {};
         const remote = Object.assign(blank(), data.specQuiz || {}), remoteG = Object.assign(gblank(), data.questing || {});
+        const anonG = readGame(null);
+        const hasAnonGame = !!(anonG.coins || (anonG.bag && anonG.bag.length) || (anonG.pool && (anonG.pool.hp || anonG.pool.mana)));
         PROG = mergeProg(mergeProg(remote, readProg(u.uid)), readProg(null)); cardsV++;
-        GAME = mergeGame(mergeGame(remoteG, readGame(u.uid)), readGame(null), true);
-        if ((remoteG.updatedAt || 0) >= (GAME.updatedAt || 0)) writeLookLocal(GAME); else syncLookIntoGame();
+        GAME = mergeGame(remoteG, readGame(u.uid), false);
+        if (hasAnonGame) GAME = mergeGame(GAME, anonG, true);
+        writeLookLocal(GAME);
         ls.del(progKey(null)); ls.del(gameKey(null));
         ls.set(UID_KEY, u.uid); uid0 = u.uid;
+        lastRemoteSync = Date.now();
         writeLocal();
         /* update course before saving summary so a Single Award student on a new browser doesn't write Double Award totals */
         if (window.CBSCourse) {
@@ -311,6 +394,7 @@ const QE = (() => {
     cardIdxV = cardsV; cardIdxCache = o; return o;
   }
   function pointState(key) {
+    refreshClock();
     const qs = POINT_QS[key] || []; if (!qs.length) return { has: false };
     let total = 0, sec = 0, seen = 0, last = '';
     for (const q of qs) { const s = qState(q.id); total += qWeight(q); if (s.c === 2) sec += qWeight(q); if (s.n) seen++; if (s.l && s.l > last) last = s.l; }
@@ -408,6 +492,7 @@ const QE = (() => {
 
   /* ---------- answering ---------- */
   function recordAnswer(q, ok) {
+    refreshClock();
     try { Object.keys(sessionStorage).filter(k => k.startsWith('cbs.work.')).forEach(k => sessionStorage.removeItem(k)); } catch (e) {}   // the "To do !" count (/js/openwork.js) may have changed
     const s = Object.assign({ c: 0, n: 0, r: 0 }, PROG.q[q.id]), before = pointState(q.s), notes = [];
     s.n++;
@@ -447,14 +532,18 @@ const QE = (() => {
 
   /* ---------- flashcards ---------- */
   const HEAL_MISSION = 2, CARD = { xp: 2, xpCap: 60, hp: 1, mana: 1, coinEvery: 5, coinCap: 6, doneAt: 15 };
-  function earn({ hp = 0, mana = 0 } = {}) {
+  function earn({ hp = 0, mana = 0, xp = 0 } = {}) {
     GAME.pool = GAME.pool || { hp: 0, mana: 0 };
-    GAME.pool.hp = Math.min(200, (GAME.pool.hp || 0) + hp); GAME.pool.mana = Math.min(200, (GAME.pool.mana || 0) + mana);
+    if (hp) GAME.pool.hp = Math.min(200, (GAME.pool.hp || 0) + hp);
+    if (mana) GAME.pool.mana = Math.min(200, (GAME.pool.mana || 0) + mana);
+    if (xp > 0) { PROG.xp = Math.min(500000, (PROG.xp || 0) + Math.round(xp)); PROG.updatedAt = Date.now(); }
     GAME.updatedAt = Date.now();
+    if (xp > 0) save();
   }
   /* the map takes what's waiting in the pool (it caps Health/mana itself) */
-  function takePool() { const p = Object.assign({ hp: 0, mana: 0 }, GAME.pool); if (p.hp || p.mana) { GAME.pool = { hp: 0, mana: 0 }; GAME.updatedAt = Date.now(); save(); } return p; }
+  function takePool() { reconcileLocal(); const p = Object.assign({ hp: 0, mana: 0 }, GAME.pool); if (p.hp || p.mana) { GAME.pool = { hp: 0, mana: 0 }; GAME.updatedAt = Date.now(); save(); } return p; }
   function cardDay() {
+    refreshClock();
     GAME.cd = GAME.cd || {};
     const keep = Object.keys(GAME.cd).sort().slice(-14); for (const k in GAME.cd) if (!keep.includes(k)) delete GAME.cd[k];
     return GAME.cd[TODAY] = GAME.cd[TODAY] || { n: 0, xp: 0, coins: 0, due: null, done: false, seen: [] };
@@ -565,6 +654,8 @@ const QE = (() => {
   /* a finished mission: counts it, adds coins and loot, saves everything.
      countDay = false when a student doesn't hit the honest-effort floor (< 3 right incl. Second Wind), so spam-clicking never earns daily moves/loot. */
   function finishMission({ coins = 0, loot = null, right = 0, countDay = true } = {}) {
+    refreshClock();
+    reconcileLocal();
     if ((!FB.user || !window.__cbsAuthApproved) && window.CBSAuth && CBSAuth.recordFreeMission) {
       CBSAuth.recordFreeMission();
     } else if (!FB.user) {
@@ -578,7 +669,7 @@ const QE = (() => {
     GAME.updatedAt = Date.now();
     return save(true);
   }
-  function missionsToday() { return GAME.days[TODAY] || 0; }
+  function missionsToday() { refreshClock(); return GAME.days[TODAY] || 0; }
   function gameChanged() { GAME.updatedAt = Date.now(); save(); }
   /* stats screen counters (17 Nov, user: "squares stepped on, items, monsters fought etc."): GAME.tally = { key: count },
      GAME.seen = { 'm:<den>' | 'd:<dungeon>' | … : first date }. Kept as maxima / earliest dates when copies merge. */
@@ -638,10 +729,11 @@ const QE = (() => {
   return {
     get prog() { return PROG; }, get game() { return GAME; }, get user() { return FB.user; }, get status() { return FB.status; }, get known() { return FB.known; },
     get online() { return FB.ok; }, set busy(v) { busy = !!v; }, get busy() { return busy; },
-    TODAY, WEEK, RUST_DAYS, MISSION_LEN, POINTS, POINT_QS, tally, mark, log, onChange: f => listeners.push(f), checkName, cleanName, googleName, boardName, requestName,
-    signIn, signOut, save, within, rtGet, setHide, gameChanged, syncLook: () => { if (syncLookIntoGame()) save(); },
+    get TODAY() { return refreshClock(); }, get WEEK() { refreshClock(); return WEEK; }, get LAST7() { refreshClock(); return LAST7; },
+    RUST_DAYS, MISSION_LEN, POINTS, POINT_QS, tally, mark, log, onChange: f => listeners.push(f), checkName, cleanName, googleName, boardName, requestName,
+    signIn, signOut, save, reloadRemote, reconcileLocal, within, rtGet, setHide, gameChanged, syncLook: () => { if (syncLookIntoGame()) save(); },
     qState, pointState, subState, allSubs, suggestion, picks, readySummary, stats, securedBySci,
     recordAnswer, buildMission, finishMission, missionsToday, board, report, REPORT_REASONS, shuffle,
-    inst, analyse, isoWeek, last7, boardLast7, dayCounts, LAST7, recordCard, importCards, cardsDue, cardsToday, cardsTarget, revisedToday, weakPoints, earn, takePool, CARD, HEAL_MISSION, CARDS_ON,
+    inst, analyse, isoWeek, last7, boardLast7, dayCounts, recordCard, importCards, cardsDue, cardsToday, cardsTarget, revisedToday, weakPoints, earn, takePool, CARD, HEAL_MISSION, CARDS_ON,
   };
 })();

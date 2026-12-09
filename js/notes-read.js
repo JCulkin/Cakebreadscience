@@ -69,14 +69,22 @@
     if (!uid) return;
     const payload = { notesRead: {} };
     payload.notesRead[k] = val;
+    const retry = () => persistKey(k, val);
     if (window.CBSNet && CBSNet.fsSetMerge) {
-      CBSNet.fsSetMerge('users', uid, payload, { mergeMaps: ['notesRead'], ms: 8000 })
-        .catch(e => console.warn('[notes-read] Firestore save failed', e));
-      return;
+      return CBSNet.fsSetMerge('users', uid, payload, { mergeMaps: ['notesRead'], ms: 8000 })
+        .then(() => { if (CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Revision Notes'); })
+        .catch(e => {
+          console.warn('[notes-read] Firestore save failed', e);
+          if (CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Revision Notes', detail: (e && e.message) || e, retry });
+        });
     }
     if (window.firebase && firebase.apps && firebase.apps.length && firebase.firestore) {
-      firebase.firestore().collection('users').doc(uid).set(payload, { merge: true })
-        .catch(e => console.warn('[notes-read] Firestore SDK save failed', e));
+      return firebase.firestore().collection('users').doc(uid).set(payload, { merge: true })
+        .then(() => { if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Revision Notes'); })
+        .catch(e => {
+          console.warn('[notes-read] Firestore SDK save failed', e);
+          if (window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Revision Notes', detail: (e && e.message) || e, retry });
+        });
     }
   }
 
@@ -106,36 +114,42 @@
     writeLocal(uid, data);
     emit();
 
+    const reqUid = u.uid;
     let remoteDoc = null;
     try {
       if (window.CBSNet && CBSNet.fsGet) {
-        remoteDoc = await CBSNet.fsGet('users', uid, 7000);
+        const snap = await CBSNet.fsGet('users', reqUid, 7000);
+        remoteDoc = snap && snap.exists ? snap.data() : null;
       } else if (window.firebase && firebase.apps && firebase.apps.length && firebase.firestore) {
-        const snap = await firebase.firestore().collection('users').doc(uid).get();
+        const snap = await firebase.firestore().collection('users').doc(reqUid).get();
         remoteDoc = snap && snap.exists ? snap.data() : null;
       }
     } catch (e) {
       console.warn('[notes-read] Firestore load failed', e);
       return;
     }
+    if (uid !== reqUid) return;
 
-    const remote = cleanMap(remoteDoc && remoteDoc.notesRead);
+    const rawRemote = (remoteDoc && remoteDoc.notesRead && typeof remoteDoc.notesRead === 'object') ? remoteDoc.notesRead : {};
+    const remote = cleanMap(rawRemote);
     const merged = Object.assign({}, remote);
     const toPush = {};
     Object.keys(localAnon).forEach(k => {
-      if (!merged[k]) { merged[k] = localAnon[k]; toPush[k] = localAnon[k]; }
+      if (!merged[k] && rawRemote[k] !== null) { merged[k] = localAnon[k]; toPush[k] = localAnon[k]; }
     });
     data = merged;
-    writeLocal(uid, data);
+    writeLocal(reqUid, data);
     if (Object.keys(toPush).length) {
+      const clearAnon = () => { try { localStorage.removeItem(LS_PREFIX + 'anon'); } catch (e) {} };
       if (window.CBSNet && CBSNet.fsSetMerge) {
-        CBSNet.fsSetMerge('users', uid, { notesRead: toPush }, { mergeMaps: ['notesRead'], ms: 8000 })
+        CBSNet.fsSetMerge('users', reqUid, { notesRead: toPush }, { mergeMaps: ['notesRead'], ms: 8000 })
+          .then(clearAnon)
           .catch(e => console.warn('[notes-read] anon merge failed', e));
       } else if (window.firebase && firebase.firestore) {
-        firebase.firestore().collection('users').doc(uid).set({ notesRead: toPush }, { merge: true })
+        firebase.firestore().collection('users').doc(reqUid).set({ notesRead: toPush }, { merge: true })
+          .then(clearAnon)
           .catch(e => console.warn('[notes-read] anon merge failed', e));
       }
-      try { localStorage.removeItem(LS_PREFIX + 'anon'); } catch (e) {}
     }
     emit();
   }

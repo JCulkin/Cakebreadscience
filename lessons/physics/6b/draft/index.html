@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Physics 6b · Magnetism · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/study.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-07" data-topic="physics/6b">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Physics · 6 Magnetism and electromagnetism</div>
+    <h1>6b <span>Magnetism</span></h1>
+  </div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="wrap">
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 6.2–6.7)</summary>
+  <ol>
+    <li><b>6.2</b><span>know that magnets repel and attract other magnets and attract magnetic substances</span></li>
+    <li><b>6.3</b><span>describe the properties of magnetically hard and soft materials</span></li>
+    <li><b>6.4</b><span>understand the term magnetic field line</span></li>
+    <li><b>6.5</b><span>know that magnetism is induced in some materials when they are placed in a magnetic field</span></li>
+    <li><b>6.6</b><span>practical: investigate the magnetic field pattern for a permanent bar magnet and between two bar magnets</span></li>
+    <li><b>6.7</b><span>describe how to use two permanent magnets to produce a uniform magnetic field pattern</span></li>
+  </ol>
+</details>
+
+<!-- STEP 1: Magnetic fields & field lines (SA + DA, 6.4) -->
+<section class="step" id="field-lines" data-toc="Magnetic field lines">
+  <h2>Magnetic fields &amp; field lines <span class="spec">6.4</span></h2>
+  <p>A <b>magnetic field</b> is a region around a magnet where another magnet or magnetic material experiences a <b>non-contact force</b> — we represent its shape, direction, and strength using <b>magnetic field lines</b>:</p>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 820 440" style="width:100%;height:auto;display:block" role="img" aria-label="Magnetic field lines around a permanent N-S bar magnet pointing from North to South outside the magnet, closest together near the poles and wider apart further out" font-family="Barlow,Arial,sans-serif">
+      <defs>
+        <marker id="nBfA" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+      </defs>
+      <g fill="none" stroke="#0f766e" stroke-width="3.5">
+        <!-- Outer & inner top loops -->
+        <path d="M276 188 C145 92, 205 28, 416 28" marker-end="url(#nBfA)"/>
+        <path d="M406 28 C615 28, 675 92, 544 188"/>
+        <path d="M294 188 C215 128, 265 92, 416 92" marker-end="url(#nBfA)"/>
+        <path d="M406 92 C555 92, 605 128, 526 188"/>
+        <!-- Outer & inner bottom loops -->
+        <path d="M276 252 C145 348, 205 412, 416 412" marker-end="url(#nBfA)"/>
+        <path d="M406 412 C615 412, 675 348, 544 252"/>
+        <path d="M294 252 C215 312, 265 348, 416 348" marker-end="url(#nBfA)"/>
+        <path d="M406 348 C555 348, 605 312, 526 252"/>
+        <!-- End lines leaving N -->
+        <line x1="260" y1="220" x2="72" y2="220" marker-end="url(#nBfA)"/>
+        <path d="M260 202 Q165 178 88 126" marker-end="url(#nBfA)"/>
+        <path d="M260 238 Q165 262 88 314" marker-end="url(#nBfA)"/>
+        <!-- End lines entering S -->
+        <line x1="748" y1="220" x2="572" y2="220" marker-end="url(#nBfA)"/>
+        <path d="M732 126 Q655 178 570 202" marker-end="url(#nBfA)"/>
+        <path d="M732 314 Q655 262 570 238" marker-end="url(#nBfA)"/>
+      </g>
+      <!-- Permanent bar magnet -->
+      <rect x="260" y="186" width="150" height="68" rx="6" fill="#dc2626" stroke="#111" stroke-width="3.5"/>
+      <text x="335" y="233" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">N</text>
+      <rect x="410" y="186" width="150" height="68" rx="6" fill="#2563eb" stroke="#111" stroke-width="3.5"/>
+      <text x="485" y="233" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">S</text>
+      <!-- Callout badges painted LAST -->
+      <rect x="14" y="24" width="236" height="40" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+      <text x="132" y="51" text-anchor="middle" font-size="18" font-weight="900" fill="#b91c1c">Closest lines = STRONGEST</text>
+      <rect x="570" y="24" width="236" height="40" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="688" y="51" text-anchor="middle" font-size="18" font-weight="900" fill="#1d4ed8">Outside direction: N → S</text>
+    </svg>
+    <figcaption><b>Single permanent bar magnet:</b> smooth, non-crossing field lines emerge from the <b>North (N)</b> pole and curve into the <b>South (S)</b> pole, packed closest together right at the two poles.</figcaption>
+  </figure>
+
+  <h3>Three golden rules of magnetic field lines</h3>
+  <ul class="pts">
+    <li><b>Direction (N → S outside):</b> the arrow on a magnetic field line shows the direction of force that would act on a <b>free North pole</b> placed at that point — so outside a magnet, arrows <b>always point from North (N) to South (S)</b>.</li>
+    <li><b>Spacing shows field strength:</b> the <b>closer together</b> (denser) the field lines, the <b>stronger</b> the magnetic field. A bar magnet’s field is strongest right at its <b>poles</b> and weakens rapidly as you move further away.</li>
+    <li><b>Never cross or touch:</b> magnetic field lines <b>never cross each other</b>, because the net magnetic field at any point in space can only point in one single direction.</li>
+  </ul>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Don’t lose easy diagram marks!</div>
+    <ul class="pts" style="margin-bottom:0">
+      <li>Never draw arrows pointing from South to North outside a magnet — check every loop has an <b>N → S arrow</b>.</li>
+      <li>Keep lines smooth and symmetric top-and-bottom, and make sure adjacent lines near the poles <b>do not touch or overlap</b>.</li>
+    </ul>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Earth’s magnetic field — why the geographic North Pole is a magnetic South pole!</summary>
+    <div style="padding-top:10px">
+      <p>A navigation compass is simply a tiny magnetised needle mounted on a low-friction pivot so it can rotate freely to line up with the surrounding magnetic field. Because the <b>North-seeking pole</b> of every compass on Earth is attracted towards the geographic Arctic, and <b>opposite poles attract</b>, Earth’s <b>geographic North Pole actually contains a magnetic South pole</b> (and Antarctica contains a magnetic North pole)!</p>
+      <div class="grid2" style="margin:10px 0;align-items:center">
+        <figure class="pic" data-nomatch style="margin:0">
+          <svg viewBox="0 0 460 360" style="width:100%;height:auto;display:block" role="img" aria-label="Earth dipole field with magnetic South pole in the Arctic and magnetic North pole in Antarctica" font-family="Barlow,Arial,sans-serif">
+            <defs><marker id="nEaA" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker></defs>
+            <rect x="6" y="6" width="448" height="348" rx="16" fill="#0f172a"/>
+            <g fill="none" stroke="#38bdf8" stroke-width="2.8">
+              <path d="M230 278 C78 318, 38 180, 82 126" marker-end="url(#nEaA)"/><path d="M79 130 C110 72, 174 58, 230 84"/>
+              <path d="M230 270 C128 292, 102 186, 124 142" marker-end="url(#nEaA)"/><path d="M122 146 C140 102, 184 88, 230 98"/>
+              <path d="M230 278 C382 318, 422 180, 378 126" marker-end="url(#nEaA)"/><path d="M381 130 C350 72, 286 58, 230 84"/>
+              <path d="M230 270 C332 292, 358 186, 336 142" marker-end="url(#nEaA)"/><path d="M338 146 C320 102, 276 88, 230 98"/>
+            </g>
+            <text x="230" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#fef08a">Geographic North (Magnetic S!)</text>
+            <text x="230" y="340" text-anchor="middle" font-size="16" font-weight="800" fill="#cbd5e1">Geographic South (Magnetic N!)</text>
+            <circle cx="230" cy="180" r="84" fill="#1d4ed8" stroke="#e2e8f0" stroke-width="3"/>
+            <g transform="rotate(11 230 180)">
+              <rect x="208" y="118" width="44" height="62" rx="4" fill="#2563eb" stroke="#fff" stroke-width="2"/><text x="230" y="158" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">S</text>
+              <rect x="208" y="180" width="44" height="62" rx="4" fill="#dc2626" stroke="#fff" stroke-width="2"/><text x="230" y="220" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">N</text>
+            </g>
+          </svg>
+        </figure>
+        <figure class="pic cover" style="margin:0">
+          <img decoding="async" loading="lazy" src="img/mg-earth-reversal.webp" alt="Supercomputer simulation of Earth's magnetic field lines between reversals and during a geomagnetic reversal" style="border:0;border-radius:14px">
+          <figcaption><b>Earth’s geodynamo:</b> convection currents in the <b>molten iron-nickel outer core</b> generate our planetary magnetic shield — deflecting charged solar-wind particles towards the poles to produce <b>auroras</b>, and even flipping polarity every few hundred thousand years.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="Outside any magnet, magnetic field lines always point from the North (N) pole to the South (S) pole — showing the force on a free North pole.">
+      <div class="mq-stem">1. A small plotting compass is placed just outside the South pole of a strong bar magnet. Which way does the North-seeking tip of the compass needle point?</div>
+      <div class="mq-opts">
+        <button>Towards the South pole (following the N → S field lines)</button>
+        <button>Directly away from the South pole</button>
+        <button>At 90° perpendicular to the field lines</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Closer (denser) magnetic field lines indicate a stronger magnetic field, which occurs right next to the magnet's North and South poles.">
+      <div class="mq-stem">2. How does a magnetic field diagram show where the magnetic field is STRONGEST?</div>
+      <div class="mq-opts">
+        <button>Where the field lines cross over one another</button>
+        <button>Where the field lines are spaced furthest apart</button>
+        <button>Where the field lines are closest together (near the poles)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2: Core Practical — Investigating magnetic field patterns (SA + DA, 6.6) -->
+<section class="step" id="practical-fields" data-toc="Practical: plotting fields">
+  <h2>Core practical: investigating magnetic field patterns <span class="spec">6.6</span></h2>
+  <p>You need to know two practical methods to reveal the magnetic field pattern around a single bar magnet or between two bar magnets — using a <b>plotting compass</b> or <b>iron filings on stiff card</b>:</p>
+
+  <div class="grid2" style="margin:12px 0;align-items:stretch">
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 540 390" style="width:100%;height:auto;display:block" role="img" aria-label="Plotting compass practical: bar magnet traced on white paper with sequential pencil dots marked at compass needle tips and joined from N to S" font-family="Barlow,Arial,sans-serif">
+        <defs><marker id="nPcA" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker></defs>
+        <rect x="14" y="14" width="512" height="362" rx="14" fill="#fff" stroke="#111" stroke-width="3"/>
+        <text x="270" y="46" text-anchor="middle" font-size="21" font-weight="900" fill="#0f766e">Method 1: Small plotting compass + pencil</text>
+        <path d="M162 240 C122 162, 184 94, 274 94 C364 94, 422 162, 378 240" fill="none" stroke="#0f766e" stroke-width="4" stroke-dasharray="9 6"/>
+        <path d="M262 94 L284 94" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#nPcA)"/>
+        <rect x="150" y="236" width="240" height="68" rx="6" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <rect x="156" y="242" width="114" height="56" rx="5" fill="#dc2626" stroke="#111" stroke-width="3"/><text x="213" y="281" text-anchor="middle" font-size="32" font-weight="900" fill="#fff">N</text>
+        <rect x="270" y="242" width="114" height="56" rx="5" fill="#2563eb" stroke="#111" stroke-width="3"/><text x="327" y="281" text-anchor="middle" font-size="32" font-weight="900" fill="#fff">S</text>
+        <!-- Compass 1 & 2 + dots -->
+        <g transform="translate(146 190) rotate(-72)">
+          <circle cx="0" cy="0" r="25" fill="#fff" stroke="#111" stroke-width="3"/>
+          <polygon points="20,0 0,-7 0,7" fill="#dc2626"/><polygon points="-20,0 0,-7 0,7" fill="#cbd5e1"/>
+        </g>
+        <circle cx="155" cy="162" r="6" fill="#111"/>
+        <text x="118" y="160" text-anchor="end" font-size="18" font-weight="900" fill="#dc2626">Dot 1</text>
+        <g transform="translate(178 132) rotate(-36)">
+          <circle cx="0" cy="0" r="25" fill="#fff" stroke="#111" stroke-width="3"/>
+          <polygon points="20,0 0,-7 0,7" fill="#dc2626"/><polygon points="-20,0 0,-7 0,7" fill="#cbd5e1"/>
+        </g>
+        <circle cx="201" cy="115" r="6" fill="#111"/>
+        <circle cx="270" cy="94" r="6" fill="#111"/>
+        <circle cx="342" cy="115" r="6" fill="#111"/>
+        <circle cx="386" cy="182" r="6" fill="#111"/>
+        <text x="270" y="346" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">Tail on previous dot → mark new tip → join N → S</text>
+      </svg>
+      <figcaption><b>Plotting compass method:</b> traces individual field lines accurately and directly shows the <b>N → S arrow direction</b>.</figcaption>
+    </figure>
+
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/mg-iron-filings.webp" alt="Iron filings sprinkled on stiff white card over a bar magnet showing dense magnetic field lines around N and S poles" style="border:0;border-radius:14px;object-fit:contain;background:#fff">
+      <figcaption><b>Method 2 — Iron filings on stiff card:</b> reveals the entire field shape and pole density in seconds, though a compass is still required to find the <b>N → S direction</b>.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Practical setup, precision &amp; safety guards</h3>
+  <div class="prac-vars" style="grid-template-columns:repeat(auto-fit,minmax(295px,1fr))">
+    <div style="--pc:#0f766e"><b>1. Plotting compass method</b>Place magnet on white paper and draw around it. Put compass near the <strong>N pole</strong>, mark a pencil dot at the needle tip, move compass so the <strong>tail sits on that dot</strong>, repeat around to <strong>S</strong>, join smoothly, and add an <strong>N → S arrow</strong> (repeat from several starting points).</div>
+    <div style="--pc:#1d4ed8"><b>2. Iron filings on card</b>Lay <strong>stiff white card</strong> flat over the magnet(s) (or seal the magnet in a plastic bag) so filings never stick directly to the poles. Sprinkle filings <strong>thinly</strong> and <strong>tap the card gently</strong> so friction is overcome and filings align.</div>
+    <div style="--pc:#dc2626"><b>3. Safety &amp; stray-field guards</b>Wear <strong>safety goggles</strong> when handling fine iron filings (eye hazard) and wash hands afterwards. Move <strong>other magnets, phones, and steel pencil cases</strong> far away so stray fields do not deflect the compass needle.</div>
+    <div style="--pc:#b45309"><b>4. Fair-test strength check</b>When comparing magnet strength by counting paper sheets held against a steel door: <strong>IV</strong> = magnet tested; <strong>DV</strong> = max number of sheets held; <strong>CV</strong> = <strong>same paper thickness/mass</strong> and same steel surface.</div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Evaluating a magnet strength investigation</div>
+    <p>A student hypothesises: <i>“The bigger the area of a fridge magnet, the stronger the magnet will be.”</i> They test five magnets by placing thin sheets of paper one-by-one between each magnet and a steel door until the magnet slides down. Magnet A (area 40 mm<sup>2</sup>) holds <b>20 sheets</b>, while Magnet E (area 1350 mm<sup>2</sup>) holds only <b>4 sheets</b>.</p>
+    <ol>
+      <li><b>Why must every sheet of paper have the exact same thickness?</b> Paper thickness is a <b>control variable</b> — using uniform sheets ensures each sheet increases the distance between the magnet and the steel door by the same step, making the comparison valid.</li>
+      <li><b>Do the results support the student’s hypothesis?</b> <b>No</b> — Magnet E has the largest area (1350 mm<sup>2</sup>) yet holds the fewest sheets (4), whereas the smallest-area magnet (A, 40 mm<sup>2</sup>) holds the most (20).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: why would sprinkling iron filings alone NOT earn full marks if asked to draw a complete magnetic field diagram of an unlabelled bar magnet?</summary>
+      <div class="yt-ans">Iron filings show the <b>shape</b> and <b>relative strength</b> (spacing) of the magnetic field lines, whereas they <b>cannot show the direction</b> of the field — you must also place a <b>plotting compass</b> near one pole to identify which way the <b>N → S arrows</b> point!</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Moving the compass so the tail of the needle sits directly on the previous pencil dot links each segment continuously along the exact same field line.">
+      <div class="mq-stem">1. In the plotting-compass practical, where do you place the compass right after marking your first pencil dot at the needle tip?</div>
+      <div class="mq-opts">
+        <button>On the opposite side of the bench to measure background magnetism</button>
+        <button>So the tail of the compass needle sits directly over that first pencil dot</button>
+        <button>Directly on top of the centre of the bar magnet</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Stiff card separates the iron powder from direct contact with the magnet poles (otherwise filings clump irreversibly on the poles), and gentle tapping momentarily overcomes friction so filings align.">
+      <div class="mq-stem">2. Why do you place stiff card over a magnet and tap it gently when using iron filings?</div>
+      <div class="mq-opts">
+        <button>Card blocks the magnetic field until tapped</button>
+        <button>Tapping magnetises the paper permanently</button>
+        <button>Card stops filings sticking directly to the poles, and tapping lets them overcome friction to align with the field</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3: Two bar magnets & uniform magnetic fields (SA + DA, 6.6 & 6.7) -->
+<section class="step" id="uniform-fields" data-toc="Two magnets &amp; uniform fields">
+  <h2>Uniform fields &amp; two-magnet patterns <span class="spec">6.6</span><span class="spec">6.7</span></h2>
+  <p>Placing two permanent bar magnets close together creates dramatically different field patterns depending on whether <b>opposite (unlike) poles</b> or <b>like poles</b> face each other:</p>
+
+  <div class="grid2" style="margin:12px 0;align-items:stretch">
+    <figure class="pic" data-nomatch style="margin:0;background:#f0fdf4;border-color:#15803d">
+      <svg viewBox="0 0 520 380" style="width:100%;height:auto;display:block" role="img" aria-label="Opposite poles N facing S across a narrow parallel gap produce straight, parallel, equally spaced field lines pointing from N to S" font-family="Barlow,Arial,sans-serif">
+        <defs><marker id="nUf1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker></defs>
+        <text x="260" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#15803d">UNLIKE POLES (N → S) = UNIFORM FIELD</text>
+        <rect x="28" y="102" width="96" height="164" rx="8" fill="#dc2626" stroke="#111" stroke-width="3.5"/><text x="76" y="198" text-anchor="middle" font-size="42" font-weight="900" fill="#fff">N</text>
+        <rect x="396" y="102" width="96" height="164" rx="8" fill="#2563eb" stroke="#111" stroke-width="3.5"/><text x="444" y="198" text-anchor="middle" font-size="42" font-weight="900" fill="#fff">S</text>
+        <g stroke="#0f766e" stroke-width="3.8">
+          <line x1="124" y1="124" x2="268" y2="124" marker-end="url(#nUf1)"/><line x1="260" y1="124" x2="396" y2="124"/>
+          <line x1="124" y1="154" x2="268" y2="154" marker-end="url(#nUf1)"/><line x1="260" y1="154" x2="396" y2="154"/>
+          <line x1="124" y1="184" x2="268" y2="184" marker-end="url(#nUf1)"/><line x1="260" y1="184" x2="396" y2="184"/>
+          <line x1="124" y1="214" x2="268" y2="214" marker-end="url(#nUf1)"/><line x1="260" y1="214" x2="396" y2="214"/>
+          <line x1="124" y1="244" x2="268" y2="244" marker-end="url(#nUf1)"/><line x1="260" y1="244" x2="396" y2="244"/>
+        </g>
+        <text x="260" y="318" text-anchor="middle" font-size="22" font-weight="900" fill="#15803d">Straight, parallel &amp; equally spaced</text>
+        <text x="260" y="348" text-anchor="middle" font-size="18.5" font-weight="700" fill="#1e293b">Same strength &amp; direction everywhere in gap</text>
+      </svg>
+    </figure>
+
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 520 380" style="width:100%;height:auto;display:block" role="img" aria-label="Like poles N facing N produce outward-curving field lines that never cross, with a central neutral point X where the field is zero" font-family="Barlow,Arial,sans-serif">
+        <defs><marker id="nUf2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker></defs>
+        <text x="260" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#dc2626">LIKE POLES (N ↔ N) = NEUTRAL POINT</text>
+        <rect x="28" y="148" width="96" height="72" rx="8" fill="#dc2626" stroke="#111" stroke-width="3.5"/><text x="76" y="196" text-anchor="middle" font-size="36" font-weight="900" fill="#fff">N</text>
+        <rect x="396" y="148" width="96" height="72" rx="8" fill="#dc2626" stroke="#111" stroke-width="3.5"/><text x="444" y="196" text-anchor="middle" font-size="36" font-weight="900" fill="#fff">N</text>
+        <g fill="none" stroke="#0f766e" stroke-width="3.8">
+          <path d="M124 168 C202 165, 228 130, 234 72" marker-end="url(#nUf2)"/>
+          <path d="M116 150 C176 134, 194 104, 198 70" marker-end="url(#nUf2)"/>
+          <path d="M124 200 C202 203, 228 238, 234 292" marker-end="url(#nUf2)"/>
+          <path d="M116 218 C176 234, 194 264, 198 294" marker-end="url(#nUf2)"/>
+          <path d="M396 168 C318 165, 292 130, 286 72" marker-end="url(#nUf2)"/>
+          <path d="M404 150 C344 134, 326 104, 322 70" marker-end="url(#nUf2)"/>
+          <path d="M396 200 C318 203, 292 238, 286 292" marker-end="url(#nUf2)"/>
+          <path d="M404 218 C344 234, 326 264, 322 294" marker-end="url(#nUf2)"/>
+        </g>
+        <circle cx="260" cy="184" r="19" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
+        <text x="260" y="193" text-anchor="middle" font-size="27" font-weight="900" fill="#dc2626">×</text>
+        <text x="260" y="318" text-anchor="middle" font-size="22" font-weight="900" fill="#dc2626">× Neutral point (resultant field = 0)</text>
+        <text x="260" y="348" text-anchor="middle" font-size="18.5" font-weight="700" fill="#1e293b">Lines bend outwards without ever crossing</text>
+      </svg>
+    </figure>
+  </div>
+
+  <h3>Producing a uniform magnetic field <span class="spec">6.7</span></h3>
+  <ul class="pts">
+    <li><b>What “uniform” means:</b> a magnetic field that has the <b>exact same strength and direction everywhere</b> within the region.</li>
+    <li><b>How to set it up (1 mark):</b> place two permanent magnets (or flat slab magnets) close together with <b>opposite (unlike) poles facing and parallel</b> to each other (<b>North facing South</b>).</li>
+    <li><b>How to draw it (2 marks):</b> draw <b>straight, parallel, equally spaced</b> field lines across the central gap with arrows pointing from <b>N to S</b>.</li>
+    <li><b>Contrast — facing like poles (N–N or S–S):</b> lines push outwards away from the central gap without crossing; at the exact midpoint between two identical like poles sits a <b>neutral point (×)</b> where the two opposite fields cancel to zero.</li>
+  </ul>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Comparing two-magnet arrangements</div>
+    <p>Two identical bar magnets are placed in line 4 cm apart on a bench. Compare the magnetic field at the midpoint <b>X</b> when (1) a North pole faces a South pole, versus (2) a North pole faces a North pole.</p>
+    <ol>
+      <li><b>North facing South (unlike poles):</b> midpoint <b>X</b> sits inside a <b>uniform magnetic field</b> — field lines pass straight through <b>X</b> parallel and equally spaced from <b>N → S</b>, so a plotting compass at <b>X</b> aligns strongly towards the South pole.</li>
+      <li><b>North facing North (like poles):</b> field lines from both North poles curve away before reaching <b>X</b>; at <b>X</b> the two equal and opposite fields <b>cancel to zero</b> (a <b>neutral point</b>), so the magnets contribute no resultant magnetic force on a compass there.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: how would the like-pole field diagram change if TWO SOUTH POLES (S facing S) were placed 4 cm apart instead of two North poles?</summary>
+      <div class="yt-ans">The <b>curved shape and central neutral point (×) look identical</b> (non-crossing lines curving between the outer air and the poles), except <b>every arrow reverses direction</b> so the field lines point <b>INWARDS into both South poles</b>!</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="In a uniform magnetic field, strength and direction are constant everywhere, represented by straight, parallel, equally spaced lines pointing from N to S.">
+      <div class="mq-stem">1. Which two features MUST your field lines show inside the uniform gap between facing N and S poles?</div>
+      <div class="mq-opts">
+        <button>Curved arcs that cross at the midpoint</button>
+        <button>Parallel straight lines that are equally spaced (with N → S arrows)</button>
+        <button>Straight lines bunched together in the middle and wide at the poles</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Two South poles are like poles; field lines curve inwards into both South poles without crossing, leaving a central neutral point where the two fields cancel.">
+      <div class="mq-stem">2. Two identical bar magnets are placed 3 cm apart with their SOUTH poles facing each other. How do the field lines behave near the gap?</div>
+      <div class="mq-opts">
+        <button>They curve inwards into both South poles without crossing, leaving a central neutral point</button>
+        <button>They run straight across from one South pole to the other</button>
+        <button>They point outwards away from both South poles</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 4: WHOLE-PAGE DOUBLE AWARD STEP — Magnetic materials, poles & induced magnetism (DA, 6.2 & 6.5) -->
+<section class="step da-only" id="materials-induction" data-toc="Magnetic materials &amp; induction (DA)">
+  <h2>Magnetic materials, poles &amp; induced magnetism <span class="spec">6.2</span><span class="spec">6.5</span></h2>
+  <p>Two permanent magnets can either <b>attract</b> (unlike poles: <b>N–S</b>) or <b>repel</b> (like poles: <b>N–N</b> or <b>S–S</b>), whereas unmagnetised magnetic substances are <b>always attracted</b> by <b>induced magnetism</b>:</p>
+
+  <div class="grid2" style="margin:12px 0;align-items:stretch">
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 500 400" style="width:100%;height:auto;display:block" role="img" aria-label="The 4 magnetic materials Iron, Steel, Nickel and Cobalt contrasted against non-magnetic metals Copper, Aluminium, Gold, Silver and Brass" font-family="Barlow,Arial,sans-serif">
+        <rect x="14" y="14" width="472" height="176" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="3.5"/>
+        <text x="250" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#15803d">✓ THE 4 MAGNETIC MATERIALS</text>
+        <rect x="34" y="66" width="204" height="46" rx="10" fill="#fff" stroke="#15803d" stroke-width="2.5"/><text x="136" y="96" text-anchor="middle" font-size="22" font-weight="900" fill="#111">Iron (Fe)</text>
+        <rect x="262" y="66" width="204" height="46" rx="10" fill="#fff" stroke="#15803d" stroke-width="2.5"/><text x="364" y="96" text-anchor="middle" font-size="22" font-weight="900" fill="#111">Steel (Fe alloy)</text>
+        <rect x="34" y="124" width="204" height="46" rx="10" fill="#fff" stroke="#15803d" stroke-width="2.5"/><text x="136" y="154" text-anchor="middle" font-size="22" font-weight="900" fill="#111">Nickel (Ni)</text>
+        <rect x="262" y="124" width="204" height="46" rx="10" fill="#fff" stroke="#15803d" stroke-width="2.5"/><text x="364" y="154" text-anchor="middle" font-size="22" font-weight="900" fill="#111">Cobalt (Co)</text>
+
+        <rect x="14" y="210" width="472" height="176" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="3.5"/>
+        <text x="250" y="244" text-anchor="middle" font-size="22" font-weight="900" fill="#dc2626">✗ NON-MAGNETIC (ZERO FORCE!)</text>
+        <text x="250" y="286" text-anchor="middle" font-size="22" font-weight="900" fill="#111">Copper, Aluminium, Brass</text>
+        <text x="250" y="322" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Gold, Silver, Lead, Zinc</text>
+        <text x="250" y="360" text-anchor="middle" font-size="19.5" font-weight="700" fill="#b91c1c">Plus all non-metals (plastic, wood, glass)</text>
+      </svg>
+      <figcaption><b>Exam trap buster:</b> most metals in the Periodic Table (including <b>copper</b> wires and <b>aluminium</b> cans) are <b>non-magnetic</b>!</figcaption>
+    </figure>
+
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 500 400" style="width:100%;height:auto;display:block" role="img" aria-label="Chain of soft-iron paperclips hanging beneath the South pole of a permanent magnet with opposite N-S poles induced in each paperclip, falling apart when the magnet is removed" font-family="Barlow,Arial,sans-serif">
+        <rect x="16" y="14" width="224" height="372" rx="14" fill="#fff" stroke="#111" stroke-width="3"/>
+        <text x="128" y="44" text-anchor="middle" font-size="20" font-weight="900" fill="#0f766e">1. In magnetic field</text>
+        <rect x="94" y="60" width="68" height="44" rx="5" fill="#dc2626" stroke="#111" stroke-width="3"/><text x="128" y="90" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">N</text>
+        <rect x="94" y="104" width="68" height="44" rx="5" fill="#2563eb" stroke="#111" stroke-width="3"/><text x="128" y="134" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">S</text>
+        <!-- 3 induced clips -->
+        <rect x="107" y="154" width="42" height="62" rx="16" fill="#f8fafc" stroke="#334155" stroke-width="4"/>
+        <text x="128" y="177" text-anchor="middle" font-size="18" font-weight="900" fill="#dc2626">N</text><text x="128" y="208" text-anchor="middle" font-size="18" font-weight="900" fill="#2563eb">S</text>
+        <rect x="107" y="220" width="42" height="62" rx="16" fill="#f8fafc" stroke="#334155" stroke-width="4"/>
+        <text x="128" y="243" text-anchor="middle" font-size="18" font-weight="900" fill="#dc2626">N</text><text x="128" y="274" text-anchor="middle" font-size="18" font-weight="900" fill="#2563eb">S</text>
+        <rect x="107" y="286" width="42" height="62" rx="16" fill="#f8fafc" stroke="#334155" stroke-width="4"/>
+        <text x="128" y="309" text-anchor="middle" font-size="18" font-weight="900" fill="#dc2626">N</text><text x="128" y="340" text-anchor="middle" font-size="18" font-weight="900" fill="#2563eb">S</text>
+        <text x="128" y="372" text-anchor="middle" font-size="17.5" font-weight="900" fill="#15803d">Opposite pole induced!</text>
+
+        <rect x="260" y="14" width="224" height="372" rx="14" fill="#fffbeb" stroke="#111" stroke-width="3"/>
+        <text x="372" y="44" text-anchor="middle" font-size="20" font-weight="900" fill="#b45309">2. Magnet removed</text>
+        <text x="372" y="96" text-anchor="middle" font-size="19" font-weight="800" fill="#64748b">↑ Field removed</text>
+        <rect x="310" y="182" width="42" height="62" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="4" transform="rotate(-25 331 213)"/>
+        <rect x="392" y="222" width="42" height="62" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="4" transform="rotate(34 413 253)"/>
+        <rect x="346" y="284" width="42" height="62" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="4" transform="rotate(76 367 315)"/>
+        <text x="372" y="372" text-anchor="middle" font-size="17.5" font-weight="900" fill="#dc2626">Soft iron falls apart!</text>
+      </svg>
+      <figcaption><b>Induced magnetism (6.5):</b> the magnet’s <b>S</b> pole induces an opposite <b>N</b> pole at the top of each paperclip, creating a temporary magnet chain.</figcaption>
+    </figure>
+  </div>
+
+  <h3>How induced magnetism works &amp; the repulsion proof test</h3>
+  <ul class="pts">
+    <li><b>Only 4 common magnetic materials (6.2):</b> <b>iron, steel</b> (an alloy of iron), <b>nickel, and cobalt</b>. Non-magnetic metals (copper, aluminium, brass, gold, silver) never become induced magnets and feel zero force.</li>
+    <li><b>Induced magnetism always attracts (6.5):</b> placing an unmagnetised piece of iron or steel inside a magnetic field turns it into a temporary <b>induced magnet</b> with an <b>opposite pole nearest the permanent magnet</b> (bringing a North pole near iron induces a South pole on the closest end). Therefore, induced magnetism <b>always causes attraction — never repulsion</b>!</li>
+    <li><b>Why repulsion is the ONLY proof of a permanent magnet:</b> if an unknown metal bar is <b>attracted</b> to a magnet’s North pole, it could be <i>either</i> an unmagnetised magnetic metal (soft iron) <i>or</i> the South pole of a permanent magnet. Testing <b>both ends</b> and observing <b>repulsion at one end</b> is the only conclusive proof that the bar is a permanent magnet!</li>
+  </ul>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Identifying three unlabelled metal bars</div>
+    <p>A student brings the <b>North pole</b> of a permanent bar magnet near both ends of three identical-looking grey bars (<b>aluminium, unmagnetised soft iron, and a permanent steel magnet</b>): Bar 1 shows <i>no force at either end</i>; Bar 2 is <i>attracted at both ends</i>; Bar 3 is <i>attracted at End A and repelled at End B</i>. Identify each bar and state the magnetic pole at End B of Bar 3.</p>
+    <ol>
+      <li><b>Bar 1 = Aluminium:</b> non-magnetic metal, so neither end experiences any magnetic force.</li>
+      <li><b>Bar 2 = Unmagnetised soft iron:</b> magnetic material, so the magnet’s North pole induces an opposite <b>South pole</b> at whichever end is brought close — attracting <b>both</b> ends.</li>
+      <li><b>Bar 3 = Permanent steel magnet</b> (with a <b>North pole at End B</b>): only two <b>like poles (N and N) repel</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a chain of three soft-iron nails hangs vertically beneath the NORTH pole of a bar magnet. State the induced pole at the TOP and BOTTOM of the first nail, and explain why a fourth nail won’t stick to the bottom.</summary>
+      <div class="yt-ans">An opposite <b>South pole</b> is induced at the <b>top</b> of the first nail (nearest the magnet’s N pole) and a <b>North pole</b> is induced at its <b>bottom</b>. A fourth nail fails to stick because the <b>magnetic field weakens with distance</b> from the permanent magnet until the upward magnetic attraction is weaker than the fourth nail’s <b>weight</b>.</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq da-only" data-a="2" data-why="Unmagnetised soft iron is attracted at both ends by induced magnetism, so attraction is ambiguous — only a permanent magnet has a fixed like pole that repels.">
+      <div class="mq-stem">1. You test both ends of an unknown metal rod with the South pole of a bar magnet. Which observation PROVES the rod is a permanent magnet?</div>
+      <div class="mq-opts">
+        <button>One end is attracted to the South pole</button>
+        <button>Both ends are attracted to the South pole</button>
+        <button>One end is attracted and the other end is REPELLED</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="1" data-why="Copper and aluminium are non-magnetic metals; only iron, steel, nickel, and cobalt experience magnetic attraction.">
+      <div class="mq-stem">2. A strong bar magnet is lowered into a tray containing iron tacks, copper wire clippings, aluminium foil, and nickel coins. Which TWO items stick to the magnet?</div>
+      <div class="mq-opts">
+        <button>Copper wire clippings and aluminium foil</button>
+        <button>Iron tacks and nickel coins</button>
+        <button>Iron tacks and copper wire clippings</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 5: WHOLE-PAGE DOUBLE AWARD STEP — Magnetically hard vs magnetically soft materials (DA, 6.3) -->
+<section class="step da-only" id="hard-soft" data-toc="Hard vs soft magnets (DA)">
+  <h2>Magnetically hard vs magnetically soft materials <span class="spec">6.3</span></h2>
+  <p>Engineers classify magnetic materials as either <b>magnetically soft</b> or <b>magnetically hard</b> depending on how easily they gain and lose their induced magnetism:</p>
+
+  <div class="grid2" style="margin:12px 0;align-items:center">
+    <div class="table-scroll" style="margin:0">
+      <table class="cmp" style="margin:0">
+        <thead>
+          <tr><th>Feature</th><th>Magnetically SOFT</th><th>Magnetically HARD</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Standard example</th><td><b>Pure soft iron</b></td><td><b>Hardened steel</b></td></tr>
+          <tr><th>Ease of magnetising</th><td><b>Easy</b> to magnetise</td><td><b>Harder</b> to magnetise</td></tr>
+          <tr><th>When external field is removed</th><td><b>Loses</b> its magnetism <b>immediately</b> (temporary)</td><td><b>Retains</b> its magnetism <b>permanently</b></td></tr>
+          <tr><th>Engineering uses</th><td><b>Electromagnet cores</b> (scrapyard cranes, electric bells, relays) &amp; <b>transformers</b></td><td><b>Permanent magnets</b> (bar magnets, plotting compasses, loudspeakers, d.c. motors)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/mg-scrapyard-crane.webp" alt="Orange scrapyard crane using a circular soft-iron core electromagnet to lift and drop scrap iron" style="border:0;border-radius:14px">
+      <figcaption><b>Scrapyard electromagnet crane:</b> uses a <b>magnetically soft iron core</b> so switching the electric current ON lifts heavy steel scrap, and switching current OFF demagnetises the core immediately to release the load.</figcaption>
+    </figure>
+  </div>
+
+  <div class="exam-tip">
+    <div class="callout-tag">Exam tip — “Soft” does NOT mean squishy!</div>
+    <p style="margin-bottom:0">In magnetism, <b>magnetically soft</b> never means physically soft or bendy — pure iron is a tough, rigid metal! Always define magnetically soft vs hard in terms of <b>retaining vs losing magnetism</b> when the external magnetic field or electric current is removed, and link that property directly to the device’s job (e.g. <i>“a steel electromagnet core would stay magnetised when switched off, so the crane could not drop the scrap metal”</i>).</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq da-only" data-a="0" data-why="A compass needle must keep its North and South poles permanently even when far from any magnetising coil, so it requires a magnetically hard material like steel.">
+      <div class="mq-stem">1. Why must a navigation compass needle be made of hardened STEEL rather than pure soft iron?</div>
+      <div class="mq-opts">
+        <button>Steel is magnetically hard, so it retains its magnetism permanently</button>
+        <button>Steel is magnetically soft, so it demagnetises after every journey</button>
+        <button>Soft iron is a non-magnetic metal</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="2" data-why="Steel is magnetically hard and retains its magnetism after the current stops, meaning the scrap iron would stay stuck to the crane instead of dropping.">
+      <div class="mq-stem">2. What would go wrong if an engineer built a scrapyard electromagnet core out of magnetically hard steel?</div>
+      <div class="mq-opts">
+        <button>It could never become magnetised even with a huge electric current</button>
+        <button>It would repel scrap iron instead of attracting it</button>
+        <button>It would stay magnetised when the current was switched off, so it could not drop the scrap load</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 6: Summary & End-of-Topic Test (Locked #check order!) -->
+<section class="step" id="check" data-toc="Summary &amp; test">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Magnetic field lines (6.4):</b> always point from <b>North (N) to South (S)</b> outside a magnet (force on a free N pole), <b>never cross</b>, and are <b>closest together where the field is strongest</b> (at the poles).</li>
+      <li><b>Core practical &amp; uniform fields (6.6, 6.7):</b> trace lines step-by-step with a <b>plotting compass</b> (tail on previous tip dot → smooth N → S curve) or reveal overall shape with <b>iron filings on stiff card</b> tapped gently; place <b>opposite poles (N facing S)</b> close and parallel for a <b>uniform field</b> (straight, parallel, equally spaced N → S lines).</li>
+      <li class="da-only"><b>Magnetic materials &amp; induced magnetism (DA, 6.2, 6.5):</b> only <b>iron, steel, nickel, and cobalt</b> are magnetic (copper &amp; aluminium are not); placing one in a magnetic field induces an <b>opposite pole nearest the magnet</b> (always attracting!), so <b>repulsion</b> is the only sure test for a permanent magnet.</li>
+      <li class="da-only"><b>Hard vs soft magnetic materials (DA, 6.3):</b> <b>magnetically hard</b> materials (<b>steel</b>) are hard to magnetise and <b>retain</b> magnetism permanently (permanent magnets); <b>magnetically soft</b> materials (<b>pure soft iron</b>) magnetise and <b>lose</b> magnetism easily (electromagnet &amp; transformer cores).</li>
+    </ul>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="P6b"></div>
+
+  <h3 style="margin-top:24px">Diagram questions</h3>
+  <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh question.</p>
+  <div data-comp="dq" data-id="P6.4-d1" data-seed="1048573"></div>
+  <div data-comp="dq" data-id="P6.4-d2" data-seed="2097149"></div>
+  <div class="da-only" data-comp="dq" data-id="P6.4-d3" data-seed="2718281"></div>
+  <div data-comp="dq" data-id="P6.4-d4" data-seed="3141593"></div>
+  <div data-comp="dq" data-id="P6.4-d5" data-seed="4194301"></div>
+  <div data-comp="dq" data-id="P6.4-d6" data-seed="5242883"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Physics 6b</h3>
+    <p style="font-size:15px">Lock magnetic field patterns, practical methods, and magnetic materials into long-term memory:</p>
+    <div class="next-links">
+      <a href="/Flashcards/?sub=P6b">🃏 Flashcards (6b) →</a>
+      <a href="/quiz/practice.html?sub=P6b">📝 Practice Questions (6b) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=P6b">⚔️ Breadventure Land (6b) →</a>
+      <a href="/interactive/physics-long-answer/#magnetism-practical-magnetic-field-patterns">✍️ 6-Marker: Magnetic field patterns</a>
+      <a class="da-only" href="/interactive/physics-long-answer/#magnetism-magnetically-hard-and-soft-materials">✍️ 6-Marker: Hard &amp; soft magnetic materials</a>
+      <a href="/printables/worksheets/physics/6b_field_patterns.html">📄 Worksheet: Magnetic field patterns</a>
+      <a href="/lessons/#physics">📚 All Physics lessons</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="qsrc">
+<div class="q" data-type="mc" data-a="1" data-why="Magnetic field lines outside a magnet always point from North (N) to South (S), and closer lines show a stronger magnetic field (strongest at the poles)."><p>Which statement accurately describes magnetic field lines outside a permanent bar magnet?</p><ol><li>They point from South to North and cross near the poles</li><li>They point from North to South and are closest together where the field is strongest</li><li>They point from North to South and are furthest apart where the field is strongest</li><li>They form parallel straight lines around a single bar magnet</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="Mark a pencil dot at the compass needle tip, move the compass so the tail sits on that dot, repeat around to South, and join the dots with a smooth N → S curve."><p>When plotting a magnetic field line around a bar magnet with a small plotting compass, what do you do right after marking a pencil dot at the tip of the needle?</p><ol><li>Sprinkle iron filings directly onto the exposed magnet poles</li><li>Flip the bar magnet around so its poles swap places</li><li>Move the compass so the tail of the needle sits on that dot, then mark the new tip</li><li>Draw a straight ruler line from the dot through the middle of the magnet</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-why="Placing opposite poles (North facing South) close and parallel produces straight, parallel, equally spaced field lines from N to S — a uniform magnetic field."><p>How do you arrange two permanent bar magnets to produce a UNIFORM magnetic field in the narrow gap between them?</p><ol><li>Place opposite poles (N facing S) close and parallel to each other</li><li>Place two North poles (N facing N) close together</li><li>Place two South poles (S facing S) far apart at right angles</li><li>Stack one magnet directly on top of a copper block</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="Field lines emerge from both North poles and curve sharply away from the gap without crossing; at the exact midpoint the two equal and opposite fields cancel to zero (a neutral point)."><p>Two identical bar magnets are placed in line with their North poles facing each other 4 cm apart. What is the magnetic field like at the exact midpoint between them?</p><ol><li>A uniform field pointing from left to right</li><li>Twice as strong because the two North fields cross over each other</li><li>Zero field strength (a neutral point where the two opposite fields cancel)</li><li>A uniform field pointing vertically upwards</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Only iron, steel (an alloy of iron), nickel, and cobalt are magnetic at room temperature. Common metals like copper, aluminium, brass, silver, and gold are non-magnetic."><p>Which list contains ONLY magnetic materials?</p><ol><li>Iron, copper, aluminium, steel</li><li>Iron, steel, nickel, cobalt</li><li>Steel, brass, nickel, silver</li><li>Cobalt, aluminium, iron, gold</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Both an opposite magnetic pole AND an unmagnetised magnetic metal (via induced magnetism) are attracted to a magnet; only two like poles of permanent magnets repel."><p>Why is REPULSION the only sure test that an unknown metal rod is a permanent magnet?</p><ol><li>Non-magnetic metals like copper are always repelled by magnets</li><li>Permanent magnets can never attract another permanent magnet</li><li>An unmagnetised magnetic metal (like soft iron) is also attracted at both ends, whereas only like poles repel</li><li>Induced magnetism always produces repulsion</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Pure soft iron is magnetically soft: it magnetises easily when current flows and loses its magnetism immediately when switched off so the crane can drop the scrap metal."><p>Why is pure soft iron used rather than hardened steel for the core of a scrapyard electromagnet?</p><ol><li>Soft iron loses its magnetism immediately when the current is switched off, releasing the load</li><li>Soft iron retains its magnetism permanently without needing electricity</li><li>Steel is a non-magnetic metal so it cannot pick up iron</li><li>Soft iron is harder to magnetise than steel</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Placing a magnetic material in a magnetic field always induces an opposite pole on the end nearest the magnet (South near North), which is why induced magnetism always attracts."><p>An unmagnetised soft-iron nail is brought close to the NORTH pole of a permanent bar magnet. What happens to the end of the nail nearest the magnet?</p><ol><li>A North pole is induced, so the nail is repelled</li><li>A South pole is induced, so the nail is attracted</li><li>No poles are induced until the nail touches an electric cell</li><li>Both ends of the nail become North poles</li></ol></div>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/phys.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/study.js"></script>
+</body>
+</html>

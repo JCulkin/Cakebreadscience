@@ -78,12 +78,17 @@
     });
     const L = window.Lesson;
     if (L && L.molSVG) {
-      (root || document).querySelectorAll(".dc[data-mol]").forEach(el => { el.innerHTML = L.molSVG(el.dataset.mol, 1); });
+      (root || document).querySelectorAll(".dc[data-mol]").forEach(el => {
+        try { el.innerHTML = L.molSVG(el.dataset.mol, 1); } catch (e) { console.error("molSVG error", el.dataset.mol, e); }
+      });
       (root || document).querySelectorAll(".dc[data-ionic]").forEach((el, i) => {
-        el.innerHTML = L.ionicSVG(el.dataset.ionic, el.dataset.view || "after", { lw: 1, uid: "b" + i });
+        try { el.innerHTML = L.ionicSVG(el.dataset.ionic, el.dataset.view || "after", { lw: 1, uid: "b" + i }); }
+        catch (e) { console.error("ionicSVG error", el.dataset.ionic, e); }
       });
       if (L.comps && L.comps["nacl-lattice"]) {
-        (root || document).querySelectorAll(".nacl").forEach(el => L.comps["nacl-lattice"](el));
+        (root || document).querySelectorAll(".nacl").forEach(el => {
+          try { L.comps["nacl-lattice"](el); } catch (e) { console.error("nacl-lattice error", e); }
+        });
       }
     }
   }

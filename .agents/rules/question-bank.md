@@ -18,10 +18,10 @@ description: The question bank (quiz/questions*.js, quiz/gens.js, js/diagrams.js
   `T(id, statement, true|false, why)`, `MH` / `TH` = ★ harder. Ids `<point>-NN` (`P3.5-03`).
 - `quiz/gens.js`: generators `G('P3.5-g1', r => ({q, o, x}), hard)` / `eqGen`; calculation ids go in `CALC_IDS`.
   Gotcha: `R.opts` drops non-positive values and `R.n` returns a string — pass raw numbers; build negative/zero options by hand.
-- `/js/diagrams.js` (`DG`): ~57 code-drawn diagram makers (graphs, circuits, dot-and-cross, cells, heart, eye, food webs, Sankey, ray
-  diagrams…), pure SVG, **seeded**: `DG.make(name, hard, seed)` redraws the same picture in any browser. Browse them at
+- `/js/diagrams.js` (`DG`): seeded pure-SVG code-drawn diagram makers (graphs, circuits, dot-and-cross, cells, heart, eye, food webs, Sankey, ray
+  diagrams…): `DG.make(name, hard, seed)` redraws the same picture in any browser. Browse them at
   `/quiz/diagram-lab.html`.
-- `/js/diagq.js` (`DQ`): 219 permanent diagram question ids `<point>-dN`; `LIST` rows `[id, maker, ★, regex the question must match]`.
+- `/js/diagq.js` (`DQ`): permanent diagram question ids `<point>-dN`; `LIST` rows `[id, maker, ★, regex the question must match]`.
   `DQ.make(id[, seed])`, `DQ.fig(q)` (drawing above the question, tap to enlarge), `DQ.order(opts)` for letter answers.
   Save `q.seed` with any stored answer (set-work tests do) so the same drawing can be shown again.
 - **Ids are permanent**: never renumber, reuse or delete; fix wording in place; new ones get the next free number.

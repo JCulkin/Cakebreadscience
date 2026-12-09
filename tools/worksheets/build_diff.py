@@ -135,6 +135,7 @@ def snapshot_base_assets(base_ref: str) -> dict[str, bool]:
     BASE_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     changed = {}
     assets = (
+        ("worksheet.css", "css/worksheet.css"),
         ("print-sheet.css", "css/print-sheet.css"),
         ("biology.css", "css/biology.css"),
         ("chemistry.css", "css/chemistry.css"),
@@ -149,7 +150,8 @@ def snapshot_base_assets(base_ref: str) -> dict[str, bool]:
         norm_eol = lambda s: None if s is None else s.replace("\r\n", "\n")
         changed[name] = old_txt is not None and norm_eol(old_txt) != norm_eol(cur_txt)
         if old_txt is not None:
-            (BASE_ASSETS_DIR / name).write_text(old_txt, encoding="utf-8")
+            fixed_css = re.sub(r'url\(\s*(["\']?)\.\./img/', r'url(\1/img/', old_txt)
+            (BASE_ASSETS_DIR / name).write_text(fixed_css, encoding="utf-8")
     return changed
 
 

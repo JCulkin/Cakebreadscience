@@ -111,10 +111,12 @@ function drawTeach(msg) {
   /* outstanding homework summary across active (non-archived) work in this view */
   const activeList = list.filter(a => !a.archived);
   const byStu = new Map();
+  const scopeYs = workScope ? (workScope === 'ks3' ? [8, 9] : workScope === 'ks4' ? [10, 11] : [+workScope]) : null;
   activeList.forEach(a => {
     const overdue = !!(a.due && a.due < TODAY);
     whoOf(a).forEach(s => {
       if (!ALLW && s.year !== y && (s.year || !(a.students && a.students[s.uid]))) return;
+      if (ALLW && scopeYs && s.year && !scopeYs.includes(s.year)) return;
       let item = null;
       if (S.isTest(a)) {
         const r = S.testOf(s.raw, a, s.course || '');
@@ -191,7 +193,7 @@ function drawTeach(msg) {
       <p class="small" style="margin:6px 0"><b>${done} of ${kids.length}</b> students done (${a.target || 10} questions right since it was set${rows.some(r => r.s.course === 'SA') ? `; ${rows.find(r => r.s.course === 'SA').p.target} for Single Award` : ''}).</p>
       ${rows.length ? `<div class="wrapx"><table>${rows.map(({ s, p }) => `<tr class="click${!p.done && isOver ? ' overdue' : ''}" data-uid="${s.uid}">${nameCell(s, a)}<td style="width:45%"><div class="bar"><i class="${p.done ? 's' : 'l'}" style="width:${p.got / p.target * 100}%"></i></div></td><td class="n">${p.got}/${p.target}${p.done ? ' ✓' : ''}</td><td class="small">${ago(s.last)}</td></tr>`).join('')}</table></div>` : `<p class="muted small">Nobody can see this yet: no student is in its years, and nobody is added by name.</p>`}
       <div class="acts"><button class="btn alt sm" data-aedit="${a.id}">✏️ Edit</button>${canMerge ? `<button class="btn alt sm" data-amerge="${a.id}">⇄ Merge</button>` : ''}<button class="btn alt sm" data-arch="${a.id}">${a.archived ? 'Unarchive' : 'Archive'}</button><button class="btn warn sm" data-adel="${a.id}">Delete</button></div>${mergeBox(a)}</div>`; };
-  const tCard = a => { const kids = whoOf(a), n = (a.qids || []).length, rows = kids.map(s => ({ s, r: S.testOf(s.raw, a) }));
+  const tCard = a => { const kids = whoOf(a), n = (a.qids || []).length, rows = kids.map(s => ({ s, r: S.testOf(s.raw, a, s.course || '') }));
     const order = { done: 0, started: 1, todo: 2 }; rows.sort((x, z) => order[x.r.state] - order[z.r.state] || z.r.score - x.r.score);
     const fin = rows.filter(x => x.r.state === 'done'), avg = fin.length ? Math.round(fin.reduce((t, x) => t + x.r.score, 0) / fin.length * 10) / 10 : null, isOver = !a.archived && !!(a.due && a.due < TODAY);
     const perQ = (a.qids || []).map(id => { const got = fin.filter(x => id in x.r.ans); const q = QBYID[id] || {}; return { id, q, n: got.length, r: got.filter(x => x.r.ans[id]).length }; });
@@ -340,7 +342,7 @@ function drawTeach(msg) {
       if (type === 'test') {
         const same = ED && JSON.stringify([...(ED.items || [])].sort()) === JSON.stringify([...items].sort()) && (ED.qids || []).length === Math.min(num, 40);
         if (!same) {
-          const started = ED ? whoOf(ED).filter(s => S.testOf(s.raw, ED).state !== 'todo').length : 0;
+          const started = ED ? whoOf(ED).filter(s => S.testOf(s.raw, ED, s.course || '').state !== 'todo').length : 0;
           if (started && !confirm(`${started} student${started > 1 ? 's have' : ' has'} already started or finished this test. New questions will be picked: finished scores stay, but anyone half-way through starts the new questions. Carry on?`)) return;
           a.qids = S.pickTest(items, Math.min(num, 40)); if (!a.qids.length) return m('No questions in what you ticked.');
         }

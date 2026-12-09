@@ -249,8 +249,9 @@ function lookTile(group, opt, b, multi) {
   return `<button type="button" class="tile ${on ? 'on' : ''}" data-g="${group}" data-v="${opt.id}" aria-pressed="${on}" aria-label="${opt.name}"><img class="px" src="${PIXEL.portrait(b)}" alt=""></button>`;
 }
 function nameStatus() {
+  const escH = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const p = QE.game.nickPending, shown = approved() || (QE.user ? QE.googleName() : 'your first name + initial');
-  $('namest').innerHTML = p ? `<b>${p.replace(/</g, '&lt;')}</b> is waiting for your teacher to approve it. Until then you're shown as <b>${shown}</b>${QE.user ? '' : ' Sign in so it can be sent.'}` : '';
+  $('namest').innerHTML = p ? `<b>${escH(p)}</b> is waiting for your teacher to approve it. Until then you're shown as <b>${escH(shown)}</b>${QE.user ? '' : ' Sign in so it can be sent.'}` : '';
 }
 
 function render() {
