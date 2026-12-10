@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-11",
   "subjects": [
     {
       "id": "biology",
@@ -322,11 +322,13 @@
               "code": "2d",
               "title": "Reactivity series",
               "spec": "2.15–2.21",
-              "status": "draft",
+              "status": "checked",
               "studentStatus": "draft",
               "split": true,
               "draftUpdated": "2026-12-07",
-              "reviewRound": 2
+              "versions": [
+                "2026-12-11"
+              ]
             },
             {
               "code": "2e",

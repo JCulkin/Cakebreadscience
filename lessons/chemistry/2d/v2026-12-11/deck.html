@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Chemistry 2d · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="_assets/exam-bank.css">
+<style>
+.ps .rs-photo{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+.ps .rs-photo-stack{display:grid;grid-template-rows:1fr 1fr;gap:18px;height:100%;width:100%;min-height:0}
+.ps .rs-photo-stack img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;min-height:0}
+.ps .rs-rxn{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:26px 0 28px}
+.ps .rp{display:inline-flex;align-items:center;justify-content:center;padding:15px 30px;border-radius:16px;font:900 38px/1.1 'Barlow',Arial,sans-serif;border:4px solid #111;letter-spacing:.2px}
+.ps .rs-rxn.sm .rp{padding:11px 22px;font-size:32px;border-width:3.5px}
+.ps .rs-rxn.sm .rp-op{font-size:36px}
+.ps .dw-mover{transition:transform .75s cubic-bezier(.34,1.35,.64,1)}
+.ps .dw-fade{transition:opacity .35s ease}
+.ps .rp-metal{background:#cbd5e1;color:#0f172a;border-color:#475569}
+.ps .rp-water{background:#bae6fd;color:#0c4a6e;border-color:#0284c7}
+.ps .rp-acid{background:#bbf7d0;color:#14532d;border-color:#15803d}
+.ps .rp-salt{background:#fde68a;color:#78350f;border-color:#d97706}
+.ps .rp-h2{background:#ecfeff;color:#155e75;border-color:#0891b2}
+.ps .rp-oxide{background:#fed7aa;color:#7c2d12;border-color:#ea580c}
+.ps .rp-op{font:900 42px/1 'Barlow',Arial,sans-serif;color:#111}
+.ps .rs-btn-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.ps .rs-btn{font:800 28px/1.15 'Barlow',Arial,sans-serif;padding:11px 22px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer;transition:all .15s}
+.ps .rs-btn:hover{border-color:#1e293b}
+.ps .rs-btn.on{background:#111;color:#fff;border-color:#111}
+.ps .rs-mnem-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 48px;flex:1;align-content:center}
+.ps .rs-mnem-line{display:flex;align-items:baseline;gap:14px;border-left:8px solid var(--mc,var(--acc));padding:3px 0 3px 16px;font:700 33px/1.18 'Barlow',Arial,sans-serif;color:#111}
+.ps .rs-mnem-line > b{font:900 42px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:var(--mc,var(--acc));min-width:34px;text-align:center}
+.ps .mnem-row{border-left-color:var(--mc,var(--acc))}
+#stage [data-comp="dq"]{margin-top:8px;gap:36px}
+#stage [data-comp="dq"] .dqs-fig{flex:1.28}
+#stage [data-comp="dq"] .dqs-side{flex:1.18;align-self:center}
+#stage [data-comp="dq"] .dqs-q{font-size:33px;line-height:1.16;margin-bottom:10px}
+#stage [data-comp="dq"] .dqs-o{gap:8px}
+#stage [data-comp="dq"] .dqs-o>div{font-size:30px;line-height:1.16;padding:8px 14px}
+#stage [data-comp="dq"] .dqs-x{font-size:28px;line-height:1.2;margin-top:10px}
+.ps .rs-mnem-line .rs-mw{font-weight:800;color:#111}
+.ps .rs-mnem-line .rs-ms{margin-left:auto;font:700 31px/1.15 'Barlow',Arial,sans-serif;color:#334155;white-space:nowrap}
+.ps .rs-wbank{display:flex;flex-wrap:wrap;gap:14px 26px;border-left:9px solid #1565c0;padding:6px 0 6px 22px;font:800 34px/1.2 'Barlow',Arial,sans-serif;color:#1565c0;margin-bottom:18px}
+.ps table.rs-mat{font-size:34px;margin-top:4px}
+.ps table.rs-mat th,.ps table.rs-mat td{padding:11px 16px;text-align:center;vertical-align:middle}
+.ps table.rs-mat tbody th{text-align:left;font-weight:900}
+.ps table.rs-mat td.diag{background:#f1efe8;color:#64748b;font-weight:800}
+</style>
+</head>
+<body class="subj-chemistry" data-status="checked" data-version="2026-12-11" data-topic="chemistry/2d" data-updated="2026-12-10" data-topic="chemistry/2d" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Chemistry · 2 Inorganic chemistry · Class Slides</div>
+  <h1>2d Reactivity <span>series</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Class Slides</h2>
+    <p>1600×900 interactive presentation for the board (spec 2.15–2.21). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <div class="l-acts">
+      <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
+      <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
+      <a class="l-btn" href="index.html">📖 Open Revision Notes</a>
+    </div>
+    <div class="l-meta">Shortcuts while presenting: <b>→ / Space / Click</b> next reveal · <b>Shift+→</b> next slide (all revealed) · <b>G</b> slide overview · <b>B</b> blank screen · <b>F</b> full screen · <b>Esc</b> exit.</div>
+  </div>
+</main>
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="1" data-why="Reactive metals like sodium react with cold water to form an alkaline metal hydroxide solution (NaOH) and hydrogen gas (H₂). Metal oxides only form when metals react with steam or oxygen."><p>What are the two products when <b>sodium</b> reacts with <b>cold water</b>?</p><ol><li>Sodium oxide and oxygen</li><li>Sodium hydroxide and hydrogen</li><li>Sodium oxide and hydrogen</li><li>Sodium chloride and water</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="From the reactivity series (K, Na, Li, Ca, Mg, Al, Zn, Fe, Cu, Ag, Au), magnesium is above zinc, zinc is above iron, and copper sits below hydrogen so does not fizz in dilute acid."><p>Which list places these four metals in order from <b>most reactive to least reactive</b>?</p><ol><li>Zn → Mg → Fe → Cu</li><li>Mg → Fe → Zn → Cu</li><li>Mg → Zn → Fe → Cu</li><li>Cu → Fe → Zn → Mg</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Iron only rusts when exposed to BOTH oxygen and water simultaneously, forming crumbly hydrated iron(III) oxide."><p>Which conditions are essential for <b>iron to rust</b>?</p><ol><li>Both water and oxygen</li><li>Water alone (with no dissolved oxygen)</li><li>Dry air alone</li><li>Dissolved sodium chloride alone</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="Galvanising is coating iron or steel with a protective layer of zinc (e.g. handrails, buckets and roofing)."><p>Which metal is used to coat iron or steel during <b>galvanising</b>?</p><ol><li>Copper</li><li>Silver</li><li>Tin</li><li>Zinc</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="Zinc is higher than iron in the reactivity series, so zinc loses electrons (oxidises) preferentially instead of the exposed iron — sacrificial protection."><p>Why does a <b>galvanised steel</b> bucket not rust even when a deep scratch exposes the iron underneath?</p><ol><li>Zinc is less reactive than iron so repels water</li><li>Zinc is more reactive than iron so zinc oxidises instead of iron</li><li>Iron forms a waterproof oxide skin inside the scratch</li><li>Zinc reacts with nitrogen in the air to seal the scratch</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Magnesium is more reactive than copper, so Mg displaces Cu²⁺ ions: pink-brown copper metal coats the strip and the blue CuSO₄ solution fades to colourless MgSO₄(aq)."><p>Excess <b>magnesium</b> ribbon is stirred into blue aqueous <b>copper(II) sulfate</b>. What is observed?</p><ol><li>No visible change because copper is more reactive</li><li>Effervescence of hydrogen gas and solution turns green</li><li>Pink-brown solid forms and the blue solution fades to colourless</li><li>Silver crystals form and the colourless solution turns blue</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="By OIL RIG, Zn loses 2 electrons (oxidised: Zn → Zn²⁺ + 2e⁻) and donates them to Cu²⁺. Cu²⁺ accepts those electrons (reduced to Cu), making Cu²⁺ the oxidising agent."><p>In the ionic equation <b>Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s)</b>, which species is the <b>oxidising agent</b>?</p><ol><li>Cu<sup>2+</sup>(aq) — it accepts electrons from Zn and is itself reduced</li><li>Zn(s) — it loses electrons and is itself oxidised</li><li>Zn<sup>2+</sup>(aq) — it is formed on the right-hand side</li><li>Cu(s) — it is the solid metal displaced</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="Fine powder has a huge surface area compared with a thick ribbon or lump, increasing collision frequency and invalidating the reactivity comparison unless surface area is controlled."><p>When comparing the reactivity of <b>Mg, Zn and Fe</b> with dilute sulfuric acid, why must all three metals have the <b>same surface area</b>?</p><ol><li>Surface area changes which gas is produced</li><li>Larger surface area makes copper react with hydrochloric acid</li><li>Surface area alters the charge on the metal ions formed</li><li>Surface area alters the rate of fizzing independently of metal reactivity</li></ol></div>
+</div>
+
+<div id="deck-src">
+  <!-- SLIDE 1: TITLE SLIDE (PPTX SLIDE 1 — ORIGINAL SODIUM-IN-WATER IMAGE) -->
+  <section class="ps tslide" style="background:#0b1020">
+    <img class="tbg" src="../img/rs-sodium-water.webp" alt="Sodium metal burning violently with bright flames on water in a glass trough" style="width:58%;left:auto;right:0;object-fit:cover;object-position:center">
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,#0b1020 38%,rgba(11,16,32,.85) 48%,rgba(11,16,32,0) 64%);pointer-events:none"></div>
+    <div class="tbox">
+      <div class="tkick">IGCSE Chemistry · Topic 2d</div>
+      <h1>Reactivity<br><span class="em">series</span></h1>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: CURIOSITY HOOK — THE RUSTY NAIL CHALLENGE (REBUILT CLEANLY) -->
+  <section class="ps" data-nomatch>
+    <h2>The <span class="em">rusty nail</span> challenge</h2>
+    <div class="row" style="gap:48px;align-items:center">
+      <div class="fig" style="flex:.92">
+        <img class="rs-photo" src="../img/rs-rusty-nail.webp" alt="Corroded orange-brown iron nail protruding from weathered wood" style="max-height:580px">
+      </div>
+      <div class="pt-stack" style="flex:1.08;gap:34px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-b" style="font-size:35px"><b style="color:#c8001e">Week 0:</b> Take one shiny iron nail and place it somewhere safe at home.</div>
+        </div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1">
+          <div class="pt-b" style="font-size:35px"><b style="color:#d97706">Weeks 1–4:</b> Leave it undisturbed — watch for orange-brown rust.</div>
+        </div>
+        <div class="pt-item" style="--pc:#005e22" data-s="2">
+          <div class="pt-b" style="font-size:35px"><b style="color:#005e22">Week 4:</b> Bring it back and compare. <i>What conditions caused the most rust?</i></div>
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Launching the 4-week Rusty Nail Challenge</h4>
+      <ul>
+        <li>Hand out degreased iron nails (rubbed briefly with emery paper so factory oil doesn't block rusting) at the start of Topic 2d.</li>
+        <li>Have students predict now (dry drawer vs damp garden vs salty water) so you can compare results when covering rusting.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- SLIDE 3: METALS + WATER (BIG PILLS + REAL METAL & TWO HYDROXIDE IMAGES: SOLID POWDER + SOLUTION) -->
+  <section class="ps" data-nomatch>
+    <h2>Metals + <span class="em">water</span></h2>
+    <div style="display:flex;flex-direction:column;justify-content:center;flex:1;min-height:0;gap:24px">
+      <div class="rs-rxn" style="margin:0">
+        <span class="rp rp-metal">Metal</span>
+        <span class="rp-op">+</span>
+        <span class="rp rp-water">water</span>
+        <span class="rp-op">→</span>
+        <span class="rp rp-metal">metal hydroxide</span>
+        <span class="rp-op">+</span>
+        <span class="rp rp-h2">hydrogen</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr;gap:24px;align-items:stretch;max-width:1440px;margin:0 auto;width:100%">
+        <div>
+          <img src="../img/rs-real-sodium-metal.webp" alt="Freshly cut shiny sodium metal blocks" style="width:100%;height:340px;object-fit:cover;border-radius:16px;display:block">
+        </div>
+        <div>
+          <img src="../img/rs-water-beaker.webp" alt="Clear glass beaker of pure water" style="width:100%;height:340px;object-fit:cover;border-radius:16px;display:block">
+        </div>
+        <div style="display:grid;grid-template-rows:1fr 1fr;gap:12px;height:340px">
+          <div style="position:relative;overflow:hidden;border-radius:14px">
+            <img src="../img/rs-real-naoh-powder.webp" alt="Real white solid sodium hydroxide pellets on a watch glass" style="width:100%;height:100%;object-fit:cover;display:block">
+            <span style="position:absolute;left:10px;bottom:8px;background:rgba(15,23,42,.82);color:#fff;font:800 28px/1.1 'Barlow',sans-serif;padding:4px 12px;border-radius:8px">Solid</span>
+          </div>
+          <div style="position:relative;overflow:hidden;border-radius:14px">
+            <img src="../img/rs-hydroxide-purple.webp" alt="Dissolved alkaline metal hydroxide solution turning universal indicator purple" style="width:100%;height:100%;object-fit:cover;display:block">
+            <span style="position:absolute;left:10px;bottom:8px;background:rgba(15,23,42,.82);color:#fff;font:800 28px/1.1 'Barlow',sans-serif;padding:4px 12px;border-radius:8px">In water</span>
+          </div>
+        </div>
+        <div>
+          <img src="../img/rs-hydrogen-bubbles.webp" alt="Effervescent hydrogen gas bubbles rising in water" style="width:100%;height:340px;object-fit:cover;border-radius:16px;display:block">
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Metals + water visual equation</h4>
+      <ul>
+        <li>Pure metal hydroxides (like NaOH) are white solids — in water they dissolve straight away to form a strongly alkaline solution (turning universal indicator purple).</li>
+        <li>Photo credits (Wikimedia Commons): Na metal (CC BY-SA 3.0), NaOH solid (Public domain).</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- SLIDE 4: REACTIVE METALS + WATER (4 VISUAL REACTIONS — NO TEXT WALL) -->
+  <section class="ps" data-nomatch>
+    <h2>Reactive metals + <span class="em">water</span></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:22px;flex:1;min-height:0">
+      <div style="position:relative;overflow:hidden;border-radius:16px">
+        <img src="../img/rs-real-k-water.webp" alt="Potassium reacting violently with water with a lilac flame" style="width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block">
+        <div style="position:absolute;left:16px;bottom:14px;background:rgba(15,23,42,.86);color:#fff;font:900 32px/1.1 'Barlow',sans-serif;padding:8px 18px;border-radius:10px">Potassium (K)</div>
+      </div>
+      <div style="position:relative;overflow:hidden;border-radius:16px">
+        <img src="../img/rs-sodium-water.webp" alt="Sodium reacting violently with bright flames on water" style="width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block">
+        <div style="position:absolute;left:16px;bottom:14px;background:rgba(15,23,42,.86);color:#fff;font:900 32px/1.1 'Barlow',sans-serif;padding:8px 18px;border-radius:10px">Sodium (Na)</div>
+      </div>
+      <div style="position:relative;overflow:hidden;border-radius:16px">
+        <img src="../img/rs-li-water.webp" alt="Lithium floating and fizzing vigorously on water with pink indicator trail" style="width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block">
+        <div style="position:absolute;left:16px;bottom:14px;background:rgba(15,23,42,.86);color:#fff;font:900 32px/1.1 'Barlow',sans-serif;padding:8px 18px;border-radius:10px">Lithium (Li)</div>
+      </div>
+      <div style="position:relative;overflow:hidden;border-radius:16px">
+        <img src="../img/rs-real-ca-water.webp" alt="Calcium sunk in water fizzing rapidly with rising hydrogen bubbles" style="width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block">
+        <div style="position:absolute;left:16px;bottom:14px;background:rgba(15,23,42,.86);color:#fff;font:900 32px/1.1 'Barlow',sans-serif;padding:8px 18px;border-radius:10px">Calcium (Ca)</div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Key observations to talk through on the board</h4>
+      <ul>
+        <li><b>K:</b> lilac flame, melts &amp; darts violently. <b>Na:</b> melts into a darting ball, bright yellow sparks (<code>2Na + 2H₂O → 2NaOH + H₂</code>).</li>
+        <li><b>Li:</b> floats &amp; fizzes steadily. <b>Ca:</b> sinks &amp; fizzes rapidly, water turns cloudy white (<code>Ca(OH)₂</code>).</li>
+        <li>Wikimedia Commons credits: Potassium &amp; water (CC BY-SA 3.0), Calcium metal1 (CC BY-SA 3.0).</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- SLIDE 5: WATER, STEAM, OR NO REACTION? (3-COLUMN VISUAL SPLIT WITH IMAGES) -->
+  <section class="ps" data-nomatch>
+    <h2>Water, <span class="em">steam</span>, or no reaction?</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;flex:1;align-items:stretch;margin-top:8px">
+      <div style="padding:8px 28px 8px 0;display:flex;flex-direction:column;gap:16px">
+        <img src="../img/rs-hydrogen-bubbles.webp" alt="Fizzing hydrogen bubbles in water" style="width:100%;height:240px;object-fit:cover;border-radius:16px;display:block">
+        <div style="font:900 40px/1.05 'Barlow Condensed',sans-serif;color:#0284c7;text-transform:uppercase">1. Liquid water</div>
+        <div style="font:900 35px/1.1 'Barlow',sans-serif;color:#b91c1c">K, Na, Li, Ca</div>
+        <div style="font:700 30px/1.25 'Barlow',sans-serif;color:#111">Fizz vigorously → <b>metal hydroxide</b> + H<sub>2</sub>.</div>
+      </div>
+      <div data-s="1" style="padding:8px 28px;border-left:3px solid rgba(17,17,17,.14);display:flex;flex-direction:column;gap:16px">
+        <img src="../img/rs-real-mg-burn.webp" alt="Real photograph of magnesium ribbon burning brightly with a dazzling white flame" style="width:100%;height:240px;object-fit:cover;border-radius:16px;display:block">
+        <div style="font:900 40px/1.05 'Barlow Condensed',sans-serif;color:#d97706;text-transform:uppercase">2. Steam only</div>
+        <div style="font:900 35px/1.1 'Barlow',sans-serif;color:#b45309">Mg, Al, Zn, Fe</div>
+        <div style="font:700 30px/1.25 'Barlow',sans-serif;color:#111">Form a <b>metal oxide</b> + H<sub>2</sub>.<br><span style="color:#334155">Mg + H<sub>2</sub>O(g) → MgO + H<sub>2</sub></span></div>
+      </div>
+      <div data-s="2" style="padding:8px 0 8px 28px;border-left:3px solid rgba(17,17,17,.14);display:flex;flex-direction:column;gap:16px">
+        <img src="../img/rs-real-copper-pipes.webp" alt="Real photograph of copper household water pipes" style="width:100%;height:240px;object-fit:cover;border-radius:16px;display:block">
+        <div style="font:900 40px/1.05 'Barlow Condensed',sans-serif;color:#475569;text-transform:uppercase">3. No reaction</div>
+        <div style="font:900 35px/1.1 'Barlow',sans-serif;color:#475569">Cu, Ag, Au</div>
+        <div style="font:700 30px/1.25 'Barlow',sans-serif;color:#111">Do <b>not</b> react — why copper is used for water pipes!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: METALS + ACID (BIGGER PILLS FRONT & CENTRE, "acid" NOT "dilute acid") -->
+  <section class="ps" data-nomatch>
+    <h2>Metals + <span class="em">acid</span></h2>
+    <div class="rs-rxn" style="margin:18px 0 18px">
+      <span class="rp rp-metal">Metal</span>
+      <span class="rp-op">+</span>
+      <span class="rp rp-acid">acid</span>
+      <span class="rp-op">→</span>
+      <span class="rp rp-salt">salt</span>
+      <span class="rp-op">+</span>
+      <span class="rp rp-h2">hydrogen</span>
+    </div>
+    <div class="row" style="gap:44px;align-items:center;flex:1;min-height:0">
+      <div class="fig" style="flex:1.05">
+        <svg viewBox="0 0 640 460" style="width:100%;height:100%;max-height:460px;display:block" role="img" aria-label="Four test tubes containing acid with magnesium fizzing violently, zinc fizzing steadily, iron bubbling slowly, and copper showing zero bubbles" font-family="Barlow,Arial,sans-serif">
+          <g transform="translate(36,16)">
+            <path d="M20 128 V306 A48 48 0 0 0 116 306 V128 Z" fill="#dcfce7"/>
+            <line x1="20" y1="128" x2="116" y2="128" stroke="#15803d" stroke-width="3.5"/>
+            <path d="M20 12 V306 A48 48 0 0 0 116 306 V12" fill="none" stroke="#111" stroke-width="5"/>
+            <rect x="44" y="308" width="48" height="18" rx="5" fill="#94a3b8" stroke="#111" stroke-width="3"/>
+            <g fill="#fff" stroke="#15803d" stroke-width="2.2">
+              <circle cx="48" cy="290" r="7"/><circle cx="72" cy="286" r="8"/><circle cx="90" cy="294" r="6"/>
+              <circle cx="40" cy="258" r="8"/><circle cx="64" cy="252" r="9"/><circle cx="88" cy="262" r="7"/>
+              <circle cx="50" cy="222" r="9"/><circle cx="76" cy="216" r="8"/><circle cx="94" cy="228" r="6"/>
+              <circle cx="42" cy="186" r="8"/><circle cx="68" cy="178" r="10"/><circle cx="90" cy="190" r="7"/>
+              <circle cx="52" cy="150" r="9"/><circle cx="80" cy="144" r="9"/><circle cx="64" cy="136" r="7"/>
+            </g>
+            <text x="68" y="392" text-anchor="middle" font-size="32" font-weight="900" fill="#c8001e">Mg</text>
+            <text x="68" y="426" text-anchor="middle" font-size="24" font-weight="800" fill="#111">Rapid fizz</text>
+          </g>
+          <g transform="translate(190,16)">
+            <path d="M20 128 V306 A48 48 0 0 0 116 306 V128 Z" fill="#dcfce7"/>
+            <line x1="20" y1="128" x2="116" y2="128" stroke="#15803d" stroke-width="3.5"/>
+            <path d="M20 12 V306 A48 48 0 0 0 116 306 V12" fill="none" stroke="#111" stroke-width="5"/>
+            <rect x="44" y="308" width="48" height="18" rx="5" fill="#64748b" stroke="#111" stroke-width="3"/>
+            <g fill="#fff" stroke="#15803d" stroke-width="2.2">
+              <circle cx="54" cy="288" r="7"/><circle cx="82" cy="276" r="7"/>
+              <circle cx="60" cy="242" r="8"/><circle cx="84" cy="224" r="6"/>
+              <circle cx="52" cy="192" r="7"/><circle cx="78" cy="174" r="8"/>
+              <circle cx="66" cy="144" r="7"/>
+            </g>
+            <text x="68" y="392" text-anchor="middle" font-size="32" font-weight="900" fill="#d97706">Zn</text>
+            <text x="68" y="426" text-anchor="middle" font-size="24" font-weight="800" fill="#111">Steady</text>
+          </g>
+          <g transform="translate(344,16)">
+            <path d="M20 128 V306 A48 48 0 0 0 116 306 V128 Z" fill="#dcfce7"/>
+            <line x1="20" y1="128" x2="116" y2="128" stroke="#15803d" stroke-width="3.5"/>
+            <path d="M20 12 V306 A48 48 0 0 0 116 306 V12" fill="none" stroke="#111" stroke-width="5"/>
+            <rect x="44" y="308" width="48" height="18" rx="5" fill="#475569" stroke="#111" stroke-width="3"/>
+            <g fill="#fff" stroke="#15803d" stroke-width="2.2">
+              <circle cx="60" cy="286" r="6"/><circle cx="78" cy="238" r="6"/><circle cx="64" cy="182" r="6"/>
+            </g>
+            <text x="68" y="392" text-anchor="middle" font-size="32" font-weight="900" fill="#005e22">Fe</text>
+            <text x="68" y="426" text-anchor="middle" font-size="24" font-weight="800" fill="#111">Slow</text>
+          </g>
+          <g transform="translate(498,16)">
+            <path d="M20 128 V306 A48 48 0 0 0 116 306 V128 Z" fill="#dcfce7"/>
+            <line x1="20" y1="128" x2="116" y2="128" stroke="#15803d" stroke-width="3.5"/>
+            <path d="M20 12 V306 A48 48 0 0 0 116 306 V12" fill="none" stroke="#111" stroke-width="5"/>
+            <rect x="44" y="308" width="48" height="18" rx="5" fill="#c2410c" stroke="#111" stroke-width="3"/>
+            <text x="68" y="392" text-anchor="middle" font-size="32" font-weight="900" fill="#475569">Cu</text>
+            <text x="68" y="426" text-anchor="middle" font-size="24" font-weight="800" fill="#64748b">No bubbles</text>
+          </g>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.95;gap:26px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-b" style="font-size:33px"><b>More reactive metal</b> = faster fizzing &amp; hotter tube.</div>
+        </div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1">
+          <div class="pt-b" style="font-size:33px"><b>HCl</b> → chlorides (<b>MgCl<sub>2</sub></b>)<br><b>H<sub>2</sub>SO<sub>4</sub></b> → sulfates (<b>ZnSO<sub>4</sub></b>)</div>
+        </div>
+        <div class="pt-item" style="--pc:#0891b2" data-s="2">
+          <div class="pt-b" style="font-size:33px"><b>Hydrogen test:</b> lighted splint → <b>squeaky pop</b>. (Cu, Ag, Au don't react.)</div>
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Safety &amp; iron(II) salt detail</h4>
+      <ul>
+        <li><b>Never add K, Na or Li to acid</b> in a school lab — violently explosive.</li>
+        <li>Iron reacts slowly with dilute HCl or H₂SO₄ to form pale green <b>iron(II)</b> salts (<code>FeCl₂</code> or <code>FeSO₄</code>).</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- SLIDE 6: INTERACTIVE PRACTICAL — ANIMATED GAS SYRINGE & BUBBLES (DA ONLY) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Practical: metals + <span class="em">dilute acid</span></h2>
+    <div class="row rs-syr-widget" style="gap:40px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.12;display:flex;flex-direction:column;align-items:center;gap:14px">
+        <svg viewBox="0 0 680 430" style="width:100%;max-height:470px;display:block" role="img" aria-label="Interactive conical flask with dilute acid and metal ribbon connected to an animated gas syringe collecting hydrogen gas" font-family="Barlow,Arial,sans-serif">
+          <!-- Readouts -->
+          <text class="syr-read" x="470" y="54" text-anchor="middle" font-size="34" font-weight="900" fill="#0369a1">0 cm³ H₂</text>
+          <text class="syr-time" x="470" y="90" text-anchor="middle" font-size="25" font-weight="800" fill="#475569">Time: 0 s / 30 s · Metal: Mg</text>
+
+          <!-- Conical flask -->
+          <polygon points="88,356 248,356 196,176 196,116 140,116 140,176" fill="#f8fafc" stroke="#111" stroke-width="4.5" stroke-linejoin="round"/>
+          <!-- Acid fill -->
+          <polygon points="101,350 235,350 212,268 124,268" fill="#dcfce7"/>
+          <line x1="124" y1="268" x2="212" y2="268" stroke="#15803d" stroke-width="3.5"/>
+          <!-- Metal strip -->
+          <rect class="syr-metal" x="142" y="326" width="52" height="16" rx="4" fill="#94a3b8" stroke="#111" stroke-width="3"/>
+          <!-- Animated bubbles group -->
+          <g class="syr-bubbles" fill="#fff" stroke="#15803d" stroke-width="2.2">
+            <circle cx="152" cy="318" r="6" opacity="0"/>
+            <circle cx="168" cy="314" r="7" opacity="0"/>
+            <circle cx="184" cy="318" r="6" opacity="0"/>
+            <circle cx="158" cy="300" r="8" opacity="0"/>
+            <circle cx="176" cy="296" r="7" opacity="0"/>
+            <circle cx="164" cy="282" r="6" opacity="0"/>
+            <circle cx="182" cy="280" r="8" opacity="0"/>
+          </g>
+          <!-- Rubber bung + delivery tube -->
+          <polygon points="134,106 202,106 196,136 140,136" fill="#475569" stroke="#111" stroke-width="3.5"/>
+          <path d="M168 106 V68 H308 V176 H344" fill="none" stroke="#334155" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M168 106 V68 H308 V176 H344" fill="none" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Gas syringe barrel (x=344..544 -> 200px total; plunger x moves 354..518) -->
+          <rect x="344" y="142" width="200" height="68" rx="6" fill="#fff" stroke="#111" stroke-width="4.5"/>
+          <!-- Collected gas tint inside barrel -->
+          <rect class="syr-gas" x="348" y="146" width="8" height="60" rx="3" fill="#bae6fd" opacity=".75"/>
+          <!-- Graduation marks -->
+          <g stroke="#111" stroke-width="2.5">
+            <line x1="376" y1="142" x2="376" y2="160"/><line x1="408" y1="142" x2="408" y2="160"/>
+            <line x1="440" y1="142" x2="440" y2="160"/><line x1="472" y1="142" x2="472" y2="160"/>
+            <line x1="504" y1="142" x2="504" y2="160"/>
+          </g>
+          <!-- Moving plunger group -->
+          <g class="syr-plunger" transform="translate(0,0)">
+            <rect x="356" y="148" width="18" height="56" fill="#475569" stroke="#111" stroke-width="3"/>
+            <line x1="374" y1="176" x2="516" y2="176" stroke="#111" stroke-width="8"/>
+            <line x1="516" y1="150" x2="516" y2="202" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <text x="168" y="396" text-anchor="middle" font-size="25" font-weight="800" fill="#111">25 cm³ of 0.5 mol/dm³ HCl</text>
+        </svg>
+        <div class="rs-btn-row" style="margin-top:0">
+          <button type="button" class="rs-btn on" data-syr-metal="Mg">Mg</button>
+          <button type="button" class="rs-btn" data-syr-metal="Zn">Zn</button>
+          <button type="button" class="rs-btn" data-syr-metal="Fe">Fe</button>
+          <button type="button" class="rs-btn" data-syr-metal="Cu">Cu</button>
+          <button type="button" class="rs-btn" style="background:#005e22;color:#fff;border-color:#005e22" data-syr-act="toggle">▶ Start</button>
+          <button type="button" class="rs-btn" data-syr-act="reset">↺ Reset</button>
+        </div>
+      </div>
+      <div class="pt-stack" style="flex:.88;gap:26px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-b" style="font-size:32px"><b style="color:#c8001e">Change &amp; measure:</b> Metal → volume of <b>H<sub>2</sub></b> in 30 s (or temp rise).</div>
+        </div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="1">
+          <div class="pt-b" style="font-size:32px"><b style="color:#1565c0">Control:</b> Same acid volume, concentration &amp; temp; same metal <b>surface area</b>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#005e22" data-s="2">
+          <div class="pt-b" style="font-size:32px"><b style="color:#005e22">Clean first:</b> Rub strips with <b>emery paper</b> — never compare powder vs lump!</div>
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Practical demo video &amp; teacher tips (PPTX Slide 7)</h4>
+      <ul>
+        <li><b>Demo video from original PPTX:</b> <a href="https://www.youtube.com/watch?v=fJ6cDG6Fbeo" target="_blank" rel="noopener">Acids and metals practical (YouTube) ↗</a></li>
+        <li>Click Mg, Zn, Fe or Cu and press <b>Start</b> to watch the fizzing rate and gas syringe plunger move live.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- SLIDE 7: PERIODIC TABLE REACTIVITY TREND (REPRODUCING ORIGINAL PPTX SLIDE 8!) -->
+  <section class="ps" data-nomatch>
+    <h2>Reactivity in the <span class="em">Periodic Table</span></h2>
+    <div class="fig" style="flex:1;min-height:0">
+      <svg viewBox="0 0 1480 620" style="width:100%;height:100%;max-height:660px;display:block" role="img" aria-label="Periodic Table showing metal reactivity increasing down and to the left, and non-metal reactivity increasing up and to the right (excluding noble gases)" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="ptArrM" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e11d48"/></marker>
+            <marker id="ptArrN" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0284c7"/></marker>
+          </defs>
+          <rect x="156" y="128" width="60" height="48" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="186" y="161" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">H</text>
+          <rect x="1278" y="128" width="60" height="48" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><text x="1308" y="161" text-anchor="middle" font-size="22" font-weight="900" fill="#64748b">He</text>
+          <rect x="156" y="182" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="186" y="215" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Li</text>
+          <rect x="222" y="182" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="252" y="215" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Be</text>
+          <rect x="948" y="182" width="60" height="48" rx="6" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="978" y="215" text-anchor="middle" font-size="22" font-weight="900" fill="#14532d">B</text>
+          <rect x="1014" y="182" width="60" height="48" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="1044" y="215" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">C</text>
+          <rect x="1080" y="182" width="60" height="48" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="1110" y="215" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">N</text>
+          <rect x="1146" y="182" width="60" height="48" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="1176" y="215" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">O</text>
+          <rect x="1212" y="182" width="60" height="48" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="1242" y="215" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">F</text>
+          <rect x="1278" y="182" width="60" height="48" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><text x="1308" y="215" text-anchor="middle" font-size="22" font-weight="900" fill="#64748b">Ne</text>
+          <rect x="156" y="236" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="186" y="269" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Na</text>
+          <rect x="222" y="236" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="252" y="269" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Mg</text>
+          <rect x="948" y="236" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="978" y="269" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Al</text>
+          <rect x="1014" y="236" width="60" height="48" rx="6" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="1044" y="269" text-anchor="middle" font-size="22" font-weight="900" fill="#14532d">Si</text>
+          <rect x="1080" y="236" width="60" height="48" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="1110" y="269" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">P</text>
+          <rect x="1146" y="236" width="60" height="48" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="1176" y="269" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">S</text>
+          <rect x="1212" y="236" width="60" height="48" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="1242" y="269" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">Cl</text>
+          <rect x="1278" y="236" width="60" height="48" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><text x="1308" y="269" text-anchor="middle" font-size="22" font-weight="900" fill="#64748b">Ar</text>
+          <rect x="156" y="290" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="186" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">K</text>
+          <rect x="222" y="290" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="252" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Ca</text>
+          <rect x="288" y="290" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="318" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Sc</text>
+          <rect x="354" y="290" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="384" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Ti</text>
+          <rect x="420" y="290" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="450" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">V</text>
+          <rect x="486" y="290" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="516" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Cr</text>
+          <rect x="552" y="290" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="582" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Mn</text>
+          <rect x="618" y="290" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="648" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Fe</text>
+          <rect x="684" y="290" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="714" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Co</text>
+          <rect x="750" y="290" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="780" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Ni</text>
+          <rect x="816" y="290" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="846" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Cu</text>
+          <rect x="882" y="290" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="912" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Zn</text>
+          <rect x="948" y="290" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="978" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Ga</text>
+          <rect x="1014" y="290" width="60" height="48" rx="6" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="1044" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#14532d">Ge</text>
+          <rect x="1080" y="290" width="60" height="48" rx="6" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="1110" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#14532d">As</text>
+          <rect x="1146" y="290" width="60" height="48" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="1176" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">Se</text>
+          <rect x="1212" y="290" width="60" height="48" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="1242" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">Br</text>
+          <rect x="1278" y="290" width="60" height="48" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><text x="1308" y="323" text-anchor="middle" font-size="22" font-weight="900" fill="#64748b">Kr</text>
+          <rect x="156" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="186" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Rb</text>
+          <rect x="222" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="252" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Sr</text>
+          <rect x="288" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="318" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Y</text>
+          <rect x="354" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="384" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Zr</text>
+          <rect x="420" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="450" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Nb</text>
+          <rect x="486" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="516" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Mo</text>
+          <rect x="552" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="582" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Tc</text>
+          <rect x="618" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="648" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Ru</text>
+          <rect x="684" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="714" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Rh</text>
+          <rect x="750" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="780" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Pd</text>
+          <rect x="816" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="846" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Ag</text>
+          <rect x="882" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="912" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Cd</text>
+          <rect x="948" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="978" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">In</text>
+          <rect x="1014" y="344" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="1044" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Sn</text>
+          <rect x="1080" y="344" width="60" height="48" rx="6" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="1110" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#14532d">Sb</text>
+          <rect x="1146" y="344" width="60" height="48" rx="6" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="1176" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#14532d">Te</text>
+          <rect x="1212" y="344" width="60" height="48" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="1242" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">I</text>
+          <rect x="1278" y="344" width="60" height="48" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><text x="1308" y="377" text-anchor="middle" font-size="22" font-weight="900" fill="#64748b">Xe</text>
+          <rect x="156" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="186" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Cs</text>
+          <rect x="222" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="252" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Ba</text>
+          <rect x="288" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="318" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">*</text>
+          <rect x="354" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="384" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Hf</text>
+          <rect x="420" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="450" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Ta</text>
+          <rect x="486" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="516" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">W</text>
+          <rect x="552" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="582" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Re</text>
+          <rect x="618" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="648" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Os</text>
+          <rect x="684" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="714" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Ir</text>
+          <rect x="750" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="780" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Pt</text>
+          <rect x="816" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="846" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Au</text>
+          <rect x="882" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="912" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Hg</text>
+          <rect x="948" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="978" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Tl</text>
+          <rect x="1014" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="1044" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Pb</text>
+          <rect x="1080" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="1110" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Bi</text>
+          <rect x="1146" y="398" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="1176" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Po</text>
+          <rect x="1212" y="398" width="60" height="48" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="1242" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">At</text>
+          <rect x="1278" y="398" width="60" height="48" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><text x="1308" y="431" text-anchor="middle" font-size="22" font-weight="900" fill="#64748b">Rn</text>
+          <rect x="156" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="186" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Fr</text>
+          <rect x="222" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="252" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Ra</text>
+          <rect x="288" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="318" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">**</text>
+          <rect x="354" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="384" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Rf</text>
+          <rect x="420" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="450" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Db</text>
+          <rect x="486" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="516" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Sg</text>
+          <rect x="552" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="582" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Bh</text>
+          <rect x="618" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="648" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Hs</text>
+          <rect x="684" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="714" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Mt</text>
+          <rect x="750" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="780" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Ds</text>
+          <rect x="816" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="846" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Rg</text>
+          <rect x="882" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="912" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Cn</text>
+          <rect x="948" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="978" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Nh</text>
+          <rect x="1014" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="1044" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Fl</text>
+          <rect x="1080" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="1110" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Mc</text>
+          <rect x="1146" y="452" width="60" height="48" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/><text x="1176" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#881337">Lv</text>
+          <rect x="1212" y="452" width="60" height="48" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="1242" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">Ts</text>
+          <rect x="1278" y="452" width="60" height="48" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><text x="1308" y="485" text-anchor="middle" font-size="22" font-weight="900" fill="#64748b">Og</text>
+
+          <!-- Non-metal reactivity arrows (Step 2) -->
+          <g data-s="2">
+            <text x="1220" y="34" text-anchor="end" font-size="34" font-weight="900" fill="#0284c7">Increasing reactivity (NON-METALS)</text>
+            <text x="1220" y="66" text-anchor="end" font-size="25" font-weight="800" fill="#475569">except noble gases · gain electrons more easily</text>
+            <line x1="230" y1="100" x2="1245" y2="100" stroke="#0284c7" stroke-width="11" stroke-linecap="round" marker-end="url(#ptArrN)"/>
+            <line x1="1386" y1="504" x2="1386" y2="174" stroke="#0284c7" stroke-width="11" stroke-linecap="round" marker-end="url(#ptArrN)"/>
+          </g>
+
+          <!-- Metal reactivity arrows (Step 1) -->
+          <g data-s="1">
+            <line x1="112" y1="138" x2="112" y2="508" stroke="#e11d48" stroke-width="11" stroke-linecap="round" marker-end="url(#ptArrM)"/>
+            <line x1="1335" y1="538" x2="178" y2="538" stroke="#e11d48" stroke-width="11" stroke-linecap="round" marker-end="url(#ptArrM)"/>
+            <text x="156" y="592" text-anchor="start" font-size="34" font-weight="900" fill="#e11d48">Increasing reactivity (METALS)</text>
+            <text x="695" y="592" text-anchor="start" font-size="25" font-weight="800" fill="#475569">— lose outer electrons more easily</text>
+          </g>
+        </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: THE REACTIVITY SERIES (FIXED LEFT ARROW TEXT + WATER / ACIDS) -->
+  <section class="ps" data-nomatch>
+    <h2>The reactivity <span class="em">series</span></h2>
+    <div class="row" style="gap:44px;align-items:center">
+      <div class="fig" style="flex:1.18">
+        <svg viewBox="0 0 770 590" style="width:100%;height:100%;max-height:640px;display:block" role="img" aria-label="Reactivity series ladder from Potassium down to Gold with an increasing reactivity arrow and clean reaction brackets for water, acids, and oxygen" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <linearGradient id="rsArrGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#c2410c"/>
+              <stop offset="50%" stop-color="#dc2626"/>
+              <stop offset="100%" stop-color="#991b1b"/>
+            </linearGradient>
+          </defs>
+          <!-- Wider high-contrast vertical Increasing Reactivity arrow -->
+          <polygon points="58,20 108,84 86,84 86,568 30,568 30,84 8,84" fill="url(#rsArrGrad)"/>
+          <text x="58" y="334" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="900" fill="#fff" transform="rotate(-90 58 334)" letter-spacing="1.6">INCREASING REACTIVITY</text>
+
+          <!-- Clean unboxed metal list -->
+          <g font-size="30" font-weight="900">
+            <text x="144" y="50" fill="#b91c1c">Potassium (K)</text>
+            <text x="144" y="92" fill="#b91c1c">Sodium (Na)</text>
+            <text x="144" y="134" fill="#c2410c">Lithium (Li)</text>
+            <text x="144" y="176" fill="#c2410c">Calcium (Ca)</text>
+
+            <text x="144" y="218" fill="#b45309">Magnesium (Mg)</text>
+            <text x="144" y="260" fill="#b45309">Aluminium (Al)</text>
+            <text x="144" y="302" font-size="25" font-weight="800" fill="#64748b" font-style="italic">(Carbon, C)</text>
+            <text x="144" y="344" fill="#15803d">Zinc (Zn)</text>
+            <text x="144" y="386" fill="#15803d">Iron (Fe)</text>
+            <text x="144" y="428" font-size="25" font-weight="800" fill="#1d4ed8" font-style="italic">(Hydrogen, H)</text>
+
+            <text x="144" y="470" fill="#475569">Copper (Cu)</text>
+            <text x="144" y="512" fill="#475569">Silver (Ag)</text>
+            <text x="144" y="554" fill="#a16207">Gold (Au)</text>
+          </g>
+
+          <line x1="144" y1="188" x2="545" y2="188" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <line x1="144" y1="400" x2="665" y2="400" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <line x1="144" y1="484" x2="665" y2="484" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="6 5"/>
+
+          <!-- Bracket 1: Water -->
+          <path d="M406 30 H426 V178 H406" fill="none" stroke="#0284c7" stroke-width="5"/>
+          <text x="442" y="100" font-size="27" font-weight="900" fill="#0284c7">React with</text>
+          <text x="442" y="132" font-size="27" font-weight="900" fill="#0284c7">water</text>
+
+          <!-- Bracket 2: Acids -->
+          <path d="M586 30 H606 V388 H586" fill="none" stroke="#15803d" stroke-width="5"/>
+          <text x="622" y="206" font-size="27" font-weight="900" fill="#15803d">React with</text>
+          <text x="622" y="238" font-size="27" font-weight="900" fill="#15803d">acids</text>
+
+          <text x="442" y="468" font-size="26" font-weight="800" fill="#b45309">O₂ only (when heated)</text>
+          <text x="442" y="534" font-size="26" font-weight="900" fill="#a16207">Unreactive (found native)</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.82;gap:32px">
+        <div class="pt-item" style="--pc:#1d4ed8">
+          <div class="pt-b" style="font-size:33px"><b style="color:#1d4ed8">Hydrogen line:</b> Only metals <b>above H</b> fizz in acid.</div>
+        </div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1">
+          <div class="pt-b" style="font-size:33px"><b style="color:#d97706">Aluminium's disguise:</b> A tough <b>Al<sub>2</sub>O<sub>3</sub></b> oxide skin makes Al seem less reactive at first.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: LEARNING THE ORDER (1 OF 2) — THE 3 BIG BUCKETS WITH IMAGES -->
+  <section class="ps" data-nomatch>
+    <h2>The big picture: <span class="em">3 metal groups</span></h2>
+    <div style="display:flex;flex-direction:column;justify-content:space-evenly;flex:1;min-height:0;max-width:1400px;margin:0 auto;width:100%;gap:18px">
+      <div style="display:flex;align-items:center;gap:32px">
+        <img src="../img/rs-real-sodium-metal.webp" alt="Real freshly cut shiny sodium alkali metal" style="width:200px;height:158px;object-fit:cover;border-radius:16px;flex:none;display:block">
+        <div class="pt-item" style="--pc:#c8001e;border-left-width:10px;padding-left:24px;flex:1">
+          <div style="font:900 40px/1.1 'Barlow Condensed',sans-serif;color:#c8001e;text-transform:uppercase">1. Alkali &amp; alkaline-earth metals &nbsp;<span class="nt" style="color:#111">(K, Na, Li, Ca)</span></div>
+          <div class="pt-b" style="font-size:32px;margin-top:4px">Groups 1 &amp; 2 on the far left — lose outer e<sup>−</sup> easily; fizz in <b>water</b>.</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:32px" data-s="1">
+        <img src="../img/rs-real-steel-bolts.webp" alt="Real industrial steel girders and bolts" style="width:200px;height:158px;object-fit:cover;border-radius:16px;flex:none;display:block">
+        <div class="pt-item" style="--pc:#15803d;border-left-width:10px;padding-left:24px;flex:1">
+          <div style="font:900 40px/1.1 'Barlow Condensed',sans-serif;color:#15803d;text-transform:uppercase">2. Everyday reactive metals &nbsp;<span class="nt" style="color:#111">(Mg, Al, Zn, Fe)</span></div>
+          <div class="pt-b" style="font-size:32px;margin-top:4px">Fizz in <b>acids</b> and react with steam, but sit safely in cold water.</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:32px" data-s="2">
+        <img src="../img/rs-real-gold-ingots.webp" alt="Real gleaming gold bullion bars" style="width:200px;height:158px;object-fit:contain;flex:none;display:block;mix-blend-mode:multiply">
+        <div class="pt-item" style="--pc:#a16207;border-left-width:10px;padding-left:24px;flex:1">
+          <div style="font:900 40px/1.1 'Barlow Condensed',sans-serif;color:#a16207;text-transform:uppercase">3. Precious / unreactive metals &nbsp;<span class="nt" style="color:#111">(Cu, Ag, Au)</span></div>
+          <div class="pt-b" style="font-size:32px;margin-top:4px">Hold e<sup>−</sup> tightly — don't react with acids; stay shiny for coins &amp; jewellery.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: LEARNING THE ORDER (2 OF 2) — PERIODIC TABLE GROUPINGS VISUALLY MAPPED -->
+  <section class="ps" data-nomatch>
+    <h2>All 11 metals on the <span class="em">Periodic Table</span></h2>
+    <div style="display:flex;flex-direction:column;justify-content:space-between;flex:1;min-height:0;gap:12px">
+      <div class="fig" style="flex:1;min-height:0">
+        <svg viewBox="0 0 1440 420" style="width:100%;max-height:430px;display:block" role="img" aria-label="Periodic Table highlighting the 4 reactivity groupings: 1 Group 1 K>Na>Li, 2 Group 2 to 3 Ca>Mg>Al, 3 Galvanising pair Zn>Fe, and 4 Olympic medals Cu>Ag>Au" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="gArr1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8001e"/></marker>
+            <marker id="gArr2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker>
+            <marker id="gArr3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+            <marker id="gArr4" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a16207"/></marker>
+          </defs>
+          <rect x="120" y="48" width="64" height="52" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6 4"/><text x="152" y="83" text-anchor="middle" font-size="24" font-weight="900" fill="#1e3a8a">H</text>
+          <rect x="1310" y="48" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1342" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">He</text>
+          <rect x="120" y="106" width="64" height="52" rx="7" fill="#fecdd3" stroke="#c8001e" stroke-width="4"/><text x="152" y="141" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">Li</text>
+          <rect x="190" y="106" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="222" y="141" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Be</text>
+          <rect x="960" y="106" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="992" y="141" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">B</text>
+          <rect x="1030" y="106" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#475569" stroke-width="2.5" stroke-dasharray="6 4"/><text x="1062" y="141" text-anchor="middle" font-size="24" font-weight="900" fill="#334155">C</text>
+          <rect x="1100" y="106" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1132" y="141" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">N</text>
+          <rect x="1170" y="106" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1202" y="141" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">O</text>
+          <rect x="1240" y="106" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1272" y="141" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">F</text>
+          <rect x="1310" y="106" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1342" y="141" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Ne</text>
+          <rect x="120" y="164" width="64" height="52" rx="7" fill="#fecdd3" stroke="#c8001e" stroke-width="4"/><text x="152" y="199" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">Na</text>
+          <rect x="190" y="164" width="64" height="52" rx="7" fill="#fde68a" stroke="#d97706" stroke-width="4"/><text x="222" y="199" text-anchor="middle" font-size="24" font-weight="900" fill="#78350f">Mg</text>
+          <rect x="960" y="164" width="64" height="52" rx="7" fill="#fde68a" stroke="#d97706" stroke-width="4"/><text x="992" y="199" text-anchor="middle" font-size="24" font-weight="900" fill="#78350f">Al</text>
+          <rect x="1030" y="164" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1062" y="199" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Si</text>
+          <rect x="1100" y="164" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1132" y="199" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">P</text>
+          <rect x="1170" y="164" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1202" y="199" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">S</text>
+          <rect x="1240" y="164" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1272" y="199" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Cl</text>
+          <rect x="1310" y="164" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1342" y="199" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Ar</text>
+          <rect x="120" y="222" width="64" height="52" rx="7" fill="#fecdd3" stroke="#c8001e" stroke-width="4"/><text x="152" y="257" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">K</text>
+          <rect x="190" y="222" width="64" height="52" rx="7" fill="#fde68a" stroke="#d97706" stroke-width="4"/><text x="222" y="257" text-anchor="middle" font-size="24" font-weight="900" fill="#78350f">Ca</text>
+          <rect x="260" y="222" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="292" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Sc</text>
+          <rect x="330" y="222" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="362" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Ti</text>
+          <rect x="400" y="222" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="432" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">V</text>
+          <rect x="470" y="222" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="502" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Cr</text>
+          <rect x="540" y="222" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="572" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Mn</text>
+          <rect x="610" y="222" width="64" height="52" rx="7" fill="#bbf7d0" stroke="#15803d" stroke-width="4"/><text x="642" y="257" text-anchor="middle" font-size="24" font-weight="900" fill="#14532d">Fe</text>
+          <rect x="680" y="222" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="712" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Co</text>
+          <rect x="750" y="222" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="782" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Ni</text>
+          <rect x="820" y="222" width="64" height="52" rx="7" fill="#fed7aa" stroke="#a16207" stroke-width="4"/><text x="852" y="257" text-anchor="middle" font-size="24" font-weight="900" fill="#7c2d12">Cu</text>
+          <rect x="890" y="222" width="64" height="52" rx="7" fill="#bbf7d0" stroke="#15803d" stroke-width="4"/><text x="922" y="257" text-anchor="middle" font-size="24" font-weight="900" fill="#14532d">Zn</text>
+          <rect x="960" y="222" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="992" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Ga</text>
+          <rect x="1030" y="222" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1062" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Ge</text>
+          <rect x="1100" y="222" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1132" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">As</text>
+          <rect x="1170" y="222" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1202" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Se</text>
+          <rect x="1240" y="222" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1272" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Br</text>
+          <rect x="1310" y="222" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1342" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Kr</text>
+          <rect x="120" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="152" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Rb</text>
+          <rect x="190" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="222" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Sr</text>
+          <rect x="260" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="292" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Y</text>
+          <rect x="330" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="362" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Zr</text>
+          <rect x="400" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="432" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Nb</text>
+          <rect x="470" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="502" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Mo</text>
+          <rect x="540" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="572" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Tc</text>
+          <rect x="610" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="642" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Ru</text>
+          <rect x="680" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="712" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Rh</text>
+          <rect x="750" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="782" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Pd</text>
+          <rect x="820" y="280" width="64" height="52" rx="7" fill="#e2e8f0" stroke="#475569" stroke-width="4"/><text x="852" y="315" text-anchor="middle" font-size="24" font-weight="900" fill="#0f172a">Ag</text>
+          <rect x="890" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="922" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Cd</text>
+          <rect x="960" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="992" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">In</text>
+          <rect x="1030" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1062" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Sn</text>
+          <rect x="1100" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1132" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Sb</text>
+          <rect x="1170" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1202" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Te</text>
+          <rect x="1240" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1272" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">I</text>
+          <rect x="1310" y="280" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1342" y="315" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Xe</text>
+          <rect x="120" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="152" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Cs</text>
+          <rect x="190" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="222" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Ba</text>
+          <rect x="260" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="292" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">*</text>
+          <rect x="330" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="362" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Hf</text>
+          <rect x="400" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="432" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Ta</text>
+          <rect x="470" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="502" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">W</text>
+          <rect x="540" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="572" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Re</text>
+          <rect x="610" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="642" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Os</text>
+          <rect x="680" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="712" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Ir</text>
+          <rect x="750" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="782" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Pt</text>
+          <rect x="820" y="338" width="64" height="52" rx="7" fill="#fef08a" stroke="#a16207" stroke-width="4"/><text x="852" y="373" text-anchor="middle" font-size="24" font-weight="900" fill="#713f12">Au</text>
+          <rect x="890" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="922" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Hg</text>
+          <rect x="960" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="992" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Tl</text>
+          <rect x="1030" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1062" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Pb</text>
+          <rect x="1100" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1132" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Bi</text>
+          <rect x="1170" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1202" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Po</text>
+          <rect x="1240" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1272" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">At</text>
+          <rect x="1310" y="338" width="64" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity=".72"/><text x="1342" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">Rn</text>
+
+          <!-- Group 1 badge & arrow (K -> Na -> Li) -->
+          <g>
+            <circle cx="64" cy="192" r="23" fill="#c8001e"/><text x="64" y="201" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">1</text>
+            <line x1="104" y1="266" x2="104" y2="118" stroke="#c8001e" stroke-width="6" stroke-linecap="round" marker-end="url(#gArr1)"/>
+          </g>
+
+          <!-- Group 2 -> Group 3 badge & path (Ca -> Mg -> Al, routed cleanly in the open space!) -->
+          <g data-s="1">
+            <circle cx="318" cy="138" r="23" fill="#d97706"/><text x="318" y="147" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">2</text>
+            <path d="M258 248 H274 V188 H948" fill="none" stroke="#d97706" stroke-width="5.5" stroke-dasharray="10 6" stroke-linejoin="round" marker-end="url(#gArr2)"/>
+          </g>
+
+          <!-- Group 3: Galvanising pair Zn -> Fe -->
+          <g data-s="2">
+            <circle cx="776" cy="138" r="23" fill="#15803d"/><text x="776" y="147" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">3</text>
+            <path d="M918 214 Q778 164 652 214" fill="none" stroke="#15803d" stroke-width="5.5" marker-end="url(#gArr3)"/>
+          </g>
+
+          <!-- Group 4: Olympic medals Cu -> Ag -> Au (cleanly along left edge of Cu/Ag/Au, badge below Au) -->
+          <g data-s="3">
+            <line x1="810" y1="236" x2="810" y2="380" stroke="#a16207" stroke-width="6" stroke-linecap="round" marker-end="url(#gArr4)"/>
+            <circle cx="770" cy="310" r="23" fill="#a16207"/><text x="770" y="319" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">4</text>
+          </g>
+        </svg>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 44px;max-width:1400px;margin:0 auto;width:100%">
+        <div class="pt-item" style="--pc:#c8001e;border-left-width:8px;padding-left:18px">
+          <div class="pt-b" style="font-size:31px"><b style="color:#c8001e">1. Group 1 (↓):</b> <b>K &gt; Na &gt; Li</b></div>
+        </div>
+        <div class="pt-item" style="--pc:#d97706;border-left-width:8px;padding-left:18px" data-s="1">
+          <div class="pt-b" style="font-size:31px"><b style="color:#d97706">2. Group 2 → 3:</b> <b>Ca &gt; Mg &gt; Al</b></div>
+        </div>
+        <div class="pt-item" style="--pc:#15803d;border-left-width:8px;padding-left:18px" data-s="2">
+          <div class="pt-b" style="font-size:31px"><b style="color:#15803d">3. Galvanising Pair:</b> <b>Zn &gt; Fe</b></div>
+        </div>
+        <div class="pt-item" style="--pc:#a16207;border-left-width:8px;padding-left:18px" data-s="3">
+          <div class="pt-b" style="font-size:31px"><b style="color:#a16207">4. Olympic Medals (reverse):</b> <b>Cu &gt; Ag &gt; Au</b></div>
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Using the Periodic Table + 2 hooks instead of rote memorisation</h4>
+      <p>Benchmarks: <b>(C)</b> sits between Al &amp; Zn; <b>(H)</b> sits between Fe &amp; Cu. Backup rhyme if needed: <i>Please Send Lions, Cats, Monkeys And (Cute) Zebras Into (Hot) Countries, Signed Gordon</i>.</p>
+    </aside>
+  </section>
+
+  <!-- SLIDE 12: DISPLACEMENT REACTIONS — REACT BUTTON + REAL SUBSTANCE PHOTOS ABOVE CIRCLES -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Displacement <span class="em">reactions</span></h2>
+    <div class="rs-disp-widget" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;min-height:0;gap:8px">
+      <svg viewBox="0 0 1040 420" style="width:100%;max-width:1200px;max-height:510px;display:block" role="img" aria-label="Interactive displacement model showing metal A sliding in to kick metal B out of compound BC and bond with C, with real substance photographs above" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <clipPath id="dwClipBox"><rect x="0" y="0" width="164" height="126" rx="14"/></clipPath>
+        </defs>
+        <!-- Substance photos above reactants (and swapped to AFTER products on React!) -->
+        <g class="dw-fade dw-photos" opacity="0">
+          <g class="dw-mover dw-ph-l" style="transform:translate(234px,8px)">
+            <image class="dw-img-l" href="../img/rs-spec-al.webp" x="0" y="0" width="164" height="126" preserveAspectRatio="xMidYMid slice" clip-path="url(#dwClipBox)"/>
+          </g>
+          <g class="dw-mover dw-ph-r" style="transform:translate(536px,8px)">
+            <image class="dw-img-r" href="../img/rs-spec-fe2o3.webp" x="0" y="0" width="164" height="126" preserveAspectRatio="xMidYMid slice" clip-path="url(#dwClipBox)"/>
+          </g>
+        </g>
+
+        <!-- Animated sphere C (starts at x=692; shifts left to x=508 on react) -->
+        <g class="dw-mover dw-g-c" style="transform:translate(0px,0px)">
+          <circle class="dw-c" cx="692" cy="245" r="74" fill="#7c3aed" stroke="#111" stroke-width="5"/>
+          <text class="dw-tc" x="692" y="261" text-anchor="middle" font-size="42" font-weight="900" fill="#fff">C</text>
+        </g>
+        <!-- Animated sphere B (starts bonded to C at x=545; kicked out to x=748) -->
+        <g class="dw-mover dw-g-b" style="transform:translate(0px,0px)">
+          <circle class="dw-b" cx="545" cy="245" r="74" fill="#ea580c" stroke="#111" stroke-width="5"/>
+          <text class="dw-tb" x="545" y="261" text-anchor="middle" font-size="44" font-weight="900" fill="#fff">B</text>
+        </g>
+        <!-- Animated sphere A (starts at x=316; slides in to x=361) -->
+        <g class="dw-mover dw-g-a" style="transform:translate(0px,0px)">
+          <circle class="dw-a" cx="316" cy="245" r="74" fill="#1d4ed8" stroke="#111" stroke-width="5"/>
+          <text class="dw-ta" x="316" y="261" text-anchor="middle" font-size="46" font-weight="900" fill="#fff">A</text>
+        </g>
+        <!-- Plus signs -->
+        <text class="dw-fade dw-plus-l" x="430" y="263" text-anchor="middle" font-size="54" font-weight="900" fill="#111" opacity="1">+</text>
+        <text class="dw-fade dw-plus-r" x="628" y="263" text-anchor="middle" font-size="54" font-weight="900" fill="#111" opacity="0">+</text>
+        <!-- Status caption -->
+        <text class="dw-cap" x="520" y="384" text-anchor="middle" font-size="33" font-weight="800" fill="#334155">More reactive metal A kicks B out of BC → AC + B</text>
+      </svg>
+      <div class="rs-btn-row" style="margin-top:0">
+        <button type="button" class="rs-btn" style="background:#c8001e;color:#fff;border-color:#c8001e" data-disp-play="1">▶ React</button>
+        <button type="button" class="rs-btn on" data-disp-btn="gen">A + BC</button>
+        <button type="button" class="rs-btn" data-disp-btn="thermite">Al + Fe₂O₃</button>
+        <button type="button" class="rs-btn" data-disp-btn="solution">Zn + CuSO₄</button>
+        <button type="button" class="rs-btn" data-disp-btn="none">Cu + MgSO₄</button>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Two ways displacement happens</h4>
+      <ul>
+        <li><b>1. Heating metal + metal oxide</b> (e.g. Thermite: <code>2Al + Fe₂O₃ → Al₂O₃ + 2Fe</code> — welds railway tracks).</li>
+        <li><b>2. Metal + aqueous salt solution</b> at room temperature (e.g. <code>Zn + CuSO₄ → ZnSO₄ + Cu</code>).</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- SLIDE 13: PREDICT THE DISPLACEMENT — WHITEBOARD DRILL (2.16, PPTX SLIDE 11, DA ONLY) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <i class="sico wb"></i>
+    <h2>Predict the <span class="em">displacement</span></h2>
+    <div class="small" style="font-size:31px;color:#334155;margin-bottom:8px"><b>Order:</b> K &gt; Na &gt; Li &gt; Ca &gt; Mg &gt; Al &gt; Zn &gt; Fe &gt; Cu &gt; Ag &gt; Au</div>
+    <div class="calc-drill" style="gap:18px">
+      <div class="calc-drill-row" style="--pc:#64748b">
+        <div class="calc-drill-q">1. <b>Gold + iron(III) oxide</b> (heated)</div>
+        <div class="calc-drill-a" style="color:#b91c1c" data-s="1">→ No reaction (gold is less reactive than iron)</div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#005e22">
+        <div class="calc-drill-q">2. <b>Iron + copper(II) oxide</b> (heated)</div>
+        <div class="calc-drill-a" data-s="2">→ iron(II) oxide + copper &nbsp; (Fe + CuO → FeO + Cu)</div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#64748b">
+        <div class="calc-drill-q">3. <b>Magnesium + sodium sulfate</b></div>
+        <div class="calc-drill-a" style="color:#b91c1c" data-s="3">→ No reaction (magnesium is less reactive than sodium)</div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#1565c0">
+        <div class="calc-drill-q">4. <b>Magnesium + silver nitrate</b> (aqueous)</div>
+        <div class="calc-drill-a" data-s="4">→ magnesium nitrate + silver &nbsp; (Mg + 2AgNO<sub>3</sub> → Mg(NO<sub>3</sub>)<sub>2</sub> + 2Ag)</div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Why we don't displace aqueous salts with K, Na or Li (PPTX Slide 11 note)</h4>
+      <p>In the original PPTX Slide 11, <i>potassium + sodium nitrate → potassium nitrate + sodium</i> was included as a theoretical dry displacement. Point out to keen students that you <b>cannot</b> do this in aqueous solution because potassium immediately reacts violently with the <b>water</b> in the beaker to make <code>KOH + H₂</code>!</p>
+    </aside>
+  </section>
+
+  <!-- SLIDE 11: DISPLACEMENT IN AQUEOUS SALT SOLUTIONS (2.16, PPTX SLIDE 13, DA ONLY) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Displacement in <span class="em">salt solutions</span></h2>
+    <div class="row" style="gap:40px;align-items:center">
+      <div class="fig" style="flex:1.05">
+        <svg viewBox="0 0 680 440" style="width:100%;height:100%;max-height:540px;display:block" role="img" aria-label="Before and after beakers showing a grey zinc or aluminium block placed in blue copper(II) sulfate solution turning into a pink-brown copper-coated block in colourless sulfate solution" font-family="Barlow,Arial,sans-serif">
+          <!-- BEFORE BEAKER -->
+          <text x="150" y="38" text-anchor="middle" font-size="27" font-weight="900" fill="#111">START</text>
+          <rect x="44" y="148" width="212" height="214" rx="14" fill="#38bdf8" opacity=".62"/>
+          <line x1="44" y1="152" x2="256" y2="152" stroke="#0284c7" stroke-width="4"/>
+          <path d="M38 78 V348 Q38 366 56 366 H244 Q262 366 262 348 V78" fill="none" stroke="#111" stroke-width="5.5"/>
+          <!-- Tilted grey metal strip (Zn or Al) -->
+          <g transform="translate(150,218) rotate(14)">
+            <rect x="-24" y="-115" width="48" height="230" rx="6" fill="#94a3b8" stroke="#111" stroke-width="3.5"/>
+            <text x="0" y="-44" text-anchor="middle" font-size="25" font-weight="900" fill="#111">Zn</text>
+          </g>
+          <text x="150" y="404" text-anchor="middle" font-size="24" font-weight="800" fill="#0369a1">Blue CuSO₄(aq)</text>
+          <text x="150" y="432" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">+ grey zinc strip</text>
+
+          <!-- ARROW -->
+          <path d="M294 236 H376 m-14 -12 l16 12 l-16 12" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- AFTER BEAKER -->
+          <text x="524" y="38" text-anchor="middle" font-size="27" font-weight="900" fill="#005e22">AFTER</text>
+          <rect x="418" y="148" width="212" height="214" rx="14" fill="#f8fafc"/>
+          <line x1="418" y1="152" x2="630" y2="152" stroke="#94a3b8" stroke-width="3.5"/>
+          <path d="M412 78 V348 Q412 366 430 366 H618 Q636 366 636 348 V78" fill="none" stroke="#111" stroke-width="5.5"/>
+          <!-- Strip coated in pink-brown copper below waterline -->
+          <g transform="translate(524,218) rotate(14)">
+            <rect x="-24" y="-115" width="48" height="230" rx="6" fill="#94a3b8" stroke="#111" stroke-width="3.5"/>
+            <rect x="-27" y="-50" width="54" height="166" rx="8" fill="#b45309" stroke="#7c2d12" stroke-width="3.5"/>
+            <text x="0" y="44" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">Cu</text>
+          </g>
+          <text x="524" y="404" text-anchor="middle" font-size="24" font-weight="800" fill="#005e22">Colourless ZnSO₄(aq)</text>
+          <text x="524" y="432" text-anchor="middle" font-size="22" font-weight="800" fill="#9a3412">+ pink-brown Cu coat</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.92;gap:28px">
+        <div class="pt-item" style="--pc:#b45309">
+          <div class="pt-b" style="font-size:34px"><b style="color:#b45309">1. Solid coat:</b> Pink-brown <b>copper</b> coats the grey zinc strip.</div>
+        </div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="1">
+          <div class="pt-b" style="font-size:34px"><b style="color:#1565c0">2. Solution fades:</b> Blue CuSO<sub>4</sub> fades to <b>colourless</b> (and warms up).</div>
+        </div>
+        <div class="trap-box" data-s="2"><span class="c-tag">⚠ Examiner trap</span><div>Always write <b>colourless</b> — never write “turns clear”!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: FILL IN THE MISSING WORDS (2.16, PPTX SLIDE 12, DA ONLY) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <i class="sico qc"></i>
+    <h2>Complete the <span class="em">explanation</span></h2>
+    <div class="rs-wbank">
+      <span>Word bank:</span>
+      <span>displacement</span>
+      <span>copper</span>
+      <span>more</span>
+      <span>sulfate</span>
+      <span>zinc</span>
+    </div>
+    <div class="small gaps" style="font-size:40px;line-height:1.78;margin:auto 0">
+      When a piece of grey zinc is placed into blue aqueous copper(II) sulfate, the metal surface turns pink-brown. Some of the <u data-s="1">zinc</u> has reacted to form colourless zinc <u data-s="2">sulfate</u> in solution. At the same time, <u data-s="3">copper</u> has come out of solution to coat the solid metal. This is a <u data-s="4">displacement</u> reaction, showing that zinc is <u data-s="5">more</u> reactive than copper.
+    </div>
+  </section>
+
+  <!-- SLIDE 13: SPOTTING-TILE MATRIX (2.16, PPTX SLIDES 14 & 15, DA ONLY) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Spotting-tile <span class="em">results</span></h2>
+    <div class="small grey" style="font-size:32px;margin-bottom:8px">Does a displacement reaction happen? (Click through <b>Mg → Cu</b> to check each row):</div>
+    <table class="cmp cmpcell rs-mat">
+      <thead>
+        <tr>
+          <th style="text-align:left">Metal added ↓ &nbsp;\ &nbsp;Solution →</th>
+          <th><span class="nt">CuSO<sub>4</sub></span></th>
+          <th><span class="nt">FeSO<sub>4</sub></span></th>
+          <th><span class="nt">Pb(NO<sub>3</sub>)<sub>2</sub></span></th>
+          <th><span class="nt">MgSO<sub>4</sub></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Magnesium (<span class="nt">Mg</span>)</th>
+          <td class="yes" data-s="1">✓ Yes</td>
+          <td class="yes" data-s="1">✓ Yes</td>
+          <td class="yes" data-s="1">✓ Yes</td>
+          <td class="diag">—</td>
+        </tr>
+        <tr>
+          <th>Zinc (<span class="nt">Zn</span>)</th>
+          <td class="yes" data-s="2">✓ Yes</td>
+          <td class="yes" data-s="2">✓ Yes</td>
+          <td class="yes" data-s="2">✓ Yes</td>
+          <td class="no" data-s="2">✗ No</td>
+        </tr>
+        <tr>
+          <th>Iron (<span class="nt">Fe</span>)</th>
+          <td class="yes" data-s="3">✓ Yes</td>
+          <td class="diag">—</td>
+          <td class="yes" data-s="3">✓ Yes</td>
+          <td class="no" data-s="3">✗ No</td>
+        </tr>
+        <tr>
+          <th>Lead (<span class="nt">Pb</span>)</th>
+          <td class="yes" data-s="4">✓ Yes</td>
+          <td class="no" data-s="4">✗ No</td>
+          <td class="diag">—</td>
+          <td class="no" data-s="4">✗ No</td>
+        </tr>
+        <tr>
+          <th>Copper (<span class="nt">Cu</span>)</th>
+          <td class="diag">—</td>
+          <td class="no" data-s="5">✗ No</td>
+          <td class="no" data-s="5">✗ No</td>
+          <td class="no" data-s="5">✗ No</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="pt-item" style="--pc:#005e22;margin-top:16px" data-s="5">
+      <div class="pt-b" style="font-size:32px"><b>Pattern:</b> Count the <b>✓</b> reactions in each row — the metal that displaces the most solutions is the <b>most reactive</b> (Mg &gt; Zn &gt; Fe &gt; Pb &gt; Cu).</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 16: IRON AND RUSTING (NO DUPLICATE PHOTO, COLOUR-CODED EQUATION PILLS) -->
+  <section class="ps" data-nomatch>
+    <h2>Iron and <span class="em">rusting</span></h2>
+    <div class="rs-rxn sm" style="margin:10px 0 22px">
+      <span class="rp rp-metal">iron</span>
+      <span class="rp-op">+</span>
+      <span class="rp rp-oxide">oxygen</span>
+      <span class="rp-op">+</span>
+      <span class="rp rp-water">water</span>
+      <span class="rp-op">→</span>
+      <span class="rp rp-oxide">hydrated iron(III) oxide</span>
+    </div>
+    <div class="row" style="gap:42px;align-items:center;flex:1;min-height:0">
+      <div style="flex:.95;display:flex;align-items:center;justify-content:center">
+        <img class="rs-photo" src="../img/rs-rusted-ship.webp" alt="Corroded steel shipwreck hull rusting in coastal seawater" style="width:100%;height:460px;object-fit:cover;object-position:center 68%;border-radius:18px">
+      </div>
+      <div class="pt-stack" style="flex:1.05;gap:26px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-b" style="font-size:33px"><b style="color:#c8001e">Needs BOTH O<sub>2</sub> &amp; H<sub>2</sub>O:</b> Only <b>iron</b> (and steel) rusts — other metals <i>corrode</i>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#475569" data-s="1">
+          <div class="pt-b" style="font-size:33px"><b style="color:#475569">Flakes off:</b> Rust is soft and crumbly, exposing fresh iron underneath. <b>Salt water</b> speeds it up!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 15: HINGE 1 — WHICH TUBES RUST? (2.18, SA+DA — VOTE BEFORE EXPLANATION SLIDE!) -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: which nails <span class="em">rust</span>?</h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.68;height:100%">
+        <svg viewBox="0 0 460 470" style="width:100%;height:100%;display:block" role="img" aria-label="Three test tubes with clean grey iron nails: Tube 1 in tap water open to air, Tube 2 in boiled water covered with oil, Tube 3 sealed with dry air and anhydrous calcium chloride" font-family="Barlow,Arial,sans-serif">
+          <!-- Tube 1 -->
+          <g transform="translate(18,36)">
+            <path d="M24 166 V314 A42 42 0 0 0 108 314 V166 Z" fill="#dbeafe"/>
+            <line x1="24" y1="166" x2="108" y2="166" stroke="#0284c7" stroke-width="3"/>
+            <path d="M24 30 V314 A42 42 0 0 0 108 314 V30" fill="none" stroke="#111" stroke-width="4.5"/>
+            <line x1="46" y1="334" x2="86" y2="132" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+            <text x="66" y="388" text-anchor="middle" font-size="25" font-weight="900" fill="#111">Tube 1</text>
+            <text x="66" y="416" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">Tap water</text>
+            <text x="66" y="440" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">+ open air</text>
+          </g>
+          <!-- Tube 2 -->
+          <g transform="translate(164,36)">
+            <path d="M24 174 V314 A42 42 0 0 0 108 314 V174 Z" fill="#dbeafe"/>
+            <rect x="26" y="140" width="80" height="34" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>
+            <text x="66" y="164" text-anchor="middle" font-size="19" font-weight="900" fill="#854d0e">oil</text>
+            <path d="M24 30 V314 A42 42 0 0 0 108 314 V30" fill="none" stroke="#111" stroke-width="4.5"/>
+            <line x1="46" y1="334" x2="84" y2="196" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+            <text x="66" y="388" text-anchor="middle" font-size="25" font-weight="900" fill="#111">Tube 2</text>
+            <text x="66" y="416" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">Boiled water</text>
+            <text x="66" y="440" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">+ oil layer</text>
+          </g>
+          <!-- Tube 3 -->
+          <g transform="translate(310,36)">
+            <rect x="18" y="14" width="96" height="24" rx="5" fill="#475569" stroke="#111" stroke-width="3.5"/>
+            <rect x="26" y="294" width="80" height="60" rx="26" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <text x="66" y="332" text-anchor="middle" font-size="20" font-weight="900" fill="#334155">CaCl₂</text>
+            <path d="M24 38 V314 A42 42 0 0 0 108 314 V38" fill="none" stroke="#111" stroke-width="4.5"/>
+            <line x1="46" y1="274" x2="84" y2="124" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+            <text x="66" y="388" text-anchor="middle" font-size="25" font-weight="900" fill="#111">Tube 3</text>
+            <text x="66" y="416" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">Dry air</text>
+            <text x="66" y="440" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">+ dry CaCl₂</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.32;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:37px">Three clean iron nails are left for one week. In which tube(s) does <b>rust</b> form, and why?</div>
+        <div class="opts hinge">
+          <div class="opt"><b>A</b><span><b>Tubes 1 and 2</b> — any iron nail submerged in liquid water will rust</span></div>
+          <div class="opt correct" data-s="1"><b>B</b><span><b>Tube 1 only</b> — rusting requires <b>both water and oxygen</b> (2 lacks O<sub>2</sub>; 3 lacks H<sub>2</sub>O)</span></div>
+          <div class="opt"><b>C</b><span><b>Tubes 1 and 3</b> — oxygen in air oxidises iron even without water</span></div>
+          <div class="opt"><b>D</b><span><b>All three tubes</b> — iron slowly rusts naturally in every environment</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Boiling drives out dissolved O₂ (oil stops air re-entering); anhydrous CaCl₂ absorbs water vapour!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 16: PREVENTING RUSTING — BARRIER METHODS & GALVANISING (2.19, PPTX SLIDES 19, 20, 21, SA+DA) -->
+  <section class="ps" data-nomatch>
+    <h2>Preventing rust: <span class="em">barriers &amp; zinc</span></h2>
+    <div class="row" style="gap:40px;align-items:center">
+      <div style="flex:.95;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.1fr .9fr;gap:16px;height:100%;min-height:0">
+        <img class="rs-photo" src="../img/rs-painted-railings.webp" alt="Outdoor iron railings coated in green protective paint">
+        <img class="rs-photo" src="../img/rs-chipped-paint-car.webp" alt="Car wheel arch rusting where chipped paint exposed the steel to air and water">
+        <img class="rs-photo" src="../img/rs-galvanised-rail.webp" alt="Steel handrail hot-dip galvanised with a crystalline zinc coating" style="grid-column:1 / -1">
+      </div>
+      <div class="pt-stack" style="flex:1.05;gap:28px">
+        <div class="pt-item" style="--pc:#005e22">
+          <div class="pt-b" style="font-size:33px"><b style="color:#005e22">1. Barrier methods:</b> Paint, oil/grease, or plastic keeps O<sub>2</sub> and H<sub>2</sub>O off the iron.</div>
+        </div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="1">
+          <div class="pt-b" style="font-size:33px"><b style="color:#c8001e">If scratched:</b> Water and oxygen reach bare steel and rust spreads underneath.</div>
+        </div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="2">
+          <div class="pt-b" style="font-size:33px"><b style="color:#1565c0">2. Galvanising:</b> Coating steel with <b>zinc</b> (handrails, buckets, roofs) blocks air and water.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 17: SACRIFICIAL PROTECTION (CLEAR V-SCRATCH CUTAWAY + LEAN TEXT) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Sacrificial <span class="em">protection</span></h2>
+    <div class="row" style="gap:42px;align-items:center">
+      <div style="flex:.98;display:flex;flex-direction:column;gap:18px;height:100%;justify-content:center">
+        <svg viewBox="0 0 660 270" style="width:100%;max-height:285px;display:block" role="img" aria-label="Cross-section of galvanised steel sheet with a deep V-shaped scratch cut through the zinc layer into the steel beneath, covered by a raindrop, showing electrons flowing from zinc to protect the exposed iron" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="znArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8001e"/></marker>
+          </defs>
+          <!-- Deep scratch label + pointer -->
+          <text x="330" y="32" text-anchor="middle" font-size="25" font-weight="900" fill="#0369a1">Raindrop (H₂O + O₂) in deep scratch</text>
+          <!-- Raindrop filling the V-scratch -->
+          <path d="M225 112 Q330 34 435 112 L330 184 Z" fill="#7dd3fc" fill-opacity=".68" stroke="#0284c7" stroke-width="3.5"/>
+          <!-- Steel base with V-gouge cut into top -->
+          <path d="M26 146 H262 L330 186 L398 146 H634 V248 H26 Z" fill="#475569" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <text x="330" y="226" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">STEEL SHEET (Fe) — PROTECTED</text>
+          <!-- Zinc coating left & right tapered to the scratch -->
+          <polygon points="26,102 225,102 262,146 26,146" fill="#cbd5e1" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="435,102 634,102 634,146 398,146" fill="#cbd5e1" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <text x="128" y="133" text-anchor="middle" font-size="24" font-weight="900" fill="#0f172a">Zinc coat (Zn)</text>
+          <text x="532" y="133" text-anchor="middle" font-size="24" font-weight="900" fill="#0f172a">Zinc coat (Zn)</text>
+          <!-- Electron flow from Zn into exposed Fe -->
+          <path d="M214 128 Q265 162 308 172" fill="none" stroke="#c8001e" stroke-width="5" marker-end="url(#znArr)"/>
+          <path d="M446 128 Q395 162 352 172" fill="none" stroke="#c8001e" stroke-width="5" marker-end="url(#znArr)"/>
+          <text x="330" y="128" text-anchor="middle" font-size="23" font-weight="900" fill="#b91c1c">Zn loses e⁻ first</text>
+        </svg>
+        <img class="rs-photo" src="../img/rs-zinc-anodes.webp" alt="Unpainted sacrificial zinc anode block bolted onto a painted steel ship hull" style="max-height:300px">
+      </div>
+      <div class="pt-stack" style="flex:1.02;gap:28px">
+        <div class="pt-item" style="--pc:#1565c0">
+          <div class="pt-b" style="font-size:33px"><b style="color:#1565c0">Even when scratched:</b> <b>Zinc is more reactive than iron</b>, so zinc corrodes (loses e<sup>−</sup>) instead of the steel.</div>
+        </div>
+        <div class="pt-item" style="--pc:#005e22" data-s="1">
+          <div class="pt-b" style="font-size:33px"><b style="color:#005e22">Sacrificial blocks:</b> Blocks of <b>Zn</b> or <b>Mg</b> bolted to ships and pipes corrode away and get replaced.</div>
+        </div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="2">
+          <div class="pt-b" style="font-size:33px"><b style="color:#c8001e">Never paint the zinc!</b> Notice “<i>NE PAS PEINDRE</i>” on the block — it must stay bare to react.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 18: HINGE 2 — SCRATCHED STEEL CANS (CLEAR V-SCRATCH CUTAWAYS) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <i class="sico qc"></i>
+    <h2>Check: scratched <span class="em">steel cans</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.66;height:100%">
+        <svg viewBox="0 0 440 490" style="width:100%;height:100%;display:block" role="img" aria-label="Cross-sections of two steel cans with deep V-shaped scratches through their coatings into the steel beneath: Can X coated in zinc and Can Y coated in copper" font-family="Barlow,Arial,sans-serif">
+          <!-- Can X -->
+          <text x="220" y="42" text-anchor="middle" font-size="27" font-weight="900" fill="#1565c0">CAN X — Zinc-coated steel</text>
+          <path d="M150 112 Q220 58 290 112 L220 162 Z" fill="#7dd3fc" fill-opacity=".7" stroke="#0284c7" stroke-width="2.8"/>
+          <path d="M24 134 H176 L220 164 L264 134 H416 V206 H24 Z" fill="#475569" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="24,104 150,104 176,134 24,134" fill="#cbd5e1" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="290,104 416,104 416,134 264,134" fill="#cbd5e1" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="92" y="126" text-anchor="middle" font-size="20" font-weight="900" fill="#0f172a">Zn coat</text>
+          <text x="348" y="126" text-anchor="middle" font-size="20" font-weight="900" fill="#0f172a">Zn coat</text>
+          <text x="220" y="191" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">Steel (Fe) exposed in scratch</text>
+
+          <line x1="30" y1="240" x2="410" y2="240" stroke="#d5cfc0" stroke-width="3"/>
+
+          <!-- Can Y -->
+          <text x="220" y="286" text-anchor="middle" font-size="27" font-weight="900" fill="#b45309">CAN Y — Copper-coated steel</text>
+          <path d="M150 356 Q220 302 290 356 L220 406 Z" fill="#7dd3fc" fill-opacity=".7" stroke="#0284c7" stroke-width="2.8"/>
+          <path d="M24 378 H176 L220 408 L264 378 H416 V450 H24 Z" fill="#475569" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="24,348 150,348 176,378 24,378" fill="#d97706" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="290,348 416,348 416,378 264,378" fill="#d97706" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="92" y="370" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">Cu coat</text>
+          <text x="348" y="370" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">Cu coat</text>
+          <text x="220" y="435" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">Steel (Fe) exposed in scratch</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.34;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:36px">Both steel cans are deeply scratched down to the iron (<b>Fe</b>) and left in the rain. Which steel rusts?</div>
+        <div class="opts hinge">
+          <div class="opt"><b>A</b><span><b>Both X and Y rust</b> — any scratch breaks the barrier and exposes iron</span></div>
+          <div class="opt"><b>B</b><span><b>Neither X nor Y rusts</b> — any outer metal coat acts sacrificially</span></div>
+          <div class="opt correct" data-s="1"><b>C</b><span><b>Only Can Y rusts</b> — <b>Zn</b> is more reactive than Fe, whereas <b>Cu</b> is less reactive</span></div>
+          <div class="opt"><b>D</b><span><b>Only Can X rusts</b> — reactive zinc draws extra oxygen into the scratch</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Sacrificial protection ONLY works when the coating metal is ABOVE iron in the reactivity series!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 19: WHAT IS REDOX? (CRYSTAL-CLEAR MEANING OF RED + OX, OXYGEN FIRST) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>What is <span class="em">redox</span>?</h2>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;flex:1;min-height:0;gap:16px">
+      <!-- Big RED + OX breakdown -->
+      <div style="display:flex;align-items:baseline;justify-content:center;gap:0;font:900 84px/1 'Barlow Condensed',Arial Narrow,sans-serif;letter-spacing:2px">
+        <span style="color:#1565c0">RED</span><span style="color:#c8001e">OX</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;width:100%;max-width:1200px">
+        <div style="border-left:10px solid #1565c0;padding:4px 0 4px 24px">
+          <div style="font:900 40px/1.1 'Barlow Condensed',sans-serif;color:#1565c0;text-transform:uppercase">Reduction</div>
+          <div style="font:700 34px/1.25 'Barlow',sans-serif;color:#111;margin-top:6px"><b>Loss</b> of oxygen</div>
+        </div>
+        <div style="border-left:10px solid #c8001e;padding:4px 0 4px 24px">
+          <div style="font:900 40px/1.1 'Barlow Condensed',sans-serif;color:#c8001e;text-transform:uppercase">Oxidation</div>
+          <div style="font:700 34px/1.25 'Barlow',sans-serif;color:#111;margin-top:6px"><b>Gain</b> of oxygen</div>
+        </div>
+      </div>
+      <div style="font:700 32px/1.2 'Barlow',sans-serif;color:#334155" data-s="1">In a <b>redox reaction</b>, reduction and oxidation happen <b>at the same time</b>:</div>
+      <div class="fig" style="width:100%;max-width:1180px;max-height:240px" data-s="1">
+        <svg viewBox="0 0 920 220" style="width:100%;height:100%;display:block" role="img" aria-label="2Fe2O3 + 3C -> 4Fe + 3CO2 showing Fe2O3 losing oxygen (reduced) and C gaining oxygen (oxidised)" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="oxArrR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8001e"/></marker>
+            <marker id="oxArrB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker>
+          </defs>
+          <path d="M210 86 V42 H586 V80" fill="none" stroke="#1565c0" stroke-width="5.5" marker-end="url(#oxArrB)"/>
+          <text x="398" y="30" text-anchor="middle" font-size="27" font-weight="900" fill="#1565c0">loses oxygen → REDUCED</text>
+          <text x="460" y="126" text-anchor="middle" font-size="44" font-weight="900" fill="#111">2Fe₂O₃(s) &nbsp;+&nbsp; 3C(s) &nbsp;→&nbsp; 4Fe(s) &nbsp;+&nbsp; 3CO₂(g)</text>
+          <path d="M388 144 V184 H742 V146" fill="none" stroke="#c8001e" stroke-width="5.5" marker-end="url(#oxArrR)"/>
+          <text x="565" y="212" text-anchor="middle" font-size="27" font-weight="900" fill="#c8001e">gains oxygen → OXIDISED</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 20: OIL RIG — BIG OIL RIG ILLUSTRATION + ELECTRONS -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Redox &amp; electrons: <span class="em">OIL RIG</span></h2>
+    <div class="row" style="gap:56px;align-items:center">
+      <div class="fig" style="flex:1.05">
+        <img src="../img/rs-oil-rig.webp" alt="Bold illustration of an oil rig pumpjack" style="width:100%;max-height:590px;object-fit:contain;mix-blend-mode:multiply">
+      </div>
+      <div style="flex:.95;display:flex;flex-direction:column;gap:28px;justify-content:center">
+        <div class="mnem" style="gap:12px">
+          <div class="mnem-row" style="--mc:#c8001e"><b style="font-size:52px">O</b><span class="mnem-w" style="font-size:40px">Oxidation</span></div>
+          <div class="mnem-row" style="--mc:#c8001e"><b style="font-size:52px">I</b><span class="mnem-w" style="font-size:40px">Is</span></div>
+          <div class="mnem-row" style="--mc:#c8001e"><b style="font-size:52px">L</b><span class="mnem-w" style="font-size:40px">Loss <span style="font-weight:600;color:#475569">of electrons</span></span></div>
+          <div class="mnem-row" style="--mc:#1565c0;margin-top:12px" data-s="1"><b style="font-size:52px">R</b><span class="mnem-w" style="font-size:40px">Reduction</span></div>
+          <div class="mnem-row" style="--mc:#1565c0" data-s="1"><b style="font-size:52px">I</b><span class="mnem-w" style="font-size:40px">Is</span></div>
+          <div class="mnem-row" style="--mc:#1565c0" data-s="1"><b style="font-size:52px">G</b><span class="mnem-w" style="font-size:40px">Gain <span style="font-weight:600;color:#475569">of electrons</span></span></div>
+        </div>
+        <div class="pt-item" style="--pc:#005e22" data-s="2">
+          <div class="pt-b" style="font-size:32px">Works even when <b>no oxygen</b> is involved!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 21: INTERACTIVE ELECTRON TRANSFER (A & B WITH REAL EXAMPLES!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Electron transfer <span class="em">in action</span></h2>
+    <div class="rs-redox-widget" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:0">
+      <div class="rs-btn-row" style="margin-top:0">
+        <button type="button" class="rs-btn on" data-redox-btn="gen">General: A + B</button>
+        <button type="button" class="rs-btn" data-redox-btn="nacl">Na + Cl</button>
+        <button type="button" class="rs-btn" data-redox-btn="mgcu">Mg + Cu²⁺</button>
+        <button type="button" class="rs-btn" data-redox-btn="znfe">Zn + Fe²⁺</button>
+      </div>
+      <svg viewBox="0 0 1120 420" style="width:100%;max-width:1240px;max-height:470px;display:block" role="img" aria-label="Interactive electron transfer diagram showing species A losing electrons (oxidised) to species B which gains electrons (reduced)" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="elArr2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker>
+          <radialGradient id="elSphA2" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#fda4af"/><stop offset="55%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/></radialGradient>
+          <radialGradient id="elSphB2" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#93c5fd"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient>
+        </defs>
+        <!-- Species A -->
+        <circle cx="290" cy="222" r="84" fill="url(#elSphA2)" stroke="#111" stroke-width="5"/>
+        <text class="rw-a" x="290" y="242" text-anchor="middle" font-size="56" font-weight="900" fill="#fff">A</text>
+        <text class="rw-a-eq" x="290" y="352" text-anchor="middle" font-size="34" font-weight="900" fill="#111">A → A⁺ + e⁻</text>
+        <text class="rw-a-tag" x="290" y="396" text-anchor="middle" font-size="32" font-weight="900" fill="#c8001e">LOSES e⁻ → OXIDISED</text>
+
+        <!-- Species B -->
+        <circle cx="830" cy="222" r="84" fill="url(#elSphB2)" stroke="#111" stroke-width="5"/>
+        <text class="rw-b" x="830" y="242" text-anchor="middle" font-size="56" font-weight="900" fill="#fff">B</text>
+        <text class="rw-b-eq" x="830" y="352" text-anchor="middle" font-size="34" font-weight="900" fill="#111">B + e⁻ → B⁻</text>
+        <text class="rw-b-tag" x="830" y="396" text-anchor="middle" font-size="32" font-weight="900" fill="#1565c0">GAINS e⁻ → REDUCED</text>
+
+        <!-- Smooth electron-transfer arc drawn ON TOP and stopping cleanly clear of atom B -->
+        <path d="M352 146 Q560 36 752 134" fill="none" stroke="#d97706" stroke-width="8" stroke-dasharray="14 9" stroke-linecap="round" marker-end="url(#elArr2)"/>
+        <circle cx="560" cy="88" r="36" fill="#0284c7" stroke="#111" stroke-width="4"/>
+        <text class="rw-elec" x="560" y="100" text-anchor="middle" font-size="32" font-weight="900" fill="#fff">1e⁻</text>
+      </svg>
+      <div class="rw-overall" style="font:800 32px/1.2 'Barlow',Arial,sans-serif;color:#334155">Overall: <b>A + B → A<sup>+</sup> + B<sup>−</sup></b></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 22: OXIDISING & REDUCING AGENTS (CLEAN, FOCUSED — MATCHING PPTX SLIDE 27) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Oxidising &amp; <span class="em">reducing agents</span></h2>
+    <div style="display:flex;flex-direction:column;justify-content:space-evenly;flex:1;min-height:0;gap:18px">
+      <div class="fig" style="max-height:220px">
+        <svg viewBox="0 0 920 205" style="width:100%;max-width:1120px;height:100%;display:block" role="img" aria-label="Mg + Cu2+ -> Mg2+ + Cu showing Mg losing 2 electrons (oxidised, reducing agent) and Cu2+ gaining 2 electrons (reduced, oxidising agent)" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="rdArrR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8001e"/></marker>
+            <marker id="rdArrB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker>
+          </defs>
+          <path d="M352 76 V34 H730 V72" fill="none" stroke="#1565c0" stroke-width="5" marker-end="url(#rdArrB)"/>
+          <text x="541" y="24" text-anchor="middle" font-size="25" font-weight="900" fill="#1565c0">gains 2e⁻ → REDUCED (oxidising agent)</text>
+          <text x="460" y="114" text-anchor="middle" font-size="42" font-weight="900" fill="#111">Mg(s) &nbsp;+&nbsp; Cu²⁺(aq) &nbsp;→&nbsp; Mg²⁺(aq) &nbsp;+&nbsp; Cu(s)</text>
+          <path d="M188 132 V170 H576 V134" fill="none" stroke="#c8001e" stroke-width="5" marker-end="url(#rdArrR)"/>
+          <text x="382" y="198" text-anchor="middle" font-size="25" font-weight="900" fill="#c8001e">loses 2e⁻ → OXIDISED (reducing agent)</text>
+        </svg>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:42px;max-width:1320px;margin:0 auto;width:100%">
+        <div class="pt-item" style="--pc:#005e22">
+          <div class="pt-b" style="font-size:33px"><b style="color:#005e22">Reducing agent (e.g. Mg):</b> Donates e<sup>−</sup> to reduce the other substance — and is <b>itself oxidised</b>.</div>
+        </div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="1">
+          <div class="pt-b" style="font-size:33px"><b style="color:#1565c0">Oxidising agent (e.g. Cu<sup>2+</sup>):</b> Accepts e<sup>−</sup> to oxidise the other substance — and is <b>itself reduced</b>.</div>
+        </div>
+      </div>
+      <div class="trap-box" data-s="2" style="max-width:1320px;margin:0 auto;width:100%"><span class="c-tag">⚠ Examiner trap</span><div><b>Agents are always reactants (on the left)!</b> Never name a product as an oxidising or reducing agent.</div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 23: HINGE 3 — OIL RIG & OXIDISING / REDUCING AGENT TRAP (2.20, DA ONLY) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">OIL RIG</span> &amp; agents</h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div style="flex:.68;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;height:100%">
+        <div style="text-align:center">
+          <div style="font:900 28px/1.15 'Barlow',sans-serif;color:#8c0013">Fe(s) + 2Ag<sup>+</sup>(aq)</div>
+          <div style="font:900 28px/1.15 'Barlow',sans-serif;color:#005e22">→ Fe<sup>2+</sup>(aq) + 2Ag(s)</div>
+        </div>
+        <img src="../img/rs-real-silver-crystals.webp" alt="Real close-up photograph of glittering metallic silver crystal needles formed by displacement" style="width:100%;max-height:360px;object-fit:cover;border-radius:16px;display:block">
+        <div style="font:700 28px/1.15 'Barlow',sans-serif;color:#475569;text-align:center">Silver crystals displaced from AgNO<sub>3</sub>(aq)</div>
+      </div>
+      <div class="col" style="flex:1.38;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:36px">Which statement correctly describes <b>Fe(s)</b> in this reaction?</div>
+        <div class="opts hinge">
+          <div class="opt"><b>A</b><span><b>Fe is oxidised</b> (loses 2e<sup>−</sup>) and acts as the <b>oxidising agent</b></span></div>
+          <div class="opt correct" data-s="1"><b>B</b><span><b>Fe is oxidised</b> (loses 2e<sup>−</sup>) and acts as the <b>reducing agent</b></span></div>
+          <div class="opt"><b>C</b><span><b>Fe is reduced</b> (gains 2e<sup>−</sup>) and acts as the <b>reducing agent</b></span></div>
+          <div class="opt"><b>D</b><span><b>Not a redox reaction</b> — no oxygen atoms are gained or lost</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">⚠ Never mix up "oxidised" and "oxidising agent"! Fe is OXIDISED, so Fe REDUCES Ag⁺ (reducing agent)!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 23: PRINTABLE WORKSHEET (MAX 1 LINKCARD PER SLIDE) -->
+  <section class="ps" data-nomatch>
+    <h2>Practise: <span class="em">worksheet 2d</span></h2>
+    <div style="margin:auto 0">
+      <a class="linkcard" href="/printables/worksheets/chemistry/ks4/2d_reactivity_series.html" target="_blank" rel="noopener">
+        <span class="ic">📄</span>
+        <span class="lt"><b>Printable worksheet</b><span>Chemistry 2d: Reactivity series, displacement, rusting &amp; redox</span><small>/printables/worksheets/chemistry/ks4/2d_reactivity_series.html ↗</small></span>
+      </a>
+    </div>
+    <aside class="t-note">
+      <h4>Single Award worksheet &amp; practical video</h4>
+      <ul>
+        <li><b>Single Award edition:</b> <a href="/printables/worksheets/chemistry/ks4/2d_reactivity_series_sa.html" target="_blank" rel="noopener">2d Reactivity Series (Single Award) ↗</a></li>
+        <li><b>Metals &amp; dilute acid practical video:</b> <a href="https://www.youtube.com/watch?v=fJ6cDG6Fbeo" target="_blank" rel="noopener">YouTube demo ↗</a></li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- SLIDES 24–27: DIAGRAM QUESTIONS (C2.18-d1 SA+DA; C2.19-d1, C2.16-d1, C2.16-d4 DA ONLY) -->
+  <section class="ps" data-nomatch><h2>Diagram question 1</h2><div data-comp="dq" data-id="C2.18-d1" data-seed="418921"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Diagram question 2</h2><div data-comp="dq" data-id="C2.19-d1" data-seed="773204"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Diagram question 3</h2><div data-comp="dq" data-id="C2.16-d1" data-seed="529183"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Diagram question 4</h2><div data-comp="dq" data-id="C2.16-d4" data-seed="894127"></div></section>
+
+  <!-- SLIDES 28–45: EXAM QUESTIONS (C2d-01..C2d-06) & CLEANLY SPLIT MARK SCHEMES -->
+  <!-- C2d-01: SA+DA (table built into JSON) -->
+  <section class="ps" data-nomatch><h2>Exam question: mystery metals</h2><div data-comp="examq" data-id="C2d-01" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: mystery metals (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2d-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: gas test (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2d-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <!-- C2d-02: DA ONLY (displace diagram built into JSON) -->
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam question: displacement</h2><div data-comp="examq" data-id="C2d-02" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="nt">Zn + CuSO<sub>4</sub></span> (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2d-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="nt">Ag + FeSO<sub>4</sub></span> (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2d-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <!-- C2d-03: MIXED — part (a) SA+DA untagged, part (b) DA ONLY <i class="stag da"> -->
+  <section class="ps" data-nomatch><h2>Exam question: rusting tubes (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2d-03" data-part="a" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: rusting tubes (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2d-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam question: zinc blocks (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2d-03" data-part="b" data-view="question" data-img="../img/rs-zinc-anodes.webp" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: zinc blocks (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2d-03" data-part="b" data-view="answer" data-img="../img/rs-zinc-anodes.webp" data-nohd="1"></div></section>
+
+  <!-- C2d-04: DA ONLY — Thermite redox & agents (repeat data-img across Q & A!) -->
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam question: thermite redox</h2><div data-comp="examq" data-id="C2d-04" data-view="question" data-img="../img/rs-thermite-weld.webp" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: thermite (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2d-04" data-part="a" data-view="answer" data-img="../img/rs-thermite-weld.webp" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: agents (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2d-04" data-part="b" data-view="answer" data-img="../img/rs-thermite-weld.webp" data-nohd="1"></div></section>
+
+  <!-- C2d-05: DA ONLY — OIL RIG & Al2O3 coat -->
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam question: <span class="nt">OIL RIG &amp; Al<sub>2</sub>O<sub>3</sub></span></h2><div data-comp="examq" data-id="C2d-05" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="nt">OIL RIG</span> (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2d-05" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="nt">Al<sub>2</sub>O<sub>3</sub></span> coat (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2d-05" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <!-- C2d-06: DA ONLY — Practical CORMS & surface-area evaluation -->
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam question: acid practical</h2><div data-comp="examq" data-id="C2d-06" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="nt">CORMS</span> (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2d-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: surface area (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2d-06" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-auto="quiz"></section>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="_assets/chem.js"></script>
+<script src="_assets/exam-bank.js"></script>
+<script src="_assets/lesson.js"></script>
+<script>
+(function(){
+  const DISP = {
+    gen:      {a:'A',  b:'B',  c:'C',   ac:'#1d4ed8', bc:'#ea580c', cc:'#7c3aed', ok:true,  imgL:'', imgR:'', afterL:'', afterR:'', before:'More reactive metal A kicks B out of BC → AC + B', after:'Switched! A bonded to C (AC) and kicked B out.'},
+    thermite: {a:'Al', b:'Fe', c:'O',   ac:'#1d4ed8', bc:'#ea580c', cc:'#dc2626', ok:true,  imgL:'../img/rs-spec-al.webp', imgR:'../img/rs-spec-fe2o3.webp', afterL:'../img/rs-real-al2o3.webp', afterR:'../img/rs-real-iron.webp', before:'Heating: aluminium + iron(III) oxide (Al is more reactive than Fe)', after:'Thermite! 2Al + Fe₂O₃ → Al₂O₃ (white solid) + 2Fe (iron!).'},
+    solution: {a:'Zn', b:'Cu', c:'SO₄', ac:'#0f766e', bc:'#b45309', cc:'#0284c7', ok:true,  imgL:'../img/rs-spec-zn.webp', imgR:'../img/rs-spec-cuso4.webp', afterL:'../img/rs-water-beaker.webp', afterR:'../img/rs-spec-cu.webp', before:'In solution: zinc + copper(II) sulfate (Zn is more reactive than Cu)', after:'Displaced! Zn + CuSO₄ → ZnSO₄(aq, colourless) + Cu(s, pink-brown).'},
+    none:     {a:'Cu', b:'Mg', c:'SO₄', ac:'#b45309', bc:'#15803d', cc:'#0284c7', ok:false, imgL:'../img/rs-spec-cu.webp', imgR:'../img/rs-spec-mgso4.webp', afterL:'../img/rs-spec-cu.webp', afterR:'../img/rs-spec-mgso4.webp', before:'In solution: copper + magnesium sulfate (Cu is less reactive than Mg)', after:'NO REACTION! Copper is too weak to kick magnesium out.'}
+  };
+  const REDOX = {
+    gen:  {a:'A',  b:'B',   e:'1e⁻', aeq:'A → A⁺ + e⁻',       beq:'B + e⁻ → B⁻',       ov:'Overall: <b>A + B → A<sup>+</sup> + B<sup>−</sup></b>'},
+    nacl: {a:'Na', b:'Cl',  e:'1e⁻', aeq:'Na → Na⁺ + e⁻',     beq:'Cl + e⁻ → Cl⁻',     ov:'Overall: <b>2Na + Cl<sub>2</sub> → 2NaCl</b> (ionic bond formed!)'},
+    mgcu: {a:'Mg', b:'Cu²⁺',e:'2e⁻', aeq:'Mg → Mg²⁺ + 2e⁻',   beq:'Cu²⁺ + 2e⁻ → Cu',   ov:'Overall: <b>Mg(s) + Cu<sup>2+</sup>(aq) → Mg<sup>2+</sup>(aq) + Cu(s)</b>'},
+    znfe: {a:'Zn', b:'Fe²⁺',e:'2e⁻', aeq:'Zn → Zn²⁺ + 2e⁻',   beq:'Fe²⁺ + 2e⁻ → Fe',   ov:'Overall: <b>Zn(s) + Fe<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Fe(s)</b>'}
+  };
+  const SYR = {
+    Mg: {max:84, color:'#94a3b8', rate:1.0,  bubbles:7},
+    Zn: {max:46, color:'#64748b', rate:0.55, bubbles:4},
+    Fe: {max:18, color:'#475569', rate:0.25, bubbles:2},
+    Cu: {max:0,  color:'#c2410c', rate:0.0,  bubbles:0}
+  };
+  const syrState = new WeakMap();
+
+  function getSyr(w){
+    let st = syrState.get(w);
+    if(!st){
+      st = {metal:'Mg', running:false, t:0, raf:0, last:0};
+      syrState.set(w, st);
+    }
+    return st;
+  }
+
+  function renderSyr(w, st){
+    const cfg = SYR[st.metal];
+    const frac = Math.min(1, st.t / 30);
+    // Ease-out curve like a real gas-evolution reaction
+    const curve = 1 - Math.pow(1 - frac, 1.8);
+    const vol = Math.round(cfg.max * curve);
+    const shift = (vol / 90) * 150;
+    const pl = w.querySelector('.syr-plunger');
+    const gs = w.querySelector('.syr-gas');
+    const mt = w.querySelector('.syr-metal');
+    if(pl) pl.setAttribute('transform', 'translate(' + shift.toFixed(1) + ',0)');
+    if(gs) gs.setAttribute('width', (8 + shift).toFixed(1));
+    if(mt) mt.setAttribute('fill', cfg.color);
+    const rd = w.querySelector('.syr-read');
+    const tm = w.querySelector('.syr-time');
+    if(rd) rd.textContent = vol + ' cm³ H₂';
+    if(tm) tm.textContent = 'Time: ' + Math.round(st.t) + ' s / 30 s · Metal: ' + st.metal;
+    const bubs = w.querySelectorAll('.syr-bubbles circle');
+    bubs.forEach((c, i) => {
+      if(!st.running || i >= cfg.bubbles || st.t >= 30){
+        c.setAttribute('opacity', '0');
+      } else {
+        const phase = ((st.t * (1.8 + cfg.rate * 2.2) + i * 0.37) % 1);
+        const cy = 324 - phase * 52;
+        c.setAttribute('cy', cy.toFixed(1));
+        c.setAttribute('opacity', phase < 0.88 ? '0.92' : '0');
+      }
+    });
+    const tog = w.querySelector('[data-syr-act="toggle"]');
+    if(tog) tog.textContent = st.running ? '⏸ Pause' : (st.t >= 30 ? '▶ Replay' : '▶ Start');
+  }
+
+  function stepSyr(w, now){
+    const st = getSyr(w);
+    if(!st.running) return;
+    if(!document.body.contains(w)){ st.running = false; return; }
+    const dt = st.last ? Math.min(0.1, (now - st.last) / 1000) : 0;
+    st.last = now;
+    // 30 simulated seconds play in ~6 real seconds for snappy classroom demos
+    st.t = Math.min(30, st.t + dt * 5);
+    renderSyr(w, st);
+    if(st.t >= 30){
+      st.running = false;
+      renderSyr(w, st);
+      return;
+    }
+    st.raf = requestAnimationFrame(ts => stepSyr(w, ts));
+  }
+
+  function setDispState(w, key, switched){
+    const d = DISP[key];
+    if(!w || !d) return;
+    w.dataset.dispKey = key;
+    w.dataset.dispOn = switched ? '1' : '0';
+    w.querySelectorAll('[data-disp-btn]').forEach(b => b.classList.toggle('on', b.dataset.dispBtn === key));
+    w.querySelector('.dw-a').setAttribute('fill', d.ac);
+    w.querySelector('.dw-b').setAttribute('fill', d.bc);
+    w.querySelector('.dw-c').setAttribute('fill', d.cc);
+    w.querySelector('.dw-ta').textContent = d.a;
+    w.querySelector('.dw-tb').textContent = d.b;
+    w.querySelector('.dw-tc').textContent = d.c;
+    const ph = w.querySelector('.dw-photos');
+    const phL = w.querySelector('.dw-ph-l');
+    const phR = w.querySelector('.dw-ph-r');
+    if(ph){
+      if(d.imgL && d.imgR){
+        const showAfter = switched && d.ok;
+        w.querySelector('.dw-img-l').setAttribute('href', showAfter ? d.afterL : d.imgL);
+        w.querySelector('.dw-img-r').setAttribute('href', showAfter ? d.afterR : d.imgR);
+        if(phL) phL.style.transform = showAfter ? 'translate(352px,8px)' : 'translate(234px,8px)';
+        if(phR) phR.style.transform = showAfter ? 'translate(666px,8px)' : 'translate(536px,8px)';
+        ph.setAttribute('opacity', '1');
+      } else {
+        ph.setAttribute('opacity', '0');
+      }
+    }
+    const ga = w.querySelector('.dw-g-a');
+    const gb = w.querySelector('.dw-g-b');
+    const gc = w.querySelector('.dw-g-c');
+    const pl = w.querySelector('.dw-plus-l');
+    const pr = w.querySelector('.dw-plus-r');
+    const playBtn = w.querySelector('[data-disp-play]');
+    if(!switched){
+      ga.style.transform = 'translate(0px,0px)';
+      gb.style.transform = 'translate(0px,0px)';
+      gc.style.transform = 'translate(0px,0px)';
+      pl.setAttribute('opacity', '1');
+      pr.setAttribute('opacity', '0');
+      w.querySelector('.dw-cap').textContent = d.before;
+      w.querySelector('.dw-cap').setAttribute('fill', '#334155');
+      if(playBtn) playBtn.textContent = '▶ React';
+    } else if(d.ok){
+      ga.style.transform = 'translate(45px,0px)';
+      gc.style.transform = 'translate(-184px,0px)';
+      gb.style.transform = 'translate(203px,0px)';
+      pl.setAttribute('opacity', '0');
+      pr.setAttribute('opacity', '1');
+      w.querySelector('.dw-cap').textContent = d.after;
+      w.querySelector('.dw-cap').setAttribute('fill', '#005e22');
+      if(playBtn) playBtn.textContent = '↺ Reset';
+    } else {
+      // Bounce animation for NO REACTION
+      ga.style.transform = 'translate(90px,0px)';
+      setTimeout(() => { if(document.body.contains(w)) ga.style.transform = 'translate(0px,0px)'; }, 340);
+      gb.style.transform = 'translate(0px,0px)';
+      gc.style.transform = 'translate(0px,0px)';
+      pl.setAttribute('opacity', '1');
+      pr.setAttribute('opacity', '0');
+      w.querySelector('.dw-cap').textContent = d.after;
+      w.querySelector('.dw-cap').setAttribute('fill', '#dc2626');
+      if(playBtn) playBtn.textContent = '↺ Reset';
+    }
+  }
+
+  document.addEventListener('click', function(ev){
+    // Gas syringe practical widget
+    const sm = ev.target.closest('[data-syr-metal]');
+    if(sm){
+      ev.stopPropagation();
+      const w = sm.closest('.rs-syr-widget');
+      const st = getSyr(w);
+      st.metal = sm.dataset.syrMetal;
+      st.t = 0; st.running = true; st.last = 0;
+      w.querySelectorAll('[data-syr-metal]').forEach(b => b.classList.toggle('on', b === sm));
+      renderSyr(w, st);
+      cancelAnimationFrame(st.raf);
+      st.raf = requestAnimationFrame(ts => stepSyr(w, ts));
+      return;
+    }
+    const sa = ev.target.closest('[data-syr-act]');
+    if(sa){
+      ev.stopPropagation();
+      const w = sa.closest('.rs-syr-widget');
+      const st = getSyr(w);
+      if(sa.dataset.syrAct === 'reset'){
+        st.running = false; st.t = 0; cancelAnimationFrame(st.raf);
+        renderSyr(w, st);
+      } else {
+        if(st.running){
+          st.running = false; cancelAnimationFrame(st.raf); renderSyr(w, st);
+        } else {
+          if(st.t >= 30) st.t = 0;
+          st.running = true; st.last = 0;
+          renderSyr(w, st);
+          st.raf = requestAnimationFrame(ts => stepSyr(w, ts));
+        }
+      }
+      return;
+    }
+    // Displacement animated switch widget
+    const dp = ev.target.closest('[data-disp-play]');
+    if(dp){
+      ev.stopPropagation();
+      const w = dp.closest('.rs-disp-widget');
+      const key = w.dataset.dispKey || 'gen';
+      const on = w.dataset.dispOn === '1';
+      setDispState(w, key, !on);
+      return;
+    }
+    const db = ev.target.closest('[data-disp-btn]');
+    if(db){
+      ev.stopPropagation();
+      const w = db.closest('.rs-disp-widget');
+      setDispState(w, db.dataset.dispBtn, false);
+      return;
+    }
+    // Interactive redox A/B widget
+    const rb = ev.target.closest('[data-redox-btn]');
+    if(rb){
+      ev.stopPropagation();
+      const w = rb.closest('.rs-redox-widget');
+      const r = REDOX[rb.dataset.redoxBtn];
+      if(!w || !r) return;
+      w.querySelectorAll('[data-redox-btn]').forEach(b=>b.classList.toggle('on', b===rb));
+      w.querySelector('.rw-a').textContent = r.a;
+      w.querySelector('.rw-b').textContent = r.b;
+      w.querySelector('.rw-elec').textContent = r.e;
+      w.querySelector('.rw-a-eq').textContent = r.aeq;
+      w.querySelector('.rw-b-eq').textContent = r.beq;
+      w.querySelector('.rw-overall').innerHTML = r.ov;
+    }
+  });
+})();
+</script>
+</body>
+</html>
