@@ -118,6 +118,7 @@ body.gallery-mode .workspace{display:none}
 .gal-grid{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(148px,1fr));
+  grid-auto-flow:dense;
   gap:14px;
   max-width:1680px;
   margin:0 auto;
@@ -160,6 +161,58 @@ body.gallery-mode .workspace{display:none}
 .gcard-info{padding:8px 10px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
 .gcard-title{font-weight:700;font-size:13.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gcard-artist{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Multi-song grouped Album Card (bigger span-2 card with all songs listed) */
+.gcard-group{
+  grid-column:span 2;
+  display:flex;flex-direction:row;align-items:stretch;
+  background:var(--card);border:1px solid var(--border);border-radius:11px;
+  overflow:hidden;
+  transition:border-color .14s ease,box-shadow .14s ease;
+}
+.gcard-group:hover{
+  border-color:#4b566e;
+  box-shadow:0 10px 24px rgba(0,0,0,.38);
+}
+.ggrp-art{
+  flex:0 0 46%;min-width:112px;position:relative;
+  background:var(--card-2);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:42px;color:var(--muted);
+}
+.ggrp-art img{width:100%;height:100%;object-fit:cover;display:block}
+.ggrp-count{
+  position:absolute;bottom:7px;left:7px;
+  padding:2px 7px;border-radius:999px;
+  background:rgba(14,16,21,.82);backdrop-filter:blur(4px);
+  border:1px solid rgba(255,255,255,.18);
+  color:var(--ink);font-size:11px;font-weight:700;
+}
+.ggrp-body{
+  flex:1 1 auto;min-width:0;padding:10px 10px 9px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.ggrp-artist{
+  font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
+  color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  padding:0 4px;
+}
+.ggrp-songs{
+  display:flex;flex-direction:column;gap:4px;
+  flex:1 1 auto;justify-content:center;
+}
+.ggrp-song{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  width:100%;text-align:left;padding:5px 7px;border-radius:7px;
+  border:1px solid transparent;background:rgba(255,255,255,.035);
+  cursor:pointer;transition:background .1s,border-color .1s;min-width:0;
+}
+.ggrp-song:hover{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.4)}
+.ggrp-stitle{
+  font-weight:700;font-size:13px;line-height:1.22;color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;
+}
+.ggrp-smeta{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
 
 /* =====================================================================
    SONG VIEW WORKSPACE (Compact Sidebar + Song Sheet)
@@ -538,6 +591,9 @@ body.is-resizing *{cursor:col-resize!important}
   .gcard-info{padding:6px 7px 8px}
   .gcard-title{font-size:12px}
   .gcard-artist{font-size:11px}
+  .gcard-group{grid-column:span 3}
+  .ggrp-art{flex:0 0 108px;min-width:108px}
+  .ggrp-stitle{font-size:12.5px}
 
   .sidebar{width:100%;flex:1 1 auto;border-right:0}
   body.sidebar-hidden .sidebar{display:flex}
@@ -1942,27 +1998,70 @@ function renderGallery(list) {
     return;
   }
 
-  grid.innerHTML = list.map(s => {
-    const pl = MusicStore.getPlay(s.id);
-    const chk = MusicStore.isChecked(s.id);
-    const art = s.art
-      ? `<img src="${esc(s.art)}" alt="${esc(s.artist)} — ${esc(s.title)}" loading="lazy">`
-      : `<span>${esc(artistMonogram(s.artist))}</span>`;
-    return `<button type="button" class="gcard" data-gid="${esc(s.id)}">
-      <div class="gcard-art">
+  // Group songs sharing the same artist + album cover into one larger card (preserving current sort order)
+  const groups = [];
+  const byKey = new Map();
+  for (const s of list) {
+    const key = s.art ? `${s.artist.toLowerCase()}||${s.art}` : `single||${s.id}`;
+    if (byKey.has(key)) {
+      byKey.get(key).songs.push(s);
+    } else {
+      const grp = { artist: s.artist, art: s.art, songs: [s] };
+      byKey.set(key, grp);
+      groups.push(grp);
+    }
+  }
+
+  grid.innerHTML = groups.map(grp => {
+    if (grp.songs.length === 1) {
+      const s = grp.songs[0];
+      const pl = MusicStore.getPlay(s.id);
+      const chk = MusicStore.isChecked(s.id);
+      const art = s.art
+        ? `<img src="${esc(s.art)}" alt="${esc(s.artist)} — ${esc(s.title)}" loading="lazy">`
+        : `<span>${esc(artistMonogram(s.artist))}</span>`;
+      return `<button type="button" class="gcard" data-gid="${esc(s.id)}">
+        <div class="gcard-art">
+          ${art}
+          ${chk ? `<span class="gcard-chk" title="File checked">✓</span>` : ""}
+          ${pl.count > 0 ? `<span class="gcard-plays">${pl.count}×</span>` : ""}
+        </div>
+        <div class="gcard-info">
+          <div class="gcard-title">${esc(s.title)}</div>
+          <div class="gcard-artist">${esc(s.artist)}</div>
+        </div>
+      </button>`;
+    }
+
+    const art = grp.art
+      ? `<img src="${esc(grp.art)}" alt="${esc(grp.artist)}" loading="lazy">`
+      : `<span>${esc(artistMonogram(grp.artist))}</span>`;
+    const rows = grp.songs.map(s => {
+      const pl = MusicStore.getPlay(s.id);
+      const chk = MusicStore.isChecked(s.id);
+      return `<button type="button" class="ggrp-song" data-gid="${esc(s.id)}">
+        <span class="ggrp-stitle">${esc(s.title)}</span>
+        <span class="ggrp-smeta">
+          ${chk ? `<span class="checked-mark" title="File checked">✓</span>` : ""}
+          ${pl.count > 0 ? `<span class="row-plays">${pl.count}×</span>` : ""}
+        </span>
+      </button>`;
+    }).join("");
+
+    return `<div class="gcard-group">
+      <div class="ggrp-art">
         ${art}
-        ${chk ? `<span class="gcard-chk" title="File checked">✓</span>` : ""}
-        ${pl.count > 0 ? `<span class="gcard-plays">${pl.count}×</span>` : ""}
+        <span class="ggrp-count">${grp.songs.length} songs</span>
       </div>
-      <div class="gcard-info">
-        <div class="gcard-title">${esc(s.title)}</div>
-        <div class="gcard-artist">${esc(s.artist)}</div>
+      <div class="ggrp-body">
+        <div class="ggrp-artist">${esc(grp.artist)}</div>
+        <div class="ggrp-songs">${rows}</div>
       </div>
-    </button>`;
+    </div>`;
   }).join("");
 
-  grid.querySelectorAll(".gcard").forEach(card => {
-    card.onclick = () => openSongFromGallery(card.dataset.gid);
+  grid.querySelectorAll("[data-gid]").forEach(btn => {
+    btn.onclick = () => openSongFromGallery(btn.dataset.gid);
   });
 }
 
