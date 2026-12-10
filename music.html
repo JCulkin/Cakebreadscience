@@ -13,7 +13,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Deep low-glare studio dark palette — tuned for Surface Pro 9 IPS & Nothing Phone 3a AMOLED */
   --bg:#0e1015;
   --sidebar:#12151c;
   --card:#171b24;
@@ -26,9 +25,9 @@
   --accent-fg:#0e1015;
 
   /* High-contrast, eye-friendly section colours on #171b24 */
-  --ink-v:#4ade80; /* Verse — crisp mint emerald */
+  --ink-v:#4ade80; /* Verse — mint emerald */
   --ink-c:#fb7185; /* Chorus — warm coral crimson */
-  --ink-b:#38bdf8; /* Pre-chorus / Bridge — clear sky blue */
+  --ink-b:#38bdf8; /* Pre-chorus / Bridge — sky blue */
   --ink-d:#93c5fd; /* Alt bridge — soft periwinkle */
   --ink-i:#fbbf24; /* Instrumental / Outro — warm amber */
   --ink-a:#fde047; /* Turnaround / Cue — soft gold */
@@ -56,7 +55,7 @@ button,input,select{font:inherit;color:inherit}
 .sync-pill{
   display:inline-flex;align-items:center;gap:5px;
   padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;
-  background:var(--bg);border:1px solid var(--border);color:var(--muted);
+  background:var(--bg);border:1px solid var(--border);color:var(--muted);flex-shrink:0;
 }
 .sync-dot{width:6px;height:6px;border-radius:50%;background:#64748b}
 .sync-pill.live{color:var(--ok-fg);background:var(--ok-bg);border-color:var(--ok-bd)}
@@ -76,107 +75,200 @@ button,input,select{font:inherit;color:inherit}
 .btn-primary{background:#22c55e;color:#052e16;border-color:#22c55e;font-weight:700}
 .btn-primary:hover{background:#4ade80;border-color:#4ade80}
 
-/* Workspace */
+/* =====================================================================
+   LANDING PAGE — VISUAL ALBUM WALL (default view when no song selected)
+   ===================================================================== */
+.gallery-view{
+  display:none;flex:1 1 auto;min-height:0;flex-direction:column;overflow:hidden;
+}
+body.gallery-mode .gallery-view{display:flex}
+body.gallery-mode .workspace{display:none}
+
+.gal-bar{
+  flex:0 0 auto;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:10px 18px;
+  background:var(--card);border-bottom:1px solid var(--border);
+}
+.gal-search{position:relative;flex:1 1 220px;max-width:340px}
+.gal-search input{
+  width:100%;padding:8px 10px 8px 34px;border-radius:8px;
+  border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);
+  font-size:14px;outline:none;
+}
+.gal-search input::placeholder{color:var(--muted)}
+.gal-search input:focus{border-color:#38bdf8}
+.gal-search svg{
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--muted);pointer-events:none;
+}
+.gal-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1 1 auto}
+.gal-group{display:inline-flex;align-items:center;gap:4px}
+.gal-select{
+  padding:6px 8px;border-radius:7px;font-size:12.5px;
+  border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);cursor:pointer;
+}
+.gal-meta{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;color:var(--muted)}
+.gal-mobile-toggle{display:none;background:none;border:0;color:#38bdf8;font-weight:600;font-size:13px;cursor:pointer;padding:4px 0}
+
+.gal-scroll{flex:1 1 auto;overflow-y:auto;padding:18px 20px 36px}
+.gal-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(148px,1fr));
+  gap:14px;
+  max-width:1680px;
+  margin:0 auto;
+}
+.gcard{
+  display:flex;flex-direction:column;text-align:left;
+  background:var(--card);border:1px solid var(--border);border-radius:11px;
+  overflow:hidden;cursor:pointer;
+  transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+}
+.gcard:hover{
+  transform:translateY(-3px);
+  border-color:#4b566e;
+  box-shadow:0 10px 24px rgba(0,0,0,.38);
+}
+.gcard:active{transform:scale(.98)}
+.gcard-art{
+  position:relative;width:100%;aspect-ratio:1/1;
+  background:var(--card-2);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;color:var(--muted);
+}
+.gcard-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .22s ease}
+.gcard:hover .gcard-art img{transform:scale(1.04)}
+.gcard-plays{
+  position:absolute;top:7px;right:7px;
+  padding:2px 7px;border-radius:999px;
+  background:rgba(14,16,21,.78);backdrop-filter:blur(4px);
+  border:1px solid rgba(74,222,128,.45);
+  color:#4ade80;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;
+}
+.gcard-chk{
+  position:absolute;top:7px;left:7px;
+  width:21px;height:21px;border-radius:999px;
+  background:rgba(14,16,21,.78);backdrop-filter:blur(4px);
+  border:1px solid rgba(74,222,128,.45);
+  color:#4ade80;font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.gcard-info{padding:8px 10px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.gcard-title{font-weight:700;font-size:13.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gcard-artist{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* =====================================================================
+   SONG VIEW WORKSPACE (Compact Sidebar + Song Sheet)
+   ===================================================================== */
 .workspace{flex:1 1 auto;min-height:0;display:flex;overflow:hidden}
 
-/* Sidebar */
+/* Compact high-density left-hand sidebar */
 .sidebar{
-  width:324px;flex:0 0 324px;
+  width:300px;flex:0 0 300px;
   display:flex;flex-direction:column;min-height:0;
   background:var(--sidebar);border-right:1px solid var(--border);
 }
 body.sidebar-hidden .sidebar{display:none}
 .controls{
-  padding:11px 12px;background:var(--card);border-bottom:1px solid var(--border);
-  display:flex;flex-direction:column;gap:8px;
+  padding:9px 10px;background:var(--card);border-bottom:1px solid var(--border);
+  display:flex;flex-direction:column;gap:7px;
 }
-.search-wrap{position:relative}
+.search-row{display:flex;align-items:center;gap:6px}
+.search-wrap{position:relative;flex:1 1 auto;min-width:0}
 .search-wrap input{
-  width:100%;padding:9px 10px 9px 34px;border-radius:8px;
+  width:100%;padding:7px 10px 7px 31px;border-radius:8px;
   border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);
-  font-size:14px;outline:none;
+  font-size:13.5px;outline:none;
 }
 .search-wrap input::placeholder{color:var(--muted)}
 .search-wrap input:focus{border-color:#38bdf8}
 .search-wrap svg{
-  position:absolute;left:10px;top:50%;transform:translateY(-50%);
-  width:16px;height:16px;color:var(--muted);pointer-events:none;
+  position:absolute;left:9px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;color:var(--muted);pointer-events:none;
 }
+.gal-back-btn{
+  padding:6px 9px;min-height:33px;border-radius:8px;flex-shrink:0;
+  border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);
+  font-size:13px;font-weight:700;cursor:pointer;line-height:1;
+}
+.gal-back-btn:hover{background:var(--card-2);border-color:#4b566e}
+
 .mobile-filter-bar{display:none;align-items:center;justify-content:space-between;font-size:13px}
 .mobile-filter-bar button{background:none;border:0;color:#38bdf8;font-weight:600;cursor:pointer;padding:4px 0}
-.filters-panel{display:flex;flex-direction:column;gap:7px}
-.pill-row{display:flex;align-items:center;gap:5px;overflow-x:auto;white-space:nowrap;padding-bottom:1px}
-.pill-row .row-lbl{font-size:12px;color:var(--muted);margin-right:2px;flex-shrink:0}
+.filters-panel{display:flex;flex-direction:column;gap:6px}
+.pill-row{display:flex;align-items:center;gap:4px;overflow-x:auto;white-space:nowrap}
+.pill-row .row-lbl{font-size:11.5px;color:var(--muted);margin-right:2px;flex-shrink:0}
 .fpill{
-  padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;
+  padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;
   border:1px solid var(--border-strong);background:var(--bg);color:var(--muted);cursor:pointer;
 }
 .fpill:hover{color:var(--ink);border-color:#64748b}
 .fpill.active{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
-.select-row{display:flex;gap:6px}
+.select-row{display:flex;gap:5px}
 .select-row select{
-  flex:1;min-width:0;padding:6px 8px;border-radius:6px;font-size:12.5px;
+  flex:1;min-width:0;padding:5px 7px;border-radius:6px;font-size:12px;
   border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);cursor:pointer;
 }
 
-/* Song list */
+/* Dense 2-line song list (no piano/guitar pill clutter -> ~2x more songs visible!) */
 .song-list{flex:1 1 auto;overflow-y:auto}
 .song-row{
-  display:flex;align-items:center;gap:11px;
-  padding:9px 12px;border-bottom:1px solid var(--border);
-  cursor:pointer;transition:background .1s;
+  display:flex;align-items:center;gap:9px;
+  padding:6px 10px;border-bottom:1px solid rgba(38,44,58,.75);
+  cursor:pointer;transition:background .08s;
 }
-.song-row:hover{background:rgba(255,255,255,.04)}
-.song-row.active{background:var(--card);box-shadow:inset 3.5px 0 0 #38bdf8}
+.song-row:hover{background:rgba(255,255,255,.045)}
+.song-row.active{background:var(--card);box-shadow:inset 3px 0 0 #38bdf8}
 .row-art{
-  width:46px;height:46px;flex:0 0 46px;border-radius:8px;overflow:hidden;
-  border:1px solid var(--border-strong);background:var(--card-2);
+  width:36px;height:36px;flex:0 0 36px;border-radius:6px;overflow:hidden;
+  border:1px solid var(--border);background:var(--card-2);
   display:flex;align-items:center;justify-content:center;
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;color:var(--muted);
-  letter-spacing:.5px;user-select:none;
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;color:var(--muted);
+  user-select:none;
 }
 .row-art img{width:100%;height:100%;object-fit:cover;display:block}
-.row-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.row-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.row-title{font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row-right{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.row-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:0}
+.row-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.row-title{font-weight:600;font-size:13.5px;line-height:1.28;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.song-row.active .row-title{font-weight:700;color:#fff}
+.row-right{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
 .row-plays{
   font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;
-  padding:1px 6px;border-radius:5px;
+  padding:0 5px;border-radius:4px;line-height:1.45;
   background:var(--ok-bg);color:var(--ok-fg);border:1px solid var(--ok-bd);
 }
-.row-date{font-size:11.5px;color:var(--muted);flex-shrink:0}
-.row-artist{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
-.badge{
-  font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;
-  border:1px solid var(--border-strong);background:var(--card-2);color:var(--muted);
+.row-sub{
+  display:flex;align-items:baseline;justify-content:space-between;gap:6px;
+  font-size:12px;color:var(--muted);line-height:1.25;
 }
-.badge.piano{background:var(--piano-bg);color:var(--piano-fg);border-color:var(--piano-bd)}
-.badge.guitar{background:var(--guitar-bg);color:var(--guitar-fg);border-color:var(--guitar-bd)}
-.badge.capo{font-family:'JetBrains Mono',monospace;background:var(--bg);color:#cbd5e1}
+.row-artist{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-capo{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7c8596;flex-shrink:0}
+.checked-mark{color:var(--ok-fg);font-size:11.5px;font-weight:800;margin-left:4px}
+
 .sidebar-foot{
-  padding:8px 12px;background:var(--card);border-top:1px solid var(--border);
+  padding:7px 10px;background:var(--card);border-top:1px solid var(--border);
   display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);
-}
-.sidebar-foot kbd{
-  padding:1px 5px;border-radius:4px;border:1px solid var(--border-strong);
-  font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--bg);
 }
 
 /* Detail pane */
 .detail{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .song-header{
   flex:0 0 auto;background:var(--card);border-bottom:1px solid var(--border);
-  padding:14px 22px 12px;display:flex;flex-direction:column;gap:10px;
+  padding:13px 22px 11px;display:flex;flex-direction:column;gap:9px;
 }
 .song-header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.song-meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.song-meta-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .back-btn{display:none}
 .sidebar-toggle-btn{display:inline-flex}
 .song-artist{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.75px;color:var(--muted)}
 .song-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;line-height:1.06;margin-top:2px;letter-spacing:.2px}
 .ext-link{font-size:12px;color:#38bdf8;text-decoration:underline;font-weight:600}
+.badge{
+  font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;
+  border:1px solid var(--border-strong);background:var(--card-2);color:var(--muted);
+}
+.badge.capo{font-family:'JetBrains Mono',monospace;background:var(--bg);color:#cbd5e1}
 
 .play-cluster{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-shrink:0}
 .counter-pill{
@@ -195,10 +287,9 @@ body.sidebar-hidden .sidebar{display:none}
 
 .song-header-bar{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  padding-top:10px;border-top:1px solid var(--border);font-size:12.5px;
+  padding-top:9px;border-top:1px solid var(--border);font-size:12.5px;
 }
 .label-toggles{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.label-toggles .lbl{color:var(--muted);margin-right:2px}
 .lchip{
   padding:5px 10px;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;
   border:1px dashed var(--border-strong);background:transparent;color:var(--muted);
@@ -208,11 +299,11 @@ body.sidebar-hidden .sidebar{display:none}
 .lchip.on-piano{border-style:solid;background:var(--piano-bg);color:var(--piano-fg);border-color:var(--piano-bd)}
 .lchip.on-guitar{border-style:solid;background:var(--guitar-bg);color:var(--guitar-fg);border-color:var(--guitar-bd)}
 .lchip.on-fmt{border-style:solid;background:var(--card-2);color:var(--ink);border-color:var(--border-strong)}
+.lchip.on-checked{border-style:solid;background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
 .sep{color:var(--border-strong);margin:0 2px}
 
 .view-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
-/* 3-way Chords display segmented switcher: All | 1st Only | None */
 .seg-ctl{
   display:inline-flex;align-items:center;
   border:1px solid var(--border-strong);border-radius:8px;
@@ -241,8 +332,7 @@ body.sidebar-hidden .sidebar{display:none}
 .font-ctl button:hover{background:var(--card-2)}
 .font-ctl span{padding:0 6px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 
-/* Full Screen Distraction-Free Music-Stand Mode */
-body.fs-mode .topbar,
+/* Full Screen Mode */
 body.fs-mode .sidebar,
 body.fs-mode .song-header{display:none!important}
 .fs-bar{
@@ -260,7 +350,7 @@ body.fs-mode .sheet-scroll{padding:16px 24px 36px}
 body.fs-mode .sheet-layout{max-width:1400px}
 
 /* Sheet area */
-.sheet-scroll{flex:1 1 auto;overflow-y:auto;padding:20px 24px 36px}
+.sheet-scroll{flex:1 1 auto;overflow-y:auto;padding:18px 24px 36px}
 .sheet-layout{max-width:1260px;margin:0 auto;display:flex;gap:20px;align-items:flex-start}
 .sheet-card{
   flex:1 1 auto;min-width:0;
@@ -297,10 +387,10 @@ body.fs-mode .sheet-layout{max-width:1400px}
 .companion-desktop{
   width:310px;flex:0 0 310px;
   position:sticky;top:0;
-  max-height:calc(100vh - 150px);overflow-y:auto;
+  max-height:calc(100vh - 140px);overflow-y:auto;
   display:flex;flex-direction:column;gap:12px;
 }
-body.fs-mode .companion-desktop{max-height:calc(100vh - 86px)}
+body.fs-mode .companion-desktop{max-height:calc(100vh - 80px)}
 .companion-mobile{display:none;width:100%;flex-direction:column;gap:12px;margin-bottom:14px}
 .side-card{
   background:var(--card);border:1px solid var(--border);border-radius:12px;
@@ -331,18 +421,13 @@ body.fs-mode .companion-desktop{max-height:calc(100vh - 86px)}
 .lyrics-body{font-size:13.5px;line-height:1.58}
 .lyrics-gap{height:10px}
 
-/* Softly toned matte frame for white diagram screenshots so they never glare on dark mode */
 .diag-img-btn{
   display:block;width:100%;padding:6px;border-radius:9px;
   border:1px solid var(--border-strong);background:#e7e4dc;cursor:zoom-in;overflow:hidden;
 }
 .diag-img-btn img{display:block;width:100%;height:auto;border-radius:4px;filter:brightness(.94) contrast(1.04)}
 
-/* Checked file button & subtle sidebar indicator */
-.lchip.on-checked{border-style:solid;background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
-.checked-mark{color:var(--ok-fg);font-size:12px;font-weight:800;margin-left:4px}
-
-/* Image zoom lightbox */
+/* Lightbox */
 .lightbox{
   display:none;position:fixed;inset:0;z-index:100;
   background:rgba(8,10,14,.88);padding:20px;
@@ -360,7 +445,7 @@ body.fs-mode .companion-desktop{max-height:calc(100vh - 86px)}
 
 .hidden{display:none!important}
 
-/* Surface Pro 9 Portrait (960px logical) & narrower tablets: move Side Box above sheet in tidy grid */
+/* Surface Pro 9 Portrait & tablets */
 @media (max-width:1160px){
   .companion-desktop{display:none!important}
   .companion-mobile.has-cards{display:flex}
@@ -370,8 +455,17 @@ body.fs-mode .companion-desktop{max-height:calc(100vh - 86px)}
 
 /* Nothing Phone (3a) & phones (<= 800px) */
 @media (max-width:800px){
-  .topbar{padding:8px 12px;gap:8px}
-  .brand h1{font-size:20px}
+  .gal-bar{padding:8px 10px;gap:6px}
+  .gal-search{flex:1 1 100%;max-width:none}
+  .gal-mobile-toggle{display:inline-flex}
+  .gal-filters{display:none;width:100%}
+  .gal-filters.open{display:flex}
+  .gal-scroll{padding:10px 10px 28px}
+  .gal-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .gcard-info{padding:6px 7px 8px}
+  .gcard-title{font-size:12px}
+  .gcard-artist{font-size:11px}
+
   .sidebar{width:100%;flex:1 1 auto;border-right:0}
   body.sidebar-hidden .sidebar{display:flex}
   .detail{display:none}
@@ -388,21 +482,76 @@ body.fs-mode .companion-desktop{max-height:calc(100vh - 86px)}
   .seg-ctl .seg-lbl{display:none}
   .sheet-scroll{padding:10px 10px 28px}
   .sheet-card{padding:14px 12px;border-radius:10px}
-  .sidebar-foot .keys-hint{display:none}
   .fs-bar{padding:8px 10px;gap:6px}
   .fs-artist{display:none}
   body.fs-mode .sheet-scroll{padding:10px 10px 28px}
 }
 </style>
 </head>
-<body>
+<body class="gallery-mode">
 <div class="app">
+  <!-- =================================================================== -->
+  <!-- VISUAL LANDING PAGE (ALBUM COVER WALL)                              -->
+  <!-- =================================================================== -->
+  <section id="gallery-view" class="gallery-view" aria-label="Song gallery">
+    <div class="gal-bar">
+      <div class="gal-search">
+        <input id="gal-search-input" type="search" placeholder="Search songs, artists, lyrics…  (/)" autocomplete="off">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+      </div>
+      <button id="gal-mobile-toggle" type="button" class="gal-mobile-toggle">Filters ▾</button>
+
+      <div id="gal-filters" class="gal-filters">
+        <div class="gal-group">
+          <button data-inst="all" class="fpill active">All</button>
+          <button data-inst="piano" class="fpill">Piano</button>
+          <button data-inst="guitar" class="fpill">Guitar</button>
+        </div>
+        <span class="sep">·</span>
+        <div class="gal-group">
+          <button data-fmt="all" class="fpill active">All</button>
+          <button data-fmt="chords" class="fpill">Chords</button>
+          <button data-fmt="tab" class="fpill">Tab</button>
+        </div>
+        <select id="gal-status-filter" class="gal-select" aria-label="Filter by status">
+          <option value="all">All songs</option>
+          <option value="unplayed">Never played</option>
+          <option value="played">Played (1+)</option>
+          <option value="unchecked">Unchecked files</option>
+          <option value="checked">Checked files</option>
+        </select>
+        <select id="gal-sort-select" class="gal-select" aria-label="Sort songs">
+          <option value="artist">Artist A–Z</option>
+          <option value="title">Title A–Z</option>
+          <option value="least">Least played</option>
+          <option value="most">Most played</option>
+          <option value="recent">Recently played</option>
+        </select>
+      </div>
+
+      <div class="gal-meta">
+        <span id="gal-count">130 songs</span>
+        <span id="sync-pill-gal" class="sync-pill" title="Syncs automatically across devices via Firebase"><span class="sync-dot"></span><span class="sync-lbl">Local</span></span>
+      </div>
+    </div>
+
+    <div id="gal-scroll" class="gal-scroll">
+      <div id="gal-grid" class="gal-grid"></div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SONG VIEW WORKSPACE (Compact Left Pane + Song Sheet)                -->
+  <!-- =================================================================== -->
   <div class="workspace">
     <aside class="sidebar">
       <div class="controls">
-        <div class="search-wrap">
-          <input id="search-input" type="search" placeholder="Search songs, artists, lyrics…  (/)" autocomplete="off">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+        <div class="search-row">
+          <button id="btn-to-gallery-side" type="button" class="gal-back-btn" title="Back to album wall (G)">⊞</button>
+          <div class="search-wrap">
+            <input id="search-input" type="search" placeholder="Search…  (/)" autocomplete="off">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+          </div>
         </div>
 
         <div class="mobile-filter-bar">
@@ -426,7 +575,7 @@ body.fs-mode .companion-desktop{max-height:calc(100vh - 86px)}
           <div class="select-row">
             <select id="status-filter" aria-label="Filter by status">
               <option value="all">All songs</option>
-              <option value="unplayed">Never played (0×)</option>
+              <option value="unplayed">Never played</option>
               <option value="played">Played (1+)</option>
               <option value="unchecked">Unchecked files</option>
               <option value="checked">Checked files</option>
@@ -446,12 +595,12 @@ body.fs-mode .companion-desktop{max-height:calc(100vh - 86px)}
 
       <div class="sidebar-foot">
         <span id="match-count">130 songs</span>
-        <span id="sync-pill" class="sync-pill" title="Syncs automatically across devices via Firebase"><span class="sync-dot"></span><span id="sync-label">Local</span></span>
+        <span id="sync-pill-side" class="sync-pill" title="Syncs automatically across devices via Firebase"><span class="sync-dot"></span><span class="sync-lbl">Local</span></span>
       </div>
     </aside>
 
     <main class="detail">
-      <!-- Slim Full-Screen Header Strip (only visible in Full Screen mode) -->
+      <!-- Slim Full-Screen Header Strip -->
       <div class="fs-bar">
         <div class="fs-title-wrap">
           <span id="fs-title" class="fs-title"></span>
@@ -480,7 +629,8 @@ body.fs-mode .companion-desktop{max-height:calc(100vh - 86px)}
         <div class="song-header-top">
           <div style="min-width:0">
             <div class="song-meta-row">
-              <button id="btn-back" type="button" class="btn back-btn" style="padding:4px 10px;min-height:32px;font-size:12.5px">← Songs</button>
+              <button id="btn-back" type="button" class="btn back-btn" style="padding:4px 10px;min-height:32px;font-size:12.5px">⊞ Gallery</button>
+              <button id="btn-to-gallery-hdr" type="button" class="btn sidebar-toggle-btn" style="padding:4px 9px;min-height:30px;font-size:12px" title="Back to album wall (G)">⊞ Wall</button>
               <button id="btn-toggle-sidebar" type="button" class="btn sidebar-toggle-btn" style="padding:4px 9px;min-height:30px;font-size:12px" title="Hide or show song list">☰ List</button>
               <span id="song-artist" class="song-artist"></span>
               <span id="song-capo" class="badge capo hidden"></span>
@@ -573,7 +723,7 @@ const MusicStore = (() => {
     labels: {},
     checked: {},
     voicingMode: "frets",
-    chordMode: "all",     // "all" | "first" | "none"
+    chordMode: "all",
     showSide: true,
     fontSize: defaultFontSize()
   });
@@ -581,9 +731,7 @@ const MusicStore = (() => {
   function readLocal() {
     try {
       const parsed = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
-      if (parsed && typeof parsed === "object") {
-        return Object.assign(defaultState(), parsed);
-      }
+      if (parsed && typeof parsed === "object") return Object.assign(defaultState(), parsed);
     } catch (e) {}
     return defaultState();
   }
@@ -597,14 +745,14 @@ const MusicStore = (() => {
   }
 
   function setSyncUI(live) {
-    const pill = document.getElementById("sync-pill");
-    const lbl = document.getElementById("sync-label");
-    if (!pill || !lbl) return;
-    pill.classList.toggle("live", live);
-    lbl.textContent = live ? "Synced" : "Local";
-    pill.title = live
-      ? "Play counts, labels & checked status are synced across your devices via Firebase"
-      : "Saved in this browser (publish musicBook rule in Firebase RTDB for multi-device sync)";
+    document.querySelectorAll(".sync-pill").forEach(pill => {
+      pill.classList.toggle("live", live);
+      const lbl = pill.querySelector(".sync-lbl");
+      if (lbl) lbl.textContent = live ? "Synced" : "Local";
+      pill.title = live
+        ? "Play counts, labels & checked status are synced across your devices via Firebase"
+        : "Saved in this browser (publish musicBook rule in Firebase RTDB for multi-device sync)";
+    });
   }
 
   async function rtFetch(subpath, opts = {}) {
@@ -617,9 +765,7 @@ const MusicStore = (() => {
         activeBase = base;
         setSyncUI(true);
         return await res.json();
-      } catch (e) {
-        lastErr = e;
-      }
+      } catch (e) { lastErr = e; }
     }
     setSyncUI(false);
     throw lastErr;
@@ -720,16 +866,8 @@ const MusicStore = (() => {
 const CHORD_TOK_RE = /^[A-G][#b]?(?:m|maj|min|dim|aug|sus|add|M){0,2}[0-9]*(?:(?:\+|b|#|-|add|sus|maj|dim)[0-9]*)*(?:\([^)]+\))?(?:\/[A-G][#b]?)?[*?`]?$/;
 const TAB_LINE_RE = /^\s*(?:[eBGDAEd]\s*)?\|[-0-9hpb/\\~xX\(\)\s|]{5,}/;
 
-function lineText(ln) {
-  return ln.map(r => r[0]).join("");
-}
-
-function lineColor(ln) {
-  for (const r of ln) {
-    if (r[1]) return r[1];
-  }
-  return "";
-}
+function lineText(ln) { return ln.map(r => r[0]).join(""); }
+function lineColor(ln) { for (const r of ln) if (r[1]) return r[1]; return ""; }
 
 function isChordLine(ln) {
   if (!ln || !ln.length) return false;
@@ -770,7 +908,6 @@ function pairStanza(slines) {
 }
 
 function transformLinesForChordMode(lines, mode) {
-  // Split into stanzas by blank line OR section colour change
   const stanzas = [];
   let cur = [], curCol = null;
   for (const ln of lines) {
@@ -790,8 +927,8 @@ function transformLinesForChordMode(lines, mode) {
   if (cur.length) stanzas.push([curCol, cur]);
 
   const out = [];
-  const firstTemplate = {}; // col -> array of chord lines matching 1st chorded stanza's lyric lines
-  const seenChords = {};    // col -> Set of normalized chord lines committed from previous stanzas
+  const firstTemplate = {};
+  const seenChords = {};
 
   for (const [scol, slines] of stanzas) {
     if (!slines.length) {
@@ -839,7 +976,6 @@ function transformLinesForChordMode(lines, mode) {
     } else if (mode === "none") {
       for (const [, body] of pairs) {
         const txt = lineText(body).trim();
-        // Hide all chord-only lines; keep lyrics, section tags, and 6-string tabs
         if (isChordLine(body)) continue;
         if (/^\[(?:intro|outro|solo|instrumental|interlude)\b/i.test(txt) && !hasLyrics) continue;
         out.push(body);
@@ -847,7 +983,6 @@ function transformLinesForChordMode(lines, mode) {
     }
   }
 
-  // Collapse duplicate blank lines & trim ends
   const clean = [];
   for (const ln of out) {
     if (!ln.length) {
@@ -865,7 +1000,8 @@ function transformLinesForChordMode(lines, mode) {
 // =========================================================================
 const filters = { search: "", inst: "all", fmt: "all", status: "all", sort: "artist" };
 const hashId = decodeURIComponent(location.hash.replace(/^#/, ""));
-let selectedId = SONGS.some(s => s.id === hashId) ? hashId : SONGS[0].id;
+const hasInitialSong = SONGS.some(s => s.id === hashId);
+let selectedId = hasInitialSong ? hashId : SONGS[0].id;
 let highlightedChord = null;
 
 function esc(s) {
@@ -883,6 +1019,13 @@ function relDate(iso) {
   return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
 
+function artistMonogram(artist) {
+  const words = artist.replace(/^the\s+/i, "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return "♪";
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (words[0][0] + words[1][0]).toUpperCase();
+}
+
 function enriched(song) {
   const lbl = MusicStore.getLabels(song);
   return { ...song, instruments: lbl.instruments, format: lbl.format };
@@ -895,7 +1038,6 @@ function getFiltered() {
     if (filters.inst === "guitar" && !s.instruments.includes("guitar")) return false;
     if (filters.fmt === "chords" && !s.format.includes("chords")) return false;
     if (filters.fmt === "tab" && !s.format.includes("tab")) return false;
-    if (filters.fmt === "both" && !(s.format.includes("chords") && s.format.includes("tab"))) return false;
     const pl = MusicStore.getPlay(s.id);
     const chk = MusicStore.isChecked(s.id);
     if (filters.status === "unplayed" && pl.count > 0) return false;
@@ -1049,8 +1191,27 @@ function renderSideCards(song) {
 }
 
 // =========================================================================
-// RENDER UI
+// RENDER UI (Gallery Wall + Compact Sidebar + Active Song)
 // =========================================================================
+function syncAllFilterControls() {
+  const sSide = document.getElementById("search-input");
+  const sGal = document.getElementById("gal-search-input");
+  if (sSide.value !== filters.search) sSide.value = filters.search;
+  if (sGal.value !== filters.search) sGal.value = filters.search;
+  document.getElementById("status-filter").value = filters.status;
+  document.getElementById("gal-status-filter").value = filters.status;
+  document.getElementById("sort-select").value = filters.sort;
+  document.getElementById("gal-sort-select").value = filters.sort;
+  document.querySelectorAll("[data-inst]").forEach(b => b.classList.toggle("active", b.dataset.inst === filters.inst));
+  document.querySelectorAll("[data-fmt]").forEach(b => b.classList.toggle("active", b.dataset.fmt === filters.fmt));
+}
+
+function resetFilters() {
+  filters.search = ""; filters.inst = "all"; filters.fmt = "all"; filters.status = "all";
+  syncAllFilterControls();
+  renderLists();
+}
+
 function syncChordModeButtons() {
   const cm = MusicStore.state.chordMode || "all";
   document.querySelectorAll("[data-cmode]").forEach(btn => {
@@ -1058,15 +1219,44 @@ function syncChordModeButtons() {
   });
 }
 
-function artistMonogram(artist) {
-  const words = artist.replace(/^the\s+/i, "").trim().split(/\s+/).filter(Boolean);
-  if (!words.length) return "♪";
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return (words[0][0] + words[1][0]).toUpperCase();
+function renderGallery(list) {
+  const grid = document.getElementById("gal-grid");
+  document.getElementById("gal-count").textContent = list.length === SONGS.length ? `${SONGS.length} songs` : `${list.length} of ${SONGS.length}`;
+
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;padding:48px 16px;text-align:center">
+      <div style="font-weight:700;font-size:16px;margin-bottom:10px">No matching songs</div>
+      <button id="gal-reset-btn" type="button" class="btn">Reset Filters</button>
+    </div>`;
+    document.getElementById("gal-reset-btn").onclick = resetFilters;
+    return;
+  }
+
+  grid.innerHTML = list.map(s => {
+    const pl = MusicStore.getPlay(s.id);
+    const chk = MusicStore.isChecked(s.id);
+    const art = s.art
+      ? `<img src="${esc(s.art)}" alt="${esc(s.artist)} — ${esc(s.title)}" loading="lazy">`
+      : `<span>${esc(artistMonogram(s.artist))}</span>`;
+    return `<button type="button" class="gcard" data-gid="${esc(s.id)}">
+      <div class="gcard-art">
+        ${art}
+        ${chk ? `<span class="gcard-chk" title="File checked">✓</span>` : ""}
+        ${pl.count > 0 ? `<span class="gcard-plays">${pl.count}×</span>` : ""}
+      </div>
+      <div class="gcard-info">
+        <div class="gcard-title">${esc(s.title)}</div>
+        <div class="gcard-artist">${esc(s.artist)}</div>
+      </div>
+    </button>`;
+  }).join("");
+
+  grid.querySelectorAll(".gcard").forEach(card => {
+    card.onclick = () => openSongFromGallery(card.dataset.gid);
+  });
 }
 
-function renderList() {
-  const list = getFiltered();
+function renderSidebarList(list) {
   const el = document.getElementById("song-list");
   document.getElementById("match-count").textContent = list.length === SONGS.length ? `${SONGS.length} songs` : `${list.length} of ${SONGS.length}`;
   document.getElementById("mobile-count").textContent = `${list.length} song${list.length === 1 ? "" : "s"}`;
@@ -1076,12 +1266,7 @@ function renderList() {
       <div style="font-weight:700;margin-bottom:8px">No matching songs</div>
       <button id="btn-reset-f" type="button" class="btn">Reset Filters</button>
     </div>`;
-    document.getElementById("btn-reset-f").onclick = () => {
-      filters.search = ""; filters.inst = "all"; filters.fmt = "all"; filters.status = "all";
-      document.getElementById("search-input").value = "";
-      document.getElementById("status-filter").value = "all";
-      syncFilterPills(); renderList();
-    };
+    document.getElementById("btn-reset-f").onclick = resetFilters;
     return;
   }
 
@@ -1089,12 +1274,6 @@ function renderList() {
     const pl = MusicStore.getPlay(s.id);
     const chk = MusicStore.isChecked(s.id);
     const active = s.id === selectedId ? " active" : "";
-    const badges = [];
-    if (s.instruments.includes("piano")) badges.push(`<span class="badge piano">Piano</span>`);
-    if (s.instruments.includes("guitar")) badges.push(`<span class="badge guitar">Guitar</span>`);
-    const fl = s.format.includes("tab") && s.format.includes("chords") ? "Tab + Chords" : (s.format.includes("tab") ? "Tab" : "Chords");
-    badges.push(`<span class="badge">${fl}</span>`);
-    if (s.capo) badges.push(`<span class="badge capo">${esc(s.capo)}</span>`);
     const artHtml = s.art
       ? `<div class="row-art"><img src="${esc(s.art)}" alt="" loading="lazy"></div>`
       : `<div class="row-art" aria-hidden="true">${esc(artistMonogram(s.artist))}</div>`;
@@ -1105,11 +1284,12 @@ function renderList() {
           <div class="row-title">${esc(s.title)}${chk ? `<span class="checked-mark" title="File checked">✓</span>` : ""}</div>
           <span class="row-right">
             ${pl.count > 0 ? `<span class="row-plays">${pl.count}×</span>` : ""}
-            ${pl.lastPlayed ? `<span class="row-date">${relDate(pl.lastPlayed)}</span>` : ""}
           </span>
         </div>
-        <div class="row-artist">${esc(s.artist)}</div>
-        <div class="row-badges">${badges.join("")}</div>
+        <div class="row-sub">
+          <span class="row-artist">${esc(s.artist)}</span>
+          ${s.capo ? `<span class="row-capo">${esc(s.capo)}</span>` : ""}
+        </div>
       </div>
     </div>`;
   }).join("");
@@ -1117,6 +1297,12 @@ function renderList() {
   el.querySelectorAll(".song-row").forEach(row => {
     row.onclick = () => selectSong(row.dataset.id, true);
   });
+}
+
+function renderLists() {
+  const list = getFiltered();
+  renderGallery(list);
+  renderSidebarList(list);
 }
 
 function setToggleChip(id, label, on, onClass) {
@@ -1218,9 +1404,38 @@ function renderActiveSong() {
 }
 
 // =========================================================================
-// FULL SCREEN CONTROLLER (Native Fullscreen API + distraction-free layout)
+// VIEW SWITCHING & FULL SCREEN
 // =========================================================================
+function openGallery() {
+  exitFullScreen();
+  document.body.classList.add("gallery-mode");
+  document.body.classList.remove("mobile-detail");
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  renderLists();
+}
+
+function openSongFromGallery(id) {
+  document.body.classList.remove("gallery-mode");
+  selectSong(id, true);
+  // Scroll active song cleanly into view in sidebar
+  const row = document.querySelector(`.song-row[data-id="${CSS.escape(id)}"]`);
+  if (row) row.scrollIntoView({ block: "nearest" });
+}
+
+function selectSong(id, openMobile) {
+  highlightedChord = null;
+  selectedId = id;
+  try { history.replaceState(null, "", "#" + encodeURIComponent(id)); } catch (e) {}
+  renderLists();
+  renderActiveSong();
+  document.getElementById("sheet-scroll").scrollTop = 0;
+  if (openMobile && window.innerWidth <= 800) {
+    document.body.classList.add("mobile-detail");
+  }
+}
+
 function enterFullScreen() {
+  document.body.classList.remove("gallery-mode");
   document.body.classList.add("fs-mode");
   if (window.innerWidth <= 800) document.body.classList.add("mobile-detail");
   const el = document.documentElement;
@@ -1242,29 +1457,15 @@ function toggleFullScreen() {
 }
 
 document.addEventListener("fullscreenchange", () => {
-  if (!document.fullscreenElement) {
-    document.body.classList.remove("fs-mode");
-  }
+  if (!document.fullscreenElement) document.body.classList.remove("fs-mode");
 });
 
 // =========================================================================
 // ACTIONS & EVENTS
 // =========================================================================
-function selectSong(id, openMobile) {
-  highlightedChord = null;
-  selectedId = id;
-  try { history.replaceState(null, "", "#" + encodeURIComponent(id)); } catch (e) {}
-  renderList();
-  renderActiveSong();
-  document.getElementById("sheet-scroll").scrollTop = 0;
-  if (openMobile && window.innerWidth <= 800) {
-    document.body.classList.add("mobile-detail");
-  }
-}
-
 function bumpPlay(id, delta) {
   MusicStore.bumpPlay(id, delta);
-  renderList();
+  renderLists();
   if (selectedId === id) {
     renderActiveSong();
     const pill = document.getElementById("counter-pill");
@@ -1285,7 +1486,7 @@ function toggleLabel(field, value) {
     field === "instruments" ? arr : cur.instruments,
     field === "format" ? arr : cur.format
   );
-  renderList();
+  renderLists();
   renderActiveSong();
 }
 
@@ -1301,19 +1502,31 @@ function stepSong(dir) {
   if (next >= 0 && next < list.length) selectSong(list[next].id);
 }
 
-function syncFilterPills() {
-  document.querySelectorAll("[data-inst]").forEach(b => b.classList.toggle("active", b.dataset.inst === filters.inst));
-  document.querySelectorAll("[data-fmt]").forEach(b => b.classList.toggle("active", b.dataset.fmt === filters.fmt));
-}
+// Synced filter events across both Gallery and Sidebar
+const onSearchInput = (e) => { filters.search = e.target.value; syncAllFilterControls(); renderLists(); };
+document.getElementById("search-input").oninput = onSearchInput;
+document.getElementById("gal-search-input").oninput = onSearchInput;
 
-document.getElementById("search-input").oninput = (e) => { filters.search = e.target.value; renderList(); };
-document.querySelectorAll("[data-inst]").forEach(b => b.onclick = () => { filters.inst = b.dataset.inst; syncFilterPills(); renderList(); });
-document.querySelectorAll("[data-fmt]").forEach(b => b.onclick = () => { filters.fmt = b.dataset.fmt; syncFilterPills(); renderList(); });
-document.getElementById("status-filter").onchange = (e) => { filters.status = e.target.value; renderList(); };
-document.getElementById("sort-select").onchange = (e) => { filters.sort = e.target.value; renderList(); };
+document.querySelectorAll("[data-inst]").forEach(b => b.onclick = () => {
+  filters.inst = b.dataset.inst; syncAllFilterControls(); renderLists();
+});
+document.querySelectorAll("[data-fmt]").forEach(b => b.onclick = () => {
+  filters.fmt = b.dataset.fmt; syncAllFilterControls(); renderLists();
+});
+const onStatusChange = (e) => { filters.status = e.target.value; syncAllFilterControls(); renderLists(); };
+document.getElementById("status-filter").onchange = onStatusChange;
+document.getElementById("gal-status-filter").onchange = onStatusChange;
 
+const onSortChange = (e) => { filters.sort = e.target.value; syncAllFilterControls(); renderLists(); };
+document.getElementById("sort-select").onchange = onSortChange;
+document.getElementById("gal-sort-select").onchange = onSortChange;
+
+document.getElementById("gal-mobile-toggle").onclick = () => document.getElementById("gal-filters").classList.toggle("open");
 document.getElementById("btn-mobile-filters").onclick = () => document.getElementById("filters-panel").classList.toggle("open");
-document.getElementById("btn-back").onclick = () => document.body.classList.remove("mobile-detail");
+
+document.getElementById("btn-back").onclick = openGallery;
+document.getElementById("btn-to-gallery-side").onclick = openGallery;
+document.getElementById("btn-to-gallery-hdr").onclick = openGallery;
 document.getElementById("btn-toggle-sidebar").onclick = () => document.body.classList.toggle("sidebar-hidden");
 
 document.getElementById("btn-play").onclick = () => bumpPlay(selectedId, 1);
@@ -1324,10 +1537,7 @@ document.getElementById("btn-fullscreen").onclick = enterFullScreen;
 document.getElementById("btn-exit-fs").onclick = exitFullScreen;
 
 document.querySelectorAll("[data-cmode]").forEach(btn => {
-  btn.onclick = () => {
-    MusicStore.setPref("chordMode", btn.dataset.cmode);
-    renderActiveSong();
-  };
+  btn.onclick = () => { MusicStore.setPref("chordMode", btn.dataset.cmode); renderActiveSong(); };
 });
 
 document.getElementById("tog-piano").onclick = () => toggleLabel("instruments", "piano");
@@ -1336,7 +1546,7 @@ document.getElementById("tog-chords").onclick = () => toggleLabel("format", "cho
 document.getElementById("tog-tab").onclick = () => toggleLabel("format", "tab");
 document.getElementById("tog-checked").onclick = () => {
   MusicStore.toggleChecked(selectedId);
-  renderList();
+  renderLists();
   renderActiveSong();
 };
 
@@ -1362,25 +1572,38 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") e.target.blur();
     return;
   }
+  const inGal = document.body.classList.contains("gallery-mode");
   if (e.key === "Escape" && document.body.classList.contains("fs-mode")) { exitFullScreen(); return; }
-  if (e.key === "/") { e.preventDefault(); exitFullScreen(); document.body.classList.remove("sidebar-hidden"); document.getElementById("search-input").focus(); }
-  else if (e.key.toLowerCase() === "f") toggleFullScreen();
-  else if (e.key.toLowerCase() === "p") bumpPlay(selectedId, 1);
-  else if (e.key === "ArrowLeft") stepSong(-1);
-  else if (e.key === "ArrowRight") stepSong(1);
+  if (e.key === "/") {
+    e.preventDefault();
+    if (inGal) document.getElementById("gal-search-input").focus();
+    else { exitFullScreen(); document.body.classList.remove("sidebar-hidden"); document.getElementById("search-input").focus(); }
+  } else if (e.key.toLowerCase() === "g" && !inGal) {
+    openGallery();
+  } else if (!inGal && e.key.toLowerCase() === "f") {
+    toggleFullScreen();
+  } else if (!inGal && e.key.toLowerCase() === "p") {
+    bumpPlay(selectedId, 1);
+  } else if (!inGal && e.key === "ArrowLeft") {
+    stepSong(-1);
+  } else if (!inGal && e.key === "ArrowRight") {
+    stepSong(1);
+  }
 });
 
-const onRemoteChange = () => { renderList(); renderActiveSong(); };
+const onRemoteChange = () => { renderLists(); renderActiveSong(); };
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) MusicStore.pullRemote(onRemoteChange);
 });
 window.addEventListener("focus", () => MusicStore.pullRemote(onRemoteChange));
 
-if (hashId && SONGS.some(s => s.id === hashId) && window.innerWidth <= 800) {
-  document.body.classList.add("mobile-detail");
+// Init: open directly to song if #hash present, otherwise visual Album Wall landing page!
+if (hasInitialSong) {
+  document.body.classList.remove("gallery-mode");
+  if (window.innerWidth <= 800) document.body.classList.add("mobile-detail");
 }
-syncFilterPills();
-renderList();
+syncAllFilterControls();
+renderLists();
 renderActiveSong();
 MusicStore.pullRemote(onRemoteChange);
 </script>
