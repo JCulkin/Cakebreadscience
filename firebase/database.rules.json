@@ -4,6 +4,7 @@
     ".write": false,
 
     "coop": { ".read": true, ".write": true },
+    "musicBook": { ".read": true, ".write": true },
     "battle": { ".read": true, ".write": true },
     "battleLobby": { ".read": true, ".write": true },
     "battleLobby1": { ".read": true, ".write": true },
