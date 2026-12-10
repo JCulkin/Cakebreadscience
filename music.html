@@ -361,12 +361,9 @@ body.fs-mode .companion-desktop{max-height:calc(100vh - 86px)}
 }
 .diag-img-btn img{display:block;width:100%;height:auto;border-radius:4px;filter:brightness(.94) contrast(1.04)}
 
-.sheet-footer{
-  max-width:1260px;margin:18px auto 0;padding-top:14px;
-  border-top:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);
-}
-body.fs-mode .sheet-footer{max-width:1400px}
+/* Checked file button & subtle sidebar indicator */
+.lchip.on-checked{border-style:solid;background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.checked-mark{color:var(--ok-fg);font-size:12px;font-weight:800;margin-left:4px}
 
 /* Image zoom lightbox */
 .lightbox{
@@ -398,7 +395,6 @@ body.fs-mode .sheet-footer{max-width:1400px}
 @media (max-width:800px){
   .topbar{padding:8px 12px;gap:8px}
   .brand h1{font-size:20px}
-  .stats-pill{padding:5px 9px;font-size:12px;gap:7px}
   .sidebar{width:100%;flex:1 1 auto;border-right:0}
   body.sidebar-hidden .sidebar{display:flex}
   .detail{display:none}
@@ -431,11 +427,6 @@ body.fs-mode .sheet-footer{max-width:1400px}
       <span id="total-songs-badge" class="brand-count">129 songs</span>
     </div>
     <div class="top-right">
-      <div class="stats-pill">
-        <span><span class="lbl">Plays:</span> <strong id="stat-plays">0</strong></span>
-        <span style="color:var(--border-strong)">|</span>
-        <span><span class="lbl">Songs:</span> <strong id="stat-played">0 / 129</strong></span>
-      </div>
       <span id="sync-pill" class="sync-pill" title="Syncs automatically across devices via Firebase"><span class="sync-dot"></span><span id="sync-label">Local</span></span>
       <button id="btn-shuffle" type="button" class="btn" title="Jump to a song among your least played">Shuffle Least Played</button>
     </div>
@@ -460,7 +451,6 @@ body.fs-mode .sheet-footer{max-width:1400px}
             <button data-inst="all" class="fpill active">All</button>
             <button data-inst="piano" class="fpill">Piano</button>
             <button data-inst="guitar" class="fpill">Guitar</button>
-            <button data-inst="both" class="fpill">Both</button>
           </div>
           <div class="pill-row">
             <span class="row-lbl">Type:</span>
@@ -470,10 +460,12 @@ body.fs-mode .sheet-footer{max-width:1400px}
             <button data-fmt="both" class="fpill">Tab + Chords</button>
           </div>
           <div class="select-row">
-            <select id="status-filter" aria-label="Filter by play count">
+            <select id="status-filter" aria-label="Filter by status">
               <option value="all">All songs</option>
               <option value="unplayed">Never played (0×)</option>
               <option value="played">Played (1+)</option>
+              <option value="unchecked">Unchecked files</option>
+              <option value="checked">Checked files</option>
             </select>
             <select id="sort-select" aria-label="Sort songs">
               <option value="artist">Artist A–Z</option>
@@ -498,8 +490,6 @@ body.fs-mode .sheet-footer{max-width:1400px}
       <!-- Slim Full-Screen Header Strip (only visible in Full Screen mode) -->
       <div class="fs-bar">
         <div class="fs-title-wrap">
-          <button id="fs-prev" type="button" class="btn" style="padding:4px 9px;min-height:32px" title="Previous song">←</button>
-          <button id="fs-next" type="button" class="btn" style="padding:4px 9px;min-height:32px" title="Next song">→</button>
           <span id="fs-title" class="fs-title"></span>
           <span id="fs-artist" class="fs-artist"></span>
           <span id="fs-capo" class="badge capo hidden"></span>
@@ -553,6 +543,8 @@ body.fs-mode .sheet-footer{max-width:1400px}
             <span class="sep">·</span>
             <button id="tog-chords" type="button" class="lchip" title="Toggle Chords"></button>
             <button id="tog-tab" type="button" class="lchip" title="Toggle Tab"></button>
+            <span class="sep">·</span>
+            <button id="tog-checked" type="button" class="lchip" title="Tick when you have checked this song file"></button>
           </div>
 
           <div class="view-tools">
@@ -583,12 +575,6 @@ body.fs-mode .sheet-footer{max-width:1400px}
           </article>
 
           <aside id="companion-desktop" class="companion-desktop hidden"></aside>
-        </div>
-
-        <div class="sheet-footer">
-          <button id="btn-prev" type="button" class="btn">← Previous</button>
-          <span id="footer-pos" style="font-variant-numeric:tabular-nums"></span>
-          <button id="btn-next" type="button" class="btn">Next →</button>
         </div>
       </div>
     </main>
@@ -621,6 +607,7 @@ const MusicStore = (() => {
   const defaultState = () => ({
     plays: {},
     labels: {},
+    checked: {},
     voicingMode: "frets",
     chordMode: "all",     // "all" | "first" | "none"
     showSide: true,
@@ -638,7 +625,7 @@ const MusicStore = (() => {
   }
 
   let state = readLocal();
-  // Ensure existing stored fontSize upgrades smoothly if never customized or out of bounds
+  if (!state.checked || typeof state.checked !== "object") state.checked = {};
   if (!state.fontSize || state.fontSize < 12 || state.fontSize > 26) state.fontSize = defaultFontSize();
 
   function writeLocal() {
@@ -652,7 +639,7 @@ const MusicStore = (() => {
     pill.classList.toggle("live", live);
     lbl.textContent = live ? "Synced" : "Local";
     pill.title = live
-      ? "Play counts & labels are synced across your devices via Firebase"
+      ? "Play counts, labels & checked status are synced across your devices via Firebase"
       : "Saved in this browser (publish musicBook rule in Firebase RTDB for multi-device sync)";
   }
 
@@ -697,9 +684,11 @@ const MusicStore = (() => {
       if (!remote || typeof remote !== "object") return;
       const mp = mergeMap(state.plays, remote.plays);
       const ml = mergeMap(state.labels, remote.labels);
-      if (mp.changed || ml.changed) {
+      const mc = mergeMap(state.checked, remote.checked);
+      if (mp.changed || ml.changed || mc.changed) {
         state.plays = mp.merged;
         state.labels = ml.merged;
+        state.checked = mc.merged;
         writeLocal();
         if (onUpdate) onUpdate();
       }
@@ -717,6 +706,15 @@ const MusicStore = (() => {
   return {
     get state() { return state; },
     getPlay(id) { return state.plays[id] || { count: 0, lastPlayed: null }; },
+    isChecked(id) { return !!(state.checked[id] && state.checked[id].ok); },
+    toggleChecked(id) {
+      const next = !this.isChecked(id);
+      const entry = { ok: next, updatedAt: Date.now() };
+      state.checked[id] = entry;
+      writeLocal();
+      pushField("checked", id, entry);
+      return next;
+    },
     getLabels(song) {
       const ov = state.labels[song.id];
       return {
@@ -931,13 +929,15 @@ function getFiltered() {
   const list = SONGS.map(enriched).filter(s => {
     if (filters.inst === "piano" && !s.instruments.includes("piano")) return false;
     if (filters.inst === "guitar" && !s.instruments.includes("guitar")) return false;
-    if (filters.inst === "both" && !(s.instruments.includes("piano") && s.instruments.includes("guitar"))) return false;
     if (filters.fmt === "chords" && !s.format.includes("chords")) return false;
     if (filters.fmt === "tab" && !s.format.includes("tab")) return false;
     if (filters.fmt === "both" && !(s.format.includes("chords") && s.format.includes("tab"))) return false;
     const pl = MusicStore.getPlay(s.id);
+    const chk = MusicStore.isChecked(s.id);
     if (filters.status === "unplayed" && pl.count > 0) return false;
     if (filters.status === "played" && pl.count === 0) return false;
+    if (filters.status === "unchecked" && chk) return false;
+    if (filters.status === "checked" && !chk) return false;
     if (q) {
       const hay = (s.artist + " " + s.title + " " + (s.capo || "") + " " +
         s.lines.map(ln => ln.map(r => r[0]).join("")).join(" ")).toLowerCase();
@@ -1088,15 +1088,7 @@ function renderSideCards(song) {
 // RENDER UI
 // =========================================================================
 function updateStats() {
-  let total = 0, played = 0;
-  for (const s of SONGS) {
-    const c = MusicStore.getPlay(s.id).count;
-    total += c;
-    if (c > 0) played++;
-  }
   document.getElementById("total-songs-badge").textContent = `${SONGS.length} songs`;
-  document.getElementById("stat-plays").textContent = String(total);
-  document.getElementById("stat-played").textContent = `${played} / ${SONGS.length}`;
 }
 
 function syncChordModeButtons() {
@@ -1128,6 +1120,7 @@ function renderList() {
 
   el.innerHTML = list.map(s => {
     const pl = MusicStore.getPlay(s.id);
+    const chk = MusicStore.isChecked(s.id);
     const active = s.id === selectedId ? " active" : "";
     const badges = [];
     if (s.instruments.includes("piano")) badges.push(`<span class="badge piano">Piano</span>`);
@@ -1139,7 +1132,7 @@ function renderList() {
       <button type="button" class="quick-play${pl.count > 0 ? " played" : ""}" data-play="${esc(s.id)}" title="Log a play (+1)">${pl.count > 0 ? "✓ " + pl.count : "+1"}</button>
       <div class="row-body">
         <div class="row-top">
-          <div class="row-title">${esc(s.title)}</div>
+          <div class="row-title">${esc(s.title)}${chk ? `<span class="checked-mark" title="File checked">✓</span>` : ""}</div>
           ${pl.lastPlayed ? `<span class="row-date">${relDate(pl.lastPlayed)}</span>` : ""}
         </div>
         <div class="row-artist">${esc(s.artist)}</div>
@@ -1170,6 +1163,7 @@ function renderActiveSong() {
   selectedId = raw.id;
   const s = enriched(raw);
   const pl = MusicStore.getPlay(s.id);
+  const isChk = MusicStore.isChecked(s.id);
 
   document.getElementById("song-artist").textContent = s.artist;
   document.getElementById("song-title").textContent = s.title;
@@ -1200,6 +1194,11 @@ function renderActiveSong() {
   setToggleChip("tog-guitar", "Guitar", s.instruments.includes("guitar"), "on-guitar");
   setToggleChip("tog-chords", "Chords", s.format.includes("chords"), "on-fmt");
   setToggleChip("tog-tab", "Tab", s.format.includes("tab"), "on-fmt");
+
+  const chkBtn = document.getElementById("tog-checked");
+  chkBtn.textContent = isChk ? "✓ Checked" : "☐ Check file";
+  chkBtn.className = "lchip" + (isChk ? " on-checked" : "");
+
   syncChordModeButtons();
 
   const viewLines = transformLinesForChordMode(s.lines, MusicStore.state.chordMode || "all");
@@ -1249,16 +1248,6 @@ function renderActiveSong() {
       document.getElementById("lightbox").classList.add("open");
     };
   });
-
-  const filtered = getFiltered();
-  const idx = filtered.findIndex(x => x.id === s.id);
-  document.getElementById("footer-pos").textContent = idx >= 0 ? `${idx + 1} of ${filtered.length}` : "";
-  const atStart = idx <= 0;
-  const atEnd = idx === -1 || idx >= filtered.length - 1;
-  document.getElementById("btn-prev").disabled = atStart;
-  document.getElementById("btn-next").disabled = atEnd;
-  document.getElementById("fs-prev").disabled = atStart;
-  document.getElementById("fs-next").disabled = atEnd;
 }
 
 // =========================================================================
@@ -1308,7 +1297,6 @@ function selectSong(id, openMobile) {
 
 function bumpPlay(id, delta) {
   MusicStore.bumpPlay(id, delta);
-  updateStats();
   renderList();
   if (selectedId === id) {
     renderActiveSong();
@@ -1379,6 +1367,11 @@ document.getElementById("tog-piano").onclick = () => toggleLabel("instruments", 
 document.getElementById("tog-guitar").onclick = () => toggleLabel("instruments", "guitar");
 document.getElementById("tog-chords").onclick = () => toggleLabel("format", "chords");
 document.getElementById("tog-tab").onclick = () => toggleLabel("format", "tab");
+document.getElementById("tog-checked").onclick = () => {
+  MusicStore.toggleChecked(selectedId);
+  renderList();
+  renderActiveSong();
+};
 
 document.getElementById("btn-side-toggle").onclick = () => {
   MusicStore.setPref("showSide", !MusicStore.state.showSide);
@@ -1397,11 +1390,6 @@ document.getElementById("btn-shuffle").onclick = () => {
   const picks = pool.length ? pool : list;
   selectSong(picks[Math.floor(Math.random() * picks.length)].id, true);
 };
-
-document.getElementById("btn-prev").onclick = () => stepSong(-1);
-document.getElementById("btn-next").onclick = () => stepSong(1);
-document.getElementById("fs-prev").onclick = () => stepSong(-1);
-document.getElementById("fs-next").onclick = () => stepSong(1);
 
 document.getElementById("lightbox").onclick = () => document.getElementById("lightbox").classList.remove("open");
 
