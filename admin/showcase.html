@@ -339,7 +339,7 @@ function worldSVG(under, names) {
 const EXP_BIOME_META = {
   heart:       { name: 'Cakeland Island (Act 1–2)', col: '#9fcf6e', note: 'Untouched live 1:1 20×13 starter island inside the Great Inland Lake' },
   labcity:     { name: 'Lab City & Leafy Outskirts', col: '#e7dfd1', note: 'Cobbled hub, Mall, 4 Chapter Houses, leafy lakeside promenade & Buried First Lab hatch' },
-  valley:      { name: 'Equilibrium Valley (Rivendell)', col: '#63c48a', note: 'Bioluminescent waterfall gorge, First-Lab Waterwheel & daily +2 Moves Spring' },
+  valley:      { name: 'Equilibrium Valley', col: '#63c48a', note: 'Bioluminescent waterfall gorge, First-Lab Waterwheel & daily +2 Moves Spring' },
   fungal:      { name: 'Deep Fungal Woods', col: '#569748', note: 'Ring 1 Biology · Compost Guildhall, glowing spore glades & Dormant Seed Vault' },
   jungle:      { name: 'The Old Mini Greenhouse', col: '#367c47', note: 'Ring 2 Biology (Gate 3) · 300-ft feral conservatory rainforest & terracotta clearings' },
   osmosis:     { name: 'The Osmosis Fjord', col: '#5ca89a', note: 'Ring 2 Biology (Gate 4) · Deep coastal fjord & Semi-Permeable Lighthouse' },
@@ -544,7 +544,7 @@ function build() {
       <div class="plot-act" style="--act-col:#0284c7">
         <div class="akick">Act 2 · The 60×38 Continent (Days 25–70 · Levels 10–24 · Rings 1 → 2 → 3)</div>
         <h3>The Fractured Continent, The Cobblestone Leak &amp; The Four Rival Guilds</h3>
-        <p>Crossing onto the 60×38 mainland reveals a world still scarred by the Great Spillage and split by the 1,000-year Schism. At the centre stands <b>Lab City</b> — bustling with Captains Till &amp; Bell's Mall, Barnaby's Pigeon Post, Botanical Gardens, Periodic Glassworks, and all <b>4 Faction Chapter Houses</b>. Right in the middle of the square, strange iridescent steam is bubbling <i>up</i> through <b>The Cobblestone Leak</b> beneath Lab City Fountain — venting straight from the forgotten First Lab below! Just north-west lies <b>The Equilibrium Valley</b>, the hidden Rivendell waterfall sanctuary built by Schism peacekeepers.</p>
+        <p>Crossing onto the 60×38 mainland reveals a world still scarred by the Great Spillage and split by the 1,000-year Schism. At the centre stands <b>Lab City</b> — bustling with Captains Till &amp; Bell's Mall, Barnaby's Pigeon Post, Botanical Gardens, Periodic Glassworks, and all <b>4 Faction Chapter Houses</b>. Right in the middle of the square, strange iridescent steam is bubbling <i>up</i> through <b>The Cobblestone Leak</b> beneath Lab City Fountain — venting straight from the forgotten First Lab below! Just north-west lies <b>The Equilibrium Valley</b>, the hidden waterfall sanctuary built by Schism peacekeepers.</p>
         <p>As players earn trust across all 4 Guilds (unlocking field tools at Rank 2 and 13 Class Specialisations at Rank 3) and push past the 8 Pacing Gates into Rings 2 and 3, four separate regional mysteries converge on the same buried truth:</p>
         <div class="plot-threads">
           <div class="plot-thread" style="--tc:#16a34a"><b>🍄 Compost Guild (Granny Mycelia, Bramble, Dr. Moss, Sal &amp; Skipper Mendel)</b><i>The Great Decomposer Strike</i> and the runaway 300-foot jungle inside <i>The Old Mini Greenhouse</i> are being supercharged by leaking First-Lab nutrient lines! Clearing <i>The Dormant Seed Vault</i> opens Underworld Shortcut 1 and reveals it was Archimedes Cake's ecological backup vault.</div>
@@ -616,7 +616,7 @@ function build() {
     const poiGroups = ['Landmarks, Hubs & Guildhalls', 'Zone Bosses', 'Solo Den Mobs', 'Dungeons v2 & Pathways', 'Zone Micro-Shops', 'Roadside Oddities & Encounters', 'Secret Treasure Coves'];
     const perches = [
       { name: 'Lab City (Main Perch)', req: 'Unlocked on arrival' },
-      { name: 'The Equilibrium Valley (Rivendell)', req: 'Unlocked on arrival' },
+      { name: 'The Equilibrium Valley', req: 'Unlocked on arrival' },
       { name: 'Deep Fungal Woods (Compost HQ)', req: 'Unlocked on arrival' },
       { name: 'Copper Sulphate Shallows (Periodic HQ)', req: 'Unlocked on arrival' },
       { name: 'Clockwork Clockfields', req: 'Unlocked on arrival' },
@@ -933,7 +933,7 @@ function build() {
       }).join('')}</div>
       <div class="grid" style="--w:300px;margin-top:10px">
         ${BL_EXP.POIS.filter(p => p.cove).map(c => `<div class="card"><div style="display:flex;justify-content:space-between"><b>${c.ic} ${esc(c.name)}</b><code>${c.c},${c.r}</code></div><p class="small" style="margin-top:4px">${esc(c.desc)}</p></div>`).join('')}
-        <div class="card" style="border-left:6px solid #34d399"><div style="display:flex;justify-content:space-between"><b>🌿 Equilibrium Valley Spring</b><code>21,12</code></div><p class="small" style="margin-top:4px">Daily +2 Bonus Moves (+3 Mana for Bunsen Baristas) at the Rivendell waterfall.</p></div>
+        <div class="card" style="border-left:6px solid #34d399"><div style="display:flex;justify-content:space-between"><b>🌿 Equilibrium Valley Spring</b><code>21,12</code></div><p class="small" style="margin-top:4px">Daily +2 Bonus Moves (+3 Mana for Bunsen Baristas) at the Equilibrium waterfall.</p></div>
       </div>
     ` : ''}
     <h3>Act 1 &amp; Chapter 2 Live Places</h3>

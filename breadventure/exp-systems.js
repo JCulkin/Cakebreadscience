@@ -481,7 +481,7 @@ const BL_SYS = (() => {
     } else if (tab === 'pigeon') {
       const perches = [
         { id: 'labcity', name: 'Lab City (Main Perch)', gate: null },
-        { id: 'valley', name: 'The Equilibrium Valley (Rivendell)', gate: null },
+        { id: 'valley', name: 'The Equilibrium Valley', gate: null },
         { id: 'fungal', name: 'Deep Fungal Woods (Compost HQ)', gate: null },
         { id: 'shallows', name: 'Copper Sulphate Shallows (Periodic HQ)', gate: null },
         { id: 'clock', name: 'Clockwork Clockfields', gate: null },

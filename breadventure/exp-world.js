@@ -171,7 +171,7 @@ const BL_EXP = (() => {
   const ZONES = [
     { id: 'heart', ring: 0, name: 'Cakeland Island (Live Act 1–2)', c: 27, r: 28, lc: 29, lr: 34.4, desc: 'Your real 1:1 20×13 live Cakeland Island inside the Great Inland Lake — connects post-Crumbmaw via (0,4) Broken Bridge & (18,7) Ancient Gate.' },
     { id: 'labcity', ring: 1, name: 'Lab City (Town Hub)', c: 29, r: 17, lc: 29, lr: 15, desc: 'Breadventure Mall (Till & Bell), 4 Chapter Houses, Lost & Found, Weekly Noticeboard & the Cobblestone Leak bubbling up from the late-game Buried First Lab.' },
-    { id: 'valley', ring: 1, name: 'The Equilibrium Valley', c: 22, r: 12, lc: 22, lr: 9.6, desc: 'Hidden Rivendell-style waterfall sanctuary founded by First-Lab peacekeepers who refused to pick a side in the Great Schism — lantern bridge, First-Lab waterwheel & full-heal spring!' },
+    { id: 'valley', ring: 1, name: 'The Equilibrium Valley', c: 22, r: 12, lc: 22, lr: 9.6, desc: 'Hidden waterfall sanctuary founded by First-Lab peacekeepers who refused to pick a side in the Great Schism — lantern bridge, First-Lab waterwheel & full-heal spring!' },
     { id: 'fungal', ring: 1, name: 'Deep Fungal Woods', c: 17, r: 17, lc: 16, lr: 21, desc: 'Compost Guildhall (Granny Mycelia & Bramble), Dormant Seed Vault, The Misplaced Mitochondrion & Moss-Brook.' },
     { id: 'shallows', ring: 1, name: 'Copper Sulphate Shallows', c: 41, r: 24, lc: 43, lr: 22.8, desc: 'Periodic League Hall (Baron Von Beaker, Chroma, Salty Pete), Distilla\'s Fractional Café & The Pentahydrate (blue in rain, white when dry!).' },
     { id: 'clock', ring: 1, name: 'Clockwork Clockfields', c: 42, r: 17, lc: 41, lr: 19.4, desc: 'Pendulum Windmill, Tock\'s Steed Tuning Bench, Grand Clocktower & The Late Mayor.' },
@@ -217,7 +217,7 @@ const BL_EXP = (() => {
     { ly: 'place', c: 29, r: 17, ic: '🏛️', hubTab: 'guilds', name: 'Lab City · Mall & 4 Chapter Houses', desc: 'Central hub! Till & Bell\'s Mall, 4 Faction Chapter Houses, Weekly Noticeboard & Cobblestone Leak.' },
     { ly: 'place', c: 28, r: 19, ic: '🕳️', firstlab: true, name: 'Buried First Lab Hatch (Act 3 Finale)', desc: 'Beneath Lab City Fountain — M.A.R.V.-42, Half-Finished Lab Reports, Unattended Bunsens & Runaway Plasmids!' },
     { ly: 'place', c: 32, r: 18, ic: '🕊️', hubTab: 'pigeon', name: 'Barnaby\'s Perch & Lost-and-Found', desc: 'Pigeon Post fast-travel hub + daily lucky-dip Lost & Found micro-shop.' },
-    { ly: 'place', c: 22, r: 12, ic: '🌿', spring: true, name: 'The Equilibrium Valley (Rivendell)', desc: 'Hidden waterfall sanctuary on the Glacial River — glowing footbridges, First-Lab waterwheel & full-heal spring!' },
+    { ly: 'place', c: 22, r: 12, ic: '🌿', spring: true, name: 'The Equilibrium Valley', desc: 'Hidden waterfall sanctuary on the Glacial River — glowing footbridges, First-Lab waterwheel & full-heal spring!' },
     { ly: 'place', c: 17, r: 17, ic: '🍄', guildhall: 'gh_bio', name: 'The Compost Guildhall', desc: 'Granny Mycelia & Bramble\'s toadstool greenhouse HQ.' },
     { ly: 'place', c: 15, r: 19, ic: '🚪', dun: 'seedvault', name: 'Dungeon v2: Dormant Seed Vault', desc: '3-node floors + unlocks Underworld Loopback Shortcut 1!' },
     { ly: 'place', c: 6, r: 15, ic: '🏺', dun: 'terracotta', name: 'Dungeon v2: Shattered Terracotta Ruins', desc: 'Giant cracked plant-pot ruins inside The Old Mini Greenhouse.' },
@@ -482,12 +482,18 @@ const BL_EXP = (() => {
       @keyframes expFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5px,-3px)}}
       @keyframes expFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-16}}
       @keyframes expPulse{0%,100%{opacity:.6}50%{opacity:1}}
+      @keyframes expFall{from{stroke-dashoffset:0}to{stroke-dashoffset:-24}}
+      @keyframes expRipple{0%{transform:scale(.35);opacity:.95}100%{transform:scale(1.55);opacity:0}}
+      @keyframes expMist{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-3px);opacity:.92}}
+      .exp-fall{animation:expFall .62s linear infinite}
+      .exp-ripple{transform-box:fill-box;transform-origin:center;animation:expRipple 1.9s ease-out infinite}
+      .exp-mist{transform-box:fill-box;transform-origin:center;animation:expMist 2.3s ease-in-out infinite}
       .exp-bob{animation:expBob 1.35s ease-in-out infinite}
       .exp-idle{animation:expIdle 2.1s ease-in-out infinite}
       .exp-float{animation:expFloat 2.8s ease-in-out infinite}
       .exp-flow{animation:expFlow 1.2s linear infinite}
       .exp-pulse{animation:expPulse 2s ease-in-out infinite}
-      @media(prefers-reduced-motion:reduce){.exp-bob,.exp-idle,.exp-float,.exp-flow,.exp-pulse{animation:none}}
+      @media(prefers-reduced-motion:reduce){.exp-bob,.exp-idle,.exp-float,.exp-flow,.exp-pulse,.exp-fall,.exp-ripple,.exp-mist{animation:none}}
     </style>`, defMap = new Map(), defIdx = 0;
     const useProp = (href, x, y, sz, extra = '') => {
       if (!href) return '';
@@ -553,7 +559,7 @@ const BL_EXP = (() => {
           if (seen && b === 'bridge') {
             const verticalBridge = (isWaterB(biomeAt(c - 1, r)) || isWaterB(biomeAt(c + 1, r))) && !(biomeAt(c - 1, r) === 'bridge' || biomeAt(c + 1, r) === 'bridge');
             if (c === 21 && r === 13) {
-              // Elegant Rivendell stone-and-glowing-lantern bridge in Equilibrium Valley!
+              // Elegant stone-and-glowing-lantern bridge in Equilibrium Valley!
               bridges += `<g pointer-events="none" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-5" width="${(HW3 + 4).toFixed(1)}" height="11" rx="3" fill="#64748b" stroke="#1b1b1f" stroke-width="1.2"/><rect x="${(-HW3 / 2 - 2).toFixed(1)}" y="-8" width="${(HW3 + 4).toFixed(1)}" height="9" rx="3" fill="#cbd5e1" stroke="#1b1b1f" stroke-width="1.2"/><circle class="exp-pulse" cx="-11" cy="-9" r="2.8" fill="#fef08a" stroke="#15803d" stroke-width="1"/><circle class="exp-pulse" cx="11" cy="-9" r="2.8" fill="#fef08a" stroke="#15803d" stroke-width="1"/></g>`;
             } else if (verticalBridge) {
               // True N-S Vertical Wooden Plank Bridge (Moss-Brook Sluice, Moss-Brook Hwy, Lab City Pier!)
@@ -695,10 +701,31 @@ const BL_EXP = (() => {
       });
     }
 
-    // Rivendell Glacial Waterfall cascade plunging from the snowy peaks into Equilibrium Tarn (20,9 -> 20,11)!
+    // Equilibrium Valley Glacial Waterfall: rocky lip, tapering animated cascade, mist & ripple rings in Equilibrium Tarn (20,9 -> 20,11)
     if (!fogOn || isVis(20, 10) || isVis(20, 11)) {
-      const [wx1, wy1] = hPos(20, 9), [wx2, wy2] = hPos(20, 11);
-      decor += `<g pointer-events="none"><path d="M${(wx1 - 5).toFixed(1)},${(wy1 - 4).toFixed(1)} L${(wx2 - 8).toFixed(1)},${(wy2 + 2).toFixed(1)} L${(wx2 + 9).toFixed(1)},${(wy2 + 2).toFixed(1)} L${(wx1 + 6).toFixed(1)},${(wy1 - 4).toFixed(1)} Z" fill="#e0f2fe" opacity=".62"/><line class="exp-flow" x1="${(wx1 - 2).toFixed(1)}" y1="${(wy1 - 2).toFixed(1)}" x2="${(wx2 - 3).toFixed(1)}" y2="${(wy2 + 1).toFixed(1)}" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="5 3" opacity=".92"/><line class="exp-flow" x1="${(wx1 + 3).toFixed(1)}" y1="${(wy1 + 1).toFixed(1)}" x2="${(wx2 + 4).toFixed(1)}" y2="${(wy2 + 1).toFixed(1)}" stroke="#bae6fd" stroke-width="1.8" stroke-dasharray="4 3" opacity=".85"/><ellipse class="exp-pulse" cx="${wx2.toFixed(1)}" cy="${(wy2 + 4).toFixed(1)}" rx="15" ry="5.5" fill="#ffffff" opacity=".68"/><ellipse cx="${wx2.toFixed(1)}" cy="${(wy2 + 4).toFixed(1)}" rx="21" ry="7.5" fill="none" stroke="#e0f2fe" stroke-width="1.4" stroke-dasharray="4 3" opacity=".75"/></g>`;
+      const [wx, wTop0] = hPos(20, 9), [, wBot0] = hPos(20, 11);
+      const f = n => n.toFixed(1);
+      const top = wTop0 - 8, bot = wBot0 - 3, tw = 8, bw = 13, mid = (top + bot) / 2;
+      const streaks = [-6, -3, 0, 3, 6].map((dx, i) => {
+        const x1 = wx + dx * (tw / 8), x2 = wx + dx * (bw / 8);
+        return `<line class="exp-fall" style="animation-delay:-${(i * 0.13).toFixed(2)}s" x1="${f(x1)}" y1="${f(top + 3)}" x2="${f(x2)}" y2="${f(bot)}" stroke="${i % 2 ? '#ffffff' : '#e0f2fe'}" stroke-width="${i === 2 ? 2.4 : 1.6}" stroke-linecap="round" stroke-dasharray="${i % 2 ? '9 6' : '6 7'}" opacity=".95"/>`;
+      }).join('');
+      decor += `<g pointer-events="none">
+        <defs><linearGradient id="expWfGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#bae6fd"/><stop offset="1" stop-color="#f0f9ff"/></linearGradient></defs>
+        <path d="M${f(wx - tw - 9)},${f(top - 2)} L${f(wx - tw)},${f(top)} L${f(wx - bw)},${f(bot)} L${f(wx - bw - 7)},${f(bot + 2)} Z" fill="#57534e" stroke="#1b1b1f" stroke-width="1.1"/>
+        <path d="M${f(wx + tw + 9)},${f(top - 2)} L${f(wx + tw)},${f(top)} L${f(wx + bw)},${f(bot)} L${f(wx + bw + 7)},${f(bot + 2)} Z" fill="#44403c" stroke="#1b1b1f" stroke-width="1.1"/>
+        <path d="M${f(wx - tw - 6)},${f(mid)} l3,-2 l2,3 Z M${f(wx + tw + 5)},${f(mid + 4)} l-3,-2 l-1,3 Z" fill="#4d7c0f"/>
+        <path d="M${f(wx - tw)},${f(top)} L${f(wx + tw)},${f(top)} L${f(wx + bw)},${f(bot)} L${f(wx - bw)},${f(bot)} Z" fill="url(#expWfGrad)" stroke="#0369a1" stroke-width=".8" stroke-opacity=".55"/>
+        ${streaks}
+        <rect x="${f(wx - tw - 4)}" y="${f(top - 4)}" width="${f((tw + 4) * 2)}" height="6" rx="3" fill="#78716c" stroke="#1b1b1f" stroke-width="1.1"/>
+        <rect x="${f(wx - tw - 3)}" y="${f(top - 4.5)}" width="${f((tw + 3) * 2)}" height="2.2" rx="1.1" fill="#65a30d"/>
+        <ellipse class="exp-ripple" cx="${f(wx)}" cy="${f(bot + 3)}" rx="17" ry="5.5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+        <ellipse class="exp-ripple" style="animation-delay:-.95s" cx="${f(wx)}" cy="${f(bot + 3)}" rx="17" ry="5.5" fill="none" stroke="#e0f2fe" stroke-width="1.4"/>
+        <ellipse cx="${f(wx)}" cy="${f(bot + 1.5)}" rx="${f(bw + 3)}" ry="4" fill="#ffffff" opacity=".85"/>
+        <circle class="exp-mist" cx="${f(wx - 9)}" cy="${f(bot - 1)}" r="4.2" fill="#ffffff" opacity=".7"/>
+        <circle class="exp-mist" style="animation-delay:-.8s" cx="${f(wx + 1)}" cy="${f(bot - 3)}" r="5" fill="#ffffff" opacity=".75"/>
+        <circle class="exp-mist" style="animation-delay:-1.5s" cx="${f(wx + 10)}" cy="${f(bot - 1)}" r="3.8" fill="#ffffff" opacity=".7"/>
+      </g>`;
     }
 
     // Mainland Continent Roads (deduplicated hex-by-hex edges so crossroads never double-stack!)
@@ -998,7 +1025,7 @@ const BL_EXP = (() => {
             try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
             manaNote = ' &amp; <b>+3 Mana</b> (Bunsen Barista)';
           }
-          info.innerHTML = `<b>🌿 Equilibrium Valley Spring!</b> You drink from the glowing Rivendell waterfall — <b>+2 Bonus Moves</b>${manaNote} restored!`;
+          info.innerHTML = `<b>🌿 Equilibrium Valley Spring!</b> You drink from the glowing Equilibrium waterfall — <b>+2 Bonus Moves</b>${manaNote} restored!`;
           draw();
         } else {
           info.innerHTML = `<b>🌿 Equilibrium Valley Spring:</b> Already refreshed at the spring today — enjoy the bioluminescent view!`;
