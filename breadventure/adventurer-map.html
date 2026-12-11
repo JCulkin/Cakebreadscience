@@ -70,10 +70,14 @@
 #map .idle,#map .mebob{transform-box:fill-box;animation:bob 1.6s steps(2,jump-none) infinite alternate}#map .mebob{animation-duration:1.1s}@keyframes bob{to{transform:translateY(-2px)}}
 #map .lava{animation:lava 2.4s ease-in-out infinite alternate}@keyframes lava{from{opacity:.15}to{opacity:.75}}
 #map .glint{animation:glint 1.8s ease-in-out infinite alternate}@keyframes glint{from{opacity:.45}to{opacity:1}}
+#map .lbub{transform-box:fill-box;transform-origin:center;animation:lbub 2.6s ease-in infinite}@keyframes lbub{0%{transform:translateY(4px) scale(.3);opacity:0}30%{opacity:1}80%{transform:translateY(-6px) scale(1.1);opacity:.9}100%{transform:translateY(-8px) scale(1.5);opacity:0}}
+#map .urip{transform-box:fill-box;transform-origin:center;animation:urip 4s ease-out infinite}@keyframes urip{0%{transform:scale(.3);opacity:.7}100%{transform:scale(1.2);opacity:0}}
+#map .glowp{animation:glowp 3s ease-in-out infinite alternate}@keyframes glowp{from{opacity:.7;filter:none}to{opacity:1;filter:drop-shadow(0 0 4px #5eead4)}}
+#map .steam{transform-box:fill-box;transform-origin:center;animation:steam 3s ease-out infinite}@keyframes steam{0%{transform:translateY(2px) scale(.4);opacity:0}25%{opacity:.75}100%{transform:translateY(-18px) scale(1.7);opacity:0}}
 #map .chestbob{transform-box:fill-box;animation:bob 1.2s steps(2,jump-none) infinite alternate}
 #dunBody .chestwin{display:flex;gap:14px;align-items:center;justify-content:center;margin:8px 0}#dunBody .chestwin img{image-rendering:pixelated}
 #dunBody .prize{background:#1c1917;border:2px solid #facc15;padding:8px 10px;margin-top:8px;font-size:15px}#dunBody .prize .rar{font:800 12px Barlow,Arial;text-transform:uppercase;letter-spacing:.04em}
-@media(prefers-reduced-motion:reduce){#map .lava,#map .wv,#map .idle,#map .mebob,#map .glint,#map .chestbob{animation:none}}
+@media(prefers-reduced-motion:reduce){#map .lava,#map .wv,#map .idle,#map .mebob,#map .glint,#map .chestbob,#map .lbub,#map .urip,#map .glowp,#map .steam{animation:none}}
 @media(max-width:1460px){.hud .day{display:none}}
 @media(max-width:1400px){.hud .tools .t{display:none}.hud .tools #sleep .t{display:inline}}
 @media(max-width:760px){.hud{gap:6px 10px;padding:6px 8px}.hud .who img{width:32px;height:32px}.hud .nm{font-size:17px}.hud .hp .bar{width:70px}.hud .tools{margin-left:0;width:100%}.hud .tools .t{display:none}.hud .tools #sleep{margin-left:auto}.hud .tools #sleep .t{display:inline}}
@@ -183,8 +187,9 @@ table.st th{background:var(--soft)}
         <h3>The quest</h3>
         <ul>
           <li><b>Chapter 1:</b> beat the Spore Lord, the Stone Golem and the Acid Hydra to win the three key pieces and free the Professor.</li>
+          <li><b>Your own world:</b> everyone moves through the chapters at their own pace. A boss only falls for the players standing on its square when it goes down; for everyone else it's back at full health the next day. So bosses and gates you've beaten may still be alive for your friends.</li>
           <li><b>Chapter 2</b> wakes the Superbug, the Rust Wyrm and the Half-Life Horror.</li>
-          <li><b>The Abandoned Mine</b> is five floors deep and remembers how far down you got. Clear the bottom floor and its lift takes you to <b>the Underworld</b>: a second map under this one, with tougher monsters, two more dungeons and a boss of its own. Ride the lift from the mine (down) or the Mine Lift (up) for free.</li>
+          <li><b>The Abandoned Mine</b> is five floors deep and remembers how far down you got. Clear the bottom floor and its lift takes you to <b>the Underworld</b>: a second map under this one, with tougher monsters, two more dungeons, two bosses (Magmaw by the Lava Lake and the Crude Kraken on the Sunless Shore), landmarks to find and three sealed blast doors for later chapters. Ride the lift from the mine (down) or the Mine Lift (up) for free.</li>
           <li>The Ancient Gate and the Broken Bridge are for later chapters.</li>
         </ul>
       </div>
@@ -239,7 +244,7 @@ const VB_W = Math.ceil(W3 * (COLS + 0.5) + 8);
 if (!S.dens) S.dens = {};
 const denHp = k => { const d = S.dens[k]; if (!d) return PLACES[k].max; if (d.back) return d.back > S.day ? 0 : PLACES[k].max; return d.hp; };
 S.boss = Object.assign({}, BL.BOSS_MAX, S.boss || {});
-const TYPE = { monster: 'Small monster', cage: 'Rescue', boss: 'Boss', worldboss: 'World boss', dungeon: 'Dungeon', shop: 'Shop', home: 'Safe place', event: 'Mystery', lift: 'The way up', locked: 'Locked — for later' };
+const TYPE = { monster: 'Small monster', cage: 'Rescue', boss: 'Boss', worldboss: 'World boss', dungeon: 'Dungeon', shop: 'Shop', home: 'Safe place', event: 'Mystery', lift: 'The way up', locked: 'Locked — for later', sight: 'Landmark' };
 
 /* ===================== geometry ===================== */
 const key = (c, r) => c + ',' + r, unkey = k => k.split(',').map(Number);
@@ -409,8 +414,10 @@ function renderMap() {
     const [x, y] = center(c, r);
     if (DARK) {   /* underground: rock walls, the Lava Lake and the Sunless Lake */
       const t = inL(c, r) ? T_AT(c, r) : '#';
-      if (t === 'L') water += `<polygon points="${hexPts(x, y, HEXR + .6)}" fill="#ea580c"/><polygon class="lava" style="animation-delay:-${(hash(c, r, 5) * 3).toFixed(1)}s" points="${hexPts(x, y, HEXR - 7)}" fill="#fbbf24"/>`;
-      else if (t === 'u') water += `<polygon points="${hexPts(x, y, HEXR + .6)}" fill="#17384a"/>` + (hash(c, r, 1) < .6 ? img(icon('wave'), x - 12, y - 10, 24, 'opacity=".28" class="wv"') : '');
+      if (t === 'L') water += `<polygon points="${hexPts(x, y, HEXR + .6)}" fill="#ea580c"/><polygon class="lava" style="animation-delay:-${(hash(c, r, 5) * 3).toFixed(1)}s" points="${hexPts(x, y, HEXR - 7)}" fill="#fbbf24"/>`
+        + (inL(c, r) ? `<circle class="lbub" style="animation-delay:-${(hash(c, r, 6) * 2.6).toFixed(1)}s" cx="${(x - 8 + hash(c, r, 7) * 16).toFixed(1)}" cy="${(y - 4 + hash(c, r, 8) * 10).toFixed(1)}" r="3" fill="#fde68a" stroke="#c2410c" stroke-width="1"/>` : '');
+      else if (t === 'u') water += `<polygon points="${hexPts(x, y, HEXR + .6)}" fill="#17384a"/>` + (hash(c, r, 1) < .6 ? img(icon('wave'), x - 12, y - 10, 24, 'opacity=".28" class="wv"') : '')
+        + (inL(c, r) ? `<ellipse class="urip" style="animation-delay:-${(hash(c, r, 9) * 4).toFixed(1)}s" cx="${x.toFixed(1)}" cy="${(y + 3).toFixed(1)}" rx="13" ry="5" fill="none" stroke="#7dd3fc" stroke-width="1.4"/>` : '');
       else { water += `<polygon points="${hexPts(x, y, HEXR + .6)}" fill="${shade('#2b2733', (hash(c, r, 4) - .5) * .06)}"/>`; if (hash(c, r, 1) < .3) water += img(icon('spire'), x - 11 + hash(c, r, 2) * 8, y - 13, 22, 'opacity=".35"'); }
       continue;
     }
@@ -454,9 +461,12 @@ function renderMap() {
           const count = Math.floor(amt + hash(c, r, 10 + j));
           for (let q = 0; q < count && n < 4; q++, n++) {
             const ang = hash(c, r, 20 + n) * Math.PI * 2, rad = 6 + hash(c, r, 30 + n) * 11, sz = name === 'house' || name === 'snowpeak' || name === 'peak' ? 22 : 19;
-            decor += img(icon(name), x + Math.cos(ang) * rad - sz / 2, y + Math.sin(ang) * rad * .8 - sz / 2 - 2, sz);
+            const anim = name === 'glowcap' ? ` class="glowp" style="animation-delay:-${(hash(c, r, 40 + n) * 3).toFixed(1)}s"` : name === 'gem' ? ` class="glint" style="animation-delay:-${(hash(c, r, 40 + n) * 2).toFixed(1)}s"` : '';
+            decor += img(icon(name), x + Math.cos(ang) * rad - sz / 2, y + Math.sin(ang) * rad * .8 - sz / 2 - 2, sz, anim);
           }
         });
+        /* the Magma Vents and the Old Pipeworks puff steam (12 Dec Underworld rebuild) */
+        if ((t === 'v' || t === 'p') && hash(c, r, 50) < (t === 'v' ? .9 : .45)) decor += `<circle class="steam" style="animation-delay:-${(hash(c, r, 51) * 3).toFixed(1)}s" cx="${(x - 6 + hash(c, r, 52) * 12).toFixed(1)}" cy="${(y - 2).toFixed(1)}" r="5" fill="#f1f5f9"/>`;
       }
     }
     if (t === 'B') {
@@ -573,8 +583,9 @@ function renderHud() {
     <div class="moves" title="${S.bonus ? `Includes ${S.bonus} extra from your teacher (kept until you use them)` : ''}">Moves ${S.moves > 8 ? `<b style="font-size:15px">${S.moves} left</b>` : S.moves ? [...Array(S.moves)].map((_, i) => `<span>${i + 1}</span>`).join('') : '<span class="used" style="width:auto;border-radius:11px;padding:0 7px">none left</span>'}${S.bonus ? ' ' + ui('gift', 15) : ''}</div></div>
     <div class="hud-r">${conn === 'live' ? `<span class="conn ok" title="Synced with the shared world · boss fights happen at midnight">● Live · ${PEOPLE.length + 1} player${PEOPLE.length ? 's' : ''}</span>` : conn === 'connecting' ? `<span class="conn wait" title="Connecting to the shared world">◌ Connecting…</span>` : conn === 'other-tab' ? `<span class="conn off" title="Paused because the map is open in another window">● Open in another window</span>` : `<span class="conn off" title="Viewing map only — actions locked until reconnected">● Offline (view only)</span>`}
     <div class="tools"><button class="btn alt" id="meBtn" title="Find me on the map">${ui('pin', 15)}<span class="t"> Find me</span></button><button class="btn alt" id="repBtn" title="Morning report">${ui('scroll', 15)}<span class="t"> Report</span></button>${IS_ADMIN() ? `<button class="btn alt" id="peekBtn" title="Admin: look at the other layer">${LAYER ? '⬆' : '⬇'}<span class="t"> ${LAYER ? 'Surface' : 'Underworld'}</span></button><button class="btn alt" id="fogBtn" title="Admin: see the whole map">${revealAll ? `${ui('fog', 15)}<span class="t"> Fog on</span>` : `${ui('eye', 15)}<span class="t"> Whole map</span>`}</button>` : ''}</div></div>`;
-  $('questbar').innerHTML = S.chapter < 2 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 1 · everyone's quest</small><b>Free the Professor</b><span>${[0, 1, 2].map(i => `<span style="opacity:${i < ADV.keys() ? 1 : .22}">${ui('key', 15)}</span>`).join('')} ${ADV.keys()}/3 key pieces</span></div>`
-    : `<img src="${icon('prof')}" alt=""><div><small>Chapter 2</small><b>The monsters wake</b><span>Superbug · Rust Wyrm · Half-Life Horror</span></div>`;
+  $('questbar').innerHTML = S.chapter < 2 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 1 · your quest</small><b>Free the Professor</b><span>${[0, 1, 2].map(i => `<span style="opacity:${i < ADV.keys() ? 1 : .22}">${ui('key', 15)}</span>`).join('')} ${ADV.keys()}/3 key pieces</span></div>`
+    : S.chapter < 3 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 2 · your quest</small><b>The monsters wake</b><span>${BL.CH2.map(k => `<span style="opacity:${S.boss[k] === 0 ? .4 : 1};${S.boss[k] === 0 ? 'text-decoration:line-through' : ''}">${esc(PLACES[k].name.replace(/^The /, ''))}</span>`).join(' · ')} · ${BL.CH2.filter(k => S.boss[k] === 0).length}/3 beaten</span></div>`
+    : `<img src="${icon('prof')}" alt=""><div><small>Chapter 3 · your quest</small><b>Across the Broken Bridge</b><span>The Professor is working from his ancestor's blueprints. The mainland opens soon.</span></div>`;
   if (ADV.can('events')) { const ev = BL.eventOf(shared && BL.world ? BL.world.day : QE.TODAY), d = $('questbar').querySelector('div'); if (d) d.insertAdjacentHTML('beforeend', `<span class="ev" title="${ev.text}">${ui(ev.px, 14)} <u>${ev.name}</u>: ${ev.text}</span>`); }
   if (shared && BL.world && BL.states) {
     const camps = {};
@@ -748,7 +759,7 @@ function describe(k) {
     if (CRUMBS.includes(k) && S.chapter < 2) return { tp: 'A clue', name: 'Cake crumbs in the fog', text: 'A trail of crumbs and sprinkles leads north into the fog. Follow it.' };
     return { tp: 'Unexplored', name: layerOf(k) ? 'Darkness' : 'Fog', text: 'You haven\'t been near here yet. Walk within 2 squares to see what\'s there.' };
   }
-  if (P && P.type === 'cage' && S.chapter >= 2) return { tp: 'Empty cage', name: P.name, P, text: 'Empty now — everyone set the Professor free. Someone has left a thank-you note and a single sprinkle.' };
+  if (P && P.type === 'cage' && S.chapter >= 2) return { tp: 'Empty cage', name: P.name, P, text: 'Empty now: you set the Professor free. Someone has left a thank-you note and a single sprinkle.' };
   if (P) return { tp: TYPE[P.type] + (P.science ? ' · ' + ADV.SCI[P.science] : '') + ((P.ch || 1) > S.chapter ? ' · Chapter ' + P.ch + ' (asleep)' : ''), name: P.name, P, text: P.text + ((P.ch || 1) > S.chapter ? ' <b>Asleep until the Professor is free.</b>' : '') };
   if (WATER.has(t)) return { tp: t === '#' ? 'Rock · no way through' : t === 'L' ? 'Lava · can\'t cross' : 'Water · can\'t cross', name: WATER_NAME[t][0], text: WATER_NAME[t][1], water: true };
   if (CRUMBS.includes(k) && S.chapter < 2) return { tp: 'A clue', name: 'A trail of cake crumbs', text: 'Crumbs, sprinkles and the odd scorch mark, leading north towards the Cold Store Hills…' };
@@ -761,8 +772,8 @@ function renderPanel() {
   const D = describe(sel), P = D.P, last = S.at;
   const people = PEOPLE.filter(p => S.people[p.i] === sel && visibleSet().has(sel)), mine = S.at === sel;
   let h = `<button class="x" id="pClose" aria-label="Close">×</button><div class="tp">${D.tp}</div><div class="tn">${P ? `<img class="px" src="${P.type === 'boss' && (P.ch || 1) <= S.chapter ? bossIcon(sel, P) : icon(P.icon, P.col)}" alt="">` : D.chest ? `<img class="px" src="${icon('chest', chestKind(sel).col)}" alt="">` : ''}${D.name}</div>`;
-  if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && P.tier) h += `<div class="cap" style="margin-top:2px"><b style="color:${{ Starter: '#16a34a', 'Next step': '#0284c7', Tough: '#b45309', 'Very tough': '#dc2626', Hardest: '#7c3aed' }[P.tier] || '#111'}">${P.tier === 'Starter' ? '★ Starter boss: you can beat this one on your own' : P.tier}</b>${S.boss[sel] === 0 && P.respawn && BL.world && (BL.world.back || {})[sel] ? ` · beaten, back in ${Math.max(1, BL.world.back[sel] - BL.dayNum(QE.TODAY))} day${BL.world.back[sel] - BL.dayNum(QE.TODAY) > 1 ? 's' : ''}` : ''}</div>`;
-  if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter) h += `<div class="bosshp"><i style="width:${S.boss[sel] / P.max * 100}%"></i></div><div class="cap">${S.boss[sel]} / ${P.max} health · hits back for about ${P.power}</div>`;
+  if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && P.tier) h += `<div class="cap" style="margin-top:2px"><b style="color:${{ Starter: '#16a34a', 'Next step': '#0284c7', Tough: '#b45309', 'Very tough': '#dc2626', Hardest: '#7c3aed' }[P.tier] || '#111'}">${P.tier === 'Starter' ? '★ Starter boss: you can beat this one on your own' : P.tier}</b>${S.boss[sel] === 0 && P.respawn ? (() => { const d = (BL.beatOf(BL.me() || {})[sel] || 0) + P.respawn - BL.dayNum(QE.TODAY); return ` · beaten, back in your world in ${Math.max(1, d)} day${d > 1 ? 's' : ''}`; })() : ''}</div>`;
+  if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter) h += S.boss[sel] === 0 ? `<div class="cap"><b>You beat it.</b> In your world it stays down${P.respawn ? ' until it comes back' : ' for good'}. Other students who weren't there when it fell still have to beat their own.</div>` : `<div class="bosshp"><i style="width:${S.boss[sel] / P.max * 100}%"></i></div><div class="cap">${S.boss[sel]} / ${P.max} health · hits back for about ${P.power}</div>`;
   h += `<p>${D.text}</p>`;
   if (D.chest) { const C = chestKind(sel); h += `<div class="loot">${ui('chest')} <b>Might hold:</b> ${C.coins[0]}–${C.coins[1]} coins and a ${C.odds}. Walking onto it opens it straight away (no extra move).${chestAt(sel).t === 'wood' ? ' Not every wooden chest is what it seems…' : ''}${chestAt(sel).m && FX().mimic ? ` <b>${ui('eye')} You can see its teeth: it's a mimic.</b> It won't get a bite in, though.` : ''}</div>`
     + (layerOf(sel) && !S.under && layerOf(S.at) === 0 ? `<div class="cap">It's in the Underworld: you'll need to dig through the Abandoned Mine first.</div>` : ''); }
@@ -783,7 +794,7 @@ function renderPanel() {
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && S.boss[sel] > 0) {
     const str = fightStr(P.science), solo = Math.ceil(S.boss[sel] / str), team = Math.ceil(S.boss[sel] / ((str + 3 * 16) * 1.3));   // attacks: you alone / you + 3 others (rally +30%)
     const campers = Object.entries(BL.states || {}).filter(([u, st]) => u !== BL.uid && st && st.camp && st.camp.k === sel && st.at === sel && BL.world && st.camp.day === BL.world.day).map(([u]) => (BL.pubs[u] || {}).name || 'Someone');
-    h += `<div class="loot">${ui('camp')} <b>Boss fights happen at midnight.</b> Step here to make camp: every move you spend here is one attack tonight, alongside everyone else camped here (${ui('horn', 14)} +10% damage for each of them). Alone about ${solo} attack${solo > 1 ? 's' : ''} to beat it · with 3 others about ${team} each. It hits each camper back for about ${P.power} a round.</div>`
+    h += `<div class="loot">${ui('camp')} <b>Boss fights happen at midnight.</b> Step here to make camp: every move you spend here is one attack tonight, alongside everyone else camped here (${ui('horn', 14)} +10% damage for each of them). Alone about ${solo} attack${solo > 1 ? 's' : ''} to beat it · with 3 others about ${team} each. It hits each camper back for about ${P.power} a round. <b>Only the players standing here when it falls get the kill</b>; if it falls without you, it's back at full health in your world the next day.</div>`
       + (S.camp && S.camp.k === sel ? `<div class="loot" style="background:#fef9c3;padding:4px 8px;border:2px solid #111">${ui('camp')} <b>You're camped here with ${S.camp.n} attack${S.camp.n > 1 ? 's' : ''} ready for midnight.</b> Walking away breaks camp and gives those moves back.</div>` : '')
       + (campers.length ? `<div class="loot">Also camped here tonight: <b>${campers.map(esc).join(', ')}</b></div>` : '');
   }
@@ -815,8 +826,8 @@ function renderPanel() {
     h += `<div class="act"><button class="btn gold" id="goBtn">${what} (${far ? `${left} of ${path.length} moves` : `${path.length} move${path.length > 1 ? 's' : ''}`})</button></div>`
       + (far ? `<div class="cap" style="margin-top:4px">It's ${path.length} squares away: you'll get part of the way now and can carry on tomorrow.</div>` : '');
   } else if (D.water) h += `<div class="no">${T_AT(...unkey(sel)) === '#' ? 'Solid rock — go round.' : T_AT(...unkey(sel)) === 'L' ? 'Lava — go round.' : layerOf(sel) ? 'Too deep and too cold — go round.' : 'Water — find a bridge.'}</div>`;
-  else if (P && P.type === 'cage' && S.chapter < 2) h += `<div class="no">${ui('key')} ${ADV.keys()}/3 key pieces. The cage opens for everyone the night the third boss falls.</div>`;
-  else if (P && (P.ch || 1) > S.chapter) h += `<div class="no">Asleep until the Professor is free (chapter ${P.ch}).</div>`;
+  else if (P && P.type === 'cage' && S.chapter < 2) h += `<div class="no">${ui('key')} ${ADV.keys()}/3 key pieces. The cage opens for you the night you hold all three.</div>`;
+  else if (P && (P.ch || 1) > S.chapter) h += `<div class="no">Asleep until you free the Professor (chapter ${P.ch}).</div>`;
   else if (P && (P.type === 'locked' || P.type === 'worldboss')) h += `<div class="no">${ui('lock')} Can't go here yet.</div>`;
   else if (S.moves <= 0) h += `<div class="no">No moves left today. You get 2 more at midnight, and +1 for your first mission or flashcards of the day.</div>`;
   else if (sel !== last) h += `<div class="cap" style="margin-top:8px">No way there yet through the squares you've uncovered. Explore closer first.</div>`;
@@ -863,7 +874,7 @@ function renderPerson(who) {
     <div class="tn">${esc(me ? ADV.nick() : p.nick)}</div><img class="px fig" src="${fig}" alt="">
     ${me ? `<div class="loot" style="display:flex;flex-wrap:wrap;gap:6px 12px;font-weight:700"><span style="color:var(--str)">${ui('sword')} ${mySt.str} Strength</span><span style="color:var(--hp)">${ui('heart')} ${S.health}/${mySt.hp} Health</span><span style="color:var(--mag)">${ui('spark')} ${mySt.mag} Magic</span><span>${ui('coin')} ${S.coins}</span></div>` : ''}
     <p>${me ? 'You are' : 'Currently'} at <b>${where}</b>.${me ? '' : (() => { const c = (BL.states[p.uid] || {}).camp; return c && BL.world && c.day === BL.world.day && PLACES[c.k] ? ` ${ui('camp')} Camped at ${PLACES[c.k].name} with ${c.n} attack${c.n > 1 ? 's' : ''} for midnight.` : ''; })()}</p>
-    ${!me && P && P.type === 'boss' && (P.ch || 1) <= S.chapter ? `<p class="cap">Camp here too and you'll fight alongside them at midnight (rally: +10% damage each).</p>` : ''}
+    ${!me && P && P.type === 'boss' && (P.ch || 1) <= S.chapter && S.boss[at] > 0 ? `<p class="cap">Camp here too and you'll fight alongside them at midnight (rally: +10% damage each).</p>` : ''}
     ${!me && shared && at === S.at && !ADV.can('help') ? `<p class="cap">${ui('lock')} Helping other players opens at level ${ADV.unlockLv('help')}.</p>` : ''}
     ${!me && shared && at === S.at && ADV.can('help') ? `<div class="loot"><b>You're on the same square.</b> Help them out:</div><div class="act" style="display:flex;flex-wrap:wrap;gap:6px">
       <button class="btn ${S.mana >= costOf(3) ? 'green' : 'alt'}" data-aid="heal" ${S.mana >= costOf(3) ? '' : 'disabled'}>${ui('patch')} Patch them up (${costOf(3)} mana, +${patchHeal()} Health)</button>
@@ -1260,7 +1271,8 @@ function fromShared() {
   const w = BL.world, st = BL.me(), pub = BL.pubs[BL.uid] || {};
   syncedWorldDay = w.day;
   S.joinedMap = true;
-  S.chapter = w.chapter; S.boss = BL.bossNow(w); S.chests = Object.assign({}, w.chests || {});
+  S.chapter = BL.chapterOf(st); S.boss = BL.bossView(w, st); S.chests = Object.assign({}, w.chests || {});
+  if (S.chapter < 2 && S.rescueSeen) S.rescueSeen = false;   // rolled back to Chapter 1: show the rescue again when they really free him
   S.day = BL.dayNum(w.day); S.dayNo = S.day - BL.dayNum(w.started || w.day) + 1;
   Object.assign(S, { at: st.at || BL.HOME, health: st.health, mana: st.mana || 0, moves: BL.movesOf(st), bonus: st.bonus || 0, visited: st.visited || [BL.HOME], lifted: st.lifted || [],
     shield: !!st.shield, aura: !!st.aura, fizz: !!st.fizz, calm: !!st.calm, dens: st.dens || {}, delve: st.delve || {}, depth: st.depth || {}, under: !!st.under, brews: st.brews || {}, report: st.report || null, reportDay: st.reportDay || null, big: !!st.big,
@@ -1293,7 +1305,7 @@ async function syncWorld() {
       if (QE.reloadRemote) await QE.reloadRemote().catch(() => {});
       fromShared();
     } else {
-      S.chapter = BL.world.chapter; S.boss = BL.bossNow(BL.world); S.chests = Object.assign({}, BL.world.chests || {});
+      S.chapter = BL.chapterOf(my); S.boss = BL.bossView(BL.world, my); S.chests = Object.assign({}, BL.world.chests || {});
       buildPeople();
       if (my) {
         /* Reconcile remote teammate aid() heals / gifted brews / teacher bonus moves into local state */

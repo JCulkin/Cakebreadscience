@@ -131,6 +131,32 @@ function chestCard(w) {
     <p style="margin-top:10px">Drop a chest now: <select id="chKind" style="font:inherit;padding:4px"><option value="">Random (wooden, silver or golden)</option><option value="wood">Wooden</option><option value="silver">Silver</option><option value="gold">Golden</option><option value="cursed">Cursed (in the Underworld)</option></select> <button class="btn sm" id="chDrop">✨ Drop it</button></p>
     ${finds.length ? `<h3>Recently opened</h3><ul style="margin-left:18px">${finds.map(f => `<li>${esc(f.n || '?')} · ${esc((BL.CHESTS[f.t] || {}).name || f.t)}${f.it ? ' · ' + esc(f.it) : ''} <span class="small muted">${esc(f.day || '')}</span></li>`).join('')}</ul>` : ''}</div>`;
 }
+/* personal progression (12 Dec 2026): every student has their own chapter and fallen bosses (state.beat, state.chapter).
+   The teacher can see and correct each one here, e.g. give back a boss kill a student really was there for. */
+function progressCard(players, bosses) {
+  const short = n => esc(String(n || '?').replace(/^The /, '').split(' ').slice(0, 2).join(' '));
+  return `<div class="card"><h2>Each student's progress</h2>
+    <p class="small muted">Everyone moves through the chapters in their own world. A boss only falls for the students standing on it when it goes down. When this went in (12 Dec), only students who already held all three key pieces kept their bosses; everyone else went back to Chapter 1. Tick a boss to give a student the kill (it then shows as fallen for them); untick to bring it back for them. The chapter follows the bosses: 3 key bosses = Chapter 2, plus the 3 Chapter 2 bosses = Chapter 3.</p>
+    <div class="wrapx"><table><thead><tr><th>Student</th><th class="n">Chapter</th>${bosses.map(([, P]) => `<th class="n" title="${esc(P.name)}" style="font-size:11px">${short(P.name)}</th>`).join('')}<th></th></tr></thead><tbody>
+    ${players.map(({ u, st, p, s }) => `<tr data-prog="${u}"><td><b>${esc(p.name || '?')}</b><div class="small muted">${esc(s ? s.name : u)}</div></td><td class="n"><b>${BL.chapterOf(st)}</b></td>
+      ${bosses.map(([k]) => `<td class="n"><input type="checkbox" data-pk="${k}" ${BL.hasBeat(st, k) ? 'checked' : ''}></td>`).join('')}
+      <td style="white-space:nowrap"><button class="btn alt sm" data-psave="${u}">Save</button> <button class="btn alt sm" data-preset="${u}" title="Clear every boss kill: back to Chapter 1">Chapter 1</button></td></tr>`).join('') || `<tr><td colspan="${bosses.length + 3}" class="muted">No players yet.</td></tr>`}</tbody></table></div></div>`;
+}
+function progressWire(el, fail) {
+  const save = async (u, ticked) => {
+    const cur = BL.states[u] || {}, today = BL.dayNum(BL.TODAY), old = BL.beatOf(cur), beat = { _v: 1 };
+    ticked.forEach(k => { beat[k] = old[k] != null && BL.hasBeat(cur, k) ? old[k] : today; });
+    const ch = BL.chapterOf({ beat, chapter: 1 });
+    await RT.ref('bland/state/' + u).update({ beat, chapter: ch, camp: null, rev: (cur.rev || 0) + 1 });
+    await BL.load(); return ch;
+  };
+  el.querySelectorAll('[data-psave]').forEach(b => b.onclick = async () => { const u = b.dataset.psave, row = el.querySelector(`[data-prog="${u}"]`);
+    const ticked = [...row.querySelectorAll('[data-pk]')].filter(x => x.checked).map(x => x.dataset.pk);
+    try { const ch = await save(u, ticked); drawBland(`${esc((BL.pubs[u] || {}).name || 'Student')}: saved, now in chapter ${ch}.`); } catch (e) { fail(e); } });
+  el.querySelectorAll('[data-preset]').forEach(b => b.onclick = async () => { const u = b.dataset.preset;
+    if (!confirm('Send this student back to Chapter 1? Every boss comes back for them (coins and items they already have stay).')) return;
+    try { await save(u, []); drawBland(`${esc((BL.pubs[u] || {}).name || 'Student')} is back in chapter 1.`); } catch (e) { fail(e); } });
+}
 function drawBland(msg) {
   const el = $('p-bland'), w = BL.world;
   if (!w) { el.innerHTML = '<div class="card"><h2>Breadventure Land</h2><p class="muted">Nobody has opened it yet. The world is created the first time a signed-in student opens the map.</p></div>'; return; }
@@ -138,21 +164,21 @@ function drawBland(msg) {
   const players = Object.entries(BL.states).filter(([, st]) => st && st.at).map(([u, st]) => ({ u, st, p: BL.pubs[u] || {}, s: D && D.students.find(x => x.uid === u) }));
   const bosses = Object.entries(BL.PLACES).filter(([, P]) => P.type === 'boss');
   el.innerHTML = `${msg ? `<div class="msg ok" style="margin-bottom:10px">${msg}</div>` : ''}
-    <div class="kpis"><div class="kpi"><div class="big">${w.chapter}</div><small>chapter · ${BL.keysOf(w)}/3 key pieces</small></div>
+    <div class="kpis"><div class="kpi"><div class="big">${[1, 2, 3].map(c => players.filter(x => BL.chapterOf(x.st) === c).length).join(' · ')}</div><small>players in chapter 1 · 2 · 3 (everyone has their own world)</small></div>
       <div class="kpi"><div class="big">${BL.dayNum(w.day) - BL.dayNum(w.started || w.day) + 1}</div><small>day · last night run ${esc(w.day)}</small></div>
       <div class="kpi"><div class="big">${players.length}</div><small>players · ${players.filter(x => x.st.camp && x.st.camp.day === w.day).length} camped at a boss for tonight</small></div>
       <div class="kpi"><div class="big" style="${due ? 'color:var(--bad)' : ''}">${due ? 'Due' : 'Done'}</div><small>tonight's night ${due ? 'runs when the next player opens the map' : 'has run'}</small></div></div>
     <div class="cols">
-      <div class="card"><h2>Bosses</h2><table><thead><tr><th>Boss</th><th class="n">Health</th><th class="n">Fought by</th><th>Set health</th></tr></thead><tbody>
-        ${bosses.map(([k, P]) => `<tr><td><b>${esc(P.name)}</b><div class="small muted">${P.starter ? 'Starter · comes back after 2 days' : P.deep ? 'Underworld' : P.ch === 2 ? 'Chapter 2' : 'Chapter 1 · key piece'}${P.tier && !P.starter ? ' · ' + P.tier : ''}</div></td><td class="n">${BL.bossNow(w)[k]} / ${P.max}</td><td class="n">${Object.keys((w.hit || {})[k] || {}).length}</td>
+      <div class="card"><h2>Bosses</h2><p class="small muted">Health is the shared fight in progress. When a boss falls, only the students standing on it get the kill; it is then back at full health for everyone else.</p><table><thead><tr><th>Boss</th><th class="n">Health</th><th class="n">Beaten by</th><th>Set health</th></tr></thead><tbody>
+        ${bosses.map(([k, P]) => `<tr><td><b>${esc(P.name)}</b><div class="small muted">${P.starter ? 'Starter · comes back after 2 days' : P.deep ? 'Underworld' : P.ch === 2 ? 'Chapter 2' : 'Chapter 1 · key piece'}${P.tier && !P.starter ? ' · ' + P.tier : ''}</div></td><td class="n">${BL.bossNow(w)[k]} / ${P.max}</td><td class="n">${players.filter(x => BL.hasBeat(x.st, k)).length}</td>
           <td><input type="number" min="0" max="${P.max}" value="${BL.bossNow(w)[k]}" data-bhp="${k}" style="width:80px;font:inherit;padding:3px 6px;border:2px solid var(--ink)"> <button class="btn alt sm" data-bset="${k}">Save</button></td></tr>`).join('')}</tbody></table></div>
       <div class="card"><h2>World</h2>
-        <p>Chapter: <select id="blCh" style="font:inherit;padding:4px"><option value="1" ${w.chapter < 2 ? 'selected' : ''}>1 · Free the Professor</option><option value="2" ${w.chapter >= 2 ? 'selected' : ''}>2 · The monsters wake</option></select> <button class="btn alt sm" id="blChSave">Save</button></p>
         <p style="margin-top:10px"><button class="btn sm" id="blRun" ${due ? '' : 'disabled'}>🌙 Run tonight's night now</button> <span class="small muted">${due ? 'Runs tonight\'s boss fights and gives everyone their new moves, as if a student had opened the map.' : 'Already run today. It runs again after midnight.'}</span></p>
         ${(w.log || []).length ? `<h3>What's happened</h3><ul style="margin-left:18px">${w.log.slice(-8).map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
         <h3>Danger</h3><button class="btn warn sm" id="blReset">Reset the whole world</button> <span class="small muted">Bosses back to full, chapter 1, every player back to the Cakelab with 6 moves.</span></div>
     </div>
     ${grantCard()}
+    ${progressCard(players, bosses)}
     ${chestCard(w)}
     <div class="card"><h2>Players</h2><div class="wrapx"><table><thead><tr><th>Player</th><th>Where</th><th class="n">Health</th><th class="n">Moves</th><th>Camped for tonight</th><th>Waiting to collect</th><th></th></tr></thead><tbody>
       ${players.map(({ u, st, p, s }) => { const camp = st.camp && st.camp.day === w.day && BL.PLACES[st.camp.k];
@@ -163,7 +189,7 @@ function drawBland(msg) {
   const fail = e => { $('blMsg').className = 'msg err'; $('blMsg').textContent = 'Not saved: ' + (e.code || e.message) + '. Check the bland block in the Realtime Database rules.'; };
   el.querySelectorAll('[data-bset]').forEach(b => b.onclick = async () => { const k = b.dataset.bset, v = Math.max(0, Math.min(BL.PLACES[k].max, +el.querySelector(`[data-bhp="${k}"]`).value || 0));
     try { await RT.ref('bland/world/boss/' + k).set(v); await BL.load(); drawBland(`${BL.PLACES[k].name}: health set to ${v}.`); } catch (e) { fail(e); } });
-  $('blChSave').onclick = async () => { try { await RT.ref('bland/world/chapter').set(+$('blCh').value); await BL.load(); drawBland('Chapter saved.'); } catch (e) { fail(e); } };
+  progressWire(el, fail);
   $('blRun').onclick = async () => { try { const r = await BL.runNightIfDue(false); await BL.load(); drawBland(r ? `Night run for ${Object.keys(r.states).length} players.` : 'Someone else ran it just now.'); } catch (e) { fail(e); } };
   $('blReset').onclick = async () => { if (!confirm('Reset Breadventure Land for everyone? Bosses, chapter, positions, fog and banked moves all start again. Coins and items already collected stay.')) return;
     try { const upd = { world: BL.newWorld() }; Object.entries(BL.states).forEach(([u, st]) => { upd['state/' + u] = Object.assign(BL.newState((BL.pubs[u] || {}).hp || 15), { pending: st.pending || null, rev: ((st && st.rev) || 0) + 1 }); });

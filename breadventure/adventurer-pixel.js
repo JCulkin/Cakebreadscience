@@ -550,6 +550,13 @@ const PIXEL = (() => {
       a.d('#facc15', [14, 1], [16, 1], [19, 0], [20, 0], [23, 1], [25, 1], [19, -1], [20, -1]).d('#fef08a', [19, -2], [15, 3], [20, 3], [24, 3]);
       a.d('#f97316', [14, 4], [17, 4], [20, 4], [22, 4], [25, 4]).d('#52525b', [13, 3], [18, 3], [26, 3]);
     }),
+    /* the Crude Kraken's drop (12 Dec 2026): a glossy oilskin banded with the fractions, light at the collar, tarry at the hem */
+    krakenoil: layer(a => {
+      a.r(15, 19, 10, 10, '#1e1b4b').r(11, 20, 3, 7, '#1e1b4b').r(26, 20, 3, 7, '#1e1b4b').f('#1e1b4b', [14, 19], [25, 19], [15, 29], [17, 29], [22, 29], [24, 29]);
+      const band = (y, c) => { for (let x = 15; x <= 24; x++) a.d(c, [x, y]); };
+      band(20, '#e0f2fe'); band(22, '#facc15'); band(24, '#f97316'); band(26, '#7c2d12'); band(28, '#0c0a09');
+      a.d('#a78bfa', [12, 21], [27, 21], [12, 24], [27, 24], [16, 21], [21, 23]).d('#22d3ee', [18, 21], [23, 25]).d('#f5f3ff', [19, 19], [20, 19]);
+    }),
   };
 
   function canvasFor(layers) {

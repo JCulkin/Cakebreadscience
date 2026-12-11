@@ -154,7 +154,7 @@ function build() {
     const places = Object.entries(BL.PLACES).filter(([k, p]) => p.type !== 'locked' && inArea(k));
     const bosses = Object.entries(BL.PLACES).filter(([, p]) => p.type === 'boss'), dens = Object.entries(BL.PLACES).filter(([, p]) => p.type === 'monster');
     const dungeons = Object.entries(BL.PLACES).filter(([, p]) => p.type === 'dungeon'), hit = w.hit || {}, boss = BL.bossNow(w);
-    const fought = bosses.filter(([k]) => (hit[k] || {})[uid] || (me.bFought || {})[k]), beat = bosses.filter(([k]) => ((hit[k] || {})[uid] && boss[k] === 0) || (me.bBeat || {})[k]);
+    const fought = bosses.filter(([k]) => (hit[k] || {})[uid] || (me.bFought || {})[k]), beat = bosses.filter(([k]) => BL.beatOf(me)[k] != null);
     H('land', 'Exploring');
     R('land', 'Squares stepped on', walked.size, me.under ? walkAll.length : walkSurf.length, me.under ? '' : 'Something else opens up once you dig through the mine');
     R('land', 'Squares uncovered from the fog', all.filter(k => seen.has(k)).length, me.under ? all.length : surf.length, '', true);
@@ -164,7 +164,7 @@ function build() {
     tallies(R, T, 'Exploring');
     H('land', 'Fighting');
     R('land', 'Bosses fought', fought.length, bosses.length);
-    R('land', 'Bosses beaten (you were in the fight)', beat.length, bosses.length);
+    R('land', 'Bosses beaten (you were there when it fell)', beat.length, bosses.length);
     tallies(R, T, 'Fighting');
     R('land', 'Kinds of small monster beaten', dens.filter(([k]) => SEEN['m:' + k]).length, dens.length);
     H('land', 'Dungeons and treasure');

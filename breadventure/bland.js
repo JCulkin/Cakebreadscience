@@ -1,11 +1,14 @@
-/* Breadventure Land: the shared world (10 Nov 2026). One world for every player on the site (user, 9 Nov: "No separate classes.
-   All players same world"). No server: the first signed-in visit after midnight claims a lock and runs the night for everyone.
+/* Breadventure Land: the shared world (10 Nov 2026). One map for every player on the site (user, 9 Nov: "No separate classes.
+   All players same world"), but since 12 Dec 2026 each player has their OWN progress through it: their own chapter and their
+   own fallen bosses (state.beat / state.chapter, see "personal progression" below). Chests, the day, events and other players'
+   positions are still shared. No server: the first signed-in visit after midnight claims a lock and runs the night for everyone.
    Used by adventurer-map.html (play) and /admin/ (controls). Needs firebase (database compat) and, for names/looks, nothing else.
 
    Realtime Database bland/
-     world  = { started, day (date of the last night run, YYYY-MM-DD), chapter, boss: { '2,2': hp, … }, hit: { '2,2': { uid: true } },
-                log: [summary lines of the last night], lock: { day, by, at } }
+     world  = { started, day (date of the last night run, YYYY-MM-DD), boss: { '2,2': hp of the shared fight in progress, … },
+                hit: { '2,2': { uid: true } }, log: [summary lines of the last night], lock: { day, by, at }, phase: 1 }
      state/{uid} = { at, health, mana, moves, visited[], lifted[], shield, dens: { k: { hp } | { back: dayNum } }, brews: {},
+                     beat: { _v: 1, k: dayNum it fell for you }, chapter,
                      report: [html lines], reportDay, pending: { coins, items[] }, joined }      (written by the night run and by the player)
      pub/{uid}   = { name, look, eq, lvl, str, hp, mag, plan: { day: world.day, steps: ['7,3', …] }, t }   (written only by the player)
    A plan counts for the night after world.day it was made on, so old plans are ignored without anyone clearing them.
@@ -34,16 +37,18 @@ const ROWS_TXT = [
   '####################',
   '####################',
   '####################',
-  /* rows 17–25: the Underworld (17 Nov 2026). Same grid, so moves, fog, fights and the night all work as on top.
-     # rock, L lava, u the Sunless Lake (none can be crossed) · c Hollow Road, g Glowshroom Grove, x Crystal Gallery, a Ember Flats, k Fossil Beds */
-  '###gg#####xxxx######',
-  '##gggcc##cxxxxc#aa##',
+  /* rows 17–25: the Underworld (17 Nov 2026; rebuilt 12 Dec 2026). Same grid, so moves, fog, fights and the night all work as on top.
+     # rock, L lava, u the Sunless Lake (none can be crossed) · c Hollow Road, g Glowshroom Grove, x Crystal Gallery, a Ember Flats, k Fossil Beds,
+     i Dripstone Hollow, h the Sunless Shore, p the Old Pipeworks (the First Lab's geothermal main), v the Magma Vents.
+     12 Dec rebuild rule: walkable squares only ever change to other walkable squares, so nobody standing down here gets stuck in rock. */
+  '###gg#iii#xxxx######',
+  '##gggcciicxxxxc#aa##',
   '#ggguucccccxxcccaaa#',
   '#gguuucc#cc##ccLLaa#',
-  '##gcuccc##kkkccLLaaa',
-  '###ccc#ckkkkk#ccLaa#',
-  '####cccckkkk##cccaa#',
-  '#####c##kkk####ca###',
+  '##ghuhcc##kkkccLLaaa',
+  '##hhhh#ckkkkkpccLaav',
+  '####cccckkkkppcccavv',
+  '#####c##kkk#pppcavv#',
   '####################',
 ];
 const SURF_ROWS = 13, UNDER0 = 17, MINE = '12,4', LIFT = '9,19';   // the lift joins the two layers: ride it from the mine once you've dug through
@@ -70,6 +75,10 @@ const LAND = {
   x: { col: '#5b6aa8', name: 'The Crystal Gallery', decor: [['gem', 2], ['rock', .3]] },
   a: { col: '#7a4a3a', name: 'The Ember Flats', decor: [['ember', 1.5], ['rock', .5]] },
   k: { col: '#8a7f6a', name: 'The Fossil Beds', decor: [['bone', 1.6], ['rock', .5]] },
+  i: { col: '#4b5563', name: 'Dripstone Hollow', decor: [['spire', 2.4], ['rock', .4]] },
+  h: { col: '#2f3a4a', name: 'The Sunless Shore', decor: [['rock', .9], ['bone', .3]] },
+  p: { col: '#6b5a48', name: 'The Old Pipeworks', decor: [['pipe', 1.6], ['cog', .6]] },
+  v: { col: '#5b2c22', name: 'The Magma Vents', decor: [['ember', 1.4], ['rock', .4]] },
 };
 const WATER_NAME = { '~': ['The Revision Sea', 'Endless. Salty. You cannot swim in a lab coat.'], o: ['Lost Property Lake', 'Full of single gloves and PE kits. Too deep to wade.'], '=': ['The River Tangent', 'Flows off in a direction nobody expected. Cross at a bridge.'],
   '#': ['Solid rock', 'No way through. It has been here for 300 million years and is not moving for you.'], L: ['The Lava Lake', 'Molten rock. Hot enough to melt your shoes, your sword and your plans.'], u: ['The Sunless Lake', 'Black, still and very cold. Something ripples. Best not.'] };
@@ -114,6 +123,15 @@ const PLACES = {
     text: 'A boulder with a furnace for a mouth, sitting by the Lava Lake at the hot end of the Ember Flats. It has been warming the Underworld for a very long time and has opinions about heat.', item: 'magmacrown', brew: 'fizz', loot: ['Crown of Convection (Mythic)', '+100 coins each', 'a Fizzy Courage each'] },
   '9,23': { type: 'dungeon', science: 'b', name: 'The Bone Library', icon: 'bonelib', subs: ['B3a', 'B3b', 'B4b', 'B5b'], rooms: ['the fossil stacks', 'the family-tree room', 'the extinct wing'], text: 'Every shelf is a rock layer. Three floors of questions on reproduction, inheritance and energy in ecosystems.' },
   '11,17': { type: 'dungeon', science: 'c', name: 'The Crystal Vault', icon: 'crystalvault', subs: ['C1c', 'C1d', 'C1f', 'C1g'], rooms: ['the ionic hall', 'the covalent corridor', 'the giant lattice'], text: 'Everything in here has a very regular structure. Three floors of questions on atoms, the Periodic Table and bonding.' },
+  /* the Underworld rebuild (12 Dec 2026): a second boss, three landmarks and the three sealed blast doors from the lore */
+  '4,22': { type: 'boss', ch: 1, deep: true, coins: 100, science: 'c', name: 'The Crude Kraken', icon: 'kraken', max: 1300, power: 8, tier: 'Very tough',
+    text: 'Something huge and oily lives in the Sunless Lake and hauls itself up onto the black sand whenever anyone walks the shore. It is coated in crude oil and very proud of being "one pure substance".', item: 'krakenoil', brew: 'aura', loot: ['Oilskin of Fractions (Mythic)', '+100 coins each', 'a Bottled Aura each'] },
+  '13,18': { type: 'sight', name: 'The Crystal Arch', icon: 'crystalarch', text: 'Two pillars of giant crystals that grew towards each other for a hundred thousand years and finally met in the middle. Crystals grow from a solution as the particles pack into a regular, repeating pattern: slow cooling, big crystals.' },
+  '10,24': { type: 'sight', name: 'The Great Fossil', icon: 'fossilskel', text: 'The skeleton of something enormous, set into the rock. Its bones were slowly replaced by minerals, so what you are looking at is really stone in the shape of an animal that lived long before anyone wrote anything down.' },
+  '13,23': { type: 'sight', name: 'The First-Lab Vent Pipe', icon: 'ventpipe', text: 'A huge brass pipe, warm to the touch, stamped <i>FIRST LAB · GEOTHERMAL MAIN · DO NOT BLOCK</i>. It runs north under the Great Inland Lake towards something nobody on the island remembers. It is rattling. It is very definitely blocked.' },
+  '0,19': { type: 'locked', name: 'The West Blast Door', icon: 'blastdoor', text: 'A round steel door in the cave wall, painted with a faded arrow and the words <i>SEED VAULT</i>. It is sealed from the other side. It leads somewhere new — a later chapter.' },
+  '14,17': { type: 'locked', name: 'The Gallery Blast Door', icon: 'blastdoor', text: 'A steel door set into the Crystal Gallery wall. Blue crystals have grown over its bolts, and a smell of copper sulphate leaks round the edges. It leads somewhere new — a later chapter.' },
+  '12,25': { type: 'locked', name: 'The Deep Vault Door', icon: 'blastdoor', text: 'The biggest door down here, at the very bottom of the Old Pipeworks. A small plate reads <i>FIRST LAB · AUTHORISED PERSONNEL ONLY</i>. Something behind it hums. It leads somewhere new — a much later chapter.' },
 };
 /* small monsters you can beat on your own in a night or two (respawn 2 days after they're beaten) */
 const DENS = {
@@ -131,10 +149,15 @@ const DENS = {
   '6,21': ['Lodestone Lurker', 'magnet', '#ef4444', 'p', 68, 5, 'Only attracts iron, steel, nickel and cobalt. Takes that personally.'],
   '10,22': ['Fossil Fidget', 'worm', '#d6d3d1', 'b', 70, 5, 'Extinct for 300 million years and still fidgeting.'],
   '17,19': ['Convection Wisp', 'flame', '#fb923c', 'p', 75, 6, 'Hot, less dense and rising. Will not stop telling you about it.'],
+  /* 12 Dec rebuild: one for each new part of the Underworld */
+  '7,17': ['Drip Bat', 'bat', '#94a3b8', 'p', 62, 5, 'Hangs off the stalactites. It does not see in the dark: it shrieks and listens for the echo coming back.'],
+  '2,22': ['Oil-Slick Eel', 'worm', '#4c1d95', 'c', 70, 5, 'Slithers out of the Sunless Lake dripping crude oil, which is a mixture of hydrocarbons, not one substance. Sticky either way.'],
+  '18,24': ['Steam Vent Imp', 'flame', '#e2e8f0', 'p', 72, 6, 'Calls itself a cloud of steam. Real steam is invisible: the white puff is tiny water droplets that have already condensed.'],
 };
 Object.entries(DENS).forEach(([k, [name, shape, col, sci, max, power, text]]) => { PLACES[k] = { type: 'monster', name, icon: shape, col, science: sci, max, power, text }; });
 const WILD = { F: 'a Grumpy Woodlouse', f: 'a Pollen Sprite', P: 'a Lost Proton', M: 'a Falling Rock', S: 'a Frostbite Imp', m: 'a Bog Bubble', d: 'a Dust Devil', b: 'a Stray Bacterium', j: 'a Loose Bolt', r: 'a Two-Headed Pigeon', T: 'a Runaway Shopping Trolley', s: 'a Crabby Crab',
-  c: 'a Dripping Stalactite', g: 'a Spore Puff', x: 'a Sharp Reflection', a: 'a Spitting Ember', k: 'a Restless Trilobite' };
+  c: 'a Dripping Stalactite', g: 'a Spore Puff', x: 'a Sharp Reflection', a: 'a Spitting Ember', k: 'a Restless Trilobite',
+  i: 'a Cave Cricket', h: 'a Blind Cave Crab', p: 'a Hissing Steam Leak', v: 'a Scalding Spurt' };
 const HEAL = { mission: 2, card: 1, rest: 5 };   // Health per correct mission answer, per due flashcard, per night resting in the Cakelab
 /* the crumb trail from the Cakelab to the dragon's lair (shows through the fog) */
 const CRUMBS = ['7,3', '7,2'];
@@ -171,6 +194,42 @@ const hash = (c, r, s = 0) => { let h = (c * 374761393 + r * 668265263 + s * 224
 const CH1 = ['2,2', '11,2', '4,7'];
 const HOME = '7,4', SIGHT = 2, MOVE_BANK = 4, FIRST_MOVES = 6, DAILY_MOVES = 2;
 const keysOf = w => CH1.filter(k => (w.boss || {})[k] === 0).length;
+/* ===================== personal progression (12 Dec 2026) =====================
+   User: "make the game not shared so different students can see different chapters and different boss and gate states".
+   Every player has their own chapter and their own fallen bosses: state.beat = { _v: 1, 'c,r': dayNum it fell for them }.
+   A boss's health is still shared by whoever is fighting it (so groups matter), but ONLY the players standing on its square
+   when it falls get the kill. For them it stays a fallen body for good (the starter comes back after its respawn days);
+   for everyone else it is back at full health the next day.
+   Old saves (no beat map yet): only players who already held all three key pieces keep their bosses; everyone else
+   starts Chapter 1 again (user, 12 Dec: "i do want to rollback most students to chapter 1"). The teacher can adjust
+   any student in the admin console. */
+const CH2 = ['3,10', '16,4', '17,6'], MAX_CHAPTER = 3;
+function beatOf(st) {
+  if (st && st.beat && st.beat._v) return st.beat;
+  const old = (st && st.bBeat) || {}, b = { _v: 1 };
+  if (CH1.every(k => old[k])) Object.keys(old).forEach(k => { const P = PLACES[k]; if (old[k] && P && P.type === 'boss' && !P.respawn) b[k] = 1; });
+  return b;
+}
+const hasBeat = (st, k, today) => {
+  if (k === '_v') return false;
+  const d = beatOf(st)[k], P = PLACES[k];
+  if (d == null || !P) return false;
+  return !P.respawn || dayNum(today || todayNow()) < d + P.respawn;
+};
+const keysFor = (st, today) => CH1.filter(k => hasBeat(st, k, today)).length;
+function chapterOf(st, today) {
+  let ch = Math.max(1, Math.min(MAX_CHAPTER, Math.round(+((st && st.chapter) || 1)) || 1));
+  if (CH1.every(k => hasBeat(st, k, today))) ch = Math.max(ch, 2);
+  if (ch >= 2 && CH2.every(k => hasBeat(st, k, today))) ch = Math.max(ch, 3);
+  return ch;
+}
+/* what one player sees: their fallen bosses at 0, every other boss at the shared fight's health (full if nobody is on it) */
+function bossView(w, st, today) {
+  const b = bossNow(w), out = {};
+  Object.keys(BOSS_MAX).forEach(k => { out[k] = hasBeat(st, k, today) ? 0 : (b[k] > 0 ? b[k] : BOSS_MAX[k]); });
+  return out;
+}
+const viewOf = (w, st, today) => ({ chapter: chapterOf(st, today), boss: bossView(w, st, today) });
 const sealedIn = (w, P) => P && (['locked', 'worldboss'].includes(P.type) || (P.type === 'cage' && w.chapter < 2 && keysOf(w) < 3) || (P.ch || 1) > w.chapter);
 const walkableIn = (w, c, r) => inMap(c, r) && !isWater(c, r) && !sealedIn(w, PLACES[key(c, r)]);
 const visibleOf = (st, sight = SIGHT) => { const v = new Set(), seen = (st.visited || [HOME]).map(unkey), lifted = (st.lifted || []).map(unkey);
@@ -211,7 +270,7 @@ const newWorld = () => { const t = todayNow(); return { started: t, day: t, dayN
 /* bonus = extra moves given by the teacher (admin console): no cap, kept until used, spent after the normal moves */
 const movesOf = st => ((st && st.moves) || 0) + ((st && st.bonus) || 0);
 const newState = hp => { const t = todayNow(); return ({ at: HOME, health: hp, mana: 0, moves: FIRST_MOVES, visited: [HOME], lifted: [], shield: false, dens: {}, brews: {},
-  report: null, reportDay: null, pending: null, joined: t, rev: 1 }); };
+  beat: { _v: 1 }, chapter: 1, report: null, reportDay: null, pending: null, joined: t, rev: 1 }); };
 
 /* ---------- boss stories (16 Nov): a few lines each, used in the morning report and the map panel.
    meet = the first time you fight it, taunt = when it is hit, low = when it drops under a third, fall = its defeat.
@@ -238,6 +297,9 @@ const BOSS_STORY = {
   '18,21': { meet: 'The boulder opens one glowing eye. “HEAT RISES,” Magmaw rumbles. “EVERYONE KNOWS THAT.” (Not quite: hot <i>fluids</i> rise, because they are less dense. Heat itself goes from hot to cold, in any direction.)',
     taunt: ['“I AM A VERY GOOD CONDUCTOR.” (It is rock. It is not.)', '“COLD IS COMING IN!” (Cold does not move. Heat is going out.)', 'Magmaw radiates smugly. It is dull and black, so it is rather good at that.'],
     low: 'Magmaw is glowing dull red instead of white. It is transferring energy to the surroundings faster than it would like.', fall: 'Magmaw cools, cracks and goes dark: just a boulder now. The Ember Flats are noticeably less ember.' },
+  '4,22': { meet: 'Eight oily arms slap onto the black sand. “I AM CRUDE OIL,” booms the Kraken. “ONE PURE, PERFECT SUBSTANCE.” (It is not: crude oil is a mixture of hydrocarbons, and you can separate them by fractional distillation because they boil at different temperatures.)',
+    taunt: ['“Distil me? You would need a very tall column.” (A fractionating column: hot at the bottom, cooler at the top.)', '“My smallest molecules are the stickiest!” (Backwards: the biggest molecules are the most viscous.)', 'It sprays ink. The ink is also crude oil. It is very committed to the bit.'],
+    low: 'The Kraken is separating: the light, runny bits are drifting up and the thick, tarry bits are sinking to the bottom.', fall: 'The Crude Kraken splits into neat fractions: refinery gases, petrol, kerosene, diesel, fuel oil and a very sulky blob of bitumen. It slides back into the Sunless Lake in six separate pieces.' },
   '17,6': { meet: 'A flickering shape drifts out of the reactor. “After one half-life I’ll be gone,” it whispers. (No: after one half-life, half of it is left. And half of that after the next.)',
     taunt: ['“You can’t rush decay.”', '“Half of me didn’t feel that.”', '“Tick. Tick. Tick.”'],
     low: 'The Half-Life Horror keeps halving. There is not much left to halve.', fall: 'The Horror halves one last time, and then there is nothing left to count.' },
@@ -302,11 +364,13 @@ function resolve(w0, pubs, st0, today) {
   const P_ = uid => pubs[uid] || {};
   const nameOf = u => esc((P_(u).name || 'Someone').split(' ')[0]);
   const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-  w.boss = bossNow(w); w.bal = 1; w.hit = w.hit || {}; w.back = w.back || {};
-  /* bosses that come back (the starter): full health again on the day they're due, with a fresh list of who hit them */
-  Object.entries(w.back).forEach(([k, d]) => { if (dayNum(today) >= d && PLACES[k]) { w.boss[k] = PLACES[k].max; w.hit[k] = {}; delete w.back[k]; } });
+  w.boss = bossNow(w); w.bal = 1; w.hit = w.hit || {};
+  /* personal progression: the shared fight never stays dead. Anything at 0 (an old shared kill, or the starter's old
+     world-wide respawn timer) is back at full health for whoever hasn't beaten it yet. */
+  Object.keys(BOSS_MAX).forEach(k => { if (!(w.boss[k] > 0)) { w.boss[k] = BOSS_MAX[k]; w.hit[k] = {}; } });
+  delete w.back; w.phase = 1;
   const ids = Object.keys(S).filter(u => S[u] && S[u].at);   // a state the admin made just to hold extra moves waits until its player joins
-  const lines = {}, out = {}, rewards = {}, fought = {};
+  const lines = {}, out = {}, rewards = {}, fought = {}, chBefore = {}, tNum = dayNum(today);
   const say = (u, h) => lines[u].push(h);
   /* gear (22 Nov): pub/{uid}.fx = what the player's worn items do (adventurer-items.js ADV_FX): boss, armour (own damage),
      rally (+% for everyone else in the same round), guard (−% damage for everyone else in the same round), move (+1 a night) */
@@ -320,15 +384,16 @@ function resolve(w0, pubs, st0, today) {
   };
   const hurt = (u, h) => { S[u].health = Math.max(S[u].calm ? 1 : 0, S[u].health - h); };
   const give = (u, coins, item) => { const r = rewards[u] = rewards[u] || { coins: 0, items: [] }; r.coins += coins || 0; if (item) r.items.push(item); };
-  ids.forEach(u => { lines[u] = []; S[u].dens = S[u].dens || {}; S[u].brews = S[u].brews || {}; });
-  /* the camps: by boss, each player with the number of attacks they queued */
+  ids.forEach(u => { lines[u] = []; S[u].dens = S[u].dens || {}; S[u].brews = S[u].brews || {};
+    S[u].beat = Object.assign({}, beatOf(S[u])); S[u].chapter = chapterOf(S[u], today); chBefore[u] = S[u].chapter; });
+  /* the camps: by boss, each player with the number of attacks they queued (only bosses still alive in THEIR world) */
   const camps = {};
   ids.forEach(u => { const c = S[u].camp, P = c && PLACES[c.k];
-    if (c && c.day === w0.day && S[u].at === c.k && P && P.type === 'boss' && (P.ch || 1) <= w.chapter && w.boss[c.k] > 0 && c.n > 0) (camps[c.k] = camps[c.k] || []).push([u, c.n]); });
+    if (c && c.day === w0.day && S[u].at === c.k && P && P.type === 'boss' && (P.ch || 1) <= S[u].chapter && !hasBeat(S[u], c.k, today) && c.n > 0) (camps[c.k] = camps[c.k] || []).push([u, c.n]); });
   Object.entries(camps).forEach(([k, team]) => {
     const P = PLACES[k], ST = BOSS_STORY[k] || {}, hk = w.hit[k] = w.hit[k] || {}, start = w.boss[k];
     const rounds = Math.max(...team.map(([, n]) => n)), dealt = {};
-    team.forEach(([u]) => { if (!hk[u] && ST.meet) say(u, `<p class="new">${ST.meet}</p>`); hk[u] = true; S[u].bFought = Object.assign({}, S[u].bFought, { [k]: true }); dealt[u] = 0; fought[u] = P.name; });
+    team.forEach(([u]) => { if (!(S[u].bFought || {})[k] && ST.meet) say(u, `<p class="new">${ST.meet}</p>`); hk[u] = true; S[u].bFought = Object.assign({}, S[u].bFought, { [k]: true }); dealt[u] = 0; fought[u] = P.name; });
     for (let i = 0; i < rounds && w.boss[k] > 0; i++) {
       const now = team.filter(([u, n]) => n > i && !out[u]).map(([u]) => u); if (!now.length) break;
       const bonus = Math.min(4, now.length - 1) * RALLY * (EV === 'rally' ? 2 : 1), mult = (1 + bonus) * (EV === 'rage' ? 1.25 : 1);
@@ -346,23 +411,30 @@ function resolve(w0, pubs, st0, today) {
       else if (w.boss[k] > 0) say(u, w.boss[k] <= P.max / 3 && start > P.max / 3 && ST2.low ? `<p class="new">${ST2.low}</p>` : ST2.taunt ? `<p>${P.name}: <i>${ST2.taunt[Math.floor(rnd() * ST2.taunt.length)]}</i></p>` : '');
     });
     if (w.boss[k] === 0) {
-      const coins = P.coins || ((P.ch || 1) > 1 ? 50 : 40);
-      Object.keys(hk).forEach(u => { if (S[u]) { S[u].bBeat = Object.assign({}, S[u].bBeat, { [k]: true }); lines[u] = lines[u] || []; give(u, coins, P.item); if (P.brew) { S[u].brews = S[u].brews || {}; S[u].brews[P.brew] = (S[u].brews[P.brew] || 0) + 1; }
-        if (ST2.fall) lines[u].push(`<p class="new">${ST2.fall}</p>`); lines[u].push(`<p class="lt">★ ${P.name} is defeated! Everyone who fought it gets: ${P.loot.join(', ')}.</p>`); } });
-      if (P.respawn) w.back[k] = dayNum(today) + P.respawn;
-      (w.log = w.log || []).push(`${P.name} was defeated by ${Object.keys(hk).length} player${Object.keys(hk).length > 1 ? 's' : ''}.`);
-      if (CH1.includes(k)) ids.forEach(u => say(u, `<p class="new">Everyone now has <b>${keysOf(w)}/3</b> key pieces.</p>`));
+      /* only the players still standing on the square when it falls get the kill (knocked-out players were sent home) */
+      const coins = P.coins || ((P.ch || 1) > 1 ? 50 : 40), there = team.map(([u]) => u).filter(u => !out[u]), missed = team.map(([u]) => u).filter(u => out[u]);
+      there.forEach(u => { S[u].beat[k] = tNum; S[u].bBeat = Object.assign({}, S[u].bBeat, { [k]: true }); give(u, coins, P.item); if (P.brew) { S[u].brews[P.brew] = (S[u].brews[P.brew] || 0) + 1; }
+        if (ST2.fall) say(u, `<p class="new">${ST2.fall}</p>`);
+        say(u, `<p class="lt">★ ${P.name} is defeated! You were standing there when it fell, so it's yours: ${P.loot.join(', ')}.${P.respawn ? ` It will be back in your world in ${P.respawn} days.` : ' In your world it stays down for good.'}</p>`);
+        if (CH1.includes(k)) say(u, `<p class="new">You now have <b>${keysFor(S[u], today)}/3</b> key pieces.</p>`); });
+      missed.forEach(u => say(u, `<p class="bad">${P.name} fell after you were knocked out. Only the players still standing there get the kill, so in your world it is back at full health tomorrow.</p>`));
+      w.boss[k] = BOSS_MAX[k]; w.hit[k] = {};   // back at full health for everyone who didn't get the kill
+      (w.log = w.log || []).push(`${P.name} fell for ${there.length} player${there.length === 1 ? '' : 's'}.`);
     }
   });
   /* treasure chests: who found what yesterday, then tonight's new ones */
   const finds = (w0.finds || []).filter(f => f && f.day === w0.day);
   const newChests = spawnChests(w, S, today, rnd);
-  /* chapter 2: the cage opens for everyone the night the third key piece is won */
+  /* chapters move on per player: the cage opens for YOU the night you hold all three key pieces */
   let rescued = false;
-  if (w.chapter < 2 && keysOf(w) === 3) { w.chapter = 2; rescued = true; (w.log = w.log || []).push('All three key pieces won: the Professor is free! Chapter 2 begins.'); }
+  const freed = {}, ch3 = {};
+  ids.forEach(u => { const now = chapterOf(S[u], today); S[u].chapter = now;
+    if (now >= 2 && chBefore[u] < 2) { freed[u] = rescued = true; (w.log = w.log || []).push(`${(P_(u).name || 'Someone').split(' ')[0]} freed the Professor: Chapter 2 begins for them.`); }
+    if (now >= 3 && chBefore[u] < 3) ch3[u] = true; });
   ids.forEach(u => {
     const st = S[u];
-    if (rescued) lines[u].unshift('<p class="lt">With all three key pieces, the cage opens. <b>The Professor is free!</b> Chapter 2 begins.</p>');
+    if (freed[u]) lines[u].unshift('<p class="lt">With all three key pieces, the cage opens. <b>The Professor is free!</b> Chapter 2 begins for you.</p>');
+    if (ch3[u]) lines[u].unshift('<p class="lt">The Superbug, the Rust Wyrm and the Half-Life Horror have all fallen in your world. <b>Chapter 3 begins:</b> the Professor unrolls his ancestor\'s blueprints for the Broken Bridge and the Ancient Gate.</p>');
     if (st.shield) lines[u].push('<p class="lt">Your Jam Shield has worn off.</p>');
     ['aura', 'fizz', 'calm'].forEach(b => { if (st[b]) lines[u].push(`<p class="lt">Your ${BREWS[b].name} has worn off.</p>`); st[b] = false; });
     st.shield = false; st.camp = null;
@@ -383,7 +455,7 @@ function resolve(w0, pubs, st0, today) {
     if (newChests.length) lines[u].push(`<p class="new">${newChests.length === 1 ? 'A new treasure chest has' : newChests.length + ' new treasure chests have'} appeared in the night${newChests.some(isUnder) ? ' (one of them in the Underworld)' : ''}. You can see chests glinting even through the fog. First to reach one gets what's inside.</p>`);
     const ev1 = eventOf(today); if (ev1.id !== EV || dayNum(today) % 7 === 4) lines[u].push(`<p class="lt">This week is <b>${ev1.name}</b>: ${ev1.text}</p>`);
     lines[u].push(`<p>A new day: you have <b>${movesOf(st)}</b> move${movesOf(st) === 1 ? '' : 's'}${manaUp > 0 && (P_(u).lvl || 1) >= 2 ? ` · +${manaUp} mana` : ''}.</p>`);
-    st.report = lines[u]; st.reportDay = today; st.big = !!(fought[u] || rescued || lines[u].some(l => /defeated!/.test(l)));   // big = worth a pop-up
+    st.report = lines[u]; st.reportDay = today; st.big = !!(fought[u] || freed[u] || ch3[u] || lines[u].some(l => /defeated!/.test(l)));   // big = worth a pop-up
     st.rev = (st.rev || 0) + 1;
   });
   w.day = today; w.dayNum = dayNum(today); delete w.lock;
@@ -607,7 +679,7 @@ async function runNightIfDue(force) {
   Object.keys(world).forEach(f => { if (!(f in res.world)) upd['world/' + f] = null; });   // e.g. the lock
   Object.keys(c0).forEach(k => { if (!c1[k]) upd['world/chests/' + k] = null; });
   Object.keys(c1).forEach(k => { if (!c0[k]) upd['world/chests/' + k] = c1[k]; });
-  const NIGHT_FIELDS = ['at', 'health', 'mana', 'moves', 'bonus', 'camp', 'report', 'reportDay', 'big', 'pending', 'shield', 'aura', 'fizz', 'calm', 'brews', 'bFought', 'bBeat', 'rev'];
+  const NIGHT_FIELDS = ['at', 'health', 'mana', 'moves', 'bonus', 'camp', 'report', 'reportDay', 'big', 'pending', 'shield', 'aura', 'fizz', 'calm', 'brews', 'bFought', 'bBeat', 'beat', 'chapter', 'rev'];
   Object.entries(res.states).forEach(([u, st]) => { if (!st || !st.at) return; NIGHT_FIELDS.forEach(f => { upd[`state/${u}/${f}`] = st[f] === undefined ? null : st[f]; }); });
   await rtUpdate('bland', upd, 15000).catch(e => { throw stepErr('Save overnight update (bland)', e); });
   world = res.world; states = res.states;
@@ -618,6 +690,7 @@ const me = () => states[uid];
 
 return { SURF_ROWS, UNDER0, MINE, LIFT, ROWS_TXT, COLS, ROWS, T_AT, WATER, LAND, WATER_NAME, PLACES, DENS, WILD, HEAL, CRUMBS, CH1, HOME, SIGHT, MOVE_BANK,
   FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, SPELL_INFO, FLOOR_COINS, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
+  CH2, MAX_CHAPTER, beatOf, hasBeat, keysFor, chapterOf, bossView, viewOf,
   get TODAY() { return todayNow(); }, dayNum, dstr, safeReport, safeReportLine, BOSS_MAX,
   newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, restorePending, applyRevision, aid, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
   get world() { return world; }, get pubs() { return pubs; }, get states() { return states; }, get uid() { return uid; }, get myRev() { return myRev; } };
