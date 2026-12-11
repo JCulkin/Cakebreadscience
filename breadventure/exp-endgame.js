@@ -60,6 +60,343 @@ const BL_END = (() => {
     '#14 The Syllabus (A. Cake\'s Final Log): "Crumbmaw is NO monster we made. He is the last Ancient Calorimetric Dragon — cousin to Underworld\'s Magmaw. Gold has 0 kJ/g; cake has glorious chemical energy. Our Pact kept him fed and sleeping over the deep pressure vent. If the Seal ever cracks, he will come looking for a Cake."'
   ];
 
+  /* 14 Sketched 3-Panel Backstory Comics (1 per First-Lab Sticky Note, #1 -> #14) */
+  const NOTE_COMICS = [
+    { num: 1, zone: 'Lab City', tag: 'Prologue · Year 0', col: '#7c3aed', title: 'The Bypass Key Under the Fountain',
+      plan: ['Inspector Rote slams the giant Exam-Conditions padlock onto the First Lab hatch.', 'Archimedes Cake slips the brass bypass key beneath the sunlit central fountain.', '1,000 years later, cobblestones cover the lab — until iridescent steam leaks up!'] },
+    { num: 2, zone: 'Deep Fungal Woods', tag: 'Biology · Cellar', col: '#16a34a', title: 'Day 412: The Humming Starter',
+      plan: ['The antique Cakelab sourdough starter sits solemnly on a quiet cellar shelf.', 'Lower geothermal vents rattle red beneath the flagstones — the jar shakes!', 'The starter hums an eerie B-flat note; a startled baker drops their spoon.'] },
+    { num: 3, zone: 'Equilibrium Valley', tag: 'Schism · Sanctuary', col: '#0284c7', title: 'The Peacekeepers\' Gorge',
+      plan: ['Naturalists, Alchemists & Mechanists erupt in a blazing Guild argument.', 'Neutral scientists walk quietly away into a misty waterfall pine gorge.', 'They build the waterwheel & lantern bridge as a truce shelter if the Seal blows.'] },
+    { num: 4, zone: 'Osmosis Fjord', tag: 'Biology · B2d Osmosis', col: '#0d9488', title: 'The Great Cucumber Brine Leak',
+      plan: ['Someone stacks hypertonic pickled cucumbers right beside pure freshwater tanks.', 'A Schism tremor tips the barrel — salty brine floods straight into the bay!', 'Water shoots out of cells by osmosis; celery wilts while Sal stares in shock.'] },
+    { num: 5, zone: 'Old Mini Greenhouse', tag: 'Biology · B2f Plants', col: '#15803d', title: 'The 30 cm Basil Box',
+      plan: ['A modest terracotta herb pot measures a neat 30 cm for B2f plant trials.', 'Overhead, the green First-Lab nutrient pipe ruptures in a high-pressure spray!', 'A 300-foot jungle explodes straight through the conservatory glass roof.'] },
+    { num: 6, zone: 'Sublimation Crags', tag: 'Chemistry · C1a States', col: '#0369a1', title: 'Zero Puddle & The Locked Manual',
+      plan: ['During evacuation, a scientist leaves a frosty 4 kg block of dry ice on a shelf.', 'One week later: empty shelf, ghostly CO₂ gas wisps, and NOT a single puddle!', 'Meanwhile, The Librarian locks the First-Lab Safety Manual inside Overdue Annex.'] },
+    { num: 7, zone: 'Clockfields', tag: 'Physics · SI Base Units', col: '#d97706', title: 'The Stolen Calibration Weights',
+      plan: ['A rogue First-Lab drone snatches the 100 g weight & bites 3 cm off the Metre!', 'Clockmaker Tock watches the Pendulum Windmill spin wildly out of sync.', 'The Late Mayor sprints past a calendar — Tuesday is already 11 minutes late!'] },
+    { num: 8, zone: 'Copper Sulphate Shallows', tag: 'Chemistry · C2h Salts', col: '#2563eb', title: 'The 50-Litre Carboy Spill',
+      plan: ['Lockdown panic knocks over a 50 L carboy of white anhydrous CuSO₄ powder.', 'White crystals cascade straight through the Crystal Gallery grate to the beach.', 'First rain hits — the beach flashes ELECTRIC BLUE (CuSO₄·5H₂O) & wakes a boss!'] },
+    { num: 9, zone: 'The Alkali Flats', tag: 'Chemistry · C2a Group 1', col: '#dc2626', title: 'NOT Bath Bombs!',
+      plan: ['An over-eager alchemist drops shiny lithium & potassium chunks into a pool.', 'A lilac flame & hydrogen foam blast rockets sky-high across the salt flats!', 'Soot-covered Inspector Rote slams red ink: "SAFETY BULLETIN #9: LOCKDOWN!"'] },
+    { num: 10, zone: 'Static Hills', tag: 'Physics · P2d / C1d', col: '#7c3aed', title: 'Kevin Escapes His Outer Shell',
+      plan: ['The towering Van de Graaff mast overcharges with crackling purple arcs.', 'ZAP! Kevin the Last Electron is ionised straight out of his outer shell!', 'A smug Noble Gas slams its door: "FULL SHELL — WE NEVER SHARE FLATS."'] },
+    { num: 11, zone: 'Prism Peaks', tag: 'Physics · P3b Optics', col: '#ca8a04', title: 'Optical Relays & Floating Apples',
+      plan: ['Newtonians align starlight through the Rainbow Arch into a crisp spectrum.', 'Across the valley, Granny Mycelia squints at the giant rainbow: "Show-offs!"', 'Meanwhile, red apples drift calmly UPWARD into the clouds behind Mira.'] },
+    { num: 12, zone: 'Magnetic Badlands', tag: 'Physics · P6b Magnets', col: '#475569', title: 'The Cracked Monopole Canister',
+      plan: ['Near the dark basalt ridge, a brass monopole canister cracks wide open.', 'YOINK! A steel spanner, iron compass & belt buckle tear through the air!', 'Everything sticks flat to the cliff wall while Bernie applauds in delight.'] },
+    { num: 13, zone: 'Echo Canyons', tag: 'Physics · P3d Sound', col: '#ea580c', title: '340 m/s Warning Siren',
+      plan: ['Far beneath the canyon, Magmaw rumbles in the vents — triggering the klaxon!', 'Red soundwave arcs ricochet across the sandstone canyon arch at 340 m/s.', 'The pedantic canyon echoes back — AND corrects someone\'s rounding!'] },
+    { num: 14, zone: 'The Syllabus', tag: 'Core Lore · The Pact', col: '#b45309', title: 'Archimedes Cake & Crumbmaw',
+      plan: ['Crumbmaw pushes away shiny gold (0 kJ/g!) in favour of steaming lab cake!', 'Archimedes Cake seals the Ancient Pact while Magmaw nods calmly below.', 'Centuries later, the Seal cracks — and Crumbmaw\'s amber eye snaps open!'] }
+  ];
+
+  function comicSrc(kind, key) {
+    try {
+      if (kind === 'adv') return (typeof ADV !== 'undefined' && ADV.icon) ? (ADV.icon(key) || '') : '';
+      if (kind === 'mini') return (typeof BV_STUDIO !== 'undefined' && BV_STUDIO.mini) ? (BV_STUDIO.mini(key) || '') : '';
+      if (typeof BV_STUDIO !== 'undefined' && BV_STUDIO.resolve) {
+        const a = BV_STUDIO.resolve(kind, key);
+        return (a && a[0] && a[0].src) ? a[0].src : '';
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  let comicUid = 0;
+  function renderNoteComic(num) {
+    const meta = NOTE_COMICS[num - 1];
+    if (!meta) return '';
+    const uid = ++comicUid;
+    const sp = (kind, key, x, y, w, h, extra = '') => {
+      const src = comicSrc(kind, key);
+      return src ? `<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" style="image-rendering:pixelated" ${extra}/>` : '';
+    };
+    const bub = (x, y, txt, tx, ty, w = 112) => {
+      const h = 22, rx = 9;
+      const tail = (tx != null && ty != null) ? `<polygon points="${x + w * 0.44},${y + h - 2} ${x + w * 0.56},${y + h - 2} ${tx},${ty}" fill="#fff" stroke="#18181b" stroke-width="1.6" stroke-linejoin="round"/>` : '';
+      return `<g>${tail}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="#fff" stroke="#18181b" stroke-width="1.7"/>${tail ? `<line x1="${x + w * 0.44 + 1}" y1="${y + h - 1}" x2="${x + w * 0.56 - 1}" y2="${y + h - 1}" stroke="#fff" stroke-width="2.6"/>` : ''}<text x="${x + w / 2}" y="${y + 14.5}" text-anchor="middle" font-family="'Barlow Condensed',Arial,sans-serif" font-weight="800" font-size="11.5" fill="#111">${esc(txt)}</text></g>`;
+    };
+    const sfx = (cx, cy, txt, fill = '#facc15', ink = '#dc2626') => {
+      const pts = [];
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI) / 6;
+        const r = i % 2 === 0 ? 31 : 19;
+        pts.push(`${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r * 0.58).toFixed(1)}`);
+      }
+      return `<g transform="rotate(-7 ${cx} ${cy})"><polygon points="${pts.join(' ')}" fill="${fill}" stroke="#18181b" stroke-width="1.6"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="'Barlow Condensed',Arial,sans-serif" font-weight="900" font-size="12" fill="${ink}" letter-spacing=".4">${esc(txt)}</text></g>`;
+    };
+    const bg = (sky, gnd, line = '#18181b33', hY = 104) => `<rect width="204" height="176" fill="${sky}"/><rect y="${hY}" width="204" height="${176 - hY}" fill="${gnd}"/><line x1="0" y1="${hY}" x2="204" y2="${hY}" stroke="${line}" stroke-width="1.5" stroke-dasharray="6 3"/>`;
+    const speedLines = (cx, cy, col = '#18181b38') => [0, 35, 70, 110, 145, 180, 215, 250, 290, 325].map(deg => {
+      const a = deg * Math.PI / 180;
+      return `<line x1="${(cx + Math.cos(a) * 28).toFixed(1)}" y1="${(cy + Math.sin(a) * 20).toFixed(1)}" x2="${(cx + Math.cos(a) * 98).toFixed(1)}" y2="${(cy + Math.sin(a) * 72).toFixed(1)}" stroke="${col}" stroke-width="1.2"/>`;
+    }).join('');
+
+    const scenes = {
+      1: [
+        { cap: '1. Inspector Rote seals the First Lab hatch', art: () =>
+          bg('#334155', '#475569', '#0f172a', 108) +
+          `<ellipse cx="136" cy="118" rx="44" ry="15" fill="#94a3b8" stroke="#18181b" stroke-width="2"/><rect x="118" y="92" width="36" height="26" rx="5" fill="#eab308" stroke="#18181b" stroke-width="2"/><path d="M126 92 v-10 a10 10 0 0 1 20 0 v10" fill="none" stroke="#18181b" stroke-width="3.5"/>` +
+          sp('npc', 'lord_rote', 24, 52, 64, 78) + sfx(140, 62, 'CLANG!') + bub(8, 12, 'LOCKDOWN!', 52, 46, 86) },
+        { cap: '2. A. Cake hides the bypass key at the fountain', art: () =>
+          bg('#dbeafe', '#d6d3d1', '#78716c', 106) +
+          sp('mini', 'sc_fountain', 112, 56, 70, 70) + sp('adv', 'prof', 26, 56, 62, 74) + sp('adv', 'key', 84, 96, 30, 30) +
+          `<path d="M98 110 Q114 118 124 112" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="3 2"/>` +
+          bub(12, 12, 'Hide it under here...', 58, 50, 124) },
+        { cap: '3. 1,000 yrs later: iridescent steam leaks up!', art: () =>
+          bg('#e0f2fe', '#a8a29e', '#57534e', 102) +
+          `<g stroke="#57534e" stroke-width="1.1" fill="#d6d3d1"><rect x="12" y="114" width="28" height="14" rx="2"/><rect x="44" y="118" width="32" height="14" rx="2"/><rect x="130" y="116" width="32" height="14" rx="2"/><rect x="166" y="112" width="26" height="14" rx="2"/></g>` +
+          sp('mini', 'sc_fountain', 68, 48, 68, 68) +
+          `<path d="M92 52 Q84 36 96 22 M104 48 Q114 32 104 16 M114 54 Q126 38 118 24" fill="none" stroke="#a855f7" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>` +
+          `<rect x="148" y="34" width="32" height="28" fill="#fef08a" stroke="#18181b" stroke-width="1.6" transform="rotate(9 164 48)"/><text x="164" y="51" text-anchor="middle" font-size="8.5" font-weight="900" fill="#111" transform="rotate(9 164 48)">#1</text>` }
+      ],
+      2: [
+        { cap: '1. Day 411: Quiet Cakelab cellar shelf', art: () =>
+          bg('#292524', '#44403c', '#1c1917', 112) +
+          `<rect x="18" y="96" width="168" height="10" fill="#78350f" stroke="#18181b" stroke-width="1.8"/>` +
+          sp('npc', 'sourdough_starter', 72, 34, 62, 66) + sp('adv', 'glowcap', 24, 66, 36, 36) + sp('adv', 'mushroom', 144, 68, 34, 34) +
+          bub(22, 10, 'Completely normal.', 96, 36, 122) },
+        { cap: '2. Lower vents rumble red beneath the floor!', art: () =>
+          bg('#3b1720', '#572017', '#dc2626', 110) + speedLines(102, 86, '#f9731644') +
+          `<path d="M20 132 L68 114 L106 128 L156 112 L188 128" fill="none" stroke="#f97316" stroke-width="3.2"/>` +
+          `<g transform="rotate(-7 102 74)">${sp('npc', 'sourdough_starter', 70, 42, 64, 68)}</g>` +
+          sfx(148, 34, 'RUMBLE!', '#fde047', '#b91c1c') },
+        { cap: '3. It hums in B-flat! "Nobody eat it!"', art: () =>
+          bg('#1e293b', '#334155', '#0f172a', 108) +
+          sp('npc', 'sourdough_starter', 22, 48, 62, 68) + sp('adv', 'prof', 124, 52, 62, 74) +
+          `<text x="86" y="48" font-size="18" font-weight="900" fill="#fde047">♪</text><text x="104" y="34" font-size="15" font-weight="900" fill="#a5f3fc">♫ B♭</text><text x="92" y="72" font-size="16" font-weight="900" fill="#fde047">♪</text>` +
+          bub(96, 8, 'NOBODY EAT IT!', 148, 48, 100) }
+      ],
+      3: [
+        { cap: '1. The Great Schism splits the 3 Sciences', art: () =>
+          bg('#fef2f2', '#e2e8f0', '#94a3b8', 110) +
+          sp('npc', 'granny_mycelia', 8, 56, 56, 68) + sp('npc', 'baron_beaker', 74, 56, 56, 68) + sp('npc', 'phys_leaders', 140, 56, 56, 68) +
+          `<path d="M68 44 L76 62 L64 68 L74 88 M134 44 L142 62 L130 68 L140 88" fill="none" stroke="#dc2626" stroke-width="2.4"/>` +
+          sfx(102, 24, 'SCHISM!', '#fca5a5', '#7f1d1d') },
+        { cap: '2. Neutral scientists leave for the gorge', art: () =>
+          bg('#bae6fd', '#86efac', '#15803d', 106) +
+          `<polygon points="0,106 38,38 78,106" fill="#64748b" stroke="#18181b" stroke-width="1.5"/><polygon points="126,106 168,32 204,106" fill="#64748b" stroke="#18181b" stroke-width="1.5"/>` +
+          `<rect x="78" y="64" width="48" height="88" fill="#38bdf8" opacity=".7"/>` +
+          sp('npc', 'bio_moss', 28, 60, 54, 66) + sp('npc', 'phys_mira', 120, 60, 54, 66) +
+          bub(36, 10, 'We pick neither side!', 70, 56, 132) },
+        { cap: '3. Equilibrium Valley sanctuary is born', art: () =>
+          bg('#e0f2fe', '#38bdf8', '#0369a1', 108) +
+          `<rect x="0" y="96" width="52" height="58" fill="#86efac" stroke="#18181b" stroke-width="1.4"/><rect x="152" y="96" width="52" height="58" fill="#86efac" stroke="#18181b" stroke-width="1.4"/>` +
+          `<path d="M46 106 Q102 88 158 106" fill="none" stroke="#92400e" stroke-width="8"/><path d="M46 106 Q102 88 158 106" fill="none" stroke="#fde68a" stroke-width="1.8" stroke-dasharray="6 6"/>` +
+          sp('world', 'lm_waterwheel', 68, 34, 68, 68) + sp('mini', 'sc_lamp', 34, 68, 26, 28) + sp('mini', 'sc_lamp', 144, 68, 26, 28) +
+          bub(28, 8, 'Meet here if it blows.', 102, 34, 146) }
+      ],
+      4: [
+        { cap: '1. Pickled cucumbers beside pure H₂O!', art: () =>
+          bg('#f1f5f9', '#cbd5e1', '#64748b', 112) +
+          `<rect x="20" y="54" width="54" height="62" rx="6" fill="#bef264" stroke="#18181b" stroke-width="2"/><text x="47" y="88" text-anchor="middle" font-size="10" font-weight="900" fill="#365314">BRINE</text><text x="47" y="100" text-anchor="middle" font-size="9" font-weight="800" fill="#365314">PICKLES</text>` +
+          `<rect x="108" y="48" width="76" height="68" rx="4" fill="#7dd3fc" stroke="#18181b" stroke-width="2"/><text x="146" y="86" text-anchor="middle" font-size="11" font-weight="900" fill="#0c4a6e">PURE H₂O</text>` +
+          bub(42, 10, 'Good shelf spot?', 72, 48, 118) },
+        { cap: '2. Brine leaks straight into the Fjord!', art: () =>
+          bg('#e0f2fe', '#0284c7', '#0369a1', 102) +
+          `<rect x="18" y="48" width="56" height="36" rx="5" fill="#bef264" stroke="#18181b" stroke-width="2" transform="rotate(32 46 66)"/>` +
+          `<path d="M68 78 Q106 86 124 126 Q152 104 188 128" fill="none" stroke="#84cc16" stroke-width="9" stroke-linecap="round"/><path d="M68 78 Q106 86 124 126" fill="none" stroke="#ecfccb" stroke-width="2.5" stroke-dasharray="5 4"/>` +
+          sfx(138, 42, 'SPLASH!', '#bef264', '#166534') },
+        { cap: '3. Hypertonic chaos — "Don\'t tell Sal!"', art: () =>
+          bg('#bae6fd', '#0369a1', '#0c4a6e', 104) +
+          sp('boss', 'den_celery', 24, 52, 62, 66) + sp('npc', 'tide_sal', 120, 48, 62, 74) +
+          `<text x="86" y="76" font-size="10" font-weight="900" fill="#fde047">H₂O →</text><text x="84" y="92" font-size="10" font-weight="900" fill="#fde047">H₂O →</text>` +
+          bub(84, 10, 'Don\'t tell Sal!', 144, 46, 108) }
+      ],
+      5: [
+        { cap: '1. Humble 30 cm B2f windowsill herb box', art: () =>
+          bg('#fef9c3', '#e7e5e4', '#a8a29e', 112) +
+          `<rect x="18" y="24" width="168" height="82" fill="#e0f2fe" stroke="#18181b" stroke-width="1.8"/><line x1="102" y1="24" x2="102" y2="106" stroke="#18181b" stroke-width="1.5"/>` +
+          sp('mini', 'sc_terrapot', 66, 78, 44, 38) + sp('mini', 'sc_fern', 68, 52, 40, 34) +
+          `<rect x="122" y="52" width="12" height="60" fill="#fde047" stroke="#18181b" stroke-width="1.5"/><text x="156" y="84" text-anchor="middle" font-size="11" font-weight="900" fill="#111">30 cm</text>` },
+        { cap: '2. First-Lab nutrient line ruptures!', art: () =>
+          bg('#dcfce7', '#a7f3d0', '#16a34a', 110) +
+          `<rect x="0" y="24" width="102" height="16" fill="#15803d" stroke="#18181b" stroke-width="2"/><path d="M102 32 C122 36 124 64 114 96 M102 32 C136 44 148 76 140 108 M102 32 C110 56 88 80 94 106" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>` +
+          sp('mini', 'sc_terrapot', 88, 92, 42, 36) + sfx(148, 36, 'PSSSHH!', '#86efac', '#14532d') },
+        { cap: '3. 300-ft jungle bursts the glass roof!', art: () =>
+          bg('#bbf7d0', '#16a34a', '#14532d', 106) + speedLines(102, 74, '#15803d33') +
+          sp('world', 'lm_biodome', 58, 34, 88, 88) + sp('world', 'lm_vinearch', 8, 46, 56, 68) + sp('mini', 'sc_orchid', 148, 66, 42, 42) +
+          sfx(52, 30, 'BOOOOM!', '#fde047', '#dc2626') + bub(118, 12, 'Oops...', 146, 46, 74) }
+      ],
+      6: [
+        { cap: '1. 4 kg dry ice left in the evacuation rush', art: () =>
+          bg('#e0f2fe', '#cbd5e1', '#64748b', 110) +
+          `<rect x="24" y="96" width="156" height="10" fill="#64748b" stroke="#18181b" stroke-width="1.8"/>` +
+          sp('mini', 'sc_dryice', 72, 48, 56, 52) + `<text x="156" y="84" text-anchor="middle" font-size="11" font-weight="900" fill="#0369a1">4 kg CO₂(s)</text>` +
+          bub(12, 10, 'Be right back!', 52, 46, 102) },
+        { cap: '2. One week later: vanished, ZERO puddle!', art: () =>
+          bg('#f0f9ff', '#cbd5e1', '#64748b', 110) +
+          `<rect x="24" y="96" width="156" height="10" fill="#64748b" stroke="#18181b" stroke-width="1.8"/>` +
+          `<path d="M84 92 Q74 68 90 48 M104 92 Q114 66 98 42 M122 92 Q132 70 118 50" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="4 3"/>` +
+          `<text x="104" y="34" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0284c7">s → g (SUBLIMED!)</text>` +
+          bub(16, 114, 'No puddle?! Suspicious.', 96, 106, 168) },
+        { cap: '3. Librarian locks the Safety Manual inside', art: () =>
+          bg('#cbd5e1', '#94a3b8', '#475569', 108) +
+          sp('world', 'dun_overdue', 14, 40, 74, 78) + sp('npc', 'librarian', 114, 48, 66, 78) +
+          sfx(94, 40, 'CLICK!', '#fde047', '#1e3a8a') + bub(86, 10, 'OVERDUE!', 136, 46, 98) }
+      ],
+      7: [
+        { cap: '1. Drones steal 100 g & bite 3 cm off Metre!', art: () =>
+          bg('#fef3c7', '#d6d3d1', '#78716c', 110) +
+          sp('npc', 'marv42', 18, 44, 62, 72) + sp('mini', 'pet_kg', 84, 52, 42, 42) + sp('mini', 'pc_ruler', 132, 68, 56, 44) +
+          sfx(148, 36, 'CHOMP!', '#fde047', '#b91c1c') + `<text x="160" y="122" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">97 cm?!</text>` },
+        { cap: '2. Clockfields gears spin wildly out of sync', art: () =>
+          bg('#fffbeb', '#fde68a', '#b45309', 108) +
+          sp('world', 'lm_clocktower', 104, 34, 78, 86) + sp('npc', 'phys_tock', 20, 50, 64, 76) +
+          `<path d="M126 32 A26 26 0 1 1 168 38" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="4 3"/>` +
+          bub(8, 10, 'No base units!!', 52, 46, 106) },
+        { cap: '3. Tuesday is already 11 minutes late!', art: () =>
+          bg('#fef9c3', '#e5e7eb', '#64748b', 108) + speedLines(104, 86, '#b4530933') +
+          `<rect x="18" y="34" width="66" height="58" fill="#fff" stroke="#18181b" stroke-width="2"/><rect x="18" y="34" width="66" height="16" fill="#dc2626"/><text x="51" y="45" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">TUESDAY</text><text x="51" y="70" text-anchor="middle" font-size="11" font-weight="900" fill="#111">+11 min</text><text x="51" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">LATE!</text>` +
+          sp('boss', 'late_mayor', 104, 42, 76, 82) + bub(96, 8, 'STOP THE CLOCK!', 140, 42, 102) }
+      ],
+      8: [
+        { cap: '1. Lockdown panic tips a 50 L CuSO₄ carboy!', art: () =>
+          bg('#f1f5f9', '#cbd5e1', '#475569', 110) +
+          `<rect x="46" y="46" width="58" height="44" rx="10" fill="#ffffff" stroke="#18181b" stroke-width="2.2" transform="rotate(38 75 68)"/><text x="74" y="72" text-anchor="middle" font-size="9.5" font-weight="900" fill="#334155" transform="rotate(38 75 68)">50 L CuSO₄</text>` +
+          sp('mini', 'sc_cu_white', 112, 82, 54, 42) + sfx(142, 34, 'CRASH!', '#fde047', '#dc2626') },
+        { cap: '2. White powder floods Crystal Gallery vents', art: () =>
+          bg('#e2e8f0', '#fef3c7', '#94a3b8', 102) +
+          `<rect x="16" y="48" width="54" height="44" fill="#334155" stroke="#18181b" stroke-width="2"/><line x1="28" y1="48" x2="28" y2="92" stroke="#94a3b8" stroke-width="2"/><line x1="42" y1="48" x2="42" y2="92" stroke="#94a3b8" stroke-width="2"/><line x1="56" y1="48" x2="56" y2="92" stroke="#94a3b8" stroke-width="2"/>` +
+          `<polygon points="62,92 184,130 62,130" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>` +
+          sp('mini', 'sc_cu_white', 120, 88, 46, 36) + bub(56, 10, 'Sweep before rain!', 94, 44, 134) },
+        { cap: '3. Rain hits → flashes ELECTRIC BLUE!', art: () =>
+          bg('#93c5fd', '#2563eb', '#1d4ed8', 104) +
+          `<path d="M30 22 l-6 18 M62 18 l-6 18 M98 22 l-6 18 M136 18 l-6 18 M172 22 l-6 18" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round"/>` +
+          sp('boss', 'pentahydrate', 66, 38, 76, 80) + sp('mini', 'sc_cu_blue', 14, 86, 44, 36) + sp('mini', 'sc_cu_blue', 148, 86, 44, 36) +
+          bub(8, 10, 'CuSO₄·5H₂O!!', 68, 42, 92) }
+      ],
+      9: [
+        { cap: '1. Someone treats Group 1 metals as bath bombs', art: () =>
+          bg('#fef3c7', '#7dd3fc', '#0284c7', 106) +
+          sp('npc', 'baron_beaker', 18, 48, 62, 74) + sp('boss', 'den_lithium', 102, 78, 52, 46) +
+          `<text x="164" y="72" text-anchor="middle" font-size="11" font-weight="900" fill="#7c2d12">Li · Na · K</text>` +
+          bub(68, 10, 'Fizzy bath bomb?', 118, 44, 122) },
+        { cap: '2. Lilac flame & H₂ gas blast the flats!', art: () =>
+          bg('#fae8ff', '#bae6fd', '#7e22ce', 110) + speedLines(102, 80, '#a855f744') +
+          sp('world', 'lm_alkaligeyser', 58, 28, 86, 94) + sp('mini', 'sc_alkali', 14, 82, 42, 42) + sp('mini', 'sc_alkali', 148, 82, 42, 42) +
+          sfx(102, 34, 'KABOOM!', '#facc15', '#9333ea') },
+        { cap: '3. Inspector Rote stamps Bulletin #9!', art: () =>
+          bg('#f4f4f5', '#d4d4d8', '#52525b', 110) +
+          sp('npc', 'lord_rote', 18, 44, 66, 82) +
+          `<rect x="92" y="42" width="96" height="68" fill="#fff" stroke="#18181b" stroke-width="2" transform="rotate(-4 140 76)"/>` +
+          `<rect x="102" y="58" width="76" height="24" fill="none" stroke="#dc2626" stroke-width="2.6" transform="rotate(-9 140 70)"/><text x="140" y="74" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dc2626" transform="rotate(-9 140 70)">CONTAINMENT!</text>` +
+          bub(78, 8, 'NOT bath bombs!!', 100, 42, 118) }
+      ],
+      10: [
+        { cap: '1. Van de Graaff mast discharges wildly!', art: () =>
+          bg('#ede9fe', '#c4b5fd', '#6d28d9', 108) +
+          sp('world', 'lm_voltage', 62, 30, 80, 88) +
+          `<path d="M52 54 L34 66 L48 76 L24 94 M152 54 L170 66 L156 76 L180 94" fill="none" stroke="#facc15" stroke-width="3"/>` +
+          sfx(102, 26, 'BZZZT!', '#fef08a', '#7c3aed') },
+        { cap: '2. Kevin is ionised out of his outer shell!', art: () =>
+          bg('#1e1b4b', '#312e81', '#6366f1', 116) +
+          `<circle cx="62" cy="84" r="34" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/><circle cx="62" cy="84" r="10" fill="#f97316" stroke="#fff" stroke-width="1.5"/>` +
+          `<path d="M96 78 L128 66" stroke="#fde047" stroke-width="2.6" stroke-dasharray="4 2"/>` +
+          sp('npc', 'kevin_electron', 124, 42, 62, 68) + sfx(104, 34, 'ZAP!', '#fde047', '#dc2626') + bub(8, 10, 'I\'m ionised!!', 68, 46, 94) },
+        { cap: '3. Noble Gas flatmate refuses to share!', art: () =>
+          bg('#f3e8ff', '#d8b4fe', '#7e22ce', 108) +
+          sp('npc', 'kevin_electron', 16, 56, 58, 66) + sp('boss', 'new_noblegas', 122, 48, 68, 74) +
+          `<rect x="82" y="48" width="38" height="70" fill="#78350f" stroke="#18181b" stroke-width="2"/><text x="101" y="76" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fde047">FULL</text><text x="101" y="88" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fde047">SHELL</text>` +
+          bub(86, 10, 'NO SHARING!', 144, 46, 102) }
+      ],
+      11: [
+        { cap: '1. Newtonians align optical starlight relays', art: () =>
+          bg('#1e293b', '#475569', '#94a3b8', 110) +
+          `<line x1="0" y1="68" x2="72" y2="74" stroke="#ffffff" stroke-width="3.5"/>` +
+          `<path d="M126 68 L204 42" stroke="#ef4444" stroke-width="3"/><path d="M126 72 L204 56" stroke="#f59e0b" stroke-width="3"/><path d="M126 76 L204 70" stroke="#22c55e" stroke-width="3"/><path d="M126 80 L204 84" stroke="#3b82f6" stroke-width="3"/><path d="M126 84 L204 98" stroke="#a855f7" stroke-width="3"/>` +
+          sp('world', 'gh_phys_rainbow', 62, 34, 76, 82) + bub(12, 10, 'Optical relay test.', 68, 40, 120) },
+        { cap: '2. Compost Guild thinks they\'re showing off', art: () =>
+          bg('#dcfce7', '#86efac', '#16a34a', 108) +
+          `<path d="M0 44 Q102 -8 204 44" fill="none" stroke="#ef4444" stroke-width="4"/><path d="M0 49 Q102 -3 204 49" fill="none" stroke="#facc15" stroke-width="4"/><path d="M0 54 Q102 2 204 54" fill="none" stroke="#3b82f6" stroke-width="4"/>` +
+          sp('npc', 'granny_mycelia', 68, 52, 68, 76) + bub(36, 14, 'Just showing off!', 98, 50, 128) },
+        { cap: '3. Meanwhile, apples float skyward!', art: () =>
+          bg('#bae6fd', '#bbf7d0', '#16a34a', 112) +
+          sp('npc', 'phys_mira', 22, 54, 62, 74) +
+          sp('mini', 'sc_floatapple', 102, 74, 34, 34) + sp('mini', 'sc_floatapple', 142, 42, 34, 34) + sp('mini', 'sc_floatapple', 118, 16, 30, 30) +
+          `<text x="180" y="64" font-size="14" font-weight="900" fill="#dc2626">↑</text><text x="166" y="34" font-size="14" font-weight="900" fill="#dc2626">↑</text>` +
+          bub(8, 10, 'Not our fault!!', 52, 50, 102) }
+      ],
+      12: [
+        { cap: '1. Monopole canister cracks on basalt ridge', art: () =>
+          bg('#cbd5e1', '#52525b', '#27272a', 108) +
+          `<ellipse cx="102" cy="84" rx="72" ry="40" fill="none" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5 3"/><ellipse cx="102" cy="84" rx="48" ry="26" fill="none" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="5 3"/>` +
+          sp('mini', 'sc_magpole', 72, 52, 60, 60) + sfx(144, 34, 'CRACK!', '#fde047', '#dc2626') },
+        { cap: '2. Spanner, compass & belt buckle fly off!', art: () =>
+          bg('#e2e8f0', '#64748b', '#334155', 110) + speedLines(160, 74, '#3b82f644') +
+          sp('adv', 'prof', 14, 52, 58, 72) + sp('boss', 'boss_compass', 86, 42, 52, 52) +
+          `<path d="M138 92 L176 74" stroke="#334155" stroke-width="6" stroke-linecap="round"/><circle cx="138" cy="92" r="7" fill="none" stroke="#334155" stroke-width="3.5"/>` +
+          sfx(148, 32, 'YOINK!', '#93c5fd', '#1e3a8a') },
+        { cap: '3. Everything slams flat onto the cliff!', art: () =>
+          bg('#cbd5e1', '#52525b', '#27272a', 110) +
+          sp('world', 'lm_quarry', 106, 36, 86, 86) + sp('npc', 'magnet_bernie', 20, 50, 62, 74) +
+          `<rect x="122" y="72" width="16" height="10" fill="#facc15" stroke="#18181b" stroke-width="1.6"/>` +
+          bub(8, 10, 'Nice belt buckle!', 54, 48, 118) }
+      ],
+      13: [
+        { cap: '1. Deep vents rumble under Magmaw!', art: () =>
+          bg('#450a0a', '#7f1d1d', '#f97316', 106) +
+          sp('adv', 'magmaw', 62, 34, 82, 82) +
+          `<path d="M16 116 Q58 96 102 116 T188 116" fill="none" stroke="#facc15" stroke-width="3"/>` +
+          sfx(148, 34, 'ROOOAR!', '#fde047', '#b91c1c') },
+        { cap: '2. First-Lab siren bounces at 340 m/s!', art: () =>
+          bg('#ffedd5', '#ea580c', '#9a3412', 108) +
+          sp('world', 'lm_canyonarch', 56, 36, 92, 86) +
+          `<path d="M36 52 Q52 72 36 92 M48 44 Q68 72 48 100 M168 52 Q152 72 168 92 M156 44 Q136 72 156 100" fill="none" stroke="#dc2626" stroke-width="2.4"/>` +
+          bub(50, 8, 'WEE-OOO! (340 m/s)', 102, 36, 134) },
+        { cap: '3. Pedantic canyon corrects your rounding!', art: () =>
+          bg('#fed7aa', '#c2410c', '#7c2d12', 108) +
+          sp('boss', 'boss_reverb', 108, 38, 82, 84) + sp('npc', 'hark_toad', 16, 54, 62, 70) +
+          bub(6, 10, '330 m/s?', 48, 52, 72) + bub(88, 10, '340 m/s!!', 142, 42, 92) }
+      ],
+      14: [
+        { cap: '1. Gold = 0 kJ/g! Crumbmaw prefers cake!', art: () =>
+          bg('#292524', '#44403c', '#78350f', 110) +
+          sp('boss', 'crumbmaw_combined', 76, 34, 88, 86) +
+          `<ellipse cx="36" cy="110" rx="22" ry="10" fill="#eab308" stroke="#18181b" stroke-width="1.6"/><line x1="18" y1="98" x2="54" y2="122" stroke="#dc2626" stroke-width="3"/><text x="36" y="92" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fca5a5">0 kJ/g!</text>` +
+          `<rect x="164" y="88" width="28" height="24" rx="3" fill="#fef3c7" stroke="#18181b" stroke-width="1.8"/><rect x="164" y="88" width="28" height="8" fill="#f472b6" stroke="#18181b" stroke-width="1.4"/><text x="178" y="82" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fde047">18 kJ/g</text>` +
+          bub(18, 10, 'Gold has ZERO kJ!', 98, 42, 126) },
+        { cap: '2. A. Cake seals the Ancient Vent Pact', art: () =>
+          bg('#451a03', '#78350f', '#f59e0b', 108) +
+          sp('adv', 'prof', 14, 48, 58, 72) + sp('boss', 'crumbmaw_combined', 76, 36, 76, 78) + sp('adv', 'magmaw', 146, 68, 48, 48) +
+          `<rect x="64" y="96" width="26" height="20" fill="#fef08a" stroke="#18181b" stroke-width="1.5"/><circle cx="77" cy="108" r="4" fill="#dc2626"/>` +
+          bub(22, 8, 'Cake for peace!', 66, 46, 114) },
+        { cap: '3. Seal cracks — Crumbmaw wakes for a Cake!', art: () =>
+          bg('#1e293b', '#e2e8f0', '#475569', 106) +
+          `<path d="M22 128 L52 108 L44 92 L76 74" fill="none" stroke="#f97316" stroke-width="3.2"/>` +
+          sp('adv', 'dragon', 94, 32, 92, 88) + sfx(50, 44, 'CRACK!', '#fde047', '#dc2626') +
+          bub(78, 8, 'Find a Cake...', 136, 40, 108) }
+      ]
+    };
+
+    const pList = scenes[num] || [];
+    const xs = [12, 228, 444];
+    const panelsHtml = pList.map((p, i) => {
+      const cid = `bvc-${uid}-${num}-${i}`;
+      return `<g transform="translate(${xs[i]},42)">
+        <defs><clipPath id="${cid}"><rect width="204" height="176" rx="3"/></clipPath></defs>
+        <g clip-path="url(#${cid})">
+          ${p.art()}
+          <rect x="0" y="150" width="204" height="26" fill="#fef9c3" stroke="#18181b" stroke-width="1.5"/>
+          <text x="102" y="166.5" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-weight="800" font-size="10.5" fill="#18181b">${esc(p.cap)}</text>
+        </g>
+        <rect width="204" height="176" rx="3" fill="none" stroke="#18181b" stroke-width="2.4"/>
+      </g>`;
+    }).join('');
+
+    return `<svg class="bv-comic" viewBox="0 0 660 230" width="660" height="230" role="img" aria-label="Comic strip for Sticky Note #${num}: ${esc(meta.title)}">
+      <rect x="1.5" y="1.5" width="657" height="227" rx="6" fill="#fffdf3" stroke="#18181b" stroke-width="3"/>
+      <rect x="3" y="3" width="654" height="31" rx="3" fill="#18181b"/>
+      <rect x="12" y="7" width="38" height="22" rx="3" fill="#facc15"/>
+      <text x="31" y="22.5" text-anchor="middle" font-family="'Barlow Condensed',Arial,sans-serif" font-weight="900" font-size="15" fill="#111">#${num}</text>
+      <text x="58" y="23" font-family="'Barlow Condensed',Arial,sans-serif" font-weight="900" font-size="17" fill="#ffffff" letter-spacing=".5">${esc(meta.title.toUpperCase())}</text>
+      <rect x="478" y="7" width="170" height="22" rx="3" fill="${meta.col}"/>
+      <text x="563" y="22" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-weight="800" font-size="11.5" fill="#ffffff">${esc(meta.tag)}</text>
+      ${panelsHtml}
+    </svg>`;
+  }
+
   const DILEMMAS = [
     { id: 'DIL-01', title: 'Clean the Shallows vs Power the Prism Beacon', a: 'Neutralise the Shallows so life recovers (Compost & Periodic win)', b: 'Channel the CuSO₄ crystals to stabilise the Prism Energy Grid (Newtonians win)' },
     { id: 'DIL-02', title: 'Return the Safety Manual vs Reinforce the Seal Now', a: 'Return the 1,000-year overdue First-Lab Safety Manual to The Librarian', b: 'Use its containment schematics immediately to reinforce the Underworld Blast Door' },
@@ -178,11 +515,11 @@ const BL_END = (() => {
             <button type="button" data-cadv="${c.id}" ${prog >= 3 || !visitedOk ? 'disabled' : ''} style="padding:4px 9px;font:700 12px Barlow;border:1.5px solid #111;background:${prog >= 3 ? '#dcfce7' : visitedOk ? '#fde047' : '#e5e7eb'};cursor:${prog >= 3 || !visitedOk ? 'default' : 'pointer'}">${prog >= 3 ? 'Chain Complete ✓' : visitedOk ? `Solve Step ${prog + 1} Check →` : `🔒 Explore ${needBiome.toUpperCase()} first`}</button>
           </div>`;
         }).join('')}</div>
-        <details><summary style="font-weight:800;cursor:pointer;font-size:13px">📜 First-Lab Sticky Notes Archive (${foundSet.size}/14 uncovered)</summary>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;margin-top:6px">${ALL_14_NOTES.map((n, idx) => {
+        <details><summary style="font-weight:800;cursor:pointer;font-size:13px">📜 First-Lab Sticky Notes Archive &amp; Mini-Comics (${foundSet.size}/14 uncovered)</summary>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;margin-top:6px">${ALL_14_NOTES.map((n, idx) => {
             const unlocked = foundSet.has(idx + 1) || (s.chains.notes14 >= 3);
             return unlocked
-              ? `<div style="background:#fef9c3;border:1px solid #ca8a04;padding:6px 8px;font-size:12px">${n}</div>`
+              ? `<div style="background:#fef9c3;border:1.5px solid #ca8a04;padding:7px 9px;font-size:12px"><div style="margin-bottom:6px">${n}</div><div style="width:100%;overflow:hidden">${renderNoteComic(idx + 1).replace('width="660" height="230"', 'style="display:block;width:100%;height:auto"')}</div></div>`
               : `<div style="background:#e5e7eb;border:1px dashed #71717a;padding:6px 8px;font-size:12px;color:#52525b">🔒 Sticky Note #${idx + 1} — Explore <b>${NOTE_BIOMES[idx].toUpperCase()}</b> or buy a Footnote at the Book-Drop!</div>`;
           }).join('')}</div>
         </details>
@@ -649,5 +986,5 @@ const BL_END = (() => {
     draw();
   }
 
-  return { CHAINS, ALL_14_NOTES, DILEMMAS, BOSS_INFO, DEN_INFO, load, save, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard };
+  return { CHAINS, ALL_14_NOTES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, load, save, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard };
 })();

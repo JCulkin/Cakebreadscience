@@ -93,9 +93,31 @@ q{font-style:italic}q::before,q::after{content:''}
 .plot-threads{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
 .plot-thread{background:var(--soft);border:1.5px solid var(--ink);border-top:4px solid var(--tc,#111);padding:9px 11px;font-size:13.5px}
 .plot-thread b{display:block;font:900 16px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:3px}
-.note-card{background:#fef9c3;border:1.5px solid #ca8a04;padding:8px 10px;font-size:13px}
-.storybox{background:#111;color:#e5e5e5;border:3px solid #facc15;padding:15px 17px}.storybox h2{color:#facc15;font-size:24px}.storybox .ch{color:#facc15;font:700 12px Barlow;text-transform:uppercase;letter-spacing:2px}
-.storybox .pics{display:flex;gap:12px;align-items:flex-end;margin:8px 0;flex-wrap:wrap}.storybox .pics img{image-rendering:pixelated;max-width:30%;height:auto}.storybox p{margin:6px 0}
+.note-card{background:#fef9c3;border:1.5px solid #ca8a04;padding:8px 10px;font-size:13px;color:#18181b}
+.storybox{background:#fffaf0;color:#111;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:15px 17px;display:flex;flex-direction:column}
+.storybox h2{color:#111;font-size:24px;margin:2px 0 8px}
+.storybox .ch{color:#b45309;font:800 12px Barlow,Arial,sans-serif;text-transform:uppercase;letter-spacing:2px}
+.storybox .pics{display:flex;gap:12px;align-items:flex-end;justify-content:center;margin:6px 0 10px;padding:10px 12px;flex-wrap:wrap;border:2px solid #111;background:linear-gradient(#cfe8f7 0 62%,#b9d77f 62%);min-height:112px}
+.storybox .pics.schism{background:linear-gradient(#312e81 0 56%,#9a3412 56%,#451a03 100%)}
+.storybox .pics.under{background:linear-gradient(#1e1b2e 0 58%,#7f1d1d 58%,#b45309 100%)}
+.storybox .pics.lab{background:linear-gradient(#1e293b 0 60%,#475569 60%,#334155 100%)}
+.storybox .pics img{image-rendering:pixelated;max-height:94px;width:auto}
+.plot-act .storybox p,.storybox p{margin:6px 0;font-size:14.5px;line-height:1.45;color:#18181b}
+.plot-act .storybox p:last-child,.storybox p:last-child{margin-bottom:0}
+
+/* 14 Backstory Note Comics */
+.comic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:14px}
+@media(max-width:600px){.comic-grid{grid-template-columns:1fr}}
+.comic-card{background:var(--paper);border:2.5px solid var(--ink);box-shadow:4px 4px 0 #111;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.comic-note{background:#fef9c3;border:1.5px solid #ca8a04;padding:8px 10px;font-size:13.5px;line-height:1.4;color:#18181b}
+.comic-plan{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;line-height:1.35;color:#27272a}
+.comic-plan div{background:var(--soft);border:1px solid #d4d4d8;padding:5px 7px;border-radius:3px}
+.comic-plan b{display:block;font:800 10.5px ui-monospace,Consolas,monospace;text-transform:uppercase;color:#b45309;margin-bottom:2px}
+.comic-stage{cursor:zoom-in;border-radius:5px;transition:transform .12s ease}
+.comic-stage:hover{transform:translateY(-1px)}
+.comic-stage svg{display:block;width:100%;height:auto}
+.lb-svg{width:min(94vw,980px);max-height:78vh;background:#fffdf3;border:3px solid #facc15;padding:10px;border-radius:6px;display:none}
+.lb-svg svg{display:block;width:100%;height:auto}
 
 /* Playthrough Pace Bar */
 .pt-pace{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 12px;background:var(--paper);border:2px solid var(--ink);padding:8px 12px}
@@ -174,7 +196,7 @@ tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
   <nav class="toc" id="toc"></nav>
   <main id="main"></main>
 </div>
-<div class="lb" id="lb"><button type="button" class="lb-close" id="lbClose">✕ Close</button><img id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div></div>
+<div class="lb" id="lb"><button type="button" class="lb-close" id="lbClose">✕ Close</button><img id="lbImg" alt=""><div class="lb-svg" id="lbSvg"></div><div class="lb-cap" id="lbCap"></div></div>
 
 <script>window.QE_PASSIVE = true;</script>
 <script src="/js/firebase-config.js"></script>
@@ -453,8 +475,25 @@ function build() {
 
   const grab = f => { const m = f(); const bx = m.querySelector('.bx'); bx.querySelector('.go') && bx.querySelector('.go').remove(); const h = bx.innerHTML; m.remove(); return h; };
   const intro = grab(() => ADV.storyIntro()), rescue = grab(() => ADV.storyRescue());
+  const storyPic = (src, alt = '', w = 88) => src ? `<img src="${src}" width="${w}" alt="${esc(alt)}">` : '';
+  const chPrologue = `<div class="ch">Prologue · Year 0</div><h2>The Night of the Great Schism</h2>
+    <div class="pics schism">${storyPic(ic('prof'), 'Archimedes Cake', 78)}${storyPic(studioSrc('npc', 'lord_rote'), 'Inspector Rote', 74)}${storyPic(studioSrc('npc', 'marv42'), 'M.A.R.V.-42', 78)}${storyPic(studioSrc('boss', 'crumbmaw_combined'), 'Crumbmaw', 88)}</div>
+    <p>A thousand years ago, Biology, Chemistry, and Physics worked side by side inside <b>The First Lab</b> — warmed by deep Underworld vents and guarded peacefully by <b>Crumbmaw the Calorimetric Dragon</b>.</p>
+    <p>When the founders fell into a bitter dispute over freedom versus safety, <b>Inspector Rote</b> slammed the <b>Emergency Exam-Conditions Lockdown</b> mid-cycle. The Containment Vessel ruptured, unleashing <b>The Great Spillage</b> across the continent — and sending a cloud of muddled lab notes drifting onto Cakeland Island, where they became living <b>Scientific Misconceptions</b>.</p>`;
+  const ch2Card = `<div class="ch">Chapter 2 · The Deep Seam</div><h2>The Monsters Wake &amp; Magmaw's Warning</h2>
+    <div class="pics under">${storyPic(ic('mine'), 'Abandoned Mine', 66)}${storyPic(ic('superbug'), 'The Superbug', 72)}${storyPic(ic('rustwyrm'), 'The Rust Wyrm', 72)}${storyPic(ic('halflife'), 'Half-Life Horror', 72)}${storyPic(ic('magmaw'), 'Magmaw', 86)}</div>
+    <p>Freeing Professor Cake rattles the island's fragile balance: <b>The Superbug</b>, <b>The Rust Wyrm</b>, and <b>The Half-Life Horror</b> stir in the outer wastes, while the boards come off <b>The Abandoned Mine</b>.</p>
+    <p>Five floors down lies <b>The Underworld</b> — the ancient geothermal highway that once powered The First Lab. Down by the Lava Lake, Crumbmaw's cousin <b>Magmaw</b> is overheating because the old northern vents have clogged. Three sealed blast doors point outward to the continent.</p>`;
+  const chAct2Card = `<div class="ch">Act 2 · Across the Broken Bridge</div><h2>The Fractured Continent &amp; The Cobblestone Leak</h2>
+    <div class="pics">${storyPic(studioSrc('world', 'town_chapter_houses'), 'Lab City Guildhalls', 84)}${storyPic(studioSrc('npc', 'granny_mycelia'), 'Granny Mycelia', 68)}${storyPic(studioSrc('npc', 'baron_beaker'), 'Baron Von Beaker', 68)}${storyPic(studioSrc('npc', 'phys_leaders'), 'Sir Isaac Pip', 68)}${storyPic(studioSrc('npc', 'lord_rote'), 'Lord Rote', 68)}</div>
+    <p>With the Broken Bridge mended and the Ancient Gate reawakened, you cross onto the <b>60×38 Continent</b>. At its heart stands <b>Lab City</b> — built unknowingly right on top of the buried First Lab, where iridescent steam now hisses up through <b>The Cobblestone Leak</b>.</p>
+    <p>Four rival Guilds still argue 1,000 years after the Schism — while runaway jungles, copper-blue tides, stolen SI base units, and <b>14 First-Lab Sticky Notes</b> all point back to the same night in Year 0.</p>`;
+  const chAct3Card = `<div class="ch">Act 3 Finale · Beneath Lab City Fountain</div><h2>The Buried First Lab &amp; The Ancient Pact</h2>
+    <div class="pics lab">${storyPic(studioSrc('npc', 'marv42'), 'M.A.R.V.-42', 82)}${storyPic(studioSrc('boss', 'crumbmaw_combined'), 'Crumbmaw the Calorimetric Dragon', 92)}${storyPic(ic('magmaw'), 'Magmaw', 76)}${storyPic(ic('prof'), 'Professor Cake', 76)}</div>
+    <p>Using the bypass key hidden beneath Lab City Fountain, you descend into a corridor frozen since Year 0. There, the depressed brass terminal <b>M.A.R.V.-42</b> plays <b>Archimedes Cake's Final Log</b>.</p>
+    <p>The truth changes everything: <b>Crumbmaw was never baked or built</b> — he is the last <b>Ancient Calorimetric Dragon</b>, cousin to Magmaw, who came seeking a Cake only when the failing Seal woke him. Now five continent-wide dilemmas lie in your hands.</p>`;
 
-  sec('plot', 'The Whole Story & World Lore', 'Who Crumbmaw is · The Great Schism · Act 1 · Ch. 2 · Act 2 Continent · Act 3 Buried First Lab', `
+  sec('plot', 'The Whole Story & World Lore', 'Who Crumbmaw is · The Great Schism · 6 Illustrated Chapter Cards (Prologue → Act 3 Finale)', `
     <div class="plot-wrap">
       <div class="plot-act" style="--act-col:#b45309;background:#fffbeb">
         <div class="akick">Core Lore · What Is Crumbmaw?</div>
@@ -481,7 +520,8 @@ function build() {
           <li><b>Across Cakeland Island (Birth of the Misconceptions):</b> Worst of all, a psychic fog of half-finished, muddled lab notes escaped onto Cakeland Island — latching onto mushrooms, boulders, hydras, bacteria, rusted iron, and the island's old reactor, twisting them into living <b>Scientific Misconceptions</b>!</li>
         </ul>
         <p>In the aftermath, the surviving founders fled, sealed the central hatch from inside, shattered <b>The Broken Bridge</b>, locked <b>The Ancient Gate</b>, and withdrew to <b>The Equilibrium Valley</b> (founded by the peacekeepers who refused to pick a side). Only <b>M.A.R.V.-42</b> (the depressed brass monitoring terminal), the sentient <b>Forgotten Sourdough Starter</b> in the Cakelab Cellar, and <b>14 hastily scribbled Sticky Notes</b> survived to remember the truth. Centuries later, settlers forgot what lay underneath and built <b>Lab City</b> right on top of the buried First Lab cobblestones.</p>
-        <span class="plot-link">🔗 Connects to: The 14 First-Lab Sticky Notes (1 per zone) + The Forgotten Sourdough Starter (living eyewitness in the Cakelab Cellar).</span>
+        <div class="storybox" style="margin-top:10px">${chPrologue}</div>
+        <span class="plot-link" style="margin-top:10px">🔗 Connects to: <a href="#note-comics" style="color:#713f12">All 14 First-Lab Sticky Note Backstory Comics (below)</a> + The Forgotten Sourdough Starter (living eyewitness in the Cakelab Cellar).</span>
       </div>
 
       <div class="plot-act" style="--act-col:#16a34a">
@@ -497,7 +537,8 @@ function build() {
         <h3>The Monsters Wake, The Underworld &amp; Magmaw's Warning</h3>
         <p>Freeing Professor Cake unsettles the island's fragile equilibrium: deeper Misconceptions wake in the outer wastes — <b>The Superbug</b> (Petri Swamp), <b>The Rust Wyrm</b> (Scrap Heap Hills), and <b>The Half-Life Horror</b> (leaking out of the Old Reactor). Meanwhile, someone has pulled the boards off <b>The Abandoned Mine</b> at <code>(12,4)</code>.</p>
         <p>Digging five floors down unlocks the rusty lift to <b>The Underworld</b> — the ancient geothermal highway that once powered the First Lab! Down by the Lava Lake sits <b>Magmaw</b>, Crumbmaw's ancient subterranean cousin, running dangerously hot because the old containment vents leading north beneath the Great Inland Lake have clogged. Exploring the Underworld reveals three sealed blast doors heading outward toward the mainland. Once Chapter 2's bosses fall, Professor Cake finishes his ancestor's blueprints: he repairs <b>(0,4) The Broken Bridge</b> west toward Lab City and reawakens the blue runes on <b>(18,7) The Ancient Gate</b> east toward the Shallows and Oil-Fields.</p>
-        <span class="plot-link">🔗 Connects to: The 3 Metroidvania Underworld Loopback Shortcuts (UW1 Glowshroom ↔ Seed Vault · UW2 Crystal Gallery ↔ Shallows · UW3 Deep Vault ↔ Buried First Lab).</span>
+        <div class="storybox" style="margin-top:10px">${ch2Card}</div>
+        <span class="plot-link" style="margin-top:10px">🔗 Connects to: The 3 Metroidvania Underworld Loopback Shortcuts (UW1 Glowshroom ↔ Seed Vault · UW2 Crystal Gallery ↔ Shallows · UW3 Deep Vault ↔ Buried First Lab).</span>
       </div>
 
       <div class="plot-act" style="--act-col:#0284c7">
@@ -511,9 +552,8 @@ function build() {
           <div class="plot-thread" style="--tc:#d97706"><b>🌈 The Newtonians (Sir Isaac Pip, Mira, Tock, Bernie &amp; Hark)</b>Someone stole the <b>Standard SI Base Units</b> (<code>kg, m, s, N, V</code>) and clipped 3 cm off the Standard Metre, throwing clocks, gravity, magnets, and echoes into chaos. The twist: automated <b>First-Lab maintenance drones</b> stole them in a desperate bid to recalibrate the failing underground Containment Seal!</div>
           <div class="plot-thread" style="--tc:#64748b"><b>🏫 Crammer's Guild (Lord Rote, Proctor Margin &amp; The Librarian)</b>Behind the Over-Polite Turnstile on <i>The Syllabus</i> plateau, Lord Rote seems like a joyless exam-obsessed villain — until his archives reveal the truth: he remembers the devastation of the Great Schism and genuinely fears reckless experiments will trigger a Second Spillage and wake Crumbmaw in full fury!</div>
         </div>
+        <div class="storybox" style="margin-top:10px">${chAct2Card}</div>
         <p style="margin-top:10px">Weaving through all three rings are <b>3 Multi-Zone Quest Chains</b>: <b>Barnaby's Missing Mailbag</b> (Lab City → Sublimation Crags → Resit Shed, unlocking the Syllabus Pigeon Perch), <b>The Three Calibration Weights</b> (Clockfields → Magnetic Badlands → Prism Peaks, opening the Fault-Line Passage), and hunting down <b>All 14 First-Lab Sticky Notes</b> — funny, human 1,000-year-old fragments that gradually reconstruct the exact night the Schism happened and reveal Crumbmaw's true nature.</p>
-        ${hasExp ? `<details style="margin-top:8px;border:1.5px solid #ca8a04;background:#fffbeb;padding:8px 12px"><summary style="font-weight:800;cursor:pointer">📜 Read the Full 14 First-Lab Sticky Notes Clue Trail (#1 → #14)</summary>
-          <div class="grid" style="--w:300px;margin-top:8px">${BL_END.ALL_14_NOTES.map(n => `<div class="note-card">${esc(n)}</div>`).join('')}</div></details>` : ''}
       </div>
 
       <div class="plot-act" style="--act-col:#dc2626">
@@ -526,12 +566,32 @@ function build() {
           <li><b>Stage 3 · Archimedes Cake's Final Log (The Truth of Crumbmaw):</b> M.A.R.V.-42 plays the founding archivist's final recording — revealing that Crumbmaw is the last <b>Ancient Calorimetric Dragon</b>, cousin to Magmaw, who kept the continent's deep vents calm under the Ancient Pact until the Great Schism ruptured the Containment Vessel and broke the peace.</li>
           <li><b>Stage 4 · The 5 Morally Grey Continent Dilemmas (+150 coins &amp; True Epilogue):</b> There is no cartoon villain to punch — you and all four Guild leaders (plus Professor Cake) make 5 real science-and-community choices that heal the 1,000-year Great Schism, decide whether to honour Crumbmaw's Ancient Pact or engineer a mechanical valve, and set the stage for the ultimate school-wide <b>Crumbmaw Awakened</b> World Boss event!</li>
         </ol>
+        <div class="storybox" style="margin:10px 0 12px">${chAct3Card}</div>
         ${hasExp ? `<div class="wrapx" style="border-width:1.5px"><table><thead><tr><th>Dilemma</th><th>Choice A</th><th>Choice B</th></tr></thead><tbody>
           ${BL_END.DILEMMAS.map(d => `<tr><td><b>${esc(d.id)} · ${esc(d.title)}</b></td><td class="small"><b>A:</b> ${esc(d.a)}</td><td class="small"><b>B:</b> ${esc(d.b)}</td></tr>`).join('')}
         </tbody></table></div>` : ''}
       </div>
     </div>
   `);
+
+  if (hasExp && BL_END.NOTE_COMICS) {
+    sec('note-comics', '14 Backstory Sticky Note Comics', 'Every 1,000-year-old First-Lab Sticky Note (#1 → #14) planned & sketched as a 3-panel comic — click any comic to enlarge!', `
+      <p class="lede">Each Sticky Note players uncover across the 14 zones unlocks both the original 1,000-year-old note AND its sketched 3-panel flashback comic (also displayed directly inside the in-game <b>First-Lab Sticky Notes Archive</b>!). Click any comic strip to zoom in full-screen.</p>
+      <div class="comic-grid">
+        ${BL_END.NOTE_COMICS.map((c, idx) => `
+          <div class="comic-card">
+            <div class="comic-note">${esc(BL_END.ALL_14_NOTES[idx] || '')}</div>
+            <div class="comic-plan">
+              ${c.plan.map((beat, bi) => `<div><b>Panel ${bi + 1}</b>${esc(beat)}</div>`).join('')}
+            </div>
+            <div class="comic-stage" data-zoom-comic="${c.num}" title="Click to zoom comic #${c.num}">
+              ${BL_END.renderNoteComic(c.num)}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `);
+  }
 
   sec('playthrough', 'Typical Full Playthrough Pacing', 'expected levels, hours, active days & IGCSE questions answered across the plot', `
     <p class="lede">Grounded directly in live progression math: <b>Levels 1–5</b> pure XP; <b>Level 6+</b> gated by secured Double Award spec points (Lv 6 = 3 pts, Lv 7 = 7 pts, Lv 8 = 12 pts, then +5 pts/level); <b>~8–10 Qs answered</b> per secured spec point; and every Act 2+ encounter recording real spec mastery via <code>QE.recordAnswer()</code>.</p>
@@ -550,10 +610,10 @@ function build() {
   addGroup('3. Approved Gallery');
   addPartBanner('green', 'Part 3 · The Approved Gallery (Live + Locked-In Expansion)', 'Everything currently live or approved, broken cleanly into Zones, Bosses, Monsters, NPCs, Factions, Dungeons, Items, Shops, Missions & Sprites');
 
-  /* 3.1 Zones, Gates, Shortcuts & All 49 POIs */
+  /* 3.1 Zones, Gates, Shortcuts & All POIs */
   if (hasExp) {
-    const poiGroup = p => p.boss ? 'Zone Bosses (10)' : p.den ? 'Solo Den Mobs (9)' : p.dun ? 'Dungeons v2 & Pathways (7)' : p.shop ? 'Zone Micro-Shops (5)' : p.odd ? 'Roadside Oddities (6)' : p.cove ? 'Secret Treasure Coves (3)' : 'Landmarks, Hubs & Guildhalls (9)';
-    const poiGroups = ['Landmarks, Hubs & Guildhalls (9)', 'Zone Bosses (10)', 'Solo Den Mobs (9)', 'Dungeons v2 & Pathways (7)', 'Zone Micro-Shops (5)', 'Roadside Oddities (6)', 'Secret Treasure Coves (3)'];
+    const poiGroup = p => p.boss ? 'Zone Bosses' : p.den ? 'Solo Den Mobs' : p.dun ? 'Dungeons v2 & Pathways' : p.shop ? 'Zone Micro-Shops' : p.odd ? 'Roadside Oddities & Encounters' : p.cove ? 'Secret Treasure Coves' : 'Landmarks, Hubs & Guildhalls';
+    const poiGroups = ['Landmarks, Hubs & Guildhalls', 'Zone Bosses', 'Solo Den Mobs', 'Dungeons v2 & Pathways', 'Zone Micro-Shops', 'Roadside Oddities & Encounters', 'Secret Treasure Coves'];
     const perches = [
       { name: 'Lab City (Main Perch)', req: 'Unlocked on arrival' },
       { name: 'The Equilibrium Valley (Rivendell)', req: 'Unlocked on arrival' },
@@ -563,7 +623,7 @@ function build() {
       { name: 'Prism Peaks (Newtonians HQ)', req: 'Clear Gate G7 (Broken Prism Switchbacks)' },
       { name: 'The Syllabus (Crammer\'s HQ)', req: 'Clear Gate G8 OR finish Chain 1 (Barnaby\'s Mailbag)' }
     ];
-    sec('gal-zones', 'Zones, Pacing Gates & All 49 POIs', `${BL_EXP.ZONES.length} zones · ${BL_EXP.GATES.length} gates · ${BL_EXP.UNDERWORLD_LINKS.length} Underworld tunnels · ${BL_EXP.POIS.length} POIs`, `
+    sec('gal-zones', `Zones, Pacing Gates & All ${BL_EXP.POIS.length} POIs`, `${BL_EXP.ZONES.length} zones · ${BL_EXP.GATES.length} gates · ${BL_EXP.UNDERWORLD_LINKS.length} Underworld tunnels · ${BL_EXP.POIS.length} POIs`, `
       <div class="wrapx"><table><thead><tr><th>Zone</th><th class="n">Ring</th><th>Centre</th><th>Overview</th></tr></thead><tbody>
         ${BL_EXP.ZONES.map(z => `<tr><td><b>${esc(z.name)}</b></td><td class="n">Ring ${z.ring}</td><td><code>${z.c},${z.r}</code></td><td class="small">${esc(z.desc)}</td></tr>`).join('')}
       </tbody></table></div>
@@ -1182,7 +1242,7 @@ function render() {
       <div class="pt-kpi g"><div class="lbl">Story Clear Time (Act 1 → Act 3)</div><div class="big">${m.time}</div><div class="sub">${m.subTime}</div></div>
       <div class="pt-kpi y"><div class="lbl">Adventurer Level at Finale</div><div class="big">${m.lv}</div><div class="sub">${m.subLv}</div></div>
       <div class="pt-kpi"><div class="lbl">IGCSE Questions Answered</div><div class="big">${m.qs}</div><div class="sub">${m.subQs}</div></div>
-      <div class="pt-kpi r"><div class="lbl">Act 2+ Continent Scale</div><div class="big">49 POIs · 19 Fights</div><div class="sub">10 Bosses · 9 Solo Dens · 7 Dungeons · 5 Shops · 13 Classes</div></div>`;
+      <div class="pt-kpi r"><div class="lbl">Act 2+ Continent Scale</div><div class="big">${hasExp ? BL_EXP.POIS.length : 50} POIs · 19 Fights</div><div class="sub">10 Bosses · 9 Solo Dens · 7 Dungeons · 5 Shops · 13 Classes</div></div>`;
     if ($('ptBody')) $('ptBody').innerHTML = m.rows.map(r => `<tr class="${r[7] ? 'pt-end' : ''}"><td><b>${r[0]}</b></td><td><b>${r[1]}</b></td><td>${r[2]}</td><td><b>${r[3]}</b></td><td>${r[4]}</td><td><b>${r[5]}</b></td><td class="small">${r[6]}</td></tr>`).join('');
   };
   drawPT('typical');
@@ -1245,10 +1305,22 @@ function render() {
     navigator.clipboard ? navigator.clipboard.writeText(txt).then(() => { $('pendCopy').textContent = 'Copied ✓'; setTimeout(() => $('pendCopy').textContent = '📋 Copy Review Notes', 1600); }) : prompt('Copy review notes:', txt);
   };
 
-  /* Sprite zoom lightbox */
+  /* Sprite & Comic zoom lightbox */
   document.addEventListener('click', e => {
+    const comicEl = e.target.closest('[data-zoom-comic]');
+    if (comicEl && typeof BL_END !== 'undefined' && BL_END.renderNoteComic) {
+      const n = +comicEl.dataset.zoomComic;
+      $('lbImg').style.display = 'none';
+      $('lbSvg').style.display = 'block';
+      $('lbSvg').innerHTML = BL_END.renderNoteComic(n);
+      $('lbCap').textContent = BL_END.ALL_14_NOTES[n - 1] || `Sticky Note #${n}`;
+      $('lb').classList.add('on');
+      return;
+    }
     const img = e.target.closest('img[data-zoom]');
     if (!img) return;
+    $('lbSvg').style.display = 'none'; $('lbSvg').innerHTML = '';
+    $('lbImg').style.display = 'block';
     $('lbImg').src = img.src; $('lbCap').textContent = img.dataset.zoom; $('lb').classList.add('on');
   });
   $('lbClose').onclick = () => $('lb').classList.remove('on');
