@@ -19,3 +19,9 @@ Once the `staging` code is live on `main`, publish **both** full hardened rule f
 - **What happens on the first live night after the merge:** every student's progress is set from their old data. Students who already held all three key pieces keep their bosses and stay in Chapter 2; everyone else goes back to Chapter 1, and every boss is back at full health for them. Nothing to run by hand.
 - **Until the merge:** staging no longer runs the night on its own (it shares the live database), so live nights keep running on the live code. Opening the staging map is safe.
 - **After the merge:** check `/admin/` → Breadventure Land → *Each student's progress*. Tick any boss a student really was there for, if you want to give it back.
+
+## Also in this release (12 Dec 2026) — nothing to do by hand
+- **Underworld expansion:** rows 25–33 added below the old Underworld (Geode Hollows, Root Tangle, Thermal Springs safe camp with a rest spot, stall and spring, the Deep Road loop). Three sealed areas show on the map behind locked doors; they can't be entered or receive chests.
+- **Flex Lactic**, the roaming arm-wrestler on the surface: his position comes from the date and time (no database writes). Each student's once-a-day match is saved as `bland/state/$uid/wrestleDay`.
+- **Admin test tools** (the 🧙 button on the map, teacher accounts only): free moves, wizard look, level override. An admin's boss fights run as a private copy, so they never change a student's boss.
+- **The mainland continent stays teacher-only on live**, even for students who reach Chapter 3 (`CONTINENT_LIVE = false` in `breadventure/adventurer-map.html`). Students in Chapter 3 see "the mainland opens soon".

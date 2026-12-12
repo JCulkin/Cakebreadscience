@@ -244,7 +244,7 @@ const VB_W = Math.ceil(W3 * (COLS + 0.5) + 8);
 if (!S.dens) S.dens = {};
 const denHp = k => { const d = S.dens[k]; if (!d) return PLACES[k].max; if (d.back) return d.back > S.day ? 0 : PLACES[k].max; return d.hp; };
 S.boss = Object.assign({}, BL.BOSS_MAX, S.boss || {});
-const TYPE = { monster: 'Small monster', cage: 'Rescue', boss: 'Boss', worldboss: 'World boss', dungeon: 'Dungeon', shop: 'Shop', home: 'Safe place', event: 'Mystery', lift: 'The way up', locked: 'Locked — for later', sight: 'Landmark' };
+const TYPE = { monster: 'Small monster', cage: 'Rescue', boss: 'Boss', worldboss: 'World boss', dungeon: 'Dungeon', shop: 'Shop', home: 'Safe place', rest: 'Safe camp', event: 'Mystery', lift: 'The way up', locked: 'Locked — for later', sight: 'Landmark' };
 
 /* ===================== geometry ===================== */
 const key = (c, r) => c + ',' + r, unkey = k => k.split(',').map(Number);
@@ -269,7 +269,7 @@ function setLayer() {
 const neighbours = (c, r) => [0, 1, 2, 3, 4, 5].map(d => nb(c, r, d)).filter(([x, y]) => inMap(x, y));
 const isWater = (c, r) => !inMap(c, r) || WATER.has(T_AT(c, r));
 const sealed = P => P && (['locked', 'worldboss'].includes(P.type) || (P.type === 'cage' && S.chapter < 2 && ADV.keys() < 3) || (P.ch || 1) > S.chapter);
-const walkable = (c, r) => inMap(c, r) && !isWater(c, r) && !sealed(PLACES[key(c, r)]);
+const walkable = (c, r) => inMap(c, r) && !isWater(c, r) && !(LAND[T_AT(c, r)] || {}).sealed && !sealed(PLACES[key(c, r)]);
 const cube = (c, r) => { const x = c - (r - (r & 1)) / 2; return [x, r, -x - r]; };
 const dist = (a, b) => { const p = cube(...a), q = cube(...b); return Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), Math.abs(p[2] - q[2])); };
 const hash = (c, r, s = 0) => { let h = (c * 374761393 + r * 668265263 + s * 2246822519) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -313,8 +313,12 @@ function buildPeople() {
   });
   S.people = PEOPLE.map(p => p.at);
 }
-const ME_FACE = PIXEL.portrait(ADV.look());
+let ME_FACE = PIXEL.portrait(ADV.look());
 let ME_FIG; try { ME_FIG = PIXEL.figure(ADV.eq(), ADV.look()); } catch (e) { ME_FIG = PIXEL.figure({}, PIXEL.DEFAULT); }
+const refreshMe = () => { try { ME_FACE = PIXEL.portrait(ADV.look(), ADV.eq()); ME_FIG = PIXEL.figure(ADV.eq(), ADV.look()); } catch (e) {} };
+/* admin test tools (12 Dec 2026): free moves for the teacher's account (topped back up to 99 whenever the map syncs) */
+const ADMIN_FREE = () => IS_ADMIN() && ADV.adminOpts().moves;
+const adminTopUp = () => { if (ADMIN_FREE() && S.moves < 99) S.moves = 99; };
 /* bosses: hurt frame when damaged since your last look (with a shake) or under a third health; defeated frame at 0 */
 let HITNOW = {};
 const bossIcon = (k, P) => { const hp = S.boss[k]; return icon(P.icon + (hp === 0 ? '_down' : (HITNOW[k] || hp <= P.max * .34) && ADV.ICONS[P.icon + '_hurt'] ? '_hurt' : '')); };
@@ -340,7 +344,7 @@ function lastStop() { return S.at; }
 function stayUseful(k) { const P = PLACES[k]; if (!P) return false;
   if (P.type === 'boss') return (P.ch || 1) <= S.chapter && S.boss[k] > 0;
   if (P.type === 'monster') return denHp(k) > 0;
-  if (P.type === 'home') return S.restDay !== QE.TODAY;
+  if (P.type === 'home' || P.type === 'rest') return S.restDay !== QE.TODAY;
   if (P.type === 'event') return S.puddleDay !== QE.TODAY;
   return false; }
 function reachable() {
@@ -369,7 +373,7 @@ const REGIONS = (() => {
     const t = T_AT(c, r); if (seen.has(key(c, r)) || 'BsT~='.includes(t)) continue;
     const cells = [], q = [[c, r]]; seen.add(key(c, r));
     while (q.length) { const [a, b] = q.pop(); cells.push(key(a, b)); for (const [x, y] of neighbours(a, b)) if (!seen.has(key(x, y)) && T_AT(x, y) === t) { seen.add(key(x, y)); q.push([x, y]); } }
-    if (cells.length >= 4) out.push({ cells, name: WATER.has(t) ? WATER_NAME[t][0] : LAND[t].name, water: WATER.has(t) });
+    if (cells.length >= 4) out.push({ cells, t, name: WATER.has(t) ? WATER_NAME[t][0] : LAND[t].name, water: WATER.has(t), sealed: !WATER.has(t) && !!LAND[t].sealed });
   }
   return out;
 })();
@@ -377,7 +381,7 @@ const mapLabel = (x, y, txt, water, rot) => `<text class="rgn${water ? ' wtr' : 
 function regionLabels(vis) {
   let h = ''; const done = {};
   REGIONS.slice().sort((a, b) => b.cells.length - a.cells.length).forEach(R => {   /* one label per name: its biggest patch */
-    const seen = R.cells.filter(k => vis.has(k)); if (layerOf(R.cells[0]) !== LAYER || seen.length < 4 || done[R.name]) return; done[R.name] = 1;
+    const seen = R.cells.filter(k => vis.has(k)); if (R.sealed || layerOf(R.cells[0]) !== LAYER || seen.length < 4 || done[R.name]) return; done[R.name] = 1;
     const pts = seen.map(k => center(...unkey(k))), cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
     let best = null, bd = 1e9;
     seen.forEach((k, i) => { if (PLACES[k] || k === S.at) return; const [c, r] = unkey(k), crowd = [-2, -1, 1, 2].filter(o => PLACES[key(c + o, r)] || key(c + o, r) === S.at).length;   /* keep clear of sprites on the same row */
@@ -440,6 +444,7 @@ function renderMap() {
         }
       }
       land += `<polygon points="${hexPts(x, y, HEXR + .5)}" fill="${fill}" stroke="${shade(L.col, -.14)}" stroke-width=".9"/>`;
+      if (L.sealed) land += `<polygon points="${hexPts(x, y, HEXR + .5)}" fill="#05040a" opacity=".42"/><line x1="${(x - 12).toFixed(1)}" y1="${(y + 8).toFixed(1)}" x2="${(x + 12).toFixed(1)}" y2="${(y - 8).toFixed(1)}" stroke="#ffffff14" stroke-width="2"/>`;
       /* Subtle top-edge sunlight rim (WNW→N→ENE) */
       const u4 = corner(x, y, 4, HEXR - 1.3), u5 = corner(x, y, 5, HEXR - 1.3), u0 = corner(x, y, 0, HEXR - 1.3);
       land += `<polyline points="${[u4, u5, u0].map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${DARK ? '#ffffff1a' : '#ffffff45'}" stroke-width="1.5" stroke-linecap="round"/>`;
@@ -466,7 +471,7 @@ function renderMap() {
           }
         });
         /* the Magma Vents and the Old Pipeworks puff steam (12 Dec Underworld rebuild) */
-        if ((t === 'v' || t === 'p') && hash(c, r, 50) < (t === 'v' ? .9 : .45)) decor += `<circle class="steam" style="animation-delay:-${(hash(c, r, 51) * 3).toFixed(1)}s" cx="${(x - 6 + hash(c, r, 52) * 12).toFixed(1)}" cy="${(y - 2).toFixed(1)}" r="5" fill="#f1f5f9"/>`;
+        if ((t === 'v' || t === 'p' || t === 't') && hash(c, r, 50) < (t === 'v' ? .9 : t === 't' ? .7 : .45)) decor += `<circle class="steam" style="animation-delay:-${(hash(c, r, 51) * 3).toFixed(1)}s" cx="${(x - 6 + hash(c, r, 52) * 12).toFixed(1)}" cy="${(y - 2).toFixed(1)}" r="5" fill="#f1f5f9"/>`;
       }
     }
     if (t === 'B') {
@@ -499,6 +504,7 @@ function renderMap() {
         things += `<rect x="${x - 20}" y="${y + 16}" width="40" height="6" fill="#fff" stroke="#111" stroke-width="1.2"/><rect x="${x - 19.4}" y="${y + 16.6}" width="${38.8 * hp / P.max}" height="4.8" fill="#e11d48"/>`;
       }
       if (P.type === 'locked') things += img(icon('lock'), x + 7, y - 24, 14);
+      if (P.type === 'dungeon') things += `<circle cx="${(x - 17).toFixed(1)}" cy="${(y - 17).toFixed(1)}" r="10" fill="#fde68a" opacity=".35" class="glint"/>` + img(icon('dskull'), x - 25, y - 25, 16);   /* 12 Dec: every dungeon gets a skull-and-crossbones badge */
       { const need = P.type === 'dungeon' ? (k === MINE ? 'mine' : 'dungeons') : P.stock ? 'shop' : null;   // not yet for you: padlock + level
         if (need && !ADV.can(need) && (P.ch || 1) <= S.chapter) things += img(icon('lock'), x + 6, y - 26, 15) + `<text x="${x + 13}" y="${y + 21}" text-anchor="middle" font-size="9" font-weight="900" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="2.5">Lv ${ADV.unlockLv(need)}</text>`; }
       if (P.type === 'worldboss') things += `<text x="${x + 18}" y="${y - 18}" font-size="12" font-weight="900" fill="#334155">z</text><text x="${x + 25}" y="${y - 26}" font-size="9" font-weight="900" fill="#334155">z</text>`;
@@ -518,6 +524,7 @@ function renderMap() {
     hits += `<polygon class="hit" data-k="${k}" points="${hexPts(x, y)}"/>`;
   }
   /* fog also covers the sea round the edge of the map */
+  if (!DARK) { const RK = roamK(); if (vis.has(RK)) { const [rx, ry] = center(...unkey(RK)); things += `<ellipse cx="${rx}" cy="${ry + 12}" rx="13" ry="3.5" fill="#0004"/>` + img(icon(S.wrestleDay === QE.TODAY ? 'flexer_tired' : 'flexer'), rx - 20, ry - 30, 40, `class="idle"`) + `<text x="${rx}" y="${ry + 24}" text-anchor="middle" font-size="10" font-weight="900" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="3">${S.wrestleDay === QE.TODAY ? 'zzz' : '💪 Challenge!'}</text>`; } }
   const seen = S.visited.map(unkey);
   for (let r = R0 - 2; r <= R1 + 1; r++) for (let c = -2; c <= COLS + 1; c++) {
     if (inL(c, r) || revealAll || seen.some(p => dist(p, [c, r]) <= SIGHT) || (S.lifted || []).some(k => dist(unkey(k), [c, r]) <= 4)) continue;
@@ -564,6 +571,11 @@ function renderMap() {
     else if (ev === 'coins' && vis.has('6,5')) { const [sx, sy] = center(6, 5); atmo = `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="54" fill="#facc15" opacity=".16" pointer-events="none"/>`; }
   }
   svg.style.background = DARK ? (revealAll ? '#2b2733' : '#0e0d14') : revealAll ? '#4f9fd1' : '#e4e8ed';   /* letterbox edges match the fog */
+  /* sealed parts of the Underworld (12 Dec): always named through the darkness with a padlock, so players know there's more to come */
+  if (DARK) REGIONS.filter(R => R.sealed && layerOf(R.cells[0]) === 1).forEach(R => {
+    const pts = R.cells.map(k => center(...unkey(k))), cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+    fogTop += img(icon('lock'), cx - 9, cy - 22, 18, 'opacity=".9"') + `<text class="rgn" x="${cx.toFixed(1)}" y="${(cy + 10).toFixed(1)}" text-anchor="middle" style="fill:#c4b5fd">${R.name}</text><text x="${cx.toFixed(1)}" y="${(cy + 23).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="900" fill="#a78bfa" paint-order="stroke" stroke="#0e0d14" stroke-width="3">SEALED · A LATER CHAPTER</text>`;
+  });
   svg.innerHTML = `<defs><filter id="fogblur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>
 </defs>
     <rect y="${HEXR * 1.5 * (R0 - 2)}" width="${VB_W}" height="${HEXR * 1.5 * (R1 - R0 + 4)}" fill="${DARK ? '#2b2733' : '#4f9fd1'}"/>${water}${land}${ridges}${coast}<g>${roads}</g><g>${decor}</g><g>${regionLabels(vis)}</g>${things}${atmo}
@@ -582,7 +594,7 @@ function renderHud() {
     <div class="st"><span title="Coins">${ui('coin')} ${S.coins}</span></div>
     <div class="moves" title="${S.bonus ? `Includes ${S.bonus} extra from your teacher (kept until you use them)` : ''}">Moves ${S.moves > 8 ? `<b style="font-size:15px">${S.moves} left</b>` : S.moves ? [...Array(S.moves)].map((_, i) => `<span>${i + 1}</span>`).join('') : '<span class="used" style="width:auto;border-radius:11px;padding:0 7px">none left</span>'}${S.bonus ? ' ' + ui('gift', 15) : ''}</div></div>
     <div class="hud-r">${conn === 'live' ? `<span class="conn ok" title="Synced with the shared world · boss fights happen at midnight">● Live · ${PEOPLE.length + 1} player${PEOPLE.length ? 's' : ''}</span>` : conn === 'connecting' ? `<span class="conn wait" title="Connecting to the shared world">◌ Connecting…</span>` : conn === 'other-tab' ? `<span class="conn off" title="Paused because the map is open in another window">● Open in another window</span>` : `<span class="conn off" title="Viewing map only — actions locked until reconnected">● Offline (view only)</span>`}
-    <div class="tools"><button class="btn alt" id="meBtn" title="Find me on the map">${ui('pin', 15)}<span class="t"> Find me</span></button><button class="btn alt" id="repBtn" title="Morning report">${ui('scroll', 15)}<span class="t"> Report</span></button>${IS_ADMIN() ? `<button class="btn alt" id="peekBtn" title="Admin: look at the other layer">${LAYER ? '⬆' : '⬇'}<span class="t"> ${LAYER ? 'Surface' : 'Underworld'}</span></button><button class="btn alt" id="fogBtn" title="Admin: see the whole map">${revealAll ? `${ui('fog', 15)}<span class="t"> Fog on</span>` : `${ui('eye', 15)}<span class="t"> Whole map</span>`}</button>` : ''}</div></div>`;
+    <div class="tools"><button class="btn alt" id="meBtn" title="Find me on the map">${ui('pin', 15)}<span class="t"> Find me</span></button><button class="btn alt" id="repBtn" title="Morning report">${ui('scroll', 15)}<span class="t"> Report</span></button>${IS_ADMIN() ? `<button class="btn alt" id="adminBtn" title="Admin test tools: free moves, wizard look, set your level">🧙<span class="t"> Admin</span></button><button class="btn alt" id="peekBtn" title="Admin: look at the other layer">${LAYER ? '⬆' : '⬇'}<span class="t"> ${LAYER ? 'Surface' : 'Underworld'}</span></button><button class="btn alt" id="fogBtn" title="Admin: see the whole map">${revealAll ? `${ui('fog', 15)}<span class="t"> Fog on</span>` : `${ui('eye', 15)}<span class="t"> Whole map</span>`}</button>` : ''}</div></div>`;
   $('questbar').innerHTML = S.chapter < 2 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 1 · your quest</small><b>Free the Professor</b><span>${[0, 1, 2].map(i => `<span style="opacity:${i < ADV.keys() ? 1 : .22}">${ui('key', 15)}</span>`).join('')} ${ADV.keys()}/3 key pieces</span></div>`
     : S.chapter < 3 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 2 · your quest</small><b>The monsters wake</b><span>${BL.CH2.map(k => `<span style="opacity:${S.boss[k] === 0 ? .4 : 1};${S.boss[k] === 0 ? 'text-decoration:line-through' : ''}">${esc(PLACES[k].name.replace(/^The /, ''))}</span>`).join(' · ')} · ${BL.CH2.filter(k => S.boss[k] === 0).length}/3 beaten</span></div>`
     : `<img src="${icon('prof')}" alt=""><div><small>Chapter 3 · your quest</small><b>Across the Broken Bridge</b><span>The Professor is working from his ancestor's blueprints. The mainland opens soon.</span></div>`;
@@ -608,6 +620,7 @@ function renderHud() {
   $('repBtn').onclick = () => showReport();
   $('meBtn').onclick = () => { const m = document.querySelector('#map .pp[data-p="me"]'); if (m && m.scrollIntoView) m.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); };
   if ($('fogBtn')) $('fogBtn').onclick = () => { revealAll = !revealAll; renderAll(); };
+if ($('adminBtn')) $('adminBtn').onclick = () => { sel = null; renderMap(); renderAdmin(); };
   if ($('peekBtn')) $('peekBtn').onclick = () => { const other = LAYER ? 0 : 1; peek = other === layerOf(S.at) ? null : other; sel = null; renderMap(); renderHud(); renderPanel(); renderLegend(); };
   if ($('spellBtn')) $('spellBtn').onclick = showSpells;
 }
@@ -631,6 +644,65 @@ const SPELLS = BL.SPELL_INFO.map(sp => Object.assign({}, sp, SPELL_FN[sp.id])); 
    Answers go through QE.recordAnswer, so they count towards securing spec points like a mission. */
 const FLOOR_COINS = BL.FLOOR_COINS;
 let actionBusy = false;
+/* ===================== the roaming arm-wrestler (12 Dec 2026): Flex Lactic. Position from bland.js roamerAt(); the match is here.
+   A tug-of-war: every right answer pushes his arm down, every wrong one lets him push yours. He gets stronger as you level up,
+   so he's always a proper fight. Once a day; win a brew (or two), coins and sometimes a random item. */
+const roamK = () => BL.roamerAt(QE.TODAY);
+async function wrestle() {
+  if (!shared || !isActiveTab() || actionBusy || S.wrestleDay === QE.TODAY || S.at !== roamK()) return;
+  actionBusy = true; S.wrestleDay = QE.TODAY;
+  const lockedOk = await persist();   // lock today's match first so refreshing can't replay it
+  actionBusy = false;
+  if (!lockedOk) { S.wrestleDay = null; renderAll(); return; }
+  const R = BL.ROAMER, st = ADV.stats(), you = Math.max(st.str, fightStr('b')), lvl = st.l;
+  const him = Math.round(12 + lvl * 2.6 + Math.max(0, lvl - 10) * 1.5);   // scales with you: always a proper fight
+  const push = () => Math.max(7, Math.min(22, Math.round(15 * you / him + Math.random() * 4)));
+  const shove = () => Math.max(10, Math.min(26, Math.round(17 * him / you + Math.random() * 4)));
+  const keys = new Set(); QE.allSubs().forEach(s => s.keys.forEach(x => keys.add(x)));
+  const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pool = sh(QUESTIONS.filter(q => keys.has(q.s) && !q.dg && (Array.isArray(q.o) || q.tf !== undefined)));
+  const byLv = l => pool.filter(q => (q.lv || 1) === l);
+  const plan = [1, 2, 2, 2, 3, 2, 3, 3, 3, 3, 3, 3], used = new Set();
+  const nextQ = i => { for (const l of [plan[i], plan[i] - 1, plan[i] + 1, 1, 2, 3]) { const q = byLv(l).find(x => !used.has(x.id)); if (q) { used.add(q.id); return QE.inst(q); } } return null; };
+  const W = { bar: 50, i: 0, right: 0 };
+  QE.busy = true;
+  const body = $('dunBody'), m = $('dunModal'); m.classList.add('on');
+  const barHtml = () => `<div style="position:relative;height:22px;border:2px solid #fff;background:linear-gradient(90deg,#dc2626 0 50%,#16a34a 50% 100%);margin:8px 0 4px"><div style="position:absolute;top:-6px;left:calc(${W.bar}% - 9px);width:18px;height:30px;background:#facc15;border:2px solid #111;transition:left .4s"></div></div><div class="small" style="display:flex;justify-content:space-between"><span>${esc(R.name)} wins</span><span>You win</span></div>`;
+  const finish = async win => {
+    let got = [];
+    if (win) {
+      const coins = coinsX(Math.min(60, 15 + lvl * 2)); S.coins = S.coins + coins; got.push(`${ui('coin', 15)} ${coins} coins`);
+      const bk = Object.keys(BL.BREWS), nb = Math.random() < .35 ? 2 : 1;
+      for (let n = 0; n < nb; n++) { const b = bk[Math.floor(Math.random() * bk.length)]; S.brews[b] = (S.brews[b] || 0) + 1; got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`); }
+      if (Math.random() < .12) { const items = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !(QE.game.bag || []).includes(i.id));
+        if (items.length) { const it = items[Math.floor(Math.random() * items.length)]; QE.game.bag = (QE.game.bag || []).concat(it.id); QE.game.lastLoot = it.id; got.push(`${ui('chest', 15)} ${esc(it.name)}`); } }
+      QE.tally('wrestle_win'); LOG('•', `Beat ${R.name} at arm wrestling: ${got.map(g => g.replace(/<[^>]+>/g, '').trim()).join(', ')}`);
+    } else { S.coins = S.coins + 3; QE.tally('wrestle_loss'); LOG('•', `Lost an arm wrestle to ${R.name}`); }
+    QE.gameChanged(); await persist();
+    body.innerHTML = `<h2 style="margin:0">${win ? 'You win!' : `${esc(R.name)} wins`}</h2><img class="px" src="${icon(win ? 'flexer_tired' : 'flexer')}" width="96" alt="" style="display:block;margin:8px auto">${barHtml()}
+      <p>${win ? R.win : R.lose}</p>${win ? `<p class="lt"><b>Prize:</b> ${got.join(' · ')}</p>` : `<p class="lt">+3 coins for trying. He'll be somewhere else tomorrow.</p>`}
+      <button class="btn gold" id="wrDone">Back to the map</button>`;
+    $('wrDone').onclick = () => { m.classList.remove('on'); QE.busy = false; renderAll(); };
+  };
+  const ask = () => {
+    const q = nextQ(W.i); if (!q) return finish(W.bar > 50);
+    let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : sh(q.o.map((o, j) => [o, j === 0]));
+    body.innerHTML = `<h2 style="margin:0">${ui('sword')} Arm wrestle: ${esc(R.name)}</h2><div class="small">Question ${W.i + 1} · right answers push his arm down, wrong ones let him push yours · ${lvLabel(q)}</div>${barHtml()}
+      <p class="cap" style="font-style:italic">${R.taunts[W.i % R.taunts.length]}</p>
+      <div class="dq">${nuc((q.tf !== undefined ? 'True or false? ' : '') + q.q)}</div><div class="dopts">${opts.map(([t], j) => `<button class="dopt" data-idx="${j}">${nuc(t)}</button>`).join('')}</div><div id="wrFb"></div>`;
+    body.querySelectorAll('.dopt').forEach(b => b.onclick = () => {
+      if (!shared || !isActiveTab()) return;
+      const idx = +b.dataset.idx, ok = !!(opts[idx] && opts[idx][1]);
+      body.querySelectorAll('.dopt').forEach((o, j) => { o.disabled = true; if (opts[j] && opts[j][1]) o.classList.add('right'); }); if (!ok) b.classList.add('wrong');
+      QE.recordAnswer(q, ok);
+      const d = ok ? push() : -shove(); W.bar = Math.max(0, Math.min(100, W.bar + d)); W.i++; if (ok) W.right++;
+      const done = W.bar >= 100 || W.bar <= 0 || W.i >= plan.length;
+      $('wrFb').innerHTML = `<div class="dx"><b class="${ok ? 'good' : 'bad'}">${ok ? `Right: you push ${d}!` : `Wrong: he shoves back ${-d}.`}</b> ${nuc(q.x || '')}</div><button class="btn gold" id="wrNext">${done ? 'See who won' : 'Next question →'}</button>`;
+      $('wrNext').onclick = () => done ? finish(W.bar >= 100 || (W.bar > 50 && W.bar < 100 && W.i >= plan.length)) : ask(); $('wrNext').focus();
+    });
+  };
+  ask();
+}
 async function delve(k) {
   if (!shared || !isActiveTab() || actionBusy) return;
   if ((S.delve || {})[k] === QE.TODAY) { renderAll(); return; }
@@ -759,10 +831,12 @@ function describe(k) {
     if (CRUMBS.includes(k) && S.chapter < 2) return { tp: 'A clue', name: 'Cake crumbs in the fog', text: 'A trail of crumbs and sprinkles leads north into the fog. Follow it.' };
     return { tp: 'Unexplored', name: layerOf(k) ? 'Darkness' : 'Fog', text: 'You haven\'t been near here yet. Walk within 2 squares to see what\'s there.' };
   }
+  if (layerOf(k) === 0 && !P && k === roamK()) return { tp: 'Roaming challenger · moves every 90 minutes', name: BL.ROAMER.name, roam: true, text: BL.ROAMER.text };
   if (P && P.type === 'cage' && S.chapter >= 2) return { tp: 'Empty cage', name: P.name, P, text: 'Empty now: you set the Professor free. Someone has left a thank-you note and a single sprinkle.' };
   if (P) return { tp: TYPE[P.type] + (P.science ? ' · ' + ADV.SCI[P.science] : '') + ((P.ch || 1) > S.chapter ? ' · Chapter ' + P.ch + ' (asleep)' : ''), name: P.name, P, text: P.text + ((P.ch || 1) > S.chapter ? ' <b>Asleep until the Professor is free.</b>' : '') };
   if (WATER.has(t)) return { tp: t === '#' ? 'Rock · no way through' : t === 'L' ? 'Lava · can\'t cross' : 'Water · can\'t cross', name: WATER_NAME[t][0], text: WATER_NAME[t][1], water: true };
   if (CRUMBS.includes(k) && S.chapter < 2) return { tp: 'A clue', name: 'A trail of cake crumbs', text: 'Crumbs, sprinkles and the odd scorch mark, leading north towards the Cold Store Hills…' };
+  if (LAND[t] && LAND[t].sealed) return { tp: 'Sealed · a later chapter', name: LAND[t].name, text: 'You can see it through the cracks in the rock, but there is no way in yet. One of the locked doors down here leads to it.' };
   return { tp: 'Land', name: LAND[t].name, text: t === 'B' ? 'The only ways across the River Tangent are this bridge and the one further south.' : 'Open land. Walking through has a small chance of a wild critter jumping out.' };
 }
 
@@ -775,6 +849,12 @@ function renderPanel() {
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && P.tier) h += `<div class="cap" style="margin-top:2px"><b style="color:${{ Starter: '#16a34a', 'Next step': '#0284c7', Tough: '#b45309', 'Very tough': '#dc2626', Hardest: '#7c3aed' }[P.tier] || '#111'}">${P.tier === 'Starter' ? '★ Starter boss: you can beat this one on your own' : P.tier}</b>${S.boss[sel] === 0 && P.respawn ? (() => { const d = (BL.beatOf(BL.me() || {})[sel] || 0) + P.respawn - BL.dayNum(QE.TODAY); return ` · beaten, back in your world in ${Math.max(1, d)} day${d > 1 ? 's' : ''}`; })() : ''}</div>`;
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter) h += S.boss[sel] === 0 ? `<div class="cap"><b>You beat it.</b> In your world it stays down${P.respawn ? ' until it comes back' : ' for good'}. Other students who weren't there when it fell still have to beat their own.</div>` : `<div class="bosshp"><i style="width:${S.boss[sel] / P.max * 100}%"></i></div><div class="cap">${S.boss[sel]} / ${P.max} health · hits back for about ${P.power}</div>`;
   h += `<p>${D.text}</p>`;
+  if (D.roam) {
+    h += `<img class="px" src="${icon(S.wrestleDay === QE.TODAY ? 'flexer_tired' : 'flexer')}" width="84" alt="" style="display:block;margin:4px auto">`;
+    h += S.wrestleDay === QE.TODAY ? `<div class="loot">${ui('sword')} You've already arm-wrestled him today. He'll be wandering somewhere new tomorrow.</div>`
+      : `<div class="loot">${ui('sword')} <b>Arm wrestle:</b> a tug-of-war of questions from all three sciences. Right answers push his arm down; wrong ones let him push yours. He gets stronger as you level up. Win for coins, a brew (sometimes two) and maybe a random item. Once a day.</div>`
+        + (S.at === sel && shared ? `<div class="act"><button class="btn gold" id="wrGo">${ui('sword')} Challenge ${esc(BL.ROAMER.name)}!</button></div>` : `<div class="cap">Stand on his square to challenge him (he takes a step every 90 minutes).</div>`);
+  }
   if (D.chest) { const C = chestKind(sel); h += `<div class="loot">${ui('chest')} <b>Might hold:</b> ${C.coins[0]}–${C.coins[1]} coins and a ${C.odds}. Walking onto it opens it straight away (no extra move).${chestAt(sel).t === 'wood' ? ' Not every wooden chest is what it seems…' : ''}${chestAt(sel).m && FX().mimic ? ` <b>${ui('eye')} You can see its teeth: it's a mimic.</b> It won't get a bite in, though.` : ''}</div>`
     + (layerOf(sel) && !S.under && layerOf(S.at) === 0 ? `<div class="cap">It's in the Underworld: you'll need to dig through the Abandoned Mine first.</div>` : ''); }
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && BL.BOSS_STORY[sel]) { const st = BL.BOSS_STORY[sel], hp = S.boss[sel];
@@ -833,6 +913,7 @@ function renderPanel() {
   else if (sel !== last) h += `<div class="cap" style="margin-top:8px">No way there yet through the squares you've uncovered. Explore closer first.</div>`;
   pn.innerHTML = h; pn.classList.add('on');
   if ($('dunGo')) $('dunGo').onclick = () => { if (shared && isActiveTab()) delve(sel); };
+  if ($('wrGo')) $('wrGo').onclick = () => { if (shared && isActiveTab()) wrestle(); };
   if ($('rideBtn')) $('rideBtn').onclick = () => { if (shared && isActiveTab()) ride($('rideBtn').dataset.to); };
   $('pClose').onclick = () => { sel = null; renderAll(); };
   if ($('goBtn')) $('goBtn').onclick = () => { if (shared && isActiveTab()) walk(path.slice(0, left)); };
@@ -865,6 +946,38 @@ function renderPanel() {
   });
 }
 
+/* admin test tools (12 Dec 2026, user: "give my admin account infinite or near infinite moves ... look like a wizard ... alter my
+   own level whenever"). Saved in this browser only. Boss fights for an admin run as a private copy (bland.js), so nothing here
+   changes a student's world. */
+function renderAdmin() {
+  if (!IS_ADMIN()) return;
+  const o = ADV.adminOpts(), lvNow = ADV.level(), real = Math.min(ADV.rawLevel(), ADV.levelCap());
+  $('panel').innerHTML = `<button class="x" id="pClose" aria-label="Close">×</button><div class="tp">Admin · only you see this</div><div class="tn">🧙 Test tools</div>
+    <img class="px fig" src="${ME_FIG}" alt="">
+    <div class="loot"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="adMoves" ${o.moves ? 'checked' : ''}> <b>Free moves</b> (topped up to 99)</label></div>
+    <div class="loot"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="adWiz" ${o.wizard ? 'checked' : ''}> <b>Wizard look</b> (robes, hat and staff; other players see it too)</label></div>
+    <div class="loot"><b>Level:</b> ${lvNow}${o.lv >= 1 ? ` <span class="cap">(set by you; your real level is ${real})</span>` : ''}<br>
+      <input type="number" id="adLv" min="1" max="99" value="${o.lv >= 1 ? o.lv : ''}" placeholder="real (${real})" style="width:90px;font:inherit;padding:3px 6px;border:2px solid #111;margin-top:4px">
+      <button class="btn gold" id="adLvGo" style="padding:3px 10px">Set level</button> <button class="btn alt" id="adLvReal" style="padding:3px 10px">Use my real level</button>
+      <div class="cap" style="margin-top:4px">Changes your Strength, Health, Magic and every level unlock (dungeons, mine, spells…). Your boss fights happen in a private copy, so students' bosses aren't touched.</div></div>
+    <div class="act" style="display:flex;flex-wrap:wrap;gap:6px">
+      <button class="btn alt" id="adLift" ${S.under ? 'disabled' : ''}>${ui('lift')} ${S.under ? 'Underworld lift open' : 'Open the Underworld lift for me'}</button>
+      <button class="btn alt" id="adHeal">${ui('heart')} Full Health &amp; mana</button>
+    </div>`;
+  $('panel').classList.add('on');
+  $('pClose').onclick = () => { $('panel').classList.remove('on'); renderAll(); };
+  const apply = async (msg) => {
+    refreshMe(); adminTopUp(); ADV.stats(); ADV.save();
+    try { await BL.publish(profile()); } catch (e) {}
+    ADV.syncPub(); await persist(); renderAll(); renderAdmin(); toast(msg);
+  };
+  $('adMoves').onchange = e => { ADV.setAdmin({ moves: e.target.checked }); apply(e.target.checked ? 'Free moves on.' : 'Free moves off: you keep what you have.'); };
+  $('adWiz').onchange = e => { ADV.setAdmin({ wizard: e.target.checked }); apply(e.target.checked ? '🧙 You are now a wizard.' : 'Back to your normal outfit.'); };
+  $('adLvGo').onclick = () => { const v = Math.max(1, Math.min(99, Math.round(+$('adLv').value || 0))); if (!v) return; ADV.setAdmin({ lv: v }); apply(`Level set to ${v}.`); };
+  $('adLvReal').onclick = () => { ADV.setAdmin({ lv: 0 }); apply('Back to your real level.'); };
+  $('adLift').onclick = () => { S.under = true; apply(`${ui('lift')} The mine lift is open for you.`); };
+  $('adHeal').onclick = () => { const s = ADV.stats(); S.health = s.hp; S.mana = s.mana; apply('Full Health and mana.'); };
+}
 function renderPerson(who) {
   const me = who === 'me', p = me ? null : PEOPLE[who], at = me ? S.at : S.people[p.i], [c, r] = unkey(at), P = PLACES[at];
   const where = P ? P.name : LAND[T_AT(c, r)] ? LAND[T_AT(c, r)].name : '';
@@ -913,7 +1026,7 @@ function renderPerson(who) {
   $('pClose').onclick = () => { $('panel').classList.remove('on'); };
 }
 function renderLegend() {
-  if (LAYER) { $('legend').innerHTML = [['#6b6475', 'Hollow Road'], ['#3f6b63', 'Glowshroom Grove'], ['#5b6aa8', 'Crystal Gallery'], ['#8a7f6a', 'Fossil Beds'], ['#7a4a3a', 'Ember Flats'], ['#2b2733', 'Rock (no way through)'], ['#ea580c', 'Lava (can\'t cross)'], ['#17384a', 'Sunless Lake (can\'t cross)'], ['#0e0d14', 'Darkness (unexplored)']].map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') + `<span>The Underworld, under Breadventure Land. The Mine Lift takes you back up.</span>`; return; }
+  if (LAYER) { $('legend').innerHTML = [['#6b6475', 'Hollow Road'], ['#3f6b63', 'Glowshroom Grove'], ['#5b6aa8', 'Crystal Gallery'], ['#8a7f6a', 'Fossil Beds'], ['#7a4a3a', 'Ember Flats'], ['#4b5563', 'Dripstone Hollow'], ['#2f3a4a', 'Sunless Shore'], ['#6b5a48', 'Old Pipeworks'], ['#5b2c22', 'Magma Vents'], ['#4c3f63', 'Geode Hollows'], ['#4a3b2a', 'Root Tangle'], ['#3f5a5a', 'Thermal Springs (safe)'], ['#221d2c', 'Sealed (later chapter)'], ['#2b2733', 'Rock (no way through)'], ['#ea580c', 'Lava (can\'t cross)'], ['#17384a', 'Sunless Lake (can\'t cross)'], ['#0e0d14', 'Darkness (unexplored)']].map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') + `<span>The Underworld, under Breadventure Land. The Mine Lift takes you back up.</span>`; return; }
   $('legend').innerHTML = [['#5a9e4b', 'Woods'], ['#9fcf6e', 'Meadow'], ['#b9d77f', 'Fields'], ['#b8b0a2', 'Peaks'], ['#e8edf3', 'Snow'], ['#7fa77a', 'Marsh'], ['#e8cf8f', 'Dunes'], ['#79b4a3', 'Petri Swamp'], ['#b38b6d', 'Scrap Heap'], ['#c9cf7f', 'Glowing Wastes'], ['#4f9fd1', 'Water (can\'t cross)'], ['#dfe4ea', 'Fog (unexplored)']]
     .map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') + `<span><img src="${icon('chest', BL.CHESTS.gold.col)}" width="16" style="image-rendering:pixelated;vertical-align:-3px"> Treasure chest (you can see them through the fog)</span><span>Hover or tap a square for details.</span>`;
 }
@@ -1002,6 +1115,7 @@ async function arrive(k, from) {
   }
   S.at = k; if (!S.visited.includes(k)) S.visited.push(k);
   if (chestAt(k)) { await openChest(k); return true; }
+  if (layerOf(k) === 0 && k === roamK() && k !== from) { toast(`${ui('sword')} <b>${BL.ROAMER.name}</b> is here, flexing. ${S.wrestleDay === QE.TODAY ? 'You\'ve already wrestled him today.' : 'Challenge him to an arm wrestle!'}`); return true; }
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && S.boss[k] > 0) {
     S.camp = { k, n: (S.camp && S.camp.k === k ? S.camp.n : 0) + 1, day: BL.world.day };
     QE.tally('attacks'); LOG('•', `Camped at ${P.name}: ${S.camp.n} attack${S.camp.n > 1 ? 's' : ''} ready for midnight`); toast(`${ui('camp')} ${S.camp.n === 1 ? `You make camp by ${P.name}, ready for battle at midnight.` : `Another attack ready for midnight: ${S.camp.n} in all.`}`);
@@ -1014,12 +1128,13 @@ async function arrive(k, from) {
     await fightMonster(k);
     return true;
   }
-  if (P && P.type === 'home') {
-    if (S.restDay !== QE.TODAY) { const b = S.health; S.health = Math.min(ADV.stats().hp, S.health + HEAL.rest * (EVNOW() === 'rest' ? 2 : 1) + (FX().rest || 0)); S.restDay = QE.TODAY; QE.tally('rests'); if (S.health > b) LOG('•', `Rested in the Cakelab: +${S.health - b} Health`); toast(`${ui('bed')} You rest in the Cakelab: +${S.health - b} Health.`); }
+  if (P && (P.type === 'home' || P.type === 'rest')) {
+    if (S.restDay !== QE.TODAY) { const b = S.health; S.health = Math.min(ADV.stats().hp, S.health + HEAL.rest * (EVNOW() === 'rest' ? 2 : 1) + (FX().rest || 0)); S.restDay = QE.TODAY; QE.tally('rests'); if (S.health > b) LOG('•', `Rested at ${P.name}: +${S.health - b} Health`); toast(`${ui('bed')} You rest at ${P.name}: +${S.health - b} Health.`); }
+    else if (P.type === 'rest') toast(`${ui('bed')} You've already rested today. The kettle is still warm, though.`);
     return true;
   }
   if (P && P.type === 'event') {
-    if (S.puddleDay === QE.TODAY) toast('The puddle has nothing more for you today.');
+    if (S.puddleDay === QE.TODAY) toast(`${P.name} has nothing more for you today.`);
     else { S.puddleDay = QE.TODAY; QE.tally('puddles'); if (Math.random() < .4) { const n = coinsX(EVNOW() === 'coins' ? 10 : 5); S.coins = S.coins + n; LOG('•', `Poked the puddle: +${n} coins`); toast(`You poke the puddle and fish out ${ui('coin')} ${n} coins.`); } else toast('You poke the puddle. It pokes back. You lose a sock.'); }
     return true;
   }
@@ -1210,7 +1325,7 @@ function persist(extraOpts = {}) {
     if (!shared || !isActiveTab()) return false;
     if (BL.world && syncedWorldDay && BL.world.day !== syncedWorldDay) return false;   // world rolled over at midnight: don't clobber new day
     const sMax = ADV.stats();
-    const fields = { at: S.at, visited: S.visited.slice(), moves: Math.max(0, Math.min(10, S.moves - (S.bonus || 0))), bonus: S.bonus || null, camp: S.camp || null, dens: S.dens || {}, restDay: S.restDay || null, puddleDay: S.puddleDay || null, mana: S.mana || 0, shield: !!S.shield, lifted: S.lifted || [], delve: S.delve || {}, depth: S.depth || {}, under: !!S.under, aura: !!S.aura, fizz: !!S.fizz, calm: !!S.calm };
+    const fields = { at: S.at, visited: S.visited.slice(), moves: Math.max(0, Math.min(10, S.moves - (S.bonus || 0))), bonus: S.bonus || null, camp: S.camp || null, dens: S.dens || {}, restDay: S.restDay || null, puddleDay: S.puddleDay || null, wrestleDay: S.wrestleDay || null, mana: S.mana || 0, shield: !!S.shield, lifted: S.lifted || [], delve: S.delve || {}, depth: S.depth || {}, under: !!S.under, aura: !!S.aura, fizz: !!S.fizz, calm: !!S.calm };
     const opts = { bonusSpent: Math.max(0, (savedBonus || 0) - (S.bonus || 0)) };
     if (extraOpts.healthSet != null) {
       fields.health = extraOpts.healthSet;
@@ -1276,8 +1391,9 @@ function fromShared() {
   S.day = BL.dayNum(w.day); S.dayNo = S.day - BL.dayNum(w.started || w.day) + 1;
   Object.assign(S, { at: st.at || BL.HOME, health: st.health, mana: st.mana || 0, moves: BL.movesOf(st), bonus: st.bonus || 0, visited: st.visited || [BL.HOME], lifted: st.lifted || [],
     shield: !!st.shield, aura: !!st.aura, fizz: !!st.fizz, calm: !!st.calm, dens: st.dens || {}, delve: st.delve || {}, depth: st.depth || {}, under: !!st.under, brews: st.brews || {}, report: st.report || null, reportDay: st.reportDay || null, big: !!st.big,
-    camp: st.camp && st.camp.day === w.day && st.at === st.camp.k ? st.camp : null, restDay: st.restDay || null, puddleDay: st.puddleDay || null });
+    camp: st.camp && st.camp.day === w.day && st.at === st.camp.k ? st.camp : null, restDay: st.restDay || null, puddleDay: st.puddleDay || null, wrestleDay: st.wrestleDay || null });
   S.plan = [];   // (no more planning: kept empty for older readers)
+  adminTopUp();
   savedHealth = S.health; savedBrews = Object.assign({}, S.brews || {}); savedBonus = S.bonus || 0;
   buildPeople(); ADV.save(); noteBossHits();
 }
@@ -1311,7 +1427,7 @@ async function syncWorld() {
         /* Reconcile remote teammate aid() heals / gifted brews / teacher bonus moves into local state */
         if (my.health != null) { S.health = my.health; savedHealth = S.health; }
         S.brews = Object.assign({}, my.brews || {}); savedBrews = Object.assign({}, S.brews);
-        S.bonus = my.bonus || 0; savedBonus = S.bonus; S.moves = BL.movesOf(my);
+        S.bonus = my.bonus || 0; savedBonus = S.bonus; S.moves = BL.movesOf(my); adminTopUp();
         ADV.save();
       }
     }
@@ -1328,7 +1444,7 @@ function startPolling() {
   pollTimer = setInterval(syncWorld, 25000);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncWorld(); });
-const profile = () => { const s = ADV.stats(); return { name: QE.boardName(), look: ADV.look(), eq: ADV.eq(), lvl: s.l, str: s.str, hp: s.hp, mag: s.mag, fx: s.gear.fx }; };
+const profile = () => { const s = ADV.stats(); return { name: QE.boardName(), look: ADV.look(), eq: ADV.eq(), lvl: s.l, str: s.str, hp: s.hp, mag: s.mag, fx: s.gear.fx, admin: ADV.isAdmin() || null }; };
 function toast(msg) {
   document.querySelectorAll('.maptoast').forEach(x => x.remove());   // one at a time
   const t = document.createElement('div'); t.setAttribute('role', 'status'); t.className = 'maptoast';
@@ -1503,7 +1619,10 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
     window.scrollTo(0, 0);
   }
   function refreshExpEntry() {
-    const canOpen = IS_STAGING || IS_ADMIN() || (S && S.chapter >= 3);
+    /* 12 Dec 2026: the continent isn't released yet, so on live only the teacher can open it, even in Chapter 3.
+       Flip CONTINENT_LIVE to true when it's approved for students. */
+    const CONTINENT_LIVE = false;
+    const canOpen = IS_STAGING || IS_ADMIN() || (CONTINENT_LIVE && S && S.chapter >= 3);
     if (canOpen && liveWrap && !document.getElementById('expLaunchBanner')) {
       const bar = document.createElement('div');
       bar.id = 'expLaunchBanner';

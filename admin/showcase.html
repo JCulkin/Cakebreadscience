@@ -319,6 +319,7 @@ function worldSVG(under, names) {
       if (P.type === 'boss') things += `<rect x="${x - 20}" y="${y + 16}" width="40" height="6" fill="#fff" stroke="#111" stroke-width="1.2"/><rect x="${x - 19.4}" y="${y + 16.6}" width="38.8" height="4.8" fill="#e11d48"/>`;
       if (P.type === 'monster') things += `<rect x="${x - 13}" y="${y + 13}" width="26" height="5" fill="#fff" stroke="#111"/><rect x="${x - 12.5}" y="${y + 13.5}" width="25" height="4" fill="#f59e0b"/>`;
       if (P.type === 'locked') things += im(ic('lock'), x + 7, y - 24, 14);
+      if (P.type === 'dungeon' && ADV.ICONS.dskull) things += im(ic('dskull'), x - 25, y - 25, 16);
       if (names) labels += `<text class="pname" x="${x}" y="${y + (P.type === 'boss' ? 33 : 27)}" text-anchor="middle">${esc(P.name)}</text>`;
     }
     if (!under && BL.CRUMBS.includes(k)) things += im(ic('crumbs'), x - 18, y - 14, 36);

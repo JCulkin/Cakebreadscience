@@ -60,11 +60,22 @@ const ADV = (() => {
   const reset = () => { try { localStorage.removeItem(KEY); } catch (e) {} S = attach(DEF()); };
 
   /* look, name, gear (saved by the creator and wardrobe pages; the engine copies them into the account) */
+  /* ---------- admin test tools (12 Dec 2026, user: "give my admin account infinite or near infinite moves so i can explore the map
+     freely, and make me look like a wizard. Let me be able to alter my own level whenever to test things"). Only for the
+     teacher's accounts; saved in this browser. The map gives free moves; boss fights for an admin happen in a private copy of the
+     fight (bland.js) so testing never changes any student's boss. ---------- */
+  const ADMIN_KEY = 'cbs.adventurer.admin';
+  const WIZARD = { head: 'wizhat', top: 'wizrobe', rhand: 'wizstaff' };
+  const isAdmin = () => !!(typeof QE !== 'undefined' && QE.user && (window.ADMIN_EMAILS || ['culkincakebread@gmail.com', 'stem@elevenschool.com']).includes(QE.user.email));
+  const adminOpts = () => isAdmin() ? Object.assign({ moves: true, wizard: true, lv: 0 }, load(ADMIN_KEY) || {}) : {};
+  const setAdmin = o => { if (!isAdmin()) return; try { localStorage.setItem(ADMIN_KEY, JSON.stringify(Object.assign(adminOpts(), o))); } catch (e) {} };
   const look = () => load('cbs.adventurer.base') || PIXEL.DEFAULT;
   const hasLook = () => !!load('cbs.adventurer.base');
   const nick = () => { const n = localStorage.getItem('cbs.adventurer.nick'); return n && !QE.checkName(n) ? n : QE.user ? QE.googleName() : 'Adventurer'; };
   const eq = () => {
     const raw = load('cbs.adventurer.eq') || Object.assign({}, STARTER);
+    const ao = adminOpts();
+    if (ao.wizard) return Object.assign({}, raw, WIZARD);   // admin test look: robes, pointy hat and a staff (drawn by adventurer-pixel.js, not real items)
     if (typeof ADV_BY === 'undefined' || !QE.known || !QE.user) return raw;
     const bag = new Set(QE.game.bag || []);
     const out = Object.assign({}, raw);
@@ -109,7 +120,7 @@ const ADV = (() => {
   const toNextCap = () => Math.max(0, capFor(levelCap() + 1) - securedTotal());
   const xpFor = l => 100 * l * (l - 1) / 2;
   const rawLevel = () => { let l = 1; while (xpFor(l + 1) <= S.xp) l++; return l; };
-  const level = () => Math.min(rawLevel(), levelCap());
+  const level = () => { const ov = +adminOpts().lv; return ov >= 1 ? Math.min(99, Math.round(ov)) : Math.min(rawLevel(), levelCap()); };
   /* ---------- unlocks (17 Nov, user: "the game should look simpler at first"): features open as you level up.
      Level is capped by spec points secured, so every unlock is earned by revision. Nothing a player already owns is
      taken away: worn items stay worn and held brews stay held, they just can't be changed or used until the level. ---------- */
@@ -173,7 +184,7 @@ const ADV = (() => {
   function syncPub() {
     if (!QE.online || !QE.user || (!S.joinedMap && !S.dayNo)) return;
     const s = stats();
-    const fields = { name: QE.boardName(), look: look(), eq: eq(), lvl: s.l, str: s.str, hp: s.hp, mag: s.mag, fx: s.gear.fx, t: Date.now() };
+    const fields = { name: QE.boardName(), look: look(), eq: eq(), lvl: s.l, str: s.str, hp: s.hp, mag: s.mag, fx: s.gear.fx, admin: isAdmin() || null, t: Date.now() };
     const path = 'bland/pub/' + QE.user.uid;
     if (window.CBSNet && CBSNet.rtUpdate) CBSNet.rtUpdate(path, fields, 8000).catch(() => {});
     else if (typeof firebase !== 'undefined' && firebase.database) firebase.database().ref(path).update(fields).catch(() => {});
@@ -217,7 +228,7 @@ const ADV = (() => {
   /* level-up pop-up: once per level, on any Questing page with the nav bar (never mid-mission) */
   let navOn = false;
   function levelCheck() {
-    if (!navOn || !QE.known || QE.busy || document.querySelector('.advstory')) return;
+    if (!navOn || !QE.known || QE.busy || document.querySelector('.advstory') || +adminOpts().lv >= 1) return;   // no level-up pop-ups while an admin is testing levels
     const l = level();
     if (S.lvSeen == null || S.lvSeen > l) { S.lvSeen = l; save(); return; }   // first time on this account: no flood of pop-ups
     if (l === S.lvSeen) return;
@@ -532,6 +543,13 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     crystalarch: ['........................', '............K...........', '...........KWKK.........', '.........KKCCCCKK.......', '........KCCCWCCCCK......', '.......KCCWWKWWCCCK.....', '......KCWWKK.KKWWCK.....', '.....KCCCCK...KCCCCK....', '.....KcCCK....KccCCK....', '....KKCCCK....KCCCK.....', '...KWKCCCK.....KCCCK....', '....KCCCK......KCCCK....', '....KcccK......KcccWK...', '....KCCCK......KCCCK....', '....KCCCK.......KCCCK...', '..KKCCCK........KCCCKK..', '.KbKcccK..K.....KcccKbK.', '.KbKCCCK.KVK..K.KCCCKbK.', '.KbKCCCK.KVK.KCK.KCCCKbK', 'KbKCCCK..KVK.KCK.KCCCKbK', 'KbKcccKKKKVKKCKKKKcccKbK', '.KssssssssssssssssssssK.', '.KssssssssssssssssssssK.', '..KKKKKKKKKKKKKKKKKKKK..'],
     ventpipe: ['........................', '........................', '................www...w.', '...............wwwwwW...', '................wwwWWWW.', '..................WWWWW.', '..................WWWWW.', '............KK......W...', '.....KKKKKKKXXKKKKK.....', '....KAAAAAAAAXAAAAEK....', '....KAFFFFFFFXFFFEEEK...', '....KAFAAAAAAXAAEEYEEK..', '...KXAFAAAAXAXAAAEEEK...', '....KAFAAAAAAXAAAAEK....', '....KAFAAAKKXXKKKKK.....', '...KXXXXXXXKKKKKKKK.....', '....KAFAAAKQQQQQQQQK....', '...KXAFAAAKQssssssQK....', '....KAFAAAKQQQQQQQQK....', '...KKAFAAAKKKKKKKKKKK...', '..KUUAAAAAUUUUUUUUUUUK..', '..KUUUUUUUUUUUUUUUUUUK..', '..KUUUUUUUUUUUUUUUUUUK..', '...KKKKKKKKKKKKKKKKKK...'],
     pipe: ['............', '............', '............', '............', '....K...K...', '.KKKXKKKXKK.', 'KFFFXFFFXFFK', 'KAAAXAAAXAAK', 'KAAAXAAAXAAK', '.KKKXKKKXKK.', '....K...K...', '............'],
+    /* 12 Dec 2026, Underworld expansion: the Giant Geode and the Root Tangle (24×24), root decor (12×12), the dungeon skull badge (14×14), Flex Lactic the roaming arm-wrestler (26×28, 2 frames) */
+    geode: ['........................', '........................', '........................', '............K...........', '........KKKKsKKKK.......', '......KKsssssssssKK.....', '.....KssssssUssssssK....', '....KsssUUUUUUUUUsssK...', '...KsssUUqqqWqqqUUsssK..', '..KSssUWqqqqVqqqqUUsssK.', '..KssUUVqPPPPPPPWqUUssK.', '.KssUUqqPPPVVVPPVqqUUssK', '.KssUUqPPPVVWVVPPPqUUssK', '.KssUqqPPVVWWWVVPPqqUssK', '.KssUUqPPPVVWVVPPPqUUssK', '.KssUUqqPPPVVVPWPqqUUssK', '..KssUUqqWPPPPPVqqUUssK.', '..KsssUUqVqqPqqqqUUsSsK.', '...KsZsUUqqqqqqqUUsssK..', '....KsssUUUUUUUUUsssK...', '.....KssssssUssssssK....', '......KKsssssssssKK.....', '........KKKKsKKKK.......', '............K...........'],
+    rootslm: ['UUUUUUUUUUUUUUUUUUUUUUUU', 'UUUUUUUUUUUUUUUUUUUUUUUU', 'UUUUUNNUUUUNNUUUUUNNUUUU', 'KKKKKNNKKKKNNKKKKKNNKKKK', '....KNNLK.KNNK...KNLK...', '....KNNNK.KNNNK.KNNNK...', '.....KNNK..KNNK.KNNK....', '.....KBNK..KNNK.KNNK....', '.....KNBK..KBNK.KNNNK...', '....KNNNBK.KNBK..KNNK...', '....KNNKKBKNNNBK.KNNNK..', '...KNNNK.KKNNKBK..KNNK..', '...KNNK..KNNNKKBK.KNNK..', '...KNNK..KNNK.KBK.KNNK..', '...KNNK..KGNK..KBKNNNK..', '...KNNNK.KNNNK.KBKNNK...', '....KNNK..KNNKKBBKNNK...', '....KNNK..KNNK.KKKNNK...', '....KNNK..KNNNK..KNNNK..', '....KNNK...KNNK...KNNK..', '...KNNNK..KBBNK...KNNNK.', '...KNNK....KKK.....KNNK.', '..KNNNK...........KBBNK.', '.KBBNK.............KKK..'],
+    root: ['.....KNK....', '.....KNK....', '.....KNK....', '.....KNK....', '.....KBK....', '....KNKBK...', '....KNKBK...', '...KNK.KBK..', '...KNK.KBK..', '....KNKKBK..', '....KNK.K...', '.....K......'],
+    dskull: ['.....KKKK.....', '...KKEEEEKK...', '..KEEEEEEEEK..', '.KZEEEWWEEEZK.', '.KEZEWWWWEZEK.', 'KEEEWKWWKWEEEK', 'KEEEWWWWWWEEEK', 'KEEEEWWWWEEEEK', 'KEEEZWWWWZEEEK', '.KEZEWKWWEZEK.', '.KZEEEEEEEEZK.', '..KEEEEEEEEK..', '...KKEEEEKK...', '.....KKKK.....'],
+    flexer: ['..........................', '..........KKKKKK..........', '.........KNNNNNNK.........', '....K....KNNNNNNK.........', '...KJK..KYYYYYYYYK........', '..KJJJK..KJJJJJJJK.C......', '..KJJJK..KJJJJJJJK........', '.KJJJJK.KJJKJJJKJJK.C.....', '.KJJJJK..KJJJJJJJK........', '.KJJJJK..KJKKKKKWK........', '.KJJJJK...KJJJJJK....KK...', '..KJJJJKKKKKJJJKKK..KJJK..', '.KJJJJJJWWWWWWWWWWKKJJJJK.', '.KJJJJJJRRRRRRRRRRKJJJJJJK', '.KJJJJJJRRRRRRRRRRKJJJJJJK', '..KJJJJKRRRRRRRRRRKJJJJJJK', '...KJJKKRRRRRRRRRRKKJJJJK.', '....KK.KRRRRRRRRRRKKJJJK..', '.......KRRRRRRRRRRKKJJJK..', '.......KRRRRRRRRRRKKJJJKK.', '.......KRRRRRRRRRRSKJJJKSK', '........KdddKKdddKSsssssSK', '........KdddKKdddKSKKKKKSK', '........KdddKKdddKK.....K.', '........KdddKKdddK........', '........KdddKKdddK........', '........KKKK..KKKK........', '..........................'],
+    flexer_tired: ['.............ww...........', '......C...KKKKKK..........', '.........KNNNNNNK.........', '....K..C.KNNNNNNK.........', '...KJK..KOOOOOOOOK........', '..KJJJK..KJJJJJJJK.C......', '..KJJJK..KJJJJJJJK........', '.KJJJJK.KJJKJJJKJJK.C.....', '.KJJJJK..KJJJJJJJK........', '.KJJJJK..KJKKKKKJK........', '.KJJJJK...KJJJJJK....CK...', '..KJJJJKKKKKJJJKKK..KJJK..', '.KJJJJJJWWWWWWWWWWKKJJJJK.', '.KJJJJJJDDDDDDDDDDKJJJJJJK', '.KJJJJJJDDDDDDDDDDKJJJJJJK', '..KJJJJKDDDDDDDDDDKJJJJJJK', '...KJJKKDDDDDDDDDDKKJJJJK.', '....KK.KDDDDDDDDDDKKJJJK..', '.......KDDDDDDDDDDKKJJJK..', '.......KDDDDDDDDDDKKJJJKK.', '.......KDDDDDDDDDDSKJJJKSK', '........KdddKKdddKSsssssSK', '........KdddKKdddKSKKKKKSK', '........KdddKKdddKK.....K.', '........KdddKKdddK........', '........KdddKKdddK........', '........KKKK..KKKK........', '..........................'],
     reactor: ['....L..L..L.....', '.....L..L..L....', '...KKKKKKKKKK...', '...KZZZZZZZZK...', '....KZZZKZZK....', '....KZZZKZZK....', '...KZZZZZKZZK...', '..KZZZZZZKZZZK..', '..KZZYYZZZZZZK..', '..KZYKYZZZZZZK..', '.KZZZYZZZZZZZZK.', '.KZZZZZZZZZZZZK.', 'KKKKKKKKKKKKKKKK', 'LL..LLL...LL..LL'],
     germ: ['............', '............', '............', '....KKK.....', '...KGGGK....', '..KGLGGGK...', '..KGGGLGK.K.', '...KGGGK.K..', '....KKKKK...', '............', '............', '............'],
     barrel: ['............', '............', '...KKKKKK...', '...KYYYYK...', '...KYKKYK...', '...KYYKYK...', '...KYKKYK...', '...KYYYYK...', '...KKKKKK...', '..LL....LL..', '............', '............'],
@@ -620,5 +638,5 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
   const ui = (name, sz, swap) => `<img class="px ui-ic" src="${icon(name, swap)}"${sz ? ` style="width:${sz}px;height:${sz}px"` : ''} alt="" aria-hidden="true">`;
   const mono = (name, sz) => `<img class="ui-svg" src="/img/icons/${name}.svg"${sz ? ` style="width:${sz}px;height:${sz}px"` : ''} alt="" aria-hidden="true">`;
 
-  return { get S() { return S; }, get gained() { return gained; }, pending, collect, syncPub, MOVE_CAP, UNLOCKS, unlockLv, can, nextUnlock, SLOT_LOCK, save, reset, look, hasLook, nick, eq, gear, SET_PCT, LV, BASE, TOTAL, SCI, securedTotal, CAP_BASE, CAP_STEP, capFor, levelCap, toNextCap, xpFor, rawLevel, level, stats, nav, icon, ui, mono, face, IMG, ICONS, UI_ICONS, DRAGON, storyIntro, storyRescue, keys, CH1 };
+  return { get S() { return S; }, get gained() { return gained; }, pending, collect, syncPub, MOVE_CAP, UNLOCKS, unlockLv, can, nextUnlock, SLOT_LOCK, save, reset, look, hasLook, nick, eq, gear, SET_PCT, LV, BASE, TOTAL, SCI, securedTotal, CAP_BASE, CAP_STEP, capFor, levelCap, toNextCap, xpFor, rawLevel, level, stats, nav, icon, ui, mono, face, IMG, ICONS, UI_ICONS, DRAGON, storyIntro, storyRescue, keys, CH1, isAdmin, adminOpts, setAdmin, WIZARD };
 })();

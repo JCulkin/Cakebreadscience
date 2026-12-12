@@ -40,6 +40,9 @@ const ROWS_TXT = [
   /* rows 17–25: the Underworld (17 Nov 2026; rebuilt 12 Dec 2026). Same grid, so moves, fog, fights and the night all work as on top.
      # rock, L lava, u the Sunless Lake (none can be crossed) · c Hollow Road, g Glowshroom Grove, x Crystal Gallery, a Ember Flats, k Fossil Beds,
      i Dripstone Hollow, h the Sunless Shore, p the Old Pipeworks (the First Lab's geothermal main), v the Magma Vents.
+     12 Dec expansion (rows 25–33): e the Geode Hollows, n the Root Tangle, t the Thermal Springs (a safe camp, a stall and a spring),
+     the Deep Road (c) looping back underneath, and three SEALED areas you can see but not enter yet (q the Deep Vault,
+     z the Drowned Archive, l the Collapsed Tunnels), each behind a locked door for a later chapter.
      12 Dec rebuild rule: walkable squares only ever change to other walkable squares, so nobody standing down here gets stuck in rock. */
   '###gg#iii#xxxx######',
   '##gggcciicxxxxc#aa##',
@@ -49,6 +52,14 @@ const ROWS_TXT = [
   '##hhhh#ckkkkkpccLaav',
   '####cccckkkkppcccavv',
   '#####c##kkk#pppcavv#',
+  '#####c###k#####c####',
+  '##eeeee#nnn#qq#tttt#',
+  '#eeeeeennnn#qq#tttt#',
+  '#eeueeennnn#qq#ttut#',
+  '#eeeee#nnnn####tttt#',
+  '####ccccccccccccc###',
+  '#zz##############ll#',
+  'zzz##############lll',
   '####################',
 ];
 const SURF_ROWS = 13, UNDER0 = 17, MINE = '12,4', LIFT = '9,19';   // the lift joins the two layers: ride it from the mine once you've dug through
@@ -79,6 +90,13 @@ const LAND = {
   h: { col: '#2f3a4a', name: 'The Sunless Shore', decor: [['rock', .9], ['bone', .3]] },
   p: { col: '#6b5a48', name: 'The Old Pipeworks', decor: [['pipe', 1.6], ['cog', .6]] },
   v: { col: '#5b2c22', name: 'The Magma Vents', decor: [['ember', 1.4], ['rock', .4]] },
+  e: { col: '#4c3f63', name: 'The Geode Hollows', decor: [['gem', 1.6], ['rock', .5]] },
+  n: { col: '#4a3b2a', name: 'The Root Tangle', decor: [['root', 2], ['mushroom', .4]] },
+  t: { col: '#3f5a5a', name: 'The Thermal Springs', decor: [['bubble', 1.2], ['rock', .3]] },
+  /* sealed: drawn on the map (and named) but nobody can walk in until a later chapter opens the door */
+  q: { col: '#3b3448', name: 'The Deep Vault', sealed: true, decor: [['gem', .6], ['cog', .7]] },
+  z: { col: '#1f3a4a', name: 'The Drowned Archive', sealed: true, decor: [['wave', .8], ['bone', .4]] },
+  l: { col: '#4b4040', name: 'The Collapsed Tunnels', sealed: true, decor: [['rock', 2]] },
 };
 const WATER_NAME = { '~': ['The Revision Sea', 'Endless. Salty. You cannot swim in a lab coat.'], o: ['Lost Property Lake', 'Full of single gloves and PE kits. Too deep to wade.'], '=': ['The River Tangent', 'Flows off in a direction nobody expected. Cross at a bridge.'],
   '#': ['Solid rock', 'No way through. It has been here for 300 million years and is not moving for you.'], L: ['The Lava Lake', 'Molten rock. Hot enough to melt your shoes, your sword and your plans.'], u: ['The Sunless Lake', 'Black, still and very cold. Something ripples. Best not.'] };
@@ -131,7 +149,15 @@ const PLACES = {
   '13,23': { type: 'sight', name: 'The First-Lab Vent Pipe', icon: 'ventpipe', text: 'A huge brass pipe, warm to the touch, stamped <i>FIRST LAB · GEOTHERMAL MAIN · DO NOT BLOCK</i>. It runs north under the Great Inland Lake towards something nobody on the island remembers. It is rattling. It is very definitely blocked.' },
   '0,19': { type: 'locked', name: 'The West Blast Door', icon: 'blastdoor', text: 'A round steel door in the cave wall, painted with a faded arrow and the words <i>SEED VAULT</i>. It is sealed from the other side. It leads somewhere new — a later chapter.' },
   '14,17': { type: 'locked', name: 'The Gallery Blast Door', icon: 'blastdoor', text: 'A steel door set into the Crystal Gallery wall. Blue crystals have grown over its bolts, and a smell of copper sulphate leaks round the edges. It leads somewhere new — a later chapter.' },
-  '12,25': { type: 'locked', name: 'The Deep Vault Door', icon: 'blastdoor', text: 'The biggest door down here, at the very bottom of the Old Pipeworks. A small plate reads <i>FIRST LAB · AUTHORISED PERSONNEL ONLY</i>. Something behind it hums. It leads somewhere new — a much later chapter.' },
+  '12,25': { type: 'locked', name: 'The Deep Vault Door', icon: 'blastdoor', text: 'The biggest door down here, at the very bottom of the Old Pipeworks. A small plate reads <i>FIRST LAB · AUTHORISED PERSONNEL ONLY</i>. Through a crack you can just see a vault full of brass machinery, humming. It leads somewhere new — a much later chapter.' },
+  /* 12 Dec expansion: the Geode Hollows, the Root Tangle, the Thermal Springs camp and the Deep Road, plus two more sealed doors */
+  '3,27': { type: 'sight', name: 'The Giant Geode', icon: 'geode', text: 'A hollow rock the size of a house, split open to show a lining of purple crystals. Water full of dissolved minerals seeped in for thousands of years and the crystals grew slowly inwards as it evaporated.' },
+  '8,28': { type: 'sight', name: 'The Root Tangle', icon: 'rootslm', text: 'The roots of Greenhouse Woods, pushing all the way down through the cave roof. No light reaches them: roots don\'t photosynthesise. They take in water and mineral ions, and the leaves far above do the rest.' },
+  '16,26': { type: 'rest', name: 'The Miner\'s Rest', icon: 'camp', text: 'An old miners\' camp by the warm springs, with a kettle that still works. Safe: nothing attacks you here, and resting refills some Health (once a day, shared with the Cakelab).' },
+  '18,27': { type: 'shop', name: 'The Mole-Folk Stall', icon: 'shop', text: 'Three moles in hard hats sell brews out of an upturned mine cart. Same prices as the Tuck Shop, better view of the lava.', stock: true },
+  '16,29': { type: 'event', name: 'The Bubbling Spring', icon: 'puddle', text: 'A hot spring that burps up odd things from deep down. A random find once a day (shared with the Suspicious Puddle up top).' },
+  '3,31': { type: 'locked', name: 'The Flooded Door', icon: 'blastdoor', text: 'A blast door at the end of the Deep Road, with cold water seeping under it. On the other side, through the porthole: shelves of soggy books. <i>FIRST LAB ARCHIVE</i>. It leads somewhere new — a later chapter.' },
+  '16,31': { type: 'locked', name: 'The Great Rockfall', icon: 'rock', text: 'The Deep Road used to carry on east, towards the mainland. Then the roof came down. You can hear an echo on the other side, repeating everything you say about 0.1 seconds later. It leads somewhere new — a later chapter.' },
 };
 /* small monsters you can beat on your own in a night or two (respawn 2 days after they're beaten) */
 const DENS = {
@@ -153,11 +179,14 @@ const DENS = {
   '7,17': ['Drip Bat', 'bat', '#94a3b8', 'p', 62, 5, 'Hangs off the stalactites. It does not see in the dark: it shrieks and listens for the echo coming back.'],
   '2,22': ['Oil-Slick Eel', 'worm', '#4c1d95', 'c', 70, 5, 'Slithers out of the Sunless Lake dripping crude oil, which is a mixture of hydrocarbons, not one substance. Sticky either way.'],
   '18,24': ['Steam Vent Imp', 'flame', '#e2e8f0', 'p', 72, 6, 'Calls itself a cloud of steam. Real steam is invisible: the white puff is tiny water droplets that have already condensed.'],
+  '2,29': ['Quartz Mite', 'crystal', '#c4b5fd', 'c', 74, 6, 'Lives inside the geodes. Gets very cross if you call crystals alive: they grow by particles packing on in a regular pattern, not by eating.'],
+  '10,26': ['Root Weevil', 'spike', '#a16207', 'b', 72, 6, 'Chews the roots and insists they photosynthesise. They don\'t: there is no light down here, and roots have no chloroplasts.'],
+  '10,30': ['Carbon Monoxide Wisp', 'ghost', '#cbd5e1', 'c', 78, 6, 'Colourless, odourless and poisonous, made when fuels burn without enough oxygen. Miners once carried canaries to warn them.'],
 };
 Object.entries(DENS).forEach(([k, [name, shape, col, sci, max, power, text]]) => { PLACES[k] = { type: 'monster', name, icon: shape, col, science: sci, max, power, text }; });
 const WILD = { F: 'a Grumpy Woodlouse', f: 'a Pollen Sprite', P: 'a Lost Proton', M: 'a Falling Rock', S: 'a Frostbite Imp', m: 'a Bog Bubble', d: 'a Dust Devil', b: 'a Stray Bacterium', j: 'a Loose Bolt', r: 'a Two-Headed Pigeon', T: 'a Runaway Shopping Trolley', s: 'a Crabby Crab',
   c: 'a Dripping Stalactite', g: 'a Spore Puff', x: 'a Sharp Reflection', a: 'a Spitting Ember', k: 'a Restless Trilobite',
-  i: 'a Cave Cricket', h: 'a Blind Cave Crab', p: 'a Hissing Steam Leak', v: 'a Scalding Spurt' };
+  i: 'a Cave Cricket', h: 'a Blind Cave Crab', p: 'a Hissing Steam Leak', v: 'a Scalding Spurt', e: 'a Shower of Geode Chips', n: 'a Snagging Root' };   // (no critters in the Thermal Springs: it's a safe camp)
 const HEAL = { mission: 2, card: 1, rest: 5 };   // Health per correct mission answer, per due flashcard, per night resting in the Cakelab
 /* the crumb trail from the Cakelab to the dragon's lair (shows through the fog) */
 const CRUMBS = ['7,3', '7,2'];
@@ -231,7 +260,7 @@ function bossView(w, st, today) {
 }
 const viewOf = (w, st, today) => ({ chapter: chapterOf(st, today), boss: bossView(w, st, today) });
 const sealedIn = (w, P) => P && (['locked', 'worldboss'].includes(P.type) || (P.type === 'cage' && w.chapter < 2 && keysOf(w) < 3) || (P.ch || 1) > w.chapter);
-const walkableIn = (w, c, r) => inMap(c, r) && !isWater(c, r) && !sealedIn(w, PLACES[key(c, r)]);
+const walkableIn = (w, c, r) => inMap(c, r) && !isWater(c, r) && !(LAND[T_AT(c, r)] || {}).sealed && !sealedIn(w, PLACES[key(c, r)]);
 const visibleOf = (st, sight = SIGHT) => { const v = new Set(), seen = (st.visited || [HOME]).map(unkey), lifted = (st.lifted || []).map(unkey);
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (seen.some(p => dist(p, [c, r]) <= sight) || lifted.some(p => dist(p, [c, r]) <= 4)) v.add(key(c, r));
   return v; };
@@ -389,28 +418,30 @@ function resolve(w0, pubs, st0, today) {
   /* the camps: by boss, each player with the number of attacks they queued (only bosses still alive in THEIR world) */
   const camps = {};
   ids.forEach(u => { const c = S[u].camp, P = c && PLACES[c.k];
-    if (c && c.day === w0.day && S[u].at === c.k && P && P.type === 'boss' && (P.ch || 1) <= S[u].chapter && !hasBeat(S[u], c.k, today) && c.n > 0) (camps[c.k] = camps[c.k] || []).push([u, c.n]); });
-  Object.entries(camps).forEach(([k, team]) => {
-    const P = PLACES[k], ST = BOSS_STORY[k] || {}, hk = w.hit[k] = w.hit[k] || {}, start = w.boss[k];
+    if (c && c.day === w0.day && S[u].at === c.k && P && P.type === 'boss' && (P.ch || 1) <= S[u].chapter && !hasBeat(S[u], c.k, today) && c.n > 0) { const ck = P_(u).admin ? c.k + '|admin|' + u : c.k; (camps[ck] = camps[ck] || []).push([u, c.n]); } });
+  Object.entries(camps).forEach(([ck, team]) => {
+    /* an admin testing fights a private copy of the boss (fresh each night) that never touches the students' shared fight */
+    const k = ck.split('|')[0], priv = ck !== k, B = priv ? { [k]: BOSS_MAX[k] } : w.boss;
+    const P = PLACES[k], ST = BOSS_STORY[k] || {}, hk = priv ? {} : (w.hit[k] = w.hit[k] || {}), start = B[k];
     const rounds = Math.max(...team.map(([, n]) => n)), dealt = {};
     team.forEach(([u]) => { if (!(S[u].bFought || {})[k] && ST.meet) say(u, `<p class="new">${ST.meet}</p>`); hk[u] = true; S[u].bFought = Object.assign({}, S[u].bFought, { [k]: true }); dealt[u] = 0; fought[u] = P.name; });
-    for (let i = 0; i < rounds && w.boss[k] > 0; i++) {
+    for (let i = 0; i < rounds && B[k] > 0; i++) {
       const now = team.filter(([u, n]) => n > i && !out[u]).map(([u]) => u); if (!now.length) break;
       const bonus = Math.min(4, now.length - 1) * RALLY * (EV === 'rally' ? 2 : 1), mult = (1 + bonus) * (EV === 'rage' ? 1.25 : 1);
       const others = (u, f) => now.filter(x => x !== u).reduce((a, x) => a + (FX_(x)[f] || 0), 0);   // what the others in this round give you
-      now.forEach(u => { const d = Math.round(strOf(u, P.science) * (0.6 + rnd() * 0.8) * mult * (1 + (Math.min(60, FX_(u).boss || 0) + others(u, 'rally')) / 100)); dealt[u] += d; w.boss[k] = Math.max(0, w.boss[k] - d); });
-      if (w.boss[k] > 0) now.forEach(u => { const h = ouch(u, Math.round(P.power * (0.5 + rnd()) * (EV === 'rage' ? 1.5 : 1)), others(u, 'guard')); hurt(u, h); dealt['hit_' + u] = (dealt['hit_' + u] || 0) + h;
+      now.forEach(u => { const d = Math.round(strOf(u, P.science) * (0.6 + rnd() * 0.8) * mult * (1 + (Math.min(60, FX_(u).boss || 0) + others(u, 'rally')) / 100)); dealt[u] += d; B[k] = Math.max(0, B[k] - d); });
+      if (B[k] > 0) now.forEach(u => { const h = ouch(u, Math.round(P.power * (0.5 + rnd()) * (EV === 'rage' ? 1.5 : 1)), others(u, 'guard')); hurt(u, h); dealt['hit_' + u] = (dealt['hit_' + u] || 0) + h;
         if (S[u].health === 0) { out[u] = true; S[u].at = HOME; S[u].health = Math.max(1, Math.round((P_(u).hp || 15) / 4)); } });
     }
-    const total = start - w.boss[k], ST2 = BOSS_STORY[k] || {};
+    const total = start - B[k], ST2 = BOSS_STORY[k] || {};
     team.forEach(([u, n]) => {
       const mates = team.filter(([x]) => x !== u).map(([x]) => nameOf(x));
       say(u, `<p class="good">At midnight ${mates.length ? `you and ${list(mates)} attack ${P.name} together` : `you attack ${P.name}`}: ${total} damage in all${mates.length ? ` (you did ${dealt[u]})` : ''}.${mates.length ? ` Rally bonus for fighting side by side.` : ''}</p>`);
       if (dealt['hit_' + u]) say(u, `<p class="bad">${P.name} hits back: −${dealt['hit_' + u]} Health.</p>`);
       if (out[u]) say(u, `<p class="bad">You are knocked out and wake up in the Cakelab on ${S[u].health} Health. Missions (+${HEAL.mission} per right answer) and flashcards (+${HEAL.card} per card) heal you.</p>`);
-      else if (w.boss[k] > 0) say(u, w.boss[k] <= P.max / 3 && start > P.max / 3 && ST2.low ? `<p class="new">${ST2.low}</p>` : ST2.taunt ? `<p>${P.name}: <i>${ST2.taunt[Math.floor(rnd() * ST2.taunt.length)]}</i></p>` : '');
+      else if (B[k] > 0) say(u, B[k] <= P.max / 3 && start > P.max / 3 && ST2.low ? `<p class="new">${ST2.low}</p>` : ST2.taunt ? `<p>${P.name}: <i>${ST2.taunt[Math.floor(rnd() * ST2.taunt.length)]}</i></p>` : '');
     });
-    if (w.boss[k] === 0) {
+    if (B[k] === 0) {
       /* only the players still standing on the square when it falls get the kill (knocked-out players were sent home) */
       const coins = P.coins || ((P.ch || 1) > 1 ? 50 : 40), there = team.map(([u]) => u).filter(u => !out[u]), missed = team.map(([u]) => u).filter(u => out[u]);
       there.forEach(u => { S[u].beat[k] = tNum; S[u].bBeat = Object.assign({}, S[u].bBeat, { [k]: true }); give(u, coins, P.item); if (P.brew) { S[u].brews[P.brew] = (S[u].brews[P.brew] || 0) + 1; }
@@ -418,8 +449,8 @@ function resolve(w0, pubs, st0, today) {
         say(u, `<p class="lt">★ ${P.name} is defeated! You were standing there when it fell, so it's yours: ${P.loot.join(', ')}.${P.respawn ? ` It will be back in your world in ${P.respawn} days.` : ' In your world it stays down for good.'}</p>`);
         if (CH1.includes(k)) say(u, `<p class="new">You now have <b>${keysFor(S[u], today)}/3</b> key pieces.</p>`); });
       missed.forEach(u => say(u, `<p class="bad">${P.name} fell after you were knocked out. Only the players still standing there get the kill, so in your world it is back at full health tomorrow.</p>`));
-      w.boss[k] = BOSS_MAX[k]; w.hit[k] = {};   // back at full health for everyone who didn't get the kill
-      (w.log = w.log || []).push(`${P.name} fell for ${there.length} player${there.length === 1 ? '' : 's'}.`);
+      if (!priv) { w.boss[k] = BOSS_MAX[k]; w.hit[k] = {}; }   // back at full health for everyone who didn't get the kill
+      if (!priv) (w.log = w.log || []).push(`${P.name} fell for ${there.length} player${there.length === 1 ? '' : 's'}.`);
     }
   });
   /* treasure chests: who found what yesterday, then tonight's new ones */
@@ -461,6 +492,33 @@ function resolve(w0, pubs, st0, today) {
   w.day = today; w.dayNum = dayNum(today); delete w.lock;
   w.lastNight = { day: today, players: ids.length, moved: Object.keys(fought).length };
   return { world: w, states: S, rescued };
+}
+
+/* ===================== the roaming arm-wrestler (12 Dec 2026) =====================
+   User: "a roaming character you can challenge to a one-day fight on cakeland. Like an arm wrestle ... funny science related ...
+   They wander around and you can interact and they should be tough, even scale with you somewhat. Give some brews or something random."
+   Flex Lactic wanders the surface by himself. Everyone sees him on the same square: it is worked out from the date and the time
+   (one step every 90 minutes from 7am), so nothing needs saving. He never stands on a place, a bridge, the water or the crumb trail.
+   The match itself happens on the map page (adventurer-map.html, wrestle()): once a day per player, right there and then. */
+const ROAMER = {
+  name: 'Flex Lactic', icon: 'flexer', step: 90, science: 'b',
+  text: 'A walking bicep in a sweatband who roams Breadventure Land challenging anyone to an arm wrestle. He is very proud of "the burn". (It is lactic acid from anaerobic respiration: when your muscles can\'t get oxygen fast enough they respire without it, which releases much less energy.)',
+  taunts: ['"FEEL THE BURN! That\'s lactic acid, that is!"', '"My muscles are respiring ANAEROBICALLY. No oxygen needed. Very efficient." (It isn\'t: anaerobic respiration releases far less energy than aerobic.)', '"Do you even glucose, bro?"', '"Hold on, just breathing heavily to pay off my oxygen debt."', '"I trained ALL my muscles. Even the cardiac one. Especially the cardiac one."', '"Arm day is every day. My biceps contract, my triceps relax. TEAMWORK."'],
+  win: 'Flex Lactic slumps over the table, panting. "Oxygen debt... too big... need to breathe deeply until all this lactic acid is broken down." He hands over a prize with a trembling, very large hand.',
+  lose: 'Flex Lactic slams your hand down and flexes at nobody in particular. "Come back when you\'ve done more cardio. And revision. Mostly revision." He gives you a sweaty high-five for trying.'
+};
+function roamerAt(day, mins) {
+  day = day || todayNow();
+  if (mins == null) { const d = new Date(); mins = d.getHours() * 60 + d.getMinutes(); }
+  let seed = ((Math.imul(dayNum(String(day)) + 7, 2654435761) >>> 0) % 2147483646) + 1;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  rnd(); rnd(); rnd();   // warm up so neighbouring dates start far apart
+  const ok = (c, r) => inMap(c, r) && r < SURF_ROWS && !isWater(c, r) && T_AT(c, r) !== 'B' && !PLACES[key(c, r)] && !CRUMBS.includes(key(c, r)) && key(c, r) !== HOME;
+  const spots = []; for (let r = 0; r < SURF_ROWS; r++) for (let c = 0; c < COLS; c++) if (ok(c, r)) spots.push([c, r]);
+  let [c, r] = spots[Math.floor(rnd() * spots.length)];
+  const steps = Math.max(0, Math.floor((mins - 7 * 60) / ROAMER.step));
+  for (let i = 0; i < steps; i++) { const next = neighbours(c, r).filter(([x, y]) => ok(x, y)); if (next.length) [c, r] = next[Math.floor(rnd() * next.length)]; }
+  return key(c, r);
 }
 
 /* ===================== reading and writing the shared world ===================== */
@@ -693,7 +751,7 @@ const me = () => states[uid];
 
 return { SURF_ROWS, UNDER0, MINE, LIFT, ROWS_TXT, COLS, ROWS, T_AT, WATER, LAND, WATER_NAME, PLACES, DENS, WILD, HEAL, CRUMBS, CH1, HOME, SIGHT, MOVE_BANK,
   FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, SPELL_INFO, FLOOR_COINS, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
-  CH2, MAX_CHAPTER, beatOf, hasBeat, keysFor, chapterOf, bossView, viewOf,
+  CH2, MAX_CHAPTER, beatOf, hasBeat, keysFor, chapterOf, bossView, viewOf, ROAMER, roamerAt,
   get TODAY() { return todayNow(); }, dayNum, dstr, safeReport, safeReportLine, BOSS_MAX,
   newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, restorePending, applyRevision, aid, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
   get world() { return world; }, get pubs() { return pubs; }, get states() { return states; }, get uid() { return uid; }, get myRev() { return myRev; } };
