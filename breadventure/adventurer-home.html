@@ -96,7 +96,7 @@
         <h2 id="dayTitle">Today</h2>
         <a class="card land" id="tMap" href="adventurer-map.html"><div class="scene" id="scene"></div>
           <div class="txt"><div><span class="kick" id="landKick" style="color:var(--green)"></span><div class="h2">World Map</div><div class="st" id="landSt"></div>
-          <div class="mk"><button id="replayIntro" type="button">Replay the story</button></div></div><span class="btn green big">Play →</span></div></a>
+          <div class="mk" id="storyReplays"><button id="replayIntro" type="button">Replay Ch. 1</button></div></div><span class="btn green big">Play →</span></div></a>
         <div class="card todo main" id="tMission">
           <div class="ic"><img class="px" id="enemyIc" alt=""></div>
           <div><b class="h">Today's mission <span class="tick" id="mDone" hidden>Done</span></b><p id="mText"></p></div>
@@ -223,7 +223,15 @@ function renderLand() {
   $('landSt').innerHTML = (camp ? `${ui('camp')} Camped at ${camp.name} with ${S.camp.n} attack${S.camp.n > 1 ? 's' : ''} for midnight. ` : '') + (adminFree ? `<b>∞ moves</b> (admin free moves). ` : mv ? `<b>${mv} move${mv === 1 ? '' : 's'} to use</b> today. ` : 'No moves left today. ')
     + (S.chestsUp ? `${ui('chest')} <b>${S.chestsUp} treasure chest${S.chestsUp > 1 ? 's' : ''}</b> on the map: first to reach one opens it. ` : '')
     + `${ui('heart')} ${hpNow} Health · ${ui('mana')} ${manaNow} mana. Fight the guards together; every spec point you secure makes you stronger.`;
-  $('replayIntro').onclick = e => { e.preventDefault(); e.stopPropagation(); ADV.storyIntro(); };
+  const sr = $('storyReplays');
+  if (sr) {
+    sr.innerHTML = `<button id="replayIntro" type="button">Replay Ch. 1</button>`
+      + (ch >= 2 ? ` <button id="replayCh2" type="button">Replay Ch. 2</button>` : '')
+      + (ch >= 3 ? ` <button id="replayCh3" type="button">Replay Ch. 3</button>` : '');
+    $('replayIntro').onclick = e => { e.preventDefault(); e.stopPropagation(); ADV.storyIntro(); };
+    if ($('replayCh2')) $('replayCh2').onclick = e => { e.preventDefault(); e.stopPropagation(); ADV.storyRescue(); };
+    if ($('replayCh3')) $('replayCh3').onclick = e => { e.preventDefault(); e.stopPropagation(); ADV.storyChapter3(null, (S.visited || []).includes('13,23')); };
+  }
 }
 renderLand();
 /* the real moves, Health and mana live in the shared world: read them (the browser's copy is only as fresh as the last map visit) */

@@ -185,7 +185,7 @@ const STARTER_IDS = ADV_ITEMS.filter(i => i.from === 'Starter outfit').map(i => 
 const STARTER_EQ = { head: 'paperhat', top: 'jumper', bottom: 'joggers', shoes: 'oddsocks', lhand: 'crisps', rhand: 'ruler' };
 const OWNED = new Set([...STARTER_IDS, ...(ADV.S.bag || [])]);
 const HOLDERS = {};
-let eq = ADV.rawEq ? ADV.rawEq() : ADV.eq();
+let eq = ADV.rawEq ? ADV.rawEq() : ADV.eq(), eqDirty = false;
 
 const approved = () => { const n = QE.game.nick; return n && n !== '-' && !QE.checkName(n) ? n : ''; };
 let nick = QE.game.nickPending || approved();
@@ -270,6 +270,15 @@ function render() {
   $('fig').src = PIXEL.figure(previewEq(), base);
 
   if (!isLook) {
+    const wizOn = !!(ADV.isAdmin && ADV.isAdmin() && ADV.adminOpts().wizard);
+    let wb = $('wizNote');
+    if (wizOn && !wb) {
+      wb = document.createElement('div'); wb.id = 'wizNote';
+      wb.style.cssText = 'background:#fef9c3;border:2px solid #111;border-left:6px solid #7c3aed;padding:7px 11px;margin:0 0 10px;font-size:13.5px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap';
+      wb.innerHTML = '<span><b>🧙 Admin Wizard Look is active on the map.</b> Changes here edit your underlying real outfit safely.</span><button type="button" class="btn alt" id="wizOffBtn" style="padding:3px 9px;font-size:12.5px">Turn off Wizard Look</button>';
+      $('gearHead').prepend(wb);
+      wb.querySelector('#wizOffBtn').onclick = () => { ADV.setAdmin({ wizard: false }); ADV.syncPub(); render(); };
+    } else if (!wizOn && wb) wb.remove();
     $('nm').textContent = ADV.nick();
     const g = ADV_GEAR(eq);
     $('ttl').textContent = '“' + (g.set ? ADV_SETS[g.set].title : 'Side Quest Enjoyer') + '”';
@@ -340,8 +349,8 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-slot]');
   if (s) { slot = s.dataset.slot; sel = eq[slot] || null; render(); return; }
   const w = e.target.closest('[data-wear]');
-  if (w) { const i = byId[w.dataset.wear]; if (i && canWear(i)) { eq = ADV_PUT(eq, i, slot); saveEq(); QE.log('•', `Put on ${i.name}`); } render(); return; }
-  if (e.target.closest('[data-off]')) { eq = ADV_OFF(eq, slot); saveEq(); render(); return; }
+  if (w) { const i = byId[w.dataset.wear]; if (i && canWear(i)) { eqDirty = true; eq = ADV_PUT(eq, i, slot); saveEq(); QE.log('•', `Put on ${i.name}`); } render(); return; }
+  if (e.target.closest('[data-off]')) { eqDirty = true; eq = ADV_OFF(eq, slot); saveEq(); render(); return; }
   const t = e.target.closest('.it[data-id]');
   if (t) { sel = t.dataset.id; render(); }
 });
@@ -376,6 +385,7 @@ function saveEq() { try { localStorage.setItem(KEY_EQ, JSON.stringify(eq)); } ca
 
 QE.onChange(() => {
   if (mode === 'gear') base = ADV.look();
+  if (!eqDirty) { eq = ADV.rawEq ? ADV.rawEq() : ADV.eq(); pruneEq(false); if (!sel || !byId[sel]) sel = eq[slot] || null; }
   if (document.activeElement !== $('nick')) nick = QE.game.nickPending || approved();
   (ADV.S.bag || []).forEach(id => OWNED.add(id));
   if (!QE.user || HOLDERS._done) { render(); return; }

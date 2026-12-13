@@ -203,7 +203,7 @@ const BL_EXP = (() => {
     { id: 'G5', c: 44, r: 30, type: 'soft', name: 'Fizzing Alkali Mist (Soft Gate)', req: 'Periodic Rank 2 Gear OR clear Great Neutralisation Spill (or brave hazard HP drain!)', desc: 'Pokémon-style soft barrier — daring players can chug brews and dash in early.' },
     { id: 'G6', c: 48, r: 16, type: 'hard', name: 'Granite Ridge Rockfall', req: 'Sentient Pogo Stick (F = kx leap) OR clear Fault-Line Passage dungeon', desc: 'Blocks the eastern Magnetic Badlands headland.' },
     { id: 'G7', c: 48, r: 24, type: 'hard', name: 'Broken Prism Switchbacks', req: 'Newtonians Rank 2 Tool OR 2 Stolen Units recovered', desc: 'Blocks the climb up to Prism Peaks & Echo Canyons.' },
-    { id: 'G8', c: 29, r: 7, type: 'hard', name: 'The Over-Polite Turnstile (Obsidian Pass)', req: 'Guild Rank 3 Candidate Number OR sneak via Obsidian Smugglers\' Tunnel', desc: 'Apologises profusely while refusing entry into The Syllabus without Rank 3.' }
+    { id: 'G8', c: 29, r: 7, type: 'hard', name: 'The Over-Polite Turnstile (Obsidian Pass)', req: 'Guild Rank 3 Candidate Number (Form 42-B in black ink) OR sneak via Obsidian Smugglers\' Tunnel', desc: 'Apologises profusely while demanding Form 42-B in black ink and refusing entry into The Syllabus without Rank 3.' }
   ];
 
   const UNDERWORLD_LINKS = [
@@ -214,7 +214,7 @@ const BL_EXP = (() => {
 
   const POIS = [
     { ly: 'place', c: 27, r: 28, ic: '🏠', cakelab: true, name: 'The Cakelab (Live Start)', desc: 'Untouched live Chapter 1 base at (7,4) on Cakeland Island.' },
-    { ly: 'place', c: 29, r: 17, ic: '🏛️', hubTab: 'guilds', name: 'Lab City · Mall & 4 Chapter Houses', desc: 'Central hub! Till & Bell\'s Mall, 4 Faction Chapter Houses, 4 bureaucratic gates, Weekly Noticeboard & Cobblestone Leak.' },
+    { ly: 'place', c: 29, r: 17, ic: '🏛️', hubTab: 'guilds', name: 'Lab City · Mall & 4 Chapter Houses', desc: 'Central hub! Till & Bell\'s Mall, 4 Faction Chapter Houses & 4 bureaucratic gates (West: invasive-weed check · North: Form 42-B in black ink · East: 3 cm too narrow for the guard\'s clipboard · South: pH 6 vs pH 7 pavement quarantine).' },
     { ly: 'place', c: 28, r: 19, ic: '🕳️', firstlab: true, name: 'Buried First Lab Hatch (Chapter 11)', desc: 'Beneath Lab City Fountain — M.A.R.V.-42, Half-Finished Lab Reports, Unattended Bunsens & the Pre-Spec Trio truth!' },
     { ly: 'place', c: 32, r: 18, ic: '🕊️', hubTab: 'pigeon', name: 'Barnaby\'s Perch & Lost-and-Found', desc: 'Pigeon Post fast-travel hub + daily lucky-dip Lost & Found micro-shop.' },
     { ly: 'place', c: 22, r: 12, ic: '🌿', spring: true, name: 'The Equilibrium Valley', desc: 'Hidden waterfall sanctuary on the Glacial River — glowing footbridges, First-Lab waterwheel & full-heal spring!' },

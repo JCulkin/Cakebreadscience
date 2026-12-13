@@ -407,6 +407,12 @@ const ROADS = [
   ['7,4', '6,5', '6,6', '7,6', '7,7', '8,7', '9,7'],
   ['6,5', '5,5', '4,5', '3,5', '2,5']
 ];
+const UNDER_ROADS = [
+  ['9,19', '8,19', '7,19', '7,20', '7,21', '7,22', '6,23', '5,23', '5,24', '5,25', '5,26', '4,27', '3,27'],
+  ['9,19', '10,19', '11,19', '12,19', '13,20', '13,21', '14,22', '14,23', '15,24', '15,25', '16,26'],
+  ['4,27', '5,27', '6,27', '7,27', '8,27', '9,27', '10,28', '10,29', '11,30', '12,30', '13,30', '14,30', '15,30', '16,30', '16,29'],
+  ['9,19', '10,20', '10,21', '11,21', '12,21', '13,22', '13,23']
+];
 const elevOf = t => 'MSj'.includes(t) ? 2 : (!t || WATER.has(t) || t === 'B') ? 0 : 1;
 
 function renderMap() {
@@ -558,8 +564,22 @@ function renderMap() {
   }
   if (sel) { const [x, y] = center(...unkey(sel)); route += `<polygon points="${hexPts(x, y, HEXR - 1)}" fill="none" stroke="#fff" stroke-width="3.5"/><polygon points="${hexPts(x, y, HEXR - 1)}" fill="none" stroke="#111" stroke-width="1"/>`; }
 
-  /* trodden footpaths on the surface (drawn only across uncovered squares so they never reveal fog) */
-  if (!DARK) {
+  /* trodden footpaths on the surface & rusted mine-cart rails in the Underworld (only across uncovered squares!) */
+  if (DARK) {
+    UNDER_ROADS.forEach(rp => {
+      for (let i = 0; i < rp.length - 1; i++) {
+        if (!vis.has(rp[i]) || !vis.has(rp[i + 1])) continue;
+        const [x1, y1] = center(...unkey(rp[i])), [x2, y2] = center(...unkey(rp[i + 1]));
+        roads += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#16141f" stroke-width="6.5" stroke-linecap="round" opacity=".72"/>`
+          + `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#a8a29e" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4" opacity=".82"/>`;
+      }
+    });
+    ['9,19', '7,19', '13,21', '5,25', '15,25', '10,29'].forEach(jk => {
+      if (!vis.has(jk)) return;
+      const [lx, ly] = center(...unkey(jk));
+      roads += `<circle class="glint" cx="${(lx + 11).toFixed(1)}" cy="${(ly - 8).toFixed(1)}" r="2.8" fill="#fef08a" stroke="#b45309" stroke-width="1"/>`;
+    });
+  } else {
     ROADS.forEach(rp => {
       for (let i = 0; i < rp.length - 1; i++) {
         if (!vis.has(rp[i]) || !vis.has(rp[i + 1])) continue;
@@ -596,7 +616,7 @@ function renderHud() {
     <div class="st"><span title="Coins">${ui('coin')} ${S.coins}</span></div>
     <div class="moves" title="${ADMIN_FREE() ? 'Admin free moves active (unlimited exploring)' : S.bonus ? `Includes ${S.bonus} extra from your teacher (kept until you use them)` : ''}">Moves ${ADMIN_FREE() ? `<span style="width:auto;border-radius:11px;padding:0 8px;background:#facc15;color:#111;border:1.5px solid #111">∞</span>` : S.moves > 8 ? `<b style="font-size:15px">${S.moves} left</b>` : S.moves ? [...Array(S.moves)].map((_, i) => `<span>${i + 1}</span>`).join('') : '<span class="used" style="width:auto;border-radius:11px;padding:0 7px">none left</span>'}${!ADMIN_FREE() && S.bonus ? ' ' + ui('gift', 15) : ''}</div></div>
     <div class="hud-r">${conn === 'live' ? `<span class="conn ok" title="Synced with the shared world · boss fights happen at midnight">● Live · ${PEOPLE.length + 1} player${PEOPLE.length ? 's' : ''}</span>` : conn === 'connecting' ? `<span class="conn wait" title="Connecting to the shared world">◌ Connecting…</span>` : conn === 'other-tab' ? `<span class="conn off" title="Paused because the map is open in another window">● Open in another window</span>` : `<span class="conn off" title="Viewing map only — actions locked until reconnected">● Offline (view only)</span>`}
-    <div class="tools"><button class="btn alt" id="meBtn" title="Find me on the map">${ui('pin', 15)}<span class="t"> Find me</span></button><button class="btn alt" id="repBtn" title="Morning report">${ui('scroll', 15)}<span class="t"> Report</span></button>${IS_ADMIN() ? `<button class="btn alt" id="adminBtn" title="Admin test tools: free moves, wizard look, set your level">🧙<span class="t"> Admin</span></button><button class="btn alt" id="peekBtn" title="Admin: look at the other layer">${LAYER ? '⬆' : '⬇'}<span class="t"> ${LAYER ? 'Surface' : 'Underworld'}</span></button><button class="btn alt" id="fogBtn" title="Admin: see the whole map">${revealAll ? `${ui('fog', 15)}<span class="t"> Fog on</span>` : `${ui('eye', 15)}<span class="t"> Whole map</span>`}</button>` : ''}</div></div>`;
+    <div class="tools"><button class="btn alt" id="meBtn" title="Find me on the map">${ui('pin', 15)}<span class="t"> Find me</span></button><button class="btn alt" id="journalBtn" title="Field Journal: replay chapters, view clues & boss empathy truths">📖<span class="t"> Journal</span></button><button class="btn alt" id="repBtn" title="Morning report">${ui('scroll', 15)}<span class="t"> Report</span></button>${IS_ADMIN() ? `<button class="btn alt" id="adminBtn" title="Admin test tools: free moves, wizard look, set your level">🧙<span class="t"> Admin</span></button><button class="btn alt" id="peekBtn" title="Admin: look at the other layer">${LAYER ? '⬆' : '⬇'}<span class="t"> ${LAYER ? 'Surface' : 'Underworld'}</span></button><button class="btn alt" id="fogBtn" title="Admin: see the whole map">${revealAll ? `${ui('fog', 15)}<span class="t"> Fog on</span>` : `${ui('eye', 15)}<span class="t"> Whole map</span>`}</button>` : ''}</div></div>`;
   $('questbar').innerHTML = S.chapter < 2 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 1 · your quest</small><b>Free the Professor</b><span>${[0, 1, 2].map(i => `<span style="opacity:${i < ADV.keys() ? 1 : .22}">${ui('key', 15)}</span>`).join('')} ${ADV.keys()}/3 key pieces</span></div>`
     : S.chapter < 3 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 2 · your quest</small><b>The monsters wake</b><span>${BL.CH2.map(k => `<span style="opacity:${S.boss[k] === 0 ? .4 : 1};${S.boss[k] === 0 ? 'text-decoration:line-through' : ''}">${esc(PLACES[k].name.replace(/^The /, ''))}</span>`).join(' · ')} · ${BL.CH2.filter(k => S.boss[k] === 0).length}/3 beaten</span></div>`
     : `<img src="${icon('prof')}" alt=""><div><small>Chapter 3 · your quest</small><b>Across the Broken Bridge</b><span>The Professor is working from his ancestor's blueprints. The mainland opens soon.</span></div>`;
@@ -619,6 +639,7 @@ function renderHud() {
     }
   }
   $('whoBtn').onclick = () => { sel = null; renderMap(); renderPerson('me'); };
+  if ($('journalBtn')) $('journalBtn').onclick = () => showJournal();
   $('repBtn').onclick = () => showReport();
   $('meBtn').onclick = () => { const m = document.querySelector('#map .pp[data-p="me"]'); if (m && m.scrollIntoView) m.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); };
   if ($('fogBtn')) $('fogBtn').onclick = () => { revealAll = !revealAll; renderAll(); };
@@ -892,6 +913,7 @@ function renderPanel() {
   if (P && P.stock && !ADV.can('shop')) h += `<div class="no">${ui('lock')} The shutters are down for you. ${esc(P.name)} opens at level ${ADV.unlockLv('shop')}.</div>`;
   else if (P && P.stock) {
     const here = S.at === sel && shared;
+    if (sel === '18,27') h += `<div class="loot" style="background:#fef9c3;border-left:4px solid #b45309;padding:5px 8px"><i>“Three moles in hard hats polish the bottles by lava-light: ‘Same coins as topside, zero surface drizzle!’”</i></div>`;
     h += `<div class="loot"><b>In stock</b> · you have ${ui('coin')} ${S.coins}${here ? '' : '<br><i>Walk here to buy.</i>'}</div>` + Object.entries(BL.BREWS).map(([id, b]) =>
       `<div style="display:flex;gap:8px;align-items:center;margin-top:6px">${ui(b.px, 24)}<span style="flex:1;font-size:14px"><b>${b.name}</b> · ${b.cost} coins<br><span class="cap">${b.what}</span></span>${here ? `<button class="btn ${S.coins >= b.cost ? 'gold' : 'alt'}" data-buy="${id}" ${S.coins >= b.cost ? '' : 'disabled'}>Buy</button>` : ''}</div>`).join('');
   }
@@ -1768,9 +1790,79 @@ const FIRST_REPORT = [
   '<p class="lt">Welcome to Breadventure Land! You start in the Cakelab with <b>6 moves</b>.</p>',
   '<p>Tap a glowing square to walk there: moves happen straight away. Small monsters fight you on the spot, one question at a time. <b>Bosses are different:</b> step onto one to make camp, and everyone camped there fights it together at midnight (+10% rally damage per ally). Other adventurers on the map are real players.</p>',
   '<p class="new">Tip: follow the cake crumbs north from the Cakelab — rally with classmates and stay standing when each keyholder falls to win all three key pieces in your world. Missions and flashcards refill your Health and give +1 extra move each day.</p>'];
+function showJournal() {
+  if (!ADV.storyPopup) return;
+  const vis = visibleSet(), visited = new Set(S.visited || []);
+  const foundSeal = visited.has('13,23');
+  const bosses = Object.entries(BL.PLACES).filter(([, P]) => P.type === 'boss');
+  const calmed = bosses.filter(([k]) => S.boss[k] === 0);
+  const sights = [['13,23', 'First-Lab Vent Pipe (Cake\'s Goggle)'], ['0,4', 'Broken Bridge (Prefect Vance)'], ['13,18', 'The Crystal Arch'], ['10,24', 'The Great Fossil'], ['3,27', 'The Giant Geode'], ['8,28', 'The Root Tangle'], ['0,19', 'West Blast Door'], ['14,17', 'Gallery Blast Door'], ['12,25', 'Deep Vault Door'], ['3,31', 'Flooded Door'], ['16,31', 'The Great Rockfall'], ['18,7', 'The Ancient Gate']];
+  const discoveredSights = sights.filter(([k]) => vis.has(k) || visited.has(k));
+  const body = `
+    <div style="background:#fff;border:2px solid #111;padding:9px 11px;margin:8px 0">
+      <div style="font:900 13px 'Barlow Condensed',Arial;text-transform:uppercase;color:#7c3aed;letter-spacing:.8px;margin-bottom:6px">Story Chapters · Currently Chapter ${S.chapter}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="ch-btn" data-jrep="ch1" style="padding:5px 9px;font-size:13px">▶ Ch. 1: The Missing Professor</button>
+        ${S.chapter >= 2 ? `<button type="button" class="ch-btn" data-jrep="ch2" style="padding:5px 9px;font-size:13px">▶ Ch. 2: Free… Mostly</button>` : ''}
+        ${S.chapter >= 2 ? `<button type="button" class="ch-btn" data-jscene="7,4" style="padding:5px 9px;font-size:13px">💬 Talk to Cake ${foundSeal ? '(Goggle Found!)' : '(Missing Goggle?)'}</button>` : ''}
+        ${S.chapter >= 3 ? `<button type="button" class="ch-btn" data-jrep="ch3" style="padding:5px 9px;font-size:13px">▶ Ch. 3: The Broken Bridge</button>` : ''}
+        ${S.under ? `<button type="button" class="ch-btn" data-jrep="under" style="padding:5px 9px;font-size:13px">⛏️ Underworld Intro</button>` : ''}
+      </div>
+    </div>
+    <div style="background:#fff;border:2px solid #111;padding:9px 11px;margin:8px 0">
+      <div style="font:900 13px 'Barlow Condensed',Arial;text-transform:uppercase;color:#0f766e;letter-spacing:.8px;margin-bottom:6px">Misconceptions Calmed (${calmed.length} / ${bosses.length})</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px">
+        ${bosses.map(([k, P]) => {
+          const done = S.boss[k] === 0;
+          return done
+            ? `<button type="button" class="ch-btn" data-jscene="${k}" style="display:flex;align-items:center;gap:6px;padding:5px 7px;font-size:12.5px;background:#ecfdf5"><img src="${icon(P.icon + '_down')}" width="26" style="image-rendering:pixelated" alt=""><span><b>${esc(P.name.replace(/^The /, ''))}</b><br><small style="color:#0f766e">Read truth →</small></span></button>`
+            : `<div style="display:flex;align-items:center;gap:6px;padding:5px 7px;font-size:12px;background:#f4f4f5;border:1.5px dashed #a1a1aa;color:#71717a"><img src="${icon('shadow')}" width="22" style="image-rendering:pixelated;opacity:.5" alt=""><span>${(P.ch || 1) <= S.chapter && vis.has(k) ? esc(P.name.replace(/^The /, '')) : '???'}</span></div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div style="background:#fff;border:2px solid #111;padding:9px 11px;margin:8px 0">
+      <div style="font:900 13px 'Barlow Condensed',Arial;text-transform:uppercase;color:#b45309;letter-spacing:.8px;margin-bottom:6px">Clues, Landmarks &amp; Sealed Passages (${discoveredSights.length} / ${sights.length})</div>
+      ${discoveredSights.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${discoveredSights.map(([k, lbl]) => `<button type="button" class="ch-btn" data-jscene="${k}" style="padding:4px 8px;font-size:12.5px">${k === '13,23' ? '🔎 ' : k === '0,4' ? '🔭 ' : '📖 '}${esc(lbl)}</button>`).join('')}</div>`
+        : `<p style="font-size:13.5px;margin:0;color:#52525b">Explore Cakeland's borders and descend the Abandoned Mine to uncover clues, landmarks and sealed First-Lab blast doors.</p>`}
+    </div>`;
+  const m = ADV.storyPopup({
+    kicker: `Breadventure Land · Day ${S.dayNo || 1}`,
+    title: 'Field Journal & Clues',
+    badge: foundSeal ? '🔎 CLUE LOGGED: CAKE\'S SULPHUR-STAINED GOGGLE + BRASS CONDUIT' : S.chapter >= 2 ? '🧭 LEAD: DESCEND THE ABANDONED MINE TO FIND WHY CAKE SMELLS OF SULPHUR' : `🔑 CHAPTER 1: ${ADV.keys()}/3 KEY PIECES HELD`,
+    body,
+    btn: 'Back to the map →'
+  });
+  m.querySelectorAll('[data-jrep]').forEach(b => b.onclick = () => {
+    const id = b.dataset.jrep;
+    if (m._dismiss) m._dismiss(false); else m.remove();
+    if (id === 'ch1') ADV.storyIntro();
+    else if (id === 'ch2') ADV.storyRescue();
+    else if (id === 'ch3') ADV.storyChapter3(null, foundSeal);
+    else if (id === 'under') { S.underIntroSeen = false; ADV.storyPopup({ kicker: 'Year 800 Mine Breakthrough · Beneath Cakeland', title: 'Welcome to the Underworld', theme: 'under', pics: [{ src: icon('lift'), w: 78, alt: 'Mine Lift' }, { src: icon('magmaw'), w: 94, alt: 'Magmaw' }, { src: icon('kraken'), w: 94, alt: 'The Crude Kraken' }], badge: '⛏️ 12 CAVERNS · 2 MYTHIC BOSSES · 2 DUNGEONS · THERMAL SPRINGS CAMP', body: `<p>The rusty cage rattles past 300 million years of rock until warm sulphur air rushes up from below. Somewhere in these caverns wait <b>Magmaw</b>, <b>The Crude Kraken</b>, two deep dungeons, five sealed First-Lab blast doors — and the truth about why Professor Cake smells of sulphur.</p><p>Look south for the glowing <b>Thermal Springs</b> safe camp if you need to rest or buy brews. Ride the Mine Lift back up to daylight any time for free.</p>`, btn: 'Back to the map →' }); S.underIntroSeen = true; ADV.save(); }
+  });
+  m.querySelectorAll('[data-jscene]').forEach(b => b.onclick = () => {
+    const k = b.dataset.jscene;
+    if (m._dismiss) m._dismiss(false); else m.remove();
+    openStoryScene(k);
+  });
+}
 function showReport() {
-  $('repTitle').textContent = `Last night · day ${S.dayNo || 1}`;
-  $('report').innerHTML = (S.report ? BL.safeReport(S.report) : FIRST_REPORT).join('');
+  const ev = BL.eventOf(shared && BL.world ? BL.world.day : QE.TODAY);
+  const rawLines = S.report ? BL.safeReport(S.report) : FIRST_REPORT;
+  const hasNewLoot = rawLines.some(l => /defeated!|item|chest/i.test(l));
+  $('repTitle').innerHTML = `${ui('scroll', 22)} Morning Dispatch · Day ${S.dayNo || 1}`;
+  $('report').innerHTML = `<div style="display:flex;gap:10px;align-items:center;background:#1c1917;border:1.5px solid #facc15;padding:8px 10px;margin-bottom:10px;font-family:Barlow,Arial,sans-serif">
+      <img src="${icon(S.chapter >= 2 ? 'prof' : 'dragonzz')}" width="44" style="image-rendering:pixelated;flex:none" alt="">
+      <div style="font-size:13px;line-height:1.35">
+        <div style="color:#facc15;font-weight:800;text-transform:uppercase;letter-spacing:.8px">Chapter ${S.chapter} · ${S.chapter < 2 ? `${ADV.keys()}/3 Key Pieces` : S.chapter < 3 ? `${BL.CH2.filter(k => S.boss[k] === 0).length}/3 Misconceptions Calmed` : 'Across the Broken Bridge'}</div>
+        ${ADV.can('events') ? `<div style="color:#d4d4d8">${ui(ev.px, 14)} <b>${esc(ev.name)}:</b> ${esc(ev.text)}</div>` : '<div style="color:#d4d4d8">Overnight boss fights, chest finds &amp; refreshed moves.</div>'}
+      </div>
+    </div>` + rawLines.join('')
+    + `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-family:Barlow,Arial,sans-serif">
+      <button type="button" class="btn alt" id="repJournal" style="margin-top:0;font-size:13.5px;padding:5px 10px">📖 Field Journal</button>
+      ${hasNewLoot ? `<a class="btn alt" href="adventurer-wardrobe.html" style="margin-top:0;font-size:13.5px;padding:5px 10px">${ui('shirt', 15)} Wardrobe →</a>` : ''}
+    </div>`;
+  if ($('repJournal')) $('repJournal').onclick = () => { $('modal').classList.remove('on'); showJournal(); };
   $('modal').classList.add('on');
   S.seenRep = S.seenRep || {}; S.seenRep[BL.uid || 'anon'] = S.reportDay || 'first'; ADV.save();
   $('repClose').focus();

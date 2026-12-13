@@ -292,6 +292,12 @@ function regions(R0, R1) {
 }
 const SHORE_COL = { S: ['#cbd5e1', '#ffffff'], M: ['#64748b', '#e2e8f0'], m: ['#4d6b47', '#bef264'], b: ['#3f7668', '#99f6e4'], j: ['#785946', '#e2e8f0'], r: ['#848a47', '#d9f99d'], F: ['#7da668', '#ffffff'], _: ['#f1e2b4', '#ffffff'] };
 const SURF_ROADS = [['7,4','8,4','9,4','10,4','11,4','12,4'], ['7,4','6,5','6,6','7,6','7,7','8,7','9,7'], ['6,5','5,5','4,5','3,5','2,5']];
+const UNDER_ROADS = [
+  ['9,19','8,19','7,19','7,20','7,21','7,22','6,23','5,23','5,24','5,25','5,26','4,27','3,27'],
+  ['9,19','10,19','11,19','12,19','13,20','13,21','14,22','14,23','15,24','15,25','16,26'],
+  ['4,27','5,27','6,27','7,27','8,27','9,27','10,28','10,29','11,30','12,30','13,30','14,30','15,30','16,30','16,29'],
+  ['9,19','10,20','10,21','11,21','12,21','13,22','13,23']
+];
 const elevOf = t => 'MSj'.includes(t) ? 2 : (!t || BL.WATER.has(t) || t === 'B') ? 0 : 1;
 
 function worldSVG(under, names) {
@@ -355,7 +361,18 @@ function worldSVG(under, names) {
     things += `<g><title>${esc(BL.ROAMER.name)} (roaming today at ${rk})</title><ellipse cx="${rx}" cy="${ry + 16}" rx="15" ry="4" fill="#0004"/>${im(ic(BL.ROAMER.icon), rx - 21, ry - 26, 42)}</g>`;
     if (names) labels += `<text class="pname" x="${rx}" y="${ry + 28}" text-anchor="middle">${esc(BL.ROAMER.name)} (roams)</text>`;
   }
-  if (!under) {
+  if (under) {
+    UNDER_ROADS.forEach(rp => {
+      for (let i = 0; i < rp.length - 1; i++) {
+        const [x1, y1] = ctr(...BL.unkey(rp[i])), [x2, y2] = ctr(...BL.unkey(rp[i + 1]));
+        roads += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#16141f" stroke-width="6.5" stroke-linecap="round" opacity=".72"/><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#a8a29e" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4" opacity=".82"/>`;
+      }
+    });
+    ['9,19', '7,19', '13,21', '5,25', '15,25', '10,29'].forEach(jk => {
+      const [lx, ly] = ctr(...BL.unkey(jk));
+      roads += `<circle cx="${(lx + 11).toFixed(1)}" cy="${(ly - 8).toFixed(1)}" r="2.8" fill="#fef08a" stroke="#b45309" stroke-width="1"/>`;
+    });
+  } else {
     SURF_ROADS.forEach(rp => {
       for (let i = 0; i < rp.length - 1; i++) {
         const [x1, y1] = ctr(...BL.unkey(rp[i])), [x2, y2] = ctr(...BL.unkey(rp[i + 1]));
