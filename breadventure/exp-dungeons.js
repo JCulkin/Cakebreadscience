@@ -7,7 +7,7 @@ const BL_DUN = (() => {
   /* ==================== DUNGEONS V2 (3-NODE FLOOR LOOP) ==================== */
   const DUNGEONS = {
     seedvault: {
-      id: 'seedvault', name: 'The Dormant Seed Vault', zone: 'Deep Fungal Woods', sci: 'b', coins: 60, reward: '+60 coins · Unlocks Underworld Shortcut 1!',
+      id: 'seedvault', name: 'The Dormant Seed Vault', zone: 'Deep Fungal Woods', sci: 'b', coins: 60, drop: 'sporeboots', reward: '+60 coins · Mycelium Spore-Stompers · Unlocks Underworld Shortcut 1!',
       unlockQuest: 'uw1',
       choice: {
         title: 'Node 2 · The Humid Control Console',
@@ -19,7 +19,7 @@ const BL_DUN = (() => {
       }
     },
     terracotta: {
-      id: 'terracotta', name: 'Shattered Terracotta Ruins', zone: 'The Old Mini Greenhouse', sci: 'b', coins: 65, reward: '+65 coins · Guard Cell Pass!',
+      id: 'terracotta', name: 'Shattered Terracotta Ruins', zone: 'The Old Mini Greenhouse', sci: 'b', coins: 65, drop: 'solarcloak', reward: '+65 coins · Chloroplast Solar Cloak · Guard Cell Pass!',
       unlockQuest: 'terracotta',
       choice: {
         title: 'Node 2 · The Giant Plastic Label',
@@ -31,7 +31,7 @@ const BL_DUN = (() => {
       }
     },
     overdue: {
-      id: 'overdue', name: 'The Overdue Annex', zone: 'Sublimation Crags', sci: 'c', coins: 65, reward: '+65 coins · Librarian Receipt!',
+      id: 'overdue', name: 'The Overdue Annex', zone: 'Sublimation Crags', sci: 'c', coins: 65, drop: 'clearbeaker', reward: '+65 coins · Beaker of Suspiciously Clear Liquid · Librarian Receipt!',
       unlockQuest: 'overdue',
       choice: {
         title: 'Node 2 · The Frozen Returns Slot',
@@ -43,7 +43,7 @@ const BL_DUN = (() => {
       }
     },
     resit: {
-      id: 'resit', name: 'Exam Hall Annex B (The Resit Shed)', zone: 'The Syllabus', sci: 'p', repGuild: 'rote', coins: 80, reward: '+80 coins · Margin Pass!',
+      id: 'resit', name: 'Exam Hall Annex B (The Resit Shed)', zone: 'The Syllabus', sci: 'p', repGuild: 'rote', coins: 80, drop: 'exogloves', reward: '+80 coins · Gloves of Exothermic Clapping · Margin Pass!',
       unlockQuest: 'resit',
       choice: {
         title: 'Node 2 · The Squeaky Floorboard',
@@ -55,7 +55,7 @@ const BL_DUN = (() => {
       }
     },
     obsidian: {
-      id: 'obsidian', name: 'Obsidian Smugglers\' Tunnel', zone: 'Crags ↔ The Syllabus', sci: 'c', coins: 75, reward: '+75 coins · Bypasses Gate 8 Turnstile!',
+      id: 'obsidian', name: 'Obsidian Smugglers\' Tunnel', zone: 'Crags ↔ The Syllabus', sci: 'c', coins: 75, drop: 'flamegoggles', reward: '+75 coins · Flame-Test Goggles · Bypasses Gate 8 Turnstile!',
       unlockQuest: 'obsidian',
       choice: {
         title: 'Node 2 · The Smugglers\' Kettle',
@@ -67,7 +67,7 @@ const BL_DUN = (() => {
       }
     },
     faultline: {
-      id: 'faultline', name: 'The Fault-Line Passage', zone: 'Clockfields ↔ Prism Peaks', sci: 'p', coins: 75, reward: '+75 coins · Bypasses Gate 6 Granite Ridge!',
+      id: 'faultline', name: 'The Fault-Line Passage', zone: 'Clockfields ↔ Prism Peaks', sci: 'p', coins: 75, drop: 'permgloves', reward: '+75 coins · Gloves of Selective Permeability · Bypasses Gate 6!',
       unlockQuest: 'faultline',
       choice: {
         title: 'Node 2 · The Crystal Echo Chamber',
@@ -79,7 +79,7 @@ const BL_DUN = (() => {
       }
     },
     pneumatic: {
-      id: 'pneumatic', name: 'First-Lab Pneumatic Tube', zone: 'Alkali Flats ↔ Echo Canyons', sci: 'c', coins: 75, reward: '+75 coins · Unlocks SE Tube Shortcut!',
+      id: 'pneumatic', name: 'First-Lab Pneumatic Tube', zone: 'Alkali Flats ↔ Echo Canyons', sci: 'c', coins: 75, drop: 'sootsocks', reward: '+75 coins · Socks of Incomplete Combustion · Unlocks SE Tube Shortcut!',
       unlockQuest: 'pneumatic',
       choice: {
         title: 'Node 2 · The Jammed Brass Capsule',
@@ -383,9 +383,11 @@ const BL_DUN = (() => {
           const sciKey = d.repGuild || (d.sci === 'b' ? 'bio' : d.sci === 'c' ? 'chem' : 'phys');
           const totalCoins = (d.coins || 60) + (chosen.bonusCoins || 0);
           const aw = BL_SYS.award({ coins: totalCoins, sci: sciKey, rep: 25, onceKey: 'dun:' + d.id });
-          rewardSummary = aw.ok
+          const dr = d.drop && BL_SYS.grantWearable ? BL_SYS.grantWearable(d.drop) : null;
+          const dropTxt = dr && dr.ok ? (dr.already ? ` · 🎒 ${dr.name} (already in Wardrobe)` : ` · 🎁 Wardrobe Drop: ${dr.name}!`) : '';
+          rewardSummary = (aw.ok
             ? `Claimed: +${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!`
-            : 'Daily dungeon coin reward already claimed today (shortcut stays unlocked!).';
+            : 'Daily dungeon coin reward already claimed today (shortcut stays unlocked!).') + dropTxt;
         }
         draw();
         if (onComplete) onComplete(d);

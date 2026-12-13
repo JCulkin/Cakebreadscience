@@ -506,7 +506,7 @@ async function finish() {
     else if (right > b.r && b.r) record = `<li class="up">${ui('trophy_ui')} New best on this mission: ${right}/${MS.qs.length} (was ${b.r}/${MS.qs.length}).</li>`;
     g.best[MS.sub.key] = { r: Math.max(b.r, right), w: b.w || won ? 1 : 0 }; }
   $('wind').classList.add('hidden');
-  const pool = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark);
+  const pool = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !i.exp);
   const drop = metEffort ? (Math.random() < 1 / 67 && ADV_ITEMS.find(i => i.id === 'calc67') || pool[Math.floor(Math.random() * pool.length)]) : null;   // the 6-7 Calculator: 1 in 67; requires honest effort (≥3 right incl. Second Wind)
   const firstRev = !QE.revisedToday();
   QE.finishMission({ coins, loot: drop ? drop.id : null, right, countDay: metEffort });

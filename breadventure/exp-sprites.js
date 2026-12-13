@@ -1168,7 +1168,10 @@ window.BV_STUDIO = (() => {
   }
 
   const BOSS_MAP = { mito:'boss_mito', stoma:'boss_stoma', fluffington:'boss_fluffington', timer90:'boss_timer90', mayor:'late_mayor', compass:'boss_compass', pentahydrate:'pentahydrate', perpetual:'perpetual_golem', halides:'boss_halides', reverb:'boss_reverb' };
-  const DEN_MAP = { bee:'den_bee', celery:'den_celery', plasmid:'den_plasmid', fern:'den_fern', lithium:'den_lithium', penny:'den_penny', badger:'den_badger', protractor:'den_protractor', margin:'den_margin' };
+  const DEN_MAP = {
+    bee:'den_bee', celery:'den_celery', plasmid:'den_plasmid', fern:'den_fern', lithium:'den_lithium', penny:'den_penny', badger:'den_badger', protractor:'den_protractor', margin:'den_margin',
+    lilypad:'lilypad_thing', denatured:'denatured_protein', amoeba:'new_amoeba', raisin:'mob_raisin', catalyst:'new_catalyst', chameleon:'new_chameleon', bunsen:'mob_bunsen', sloth:'mob_sloth', shadow:'stray_shadow', aether:'aether_ghost', echobat:'new_echobat', friction:'new_friction'
+  };
   const DUN_MAP = { seedvault:'dun_seedvault', terracotta:'dun_terracotta', overdue:'dun_overdue', resit:'dun_resit', obsidian:'dun_obsidian', faultline:'dun_faultline', pneumatic:'dun_pneumatic' };
   const ODD_MAP = { bench:'odd_bench', coatrack:'odd_coatrack', signpost:'odd_signpost', picnic:'odd_picnic', cart:'odd_cart', echo:'odd_echo', mendel:'sea_sailboat' };
   const GATE_MAP = { G1W:'gate_bridge_post', G1E:'gate_ancient_arch', G3:'gate_bramble', G4:'gate_sluice', G5:'gate_mist', G6:'gate_rockfall', G7:'gate_switchback', G8:'gate_turnstile' };
@@ -1196,6 +1199,7 @@ window.BV_STUDIO = (() => {
       const a = resolve('world', gm[p.cityGate] || 'gate_turnstile'); if (a[0]) return { src: a[0].src, sz: 34 };
     }
     if (p.vance) { const a = resolve('npc', 'lord_rote'); if (a[0]) return { src: a[0].src, sz: 40 }; }
+    if (p.gogglesQuest) { const a = resolve('boss', 'new_gogglesmob'); if (a[0]) return { src: a[0].src, sz: 38 }; }
     if (p.cakeLabCity && typeof ADV !== 'undefined' && ADV.icon) return { src: ADV.icon('prof'), sz: 36 };
     if (p.cove) return { src: mini('sc_chest'), sz: 28 };
     return null;

@@ -511,7 +511,12 @@ function renderMap() {
         const hp = S.boss[k];
         things += `<rect x="${x - 20}" y="${y + 16}" width="40" height="6" fill="#fff" stroke="#111" stroke-width="1.2"/><rect x="${x - 19.4}" y="${y + 16.6}" width="${38.8 * hp / P.max}" height="4.8" fill="#e11d48"/>`;
       }
-      if (P.type === 'locked') things += img(icon('lock'), x + 7, y - 24, 14);
+      if (P.type === 'locked') {
+        const dl = uwDoorState(k);
+        things += dl && dl.open
+          ? `<circle cx="${(x + 14).toFixed(1)}" cy="${(y - 17).toFixed(1)}" r="8" fill="#16a34a" stroke="#111" stroke-width="1.4"/><text x="${(x + 14).toFixed(1)}" y="${(y - 13.5).toFixed(1)}" text-anchor="middle" font-size="10" fill="#fff">🔓</text>`
+          : img(icon('lock'), x + 7, y - 24, 14);
+      }
       if (P.type === 'dungeon') things += `<circle cx="${(x - 17).toFixed(1)}" cy="${(y - 17).toFixed(1)}" r="10" fill="#fde68a" opacity="${asleep ? '.15' : '.35'}" class="glint"/>` + img(icon('dskull'), x - 25, y - 25, 16, asleep ? 'opacity=".5"' : '');   /* 12 Dec: every dungeon gets a skull-and-crossbones badge */
       { const need = P.type === 'dungeon' ? (k === MINE ? 'mine' : 'dungeons') : P.stock ? 'shop' : null;   // not yet for you: padlock + level
         if (need && !ADV.can(need) && (P.ch || 1) <= S.chapter) things += img(icon('lock'), x + 6, y - 26, 15) + `<text x="${x + 13}" y="${y + 21}" text-anchor="middle" font-size="9" font-weight="900" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="2.5">Lv ${ADV.unlockLv(need)}</text>`; }
@@ -705,7 +710,7 @@ async function wrestle() {
       const coins = coinsX(Math.min(60, 15 + lvl * 2)); S.coins = S.coins + coins; got.push(`${ui('coin', 15)} ${coins} coins`);
       const bk = Object.keys(BL.BREWS), nb = Math.random() < .35 ? 2 : 1;
       for (let n = 0; n < nb; n++) { const b = bk[Math.floor(Math.random() * bk.length)]; S.brews[b] = (S.brews[b] || 0) + 1; got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`); }
-      if (Math.random() < .12) { const items = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !(QE.game.bag || []).includes(i.id));
+      if (Math.random() < .12) { const items = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !i.exp && !(QE.game.bag || []).includes(i.id));
         if (items.length) { const it = items[Math.floor(Math.random() * items.length)]; QE.game.bag = (QE.game.bag || []).concat(it.id); QE.game.lastLoot = it.id; got.push(`${ui('chest', 15)} ${esc(it.name)}`); } }
       QE.tally('wrestle_win'); LOG('•', `Beat ${R.name} at arm wrestling: ${got.map(g => g.replace(/<[^>]+>/g, '').trim()).join(', ')}`);
     } else { S.coins = S.coins + 3; QE.tally('wrestle_loss'); LOG('•', `Lost an arm wrestle to ${R.name}`); }
@@ -799,7 +804,7 @@ async function delve(k) {
     if (D.floor === NF - 1) {
       if (k === MINE) { S.under = true; D.broke = true; }
       const b = Math.random() < .5 ? 'fizz' : 'aura'; S.brews[b] = (S.brews[b] || 0) + 1; D.got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`);
-      const pool = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !(QE.game.bag || []).includes(i.id));
+      const pool = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !i.exp && !(QE.game.bag || []).includes(i.id));
       if (pool.length) { const it = pool[Math.floor(Math.random() * pool.length)]; QE.game.bag = (QE.game.bag || []).concat(it.id); QE.game.lastLoot = it.id; D.got.push(`${ui('chest', 15)} ${it.name}`); }
       else { S.coins += 10; D.coins += 10; }
       QE.gameChanged(); persist();   // save immediately so closing the tab on the victory screen never loses loot or Underworld unlock
@@ -940,6 +945,13 @@ function renderPanel() {
     if (S.chapter >= 3 && gotCond) h += `<div class="loot" style="background:#dcfce7;border:2px solid #16a34a;padding:6px 8px;color:#14532d"><b>✓ Brass Conduit &amp; Chapter 3 Blueprints Ready!</b> ${sel === '0,4' ? 'The Broken Bridge span is measured and ready for Lab City.' : 'The Ancient Gate runes hum in resonance with your Underworld brass conduit.'}</div>`;
     else if (gotCond) h += `<div class="loot" style="background:#fef9c3;border-left:4px solid #b45309;padding:5px 8px"><b>🔧 Brass Conduit in your pack!</b> Calm all three Chapter 2 Misconceptions to unlock the mainland crossing.</div>`;
   }
+  if (P && P.type === 'locked') {
+    const dl = uwDoorState(sel);
+    if (dl && dl.open) {
+      h += `<div class="loot" style="background:#dcfce7;border:2px solid #16a34a;padding:6px 8px;color:#14532d"><b>🚇 ${dl.id} Tunnel Open!</b> Linked from the mainland side — step straight through to <b>${esc(dl.label)}</b> for 0 moves!</div>`;
+      if (window.openExpContinent) h += `<div class="act"><button class="btn gold" id="uwStepBtn">🚇 Step Through to ${esc(dl.short)} (0 moves) →</button></div>`;
+    }
+  }
   const canScene = P && (P.type === 'sight' || P.type === 'locked' || P.type === 'cage' || P.type === 'worldboss'
     || (P.type === 'home' && S.chapter >= 2)
     || (P.type === 'boss' && (P.ch || 1) <= S.chapter && S.boss[sel] === 0 && BL.BOSS_STORY[sel]));
@@ -950,7 +962,7 @@ function renderPanel() {
       : sel === '0,4' ? '🔭 Peer Across the Mist'
       : sel === '7,0' ? '🐉 Peer at Crumbmaw'
       : sel === '7,1' ? '🔑 Inspect the Cage'
-      : P.type === 'locked' ? '🚪 Inspect Sealed Door'
+      : P.type === 'locked' ? (uwDoorState(sel)?.open ? '🚇 Inspect Open Tunnel' : '🚪 Inspect Sealed Door')
       : '📖 Inspect Landmark';
     h += `<div class="act"><button class="btn gold" id="sceneBtn">${scLbl}</button></div>`;
   }
@@ -975,6 +987,7 @@ function renderPanel() {
   if ($('dunGo')) $('dunGo').onclick = () => { if (shared && isActiveTab()) delve(sel); };
   if ($('wrGo')) $('wrGo').onclick = () => { if (shared && isActiveTab()) wrestle(); };
   if ($('sceneBtn')) $('sceneBtn').onclick = () => openStoryScene(sel);
+  if ($('uwStepBtn')) $('uwStepBtn').onclick = () => stepThroughUwDoor(sel);
   if ($('rideBtn')) $('rideBtn').onclick = () => { if (shared && isActiveTab()) ride($('rideBtn').dataset.to); };
   $('pClose').onclick = () => { sel = null; renderAll(); };
   if ($('goBtn')) $('goBtn').onclick = () => { if (shared && isActiveTab()) walk(path.slice(0, left)); };
@@ -1196,6 +1209,28 @@ const BOSS_TRUTH = {
   '18,21': '✓ HEAT TRANSFER: HOT FLUIDS RISE BY CONVECTION; HEAT FLOWS HOT → COLD',
   '4,22': '✓ CRUDE OIL: A MIXTURE OF HYDROCARBONS SEPARATED BY FRACTIONAL DISTILLATION'
 };
+const UW_DOORS = {
+  '0,19': { id: 'UW1', dest: '15,19', short: 'Seed Vault', label: 'Dormant Seed Vault (Deep Fungal Woods)', check: st => (st.questsDone || []).includes('uw1') },
+  '14,17': { id: 'UW2', dest: '41,24', short: 'Periodic HQ', label: 'Anhydrous Cavern / Periodic HQ (Shallows)', check: st => (st.guilds && st.guilds.chem >= 2) || (st.bossesDefeated || []).includes('pentahydrate') },
+  '12,25': { id: 'UW3', dest: '28,19', short: 'First Lab', label: 'The Buried First Lab (Beneath Lab City)', check: st => (st.firstLabStage || 0) >= 2 }
+};
+function uwDoorState(k) {
+  const d = UW_DOORS[k];
+  if (!d) return null;
+  let open = false;
+  try { if (typeof BL_SYS !== 'undefined' && BL_SYS.load) open = !!d.check(BL_SYS.load()); } catch (e) {}
+  return Object.assign({ open }, d);
+}
+function stepThroughUwDoor(k) {
+  const dl = uwDoorState(k);
+  if (!dl || !dl.open || typeof BL_SYS === 'undefined' || !window.openExpContinent) return;
+  const st = BL_SYS.load();
+  st.at = dl.dest;
+  st.visited = st.visited || [];
+  if (!st.visited.includes(dl.dest)) st.visited.push(dl.dest);
+  BL_SYS.save(st);
+  window.openExpContinent();
+}
 const DOOR_BADGE = {
   '0,19': '🚪 STAMPED PLATE: FIRST LAB ↔ DORMANT SEED VAULT (BIOLOGY SHORTCUT)',
   '14,17': '🚪 STAMPED PLATE: CRYSTAL GALLERY ↔ COPPER SULPHATE SHALLOWS (CHEMISTRY SHORTCUT)',
@@ -1317,14 +1352,19 @@ function openStoryScene(k) {
       btn: freed ? 'Check on Cake at the Cakelab →' : 'Hunt the key pieces →'
     });
   } else if (P.type === 'locked') {
+    const dl = uwDoorState(k);
     ADV.storyPopup({
-      kicker: layerOf(k) ? 'Underworld · Sealed Passage' : 'Cakeland Border · Sealed Exit',
+      kicker: dl && dl.open ? `Underworld Shortcut · ${dl.id} UNLOCKED` : layerOf(k) ? 'Underworld · Sealed Passage' : 'Cakeland Border · Sealed Exit',
       title: P.name,
-      theme: layerOf(k) ? 'under' : 'dusk',
+      theme: dl && dl.open ? 'empathy' : layerOf(k) ? 'under' : 'dusk',
       pics: [{ src: icon(P.icon), w: 96, alt: P.name }],
-      badge: DOOR_BADGE[k] || '🔒 SEALED FOR A LATER CHAPTER',
-      body: `<p>${P.text}</p>`,
-      btn: 'Note in field journal →'
+      badge: dl && dl.open ? `🚇 ${dl.id} OPEN · 0-MOVE PASSAGE TO ${dl.short.toUpperCase()}` : (DOOR_BADGE[k] || '🔒 SEALED FOR A LATER CHAPTER'),
+      body: dl && dl.open
+        ? `<p>The heavy steel bolts have been thrown open from the mainland side! Warm air drifts through the illuminated passage leading directly to <b>${dl.label}</b> (${dl.dest}).</p>`
+        : `<p>${P.text}</p>`,
+      btn: dl && dl.open && window.openExpContinent ? `🚇 Step Through to ${dl.short} (0 moves) →` : 'Note in field journal →',
+      onAction: dl && dl.open && window.openExpContinent ? () => stepThroughUwDoor(k) : undefined,
+      secondaryBtn: dl && dl.open && window.openExpContinent ? 'Stay in Underworld' : ''
     });
   } else {
     ADV.storyPopup({
@@ -1504,7 +1544,7 @@ const BOSS_ITEMS = new Set(Object.values(PLACES).map(P => P.item).filter(Boolean
 function chestLoot(ch) {
   const C = BL.CHESTS[ch.t] || BL.CHESTS.wood, owned = new Set([...(QE.game.bag || []), ...ADV_ITEMS.filter(i => i.from === 'Starter outfit').map(i => i.id)]);
   if (ch.m) return { mimic: true, coins: 5 };
-  const ok = i => i.r !== 'legend' && i.from !== 'Starter outfit' && i.id !== 'calc67' && !BOSS_ITEMS.has(i.id) && !owned.has(i.id);
+  const ok = i => i.r !== 'legend' && i.from !== 'Starter outfit' && i.id !== 'calc67' && !i.exp && !BOSS_ITEMS.has(i.id) && !owned.has(i.id);
   const pick = a => a[Math.floor(Math.random() * a.length)];
   let pool = C.dark ? ADV_ITEMS.filter(i => i.dark && ok(i)) : [];
   if (!pool.length) { const r = pick(C.rar); pool = ADV_ITEMS.filter(i => i.r === r && ok(i)); }

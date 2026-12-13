@@ -367,7 +367,15 @@ const BL_SYS = (() => {
   function checkGate(gateId, st) {
     const s = st || load();
     const maxRank = Math.max(s.guilds.bio, s.guilds.chem, s.guilds.phys, s.guilds.rote);
-    if (gateId === 'G1W' || gateId === 'G1E') return { open: true, why: 'Preview / Post-Crumbmaw unlocked!' };
+    if (gateId === 'G1W' || gateId === 'G1E') {
+      const ch = (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.chapter === 'number') ? ADV.S.chapter : null;
+      const isAdmin = typeof ADV !== 'undefined' && ADV.isAdmin && ADV.isAdmin();
+      const isDev = (typeof location !== 'undefined' && /^staging--|^deploy-preview-|^localhost$|^127\.0\.0\.1$/.test(location.hostname));
+      if (ch != null && ch >= 3) return { open: true, why: 'Chapter 2 complete — mainland crossing open!' };
+      if (isAdmin) return { open: true, why: 'Teacher / Admin preview access enabled!' };
+      if (ch === null && isDev) return { open: true, why: 'Staging preview mode (beat Chapter 2 bosses on Cakeland to open live).' };
+      return { open: false, why: 'Beat all 3 Chapter 2 bosses on Cakeland Island (Superbug, Rust Wyrm & Half-Life Horror) to unlock Chapter 3!' };
+    }
     if (gateId === 'G3') return (s.guilds.bio >= 2 || s.steeds.includes('mower'))
       ? { open: true, why: s.steeds.includes('mower') ? 'Cleared with Overclocked Lawnmower!' : 'Cleared with Compost Rank 2 Shears!' }
       : { open: false, why: 'Needs Compost Guild Rank 2 OR Overclocked Lawnmower steed.' };
@@ -501,10 +509,12 @@ const BL_SYS = (() => {
 
     const cakeDone = (s.questsDone || []).includes('cake_partner');
     const vanceDone = (s.questsDone || []).includes('vance_ally');
+    const gogDone = (s.questsDone || []).includes('goggles_walkout');
     const cg = s.cityGates || {};
     const cgOpen = ['west', 'north', 'east', 'south'].filter(k => cg[k]).length;
     const storyStrip = `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 9px;margin-bottom:8px;background:#fffbeb;border:1.5px solid #ca8a04;font-size:12px">
       <button type="button" id="hubCakeBtn" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:${cakeDone ? '#dcfce7' : '#facc15'};color:#111;cursor:pointer">${cakeDone ? '🤝 Professor Cake (Partner ✓)' : '🥽 Confront Professor Cake (Missing Goggle!)'}</button>
+      <button type="button" id="hubGogBtn" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:${gogDone ? '#dcfce7' : '#fed7aa'};color:#111;cursor:pointer">${gogDone ? '🥽 Goggles Union ✓' : '🪧 Goggles Union Walkout!'}</button>
       <span style="font-weight:700;color:#713f12">🚪 Lab City Gates: <b>${cgOpen}/4</b> open</span>
       <span style="font-weight:700;color:${vanceDone ? '#15803d' : '#9f1239'}">✒️ Prefect Vance: <b>${vanceDone ? 'Reluctant Ally ✓' : 'Patrolling Clockfields (35,15)'}</b></span>
     </div>`;
@@ -531,6 +541,10 @@ const BL_SYS = (() => {
     const cakeBtn = panelEl.querySelector('#hubCakeBtn');
     if (cakeBtn && typeof BL_END !== 'undefined' && BL_END.openCakeConfrontation) {
       cakeBtn.onclick = () => BL_END.openCakeConfrontation(() => { renderHub(panelEl, tab, onStateChange, onJumpZone); if (onStateChange) onStateChange(); });
+    }
+    const gogBtn = panelEl.querySelector('#hubGogBtn');
+    if (gogBtn && typeof BL_END !== 'undefined' && BL_END.openGogglesWalkout) {
+      gogBtn.onclick = () => BL_END.openGogglesWalkout(panelEl, () => { if (onStateChange) onStateChange(); });
     }
     panelEl.querySelectorAll('[data-gjoin]').forEach(b => b.onclick = () => {
       if (!canActNow()) return;
@@ -626,5 +640,27 @@ const BL_SYS = (() => {
     return s.moves;
   }
 
-  return { GUILDS, STEEDS, FAMILIARS, CHARMS, FOOD_SAMPLES, REAGENTS, LOST_FOUND_POOL, RANK_THRESH, load, save, syncFromCloud, getCoins, spendCoins, award, getMoves, spendMove, spendMoves, addMoves, checkGate, testFood, claimLostFound, renderHub };
+  function grantWearable(itemId) {
+    if (!itemId) return { ok: false, name: '' };
+    const it = (typeof ADV_BY !== 'undefined' && ADV_BY[itemId]) || (typeof ADV_ITEMS !== 'undefined' && ADV_ITEMS.find(x => x.id === itemId));
+    const name = it ? it.name : itemId;
+    if (!canActNow()) return { ok: false, id: itemId, name, already: false };
+    let already = false;
+    if (typeof QE !== 'undefined' && QE.game) {
+      QE.game.bag = QE.game.bag || [];
+      if (QE.game.bag.includes(itemId)) already = true;
+      else {
+        QE.game.bag.push(itemId);
+        QE.game.lastLoot = itemId;
+        try { if (QE.gameChanged) QE.gameChanged(); } catch (e) {}
+        try { if (QE.save) QE.save(); } catch (e) {}
+      }
+    }
+    const s = load();
+    s.expBag = s.expBag || [];
+    if (!s.expBag.includes(itemId)) { s.expBag.push(itemId); save(s); }
+    return { ok: true, id: itemId, name, already };
+  }
+
+  return { GUILDS, STEEDS, FAMILIARS, CHARMS, FOOD_SAMPLES, REAGENTS, LOST_FOUND_POOL, RANK_THRESH, load, save, syncFromCloud, getCoins, spendCoins, award, grantWearable, getMoves, spendMove, spendMoves, addMoves, checkGate, testFood, claimLostFound, renderHub };
 })();

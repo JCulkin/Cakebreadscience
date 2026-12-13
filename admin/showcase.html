@@ -756,8 +756,8 @@ function build() {
 
   /* 3.1 Zones, Gates, Shortcuts & All POIs */
   if (hasExp) {
-    const poiGroup = p => p.boss ? 'Zone Bosses' : p.den ? 'Solo Den Mobs' : p.dun ? 'Dungeons v2 & Pathways' : p.shop ? 'Zone Micro-Shops' : p.cityGate ? 'Lab City Bureaucratic Gates' : (p.odd || p.vance) ? 'Roadside Oddities & Story Encounters' : p.cove ? 'Secret Treasure Coves' : 'Landmarks, Hubs & Guildhalls';
-    const poiGroups = ['Landmarks, Hubs & Guildhalls', 'Lab City Bureaucratic Gates', 'Zone Bosses', 'Solo Den Mobs', 'Dungeons v2 & Pathways', 'Zone Micro-Shops', 'Roadside Oddities & Story Encounters', 'Secret Treasure Coves'];
+    const poiGroup = p => p.boss ? 'Zone Bosses' : p.den ? 'Solo Den & Wild Creatures' : p.dun ? 'Dungeons v2 & Pathways' : p.shop ? 'Zone Micro-Shops' : p.cityGate ? 'Lab City Bureaucratic Gates' : (p.odd || p.vance || p.gogglesQuest) ? 'Roadside Oddities & Story Encounters' : p.cove ? 'Secret Treasure Coves' : 'Landmarks, Hubs & Guildhalls';
+    const poiGroups = ['Landmarks, Hubs & Guildhalls', 'Lab City Bureaucratic Gates', 'Zone Bosses', 'Solo Den & Wild Creatures', 'Dungeons v2 & Pathways', 'Zone Micro-Shops', 'Roadside Oddities & Story Encounters', 'Secret Treasure Coves'];
     const perches = [
       { name: 'Lab City (Main Perch)', req: 'Unlocked on arrival' },
       { name: 'The Equilibrium Valley', req: 'Unlocked on arrival' },
@@ -783,6 +783,12 @@ function build() {
           ${perches.map(p => `<tr><td>🕊️ <b>${esc(p.name)}</b></td><td class="small">${esc(p.req)}</td></tr>`).join('')}
         </tbody></table></div>
       </div>
+      <h3>All ${(BL_EXP.SUB_PLACES || []).length} Named Mainland Sub-Places</h3>
+      <details style="margin-bottom:10px;border:2px solid var(--ink);background:var(--paper);padding:8px 12px"><summary style="font:900 17px 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:pointer">Browse All ${(BL_EXP.SUB_PLACES || []).length} Sub-Places Across 15 Mainland Zones</summary>
+        <div class="wrapx" style="margin-top:8px;border-width:1px"><table><thead><tr><th>Sub-Place</th><th>Biome</th><th>Coords</th></tr></thead><tbody>
+          ${(BL_EXP.SUB_PLACES || []).map(sp => `<tr><td><b>${esc(sp.name)}</b></td><td><code>${esc(sp.b)}</code></td><td><code>${sp.c},${sp.r}</code></td></tr>`).join('')}
+        </tbody></table></div>
+      </details>
       <h3>All ${BL_EXP.POIS.length} Clickable POIs on the 60×38 Map</h3>
       ${poiGroups.map(gn => {
         const list = BL_EXP.POIS.filter(p => poiGroup(p) === gn);
@@ -977,33 +983,15 @@ function build() {
       ${fx.map(f => `<p class="small" style="color:#7c2d12;font-weight:700">★ ${esc(f)}</p>`).join('')}
       <p class="small" style="margin-top:2px"><i>${esc(it.d)}</i></p><p class="small muted">From: ${esc(it.from)}</p></div></div>`;
   };
-  const chestPool = C => { const no = new Set([...Object.values(BL.PLACES).map(P => P.item).filter(Boolean), 'calc67']); return ADV_ITEMS.filter(i => i.r !== 'legend' && i.from !== 'Starter outfit' && !no.has(i.id) && (C.dark ? i.dark : C.rar.includes(i.r))); };
+  const chestPool = C => { const no = new Set([...Object.values(BL.PLACES).map(P => P.item).filter(Boolean), 'calc67']); return ADV_ITEMS.filter(i => i.r !== 'legend' && i.from !== 'Starter outfit' && !i.exp && !no.has(i.id) && (C.dark ? i.dark : C.rar.includes(i.r))); };
   const STEED_STUDIO = { trolley:'steed_trolley', chair:'steed_chair', bin:'steed_bin', hopper:'steed_hopper', woodlouse:'steed_woodlouse', pogo:'steed_pogo', mower:'steed_mower' };
   const FAM_MINI = { tardigrade:'pet_tardigrade', axolotl:'pet_axolotl', petri:'pet_petri', potassium:'pet_potassium', saltcrystal:'pet_saltcrystal', cat:'pet_cat', kg:'pet_kg' };
   const CHARM_MINI = { star:'pc_star', rubber:'pc_rubber', pencil:'pc_pencil', ruler:'pc_ruler', highlighter:'pc_highlighter', tippex:'pc_tippex', glue:'pc_glue' };
   const FOOD_MINI = { oats:'fg_oats', berries:'fg_berries', pods:'fg_chickpea', kelp:'fg_kelp' };
   const REAG_MINI = { iodine:'rg_iodine', benedict:'rg_benedict', biuret:'rg_biuret', ethanol:'rg_ethanol' };
-  const APPROVED_EXP_GEAR = [
-    { title:'CRISPR Gene-Scissors', meta:'Bio · B5c', desc:'+4 HP, +2 Str, +15% boss dmg.', base:PIXEL.figure({ top:'puffer', bottom:'genes', shoes:'roothair' }, { skin:'s3', hair:'pony', hc:'brown', eyes:'fierce', mouth:'smirk' }), art:customGearOverlay(a => { for (let i = 0; i < 16; i++) { a.f('#cbd5e1', [9+i,31-i], [10+i,31-i]); a.f('#22c55e', [9+i,18+Math.floor(i*.7)]); } a.r(7,29,4,4,'#16a34a').r(23,27,4,4,'#16a34a'); }) },
-    { title:'Chloroplast Solar Cloak', meta:'Bio · Top', desc:'+3 HP, +15% armour. Shrugs off spore clouds.', base:PIXEL.figure({ bottom:'fossilshorts', shoes:'grass', rhand:'lollipop' }, { skin:'s6', hair:'curly', hc:'black', eyes:'happy', mouth:'smile' }), art:customGearOverlay(a => { a.r(13,19,14,12,'#15803d').r(10,20,3,8,'#16a34a').r(27,20,3,8,'#16a34a').d('#86efac',[15,21],[23,21],[19,24]); }) },
-    { title:'Mycelium Spore-Stompers', meta:'Bio · Shoes', desc:'+3 HP, +1 extra move on first daily revision.', base:PIXEL.figure({ head:'leafhat', top:'jumper', bottom:'joggers' }, { skin:'s2', hair:'crop', hc:'blonde', eyes:'dot', mouth:'grin' }), art:customGearOverlay(a => { a.r(14,35,5,4,'#e11d48').r(21,35,5,4,'#e11d48').d('#ffffff',[15,36],[22,36]); }) },
-    { title:'Stomata Bucket Hat', meta:'Bio · Head (B2f)', desc:'+3 HP, +15% sun-weather bonus.', base:PIXEL.figure({ top:'jumper', bottom:'genes', shoes:'grass' }, { skin:'s4', hair:'crop', hc:'darkbrown', eyes:'happy', mouth:'smile' }), art:customGearOverlay(a => { a.r(10,6,20,3,'#16a34a').r(13,1,14,6,'#22c55e').d('#a3e635',[15,3],[19,3],[23,3]); }) },
-    { title:'Wellies of Active Transport', meta:'Bio · Shoes (B2d)', desc:'Walk uphill against the concentration gradient purely out of spite. +3 HP, +1 wet move.', base:PIXEL.figure({ top:'hivis', bottom:'fossilshorts' }, { skin:'s5', hair:'pony', hc:'darkbrown', eyes:'happy', mouth:'grin' }), art:customGearOverlay(a => { a.r(13,32,6,7,'#facc15').r(21,32,6,7,'#facc15').d('#16a34a',[15,34],[23,34]); }) },
-    { title:'Gloves of Selective Permeability', meta:'Bio · Hands (B2d)', desc:'Let water and snacks through; firmly block awkward conversations. +3 HP, +15% resist.', base:PIXEL.figure({ top:'puffer', bottom:'fossilshorts', shoes:'wellies' }, { skin:'s2', hair:'bob', hc:'blonde', eyes:'big', mouth:'grin' }), art:customGearOverlay(a => { a.r(9,25,5,5,'#14b8a6').r(26,25,5,5,'#14b8a6').d('#67e8f9',[10,26],[27,26]); }) },
-    { title:'Universal Indicator Poncho', meta:'Chem · Top', desc:'Shifts colour dynamically with zone pH — red in acid, violet on Alkali Flats! +3 Magic.', base:PIXEL.figure({ bottom:'distill', shoes:'crystalshoes' }, { skin:'s5', hair:'bob', hc:'black', eyes:'happy', mouth:'smile' }), art:customGearOverlay(a => { a.r(12,19,16,4,'#dc2626').r(11,23,18,4,'#22c55e').r(10,27,20,4,'#7c3aed'); }) },
-    { title:'Group-1 Alkali Spark-Staff', meta:'Chem · Hand (C2a)', desc:'"Do not drop in puddles. Definitely drop in puddles." +4 Magic, +20% wet dmg.', base:PIXEL.figure({ top:'labcoat', bottom:'phleggings', shoes:'galvboots' }, { skin:'s4', hair:'swoop', hc:'darkbrown', eyes:'fierce', mouth:'smirk' }), art:customGearOverlay(a => { a.r(8,10,2,24,'#92400e').r(6,6,6,5,'#a855f7').d('#ffffff',[8,7]).d('#facc15',[5,5],[12,5]); }) },
-    { title:'Flame-Test Goggles', meta:'Chem · Head (C2g)', desc:'Turns every boring fire into artisanal lilac, yellow or green. +3 Magic.', base:PIXEL.figure({ top:'chainmail', bottom:'distill', shoes:'galvboots' }, { skin:'s3', hair:'hijab', hc:'teal', eyes:'big', mouth:'smile' }), art:customGearOverlay(a => { a.r(13,9,6,5,'#f59e0b').r(21,9,6,5,'#f59e0b').r(19,11,2,2,'#92400e').d('#22c55e',[15,11]).d('#a855f7',[23,11]); }) },
-    { title:'Beaker of Suspiciously Clear Liquid', meta:'Chem · Hand', desc:'Could be water. Could be HCl. Label fell off in 1998. +3 Magic, +10% boss dmg.', base:PIXEL.figure({ top:'labcoat', bottom:'jeans', shoes:'oddsocks' }, { skin:'s1', hair:'bob', hc:'ginger', eyes:'big', mouth:'smirk' }), art:customGearOverlay(a => { a.r(28,21,7,9,'#e0f2fe').r(29,25,5,4,'#bae6fd').d('#ffffff',[29,23]); }) },
-    { title:'Socks of Incomplete Combustion', meta:'Chem · Shoes (C4b)', desc:'Emit dramatic yellow smoky puffs and a faint smell of toast when sprinting. +2 Magic.', base:PIXEL.figure({ top:'jumper', bottom:'joggers' }, { skin:'s3', hair:'spiky', hc:'black', eyes:'fierce', mouth:'grin' }), art:customGearOverlay(a => { a.r(14,34,5,5,'#1e293b').r(21,34,5,5,'#1e293b').d('#f97316',[16,35],[23,35]); }) },
-    { title:'Gloves of Exothermic Clapping', meta:'Chem · Hands (C3b)', desc:'Every polite round of applause releases 42 kJ to the surroundings. +3 Magic.', base:PIXEL.figure({ top:'apron', bottom:'distill', shoes:'crystalshoes' }, { skin:'s2', hair:'buns', hc:'purple', eyes:'big', mouth:'grin' }), art:customGearOverlay(a => { a.r(9,25,5,5,'#f97316').r(26,25,5,5,'#f97316').d('#fef08a',[11,26],[28,26]); }) },
-    { title:'The Slightly Too Accurate Stopwatch', meta:'Phys · Hand', desc:'Measures reaction time to 0.0001 s. +2 Str, +15% crit on streaks.', base:PIXEL.figure({ top:'hoodie', bottom:'inertia', shoes:'rollers' }, { skin:'s5', hair:'curly', hc:'black', eyes:'wink', mouth:'grin' }), art:customGearOverlay(a => { a.r(6,22,7,7,'#facc15').r(7,23,5,5,'#fffbeb').r(8,20,3,2,'#94a3b8').d('#dc2626',[9,24],[10,25]); }) },
-    { title:'Boots of Terminal Velocity', meta:'Phys · Shoes (P1b)', desc:'You fall very fast, then stop getting faster. +2 Str, +1 daily move.', base:PIXEL.figure({ top:'sequin', bottom:'kilt' }, { skin:'s5', hair:'swoop', hc:'blonde', eyes:'wink', mouth:'grin' }), art:customGearOverlay(a => { a.r(13,34,6,5,'#2563eb').r(21,34,6,5,'#2563eb').d('#facc15',[12,35],[27,35]); }) },
-    { title:'The Brick of Unreasonable Density', meta:'Phys · Hand (P5a)', desc:'Surprisingly small. Weighs 14 kg. Dropped through two lab benches. +3 Str, +2 HP.', base:PIXEL.figure({ top:'hoodie', bottom:'joggers', shoes:'crocs' }, { skin:'s2', hair:'crop', hc:'brown', eyes:'dot', mouth:'smirk' }), art:customGearOverlay(a => { a.r(27,23,9,6,'#b91c1c').r(28,24,7,4,'#dc2626').d('#facc15',[29,21],[33,21]); }) },
-    { title:'The Unreasonably Long Metre Stick', meta:'Phys · Two-Handed (P1a)', desc:'Marked to the nearest millimetre. Still misses the edge of the desk. +4 Str.', base:PIXEL.figure({ top:'jumper', bottom:'inertia', shoes:'springs' }, { skin:'s3', hair:'spiky', hc:'ginger', eyes:'wink', mouth:'grin' }), art:customGearOverlay(a => { a.r(5,22,30,3,'#f59e0b').d('#1b1b1f',[8,23],[14,23],[20,23],[26,23],[32,23]); }) },
-    { title:'Hat of Thermal Radiation (Matte Black)', meta:'Phys · Head (P4b)', desc:'Best absorber AND emitter of infrared — and every awkward silence. +2 Str, +2 Magic.', base:PIXEL.figure({ top:'cape', bottom:'void', shoes:'doomboots' }, { skin:'s6', hair:'braids', hc:'black', eyes:'fierce', mouth:'smirk' }), art:customGearOverlay(a => { a.r(10,6,20,3,'#1e293b').r(13,1,14,6,'#0f172a').d('#f97316',[11,3],[28,3]); }) }
-  ];
+  const EXP_WEARABLES = ADV_ITEMS.filter(i => i.exp);
   const reagentName = id => (BL_SYS.REAGENTS.find(r => r.id === id) || {}).name || id;
-  sec('gal-items', 'Items, Steeds, Familiars, Charms & Lunchbox', `${ADV_ITEMS.length} live wearables + ${APPROVED_EXP_GEAR.length} approved expansion gear + 21 Steeds/Familiars/Charms`, `
+  sec('gal-items', 'Items, Steeds, Familiars, Charms & Lunchbox', `${ADV_ITEMS.length} live wearables (incl. ${EXP_WEARABLES.length} Mainland boss/dungeon drops) + 21 Steeds/Familiars/Charms`, `
     ${hasExp ? `
       <h3>7 Approved Steeds (Till &amp; Bell's Mall · Studio Pixel Art)</h3>
       <div class="grid" style="--w:240px">${BL_SYS.STEEDS.map(st => `<div class="card">
@@ -1038,15 +1026,8 @@ function build() {
         </div>
       </div>
 
-      <h3>17 Approved Expansion Wearable Gear Designs (Ready to Add to Wardrobe)</h3>
-      <div class="grid" style="--w:280px">${APPROVED_EXP_GEAR.map(g => `<div class="card">
-        <div class="stage day" style="justify-content:space-around">
-          <div style="position:relative;width:78px;height:100px"><img class="px" src="${g.base}" style="position:absolute;inset:0;width:78px;height:100px" alt=""><img class="px" src="${g.art.overlay}" style="position:absolute;inset:0;width:78px;height:100px" alt="${esc(g.title)}"></div>
-          <img class="px" src="${g.art.icon}" width="46" height="46" style="background:#151518;border:2px solid #111;padding:4px" alt="">
-        </div>
-        <b>${esc(g.title)}</b> <span class="tag">${esc(g.meta)}</span>
-        <p class="small" style="margin-top:2px">${esc(g.desc)}</p>
-      </div>`).join('')}</div>
+      <h3>17 Approved Expansion Wearable Gear Items (Live in Wardrobe · Boss &amp; Dungeon Drops!)</h3>
+      <div class="grid" style="--w:340px">${EXP_WEARABLES.map(oneItem).join('')}</div>
     ` : ''}
 
     <h3>Treasure Chests (Live)</h3>

@@ -195,6 +195,97 @@ const BL_EXP = (() => {
     { name: 'ALKALI SALT-BAY', c: 39.5, r: 35.8, sz: 11.5 }
   ];
 
+  /* 60 Named Mainland Sub-Places across all 15 non-Cakeland zones (4 per zone — faint cartographic labels + step/hover names!) */
+  const SUB_PLACES = [
+    // Lab City (4)
+    { b: 'labcity', c: 26, r: 15, name: 'Botanical Avenue' },
+    { b: 'labcity', c: 31, r: 16, name: 'Cobblestone Square' },
+    { b: 'labcity', c: 25, r: 19, name: 'West Gate Precinct' },
+    { b: 'labcity', c: 31, r: 20, name: 'Harbour Walk' },
+    // Equilibrium Valley (4)
+    { b: 'valley', c: 21, r: 10, name: 'Cascade Mist-Bank' },
+    { b: 'valley', c: 24, r: 11, name: 'Millrace Terrace' },
+    { b: 'valley', c: 19, r: 12, name: 'Control Monks\' Steps' },
+    { b: 'valley', c: 24, r: 13, name: 'Unbroken Beaker Glen' },
+    // Deep Fungal Woods (4)
+    { b: 'fungal', c: 16, r: 15, name: 'Hyphae Clearing' },
+    { b: 'fungal', c: 18, r: 18, name: 'Spore-Cap Canopy' },
+    { b: 'fungal', c: 15, r: 21, name: 'Moss-Brook Bend' },
+    { b: 'fungal', c: 17, r: 25, name: 'Lake-Road Brink' },
+    // The Old Mini Greenhouse (4)
+    { b: 'jungle', c: 8, r: 11, name: 'Shattered Glass Rim' },
+    { b: 'jungle', c: 11, r: 15, name: 'Bramble Threshold' },
+    { b: 'jungle', c: 6, r: 18, name: 'Jungle Lagoon Shore' },
+    { b: 'jungle', c: 10, r: 19, name: 'Giant Fern Overpass' },
+    // The Osmosis Fjord (4)
+    { b: 'osmosis', c: 11, r: 25, name: 'Freshwater Spring Bank' },
+    { b: 'osmosis', c: 8, r: 28, name: 'Brine-Spray Cliffs' },
+    { b: 'osmosis', c: 6, r: 30, name: 'Mendel\'s Shoals' },
+    { b: 'osmosis', c: 9, r: 33, name: 'Plasmolysis Point' },
+    // Copper Sulphate Shallows (4)
+    { b: 'shallows', c: 37, r: 21, name: 'Anhydrous Causeway' },
+    { b: 'shallows', c: 44, r: 22, name: 'Blue-Crystal Pans' },
+    { b: 'shallows', c: 41, r: 25, name: 'Titration Pier' },
+    { b: 'shallows', c: 45, r: 26, name: 'Hydrate Flats' },
+    // Clockwork Clockfields (4)
+    { b: 'clock', c: 38, r: 15, name: 'Pendulum Pond Bank' },
+    { b: 'clock', c: 44, r: 15, name: 'Four-Minutes-Early Meadow' },
+    { b: 'clock', c: 37, r: 19, name: 'Gear-Tooth Heath' },
+    { b: 'clock', c: 44, r: 19, name: 'Escapement Ridge' },
+    // Static Hills & Upside-Down Orchard (4)
+    { b: 'static', c: 35, r: 8, name: 'Amber-Rod Slope' },
+    { b: 'static', c: 34, r: 11, name: 'Van de Graaff Bluff' },
+    { b: 'orchard', c: 42, r: 9, name: 'Zero-G Cider Grove' },
+    { b: 'orchard', c: 42, r: 12, name: 'Hovering Bough Lane' },
+    // Sublimation Crags (4)
+    { b: 'sublimation', c: 14, r: 8, name: 'Dry-Ice Terrace' },
+    { b: 'sublimation', c: 18, r: 9, name: 'Hoarfrost Pass' },
+    { b: 'sublimation', c: 26, r: 9, name: 'Obsidian Smuggler Ledge' },
+    { b: 'sublimation', c: 29, r: 10, name: 'Turnstile Approach' },
+    // The Cracking Oil-Fields (4)
+    { b: 'oil', c: 41, r: 27, name: 'Plankton Shale Basin' },
+    { b: 'oil', c: 45, r: 27, name: 'Refinery Catwalk' },
+    { b: 'oil', c: 42, r: 30, name: 'Bitumen Hollow' },
+    { b: 'oil', c: 41, r: 30, name: 'Ancient Causeway Landing' },
+    // The Alkali Flats (4)
+    { b: 'reef', c: 46, r: 29, name: 'Sodium Mist Crossing' },
+    { b: 'reef', c: 44, r: 31, name: 'Halide Salt-Crust' },
+    { b: 'reef', c: 47, r: 32, name: 'Universal Violet Shoal' },
+    { b: 'reef', c: 45, r: 34, name: 'Group-1 Surf' },
+    // The Magnetic Badlands (4)
+    { b: 'magnetic', c: 50, r: 14, name: 'Iron-Filing Dunes' },
+    { b: 'magnetic', c: 55, r: 14, name: 'Flux-Line Scarp' },
+    { b: 'magnetic', c: 51, r: 18, name: 'Lodestone Pit Rim' },
+    { b: 'magnetic', c: 55, r: 18, name: 'South-Seeking Cape' },
+    // Prism Peaks (4)
+    { b: 'prism', c: 50, r: 22, name: 'Refraction Saddle' },
+    { b: 'prism', c: 54, r: 21, name: 'Ultraviolet Crag' },
+    { b: 'prism', c: 50, r: 25, name: 'Dispersion Steps' },
+    { b: 'prism', c: 56, r: 25, name: 'Spectrum Overlook' },
+    // The Echo Canyons (4)
+    { b: 'echo', c: 50, r: 28, name: 'Rarefaction Gorge' },
+    { b: 'echo', c: 55, r: 28, name: 'Decibel Terrace' },
+    { b: 'echo', c: 50, r: 32, name: 'Reverb Hollow' },
+    { b: 'echo', c: 55, r: 32, name: 'Whisper-Wall Rim' },
+    // The Syllabus (4)
+    { b: 'crammer', c: 25, r: 3, name: 'Two-Centimetre Margin' },
+    { b: 'crammer', c: 31, r: 2, name: 'Black-Ink Promenade' },
+    { b: 'crammer', c: 26, r: 5, name: 'Candidate Courtyard' },
+    { b: 'crammer', c: 32, r: 6, name: 'Mark-Scheme Rampart' }
+  ];
+
+  function subPlaceAt(c, r) {
+    const b = biomeAt(c, r);
+    let best = null, bestD = 5;
+    for (let i = 0; i < SUB_PLACES.length; i++) {
+      const sp = SUB_PLACES[i];
+      if (sp.b !== b && !(b === 'orchard' && sp.b === 'static') && !(b === 'static' && sp.b === 'orchard')) continue;
+      const d = hexDist([c, r], [sp.c, sp.r]);
+      if (d < bestD) { bestD = d; best = sp; }
+    }
+    return best ? best.name : '';
+  }
+
   const GATES = [
     { id: 'G1W', c: 20, r: 28, type: 'hard', name: 'Exit (0,4): The Broken Bridge', req: 'Beat Chapter 2 Bosses & Uncover the Mainland Blueprints', desc: 'Shattered during the Great Schism 1,000 years ago — Professor Cake rebuilds the western crossing across the Great Inland Lake straight to Lab City.' },
     { id: 'G1E', c: 39, r: 31, type: 'hard', name: 'Exit (18,7): The Ancient Gate', req: 'Complete Chapter 2 Bosses', desc: 'Sealed with blue containment runes during the First-Lab evacuation — opens onto the eastern shore near Copper Sulphate Shallows & Oil-Fields.' },
@@ -272,7 +363,22 @@ const BL_EXP = (() => {
     { ly: 'boss', c: 43, r: 26, ic: '🪙', den: 'penny', name: 'Solo Den: The Tarnished Copper Penny', desc: 'Shallows / Alkali Flats (Chem C2d) · +25c & +15 Chem Rep.' },
     { ly: 'boss', c: 37, r: 10, ic: '🦡', den: 'badger', name: 'Solo Den: The Three-Coat Badger (α/β/γ)', desc: 'Static Hills (Phys P7c) · +25c & +15 Phys Rep.' },
     { ly: 'boss', c: 42, r: 20, ic: '📐', den: 'protractor', name: 'Solo Den: The Uncalibrated Protractor', desc: 'Clockfields / Prism (Phys P3b) · +25c & +15 Phys Rep.' },
-    { ly: 'boss', c: 32, r: 4, ic: '📏', den: 'margin', name: 'Solo Den: The Margin Gremlin', desc: 'The Syllabus · +25c & +15 Phys/Syllabus Rep.' }
+    { ly: 'boss', c: 32, r: 4, ic: '📏', den: 'margin', name: 'Solo Den: The Margin Gremlin', desc: 'The Syllabus · +25c & +15 Phys/Syllabus Rep.' },
+    // Quest [SQ-N16]: The Goggles Union Walkout
+    { ly: 'event', c: 24, r: 20, ic: '🥽', gogglesQuest: true, name: 'Quest: The Goggles Union Walkout', desc: '40 pairs of Lab City safety goggles are on strike over forehead-stretching & strap elasticity! (+55c & Flame-Test Goggles)' },
+    // 12 Approved Expansion Wild Creatures (bespoke studio art!)
+    { ly: 'boss', c: 7, r: 18, ic: '🪷', den: 'lilypad', name: 'Wild: The Thing Under the Lily Pad', desc: 'Jungle Lagoon (Bio B4a) · +25c & +15 Bio Rep.' },
+    { ly: 'boss', c: 19, r: 13, ic: '🧬', den: 'denatured', name: 'Wild: The Denatured Protein', desc: 'Equilibrium Valley (Bio B2c) · +25c & +15 Bio Rep.' },
+    { ly: 'boss', c: 8, r: 13, ic: '🦠', den: 'amoeba', name: 'Wild: The Over-Qualified Amoeba', desc: 'Old Mini Greenhouse (Bio B2d) · +25c & +15 Bio Rep.' },
+    { ly: 'boss', c: 7, r: 30, ic: '🍇', den: 'raisin', name: 'Wild: The Plasmolysed Raisin', desc: 'Osmosis Fjord (Bio B2d) · +25c & +15 Bio Rep.' },
+    { ly: 'boss', c: 37, r: 22, ic: '⚗️', den: 'catalyst', name: 'Wild: The Catalyst Gremlin', desc: 'Copper Sulphate Shallows (Chem C3c) · +25c & +15 Chem Rep.' },
+    { ly: 'boss', c: 45, r: 22, ic: '🦎', den: 'chameleon', name: 'Wild: The Chromatography Chameleon', desc: 'Copper Sulphate Shallows (Chem C1b) · +25c & +15 Chem Rep.' },
+    { ly: 'boss', c: 24, r: 14, ic: '🔥', den: 'bunsen', name: 'Wild: The Unattended Bunsen', desc: 'Lab City North Quarter (Chem C4b) · +25c & +15 Chem Rep.' },
+    { ly: 'boss', c: 41, r: 29, ic: '🦥', den: 'sloth', name: 'Wild: The Fractional Sloth', desc: 'The Cracking Oil-Fields (Chem C4b) · +25c & +15 Chem Rep.' },
+    { ly: 'boss', c: 50, r: 24, ic: '👤', den: 'shadow', name: 'Wild: The Stray Shadow', desc: 'Prism Peaks (Phys P3b) · +25c & +15 Phys Rep.' },
+    { ly: 'boss', c: 18, r: 8, ic: '👻', den: 'aether', name: 'Wild: The Ghost of the Aether', desc: 'Sublimation Crags (Phys P3c) · +25c & +15 Phys Rep.' },
+    { ly: 'boss', c: 53, r: 28, ic: '🦇', den: 'echobat', name: 'Wild: The Echo-Chamber Bat', desc: 'The Echo Canyons (Phys P3d) · +25c & +15 Phys Rep.' },
+    { ly: 'boss', c: 50, r: 16, ic: '🛡️', den: 'friction', name: 'Wild: Sir Friction', desc: 'The Magnetic Badlands (Phys P1b) · +25c & +15 Phys Rep.' }
   ];
 
   // 22 Bespoke Lore Flavour Landmarks — rich environmental storytelling across every zone (click to inspect!)
@@ -872,6 +978,13 @@ const BL_EXP = (() => {
       labels += `<text pointer-events="none" style="font:italic 900 ${w.sz}px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:2.6px;fill:#e0f2fe;stroke:#0c4a6e;stroke-opacity:.58;stroke-width:2.6px;paint-order:stroke;opacity:.86" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle">${escSvg(w.name)}</text>`;
     });
 
+    // Subtle italic cartographic sub-place names (60 named continent locales, visible through cleared fog!)
+    SUB_PLACES.forEach(sp => {
+      if (fogOn && !isVis(sp.c, sp.r)) return;
+      const [x, y] = hPos(sp.c, sp.r);
+      labels += `<text pointer-events="none" style="font:italic 800 8.5px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:1.1px;fill:#fefce8;stroke:#18181b;stroke-opacity:.68;stroke-width:2px;paint-order:stroke;opacity:.76" x="${x.toFixed(1)}" y="${(y + 13).toFixed(1)}" text-anchor="middle">${escSvg(sp.name.toUpperCase())}</text>`;
+    });
+
     // Classic Breadventure Land cartographic region typography in verified negative space!
     ZONES.forEach(z => {
       const lc = z.lc != null ? z.lc : z.c, lr = z.lr != null ? z.lr : z.r;
@@ -900,6 +1013,7 @@ const BL_EXP = (() => {
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
             <b style="font:900 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15">Chapters 3–11 Continent (60×38)</b>
             <span id="expHudStats" style="font-size:12.5px;color:#fef08a;font-weight:700"></span>
+            <span id="expHoverLoc" style="font-size:11.5px;color:#93c5fd;font-weight:700"></span>
             <span style="font-size:12px;color:#cbd5e1">${wx.icon} <b>${wx.name}</b></span>
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
@@ -948,6 +1062,15 @@ const BL_EXP = (() => {
     const svg = containerEl.querySelector('#expSvg');
     const info = containerEl.querySelector('#expInfo');
     const hudStats = containerEl.querySelector('#expHudStats');
+    const hoverLoc = containerEl.querySelector('#expHoverLoc');
+    svg.addEventListener('mousemove', e => {
+      if (!hoverLoc) return;
+      const hx = e.target && e.target.closest ? e.target.closest('[data-hex]') : null;
+      if (!hx) return;
+      const [hc, hr] = hx.dataset.hex.split(',').map(Number);
+      const sp = subPlaceAt(hc, hr);
+      hoverLoc.textContent = sp ? `· ${sp} (${hc},${hr})` : `· (${hc},${hr})`;
+    });
 
     function isWalkableBiome(b, st) {
       if (['sea', 'lake', 'mtn', 'river'].includes(b)) return false;
@@ -1014,7 +1137,9 @@ const BL_EXP = (() => {
       if (!nextSt.visited.includes(nextKey)) nextSt.visited.push(nextKey);
       BL_SYS.save(nextSt);
       const stepNote = adminFree ? ' · 🧙 Admin free moves' : freeChair ? ' · 🪑 Swivel Chair free spin!' : isBogSlow ? ' · 🫧 Bog slow (−2 moves; Wheelie Bin ignores!)' : '';
-      info.innerHTML = `<b>${canHop ? '🟠 Hopped' : 'Stepped'} to (${c},${r})</b> · Biome: <b>${b.toUpperCase()}</b> · Moves left: <b>${adminFree ? '∞' : BL_SYS.getMoves()}</b>${stepNote}${softWarn}`;
+      const subName = subPlaceAt(c, r);
+      const locTxt = subName ? `${subName} (${b.toUpperCase()})` : b.toUpperCase();
+      info.innerHTML = `<b>${canHop ? '🟠 Hopped' : 'Stepped'} to (${c},${r})</b> · <b>${locTxt}</b> · Moves left: <b>${adminFree ? '∞' : BL_SYS.getMoves()}</b>${stepNote}${softWarn}`;
       draw();
       const hit = POIS.find(p => p.c === c && p.r === r);
       if (hit) triggerPoi(hit);
@@ -1036,6 +1161,10 @@ const BL_EXP = (() => {
       }
       if (p.cityGate && typeof BL_END !== 'undefined' && BL_END.openCityGate) {
         BL_END.openCityGate(p.cityGate, hubPanel, draw);
+        return;
+      }
+      if (p.gogglesQuest && typeof BL_END !== 'undefined' && BL_END.openGogglesWalkout) {
+        BL_END.openGogglesWalkout(hubPanel, draw);
         return;
       }
       if (p.cove && typeof BL_SYS !== 'undefined') {
@@ -1083,6 +1212,97 @@ const BL_EXP = (() => {
         if (p.dun) BL_DUN.openDungeon(p.dun, hubPanel, () => draw());
         else if (p.shop) BL_DUN.openShop(p.shop, hubPanel, draw);
         else if (p.odd) BL_DUN.openOddity(p.odd, hubPanel, draw);
+      } else if (p.cakelab) {
+        const cakePort = (typeof ADV !== 'undefined' && ADV.icon) ? ADV.icon('prof') : '';
+        expPopup({
+          kicker: 'Cakeland Island · Live Base (7,4)',
+          title: 'The Cakelab',
+          theme: 'day',
+          speaker: 'Professor Cake · Home Hearth',
+          portrait: cakePort,
+          badge: '🏠 LIVE CHAPTERS 1–2 BASE · HEARTH & UNDERWORLD ACCESS',
+          body: `<p>The warm, cinnamon-scented Cakelab sits right at the heart of Cakeland Island inside the Great Inland Lake. Revision Sponges cool on the counter beside Archimedes Cake's Year 0 continent blueprints.</p>
+            <p><i>“Need to pop back to Cakeland Isle, check the Abandoned Mine, or visit the Underworld Blast Doors? Switch straight back any time!”</i></p>`,
+          btn: opts.onBack ? '🏝️ Switch to Live Cakeland & Underworld →' : 'Back to the continent →',
+          onAction: opts.onBack ? () => opts.onBack() : undefined,
+          secondaryBtn: opts.onBack ? 'Stay on continent' : ''
+        });
+      } else if (p.guildhall === 'gh_bio') {
+        const stNow = (typeof BL_SYS !== 'undefined') ? BL_SYS.load() : { guilds: { bio: 1 } };
+        const rank = (stNow.guilds && stNow.guilds.bio) || 1;
+        const gPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'granny_mycelia')[0] || {}).src) || '';
+        const bPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'bio_bramble')[0] || {}).src) || '';
+        expPopup({
+          kicker: `Compost Guild HQ · Rank ${rank}`,
+          title: 'The Compost Guildhall',
+          theme: 'empathy',
+          speaker: 'Granny Mycelia & Bramble',
+          portrait: gPort,
+          pics: bPort ? [{ src: bPort, w: 72, alt: 'Bramble' }] : [],
+          badge: `🍄 COMPOST GUILD · RANK ${rank} · BIOLOGY SPECIALISTS`,
+          body: `<p>Warm mycelial lanterns hang under a giant toadstool dome. <b>Granny Mycelia</b> brews nettle tea while <b>Bramble</b> trims an over-enthusiastic climbing fern.</p>
+            <p><i>“Welcome, seedling! The roots beneath our floor have been shivering all year — Sporomaw is wide awake down under the Seed Vault, and those Crammer's bureaucrats are still acting like <b>Dead Wood</b>!”</i></p>`,
+          choices: [
+            { label: '🍄 “Tell me about Sporomaw beneath the Dormant Seed Vault.”', reply: '<b>Granny Mycelia:</b> <i>“Sporomaw isn\'t a monster — it\'s the continent\'s mycelial nutrient cycle! Every giant fern in the Old Mini Greenhouse is one of its nerve-endings reacting to leaked First-Lab nutrients.”</i>' },
+            { label: '🌿 “How did the Compost Guild start after Year 0?”', reply: '<b>Bramble:</b> <i>“Our founders salvaged only the Biology chapters from the ruined First Lab — we forgot for centuries that Chemistry and Physics belonged to the same Unified Textbook!”</i>' }
+          ],
+          btn: '🏛 Open Compost Guild Hub →',
+          onAction: () => { hubPanel.hidden = false; BL_SYS.renderHub(hubPanel, 'guilds', draw, jumpZone); },
+          secondaryBtn: 'Close'
+        });
+      } else if (p.guildhall === 'gh_rote_new') {
+        const stNow = (typeof BL_SYS !== 'undefined') ? BL_SYS.load() : { guilds: { rote: 1 } };
+        const rank = (stNow.guilds && stNow.guilds.rote) || 1;
+        const rPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'lord_rote')[0] || {}).src) || '';
+        const mPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'rote_margin')[0] || {}).src) || '';
+        expPopup({
+          kicker: `The Syllabus · Crammer's Guild HQ (Rank ${rank})`,
+          title: 'The Beige Exam Hall',
+          theme: 'dusk',
+          speaker: 'Lord Rote & Proctor Margin',
+          portrait: rPort,
+          pics: mPort ? [{ src: mPort, w: 72, alt: 'Proctor Margin' }] : [],
+          badge: `🏫 CRAMMER'S GUILD · RANK ${rank} · BLACK INK ONLY`,
+          body: `<p>Forty rows of perfectly aligned oak desks stretch beneath a ticking 90-minute wall clock. <b>Lord Rote</b> adjusts his stiff collar while <b>Proctor Margin</b> checks every shoe is at least 2 cm inside the floor margin.</p>
+            <p><i>“Professor Cake always was reckless. My ancestor Inspector Rote pulled the Emergency Lockdown in Year 0 because unchecked curiosity killed his apprentice! Structure keeps everyone safe.”</i></p>`,
+          choices: [
+            { label: '📜 “Why did Inspector Rote tear out the final chapter of the Unified Textbook?”', reply: '<b>Lord Rote</b> hesitates. <i>“…Because the final chapter explains how to open the Buried First Lab and re-link the Pre-Spec Trio. If anyone botches it again, the whole continent could burn.”</i>' },
+            { label: '✒️ “Have you heard what happened to Prefect Vance in the Clockfields?”', reply: '<b>Proctor Margin:</b> <i>“Hmph. If an off-syllabus hybrid really jammed a Regulation Red-Ink Stylus… perhaps memorisation alone has a tiny, unofficial blind spot.”</i>' }
+          ],
+          btn: '🏛 Open Crammer\'s Guild Hub →',
+          onAction: () => { hubPanel.hidden = false; BL_SYS.renderHub(hubPanel, 'guilds', draw, jumpZone); },
+          secondaryBtn: 'Close'
+        });
+      } else if (p.guildhall === 'gh_phys_rainbow') {
+        const stNow = (typeof BL_SYS !== 'undefined') ? BL_SYS.load() : { guilds: { phys: 1 } };
+        const rank = (stNow.guilds && stNow.guilds.phys) || 1;
+        const pPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'phys_leaders')[0] || {}).src) || '';
+        const mPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'phys_mira')[0] || {}).src) || '';
+        expPopup({
+          kicker: `Prism Peaks · Newtonians HQ (Rank ${rank})`,
+          title: 'The Newtonians\' Rainbow Hall',
+          theme: 'clue',
+          speaker: 'Sir Isaac Pip & Prism-Maker Mira',
+          portrait: pPort,
+          pics: mPort ? [{ src: mPort, w: 72, alt: 'Prism-Maker Mira' }] : [],
+          badge: `🌈 NEWTONIANS GUILD · RANK ${rank} · PHYSICS SPECIALISTS`,
+          body: `<p>Sunlight streams through a towering crystal prism overhead, painting a brilliant spectrum across brass pendulums and chalkboards. <b>Sir Isaac Pip</b> catches a falling apple without looking while <b>Prism-Maker Mira</b> polishes a lens.</p>
+            <p><i>“Aha! Someone with decent velocity — not like those <b>zero-net-momentum</b> clerks back in Lab City! Mind your head on the doorway; the First-Lab drones shaved 3 cm off the Standard Metre.”</i></p>`,
+          choices: [
+            { label: '📏 “Wait — EVERY doorway in Lab City is 3 cm too short?!”', reply: '<b>Prism-Maker Mira:</b> <i>“And every pendulum in Clockfields is 3 cm too short! Shorter pendulum means shorter period T — so the whole biome runs 4 minutes early!”</i>' },
+            { label: '🔥 “What do your instruments say about Magmaw below Cakeland?”', reply: '<b>Sir Isaac Pip:</b> <i>“Geothermal output is spiking! Magmaw is trapped in a closed thermal loop without Crumbmaw and Sporomaw balancing the energy transfer.”</i>' }
+          ],
+          btn: '🏛 Open Newtonians Guild Hub →',
+          onAction: () => { hubPanel.hidden = false; BL_SYS.renderHub(hubPanel, 'guilds', draw, jumpZone); },
+          secondaryBtn: 'Close'
+        });
+      } else if (p.npcSprite === 'hark_toad') {
+        if (typeof BL_END !== 'undefined' && BL_END.openHarkChallenge) {
+          BL_END.openHarkChallenge(hubPanel, draw);
+        } else {
+          const hPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'hark_toad')[0] || {}).src) || '';
+          expPopup({ kicker: 'Echo Canyons · Acoustic Sanctuary', title: 'Hark the Unheard', theme: 'clue', speaker: 'Hark the Unheard', portrait: hPort, body: `<p>${p.desc}</p>`, btn: 'Close' });
+        }
       } else {
         const sp = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.poiSprite) ? window.BV_STUDIO.poiSprite(p) : null;
         expPopup({
@@ -1348,5 +1568,5 @@ const BL_EXP = (() => {
     }
   }
 
-  return { CCOLS, CROWS, HEART_C0, HEART_R0, EXP_ROWS_TXT, heartTileAt, subTileAt, ZONES, WATER_LABELS, GATES, UNDERWORLD_LINKS, POIS, FLAVOUR_LANDMARKS, SEA_DETAILS, ROAMERS, ROADS, WEATHER_MODES, NOTICE_POOL, BIOME_GATE, zoneGateFor, hasWaterBetween, biomeAt, dailyWeather, weeklyBounties, roamingPos, renderContinentSVG, mount, refresh };
+  return { CCOLS, CROWS, HEART_C0, HEART_R0, EXP_ROWS_TXT, heartTileAt, subTileAt, ZONES, WATER_LABELS, SUB_PLACES, subPlaceAt, GATES, UNDERWORLD_LINKS, POIS, FLAVOUR_LANDMARKS, SEA_DETAILS, ROAMERS, ROADS, WEATHER_MODES, NOTICE_POOL, BIOME_GATE, zoneGateFor, hasWaterBetween, biomeAt, dailyWeather, weeklyBounties, roamingPos, renderContinentSVG, mount, refresh };
 })();

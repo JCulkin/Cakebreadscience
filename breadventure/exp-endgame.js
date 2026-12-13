@@ -406,19 +406,19 @@ const BL_END = (() => {
   ];
 
   const BOSS_INFO = {
-    mito: { name: 'The Misplaced Mitochondrion', sci: 'b', mech: 'Aggressively respires fallen logs & sandwiches into ATP — expose its oxygen limit (B2g)!' },
-    stoma: { name: 'The Sunken Stoma', sci: 'b', mech: 'Inhales CO₂ and blasts high-pressure O₂ gusts — answer B2f photosynthesis & guard-cell questions!' },
-    fluffington: { name: 'Sir Fluffington IV', sci: 'b', mech: 'Over-bred prize show-pigeon with immense dignity — outwit selective breeding (B5b)!' },
-    timer90: { name: 'The 90-Minute Invigilator', sci: 'p', repGuild: 'rote', mech: 'Glides silently down exam aisles docking marks — show full working!' },
-    mayor: { name: 'The Late Mayor', sci: 'p', mech: 'Attacks speed up and slow down with wave frequency (v = fλ, P3b)!' },
-    compass: { name: 'The North-Pole Monolith', sci: 'p', mech: 'Wildly spinning iron compass monolith — align its magnetic field lines (P6b)!' },
-    pentahydrate: { name: 'The Pentahydrate', sci: 'c', mech: 'Electric blue CuSO₄·5H₂O in rain; weakens into white anhydrous powder on Bright Sun days!' },
-    perpetual: { name: 'Perpetual-Motion Golem', sci: 'p', mech: 'Claims 110% efficiency — shatter its shield by exposing wasted thermal energy (P4a)!' },
-    halides: { name: 'The Halide Bullies (Cl & Br)', sci: 'c', mech: 'Group 7 displacement thugs — beat them with reactivity order (C2b)!' },
-    reverb: { name: 'The Infinite Reverb', sci: 'p', mech: 'Stone amphitheatre mouth echoing your attacks back 1 turn later unless damped (P3d)!' }
+    mito: { name: 'The Misplaced Mitochondrion', sci: 'b', drop: 'crispr', mech: 'Aggressively respires fallen logs & sandwiches into ATP — expose its oxygen limit (B2g)!' },
+    stoma: { name: 'The Sunken Stoma', sci: 'b', drop: 'stomatahat', mech: 'Inhales CO₂ and blasts high-pressure O₂ gusts — answer B2f photosynthesis & guard-cell questions!' },
+    fluffington: { name: 'Sir Fluffington IV', sci: 'b', drop: 'activwellies', mech: 'Over-bred prize show-pigeon with immense dignity — outwit selective breeding (B5b)!' },
+    timer90: { name: 'The 90-Minute Invigilator', sci: 'p', repGuild: 'rote', drop: 'termboots', mech: 'Glides silently down exam aisles docking marks — show full working!' },
+    mayor: { name: 'The Late Mayor', sci: 'p', drop: 'stopwatch', mech: 'Attacks speed up and slow down with wave frequency (v = fλ, P3b)!' },
+    compass: { name: 'The North-Pole Monolith', sci: 'p', drop: 'densitybrick', mech: 'Wildly spinning iron compass monolith — align its magnetic field lines (P6b)!' },
+    pentahydrate: { name: 'The Pentahydrate', sci: 'c', drop: 'uiponcho', mech: 'Electric blue CuSO₄·5H₂O in rain; weakens into white anhydrous powder on Bright Sun days!' },
+    perpetual: { name: 'Perpetual-Motion Golem', sci: 'p', drop: 'thermalhat', mech: 'Claims 110% efficiency — shatter its shield by exposing wasted thermal energy (P4a)!' },
+    halides: { name: 'The Halide Bullies (Cl & Br)', sci: 'c', drop: 'alkalistaff', mech: 'Group 7 displacement thugs — beat them with reactivity order (C2b)!' },
+    reverb: { name: 'The Infinite Reverb', sci: 'p', drop: 'metrestick', mech: 'Stone amphitheatre mouth echoing your attacks back 1 turn later unless damped (P3d)!' }
   };
 
-  /* 9 Locked Round 9 Solo Den Mobs (2-question bite-sized fights, +25c & +15 Rep!) */
+  /* 9 Locked Round 9 Solo Den Mobs + 12 Approved Expansion Wild Creatures (2-question bite-sized fights, +25c & +15 Rep!) */
   const DEN_INFO = {
     bee: { name: 'The Pollinator Bouncer', sci: 'b', mech: 'Massive bumblebee in sunglasses checking pollen passes (B3a).' },
     celery: { name: 'The Wilted Celery Stalk', sci: 'b', mech: 'Floppy vegetable that perks up into a crunchy club in freshwater (B2d).' },
@@ -428,7 +428,20 @@ const BL_END = (() => {
     penny: { name: 'The Tarnished Copper Penny', sci: 'c', mech: 'Grumpy unreactive metal who refuses to displace anyone (C2d).' },
     badger: { name: 'The Three-Coat Badger (α/β/γ)', sci: 'p', mech: 'Wears paper, tin foil, and a comically heavy lead overcoat (P7c).' },
     protractor: { name: 'The Uncalibrated Protractor', sci: 'p', mech: 'Insists every 90° angle is 87° and bends attacks off-target (P3b).' },
-    margin: { name: 'The Margin Gremlin', sci: 'p', repGuild: 'rote', mech: 'Screeches furiously if your foot crosses within 2 cm of a hex edge.' }
+    margin: { name: 'The Margin Gremlin', sci: 'p', repGuild: 'rote', mech: 'Screeches furiously if your foot crosses within 2 cm of a hex edge.' },
+    // 12 Approved Expansion Wild Creatures (matching studio art in exp-sprites.js!)
+    lilypad: { name: 'The Thing Under the Lily Pad', sci: 'b', wild: true, mech: 'Pond-ecosystem mystery beneath Jungle Lagoon insisting plants don\'t respire at night (B4a).' },
+    denatured: { name: 'The Denatured Protein', sci: 'b', wild: true, mech: 'Overheated enzyme convinced boiling makes reactions faster forever — its active site changed shape (B2c)!' },
+    amoeba: { name: 'The Over-Qualified Amoeba', sci: 'b', wild: true, mech: 'Single-celled scholar bragging about its huge surface-area-to-volume ratio for diffusion (B2d).' },
+    raisin: { name: 'The Plasmolysed Raisin', sci: 'b', wild: true, mech: 'Shrivelled grape weeping water down Osmosis Fjord\'s salty concentration gradient (B2d).' },
+    catalyst: { name: 'The Catalyst Gremlin', sci: 'c', wild: true, mech: 'Speeds up nearby reactions by lowering activation energy — and smugly remains chemically unchanged (C3c).' },
+    chameleon: { name: 'The Chromatography Chameleon', sci: 'c', wild: true, mech: 'Splits into separate cyan and yellow solvent spots every time it steps in a puddle (C1b).' },
+    bunsen: { name: 'The Unattended Bunsen', sci: 'c', wild: true, mech: 'Flickers anxiously between yellow safety flame and roaring blue flame until you check the air hole (C4b).' },
+    sloth: { name: 'The Fractional Sloth', sci: 'c', wild: true, mech: 'Thick, viscous long-chain hydrocarbon clinging lazily to the bottom of the fractionating tower (C4b).' },
+    shadow: { name: 'The Stray Shadow', sci: 'p', wild: true, mech: 'Detached shadow that refuses to curve around walls because light travels in straight lines (P3b).' },
+    aether: { name: 'The Ghost of the Aether', sci: 'p', wild: true, mech: 'Confused Victorian phantom insisting electromagnetic waves need an invisible medium to cross space (P3c).' },
+    echobat: { name: 'The Echo-Chamber Bat', sci: 'p', wild: true, mech: 'Fires ultrasonic clicks and waits for 2d = v × t before swooping down the canyon (P3d).' },
+    friction: { name: 'Sir Friction', sci: 'p', wild: true, mech: 'Rusty iron knight who opposes every motion and turns kinetic energy straight into thermal heat (P1b).' }
   };
 
   function load() {
@@ -654,7 +667,9 @@ const BL_END = (() => {
             if (typeof BL_SYS !== 'undefined') {
               const sciKey = b.repGuild || (b.sci === 'b' ? 'bio' : b.sci === 'c' ? 'chem' : 'phys');
               const aw = BL_SYS.award({ coins: 85, sci: sciKey, rep: 45, onceKey: 'boss:' + bossId });
-              rewardNote = aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Daily boss loot already claimed — respawns tomorrow!';
+              const dr = b.drop && BL_SYS.grantWearable ? BL_SYS.grantWearable(b.drop) : null;
+              const dropTxt = dr && dr.ok ? (dr.already ? ` · 🎒 ${dr.name} (already in Wardrobe)` : ` · 🎁 Wardrobe Drop: <b>${dr.name}</b>!`) : '';
+              rewardNote = (aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Daily boss loot already claimed — respawns tomorrow!') + dropTxt;
             }
             if (onUpdate) onUpdate();
           }
@@ -1272,5 +1287,183 @@ const BL_END = (() => {
     });
   }
 
-  return { CHAINS, ALL_14_NOTES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, CITY_GATES, load, save, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard, openCityGate, openVanceAmbush, openCakeConfrontation };
+  /* ==================== QUEST [SQ-N16]: THE GOGGLES UNION WALKOUT ==================== */
+  function openGogglesWalkout(panelEl, onUpdate) {
+    const s = load();
+    const done = (s.questsDone || []).includes('goggles_walkout');
+    const mobPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('boss', 'new_gogglesmob')[0] || {}).src) || '';
+    const startNegotiation = () => {
+      if (!panelEl) return;
+      panelEl.hidden = false;
+      const seenIds = new Set();
+      const qs = [pickQs('c', 1)[0], pickQs('p', 1)[0]];
+      qs.forEach(x => { if (x.raw && x.raw.id) seenIds.add(x.raw.id); });
+      let step = 0, solved = false, winMsg = '';
+      function draw() {
+        const q = qs[step];
+        panelEl.innerHTML = `<div style="background:#fffbeb;color:#111;border-bottom:2px solid #b45309;padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <b style="color:#92400e;font-size:15.5px">🥽 QUEST [SQ-N16] · The Goggles Union Walkout (${step + 1}/2)</b>
+            <button type="button" id="gwClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Retreat</button>
+          </div>
+          <div style="font-size:13px;color:#57534e;margin-bottom:8px">${step === 0 ? '<b>Demand 1 (Chemistry):</b> Prove you understand real lab materials &amp; chemical safety — no splashing acid!' : '<b>Demand 2 (Physics):</b> Prove you respect elastic strap limits (Hooke\'s Law, F = k × e) instead of stretching goggles over foreheads!'}</div>
+          ${solved
+            ? `<div style="padding:9px;background:#dcfce7;border:2px solid #16a34a;font-size:13.5px"><b>✓ STRIKE RESOLVED!</b> ${winMsg}</div>`
+            : `${q.fig ? `<div style="margin-bottom:6px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
+               <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-gwa="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+               <div id="gwFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#dc2626"></div>`}
+        </div>`;
+        const cl = panelEl.querySelector('#gwClose');
+        if (cl) cl.onclick = () => { panelEl.hidden = true; };
+        panelEl.querySelectorAll('[data-gwa]').forEach(btn => btn.onclick = () => {
+          const picked = q.opts[+btn.dataset.gwa];
+          recordSpecQ(q, !!(picked && picked.ok));
+          if (picked && picked.ok) {
+            if (step === 0) { step = 1; draw(); return; }
+            solved = true;
+            const curS = load();
+            curS.questsDone = curS.questsDone || [];
+            if (!curS.questsDone.includes('goggles_walkout')) { curS.questsDone.push('goggles_walkout'); save(curS); }
+            let extra = '';
+            if (typeof BL_SYS !== 'undefined') {
+              const aw = BL_SYS.award({ coins: 55, sci: 'chem', rep: 25, onceKey: 'goggles_walkout', permanent: true });
+              const dr = BL_SYS.grantWearable ? BL_SYS.grantWearable('flamegoggles') : null;
+              extra = (aw.ok ? `+${aw.coins}c & +${aw.rep} CHEM Rep${aw.rankedUp || ''}!` : 'Union agreement renewed!') + (dr && dr.ok && !dr.already ? ` · 🎁 Wardrobe Reward: <b>${dr.name}</b>!` : '');
+            }
+            winMsg = `The Goggles Union folds up its tiny cardboard picket signs and snaps neatly back onto every student's eyes! ${extra}`;
+            draw();
+            if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+              ADV.storyPopup({
+                kicker: 'Quest [SQ-N16] Complete · Lab City Square',
+                title: 'The Goggles Union Returns to Work!',
+                theme: 'empathy',
+                speaker: 'Shop Steward Bifocal · Local 404',
+                portrait: mobPort,
+                badge: '🥽 +55c · +25 CHEM REP · FLAME-TEST GOGGLES UNLOCKED!',
+                body: `<p>Forty pairs of safety goggles erupt into tiny elastic applause, hopping neatly back into the Lab City bench trays — <i>strictly</i> at eye height.</p>
+                  <p><i>“Fair negotiations! You understand both chemical splash hazards AND the limit of proportionality on our straps. Take these ceremonial <b>Flame-Test Goggles</b> — wear them over your EYES!”</i></p>`,
+                btn: 'Promise to wear them properly →'
+              });
+            }
+            if (onUpdate) onUpdate();
+          } else {
+            panelEl.querySelectorAll('[data-gwa]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+            const fb = panelEl.querySelector('#gwFb');
+            if (fb) {
+              fb.innerHTML = `The picket line chants louder! ${q.x ? '<span style="color:#111">' + q.x + '</span> ' : ''}<button type="button" id="gwRetry" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#fde047;color:#111;cursor:pointer">Try fresh question →</button>`;
+              const rt = panelEl.querySelector('#gwRetry');
+              if (rt) rt.onclick = () => {
+                const fresh = pickQs(step === 0 ? 'c' : 'p', 1, seenIds)[0];
+                if (fresh.raw && fresh.raw.id) seenIds.add(fresh.raw.id);
+                qs[step] = fresh;
+                draw();
+              };
+            }
+          }
+        });
+      }
+      draw();
+    };
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup(done ? {
+        kicker: 'Quest [SQ-N16] Complete · Lab City',
+        title: 'The Goggles Union (Back on Duty ✓)',
+        theme: 'empathy',
+        speaker: 'Shop Steward Bifocal',
+        portrait: mobPort,
+        badge: '✓ AGREEMENT SIGNED · ZERO FOREHEAD STRETCHING',
+        body: `<p>Every pair of safety goggles in Lab City now sits gleaming in its tray with freshly calibrated elastic straps.</p>
+          <p><i>“Solidarity, scientist! Keep those lenses clear and those straps below their elastic limit!”</i></p>`,
+        btn: 'Back to Lab City →'
+      } : {
+        kicker: 'Wild Side Quest [SQ-N16] · Lab City Square',
+        title: 'The Goggles Union Walkout',
+        theme: 'clue',
+        speaker: 'Shop Steward Bifocal · Local 404',
+        portrait: mobPort,
+        badge: '🪧 40 PAIRS OF SAFETY GOGGLES ARE ON STRIKE!',
+        body: `<p>Every pair of safety goggles in Lab City has marched out of the labs on their own elastic straps, waving miniature picket signs reading <b>“EYES NOT FOREHEADS!”</b> and <b>“STOP EXCEEDING OUR ELASTIC LIMIT!”</b></p>
+          <p><i>“For a thousand years students have perched us on top of their heads like plastic tiaras, fogged us up with heavy breathing, and stretched our straps into permanent plastic deformation! Answer 1 Chemistry &amp; 1 Physics question to prove you'll treat us right!”</i></p>`,
+        btn: '🥽 Negotiate with the Union (2 Qs) →',
+        onAction: startNegotiation,
+        secondaryBtn: 'Maybe later'
+      });
+    } else startNegotiation();
+  }
+
+  /* ==================== WHISPERING AMPHITHEATRE: HARK THE UNHEARD ==================== */
+  function openHarkChallenge(panelEl, onUpdate) {
+    const harkPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'hark_toad')[0] || {}).src) || '';
+    const startAcoustic = () => {
+      if (!panelEl) return;
+      panelEl.hidden = false;
+      const seenIds = new Set();
+      let q = pickQs('p', 1)[0];
+      if (q.raw && q.raw.id) seenIds.add(q.raw.id);
+      let solved = false, msg = '';
+      function draw() {
+        panelEl.innerHTML = `<div style="background:#1c1917;color:#fff;border-bottom:2px solid #f59e0b;padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <b style="color:#fde047;font-size:15.5px">🐸 Whispering Amphitheatre · Hark's Acoustic Challenge</b>
+            <button type="button" id="hkClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #f59e0b;background:#111;color:#fff;cursor:pointer">✕ Close</button>
+          </div>
+          <div style="font-size:13px;color:#d6d3d1;margin-bottom:8px">Tune the canyon's sandstone resonance by answering Hark's Physics challenge (+35c &amp; +15 Phys Rep daily)!</div>
+          ${solved
+            ? `<div style="padding:9px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>✓ PERFECT RESONANCE!</b> ${msg}</div>`
+            : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
+               <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-hka="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #57534e;background:#292524;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+               <div id="hkFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
+        </div>`;
+        const cl = panelEl.querySelector('#hkClose');
+        if (cl) cl.onclick = () => { panelEl.hidden = true; };
+        panelEl.querySelectorAll('[data-hka]').forEach(btn => btn.onclick = () => {
+          const picked = q.opts[+btn.dataset.hka];
+          recordSpecQ(q, !!(picked && picked.ok));
+          if (picked && picked.ok) {
+            solved = true;
+            if (typeof BL_SYS !== 'undefined') {
+              const aw = BL_SYS.award({ coins: 35, sci: 'phys', rep: 15, onceKey: 'hark_echo' });
+              msg = aw.ok ? `+${aw.coins}c & +${aw.rep} PHYS Rep${aw.rankedUp || ''}!` : 'Already harmonised with Hark today — return tomorrow!';
+            }
+            draw();
+            if (onUpdate) onUpdate();
+          } else {
+            panelEl.querySelectorAll('[data-hka]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+            const fb = panelEl.querySelector('#hkFb');
+            if (fb) {
+              fb.innerHTML = `The echo bounced flat! ${q.x ? '<span style="color:#e5e5e5">' + q.x + '</span> ' : ''}<button type="button" id="hkRetry" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #f59e0b;background:#f59e0b;color:#111;cursor:pointer">Try fresh question →</button>`;
+              const rt = panelEl.querySelector('#hkRetry');
+              if (rt) rt.onclick = () => {
+                q = pickQs('p', 1, seenIds)[0];
+                if (q.raw && q.raw.id) seenIds.add(q.raw.id);
+                draw();
+              };
+            }
+          }
+        });
+      }
+      draw();
+    };
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: 'The Echo Canyons · Acoustic Sanctuary',
+        title: 'Hark the Unheard',
+        theme: 'clue',
+        speaker: 'Hark the Unheard · Sandstone Acoustic Toad',
+        portrait: harkPort,
+        badge: '🔊 DAILY ACOUSTIC CHALLENGE · +35c & +15 PHYS REP',
+        body: `<p>Cupping two enormous terracotta ears toward the canyon walls, <b>Hark</b> listens to waves bouncing off the cliffs. Every whisper arrives back twice — once clear, once slightly pedantic.</p>
+          <p><i>“Hush! Can you hear that? 340 metres per second through dry canyon air — and right underneath our feet, a deep low-frequency hum from the First-Lab rockfall!”</i></p>`,
+        choices: [
+          { label: '🔊 “What causes the echoes in this amphitheatre?”', reply: '<b>Hark:</b> <i>“Longitudinal sound waves reflecting off hard sandstone cliffs! Measure the delay t and multiply by wave speed — remember to halve 2d for the return trip!”</i>' },
+          { label: '🪨 “Wait — can you hear the Underworld from here?”', reply: '<b>Hark:</b> <i>“Clear as a tuning fork! There\'s a Great Rockfall down in Cakeland\'s deep tunnels just beneath this very gorge.”</i>' }
+        ],
+        btn: '🐸 Take Acoustic Challenge (+35c) →',
+        onAction: startAcoustic,
+        secondaryBtn: 'Listen quietly'
+      });
+    } else startAcoustic();
+  }
+
+  return { CHAINS, ALL_14_NOTES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, CITY_GATES, load, save, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard, openCityGate, openVanceAmbush, openCakeConfrontation, openGogglesWalkout, openHarkChallenge };
 })();
