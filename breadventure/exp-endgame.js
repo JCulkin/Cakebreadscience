@@ -538,7 +538,7 @@ const BL_END = (() => {
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;margin-top:6px">${ALL_14_NOTES.map((n, idx) => {
             const unlocked = foundSet.has(idx + 1) || (s.chains.notes14 >= 3);
             return unlocked
-              ? `<div style="background:#fef9c3;border:1.5px solid #ca8a04;padding:7px 9px;font-size:12px"><div style="margin-bottom:6px">${n}</div><div style="width:100%;overflow:hidden">${renderNoteComic(idx + 1).replace('width="660" height="230"', 'style="display:block;width:100%;height:auto"')}</div></div>`
+              ? `<div style="background:#fef9c3;border:1.5px solid #ca8a04;padding:7px 9px;font-size:12px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:6px"><span>${n}</span><button type="button" data-notecomic="${idx + 1}" style="flex:none;padding:2px 6px;font:800 11px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">📖 Comic</button></div><div style="width:100%;overflow:hidden">${renderNoteComic(idx + 1).replace('width="660" height="230"', 'style="display:block;width:100%;height:auto"')}</div></div>`
               : `<div style="background:#e5e7eb;border:1px dashed #71717a;padding:6px 8px;font-size:12px;color:#52525b">🔒 Sticky Note #${idx + 1} — Explore <b>${NOTE_BIOMES[idx].toUpperCase()}</b> or buy a Footnote at the Book-Drop!</div>`;
           }).join('')}</div>
         </details>
@@ -546,6 +546,7 @@ const BL_END = (() => {
 
       const chCl = panelEl.querySelector('#chClose');
       if (chCl) chCl.onclick = () => { panelEl.hidden = true; };
+      panelEl.querySelectorAll('[data-notecomic]').forEach(b => b.onclick = () => openNotePopup(+b.dataset.notecomic, false));
       panelEl.querySelectorAll('[data-cadv]').forEach(b => b.onclick = () => {
         const c = CHAINS.find(x => x.id === b.dataset.cadv);
         if (!c) return;
@@ -758,7 +759,11 @@ const BL_END = (() => {
             </div>
           </div>`;
         }).join('')}</div>` +
-        (chosenCount >= 5 ? `<div style="padding:9px 11px;background:#dcfce7;border:2px solid #16a34a;font-size:13.5px"><b>🌟 CHAPTER 11 COMPLETE — THE SECOND LAB IS BORN!</b> ${finaleAwardMsg} Your 5 choices heal the 1,000-year Schism and permanently update Lab City's central plaque to <b>"THE SECOND LAB"</b>! Professor Cake, Granny Mycelia, Baron Von Beaker, Sir Isaac Pip, Lord Rote, and even a reluctantly smiling Prefect Vance unite to prepare the final school-wide <b>Crumbmaw Awakened</b> convergence — re-linking Magmaw, Crumbmaw, and Sporomaw into a stable homeostatic loop!</div>` : `<div style="font-size:12.5px;color:#52525b">Pick all 5 dilemmas (${chosenCount}/5 chosen) to lock your Chapter 11 epilogue &amp; claim +150 coins!</div>`);
+        (chosenCount >= 5 ? `<div style="padding:9px 11px;background:#dcfce7;border:2px solid #16a34a;font-size:13.5px"><b>🌟 CHAPTER 11 COMPLETE — THE SECOND LAB IS BORN!</b> ${finaleAwardMsg} Your 5 choices heal the 1,000-year Schism and permanently update Lab City's central plaque to <b>"THE SECOND LAB"</b>!
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <button type="button" id="flLaunchFinale" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;color:#111;cursor:pointer">${(s.questsDone || []).includes('crumbmaw_awakened') ? '🐉 Replay Crumbmaw Awakened Convergence ✓' : '🐉 Launch Crumbmaw Awakened Convergence →'}</button>
+            <button type="button" id="flOpenPlaque" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#fffbeb;color:#713f12;cursor:pointer">🏛️ View "THE SECOND LAB" Plaque</button>
+          </div></div>` : `<div style="font-size:12.5px;color:#52525b">Pick all 5 dilemmas (${chosenCount}/5 chosen) to lock your Chapter 11 epilogue &amp; claim +150 coins!</div>`);
       }
 
       panelEl.innerHTML = `<div style="background:#f6f4ee;color:#111;border-bottom:2px solid #111;padding:12px 14px">
@@ -774,6 +779,10 @@ const BL_END = (() => {
 
       const flCl = panelEl.querySelector('#flClose');
       if (flCl) flCl.onclick = () => { panelEl.hidden = true; };
+      const flFin = panelEl.querySelector('#flLaunchFinale');
+      if (flFin) flFin.onclick = () => openCrumbmawFinale(panelEl, onUpdate);
+      const flPlq = panelEl.querySelector('#flOpenPlaque');
+      if (flPlq) flPlq.onclick = () => openSecondLabPlaque(onUpdate);
       const nx = panelEl.querySelector('#flNext');
       if (nx) nx.onclick = () => {
         if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) return;
@@ -1465,5 +1474,200 @@ const BL_END = (() => {
     } else startAcoustic();
   }
 
-  return { CHAINS, ALL_14_NOTES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, CITY_GATES, load, save, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard, openCityGate, openVanceAmbush, openCakeConfrontation, openGogglesWalkout, openHarkChallenge };
+  /* ==================== STICKY NOTE + 3-PANEL FLASHBACK COMIC POPUP ==================== */
+  function openNotePopup(num, isNew) {
+    const idx = Math.max(0, Math.min(13, (num | 0) - 1));
+    const n = idx + 1;
+    const noteText = ALL_14_NOTES[idx];
+    const meta = (NOTE_COMICS[n] && NOTE_COMICS[n].meta) || { tag: 'First-Lab Memory', title: `Sticky Note #${n}` };
+    const comicSvg = renderNoteComic(n).replace('width="660" height="230"', 'style="display:block;width:100%;height:auto;border:2px solid #18181b;border-radius:4px;margin-top:8px"');
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: isNew ? `New First-Lab Discovery · Sticky Note #${n}/14` : `First-Lab Archive · Sticky Note #${n}/14`,
+        title: meta.title || `Sticky Note #${n}`,
+        theme: 'clue',
+        badge: `🗒️ ${meta.tag.toUpperCase()} · FINAL 48 HOURS BEFORE YEAR 0`,
+        body: `<div style="background:#fef9c3;border:2px solid #ca8a04;padding:8px 10px;color:#111;font-size:13.5px;line-height:1.45">${noteText}</div>${comicSvg}`,
+        btn: isNew ? 'Pin to Sticky Note Archive →' : 'Close comic'
+      });
+    }
+  }
+
+  /* ==================== EQUILIBRIUM VALLEY: CONTROL VARIABLES, UNBROKEN BEAKER & UNIFIED TEXTBOOK ==================== */
+  function unbrokenBeakerSVG() {
+    return `<svg viewBox="0 0 360 150" style="display:block;width:100%;max-width:360px;height:auto;margin:6px auto;background:#0f172a;border:2px solid #facc15;border-radius:6px" role="img" aria-label="The Unbroken Beaker Venn Monument">
+      <circle cx="145" cy="60" r="42" fill="#22c55e33" stroke="#4ade80" stroke-width="2.2"/>
+      <circle cx="215" cy="60" r="42" fill="#ef444433" stroke="#f87171" stroke-width="2.2"/>
+      <circle cx="145" cy="94" r="42" fill="#38bdf833" stroke="#38bdf8" stroke-width="2.2"/>
+      <circle cx="215" cy="94" r="42" fill="#facc1533" stroke="#facc15" stroke-width="2.2"/>
+      <text x="80" y="54" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="11" fill="#86efac">COMPOST</text>
+      <text x="80" y="66" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="9" fill="#bbf7d0">Biology</text>
+      <text x="280" y="54" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="11" fill="#fca5a5">PERIODIC</text>
+      <text x="280" y="66" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="9" fill="#fecaca">Chemistry</text>
+      <text x="80" y="102" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="11" fill="#7dd3fc">NEWTONIANS</text>
+      <text x="80" y="114" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="9" fill="#bae6fd">Physics</text>
+      <text x="280" y="102" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="11" fill="#fde047">CRAMMER'S</text>
+      <text x="280" y="114" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="9" fill="#fef08a">Safety &amp; Method</text>
+      <path d="M167,56 h26 l-3,38 a4,4 0 0 1 -4,4 h-12 a4,4 0 0 1 -4,-4 Z" fill="#e0f2fecc" stroke="#111" stroke-width="2"/>
+      <path d="M169,76 h22 l-1,16 a3,3 0 0 1 -3,3 h-14 a3,3 0 0 1 -3,-3 Z" fill="#34d399"/>
+      <line x1="164" y1="56" x2="196" y2="56" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="180" y="142" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="11" letter-spacing="1.4" fill="#fef08a">THE UNBROKEN BEAKER · ALL FOUR GUILDS AS ONE</text>
+    </svg>`;
+  }
+
+  function openEquilibriumSanctuary(springMsg, refreshed) {
+    const s = load();
+    const hasFirstLab = (s.firstLabStage || 0) >= 2;
+    const isSecond = isSecondLab(s);
+    const monkPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'bio_moss')[0] || {}).src) || '';
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: 'Sanctuary of the Control Variables · Equilibrium Valley',
+        title: 'The Unbroken Beaker & Unified Textbook',
+        theme: 'empathy',
+        speaker: 'Brother Constant · Order of Control Variables',
+        portrait: monkPort,
+        badge: refreshed ? '✨ EQUILIBRIUM SPRING: +2 BONUS MOVES RESTORED!' : '🌿 TRANQUIL SANCTUARY · YEAR 0 PEACEKEEPERS',
+        body: `<p>${springMsg}</p>${unbrokenBeakerSVG()}<p>Behind the glowing waterfall stands the <b>Unbroken Beaker</b> — a four-ring Venn monument where Biology, Chemistry, Physics, and Method overlap — beside a stone lectern holding the continent's only intact <b>Unified Textbook</b>.</p>`,
+        choices: [
+          { label: '📖 “Inspect the Unified Textbook (Missing Final Chapter).”', reply: isSecond
+            ? '<b>Brother Constant</b> bows deeply. <i>“Look — the missing final chapter has been rewritten in your own hand! All four Guilds are whole again inside <b>The Second Lab</b>.”</i>'
+            : hasFirstLab
+              ? '<b>Brother Constant:</b> <i>“The final pages were torn out cleanly by Inspector Rote in Year 0 — right before the chapter describing M.A.R.V.-42 and how to re-link Magmaw, Crumbmaw, and Sporomaw! You\'ve already found what\'s beneath Lab City Fountain.”</i>'
+              : '<b>Brother Constant:</b> <i>“Notice how Biology, Chemistry and Physics were once chapters of ONE single book! Inspector Rote tore out the final chapter in Year 0 so nobody could ever restart the Buried First Lab beneath Lab City.”</i>' },
+          { label: '⚖️ “Why do the Control Variables refuse to join any Guild?”', reply: '<b>Brother Constant:</b> <i>“In any fair test, you change only ONE independent variable and keep every control variable steady. When the four Guilds split in Year 0, somebody had to stay constant so the continent could measure how far it had drifted!”</i>' }
+        ],
+        btn: 'Back to Equilibrium Valley →'
+      });
+    }
+  }
+
+  /* ==================== PERMANENT "THE SECOND LAB" PLAQUE ==================== */
+  function isSecondLab(st) {
+    const s = st || load();
+    return !!((s.questsDone || []).includes('act3_finale') || (s.questsDone || []).includes('crumbmaw_awakened') || Object.keys(s.dilemmas || {}).length >= 5);
+  }
+
+  function openSecondLabPlaque() {
+    const s = load();
+    const awakened = (s.questsDone || []).includes('crumbmaw_awakened');
+    const picks = DILEMMAS.map(d => {
+      const ch = (s.dilemmas || {})[d.id];
+      const txt = ch === 'a' ? d.a : ch === 'b' ? d.b : 'Not yet decided';
+      return `<li style="margin-bottom:4px"><b>${d.title}:</b> ${txt}</li>`;
+    }).join('');
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: awakened ? 'The Second Lab · Homeostatic Loop Restored ✓' : 'Central Square Commemorative Plaque',
+        title: 'THE SECOND LAB',
+        theme: 'empathy',
+        badge: awakened ? '🌟 FOUNDER OF THE SECOND LAB · PRE-SPEC TRIO RE-LINKED' : '🏛️ LAB CITY PERMANENTLY RENAMED · 5 DILEMMAS ENGRAVED',
+        body: `<div style="background:#fef3c7;border:2px solid #92400e;padding:9px 11px;color:#451a03;margin-bottom:8px">
+            <div style="text-align:center;font-weight:900;letter-spacing:1.4px;font-size:14px;margin-bottom:4px">✦ THE SECOND LAB ✦</div>
+            <div style="text-align:center;font-size:12px;font-style:italic">“Rote memorisation only works until the world goes off-syllabus; real understanding is what fixes things.”</div>
+          </div>
+          <p style="margin-bottom:4px"><b>Your engraved choices shaping the continent:</b></p>
+          <ul style="margin:0 0 0 18px;font-size:12.5px">${picks}</ul>`,
+        btn: 'Close plaque'
+      });
+    }
+  }
+
+  /* ==================== CHAPTER 11 FINALE: CRUMBMAW AWAKENED CONVERGENCE ==================== */
+  function openCrumbmawFinale(panelEl, onUpdate) {
+    if (!panelEl) return;
+    panelEl.hidden = false;
+    const phases = [
+      { id: 'magmaw', sci: 'p', name: 'Phase 1 · Magmaw (Physics · Geothermal Heat)', col: '#ea580c', icon: () => (typeof ADV !== 'undefined' && ADV.icon) ? ADV.icon('magmaw') : '', desc: 'Calibrate Magmaw\'s deep convection currents so excess geothermal energy flows smoothly up into the continent loop (2 Physics Qs)!' },
+      { id: 'sporomaw', sci: 'b', name: 'Phase 2 · Sporomaw (Biology · Mycelial Nutrient Cycling)', col: '#16a34a', icon: () => (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('boss', 'boss_mito')[0] || {}).src) || '', desc: 'Soothe Sporomaw\'s continent-wide root network beneath the Dormant Seed Vault so nutrients cycle evenly instead of flooding the woods (2 Biology Qs)!' },
+      { id: 'crumbmaw', sci: 'c', name: 'Phase 3 · Crumbmaw Awakened (Chemistry · Calorimetry)', col: '#7c3aed', icon: () => (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('boss', 'crumbmaw_combined')[0] || {}).src) || '', desc: 'Re-link Crumbmaw\'s exothermic hearth with Archimedes Cake\'s Revision Sponge Pact — closing the billion-year Pre-Spec Trio homeostatic loop (2 Chemistry Qs)!' }
+    ];
+    const seenIds = new Set();
+    let pIdx = 0, qStep = 0, done = false, winNote = '';
+    let curQ = pickQs(phases[0].sci, 1, seenIds)[0];
+    if (curQ.raw && curQ.raw.id) seenIds.add(curQ.raw.id);
+
+    function draw() {
+      const ph = phases[Math.min(pIdx, 2)];
+      const spr = ph.icon();
+      panelEl.innerHTML = `<div style="background:#18181b;color:#fff;border-bottom:3px solid #facc15;padding:12px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <b style="color:#facc15;font-size:16px">🐉 WORLD BOSS CONVERGENCE · Crumbmaw Awakened (Pre-Spec Trio Loop)</b>
+          <button type="button" id="cfClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #facc15;background:#111;color:#fff;cursor:pointer">✕ Retreat</button>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;font:800 11px Barlow;text-transform:uppercase">
+          ${phases.map((x, i) => `<span style="padding:3px 8px;border:1.5px solid #fff;background:${done || i < pIdx ? '#16a34a' : i === pIdx ? x.col : '#27272a'};color:#fff">${done || i < pIdx ? '✓ ' : ''}${x.id.toUpperCase()} (${x.sci === 'p' ? 'Phys' : x.sci === 'b' ? 'Bio' : 'Chem'})</span>`).join('')}
+        </div>
+        ${done
+          ? `<div style="padding:10px 12px;background:#14532d;border:2px solid #22c55e;font-size:14px"><b>🌟 HOMEOSTATIC LOOP RESTORED!</b> ${winNote}</div>`
+          : `<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;background:#27272a;padding:8px 10px;border-left:4px solid ${ph.col}">
+              ${spr ? `<img src="${spr}" width="54" height="54" style="image-rendering:pixelated;flex:none" alt="">` : ''}
+              <div style="font-size:13px"><b>${ph.name} (${qStep + 1}/2)</b><div style="color:#d4d4d8;margin-top:2px">${ph.desc}</div></div>
+            </div>
+            ${curQ.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${curQ.fig}</div>` : ''}
+            <div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${curQ.q}</div>
+            <div style="display:grid;gap:6px">${curQ.opts.map((o, i) => `<button type="button" data-cfa="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #52525b;background:#27272a;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+            <div id="cfFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
+      </div>`;
+      const cl = panelEl.querySelector('#cfClose');
+      if (cl) cl.onclick = () => { panelEl.hidden = true; };
+      panelEl.querySelectorAll('[data-cfa]').forEach(btn => btn.onclick = () => {
+        const picked = curQ.opts[+btn.dataset.cfa];
+        recordSpecQ(curQ, !!(picked && picked.ok));
+        if (picked && picked.ok) {
+          qStep++;
+          if (qStep >= 2) { pIdx++; qStep = 0; }
+          if (pIdx >= phases.length) {
+            done = true;
+            const curS = load();
+            curS.questsDone = curS.questsDone || [];
+            if (!curS.questsDone.includes('crumbmaw_awakened')) { curS.questsDone.push('crumbmaw_awakened'); save(curS); }
+            if (typeof BL_SYS !== 'undefined') {
+              const aw = BL_SYS.award({ coins: 250, sci: 'chem', rep: 50, onceKey: 'crumbmaw_awakened', permanent: true });
+              if (aw.ok) {
+                ['bio', 'phys', 'rote'].forEach(g => BL_SYS.award({ coins: 0, sci: g, rep: 50 }));
+                winNote = `+${aw.coins} coins &amp; +50 Rep across ALL 4 Guilds! You are permanently honoured as Founder of <b>The Second Lab</b>!`;
+              } else {
+                winNote = 'You re-linked the Pre-Spec Trio once again! All four Guilds salute The Second Lab.';
+              }
+            }
+            draw();
+            const cSpr = phases[2].icon(), mSpr = phases[0].icon(), sSpr = phases[1].icon();
+            if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+              ADV.storyPopup({
+                kicker: 'Chapter 11 Grand Finale · The Pre-Spec Trio Re-Linked',
+                title: 'Crumbmaw Awakened — The Second Lab',
+                theme: 'empathy',
+                pics: [mSpr && { src: mSpr, w: 80, alt: 'Magmaw' }, cSpr && { src: cSpr, w: 96, alt: 'Crumbmaw' }, sSpr && { src: sSpr, w: 80, alt: 'Sporomaw' }].filter(Boolean),
+                badge: '🌟 +250c · +50 REP ALL 4 GUILDS · FOUNDER OF THE SECOND LAB',
+                body: `<p>A warm, steady hum resonates beneath all 2,280 hexes of Breadventure Land. <b>Magmaw's</b> geothermal heat steadies, <b>Sporomaw's</b> emerald roots settle peacefully beneath the Dormant Seed Vault, and <b>Crumbmaw</b> curls beside the Cakelab hearth with a satisfied puff of cinnamon steam.</p>
+                  <p>In the centre of the continent, Professor Cake, Granny Mycelia, Baron Von Beaker, Sir Isaac Pip, Lord Rote, and Prefect Vance unveil the glowing bronze plaque: <b>THE SECOND LAB</b> — proving that real understanding across every science heals what rote memorisation alone broke 1,000 years ago.</p>`,
+                btn: 'Celebrate in The Second Lab →'
+              });
+            }
+            if (onUpdate) onUpdate();
+            return;
+          }
+          curQ = pickQs(phases[pIdx].sci, 1, seenIds)[0];
+          if (curQ.raw && curQ.raw.id) seenIds.add(curQ.raw.id);
+          draw();
+        } else {
+          panelEl.querySelectorAll('[data-cfa]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+          const fb = panelEl.querySelector('#cfFb');
+          if (fb) {
+            fb.innerHTML = `The loop wobbled! ${curQ.x ? '<span style="color:#e5e5e5">' + curQ.x + '</span> ' : ''}<button type="button" id="cfRetry" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #facc15;background:#facc15;color:#111;cursor:pointer">Try fresh question →</button>`;
+            const rt = panelEl.querySelector('#cfRetry');
+            if (rt) rt.onclick = () => {
+              curQ = pickQs(phases[pIdx].sci, 1, seenIds)[0];
+              if (curQ.raw && curQ.raw.id) seenIds.add(curQ.raw.id);
+              draw();
+            };
+          }
+        }
+      });
+    }
+    draw();
+  }
+
+  return { CHAINS, ALL_14_NOTES, NOTE_BIOMES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, CITY_GATES, load, save, isSecondLab, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard, openCityGate, openVanceAmbush, openCakeConfrontation, openGogglesWalkout, openHarkChallenge, openNotePopup, openEquilibriumSanctuary, openSecondLabPlaque, openCrumbmawFinale };
 })();

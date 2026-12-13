@@ -476,38 +476,53 @@ function resolve(w0, pubs, st0, today) {
   ids.forEach(u => { lines[u] = []; S[u].dens = S[u].dens || {}; S[u].brews = S[u].brews || {};
     S[u].beat = Object.assign({}, beatOf(S[u])); S[u].chapter = chapterOf(S[u], today); chBefore[u] = S[u].chapter; });
   /* the camps: by boss, each player with the number of attacks they queued (only bosses still alive in THEIR world) */
-  const camps = {};
+  const camps = {}, helpers = new Set();
   ids.forEach(u => { const c = S[u].camp, P = c && PLACES[c.k];
     if (c && c.day === w0.day && S[u].at === c.k && P && P.type === 'boss' && (P.ch || 1) <= S[u].chapter && !hasBeat(S[u], c.k, today) && c.n > 0) { const ck = P_(u).admin ? c.k + '|admin|' + u : c.k; (camps[ck] = camps[ck] || []).push([u, c.n]); } });
+  /* veterans helping friends: if at least one classmate still needs a boss tonight, a veteran who already beat it
+     and camped alongside them joins to lend 50% support damage + rally/guard aura for +15 helper coins (never steals credit!) */
+  ids.forEach(u => { const c = S[u].camp, P = c && PLACES[c.k];
+    if (!P_(u).admin && c && c.day === w0.day && S[u].at === c.k && P && P.type === 'boss' && hasBeat(S[u], c.k, today) && c.n > 0 && camps[c.k] && camps[c.k].length) {
+      helpers.add(u); camps[c.k].push([u, c.n]);
+    } });
   Object.entries(camps).forEach(([ck, team]) => {
     /* an admin testing fights a private copy of the boss (fresh each night) that never touches the students' shared fight */
     const k = ck.split('|')[0], priv = ck !== k, B = priv ? { [k]: BOSS_MAX[k] } : w.boss;
     const P = PLACES[k], ST = BOSS_STORY[k] || {}, hk = priv ? {} : (w.hit[k] = w.hit[k] || {}), start = B[k];
     const rounds = Math.max(...team.map(([, n]) => n)), dealt = {};
-    team.forEach(([u]) => { if (!(S[u].bFought || {})[k] && ST.meet) say(u, `<p class="new">${ST.meet}</p>`); hk[u] = true; S[u].bFought = Object.assign({}, S[u].bFought, { [k]: true }); dealt[u] = 0; fought[u] = P.name; });
+    team.forEach(([u]) => { const isH = helpers.has(u); if (!isH && !(S[u].bFought || {})[k] && ST.meet) say(u, `<p class="new">${ST.meet}</p>`); if (!isH) { hk[u] = true; S[u].bFought = Object.assign({}, S[u].bFought, { [k]: true }); } dealt[u] = 0; fought[u] = P.name; });
     for (let i = 0; i < rounds && B[k] > 0; i++) {
       const now = team.filter(([u, n]) => n > i && !out[u]).map(([u]) => u); if (!now.length) break;
       const bonus = Math.min(4, now.length - 1) * RALLY * (EV === 'rally' ? 2 : 1), mult = (1 + bonus) * (EV === 'rage' ? 1.25 : 1);
       const others = (u, f) => now.filter(x => x !== u).reduce((a, x) => a + (FX_(x)[f] || 0), 0);   // what the others in this round give you
-      now.forEach(u => { const d = Math.round(strOf(u, P.science) * (0.6 + rnd() * 0.8) * mult * (1 + (Math.min(60, FX_(u).boss || 0) + others(u, 'rally')) / 100)); dealt[u] += d; B[k] = Math.max(0, B[k] - d); });
-      if (B[k] > 0) now.forEach(u => { const h = ouch(u, Math.round(P.power * (0.5 + rnd()) * (EV === 'rage' ? 1.5 : 1)), others(u, 'guard')); hurt(u, h); dealt['hit_' + u] = (dealt['hit_' + u] || 0) + h;
+      now.forEach(u => { const hScale = helpers.has(u) ? 0.5 : 1; const d = Math.max(1, Math.round(strOf(u, P.science) * (0.6 + rnd() * 0.8) * mult * hScale * (1 + (Math.min(60, FX_(u).boss || 0) + others(u, 'rally')) / 100))); dealt[u] += d; B[k] = Math.max(0, B[k] - d); });
+      if (B[k] > 0) now.forEach(u => { const rawH = ouch(u, Math.round(P.power * (0.5 + rnd()) * (EV === 'rage' ? 1.5 : 1)), others(u, 'guard')); const h = helpers.has(u) ? Math.max(1, Math.ceil(rawH / 2)) : rawH; hurt(u, h); dealt['hit_' + u] = (dealt['hit_' + u] || 0) + h;
         if (S[u].health === 0) { out[u] = true; S[u].at = HOME; S[u].health = Math.max(1, Math.round((P_(u).hp || 15) / 4)); } });
     }
     const total = start - B[k], ST2 = BOSS_STORY[k] || {};
     team.forEach(([u, n]) => {
       const mates = team.filter(([x]) => x !== u).map(([x]) => nameOf(x));
-      say(u, `<p class="good">At midnight ${mates.length ? `you and ${list(mates)} attack ${P.name} together` : `you attack ${P.name}`}: ${total} damage in all${mates.length ? ` (you did ${dealt[u]})` : ''}.${mates.length ? ` Rally bonus for fighting side by side.` : ''}</p>`);
+      if (helpers.has(u)) {
+        give(u, 15);
+        say(u, `<p class="good">🤝 Veteran helper! At midnight you backed up ${list(mates)} against ${P.name}: ${dealt[u]} support damage + rally aura (+15 helper coins!).</p>`);
+      } else {
+        say(u, `<p class="good">At midnight ${mates.length ? `you and ${list(mates)} attack ${P.name} together` : `you attack ${P.name}`}: ${total} damage in all${mates.length ? ` (you did ${dealt[u]})` : ''}.${mates.length ? ` Rally bonus for fighting side by side.` : ''}</p>`);
+      }
       if (dealt['hit_' + u]) say(u, `<p class="bad">${P.name} hits back: −${dealt['hit_' + u]} Health.</p>`);
       if (out[u]) say(u, `<p class="bad">You are knocked out and wake up in the Cakelab on ${S[u].health} Health. Missions (+${HEAL.mission} per right answer) and flashcards (+${HEAL.card} per card) heal you.</p>`);
-      else if (B[k] > 0) say(u, B[k] <= P.max / 3 && start > P.max / 3 && ST2.low ? `<p class="new">${ST2.low}</p>` : ST2.taunt ? `<p>${P.name}: <i>${ST2.taunt[Math.floor(rnd() * ST2.taunt.length)]}</i></p>` : '');
+      else if (B[k] > 0 && !helpers.has(u)) say(u, B[k] <= P.max / 3 && start > P.max / 3 && ST2.low ? `<p class="new">${ST2.low}</p>` : ST2.taunt ? `<p>${P.name}: <i>${ST2.taunt[Math.floor(rnd() * ST2.taunt.length)]}</i></p>` : '');
     });
     if (B[k] === 0) {
-      /* only the players still standing on the square when it falls get the kill (knocked-out players were sent home) */
-      const coins = P.coins || ((P.ch || 1) > 1 ? 50 : 40), there = team.map(([u]) => u).filter(u => !out[u]), missed = team.map(([u]) => u).filter(u => out[u]);
+      /* only the players who still needed the boss and stayed standing when it fell get the kill (knocked-out players were sent home) */
+      const coins = P.coins || ((P.ch || 1) > 1 ? 50 : 40);
+      const needers = team.map(([u]) => u).filter(u => !helpers.has(u));
+      const there = needers.filter(u => !out[u]), missed = needers.filter(u => out[u]);
+      const helpersThere = team.map(([u]) => u).filter(u => helpers.has(u) && !out[u]);
       there.forEach(u => { S[u].beat[k] = tNum; S[u].bBeat = Object.assign({}, S[u].bBeat, { [k]: true }); give(u, coins, P.item); if (P.brew) { S[u].brews[P.brew] = (S[u].brews[P.brew] || 0) + 1; }
         if (ST2.fall) say(u, `<p class="new">${ST2.fall}</p>`);
         say(u, `<p class="lt">★ ${P.name} is defeated! You were standing there when it fell, so it's yours: ${P.loot.join(', ')}.${P.respawn ? ` It will be back in your world in ${P.respawn} days.` : ' In your world it stays down for good.'}</p>`);
         if (CH1.includes(k)) say(u, `<p class="new">You now have <b>${keysFor(S[u], today)}/3</b> key pieces.</p>`); });
+      helpersThere.forEach(u => say(u, `<p class="lt">★ ${P.name} fell with your veteran backup! Your classmates claim the victory.</p>`));
       missed.forEach(u => say(u, `<p class="bad">${P.name} fell after you were knocked out. Only the players still standing there get the kill, so in your world it is back at full health tomorrow.</p>`));
       if (!priv) { w.boss[k] = BOSS_MAX[k]; w.hit[k] = {}; }   // back at full health for everyone who didn't get the kill
       if (!priv) (w.log = w.log || []).push(`${P.name} fell for ${there.length} player${there.length === 1 ? '' : 's'}.`);

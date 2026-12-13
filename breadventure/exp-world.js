@@ -986,12 +986,14 @@ const BL_EXP = (() => {
     });
 
     // Classic Breadventure Land cartographic region typography in verified negative space!
+    const secondLab = (typeof BL_END !== 'undefined' && BL_END.isSecondLab) ? BL_END.isSecondLab(st) : false;
     ZONES.forEach(z => {
       const lc = z.lc != null ? z.lc : z.c, lr = z.lr != null ? z.lr : z.r;
       if (fogOn && !isVis(z.c, z.r) && !isVis(Math.round(lc), Math.round(lr))) return;
       const [x, y] = hPos(lc, lr);
-      const disp = (z.mapLabel || z.name.split(' (')[0]).toUpperCase();
-      labels += `<text data-zone="${z.id}" style="cursor:pointer;font:900 13.5px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:2px;fill:#ffffff;stroke:#1f2937;stroke-opacity:.82;stroke-width:3.4px;paint-order:stroke;opacity:.94" x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle">${escSvg(disp)}</text>`;
+      const isSL = z.id === 'labcity' && secondLab;
+      const disp = isSL ? '✦ THE SECOND LAB ✦' : (z.mapLabel || z.name.split(' (')[0]).toUpperCase();
+      labels += `<text data-zone="${z.id}" style="cursor:pointer;font:900 ${isSL ? 15 : 13.5}px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:2px;fill:${isSL ? '#fde047' : '#ffffff'};stroke:#1f2937;stroke-opacity:.86;stroke-width:3.6px;paint-order:stroke;opacity:.96" x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle">${escSvg(disp)}</text>`;
     });
 
     return (defs ? `<defs>${defs}</defs>` : '') + sea + water + rims + land + ridges + coast + roads + bridges + decor + liveThings + scaleOverlay + reachLayer + markers + atmo + labels;
@@ -1135,6 +1137,14 @@ const BL_EXP = (() => {
       const nextKey = c + ',' + r;
       nextSt.at = nextKey;
       if (!nextSt.visited.includes(nextKey)) nextSt.visited.push(nextKey);
+      let newNoteNum = 0;
+      if (typeof BL_END !== 'undefined' && Array.isArray(BL_END.NOTE_BIOMES)) {
+        const nbIdx = BL_END.NOTE_BIOMES.indexOf(b);
+        if (nbIdx >= 0) {
+          nextSt.notesFound = nextSt.notesFound || [];
+          if (!nextSt.notesFound.includes(nbIdx + 1)) { nextSt.notesFound.push(nbIdx + 1); newNoteNum = nbIdx + 1; }
+        }
+      }
       BL_SYS.save(nextSt);
       const stepNote = adminFree ? ' · 🧙 Admin free moves' : freeChair ? ' · 🪑 Swivel Chair free spin!' : isBogSlow ? ' · 🫧 Bog slow (−2 moves; Wheelie Bin ignores!)' : '';
       const subName = subPlaceAt(c, r);
@@ -1143,6 +1153,7 @@ const BL_EXP = (() => {
       draw();
       const hit = POIS.find(p => p.c === c && p.r === r);
       if (hit) triggerPoi(hit);
+      else if (newNoteNum && typeof BL_END !== 'undefined' && BL_END.openNotePopup) BL_END.openNotePopup(newNoteNum, true);
     }
 
     function expPopup(cfg) {
@@ -1198,7 +1209,11 @@ const BL_EXP = (() => {
           msg = `Already refreshed at the Equilibrium waterfall today — enjoy the Control Variables' tranquil sanctuary and the Unbroken Beaker monument!`;
           info.innerHTML = `<b>🌿 Equilibrium Valley Spring:</b> ${msg}`;
         }
-        expPopup({ kicker: 'Sanctuary of the Control Variables', title: 'The Equilibrium Valley Spring', theme: 'empathy', pics: (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.mini) ? [{ src: window.BV_STUDIO.mini('sc_fountain'), w: 84, alt: 'Equilibrium Spring' }] : [], badge: res.ok ? '✨ +2 BONUS MOVES RESTORED!' : '🌿 ALREADY REFRESHED TODAY', body: `<p>${msg}</p><p>The monastic Control Variables still guard the only intact copy of the <b>Unified Textbook</b> (missing its final chapter, torn out by Inspector Rote in Year 0).</p>`, btn: 'Back to the continent →' });
+        if (typeof BL_END !== 'undefined' && BL_END.openEquilibriumSanctuary) {
+          BL_END.openEquilibriumSanctuary(msg, res.ok);
+        } else {
+          expPopup({ kicker: 'Sanctuary of the Control Variables', title: 'The Equilibrium Valley Spring', theme: 'empathy', pics: (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.mini) ? [{ src: window.BV_STUDIO.mini('sc_fountain'), w: 84, alt: 'Equilibrium Spring' }] : [], badge: res.ok ? '✨ +2 BONUS MOVES RESTORED!' : '🌿 ALREADY REFRESHED TODAY', body: `<p>${msg}</p><p>The monastic Control Variables still guard the only intact copy of the <b>Unified Textbook</b> (missing its final chapter, torn out by Inspector Rote in Year 0).</p>`, btn: 'Back to the continent →' });
+        }
         return;
       }
       if (!hubPanel) return;

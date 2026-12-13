@@ -510,12 +510,16 @@ const BL_SYS = (() => {
     const cakeDone = (s.questsDone || []).includes('cake_partner');
     const vanceDone = (s.questsDone || []).includes('vance_ally');
     const gogDone = (s.questsDone || []).includes('goggles_walkout');
+    const secondLab = (typeof BL_END !== 'undefined' && BL_END.isSecondLab) ? BL_END.isSecondLab(s) : false;
+    const awakened = (s.questsDone || []).includes('crumbmaw_awakened');
     const cg = s.cityGates || {};
     const cgOpen = ['west', 'north', 'east', 'south'].filter(k => cg[k]).length;
-    const storyStrip = `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 9px;margin-bottom:8px;background:#fffbeb;border:1.5px solid #ca8a04;font-size:12px">
+    const storyStrip = `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 9px;margin-bottom:8px;background:${secondLab ? '#dcfce7' : '#fffbeb'};border:1.5px solid ${secondLab ? '#16a34a' : '#ca8a04'};font-size:12px">
+      ${secondLab ? `<button type="button" id="hubPlaqueBtn" style="padding:3px 8px;font:900 12px Barlow;border:1.5px solid #111;background:#fde047;color:#111;cursor:pointer">🏛️ THE SECOND LAB Plaque</button>` : ''}
+      ${(secondLab || isDev) ? `<button type="button" id="hubFinaleBtn" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:${awakened ? '#16a34a' : '#7c3aed'};color:#fff;cursor:pointer">${awakened ? '🐉 Crumbmaw Awakened ✓' : '🐉 Crumbmaw Finale →'}</button>` : ''}
       <button type="button" id="hubCakeBtn" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:${cakeDone ? '#dcfce7' : '#facc15'};color:#111;cursor:pointer">${cakeDone ? '🤝 Professor Cake (Partner ✓)' : '🥽 Confront Professor Cake (Missing Goggle!)'}</button>
       <button type="button" id="hubGogBtn" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:${gogDone ? '#dcfce7' : '#fed7aa'};color:#111;cursor:pointer">${gogDone ? '🥽 Goggles Union ✓' : '🪧 Goggles Union Walkout!'}</button>
-      <span style="font-weight:700;color:#713f12">🚪 Lab City Gates: <b>${cgOpen}/4</b> open</span>
+      <span style="font-weight:700;color:#713f12">🚪 ${secondLab ? 'Second Lab' : 'Lab City'} Gates: <b>${cgOpen}/4</b> open</span>
       <span style="font-weight:700;color:${vanceDone ? '#15803d' : '#9f1239'}">✒️ Prefect Vance: <b>${vanceDone ? 'Reluctant Ally ✓' : 'Patrolling Clockfields (35,15)'}</b></span>
     </div>`;
     panelEl.innerHTML = `
@@ -538,6 +542,14 @@ const BL_SYS = (() => {
     panelEl.querySelectorAll('[data-htab]').forEach(b => b.onclick = () => renderHub(panelEl, b.dataset.htab, onStateChange, onJumpZone));
     const hcBtn = panelEl.querySelector('#hubCloseBtn');
     if (hcBtn) hcBtn.onclick = () => { panelEl.hidden = true; };
+    const plqBtn = panelEl.querySelector('#hubPlaqueBtn');
+    if (plqBtn && typeof BL_END !== 'undefined' && BL_END.openSecondLabPlaque) {
+      plqBtn.onclick = () => BL_END.openSecondLabPlaque();
+    }
+    const finBtn = panelEl.querySelector('#hubFinaleBtn');
+    if (finBtn && typeof BL_END !== 'undefined' && BL_END.openCrumbmawFinale) {
+      finBtn.onclick = () => BL_END.openCrumbmawFinale(panelEl, () => { if (onStateChange) onStateChange(); });
+    }
     const cakeBtn = panelEl.querySelector('#hubCakeBtn');
     if (cakeBtn && typeof BL_END !== 'undefined' && BL_END.openCakeConfrontation) {
       cakeBtn.onclick = () => BL_END.openCakeConfrontation(() => { renderHub(panelEl, tab, onStateChange, onJumpZone); if (onStateChange) onStateChange(); });

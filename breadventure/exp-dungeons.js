@@ -378,7 +378,10 @@ const BL_DUN = (() => {
           const st = BL_SYS.load();
           let dirty = false;
           if (!st.questsDone.includes(d.unlockQuest)) { st.questsDone.push(d.unlockQuest); dirty = true; }
-          if (chosen.note && !(st.notesFound || []).includes(chosen.note)) { st.notesFound = (st.notesFound || []).concat(chosen.note); dirty = true; }
+          if (chosen.note && !(st.notesFound || []).includes(chosen.note)) {
+            st.notesFound = (st.notesFound || []).concat(chosen.note); dirty = true;
+            if (typeof BL_END !== 'undefined' && BL_END.openNotePopup) setTimeout(() => BL_END.openNotePopup(chosen.note, true), 60);
+          }
           if (dirty) BL_SYS.save(st);
           const sciKey = d.repGuild || (d.sci === 'b' ? 'bio' : d.sci === 'c' ? 'chem' : 'phys');
           const totalCoins = (d.coins || 60) + (chosen.bonusCoins || 0);
@@ -488,6 +491,7 @@ const BL_DUN = (() => {
               const n = missing[0];
               s.notesFound.push(n); BL_SYS.save(s);
               eff = `Uncovered First-Lab Sticky Note #${n} in your Chains & 14 Notes archive!`;
+              if (typeof BL_END !== 'undefined' && BL_END.openNotePopup) setTimeout(() => BL_END.openNotePopup(n, true), 60);
             } else {
               BL_SYS.award({ sci: 'phys', rep: 15 });
               eff = 'All 14 Sticky Notes already found — gained +15 Rep!';
