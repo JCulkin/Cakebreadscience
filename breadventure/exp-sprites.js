@@ -1191,6 +1191,12 @@ window.BV_STUDIO = (() => {
     if (p.cakelab && typeof ADV !== 'undefined' && ADV.ICONS && ADV.ICONS.home && ADV.icon) return { src: ADV.icon('home'), sz: 40 };
     if (p.dun && DUN_MAP[p.dun]) { const a = resolve('world', DUN_MAP[p.dun]); if (a[0]) return { src: a[0].src, sz: 36 }; }
     if (p.odd && ODD_MAP[p.odd]) { const a = resolve('world', ODD_MAP[p.odd]); if (a[0]) return { src: a[0].src, sz: 32 }; }
+    if (p.cityGate) {
+      const gm = { west: 'gate_bramble', north: 'gate_turnstile', east: 'gate_switchback', south: 'gate_mist' };
+      const a = resolve('world', gm[p.cityGate] || 'gate_turnstile'); if (a[0]) return { src: a[0].src, sz: 34 };
+    }
+    if (p.vance) { const a = resolve('npc', 'lord_rote'); if (a[0]) return { src: a[0].src, sz: 40 }; }
+    if (p.cakeLabCity && typeof ADV !== 'undefined' && ADV.icon) return { src: ADV.icon('prof'), sz: 36 };
     if (p.cove) return { src: mini('sc_chest'), sz: 28 };
     return null;
   }

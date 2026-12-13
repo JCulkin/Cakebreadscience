@@ -215,6 +215,12 @@ const BL_EXP = (() => {
   const POIS = [
     { ly: 'place', c: 27, r: 28, ic: '🏠', cakelab: true, name: 'The Cakelab (Live Start)', desc: 'Untouched live Chapter 1 base at (7,4) on Cakeland Island.' },
     { ly: 'place', c: 29, r: 17, ic: '🏛️', hubTab: 'guilds', name: 'Lab City · Mall & 4 Chapter Houses', desc: 'Central hub! Till & Bell\'s Mall, 4 Faction Chapter Houses & 4 bureaucratic gates (West: invasive-weed check · North: Form 42-B in black ink · East: 3 cm too narrow for the guard\'s clipboard · South: pH 6 vs pH 7 pavement quarantine).' },
+    { ly: 'place', c: 28, r: 17, ic: '🥽', cakeLabCity: true, name: 'Professor Cake (Lab City Square)', desc: 'Confront Professor Cake beside Lab City Fountain with his sulphur-stained missing goggle from the Underworld Seal!' },
+    { ly: 'event', c: 35, r: 15, ic: '✒️', vance: true, name: 'Prefect Vance (Clockfields Ambush)', desc: 'Crammer\'s operative Prefect Vance is ambushed by a hybrid off-syllabus Misconception — and their Red-Ink Stylus has jammed!' },
+    { ly: 'gate', c: 22, r: 18, ic: '🌿', cityGate: 'west', name: 'Lab City West Gate (Invasive-Weed Check)', desc: 'Compost Guild checkpoint — pass a quick Biology classification check to open Lab City\'s West Gate!' },
+    { ly: 'gate', c: 27, r: 12, ic: '📋', cityGate: 'north', name: 'Lab City North Gate (Form 42-B)', desc: 'Over-Polite Clerk demanding Form 42-B in black ink (or Prefect Vance\'s Stamped Pass)!' },
+    { ly: 'gate', c: 35, r: 17, ic: '📏', cityGate: 'east', name: 'Lab City East Gate (3 cm Clipboard Jam)', desc: '3 cm too narrow for the Newtonian guard\'s clipboard — pass a Physics check to turn it sideways!' },
+    { ly: 'gate', c: 33, r: 19, ic: '🧪', cityGate: 'south', name: 'Lab City South Gate (pH 6 vs pH 7)', desc: 'Periodic League inspectors arguing over a damp cobblestone — settle the Chemistry pH dispute!' },
     { ly: 'place', c: 28, r: 19, ic: '🕳️', firstlab: true, name: 'Buried First Lab Hatch (Chapter 11)', desc: 'Beneath Lab City Fountain — M.A.R.V.-42, Half-Finished Lab Reports, Unattended Bunsens & the Pre-Spec Trio truth!' },
     { ly: 'place', c: 32, r: 18, ic: '🕊️', hubTab: 'pigeon', name: 'Barnaby\'s Perch & Lost-and-Found', desc: 'Pigeon Post fast-travel hub + daily lucky-dip Lost & Found micro-shop.' },
     { ly: 'place', c: 22, r: 12, ic: '🌿', spring: true, name: 'The Equilibrium Valley', desc: 'Hidden waterfall sanctuary on the Glacial River — glowing footbridges, First-Lab waterwheel & full-heal spring!' },
@@ -821,7 +827,11 @@ const BL_EXP = (() => {
       const animCls = (p.boss || p.den) ? 'exp-idle' : p.cove ? 'exp-bob' : p.odd === 'mendel' ? 'exp-float' : '';
       const animDel = animCls ? `animation-delay:-${(hash(p.c, p.r, 6) * 2.2).toFixed(2)}s;` : '';
       if (sp && sp.src) {
-        markers += `<g style="cursor:pointer" data-poi="${idx}"><title>${escSvg(p.name)} (${p.c},${p.r})</title><ellipse cx="${x.toFixed(1)}" cy="${(y + sp.sz * 0.34).toFixed(1)}" rx="${(sp.sz * 0.34).toFixed(1)}" ry="4.5" fill="#0005"/><image ${animCls ? `class="${animCls}"` : ''} href="${sp.src}" x="${(x - sp.sz / 2).toFixed(1)}" y="${(y - sp.sz / 2 - 4).toFixed(1)}" width="${sp.sz}" height="${sp.sz}" style="${animDel}image-rendering:pixelated"/></g>`;
+        const cgBadge = p.cityGate ? (() => {
+          const open = !!(st && st.cityGates && st.cityGates[p.cityGate]);
+          return `<circle cx="${(x + 12).toFixed(1)}" cy="${(y - 12).toFixed(1)}" r="7.5" fill="${open ? '#16a34a' : '#dc2626'}" stroke="#111" stroke-width="1.3"/><text x="${(x + 12).toFixed(1)}" y="${(y - 8.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">${open ? '✓' : '!'}</text>`;
+        })() : '';
+        markers += `<g style="cursor:pointer" data-poi="${idx}"><title>${escSvg(p.name)} (${p.c},${p.r})</title><ellipse cx="${x.toFixed(1)}" cy="${(y + sp.sz * 0.34).toFixed(1)}" rx="${(sp.sz * 0.34).toFixed(1)}" ry="4.5" fill="#0005"/><image ${animCls ? `class="${animCls}"` : ''} href="${sp.src}" x="${(x - sp.sz / 2).toFixed(1)}" y="${(y - sp.sz / 2 - 4).toFixed(1)}" width="${sp.sz}" height="${sp.sz}" style="${animDel}image-rendering:pixelated"/>${cgBadge}</g>`;
       } else {
         const bg = p.den ? '#0284c7' : p.ly === 'boss' ? '#991b1b' : p.ly === 'event' ? '#facc15' : p.ly === 'gate' ? '#7c3aed' : '#111827';
         markers += `<g style="cursor:pointer" data-poi="${idx}"><title>${escSvg(p.name)} (${p.c},${p.r})</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.ly === 'event' || p.den ? 12 : 14}" fill="${bg}" stroke="#fff" stroke-width="1.8"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="${p.ly === 'event' || p.den ? 12 : 15}">${p.ic}</text></g>`;
@@ -962,6 +972,12 @@ const BL_EXP = (() => {
           : `<b>⛔ Completely Blocked (${b === 'mtn' ? 'Impassable Mountain' : b}):</b> Cannot walk or hop onto this hex — follow a road, bridge, or mountain pass.`;
         return;
       }
+      // Lab City 4 Bureaucratic Gates: stepping onto a closed gate triggers its 1-question check right away (0 moves wasted!)
+      const cgPoi = POIS.find(p => p.c === c && p.r === r && p.cityGate);
+      if (cgPoi && !(st.cityGates && st.cityGates[cgPoi.cityGate]) && typeof BL_END !== 'undefined' && BL_END.openCityGate) {
+        BL_END.openCityGate(cgPoi.cityGate, hubPanel, draw);
+        return;
+      }
       // Enforce BOTH exact-hex AND zone-boundary Pacing Gates (impossible to walk around!)
       let softWarn = '';
       const gate = zoneGateFor(c, r);
@@ -1004,18 +1020,38 @@ const BL_EXP = (() => {
       if (hit) triggerPoi(hit);
     }
 
+    function expPopup(cfg) {
+      if (typeof ADV !== 'undefined' && ADV.storyPopup) ADV.storyPopup(cfg);
+    }
+
     function triggerPoi(p) {
       info.innerHTML = `<b>${p.ic} ${p.name}</b> — ${p.desc} <span style="color:#6b7280">(${p.c},${p.r})</span>`;
+      if (p.cakeLabCity && typeof BL_END !== 'undefined' && BL_END.openCakeConfrontation) {
+        BL_END.openCakeConfrontation(draw);
+        return;
+      }
+      if (p.vance && typeof BL_END !== 'undefined' && BL_END.openVanceAmbush) {
+        BL_END.openVanceAmbush(hubPanel, draw);
+        return;
+      }
+      if (p.cityGate && typeof BL_END !== 'undefined' && BL_END.openCityGate) {
+        BL_END.openCityGate(p.cityGate, hubPanel, draw);
+        return;
+      }
       if (p.cove && typeof BL_SYS !== 'undefined') {
         const res = BL_SYS.award({ coins: 60, sci: p.sci || 'phys', rep: 15, onceKey: 'cove:' + p.cove });
-        info.innerHTML = res.ok
-          ? `<b>📦 ${p.name} Looted!</b> +60 coins &amp; +15 Guild Rep${res.rankedUp || ''}!`
+        const msg = res.ok
+          ? `<b>📦 ${p.name} Looted!</b> +${res.coins || 60} coins &amp; +${res.rep || 15} Guild Rep${res.rankedUp || ''}!`
           : `<b>📦 ${p.name}:</b> Already looted today — come back tomorrow for a fresh tide!`;
+        info.innerHTML = msg;
+        const sp = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.poiSprite) ? window.BV_STUDIO.poiSprite(p) : null;
+        expPopup({ kicker: 'Offshore Treasure Cove', title: p.name, theme: 'clue', pics: sp && sp.src ? [{ src: sp.src, w: 80, alt: p.name }] : [], badge: res.ok ? `🪙 +${res.coins || 60} COINS · +${res.rep || 15} REP` : '⏳ ALREADY LOOTED TODAY', body: `<p>${msg}</p><p>${p.desc}</p>`, btn: 'Back to the continent →' });
         draw();
         return;
       }
       if (p.spring && typeof BL_SYS !== 'undefined') {
         const res = BL_SYS.award({ coins: 0, onceKey: 'valley_spring' });
+        let msg = '';
         if (res.ok) {
           BL_SYS.addMoves(2);
           let manaNote = '';
@@ -1026,11 +1062,14 @@ const BL_EXP = (() => {
             try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
             manaNote = ' &amp; <b>+3 Mana</b> (Bunsen Barista)';
           }
-          info.innerHTML = `<b>🌿 Equilibrium Valley Spring!</b> You drink from the glowing Equilibrium waterfall — <b>+2 Bonus Moves</b>${manaNote} restored!`;
+          msg = `You drink from the bioluminescent Equilibrium waterfall beneath the Control Variables' Unbroken Beaker monument — <b>+2 Bonus Moves</b>${manaNote} restored!`;
+          info.innerHTML = `<b>🌿 Equilibrium Valley Spring!</b> ${msg}`;
           draw();
         } else {
-          info.innerHTML = `<b>🌿 Equilibrium Valley Spring:</b> Already refreshed at the spring today — enjoy the bioluminescent view!`;
+          msg = `Already refreshed at the Equilibrium waterfall today — enjoy the Control Variables' tranquil sanctuary and the Unbroken Beaker monument!`;
+          info.innerHTML = `<b>🌿 Equilibrium Valley Spring:</b> ${msg}`;
         }
+        expPopup({ kicker: 'Sanctuary of the Control Variables', title: 'The Equilibrium Valley Spring', theme: 'empathy', pics: (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.mini) ? [{ src: window.BV_STUDIO.mini('sc_fountain'), w: 84, alt: 'Equilibrium Spring' }] : [], badge: res.ok ? '✨ +2 BONUS MOVES RESTORED!' : '🌿 ALREADY REFRESHED TODAY', body: `<p>${msg}</p><p>The monastic Control Variables still guard the only intact copy of the <b>Unified Textbook</b> (missing its final chapter, torn out by Inspector Rote in Year 0).</p>`, btn: 'Back to the continent →' });
         return;
       }
       if (!hubPanel) return;
@@ -1040,10 +1079,22 @@ const BL_EXP = (() => {
       } else if (p.firstlab && typeof BL_END !== 'undefined') BL_END.openFirstLab(hubPanel, draw);
       else if (p.boss && typeof BL_END !== 'undefined') BL_END.openBoss(p.boss, hubPanel, draw);
       else if (p.den && typeof BL_END !== 'undefined') BL_END.openDen(p.den, hubPanel, draw);
-      else if (typeof BL_DUN !== 'undefined') {
+      else if (typeof BL_DUN !== 'undefined' && (p.dun || p.shop || p.odd)) {
         if (p.dun) BL_DUN.openDungeon(p.dun, hubPanel, () => draw());
         else if (p.shop) BL_DUN.openShop(p.shop, hubPanel, draw);
         else if (p.odd) BL_DUN.openOddity(p.odd, hubPanel, draw);
+      } else {
+        const sp = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.poiSprite) ? window.BV_STUDIO.poiSprite(p) : null;
+        expPopup({
+          kicker: p.guildhall ? 'Faction Guildhall' : p.npcSprite ? 'Mainland NPC' : 'Continent Location',
+          title: p.name,
+          theme: p.guildhall ? 'clue' : 'day',
+          pics: sp && sp.src ? [{ src: sp.src, w: 92, alt: p.name }] : [],
+          body: `<p>${p.desc}</p>`,
+          btn: p.guildhall && typeof BL_SYS !== 'undefined' ? '🏛 Open Guilds Hub →' : 'Back to the map →',
+          onAction: p.guildhall && typeof BL_SYS !== 'undefined' ? () => { hubPanel.hidden = false; BL_SYS.renderHub(hubPanel, 'guilds', draw, jumpZone); } : undefined,
+          secondaryBtn: p.guildhall ? 'Close' : ''
+        });
       }
     }
 
@@ -1069,7 +1120,10 @@ const BL_EXP = (() => {
       svg.querySelectorAll('[data-livek]').forEach(el => el.onclick = () => {
         if (didDrag) return;
         const P = (typeof BL !== 'undefined' && BL.PLACES) ? BL.PLACES[el.dataset.livek] : null;
-        if (P) info.innerHTML = `<b>🏝️ Live Cakeland · ${escSvg(P.name)}</b> (square <code>${el.dataset.livek}</code>) — ${escSvg(P.text)}`;
+        if (!P) return;
+        info.innerHTML = `<b>🏝️ Live Cakeland · ${escSvg(P.name)}</b> (square <code>${el.dataset.livek}</code>) — ${escSvg(P.text)}`;
+        const icUrl = (typeof ADV !== 'undefined' && ADV.icon) ? ADV.icon(P.icon, P.type === 'monster' ? P.col : undefined) : '';
+        expPopup({ kicker: `Live Cakeland Island · Square (${el.dataset.livek})`, title: P.name, theme: 'day', pics: icUrl ? [{ src: icUrl, w: 84, alt: P.name }] : [], body: `<p>${P.text}</p>`, btn: 'Back to the continent →' });
       });
       svg.querySelectorAll('[data-poi]').forEach(el => el.onclick = () => {
         if (didDrag) return;
@@ -1077,6 +1131,8 @@ const BL_EXP = (() => {
         const g = zoneGateFor(p.c, p.r);
         if ((!isDev || fogOn) && g && g.type === 'hard' && typeof BL_SYS !== 'undefined' && !BL_SYS.checkGate(g.id, st).open) {
           info.innerHTML = `<b>🔒 ${p.name} is behind ${g.name}:</b> ${BL_SYS.checkGate(g.id, st).why}`;
+          const gSrc = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.gateSprite) ? window.BV_STUDIO.gateSprite(g.id) : '';
+          expPopup({ kicker: `Blocked by ${g.id}`, title: p.name, theme: 'dusk', pics: gSrc ? [{ src: gSrc, w: 84, alt: g.name }] : [], badge: `🔒 ${g.name.toUpperCase()}`, body: `<p><b>Requirement:</b> ${BL_SYS.checkGate(g.id, st).why}</p><p>${p.desc}</p>`, btn: 'Got it →' });
           return;
         }
         const needStand = !!(p.cove || p.spring);
@@ -1084,7 +1140,11 @@ const BL_EXP = (() => {
         const dHere = hexDist(cur, [p.c, p.r]);
         if ((isDev && !fogOn) || dHere <= maxDist) triggerPoi(p);
         else if (needStand && (dHere === 1 || (dHere === 2 && (st.steeds || []).includes('hopper')))) stepTo(p.c, p.r);
-        else info.innerHTML = `<b>${p.ic} ${p.name}</b> — ${needStand ? 'Step onto this hex' : 'Walk right up next to it (distance ≤ 1)'} to interact!`;
+        else {
+          info.innerHTML = `<b>${p.ic} ${p.name}</b> — ${needStand ? 'Step onto this hex' : 'Walk right up next to it (distance ≤ 1)'} to interact!`;
+          const sp = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.poiSprite) ? window.BV_STUDIO.poiSprite(p) : null;
+          expPopup({ kicker: `Continent POI · (${p.c},${p.r})`, title: p.name, theme: 'day', pics: sp && sp.src ? [{ src: sp.src, w: 84, alt: p.name }] : [], badge: needStand ? '👣 STEP ONTO THIS HEX TO INTERACT' : '👣 WALK ADJACENT (DISTANCE ≤ 1) TO INTERACT', body: `<p>${p.desc}</p>`, btn: 'Close' });
+        }
       });
       svg.querySelectorAll('[data-gate]').forEach(el => el.onclick = () => {
         if (didDrag) return;
@@ -1092,6 +1152,8 @@ const BL_EXP = (() => {
         const gst = (typeof BL_SYS !== 'undefined') ? BL_SYS.checkGate(g.id) : { open: false, why: g.req };
         if ((gst.open || g.type === 'soft') && hexDist(cur, [g.c, g.r]) === 1) { stepTo(g.c, g.r); return; }
         info.innerHTML = `<b>${gst.open ? '🔓 UNLOCKED' : '🔒 LOCKED'}: ${g.name}</b> (${g.type.toUpperCase()} GATE) — <b>Status:</b> ${gst.why} ${g.desc}`;
+        const gSrc = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.gateSprite) ? window.BV_STUDIO.gateSprite(g.id) : '';
+        expPopup({ kicker: `Pacing Gate ${g.id} · ${g.type.toUpperCase()} GATE`, title: g.name, theme: gst.open ? 'clue' : 'dusk', pics: gSrc ? [{ src: gSrc, w: 88, alt: g.name }] : [], badge: gst.open ? '🔓 UNLOCKED — PASSAGE OPEN' : '🔒 LOCKED — REQUIREMENT NEEDED', body: `<p><b>Status:</b> ${gst.why}</p><p>${g.desc}</p>`, btn: 'Back to the map →' });
       });
       svg.querySelectorAll('[data-uw]').forEach(el => el.onclick = () => {
         if (didDrag) return;
@@ -1100,21 +1162,32 @@ const BL_EXP = (() => {
         const unlocked = (u.id === 'UW1' && (curS.questsDone || []).includes('uw1'))
           || (u.id === 'UW2' && ((curS.guilds && curS.guilds.chem >= 2) || (curS.bossesDefeated || []).includes('pentahydrate')))
           || (u.id === 'UW3' && (curS.firstLabStage || 0) >= 2);
-        if (!unlocked) { info.innerHTML = `<b>🔒 Underworld Shortcut Locked (${u.name}):</b> ${u.req}`; return; }
         const a = u.path[0], b = u.path[u.path.length - 1];
         const nearA = hexDist(pos, a) <= 2, nearB = hexDist(pos, b) <= 2;
-        if (!nearA && !nearB && !(isDev && !fogOn)) {
-          info.innerHTML = `<b>🚇 ${u.name} (UNLOCKED!):</b> Stand near either entrance (${a[0]},${a[1]}) or (${b[0]},${b[1]}) and click this tunnel for free 0-move travel!`;
+        if (!unlocked) {
+          info.innerHTML = `<b>🔒 Underworld Shortcut Locked (${u.name}):</b> ${u.req}`;
+          expPopup({ kicker: `Underworld Shortcut · ${u.id}`, title: u.name, theme: 'under', badge: '🔒 TUNNEL SEALED', body: `<p><b>How to unlock:</b> ${u.req}</p><p>Once opened, this tunnel grants free 0-move travel between (${a[0]},${a[1]}) and (${b[0]},${b[1]}).</p>`, btn: 'Back to the map →' });
           return;
         }
-        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
-          info.innerHTML = `<b>🔒 View-only mode:</b> Reconnect to travel through Underworld shortcuts.`;
-          return;
-        }
-        const dest = nearA ? b : a, dk = dest[0] + ',' + dest[1];
-        curS.at = dk; if (!curS.visited.includes(dk)) curS.visited.push(dk);
-        BL_SYS.save(curS); draw(); applyZoom(zoom, dest[0], dest[1]);
-        info.innerHTML = `<b>🚇 Travelled Underworld Shortcut (${u.name}) to (${dest[0]},${dest[1]}) for 0 moves!</b>`;
+        const canTravel = nearA || nearB || (isDev && !fogOn);
+        const doTravel = () => {
+          if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+            info.innerHTML = `<b>🔒 View-only mode:</b> Reconnect to travel through Underworld shortcuts.`;
+            return;
+          }
+          const dest = nearA ? b : a, dk = dest[0] + ',' + dest[1];
+          curS.at = dk; if (!curS.visited.includes(dk)) curS.visited.push(dk);
+          BL_SYS.save(curS); draw(); applyZoom(zoom, dest[0], dest[1]);
+          info.innerHTML = `<b>🚇 Travelled Underworld Shortcut (${u.name}) to (${dest[0]},${dest[1]}) for 0 moves!</b>`;
+        };
+        expPopup({
+          kicker: `Underworld Shortcut · ${u.id}`, title: u.name, theme: 'under',
+          badge: canTravel ? '🚇 UNLOCKED · FREE 0-MOVE FAST TRAVEL' : `🚇 UNLOCKED · STAND NEAR (${a[0]},${a[1]}) OR (${b[0]},${b[1]})`,
+          body: `<p>${canTravel ? `Step into the glowing Underworld passage to travel straight to (${(nearA ? b : a)[0]},${(nearA ? b : a)[1]}) for 0 moves.` : `Stand within 2 hexes of either tunnel entrance (${a[0]},${a[1]}) or (${b[0]},${b[1]}) to travel for 0 moves.`}</p>`,
+          btn: canTravel ? '🚇 Travel Tunnel (0 moves) →' : 'Close',
+          onAction: canTravel ? doTravel : undefined,
+          secondaryBtn: canTravel ? 'Stay here' : ''
+        });
       });
       svg.querySelectorAll('[data-roam]').forEach(el => el.onclick = () => {
         if (didDrag) return;
@@ -1124,21 +1197,30 @@ const BL_EXP = (() => {
           else info.innerHTML = `<b>👣 ROAMING TODAY (${rm.c},${rm.r}): ${rm.npc.name}</b> — ${rm.npc.desc}`;
         } else {
           info.innerHTML = `<b>👣 ROAMING TODAY (${rm.c},${rm.r}): ${rm.npc.name}</b> — Walk right up next to them (distance ≤ 1) for a +35c roaming encounter! ${rm.npc.desc}`;
+          const rsrc = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.roamerSprite) ? window.BV_STUDIO.roamerSprite(rm.npc.id) : '';
+          expPopup({ kicker: `Roaming NPC · Today at (${rm.c},${rm.r})`, title: rm.npc.name, theme: 'clue', speaker: rm.npc.role, portrait: rsrc, badge: '👣 WALK ADJACENT FOR +35c ENCOUNTER', body: `<p>${rm.npc.desc}</p>`, btn: 'Track them down →' });
         }
       });
       svg.querySelectorAll('[data-flavour]').forEach(el => el.onclick = () => {
         if (didDrag) return;
         const f = FLAVOUR_LANDMARKS[+el.dataset.flavour]; if (!f) return;
         info.innerHTML = `<b>🏛️ Landmark · ${escSvg(f.name)}</b> (${f.c},${f.r}) — ${escSvg(f.desc)}`;
+        const arr = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve) ? window.BV_STUDIO.resolve('world', f.key) : [];
+        const src = arr && arr[0] ? arr[0].src : '';
+        expPopup({ kicker: `Scenic Landmark · (${f.c},${f.r})`, title: f.name, theme: 'clue', pics: src ? [{ src, w: 92, alt: f.name }] : [], body: `<p>${f.desc}</p>`, btn: 'Back to the continent →' });
       });
       svg.querySelectorAll('[data-seadet]').forEach(el => el.onclick = () => {
         if (didDrag) return;
         const sd = SEA_DETAILS[+el.dataset.seadet]; if (!sd) return;
         info.innerHTML = `<b>⛵ Revision Sea · ${escSvg(sd.name)}</b> — ${escSvg(sd.desc)}`;
+        const arr = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve) ? window.BV_STUDIO.resolve('world', sd.key) : [];
+        const src = arr && arr[0] ? arr[0].src : '';
+        expPopup({ kicker: 'Revision Sea Sighting', title: sd.name, theme: 'dusk', pics: src ? [{ src, w: 96, alt: sd.name }] : [], body: `<p>${sd.desc}</p>`, btn: 'Back to the continent →' });
       });
       svg.querySelectorAll('[data-zone]').forEach(el => el.onclick = () => {
         const z = ZONES.find(x => x.id === el.dataset.zone); if (!z) return;
         info.innerHTML = `<b>${z.name}</b> (Ring ${z.ring}) — ${z.desc}`;
+        expPopup({ kicker: `Continent Zone · Ring ${z.ring}`, title: z.name, theme: 'day', badge: `📍 CENTRE (${z.c},${z.r})`, body: `<p>${z.desc}</p>`, btn: 'Focus on zone →', onAction: () => applyZoom('1.4', z.c, z.r), secondaryBtn: 'Close' });
       });
     }
 

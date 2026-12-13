@@ -994,5 +994,283 @@ const BL_END = (() => {
     draw();
   }
 
-  return { CHAINS, ALL_14_NOTES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, load, save, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard };
+  /* ==================== LAB CITY 4 BUREAUCRATIC GATES (SAFFRON-CITY STYLE!) ==================== */
+  const CITY_GATES = {
+    west: {
+      id: 'west', dir: 'West Gate', name: 'Lab City West Gate · Invasive-Weed Check', sci: 'b', repGuild: 'bio',
+      guard: 'Compost Gatekeeper Bramble',
+      badge: '🌿 WEST GATE: INVASIVE-WEED CLASSIFICATION CHECK',
+      line: '"Hold it! Nobody leaves west toward Deep Fungal Woods without proving they can tell a Sporomaw spore-weed from a harmless basil seedling!"',
+      cleared: 'Bramble stamps your botany clipboard with mossy green ink and swings the West Gate wide open toward Deep Fungal Woods!'
+    },
+    north: {
+      id: 'north', dir: 'North Gate', name: 'Lab City North Gate · Form 42-B (Black Ink)', sci: 'p', repGuild: 'rote',
+      guard: 'Over-Polite Clerk (Crammer\'s Guild)',
+      badge: '📋 NORTH GATE: FORM 42-B IN BLACK INK REQUIRED',
+      line: '"Terribly sorry to trouble you, candidate — northern passage requires Form 42-B filled strictly in black ink, or an Inspector\'s counter-signature."',
+      cleared: 'The Clerk bows three times, files Form 42-B in triplicate, and unlatches the North Gate toward Equilibrium Valley & The Syllabus!'
+    },
+    east: {
+      id: 'east', dir: 'East Gate', name: 'Lab City East Gate · The 3 cm Clipboard Jam', sci: 'p', repGuild: 'phys',
+      guard: 'Newtonian Gate-Guard Pip-Junior',
+      badge: '📏 EAST GATE: 3 CM TOO NARROW FOR THE GUARD\'S CLIPBOARD!',
+      line: '"First-Lab drones shaved 3 cm off the Standard Metre, so this doorway is 3 cm narrower than my clipboard! Prove you understand measurement & forces so I can turn it sideways!"',
+      cleared: 'With a crisp 90° rotation (zero net embarrassment), the clipboard clears the 3 cm frame and the East Gate opens straight into Clockwork Clockfields!'
+    },
+    south: {
+      id: 'south', dir: 'South Gate', name: 'Lab City South Gate · pH 6 vs. pH 7 Quarantine', sci: 'c', repGuild: 'chem',
+      guard: 'Periodic Inspectors Litmus & Phenol',
+      badge: '🧪 SOUTH GATE: QUARANTINED OVER pH 6 VS. pH 7 PAVEMENT',
+      line: '"Do NOT step on that damp cobble! My colleague insists it\'s neutral pH 7, while my Universal Indicator says faintly acidic pH 6! Settle this Chemistry dispute first!"',
+      cleared: 'Both inspectors nod in relief, peel back the yellow quarantine tape, and wave you south toward Copper Sulphate Shallows!'
+    }
+  };
+
+  function openCityGate(gateId, panelEl, onUpdate) {
+    const g = CITY_GATES[gateId]; if (!g) return;
+    const s0 = load();
+    const isOpen = !!(s0.cityGates && s0.cityGates[gateId]);
+    const hasVancePass = gateId === 'north' && (s0.questsDone || []).includes('vance_ally');
+    if (isOpen && typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: `Lab City Perimeter · ${g.dir} (Open ✓)`,
+        title: g.name,
+        theme: 'clue',
+        badge: '✓ BUREAUCRATIC CHECK CLEARED · FREE PASSAGE',
+        body: `<p><b>${esc(g.guard)}:</b> <i>${esc(g.cleared)}</i></p><p>You have already cleared this gate — stride straight through whenever you like.</p>`,
+        btn: 'Back to the map →'
+      });
+      return;
+    }
+    if (hasVancePass) {
+      s0.cityGates = s0.cityGates || {}; s0.cityGates.north = true; save(s0);
+      let awTxt = '';
+      if (typeof BL_SYS !== 'undefined') {
+        const aw = BL_SYS.award({ coins: 20, sci: 'rote', rep: 10, onceKey: 'citygate:north', permanent: true });
+        if (aw.ok) awTxt = ` (+${aw.coins}c & +${aw.rep} Crammer Rep!)`;
+      }
+      if (onUpdate) onUpdate();
+      if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+        ADV.storyPopup({
+          kicker: 'Lab City North Gate · Vance\'s Stamped Pass',
+          title: 'Form 42-B Waived!',
+          theme: 'clue',
+          badge: '✒️ PREFECT VANCE\'S COUNTER-SIGNATURE ACCEPTED' + awTxt,
+          body: `<p>The Over-Polite Clerk blinks at <b>Prefect Vance's</b> reluctant counter-signature, bows deeply, and swings the North Gate wide open without a single extra form!</p>`,
+          btn: 'Stride through →'
+        });
+      }
+      return;
+    }
+    const startCheck = () => {
+      if (!panelEl) return;
+      panelEl.hidden = false;
+      const seenIds = new Set();
+      let q = pickQs(g.sci, 1)[0], done = false, resMsg = '';
+      if (q.raw && q.raw.id) seenIds.add(q.raw.id);
+      function draw() {
+        panelEl.innerHTML = `<div style="background:#fffbeb;color:#111;border-bottom:2px solid #111;padding:11px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <b>🚪 ${esc(g.name)}</b>
+            <button type="button" id="cgClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
+          </div>
+          <div style="font-size:13px;color:#52525b;margin-bottom:8px"><b>${esc(g.guard)}:</b> <i>${esc(g.line)}</i></div>
+          ${done
+            ? `<div style="padding:9px;background:#dcfce7;border:2px solid #16a34a;font-size:13.5px"><b>🔓 GATE OPENED!</b> ${esc(g.cleared)} ${resMsg}</div>`
+            : `${q.fig ? `<div style="margin-bottom:6px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
+               <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-cga="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+               <div id="cgFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#dc2626"></div>`}
+        </div>`;
+        const cl = panelEl.querySelector('#cgClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
+        panelEl.querySelectorAll('[data-cga]').forEach(btn => btn.onclick = () => {
+          const picked = q.opts[+btn.dataset.cga];
+          recordSpecQ(q, !!(picked && picked.ok));
+          if (picked && picked.ok) {
+            const curS = load(); curS.cityGates = curS.cityGates || {}; curS.cityGates[gateId] = true; save(curS);
+            if (typeof BL_SYS !== 'undefined') {
+              const aw = BL_SYS.award({ coins: 20, sci: g.repGuild, rep: 10, onceKey: 'citygate:' + gateId, permanent: true });
+              resMsg = aw.ok ? `<b>(+${aw.coins}c & +${aw.rep} ${g.repGuild.toUpperCase()} Rep${aw.rankedUp || ''}!)</b>` : '';
+            }
+            done = true; draw(); if (onUpdate) onUpdate();
+          } else {
+            panelEl.querySelectorAll('[data-cga]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+            const fb = panelEl.querySelector('#cgFb');
+            if (fb) {
+              fb.innerHTML = `Not quite! ${q.x ? '<span style="color:#111">' + q.x + '</span> ' : ''}<button type="button" id="cgFresh" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#fde047;color:#111;cursor:pointer">Try fresh question →</button>`;
+              const nf = panelEl.querySelector('#cgFresh');
+              if (nf) nf.onclick = () => { q = pickQs(g.sci, 1, seenIds)[0]; if (q.raw && q.raw.id) seenIds.add(q.raw.id); draw(); };
+            }
+          }
+        });
+      }
+      draw();
+    };
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: `Lab City Bureaucracy · ${g.dir}`,
+        title: g.name,
+        theme: 'clue',
+        badge: g.badge,
+        body: `<p><b>${esc(g.guard)}:</b> <i>${esc(g.line)}</i></p><p>Pass one quick GCSE Science check to clear the bureaucratic jam and unlock this Lab City gate permanently (+20c &amp; +10 Guild Rep).</p>`,
+        btn: '🔬 Answer Gate Check →',
+        onAction: startCheck,
+        secondaryBtn: 'Later'
+      });
+    } else startCheck();
+  }
+
+  /* ==================== PREFECT VANCE MID-MAINLAND AMBUSH & REDEMPTION ARC ==================== */
+  function openVanceAmbush(panelEl, onUpdate) {
+    const s0 = load();
+    const vancePort = comicSrc('npc', 'lord_rote') || comicSrc('adv', 'gate');
+    if ((s0.questsDone || []).includes('vance_ally')) {
+      if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+        ADV.storyPopup({
+          kicker: 'Reluctant Ally · Clockfields Crossroads',
+          title: 'Prefect Vance',
+          theme: 'dusk',
+          speaker: 'Prefect Vance · Jammed Red-Ink Stylus',
+          portrait: vancePort,
+          badge: '🤝 ALLY STATUS · VANCE\'S STAMPED PASS IN YOUR PACK',
+          body: `<p>Vance is still shaking faint sparks out of their jammed Red-Ink Stylus — and quietly studying your first-principles diagram notes.</p>
+            <p><i>“Don't tell Lord Rote I said this… but rote mark schemes couldn't touch that hybrid Misconception. When you finally unlock the Buried First Lab hatch under Lab City Fountain, I'll keep the Inspectorate off your back.”</i></p>`,
+          choices: [
+            { label: '💬 “Why is Lord Rote so terrified of opening the First Lab?”', reply: '<b>Prefect Vance:</b> <i>“His ancestor Inspector Rote lost an apprentice in an exothermic blowout just before Year 0. Rote genuinely believes strict control is the only thing keeping everyone safe.”</i>' },
+            { label: '💬 “Ready to help re-link the Pre-Spec Trio?”', reply: '<b>Prefect Vance:</b> <i>“If it stops the continent shaking — and gets the Clockfields clocks off being 4 minutes early — count me in.”</i>' }
+          ],
+          btn: 'Back to the map →'
+        });
+      }
+      return;
+    }
+    const startAmbushFight = () => {
+      if (!panelEl) return;
+      panelEl.hidden = false;
+      const seenIds = new Set();
+      const qs = [pickQs('b', 1)[0], pickQs('p', 1)[0]];
+      qs.forEach(x => { if (x.raw && x.raw.id) seenIds.add(x.raw.id); });
+      let idx = 0;
+      function draw() {
+        const q = qs[idx];
+        const stageLbl = idx === 0 ? 'Part 1/2 · Biology First Principles (Osmotic half)' : 'Part 2/2 · Physics First Principles (Thermal half)';
+        panelEl.innerHTML = `<div style="background:#1c1917;color:#fff;border-bottom:3px solid #facc15;padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <b style="color:#facc15;font-size:16px">⚡ OFF-SYLLABUS AMBUSH: The Thermal-Osmotic Chimera</b>
+            <button type="button" id="vnClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #facc15;background:#111;color:#fff;cursor:pointer">✕ Retreat</button>
+          </div>
+          <div style="font-size:12.5px;color:#fde68a;margin-bottom:8px">✒️ Vance's Red-Ink Stylus is jammed (<code>ERROR: HYBRID OFF-SYLLABUS</code>) · <b>${stageLbl}</b></div>
+          ${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${q.fig}</div>` : ''}
+          <div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
+          <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-va="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #666;background:#292524;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+          <div id="vnMsg" style="margin-top:6px;font-size:13px;font-weight:700;color:#fca5a5"></div>
+        </div>`;
+        const cl = panelEl.querySelector('#vnClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
+        panelEl.querySelectorAll('[data-va]').forEach(btn => btn.onclick = () => {
+          const picked = q.opts[+btn.dataset.va];
+          recordSpecQ(q, !!(picked && picked.ok));
+          if (picked && picked.ok) {
+            idx++;
+            if (idx >= qs.length) {
+              const curS = load();
+              if (!curS.questsDone.includes('vance_ally')) curS.questsDone.push('vance_ally');
+              curS.cityGates = curS.cityGates || {}; curS.cityGates.north = true;
+              save(curS);
+              let rewardTxt = '+65c & +30 Crammer\'s Rep';
+              if (typeof BL_SYS !== 'undefined') {
+                const aw = BL_SYS.award({ coins: 65, sci: 'rote', rep: 30, onceKey: 'vance_ally', permanent: true });
+                if (aw.ok) rewardTxt = `+${aw.coins}c & +${aw.rep} Crammer's Rep${aw.rankedUp || ''}`;
+              }
+              panelEl.hidden = true;
+              if (onUpdate) onUpdate();
+              if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+                ADV.storyPopup({
+                  kicker: 'Ambush Resolved · Prefect Vance Turns Ally!',
+                  title: 'The Red-Ink Stylus Jams',
+                  theme: 'empathy',
+                  speaker: 'Prefect Vance · Reluctant Ally',
+                  portrait: vancePort,
+                  badge: `🤝 REWARD: ${rewardTxt} + VANCE'S STAMPED PASS (NORTH GATE OPEN!)`,
+                  body: `<p>Your first-principles reasoning calmly unravels the hybrid Chimera, which settles peacefully into warm mist and turgid moss without a single red mark.</p>
+                    <p><b>Prefect Vance</b> stares at their smoking, jammed Red-Ink Stylus in stunned silence — then signs a crisp counter-pass and presses it into your palm.</p>
+                    <p><i>“…Alright. Memorised mark schemes couldn't fix that. Take my pass for Lab City's North Gate. If Professor Cake really knows how to mend the Pre-Spec loop, I won't stand in your way.”</i></p>`,
+                  btn: 'Accept Vance\'s alliance →'
+                });
+              }
+            } else draw();
+          } else {
+            panelEl.querySelectorAll('[data-va]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+            const m = panelEl.querySelector('#vnMsg');
+            if (m) {
+              m.innerHTML = `The Chimera surges! ${q.x ? '<span style="color:#e5e5e5">' + q.x + '</span> ' : ''}<button type="button" id="vnFresh" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #facc15;background:#facc15;color:#111;cursor:pointer">Try fresh question →</button>`;
+              const nf = panelEl.querySelector('#vnFresh');
+              if (nf) nf.onclick = () => {
+                const fresh = pickQs(idx === 0 ? 'b' : 'p', 1, seenIds)[0];
+                if (fresh.raw && fresh.raw.id) seenIds.add(fresh.raw.id);
+                qs[idx] = fresh; draw();
+              };
+            }
+          }
+        });
+      }
+      draw();
+    };
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: 'Mid-Mainland Story Event · Clockfields Crossroads',
+        title: 'Prefect Vance Is Ambushed!',
+        theme: 'dusk',
+        speaker: 'Prefect Vance · Crammer\'s Guild Operative',
+        portrait: vancePort,
+        badge: '⚠️ HYBRID OFF-SYLLABUS MISCONCEPTION · RED-INK STYLUS JAMMED!',
+        body: `<p>Halfway between Equilibrium Valley and Clockwork Clockfields, you find <b>Prefect Vance</b> cornered by a crackling <b>Thermal-Osmotic Chimera</b> — a confused hybrid Misconception combining Biology osmosis and Physics heat transfer!</p>
+          <p>Vance furiously taps their glowing <b>Red-Ink Stylus</b> — <i>“ZERO MARKS! ZERO MARKS!”</i> — but the Stylus sparks and <b>jams solid</b> because the hybrid isn't on the memorised mark scheme!</p>`,
+        btn: '🔬 Save Vance with First-Principles Science →',
+        onAction: startAmbushFight,
+        secondaryBtn: 'Step back'
+      });
+    } else startAmbushFight();
+  }
+
+  /* ==================== PROFESSOR CAKE'S LAB CITY CONFRONTATION ==================== */
+  function openCakeConfrontation(onUpdate) {
+    const s0 = load(), done = (s0.questsDone || []).includes('cake_partner');
+    const cakePort = comicSrc('adv', 'prof');
+    if (typeof ADV === 'undefined' || !ADV.storyPopup) return;
+    const finishPartner = () => {
+      const curS = load();
+      if (!curS.questsDone.includes('cake_partner')) {
+        curS.questsDone.push('cake_partner'); save(curS);
+        if (typeof BL_SYS !== 'undefined') BL_SYS.award({ coins: 40, sci: 'chem', rep: 20, onceKey: 'cake_partner', permanent: true });
+      }
+      if (onUpdate) onUpdate();
+    };
+    ADV.storyPopup(done ? {
+      kicker: 'Chapter 3 · Lab City Square (Equal Partners ✓)',
+      title: 'Professor Cake',
+      theme: 'clue',
+      speaker: 'Professor Cake · Your Equal Partner',
+      portrait: cakePort,
+      badge: '🤝 EQUAL PARTNERS · WORKING TOGETHER ON THE PRE-SPEC LOOP',
+      body: `<p>Professor Cake has finally polished both goggles and spread Archimedes Cake's Year 0 notes across a Lab City café table.</p>
+        <p><i>“No more secrets, partner. Clear Lab City's four bureaucratic gates, earn the Guilds' trust, and let's find out what M.A.R.V.-42 has been guarding beneath the central fountain!”</i></p>`,
+      btn: 'Back to Lab City →'
+    } : {
+      kicker: 'Chapter 3 · Lab City Square',
+      title: 'Confronting Professor Cake',
+      theme: 'clue',
+      speaker: 'Professor Cake · Exhausted Caretaker',
+      portrait: cakePort,
+      badge: '🥽 YOU HOLD UP HIS SULPHUR-STAINED LEFT GOGGLE FROM THE VENT PIPE',
+      body: `<p>Right beside Lab City's sunlit fountain, you hold up the cracked, sulphur-stained left goggle you found wedged in the Underworld Seal. Professor Cake freezes mid-sentence — and all his cheerful professor bluster crumbles at once.</p>
+        <p><i>“…You found it. I didn't want to put a thousand years of First-Lab hubris on my students' shoulders. Every solstice my family carried Revision Sponges alone — and when the Seal started failing, I tried to fix it secretly and cracked it worse.”</i></p>`,
+      choices: [
+        { label: '🤝 “You don\'t have to carry the Pact alone anymore — we\'re equal partners.”', reply: '<b>Professor Cake</b> blinks hard, slips the goggle back onto his forehead, and smiles properly for the first time since Chapter 1. <i>“Equal partners. Then let\'s heal Lab City\'s four gates and the Pre-Spec Trio together!”</i> (+40c & +20 Rep!)', onPick: finishPartner },
+        { label: '🔎 “Tell me the truth about Magmaw, Crumbmaw and Sporomaw.”', reply: '<b>Professor Cake:</b> <i>“Three primordial beings in one homeostatic loop — heat, calorimetry, and nutrient cycling. Rote\'s Lockdown broke the circuit. Real understanding across all three sciences is the only weld that holds.”</i> (+40c & +20 Rep!)', onPick: finishPartner }
+      ],
+      btn: 'Partner up (+40c) →',
+      onAction: finishPartner
+    });
+  }
+
+  return { CHAINS, ALL_14_NOTES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, CITY_GATES, load, save, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard, openCityGate, openVanceAmbush, openCakeConfrontation };
 })();

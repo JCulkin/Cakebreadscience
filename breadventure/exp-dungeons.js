@@ -238,6 +238,62 @@ const BL_DUN = (() => {
     });
   }
 
+  /* ==================== VISUAL 3-NODE DUNGEON ROOM-GRAPH MAPS (ALL 7 MAINLAND DUNGEONS V2) ==================== */
+  const DUN_THEME = {
+    seedvault:  { bg: '#052e16', wall: '#16a34a', acc: '#86efac', exit: 'UW Shortcut 1' },
+    terracotta: { bg: '#29150c', wall: '#c2410c', acc: '#86efac', exit: 'Guard Cell Pass' },
+    overdue:    { bg: '#0c2742', wall: '#0284c7', acc: '#bae6fd', exit: 'Librarian Receipt' },
+    resit:      { bg: '#1e293b', wall: '#64748b', acc: '#facc15', exit: 'Margin Pass' },
+    obsidian:   { bg: '#1e1b2e', wall: '#7c3aed', acc: '#c4b5fd', exit: 'Bypass Gate 8' },
+    faultline:  { bg: '#2e1065', wall: '#a855f7', acc: '#fde047', exit: 'Bypass Gate 6' },
+    pneumatic:  { bg: '#3b1c0a', wall: '#d97706', acc: '#fed7aa', exit: 'SE Tube Shortcut' }
+  };
+  function dungeonSVG(id, stepNow = 0, opts = {}) {
+    const d = DUNGEONS[id]; if (!d) return '';
+    const th = DUN_THEME[id] || { bg: '#18181b', wall: '#52525b', acc: '#facc15', exit: 'Shortcut Vault' };
+    const preview = !!opts.preview, W = 480, H = 132;
+    const pts = [[74, 68], [220, 44], [220, 96], [398, 68]]; // Node 1 -> 2 branching Choice wings -> Node 3 Vault
+    const d0 = !preview && stepNow > 0, d1 = !preview && stepNow > 1, d2 = !preview && stepNow >= 2;
+    const a0 = !preview && stepNow === 0, a1 = !preview && stepNow === 1;
+    const n1Title = '1. Science Trial (2 Qs)';
+    const cTitle = (d.choice && d.choice.title ? d.choice.title.replace(/^Node 2\s*·\s*/i, '') : 'Choice Room');
+    const c0 = d.choice && d.choice.opts[0] ? d.choice.opts[0].lbl.slice(0, 22) + (d.choice.opts[0].lbl.length > 22 ? '…' : '') : 'Option A';
+    const c1 = d.choice && d.choice.opts[1] ? d.choice.opts[1].lbl.slice(0, 22) + (d.choice.opts[1].lbl.length > 22 ? '…' : '') : 'Option B';
+    const hasNote = d.choice && d.choice.opts.some(o => o.note);
+    const lines = [[0, 1], [0, 2], [1, 3], [2, 3]].map(([a, b]) => {
+      const [x1, y1] = pts[a], [x2, y2] = pts[b];
+      const lit = (a === 0 && d0) || (b === 3 && d1);
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#09090b" stroke-width="10" stroke-linecap="round"/>`
+        + `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${lit ? '#22c55e' : th.wall}" stroke-width="4.5" stroke-linecap="round"/>`
+        + `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${lit ? '#bbf7d0' : th.acc}" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+    }).join('');
+    const tag = preview ? `3-NODE LOOP · ${th.exit.toUpperCase()}` : `NODE ${Math.min(3, stepNow + 1)} OF 3 · ${th.exit.toUpperCase()}`;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;width:100%;max-width:520px;height:auto;border:2px solid #111;border-radius:4px;margin:4px 0 8px;background:${th.bg}" role="img" aria-label="3-node dungeon map for ${esc(d.name)}">`
+      + `<rect width="${W}" height="${H}" fill="${th.bg}"/>`
+      + `<rect x="10" y="10" width="460" height="112" rx="6" fill="none" stroke="${th.wall}" stroke-opacity=".35" stroke-width="1.8" stroke-dasharray="7 5"/>`
+      + lines
+      // Node 1: Science Challenge
+      + (a0 ? `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="28" fill="none" stroke="#facc15" stroke-width="2.5" stroke-dasharray="5 3"/>` : '')
+      + `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="22" fill="${d0 ? '#14532d' : a0 ? '#422006' : '#27272a'}" stroke="${d0 ? '#4ade80' : a0 ? '#facc15' : th.acc}" stroke-width="2.8"/>`
+      + `<text x="${pts[0][0]}" y="${pts[0][1] + 5}" text-anchor="middle" font-family="'Barlow Condensed',Arial" font-weight="900" font-size="16" fill="${d0 ? '#86efac' : '#fff'}">${d0 ? '✓' : '🔬'}</text>`
+      + `<text x="${pts[0][0]}" y="${pts[0][1] + 35}" text-anchor="middle" font-family="Barlow,Arial" font-weight="700" font-size="10" fill="#f4f4f5" paint-order="stroke" stroke="#09090b" stroke-width="3">${esc(n1Title)}</text>`
+      // Node 2: Branching Choice Wings
+      + (a1 ? `<rect x="150" y="20" width="142" height="96" rx="10" fill="none" stroke="#facc15" stroke-width="2.2" stroke-dasharray="5 3"/>` : '')
+      + `<rect x="158" y="28" width="126" height="30" rx="6" fill="${d1 ? '#14532d' : a1 ? '#422006' : '#27272a'}" stroke="${d1 ? '#4ade80' : a1 ? '#facc15' : th.acc}" stroke-width="2.2"/>`
+      + `<text x="221" y="47" text-anchor="middle" font-family="Barlow,Arial" font-weight="700" font-size="9.5" fill="#fef9c3">${esc(c0)}</text>`
+      + `<rect x="158" y="80" width="126" height="30" rx="6" fill="${d1 ? '#14532d' : a1 ? '#422006' : '#27272a'}" stroke="${d1 ? '#4ade80' : a1 ? '#facc15' : th.acc}" stroke-width="2.2"/>`
+      + `<text x="221" y="99" text-anchor="middle" font-family="Barlow,Arial" font-weight="700" font-size="9.5" fill="#fef9c3">${esc(c1)}</text>`
+      + `<text x="221" y="72" text-anchor="middle" font-family="'Barlow Condensed',Arial" font-weight="900" font-size="10.5" fill="${th.acc}" paint-order="stroke" stroke="#09090b" stroke-width="3">2. ${esc(cTitle)}${hasNote ? ' 📜' : ''}</text>`
+      // Node 3: Vault & Shortcut
+      + (d2 ? `<circle cx="${pts[3][0]}" cy="${pts[3][1]}" r="30" fill="none" stroke="#4ade80" stroke-width="2.8"/>` : '')
+      + `<rect x="${pts[3][0] - 26}" y="${pts[3][1] - 22}" width="52" height="44" rx="8" fill="${d2 ? '#14532d' : '#312e81'}" stroke="${d2 ? '#4ade80' : th.acc}" stroke-width="2.8"/>`
+      + `<text x="${pts[3][0]}" y="${pts[3][1] + 6}" text-anchor="middle" font-family="'Barlow Condensed',Arial" font-weight="900" font-size="18" fill="${d2 ? '#86efac' : '#fde047'}">${d2 ? '🏆' : '🚪'}</text>`
+      + `<text x="${pts[3][0]}" y="${pts[3][1] + 36}" text-anchor="middle" font-family="Barlow,Arial" font-weight="700" font-size="10" fill="#fde68a" paint-order="stroke" stroke="#09090b" stroke-width="3">3. ${esc(th.exit)}</text>`
+      + `<rect x="12" y="8" width="${Math.min(250, tag.length * 6.5 + 14)}" height="16" rx="3" fill="#09090bcc" stroke="${th.acc}" stroke-width="1"/>`
+      + `<text x="19" y="19.5" font-family="ui-monospace,Consolas,monospace" font-weight="800" font-size="9" fill="${th.acc}">${esc(tag)}</text>`
+      + `</svg>`;
+  }
+
   function openDungeon(id, panelEl, onComplete) {
     const d = DUNGEONS[id]; if (!d || !panelEl) return;
     panelEl.hidden = false;
@@ -280,7 +336,7 @@ const BL_DUN = (() => {
           <b>🚪 Dungeons v2 · ${d.name} (${d.zone})</b>
           <button type="button" id="dunCloseBtn" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Exit</button>
         </div>
-        ${bar}${body}
+        ${dungeonSVG(id, step)}${bar}${body}
       </div>`;
 
       const dcBtn = panelEl.querySelector('#dunCloseBtn');
@@ -525,5 +581,5 @@ const BL_DUN = (() => {
     if (nc) nc.onclick = () => { panelEl.hidden = true; };
   }
 
-  return { DUNGEONS, SHOPS, ODDITIES, STICKY_NOTES, openDungeon, openShop, openOddity, openNotes };
+  return { DUNGEONS, SHOPS, ODDITIES, STICKY_NOTES, dungeonSVG, openDungeon, openShop, openOddity, openNotes };
 })();

@@ -756,8 +756,8 @@ function build() {
 
   /* 3.1 Zones, Gates, Shortcuts & All POIs */
   if (hasExp) {
-    const poiGroup = p => p.boss ? 'Zone Bosses' : p.den ? 'Solo Den Mobs' : p.dun ? 'Dungeons v2 & Pathways' : p.shop ? 'Zone Micro-Shops' : p.odd ? 'Roadside Oddities & Encounters' : p.cove ? 'Secret Treasure Coves' : 'Landmarks, Hubs & Guildhalls';
-    const poiGroups = ['Landmarks, Hubs & Guildhalls', 'Zone Bosses', 'Solo Den Mobs', 'Dungeons v2 & Pathways', 'Zone Micro-Shops', 'Roadside Oddities & Encounters', 'Secret Treasure Coves'];
+    const poiGroup = p => p.boss ? 'Zone Bosses' : p.den ? 'Solo Den Mobs' : p.dun ? 'Dungeons v2 & Pathways' : p.shop ? 'Zone Micro-Shops' : p.cityGate ? 'Lab City Bureaucratic Gates' : (p.odd || p.vance) ? 'Roadside Oddities & Story Encounters' : p.cove ? 'Secret Treasure Coves' : 'Landmarks, Hubs & Guildhalls';
+    const poiGroups = ['Landmarks, Hubs & Guildhalls', 'Lab City Bureaucratic Gates', 'Zone Bosses', 'Solo Den Mobs', 'Dungeons v2 & Pathways', 'Zone Micro-Shops', 'Roadside Oddities & Story Encounters', 'Secret Treasure Coves'];
     const perches = [
       { name: 'Lab City (Main Perch)', req: 'Unlocked on arrival' },
       { name: 'The Equilibrium Valley', req: 'Unlocked on arrival' },
@@ -953,6 +953,7 @@ function build() {
         return `<div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">${poi ? poi.ic + ' ' : '🚪 '}${esc(d.name)}</h3>${poi ? `<code>${poi.c},${poi.r}</code>` : ''}</div>
           <div style="margin:4px 0"><span class="tag" style="color:${SCOL[d.sci]}">${SNAME[d.sci]}</span><span class="tag">${esc(d.zone)}</span><span class="tag" style="color:#16a34a">${esc(d.reward)}</span></div>
+          ${BL_DUN.dungeonSVG ? BL_DUN.dungeonSVG(d.id, 0, { preview: true }) : ''}
           <div class="choice-box"><b>${esc(d.choice.title)}</b><p style="margin:3px 0">${esc(d.choice.prompt)}</p>
             <ul>${d.choice.opts.map(o => `<li><b>${esc(o.lbl)}</b> → ${esc(o.out)}${o.note ? ` <span class="exp-badge">Sticky Note #${o.note}</span>` : ''}</li>`).join('')}</ul>
           </div>
@@ -963,6 +964,7 @@ function build() {
     <div class="grid" style="--w:400px">${dungeons.map(([k, P]) => `<div class="card" id="pl-${k.replace(',', '-')}"><div class="mon"><img class="px" src="${ic(P.icon)}" alt="" style="background:${layerOf(k) === 'Underworld' ? '#6b6475' : '#b9d77f'}"><div><b>${esc(P.name)}</b>
       ${P.science ? `<span class="tag" style="color:${SCOL[P.science]}">${SNAME[P.science]}</span>` : '<span class="tag">Mixed</span>'}<span class="tag">${layerOf(k)} · ${k}</span><span class="tag" style="color:#7c3aed">🔓 Lv ${ADV.unlockLv(k === BL.MINE ? 'mine' : 'dungeons')}</span>
       <p class="small" style="margin-top:4px">${esc(P.text)}</p></div></div>
+      ${BL.dungeonSVG ? BL.dungeonSVG(k, 0, { preview: true }) : ''}
       <dl class="kv"><dt>Floors</dt><dd>${P.rooms.map((r, i) => `${i + 1}. ${esc(r)}`).join('<br>')}</dd><dt>Sub-topics</dt><dd>${P.subs.map(s => `<span class="tag" style="color:${SCOL[s[0]]}">${s.slice(1)}</span>${esc(subName(s))}`).join('<br>')}</dd></dl></div>`).join('')}</div>
   `);
 

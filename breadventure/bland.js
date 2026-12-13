@@ -208,6 +208,66 @@ const SPELL_INFO = [
 const FLOOR_COINS = [8, 12, 15, 18, 22];
 const BREW_OLD = { 'Fizzy Courage': 'fizz', 'Bottled Aura': 'aura', 'Electrolyte Slushie': 'slushie', 'Decaf Panic': 'calm' };   // dungeon finds before 10 Nov used names
 
+/* ===================== visual dungeon room-graph maps (all 7 Cakeland & Underworld dungeons) ===================== */
+const DUNGEON_THEME = {
+  '2,5':  { bg: '#052e16', wall: '#15803d', path: '#4ade80', acc: '#a3e635', shape: 'dish', endLbl: 'Incubator Vault', pts: [[84, 56], [240, 86], [396, 56]] },
+  '12,6': { bg: '#0f172a', wall: '#4f46e5', path: '#818cf8', acc: '#facc15', shape: 'orbit', endLbl: 'Event Horizon', pts: [[84, 72], [240, 44], [396, 72]] },
+  '5,8':  { bg: '#1e1b2e', wall: '#9333ea', path: '#c084fc', acc: '#bef264', shape: 'hex', endLbl: 'Reagent Vault', pts: [[84, 82], [240, 50], [396, 82]] },
+  '16,7': { bg: '#1c1917', wall: '#b45309', path: '#f59e0b', acc: '#bef264', shape: 'rect', endLbl: 'Reactor Core', pts: [[84, 66], [240, 66], [396, 66]] },
+  '12,4': { bg: '#1c1917', wall: '#78350f', path: '#d97706', acc: '#fde047', shape: 'mine', endLbl: 'Underworld Lift', pts: [[56, 44], [148, 86], [240, 44], [332, 86], [424, 54]] },
+  '9,23': { bg: '#292524', wall: '#78716c', path: '#d6d3d1', acc: '#fde68a', shape: 'strata', endLbl: 'Extinct Wing', pts: [[84, 48], [240, 72], [396, 92]] },
+  '11,17':{ bg: '#1e1b4b', wall: '#0284c7', path: '#38bdf8', acc: '#c4b5fd', shape: 'crystal', endLbl: 'Giant Lattice', pts: [[84, 74], [240, 44], [396, 74]] }
+};
+function dungeonSVG(k, curFloor = 0, opts = {}) {
+  const P = PLACES[k]; if (!P || P.type !== 'dungeon') return '';
+  const th = DUNGEON_THEME[k] || { bg: '#18181b', wall: '#52525b', path: '#a1a1aa', acc: '#facc15', shape: 'rect', endLbl: 'Vault', pts: [[84, 66], [240, 66], [396, 66]] };
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rooms = P.rooms || [], n = rooms.length, preview = !!opts.preview, unlockedEnd = !!opts.unlockedEnd;
+  const W = 480, H = 136;
+  let bgDec = '';
+  if (th.shape === 'dish') bgDec = `<circle cx="84" cy="56" r="40" fill="none" stroke="${th.wall}" stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 4"/><circle cx="240" cy="86" r="42" fill="none" stroke="${th.wall}" stroke-opacity=".35" stroke-width="2"/><circle cx="396" cy="56" r="40" fill="none" stroke="${th.acc}" stroke-opacity=".4" stroke-width="2" stroke-dasharray="4 3"/>`;
+  else if (th.shape === 'orbit') bgDec = `<ellipse cx="240" cy="68" rx="205" ry="44" fill="none" stroke="${th.wall}" stroke-opacity=".38" stroke-width="1.5" stroke-dasharray="5 5"/><ellipse cx="396" cy="72" rx="34" ry="20" fill="none" stroke="${th.acc}" stroke-opacity=".5" stroke-width="1.8"/>`;
+  else if (th.shape === 'mine') bgDec = `<line x1="20" y1="22" x2="460" y2="22" stroke="#44403c" stroke-width="2"/><line x1="20" y1="112" x2="460" y2="112" stroke="#7c2d12" stroke-width="2" stroke-dasharray="6 4"/>`;
+  else if (th.shape === 'strata') bgDec = `<rect y="36" width="480" height="32" fill="#44403c" opacity=".32"/><rect y="68" width="480" height="34" fill="#57534e" opacity=".38"/><rect y="102" width="480" height="34" fill="#292524" opacity=".6"/>`;
+  else if (th.shape === 'crystal') bgDec = `<polygon points="240,10 278,68 240,126 202,68" fill="none" stroke="${th.path}" stroke-opacity=".28" stroke-width="2"/><polygon points="396,24 432,74 396,120 360,74" fill="none" stroke="${th.acc}" stroke-opacity=".35" stroke-width="1.8"/>`;
+  else bgDec = `<rect x="14" y="14" width="452" height="108" rx="6" fill="none" stroke="${th.wall}" stroke-opacity=".4" stroke-width="2" stroke-dasharray="8 5"/>`;
+
+  let corridors = '', nodes = '';
+  for (let i = 0; i < n - 1; i++) {
+    const [x1, y1] = th.pts[i], [x2, y2] = th.pts[i + 1];
+    const done = !preview && i < curFloor;
+    corridors += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#09090b" stroke-width="12" stroke-linecap="round"/>`
+      + `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${done ? '#22c55e' : th.wall}" stroke-width="6" stroke-linecap="round"/>`
+      + `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${done ? '#bbf7d0' : th.path}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${th.shape === 'mine' ? '5 4' : '3 5'}"/>`;
+  }
+  for (let i = 0; i < n; i++) {
+    const [x, y] = th.pts[i], isLast = i === n - 1;
+    const done = !preview && i < curFloor, active = !preview && i === curFloor;
+    const fill = done ? '#14532d' : active ? '#422006' : isLast ? '#312e81' : '#27272a';
+    const stroke = done ? '#4ade80' : active ? '#facc15' : isLast ? th.acc : th.path;
+    const r = n > 3 ? 21 : 24;
+    const shortNm = (rooms[i] || `Floor ${i + 1}`).replace(/^the /i, '').replace(/^(.)/, m => m.toUpperCase());
+    const badge = done ? '✓' : active ? '★' : isLast ? (k === MINE ? '⛏' : '🎁') : String(i + 1);
+    const lblY = y > 76 ? y - r - 6 : y + r + 13;
+    nodes += `<g>`
+      + (active ? `<circle cx="${x}" cy="${y}" r="${r + 6}" fill="none" stroke="#facc15" stroke-width="2.5" stroke-dasharray="5 3" opacity=".9"/>` : '')
+      + (th.shape === 'crystal' || th.shape === 'hex'
+        ? `<polygon points="${x},${y - r} ${x + r * 0.9},${y - r * 0.45} ${x + r * 0.9},${y + r * 0.45} ${x},${y + r} ${x - r * 0.9},${y + r * 0.45} ${x - r * 0.9},${y - r * 0.45}" fill="${fill}" stroke="${stroke}" stroke-width="2.8"/>`
+        : th.shape === 'rect' || th.shape === 'mine'
+          ? `<rect x="${x - r}" y="${y - r + 3}" width="${r * 2}" height="${r * 2 - 6}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2.8"/>`
+          : `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2.8"/>`)
+      + `<text x="${x}" y="${y + 5}" text-anchor="middle" font-family="'Barlow Condensed',Arial,sans-serif" font-weight="900" font-size="${active || done ? 18 : 16}" fill="${done ? '#86efac' : active ? '#fde047' : '#fff'}">${badge}</text>`
+      + `<text x="${x}" y="${lblY}" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-weight="700" font-size="10.5" fill="#f4f4f5" paint-order="stroke" stroke="#09090b" stroke-width="3">${escH(shortNm)}</text>`
+      + `</g>`;
+  }
+  const tag = preview ? `${n} FLOORS · ${P.keep ? 'SAVES DEPTH' : 'DAILY RUN'}` : `FLOOR ${Math.min(n, curFloor + 1)} OF ${n}${unlockedEnd ? ' · LIFT OPEN' : ''}`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;width:100%;max-width:520px;height:auto;border:2px solid #111;border-radius:4px;margin:6px auto 8px;background:${th.bg}" role="img" aria-label="Dungeon room map for ${escH(P.name)}">`
+    + `<rect width="${W}" height="${H}" fill="${th.bg}"/>${bgDec}${corridors}${nodes}`
+    + `<rect x="8" y="6" width="${Math.min(220, tag.length * 7 + 16)}" height="17" rx="3" fill="#09090bcc" stroke="${th.acc}" stroke-width="1"/>`
+    + `<text x="16" y="18" font-family="ui-monospace,Consolas,monospace" font-weight="800" font-size="9.5" fill="${th.acc}">${escH(tag)}</text>`
+    + `</svg>`;
+}
+
 /* ===================== geometry ===================== */
 const key = (c, r) => c + ',' + r, unkey = k => k.split(',').map(Number);
 function nb(c, r, dir) {
@@ -750,7 +810,7 @@ async function runNightIfDue(force) {
 const me = () => states[uid];
 
 return { SURF_ROWS, UNDER0, MINE, LIFT, ROWS_TXT, COLS, ROWS, T_AT, WATER, LAND, WATER_NAME, PLACES, DENS, WILD, HEAL, CRUMBS, CH1, HOME, SIGHT, MOVE_BANK,
-  FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, SPELL_INFO, FLOOR_COINS, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
+  FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, SPELL_INFO, FLOOR_COINS, dungeonSVG, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
   CH2, MAX_CHAPTER, beatOf, hasBeat, keysFor, chapterOf, bossView, viewOf, ROAMER, roamerAt,
   get TODAY() { return todayNow(); }, dayNum, dstr, safeReport, safeReportLine, BOSS_MAX,
   newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, restorePending, applyRevision, aid, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,

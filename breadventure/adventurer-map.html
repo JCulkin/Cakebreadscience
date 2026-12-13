@@ -617,9 +617,10 @@ function renderHud() {
     <div class="moves" title="${ADMIN_FREE() ? 'Admin free moves active (unlimited exploring)' : S.bonus ? `Includes ${S.bonus} extra from your teacher (kept until you use them)` : ''}">Moves ${ADMIN_FREE() ? `<span style="width:auto;border-radius:11px;padding:0 8px;background:#facc15;color:#111;border:1.5px solid #111">∞</span>` : S.moves > 8 ? `<b style="font-size:15px">${S.moves} left</b>` : S.moves ? [...Array(S.moves)].map((_, i) => `<span>${i + 1}</span>`).join('') : '<span class="used" style="width:auto;border-radius:11px;padding:0 7px">none left</span>'}${!ADMIN_FREE() && S.bonus ? ' ' + ui('gift', 15) : ''}</div></div>
     <div class="hud-r">${conn === 'live' ? `<span class="conn ok" title="Synced with the shared world · boss fights happen at midnight">● Live · ${PEOPLE.length + 1} player${PEOPLE.length ? 's' : ''}</span>` : conn === 'connecting' ? `<span class="conn wait" title="Connecting to the shared world">◌ Connecting…</span>` : conn === 'other-tab' ? `<span class="conn off" title="Paused because the map is open in another window">● Open in another window</span>` : `<span class="conn off" title="Viewing map only — actions locked until reconnected">● Offline (view only)</span>`}
     <div class="tools"><button class="btn alt" id="meBtn" title="Find me on the map">${ui('pin', 15)}<span class="t"> Find me</span></button><button class="btn alt" id="journalBtn" title="Field Journal: replay chapters, view clues & boss empathy truths">📖<span class="t"> Journal</span></button><button class="btn alt" id="repBtn" title="Morning report">${ui('scroll', 15)}<span class="t"> Report</span>${shared && S.report && (S.seenRep || {})[BL.uid || 'anon'] !== (S.reportDay || 'first') ? '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#e11d48;margin-left:4px;vertical-align:1px" title="Unread report"></span>' : ''}</button>${IS_ADMIN() ? `<button class="btn alt" id="adminBtn" title="Admin test tools: free moves, wizard look, set your level">🧙<span class="t"> Admin</span></button><button class="btn alt" id="peekBtn" title="Admin: look at the other layer">${LAYER ? '⬆' : '⬇'}<span class="t"> ${LAYER ? 'Surface' : 'Underworld'}</span></button><button class="btn alt" id="fogBtn" title="Admin: see the whole map">${revealAll ? `${ui('fog', 15)}<span class="t"> Fog on</span>` : `${ui('eye', 15)}<span class="t"> Whole map</span>`}</button>` : ''}</div></div>`;
+  const hasConduit = () => (S.visited || []).includes('13,23') || !!(S.sightsSeen && S.sightsSeen['13,23']);
   $('questbar').innerHTML = S.chapter < 2 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 1 · your quest</small><b>Free the Professor</b><span>${[0, 1, 2].map(i => `<span style="opacity:${i < ADV.keys() ? 1 : .22}">${ui('key', 15)}</span>`).join('')} ${ADV.keys()}/3 key pieces</span></div>`
-    : S.chapter < 3 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 2 · your quest</small><b>The monsters wake</b><span>${BL.CH2.map(k => `<span style="opacity:${S.boss[k] === 0 ? .4 : 1};${S.boss[k] === 0 ? 'text-decoration:line-through' : ''}">${esc(PLACES[k].name.replace(/^The /, ''))}</span>`).join(' · ')} · ${BL.CH2.filter(k => S.boss[k] === 0).length}/3 beaten</span></div>`
-    : `<img src="${icon('prof')}" alt=""><div><small>Chapter 3 · your quest</small><b>Across the Broken Bridge</b><span>The Professor is working from his ancestor's blueprints. The mainland opens soon.</span></div>`;
+    : S.chapter < 3 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 2 · your quest</small><b>The monsters wake</b><span>${BL.CH2.map(k => `<span style="opacity:${S.boss[k] === 0 ? .4 : 1};${S.boss[k] === 0 ? 'text-decoration:line-through' : ''}">${esc(PLACES[k].name.replace(/^The /, ''))}</span>`).join(' · ')} · ${BL.CH2.filter(k => S.boss[k] === 0).length}/3 calmed · ${hasConduit() ? '<b style="color:#15803d">🥽 Brass Conduit &amp; Goggle found ✓</b>' : '<span>🔎 Lead: Underworld Vent Pipe</span>'}</span></div>`
+    : `<img src="${icon('prof')}" alt=""><div><small>Chapter 3 · your quest</small><b>Across the Broken Bridge</b><span>${hasConduit() ? '<b style="color:#15803d">✓ Brass Conduit &amp; Goggle recovered!</b> Professor Cake\'s blueprints are ready for Lab City &amp; the mainland.' : '<b>🧭 Final Cakeland lead:</b> descend the Abandoned Mine to the First-Lab Vent Pipe (13,23) for Cake\'s missing goggle &amp; brass conduit!'}</span></div>`;
   if (ADV.can('events')) { const ev = BL.eventOf(shared && BL.world ? BL.world.day : QE.TODAY), d = $('questbar').querySelector('div'); if (d) d.insertAdjacentHTML('beforeend', `<span class="ev" title="${ev.text}">${ui(ev.px, 14)} <u>${ev.name}</u>: ${ev.text}</span>`); }
   if (shared && BL.world && BL.states) {
     const camps = {};
@@ -764,7 +765,7 @@ async function delve(k) {
   const D = { k, P, floor: first, qs: take(first), i: 0, ok: 0, no: 0, coins: 0, got: [], right: 0 };
   QE.busy = true;
   const body = $('dunBody'), m = $('dunModal'); m.classList.add('on');
-  const stairs = () => `<div class="stairs">${P.rooms.map((_, f) => `<span class="${f < D.floor ? 'done' : f === D.floor ? 'on' : ''}">${NF > 3 ? '' : 'Floor '}${f + 1}</span>`).join('')}</div>`;
+  const stairs = () => (BL.dungeonSVG ? BL.dungeonSVG(k, D.floor, { unlockedEnd: k === MINE && S.under }) : '') + `<div class="stairs">${P.rooms.map((_, f) => `<span class="${f < D.floor ? 'done' : f === D.floor ? 'on' : ''}">${NF > 3 ? '' : 'Floor '}${f + 1}</span>`).join('')}</div>`;
   const close = async () => {
     m.classList.remove('on'); QE.busy = false;
     const p = QE.takePool(), stNow = ADV.stats();
@@ -812,7 +813,7 @@ async function delve(k) {
   }
   function end(won) {
     LOG('•', `${P.name}: ${won ? 'cleared to the bottom' : won === false ? `thrown out on floor ${D.floor + 1}` : `left after floor ${D.floor}`} · ${D.right} right, +${D.coins} coins`);
-    body.innerHTML = `<h2 style="margin:0">${D.broke ? 'You break through!' : won ? `${P.name}: ${NF === 3 ? 'all three floors' : 'the bottom floor'} cleared!` : won === false ? `Floor ${D.floor + 1} throws you out` : 'Back in the daylight'}</h2>
+    body.innerHTML = `${BL.dungeonSVG ? BL.dungeonSVG(k, won ? NF : D.floor, { unlockedEnd: k === MINE && S.under }) : ''}<h2 style="margin:0">${D.broke ? 'You break through!' : won ? `${P.name}: ${NF === 3 ? 'all three floors' : 'the bottom floor'} cleared!` : won === false ? `Floor ${D.floor + 1} throws you out` : 'Back in the daylight'}</h2>
       ${D.broke ? `<p class="new">The last wall of the deep seam gives way. Behind it: a rusty lift cage, a very long cable, and warm air coming up from below. <b>The Underworld is open to you.</b> Stand at the mine and take the lift down whenever you like.</p>` : ''}<p>${won === false ? `Two wrong on one floor and the room resets. ${P.keep ? 'You keep your place: next time you start from this floor. ' : ''}` : ''}You got <b>${D.right}</b> right${D.coins ? ` and carried out <span class="lt">${D.coins} coins</span>${D.got.length ? ', ' + D.got.map(g => `<span class="lt">${g}</span>`).join(', ') : ''}` : ''}. Right answers here count towards securing spec points, like a mission.</p>
       <p class="small">The rooms refill overnight: you can go in again tomorrow.</p><button class="btn gold" id="dunOut">Back to the map →</button>`;
     $('dunOut').onclick = close;
@@ -928,10 +929,16 @@ function renderPanel() {
   if (dLock && (P.ch || 1) <= S.chapter && !ADV.can(dLock)) h += `<div class="no">${ui('lock')} ${sel === MINE ? 'The boards are nailed back on for you.' : 'The door won\'t budge yet.'} ${sel === MINE ? 'The mine' : 'Dungeons'} open at level ${ADV.unlockLv(dLock)}.</div>`;
   else if (P && P.type === 'dungeon' && (P.ch || 1) <= S.chapter) {
     const done = (S.delve || {})[sel] === QE.TODAY, NF = P.rooms.length, dep = P.keep ? Math.min((S.depth || {})[sel] || 0, NF - 1) : 0;
+    if (BL.dungeonSVG) h += BL.dungeonSVG(sel, dep, { preview: !P.keep, unlockedEnd: sel === MINE && S.under });
     if (P.keep) h += `<div class="loot">${ui('mine')} <b>You've dug down to floor ${dep + 1} of ${NF}.</b> ${S.under ? 'The lift at the bottom is open.' : 'You keep your place from day to day. Clear the bottom floor and you break through to whatever is making those noises.'}</div>`;
     h += mine && shared ? (done ? `<div class="loot">${ui('torch')} You've explored it today. The rooms refill overnight: come back tomorrow.</div>` : `<div class="loot"><b>${NF} floors.</b> Each floor is a room of questions: get 3 right to clear it and take its loot. Two wrong and the floor throws you out.</div><div class="act"><button class="btn green" id="dunGo">${dep ? `Carry on from floor ${dep + 1}` : `Enter ${P.name}`} →</button></div>`)
       : `<div class="loot"><b>${NF} floors of questions</b>, loot on every floor. Walk to the door to go in.</div>`;
     if (sel === MINE && S.under) h += mine && shared ? `<div class="act"><button class="btn gold" id="rideBtn" data-to="${LIFT}">${ui('lift')} Take the lift down to the Underworld ↓</button></div>` : `<div class="cap" style="margin-top:6px">${ui('lift')} Stand here to take the lift down to the Underworld.</div>`;
+  }
+  if (P && (sel === '0,4' || sel === '18,7')) {
+    const gotCond = (S.visited || []).includes('13,23') || !!(S.sightsSeen && S.sightsSeen['13,23']);
+    if (S.chapter >= 3 && gotCond) h += `<div class="loot" style="background:#dcfce7;border:2px solid #16a34a;padding:6px 8px;color:#14532d"><b>✓ Brass Conduit &amp; Chapter 3 Blueprints Ready!</b> ${sel === '0,4' ? 'The Broken Bridge span is measured and ready for Lab City.' : 'The Ancient Gate runes hum in resonance with your Underworld brass conduit.'}</div>`;
+    else if (gotCond) h += `<div class="loot" style="background:#fef9c3;border-left:4px solid #b45309;padding:5px 8px"><b>🔧 Brass Conduit in your pack!</b> Calm all three Chapter 2 Misconceptions to unlock the mainland crossing.</div>`;
   }
   const canScene = P && (P.type === 'sight' || P.type === 'locked' || P.type === 'cage' || P.type === 'worldboss'
     || (P.type === 'home' && S.chapter >= 2)
@@ -1255,21 +1262,36 @@ function openStoryScene(k) {
     });
   } else if (k === '0,4') {
     const vancePortrait = (typeof BV_STUDIO !== 'undefined' && BV_STUDIO.resolve && (BV_STUDIO.resolve('npc', 'lord_rote')[0] || {}).src) || icon('gate');
+    const gotCond = (S.visited || []).includes('13,23') || !!(S.sightsSeen && S.sightsSeen['13,23']);
     ADV.storyPopup({
-      kicker: 'Foreshadowing · Across the Sea Mist',
+      kicker: gotCond && S.chapter >= 3 ? 'Chapter 3 · Bridge Blueprints Ready' : 'Foreshadowing · Across the Sea Mist',
       title: 'The Broken Bridge',
       theme: 'dusk',
       pics: [{ src: icon('bridge'), w: 92, alt: 'The Broken Bridge' }],
       speaker: 'Prefect Vance · Crammer\'s Guild Operative',
       portrait: vancePortrait,
-      badge: '✒️ RED-INK STYLUS SPOTTED ON THE MAINLAND SHORE',
-      body: `<p>Through the western mist across the snapped bridge, a sharp-eyed figure in a Crammer's cloak taps a glowing <b>Red-Ink Stylus</b> against a clipboard.</p>
-        <p><i>“Unapproved island tremors… three off-syllabus Misconceptions… zero marks for containment.”</i></p>`,
+      badge: gotCond ? '🔧 YOU HOLD THE FIRST-LAB BRASS CONDUIT · VANCE SPOTS IT!' : '✒️ RED-INK STYLUS SPOTTED ON THE MAINLAND SHORE',
+      body: gotCond
+        ? `<p>Across the snapped bridge, <b>Prefect Vance</b> squints through the sea mist and spots the heavy First-Lab <b>brass conduit</b> strapped to your pack. Their glowing <b>Red-Ink Stylus</b> flickers sharply.</p>
+          <p><i>“Is that an unauthorised First-Lab geothermal conduit?! If Professor Cake actually bridges this channel, Lab City's Inspectorate will have every gate locked down before you set foot on the cobblestones!”</i></p>`
+        : `<p>Through the western mist across the snapped bridge, a sharp-eyed figure in a Crammer's cloak taps a glowing <b>Red-Ink Stylus</b> against a clipboard.</p>
+          <p><i>“Unapproved island tremors… three off-syllabus Misconceptions… zero marks for containment.”</i></p>`,
       choices: [
         { label: '💬 “Who are you — and what happened in Year 0?”', reply: '<b>Prefect Vance:</b> <i>“Year 0 is not on the exam specification. Keep your feet on your little island until the Inspectorate issues Form 42-B.”</i>' },
         { label: '💬 “You can\'t mark a living Misconception zero marks!”', reply: '<b>Prefect Vance:</b> <i>“Watch me. One tap of my Red-Ink Stylus suppresses them cleanly — no messy understanding required.”</i> (Vance vanishes into the mist toward Lab City.)' }
       ],
       btn: 'Step back from the edge →'
+    });
+  } else if (k === '18,7' && ((S.visited || []).includes('13,23') || !!(S.sightsSeen && S.sightsSeen['13,23']))) {
+    ADV.storyPopup({
+      kicker: S.chapter >= 3 ? 'Chapter 3 · Ancient Gate Resonating' : 'Cakeland Border · Brass Conduit Match',
+      title: 'The Ancient Gate',
+      theme: 'dusk',
+      pics: [{ src: icon('gate'), w: 96, alt: 'The Ancient Gate' }, { src: icon('ventpipe'), w: 74, alt: 'Brass Conduit' }],
+      badge: S.chapter >= 3 ? '✓ BRASS CONDUIT FITS THE CONTAINMENT RUNES!' : '🔧 BRASS CONDUIT RECOVERED — CALM CH. 2 MISCONCEPTIONS TO OPEN',
+      body: `<p>As you hold up the First-Lab <b>brass conduit</b> recovered from the Underworld Vent Pipe, the blue Year 0 containment runes along the Ancient Gate flare brightly in resonance.</p>
+        <p>${S.chapter >= 3 ? 'The eastern crossing toward <b>Copper Sulphate Shallows</b> and <b>The Cracking Oil-Fields</b> is aligned and ready for the mainland opening!' : 'Professor Cake\'s blueprints match the conduit sockets cleanly — calm the three waking Chapter 2 Misconceptions across Cakeland to complete the crossing.'}</p>`,
+      btn: 'Note in field journal →'
     });
   } else if (k === '7,0') {
     ADV.storyPopup({

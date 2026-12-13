@@ -112,6 +112,7 @@ const BL_SYS = (() => {
       bossesDefeated: [],
       firstLabStage: 0,
       dilemmas: {},
+      cityGates: {},
       shopBuffs: {},
       notesFound: [],
       updatedAt: 0,
@@ -139,6 +140,7 @@ const BL_SYS = (() => {
       s.chains = Object.assign({ mailbag: 0, weights: 0, notes14: 0 }, raw.chains || {});
       s.bossesDefeated = Array.isArray(raw.bossesDefeated) ? raw.bossesDefeated : [];
       s.dilemmas = raw.dilemmas || {};
+      s.cityGates = raw.cityGates || {};
       s.shopBuffs = raw.shopBuffs || {};
       s.notesFound = Array.isArray(raw.notesFound) ? raw.notesFound : [];
       if (!Array.isArray(s.familiars) || !s.familiars.length) s.familiars = ['tardigrade'];
@@ -228,6 +230,7 @@ const BL_SYS = (() => {
         merged.firstLabStage = Math.max(local.firstLabStage || 0, remote.firstLabStage || 0);
         merged.claimedToday = Object.assign({}, local.claimedToday || {}, remote.claimedToday || {});
         merged.dilemmas = Object.assign({}, local.dilemmas || {}, remote.dilemmas || {});
+        merged.cityGates = Object.assign({}, local.cityGates || {}, remote.cityGates || {});
         merged.shopBuffs = Object.assign({}, local.shopBuffs || {}, remote.shopBuffs || {});
         merged.lunchbox = { tested: Object.assign({}, (local.lunchbox && local.lunchbox.tested) || {}, (remote.lunchbox && remote.lunchbox.tested) || {}), day: (remote.lunchbox && remote.lunchbox.day) || local.lunchbox.day || '' };
         merged.moves = Math.max(0, Math.min(10, Math.round(merged.moves || 0)));
@@ -496,8 +499,18 @@ const BL_SYS = (() => {
         }).join('')}</div>`;
     }
 
+    const cakeDone = (s.questsDone || []).includes('cake_partner');
+    const vanceDone = (s.questsDone || []).includes('vance_ally');
+    const cg = s.cityGates || {};
+    const cgOpen = ['west', 'north', 'east', 'south'].filter(k => cg[k]).length;
+    const storyStrip = `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 9px;margin-bottom:8px;background:#fffbeb;border:1.5px solid #ca8a04;font-size:12px">
+      <button type="button" id="hubCakeBtn" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:${cakeDone ? '#dcfce7' : '#facc15'};color:#111;cursor:pointer">${cakeDone ? '🤝 Professor Cake (Partner ✓)' : '🥽 Confront Professor Cake (Missing Goggle!)'}</button>
+      <span style="font-weight:700;color:#713f12">🚪 Lab City Gates: <b>${cgOpen}/4</b> open</span>
+      <span style="font-weight:700;color:${vanceDone ? '#15803d' : '#9f1239'}">✒️ Prefect Vance: <b>${vanceDone ? 'Reluctant Ally ✓' : 'Patrolling Clockfields (35,15)'}</b></span>
+    </div>`;
     panelEl.innerHTML = `
       <div style="background:#f6f4ee;color:#111;border-bottom:2px solid #111;padding:10px 12px">
+        ${storyStrip}
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             ${tabBtn('guilds', '🏛 4 Guilds & Classes')}
@@ -515,6 +528,10 @@ const BL_SYS = (() => {
     panelEl.querySelectorAll('[data-htab]').forEach(b => b.onclick = () => renderHub(panelEl, b.dataset.htab, onStateChange, onJumpZone));
     const hcBtn = panelEl.querySelector('#hubCloseBtn');
     if (hcBtn) hcBtn.onclick = () => { panelEl.hidden = true; };
+    const cakeBtn = panelEl.querySelector('#hubCakeBtn');
+    if (cakeBtn && typeof BL_END !== 'undefined' && BL_END.openCakeConfrontation) {
+      cakeBtn.onclick = () => BL_END.openCakeConfrontation(() => { renderHub(panelEl, tab, onStateChange, onJumpZone); if (onStateChange) onStateChange(); });
+    }
     panelEl.querySelectorAll('[data-gjoin]').forEach(b => b.onclick = () => {
       if (!canActNow()) return;
       const cur = load(), id = b.dataset.gjoin;
