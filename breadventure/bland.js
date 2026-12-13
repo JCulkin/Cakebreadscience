@@ -92,7 +92,7 @@ const LAND = {
   v: { col: '#5b2c22', name: 'The Magma Vents', decor: [['ember', 1.4], ['rock', .4]] },
   e: { col: '#4c3f63', name: 'The Geode Hollows', decor: [['gem', 1.6], ['rock', .5]] },
   n: { col: '#4a3b2a', name: 'The Root Tangle', decor: [['root', 2], ['mushroom', .4]] },
-  t: { col: '#3f5a5a', name: 'The Thermal Springs', decor: [['bubble', 1.2], ['rock', .3]] },
+  t: { col: '#3f5a5a', name: 'The Thermal Springs', safe: true, decor: [['bubble', 1.2], ['rock', .3]] },
   /* sealed: drawn on the map (and named) but nobody can walk in until a later chapter opens the door */
   q: { col: '#3b3448', name: 'The Deep Vault', sealed: true, decor: [['gem', .6], ['cog', .7]] },
   z: { col: '#1f3a4a', name: 'The Drowned Archive', sealed: true, decor: [['wave', .8], ['bone', .4]] },
@@ -741,7 +741,7 @@ async function runNightIfDue(force) {
   Object.keys(c0).forEach(k => { if (!c1[k]) upd['world/chests/' + k] = null; });
   Object.keys(c1).forEach(k => { if (!c0[k]) upd['world/chests/' + k] = c1[k]; });
   const NIGHT_FIELDS = ['at', 'health', 'mana', 'moves', 'bonus', 'camp', 'report', 'reportDay', 'big', 'pending', 'shield', 'aura', 'fizz', 'calm', 'brews', 'bFought', 'bBeat', 'beat', 'chapter', 'rev'];
-  Object.entries(res.states).forEach(([u, st]) => { if (!st || !st.at) return; NIGHT_FIELDS.forEach(f => { upd[`state/${u}/${f}`] = st[f] === undefined ? null : st[f]; }); });
+  Object.entries(res.states).forEach(([u, st]) => { if (!st || !st.at) return; NIGHT_FIELDS.forEach(f => { upd[`state/${u}/${f}`] = f === 'bonus' ? (st[f] || null) : (st[f] === undefined ? null : st[f]); }); });
   await rtUpdate('bland', upd, 15000).catch(e => { throw stepErr('Save overnight update (bland)', e); });
   world = res.world; states = res.states;
   if (uid && states[uid] && states[uid].at) myRev = states[uid].rev || 0;

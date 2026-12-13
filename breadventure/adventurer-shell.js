@@ -68,14 +68,13 @@ const ADV = (() => {
   const WIZARD = { head: 'wizhat', top: 'wizrobe', rhand: 'wizstaff' };
   const isAdmin = () => !!(typeof QE !== 'undefined' && QE.user && (window.ADMIN_EMAILS || ['culkincakebread@gmail.com', 'stem@elevenschool.com']).includes(QE.user.email));
   const adminOpts = () => isAdmin() ? Object.assign({ moves: true, wizard: true, lv: 0 }, load(ADMIN_KEY) || {}) : {};
+  const adminFreeMoves = () => !!(isAdmin() && adminOpts().moves);
   const setAdmin = o => { if (!isAdmin()) return; try { localStorage.setItem(ADMIN_KEY, JSON.stringify(Object.assign(adminOpts(), o))); } catch (e) {} };
   const look = () => load('cbs.adventurer.base') || PIXEL.DEFAULT;
   const hasLook = () => !!load('cbs.adventurer.base');
   const nick = () => { const n = localStorage.getItem('cbs.adventurer.nick'); return n && !QE.checkName(n) ? n : QE.user ? QE.googleName() : 'Adventurer'; };
-  const eq = () => {
+  const rawEq = () => {
     const raw = load('cbs.adventurer.eq') || Object.assign({}, STARTER);
-    const ao = adminOpts();
-    if (ao.wizard) return Object.assign({}, raw, WIZARD);   // admin test look: robes, pointy hat and a staff (drawn by adventurer-pixel.js, not real items)
     if (typeof ADV_BY === 'undefined' || !QE.known || !QE.user) return raw;
     const bag = new Set(QE.game.bag || []);
     const out = Object.assign({}, raw);
@@ -87,6 +86,12 @@ const ADV = (() => {
       }
     }
     return out;
+  };
+  const eq = () => {
+    const base = rawEq();
+    const ao = adminOpts();
+    if (ao.wizard) return Object.assign({}, base, WIZARD);   // admin test look: robes, pointy hat and a staff (drawn by adventurer-pixel.js, not real items)
+    return base;
   };
 
   /* stats = quiz half (secured spec points) + level + gear. Level comes from XP, capped by spec points secured.
@@ -387,9 +392,11 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     m.className = 'advstory'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
     m.innerHTML = `<div class="bx">${html}<button class="go">${btn}</button></div>`;
     document.body.appendChild(m);
-    const close = () => { document.removeEventListener('keydown', onEsc); m.remove(); onClose && onClose(); };
+    const dismiss = (runClose = true) => { document.removeEventListener('keydown', onEsc); m.remove(); if (runClose && onClose) onClose(); };
+    const close = () => dismiss(true);
     const onEsc = e => { if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', onEsc);
+    m._dismiss = dismiss;
     m.onclick = e => { if (e.target === m) close(); };
     m.querySelector('.go').onclick = close;
     m.querySelector('.go').focus();
@@ -400,15 +407,20 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     const dlgHtml = speaker ? `<div class="dlg"><div class="port">${portrait ? `<img src="${portrait}" alt="${speaker}">` : ''}</div><div><div class="spk">${speaker}</div>${body}</div></div>` : body;
     const badgeHtml = badge ? `<div class="clue-pill">${badge}</div>` : '';
     const chHtml = choices.length ? `<div class="choices">${choices.map((c, i) => `<button type="button" class="ch-btn" data-ch="${i}">${c.label}</button>`).join('')}</div><div class="ch-reply" id="advChReply"></div>` : '';
-    const m = storyModal(`${kicker ? `<div class="ch">${kicker}</div>` : ''}<h2>${title}</h2>${picHtml}${badgeHtml}${dlgHtml}${chHtml}`, btn, onAction || onClose);
+    /* Backdrop click and Escape always dismiss (onClose), while the primary button triggers onAction (or onClose). */
+    const m = storyModal(`${kicker ? `<div class="ch">${kicker}</div>` : ''}<h2>${title}</h2>${picHtml}${badgeHtml}${dlgHtml}${chHtml}`, btn, onClose);
+    const goBtn = m.querySelector('.go');
+    if (onAction) {
+      goBtn.onclick = () => { if (m._dismiss) m._dismiss(false); else m.remove(); onAction(); };
+    }
     if (secondaryBtn) {
-      const goBtn = m.querySelector('.go'), row = document.createElement('div');
+      const row = document.createElement('div');
       row.className = 'btn-row';
       goBtn.parentNode.insertBefore(row, goBtn);
       row.appendChild(goBtn);
       const sec = document.createElement('button');
       sec.type = 'button'; sec.className = 'go sec'; sec.textContent = secondaryBtn;
-      sec.onclick = () => { m.remove(); onClose && onClose(); };
+      sec.onclick = () => { if (m._dismiss) m._dismiss(true); else { m.remove(); onClose && onClose(); } };
       row.appendChild(sec);
     }
     if (choices.length) {
@@ -703,5 +715,5 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
   const ui = (name, sz, swap) => `<img class="px ui-ic" src="${icon(name, swap)}"${sz ? ` style="width:${sz}px;height:${sz}px"` : ''} alt="" aria-hidden="true">`;
   const mono = (name, sz) => `<img class="ui-svg" src="/img/icons/${name}.svg"${sz ? ` style="width:${sz}px;height:${sz}px"` : ''} alt="" aria-hidden="true">`;
 
-  return { get S() { return S; }, get gained() { return gained; }, pending, collect, syncPub, MOVE_CAP, UNLOCKS, unlockLv, can, nextUnlock, SLOT_LOCK, save, reset, look, hasLook, nick, eq, gear, SET_PCT, LV, BASE, TOTAL, SCI, securedTotal, CAP_BASE, CAP_STEP, capFor, levelCap, toNextCap, xpFor, rawLevel, level, stats, nav, icon, ui, mono, face, IMG, ICONS, UI_ICONS, DRAGON, storyIntro, storyRescue, storyChapter3, storyPopup, keys, CH1, isAdmin, adminOpts, setAdmin, WIZARD };
+  return { get S() { return S; }, get gained() { return gained; }, pending, collect, syncPub, MOVE_CAP, UNLOCKS, unlockLv, can, nextUnlock, SLOT_LOCK, save, reset, look, hasLook, nick, eq, rawEq, gear, SET_PCT, LV, BASE, TOTAL, SCI, securedTotal, CAP_BASE, CAP_STEP, capFor, levelCap, toNextCap, xpFor, rawLevel, level, stats, nav, icon, ui, mono, face, IMG, ICONS, UI_ICONS, DRAGON, storyIntro, storyRescue, storyChapter3, storyPopup, keys, CH1, isAdmin, adminOpts, adminFreeMoves, setAdmin, WIZARD };
 })();

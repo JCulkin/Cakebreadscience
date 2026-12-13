@@ -342,10 +342,10 @@ let walking = false;
 function lastStop() { return S.at; }
 /* staying put costs a move, so it's only offered where it does something: a fight, a camp, a rest or the puddle */
 function stayUseful(k) { const P = PLACES[k];
-  if (!P) return layerOf(k) === 0 && k === roamK() && S.wrestleDay !== QE.TODAY;
+  if (!P) return false;
   if (P.type === 'boss') return (P.ch || 1) <= S.chapter && S.boss[k] > 0;
   if (P.type === 'monster') return denHp(k) > 0;
-  if (P.type === 'home' || P.type === 'rest') return S.restDay !== QE.TODAY;
+  if (P.type === 'home' || P.type === 'rest') return S.restDay !== QE.TODAY && S.health < ADV.stats().hp;
   if (P.type === 'event') return S.puddleDay !== QE.TODAY;
   return false; }
 function reachable() {
@@ -505,7 +505,7 @@ function renderMap() {
         things += `<rect x="${x - 20}" y="${y + 16}" width="40" height="6" fill="#fff" stroke="#111" stroke-width="1.2"/><rect x="${x - 19.4}" y="${y + 16.6}" width="${38.8 * hp / P.max}" height="4.8" fill="#e11d48"/>`;
       }
       if (P.type === 'locked') things += img(icon('lock'), x + 7, y - 24, 14);
-      if (P.type === 'dungeon') things += `<circle cx="${(x - 17).toFixed(1)}" cy="${(y - 17).toFixed(1)}" r="10" fill="#fde68a" opacity=".35" class="glint"/>` + img(icon('dskull'), x - 25, y - 25, 16);   /* 12 Dec: every dungeon gets a skull-and-crossbones badge */
+      if (P.type === 'dungeon') things += `<circle cx="${(x - 17).toFixed(1)}" cy="${(y - 17).toFixed(1)}" r="10" fill="#fde68a" opacity="${asleep ? '.15' : '.35'}" class="glint"/>` + img(icon('dskull'), x - 25, y - 25, 16, asleep ? 'opacity=".5"' : '');   /* 12 Dec: every dungeon gets a skull-and-crossbones badge */
       { const need = P.type === 'dungeon' ? (k === MINE ? 'mine' : 'dungeons') : P.stock ? 'shop' : null;   // not yet for you: padlock + level
         if (need && !ADV.can(need) && (P.ch || 1) <= S.chapter) things += img(icon('lock'), x + 6, y - 26, 15) + `<text x="${x + 13}" y="${y + 21}" text-anchor="middle" font-size="9" font-weight="900" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="2.5">Lv ${ADV.unlockLv(need)}</text>`; }
       if (P.type === 'worldboss') things += `<text x="${x + 18}" y="${y - 18}" font-size="12" font-weight="900" fill="#334155">z</text><text x="${x + 25}" y="${y - 26}" font-size="9" font-weight="900" fill="#334155">z</text>`;
@@ -590,8 +590,8 @@ function renderHud() {
   const s = ADV.stats(), l = s.l, cap = ADV.levelCap();
   const brewN = Object.values(S.brews).reduce((a, b) => a + b, 0);
   $('hud').innerHTML = `<div class="hud-l"><button type="button" class="who" id="whoBtn" title="Strength ${s.str} · Health ${S.health}/${s.hp} · Magic ${s.mag} · Day ${S.dayNo || 1} — click for full stats"><img class="px" src="${ME_FACE}" alt=""><div><div class="nm">${esc(ADV.nick())}</div><div class="lv">Lv ${l}${l >= cap ? ' (cap)' : ''} · Day ${S.dayNo || 1}</div></div></button>
-    <div class="hp" title="Health recharges with missions (+${HEAL.mission} per right answer), flashcards (+${HEAL.card} per card) and resting in the Cakelab (+${HEAL.rest} a night)">${ui('heart')} <div class="bar"><i style="width:${S.health / s.hp * 100}%"></i></div>${S.health}/${s.hp}</div>
-    ${!ADV.can('spells') ? `<div class="hp mana lk" title="Mana and spells unlock at level ${ADV.unlockLv('spells')}">${ui('mana')} <span>${ui('lock', 13)} Lv ${ADV.unlockLv('spells')}</span></div>` : `<div class="hp mana" title="Mana for spells: +1 per flashcard, +1 per 3 right mission answers, plus overnight refill (+1 + 1 per 10 Magic). Holds up to 10 + Magic.">${ui('mana')} <div class="bar"><i style="width:${S.mana / s.mana * 100}%;background:#8b5cf6"></i></div>${S.mana}/${s.mana}<button class="btn alt" id="spellBtn" style="padding:2px 8px;font-size:13px;margin-left:4px" ${shared ? '' : 'disabled title="Connect to the shared world to cast spells or drink brews"'}>Spells${ADV.can('shop') && brewN ? ` &amp; ${brewN} brew${brewN === 1 ? '' : 's'}` : ''}${S.shield ? ` · ${ui('shield', 14)}` : ''}${['aura','fizz','calm'].filter(b => S[b]).map(b => ` · ${ui(BL.BREWS[b].px, 14)}`).join('')}</button></div>`}
+    <div class="hp" title="Health recharges with missions (+${HEAL.mission} per right answer), flashcards (+${HEAL.card} per card) and resting in the Cakelab (+${HEAL.rest} a night)">${ui('heart')} <div class="bar"><i style="width:${Math.min(100, Math.max(0, S.health / s.hp * 100))}%"></i></div>${S.health}/${s.hp}</div>
+    ${!ADV.can('spells') ? `<div class="hp mana lk" title="Mana and spells unlock at level ${ADV.unlockLv('spells')}">${ui('mana')} <span>${ui('lock', 13)} Lv ${ADV.unlockLv('spells')}</span></div>` : `<div class="hp mana" title="Mana for spells: +1 per flashcard, +1 per 3 right mission answers, plus overnight refill (+1 + 1 per 10 Magic). Holds up to 10 + Magic.">${ui('mana')} <div class="bar"><i style="width:${Math.min(100, Math.max(0, S.mana / s.mana * 100))}%;background:#8b5cf6"></i></div>${S.mana}/${s.mana}<button class="btn alt" id="spellBtn" style="padding:2px 8px;font-size:13px;margin-left:4px" ${shared ? '' : 'disabled title="Connect to the shared world to cast spells or drink brews"'}>Spells${ADV.can('shop') && brewN ? ` &amp; ${brewN} brew${brewN === 1 ? '' : 's'}` : ''}${S.shield ? ` · ${ui('shield', 14)}` : ''}${['aura','fizz','calm'].filter(b => S[b]).map(b => ` · ${ui(BL.BREWS[b].px, 14)}`).join('')}</button></div>`}
     <div class="st"><span title="Coins">${ui('coin')} ${S.coins}</span></div>
     <div class="moves" title="${ADMIN_FREE() ? 'Admin free moves active (unlimited exploring)' : S.bonus ? `Includes ${S.bonus} extra from your teacher (kept until you use them)` : ''}">Moves ${ADMIN_FREE() ? `<span style="width:auto;border-radius:11px;padding:0 8px;background:#facc15;color:#111;border:1.5px solid #111">∞</span>` : S.moves > 8 ? `<b style="font-size:15px">${S.moves} left</b>` : S.moves ? [...Array(S.moves)].map((_, i) => `<span>${i + 1}</span>`).join('') : '<span class="used" style="width:auto;border-radius:11px;padding:0 7px">none left</span>'}${!ADMIN_FREE() && S.bonus ? ' ' + ui('gift', 15) : ''}</div></div>
     <div class="hud-r">${conn === 'live' ? `<span class="conn ok" title="Synced with the shared world · boss fights happen at midnight">● Live · ${PEOPLE.length + 1} player${PEOPLE.length ? 's' : ''}</span>` : conn === 'connecting' ? `<span class="conn wait" title="Connecting to the shared world">◌ Connecting…</span>` : conn === 'other-tab' ? `<span class="conn off" title="Paused because the map is open in another window">● Open in another window</span>` : `<span class="conn off" title="Viewing map only — actions locked until reconnected">● Offline (view only)</span>`}
@@ -845,6 +845,7 @@ function describe(k) {
   if (WATER.has(t)) return { tp: t === '#' ? 'Rock · no way through' : t === 'L' ? 'Lava · can\'t cross' : 'Water · can\'t cross', name: WATER_NAME[t][0], text: WATER_NAME[t][1], water: true };
   if (CRUMBS.includes(k) && S.chapter < 2) return { tp: 'A clue', name: 'A trail of cake crumbs', text: 'Crumbs, sprinkles and the odd scorch mark, leading north towards the Cold Store Hills…' };
   if (LAND[t] && LAND[t].sealed) return { tp: 'Sealed · a later chapter', name: LAND[t].name, text: 'You can see it through the cracks in the rock, but there is no way in yet. One of the locked doors down here leads to it.' };
+  if (LAND[t] && LAND[t].safe) return { tp: 'Safe ground · no wild critters', name: LAND[t].name, text: 'Warm springs and miners\' lanterns — safe ground. No wild critters jump you here.' };
   return { tp: 'Land', name: LAND[t].name, text: t === 'B' ? 'The only ways across the River Tangent are this bridge and the one further south.' : 'Open land. Walking through has a small chance of a wild critter jumping out.' };
 }
 
@@ -887,14 +888,14 @@ function renderPanel() {
       + (campers.length ? `<div class="loot">Also camped here tonight: <b>${campers.map(esc).join(', ')}</b></div>` : '');
   }
   if (P && P.loot) h += `<div class="loot"><b>Drops:</b> ${P.loot.join(' · ')}</div>`;
-  if (P && P.stock && !ADV.can('shop')) h += `<div class="no">${ui('lock')} The shutters are down for you. The Tuck Shop opens at level ${ADV.unlockLv('shop')}.</div>`;
+  if (P && P.stock && !ADV.can('shop')) h += `<div class="no">${ui('lock')} The shutters are down for you. ${esc(P.name)} opens at level ${ADV.unlockLv('shop')}.</div>`;
   else if (P && P.stock) {
     const here = S.at === sel && shared;
     h += `<div class="loot"><b>In stock</b> · you have ${ui('coin')} ${S.coins}${here ? '' : '<br><i>Walk here to buy.</i>'}</div>` + Object.entries(BL.BREWS).map(([id, b]) =>
       `<div style="display:flex;gap:8px;align-items:center;margin-top:6px">${ui(b.px, 24)}<span style="flex:1;font-size:14px"><b>${b.name}</b> · ${b.cost} coins<br><span class="cap">${b.what}</span></span>${here ? `<button class="btn ${S.coins >= b.cost ? 'gold' : 'alt'}" data-buy="${id}" ${S.coins >= b.cost ? '' : 'disabled'}>Buy</button>` : ''}</div>`).join('');
   }
   const dLock = P && P.type === 'dungeon' ? (sel === MINE ? 'mine' : 'dungeons') : null;
-  if (dLock && !ADV.can(dLock)) h += `<div class="no">${ui('lock')} ${sel === MINE ? 'The boards are nailed back on for you.' : 'The door won\'t budge yet.'} ${sel === MINE ? 'The mine' : 'Dungeons'} open at level ${ADV.unlockLv(dLock)}.</div>`;
+  if (dLock && (P.ch || 1) <= S.chapter && !ADV.can(dLock)) h += `<div class="no">${ui('lock')} ${sel === MINE ? 'The boards are nailed back on for you.' : 'The door won\'t budge yet.'} ${sel === MINE ? 'The mine' : 'Dungeons'} open at level ${ADV.unlockLv(dLock)}.</div>`;
   else if (P && P.type === 'dungeon' && (P.ch || 1) <= S.chapter) {
     const done = (S.delve || {})[sel] === QE.TODAY, NF = P.rooms.length, dep = P.keep ? Math.min((S.depth || {})[sel] || 0, NF - 1) : 0;
     if (P.keep) h += `<div class="loot">${ui('mine')} <b>You've dug down to floor ${dep + 1} of ${NF}.</b> ${S.under ? 'The lift at the bottom is open.' : 'You keep your place from day to day. Clear the bottom floor and you break through to whatever is making those noises.'}</div>`;
@@ -902,8 +903,19 @@ function renderPanel() {
       : `<div class="loot"><b>${NF} floors of questions</b>, loot on every floor. Walk to the door to go in.</div>`;
     if (sel === MINE && S.under) h += mine && shared ? `<div class="act"><button class="btn gold" id="rideBtn" data-to="${LIFT}">${ui('lift')} Take the lift down to the Underworld ↓</button></div>` : `<div class="cap" style="margin-top:6px">${ui('lift')} Stand here to take the lift down to the Underworld.</div>`;
   }
-  if (P && (P.type === 'sight' || sel === '0,4')) {
-    h += `<div class="act"><button class="btn gold" id="sceneBtn">📖 ${sel === '13,23' ? 'Inspect the Cracked Seal' : sel === '0,4' ? 'Peer Across the Mist' : 'Inspect Landmark'}</button></div>`;
+  const canScene = P && (P.type === 'sight' || P.type === 'locked' || P.type === 'cage' || P.type === 'worldboss'
+    || (P.type === 'home' && S.chapter >= 2)
+    || (P.type === 'boss' && (P.ch || 1) <= S.chapter && S.boss[sel] === 0 && BL.BOSS_STORY[sel]));
+  if (canScene) {
+    const scLbl = P.type === 'home' ? '💬 Talk to Professor Cake'
+      : P.type === 'boss' ? '✨ Read Empathy Resolution'
+      : sel === '13,23' ? '🔎 Inspect the Cracked Seal'
+      : sel === '0,4' ? '🔭 Peer Across the Mist'
+      : sel === '7,0' ? '🐉 Peer at Crumbmaw'
+      : sel === '7,1' ? '🔑 Inspect the Cage'
+      : P.type === 'locked' ? '🚪 Inspect Sealed Door'
+      : '📖 Inspect Landmark';
+    h += `<div class="act"><button class="btn gold" id="sceneBtn">${scLbl}</button></div>`;
   }
   if (P && P.type === 'lift') h += mine && shared ? `<div class="act"><button class="btn gold" id="rideBtn" data-to="${MINE}">${ui('lift')} Ride the lift up to the surface ↑</button></div>` : `<div class="cap" style="margin-top:6px">${ui('lift')} Stand here to ride back up to the Abandoned Mine.</div>`;
   if (people.length || mine) h += `<div class="loot"><b>Here now:</b></div><div class="people">${mine ? `<img class="px" src="${ME_FACE}" title="You" style="border-color:#00a03a">` : ''}${people.map(p => `<img class="px" src="${p.face}" title="${esc(p.nick)}" alt="${esc(p.nick)}">`).join('')}</div>`;
@@ -912,7 +924,7 @@ function renderPanel() {
     h += `<div class="no">${conn === 'connecting' ? 'Connecting to Breadventure Land… moving and actions unlock once synced.' : conn === 'signed-out' ? `${ui('lock')} Sign in to move and play on the shared map.` : conn === 'other-tab' ? `${ui('lock')} Open in another window — click “Use this window instead” above to play here.` : 'Connectivity issue — view-only mode. Moves and actions are locked so nothing gets lost.'}</div>`;
   } else if (left > 0 && path && path.length && !walking) {
     const far = path.length > left, endK = path[Math.min(path.length, left) - 1], endP = PLACES[endK];
-    const what = far ? 'Head that way' : stay ? (P.type === 'boss' ? `${ui('camp')} Add an attack for tonight` : P.type === 'monster' ? `${ui('sword')} Fight it` : P.type === 'home' ? `${ui('bed')} Rest` : 'Poke it')
+    const what = far ? 'Head that way' : stay ? (P && P.type === 'boss' ? `${ui('camp')} Add an attack for tonight` : P && P.type === 'monster' ? `${ui('sword')} Fight it` : P && (P.type === 'home' || P.type === 'rest') ? `${ui('bed')} Rest` : P && P.name === 'The Bubbling Spring' ? '🫧 Search the spring' : 'Poke it')
       : endP && endP.type === 'boss' && (endP.ch || 1) <= S.chapter && S.boss[endK] > 0 ? `${ui('camp')} Go and make camp` : endP && endP.type === 'monster' && denHp(endK) ? `${ui('sword')} Go and fight` : P && P.type === 'dungeon' ? 'Go to the door' : 'Go';
     h += `<div class="act"><button class="btn gold" id="goBtn">${what} (${far ? `${left} of ${path.length} moves` : `${path.length} move${path.length > 1 ? 's' : ''}`})</button></div>`
       + (far ? `<div class="cap" style="margin-top:4px">It's ${path.length} squares away: you'll get part of the way now and can carry on tomorrow.</div>` : '');
@@ -972,9 +984,15 @@ function renderAdmin() {
       <input type="number" id="adLv" min="1" max="99" value="${o.lv >= 1 ? o.lv : ''}" placeholder="real (${real})" style="width:90px;font:inherit;padding:3px 6px;border:2px solid #111;margin-top:4px">
       <button class="btn gold" id="adLvGo" style="padding:3px 10px">Set level</button> <button class="btn alt" id="adLvReal" style="padding:3px 10px">Use my real level</button>
       <div class="cap" style="margin-top:4px">Changes your Strength, Health, Magic and every level unlock (dungeons, mine, spells…). Your boss fights happen in a private copy, so students' bosses aren't touched.</div></div>
+    <div class="loot"><b>Test your chapter:</b> currently <b>Chapter ${S.chapter}</b><br>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">
+        ${[1, 2, 3].map(ch => `<button class="btn ${S.chapter === ch ? 'gold' : 'alt'}" data-adch="${ch}" style="padding:3px 9px">Ch. ${ch}</button>`).join('')}
+      </div>
+      <div class="cap" style="margin-top:4px">Updates only your own account so you can inspect Chapter 1, Chapter 2 bosses &amp; Old Reactor, or Chapter 3.</div></div>
     <div class="act" style="display:flex;flex-wrap:wrap;gap:6px">
       <button class="btn alt" id="adLift" ${S.under ? 'disabled' : ''}>${ui('lift')} ${S.under ? 'Underworld lift open' : 'Open the Underworld lift for me'}</button>
       <button class="btn alt" id="adHeal">${ui('heart')} Full Health &amp; mana</button>
+      <button class="btn alt" id="adFlex" ${S.wrestleDay === QE.TODAY ? '' : 'disabled'}>💪 Reset Flex Lactic</button>
     </div>`;
   $('panel').classList.add('on');
   $('pClose').onclick = () => { $('panel').classList.remove('on'); renderAll(); };
@@ -989,6 +1007,17 @@ function renderAdmin() {
   $('adLvReal').onclick = () => { ADV.setAdmin({ lv: 0 }); apply('Back to your real level.'); };
   $('adLift').onclick = () => { S.under = true; apply(`${ui('lift')} The mine lift is open for you.`); };
   $('adHeal').onclick = () => { const s = ADV.stats(); S.health = s.hp; S.mana = s.mana; apply('Full Health and mana.'); };
+  $('adFlex').onclick = () => { S.wrestleDay = null; apply('💪 Flex Lactic reset — ready to arm-wrestle again!'); };
+  $('panel').querySelectorAll('[data-adch]').forEach(b => b.onclick = async () => {
+    const ch = +b.dataset.adch, tNum = BL.dayNum(QE.TODAY), beat = { _v: 1 };
+    if (ch >= 2) BL.CH1.forEach(k => { beat[k] = tNum; });
+    if (ch >= 3) BL.CH2.forEach(k => { beat[k] = tNum; });
+    try {
+      await BL.saveMine({ beat, chapter: ch, camp: null }, { raw: true });
+      await BL.load(); fromShared(); renderAll(); renderAdmin();
+      toast(`Switched your test account to Chapter ${ch}.`);
+    } catch (e) { toast('Could not switch chapter: ' + (e.message || e)); }
+  });
 }
 function renderPerson(who) {
   const me = who === 'me', p = me ? null : PEOPLE[who], at = me ? S.at : S.people[p.i], [c, r] = unkey(at), P = PLACES[at];
@@ -1079,10 +1108,71 @@ svg.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('modal').classList.remove('on'); $('spellModal').classList.remove('on'); sel = null; renderAll(); } });
 
-/* Illustrated storybook / dialogue popups for key landmarks & cameos (13 Dec 2026) */
+/* Illustrated storybook / dialogue popups for landmarks, NPCs, sealed doors & empathy resolutions (13 Dec 2026) */
+const BOSS_TRUTH = {
+  '6,2': '✓ DIFFUSION: PARTICLES SPREAD DOWN A CONCENTRATION GRADIENT (NO ENERGY NEEDED)',
+  '2,2': '✓ FUNGI ≠ PLANTS: NO CHLOROPHYLL, NO PHOTOSYNTHESIS, CHITIN CELL WALLS',
+  '11,2': '✓ NEWTON\'S 1ST LAW: BALANCED FORCES KEEP CONSTANT VELOCITY (NOT JUST ZERO)',
+  '4,7': '✓ WEAK VS STRONG ACIDS: NOT EVERY ACID BELOW pH 7 MELTS METAL',
+  '3,10': '✓ NATURAL SELECTION: MUTATIONS ARE RANDOM — SURVIVAL FAVOURS EXISTING TRAITS',
+  '16,4': '✓ RUSTING: IRON NEEDS BOTH WATER AND OXYGEN TO OXIDISE',
+  '17,6': '✓ EXPONENTIAL DECAY: HALF-LIVES GO 1 → ½ → ¼ → ⅛ (NEVER ABRUPTLY ZERO)',
+  '18,21': '✓ HEAT TRANSFER: HOT FLUIDS RISE BY CONVECTION; HEAT FLOWS HOT → COLD',
+  '4,22': '✓ CRUDE OIL: A MIXTURE OF HYDROCARBONS SEPARATED BY FRACTIONAL DISTILLATION'
+};
+const DOOR_BADGE = {
+  '0,19': '🚪 STAMPED PLATE: FIRST LAB ↔ DORMANT SEED VAULT (BIOLOGY SHORTCUT)',
+  '14,17': '🚪 STAMPED PLATE: CRYSTAL GALLERY ↔ COPPER SULPHATE SHALLOWS (CHEMISTRY SHORTCUT)',
+  '12,25': '🚪 STAMPED PLATE: FIRST LAB · AUTHORISED PERSONNEL ONLY (DEEP VAULT)',
+  '3,31': '🚪 PORTHOLE VIEW: FIRST LAB DROWNED ARCHIVE · SEALED FOR LATER CHAPTER',
+  '16,31': '🪨 ACOUSTIC CLUE: 0.1s ECHO FROM BEYOND THE GREAT ROCKFALL (ECHO CANYONS)',
+  '18,7': '✨ CONTAINMENT RUNES: NEEDS AN UNDERWORLD BRASS CONDUIT TO RE-LINK'
+};
 function openStoryScene(k) {
   const P = PLACES[k]; if (!P || !ADV.storyPopup) return;
-  if (k === '13,23') {
+  if (k === '7,4' && S.chapter >= 2) {
+    const foundSeal = (S.visited || []).includes('13,23');
+    ADV.storyPopup(foundSeal ? {
+      kicker: 'Chapter 2 · The Cakelab',
+      title: 'Professor Cake\'s Secret',
+      theme: 'clue',
+      speaker: 'Professor Cake · Exhausted Caretaker',
+      portrait: icon('prof'),
+      badge: '🥽 YOU SHOW HIM HIS SULPHUR-STAINED LEFT GOGGLE FROM (13,23)',
+      body: `<p>Professor Cake freezes mid-stir, staring at the cracked goggle in your palm. All his bluster evaporates at once.</p>
+        <p><i>“…You went down to the Vent Pipe, didn't you? I didn't want to put a thousand-year mistake on my students' shoulders. The Underworld Seal was failing, so I tried to patch it alone — and cracked it wider.”</i></p>`,
+      choices: [
+        { label: '🤝 “You don\'t have to carry the Pact alone anymore.”', reply: '<b>Professor Cake:</b> <i>“Thank you. Calm the three Chapter 2 Misconceptions across Cakeland — then we\'ll use that brass conduit to mend the Broken Bridge and face Lab City as equal partners.”</i>' },
+        { label: '🔎 “Why did Crumbmaw kidnap you instead of attacking Cakelab?”', reply: '<b>Professor Cake:</b> <i>“Because Crumbmaw, Magmaw and Sporomaw are bound to Archimedes Cake\'s Pact! Crumbmaw locked me up out of sheer frustration to force the last Cake to fix the Seal.”</i>' }
+      ],
+      btn: 'Back to the Cakelab →'
+    } : {
+      kicker: 'Chapter 2 · The Cakelab',
+      title: 'Professor Cake Is Back… Mostly',
+      theme: 'clue',
+      speaker: 'Professor Cake · Suspiciously Evasive',
+      portrait: icon('prof'),
+      badge: '🔎 NOTICE: MISSING LEFT GOGGLE · FAINT SMELL OF SULPHUR',
+      body: `<p>Professor Cake fusses loudly with a kettle, carefully angling the left side of his face away from you. There is a smudge of yellow volcanic sulphur on his lab coat sleeve.</p>
+        <p><i>“Wonderful rescue! Top marks! Now — focus on calming the Superbug, the Rust Wyrm and the Half-Life Horror. And please, whatever you do, don't go poking round the pipes beneath the Abandoned Mine!”</i></p>`,
+      choices: [
+        { label: '🤨 “Professor… where is your left goggle? And why do you smell of sulphur?”', reply: '<b>Professor Cake:</b> <i>“Sulphur? Nonsense! That\'s… artisanal baking powder! And my goggle probably rolled under a Bunsen burner. Definitely not into an Underworld pipeworks!”</i>' },
+        { label: '🧭 “How do we repair the Broken Bridge to the mainland?”', reply: '<b>Professor Cake:</b> <i>“Ah — my ancestor\'s blueprints call for a heavy brass geothermal conduit. The only spare left is down in the Underworld… which you definitely shouldn\'t visit until you\'re ready!”</i>' }
+      ],
+      btn: 'Keep investigating →'
+    });
+  } else if (P.type === 'boss' && BL.BOSS_STORY[k] && S.boss[k] === 0) {
+    const st = BL.BOSS_STORY[k];
+    ADV.storyPopup({
+      kicker: `Misconception Resolved · ${ADV.SCI[P.science] || 'Science'}`,
+      title: `${P.name} Calms Down`,
+      theme: 'empathy',
+      pics: [{ src: icon(P.icon + '_down'), w: 100, alt: `${P.name} calmed` }],
+      badge: BOSS_TRUTH[k] || '✓ UNDERSTANDING UNLOCKED',
+      body: `<p>${st.fall}</p><p class="cap" style="margin-top:8px"><i>What it believed before:</i> ${st.meet}</p>`,
+      btn: 'Back to the map →'
+    });
+  } else if (k === '13,23') {
     ADV.storyPopup({
       kicker: 'Underworld Discovery · Cracked Seal',
       title: 'The First-Lab Vent Pipe',
@@ -1091,7 +1181,7 @@ function openStoryScene(k) {
       badge: '🔎 CLUE FOUND: Professor Cake\'s Missing Left Goggle + Brass Conduit',
       body: `<p>The immense brass pipe stamped <b>FIRST LAB · GEOTHERMAL MAIN · DO NOT BLOCK</b> rattles violently where a fresh hairline fracture vents volcanic sulphur.</p>
         <p>Wedged right beside the loose brass conduit needed to mend the Broken Bridge is something unmistakable: <b>Professor Cake's missing left goggle</b>, smeared with fresh sulphur.</p>
-        <p>He wasn't kidnapped out of the blue — he came down here himself trying to patch the failing Seal, cracked it wider, and woke Crumbmaw's fury.</p>`,
+        <p>He wasn't kidnapped out of the blue — he came down here himself trying to patch the failing Seal, cracked it wider, and woke Crumbmaw's fury. Talk to him back at the Cakelab!</p>`,
       btn: 'Pocket the clue →'
     });
   } else if (k === '0,4') {
@@ -1111,6 +1201,39 @@ function openStoryScene(k) {
         { label: '💬 “You can\'t mark a living Misconception zero marks!”', reply: '<b>Prefect Vance:</b> <i>“Watch me. One tap of my Red-Ink Stylus suppresses them cleanly — no messy understanding required.”</i> (Vance vanishes into the mist toward Lab City.)' }
       ],
       btn: 'Step back from the edge →'
+    });
+  } else if (k === '7,0') {
+    ADV.storyPopup({
+      kicker: 'The Pre-Spec Trio · Chemistry & Calorimetry',
+      title: 'Crumbmaw the Dragon',
+      theme: 'dusk',
+      pics: [{ src: icon('dragonzz'), w: 112, alt: 'Crumbmaw asleep' }],
+      badge: '🔥 GOLD = 0 kJ/g · CAKE = GLORIOUS CHEMICAL ENERGY',
+      body: `<p>${P.text}</p><p>Ancient scorch marks ring the Cold Store snow. For 1,000 years the Cake bloodline quietly hauled Revision Sponges up here on solstices to keep the Calorimetric Dragon in balance — until the Underworld Seal cracked.</p>`,
+      btn: 'Back away quietly →'
+    });
+  } else if (k === '7,1') {
+    const freed = S.chapter >= 2;
+    ADV.storyPopup({
+      kicker: freed ? 'Chapter 1 Complete · Empty Cage' : `Chapter 1 Objective · ${ADV.keys()}/3 Key Pieces`,
+      title: P.name,
+      theme: freed ? 'clue' : 'dusk',
+      pics: [{ src: icon('prof'), w: 96, alt: 'Professor Cake', style: freed ? 'opacity:.35;filter:grayscale(1)' : '' }],
+      badge: freed ? '✓ UNLOCKED: THANK-YOU NOTE SMUDGED WITH VOLCANIC ASH' : `🔑 KEY PIECES HELD: ${ADV.keys()}/3`,
+      body: freed
+        ? `<p>The iron door hangs wide open. Taped to the bars is a hastily scribbled note from Professor Cake — smudged with a suspicious streak of yellow volcanic sulphur.</p><p><i>“Back at the Cakelab! Do NOT go digging down the Abandoned Mine while I sort out my… totally normal lab equipment!”</i></p>`
+        : `<p>${P.text}</p><p>Win all three key pieces from <b>the Spore Lord</b>, <b>Granitus the Stone Golem</b>, and <b>the Acid Hydra</b> to unlock the cage in your world.</p>`,
+      btn: freed ? 'Check on Cake at the Cakelab →' : 'Hunt the key pieces →'
+    });
+  } else if (P.type === 'locked') {
+    ADV.storyPopup({
+      kicker: layerOf(k) ? 'Underworld · Sealed Passage' : 'Cakeland Border · Sealed Exit',
+      title: P.name,
+      theme: layerOf(k) ? 'under' : 'dusk',
+      pics: [{ src: icon(P.icon), w: 96, alt: P.name }],
+      badge: DOOR_BADGE[k] || '🔒 SEALED FOR A LATER CHAPTER',
+      body: `<p>${P.text}</p>`,
+      btn: 'Note in field journal →'
     });
   } else {
     ADV.storyPopup({
@@ -1205,13 +1328,37 @@ async function arrive(k, from) {
     return true;
   }
   if (P && (P.type === 'home' || P.type === 'rest')) {
-    if (S.restDay !== QE.TODAY) { const b = S.health; S.health = Math.min(ADV.stats().hp, S.health + HEAL.rest * (EVNOW() === 'rest' ? 2 : 1) + (FX().rest || 0)); S.restDay = QE.TODAY; QE.tally('rests'); if (S.health > b) LOG('•', `Rested at ${P.name}: +${S.health - b} Health`); toast(`${ui('bed')} You rest at ${P.name}: +${S.health - b} Health.`); }
-    else if (P.type === 'rest') toast(`${ui('bed')} You've already rested today. The kettle is still warm, though.`);
+    if (S.health >= ADV.stats().hp) {
+      toast(`${ui('bed')} Already at full Health — ${P.type === 'rest' ? 'the kettle is on whenever you need a breather.' : 'safe and cosy in the Cakelab.'}`);
+    } else if (S.restDay !== QE.TODAY) {
+      const b = S.health;
+      S.health = Math.min(ADV.stats().hp, S.health + HEAL.rest * (EVNOW() === 'rest' ? 2 : 1) + (FX().rest || 0));
+      S.restDay = QE.TODAY; QE.tally('rests');
+      if (S.health > b) LOG('•', `Rested at ${P.name}: +${S.health - b} Health`);
+      toast(`${ui('bed')} You rest at ${P.name}: +${S.health - b} Health.`);
+    } else if (P.type === 'rest') toast(`${ui('bed')} You've already rested today. The kettle is still warm, though.`);
     return true;
   }
   if (P && P.type === 'event') {
+    const isSpring = k === '16,29';
     if (S.puddleDay === QE.TODAY) toast(`${P.name} has nothing more for you today.`);
-    else { S.puddleDay = QE.TODAY; QE.tally('puddles'); if (Math.random() < .4) { const n = coinsX(EVNOW() === 'coins' ? 10 : 5); S.coins = S.coins + n; LOG('•', `Poked the puddle: +${n} coins`); toast(`You poke the puddle and fish out ${ui('coin')} ${n} coins.`); } else toast('You poke the puddle. It pokes back. You lose a sock.'); }
+    else {
+      S.puddleDay = QE.TODAY; QE.tally('puddles');
+      const roll = Math.random();
+      if (roll < .15) {
+        const bk = Object.keys(BL.BREWS), bid = bk[Math.floor(Math.random() * bk.length)], br = BL.BREWS[bid];
+        S.brews[bid] = (S.brews[bid] || 0) + 1;
+        LOG('•', `${P.name}: found ${br.name}`);
+        toast(isSpring ? `The hot spring burps up a sealed bottle: ${ui(br.px)} <b>${br.name}</b>!` : `You fish a sealed bottle out of the puddle: ${ui(br.px)} <b>${br.name}</b>!`);
+      } else if (roll < .52) {
+        const n = coinsX(EVNOW() === 'coins' ? 10 : 5);
+        S.coins = S.coins + n;
+        LOG('•', `${P.name}: +${n} coins`);
+        toast(isSpring ? `The hot spring bubbles up ${ui('coin')} <b>${n} warm mineral coins</b>!` : `You poke the puddle and fish out ${ui('coin')} <b>${n} coins</b>.`);
+      } else {
+        toast(isSpring ? 'The hot spring lets out a polite burp of steam and hands you a very warm, completely useless pebble.' : 'You poke the puddle. It pokes back. You lose a sock.');
+      }
+    }
     return true;
   }
   if (P && P.type === 'sight') {
@@ -1433,6 +1580,7 @@ function persist(extraOpts = {}) {
           S.brews = Object.assign({}, st.brews || {});
           S.bonus = st.bonus || 0;
           S.moves = BL.movesOf(st);
+          adminTopUp();
         }
         savedHealth = S.health; savedBrews = Object.assign({}, S.brews || {}); savedBonus = S.bonus || 0;
         ADV.save();
