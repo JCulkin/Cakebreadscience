@@ -1,5 +1,5 @@
-/* Breadventure Land — Act 2+ Expanded Continent Engine & World Data (Phase 1)
-   Loaded alongside bland.js with ZERO changes to live Act 1 / Chapter 2 (Cakeland Island 0..19, 0..25).
+/* Breadventure Land — Chapters 3–11 Expanded Continent Engine & World Data (Phase 1)
+   Loaded alongside bland.js with ZERO changes to live Chapters 1–2 (Cakeland Island 0..19, 0..33).
    100% Edexcel IGCSE Double Award (4SD0). Zero-admin deterministic Weekly Noticeboard, Daily Weather & Roaming NPCs. */
 const BL_EXP = (() => {
   const CCOLS = 60, CROWS = 38, HR = 20, HW3 = Math.sqrt(3) * HR;
@@ -888,14 +888,14 @@ const BL_EXP = (() => {
       <div style="background:#14131d;color:#fff;border:2px solid #111;font-family:Barlow,Arial,sans-serif;max-width:100%;overflow:hidden;box-sizing:border-box">
         <div style="padding:7px 10px;background:#1d1b29;border-bottom:1.5px solid #312e44;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-            <b style="font:900 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15">Act 2+ Continent (60×38)</b>
+            <b style="font:900 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15">Chapters 3–11 Continent (60×38)</b>
             <span id="expHudStats" style="font-size:12.5px;color:#fef08a;font-weight:700"></span>
             <span style="font-size:12px;color:#cbd5e1">${wx.icon} <b>${wx.name}</b></span>
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
             <button type="button" class="btn" id="expHubBtn" style="padding:4px 8px;font-size:12px;background:#dcfce7;color:#14532d">🏛 Hub</button>
             <button type="button" class="btn" id="expChainsBtn" style="padding:4px 8px;font-size:12px;background:#ede9fe;color:#4c1d95">⛓️ Chains</button>
-            <button type="button" class="btn" id="expLabBtn" style="padding:4px 8px;font-size:12px;background:#fee2e2;color:#7f1d1d">🕳️ Act 3</button>
+            <button type="button" class="btn" id="expLabBtn" style="padding:4px 8px;font-size:12px;background:#fee2e2;color:#7f1d1d">🕳️ First Lab</button>
             <button type="button" class="btn" id="expNoticeBtn" style="padding:4px 8px;font-size:12px;background:#fde047;color:#111">📋 Bounties</button>
             ${isDev ? `<button type="button" class="btn" id="expFogBtn" style="padding:4px 8px;font-size:12px;background:${fogOn ? '#334155' : '#16a34a'};color:#fff">${fogOn ? '🌫️ Fog: ON' : '👁️ Fog: OFF'}</button>` : ''}
             ${isDev ? '<button type="button" class="btn" id="expDevBtn" style="padding:4px 8px;font-size:12px;background:#fef9c3;color:#111;border-style:dashed">🛠 +5 Moves/+100c</button>' : ''}
@@ -981,8 +981,9 @@ const BL_EXP = (() => {
         }
       }
       const isBogSlow = b === 'bog' && !(st.steeds || []).includes('bin');
+      const adminFree = (typeof ADV !== 'undefined' && ADV.adminFreeMoves && ADV.adminFreeMoves());
       const freeChair = (st.activeSteed === 'chair' && (b === 'bridge' || b === 'gate_path')) || (st.activeClass === 'spring' && (b === 'cliff' || b === 'bridge'));
-      const costMoves = freeChair ? 0 : isBogSlow ? 2 : 1;
+      const costMoves = (adminFree || freeChair) ? 0 : isBogSlow ? 2 : 1;
       if (costMoves > 0 && BL_SYS.getMoves() < costMoves) {
         info.innerHTML = isBogSlow
           ? `<b>Sticky Bog!</b> Needs 2 moves to trudge through (or buy <b>Wheelie Bin with Ambitions</b> to glide across for 1 move!).`
@@ -996,8 +997,8 @@ const BL_EXP = (() => {
       nextSt.at = nextKey;
       if (!nextSt.visited.includes(nextKey)) nextSt.visited.push(nextKey);
       BL_SYS.save(nextSt);
-      const stepNote = freeChair ? ' · 🪑 Swivel Chair free spin!' : isBogSlow ? ' · 🫧 Bog slow (−2 moves; Wheelie Bin ignores!)' : '';
-      info.innerHTML = `<b>${canHop ? '🟠 Hopped' : 'Stepped'} to (${c},${r})</b> · Biome: <b>${b.toUpperCase()}</b> · Moves left: <b>${BL_SYS.getMoves()}</b>${stepNote}${softWarn}`;
+      const stepNote = adminFree ? ' · 🧙 Admin free moves' : freeChair ? ' · 🪑 Swivel Chair free spin!' : isBogSlow ? ' · 🫧 Bog slow (−2 moves; Wheelie Bin ignores!)' : '';
+      info.innerHTML = `<b>${canHop ? '🟠 Hopped' : 'Stepped'} to (${c},${r})</b> · Biome: <b>${b.toUpperCase()}</b> · Moves left: <b>${adminFree ? '∞' : BL_SYS.getMoves()}</b>${stepNote}${softWarn}`;
       draw();
       const hit = POIS.find(p => p.c === c && p.r === r);
       if (hit) triggerPoi(hit);
@@ -1053,7 +1054,8 @@ const BL_EXP = (() => {
       const sight = (st.charms && st.charms.includes('ruler')) ? 3 : 2;
       const isVis = (c, r) => !fogOn || visPts.some(p => hexDist(p, [c, r]) <= sight);
       if (hudStats && typeof BL_SYS !== 'undefined') {
-        hudStats.textContent = `🪙 ${BL_SYS.getCoins()}c · 👣 ${BL_SYS.getMoves()} moves · 📍 (${cur[0]},${cur[1]})`;
+        const adminFree = (typeof ADV !== 'undefined' && ADV.adminFreeMoves && ADV.adminFreeMoves());
+        hudStats.textContent = `🪙 ${BL_SYS.getCoins()}c · 👣 ${adminFree ? '∞' : BL_SYS.getMoves()} moves · 📍 (${cur[0]},${cur[1]})`;
       }
       svg.innerHTML = renderContinentSVG({
         wxId: wx.id, fogOn, isVis, layers, state: st, cur, isWalkable: isWalkableBiome, kevin, exam

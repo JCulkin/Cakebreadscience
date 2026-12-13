@@ -313,7 +313,7 @@ function buildPeople() {
   });
   S.people = PEOPLE.map(p => p.at);
 }
-let ME_FACE = PIXEL.portrait(ADV.look());
+let ME_FACE = PIXEL.portrait(ADV.look(), ADV.eq());
 let ME_FIG; try { ME_FIG = PIXEL.figure(ADV.eq(), ADV.look()); } catch (e) { ME_FIG = PIXEL.figure({}, PIXEL.DEFAULT); }
 const refreshMe = () => { try { ME_FACE = PIXEL.portrait(ADV.look(), ADV.eq()); ME_FIG = PIXEL.figure(ADV.eq(), ADV.look()); } catch (e) {} };
 /* admin test tools (12 Dec 2026): free moves for the teacher's account (topped back up to 99 whenever the map syncs) */
@@ -341,7 +341,8 @@ const svg = $('map');
 let walking = false;
 function lastStop() { return S.at; }
 /* staying put costs a move, so it's only offered where it does something: a fight, a camp, a rest or the puddle */
-function stayUseful(k) { const P = PLACES[k]; if (!P) return false;
+function stayUseful(k) { const P = PLACES[k];
+  if (!P) return layerOf(k) === 0 && k === roamK() && S.wrestleDay !== QE.TODAY;
   if (P.type === 'boss') return (P.ch || 1) <= S.chapter && S.boss[k] > 0;
   if (P.type === 'monster') return denHp(k) > 0;
   if (P.type === 'home' || P.type === 'rest') return S.restDay !== QE.TODAY;
@@ -592,7 +593,7 @@ function renderHud() {
     <div class="hp" title="Health recharges with missions (+${HEAL.mission} per right answer), flashcards (+${HEAL.card} per card) and resting in the Cakelab (+${HEAL.rest} a night)">${ui('heart')} <div class="bar"><i style="width:${S.health / s.hp * 100}%"></i></div>${S.health}/${s.hp}</div>
     ${!ADV.can('spells') ? `<div class="hp mana lk" title="Mana and spells unlock at level ${ADV.unlockLv('spells')}">${ui('mana')} <span>${ui('lock', 13)} Lv ${ADV.unlockLv('spells')}</span></div>` : `<div class="hp mana" title="Mana for spells: +1 per flashcard, +1 per 3 right mission answers, plus overnight refill (+1 + 1 per 10 Magic). Holds up to 10 + Magic.">${ui('mana')} <div class="bar"><i style="width:${S.mana / s.mana * 100}%;background:#8b5cf6"></i></div>${S.mana}/${s.mana}<button class="btn alt" id="spellBtn" style="padding:2px 8px;font-size:13px;margin-left:4px" ${shared ? '' : 'disabled title="Connect to the shared world to cast spells or drink brews"'}>Spells${ADV.can('shop') && brewN ? ` &amp; ${brewN} brew${brewN === 1 ? '' : 's'}` : ''}${S.shield ? ` · ${ui('shield', 14)}` : ''}${['aura','fizz','calm'].filter(b => S[b]).map(b => ` · ${ui(BL.BREWS[b].px, 14)}`).join('')}</button></div>`}
     <div class="st"><span title="Coins">${ui('coin')} ${S.coins}</span></div>
-    <div class="moves" title="${S.bonus ? `Includes ${S.bonus} extra from your teacher (kept until you use them)` : ''}">Moves ${S.moves > 8 ? `<b style="font-size:15px">${S.moves} left</b>` : S.moves ? [...Array(S.moves)].map((_, i) => `<span>${i + 1}</span>`).join('') : '<span class="used" style="width:auto;border-radius:11px;padding:0 7px">none left</span>'}${S.bonus ? ' ' + ui('gift', 15) : ''}</div></div>
+    <div class="moves" title="${ADMIN_FREE() ? 'Admin free moves active (unlimited exploring)' : S.bonus ? `Includes ${S.bonus} extra from your teacher (kept until you use them)` : ''}">Moves ${ADMIN_FREE() ? `<span style="width:auto;border-radius:11px;padding:0 8px;background:#facc15;color:#111;border:1.5px solid #111">∞</span>` : S.moves > 8 ? `<b style="font-size:15px">${S.moves} left</b>` : S.moves ? [...Array(S.moves)].map((_, i) => `<span>${i + 1}</span>`).join('') : '<span class="used" style="width:auto;border-radius:11px;padding:0 7px">none left</span>'}${!ADMIN_FREE() && S.bonus ? ' ' + ui('gift', 15) : ''}</div></div>
     <div class="hud-r">${conn === 'live' ? `<span class="conn ok" title="Synced with the shared world · boss fights happen at midnight">● Live · ${PEOPLE.length + 1} player${PEOPLE.length ? 's' : ''}</span>` : conn === 'connecting' ? `<span class="conn wait" title="Connecting to the shared world">◌ Connecting…</span>` : conn === 'other-tab' ? `<span class="conn off" title="Paused because the map is open in another window">● Open in another window</span>` : `<span class="conn off" title="Viewing map only — actions locked until reconnected">● Offline (view only)</span>`}
     <div class="tools"><button class="btn alt" id="meBtn" title="Find me on the map">${ui('pin', 15)}<span class="t"> Find me</span></button><button class="btn alt" id="repBtn" title="Morning report">${ui('scroll', 15)}<span class="t"> Report</span></button>${IS_ADMIN() ? `<button class="btn alt" id="adminBtn" title="Admin test tools: free moves, wizard look, set your level">🧙<span class="t"> Admin</span></button><button class="btn alt" id="peekBtn" title="Admin: look at the other layer">${LAYER ? '⬆' : '⬇'}<span class="t"> ${LAYER ? 'Surface' : 'Underworld'}</span></button><button class="btn alt" id="fogBtn" title="Admin: see the whole map">${revealAll ? `${ui('fog', 15)}<span class="t"> Fog on</span>` : `${ui('eye', 15)}<span class="t"> Whole map</span>`}</button>` : ''}</div></div>`;
   $('questbar').innerHTML = S.chapter < 2 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 1 · your quest</small><b>Free the Professor</b><span>${[0, 1, 2].map(i => `<span style="opacity:${i < ADV.keys() ? 1 : .22}">${ui('key', 15)}</span>`).join('')} ${ADV.keys()}/3 key pieces</span></div>`
@@ -649,7 +650,8 @@ let actionBusy = false;
    so he's always a proper fight. Once a day; win a brew (or two), coins and sometimes a random item. */
 const roamK = () => BL.roamerAt(QE.TODAY);
 async function wrestle() {
-  if (!shared || !isActiveTab() || actionBusy || S.wrestleDay === QE.TODAY || S.at !== roamK()) return;
+  if (!shared || !isActiveTab() || actionBusy || S.wrestleDay === QE.TODAY) return;
+  if (S.at !== roamK()) { toast(`<b>${BL.ROAMER.name}</b> just jogged off to flex on a nearby square — catch up with him!`); renderAll(); return; }
   actionBusy = true; S.wrestleDay = QE.TODAY;
   const lockedOk = await persist();   // lock today's match first so refreshing can't replay it
   actionBusy = false;
@@ -678,7 +680,11 @@ async function wrestle() {
         if (items.length) { const it = items[Math.floor(Math.random() * items.length)]; QE.game.bag = (QE.game.bag || []).concat(it.id); QE.game.lastLoot = it.id; got.push(`${ui('chest', 15)} ${esc(it.name)}`); } }
       QE.tally('wrestle_win'); LOG('•', `Beat ${R.name} at arm wrestling: ${got.map(g => g.replace(/<[^>]+>/g, '').trim()).join(', ')}`);
     } else { S.coins = S.coins + 3; QE.tally('wrestle_loss'); LOG('•', `Lost an arm wrestle to ${R.name}`); }
-    QE.gameChanged(); await persist();
+    QE.gameChanged();
+    const pool = QE.takePool(), stNow = ADV.stats();
+    if (pool.hp) S.health = Math.min(stNow.hp, S.health + pool.hp);
+    if (pool.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + pool.mana);
+    await persist();
     body.innerHTML = `<h2 style="margin:0">${win ? 'You win!' : `${esc(R.name)} wins`}</h2><img class="px" src="${icon(win ? 'flexer_tired' : 'flexer')}" width="96" alt="" style="display:block;margin:8px auto">${barHtml()}
       <p>${win ? R.win : R.lose}</p>${win ? `<p class="lt"><b>Prize:</b> ${got.join(' · ')}</p>` : `<p class="lt">+3 coins for trying. He'll be somewhere else tomorrow.</p>`}
       <button class="btn gold" id="wrDone">Back to the map</button>`;
@@ -687,9 +693,10 @@ async function wrestle() {
   const ask = () => {
     const q = nextQ(W.i); if (!q) return finish(W.bar > 50);
     let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : sh(q.o.map((o, j) => [o, j === 0]));
+    if (q.svg && typeof DQ !== 'undefined') opts = DQ.order(opts, o => o[0]).opts;
     body.innerHTML = `<h2 style="margin:0">${ui('sword')} Arm wrestle: ${esc(R.name)}</h2><div class="small">Question ${W.i + 1} · right answers push his arm down, wrong ones let him push yours · ${lvLabel(q)}</div>${barHtml()}
       <p class="cap" style="font-style:italic">${R.taunts[W.i % R.taunts.length]}</p>
-      <div class="dq">${nuc((q.tf !== undefined ? 'True or false? ' : '') + q.q)}</div><div class="dopts">${opts.map(([t], j) => `<button class="dopt" data-idx="${j}">${nuc(t)}</button>`).join('')}</div><div id="wrFb"></div>`;
+      ${typeof DQ !== 'undefined' ? DQ.fig(q) : ''}<div class="dq">${nuc((q.tf !== undefined ? 'True or false? ' : '') + q.q)}</div><div class="dopts">${opts.map(([t], j) => `<button class="dopt" data-idx="${j}">${nuc(t)}</button>`).join('')}</div><div id="wrFb"></div>`;
     body.querySelectorAll('.dopt').forEach(b => b.onclick = () => {
       if (!shared || !isActiveTab()) return;
       const idx = +b.dataset.idx, ok = !!(opts[idx] && opts[idx][1]);
@@ -735,7 +742,8 @@ async function delve(k) {
     const p = QE.takePool(), stNow = ADV.stats();
     if (p.hp) S.health = Math.min(stNow.hp, S.health + p.hp);
     if (p.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + p.mana);
-    QE.gameChanged(); await persist(); renderAll();
+    QE.gameChanged();
+    await persist(); renderAll();
   };
   function ask() {
     const q = D.qs[D.i]; let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : sh(q.o.map((o, j) => [o, j === 0]));
@@ -1097,8 +1105,11 @@ function openStoryScene(k) {
       portrait: vancePortrait,
       badge: '✒️ RED-INK STYLUS SPOTTED ON THE MAINLAND SHORE',
       body: `<p>Through the western mist across the snapped bridge, a sharp-eyed figure in a Crammer's cloak taps a glowing <b>Red-Ink Stylus</b> against a clipboard.</p>
-        <p><i>“Unapproved island tremors… three off-syllabus Misconceptions… zero marks for containment.”</i></p>
-        <p>They glance up, catch sight of you, and slip back toward the distant lights of <b>Lab City</b> before you can call across.</p>`,
+        <p><i>“Unapproved island tremors… three off-syllabus Misconceptions… zero marks for containment.”</i></p>`,
+      choices: [
+        { label: '💬 “Who are you — and what happened in Year 0?”', reply: '<b>Prefect Vance:</b> <i>“Year 0 is not on the exam specification. Keep your feet on your little island until the Inspectorate issues Form 42-B.”</i>' },
+        { label: '💬 “You can\'t mark a living Misconception zero marks!”', reply: '<b>Prefect Vance:</b> <i>“Watch me. One tap of my Red-Ink Stylus suppresses them cleanly — no messy understanding required.”</i> (Vance vanishes into the mist toward Lab City.)' }
+      ],
       btn: 'Step back from the edge →'
     });
   } else {
@@ -1118,7 +1129,8 @@ function openStoryScene(k) {
    making camp at a boss, a critter knocking you out, or running out of moves. Only boss fights wait for midnight (bland.js). */
 const EVNOW = () => BL.eventOf(BL.world ? BL.world.day : QE.TODAY).id;   // events apply to everyone; only their banner is level-gated
 const monsterCoins = () => coinsX(EVNOW() === 'coins' ? 16 : 8);
-function spendMove() {   // normal moves first, then the teacher's extra ones
+function spendMove() {   // normal moves first, then the teacher's extra ones (admin free moves never drain!)
+  if (ADMIN_FREE()) { adminTopUp(); return true; }
   if (S.moves <= 0) return false;
   if (S.moves - (S.bonus || 0) <= 0) S.bonus = Math.max(0, (S.bonus || 0) - 1);
   S.moves--; return true;
@@ -1161,7 +1173,25 @@ async function arrive(k, from) {
   }
   S.at = k; if (!S.visited.includes(k)) S.visited.push(k);
   if (chestAt(k)) { await openChest(k); return true; }
-  if (layerOf(k) === 0 && k === roamK() && k !== from) { toast(`${ui('sword')} <b>${BL.ROAMER.name}</b> is here, flexing. ${S.wrestleDay === QE.TODAY ? 'You\'ve already wrestled him today.' : 'Challenge him to an arm wrestle!'}`); return true; }
+  if (layerOf(k) === 0 && k === roamK() && k !== from) {
+    if (S.wrestleDay === QE.TODAY) {
+      toast(`${ui('sword')} <b>${BL.ROAMER.name}</b> is catching his breath here. You've already arm-wrestled him today!`);
+    } else if (ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: 'Roaming Challenger · One-Day Match',
+        title: BL.ROAMER.name,
+        theme: 'day',
+        speaker: 'Flex Lactic · Anaerobic Champion',
+        portrait: icon('flexer'),
+        badge: '💪 SCALES WITH YOUR LEVEL · WIN COINS, BREWS & RARE LOOT',
+        body: `<p>${BL.ROAMER.taunts[Math.floor(Math.random() * BL.ROAMER.taunts.length)]}</p><p>${BL.ROAMER.text}</p>`,
+        btn: '💪 Arm Wrestle Now!',
+        onAction: () => setTimeout(() => wrestle(), 40),
+        secondaryBtn: 'Maybe later'
+      });
+    }
+    return true;
+  }
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && S.boss[k] > 0) {
     S.camp = { k, n: (S.camp && S.camp.k === k ? S.camp.n : 0) + 1, day: BL.world.day };
     QE.tally('attacks'); LOG('•', `Camped at ${P.name}: ${S.camp.n} attack${S.camp.n > 1 ? 's' : ''} ready for midnight`); toast(`${ui('camp')} ${S.camp.n === 1 ? `You make camp by ${P.name}, ready for battle at midnight.` : `Another attack ready for midnight: ${S.camp.n} in all.`}`);
@@ -1439,12 +1469,13 @@ function fromShared() {
   S.joinedMap = true;
   S.chapter = BL.chapterOf(st); S.boss = BL.bossView(w, st); S.chests = Object.assign({}, w.chests || {});
   if (S.chapter < 2 && S.rescueSeen) S.rescueSeen = false;   // rolled back to Chapter 1: show the rescue again when they really free him
+  if (S.chapter < 3 && S.ch3Seen) S.ch3Seen = false;         // rolled back below Chapter 3: replay the Chapter 3 reveal when they earn it
   S.day = BL.dayNum(w.day); S.dayNo = S.day - BL.dayNum(w.started || w.day) + 1;
   Object.assign(S, { at: st.at || BL.HOME, health: st.health, mana: st.mana || 0, moves: BL.movesOf(st), bonus: st.bonus || 0, visited: st.visited || [BL.HOME], lifted: st.lifted || [],
     shield: !!st.shield, aura: !!st.aura, fizz: !!st.fizz, calm: !!st.calm, dens: st.dens || {}, delve: st.delve || {}, depth: st.depth || {}, under: !!st.under, brews: st.brews || {}, report: st.report || null, reportDay: st.reportDay || null, big: !!st.big,
     camp: st.camp && st.camp.day === w.day && st.at === st.camp.k ? st.camp : null, restDay: st.restDay || null, puddleDay: st.puddleDay || null, wrestleDay: st.wrestleDay || null });
   S.plan = [];   // (no more planning: kept empty for older readers)
-  adminTopUp();
+  refreshMe(); adminTopUp();
   savedHealth = S.health; savedBrews = Object.assign({}, S.brews || {}); savedBonus = S.bonus || 0;
   buildPeople(); ADV.save(); noteBossHits();
 }
@@ -1631,10 +1662,11 @@ async function start(manual) {
     const showRep = () => { if ((S.seenRep || {})[BL.uid] === (S.reportDay || 'first')) return;
       if (S.report && !S.big) { S.seenRep = S.seenRep || {}; S.seenRep[BL.uid] = S.reportDay; ADV.save(); const safeLines = BL.safeReport(S.report); toast((safeLines[safeLines.length - 1] || '').replace(/<\/?p[^>]*>/g, '') + (safeLines.some(l => /chests? ha(s|ve) appeared/.test(l)) ? `<br>${ui('chest')} New treasure on the map!` : '')); }   // a quiet night: just the new moves
       else showReport(); };
-    const afterRescue = () => ch3Now ? ADV.storyChapter3(showRep) : showRep();
+    const foundSeal = (S.visited || []).includes('13,23');
+    const afterRescue = () => ch3Now ? ADV.storyChapter3(showRep, foundSeal) : showRep();
     if (!S.storySeen) ADV.storyIntro(() => rescueNow ? ADV.storyRescue(afterRescue) : afterRescue());
     else if (rescueNow) ADV.storyRescue(afterRescue);
-    else if (ch3Now) ADV.storyChapter3(showRep);
+    else if (ch3Now) ADV.storyChapter3(showRep, foundSeal);
     else showRep();
   } catch (e) {
     console.error('Breadventure Land', e);
@@ -1649,7 +1681,7 @@ setTimeout(() => {
 }, 8000);
 QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false); if (window.refreshExpEntry) window.refreshExpEntry(); }); start(false);
 
-/* Phase 1-4 Act 2+ Continent Integration (Zero impact on live Act 1 / Chapter 2!) */
+/* Chapters 3-11 Continent Integration (Zero impact on live Chapters 1-2!) */
 (() => {
   if (typeof BL_EXP === 'undefined') return;
   const qp = new URLSearchParams(location.search);

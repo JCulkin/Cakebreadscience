@@ -1,5 +1,5 @@
 /* Breadventure Land — Phase 2 Hub & Progression Systems (Guilds, Classes, Steeds, Familiars, Lunchbox, Mall & Gate Checks)
-   Zero changes to live Act 1 / Chapter 2 state. Stores expansion progress under its own localStorage/ADV.S.exp slice.
+   Zero changes to live Chapters 1–2 state. Stores expansion progress under its own localStorage/ADV.S.exp slice.
    100% Edexcel IGCSE Double Award (4SD0). */
 const BL_SYS = (() => {
   const KEY_BASE = 'cbs.bv.exp.p2.v1';
@@ -334,6 +334,7 @@ const BL_SYS = (() => {
   let moveSaveChain = Promise.resolve();
   function spendMoves(count = 1) {
     if (!canActNow()) return false;
+    if (typeof ADV !== 'undefined' && ADV.adminFreeMoves && ADV.adminFreeMoves()) return true;
     count = Math.max(1, Math.round(count || 1));
     if (getMoves() < count) return false;
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {

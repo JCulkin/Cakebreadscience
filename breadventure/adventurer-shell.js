@@ -53,7 +53,7 @@ const ADV = (() => {
      ("No moves left today") and lost their +1 revision move. It now belongs to one account and starts fresh for another. */
   function claim() {
     if (!QE.known || !QE.user || S.owner === QE.user.uid) return;
-    const keep = S.owner ? {} : { storySeen: S.storySeen, rescueSeen: S.rescueSeen, seenRep: S.seenRep, bossSeen: S.bossSeen };   // an older copy with no owner: probably theirs
+    const keep = S.owner ? {} : { storySeen: S.storySeen, rescueSeen: S.rescueSeen, ch3Seen: S.ch3Seen, seenRep: S.seenRep, bossSeen: S.bossSeen };   // an older copy with no owner: probably theirs
     Object.keys(S).forEach(k => delete S[k]); Object.assign(S, DEF(), keep, { owner: QE.user.uid }); save();
   }
   claim(); QE.onChange(claim);
@@ -368,6 +368,16 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
 .advstory .dlg .port img{image-rendering:pixelated;max-width:86px;max-height:86px}
 .advstory .dlg .spk{font:900 15px 'Barlow Condensed',Arial;text-transform:uppercase;letter-spacing:.8px;color:#7c3aed;margin-bottom:3px}
 .advstory .clue-pill{display:inline-block;margin:4px 0 6px;padding:4px 9px;background:#fef08a;border:2px solid #111;font:800 12px ui-monospace,Consolas,monospace;color:#713f12}
+.advstory .choices{display:grid;gap:6px;margin:10px 0 4px}
+.advstory .ch-btn{text-align:left;padding:8px 11px;background:#fff;color:#111;border:2px solid #111;font:700 14.5px Barlow,Arial;cursor:pointer;box-shadow:2px 2px 0 #111}
+.advstory .ch-btn:hover{background:#fef9c3}
+.advstory .ch-btn.picked{background:#111;color:#facc15}
+.advstory .ch-reply{margin-top:8px;padding:9px 11px;background:#fef9c3;border-left:4px solid #b45309;font-size:15px;color:#18181b;display:none}
+.advstory .ch-reply.on{display:block}
+.advstory .btn-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.advstory .btn-row .go{flex:1;margin-top:0;min-width:160px}
+.advstory .go.sec{background:#e5e7eb;color:#111}
+.advstory .go.sec:hover{background:#d4d4d8}
 .advstory p{font-size:16.5px;margin:8px 0;line-height:1.48;color:#18181b}
 .advstory .go{display:block;width:100%;margin-top:14px;background:#facc15;color:#111;border:2.5px solid #111;box-shadow:0 3px 0 #000;font:800 18px Barlow,Arial;padding:10px;cursor:pointer}
 .advstory .go:hover{background:#fde047}
@@ -385,11 +395,32 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     m.querySelector('.go').focus();
     return m;
   }
-  function storyPopup({ kicker = '', title = '', theme = '', pics = [], speaker = '', portrait = '', badge = '', body = '', btn = 'Continue →', onClose } = {}) {
+  function storyPopup({ kicker = '', title = '', theme = '', pics = [], speaker = '', portrait = '', badge = '', body = '', choices = [], btn = 'Continue →', onAction, secondaryBtn = '', onClose } = {}) {
     const picHtml = pics.length ? `<div class="pics${theme ? ' ' + theme : ''}">${pics.map(p => `<img src="${p.src}" width="${p.w || 92}" alt="${p.alt || ''}"${p.style ? ` style="${p.style}"` : ''}>`).join('')}</div>` : '';
     const dlgHtml = speaker ? `<div class="dlg"><div class="port">${portrait ? `<img src="${portrait}" alt="${speaker}">` : ''}</div><div><div class="spk">${speaker}</div>${body}</div></div>` : body;
     const badgeHtml = badge ? `<div class="clue-pill">${badge}</div>` : '';
-    return storyModal(`${kicker ? `<div class="ch">${kicker}</div>` : ''}<h2>${title}</h2>${picHtml}${badgeHtml}${dlgHtml}`, btn, onClose);
+    const chHtml = choices.length ? `<div class="choices">${choices.map((c, i) => `<button type="button" class="ch-btn" data-ch="${i}">${c.label}</button>`).join('')}</div><div class="ch-reply" id="advChReply"></div>` : '';
+    const m = storyModal(`${kicker ? `<div class="ch">${kicker}</div>` : ''}<h2>${title}</h2>${picHtml}${badgeHtml}${dlgHtml}${chHtml}`, btn, onAction || onClose);
+    if (secondaryBtn) {
+      const goBtn = m.querySelector('.go'), row = document.createElement('div');
+      row.className = 'btn-row';
+      goBtn.parentNode.insertBefore(row, goBtn);
+      row.appendChild(goBtn);
+      const sec = document.createElement('button');
+      sec.type = 'button'; sec.className = 'go sec'; sec.textContent = secondaryBtn;
+      sec.onclick = () => { m.remove(); onClose && onClose(); };
+      row.appendChild(sec);
+    }
+    if (choices.length) {
+      const rep = m.querySelector('#advChReply');
+      m.querySelectorAll('.ch-btn').forEach(b => b.onclick = () => {
+        const c = choices[+b.dataset.ch]; if (!c) return;
+        m.querySelectorAll('.ch-btn').forEach(x => x.classList.toggle('picked', x === b));
+        if (rep && c.reply) { rep.innerHTML = c.reply; rep.classList.add('on'); }
+        if (c.onPick) c.onPick();
+      });
+    }
+    return m;
   }
   function storyIntro(onClose) {
     const m = storyModal(`<div class="ch">Chapter 1</div><h2>The Professor is missing</h2>
@@ -408,12 +439,17 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
       <p><b>Chapter 2 begins:</b> tremors shake Cakeland Island. Three deeply confused Misconceptions stir in the outer wastes — <b>the Superbug</b> (Petri Swamp), <b>the Rust Wyrm</b> (Scrap Heap Hills) and <b>the Half-Life Horror</b> (Old Reactor) — and somebody has pried the boards off <b>The Abandoned Mine</b>.</p>`,
       'Investigate Chapter 2 →', () => { S.rescueSeen = true; save(); onClose && onClose(); });
   }
-  function storyChapter3(onClose) {
+  function storyChapter3(onClose, foundSeal = true) {
+    const body = foundSeal
+      ? `<div class="clue-pill">🔎 CLUE FOUND: Professor Cake's Sulphur-Stained Goggle + Brass Conduit</div>
+        <p>You have calmed all three Chapter 2 Misconceptions and traced the tremors down beneath the Abandoned Mine — right to the cracked <b>First-Lab Vent Pipe</b> where Professor Cake's missing goggle lay wedged beside the brass conduit needed to mend the Broken Bridge.</p>
+        <p>Across the western sea mist, a figure in a Crammer's cloak — <b>Prefect Vance</b> — was spotted tapping a glowing <b>Red-Ink Stylus</b>, muttering about <i>“unapproved island tremors.”</i> Professor Cake unrolls his ancestor's blueprints: the crossing to <b>Lab City</b> and the mainland is nearly ready.</p>`
+      : `<div class="clue-pill">🧭 NEXT LEAD: Descend the Abandoned Mine to the Underworld Pipeworks</div>
+        <p>You have calmed all three Chapter 2 Misconceptions across Cakeland! Yet Professor Cake still hasn't explained his missing left goggle or the sulphur smell — and he says he needs an intact <b>brass conduit</b> from the deep pipeworks beneath <b>The Abandoned Mine</b> to repair the Broken Bridge.</p>
+        <p>Meanwhile, across the western mist, a stern figure in a Crammer's cloak — <b>Prefect Vance</b> — was spotted tapping a glowing <b>Red-Ink Stylus</b>. Dig down the Mine and inspect the rattling <b>First-Lab Vent Pipe</b> to uncover what Cake is hiding!</p>`;
     return storyModal(`<div class="ch">Chapter 2 complete · Chapter 3 unlocked</div><h2>The Missing Goggle &amp; The Broken Bridge</h2>
       <div class="pics under"><img src="${icon('ventpipe')}" width="84" alt="Cracked Underworld Seal"><img src="${icon('bridge')}" width="88" alt="The Broken Bridge"><img src="${icon('magmaw')}" width="90" alt="Magmaw"></div>
-      <div class="clue-pill">🔎 CLUE FOUND: Professor Cake's Sulphur-Stained Goggle + Brass Conduit</div>
-      <p>You have calmed all three Chapter 2 Misconceptions and traced the tremors down beneath the Abandoned Mine — right to the cracked <b>First-Lab Vent Pipe</b> where Professor Cake's missing goggle lay wedged beside the brass conduit needed to mend the Broken Bridge.</p>
-      <p>Across the western sea mist, a figure in a Crammer's cloak — <b>Prefect Vance</b> — was spotted tapping a glowing <b>Red-Ink Stylus</b>, muttering about <i>“unapproved island tremors.”</i> Professor Cake unrolls his ancestor's blueprints: the crossing to <b>Lab City</b> and the mainland is nearly ready.</p>`,
+      ${body}`,
       'Back to Cakeland →', () => { S.ch3Seen = true; save(); onClose && onClose(); });
   }
   /* key pieces = chapter-1 bosses the class has beaten */

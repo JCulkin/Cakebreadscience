@@ -1,5 +1,5 @@
-/* Breadventure Land — Phase 4: Multi-Zone Quest Chains, Zone Boss Battles & Act 3 Finale (The Buried First Lab + 5 Dilemmas)
-   100% Edexcel IGCSE Double Award (4SD0). Zero impact on live Act 1 / Chapter 2. */
+/* Breadventure Land — Phase 4: Multi-Zone Quest Chains, Zone Boss Battles & Chapter 11 Finale (The Buried First Lab + 5 Dilemmas)
+   100% Edexcel IGCSE Double Award (4SD0). Zero impact on live Chapters 1–2. */
 const BL_END = (() => {
   const KEY_BASE = 'cbs.bv.exp.p4.v1';
   const storageKey = () => KEY_BASE + '.' + ((typeof QE !== 'undefined' && QE.user && QE.user.uid) ? QE.user.uid : 'anon');

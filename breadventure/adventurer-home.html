@@ -209,7 +209,9 @@ function renderLand() {
     : `<img src="${ADV.icon('prof')}" alt="The Professor" style="height:84px">`;
   $('scene').innerHTML = `<img class="drag" src="${ADV.icon('dragonzz')}" alt="${ADV.DRAGON} the dragon, asleep"><img class="me" src="${PIXEL.figure(ADV.eq(), ADV.look())}" alt="You">` +
     foes.slice(0, 2).map(foe).join('') + prof + foes.slice(2).map(foe).join('');
-  $('landKick').innerHTML = ch < 2 ? `Chapter 1 · everyone's quest: free the Professor · ${k}/3 ${ui('key', 14)}` : 'Chapter 2 · the monsters wake';
+  $('landKick').innerHTML = ch < 2 ? `Chapter 1 · your quest: free the Professor · ${k}/3 ${ui('key', 14)}`
+    : ch < 3 ? `Chapter 2 · your quest: the monsters wake · ${BL.CH2.filter(x => hp[x] === 0).length}/3`
+    : 'Chapter 3 · Across the Broken Bridge · mainland opens soon';
   const p = ADV.pending(), extra = s.gear.fx.revise ? 1 : 0;
   const mv0 = S.moves || 0, cap = (S.joined === QE.TODAY ? BL.FIRST_MOVES : BL.MOVE_BANK) + 1 + extra;
   const mv = p.move ? Math.max(mv0, Math.min(cap, mv0 + p.move)) : mv0;
@@ -234,7 +236,12 @@ async function landLive() {
     else { S.moves = BL.movesOf(st); S.joined = st.joined || null; S.health = st.health ?? S.health; S.mana = st.mana || 0; S.chapter = BL.chapterOf(st); S.boss = BL.bossView(w, st);
       S.plan = []; S.camp = st.camp && st.camp.day === w.day && st.at === st.camp.k ? st.camp : null; }
     S.chestsUp = w ? Object.keys(w.chests || {}).filter(k => !BL.isUnder(k) || st && st.under).length : 0;
-    ADV.save(); document.querySelectorAll('#landKick ~ .small').forEach(x => x.remove()); renderLand();
+    ADV.save();
+    /* Refresh portrait & level once auth resolves (so admin wizard look / level override show immediately) */
+    const sNow = ADV.stats();
+    try { $('fig').src = PIXEL.figure(ADV.eq(), ADV.look()); } catch (e) {}
+    if ($('lvl')) $('lvl').textContent = `Level ${sNow.l}`;
+    document.querySelectorAll('#landKick ~ .small').forEach(x => x.remove()); renderLand();
   } catch (e) { console.warn('Cakelab: shared world not read', e); }
 }
 landLive(); QE.onChange(landLive);
