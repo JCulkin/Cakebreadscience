@@ -179,7 +179,7 @@ const isNew = QS.has('new') || !ADV.hasLook();
 let mode = (isNew || QS.get('tab') === 'look') ? 'look' : 'gear';
 let view = 'gear';
 
-let base = load(KEY_BASE) || Object.assign({}, PIXEL.DEFAULT);
+let base = load(KEY_BASE) || Object.assign({}, PIXEL.DEFAULT), baseDirty = false;
 const byId = Object.fromEntries(ADV_ITEMS.map(i => [i.id, i]));
 const STARTER_IDS = ADV_ITEMS.filter(i => i.from === 'Starter outfit').map(i => i.id);
 const STARTER_EQ = { head: 'paperhat', top: 'jumper', bottom: 'joggers', shoes: 'oddsocks', lhand: 'crisps', rhand: 'ruler' };
@@ -254,6 +254,19 @@ function nameStatus() {
   $('namest').innerHTML = p ? `<b>${escH(p)}</b> is waiting for your teacher to approve it. Until then you're shown as <b>${escH(shown)}</b>${QE.user ? '' : ' Sign in so it can be sent.'}` : '';
 }
 
+function compareBox(it) {
+  if (!it || eq[slot] === it.id || !canWear(it)) return '';
+  const curG = ADV_GEAR(eq), nxtG = ADV_GEAR(ADV_PUT(eq, it, slot));
+  const diffs = [['str', 'Strength'], ['hp', 'Health'], ['mag', 'Magic']].map(([k, lbl]) => {
+    const d = (nxtG[k] || 0) - (curG[k] || 0);
+    return d ? `<span style="color:${d > 0 ? '#15803d' : '#b91c1c'};font-weight:800">${d > 0 ? '+' : '−'}${Math.abs(d)} ${lbl}</span>` : '';
+  }).filter(Boolean);
+  let setNote = '';
+  if (nxtG.set && nxtG.set !== curG.set) setNote = ` · <span style="color:#15803d;font-weight:800">★ Activates ${ADV_SETS[nxtG.set].name} set (+15%)!</span>`;
+  else if (curG.set && !nxtG.set) setNote = ` · <span style="color:#b45309;font-weight:800">⚠️ Breaks ${ADV_SETS[curG.set].name} set</span>`;
+  if (!diffs.length && !setNote) return '<div class="ds" style="margin-top:3px">Same base stats as what you\'re wearing.</div>';
+  return `<div class="ds" style="margin-top:3px"><b>If worn:</b> ${diffs.join(' · ') || 'same base stats'}${setNote}</div>`;
+}
 function render() {
   const isLook = mode === 'look';
   $('gearHead').classList.toggle('hidden', isLook);
@@ -305,7 +318,7 @@ function render() {
         <div><span class="tag" style="--c:var(--${it.r})">${ADV_TAG(it)}</span>
           <div class="dn">${it.name}</div>
           <div class="ds">${ADV_WHERE(it)}${it.s ? ` · <b style="color:${ADV_SETS[it.s].col}">${SUBJ[it.s]}</b>` : ''}</div>
-          ${ADV_STATS_TXT(it) ? `<div class="dst">${ADV_STATS_TXT(it)}</div>` : ''}${fx.map(f => `<div class="dfx">★ ${f}</div>`).join('')}
+          ${ADV_STATS_TXT(it) ? `<div class="dst">${ADV_STATS_TXT(it)}</div>` : ''}${fx.map(f => `<div class="dfx">★ ${f}</div>`).join('')}${compareBox(it)}
           <div class="dd">${it.d}</div>
           <div class="ds">Got it from: ${it.legend ? 'top of the ' + it.legend + ' board over the last 7 days — keep practising to keep it!' : it.from}</div>
           <div class="acts">${eq[slot] === it.id ? `<button type="button" class="btn alt" data-off="1">Take it off</button>`
@@ -338,6 +351,7 @@ document.addEventListener('click', e => {
   const gBtn = e.target.closest('[data-g]');
   if (gBtn) {
     const g = gBtn.dataset.g, val = gBtn.dataset.v;
+    baseDirty = true;
     if (g === 'extras') { const st = new Set(base.extras || []); st.has(val) ? st.delete(val) : st.add(val); base.extras = [...st]; }
     else if (g === 'hair') {
       const wasCloth = !!O.hair.find(h => h.id === base.hair)?.cloth, isCloth = !!O.hair.find(h => h.id === val)?.cloth;
@@ -359,6 +373,7 @@ const checkNick = () => { const v = $('nick').value.trim(), e = v ? QE.checkName
 $('reroll').onclick = () => { nick = newNick(); $('nick').value = nick; checkNick(); $('saved').textContent = ''; render(); };
 $('nick').addEventListener('input', e => { nick = e.target.value; checkNick(); $('saved').textContent = ''; });
 $('rand').onclick = () => {
+  baseDirty = true;
   const r = l => l[Math.random() * l.length | 0].id;
   base.skin = r(O.skin); base.hair = r(O.hair); base.hc = r(colours()); base.eyes = r(O.eyes); base.mouth = r(O.mouth);
   base.extras = O.extras.filter(() => Math.random() < .22).map(o => o.id);
@@ -384,7 +399,7 @@ $('saveLook').onclick = async () => {
 function saveEq() { try { localStorage.setItem(KEY_EQ, JSON.stringify(eq)); } catch (e) {} QE.syncLook(); ADV.syncPub(); }
 
 QE.onChange(() => {
-  if (mode === 'gear') base = ADV.look();
+  if (!baseDirty || mode === 'gear') base = ADV.look();
   if (!eqDirty) { eq = ADV.rawEq ? ADV.rawEq() : ADV.eq(); pruneEq(false); if (!sel || !byId[sel]) sel = eq[slot] || null; }
   if (document.activeElement !== $('nick')) nick = QE.game.nickPending || approved();
   (ADV.S.bag || []).forEach(id => OWNED.add(id));

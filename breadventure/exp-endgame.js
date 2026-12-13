@@ -455,7 +455,7 @@ const BL_END = (() => {
 
   function pickQs(sci, n = 3, excludeIds = null) {
     const pool = (typeof QUESTIONS !== 'undefined' && Array.isArray(QUESTIONS))
-      ? QUESTIONS.filter(q => !q.gen && !q.dg && Array.isArray(q.o) && q.o.length >= 2 && (!sci || (q.s || '').toLowerCase().startsWith(sci)) && (!excludeIds || !excludeIds.has(q.id)))
+      ? QUESTIONS.filter(q => !q.gen && !q.dg && Array.isArray(q.o) && q.o.length >= 2 && (!window.CBSCourse || CBSCourse.has(q.s)) && (!sci || (q.s || '').toLowerCase().startsWith(sci)) && (!excludeIds || !excludeIds.has(q.id)))
       : [];
     const chosen = [];
     if (pool.length >= n) {
@@ -468,7 +468,12 @@ const BL_END = (() => {
         { q: 'Where does aerobic respiration mainly take place in a eukaryotic cell?', o: ['Mitochondria', 'Chloroplast', 'Cell wall', 'Vacuole'] }
       );
     }
-    return chosen.slice(0, n).map(q => ({ q: nuc(q.q), opts: shuffleOpts(q.o).map(o => ({ text: nuc(o.text), ok: o.ok })), x: nuc(q.x || ''), raw: q, recorded: false }));
+    return chosen.slice(0, n).map(q => {
+      let opts = shuffleOpts(q.o).map(o => ({ text: nuc(o.text), ok: o.ok }));
+      if (q.svg && typeof DQ !== 'undefined' && DQ.order) opts = DQ.order(opts, o => o.text).opts;
+      const fig = (q.svg && typeof DQ !== 'undefined' && DQ.fig) ? DQ.fig(q) : '';
+      return { q: nuc(q.q), opts, fig, x: nuc(q.x || ''), raw: q, recorded: false };
+    });
   }
 
   function hasVisitedBiome(s, biome) {
@@ -492,6 +497,7 @@ const BL_END = (() => {
 
       const quizHtml = activeQuiz ? `<div style="border:2px solid #7c3aed;background:#faf5ff;padding:10px 12px;margin-bottom:10px">
         <div style="font-size:13px;font-weight:800;color:#5b21b6;margin-bottom:5px">🔬 Science Check for ${activeQuiz.chain.name} (Step ${activeQuiz.step + 1}/3)</div>
+        ${activeQuiz.q.fig ? `<div style="margin-bottom:6px">${activeQuiz.q.fig}</div>` : ''}
         <div style="font-size:14px;font-weight:700;margin-bottom:7px">${activeQuiz.q.q}</div>
         <div style="display:grid;gap:5px">${activeQuiz.q.opts.map((o, i) => `<button type="button" data-cq="${i}" style="text-align:left;padding:6px 9px;font:700 13px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
         <div id="cqFb" style="margin-top:5px;font-size:12.5px;font-weight:700;color:#dc2626"></div>
@@ -615,7 +621,7 @@ const BL_END = (() => {
         <div style="font-size:13px;color:#e5e5e5;margin-bottom:8px">${b.mech} · <b>Boss HP:</b> ${'❤️'.repeat(Math.max(0, hp)) || '💀 DEFEATED!'}</div>
         ${done
           ? `<div style="padding:10px;background:#14532d;border:2px solid #22c55e;font-size:14px"><b>🏆 VICTORY!</b> You defeated ${b.name} — ${rewardNote || 'Victory recorded!'}</div>`
-          : `<div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
+          : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
              <div style="display:grid;gap:6px">${q.opts.map((opt, i) => `<button type="button" data-ba="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #666;background:#292524;color:#fff;cursor:pointer">${opt.text}</button>`).join('')}</div>
              <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
                ${hasHighlighter && !hintUsed ? '<button type="button" id="bsHintBtn" style="padding:3px 8px;font:700 12px Barlow;border:1.5px solid #facc15;background:#fef08a;color:#111;cursor:pointer">🖍️ Use Highlighter Hint (1/fight)</button>' : ''}
@@ -708,6 +714,7 @@ const BL_END = (() => {
       if (gateQuiz) {
         body = `<div style="border:2px solid #dc2626;background:#fff5f5;padding:10px 12px;margin-bottom:8px">
           <div style="font-size:13px;font-weight:800;color:#991b1b;margin-bottom:5px">🔐 M.A.R.V.-42 First-Lab Security Check (${(window.CBSCourse && CBSCourse.label) || 'Science (Double Award)'})</div>
+          ${gateQuiz.fig ? `<div style="margin-bottom:6px">${gateQuiz.fig}</div>` : ''}
           <div style="font-size:14px;font-weight:700;margin-bottom:7px">${gateQuiz.q}</div>
           <div style="display:grid;gap:5px">${gateQuiz.opts.map((o, i) => `<button type="button" data-flq="${i}" style="text-align:left;padding:6px 9px;font:700 13px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
           <div id="flqFb" style="margin-top:5px;font-size:12.5px;font-weight:700;color:#dc2626"></div>
@@ -818,7 +825,7 @@ const BL_END = (() => {
         <div style="font-size:13px;color:#e5e5e5;margin-bottom:8px">${d.mech} · <b>HP:</b> ${'💙'.repeat(Math.max(0, hp)) || '✓ CLEARED!'}</div>
         ${done
           ? `<div style="padding:9px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>✓ SOLO DEN CLEARED!</b> ${rewardNote}</div>`
-          : `<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
+          : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
              <div style="display:grid;gap:6px">${q.opts.map((opt, i) => `<button type="button" data-da="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #52525b;background:#27272a;color:#fff;cursor:pointer">${opt.text}</button>`).join('')}</div>
              <div id="dnMsg" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
       </div>`;
@@ -878,7 +885,7 @@ const BL_END = (() => {
         <div style="font-size:13px;color:#cbd5e1;margin-bottom:8px">${rm.npc.desc}</div>
         ${done
           ? `<div style="padding:9px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>✓ ENCOUNTER COMPLETE!</b> ${outMsg}</div>`
-          : `<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
+          : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
              <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-ra="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #475569;background:#1e293b;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
              <div id="rmFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
       </div>`;
@@ -923,6 +930,7 @@ const BL_END = (() => {
       const s = load();
       const quizBox = activeB && activeQ ? `<div style="border:2px solid #b45309;background:#fffbeb;padding:10px 12px;margin-bottom:8px">
         <div style="font-size:13px;font-weight:800;color:#92400e;margin-bottom:4px">📋 Bounty Check: ${activeB.title}</div>
+        ${activeQ.fig ? `<div style="margin-bottom:6px">${activeQ.fig}</div>` : ''}
         <div style="font-size:14px;font-weight:700;margin-bottom:6px">${activeQ.q}</div>
         <div style="display:grid;gap:5px">${activeQ.opts.map((o, i) => `<button type="button" data-nbq="${i}" style="text-align:left;padding:6px 9px;font:700 13px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
         <div id="nbFb" style="margin-top:5px;font-size:12.5px;font-weight:700;color:#dc2626"></div>

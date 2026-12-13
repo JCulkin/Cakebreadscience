@@ -99,7 +99,7 @@ const ADV = (() => {
      and a full science set adds 15% (at least 3) to its stat. */
   const LV = { str: 2, hp: 3, mag: 1 };
   const SET_PCT = 0.15;
-  const gear = () => ADV_GEAR(eq());
+  const gear = () => ADV_GEAR(rawEq());
   const BASE = { str: 8, hp: 15 };   // every adventurer starts with this, so a brand-new student can still win small fights
   const securedTotal = () => { const s = S.secured; return s.p + s.b + s.c; };
   /* Levels 1–5 are earned purely from XP (gives early momentum: hats, two-handed gear, Tuck Shop, events, dungeons).
@@ -199,7 +199,7 @@ const ADV = (() => {
   let legendChecked = false;
   function checkLegends() {
     if (legendChecked || !QE.online || !QE.user || typeof ADV_BY === 'undefined') return;
-    const cur = eq();
+    const cur = rawEq();
     const worn = Object.entries(cur).filter(([, id]) => id && ADV_BY[id] && ADV_BY[id].legend);
     if (!worn.length) return;
     const sig = QE.user.uid + '|' + QE.TODAY;

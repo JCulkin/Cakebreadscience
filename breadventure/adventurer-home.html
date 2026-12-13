@@ -200,27 +200,36 @@ $('stats').innerHTML = [[`${ui('sword')} Strength`, s.str, 'str', `base ${ADV.BA
   .map(([n, v, c, how, f]) => `<div class="stat"><span style="color:var(--${c})">${n}</span><div class="bar"><i style="width:${Math.min(1, f) * 100}%;background:var(--${c})"></i></div><span>${v}</span><small>${how}</small></div>`).join('');
 
 $('dayTitle').textContent = `Today · day ${S.dayNo || 1}`;   // S.day is the map's epoch day number, not the world's day
+let LIVE_PENDING = null;
 function renderLand() {
   const ch = S.chapter || 1, k = ADV.keys(), P = BL.PLACES, hp = S.boss || {};
-  const foes = Object.keys(P).filter(x => P[x].type === 'boss' && !P[x].deep && !P[x].starter && (P[x].ch || 1) === Math.min(ch, 2));
+  const showUnderBosses = ch >= 3 && S.under;
+  const foes = showUnderBosses
+    ? ['18,21', '4,22']
+    : Object.keys(P).filter(x => P[x].type === 'boss' && !P[x].deep && !P[x].starter && (P[x].ch || 1) === Math.min(ch, 2));
   const foe = x => { const h = hp[x] ?? P[x].max, down = h === 0;
     return `<div class="foe${down ? ' down' : ''}"><img src="${ADV.icon(P[x].icon + (down ? '_down' : h <= P[x].max * .34 ? '_hurt' : ''))}" alt="${P[x].name}"><div class="hp"><i style="width:${h / P[x].max * 100}%"></i></div><span>${down ? '✓ ' : ''}${P[x].name.replace(/^The /, '')}</span></div>`; };
   const prof = ch < 2 ? `<div class="cage"><img src="${ADV.icon('prof')}" alt="The Professor in a cage"><i></i></div>`
     : `<img src="${ADV.icon('prof')}" alt="The Professor" style="height:84px">`;
+  $('scene').style.background = showUnderBosses ? 'linear-gradient(#1c1926 0,#2d2438 62%,#7f1d1d 62%,#b45309 100%)' : '';
   $('scene').innerHTML = `<img class="drag" src="${ADV.icon('dragonzz')}" alt="${ADV.DRAGON} the dragon, asleep"><img class="me" src="${PIXEL.figure(ADV.eq(), ADV.look())}" alt="You">` +
-    foes.slice(0, 2).map(foe).join('') + prof + foes.slice(2).map(foe).join('');
-  $('landKick').innerHTML = ch < 2 ? `Chapter 1 · your quest: free the Professor · ${k}/3 ${ui('key', 14)}`
+    (showUnderBosses ? foes.slice(0, 1).map(foe).join('') + prof + foes.slice(1).map(foe).join('') : foes.slice(0, 2).map(foe).join('') + prof + foes.slice(2).map(foe).join(''));
+  $('landKick').innerHTML = (ch < 2 ? `Chapter 1 · your quest: free the Professor · ${k}/3 ${ui('key', 14)}`
     : ch < 3 ? `Chapter 2 · your quest: the monsters wake · ${BL.CH2.filter(x => hp[x] === 0).length}/3`
-    : 'Chapter 3 · Across the Broken Bridge · mainland opens soon';
+    : 'Chapter 3 · Across the Broken Bridge · mainland opens soon')
+    + (S.under ? ' · ⛏️ Underworld open' : '');
   const p = ADV.pending(), extra = s.gear.fx.revise ? 1 : 0, adminFree = ADV.adminFreeMoves && ADV.adminFreeMoves();
-  const mv0 = S.moves || 0, cap = (S.joined === QE.TODAY ? BL.FIRST_MOVES : BL.MOVE_BANK) + 1 + extra;
-  const mv = p.move ? Math.max(mv0, Math.min(cap, mv0 + p.move)) : mv0;
+  const bonusMv = S.bonus || 0, normMv = Math.max(0, (S.moves || 0) - bonusMv);
+  const cap = (S.joined === QE.TODAY ? BL.FIRST_MOVES : BL.MOVE_BANK) + 1 + extra;
+  const mv = (p.move ? Math.max(normMv, Math.min(cap, normMv + p.move)) : normMv) + bonusMv;
   const sNow = ADV.stats();
   const hpNow = Math.min(sNow.hp, (S.health ?? sNow.hp) + (p.hp || 0));
   const manaNow = Math.min(sNow.mana, (S.mana || 0) + (p.mana || 0));
   const camp = S.camp && BL.PLACES[S.camp.k];
   if (ADV.can('events')) { const ev = BL.eventOf(QE.TODAY); $('landKick').insertAdjacentHTML('afterend', `<div class="small" style="font-weight:700;color:#b45309">${ui(ev.px, 15)} ${ev.name}: <span style="font-weight:400;color:#333">${ev.text}</span></div>`); }
-  $('landSt').innerHTML = (camp ? `${ui('camp')} Camped at ${camp.name} with ${S.camp.n} attack${S.camp.n > 1 ? 's' : ''} for midnight. ` : '') + (adminFree ? `<b>∞ moves</b> (admin free moves). ` : mv ? `<b>${mv} move${mv === 1 ? '' : 's'} to use</b> today. ` : 'No moves left today. ')
+  const pendNote = LIVE_PENDING && (LIVE_PENDING.coins || (LIVE_PENDING.items || []).length)
+    ? `<b>🎁 Overnight boss loot waiting on the map!</b> ` : '';
+  $('landSt').innerHTML = pendNote + (camp ? `${ui('camp')} Camped at ${camp.name} with ${S.camp.n} attack${S.camp.n > 1 ? 's' : ''} for midnight. ` : '') + (adminFree ? `<b>∞ moves</b> (admin free moves). ` : mv ? `<b>${mv} move${mv === 1 ? '' : 's'} to use</b> today. ` : 'No moves left today. ')
     + (S.chestsUp ? `${ui('chest')} <b>${S.chestsUp} treasure chest${S.chestsUp > 1 ? 's' : ''}</b> on the map: first to reach one opens it. ` : '')
     + `${ui('heart')} ${hpNow} Health · ${ui('mana')} ${manaNow} mana. Fight the guards together; every spec point you secure makes you stronger.`;
   const sr = $('storyReplays');
@@ -241,11 +250,14 @@ async function landLive() {
     const u = QE.user.uid;
     const [w, st, pb] = await Promise.all(['bland/world', 'bland/state/' + u, 'bland/pub/' + u].map(p => QE.rtGet(p, 12000)));
     if (w && w.day) { S.day = BL.dayNum(w.day); S.dayNo = S.day - BL.dayNum(w.started || w.day) + 1; $('dayTitle').textContent = `Today · day ${S.dayNo || 1}`; }
-    if (!w || !st || !st.at) { S.moves = Math.max(BL.movesOf(st), 6); S.joined = QE.TODAY; S.plan = []; }   // not on the map yet: 6 moves are waiting (plus any extra from the teacher)
-    else { S.moves = BL.movesOf(st); S.joined = st.joined || null; S.health = st.health ?? S.health; S.mana = st.mana || 0; S.chapter = BL.chapterOf(st); S.boss = BL.bossView(w, st);
+    if (!w || !st || !st.at) { S.moves = Math.max(BL.movesOf(st), 6); S.bonus = (st && st.bonus) || 0; S.joined = QE.TODAY; S.plan = []; LIVE_PENDING = null; }   // not on the map yet: 6 moves are waiting (plus any extra from the teacher)
+    else { S.moves = BL.movesOf(st); S.bonus = st.bonus || 0; S.joined = st.joined || null; S.health = st.health ?? S.health; S.mana = st.mana || 0; S.chapter = BL.chapterOf(st); S.boss = BL.bossView(w, st);
+      S.visited = st.visited || S.visited || [BL.HOME]; S.under = !!st.under; S.brews = st.brews || {}; LIVE_PENDING = st.pending || null;
       S.plan = []; S.camp = st.camp && st.camp.day === w.day && st.at === st.camp.k ? st.camp : null; }
     S.chestsUp = w ? Object.keys(w.chests || {}).filter(k => !BL.isUnder(k) || st && st.under).length : 0;
     ADV.save();
+    if ($('brews')) $('brews').innerHTML = !ADV.can('shop') ? `<span class="small">${ui('lock')} Brews and the Tuck Shop open at level ${ADV.unlockLv('shop')}.</span>`
+      : Object.entries(S.brews || {}).filter(([, q]) => q).map(([n, q]) => `${ui((BL.BREWS[n] || {}).px || 'flask')} ${(BL.BREWS[n] || {}).name || n} ×${q}`).join('<br>') || 'None';
     /* Refresh portrait, level & stat bars once auth resolves (so admin wizard look / level override show immediately) */
     const sNow = ADV.stats();
     try { $('fig').src = PIXEL.figure(ADV.eq(), ADV.look()); } catch (e) {}

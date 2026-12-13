@@ -218,7 +218,7 @@ const BL_DUN = (() => {
 
   function pickQuestions(sci, count = 2, excludeIds = null) {
     const pool = (typeof QUESTIONS !== 'undefined' && Array.isArray(QUESTIONS))
-      ? QUESTIONS.filter(q => !q.gen && !q.dg && Array.isArray(q.o) && q.o.length >= 2 && (!sci || (q.s || '').toLowerCase().startsWith(sci)) && (!excludeIds || !excludeIds.has(q.id)))
+      ? QUESTIONS.filter(q => !q.gen && !q.dg && Array.isArray(q.o) && q.o.length >= 2 && (!window.CBSCourse || CBSCourse.has(q.s)) && (!sci || (q.s || '').toLowerCase().startsWith(sci)) && (!excludeIds || !excludeIds.has(q.id)))
       : [];
     const chosen = [];
     if (pool.length >= count) {
@@ -230,7 +230,12 @@ const BL_DUN = (() => {
         { q: 'What is the unit of force in IGCSE Physics?', o: ['Newton (N)', 'Joule (J)', 'Watt (W)', 'Pascal (Pa)'], x: 'Force is measured in newtons (N).' }
       );
     }
-    return chosen.slice(0, count).map(q => ({ q: nuc(q.q), opts: shuffleOpts(q.o).map(o => ({ text: nuc(o.text), ok: o.ok })), x: nuc(q.x || ''), raw: q, recorded: false }));
+    return chosen.slice(0, count).map(q => {
+      let opts = shuffleOpts(q.o).map(o => ({ text: nuc(o.text), ok: o.ok }));
+      if (q.svg && typeof DQ !== 'undefined' && DQ.order) opts = DQ.order(opts, o => o.text).opts;
+      const fig = (q.svg && typeof DQ !== 'undefined' && DQ.fig) ? DQ.fig(q) : '';
+      return { q: nuc(q.q), opts, fig, x: nuc(q.x || ''), raw: q, recorded: false };
+    });
   }
 
   function openDungeon(id, panelEl, onComplete) {
@@ -255,7 +260,7 @@ const BL_DUN = (() => {
       if (step === 0) {
         const q = qs[qIdx];
         const shieldSrc = [hasWoodlouse && 'Woodlouse', hasRubber && 'Rubber', hasEnzyme && 'Enzyme'].filter(Boolean).join('+');
-        body = `<div style="font-size:15px;font-weight:700;margin-bottom:8px">Q${qIdx + 1}/2: ${q.q}${shieldLeft > 0 ? ` <span style="font-size:11.5px;background:#fef9c3;border:1px solid #ca8a04;padding:1px 5px">🛡️ ${shieldLeft} Mistake Shield${shieldLeft > 1 ? 's' : ''}${shieldSrc ? ` (${shieldSrc})` : ''}</span>` : ''}</div>
+        body = `${q.fig ? `<div style="margin-bottom:6px">${q.fig}</div>` : ''}<div style="font-size:15px;font-weight:700;margin-bottom:8px">Q${qIdx + 1}/2: ${q.q}${shieldLeft > 0 ? ` <span style="font-size:11.5px;background:#fef9c3;border:1px solid #ca8a04;padding:1px 5px">🛡️ ${shieldLeft} Mistake Shield${shieldLeft > 1 ? 's' : ''}${shieldSrc ? ` (${shieldSrc})` : ''}</span>` : ''}</div>
           <div style="display:grid;gap:6px">${q.opts.map((opt, i) => `<button type="button" data-ans="${i}" style="text-align:left;padding:7px 10px;font:700 13.5px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${opt.text}</button>`).join('')}</div>
           <div id="dunFeedback" style="margin-top:6px;font-size:13px;font-weight:700"></div>`;
       } else if (step === 1) {

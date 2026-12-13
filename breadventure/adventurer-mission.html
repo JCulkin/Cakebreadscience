@@ -394,10 +394,10 @@ $('opts').addEventListener('click', e => {
   const ar = $('arena');
   ar.classList.remove('hit', 'ouch'); void ar.offsetWidth;
   if (ok) {
-    const d = Math.round(HIT);
+    const d = Math.round(HIT), wasAlive = MS.hp > 0;
     MS.hp = MS.hp - HIT; if (MS.hp < .5) MS.hp = 0; ar.classList.toggle('weak', MS.hp > 0 && MS.hp <= 30); /* exactly 7 normal hits (rounding used to leave 2% after 7) */ $('foeHp').style.width = MS.hp + '%';
     ar.classList.add('hit');
-    if (!MS.hp) { ar.classList.add('dead'); const fr = $('foeFig').getBoundingClientRect(), a0 = ar.getBoundingClientRect();
+    if (wasAlive && !MS.hp) { ar.classList.add('dead'); const fr = $('foeFig').getBoundingClientRect(), a0 = ar.getBoundingClientRect();
       for (let i = 0; i < 8; i++) { const p = document.createElement('i'), an = i / 8 * Math.PI * 2; p.className = 'puff'; p.style.left = (fr.left - a0.left + fr.width / 2 - 7) + 'px'; p.style.top = (fr.top - a0.top + fr.height / 2 - 7) + 'px';
         p.style.setProperty('--dx', Math.cos(an) * 60 + 'px'); p.style.setProperty('--dy', Math.sin(an) * 44 + 'px'); ar.appendChild(p); setTimeout(() => p.remove(), 850); } }
     const n = document.createElement('div'); n.className = 'dmg'; n.textContent = '−' + d; n.style.right = '18%'; n.style.top = '30%'; ar.appendChild(n); setTimeout(() => n.remove(), 900);
@@ -503,7 +503,7 @@ async function finish() {
   let record = '';
   if (!MS.point && !MS.guide) { const g = QE.game; g.best = g.best || {}; const b = g.best[MS.sub.key] || { r: 0, w: 0 };
     if (won && !b.w) record = `<li class="up">${ui('trophy_ui')} First time you've busted this one: ${SUBS.filter(s => BEST(s.key).w).length + 1} of ${SUBS.length} misconceptions busted.</li>`;
-    else if (right > b.r && b.r) record = `<li class="up">${ui('trophy_ui')} New best on this mission: ${right}/10 (was ${b.r}/10).</li>`;
+    else if (right > b.r && b.r) record = `<li class="up">${ui('trophy_ui')} New best on this mission: ${right}/${MS.qs.length} (was ${b.r}/${MS.qs.length}).</li>`;
     g.best[MS.sub.key] = { r: Math.max(b.r, right), w: b.w || won ? 1 : 0 }; }
   $('wind').classList.add('hidden');
   const pool = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark);
@@ -550,7 +550,7 @@ async function finish() {
         ${gainP > 0 ? `<li class="up">${ui('lock')} ${gainP} spec point${gainP === 1 ? '' : 's'} secured${statUps.length ? ' → ' + statUps.map(([, n, c]) => `<b>${n} ${before[c]} → ${after[c]}</b>`).join(', ') : ''}</li>` : `<li>Secure ${MS.sub.subj} spec points to raise your ${statName}.</li>`}
         ${capAfter > capBefore ? `<li class="up">⬆ Level cap raised to ${capAfter}! XP you had banked now counts.</li>` : ADV.rawLevel() > capAfter ? `<li class="up">${ui('unlock')} <b>Level ${capAfter + 1} is waiting!</b> Secure ${toCap} more spec point${toCap === 1 ? '' : 's'} (4 questions right on 2 different days per point) to unlock it.</li>` : after.l < ADV.CAP_BASE ? `<li>Level ${after.l} · levels 1–${ADV.CAP_BASE} come straight from XP.</li>` : `<li>Level cap ${capAfter} · ${toCap} more spec point${toCap === 1 ? '' : 's'} to unlock level ${capAfter + 1}.</li>`}
         ${record}<li>${ui('coin')} +${coins} coins${flawless ? ' (defeat and flawless bonuses)' : won ? ' (defeat bonus)' : ''}${MS.top >= 3 ? ` · ${ui('flame_ui')} best run ${MS.top} in a row` : ''}</li>
-        <li>${ui('heart')} +${right * QE.HEAL_MISSION} Health${Math.floor(right / 3) && ADV.can('spells') ? ` · ${ui('mana')} +${Math.floor(right / 3)} mana` : ''} for Breadventure Land${firstRev && metEffort ? ' · <b>+1 move</b> (first revision today)' : ''}</li>
+        ${right > 0 || (firstRev && metEffort) ? `<li>${right > 0 ? `${ui('heart')} +${right * QE.HEAL_MISSION} Health` : ''}${Math.floor(right / 3) && ADV.can('spells') ? `${right > 0 ? ' · ' : ''}${ui('mana')} +${Math.floor(right / 3)} mana` : ''}${right > 0 ? ' for Breadventure Land' : ''}${firstRev && metEffort ? `${right > 0 ? ' · ' : ''}<b>+1 move</b> (first revision today)` : ''}</li>` : ''}
         <li>${ui('sword')} Missions today: ${S.missionsToday}</li></ul></div>
     </div>
     ${wrong.length ? `<div class="card review"><h3 style="margin-top:0">Worth another look</h3><ul>${wrong.map(r => `<li>${nuc(r.q.tf !== undefined ? 'True or false? ' + r.q.q : r.q.q)}<br><span class="small">${r.q.tf !== undefined && /^(true|false)\b/i.test(r.q.x || '') ? '' : `<b>Answer:</b> ${r.q.tf !== undefined ? (r.q.tf ? 'True' : 'False') : nuc(r.q.o[0])}. `}${nuc(r.q.x || '')}</span>${dirtLinks(r.q.s)}</li>`).join('')}</ul></div>` : ''}

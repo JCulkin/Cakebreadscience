@@ -124,7 +124,7 @@ function build() {
   ['Biology', 'Chemistry', 'Physics'].forEach(sj => R('rev', sj, st.per[sj], perTot[sj], '', true));
   R('rev', 'Questions secured', st.securedQ, st.totalQ, 'Right first time on two different days');
   if (cardTot) R('rev', 'Flashcards secured', cardSec, cardTot, 'Good or Easy on two different days');
-  R('rev', 'Misconceptions busted', busted, subs.length, 'Beat a mission\'s monster to bust its misconception');
+  R('rev', 'Misconceptions resolved', busted, subs.length, 'Calm a mission\'s misconception with real understanding');
   R('rev', 'Missions finished', P.missions || 0);
   R('rev', 'Right answers, all time', P.correct || 0);
   R('rev', '★ harder questions right', P.hard || 0, null, '', true);
@@ -169,7 +169,7 @@ function build() {
     tallies(R, T, 'Exploring');
     H('land', 'Fighting');
     R('land', 'Bosses fought', fought.length, bosses.length);
-    R('land', 'Bosses beaten (you were there when it fell)', beat.length, bosses.length);
+    R('land', 'Bosses calmed (you were there when it fell)', beat.length, bosses.length);
     tallies(R, T, 'Fighting');
     R('land', 'Kinds of small monster beaten', dens.filter(([k]) => SEEN['m:' + k]).length, dens.length);
     H('land', 'Dungeons and treasure');
