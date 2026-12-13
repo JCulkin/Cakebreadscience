@@ -350,42 +350,71 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     }
   }
 
-  /* ---------- story pop-ups (chapter 1: the Professor is taken; the rescue) ---------- */
+  /* ---------- story & dialogue pop-ups (Chapters 1–3, landmarks, NPC cameos & clues) ---------- */
   function storyModal(html, btn, onClose) {
-    const css = document.getElementById('advStoryCss') || Object.assign(document.createElement('style'), { id: 'advStoryCss', textContent: `.advstory{position:fixed;inset:0;background:#000b;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
-.advstory .bx{background:#fffaf0;border:4px solid #111;box-shadow:8px 8px 0 #0008;max-width:600px;width:100%;max-height:90vh;overflow:auto;padding:20px 22px;font-family:Barlow,Arial,sans-serif}
-.advstory .ch{font-weight:700;letter-spacing:2px;font-size:12px;text-transform:uppercase;color:#b45309}
-.advstory h2{font:900 30px 'Barlow Condensed',Arial;text-transform:uppercase;line-height:1;margin:2px 0 10px}
-.advstory .pics{display:flex;align-items:flex-end;justify-content:center;gap:14px;background:linear-gradient(#cfe8f7 0 60%,#eef2f7 60%);border:2px solid #111;padding:12px;margin-bottom:12px}
-.advstory .pics img{image-rendering:pixelated}
-.advstory p{font-size:17px;margin:8px 0;line-height:1.45}
-.advstory .go{display:block;width:100%;margin-top:14px;background:#facc15;border:2px solid #111;box-shadow:0 3px 0 #000;font:700 19px Barlow,Arial;padding:10px;cursor:pointer}
+    const css = document.getElementById('advStoryCss') || Object.assign(document.createElement('style'), { id: 'advStoryCss', textContent: `.advstory{position:fixed;inset:0;background:rgba(12,11,18,.78);backdrop-filter:blur(2px);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.advstory .bx{background:#fffaf0;color:#111;border:4px solid #111;box-shadow:8px 8px 0 #0009;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:20px 22px;font-family:Barlow,Arial,sans-serif;animation:advPop .18s ease-out}
+@keyframes advPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.advstory .ch{font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase;color:#b45309}
+.advstory h2{font:900 30px 'Barlow Condensed',Arial;text-transform:uppercase;line-height:1;margin:3px 0 10px;color:#111}
+.advstory .pics{display:flex;align-items:flex-end;justify-content:center;gap:14px;background:linear-gradient(#cfe8f7 0 60%,#b9d77f 60%);border:2.5px solid #111;padding:12px;margin-bottom:12px;min-height:110px}
+.advstory .pics.under{background:linear-gradient(#1c1926 0 58%,#7f1d1d 58%,#b45309 100%)}
+.advstory .pics.dusk{background:linear-gradient(#312e81 0 58%,#64748b 58%,#334155 100%)}
+.advstory .pics.clue{background:linear-gradient(#fef3c7 0 64%,#d6d3d1 64%)}
+.advstory .pics.empathy{background:linear-gradient(#0f172a 0 62%,#1e3a5f 62%,#0d9488 100%)}
+.advstory .pics img{image-rendering:pixelated;max-height:112px;width:auto}
+.advstory .dlg{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;background:#fff;border:2.5px solid #111;padding:12px;margin:10px 0}
+.advstory .dlg .port{width:96px;height:96px;border:2px solid #111;background:#1e1b2e;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.advstory .dlg .port img{image-rendering:pixelated;max-width:86px;max-height:86px}
+.advstory .dlg .spk{font:900 15px 'Barlow Condensed',Arial;text-transform:uppercase;letter-spacing:.8px;color:#7c3aed;margin-bottom:3px}
+.advstory .clue-pill{display:inline-block;margin:4px 0 6px;padding:4px 9px;background:#fef08a;border:2px solid #111;font:800 12px ui-monospace,Consolas,monospace;color:#713f12}
+.advstory p{font-size:16.5px;margin:8px 0;line-height:1.48;color:#18181b}
+.advstory .go{display:block;width:100%;margin-top:14px;background:#facc15;color:#111;border:2.5px solid #111;box-shadow:0 3px 0 #000;font:800 18px Barlow,Arial;padding:10px;cursor:pointer}
+.advstory .go:hover{background:#fde047}
 .advstory .mk{margin-top:10px;font-size:12px;color:#777;text-align:center}.advstory .mk button{font:inherit;background:none;border:1px solid #aaa;padding:2px 6px;cursor:pointer}` });
     document.head.appendChild(css);
     const m = document.createElement('div');
     m.className = 'advstory'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
     m.innerHTML = `<div class="bx">${html}<button class="go">${btn}</button></div>`;
     document.body.appendChild(m);
-    const close = () => { m.remove(); onClose && onClose(); };
+    const close = () => { document.removeEventListener('keydown', onEsc); m.remove(); onClose && onClose(); };
+    const onEsc = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', onEsc);
+    m.onclick = e => { if (e.target === m) close(); };
     m.querySelector('.go').onclick = close;
     m.querySelector('.go').focus();
     return m;
+  }
+  function storyPopup({ kicker = '', title = '', theme = '', pics = [], speaker = '', portrait = '', badge = '', body = '', btn = 'Continue →', onClose } = {}) {
+    const picHtml = pics.length ? `<div class="pics${theme ? ' ' + theme : ''}">${pics.map(p => `<img src="${p.src}" width="${p.w || 92}" alt="${p.alt || ''}"${p.style ? ` style="${p.style}"` : ''}>`).join('')}</div>` : '';
+    const dlgHtml = speaker ? `<div class="dlg"><div class="port">${portrait ? `<img src="${portrait}" alt="${speaker}">` : ''}</div><div><div class="spk">${speaker}</div>${body}</div></div>` : body;
+    const badgeHtml = badge ? `<div class="clue-pill">${badge}</div>` : '';
+    return storyModal(`${kicker ? `<div class="ch">${kicker}</div>` : ''}<h2>${title}</h2>${picHtml}${badgeHtml}${dlgHtml}`, btn, onClose);
   }
   function storyIntro(onClose) {
     const m = storyModal(`<div class="ch">Chapter 1</div><h2>The Professor is missing</h2>
       <div class="pics"><img src="${icon('crumbs')}" width="60" alt=""><img src="${icon('prof')}" width="110" alt="The Professor" style="opacity:.35;filter:grayscale(1)"><img src="${icon('dragonzz')}" width="110" alt="${DRAGON} the dragon"></div>
       <p>You arrive at the <b>Cakelab</b> and it's empty. The Professor's coffee is still warm. There are scorch marks on the ceiling and a trail of <b>cake crumbs</b> leading north.</p>
-      <p><b>${DRAGON}</b>, a dragon with a very sweet tooth, has carried the Professor off to its lair in the Cold Store Hills and locked him in a cage. It handed one piece of the cage key to each of its three guards: <b>the Spore Lord</b>, <b>Granitus the Stone Golem</b> and <b>the Acid Hydra</b>.</p>
-      <p>No one can beat them alone. <b>Everyone who plays</b> has to win back all three key pieces to free the Professor. Revise to get stronger, then follow the crumbs.</p>`,
+      <p><b>${DRAGON}</b> — an ancient dragon with a very scientific sweet tooth — has carried Professor Cake off to its lair in Cold Store Hills and locked him in a cage. It entrusted the three pieces of the cage key to three stubborn, confused First-Lab specimens: <b>the Spore Lord</b>, <b>Granitus the Stone Golem</b> and <b>the Acid Hydra</b>.</p>
+      <p>Revise to build real understanding, camp beside friends at midnight, and resolve all three keyholders in your world to free the Professor.</p>`,
       'Follow the crumbs →', () => { S.storySeen = true; save(); onClose && onClose(); });
     return m;
   }
   function storyRescue(onClose) {
-    return storyModal(`<div class="ch">Chapter 1 complete</div><h2>The Professor is free!</h2>
-      <div class="pics"><img src="${icon('prof')}" width="120" alt="The Professor"></div>
-      <p>With all three key pieces the cage clicks open. ${DRAGON} snores on. The Professor dusts off his sprinkles, straightens his lab coat and says: <i>“About time. I've been in there since Tuesday. Right — back to the Cakelab, there's science to do.”</i></p>
-      <p><b>Chapter 2 begins:</b> new monsters are waking in the far corners of Breadventure Land — the <b>Superbug</b> in the Petri Swamp, the <b>Rust Wyrm</b> in Scrap Heap Hills and the <b>Half-Life Horror</b> at the old reactor.</p>`,
-      'Back to the Cakelab →', () => { S.rescueSeen = true; save(); onClose && onClose(); });
+    return storyModal(`<div class="ch">Chapter 1 complete · Chapter 2 begins</div><h2>The Professor is free… mostly</h2>
+      <div class="pics dusk"><img src="${icon('prof')}" width="114" alt="Professor Cake"><img src="${icon('superbug')}" width="74" alt="The Superbug"><img src="${icon('rustwyrm')}" width="74" alt="The Rust Wyrm"><img src="${icon('halflife')}" width="74" alt="The Half-Life Horror"></div>
+      <p>With all three key pieces the cage clicks open while ${DRAGON} snores on. Yet Professor Cake seems weirdly evasive as he scrambles out — he is <b>missing his left goggle</b>, brushes off your questions, and smells faintly of <b>volcanic sulphur</b> instead of cold-store frost.</p>
+      <p><i>“Nothing to worry about! Just… back to the Cakelab! And whatever you do, stay away from the Abandoned Mine!”</i></p>
+      <p><b>Chapter 2 begins:</b> tremors shake Cakeland Island. Three deeply confused Misconceptions stir in the outer wastes — <b>the Superbug</b> (Petri Swamp), <b>the Rust Wyrm</b> (Scrap Heap Hills) and <b>the Half-Life Horror</b> (Old Reactor) — and somebody has pried the boards off <b>The Abandoned Mine</b>.</p>`,
+      'Investigate Chapter 2 →', () => { S.rescueSeen = true; save(); onClose && onClose(); });
+  }
+  function storyChapter3(onClose) {
+    return storyModal(`<div class="ch">Chapter 2 complete · Chapter 3 unlocked</div><h2>The Missing Goggle &amp; The Broken Bridge</h2>
+      <div class="pics under"><img src="${icon('ventpipe')}" width="84" alt="Cracked Underworld Seal"><img src="${icon('bridge')}" width="88" alt="The Broken Bridge"><img src="${icon('magmaw')}" width="90" alt="Magmaw"></div>
+      <div class="clue-pill">🔎 CLUE FOUND: Professor Cake's Sulphur-Stained Goggle + Brass Conduit</div>
+      <p>You have calmed all three Chapter 2 Misconceptions and traced the tremors down beneath the Abandoned Mine — right to the cracked <b>First-Lab Vent Pipe</b> where Professor Cake's missing goggle lay wedged beside the brass conduit needed to mend the Broken Bridge.</p>
+      <p>Across the western sea mist, a figure in a Crammer's cloak — <b>Prefect Vance</b> — was spotted tapping a glowing <b>Red-Ink Stylus</b>, muttering about <i>“unapproved island tremors.”</i> Professor Cake unrolls his ancestor's blueprints: the crossing to <b>Lab City</b> and the mainland is nearly ready.</p>`,
+      'Back to Cakeland →', () => { S.ch3Seen = true; save(); onClose && onClose(); });
   }
   /* key pieces = chapter-1 bosses the class has beaten */
   const CH1 = ['2,2', '11,2', '4,7'];
@@ -638,5 +667,5 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
   const ui = (name, sz, swap) => `<img class="px ui-ic" src="${icon(name, swap)}"${sz ? ` style="width:${sz}px;height:${sz}px"` : ''} alt="" aria-hidden="true">`;
   const mono = (name, sz) => `<img class="ui-svg" src="/img/icons/${name}.svg"${sz ? ` style="width:${sz}px;height:${sz}px"` : ''} alt="" aria-hidden="true">`;
 
-  return { get S() { return S; }, get gained() { return gained; }, pending, collect, syncPub, MOVE_CAP, UNLOCKS, unlockLv, can, nextUnlock, SLOT_LOCK, save, reset, look, hasLook, nick, eq, gear, SET_PCT, LV, BASE, TOTAL, SCI, securedTotal, CAP_BASE, CAP_STEP, capFor, levelCap, toNextCap, xpFor, rawLevel, level, stats, nav, icon, ui, mono, face, IMG, ICONS, UI_ICONS, DRAGON, storyIntro, storyRescue, keys, CH1, isAdmin, adminOpts, setAdmin, WIZARD };
+  return { get S() { return S; }, get gained() { return gained; }, pending, collect, syncPub, MOVE_CAP, UNLOCKS, unlockLv, can, nextUnlock, SLOT_LOCK, save, reset, look, hasLook, nick, eq, gear, SET_PCT, LV, BASE, TOTAL, SCI, securedTotal, CAP_BASE, CAP_STEP, capFor, levelCap, toNextCap, xpFor, rawLevel, level, stats, nav, icon, ui, mono, face, IMG, ICONS, UI_ICONS, DRAGON, storyIntro, storyRescue, storyChapter3, storyPopup, keys, CH1, isAdmin, adminOpts, setAdmin, WIZARD };
 })();

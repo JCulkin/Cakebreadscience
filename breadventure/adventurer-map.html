@@ -167,7 +167,7 @@ table.st th{background:var(--soft)}
           <li><b>Moves happen straight away.</b> Tap a glowing square (or any square you can see, for the whole way there). Small monsters fight you on the spot: each move is one question, right and you hit it, wrong and it hits you. <b>Bosses wait for midnight:</b> step onto one to make camp; each move you spend there is one attack, and everyone camped at the same boss fights it together. Walking away breaks camp and gives the moves back.</li>
           <li><b>Moves:</b> 6 on your first day, then 2 a day, <b>+1 for the day's first revision</b> (a mission or today's flashcards). Unused moves bank, up to 4. A move is one step, or staying put to fight or explore again.</li>
           <li><b>Same square, same fight.</b> Players on a boss's square at the same move fight it together, with a <b>rally bonus</b> of +10% damage for each ally. On the same square as another player you can tap them to patch them up (3 mana) or give them a brew. <b>Each week has an event</b> (shown under the quest).</li>
-          <li><b>Bosses:</b>  Boss health carries over night to night and never goes back up.</li>
+          <li><b>Bosses:</b> Boss health carries over night to night while players are fighting it; once it falls, only the players standing on its square get the kill, and it returns at full health the next day for everyone else.</li>
           <li><b>Small monsters</b> (orange bars) are your own: beat them on your own for coins. They come back two days later.</li>
           <li><b>Health only comes back through revision:</b> +2 per right mission answer, +1 per flashcard, +5 for a night resting in the Cakelab. <b>Mana</b> for spells comes from flashcards, missions and a small overnight refill (+1 a night, plus +1 per 10 Magic). Knocked out = back to the Cakelab on a quarter of your Health; nothing lost.</li>
           <li><b>Water can't be crossed</b> except at the bridges. <b>Fog:</b> you only see 2 squares around anywhere you've been.</li>
@@ -894,6 +894,9 @@ function renderPanel() {
       : `<div class="loot"><b>${NF} floors of questions</b>, loot on every floor. Walk to the door to go in.</div>`;
     if (sel === MINE && S.under) h += mine && shared ? `<div class="act"><button class="btn gold" id="rideBtn" data-to="${LIFT}">${ui('lift')} Take the lift down to the Underworld ↓</button></div>` : `<div class="cap" style="margin-top:6px">${ui('lift')} Stand here to take the lift down to the Underworld.</div>`;
   }
+  if (P && (P.type === 'sight' || sel === '0,4')) {
+    h += `<div class="act"><button class="btn gold" id="sceneBtn">📖 ${sel === '13,23' ? 'Inspect the Cracked Seal' : sel === '0,4' ? 'Peer Across the Mist' : 'Inspect Landmark'}</button></div>`;
+  }
   if (P && P.type === 'lift') h += mine && shared ? `<div class="act"><button class="btn gold" id="rideBtn" data-to="${MINE}">${ui('lift')} Ride the lift up to the surface ↑</button></div>` : `<div class="cap" style="margin-top:6px">${ui('lift')} Stand here to ride back up to the Abandoned Mine.</div>`;
   if (people.length || mine) h += `<div class="loot"><b>Here now:</b></div><div class="people">${mine ? `<img class="px" src="${ME_FACE}" title="You" style="border-color:#00a03a">` : ''}${people.map(p => `<img class="px" src="${p.face}" title="${esc(p.nick)}" alt="${esc(p.nick)}">`).join('')}</div>`;
   const left = S.moves, stay = sel === last, path = stay ? (stayUseful(sel) ? [sel] : null) : left > 0 ? pathTo(sel) : null;
@@ -914,6 +917,7 @@ function renderPanel() {
   pn.innerHTML = h; pn.classList.add('on');
   if ($('dunGo')) $('dunGo').onclick = () => { if (shared && isActiveTab()) delve(sel); };
   if ($('wrGo')) $('wrGo').onclick = () => { if (shared && isActiveTab()) wrestle(); };
+  if ($('sceneBtn')) $('sceneBtn').onclick = () => openStoryScene(sel);
   if ($('rideBtn')) $('rideBtn').onclick = () => { if (shared && isActiveTab()) ride($('rideBtn').dataset.to); };
   $('pClose').onclick = () => { sel = null; renderAll(); };
   if ($('goBtn')) $('goBtn').onclick = () => { if (shared && isActiveTab()) walk(path.slice(0, left)); };
@@ -1067,6 +1071,48 @@ svg.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('modal').classList.remove('on'); $('spellModal').classList.remove('on'); sel = null; renderAll(); } });
 
+/* Illustrated storybook / dialogue popups for key landmarks & cameos (13 Dec 2026) */
+function openStoryScene(k) {
+  const P = PLACES[k]; if (!P || !ADV.storyPopup) return;
+  if (k === '13,23') {
+    ADV.storyPopup({
+      kicker: 'Underworld Discovery · Cracked Seal',
+      title: 'The First-Lab Vent Pipe',
+      theme: 'under',
+      pics: [{ src: icon('ventpipe'), w: 96, alt: 'First-Lab Vent Pipe' }, { src: icon('prof'), w: 84, alt: 'Professor Cake', style: 'opacity:.45;filter:sepia(.6)' }],
+      badge: '🔎 CLUE FOUND: Professor Cake\'s Missing Left Goggle + Brass Conduit',
+      body: `<p>The immense brass pipe stamped <b>FIRST LAB · GEOTHERMAL MAIN · DO NOT BLOCK</b> rattles violently where a fresh hairline fracture vents volcanic sulphur.</p>
+        <p>Wedged right beside the loose brass conduit needed to mend the Broken Bridge is something unmistakable: <b>Professor Cake's missing left goggle</b>, smeared with fresh sulphur.</p>
+        <p>He wasn't kidnapped out of the blue — he came down here himself trying to patch the failing Seal, cracked it wider, and woke Crumbmaw's fury.</p>`,
+      btn: 'Pocket the clue →'
+    });
+  } else if (k === '0,4') {
+    const vancePortrait = (typeof BV_STUDIO !== 'undefined' && BV_STUDIO.resolve && (BV_STUDIO.resolve('npc', 'lord_rote')[0] || {}).src) || icon('gate');
+    ADV.storyPopup({
+      kicker: 'Foreshadowing · Across the Sea Mist',
+      title: 'The Broken Bridge',
+      theme: 'dusk',
+      pics: [{ src: icon('bridge'), w: 92, alt: 'The Broken Bridge' }],
+      speaker: 'Prefect Vance · Crammer\'s Guild Operative',
+      portrait: vancePortrait,
+      badge: '✒️ RED-INK STYLUS SPOTTED ON THE MAINLAND SHORE',
+      body: `<p>Through the western mist across the snapped bridge, a sharp-eyed figure in a Crammer's cloak taps a glowing <b>Red-Ink Stylus</b> against a clipboard.</p>
+        <p><i>“Unapproved island tremors… three off-syllabus Misconceptions… zero marks for containment.”</i></p>
+        <p>They glance up, catch sight of you, and slip back toward the distant lights of <b>Lab City</b> before you can call across.</p>`,
+      btn: 'Step back from the edge →'
+    });
+  } else {
+    ADV.storyPopup({
+      kicker: 'Underworld Field Journal · Landmark',
+      title: P.name,
+      theme: 'under',
+      pics: [{ src: icon(P.icon), w: 96, alt: P.name }],
+      body: `<p>${P.text}</p>`,
+      btn: 'Log in field journal →'
+    });
+  }
+}
+
 /* ===================== moves happen now (17 Nov) =====================
    walk(steps): one move per step, drawn one at a time. Stops early when something happens: a monster fight (one question),
    making camp at a boss, a critter knocking you out, or running out of moves. Only boss fights wait for midnight (bland.js). */
@@ -1136,6 +1182,11 @@ async function arrive(k, from) {
   if (P && P.type === 'event') {
     if (S.puddleDay === QE.TODAY) toast(`${P.name} has nothing more for you today.`);
     else { S.puddleDay = QE.TODAY; QE.tally('puddles'); if (Math.random() < .4) { const n = coinsX(EVNOW() === 'coins' ? 10 : 5); S.coins = S.coins + n; LOG('•', `Poked the puddle: +${n} coins`); toast(`You poke the puddle and fish out ${ui('coin')} ${n} coins.`); } else toast('You poke the puddle. It pokes back. You lose a sock.'); }
+    return true;
+  }
+  if (P && P.type === 'sight') {
+    S.sightsSeen = S.sightsSeen || {};
+    if (!S.sightsSeen[k]) { S.sightsSeen[k] = true; ADV.save(); openStoryScene(k); }
     return true;
   }
   if (P) return k === from;   // shop, dungeon, lift…: you've arrived
@@ -1576,11 +1627,14 @@ async function start(manual) {
     fromShared(); renderAll(); renderDiag(); centreOnMe(); startPolling();
     if (window.refreshExpEntry) window.refreshExpEntry();
     const rescueNow = S.chapter >= 2 && !S.rescueSeen;
+    const ch3Now = S.chapter >= 3 && !S.ch3Seen;
     const showRep = () => { if ((S.seenRep || {})[BL.uid] === (S.reportDay || 'first')) return;
       if (S.report && !S.big) { S.seenRep = S.seenRep || {}; S.seenRep[BL.uid] = S.reportDay; ADV.save(); const safeLines = BL.safeReport(S.report); toast((safeLines[safeLines.length - 1] || '').replace(/<\/?p[^>]*>/g, '') + (safeLines.some(l => /chests? ha(s|ve) appeared/.test(l)) ? `<br>${ui('chest')} New treasure on the map!` : '')); }   // a quiet night: just the new moves
       else showReport(); };
-    if (!S.storySeen) ADV.storyIntro(() => rescueNow ? ADV.storyRescue(showRep) : showRep());
-    else if (rescueNow) ADV.storyRescue(showRep);
+    const afterRescue = () => ch3Now ? ADV.storyChapter3(showRep) : showRep();
+    if (!S.storySeen) ADV.storyIntro(() => rescueNow ? ADV.storyRescue(afterRescue) : afterRescue());
+    else if (rescueNow) ADV.storyRescue(afterRescue);
+    else if (ch3Now) ADV.storyChapter3(showRep);
     else showRep();
   } catch (e) {
     console.error('Breadventure Land', e);
@@ -1627,7 +1681,7 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
       const bar = document.createElement('div');
       bar.id = 'expLaunchBanner';
       bar.style.cssText = 'margin:0 0 8px;padding:7px 11px;background:#fef9c3;border:2px solid #111;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px';
-      bar.innerHTML = '<span><b>🗺️ Act 2+ Expanded Continent (60×38)</b> ready on staging / Chapter 3+</span><button type="button" class="btn gold" id="expLaunchBtn" style="padding:4px 10px;font-size:13px">Enter Expanded Continent →</button>';
+      bar.innerHTML = '<span><b>🗺️ Chapters 3–11 Expanded Continent (60×38)</b> ready on staging / Chapter 3+</span><button type="button" class="btn gold" id="expLaunchBtn" style="padding:4px 10px;font-size:13px">Enter Expanded Continent →</button>';
       liveWrap.parentNode.insertBefore(bar, liveWrap);
       bar.querySelector('#expLaunchBtn').onclick = openExp;
       if (mounted) bar.hidden = true;

@@ -119,6 +119,31 @@ q{font-style:italic}q::before,q::after{content:''}
 .lb-svg{width:min(94vw,980px);max-height:78vh;background:#fffdf3;border:3px solid #facc15;padding:10px;border-radius:6px;display:none}
 .lb-svg svg{display:block;width:100%;height:auto}
 
+/* Interactive Popup UI Sketchbook */
+.pop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(370px,1fr));gap:14px}
+.pop-sketch{background:#18181b;color:#f4f4f5;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:12px 13px;display:flex;flex-direction:column;gap:9px;border-radius:4px}
+.pop-sketch-hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pop-sketch-hd b{font:900 17px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15;letter-spacing:.4px}
+.pop-sketch-hd span{font:800 11px ui-monospace,Consolas,monospace;padding:2px 7px;background:#27272a;border:1px solid #52525b;color:#e4e4e7;border-radius:3px}
+.pop-mock{background:#fffaf0;color:#111;border:3px solid #111;box-shadow:4px 4px 0 #0006;padding:11px 12px;font-size:13px;line-height:1.4;flex:1;display:flex;flex-direction:column;gap:7px}
+.pop-mock .mk-ch{font:800 10.5px Barlow,Arial;text-transform:uppercase;letter-spacing:1.6px;color:#b45309}
+.pop-mock .mk-t{font:900 20px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#111}
+.pop-mock .mk-stage{display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:8px;border:2px solid #111;min-height:74px;background:linear-gradient(#cfe8f7 0 60%,#b9d77f 60%)}
+.pop-mock .mk-stage.under{background:linear-gradient(#1c1926 0 58%,#7f1d1d 58%,#b45309 100%)}
+.pop-mock .mk-stage.dusk{background:linear-gradient(#312e81 0 58%,#64748b 58%,#334155 100%)}
+.pop-mock .mk-stage.empathy{background:linear-gradient(#0f172a 0 60%,#1e3a5f 60%,#0d9488 100%)}
+.pop-mock .mk-stage img{image-rendering:pixelated;max-height:66px;width:auto}
+.pop-mock .mk-dlg{display:grid;grid-template-columns:64px 1fr;gap:9px;background:#fff;border:2px solid #111;padding:7px 8px;align-items:start}
+.pop-mock .mk-port{width:64px;height:64px;border:2px solid #111;background:#1e1b2e;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pop-mock .mk-port img{image-rendering:pixelated;max-width:58px;max-height:58px}
+.pop-mock .mk-spk{font:900 13px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#7c3aed}
+.pop-mock .mk-pill{display:inline-block;padding:3px 7px;background:#fef08a;border:1.5px solid #111;font:800 11px ui-monospace,Consolas,monospace;color:#713f12}
+.pop-mock .mk-choices{display:grid;gap:4px;margin-top:2px}
+.pop-mock .mk-choices div{padding:4px 8px;background:#f4f4f5;border:1.5px solid #111;font:700 12px Barlow,Arial;color:#111}
+.pop-mock .mk-go{margin-top:auto;text-align:center;background:#facc15;border:2px solid #111;font:800 13px Barlow,Arial;padding:5px 8px;color:#111}
+.pop-btn{width:100%;padding:7px 10px;font:800 13.5px Barlow,Arial;background:#facc15;color:#111;border:2px solid #111;cursor:pointer;border-radius:3px}
+.pop-btn:hover{background:#fde047}
+
 /* Playthrough Pace Bar */
 .pt-pace{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 12px;background:var(--paper);border:2px solid var(--ink);padding:8px 12px}
 .pt-pace button{font:700 13px Barlow,Arial;padding:5px 11px;border:2px solid var(--ink);background:#fff;cursor:pointer;border-radius:999px}
@@ -470,107 +495,187 @@ function build() {
     </details>
   `);
 
-  /* ==================== PART 2: THE WHOLE LINKED PLOT & LORE BIBLE ==================== */
+  /* ==================== PART 2: THE COMPLETE LINKED PLOT & LORE BIBLE ==================== */
   addGroup('2. The Complete Plot & Lore');
-  addPartBanner('', 'Part 2 · The Complete Linked Plot & World Lore Bible (Prologue → Act 3 Finale)', 'What Crumbmaw really is, The Great Schism, why Misconceptions walk the earth, and how every chapter & guild interlocks');
+  addPartBanner('', 'Part 2 · The Complete Linked Plot & World Lore Bible (Prologue → Chapters 1–11 & Finale)', 'The Pre-Spec Trio, Misconception Empathy, The Great Schism, Chapters 1–11 (no Acts!), Popup UI Sketches & all 14 Technician Note Comics');
 
   const grab = f => { const m = f(); const bx = m.querySelector('.bx'); bx.querySelector('.go') && bx.querySelector('.go').remove(); const h = bx.innerHTML; m.remove(); return h; };
-  const intro = grab(() => ADV.storyIntro()), rescue = grab(() => ADV.storyRescue());
+  const intro = grab(() => ADV.storyIntro()), rescue = grab(() => ADV.storyRescue()), ch3Intro = grab(() => ADV.storyChapter3());
   const storyPic = (src, alt = '', w = 88) => src ? `<img src="${src}" width="${w}" alt="${esc(alt)}">` : '';
-  const chPrologue = `<div class="ch">Prologue · Year 0</div><h2>The Night of the Great Schism</h2>
+  const chPrologue = `<div class="ch">Prologue · Year 0</div><h2>The Hubris Phase &amp; The Great Schism</h2>
     <div class="pics schism">${storyPic(ic('prof'), 'Archimedes Cake', 78)}${storyPic(studioSrc('npc', 'lord_rote'), 'Inspector Rote', 74)}${storyPic(studioSrc('npc', 'marv42'), 'M.A.R.V.-42', 78)}${storyPic(studioSrc('boss', 'crumbmaw_combined'), 'Crumbmaw', 88)}</div>
-    <p>A thousand years ago, Biology, Chemistry, and Physics worked side by side inside <b>The First Lab</b> — warmed by deep Underworld vents and guarded peacefully by <b>Crumbmaw the Calorimetric Dragon</b>.</p>
-    <p>When the founders fell into a bitter dispute over freedom versus safety, <b>Inspector Rote</b> slammed the <b>Emergency Exam-Conditions Lockdown</b> mid-cycle. The Containment Vessel ruptured, unleashing <b>The Great Spillage</b> across the continent — and sending a cloud of muddled lab notes drifting onto Cakeland Island, where they became living <b>Scientific Misconceptions</b>.</p>`;
-  const ch2Card = `<div class="ch">Chapter 2 · The Deep Seam</div><h2>The Monsters Wake &amp; Magmaw's Warning</h2>
+    <p>Before humans arrived, three primordial beings — <b>Magmaw</b> (Physics · Geothermal Heat), <b>Crumbmaw</b> (Chemistry · Calorimetry), and <b>Sporomaw</b> (Biology · Nutrient Cycling) — kept the continent alive in a billion-year homeostatic loop.</p>
+    <p>For 50 greedy years before Year 0, First-Lab scholars tried to accelerate the Trio's loop for extra energy. After losing his apprentice in a runaway exothermic explosion, a traumatised <b>Inspector Rote</b> slammed Emergency Lockdown mid-cycle against <b>Archimedes Cake's</b> pleas — rupturing the Containment Vessel and scattering shattered lab notes across Cakeland Island as confused, living <b>Scientific Misconceptions</b>.</p>`;
+  const ch2Card = `<div class="ch">Chapter 2 · The Deep Seam &amp; Missing Goggle</div><h2>Confused Misconceptions &amp; The Cracked Seal</h2>
     <div class="pics under">${storyPic(ic('mine'), 'Abandoned Mine', 66)}${storyPic(ic('superbug'), 'The Superbug', 72)}${storyPic(ic('rustwyrm'), 'The Rust Wyrm', 72)}${storyPic(ic('halflife'), 'Half-Life Horror', 72)}${storyPic(ic('magmaw'), 'Magmaw', 86)}</div>
-    <p>Freeing Professor Cake rattles the island's fragile balance: <b>The Superbug</b>, <b>The Rust Wyrm</b>, and <b>The Half-Life Horror</b> stir in the outer wastes, while the boards come off <b>The Abandoned Mine</b>.</p>
-    <p>Five floors down lies <b>The Underworld</b> — the ancient geothermal highway that once powered The First Lab. Down by the Lava Lake, Crumbmaw's cousin <b>Magmaw</b> is overheating because the old northern vents have clogged. Three sealed blast doors point outward to the continent.</p>`;
-  const chAct2Card = `<div class="ch">Act 2 · Across the Broken Bridge</div><h2>The Fractured Continent &amp; The Cobblestone Leak</h2>
-    <div class="pics">${storyPic(studioSrc('world', 'town_chapter_houses'), 'Lab City Guildhalls', 84)}${storyPic(studioSrc('npc', 'granny_mycelia'), 'Granny Mycelia', 68)}${storyPic(studioSrc('npc', 'baron_beaker'), 'Baron Von Beaker', 68)}${storyPic(studioSrc('npc', 'phys_leaders'), 'Sir Isaac Pip', 68)}${storyPic(studioSrc('npc', 'lord_rote'), 'Lord Rote', 68)}</div>
-    <p>With the Broken Bridge mended and the Ancient Gate reawakened, you cross onto the <b>60×38 Continent</b>. At its heart stands <b>Lab City</b> — built unknowingly right on top of the buried First Lab, where iridescent steam now hisses up through <b>The Cobblestone Leak</b>.</p>
-    <p>Four rival Guilds still argue 1,000 years after the Schism — while runaway jungles, copper-blue tides, stolen SI base units, and <b>14 First-Lab Sticky Notes</b> all point back to the same night in Year 0.</p>`;
-  const chAct3Card = `<div class="ch">Act 3 Finale · Beneath Lab City Fountain</div><h2>The Buried First Lab &amp; The Ancient Pact</h2>
-    <div class="pics lab">${storyPic(studioSrc('npc', 'marv42'), 'M.A.R.V.-42', 82)}${storyPic(studioSrc('boss', 'crumbmaw_combined'), 'Crumbmaw the Calorimetric Dragon', 92)}${storyPic(ic('magmaw'), 'Magmaw', 76)}${storyPic(ic('prof'), 'Professor Cake', 76)}</div>
-    <p>Using the bypass key hidden beneath Lab City Fountain, you descend into a corridor frozen since Year 0. There, the depressed brass terminal <b>M.A.R.V.-42</b> plays <b>Archimedes Cake's Final Log</b>.</p>
-    <p>The truth changes everything: <b>Crumbmaw was never baked or built</b> — he is the last <b>Ancient Calorimetric Dragon</b>, cousin to Magmaw, who came seeking a Cake only when the failing Seal woke him. Now five continent-wide dilemmas lie in your hands.</p>`;
+    <p>Freeing Professor Cake reveals something uncanny: he is oddly evasive, <b>missing his left goggle</b>, and smells of <b>volcanic sulphur</b>. Out in the wastes, three frightened Misconceptions wake — the cold-terrified <b>Superbug</b>, the puddle-hoarding <b>Rust Wyrm</b>, and the vanishing-fearing <b>Half-Life Horror</b> — each calmed peacefully when understood.</p>
+    <p>Beneath the Year 800 <b>Abandoned Mine</b>, <b>Magmaw</b> overheats beside the cracked <b>First-Lab Vent Pipe</b> — where Cake's missing goggle lies wedged right beside the brass conduit needed to mend the Broken Bridge!</p>`;
+  const chMainlandCard = `<div class="ch">Chapters 3–10 · The Fractured Continent</div><h2>Lab City's Four Gates, Prefect Vance &amp; The 3 cm Curse</h2>
+    <div class="pics">${storyPic(studioSrc('world', 'town_chapter_houses'), 'Lab City Guildhalls', 84)}${storyPic(studioSrc('npc', 'granny_mycelia'), 'Granny Mycelia', 68)}${storyPic(studioSrc('npc', 'baron_beaker'), 'Baron Von Beaker', 68)}${storyPic(studioSrc('npc', 'phys_leaders'), 'Sir Isaac Pip', 68)}${storyPic(studioSrc('npc', 'lord_rote'), 'Lord Rote & Prefect Vance', 68)}</div>
+    <p>Crossing the mended Broken Bridge brings you to <b>Lab City</b> — built atop the buried First Lab from half-burned manuals (each Guild found only one subject's chapters!). All four directional gates are jammed by absurd bureaucracy (the East Gate is <b>3 cm too narrow</b> for the guard's clipboard, while Clockfields pendulums swing fast so everyone is <b>4 minutes early</b>).</p>
+    <p>When you confront Professor Cake with his sulphur-stained goggle, he drops the act and becomes your equal partner — while Crammer's operative <b>Prefect Vance</b> stalks the continent with a glowing <b>Red-Ink Stylus</b> until an off-syllabus hybrid Misconception jams it!</p>`;
+  const ch11Card = `<div class="ch">Chapter 11 &amp; Finale · The Second Lab</div><h2>The Buried First Lab &amp; Re-Linking The Pre-Spec Trio</h2>
+    <div class="pics lab">${storyPic(studioSrc('npc', 'marv42'), 'M.A.R.V.-42', 82)}${storyPic(studioSrc('boss', 'crumbmaw_combined'), 'Crumbmaw', 92)}${storyPic(ic('magmaw'), 'Magmaw', 76)}${storyPic(ic('prof'), 'Professor Cake', 76)}</div>
+    <p>Descending beneath Lab City Fountain reveals <b>M.A.R.V.-42</b> (Master Automated Research Validator — clinically depressed after 1,000 years locked in the dark with a dripping pipe and a humming sourdough starter) and the full truth of the <b>Pre-Spec Trio</b>.</p>
+    <p>After your <b>Five Morally Grey Dilemmas</b> permanently update Lab City's central plaque to <b>"The Second Lab"</b>, the school-wide <b>Crumbmaw Awakened</b> convergence doesn't slay Crumbmaw — it re-links <b>Magmaw, Crumbmaw, and Sporomaw</b> into a stable homeostatic loop!</p>`;
 
-  sec('plot', 'The Whole Story & World Lore', 'Who Crumbmaw is · The Great Schism · 6 Illustrated Chapter Cards (Prologue → Act 3 Finale)', `
+  sec('plot', 'The Whole Story & World Lore (Chapters 1–11)', 'Core Thesis · Pre-Spec Trio · Misconception Empathy · 3 cm Gag · Chapters 1–11 & Finale (No Acts!)', `
     <div class="plot-wrap">
       <div class="plot-act" style="--act-col:#b45309;background:#fffbeb">
-        <div class="akick">Core Lore · What Is Crumbmaw?</div>
-        <h3>Crumbmaw: The Last Ancient Calorimetric Dragon (Not Baked, Not Built!)</h3>
-        <p><b>Crumbmaw was never baked in an oven and never created by a lab experiment.</b> He is the last living <b>Ancient Calorimetric Dragon</b> — a primordial subterranean reptile from the Age Before the Specification, and deep-earth tectonic cousin to <b>Magmaw</b> down in Cakeland's Underworld. While lesser dragons wasted centuries hoarding cold gold coins (which contain an embarrassing <b>0 kJ per gram</b>), Crumbmaw discovered that life's richest, cleanest store of <b>chemical energy</b> is carbohydrates and lipids — specifically, warm laboratory baking and high-calorie cake.</p>
-        <p>He sleeps for centuries at a time atop high thermal vents or snow-chilled peaks to regulate his immense internal heat. A thousand years ago, Professor Cake's ancestor — Chief Archivist <b>Archimedes Cake</b> — struck <b>The Ancient Pact</b> with Crumbmaw: the First Lab's hearth kept the great dragon peacefully fed on Revision Sponges and wild sourdough, and in return Crumbmaw coiled asleep over the continent's deep geothermal pressure vent, acting as a living heat-sink that kept both the Underworld magma and the First Lab's Containment Vessel stable.</p>
+        <div class="akick">Core Thesis, Tone &amp; Running Gags</div>
+        <h3>Rote Memorisation Fails Off-Syllabus — Real Understanding Fixes the World</h3>
+        <p><b>Grand Theme:</b> Cramming definitions only holds together until the world goes off-syllabus; genuine scientific understanding is what heals broken systems. <b>Misconception Empathy (Blade Runner tone):</b> Misconceptions are NOT evil monsters — they are confused beings born from shattered First-Lab notes who sincerely believe their own broken science. Answering GCSE questions correctly resolves them peacefully rather than slaying them.</p>
         <div class="plot-threads">
-          <div class="plot-thread" style="--tc:#b45309"><b>🔥 Tectonic Cousin to Magmaw</b>Both Crumbmaw (surface/calorimetry) and Magmaw (Underworld/convection) pre-date human civilisation. When the First Lab's vents clogged, Magmaw began overheating in the Ember Flats — and Crumbmaw felt the tremors through the bedrock.</div>
-          <div class="plot-thread" style="--tc:#7c3aed"><b>🧪 Why He Hoards Lab Equipment</b>Crumbmaw's lair on Cold Store Hills isn't piled with random junk — he sleeps on stolen calorimeters, thermometers, Bunsen burners, and Archimedes Cake's old notebooks because they smell of the First Lab hearth he once guarded.</div>
-          <div class="plot-thread" style="--tc:#16a34a"><b>🎂 Why He Kidnapped Professor Cake</b>He wasn't acting out of cartoon villainy. Woken by the scent of Professor Cake's baking <i>and</i> the rattling of the failing Underworld Seal beneath his mountain, Crumbmaw snatched the last living Cake to force the Caretakers to honour the Pact and repair the Seal!</div>
+          <div class="plot-thread" style="--tc:#b45309"><b>📏 The 3 cm Running Gag (Hitchhiker's Tone)</b>First-Lab maintenance drones miscalculated thermal expansion and accidentally shaved <b>3 cm off the Standard Metre</b>. Every doorway in Lab City is slightly too short, the East Gate is 3 cm too narrow for the guard's clipboard, and Clockfields' shorter pendulums swing slightly fast — making everyone perpetually <b>4 minutes early</b>!</div>
+          <div class="plot-thread" style="--tc:#7c3aed"><b>🗣️ Authentic Guild Slang</b>Periodic League calls boring people <b>"Noble Gases"</b>; Compost Guild calls Crammer's bureaucrats <b>"Dead Wood"</b>; and Newtonians say clumsy people have <b>"zero net momentum."</b></div>
+          <div class="plot-thread" style="--tc:#16a34a"><b>🔥🎂🍄 The Pre-Spec Trio (Homeostatic Loop)</b>Before humans arrived, three primordial beings forged the continent in a billion-year loop: <b>Magmaw</b> (Physics · Geothermal Heat), <b>Crumbmaw</b> (Chemistry · Calorimetry — cake, not 0 kJ/g gold!), and <b>Sporomaw</b> (Biology · Nutrient Cycling, a mycelial intelligence sleeping beneath the Dormant Seed Vault whose nerve endings are Deep Fungal Woods &amp; the Old Mini Greenhouse).</div>
         </div>
       </div>
 
       <div class="plot-act" style="--act-col:#7c3aed">
-        <div class="akick">Prologue · 1,000 Years Before Day 1</div>
-        <h3>The First Lab, The Great Schism &amp; The Great Spillage</h3>
-        <p>A thousand years ago, Biology, Chemistry, and Physics were not rival guilds — they were <b>one unified fellowship</b> working inside <b>The First Lab</b>, an immense subterranean citadel buried beneath the centre of the continent and linked by geothermal shafts straight to Cakeland's Underworld (where Magmaw supplied clean heat and Crumbmaw slept beneath the hearth). Inside the central <b>Containment Vessel</b>, the founders stored every unstable reagent, mutant culture, magnetic monopole, and unverified hypothesis safely away from the surface.</p>
-        <p><b>The Great Schism:</b> Everything shattered over one argument about freedom versus safety. The <b>Naturalists</b> (future Compost Guild) wanted ecosystems to evolve untamed; the <b>Alchemists</b> (future Periodic League) pushed exothermic reactions to the limit; the <b>Mechanists</b> (future Newtonians) bent gravity, optics, and pendulums; and <b>Inspector Rote</b> (ancestor of Lord Rote) panicked and slammed the <b>Emergency Exam-Conditions Lockdown</b> right in the middle of an active containment cycle!</p>
-        <p>The pressure spike ruptured the Containment Vessel, unleashing <b>The Great Spillage</b> across the entire continent:</p>
+        <div class="akick">Prologue · 1,000 Years Before Chapter 1</div>
+        <h3>The First Lab, The 50-Year Hubris Phase &amp; The Great Schism (Year 0)</h3>
+        <p>Shipwrecked scholars built <b>The First Lab</b> over the central nexus to study unified Natural Philosophy. For <b>50 greedy years before Year 0</b> (the Hubris Phase), they tried to accelerate the Pre-Spec Trio's homeostatic loop for extra energy, destabilising Magmaw, Crumbmaw, and Sporomaw alike.</p>
+        <p><b>The Great Schism (Year 0):</b> An ideological rupture between <b>Archimedes Cake</b> (curiosity &amp; coexistence) and <b>Inspector Rote</b> (control &amp; safety — driven by deep PTSD after losing his own apprentice in a runaway exothermic explosion). Terrified of another blowout, Rote slammed <b>Emergency Exam-Conditions Lockdown</b> mid-cycle, rupturing the Containment Vessel and unleashing <b>The Great Spillage</b>.</p>
         <ul style="margin:6px 0 8px 20px;font-size:14.5px">
-          <li><b>West:</b> Nutrient lines and fungal cultures burst across <b>Deep Fungal Woods</b>, turned a 30 cm windowsill herb box into the 300-foot <b>Old Mini Greenhouse</b>, and flooded <b>Osmosis Fjord</b> with hypertonic brine.</li>
-          <li><b>North &amp; South-East:</b> 50-litre copper(II) sulphate carboys erupted out of the Crystal Gallery into <b>Copper Sulphate Shallows</b>; Group 1 metals fizzed into <b>The Alkali Flats</b>; dry ice blanketed <b>Sublimation Crags</b>; and ancient hydrocarbons pooled in <b>The Cracking Oil-Fields</b>.</li>
-          <li><b>East:</b> Cracked monopole canisters, Van de Graaff coils, and broken optical relays warped <b>Static Hills</b>, flipped gravity in <b>Upside-Down Orchard</b>, magnetised <b>Magnetic Badlands</b>, and trapped 340 m/s echoes inside <b>The Echo Canyons</b>.</li>
-          <li><b>Across Cakeland Island (Birth of the Misconceptions):</b> Worst of all, a psychic fog of half-finished, muddled lab notes escaped onto Cakeland Island — latching onto mushrooms, boulders, hydras, bacteria, rusted iron, and the island's old reactor, twisting them into living <b>Scientific Misconceptions</b>!</li>
+          <li><b>48-Hour Panic Log &amp; M.A.R.V.-42:</b> A panicked junior lab technician scribbled all <b>14 Sticky Notes</b> during the final 48 hours before the Schism, while <b>M.A.R.V.-42</b> (Master Automated Research Validator) was sealed in the dark for 1,000 years with a dripping pipe and a humming sourdough starter.</li>
+          <li><b>Equilibrium Valley:</b> Year 0 peacekeepers became a monastic order of <b>Control Variables</b> guarding <b>The Unbroken Beaker</b> (a Venn-diagram monument of all 4 Guild crests) and the only intact copy of the <b>Unified Textbook</b> (missing its final chapter, torn out by Rote).</li>
+          <li><b>Dark Ages &amp; Lab City:</b> Centuries later, scavengers built Lab City atop the buried lab from half-burned manuals — Compost found only Biology pages, Periodic only Chemistry, Newtonians only Physics, forgetting they were chapters of the same book.</li>
+          <li><b>Year 800 Abandoned Mine &amp; Cake Bloodline:</b> Rogue Newtonian &amp; Periodic miners punched into Cakeland's Underworld, saw Magmaw, panicked, and boarded it up overnight. Meanwhile, for 1,000 years the <b>Cake family</b> posed as eccentric island bakers, secretly hauling Revision Sponges up Cold Store Hills on solstices alone. Professor Cake and current Lord Rote were once friends in Lab City until Rote dismissed Cake's warnings as <i>"off-syllabus fearmongering."</i></li>
         </ul>
-        <p>In the aftermath, the surviving founders fled, sealed the central hatch from inside, shattered <b>The Broken Bridge</b>, locked <b>The Ancient Gate</b>, and withdrew to <b>The Equilibrium Valley</b> (founded by the peacekeepers who refused to pick a side). Only <b>M.A.R.V.-42</b> (the depressed brass monitoring terminal), the sentient <b>Forgotten Sourdough Starter</b> in the Cakelab Cellar, and <b>14 hastily scribbled Sticky Notes</b> survived to remember the truth. Centuries later, settlers forgot what lay underneath and built <b>Lab City</b> right on top of the buried First Lab cobblestones.</p>
         <div class="storybox" style="margin-top:10px">${chPrologue}</div>
-        <span class="plot-link" style="margin-top:10px">🔗 Connects to: <a href="#note-comics" style="color:#713f12">All 14 First-Lab Sticky Note Backstory Comics (below)</a> + The Forgotten Sourdough Starter (living eyewitness in the Cakelab Cellar).</span>
+        <span class="plot-link" style="margin-top:10px">🔗 Connects to: <a href="#note-comics" style="color:#713f12">All 14 Junior-Tech 48-Hour Sticky Note Comics (below)</a> + <a href="#popup-sketches" style="color:#713f12">Live Popup &amp; Dialogue UI Sketches</a>.</span>
       </div>
 
       <div class="plot-act" style="--act-col:#16a34a">
-        <div class="akick">Act 1 · Live Cakeland Island (Days 1–10 · Levels 1–6)</div>
-        <h3>The Crumbs, The Misconceptions &amp; The Three Keys</h3>
-        <p>A millennium later, <b>Professor Cake</b> — who inherited the quiet <b>Cakelab</b> on Cakeland Island and began piecing together Archimedes Cake's old journals — noticed tremors rising from the Abandoned Mine and Misconceptions waking across the island. Then the irresistible aroma of his high-calorie Revision Sponge drifted north to Cold Store Hills, stirring <b>Crumbmaw</b> from a 300-year slumber.</p>
-        <p>Half-awake, ravenous for chemical energy, and alarmed by the rumbling seal beneath his mountain, Crumbmaw swooped down on the Cakelab, snatched Professor Cake to his lair at <code>(7,0)</code>, and tossed the three pieces of the cage key to the three toughest Misconceptions on the island — <b>The Spore Lord</b>, <b>Granitus the Stone Golem</b>, and <b>The Acid Hydra</b> — so nobody would disturb his nap. Every student in the school revises to shatter those Misconceptions at midnight, win all three keys, and free the Professor while Crumbmaw snores on.</p>
+        <div class="akick">Chapter 1 · Live Cakeland Island (Levels 1–6 · Personal Phasing)</div>
+        <h3>The Professor Is Missing — And Hiding a Secret</h3>
+        <p>Overwhelmed by maintaining the Ancient Pact alone, <b>Professor Cake</b> secretly descended to reopen the First Lab's Underworld Seal and accidentally cracked it wider. <b>Crumbmaw</b> kidnapped him out of frustration to force the last Cake to fix it, entrusting the three cage key pieces to mutated First-Lab specimens too stubborn to lose them: <b>The Spore Lord</b> (prize oyster-mushroom culture), <b>Granitus</b> (static-soaked geology boulder), and <b>The Acid Hydra</b> (three-necked distillation flask fused with a salamander).</p>
+        <p>When each student frees Professor Cake in their own world, he acts weirdly evasive — <b>missing his left goggle</b> and smelling of <b>volcanic sulphur</b> instead of cold-store frost!</p>
         <div class="grid" style="--w:400px;margin-top:10px"><div class="storybox">${intro}</div><div class="storybox">${rescue}</div></div>
       </div>
 
       <div class="plot-act" style="--act-col:#b45309">
-        <div class="akick">Chapter 2 · The Awakening &amp; The Deep Seam (Days 11–24 · Levels 6–10)</div>
-        <h3>The Monsters Wake, The Underworld &amp; Magmaw's Warning</h3>
-        <p>Freeing Professor Cake unsettles the island's fragile equilibrium: deeper Misconceptions wake in the outer wastes — <b>The Superbug</b> (Petri Swamp), <b>The Rust Wyrm</b> (Scrap Heap Hills), and <b>The Half-Life Horror</b> (leaking out of the Old Reactor). Meanwhile, someone has pulled the boards off <b>The Abandoned Mine</b> at <code>(12,4)</code>.</p>
-        <p>Digging five floors down unlocks the rusty lift to <b>The Underworld</b> — the ancient geothermal highway that once powered the First Lab! Down by the Lava Lake sits <b>Magmaw</b>, Crumbmaw's ancient subterranean cousin, running dangerously hot because the old containment vents leading north beneath the Great Inland Lake have clogged. Exploring the Underworld reveals three sealed blast doors heading outward toward the mainland. Once Chapter 2's bosses fall, Professor Cake finishes his ancestor's blueprints: he repairs <b>(0,4) The Broken Bridge</b> west toward Lab City and reawakens the blue runes on <b>(18,7) The Ancient Gate</b> east toward the Shallows and Oil-Fields.</p>
-        <div class="storybox" style="margin-top:10px">${ch2Card}</div>
-        <span class="plot-link" style="margin-top:10px">🔗 Connects to: The 3 Metroidvania Underworld Loopback Shortcuts (UW1 Glowshroom ↔ Seed Vault · UW2 Crystal Gallery ↔ Shallows · UW3 Deep Vault ↔ Buried First Lab).</span>
+        <div class="akick">Chapter 2 · The Awakening, The Underworld &amp; The Missing Goggle (Levels 6–10)</div>
+        <h3>Empathy Bosses, The Expanded Underworld &amp; Prefect Vance's Cameo</h3>
+        <p>As the cracked Seal trembles, three deeply frightened Misconceptions stir across Cakeland — <b>The Superbug</b> (terrified of the cold, trying to choose mutations on purpose), <b>The Rust Wyrm</b> (flaking apart and hoarding water to "heal" itself), and <b>The Half-Life Horror</b> (terrified it will vanish into nothing after two half-lives). Each is resolved peacefully when understood.</p>
+        <p>Digging down the Year 800 <b>Abandoned Mine</b> opens the expanded 17-row <b>Underworld</b> (including <b>Magmaw</b>, <b>The Crude Kraken</b>, Geode Hollows, Root Tangle, Thermal Springs camp, and 5 sealed blast doors). Right at the cracked <b>First-Lab Vent Pipe</b>, players find the brass conduit needed to mend the Broken Bridge sitting right next to <b>Professor Cake's sulphur-stained missing goggle</b>! Meanwhile, across the snapped Broken Bridge mist, <b>Prefect Vance</b> appears briefly tapping a glowing <b>Red-Ink Stylus</b>, muttering about <i>"unapproved island tremors."</i></p>
+        <div class="grid" style="--w:400px;margin-top:10px"><div class="storybox">${ch2Card}</div><div class="storybox">${ch3Intro}</div></div>
       </div>
 
       <div class="plot-act" style="--act-col:#0284c7">
-        <div class="akick">Act 2 · The 60×38 Continent (Days 25–70 · Levels 10–24 · Rings 1 → 2 → 3)</div>
-        <h3>The Fractured Continent, The Cobblestone Leak &amp; The Four Rival Guilds</h3>
-        <p>Crossing onto the 60×38 mainland reveals a world still scarred by the Great Spillage and split by the 1,000-year Schism. At the centre stands <b>Lab City</b> — bustling with Captains Till &amp; Bell's Mall, Barnaby's Pigeon Post, Botanical Gardens, Periodic Glassworks, and all <b>4 Faction Chapter Houses</b>. Right in the middle of the square, strange iridescent steam is bubbling <i>up</i> through <b>The Cobblestone Leak</b> beneath Lab City Fountain — venting straight from the forgotten First Lab below! Just north-west lies <b>The Equilibrium Valley</b>, the hidden waterfall sanctuary built by Schism peacekeepers.</p>
-        <p>As players earn trust across all 4 Guilds (unlocking field tools at Rank 2 and 13 Class Specialisations at Rank 3) and push past the 8 Pacing Gates into Rings 2 and 3, four separate regional mysteries converge on the same buried truth:</p>
+        <div class="akick">Chapters 3–10 · The 60×38 Mainland (8 Regional Chapters · Levels 10–24)</div>
+        <h3>Broken Chain Symptoms, Lab City's Four Gates &amp; Prefect Vance</h3>
+        <p>Across the mainland, the Pre-Spec Trio's homeostatic loop is visibly breaking: <b>Magmaw</b> is overheating, <b>Crumbmaw</b> is starving, and <b>Sporomaw</b> is panicking and overgrowing the western woods. In <b>Chapter 3 (Lab City)</b>, players confront Professor Cake with his goggle — he breaks down like an exhausted teacher who didn't want to burden his students, turning you from errand-runner into equal partner — while all four Saffron-City-style directional gates start jammed by absurd guild bureaucracy:</p>
         <div class="plot-threads">
-          <div class="plot-thread" style="--tc:#16a34a"><b>🍄 Compost Guild (Granny Mycelia, Bramble, Dr. Moss, Sal &amp; Skipper Mendel)</b><i>The Great Decomposer Strike</i> and the runaway 300-foot jungle inside <i>The Old Mini Greenhouse</i> are being supercharged by leaking First-Lab nutrient lines! Clearing <i>The Dormant Seed Vault</i> opens Underworld Shortcut 1 and reveals it was Archimedes Cake's ecological backup vault.</div>
-          <div class="plot-thread" style="--tc:#dc2626"><b>🧪 Periodic League (Baron Von Beaker, Chroma, Salty Pete &amp; Distilla)</b>Tracing <i>The Great Spillage</i> across <i>Copper Sulphate Shallows</i>, <i>Cracking Oil-Fields</i>, <i>Sublimation Crags</i>, and <i>The Alkali Flats</i> matches the exact chemical signature of the Underworld's Crystal Gallery — proving the Spillage erupted <i>upward</i> from beneath Lab City! Opens Underworld Shortcut 2.</div>
-          <div class="plot-thread" style="--tc:#d97706"><b>🌈 The Newtonians (Sir Isaac Pip, Mira, Tock, Bernie &amp; Hark)</b>Someone stole the <b>Standard SI Base Units</b> (<code>kg, m, s, N, V</code>) and clipped 3 cm off the Standard Metre, throwing clocks, gravity, magnets, and echoes into chaos. The twist: automated <b>First-Lab maintenance drones</b> stole them in a desperate bid to recalibrate the failing underground Containment Seal!</div>
-          <div class="plot-thread" style="--tc:#64748b"><b>🏫 Crammer's Guild (Lord Rote, Proctor Margin &amp; The Librarian)</b>Behind the Over-Polite Turnstile on <i>The Syllabus</i> plateau, Lord Rote seems like a joyless exam-obsessed villain — until his archives reveal the truth: he remembers the devastation of the Great Schism and genuinely fears reckless experiments will trigger a Second Spillage and wake Crumbmaw in full fury!</div>
+          <div class="plot-thread" style="--tc:#16a34a"><b>🚪 West Gate (Ch. 4–5 · Compost)</b>Blocked by an <b>invasive-weed classification check</b> leading into Deep Fungal Woods, Old Mini Greenhouse &amp; Osmosis Fjord (Sporomaw's overgrown nerve endings!).</div>
+          <div class="plot-thread" style="--tc:#64748b"><b>🚪 North Gate (Ch. 10 · Crammer's)</b>Blocked by the <b>Over-Polite Turnstile</b> demanding <b>Form 42-B in black ink</b> on the road up to The Syllabus.</div>
+          <div class="plot-thread" style="--tc:#d97706"><b>🚪 East Gate (Ch. 7–9 · Newtonians)</b>Literally <b>3 cm too narrow for the guard's clipboard</b> — opening onto Clockfields (everyone 4 minutes early!), Static Hills, Badlands, Prism Peaks &amp; Echo Canyons.</div>
+          <div class="plot-thread" style="--tc:#dc2626"><b>🚪 South Gate (Ch. 4 &amp; 6 · Periodic)</b>Quarantined over a bitter <b>pH 6 vs. pH 7 pavement argument</b> leading toward Shallows, Alkali Flats, Oil-Fields &amp; Sublimation Crags.</div>
         </div>
-        <div class="storybox" style="margin-top:10px">${chAct2Card}</div>
-        <p style="margin-top:10px">Weaving through all three rings are <b>3 Multi-Zone Quest Chains</b>: <b>Barnaby's Missing Mailbag</b> (Lab City → Sublimation Crags → Resit Shed, unlocking the Syllabus Pigeon Perch), <b>The Three Calibration Weights</b> (Clockfields → Magnetic Badlands → Prism Peaks, opening the Fault-Line Passage), and hunting down <b>All 14 First-Lab Sticky Notes</b> — funny, human 1,000-year-old fragments that gradually reconstruct the exact night the Schism happened and reveal Crumbmaw's true nature.</p>
+        <div class="plot-threads" style="margin-top:10px">
+          <div class="plot-thread" style="--tc:#be123c"><b>✒️ Recurring Rival: Prefect Vance</b>Crammer's Guild operative wielding a <b>Red-Ink Stylus</b> that stamps Misconceptions with <code>0 MARKS</code> (suppressing instead of understanding them). Mid-journey (Equilibrium Valley / Clockfields), a hybrid off-syllabus Misconception ambushes them; Vance's Stylus jams, you save them from first principles, and Vance becomes a reluctant ally!</div>
+          <div class="plot-thread" style="--tc:#0284c7"><b>🕊️ Optional Side-Lore: Barnaby &amp; The 14 Notes</b>Barnaby's Missing Mailbag connects clues across all four biomes, while the 14 Technician Sticky Notes reconstruct the final 48 hours before Year 0.</div>
+        </div>
+        <div class="storybox" style="margin-top:10px">${chMainlandCard}</div>
       </div>
 
       <div class="plot-act" style="--act-col:#dc2626">
-        <div class="akick">Act 3 Finale · Beneath Lab City Fountain (Days 71–80 · Levels 24–26)</div>
-        <h3>The Buried First Lab, The Pact of Crumbmaw &amp; The Five Continent Dilemmas</h3>
-        <p>Once players reach <b>Rank 2 in at least 2 Guilds</b> (or defeat <b>3 Zone Bosses</b>), the clues from the Cobblestone Leak unlock the brass hatch hidden directly beneath Lab City Fountain <code>(28,19)</code> — opening the 4-stage Finale and <b>Underworld Shortcut 3</b> straight back to Cakeland's Underworld Deep Vault:</p>
-        <ol style="margin:6px 0 10px 20px;font-size:14.5px">
-          <li><b>Stage 1 · M.A.R.V.-42 Reception:</b> The hilariously depressed 1,000-year-old brass monitoring terminal greets you (<q>"Someone finally answered the containment alarm. Only 1,000 years late. Brain the size of a planet and I'm still checking visitor lanyards"</q>) and demands a mixed-science Security Check.</li>
-          <li><b>Stage 2 · The Frozen Corridor of the Schism:</b> Walk through the exact instant time stopped a millennium ago — past a lonely <b>Unattended Bunsen</b> still on its yellow safety flame, a shambling <b>Half-Finished Lab Report</b> muttering <q>"just blame human error"</q>, and a <b>Runaway Plasmid</b> rolling past the roaring Underworld Blast Door connected directly to Magmaw's Ember Flats.</li>
-          <li><b>Stage 3 · Archimedes Cake's Final Log (The Truth of Crumbmaw):</b> M.A.R.V.-42 plays the founding archivist's final recording — revealing that Crumbmaw is the last <b>Ancient Calorimetric Dragon</b>, cousin to Magmaw, who kept the continent's deep vents calm under the Ancient Pact until the Great Schism ruptured the Containment Vessel and broke the peace.</li>
-          <li><b>Stage 4 · The 5 Morally Grey Continent Dilemmas (+150 coins &amp; True Epilogue):</b> There is no cartoon villain to punch — you and all four Guild leaders (plus Professor Cake) make 5 real science-and-community choices that heal the 1,000-year Great Schism, decide whether to honour Crumbmaw's Ancient Pact or engineer a mechanical valve, and set the stage for the ultimate school-wide <b>Crumbmaw Awakened</b> World Boss event!</li>
-        </ol>
-        <div class="storybox" style="margin:10px 0 12px">${chAct3Card}</div>
+        <div class="akick">Chapter 11 &amp; Finale · Beneath Lab City Fountain (Levels 24–26+)</div>
+        <h3>The Buried First Lab, The Second Lab &amp; Re-Linking The Trio</h3>
+        <p>Unlocking the brass hatch beneath Lab City Fountain opens <b>Chapter 11: The Buried First Lab</b> (and Underworld Shortcut 3 straight back to the Deep Vault): meeting clinically depressed <b>M.A.R.V.-42</b>, walking the frozen Year 0 corridor, uncovering the full <b>Pre-Spec Trio</b> loop, and deciding the <b>Five Morally Grey Dilemmas</b>.</p>
+        <p><b>The Ending:</b> Lab City's central plaque permanently updates to <b>"THE SECOND LAB"</b> reflecting the school's collective choices — and in the school-wide <b>Crumbmaw Awakened</b> finale, rather than slaying Crumbmaw, students work together to re-link <b>Magmaw, Crumbmaw, and Sporomaw</b> into a stable homeostatic loop!</p>
+        <div class="storybox" style="margin:10px 0 12px">${ch11Card}</div>
         ${hasExp ? `<div class="wrapx" style="border-width:1.5px"><table><thead><tr><th>Dilemma</th><th>Choice A</th><th>Choice B</th></tr></thead><tbody>
           ${BL_END.DILEMMAS.map(d => `<tr><td><b>${esc(d.id)} · ${esc(d.title)}</b></td><td class="small"><b>A:</b> ${esc(d.a)}</td><td class="small"><b>B:</b> ${esc(d.b)}</td></tr>`).join('')}
         </tbody></table></div>` : ''}
+      </div>
+    </div>
+  `);
+
+  /* NEW: Interactive Popup & Dialogue UI Sketchbook */
+  const vanceImg = studioSrc('npc', 'lord_rote') || ic('gate');
+  sec('popup-sketches', 'Popup & Dialogue UI Sketches', 'Beautiful illustrated popups replacing plain side/bottom text — click any card to preview the live popup!', `
+    <p class="lede">Instead of burying story beats, NPC dialogues, and clues inside tiny side drawers or bottom text bars, every chapter milestone, NPC encounter, landmark discovery, Misconception resolution, and Sticky Note gets a crisp illustrated storybook popup. <b>Click any yellow button below to launch the real live popup on screen!</b></p>
+    <div class="pop-grid">
+      <div class="pop-sketch">
+        <div class="pop-sketch-hd"><b>1. Chapter Transition Popup</b><span>LIVE IN CH. 2 → 3</span></div>
+        <div class="pop-mock">
+          <div class="mk-ch">Chapter 2 Complete · Chapter 3 Unlocked</div>
+          <div class="mk-t">The Missing Goggle &amp; The Broken Bridge</div>
+          <div class="mk-stage under">${storyPic(ic('ventpipe'), 'Vent Pipe', 58)}${storyPic(ic('bridge'), 'Bridge', 60)}${storyPic(ic('magmaw'), 'Magmaw', 62)}</div>
+          <div class="mk-pill">🔎 CLUE: Cake's Sulphur-Stained Goggle + Conduit</div>
+          <div>Full-screen illustrated diorama card when finishing a chapter — replacing quiet text updates with an unmistakable RPG milestone moment.</div>
+          <div class="mk-go">Back to Cakeland →</div>
+        </div>
+        <button type="button" class="pop-btn" data-pop-demo="ch3">▶ Preview Live Chapter 3 Popup</button>
+      </div>
+
+      <div class="pop-sketch">
+        <div class="pop-sketch-hd"><b>2. NPC Portrait Dialogue Box</b><span>PREFECT VANCE CAMEO</span></div>
+        <div class="pop-mock">
+          <div class="mk-ch">Foreshadowing · Broken Bridge</div>
+          <div class="mk-t">Prefect Vance</div>
+          <div class="mk-dlg">
+            <div class="mk-port"><img src="${vanceImg}" alt="Prefect Vance"></div>
+            <div><div class="mk-spk">Prefect Vance · Crammer's Guild</div><i>“Unapproved island tremors… zero marks for containment.”</i></div>
+          </div>
+          <div class="mk-pill">✒️ GLOWING RED-INK STYLUS</div>
+          <div class="mk-choices"><div>💬 “Who are you — and what happened in Year 0?”</div><div>💬 “You can't mark a dragon zero marks.”</div></div>
+        </div>
+        <button type="button" class="pop-btn" data-pop-demo="vance">▶ Preview Live NPC Dialogue Popup</button>
+      </div>
+
+      <div class="pop-sketch">
+        <div class="pop-sketch-hd"><b>3. Emotional Confrontation Popup</b><span>CAKE IN LAB CITY</span></div>
+        <div class="pop-mock">
+          <div class="mk-ch">Chapter 3 · Lab City Square</div>
+          <div class="mk-t">The Missing Goggle</div>
+          <div class="mk-dlg">
+            <div class="mk-port" style="background:#312e81"><img src="${ic('prof')}" alt="Professor Cake"></div>
+            <div><div class="mk-spk" style="color:#b45309">Professor Cake · Exhausted Caretaker</div><i>“…You found it by the Seal, didn't you? I didn't want to put a thousand-year mistake on my students' shoulders.”</i></div>
+          </div>
+          <div class="mk-choices"><div>🤝 “You don't have to carry the Pact alone anymore.”</div><div>🔎 “Tell me everything about the Pre-Spec Trio.”</div></div>
+        </div>
+        <button type="button" class="pop-btn" data-pop-demo="cake">▶ Preview Live Confrontation Popup</button>
+      </div>
+
+      <div class="pop-sketch">
+        <div class="pop-sketch-hd"><b>4. Landmark &amp; Clue Discovery Card</b><span>LIVE IN UNDERWORLD</span></div>
+        <div class="pop-mock">
+          <div class="mk-ch">Underworld Discovery · Cracked Seal</div>
+          <div class="mk-t">The First-Lab Vent Pipe</div>
+          <div class="mk-stage under">${storyPic(ic('ventpipe'), 'Vent Pipe', 62)}${storyPic(ic('prof'), 'Cake Clue', 54)}</div>
+          <div class="mk-pill">🔎 FOUND: Missing Left Goggle + Brass Conduit</div>
+          <div>Auto-opens the first time a student steps onto a landmark (with a field-journal specimen banner) instead of hiding clues in tiny sidebar copy.</div>
+          <div class="mk-go">Pocket the clue →</div>
+        </div>
+        <button type="button" class="pop-btn" data-pop-demo="seal">▶ Preview Live Landmark Popup</button>
+      </div>
+
+      <div class="pop-sketch">
+        <div class="pop-sketch-hd"><b>5. Misconception Empathy Resolution</b><span>BLADE RUNNER TONE</span></div>
+        <div class="pop-mock">
+          <div class="mk-ch">Understanding Unlocked · P7b Radioactivity</div>
+          <div class="mk-t">The Half-Life Horror Calms Down</div>
+          <div class="mk-stage empathy">${storyPic(ic('halflife_down'), 'Half-Life Horror calmed', 64)}</div>
+          <div class="mk-pill" style="background:#dcfce7;color:#14532d">✓ RESOLVED PEACEFULLY: 1 → ½ → ¼ → ⅛ (Exponential!)</div>
+          <div>Instead of "Monster slain!", shows the frightened Misconception letting go of its broken science with a mini visual truth card.</div>
+          <div class="mk-go">Claim Kilt of Kinetic Energy →</div>
+        </div>
+        <button type="button" class="pop-btn" data-pop-demo="empathy">▶ Preview Live Empathy Popup</button>
+      </div>
+
+      <div class="pop-sketch">
+        <div class="pop-sketch-hd"><b>6. Sticky Note + Flashback Comic</b><span>48-HOUR TECH LOG</span></div>
+        <div class="pop-mock">
+          <div class="mk-ch">First-Lab Sticky Note #7 Found!</div>
+          <div class="mk-t">3 cm Off the Standard Metre</div>
+          <div style="background:#fef9c3;border:1.5px solid #ca8a04;padding:6px 8px;font-size:12px"><i>“Drones miscalculated thermal expansion and shaved 3 cm off the Metre! Clockfields pendulums run fast — everyone is 4 minutes early!”</i></div>
+          <div style="font-size:11.5px;color:#52525b">Opens the pinned yellow note + its full 3-panel flashback comic strip right in a centre modal when discovered!</div>
+          <div class="mk-go">Pin to Sticky Note Archive →</div>
+        </div>
+        <button type="button" class="pop-btn" data-pop-demo="note7">▶ Preview Live Comic Note Popup</button>
       </div>
     </div>
   `);
@@ -1306,8 +1411,79 @@ function render() {
     navigator.clipboard ? navigator.clipboard.writeText(txt).then(() => { $('pendCopy').textContent = 'Copied ✓'; setTimeout(() => $('pendCopy').textContent = '📋 Copy Review Notes', 1600); }) : prompt('Copy review notes:', txt);
   };
 
-  /* Sprite & Comic zoom lightbox */
+  /* Sprite, Comic & Interactive Popup Sketch handlers */
   document.addEventListener('click', e => {
+    const popBtn = e.target.closest('[data-pop-demo]');
+    if (popBtn && typeof ADV !== 'undefined' && ADV.storyPopup) {
+      const id = popBtn.dataset.popDemo;
+      if (id === 'ch3') { ADV.storyChapter3(); return; }
+      if (id === 'vance') {
+        ADV.storyPopup({
+          kicker: 'Foreshadowing · The Broken Bridge',
+          title: 'Prefect Vance',
+          theme: 'dusk',
+          pics: [{ src: ic('bridge'), w: 92, alt: 'The Broken Bridge' }],
+          speaker: 'Prefect Vance · Crammer\'s Guild Operative',
+          portrait: vanceImg,
+          badge: '✒️ RED-INK STYLUS: STAMPS "0 MARKS" ON MISCONCEPTIONS',
+          body: `<p><i>“Unapproved island tremors… three off-syllabus Misconceptions… and nobody has filed Form 42-B in black ink.”</i></p>
+            <p>Vance taps a glowing Red-Ink Stylus against their clipboard and narrows their eyes across the sea mist: <i>“Stay on your little island, student. Real containment is strictly on-syllabus.”</i></p>`,
+          btn: 'Close preview'
+        });
+        return;
+      }
+      if (id === 'cake') {
+        ADV.storyPopup({
+          kicker: 'Chapter 3 · Lab City Square',
+          title: 'Confronting Professor Cake',
+          theme: 'clue',
+          speaker: 'Professor Cake · The Last Caretaker',
+          portrait: ic('prof'),
+          badge: '🥽 YOU HOLD UP HIS SULPHUR-STAINED LEFT GOGGLE',
+          body: `<p>Professor Cake freezes mid-sentence, staring at the cracked goggle in your palm. All his bluster evaporates at once — leaving an exhausted teacher who has been carrying a 1,000-year secret alone.</p>
+            <p><i>“I didn't want to put a millennium of hubris on my students' shoulders… I thought I could patch the Underworld Seal quietly by myself. I cracked it worse. Please — will you help me fix it properly, as an equal partner?”</i></p>`,
+          btn: 'Partner up →'
+        });
+        return;
+      }
+      if (id === 'seal') {
+        ADV.storyPopup({
+          kicker: 'Underworld Discovery · Cracked Seal (13,23)',
+          title: 'The First-Lab Vent Pipe',
+          theme: 'under',
+          pics: [{ src: ic('ventpipe'), w: 96, alt: 'Vent Pipe' }, { src: ic('prof'), w: 80, alt: 'Cake Clue', style: 'opacity:.45;filter:sepia(.6)' }],
+          badge: '🔎 CLUE FOUND: Missing Left Goggle + Brass Conduit',
+          body: `<p>The immense brass pipe stamped <b>FIRST LAB · GEOTHERMAL MAIN · DO NOT BLOCK</b> rattles wildly where a fresh fracture vents volcanic sulphur.</p>
+            <p>Wedged right beside the loose brass conduit needed to mend the Broken Bridge sits <b>Professor Cake's missing left goggle</b>, smeared with fresh sulphur.</p>`,
+          btn: 'Pocket the clue →'
+        });
+        return;
+      }
+      if (id === 'empathy') {
+        ADV.storyPopup({
+          kicker: 'Misconception Resolved · P7b Radioactivity',
+          title: 'The Half-Life Horror Calms Down',
+          theme: 'empathy',
+          pics: [{ src: ic('halflife_down'), w: 100, alt: 'Half-Life Horror calmed' }],
+          badge: '✓ UNDERSTANDING UNLOCKED: 1 → ½ → ¼ → ⅛ (EXPONENTIAL DECAY)',
+          body: `<p>The Horror's frantic flickering slows to a gentle blue pulse as the exponential curve clicks into place. After two half-lives, a quarter still remains — it was never going to suddenly vanish into nothing.</p>
+            <p>With a quiet sigh of relief, it curls peacefully back beside the Old Reactor, leaving behind the <b>Kilt of Kinetic Energy</b>.</p>`,
+          btn: 'Claim reward & continue →'
+        });
+        return;
+      }
+      if (id === 'note7' && typeof BL_END !== 'undefined' && BL_END.renderNoteComic) {
+        ADV.storyPopup({
+          kicker: 'First-Lab Sticky Note #7 · 48-Hour Technician Log',
+          title: '3 cm Off the Standard Metre!',
+          badge: '📏 THE 3 CM RUNNING GAG · CLOCKFIELDS',
+          body: `<div style="background:#fef9c3;border:1.5px solid #ca8a04;padding:8px 10px;font-size:13.5px;margin-bottom:8px">${esc(BL_END.ALL_14_NOTES[6] || '')}</div>
+            <div style="width:100%;overflow:hidden">${BL_END.renderNoteComic(7).replace('width="660" height="230"', 'style="display:block;width:100%;height:auto"')}</div>`,
+          btn: 'Pin to Sticky Note Archive →'
+        });
+        return;
+      }
+    }
     const comicEl = e.target.closest('[data-zoom-comic]');
     if (comicEl && typeof BL_END !== 'undefined' && BL_END.renderNoteComic) {
       const n = +comicEl.dataset.zoomComic;

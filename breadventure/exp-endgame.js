@@ -44,52 +44,52 @@ const BL_END = (() => {
   const NOTE_BIOMES = ['labcity', 'fungal', 'valley', 'osmosis', 'jungle', 'sublimation', 'clock', 'shallows', 'reef', 'static', 'prism', 'magnetic', 'echo', 'crammer'];
 
   const ALL_14_NOTES = [
-    '#1 Lab City (A. Cake, Year 0): "If the Inspectorate locks us out of the First Lab hatch, tell whoever settles above the cobblestones that the bypass key is under the central fountain."',
-    '#2 Deep Fungal Woods: "Day 412: The Cakelab sourdough starter has been humming in B-flat ever since the lower vents rattled. It remembers the First Lab better than we do. Nobody eat it."',
-    '#3 Equilibrium Valley: "We built the waterwheel and lantern bridge in the gorge for the scientists who refused to pick a side in the Great Schism. Meet here if the Containment Vessel blows."',
-    '#4 Osmosis Fjord: "Note to self: do NOT store pickled cucumbers next to pure freshwater tanks — and never tell Tide-Watcher Sal we accidentally leaked hypertonic brine into the bay."',
-    '#5 Old Mini Greenhouse: "Just a small terracotta windowsill herb box for B2f photosynthesis trials. Should never grow taller than 30 cm unless the First-Lab nutrient line ruptures."',
-    '#6 Sublimation Crags: "Left 4 kg of dry ice on the shelf during the Schism evacuation. Came back a week later. Shelf is empty. No puddle. Suspicious. Also the Librarian locked the Safety Manual inside."',
-    '#7 Clockfields: "The First Lab\'s maintenance drones stole our 100 g brass calibration weight and clipped 3 cm off the Standard Metre. Without base units, Tuesday is already 11 minutes late."',
-    '#8 Shallows: "Whoever knocked over the 50-litre carboy of copper(II) sulphate during the lockdown — it is flowing straight out of the Crystal Gallery vents. Sweep it up before it rains."',
-    '#9 Alkali Flats: "Safety Bulletin #9 (Inspector Rote): Lithium, sodium and potassium are NOT bath bombs. This is precisely why I called for Exam-Conditions Containment!"',
-    '#10 Static Hills: "Kevin escaped his outer shell again when the Van de Graaff mast discharged. If found, please do not offer him a Noble Gas flatmate — they never share."',
-    '#11 Prism Peaks: "The Rainbow Arch was built to align the First Lab\'s optical relays, NOT for showing off to the Compost Guild. Also, stop blaming the Newtonians for the floating apples."',
-    '#12 Magnetic Badlands: "Lost my favourite spanner near the basalt ridge after the monopole canister cracked. Also lost my compass. And my belt buckle."',
-    '#13 Echo Canyons: "The canyon now remembers the speed of sound in air (340 m/s) and echoes the First Lab\'s old warning siren every time the subterranean vents rumble beneath Magmaw."',
-    '#14 The Syllabus (A. Cake\'s Final Log): "Crumbmaw is NO monster we made. He is the last Ancient Calorimetric Dragon — cousin to Underworld\'s Magmaw. Gold has 0 kJ/g; cake has glorious chemical energy. Our Pact kept him fed and sleeping over the deep pressure vent. If the Seal ever cracks, he will come looking for a Cake."'
+    '#1 Lab City (Junior Tech Log, T−48h): "Archimedes Cake just whispered to me: if Inspector Rote slams lockdown on the First Lab hatch, tell whoever builds above the cobblestones that the bypass key is under the central fountain."',
+    '#2 Deep Fungal Woods (T−44h): "The Cakelab sourdough starter has been humming in B-flat ever since Sporomaw\'s root-vents rattled beneath the Seed Vault. It remembers the old loop better than we do. Nobody eat it."',
+    '#3 Equilibrium Valley (T−40h): "The neutral scholars — calling themselves the Control Variables — hauled The Unbroken Beaker and our last intact Unified Textbook into the gorge. Rote already tore out the final chapter."',
+    '#4 Osmosis Fjord (T−36h): "Note to self: do NOT stack pickled cucumbers beside pure freshwater tanks — and never tell Tide-Watcher Sal we accidentally leaked hypertonic brine straight into the bay."',
+    '#5 Old Mini Greenhouse (T−32h): "Just a 30 cm terracotta windowsill basil box for B2f photosynthesis trials. Should stay tidy unless Sporomaw\'s First-Lab nutrient line ruptures and floods it."',
+    '#6 Sublimation Crags (T−28h): "Set 4 kg of dry ice on the evacuation shelf. Two hours later: vanishing into white mist with ZERO puddle. Suspicious. Also The Librarian just locked the Safety Manual inside Overdue Annex."',
+    '#7 Clockfields (T−24h): "Our maintenance drones miscalculated thermal expansion and shaved 3 cm off the Standard Metre! Now every Lab City doorway is slightly too short, and the shorter Clockfields pendulums swing fast — everyone there is perpetually 4 minutes early!"',
+    '#8 Shallows (T−20h): "Whoever knocked over the 50-litre carboy of white anhydrous copper(II) sulphate during the alarm — it is pouring straight out of the Crystal Gallery vents. Sweep it up before it rains!"',
+    '#9 Alkali Flats (T−16h): "Pinned Inspector Rote\'s shaking memo — he\'s never recovered from losing his apprentice in last month\'s exothermic blowout: \'Lithium, sodium and potassium are NOT bath bombs! Calling for Exam-Conditions Containment!\'"',
+    '#10 Static Hills (T−12h): "Kevin got zapped out of his outer shell when the Van de Graaff mast discharged. Periodic League folks call boring people \'Noble Gases\' for a reason — do NOT offer Kevin a Noble Gas flatmate, they never share."',
+    '#11 Prism Peaks (T−8h): "The Rainbow Arch aligns our optical relays, NOT showing off! Compost Guild keeps calling Crammers \'Dead Wood\', Newtonians say clumsy interns have \'zero net momentum\', and apples are floating skyward."',
+    '#12 Magnetic Badlands (T−4h): "Lost my favourite spanner near the basalt ridge when the monopole canister cracked. Also lost my compass. And my belt buckle."',
+    '#13 Echo Canyons (T−2h): "The canyon echoes the First-Lab warning siren at 340 m/s every time Magmaw rumbles below. All three Ancients are destabilising from 50 years of trying to accelerate their loop!"',
+    '#14 The Syllabus (T−0h · Copied from A. Cake\'s Journal): "The Pre-Spec Trio — Magmaw (Heat), Crumbmaw (Calorimetry) and Sporomaw (Nutrients) — kept this continent alive for a billion years. Crumbmaw wants chemical energy (cake, not 0 kJ/g gold!). Rote is reaching for the lockdown lever. If the Seal breaks, Crumbmaw will come looking for a Cake."'
   ];
 
-  /* 14 Sketched 3-Panel Backstory Comics (1 per First-Lab Sticky Note, #1 -> #14) */
+  /* 14 Sketched 3-Panel Backstory Comics (1 per First-Lab Sticky Note, #1 -> #14 · Junior Tech 48-Hour Log) */
   const NOTE_COMICS = [
-    { num: 1, zone: 'Lab City', tag: 'Prologue · Year 0', col: '#7c3aed', title: 'The Bypass Key Under the Fountain',
+    { num: 1, zone: 'Lab City', tag: 'T−48h · Year 0', col: '#7c3aed', title: 'The Bypass Key Under the Fountain',
       plan: ['Inspector Rote slams the giant Exam-Conditions padlock onto the First Lab hatch.', 'Archimedes Cake slips the brass bypass key beneath the sunlit central fountain.', '1,000 years later, cobblestones cover the lab — until iridescent steam leaks up!'] },
-    { num: 2, zone: 'Deep Fungal Woods', tag: 'Biology · Cellar', col: '#16a34a', title: 'Day 412: The Humming Starter',
-      plan: ['The antique Cakelab sourdough starter sits solemnly on a quiet cellar shelf.', 'Lower geothermal vents rattle red beneath the flagstones — the jar shakes!', 'The starter hums an eerie B-flat note; a startled baker drops their spoon.'] },
-    { num: 3, zone: 'Equilibrium Valley', tag: 'Schism · Sanctuary', col: '#0284c7', title: 'The Peacekeepers\' Gorge',
-      plan: ['Naturalists, Alchemists & Mechanists erupt in a blazing Guild argument.', 'Neutral scientists walk quietly away into a misty waterfall pine gorge.', 'They build the waterwheel & lantern bridge as a truce shelter if the Seal blows.'] },
-    { num: 4, zone: 'Osmosis Fjord', tag: 'Biology · B2d Osmosis', col: '#0d9488', title: 'The Great Cucumber Brine Leak',
+    { num: 2, zone: 'Deep Fungal Woods', tag: 'T−44h · Sporomaw', col: '#16a34a', title: 'The Humming Sourdough Starter',
+      plan: ['The antique Cakelab sourdough starter sits solemnly on a quiet cellar shelf.', 'Sporomaw\'s root-vents rattle red beneath the flagstones — the jar shakes!', 'The starter hums an eerie B-flat note; the panicked junior tech drops their spoon.'] },
+    { num: 3, zone: 'Equilibrium Valley', tag: 'T−40h · Sanctuary', col: '#0284c7', title: 'The Control Variables\' Gorge',
+      plan: ['Naturalists, Alchemists & Mechanists erupt in a blazing Guild Schism.', 'Neutral Control Variables haul The Unbroken Beaker & Unified Textbook to the gorge.', 'They build the waterwheel & lantern bridge as a sanctuary for unified science.'] },
+    { num: 4, zone: 'Osmosis Fjord', tag: 'T−36h · B2d Osmosis', col: '#0d9488', title: 'The Great Cucumber Brine Leak',
       plan: ['Someone stacks hypertonic pickled cucumbers right beside pure freshwater tanks.', 'A Schism tremor tips the barrel — salty brine floods straight into the bay!', 'Water shoots out of cells by osmosis; celery wilts while Sal stares in shock.'] },
-    { num: 5, zone: 'Old Mini Greenhouse', tag: 'Biology · B2f Plants', col: '#15803d', title: 'The 30 cm Basil Box',
-      plan: ['A modest terracotta herb pot measures a neat 30 cm for B2f plant trials.', 'Overhead, the green First-Lab nutrient pipe ruptures in a high-pressure spray!', 'A 300-foot jungle explodes straight through the conservatory glass roof.'] },
-    { num: 6, zone: 'Sublimation Crags', tag: 'Chemistry · C1a States', col: '#0369a1', title: 'Zero Puddle & The Locked Manual',
-      plan: ['During evacuation, a scientist leaves a frosty 4 kg block of dry ice on a shelf.', 'One week later: empty shelf, ghostly CO₂ gas wisps, and NOT a single puddle!', 'Meanwhile, The Librarian locks the First-Lab Safety Manual inside Overdue Annex.'] },
-    { num: 7, zone: 'Clockfields', tag: 'Physics · SI Base Units', col: '#d97706', title: 'The Stolen Calibration Weights',
-      plan: ['A rogue First-Lab drone snatches the 100 g weight & bites 3 cm off the Metre!', 'Clockmaker Tock watches the Pendulum Windmill spin wildly out of sync.', 'The Late Mayor sprints past a calendar — Tuesday is already 11 minutes late!'] },
-    { num: 8, zone: 'Copper Sulphate Shallows', tag: 'Chemistry · C2h Salts', col: '#2563eb', title: 'The 50-Litre Carboy Spill',
+    { num: 5, zone: 'Old Mini Greenhouse', tag: 'T−32h · B2f Plants', col: '#15803d', title: 'The 30 cm Basil Box',
+      plan: ['A modest terracotta herb pot measures a neat 30 cm for B2f plant trials.', 'Overhead, Sporomaw\'s green First-Lab nutrient pipe ruptures in a spray!', 'A 300-foot jungle explodes straight through the conservatory glass roof.'] },
+    { num: 6, zone: 'Sublimation Crags', tag: 'T−28h · C1a States', col: '#0369a1', title: 'Zero Puddle & The Locked Manual',
+      plan: ['During evacuation, the junior tech leaves 4 kg of frosty dry ice on a shelf.', 'Two hours later: sublimating straight to CO₂ gas wisps with ZERO puddle!', 'Meanwhile, The Librarian locks the First-Lab Safety Manual inside Overdue Annex.'] },
+    { num: 7, zone: 'Clockfields', tag: 'T−24h · The 3 cm Gag', col: '#d97706', title: '3 cm Off the Standard Metre!',
+      plan: ['Maintenance drones miscalculate thermal expansion & shave 3 cm off the Metre!', 'Shorter Clockfields pendulums swing fast (and Lab City doors are 3 cm too short!).', 'Everyone in Clockfields is now perpetually 4 minutes early — Tuesday starts early!'] },
+    { num: 8, zone: 'Copper Sulphate Shallows', tag: 'T−20h · C2h Salts', col: '#2563eb', title: 'The 50-Litre Carboy Spill',
       plan: ['Lockdown panic knocks over a 50 L carboy of white anhydrous CuSO₄ powder.', 'White crystals cascade straight through the Crystal Gallery grate to the beach.', 'First rain hits — the beach flashes ELECTRIC BLUE (CuSO₄·5H₂O) & wakes a boss!'] },
-    { num: 9, zone: 'The Alkali Flats', tag: 'Chemistry · C2a Group 1', col: '#dc2626', title: 'NOT Bath Bombs!',
-      plan: ['An over-eager alchemist drops shiny lithium & potassium chunks into a pool.', 'A lilac flame & hydrogen foam blast rockets sky-high across the salt flats!', 'Soot-covered Inspector Rote slams red ink: "SAFETY BULLETIN #9: LOCKDOWN!"'] },
-    { num: 10, zone: 'Static Hills', tag: 'Physics · P2d / C1d', col: '#7c3aed', title: 'Kevin Escapes His Outer Shell',
+    { num: 9, zone: 'The Alkali Flats', tag: 'T−16h · C2a Group 1', col: '#dc2626', title: 'NOT Bath Bombs! (Rote\'s Trauma)',
+      plan: ['An over-eager alchemist drops shiny lithium & potassium chunks into a pool.', 'A lilac flame & H₂ blast rocks the flats — echoing Rote\'s lost-apprentice trauma!', 'Shaken Inspector Rote slams red ink: "SAFETY BULLETIN #9: LOCKDOWN!"'] },
+    { num: 10, zone: 'Static Hills', tag: 'T−12h · P2d / C1d', col: '#7c3aed', title: 'Kevin Escapes His Outer Shell',
       plan: ['The towering Van de Graaff mast overcharges with crackling purple arcs.', 'ZAP! Kevin the Last Electron is ionised straight out of his outer shell!', 'A smug Noble Gas slams its door: "FULL SHELL — WE NEVER SHARE FLATS."'] },
-    { num: 11, zone: 'Prism Peaks', tag: 'Physics · P3b Optics', col: '#ca8a04', title: 'Optical Relays & Floating Apples',
-      plan: ['Newtonians align starlight through the Rainbow Arch into a crisp spectrum.', 'Across the valley, Granny Mycelia squints at the giant rainbow: "Show-offs!"', 'Meanwhile, red apples drift calmly UPWARD into the clouds behind Mira.'] },
-    { num: 12, zone: 'Magnetic Badlands', tag: 'Physics · P6b Magnets', col: '#475569', title: 'The Cracked Monopole Canister',
+    { num: 11, zone: 'Prism Peaks', tag: 'T−8h · P3b Optics', col: '#ca8a04', title: 'Optical Relays & Floating Apples',
+      plan: ['Newtonians align starlight through the Rainbow Arch into a crisp spectrum.', 'Compost Guild calls Crammers "Dead Wood" & accuses Newtonians of showing off!', 'Meanwhile, red apples drift UPWARD ("zero net momentum!") behind Mira.'] },
+    { num: 12, zone: 'Magnetic Badlands', tag: 'T−4h · P6b Magnets', col: '#475569', title: 'The Cracked Monopole Canister',
       plan: ['Near the dark basalt ridge, a brass monopole canister cracks wide open.', 'YOINK! A steel spanner, iron compass & belt buckle tear through the air!', 'Everything sticks flat to the cliff wall while Bernie applauds in delight.'] },
-    { num: 13, zone: 'Echo Canyons', tag: 'Physics · P3d Sound', col: '#ea580c', title: '340 m/s Warning Siren',
+    { num: 13, zone: 'Echo Canyons', tag: 'T−2h · P3d Sound', col: '#ea580c', title: '340 m/s Warning Siren',
       plan: ['Far beneath the canyon, Magmaw rumbles in the vents — triggering the klaxon!', 'Red soundwave arcs ricochet across the sandstone canyon arch at 340 m/s.', 'The pedantic canyon echoes back — AND corrects someone\'s rounding!'] },
-    { num: 14, zone: 'The Syllabus', tag: 'Core Lore · The Pact', col: '#b45309', title: 'Archimedes Cake & Crumbmaw',
-      plan: ['Crumbmaw pushes away shiny gold (0 kJ/g!) in favour of steaming lab cake!', 'Archimedes Cake seals the Ancient Pact while Magmaw nods calmly below.', 'Centuries later, the Seal cracks — and Crumbmaw\'s amber eye snaps open!'] }
+    { num: 14, zone: 'The Syllabus', tag: 'T−0h · Pre-Spec Trio', col: '#b45309', title: 'The Trio & The Ancient Pact',
+      plan: ['Crumbmaw rejects 0 kJ/g gold for cake — linked with Magmaw & Sporomaw!', 'Archimedes Cake seals the Ancient Pact while the Pre-Spec Trio stays in balance.', '50 years of hubris + Rote\'s lockdown crack the Seal — Crumbmaw wakes for a Cake!'] }
   ];
 
   function comicSrc(kind, key) {
@@ -225,7 +225,7 @@ const BL_END = (() => {
           `<rect x="24" y="96" width="156" height="10" fill="#64748b" stroke="#18181b" stroke-width="1.8"/>` +
           sp('mini', 'sc_dryice', 72, 48, 56, 52) + `<text x="156" y="84" text-anchor="middle" font-size="11" font-weight="900" fill="#0369a1">4 kg CO₂(s)</text>` +
           bub(12, 10, 'Be right back!', 52, 46, 102) },
-        { cap: '2. A week later: ZERO puddle!', art: () =>
+        { cap: '2. 2 hrs later: ZERO puddle!', art: () =>
           bg('#f0f9ff', '#cbd5e1', '#64748b', 110) +
           `<rect x="24" y="96" width="156" height="10" fill="#64748b" stroke="#18181b" stroke-width="1.8"/>` +
           `<path d="M84 92 Q74 68 90 48 M104 92 Q114 66 98 42 M122 92 Q132 70 118 50" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="4 3"/>` +
@@ -237,19 +237,19 @@ const BL_END = (() => {
           sfx(94, 40, 'CLICK!', '#fde047', '#1e3a8a') + bub(86, 10, 'OVERDUE!', 136, 46, 98) }
       ],
       7: [
-        { cap: '1. Drones steal 100 g & bite Metre!', art: () =>
+        { cap: '1. Drones shave 3 cm off the Metre!', art: () =>
           bg('#fef3c7', '#d6d3d1', '#78716c', 110) +
           sp('npc', 'marv42', 18, 44, 62, 72) + sp('mini', 'pet_kg', 84, 52, 42, 42) + sp('mini', 'pc_ruler', 132, 68, 56, 44) +
-          sfx(148, 36, 'CHOMP!', '#fde047', '#b91c1c') + `<text x="160" y="122" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">97 cm?!</text>` },
-        { cap: '2. Clockfields spin wildly off-beat', art: () =>
+          sfx(148, 36, 'SHAVE!', '#fde047', '#b91c1c') + `<text x="160" y="122" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">97 cm?!</text>` },
+        { cap: '2. Shorter pendulums swing too fast', art: () =>
           bg('#fffbeb', '#fde68a', '#b45309', 108) +
           sp('world', 'lm_clocktower', 104, 34, 78, 86) + sp('npc', 'phys_tock', 20, 50, 64, 76) +
           `<path d="M126 32 A26 26 0 1 1 168 38" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="4 3"/>` +
-          bub(8, 10, 'No base units!!', 52, 46, 106) },
-        { cap: '3. Tuesday is already 11 minutes late!', art: () =>
+          bub(8, 10, 'Too fast by 3 cm!', 52, 46, 112) },
+        { cap: '3. Everyone is 4 minutes early!', art: () =>
           bg('#fef9c3', '#e5e7eb', '#64748b', 108) + speedLines(104, 86, '#b4530933') +
-          `<rect x="18" y="34" width="66" height="58" fill="#fff" stroke="#18181b" stroke-width="2"/><rect x="18" y="34" width="66" height="16" fill="#dc2626"/><text x="51" y="45" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">TUESDAY</text><text x="51" y="70" text-anchor="middle" font-size="11" font-weight="900" fill="#111">+11 min</text><text x="51" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">LATE!</text>` +
-          sp('boss', 'late_mayor', 104, 42, 76, 82) + bub(96, 8, 'STOP THE CLOCK!', 140, 42, 102) }
+          `<rect x="18" y="34" width="66" height="58" fill="#fff" stroke="#18181b" stroke-width="2"/><rect x="18" y="34" width="66" height="16" fill="#0284c7"/><text x="51" y="45" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">TUESDAY</text><text x="51" y="70" text-anchor="middle" font-size="11" font-weight="900" fill="#111">4 MIN</text><text x="51" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0284c7">EARLY!</text>` +
+          sp('boss', 'late_mayor', 104, 42, 76, 82) + bub(96, 8, 'SLOW DOWN!', 140, 42, 96) }
       ],
       8: [
         { cap: '1. Panic tips a 50 L CuSO₄ carboy!', art: () =>
@@ -703,7 +703,7 @@ const BL_END = (() => {
       const st = s.firstLabStage || 0;
       const rank2Guilds = ['bio', 'chem', 'phys', 'rote'].filter(k => (s.guilds && s.guilds[k] || 0) >= 2).length;
       const canUnseal = isDev || rank2Guilds >= 2 || (s.bossesDefeated || []).length >= 3;
-      const stages = ['1. M.A.R.V.-42 Reception', '2. Corridor of the Schism', '3. The Truth of Crumbmaw', '4. Five Continent Dilemmas'];
+      const stages = ['1. M.A.R.V.-42 Reception', '2. Corridor of the Schism', '3. The Pre-Spec Trio', '4. Five Dilemmas & Second Lab'];
       let body = '';
       if (gateQuiz) {
         body = `<div style="border:2px solid #dc2626;background:#fff5f5;padding:10px 12px;margin-bottom:8px">
@@ -713,16 +713,16 @@ const BL_END = (() => {
           <div id="flqFb" style="margin-top:5px;font-size:12.5px;font-weight:700;color:#dc2626"></div>
         </div>`;
       } else if (st === 0) {
-        body = `<p style="font-size:14px;margin-bottom:8px"><b>M.A.R.V.-42 (Brass CRT Terminal):</b> <i>"Oh, splendid. Someone finally answered the containment alarm. Only 1,000 years late. The Naturalists, Alchemists, Mechanists and Inspector Rote all stormed out mid-experiment during the Great Schism, slammed the lockdown lever, and left me down here watching the pressure gauges. Brain the size of a planet and I'm still checking visitor lanyards."</i></p>
+        body = `<p style="font-size:14px;margin-bottom:8px"><b>M.A.R.V.-42 (Master Automated Research Validator):</b> <i>"Oh, splendid. Someone finally answered the containment alarm. Only 1,000 years locked in the dark with a dripping pipe and a humming sourdough starter. Brain the size of a planet and I'm still checking visitor lanyards."</i></p>
           <button type="button" id="flNext" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;cursor:pointer">✍️ Sign Visitor's Book (Security Check) →</button>`;
       } else if (st === 1) {
-        body = `<p style="font-size:14px;margin-bottom:8px">You descend into the exact moment the <b>Great Schism</b> froze time 1,000 years ago — past a lonely <b>Unattended Bunsen</b> still humming on its yellow safety flame, a shambling <b>Half-Finished Lab Report</b> muttering <i>"just blame human error"</i>, and a <b>Runaway Plasmid</b> rolling past the roaring geothermal Blast Door leading straight down to Cakeland's Underworld and <b>Magmaw's Ember Flats</b>!</p>
+        body = `<p style="font-size:14px;margin-bottom:8px">You descend into the exact moment the <b>Great Schism</b> froze time 1,000 years ago — past a lonely <b>Unattended Bunsen</b> still humming on its yellow safety flame, a shambling <b>Half-Finished Lab Report</b> muttering <i>"just blame human error"</i>, and a <b>Runaway Plasmid</b> rolling past the roaring geothermal Blast Door connected straight to Cakeland's Underworld and <b>Magmaw's Ember Flats</b>!</p>
           ${canUnseal
             ? `<button type="button" id="flNext" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;cursor:pointer">🔓 Unseal the Underworld Blast Door (Security Check) →</button>`
-            : `<div style="padding:8px 10px;background:#fee2e2;border:1.5px solid #dc2626;font-size:13px;font-weight:700;color:#7f1d1d">🔒 Blast Door Sealed! Reach Rank 2 in at least 2 Guilds (${rank2Guilds}/2) OR defeat 3 Zone Bosses (${(s.bossesDefeated || []).length}/3) to unlock Act 3!</div>`}`;
+            : `<div style="padding:8px 10px;background:#fee2e2;border:1.5px solid #dc2626;font-size:13px;font-weight:700;color:#7f1d1d">🔒 Blast Door Sealed! Reach Rank 2 in at least 2 Guilds (${rank2Guilds}/2) OR defeat 3 Zone Bosses (${(s.bossesDefeated || []).length}/3) to unlock Chapter 11!</div>`}`;
       } else if (st === 2) {
-        body = `<p style="font-size:14px;margin-bottom:8px"><b>ARCHIMEDES CAKE'S FINAL LOG — THE TRUE NATURE OF CRUMBMAW:</b> M.A.R.V.-42 projects a flickering brass-green hologram of the continent's crust. <b>Crumbmaw was never baked and never built in a lab.</b> He is the last <b>Ancient Calorimetric Dragon</b> — a primordial deep-earth reptile (and tectonic cousin to Underworld's <b>Magmaw</b>) who evolved to feed on pure <b>chemical energy</b> instead of useless 0 kJ/g gold!</p>
-          <p style="font-size:14px;margin-bottom:8px">A millennium ago, Professor Cake's ancestor <b>Archimedes Cake</b> forged an <b>Ancient Pact</b>: the First Lab's hearth kept Crumbmaw well-fed on high-calorie sponges and sourdough, and in return the dragon slept peacefully atop the subterranean pressure vent, acting as a living heat-sink keeping the Underworld and Containment Vessel calm. When the <b>Great Schism</b> ruptured the vessel and unleashed the <b>Great Spillage</b> (and the cloud of <b>Misconceptions</b> onto Cakeland Island!), Crumbmaw retreated north to Cold Store Hills. When he carried off Professor Cake in Act 1, he wasn't just hungry — he recognised the Cakelab scent, felt the Underworld Seal failing beneath his lair, and dragged the last Cake straight to his hoard to demand the Caretakers fix the Seal before he wakes in full fury!</p>
+        body = `<p style="font-size:14px;margin-bottom:8px"><b>THE PRE-SPEC TRIO &amp; THE HOMEOSTATIC LOOP:</b> M.A.R.V.-42 projects a flickering brass-green hologram of the continent. Before humans ever arrived, three primordial beings forged Breadventure Land in a billion-year loop: <b>Magmaw</b> (Physics · Geothermal Heat), <b>Crumbmaw</b> (Chemistry · Calorimetry — feeding on glorious cake, not 0 kJ/g gold!), and <b>Sporomaw</b> (Biology · a continent-spanning mycelial intelligence sleeping beneath the Dormant Seed Vault).</p>
+          <p style="font-size:14px;margin-bottom:8px">For 50 greedy years before Year 0, First-Lab scholars tried to accelerate the Trio's loop for extra energy, destabilising all three. After losing his apprentice in a runaway exothermic explosion, a traumatised <b>Inspector Rote</b> slammed Emergency Lockdown mid-cycle against <b>Archimedes Cake's</b> pleas — rupturing the Containment Vessel and unleashing the Great Spillage. For 1,000 years, the Cake bloodline quietly carried Revision Sponges up Cold Store Hills on solstices alone, until Professor Cake secretly cracked the Underworld Seal trying to repair it — and Crumbmaw dragged him off to force a real fix!</p>
           <button type="button" id="flNext" style="padding:6px 12px;font:800 13px Barlow;border:2px solid #111;background:#facc15;cursor:pointer">⚖️ Decide the 5 Continent Dilemmas →</button>`;
       } else {
         const chosenCount = Object.keys(s.dilemmas || {}).length;
@@ -736,12 +736,12 @@ const BL_END = (() => {
             </div>
           </div>`;
         }).join('')}</div>` +
-        (chosenCount >= 5 ? `<div style="padding:9px 11px;background:#dcfce7;border:2px solid #16a34a;font-size:13.5px"><b>🌟 ACT 3 FINALE COMPLETE — THE GREAT SCHISM HEALS!</b> ${finaleAwardMsg} Your 5 choices have reshaped Breadventure Land — Professor Cake, Granny Mycelia, Baron Von Beaker, Sir Isaac Pip, and even a quietly relieved Lord Rote raise a toast beside the Equilibrium Valley waterfall, while high atop Cold Store Hills, <b>Crumbmaw the Calorimetric Dragon</b> opens one amber eye in approval!</div>` : `<div style="font-size:12.5px;color:#52525b">Pick all 5 dilemmas (${chosenCount}/5 chosen) to lock your Act 3 Finale epilogue &amp; claim +150 coins!</div>`);
+        (chosenCount >= 5 ? `<div style="padding:9px 11px;background:#dcfce7;border:2px solid #16a34a;font-size:13.5px"><b>🌟 CHAPTER 11 COMPLETE — THE SECOND LAB IS BORN!</b> ${finaleAwardMsg} Your 5 choices heal the 1,000-year Schism and permanently update Lab City's central plaque to <b>"THE SECOND LAB"</b>! Professor Cake, Granny Mycelia, Baron Von Beaker, Sir Isaac Pip, Lord Rote, and even a reluctantly smiling Prefect Vance unite to prepare the final school-wide <b>Crumbmaw Awakened</b> convergence — re-linking Magmaw, Crumbmaw, and Sporomaw into a stable homeostatic loop!</div>` : `<div style="font-size:12.5px;color:#52525b">Pick all 5 dilemmas (${chosenCount}/5 chosen) to lock your Chapter 11 epilogue &amp; claim +150 coins!</div>`);
       }
 
       panelEl.innerHTML = `<div style="background:#f6f4ee;color:#111;border-bottom:2px solid #111;padding:12px 14px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-          <b>🕳️ ACT 3 FINALE · The Buried First Lab (Beneath Lab City)</b>
+          <b>🕳️ CHAPTER 11 · The Buried First Lab (Beneath Lab City)</b>
           <button type="button" id="flClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;font:800 11px Barlow;text-transform:uppercase">
