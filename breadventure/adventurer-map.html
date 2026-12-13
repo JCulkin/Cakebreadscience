@@ -84,9 +84,9 @@
 
 /* map */
 .mapwrap{position:relative;border:2px solid var(--ink);background:var(--sea)}
-.mapscroll{overflow:auto;-webkit-overflow-scrolling:touch}
-#map{display:block;width:100%;height:auto;max-height:calc(100vh - 140px);min-height:340px;background:var(--sea);user-select:none;-webkit-user-select:none}
-@media(max-width:760px){#map{width:1000px;max-height:none}}
+.mapscroll{overflow:auto;-webkit-overflow-scrolling:touch;max-height:calc(100vh - 140px)}
+#map{display:block;width:100%;height:auto;min-height:340px;background:var(--sea);user-select:none;-webkit-user-select:none}
+@media(max-width:760px){.mapscroll{max-height:none}#map{width:1000px}}
 #map .hit{fill:transparent;cursor:pointer}
 #map .hit:hover{fill:#ffffff22}
 .tip{position:absolute;pointer-events:none;background:#111;color:#fff;font-size:13px;padding:5px 9px;border-radius:4px;white-space:nowrap;z-index:5;display:none;box-shadow:0 2px 0 #0004}
@@ -169,11 +169,12 @@ table.st th{background:var(--soft)}
           <li><b>Same square, same fight.</b> Players on a boss's square at the same move fight it together, with a <b>rally bonus</b> of +10% damage for each ally. On the same square as another player you can tap them to patch them up (3 mana) or give them a brew. <b>Each week has an event</b> (shown under the quest).</li>
           <li><b>Bosses:</b> Boss health carries over night to night while players are fighting it; once it falls, only the players standing on its square get the kill, and it returns at full health the next day for everyone else.</li>
           <li><b>Small monsters</b> (orange bars) are your own: beat them on your own for coins. They come back two days later.</li>
-          <li><b>Health only comes back through revision:</b> +2 per right mission answer, +1 per flashcard, +5 for a night resting in the Cakelab. <b>Mana</b> for spells comes from flashcards, missions and a small overnight refill (+1 a night, plus +1 per 10 Magic). Knocked out = back to the Cakelab on a quarter of your Health; nothing lost.</li>
+          <li><b>Health only comes back through revision and rest:</b> +2 per right mission answer, +1 per flashcard, +5 for a rest at the Cakelab or the Underworld's Miner's Rest (once a day). <b>Mana</b> for spells comes from flashcards, missions and a small overnight refill (+1 a night, plus +1 per 10 Magic). Knocked out = back to the Cakelab on a quarter of your Health; nothing lost.</li>
           <li><b>Water can't be crossed</b> except at the bridges. <b>Fog:</b> you only see 2 squares around anywhere you've been.</li>
           <li><b>New things open as you level up:</b> mana, spells and hats at level 2, two-handed items at 3, the Tuck Shop and weekly events at 4, dungeons at 5, Jam Shield and helping friends at 6, and the Abandoned Mine at 7. Levels 1–5 come straight from XP; past level 5 you also secure spec points (4 questions right on 2 different days per point). Locked places show a padlock and the level.</li>
-          <li><b>Dungeons</b> are played awake. Walk to a dungeon door and tap Enter: three floors of questions on its theme, 3 right clears a floor, loot on each one (a brew and something to wear at the bottom). Once a day per dungeon.</li>
-          <li><b>Rewards:</b> coins from monsters and dungeons; when a boss falls, everyone who ever hit it gets coins and its item. They arrive next time you open the map.</li>
+          <li><b>Dungeons</b> (marked with a skull-and-crossbones badge) are played awake. Walk to a dungeon door and tap Enter: floors of questions on its theme, 3 right clears a floor, loot on each one (a brew and something to wear at the bottom). Once a day per dungeon.</li>
+          <li><b>Flex Lactic (roaming challenger):</b> a walking bicep who wanders Cakeland Island, taking one step every 90 minutes. Step onto his square for a once-a-day arm-wrestle tug-of-war across all three sciences — scales with your level and awards coins, brews, and occasional rare loot.</li>
+          <li><b>Rewards:</b> coins from monsters, dungeons, chests and Flex Lactic; when a boss falls at midnight, <b>every player still standing on its square</b> receives its coins, brew and item next time they open the map.</li>
         </ul>
       </div>
       <div>
@@ -188,9 +189,9 @@ table.st th{background:var(--soft)}
         <ul>
           <li><b>Chapter 1:</b> beat the Spore Lord, the Stone Golem and the Acid Hydra to win the three key pieces and free the Professor.</li>
           <li><b>Your own world:</b> everyone moves through the chapters at their own pace. A boss only falls for the players standing on its square when it goes down; for everyone else it's back at full health the next day. So bosses and gates you've beaten may still be alive for your friends.</li>
-          <li><b>Chapter 2</b> wakes the Superbug, the Rust Wyrm and the Half-Life Horror.</li>
-          <li><b>The Abandoned Mine</b> is five floors deep and remembers how far down you got. Clear the bottom floor and its lift takes you to <b>the Underworld</b>: a second map under this one, with tougher monsters, two more dungeons, two bosses (Magmaw by the Lava Lake and the Crude Kraken on the Sunless Shore), landmarks to find and three sealed blast doors for later chapters. Ride the lift from the mine (down) or the Mine Lift (up) for free.</li>
-          <li>The Ancient Gate and the Broken Bridge are for later chapters.</li>
+          <li><b>Chapter 2:</b> Professor Cake returns to the Cakelab (click the Cakelab to talk to him!) while three frightened Misconceptions wake — the <b>Superbug</b>, the <b>Rust Wyrm</b> and the <b>Half-Life Horror</b> — plus <b>The Old Reactor</b> dungeon.</li>
+          <li><b>The Abandoned Mine &amp; Underworld:</b> five floors deep (keeping your place day to day). Clear the bottom floor to unlock the free lift down to <b>the Underworld</b> — 12 caverns with tougher monsters, two more dungeons (Bone Library &amp; Crystal Vault), two mythic bosses (<b>Magmaw</b> &amp; <b>The Crude Kraken</b>), the <b>Thermal Springs</b> safe camp (Miner's Rest, Mole-Folk Stall &amp; Bubbling Spring), 5 inspectable landmarks (including Cake's secret at the First-Lab Vent Pipe), and 5 sealed passages leading to later chapters.</li>
+          <li><b>The Broken Bridge</b> (west) and <b>The Ancient Gate</b> (east) connect Cakeland to Lab City and the mainland in Chapter 3+.</li>
         </ul>
       </div>
     </div>
@@ -991,6 +992,7 @@ function renderAdmin() {
       <div class="cap" style="margin-top:4px">Updates only your own account so you can inspect Chapter 1, Chapter 2 bosses &amp; Old Reactor, or Chapter 3.</div></div>
     <div class="act" style="display:flex;flex-wrap:wrap;gap:6px">
       <button class="btn alt" id="adLift" ${S.under ? 'disabled' : ''}>${ui('lift')} ${S.under ? 'Underworld lift open' : 'Open the Underworld lift for me'}</button>
+      <button class="btn alt" id="adJump">${layerOf(S.at) ? '⬆ Jump to Cakelab' : '⬇ Jump to Underworld'}</button>
       <button class="btn alt" id="adHeal">${ui('heart')} Full Health &amp; mana</button>
       <button class="btn alt" id="adFlex" ${S.wrestleDay === QE.TODAY ? '' : 'disabled'}>💪 Reset Flex Lactic</button>
     </div>`;
@@ -1006,6 +1008,7 @@ function renderAdmin() {
   $('adLvGo').onclick = () => { const v = Math.max(1, Math.min(99, Math.round(+$('adLv').value || 0))); if (!v) return; ADV.setAdmin({ lv: v }); apply(`Level set to ${v}.`); };
   $('adLvReal').onclick = () => { ADV.setAdmin({ lv: 0 }); apply('Back to your real level.'); };
   $('adLift').onclick = () => { S.under = true; apply(`${ui('lift')} The mine lift is open for you.`); };
+  $('adJump').onclick = () => { const to = layerOf(S.at) ? BL.HOME : LIFT; S.under = true; S.at = to; if (!S.visited.includes(to)) S.visited.push(to); peek = null; apply(layerOf(to) ? '⬇ Teleported to the Underworld Mine Lift.' : '⬆ Teleported back to the Cakelab.'); renderLegend(); centreOnMe(); };
   $('adHeal').onclick = () => { const s = ADV.stats(); S.health = s.hp; S.mana = s.mana; apply('Full Health and mana.'); };
   $('adFlex').onclick = () => { S.wrestleDay = null; apply('💪 Flex Lactic reset — ready to arm-wrestle again!'); };
   $('panel').querySelectorAll('[data-adch]').forEach(b => b.onclick = async () => {
@@ -1317,7 +1320,22 @@ async function arrive(k, from) {
   }
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && S.boss[k] > 0) {
     S.camp = { k, n: (S.camp && S.camp.k === k ? S.camp.n : 0) + 1, day: BL.world.day };
-    QE.tally('attacks'); LOG('•', `Camped at ${P.name}: ${S.camp.n} attack${S.camp.n > 1 ? 's' : ''} ready for midnight`); toast(`${ui('camp')} ${S.camp.n === 1 ? `You make camp by ${P.name}, ready for battle at midnight.` : `Another attack ready for midnight: ${S.camp.n} in all.`}`);
+    QE.tally('attacks'); LOG('•', `Camped at ${P.name}: ${S.camp.n} attack${S.camp.n > 1 ? 's' : ''} ready for midnight`);
+    S.bossMet = S.bossMet || {};
+    if (!S.bossMet[k] && ADV.storyPopup && BL.BOSS_STORY[k]) {
+      S.bossMet[k] = true; ADV.save();
+      ADV.storyPopup({
+        kicker: `${P.deep ? 'Underworld Boss' : `Chapter ${P.ch || 1} Boss`} · ${ADV.SCI[P.science] || 'Science'}`,
+        title: P.name,
+        theme: P.deep ? 'under' : 'dusk',
+        pics: [{ src: icon(P.icon), w: 108, alt: P.name }],
+        badge: `⛺ CAMP MADE (${S.camp.n} ATTACK TONIGHT) · ${S.boss[k]}/${P.max} HP · RALLY +10% PER ALLY`,
+        body: `<p>${BL.BOSS_STORY[k].meet}</p><p class="cap" style="margin-top:6px"><b>Drops:</b> ${(P.loot || []).join(' · ')}. Stay standing on this square when it falls at midnight to claim the kill in your world!</p>`,
+        btn: 'Ready for midnight →'
+      });
+    } else {
+      toast(`${ui('camp')} ${S.camp.n === 1 ? `You make camp by ${P.name}, ready for battle at midnight.` : `Another attack ready for midnight: ${S.camp.n} in all.`}`);
+    }
     return true;
   }
   if (P && P.type === 'monster' && denHp(k) > 0) {
@@ -1367,6 +1385,20 @@ async function arrive(k, from) {
     return true;
   }
   if (P) return k === from;   // shop, dungeon, lift…: you've arrived
+  if (T_AT(c, r) === 't' && !S.springsSeen && ADV.storyPopup) {
+    S.springsSeen = true; ADV.save();
+    ADV.storyPopup({
+      kicker: 'Underworld Discovery · Safe Camp',
+      title: 'The Thermal Springs',
+      theme: 'under',
+      pics: [{ src: icon('camp'), w: 84, alt: 'Miner\'s Rest' }, { src: icon('shop'), w: 84, alt: 'Mole-Folk Stall' }, { src: icon('puddle'), w: 84, alt: 'Bubbling Spring' }],
+      badge: '♨️ SAFE GROUND · NO WILD CRITTERS · REST, BUY BREWS & SEARCH THE SPRING',
+      body: `<p>Warm geothermal mist rises off clear mineral pools lit by miners' lanterns. No wild critters dare wander in here.</p>
+        <p>Rest by the kettle at <b>The Miner's Rest</b>, stock up on brews at <b>The Mole-Folk Stall</b>, or see what <b>The Bubbling Spring</b> burps up from deep below.</p>`,
+      btn: 'Explore the springs →'
+    });
+    return true;
+  }
   if (EVNOW() !== 'quiet' && !FX().critter && Math.random() < .3 && BL.WILD[T_AT(c, r)]) {
     const h = hurtMe(1 + Math.floor(Math.random() * 3)); QE.tally('critters'); LOG('•', `Jumped by ${BL.WILD[T_AT(c, r)]}: −${h} Health`); toast(`On the way you're jumped by <b>${BL.WILD[T_AT(c, r)]}</b>. You see it off (−${h} Health).`);
     if (S.health === 0) { knockOut(BL.WILD[T_AT(c, r)].replace(/^an? /, 'A ')); return true; }
@@ -1609,7 +1641,21 @@ async function ride(to) {
   if (!ok) { S.at = prevAt; renderAll(); return; }
   renderAll(); renderLegend(); centreOnMe(); window.scrollTo({ top: 0 });
   LOG('•', layerOf(to) ? 'Took the lift down to the Underworld' : 'Took the lift back up');
-  toast(layerOf(to) ? `${ui('lift')} The lift rattles down for a very long time. <b>Welcome to the Underworld.</b>` : `${ui('lift')} The lift hauls you back up into the daylight.`);
+  if (layerOf(to) && !S.underIntroSeen && ADV.storyPopup) {
+    S.underIntroSeen = true; ADV.save();
+    ADV.storyPopup({
+      kicker: 'Year 800 Mine Breakthrough · Beneath Cakeland',
+      title: 'Welcome to the Underworld',
+      theme: 'under',
+      pics: [{ src: icon('lift'), w: 78, alt: 'Mine Lift' }, { src: icon('magmaw'), w: 94, alt: 'Magmaw' }, { src: icon('kraken'), w: 94, alt: 'The Crude Kraken' }],
+      badge: '⛏️ 12 CAVERNS · 2 MYTHIC BOSSES · 2 DUNGEONS · THERMAL SPRINGS CAMP',
+      body: `<p>The rusty cage rattles past 300 million years of rock until warm sulphur air rushes up from below. Somewhere in these caverns wait <b>Magmaw</b>, <b>The Crude Kraken</b>, two deep dungeons, five sealed First-Lab blast doors — and the truth about why Professor Cake smells of sulphur.</p>
+        <p>Look south for the glowing <b>Thermal Springs</b> safe camp if you need to rest or buy brews. Ride the Mine Lift back up to daylight any time for free.</p>`,
+      btn: 'Step into the caverns →'
+    });
+  } else {
+    toast(layerOf(to) ? `${ui('lift')} The lift rattles down for a very long time. <b>Welcome to the Underworld.</b>` : `${ui('lift')} The lift hauls you back up into the daylight.`);
+  }
 }
 function fromShared() {
   const w = BL.world, st = BL.me(), pub = BL.pubs[BL.uid] || {};
@@ -1641,8 +1687,12 @@ async function syncWorld() {
       await claimPending();
       fromShared();
       renderAll();
-      if (S.report && S.big) showReport();
-      else toast('A new day has dawned on Breadventure Land!');
+      const rescueNow = S.chapter >= 2 && !S.rescueSeen, ch3Now = S.chapter >= 3 && !S.ch3Seen;
+      const doneNight = () => { if (S.report && S.big) showReport(); else toast('A new day has dawned on Breadventure Land!'); };
+      const afterR = () => ch3Now ? ADV.storyChapter3(doneNight, (S.visited || []).includes('13,23')) : doneNight();
+      if (rescueNow) ADV.storyRescue(afterR);
+      else if (ch3Now) ADV.storyChapter3(doneNight, (S.visited || []).includes('13,23'));
+      else doneNight();
       return;
     }
     const my = BL.me();
@@ -1716,8 +1766,8 @@ async function applyOutbox() {
 }
 const FIRST_REPORT = [
   '<p class="lt">Welcome to Breadventure Land! You start in the Cakelab with <b>6 moves</b>.</p>',
-  '<p>Tap a glowing square to walk there: moves happen straight away. Small monsters fight you on the spot, one question at a time. <b>Bosses are different:</b> step onto one to make camp, and everyone camped there fights it together at midnight. Other adventurers on the map are real players.</p>',
-  '<p class="new">Tip: follow the cake crumbs north from the Cakelab, and win the three key pieces together to free the Professor. Missions and flashcards refill your Health and give an extra move each day.</p>'];
+  '<p>Tap a glowing square to walk there: moves happen straight away. Small monsters fight you on the spot, one question at a time. <b>Bosses are different:</b> step onto one to make camp, and everyone camped there fights it together at midnight (+10% rally damage per ally). Other adventurers on the map are real players.</p>',
+  '<p class="new">Tip: follow the cake crumbs north from the Cakelab — rally with classmates and stay standing when each keyholder falls to win all three key pieces in your world. Missions and flashcards refill your Health and give +1 extra move each day.</p>'];
 function showReport() {
   $('repTitle').textContent = `Last night · day ${S.dayNo || 1}`;
   $('report').innerHTML = (S.report ? BL.safeReport(S.report) : FIRST_REPORT).join('');
@@ -1765,7 +1815,13 @@ function renderDiag(forceOpen) {
 }
 
 function renderAll() { renderHud(); renderMap(); renderPanel(); }
-function centreOnMe() { const sc = $('scroll'); if (sc.scrollWidth > sc.clientWidth) { const [x] = center(...unkey(S.at)); sc.scrollLeft = x / VB_W * sc.scrollWidth - sc.clientWidth / 2; } }
+function centreOnMe() {
+  const sc = $('scroll');
+  const [x, y] = center(...unkey(S.at));
+  const y0 = HEXR * 1.5 * R0, vh = Math.ceil(HEXR * 1.5 * (R1 - R0 - 1) + 2 * HEXR + 8);
+  if (sc.scrollWidth > sc.clientWidth) sc.scrollLeft = Math.max(0, x / VB_W * sc.scrollWidth - sc.clientWidth / 2);
+  if (sc.scrollHeight > sc.clientHeight) sc.scrollTop = Math.max(0, (y - y0) / vh * sc.scrollHeight - sc.clientHeight / 2);
+}
 function gate(html, cls = '') { const g = $('gate'); g.hidden = !html; g.className = 'gate' + (cls ? ' ' + cls : ''); g.innerHTML = html || ''; }
 gate('<b>Connecting to Breadventure Land…</b> You can look around the map; moves unlock as soon as you\'re synced.', 'wait');
 renderLegend(); buildPeople(); renderAll(); renderDiag(); centreOnMe();

@@ -53,7 +53,7 @@ const ADV = (() => {
      ("No moves left today") and lost their +1 revision move. It now belongs to one account and starts fresh for another. */
   function claim() {
     if (!QE.known || !QE.user || S.owner === QE.user.uid) return;
-    const keep = S.owner ? {} : { storySeen: S.storySeen, rescueSeen: S.rescueSeen, ch3Seen: S.ch3Seen, seenRep: S.seenRep, bossSeen: S.bossSeen };   // an older copy with no owner: probably theirs
+    const keep = S.owner ? {} : { storySeen: S.storySeen, rescueSeen: S.rescueSeen, ch3Seen: S.ch3Seen, underIntroSeen: S.underIntroSeen, springsSeen: S.springsSeen, bossMet: S.bossMet, sightsSeen: S.sightsSeen, seenRep: S.seenRep, bossSeen: S.bossSeen };   // an older copy with no owner: probably theirs
     Object.keys(S).forEach(k => delete S[k]); Object.assign(S, DEF(), keep, { owner: QE.user.uid }); save();
   }
   claim(); QE.onChange(claim);

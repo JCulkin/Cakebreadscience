@@ -112,16 +112,21 @@ ADV.nav('start');
 const S = ADV.S, s = ADV.stats(), $ = id => document.getElementById(id);
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 if (!ADV.hasLook()) document.body.classList.add('new');
-$('fig').src = PIXEL.figure(ADV.eq(), ADV.look());
+function drawHero() {
+  const sNow = ADV.stats(), secNow = ADV.securedTotal();
+  $('fig').src = PIXEL.figure(ADV.eq(), ADV.look());
+  $('nick').textContent = ADV.nick();
+  $('chips').innerHTML = `<span class="chip">Level ${sNow.l}</span><span class="chip" style="color:var(--str)">${ADV.ui('sword')} ${sNow.str}</span><span class="chip" style="color:var(--hp)">${ADV.ui('heart')} ${sNow.hp}</span><span class="chip" style="color:var(--mag)">${ADV.ui('spark')} ${sNow.mag}</span>`
+    + `<span class="chip">${ADV.ui('lock')} ${secNow} spec point${secNow === 1 ? '' : 's'} secured</span>`
+    + (S.missionsToday ? '' : `<span class="chip hot">${ADV.ui('sword')} Today's mission</span>`);
+  $('storyNow').innerHTML = S.chapter >= 3
+    ? `<img src="${ADV.icon('bridge')}" width="44" style="float:right;image-rendering:pixelated" alt=""><b>Chapter 3:</b> You've calmed all three Chapter 2 Misconceptions across Cakeland! Professor Cake has unrolled his ancestor's blueprints for the <b>Broken Bridge</b> — and across the mist, <b>Prefect Vance</b> has been spotted tapping a Red-Ink Stylus. The mainland opens soon.`
+    : S.chapter >= 2
+      ? `<img src="${ADV.icon('prof')}" width="44" style="float:right;image-rendering:pixelated" alt=""><b>Chapter 2:</b> Professor Cake is free and back in the Cakelab — though strangely missing his left goggle and smelling of sulphur. Three frightened Misconceptions are stirring (<b>Superbug</b>, <b>Rust Wyrm</b>, <b>Half-Life Horror</b>), and someone has pried the boards off <b>The Abandoned Mine</b>.`
+      : `<img src="${ADV.icon('prof')}" width="44" style="float:right;image-rendering:pixelated;filter:grayscale(.6)" alt=""><b>${ADV.DRAGON}</b> has carried Professor Cake off to Cold Store Hills. Three stubborn First-Lab specimens hold the pieces of the cage key — rally with classmates and stand your ground when each falls in <b>Breadventure Land</b>.`;
+}
 $('fig0').src = PIXEL.figure({ head: 'paperhat', top: 'jumper', bottom: 'joggers', shoes: 'oddsocks', lhand: 'crisps', rhand: 'ruler' }, PIXEL.DEFAULT);
-$('nick').textContent = ADV.nick();
-const sec = ADV.securedTotal();
-$('chips').innerHTML = `<span class="chip">Level ${s.l}</span><span class="chip" style="color:var(--str)">${ADV.ui('sword')} ${s.str}</span><span class="chip" style="color:var(--hp)">${ADV.ui('heart')} ${s.hp}</span><span class="chip" style="color:var(--mag)">${ADV.ui('spark')} ${s.mag}</span>`
-  + `<span class="chip">${ADV.ui('lock')} ${sec} spec point${sec === 1 ? '' : 's'} secured</span>`
-  + (S.missionsToday ? '' : `<span class="chip hot">${ADV.ui('sword')} Today's mission</span>`);
-$('storyNow').innerHTML = S.chapter >= 2
-  ? `<img src="${ADV.icon('prof')}" width="44" style="float:right;image-rendering:pixelated" alt=""><b>Chapter 2:</b> The Professor is free and back in the Cakelab! Now three tougher monsters are waking across <b>Breadventure Land</b>: the <b>Superbug</b>, the <b>Rust Wyrm</b> and the <b>Half-Life Horror</b>. Every spec point you secure makes you stronger.`
-  : `<img src="${ADV.icon('prof')}" width="44" style="float:right;image-rendering:pixelated;filter:grayscale(.6)" alt=""><b>${ADV.DRAGON}</b> has carried the Professor off to its lair and locked him in a cage. Three monsters guard the pieces of the key. Win them together in <b>Breadventure Land</b>. Every spec point you secure makes you stronger.`;
+drawHero(); QE.onChange(drawHero);
 
 /* sign-in prompt */
 const signDraw = () => { $('signin').hidden = !(QE.known && QE.online && !QE.user); };

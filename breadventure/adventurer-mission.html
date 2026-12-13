@@ -277,8 +277,8 @@ function renderHwBar() {
 if (HW.id) { loadHw(); QE.onChange(() => { if (!HW.a) loadHw(); }); }
 
 /* the Professor's briefing (chapter 1: his notes, found in the Cakelab) */
-$('prof').innerHTML = S.chapter < 2 ? `<img src="${ADV.icon('prof')}" alt="" style="filter:grayscale(1);opacity:.6"><p><b>Found pinned up in the empty Cakelab:</b> <i>“Misconceptions are everywhere. Knock them out with real science and you'll be strong enough to come and get me. — The Professor. P.S. Bring snacks.”</i></p>`
-  : `<img src="${ADV.icon('prof')}" alt=""><p><b>The Professor:</b> <i>“Seven right answers and a misconception is toast. Lightly buttered. Miss a few and you get a second go at them.”</i></p>`;
+$('prof').innerHTML = S.chapter < 2 ? `<img src="${ADV.icon('prof')}" alt="" style="filter:grayscale(1);opacity:.6"><p><b>Found pinned up in the empty Cakelab:</b> <i>“Misconceptions aren't evil — they genuinely believe broken science. Set them straight with real understanding and you'll be strong enough to come and get me. — The Professor. P.S. Bring snacks.”</i></p>`
+  : `<img src="${ADV.icon('prof')}" alt=""><p><b>Professor Cake:</b> <i>“Seven right answers resolve a Misconception peacefully — no Red-Ink Stylus needed. Miss a few and you get a Second Wind to clear them up.”</i></p>`;
 /* choose screen */
 const TAGCOL = { Suggested: '#b45309', Rusty: '#2563eb', 'Ready to secure': '#7c3aed', Fresh: '#16a34a', 'Keep going': '#475569' };
 const PICKS = QE.picks().filter(p => subBy(p.sub.key));
@@ -537,7 +537,7 @@ async function finish() {
   $('done').classList.remove('hidden');
   $('done').innerHTML = `${hwBanner}<div class="victory">
     <img class="px" src="${won ? PIXEL.figure(ADV.eq(), ADV.look()) : MS.foe.img}" style="width:${won ? 130 : 110}px" alt="">
-    <h1>${won ? `${esc(MS.foe.name)}: defeated!` : `${esc(MS.foe.name)} got away`}</h1>
+    <h1>${won ? `${esc(MS.foe.name)}: resolved!` : `${esc(MS.foe.name)} got away`}</h1>
     <div class="score">${right} of ${MS.qs.length} right first time${MS.fixed ? ` · ${MS.fixed} more corrected in the second wind` : ''}${won ? '' : ' — it needed 7 hits. It will be back.'}</div></div>
     ${verdict(right, won)}
     ${MS.foe.t ? `<div class="card truth"><span class="kick">${won ? 'Misconception busted' : 'The misconception'}: “${esc(MS.foe.name)}”</span><p><b>What's actually true:</b> ${esc(MS.foe.t)}</p></div>` : ''}

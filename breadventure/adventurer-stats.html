@@ -94,7 +94,7 @@ const TALLIES = [
   ['wrestle_win', 'Arm wrestles won (Flex Lactic)', 'Fighting', true], ['wrestle_loss', 'Arm wrestles lost (Flex Lactic)', 'Fighting', true],
   ['critters', 'Wild critters fended off', 'Fighting'], ['knockouts', 'Times knocked out', 'Fighting'],
   ['floors', 'Dungeon floors cleared', 'Dungeons and treasure', true], ['mimics', 'Mimics found', 'Dungeons and treasure', true],
-  ['rests', 'Rests in the Cakelab', 'Odds and ends'], ['puddles', 'Puddle pokes', 'Odds and ends'], ['spells', 'Spells cast', 'Odds and ends'],
+  ['rests', 'Rests (Cakelab & Miner\'s Rest)', 'Odds and ends'], ['puddles', 'Puddle & hot spring searches', 'Odds and ends'], ['spells', 'Spells cast', 'Odds and ends'],
   ['bought', 'Brews bought', 'Odds and ends'], ['brews', 'Brews drunk', 'Odds and ends'], ['helped', 'Times you helped another player', 'Odds and ends'],
 ];
 const TALLY_KEYS = new Set(TALLIES.map(t => t[0]));
@@ -148,19 +148,23 @@ function build() {
       if (!P || !['locked', 'worldboss'].includes(P.type)) walkAll.push(k);
     }
     const surf = all.filter(k => !BL.isUnder(k)), walkSurf = walkAll.filter(k => !BL.isUnder(k));
-    const walked = new Set((me.visited || []).filter(k => walkAll.includes(k))), seen = BL.visibleOf(me, 2 + (s.gear.fx.sight || 0));
-    const landName = k => { const [c, r] = BL.unkey(k), L = BL.LAND[BL.T_AT(c, r)]; return L && L.name; };
     const area = me.under ? walkAll : walkSurf, inArea = k => me.under || !BL.isUnder(k);   // the Underworld counts once you can get there
+    const walked = new Set((me.visited || []).filter(k => area.includes(k))), seen = BL.visibleOf(me, 2 + (s.gear.fx.sight || 0));
+    const landName = k => { const [c, r] = BL.unkey(k), L = BL.LAND[BL.T_AT(c, r)]; return L && L.name; };
     const regions = new Set(area.map(landName).filter(Boolean)), regSeen = new Set([...walked].map(landName).filter(Boolean));
     const places = Object.entries(BL.PLACES).filter(([k, p]) => p.type !== 'locked' && inArea(k));
+    const sights = Object.entries(BL.PLACES).filter(([k, p]) => p.type === 'sight' && inArea(k));
     const bosses = Object.entries(BL.PLACES).filter(([, p]) => p.type === 'boss'), dens = Object.entries(BL.PLACES).filter(([, p]) => p.type === 'monster');
     const dungeons = Object.entries(BL.PLACES).filter(([, p]) => p.type === 'dungeon'), hit = w.hit || {}, boss = BL.bossNow(w);
     const fought = bosses.filter(([k]) => (hit[k] || {})[uid] || (me.bFought || {})[k]), beat = bosses.filter(([k]) => BL.beatOf(me)[k] != null);
+    const chNow = BL.chapterOf(me);
     H('land', 'Exploring');
-    R('land', 'Squares stepped on', walked.size, me.under ? walkAll.length : walkSurf.length, me.under ? '' : 'Something else opens up once you dig through the mine');
-    R('land', 'Squares uncovered from the fog', all.filter(k => seen.has(k)).length, me.under ? all.length : surf.length, '', true);
+    R('land', 'Chapter reached', chNow, BL.MAX_CHAPTER, chNow < 2 ? 'Chapter 1: win the 3 key pieces to free Professor Cake' : chNow < 3 ? 'Chapter 2: calm the 3 waking Misconceptions & explore the Underworld' : 'Chapter 3 unlocked — ready for the Broken Bridge & Lab City!');
+    R('land', 'Squares stepped on', walked.size, area.length, me.under ? '' : 'Something else opens up once you dig through the mine');
+    R('land', 'Squares uncovered from the fog', all.filter(k => inArea(k) && seen.has(k)).length, me.under ? all.length : surf.length, '', true);
     R('land', 'Regions walked in', regSeen.size, regions.size);
     R('land', 'Places found', places.filter(([k]) => seen.has(k)).length, places.length);
+    if (sights.length) R('land', 'Underworld landmarks inspected', sights.filter(([k]) => (me.visited || []).includes(k)).length, sights.length, '', true);
     R('land', 'Reached the Underworld', me.under ? 1 : 0, 1);
     tallies(R, T, 'Exploring');
     H('land', 'Fighting');
