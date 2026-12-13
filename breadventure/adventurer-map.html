@@ -342,14 +342,9 @@ const svg = $('map');
 let walking = false;
 function lastStop() { return S.at; }
 /* staying put costs a move, so it's only offered where it does something: a fight, a camp, a rest or the puddle */
-function canHelpBoss(k) {
-  const P = PLACES[k];
-  if (!P || P.type !== 'boss' || S.boss[k] > 0 || !shared || !BL.world || !BL.states) return false;
-  return Object.entries(BL.states).some(([u, st]) => u !== BL.uid && st && st.camp && st.camp.day === BL.world.day && st.camp.k === k && st.at === k && st.camp.n > 0 && !BL.hasBeat(st, k));
-}
 function stayUseful(k) { const P = PLACES[k];
   if (!P) return false;
-  if (P.type === 'boss') return ((P.ch || 1) <= S.chapter && S.boss[k] > 0) || canHelpBoss(k);
+  if (P.type === 'boss') return (P.ch || 1) <= S.chapter && S.boss[k] > 0;
   if (P.type === 'monster') return denHp(k) > 0;
   if (P.type === 'home' || P.type === 'rest') return S.restDay !== QE.TODAY && S.health < ADV.stats().hp;
   if (P.type === 'event') return S.puddleDay !== QE.TODAY;
@@ -978,8 +973,8 @@ function renderPanel() {
     h += `<div class="no">${conn === 'connecting' ? 'Connecting to Breadventure Land… moving and actions unlock once synced.' : conn === 'signed-out' ? `${ui('lock')} Sign in to move and play on the shared map.` : conn === 'other-tab' ? `${ui('lock')} Open in another window — click “Use this window instead” above to play here.` : 'Connectivity issue — view-only mode. Moves and actions are locked so nothing gets lost.'}</div>`;
   } else if (left > 0 && path && path.length && !walking) {
     const far = path.length > left, endK = path[Math.min(path.length, left) - 1], endP = PLACES[endK];
-    const what = far ? 'Head that way' : stay ? (P && P.type === 'boss' ? (canHelpBoss(sel) ? `${ui('camp')} Back up classmates (+15c)` : `${ui('camp')} Add an attack for tonight`) : P && P.type === 'monster' ? `${ui('sword')} Fight it` : P && (P.type === 'home' || P.type === 'rest') ? `${ui('bed')} Rest` : P && P.name === 'The Bubbling Spring' ? '🫧 Search the spring' : 'Poke it')
-      : endP && endP.type === 'boss' && (((endP.ch || 1) <= S.chapter && S.boss[endK] > 0) || canHelpBoss(endK)) ? (canHelpBoss(endK) ? `${ui('camp')} Go & help classmates (+15c)` : `${ui('camp')} Go and make camp`) : endP && endP.type === 'monster' && denHp(endK) ? `${ui('sword')} Go and fight` : P && P.type === 'dungeon' ? 'Go to the door' : 'Go';
+    const what = far ? 'Head that way' : stay ? (P && P.type === 'boss' ? `${ui('camp')} Add an attack for tonight` : P && P.type === 'monster' ? `${ui('sword')} Fight it` : P && (P.type === 'home' || P.type === 'rest') ? `${ui('bed')} Rest` : P && P.name === 'The Bubbling Spring' ? '🫧 Search the spring' : 'Poke it')
+      : endP && endP.type === 'boss' && (endP.ch || 1) <= S.chapter && S.boss[endK] > 0 ? `${ui('camp')} Go and make camp` : endP && endP.type === 'monster' && denHp(endK) ? `${ui('sword')} Go and fight` : P && P.type === 'dungeon' ? 'Go to the door' : 'Go';
     h += `<div class="act"><button class="btn gold" id="goBtn">${what} (${far ? `${left} of ${path.length} moves` : `${path.length} move${path.length > 1 ? 's' : ''}`})</button></div>`
       + (far ? `<div class="cap" style="margin-top:4px">It's ${path.length} squares away: you'll get part of the way now and can carry on tomorrow.</div>` : '');
   } else if (D.water) h += `<div class="no">${T_AT(...unkey(sel)) === '#' ? 'Solid rock — go round.' : T_AT(...unkey(sel)) === 'L' ? 'Lava — go round.' : layerOf(sel) ? 'Too deep and too cold — go round.' : 'Water — find a bridge.'}</div>`;
@@ -1456,15 +1451,10 @@ async function arrive(k, from, mvKind) {
     }
     return true;
   }
-  if (P && P.type === 'boss' && (((P.ch || 1) <= S.chapter && S.boss[k] > 0) || canHelpBoss(k))) {
-    const helping = S.boss[k] === 0 && canHelpBoss(k);
+  if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && S.boss[k] > 0) {
     const prevN = S.camp && S.camp.k === k ? S.camp.n : 0, prevBn = S.camp && S.camp.k === k ? (S.camp.bn || 0) : 0;
     S.camp = { k, n: prevN + 1, bn: prevBn + (mvKind === 'bonus' ? 1 : 0), day: BL.world.day };
-    QE.tally('attacks'); LOG('•', helping ? `Camped to back up classmates at ${P.name} (${S.camp.n} support attack${S.camp.n > 1 ? 's' : ''})` : `Camped at ${P.name}: ${S.camp.n} attack${S.camp.n > 1 ? 's' : ''} ready for midnight`);
-    if (helping) {
-      toast(`${ui('camp')} 🤝 Veteran backup! You camp beside classmates at ${P.name} (${S.camp.n} support attack${S.camp.n > 1 ? 's' : ''} + rally aura · +15 helper coins at midnight!).`);
-      return true;
-    }
+    QE.tally('attacks'); LOG('•', `Camped at ${P.name}: ${S.camp.n} attack${S.camp.n > 1 ? 's' : ''} ready for midnight`);
     S.bossMet = S.bossMet || {};
     if (!S.bossMet[k] && ADV.storyPopup && BL.BOSS_STORY[k]) {
       S.bossMet[k] = true; ADV.save();
