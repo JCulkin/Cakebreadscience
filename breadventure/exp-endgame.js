@@ -1506,55 +1506,6 @@ const BL_END = (() => {
     }
   }
 
-  /* ==================== EQUILIBRIUM VALLEY: CONTROL VARIABLES, UNBROKEN BEAKER & UNIFIED TEXTBOOK ==================== */
-  function unbrokenBeakerSVG() {
-    return `<svg viewBox="0 0 360 150" style="display:block;width:100%;max-width:360px;height:auto;margin:6px auto;background:#0f172a;border:2px solid #facc15;border-radius:6px" role="img" aria-label="The Unbroken Beaker Venn Monument">
-      <circle cx="145" cy="60" r="42" fill="#22c55e33" stroke="#4ade80" stroke-width="2.2"/>
-      <circle cx="215" cy="60" r="42" fill="#ef444433" stroke="#f87171" stroke-width="2.2"/>
-      <circle cx="145" cy="94" r="42" fill="#38bdf833" stroke="#38bdf8" stroke-width="2.2"/>
-      <circle cx="215" cy="94" r="42" fill="#facc1533" stroke="#facc15" stroke-width="2.2"/>
-      <text x="80" y="54" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="11" fill="#86efac">COMPOST</text>
-      <text x="80" y="66" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="9" fill="#bbf7d0">Biology</text>
-      <text x="280" y="54" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="11" fill="#fca5a5">PERIODIC</text>
-      <text x="280" y="66" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="9" fill="#fecaca">Chemistry</text>
-      <text x="80" y="102" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="11" fill="#7dd3fc">NEWTONIANS</text>
-      <text x="80" y="114" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="9" fill="#bae6fd">Physics</text>
-      <text x="280" y="102" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="11" fill="#fde047">CRAMMER'S</text>
-      <text x="280" y="114" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="9" fill="#fef08a">Safety &amp; Method</text>
-      <path d="M167,56 h26 l-3,38 a4,4 0 0 1 -4,4 h-12 a4,4 0 0 1 -4,-4 Z" fill="#e0f2fecc" stroke="#111" stroke-width="2"/>
-      <path d="M169,76 h22 l-1,16 a3,3 0 0 1 -3,3 h-14 a3,3 0 0 1 -3,-3 Z" fill="#34d399"/>
-      <line x1="164" y1="56" x2="196" y2="56" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
-      <text x="180" y="142" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="11" letter-spacing="1.4" fill="#fef08a">THE UNBROKEN BEAKER · ALL FOUR GUILDS AS ONE</text>
-    </svg>`;
-  }
-
-  function openEquilibriumSanctuary(springMsg, refreshed) {
-    const s = load();
-    const hasFirstLab = (s.firstLabStage || 0) >= 2;
-    const isSecond = isSecondLab(s);
-    const monkPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'bio_moss')[0] || {}).src) || '';
-    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
-      ADV.storyPopup({
-        kicker: 'Sanctuary of the Control Variables · Equilibrium Valley',
-        title: 'The Unbroken Beaker & Unified Textbook',
-        theme: 'empathy',
-        speaker: 'Brother Constant · Order of Control Variables',
-        portrait: monkPort,
-        badge: refreshed ? '✨ EQUILIBRIUM SPRING: +2 BONUS MOVES RESTORED!' : '🌿 TRANQUIL SANCTUARY · YEAR 0 PEACEKEEPERS',
-        body: `<p>${springMsg}</p>${unbrokenBeakerSVG()}<p>Behind the glowing waterfall stands the <b>Unbroken Beaker</b> — a four-ring Venn monument where Biology, Chemistry, Physics, and Method overlap — beside a stone lectern holding the continent's only intact <b>Unified Textbook</b>.</p>`,
-        choices: [
-          { label: '📖 “Inspect the Unified Textbook (Missing Final Chapter).”', reply: isSecond
-            ? '<b>Brother Constant</b> bows deeply. <i>“Look — the missing final chapter has been rewritten in your own hand! All four Guilds are whole again inside <b>The Second Lab</b>.”</i>'
-            : hasFirstLab
-              ? '<b>Brother Constant:</b> <i>“The final pages were torn out cleanly by Inspector Rote in Year 0 — right before the chapter describing M.A.R.V.-42 and how to re-link Magmaw, Crumbmaw, and Sporomaw! You\'ve already found what\'s beneath Lab City Fountain.”</i>'
-              : '<b>Brother Constant:</b> <i>“Notice how Biology, Chemistry and Physics were once chapters of ONE single book! Inspector Rote tore out the final chapter in Year 0 so nobody could ever restart the Buried First Lab beneath Lab City.”</i>' },
-          { label: '⚖️ “Why do the Control Variables refuse to join any Guild?”', reply: '<b>Brother Constant:</b> <i>“In any fair test, you change only ONE independent variable and keep every control variable steady. When the four Guilds split in Year 0, somebody had to stay constant so the continent could measure how far it had drifted!”</i>' }
-        ],
-        btn: 'Back to Equilibrium Valley →'
-      });
-    }
-  }
-
   /* ==================== PERMANENT "THE SECOND LAB" PLAQUE ==================== */
   function isSecondLab(st) {
     const s = st || load();
@@ -1685,5 +1636,5 @@ const BL_END = (() => {
     draw();
   }
 
-  return { CHAINS, ALL_14_NOTES, NOTE_BIOMES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, CITY_GATES, load, save, isSecondLab, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard, openCityGate, openVanceAmbush, openCakeConfrontation, openGogglesWalkout, openHarkChallenge, openNotePopup, openEquilibriumSanctuary, openSecondLabPlaque, openCrumbmawFinale };
+  return { CHAINS, ALL_14_NOTES, NOTE_BIOMES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, CITY_GATES, load, save, isSecondLab, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard, openCityGate, openVanceAmbush, openCakeConfrontation, openGogglesWalkout, openHarkChallenge, openNotePopup, openSecondLabPlaque, openCrumbmawFinale };
 })();

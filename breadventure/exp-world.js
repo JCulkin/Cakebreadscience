@@ -67,7 +67,7 @@ const BL_EXP = (() => {
 
   /* Deterministic Roaming NPCs — patrol real hex routes every day! */
   const ROAMERS = [
-    { id: 'kevin', name: 'Kevin the Last Electron', role: 'Roaming · Static Hills ↔ Lab City', route: [[36,10],[34,11],[31,14],[33,13],[38,10],[40,11]], desc: 'Zips daily between Static Hills & Lab City looking for a welcoming outer shell (insists he is NOT one of those unruly Rogue Electrons back on Cakeland Island!).' },
+    { id: 'kevin', name: 'Kevin the Last Electron', role: 'Roaming · Static Hills ↔ Lab City', route: [[36,10],[34,11],[31,14],[33,12],[38,10],[40,11]], desc: 'Zips daily between Static Hills & Lab City looking for a welcoming outer shell (insists he is NOT one of those unruly Rogue Electrons back on Cakeland Island!).' },
     { id: 'examiner', name: 'The Lost Examiner', role: 'Roaming · Sublimation Crags', route: [[17,9],[18,9],[25,9],[27,9],[26,10],[25,10]], desc: 'Took a wrong turn at Obsidian Pass 3 years ago and refuses to ask for directions because "maps weren\'t on the specification."' }
   ];
   function roamingPos(id, dateStr) {
@@ -93,17 +93,17 @@ const BL_EXP = (() => {
     '~~~~~~~~~~~^IIiIIiII^nVVVIIiIi^nnssSSssSOo~~~~~~~~~~~~~~~~~~', // 08  obsidian=(25,8)
     '~~~~~~~~~^^IIiIIiIVV=VVVViiiIIinssSSSsSSsOOOo~~~~~~~~~~~~~~~', // 09  Glacial River
     '~~~~~~~^JJJ^IIiIVVVV=VVVVViiIIIisSSSSsSOoOOoOo~~~~~~~~~~~~~~', // 10
-    '~~~~~^JJjJJJ^iIVVVVVWWVVVVViiIillsSSssOOOoOOoOo~~~~~~~~~~~~~', // 11  Equilibrium Tarn
-    '~~~~JJjJJJjjJ^VVVVVVv=VVVVvllllsSSnn^nOOoOoOO^~~~~~~~~~~~~~~', // 12  Equilibrium Valley
-    '~~~JJJJjJJJJJFFVVVVVvBVVVvllllllssnn^^n^noOo^^n^^MMmMM~~~~~~', // 13  Valley Bridge + NE Pass
-    '~~JJjJJJjjJJJFFfVVVV=vVllLLLLLllllKKkKKkKKkKKKn^MMmMMmMM~~~~', // 14  Lab City + Clockfields
-    '~~JJJJJJJjJJJFFfFFff=llLLLLLLLLlllKKKWKKkKKkKKkK^nMmMMmMM~M~', // 15  Pendulum Pond + Magnetic Sea-Stack (58,15)
-    '~~~JJjJJJJjjJJFfFFff=lLLLLLLLLLLlllKKkKKkKKkKKkKMMMmMMmMM~~~', // 16  G3=(13,16), G6=(48,16)
-    '~~~~jWjJJjJJJFFFfFF=llLLLLLLLLLLlllKKkKKkKKkKKKn^MmMMmMMm~~~', // 17  Jungle Lagoon (5,17)
-    '~~~~JJjJJJjjJFFfFFfBlllLLLLLLLLlllKKKkKKkKKkKKkK^nMMmMMm~~~~', // 18  Glacial Bridge (19,18)
-    '~~~~~JJJJjJJJFFffFF=llllLLLLLLllllKKKkKKkKKkKKKn^MmMMmM~~~~~', // 19
-    '~~~~~~JJJjJJJFFfbFFf=llllLLLLllllKKkKKkKKkKKkKKnn^^n~~~~~~~~', // 20  Eastern sea inlet
-    '~~~~~~~JJjJJJFFfFbFf=llllWWWBWWWllluUUuUUuUUuUUu^ppPPpP~~~~~', // 21  Lab City Pier (28,21) & Great Inland Lake
+    '~~~~~^JJjJJJ^iIVVVVVWWVVVVViiIisssSSssOOOoOOoOo~~~~~~~~~~~~~', // 11  Equilibrium Tarn
+    '~~~~JJjJJJjjJ^VVVVVVv=VVVV#l####SSnn^nOOoOoOO^~~~~~~~~~~~~~~', // 12  Equilibrium Valley + Lab City North Wall & Gate (27,12)
+    '~~~JJJJjJJJJJFFVVVVVvB#####llll###nn^^n^noOo^^n^^MMmMM~~~~~~', // 13  Valley Bridge + Lab City North Battlements
+    '~~JJjJJJjjJJJFFfVVVV=v#llLLLLLlll##KKkKKkKKkKKn^MMmMMmMM~~~~', // 14  Lab City Walled Quarter + Clockfields
+    '~~JJJJJJJjJJJFFfFFff=f#LLLLLLLLlll#KKWKKkKKkKKkK^nMmMMmMM~M~', // 15  Pendulum Pond + Magnetic Sea-Stack (58,15)
+    '~~~JJjJJJJjjJJFfFFff=f#LLLLLLLLLll#KKkKKkKKkKKkKMMMmMMmMM~~~', // 16  G3=(13,16), G6=(48,16)
+    '~~~~jWjJJjJJJFFFfFF=ff#LLLLLLLLLlllKKkKKkKKkKKKn^MmMMmMMm~~~', // 17  Jungle Lagoon (5,17) + Lab City East Gate (34,17)
+    '~~~~JJjJJJjjJFFfFFfBfflLLLLLLLLlll#KKkKKkKKkKKkK^nMMmMMm~~~~', // 18  Glacial Bridge (19,18) + Lab City West Gate (22,18)
+    '~~~~~JJJJjJJJFFffFF=ff#lLLLLLLllll#KKkKKkKKkKKKn^MmMMmM~~~~~', // 19  Lab City East Battlements
+    '~~~~~~JJJjJJJFFfbFFf=f#llLLLLlll#l#KkKKkKKkKKkKKnn^^n~~~~~~~~', // 20  Lab City South Gate (33,20) + Eastern sea inlet
+    '~~~~~~~JJjJJJFFfFbFf=f###WWWBWWW#uuuUUuUUuUUuUUu^ppPPpP~~~~~', // 21  Lab City Stone Harbour Wall & Pier (28,21)
     '~~~~~~~~~^JJFFffFFFf=WWWWWWWWWWWWWWUUuUUuUUuUUun^pPPppPPp~~~', // 22
     '~~~~~~~~~~===B====B=WWWWWWWWWWWWWWWUUuUUuUUuUUuU^nPPppPPp~~~', // 23  Moss-Brook: G4 Sluice=(13,23), Main Hwy=(18,23)
     '~~~~~~~~~~ttTTTTnnFWWWWWWWWWWWWWWWWWWWWWWUUuUUuUpPPppPPpp~P~', // 24  Cliff headland divides Fjord from Ring-1; G7=(48,24)
@@ -123,7 +123,7 @@ const BL_EXP = (() => {
   ];
   const CHAR_TO_BIOME = {
     '~': 'sea', 'W': 'lake', '=': 'river', 'B': 'bridge', 'G': 'gate_path',
-    '^': 'mtn', 'n': 'mtn', 'C': 'cliff', 'b': 'bog',
+    '^': 'mtn', 'n': 'mtn', 'C': 'cliff', 'b': 'bog', '#': 'wall',
     'Y': 'crammer', 'y': 'crammer',
     'I': 'sublimation', 'i': 'sublimation',
     'V': 'valley', 'v': 'valley',
@@ -170,8 +170,8 @@ const BL_EXP = (() => {
   /* ==================== ZONES, PACING GATES & UNDERWORLD LOOPBACKS ==================== */
   const ZONES = [
     { id: 'heart', ring: 0, name: 'Cakeland Island (Chapters 1–2)', c: 27, r: 28, lc: 29, lr: 34.4, desc: 'Your real 1:1 20×13 live Cakeland Island inside the Great Inland Lake — connects in Chapter 3 via (0,4) Broken Bridge & (18,7) Ancient Gate.' },
-    { id: 'labcity', ring: 1, name: 'Lab City (Town Hub)', c: 29, r: 17, lc: 29, lr: 15, desc: 'Saffron-City-style hub built atop the buried First Lab — 4 bureaucratic gates (one 3 cm too narrow!), Till & Bell\'s Mall, 4 Chapter Houses, Weekly Noticeboard & the Cobblestone Leak.' },
-    { id: 'valley', ring: 1, name: 'The Equilibrium Valley', c: 22, r: 12, lc: 22, lr: 9.6, desc: 'Waterfall sanctuary of the Control Variables monastic order guarding The Unbroken Beaker (Venn monument) & the Unified Textbook (missing its final chapter).' },
+    { id: 'labcity', ring: 1, name: 'Lab City (Town Hub)', c: 29, r: 17, lc: 29, lr: 15, desc: 'Walled Saffron-City-style hub built atop the buried First Lab — surrounded by an impassable stone wall with 4 bureaucratic gates (West: invasive-weed check · North: Form 42-B · East: 3 cm too narrow for the guard\'s clipboard · South: pH 6 vs pH 7 quarantine).' },
+    { id: 'valley', ring: 1, name: 'The Equilibrium Valley', c: 22, r: 12, lc: 22, lr: 9.6, desc: 'Tranquil animated waterfall valley on the Glacial River — glowing footbridges, First-Lab waterwheel & daily +2 Bonus Moves refreshing spring!' },
     { id: 'fungal', ring: 1, name: 'Deep Fungal Woods', c: 17, r: 17, lc: 16, lr: 21, desc: 'Compost Guildhall (Granny Mycelia & Bramble), Dormant Seed Vault (where Sporomaw sleeps beneath!), The Misplaced Mitochondrion & Moss-Brook.' },
     { id: 'shallows', ring: 1, name: 'Copper Sulphate Shallows', c: 41, r: 24, lc: 43, lr: 22.8, desc: 'Periodic League Hall (Baron Von Beaker, Chroma, Salty Pete), Distilla\'s Fractional Café & The Pentahydrate (blue in rain, white when dry!).' },
     { id: 'clock', ring: 1, name: 'Clockwork Clockfields', c: 42, r: 17, lc: 41, lr: 19.4, desc: 'Pendulum Windmill (3 cm too short — making everyone perpetually 4 minutes early!), Tock\'s Steed Tuning Bench, Grand Clocktower & The Late Mayor.' },
@@ -310,11 +310,11 @@ const BL_EXP = (() => {
     { ly: 'event', c: 35, r: 15, ic: '✒️', vance: true, name: 'Prefect Vance (Clockfields Ambush)', desc: 'Crammer\'s operative Prefect Vance is ambushed by a hybrid off-syllabus Misconception — and their Red-Ink Stylus has jammed!' },
     { ly: 'gate', c: 22, r: 18, ic: '🌿', cityGate: 'west', name: 'Lab City West Gate (Invasive-Weed Check)', desc: 'Compost Guild checkpoint — pass a quick Biology classification check to open Lab City\'s West Gate!' },
     { ly: 'gate', c: 27, r: 12, ic: '📋', cityGate: 'north', name: 'Lab City North Gate (Form 42-B)', desc: 'Over-Polite Clerk demanding Form 42-B in black ink (or Prefect Vance\'s Stamped Pass)!' },
-    { ly: 'gate', c: 35, r: 17, ic: '📏', cityGate: 'east', name: 'Lab City East Gate (3 cm Clipboard Jam)', desc: '3 cm too narrow for the Newtonian guard\'s clipboard — pass a Physics check to turn it sideways!' },
-    { ly: 'gate', c: 33, r: 19, ic: '🧪', cityGate: 'south', name: 'Lab City South Gate (pH 6 vs pH 7)', desc: 'Periodic League inspectors arguing over a damp cobblestone — settle the Chemistry pH dispute!' },
+    { ly: 'gate', c: 34, r: 17, ic: '📏', cityGate: 'east', name: 'Lab City East Gate (3 cm Clipboard Jam)', desc: 'Cut into Lab City\'s eastern stone wall — 3 cm too narrow for the Newtonian guard\'s clipboard! Pass a Physics check to turn it sideways.' },
+    { ly: 'gate', c: 33, r: 20, ic: '🧪', cityGate: 'south', name: 'Lab City South Gate (pH 6 vs pH 7)', desc: 'Cut into Lab City\'s southern stone wall — Periodic League inspectors arguing over a damp cobblestone! Settle the Chemistry pH dispute.' },
     { ly: 'place', c: 28, r: 19, ic: '🕳️', firstlab: true, name: 'Buried First Lab Hatch (Chapter 11)', desc: 'Beneath Lab City Fountain — M.A.R.V.-42, Half-Finished Lab Reports, Unattended Bunsens & the Pre-Spec Trio truth!' },
     { ly: 'place', c: 32, r: 18, ic: '🕊️', hubTab: 'pigeon', name: 'Barnaby\'s Perch & Lost-and-Found', desc: 'Pigeon Post fast-travel hub + daily lucky-dip Lost & Found micro-shop.' },
-    { ly: 'place', c: 22, r: 12, ic: '🌿', spring: true, name: 'The Equilibrium Valley', desc: 'Hidden waterfall sanctuary on the Glacial River — glowing footbridges, First-Lab waterwheel & full-heal spring!' },
+    { ly: 'place', c: 22, r: 12, ic: '🌿', spring: true, name: 'The Equilibrium Valley', desc: 'Peaceful waterfall valley on the Glacial River — glowing footbridges, First-Lab waterwheel & daily +2 Bonus Moves spring!' },
     { ly: 'place', c: 17, r: 17, ic: '🍄', guildhall: 'gh_bio', name: 'The Compost Guildhall', desc: 'Granny Mycelia & Bramble\'s toadstool greenhouse HQ.' },
     { ly: 'place', c: 15, r: 19, ic: '🚪', dun: 'seedvault', name: 'Dungeon v2: Dormant Seed Vault', desc: '3-node floors + unlocks Underworld Loopback Shortcut 1!' },
     { ly: 'place', c: 6, r: 15, ic: '🏺', dun: 'terracotta', name: 'Dungeon v2: Shattered Terracotta Ruins', desc: 'Giant cracked plant-pot ruins inside The Old Mini Greenhouse.' },
@@ -422,14 +422,14 @@ const BL_EXP = (() => {
     [[17,17],[17,18],[16,19],[16,20],[15,21],[15,22],[14,22],[13,23]],
     [[13,23],[13,24],[12,25],[12,26],[11,26],[10,27],[9,27],[8,27],[8,28],[8,29],[9,30],[9,31]],
     [[8,29],[7,29],[6,29],[5,29],[4,29]],
-    [[29,17],[28,17],[27,17],[26,17],[25,17],[24,17],[24,16],[23,15],[23,14],[22,13],[22,12]],
-    [[22,12],[23,12],[24,12],[25,12],[26,12],[27,12],[27,11],[28,10],[28,9],[29,8],[29,7],[29,6],[28,5],[29,4]],
+    [[29,17],[29,16],[28,15],[28,14],[27,13],[27,12],[27,11],[26,11],[25,11],[24,12],[23,12],[22,12]],
+    [[27,12],[27,11],[28,10],[28,9],[29,8],[29,7],[29,6],[28,5],[29,4]],
     [[29,17],[30,17],[31,17],[32,17],[33,17],[34,17],[35,17],[36,17],[37,17],[38,17],[39,17]],
     [[39,17],[40,17],[41,17],[42,17],[43,17],[44,18]],
     [[44,18],[45,18],[46,18],[46,17],[47,16],[48,16],[49,16],[50,16],[51,16],[52,16],[53,16],[54,16],[54,17]],
     [[39,17],[40,17],[41,17],[42,16],[42,15],[43,14],[43,13],[44,12],[44,11]],
-    [[29,17],[30,17],[31,16],[31,15],[32,14],[32,13],[33,12],[33,11],[34,11],[35,11],[36,11],[37,10]],
-    [[29,17],[30,17],[31,17],[32,17],[33,18],[33,19],[34,20],[34,21]],
+    [[27,12],[27,11],[28,10],[29,10],[30,11],[31,11],[32,11],[33,11],[34,11],[35,11],[36,11],[37,10]],
+    [[29,17],[30,17],[31,17],[32,17],[33,18],[33,19],[33,20],[33,21],[34,21]],
     [[34,21],[35,21],[36,21],[37,21],[38,21],[39,21],[40,22],[40,23],[41,24]],
     [[41,24],[42,24],[43,24],[44,24],[45,24],[46,24],[47,24],[48,24],[49,24],[50,24],[51,24],[52,24],[53,24]],
     [[38,31],[39,31],[40,31],[41,30],[41,29],[42,28]],
@@ -490,13 +490,13 @@ const BL_EXP = (() => {
     D: '#838b96', d: '#8a947a',
     A: '#74d4f5', a: '#c2eefc',
     E: '#df944d', e: '#eab676',
-    '^': '#636e7c', n: '#6e665c', C: '#8f4a2e', b: '#6a9685'
+    '^': '#636e7c', n: '#6e665c', C: '#8f4a2e', b: '#6a9685', '#': '#57534e'
   });
   const BIOME_PAL = wxId => ({
     heart: '#9fcf6e', labcity: '#e7dfd1', fungal: '#569748', jungle: '#367c47', osmosis: '#5ca89a',
     valley: '#63c48a', sublimation: '#e4effa', crammer: '#e5e2d8', static: '#9aa5d6', orchard: '#8bd683',
     clock: '#ebd48e', magnetic: '#b87b60', shallows: wxId === 'rain' ? '#38bdf8' : '#f1f5f9',
-    prism: '#d4b5ff', oil: '#838b96', reef: '#74d4f5', echo: '#df944d', mtn: '#636e7c', cliff: '#8f4a2e',
+    prism: '#d4b5ff', oil: '#838b96', reef: '#74d4f5', echo: '#df944d', mtn: '#636e7c', cliff: '#8f4a2e', wall: '#57534e',
     river: '#5bc5e8', lake: '#64b3dd', bog: '#6a9685', bridge: '#64b3dd', gate_path: '#64b3dd'
   });
   const SUB_DECOR = wxId => ({
@@ -543,7 +543,7 @@ const BL_EXP = (() => {
     return '';
   };
   const liveElev = (b, ch) => {
-    if (b === 'mtn' || b === 'cliff' || (ch && 'MSj'.includes(ch))) return 2;
+    if (b === 'mtn' || b === 'cliff' || b === 'wall' || (ch && 'MSj'.includes(ch))) return 2;
     if (b === 'sea' || b === 'lake' || b === 'river' || b === 'bridge' || b === 'gate_path') return 0;
     return 1;
   };
@@ -691,7 +691,7 @@ const BL_EXP = (() => {
         const baseCol = liveL ? liveL.col : (subPal[sch] || pal[b] || '#9fcf6e');
         const col = seen ? baseCol : '#dfe4ea';
         const el = liveElev(b, ch);
-        const isBlocked = b === 'mtn' || b === 'cliff';
+        const isBlocked = b === 'mtn' || b === 'cliff' || b === 'wall';
 
         // 2.5D cliff drops & high-contrast elevation ridges (blocked mountains & cliffs rise dramatically!)
         if (seen && b !== 'bog') {
@@ -742,7 +742,20 @@ const BL_EXP = (() => {
 
         // Rich multi-prop sub-biome scenery (keeps roads clean & makes impassable mountains tower unmistakably!)
         if (seen && !occSet.has(c + ',' + r)) {
-          if (b === 'mtn') {
+          if (b === 'wall') {
+            // Bold towering impassable Lab City stone battlement wall!
+            decor += `<g pointer-events="none">
+              <rect x="${(x - 14).toFixed(1)}" y="${(y - 10).toFixed(1)}" width="28" height="19" rx="2" fill="#78716c" stroke="#18181b" stroke-width="1.8"/>
+              <rect x="${(x - 14).toFixed(1)}" y="${(y + 1).toFixed(1)}" width="28" height="8" fill="#57534e" stroke="#18181b" stroke-width="1.2"/>
+              <line x1="${(x - 13).toFixed(1)}" y1="${(y - 4).toFixed(1)}" x2="${(x + 13).toFixed(1)}" y2="${(y - 4).toFixed(1)}" stroke="#292524" stroke-width="1.1"/>
+              <line x1="${(x - 5).toFixed(1)}" y1="${(y - 10).toFixed(1)}" x2="${(x - 5).toFixed(1)}" y2="${(y - 4).toFixed(1)}" stroke="#292524" stroke-width="1.1"/>
+              <line x1="${(x + 5).toFixed(1)}" y1="${(y - 10).toFixed(1)}" x2="${(x + 5).toFixed(1)}" y2="${(y - 4).toFixed(1)}" stroke="#292524" stroke-width="1.1"/>
+              <line x1="${x.toFixed(1)}" y1="${(y - 4).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y + 2).toFixed(1)}" stroke="#292524" stroke-width="1.1"/>
+              <rect x="${(x - 14).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="7.5" height="7" fill="#a8a29e" stroke="#18181b" stroke-width="1.5"/>
+              <rect x="${(x - 3.8).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="7.6" height="7" fill="#a8a29e" stroke="#18181b" stroke-width="1.5"/>
+              <rect x="${(x + 6.5).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="7.5" height="7" fill="#a8a29e" stroke="#18181b" stroke-width="1.5"/>
+            </g>`;
+          } else if (b === 'mtn') {
             // Bold towering impassable mountain peaks — immediately obvious you cannot walk through!
             const pSrc = propSrc(sch === '^' ? 'snowpeak' : 'peak');
             if (pSrc) {
@@ -1075,7 +1088,7 @@ const BL_EXP = (() => {
     });
 
     function isWalkableBiome(b, st) {
-      if (['sea', 'lake', 'mtn', 'river'].includes(b)) return false;
+      if (['sea', 'lake', 'mtn', 'river', 'wall'].includes(b)) return false;
       if (b === 'cliff') return !!(st && st.steeds && st.steeds.includes('pogo'));
       return true;
     }
@@ -1094,7 +1107,9 @@ const BL_EXP = (() => {
       if (!isWalkableBiome(b, st)) {
         info.innerHTML = b === 'cliff'
           ? `<b>🦘 Steep Cliff (${c},${r}):</b> Blocked without the <b>Sentient Pogo Stick</b> (F = kx cliff leap)!`
-          : `<b>⛔ Completely Blocked (${b === 'mtn' ? 'Impassable Mountain' : b}):</b> Cannot walk or hop onto this hex — follow a road, bridge, or mountain pass.`;
+          : b === 'wall'
+            ? `<b>🧱 Lab City Stone Wall (${c},${r}):</b> Impassable city battlements! Enter or leave Lab City through one of its <b>4 Bureaucratic Gates</b> (West, North, East, or South).`
+            : `<b>⛔ Completely Blocked (${b === 'mtn' ? 'Impassable Mountain' : b}):</b> Cannot walk or hop onto this hex — follow a road, bridge, or mountain pass.`;
         return;
       }
       // Lab City 4 Bureaucratic Gates (Saffron-City style): stepping onto a closed gate OR crossing Lab City's border in that direction triggers its 1-question check (0 moves wasted!)
@@ -1212,18 +1227,14 @@ const BL_EXP = (() => {
             try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
             manaNote = ' &amp; <b>+3 Mana</b> (Bunsen Barista)';
           }
-          msg = `You drink from the bioluminescent Equilibrium waterfall beneath the Control Variables' Unbroken Beaker monument — <b>+2 Bonus Moves</b>${manaNote} restored!`;
+          msg = `You drink from the sparkling Equilibrium Valley waterfall — <b>+2 Bonus Moves</b>${manaNote} restored!`;
           info.innerHTML = `<b>🌿 Equilibrium Valley Spring!</b> ${msg}`;
           draw();
         } else {
-          msg = `Already refreshed at the Equilibrium waterfall today — enjoy the Control Variables' tranquil sanctuary and the Unbroken Beaker monument!`;
+          msg = `Already refreshed at the Equilibrium waterfall today — come back tomorrow for another +2 Bonus Moves!`;
           info.innerHTML = `<b>🌿 Equilibrium Valley Spring:</b> ${msg}`;
         }
-        if (typeof BL_END !== 'undefined' && BL_END.openEquilibriumSanctuary) {
-          BL_END.openEquilibriumSanctuary(msg, res.ok);
-        } else {
-          expPopup({ kicker: 'Sanctuary of the Control Variables', title: 'The Equilibrium Valley Spring', theme: 'empathy', pics: (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.mini) ? [{ src: window.BV_STUDIO.mini('sc_fountain'), w: 84, alt: 'Equilibrium Spring' }] : [], badge: res.ok ? '✨ +2 BONUS MOVES RESTORED!' : '🌿 ALREADY REFRESHED TODAY', body: `<p>${msg}</p><p>The monastic Control Variables still guard the only intact copy of the <b>Unified Textbook</b> (missing its final chapter, torn out by Inspector Rote in Year 0).</p>`, btn: 'Back to the continent →' });
-        }
+        expPopup({ kicker: 'The Equilibrium Valley', title: 'Equilibrium Waterfall Spring', theme: 'empathy', pics: (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.mini) ? [{ src: window.BV_STUDIO.mini('sc_fountain'), w: 84, alt: 'Equilibrium Spring' }] : [], badge: res.ok ? '✨ +2 BONUS MOVES RESTORED!' : '🌿 ALREADY REFRESHED TODAY', body: `<p>${msg}</p>`, btn: 'Back to Equilibrium Valley →' });
         return;
       }
       if (!hubPanel) return;

@@ -151,7 +151,7 @@ const BL_SYS = (() => {
       if (typeof BL_EXP !== 'undefined' && BL_EXP.biomeAt && s.at) {
         const [ac, ar] = String(s.at).split(',').map(Number);
         const bm = (isNaN(ac) || isNaN(ar)) ? 'sea' : BL_EXP.biomeAt(ac, ar);
-        if (['sea', 'lake', 'river', 'mtn'].includes(bm) || (bm === 'cliff' && !(s.steeds || []).includes('pogo'))) {
+        if (['sea', 'lake', 'river', 'mtn', 'wall'].includes(bm) || (bm === 'cliff' && !(s.steeds || []).includes('pogo'))) {
           s.at = '20,28';
           if (!s.visited.includes('20,28')) s.visited.push('20,28');
         }
@@ -245,7 +245,7 @@ const BL_SYS = (() => {
         if (typeof BL_EXP !== 'undefined' && BL_EXP.biomeAt && merged.at) {
           const [ac, ar] = String(merged.at).split(',').map(Number);
           const bm = (isNaN(ac) || isNaN(ar)) ? 'sea' : BL_EXP.biomeAt(ac, ar);
-          if (['sea', 'lake', 'river', 'mtn'].includes(bm) || (bm === 'cliff' && !(merged.steeds || []).includes('pogo'))) {
+          if (['sea', 'lake', 'river', 'mtn', 'wall'].includes(bm) || (bm === 'cliff' && !(merged.steeds || []).includes('pogo'))) {
             merged.at = '20,28';
             if (!merged.visited.includes('20,28')) merged.visited.push('20,28');
           }

@@ -276,17 +276,17 @@ body{padding-bottom:72px}
 <script src="/quiz/gens.js"></script>
 <script src="/js/diagq.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="/breadventure/questing-engine.js"></script>
-<script src="/breadventure/adventurer-items.js"></script>
-<script src="/breadventure/adventurer-pixel.js"></script>
-<script src="/breadventure/bland.js"></script>
-<script src="/breadventure/exp-sprites.js"></script>
-<script src="/breadventure/exp-world.js"></script>
-<script src="/breadventure/exp-systems.js"></script>
-<script src="/breadventure/exp-dungeons.js"></script>
-<script src="/breadventure/exp-endgame.js"></script>
-<script src="/breadventure/adventurer-shell.js"></script>
-<script src="/breadventure/misconceptions.js"></script>
+<script src="/breadventure/questing-engine.js?v=20261214b"></script>
+<script src="/breadventure/adventurer-items.js?v=20261214b"></script>
+<script src="/breadventure/adventurer-pixel.js?v=20261214b"></script>
+<script src="/breadventure/bland.js?v=20261214b"></script>
+<script src="/breadventure/exp-sprites.js?v=20261214b"></script>
+<script src="/breadventure/exp-world.js?v=20261214b"></script>
+<script src="/breadventure/exp-systems.js?v=20261214b"></script>
+<script src="/breadventure/exp-dungeons.js?v=20261214b"></script>
+<script src="/breadventure/exp-endgame.js?v=20261214b"></script>
+<script src="/breadventure/adventurer-shell.js?v=20261214b"></script>
+<script src="/breadventure/misconceptions.js?v=20261214b"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -561,85 +561,86 @@ function build() {
     </details>
   `);
 
-  /* ==================== PART 1B: INTERACTIVE RECENT UPDATES & FIXES REVIEW DECK ==================== */
-  addGroup('1B. Review Recent Updates');
-  addPartBanner('green', 'Part 1B · Interactive Review of Everything Newly Built, Updated & Fixed', 'Check every new map, popup, quest, creature, wearable, mechanic & bug fix — vote ✓ Keep / ⚠ Tweak / ✗ Cut, write notes & copy one clean feedback summary from the bottom bar');
+  /* ==================== PART 1B: INLINE VISUAL REVIEW DECK (ZERO JUMPING, ZERO BUG-FIX CARDS!) ==================== */
+  addGroup('1B. Review New Art & Tweaks');
+  addPartBanner('green', 'Part 1B · Review New Nano Banana Art, Roaming NPCs & Latest Tweaks (Right Here — Zero Scrolling!)', 'Every single card shows the actual art, live zoomed map crop, or exact student view right next to its ✓ Keep / ⚠ Tweak / ✗ Cut buttons');
 
   const storyPic = (src, alt = '', w = 88) => src ? `<img src="${src}" width="${w}" alt="${esc(alt)}">` : '';
+  const nbImg = (src, cap, aspect = '16/9') => `<div style="background:#111;border:2px solid #111;border-radius:4px;overflow:hidden;cursor:zoom-in"><img src="${src}" data-zoom="${esc(cap)}" alt="${esc(cap)}" style="display:block;width:100%;aspect-ratio:${aspect};object-fit:cover;image-rendering:auto"></div>`;
+  const cropContinent = (vb, tagId) => {
+    if (!hasExp || !BL_EXP.renderContinentSVG) return '';
+    const raw = BL_EXP.renderContinentSVG({ wxId: 'rain', fogOn: false, showNames: true, showcase: true, layers: { place: true, boss: true, gate: true, event: true, roam: false, uw: false } });
+    const inner = raw.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
+      .replace(/id="ep(\d+)"/g, `id="${tagId}_ep$1"`).replace(/href="#ep(\d+)"/g, `href="#${tagId}_ep$1"`);
+    return `<svg viewBox="${vb}" style="display:block;width:100%;height:auto;background:#3b8ec2;border:2px solid #111;border-radius:4px" role="img" aria-label="Zoomed live map preview">${inner}</svg>`;
+  };
+  const vend0Svg = `<svg viewBox="0 0 280 175" style="display:block;width:100%;height:auto;background:linear-gradient(#bfe3f6 0 68%,#84cc16 68% 100%);border:2px solid #111;border-radius:4px" role="img" aria-label="V.E.N.D.-0 concept">
+    <line x1="104" y1="126" x2="90" y2="156" stroke="#44403c" stroke-width="5" stroke-linecap="round"/><line x1="90" y1="156" x2="82" y2="156" stroke="#18181b" stroke-width="5" stroke-linecap="round"/>
+    <line x1="122" y1="126" x2="116" y2="160" stroke="#44403c" stroke-width="5" stroke-linecap="round"/><line x1="116" y1="160" x2="108" y2="160" stroke="#18181b" stroke-width="5" stroke-linecap="round"/>
+    <line x1="158" y1="126" x2="164" y2="160" stroke="#44403c" stroke-width="5" stroke-linecap="round"/><line x1="164" y1="160" x2="172" y2="160" stroke="#18181b" stroke-width="5" stroke-linecap="round"/>
+    <line x1="176" y1="126" x2="190" y2="156" stroke="#44403c" stroke-width="5" stroke-linecap="round"/><line x1="190" y1="156" x2="198" y2="156" stroke="#18181b" stroke-width="5" stroke-linecap="round"/>
+    <rect x="96" y="18" width="88" height="112" rx="6" fill="#b45309" stroke="#18181b" stroke-width="3"/>
+    <rect x="104" y="26" width="52" height="62" rx="3" fill="#0f172a" stroke="#18181b" stroke-width="2"/>
+    <rect x="110" y="34" width="12" height="18" rx="3" fill="#38bdf8"/><rect x="126" y="34" width="12" height="18" rx="3" fill="#facc15"/><rect x="142" y="34" width="10" height="18" rx="3" fill="#4ade80"/>
+    <rect x="110" y="60" width="12" height="18" rx="3" fill="#f472b6"/><rect x="126" y="60" width="12" height="18" rx="3" fill="#a78bfa"/><rect x="142" y="60" width="10" height="18" rx="3" fill="#fb923c"/>
+    <rect x="160" y="28" width="18" height="22" rx="2" fill="#052e16" stroke="#18181b" stroke-width="2"/>
+    <text x="169" y="42" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="900" font-size="9" fill="#4ade80">-_-</text>
+    <rect x="106" y="98" width="50" height="20" rx="3" fill="#292524" stroke="#18181b" stroke-width="2"/>
+    <rect x="162" y="58" width="14" height="22" rx="2" fill="#fde68a" stroke="#18181b" stroke-width="1.5"/>
+    <text x="140" y="168" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="11" fill="#18181b">V.E.N.D.-0 · FIRST-LAB WALKING VENDING MACHINE</text>
+  </svg>`;
+  const dungeonStudentMock = `<div style="background:#111;color:#e5e5e5;border:2.5px solid #facc15;border-radius:4px;padding:8px 9px;font-family:Barlow,Arial,sans-serif">
+    ${BL.dungeonSVG ? BL.dungeonSVG('12,4', 1, { preview: false }) : ''}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+      <b style="font:900 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15">The Abandoned Mine · Floor 2: The Cart Tracks</b>
+      <span style="font-size:11px;color:#a1a1aa">3 right clears · 2 wrong resets</span>
+    </div>
+    <div style="display:flex;gap:4px;margin:4px 0"><span style="width:12px;height:12px;border-radius:50%;background:#22c55e;border:1.5px solid #22c55e;display:inline-block"></span><span style="width:12px;height:12px;border-radius:50%;background:#22c55e;border:1.5px solid #22c55e;display:inline-block"></span><span style="width:12px;height:12px;border-radius:50%;border:1.5px solid #facc15;display:inline-block"></span><span style="width:8px"></span><span style="width:12px;height:12px;border-radius:50%;background:#ef4444;border:1.5px solid #ef4444;display:inline-block"></span><span style="width:12px;height:12px;border-radius:50%;border:1.5px solid #ef4444;display:inline-block"></span></div>
+    <div style="font-size:12.5px;font-weight:700;color:#fff;margin:4px 0">Which type of bonding occurs when a metal transfers electrons to a non-metal?</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:11.5px">
+      <div style="padding:4px 6px;background:#14532d;border:1.5px solid #22c55e;color:#fff;font-weight:700">✓ Ionic bonding</div>
+      <div style="padding:4px 6px;background:#222;border:1.5px solid #555;color:#d4d4d8">Covalent bonding</div>
+    </div>
+  </div>`;
+
   const REVIEW_GROUPS = [
     {
-      id: 'GRP-MAPS', col: '#0284c7', title: 'A. Maps, World Art & Cartography Overhauls', sub: '6 items · check the live 60×38, Cakeland & Underworld maps above + 14 dungeon maps below',
+      id: 'GRP-NB', col: '#7c3aed', title: 'A. Nano Banana Art Overhaul Prototypes (Click Any Image to Zoom!)', sub: '3 live generated samples showing the exact style for Boss Empathy popups & the 14 Sticky Note Comics',
       items: [
-        { id: 'REV-MAP-ART', tag: 'Continent Art', title: '60×38 Map Art Overhaul (Ocean Bathymetry, Bridges, Mountains & Mendel Jetty)', desc: '2-depth ocean bathymetry, animated waves & dashed white foam coastlines, brass Compass Rose, auto-oriented N–S/E–W wooden bridges, unmistakably blocked towering mountains & Pogo cliffs, Lab City building variety, Skipper Mendel\'s Pea-Pod Sloop jetty & Loch Labby sea-serpent.', media: `<div class="stage day" style="min-height:76px">${storyPic(studioSrc('world', 'sea_sailboat'), 'Mendel Sloop', 58)}${storyPic(studioSrc('world', 'sea_serpent'), 'Loch Labby', 58)}${storyPic(studioSrc('world', 'lm_alchemtower'), 'Lab City Quarter', 58)}</div>`, links: [{ href: '#maps', lbl: '🗺️ Inspect 60×38 Map ↑' }] },
-        { id: 'REV-MAP-WF', tag: 'Animated Detail', title: 'Equilibrium Valley Animated Waterfall ("Rivendell" Removed)', desc: 'Removed every mention of "Rivendell" and redrew the Equilibrium Valley waterfall with a rocky cliff lip, moss tufts, animated tapering falling streaks, rising mist clouds, and expanding pool ripple rings.', links: [{ href: '#maps', lbl: '🌊 Jump to Equilibrium Valley ↑' }] },
-        { id: 'REV-MAP-DUN', tag: 'All 14 Dungeons', title: 'Visual Room-Graph SVG Maps for All 14 Dungeons', desc: 'Replaced text floor strips with bespoke themed room-graph SVG maps for all 7 Cakeland/Underworld dungeons (including 5-floor Mine → Lift) and all 7 Mainland Dungeons v2 (showing branching Safe vs Risky choice routes).', media: (BL.dungeonSVG ? `<div style="background:#18181b;padding:4px;border:1.5px solid #111">${BL.dungeonSVG('12,4', 2, { preview: true })}</div>` : ''), links: [{ href: '#gal-dungeons', lbl: '🚪 See All 14 Dungeon Maps ↓' }] },
-        { id: 'REV-MAP-SUB', tag: '60×38 Map', title: '60 Named Mainland Sub-Places + Live Hover & Step Display', desc: 'Added 4 named locales per mainland zone (60 total, e.g. Botanical Avenue, Cascade Mist-Bank, Four-Minutes-Early Meadow) rendered as faint italic map labels and shown live on hex hover & movement.', links: [{ href: '#gal-zones', lbl: '📍 Browse All 60 Sub-Places ↓' }] },
-        { id: 'REV-MAP-2LAB', tag: 'Chapter 11 Payoff', title: 'Permanent "THE SECOND LAB" Map Rename & Bronze Plaque', desc: 'Completing the 5 Chapter 11 dilemmas permanently updates Lab City\'s map label to gold "✦ THE SECOND LAB ✦" and adds an inspectable bronze plaque displaying your 5 engraved choices.', demos: [{ id: 'second_lab_plaque', lbl: '▶ Preview Bronze Plaque' }], links: [{ href: '#maps', lbl: '🏛️ Toggle on Top Map ↑' }] },
-        { id: 'REV-MAP-SYNC', tag: 'Cross-Layer Sync', title: 'Underworld Blast Doors ↔ Mainland Tunnels & Real Ch.2 Gate Check', desc: 'Unlocking UW1/UW2/UW3 on the mainland flips the matching Underworld Blast Doors (0,19 / 14,17 / 12,25) to green unlocked tunnels with 0-move step-through! G1W/G1E now genuinely check Chapter 2 completion on live (with admin preview bypass).', media: `<div class="stage" style="min-height:74px">${storyPic(ic('blastdoor'), 'Blast Door', 54)}${storyPic(studioSrc('world', 'gate_bridge_post'), 'Broken Bridge', 58)}${storyPic(studioSrc('world', 'gate_ancient_arch'), 'Ancient Gate', 58)}</div>` }
+        { id: 'NB-EMPATHY-SUPERBUG', tag: 'Nano Banana · Popup Art', title: 'Boss Empathy Art Style: The Superbug Calms Down', desc: 'Storybook-RPG widescreen banner replacing pixel-only headers inside Boss Empathy, Underworld Intro & Chapter popups. Click the painting to inspect full-size, or test it live inside an actual game popup below.', media: nbImg('/img/breadventure/nb-empathy-superbug.jpg', 'Nano Banana Boss Empathy Popup Art — The Superbug Calms Down', '16/9'), demos: [{ id: 'nb_empathy_superbug', lbl: '▶ Preview as Live In-Game Popup' }] },
+        { id: 'NB-COMIC-01', tag: 'Nano Banana · Comic #1', title: 'Sticky Note Comic #1: The 3 cm Standard Metre Incident', desc: 'Full 3-panel ink-and-watercolour graphic-novel strip for Sticky Note #1 ("3 CM OFF! TIDY!" → "OUCH!" → "4 MINS EARLY AGAIN!"). Click to zoom or test inside the actual Sticky Note discovery popup.', media: nbImg('/img/breadventure/nb-comic-01-metre.jpg', 'Nano Banana Sticky Note Comic #1 — The 3 cm Standard Metre Incident', '16/9'), demos: [{ id: 'nb_comic_01', lbl: '▶ Preview as In-Game Note Popup' }] },
+        { id: 'NB-COMIC-07', tag: 'Nano Banana · Comic #7', title: 'Sticky Note Comic #7: The Year 0 Great Schism', desc: 'Full 3-panel strip showing the glowing Pre-Spec Trio conduits, Inspector Rote slamming the red LOCKDOWN lever as Archimedes Cake shouts "NO — STOP!", and the Great Spillage scattering luminous sticky notes across Lab City.', media: nbImg('/img/breadventure/nb-comic-07-schism.jpg', 'Nano Banana Sticky Note Comic #7 — The Year 0 Great Schism', '16/9'), demos: [{ id: 'nb_comic_07', lbl: '▶ Preview as In-Game Note Popup' }] }
       ]
     },
     {
-      id: 'GRP-UW', col: '#6d28d9', title: 'B. Expanded Underworld Rebuild (Rows 17–33)', sub: '5 items · scroll up to inspect the full dark Underworld map',
+      id: 'GRP-ROAM', col: '#0284c7', title: 'B. Rotating Roaming Cakeland NPCs — Dodgy Dave & New Challenger Ideas', sub: '6 daily-rotating wandering NPCs (zero DB writes, deterministic per day, drop brews & coins) — vote on which ones to build!',
       items: [
-        { id: 'REV-UW-LAYOUT', tag: 'Map Expansion', title: '17-Row Underworld Rebuild (12 Areas, Mine-Cart Rails & Lanterns)', desc: 'Expanded the Underworld down to row 33 with Dripstone Hollow, Sunless Shore, Old Pipeworks, Magma Vents, Geode Hollows, Root Tangle, Thermal Springs, and the Deep Road loop — plus mine-cart rails, amber junction lanterns, and animated lava/lake/vents.', links: [{ href: '#mapUnder', lbl: '🕳️ View Full Underworld Map ↑' }] },
-        { id: 'REV-UW-KRAKEN', tag: 'New Mythic Boss', title: 'The Crude Kraken Boss (4,22) + Oilskin of Fractions Drop', desc: 'New 1,300 HP Chemistry Underworld boss (C4b fractional distillation) with custom 28×28 idle/hurt/calmed sprites and a Mythic wearable top drop: Oilskin of Fractions (+3 MAG, +1 HP, +12% boss dmg, 5% armour).', media: `<div class="stage" style="min-height:86px">${storyPic(ic('kraken'), 'Crude Kraken', 64)}${storyPic(ic('kraken_down'), 'Kraken calmed', 60)}<img class="px" src="${PIXEL.item('krakenoil')}" width="46" alt="Oilskin"><img class="px" src="${PIXEL.figure({ top:'krakenoil' }, PIXEL.DEFAULT)}" width="48" alt="Worn Oilskin"></div>` },
-        { id: 'REV-UW-CAMP', tag: 'Safe Camp', title: 'Thermal Springs Safe Camp (Miner\'s Rest, Mole-Folk Stall & Bubbling Spring)', desc: 'Safe subterranean hub on rows 26–29 where students can rest for free HP, buy Tuck Shop brews underground, or dip into the Bubbling Spring for daily coins & clues — all with illustrated popups.', media: `<div class="stage" style="min-height:76px">${storyPic(ic('camp'), 'Miner\'s Rest', 56)}${storyPic(ic('shop'), 'Mole-Folk Stall', 56)}${storyPic(ic('puddle'), 'Bubbling Spring', 56)}</div>`, demos: [{ id: 'thermal_springs', lbl: '▶ Preview Springs Popup' }] },
-        { id: 'REV-UW-DENS', tag: 'Monsters & Sights', title: '6 New Underworld Cavern Dens & 5 Illustrated Landmarks', desc: 'Populated the deep caverns with 6 solo dens plus 5 inspectable story landmarks: The Great Fossil, The Crystal Arch, The Giant Geode, The Root Tangle, and the cracked First-Lab Vent Pipe (13,23).', media: `<div class="stage" style="min-height:74px">${storyPic(ic('fossilskel'), 'Great Fossil', 54)}${storyPic(ic('crystalarch'), 'Crystal Arch', 54)}${storyPic(ic('geode'), 'Giant Geode', 54)}${storyPic(ic('ventpipe'), 'Vent Pipe', 54)}</div>` },
-        { id: 'REV-UW-SEALED', tag: 'Future Hooks', title: '3 Sealed Future Cavern Zones & 5 Blast Doors', desc: 'Added The Deep Vault, The Drowned Archive, and The Collapsed Tunnels — visibly named through the Underworld darkness with purple padlocks behind 5 blast doors/rockfalls (unreachable and excluded from chest spawns until opened).', media: `<div class="stage" style="min-height:74px">${storyPic(ic('blastdoor'), 'Blast Door', 58)}${storyPic(ic('lock'), 'Sealed Padlock', 42)}</div>` }
+        { id: 'ROAM-DAVE', tag: 'Nano Banana · Approved Idea #6', title: 'Dodgy Dave\'s "Miracle" Tonics (Myth-Busting Pedlar)', desc: 'Cheeky trench-coat pedlar wandering Cakeland hawking bogus potions ("100% Chemical-Free Water!", "Perpetual Juice!"). Expose his bunk science to win real Tuck Shop brews! (Note: tiny flask label has a funny typo "COEMICM" we can clean up on final polish — or leave as Dave\'s dodgy spelling!)', media: nbImg('/img/breadventure/nb-dodgy-dave.jpg', 'Nano Banana Portrait — Dodgy Dave\'s Miracle Tonics', '1/1'), demos: [{ id: 'roam_dodgy_dave', lbl: '▶ Try Live Dodgy Dave Encounter' }] },
+        { id: 'ROAM-VEND0', tag: 'New Idea · Hitchhiker Tone', title: 'V.E.N.D.-0 — Walking Antique First-Lab Vending Machine', desc: 'A rattling, deeply unimpressed brass snack machine on 4 clockwork legs (cousin of M.A.R.V.-42) that wanders Cakeland dispensing free brews ONLY if you pass its passive-aggressive science CAPTCHA. (Will paint with Nano Banana once approved!)', media: vend0Svg, demos: [{ id: 'roam_vend0', lbl: '▶ Try Live V.E.N.D.-0 CAPTCHA' }] },
+        { id: 'ROAM-TESS', tag: 'New Idea · Chemistry', title: 'Titration Tess — Drop-by-Drop pH 7 Neutralisation', desc: 'A frantic alchemist balancing a wobbling burette across Cakeland. Every right Chemistry answer nudges the glowing Universal Indicator bar toward neutral pH 7 green before it overshoots red or purple!', media: `<div style="background:#18181b;border:2px solid #111;border-radius:4px;padding:10px;color:#fff"><div style="display:flex;align-items:center;gap:10px;margin-bottom:7px">${storyPic(ic('hydra'), 'Burette', 44)}<div><b style="color:#fde047">Titration Tess · Burette Duel</b><div style="font-size:11.5px;color:#d4d4d8">Land the indicator drop right on pH 7 green!</div></div></div><div style="height:16px;border:2px solid #fff;border-radius:3px;background:linear-gradient(90deg,#ef4444 0%,#f97316 22%,#22c55e 50%,#3b82f6 78%,#7c3aed 100%);position:relative"><div style="position:absolute;left:50%;top:-4px;width:6px;height:20px;background:#fff;border:1.5px solid #111;transform:translateX(-50%)"></div></div><div style="display:flex;justify-content:space-between;font:800 10px ui-monospace,monospace;margin-top:3px;color:#a1a1aa"><span>pH 1 ACID</span><span style="color:#4ade80">★ pH 7 NEUTRAL</span><span>pH 14 ALKALI</span></div></div>`, demos: [{ id: 'roam_tess', lbl: '▶ Try Live Titration Duel' }] },
+        { id: 'ROAM-SID', tag: 'New Idea · Physics', title: 'Static Sid — Shuffling Wool-Socks Scientist', desc: 'A wild-haired physicist shuffling across Cakeland meadows in fluffy wool socks rubbing balloons, building up a huge electrostatic charge. Answer Electricity & Circuits questions to safely earth him before he zaps your hat off!', media: `<div style="background:#1e1b4b;border:2px solid #111;border-radius:4px;padding:10px;color:#fff"><div style="display:flex;align-items:center;gap:10px;margin-bottom:7px">${storyPic(ic('golem'), 'Static Sid', 44)}<div><b style="color:#7dd3fc">Static Sid · Grounding Challenge</b><div style="font-size:11.5px;color:#cbd5e1">Discharge 100 kV of static before the spark jumps!</div></div></div><div style="height:14px;background:#0f172a;border:2px solid #38bdf8;border-radius:3px;overflow:hidden"><div style="width:68%;height:100%;background:linear-gradient(90deg,#38bdf8,#facc15)"></div></div><div style="font:800 10.5px ui-monospace,monospace;color:#fde047;margin-top:4px">⚡ STATIC CHARGE: 68 kV · ANSWER RIGHT TO EARTH!</div></div>` },
+        { id: 'ROAM-MO', tag: 'New Idea · Physics', title: 'Momentum Mo — Runaway Wheeled Lab-Stool', desc: 'A rogue student hurtling around Cakeland on a runaway wheeled lab-stool yelling about zero net friction! Solve quick Forces & Stopping Distance questions to help Mo brake before hitting a hedge.', media: `<div style="background:#292524;border:2px solid #111;border-radius:4px;padding:10px;color:#fff"><div style="display:flex;align-items:center;gap:10px;margin-bottom:7px">${storyPic(ic('flexer'), 'Momentum Mo', 44)}<div><b style="color:#fb923c">Momentum Mo · Braking Point!</b><div style="font-size:11.5px;color:#d6d3d1">Thinking distance + Braking distance = Stopping distance!</div></div></div><div style="display:flex;height:14px;border:2px solid #fff;border-radius:3px;overflow:hidden"><div style="width:35%;background:#facc15"></div><div style="width:45%;background:#ef4444"></div><div style="width:20%;background:#16a34a"></div></div><div style="display:flex;justify-content:space-between;font:800 10px ui-monospace,monospace;margin-top:3px;color:#d6d3d1"><span style="color:#fde047">THINKING</span><span style="color:#fca5a5">BRAKING</span><span style="color:#86efac">HEDGE!</span></div></div>` },
+        { id: 'ROAM-SAFETY', tag: 'New Idea · Lab Skills', title: 'Sergeant Safety — Surprise Meadow Lab Inspection', desc: 'A clipboard-wielding safety fanatic who pops up mid-field to inspect your imaginary Bunsen burner, goggles, and hazard symbols. Pass his 3-question surprise practical safety check for a certified Tuck Shop brew!', media: `<div style="background:#fef9c3;border:2px solid #111;border-radius:4px;padding:10px;color:#111"><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">${storyPic(studioSrc('boss', 'new_gogglesmob'), 'Safety Inspector', 46)}<div><b style="color:#92400e">Sergeant Safety · Spot Check!</b><div style="font-size:11.5px;color:#57534e">“HAIR TIED BACK? SAFETY FLAME ON? HAZARD SYMBOL NAMED?”</div></div></div><div style="display:flex;gap:5px;flex-wrap:wrap;font:800 10.5px Barlow,Arial"><span style="padding:2px 6px;background:#dcfce7;border:1.5px solid #16a34a;color:#14532d">✓ GOGGLES ON EYES</span><span style="padding:2px 6px;background:#fee2e2;border:1.5px solid #dc2626;color:#991b1b">! CORROSIVE SYMBOL?</span></div></div>` }
       ]
     },
     {
-      id: 'GRP-LIVE', col: '#16a34a', title: 'C. Live Chapters 1–2 Gameplay, Admin & Companion Pages', sub: '7 items · ready for students once Firebase rules & main merge are done',
+      id: 'GRP-TWEAKS', col: '#16a34a', title: 'C. Your Just-Built Tweaks & Direct Student Previews (Zero Jumping!)', sub: '3 live updates built straight from your review — inspect the actual map crops & student modal right here',
       items: [
-        { id: 'REV-LIVE-PERS', tag: 'Personal Phasing', title: 'Personal Chapters & Fallen Bosses (No Veteran Helper)', desc: 'Each student sees their own chapter, gates, and fallen bosses. Kill credit goes strictly to students standing on the square when the boss falls; non-finishers roll back cleanly to Chapter 1 on first live night. Veteran helper removed per your preference.', media: `<div class="stage day" style="min-height:74px">${storyPic(ic('spore_down'), 'Spore Lord calmed', 58)}${storyPic(ic('golem_down'), 'Granitus calmed', 58)}${storyPic(ic('hydra_down'), 'Hydra calmed', 58)}</div>` },
-        { id: 'REV-LIVE-ADMIN', tag: 'Teacher Tools', title: 'Map Admin Test Tools (🧙 Button, Wizard Look, Unlimited Moves)', desc: 'Teacher accounts get unlimited moves, toggleable Wizard Look (keeping real equipped gear stats & weekly legends!), level override, Ch.1–3 switcher, private boss copies that never touch student bosses, and Underworld peek/fog toggle.', media: `<div class="stage day" style="min-height:84px"><img class="px" src="${PIXEL.figure({ head:'wizhat', top:'wizrobe', rhand:'wizstaff' }, PIXEL.DEFAULT)}" width="62" alt="Wizard Look"></div>` },
-        { id: 'REV-LIVE-CONSOLE', tag: 'Admin Console', title: 'Admin Console Per-Student Progress Editor (/admin/)', desc: 'Upgraded admin-map.js with per-student chapter badges, checkboxes to award/revoke individual boss kills, an Underworld unlock toggle, and a boss HP min=1 clamp so editing live shared HP never accidentally kills a boss.', links: [{ href: '/admin/', lbl: '🛠️ Open Admin Console →' }] },
-        { id: 'REV-LIVE-FLEX', tag: 'Roaming NPC', title: 'Flex Lactic — Roaming Cakeland Arm-Wrestler', desc: 'Wanders Cakeland surface every 90 minutes (same square for everyone, zero DB writes). Step on his square for a once-a-day tug-of-war across all 3 sciences (with diagram Qs!), scaling to your level and awarding coins, brews & rare loot.', media: `<div class="stage day" style="min-height:76px">${storyPic(ic('flexer'), 'Flex Lactic', 62)}${storyPic(ic('flexer_tired'), 'Flex Lactic tired', 62)}</div>`, demos: [{ id: 'flex', lbl: '▶ Preview Flex Popup' }] },
-        { id: 'REV-LIVE-CONDUIT', tag: 'Ch.2 → Ch.3 Lead', title: 'Tracked Brass Conduit & Goggle Quest + Reactive Gates + Dungeon Skulls', desc: 'Finding Cake\'s missing goggle & brass conduit at Vent Pipe (13,23) is now tracked in the Ch.2/Ch.3 questbar, triggers reactive Broken Bridge (Vance spots it!) & Ancient Gate resonance popups, and every dungeon shows a skull-and-crossbones badge.', media: `<div class="stage" style="min-height:74px">${storyPic(ic('ventpipe'), 'Vent Pipe', 54)}${storyPic(ic('dskull'), 'Dungeon Skull', 42)}${storyPic(ic('bridge'), 'Broken Bridge', 54)}</div>`, demos: [{ id: 'seal', lbl: '▶ Vent Pipe Clue' }, { id: 'vance', lbl: '▶ Bridge Cameo' }] },
-        { id: 'REV-LIVE-EMP', tag: 'Popups & Journal', title: 'Auto-Popping Boss Empathy, Morning Dispatch, Underworld Intro & Field Journal', desc: 'Closing the Morning Dispatch after calming a boss automatically pops its illustrated Boss Empathy Resolution. Includes illustrated Morning Dispatch banner, Underworld Lift welcome popup, and a 📖 Field Journal to replay chapters, clues & calmed truths.', demos: [{ id: 'empathy', lbl: '▶ Empathy Popup' }, { id: 'morning_dispatch', lbl: '▶ Dispatch & Journal' }, { id: 'under_welcome', lbl: '▶ Underworld Intro' }] },
-        { id: 'REV-LIVE-PAGES', tag: 'Companion Pages', title: 'Home, Wardrobe, Stats, Missions & Landing Polish', desc: 'Home page cloud sync + Chapter 3 Underworld scene; Wardrobe cloud-sync fix + live stat delta badges (+2 STR / −1 HP) + Wizard notice; Stats chapter/landmark breakdown; updated How-to-Play guide; Empathy mission & landing copy + death-puff & /10 display.', links: [{ href: '/breadventure/adventurer-home.html', lbl: '🏠 Home' }, { href: '/breadventure/adventurer-wardrobe.html', lbl: '👕 Wardrobe' }, { href: '/breadventure/adventurer-stats.html', lbl: '📊 Stats' }] }
-      ]
-    },
-    {
-      id: 'GRP-STORY', col: '#7c3aed', title: 'D. Narrative Canon, 14 Comics & Story Popups', sub: '7 items · click yellow buttons to test the real popups (and vote on each individual comic in #note-comics!)',
-      items: [
-        { id: 'REV-LORE-CANON', tag: 'Story Bible', title: 'Locked Lore Canon & Chapters 1–11 Structure (Acts Removed)', desc: 'Integrated the complete locked lore: Pre-Spec Trio Homeostatic Loop (Magmaw/Crumbmaw/Sporomaw), Blade-Runner Misconception Empathy, 3 cm Standard Metre gag (4 min early Clockfields), Guild Slang ("Noble Gases", "Dead Wood", "zero net momentum"), Year 0 Schism (Inspector Rote PTSD), and pure Chapters 1–11 progression.', links: [{ href: '#plot', lbl: '📜 Read Full Story Bible ↓' }] },
-        { id: 'REV-LORE-COMICS', tag: '14 Mini-Comics', title: 'All 14 Junior-Tech 48-Hour Sticky Note Comics + In-Game Auto-Popups', desc: 'Sketched all 14 3-panel flashback comics with tightened zero-clipping captions & speech bubbles. Discovering any note in-game (biome, dungeon, or Book-Drop) immediately pops its note + 3-panel comic — and every single comic below has its own Keep/Tweak/Cut bar!', demos: [{ id: 'note7', lbl: '▶ Launch Note #7 Comic' }], links: [{ href: '#note-comics', lbl: '🎞️ Vote on All 14 Comics ↓' }] },
-        { id: 'REV-STORY-CAKELAB', tag: 'Ch.2 Clue Scene', title: 'Professor Cake\'s Evasive Cakelab Dialogue (7,4)', desc: 'After freeing Cake in Chapter 2, clicking the Cakelab opens a 2-state illustrated dialogue: first suspiciously evasive (missing left goggle, smells of volcanic sulphur), then breaking down once you bring back his goggle from Vent Pipe (13,23).', media: `<div class="stage day" style="min-height:74px">${storyPic(ic('prof'), 'Professor Cake', 60)}${storyPic(ic('home'), 'Cakelab', 58)}</div>`, demos: [{ id: 'cake_cakelab', lbl: '▶ Preview Cakelab Dialogue' }] },
-        { id: 'REV-STORY-VANCE', tag: 'Rival Arc', title: 'Prefect Vance Mid-Mainland Ambush & Redemption (35,15)', desc: 'On the Clockfields crossroads, a hybrid off-syllabus Thermal-Osmotic Chimera jams Vance\'s Red-Ink Stylus! Save them with 2 first-principles Bio+Phys questions to turn Vance into a reluctant ally (+65c, +30 Rep) and earn their Stamped Pass for Lab City\'s North Gate.', media: `<div class="stage" style="min-height:74px">${storyPic(studioSrc('npc', 'lord_rote'), 'Prefect Vance', 58)}${storyPic(studioSrc('boss', 'denatured_protein'), 'Chimera', 58)}</div>`, demos: [{ id: 'vance_ambush', lbl: '▶ Launch Live Ambush' }] },
-        { id: 'REV-STORY-GATES', tag: 'Saffron-Style Hub', title: 'Lab City\'s 4 Playable Bureaucratic Gates (Cloud-Synced)', desc: 'West (22,18 invasive-weed Bio check), North (27,12 Form 42-B / Vance Pass bypass), East (35,17 3 cm too narrow for guard\'s clipboard Phys check), South (33,19 pH 6 vs pH 7 Chem check). Stepping on a closed gate triggers its check for 0 moves; map badges flip ! → ✓.', media: `<div class="stage" style="min-height:72px">${storyPic(studioSrc('world', 'gate_bramble'), 'West Gate', 52)}${storyPic(studioSrc('world', 'gate_turnstile'), 'North Gate', 52)}${storyPic(studioSrc('world', 'gate_switchback'), 'East Gate', 52)}${storyPic(studioSrc('world', 'gate_mist'), 'South Gate', 52)}</div>`, demos: [{ id: 'city_gate_west', lbl: '▶ West Gate' }, { id: 'city_gate_east', lbl: '▶ East (3 cm) Gate' }] },
-        { id: 'REV-STORY-CAKE', tag: 'Emotional Beat', title: 'Professor Cake\'s Lab City Square Confrontation (28,17 & Hub)', desc: 'Hold up Cake\'s sulphur-stained left goggle beside Lab City Fountain — he drops the act like an exhausted teacher who didn\'t want to burden his students, shifting you to equal partners (+40c & +20 Rep).', media: `<div class="stage day" style="min-height:74px">${storyPic(ic('prof'), 'Professor Cake', 60)}</div>`, demos: [{ id: 'cake', lbl: '▶ Launch Confrontation' }] },
-        { id: 'REV-STORY-EQ', tag: 'Equilibrium Valley', title: 'Control Variables Sanctuary, Unbroken Beaker Venn SVG & Unified Textbook', desc: 'Equilibrium Valley (22,12) now opens Brother Constant\'s sanctuary with a bespoke 4-Guild Venn-diagram Unbroken Beaker SVG, interactive Control Variables dialogue, inspectable Unified Textbook (missing final chapter), and daily +2 Bonus Moves.', demos: [{ id: 'eq_sanctuary', lbl: '▶ Launch Live Sanctuary' }] }
-      ]
-    },
-    {
-      id: 'GRP-EXP', col: '#d97706', title: 'E. Mainland Quests, Creatures, 17 Wearables & Finale', sub: '4 items · all 69 continent POIs & 17 wearables wired end-to-end',
-      items: [
-        { id: 'REV-EXP-GEAR', tag: '17 Live Items', title: 'All 17 Approved Expansion Wearables in Wardrobe + Pixel Art + Drops', desc: 'Every approved expansion item (CRISPR Gene-Scissors, Chloroplast Solar Cloak, Universal Indicator Poncho, Brick of Unreasonable Density, Flame-Test Goggles, etc.) is now live in adventurer-items.js with bespoke pixel art and 1-to-1 drops on all 10 Zone Bosses + 7 Dungeons v2 (excluded from Ch.1–2 Cakeland loot).', media: `<div class="stage day" style="min-height:74px"><img class="px" src="${PIXEL.item('crispr')}" width="44" alt=""><img class="px" src="${PIXEL.item('uiponcho')}" width="44" alt=""><img class="px" src="${PIXEL.item('densitybrick')}" width="44" alt=""><img class="px" src="${PIXEL.item('flamegoggles')}" width="44" alt=""></div>`, links: [{ href: '#gal-items', lbl: '👕 View All 17 in Gallery ↓' }] },
-        { id: 'REV-EXP-GOG', tag: 'Round 9 Quest', title: 'Quest [SQ-N16]: The Goggles Union Walkout (24,20 & Hub)', desc: '40 pairs of Lab City safety goggles form a picket line chanting "EYES NOT FOREHEADS!" Negotiate with 1 Chem safety + 1 Phys Hooke\'s Law question to win +55c, +25 Chem Rep & Flame-Test Goggles.', media: `<div class="stage" style="min-height:74px">${storyPic(studioSrc('boss', 'new_gogglesmob'), 'Goggles Union', 64)}</div>`, demos: [{ id: 'goggles_walkout', lbl: '▶ Launch Live Quest' }] },
-        { id: 'REV-EXP-MOBS', tag: '69 Total POIs', title: '12 Newly Playable Wild Creatures + 5 Interactive Guildhalls & Hark', desc: 'All 12 art-only creatures (Lily Pad Thing, Denatured Protein, Amoeba, Raisin, Catalyst Gremlin, Chameleon, Bunsen, Sloth, Shadow, Aether Ghost, Echo Bat, Sir Friction) are now clickable encounters on the 60×38 map, and Compost/Syllabus/Newtonians Halls, Cakelab & Hark (daily Waves challenge!) all have rich dialogues.', media: `<div class="stage" style="min-height:74px">${storyPic(studioSrc('boss', 'lilypad_thing'), 'Lily Pad', 52)}${storyPic(studioSrc('boss', 'new_chameleon'), 'Chameleon', 52)}${storyPic(studioSrc('boss', 'new_echobat'), 'Echo Bat', 52)}${storyPic(studioSrc('npc', 'hark_toad'), 'Hark', 52)}</div>`, demos: [{ id: 'hark_echo', lbl: '▶ Launch Hark Challenge' }], links: [{ href: '#gal-monsters', lbl: '👾 View All Creatures ↓' }] },
-        { id: 'REV-EXP-FINALE', tag: 'World Boss Event', title: 'Crumbmaw Awakened — 3-Phase Pre-Spec Trio Convergence Finale', desc: 'Playable Chapter 11 climax: Phase 1 Magmaw (2 Phys Qs) → Phase 2 Sporomaw (2 Bio Qs) → Phase 3 Crumbmaw (2 Chem Qs) re-linking the homeostatic loop rather than slaying Crumbmaw (+250c, +50 Rep all 4 Guilds, Founder of The Second Lab!).', media: `<div class="stage" style="min-height:74px">${storyPic(ic('magmaw'), 'Magmaw', 56)}${storyPic(studioSrc('boss', 'crumbmaw_combined'), 'Crumbmaw', 64)}${storyPic(studioSrc('boss', 'boss_mito'), 'Sporomaw', 56)}</div>`, demos: [{ id: 'crumbmaw_finale', lbl: '▶ Launch Live 3-Phase Finale' }] }
-      ]
-    },
-    {
-      id: 'GRP-FIX', col: '#dc2626', title: 'F. Bug Sweeps, Course Filtering & Pre-Main Release Safety', sub: '3 items · verified across 13 automated suites & clean worktree audit',
-      items: [
-        { id: 'REV-FIX-CORE', tag: 'Gameplay Fixes', title: 'Live Map & UI Bug Sweep (Break Camp, Fog Sight, Rally, Keyboard)', desc: 'Fixed Break Camp 0-move trap (restores bonus moves properly), Wizard Look gear stats & weekly legends, dynamic fog sight when swapping Crow/Lantern, Underworld rally filtering, Escape/keyboard modal layering, vertical map scroll & centering.' },
-        { id: 'REV-FIX-SYNC', tag: 'Sync & Diagrams', title: 'Chapters 3–11 Diagrams (DQ.fig), SA/DA Filtering & Continent Popups', desc: 'Wired DQ.fig diagram rendering + CBSCourse Single/Double Award filtering across ALL Chapters 3–11 questions (bosses, dens, dungeons, chains, noticeboard, gates, finale), and upgraded all 60×38 map clicks from plain bottom text to illustrated popups.' },
-        { id: 'REV-FIX-FB', tag: 'Release Checklist', title: 'Firebase Rules & Staging-Only Guards (firebase/RELEASE_TO_MAIN_NOTES.md)', desc: 'Hardened RTDB beat/chapter/admin rules and Firestore coin/XP/nickname rules ready to publish right after merging staging → main. Staging never runs live midnight resolution; CONTINENT_LIVE stays false on live so students only see Chapters 1–2 until you flip it.' }
+        { id: 'REV-LABCITY-WALL', tag: 'Just Built · #4', title: 'Lab City Big Impassable Stone Wall + 4 Gates Cut Into It!', desc: 'Surrounded all 79 hexes of Lab City with towering crenellated stone battlements (BFS-verified 0 bypass hexes — even Space Hopper & Pogo Stick cannot jump the wall!). Only the 4 Bureaucratic Gates (West 22,18 · North 27,12 · East 34,17 · South 33,20) pierce the wall.', media: cropContinent('695 340 615 370', 'lcwall'), demos: [{ id: 'city_gate_west', lbl: '▶ Test West Gate' }, { id: 'city_gate_east', lbl: '▶ Test East (3 cm) Gate' }] },
+        { id: 'REV-MAP-DUN', tag: 'Student View · Fixed', title: 'What Students Literally See in Dungeons (Live Room-Graph Modal)', desc: 'When a student enters any dungeon (e.g. The Abandoned Mine), this dark quiz modal opens with the live SVG room-graph right at the top — cleared floors glow green (✓), their current floor glows gold (★), and live GCSE questions appear underneath. Click below to try the real student modal!', media: dungeonStudentMock, demos: [{ id: 'dungeon_student_view', lbl: '▶ Launch Interactive Student Dungeon Modal' }] },
+        { id: 'REV-EQ-CUT', tag: 'Cut Cleanly · #3', title: 'Equilibrium Valley Simplified (Sanctuary & Venn SVG Cut)', desc: 'Removed the Control Variables Sanctuary, Brother Constant dialogue, Unbroken Beaker Venn SVG, and Unified Textbook popup completely. Equilibrium Valley is now cleanly just the animated waterfall + daily +2 Bonus Moves spring.', media: cropContinent('660 305 270 175', 'eqwf'), demos: [{ id: 'eq_clean_spring', lbl: '▶ Preview Clean Spring Popup' }] }
       ]
     }
   ];
 
-  sec('review-updates', 'Review All Recent Updates & Fixes', '32 items across 6 groups + 14 individual comic cards — test live popups, mark ✓ Keep / ⚠ Tweak / ✗ Cut & copy feedback', `
+  sec('review-updates', 'Review New Art, Roaming NPCs & Latest Tweaks', '12 focused inline cards — everything shown right above its Keep / Tweak / Cut buttons (zero jumping, bug-fix cards removed)', `
     <div class="rv-banner">
       <div>
-        <b>Interactive Teacher Review Deck · Everything Recently Built, Updated &amp; Fixed</b>
-        <div class="small" style="color:#d4d4d8;margin-top:3px">Click any <b>▶ Preview / Launch</b> button to try the real popup or encounter live on this page, mark <b>✓ Keep</b>, <b>⚠ Tweak</b>, or <b>✗ Cut</b>, type notes in any box, then click <b>📋 Copy Full Review Feedback</b> on the sticky bottom bar.</div>
+        <b>Interactive Visual Review Deck · Literally Shown Right Here</b>
+        <div class="small" style="color:#d4d4d8;margin-top:3px">Click any image to zoom full-screen, click any yellow <b>▶ Preview / Try Live</b> button to test the real in-game popup right here, vote <b>✓ Keep / ⚠ Tweak / ✗ Cut</b>, then click <b>📋 Copy Full Review Feedback</b> on the bottom bar.</div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button type="button" class="btn gold sm" id="rvApproveAllBtn">✓ Mark Unmarked as Keep</button>
-        <a class="btn alt sm" href="#popup-sketches">💬 All 18 Live Popup Demos ↓</a>
       </div>
     </div>
     <div id="rvRoot">
@@ -649,16 +650,15 @@ function build() {
             <h3>${esc(g.title)}</h3>
             <span class="small muted">${esc(g.sub)}</span>
           </div>
-          <div class="grid" style="--w:330px">
+          <div class="grid" style="--w:355px">
             ${g.items.map(it => `
               <div class="rv-card" data-rvid="${esc(it.id)}" data-rvtitle="${esc(it.title)}">
                 <div class="rv-meta"><span class="tag" style="color:${g.col}">${esc(it.tag)}</span><span class="small muted">${esc(it.id)}</span></div>
                 ${it.media || ''}
                 <h4>${esc(it.title)}</h4>
                 <p class="small">${esc(it.desc)}</p>
-                ${(it.demos || it.links) ? `<div class="rv-actions">
-                  ${(it.demos || []).map(d => `<button type="button" class="btn gold" data-pop-demo="${esc(d.id)}">${esc(d.lbl)}</button>`).join('')}
-                  ${(it.links || []).map(l => `<a class="btn alt" href="${esc(l.href)}">${esc(l.lbl)}</a>`).join('')}
+                ${it.demos ? `<div class="rv-actions">
+                  ${it.demos.map(d => `<button type="button" class="btn gold" data-pop-demo="${esc(d.id)}">${esc(d.lbl)}</button>`).join('')}
                 </div>` : ''}
                 <div class="pvote">
                   <div class="pvote-row">
@@ -725,7 +725,7 @@ function build() {
         <p><b>The Great Schism (Year 0):</b> An ideological rupture between <b>Archimedes Cake</b> (curiosity &amp; coexistence) and <b>Inspector Rote</b> (control &amp; safety — driven by deep PTSD after losing his own apprentice in a runaway exothermic explosion). Terrified of another blowout, Rote slammed <b>Emergency Exam-Conditions Lockdown</b> mid-cycle, rupturing the Containment Vessel and unleashing <b>The Great Spillage</b>.</p>
         <ul style="margin:6px 0 8px 20px;font-size:14.5px">
           <li><b>48-Hour Panic Log &amp; M.A.R.V.-42:</b> A panicked junior lab technician scribbled all <b>14 Sticky Notes</b> during the final 48 hours before the Schism, while <b>M.A.R.V.-42</b> (Master Automated Research Validator) was sealed in the dark for 1,000 years with a dripping pipe and a humming sourdough starter.</li>
-          <li><b>Equilibrium Valley:</b> Year 0 peacekeepers became a monastic order of <b>Control Variables</b> guarding <b>The Unbroken Beaker</b> (a Venn-diagram monument of all 4 Guild crests) and the only intact copy of the <b>Unified Textbook</b> (missing its final chapter, torn out by Rote).</li>
+          <li><b>Equilibrium Valley:</b> A peaceful waterfall valley along the Glacial River with glowing footbridges, an ancient First-Lab waterwheel, and a refreshing daily +2 Bonus Moves spring.</li>
           <li><b>Dark Ages &amp; Lab City:</b> Centuries later, scavengers built Lab City atop the buried lab from half-burned manuals — Compost found only Biology pages, Periodic only Chemistry, Newtonians only Physics, forgetting they were chapters of the same book.</li>
           <li><b>Year 800 Abandoned Mine &amp; Cake Bloodline:</b> Rogue Newtonian &amp; Periodic miners punched into Cakeland's Underworld, saw Magmaw, panicked, and boarded it up overnight. Meanwhile, for 1,000 years the <b>Cake family</b> posed as eccentric island bakers, secretly hauling Revision Sponges up Cold Store Hills on solstices alone. Professor Cake and current Lord Rote were once friends in Lab City until Rote dismissed Cake's warnings as <i>"off-syllabus fearmongering."</i></li>
         </ul>
@@ -911,15 +911,15 @@ function build() {
       </div>
 
       <div class="pop-sketch">
-        <div class="pop-sketch-hd"><b>10. Equilibrium Valley Sanctuary</b><span>UNBROKEN BEAKER</span></div>
+        <div class="pop-sketch-hd"><b>10. Equilibrium Valley Waterfall Spring</b><span>TRANQUIL SPRING (22,12)</span></div>
         <div class="pop-mock">
-          <div class="mk-ch">Order of Control Variables · (22,12)</div>
-          <div class="mk-t">Unbroken Beaker &amp; Unified Textbook</div>
-          <div class="mk-stage empathy">${storyPic(studioSrc('npc', 'bio_moss'), 'Brother Constant', 58)}${storyPic(miniSrc('sc_fountain'), 'Spring', 56)}</div>
-          <div class="mk-pill" style="background:#dcfce7;color:#14532d">✨ 4-GUILD VENN SVG + DAILY +2 BONUS MOVES</div>
-          <div>Includes bespoke inline Venn-diagram monument SVG uniting all 4 Guild crests &amp; inspectable Unified Textbook (missing final chapter).</div>
+          <div class="mk-ch">The Equilibrium Valley · (22,12)</div>
+          <div class="mk-t">Equilibrium Waterfall Spring</div>
+          <div class="mk-stage empathy">${storyPic(miniSrc('sc_fountain'), 'Spring', 62)}</div>
+          <div class="mk-pill" style="background:#dcfce7;color:#14532d">✨ DAILY +2 BONUS MOVES RESTORED!</div>
+          <div>Simplified per your review — just the sparkling animated waterfall and daily +2 Bonus Moves spring.</div>
         </div>
-        <button type="button" class="pop-btn" data-pop-demo="eq_sanctuary">▶ Launch Live Equilibrium Sanctuary</button>
+        <button type="button" class="pop-btn" data-pop-demo="eq_clean_spring">▶ Preview Clean Spring Popup</button>
       </div>
 
       <div class="pop-sketch">
@@ -1945,8 +1945,131 @@ function render() {
         BL_END.openCityGate('east', sb);
         return;
       }
-      if (id === 'eq_sanctuary' && typeof BL_END !== 'undefined' && BL_END.openEquilibriumSanctuary) {
-        BL_END.openEquilibriumSanctuary('You drink from the bioluminescent Equilibrium waterfall beneath the Control Variables\' Unbroken Beaker monument — <b>+2 Bonus Moves</b> restored!', true);
+      if (id === 'eq_clean_spring') {
+        ADV.storyPopup({
+          kicker: 'The Equilibrium Valley · (22,12)',
+          title: 'Equilibrium Waterfall Spring',
+          theme: 'empathy',
+          pics: [{ src: miniSrc('sc_fountain'), w: 84, alt: 'Equilibrium Spring' }],
+          badge: '✨ +2 BONUS MOVES RESTORED!',
+          body: `<p>You drink from the sparkling Equilibrium Valley waterfall — <b>+2 Bonus Moves</b> restored!</p>`,
+          btn: 'Back to Equilibrium Valley →'
+        });
+        return;
+      }
+      if (id === 'nb_empathy_superbug') {
+        ADV.storyPopup({
+          kicker: 'Nano Banana Art Overhaul · Boss Empathy Resolution',
+          title: 'The Superbug Calms Down',
+          theme: 'empathy',
+          badge: '✓ NATURAL SELECTION: MUTATIONS ARE RANDOM — SURVIVAL FAVOURS EXISTING TRAITS',
+          body: `<img src="/img/breadventure/nb-empathy-superbug.jpg" alt="The Superbug Calms Down" style="display:block;width:100%;border:2.5px solid #111;border-radius:4px;margin-bottom:10px">
+            <p>Understanding washes over the Superbug. Realising it never had to force new mutations by sheer willpower, its shivering fades and it settles peacefully into a warm sunlit pool of agar, leaving behind the <b>Touch-Grass Boots</b>.</p>`,
+          btn: 'Claim reward & continue →'
+        });
+        return;
+      }
+      if (id === 'nb_comic_01') {
+        ADV.storyPopup({
+          kicker: 'Nano Banana Art Overhaul · Sticky Note #1/14',
+          title: 'The 3 cm Standard Metre Incident',
+          theme: 'clue',
+          badge: '🗒️ FINAL 48 HOURS BEFORE YEAR 0 · STICKY NOTE #1',
+          body: `<div style="background:#fef9c3;border:2px solid #ca8a04;padding:8px 10px;color:#111;font-size:13.5px;margin-bottom:8px">${esc(BL_END.ALL_14_NOTES[0] || '')}</div>
+            <img src="/img/breadventure/nb-comic-01-metre.jpg" alt="Comic #1" style="display:block;width:100%;border:2.5px solid #111;border-radius:4px">`,
+          btn: 'Pin to Sticky Note Archive →'
+        });
+        return;
+      }
+      if (id === 'nb_comic_07') {
+        ADV.storyPopup({
+          kicker: 'Nano Banana Art Overhaul · Sticky Note #7/14',
+          title: 'The Year 0 Great Schism',
+          theme: 'clue',
+          badge: '🗒️ FINAL 48 HOURS BEFORE YEAR 0 · STICKY NOTE #7',
+          body: `<div style="background:#fef9c3;border:2px solid #ca8a04;padding:8px 10px;color:#111;font-size:13.5px;margin-bottom:8px">${esc(BL_END.ALL_14_NOTES[6] || '')}</div>
+            <img src="/img/breadventure/nb-comic-07-schism.jpg" alt="Comic #7" style="display:block;width:100%;border:2.5px solid #111;border-radius:4px">`,
+          btn: 'Pin to Sticky Note Archive →'
+        });
+        return;
+      }
+      if (id === 'roam_dodgy_dave') {
+        ADV.storyPopup({
+          kicker: 'Roaming Challenger Prototype · Mixed Science Myth-Busting',
+          title: 'Dodgy Dave\'s "Miracle" Tonics!',
+          theme: 'clue',
+          speaker: 'Dodgy Dave · Suspicious Pedlar',
+          portrait: '/img/breadventure/nb-dodgy-dave.jpg',
+          badge: '🧪 SPOT THE BOGUS SCIENCE → WIN A REAL TUCK SHOP BREW!',
+          body: `<p><i>“Psst! Step right up, scientist! Finest bottle in Breadventure Land: <b>100% Chemical-Free Water</b> — zero chemicals, guaranteed! Only 40 coins!”</i></p>
+            <p>Expose Dodgy Dave's bogus claim to make him cough up a genuine Tuck Shop brew!</p>`,
+          choices: [
+            { label: '🔬 “Impossible! Pure water IS a chemical compound (H₂O) — everything made of atoms is a chemical!”', reply: '<b>Dodgy Dave</b> grins sheepishly and zips his trench coat half-shut. <i>“Rumbled again! Fair play — take this real <b>Electrolyte Slushie</b> and +25 coins, and keep it quiet!”</i>' },
+            { label: '🤔 “Sounds legit! Does it also have zero molecules?”', reply: '<b>Dodgy Dave</b> rubs his hands together. <i>“Nice try! Water is made of H₂O molecules covalently bonded together — try debunking me again!”</i>' }
+          ],
+          btn: 'Close preview'
+        });
+        return;
+      }
+      if (id === 'roam_vend0') {
+        ADV.storyPopup({
+          kicker: 'Roaming Challenger Prototype · First-Lab Relic',
+          title: 'V.E.N.D.-0 Demands a Science CAPTCHA',
+          theme: 'dusk',
+          badge: '🤖 PASS 1 PASSIVE-AGGRESSIVE QUESTION → FREE BREW DISPENSED',
+          body: `${vend0Svg}<p style="margin-top:8px"><i>“BEEP. PROVE YOU ARE NOT A ROTE-MEMORISING BOT. WHY DOES INCREASING TEMPERATURE SPEED UP A CHEMICAL REACTION?”</i></p>`,
+          choices: [
+            { label: '⚡ “Particles move faster → more frequent collisions AND more collisions exceed activation energy!”', reply: '<b>V.E.N.D.-0</b> clunks happily and drops a steaming <b>Fizzy Courage</b> brew into its tray. <i>“ACCEPTABLE. HAVE A MODERATELY NICE DAY.”</i>' },
+            { label: '❄️ “Particles get larger when heated so they bump into each other.”', reply: '<b>V.E.N.D.-0</b> flashes red. <i>“DENIED. PARTICLES DO NOT EXPAND. ONLY THEIR KINETIC ENERGY INCREASES.”</i>' }
+          ],
+          btn: 'Close preview'
+        });
+        return;
+      }
+      if (id === 'roam_tess') {
+        ADV.storyPopup({
+          kicker: 'Roaming Challenger Prototype · Chemistry',
+          title: 'Titration Tess\'s Burette Balance!',
+          theme: 'clue',
+          badge: '🧪 NEUTRALISE ACID + ALKALI → SALT + WATER (pH 7)',
+          body: `<p><i>“Quick — hold the conical flask steady! I've got hydrochloric acid in the flask and sodium hydroxide in the burette. What products form when we hit exact pH 7 neutralisation?”</i></p>`,
+          choices: [
+            { label: '🟢 “Sodium chloride + water (NaCl + H₂O)!”', reply: '<b>Titration Tess</b> cheers as the Universal Indicator turns crisp emerald green! <i>“Spot on! H⁺ + OH⁻ → H₂O — here\'s +25 coins and a Bottled Aura!”</i>' },
+            { label: '🔴 “Sodium chloride + hydrogen gas!”', reply: '<b>Titration Tess</b> winces as the flask overshoots purple. <i>“Careful — acid + alkali makes salt + WATER (not hydrogen gas)!”</i>' }
+          ],
+          btn: 'Close preview'
+        });
+        return;
+      }
+      if (id === 'dungeon_student_view') {
+        const m = document.createElement('div');
+        m.className = 'advstory'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+        let floor = 1, ok = 2, no = 1, answered = false;
+        const drawDun = () => {
+          m.innerHTML = `<div class="bx" style="background:#111;color:#e5e5e5;border:3px solid #facc15;max-width:560px">
+            <div style="font:800 11px ui-monospace,monospace;color:#facc15;margin-bottom:4px">EXACT LIVE STUDENT DUNGEON VIEW (WHAT STUDENTS SEE IN-GAME!)</div>
+            ${BL.dungeonSVG ? BL.dungeonSVG('12,4', floor, { preview: false }) : ''}
+            <div style="display:flex;gap:5px;margin:6px 0">${[1,2,3,4,5].map(f => `<span style="flex:1;text-align:center;font:700 11px Barlow;padding:3px;border:1.5px solid ${f - 1 < floor ? '#22c55e' : f - 1 === floor ? '#facc15' : '#555'};color:${f - 1 < floor ? '#22c55e' : f - 1 === floor ? '#facc15' : '#888'}">${f}</span>`).join('')}</div>
+            <h2 style="color:#facc15;margin:4px 0 2px;font-size:24px">The Abandoned Mine</h2>
+            <div style="font-size:13px;color:#a1a1aa">Floor ${floor + 1}: ${BL.PLACES['12,4'].rooms[floor]} · 3 right to clear it · Level 2</div>
+            <div style="display:flex;gap:5px;margin:7px 0">${[0,1,2].map(j => `<i style="width:16px;height:16px;border-radius:50%;border:2px solid ${j < ok ? '#22c55e' : '#facc15'};background:${j < ok ? '#22c55e' : 'transparent'};display:inline-block"></i>`).join('')}<span style="width:10px"></span>${[0,1].map(j => `<i style="width:16px;height:16px;border-radius:50%;border:2px solid #ef4444;background:${j < no ? '#ef4444' : 'transparent'};display:inline-block"></i>`).join('')}</div>
+            <div style="font-size:18px;font-weight:700;color:#fff;margin:8px 0">Which type of bonding occurs when a metal transfers electrons to a non-metal?</div>
+            <div style="display:grid;gap:6px">
+              <button type="button" data-dmo="1" style="text-align:left;padding:9px 11px;font:700 15px Barlow;background:${answered ? '#14532d' : '#222'};color:#fff;border:2px solid ${answered ? '#22c55e' : '#666'};cursor:pointer">Ionic bonding (electrostatic attraction between oppositely charged ions)</button>
+              <button type="button" data-dmo="0" style="text-align:left;padding:9px 11px;font:700 15px Barlow;background:#222;color:#fff;border:2px solid #666;cursor:pointer">Covalent bonding (shared pairs of electrons)</button>
+              <button type="button" data-dmo="0" style="text-align:left;padding:9px 11px;font:700 15px Barlow;background:#222;color:#fff;border:2px solid #666;cursor:pointer">Metallic bonding (delocalised electrons in a lattice)</button>
+            </div>
+            ${answered ? `<div style="margin-top:8px;padding:8px 10px;background:#1c1917;border-left:4px solid #22c55e;font-size:14px"><b style="color:#86efac">✓ Floor ${floor + 1} cleared!</b> Watch the room-graph above light up Floor ${floor + 1} green and advance the gold ★ to Floor ${Math.min(5, floor + 2)}!</div>` : ''}
+            <button type="button" class="go" id="dmoClose">Close student dungeon preview</button>
+          </div>`;
+          m.querySelector('#dmoClose').onclick = () => m.remove();
+          m.querySelectorAll('[data-dmo]').forEach(b => b.onclick = () => {
+            if (b.dataset.dmo === '1' && !answered) { answered = true; ok = 3; floor = Math.min(4, floor + 1); drawDun(); }
+          });
+        };
+        m.onclick = ev => { if (ev.target === m) m.remove(); };
+        document.body.appendChild(m);
+        drawDun();
         return;
       }
       if (id === 'goggles_walkout' && typeof BL_END !== 'undefined' && BL_END.openGogglesWalkout) {
