@@ -194,8 +194,9 @@ window.CBSQuestTree = (() => {
 .qt-btn{font:700 13px Barlow,Arial;padding:5px 11px;border:2px solid #52525b;background:#27272a;color:#e4e4e7;cursor:pointer}
 .qt-btn:hover{border-color:#facc15;color:#fff}
 .qt-btn.on{background:#facc15;color:#111;border-color:#facc15}
-.qt-layout{display:grid;grid-template-columns:1fr 310px;gap:14px;align-items:start}
-@media(max-width:980px){.qt-layout{grid-template-columns:1fr}}
+.qt-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+@media(max-width:1180px){.qt-layout{grid-template-columns:minmax(0,1fr)}}
+.qt-layout>*{min-width:0}
 .qt-card{background:#fff;border:2px solid #111;box-shadow:3px 3px 0 #111;padding:12px 14px;margin-bottom:14px}
 .qt-card h3{font:900 20px/1.05 'Barlow Condensed',Arial;text-transform:uppercase;margin:0 0 2px}
 .qt-card .qt-sub{font-size:13px;color:#52525b;margin:0 0 10px}

@@ -218,10 +218,10 @@ window.BV_STUDIO = (() => {
       }
     ],
 
-    /* Lord Rote: User liked V2! Fixed "red cane" -> clear feathered quill OR clean ledger-only */
+    /* Lord Rote: V2 base + 4 new handheld prop variants (ruler, red stamp, padlock, ruler+stylus) */
     lord_rote: [
       {
-        label: 'V2a · Ledger & Small Red Quill (No Cane!)',
+        label: 'V2c · Brass Metre Rule (Subtly 3 cm Short!)',
         src: () => char42([
           layer(a => {
             a.r(13, 16, 14, 24, '#3f3f46').r(11, 25, 18, 15, '#27272a');
@@ -236,20 +236,21 @@ window.BV_STUDIO = (() => {
             a.d(INKC, [17, 8], [22, 8], [15, 6], [16, 6], [17, 7], [22, 7], [23, 6], [24, 6]);
             a.d(INKC, [18, 13], [19, 13], [20, 13], [21, 13]);
           }),
-          layer(a => { // heavy ledger on left + clearly curved red feather quill on right!
+          layer(a => { // ledger in left hand + gleaming brass metre ruler held upright in right hand!
             a.r(4, 20, 8, 11, '#334155').dr(5, 22, 6, 7, '#e2e8f0').d('#dc2626', [7, 25], [8, 25]);
-            a.e(32, 18, 3, 5, '#dc2626').cutR(29, 20, 3, 4).line(29, 25, 32, 15, '#f87171', 1).d('#ffffff', [28, 26]);
+            a.r(30, 8, 4, 26, '#facc15').dr(31, 9, 2, 24, '#fde047');
+            a.d('#78350f', [30, 11], [30, 14], [30, 17], [30, 20], [30, 23], [30, 26], [30, 29], [30, 32]); // ruler tick marks!
+            a.r(28, 23, 3, 3, '#e5e7eb'); // gripping hand
           })
         ])
       },
       {
-        label: 'V2b · Pure Ledger & Clasped Hand (No Quill)',
+        label: 'V2d · Giant Red "0 MARKS" Rubber Stamp',
         src: () => char42([
           layer(a => {
             a.r(13, 16, 14, 24, '#3f3f46').r(11, 25, 18, 15, '#27272a');
             a.r(17, 17, 6, 18, '#18181b').d('#b91c1c', [16, 18], [16, 22], [16, 26], [23, 18], [23, 22], [23, 26]);
             a.r(11, 10, 3, 8, '#27272a').r(26, 10, 3, 8, '#27272a');
-            a.r(27, 20, 3, 7, '#3f3f46').r(27, 27, 3, 2, '#e5e7eb'); // neat resting hand
             a.d('#e4e4e7', [19, 18], [20, 18]);
           }),
           layer(a => {
@@ -259,8 +260,55 @@ window.BV_STUDIO = (() => {
             a.d(INKC, [17, 8], [22, 8], [15, 6], [16, 6], [17, 7], [22, 7], [23, 6], [24, 6]);
             a.d(INKC, [18, 13], [19, 13], [20, 13], [21, 13]);
           }),
-          layer(a => {
+          layer(a => { // ledger + chunky wooden/red rubber stamp dripping red ink!
             a.r(4, 20, 8, 11, '#334155').dr(5, 22, 6, 7, '#e2e8f0').d('#dc2626', [7, 25], [8, 25]);
+            a.r(30, 15, 4, 6, '#92400e').r(28, 21, 8, 4, '#b45309').r(28, 25, 8, 3, '#dc2626');
+            a.d('#f87171', [29, 27], [33, 27]).d('#dc2626', [30, 29], [34, 30]); // red ink drops!
+          })
+        ])
+      },
+      {
+        label: 'V2e · Heavy Iron Padlock & Chain of Rules',
+        src: () => char42([
+          layer(a => {
+            a.r(13, 16, 14, 24, '#3f3f46').r(11, 25, 18, 15, '#27272a');
+            a.r(17, 17, 6, 18, '#18181b').d('#b91c1c', [16, 18], [16, 22], [16, 26], [23, 18], [23, 22], [23, 26]);
+            a.r(11, 10, 3, 8, '#27272a').r(26, 10, 3, 8, '#27272a');
+            a.d('#e4e4e7', [19, 18], [20, 18]);
+          }),
+          layer(a => {
+            a.r(14, 3, 12, 13, '#e5e7eb').cut([14, 3], [25, 3], [14, 15], [25, 15]);
+            a.r(13, 0, 14, 4, '#334155').d('#cbd5e1', [15, 2], [24, 2]);
+            a.dr(15, 7, 4, 2, '#f8fafc').dr(21, 7, 4, 2, '#f8fafc');
+            a.d(INKC, [17, 8], [22, 8], [15, 6], [16, 6], [17, 7], [22, 7], [23, 6], [24, 6]);
+            a.d(INKC, [18, 13], [19, 13], [20, 13], [21, 13]);
+          }),
+          layer(a => { // ledger + oversized brass-shackled padlock on right hand!
+            a.r(4, 20, 8, 11, '#334155').dr(5, 22, 6, 7, '#e2e8f0').d('#dc2626', [7, 25], [8, 25]);
+            a.r(29, 19, 6, 4, '#94a3b8').cutR(30, 20, 4, 3); // shackle arch
+            a.r(28, 23, 8, 8, '#facc15').dr(31, 25, 2, 4, '#18181b'); // heavy golden padlock & keyhole!
+          })
+        ])
+      },
+      {
+        label: 'V2f · Glowing Red-Ink Stylus & Brass Ruler',
+        src: () => char42([
+          layer(a => {
+            a.r(13, 16, 14, 24, '#3f3f46').r(11, 25, 18, 15, '#27272a');
+            a.r(17, 17, 6, 18, '#18181b').d('#b91c1c', [16, 18], [16, 22], [16, 26], [23, 18], [23, 22], [23, 26]);
+            a.r(11, 10, 3, 8, '#27272a').r(26, 10, 3, 8, '#27272a');
+            a.d('#e4e4e7', [19, 18], [20, 18]);
+          }),
+          layer(a => {
+            a.r(14, 3, 12, 13, '#e5e7eb').cut([14, 3], [25, 3], [14, 15], [25, 15]);
+            a.r(13, 0, 14, 4, '#334155').d('#cbd5e1', [15, 2], [24, 2]);
+            a.dr(15, 7, 4, 2, '#f8fafc').dr(21, 7, 4, 2, '#f8fafc');
+            a.d(INKC, [17, 8], [22, 8], [15, 6], [16, 6], [17, 7], [22, 7], [23, 6], [24, 6]);
+            a.d(INKC, [18, 13], [19, 13], [20, 13], [21, 13]);
+          }),
+          layer(a => { // wooden ruler tucked under left arm + glowing Red-Ink Stylus wand in right hand!
+            a.r(5, 13, 4, 21, '#f59e0b').d('#78350f', [5, 15], [5, 18], [5, 21], [5, 24], [5, 27], [5, 30]);
+            a.line(29, 27, 34, 13, '#1e293b', 2).d('#ef4444', [34, 12], [35, 11]).spark(35, 10, '#f87171');
           })
         ])
       }
@@ -306,27 +354,10 @@ window.BV_STUDIO = (() => {
       }
     ],
 
-    /* Baron Von Beaker: 3 refined takes built directly off V1 (tall conical flask head)! */
+    /* Baron Von Beaker: APPROVED V1b (White Lab Coat + Amber Conical Flask) promoted to canonical index 0! */
     baron_beaker: [
       {
-        label: 'V1a · Emerald Coat + Violet Conical Flask',
-        src: () => char42([
-          ...baseHuman('#e0f2fe', '#1f2937'),
-          layer(a => {
-            a.r(12, 19, 16, 19, '#0f766e').r(10, 20, 3, 8, '#115e59').r(27, 20, 3, 8, '#115e59');
-            a.r(17, 19, 6, 14, '#fef3c7').r(18, 20, 4, 2, '#dc2626');
-            a.d('#facc15', [14, 21], [25, 21], [19, 25], [19, 29]);
-          }),
-          layer(a => {
-            a.r(17, -2, 6, 5, '#bae6fd').tri(19.5, 2, 16, 8, '#e0f2fe').tri(19.5, 9, 9, 7, '#a855f7');
-            a.d('#ffffff', [16, 7], [15, 10]).e(23, 11, 2.5, 2.5, '#facc15').d(INKC, [17, 11], [23, 11]);
-            a.r(13, 15, 14, 2, '#f8fafc').f('#f8fafc', [12, 14], [27, 14]);
-            a.spark(20, -6, '#e879f9').spark(16, -4, '#67e8f9');
-          })
-        ])
-      },
-      {
-        label: 'V1b · White Lab Coat + Amber Conical Flask',
+        label: 'V1b Approved · White Lab Coat + Amber Conical Flask',
         src: () => char42([
           ...baseHuman('#e0f2fe', '#451a03'),
           layer(a => {
@@ -340,67 +371,96 @@ window.BV_STUDIO = (() => {
             a.spark(20, -6, '#fde047').spark(24, -4, '#f97316');
           })
         ])
-      },
-      {
-        label: 'V1c · Burgundy Tailcoat + Blue CuSO₄ Flask',
-        src: () => char42([
-          ...baseHuman('#e0f2fe', '#1e293b'),
-          layer(a => {
-            a.r(12, 19, 16, 19, '#881337').r(10, 20, 3, 8, '#9f1239').r(27, 20, 3, 8, '#9f1239');
-            a.r(17, 19, 6, 14, '#fffbeb').r(18, 20, 4, 2, '#0284c7').d('#facc15', [19, 25], [19, 29]);
-          }),
-          layer(a => {
-            a.r(17, -2, 6, 5, '#bae6fd').tri(19.5, 2, 16, 8, '#e0f2fe').tri(19.5, 9, 9, 7, '#0ea5e9');
-            a.d('#ffffff', [16, 7], [15, 10]).e(23, 11, 2.5, 2.5, '#facc15').d(INKC, [17, 11], [23, 11]);
-            a.r(13, 15, 14, 2, '#f8fafc').f('#f8fafc', [12, 14], [27, 14]);
-            a.spark(20, -6, '#67e8f9').spark(15, -3, '#38bdf8');
-          })
-        ])
       }
     ],
 
-    /* The Librarian: 3 BRAND-NEW NON-BOOK designs! */
+    /* The Librarian: User liked V1 (Hooded Candle-Keeper) — 4 distinct face variants under the hood! */
     librarian: [
       {
-        label: 'V1 · Hooded Candle-Keeper',
+        label: 'V1a · Warm Pixel Face + Round Spectacles',
         src: () => char42([
-          layer(a => { // deep indigo hooded cloak with brass key ring
-            a.tri(19.5, 1, 38, 13, '#312e81').r(14, 7, 12, 10, '#1e1b4b');
-            a.dr(16, 10, 3, 2, '#fde047').dr(21, 10, 3, 2, '#fde047'); // glowing eyes in hood
-            a.d('#cbd5e1', [15, 10], [19, 11], [20, 11], [24, 10]); // round spectacles
-            a.r(15, 22, 10, 14, '#1e1b4b').d('#facc15', [17, 24], [19, 25], [21, 24]); // brass keys!
+          layer(a => {
+            a.tri(19.5, 1, 38, 13, '#312e81').r(13, 6, 14, 12, '#f3cfa7').cut([13, 6], [26, 6]);
+            a.r(13, 5, 14, 3, '#cbd5e1');
+            a.dr(15, 9, 4, 3, '#e0f2fe').dr(21, 9, 4, 3, '#e0f2fe');
+            a.d(INKC, [17, 10], [22, 10], [19, 10], [20, 10]);
+            a.d('#92400e', [18, 14], [19, 15], [20, 15], [21, 14]);
+            a.r(15, 22, 10, 14, '#1e1b4b').d('#facc15', [17, 24], [19, 25], [21, 24]);
           }),
-          layer(a => { // floating tall wax candle in left hand
+          layer(a => {
             a.r(5, 18, 4, 11, '#fef3c7').e(7, 15, 2.5, 3, '#f97316').d('#ffffff', [7, 15]).spark(7, 11, '#fde047');
           })
         ])
       },
       {
-        label: 'V2 · Spectral Barn-Owl Archivist',
+        label: 'V1b · Stern "SHHH!" Face + Half-Moon Glasses',
         src: () => char42([
-          layer(a => { // dignified tall owl-scholar in burgundy librarian cardigan & half-moon glasses!
-            a.r(13, 19, 14, 18, '#7f1d1d').r(10, 20, 4, 10, '#cbd5e1').r(26, 20, 4, 10, '#cbd5e1');
-            a.r(17, 20, 6, 13, '#fef3c7').d('#1e3a8a', [19, 21], [20, 21]); // neat tie
-            a.e(19.5, 11, 8, 7, '#e2e8f0').e(19.5, 12, 6.5, 5, '#ffffff');
-            a.dr(16, 10, 2, 2, INKC).dr(22, 10, 2, 2, INKC).tri(19.5, 12, 3, 1.5, '#f59e0b');
-            a.d('#94a3b8', [15, 11], [18, 11], [21, 11], [24, 11]); // reading glasses
-            a.r(28, 22, 6, 9, '#fef3c7').d('#dc2626', [30, 25], [31, 25]); // overdue fine notice!
+          layer(a => {
+            a.tri(19.5, 1, 38, 13, '#312e81').r(13, 6, 14, 12, '#e2c2a2').cut([13, 6], [26, 6]);
+            a.dr(15, 10, 4, 2, '#f8fafc').dr(21, 10, 4, 2, '#f8fafc');
+            a.d(INKC, [17, 10], [22, 10], [15, 8], [16, 8], [17, 8], [22, 8], [23, 8], [24, 8]);
+            a.r(19, 13, 2, 5, '#e2c2a2').d(INKC, [18, 14], [21, 14]);
+            a.r(15, 22, 10, 14, '#1e1b4b').d('#facc15', [17, 24], [19, 25], [21, 24]);
+          }),
+          layer(a => {
+            a.r(5, 18, 4, 11, '#fef3c7').e(7, 15, 2.5, 3, '#f97316').d('#ffffff', [7, 15]).spark(7, 11, '#fde047');
           })
         ])
       },
       {
-        label: 'V3 · Quill-and-Ink Phantom',
+        label: 'V1c · Mysterious Elder Face + Silver Beard',
         src: () => char42([
-          layer(a => { // floating translucent ink-blue archivist spirit with floating brass spectacles & stamp-staff
-            a.e(19.5, 14, 8, 8, '#38bdf8').tri(19.5, 20, 18, 11, '#0284c7');
-            a.dr(15, 12, 3, 3, '#ffffff').dr(22, 12, 3, 3, '#ffffff').d(INKC, [16, 13], [23, 13]);
-            a.r(14, 11, 12, 1, '#facc15'); // floating brass specs frame
-            a.r(31, 8, 2, 28, '#92400e').r(28, 6, 8, 4, '#dc2626'); // overdue date-stamp staff!
-            a.spark(7, 16, '#67e8f9').spark(32, 3, '#f87171');
+          layer(a => {
+            a.tri(19.5, 1, 38, 13, '#312e81').r(14, 7, 12, 9, '#1e1b4b');
+            a.r(15, 12, 10, 8, '#e2e8f0').tri(19.5, 17, 8, 5, '#cbd5e1');
+            a.dr(16, 9, 3, 2, '#fde047').dr(21, 9, 3, 2, '#fde047');
+            a.d('#f59e0b', [19, 11], [20, 11]);
+            a.r(15, 24, 10, 12, '#1e1b4b').d('#facc15', [17, 26], [19, 27], [21, 26]);
+          }),
+          layer(a => {
+            a.r(5, 18, 4, 11, '#fef3c7').e(7, 15, 2.5, 3, '#f97316').d('#ffffff', [7, 15]).spark(7, 11, '#fde047');
+          })
+        ])
+      },
+      {
+        label: 'V1d · Friendly Wide-Eyed Moth-Archivist Face',
+        src: () => char42([
+          layer(a => {
+            a.tri(19.5, 1, 38, 13, '#312e81').r(13, 6, 14, 12, '#fef3c7').cut([13, 6], [26, 6]);
+            a.dr(15, 9, 4, 4, '#1e1b4b').dr(21, 9, 4, 4, '#1e1b4b');
+            a.d('#ffffff', [16, 10], [22, 10]).d('#fde047', [18, 12], [24, 12]);
+            a.d('#f472b6', [14, 14], [25, 14]).d('#78350f', [19, 14], [20, 14]);
+            a.r(15, 22, 10, 14, '#1e1b4b').d('#facc15', [17, 24], [19, 25], [21, 24]);
+          }),
+          layer(a => {
+            a.r(5, 18, 4, 11, '#fef3c7').e(7, 15, 2.5, 3, '#f97316').d('#ffffff', [7, 15]).spark(7, 11, '#fde047');
           })
         ])
       }
     ],
+
+    /* Sergeant Safety: Roaming Lab Inspector (hi-vis vest, oversized lab goggles, peaked cap, clipboard & whistle!) */
+    sgt_safety: [{
+      label: 'Sergeant Safety · Meadow Lab Inspector',
+      src: () => char42([
+        ...baseHuman('#f1c7a1', '#1e293b'),
+        layer(a => {
+          a.r(12, 19, 16, 18, '#a3e635').r(10, 20, 3, 8, '#1e3a8a').r(27, 20, 3, 8, '#1e3a8a');
+          a.dr(13, 24, 14, 2, '#e2e8f0').dr(13, 29, 14, 2, '#e2e8f0');
+          a.r(18, 19, 4, 18, '#1e3a8a').d('#94a3b8', [19, 21], [20, 21]);
+        }),
+        layer(a => {
+          a.r(12, 1, 16, 5, '#1e3a8a').r(11, 5, 18, 2, '#0f172a').d('#facc15', [19, 3], [20, 3]);
+          a.r(13, 7, 6, 5, '#38bdf8').r(21, 7, 6, 5, '#38bdf8').r(19, 9, 2, 2, '#1e293b');
+          a.d('#ffffff', [14, 8], [22, 8]).d(INKC, [16, 9], [23, 9]);
+          a.d(INKC, [18, 14], [19, 14], [20, 14], [21, 14]);
+        }),
+        layer(a => {
+          a.r(28, 18, 8, 12, '#92400e').dr(29, 20, 6, 8, '#ffffff').d('#16a34a', [30, 22], [31, 23], [32, 21]).d('#dc2626', [30, 26], [33, 26]);
+          a.r(30, 17, 4, 2, '#94a3b8');
+        })
+      ])
+    }],
 
     /* Captains Till & Bell + Barnaby (Locked In) */
     twinshop: [
@@ -522,18 +582,10 @@ window.BV_STUDIO = (() => {
         ])
       }
     ],
+    /* Prism-Maker Mira: APPROVED V2 (Crystal-Glass Prism-Born Mira) promoted to canonical index 0! */
     phys_mira: [
       {
-        label: 'V1 Locked · Classic Mira',
-        src: () => char42([
-          ...baseHuman('#a46a3a', '#1e3a8a'),
-          layer(a => { a.r(13, 19, 14, 18, '#1e1b4b').dr(14, 23, 12, 2, '#ef4444').dr(14, 25, 12, 2, '#facc15').dr(14, 27, 12, 2, '#22c55e').dr(14, 29, 12, 2, '#38bdf8'); }),
-          layer(a => { eyesWarm(a, true); a.r(12, 3, 16, 5, '#1e293b').r(11, 6, 2, 9, '#1e293b').r(27, 6, 2, 9, '#1e293b'); }),
-          layer(a => { a.tri(32, 18, 9, 5, '#bae6fd').d('#ffffff', [32, 21]).spark(32, 15, '#facc15'); })
-        ])
-      },
-      {
-        label: 'V2 Alt · Crystal-Glass Prism-Born Mira',
+        label: 'V2 Approved · Crystal-Glass Prism-Born Mira',
         src: () => char42([
           layer(a => { a.r(13, 19, 14, 18, '#1e1b4b').r(10, 20, 3, 8, '#bae6fd').r(27, 20, 3, 8, '#bae6fd').dr(14, 23, 12, 2, '#ef4444').dr(14, 25, 12, 2, '#facc15').dr(14, 27, 12, 2, '#22c55e').dr(14, 29, 12, 2, '#38bdf8').r(15, 37, 4, 2, '#38bdf8').r(21, 37, 4, 2, '#38bdf8'); }),
           layer(a => { // translucent faceted glass prism head refracting a rainbow halo!
@@ -1070,7 +1122,14 @@ window.BV_STUDIO = (() => {
     sea_sailboat: [{ label: 'Skipper Mendel\'s Pea-Pod Sloop', src: () => art48([layer(a => { a.r(11, 29, 26, 7, '#92400e').r(14, 34, 20, 4, '#78350f').r(23, 10, 2, 20, '#451a03').tri(25, 10, 12, 16, '#ffffff').tri(22, 14, 8, 12, '#fef08a').r(23, 8, 6, 3, '#22c55e').e(24, 38, 16, 2.5, '#bae6fd'); })]) }],
     sea_serpent: [{ label: 'Loch Labby (Distant Sea-Serpent)', src: () => art48([layer(a => { a.e(14, 29, 6, 5, '#0f766e').e(24, 27, 7, 6, '#14b8a6').r(31, 16, 6, 16, '#0f766e').e(34, 15, 6, 4.5, '#14b8a6').d('#facc15', [36, 14]).e(24, 34, 18, 2.5, '#bae6fd'); })]) }],
     gate_bridge_post: [{ label: 'Broken Bridge Toll Arch', src: () => art48([layer(a => { a.r(10, 16, 6, 24, '#78350f').r(32, 16, 6, 24, '#78350f').r(8, 12, 32, 7, '#b45309').r(14, 14, 20, 3, '#fde68a').e(24, 15, 3, 3, '#22c55e'); })]) }],
-    gate_ancient_arch: [{ label: 'The Ancient Gate Portal', src: () => art48([layer(a => { a.r(9, 14, 8, 26, '#475569').r(31, 14, 8, 26, '#475569').r(7, 10, 34, 8, '#64748b').e(24, 26, 9, 12, '#6366f1').e(24, 26, 5, 8, '#e0e7ff').spark(24, 8, '#818cf8'); })]) }]
+    gate_ancient_arch: [{ label: 'The Ancient Gate Portal', src: () => art48([layer(a => { a.r(9, 14, 8, 26, '#475569').r(31, 14, 8, 26, '#475569').r(7, 10, 34, 8, '#64748b').e(24, 26, 9, 12, '#6366f1').e(24, 26, 5, 8, '#e0e7ff').spark(24, 8, '#818cf8'); })]) }],
+    lm_eq_spring: [{ label: 'Equilibrium Waterfall Spring', src: () => art48([layer(a => {
+      a.r(6, 10, 36, 16, '#64748b').r(8, 8, 32, 6, '#16a34a').e(14, 11, 7, 4, '#22c55e').e(34, 11, 7, 4, '#4ade80');
+      a.r(18, 11, 12, 21, '#38bdf8').r(20, 11, 4, 21, '#bae6fd').r(25, 13, 2, 18, '#ffffff');
+      a.e(24, 34, 19, 8, '#0ea5e9').e(24, 33, 14, 5, '#7dd3fc').e(24, 31, 7, 2.5, '#ffffff');
+      a.e(12, 35, 4, 2.5, '#22c55e').e(36, 34, 4, 2.5, '#16a34a').e(36, 32, 2.5, 2, '#facc15');
+      a.spark(15, 22, '#e0f2fe').spark(33, 20, '#fde047').spark(24, 6, '#86efac');
+    })]) }]
   };
 
   const XPAL = {

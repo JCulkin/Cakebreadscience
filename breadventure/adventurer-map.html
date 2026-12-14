@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="adventurer.css">
 <style>
 :root{--sea:#4f9fd1}
+[hidden]{display:none!important}
 .wrap{max-width:1500px;padding:10px 12px 40px}
 .btn{padding:6px 12px;white-space:nowrap}
 .btn:disabled{opacity:.35;cursor:default}
@@ -229,11 +230,11 @@ table.st th{background:var(--soft)}
 <script src="adventurer-items.js?v=20261214"></script>
 <script src="adventurer-pixel.js?v=20261214"></script>
 <script src="bland.js?v=20261214"></script>
-<script src="exp-sprites.js?v=20261214"></script>
-<script src="exp-world.js?v=20261214"></script>
-<script src="exp-systems.js?v=20261214"></script>
-<script src="exp-dungeons.js?v=20261214"></script>
-<script src="exp-endgame.js?v=20261214"></script>
+<script src="exp-sprites.js?v=20261214d"></script>
+<script src="exp-world.js?v=20261214d"></script>
+<script src="exp-systems.js?v=20261214d"></script>
+<script src="exp-dungeons.js?v=20261214d"></script>
+<script src="exp-endgame.js?v=20261214d"></script>
 <script src="adventurer-shell.js?v=20261214"></script>
 <script>
 ADV.nav('map');
@@ -2217,7 +2218,7 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
     if (liveHud) liveHud.hidden = !show;
     if (liveLegend) liveLegend.hidden = !show;
     const ban = document.getElementById('expLaunchBanner');
-    if (ban) ban.hidden = !show;
+    if (ban) { ban.hidden = !show; ban.style.display = show ? 'flex' : 'none'; }
   }
   function openExp() {
     if (!canOpenContinent() || !wrap || !liveWrap) return;

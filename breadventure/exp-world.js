@@ -617,7 +617,18 @@ const BL_EXP = (() => {
       }
       return `<use href="#${id}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${sz}" height="${sz}" ${extra}/>`;
     };
-    // Precompute 2-ring coastal bathymetry depth so shallow turquoise water hugs every coast, fjord, bay & islet!
+    // Auto-joining Lab City perimeter wall & integrated architectural gatehouses
+    const cityGateByCoord = new Map();
+    POIS.forEach(p => { if (p.cityGate) cityGateByCoord.set(p.c + ',' + p.r, p); });
+    const isWallOrGate = (c, r) => subTileAt(c, r) === '#' || cityGateByCoord.has(c + ',' + r);
+    const hexNbs = (c, r) => (r % 2 ? [[1,0],[1,1],[0,1],[-1,0],[0,-1],[1,-1]] : [[1,0],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1]]).map(([dc, dr]) => [c + dc, r + dr]);
+    let wallInk = '', wallMid = '', wallTop = '', wallCaps = '';
+    const addWallSeg = (x1, y1, x2, y2) => {
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      wallInk += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#18181b" stroke-width="15.5" stroke-linecap="round"/>`;
+      wallMid += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#78716c" stroke-width="11.5" stroke-linecap="round"/>`;
+      wallTop += `<line x1="${x1.toFixed(1)}" y1="${(y1 - 2.2).toFixed(1)}" x2="${mx.toFixed(1)}" y2="${(my - 2.2).toFixed(1)}" stroke="#a8a29e" stroke-width="5.2" stroke-linecap="round"/>`;
+    };
     const seaDepth = Array.from({ length: CROWS }, () => new Uint8Array(CCOLS));
     for (let r = 0; r < CROWS; r++) for (let c = 0; c < CCOLS; c++) {
       if (biomeAt(c, r) !== 'sea') continue;
@@ -628,7 +639,7 @@ const BL_EXP = (() => {
       if (oddNb(c, r).some(([nc, nr]) => seaDepth[nr][nc] === 1)) seaDepth[r][c] = 2;
     }
 
-    let sea = `<rect width="${VB_W}" height="${VB_H}" fill="#3b8ec2"/>`, water = '', rims = '', land = '', ridges = '', coast = '', roads = '', bridges = '', decor = '', liveThings = '', scaleOverlay = '', reachLayer = '', markers = '', atmo = '', labels = '';
+    let sea = `<rect width="${VB_W}" height="${VB_H}" fill="${fogOn ? '#d2dce6' : '#3b8ec2'}"/>`, water = '', rims = '', land = '', ridges = '', coast = '', roads = '', bridges = '', decor = '', liveThings = '', scaleOverlay = '', reachLayer = '', markers = '', atmo = '', labels = '';
 
     for (let r = 0; r < CROWS; r++) {
       for (let c = 0; c < CCOLS; c++) {
@@ -638,15 +649,24 @@ const BL_EXP = (() => {
         const ch = heartTileAt(c, r);
 
         if (b === 'sea') {
+          if (!seen) {
+            water += `<polygon pointer-events="none" points="${hPts(x, y, HR + 0.5)}" fill="#d8e0e8" stroke="#cbd5e1" stroke-width="0.6"/>`;
+            continue;
+          }
           const sd = seaDepth[r][c];
           if (sd === 1) water += `<polygon pointer-events="none" points="${hPts(x, y, HR + 0.6)}" fill="#57b2de"/>`;
           else if (sd === 2) water += `<polygon pointer-events="none" points="${hPts(x, y, HR + 0.6)}" fill="#469fd0"/>`;
+          else if (fogOn) water += `<polygon pointer-events="none" points="${hPts(x, y, HR + 0.6)}" fill="#3b8ec2"/>`;
           if (waveUrl && hash(c, r, 1) < (sd ? 0.36 : 0.24)) {
             water += useProp(waveUrl, x - 10 + hash(c, r, 2) * 8, y - 10 + hash(c, r, 3) * 8, 19, `pointer-events="none" opacity="${sd ? '.52' : '.38'}"`);
           }
           continue;
         }
         if (b === 'lake' || b === 'river') {
+          if (!seen) {
+            water += `<polygon pointer-events="none" points="${hPts(x, y, HR + 0.5)}" fill="#d8e0e8" stroke="#cbd5e1" stroke-width="0.6"/>`;
+            continue;
+          }
           const wCol = b === 'river' ? '#5bc5e8' : '#64b3dd';
           water += `<polygon pointer-events="none" points="${hPts(x, y, HR + 0.55)}" fill="${wCol}"/>`;
           if (b === 'river') {
@@ -743,18 +763,37 @@ const BL_EXP = (() => {
         // Rich multi-prop sub-biome scenery (keeps roads clean & makes impassable mountains tower unmistakably!)
         if (seen && !occSet.has(c + ',' + r)) {
           if (b === 'wall') {
-            // Bold towering impassable Lab City stone battlement wall!
-            decor += `<g pointer-events="none">
-              <rect x="${(x - 14).toFixed(1)}" y="${(y - 10).toFixed(1)}" width="28" height="19" rx="2" fill="#78716c" stroke="#18181b" stroke-width="1.8"/>
-              <rect x="${(x - 14).toFixed(1)}" y="${(y + 1).toFixed(1)}" width="28" height="8" fill="#57534e" stroke="#18181b" stroke-width="1.2"/>
-              <line x1="${(x - 13).toFixed(1)}" y1="${(y - 4).toFixed(1)}" x2="${(x + 13).toFixed(1)}" y2="${(y - 4).toFixed(1)}" stroke="#292524" stroke-width="1.1"/>
-              <line x1="${(x - 5).toFixed(1)}" y1="${(y - 10).toFixed(1)}" x2="${(x - 5).toFixed(1)}" y2="${(y - 4).toFixed(1)}" stroke="#292524" stroke-width="1.1"/>
-              <line x1="${(x + 5).toFixed(1)}" y1="${(y - 10).toFixed(1)}" x2="${(x + 5).toFixed(1)}" y2="${(y - 4).toFixed(1)}" stroke="#292524" stroke-width="1.1"/>
-              <line x1="${x.toFixed(1)}" y1="${(y - 4).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y + 2).toFixed(1)}" stroke="#292524" stroke-width="1.1"/>
-              <rect x="${(x - 14).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="7.5" height="7" fill="#a8a29e" stroke="#18181b" stroke-width="1.5"/>
-              <rect x="${(x - 3.8).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="7.6" height="7" fill="#a8a29e" stroke="#18181b" stroke-width="1.5"/>
-              <rect x="${(x + 6.5).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="7.5" height="7" fill="#a8a29e" stroke="#18181b" stroke-width="1.5"/>
-            </g>`;
+            // Smoothly auto-joining stone curtain wall + corner watch-turrets!
+            const nbs = hexNbs(c, r).filter(([nc, nr]) => isWallOrGate(nc, nr));
+            nbs.forEach(([nc, nr]) => {
+              const [nx, ny] = hPos(nc, nr);
+              addWallSeg(x, y, nx, ny);
+            });
+            // Detect corner/junction (not a straight 180-degree run) for chunky watch-turrets vs sleek merlons
+            let isCorner = nbs.length !== 2;
+            if (nbs.length === 2) {
+              const [a, d] = nbs;
+              const [ax, ay] = hPos(a[0], a[1]), [dx, dy] = hPos(d[0], d[1]);
+              const v1x = ax - x, v1y = ay - y, v2x = dx - x, v2y = dy - y;
+              const dot = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+              if (dot > -0.85) isCorner = true;
+            }
+            if (isCorner) {
+              // Chunky crenellated stone bastion tower at every bend/corner!
+              wallCaps += `<g pointer-events="none">
+                <rect x="${(x - 9).toFixed(1)}" y="${(y - 12).toFixed(1)}" width="18" height="19" rx="2.5" fill="#78716c" stroke="#18181b" stroke-width="1.8"/>
+                <rect x="${(x - 9).toFixed(1)}" y="${(y - 1).toFixed(1)}" width="18" height="8" fill="#57534e" stroke="#18181b" stroke-width="1.1"/>
+                <rect x="${(x - 10).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="6" height="5" fill="#d6d3d1" stroke="#18181b" stroke-width="1.4"/>
+                <rect x="${(x - 3).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="6" height="5" fill="#d6d3d1" stroke="#18181b" stroke-width="1.4"/>
+                <rect x="${(x + 4).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="6" height="5" fill="#d6d3d1" stroke="#18181b" stroke-width="1.4"/>
+                <rect x="${(x - 1.5).toFixed(1)}" y="${(y - 8).toFixed(1)}" width="3" height="6" fill="#18181b"/>
+              </g>`;
+            } else {
+              // Neat stone parapet merlon cap along straight wall runs
+              wallCaps += `<g pointer-events="none">
+                <rect x="${(x - 4.5).toFixed(1)}" y="${(y - 7.5).toFixed(1)}" width="9" height="5.5" rx="1" fill="#d6d3d1" stroke="#18181b" stroke-width="1.3"/>
+              </g>`;
+            }
           } else if (b === 'mtn') {
             // Bold towering impassable mountain peaks — immediately obvious you cannot walk through!
             const pSrc = propSrc(sch === '^' ? 'snowpeak' : 'peak');
@@ -939,9 +978,55 @@ const BL_EXP = (() => {
       }
     }
 
+    // Connect Lab City Gate hexes directly into their adjacent stone walls!
+    cityGateByCoord.forEach(p => {
+      if (fogOn && !isVis(p.c, p.r)) return;
+      const [x, y] = hPos(p.c, p.r);
+      hexNbs(p.c, p.r).filter(([nc, nr]) => subTileAt(nc, nr) === '#').forEach(([nc, nr]) => {
+        const [nx, ny] = hPos(nc, nr);
+        addWallSeg(x, y, nx, ny);
+      });
+    });
+    if (wallInk) decor += `<g pointer-events="none">${wallInk}${wallMid}${wallTop}${wallCaps}</g>`;
+
     POIS.forEach((p, idx) => {
       if (!layers[p.ly] || (fogOn && !isVis(p.c, p.r))) return;
       const [x, y] = hPos(p.c, p.r);
+      if (p.cityGate) {
+        // Architectural Stone Gatehouse matching the auto-joined Lab City walls!
+        const open = !!(st && st.cityGates && st.cityGates[p.cityGate]);
+        const gMeta = {
+          west:  { flag: '#16a34a', accent: '#4ade80', glyph: '🌿', w: 12 },
+          north: { flag: '#475569', accent: '#cbd5e1', glyph: '📋', w: 12 },
+          east:  { flag: '#d97706', accent: '#facc15', glyph: '📏', w: 9  }, // 3 cm narrower!
+          south: { flag: '#dc2626', accent: '#38bdf8', glyph: '🧪', w: 12 }
+        }[p.cityGate] || { flag: '#facc15', accent: '#fde047', glyph: '🚪', w: 12 };
+        const aw = gMeta.w, ax = x - aw / 2;
+        const bars = open
+          ? `<rect x="${ax.toFixed(1)}" y="${(y - 10).toFixed(1)}" width="${aw}" height="3" fill="#334155" stroke="#18181b" stroke-width="1"/>`
+          : `<line x1="${(ax + aw * 0.28).toFixed(1)}" y1="${(y - 10).toFixed(1)}" x2="${(ax + aw * 0.28).toFixed(1)}" y2="${(y + 7).toFixed(1)}" stroke="#18181b" stroke-width="1.8"/>
+             <line x1="${(ax + aw * 0.5).toFixed(1)}" y1="${(y - 10).toFixed(1)}" x2="${(ax + aw * 0.5).toFixed(1)}" y2="${(y + 7).toFixed(1)}" stroke="#18181b" stroke-width="1.8"/>
+             <line x1="${(ax + aw * 0.72).toFixed(1)}" y1="${(y - 10).toFixed(1)}" x2="${(ax + aw * 0.72).toFixed(1)}" y2="${(y + 7).toFixed(1)}" stroke="#18181b" stroke-width="1.8"/>
+             <line x1="${ax.toFixed(1)}" y1="${(y - 3).toFixed(1)}" x2="${(ax + aw).toFixed(1)}" y2="${(y - 3).toFixed(1)}" stroke="#18181b" stroke-width="1.6"/>
+             <line x1="${ax.toFixed(1)}" y1="${(y + 2).toFixed(1)}" x2="${(ax + aw).toFixed(1)}" y2="${(y + 2).toFixed(1)}" stroke="#18181b" stroke-width="1.6"/>`;
+        markers += `<g style="cursor:pointer" data-poi="${idx}"><title>${escSvg(p.name)} (${p.c},${p.r})</title>
+          <ellipse cx="${x.toFixed(1)}" cy="${(y + 10).toFixed(1)}" rx="18" ry="5" fill="#0005"/>
+          <rect x="${(x - 16).toFixed(1)}" y="${(y - 15).toFixed(1)}" width="32" height="22" rx="2" fill="#78716c" stroke="#18181b" stroke-width="1.9"/>
+          <rect x="${(x - 17).toFixed(1)}" y="${(y - 20).toFixed(1)}" width="9" height="27" rx="1.5" fill="#a8a29e" stroke="#18181b" stroke-width="1.8"/>
+          <rect x="${(x + 8).toFixed(1)}" y="${(y - 20).toFixed(1)}" width="9" height="27" rx="1.5" fill="#a8a29e" stroke="#18181b" stroke-width="1.8"/>
+          <rect x="${(x - 18).toFixed(1)}" y="${(y - 24).toFixed(1)}" width="11" height="5" fill="#d6d3d1" stroke="#18181b" stroke-width="1.5"/>
+          <rect x="${(x + 7).toFixed(1)}" y="${(y - 24).toFixed(1)}" width="11" height="5" fill="#d6d3d1" stroke="#18181b" stroke-width="1.5"/>
+          <polygon points="${(x - 12.5).toFixed(1)},${(y - 32).toFixed(1)} ${(x - 12.5).toFixed(1)},${(y - 24).toFixed(1)} ${(x - 5).toFixed(1)},${(y - 28).toFixed(1)}" fill="${gMeta.flag}" stroke="#18181b" stroke-width="1.1"/>
+          <polygon points="${(x + 12.5).toFixed(1)},${(y - 32).toFixed(1)} ${(x + 12.5).toFixed(1)},${(y - 24).toFixed(1)} ${(x + 20).toFixed(1)},${(y - 28).toFixed(1)}" fill="${gMeta.flag}" stroke="#18181b" stroke-width="1.1"/>
+          <path d="M${ax.toFixed(1)},${(y + 7).toFixed(1)} L${ax.toFixed(1)},${(y - 5).toFixed(1)} A${(aw / 2).toFixed(1)},6 0 0,1 ${(ax + aw).toFixed(1)},${(y - 5).toFixed(1)} L${(ax + aw).toFixed(1)},${(y + 7).toFixed(1)} Z" fill="${open ? '#fef08a' : '#292524'}" stroke="#18181b" stroke-width="1.7"/>
+          ${bars}
+          <rect x="${(x - 8).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="16" height="4.5" fill="${gMeta.accent}" stroke="#18181b" stroke-width="1.1"/>
+          <circle cx="${(x + 16).toFixed(1)}" cy="${(y - 15).toFixed(1)}" r="7.5" fill="${open ? '#16a34a' : '#dc2626'}" stroke="#111" stroke-width="1.4"/>
+          <text x="${(x + 16).toFixed(1)}" y="${(y - 11.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">${open ? '✓' : '!'}</text>
+        </g>`;
+        if (showNames) labels += `<text class="cmap-pname" x="${x.toFixed(1)}" y="${(y + 25).toFixed(1)}" text-anchor="middle">${escSvg(p.name)}</text>`;
+        return;
+      }
       const sp = hasStudio && window.BV_STUDIO.poiSprite ? window.BV_STUDIO.poiSprite(p) : null;
       const animCls = (p.boss || p.den) ? 'exp-idle' : p.cove ? 'exp-bob' : p.odd === 'mendel' ? 'exp-float' : '';
       const animDel = animCls ? `animation-delay:-${(hash(p.c, p.r, 6) * 2.2).toFixed(2)}s;` : '';
@@ -1234,7 +1319,8 @@ const BL_EXP = (() => {
           msg = `Already refreshed at the Equilibrium waterfall today — come back tomorrow for another +2 Bonus Moves!`;
           info.innerHTML = `<b>🌿 Equilibrium Valley Spring:</b> ${msg}`;
         }
-        expPopup({ kicker: 'The Equilibrium Valley', title: 'Equilibrium Waterfall Spring', theme: 'empathy', pics: (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.mini) ? [{ src: window.BV_STUDIO.mini('sc_fountain'), w: 84, alt: 'Equilibrium Spring' }] : [], badge: res.ok ? '✨ +2 BONUS MOVES RESTORED!' : '🌿 ALREADY REFRESHED TODAY', body: `<p>${msg}</p>`, btn: 'Back to Equilibrium Valley →' });
+        const eqSpr = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve) ? window.BV_STUDIO.resolve('world', 'lm_eq_spring')[0] : null;
+        expPopup({ kicker: 'The Equilibrium Valley', title: 'Equilibrium Waterfall Spring', theme: 'empathy', pics: eqSpr ? [{ src: eqSpr.src, w: 120, alt: 'Equilibrium Waterfall Spring' }] : [], badge: res.ok ? '✨ +2 BONUS MOVES RESTORED!' : '🌿 ALREADY REFRESHED TODAY', body: `<p>${msg}</p>`, btn: 'Back to Equilibrium Valley →' });
         return;
       }
       if (!hubPanel) return;
@@ -1359,7 +1445,8 @@ const BL_EXP = (() => {
       const cur = unkey(st.at);
       const visPts = (st.visited || ['20,28']).map(unkey);
       const sight = (st.charms && st.charms.includes('ruler')) ? 3 : 2;
-      const isVis = (c, r) => !fogOn || visPts.some(p => hexDist(p, [c, r]) <= sight);
+      const inCakeland = (c, r) => c >= HEART_C0 && c < HEART_C0 + 20 && r >= HEART_R0 && r < HEART_R0 + 13;
+      const isVis = (c, r) => !fogOn || inCakeland(c, r) || visPts.some(p => hexDist(p, [c, r]) <= sight);
       if (hudStats && typeof BL_SYS !== 'undefined') {
         const adminFree = (typeof ADV !== 'undefined' && ADV.adminFreeMoves && ADV.adminFreeMoves());
         hudStats.textContent = `🪙 ${BL_SYS.getCoins()}c · 👣 ${adminFree ? '∞' : BL_SYS.getMoves()} moves · 📍 (${cur[0]},${cur[1]})`;
