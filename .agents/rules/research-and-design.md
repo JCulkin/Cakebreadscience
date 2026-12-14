@@ -66,7 +66,7 @@ All content, UI, print sheets, games, and teacher/family features on **cakebread
   - **Other (`staging-review/site-changes.json` → `items[]` → `#other`):** **ONLY** one-off standalone pages to read end-to-end (e.g. `/research/`, `/ai-use/`, `/how-to-use/`, `/how-to-use/science-of-learning.html`). **Do NOT log** general in-situ UI tweaks, buttons, filters, or individual interactives/widgets (those live in `/interactive/catalog.json` + `/interactive/review/`).
 - **Review-tool ergonomics:** Every diff/review tool must work cleanly one-handed on phone (tap/swipe to advance, zero slide animations) and support fast `Good` / `Bad + note` + top `Copy` handoff where applicable; Round 1 PPTX comparisons must walk a single unified monotonic timeline covering 100% of both PPTX and Draft slides when advancing from either side.
 
-## 9. Public Reference Pages (Keep Aligned)
-- **Teacher & family guide (with external links):** `/research/`
-- **Public AI transparency disclosure (DAIU + UK DfE 2026 + JCQ):** `/ai-use/`
-- **Curious-student deep dive (subtle link from `/how-to-use/`):** `/how-to-use/science-of-learning.html`
+## 9. Reference Pages (Keep Aligned — Staging-Only Until Approved)
+- **Teacher & family guide (with external links):** `/research/` *(currently 404-blocked on live via `netlify.toml` until teacher approves)*
+- **AI transparency disclosure (DAIU + UK DfE 2026 + JCQ):** `/ai-use/` *(currently 404-blocked on live via `netlify.toml` until teacher approves)*
+- **Curious-student deep dive (subtle link from `/how-to-use/`):** `/how-to-use/science-of-learning.html` *(currently 404-blocked on live via `netlify.toml` until teacher approves)*

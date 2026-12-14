@@ -17,7 +17,7 @@ description: Printable worksheets and booklets (printables/worksheets/, printabl
   - **Refutation:** at least one *"Spot the mistake" / "A student wrote… explain why this is wrong"* (KS4) or guided T/F-and-fix / circle-the-correction check (KS3/SA) targeting a real misconception from `/js/exam-traps.js` (`research-and-design.md` §2; original wording only).
   - **Examiner Key Words (`/js/key-words.js`):** reinforce the exact mark-earning terms for the sheet's spec points; avoid banned/vague exam phrasing (`amount of` for measurable quantities, `reliable` alone, `germs`, `enzymes are killed` outside refutation).
   - **Attempt-first self-marking (mark schemes):** `.howto` banner at the top (*mark in a different colour, add missing key words*), explicit bulleted credit points with **bolded key words** on extended answers, and **≥2 targeted `.tip` misconception notes** explaining *why* common slips lose marks.
-  - **Cross-layer glue (screen-only):** `printables/worksheets/science.html` links to Topic Booklets and 6-Marker Booklets; individual sheets inject screen-only (`@media print { display: none }`) Flashcards / Practice / Revision Notes links via `/printables/worksheets/sheet-links.js`.
+  - **Cross-layer glue & Print/PDF tools (screen-only):** `printables/worksheets/science.html` links to Topic Booklets and 6-Marker Booklets; `/printables/worksheets/sheet-links.js` injects top-bar **Print** & **Save PDF** buttons (plus `@media print`-hidden toast) and screen-only Flashcards / Practice (`?subs=` for multi-subtopic sheets) / Revision Notes links without touching worksheet HTML fingerprints.
 
 ## Products
 - **Worksheet** (KS4 and KS3 sets) and **Booklet** (whole topic, 10–14 pages). Built in teaching order
@@ -56,7 +56,7 @@ description: Printable worksheets and booklets (printables/worksheets/, printabl
   Otherwise make a Single Award twin `{code}_{name}_sa.html` (+ `_sa_ms.html`), 2 sides, one tag at the top of each version.
 - Single Award sheets are friendlier: no challenge sections, no open explain boxes — gap fills with word banks, circle-the-word, tables,
   tick boxes, matching, diagrams to read, room for calculations.
-- Sheets with no Single Award content are hidden from Single Award students (home page `SA_SKIP`).
+- Sheets with no Single Award content are hidden from Single Award students (`data-c="skip"` on `science.html`).
 
 ## Under review
 - Every new or changed sheet shows an **"Under review"** chip until the user approves it, and stays noindex/out of the sitemap while under review.
@@ -73,3 +73,8 @@ Applies to all worksheets, booklets, covers, hub banners, and shared icons (`img
 - **Consistent monoline SVG grids:** use pure rounded monoline line art (`fill="none"`, `stroke-linecap="round"`, `stroke-linejoin="round"`, zero gradients, zero OS emojis). Stick to two pixel-snapped grids: `24×24` (`2px` stroke, `2px` padding) for UI/cue icons, and `32×32` (`2.2px` stroke, `3px` padding) for subject emblems, optically balanced so circles/triangles match square visual weight.
 - **Greyscale & photocopy-first print rules:** every printable emblem and cover must have a dedicated `-bw.svg` greyscale counterpart (`#111` / `#1a1a1a` ink on white or light `#f3f3f3` paper via `@media print` — never dark toner blocks). Keep physical printed stroke widths `≥ 0.35 mm` (`2.2px` on `32×32` at `7.5 mm` = `0.52 mm`) so lines never drop out on school photocopiers.
 - **Accessibility:** always pair UI icons with visible text labels (`alt=""` on decorative pairings), rely on shape + negative space rather than colour alone, and keep `≥ 3:1` graphical contrast on screen (`≥ 7:1` for text headers).
+
+## Pre-Release Check Notes (from MAIN — 14 Dec 2026)
+MAIN applied these fixes in `printables/` (`0eb1f7b`) — please verify and run a pre-release sweep on your sheets/booklets:
+1. **What MAIN updated:** fixed `sheet-links.js` so the Save PDF toast never prints on Page 1 (`.cbs-print-toast` + `beforeprint` removal) and multi-subtopic Practice buttons pass `?subs=`; moved `1e5 — Moles 2` from Topic 2 into Topic 1 on `science.html`; guarded `/printables/worksheets/diff/banner.js` against live 404s on `science.html` and `booklets/index.html`; implemented smooth Catmull-Rom cubic Bezier curves for `ln.curve` in `booklet.js`.
+2. **Checks to run before release:** visually inspect curved graphs in `printables/booklets/` (screen + print preview) to confirm the smooth curves pass cleanly through plotted points; verify all `"Under review"` chips on `science.html` match `/admin/review.html` and `sitemap.xml`/`noindex`; check `printables/` for dead CSS/scripts or orphaned files; run `node tools/spec/build_index.js`, `node tools/test/audit_static.js`, `python tools/test/links.py .`, and `python tools/worksheets/build_diff.py` if any sheet changed.

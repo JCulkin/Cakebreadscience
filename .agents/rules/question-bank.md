@@ -43,7 +43,8 @@ description: The question bank (quiz/questions*.js, quiz/gens.js, js/diagrams.js
 
 ## Checks (after every change)
 - `node tools/spec-quiz/check_bank.js quiz` → **problems 0** (rolls each diagram id 40×, checks levels, enforces ≤26% length bias per subject, `correct <= maxWrong + 12` chars, no placeholder explanations, strict 3-option diagram allowlist, and warns on duplicate stems or `<12`-char explanations).
-- `node tools/spec/build_index.js` → commit `js/spec-index.js`.
+- `node tools/test/audit_static.js` → validates `lessons/assets/exam-bank/manifest.json` counts/mark sums, `diagq` references, and zero syntax/JSON errors.
+- `node tools/spec/build_index.js` → commit `js/spec-index.js` if changed.
 - Any change re-queues the question for the user's review automatically (fingerprint). If he asked for the edit on a checked question:
   `node tools/review/keep.js q <ids> --why "user asked: …"` and commit `admin/review-approved.json`.
 
@@ -54,3 +55,9 @@ Lessons load the same shared `/js/diagrams.js`, `/js/cells.js`, and `/js/diagq.j
 
 ## Key words — `/js/key-words.js`
 - See `.agents/rules/flashcards.md` for the single-source-of-truth rules (`window.KEYWORDS`, optional `'DA'` Single Award flag, Review → Key words).
+
+## Pre-Release Check Notes (from MAIN — 14 Dec 2026)
+MAIN applied these fixes across Exam Qs files (`0eb1f7b`) — please review and run a pre-release audit:
+1. **What MAIN updated:** fixed 3 generators in `quiz/gens.js` (`P1.15-g1` non-negative net force, `B2.66-g1` exact integer pulse pairs, `P7.8-g1` real periodic-table symbols incl. `Po → At/Bi`); marked `P1c-06` part `(b)` & top-level as `DA`-only in `lessons/assets/exam-bank/P1c.json` (and updated `manifest.json`); fixed 10 SVG clip/overlap/ID-collision bugs in `js/diagrams.js` (`chrom`, `photo`, `gut`, `penetration`, `respiration`, `starlife`, `starchleaf`, `fission`, `alkali`, `halogens`).
+2. **Teacher-flagged priority audit:** the teacher specifically asked for a human-review / visual pass over procedural diagram makers in `/js/diagrams.js` (especially Biology makers like `DG.gut` rendered in `/quiz/diagram-lab.html` and lesson `2e2` S23–S28), as some procedural drawings may need redesign or replacement.
+3. **Checks to run before release:** confirm the 3 fixed generators (`P1.15-g1`, `B2.66-g1`, `P7.8-g1` — currently queued as "Changed" in `/admin/review.html`) look clean; scan `quiz/gens.js`, `js/diagrams.js`, `js/diagq.js`, and `lessons/assets/exam-bank/*.json` for dead/duplicate helpers or DA/SA mismatches (`P1.15` etc.); run `node tools/spec-quiz/check_bank.js quiz` (`problems 0`), `node tools/test/audit_static.js`, and local Playwright `e2e_journeys.py` + `smoke.py`.

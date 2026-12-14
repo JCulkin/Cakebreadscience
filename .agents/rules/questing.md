@@ -66,23 +66,24 @@ description: Breadventure Land (breadventure/) — the revision game, its engine
 - `ADV.S` = this browser's copy of the map state, owned by one account (`S.owner`; shared school computers reset it).
 
 ## Breadventure Land — `bland.js` (BL) + `adventurer-map.html`
-- One shared world in RTDB `bland/`: `world` (day, chapter, boss health, hits, chests, finds, log…), `state/{uid}` (position, health, mana,
-  moves, bonus, camp, brews…), `pub/{uid}` (public profile incl. `fx`). Any signed-in player can write `world` and `state` (needed for the
-  night); `pub` is own-only. Known trade-off: trusted, small group.
-- **Moves happen instantly** (user's rule) except boss fights: camp on a boss square, one attack per move, fought at midnight with everyone
-  camped there (`BL.resolve`, run by the first browser to open the map after midnight). Walking away refunds the camp.
-  Small monsters = one bank question each. 6 moves on day one, +2 a night (bank up to 4), +1 for the day's first revision;
-  teacher's extra moves in `state.bonus` (`BL.movesOf(st)` = moves + bonus — use it everywhere moves are shown).
+- One shared world in RTDB `bland/`: `world` (day, lock, chests, finds, log…), `state/{uid}` (position, health, mana, moves, bonus, camp, brews, personal `chapter`, `beat`, `wrestleDay`…), `pub/{uid}` (public profile incl. `fx`, admin-locked `admin`), and `exp/{uid}` (Chapters 3–11 mainland state; stays teacher-only on live via `CONTINENT_LIVE = false`).
+- **Moves happen instantly** (user's rule) except boss fights: camp on a boss square, one attack per move, fought at midnight with everyone camped there (`BL.resolve`, run by the first browser on live after midnight; staging does not run live nights). Walking away refunds the camp. Small monsters = one bank question each. 6 moves on day one, +2 a night (bank up to 4), +1 for the day's first revision; teacher's extra moves in `state.bonus` (`BL.movesOf(st)` = moves + bonus — use it everywhere moves are shown).
 - Treasure chests spawn each night, visible through the fog, first to reach one wins it (claimed by transaction), some are mimics.
-- Dungeons = floors of bank questions (once a day each); the mine (5 floors) opens the Underworld (rows 17–25 of the same grid).
+- Dungeons = floors of bank questions (once a day each); the mine (5 floors) opens the Underworld (rows 17–33, incl. expansion rows 25–33). Flex Lactic roams the surface by date/time (`wrestleDay`). Admin test tools (🧙) run private boss copies.
 - The night writes `world` field by field and players' states only in `NIGHT_FIELDS`, so it can't overwrite someone moving at that moment.
-- **School Wi-Fi resilience (`js/firebase-config.js` `CBSNet` + `netlify.toml` `/_fb/rtdb/*`, `/_fb/fs/*`):** all `bland.js` reads/writes/transactions and Questing/To-do Firebase calls fall back to same-origin HTTPS REST through Netlify proxies (with Firestore `experimentalAutoDetectLongPolling: true`). When disconnected or a save fails, `adventurer-map.html` stays strictly view-only (locking all movement/actions) and exposes a bottom-of-screen diagnostic panel with `CBSNet.probe()`.
+- **School Wi-Fi resilience (`js/firebase-config.js` `CBSNet` + `netlify.toml` `/_fb/rtdb/*`, `/_fb/fs/*`):** all `bland.js` reads/writes/transactions and Questing/To-do Firebase calls fall back to same-origin HTTPS REST through Netlify proxies (with Firestore `experimentalAutoDetectLongPolling: true`). When disconnected or a save fails, `adventurer-map.html` stays strictly view-only and surfaces `CBSNet.reportSaveFailure` / `CBSNet.probe()`.
 
 ## Flashcards — `/Flashcards/`
 - See `.agents/rules/flashcards.md` for full rules (data, permanent IDs, SM-2, Single Award, deep links, and `js/key-words.js`).
 - Card secured = Good/Easy on two different days (counts for up to half of a spec point's securing target). Today's cards (≤ 15) done = the day's revision (+1 move, loot).
 
 ## Admin pieces for the game
-- `/admin/showcase.html` = everything in the game drawn live from the files (open without sign-in; holds no student data).
+- `/admin/showcase.html` = everything in the game drawn live from the files (staging-only — 404-blocked on live `cakebreadscience.com` via `netlify.toml`).
 - Admin → Breadventure Land tab: players, bosses, give extra moves, drop/remove chests, run tonight's night now.
 - Admin → Students → a student → "Their character" (gear, bag, map state, last night's report, activity log `users/{uid}.questing.log`).
+
+## Pre-Release Check Notes (from MAIN — 14 Dec 2026)
+MAIN ran a full non-game audit + cleanup (`0eb1f7b`) and intentionally left `breadventure/` untouched for this chat. Before the next release (`staging` → `main`), please run a full bug, rules, and anti-bloat pass on `breadventure/`:
+1. **Hardened Firebase rules alignment (`firebase/database.rules.json`, `firebase/firestore.rules`):** verify every `breadventure/` write complies with the new rules — `bland/state/$uid/{beat,chapter}`, `bland/world/lock/dayNum`, `bonus` conservation, `specQuiz.hide` anti-tamper, `specQuizBoard/$uid` (`name <= 40`, `hide`), and **child-scoped `school/.read`** (confirm nothing in `breadventure/` reads bare `school` or `school/review`).
+2. **Shared-PC & `CBSNet`/`CBSUI` cleanup:** ensure every sign-out path calls `CBSNet.clearSession()` (no leaked `localStorage`/`sessionStorage` keys across students), route all Firebase reads/writes through `CBSNet` (including `mergeMaps` on nested Firestore maps & `reportSaveFailure` on failure), and replace duplicate local `esc`/`within`/`IS_LIVE` helpers with `CBSUI`/`CBSNet` where loaded. Remove any dead/unused code or duplicate sprite/data blocks in `breadventure/` and `staging-review/breadventure-graphics.html`.
+3. **Verify locally before pushing:** run `node tools/test/audit_static.js`, `python tools/test/links.py .`, zero `4SD0`/`4BI1`/`4CH1`/`4PH1` codes in `.html`, AND local Playwright (`python -m http.server 8765 --bind 127.0.0.1`, then `python tools/test/e2e_journeys.py` and `python tools/test/smoke.py`), plus confirm GitHub Actions is green after pushing.

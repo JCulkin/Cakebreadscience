@@ -2,6 +2,9 @@
 
 `staging` and live `main` share the same Firebase project, so **do NOT publish the stricter `staging` rules until `staging` is merged to `main`** (otherwise live `main` clients that don't yet write `bland/world/lock/dayNum` or `nickPending` would get `PERMISSION_DENIED`).
 
+## Step 0 — Before Merging `staging` → `main`
+- Open **`/admin/#backup`** (on live `cakebreadscience.com`), click **Download full backup (.json)**, and save the JSON snapshot safely off-site before merging.
+
 ## Step 1 — Right Now (While Testing on `staging`)
 - **Realtime Database:** Keep live `main` rules, with ONLY the `bland/exp/$uid` block added (so Chapters 3–11 cloud sync works on staging without affecting live `main`).
 - **Firestore:** No changes needed right now — current live rules already allow Chapters 3–11 coin saves under `/users/{uid}`.
@@ -10,9 +13,9 @@
 Once the `staging` code is live on `main`, publish **both** full hardened rule files from this folder in the Firebase Console:
 
 1. **Realtime Database → Rules → Publish:** paste the full contents of [`firebase/database.rules.json`](./database.rules.json)
-   - Enables the hardened `bland/world/lock` (`dayNum` clock validation), `bland/state/$uid`, `bland/pub/$uid`, `specQuizBoard/$uid`, and `bland/exp/$uid` (`moves <= 10`) rules.
+   - Enables hardened `bland/world/lock` (`dayNum` clock validation), `bland/state/$uid` (`beat`, `chapter`, `bonus` conservation), `bland/pub/$uid`, `bland/exp/$uid` (`moves <= 10`), `specQuizBoard/$uid` (`name <= 40`, anti-tamper `hide`), `gameScores` validation, `musicBook` validation, `gameLog` admin write, and **child-scoped `school/.read`** (admin-only `school/review`, own-read `school/pastPaperChecks/$uid`, signed-in read on `taught`/`assign`/`guides`/`pastPapers`).
 2. **Firestore Database → Rules → Publish:** paste the full contents of [`firebase/firestore.rules`](./firestore.rules)
-   - Enables the hardened nickname (`nickPending`), `yearBy`, `coins <= 100000`, and `xp <= 500000` validation rules.
+   - Enables null-safe validation helpers, `nickPending`, `yearBy` (`'self'`), `coins <= 100000`, `xp <= 500000`, and blocks non-admins from clearing `specQuiz.hide == true`.
 
 ## Breadventure Land personal progression (added 12 Dec 2026)
 - **Rules included in Step 2 above:** `firebase/database.rules.json` now also locks `bland/state/$uid/beat`, `bland/state/$uid/chapter`, and `bland/pub/$uid/admin` so students cannot self-edit their chapter, boss kills, or admin flag, while allowing new-player `join()` (`chapter: 1`, empty `beat: {_v: 1}`), night-run updates, and admin edits. (Do NOT publish before merging `staging` → `main`.)

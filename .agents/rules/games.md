@@ -11,7 +11,7 @@ description: Games and interactives (interactive/cell-game, elements-game, typin
 - **Interactives vs Widgets (strict distinction):**
   - **Interactives (`/interactive/<name>/`):** full standalone pages linked from hubs, spec trackers, and lessons (e.g. `solar-system`, `star-lifecycle`, `living-cell`, `cell-game`, `waves`, `chemical-tests`, `carbon-allotropes`).
   - **Widgets (`data-comp="..."` in `lessons/assets/{bio,chem,phys}.js`):** smaller, focused single-concept applets built specifically to sit inside Class Slides and Revision Notes — NOT standalone `/interactive/` pages (e.g. `enzyme-denat`, `membrane-lab`, `carbon-trio`, `crystal-infinite`, `conduct-test`, `heat-state`).
-- **Master database (`/interactive/catalog.json`):** machine-readable inventory of every standalone interactive (`standalone`), every lesson-embedded widget (`lessonWidgets`), spec mappings, status (`live`/`staging`/`planned`), known issues, and reference benchmarks. Other chats (Lessons, Printables, Exam Qs, Flashcards) should query this file before linking or requesting new tools; keep it updated whenever interactives or widgets are added, fixed, or approved.
+- **Master database (`/interactive/catalog.json`):** machine-readable inventory of every standalone interactive (`standalone`), every lesson-embedded widget (`lessonWidgets`), spec mappings, status (`live`/`staging`/`planned`/`retire-candidate`), known issues, and reference benchmarks. Other chats (Lessons, Printables, Exam Qs, Flashcards) should query this file before linking or requesting new tools; keep it updated whenever interactives or widgets are added, fixed, or approved.
 - **Curriculum interactives** (`Elements 1–20`, `What The Cell`, `Type Fast or Perish v2`, `Physics Equations`, `Waves`, `Chemical Tests`, `Food Webs`, etc.) build **visual/symbolic automaticity & fluency** so core facts don't clog working memory during multi-step AO2/AO3 problems (indexed in `tools/spec/build_index.js`).
 - **`Elevenstudents/`** are student-made reward games — keep them clearly separate from core curriculum tools and gated behind `/js/game-gate.js`.
 
@@ -22,7 +22,7 @@ description: Games and interactives (interactive/cell-game, elements-game, typin
   or `data-pos="bottom"`).
 
 ## Leaderboards — `/js/leaderboards.js` (LB), page `/leaderboards/`
-- RTDB `gameScores/<board>/<uid>` = {name, score, t, extra}, best kept (transaction). Name = approved Questing name, else first name + initial.
+- RTDB `gameScores/<board>/<uid>` = {name, score, t, extra}, best kept (transaction via `CBSNet`). Name = approved Questing name, else first name + initial. Sign-out calls `CBSNet.clearSession()`.
 - Boards `elements_{s1|s2|all}_{rounds|random}`, `cell_{normal|hard}_{full|all}`, `typing_v2_{sprint|storm}` (with `typing_{sprint|storm}` + `typingHighScores` kept read-only as the v1 archive). Old name-only boards
   (`elements20HighScores`, `typingHighScores`) are read-only history: never delete them. A new board path needs a Firebase rule from the user if `gameScores` doesn't use a `$board` wildcard.
 
@@ -32,7 +32,7 @@ description: Games and interactives (interactive/cell-game, elements-game, typin
   Only spec 2.2 structures + plasmid / circular chromosome are named.
 - **Elements 1–20** `/interactive/elements-game/`: spec C1.14–1.24, 1.37–1.38; table design "D" (user's); solo and team modes.
 - **Type Fast or Perish v2** `/interactive/typing-game/`: draws directly from `/js/key-words.js` (plus core Double-Award spec terms, UK spelling, zero Separate-Science-only words) + silly phrases (no named creators, no swearing). Uses `typing_v2_{sprint|storm}` boards with read-only access to the archived v1 leaderboards.
-- Older: Physics Equations Trainer, Waves (live); Stock Market Challenge (test page). `interactive/organisms/images/` licences unknown.
+- Curriculum trainers & labs (all tracked in `/interactive/catalog.json`): Physics Equations Trainer, Waves, and Physics Long Answers (`index.html` + `learned.html`) load `/js/course.js` to filter Double-Award-only items for Single Award students. Stock Market Challenge is a test page. `interactive/organisms/` is `retire-candidate` (image licences unknown).
 - Images from the web: only CC0 / public domain / CC BY / CC BY-SA, record title, author, licence, URL, and publish credits.
 
 ## Eleven Students — `/Elevenstudents/` (students' own AI-made games)
@@ -49,3 +49,8 @@ description: Games and interactives (interactive/cell-game, elements-game, typin
 - p5.js gotchas: a phone tap fires `mousePressed` twice (ignore presses within 400 ms of a state change); scale movement by `deltaTime`
   (120 Hz screens); `touchMoved(){return false}` + `touch-action:none` to stop dragging scrolling the page.
 - Test on desktop and a phone size with real taps: no page errors, no sideways overflow, and wait 3 s untouched (games that end on their own).
+
+## Pre-Release Check Notes (from MAIN — 14 Dec 2026)
+MAIN applied these fixes in `interactive/` (`0eb1f7b`) — please verify and run a pre-release audit across `/interactive/*` and `lessons/assets/{bio,chem,phys}.js`:
+1. **What MAIN updated:** added Single Award filtering (`/js/course.js`) to `physics-long-answer/{index,learned}.html`, `physics-equations/index.html` (also now selects Topic 8 by default), and `waves/index.html` (hides DA-only Doppler & `f = 1/T`); hardened `physics-long-answer/tracker.js` (`authSeq`, `loadFailed` write gate, `CBSNet.fsSetMerge` with dotted `mergeMaps`, `CBSNet.fsList`); fixed lactic acid isomer connectivity (`CH₃-CH(OH)-COOH`) in `respiration-lab/sim.js`; fixed pluralisation (`foxes`/`mice`) in `food-webs/index.html`; reconciled `interactive/catalog.json` (`elements-game` & `typing-game` `gate: "log"`, cleared resolved `physics-long-answer` note).
+2. **Checks to run before release:** visually verify `respiration-lab` anaerobic animal mode (`CH₃-CH(OH)-COOH`) and Single Award view on `physics-long-answer`, `physics-equations`, and `waves`; check all other `/interactive/*` sims & `bio.js`/`chem.js`/`phys.js` widgets for Single Award leaks, 390 px phone overflow/HUD overlap, shared-PC sign-out (`CBSNet.clearSession()`), duplicate helpers (`esc`/`within`), and unused assets/dead code; ensure `/interactive/catalog.json` matches every HTML page; run `node tools/test/audit_static.js`, `python tools/test/links.py .`, and local Playwright `e2e_journeys.py` + `smoke.py`.

@@ -17,7 +17,7 @@ description: Flashcards (Flashcards/) and Examiner Key Words (js/key-words.js) �
 - **Card IDs are permanent** (original Anki timestamps for existing cards; student SM-2 progress is stored in Firestore `users/{uid}.progress` keyed by `<deck>_<id>`). Never renumber, reuse, or delete an existing card ID.
 - Single Award: cards that test Double-Award-only detail on one of the 15 narrowed Single Award points carry `daOnly: true` (filtered out automatically when `CBSCourse.sa` is true).
 - Deep links supported by `Flashcards/index.html`: `?spec=B2.11`, `?sub=C1a`, `?topic=P3`, and `?subs=C1a,C2.5,C2.7&t=<title>` (used by Study Guides and Lessons).
-- Offline / school filter: must still draw and work in local browser storage if Firebase is blocked or slow (with timeouts on Firestore reads/writes).
+- Offline / school filter: must draw and work in local browser storage if Firebase is blocked or slow, route cloud reads/writes through `CBSNet` (`fsGet`/`fsSetMerge` with `mergeMaps`, surfacing `CBSNet.reportSaveFailure` if saves fail), and anchor SM-2 `nextReview` to local 04:00 so evening study is due the next school morning.
 
 ## Questing integration
 - Card secured = rated Good or Easy on **two different days**.
@@ -34,4 +34,9 @@ description: Flashcards (Flashcards/) and Examiner Key Words (js/key-words.js) �
 
 ## Checks & rebuilds
 - After changing any card's `spec` tag or adding/removing cards: regenerate `quiz/cards.js` (`CARD_COUNTS`), update `Flashcards/data/index.json` counts, run `node tools/spec/build_index.js`, and rebuild the staging diff with `python tools/staging/build_review_hub.py` (which diffs against the pinned baseline in `staging-review/flashcards-baseline.txt` so releasing `staging` → `main` never wipes unreviewed flashcards).
-- Run `node --check Flashcards/flashcards.js`, `python tools/test/links.py .`, and check 390 px phone layout. (Raw `.apkg` exports were removed from the repo once backed up off-repo; `Flashcards/data/*.json` is the live source of truth.)
+- Run `node tools/test/audit_static.js`, `python tools/test/links.py .`, and local Playwright `e2e_journeys.py` (which checks Family Quiz + 390 px phone layout) + `smoke.py`. (Raw `.apkg` exports were removed once backed up off-repo; `Flashcards/data/*.json` is the live source of truth.)
+
+## Pre-Release Check Notes (from MAIN — 14 Dec 2026)
+MAIN applied these fixes in `Flashcards/` (`0eb1f7b`) — please verify and run a pre-release audit:
+1. **What MAIN updated:** fixed 2 Chemistry card facts in `Flashcards/data/chemistry.json` (`1675764292105` molecular formula definition, `1681460212115` litmus solution); anchored SM-2 `nextReview` to local 04:00; cleared `sessionRequeuedDue` in `beginSession`; fixed `?deck=` to use `sessionMode: 'deck'` with SM-2 due ordering; respected Plain mode on session-complete; fixed `resetStudySession` + Firestore SDK non-merge reset (`CBSNet.fsSetMerge`); fixed `renderFamilyQuiz` enabled decks + Covered-in-class message + `<base href>` in `printFamilyQuiz`; deferred offline `handleUrlParams` to 9 s.
+2. **Checks to run before release:** check whether `staging-review/flashcards-diff.json` should be rebuilt (`python tools/staging/build_review_hub.py`) — **never advance `staging-review/flashcards-baseline.txt` unless the teacher explicitly asks**; verify `Flashcards/data/index.json` and `quiz/cards.js` counts match `data/*.json` and `SA_DA_CARDS` in `js/course.js`; audit `Flashcards/flashcards.js` and `js/key-words.js` for unused helpers/duplicate code (`CBSUI.esc` can replace local `esc` if `/js/cbs-ui.js` is loaded); run `node tools/test/audit_static.js` and local Playwright `e2e_journeys.py` + `smoke.py`.
