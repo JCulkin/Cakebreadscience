@@ -232,14 +232,17 @@ window.BL_LIVE = (() => {
     document.getElementById('wrDone').onclick = () => { m.classList.remove('on'); QE.busy = false; renderAll(); };
   }
 
+  let roamerBusy = false;
   async function runRoamer(ctx) {
     const rm = (ctx.roamerOverride && ROAMERS.find(r => r.id === ctx.roamerOverride)) || todayRoamer(ctx.QE.TODAY);
     if (rm.id === 'flex') return ctx.wrestle();
     const { S, QE, shared, isActiveTab, roamK, toast, persist, renderAll } = ctx;
-    if (!shared || !isActiveTab() || S.wrestleDay === QE.TODAY) return;
+    if (!shared || !isActiveTab() || roamerBusy || S.wrestleDay === QE.TODAY) return;
     if (S.at !== roamK()) { toast(`<b>${esc(rm.name)}</b> just wandered onto a nearby square — catch up!`); renderAll(); return; }
+    roamerBusy = true;
     S.wrestleDay = QE.TODAY;
     const lockedOk = await persist();
+    roamerBusy = false;
     if (!lockedOk) { S.wrestleDay = null; renderAll(); return; }
 
     QE.busy = true;
@@ -378,11 +381,11 @@ window.BL_LIVE = (() => {
       QE.game.lastLoot = it.id;
       D.got.push(`${ui('chest', 15)} ${esc(it.name)}`);
     } else {
-      S.coins += 10; D.coins += 10;
+      D.coins += 10; // finishInteractive adds D.coins to S.coins once
     }
   }
 
-  function finishInteractive(D, won, reasonHtml, ctx) {
+  async function finishInteractive(D, won, reasonHtml, ctx) {
     const { S, QE, ADV, P, k, MINE, persist, renderAll, LOG, BL } = ctx;
     if (D.coins > 0) S.coins += D.coins;
     QE.gameChanged();
@@ -390,7 +393,6 @@ window.BL_LIVE = (() => {
     const p = QE.takePool(), stNow = ADV.stats();
     if (p.hp) S.health = Math.min(stNow.hp, S.health + p.hp);
     if (p.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + p.mana);
-    persist();
     LOG('•', `${P.name}: ${won ? 'cleared' : won === false ? 'rope/floor snapped' : 'banked early'} · ${D.right} right, +${D.coins} coins`);
     const body = document.getElementById('dunBody'), m = document.getElementById('dunModal');
     body.innerHTML = `${BL.dungeonSVG ? BL.dungeonSVG(k, won ? P.rooms.length : D.floor, { unlockedEnd: k === MINE && S.under }) : ''}
@@ -398,9 +400,16 @@ window.BL_LIVE = (() => {
       ${D.broke ? `<p class="new">The last rock seam collapses into a glowing chamber! Behind it: a rusty lift cage, a long steel cable, and warm sulphur air rising from below. <b>The Underworld is open!</b> Stand at the Mine to ride the lift down any time.</p>` : ''}
       ${reasonHtml}
       <p>You answered <b>${D.right}</b> right${D.coins ? ` and banked <span class="lt">${D.coins} coins</span>` : ''}${D.got.length ? ', plus ' + D.got.map(g => `<span class="lt">${g}</span>`).join(', ') : ''}. Right answers here count towards securing spec points, just like a mission.</p>
-      <p class="small">The dungeon resets overnight — you can delve again tomorrow.</p>
-      <button class="btn gold" id="dunOut">Back to the map →</button>`;
-    document.getElementById('dunOut').onclick = () => { m.classList.remove('on'); QE.busy = false; renderAll(); };
+      <p class="small" style="color:#d4d4d8">The dungeon resets overnight — you can delve again tomorrow.</p>
+      <button class="btn gold" id="dunOut" disabled>Saving…</button>`;
+    await persist();
+    const outBtn = document.getElementById('dunOut');
+    if (outBtn) {
+      outBtn.disabled = false;
+      outBtn.textContent = 'Back to the map →';
+      outBtn.onclick = () => { m.classList.remove('on'); QE.busy = false; renderAll(); };
+      outBtn.focus();
+    }
   }
 
   /* Helper: ask a single real IGCSE question from ctx.nextQ() inside #dunBody */
@@ -410,7 +419,7 @@ window.BL_LIVE = (() => {
     let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : sh(q.o.map((o, j) => [o, j === 0]));
     if (q.svg && typeof DQ !== 'undefined') opts = DQ.order(opts, o => o[0]).opts;
     body.innerHTML = `${headerHtml}
-      <div class="small" style="margin-bottom:4px">${lvLabel(q)}</div>
+      <div class="small" style="margin-bottom:4px;color:#d4d4d8">${lvLabel(q)}</div>
       ${typeof DQ !== 'undefined' ? DQ.fig(q) : ''}
       <div class="dq">${nuc((q.tf !== undefined ? 'True or false? ' : '') + q.q)}</div>
       <div class="dopts">${opts.map(([t], j) => `<button class="dopt" data-idx="${j}">${nuc(t)}</button>`).join('')}</div>
@@ -474,7 +483,7 @@ window.BL_LIVE = (() => {
     const digNextQ = () => {
       const need = D.floor === NF - 1 ? 3 : 2;
       const q = ctx.nextQ(D.floor);
-      if (!q) { D.coins = D.bag; return finishInteractive(D, true, '<p>You cleared every seam in the shaft!</p>', ctx); }
+      if (!q) { D.coins = D.bag; return finishInteractive(D, null, '<p>You reached the end of today\'s question seam — your haul is safely banked!</p>', ctx); }
       askRealQ(q, `${shaftVisual()}<h2 style="margin:0">⛏️ Breaking Rock Seam (${D.stepInDepth + 1}/${need})</h2>`, qCtx, ok => {
         if (ok) {
           D.stepInDepth++;
@@ -516,11 +525,11 @@ window.BL_LIVE = (() => {
     QE.busy = true; m.classList.add('on');
     const qCtx = Object.assign({}, ctx, { onRight: () => { D.right++; if (D.right % 3 === 0) QE.earn({ mana: 1 }); } });
 
-    // 3 handcrafted 5x5 room layouts per dungeon (0=floor, 1=wall)
+    // 3 handcrafted 5x5 room layouts per dungeon (0=floor, 1=wall) — guaranteed reachable start(0,2), guard(3,2), exit(4,2) & rope(0,0)!
     const ROOM_WALLS = isHybrid
       ? [
           ['1,1', '3,1', '1,3', '3,3'],
-          ['2,0', '1,2', '3,2', '2,4'],
+          ['2,0', '1,1', '3,3', '2,4'],
           ['1,1', '2,1', '3,3', '1,3']
         ]
       : [
@@ -532,10 +541,11 @@ window.BL_LIVE = (() => {
     let room = null;
     const initFloor = f => {
       const walls = new Set(ROOM_WALLS[f % ROOM_WALLS.length]);
+      ['0,2', '3,2', '4,2', ...(isHybrid ? ['0,0'] : [])].forEach(k0 => walls.delete(k0));
       room = {
         walls,
         px: 0, py: 2,
-        chest: { x: 2, y: f === 1 ? 0 : 0, got: false },
+        chest: { x: 2, y: 0, got: false },
         guard: { x: 3, y: 2, calm: false },
         key: isHybrid ? null : { x: 2, y: 4, got: false },
         rope: isHybrid ? { x: 0, y: 0 } : null,
@@ -562,7 +572,7 @@ window.BL_LIVE = (() => {
         cleanupKey();
         const q = ctx.nextQ(D.floor);
         if (!q) { room.guard.calm = true; room.px = nx; room.py = ny; drawRoom(); return; }
-        askRealQ(q, `<h2 style="margin:0">${isHybrid ? '💎 Crystal Lattice Guardian' : '🦴 Fossil Stack Guardian'} · Floor ${D.floor + 1}</h2><div class="small">Answer right to calm it peacefully and clear the path! (${D.hp} hearts left)</div>`, qCtx, ok => {
+        askRealQ(q, `<h2 style="margin:0">${isHybrid ? '💎 Crystal Lattice Guardian' : '🦴 Fossil Stack Guardian'} · Floor ${D.floor + 1}</h2><div class="small" style="color:#d4d4d8">Answer right to calm it peacefully and clear the path! (${D.hp} hearts left)</div>`, qCtx, ok => {
           if (ok) {
             room.guard.calm = true;
             room.px = nx; room.py = ny;
@@ -644,14 +654,14 @@ window.BL_LIVE = (() => {
         cells.push(`<button type="button" data-rx="${x}" data-ry="${y}" title="${title}" ${adj ? '' : 'disabled'} style="aspect-ratio:1;font-size:22px;display:flex;align-items:center;justify-content:center;border:2.5px solid ${adj ? '#facc15' : '#18181b'};background:${bg};color:#fff;cursor:${adj ? 'pointer' : 'default'};border-radius:4px;box-shadow:${adj ? 'inset 0 0 0 1px #fde04788' : 'none'}">${glyph}</button>`);
       }
       body.innerHTML = `<h2 style="margin:0">${isHybrid ? '💎' : '🦴'} ${esc(P.name)} · Floor ${D.floor + 1}/${NF} (${esc(P.rooms[D.floor])})</h2>
-        <div class="small" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:4px 0 8px">
+        <div class="small" style="color:#d4d4d8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:4px 0 8px">
           <span><b>Hearts:</b> ${'❤️'.repeat(D.hp)}${'🖤'.repeat(2 - D.hp)} · <b>Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span>${isHybrid ? ` (${MULT[D.floor]}×)` : ''}</span>
           <span>${room.key ? (room.key.got ? '🗝️ Key Held' : '🗝️ Find Key') : '🏃 Rope = Bank · 🪜 Ladder = Deeper'}</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(5,56px);gap:5px;justify-content:center;background:#09090b;padding:10px;border:2px solid ${isHybrid ? '#38bdf8' : '#a8a29e'};border-radius:6px;margin:6px auto">${cells.join('')}</div>
         <p style="font-size:13.5px;margin:8px 0;background:#27272a;padding:7px 10px;border-left:4px solid #facc15">${esc(room.msg)}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
-          <span class="small">Tap a yellow-bordered square or press <b>Arrow / WASD</b> keys</span>
+          <span class="small" style="color:#d4d4d8">Tap a yellow-bordered square or press <b>Arrow / WASD</b> keys</span>
           ${isHybrid && D.bag > 0 ? `<button type="button" class="btn alt" id="rmBank" style="background:#16a34a;color:#fff;padding:4px 10px;font-size:13px">🏃 Bank ${D.bag}c &amp; Leave</button>` : ''}
         </div>`;
       body.querySelectorAll('[data-rx]').forEach(b => b.onclick = () => tryMove(+b.dataset.rx, +b.dataset.ry));

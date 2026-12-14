@@ -237,7 +237,7 @@ table.st th{background:var(--soft)}
 <script src="exp-dungeons.js?v=20261214d"></script>
 <script src="exp-endgame.js?v=20261215"></script>
 <script src="adventurer-shell.js?v=20261215"></script>
-<script src="live-extras.js?v=20261215b"></script>
+<script src="live-extras.js?v=20261215c"></script>
 <script>
 ADV.nav('map');
 const S = ADV.S, icon = ADV.icon, ui = ADV.ui;
@@ -825,21 +825,28 @@ async function delve(k) {
   actionBusy = true;
   /* Lock today's dungeon entry immediately so refreshing on Q1 cannot reroll questions or replay */
   S.delve = S.delve || {};
+  const prevDelve = S.delve[k];
   S.delve[k] = QE.TODAY;
   const lockedOk = await persist();
   actionBusy = false;
-  if (!lockedOk) { renderAll(); return; }
+  if (!lockedOk) { if (prevDelve === undefined) delete S.delve[k]; else S.delve[k] = prevDelve; renderAll(); return; }
   const P = PLACES[k], keys = new Set(); QE.allSubs().filter(s => P.subs.includes(s.key)).forEach(s => s.keys.forEach(x => keys.add(x)));
   let all = QUESTIONS.filter(q => keys.has(q.s));
   /* a Single Award course (/js/course.js) can leave a dungeon's theme thin: top up from the same topics, then the same science */
-  if (all.length < 12) { const tops = new Set(P.subs.map(x => x.replace(/[a-z]+$/, ''))), Ls = new Set(P.subs.map(x => x[0]));
+  if (all.length < 20) { const tops = new Set(P.subs.map(x => x.replace(/[a-z]+$/, ''))), Ls = new Set(P.subs.map(x => x[0]));
     all = all.concat(QUESTIONS.filter(q => !keys.has(q.s) && tops.has(q.s.split('.')[0])));
-    if (all.length < 12) all = all.concat(QUESTIONS.filter(q => !keys.has(q.s) && !tops.has(q.s.split('.')[0]) && Ls.has(q.s[0]))); }
+    if (all.length < 20) all = all.concat(QUESTIONS.filter(q => !keys.has(q.s) && !tops.has(q.s.split('.')[0]) && Ls.has(q.s[0]))); }
   const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const dgOk = typeof DQ !== 'undefined' && DQ.ok(), cap = list => { let n = 0; return list.filter(q => !q.dg || (dgOk && n++ < 2)); };   // at most 2 diagram questions of each sort per run
   /* difficulty levels (questions.js): floor 1 is levels 1–2, floor 2 adds a level 3, floor 3 onwards is levels 2–3; asked in level order */
-  const LV = [1, 2, 3].map(l => cap(sh(all.filter(q => (q.lv || 1) === l)))), PLAN = [[1, 1, 2, 2], [1, 2, 2, 3], [2, 2, 3, 3]];
-  const one = want => { for (const l of [want, want - 1, want + 1, want - 2, want + 2]) { const p = LV[l - 1]; if (p && p.length) return p.shift(); } return null; };
+  let LV = [1, 2, 3].map(l => cap(sh(all.filter(q => (q.lv || 1) === l)))), PLAN = [[1, 1, 2, 2], [1, 2, 2, 3], [2, 2, 3, 3]];
+  const one = want => {
+    for (const l of [want, want - 1, want + 1, want - 2, want + 2]) { const p = LV[l - 1]; if (p && p.length) return p.shift(); }
+    // Refill from shuffled pool if a long 5-depth mine run drains LV
+    LV = [1, 2, 3].map(l => cap(sh(all.filter(q => (q.lv || 1) === l))));
+    for (const l of [want, want - 1, want + 1, want - 2, want + 2]) { const p = LV[l - 1]; if (p && p.length) return p.shift(); }
+    return null;
+  };
   const take = n => PLAN[Math.min(n, 2)].map(one).filter(Boolean).sort((a, b) => (a.lv || 1) - (b.lv || 1)).map(QE.inst);
   if (typeof BL_LIVE !== 'undefined' && BL_LIVE.runInteractiveDungeon && (k === MINE || k === '9,23' || k === '11,17')) {
     const nextQ = fl => {
@@ -1029,8 +1036,15 @@ function renderPanel() {
     const done = (S.delve || {})[sel] === QE.TODAY, NF = P.rooms.length, dep = P.keep ? Math.min((S.depth || {})[sel] || 0, NF - 1) : 0;
     if (BL.dungeonSVG) h += BL.dungeonSVG(sel, dep, { preview: !P.keep, unlockedEnd: sel === MINE && S.under });
     if (P.keep) h += `<div class="loot">${ui('mine')} <b>You've dug down to floor ${dep + 1} of ${NF}.</b> ${S.under ? 'The lift at the bottom is open.' : 'You keep your place from day to day. Clear the bottom floor and you break through to whatever is making those noises.'}</div>`;
-    h += mine && shared ? (done ? `<div class="loot">${ui('torch')} You've explored it today. The rooms refill overnight: come back tomorrow.</div>` : `<div class="loot"><b>${NF} floors.</b> Each floor is a room of questions: get 3 right to clear it and take its loot. Two wrong and the floor throws you out.</div><div class="act"><button class="btn green" id="dunGo">${dep ? `Carry on from floor ${dep + 1}` : `Enter ${P.name}`} →</button></div>`)
-      : `<div class="loot"><b>${NF} floors of questions</b>, loot on every floor. Walk to the door to go in.</div>`;
+    const dunRule = sel === MINE
+      ? `<b>${NF}-Depth Push-Your-Luck Dig Shaft:</b> Dig deeper for 1× → 3× coin multipliers &amp; the Underworld Breakthrough at Depth 5, or haul your rope up early to bank safely!`
+      : sel === '9,23'
+        ? `<b>${NF} Walkable 5×5 Pixel Rooms:</b> Move tile-by-tile, open fossil chests, calm the Fossil Guard with a Biology question, grab the Brass Key &amp; unlock the exit!`
+        : sel === '11,17'
+          ? `<b>${NF} Walkable Delve-Floors (1× → 3×):</b> Explore crystal rooms, calm the Lattice Guardian, grab the chest — take the 🏃 Escape Rope to bank safely or the 🪜 Ladder Deeper for bigger loot!`
+          : `<b>${NF} floors.</b> Each floor is a room of questions: get 3 right to clear it and take its loot. Two wrong and the floor throws you out.`;
+    h += mine && shared ? (done ? `<div class="loot">${ui('torch')} You've explored it today. The rooms refill overnight: come back tomorrow.</div>` : `<div class="loot">${dunRule}</div><div class="act"><button class="btn green" id="dunGo">${dep ? `Carry on from depth ${dep + 1}` : `Enter ${P.name}`} →</button></div>`)
+      : `<div class="loot">${dunRule} Walk to the door to go in.</div>`;
     if (sel === MINE && S.under) h += mine && shared ? `<div class="act"><button class="btn gold" id="rideBtn" data-to="${LIFT}">${ui('lift')} Take the lift down to the Underworld ↓</button></div>` : `<div class="cap" style="margin-top:6px">${ui('lift')} Stand here to take the lift down to the Underworld.</div>`;
   }
   if (P && (sel === '0,4' || sel === '18,7')) {
