@@ -1066,7 +1066,9 @@ const BL_END = (() => {
       });
       return;
     }
+    const canAct = () => typeof window === 'undefined' || typeof window.BL_EXP_CAN_ACT !== 'function' || !!window.BL_EXP_CAN_ACT();
     if (hasVancePass) {
+      if (!canAct()) { if (panelEl) { panelEl.hidden = false; panelEl.innerHTML = `<div style="background:#fee2e2;color:#7f1d1d;padding:10px 12px;font-weight:700">🔒 View-only mode — reconnect to save progress.</div>`; } return; }
       s0.cityGates = s0.cityGates || {}; s0.cityGates.north = true; save(s0);
       let awTxt = '';
       if (typeof BL_SYS !== 'undefined') {
@@ -1107,6 +1109,7 @@ const BL_END = (() => {
         </div>`;
         const cl = panelEl.querySelector('#cgClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
         panelEl.querySelectorAll('[data-cga]').forEach(btn => btn.onclick = () => {
+          if (!canAct()) { const fb = panelEl.querySelector('#cgFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return; }
           const picked = q.opts[+btn.dataset.cga];
           recordSpecQ(q, !!(picked && picked.ok));
           if (picked && picked.ok) {
@@ -1190,6 +1193,9 @@ const BL_END = (() => {
         </div>`;
         const cl = panelEl.querySelector('#vnClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
         panelEl.querySelectorAll('[data-va]').forEach(btn => btn.onclick = () => {
+          if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+            const m = panelEl.querySelector('#vnMsg'); if (m) m.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
+          }
           const picked = q.opts[+btn.dataset.va];
           recordSpecQ(q, !!(picked && picked.ok));
           if (picked && picked.ok) {
@@ -1261,6 +1267,7 @@ const BL_END = (() => {
     const cakePort = comicSrc('adv', 'prof');
     if (typeof ADV === 'undefined' || !ADV.storyPopup) return;
     const finishPartner = () => {
+      if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) return;
       const curS = load();
       if (!curS.questsDone.includes('cake_partner')) {
         curS.questsDone.push('cake_partner'); save(curS);
@@ -1325,6 +1332,9 @@ const BL_END = (() => {
         const cl = panelEl.querySelector('#gwClose');
         if (cl) cl.onclick = () => { panelEl.hidden = true; };
         panelEl.querySelectorAll('[data-gwa]').forEach(btn => btn.onclick = () => {
+          if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+            const fb = panelEl.querySelector('#gwFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
+          }
           const picked = q.opts[+btn.dataset.gwa];
           recordSpecQ(q, !!(picked && picked.ok));
           if (picked && picked.ok) {
@@ -1426,6 +1436,9 @@ const BL_END = (() => {
         const cl = panelEl.querySelector('#hkClose');
         if (cl) cl.onclick = () => { panelEl.hidden = true; };
         panelEl.querySelectorAll('[data-hka]').forEach(btn => btn.onclick = () => {
+          if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+            const fb = panelEl.querySelector('#hkFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
+          }
           const picked = q.opts[+btn.dataset.hka];
           recordSpecQ(q, !!(picked && picked.ok));
           if (picked && picked.ok) {
@@ -1612,6 +1625,9 @@ const BL_END = (() => {
       const cl = panelEl.querySelector('#cfClose');
       if (cl) cl.onclick = () => { panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-cfa]').forEach(btn => btn.onclick = () => {
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+          const fb = panelEl.querySelector('#cfFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
+        }
         const picked = curQ.opts[+btn.dataset.cfa];
         recordSpecQ(curQ, !!(picked && picked.ok));
         if (picked && picked.ok) {

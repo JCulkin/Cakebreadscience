@@ -154,50 +154,69 @@
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="questing-engine.js"></script>
-<script src="adventurer-items.js"></script>
-<script src="adventurer-pixel.js"></script>
-<script src="bland.js"></script>
-<script src="adventurer-shell.js"></script>
-<script src="misconceptions.js"></script>
+<script src="questing-engine.js?v=20261214"></script>
+<script src="adventurer-items.js?v=20261214"></script>
+<script src="adventurer-pixel.js?v=20261214"></script>
+<script src="bland.js?v=20261214"></script>
+<script src="adventurer-shell.js?v=20261214"></script>
+<script src="misconceptions.js?v=20261214"></script>
 <script>
 ADV.nav('home');
 const S = ADV.S, $ = id => document.getElementById(id), s = ADV.stats(), ui = ADV.ui;
 $('meLinks').innerHTML = `<a class="btn alt" href="adventurer-wardrobe.html">${ui('shirt')} Wardrobe &amp; look</a>`;
 $('coinIc').innerHTML = ui('coin');
 $('nm').textContent = ADV.nick();
-$('ttl').textContent = '“' + (s.gear.set ? ADV_SETS[s.gear.set].title : 'Side Quest Enjoyer') + '”';
-$('fig').src = PIXEL.figure(ADV.eq(), ADV.look());
-const l = s.l, cap = ADV.levelCap(), cur = ADV.xpFor(l), next = ADV.xpFor(l + 1);
-$('lvl').textContent = `Level ${l}`;
-$('xpTxt').textContent = `${S.xp - cur} / ${next - cur} XP`;
-$('xpbar').style.width = Math.min(100, (S.xp - cur) / (next - cur) * 100) + '%';
-const toNextCap = ADV.toNextCap(), capped = ADV.rawLevel() > cap, nx = ADV.nextUnlock();
-if (capped) {
-  const rs = QE.readySummary ? QE.readySummary() : { readyQs: 0, finishablePts: 0, bestSub: null };
-  const btn = rs.bestSub
-    ? `<a class="btn gold" href="adventurer-mission.html?sub=${encodeURIComponent(rs.bestSub.key)}">${ui('sword', 14)} Finish ${rs.bestSub.subj} ${rs.bestSub.key.slice(1)} (${rs.bestSub.fin ? `${rs.bestSub.fin} pt${rs.bestSub.fin === 1 ? '' : 's'} ready` : `${rs.bestSub.rQs} ready today`}) →</a>`
-    : `<a class="btn alt" href="adventurer-mission.html">${ui('sword', 14)} Start a mission →</a>`;
-  const hint = rs.bestSub
-    ? `You have <b>${rs.readyQs} question${rs.readyQs === 1 ? '' : 's'}</b> ready to lock in today${rs.finishablePts ? ` (${rs.finishablePts} spec point${rs.finishablePts === 1 ? '' : 's'} ready to finish!)` : ''}.`
-    : `Come back tomorrow on a topic you started today to lock in your first spec points.`;
-  $('cap').className = 'capbox';
-  $('cap').innerHTML = `<b class="ct">${ui('unlock', 15)} Level ${cap + 1} is waiting!</b>`
-    + `Your XP is banked. Secure <b>${toNextCap} more spec point${toNextCap === 1 ? '' : 's'}</b> to unlock level ${cap + 1}${nx && nx.lv === cap + 1 ? ` (${nx.name})` : ''}.`
-    + `<div class="how"><b>How:</b> get 4 questions on the same spec point right first time on <b>2 different days</b> (flashcards count for up to 2). ${hint}</div>${btn}`;
-} else if (l < ADV.CAP_BASE) {
-  $('cap').innerHTML = `Levels 1–${ADV.CAP_BASE} come straight from XP. Past level ${ADV.CAP_BASE}, securing spec points raises your level cap.`;
-} else {
-  $('cap').innerHTML = `Level cap ${cap} · secure ${toNextCap} more spec point${toNextCap === 1 ? '' : 's'} to unlock level ${cap + 1}.`;
+function renderProfile() {
+  const sNow = ADV.stats();
+  $('nm').textContent = ADV.nick();
+  $('ttl').textContent = '“' + (sNow.gear.set ? ADV_SETS[sNow.gear.set].title : 'Side Quest Enjoyer') + '”';
+  try { $('fig').src = PIXEL.figure(ADV.eq(), ADV.look()); } catch (e) {}
+  const l = sNow.l, cap = ADV.levelCap(), cur = ADV.xpFor(l), next = ADV.xpFor(l + 1);
+  $('lvl').textContent = `Level ${l}`;
+  $('xpTxt').textContent = `${S.xp - cur} / ${next - cur} XP`;
+  $('xpbar').style.width = Math.min(100, Math.max(0, (S.xp - cur) / Math.max(1, next - cur) * 100)) + '%';
+  const prevNx = $('nextUnlock'); if (prevNx) prevNx.remove();
+  const toNextCap = ADV.toNextCap(), capped = ADV.rawLevel() > cap, nx = ADV.nextUnlock();
+  if (capped) {
+    const rs = QE.readySummary ? QE.readySummary() : { readyQs: 0, finishablePts: 0, bestSub: null };
+    const btn = rs.bestSub
+      ? `<a class="btn gold" href="adventurer-mission.html?sub=${encodeURIComponent(rs.bestSub.key)}">${ui('sword', 14)} Finish ${rs.bestSub.subj} ${rs.bestSub.key.slice(1)} (${rs.bestSub.fin ? `${rs.bestSub.fin} pt${rs.bestSub.fin === 1 ? '' : 's'} ready` : `${rs.bestSub.rQs} ready today`}) →</a>`
+      : `<a class="btn alt" href="adventurer-mission.html">${ui('sword', 14)} Start a mission →</a>`;
+    const hint = rs.bestSub
+      ? `You have <b>${rs.readyQs} question${rs.readyQs === 1 ? '' : 's'}</b> ready to lock in today${rs.finishablePts ? ` (${rs.finishablePts} spec point${rs.finishablePts === 1 ? '' : 's'} ready to finish!)` : ''}.`
+      : `Come back tomorrow on a topic you started today to lock in your first spec points.`;
+    $('cap').className = 'capbox';
+    $('cap').innerHTML = `<b class="ct">${ui('unlock', 15)} Level ${cap + 1} is waiting!</b>`
+      + `Your XP is banked. Secure <b>${toNextCap} more spec point${toNextCap === 1 ? '' : 's'}</b> to unlock level ${cap + 1}${nx && nx.lv === cap + 1 ? ` (${nx.name})` : ''}.`
+      + `<div class="how"><b>How:</b> get 4 questions on the same spec point right first time on <b>2 different days</b> (flashcards count for up to 2). ${hint}</div>${btn}`;
+  } else if (l < ADV.CAP_BASE) {
+    $('cap').className = 'cap';
+    $('cap').innerHTML = `Levels 1–${ADV.CAP_BASE} come straight from XP. Past level ${ADV.CAP_BASE}, securing spec points raises your level cap.`;
+  } else {
+    $('cap').className = 'cap';
+    $('cap').innerHTML = `Level cap ${cap} · secure ${toNextCap} more spec point${toNextCap === 1 ? '' : 's'} to unlock level ${cap + 1}.`;
+  }
+  if (nx && !capped) $('cap').insertAdjacentHTML('afterend', `<p class="small" id="nextUnlock" style="margin-top:5px">${ui('unlock')} <b>Next:</b> ${ui(nx.px)} ${nx.name} at level ${nx.lv}.</p>`);
+  const gx = k => (sNow.gear[k] ? ` + gear ${sNow.gear[k]}` : '') + (sNow.gear.set && ADV_SETS[sNow.gear.set].stat === k ? ` + ${ADV_SETS[sNow.gear.set].name} set ${sNow.set}` : '');
+  $('stats').innerHTML = [[`${ui('sword')} Strength`, sNow.str, 'str', `base ${ADV.BASE.str} + Physics ${S.secured.p} + level ${ADV.LV.str * l}${gx('str')}`, sNow.str / 70],
+    [`${ui('heart')} Health`, `${S.health}/${sNow.hp}`, 'hp', `base ${ADV.BASE.hp} + Biology ${S.secured.b} + level ${ADV.LV.hp * l}${gx('hp')}`, S.health / sNow.hp],
+    [`${ui('spark')} Magic`, sNow.mag, 'mag', `Chemistry ${S.secured.c} + level ${ADV.LV.mag * l}${gx('mag')} · boosts mana & Patch Up`, sNow.mag / 70],
+    ADV.can('spells') ? [`${ui('mana')} Mana`, `${S.mana}/${sNow.mana}`, 'mag', `for spells on Breadventure Land · +1 per flashcard, +1 per 3 right mission answers`, S.mana / sNow.mana]
+      : [`${ui('mana')} Mana`, `${ui('lock')} Lv ${ADV.unlockLv('spells')}`, 'mag', `mana and spells unlock at level ${ADV.unlockLv('spells')}`, 0]]
+    .map(([n, v, c, how, f]) => `<div class="stat"><span style="color:var(--${c})">${n}</span><div class="bar"><i style="width:${Math.min(1, Math.max(0, f)) * 100}%;background:var(--${c})"></i></div><span>${v}</span><small>${how}</small></div>`).join('');
+  if ($('sci')) $('sci').innerHTML = [['b', 'Biology', 'Health'], ['c', 'Chemistry', 'Magic'], ['p', 'Physics', 'Strength']].map(([k, n, st]) =>
+    `<div class="sci"><div class="top"><span style="color:var(--${k})">${n}</span><span>${S.secured[k]} / ${ADV.TOTAL[k]}</span></div><div class="bar"><i style="width:${S.secured[k] / ADV.TOTAL[k] * 100}%;background:var(--${k})"></i></div><small>→ ${st}</small></div>`).join('');
+  const itNow = S.lastLoot && ADV_ITEMS.find(i => i.id === S.lastLoot);
+  if ($('loot')) {
+    if (itNow) { $('lootTitle').textContent = 'Newest loot'; $('loot').innerHTML = `<div class="loot"><img class="px" src="${PIXEL.item(itNow.id)}" alt=""><div><b>${itNow.name}</b><br><span class="small">${ADV_TAG(itNow)}${ADV_STATS_TXT(itNow) ? ' · ' + ADV_STATS_TXT(itNow) : ''} · ${itNow.d}</span><br><a href="adventurer-wardrobe.html">Wear it →</a></div></div>`; }
+    else { $('lootTitle').textContent = 'Loot'; $('loot').innerHTML = `<p style="font-size:15px">Every mission drops an item. Finish today's mission to see what you get.</p>`; }
+  }
+  if ($('brews')) $('brews').innerHTML = !ADV.can('shop') ? `<span class="small">${ui('lock')} Brews and the Tuck Shop open at level ${ADV.unlockLv('shop')}.</span>`
+    : Object.entries(S.brews || {}).filter(([, q]) => q).map(([n, q]) => `${ui((BL.BREWS[n] || {}).px || 'flask')} ${(BL.BREWS[n] || {}).name || n} ×${q}`).join('<br>') || 'None';
+  if ($('coins')) $('coins').textContent = S.coins;
+  if ($('showMe')) $('showMe').checked = !QE.prog.hide;
 }
-if (nx && !capped) $('cap').insertAdjacentHTML('afterend', `<p class="small" id="nextUnlock" style="margin-top:5px">${ui('unlock')} <b>Next:</b> ${ui(nx.px)} ${nx.name} at level ${nx.lv}.</p>`);
-const gx = k => (s.gear[k] ? ` + gear ${s.gear[k]}` : '') + (s.gear.set && ADV_SETS[s.gear.set].stat === k ? ` + ${ADV_SETS[s.gear.set].name} set ${s.set}` : '');
-$('stats').innerHTML = [[`${ui('sword')} Strength`, s.str, 'str', `base ${ADV.BASE.str} + Physics ${S.secured.p} + level ${ADV.LV.str * l}${gx('str')}`, s.str / 70],
-  [`${ui('heart')} Health`, `${S.health}/${s.hp}`, 'hp', `base ${ADV.BASE.hp} + Biology ${S.secured.b} + level ${ADV.LV.hp * l}${gx('hp')}`, S.health / s.hp],
-  [`${ui('spark')} Magic`, s.mag, 'mag', `Chemistry ${S.secured.c} + level ${ADV.LV.mag * l}${gx('mag')} · boosts mana & Patch Up`, s.mag / 70],
-  ADV.can('spells') ? [`${ui('mana')} Mana`, `${S.mana}/${s.mana}`, 'mag', `for spells on Breadventure Land · +1 per flashcard, +1 per 3 right mission answers`, S.mana / s.mana]
-    : [`${ui('mana')} Mana`, `${ui('lock')} Lv ${ADV.unlockLv('spells')}`, 'mag', `mana and spells unlock at level ${ADV.unlockLv('spells')}`, 0]]
-  .map(([n, v, c, how, f]) => `<div class="stat"><span style="color:var(--${c})">${n}</span><div class="bar"><i style="width:${Math.min(1, f) * 100}%;background:var(--${c})"></i></div><span>${v}</span><small>${how}</small></div>`).join('');
+renderProfile();
 
 $('dayTitle').textContent = `Today · day ${S.dayNo || 1}`;   // S.day is the map's epoch day number, not the world's day
 let LIVE_PENDING = null;
@@ -218,14 +237,15 @@ function renderLand() {
     : ch < 3 ? `Chapter 2 · your quest: the monsters wake · ${BL.CH2.filter(x => hp[x] === 0).length}/3`
     : 'Chapter 3 · Across the Broken Bridge · mainland opens soon')
     + (S.under ? ' · ⛏️ Underworld open' : '');
-  const p = ADV.pending(), extra = s.gear.fx.revise ? 1 : 0, adminFree = ADV.adminFreeMoves && ADV.adminFreeMoves();
+  const p = ADV.pending(), sNow = ADV.stats();
+  const extra = sNow.gear.fx.revise ? 1 : 0, adminFree = ADV.adminFreeMoves && ADV.adminFreeMoves();
   const bonusMv = S.bonus || 0, normMv = Math.max(0, (S.moves || 0) - bonusMv);
   const cap = (S.joined === QE.TODAY ? BL.FIRST_MOVES : BL.MOVE_BANK) + 1 + extra;
   const mv = (p.move ? Math.max(normMv, Math.min(cap, normMv + p.move)) : normMv) + bonusMv;
-  const sNow = ADV.stats();
   const hpNow = Math.min(sNow.hp, (S.health ?? sNow.hp) + (p.hp || 0));
   const manaNow = Math.min(sNow.mana, (S.mana || 0) + (p.mana || 0));
   const camp = S.camp && BL.PLACES[S.camp.k];
+  document.querySelectorAll('#landKick ~ .small').forEach(x => x.remove());
   if (ADV.can('events')) { const ev = BL.eventOf(QE.TODAY); $('landKick').insertAdjacentHTML('afterend', `<div class="small" style="font-weight:700;color:#b45309">${ui(ev.px, 15)} ${ev.name}: <span style="font-weight:400;color:#333">${ev.text}</span></div>`); }
   const pendNote = LIVE_PENDING && (LIVE_PENDING.coins || (LIVE_PENDING.items || []).length)
     ? `<b>🎁 Overnight boss loot waiting on the map!</b> ` : '';
@@ -262,23 +282,11 @@ async function landLive() {
       S.plan = []; S.camp = st.camp && st.camp.day === w.day && st.at === st.camp.k ? st.camp : null; }
     S.chestsUp = w ? Object.keys(w.chests || {}).filter(k => !BL.isUnder(k) || st && st.under).length : 0;
     ADV.save();
-    if ($('brews')) $('brews').innerHTML = !ADV.can('shop') ? `<span class="small">${ui('lock')} Brews and the Tuck Shop open at level ${ADV.unlockLv('shop')}.</span>`
-      : Object.entries(S.brews || {}).filter(([, q]) => q).map(([n, q]) => `${ui((BL.BREWS[n] || {}).px || 'flask')} ${(BL.BREWS[n] || {}).name || n} ×${q}`).join('<br>') || 'None';
-    /* Refresh portrait, level & stat bars once auth resolves (so admin wizard look / level override show immediately) */
-    const sNow = ADV.stats();
-    try { $('fig').src = PIXEL.figure(ADV.eq(), ADV.look()); } catch (e) {}
-    if ($('lvl')) $('lvl').textContent = `Level ${sNow.l}`;
-    const gxNow = k => (sNow.gear[k] ? ` + gear ${sNow.gear[k]}` : '') + (sNow.gear.set && ADV_SETS[sNow.gear.set].stat === k ? ` + ${ADV_SETS[sNow.gear.set].name} set ${sNow.set}` : '');
-    if ($('stats')) $('stats').innerHTML = [[`${ui('sword')} Strength`, sNow.str, 'str', `base ${ADV.BASE.str} + Physics ${S.secured.p} + level ${ADV.LV.str * sNow.l}${gxNow('str')}`, sNow.str / 70],
-      [`${ui('heart')} Health`, `${S.health}/${sNow.hp}`, 'hp', `base ${ADV.BASE.hp} + Biology ${S.secured.b} + level ${ADV.LV.hp * sNow.l}${gxNow('hp')}`, S.health / sNow.hp],
-      [`${ui('spark')} Magic`, sNow.mag, 'mag', `Chemistry ${S.secured.c} + level ${ADV.LV.mag * sNow.l}${gxNow('mag')} · boosts mana & Patch Up`, sNow.mag / 70],
-      ADV.can('spells') ? [`${ui('mana')} Mana`, `${S.mana}/${sNow.mana}`, 'mag', `for spells on Breadventure Land · +1 per flashcard, +1 per 3 right mission answers`, S.mana / sNow.mana]
-        : [`${ui('mana')} Mana`, `${ui('lock')} Lv ${ADV.unlockLv('spells')}`, 'mag', `mana and spells unlock at level ${ADV.unlockLv('spells')}`, 0]]
-      .map(([n, v, c, how, f]) => `<div class="stat"><span style="color:var(--${c})">${n}</span><div class="bar"><i style="width:${Math.min(1, Math.max(0, f)) * 100}%;background:var(--${c})"></i></div><span>${v}</span><small>${how}</small></div>`).join('');
-    document.querySelectorAll('#landKick ~ .small').forEach(x => x.remove()); renderLand();
+    renderProfile();
+    renderLand();
   } catch (e) { console.warn('Cakelab: shared world not read', e); }
 }
-landLive(); QE.onChange(landLive);
+landLive(); QE.onChange(() => { renderProfile(); landLive(); });
 if (!S.storySeen) ADV.storyIntro();
 { const sg = QE.suggestion(), m = sg && typeof MISCON !== 'undefined' && MISCON[sg.key]; $('enemyIc').src = ADV.icon(m && ADV.ICONS[m.s] ? m.s : 'boss', sg ? { B: '#005e22', C: '#c8001e', P: '#d08000' }[sg.key[0]] : '#d08000'); }
 if (S.missionsToday) {

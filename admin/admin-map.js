@@ -149,7 +149,10 @@ function progressWire(el, fail) {
     ticked.forEach(k => { beat[k] = old[k] != null && BL.hasBeat(cur, k) ? old[k] : today; });
     const ch = BL.chapterOf({ beat, chapter: 1 });
     const upd = { beat, chapter: ch, camp: null, rev: (cur.rev || 0) + 1 };
-    if (typeof under === 'boolean') upd.under = under;
+    if (typeof under === 'boolean') {
+      upd.under = under;
+      if (!under && cur.at && BL.isUnder(cur.at)) upd.at = BL.HOME;
+    }
     await RT.ref('bland/state/' + u).update(upd);
     await BL.load(); return ch;
   };
@@ -196,7 +199,11 @@ function drawBland(msg) {
   el.querySelectorAll('[data-bset]').forEach(b => b.onclick = async () => { const k = b.dataset.bset, v = Math.max(1, Math.min(BL.PLACES[k].max, +el.querySelector(`[data-bhp="${k}"]`).value || 1));
     try { await RT.ref('bland/world/boss/' + k).set(v); await BL.load(); drawBland(`${BL.PLACES[k].name}: health set to ${v}.`); } catch (e) { fail(e); } });
   progressWire(el, fail);
-  $('blRun').onclick = async () => { try { const r = await BL.runNightIfDue(false); await BL.load(); drawBland(r ? `Night run for ${Object.keys(r.states).length} players.` : 'Someone else ran it just now.'); } catch (e) { fail(e); } };
+  const onStaging = /^staging--|^deploy-preview-/.test(location.hostname || '');
+  $('blRun').onclick = async () => {
+    if (onStaging) { drawBland('Night runs are paused on staging previews (shared database with live) so live students\' nights always run on live.'); return; }
+    try { const r = await BL.runNightIfDue(false); await BL.load(); drawBland(r ? `Night run for ${Object.keys(r.states).length} players.` : 'Someone else ran it just now.'); } catch (e) { fail(e); }
+  };
   $('blReset').onclick = async () => { if (!confirm('Reset Breadventure Land for everyone? Bosses, chapter, positions, fog and banked moves all start again. Coins and items already collected stay.')) return;
     try { const upd = { world: BL.newWorld() }; Object.entries(BL.states).forEach(([u, st]) => { upd['state/' + u] = Object.assign(BL.newState((BL.pubs[u] || {}).hp || 15), { pending: st.pending || null, rev: ((st && st.rev) || 0) + 1 }); });
       await RT.ref('bland').update(upd); await BL.load(); drawBland('The world has been reset.'); } catch (e) { fail(e); } };

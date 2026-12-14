@@ -220,16 +220,16 @@ table.st th{background:var(--soft)}
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="questing-engine.js"></script>
-<script src="adventurer-items.js"></script>
-<script src="adventurer-pixel.js"></script>
-<script src="bland.js"></script>
-<script src="exp-sprites.js"></script>
-<script src="exp-world.js"></script>
-<script src="exp-systems.js"></script>
-<script src="exp-dungeons.js"></script>
-<script src="exp-endgame.js"></script>
-<script src="adventurer-shell.js"></script>
+<script src="questing-engine.js?v=20261214"></script>
+<script src="adventurer-items.js?v=20261214"></script>
+<script src="adventurer-pixel.js?v=20261214"></script>
+<script src="bland.js?v=20261214"></script>
+<script src="exp-sprites.js?v=20261214"></script>
+<script src="exp-world.js?v=20261214"></script>
+<script src="exp-systems.js?v=20261214"></script>
+<script src="exp-dungeons.js?v=20261214"></script>
+<script src="exp-endgame.js?v=20261214"></script>
+<script src="adventurer-shell.js?v=20261214"></script>
 <script>
 ADV.nav('map');
 const S = ADV.S, icon = ADV.icon, ui = ADV.ui;
@@ -715,6 +715,7 @@ async function wrestle() {
       QE.tally('wrestle_win'); LOG('•', `Beat ${R.name} at arm wrestling: ${got.map(g => g.replace(/<[^>]+>/g, '').trim()).join(', ')}`);
     } else { S.coins = S.coins + 3; QE.tally('wrestle_loss'); LOG('•', `Lost an arm wrestle to ${R.name}`); }
     QE.gameChanged();
+    if (QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {});
     const pool = QE.takePool(), stNow = ADV.stats();
     if (pool.hp) S.health = Math.min(stNow.hp, S.health + pool.hp);
     if (pool.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + pool.mana);
@@ -807,10 +808,10 @@ async function delve(k) {
       const pool = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !i.exp && !(QE.game.bag || []).includes(i.id));
       if (pool.length) { const it = pool[Math.floor(Math.random() * pool.length)]; QE.game.bag = (QE.game.bag || []).concat(it.id); QE.game.lastLoot = it.id; D.got.push(`${ui('chest', 15)} ${it.name}`); }
       else { S.coins += 10; D.coins += 10; }
-      QE.gameChanged(); persist();   // save immediately so closing the tab on the victory screen never loses loot or Underworld unlock
+      QE.gameChanged(); if (QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {}); persist();   // save immediately so closing the tab on the victory screen never loses loot or Underworld unlock
       return end(true);
     }
-    QE.gameChanged(); persist();
+    QE.gameChanged(); if (QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {}); persist();
     body.innerHTML = `${stairs()}<h2 style="margin:0">Floor ${D.floor + 1} cleared</h2><p class="lt">+${c} coins.</p><p>Stairs lead down to <b>${P.rooms[D.floor + 1]}</b>. The questions get harder${D.floor === NF - 2 && !(k === MINE && S.under) ? ', and the bottom floor hides a brew and something to wear' : ''}. What you've found is yours either way.</p>
       <button class="btn gold" id="dunDeeper">Go deeper →</button> <button class="btn alt" id="dunLeave" style="background:#333;color:#fff">Leave with your loot</button>`;
     $('dunDeeper').onclick = () => { D.floor++; D.qs = take(D.floor); D.i = 0; D.ok = 0; D.no = 0; ask(); };
@@ -948,8 +949,9 @@ function renderPanel() {
   if (P && P.type === 'locked') {
     const dl = uwDoorState(sel);
     if (dl && dl.open) {
-      h += `<div class="loot" style="background:#dcfce7;border:2px solid #16a34a;padding:6px 8px;color:#14532d"><b>🚇 ${dl.id} Tunnel Open!</b> Linked from the mainland side — step straight through to <b>${esc(dl.label)}</b> for 0 moves!</div>`;
-      if (window.openExpContinent) h += `<div class="act"><button class="btn gold" id="uwStepBtn">🚇 Step Through to ${esc(dl.short)} (0 moves) →</button></div>`;
+      const beside = dist(unkey(S.at), unkey(sel)) <= 1;
+      h += `<div class="loot" style="background:#dcfce7;border:2px solid #16a34a;padding:6px 8px;color:#14532d"><b>🚇 ${dl.id} Tunnel Open!</b> Linked from the mainland side — ${beside ? `step straight through to <b>${esc(dl.label)}</b> for 0 moves!` : `walk beside this door to step straight through to <b>${esc(dl.label)}</b> for 0 moves.`}</div>`;
+      if (beside && shared && window.openExpContinent) h += `<div class="act"><button class="btn gold" id="uwStepBtn">🚇 Step Through to ${esc(dl.short)} (0 moves) →</button></div>`;
     }
   }
   const canScene = P && (P.type === 'sight' || P.type === 'locked' || P.type === 'cage' || P.type === 'worldboss'
@@ -1183,7 +1185,7 @@ document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || /TEXTAREA|INPUT|SELECT/.test((e.target && e.target.tagName) || '')) return;
   if (e.key === 'Escape') {
     if (document.querySelector('.advstory')) return;
-    if ($('modal').classList.contains('on')) { $('modal').classList.remove('on'); return; }
+    if ($('modal').classList.contains('on')) { $('modal').classList.remove('on'); showNewEmpathy(); return; }
     if ($('spellModal').classList.contains('on')) { $('spellModal').classList.remove('on'); return; }
     if (!$('dunModal').classList.contains('on')) { sel = null; renderAll(); }
     return;
@@ -1233,7 +1235,7 @@ function uwDoorState(k) {
 function stepThroughUwDoor(k) {
   if (!shared || !isActiveTab() || !canOpenContinent()) return;
   const dl = uwDoorState(k);
-  if (!dl || !dl.open || S.at !== k || typeof BL_SYS === 'undefined' || !window.openExpContinent) return;
+  if (!dl || !dl.open || dist(unkey(S.at), unkey(k)) > 1 || typeof BL_SYS === 'undefined' || !window.openExpContinent) return;
   const st = BL_SYS.load();
   st.at = dl.dest;
   st.visited = st.visited || [];
@@ -1573,6 +1575,7 @@ async function openChest(k) {
   const L = chestLoot(ch), m = $('dunModal'), body = $('dunBody'), RC = { common: '#9ca3af', uncommon: '#4ade80', rare: '#60a5fa', lowkey: '#a78bfa', unhinged: '#f472b6' };
   L.coins = coinsX(L.coins); S.coins = S.coins + L.coins;
   if (L.item) { QE.game.bag = QE.game.bag || []; QE.game.bag.push(L.item.id); QE.game.lastLoot = L.item.id; QE.gameChanged(); }
+  if (QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {});
   if (L.brew) { S.brews = S.brews || {}; S.brews[L.brew] = (S.brews[L.brew] || 0) + 1; }
   let bit = 0; if (L.mimic) { bit = FX().mimic ? 0 : hurtMe(3); QE.tally('mimics'); } else QE.tally('chest_' + ch.t);
   const mimicKo = S.health === 0;

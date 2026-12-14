@@ -1097,10 +1097,20 @@ const BL_EXP = (() => {
           : `<b>⛔ Completely Blocked (${b === 'mtn' ? 'Impassable Mountain' : b}):</b> Cannot walk or hop onto this hex — follow a road, bridge, or mountain pass.`;
         return;
       }
-      // Lab City 4 Bureaucratic Gates: stepping onto a closed gate triggers its 1-question check right away (0 moves wasted!)
+      // Lab City 4 Bureaucratic Gates (Saffron-City style): stepping onto a closed gate OR crossing Lab City's border in that direction triggers its 1-question check (0 moves wasted!)
       const cgPoi = POIS.find(p => p.c === c && p.r === r && p.cityGate);
-      if (cgPoi && !(st.cityGates && st.cityGates[cgPoi.cityGate]) && typeof BL_END !== 'undefined' && BL_END.openCityGate) {
-        BL_END.openCityGate(cgPoi.cityGate, hubPanel, draw);
+      const curB = biomeAt(cur[0], cur[1]);
+      let reqCityGate = cgPoi ? cgPoi.cityGate : null;
+      if (!reqCityGate && ((curB === 'labcity' && b !== 'labcity') || (curB !== 'labcity' && b === 'labcity'))) {
+        const otherB = curB === 'labcity' ? b : curB;
+        if (otherB === 'fungal' || (otherB === 'bridge' && c <= 26)) reqCityGate = 'west';
+        else if (otherB === 'shallows' || (otherB === 'bridge' && c > 26 && r >= 18)) reqCityGate = 'south';
+        else if (otherB === 'clock' || (otherB === 'bridge' && c > 26 && r < 18)) reqCityGate = 'east';
+        else if (['valley', 'static', 'sublimation', 'crammer'].includes(otherB)) reqCityGate = 'north';
+      }
+      if (reqCityGate && !(st.cityGates && st.cityGates[reqCityGate]) && typeof BL_END !== 'undefined' && BL_END.openCityGate) {
+        info.innerHTML = `<b>🚧 Lab City ${reqCityGate.toUpperCase()} Gate Closed:</b> Clear this bureaucratic check to pass (0 moves spent)!`;
+        BL_END.openCityGate(reqCityGate, hubPanel, draw);
         return;
       }
       // Enforce BOTH exact-hex AND zone-boundary Pacing Gates (impossible to walk around!)

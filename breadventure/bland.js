@@ -671,17 +671,13 @@ async function dropChests(n, kind) {
   made.forEach(k => { upd['world/chests/' + k] = w.chests[k]; }); if (made.length) await rtUpdate('bland', upd, 12000);
   world.chests = w.chests; return made;
 }
-/* Atomic claim-and-clear of overnight boss rewards so multiple tabs/devices can never double-collect */
+/* Atomic claim-and-clear of overnight boss rewards so multiple tabs/devices can never double-collect.
+   Callers always flush Firestore rewards BEFORE calling takePending(), so pending is never lost on network failure. */
 async function takePending() {
   let took = null;
   const r = await rtTx(`bland/state/${uid}/pending`, cur => { took = cur; return cur ? null : undefined; }, 10000).catch(e => { throw stepErr('Claim overnight rewards (bland/state/pending)', e); });
   if (r.committed && took) { if (states[uid]) states[uid].pending = null; return took; }
   return null;
-}
-async function restorePending(p) {
-  if (!p) return;
-  await rtTx(`bland/state/${uid}/pending`, cur => cur || p, 8000).catch(() => {});
-  if (states[uid] && !states[uid].pending) states[uid].pending = p;
 }
 /* Atomic application of revision Health/mana/+1 move into RTDB so two tabs/devices never credit the daily move twice */
 async function applyRevision({ hp = 0, mana = 0, move = 0, day, cap = 5, maxHp = 15, maxMana = 10 } = {}) {
@@ -819,6 +815,6 @@ return { SURF_ROWS, UNDER0, MINE, LIFT, ROWS_TXT, COLS, ROWS, T_AT, WATER, LAND,
   FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, SPELL_INFO, FLOOR_COINS, dungeonSVG, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
   CH2, MAX_CHAPTER, beatOf, hasBeat, keysFor, chapterOf, bossView, viewOf, ROAMER, roamerAt,
   get TODAY() { return todayNow(); }, dayNum, dstr, safeReport, safeReportLine, BOSS_MAX,
-  newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, restorePending, applyRevision, aid, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
+  newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, applyRevision, aid, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
   get world() { return world; }, get pubs() { return pubs; }, get states() { return states; }, get uid() { return uid; }, get myRev() { return myRev; } };
 })();

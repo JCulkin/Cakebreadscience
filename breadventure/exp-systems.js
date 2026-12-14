@@ -115,6 +115,7 @@ const BL_SYS = (() => {
       cityGates: {},
       shopBuffs: {},
       notesFound: [],
+      expBag: [],
       updatedAt: 0,
       localCoins: 100
     };
@@ -220,6 +221,9 @@ const BL_SYS = (() => {
         merged.questsDone = [...new Set([...(local.questsDone || []), ...(remote.questsDone || [])])];
         merged.bossesDefeated = [...new Set([...(local.bossesDefeated || []), ...(remote.bossesDefeated || [])])];
         merged.notesFound = [...new Set([...(local.notesFound || []), ...(remote.notesFound || [])])];
+        merged.expBag = [...new Set([...(local.expBag || []), ...(remote.expBag || [])])];
+        if (merged.activeSteed && !merged.steeds.includes(merged.activeSteed)) merged.activeSteed = merged.steeds[0] || null;
+        if (merged.activeFamiliar && !merged.familiars.includes(merged.activeFamiliar)) merged.activeFamiliar = merged.familiars[0] || 'tardigrade';
         for (const k of ['bio', 'chem', 'phys', 'rote']) {
           merged.guilds[k] = Math.max((local.guilds && local.guilds[k]) || 0, (remote.guilds && remote.guilds[k]) || 0);
           merged.rep[k] = Math.max((local.rep && local.rep[k]) || 0, (remote.rep && remote.rep[k]) || 0);
@@ -665,7 +669,7 @@ const BL_SYS = (() => {
         QE.game.bag.push(itemId);
         QE.game.lastLoot = itemId;
         try { if (QE.gameChanged) QE.gameChanged(); } catch (e) {}
-        try { if (QE.save) QE.save(); } catch (e) {}
+        try { if (QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {}); } catch (e) {}
       }
     }
     const s = load();
