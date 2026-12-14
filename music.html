@@ -1177,6 +1177,8 @@ const MusicStore = (() => {
     sideDocks: {},
     sideFsMap: {},
     mainFsMap: {},
+    colsMap: {},
+    unifiedSizesV1: true,
     fontSize: defaultFontSize()
   });
 
@@ -1195,9 +1197,16 @@ const MusicStore = (() => {
   if (!state.sideDocks || typeof state.sideDocks !== "object") state.sideDocks = {};
   if (!state.sideFsMap || typeof state.sideFsMap !== "object") state.sideFsMap = {};
   if (!state.mainFsMap || typeof state.mainFsMap !== "object") state.mainFsMap = {};
+  if (!state.colsMap || typeof state.colsMap !== "object") state.colsMap = {};
   if (!state.voicingModeChosen) state.voicingMode = "diagrams";
   if (state.chordPopupInst !== "piano" && state.chordPopupInst !== "guitar") state.chordPopupInst = "guitar";
   if (![1, 2, 3].includes(state.fsCols)) state.fsCols = state.fsTwoCol ? 2 : 1;
+  if (!state.unifiedSizesV1) {
+    // One-time cleanup: older versions overwrote global fontSize when exiting Fit mode
+    state.fontSize = defaultFontSize();
+    state.unifiedSizesV1 = true;
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) {}
+  }
   if (!state.fontSize || state.fontSize < 4 || state.fontSize > 48) state.fontSize = defaultFontSize();
 
   function writeLocal() {
@@ -1381,6 +1390,16 @@ const MusicStore = (() => {
       if (!state.mainFsMap) state.mainFsMap = {};
       if (fs == null) delete state.mainFsMap[id];
       else state.mainFsMap[id] = Math.round(fs * 2) / 2;
+      writeLocal();
+    },
+    getSongCols(id) {
+      const v = state.colsMap && state.colsMap[id];
+      return (v === 1 || v === 2 || v === 3) ? v : null;
+    },
+    setSongCols(id, n) {
+      if (!state.colsMap) state.colsMap = {};
+      if (n !== 1 && n !== 2 && n !== 3) delete state.colsMap[id];
+      else state.colsMap[id] = n;
       writeLocal();
     },
     pullRemote
@@ -1983,16 +2002,16 @@ function sideBoxFontMetrics(customSideFs) {
     const pianoMin = Math.max(120, Math.round(220 * scale));
     return { fs: lyricsFs, scale, tabFs, lyricsFs, nameFs, fretsFs, noteFs, svgSz, diagMin, pianoMin };
   }
-  const fs = MusicStore.state.fontSize || 17;
+  const fs = window.innerWidth <= 800 ? 14 : 17;
   const scale = fs / 17;
-  const tabFs = Math.max(3, Math.round(fs * 0.70 * 2) / 2);
-  const lyricsFs = Math.max(3, Math.round(fs * 0.88 * 2) / 2);
-  const nameFs = Math.max(4.5, Math.round(16.5 * scale * 2) / 2);
-  const fretsFs = Math.max(4, Math.round(13.5 * scale * 2) / 2);
-  const noteFs = Math.max(3.5, Math.round(12 * scale * 2) / 2);
-  const svgSz = Math.max(44, Math.round(134 * scale));
-  const diagMin = Math.max(68, Math.round(156 * scale));
-  const pianoMin = Math.max(120, Math.round(240 * scale));
+  const tabFs = Math.max(10.5, Math.round(12.5 * scale * 2) / 2);
+  const lyricsFs = window.innerWidth <= 800 ? 13.5 : 15.5;
+  const nameFs = Math.max(12, Math.round(16.5 * scale * 2) / 2);
+  const fretsFs = Math.max(10.5, Math.round(13.5 * scale * 2) / 2);
+  const noteFs = Math.max(10, Math.round(12 * scale * 2) / 2);
+  const svgSz = Math.max(96, Math.round(134 * scale));
+  const diagMin = Math.max(118, Math.round(156 * scale));
+  const pianoMin = Math.max(180, Math.round(240 * scale));
   return { fs, scale, tabFs, lyricsFs, nameFs, fretsFs, noteFs, svgSz, diagMin, pianoMin };
 }
 
@@ -2766,7 +2785,24 @@ function fitSideBoxOnly(sideW, availH, song, maxCap) {
     return packed;
   }
 
-  const hiSteps = Math.round((maxCap || 21) * 2);
+  let effMaxCap = maxCap || 21;
+  if (song && !sideBoxWantsExtraWidth(song)) {
+    let maxCh = 0;
+    for (const { box, renderAs } of getVisibleSideBoxes(song)) {
+      if (renderAs === "lyrics") {
+        for (const ln of (box.lines || [])) {
+          const t = lineText(ln).trim();
+          if (t.length > maxCh) maxCh = t.length;
+        }
+      }
+    }
+    if (maxCh > 16) {
+      const noWrapCap = Math.max(9.5, Math.floor(((sideW - 28) / (maxCh * 0.47)) * 2) / 2);
+      effMaxCap = Math.min(effMaxCap, noWrapCap);
+    }
+  }
+
+  const hiSteps = Math.round(effMaxCap * 2);
   balanceSideDiagGrids(sideW, null, false);
   const checkFits = (sFs) => {
     applySideTypography(sFs);
@@ -3143,7 +3179,7 @@ function applyLayoutSplit() {
   layout.classList.remove("side-bottom");
   const manualMainFs = lastRenderedSong ? MusicStore.getMainFs(lastRenderedSong.id) : null;
   const manualSideFs = lastRenderedSong ? MusicStore.getSideFs(lastRenderedSong.id) : null;
-  const effMainFs = manualMainFs != null ? manualMainFs : (MusicStore.state.fontSize || 17);
+  const effMainFs = manualMainFs != null ? manualMainFs : (window.innerWidth <= 800 ? 14 : 17);
   if (linesEl) {
     linesEl.style.fontSize = effMainFs + "px";
     document.getElementById("font-readout").textContent = effMainFs + "px";
@@ -3407,7 +3443,8 @@ function renderActiveSong() {
 
   const isFit = !!MusicStore.state.fitMode;
   document.body.classList.toggle("fit-mode", isFit);
-  const manualCols = document.body.classList.contains("fs-mode") ? (MusicStore.state.fsCols || 1) : 1;
+  const savedCols = MusicStore.getSongCols(s.id);
+  const manualCols = document.body.classList.contains("fs-mode") ? (savedCols != null ? savedCols : (MusicStore.state.fsCols || 1)) : 1;
   document.body.classList.toggle("fs-twocol", manualCols >= 2);
 
   const viewLines = transformLinesForChordMode(s.lines, MusicStore.state.chordMode || "all");
@@ -3418,9 +3455,11 @@ function renderActiveSong() {
   linesEl.classList.toggle("tab-clean", isCleanTab);
   linesEl.dataset.fitCols = "";
   linesEl.innerHTML = renderLinesHtml(viewLines, highlightedChord, isFit ? 1 : manualCols, isCleanTab);
-  linesEl.style.fontSize = MusicStore.state.fontSize + "px";
-  document.getElementById("font-readout").textContent = MusicStore.state.fontSize + "px";
-  document.getElementById("fs-font-readout").textContent = MusicStore.state.fontSize + "px";
+  const savedMainFs = MusicStore.getMainFs(s.id);
+  const startMainFs = savedMainFs != null ? savedMainFs : (window.innerWidth <= 800 ? 14 : 17);
+  linesEl.style.fontSize = startMainFs + "px";
+  document.getElementById("font-readout").textContent = startMainFs + "px";
+  document.getElementById("fs-font-readout").textContent = startMainFs + "px";
 
   refreshSideCardsOnly();
 }
@@ -3567,8 +3606,9 @@ function refreshSideCardsOnly() {
     MusicStore.setSideDock(lastRenderedSong.id, null);
     MusicStore.setSideFs(lastRenderedSong.id, null);
     MusicStore.setMainFs(lastRenderedSong.id, null);
+    MusicStore.setSongCols(lastRenderedSong.id, null);
     applyLayoutSplit();
-    showPinchHud("Reset to Auto-Fit");
+    showPinchHud("Reset to Default");
   });
 })();
 
@@ -3585,7 +3625,7 @@ function refreshSideCardsOnly() {
     const live = parseFloat(linesEl && linesEl.style.fontSize);
     if (Number.isFinite(live) && live > 0) return live;
     if (activeFit && activeFit.mainFs) return activeFit.mainFs;
-    return MusicStore.state.fontSize || 17;
+    return window.innerWidth <= 800 ? 14 : 17;
   };
 
   const applyMainPinchFs = (nextFs) => {
@@ -3598,8 +3638,6 @@ function refreshSideCardsOnly() {
     if (MusicStore.state.fitMode && activeFit) {
       activeFit.mainFs = fs;
       syncFitButtonsUI();
-    } else {
-      MusicStore.setPref("fontSize", fs);
     }
     showPinchHud(`Sheet ${fs}px`);
     return fs;
@@ -4092,12 +4130,14 @@ function toggleFullScreen() {
 }
 
 function cycleFsCols() {
-  const cur = (MusicStore.state.fitMode && activeFit) ? activeFit.cols : (MusicStore.state.fsCols || 1);
+  const savedCols = selectedId ? MusicStore.getSongCols(selectedId) : null;
+  const cur = (MusicStore.state.fitMode && activeFit) ? activeFit.cols : (savedCols != null ? savedCols : (MusicStore.state.fsCols || 1));
   const next = cur === 1 ? 2 : cur === 2 ? 3 : 1;
   if (MusicStore.state.fitMode && activeFit) {
-    MusicStore.setPref("fontSize", Math.max(4, Math.min(48, Math.round(activeFit.mainFs))));
+    if (selectedId) MusicStore.setMainFs(selectedId, Math.max(5, Math.min(44, activeFit.mainFs)));
     MusicStore.setPref("fitMode", false);
   }
+  if (selectedId) MusicStore.setSongCols(selectedId, next);
   MusicStore.setPref("fsCols", next);
   MusicStore.setPref("fsTwoCol", next >= 2);
   renderActiveSong();
@@ -4110,10 +4150,7 @@ function toggleFitMode() {
     MusicStore.setSideDock(selectedId, null);
     MusicStore.setSideFs(selectedId, null);
     MusicStore.setMainFs(selectedId, null);
-  } else if (!next && activeFit) {
-    MusicStore.setPref("fontSize", Math.max(4, Math.min(48, Math.round(activeFit.mainFs))));
-    MusicStore.setPref("fsCols", activeFit.cols);
-    MusicStore.setPref("fsTwoCol", activeFit.cols >= 2);
+    MusicStore.setSongCols(selectedId, null);
   }
   MusicStore.setPref("fitMode", next);
   renderActiveSong();
@@ -4159,18 +4196,22 @@ function toggleLabel(field, value) {
 }
 
 function adjustFont(delta) {
-  let base = MusicStore.state.fontSize;
-  const liveMain = selectedId ? MusicStore.getMainFs(selectedId) : null;
-  if (liveMain != null) base = Math.round(liveMain);
+  const linesEl = document.getElementById("sheet-lines");
+  const live = parseFloat(linesEl && linesEl.style.fontSize);
+  let base = Number.isFinite(live) && live > 0 ? live : (window.innerWidth <= 800 ? 14 : 17);
   if (MusicStore.state.fitMode && activeFit) {
-    base = Math.round(activeFit.mainFs);
-    MusicStore.setPref("fsCols", activeFit.cols);
-    MusicStore.setPref("fsTwoCol", activeFit.cols >= 2);
-    MusicStore.setPref("fitMode", false);
+    base = activeFit.mainFs;
   }
-  if (selectedId) MusicStore.setMainFs(selectedId, null);
-  MusicStore.setPref("fontSize", Math.max(4, Math.min(48, base + delta)));
-  renderActiveSong();
+  const next = Math.max(5, Math.min(44, Math.round((base + delta) * 2) / 2));
+  if (selectedId) MusicStore.setMainFs(selectedId, next);
+  if (linesEl) linesEl.style.fontSize = next + "px";
+  document.getElementById("font-readout").textContent = next + "px";
+  document.getElementById("fs-font-readout").textContent = next + "px";
+  if (MusicStore.state.fitMode && activeFit) {
+    activeFit.mainFs = next;
+    syncFitButtonsUI();
+  }
+  showPinchHud(`Sheet ${next}px`);
 }
 
 function stepSong(dir) {
