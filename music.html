@@ -545,8 +545,6 @@ body.is-resizing *{cursor:col-resize!important}
 .vmode{display:inline-flex;flex-shrink:0;border:1px solid var(--border-strong);border-radius:6px;overflow:hidden;background:var(--bg)}
 .vmode button{border:0;background:transparent;padding:3px 9px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;flex-shrink:0}
 .vmode button.active{background:var(--accent);color:var(--accent-fg)}
-.dock-sw{display:none}
-body.fit-mode .dock-sw{display:inline-flex}
 
 .voicing-grid{
   display:grid;
@@ -636,21 +634,6 @@ body.fit-mode .pchip{padding:6px 8px;gap:3px;border-radius:8px}
 body.fit-mode .voicing-grid,
 body.fit-mode .voicing-grid.diag-mode,
 body.fit-mode .piano-grid{gap:6px}
-body.fit-mode .sheet-layout.side-bottom{
-  flex-direction:column;gap:8px;align-items:stretch;
-}
-body.fit-mode .sheet-layout.side-bottom .sheet-splitter{display:none!important}
-body.fit-mode .sheet-layout.side-bottom .sheet-card{width:100%;flex:0 0 auto}
-body.fit-mode .sheet-layout.side-bottom .companion-desktop{
-  display:flex!important;width:100%!important;flex:0 0 auto!important;
-  flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:8px;
-}
-body.fit-mode .sheet-layout.side-bottom .companion-desktop .side-card{flex:1 1 240px;min-width:0}
-body.fit-mode .sheet-layout.side-bottom .lyrics-body{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
-  gap:8px 20px;align-items:start;
-}
 body.fit-mode .companion-mobile{display:none!important}
 
 /* Floating pinch-zoom HUD feedback pill */
@@ -1174,7 +1157,6 @@ const MusicStore = (() => {
     fsCols: 1,
     fitMode: false,
     sideWidths: {},
-    sideDocks: {},
     sideFsMap: {},
     mainFsMap: {},
     colsMap: {},
@@ -1194,7 +1176,6 @@ const MusicStore = (() => {
   if (!state.checked || typeof state.checked !== "object") state.checked = {};
   if (!state.final || typeof state.final !== "object") state.final = {};
   if (!state.sideWidths || typeof state.sideWidths !== "object") state.sideWidths = {};
-  if (!state.sideDocks || typeof state.sideDocks !== "object") state.sideDocks = {};
   if (!state.sideFsMap || typeof state.sideFsMap !== "object") state.sideFsMap = {};
   if (!state.mainFsMap || typeof state.mainFsMap !== "object") state.mainFsMap = {};
   if (!state.colsMap || typeof state.colsMap !== "object") state.colsMap = {};
@@ -1360,16 +1341,6 @@ const MusicStore = (() => {
       if (!state.sideWidths) state.sideWidths = {};
       if (px == null) delete state.sideWidths[id];
       else state.sideWidths[id] = Math.round(px);
-      writeLocal();
-    },
-    getSideDock(id) {
-      const v = state.sideDocks && state.sideDocks[id];
-      return (v === "right" || v === "bottom") ? v : null;
-    },
-    setSideDock(id, pos) {
-      if (!state.sideDocks) state.sideDocks = {};
-      if (pos !== "right" && pos !== "bottom") delete state.sideDocks[id];
-      else state.sideDocks[id] = pos;
       writeLocal();
     },
     getSideFs(id) {
@@ -2155,15 +2126,6 @@ function renderSideCards(song) {
     <button type="button" data-side-inst="guitar" class="${sideInst === "guitar" ? "active" : ""}">Guitar</button>
     <button type="button" data-side-inst="piano" class="${sideInst === "piano" ? "active" : ""}">Piano</button>
   </div>`;
-  let dockPlaced = false;
-  const takeDockHtml = () => {
-    if (dockPlaced) return "";
-    dockPlaced = true;
-    return `<div class="vmode dock-sw" role="group" aria-label="Side box position">
-      <button type="button" data-side-dock="right" title="Dock Side Box on the right (draggable divider)">Side</button>
-      <button type="button" data-side-dock="bottom" title="Dock Side Box along the bottom">Bottom</button>
-    </div>`;
-  };
 
   if (!hideChords && song.images && song.images.length) {
     const btns = song.images.map(src => {
@@ -2175,7 +2137,7 @@ function renderSideCards(song) {
     const imgTitle = song.imageTitle || "Chord Diagrams";
     const imgHead = song.images.length > 1 ? `${imgTitle} (${song.images.length})` : imgTitle;
     cards.push(`<section class="side-card">
-      <div class="side-head"><span class="side-title">${esc(imgHead)}</span><div style="display:inline-flex;align-items:center;gap:6px">${takeDockHtml()}<span class="side-hint">Tap to zoom</span></div></div>
+      <div class="side-head"><span class="side-title">${esc(imgHead)}</span><span class="side-hint">Tap to zoom</span></div>
       <div class="diag-grid">${btns}</div>
     </section>`);
   }
@@ -2199,7 +2161,6 @@ function renderSideCards(song) {
         <div class="side-head">
           <span class="side-title">${esc(box.title || `Guitar Chords (${items.length})`)}</span>
           <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
-            ${takeDockHtml()}
             ${instSwHtml}
             <div class="vmode">
               <button type="button" data-vmode="diagrams" class="${isDiag ? "active" : ""}">Diagrams</button>
@@ -2239,10 +2200,7 @@ function renderSideCards(song) {
       cards.push(`<section class="side-card">
         <div class="side-head">
           <span class="side-title">${esc(pianoTitle)}</span>
-          <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
-            ${takeDockHtml()}
-            ${instSwHtml}
-          </div>
+          ${instSwHtml}
         </div>
         <div class="piano-grid">${chips}</div>
         <div class="side-hint">Sky = bass/root · Green = chord tones · Tap to highlight in song.</div>
@@ -2250,7 +2208,7 @@ function renderSideCards(song) {
     } else if (renderAs === "riff") {
       const rLines = box.lines || [];
       cards.push(`<section class="side-card">
-        <div class="side-head"><span class="side-title">${esc(box.title || "Riff / Section Box")}</span>${takeDockHtml()}</div>
+        <div class="side-head"><span class="side-title">${esc(box.title || "Riff / Section Box")}</span></div>
         <div class="sheet-xscroll"><div class="sheet-mono side-riff-mono" data-riff-idx="${origIdx}">${renderLinesHtml(rLines)}</div></div>
       </section>`);
     } else if (renderAs === "lyrics") {
@@ -2269,7 +2227,7 @@ function renderSideCards(song) {
         return cls ? `<span class="${cls.trim()}">${esc(r[0])}</span>` : esc(r[0]);
       }).join("")}</div>`).join("")}</div>`).join("");
       cards.push(`<section class="side-card">
-        <div class="side-head"><span class="side-title">${esc(box.title || "Lyrics & Notes")}</span>${takeDockHtml()}</div>
+        <div class="side-head"><span class="side-title">${esc(box.title || "Lyrics & Notes")}</span></div>
         <div class="lyrics-body">${html}</div>
       </section>`);
     }
@@ -2478,45 +2436,6 @@ function estimateTightSideRightWidth(song, sideFs, maxSideW, availH) {
   return Math.max(168, Math.min(Math.round(needW), Math.round(maxSideW)));
 }
 
-function estimateSideBottomHeight(song, sideFs, availW) {
-  const m = sideBoxFontMetrics(sideFs);
-  const hideChords = MusicStore.state.chordMode === "none";
-  const isDiag = MusicStore.state.voicingMode !== "frets";
-  const visBoxes = getVisibleSideBoxes(song);
-  const cardCount = visBoxes.length + (!hideChords && song.images && song.images.length ? 1 : 0);
-  if (!cardCount) return 0;
-  const perCardW = Math.max(220, Math.floor((availW - (cardCount - 1) * 8) / cardCount));
-  let maxH = 60;
-
-  if (!hideChords && song.images && song.images.length) {
-    maxH = Math.max(maxH, Math.round(145 * m.scale));
-  }
-  for (const { box, renderAs } of visBoxes) {
-    if (renderAs === "lyrics") {
-      const nLines = (box.lines || []).filter(l => l.length).length;
-      const nBlanks = (box.lines || []).filter(l => !l.length).length;
-      const lCols = Math.max(1, Math.floor((perCardW - 22) / 302));
-      maxH = Math.max(maxH, Math.ceil(((nLines * m.lyricsFs * 1.38 + nBlanks * 6) / lCols) + 42));
-    } else if (renderAs === "guitar") {
-      const n = (box.items || []).length;
-      const chipW = isDiag ? m.diagMin : Math.max(96, Math.round(156 * m.scale));
-      const perRow = Math.max(1, Math.floor((perCardW - 22) / (chipW + 6)));
-      const rows = Math.ceil(n / perRow);
-      const rowH = isDiag ? Math.round(168 * m.scale) : Math.round(44 * m.scale);
-      maxH = Math.max(maxH, rows * rowH + 40);
-    } else if (renderAs === "piano" || renderAs === "piano-from-voicings") {
-      const n = (box.items || []).length;
-      const perRow = Math.max(1, Math.floor((perCardW - 22) / (m.pianoMin + 6)));
-      const rows = Math.ceil(n / perRow);
-      maxH = Math.max(maxH, rows * Math.round(88 * m.scale) + 40);
-    } else if (renderAs === "riff") {
-      const nLines = (box.lines || []).filter(l => l.length).length;
-      maxH = Math.max(maxH, Math.ceil(nLines * m.tabFs * 1.2 + 40));
-    }
-  }
-  return maxH;
-}
-
 function estimateMainMetrics(viewLines, nCols) {
   const cols = splitIntoNColumns(viewLines, nCols);
   const actualCols = Math.max(1, cols.length);
@@ -2610,25 +2529,12 @@ function showPinchHud(text) {
   _pinchHudTimer = setTimeout(() => hud.classList.remove("show"), 1050);
 }
 
-function balanceSideDiagGrids(boxW, customSideFs, isBottom) {
+function balanceSideDiagGrids() {
   const desk = document.getElementById("companion-desktop");
   if (!desk) return;
-  const m = sideBoxFontMetrics(customSideFs);
   desk.querySelectorAll(".voicing-grid.diag-mode, .piano-grid").forEach(grid => {
     grid.classList.remove("diag-packed");
-    if (!isBottom || !document.body.classList.contains("fit-mode")) {
-      grid.style.gridTemplateColumns = "";
-      return;
-    }
-    const n = grid.children.length;
-    if (n < 4) { grid.style.gridTemplateColumns = ""; return; }
-    const card = grid.closest(".side-card");
-    const innerW = Math.max(180, ((card && card.clientWidth > 60) ? card.clientWidth : boxW) - 20);
-    const minW = grid.classList.contains("piano-grid") ? m.pianoMin : m.diagMin;
-    const maxCols = Math.max(1, Math.floor((innerW + 6) / (minW + 6)));
-    const rows = Math.ceil(n / maxCols);
-    const balancedCols = Math.max(1, Math.ceil(n / rows));
-    grid.style.gridTemplateColumns = `repeat(${balancedCols}, minmax(0, 1fr))`;
+    grid.style.gridTemplateColumns = "";
   });
 }
 
@@ -2648,22 +2554,18 @@ function setPackedGuitarVars(desk, svgW) {
 
 // Monotonic 2D optimal chord-grid packer: picks the column count & diagram size that maximizes
 // diagram size inside (boxW x availH). Mathematically guaranteed never to snap smaller as boxW grows!
-function packSideChordGrids(boxW, availH, isBottom) {
+function packSideChordGrids(boxW, availH) {
   const desk = document.getElementById("companion-desktop");
   if (!desk || desk.classList.contains("hidden")) return null;
   const manualSideFs = lastRenderedSong ? MusicStore.getSideFs(lastRenderedSong.id) : null;
   if (manualSideFs != null) {
     desk.classList.add("side-manual-zoom");
-    balanceSideDiagGrids(boxW, manualSideFs, isBottom);
+    balanceSideDiagGrids();
     applySideTypography(manualSideFs);
     currentSideFs = manualSideFs;
     return manualSideFs;
   }
   desk.classList.remove("side-manual-zoom");
-  if (isBottom) {
-    balanceSideDiagGrids(boxW, currentSideFs, true);
-    return null;
-  }
 
   const gGrids = [...desk.querySelectorAll(".voicing-grid.diag-mode")];
   const pGrids = [...desk.querySelectorAll(".piano-grid")];
@@ -2779,7 +2681,7 @@ function fitSideBoxOnly(sideW, availH, song, maxCap) {
   if (!desk || desk.classList.contains("hidden")) return 14;
   // First check manual pinch-zoom override or optimal 2D chord-grid packing
   applySideWidth(sideW, currentSideFs);
-  const packed = packSideChordGrids(sideW, availH, false);
+  const packed = packSideChordGrids(sideW, availH);
   if (packed != null) {
     currentSideFs = packed;
     return packed;
@@ -2803,7 +2705,7 @@ function fitSideBoxOnly(sideW, availH, song, maxCap) {
   }
 
   const hiSteps = Math.round(effMaxCap * 2);
-  balanceSideDiagGrids(sideW, null, false);
+  balanceSideDiagGrids();
   const checkFits = (sFs) => {
     applySideTypography(sFs);
     applySideWidth(sideW, sFs);
@@ -2821,14 +2723,13 @@ function fitSideBoxOnly(sideW, availH, song, maxCap) {
   return 6.5;
 }
 
-function scoreFitResult(mainFs, sideFs, cols, sidePos, hasSide, fitsAll, availW, availH, deadFrac) {
+function scoreFitResult(mainFs, sideFs, cols, hasSide, fitsAll, deadFrac) {
   const effSide = Math.min(sideFs, 14.5) + Math.max(0, sideFs - 14.5) * 0.45;
   const floorFs = hasSide ? Math.min(mainFs, sideFs + 1.5) : mainFs;
   let s = floorFs * 0.95 + mainFs * 0.72 + (hasSide ? effSide * 0.28 : 0);
   if (!fitsAll) s -= 25;
   if (cols === 3) s -= 0.35;
   else if (cols === 2) s -= 0.12;
-  if (sidePos === "bottom" && availW > availH) s -= 0.14;
   if (deadFrac > 0.06) s -= Math.min(3.2, deadFrac * 2.4);
   return s;
 }
@@ -2836,7 +2737,7 @@ function scoreFitResult(mainFs, sideFs, cols, sidePos, hasSide, fitsAll, availW,
 function syncFitButtonsUI() {
   const on = !!MusicStore.state.fitMode;
   const tip = on && activeFit
-    ? `Auto-Fit ON (${activeFit.cols} Col${activeFit.cols > 1 ? "s" : ""} · Sheet ${activeFit.mainFs}px${activeFit.sidePos !== "none" ? ` · Side ${activeFit.sideFs}px ${activeFit.sidePos}` : ""}) — click to turn off (0)`
+    ? `Auto-Fit ON (${activeFit.cols} Col${activeFit.cols > 1 ? "s" : ""} · Sheet ${activeFit.mainFs}px${activeFit.hasSide ? ` · Side ${activeFit.sideFs}px` : ""}) — click to turn off (0)`
     : "Auto-fit entire song & side box onto one screen (0)";
   ["btn-fit", "btn-fs-fit"].forEach(id => {
     const b = document.getElementById(id);
@@ -2851,10 +2752,6 @@ function syncFitButtonsUI() {
     colsBtn.classList.toggle("active-tog", shownCols > 1 && !on);
     colsBtn.textContent = shownCols === 3 ? "◫ 3 Cols" : shownCols === 2 ? "◫ 2 Cols" : "▢ 1 Col";
   }
-  const activeDock = (on && activeFit && activeFit.sidePos !== "none") ? activeFit.sidePos : "right";
-  document.querySelectorAll("[data-side-dock]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.sideDock === activeDock);
-  });
 }
 
 function runAutoFit() {
@@ -2876,90 +2773,70 @@ function runAutoFit() {
   const viewLines = lastRenderedLines || [];
   const hasSide = !desk.classList.contains("hidden");
   const wantsExtraW = hasSide && sideBoxWantsExtraWidth(song);
-  const manualDock = MusicStore.getSideDock(song.id);
   const manualSideW = MusicStore.getSideWidth(song.id);
-  const hasPinnedRightW = hasSide && manualSideW != null && manualDock !== "bottom" && availW >= 720;
+  const hasPinnedRightW = hasSide && manualSideW != null;
+  const minSideW = Math.min(168, Math.max(120, Math.round(availW * 0.36)));
+  const minMainW = Math.min(200, Math.max(140, Math.round(availW * 0.45)));
+  const maxSideW = Math.max(minSideW, availW - minMainW - 18);
 
   const colChoices = [1];
   if (viewLines.length >= 8 && availW >= 480) colChoices.push(2);
   if (viewLines.length >= 24 && availW >= 880) colChoices.push(3);
-  let sideChoices = !hasSide ? ["none"] : (availW >= 720 ? ["right", "bottom"] : ["bottom"]);
-  if (hasSide && manualDock && availW >= 720) {
-    sideChoices = [manualDock];
-  } else if (hasPinnedRightW) {
-    sideChoices = ["right"];
-  }
 
-  // 1) Analytical sweep to find best candidate per (cols, sidePos)
+  // 1) Analytical sweep to find best right-side split per column count
   const finalists = [];
   for (const cols of colChoices) {
-    for (const sidePos of sideChoices) {
-      let bestForPair = null;
-      if (sidePos === "none") {
-        const mainFs = estimateMainFitFs(viewLines, cols, availW, availH);
-        const usedW = estimateMainNeededW(viewLines, cols, mainFs);
-        const deadFrac = Math.max(0, 1 - usedW / availW);
-        const sc = scoreFitResult(mainFs, mainFs, cols, "none", false, true, availW, availH, deadFrac * 0.3);
-        bestForPair = { cols, sidePos: "none", sideW: 0, mainFs, sideFs: 14, estScore: sc };
-      } else if (sidePos === "right") {
-        const maxSideW = Math.max(176, availW - 240);
-        const considerRight = (sW, sFsHint, pinned) => {
-          const clampedSW = Math.max(168, Math.min(Math.round(sW), maxSideW));
-          const mainW = availW - clampedSW - 18;
-          if (mainW < 200) return;
-          const mainFs = estimateMainFitFs(viewLines, cols, mainW, availH);
-          const sFs = sFsHint != null ? sFsHint : estimateMaxSideFsInBox(song, clampedSW, availH);
-          const usedMainW = estimateMainNeededW(viewLines, cols, mainFs);
-          const deadFrac = Math.max(0, 1 - usedMainW / mainW);
-          const sc = scoreFitResult(mainFs, sFs, cols, "right", true, true, availW, availH, deadFrac);
-          if (!bestForPair || sc > bestForPair.estScore) {
-            bestForPair = { cols, sidePos: "right", sideW: clampedSW, mainFs, sideFs: sFs, estScore: sc, pinned: !!pinned };
-          }
-        };
-
-        if (hasPinnedRightW) {
-          considerRight(manualSideW, null, true);
-        } else {
-          // Candidate A: zero-dead-space height-tight split (give all unused horizontal width to Side Box)
-          const mainFsHeightCap = estimateMainFitFs(viewLines, cols, availW - 186, availH);
-          const mainExactW = estimateMainNeededW(viewLines, cols, mainFsHeightCap);
-          const spareW = availW - mainExactW - 18;
-          if (spareW >= 176) {
-            const targetSW = wantsExtraW
-              ? Math.min(maxSideW, spareW)
-              : Math.min(spareW, estimateTightSideRightWidth(song, 17, maxSideW, availH));
-            considerRight(targetSW, null, false);
-          }
-          // Candidate B: sweep tight side widths & snap up to eat any unused main width
-          for (const sFs of [18.5, 17, 15.5, 14, 12.5, 11, 9.5, 8]) {
-            const tightSW = estimateTightSideRightWidth(song, sFs, maxSideW, availH);
-            const mainW0 = availW - tightSW - 18;
-            if (mainW0 < 200) continue;
-            const mFs0 = estimateMainFitFs(viewLines, cols, mainW0, availH);
-            const needW0 = estimateMainNeededW(viewLines, cols, mFs0);
-            const expandedSW = wantsExtraW ? Math.max(tightSW, availW - needW0 - 18) : tightSW;
-            considerRight(expandedSW, wantsExtraW ? null : sFs, false);
-          }
+    let bestForCols = null;
+    if (!hasSide) {
+      const mainFs = estimateMainFitFs(viewLines, cols, availW, availH);
+      const usedW = estimateMainNeededW(viewLines, cols, mainFs);
+      const deadFrac = Math.max(0, 1 - usedW / availW);
+      const sc = scoreFitResult(mainFs, mainFs, cols, false, true, deadFrac * 0.3);
+      bestForCols = { cols, hasSide: false, sideW: 0, mainFs, sideFs: 14, estScore: sc };
+    } else {
+      const considerRight = (sW, sFsHint, pinned) => {
+        const clampedSW = Math.max(minSideW, Math.min(Math.round(sW), maxSideW));
+        const mainW = availW - clampedSW - 18;
+        if (mainW < minMainW) return;
+        const mainFs = estimateMainFitFs(viewLines, cols, mainW, availH);
+        const sFs = sFsHint != null ? sFsHint : estimateMaxSideFsInBox(song, clampedSW, availH);
+        const usedMainW = estimateMainNeededW(viewLines, cols, mainFs);
+        const deadFrac = Math.max(0, 1 - usedMainW / mainW);
+        const sc = scoreFitResult(mainFs, sFs, cols, true, true, deadFrac);
+        if (!bestForCols || sc > bestForCols.estScore) {
+          bestForCols = { cols, hasSide: true, sideW: clampedSW, mainFs, sideFs: sFs, estScore: sc, pinned: !!pinned };
         }
-      } else if (sidePos === "bottom") {
+      };
+
+      if (hasPinnedRightW) {
+        considerRight(manualSideW, null, true);
+      } else {
+        // Candidate A: zero-dead-space height-tight split (give unused horizontal width to Side Box)
+        const mainFsHeightCap = estimateMainFitFs(viewLines, cols, availW - minSideW - 18, availH);
+        const mainExactW = estimateMainNeededW(viewLines, cols, mainFsHeightCap);
+        const spareW = availW - mainExactW - 18;
+        if (spareW >= minSideW) {
+          const targetSW = wantsExtraW
+            ? Math.min(maxSideW, spareW)
+            : Math.min(spareW, estimateTightSideRightWidth(song, 17, maxSideW, availH));
+          considerRight(targetSW, null, false);
+        }
+        // Candidate B: sweep tight side widths & snap up to eat any unused main width
         for (const sFs of [18.5, 17, 15.5, 14, 12.5, 11, 9.5, 8]) {
-          const sH = estimateSideBottomHeight(song, sFs, availW);
-          const mainH = availH - sH - 8;
-          if (mainH < 120) continue;
-          const mainFs = estimateMainFitFs(viewLines, cols, availW, mainH);
-          const usedMainW = estimateMainNeededW(viewLines, cols, mainFs);
-          const deadFrac = Math.max(0, 1 - usedMainW / availW);
-          const sc = scoreFitResult(mainFs, sFs, cols, "bottom", true, true, availW, availH, deadFrac);
-          if (!bestForPair || sc > bestForPair.estScore) {
-            bestForPair = { cols, sidePos: "bottom", sideW: availW, mainFs, sideFs: sFs, estScore: sc };
-          }
+          const tightSW = estimateTightSideRightWidth(song, sFs, maxSideW, availH);
+          const mainW0 = availW - tightSW - 18;
+          if (mainW0 < minMainW) continue;
+          const mFs0 = estimateMainFitFs(viewLines, cols, mainW0, availH);
+          const needW0 = estimateMainNeededW(viewLines, cols, mFs0);
+          const expandedSW = wantsExtraW ? Math.max(tightSW, availW - needW0 - 18) : tightSW;
+          considerRight(expandedSW, wantsExtraW ? null : sFs, false);
         }
       }
-      if (bestForPair) finalists.push(bestForPair);
     }
+    if (bestForCols) finalists.push(bestForCols);
   }
   finalists.sort((a, b) => b.estScore - a.estScore);
-  const toVerify = finalists.slice(0, 5);
+  const toVerify = finalists.slice(0, 3);
 
   // Cache rendered column HTML so switching candidates during DOM check is instant
   const htmlCache = {};
@@ -2976,24 +2853,14 @@ function runAutoFit() {
     }
     linesEl.style.fontSize = mainFs + "px";
 
-    if (!hasSide || cand.sidePos === "none") {
-      layout.classList.remove("has-side", "side-bottom");
-      splitter.classList.add("hidden");
-    } else if (cand.sidePos === "bottom") {
+    if (!hasSide) {
       layout.classList.remove("has-side");
-      layout.classList.add("side-bottom");
       splitter.classList.add("hidden");
-      desk.style.width = "";
-      desk.style.flexBasis = "";
-      applySideTypography(sideFs);
-      balanceSideDiagGrids(availW, sideFs, true);
-      reflowSideTabs("companion-desktop", availW, sideFs);
     } else {
-      layout.classList.remove("side-bottom");
       layout.classList.add("has-side");
       splitter.classList.remove("hidden");
       applySideTypography(sideFs);
-      balanceSideDiagGrids(sideW, sideFs, false);
+      balanceSideDiagGrids();
       applySideWidth(sideW, sideFs);
     }
   };
@@ -3008,59 +2875,46 @@ function runAutoFit() {
     return xs ? xs.scrollWidth > xs.clientWidth + 2 : false;
   };
 
-  const hasSideOverflow = (sidePos) => {
-    if (!hasSide || sidePos === "none") return false;
+  const hasSideOverflow = () => {
+    if (!hasSide) return false;
     const riffs = desk.querySelectorAll(".sheet-xscroll");
     for (const el of riffs) if (el.scrollWidth > el.clientWidth + 2) return true;
-    if (sidePos === "right") return desk.offsetHeight > availH + 2;
-    return false;
+    return desk.offsetHeight > availH + 2;
   };
 
-  const hasTotalYOverflow = (sidePos) => {
-    if (sidePos === "bottom" && hasSide) {
-      return (sheetCard.offsetHeight + desk.offsetHeight + 8) > availH + 2;
-    }
-    const maxH = hasSide && sidePos === "right"
+  const hasTotalYOverflow = () => {
+    const maxH = hasSide
       ? Math.max(sheetCard.offsetHeight, desk.offsetHeight)
       : sheetCard.offsetHeight;
     return maxH > availH + 2;
   };
 
-  // 2) Verify top finalists directly against the live DOM (same frame, zero flicker)
+  // 2) Verify finalists directly against the live DOM (same frame, zero flicker)
   let bestVerified = null;
   for (const cand of toVerify) {
     let mainFs = cand.mainFs;
     let sideFs = cand.sideFs;
     let sideW = cand.sideW;
-    const maxSideW = Math.max(176, availW - 240);
 
     applyCandState(cand, mainFs, sideFs, sideW);
 
-    // Ensure Side Box itself fits cleanly
-    if (hasSide && cand.sidePos === "right") {
+    if (hasSide) {
       const sideCap = wantsExtraW ? 20.5 : Math.min(16.5, Math.max(13.5, mainFs + 4));
       sideFs = fitSideBoxOnly(sideW, availH, song, sideCap);
-    } else if (hasSide && cand.sidePos === "bottom") {
-      let guard = 0;
-      while ((desk.offsetHeight > availH * 0.48 || hasSideOverflow("bottom")) && sideFs > 6.5 && guard < 24) {
-        sideFs = Math.round((sideFs - 0.5) * 2) / 2;
-        applyCandState(cand, mainFs, sideFs, availW);
-        guard++;
-      }
     }
 
     // Refine mainFs down if overflowing, or up if there's unused room
     let guard = 0;
-    while ((hasMainXOverflow() || hasTotalYOverflow(cand.sidePos)) && mainFs > 5 && guard < 32) {
+    while ((hasMainXOverflow() || hasTotalYOverflow()) && mainFs > 5 && guard < 32) {
       mainFs = Math.round((mainFs - 0.5) * 2) / 2;
       linesEl.style.fontSize = mainFs + "px";
       guard++;
     }
     guard = 0;
-    while (!hasMainXOverflow() && !hasTotalYOverflow(cand.sidePos) && mainFs < 22 && guard < 24) {
+    while (!hasMainXOverflow() && !hasTotalYOverflow() && mainFs < 22 && guard < 24) {
       const nextFs = Math.round((mainFs + 0.5) * 2) / 2;
       linesEl.style.fontSize = nextFs + "px";
-      if (hasMainXOverflow() || hasTotalYOverflow(cand.sidePos)) {
+      if (hasMainXOverflow() || hasTotalYOverflow()) {
         linesEl.style.fontSize = mainFs + "px";
         break;
       }
@@ -3069,7 +2923,7 @@ function runAutoFit() {
     }
 
     // Transfer any unused horizontal dead space on the right of the main sheet straight to the Side Box!
-    if (hasSide && cand.sidePos === "right" && !cand.pinned && wantsExtraW && !hasMainXOverflow() && !hasTotalYOverflow("right")) {
+    if (hasSide && !cand.pinned && wantsExtraW && !hasMainXOverflow() && !hasTotalYOverflow()) {
       const mainNeedW = estimateMainNeededW(viewLines, cand.cols, mainFs);
       const deadPx = sheetCard.clientWidth - mainNeedW;
       if (deadPx > 18) {
@@ -3088,15 +2942,15 @@ function runAutoFit() {
           applySideWidth(sideW, sideFs);
         }
       }
-    } else if (hasSide && cand.sidePos === "right" && !cand.pinned && !wantsExtraW && !hasMainXOverflow() && !hasTotalYOverflow("right")) {
-      // Lyrics-only right box: gently boost sideFs if there's spare room
-      const capSide = Math.min(18.5, Math.max(14, mainFs + 2));
+    } else if (hasSide && !cand.pinned && !wantsExtraW && !hasMainXOverflow() && !hasTotalYOverflow()) {
+      // Lyrics-only right box: gently widen & boost sideFs if there's spare horizontal space
+      const capSide = Math.min(18.5, Math.max(14, mainFs + 2.5));
       let sGuard = 0;
       while (sideFs < capSide && sGuard < 14) {
         const nextS = Math.round((sideFs + 0.5) * 2) / 2;
         const nextW = estimateTightSideRightWidth(song, nextS, maxSideW, availH);
         applyCandState(cand, mainFs, nextS, nextW);
-        if (hasMainXOverflow() || hasSideOverflow("right") || hasTotalYOverflow("right")) {
+        if (hasMainXOverflow() || hasSideOverflow() || hasTotalYOverflow()) {
           applyCandState(cand, mainFs, sideFs, sideW);
           break;
         }
@@ -3104,27 +2958,14 @@ function runAutoFit() {
         sideW = nextW;
         sGuard++;
       }
-    } else if (hasSide && cand.sidePos === "bottom" && !hasMainXOverflow() && !hasTotalYOverflow("bottom")) {
-      const capSide = Math.min(18.5, Math.max(14, mainFs + 2));
-      let sGuard = 0;
-      while (sideFs < capSide && sGuard < 14) {
-        const nextS = Math.round((sideFs + 0.5) * 2) / 2;
-        applyCandState(cand, mainFs, nextS, availW);
-        if (desk.offsetHeight > availH * 0.48 || hasMainXOverflow() || hasSideOverflow("bottom") || hasTotalYOverflow("bottom")) {
-          applyCandState(cand, mainFs, sideFs, availW);
-          break;
-        }
-        sideFs = nextS;
-        sGuard++;
-      }
     }
 
-    const fitsAll = !hasMainXOverflow() && !hasTotalYOverflow(cand.sidePos) && !hasSideOverflow(cand.sidePos);
+    const fitsAll = !hasMainXOverflow() && !hasTotalYOverflow() && !hasSideOverflow();
     const usedMainW = estimateMainNeededW(viewLines, cand.cols, mainFs);
     const curMainBoxW = Math.max(1, sheetCard.clientWidth || availW);
     const deadFrac = Math.max(0, 1 - usedMainW / curMainBoxW);
-    const sc = scoreFitResult(mainFs, sideFs, cand.cols, cand.sidePos, hasSide, fitsAll, availW, availH, deadFrac);
-    const verified = { cols: cand.cols, sidePos: cand.sidePos, sideW, mainFs, sideFs, fitsAll, score: sc };
+    const sc = scoreFitResult(mainFs, sideFs, cand.cols, hasSide, fitsAll, deadFrac);
+    const verified = { cols: cand.cols, hasSide, sideW, mainFs, sideFs, fitsAll, score: sc };
     if (!bestVerified || verified.score > bestVerified.score) {
       bestVerified = verified;
     }
@@ -3137,17 +2978,13 @@ function runAutoFit() {
     const finalMainFs = manualMainFs != null ? manualMainFs : bestVerified.mainFs;
     const finalSideFs = manualSideFs != null ? manualSideFs : bestVerified.sideFs;
     applyCandState(bestVerified, finalMainFs, finalSideFs, bestVerified.sideW);
-    if (hasSide && bestVerified.sidePos === "right") {
-      const packedFs = packSideChordGrids(bestVerified.sideW, availH, false);
+    if (hasSide) {
+      const packedFs = packSideChordGrids(bestVerified.sideW, availH);
       if (packedFs != null) bestVerified.sideFs = packedFs;
       else if (manualSideFs != null) {
         applySideTypography(manualSideFs);
         bestVerified.sideFs = manualSideFs;
       }
-    } else if (hasSide && bestVerified.sidePos === "bottom" && manualSideFs != null) {
-      applySideTypography(manualSideFs);
-      balanceSideDiagGrids(availW, manualSideFs, true);
-      bestVerified.sideFs = manualSideFs;
     }
     bestVerified.mainFs = finalMainFs;
     currentSideFs = bestVerified.sideFs;
@@ -3176,7 +3013,6 @@ function applyLayoutSplit() {
   }
 
   activeFit = null;
-  layout.classList.remove("side-bottom");
   const manualMainFs = lastRenderedSong ? MusicStore.getMainFs(lastRenderedSong.id) : null;
   const manualSideFs = lastRenderedSong ? MusicStore.getSideFs(lastRenderedSong.id) : null;
   const effMainFs = manualMainFs != null ? manualMainFs : (window.innerWidth <= 800 ? 14 : 17);
@@ -3186,7 +3022,7 @@ function applyLayoutSplit() {
     document.getElementById("fs-font-readout").textContent = effMainFs + "px";
   }
 
-  balanceSideDiagGrids(0, null, false);
+  balanceSideDiagGrids();
   if (manualSideFs != null) {
     applySideTypography(manualSideFs);
     currentSideFs = manualSideFs;
@@ -3212,7 +3048,7 @@ function applyLayoutSplit() {
       ? Math.max(168, Math.min(saved, maxAllowed))
       : computeSmartSideWidth(lastRenderedSong, lastRenderedLines, availW);
     applySideWidth(target, manualSideFs);
-    packSideChordGrids(target, availH, false);
+    packSideChordGrids(target, availH);
   } else if (mob && mob.classList.contains("has-cards")) {
     const mobW = mob.getBoundingClientRect().width || (window.innerWidth - 24);
     reflowSideTabs("companion-mobile", mobW, manualSideFs);
@@ -3465,15 +3301,6 @@ function renderActiveSong() {
 }
 
 function bindSideCardEvents() {
-  document.querySelectorAll("[data-side-dock]").forEach(btn => {
-    btn.onclick = () => {
-      if (!lastRenderedSong) return;
-      const pos = btn.dataset.sideDock;
-      MusicStore.setSideDock(lastRenderedSong.id, pos);
-      if (pos === "bottom") MusicStore.setSideWidth(lastRenderedSong.id, null);
-      applyLayoutSplit();
-    };
-  });
   document.querySelectorAll("[data-side-inst]").forEach(btn => {
     btn.onclick = () => {
       MusicStore.setPref("chordPopupInst", btn.dataset.sideInst);
@@ -3575,7 +3402,7 @@ function refreshSideCardsOnly() {
     } else if (lastRenderedSong) {
       const manualSideFs = MusicStore.getSideFs(lastRenderedSong.id);
       applySideWidth(curW, manualSideFs);
-      const packed = packSideChordGrids(curW, availH, false);
+      const packed = packSideChordGrids(curW, availH);
       if (packed != null) dragSideFs = packed;
     } else {
       applySideWidth(curW, null);
@@ -3590,7 +3417,6 @@ function refreshSideCardsOnly() {
     if (lastRenderedSong && Math.abs(curW - startW) >= 3) {
       MusicStore.setSideWidth(lastRenderedSong.id, curW);
       if (MusicStore.state.fitMode && activeFit) {
-        MusicStore.setSideDock(lastRenderedSong.id, "right");
         activeFit.sideW = curW;
         if (dragSideFs != null) activeFit.sideFs = dragSideFs;
         syncFitButtonsUI();
@@ -3603,7 +3429,6 @@ function refreshSideCardsOnly() {
   splitter.addEventListener("dblclick", () => {
     if (!lastRenderedSong) return;
     MusicStore.setSideWidth(lastRenderedSong.id, null);
-    MusicStore.setSideDock(lastRenderedSong.id, null);
     MusicStore.setSideFs(lastRenderedSong.id, null);
     MusicStore.setMainFs(lastRenderedSong.id, null);
     MusicStore.setSongCols(lastRenderedSong.id, null);
@@ -3659,8 +3484,7 @@ function refreshSideCardsOnly() {
     if (lastRenderedSong) MusicStore.setSideFs(lastRenderedSong.id, fs);
     if (desk) {
       desk.classList.add("side-manual-zoom");
-      const isBottom = document.getElementById("sheet-layout")?.classList.contains("side-bottom");
-      balanceSideDiagGrids(desk.clientWidth || 400, fs, !!isBottom);
+      balanceSideDiagGrids();
     }
     applySideTypography(fs);
     if (desk && !desk.classList.contains("hidden")) {
@@ -4147,7 +3971,6 @@ function toggleFitMode() {
   const next = !MusicStore.state.fitMode;
   if (next && selectedId) {
     MusicStore.setSideWidth(selectedId, null);
-    MusicStore.setSideDock(selectedId, null);
     MusicStore.setSideFs(selectedId, null);
     MusicStore.setMainFs(selectedId, null);
     MusicStore.setSongCols(selectedId, null);
