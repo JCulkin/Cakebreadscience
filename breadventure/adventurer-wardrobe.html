@@ -408,10 +408,10 @@ QE.onChange(() => {
     Object.keys(HOLDERS).forEach(k => delete HOLDERS[k]);
     baseDirty = false; eqDirty = false;
   }
+  (ADV.S.bag || []).forEach(id => OWNED.add(id));
   if (!baseDirty || mode === 'gear') base = ADV.look();
   if (!eqDirty) { eq = ADV.rawEq ? ADV.rawEq() : ADV.eq(); pruneEq(false); if (!sel || !byId[sel]) sel = eq[slot] || null; }
   if (document.activeElement !== $('nick')) nick = QE.game.nickPending || approved();
-  (ADV.S.bag || []).forEach(id => OWNED.add(id));
   if (!QE.user || HOLDERS._done) { render(); return; }
   HOLDERS._done = true;
   QE.board().then(rows => {

@@ -25,7 +25,7 @@ header img{width:42px}header h1{font-size:28px}header h1 span{color:#facc15}
 .btn{display:inline-block;background:var(--ink);color:var(--cream);border:2px solid var(--ink);padding:7px 14px;font:700 14px 'Barlow',Arial;cursor:pointer;text-decoration:none}
 .btn.alt{background:var(--paper);color:var(--ink)}.btn.gold{background:#facc15;color:#111}.btn.sm{padding:4px 9px;font-size:12.5px}
 .layout{display:grid;grid-template-columns:220px 1fr;gap:22px;max-width:1540px;margin:0 auto;padding:18px 22px 90px}
-@media(max-width:940px){.layout{grid-template-columns:1fr}}
+@media(max-width:940px){.layout{grid-template-columns:minmax(0,1fr);padding:12px 12px 90px}}
 nav.toc{position:sticky;top:12px;align-self:start;background:var(--paper);border:2px solid var(--ink);padding:10px 12px;max-height:calc(100vh - 24px);overflow:auto}
 nav.toc b{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:16px;display:block;margin:8px 0 3px;color:var(--purp);border-bottom:1.5px solid var(--line);padding-bottom:2px}
 nav.toc b:first-child{margin-top:0}
@@ -41,7 +41,7 @@ section.sec>h2 small{font-family:'Barlow',Arial;font-size:15px;font-weight:600;t
 .part-banner span{font-size:14px;color:#d4d4d8}
 .lede{color:#27272a;margin-bottom:12px;max-width:960px}
 h3{font-size:22px;margin:20px 0 8px}
-.card{background:var(--paper);border:2px solid var(--ink);padding:12px 14px}
+.card{background:var(--paper);border:2px solid var(--ink);padding:12px 14px;overflow-x:auto}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(var(--w,300px),100%),1fr))}
 img.px,.px img{image-rendering:pixelated;image-rendering:crisp-edges}
 .muted{color:var(--muted)}.small{font-size:13.5px}
@@ -55,7 +55,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 q{font-style:italic}q::before,q::after{content:''}
 
 /* Working 60x38 Continent Map + Chapters 1–2 Maps */
-.cmap-wrap{border:3px solid var(--ink);background:#14131d;color:#fff;margin-bottom:10px}
+.cmap-wrap{border:3px solid var(--ink);background:#14131d;color:#fff;margin-bottom:10px;max-width:100%;overflow:hidden}
 .cmap-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:9px 14px;background:#111;border-bottom:2px solid #312e44}
 .cmap-head b{font:900 20px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15}
 .cmap-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:7px 12px;background:#1d1b29;border-bottom:1.5px solid #312e44}
@@ -106,7 +106,7 @@ q{font-style:italic}q::before,q::after{content:''}
 .plot-act .storybox p:last-child,.storybox p:last-child{margin-bottom:0}
 
 /* 14 Backstory Note Comics */
-.comic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:14px}
+.comic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:14px}
 @media(max-width:600px){.comic-grid{grid-template-columns:1fr}}
 .comic-card{background:var(--paper);border:2.5px solid var(--ink);box-shadow:4px 4px 0 #111;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
 .comic-note{background:#fef9c3;border:1.5px solid #ca8a04;padding:8px 10px;font-size:13.5px;line-height:1.4;color:#18181b}
@@ -120,7 +120,7 @@ q{font-style:italic}q::before,q::after{content:''}
 .lb-svg svg{display:block;width:100%;height:auto}
 
 /* Interactive Popup UI Sketchbook */
-.pop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(370px,1fr));gap:14px}
+.pop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr));gap:14px}
 .pop-sketch{background:#18181b;color:#f4f4f5;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:12px 13px;display:flex;flex-direction:column;gap:9px;border-radius:4px}
 .pop-sketch-hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pop-sketch-hd b{font:900 17px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15;letter-spacing:.4px}

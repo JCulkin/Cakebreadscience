@@ -695,6 +695,14 @@ function renderHud() {
       qb.addEventListener('pointerup', onUp);
       qb.addEventListener('pointercancel', onUp);
     });
+    window.addEventListener('resize', () => {
+      if (qb.classList.contains('min') || !qb.style.left) return;
+      if (window.innerWidth <= 760) { qb.style.left = ''; qb.style.top = ''; return; }
+      const box = $('liveMapWrap'); if (!box) return;
+      const br = box.getBoundingClientRect();
+      qb.style.left = Math.round(Math.max(6, Math.min(br.width - qb.offsetWidth - 6, parseFloat(qb.style.left) || 6))) + 'px';
+      qb.style.top = Math.round(Math.max(6, Math.min(br.height - qb.offsetHeight - 6, parseFloat(qb.style.top) || 6))) + 'px';
+    });
   }
   $('whoBtn').onclick = () => { sel = null; renderMap(); renderPerson('me'); };
   if ($('journalBtn')) $('journalBtn').onclick = () => showJournal();
@@ -889,12 +897,16 @@ function showSpells() {
     if (!shared || !isActiveTab() || actionBusy) return;
     const id = b.dataset.brew, br = BL.BREWS[id]; if (!(S.brews[id] > 0) || (br.when === 'night' && S[id])) return;
     actionBusy = true; b.disabled = true;
+    const prevBrew = S.brews[id], prevHp = S.health, prevFlag = S[id];
     S.brews[id]--; let msg, extraOpts = {};
     if (id === 'slushie') { const b0 = S.health; S.health = ADV.stats().hp; extraOpts = { healthSet: S.health }; msg = `${ui('slushie')} Health refilled (+${S.health - b0}).`; }
     else { S[id] = true; msg = `${ui(br.px)} ${br.name}: ${br.what}`; }
     const ok = await persist(extraOpts);
     actionBusy = false;
-    if (!ok) { if (shared) showSpells(); return; }
+    if (!ok) {
+      S.brews[id] = prevBrew; S.health = prevHp; if (id !== 'slushie') S[id] = prevFlag;
+      ADV.save(); renderAll(); if (shared) showSpells(); return;
+    }
     QE.tally('brews'); LOG('•', `Drank ${br.name}`); renderAll(); showSpells();
     $('spellBody').insertAdjacentHTML('afterbegin', `<p style="background:#dcfce7;color:#14532d;font-weight:700;padding:6px 10px;border:2px solid #16a34a">${msg}</p>`);
   });
@@ -902,10 +914,14 @@ function showSpells() {
     if (!shared || !isActiveTab() || actionBusy) return;
     const sp = SPELLS.find(x => x.id === b.dataset.sp); if (!sp || S.mana < costOf(sp.cost) || !sp.ok()) return;
     actionBusy = true; b.disabled = true;
+    const prevMana = S.mana, prevHp = S.health, prevShield = S.shield, prevLifted = (S.lifted || []).slice();
     S.mana -= costOf(sp.cost); const msg = sp.cast();
     const ok = await persist();
     actionBusy = false;
-    if (!ok) { if (shared) showSpells(); return; }
+    if (!ok) {
+      S.mana = prevMana; S.health = prevHp; S.shield = prevShield; S.lifted = prevLifted;
+      ADV.save(); renderAll(); if (shared) showSpells(); return;
+    }
     QE.tally('spells'); LOG('•', `Cast ${sp.name}: ${String(msg).replace(/<[^>]+>/g, '').trim()}`); renderAll(); showSpells();
     $('spellBody').insertAdjacentHTML('afterbegin', `<p style="background:#dcfce7;color:#14532d;font-weight:700;padding:6px 10px;border:2px solid #16a34a">${msg}</p>`);
   });
@@ -1079,8 +1095,11 @@ function renderPanel() {
     const ok = await persist();
     actionBusy = false;
     if (!ok) {
+      S.brews[id] = Math.max(0, (S.brews[id] || 1) - 1);
+      if (!S.brews[id]) delete S.brews[id];
       S.coins = S.coins + br.cost;
       await QE.save(true);
+      ADV.save();
       renderAll();
       return;
     }
@@ -1411,6 +1430,7 @@ function openStoryScene(k) {
     });
   } else if (P.type === 'locked') {
     const dl = uwDoorState(k);
+    const canStep = !!(dl && dl.open && shared && window.openExpContinent && dist(unkey(S.at), unkey(k)) <= 1);
     ADV.storyPopup({
       kicker: dl && dl.open ? `Underworld Shortcut · ${dl.id} UNLOCKED` : layerOf(k) ? 'Underworld · Sealed Passage' : 'Cakeland Border · Sealed Exit',
       title: P.name,
@@ -1418,11 +1438,11 @@ function openStoryScene(k) {
       pics: [{ src: icon(P.icon), w: 96, alt: P.name }],
       badge: dl && dl.open ? `🚇 ${dl.id} OPEN · 0-MOVE PASSAGE TO ${dl.short.toUpperCase()}` : (DOOR_BADGE[k] || '🔒 SEALED FOR A LATER CHAPTER'),
       body: dl && dl.open
-        ? `<p>The heavy steel bolts have been thrown open from the mainland side! Warm air drifts through the illuminated passage leading directly to <b>${dl.label}</b> (${dl.dest}).</p>`
+        ? `<p>The heavy steel bolts have been thrown open from the mainland side! Warm air drifts through the illuminated passage leading directly to <b>${dl.label}</b> (${dl.dest}).</p>${canStep ? '' : '<p class="cap">Walk beside this door to step straight through for 0 moves.</p>'}`
         : `<p>${P.text}</p>`,
-      btn: dl && dl.open && window.openExpContinent ? `🚇 Step Through to ${dl.short} (0 moves) →` : 'Note in field journal →',
-      onAction: dl && dl.open && window.openExpContinent ? () => stepThroughUwDoor(k) : undefined,
-      secondaryBtn: dl && dl.open && window.openExpContinent ? 'Stay in Underworld' : ''
+      btn: canStep ? `🚇 Step Through to ${dl.short} (0 moves) →` : 'Note in field journal →',
+      onAction: canStep ? () => stepThroughUwDoor(k) : undefined,
+      secondaryBtn: canStep ? 'Stay in Underworld' : ''
     });
   } else {
     ADV.storyPopup({
@@ -1461,18 +1481,18 @@ const fightStr = sci => {
 const pause = ms => new Promise(r => setTimeout(r, ms));
 async function walk(steps) {
   if (walking || !shared || !isActiveTab()) return;
-  walking = true; sel = null; let nWalk = 0;
+  walking = true; sel = null; let nWalk = 0, stepPersisted = false;
   try {
     for (const k of steps) {
       const mvKind = (shared && isActiveTab()) ? spendMove() : false;
       if (!mvKind) break;
-      QE.tally('steps'); nWalk++;
+      QE.tally('steps'); nWalk++; stepPersisted = false;
       const from = S.at, stop = await arrive(k, from, mvKind);
-      const saved = await persist(); renderAll(); if (k !== from) centreOnMe();
+      const saved = await persist(); stepPersisted = true; renderAll(); if (k !== from) centreOnMe();
       if (!saved || stop) break;
       await pause(160);
     }
-  } finally { walking = false; if (nWalk && shared && isActiveTab()) LOG('•', `Walked ${nWalk} square${nWalk > 1 ? 's' : ''} to ${sqName(S.at)} (${S.moves} move${S.moves === 1 ? '' : 's'} left)`); if (shared && isActiveTab()) await persist(); sel = S.at; renderAll(); }
+  } finally { walking = false; if (nWalk && shared && isActiveTab()) LOG('•', `Walked ${nWalk} square${nWalk > 1 ? 's' : ''} to ${sqName(S.at)} (${S.moves} move${S.moves === 1 ? '' : 's'} left)`); if (nWalk && !stepPersisted && shared && isActiveTab()) await persist(); sel = S.at; renderAll(); }
 }
 /* one step onto k: returns true if the walk should stop there */
 async function arrive(k, from, mvKind) {

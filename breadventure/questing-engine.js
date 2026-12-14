@@ -330,10 +330,10 @@ const QE = (() => {
 
   function scrubSharedSession() {
     if (window.CBSNet && typeof CBSNet.clearSession === 'function') CBSNet.clearSession();
-    try { ['cbs.adventurer.v1', 'cbs.questbar.min', 'cbs.bland.tab', 'cbs.bland.admin'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+    try { ['cbs.adventurer.state', 'cbs.adventurer.admin', 'cbs.bland.activeTab', 'cbs.questbar.min'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
     try {
       ['cbs.questing.toast', 'cbs.adv.legendChk', 'cbs.questing.reloaded'].forEach(k => sessionStorage.removeItem(k));
-      Object.keys(sessionStorage).filter(k => k.startsWith('cbs.work.') || k.startsWith('cbs.gseen.')).forEach(k => sessionStorage.removeItem(k));
+      Object.keys(sessionStorage).filter(k => k.startsWith('cbs.work.') || k.startsWith('cbs.guide.seen.')).forEach(k => sessionStorage.removeItem(k));
     } catch (e) {}
   }
 

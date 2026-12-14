@@ -252,18 +252,21 @@ function calcFbHtml(q, ok) {
   </div>`;
 }
 const HW_ID = new URLSearchParams(location.search).get('hw') || '';
-const HW = { id: HW_ID, a: null, spaced: null, loaded: false };
+const HW = { id: HW_ID, a: null, spaced: null, loaded: false, spacedUid: null };
 async function loadHw() {
-  if (!HW.id || HW.loaded || !window.CBSSchool || !window.firebase || !firebase.database) return;
-  HW.loaded = true;
-  HW.a = await CBSSchool.loadOne(firebase.database(), HW.id);
-  if (HW.a && CBSSchool.isSpaced(HW.a) && QE.user && (window.CBSNet || firebase.firestore)) {
+  if (!HW.id || !window.CBSSchool) return;
+  if (!HW.loaded && window.firebase && firebase.database) {
+    HW.loaded = true;
+    HW.a = await CBSSchool.loadOne(firebase.database(), HW.id);
+  }
+  if (HW.a && CBSSchool.isSpaced(HW.a) && QE.user && HW.spacedUid !== QE.user.uid && (window.CBSNet || (window.firebase && firebase.firestore))) {
+    HW.spacedUid = QE.user.uid;
     try {
       const snap = window.CBSNet ? await CBSNet.fsGet('users', QE.user.uid, 6000)
         : await firebase.firestore().collection('users').doc(QE.user.uid).get();
       const doc = (snap && snap.exists && typeof snap.data === 'function' ? snap.data() : null) || {};
       HW.spaced = CBSSchool.spacedOf(doc, HW.a);
-    } catch (e) {}
+    } catch (e) { HW.spacedUid = null; }
   }
   renderHwBar();
 }
@@ -275,7 +278,11 @@ function renderHwBar() {
     daysDone: HW.spaced ? HW.spaced.daysDone : 0, daysNeed: HW.spaced ? HW.spaced.daysNeed : (HW.a.days || 2), doneToday: HW.spaced ? HW.spaced.doneToday : false
   });
 }
-if (HW.id) { loadHw(); QE.onChange(() => { if (!HW.a) loadHw(); }); }
+if (HW.id) { loadHw(); QE.onChange(() => { if (!HW.a || (QE.user && HW.spacedUid !== QE.user.uid)) loadHw(); }); }
+QE.onChange(() => {
+  const n = $('saveNote');
+  if (n && QE.user) n.textContent = { saved: 'Saved to your account ✓', error: 'Could not save to your account right now: it is kept in this browser and will save next time.', saving: 'Saving to your account…' }[QE.status] || n.textContent;
+});
 
 /* the Professor's briefing (chapter 1: his notes, found in the Cakelab) */
 $('prof').innerHTML = S.chapter < 2 ? `<img src="${ADV.icon('prof')}" alt="" style="filter:grayscale(1);opacity:.6"><p><b>Found pinned up in the empty Cakelab:</b> <i>“Misconceptions aren't evil — they genuinely believe broken science. Set them straight with real understanding and you'll be strong enough to come and get me. — The Professor. P.S. Bring snacks.”</i></p>`
@@ -318,7 +325,7 @@ function start(k, point, G) {
   const qs = G ? G.qs : point ? QE.buildMission(new Set([point]), sub.keys) : QE.buildMission(sub.keys, topicKeys);
   MS = { sub, foe, qs, point, guide: G ? G.guide : null, i: 0, hp: 100, res: [], xp0: S.xp, st0: QE.stats(), sec0: Object.assign({}, S.secured), before: ADV.stats(), cap0: ADV.levelCap() };
   QE.busy = true;
-  $('choose').classList.add('hidden'); $('fight').classList.remove('hidden');
+  $('choose').classList.add('hidden'); $('done').classList.add('hidden'); $('fight').classList.remove('hidden');
   $('arena').classList.remove('dead', 'hit', 'ouch', 'weak'); $('streak').classList.add('hidden'); $('wind').classList.add('hidden');
   $('youFig').src = PIXEL.figure(ADV.eq(), ADV.look());
   $('youName').textContent = ADV.nick();
@@ -517,13 +524,23 @@ async function finish() {
   ADV.syncPub();
   QE.log('•', `Mission ${MS.sub.key.slice(1)} vs “${MS.foe.name}”: ${right}/${MS.qs.length} right first time${MS.fixed ? ` (+${MS.fixed} fixed)` : ''}, ${won ? 'busted it' : 'it got away'} · +${coins} coins · ${drop ? 'loot: ' + drop.name : `no loot (< ${minRight} right)`}`);
   if (HW.id && !HW.a) await loadHw();
-  let hwRes = null;
+  let hwRes = null, hwErr = '';
+  const saveSpaced = async () => {
+    const fs = (window.firebase && firebase.firestore) ? firebase.firestore() : null;
+    hwRes = await CBSSchool.recordSpaced(fs, QE.user.uid, HW.id, HW.a, { n: MS.qs.length, right, mode: 'quest' });
+    HW.spaced = hwRes;
+    hwErr = '';
+    if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Homework');
+    if (window.CBSWork) CBSWork.refresh();
+  };
   if (HW.a && window.CBSSchool) {
     if (CBSSchool.isSpaced(HW.a)) {
-      if (QE.user && (window.CBSNet || firebase.firestore)) {
-        try { hwRes = await CBSSchool.recordSpaced(firebase.firestore && firebase.firestore(), QE.user.uid, HW.id, HW.a, { n: MS.qs.length, right, mode: 'quest' }); HW.spaced = hwRes; } catch (e) {}
+      if (metEffort && QE.user && (window.CBSNet || (window.firebase && firebase.firestore))) {
+        try { await saveSpaced(); } catch (e) {
+          hwErr = (e && e.message) || 'Could not reach Firebase';
+          if (window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Homework', detail: hwErr, retry: saveSpaced });
+        }
       }
-      if (!hwRes) { const prev = HW.spaced || { daysDone: 0, daysNeed: HW.a.days || 2, doneToday: false }; const dDone = prev.doneToday ? prev.daysDone : prev.daysDone + 1; hwRes = { state: dDone >= prev.daysNeed ? 'done' : 'started', daysDone: dDone, daysNeed: prev.daysNeed, doneToday: true }; }
     } else {
       hwRes = CBSSchool.progress(QE.prog, HW.a);
     }
@@ -535,7 +552,12 @@ async function finish() {
   const statUps = [['p', 'Strength', 'str'], ['b', 'Health', 'hp'], ['c', 'Magic', 'mag']].filter(([k]) => S.secured[k] > MS.sec0[k]);
   const wrong = MS.res.filter(r => !r.ok);
   const studyGuides = lessonsForKeys(wrong.length ? [...new Set(wrong.map(r => r.q.s))] : [...MS.sub.keys]);
-  const hwBanner = HW.a && hwRes && window.CBSSchool ? CBSSchool.hwDoneHtml(HW.a, hwRes, { mode: 'quest', continueId: 'hwCont' }) : '';
+  const hwBanner = HW.a && window.CBSSchool
+    ? (hwRes ? CBSSchool.hwDoneHtml(HW.a, hwRes, { mode: 'quest', continueId: 'hwCont' })
+      : CBSSchool.isSpaced(HW.a) && !metEffort
+        ? `<div class="card" style="margin:12px 0;border:2px solid #111;border-left:8px solid #b45309;background:#fffbeb;text-align:left"><h2 style="margin:0 0 4px;color:#92400e">📌 Almost there — not counted yet</h2><p style="margin:0 0 10px">Get at least <b>${minRight}</b> right for today's day of <b>${esc(HW.a.title || 'Homework')}</b> to count. Read the explanations below and have another go!</p><button type="button" class="btn gold big" id="hwCont">Try again →</button></div>`
+        : hwErr ? `<div class="card" style="margin:12px 0;border:2px solid #991b1b;border-left:8px solid #dc2626;background:#fef2f2;text-align:left"><h2 style="margin:0 0 4px;color:#991b1b">⚠️ Homework day could not be saved</h2><p style="margin:0">Check your Wi-Fi and tap <b>Try saving again</b> above.</p></div>` : '')
+    : '';
   const hwContinue = HW.a && hwRes && window.CBSSchool && !CBSSchool.isSpaced(HW.a) && !hwRes.done;
   $('fight').classList.add('hidden');
   $('done').classList.remove('hidden');
@@ -569,7 +591,6 @@ async function finish() {
   };
   if ($('guideAgain')) $('guideAgain').onclick = goAgain;
   if ($('hwCont')) $('hwCont').onclick = goAgain;
-  if (QE.user) QE.onChange(() => { const n = $('saveNote'); if (n) n.textContent = { saved: 'Saved to your account ✓', error: 'Could not save to your account right now: it is kept in this browser and will save next time.', saving: 'Saving to your account…' }[QE.status] || n.textContent; });
   scrollTo(0, 0);
 }
 </script>
