@@ -598,10 +598,10 @@ function build() {
   }
 
   /* ==================== TOP HALF · PART 1: ALL DECISIONS FOR YOUR REVIEW ==================== */
-  BLOCKS.push(`<div id="part1-decisions" class="half-banner dec"><div><span class="pill">TOP HALF · NEEDS YOUR INPUT</span><h2>Part 1 · Complete Chapters 1 &amp; 2 Pixel Inside-Panel Overhaul (10 Panels)</h2><p>All 3 tweaks you asked for (official Professor Cake, funnier Dodgy Dave, more pixelly 3 cm Comic) PLUS every early Chapter 1 &amp; Chapter 2 story &amp; boss popup students encounter — all shown full-size inside our standard game popup frame. Everything you just approved (V.E.N.D.-0, Lab City Grid, Equilibrium Spring Random A/B, all 3 Playable Dungeons &amp; Ch. 1–11 Quest Tree) is cleanly promoted below to Part 2!</p></div><a class="btn alt sm" href="#part2-settled">↓ Jump to Part 2 (Settled)</a></div>`);
+  BLOCKS.push(`<div id="part1-decisions" class="half-banner dec"><div><span class="pill">TOP HALF · NEEDS YOUR INPUT</span><h2>Part 1 · Source-Faithful Chunky Pixel Panels (9 Panels for Review)</h2><p>All 6 panels you asked to rebuild — now generated directly from the <b>actual in-game sprites</b> (<code>home</code>, <code>dragonzz</code>, <code>spore</code>, <code>hydra</code>, <code>rustwyrm</code>, <code>halflife</code>, <code>magmaw</code>) on a much chunkier 16-bit pixel grid matching your approved Superbug panel! <b>Granitus</b> has been promoted cleanly to Part 2 Settled below, and the 3 unvoted reworks (Official Professor Cake, Funnier Dave, Chunkier Comic #1) remain ready for your click below.</p></div><a class="btn alt sm" href="#part2-settled">↓ Jump to Part 2 (Settled)</a></div>`);
 
   const storyPic = (src, alt = '', w = 88) => src ? `<img src="${src}" width="${w}" alt="${esc(alt)}">` : '';
-  const V = '?v=20261214f';
+  const V = '?v=20261214h';
   const PXS = {
     ch1Intro:   '/img/breadventure/px-ch1-intro-panel.jpg' + V,
     ch1Freed:   '/img/breadventure/px-ch1-freed-panel.jpg' + V,
@@ -686,81 +686,81 @@ function build() {
       ph: 'Chunky enough for the Sticky Note comics?'
     },
     {
-      grp: 'ch1', id: 'POP-CH1-INTRO', tag: 'NEW · First Popup Students See!', col: '#0284c7',
+      grp: 'ch1', id: 'POP-CH1-INTRO', tag: 'REBUILT · Source Sprites + Far Dragon!', col: '#0284c7',
       kicker: 'Chapter 1 · Welcome to Cakeland Isle', title: 'The Professor Is Missing!', theme: 'day',
-      imgSrc: PXS.ch1Intro, imgAlt: 'Chapter 1 Intro — Empty Cakelab with steaming mug, scorch marks & cake crumb trail to Crumbmaw', aspect: '16/9',
+      imgSrc: PXS.ch1Intro, imgAlt: 'Chapter 1 Intro — Pink-sprinkle Cakelab in foreground, long crumb trail across hills to distant snowy Crumbmaw peak', aspect: '16/9',
       badge: '🍰 FOLLOW THE CRUMB TRAIL · FIND ALL 3 KEY PIECES',
-      body: 'You arrive at the <b>Cakelab</b> and it\'s empty. The Professor\'s coffee is still steaming, scorch marks blacken the ceiling, and a trail of <b>golden cake crumbs</b> leads north toward Crumbmaw\'s lair…',
+      body: 'You arrive at the <b>Cakelab</b> and it\'s empty. The Professor\'s mug is still steaming by the open door, his goggles lie on the path, and a long trail of <b>golden cake crumbs</b> winds far north toward snowy Cold Store Hills…',
       btnTxt: 'Follow the crumbs →', demo: 'pop_ch1_intro',
-      cardTitle: 'Chapter 1 Opening ("The Professor Is Missing!")',
-      cardDesc: 'The very first popup every student sees when joining Breadventure Land! Replaces the old 3-icon strip inside <code>ADV.storyIntro()</code>.',
-      ph: 'Thoughts on this opening cutscene?'
+      cardTitle: 'Chapter 1 Opening ("The Professor Is Missing!") — Rebuilt!',
+      cardDesc: 'Much more pixellated! Uses the exact pink-sprinkle <code>home</code> Cakelab in front and puts sleeping crimson <code>dragonzz</code> Crumbmaw far away on the distant snowy horizon (zero close cage!).',
+      ph: 'Better distance & pixel chunkiness now?'
     },
     {
-      grp: 'ch1', id: 'POP-BOSS-SPORE', tag: 'NEW · Ch. 1 Keyholder #1 (Bio)', col: '#15803d',
+      grp: 'ch1', id: 'POP-BOSS-SPORE', tag: 'REBUILT · Exact Spore Sprite!', col: '#15803d',
       kicker: 'Misconception Resolved · B1a Fungi vs Plants', title: 'The Spore Lord Calms Down', theme: 'empathy',
-      imgSrc: PXS.spore, imgAlt: 'The Spore Lord Calms Down — Smiling mushroom on mossy log offering Key Piece 1', aspect: '16/9',
+      imgSrc: PXS.spore, imgAlt: 'The Spore Lord Calms Down — Exact red-and-white spotted buck-toothed mushroom from in-game sprite on mossy log with Key Piece 1', aspect: '16/9',
       badge: '✓ SAPROTROPHIC NUTRITION · CHITIN CELL WALLS · KEY PIECE 1',
       body: 'With a quiet sigh, the Spore Lord stops straining to photosynthesise, settles peacefully onto the mossy log, and offers up <b>Key Piece 1 of 3</b>.',
       btnTxt: 'Claim Key Piece 1 & continue →', demo: 'pop_boss_spore',
-      cardTitle: 'Ch. 1 Boss #1 — The Spore Lord Calms Down',
-      cardDesc: 'Plays automatically when students resolve the Spore Lord in Greenhouse Woods (2,2). Matches the approved Superbug pixel-empathy vibe!',
-      ph: 'Approve for Spore Lord resolution?'
+      cardTitle: 'Ch. 1 Boss #1 — The Spore Lord Calms Down — Rebuilt!',
+      cardDesc: 'Rebuilt on a chunky 16-bit pixel grid directly from <code>ADV.ICONS.spore</code> — exact red-and-white spotted cap, green-tipped gill tendrils, tan stem, and two buck teeth!',
+      ph: 'Chunky & faithful to Spore Lord now?'
     },
     {
-      grp: 'ch1', id: 'POP-BOSS-GRANITUS', tag: 'NEW · Ch. 1 Keyholder #2 (Phys)', col: '#b45309',
+      grp: 'ch1', id: 'POP-BOSS-HYDRA', tag: 'REBUILT · Exact Purple Hydra!', col: '#7c3aed',
+      kicker: 'Misconception Resolved · C2f Acids & pH 7', title: 'The Acid Hydra Calms Down', theme: 'empathy',
+      imgSrc: PXS.hydra, imgAlt: 'The Acid Hydra Calms Down — Exact violet-purple 3-headed buck-toothed Acid Hydra from in-game sprite in calm green marsh water with Key Piece 3', aspect: '16/9',
+      badge: '✓ NEUTRALISATION → SALT + WATER (pH 7) · KEY PIECE 3',
+      body: 'All three purple heads blink happily in relief as the fizzing Acid Marsh settles to calm neutral emerald green, bobbing <b>Key Piece 3 of 3</b> onto the mossy stone.',
+      btnTxt: 'Claim Key Piece 3 & continue →', demo: 'pop_boss_hydra',
+      cardTitle: 'Ch. 1 Boss #3 — The Acid Hydra Calms Down — Rebuilt!',
+      cardDesc: 'No more Pokémon look! Rebuilt in chunky 16-bit pixel art straight from <code>ADV.ICONS.hydra</code> — exact coiled violet-purple body, 3 tall necks, yellow brows & goofy buck teeth!',
+      ph: 'Looks like the real Acid Hydra now?'
+    },
+    {
+      grp: 'ch2', id: 'POP-BOSS-RUSTWYRM', tag: 'REBUILT · Exact Orange Rust Wyrm!', col: '#dc2626',
+      kicker: 'Misconception Resolved · C2d Rusting (H₂O + O₂)', title: 'The Rust Wyrm Calms Down', theme: 'empathy',
+      imgSrc: PXS.rustwyrm, imgAlt: 'The Rust Wyrm Calms Down — Exact bright rust-orange coiled serpent from in-game sprite basking on dry sunlit scrap ledge away from blue puddle', aspect: '16/9',
+      badge: '✓ RUSTING NEEDS BOTH WATER & OXYGEN · CHAINMAIL DROP',
+      body: 'Realising the rain puddle was oxidising its iron scales instead of healing them, the Rust Wyrm curls up happily on a warm dry scrap-metal ridge in Scrap Heap Hills.',
+      btnTxt: 'Claim reward & continue →', demo: 'pop_boss_rustwyrm',
+      cardTitle: 'Ch. 2 Boss #2 — The Rust Wyrm Calms Down — Rebuilt!',
+      cardDesc: 'Rebuilt in chunky 16-bit pixel art directly from <code>ADV.ICONS.rustwyrm</code> — exact rust-orange coiled body, upturned tail, tiny dark horns & cute eye resting away from the blue puddle!',
+      ph: 'Faithful to the Rust Wyrm sprite now?'
+    },
+    {
+      grp: 'ch2', id: 'POP-BOSS-HALFLIFE', tag: 'REBUILT · Exact Split-Ghost Sprite!', col: '#16a34a',
+      kicker: 'Misconception Resolved · P7b Radioactivity & Half-Life', title: 'The Half-Life Horror Calms Down', theme: 'empathy',
+      imgSrc: PXS.halflife, imgAlt: 'The Half-Life Horror Calms Down — Exact split-tone lime and pale-mint dome ghost with dashed centre seam and yellow eyes inside Old Reactor', aspect: '16/9',
+      badge: '✓ EXPONENTIAL DECAY (1 → ½ → ¼ → ⅛) · NEVER ABRUPTLY ZERO',
+      body: 'The split-tone dome ghost relaxes inside the Old Reactor\'s soft cyan glow — realising exponential decay halves forever and will never abruptly hit zero.',
+      btnTxt: 'Claim reward & continue →', demo: 'pop_boss_halflife',
+      cardTitle: 'Ch. 2 Boss #3 — The Half-Life Horror Calms Down — Rebuilt!',
+      cardDesc: 'Rebuilt in chunky 16-bit pixel art directly from <code>ADV.ICONS.halflife</code> — exact bright-lime / pale-mint split dome ghost, vertical dashed seam, yellow eyes, 4 stubby feet & drifting right-edge pixels!',
+      ph: 'Faithful to Half-Life Horror now?'
+    },
+    {
+      grp: 'ch2', id: 'POP-CH2-SEAL', tag: 'REBUILT · Exact Magmaw Colossus!', col: '#ea580c',
+      kicker: 'Underworld Discovery (13,23) · Chapter 3 Unlocked', title: 'The Cracked Seal & Missing Goggle', theme: 'under',
+      imgSrc: PXS.seal, imgAlt: 'Underworld Cracked Seal — Cracked brass vent pipe, loose gear, Cake cracked goggle & exact horned charcoal-grey Magmaw boulder colossus in lava lake', aspect: '16/9',
+      badge: '🔎 CLUE FOUND: CAKE\'S SULPHUR-STAINED GOGGLE + BRASS CONDUIT',
+      body: 'Deep beneath the Abandoned Mine, the cracked <b>First-Lab Vent Pipe</b> hisses steam beside a loose brass conduit and <b>Professor Cake\'s cracked left goggle</b> — while the real <b>Magmaw</b> glows in the Lava Lake behind.',
+      btnTxt: 'Pocket the clue & mend the Bridge →', demo: 'pop_ch2_seal',
+      cardTitle: 'Chapter 2 Underworld Discovery / Chapter 3 Unlock — Rebuilt!',
+      cardDesc: 'Fixed Magmaw! Now built straight from <code>ADV.ICONS.magmaw</code> — the exact horned charcoal-grey volcanic rock colossus with square white-orange eyes, toothed lava mouth & clawed boulder fists!',
+      ph: 'That\'s the real Magmaw now?'
+    },
+    {
+      grp: 'settled', id: 'POP-BOSS-GRANITUS', tag: 'APPROVED · Ch. 1 Keyholder #2 (Phys)', col: '#b45309',
       kicker: 'Misconception Resolved · P1b Balanced Forces', title: 'Granitus Calms Down', theme: 'empathy',
       imgSrc: PXS.granitus, imgAlt: 'Granitus the Stone Golem Calms Down — Smiling boulder golem on Gravity Peaks with Key Piece 2', aspect: '16/9',
       badge: '✓ BALANCED FORCES = CONSTANT VELOCITY · KEY PIECE 2',
       body: 'The static sparks soften around Granitus\'s mossy shoulders. Nodding calmly, the stone giant rolls aside on Gravity Peaks — uncovering <b>Key Piece 2 of 3</b>.',
       btnTxt: 'Claim Key Piece 2 & continue →', demo: 'pop_boss_granitus',
       cardTitle: 'Ch. 1 Boss #2 — Granitus the Stone Golem Calms Down',
-      cardDesc: 'Plays when students resolve Granitus on Gravity Peaks (11,2). Warm glowing amber eyes & softening blue static sparks.',
-      ph: 'Approve for Granitus resolution?'
-    },
-    {
-      grp: 'ch1', id: 'POP-BOSS-HYDRA', tag: 'NEW · Ch. 1 Keyholder #3 (Chem)', col: '#dc2626',
-      kicker: 'Misconception Resolved · C2f Acids & pH 7', title: 'The Acid Hydra Calms Down', theme: 'empathy',
-      imgSrc: PXS.hydra, imgAlt: 'The Acid Hydra Calms Down — Three-headed distillation-flask salamander in neutral pH 7 green water with Key Piece 3', aspect: '16/9',
-      badge: '✓ NEUTRALISATION → SALT + WATER (pH 7) · KEY PIECE 3',
-      body: 'All three glass-necked heads blink happily in relief as the fizzing Acid Marsh settles to calm neutral emerald green, bobbing <b>Key Piece 3 of 3</b> to shore.',
-      btnTxt: 'Claim Key Piece 3 & continue →', demo: 'pop_boss_hydra',
-      cardTitle: 'Ch. 1 Boss #3 — The Acid Hydra Calms Down',
-      cardDesc: 'Plays when students resolve the Acid Hydra in Acid Marsh (4,7). Three cute axolotl-salamander heads emerging from a 3-necked distillation flask!',
-      ph: 'Approve for Acid Hydra resolution?'
-    },
-    {
-      grp: 'ch2', id: 'POP-BOSS-RUSTWYRM', tag: 'NEW · Ch. 2 Boss #2 (Chem)', col: '#dc2626',
-      kicker: 'Misconception Resolved · C2d Rusting (H₂O + O₂)', title: 'The Rust Wyrm Calms Down', theme: 'empathy',
-      imgSrc: PXS.rustwyrm, imgAlt: 'The Rust Wyrm Calms Down — Steel-grey iron serpent basking on dry sunlit ridge out of muddy puddle', aspect: '16/9',
-      badge: '✓ RUSTING NEEDS BOTH WATER & OXYGEN · CHAINMAIL DROP',
-      body: 'Realising the muddy rain puddle was oxidising its iron scales instead of healing them, the Rust Wyrm slithers happily onto a warm dry rock ridge in Scrap Heap Hills.',
-      btnTxt: 'Claim reward & continue →', demo: 'pop_boss_rustwyrm',
-      cardTitle: 'Ch. 2 Boss #2 — The Rust Wyrm Calms Down',
-      cardDesc: 'Pairs with your already-approved <b>Superbug Calms Down</b> panel! Plays when students resolve the Rust Wyrm in Scrap Heap Hills (16,4).',
-      ph: 'Approve for Rust Wyrm resolution?'
-    },
-    {
-      grp: 'ch2', id: 'POP-BOSS-HALFLIFE', tag: 'NEW · Ch. 2 Boss #3 (Phys)', col: '#7c3aed',
-      kicker: 'Misconception Resolved · P7b Radioactivity & Half-Life', title: 'The Half-Life Horror Calms Down', theme: 'empathy',
-      imgSrc: PXS.halflife, imgAlt: 'The Half-Life Horror Calms Down — Smiling cyan ghost beside Old Reactor under glowing exponential decay curve', aspect: '16/9',
-      badge: '✓ EXPONENTIAL DECAY (1 → ½ → ¼ → ⅛) · NEVER ABRUPTLY ZERO',
-      body: 'The trembling silhouette relaxes into a gentle blue glow beside the Old Reactor as the golden exponential decay curve clicks into place — it was never going to vanish after two half-lives.',
-      btnTxt: 'Claim reward & continue →', demo: 'pop_boss_halflife',
-      cardTitle: 'Ch. 2 Boss #3 — The Half-Life Horror Calms Down',
-      cardDesc: 'Plays when students resolve the Half-Life Horror at the Old Reactor (17,6). Includes the subtle glowing golden exponential decay curve in the starry sky!',
-      ph: 'Approve for Half-Life Horror resolution?'
-    },
-    {
-      grp: 'ch2', id: 'POP-CH2-SEAL', tag: 'NEW · Ch. 2 Underworld & Ch. 3 Unlock', col: '#ea580c',
-      kicker: 'Underworld Discovery (13,23) · Chapter 3 Unlocked', title: 'The Cracked Seal & Missing Goggle', theme: 'under',
-      imgSrc: PXS.seal, imgAlt: 'Underworld Cracked Seal — Brass geothermal pipe venting sulphur, loose conduit, Cake cracked goggle & cooling Magmaw', aspect: '16/9',
-      badge: '🔎 CLUE FOUND: CAKE\'S SULPHUR-STAINED GOGGLE + BRASS CONDUIT',
-      body: 'Deep beneath the Abandoned Mine, the cracked <b>First-Lab Vent Pipe</b> hisses yellow sulphur beside a loose brass conduit and <b>Professor Cake\'s cracked left goggle</b> — while <b>Magmaw</b> cools in the Lava Lake behind.',
-      btnTxt: 'Pocket the clue & mend the Bridge →', demo: 'pop_ch2_seal',
-      cardTitle: 'Chapter 2 Underworld Discovery / Chapter 3 Unlock',
-      cardDesc: 'Used for both discovering the First-Lab Vent Pipe (13,23) AND unlocking Chapter 3 (`ADV.storyChapter3()`), tying together Cake\'s goggle secret & Magmaw!',
-      ph: 'Approve for Underworld Seal & Ch. 3 unlock?'
+      cardDesc: 'Approved and locked in for Gravity Peaks (11,2)!',
+      ph: ''
     }
   ];
   window.__CH12_PANELS = CH12_PANELS;
@@ -777,40 +777,40 @@ function build() {
   addGroup('Part 1 · Decisions (Top)');
   BLOCKS.push(`<div id="rvRoot">`);
 
-  sec('dec-popups', '1A. Chapters 1 & 2 Complete Pixel Inside-Panel Suite (10 Panels for Review)', 'Every early popup students encounter in Chapters 1 & 2 — plus your 3 requested reworks (official Professor Cake, funnier Dodgy Dave & chunkier 3 cm Comic)', `
+  sec('dec-popups', '1A. Rebuilt Source-Faithful Pixel Panels (6 Rebuilt + 3 Pending Reworks)', 'Generated directly from our actual in-game sprites on a chunkier 16-bit pixel grid matching your approved Superbug panel', `
     <div class="rv-banner">
       <div>
-        <b>All Chapters 1 &amp; 2 Story + Boss Inside Panels · Ready for Your Sign-Off!</b>
-        <div class="small" style="color:#d4d4d8;margin-top:3px">Every card shows the actual standard Breadventure Land popup with crisp, un-shrunk 16-bit pixel art inside. Click any image to zoom full-size or click <b>▶ Launch Live Popup</b> to test the real modal — once approved, we\'ll wire ALL of these straight into the live Chapter 1–2 game!</div>
+        <b>6 Rebuilt Directly From Actual Game Sprites · Much Chunkier Pixels!</b>
+        <div class="small" style="color:#d4d4d8;margin-top:3px">Every rebuilt panel below was generated using our exact upscaled in-game sprite (<code>home</code>, <code>dragonzz</code>, <code>spore</code>, <code>hydra</code>, <code>rustwyrm</code>, <code>halflife</code>, <code>magmaw</code>) + your approved Superbug pixel grid as references. Click any image to zoom full-size or click <b>▶ Launch Live Popup</b>!</div>
       </div>
       <button type="button" class="btn gold sm" id="rvApproveAllBtn">✓ Mark Unmarked as Keep</button>
     </div>
 
-    <div class="rv-group" style="--gc:#d97706" data-rvgrp="GRP-REWORK" data-rvgtitle="1A-i. Your 3 Requested Reworks (Official Cake, Funnier Dave, Chunkier Comic #1)">
+    <div class="rv-group" style="--gc:#15803d" data-rvgrp="GRP-CH1" data-rvgtitle="1A-i. Chapter 1 Rebuilt Source-Faithful Panels (Intro, Spore Lord & Acid Hydra)">
       <div class="rv-group-hd">
-        <h3>1A-i. Your 3 Reworks (Official Professor Cake, Funnier Dodgy Dave, Chunkier Comic #1)</h3>
-        <span class="small muted">Built directly from your notes — official mascot ref, comedy upgrade &amp; chunkier pixels</span>
-      </div>
-      <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'rework').map(renderPanelCard).join('')}</div>
-      ${secNoteBlock('GRP-REWORK', '1A-i. Your 3 Reworks')}
-    </div>
-
-    <div class="rv-group" style="--gc:#15803d" data-rvgrp="GRP-CH1" data-rvgtitle="1A-ii. Chapter 1 Story Intro & All 3 Keyholder Bosses">
-      <div class="rv-group-hd">
-        <h3>1A-ii. Chapter 1 — Opening Scene &amp; All 3 Keyholder Boss Resolutions</h3>
-        <span class="small muted">The earliest popups every new student encounters on Cakeland Island!</span>
+        <h3>1A-i. Chapter 1 — Rebuilt Opening Scene, Spore Lord &amp; Purple Acid Hydra</h3>
+        <span class="small muted">Granitus is already approved &amp; promoted to Part 2 below!</span>
       </div>
       <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'ch1').map(renderPanelCard).join('')}</div>
-      ${secNoteBlock('GRP-CH1', '1A-ii. Chapter 1 Story & Boss Panels')}
+      ${secNoteBlock('GRP-CH1', '1A-i. Chapter 1 Rebuilt Panels')}
     </div>
 
-    <div class="rv-group" style="--gc:#7c3aed" data-rvgrp="GRP-CH2" data-rvgtitle="1A-iii. Chapter 2 Bosses & Underworld Seal / Chapter 3 Unlock">
+    <div class="rv-group" style="--gc:#7c3aed" data-rvgrp="GRP-CH2" data-rvgtitle="1A-ii. Chapter 2 Rebuilt Source-Faithful Panels (Rust Wyrm, Half-Life Horror & Real Magmaw)">
       <div class="rv-group-hd">
-        <h3>1A-iii. Chapter 2 — Remaining Bosses &amp; Underworld Cracked Seal (Pairs w/ Approved Superbug!)</h3>
-        <span class="small muted">Completes 100% of Chapters 1 &amp; 2 up to unlocking the Broken Bridge!</span>
+        <h3>1A-ii. Chapter 2 — Rebuilt Rust Wyrm, Half-Life Horror &amp; Real Magmaw Seal</h3>
+        <span class="small muted">Pairs with your approved Superbug panel — exact orange Rust Wyrm, split-tone dome ghost &amp; horned charcoal Magmaw!</span>
       </div>
       <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'ch2').map(renderPanelCard).join('')}</div>
-      ${secNoteBlock('GRP-CH2', '1A-iii. Chapter 2 Bosses & Underworld Seal')}
+      ${secNoteBlock('GRP-CH2', '1A-ii. Chapter 2 Rebuilt Panels')}
+    </div>
+
+    <div class="rv-group" style="--gc:#d97706" data-rvgrp="GRP-REWORK" data-rvgtitle="1A-iii. Remaining 3 Reworks Still Awaiting Your Click (Official Cake, Funnier Dave, Chunkier Comic #1)">
+      <div class="rv-group-hd">
+        <h3>1A-iii. Remaining 3 Unvoted Reworks (Official Professor Cake, Funnier Dave, Chunkier Comic #1)</h3>
+        <span class="small muted">Kept here because they weren\'t clicked in the last pass — mark Keep or Tweak whenever you\'re ready!</span>
+      </div>
+      <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'rework').map(renderPanelCard).join('')}</div>
+      ${secNoteBlock('GRP-REWORK', '1A-iii. Remaining 3 Reworks')}
     </div>
   `);
 
@@ -880,10 +880,31 @@ function build() {
   sec('settled-dungeons', '2A-ii. Approved Underworld Dungeons (Playable!) & Full Ch. 1–11 Quest Tree', 'All 3 dungeon designs (Concept B, Concept D, B+D Hybrid), Lab City Split-Wall Grid, Equilibrium Spring (Random Oasis Rest / Homeostasis Flask — NOW LIVE!) & Ch. 1–11 Quest Tree are locked in!', `
     <div class="card" style="border-left:6px solid #16a34a;background:#f0fdf4;margin-bottom:12px">
       <b>✓ Newly Locked In &amp; Wired:</b>
-      <span class="small">• <b>Lab City Split-Biome Walls + 13 Grid Buildings + Circular 42-Z Lore</b> (live on 60×38 map above!) &nbsp;·&nbsp;
+      <span class="small">• <b>Granitus the Stone Golem Calms Down</b> (approved pixel panel below — paired with approved <b>Superbug</b> &amp; <b>V.E.N.D.-0</b>!) &nbsp;·&nbsp;
+      • <b>Lab City Split-Biome Walls + 13 Grid Buildings + Circular 42-Z Lore</b> (live on 60×38 map above!) &nbsp;·&nbsp;
       • <b>Equilibrium Valley Spring (Random 50/50 Oasis Rest +4 Moves OR Portable Homeostasis Flask)</b> — wired live in <code>exp-world.js</code>! &nbsp;·&nbsp;
-      • <b>Full-Size Pixel V.E.N.D.-0</b> &nbsp;·&nbsp;
-      • <b>All 3 Underworld Dungeon Designs</b> playable below (ready to wire into live game next!).</span>
+      • <b>All 3 Underworld Dungeon Designs</b> playable below.</span>
+    </div>
+    <div class="grid" style="--w:300px;margin-bottom:14px">
+      <div class="card">
+        <div class="rv-meta"><span class="tag" style="color:#15803d">APPROVED · Ch. 1 Boss #2</span></div>
+        <img src="${PXS.granitus}" data-zoom="Granitus Calms Down (Approved)" alt="Granitus Calms Down" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;cursor:zoom-in;margin:4px 0 6px">
+        <b>Granitus the Stone Golem Calms Down</b>
+        <p class="small">Locked in for Gravity Peaks (11,2) — click image to zoom or test the live modal.</p>
+        <button type="button" class="btn gold sm" data-pop-demo="pop_boss_granitus" style="margin-top:6px">▶ Launch Live Popup</button>
+      </div>
+      <div class="card">
+        <div class="rv-meta"><span class="tag" style="color:#15803d">APPROVED · Ch. 2 Boss #1</span></div>
+        <img src="${PXS.superbug}" data-zoom="The Superbug Calms Down (Approved Style Reference)" alt="The Superbug Calms Down" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;cursor:zoom-in;margin:4px 0 6px">
+        <b>The Superbug Calms Down</b>
+        <p class="small">Locked in as our master 16-bit pixel density &amp; empathy style reference for Petri Swamp (1,10).</p>
+      </div>
+      <div class="card">
+        <div class="rv-meta"><span class="tag" style="color:#7c3aed">APPROVED · Roaming NPC</span></div>
+        <img src="${PXS.vend0}" data-zoom="Pixel V.E.N.D.-0 (Approved)" alt="Pixel V.E.N.D.-0" style="width:100%;aspect-ratio:16/9;object-fit:contain;background:#18181b;border:2px solid #111;image-rendering:pixelated;cursor:zoom-in;margin:4px 0 6px">
+        <b>V.E.N.D.-0 (Full-Size Pixel Sprite)</b>
+        <p class="small">Locked in for Cakeland roaming CAPTCHA-challenge encounters — displayed full-size, un-shrunk.</p>
+      </div>
     </div>
     <div class="grid" style="--w:340px;margin-bottom:14px">
       <div class="card">
@@ -2082,7 +2103,7 @@ function render() {
   $('mTabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; $('mTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); drawM(b.dataset.l); };
 
   /* Part 1 Decisions Interactive Review Store + Sticky Dock */
-  const RKEY = 'cbs.bv.review.v5';
+  const RKEY = 'cbs.bv.review.v6';
   let rStore = { v: {}, n: {}, s: {} };
   try { rStore = Object.assign(rStore, JSON.parse(localStorage.getItem(RKEY) || '{}')); } catch (e) {}
   const saveR = () => { try { localStorage.setItem(RKEY, JSON.stringify(rStore)); } catch (e) {} };
