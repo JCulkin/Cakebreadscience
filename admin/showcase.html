@@ -373,14 +373,14 @@ body{padding-bottom:72px}
 <script src="/breadventure/adventurer-items.js?v=20261214b"></script>
 <script src="/breadventure/adventurer-pixel.js?v=20261214b"></script>
 <script src="/breadventure/bland.js?v=20261214b"></script>
-<script src="/breadventure/exp-sprites.js?v=20261214d"></script>
-<script src="/breadventure/exp-world.js?v=20261214d"></script>
+<script src="/breadventure/exp-sprites.js?v=20261214e"></script>
+<script src="/breadventure/exp-world.js?v=20261214e"></script>
 <script src="/breadventure/exp-systems.js?v=20261214b"></script>
 <script src="/breadventure/exp-dungeons.js?v=20261214b"></script>
 <script src="/breadventure/exp-endgame.js?v=20261214b"></script>
 <script src="/breadventure/adventurer-shell.js?v=20261214b"></script>
 <script src="/breadventure/misconceptions.js?v=20261214b"></script>
-<script src="/admin/quest-tree-widget.js?v=20261214"></script>
+<script src="/admin/quest-tree-widget.js?v=20261214e"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -598,252 +598,39 @@ function build() {
   }
 
   /* ==================== TOP HALF · PART 1: ALL DECISIONS FOR YOUR REVIEW ==================== */
-  BLOCKS.push(`<div id="part1-decisions" class="half-banner dec"><div><span class="pill">TOP HALF · NEEDS YOUR INPUT</span><h2>Part 1 · Decisions &amp; Style Prototypes</h2><p>Every open decision is right here at the top — literally shown right above its Keep / Tweak / Cut buttons. Vote, add notes, then click <b>📋 Copy Review Feedback</b> on the bottom bar. Everything already settled lives cleanly below in Part 2.</p></div><a class="btn alt sm" href="#part2-settled">↓ Jump to Part 2 (Settled)</a></div>`);
+  BLOCKS.push(`<div id="part1-decisions" class="half-banner dec"><div><span class="pill">TOP HALF · NEEDS YOUR INPUT</span><h2>Part 1 · Decisions, Inside-Panel Art &amp; Playable Dungeon Demos</h2><p>Every open decision is right here at the top — literally shown right above its Keep / Tweak / Cut buttons. Vote, add notes, then click <b>📋 Copy Review Feedback</b> on the bottom bar. Everything already settled lives cleanly below in Part 2.</p></div><a class="btn alt sm" href="#part2-settled">↓ Jump to Part 2 (Settled)</a></div>`);
 
   const storyPic = (src, alt = '', w = 88) => src ? `<img src="${src}" width="${w}" alt="${esc(alt)}">` : '';
-  const heroSprite = (() => { try { return (typeof PIXEL !== 'undefined' && typeof ADV !== 'undefined') ? PIXEL.figure(ADV.eq(), ADV.look()) : ''; } catch (e) { return ''; } })();
-  const cakeHd = '/img/mascot/professor-pixel-hd.webp';
-  const cakeHappy = (typeof ADV !== 'undefined' && ADV.face) ? ADV.face('happy') : cakeHd;
-  const davePx = '/img/breadventure/px-dodgy-dave.jpg';
-  const vend0Px = '/img/breadventure/px-vend0.jpg';
-  const superbugPanelPx = '/img/breadventure/px-superbug-panel.jpg';
-  const sgtSafetyPx = studioSrc('npc', 'sgt_safety');
+  const davePx = '/img/breadventure/px-dodgy-dave.jpg?v=20261214e';
+  const vend0Px = '/img/breadventure/px-vend0.jpg?v=20261214e';
+  const ch1PanelPx = '/img/breadventure/px-ch1-freed-panel.jpg?v=20261214e';
+  const comic1PanelPx = '/img/breadventure/px-comic-01-panel.jpg?v=20261214e';
+  const superbugPanelPx = '/img/breadventure/px-superbug-panel.jpg?v=20261214e';
   const eqSpringPx = studioSrc('world', 'lm_eq_spring');
   const cropContinent = (vb, tagId) => {
     if (!hasExp || !BL_EXP.renderContinentSVG) return '';
-    const raw = BL_EXP.renderContinentSVG({ wxId: 'rain', fogOn: false, showNames: false, showcase: true, layers: { place: true, boss: true, gate: true, event: true, roam: false, uw: false } });
-    const inner = raw.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
+    const rawSvg = BL_EXP.renderContinentSVG({ wxId: 'rain', fogOn: false, showNames: false, showcase: true, layers: { place: true, boss: true, gate: true, event: true, roam: false, uw: false } });
+    const inner = rawSvg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
       .replace(/id="ep(\d+)"/g, `id="${tagId}_ep$1"`).replace(/href="#ep(\d+)"/g, `href="#${tagId}_ep$1"`);
     return `<svg viewBox="${vb}" style="display:block;width:100%;height:auto;overflow:hidden;background:#3b8ec2;border:2px solid #111;border-radius:4px" role="img" aria-label="Zoomed live map preview">${inner}</svg>`;
   };
-  const pxThumb = (src, cap, ratio = '1/1', maxW = '') => `<div style="background:#18181b;border:2.5px solid #111;border-radius:4px;overflow:hidden;cursor:zoom-in;${maxW ? `max-width:${maxW};margin:0 auto;` : ''}"><img src="${src}" data-zoom="${esc(cap)}" alt="${esc(cap)}" style="display:block;width:100%;aspect-ratio:${ratio};object-fit:cover;image-rendering:pixelated"></div>`;
 
-  /* ---- 5 Distinct Pixelly Popup Box Styles × 2 Exact Scenarios (Chapter 1 End & Dodgy Dave) ---- */
-  function renderPopupStyle(styleNum, kind) {
-    const isCh = kind === 'ch';
-    const spk = isCh ? 'PROFESSOR CAKE' : 'DODGY DAVE';
-    const kicker = isCh ? 'CHAPTER 1 COMPLETE!' : 'ROAMING ENCOUNTER · CAKELAND';
-    const title = isCh ? 'The Professor Is Free!' : 'Dodgy Dave\'s "Miracle" Tonics!';
-    const portrait = isCh ? cakeHd : davePx;
-    const rewardPic = isCh ? ic('key') : ic('slushie');
-    const quote = isCh
-      ? '“Ha! Three keys, one smashed cage, and not even a singed eyebrow! Back to the Cakelab — though… wait, where IS my left goggle?”'
-      : '“Psst! Finest bottle on Cakeland: <b>100% Chemical-Free Water</b> — zero chemicals, only 40 coins! Fancy a sip, scientist?”';
-    const optA = isCh ? '▶ ON TO CH. 2' : '▶ BUST THE MYTH!';
-    const optB = isCh ? '🎒 OPEN GEAR' : '▶ WALK AWAY';
-
-    if (styleNum === 1) {
-      return `<div class="px1">
-        <div class="px1-in">
-          <div class="px1-top"><span class="px1-tag${isCh ? '' : ' dave'}">${spk}</span><span class="px1-k">${kicker}</span></div>
-          <div class="px1-row">
-            <img class="px1-port" src="${portrait}" width="72" height="72" alt="${spk}">
-            <div class="px1-txt"><b>${title}</b>${quote}<span class="px1-tri">▼</span></div>
-          </div>
-          <div class="px1-menu">
-            <span class="sel">▶ ${isCh ? 'CONTINUE TO CH. 2' : 'EXPOSE HIS BUNK SCIENCE'}</span>
-            <span>${isCh ? '★ +60 COINS · KEY' : '🧪 WIN REAL BREW'}</span>
-            <span>${isCh ? '🏠 BACK TO CAKELAB' : '💬 ASK ABOUT H₂O'}</span>
-            <span>${isCh ? '🎒 CHECK WARDROBE' : '✖ LEAVE DAVE BE'}</span>
-          </div>
-        </div>
-      </div>`;
-    }
-    if (styleNum === 2) {
-      return `<div class="px2${isCh ? '' : ' dave'}">
-        <div class="px2-hd"><span>${isCh ? '★ CHAPTER 1 CLEAR! ★' : '★ WILD PEDLAR APPEARS! ★'}</span><small>${isCh ? 'CAKELAND ISLE' : 'DAILY ROAMER'}</small></div>
-        <div class="px2-scene">
-          ${heroSprite ? `<img class="px" src="${heroSprite}" width="46" height="58" style="z-index:2;position:relative" alt="You">` : ''}
-          <img class="px" src="${isCh ? ic('home') : ic('slushie')}" width="42" height="42" style="z-index:2;position:relative" alt="">
-          <img class="px" src="${portrait}" width="64" height="64" style="z-index:2;position:relative;border:2.5px solid #111;border-radius:8px;background:#fff" alt="${spk}">
-        </div>
-        <div class="px2-bub"><b>${spk}:</b> ${quote}</div>
-        <div class="px2-pills">
-          <span class="px2-pill">${isCh ? '🔑 Cage Unlocked' : '🧪 Spot the Myth'}</span>
-          <span class="px2-pill g">${isCh ? '✨ Chapter 2 Open!' : '🥤 Free Slushie +25c'}</span>
-          <span class="px2-pill p">${isCh ? '🥽 Missing Goggle…' : '1× / Day'}</span>
-        </div>
-      </div>`;
-    }
-    if (styleNum === 3) {
-      return `<div class="px3">
-        <div class="px3-in">
-          <div class="px3-port">
-            <img src="${portrait}" width="74" height="74" alt="${spk}">
-            <span>${isCh ? 'PROF. CAKE' : 'DODGY DAVE'}</span>
-          </div>
-          <div class="px3-body">
-            <h4>${title}</h4>
-            <p>${quote}</p>
-            <div class="px3-rew">
-              <img class="px" src="${rewardPic}" width="24" height="24" alt="">
-              <span>${isCh ? '<b>Unlocked:</b> Chapter 2 · The Deep Seam &amp; +60 coins' : '<b>Challenge:</b> Bust 1 science myth → Electrolyte Slushie + 25c'}</span>
-            </div>
-            <div class="px3-btns">
-              <span class="px3-btn">${optA}</span>
-              <span class="px3-btn alt">${optB}</span>
-            </div>
-          </div>
-        </div>
-      </div>`;
-    }
-    if (styleNum === 4) {
-      return `<div class="px4">
-        <div class="px4-arena${isCh ? '' : ' dave'}">
-          <div class="px4-floor"></div>
-          <div class="px4-plat-r"></div>
-          <div class="px4-plat-l"></div>
-          <div class="px4-hud-l">
-            <b>${isCh ? 'PROF. CAKE · RESCUED!' : 'DODGY DAVE · LV. ?'}</b>
-            <div class="hpbar"><i style="width:${isCh ? '100' : '65'}%;background:${isCh ? '#16a34a' : '#f59e0b'}"></i></div>
-          </div>
-          <img class="px" src="${portrait}" width="68" height="68" style="position:absolute;right:40px;top:24px;border:2px solid #111;background:#fff;border-radius:4px" alt="${spk}">
-          ${heroSprite ? `<img class="px" src="${heroSprite}" width="56" height="70" style="position:absolute;left:42px;bottom:14px" alt="You">` : ''}
-          <div class="px4-hud-r">${isCh ? 'CH.1 ✓ → CH.2' : 'MYTH BUST · 1Q'}</div>
-        </div>
-        <div class="px4-box">
-          ${quote}
-          <div class="px4-btns">
-            <span class="go">${isCh ? '▶ CLAIM REWARD &amp; START CH. 2' : '▶ “WATER IS H₂O — A CHEMICAL!”'}</span>
-            <span>${isCh ? '🎒 BAG' : '▶ WALK AWAY'}</span>
-          </div>
-        </div>
-      </div>`;
-    }
-    return `<div class="px5">
-      <div class="px5-hd"><b>${title}</b><span>${isCh ? 'CH. 1 FINALE' : 'ROAMING NPC'}</span></div>
-      <div class="px5-strip">
-        <div class="px5-pan">
-          <div style="display:flex;gap:6px;align-items:flex-end;margin-top:4px">
-            <img class="px" src="${isCh ? ic('key') : davePx}" width="${isCh ? 46 : 58}" height="${isCh ? 46 : 58}" style="${isCh ? '' : 'border:2px solid #111;border-radius:3px'}" alt="">
-            ${isCh ? `<img class="px" src="${ic('home')}" width="46" height="46" alt="">` : `<img class="px" src="${ic('slushie')}" width="36" height="36" alt="">`}
-          </div>
-          <div class="px5-cap">${isCh ? '1. ALL 3 KEYS TURN — CLICK!' : '1. “100% CHEMICAL-FREE H₂O!”'}</div>
-        </div>
-        <div class="px5-pan p2">
-          <div style="display:flex;gap:6px;align-items:flex-end;margin-top:4px">
-            <img class="px" src="${isCh ? cakeHappy : (heroSprite || cakeHappy)}" width="52" height="58" alt="">
-            <img class="px" src="${isCh ? ic('prof') : ic('slushie')}" width="44" height="44" alt="">
-          </div>
-          <div class="px5-cap">${isCh ? '2. CAKE IS FREE (MINUS 1 GOGGLE!)' : '2. BUST THE MYTH → WIN BREW!'}</div>
-        </div>
+  /* Existing Breadventure Land popup general format — with BIG crisp Nano Banana pixel-cartoon art in the inside panel! */
+  const renderGamePopupPreview = ({ kicker, title, theme, imgSrc, imgAlt, aspect, badge, body, btnTxt }) => {
+    const bg = theme === 'dusk' ? '#fff7ed' : theme === 'clue' ? '#fefce8' : '#fffdf5';
+    const bdr = theme === 'dusk' ? '#b45309' : theme === 'clue' ? '#ca8a04' : '#111';
+    const kickCol = theme === 'dusk' ? '#b45309' : theme === 'clue' ? '#92400e' : '#005e22';
+    return `<div style="background:${bg};border:3px solid #111;box-shadow:5px 5px 0 #111;padding:13px 14px;font-family:Barlow,Arial,sans-serif;color:#111">
+      <div style="font:800 11.5px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.9px;color:${kickCol};margin-bottom:3px">${esc(kicker)}</div>
+      <div style="font:900 24px/1.02 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 9px;color:#111">${esc(title)}</div>
+      <div style="border:2.5px solid #111;border-radius:3px;overflow:hidden;background:#18181b;margin-bottom:9px;cursor:zoom-in">
+        <img src="${imgSrc}" data-zoom="${esc(imgAlt)}" alt="${esc(imgAlt)}" style="display:block;width:100%;${aspect ? `aspect-ratio:${aspect};object-fit:cover;` : 'height:auto;'}image-rendering:pixelated">
       </div>
-      <div class="px5-dlg">
-        <img class="px" src="${portrait}" width="46" height="46" alt="${spk}">
-        <div><b>${spk}:</b> ${quote}</div>
-      </div>
+      ${badge ? `<div style="display:inline-block;padding:3px 8px;background:#fef08a;border:1.5px solid ${bdr};font:800 11.5px Barlow,Arial;margin-bottom:8px">${badge}</div>` : ''}
+      <div style="font-size:14px;line-height:1.45;color:#1f2937">${body}</div>
+      <div style="margin-top:10px;padding:8px 12px;background:#facc15;border:2px solid #111;font:800 14px Barlow,Arial;text-align:center;color:#111">${esc(btnTxt)}</div>
     </div>`;
-  }
-  window.__renderPopupStyle = renderPopupStyle;
-
-  const POP_STYLES = [
-    { n: 1, name: 'Style 1 · Classic GBA Pokémon Dialogue Box', note: 'Double-bevelled blue/white pixel frame, bold speaker tab, portrait frame, blinking ▼ cursor & 2×2 RPG command grid.' },
-    { n: 2, name: 'Style 2 · Adventure Time Candy-Kingdom Story Card', note: 'Bright cartoon-pixel banner, grassy Cakeland hills diorama with Hero + NPC sprites, comic speech bubble & playful sticker pills.' },
-    { n: 3, name: 'Style 3 · 16-Bit SNES / Stardew Timber Scroll', note: 'Warm riveted timber-and-parchment RPG scroll with recessed dark portrait box, reward strip & chunky gold pixel buttons.' },
-    { n: 4, name: 'Style 4 · Pokémon Battle / Cutscene Split-Screen', note: 'Top dithered pixel meadow with oval platforms, Hero + NPC sprites & retro status HUD; bottom dark RPG command window.' },
-    { n: 5, name: 'Style 5 · Compact 2-Panel Pixel Comic + Dialogue Strip', note: 'Two small crisp pixel-cartoon story panels side-by-side above a compact dialogue bar — zero huge paintings, super punchy!' }
-  ];
-
-  const DUNGEON_PITCHES = [
-    {
-      id: 'DUN-A', tag: 'Concept A · Slay the Spire', title: 'Branching Tactical Node Map (Pick Your Route!)',
-      desc: 'Instead of one straight line of 5 identical floors, students see a short 3-row branching dungeon tree and pick Left (safe fight) vs Right (risky elite, campfire heal, or mystery chest) before the Boss!',
-      pros: 'Huge replayability & real choices; fast (30 s per room); zero tedious walking.',
-      cons: 'Still a node-map rather than walking tile-by-tile.',
-      vis: `<div class="dun-vis">
-        <svg viewBox="0 0 320 112" style="display:block;width:100%;height:auto">
-          <line x1="40" y1="56" x2="115" y2="26" stroke="#facc15" stroke-width="3" stroke-dasharray="5 3"/>
-          <line x1="40" y1="56" x2="115" y2="86" stroke="#64748b" stroke-width="2.5"/>
-          <line x1="115" y1="26" x2="200" y2="26" stroke="#64748b" stroke-width="2.5"/>
-          <line x1="115" y1="26" x2="200" y2="86" stroke="#facc15" stroke-width="3" stroke-dasharray="5 3"/>
-          <line x1="115" y1="86" x2="200" y2="86" stroke="#64748b" stroke-width="2.5"/>
-          <line x1="200" y1="26" x2="282" y2="56" stroke="#64748b" stroke-width="2.5"/>
-          <line x1="200" y1="86" x2="282" y2="56" stroke="#facc15" stroke-width="3" stroke-dasharray="5 3"/>
-          <circle cx="40" cy="56" r="16" fill="#16a34a" stroke="#fff" stroke-width="2.5"/><text x="40" y="61" text-anchor="middle" font-size="14">🚪</text>
-          <circle cx="115" cy="26" r="16" fill="#facc15" stroke="#111" stroke-width="2.5"/><text x="115" y="31" text-anchor="middle" font-size="14">⚔️</text>
-          <circle cx="115" cy="86" r="16" fill="#334155" stroke="#94a3b8" stroke-width="2"/><text x="115" y="91" text-anchor="middle" font-size="14">❓</text>
-          <circle cx="200" cy="26" r="16" fill="#334155" stroke="#94a3b8" stroke-width="2"/><text x="200" y="31" text-anchor="middle" font-size="14">🔥</text>
-          <circle cx="200" cy="86" r="16" fill="#7c3aed" stroke="#fde047" stroke-width="2"/><text x="200" y="91" text-anchor="middle" font-size="14">🎁</text>
-          <circle cx="282" cy="56" r="19" fill="#dc2626" stroke="#fde047" stroke-width="2.5"/><text x="282" y="62" text-anchor="middle" font-size="16">💀</text>
-        </svg>
-        <div style="font:700 11px ui-monospace,monospace;color:#fde047;text-align:center">PICK ROUTE: ⚔️ FIGHT → 🎁 CHEST (RISK!) → 💀 VAULT BOSS</div>
-      </div>`
-    },
-    {
-      id: 'DUN-B', tag: 'Concept B · Mini Walkable Grid', title: 'Mini Walkable 5×5 Pixel Dungeon Room (Zelda / Roguelike)',
-      desc: 'YES — actually walkable! Stepping into a dungeon opens a crisp 5×5 pixel stone room where you move your own hero tile-by-tile (0 overworld moves!) to pull levers, dodge hazards, grab bonus chests & unlock the exit stair by answering 1 Q per guard/lock.',
-      pros: 'Feels like a REAL game dungeon! Uses our existing pixel sprites & hero avatar.',
-      cons: 'Slightly more UI code; needs crisp keyboard/tap movement on mobile.',
-      vis: `<div class="dun-vis">
-        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3px;max-width:220px;margin:0 auto 6px">
-          ${['🧱','🧱','🎁','🧱','🚪','🧱','·','·','👾','·','🧱','·','🧙','·','🧱','🧱','🔥','·','🔑','🧱','🧱','🧱','🧱','🧱','🧱'].map((t, i) => `<div style="aspect-ratio:1;display:grid;place-items:center;font-size:15px;border:1.5px solid ${i === 12 ? '#facc15' : '#3f3f46'};background:${t === '🧱' ? '#27272a' : i === 12 ? '#14532d' : '#44403c'};border-radius:2px">${t}</div>`).join('')}
-        </div>
-        <div style="font:700 11px ui-monospace,monospace;color:#86efac;text-align:center">TAP ADJACENT TILE · GRAB 🔑 + OPTIONAL 🎁 → REACH 🚪</div>
-      </div>`
-    },
-    {
-      id: 'DUN-C', tag: 'Concept C · Side-Scrolling Corridor', title: 'Side-Scrolling 1D Pixel Corridor March (Darkest Dungeon)',
-      desc: 'A wide pixel-art dungeon hallway showing torches, minecarts, and your hero sprite physically walking left→right! Every step reveals a curiosity (cracked crate, trapped spirit, locked door) until the chamber boss.',
-      pros: 'Super atmospheric, zero navigation confusion, works brilliantly on phones.',
-      cons: 'Linear path unless paired with occasional trap/treasure choices.',
-      vis: `<div class="dun-vis" style="background:linear-gradient(#1c1917 0 68%,#44403c 68%)">
-        <div style="display:flex;align-items:flex-end;justify-content:space-between;padding:8px 6px 4px;border-bottom:3px solid #78716c;min-height:76px">
-          <div style="text-align:center"><div style="font-size:16px">🔥</div><div style="font-size:10px;color:#a8a29e">START</div></div>
-          <div style="text-align:center">${heroSprite ? `<img class="px" src="${heroSprite}" width="38" height="48" alt="You">` : '<span style="font-size:24px">🧙</span>'}<div style="font-size:10px;color:#facc15;font-weight:800">YOU</div></div>
-          <div style="text-align:center"><div style="font-size:20px">📦</div><div style="font-size:10px;color:#93c5fd">CRATE?</div></div>
-          <div style="text-align:center"><div style="font-size:22px">👾</div><div style="font-size:10px;color:#fca5a5">GUARD</div></div>
-          <div style="text-align:center"><div style="font-size:24px">🚪</div><div style="font-size:10px;color:#4ade80">EXIT</div></div>
-        </div>
-        <div style="font:700 11px ui-monospace,monospace;color:#fde047;text-align:center;margin-top:5px">STEP FORWARD → EACH ANSWER MARCHES YOUR HERO CLOSER!</div>
-      </div>`
-    },
-    {
-      id: 'DUN-D', tag: 'Concept D · Push-Your-Luck', title: 'Vertical "Dig Deeper or Bank Loot" Shaft (SteamWorld Dig)',
-      desc: 'Every right answer digs 1 layer deeper into the cavern (bigger coins, rarer chests, deeper science tier). At ANY depth you can hit "🏃 Escape With Loot" — OR gamble going deeper (2 wrong loses half your unbanked bag!).',
-      pros: 'Addictive risk/reward tension that makes students WANT to answer extra questions!',
-      cons: 'Less "exploring rooms", more arcade delve tension.',
-      vis: `<div class="dun-vis">
-        <div style="display:grid;gap:4px;font:800 11.5px ui-monospace,monospace">
-          <div style="display:flex;justify-content:space-between;padding:4px 7px;background:#14532d;border:1.5px solid #22c55e"><span>DEPTH 1 · Surface Seam ✓</span><span>+15c</span></div>
-          <div style="display:flex;justify-content:space-between;padding:4px 7px;background:#713f12;border:2px solid #facc15;color:#fef08a"><span>DEPTH 2 · Glowing Ore ★ (YOU)</span><span>BAG: 35c + 1 Brew</span></div>
-          <div style="display:flex;justify-content:space-between;padding:4px 7px;background:#3f1d2e;border:1.5px dashed #f472b6;color:#fbcfe8"><span>DEPTH 3 · Deep Vault 🔒 (2× LOOT!)</span><span>+70c + Rare Gear</span></div>
-        </div>
-        <div style="display:flex;gap:6px;margin-top:6px;font:800 11px Barlow,Arial"><span style="flex:1;text-align:center;padding:4px;background:#16a34a;color:#fff;border:1.5px solid #111">🏃 BANK 35c SAFELY</span><span style="flex:1;text-align:center;padding:4px;background:#facc15;color:#111;border:1.5px solid #111">⛏️ DIG DEEPER (RISK!)</span></div>
-      </div>`
-    },
-    {
-      id: 'DUN-E', tag: 'Concept E · Hades 3 Doors', title: 'Hades-Style "Pick 1 of 3 Pixel Doors" Gauntlet',
-      desc: 'You stand in a torchlit stone chamber facing 3 distinct pixel doors — each stamped with its science & reward icon (Biology Brew, Chemistry Coins, Physics Shortcut). Pick your door, beat its quick challenge, repeat 3× to reach the vault!',
-      pros: 'Instant visual clarity, lets students choose their favourite science or reward!',
-      cons: 'No spatial map — purely chamber-to-chamber door picking.',
-      vis: `<div class="dun-vis">
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center">
-          <div style="background:#14532d;border:2px solid #4ade80;border-radius:14px 14px 2px 2px;padding:8px 4px"><div style="font-size:20px">🌿</div><b style="font-size:11px;color:#bbf7d0">BIO DOOR</b><div style="font-size:10px;color:#fff">+1 Brew</div></div>
-          <div style="background:#7f1d1d;border:2px solid #f87171;border-radius:14px 14px 2px 2px;padding:8px 4px"><div style="font-size:20px">🧪</div><b style="font-size:11px;color:#fecaca">CHEM DOOR</b><div style="font-size:10px;color:#fff">+45 Coins</div></div>
-          <div style="background:#78350f;border:2px solid #facc15;border-radius:14px 14px 2px 2px;padding:8px 4px"><div style="font-size:20px">⚡</div><b style="font-size:11px;color:#fef08a">PHYS DOOR</b><div style="font-size:10px;color:#fff">Skip 1 Room!</div></div>
-        </div>
-        <div style="font:700 11px ui-monospace,monospace;color:#fde047;text-align:center;margin-top:6px">CHAMBER 2 / 3 · CHOOSE YOUR NEXT DOOR!</div>
-      </div>`
-    },
-    {
-      id: 'DUN-F', tag: 'Concept F · Science Contraption', title: 'Broken First-Lab Contraption Lock (Visual Repair Puzzle)',
-      desc: 'Instead of abstract "floors", every dungeon is a giant broken First-Lab machine blocking a vault (mine lift gears, fractionating column, osmosis pipes, circuit board). Each right answer physically powers up & animates a pixel piece until the whole machine roars to life!',
-      pros: '100% unique to Cakebread Science — deeply thematic & super satisfying visually!',
-      cons: 'Needs bespoke contraption SVG art per dungeon type (e.g. 4 reusable machine templates).',
-      vis: `<div class="dun-vis" style="background:#0f172a">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 6px;border:2px solid #38bdf8;border-radius:4px;background:#1e293b">
-          <div style="text-align:center;flex:1"><div style="font-size:19px">🔋</div><div style="font-size:10px;color:#4ade80;font-weight:800">CELL ✓</div></div>
-          <div style="color:#4ade80;font-weight:900">━━</div>
-          <div style="text-align:center;flex:1"><div style="font-size:19px">⚙️</div><div style="font-size:10px;color:#4ade80;font-weight:800">GEAR ✓</div></div>
-          <div style="color:#facc15;font-weight:900">╌╌</div>
-          <div style="text-align:center;flex:1"><div style="font-size:19px">💡</div><div style="font-size:10px;color:#facc15;font-weight:800">FIX NEXT!</div></div>
-          <div style="color:#64748b;font-weight:900">╌╌</div>
-          <div style="text-align:center;flex:1"><div style="font-size:19px">🔐</div><div style="font-size:10px;color:#94a3b8">VAULT</div></div>
-        </div>
-        <div style="font:700 11px ui-monospace,monospace;color:#7dd3fc;text-align:center;margin-top:6px">POWER ALL 3 COMPONENTS TO OPEN THE UNDERWORLD LIFT!</div>
-      </div>`
-    }
-  ];
+  };
 
   const rvVoteBlock = (id, title, placeholder) => `<div class="pvote">
     <div class="pvote-row">
@@ -859,202 +646,200 @@ function build() {
 
   const secNoteBlock = (gid, title) => `<div class="rv-secnote-wrap">
     <label for="sn-${esc(gid)}">Section Notes · ${esc(title)}</label>
-    <textarea id="sn-${esc(gid)}" class="rv-secnote" data-secnote="${esc(gid)}" placeholder="Any general notes, mixes (e.g. Style 2 art + Style 1 menu), or tweaks for ${esc(title)}…"></textarea>
+    <textarea id="sn-${esc(gid)}" class="rv-secnote" data-secnote="${esc(gid)}" placeholder="Any general notes, ideas, or tweaks for ${esc(title)}…"></textarea>
   </div>`;
 
   addGroup('Part 1 · Decisions (Top)');
   BLOCKS.push(`<div id="rvRoot">`);
 
-  sec('dec-popups', '1A. Pixel Popup Box Overhaul — 5 Styles × 2 Scenarios (10 Live Prototypes)', 'Pokémon & Adventure Time inspired, using Professor Cake, Hero sprite & crisp 16-bit Pixel Dodgy Dave — click "Pop Out Full-Screen" on any style to test it as a real modal!', `
+  /* 1A. EXISTING POPUP FORMAT + BIG CRISP NANO BANANA PIXEL-CARTOON INSIDE PANELS */
+  sec('dec-popups', '1A. Existing Popup Format + BIG Nano Banana Pixel-Cartoon Inside Panels', 'Kept our clean existing Breadventure Land popup frame — replaced the flat little sprite strip inside with crisp, full-width 16-bit pixel-cartoon art (never shrunk!)', `
     <div class="rv-banner">
       <div>
-        <b>Pick Your Popup Style Direction (Mix &amp; Match Welcome!)</b>
-        <div class="small" style="color:#d4d4d8;margin-top:3px">Compare the exact same <b>5 pixelly styles</b> across two real in-game moments: <b>Scenario A: Chapter 1 End (Professor Cake)</b> &amp; <b>Scenario B: Random Encounter (Dodgy Dave)</b>. Vote Keep/Tweak/Cut on any card or mix elements in the notes!</div>
+        <b>Same Clean Game Popup Format · Upgraded Inside Panel Art (Full-Size &amp; Crisp Pixel!)</b>
+        <div class="small" style="color:#d4d4d8;margin-top:3px">Matching the exact style you approved on <b>The Superbug Calms Down</b> — now applied to <b>Chapter 1 Complete (Professor Cake)</b>, a <b>chunkier true-pixel Dodgy Dave</b>, full-size <b>V.E.N.D.-0</b>, and <b>Sticky Note #1 (3 cm Metre Gag)</b>. Click any art panel to zoom or click <b>▶ Launch Live Popup</b> to test the actual modal!</div>
       </div>
       <button type="button" class="btn gold sm" id="rvApproveAllBtn">✓ Mark Unmarked as Keep</button>
     </div>
-    <div class="rv-group" style="--gc:#d97706" data-rvgrp="GRP-POP-CH" data-rvgtitle="1A-i. Popup Box Styles — Scenario A: Chapter 1 End (Professor Cake)">
-      <div class="rv-group-hd">
-        <h3>Scenario A · Chapter 1 Complete ("The Professor Is Free!") — 5 Styles</h3>
-        <span class="small muted">Uses existing Professor Cake sprites, Hero avatar &amp; pixel icons</span>
-      </div>
-      <div class="px-grid">
-        ${POP_STYLES.map(s => `<div class="rv-card" data-rvid="POP-CH-${s.n}" data-rvtitle="Chapter End Popup — ${s.name}">
-          <div class="rv-meta"><span class="tag" style="color:#b45309">Chapter End · Style ${s.n}/5</span><span class="small muted">POP-CH-${s.n}</span></div>
-          ${renderPopupStyle(s.n, 'ch')}
-          <h4>${esc(s.name)}</h4>
-          <p class="small">${esc(s.note)}</p>
-          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="pxpop_ch_${s.n}">▶ Pop Out Style ${s.n} Full-Screen</button></div>
-          ${rvVoteBlock('POP-CH-' + s.n, 'Chapter End — ' + s.name, 'Note on Style ' + s.n + ' for Chapter popups…')}
-        </div>`).join('')}
-      </div>
-      ${secNoteBlock('GRP-POP-CH', 'Scenario A: Chapter End Popups')}
-    </div>
 
-    <div class="rv-group" style="--gc:#0284c7" data-rvgrp="GRP-POP-DV" data-rvgtitle="1A-ii. Popup Box Styles — Scenario B: Dodgy Dave Encounter">
+    <div class="rv-group" style="--gc:#7c3aed" data-rvgrp="GRP-PANELS" data-rvgtitle="1A. Existing Popup Format + Nano Banana Pixel-Cartoon Inside Panels">
       <div class="rv-group-hd">
-        <h3>Scenario B · Random Roaming Encounter (Pixel Dodgy Dave) — Same 5 Styles</h3>
-        <span class="small muted">Uses brand-new crisp 16-bit Pixel Dodgy Dave sprite + Hero + Slushie icon</span>
+        <h3>4 Live In-Game Popup Previews (Un-Shrunk Crisp 16-Bit Pixel Art Inside!)</h3>
+        <span class="small muted">All using our standard ADV.storyPopup frame — zero shrunk portraits!</span>
       </div>
       <div class="px-grid">
-        ${POP_STYLES.map(s => `<div class="rv-card" data-rvid="POP-DV-${s.n}" data-rvtitle="Dodgy Dave Popup — ${s.name}">
-          <div class="rv-meta"><span class="tag" style="color:#0369a1">Dodgy Dave · Style ${s.n}/5</span><span class="small muted">POP-DV-${s.n}</span></div>
-          ${renderPopupStyle(s.n, 'dv')}
-          <h4>${esc(s.name)}</h4>
-          <p class="small">${esc(s.note)}</p>
-          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="pxpop_dv_${s.n}">▶ Pop Out Style ${s.n} Full-Screen</button></div>
-          ${rvVoteBlock('POP-DV-' + s.n, 'Dodgy Dave — ' + s.name, 'Note on Style ' + s.n + ' for Roaming Encounters…')}
-        </div>`).join('')}
+        <div class="rv-card" data-rvid="POP-PANEL-CH1" data-rvtitle="Chapter 1 Complete Inside Panel — Professor Cake Freed (Nano Banana 16-bit)">
+          <div class="rv-meta"><span class="tag" style="color:#15803d">NEW Inside Panel · Chapter 1 End</span><span class="small muted">POP-PANEL-CH1</span></div>
+          ${renderGamePopupPreview({
+            kicker: 'Chapter 1 Complete · Cold Store Hills',
+            title: 'The Professor Is Free!',
+            theme: 'day',
+            imgSrc: ch1PanelPx,
+            imgAlt: 'Chapter 1 Complete — Professor Cake stepping out of his open cage missing his left goggle',
+            aspect: '16/9',
+            badge: '🔑 ALL 3 KEYS USED · CHAPTER 2 UNLOCKED · +60 COINS',
+            body: 'Professor Cake steps happily out of the cage beside the three glowing science keys — though he smells faintly of sulphur and his <b>left goggle lens is noticeably missing</b>…',
+            btnTxt: 'Back to the Cakelab →'
+          })}
+          <h4>Chapter 1 End ("The Professor Is Free!") — New Inside Panel</h4>
+          <p class="small">Replaces the old tiny sprite strip inside <code>ADV.storyRescue()</code> with a crisp 16-bit pixel-cartoon scene including the missing-goggle clue &amp; all 3 science keys!</p>
+          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="pop_ch1_panel">▶ Launch Live Chapter 1 Popup</button></div>
+          ${rvVoteBlock('POP-PANEL-CH1', 'Chapter 1 Complete Inside Panel', 'Does this match the exact popup look you wanted?')}
+        </div>
+
+        <div class="rv-card" data-rvid="PX-DAVE" data-rvtitle="Chunkier True-Pixel Dodgy Dave — Full-Size Inside Popup Panel">
+          <div class="rv-meta"><span class="tag" style="color:#b45309">Reworked · Chunkier Pixel + Un-Shrunk!</span><span class="small muted">PX-DAVE</span></div>
+          ${renderGamePopupPreview({
+            kicker: 'Roaming Encounter · Cakeland Island',
+            title: 'Dodgy Dave\'s "Miracle" Tonics!',
+            theme: 'clue',
+            imgSrc: davePx,
+            imgAlt: 'Chunky 16-Bit Pixel Dodgy Dave — Full-Size Popup Panel',
+            aspect: '1/1',
+            badge: '🧪 SPOT THE BOGUS SCIENCE → WIN A REAL TUCK SHOP BREW!',
+            body: '<i>“Psst! Step right up, scientist! Finest bottle on Cakeland: <b>100% Chemical-Free Water</b> — zero chemicals, guaranteed! Only 40 coins!”</i>',
+            btnTxt: '🔬 Expose His Bunk Science →'
+          })}
+          <h4>Dodgy Dave — Chunkier True-Pixel Art, Displayed Full-Size!</h4>
+          <p class="small">Regenerated with visibly chunkier retro 16-bit GBA pixels and shown full-width right inside our standard popup panel (never shrunk into a tiny avatar!).</p>
+          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="roam_dodgy_dave">▶ Try Live Dodgy Dave Popup</button></div>
+          ${rvVoteBlock('PX-DAVE', 'Chunkier Pixel Dodgy Dave (Full-Size)', 'Better pixel chunkiness & display size now?')}
+        </div>
+
+        <div class="rv-card" data-rvid="POP-PANEL-VEND0" data-rvtitle="Approved Pixel V.E.N.D.-0 — Full-Size Un-Shrunk Inside Popup">
+          <div class="rv-meta"><span class="tag" style="color:#0284c7">Approved Sprite · Displayed Full-Size!</span><span class="small muted">POP-PANEL-VEND0</span></div>
+          ${renderGamePopupPreview({
+            kicker: 'Roaming Relic · First-Lab Vending Machine',
+            title: 'V.E.N.D.-0 Demands a Science CAPTCHA',
+            theme: 'dusk',
+            imgSrc: vend0Px,
+            imgAlt: 'Pixel V.E.N.D.-0 — Full-Size Un-Shrunk Inside Popup',
+            aspect: '1/1',
+            badge: '🤖 PASS 1 PASSIVE-AGGRESSIVE QUESTION → FREE BREW DISPENSED',
+            body: '<i>“BEEP. PROVE YOU ARE NOT A ROTE-MEMORISING BOT. WHY DOES INCREASING TEMPERATURE SPEED UP A CHEMICAL REACTION?”</i>',
+            btnTxt: '⚡ Answer V.E.N.D.-0\'s CAPTCHA →'
+          })}
+          <h4>V.E.N.D.-0 — Displayed Full-Size (Not Shrunk!) Inside Standard Popup</h4>
+          <p class="small">Per your note ("don't shrink it on display"), V.E.N.D.-0 now fills the entire crisp popup header panel instead of getting squeezed into a tiny portrait square.</p>
+          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="roam_vend0">▶ Try Live V.E.N.D.-0 Popup</button></div>
+          ${rvVoteBlock('POP-PANEL-VEND0', 'V.E.N.D.-0 Full-Size Popup Display', 'Happy with V.E.N.D.-0 at full panel size?')}
+        </div>
+
+        <div class="rv-card" data-rvid="POP-PANEL-COMIC1" data-rvtitle="Sticky Note #1 Pixel-Cartoon 2-Panel Inside Strip (3 cm Standard Metre)">
+          <div class="rv-meta"><span class="tag" style="color:#7c3aed">NEW Inside Panel · Sticky Note Comic #1</span><span class="small muted">POP-PANEL-COMIC1</span></div>
+          ${renderGamePopupPreview({
+            kicker: 'Year 0 Archive · Sticky Note #1 of 14',
+            title: 'The 3 cm Standard Metre Incident',
+            theme: 'clue',
+            imgSrc: comic1PanelPx,
+            imgAlt: 'Sticky Note #1 Pixel-Cartoon 2-Panel Gag — Drone saws 3 cm off metre rule & scientist bonks doorway',
+            aspect: '16/9',
+            badge: '🗒️ FINAL 48 HOURS BEFORE YEAR 0 · ZERO-TEXT PIXEL GAG',
+            body: '<i>“Maintenance Drone #4 recalculated thermal expansion and neatly sawed 3 cm off the Standard Metre. Now every doorway in Lab City is 3 cm too short and Clockfields runs 4 minutes early.”</i>',
+            btnTxt: 'Pin to Sticky Note Archive →'
+          })}
+          <h4>Sticky Note #1 — Crisp 2-Panel Pixel-Cartoon Strip (Zero Text!)</h4>
+          <p class="small">Shows how all 14 Sticky Notes can work in this exact compact 16-bit pixel-cartoon style inside our standard popup box — zero garbled AI text, pure visual comedy!</p>
+          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="pop_comic1_panel">▶ Launch Live Sticky Note Popup</button></div>
+          ${rvVoteBlock('POP-PANEL-COMIC1', 'Sticky Note #1 Pixel-Cartoon Panel', 'Approve this style for the remaining Sticky Notes & Boss Empathy panels?')}
+        </div>
       </div>
-      ${secNoteBlock('GRP-POP-DV', 'Scenario B: Dodgy Dave Encounter Popups')}
+      ${secNoteBlock('GRP-PANELS', '1A. Existing Popup Format + Pixel-Cartoon Inside Panels')}
     </div>
   `);
 
-  const libVers = (typeof BV_STUDIO !== 'undefined') ? BV_STUDIO.resolve('npc', 'librarian') : [];
-  const roteVers = (typeof BV_STUDIO !== 'undefined') ? BV_STUDIO.resolve('npc', 'lord_rote') : [];
-  sec('dec-pixel', '1B. Reworked Pixel Art, Roaming NPCs & Character Variants', 'Replaced rejected painterly images with crisp 16-bit pixel art; fixed V.E.N.D.-0 demo; added Sergeant Safety examples + Librarian faces + Lord Rote handheld props', `
-    <div class="rv-group" style="--gc:#7c3aed" data-rvgrp="GRP-PIXEL" data-rvgtitle="1B. Reworked Pixel Art, Roaming NPCs & Character Variants">
+  /* 1B. LAB CITY SPLIT WALLS + GRID CITY, EQUILIBRIUM SPRING OPTIONS & CLEAR-CHAPTER QUEST TREE */
+  sec('dec-mapfixes', '1B. Lab City Grid Rebuild, Equilibrium Spring Options & Full Ch. 1–11 Quest Tree', 'Wall hexes now match each surrounding biome (zero grey blobs!), Lab City has a full cobbled street grid + 13 useful buildings + Circular 42-Z lore; Quest Tree has clear Chapter bands & all future quests', `
+    <div class="rv-group" style="--gc:#16a34a" data-rvgrp="GRP-MAPFIX" data-rvgtitle="1B. Lab City Rebuild, Equilibrium Spring Options & Extended Quest Tree">
       <div class="rv-group-hd">
-        <h3>Pixel-Art Reworks &amp; Character Picks (Click Any Image to Zoom!)</h3>
-        <span class="small muted">All rejected non-pixel prototypes &amp; cut roamers (Tess/Sid/Mo) removed</span>
-      </div>
-      <div class="grid" style="--w:355px">
-        <div class="rv-card" data-rvid="PX-DAVE" data-rvtitle="Pixel Dodgy Dave — 16-bit Sprite & Encounter">
-          <div class="rv-meta"><span class="tag" style="color:#7c3aed">NEW 16-Bit Pixel · Nano Banana</span><span class="small muted">PX-DAVE</span></div>
-          ${pxThumb(davePx, 'Pixel Dodgy Dave — 16-bit GBA Sprite', '1/1', '210px')}
-          <h4>Dodgy Dave — Reworked in Crisp 16-Bit Pixel Art</h4>
-          <p class="small">Rebuilt from scratch in chunky GBA/Stardew pixel style to match the game (patched trenchcoat, neon flasks, mismatched goggles). Roams Cakeland hawking bogus science tonics!</p>
-          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="roam_dodgy_dave">▶ Try Live Dodgy Dave Encounter</button></div>
-          ${rvVoteBlock('PX-DAVE', 'Pixel Dodgy Dave', 'Thoughts on the new pixel Dodgy Dave?')}
-        </div>
-
-        <div class="rv-card" data-rvid="PX-VEND0" data-rvtitle="Pixel V.E.N.D.-0 — 16-bit Sprite & Fixed CAPTCHA Demo">
-          <div class="rv-meta"><span class="tag" style="color:#7c3aed">NEW 16-Bit Pixel · Demo Fixed!</span><span class="small muted">PX-VEND0</span></div>
-          ${pxThumb(vend0Px, 'Pixel V.E.N.D.-0 — Walking First-Lab Vending Machine', '1/1', '210px')}
-          <h4>V.E.N.D.-0 — New 16-Bit Pixel Sprite + Fixed Live Demo</h4>
-          <p class="small">Replaced the rough SVG with an adorable mint-and-brass 16-bit walking vending machine (<code>^ ^</code> LED eyes, cakes &amp; potions behind glass, brass wind-up key) — and fixed the broken demo button!</p>
-          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="roam_vend0">▶ Try Live V.E.N.D.-0 CAPTCHA</button></div>
-          ${rvVoteBlock('PX-VEND0', 'Pixel V.E.N.D.-0', 'Thoughts on the new pixel V.E.N.D.-0?')}
-        </div>
-
-        <div class="rv-card" data-rvid="PX-PANEL-SUPERBUG" data-rvtitle="Compact 16-Bit Pixel-Cartoon Panel (The Superbug Calms Down)">
-          <div class="rv-meta"><span class="tag" style="color:#7c3aed">Compact Pixel Panel · Nano Banana</span><span class="small muted">PX-PANEL-SUPERBUG</span></div>
-          ${pxThumb(superbugPanelPx, 'Compact 16-Bit Pixel-Cartoon Panel — The Superbug Calms Down', '16/9', '320px')}
-          <h4>Smaller Pixel-Cartoon Panel Style (Empathy &amp; Comic Strips)</h4>
-          <p class="small">Replaces the rejected full-width painterly art with a crisp, compact (~320px) 16-bit pixel-cartoon panel (Pokémon / Adventure Time palette) that slots cleanly inside boss empathy &amp; sticky-note popups.</p>
-          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="px_superbug_panel">▶ Preview Inside Compact Popup</button></div>
-          ${rvVoteBlock('PX-PANEL-SUPERBUG', 'Compact Pixel-Cartoon Panel', 'Is this pixel-cartoon panel style the right direction?')}
-        </div>
-
-        <div class="rv-card" data-rvid="ROAM-SAFETY" data-rvtitle="Sergeant Safety — Sprite + 3 Concrete Lab Inspection Examples">
-          <div class="rv-meta"><span class="tag" style="color:#0284c7">Roaming NPC · 3 Concrete Examples</span><span class="small muted">ROAM-SAFETY</span></div>
-          <div style="background:#fef9c3;border:2px solid #111;border-radius:4px;padding:9px;color:#111">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:7px">
-              ${sgtSafetyPx ? `<img class="px" src="${sgtSafetyPx}" width="64" height="82" style="background:#fff;border:2px solid #111;border-radius:3px" alt="Sergeant Safety">` : ''}
-              <div><b style="color:#92400e;font-size:15px">Sergeant Safety · Spot Check!</b><div class="small" style="color:#57534e">Pops up mid-meadow blowing a whistle for a surprise 1-question practical safety audit!</div></div>
-            </div>
-            <div style="display:grid;gap:4px;font-size:12px">
-              <div style="background:#fff;border:1.5px solid #ca8a04;padding:5px 7px"><b>Example 1 (Bunsen Flame):</b> “Leaving your Bunsen burner unattended for 30 seconds — yellow safety flame (air hole CLOSED) or roaring blue flame?”</div>
-              <div style="background:#fff;border:1.5px solid #ca8a04;padding:5px 7px"><b>Example 2 (Hazard Symbol):</b> “Spotted a skull-and-crossbones vs test-tube-melting-hand symbol on hydrochloric acid — which hazard is CORROSIVE?”</div>
-              <div style="background:#fff;border:1.5px solid #ca8a04;padding:5px 7px"><b>Example 3 (Flammable Solvent):</b> “Heating ethanol to test a leaf for starch — naked Bunsen flame or hot water bath (Bunsen OFF)?”</div>
-            </div>
-          </div>
-          <h4>Sergeant Safety — Surprise Meadow Lab Inspection</h4>
-          <p class="small">Pass his quick IGCSE practical-safety spot-check to earn a certified Tuck Shop brew &amp; +25 coins. Uses bespoke hi-vis pixel sprite above.</p>
-          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="roam_safety">▶ Try Live Sergeant Safety Inspection</button></div>
-          ${rvVoteBlock('ROAM-SAFETY', 'Sergeant Safety', 'Keep Sergeant Safety & these lab-skills examples?')}
-        </div>
-
-        <div class="rv-card" data-rvid="PEND-LIB" data-rvtitle="The Librarian of the Spilled Stacks — Pick 1 of 4 V1 Face Variants">
-          <div class="rv-meta"><span class="tag" style="color:#c2410c">NPC Face Pick · Built on V1</span><span class="small muted">PEND-LIB</span></div>
-          <div class="px-multi">${libVers.map(v => `<div class="px-ver"><img class="px" src="${v.src}" width="74" height="94" alt="${esc(v.label)}" data-zoom="Librarian — ${esc(v.label)}"><span>${esc(v.label)}</span></div>`).join('')}</div>
-          <h4>The Librarian (V1 Candle-Keeper) — 4 Face Variants</h4>
-          <p class="small">Kept your favourite V1 hooded candle-keeper silhouette and added 4 distinct faces inside the hood: <b>V1a</b> Warm + Round Specs, <b>V1b</b> Stern "SHHH!" Librarian, <b>V1c</b> Elder + Silver Beard, <b>V1d</b> Wide-Eyed Moth-Archivist.</p>
-          ${rvVoteBlock('PEND-LIB', 'The Librarian V1 Face Pick', 'Pick V1a, V1b, V1c, or V1d…')}
-        </div>
-
-        <div class="rv-card" data-rvid="PEND-ROTE" data-rvtitle="Lord Rote — Pick 1 of 4 New Handheld Props (Ruler / Stamp / Padlock / Stylus)">
-          <div class="rv-meta"><span class="tag" style="color:#c2410c">NPC Prop Pick · 4 New Variants</span><span class="small muted">PEND-ROTE</span></div>
-          <div class="px-multi">${roteVers.map(v => `<div class="px-ver"><img class="px" src="${v.src}" width="74" height="94" alt="${esc(v.label)}" data-zoom="Lord Rote — ${esc(v.label)}"><span>${esc(v.label)}</span></div>`).join('')}</div>
-          <h4>Lord Rote — 4 New Handheld Prop Variants</h4>
-          <p class="small">Replaced the cane &amp; quill with 4 on-theme Crammer props: <b>V2c</b> Brass Metre Rule (3 cm short!), <b>V2d</b> Giant Red "0 MARKS" Rubber Stamp, <b>V2e</b> Heavy Iron Padlock, <b>V2f</b> Brass Ruler + Glowing Red-Ink Stylus.</p>
-          ${rvVoteBlock('PEND-ROTE', 'Lord Rote Handheld Prop Pick', 'Pick V2c, V2d, V2e, or V2f…')}
-        </div>
-      </div>
-      ${secNoteBlock('GRP-PIXEL', '1B. Reworked Pixel Art & Character Variants')}
-    </div>
-  `);
-
-  sec('dec-mapfixes', '1C. Rebuilt Lab City Walls & Gates, Big Equilibrium Spring & Admin Quest Tree', 'Walls now auto-join smoothly around every hex angle with architectural stone gatehouses; Equilibrium Spring sprite scaled up to crisp 48×48; Admin Quest Tree mounted live right here', `
-    <div class="rv-group" style="--gc:#16a34a" data-rvgrp="GRP-MAPFIX" data-rvgtitle="1C. Rebuilt Lab City Walls & Gates, Equilibrium Spring & Admin Quest Tree">
-      <div class="rv-group-hd">
-        <h3>Just-Rebuilt Map &amp; Admin Fixes (Direct Previews)</h3>
-        <span class="small muted">All shown live right above their vote buttons</span>
+        <h3>Map Tweaks &amp; Upgraded Admin Quest Tree</h3>
+        <span class="small muted">Click any building on the Settled 60×38 map below or test the gates right here</span>
       </div>
       <div class="grid" style="--w:420px">
-        <div class="rv-card" data-rvid="REV-LABCITY-WALL" data-rvtitle="Lab City Smooth Auto-Joining Stone Walls + 4 Twin-Tower Gatehouses">
-          <div class="rv-meta"><span class="tag" style="color:#16a34a">Rebuilt · Smooth Hex Joins &amp; Gates</span><span class="small muted">REV-LABCITY-WALL</span></div>
+        <div class="rv-card" data-rvid="REV-LABCITY-WALL" data-rvtitle="Lab City Split-Biome Walls + Grid Streets + 13 Useful Buildings + Circular 42-Z Lore">
+          <div class="rv-meta"><span class="tag" style="color:#16a34a">Rebuilt · Split-Biome Walls + Grid City</span><span class="small muted">REV-LABCITY-WALL</span></div>
           ${cropContinent('695 340 615 370', 'lcwall')}
-          <h4>Lab City — Smooth Auto-Joining Stone Walls &amp; 4 Twin-Tower Gatehouses</h4>
-          <p class="small">No more disconnected horizontal bars! Every wall hex detects neighbouring walls &amp; gates across all 6 hex angles, joins them into continuous stonework with corner watch-turrets, and fits 4 arched twin-tower gatehouses with guild pennants &amp; iron portcullises (East Gate archway is even visibly 3 cm narrower!).</p>
+          <h4>Lab City — Split-Biome Walls, Grid Boulevards &amp; 13 Distinct Buildings!</h4>
+          <p class="small"><b>1. No more grey wall hexes:</b> Every wall hex splits along the stone wall — the outside half matches Fungal green / Valley emerald / Clockfields gold / Lake blue, while the inside matches Lab City cobbles!<br>
+          <b>2. True Grid City (13 clickable buildings):</b> Straight paved avenues lined with Public Library, Boarded-Up Town Hall, Grand Apothecary, "The Tilted Meniscus" Inn, Bunsen Steamworks &amp; Bathhouse, Brass Foundry, Old Lecture Theatre, Post &amp; Telegraph, Guild Assay Office, Botanical Gardens, Periodic Glassworks, Noticeboard &amp; Harbour Boathouse — ready to wire into shops/quests later!<br>
+          <b>3. Why half the city is away right now (Lore):</b> Lord Rote issued <b>Emergency Circular 42-Z</b> summoning citizens north for a "Compulsory 1.00 m Doorway &amp; Mock-Exam Audit" (impossible to pass thanks to the 3 cm metre error!), while guild crafters hurried into the biomes to patch the Pre-Spec Trio leaks.</p>
           <div class="rv-actions">
             <button type="button" class="btn gold" data-pop-demo="city_gate_west">▶ Test West Gate</button>
             <button type="button" class="btn gold" data-pop-demo="city_gate_east">▶ Test East (3 cm) Gate</button>
           </div>
-          ${rvVoteBlock('REV-LABCITY-WALL', 'Lab City Smooth Walls & Gatehouses', 'How do the joined walls & arched gatehouses look now?')}
+          ${rvVoteBlock('REV-LABCITY-WALL', 'Lab City Split Walls, Grid City & Circular 42-Z Lore', 'How does the new grid city + split walls + Circular 42-Z lore feel?')}
         </div>
 
-        <div class="rv-card" data-rvid="REV-EQ-SPRING" data-rvtitle="Equilibrium Valley Spring — Large 48×48 Pixel Waterfall Diorama">
-          <div class="rv-meta"><span class="tag" style="color:#16a34a">Fixed · Big 48×48 Pixel Art</span><span class="small muted">REV-EQ-SPRING</span></div>
-          <div style="display:grid;grid-template-columns:132px 1fr;gap:8px;align-items:center">
+        <div class="rv-card" data-rvid="REV-EQ-SPRING" data-rvtitle="Equilibrium Valley Spring — Pick a More Useful Reward (3 Options)">
+          <div class="rv-meta"><span class="tag" style="color:#0284c7">Design Pick · Replace "+2 Moves"?</span><span class="small muted">REV-EQ-SPRING</span></div>
+          <div style="display:grid;grid-template-columns:126px 1fr;gap:8px;align-items:center">
             <div style="background:#dcfce7;border:2px solid #111;border-radius:4px;padding:6px;text-align:center">
-              ${eqSpringPx ? `<img class="px" src="${eqSpringPx}" width="116" height="116" alt="Equilibrium Spring Waterfall" data-zoom="Equilibrium Valley Spring — New 48×48 Pixel Waterfall">` : ''}
+              ${eqSpringPx ? `<img class="px" src="${eqSpringPx}" width="110" height="110" alt="Equilibrium Spring Waterfall" data-zoom="Equilibrium Valley Spring — 48×48 Pixel Waterfall">` : ''}
             </div>
             <div>${cropContinent('660 305 270 175', 'eqwf')}</div>
           </div>
-          <h4>Equilibrium Valley Spring — Fixed Tiny Popup Graphic!</h4>
-          <p class="small">Replaced the tiny 16×16 fountain icon with a bespoke <b>48×48 pixel waterfall-and-tarn diorama</b> rendered big (120 px) inside the popup. Click below to preview the real popup!</p>
-          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="eq_clean_spring">▶ Preview Fixed Equilibrium Spring Popup</button></div>
-          ${rvVoteBlock('REV-EQ-SPRING', 'Equilibrium Spring Big Popup', 'Much better size now?')}
+          <h4>Equilibrium Valley Spring — Good Catch! Pick a Better Reward:</h4>
+          <p class="small">You're totally right — walking all the way north to Equilibrium Valley just for "+2 moves" barely pays back the walk! Here are <b>3 actually worthwhile uses</b> for the Spring (pick A, B, or C in the note!):</p>
+          <div style="display:grid;gap:5px;font-size:12.5px;margin:4px 0">
+            <div style="background:#f0fdf4;border:1.5px solid #16a34a;padding:6px 8px"><b>Option A · Equilibrium Oasis Rest (1×/day):</b> Full HP + Full Mana + <b>+4 Bonus Moves</b> — turns the valley into a true northern staging camp before Sublimation Crags &amp; The Syllabus!</div>
+            <div style="background:#eff6ff;border:1.5px solid #0284c7;padding:6px 8px"><b>Option B · Refillable Homeostasis Flask (Portable!):</b> Visiting fills a reusable <b>1-charge travel canteen</b> you carry anywhere on the continent and drink mid-trip for Heal + 2 Moves whenever you actually need it!</div>
+            <div style="background:#fefce8;border:1.5px solid #ca8a04;padding:6px 8px"><b>Option C · Equilibrium XP Wellspring (Academic Buff):</b> Grants <b>+25% Bonus XP</b> on your next 10 IGCSE questions today — a real strategic detour before tackling a tough boss or dungeon!</div>
+          </div>
+          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="eq_clean_spring">▶ Preview Waterfall Spring Popup</button></div>
+          ${rvVoteBlock('REV-EQ-SPRING', 'Equilibrium Spring Reward Pick', 'Pick Option A (Oasis Rest), Option B (Portable Flask), or Option C (+25% XP Buff)…')}
         </div>
       </div>
 
-      <div class="rv-card" data-rvid="ADMIN-QUEST-TREE" data-rvtitle="Admin Quest Progress Tree & Floating Side-Quest Bubbles (/admin/quest-tree.html)" style="margin-top:12px">
-        <div class="rv-meta"><span class="tag" style="color:#16a34a">Live Interactive Mockup · Now Mounted Properly!</span><span class="small muted">ADMIN-QUEST-TREE</span></div>
+      <div class="rv-card" data-rvid="ADMIN-QUEST-TREE" data-rvtitle="Upgraded Admin Quest Tree — Clear Chapter Bands + ALL Future Ch.1–11 Quests" style="margin-top:12px">
+        <div class="rv-meta"><span class="tag" style="color:#16a34a">Upgraded · Clear Chapter Bands + Full Ch. 1–11!</span><span class="small muted">ADMIN-QUEST-TREE</span></div>
         <div id="scQuestTreeMount" style="margin:6px 0 10px;max-width:100%;overflow-x:auto"></div>
         <div class="rv-actions" style="margin-bottom:8px">
           <a class="btn gold" href="/admin/quest-tree.html" target="_blank" rel="noopener">🌳 Open Live Admin Quest Tree Page →</a>
         </div>
-        ${rvVoteBlock('ADMIN-QUEST-TREE', 'Admin Quest Progress Tree & Bubbles', 'Any tweaks for the Quest Tree or floating side-quest bubbles?')}
+        ${rvVoteBlock('ADMIN-QUEST-TREE', 'Upgraded Quest Tree (Chapter Bands + Ch.1–11)', 'Are the Chapters clear enough now? Any missing future quests?')}
       </div>
-      ${secNoteBlock('GRP-MAPFIX', '1C. Lab City Walls, Equilibrium Spring & Admin Quest Tree')}
+      ${secNoteBlock('GRP-MAPFIX', '1B. Lab City Rebuild, Equilibrium Spring & Quest Tree')}
     </div>
   `);
 
-  sec('dec-dungeons', '1D. Reimagining Dungeons — What Makes Them Fun & 6 Distinct Pitches', 'Do dungeons need to be walk-around-able? Research takeaway + 6 visually mocked-up directions to vote on (or combine!)', `
-    <div class="rv-group" style="--gc:#dc2626" data-rvgrp="GRP-DUN" data-rvgtitle="1D. Reimagining Dungeons — 6 Concept Pitches">
+  /* 1C. FLESHED-OUT PLAYABLE DUNGEON PROTOTYPES — CONCEPT B, CONCEPT D & B+D HYBRID! */
+  sec('dec-dungeons', '1C. Fleshed-Out Dungeons — Try All 3 Live Playable Prototypes (B, D & B+D Hybrid!)', 'Built specifically for the 3 Underworld-linked dungeons (The Bone Library, The Abandoned Mine & The Crystal Vault) — actually PLAY each mini-demo right inside the cards below!', `
+    <div class="rv-group" style="--gc:#dc2626" data-rvgrp="GRP-DUN" data-rvgtitle="1C. Fleshed-Out Dungeons — Concept B, Concept D & B+D Hybrid">
       <div class="card" style="border-left:6px solid #dc2626;background:#fff8f0;margin-bottom:12px">
-        <h3 style="margin-top:0">Game-Design Takeaway: What Makes Dungeons Actually Work?</h3>
-        <div class="grid" style="--w:260px;margin-top:6px">
-          <div class="small"><b>1. Do they NEED to be walkable?</b><br>Only if <i>positioning or discovery</i> creates decisions (e.g. spotting a hidden chest vs dodging a guard in a compact 5×5 room). Walking across empty dark corridors with nothing to decide just slows down revision!</div>
-          <div class="small"><b>2. Distinct pacing from the Overworld</b><br>Overworld = long slow multi-day journey (limited moves/day). A great dungeon = <b>0 overworld moves, 3–5 minute self-contained burst</b> with rising tension &amp; a clear finish line.</div>
-          <div class="small"><b>3. Meaningful micro-choices &amp; tension</b><br>The best RPG/roguelike dungeons (<i>Slay the Spire, Hades, SteamWorld Dig, Zelda</i>) always ask a fun question between fights: <b>risk vs safety, which door/reward, or bank loot vs dig deeper?</b></div>
+        <h3 style="margin-top:0">How the 3 Underworld-Linked Dungeons Map to Your Favourite Ideas</h3>
+        <div class="grid" style="--w:250px;margin-top:6px">
+          <div class="small"><b>1. The Bone Library (9,23 · Bio) → Concept B:</b><br>Walkable 5×5 stone library room! Move tile-by-tile, open fossil chests, calm a guard with 1 Bio Q, grab the key &amp; unlock the next wing.</div>
+          <div class="small"><b>2. The Abandoned Mine (12,4 · Entry Shaft) → Concept D:</b><br>Vertical 5-layer push-your-luck dig shaft! Each right answer digs deeper toward the Underworld Lift (1× → 3× coins); bank safely anytime OR risk going deeper!</div>
+          <div class="small"><b>3. The Crystal Vault (11,17 · Chem) → Concept B+D Hybrid:</b><br>Walkable 5×5 crystal chamber WITH BOTH a <b>🏃 Escape Rope (Bank Bag Now!)</b> AND a <b>🪜 Ladder Deeper (2× Loot Risk!)</b> — best of both worlds!</div>
         </div>
       </div>
-      <div class="grid" style="--w:355px">
-        ${DUNGEON_PITCHES.map(d => `<div class="rv-card" data-rvid="${esc(d.id)}" data-rvtitle="Dungeon Pitch — ${esc(d.title)}">
-          <div class="rv-meta"><span class="tag" style="color:#dc2626">${esc(d.tag)}</span><span class="small muted">${esc(d.id)}</span></div>
-          ${d.vis}
-          <h4>${esc(d.title)}</h4>
-          <p class="small">${esc(d.desc)}</p>
-          <div class="dun-pros">
-            <div><b style="color:#15803d">✓ Why it works</b>${esc(d.pros)}</div>
-            <div><b style="color:#b45309">⚠ Trade-off</b>${esc(d.cons)}</div>
-          </div>
-          ${rvVoteBlock(d.id, 'Dungeon Pitch: ' + d.title, 'Vote Keep on your favourite (or mix e.g. B + D)…')}
-        </div>`).join('')}
+
+      <div class="grid" style="--w:360px">
+        <div class="rv-card" data-rvid="DUN-B-FULL" data-rvtitle="Fleshed-Out Concept B — Mini Walkable 5×5 Pixel Room (The Bone Library)">
+          <div class="rv-meta"><span class="tag" style="color:#15803d">PLAYABLE DEMO · Concept B (Walkable 5×5)</span><span class="small muted">DUN-B-FULL</span></div>
+          <div id="demoDunB" class="dun-vis"></div>
+          <h4>Concept B · Walkable 5×5 Pixel Dungeon Room (The Bone Library)</h4>
+          <p class="small"><b>How it plays:</b> 0 overworld moves! Tap any glowing adjacent tile to walk around the 5×5 room. Optional chests give bonus coins/brews; guards &amp; locked doors pop up 1 quick IGCSE question to clear. 3 rooms = dungeon cleared!</p>
+          ${rvVoteBlock('DUN-B-FULL', 'Concept B — Walkable 5×5 Room', 'Try walking around above! Thoughts on pacing/controls?')}
+        </div>
+
+        <div class="rv-card" data-rvid="DUN-D-FULL" data-rvtitle="Fleshed-Out Concept D — Vertical Push-Your-Luck Dig Shaft (The Abandoned Mine)">
+          <div class="rv-meta"><span class="tag" style="color:#b45309">PLAYABLE DEMO · Concept D (Push-Your-Luck)</span><span class="small muted">DUN-D-FULL</span></div>
+          <div id="demoDunD" class="dun-vis"></div>
+          <h4>Concept D · Vertical "Dig Deeper or Bank Loot" Shaft (The Abandoned Mine)</h4>
+          <p class="small"><b>How it plays:</b> Every right answer digs 1 layer deeper (1× → 1.5× → 2× → 2.5× → 3× haul + permanent Underworld Lift at Depth 5!). At any layer, tap <b>🏃 Bank Loot</b> to walk out rich — OR gamble going deeper (2 wrong snaps the rope and halves unbanked coins)!</p>
+          ${rvVoteBlock('DUN-D-FULL', 'Concept D — Push-Your-Luck Dig Shaft', 'Try digging & banking above! Feel right for the Mine?')}
+        </div>
+
+        <div class="rv-card" data-rvid="DUN-BD-HYBRID" data-rvtitle="Fleshed-Out Concept B+D Hybrid — The Delve-Floor (The Crystal Vault)">
+          <div class="rv-meta"><span class="tag" style="color:#7c3aed">PLAYABLE DEMO · B+D Hybrid (Walk + Push-Your-Luck!)</span><span class="small muted">DUN-BD-HYBRID</span></div>
+          <div id="demoDunBD" class="dun-vis"></div>
+          <h4>Concept B+D Hybrid · "The Delve-Floor" (The Crystal Vault)</h4>
+          <p class="small"><b>How it plays:</b> Combines BOTH favourites! Each floor is a compact <b>walkable 5×5 crystal room</b>. Grab optional crystal chests along the way, then walk to either the <b>🏃 Escape Rope (bank your bag safely!)</b> OR the guarded <b>🪜 Ladder Deeper (next 5×5 floor at 2×/3× loot multiplier!)</b>.</p>
+          ${rvVoteBlock('DUN-BD-HYBRID', 'Concept B+D Hybrid — The Delve-Floor', 'Should all 3 Underworld dungeons use B+D Hybrid, or 1 of each (B, D, B+D)?')}
+        </div>
       </div>
-      ${secNoteBlock('GRP-DUN', '1D. Reimagining Dungeons')}
+      ${secNoteBlock('GRP-DUN', '1C. Fleshed-Out Dungeons (B, D & B+D Hybrid)')}
     </div>
   `);
 
@@ -1629,9 +1414,13 @@ function build() {
   const faces = ['happy', 'laugh', 'think', 'surprised', 'worried', 'determined'];
   /* ==================== Settled Gallery Updates ==================== */
   const APPROVED_NPCS = [
-    { studio:'baron_beaker', name:'Baron Von Beaker (V1b · Approved!)', role:'Leader · Periodic League', desc:'White lab coat, amber conical-flask head & gleaming brass collar — newly promoted from your Part 4 pick (V1b)!' },
-    { studio:'phys_mira', name:'Prism-Maker Mira (V2 · Approved!)', role:'The Newtonians · Prism Peaks', desc:'Translucent crystal-glass Prism-Born optic artisan splitting starlight — newly promoted from your Part 4 pick (V2)!' },
-    { studio:'skipper_mendel', name:'Skipper Mendeleev-ish (Approved!)', role:'Alkali Flats · Chem Angler', desc:'Salt-crusted angler insisting there are still three missing lures in his tackle box — newly promoted from Part 4!' },
+    { studio:'librarian', name:'The Librarian (V1b · Approved!)', role:'Sublimation Crags · Overdue Annex', desc:'Stern "SHHH!" hooded candle-keeper with half-moon glasses guarding the 1,000-year overdue First-Lab Safety Manual — locked in from your V1b pick!' },
+    { studio:'lord_rote', name:'Lord Rote (V2f · Approved!)', role:'Leader · Crammer\'s Guild (The Syllabus)', desc:'Armoured with a brass metre rule (3 cm short!) and glowing Red-Ink Stylus — locked in from your V2f pick!' },
+    { studio:'sgt_safety', name:'Sergeant Safety (Approved Roamer!)', role:'Roaming · Cakeland Lab Inspector', desc:'Hi-vis meadow safety fanatic popping up for surprise practical-safety spot checks (Bunsen safety flame, hazard symbols, water-bath ethanol)!' },
+    { img:'/img/breadventure/px-vend0.jpg?v=20261214e', name:'V.E.N.D.-0 (Approved Roamer!)', role:'Roaming · First-Lab Vending Machine', desc:'Walking antique mint-and-brass snack machine dispensing free brews when you pass its passive-aggressive science CAPTCHA (displayed full-size!).' },
+    { studio:'baron_beaker', name:'Baron Von Beaker (V1b · Approved!)', role:'Leader · Periodic League', desc:'White lab coat, amber conical-flask head & gleaming brass collar — promoted from your V1b pick!' },
+    { studio:'phys_mira', name:'Prism-Maker Mira (V2 · Approved!)', role:'The Newtonians · Prism Peaks', desc:'Translucent crystal-glass Prism-Born optic artisan splitting starlight — promoted from your V2 pick!' },
+    { studio:'skipper_mendel', name:'Skipper Mendeleev-ish (Approved!)', role:'Alkali Flats · Chem Angler', desc:'Salt-crusted angler insisting there are still three missing lures in his tackle box!' },
     { studio:'granny_mycelia', name:'Granny Mycelia', role:'Leader · The Compost Guild', desc:'Warm brown coat, red-spotted toadstool cap & glowing bioluminescent mushroom lantern.' },
     { studio:'bio_bramble', name:'Bramble (Stump-Folk)', role:'Compost Guild · Quartermaster', desc:'Gnarled oak-bark skin, moss-mantle shoulders, glowing amber knot-eyes & root boots.' },
     { studio:'bio_moss', name:'Dr. Moss (Pond-Moss Slime)', role:'Compost Guild · Microscopist', desc:'Translucent emerald slime-biologist with floating chloroplasts inside his skin.' },
@@ -1662,12 +1451,12 @@ function build() {
       ${faces.map(f => `<figure><img loading="lazy" src="${ADV.face(f)}" alt=""><figcaption>Face: ${f}</figcaption></figure>`).join('')}
     </div>
     <h3>Approved Expansion NPCs &amp; Both Deterministic Roaming NPCs (${APPROVED_NPCS.length})</h3>
-    <p class="small muted" style="margin-bottom:10px">Newly locked in: <b>Baron Von Beaker (V1b)</b>, <b>Prism-Maker Mira (V2)</b>, <b>Skipper Mendeleev-ish</b>, <b>Damping Dave</b>, <b>Mini-Crumbmaw</b>, <b>“The Old Mini Greenhouse”</b>, <b>Mall Permit Quest</b> &amp; <b>Benedict's / Pollinator Union Quests</b>. Only The Librarian's face &amp; Lord Rote's handheld prop remain in <a href="#dec-pixel"><b>Part 1B (Decisions)</b></a> above.</p>
+    <p class="small muted" style="margin-bottom:10px">ALL NPC character picks are now locked in — including newly approved <b>The Librarian (V1b)</b>, <b>Lord Rote (V2f)</b>, <b>Sergeant Safety</b> &amp; <b>Pixel V.E.N.D.-0</b>! (Only chunkier Pixel Dodgy Dave remains in <a href="#dec-popups"><b>Part 1A</b></a> above.)</p>
     <div class="grid" style="--w:260px">${APPROVED_NPCS.map(n => {
-      const src = n.liveIcon ? ic(n.liveIcon) : studioSrc('npc', n.studio);
-      const w = n.liveIcon ? 88 : 84, h = n.liveIcon ? 88 : 108;
+      const src = n.img ? n.img : n.liveIcon ? ic(n.liveIcon) : studioSrc('npc', n.studio);
+      const w = n.img ? 120 : n.liveIcon ? 88 : 84, h = n.img ? 120 : n.liveIcon ? 88 : 108;
       return `<div class="card">
-        ${src ? `<div class="stage" style="min-height:118px"><img class="px" src="${src}" width="${w}" height="${h}" alt="${esc(n.name)}" data-zoom="${esc(n.name)} — ${esc(n.role)}"></div>` : ''}
+        ${src ? `<div class="stage" style="min-height:126px"><img class="px" src="${src}" width="${w}" height="${h}" style="${n.img ? 'object-fit:cover;border:2px solid #111;border-radius:3px' : ''}" alt="${esc(n.name)}" data-zoom="${esc(n.name)} — ${esc(n.role)}"></div>` : ''}
         <b>${esc(n.name)}</b><div class="small" style="color:var(--purp);font-weight:700;margin:2px 0">${esc(n.role)}</div>
         <p class="small">${esc(n.desc)}</p>
       </div>`;
@@ -1885,8 +1674,13 @@ function build() {
   `);
 
   /* Newly promoted approved picks summary banner inside Settled Archive */
-  sec('gal-newly-settled', 'Newly Approved Picks (Promoted to Settled!)', 'Damping Dave, Mini-Crumbmaw, The Old Mini Greenhouse, Mall Permit & Benedict\'s / Pollinator Quests', `
+  sec('gal-newly-settled', 'Newly Approved Picks (Promoted to Settled!)', 'Pixel-Cartoon Inside Panel Style, V.E.N.D.-0, Sergeant Safety, Librarian V1b, Lord Rote V2f, Damping Dave, Mini-Crumbmaw & Quests', `
     <div class="grid" style="--w:260px">
+      <div class="card">
+        <div class="stage" style="min-height:94px;padding:6px"><img class="px" src="/img/breadventure/px-superbug-panel.jpg?v=20261214e" style="width:100%;max-width:220px;border:2px solid #111;border-radius:3px" alt="Approved Pixel-Cartoon Panel Style" data-zoom="Approved Popup Inside-Panel Style — The Superbug Calms Down"></div>
+        <b>Pixel-Cartoon Inside Panels (Approved!)</b>
+        <p class="small">Canonical Nano Banana 16-bit pixel-cartoon style for popup inside panels (Boss Empathy, Chapter milestones &amp; Sticky Notes).</p>
+      </div>
       <div class="card">
         <div class="stage day" style="min-height:94px"><img class="px" src="${studioSrc('boss', 'damping_dave')}" width="84" height="84" alt="Damping Dave" data-zoom="Damping Dave (Approved Mob)"></div>
         <b>Damping Dave (Approved Mob)</b>
@@ -1915,10 +1709,171 @@ function render() {
   $('toc').innerHTML = TOC_GROUPS.map(g => `<b>${esc(g.title)}</b>` + g.items.map(it => `<a href="#${it.id}">${esc(it.title)}</a>`).join('')).join('');
   $('main').innerHTML = BLOCKS.join('');
 
-  /* Mount Live Admin Quest Tree Mockup (must run after BLOCKS are in the DOM!) */
+  /* Mount Live Admin Quest Tree Mockup — defaultScope 'all' shows clear Chapter 1–11 bands & all future quests immediately! */
   if (typeof CBSQuestTree !== 'undefined' && $('scQuestTreeMount')) {
-    CBSQuestTree.mount($('scQuestTreeMount'), { isSample: true, defaultScope: 'live', defaultSelected: 'k1_spore' });
+    CBSQuestTree.mount($('scQuestTreeMount'), { isSample: true, defaultScope: 'all', defaultSelected: 'k1_spore' });
   }
+
+  /* Mount 3 LIVE PLAYABLE Dungeon Prototypes (Concept B, Concept D & B+D Hybrid) */
+  (function mountDungeonDemos() {
+    // 1. CONCEPT B: Playable 5x5 Walkable Pixel Room (The Bone Library)
+    const elB = $('demoDunB');
+    if (elB) {
+      let s = { x: 2, y: 2, key: false, chest: false, guard: true, done: false, ask: false, msg: 'Tap any yellow-glowing adjacent tile to walk! Grab 🔑 to unlock 🚪.' };
+      const walls = new Set(['0,0','1,0','2,0','3,0','4,0','0,1','4,1','0,2','0,3','4,3','0,4','1,4','2,4','3,4','4,4','2,1']);
+      const drawB = () => {
+        const adj = (cx, cy) => Math.abs(cx - s.x) + Math.abs(cy - s.y) === 1 && !walls.has(cx + ',' + cy);
+        let cells = '';
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+          const k = c + ',' + r, isW = walls.has(k), can = !s.done && !s.ask && adj(c, r);
+          let ic = '·', bg = '#44403c', bdr = can ? '#facc15' : '#3f3f46';
+          if (isW) { ic = '🧱'; bg = '#27272a'; }
+          else if (c === s.x && r === s.y) { ic = '🧙'; bg = '#14532d'; bdr = '#4ade80'; }
+          else if (c === 1 && r === 1 && !s.chest) { ic = '🎁'; bg = '#4c1d95'; }
+          else if (c === 3 && r === 1 && s.guard) { ic = '👾'; bg = '#7f1d1d'; }
+          else if (c === 3 && r === 3 && !s.key) { ic = '🔑'; bg = '#713f12'; }
+          else if (c === 4 && r === 2) { ic = s.key ? '🚪' : '🔒'; bg = s.key ? '#15803d' : '#334155'; }
+          cells += `<button type="button" data-db="${c},${r}" ${can ? '' : 'disabled'} style="aspect-ratio:1;display:grid;place-items:center;font-size:17px;border:2px solid ${bdr};background:${bg};color:#a8a29e;border-radius:3px;cursor:${can ? 'pointer' : 'default'};padding:0">${ic}</button>`;
+        }
+        elB.innerHTML = `<div style="display:flex;justify-content:space-between;font:800 11px ui-monospace,monospace;color:#fde047;margin-bottom:6px"><span>THE BONE LIBRARY · ROOM 1/3</span><span>${s.key ? '🔑 KEY HELD' : '🔒 NEED KEY'} · ${s.chest ? '🪙 +20c' : '🎁 CHEST'}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:230px;margin:0 auto 7px">${cells}</div>
+          ${s.ask ? `<div style="background:#0f172a;border:2px solid #facc15;padding:7px;font-size:12px;margin-bottom:6px"><b>👾 Fossil Guard Q (Bio):</b> Which substance makes up fungal cell walls?
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px">
+              <button type="button" data-dbq="1" style="padding:5px;background:#16a34a;color:#fff;border:1.5px solid #fff;font:700 12px Barlow;cursor:pointer">Chitin ✓</button>
+              <button type="button" data-dbq="0" style="padding:5px;background:#334155;color:#fff;border:1.5px solid #94a3b8;font:700 12px Barlow;cursor:pointer">Cellulose</button>
+            </div></div>` : ''}
+          <div style="font-size:12px;color:${s.done ? '#86efac' : '#e4e4e7'};text-align:center">${s.msg}</div>
+          ${s.done ? `<div style="text-align:center;margin-top:6px"><button type="button" data-dbr="1" style="padding:4px 10px;background:#facc15;color:#111;border:1.5px solid #111;font:800 12px Barlow;cursor:pointer">↺ Reset 5×5 Demo</button></div>` : ''}`;
+        elB.querySelectorAll('[data-db]').forEach(b => b.onclick = () => {
+          const [nc, nr] = b.dataset.db.split(',').map(Number);
+          if (nc === 3 && nr === 1 && s.guard) { s.ask = true; s.msg = 'Answer the Fossil Guard\'s Bio question to clear the hall!'; drawB(); return; }
+          if (nc === 4 && nr === 2 && !s.key) { s.msg = '🔒 Door locked! Grab the 🔑 Key at the bottom-right first.'; drawB(); return; }
+          s.x = nc; s.y = nr;
+          if (nc === 1 && nr === 1 && !s.chest) { s.chest = true; s.msg = '🎁 Opened Fossil Chest! +20 bonus coins!'; }
+          else if (nc === 3 && nr === 3 && !s.key) { s.key = true; s.msg = '🔑 Bone Key collected! Exit door 🚪 on the right is now unlocked!'; }
+          else if (nc === 4 && nr === 2 && s.key) { s.done = true; s.msg = '🎉 WING CLEARED! (0 overworld moves spent — on to Room 2/3!)'; }
+          else { s.msg = 'Stepped to (' + nc + ',' + nr + ') — 0 overworld moves!'; }
+          drawB();
+        });
+        elB.querySelectorAll('[data-dbq]').forEach(b => b.onclick = () => {
+          if (b.dataset.dbq === '1') { s.guard = false; s.ask = false; s.x = 3; s.y = 1; s.msg = '✓ Correct! Chitin! The Fossil Guard steps peacefully aside (+10c).'; }
+          else { s.msg = '✗ Not cellulose (that\'s plants!) — try Chitin!'; }
+          drawB();
+        });
+        const rb = elB.querySelector('[data-dbr]'); if (rb) rb.onclick = () => { s = { x: 2, y: 2, key: false, chest: false, guard: true, done: false, ask: false, msg: 'Tap any yellow-glowing adjacent tile to walk!' }; drawB(); };
+      };
+      drawB();
+    }
+
+    // 2. CONCEPT D: Playable Vertical Push-Your-Luck Dig Shaft (The Abandoned Mine)
+    const elD = $('demoDunD');
+    if (elD) {
+      const layers = [
+        { nm: 'Surface Seam', mult: '1×', add: 15, q: 'Group 1 metals react with water to form an alkaline solution and…', ok: 'Hydrogen gas', bad: 'Carbon dioxide' },
+        { nm: 'Cart Tracks', mult: '1.5×', add: 22, q: 'Ionic bonding occurs between…', ok: 'A metal & a non-metal', bad: 'Two non-metals' },
+        { nm: 'Flooded Gallery', mult: '2×', add: 30, q: 'Which separation method obtains pure water from salty water?', ok: 'Simple distillation', bad: 'Filtration' },
+        { nm: 'Old Workings', mult: '2.5×', add: 38, q: 'A catalyst speeds up a reaction by…', ok: 'Lowering activation energy', bad: 'Increasing temperature' },
+        { nm: 'Deep Seam (LIFT!)', mult: '3×', add: 55, q: 'Work done (J) equals…', ok: 'Force × distance', bad: 'Mass × speed' }
+      ];
+      let d = { depth: 0, bag: 0, strikes: 0, ask: false, state: 'play', msg: 'Dig deeper for bigger multipliers — or bank your bag before 2 wrong answers snap the rope!' };
+      const drawD = () => {
+        const cur = layers[Math.min(d.depth, layers.length - 1)];
+        const rows = layers.map((L, i) => {
+          const done = i < d.depth, here = i === d.depth && d.state === 'play';
+          const bg = done ? '#14532d' : here ? '#713f12' : '#27272a';
+          const bdr = done ? '#22c55e' : here ? '#facc15' : '#52525b';
+          return `<div style="display:flex;justify-content:space-between;padding:4px 8px;background:${bg};border:1.5px solid ${bdr};font:800 11.5px ui-monospace,monospace;color:${here ? '#fef08a' : '#e4e4e7'}"><span>D${i + 1} · ${L.nm} ${done ? '✓' : here ? '★' : '🔒'}</span><span>+${L.add}c (${L.mult})</span></div>`;
+        }).join('');
+        elD.innerHTML = `<div style="display:flex;justify-content:space-between;font:800 11px ui-monospace,monospace;color:#fde047;margin-bottom:5px"><span>UNBANKED BAG: 🪙 ${d.bag}c</span><span>ROPE: ${'❤️'.repeat(2 - d.strikes)}${'💔'.repeat(d.strikes)}</span></div>
+          <div style="display:grid;gap:4px;margin-bottom:7px">${rows}</div>
+          ${d.ask && d.state === 'play' ? `<div style="background:#0f172a;border:2px solid #facc15;padding:7px;font-size:12px;margin-bottom:6px"><b>⛏️ Depth ${d.depth + 1} Q:</b> ${cur.q}
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px">
+              <button type="button" data-ddq="1" style="padding:5px;background:#16a34a;color:#fff;border:1.5px solid #fff;font:700 12px Barlow;cursor:pointer">${cur.ok}</button>
+              <button type="button" data-ddq="0" style="padding:5px;background:#334155;color:#fff;border:1.5px solid #94a3b8;font:700 12px Barlow;cursor:pointer">${cur.bad}</button>
+            </div></div>` : ''}
+          ${d.state === 'play' && !d.ask ? `<div style="display:flex;gap:6px;margin-bottom:6px">
+            <button type="button" data-dddig="1" style="flex:1;padding:6px;background:#facc15;color:#111;border:1.5px solid #111;font:800 12px Barlow;cursor:pointer">⛏️ Dig Depth ${d.depth + 1} (+${cur.add}c)</button>
+            <button type="button" data-ddbank="1" ${d.bag === 0 ? 'disabled' : ''} style="flex:1;padding:6px;background:${d.bag ? '#16a34a' : '#3f3f46'};color:#fff;border:1.5px solid #111;font:800 12px Barlow;cursor:${d.bag ? 'pointer' : 'default'}">🏃 Bank ${d.bag}c Safely</button>
+          </div>` : ''}
+          <div style="font-size:12px;color:${d.state === 'win' || d.state === 'bank' ? '#86efac' : d.state === 'snap' ? '#fca5a5' : '#e4e4e7'};text-align:center">${d.msg}</div>
+          ${d.state !== 'play' ? `<div style="text-align:center;margin-top:6px"><button type="button" data-ddr="1" style="padding:4px 10px;background:#facc15;color:#111;border:1.5px solid #111;font:800 12px Barlow;cursor:pointer">↺ Dig Again</button></div>` : ''}`;
+        const digB = elD.querySelector('[data-dddig]'); if (digB) digB.onclick = () => { d.ask = true; drawD(); };
+        const bankB = elD.querySelector('[data-ddbank]'); if (bankB) bankB.onclick = () => { d.state = 'bank'; d.msg = `✓ ESCAPED SAFELY! Banked all 🪙 ${d.bag} coins into your pouch!`; drawD(); };
+        elD.querySelectorAll('[data-ddq]').forEach(b => b.onclick = () => {
+          if (b.dataset.ddq === '1') {
+            d.bag += cur.add; d.depth++; d.ask = false;
+            if (d.depth >= layers.length) { d.state = 'win'; d.msg = `🎉 DEPTH 5 CLEARED! Underworld Lift Unlocked + 🪙 ${d.bag}c banked!`; }
+            else { d.msg = `✓ Dug through ${cur.nm}! Bag is now 🪙 ${d.bag}c — bank now or risk Depth ${d.depth + 1}?`; }
+          } else {
+            d.strikes++; d.ask = false;
+            if (d.strikes >= 2) { const kept = Math.floor(d.bag / 2); d.state = 'snap'; d.msg = `💥 ROPE SNAPPED! Escaped with half your unbanked bag (🪙 ${kept}c kept).`; }
+            else { d.msg = `⚠ Wrong! Rope frayed (1 strike left!) — play safe and Bank 🪙 ${d.bag}c, or risk digging again?`; }
+          }
+          drawD();
+        });
+        const rb = elD.querySelector('[data-ddr]'); if (rb) rb.onclick = () => { d = { depth: 0, bag: 0, strikes: 0, ask: false, state: 'play', msg: 'Dig deeper for bigger multipliers — or bank safely!' }; drawD(); };
+      };
+      drawD();
+    }
+
+    // 3. CONCEPT B+D HYBRID: Playable "The Delve-Floor" (The Crystal Vault — Walkable 5x5 + Push-Your-Luck Descent!)
+    const elH = $('demoDunBD');
+    if (elH) {
+      const qs = [
+        { q: 'Giant ionic lattices have high melting points because of…', ok: 'Strong electrostatic attraction', bad: 'Weak intermolecular forces' },
+        { q: 'Diamond is hard because each carbon forms…', ok: '4 strong covalent bonds', bad: 'Delocalised electrons' },
+        { q: 'Graphite conducts electricity because it has…', ok: 'Delocalised electrons', bad: 'Free-moving ions' }
+      ];
+      let h = { fl: 1, x: 2, y: 2, bag: 0, gem: false, guard: true, ask: false, state: 'play', msg: 'Walk to 💎 for crystals, beat 👾 to unlock 🪜 Deeper (2×/3×!), or walk to 🏃 Escape Rope to bank!' };
+      const walls = new Set(['0,0','1,0','2,0','3,0','4,0','0,1','4,1','0,3','4,3','0,4','1,4','2,4','3,4','4,4']);
+      const drawH = () => {
+        const mult = h.fl, adj = (cx, cy) => Math.abs(cx - h.x) + Math.abs(cy - h.y) === 1 && !walls.has(cx + ',' + cy);
+        let cells = '';
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+          const k = c + ',' + r, isW = walls.has(k), can = h.state === 'play' && !h.ask && adj(c, r);
+          let ic = '·', bg = '#1e1b4b', bdr = can ? '#facc15' : '#312e81';
+          if (isW) { ic = '🪨'; bg = '#0f172a'; }
+          else if (c === h.x && r === h.y) { ic = '🧙'; bg = '#14532d'; bdr = '#4ade80'; }
+          else if (c === 0 && r === 2) { ic = '🏃'; bg = '#15803d'; bdr = '#86efac'; }
+          else if (c === 2 && r === 1 && !h.gem) { ic = '💎'; bg = '#0369a1'; }
+          else if (c === 3 && r === 2 && h.guard) { ic = '👾'; bg = '#7f1d1d'; }
+          else if (c === 4 && r === 2) { ic = h.guard ? '🔒' : (h.fl < 3 ? '🪜' : '👑'); bg = h.guard ? '#334155' : '#7c3aed'; }
+          cells += `<button type="button" data-dh="${c},${r}" ${can ? '' : 'disabled'} style="aspect-ratio:1;display:grid;place-items:center;font-size:17px;border:2px solid ${bdr};background:${bg};color:#94a3b8;border-radius:3px;cursor:${can ? 'pointer' : 'default'};padding:0">${ic}</button>`;
+        }
+        const curQ = qs[(h.fl - 1) % qs.length];
+        elH.innerHTML = `<div style="display:flex;justify-content:space-between;font:800 11px ui-monospace,monospace;color:#c4b5fd;margin-bottom:6px"><span>CRYSTAL VAULT · FL ${h.fl}/3 (${mult}×)</span><span>BAG: 🪙 ${h.bag}c</span></div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:230px;margin:0 auto 7px">${cells}</div>
+          <div style="display:flex;justify-content:space-between;font:700 10.5px ui-monospace,monospace;color:#94a3b8;max-width:230px;margin:0 auto 5px"><span>← 🏃 BANK SAFELY</span><span>🪜 DEEPER (${Math.min(3, h.fl + 1)}×) →</span></div>
+          ${h.ask ? `<div style="background:#0f172a;border:2px solid #c084fc;padding:7px;font-size:12px;margin-bottom:6px"><b>👾 Lattice Guard (Floor ${h.fl} · Chem):</b> ${curQ.q}
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px">
+              <button type="button" data-dhq="1" style="padding:5px;background:#16a34a;color:#fff;border:1.5px solid #fff;font:700 12px Barlow;cursor:pointer">${curQ.ok}</button>
+              <button type="button" data-dhq="0" style="padding:5px;background:#334155;color:#fff;border:1.5px solid #94a3b8;font:700 12px Barlow;cursor:pointer">${curQ.bad}</button>
+            </div></div>` : ''}
+          <div style="font-size:12px;color:${h.state === 'done' ? '#86efac' : '#e4e4e7'};text-align:center">${h.msg}</div>
+          ${h.state !== 'play' ? `<div style="text-align:center;margin-top:6px"><button type="button" data-dhr="1" style="padding:4px 10px;background:#facc15;color:#111;border:1.5px solid #111;font:800 12px Barlow;cursor:pointer">↺ Delve Again</button></div>` : ''}`;
+        elH.querySelectorAll('[data-dh]').forEach(b => b.onclick = () => {
+          const [nc, nr] = b.dataset.dh.split(',').map(Number);
+          if (nc === 3 && nr === 2 && h.guard) { h.ask = true; h.msg = 'Beat the Lattice Guard to unlock the 🪜 Ladder Deeper!'; drawH(); return; }
+          if (nc === 4 && nr === 2 && h.guard) { h.msg = '🔒 Beat the 👾 Guard first to open the ladder!'; drawH(); return; }
+          h.x = nc; h.y = nr;
+          if (nc === 0 && nr === 2) { h.state = 'done'; h.msg = `🏃 CLIMBED ESCAPE ROPE! Safely banked 🪙 ${h.bag}c from Floor ${h.fl}!`; }
+          else if (nc === 2 && nr === 1 && !h.gem) { h.gem = true; const g = 15 * mult; h.bag += g; h.msg = `💎 Crystal Chest! +${g}c (${mult}× floor bonus)! Bank at 🏃 or push deeper?`; }
+          else if (nc === 4 && nr === 2 && !h.guard) {
+            if (h.fl < 3) { h.fl++; h.x = 1; h.y = 2; h.gem = false; h.guard = true; h.msg = `🪜 DESCENDED TO FLOOR ${h.fl}/3 (${h.fl}× LOOT)! Grab 💎, bank at 🏃, or go deeper!`; }
+            else { h.bag += 60; h.state = 'done'; h.msg = `👑 GIANT LATTICE CLEARED! Banked 🪙 ${h.bag}c + Rare Crystal Brew!`; }
+          } else { h.msg = `Floor ${h.fl} (${mult}×) · Left = 🏃 Bank · Right = 🪜 Deeper!`; }
+          drawH();
+        });
+        elH.querySelectorAll('[data-dhq]').forEach(b => b.onclick = () => {
+          if (b.dataset.dhq === '1') { h.guard = false; h.ask = false; h.x = 3; h.y = 2; h.bag += 10 * mult; h.msg = `✓ Guard calmed (+${10 * mult}c)! Now choose: 🏃 Escape Rope or 🪜 Floor ${Math.min(3, h.fl + 1)}!`; }
+          else { h.ask = false; h.bag = Math.floor(h.bag * 0.75); h.msg = `⚠ Wrong! Lost 25% of unbanked crystals (🪙 ${h.bag}c left) — try again or flee via 🏃!`; }
+          drawH();
+        });
+        const rb = elH.querySelector('[data-dhr]'); if (rb) rb.onclick = () => { h = { fl: 1, x: 2, y: 2, bag: 0, gem: false, guard: true, ask: false, state: 'play', msg: 'Walk to 💎 for crystals, beat 👾 to unlock 🪜 Deeper, or 🏃 Bank!' }; drawH(); };
+      };
+      drawH();
+    }
+  })();
 
   /* Chapters 1–2 maps */
   const drawLiveMaps = () => { const n = $('mapNames').checked; $('mapSurf').innerHTML = worldSVG(false, n); $('mapUnder').innerHTML = worldSVG(true, n); };
@@ -2120,7 +2075,7 @@ function render() {
   $('mTabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; $('mTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); drawM(b.dataset.l); };
 
   /* Part 1 Decisions Interactive Review Store + Sticky Dock */
-  const RKEY = 'cbs.bv.review.v3';
+  const RKEY = 'cbs.bv.review.v4';
   let rStore = { v: {}, n: {}, s: {} };
   try { rStore = Object.assign(rStore, JSON.parse(localStorage.getItem(RKEY) || '{}')); } catch (e) {}
   const saveR = () => { try { localStorage.setItem(RKEY, JSON.stringify(rStore)); } catch (e) {} };
@@ -2319,16 +2274,28 @@ function render() {
         BL_END.openCityGate('east', sb);
         return;
       }
-      const pxMatch = /^pxpop_(ch|dv)_([1-5])$/.exec(id);
-      if (pxMatch && typeof window.__renderPopupStyle === 'function') {
-        const kind = pxMatch[1], num = +pxMatch[2];
-        const m = document.createElement('div');
-        m.className = 'advstory'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
-        m.innerHTML = `<div style="width:min(540px,96vw);display:grid;gap:10px">${window.__renderPopupStyle(num, kind)}<button type="button" class="btn gold" id="pxPopClose" style="justify-self:center;padding:8px 18px;font-size:15px">✕ Close Full-Screen Style ${num} Preview</button></div>`;
-        document.body.appendChild(m);
-        const closeM = () => m.remove();
-        m.querySelector('#pxPopClose').onclick = closeM;
-        m.onclick = ev => { if (ev.target === m) closeM(); };
+      if (id === 'pop_ch1_panel') {
+        ADV.storyPopup({
+          kicker: 'Chapter 1 Complete · Cold Store Hills',
+          title: 'The Professor Is Free!',
+          theme: 'day',
+          badge: '🔑 ALL 3 KEYS USED · CHAPTER 2 UNLOCKED · +60 COINS',
+          body: `<img src="/img/breadventure/px-ch1-freed-panel.jpg?v=20261214e" alt="The Professor Is Free" style="display:block;width:100%;border:2.5px solid #111;border-radius:3px;margin-bottom:10px;image-rendering:pixelated">
+            <p>All three science keys click at once and the iron cage swings wide! Professor Cake leaps out beaming — though he smells faintly of sulphur and his <b>left goggle lens is noticeably missing</b>…</p>`,
+          btn: 'Back to the Cakelab →'
+        });
+        return;
+      }
+      if (id === 'pop_comic1_panel') {
+        ADV.storyPopup({
+          kicker: 'Year 0 Archive · Sticky Note #1 of 14',
+          title: 'The 3 cm Standard Metre Incident',
+          theme: 'clue',
+          badge: '🗒️ FINAL 48 HOURS BEFORE YEAR 0 · STICKY NOTE #1',
+          body: `<img src="/img/breadventure/px-comic-01-panel.jpg?v=20261214e" alt="3 cm Standard Metre Comic" style="display:block;width:100%;border:2.5px solid #111;border-radius:3px;margin-bottom:10px;image-rendering:pixelated">
+            <p><i>“Maintenance Drone #4 miscalculated thermal expansion and neatly sawed 3 cm off the Standard Metre. Now every doorway in Lab City is 3 cm too short and every Clockfields pendulum runs 4 minutes early.”</i></p>`,
+          btn: 'Pin to Sticky Note Archive →'
+        });
         return;
       }
       if (id === 'eq_clean_spring') {
@@ -2338,19 +2305,19 @@ function render() {
           title: 'Equilibrium Waterfall Spring',
           theme: 'empathy',
           pics: [{ src: spSrc, w: 120, alt: 'Equilibrium Spring Waterfall' }],
-          badge: '✨ +2 BONUS MOVES RESTORED!',
-          body: `<p>You drink from the sparkling Equilibrium Valley waterfall — <b>+2 Bonus Moves</b> restored!</p>`,
+          badge: '✨ EQUILIBRIUM SPRING · PICK OPTION A, B, OR C!',
+          body: `<p>Crystal glacial water cascades into the tranquil tarn — choose whether this oasis grants an <b>Oasis Rest (+4 Moves &amp; Full Heal)</b>, a <b>Portable Homeostasis Flask</b>, or a <b>+25% XP Wellspring Buff</b>!</p>`,
           btn: 'Back to Equilibrium Valley →'
         });
         return;
       }
       if (id === 'px_superbug_panel') {
         ADV.storyPopup({
-          kicker: 'Compact Pixel-Cartoon Panel · Boss Empathy Resolution',
+          kicker: 'Approved Pixel-Cartoon Panel · Boss Empathy Resolution',
           title: 'The Superbug Calms Down',
           theme: 'empathy',
           badge: '✓ NATURAL SELECTION: MUTATIONS ARE RANDOM — SURVIVAL FAVOURS EXISTING TRAITS',
-          body: `<img src="/img/breadventure/px-superbug-panel.jpg" alt="The Superbug Calms Down" style="display:block;width:100%;max-width:340px;margin:0 auto 10px;border:3px solid #111;border-radius:4px;image-rendering:pixelated">
+          body: `<img src="/img/breadventure/px-superbug-panel.jpg?v=20261214e" alt="The Superbug Calms Down" style="display:block;width:100%;border:2.5px solid #111;border-radius:3px;margin-bottom:10px;image-rendering:pixelated">
             <p>Understanding washes over the Superbug. Realising it never had to force new mutations by sheer willpower, its shivering fades and it settles peacefully into a warm puddle of agar, leaving behind the <b>Touch-Grass Boots</b>.</p>`,
           btn: 'Claim reward & continue →'
         });
@@ -2361,10 +2328,9 @@ function render() {
           kicker: 'Roaming Challenger · Mixed Science Myth-Busting',
           title: 'Dodgy Dave\'s "Miracle" Tonics!',
           theme: 'clue',
-          speaker: 'Dodgy Dave · Suspicious Pedlar',
-          portrait: '/img/breadventure/px-dodgy-dave.jpg',
           badge: '🧪 SPOT THE BOGUS SCIENCE → WIN A REAL TUCK SHOP BREW!',
-          body: `<p><i>“Psst! Step right up, scientist! Finest bottle in Breadventure Land: <b>100% Chemical-Free Water</b> — zero chemicals, guaranteed! Only 40 coins!”</i></p>
+          body: `<img src="/img/breadventure/px-dodgy-dave.jpg?v=20261214e" alt="Chunky Pixel Dodgy Dave" style="display:block;width:100%;max-width:340px;margin:0 auto 10px;border:2.5px solid #111;border-radius:3px;image-rendering:pixelated">
+            <p><i>“Psst! Step right up, scientist! Finest bottle in Breadventure Land: <b>100% Chemical-Free Water</b> — zero chemicals, guaranteed! Only 40 coins!”</i></p>
             <p>Expose Dodgy Dave's bogus claim to make him cough up a genuine Tuck Shop brew!</p>`,
           choices: [
             { label: '🔬 “Impossible! Pure water IS a chemical compound (H₂O) — everything made of atoms is a chemical!”', reply: '<b>Dodgy Dave</b> grins sheepishly and zips his trench coat half-shut. <i>“Rumbled again! Fair play — take this real <b>Electrolyte Slushie</b> and +25 coins, and keep it quiet!”</i>' },
@@ -2379,10 +2345,9 @@ function render() {
           kicker: 'Roaming Challenger · First-Lab Relic',
           title: 'V.E.N.D.-0 Demands a Science CAPTCHA',
           theme: 'dusk',
-          speaker: 'V.E.N.D.-0 · Antique Vending Machine',
-          portrait: '/img/breadventure/px-vend0.jpg',
           badge: '🤖 PASS 1 PASSIVE-AGGRESSIVE QUESTION → FREE BREW DISPENSED',
-          body: `<p><i>“BEEP. PROVE YOU ARE NOT A ROTE-MEMORISING BOT. WHY DOES INCREASING TEMPERATURE SPEED UP A CHEMICAL REACTION?”</i></p>`,
+          body: `<img src="/img/breadventure/px-vend0.jpg?v=20261214e" alt="Pixel V.E.N.D.-0" style="display:block;width:100%;max-width:340px;margin:0 auto 10px;border:2.5px solid #111;border-radius:3px;image-rendering:pixelated">
+            <p><i>“BEEP. PROVE YOU ARE NOT A ROTE-MEMORISING BOT. WHY DOES INCREASING TEMPERATURE SPEED UP A CHEMICAL REACTION?”</i></p>`,
           choices: [
             { label: '⚡ “Particles move faster → more frequent collisions AND more collisions exceed activation energy!”', reply: '<b>V.E.N.D.-0</b> clunks happily and drops a steaming <b>Fizzy Courage</b> brew into its tray. <i>“ACCEPTABLE. HAVE A MODERATELY NICE DAY.”</i>' },
             { label: '❄️ “Particles get larger when heated so they bump into each other.”', reply: '<b>V.E.N.D.-0</b> flashes red. <i>“DENIED. PARTICLES DO NOT EXPAND. ONLY THEIR KINETIC ENERGY INCREASES.”</i>' }

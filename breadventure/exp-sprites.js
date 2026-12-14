@@ -218,80 +218,10 @@ window.BV_STUDIO = (() => {
       }
     ],
 
-    /* Lord Rote: V2 base + 4 new handheld prop variants (ruler, red stamp, padlock, ruler+stylus) */
+    /* Lord Rote: APPROVED V2f (Glowing Red-Ink Stylus & Brass Ruler) promoted to canonical index 0! */
     lord_rote: [
       {
-        label: 'V2c · Brass Metre Rule (Subtly 3 cm Short!)',
-        src: () => char42([
-          layer(a => {
-            a.r(13, 16, 14, 24, '#3f3f46').r(11, 25, 18, 15, '#27272a');
-            a.r(17, 17, 6, 18, '#18181b').d('#b91c1c', [16, 18], [16, 22], [16, 26], [23, 18], [23, 22], [23, 26]);
-            a.r(11, 10, 3, 8, '#27272a').r(26, 10, 3, 8, '#27272a');
-            a.d('#e4e4e7', [19, 18], [20, 18]);
-          }),
-          layer(a => {
-            a.r(14, 3, 12, 13, '#e5e7eb').cut([14, 3], [25, 3], [14, 15], [25, 15]);
-            a.r(13, 0, 14, 4, '#334155').d('#cbd5e1', [15, 2], [24, 2]);
-            a.dr(15, 7, 4, 2, '#f8fafc').dr(21, 7, 4, 2, '#f8fafc');
-            a.d(INKC, [17, 8], [22, 8], [15, 6], [16, 6], [17, 7], [22, 7], [23, 6], [24, 6]);
-            a.d(INKC, [18, 13], [19, 13], [20, 13], [21, 13]);
-          }),
-          layer(a => { // ledger in left hand + gleaming brass metre ruler held upright in right hand!
-            a.r(4, 20, 8, 11, '#334155').dr(5, 22, 6, 7, '#e2e8f0').d('#dc2626', [7, 25], [8, 25]);
-            a.r(30, 8, 4, 26, '#facc15').dr(31, 9, 2, 24, '#fde047');
-            a.d('#78350f', [30, 11], [30, 14], [30, 17], [30, 20], [30, 23], [30, 26], [30, 29], [30, 32]); // ruler tick marks!
-            a.r(28, 23, 3, 3, '#e5e7eb'); // gripping hand
-          })
-        ])
-      },
-      {
-        label: 'V2d · Giant Red "0 MARKS" Rubber Stamp',
-        src: () => char42([
-          layer(a => {
-            a.r(13, 16, 14, 24, '#3f3f46').r(11, 25, 18, 15, '#27272a');
-            a.r(17, 17, 6, 18, '#18181b').d('#b91c1c', [16, 18], [16, 22], [16, 26], [23, 18], [23, 22], [23, 26]);
-            a.r(11, 10, 3, 8, '#27272a').r(26, 10, 3, 8, '#27272a');
-            a.d('#e4e4e7', [19, 18], [20, 18]);
-          }),
-          layer(a => {
-            a.r(14, 3, 12, 13, '#e5e7eb').cut([14, 3], [25, 3], [14, 15], [25, 15]);
-            a.r(13, 0, 14, 4, '#334155').d('#cbd5e1', [15, 2], [24, 2]);
-            a.dr(15, 7, 4, 2, '#f8fafc').dr(21, 7, 4, 2, '#f8fafc');
-            a.d(INKC, [17, 8], [22, 8], [15, 6], [16, 6], [17, 7], [22, 7], [23, 6], [24, 6]);
-            a.d(INKC, [18, 13], [19, 13], [20, 13], [21, 13]);
-          }),
-          layer(a => { // ledger + chunky wooden/red rubber stamp dripping red ink!
-            a.r(4, 20, 8, 11, '#334155').dr(5, 22, 6, 7, '#e2e8f0').d('#dc2626', [7, 25], [8, 25]);
-            a.r(30, 15, 4, 6, '#92400e').r(28, 21, 8, 4, '#b45309').r(28, 25, 8, 3, '#dc2626');
-            a.d('#f87171', [29, 27], [33, 27]).d('#dc2626', [30, 29], [34, 30]); // red ink drops!
-          })
-        ])
-      },
-      {
-        label: 'V2e · Heavy Iron Padlock & Chain of Rules',
-        src: () => char42([
-          layer(a => {
-            a.r(13, 16, 14, 24, '#3f3f46').r(11, 25, 18, 15, '#27272a');
-            a.r(17, 17, 6, 18, '#18181b').d('#b91c1c', [16, 18], [16, 22], [16, 26], [23, 18], [23, 22], [23, 26]);
-            a.r(11, 10, 3, 8, '#27272a').r(26, 10, 3, 8, '#27272a');
-            a.d('#e4e4e7', [19, 18], [20, 18]);
-          }),
-          layer(a => {
-            a.r(14, 3, 12, 13, '#e5e7eb').cut([14, 3], [25, 3], [14, 15], [25, 15]);
-            a.r(13, 0, 14, 4, '#334155').d('#cbd5e1', [15, 2], [24, 2]);
-            a.dr(15, 7, 4, 2, '#f8fafc').dr(21, 7, 4, 2, '#f8fafc');
-            a.d(INKC, [17, 8], [22, 8], [15, 6], [16, 6], [17, 7], [22, 7], [23, 6], [24, 6]);
-            a.d(INKC, [18, 13], [19, 13], [20, 13], [21, 13]);
-          }),
-          layer(a => { // ledger + oversized brass-shackled padlock on right hand!
-            a.r(4, 20, 8, 11, '#334155').dr(5, 22, 6, 7, '#e2e8f0').d('#dc2626', [7, 25], [8, 25]);
-            a.r(29, 19, 6, 4, '#94a3b8').cutR(30, 20, 4, 3); // shackle arch
-            a.r(28, 23, 8, 8, '#facc15').dr(31, 25, 2, 4, '#18181b'); // heavy golden padlock & keyhole!
-          })
-        ])
-      },
-      {
-        label: 'V2f · Glowing Red-Ink Stylus & Brass Ruler',
+        label: 'V2f Approved · Glowing Red-Ink Stylus & Brass Ruler',
         src: () => char42([
           layer(a => {
             a.r(13, 16, 14, 24, '#3f3f46').r(11, 25, 18, 15, '#27272a');
@@ -374,62 +304,16 @@ window.BV_STUDIO = (() => {
       }
     ],
 
-    /* The Librarian: User liked V1 (Hooded Candle-Keeper) — 4 distinct face variants under the hood! */
+    /* The Librarian: APPROVED V1b (Stern "SHHH!" Face + Half-Moon Glasses) promoted to canonical index 0! */
     librarian: [
       {
-        label: 'V1a · Warm Pixel Face + Round Spectacles',
-        src: () => char42([
-          layer(a => {
-            a.tri(19.5, 1, 38, 13, '#312e81').r(13, 6, 14, 12, '#f3cfa7').cut([13, 6], [26, 6]);
-            a.r(13, 5, 14, 3, '#cbd5e1');
-            a.dr(15, 9, 4, 3, '#e0f2fe').dr(21, 9, 4, 3, '#e0f2fe');
-            a.d(INKC, [17, 10], [22, 10], [19, 10], [20, 10]);
-            a.d('#92400e', [18, 14], [19, 15], [20, 15], [21, 14]);
-            a.r(15, 22, 10, 14, '#1e1b4b').d('#facc15', [17, 24], [19, 25], [21, 24]);
-          }),
-          layer(a => {
-            a.r(5, 18, 4, 11, '#fef3c7').e(7, 15, 2.5, 3, '#f97316').d('#ffffff', [7, 15]).spark(7, 11, '#fde047');
-          })
-        ])
-      },
-      {
-        label: 'V1b · Stern "SHHH!" Face + Half-Moon Glasses',
+        label: 'V1b Approved · Stern "SHHH!" Face + Half-Moon Glasses',
         src: () => char42([
           layer(a => {
             a.tri(19.5, 1, 38, 13, '#312e81').r(13, 6, 14, 12, '#e2c2a2').cut([13, 6], [26, 6]);
             a.dr(15, 10, 4, 2, '#f8fafc').dr(21, 10, 4, 2, '#f8fafc');
             a.d(INKC, [17, 10], [22, 10], [15, 8], [16, 8], [17, 8], [22, 8], [23, 8], [24, 8]);
             a.r(19, 13, 2, 5, '#e2c2a2').d(INKC, [18, 14], [21, 14]);
-            a.r(15, 22, 10, 14, '#1e1b4b').d('#facc15', [17, 24], [19, 25], [21, 24]);
-          }),
-          layer(a => {
-            a.r(5, 18, 4, 11, '#fef3c7').e(7, 15, 2.5, 3, '#f97316').d('#ffffff', [7, 15]).spark(7, 11, '#fde047');
-          })
-        ])
-      },
-      {
-        label: 'V1c · Mysterious Elder Face + Silver Beard',
-        src: () => char42([
-          layer(a => {
-            a.tri(19.5, 1, 38, 13, '#312e81').r(14, 7, 12, 9, '#1e1b4b');
-            a.r(15, 12, 10, 8, '#e2e8f0').tri(19.5, 17, 8, 5, '#cbd5e1');
-            a.dr(16, 9, 3, 2, '#fde047').dr(21, 9, 3, 2, '#fde047');
-            a.d('#f59e0b', [19, 11], [20, 11]);
-            a.r(15, 24, 10, 12, '#1e1b4b').d('#facc15', [17, 26], [19, 27], [21, 26]);
-          }),
-          layer(a => {
-            a.r(5, 18, 4, 11, '#fef3c7').e(7, 15, 2.5, 3, '#f97316').d('#ffffff', [7, 15]).spark(7, 11, '#fde047');
-          })
-        ])
-      },
-      {
-        label: 'V1d · Friendly Wide-Eyed Moth-Archivist Face',
-        src: () => char42([
-          layer(a => {
-            a.tri(19.5, 1, 38, 13, '#312e81').r(13, 6, 14, 12, '#fef3c7').cut([13, 6], [26, 6]);
-            a.dr(15, 9, 4, 4, '#1e1b4b').dr(21, 9, 4, 4, '#1e1b4b');
-            a.d('#ffffff', [16, 10], [22, 10]).d('#fde047', [18, 12], [24, 12]);
-            a.d('#f472b6', [14, 14], [25, 14]).d('#78350f', [19, 14], [20, 14]);
             a.r(15, 22, 10, 14, '#1e1b4b').d('#facc15', [17, 24], [19, 25], [21, 24]);
           }),
           layer(a => {
@@ -1129,7 +1013,17 @@ window.BV_STUDIO = (() => {
       a.e(24, 34, 19, 8, '#0ea5e9').e(24, 33, 14, 5, '#7dd3fc').e(24, 31, 7, 2.5, '#ffffff');
       a.e(12, 35, 4, 2.5, '#22c55e').e(36, 34, 4, 2.5, '#16a34a').e(36, 32, 2.5, 2, '#facc15');
       a.spark(15, 22, '#e0f2fe').spark(33, 20, '#fde047').spark(24, 6, '#86efac');
-    })]) }]
+    })]) }],
+    /* LAB CITY GRID BUILDINGS (Distinct useful civic & merchant buildings — shuttered by Circular 42-Z!) */
+    city_apothecary: [{ label: 'Grand Apothecary & Tonic Dispensary', src: () => art48([layer(a => { a.r(9, 19, 30, 21, '#fef3c7').tri(24, 7, 18, 13, '#15803d').r(19, 28, 10, 12, '#78350f').r(12, 23, 5, 6, '#38bdf8').r(31, 23, 5, 6, '#a855f7').e(24, 15, 4, 4, '#4ade80').r(38, 22, 4, 2, '#92400e').e(40, 27, 3, 4, '#38bdf8'); })]) }],
+    city_library: [{ label: 'Lab City Public Library & Map Room', src: () => art48([layer(a => { a.r(8, 18, 32, 22, '#e2e8f0').tri(24, 6, 19, 13, '#1e3a8a').r(11, 20, 4, 18, '#f8fafc').r(22, 20, 4, 18, '#f8fafc').r(33, 20, 4, 18, '#f8fafc').r(15, 25, 7, 13, '#334155').r(26, 25, 7, 13, '#334155').r(6, 38, 36, 4, '#94a3b8'); })]) }],
+    city_inn: [{ label: '"The Tilted Meniscus" Inn', src: () => art48([layer(a => { a.r(9, 19, 30, 21, '#fde68a').tri(24, 8, 18, 12, '#b45309').r(9, 19, 30, 3, '#78350f').r(9, 29, 30, 2, '#78350f').r(23, 19, 2, 21, '#78350f').r(13, 23, 6, 5, '#facc15').r(29, 23, 6, 5, '#facc15').r(14, 32, 6, 8, '#451a03').r(31, 10, 5, 8, '#92400e').e(33, 7, 4, 2.5, '#cbd5e1'); })]) }],
+    city_bathhouse: [{ label: 'Bunsen Steamworks & Bathhouse', src: () => art48([layer(a => { a.r(8, 20, 32, 20, '#fed7aa').e(24, 20, 15, 10, '#c2410c').r(18, 28, 12, 12, '#1e3a8a').r(11, 25, 5, 7, '#38bdf8').r(32, 25, 5, 7, '#38bdf8').r(34, 8, 5, 14, '#64748b').e(36, 5, 5, 3, '#e0f2fe').spark(24, 9, '#f97316'); })]) }],
+    city_foundry: [{ label: 'Brass Foundry & Calibration Forge', src: () => art48([layer(a => { a.r(8, 20, 32, 20, '#991b1b').r(8, 17, 32, 4, '#475569').r(30, 6, 7, 15, '#57534e').r(14, 27, 12, 13, '#1c1917').e(20, 35, 5, 5, '#f97316').e(20, 36, 3, 3, '#facc15').r(29, 25, 7, 6, '#fde047').e(33, 4, 5, 3, '#94a3b8'); })]) }],
+    city_theatre: [{ label: 'The Old Lecture Theatre', src: () => art48([layer(a => { a.r(8, 21, 32, 19, '#f1f5f9').e(24, 21, 16, 12, '#ca8a04').e(24, 15, 5, 5, '#fef08a').r(12, 25, 5, 8, '#475569').r(31, 25, 5, 8, '#475569').r(19, 28, 10, 12, '#7c2d12').r(10, 38, 28, 3, '#64748b'); })]) }],
+    city_townhall: [{ label: 'Mayor\'s Boarded-Up Town Hall', src: () => art48([layer(a => { a.r(7, 18, 34, 22, '#d6d3d1').tri(24, 5, 19, 13, '#475569').e(24, 13, 4.5, 4.5, '#fef9c3').r(18, 27, 12, 13, '#44403c').line(17, 29, 31, 37, '#b45309', 3).line(17, 37, 31, 29, '#b45309', 3).r(11, 23, 5, 6, '#94a3b8').r(32, 23, 5, 6, '#94a3b8'); })]) }],
+    city_telegraph: [{ label: 'Clockwork Post & Telegraph Office', src: () => art48([layer(a => { a.r(10, 20, 28, 20, '#fef08a').r(10, 16, 28, 5, '#0369a1').r(23, 5, 2, 12, '#64748b').e(24, 5, 3.5, 3.5, '#facc15').r(14, 24, 6, 6, '#38bdf8').r(28, 24, 6, 6, '#38bdf8').r(20, 30, 8, 10, '#1e3a8a').spark(18, 6, '#38bdf8').spark(30, 6, '#38bdf8'); })]) }],
+    city_assay: [{ label: 'Guild Assay & Standards Office', src: () => art48([layer(a => { a.r(9, 19, 30, 21, '#e7e5e4').r(9, 15, 30, 5, '#7c3aed').r(18, 28, 12, 12, '#3b0764').r(12, 24, 4, 6, '#c4b5fd').r(32, 24, 4, 6, '#c4b5fd').r(23, 8, 2, 8, '#facc15').r(16, 10, 16, 2, '#facc15').e(17, 14, 3, 2, '#fde047').e(31, 14, 3, 2, '#fde047'); })]) }]
   };
 
   const XPAL = {

@@ -94,15 +94,15 @@ const BL_EXP = (() => {
     '~~~~~~~~~^^IIiIIiIVV=VVVViiiIIinssSSSsSSsOOOo~~~~~~~~~~~~~~~', // 09  Glacial River
     '~~~~~~~^JJJ^IIiIVVVV=VVVVViiIIIisSSSSsSOoOOoOo~~~~~~~~~~~~~~', // 10
     '~~~~~^JJjJJJ^iIVVVVVWWVVVVViiIisssSSssOOOoOOoOo~~~~~~~~~~~~~', // 11  Equilibrium Tarn
-    '~~~~JJjJJJjjJ^VVVVVVv=VVVV#l####SSnn^nOOoOoOO^~~~~~~~~~~~~~~', // 12  Equilibrium Valley + Lab City North Wall & Gate (27,12)
-    '~~~JJJJjJJJJJFFVVVVVvB#####llll###nn^^n^noOo^^n^^MMmMM~~~~~~', // 13  Valley Bridge + Lab City North Battlements
-    '~~JJjJJJjjJJJFFfVVVV=v#llLLLLLlll##KKkKKkKKkKKn^MMmMMmMM~~~~', // 14  Lab City Walled Quarter + Clockfields
-    '~~JJJJJJJjJJJFFfFFff=f#LLLLLLLLlll#KKWKKkKKkKKkK^nMmMMmMM~M~', // 15  Pendulum Pond + Magnetic Sea-Stack (58,15)
-    '~~~JJjJJJJjjJJFfFFff=f#LLLLLLLLLll#KKkKKkKKkKKkKMMMmMMmMM~~~', // 16  G3=(13,16), G6=(48,16)
-    '~~~~jWjJJjJJJFFFfFF=ff#LLLLLLLLLlllKKkKKkKKkKKKn^MmMMmMMm~~~', // 17  Jungle Lagoon (5,17) + Lab City East Gate (34,17)
-    '~~~~JJjJJJjjJFFfFFfBfflLLLLLLLLlll#KKkKKkKKkKKkK^nMMmMMm~~~~', // 18  Glacial Bridge (19,18) + Lab City West Gate (22,18)
-    '~~~~~JJJJjJJJFFffFF=ff#lLLLLLLllll#KKkKKkKKkKKKn^MmMMmM~~~~~', // 19  Lab City East Battlements
-    '~~~~~~JJJjJJJFFfbFFf=f#llLLLLlll#l#KkKKkKKkKKkKKnn^^n~~~~~~~~', // 20  Lab City South Gate (33,20) + Eastern sea inlet
+    '~~~~JJjJJJjjJ^VVVVVVv=VVVV#L####SSnn^nOOoOoOO^~~~~~~~~~~~~~~', // 12  Equilibrium Valley + Lab City North Wall & Gate (27,12)
+    '~~~JJJJjJJJJJFFVVVVVvB#####LLLL###nn^^n^noOo^^n^^MMmMM~~~~~~', // 13  Valley Bridge + Lab City North Battlements
+    '~~JJjJJJjjJJJFFfVVVV=v#LLLLLLLLLL##KKkKKkKKkKKn^MMmMMmMM~~~~', // 14  Lab City Walled Quarter + Clockfields
+    '~~JJJJJJJjJJJFFfFFff=f#LLLLLLLLLLl#KKWKKkKKkKKkK^nMmMMmMM~M~', // 15  Pendulum Pond + Magnetic Sea-Stack (58,15)
+    '~~~JJjJJJJjjJJFfFFff=f#LlLLLLLLLLL#KKkKKkKKkKKkKMMMmMMmMM~~~', // 16  G3=(13,16), G6=(48,16)
+    '~~~~jWjJJjJJJFFFfFF=ff#LLLLLLLLLLLLKKkKKkKKkKKKn^MmMMmMMm~~~', // 17  Jungle Lagoon (5,17) + Lab City East Gate (34,17)
+    '~~~~JJjJJJjjJFFfFFfBffLLLLLLLLLLLL#KKkKKkKKkKKkK^nMMmMMm~~~~', // 18  Glacial Bridge (19,18) + Lab City West Gate (22,18)
+    '~~~~~JJJJjJJJFFffFF=ff#LLLLLLLLLLL#KKkKKkKKkKKKn^MmMMmM~~~~~', // 19  Lab City East Battlements
+    '~~~~~~JJJjJJJFFfbFFf=f#LlLLLLLLl#L#KkKKkKKkKKkKKnn^^n~~~~~~~~', // 20  Lab City South Gate (33,20) + Eastern sea inlet
     '~~~~~~~JJjJJJFFfFbFf=f###WWWBWWW#uuuUUuUUuUUuUUu^ppPPpP~~~~~', // 21  Lab City Stone Harbour Wall & Pier (28,21)
     '~~~~~~~~~^JJFFffFFFf=WWWWWWWWWWWWWWUUuUUuUUuUUun^pPPppPPp~~~', // 22
     '~~~~~~~~~~===B====B=WWWWWWWWWWWWWWWUUuUUuUUuUUuU^nPPppPPp~~~', // 23  Moss-Brook: G4 Sluice=(13,23), Main Hwy=(18,23)
@@ -170,7 +170,7 @@ const BL_EXP = (() => {
   /* ==================== ZONES, PACING GATES & UNDERWORLD LOOPBACKS ==================== */
   const ZONES = [
     { id: 'heart', ring: 0, name: 'Cakeland Island (Chapters 1–2)', c: 27, r: 28, lc: 29, lr: 34.4, desc: 'Your real 1:1 20×13 live Cakeland Island inside the Great Inland Lake — connects in Chapter 3 via (0,4) Broken Bridge & (18,7) Ancient Gate.' },
-    { id: 'labcity', ring: 1, name: 'Lab City (Town Hub)', c: 29, r: 17, lc: 29, lr: 15, desc: 'Walled Saffron-City-style hub built atop the buried First Lab — surrounded by an impassable stone wall with 4 bureaucratic gates (West: invasive-weed check · North: Form 42-B · East: 3 cm too narrow for the guard\'s clipboard · South: pH 6 vs pH 7 quarantine).' },
+    { id: 'labcity', ring: 1, name: 'Lab City (Town Hub)', c: 29, r: 17, lc: 29, lr: 15, desc: 'Walled grid-plan capital built atop the buried First Lab — lined with civic halls, apothecaries, workshops & 4 bureaucratic stone gates. Half the shopkeepers & citizens are currently away because Lord Rote issued Emergency Circular 42-Z summoning everyone north for a "Compulsory Doorway & Mock-Exam Audit" (impossible to pass thanks to the 3 cm Standard Metre mistake!), while guild crafters hurried out into the biomes to patch the Pre-Spec Trio leaks!' },
     { id: 'valley', ring: 1, name: 'The Equilibrium Valley', c: 22, r: 12, lc: 22, lr: 9.6, desc: 'Tranquil animated waterfall valley on the Glacial River — glowing footbridges, First-Lab waterwheel & daily +2 Bonus Moves refreshing spring!' },
     { id: 'fungal', ring: 1, name: 'Deep Fungal Woods', c: 17, r: 17, lc: 16, lr: 21, desc: 'Compost Guildhall (Granny Mycelia & Bramble), Dormant Seed Vault (where Sporomaw sleeps beneath!), The Misplaced Mitochondrion & Moss-Brook.' },
     { id: 'shallows', ring: 1, name: 'Copper Sulphate Shallows', c: 41, r: 24, lc: 43, lr: 22.8, desc: 'Periodic League Hall (Baron Von Beaker, Chroma, Salty Pete), Distilla\'s Fractional Café & The Pentahydrate (blue in rain, white when dry!).' },
@@ -401,10 +401,20 @@ const BL_EXP = (() => {
     { id: 'belltower', c: 33, r: 3, key: 'lm_belltower', name: 'The Exam-Bell Tower', desc: 'Tolls precisely every 90 minutes across The Syllabus plateau — Lord Rote sets his pocket watch by it.' },
     { id: 'alkaligeyser', c: 47, r: 33, key: 'lm_alkaligeyser', name: 'Fizzing Alkali Basin', desc: 'A bubbling lilac-and-cyan salt pool where stray Group 1 pebbles sizzle loudly into hydrogen gas (C2a).' },
     { id: 'sporetree', c: 14, r: 18, key: 'lm_sporetree', name: 'The Great Mother Toadstool', desc: 'A glowing 60-foot fungal canopy that releases bioluminescent spores across Deep Fungal Woods at dusk.' },
-    { id: 'noticeboard', c: 30, r: 18, key: 'lm_noticeboard', name: 'Lab City Weekly Noticeboard', desc: 'Covered in pinned guild bounties, lost-spanner flyers, and Baron Von Beaker\'s safety warnings.' },
-    { id: 'botanypark', c: 25, r: 16, key: 'lm_botanypark', name: 'Lab City Botanical Gardens', desc: 'A sunlit glass conservatory and flower park on Lab City\'s west avenue tended by Compost Guild apprentices.' },
-    { id: 'alchemtower', c: 33, r: 16, key: 'lm_alchemtower', name: 'Periodic Glassworks & Market', desc: 'Striped market awnings and cobalt-roofed alchemy workshops lining Lab City\'s east quarter.' },
-    { id: 'harbour', c: 28, r: 20, key: 'lm_harbour', name: 'Great Lake Harbour Boathouse', desc: 'The timber boathouse overseeing Lab City Pier and watching across the Great Inland Lake toward Cakeland Island.' }
+    { id: 'noticeboard', c: 30, r: 18, key: 'lm_noticeboard', name: 'Lab City Weekly Noticeboard', desc: 'Covered in pinned guild bounties, lost-spanner flyers, and Lord Rote\'s Emergency Circular 42-Z summons.' },
+    { id: 'botanypark', c: 25, r: 16, key: 'lm_botanypark', name: 'Lab City Botanical Gardens', desc: 'A sunlit glass conservatory and specimen garden on West Avenue — tended only by a skeleton crew while most botanists are fighting feral ferns in the Old Mini Greenhouse.' },
+    { id: 'alchemtower', c: 33, r: 16, key: 'lm_alchemtower', name: 'Periodic Glassworks & Market', desc: 'Striped market awnings and cobalt-roofed alchemy workshops on East Avenue — half the stalls stand shuttered under Circular 42-Z waiting to reopen.' },
+    { id: 'harbour', c: 28, r: 20, key: 'lm_harbour', name: 'Great Lake Harbour Boathouse', desc: 'The timber customs house & boathouse overseeing Lab City Pier and watching across the Great Inland Lake toward Cakeland Island.' },
+    // 9 Additional Useful Grid-City Buildings (shuttered by Circular 42-Z — ready to unlock as shops, trainers & quests!)
+    { id: 'city_townhall', c: 26, r: 14, key: 'city_townhall', name: 'Mayor\'s Boarded-Up Town Hall', desc: 'Planked shut with a crisp Crammer notice: "CLOSED FOR COMPULSORY 1.00 m DOORWAY AUDIT (CURRENTLY 0.97 m)." Will reopen once the city regains control!' },
+    { id: 'city_assay', c: 30, r: 14, key: 'city_assay', name: 'Guild Assay & Standards Office', desc: 'Where weights, balances, and pipettes are normally certified — currently deserted because every inspector was summoned north to The Syllabus.' },
+    { id: 'city_telegraph', c: 32, r: 14, key: 'city_telegraph', name: 'Clockwork Post & Telegraph Office', desc: 'Brass pneumatic-tube exchange beside Barnaby\'s district; runs 4 minutes early due to the 3 cm pendulum error. Future continental dispatch hub!' },
+    { id: 'city_library', c: 24, r: 15, key: 'city_library', name: 'Lab City Public Library & Map Room', desc: 'Tall slate-roofed reading hall packed with half-burned First-Lab manuals & continental charts — temporarily closed for "Off-Syllabus Stocktaking."' },
+    { id: 'city_theatre', c: 27, r: 15, key: 'city_theatre', name: 'The Old Lecture Theatre', desc: 'Golden-domed amphitheatre where Archimedes Cake once taught unified Natural Philosophy. Waiting for students to bring all three sciences back together!' },
+    { id: 'city_inn', c: 33, r: 15, key: 'city_inn', name: '"The Tilted Meniscus" Inn', desc: 'Warm timber tavern where visiting scholars used to trade rumours — a sign on the door reads: "Gone to Equilibrium Valley to calm down. Back by Chapter 5."' },
+    { id: 'city_apothecary', c: 24, r: 17, key: 'city_apothecary', name: 'Grand Apothecary & Tonic Dispensary', desc: 'Emerald-roofed herbalist & brewmaker\'s shop on West Main Street — shuttered while the proprietor hunts clean reagents in the Shallows.' },
+    { id: 'city_bathhouse', c: 25, r: 19, key: 'city_bathhouse', name: 'Bunsen Steamworks & Bathhouse', desc: 'Geothermal public steamworks fed by First-Lab pipes — closed for pressure safety while Magmaw is overheating beneath Cakeland!' },
+    { id: 'city_foundry', c: 31, r: 19, key: 'city_foundry', name: 'Brass Foundry & Calibration Forge', desc: 'Brick-and-iron workshop for forging custom gear & steed upgrades — locked up while the smiths are queued at Lord Rote\'s mock-exam audit.' }
   ];
 
   // Scenic maritime Easter egg out in the northern Revision Sea (clickable for lore!)
@@ -435,7 +445,13 @@ const BL_EXP = (() => {
     [[38,31],[39,31],[40,31],[41,30],[41,29],[42,28]],
     [[42,28],[41,27],[41,26],[41,25],[41,24]],
     [[42,28],[43,28],[43,29],[44,30],[44,31],[45,32]],
-    [[45,32],[46,32],[47,32],[48,32],[49,32],[50,32],[51,32],[52,32],[52,31]]
+    [[45,32],[46,32],[47,32],[48,32],[49,32],[50,32],[51,32],[52,32],[52,31]],
+    // Lab City neat grid-like cobbled avenues (East-West Boulevards + North-South Cross Streets!)
+    [[23,15],[24,15],[25,15],[26,15],[27,15],[28,15],[29,15],[30,15],[31,15],[32,15],[33,15]],
+    [[23,17],[24,17],[25,17],[26,17],[27,17],[28,17],[29,17],[30,17],[31,17],[32,17],[33,17]],
+    [[23,19],[24,19],[25,19],[26,19],[27,19],[28,19],[29,19],[30,19],[31,19],[32,19],[33,19]],
+    [[26,14],[26,15],[26,16],[26,17],[26,18],[26,19],[26,20]],
+    [[31,14],[31,15],[31,16],[31,17],[31,18],[31,19],[31,20]]
   ];
 
   /* Hex cube distance & odd-r neighbours for real hex-by-hex walking & fog-of-war */
@@ -711,10 +727,11 @@ const BL_EXP = (() => {
         const baseCol = liveL ? liveL.col : (subPal[sch] || pal[b] || '#9fcf6e');
         const col = seen ? baseCol : '#dfe4ea';
         const el = liveElev(b, ch);
-        const isBlocked = b === 'mtn' || b === 'cliff' || b === 'wall';
+        const isBlocked = b === 'mtn' || b === 'cliff';
+        const isWall = b === 'wall';
 
         // 2.5D cliff drops & high-contrast elevation ridges (blocked mountains & cliffs rise dramatically!)
-        if (seen && b !== 'bog') {
+        if (seen && b !== 'bog' && !isWall) {
           const drop = isBlocked ? 9.5 : el === 2 ? 7 : 4.5, skCol = shadeHex(col, isBlocked ? -0.32 : -0.25);
           const c1 = hCorner(x, y, 1, HR + 0.4), c2 = hCorner(x, y, 2, HR + 0.4), c3 = hCorner(x, y, 3, HR + 0.4);
           const o = r & 1, nb1 = [c + o, r + 1], nb2 = [c - 1 + o, r + 1];
@@ -728,10 +745,34 @@ const BL_EXP = (() => {
           }
         }
 
-        const jit = seen ? (hash(c, r, 7) - 0.5) * (b === 'crammer' ? 0.02 : 0.08) : (hash(c, r, 9) - 0.5) * 0.03;
-        const strokeCol = seen ? (isBlocked ? '#1f2937' : shadeHex(col, -0.14)) : '#cbd5e1';
-        const strokeW = seen && isBlocked ? '1.5' : '0.8';
-        land += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.45)}" fill="${shadeHex(col, jit)}" stroke="${strokeCol}" stroke-width="${strokeW}" style="${adj || hop || o.showcase ? 'cursor:pointer' : ''}"/>`;
+        const jit = seen ? (hash(c, r, 7) - 0.5) * (b === 'crammer' || b === 'labcity' ? 0.02 : 0.08) : (hash(c, r, 9) - 0.5) * 0.03;
+        if (seen && isWall) {
+          // Split-biome wall hex: each side of the stone wall seamlessly matches the surrounding hexes (outside biome vs Lab City cobbles)!
+          const [lcX, lcY] = hPos(28.5, 16.8);
+          const o = r & 1, dirs = [[c + 1, r], [c + o, r + 1], [c - 1 + o, r + 1], [c - 1, r], [c - 1 + o, r - 1], [c + o, r - 1]];
+          const outNb = dirs.map(([nc, nr]) => ({ b: biomeAt(nc, nr), ch: subTileAt(nc, nr) })).find(n => n.b !== 'wall' && n.b !== 'labcity');
+          const outCol = outNb ? (outNb.b === 'lake' || outNb.b === 'river' ? '#64b3dd' : (subPal[outNb.ch] || pal[outNb.b] || '#7ab865')) : '#7ab865';
+          const inCol = '#e7dfd1';
+          const dCenter = Math.hypot(x - lcX, y - lcY);
+          land += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.55)}" fill="${outCol}" style="${o.showcase ? 'cursor:pointer' : ''}"/>`;
+          for (let d = 0; d < 6; d++) {
+            const pA = hCorner(x, y, d, HR + 0.55), pB = hCorner(x, y, (d + 1) % 6, HR + 0.55);
+            const nbB = biomeAt(dirs[d][0], dirs[d][1]), nbCh = subTileAt(dirs[d][0], dirs[d][1]);
+            let wCol;
+            if (nbB === 'labcity') wCol = inCol;
+            else if (nbB === 'wall') {
+              const mx = (pA[0] + pB[0]) / 2, my = (pA[1] + pB[1]) / 2;
+              wCol = Math.hypot(mx - lcX, my - lcY) < dCenter ? inCol : outCol;
+            } else {
+              wCol = (nbB === 'lake' || nbB === 'river') ? '#64b3dd' : (subPal[nbCh] || pal[nbB] || outCol);
+            }
+            land += `<polygon pointer-events="none" points="${x.toFixed(1)},${y.toFixed(1)} ${pA[0].toFixed(1)},${pA[1].toFixed(1)} ${pB[0].toFixed(1)},${pB[1].toFixed(1)}" fill="${wCol}"/>`;
+          }
+        } else {
+          const strokeCol = seen ? (isBlocked ? '#1f2937' : shadeHex(col, -0.14)) : '#cbd5e1';
+          const strokeW = seen && isBlocked ? '1.5' : '0.8';
+          land += `<polygon data-hex="${c},${r}" points="${hPts(x, y, HR + 0.45)}" fill="${shadeHex(col, jit)}" stroke="${strokeCol}" stroke-width="${strokeW}" style="${adj || hop || o.showcase ? 'cursor:pointer' : ''}"/>`;
+        }
         if (adj || hop) {
           reachLayer += `<polygon pointer-events="none" points="${hPts(x, y, HR - 1.5)}" fill="${adj ? '#facc1526' : '#fb923c26'}" stroke="${adj ? '#facc15' : '#fb923c'}" stroke-width="2.8" stroke-dasharray="6 4"><animate attributeName="stroke-dashoffset" from="0" to="20" dur="1.2s" repeatCount="indefinite"/></polygon>`;
         }
@@ -902,7 +943,10 @@ const BL_EXP = (() => {
         if (seenRoadEdge.has(ek)) continue;
         seenRoadEdge.add(ek);
         const [x1, y1] = hPos(c1, r1), [x2, y2] = hPos(c2, r2);
-        roads += `<line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#78350f" stroke-width="5.6" stroke-linecap="round" opacity=".46"/><line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f5e6c4" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 3.5"/>`;
+        const inCity = biomeAt(c1, r1) === 'labcity' && biomeAt(c2, r2) === 'labcity';
+        roads += inCity
+          ? `<line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#64748b" stroke-width="7.2" stroke-linecap="round" opacity=".55"/><line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 3"/>`
+          : `<line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#78350f" stroke-width="5.6" stroke-linecap="round" opacity=".46"/><line pointer-events="none" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f5e6c4" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 3.5"/>`;
       }
     });
 
