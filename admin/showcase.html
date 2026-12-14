@@ -604,7 +604,7 @@ function build() {
   BLOCKS.push(`<div id="part1-decisions" class="half-banner dec"><div><span class="pill">TOP HALF · NEEDS YOUR INPUT</span><h2>Part 1 · Next-Release Pixel Art Wave &amp; Feature Pitches (12 Items)</h2><p><b>ALL 18 Chapters 1–2 &amp; Underworld panels + your approved Dungeon Icon (<code>DUN-ICO-D</code>) are now wired LIVE into the game!</b> Below is the full next-release wave: <b>5 remaining Cakeland/Underworld &amp; Morning Dispatch panels</b>, <b>4 iconic 2-panel Sticky Note Comics</b>, and <b>3 concrete gameplay/polish upgrades</b> ready for your green light!</p></div><a class="btn alt sm" href="#part2-settled">↓ Jump to Part 2 (Settled)</a></div>`);
 
   const storyPic = (src, alt = '', w = 88) => src ? `<img src="${src}" width="${w}" alt="${esc(alt)}">` : '';
-  const V = '?v=20261215';
+  const V = '?v=20261215b';
   const PXS = {
     ch1Intro:    '/img/breadventure/px-ch1-intro-panel.jpg' + V,
     ch1Freed:    '/img/breadventure/px-ch1-freed-panel.jpg' + V,
@@ -624,6 +624,7 @@ function build() {
     thermalCamp: '/img/breadventure/px-thermal-springs.jpg' + V,
     roamFlex:    '/img/breadventure/px-roam-flex.jpg' + V,
     roamSafety:  '/img/breadventure/px-roam-safety.jpg' + V,
+    roamSafetyB: '/img/breadventure/px-roam-safety-b.jpg' + V,
     ancientGate: '/img/breadventure/px-ancient-gate.jpg' + V,
     morningDisp: '/img/breadventure/px-morning-dispatch.jpg' + V,
     dave:        '/img/breadventure/px-dodgy-dave.jpg' + V,
@@ -671,17 +672,28 @@ function build() {
   </div>`;
 
   const CH12_PANELS = [
-    // === 1A: BRAND-NEW ART FOR QUICK REVIEW (SERGEANT SAFETY!) ===
+    // === 1A: REBUILT CHUNKY HITCHHIKER-HUMOUR SERGEANT SAFETY (PICK A OR B!) ===
     {
-      grp: 'review', id: 'PX-ROAM-SAFETY', tag: 'NEW · Roaming Inspector (Cakeland)', col: '#ca8a04',
+      grp: 'review', id: 'PX-ROAM-SAFETY-A', tag: 'REBUILT A · 16:9 Meadow Scene (Currently Live)', col: '#ca8a04',
       kicker: 'Roaming Encounter · Meadow Lab Inspection', title: 'Sergeant Safety\'s Surprise Spot Check!', theme: 'clue',
-      imgSrc: PXS.roamSafety, imgAlt: 'Sergeant Safety in yellow hard-hat, safety goggles, hi-vis vest over lab coat holding clipboard and magnifying glass beside a Bunsen burner on a heatproof mat and potion crate in Cakeland meadow', aspect: '16/9',
-      badge: '🦺 PRACTICAL LAB SAFETY · PASS 2/3 CHECKS FOR BREWS & COINS',
-      body: '<i>“FWEET! STOP RIGHT THERE, SCIENTIST! Surprise meadow practical inspection — goggles over eyes, Bunsen on yellow safety flame, and show me your meniscus technique!”</i>',
+      imgSrc: PXS.roamSafety, imgAlt: 'Chunky 16-bit Sergeant Safety wearing 3 stacked pairs of goggles, orange beacon hard-hat and blue belt towel cautiously approaching one harmless daisy and teacup cordoned off by 4 mini cones and hazard tape while a baffled pigeon watches', aspect: '16/9',
+      badge: '🦺 3 PAIRS OF GOGGLES · 4 CONES FOR 1 DAISY · PASS 2/3 FOR BREWS',
+      body: '<i>“FWEET! STAND BACK! Unsupervised daisy and lukewarm teacup detected in the meadow! Show me proper lab procedure before I fetch cone number five!”</i>',
       btnTxt: '🦺 Begin Lab Inspection! →', demo: 'roam_safety',
-      cardTitle: 'Sergeant Safety — 16-Bit Pixel Roamer Panel (Wired Live!)',
-      cardDesc: 'Completes the 4-Roamer Cakeland rotation art set (matching Flex Lactic, Dodgy Dave &amp; V.E.N.D.-0)! Already wired live into the 4-Roamer daily rotation on <code>adventurer-map.html</code> — use the Admin 🧙 Test Tools roamer switcher to test all 4 immediately.',
-      ph: 'Approve Sergeant Safety\'s pixel art, or want any tweak?'
+      cardTitle: 'Option A — Meadow Hazard-Tape Scene (Matches Flex Lactic)',
+      cardDesc: 'Snapped to a true <b>256×144 crisp GBA pixel grid</b> (zero AI smoothness!). 3 stacked goggles, orange hard-hat beacon, Hitchhiker\'s blue towel, giant tongs defusing one daisy &amp; teacup inside 4 cones, plus a baffled pigeon!',
+      ph: 'Keep Option A (meadow scene), or prefer Option B?'
+    },
+    {
+      grp: 'review', id: 'PX-ROAM-SAFETY-B', tag: 'REBUILT B · Chunky Portrait Vignette (Matches Dave)', col: '#0284c7',
+      kicker: 'Roaming Encounter · Meadow Lab Inspection', title: 'Sergeant Safety\'s Surprise Spot Check!', theme: 'clue',
+      imgSrc: PXS.roamSafetyB, imgAlt: 'Chunky 16-bit Sergeant Safety vignette wearing 3 stacked goggles, orange beacon, moustache, whistle and shoulder towel holding a tiny teacup and pink biscuit in lab tongs beside a goggled rubber ducky and mini cones', aspect: '1/1',
+      badge: '🦺 3 PAIRS OF GOGGLES · GOGGLED RUBBER DUCKY · PASS 2/3 FOR BREWS',
+      body: '<i>“FWEET! Do NOT touch this lukewarm biscuit without tongs, triple goggles, and a certified safety ducky!”</i>',
+      btnTxt: '🦺 Begin Lab Inspection! →', demo: 'roam_safety_b',
+      cardTitle: 'Option B — Chunky Character Vignette (Matches Dodgy Dave)',
+      cardDesc: 'Snapped to a true <b>160×160 crisp pixel grid</b> matching Dodgy Dave! Triple goggles, shoulder towel, tongs holding a tiny teacup &amp; pink biscuit, hazard clipboard, and a miniature <b>rubber ducky wearing safety goggles</b>!',
+      ph: 'Swap live Sergeant Safety to Option B instead?'
     },
     // === PROMOTED TO SETTLED & LIVE: 5 CH. 1–2 / UNDERWORLD PANELS ===
     {
@@ -1054,13 +1066,13 @@ function build() {
       <button type="button" class="btn gold sm" id="rvApproveAllBtn">✓ Mark Unmarked as Keep</button>
     </div>
 
-    <div class="rv-group" style="--gc:#ca8a04" data-rvgrp="GRP-SAFETY" data-rvgtitle="1A. Sergeant Safety 16-Bit Pixel Panel">
+    <div class="rv-group" style="--gc:#ca8a04" data-rvgrp="GRP-SAFETY" data-rvgtitle="1A. Rebuilt Sergeant Safety — Hitchhiker Humour & True Chunky Pixels (Pick A or B)">
       <div class="rv-group-hd">
-        <h3>1A. Sergeant Safety — Brand-New 16-Bit Pixel Art (Already Wired Into 4-Roamer Rotation!)</h3>
-        <span class="small muted">Completes the matching 16-bit pixel set for all 4 Cakeland roaming visitors! Click image to zoom or launch the live popup preview.</span>
+        <h3>1A. Rebuilt Sergeant Safety — True Chunky Pixels + Hitchhiker's Humour (Pick A or B!)</h3>
+        <span class="small muted">Rebuilt from scratch and snapped to a crisp low-res retro pixel grid (zero smooth AI shading!). Option A is currently wired live; pick whichever makes you laugh more!</span>
       </div>
       <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'review').map(renderPanelCard).join('')}</div>
-      ${secNoteBlock('GRP-SAFETY', '1A. Sergeant Safety Art & Release Readiness')}
+      ${secNoteBlock('GRP-SAFETY', '1A. Sergeant Safety A vs B')}
     </div>
   `);
 
@@ -1668,7 +1680,7 @@ function build() {
   const APPROVED_NPCS = [
     { studio:'librarian', name:'The Librarian (V1b · Approved!)', role:'Sublimation Crags · Overdue Annex', desc:'Stern "SHHH!" hooded candle-keeper with half-moon glasses guarding the 1,000-year overdue First-Lab Safety Manual — locked in from your V1b pick!' },
     { studio:'lord_rote', name:'Lord Rote (V2f · Approved!)', role:'Leader · Crammer\'s Guild (The Syllabus)', desc:'Armoured with a brass metre rule (3 cm short!) and glowing Red-Ink Stylus — locked in from your V2f pick!' },
-    { img:'/img/breadventure/px-roam-safety.jpg?v=20261215', name:'Sergeant Safety (LIVE Roamer!)', role:'Roaming · Cakeland Lab Inspector', desc:'Hi-vis meadow safety inspector popping up in the 4-Roamer daily rotation for surprise practical-safety spot checks (Bunsen safety flame, ethanol water-bath, meniscus & goggles)!' },
+    { img:'/img/breadventure/px-roam-safety.jpg?v=20261215b', name:'Sergeant Safety (LIVE Roamer!)', role:'Roaming · Cakeland Lab Inspector', desc:'Hi-vis meadow safety inspector popping up in the 4-Roamer daily rotation for surprise practical-safety spot checks (Bunsen safety flame, ethanol water-bath, meniscus & goggles)!' },
     { img:'/img/breadventure/px-vend0.jpg?v=20261214f', name:'V.E.N.D.-0 (Approved Roamer!)', role:'Roaming · First-Lab Vending Machine', desc:'Walking antique mint-and-brass snack machine dispensing free brews when you pass its passive-aggressive science CAPTCHA (displayed full-size!).' },
     { studio:'baron_beaker', name:'Baron Von Beaker (V1b · Approved!)', role:'Leader · Periodic League', desc:'White lab coat, amber conical-flask head & gleaming brass collar — promoted from your V1b pick!' },
     { studio:'phys_mira', name:'Prism-Maker Mira (V2 · Approved!)', role:'The Newtonians · Prism Peaks', desc:'Translucent crystal-glass Prism-Born optic artisan splitting starlight — promoted from your V2 pick!' },
@@ -2327,7 +2339,7 @@ function render() {
   $('mTabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; $('mTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); drawM(b.dataset.l); };
 
   /* Part 1 Decisions Interactive Review Store + Sticky Dock */
-  const RKEY = 'cbs.bv.review.v10';
+  const RKEY = 'cbs.bv.review.v11';
   let rStore = { v: {}, n: {}, s: {} };
   try { rStore = Object.assign(rStore, JSON.parse(localStorage.getItem(RKEY) || '{}')); } catch (e) {}
   const saveR = () => { try { localStorage.setItem(RKEY, JSON.stringify(rStore)); } catch (e) {} };
@@ -2525,7 +2537,7 @@ function render() {
         BL_END.openCityGate('east', sb);
         return;
       }
-      const ch12Hit = (window.__CH12_PANELS || []).find(x => x.demo === id && id !== 'roam_dodgy_dave' && id !== 'roam_safety');
+      const ch12Hit = (window.__CH12_PANELS || []).find(x => x.demo === id && id !== 'roam_dodgy_dave' && id !== 'roam_safety' && id !== 'roam_safety_b');
       if (ch12Hit) {
         ADV.storyPopup({
           kicker: ch12Hit.kicker,
@@ -2619,13 +2631,14 @@ function render() {
         });
         return;
       }
-      if (id === 'roam_safety') {
+      if (id === 'roam_safety' || id === 'roam_safety_b') {
+        const isB = id === 'roam_safety_b';
         ADV.storyPopup({
           kicker: 'Roaming Challenger · Practical Lab Safety Audit',
           title: 'Sergeant Safety\'s Surprise Spot Check!',
           theme: 'clue',
-          panel: '/img/breadventure/px-roam-safety.jpg?v=20261215',
-          panelAlt: 'Sergeant Safety in yellow hard-hat, goggles and hi-vis vest inspecting a Bunsen burner in the meadow',
+          panel: isB ? '/img/breadventure/px-roam-safety-b.jpg?v=20261215b' : '/img/breadventure/px-roam-safety.jpg?v=20261215b',
+          panelAlt: isB ? 'Chunky Sergeant Safety vignette with goggled rubber ducky and tongs holding tea' : 'Chunky Sergeant Safety cordoning off one daisy and teacup with 4 traffic cones while a baffled pigeon watches',
           speaker: 'Sergeant Safety · Meadow Lab Inspector',
           portrait: ic('safety'),
           badge: '🦺 PASS HIS LAB SAFETY CHECK → CERTIFIED TUCK SHOP BREW + COINS',

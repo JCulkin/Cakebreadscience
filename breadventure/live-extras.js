@@ -61,7 +61,7 @@ window.BL_LIVE = (() => {
       icon: 'safety',
       tiredIcon: 'safety',
       mapBadge: '🦺 Inspect!',
-      panel: '/img/breadventure/px-roam-safety.jpg?v=20261215',
+      panel: '/img/breadventure/px-roam-safety.jpg?v=20261215b',
       panelAlt: 'Sergeant Safety in yellow hard-hat, goggles and hi-vis vest inspecting a Bunsen burner in the meadow',
       badge: '🦺 SURPRISE LAB INSPECTION · PRACTICAL SAFETY · COINS, BREWS & LOOT',
       btn: '🦺 Begin Lab Inspection!',
