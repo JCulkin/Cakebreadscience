@@ -198,7 +198,32 @@ tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
 .pvote-row{display:flex;gap:6px;align-items:center;justify-content:space-between}
 .pbtn{font:700 12px Barlow,Arial;padding:5px 10px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;border-radius:3px}
 .pbtn.yes.on{background:#16a34a;color:#fff}.pbtn.no.on{background:#dc2626;color:#fff}
+.pbtn.tweak.on{background:#d97706;color:#fff}
 .pnote{width:100%;font:400 13px Barlow,Arial;padding:5px 8px;border:1.5px solid #cbd5e1;border-radius:4px}
+
+/* Full Interactive Recent-Updates Review Deck + Sticky Bottom Export Bar */
+.rv-banner{background:#111;color:#fff;border:3px solid #facc15;padding:14px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rv-banner b{font:900 22px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15}
+.rv-group{margin:18px 0 12px;padding:12px 14px;background:#faf8f3;border:2px solid var(--ink);border-left:8px solid var(--gc,#7c3aed)}
+.rv-group-hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.rv-group-hd h3{margin:0;font-size:23px;color:var(--ink)}
+.rv-card{background:#fff;border:2px solid var(--ink);border-top:6px solid #64748b;padding:11px 13px;display:flex;flex-direction:column;gap:7px;transition:background .12s}
+.rv-card.ok{border-top-color:#16a34a;background:#f0fdf4}
+.rv-card.tweak{border-top-color:#d97706;background:#fffbeb}
+.rv-card.cut{border-top-color:#dc2626;background:#fef2f2}
+.rv-card h4{font:900 19px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0}
+.rv-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.rv-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.rv-actions .btn{padding:4px 9px;font-size:12px}
+.rv-secnote-wrap{margin-top:10px;padding-top:8px;border-top:1.5px dashed var(--line)}
+.rv-secnote-wrap label{display:block;font:800 12px Barlow,Arial;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.rv-secnote{width:100%;min-height:48px;font:400 13.5px Barlow,Arial;padding:6px 9px;border:1.5px solid #94a3b8;border-radius:4px;resize:vertical;background:#fff}
+.rv-dock{position:fixed;left:0;right:0;bottom:0;z-index:160;background:#111;color:#fff;border-top:3px solid #facc15;padding:9px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 -4px 18px rgba(0,0,0,.35)}
+.rv-dock-stats{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;font-weight:700}
+.rv-pill{padding:2px 8px;border-radius:999px;font:800 12px ui-monospace,Consolas,monospace;background:#27272a;color:#e4e4e7}
+.rv-pill.g{background:#14532d;color:#86efac}.rv-pill.y{background:#78350f;color:#fde047}.rv-pill.r{background:#7f1d1d;color:#fca5a5}
+.pop-sandbox{margin:12px 0 16px;border:3px solid var(--ink);background:#18181b;box-shadow:5px 5px 0 #111}
+body{padding-bottom:72px}
 
 /* Lightbox for clicking sprites */
 .lb{position:fixed;inset:0;z-index:200;background:rgba(10,10,14,.92);display:none;align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:12px}
@@ -210,10 +235,11 @@ tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
 </head>
 <body>
 <header>
-  <a class="hhome" href="/" title="Cakebread Science"><img src="/img/mascot/head-pixel-hd.webp" alt=""><h1>Breadventure Land · <span>Complete Showcase</span></h1></a>
-  <a class="hsite play" href="/breadventure/adventurer-map.html?exp=1">▶ Play Chapters 3–11 Map (?exp=1)</a>
+  <a class="hhome" href="/" title="Cakebread Science"><img src="/img/mascot/head-pixel-hd.webp" alt=""><h1>Breadventure Land · <span>Complete Showcase &amp; Review</span></h1></a>
+  <a class="hsite play" href="#review-updates">✅ Review All Updates</a>
+  <a class="hsite" href="/breadventure/adventurer-map.html?exp=1">▶ Play 60×38 Map</a>
+  <a class="hsite" href="/breadventure/adventurer-map.html">🏝️ Play Live Map</a>
   <a class="hsite" href="/staging-review/#showcases">← Staging Review Hub</a>
-  <a class="hsite" href="/breadventure/">Questing menu</a>
   <a class="hsite" href="/">← Website</a>
 </header>
 <script src="/admin/admin-nav.js"></script>
@@ -222,6 +248,21 @@ tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
   <main id="main"></main>
 </div>
 <div class="lb" id="lb"><button type="button" class="lb-close" id="lbClose">✕ Close</button><img id="lbImg" alt=""><div class="lb-svg" id="lbSvg"></div><div class="lb-cap" id="lbCap"></div></div>
+<div class="rv-dock" id="rvDock">
+  <div class="rv-dock-stats">
+    <b style="font:900 17px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#facc15;letter-spacing:.5px">📋 Review Bar</b>
+    <span class="rv-pill" id="rvDockTotal">0 / 22 updates reviewed</span>
+    <span class="rv-pill g" id="rvDockOk">✓ 0 Keep</span>
+    <span class="rv-pill y" id="rvDockTw">⚠ 0 Tweak</span>
+    <span class="rv-pill r" id="rvDockCut">✗ 0 Cut</span>
+    <span class="rv-pill" id="rvDockPend">Pending: 0 marked</span>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <a class="btn alt sm" href="#review-updates">↑ Jump to Review</a>
+    <button type="button" class="btn alt sm" id="rvResetBtn">Reset All</button>
+    <button type="button" class="btn gold sm" id="rvCopyBtn">📋 Copy Full Review Feedback</button>
+  </div>
+</div>
 
 <script>window.QE_PASSIVE = true;</script>
 <script src="/js/firebase-config.js"></script>
@@ -413,10 +454,11 @@ const EXP_BIOME_META = {
   sea:         { name: 'Open Sea / Fjord Water', col: '#4f9fd1', note: 'Cross 1-hex sea gaps to offshore Treasure Coves with Space Hopper' }
 };
 
-function continentSVG(wxId, layers, showNames, showHeartBox) {
+function continentSVG(wxId, layers, showNames, showHeartBox, secondLabPreview) {
   if (typeof BL_EXP === 'undefined' || !BL_EXP.renderContinentSVG) return '';
+  const fakeSt = secondLabPreview ? { questsDone: ['act3_finale', 'crumbmaw_awakened'], cityGates: { west: true, north: true, east: true, south: true } } : undefined;
   const inner = BL_EXP.renderContinentSVG({
-    wxId, fogOn: false, layers, showNames, showHeartBox, showRoamRoutes: true, showcase: true
+    wxId, fogOn: false, layers, showNames, showHeartBox, showRoamRoutes: true, showcase: true, state: fakeSt
   });
   return `<svg id="cmapSvg" viewBox="0 0 2140 1200" width="2140" height="1200" role="img" aria-label="Chapters 3 to 11 Expanded Continent 60 by 38 map">${inner}</svg>`;
 }
@@ -494,6 +536,7 @@ function build() {
             <button type="button" data-cly="roam" class="on">👣 Roamers &amp; Routes</button>
             <button type="button" id="cmapHeartBtn" class="on">📦 1:1 Cakeland Box</button>
             <button type="button" id="cmapNamesBtn">🏷 POI Names</button>
+            <button type="button" id="cmapSecondLabBtn">🏛️ Preview "THE SECOND LAB"</button>
           </div>
         </div>
         <div class="cmap-jumps" id="cmapJumps">
@@ -516,6 +559,111 @@ function build() {
       <div class="mapbox dark" id="mapUnder"></div>
       <div class="legend">${(() => { const uTiles = new Set(BL.MAP.slice(BL.UNDER0).join('')); return Object.entries(BL.LAND).filter(([t, L]) => L.col && uTiles.has(t)).map(([, L]) => `<span><i style="background:${L.col}"></i>${esc(L.name)}${L.sealed ? ' (sealed)' : ''}</span>`).join(''); })()}<span><i style="background:#2b2733"></i>Rock</span><span><i style="background:#ea580c"></i>Lava</span><span><i style="background:#17384a"></i>Sunless Lake</span></div>
     </details>
+  `);
+
+  /* ==================== PART 1B: INTERACTIVE RECENT UPDATES & FIXES REVIEW DECK ==================== */
+  addGroup('1B. Review Recent Updates');
+  addPartBanner('green', 'Part 1B · Interactive Review of Everything Newly Built, Updated & Fixed', 'Check every new map, popup, quest, creature, wearable, mechanic & bug fix — vote ✓ Keep / ⚠ Tweak / ✗ Cut, write notes & copy one clean feedback summary from the bottom bar');
+
+  const REVIEW_GROUPS = [
+    {
+      id: 'GRP-MAPS', col: '#0284c7', title: 'A. Maps, Underworld Expansion & Visual Overhauls', sub: '5 items · check the live maps above and the 14 dungeon maps below',
+      items: [
+        { id: 'REV-MAP-UW', tag: 'Live Underworld', title: 'Expanded Underworld (Rows 17–33 · 12 Areas & 3 Sealed Zones)', desc: 'Added Geode Hollows, Root Tangle, Thermal Springs safe camp (Miner\'s Rest, Mole-Folk Stall, Bubbling Spring), Deep Road loop, mine-cart rails, amber lanterns, Crude Kraken boss + Oilskin drop, 3 landmarks, and 5 sealed blast doors.', media: `<div class="stage" style="min-height:84px">${storyPic(ic('kraken'), 'Crude Kraken', 68)}${storyPic(ic('magmaw'), 'Magmaw', 68)}${storyPic(ic('blastdoor'), 'Blast Door', 58)}${storyPic(ic('ventpipe'), 'Vent Pipe', 58)}</div>`, links: [{ href: '#mapUnder', lbl: '🗺️ View Underworld Map ↑' }] },
+        { id: 'REV-MAP-DUN', tag: 'All 14 Dungeons', title: 'Visual Room-Graph SVG Maps for All 14 Dungeons', desc: 'Replaced text floor strips with bespoke themed room-graph SVG maps for all 7 Cakeland/Underworld dungeons (including 5-floor Mine → Lift) and all 7 Mainland Dungeons v2 (showing branching Safe vs Risky choice routes).', media: (BL.dungeonSVG ? `<div style="background:#18181b;padding:4px;border:1.5px solid #111">${BL.dungeonSVG('12,4', 2, { preview: true })}</div>` : ''), links: [{ href: '#gal-dungeons', lbl: '🚪 See All 14 Dungeon Maps ↓' }] },
+        { id: 'REV-MAP-SUB', tag: '60×38 Map', title: '60 Named Mainland Sub-Places + Live Hover & Step Display', desc: 'Added 4 named locales per mainland zone (60 total, e.g. Botanical Avenue, Cascade Mist-Bank, Four-Minutes-Early Meadow) rendered as faint italic map labels and shown live on hex hover & movement.', links: [{ href: '#gal-zones', lbl: '📍 Browse All 60 Sub-Places ↓' }] },
+        { id: 'REV-MAP-2LAB', tag: 'Chapter 11 Payoff', title: 'Permanent "THE SECOND LAB" Map Rename & Bronze Plaque', desc: 'Completing the 5 Chapter 11 dilemmas permanently updates Lab City\'s map label to gold "✦ THE SECOND LAB ✦" and adds an inspectable bronze plaque displaying your 5 engraved choices.', demos: [{ id: 'second_lab_plaque', lbl: '▶ Preview Bronze Plaque' }], links: [{ href: '#maps', lbl: '🏛️ Toggle on Top Map ↑' }] },
+        { id: 'REV-MAP-SYNC', tag: 'Cross-Layer Sync', title: 'Underworld Blast Doors ↔ Mainland Tunnels & Real Ch.2 Gate Check', desc: 'Unlocking UW1/UW2/UW3 on the mainland flips the matching Underworld Blast Doors (0,19 / 14,17 / 12,25) to green unlocked tunnels with 0-move step-through! G1W/G1E now genuinely check Chapter 2 completion on live (with admin preview bypass).', media: `<div class="stage" style="min-height:76px">${storyPic(ic('blastdoor'), 'Blast Door', 58)}${storyPic(studioSrc('world', 'gate_bridge_post'), 'Broken Bridge', 62)}${storyPic(studioSrc('world', 'gate_ancient_arch'), 'Ancient Gate', 62)}</div>` }
+      ]
+    },
+    {
+      id: 'GRP-LIVE', col: '#16a34a', title: 'B. Live Chapters 1–2 & Underworld Gameplay', sub: '5 items · ready for students once Firebase rules & main merge are done',
+      items: [
+        { id: 'REV-LIVE-PERS', tag: 'Personal Phasing', title: 'Personal Chapters & Fallen Bosses (No Veteran Helper)', desc: 'Each student sees their own chapter, gates, and fallen bosses. Kill credit goes strictly to students standing on the square when the boss falls; non-finishers roll back cleanly to Chapter 1 on first live night. Veteran helper removed per your preference.', media: `<div class="stage day" style="min-height:76px">${storyPic(ic('spore_down'), 'Spore Lord calmed', 62)}${storyPic(ic('golem_down'), 'Granitus calmed', 62)}${storyPic(ic('hydra_down'), 'Hydra calmed', 62)}</div>` },
+        { id: 'REV-LIVE-ADMIN', tag: 'Teacher Tools', title: 'Admin Test Tools (🧙 Button, Wizard Look, Unlimited Moves)', desc: 'Teacher accounts get unlimited moves, toggleable Wizard Look (while keeping real equipped gear stats & weekly legends!), level override, Ch.1–3 switcher, private boss copies that never touch student bosses, and Underworld peek/fog toggle.', media: `<div class="stage day" style="min-height:84px"><img class="px" src="${PIXEL.figure({ head:'wizhat', top:'wizrobe', rhand:'wizstaff' }, PIXEL.DEFAULT)}" width="62" alt="Wizard Look"></div>` },
+        { id: 'REV-LIVE-FLEX', tag: 'Roaming NPC', title: 'Flex Lactic — Roaming Cakeland Arm-Wrestler', desc: 'Wanders Cakeland surface every 90 minutes (same square for everyone, zero DB writes). Step on his square for a once-a-day tug-of-war across all 3 sciences (with diagram Qs!), scaling to your level and awarding coins, brews & rare loot.', media: `<div class="stage day" style="min-height:76px">${storyPic(ic('flexer'), 'Flex Lactic', 64)}${storyPic(ic('flexer_tired'), 'Flex Lactic tired', 64)}</div>`, demos: [{ id: 'flex', lbl: '▶ Preview Flex Popup' }] },
+        { id: 'REV-LIVE-CONDUIT', tag: 'Ch.2 → Ch.3 Lead', title: 'Tracked Brass Conduit & Goggle Quest + Reactive Gates + Dungeon Skulls', desc: 'Finding Cake\'s missing goggle & brass conduit at Vent Pipe (13,23) is now tracked in the Ch.2/Ch.3 questbar, triggers reactive Broken Bridge (Vance spots it!) & Ancient Gate resonance popups, and every dungeon shows a skull-and-crossbones badge.', media: `<div class="stage" style="min-height:76px">${storyPic(ic('ventpipe'), 'Vent Pipe', 58)}${storyPic(ic('dskull'), 'Dungeon Skull', 44)}${storyPic(ic('bridge'), 'Broken Bridge', 58)}</div>`, demos: [{ id: 'seal', lbl: '▶ Preview Vent Pipe Clue' }, { id: 'vance', lbl: '▶ Preview Bridge Cameo' }] },
+        { id: 'REV-LIVE-EMP', tag: 'Popups & Journal', title: 'Auto-Popping Boss Empathy Resolutions, Morning Dispatch & Field Journal', desc: 'Closing the Morning Dispatch after calming a boss automatically opens its illustrated Boss Empathy Resolution popup. Plus a full Field Journal button (📖) to replay chapter intros, landmark clues, and calmed boss truths.', demos: [{ id: 'empathy', lbl: '▶ Preview Empathy Popup' }, { id: 'ch3', lbl: '▶ Preview Ch.3 Popup' }] }
+      ]
+    },
+    {
+      id: 'GRP-STORY', col: '#7c3aed', title: 'C. Illustrated Popups, Narrative Canon & Story Arcs', sub: '5 items · click the yellow buttons to launch the real popups right here!',
+      items: [
+        { id: 'REV-STORY-VANCE', tag: 'Rival Arc', title: 'Prefect Vance Mid-Mainland Ambush & Redemption (35,15)', desc: 'On the Clockfields crossroads, a hybrid off-syllabus Thermal-Osmotic Chimera jams Vance\'s Red-Ink Stylus! Save them with 2 first-principles Bio+Phys questions to turn Vance into a reluctant ally (+65c, +30 Rep) and earn their Stamped Pass for Lab City\'s North Gate.', media: `<div class="stage" style="min-height:76px">${storyPic(studioSrc('npc', 'lord_rote'), 'Prefect Vance', 62)}${storyPic(studioSrc('boss', 'denatured_protein'), 'Chimera', 62)}</div>`, demos: [{ id: 'vance_ambush', lbl: '▶ Launch Live Ambush' }] },
+        { id: 'REV-STORY-GATES', tag: 'Saffron-Style Hub', title: 'Lab City\'s 4 Playable Bureaucratic Gates (Cloud-Synced)', desc: 'West (22,18 invasive-weed Bio check), North (27,12 Form 42-B / Vance Pass bypass), East (35,17 3 cm too narrow for guard\'s clipboard Phys check), South (33,19 pH 6 vs pH 7 Chem check). Stepping on a closed gate triggers its check for 0 moves; map badges flip ! → ✓.', media: `<div class="stage" style="min-height:74px">${storyPic(studioSrc('world', 'gate_bramble'), 'West Gate', 54)}${storyPic(studioSrc('world', 'gate_turnstile'), 'North Gate', 54)}${storyPic(studioSrc('world', 'gate_switchback'), 'East Gate', 54)}${storyPic(studioSrc('world', 'gate_mist'), 'South Gate', 54)}</div>`, demos: [{ id: 'city_gate_west', lbl: '▶ Test West Gate' }, { id: 'city_gate_east', lbl: '▶ Test East (3 cm) Gate' }] },
+        { id: 'REV-STORY-CAKE', tag: 'Emotional Beat', title: 'Professor Cake\'s Lab City Square Confrontation (28,17 & Hub)', desc: 'Hold up Cake\'s sulphur-stained left goggle beside Lab City Fountain — he drops the act like an exhausted teacher who didn\'t want to burden his students, shifting you to equal partners (+40c & +20 Rep).', media: `<div class="stage day" style="min-height:76px">${storyPic(ic('prof'), 'Professor Cake', 64)}</div>`, demos: [{ id: 'cake', lbl: '▶ Launch Confrontation' }] },
+        { id: 'REV-STORY-EQ', tag: 'Equilibrium Valley', title: 'Control Variables Sanctuary, Unbroken Beaker Venn SVG & Unified Textbook', desc: 'Equilibrium Valley (22,12) now opens Brother Constant\'s sanctuary with a bespoke 4-Guild Venn-diagram Unbroken Beaker SVG, interactive Control Variables dialogue, inspectable Unified Textbook (missing final chapter), and daily +2 Bonus Moves.', demos: [{ id: 'eq_sanctuary', lbl: '▶ Launch Live Sanctuary' }] },
+        { id: 'REV-STORY-NOTES', tag: '14 Comic Popups', title: 'In-Game Sticky Note + 3-Panel Flashback Comic Popups', desc: 'Discovering any of the 14 Sticky Notes (by entering a biome, picking a dungeon choice, or buying a Book-Drop Footnote) immediately pops up the pinned yellow note + its full 3-panel flashback comic — plus a "📖 Comic" pop-out button in the Archive.', demos: [{ id: 'note7', lbl: '▶ Launch Note #7 Comic' }], links: [{ href: '#note-comics', lbl: '🎞️ View All 14 Comics ↓' }] }
+      ]
+    },
+    {
+      id: 'GRP-EXP', col: '#d97706', title: 'D. Mainland Quests, Creatures, 17 Wearables & Finale', sub: '4 items · all 69 continent POIs & 17 wearables wired end-to-end',
+      items: [
+        { id: 'REV-EXP-GEAR', tag: '17 Live Items', title: 'All 17 Approved Expansion Wearables in Wardrobe + Pixel Art + Drops', desc: 'Every approved expansion item (CRISPR Gene-Scissors, Chloroplast Solar Cloak, Universal Indicator Poncho, Brick of Unreasonable Density, Flame-Test Goggles, etc.) is now live in adventurer-items.js with bespoke pixel art and 1-to-1 drops on all 10 Zone Bosses + 7 Dungeons v2 (excluded from Ch.1–2 Cakeland loot).', media: `<div class="stage day" style="min-height:76px"><img class="px" src="${PIXEL.item('crispr')}" width="46" alt=""><img class="px" src="${PIXEL.item('uiponcho')}" width="46" alt=""><img class="px" src="${PIXEL.item('densitybrick')}" width="46" alt=""><img class="px" src="${PIXEL.item('flamegoggles')}" width="46" alt=""></div>`, links: [{ href: '#gal-items', lbl: '👕 View All 17 in Gallery ↓' }] },
+        { id: 'REV-EXP-GOG', tag: 'Round 9 Quest', title: 'Quest [SQ-N16]: The Goggles Union Walkout (24,20 & Hub)', desc: '40 pairs of Lab City safety goggles form a picket line chanting "EYES NOT FOREHEADS!" Negotiate with 1 Chem safety + 1 Phys Hooke\'s Law question to win +55c, +25 Chem Rep & Flame-Test Goggles.', media: `<div class="stage" style="min-height:76px">${storyPic(studioSrc('boss', 'new_gogglesmob'), 'Goggles Union', 68)}</div>`, demos: [{ id: 'goggles_walkout', lbl: '▶ Launch Live Quest' }] },
+        { id: 'REV-EXP-MOBS', tag: '69 Total POIs', title: '12 Newly Playable Wild Creatures + 5 Interactive Guildhalls & Hark', desc: 'All 12 art-only creatures (Lily Pad Thing, Denatured Protein, Amoeba, Raisin, Catalyst Gremlin, Chameleon, Bunsen, Sloth, Shadow, Aether Ghost, Echo Bat, Sir Friction) are now clickable encounters on the 60×38 map, and Compost/Syllabus/Newtonians Halls, Cakelab & Hark (daily Waves challenge!) all have rich dialogues.', media: `<div class="stage" style="min-height:74px">${storyPic(studioSrc('boss', 'lilypad_thing'), 'Lily Pad', 54)}${storyPic(studioSrc('boss', 'new_chameleon'), 'Chameleon', 54)}${storyPic(studioSrc('boss', 'new_echobat'), 'Echo Bat', 54)}${storyPic(studioSrc('npc', 'hark_toad'), 'Hark', 54)}</div>`, demos: [{ id: 'hark_echo', lbl: '▶ Launch Hark Challenge' }], links: [{ href: '#gal-monsters', lbl: '👾 View All Creatures ↓' }] },
+        { id: 'REV-EXP-FINALE', tag: 'World Boss Event', title: 'Crumbmaw Awakened — 3-Phase Pre-Spec Trio Convergence Finale', desc: 'Playable Chapter 11 climax: Phase 1 Magmaw (2 Phys Qs) → Phase 2 Sporomaw (2 Bio Qs) → Phase 3 Crumbmaw (2 Chem Qs) re-linking the homeostatic loop rather than slaying Crumbmaw (+250c, +50 Rep all 4 Guilds, Founder of The Second Lab!).', media: `<div class="stage" style="min-height:76px">${storyPic(ic('magmaw'), 'Magmaw', 58)}${storyPic(studioSrc('boss', 'crumbmaw_combined'), 'Crumbmaw', 66)}${storyPic(studioSrc('boss', 'boss_mito'), 'Sporomaw', 58)}</div>`, demos: [{ id: 'crumbmaw_finale', lbl: '▶ Launch Live 3-Phase Finale' }] }
+      ]
+    },
+    {
+      id: 'GRP-FIX', col: '#dc2626', title: 'E. Bug Fixes, Course Filtering & Pre-Main Release Safety', sub: '3 items · verified across 13 automated suites & clean worktree audit',
+      items: [
+        { id: 'REV-FIX-CORE', tag: 'Gameplay Fixes', title: 'Live Map & UI Bug Sweep (Break Camp, Fog Sight, Rally, Keyboard)', desc: 'Fixed Break Camp 0-move trap (restores bonus moves properly), Wizard Look gear stats & weekly legends, dynamic fog sight when swapping Crow/Lantern, Underworld rally filtering, Escape/keyboard modal layering, vertical map scroll & centering.' },
+        { id: 'REV-FIX-SYNC', tag: 'Sync & Diagrams', title: 'Cloud Sync, Diagrams (DQ.fig), SA/DA Filtering & Continent Popups', desc: 'Fixed Home & Wardrobe cloud sync + live Wardrobe stat deltas, Mission death-puff & /10 display, wired DQ.fig diagram rendering + CBSCourse Single/Double Award filtering across ALL Chapters 3–11 questions, and replaced plain bottom-bar text on the 60×38 map with illustrated popups.' },
+        { id: 'REV-FIX-FB', tag: 'Release Checklist', title: 'Firebase Rules & Staging-Only Guards (firebase/RELEASE_TO_MAIN_NOTES.md)', desc: 'Hardened RTDB beat/chapter/admin rules and Firestore coin/XP/nickname rules ready to publish right after merging staging → main. Staging never runs live midnight resolution; CONTINENT_LIVE stays false on live so students only see Chapters 1–2 until you flip it.' }
+      ]
+    }
+  ];
+
+  sec('review-updates', 'Review All Recent Updates & Fixes', '22 items across 5 groups — test live popups, mark ✓ Keep / ⚠ Tweak / ✗ Cut & copy your full feedback', `
+    <div class="rv-banner">
+      <div>
+        <b>Interactive Teacher Review Deck · Everything Recently Built, Updated &amp; Fixed</b>
+        <div class="small" style="color:#d4d4d8;margin-top:3px">Click any <b>▶ Preview / Launch</b> button to try the real popup or encounter live on this page, mark <b>✓ Keep</b>, <b>⚠ Tweak</b>, or <b>✗ Cut</b>, type notes in any box, then click <b>📋 Copy Full Review Feedback</b> on the sticky bottom bar.</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn gold sm" id="rvApproveAllBtn">✓ Mark Unmarked as Keep</button>
+        <a class="btn alt sm" href="#popup-sketches">💬 All 14 Live Popup Demos ↓</a>
+      </div>
+    </div>
+    <div id="rvRoot">
+      ${REVIEW_GROUPS.map(g => `
+        <div class="rv-group" style="--gc:${g.col}" data-rvgrp="${esc(g.id)}" data-rvgtitle="${esc(g.title)}">
+          <div class="rv-group-hd">
+            <h3>${esc(g.title)}</h3>
+            <span class="small muted">${esc(g.sub)}</span>
+          </div>
+          <div class="grid" style="--w:330px">
+            ${g.items.map(it => `
+              <div class="rv-card" data-rvid="${esc(it.id)}" data-rvtitle="${esc(it.title)}">
+                <div class="rv-meta"><span class="tag" style="color:${g.col}">${esc(it.tag)}</span><span class="small muted">${esc(it.id)}</span></div>
+                ${it.media || ''}
+                <h4>${esc(it.title)}</h4>
+                <p class="small">${esc(it.desc)}</p>
+                ${(it.demos || it.links) ? `<div class="rv-actions">
+                  ${(it.demos || []).map(d => `<button type="button" class="btn gold" data-pop-demo="${esc(d.id)}">${esc(d.lbl)}</button>`).join('')}
+                  ${(it.links || []).map(l => `<a class="btn alt" href="${esc(l.href)}">${esc(l.lbl)}</a>`).join('')}
+                </div>` : ''}
+                <div class="pvote">
+                  <div class="pvote-row">
+                    <div style="display:flex;gap:5px;flex-wrap:wrap">
+                      <button type="button" class="pbtn yes" data-rv="ok">✓ Keep</button>
+                      <button type="button" class="pbtn tweak" data-rv="tweak">⚠ Tweak</button>
+                      <button type="button" class="pbtn no" data-rv="cut">✗ Cut</button>
+                    </div>
+                  </div>
+                  <input type="text" class="pnote rv-note" placeholder="Optional note or tweak request for this item…">
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="rv-secnote-wrap">
+            <label for="sn-${esc(g.id)}">Section Notes · ${esc(g.title)}</label>
+            <textarea id="sn-${esc(g.id)}" class="rv-secnote" data-secnote="${esc(g.id)}" placeholder="Any general notes, ideas, or changes for ${esc(g.title)}…"></textarea>
+          </div>
+        </div>
+      `).join('')}
+    </div>
   `);
 
   /* ==================== PART 2: THE COMPLETE LINKED PLOT & LORE BIBLE ==================== */
@@ -616,10 +764,11 @@ function build() {
     </div>
   `);
 
-  /* NEW: Interactive Popup & Dialogue UI Sketchbook */
+  /* Interactive Popup & Encounter Preview Deck (14 Live Clickable Demos!) */
   const vanceImg = studioSrc('npc', 'lord_rote') || ic('gate');
-  sec('popup-sketches', 'Popup & Dialogue UI Sketches', 'Beautiful illustrated popups replacing plain side/bottom text — click any card to preview the live popup!', `
-    <p class="lede">Instead of burying story beats, NPC dialogues, and clues inside tiny side drawers or bottom text bars, every chapter milestone, NPC encounter, landmark discovery, Misconception resolution, and Sticky Note gets a crisp illustrated storybook popup. <b>Click any yellow button below to launch the real live popup on screen!</b></p>
+  sec('popup-sketches', 'Live Popup & Encounter Preview Deck', '14 clickable in-game popups & playable encounters — test every single modal right here!', `
+    <p class="lede">Every chapter milestone, NPC encounter, Lab City gate, Equilibrium sanctuary, Sticky Note comic, side quest, and Chapter 11 finale uses illustrated popups &amp; interactive panels instead of plain bottom text. <b>Click any yellow button below to launch the real live popup or interactive sandbox right on this page!</b></p>
+    <div id="popSandbox" class="pop-sandbox" hidden></div>
     <div class="pop-grid">
       <div class="pop-sketch">
         <div class="pop-sketch-hd"><b>1. Chapter Transition Popup</b><span>LIVE IN CH. 2 → 3</span></div>
@@ -714,6 +863,98 @@ function build() {
           <div class="mk-go" style="background:#16a34a">💪 Arm Wrestle Now!</div>
         </div>
         <button type="button" class="pop-btn" data-pop-demo="flex">▶ Preview Live Roamer Popup</button>
+      </div>
+
+      <div class="pop-sketch">
+        <div class="pop-sketch-hd"><b>8. Prefect Vance Ambush &amp; Redemption</b><span>CLOCKFIELDS (35,15)</span></div>
+        <div class="pop-mock">
+          <div class="mk-ch">Mid-Mainland Story Event · Clockfields</div>
+          <div class="mk-t">Red-Ink Stylus Jammed!</div>
+          <div class="mk-dlg">
+            <div class="mk-port"><img src="${vanceImg}" alt="Prefect Vance"></div>
+            <div><div class="mk-spk" style="color:#dc2626">Prefect Vance · Jammed Stylus</div><i>“It's Bio AND Physics at once — it's NOT on a single mark scheme! My Stylus is jammed!”</i></div>
+          </div>
+          <div class="mk-pill">⚡ 2-Q HYBRID CHIMERA → STAMPS NORTH GATE PASS!</div>
+          <div class="mk-go">Help Vance (2 Qs) →</div>
+        </div>
+        <button type="button" class="pop-btn" data-pop-demo="vance_ambush">▶ Launch Live Vance Ambush</button>
+      </div>
+
+      <div class="pop-sketch">
+        <div class="pop-sketch-hd"><b>9. Lab City's 4 Bureaucratic Gates</b><span>WEST · NORTH · EAST · SOUTH</span></div>
+        <div class="pop-mock">
+          <div class="mk-ch">Saffron-Style Directional Checkpoints</div>
+          <div class="mk-t">4 Absurd Guild Gates</div>
+          <div class="mk-stage">${storyPic(studioSrc('world', 'gate_bramble'), 'West', 52)}${storyPic(studioSrc('world', 'gate_turnstile'), 'North', 52)}${storyPic(studioSrc('world', 'gate_switchback'), 'East', 52)}${storyPic(studioSrc('world', 'gate_mist'), 'South', 52)}</div>
+          <div class="mk-pill">📏 EAST GATE IS 3 CM TOO NARROW FOR CLIPBOARD</div>
+          <div>0 moves wasted on closed gates; pass a quick Bio/Chem/Phys check (or show Vance's Pass at North Gate) to flip map badges ! → ✓.</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <button type="button" class="pop-btn" data-pop-demo="city_gate_west">▶ West Gate (Bio)</button>
+          <button type="button" class="pop-btn" data-pop-demo="city_gate_east">▶ East Gate (3 cm)</button>
+        </div>
+      </div>
+
+      <div class="pop-sketch">
+        <div class="pop-sketch-hd"><b>10. Equilibrium Valley Sanctuary</b><span>UNBROKEN BEAKER</span></div>
+        <div class="pop-mock">
+          <div class="mk-ch">Order of Control Variables · (22,12)</div>
+          <div class="mk-t">Unbroken Beaker &amp; Unified Textbook</div>
+          <div class="mk-stage empathy">${storyPic(studioSrc('npc', 'bio_moss'), 'Brother Constant', 58)}${storyPic(miniSrc('sc_fountain'), 'Spring', 56)}</div>
+          <div class="mk-pill" style="background:#dcfce7;color:#14532d">✨ 4-GUILD VENN SVG + DAILY +2 BONUS MOVES</div>
+          <div>Includes bespoke inline Venn-diagram monument SVG uniting all 4 Guild crests &amp; inspectable Unified Textbook (missing final chapter).</div>
+        </div>
+        <button type="button" class="pop-btn" data-pop-demo="eq_sanctuary">▶ Launch Live Equilibrium Sanctuary</button>
+      </div>
+
+      <div class="pop-sketch">
+        <div class="pop-sketch-hd"><b>11. Quest [SQ-N16]: Goggles Walkout</b><span>LAB CITY (24,20)</span></div>
+        <div class="pop-mock">
+          <div class="mk-ch">Round 9 Approved Wild Side Quest</div>
+          <div class="mk-t">The Goggles Union Walkout</div>
+          <div class="mk-dlg">
+            <div class="mk-port"><img src="${studioSrc('boss', 'new_gogglesmob')}" alt="Goggles Union"></div>
+            <div><div class="mk-spk" style="color:#b45309">Shop Steward Bifocal · Local 404</div><i>“EYES NOT FOREHEADS! Stop stretching our straps past their elastic limit!”</i></div>
+          </div>
+          <div class="mk-pill">🥽 2-Q NEGOTIATION → +55c &amp; FLAME-TEST GOGGLES</div>
+        </div>
+        <button type="button" class="pop-btn" data-pop-demo="goggles_walkout">▶ Launch Live Goggles Walkout</button>
+      </div>
+
+      <div class="pop-sketch">
+        <div class="pop-sketch-hd"><b>12. Hark the Unheard Acoustic Challenge</b><span>ECHO CANYONS (52,31)</span></div>
+        <div class="pop-mock">
+          <div class="mk-ch">Whispering Amphitheatre · Daily Physics</div>
+          <div class="mk-t">Hark the Unheard</div>
+          <div class="mk-dlg">
+            <div class="mk-port"><img src="${studioSrc('npc', 'hark_toad')}" alt="Hark"></div>
+            <div><div class="mk-spk" style="color:#d97706">Hark · Sandstone Acoustic Toad</div><i>“340 m/s through dry canyon air — remember to halve 2d for the return echo!”</i></div>
+          </div>
+          <div class="mk-pill">🔊 DAILY ACOUSTIC CHALLENGE · +35c &amp; +15 PHYS REP</div>
+        </div>
+        <button type="button" class="pop-btn" data-pop-demo="hark_echo">▶ Launch Live Hark Challenge</button>
+      </div>
+
+      <div class="pop-sketch">
+        <div class="pop-sketch-hd"><b>13. Permanent "THE SECOND LAB" Plaque</b><span>CHAPTER 11 PAYOFF</span></div>
+        <div class="pop-mock">
+          <div class="mk-ch">Central Square Commemorative Plaque</div>
+          <div class="mk-t">✦ THE SECOND LAB ✦</div>
+          <div style="background:#fef3c7;border:2px solid #92400e;padding:7px 9px;color:#451a03;font-size:12px;text-align:center"><b>Lab City permanently renames on the 60×38 map</b> and engraves all 5 of your Chapter 11 dilemma choices in bronze!</div>
+          <div class="mk-pill">🏛️ DYNAMIC GOLD MAP LABEL + HUB PLAQUE</div>
+        </div>
+        <button type="button" class="pop-btn" data-pop-demo="second_lab_plaque">▶ Preview Bronze Plaque Popup</button>
+      </div>
+
+      <div class="pop-sketch">
+        <div class="pop-sketch-hd"><b>14. Crumbmaw Awakened 3-Phase Finale</b><span>WORLD BOSS CONVERGENCE</span></div>
+        <div class="pop-mock">
+          <div class="mk-ch">Chapter 11 Climax · Pre-Spec Trio Loop</div>
+          <div class="mk-t">Re-Link Magmaw, Sporomaw &amp; Crumbmaw</div>
+          <div class="mk-stage under">${storyPic(ic('magmaw'), 'Magmaw', 54)}${storyPic(studioSrc('boss', 'crumbmaw_combined'), 'Crumbmaw', 62)}${storyPic(studioSrc('boss', 'boss_mito'), 'Sporomaw', 54)}</div>
+          <div class="mk-pill">🌟 6 Qs (PHYS → BIO → CHEM) · +250c &amp; +50 ALL REPS</div>
+        </div>
+        <button type="button" class="pop-btn" data-pop-demo="crumbmaw_finale">▶ Launch Live 3-Phase Finale Sandbox</button>
       </div>
     </div>
   `);
@@ -831,39 +1072,30 @@ function build() {
   `);
 
   /* 3.3 Solo Monsters, Den Mobs & Approved Expansion Creatures */
-  const DEN_STUDIO = { bee:'den_bee', celery:'den_celery', plasmid:'den_plasmid', fern:'den_fern', lithium:'den_lithium', penny:'den_penny', badger:'den_badger', protractor:'den_protractor', margin:'den_margin' };
+  const DEN_STUDIO = {
+    bee:'den_bee', celery:'den_celery', plasmid:'den_plasmid', fern:'den_fern', lithium:'den_lithium', penny:'den_penny', badger:'den_badger', protractor:'den_protractor', margin:'den_margin',
+    lilypad:'lilypad_thing', denatured:'denatured_protein', amoeba:'new_amoeba', raisin:'mob_raisin', catalyst:'new_catalyst', chameleon:'new_chameleon', bunsen:'mob_bunsen', sloth:'mob_sloth', shadow:'stray_shadow', aether:'aether_ghost', echobat:'new_echobat', friction:'new_friction'
+  };
   const EXP_MOBS = [
-    { studio:'lilypad_thing', sci:'b', name:'Thing Under the Lily Pad', zone:'Fungal Marsh', desc:'Two glowing eyes and a crown of duckweed; steals loose coins and pond nets.' },
-    { studio:'denatured_protein', sci:'b', name:'The Denatured Protein', zone:'Biology Zones', desc:'Tangled amino-acid monster born when heat or extreme pH changes an enzyme\'s active site.' },
-    { studio:'new_amoeba', sci:'b', name:'The Over-Qualified Amoeba', zone:'Biology Zones (B2a)', desc:'One single cell wearing a tiny graduation cap, insisting on doing every life process itself.' },
-    { studio:'mob_raisin', sci:'b', name:'The Plasmolysed Raisin', zone:'Osmosis Fjord (B2d)', desc:'Formerly proud grape now shrivelled with existential dread; tries to steal your drinking water.' },
-    { studio:'new_catalyst', sci:'c', name:'Catalyst Gremlin', zone:'Chemistry Zones', desc:'Speeds up every monster on the tile by lowering activation energy — take it out first!' },
-    { studio:'new_chameleon', sci:'c', name:'The Chromatography Chameleon', zone:'Shallows (C1b)', desc:'Splits into 4 coloured ink bands when hit — track the highest Rf band to hit the real body!' },
-    { studio:'mob_bunsen', sci:'c', name:'The Unattended Bunsen', zone:'Buried First Lab', desc:'Left on the yellow safety flame for a millennium; deeply lonely and delighted to see visitors.' },
-    { studio:'mob_sloth', sci:'c', name:'The Fractional Sloth', zone:'Oil-Fields (C4b)', desc:'Viscous, sleepy long-chain hydrocarbon creature that only speeds up when cracked into alkenes.' },
-    { studio:'stray_shadow', sci:'p', name:'The Stray Shadow', zone:'Optics / Prism Peaks', desc:'Detached umbra that only takes damage when you angle a mirror or torch correctly.' },
-    { studio:'aether_ghost', sci:'p', name:'Ghost of the Aether', zone:'Physics Ruins', desc:'Disproved 19th-century physics concept who refuses to accept he doesn\'t exist.' },
-    { studio:'new_echobat', sci:'p', name:'The Echo-Chamber Bat', zone:'Echo Canyons (P3d)', desc:'Fires bouncing sound waves off cliff walls; vulnerable whenever you damp the echo.' },
-    { studio:'new_friction', sci:'p', name:'Sir Friction the Carpet-Dragger', zone:'Magnetic Badlands (P1b)', desc:'Shuffles aggressively, wasting half his own attack energy as useless thermal heat.' },
     { studio:'new_longworm', sci:'p', name:'The Longitudinal Worm', zone:'Echo Canyons (P3b)', desc:'Bunches into compressions and stretches into rarefactions — deeply offended if asked to wiggle sideways.' },
     { studio:'new_thermo', sci:'c', name:'The Passive-Aggressive Thermometer', zone:'Oil-Fields / Crags', desc:'Mutters "well, it feels like 19 °C to ME" every time you try to read the scale.' },
-    { studio:'mob_invigilator', sci:'p', name:'The Silent Invigilator', zone:'The Syllabus', desc:'Creaks one single wooden floorboard behind you whenever you hesitate on an answer.' },
-    { studio:'mob_highlighted', sci:'p', name:'The Rogue Highlighted Paragraph', zone:'The Syllabus', desc:'A neon-yellow floating block of text where EVERY word has been highlighted, making it unreadable.' },
+    { studio:'mob_invigilator', sci:'p', name:'The Silent Invigilator', zone:'The Syllabus (Resit Shed)', desc:'Creaks one single wooden floorboard behind you whenever you hesitate on an answer.' },
+    { studio:'mob_highlighted', sci:'p', name:'The Rogue Highlighted Paragraph', zone:'The Syllabus (Resit Shed)', desc:'A neon-yellow floating block of text where EVERY word has been highlighted, making it unreadable.' },
     { studio:'mob_labreport', sci:'b', name:'The Half-Finished Lab Report', zone:'Buried First Lab', desc:'Shambling 1,000-year-old damp paper stack begging you to "just write human error and let me rest."' }
   ];
-  sec('gal-monsters', 'Solo Monsters & Expansion Creatures', `${dens.length} Chapters 1–2 dens + ${hasExp ? Object.keys(BL_END.DEN_INFO).length : 0} Mainland Solo Dens + ${EXP_MOBS.length} Approved Expansion Creatures`, `
+  sec('gal-monsters', 'Solo Monsters & Expansion Creatures', `${dens.length} Chapters 1–2 dens + ${hasExp ? Object.keys(BL_END.DEN_INFO).length : 0} Playable Mainland Dens & Wild Creatures + ${EXP_MOBS.length} Dungeon Creatures`, `
     ${hasExp ? `
-      <h3>Mainland Solo Den Mobs (Chapters 3–11 · 9 Approved · 2 HP · +25c &amp; +15 Rep daily)</h3>
+      <h3>Playable Mainland Solo Dens (9) &amp; Approved Wild Creatures (12) — All 21 Live on 60×38 Map!</h3>
       <div class="grid" style="--w:280px">${Object.entries(BL_END.DEN_INFO).map(([id, d]) => {
         const poi = BL_EXP.POIS.find(p => p.den === id), src = studioSrc('boss', DEN_STUDIO[id]);
         return `<div class="card">
           ${src ? `<div class="stage"><img class="px" src="${src}" width="84" height="84" alt="${esc(d.name)}" data-zoom="${esc(d.name)}"></div>` : ''}
           <div style="display:flex;justify-content:space-between;align-items:center"><b>${esc(d.name)}</b>${poi ? `<code>${poi.c},${poi.r}</code>` : ''}</div>
-          <div style="margin:4px 0"><span class="tag" style="color:${SCOL[d.sci]}">${SNAME[d.sci]}</span><span class="tag">${d.repGuild === 'rote' ? 'Crammer Rep' : SNAME[d.sci] + ' Rep'}</span></div>
+          <div style="margin:4px 0"><span class="tag" style="color:${SCOL[d.sci]}">${SNAME[d.sci]}</span><span class="tag">${d.wild ? 'Wild Creature (NEW!)' : 'Round 9 Solo Den'}</span><span class="tag">${d.repGuild === 'rote' ? 'Crammer Rep' : SNAME[d.sci] + ' Rep'}</span></div>
           <p class="small">${esc(d.mech)}</p>
         </div>`;
       }).join('')}</div>
-      <h3>Approved Expansion Regular &amp; Dungeon Creatures (${EXP_MOBS.length})</h3>
+      <h3>Dungeon &amp; Narrative Flavour Creatures (${EXP_MOBS.length})</h3>
       <div class="grid" style="--w:260px">${EXP_MOBS.map(m => {
         const src = studioSrc('boss', m.studio);
         return `<div class="card">
@@ -1154,7 +1386,6 @@ function build() {
     { id:'PEND-Q1', cat:'Fence-Sitter Side Quest', title:'Captains Till & Bell\'s Mall Permit (Lab City Intro Quest)', desc:'Proctor Margin tapes Form 9-B over the Mall; collect 4 quick counter-signatures from all 4 Chapter Houses to reopen it & introduce every faction equally.' },
     { id:'PEND-Q2', cat:'Fence-Sitter Side Quest', title:'The Missing 42nd Millilitre (Parallax & Meniscus Quest)', desc:'Settle three apprentices arguing over 41 mL / 43 mL / 42 mL on a giant measuring cylinder using a Mall step-stool and 3 meniscus questions.' },
     { id:'PEND-Q3', cat:'Fence-Sitter Side Quest', title:'Three Drops of Benedict\'s & Pollinator Union Dispute', desc:'Two small Bio side quests: testing 3 samples for Dr. Moss before lunch bell, and resolving the Old Mini Greenhouse bees\' legible-font nectar strike.' },
-    { id:'PEND-GEAR', cat:'Implementation Next Step', title:'Wire the 17 Approved Expansion Gear Items into Live Wardrobe', desc:'The 17 approved Chapters 3–11 wearable gear designs shown in Part 3 are art-complete — approve adding them into adventurer-items.js as mainland boss/dungeon drops.' },
     { id:'PEND-RELEASE', cat:'Release Gate (Staging → Main)', title:'Final Go-Live Switch (Firebase Notes + Main Merge)', desc:'Currently kept strictly on staging (?exp=1). When ready for students, follow firebase/RELEASE_TO_MAIN_NOTES.md before merging staging → main.' }
   ];
 
@@ -1204,7 +1435,7 @@ function render() {
   /* Chapters 3–11 60x38 Continent Map (Studio Pixel Art, Fog-Free) */
   if (typeof BL_EXP !== 'undefined' && $('cmapVp')) {
     const vp = $('cmapVp'), info = $('cmapInfo');
-    const cState = { wx: 'rain', zoom: 'fit', names: false, heart: true, layers: { place: true, boss: true, gate: true, uw: false, event: true, roam: true } };
+    const cState = { wx: 'rain', zoom: 'fit', names: false, heart: true, secondLab: false, layers: { place: true, boss: true, gate: true, uw: false, event: true, roam: true } };
     const VB_W = 2140, VB_H = 1200, HR = 20, HW3 = Math.sqrt(3) * HR;
     const hPos = (c, r) => [HW3 * (c + 0.5 * (r & 1)) + 34, HR * 1.5 * r + 32];
     let cDown = false, cDrag = false, csx = 0, csy = 0, csl = 0, cst = 0;
@@ -1225,7 +1456,7 @@ function render() {
     }
 
     function drawCMap() {
-      vp.innerHTML = continentSVG(cState.wx, cState.layers, cState.names, cState.heart);
+      vp.innerHTML = continentSVG(cState.wx, cState.layers, cState.names, cState.heart, cState.secondLab);
       applyCZoom(cState.zoom);
       const svg = $('cmapSvg'); if (!svg) return;
       svg.querySelectorAll('[data-hex]').forEach(el => el.onclick = () => {
@@ -1242,7 +1473,8 @@ function render() {
             : ['sea', 'lake', 'river'].includes(b)
               ? '<span class="tag" style="color:#0284c7">💧 WATER (Bridge / Space Hopper)</span>'
               : '<span class="tag" style="color:#15803d">✓ Walkable</span>';
-        info.innerHTML = `<b>Hex (${c},${r})</b> ${walkTag} · Biome: <b>${esc(liveName || m.name)}</b> — ${esc(m.note)}${g ? ` · <span class="tag" style="color:#dc2626">Gated by ${esc(g.id)} (${esc(g.name)})</span>` : ''}`;
+        const subP = BL_EXP.subPlaceAt ? BL_EXP.subPlaceAt(c, r) : '';
+        info.innerHTML = `<b>Hex (${c},${r})</b> ${walkTag}${subP ? ` · 📍 <b>${esc(subP)}</b>` : ''} · Biome: <b>${esc(liveName || m.name)}</b> — ${esc(m.note)}${g ? ` · <span class="tag" style="color:#dc2626">Gated by ${esc(g.id)} (${esc(g.name)})</span>` : ''}`;
       });
       svg.querySelectorAll('[data-livek]').forEach(el => el.onclick = () => {
         if (cDrag) return;
@@ -1301,6 +1533,8 @@ function render() {
       if (nb) { cState.names = !cState.names; nb.classList.toggle('on', cState.names); drawCMap(); return; }
       const hb = e.target.closest('#cmapHeartBtn');
       if (hb) { cState.heart = !cState.heart; hb.classList.toggle('on', cState.heart); drawCMap(); return; }
+      const slb = e.target.closest('#cmapSecondLabBtn');
+      if (slb) { cState.secondLab = !cState.secondLab; slb.classList.toggle('on', cState.secondLab); drawCMap(); info.innerHTML = cState.secondLab ? '<b>🏛️ Previewing Post-Chapter 11 Continent:</b> Lab City\'s central label updates permanently to gold <b>✦ THE SECOND LAB ✦</b> and all 4 Lab City gates show open ✓!' : '<b>Returned to default Chapter 3 continent view</b> (Lab City).'; return; }
       const b = e.target.closest('[data-cly]'); if (!b) return;
       cState.layers[b.dataset.cly] = !cState.layers[b.dataset.cly];
       b.classList.toggle('on', cState.layers[b.dataset.cly]);
@@ -1371,7 +1605,7 @@ function render() {
       <div class="pt-kpi g"><div class="lbl">Story Clear Time (Chapters 1 → 11)</div><div class="big">${m.time}</div><div class="sub">${m.subTime}</div></div>
       <div class="pt-kpi y"><div class="lbl">Adventurer Level at Finale</div><div class="big">${m.lv}</div><div class="sub">${m.subLv}</div></div>
       <div class="pt-kpi"><div class="lbl">IGCSE Questions Answered</div><div class="big">${m.qs}</div><div class="sub">${m.subQs}</div></div>
-      <div class="pt-kpi r"><div class="lbl">Chapters 3–11 Continent Scale</div><div class="big">${hasExp ? BL_EXP.POIS.length : 50} POIs · 19 Fights</div><div class="sub">10 Bosses · 9 Solo Dens · 7 Dungeons · 5 Shops · 13 Classes</div></div>`;
+      <div class="pt-kpi r"><div class="lbl">Chapters 3–11 Continent Scale</div><div class="big">${hasExp ? BL_EXP.POIS.length : 69} POIs · 31 Fights</div><div class="sub">10 Bosses · 9 Dens · 12 Wild Creatures · 60 Sub-Places · 7 Dungeons</div></div>`;
     if ($('ptBody')) $('ptBody').innerHTML = m.rows.map(r => `<tr class="${r[7] ? 'pt-end' : ''}"><td><b>${r[0]}</b></td><td><b>${r[1]}</b></td><td>${r[2]}</td><td><b>${r[3]}</b></td><td>${r[4]}</td><td><b>${r[5]}</b></td><td class="small">${r[6]}</td></tr>`).join('');
   };
   drawPT('typical');
@@ -1408,6 +1642,7 @@ function render() {
       const inp = card.querySelector('.pnote'); if (inp && inp.value !== (pStore.n[id] || '')) inp.value = pStore.n[id] || '';
     });
     if ($('pendCount')) $('pendCount').textContent = `${cnt} marked`;
+    if ($('rvDockPend')) $('rvDockPend').textContent = `Pending: ${cnt} marked`;
   };
   if ($('pendGrid')) {
     $('pendGrid').addEventListener('click', e => {
@@ -1423,16 +1658,107 @@ function render() {
     syncPend();
   }
   if ($('pendClear')) $('pendClear').onclick = () => { pStore = { v: {}, n: {} }; saveP(); syncPend(); };
-  if ($('pendCopy')) $('pendCopy').onclick = () => {
-    const yes = [], no = [], notes = [];
+  if ($('pendCopy')) $('pendCopy').onclick = () => copyAllReviewFeedback($('pendCopy'), '📋 Copy Review Notes');
+
+  /* Recent Updates Interactive Review Deck Store (Part 1B + Section Notes + Sticky Dock) */
+  const RKEY = 'cbs.bv.review.v2';
+  let rStore = { v: {}, n: {}, s: {} };
+  try { rStore = Object.assign(rStore, JSON.parse(localStorage.getItem(RKEY) || '{}')); } catch (e) {}
+  const saveR = () => { try { localStorage.setItem(RKEY, JSON.stringify(rStore)); } catch (e) {} };
+  const syncRev = () => {
+    const cards = document.querySelectorAll('[data-rvid]');
+    let ok = 0, tw = 0, cut = 0;
+    cards.forEach(card => {
+      const id = card.dataset.rvid, v = rStore.v[id] || '';
+      if (v === 'ok') ok++; else if (v === 'tweak') tw++; else if (v === 'cut') cut++;
+      card.classList.toggle('ok', v === 'ok');
+      card.classList.toggle('tweak', v === 'tweak');
+      card.classList.toggle('cut', v === 'cut');
+      card.querySelectorAll('[data-rv]').forEach(b => b.classList.toggle('on', b.dataset.rv === v));
+      const inp = card.querySelector('.rv-note');
+      if (inp && inp.value !== (rStore.n[id] || '')) inp.value = rStore.n[id] || '';
+    });
+    document.querySelectorAll('[data-secnote]').forEach(ta => {
+      const gid = ta.dataset.secnote;
+      if (ta.value !== (rStore.s[gid] || '')) ta.value = rStore.s[gid] || '';
+    });
+    const tot = ok + tw + cut;
+    if ($('rvDockTotal')) $('rvDockTotal').textContent = `${tot} / ${cards.length} updates reviewed`;
+    if ($('rvDockOk')) $('rvDockOk').textContent = `✓ ${ok} Keep`;
+    if ($('rvDockTw')) $('rvDockTw').textContent = `⚠ ${tw} Tweak`;
+    if ($('rvDockCut')) $('rvDockCut').textContent = `✗ ${cut} Cut`;
+  };
+  if ($('rvRoot')) {
+    $('rvRoot').addEventListener('click', e => {
+      const b = e.target.closest('[data-rv]'); if (!b) return;
+      const card = b.closest('[data-rvid]'), id = card.dataset.rvid;
+      rStore.v[id] = rStore.v[id] === b.dataset.rv ? '' : b.dataset.rv;
+      saveR(); syncRev();
+    });
+    $('rvRoot').addEventListener('input', e => {
+      const inp = e.target.closest('.rv-note');
+      if (inp) { rStore.n[inp.closest('[data-rvid]').dataset.rvid] = inp.value; saveR(); return; }
+      const ta = e.target.closest('[data-secnote]');
+      if (ta) { rStore.s[ta.dataset.secnote] = ta.value; saveR(); }
+    });
+    syncRev();
+  }
+  if ($('rvApproveAllBtn')) $('rvApproveAllBtn').onclick = () => {
+    document.querySelectorAll('[data-rvid]').forEach(card => {
+      const id = card.dataset.rvid;
+      if (!rStore.v[id]) rStore.v[id] = 'ok';
+    });
+    saveR(); syncRev();
+  };
+  if ($('rvResetBtn')) $('rvResetBtn').onclick = () => {
+    rStore = { v: {}, n: {}, s: {} }; pStore = { v: {}, n: {} };
+    saveR(); saveP(); syncRev(); syncPend();
+  };
+  function copyAllReviewFeedback(btnEl, resetLbl) {
+    const keep = [], tweak = [], cut = [], extraNotes = [], secNotes = [];
+    document.querySelectorAll('[data-rvid]').forEach(card => {
+      const id = card.dataset.rvid, t = card.dataset.rvtitle, v = rStore.v[id], n = (rStore.n[id] || '').trim();
+      const line = `- [${id}] ${t}${n ? ' — Note: ' + n : ''}`;
+      if (v === 'ok') keep.push(line); else if (v === 'tweak') tweak.push(line); else if (v === 'cut') cut.push(line); else if (n) extraNotes.push(line);
+    });
+    document.querySelectorAll('[data-rvgrp]').forEach(grp => {
+      const gid = grp.dataset.rvgrp, gt = grp.dataset.rvgtitle, txt = (rStore.s[gid] || '').trim();
+      if (txt) secNotes.push(`- ${gt}: ${txt}`);
+    });
+    const pYes = [], pNo = [], pNotes = [];
     document.querySelectorAll('[data-pid]').forEach(card => {
       const id = card.dataset.pid, t = card.dataset.ptitle, v = pStore.v[id], n = (pStore.n[id] || '').trim();
       const line = `- [${id}] ${t}${n ? ' — Note: ' + n : ''}`;
-      if (v === 'yes') yes.push(line); else if (v === 'no') no.push(line); else if (n) notes.push(line);
+      if (v === 'yes') pYes.push(line); else if (v === 'no') pNo.push(line); else if (n) pNotes.push(line);
     });
-    const txt = ['=== BREADVENTURE LAND PENDING APPROVALS ===', '', '✓ APPROVE:', ...(yes.length ? yes : ['(none)']), '', '✗ SKIP:', ...(no.length ? no : ['(none)']), ...(notes.length ? ['', 'NOTES:', ...notes] : [])].join('\n');
-    navigator.clipboard ? navigator.clipboard.writeText(txt).then(() => { $('pendCopy').textContent = 'Copied ✓'; setTimeout(() => $('pendCopy').textContent = '📋 Copy Review Notes', 1600); }) : prompt('Copy review notes:', txt);
-  };
+    const out = [
+      '=== BREADVENTURE LAND FULL UPDATE REVIEW ===',
+      '',
+      '✓ KEEP / APPROVED:', ...(keep.length ? keep : ['(none marked)']),
+      '',
+      '⚠ NEEDS TWEAK:', ...(tweak.length ? tweak : ['(none)']),
+      '',
+      '✗ CUT / REWORK:', ...(cut.length ? cut : ['(none)']),
+      ...(extraNotes.length ? ['', 'ITEM NOTES:', ...extraNotes] : []),
+      ...(secNotes.length ? ['', 'SECTION NOTES:', ...secNotes] : []),
+      '',
+      '=== PART 4 PENDING PICKS ===',
+      '✓ APPROVE:', ...(pYes.length ? pYes : ['(none)']),
+      '✗ SKIP:', ...(pNo.length ? pNo : ['(none)']),
+      ...(pNotes.length ? ['PENDING NOTES:', ...pNotes] : [])
+    ].join('\n');
+    navigator.clipboard
+      ? navigator.clipboard.writeText(out).then(() => { if (btnEl) { btnEl.textContent = 'Copied ✓'; setTimeout(() => { btnEl.textContent = resetLbl; }, 1800); } })
+      : prompt('Copy review feedback:', out);
+  }
+  if ($('rvCopyBtn')) $('rvCopyBtn').onclick = () => copyAllReviewFeedback($('rvCopyBtn'), '📋 Copy Full Review Feedback');
+
+  if ($('popSandbox') && typeof MutationObserver !== 'undefined') {
+    const sbEl = $('popSandbox');
+    new MutationObserver(() => {
+      if (!sbEl.hidden && sbEl.innerHTML.trim()) sbEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }).observe(sbEl, { attributes: true, attributeFilter: ['hidden'] });
+  }
 
   /* Sprite, Comic & Interactive Popup Sketch handlers */
   document.addEventListener('click', e => {
@@ -1519,15 +1845,62 @@ function render() {
         });
         return;
       }
-      if (id === 'note7' && typeof BL_END !== 'undefined' && BL_END.renderNoteComic) {
-        ADV.storyPopup({
-          kicker: 'First-Lab Sticky Note #7 · 48-Hour Technician Log',
-          title: '3 cm Off the Standard Metre!',
-          badge: '📏 THE 3 CM RUNNING GAG · CLOCKFIELDS',
-          body: `<div style="background:#fef9c3;border:1.5px solid #ca8a04;padding:8px 10px;font-size:13.5px;margin-bottom:8px">${esc(BL_END.ALL_14_NOTES[6] || '')}</div>
-            <div style="width:100%;overflow:hidden">${BL_END.renderNoteComic(7).replace('width="660" height="230"', 'style="display:block;width:100%;height:auto"')}</div>`,
-          btn: 'Pin to Sticky Note Archive →'
-        });
+      if (id === 'note7' && typeof BL_END !== 'undefined' && BL_END.openNotePopup) {
+        BL_END.openNotePopup(7, true);
+        return;
+      }
+      const sb = $('popSandbox');
+      const openSb = fn => {
+        if (!sb) return;
+        sb.hidden = false;
+        fn(sb);
+        sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+      if (id === 'vance_ambush' && typeof BL_END !== 'undefined' && BL_END.openVanceAmbush) {
+        BL_END.openVanceAmbush(sb);
+        return;
+      }
+      if (id === 'city_gate_west' && typeof BL_END !== 'undefined' && BL_END.openCityGate) {
+        BL_END.openCityGate('west', sb);
+        return;
+      }
+      if (id === 'city_gate_east' && typeof BL_END !== 'undefined' && BL_END.openCityGate) {
+        BL_END.openCityGate('east', sb);
+        return;
+      }
+      if (id === 'eq_sanctuary' && typeof BL_END !== 'undefined' && BL_END.openEquilibriumSanctuary) {
+        BL_END.openEquilibriumSanctuary('You drink from the bioluminescent Equilibrium waterfall beneath the Control Variables\' Unbroken Beaker monument — <b>+2 Bonus Moves</b> restored!', true);
+        return;
+      }
+      if (id === 'goggles_walkout' && typeof BL_END !== 'undefined' && BL_END.openGogglesWalkout) {
+        BL_END.openGogglesWalkout(sb);
+        return;
+      }
+      if (id === 'hark_echo' && typeof BL_END !== 'undefined' && BL_END.openHarkChallenge) {
+        BL_END.openHarkChallenge(sb);
+        return;
+      }
+      if (id === 'second_lab_plaque' && typeof BL_END !== 'undefined' && BL_END.openSecondLabPlaque) {
+        const cur = BL_END.load();
+        if (Object.keys(cur.dilemmas || {}).length < 5) {
+          ADV.storyPopup({
+            kicker: 'The Second Lab · Commemorative Plaque Preview',
+            title: 'THE SECOND LAB',
+            theme: 'empathy',
+            badge: '🌟 LAB CITY PERMANENTLY RENAMED · 5 DILEMMAS ENGRAVED',
+            body: `<div style="background:#fef3c7;border:2px solid #92400e;padding:9px 11px;color:#451a03;margin-bottom:8px">
+                <div style="text-align:center;font-weight:900;letter-spacing:1.4px;font-size:14px;margin-bottom:4px">✦ THE SECOND LAB ✦</div>
+                <div style="text-align:center;font-size:12px;font-style:italic">“Rote memorisation only works until the world goes off-syllabus; real understanding is what fixes things.”</div>
+              </div>
+              <p style="margin-bottom:4px"><b>Sample engraved school choices (updates dynamically from each student's 5 Chapter 11 dilemmas):</b></p>
+              <ul style="margin:0 0 0 18px;font-size:12.5px">${BL_END.DILEMMAS.map(d => `<li style="margin-bottom:3px"><b>${esc(d.title)}:</b> ${esc(d.a)}</li>`).join('')}</ul>`,
+            btn: 'Close preview'
+          });
+        } else BL_END.openSecondLabPlaque();
+        return;
+      }
+      if (id === 'crumbmaw_finale' && typeof BL_END !== 'undefined' && BL_END.openCrumbmawFinale) {
+        openSb(el => BL_END.openCrumbmawFinale(el));
         return;
       }
     }
