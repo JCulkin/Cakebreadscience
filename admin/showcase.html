@@ -380,8 +380,8 @@ body{padding-bottom:72px}
 <script src="/breadventure/exp-world.js?v=20261214g"></script>
 <script src="/breadventure/exp-systems.js?v=20261214b"></script>
 <script src="/breadventure/exp-dungeons.js?v=20261214b"></script>
-<script src="/breadventure/exp-endgame.js?v=20261214b"></script>
-<script src="/breadventure/adventurer-shell.js?v=20261214c"></script>
+<script src="/breadventure/exp-endgame.js?v=20261215"></script>
+<script src="/breadventure/adventurer-shell.js?v=20261215"></script>
 <script src="/breadventure/misconceptions.js?v=20261214b"></script>
 <script src="/admin/quest-tree-widget.js?v=20261214e"></script>
 <script>
@@ -604,7 +604,7 @@ function build() {
   BLOCKS.push(`<div id="part1-decisions" class="half-banner dec"><div><span class="pill">TOP HALF · NEEDS YOUR INPUT</span><h2>Part 1 · Next-Release Pixel Art Wave &amp; Feature Pitches (12 Items)</h2><p><b>ALL 18 Chapters 1–2 &amp; Underworld panels + your approved Dungeon Icon (<code>DUN-ICO-D</code>) are now wired LIVE into the game!</b> Below is the full next-release wave: <b>5 remaining Cakeland/Underworld &amp; Morning Dispatch panels</b>, <b>4 iconic 2-panel Sticky Note Comics</b>, and <b>3 concrete gameplay/polish upgrades</b> ready for your green light!</p></div><a class="btn alt sm" href="#part2-settled">↓ Jump to Part 2 (Settled)</a></div>`);
 
   const storyPic = (src, alt = '', w = 88) => src ? `<img src="${src}" width="${w}" alt="${esc(alt)}">` : '';
-  const V = '?v=20261214k';
+  const V = '?v=20261215';
   const PXS = {
     ch1Intro:    '/img/breadventure/px-ch1-intro-panel.jpg' + V,
     ch1Freed:    '/img/breadventure/px-ch1-freed-panel.jpg' + V,
@@ -623,6 +623,7 @@ function build() {
     crumbSleep:  '/img/breadventure/px-crumbmaw-sleep.jpg' + V,
     thermalCamp: '/img/breadventure/px-thermal-springs.jpg' + V,
     roamFlex:    '/img/breadventure/px-roam-flex.jpg' + V,
+    roamSafety:  '/img/breadventure/px-roam-safety.jpg' + V,
     ancientGate: '/img/breadventure/px-ancient-gate.jpg' + V,
     morningDisp: '/img/breadventure/px-morning-dispatch.jpg' + V,
     dave:        '/img/breadventure/px-dodgy-dave.jpg' + V,
@@ -670,106 +671,109 @@ function build() {
   </div>`;
 
   const CH12_PANELS = [
-    // === 1A: 5 NEW CH. 1–2 / UNDERWORLD LANDMARK, ROAMER & MORNING DISPATCH PANELS ===
+    // === 1A: BRAND-NEW ART FOR QUICK REVIEW (SERGEANT SAFETY!) ===
     {
-      grp: 'next5', id: 'POP-CRUMBMAW-SLEEP', tag: 'NEW · Cold Store Hills (7,0)', col: '#dc2626',
+      grp: 'review', id: 'PX-ROAM-SAFETY', tag: 'NEW · Roaming Inspector (Cakeland)', col: '#ca8a04',
+      kicker: 'Roaming Encounter · Meadow Lab Inspection', title: 'Sergeant Safety\'s Surprise Spot Check!', theme: 'clue',
+      imgSrc: PXS.roamSafety, imgAlt: 'Sergeant Safety in yellow hard-hat, safety goggles, hi-vis vest over lab coat holding clipboard and magnifying glass beside a Bunsen burner on a heatproof mat and potion crate in Cakeland meadow', aspect: '16/9',
+      badge: '🦺 PRACTICAL LAB SAFETY · PASS 2/3 CHECKS FOR BREWS & COINS',
+      body: '<i>“FWEET! STOP RIGHT THERE, SCIENTIST! Surprise meadow practical inspection — goggles over eyes, Bunsen on yellow safety flame, and show me your meniscus technique!”</i>',
+      btnTxt: '🦺 Begin Lab Inspection! →', demo: 'roam_safety',
+      cardTitle: 'Sergeant Safety — 16-Bit Pixel Roamer Panel (Wired Live!)',
+      cardDesc: 'Completes the 4-Roamer Cakeland rotation art set (matching Flex Lactic, Dodgy Dave &amp; V.E.N.D.-0)! Already wired live into the 4-Roamer daily rotation on <code>adventurer-map.html</code> — use the Admin 🧙 Test Tools roamer switcher to test all 4 immediately.',
+      ph: 'Approve Sergeant Safety\'s pixel art, or want any tweak?'
+    },
+    // === PROMOTED TO SETTLED & LIVE: 5 CH. 1–2 / UNDERWORLD PANELS ===
+    {
+      grp: 'settled', id: 'POP-CRUMBMAW-SLEEP', tag: 'LIVE · Cold Store Hills (7,0)', col: '#dc2626',
       kicker: 'The Pre-Spec Trio · Chemistry & Calorimetry', title: 'Crumbmaw Asleep on the Hoard', theme: 'dusk',
       imgSrc: PXS.crumbSleep, imgAlt: 'Crimson dragon Crumbmaw sleeping peacefully atop Victoria sponge cakes and copper calorimetry flasks in snowy Cold Store Hills', aspect: '16/9',
       badge: '🔥 GOLD = 0 kJ/g · CAKE = GLORIOUS CHEMICAL ENERGY',
       body: 'Ancient scorch marks ring the Cold Store snow as the last Calorimetric Dragon snoozes atop a warm mountain of Revision Sponges and copper calorimetry flasks.',
       btnTxt: 'Back away quietly →', demo: 'pop_crumbmaw_sleep',
       cardTitle: 'Cold Store Hills (7,0) — Crumbmaw Asleep on the Cake Hoard',
-      cardDesc: 'Upgrades the Crumbmaw inspection popup at <code>7,0</code>! Faithful to <code>ref_dragonzz</code>, Victoria sponge cakes &amp; copper calorimeters.',
-      ph: 'Approve for Crumbmaw inspection popup?'
+      cardDesc: 'Approved &amp; LIVE in the Crumbmaw inspection popup at <code>7,0</code>!'
     },
     {
-      grp: 'next5', id: 'POP-THERMAL-SPRINGS', tag: 'NEW · Underworld Oasis (16,26)', col: '#0284c7',
+      grp: 'settled', id: 'POP-THERMAL-SPRINGS', tag: 'LIVE · Underworld Oasis (16,26)', col: '#0284c7',
       kicker: 'Underworld Safe Camp · Thermal Springs', title: 'Miner\'s Rest & Mole-Folk Stall', theme: 'under',
       imgSrc: PXS.thermalCamp, imgAlt: 'Lantern-lit Underworld Thermal Springs oasis with yellow Miner Rest tent, bubbling turquoise hot spring and three hard-hatted moles selling potions from an upturned mine cart', aspect: '16/9',
       badge: '⛺ SAFE CAMP · FREE REST · MOLE-FOLK BREW STALL · HOT SPRING',
       body: 'Warm geothermal mist rises off clear turquoise mineral pools lit by miners\' lanterns — rest by the kettle at <b>Miner\'s Rest</b> or buy brews from three hard-hatted moles at the <b>Mole-Folk Stall</b>!',
       btnTxt: 'Warm up at camp →', demo: 'pop_thermal_springs',
       cardTitle: 'Underworld Discovery (16,26) — Thermal Springs Safe Camp',
-      cardDesc: 'Auto-pops the first time a student reaches the Underworld\'s safe camp! Shows the exact yellow <code>ref_camp</code> tent, turquoise spring &amp; three hard-hatted Mole-Folk merchants!',
-      ph: 'Approve for Thermal Springs arrival?'
+      cardDesc: 'Approved &amp; LIVE when entering the Underworld Thermal Springs safe camp!'
     },
     {
-      grp: 'next5', id: 'POP-ROAM-FLEX', tag: 'NEW · Roaming Challenger (Cakeland)', col: '#b45309',
+      grp: 'settled', id: 'POP-ROAM-FLEX', tag: 'LIVE · Roaming Challenger (Cakeland)', col: '#b45309',
       kicker: 'Roaming Encounter · Cakeland Island', title: 'Flex Lactic Wants an Arm Wrestle!', theme: 'clue',
       imgSrc: PXS.roamFlex, imgAlt: 'Flex Lactic with yellow sweatband, red jersey and giant flexing arm leaning over tree-stump arm-wrestling table beside coins, dumbbell and glowing potions', aspect: '16/9',
       badge: '💪 SCALES WITH YOUR LEVEL · WIN FOR RANDOM BREW & COINS',
       body: '<i>“Fancy a quick arm wrestle? Beat my aerobic output before lactic acid builds up and I\'ll tip a Tuck Shop brew straight out of my kitbag!”</i>',
       btnTxt: '💪 Arm Wrestle Now! →', demo: 'pop_roam_flex',
       cardTitle: 'Roaming Challenger — Flex Lactic Arm-Wrestle Popup',
-      cardDesc: 'Upgrades Flex Lactic\'s live roaming encounter popup on Cakeland Island! Built straight from <code>ref_flexer</code> (yellow sweatband, flat-top, red tank &amp; kitbag loot).',
-      ph: 'Approve for Flex Lactic encounter?'
+      cardDesc: 'Approved &amp; LIVE in the Cakeland 4-Roamer daily rotation!'
     },
     {
-      grp: 'next5', id: 'POP-ANCIENT-GATE', tag: 'NEW · Cakeland East Border (18,7)', col: '#2563eb',
+      grp: 'settled', id: 'POP-ANCIENT-GATE', tag: 'LIVE · Cakeland East Border (18,7)', col: '#2563eb',
       kicker: 'Cakeland Border · Brass Conduit Match', title: 'The Ancient Gate Resonates', theme: 'dusk',
       imgSrc: PXS.ancientGate, imgAlt: 'Carved stone Ancient Gate inlaid with glowing electric-blue Year 0 runes as brass conduit slots in, looking east across causeway to Copper Sulphate Shallows crystals and refinery towers', aspect: '16/9',
       badge: '✓ BRASS CONDUIT FITS · BLUE YEAR 0 RUNES FLARING',
       body: 'As the recovered First-Lab brass conduit slots into the pillar, blue Year 0 containment runes flare to life — revealing the causeway east toward <b>Copper Sulphate Shallows</b> &amp; <b>The Cracking Oil-Fields</b>!',
       btnTxt: 'Note in field journal →', demo: 'pop_ancient_gate',
       cardTitle: 'Cakeland East Exit (18,7) — The Ancient Gate Resonating',
-      cardDesc: 'Upgrades the Ancient Gate popup at <code>18,7</code>! 100% map-accurate eastern vista showing turquoise crystal flats &amp; distant Oil-Fields cracking towers.',
-      ph: 'Approve for Ancient Gate popup?'
+      cardDesc: 'Approved &amp; LIVE in the Ancient Gate popup at <code>18,7</code>!'
     },
     {
-      grp: 'next5', id: 'POP-MORNING-DISPATCH', tag: 'NEW · Daily Morning Report Banner', col: '#d97706',
+      grp: 'settled', id: 'POP-MORNING-DISPATCH', tag: 'LIVE · Daily Morning Report Banner', col: '#d97706',
       kicker: 'Morning Dispatch · New Day on Cakeland', title: 'Dawn Over Breadventure Land', theme: 'day',
       imgSrc: PXS.morningDisp, imgAlt: 'Golden-pink sunrise over pink-sprinkle Cakelab cottage and green meadows with two pixel carrier pigeons flying across carrying rolled Morning Dispatch scrolls', aspect: '16/9',
       badge: '🕊️ OVERNIGHT BOSS FIGHTS · NEW CHESTS · REFRESHED MOVES',
-      body: 'Replaces the plain black banner at the top of the daily <b>Morning Dispatch</b> modal every student sees each morning when overnight boss damage, loot &amp; fresh moves arrive!',
+      body: 'Appears at the top of the daily <b>Morning Dispatch</b> modal every student sees each morning when overnight boss damage, loot &amp; fresh moves arrive!',
       btnTxt: 'To the map →', demo: 'pop_morning_dispatch',
       cardTitle: 'Daily Morning Dispatch — Sunrise & Carrier Pigeons Banner',
-      cardDesc: 'Seen by EVERY student every single morning! Warm golden sunrise over our exact pink-sprinkle Cakelab with Barnaby\'s carrier pigeons delivering scrolls.',
-      ph: 'Approve for daily Morning Dispatch header?'
+      cardDesc: 'Approved &amp; LIVE at the top of every daily Morning Dispatch!'
     },
-    // === 1B: 4 NEW FIRST-LAB STICKY NOTE COMICS (2-PANEL CHUNKY PIXEL STRIPS!) ===
+    // === PROMOTED TO SETTLED & LIVE: 4 FIRST-LAB STICKY NOTE PIXEL COMICS ===
     {
-      grp: 'comics4', id: 'COMIC-02', tag: 'NEW · Sticky Note #2 (P4b Specific Heat)', col: '#ea580c',
+      grp: 'settled', id: 'COMIC-02', tag: 'LIVE · Sticky Note #2 (P4b Specific Heat)', col: '#ea580c',
       kicker: 'Year 0 Archive · Sticky Note #2 of 14', title: 'The Boiling Tea Incident', theme: 'clue',
       imgSrc: PXS.comic2, imgAlt: 'Two-panel pixel comic: lab tech drops red-hot copper block in tiny teacup causing steam geyser on left, vs calm huge wooden tub with thumbs-up on right', aspect: '16/9',
       badge: '🗒️ SPECIFIC HEAT CAPACITY · MASS × c × ΔT',
       body: '<i>“Note to self: DO NOT quench a white-hot copper weight in the Deputy Head\'s teacup. Same energy, tiny mass of water = instant ceiling geyser. Use the giant wooden tub next time.”</i>',
       btnTxt: 'Pin to Sticky Note Archive →', demo: 'pop_comic_02',
       cardTitle: 'Sticky Note #2 — The Specific Heat Capacity Tea Incident',
-      cardDesc: 'Zero-text 2-panel pixel slapstick matching your approved Sticky Note #1! Teaches ΔE = m c Δθ visually in 1 second.',
-      ph: 'Approve Sticky Note #2 comic?'
+      cardDesc: 'Approved &amp; LIVE in Field Journal Album + <code>exp-endgame.js</code>!'
     },
     {
-      grp: 'comics4', id: 'COMIC-04', tag: 'NEW · Sticky Note #4 (M.A.R.V.-42)', col: '#16a34a',
+      grp: 'settled', id: 'COMIC-04', tag: 'LIVE · Sticky Note #4 (M.A.R.V.-42)', col: '#16a34a',
       kicker: 'Year 0 Archive · Sticky Note #4 of 14', title: 'Locked In With the Sourdough', theme: 'under',
       imgSrc: PXS.comic4, imgAlt: 'Two-panel pixel comic: steel vault door slamming shut on sad boxy CRT robot MARV-42 on left, cobwebbed MARV-42 sitting with dripping pipe and happily glowing musical sourdough jar on right', aspect: '16/9',
       badge: '🗒️ 1,000 YEARS IN THE DARK · DRIPPING PIPE + SOURDOUGH',
       body: '<i>“Emergency vault sealed behind M.A.R.V.-42. Good news: its battery lasts a millennium. Bad news: its only company is a leaky copper pipe and a very cheerful jar of anaerobic sourdough yeast.”</i>',
       btnTxt: 'Pin to Sticky Note Archive →', demo: 'pop_comic_04',
       cardTitle: 'Sticky Note #4 — M.A.R.V.-42 & The Sourdough Starter',
-      cardDesc: 'Captures M.A.R.V.-42\'s locked-canon Hitchhiker\'s tragedy with zero text — dripping pipe + happily humming sourdough jar!',
-      ph: 'Approve Sticky Note #4 comic?'
+      cardDesc: 'Approved &amp; LIVE in Field Journal Album + <code>exp-endgame.js</code>!'
     },
     {
-      grp: 'comics4', id: 'COMIC-07', tag: 'NEW · Sticky Note #7 (Year 0 Climax!)', col: '#dc2626',
+      grp: 'settled', id: 'COMIC-07', tag: 'LIVE · Sticky Note #7 (Year 0 Climax!)', col: '#dc2626',
       kicker: 'Year 0 Archive · Sticky Note #7 of 14', title: 'Year 0: The Great Schism', theme: 'dusk',
       imgSrc: PXS.comic7, imgAlt: 'Two-panel pixel comic: bearded Victoria-sponge Archimedes Cake pleading beside swirling Containment Vessel on left, panicked flat-cap Inspector Rote pulling giant red Emergency Lockdown lever on right', aspect: '16/9',
       badge: '🗒️ YEAR 0 · ARCHIMEDES CAKE VS INSPECTOR ROTE',
       body: '<i>“Archimedes begged him to vent the Trio gently — but after losing his apprentice, Inspector Rote panicked and slammed Emergency Lockdown mid-cycle. The Containment Vessel ruptured instantly.”</i>',
       btnTxt: 'Pin to Sticky Note Archive →', demo: 'pop_comic_07',
       cardTitle: 'Sticky Note #7 — Year 0: The Great Schism',
-      cardDesc: 'Huge upgrade over the old prototype! Uses bearded Victoria-sponge ancestor <b>Archimedes Cake</b> &amp; sprite-accurate <b>Inspector Rote</b>!',
-      ph: 'Approve Sticky Note #7 comic?'
+      cardDesc: 'Approved &amp; LIVE in Field Journal Album + <code>exp-endgame.js</code>!'
     },
     {
-      grp: 'comics4', id: 'COMIC-14', tag: 'NEW · Sticky Note #14 (Origin of the Guilds!)', col: '#7c3aed',
+      grp: 'settled', id: 'COMIC-14', tag: 'LIVE · Sticky Note #14 (Origin of the Guilds!)', col: '#7c3aed',
       kicker: 'Year 0 Archive · Sticky Note #14 of 14', title: 'The Torn Unified Textbook', theme: 'dusk',
       imgSrc: PXS.comic14, imgAlt: 'Two-panel pixel comic: Inspector Rote tearing glowing final chapter from Unified Science Textbook on left, three hooded guild scavengers walking apart clutching green Bio, blue Chem and gold Phys pages on right', aspect: '16/9',
       badge: '🗒️ FINAL NOTE · WHY THE THREE GUILDS SPLIT APART',
       body: '<i>“Rote tore out the final chapter so nobody could reopen the First Lab. Centuries later, scavengers divided the burned pages into three separate subjects — forgetting they were ever one book.”</i>',
       btnTxt: 'Pin to Sticky Note Archive →', demo: 'pop_comic_14',
       cardTitle: 'Sticky Note #14 — The Torn Final Chapter & Split Guilds',
-      cardDesc: 'Ties the entire lore thesis together visually — Rote tearing the glowing final chapter + 3 guild founders splitting Bio, Chem &amp; Phys!',
-      ph: 'Approve Sticky Note #14 comic?'
+      cardDesc: 'Approved &amp; LIVE in Field Journal Album + <code>exp-endgame.js</code>!'
     },
     // === SETTLED / APPROVED PIXEL PANELS (ALL 18 LOCKED IN & LIVE IN GAME!) ===
     {
@@ -1041,84 +1045,22 @@ function build() {
     </svg>`;
   };
 
-  sec('dec-popups', '1A–1C. Next-Release Art Wave & Feature Pitches (12 Items)', '5 remaining Ch. 1–2 / Underworld panels + 4 chunky 2-panel Sticky Note Comics + 3 next-release feature upgrades', `
+  sec('dec-popups', '1A. Final Art Review · Sergeant Safety (All 12 Approved Items Are Now LIVE!)', 'Brand-new 16-bit pixel art for Sergeant Safety + confirmation of everything just wired live on staging', `
     <div class="rv-banner">
       <div>
-        <b>All 18 Core Ch. 1–2 Panels &amp; Dungeon Icon D Are Now LIVE! · Next Wave Ready for Review</b>
-        <div class="small" style="color:#d4d4d8;margin-top:3px">Try <a href="/breadventure/adventurer-map.html" style="color:#fde047;font-weight:800">the live Cakeland &amp; Underworld Map →</a> right now to see the flickering-torch Dungeon Icons and 16-bit story/boss popups in action! Below are the remaining Ch. 1–2 panels, 4 iconic Sticky Note comics, and 3 concrete next-release upgrades.</div>
+        <b>🎉 All 12 Approved Items Are Now LIVE on Staging! · 1 New Art Panel to Check</b>
+        <div class="small" style="color:#d4d4d8;margin-top:3px">Try <a href="/breadventure/adventurer-map.html" style="color:#fde047;font-weight:800">the live Cakeland &amp; Underworld Map →</a> right now! All <b>27 approved pixel panels/comics</b>, the <b>3 interactive Underworld/Mine dungeons</b> (Mine Dig Shaft, Bone Library 5×5 &amp; Crystal Vault Delve-Floor), the <b>4-Roamer daily rotation</b> (use Admin 🧙 Test Tools to switch between Flex, Dave, V.E.N.D.-0 &amp; Safety!), and the <b>Illustrated Field Journal Album</b> are live! Only Sergeant Safety's brand-new pixel art below needs your thumbs-up.</div>
       </div>
       <button type="button" class="btn gold sm" id="rvApproveAllBtn">✓ Mark Unmarked as Keep</button>
     </div>
 
-    <div class="rv-group" style="--gc:#0284c7" data-rvgrp="GRP-NEXT5" data-rvgtitle="1A. 5 Remaining Ch. 1-2 / Underworld Landmark, Roamer & Morning Dispatch Panels">
+    <div class="rv-group" style="--gc:#ca8a04" data-rvgrp="GRP-SAFETY" data-rvgtitle="1A. Sergeant Safety 16-Bit Pixel Panel">
       <div class="rv-group-hd">
-        <h3>1A. 5 Remaining Ch. 1–2 / Underworld &amp; Morning Dispatch Panels</h3>
-        <span class="small muted">Crumbmaw Asleep (7,0), Thermal Springs Oasis (16,26), Flex Lactic Arm-Wrestle, Ancient Gate (18,7) &amp; Daily Morning Dispatch Sunrise!</span>
+        <h3>1A. Sergeant Safety — Brand-New 16-Bit Pixel Art (Already Wired Into 4-Roamer Rotation!)</h3>
+        <span class="small muted">Completes the matching 16-bit pixel set for all 4 Cakeland roaming visitors! Click image to zoom or launch the live popup preview.</span>
       </div>
-      <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'next5').map(renderPanelCard).join('')}</div>
-      ${secNoteBlock('GRP-NEXT5', '1A. 5 Remaining Ch. 1-2 / Underworld Panels')}
-    </div>
-
-    <div class="rv-group" style="--gc:#dc2626" data-rvgrp="GRP-COMICS4" data-rvgtitle="1B. 4 Iconic First-Lab Sticky Note Comics (Chunky 2-Panel Zero-Text Pixel Strips)">
-      <div class="rv-group-hd">
-        <h3>1B. 4 Iconic First-Lab Sticky Note Comics (Matching Approved Comic #1!)</h3>
-        <span class="small muted">Zero-text chunky 2-panel pixel storytelling: Specific Heat Tea (#2), M.A.R.V.-42 &amp; Sourdough (#4), Year 0 Great Schism (#7), and The Torn Textbook (#14)!</span>
-      </div>
-      <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'comics4').map(renderPanelCard).join('')}</div>
-      ${secNoteBlock('GRP-COMICS4', '1B. 4 First-Lab Sticky Note Comics')}
-    </div>
-
-    <div class="rv-group" style="--gc:#7c3aed" data-rvgrp="GRP-FEATS" data-rvgtitle="1C. 3 Next-Release Gameplay & Polish Upgrades">
-      <div class="rv-group-hd">
-        <h3>1C. 3 Concrete Gameplay &amp; Polish Upgrades for the Next Release</h3>
-        <span class="small muted">Tick Keep on whichever upgrades you want us to wire live right after these images!</span>
-      </div>
-      <div class="px-grid">
-        <div class="rv-card" data-rvid="FEAT-DUN-LIVE" data-rvtitle="Wire All 3 Approved Interactive Underworld Dungeons Live (Mine Shaft, Bone Library 5x5 & Crystal Vault Delve-Floor)">
-          <div class="rv-meta"><span class="tag" style="color:#7c3aed">GAMEPLAY · Ready to Wire Live!</span><span class="small muted">FEAT-DUN-LIVE</span></div>
-          <div style="background:#18181b;border:2.5px solid #111;padding:12px;color:#fff;margin-bottom:8px;border-radius:4px">
-            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:12px">
-              <div style="background:#292524;border:1.5px solid #f59e0b;padding:8px 5px;border-radius:4px"><div style="font-size:20px">⛏️</div><b>Abandoned Mine</b><div style="color:#fde68a;font-size:11px">Concept D · Dig Shaft</div></div>
-              <div style="background:#1e293b;border:1.5px solid #22c55e;padding:8px 5px;border-radius:4px"><div style="font-size:20px">🦴</div><b>Bone Library</b><div style="color:#86efac;font-size:11px">Concept B · 5×5 Room</div></div>
-              <div style="background:#2e1065;border:1.5px solid #c084fc;padding:8px 5px;border-radius:4px"><div style="font-size:20px">💎</div><b>Crystal Vault</b><div style="color:#e9d5ff;font-size:11px">B+D · Delve-Floor</div></div>
-            </div>
-          </div>
-          <h4>Wire All 3 Approved Interactive Dungeons Live into Cakeland &amp; Underworld!</h4>
-          <p class="small">Replaces the old text-only Q&amp;A modal on <b>Abandoned Mine (12,4)</b>, <b>Bone Library (9,23)</b>, and <b>Crystal Vault (11,17)</b> with the exact 3 interactive pixel dungeons you approved (demos live in Part 2 below) — keeping daily lockouts &amp; real loot drops!</p>
-          ${rvVoteBlock('FEAT-DUN-LIVE', 'Wire All 3 Interactive Underworld Dungeons Live', 'Green-light wiring all 3 into live adventurer-map.html?')}
-        </div>
-
-        <div class="rv-card" data-rvid="FEAT-ROAM-PACK" data-rvtitle="Cakeland 4-Roamer Daily Rotation (Flex Lactic + Dodgy Dave + V.E.N.D.-0 + Sergeant Safety)">
-          <div class="rv-meta"><span class="tag" style="color:#b45309">VARIETY · All 4 Already Approved!</span><span class="small muted">FEAT-ROAM-PACK</span></div>
-          <div style="background:#fefce8;border:2.5px solid #111;padding:10px;margin-bottom:8px;border-radius:4px">
-            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-size:11.5px">
-              <div style="min-width:0"><img src="${PXS.roamFlex}" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:1.5px solid #111;image-rendering:pixelated"><b>Flex Lactic</b></div>
-              <div style="min-width:0"><img src="${PXS.dave}" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:1.5px solid #111;image-rendering:pixelated"><b>Dodgy Dave</b></div>
-              <div style="min-width:0"><img src="${PXS.vend0}" style="display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#18181b;border:1.5px solid #111;image-rendering:pixelated"><b>V.E.N.D.-0</b></div>
-              <div style="min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1e293b;color:#fde047;border:1.5px solid #111;aspect-ratio:1/1;padding:4px"><span style="font-size:24px">🦺</span><b style="color:#fff">Sgt Safety</b></div>
-            </div>
-          </div>
-          <h4>4-Roamer Daily Cakeland Rotation (Zero-Admin Variety!)</h4>
-          <p class="small">Instead of ONLY Flex Lactic every day, rotate deterministically across all <b>4 approved roaming NPCs</b> (Flex Lactic arm-wrestle, Dodgy Dave bogus-science quiz, V.E.N.D.-0 CAPTCHA challenge, and Sergeant Safety surprise lab inspection) so students never know who is wandering Cakeland today!</p>
-          ${rvVoteBlock('FEAT-ROAM-PACK', 'Cakeland 4-Roamer Daily Rotation', 'Want all 4 rotating on Cakeland Island? (Or pick which ones)')}
-        </div>
-
-        <div class="rv-card" data-rvid="FEAT-JOURNAL-ALBUM" data-rvtitle="Illustrated Boss Empathy & Sticky Note Collectible Album inside Field Journal">
-          <div class="rv-meta"><span class="tag" style="color:#15803d">POLISH · Replay &amp; Collection Hook!</span><span class="small muted">FEAT-JOURNAL-ALBUM</span></div>
-          <div style="background:#f0fdf4;border:2.5px solid #111;padding:10px;margin-bottom:8px;border-radius:4px">
-            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
-              <img src="${PXS.spore}" style="display:block;width:100%;min-width:0;aspect-ratio:16/9;object-fit:cover;border:1.5px solid #111;image-rendering:pixelated">
-              <img src="${PXS.hydra}" style="display:block;width:100%;min-width:0;aspect-ratio:16/9;object-fit:cover;border:1.5px solid #111;image-rendering:pixelated">
-              <img src="${PXS.magmaw}" style="display:block;width:100%;min-width:0;aspect-ratio:16/9;object-fit:cover;border:1.5px solid #111;image-rendering:pixelated">
-            </div>
-            <div style="margin-top:6px;font-size:11.5px;font-weight:700;color:#14532d;text-align:center">📖 Unlocked panels appear in colour · Locked bosses show mystery silhouettes (e.g. 6 / 9 Calmed)</div>
-          </div>
-          <h4>Illustrated Boss Empathy &amp; Comic Album in the Field Journal</h4>
-          <p class="small">Turns the student's <b>📖 Field Journal</b> button on the map into an illustrated collectible sticker-book! Every calmed boss and discovered Sticky Note unlocks its full 16-bit pixel artwork card to tap &amp; re-read any time (while unbeaten bosses show mystery silhouettes).</p>
-          ${rvVoteBlock('FEAT-JOURNAL-ALBUM', 'Illustrated Field Journal Album', 'Nice collectible motivation for students?')}
-        </div>
-      </div>
-      ${secNoteBlock('GRP-FEATS', '1C. Next-Release Gameplay & Polish Upgrades')}
+      <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'review').map(renderPanelCard).join('')}</div>
+      ${secNoteBlock('GRP-SAFETY', '1A. Sergeant Safety Art & Release Readiness')}
     </div>
   `);
 
@@ -1187,8 +1129,8 @@ function build() {
   /* ==================== 2A-ii. APPROVED UNDERWORLD DUNGEONS (PLAYABLE!) & ADMIN QUEST TREE ==================== */
   sec('settled-dungeons', '2A-ii. Approved Underworld Dungeons (Playable!) & Full Ch. 1–11 Quest Tree', 'All 3 dungeon designs (Concept B, Concept D, B+D Hybrid), Lab City Split-Wall Grid, Equilibrium Spring (Random Oasis Rest / Homeostasis Flask — NOW LIVE!) & Ch. 1–11 Quest Tree are locked in!', `
     <div class="card" style="border-left:6px solid #16a34a;background:#f0fdf4;margin-bottom:12px">
-      <b>✓ ALL 18 Core Ch. 1–2 &amp; Underworld Pixel Panels + Dungeon Icon D Are Now LIVE in Game!</b>
-      <span class="small">Every Ch. 1 &amp; Ch. 2 story modal, all 9 Cakeland &amp; Underworld Boss Empathy popups, Underworld arrival, Broken Bridge Vance, Cracked Seal &amp; twin-torch <code>DUN-ICO-D</code> dungeon map icons are wired live in <code>adventurer-shell.js</code> &amp; <code>adventurer-map.html</code>!</span>
+      <b>✓ ALL 27 Approved Ch. 1–2, Underworld &amp; Sticky Note Pixel Panels + Dungeon Icon D + 3 Live Interactive Dungeons + 4-Roamer Rotation + Illustrated Field Journal Album Are Now LIVE!</b>
+      <span class="small">Every Ch. 1 &amp; Ch. 2 story modal, all 9 Cakeland &amp; Underworld Boss Empathy popups, Crumbmaw Asleep, Thermal Springs, Ancient Gate, Morning Dispatch sunrise banner, 5 Sticky Note pixel comics (#1, #2, #4, #7, #14), 4 rotating Cakeland roamers, 3 interactive Underworld/Mine dungeons &amp; twin-torch <code>DUN-ICO-D</code> dungeon map icons are live in <code>adventurer-map.html</code>!</span>
       <div style="max-width:440px;margin-top:8px">${renderDunIconPreview('D')}</div>
     </div>
     <div class="grid" style="--w:260px;margin-bottom:14px">
@@ -1567,30 +1509,18 @@ function build() {
   `);
 
   if (hasExp && BL_END.NOTE_COMICS) {
-    sec('note-comics', '14 Backstory Sticky Note Comics (Vote on Each!)', 'Every 1,000-year-old First-Lab Sticky Note (#1 → #14) sketched as a 3-panel comic — click to zoom, and mark ✓ Keep / ⚠ Tweak / ✗ Cut below each strip!', `
-      <p class="lede">Each Sticky Note players uncover across the 14 zones pops up both the original 1,000-year-old note AND its 3-panel flashback comic. Click any comic strip to zoom full-screen, or use the buttons &amp; note box below any comic to flag tweaks (included automatically when you click <b>Copy Full Review Feedback</b>).</p>
+    const PX_COMIC_MAP = { 1: PXS.comic1, 2: PXS.comic2, 4: PXS.comic4, 7: PXS.comic7, 14: PXS.comic14 };
+    sec('note-comics', '14 Backstory Sticky Note Comics (5 Pixel Strips Live + 9 Storyboard Drafts)', 'Notes #1, #2, #4, #7 & #14 now use your approved chunky 2-panel 16-bit pixel comics live in-game; remaining 9 show storyboard drafts for future chapters', `
+      <p class="lede">Click any comic strip to zoom full-screen. The 5 highlighted notes (<b>#1, #2, #4, #7, #14</b>) are already upgraded to chunky zero-text 16-bit pixel comics and live inside the Field Journal Album and continent Sticky Note popups.</p>
       <div class="comic-grid" id="comicRevGrid">
         ${BL_END.NOTE_COMICS.map((c, idx) => {
-          const cid = 'COMIC-' + String(c.num).padStart(2, '0');
-          return `<div class="comic-card rv-card" data-rvid="${cid}" data-rvtitle="Sticky Note Comic #${c.num} (${esc(c.title || ('Sticky Note #' + c.num))})">
-            <div class="comic-note">${esc(BL_END.ALL_14_NOTES[idx] || '')}</div>
-            <div class="comic-plan">
-              ${c.plan.map((beat, bi) => `<div><b>Panel ${bi + 1}</b>${esc(beat)}</div>`).join('')}
-            </div>
-            <div class="comic-stage" data-zoom-comic="${c.num}" title="Click to zoom comic #${c.num}">
-              ${BL_END.renderNoteComic(c.num)}
-            </div>
-            <div class="pvote">
-              <div class="pvote-row">
-                <div style="display:flex;gap:5px;flex-wrap:wrap">
-                  <button type="button" class="pbtn yes" data-rv="ok">✓ Keep</button>
-                  <button type="button" class="pbtn tweak" data-rv="tweak">⚠ Tweak</button>
-                  <button type="button" class="pbtn no" data-rv="cut">✗ Cut</button>
-                </div>
-                <span class="small muted">${cid}</span>
-              </div>
-              <input type="text" class="pnote rv-note" placeholder="Optional tweak for Comic #${c.num} (caption, panel art, speech bubble)…">
-            </div>
+          const pxUrl = PX_COMIC_MAP[c.num];
+          return `<div class="comic-card" style="${pxUrl ? 'border-top:5px solid #16a34a' : ''}">
+            <div class="comic-note">${pxUrl ? '<span class="tag" style="color:#15803d;margin-bottom:4px">✓ LIVE 16-BIT PIXEL COMIC</span><br>' : ''}${esc(BL_END.ALL_14_NOTES[idx] || '')}</div>
+            ${pxUrl
+              ? `<div class="comic-stage" style="cursor:zoom-in"><img src="${pxUrl}" data-zoom="Sticky Note #${c.num} — ${esc(c.title || '')}" alt="Sticky Note #${c.num} pixel comic" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated"></div>`
+              : `<div class="comic-plan">${c.plan.map((beat, bi) => `<div><b>Panel ${bi + 1}</b>${esc(beat)}</div>`).join('')}</div>
+                 <div class="comic-stage" data-zoom-comic="${c.num}" title="Click to zoom comic #${c.num}">${BL_END.renderNoteComic(c.num)}</div>`}
           </div>`;
         }).join('')}
       </div>
@@ -1738,7 +1668,7 @@ function build() {
   const APPROVED_NPCS = [
     { studio:'librarian', name:'The Librarian (V1b · Approved!)', role:'Sublimation Crags · Overdue Annex', desc:'Stern "SHHH!" hooded candle-keeper with half-moon glasses guarding the 1,000-year overdue First-Lab Safety Manual — locked in from your V1b pick!' },
     { studio:'lord_rote', name:'Lord Rote (V2f · Approved!)', role:'Leader · Crammer\'s Guild (The Syllabus)', desc:'Armoured with a brass metre rule (3 cm short!) and glowing Red-Ink Stylus — locked in from your V2f pick!' },
-    { studio:'sgt_safety', name:'Sergeant Safety (Approved Roamer!)', role:'Roaming · Cakeland Lab Inspector', desc:'Hi-vis meadow safety fanatic popping up for surprise practical-safety spot checks (Bunsen safety flame, hazard symbols, water-bath ethanol)!' },
+    { img:'/img/breadventure/px-roam-safety.jpg?v=20261215', name:'Sergeant Safety (LIVE Roamer!)', role:'Roaming · Cakeland Lab Inspector', desc:'Hi-vis meadow safety inspector popping up in the 4-Roamer daily rotation for surprise practical-safety spot checks (Bunsen safety flame, ethanol water-bath, meniscus & goggles)!' },
     { img:'/img/breadventure/px-vend0.jpg?v=20261214f', name:'V.E.N.D.-0 (Approved Roamer!)', role:'Roaming · First-Lab Vending Machine', desc:'Walking antique mint-and-brass snack machine dispensing free brews when you pass its passive-aggressive science CAPTCHA (displayed full-size!).' },
     { studio:'baron_beaker', name:'Baron Von Beaker (V1b · Approved!)', role:'Leader · Periodic League', desc:'White lab coat, amber conical-flask head & gleaming brass collar — promoted from your V1b pick!' },
     { studio:'phys_mira', name:'Prism-Maker Mira (V2 · Approved!)', role:'The Newtonians · Prism Peaks', desc:'Translucent crystal-glass Prism-Born optic artisan splitting starlight — promoted from your V2 pick!' },
@@ -2397,7 +2327,7 @@ function render() {
   $('mTabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; $('mTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); drawM(b.dataset.l); };
 
   /* Part 1 Decisions Interactive Review Store + Sticky Dock */
-  const RKEY = 'cbs.bv.review.v9';
+  const RKEY = 'cbs.bv.review.v10';
   let rStore = { v: {}, n: {}, s: {} };
   try { rStore = Object.assign(rStore, JSON.parse(localStorage.getItem(RKEY) || '{}')); } catch (e) {}
   const saveR = () => { try { localStorage.setItem(RKEY, JSON.stringify(rStore)); } catch (e) {} };
@@ -2440,7 +2370,6 @@ function render() {
     });
   };
   bindRevContainer($('rvRoot'));
-  bindRevContainer($('comicRevGrid'));
   syncRev();
   if ($('rvApproveAllBtn')) $('rvApproveAllBtn').onclick = () => {
     document.querySelectorAll('[data-rvid]').forEach(card => {
@@ -2596,7 +2525,7 @@ function render() {
         BL_END.openCityGate('east', sb);
         return;
       }
-      const ch12Hit = (window.__CH12_PANELS || []).find(x => x.demo === id && id !== 'roam_dodgy_dave');
+      const ch12Hit = (window.__CH12_PANELS || []).find(x => x.demo === id && id !== 'roam_dodgy_dave' && id !== 'roam_safety');
       if (ch12Hit) {
         ADV.storyPopup({
           kicker: ch12Hit.kicker,
@@ -2695,10 +2624,12 @@ function render() {
           kicker: 'Roaming Challenger · Practical Lab Safety Audit',
           title: 'Sergeant Safety\'s Surprise Spot Check!',
           theme: 'clue',
+          panel: '/img/breadventure/px-roam-safety.jpg?v=20261215',
+          panelAlt: 'Sergeant Safety in yellow hard-hat, goggles and hi-vis vest inspecting a Bunsen burner in the meadow',
           speaker: 'Sergeant Safety · Meadow Lab Inspector',
-          portrait: studioSrc('npc', 'sgt_safety'),
-          badge: '🦺 PASS HIS LAB SAFETY CHECK → CERTIFIED TUCK SHOP BREW + 25c',
-          body: `<p><i>“TWEET! STOP RIGHT THERE, SCIENTIST! You step away from your lit Bunsen burner for 30 seconds to fetch a boiling tube. Which flame MUST you leave it on?”</i></p>`,
+          portrait: ic('safety'),
+          badge: '🦺 PASS HIS LAB SAFETY CHECK → CERTIFIED TUCK SHOP BREW + COINS',
+          body: `<p><i>“FWEET! STOP RIGHT THERE, SCIENTIST! You step away from your lit Bunsen burner for 30 seconds to fetch a boiling tube. Which flame MUST you leave it on?”</i></p>`,
           choices: [
             { label: '🟡 “Close the air hole for the luminous yellow safety flame (visible & cooler)!”', reply: '<b>Sergeant Safety</b> stamps your clipboard with a shiny gold tick. <i>“TEXTBOOK SAFETY! Take this certified <b>Bottled Aura</b> and +25 coins — carry on!”</i>' },
             { label: '🔵 “Open the air hole wide for a roaring blue flame so it stays hot.”', reply: '<b>Sergeant Safety</b> blows his whistle furiously. <i>“NEGATIVE! A roaring blue flame is nearly invisible and scorching hot — always close the air hole to the yellow safety flame!”</i>' }

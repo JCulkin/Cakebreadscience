@@ -1,0 +1,683 @@
+/* Breadventure Land — Live Cakeland & Underworld Extras (15 Dec 2026)
+   1) 4-Roamer Cakeland Daily Rotation: Flex Lactic, Dodgy Dave, V.E.N.D.-0, Sergeant Safety
+   2) 3 Interactive Underworld & Mine Dungeons:
+      - Abandoned Mine (12,4): Concept D — Vertical Push-Your-Luck Dig Shaft
+      - Bone Library (9,23):   Concept B — Walkable 5x5 Pixel Dungeon Room
+      - Crystal Vault (11,17): Concept B+D Hybrid — "The Delve-Floor"
+   Zero RTDB rule changes: reuses S.wrestleDay, S.delve, S.depth, S.under, S.coins, S.brews, QE.recordAnswer & persist(). */
+window.BL_LIVE = (() => {
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const nuc = h => String(h || '').replace(/<span class="nuc"><sup>(.*?)<\/sup><sub>(.*?)<\/sub>/g, '<span class="nuc"><span class="ns"><i>$1</i><i>$2</i></span>');
+  const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  /* ==================== 1. 4-ROAMER DAILY ROTATION ==================== */
+  const ROAMERS = [
+    {
+      id: 'flex',
+      name: 'Flex Lactic',
+      role: 'Anaerobic Champion · Roaming Challenger',
+      icon: 'flexer',
+      tiredIcon: 'flexer_tired',
+      mapBadge: '💪 Challenge!',
+      panel: '/img/breadventure/px-roam-flex.jpg?v=20261215',
+      panelAlt: 'Flex Lactic flexing beside an arm-wrestling barrel in the Cakeland meadow',
+      badge: '💪 ARM WRESTLE · SCALES WITH YOUR LEVEL · COINS, BREWS & RARE LOOT',
+      btn: '💪 Arm Wrestle Now!',
+      text: 'A walking bicep who wanders Cakeland Island looking for a quick arm-wrestle. Right answers push his arm down; wrong ones let him push yours. Scales with your level.',
+      blurb: 'A tug-of-war of IGCSE questions across all three sciences. Win for coins, a brew (sometimes two) and a chance of rare gear. Once a day.'
+    },
+    {
+      id: 'dave',
+      name: 'Dodgy Dave',
+      role: 'Questionable Myth-Pedlar · Roaming Encounter',
+      icon: 'dave',
+      tiredIcon: 'dave',
+      mapBadge: '🧪 Tonics?!',
+      panel: '/img/breadventure/px-dodgy-dave.jpg?v=20261215',
+      panelAlt: 'Dodgy Dave opening his trench coat lined with bubbling suspect tonics',
+      badge: '🧪 MYTH-BUSTING QUIZ · SPOT DODGY SCIENCE · COINS, BREWS & RARE LOOT',
+      btn: '🧪 Inspect Dave\'s Tonics!',
+      text: 'Psst! Dave flicks open his trench coat lined with suspiciously fizzing bottles — each making a wild scientific claim. Spot which claims are genuinely solid IGCSE science and which are utter bunk!',
+      blurb: 'Inspect 3 of Dave\'s "miracle" bottles and decide whether each claim is Solid Science or Dodgy Bunk. Get at least 2 right to make him cough up a proper prize!'
+    },
+    {
+      id: 'vend0',
+      name: 'V.E.N.D.-0',
+      role: 'Antique First-Lab Automaton · Roaming Encounter',
+      icon: 'vend0',
+      tiredIcon: 'vend0',
+      mapBadge: '🤖 CAPTCHA!',
+      panel: '/img/breadventure/px-vend0.jpg?v=20261215',
+      panelAlt: 'V.E.N.D.-0 antique brass First-Lab vending machine on spindly legs in the meadow',
+      badge: '🤖 SCIENCE CAPTCHA · VERIFY YOU ARE NOT A ROBOT · COINS, BREWS & LOOT',
+      btn: '🤖 Take Science CAPTCHA!',
+      text: 'A walking 1,000-year-old First-Lab vending machine rattling through the meadow on spindly iron legs. It refuses to dispense anything until you prove you understand real science!',
+      blurb: 'Pass V.E.N.D.-0\'s 3×3 IGCSE Science CAPTCHA grid by selecting all 4 matching tiles. Pass to make it clunk out coins, brews, and occasional vintage gear!'
+    },
+    {
+      id: 'safety',
+      name: 'Sergeant Safety',
+      role: 'Meadow Lab Inspector · Roaming Encounter',
+      icon: 'safety',
+      tiredIcon: 'safety',
+      mapBadge: '🦺 Inspect!',
+      panel: '/img/breadventure/px-roam-safety.jpg?v=20261215',
+      panelAlt: 'Sergeant Safety in yellow hard-hat, goggles and hi-vis vest inspecting a Bunsen burner in the meadow',
+      badge: '🦺 SURPRISE LAB INSPECTION · PRACTICAL SAFETY · COINS, BREWS & LOOT',
+      btn: '🦺 Begin Lab Inspection!',
+      text: 'FWEET! Sergeant Safety blows a brass whistle and whips out a giant clipboard. Pass 3 practical lab-safety & method checks on the spot to earn an Official Meadow Safety Commendation!',
+      blurb: 'Spot the hazard or pick the safest IGCSE lab procedure across 3 quick inspections. Pass at least 2 of 3 for coins, brews and a shot at rare gear!'
+    }
+  ];
+
+  function todayRoamer(dayStr) {
+    try {
+      const ov = (typeof ADV !== 'undefined' && ADV.adminOpts && ADV.adminOpts().roamer) || '';
+      if (ov) {
+        const hit = ROAMERS.find(r => r.id === ov);
+        if (hit) return hit;
+      }
+    } catch (e) {}
+    const n = (typeof BL !== 'undefined' && BL.dayNum) ? BL.dayNum(dayStr || (typeof QE !== 'undefined' ? QE.TODAY : '')) : 0;
+    return ROAMERS[((n % ROAMERS.length) + ROAMERS.length) % ROAMERS.length];
+  }
+
+  /* Dodgy Dave's 6 IGCSE myth-busting tonics */
+  const DAVE_TONICS = [
+    { bottle: '⚡ Heavy-Drop Elixir', claim: '"Drink this so heavy cannonballs fall twice as fast as light ones in a vacuum!"', valid: false, why: 'Dodgy bunk! Without air resistance, ALL objects accelerate at the same gravitational field strength g (~10 m/s²) regardless of mass.' },
+    { bottle: '🧬 Enzyme Tonic', claim: '"Boil my digestive enzyme bottle to 100 °C to make the enzymes work twice as fast!"', valid: false, why: 'Dodgy bunk! High temperatures denature enzymes — changing the shape of their active site so the substrate no longer fits.' },
+    { bottle: '🫧 Acid-Neutraliser Fizz', claim: '"Reacting a metal carbonate with dilute acid produces a salt, water and carbon dioxide gas."', valid: true, why: 'Solid IGCSE Chemistry! Acid + metal carbonate → salt + water + CO₂ (which turns limewater cloudy).' },
+    { bottle: '🌿 Midnight Photosynthesis Juice', claim: '"Plants only respire at night — they completely stop respiring during the day!"', valid: false, why: 'Dodgy bunk! Living plant cells respire continuously 24 hours a day to release energy; they only photosynthesise in the light.' },
+    { bottle: '🔋 Current-Saver Drops', claim: '"In a series circuit, the current is the exact same value at every point around the loop."', valid: true, why: 'Solid IGCSE Physics! Series circuits have only one path, so current I is identical everywhere in the loop.' },
+    { bottle: '🧪 Pure Crude Oil Draft', claim: '"Crude oil is a single pure compound with one sharp boiling point!"', valid: false, why: 'Dodgy bunk! Crude oil is a mixture of many hydrocarbons of different chain lengths, separated by fractional distillation.' }
+  ];
+
+  /* V.E.N.D.-0's 4 rotating 3x3 IGCSE Science CAPTCHA puzzles (4 correct tiles per puzzle) */
+  const VEND_PUZZLES = [
+    {
+      prompt: 'Select ALL 4 tiles that are NOBLE GASES (Group 0) or INERT monatomic elements:',
+      tiles: [
+        { t: 'Helium (He)', ok: true }, { t: 'Chlorine (Cl₂)', ok: false }, { t: 'Neon (Ne)', ok: true },
+        { t: 'Oxygen (O₂)', ok: false }, { t: 'Argon (Ar)', ok: true }, { t: 'Sodium (Na)', ok: false },
+        { t: 'Nitrogen (N₂)', ok: false }, { t: 'Krypton (Kr)', ok: true }, { t: 'Hydrogen (H₂)', ok: false }
+      ],
+      why: 'Group 0 Noble Gases (He, Ne, Ar, Kr) have full outer electron shells, so they are unreactive monatomic gases!'
+    },
+    {
+      prompt: 'Select ALL 4 tiles that are EXOTHERMIC processes (transfer energy OUT to surroundings):',
+      tiles: [
+        { t: 'Combustion', ok: true }, { t: 'Photosynthesis', ok: false }, { t: 'Neutralisation', ok: true },
+        { t: 'Thermal decomposition', ok: false }, { t: 'Aerobic respiration', ok: true }, { t: 'Melting ice', ok: false },
+        { t: 'Hand-warmer oxidation', ok: true }, { t: 'Evaporating water', ok: false }, { t: 'Citric acid + NaHCO₃', ok: false }
+      ],
+      why: 'Combustion, neutralisation, respiration and oxidation all release heat to the surroundings (ΔH negative)!'
+    },
+    {
+      prompt: 'Select ALL 4 tiles that are TRANSVERSE WAVES (oscillations ⟂ direction of energy transfer):',
+      tiles: [
+        { t: 'Visible light', ok: true }, { t: 'Sound in air', ok: false }, { t: 'Radio waves', ok: true },
+        { t: 'Ultrasound', ok: false }, { t: 'X-rays', ok: true }, { t: 'Seismic P-waves', ok: false },
+        { t: 'Water ripples', ok: true }, { t: 'Compression spring', ok: false }, { t: 'Echo in a canyon', ok: false }
+      ],
+      why: 'All electromagnetic waves (light, radio, X-rays) and surface water ripples are transverse; sound & P-waves are longitudinal!'
+    },
+    {
+      prompt: 'Select ALL 4 organelles found in BOTH typical animal cells AND plant cells:',
+      tiles: [
+        { t: 'Nucleus', ok: true }, { t: 'Chloroplast', ok: false }, { t: 'Mitochondria', ok: true },
+        { t: 'Cellulose cell wall', ok: false }, { t: 'Cell membrane', ok: true }, { t: 'Permanent vacuole', ok: false },
+        { t: 'Ribosomes', ok: true }, { t: 'Starch grain', ok: false }, { t: 'Plasmid ring', ok: false }
+      ],
+      why: 'Both animal and plant cells have a nucleus, mitochondria, cell membrane and ribosomes — chloroplasts, cellulose cell walls and large permanent vacuoles are plant features!'
+    }
+  ];
+
+  /* Sergeant Safety's 5 IGCSE Lab Inspection scenarios */
+  const SAFETY_CASES = [
+    {
+      scene: '🔥 Bunsen Burner Left Unattended',
+      q: 'A student steps away from a roaring blue Bunsen flame to fetch tongs. What should they have done first?',
+      opts: [
+        { t: 'Close the air hole to switch to the visible yellow safety flame (or turn it off)', ok: true },
+        { t: 'Open the air hole even wider so the flame stays hot and ready', ok: false },
+        { t: 'Balance a plastic beaker over the chimney to mark it', ok: false }
+      ],
+      why: 'A roaring blue flame is almost invisible — closing the air hole switches to a bright yellow safety flame so nobody burns a sleeve!'
+    },
+    {
+      scene: '🧪 Heating Ethanol in a Chlorophyll Test',
+      q: 'You need to boil a leaf in flammable ethanol to remove chlorophyll before testing with iodine. How MUST you heat the ethanol?',
+      opts: [
+        { t: 'Turn OFF the Bunsen burner and heat the ethanol tube in a hot water bath', ok: true },
+        { t: 'Hold the open boiling tube directly over a roaring blue Bunsen flame', ok: false },
+        { t: 'Tilt the tube towards your lab partner so you can see it boil', ok: false }
+      ],
+      why: 'Ethanol is highly flammable! Always extinguish naked flames first and warm it safely in a beaker of hot water.'
+    },
+    {
+      scene: '🥽 Acid-Alkali Titration Check',
+      q: 'During a titration with dilute hydrochloric acid, when is it safe to push your safety goggles up onto your forehead?',
+      opts: [
+        { t: 'Never during the practical — keep goggles over your eyes until all chemicals are cleared away', ok: true },
+        { t: 'As soon as you finish pouring and are just reading the burette', ok: false },
+        { t: 'Whenever the acid is dilute rather than concentrated', ok: false }
+      ],
+      why: 'Even dilute acids can splash during swirling or eye-level burette readings — goggles stay on your eyes until the bench is tidy!'
+    },
+    {
+      scene: '📏 Measuring Liquid Volume Accurately',
+      q: 'To avoid parallax error when reading 25.0 cm³ of solution in a measuring cylinder, where should your eyes be?',
+      opts: [
+        { t: 'Level with the bottom of the curved meniscus on a flat bench', ok: true },
+        { t: 'Looking down from directly above the rim while holding the cylinder up', ok: false },
+        { t: 'Level with the very top edge where water clings to the glass', ok: false }
+      ],
+      why: 'Reading at eye level with the bottom of the meniscus on a flat surface prevents systematic parallax error.'
+    },
+    {
+      scene: '⚡ Electrical Circuit Overheating',
+      q: 'A filament lamp circuit starts getting unusually warm while you pause to write down a result. What is the best practical habit?',
+      opts: [
+        { t: 'Switch off the power supply between readings so resistance doesn\'t drift with heating', ok: true },
+        { t: 'Turn the voltage up to maximum so it reaches steady temperature faster', ok: false },
+        { t: 'Pour cold water over the variable resistor to cool it down', ok: false }
+      ],
+      why: 'Switching off between readings prevents wires/resistors from overheating (keeping temperature constant for Ohm\'s Law and preventing burns)!'
+    }
+  ];
+
+  async function grantRoamerPrize(win, rm, ctx, summaryHtml) {
+    const { S, ADV, BL, QE, ADV_ITEMS, coinsX, ui, persist, LOG, renderAll } = ctx;
+    const lvl = ADV.stats().l;
+    let got = [];
+    if (win) {
+      const coins = coinsX(Math.min(60, 15 + lvl * 2));
+      S.coins = S.coins + coins;
+      got.push(`${ui('coin', 15)} ${coins} coins`);
+      const bk = Object.keys(BL.BREWS), nb = Math.random() < .35 ? 2 : 1;
+      for (let n = 0; n < nb; n++) {
+        const b = bk[Math.floor(Math.random() * bk.length)];
+        S.brews[b] = (S.brews[b] || 0) + 1;
+        got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`);
+      }
+      if (Math.random() < .12) {
+        const items = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !i.exp && !(QE.game.bag || []).includes(i.id));
+        if (items.length) {
+          const it = items[Math.floor(Math.random() * items.length)];
+          QE.game.bag = (QE.game.bag || []).concat(it.id);
+          QE.game.lastLoot = it.id;
+          got.push(`${ui('chest', 15)} ${esc(it.name)}`);
+        }
+      }
+      QE.tally('wrestle_win');
+      LOG('•', `Passed ${rm.name}'s roaming encounter: ${got.map(g => g.replace(/<[^>]+>/g, '').trim()).join(', ')}`);
+    } else {
+      S.coins = S.coins + 3;
+      QE.tally('wrestle_loss');
+      LOG('•', `Tried ${rm.name}'s roaming encounter (+3 coins)`);
+    }
+    QE.gameChanged();
+    if (QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {});
+    const pool = QE.takePool(), stNow = ADV.stats();
+    if (pool.hp) S.health = Math.min(stNow.hp, S.health + pool.hp);
+    if (pool.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + pool.mana);
+    await persist();
+    const body = document.getElementById('dunBody'), m = document.getElementById('dunModal');
+    const isSq = rm.id === 'dave' || rm.id === 'vend0';
+    body.innerHTML = `<h2 style="margin:0">${win ? `You beat ${esc(rm.name)}!` : `${esc(rm.name)} gets the better of you!`}</h2>
+      <div style="margin:8px 0;border:2px solid #facc15;overflow:hidden;border-radius:4px;background:#18181b"><img src="${rm.panel}" alt="${esc(rm.panelAlt)}" style="display:block;width:100%;${isSq ? 'max-height:220px;object-fit:contain' : 'aspect-ratio:16/9;object-fit:cover'};image-rendering:pixelated"></div>
+      ${summaryHtml}
+      ${win ? `<p class="lt"><b>Prize:</b> ${got.join(' · ')}</p>` : `<p class="lt">+3 coins for having a go. A fresh roaming visitor arrives on Cakeland tomorrow!</p>`}
+      <button class="btn gold" id="wrDone">Back to the map →</button>`;
+    document.getElementById('wrDone').onclick = () => { m.classList.remove('on'); QE.busy = false; renderAll(); };
+  }
+
+  async function runRoamer(ctx) {
+    const rm = (ctx.roamerOverride && ROAMERS.find(r => r.id === ctx.roamerOverride)) || todayRoamer(ctx.QE.TODAY);
+    if (rm.id === 'flex') return ctx.wrestle();
+    const { S, QE, shared, isActiveTab, roamK, toast, persist, renderAll } = ctx;
+    if (!shared || !isActiveTab() || S.wrestleDay === QE.TODAY) return;
+    if (S.at !== roamK()) { toast(`<b>${esc(rm.name)}</b> just wandered onto a nearby square — catch up!`); renderAll(); return; }
+    S.wrestleDay = QE.TODAY;
+    const lockedOk = await persist();
+    if (!lockedOk) { S.wrestleDay = null; renderAll(); return; }
+
+    QE.busy = true;
+    const body = document.getElementById('dunBody'), m = document.getElementById('dunModal');
+    m.classList.add('on');
+
+    if (rm.id === 'dave') {
+      const picks = sh(DAVE_TONICS).slice(0, 3);
+      let idx = 0, score = 0;
+      const draw = () => {
+        const cur = picks[idx];
+        body.innerHTML = `<h2 style="margin:0">🧪 Dodgy Dave's Tonic Check (${idx + 1}/3)</h2>
+          <div class="small" style="color:#d4d4d8">Score: <b>${score}/${idx}</b> · Need at least 2/3 to win Dave's real stash!</div>
+          <div style="margin:8px 0;border:2px solid #a855f7;overflow:hidden;border-radius:4px;background:#18181b"><img src="${rm.panel}" alt="${esc(rm.panelAlt)}" style="display:block;width:100%;max-height:210px;object-fit:contain;image-rendering:pixelated"></div>
+          <div style="background:#27272a;border:2px solid #facc15;padding:10px 12px;margin:8px 0">
+            <div style="color:#facc15;font-weight:900;font-size:15px;margin-bottom:4px">${esc(cur.bottle)}</div>
+            <div style="font-size:15.5px;font-weight:700">${esc(cur.claim)}</div>
+          </div>
+          <div class="dopts">
+            <button class="dopt" data-dv="1">✓ Solid IGCSE Science — legit!</button>
+            <button class="dopt" data-dv="0">✗ Dodgy Bunk — total myth!</button>
+          </div>
+          <div id="wrFb"></div>`;
+        body.querySelectorAll('[data-dv]').forEach(b => b.onclick = () => {
+          const pickedValid = b.dataset.dv === '1', ok = pickedValid === cur.valid;
+          body.querySelectorAll('[data-dv]').forEach(x => { x.disabled = true; if ((x.dataset.dv === '1') === cur.valid) x.classList.add('right'); });
+          if (!ok) b.classList.add('wrong');
+          if (ok) score++;
+          idx++;
+          const done = idx >= picks.length;
+          document.getElementById('wrFb').innerHTML = `<div class="dx"><b class="${ok ? 'good' : 'bad'}">${ok ? 'Sharp eye!' : 'Dave nearly had you!'}</b> ${esc(cur.why)}</div>
+            <button class="btn gold" id="wrNext">${done ? 'See verdict →' : 'Next bottle →'}</button>`;
+          document.getElementById('wrNext').onclick = () => done
+            ? grantRoamerPrize(score >= 2, rm, ctx, `<p>${score >= 2 ? `You spotted <b>${score}/3</b> of Dave's claims! He grumbles, tips his purple hat, and hands over the genuinely good brews from his inside pocket.` : `You only spotted <b>${score}/3</b> — Dave snaps his trench coat shut with a wink and vanishes behind a hedge.`}</p>`)
+            : draw();
+          document.getElementById('wrNext').focus();
+        });
+      };
+      draw();
+      return;
+    }
+
+    if (rm.id === 'vend0') {
+      const pz = VEND_PUZZLES[Math.floor(Math.random() * VEND_PUZZLES.length)];
+      const tiles = sh(pz.tiles);
+      const picked = new Set();
+      let submitted = false;
+      const draw = () => {
+        body.innerHTML = `<h2 style="margin:0">🤖 V.E.N.D.-0 · Science CAPTCHA</h2>
+          <div class="small" style="color:#d4d4d8">Select all <b>4 matching tiles</b> to prove you aren't a rote-memorising robot!</div>
+          <div style="margin:8px 0;border:2px solid #38bdf8;overflow:hidden;border-radius:4px;background:#18181b"><img src="${rm.panel}" alt="${esc(rm.panelAlt)}" style="display:block;width:100%;max-height:190px;object-fit:contain;image-rendering:pixelated"></div>
+          <div style="background:#0f172a;border:2px solid #38bdf8;padding:8px 10px;margin:6px 0;font-weight:800;font-size:14.5px;color:#e0f2fe">${esc(pz.prompt)}</div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0">
+            ${tiles.map((t, i) => {
+              const on = picked.has(i);
+              let bg = on ? '#0284c7' : '#27272a', bd = on ? '#facc15' : '#52525b';
+              if (submitted) {
+                if (t.ok && on) { bg = '#15803d'; bd = '#4ade80'; }
+                else if (t.ok && !on) { bg = '#854d0e'; bd = '#facc15'; }
+                else if (!t.ok && on) { bg = '#991b1b'; bd = '#f87171'; }
+              }
+              return `<button type="button" data-vt="${i}" ${submitted ? 'disabled' : ''} style="padding:10px 6px;font:800 13px Barlow,Arial;border:2.5px solid ${bd};background:${bg};color:#fff;cursor:${submitted ? 'default' : 'pointer'};min-height:52px;line-height:1.2">${on ? '✓ ' : ''}${esc(t.t)}</button>`;
+            }).join('')}
+          </div>
+          ${submitted ? `<div id="wrFb"></div>` : `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="small" style="color:#d4d4d8">Selected: <b>${picked.size}/4</b></span><button type="button" class="btn gold" id="vVerify" ${picked.size === 0 ? 'disabled' : ''}>Verify Selection →</button></div>`}`;
+        body.querySelectorAll('[data-vt]').forEach(b => b.onclick = () => {
+          const i = +b.dataset.vt;
+          if (picked.has(i)) picked.delete(i); else picked.add(i);
+          draw();
+        });
+        const vb = document.getElementById('vVerify');
+        if (vb) vb.onclick = () => {
+          submitted = true;
+          let exact = true, rightHits = 0;
+          tiles.forEach((t, i) => {
+            if (t.ok && picked.has(i)) rightHits++;
+            if (t.ok !== picked.has(i)) exact = false;
+          });
+          const win = exact || (rightHits >= 3 && picked.size <= 4);
+          draw();
+          document.getElementById('wrFb').innerHTML = `<div class="dx"><b class="${win ? 'good' : 'bad'}">${exact ? 'BEEP-BOOP! 100% HUMAN SCIENTIST VERIFIED!' : win ? 'CLOSE ENOUGH — VERIFICATION ACCEPTED (3/4)!' : 'ACCESS DENIED! CAPTCHA FAILED.'}</b> ${esc(pz.why)}</div>
+            <button class="btn gold" id="wrNext">Collect machine output →</button>`;
+          document.getElementById('wrNext').onclick = () => grantRoamerPrize(win, rm, ctx, `<p>${win ? 'V.E.N.D.-0\'s brass flap clunks open with a proud chime, dispensing coins and vintage brews!' : 'V.E.N.D.-0 prints a tiny paper receipt reading "REVISE & RETRY TOMORROW" and clanks away across the grass.'}</p>`);
+          document.getElementById('wrNext').focus();
+        };
+      };
+      draw();
+      return;
+    }
+
+    if (rm.id === 'safety') {
+      const picks = sh(SAFETY_CASES).slice(0, 3);
+      let idx = 0, score = 0;
+      const draw = () => {
+        const cur = picks[idx], opts = sh(cur.opts);
+        body.innerHTML = `<h2 style="margin:0">🦺 Sergeant Safety · Inspection ${idx + 1}/3</h2>
+          <div class="small" style="color:#d4d4d8">Passed: <b>${score}/${idx}</b> · Pass at least 2/3 for your Safety Commendation!</div>
+          <div style="margin:8px 0;border:2px solid #facc15;overflow:hidden;border-radius:4px"><img src="${rm.panel}" alt="${esc(rm.panelAlt)}" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated"></div>
+          <div style="background:#27272a;border-left:4px solid #facc15;padding:9px 11px;margin:8px 0">
+            <div style="color:#facc15;font-weight:900;font-size:14px">${esc(cur.scene)}</div>
+            <div style="font-size:15px;font-weight:700;margin-top:3px">${esc(cur.q)}</div>
+          </div>
+          <div class="dopts">${opts.map((o, j) => `<button class="dopt" data-sf="${j}">${esc(o.t)}</button>`).join('')}</div>
+          <div id="wrFb"></div>`;
+        body.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => {
+          const j = +b.dataset.sf, ok = !!(opts[j] && opts[j].ok);
+          body.querySelectorAll('[data-sf]').forEach((x, xi) => { x.disabled = true; if (opts[xi] && opts[xi].ok) x.classList.add('right'); });
+          if (!ok) b.classList.add('wrong');
+          if (ok) score++;
+          idx++;
+          const done = idx >= picks.length;
+          document.getElementById('wrFb').innerHTML = `<div class="dx"><b class="${ok ? 'good' : 'bad'}">${ok ? '✓ Regulation Approved!' : '✗ FWEET! Safety Violation!'}</b> ${esc(cur.why)}</div>
+            <button class="btn gold" id="wrNext">${done ? 'Inspection report →' : 'Next bench →'}</button>`;
+          document.getElementById('wrNext').onclick = () => done
+            ? grantRoamerPrize(score >= 2, rm, ctx, `<p>${score >= 2 ? `<b>${score}/3 PASSED!</b> Sergeant Safety stamps your clipboard in emerald green and salutes crisply.` : `Only <b>${score}/3</b> passed — Sergeant Safety hands you a bright yellow safety leaflet and marches off.`}</p>`)
+            : draw();
+          document.getElementById('wrNext').focus();
+        });
+      };
+      draw();
+    }
+  }
+
+  /* ==================== 2. THREE INTERACTIVE UNDERWORLD / MINE DUNGEONS ==================== */
+  function awardBottomLoot(D, ctx) {
+    const { S, BL, QE, ADV_ITEMS, ui, k, MINE } = ctx;
+    if (k === MINE && S.under) return; // Mine bottom treasure only pays out once
+    if (k === MINE) { S.under = true; D.broke = true; }
+    const b = Math.random() < .5 ? 'fizz' : 'aura';
+    S.brews[b] = (S.brews[b] || 0) + 1;
+    D.got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`);
+    const pool = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !i.exp && !(QE.game.bag || []).includes(i.id));
+    if (pool.length) {
+      const it = pool[Math.floor(Math.random() * pool.length)];
+      QE.game.bag = (QE.game.bag || []).concat(it.id);
+      QE.game.lastLoot = it.id;
+      D.got.push(`${ui('chest', 15)} ${esc(it.name)}`);
+    } else {
+      S.coins += 10; D.coins += 10;
+    }
+  }
+
+  function finishInteractive(D, won, reasonHtml, ctx) {
+    const { S, QE, ADV, P, k, MINE, persist, renderAll, LOG, BL } = ctx;
+    if (D.coins > 0) S.coins += D.coins;
+    QE.gameChanged();
+    if (QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {});
+    const p = QE.takePool(), stNow = ADV.stats();
+    if (p.hp) S.health = Math.min(stNow.hp, S.health + p.hp);
+    if (p.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + p.mana);
+    persist();
+    LOG('•', `${P.name}: ${won ? 'cleared' : won === false ? 'rope/floor snapped' : 'banked early'} · ${D.right} right, +${D.coins} coins`);
+    const body = document.getElementById('dunBody'), m = document.getElementById('dunModal');
+    body.innerHTML = `${BL.dungeonSVG ? BL.dungeonSVG(k, won ? P.rooms.length : D.floor, { unlockedEnd: k === MINE && S.under }) : ''}
+      <h2 style="margin:0">${D.broke ? '⛏️ You break through to the Underworld!' : won ? `🏆 ${esc(P.name)} Cleared!` : won === false ? `💥 Run Ended in ${esc(P.name)}` : `🏃 Banked Your Haul!`}</h2>
+      ${D.broke ? `<p class="new">The last rock seam collapses into a glowing chamber! Behind it: a rusty lift cage, a long steel cable, and warm sulphur air rising from below. <b>The Underworld is open!</b> Stand at the Mine to ride the lift down any time.</p>` : ''}
+      ${reasonHtml}
+      <p>You answered <b>${D.right}</b> right${D.coins ? ` and banked <span class="lt">${D.coins} coins</span>` : ''}${D.got.length ? ', plus ' + D.got.map(g => `<span class="lt">${g}</span>`).join(', ') : ''}. Right answers here count towards securing spec points, just like a mission.</p>
+      <p class="small">The dungeon resets overnight — you can delve again tomorrow.</p>
+      <button class="btn gold" id="dunOut">Back to the map →</button>`;
+    document.getElementById('dunOut').onclick = () => { m.classList.remove('on'); QE.busy = false; renderAll(); };
+  }
+
+  /* Helper: ask a single real IGCSE question from ctx.nextQ() inside #dunBody */
+  function askRealQ(q, headerHtml, ctx, onDone) {
+    const { QE, S, DQ, lvLabel, shared, isActiveTab, persist } = ctx;
+    const body = document.getElementById('dunBody');
+    let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : sh(q.o.map((o, j) => [o, j === 0]));
+    if (q.svg && typeof DQ !== 'undefined') opts = DQ.order(opts, o => o[0]).opts;
+    body.innerHTML = `${headerHtml}
+      <div class="small" style="margin-bottom:4px">${lvLabel(q)}</div>
+      ${typeof DQ !== 'undefined' ? DQ.fig(q) : ''}
+      <div class="dq">${nuc((q.tf !== undefined ? 'True or false? ' : '') + q.q)}</div>
+      <div class="dopts">${opts.map(([t], j) => `<button class="dopt" data-idx="${j}">${nuc(t)}</button>`).join('')}</div>
+      <div id="dunFb"></div>`;
+    body.querySelectorAll('.dopt').forEach(b => b.onclick = () => {
+      if (!shared || !isActiveTab()) return;
+      const idx = +b.dataset.idx, ok = !!(opts[idx] && opts[idx][1]);
+      body.querySelectorAll('.dopt').forEach((o, j) => { o.disabled = true; if (opts[j] && opts[j][1]) o.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      QE.recordAnswer(q, ok);
+      let hurt = 0;
+      if (ok) { if (ctx.onRight) ctx.onRight(); }
+      else { hurt = Math.min(2, Math.max(0, S.health - 1)); S.health -= hurt; if (hurt > 0) persist(); }
+      document.getElementById('dunFb').innerHTML = `<div class="dx"><b class="${ok ? 'good' : 'bad'}">${ok ? '✓ Right!' : `✗ Wrong${hurt ? ` (−${hurt} Health)` : ''}.`}</b> ${nuc(q.x || '')}</div>
+        <button class="btn gold" id="dunNext">Continue →</button>`;
+      document.getElementById('dunNext').onclick = () => onDone(ok);
+      document.getElementById('dunNext').focus();
+    });
+  }
+
+  /* ---- 2A. CONCEPT D: ABANDONED MINE (12,4) — VERTICAL PUSH-YOUR-LUCK DIG SHAFT ---- */
+  function runMineShaft(ctx) {
+    const { S, P, k, QE, coinsX, FLOOR_COINS, persist } = ctx;
+    const NF = P.rooms.length;
+    const startDepth = Math.min((S.depth || {})[k] || 0, NF - 1);
+    const MULT = [1, 1.5, 2, 2.5, 3];
+    const D = { floor: startDepth, bag: 0, coins: 0, rope: 2, right: 0, got: [], stepInDepth: 0 };
+    const body = document.getElementById('dunBody'), m = document.getElementById('dunModal');
+    QE.busy = true; m.classList.add('on');
+    const qCtx = Object.assign({}, ctx, { onRight: () => { D.right++; if (D.right % 3 === 0) QE.earn({ mana: 1 }); } });
+
+    const shaftVisual = () => `<div style="background:#1c1917;border:2px solid #78350f;padding:8px;margin-bottom:8px;border-radius:4px">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:6px;flex-wrap:wrap;gap:6px">
+        <span><b>⛏️ Depth ${D.floor + 1}/${NF}:</b> ${esc(P.rooms[D.floor])}</span>
+        <span><b>Rope:</b> ${'❤️'.repeat(D.rope)}${'🖤'.repeat(2 - D.rope)} · <b>Unbanked Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span> (${MULT[D.floor]}×)</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(${NF},minmax(0,1fr));gap:4px">
+        ${P.rooms.map((rm, i) => {
+          const done = i < D.floor, cur = i === D.floor;
+          return `<div style="text-align:center;padding:5px 3px;font:800 11px Barlow,Arial;border:2px solid ${cur ? '#facc15' : done ? '#22c55e' : '#44403c'};background:${cur ? '#422006' : done ? '#14532d' : '#292524'};color:${cur ? '#fde047' : done ? '#86efac' : '#a8a29e'}">
+            D${i + 1} ${done ? '✓' : cur ? '⛏️' : i === NF - 1 ? '🔥' : '🪨'}<br><span style="font-size:9.5px">${MULT[i]}×</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+
+    const showShaftChoice = (justCleared) => {
+      body.innerHTML = `<h2 style="margin:0">⛏️ ${esc(P.name)} — Dig Shaft</h2>${shaftVisual()}
+        ${justCleared ? `<p class="lt">Depth ${D.floor} cracked! Your bag now holds <b>${D.bag} coins</b> (remembered checkpoint updated!).</p>` : `<p>Dig deeper through rock strata for bigger coin multipliers and the <b>Underworld Breakthrough</b> at Depth 5 — or haul your rope up at any time to bank your bag safely! Two wrong answers snap the rope (you lose half your unbanked bag).</p>`}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" class="btn gold" id="digBtn">⛏️ Dig Depth ${D.floor + 1} (${D.floor === NF - 1 ? '3 Qs · Final Seam!' : '2 Qs · ' + MULT[D.floor] + '×'})</button>
+          ${D.bag > 0 ? `<button type="button" class="btn alt" id="bankBtn" style="background:#16a34a;color:#fff">🏃 Haul Rope Up (Bank ${D.bag}c Safely)</button>` : ''}
+        </div>`;
+      document.getElementById('digBtn').onclick = () => { D.stepInDepth = 0; digNextQ(); };
+      if (document.getElementById('bankBtn')) document.getElementById('bankBtn').onclick = () => {
+        D.coins = D.bag;
+        finishInteractive(D, null, `<p>You haul the bucket safely to daylight with every coin intact! Next time you start at <b>Depth ${D.floor + 1}</b>.</p>`, ctx);
+      };
+    };
+
+    const digNextQ = () => {
+      const need = D.floor === NF - 1 ? 3 : 2;
+      const q = ctx.nextQ(D.floor);
+      if (!q) { D.coins = D.bag; return finishInteractive(D, true, '<p>You cleared every seam in the shaft!</p>', ctx); }
+      askRealQ(q, `${shaftVisual()}<h2 style="margin:0">⛏️ Breaking Rock Seam (${D.stepInDepth + 1}/${need})</h2>`, qCtx, ok => {
+        if (ok) {
+          D.stepInDepth++;
+          D.bag += coinsX(Math.round((FLOOR_COINS[D.floor] || 12) * 0.65 * MULT[D.floor]));
+          if (D.stepInDepth >= need) {
+            QE.tally('floors');
+            S.depth = S.depth || {};
+            S.depth[k] = Math.min(NF - 1, Math.max(S.depth[k] || 0, D.floor + 1));
+            if (D.floor === NF - 1) {
+              QE.mark('d:' + k);
+              D.coins = D.bag;
+              awardBottomLoot(D, ctx);
+              return finishInteractive(D, true, `<p>You shattered the final bedrock seam at <b>3× multiplier</b>!</p>`, ctx);
+            }
+            D.floor++;
+            persist();
+            showShaftChoice(true);
+          } else digNextQ();
+        } else {
+          D.rope--;
+          if (D.rope <= 0) {
+            const kept = Math.floor(D.bag / 2);
+            D.coins = kept;
+            finishInteractive(D, false, `<p><b>SNAP!</b> Your safety rope frayed under the rockfall. You salvaged half your bag (<b>${kept} coins</b>) and your checkpoint stays at <b>Depth ${D.floor + 1}</b> for tomorrow!</p>`, ctx);
+          } else digNextQ();
+        }
+      });
+    };
+    showShaftChoice(false);
+  }
+
+  /* ---- 2B. CONCEPT B & B+D HYBRID: WALKABLE 5x5 PIXEL ROOM (Bone Library 9,23 & Crystal Vault 11,17) ---- */
+  function runWalkableRoom(ctx, isHybrid) {
+    const { S, P, k, QE, coinsX, FLOOR_COINS, persist } = ctx;
+    const NF = P.rooms.length; // 3 floors
+    const MULT = [1, 2, 3];
+    const D = { floor: 0, bag: 0, coins: 0, hp: 2, right: 0, got: [] };
+    const body = document.getElementById('dunBody'), m = document.getElementById('dunModal');
+    QE.busy = true; m.classList.add('on');
+    const qCtx = Object.assign({}, ctx, { onRight: () => { D.right++; if (D.right % 3 === 0) QE.earn({ mana: 1 }); } });
+
+    // 3 handcrafted 5x5 room layouts per dungeon (0=floor, 1=wall)
+    const ROOM_WALLS = isHybrid
+      ? [
+          ['1,1', '3,1', '1,3', '3,3'],
+          ['2,0', '1,2', '3,2', '2,4'],
+          ['1,1', '2,1', '3,3', '1,3']
+        ]
+      : [
+          ['1,1', '1,3', '3,1', '3,3'],
+          ['2,1', '2,3', '1,2'],
+          ['1,1', '3,1', '2,2', '1,3']
+        ];
+
+    let room = null;
+    const initFloor = f => {
+      const walls = new Set(ROOM_WALLS[f % ROOM_WALLS.length]);
+      room = {
+        walls,
+        px: 0, py: 2,
+        chest: { x: 2, y: f === 1 ? 0 : 0, got: false },
+        guard: { x: 3, y: 2, calm: false },
+        key: isHybrid ? null : { x: 2, y: 4, got: false },
+        rope: isHybrid ? { x: 0, y: 0 } : null,
+        exit: { x: 4, y: 2 },
+        msg: isHybrid
+          ? `Floor ${f + 1} (${MULT[f]}×): Click adjacent tiles or use Arrow/WASD keys! Calm the 💎 Crystal Guardian to reach the 🪜 Ladder Deeper, grab the chest, or use 🏃 Escape Rope to bank safely.`
+          : `Floor ${f + 1}: Click adjacent tiles or use Arrow/WASD keys! Grab the 🗝️ Brass Key, loot the chest, calm the 🦴 Fossil Guard & reach the 🚪 Exit!`
+      };
+      // Make sure chest/key never sit on a wall
+      if (walls.has(`${room.chest.x},${room.chest.y}`)) room.chest = { x: 0, y: 4, got: false };
+      if (room.key && walls.has(`${room.key.x},${room.key.y}`)) room.key = { x: 4, y: 4, got: false };
+    };
+
+    const cleanupKey = () => { if (window._blRoomKey) { document.removeEventListener('keydown', window._blRoomKey); window._blRoomKey = null; } };
+    const endRun = (won, reason) => { cleanupKey(); finishInteractive(D, won, reason, ctx); };
+
+    const tryMove = (nx, ny) => {
+      if (!room || nx < 0 || nx > 4 || ny < 0 || ny > 4) return;
+      if (Math.abs(nx - room.px) + Math.abs(ny - room.py) !== 1) return;
+      if (room.walls.has(`${nx},${ny}`)) { room.msg = isHybrid ? 'Solid amethyst crystal wall!' : 'Packed limestone fossil shelves — walk around!'; drawRoom(); return; }
+
+      // Guard encounter (real IGCSE question!)
+      if (!room.guard.calm && nx === room.guard.x && ny === room.guard.y) {
+        cleanupKey();
+        const q = ctx.nextQ(D.floor);
+        if (!q) { room.guard.calm = true; room.px = nx; room.py = ny; drawRoom(); return; }
+        askRealQ(q, `<h2 style="margin:0">${isHybrid ? '💎 Crystal Lattice Guardian' : '🦴 Fossil Stack Guardian'} · Floor ${D.floor + 1}</h2><div class="small">Answer right to calm it peacefully and clear the path! (${D.hp} hearts left)</div>`, qCtx, ok => {
+          if (ok) {
+            room.guard.calm = true;
+            room.px = nx; room.py = ny;
+            const bonus = coinsX(Math.round((FLOOR_COINS[D.floor] || 10) * (isHybrid ? 0.6 * MULT[D.floor] : 0.7)));
+            D.bag += bonus;
+            room.msg = `✓ Guardian calmed! +${bonus} coins added to bag. ${isHybrid ? 'The 🪜 Ladder Deeper is now unguarded!' : 'The path to the Exit is clear!'}`;
+            drawRoom();
+          } else {
+            D.hp--;
+            if (D.hp <= 0) {
+              const kept = isHybrid ? Math.floor(D.bag / 2) : D.bag;
+              D.coins = kept;
+              return endRun(false, `<p>${isHybrid ? `The crystal floor cracked under the shockwave! You salvaged half your unbanked bag (<b>${kept} coins</b>).` : `Two wrong answers and the Bone Library doors gently sweep you back outside with the <b>${kept} coins</b> you found.`}</p>`);
+            }
+            room.msg = `✗ Wrong answer (−1 ❤️, ${D.hp} left)! Step into the Guardian again for a fresh question.`;
+            drawRoom();
+          }
+        });
+        return;
+      }
+
+      // Move onto tile
+      room.px = nx; room.py = ny;
+      if (!room.chest.got && nx === room.chest.x && ny === room.chest.y) {
+        room.chest.got = true;
+        const c = coinsX(Math.round((isHybrid ? 6 * MULT[D.floor] : 7 + D.floor * 3)));
+        D.bag += c;
+        room.msg = `🪙 Opened hidden chest: +${c} coins! (Bag: ${D.bag}c)`;
+      }
+      if (room.key && !room.key.got && nx === room.key.x && ny === room.key.y) {
+        room.key.got = true;
+        room.msg = `🗝️ Picked up the Brass Key! Now head to the 🚪 Exit Door on the east wall!`;
+      }
+      if (room.rope && nx === room.rope.x && ny === room.rope.y) {
+        D.coins = D.bag;
+        return endRun(null, `<p>You climbed the <b>🏃 Escape Rope</b> out of ${esc(P.name)} with every single coin safely banked!</p>`);
+      }
+      if (nx === room.exit.x && ny === room.exit.y) {
+        if (!isHybrid && room.key && !room.key.got) {
+          room.msg = '🔒 The Exit Door is locked! Grab the 🗝️ Brass Key first.';
+          drawRoom();
+          return;
+        }
+        if (!room.guard.calm) {
+          room.msg = '🛡️ Calm the Guardian before taking the stairs deeper!';
+          drawRoom();
+          return;
+        }
+        QE.tally('floors');
+        if (D.floor === NF - 1) {
+          QE.mark('d:' + k);
+          D.coins = D.bag + coinsX(FLOOR_COINS[D.floor] || 15);
+          awardBottomLoot(D, ctx);
+          return endRun(true, `<p>You conquered all 3 floors of <b>${esc(P.name)}</b> and claimed the deep vault treasure!</p>`);
+        }
+        D.floor++;
+        initFloor(D.floor);
+      }
+      drawRoom();
+    };
+
+    const drawRoom = () => {
+      cleanupKey();
+      const wallCol = isHybrid ? '#4c1d95' : '#57534e';
+      const floorCol = isHybrid ? '#1e1b4b' : '#292524';
+      const cells = [];
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+        const isW = room.walls.has(`${x},${y}`);
+        const isP = x === room.px && y === room.py;
+        const adj = Math.abs(x - room.px) + Math.abs(y - room.py) === 1 && !isW;
+        let glyph = '', bg = isW ? wallCol : floorCol, title = isW ? 'Wall' : 'Walkable tile';
+        if (isW) glyph = isHybrid ? '🔷' : '🧱';
+        else if (isP) { glyph = '🧙'; bg = '#15803d'; title = 'You'; }
+        else if (!room.guard.calm && x === room.guard.x && y === room.guard.y) { glyph = isHybrid ? '💎' : '🦴'; bg = '#7f1d1d'; title = 'Guardian (IGCSE Q)'; }
+        else if (!room.chest.got && x === room.chest.x && y === room.chest.y) { glyph = '🪙'; bg = '#713f12'; title = 'Treasure Chest'; }
+        else if (room.key && !room.key.got && x === room.key.x && y === room.key.y) { glyph = '🗝️'; bg = '#854d0e'; title = 'Brass Key'; }
+        else if (room.rope && x === room.rope.x && y === room.rope.y) { glyph = '🏃'; bg = '#0f766e'; title = 'Escape Rope (Bank Loot!)'; }
+        else if (x === room.exit.x && y === room.exit.y) { glyph = isHybrid ? '🪜' : (room.key && !room.key.got ? '🔒' : '🚪'); bg = '#312e81'; title = isHybrid ? 'Ladder Deeper' : 'Exit Door'; }
+        cells.push(`<button type="button" data-rx="${x}" data-ry="${y}" title="${title}" ${adj ? '' : 'disabled'} style="aspect-ratio:1;font-size:22px;display:flex;align-items:center;justify-content:center;border:2.5px solid ${adj ? '#facc15' : '#18181b'};background:${bg};color:#fff;cursor:${adj ? 'pointer' : 'default'};border-radius:4px;box-shadow:${adj ? 'inset 0 0 0 1px #fde04788' : 'none'}">${glyph}</button>`);
+      }
+      body.innerHTML = `<h2 style="margin:0">${isHybrid ? '💎' : '🦴'} ${esc(P.name)} · Floor ${D.floor + 1}/${NF} (${esc(P.rooms[D.floor])})</h2>
+        <div class="small" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:4px 0 8px">
+          <span><b>Hearts:</b> ${'❤️'.repeat(D.hp)}${'🖤'.repeat(2 - D.hp)} · <b>Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span>${isHybrid ? ` (${MULT[D.floor]}×)` : ''}</span>
+          <span>${room.key ? (room.key.got ? '🗝️ Key Held' : '🗝️ Find Key') : '🏃 Rope = Bank · 🪜 Ladder = Deeper'}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,56px);gap:5px;justify-content:center;background:#09090b;padding:10px;border:2px solid ${isHybrid ? '#38bdf8' : '#a8a29e'};border-radius:6px;margin:6px auto">${cells.join('')}</div>
+        <p style="font-size:13.5px;margin:8px 0;background:#27272a;padding:7px 10px;border-left:4px solid #facc15">${esc(room.msg)}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+          <span class="small">Tap a yellow-bordered square or press <b>Arrow / WASD</b> keys</span>
+          ${isHybrid && D.bag > 0 ? `<button type="button" class="btn alt" id="rmBank" style="background:#16a34a;color:#fff;padding:4px 10px;font-size:13px">🏃 Bank ${D.bag}c &amp; Leave</button>` : ''}
+        </div>`;
+      body.querySelectorAll('[data-rx]').forEach(b => b.onclick = () => tryMove(+b.dataset.rx, +b.dataset.ry));
+      if (document.getElementById('rmBank')) document.getElementById('rmBank').onclick = () => {
+        D.coins = D.bag;
+        endRun(null, `<p>You climbed the rope out of ${esc(P.name)} with <b>${D.bag} coins</b> safely banked!</p>`);
+      };
+      window._blRoomKey = e => {
+        if (!m.classList.contains('on')) return cleanupKey();
+        const k2 = e.key.toLowerCase();
+        const d = k2 === 'arrowup' || k2 === 'w' ? [0, -1] : k2 === 'arrowdown' || k2 === 's' ? [0, 1] : k2 === 'arrowleft' || k2 === 'a' ? [-1, 0] : k2 === 'arrowright' || k2 === 'd' ? [1, 0] : null;
+        if (d) { e.preventDefault(); tryMove(room.px + d[0], room.py + d[1]); }
+      };
+      document.addEventListener('keydown', window._blRoomKey);
+    };
+
+    initFloor(0);
+    drawRoom();
+  }
+
+  function runInteractiveDungeon(k, ctx) {
+    if (k === ctx.MINE) { runMineShaft(ctx); return true; }
+    if (k === '9,23') { runWalkableRoom(ctx, false); return true; }
+    if (k === '11,17') { runWalkableRoom(ctx, true); return true; }
+    return false;
+  }
+
+  return { ROAMERS, todayRoamer, runRoamer, runInteractiveDungeon };
+})();

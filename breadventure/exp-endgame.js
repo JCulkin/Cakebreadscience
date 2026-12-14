@@ -1487,18 +1487,28 @@ const BL_END = (() => {
     } else startAcoustic();
   }
 
-  /* ==================== STICKY NOTE + 3-PANEL FLASHBACK COMIC POPUP ==================== */
+  /* ==================== STICKY NOTE + 2-PANEL PIXEL / FLASHBACK COMIC POPUP ==================== */
+  const PX_NOTE_COMICS = {
+    1:  '/img/breadventure/px-comic-01-panel.jpg?v=20261215',
+    2:  '/img/breadventure/px-comic-02-panel.jpg?v=20261215',
+    4:  '/img/breadventure/px-comic-04-panel.jpg?v=20261215',
+    7:  '/img/breadventure/px-comic-07-panel.jpg?v=20261215',
+    14: '/img/breadventure/px-comic-14-panel.jpg?v=20261215'
+  };
   function openNotePopup(num, isNew) {
     const idx = Math.max(0, Math.min(13, (num | 0) - 1));
     const n = idx + 1;
     const noteText = ALL_14_NOTES[idx];
     const meta = NOTE_COMICS[idx] || { tag: 'First-Lab Memory', title: `Sticky Note #${n}` };
-    const comicSvg = renderNoteComic(n).replace('width="660" height="230"', 'style="display:block;width:100%;height:auto;border:2px solid #18181b;border-radius:4px;margin-top:8px"');
+    const pxPanel = PX_NOTE_COMICS[n] || '';
+    const comicSvg = pxPanel ? '' : renderNoteComic(n).replace('width="660" height="230"', 'style="display:block;width:100%;height:auto;border:2px solid #18181b;border-radius:4px;margin-top:8px"');
     if (typeof ADV !== 'undefined' && ADV.storyPopup) {
       ADV.storyPopup({
         kicker: isNew ? `New First-Lab Discovery · Sticky Note #${n}/14` : `First-Lab Archive · Sticky Note #${n}/14`,
         title: meta.title || `Sticky Note #${n}`,
         theme: 'clue',
+        panel: pxPanel,
+        panelAlt: `Sticky Note #${n}: ${meta.title || ''}`,
         badge: `🗒️ ${meta.tag.toUpperCase()} · FINAL 48 HOURS BEFORE YEAR 0`,
         body: `<div style="background:#fef9c3;border:2px solid #ca8a04;padding:8px 10px;color:#111;font-size:13.5px;line-height:1.45">${noteText}</div>${comicSvg}`,
         btn: isNew ? 'Pin to Sticky Note Archive →' : 'Close comic'

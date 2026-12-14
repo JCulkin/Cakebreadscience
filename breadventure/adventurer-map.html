@@ -235,8 +235,9 @@ table.st th{background:var(--soft)}
 <script src="exp-world.js?v=20261214g"></script>
 <script src="exp-systems.js?v=20261214d"></script>
 <script src="exp-dungeons.js?v=20261214d"></script>
-<script src="exp-endgame.js?v=20261214d"></script>
-<script src="adventurer-shell.js?v=20261214c"></script>
+<script src="exp-endgame.js?v=20261215"></script>
+<script src="adventurer-shell.js?v=20261215"></script>
+<script src="live-extras.js?v=20261215"></script>
 <script>
 ADV.nav('map');
 const S = ADV.S, icon = ADV.icon, ui = ADV.ui;
@@ -554,7 +555,7 @@ function renderMap() {
     hits += `<polygon class="hit" data-k="${k}" points="${hexPts(x, y)}"/>`;
   }
   /* fog also covers the sea round the edge of the map */
-  if (!DARK) { const RK = roamK(); if (vis.has(RK)) { const [rx, ry] = center(...unkey(RK)); things += `<ellipse cx="${rx}" cy="${ry + 12}" rx="13" ry="3.5" fill="#0004"/>` + img(icon(S.wrestleDay === QE.TODAY ? 'flexer_tired' : 'flexer'), rx - 20, ry - 30, 40, `class="idle"`) + `<text x="${rx}" y="${ry + 24}" text-anchor="middle" font-size="10" font-weight="900" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="3">${S.wrestleDay === QE.TODAY ? 'zzz' : '💪 Challenge!'}</text>`; } }
+  if (!DARK) { const RK = roamK(), rm = curRoamer(); if (vis.has(RK)) { const [rx, ry] = center(...unkey(RK)); const doneR = S.wrestleDay === QE.TODAY; things += `<ellipse cx="${rx}" cy="${ry + 12}" rx="13" ry="3.5" fill="#0004"/>` + img(icon(doneR ? rm.tiredIcon : rm.icon), rx - 20, ry - 30, 40, `class="idle"`) + `<text x="${rx}" y="${ry + 24}" text-anchor="middle" font-size="10" font-weight="900" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="3">${doneR ? 'zzz' : esc(rm.mapBadge)}</text>`; } }
   const seen = S.visited.map(unkey), sight = sightNow();
   for (let r = R0 - 2; r <= R1 + 1; r++) for (let c = -2; c <= COLS + 1; c++) {
     if (inL(c, r) || revealAll || seen.some(p => dist(p, [c, r]) <= sight) || (S.lifted || []).some(k => dist(unkey(k), [c, r]) <= 4)) continue;
@@ -749,6 +750,13 @@ let actionBusy = false;
    A tug-of-war: every right answer pushes his arm down, every wrong one lets him push yours. He gets stronger as you level up,
    so he's always a proper fight. Once a day; win a brew (or two), coins and sometimes a random item. */
 const roamK = () => BL.roamerAt(QE.TODAY);
+const curRoamer = () => (typeof BL_LIVE !== 'undefined' && BL_LIVE.todayRoamer) ? BL_LIVE.todayRoamer(QE.TODAY) : { id: 'flex', name: BL.ROAMER.name, role: 'Anaerobic Champion · Roaming Challenger', icon: 'flexer', tiredIcon: 'flexer_tired', mapBadge: '💪 Challenge!', panel: '/img/breadventure/px-roam-flex.jpg?v=20261215', panelAlt: 'Flex Lactic', badge: '💪 SCALES WITH YOUR LEVEL · WIN COINS, BREWS & RARE LOOT', btn: '💪 Arm Wrestle Now!', text: BL.ROAMER.text, blurb: BL.ROAMER.text };
+function runCurrentRoamer() {
+  if (typeof BL_LIVE !== 'undefined' && BL_LIVE.runRoamer) {
+    return BL_LIVE.runRoamer({ S, ADV, BL, QE, ADV_ITEMS, coinsX, ui, shared, isActiveTab, roamK, toast, persist, LOG, renderAll, wrestle });
+  }
+  return wrestle();
+}
 async function wrestle() {
   if (!shared || !isActiveTab() || actionBusy || S.wrestleDay === QE.TODAY) return;
   if (S.at !== roamK()) { toast(`<b>${BL.ROAMER.name}</b> just jogged off to flex on a nearby square — catch up with him!`); renderAll(); return; }
@@ -833,6 +841,15 @@ async function delve(k) {
   const LV = [1, 2, 3].map(l => cap(sh(all.filter(q => (q.lv || 1) === l)))), PLAN = [[1, 1, 2, 2], [1, 2, 2, 3], [2, 2, 3, 3]];
   const one = want => { for (const l of [want, want - 1, want + 1, want - 2, want + 2]) { const p = LV[l - 1]; if (p && p.length) return p.shift(); } return null; };
   const take = n => PLAN[Math.min(n, 2)].map(one).filter(Boolean).sort((a, b) => (a.lv || 1) - (b.lv || 1)).map(QE.inst);
+  if (typeof BL_LIVE !== 'undefined' && BL_LIVE.runInteractiveDungeon && (k === MINE || k === '9,23' || k === '11,17')) {
+    const nextQ = fl => {
+      const want = PLAN[Math.min(fl, 2)][Math.floor(Math.random() * 4)];
+      const q = one(want);
+      return q ? QE.inst(q) : null;
+    };
+    BL_LIVE.runInteractiveDungeon(k, { S, P, k, MINE, BL, QE, ADV, ADV_ITEMS, DQ: typeof DQ !== 'undefined' ? DQ : undefined, lvLabel, shared, isActiveTab, coinsX, FLOOR_COINS, ui, persist, renderAll, LOG, nextQ });
+    return;
+  }
   const NF = P.rooms.length, first = P.keep ? Math.min((S.depth || {})[k] || 0, NF - 1) : 0;   // the mine remembers how deep you got
   const D = { k, P, floor: first, qs: take(first), i: 0, ok: 0, no: 0, coins: 0, got: [], right: 0 };
   QE.busy = true;
@@ -949,7 +966,7 @@ function describe(k) {
     if (CRUMBS.includes(k) && S.chapter < 2) return { tp: 'A clue', name: 'Cake crumbs in the fog', text: 'A trail of crumbs and sprinkles leads north into the fog. Follow it.' };
     return { tp: 'Unexplored', name: layerOf(k) ? 'Darkness' : 'Fog', text: `You haven't been near here yet. Walk within ${sg} squares to see what's there.` };
   }
-  if (layerOf(k) === 0 && !P && k === roamK()) return { tp: 'Roaming challenger · moves every 90 minutes', name: BL.ROAMER.name, roam: true, text: BL.ROAMER.text };
+  if (layerOf(k) === 0 && !P && k === roamK()) { const rm = curRoamer(); return { tp: 'Roaming visitor · moves every 90 minutes', name: rm.name, roam: true, text: rm.text }; }
   if (P && P.type === 'cage' && S.chapter >= 2) return { tp: 'Empty cage', name: P.name, P, text: 'Empty now: you set the Professor free. Someone has left a thank-you note and a single sprinkle.' };
   if (P) return { tp: TYPE[P.type] + (P.science ? ' · ' + ADV.SCI[P.science] : '') + ((P.ch || 1) > S.chapter ? ' · Chapter ' + P.ch + ' (asleep)' : ''), name: P.name, P, text: P.text + ((P.ch || 1) > S.chapter ? ' <b>Asleep until the Professor is free.</b>' : '') };
   if (WATER.has(t)) return { tp: t === '#' ? 'Rock · no way through' : t === 'L' ? 'Lava · can\'t cross' : 'Water · can\'t cross', name: WATER_NAME[t][0], text: WATER_NAME[t][1], water: true };
@@ -969,10 +986,11 @@ function renderPanel() {
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter) h += S.boss[sel] === 0 ? `<div class="cap"><b>You beat it.</b> In your world it stays down${P.respawn ? ' until it comes back' : ' for good'}. Other students who weren't there when it fell still have to beat their own.</div>` : `<div class="bosshp"><i style="width:${S.boss[sel] / P.max * 100}%"></i></div><div class="cap">${S.boss[sel]} / ${P.max} health · hits back for about ${P.power}</div>`;
   h += `<p>${D.text}</p>`;
   if (D.roam) {
-    h += `<img class="px" src="${icon(S.wrestleDay === QE.TODAY ? 'flexer_tired' : 'flexer')}" width="84" alt="" style="display:block;margin:4px auto">`;
-    h += S.wrestleDay === QE.TODAY ? `<div class="loot">${ui('sword')} You've already arm-wrestled him today. He'll be wandering somewhere new tomorrow.</div>`
-      : `<div class="loot">${ui('sword')} <b>Arm wrestle:</b> a tug-of-war of questions from all three sciences. Right answers push his arm down; wrong ones let him push yours. He gets stronger as you level up. Win for coins, a brew (sometimes two) and maybe a random item. Once a day.</div>`
-        + (S.at === sel && shared ? `<div class="act"><button class="btn gold" id="wrGo">${ui('sword')} Challenge ${esc(BL.ROAMER.name)}!</button></div>` : `<div class="cap">Stand on his square to challenge him (he takes a step every 90 minutes).</div>`);
+    const rm = curRoamer(), isSq = rm.id === 'dave' || rm.id === 'vend0';
+    h += `<div style="margin:6px 0;border:2px solid #111;border-radius:4px;overflow:hidden;background:#18181b"><img src="${rm.panel}" alt="${esc(rm.panelAlt)}" style="display:block;width:100%;${isSq ? 'max-height:200px;object-fit:contain' : 'aspect-ratio:16/9;object-fit:cover'};image-rendering:pixelated"></div>`;
+    h += S.wrestleDay === QE.TODAY ? `<div class="loot">${ui('sword')} You've already completed today's encounter with <b>${esc(rm.name)}</b>. A fresh visitor arrives on Cakeland tomorrow!</div>`
+      : `<div class="loot">${ui('sword')} <b>${esc(rm.role)}:</b> ${esc(rm.blurb)}</div>`
+        + (S.at === sel && shared ? `<div class="act"><button class="btn gold" id="wrGo">${esc(rm.btn)}</button></div>` : `<div class="cap">Stand on their square to start the encounter (they take a step every 90 minutes).</div>`);
   }
   if (D.chest) { const C = chestKind(sel); h += `<div class="loot">${ui('chest')} <b>Might hold:</b> ${C.coins[0]}–${C.coins[1]} coins and a ${C.odds}. Walking onto it opens it straight away (no extra move).${chestAt(sel).t === 'wood' ? ' Not every wooden chest is what it seems…' : ''}${chestAt(sel).m && FX().mimic ? ` <b>${ui('eye')} You can see its teeth: it's a mimic.</b> It won't get a bite in, though.` : ''}</div>`
     + (layerOf(sel) && !S.under && layerOf(S.at) === 0 ? `<div class="cap">It's in the Underworld: you'll need to dig through the Abandoned Mine first.</div>` : ''); }
@@ -1061,7 +1079,7 @@ function renderPanel() {
   else if (sel !== last) h += `<div class="cap" style="margin-top:8px">No way there yet through the squares you've uncovered. Explore closer first.</div>`;
   pn.innerHTML = h; pn.classList.add('on');
   if ($('dunGo')) $('dunGo').onclick = () => { if (shared && isActiveTab()) delve(sel); };
-  if ($('wrGo')) $('wrGo').onclick = () => { if (shared && isActiveTab()) wrestle(); };
+  if ($('wrGo')) $('wrGo').onclick = () => { if (shared && isActiveTab()) runCurrentRoamer(); };
   if ($('sceneBtn')) $('sceneBtn').onclick = () => openStoryScene(sel);
   if ($('uwStepBtn')) $('uwStepBtn').onclick = () => stepThroughUwDoor(sel);
   if ($('rideBtn')) $('rideBtn').onclick = () => { if (shared && isActiveTab()) ride($('rideBtn').dataset.to); };
@@ -1139,11 +1157,15 @@ function renderAdmin() {
         ${[1, 2, 3].map(ch => `<button class="btn ${S.chapter === ch ? 'gold' : 'alt'}" data-adch="${ch}" style="padding:3px 9px">Ch. ${ch}</button>`).join('')}
       </div>
       <div class="cap" style="margin-top:4px">Updates only your own account so you can inspect Chapter 1, Chapter 2 bosses &amp; Old Reactor, or Chapter 3.</div></div>
+    <div class="loot"><b>Roaming NPC today:</b> <b>${esc(curRoamer().name)}</b> (at <code>${roamK()}</code>)<br>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">
+        ${[['', 'Auto'], ['flex', '💪 Flex'], ['dave', '🧪 Dave'], ['vend0', '🤖 V.E.N.D.-0'], ['safety', '🦺 Safety']].map(([id, lbl]) => `<button class="btn ${(o.roamer || '') === id ? 'gold' : 'alt'}" data-adroam="${id}" style="padding:3px 8px;font-size:12.5px">${lbl}</button>`).join('')}
+      </div></div>
     <div class="act" style="display:flex;flex-wrap:wrap;gap:6px">
       <button class="btn alt" id="adLift" ${S.under ? 'disabled' : ''}>${ui('lift')} ${S.under ? 'Underworld lift open' : 'Open the Underworld lift for me'}</button>
       <button class="btn alt" id="adJump">${layerOf(S.at) ? '⬆ Jump to Cakelab' : '⬇ Jump to Underworld'}</button>
       <button class="btn alt" id="adHeal">${ui('heart')} Full Health &amp; mana</button>
-      <button class="btn alt" id="adFlex" ${S.wrestleDay === QE.TODAY ? '' : 'disabled'}>💪 Reset Flex Lactic</button>
+      <button class="btn alt" id="adFlex" ${S.wrestleDay === QE.TODAY ? '' : 'disabled'}>🔄 Reset Today's Roamer</button>
     </div>`;
   $('panel').classList.add('on');
   $('pClose').onclick = () => { $('panel').classList.remove('on'); renderAll(); };
@@ -1159,7 +1181,11 @@ function renderAdmin() {
   $('adLift').onclick = () => { S.under = true; apply(`${ui('lift')} The mine lift is open for you.`); };
   $('adJump').onclick = () => { const to = layerOf(S.at) ? BL.HOME : LIFT; S.under = true; S.at = to; if (!S.visited.includes(to)) S.visited.push(to); peek = null; apply(layerOf(to) ? '⬇ Teleported to the Underworld Mine Lift.' : '⬆ Teleported back to the Cakelab.'); renderLegend(); centreOnMe(); };
   $('adHeal').onclick = () => { const s = ADV.stats(); S.health = s.hp; S.mana = s.mana; apply('Full Health and mana.'); };
-  $('adFlex').onclick = () => { S.wrestleDay = null; apply('💪 Flex Lactic reset — ready to arm-wrestle again!'); };
+  $('adFlex').onclick = () => { S.wrestleDay = null; apply('🔄 Today\'s roaming encounter reset — ready to challenge again!'); };
+  $('panel').querySelectorAll('[data-adroam]').forEach(b => b.onclick = () => {
+    ADV.setAdmin({ roamer: b.dataset.adroam });
+    apply(`Roaming visitor set to ${b.dataset.adroam ? curRoamer().name : 'Daily Auto-Rotation'}.`);
+  });
   $('panel').querySelectorAll('[data-adch]').forEach(b => b.onclick = async () => {
     const ch = +b.dataset.adch, tNum = BL.dayNum(QE.TODAY), beat = { _v: 1 };
     if (ch >= 2) BL.CH1.forEach(k => { beat[k] = tNum; });
@@ -1430,7 +1456,8 @@ function openStoryScene(k) {
       kicker: S.chapter >= 3 ? 'Chapter 3 · Ancient Gate Resonating' : 'Cakeland Border · Brass Conduit Match',
       title: 'The Ancient Gate',
       theme: 'dusk',
-      pics: [{ src: icon('gate'), w: 96, alt: 'The Ancient Gate' }, { src: icon('ventpipe'), w: 74, alt: 'Brass Conduit' }],
+      panel: '/img/breadventure/px-ancient-gate.jpg?v=20261215',
+      panelAlt: 'Ancient stone archway glowing with blue Year 0 containment runes overlooking the eastern sea channel',
       badge: S.chapter >= 3 ? '✓ BRASS CONDUIT FITS THE CONTAINMENT RUNES!' : '🔧 BRASS CONDUIT RECOVERED — CALM CH. 2 MISCONCEPTIONS TO OPEN',
       body: `<p>As you hold up the First-Lab <b>brass conduit</b> recovered from the Underworld Vent Pipe, the blue Year 0 containment runes along the Ancient Gate flare brightly in resonance.</p>
         <p>${S.chapter >= 3 ? 'The eastern crossing toward <b>Copper Sulphate Shallows</b> and <b>The Cracking Oil-Fields</b> is aligned and ready for the mainland opening!' : 'Professor Cake\'s blueprints match the conduit sockets cleanly — calm the three waking Chapter 2 Misconceptions across Cakeland to complete the crossing.'}</p>`,
@@ -1441,7 +1468,8 @@ function openStoryScene(k) {
       kicker: 'The Pre-Spec Trio · Chemistry & Calorimetry',
       title: 'Crumbmaw the Dragon',
       theme: 'dusk',
-      pics: [{ src: icon('dragonzz'), w: 112, alt: 'Crumbmaw asleep' }],
+      panel: '/img/breadventure/px-crumbmaw-sleep.jpg?v=20261215',
+      panelAlt: 'Crumbmaw snoozing peacefully curled around a towering cake hoard in snowy Cold Store Hills',
       badge: '🔥 GOLD = 0 kJ/g · CAKE = GLORIOUS CHEMICAL ENERGY',
       body: `<p>${P.text}</p><p>Ancient scorch marks ring the Cold Store snow. For 1,000 years the Cake bloodline quietly hauled Revision Sponges up here on solstices to keep the Calorimetric Dragon in balance — until the Underworld Seal cracked.</p>`,
       btn: 'Back away quietly →'
@@ -1542,19 +1570,22 @@ async function arrive(k, from, mvKind) {
   S.at = k; if (!S.visited.includes(k)) S.visited.push(k);
   if (chestAt(k)) { await openChest(k); return true; }
   if (layerOf(k) === 0 && k === roamK() && k !== from) {
+    const rm = curRoamer();
     if (S.wrestleDay === QE.TODAY) {
-      toast(`${ui('sword')} <b>${BL.ROAMER.name}</b> is catching his breath here. You've already arm-wrestled him today!`);
+      toast(`${ui('sword')} <b>${esc(rm.name)}</b> is resting here. You've already completed today's roaming encounter!`);
     } else if (ADV.storyPopup) {
       ADV.storyPopup({
-        kicker: 'Roaming Challenger · One-Day Match',
-        title: BL.ROAMER.name,
+        kicker: 'Roaming Visitor · Daily Cakeland Rotation',
+        title: rm.name,
         theme: 'day',
-        speaker: 'Flex Lactic · Anaerobic Champion',
-        portrait: icon('flexer'),
-        badge: '💪 SCALES WITH YOUR LEVEL · WIN COINS, BREWS & RARE LOOT',
-        body: `<p>${BL.ROAMER.taunts[Math.floor(Math.random() * BL.ROAMER.taunts.length)]}</p><p>${BL.ROAMER.text}</p>`,
-        btn: '💪 Arm Wrestle Now!',
-        onAction: () => setTimeout(() => wrestle(), 40),
+        panel: rm.panel,
+        panelAlt: rm.panelAlt,
+        speaker: rm.role,
+        portrait: icon(rm.icon),
+        badge: rm.badge,
+        body: `<p>${rm.id === 'flex' ? BL.ROAMER.taunts[Math.floor(Math.random() * BL.ROAMER.taunts.length)] : rm.text}</p><p>${rm.blurb}</p>`,
+        btn: rm.btn,
+        onAction: () => setTimeout(() => runCurrentRoamer(), 40),
         secondaryBtn: 'Maybe later'
       });
     }
@@ -1642,7 +1673,8 @@ async function arrive(k, from, mvKind) {
       kicker: 'Underworld Discovery · Safe Camp',
       title: 'The Thermal Springs',
       theme: 'under',
-      pics: [{ src: icon('camp'), w: 84, alt: 'Miner\'s Rest' }, { src: icon('shop'), w: 84, alt: 'Mole-Folk Stall' }, { src: icon('puddle'), w: 84, alt: 'Bubbling Spring' }],
+      panel: '/img/breadventure/px-thermal-springs.jpg?v=20261215',
+      panelAlt: 'Warm turquoise Thermal Springs underground camp with glowing lanterns, Mole-Folk Stall and steaming kettle',
       badge: '♨️ SAFE GROUND · NO WILD CRITTERS · REST, BUY BREWS & SEARCH THE SPRING',
       body: `<p>Warm geothermal mist rises off clear mineral pools lit by miners' lanterns. No wild critters dare wander in here.</p>
         <p>Rest by the kettle at <b>The Miner's Rest</b>, stock up on brews at <b>The Mole-Folk Stall</b>, or see what <b>The Bubbling Spring</b> burps up from deep below.</p>`,
@@ -2028,8 +2060,16 @@ function showJournal() {
   const foundSeal = visited.has('13,23');
   const bosses = Object.entries(BL.PLACES).filter(([, P]) => P.type === 'boss');
   const calmed = bosses.filter(([k]) => S.boss[k] === 0);
-  const sights = [['13,23', 'First-Lab Vent Pipe (Cake\'s Goggle)'], ['0,4', 'Broken Bridge (Prefect Vance)'], ['13,18', 'The Crystal Arch'], ['10,24', 'The Great Fossil'], ['3,27', 'The Giant Geode'], ['8,28', 'The Root Tangle'], ['0,19', 'West Blast Door'], ['14,17', 'Gallery Blast Door'], ['12,25', 'Deep Vault Door'], ['3,31', 'Flooded Door'], ['16,31', 'The Great Rockfall'], ['18,7', 'The Ancient Gate']];
+  const sights = [['13,23', 'First-Lab Vent Pipe (Cake\'s Goggle)'], ['0,4', 'Broken Bridge (Prefect Vance)'], ['7,0', 'Crumbmaw Asleep (Cold Store)'], ['13,18', 'The Crystal Arch'], ['10,24', 'The Great Fossil'], ['3,27', 'The Giant Geode'], ['8,28', 'The Root Tangle'], ['0,19', 'West Blast Door'], ['14,17', 'Gallery Blast Door'], ['12,25', 'Deep Vault Door'], ['3,31', 'Flooded Door'], ['16,31', 'The Great Rockfall'], ['18,7', 'The Ancient Gate']];
   const discoveredSights = sights.filter(([k]) => vis.has(k) || visited.has(k));
+  const JOURNAL_COMICS = [
+    { num: 1, title: '#1 · 3 cm Standard Metre', img: '/img/breadventure/px-comic-01-panel.jpg?v=20261215', unlock: () => S.chapter >= 1, note: 'Junior Tech Log (T−48h): Maintenance drones shaved 3 cm off the Standard Metre! Every Lab City doorway is slightly too short, and Clockfields pendulums run 4 minutes early.' },
+    { num: 2, title: '#2 · Specific Heat Tea', img: '/img/breadventure/px-comic-02-panel.jpg?v=20261215', unlock: () => calmed.length >= 1 || S.chapter >= 2, note: 'Junior Tech Log (T−44h): Aluminium kettle boiled way faster than the high-specific-heat water flask — scorching the desk and startling the humming sourdough starter.' },
+    { num: 4, title: '#4 · M.A.R.V.-42 & Sourdough', img: '/img/breadventure/px-comic-04-panel.jpg?v=20261215', unlock: () => S.chapter >= 2 || !!S.under, note: 'Junior Tech Log (T−36h): Locked in the dark First-Lab cellar for 1,000 years with a dripping pipe and a humming sourdough starter, M.A.R.V.-42 grew deeply philosophical.' },
+    { num: 7, title: '#7 · Year 0 Great Schism', img: '/img/breadventure/px-comic-07-panel.jpg?v=20261215', unlock: () => !!S.under || foundSeal, note: 'Junior Tech Log (T−24h): Inspector Rote slammed the Emergency Lockdown lever mid-cycle while Archimedes Cake yelled to stop — rupturing the Containment Vessel!' },
+    { num: 14, title: '#14 · Torn Final Chapter', img: '/img/breadventure/px-comic-14-panel.jpg?v=20261215', unlock: () => foundSeal || S.chapter >= 3, note: 'A. Cake\'s Journal (T−0h): Rote tore the final chapter out of the Unified Textbook. Scavengers later built Lab City from scattered Bio, Chem & Phys pages — forgetting they were once one book.' }
+  ];
+  const unlockedComics = JOURNAL_COMICS.filter(c => IS_ADMIN() || c.unlock());
   const body = `
     <div style="background:#fff;border:2px solid #111;padding:9px 11px;margin:8px 0">
       <div style="font:900 13px 'Barlow Condensed',Arial;text-transform:uppercase;color:#7c3aed;letter-spacing:.8px;margin-bottom:6px">Story Chapters · Currently Chapter ${S.chapter}</div>
@@ -2042,13 +2082,34 @@ function showJournal() {
       </div>
     </div>
     <div style="background:#fff;border:2px solid #111;padding:9px 11px;margin:8px 0">
-      <div style="font:900 13px 'Barlow Condensed',Arial;text-transform:uppercase;color:#0f766e;letter-spacing:.8px;margin-bottom:6px">Misconceptions Calmed (${calmed.length} / ${bosses.length})</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px">
+      <div style="font:900 13px 'Barlow Condensed',Arial;text-transform:uppercase;color:#0f766e;letter-spacing:.8px;margin-bottom:6px">🖼️ Illustrated Boss Empathy Album (${calmed.length} / ${bosses.length} Calmed)</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:7px">
         ${bosses.map(([k, P]) => {
           const done = S.boss[k] === 0;
+          const pImg = BOSS_PANEL[k];
           return done
-            ? `<button type="button" class="ch-btn" data-jscene="${k}" style="display:flex;align-items:center;gap:6px;padding:5px 7px;font-size:12.5px;background:#ecfdf5"><img src="${icon(P.icon + '_down')}" width="26" style="image-rendering:pixelated" alt=""><span><b>${esc(P.name.replace(/^The /, ''))}</b><br><small style="color:#0f766e">Read truth →</small></span></button>`
-            : `<div style="display:flex;align-items:center;gap:6px;padding:5px 7px;font-size:12px;background:#f4f4f5;border:1.5px dashed #a1a1aa;color:#71717a"><img src="${icon('shadow')}" width="22" style="image-rendering:pixelated;opacity:.5" alt=""><span>${(P.ch || 1) <= S.chapter && vis.has(k) ? esc(P.name.replace(/^The /, '')) : '???'}</span></div>`;
+            ? `<button type="button" class="ch-btn" data-jscene="${k}" style="display:block;padding:0;overflow:hidden;text-align:left;background:#ecfdf5;border:2px solid #0f766e;border-radius:4px">
+                ${pImg ? `<img src="${pImg}" alt="${esc(P.name)}" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated">` : ''}
+                <div style="padding:4px 6px;font-size:11.5px;line-height:1.2"><b>✓ ${esc(P.name.replace(/^The /, ''))}</b><br><span style="color:#0f766e">Replay scene →</span></div>
+              </button>`
+            : `<div style="overflow:hidden;background:#1e1b2e;border:1.5px dashed #71717a;border-radius:4px;color:#a1a1aa">
+                <div style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#0f172a"><img src="${icon('shadow')}" width="30" style="image-rendering:pixelated;opacity:.45" alt=""></div>
+                <div style="padding:4px 6px;font-size:11px;line-height:1.2">${(P.ch || 1) <= S.chapter && vis.has(k) ? esc(P.name.replace(/^The /, '')) : '??? (Unbeaten)'}</div>
+              </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div style="background:#fff;border:2px solid #111;padding:9px 11px;margin:8px 0">
+      <div style="font:900 13px 'Barlow Condensed',Arial;text-transform:uppercase;color:#ca8a04;letter-spacing:.8px;margin-bottom:6px">🗒️ First-Lab Sticky Note Pixel Comics (${unlockedComics.length} / ${JOURNAL_COMICS.length})</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:7px">
+        ${JOURNAL_COMICS.map((c, idx) => {
+          const open = IS_ADMIN() || c.unlock();
+          return open
+            ? `<button type="button" class="ch-btn" data-jcomic="${idx}" style="display:block;padding:0;overflow:hidden;text-align:left;background:#fefce8;border:2px solid #ca8a04;border-radius:4px">
+                <img src="${c.img}" alt="${esc(c.title)}" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated">
+                <div style="padding:4px 6px;font-size:11.5px;line-height:1.2"><b>${esc(c.title)}</b><br><span style="color:#a16207">Read comic →</span></div>
+              </button>`
+            : `<div style="overflow:hidden;background:#27272a;border:1.5px dashed #71717a;border-radius:4px;color:#a1a1aa;padding:14px 8px;text-align:center;font-size:11.5px">🔒 Sticky Note #${c.num}<br><small>Progress further to unlock</small></div>`;
         }).join('')}
       </div>
     </div>
@@ -2059,7 +2120,7 @@ function showJournal() {
     </div>`;
   const m = ADV.storyPopup({
     kicker: `Breadventure Land · Day ${S.dayNo || 1}`,
-    title: 'Field Journal & Clues',
+    title: 'Field Journal & Collectible Album',
     badge: foundSeal ? '🔎 CLUE LOGGED: CAKE\'S SULPHUR-STAINED GOGGLE + BRASS CONDUIT' : S.chapter >= 2 ? '🧭 LEAD: DESCEND THE ABANDONED MINE TO FIND WHY CAKE SMELLS OF SULPHUR' : `🔑 CHAPTER 1: ${ADV.keys()}/3 KEY PIECES HELD`,
     body,
     btn: 'Back to the map →'
@@ -2077,13 +2138,30 @@ function showJournal() {
     if (m._dismiss) m._dismiss(false); else m.remove();
     openStoryScene(k);
   });
+  m.querySelectorAll('[data-jcomic]').forEach(b => b.onclick = () => {
+    const c = JOURNAL_COMICS[+b.dataset.jcomic]; if (!c) return;
+    if (m._dismiss) m._dismiss(false); else m.remove();
+    ADV.storyPopup({
+      kicker: `First-Lab Archive · Sticky Note #${c.num}/14`,
+      title: c.title,
+      theme: 'clue',
+      panel: c.img,
+      panelAlt: c.title,
+      badge: '🗒️ FINAL 48 HOURS BEFORE THE YEAR 0 GREAT SCHISM',
+      body: `<div style="background:#fef9c3;border:2px solid #ca8a04;padding:8px 10px;color:#111;font-size:13.5px;line-height:1.45">${esc(c.note)}</div>`,
+      btn: '← Back to Field Journal',
+      onAction: () => setTimeout(() => showJournal(), 20),
+      secondaryBtn: 'Close'
+    });
+  });
 }
 function showReport() {
   const ev = BL.eventOf(shared && BL.world ? BL.world.day : QE.TODAY);
   const rawLines = S.report ? BL.safeReport(S.report) : FIRST_REPORT;
   const hasNewLoot = rawLines.some(l => /defeated!|item|chest/i.test(l));
   $('repTitle').innerHTML = `${ui('scroll', 22)} Morning Dispatch · Day ${S.dayNo || 1}`;
-  $('report').innerHTML = `<div style="display:flex;gap:10px;align-items:center;background:#1c1917;border:1.5px solid #facc15;padding:8px 10px;margin-bottom:10px;font-family:Barlow,Arial,sans-serif">
+  $('report').innerHTML = `<div style="margin:0 0 10px;border:2px solid #facc15;border-radius:4px;overflow:hidden"><img src="/img/breadventure/px-morning-dispatch.jpg?v=20261215" alt="Sunrise over Cakeland Island with carrier pigeons bringing the Morning Dispatch" style="display:block;width:100%;max-height:145px;object-fit:cover;image-rendering:pixelated"></div>`
+    + `<div style="display:flex;gap:10px;align-items:center;background:#1c1917;border:1.5px solid #facc15;padding:8px 10px;margin-bottom:10px;font-family:Barlow,Arial,sans-serif">
       <img src="${icon(S.chapter >= 2 ? 'prof' : 'dragonzz')}" width="44" style="image-rendering:pixelated;flex:none" alt="">
       <div style="font-size:13px;line-height:1.35">
         <div style="color:#facc15;font-weight:800;text-transform:uppercase;letter-spacing:.8px">Chapter ${S.chapter} · ${S.chapter < 2 ? `${ADV.keys()}/3 Key Pieces` : S.chapter < 3 ? `${BL.CH2.filter(k => S.boss[k] === 0).length}/3 Misconceptions Calmed` : 'Across the Broken Bridge'}</div>
@@ -2091,7 +2169,7 @@ function showReport() {
       </div>
     </div>` + rawLines.join('')
     + `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-family:Barlow,Arial,sans-serif">
-      <button type="button" class="btn alt" id="repJournal" style="margin-top:0;font-size:13.5px;padding:5px 10px">📖 Field Journal</button>
+      <button type="button" class="btn alt" id="repJournal" style="margin-top:0;font-size:13.5px;padding:5px 10px">📖 Field Journal &amp; Album</button>
       ${hasNewLoot ? `<a class="btn alt" href="adventurer-wardrobe.html" style="margin-top:0;font-size:13.5px;padding:5px 10px">${ui('shirt', 15)} Wardrobe →</a>` : ''}
     </div>`;
   if ($('repJournal')) $('repJournal').onclick = () => { $('modal').classList.remove('on'); showJournal(); };
