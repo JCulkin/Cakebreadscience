@@ -79,11 +79,9 @@ description: Breadventure Land (breadventure/) — the revision game, its engine
 
 ## Admin pieces for the game
 - `/admin/showcase.html` = everything in the game drawn live from the files (staging-only — 404-blocked on live `cakebreadscience.com` via `netlify.toml`).
+- `/admin/quest-tree.html` = live Quest Progress Tree (Chapters 1–11 ordered tree + floating side-quest bubbles with student completion rosters, routed through `CBSNet`).
 - Admin → Breadventure Land tab: players, bosses, give extra moves, drop/remove chests, run tonight's night now.
 - Admin → Students → a student → "Their character" (gear, bag, map state, last night's report, activity log `users/{uid}.questing.log`).
 
-## Pre-Release Check Notes (from MAIN — 14 Dec 2026)
-MAIN ran a full non-game audit + cleanup (`0eb1f7b`) and intentionally left `breadventure/` untouched for this chat. Before the next release (`staging` → `main`), please run a full bug, rules, and anti-bloat pass on `breadventure/`:
-1. **Hardened Firebase rules alignment (`firebase/database.rules.json`, `firebase/firestore.rules`):** verify every `breadventure/` write complies with the new rules — `bland/state/$uid/{beat,chapter}`, `bland/world/lock/dayNum`, `bonus` conservation, `specQuiz.hide` anti-tamper, `specQuizBoard/$uid` (`name <= 40`, `hide`), and **child-scoped `school/.read`** (confirm nothing in `breadventure/` reads bare `school` or `school/review`).
-2. **Shared-PC & `CBSNet`/`CBSUI` cleanup:** ensure every sign-out path calls `CBSNet.clearSession()` (no leaked `localStorage`/`sessionStorage` keys across students), route all Firebase reads/writes through `CBSNet` (including `mergeMaps` on nested Firestore maps & `reportSaveFailure` on failure), and replace duplicate local `esc`/`within`/`IS_LIVE` helpers with `CBSUI`/`CBSNet` where loaded. Remove any dead/unused code or duplicate sprite/data blocks in `breadventure/` and `staging-review/breadventure-graphics.html`.
-3. **Verify locally before pushing:** run `node tools/test/audit_static.js`, `python tools/test/links.py .`, zero `4SD0`/`4BI1`/`4CH1`/`4PH1` codes in `.html`, AND local Playwright (`python -m http.server 8765 --bind 127.0.0.1`, then `python tools/test/e2e_journeys.py` and `python tools/test/smoke.py`), plus confirm GitHub Actions is green after pushing.
+## Pre-Release Check Status (14 Dec 2026)
+- MAIN's 14 Dec pre-release checklist is completed and verified on `staging`: all `breadventure/` writes align with hardened Firestore/RTDB rules (`name <= 40`, `xp/coins` caps, `specQuiz.hide` anti-tamper & admin-unhide sync, UTC+2 `dayNum` guard, zero bare `school` reads), every sign-out scrubs `CBSNet.clearSession()` + Breadventure local/session keys, `admin/quest-tree.html` uses `CBSNet`, bare `GCSE` copy fixed to `IGCSE`, dead helpers removed, and static/link/Playwright suites pass locally.

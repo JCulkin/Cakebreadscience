@@ -114,7 +114,7 @@
           <h3 style="margin-top:0">Spec points secured</h3>
           <div id="sci"></div>
           <p class="small" style="margin-top:10px">A point is secured when you get its questions right first time on two different days — flashcards rated Good or Easy on two different days count for up to half. Each one adds 1 to its stat for good.</p>
-          <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="showMe"> Show me on the leaderboards</label>
+          <label class="small" id="showMeWrap" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="showMe"> <span id="showMeLbl">Show me on the leaderboards</span></label>
         </div>
         <div class="card">
           <h3 style="margin-top:0" id="lootTitle">Newest loot</h3>
@@ -214,7 +214,11 @@ function renderProfile() {
   if ($('brews')) $('brews').innerHTML = !ADV.can('shop') ? `<span class="small">${ui('lock')} Brews and the Tuck Shop open at level ${ADV.unlockLv('shop')}.</span>`
     : Object.entries(S.brews || {}).filter(([, q]) => q).map(([n, q]) => `${ui((BL.BREWS[n] || {}).px || 'flask')} ${(BL.BREWS[n] || {}).name || n} ×${q}`).join('<br>') || 'None';
   if ($('coins')) $('coins').textContent = S.coins;
-  if ($('showMe')) $('showMe').checked = !QE.prog.hide;
+  if ($('showMe')) {
+    $('showMe').checked = !QE.prog.hide;
+    $('showMe').disabled = !!QE.hideLocked;
+    if ($('showMeLbl')) $('showMeLbl').textContent = QE.hideLocked ? 'Hidden from leaderboards (ask your teacher to unhide)' : 'Show me on the leaderboards';
+  }
 }
 renderProfile();
 
@@ -301,21 +305,18 @@ if (S.missionsToday) {
   else $('cText').innerHTML = `${cd.n ? `${cd.n} of ${target} cards today. ` : ''}${target} cards → ${won ? 'a loot drop' : '+1 move and a loot drop'}.`;
 }
 $('mText').insertAdjacentHTML('beforeend', QE.revisedToday() ? '' : ' <b>Your first mission today also gives +1 move.</b>');
-$('sci').innerHTML = [['b', 'Biology', 'Health'], ['c', 'Chemistry', 'Magic'], ['p', 'Physics', 'Strength']].map(([k, n, st]) =>
-  `<div class="sci"><div class="top"><span style="color:var(--${k})">${n}</span><span>${S.secured[k]} / ${ADV.TOTAL[k]}</span></div><div class="bar"><i style="width:${S.secured[k] / ADV.TOTAL[k] * 100}%;background:var(--${k})"></i></div><small>→ ${st}</small></div>`).join('');
-
-const it = S.lastLoot && ADV_ITEMS.find(i => i.id === S.lastLoot);
-if (it) $('loot').innerHTML = `<div class="loot"><img class="px" src="${PIXEL.item(it.id)}" alt=""><div><b>${it.name}</b><br><span class="small">${ADV_TAG(it)}${ADV_STATS_TXT(it) ? ' · ' + ADV_STATS_TXT(it) : ''} · ${it.d}</span><br><a href="adventurer-wardrobe.html">Wear it →</a></div></div>`;
-else { $('lootTitle').textContent = 'Loot'; $('loot').innerHTML = `<p style="font-size:15px">Every mission drops an item. Finish today's mission to see what you get.</p>`; }
-$('brews').innerHTML = !ADV.can('shop') ? `<span class="small">${ui('lock')} Brews and the Tuck Shop open at level ${ADV.unlockLv('shop')}.</span>`
-  : Object.entries(S.brews).filter(([, q]) => q).map(([n, q]) => `${ui((BL.BREWS[n] || {}).px || 'flask')} ${(BL.BREWS[n] || {}).name || n} ×${q}`).join('<br>') || 'None';
-$('coins').textContent = S.coins;
-$('showMe').checked = !QE.prog.hide;
-$('showMe').onchange = () => QE.setHide(!$('showMe').checked);
+$('showMe').onchange = () => {
+  if (!QE.setHide(!$('showMe').checked)) {
+    $('showMe').checked = !QE.prog.hide;
+    $('showMe').disabled = !!QE.hideLocked;
+  } else {
+    renderProfile();
+  }
+};
 
 /* 7-day leaderboard + Main Characters right on My Adventurer (no extra landing-page hop) */
 {
-  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const esc = window.CBSUI && CBSUI.esc ? CBSUI.esc : (t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
   const faceOf = r => r.look ? PIXEL.portrait(r.look) : PIXEL.portrait(PIXEL.DEFAULT);
   const LEG = [['syringe', 'Biology', 'B'], ['pebble', 'Chemistry', 'C'], ['dodgeball', 'Physics', 'P']];
   let boardUid;

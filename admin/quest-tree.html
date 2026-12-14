@@ -77,12 +77,11 @@ let DB = null, RT = null;
 async function loadLive() {
   $('treeMount').innerHTML = '<div style="padding:20px;background:#fff;border:2px solid #111">Loading live student progress from Firebase…</div>';
   try {
-    const [us, blSnap] = await Promise.all([
-      DB.collection('users').get(),
-      RT.ref('bland').once('value')
+    const [us, bl] = await Promise.all([
+      window.CBSNet && CBSNet.fsList ? CBSNet.fsList('users', 15000) : DB.collection('users').get(),
+      window.CBSNet && CBSNet.rtGet ? CBSNet.rtGet('bland', 15000) : RT.ref('bland').once('value').then(s => s.val())
     ]);
-    const bl = blSnap.val() || {};
-    const states = bl.state || {}, pubs = bl.pub || {}, exps = bl.exp || {};
+    const states = (bl && bl.state) || {}, pubs = (bl && bl.pub) || {}, exps = (bl && bl.exp) || {};
     const admins = window.ADMIN_EMAILS || [];
     const students = [];
     const seenUids = new Set();
@@ -129,7 +128,7 @@ $('reloadBtn').onclick = loadLive;
 
 auth.onAuthStateChanged(u => {
   $('who').innerHTML = u ? `${esc(u.email)} <button type="button" id="so">Sign out</button>` : '';
-  if (u) $('so').onclick = () => auth.signOut();
+  if (u) $('so').onclick = () => { if (window.CBSNet && CBSNet.clearSession) CBSNet.clearSession(); auth.signOut(); };
   const isAdmin = u && (window.ADMIN_EMAILS || []).includes(u.email);
   $('gate').hidden = isAdmin;
   $('app').hidden = !isAdmin;
@@ -144,8 +143,8 @@ auth.onAuthStateChanged(u => {
     $('gateBtn').innerHTML = '';
     return;
   }
-  DB = firebase.firestore();
-  RT = firebase.database();
+  DB = window.CBSNet ? CBSNet.fsDb() : firebase.firestore();
+  RT = window.CBSNet ? CBSNet.rtDb() : firebase.database();
   loadLive();
 });
 </script>

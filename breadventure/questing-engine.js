@@ -171,7 +171,7 @@ const QE = (() => {
   const listeners = [];
   const emit = () => listeners.forEach(f => { try { f(); } catch (e) { console.error(e); } });
   let busy = false;
-  const within = (p, ms = 10000) => new Promise((ok, no) => {
+  const within = (p, ms = 10000) => (window.CBSNet && CBSNet.within) ? CBSNet.within(p, ms) : new Promise((ok, no) => {
     const t = setTimeout(() => no(new Error('timeout')), ms);
     Promise.resolve(p).then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); });
   });
@@ -257,8 +257,9 @@ const QE = (() => {
   }
   /* one letter per started spec point for the spec tracker (One spec, 10 Nov): s secured, r rusty, l learning */
   function pointSummary() { const o = {}; for (const k in POINT_QS) { const st = pointState(k); if (st.started) o[k] = st.rusty ? 'r' : st.secured ? 's' : 'l'; } return o; }
-  const googleName = () => { const n = (FB.user && FB.user.displayName || 'Student').trim().split(/\s+/); return n[0] + (n.length > 1 ? ' ' + n[n.length - 1][0] + '.' : ''); };
-  function boardName() { return GAME.nick && !checkName(GAME.nick) ? cleanName(GAME.nick) : googleName(); }
+  const googleName = () => { const n = (FB.user && FB.user.displayName || 'Student').trim().split(/\s+/); return (n[0] + (n.length > 1 ? ' ' + n[n.length - 1][0] + '.' : '')).slice(0, 40); };
+  function boardName() { return (GAME.nick && !checkName(GAME.nick) ? cleanName(GAME.nick) : googleName()).slice(0, 40); }
+  const isAdminUser = () => !!(FB.user && FB.user.email && (Array.isArray(window.ADMIN_EMAILS) ? window.ADMIN_EMAILS : ['culkincakebread@gmail.com', 'stem@elevenschool.com']).includes(FB.user.email));
   let lastRemoteSync = 0;
   async function reloadRemote(ms = 6000) {
     if (!FB.ok || !FB.user) return false;
@@ -267,6 +268,7 @@ const QE = (() => {
     const data = (snap && snap.exists && snap.data()) || {};
     const remote = Object.assign(blank(), data.specQuiz || {}), remoteG = Object.assign(gblank(), data.questing || {});
     PROG = mergeProg(PROG, remote); cardsV++;
+    if (data.specQuiz && 'hide' in data.specQuiz) PROG.hide = !!data.specQuiz.hide;   // respect admin unhiding
     GAME = mergeGame(GAME, remoteG, false);
     if ((remoteG.updatedAt || 0) >= (GAME.updatedAt || 0)) writeLookLocal(GAME);
     lastRemoteSync = Date.now();
@@ -289,6 +291,9 @@ const QE = (() => {
         ls.set(progKey(FB.user.uid), PROG); ls.set(gameKey(FB.user.uid), GAME);
       } catch (e) { /* proceed with local merge if read times out */ }
     }
+    /* Clamp numeric counters to Firebase rule ceilings so valid student saves never hit PERMISSION_DENIED */
+    PROG.xp = Math.max(0, Math.min(500000, Math.round(PROG.xp || 0)));
+    GAME.coins = Math.max(0, Math.min(100000, Math.round(GAME.coins || 0)));
     const st = securedStats();
     const body = {
       email: FB.user.email || null, displayName: FB.user.displayName || null, lastAccess: new Date().toISOString(),
@@ -323,10 +328,20 @@ const QE = (() => {
   let saveTimer = null;
   function save(now) { writeLocal(); clearTimeout(saveTimer); if (now) return saveRemote(); saveTimer = setTimeout(saveRemote, 600); return Promise.resolve(); }
 
+  function scrubSharedSession() {
+    if (window.CBSNet && typeof CBSNet.clearSession === 'function') CBSNet.clearSession();
+    try { ['cbs.adventurer.v1', 'cbs.questbar.min', 'cbs.bland.tab', 'cbs.bland.admin'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+    try {
+      ['cbs.questing.toast', 'cbs.adv.legendChk', 'cbs.questing.reloaded'].forEach(k => sessionStorage.removeItem(k));
+      Object.keys(sessionStorage).filter(k => k.startsWith('cbs.work.') || k.startsWith('cbs.gseen.')).forEach(k => sessionStorage.removeItem(k));
+    } catch (e) {}
+  }
+
   async function onUser(u) {
     FB.user = u; FB.known = true;
     const before = sig();
     if (!u) {
+      if (uid0) scrubSharedSession();
       ls.del(UID_KEY); uid0 = null; if (window.CBSCourse) CBSCourse.update(null, null);
       writeLookLocal(null);
       PROG = readProg(null); cardsV++; GAME = readGame(null); FB.status = 'local';
@@ -339,6 +354,7 @@ const QE = (() => {
         const anonG = readGame(null);
         const hasAnonGame = !!(anonG.coins || (anonG.bag && anonG.bag.length) || (anonG.pool && (anonG.pool.hp || anonG.pool.mana)));
         PROG = mergeProg(mergeProg(remote, readProg(u.uid)), readProg(null)); cardsV++;
+        if (data.specQuiz && 'hide' in data.specQuiz) PROG.hide = !!data.specQuiz.hide;   // respect admin unhiding
         GAME = mergeGame(remoteG, readGame(u.uid), false);
         if (hasAnonGame) GAME = mergeGame(GAME, anonG, true);
         writeLookLocal(GAME);
@@ -375,7 +391,10 @@ const QE = (() => {
     } catch (e) { console.warn('Firebase unavailable', e); FB.ok = false; }
   }
   function signIn() { if (!FB.ok) return Promise.reject(new Error('offline')); return FB.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
-  function signOut() { return FB.ok ? FB.auth.signOut() : Promise.resolve(); }
+  function signOut() {
+    scrubSharedSession();
+    return FB.ok ? FB.auth.signOut() : Promise.resolve();
+  }
 
   /* ---------- progress maths ---------- */
   const qWeight = q => ('tf' in q ? 0.5 : 1);
@@ -487,7 +506,13 @@ const QE = (() => {
     return Object.assign(s, { rustyP, withQ, totalQ: QUESTIONS.length });
   }
   /* secured spec points per science, as the Adventurer uses them: { b, c, p } */
-  function setHide(h) { PROG.hide = !!h; PROG.updatedAt = Date.now(); save(true); }
+  /* Once hide is true, Firestore/RTDB rules forbid non-admins from flipping it back to false, so guard against PERMISSION_DENIED. */
+  function setHide(h) {
+    const next = !!h;
+    if (!next && PROG.hide && !isAdminUser()) return false;
+    PROG.hide = next; PROG.updatedAt = Date.now(); save(true);
+    return true;
+  }
   function securedBySci() { const p = securedStats().per; return { b: p.Biology, c: p.Chemistry, p: p.Physics }; }
 
   /* ---------- answering ---------- */
@@ -728,7 +753,7 @@ const QE = (() => {
 
   return {
     get prog() { return PROG; }, get game() { return GAME; }, get user() { return FB.user; }, get status() { return FB.status; }, get known() { return FB.known; },
-    get online() { return FB.ok; }, set busy(v) { busy = !!v; }, get busy() { return busy; },
+    get online() { return FB.ok; }, set busy(v) { busy = !!v; }, get busy() { return busy; }, get hideLocked() { return !!PROG.hide && !isAdminUser(); },
     get TODAY() { return refreshClock(); }, get WEEK() { refreshClock(); return WEEK; }, get LAST7() { refreshClock(); return LAST7; },
     RUST_DAYS, MISSION_LEN, POINTS, POINT_QS, tally, mark, log, onChange: f => listeners.push(f), checkName, cleanName, googleName, boardName, requestName,
     signIn, signOut, save, reloadRemote, reconcileLocal, within, rtGet, setHide, gameChanged, syncLook: () => { if (syncLookIntoGame()) save(); },

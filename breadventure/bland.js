@@ -583,8 +583,7 @@ function roamerAt(day, mins) {
 
 /* ===================== reading and writing the shared world ===================== */
 let db = null, uid = null, world = null, pubs = {}, states = {}, myRev = null;
-const ref = p => db.ref('bland' + (p ? '/' + p : ''));
-const within = (p, ms = 12000) => new Promise((ok, no) => {
+const within = (p, ms = 12000) => (window.CBSNet && CBSNet.within) ? CBSNet.within(p, ms) : new Promise((ok, no) => {
   const t = setTimeout(() => no(new Error('timeout')), ms);
   Promise.resolve(p).then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); });
 });
@@ -790,6 +789,8 @@ async function runNightIfDue(force) {
   if (!force && world.day >= tNow) return null;
   const tNum = dayNum(tNow);
   const nowRef = () => (window.CBSNet && CBSNet.now ? CBSNet.now() : Date.now());
+  /* RTDB rules require dayNum * 86400000 <= now + 5400000 (+90 min UTC): wait cleanly if a UTC+2 browser crosses local midnight early */
+  if (!force && !isAdminOrLocal() && tNum * 86400000 > nowRef() + 5100000) return null;
   const lock = await rtTx('bland/world/lock', cur => (cur && cur.day === tNow && nowRef() - cur.at < 120000) ? undefined : { day: tNow, dayNum: tNum, by: uid, at: { '.sv': 'timestamp' } }, 12000).catch(e => { throw stepErr('Night lock (bland/world/lock)', e); });
   if (!lock.committed) return null;
   await load();

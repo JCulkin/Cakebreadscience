@@ -1138,7 +1138,7 @@ const BL_END = (() => {
         title: g.name,
         theme: 'clue',
         badge: g.badge,
-        body: `<p><b>${esc(g.guard)}:</b> <i>${esc(g.line)}</i></p><p>Pass one quick GCSE Science check to clear the bureaucratic jam and unlock this Lab City gate permanently (+20c &amp; +10 Guild Rep).</p>`,
+        body: `<p><b>${esc(g.guard)}:</b> <i>${esc(g.line)}</i></p><p>Pass one quick IGCSE Science check to clear the bureaucratic jam and unlock this Lab City gate permanently (+20c &amp; +10 Guild Rep).</p>`,
         btn: '🔬 Answer Gate Check →',
         onAction: startCheck,
         secondaryBtn: 'Later'
