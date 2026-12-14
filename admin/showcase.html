@@ -374,7 +374,7 @@ body{padding-bottom:72px}
 <script src="/breadventure/adventurer-pixel.js?v=20261214b"></script>
 <script src="/breadventure/bland.js?v=20261214b"></script>
 <script src="/breadventure/exp-sprites.js?v=20261214e"></script>
-<script src="/breadventure/exp-world.js?v=20261214e"></script>
+<script src="/breadventure/exp-world.js?v=20261214f"></script>
 <script src="/breadventure/exp-systems.js?v=20261214b"></script>
 <script src="/breadventure/exp-dungeons.js?v=20261214b"></script>
 <script src="/breadventure/exp-endgame.js?v=20261214b"></script>
@@ -598,28 +598,30 @@ function build() {
   }
 
   /* ==================== TOP HALF · PART 1: ALL DECISIONS FOR YOUR REVIEW ==================== */
-  BLOCKS.push(`<div id="part1-decisions" class="half-banner dec"><div><span class="pill">TOP HALF · NEEDS YOUR INPUT</span><h2>Part 1 · Decisions, Inside-Panel Art &amp; Playable Dungeon Demos</h2><p>Every open decision is right here at the top — literally shown right above its Keep / Tweak / Cut buttons. Vote, add notes, then click <b>📋 Copy Review Feedback</b> on the bottom bar. Everything already settled lives cleanly below in Part 2.</p></div><a class="btn alt sm" href="#part2-settled">↓ Jump to Part 2 (Settled)</a></div>`);
+  BLOCKS.push(`<div id="part1-decisions" class="half-banner dec"><div><span class="pill">TOP HALF · NEEDS YOUR INPUT</span><h2>Part 1 · Complete Chapters 1 &amp; 2 Pixel Inside-Panel Overhaul (10 Panels)</h2><p>All 3 tweaks you asked for (official Professor Cake, funnier Dodgy Dave, more pixelly 3 cm Comic) PLUS every early Chapter 1 &amp; Chapter 2 story &amp; boss popup students encounter — all shown full-size inside our standard game popup frame. Everything you just approved (V.E.N.D.-0, Lab City Grid, Equilibrium Spring Random A/B, all 3 Playable Dungeons &amp; Ch. 1–11 Quest Tree) is cleanly promoted below to Part 2!</p></div><a class="btn alt sm" href="#part2-settled">↓ Jump to Part 2 (Settled)</a></div>`);
 
   const storyPic = (src, alt = '', w = 88) => src ? `<img src="${src}" width="${w}" alt="${esc(alt)}">` : '';
-  const davePx = '/img/breadventure/px-dodgy-dave.jpg?v=20261214e';
-  const vend0Px = '/img/breadventure/px-vend0.jpg?v=20261214e';
-  const ch1PanelPx = '/img/breadventure/px-ch1-freed-panel.jpg?v=20261214e';
-  const comic1PanelPx = '/img/breadventure/px-comic-01-panel.jpg?v=20261214e';
-  const superbugPanelPx = '/img/breadventure/px-superbug-panel.jpg?v=20261214e';
-  const eqSpringPx = studioSrc('world', 'lm_eq_spring');
-  const cropContinent = (vb, tagId) => {
-    if (!hasExp || !BL_EXP.renderContinentSVG) return '';
-    const rawSvg = BL_EXP.renderContinentSVG({ wxId: 'rain', fogOn: false, showNames: false, showcase: true, layers: { place: true, boss: true, gate: true, event: true, roam: false, uw: false } });
-    const inner = rawSvg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
-      .replace(/id="ep(\d+)"/g, `id="${tagId}_ep$1"`).replace(/href="#ep(\d+)"/g, `href="#${tagId}_ep$1"`);
-    return `<svg viewBox="${vb}" style="display:block;width:100%;height:auto;overflow:hidden;background:#3b8ec2;border:2px solid #111;border-radius:4px" role="img" aria-label="Zoomed live map preview">${inner}</svg>`;
+  const V = '?v=20261214f';
+  const PXS = {
+    ch1Intro:   '/img/breadventure/px-ch1-intro-panel.jpg' + V,
+    ch1Freed:   '/img/breadventure/px-ch1-freed-panel.jpg' + V,
+    spore:      '/img/breadventure/px-boss-spore-panel.jpg' + V,
+    granitus:   '/img/breadventure/px-boss-granitus-panel.jpg' + V,
+    hydra:      '/img/breadventure/px-boss-hydra-panel.jpg' + V,
+    rustwyrm:   '/img/breadventure/px-boss-rustwyrm-panel.jpg' + V,
+    halflife:   '/img/breadventure/px-boss-halflife-panel.jpg' + V,
+    seal:       '/img/breadventure/px-ch2-underworld-seal.jpg' + V,
+    dave:       '/img/breadventure/px-dodgy-dave.jpg' + V,
+    vend0:      '/img/breadventure/px-vend0.jpg' + V,
+    comic1:     '/img/breadventure/px-comic-01-panel.jpg' + V,
+    superbug:   '/img/breadventure/px-superbug-panel.jpg' + V
   };
+  window.__PXS = PXS;
 
-  /* Existing Breadventure Land popup general format — with BIG crisp Nano Banana pixel-cartoon art in the inside panel! */
   const renderGamePopupPreview = ({ kicker, title, theme, imgSrc, imgAlt, aspect, badge, body, btnTxt }) => {
-    const bg = theme === 'dusk' ? '#fff7ed' : theme === 'clue' ? '#fefce8' : '#fffdf5';
-    const bdr = theme === 'dusk' ? '#b45309' : theme === 'clue' ? '#ca8a04' : '#111';
-    const kickCol = theme === 'dusk' ? '#b45309' : theme === 'clue' ? '#92400e' : '#005e22';
+    const bg = theme === 'dusk' ? '#fff7ed' : theme === 'under' ? '#f5f3ff' : theme === 'empathy' ? '#f0fdf4' : theme === 'clue' ? '#fefce8' : '#fffdf5';
+    const bdr = theme === 'dusk' ? '#b45309' : theme === 'under' ? '#6d28d9' : theme === 'empathy' ? '#15803d' : theme === 'clue' ? '#ca8a04' : '#111';
+    const kickCol = theme === 'dusk' ? '#b45309' : theme === 'under' ? '#6d28d9' : theme === 'empathy' ? '#15803d' : theme === 'clue' ? '#92400e' : '#005e22';
     return `<div style="background:${bg};border:3px solid #111;box-shadow:5px 5px 0 #111;padding:13px 14px;font-family:Barlow,Arial,sans-serif;color:#111">
       <div style="font:800 11.5px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.9px;color:${kickCol};margin-bottom:3px">${esc(kicker)}</div>
       <div style="font:900 24px/1.02 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 9px;color:#111">${esc(title)}</div>
@@ -649,197 +651,166 @@ function build() {
     <textarea id="sn-${esc(gid)}" class="rv-secnote" data-secnote="${esc(gid)}" placeholder="Any general notes, ideas, or tweaks for ${esc(title)}…"></textarea>
   </div>`;
 
+  const CH12_PANELS = [
+    {
+      grp: 'rework', id: 'POP-PANEL-CH1', tag: 'Reworked · Official Professor Cake!', col: '#15803d',
+      kicker: 'Chapter 1 Complete · Chapter 2 Begins', title: 'The Professor Is Free… Mostly', theme: 'day',
+      imgSrc: PXS.ch1Freed, imgAlt: 'Chapter 1 Complete — Official Professor Cake stepping out of cage with missing left goggle', aspect: '16/9',
+      badge: '🔑 ALL 3 KEYS USED · MISSING LEFT GOGGLE · CHAPTER 2 UNLOCKED',
+      body: 'Built straight from our official <b>Professor Cake</b> sprite! The cage clicks open while Crumbmaw snores on — yet Cake is <b>missing his left goggle lens</b> and smells faintly of volcanic sulphur…',
+      btnTxt: 'Investigate Chapter 2 →', demo: 'pop_ch1_panel',
+      cardTitle: 'Chapter 1 Complete — Now Using Official Professor Cake!',
+      cardDesc: 'Regenerated directly from <code>professor-pixel-hd.webp</code> (exact triangular Victoria sponge wedge, jam stripes, sprinkles, lab coat & cyan flask) with his cracked/missing left goggle & 3 science keys!',
+      ph: 'Spot-on official Professor Cake now?'
+    },
+    {
+      grp: 'rework', id: 'PX-DAVE', tag: 'Reworked · Way Funnier!', col: '#b45309',
+      kicker: 'Roaming Encounter · Cakeland Island', title: 'Dodgy Dave\'s "Miracle" Tonics!', theme: 'clue',
+      imgSrc: PXS.dave, imgAlt: 'Funnier Chunky Pixel Dodgy Dave — Groucho glasses, fake moustache, rubber ducky & glowing banana', aspect: '1/1',
+      badge: '🧪 SPOT THE BOGUS SCIENCE → WIN A REAL TUCK SHOP BREW!',
+      body: '<i>“Psst! Step right up, scientist! Finest bottle on Cakeland: <b>100% Chemical-Free Water</b> — zero chemicals, guaranteed! Only 40 coins!”</i>',
+      btnTxt: '🔬 Expose His Bunk Science →', demo: 'roam_dodgy_dave',
+      cardTitle: 'Dodgy Dave — Same Chunky Pixel Style, Way Funnier!',
+      cardDesc: 'Kept the chunky 16-bit pixel style you liked and dialled up the comedy: Groucho disguise glasses, fake red nose & moustache, crooked wink, rubber ducky, glowing green banana & overflowing pink beaker!',
+      ph: 'Funnier now? Ready to lock in?'
+    },
+    {
+      grp: 'rework', id: 'POP-PANEL-COMIC1', tag: 'Reworked · Chunkier Pixels!', col: '#7c3aed',
+      kicker: 'Year 0 Archive · Sticky Note #1 of 14', title: 'The 3 cm Standard Metre Incident', theme: 'clue',
+      imgSrc: PXS.comic1, imgAlt: 'Chunkier 16-Bit Pixel Comic #1 — Drone saws 3 cm off brass metre rule & scientist bonks doorway', aspect: '16/9',
+      badge: '🗒️ FINAL 48 HOURS BEFORE YEAR 0 · ULTRA-CHUNKY PIXEL GAG',
+      body: '<i>“Maintenance Drone #4 recalculated thermal expansion and neatly sawed 3 cm off the Standard Metre. Now every doorway in Lab City is 3 cm too short and Clockfields runs 4 minutes early.”</i>',
+      btnTxt: 'Pin to Sticky Note Archive →', demo: 'pop_comic1_panel',
+      cardTitle: 'Sticky Note #1 — Reworked Much More Pixelly!',
+      cardDesc: 'Rebuilt on a much chunkier SNES/GBA pixel grid (visibly crisp square pixels & retro shading, zero text) to match the exact feel of Dodgy Dave & the Boss panels.',
+      ph: 'Chunky enough for the Sticky Note comics?'
+    },
+    {
+      grp: 'ch1', id: 'POP-CH1-INTRO', tag: 'NEW · First Popup Students See!', col: '#0284c7',
+      kicker: 'Chapter 1 · Welcome to Cakeland Isle', title: 'The Professor Is Missing!', theme: 'day',
+      imgSrc: PXS.ch1Intro, imgAlt: 'Chapter 1 Intro — Empty Cakelab with steaming mug, scorch marks & cake crumb trail to Crumbmaw', aspect: '16/9',
+      badge: '🍰 FOLLOW THE CRUMB TRAIL · FIND ALL 3 KEY PIECES',
+      body: 'You arrive at the <b>Cakelab</b> and it\'s empty. The Professor\'s coffee is still steaming, scorch marks blacken the ceiling, and a trail of <b>golden cake crumbs</b> leads north toward Crumbmaw\'s lair…',
+      btnTxt: 'Follow the crumbs →', demo: 'pop_ch1_intro',
+      cardTitle: 'Chapter 1 Opening ("The Professor Is Missing!")',
+      cardDesc: 'The very first popup every student sees when joining Breadventure Land! Replaces the old 3-icon strip inside <code>ADV.storyIntro()</code>.',
+      ph: 'Thoughts on this opening cutscene?'
+    },
+    {
+      grp: 'ch1', id: 'POP-BOSS-SPORE', tag: 'NEW · Ch. 1 Keyholder #1 (Bio)', col: '#15803d',
+      kicker: 'Misconception Resolved · B1a Fungi vs Plants', title: 'The Spore Lord Calms Down', theme: 'empathy',
+      imgSrc: PXS.spore, imgAlt: 'The Spore Lord Calms Down — Smiling mushroom on mossy log offering Key Piece 1', aspect: '16/9',
+      badge: '✓ SAPROTROPHIC NUTRITION · CHITIN CELL WALLS · KEY PIECE 1',
+      body: 'With a quiet sigh, the Spore Lord stops straining to photosynthesise, settles peacefully onto the mossy log, and offers up <b>Key Piece 1 of 3</b>.',
+      btnTxt: 'Claim Key Piece 1 & continue →', demo: 'pop_boss_spore',
+      cardTitle: 'Ch. 1 Boss #1 — The Spore Lord Calms Down',
+      cardDesc: 'Plays automatically when students resolve the Spore Lord in Greenhouse Woods (2,2). Matches the approved Superbug pixel-empathy vibe!',
+      ph: 'Approve for Spore Lord resolution?'
+    },
+    {
+      grp: 'ch1', id: 'POP-BOSS-GRANITUS', tag: 'NEW · Ch. 1 Keyholder #2 (Phys)', col: '#b45309',
+      kicker: 'Misconception Resolved · P1b Balanced Forces', title: 'Granitus Calms Down', theme: 'empathy',
+      imgSrc: PXS.granitus, imgAlt: 'Granitus the Stone Golem Calms Down — Smiling boulder golem on Gravity Peaks with Key Piece 2', aspect: '16/9',
+      badge: '✓ BALANCED FORCES = CONSTANT VELOCITY · KEY PIECE 2',
+      body: 'The static sparks soften around Granitus\'s mossy shoulders. Nodding calmly, the stone giant rolls aside on Gravity Peaks — uncovering <b>Key Piece 2 of 3</b>.',
+      btnTxt: 'Claim Key Piece 2 & continue →', demo: 'pop_boss_granitus',
+      cardTitle: 'Ch. 1 Boss #2 — Granitus the Stone Golem Calms Down',
+      cardDesc: 'Plays when students resolve Granitus on Gravity Peaks (11,2). Warm glowing amber eyes & softening blue static sparks.',
+      ph: 'Approve for Granitus resolution?'
+    },
+    {
+      grp: 'ch1', id: 'POP-BOSS-HYDRA', tag: 'NEW · Ch. 1 Keyholder #3 (Chem)', col: '#dc2626',
+      kicker: 'Misconception Resolved · C2f Acids & pH 7', title: 'The Acid Hydra Calms Down', theme: 'empathy',
+      imgSrc: PXS.hydra, imgAlt: 'The Acid Hydra Calms Down — Three-headed distillation-flask salamander in neutral pH 7 green water with Key Piece 3', aspect: '16/9',
+      badge: '✓ NEUTRALISATION → SALT + WATER (pH 7) · KEY PIECE 3',
+      body: 'All three glass-necked heads blink happily in relief as the fizzing Acid Marsh settles to calm neutral emerald green, bobbing <b>Key Piece 3 of 3</b> to shore.',
+      btnTxt: 'Claim Key Piece 3 & continue →', demo: 'pop_boss_hydra',
+      cardTitle: 'Ch. 1 Boss #3 — The Acid Hydra Calms Down',
+      cardDesc: 'Plays when students resolve the Acid Hydra in Acid Marsh (4,7). Three cute axolotl-salamander heads emerging from a 3-necked distillation flask!',
+      ph: 'Approve for Acid Hydra resolution?'
+    },
+    {
+      grp: 'ch2', id: 'POP-BOSS-RUSTWYRM', tag: 'NEW · Ch. 2 Boss #2 (Chem)', col: '#dc2626',
+      kicker: 'Misconception Resolved · C2d Rusting (H₂O + O₂)', title: 'The Rust Wyrm Calms Down', theme: 'empathy',
+      imgSrc: PXS.rustwyrm, imgAlt: 'The Rust Wyrm Calms Down — Steel-grey iron serpent basking on dry sunlit ridge out of muddy puddle', aspect: '16/9',
+      badge: '✓ RUSTING NEEDS BOTH WATER & OXYGEN · CHAINMAIL DROP',
+      body: 'Realising the muddy rain puddle was oxidising its iron scales instead of healing them, the Rust Wyrm slithers happily onto a warm dry rock ridge in Scrap Heap Hills.',
+      btnTxt: 'Claim reward & continue →', demo: 'pop_boss_rustwyrm',
+      cardTitle: 'Ch. 2 Boss #2 — The Rust Wyrm Calms Down',
+      cardDesc: 'Pairs with your already-approved <b>Superbug Calms Down</b> panel! Plays when students resolve the Rust Wyrm in Scrap Heap Hills (16,4).',
+      ph: 'Approve for Rust Wyrm resolution?'
+    },
+    {
+      grp: 'ch2', id: 'POP-BOSS-HALFLIFE', tag: 'NEW · Ch. 2 Boss #3 (Phys)', col: '#7c3aed',
+      kicker: 'Misconception Resolved · P7b Radioactivity & Half-Life', title: 'The Half-Life Horror Calms Down', theme: 'empathy',
+      imgSrc: PXS.halflife, imgAlt: 'The Half-Life Horror Calms Down — Smiling cyan ghost beside Old Reactor under glowing exponential decay curve', aspect: '16/9',
+      badge: '✓ EXPONENTIAL DECAY (1 → ½ → ¼ → ⅛) · NEVER ABRUPTLY ZERO',
+      body: 'The trembling silhouette relaxes into a gentle blue glow beside the Old Reactor as the golden exponential decay curve clicks into place — it was never going to vanish after two half-lives.',
+      btnTxt: 'Claim reward & continue →', demo: 'pop_boss_halflife',
+      cardTitle: 'Ch. 2 Boss #3 — The Half-Life Horror Calms Down',
+      cardDesc: 'Plays when students resolve the Half-Life Horror at the Old Reactor (17,6). Includes the subtle glowing golden exponential decay curve in the starry sky!',
+      ph: 'Approve for Half-Life Horror resolution?'
+    },
+    {
+      grp: 'ch2', id: 'POP-CH2-SEAL', tag: 'NEW · Ch. 2 Underworld & Ch. 3 Unlock', col: '#ea580c',
+      kicker: 'Underworld Discovery (13,23) · Chapter 3 Unlocked', title: 'The Cracked Seal & Missing Goggle', theme: 'under',
+      imgSrc: PXS.seal, imgAlt: 'Underworld Cracked Seal — Brass geothermal pipe venting sulphur, loose conduit, Cake cracked goggle & cooling Magmaw', aspect: '16/9',
+      badge: '🔎 CLUE FOUND: CAKE\'S SULPHUR-STAINED GOGGLE + BRASS CONDUIT',
+      body: 'Deep beneath the Abandoned Mine, the cracked <b>First-Lab Vent Pipe</b> hisses yellow sulphur beside a loose brass conduit and <b>Professor Cake\'s cracked left goggle</b> — while <b>Magmaw</b> cools in the Lava Lake behind.',
+      btnTxt: 'Pocket the clue & mend the Bridge →', demo: 'pop_ch2_seal',
+      cardTitle: 'Chapter 2 Underworld Discovery / Chapter 3 Unlock',
+      cardDesc: 'Used for both discovering the First-Lab Vent Pipe (13,23) AND unlocking Chapter 3 (`ADV.storyChapter3()`), tying together Cake\'s goggle secret & Magmaw!',
+      ph: 'Approve for Underworld Seal & Ch. 3 unlock?'
+    }
+  ];
+  window.__CH12_PANELS = CH12_PANELS;
+
+  const renderPanelCard = p => `<div class="rv-card" data-rvid="${esc(p.id)}" data-rvtitle="${esc(p.cardTitle)}">
+    <div class="rv-meta"><span class="tag" style="color:${p.col}">${esc(p.tag)}</span><span class="small muted">${esc(p.id)}</span></div>
+    ${renderGamePopupPreview(p)}
+    <h4>${esc(p.cardTitle)}</h4>
+    <p class="small">${p.cardDesc}</p>
+    <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="${esc(p.demo)}">▶ Launch Live Popup</button></div>
+    ${rvVoteBlock(p.id, p.cardTitle, p.ph)}
+  </div>`;
+
   addGroup('Part 1 · Decisions (Top)');
   BLOCKS.push(`<div id="rvRoot">`);
 
-  /* 1A. EXISTING POPUP FORMAT + BIG CRISP NANO BANANA PIXEL-CARTOON INSIDE PANELS */
-  sec('dec-popups', '1A. Existing Popup Format + BIG Nano Banana Pixel-Cartoon Inside Panels', 'Kept our clean existing Breadventure Land popup frame — replaced the flat little sprite strip inside with crisp, full-width 16-bit pixel-cartoon art (never shrunk!)', `
+  sec('dec-popups', '1A. Chapters 1 & 2 Complete Pixel Inside-Panel Suite (10 Panels for Review)', 'Every early popup students encounter in Chapters 1 & 2 — plus your 3 requested reworks (official Professor Cake, funnier Dodgy Dave & chunkier 3 cm Comic)', `
     <div class="rv-banner">
       <div>
-        <b>Same Clean Game Popup Format · Upgraded Inside Panel Art (Full-Size &amp; Crisp Pixel!)</b>
-        <div class="small" style="color:#d4d4d8;margin-top:3px">Matching the exact style you approved on <b>The Superbug Calms Down</b> — now applied to <b>Chapter 1 Complete (Professor Cake)</b>, a <b>chunkier true-pixel Dodgy Dave</b>, full-size <b>V.E.N.D.-0</b>, and <b>Sticky Note #1 (3 cm Metre Gag)</b>. Click any art panel to zoom or click <b>▶ Launch Live Popup</b> to test the actual modal!</div>
+        <b>All Chapters 1 &amp; 2 Story + Boss Inside Panels · Ready for Your Sign-Off!</b>
+        <div class="small" style="color:#d4d4d8;margin-top:3px">Every card shows the actual standard Breadventure Land popup with crisp, un-shrunk 16-bit pixel art inside. Click any image to zoom full-size or click <b>▶ Launch Live Popup</b> to test the real modal — once approved, we\'ll wire ALL of these straight into the live Chapter 1–2 game!</div>
       </div>
       <button type="button" class="btn gold sm" id="rvApproveAllBtn">✓ Mark Unmarked as Keep</button>
     </div>
 
-    <div class="rv-group" style="--gc:#7c3aed" data-rvgrp="GRP-PANELS" data-rvgtitle="1A. Existing Popup Format + Nano Banana Pixel-Cartoon Inside Panels">
+    <div class="rv-group" style="--gc:#d97706" data-rvgrp="GRP-REWORK" data-rvgtitle="1A-i. Your 3 Requested Reworks (Official Cake, Funnier Dave, Chunkier Comic #1)">
       <div class="rv-group-hd">
-        <h3>4 Live In-Game Popup Previews (Un-Shrunk Crisp 16-Bit Pixel Art Inside!)</h3>
-        <span class="small muted">All using our standard ADV.storyPopup frame — zero shrunk portraits!</span>
+        <h3>1A-i. Your 3 Reworks (Official Professor Cake, Funnier Dodgy Dave, Chunkier Comic #1)</h3>
+        <span class="small muted">Built directly from your notes — official mascot ref, comedy upgrade &amp; chunkier pixels</span>
       </div>
-      <div class="px-grid">
-        <div class="rv-card" data-rvid="POP-PANEL-CH1" data-rvtitle="Chapter 1 Complete Inside Panel — Professor Cake Freed (Nano Banana 16-bit)">
-          <div class="rv-meta"><span class="tag" style="color:#15803d">NEW Inside Panel · Chapter 1 End</span><span class="small muted">POP-PANEL-CH1</span></div>
-          ${renderGamePopupPreview({
-            kicker: 'Chapter 1 Complete · Cold Store Hills',
-            title: 'The Professor Is Free!',
-            theme: 'day',
-            imgSrc: ch1PanelPx,
-            imgAlt: 'Chapter 1 Complete — Professor Cake stepping out of his open cage missing his left goggle',
-            aspect: '16/9',
-            badge: '🔑 ALL 3 KEYS USED · CHAPTER 2 UNLOCKED · +60 COINS',
-            body: 'Professor Cake steps happily out of the cage beside the three glowing science keys — though he smells faintly of sulphur and his <b>left goggle lens is noticeably missing</b>…',
-            btnTxt: 'Back to the Cakelab →'
-          })}
-          <h4>Chapter 1 End ("The Professor Is Free!") — New Inside Panel</h4>
-          <p class="small">Replaces the old tiny sprite strip inside <code>ADV.storyRescue()</code> with a crisp 16-bit pixel-cartoon scene including the missing-goggle clue &amp; all 3 science keys!</p>
-          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="pop_ch1_panel">▶ Launch Live Chapter 1 Popup</button></div>
-          ${rvVoteBlock('POP-PANEL-CH1', 'Chapter 1 Complete Inside Panel', 'Does this match the exact popup look you wanted?')}
-        </div>
-
-        <div class="rv-card" data-rvid="PX-DAVE" data-rvtitle="Chunkier True-Pixel Dodgy Dave — Full-Size Inside Popup Panel">
-          <div class="rv-meta"><span class="tag" style="color:#b45309">Reworked · Chunkier Pixel + Un-Shrunk!</span><span class="small muted">PX-DAVE</span></div>
-          ${renderGamePopupPreview({
-            kicker: 'Roaming Encounter · Cakeland Island',
-            title: 'Dodgy Dave\'s "Miracle" Tonics!',
-            theme: 'clue',
-            imgSrc: davePx,
-            imgAlt: 'Chunky 16-Bit Pixel Dodgy Dave — Full-Size Popup Panel',
-            aspect: '1/1',
-            badge: '🧪 SPOT THE BOGUS SCIENCE → WIN A REAL TUCK SHOP BREW!',
-            body: '<i>“Psst! Step right up, scientist! Finest bottle on Cakeland: <b>100% Chemical-Free Water</b> — zero chemicals, guaranteed! Only 40 coins!”</i>',
-            btnTxt: '🔬 Expose His Bunk Science →'
-          })}
-          <h4>Dodgy Dave — Chunkier True-Pixel Art, Displayed Full-Size!</h4>
-          <p class="small">Regenerated with visibly chunkier retro 16-bit GBA pixels and shown full-width right inside our standard popup panel (never shrunk into a tiny avatar!).</p>
-          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="roam_dodgy_dave">▶ Try Live Dodgy Dave Popup</button></div>
-          ${rvVoteBlock('PX-DAVE', 'Chunkier Pixel Dodgy Dave (Full-Size)', 'Better pixel chunkiness & display size now?')}
-        </div>
-
-        <div class="rv-card" data-rvid="POP-PANEL-VEND0" data-rvtitle="Approved Pixel V.E.N.D.-0 — Full-Size Un-Shrunk Inside Popup">
-          <div class="rv-meta"><span class="tag" style="color:#0284c7">Approved Sprite · Displayed Full-Size!</span><span class="small muted">POP-PANEL-VEND0</span></div>
-          ${renderGamePopupPreview({
-            kicker: 'Roaming Relic · First-Lab Vending Machine',
-            title: 'V.E.N.D.-0 Demands a Science CAPTCHA',
-            theme: 'dusk',
-            imgSrc: vend0Px,
-            imgAlt: 'Pixel V.E.N.D.-0 — Full-Size Un-Shrunk Inside Popup',
-            aspect: '1/1',
-            badge: '🤖 PASS 1 PASSIVE-AGGRESSIVE QUESTION → FREE BREW DISPENSED',
-            body: '<i>“BEEP. PROVE YOU ARE NOT A ROTE-MEMORISING BOT. WHY DOES INCREASING TEMPERATURE SPEED UP A CHEMICAL REACTION?”</i>',
-            btnTxt: '⚡ Answer V.E.N.D.-0\'s CAPTCHA →'
-          })}
-          <h4>V.E.N.D.-0 — Displayed Full-Size (Not Shrunk!) Inside Standard Popup</h4>
-          <p class="small">Per your note ("don't shrink it on display"), V.E.N.D.-0 now fills the entire crisp popup header panel instead of getting squeezed into a tiny portrait square.</p>
-          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="roam_vend0">▶ Try Live V.E.N.D.-0 Popup</button></div>
-          ${rvVoteBlock('POP-PANEL-VEND0', 'V.E.N.D.-0 Full-Size Popup Display', 'Happy with V.E.N.D.-0 at full panel size?')}
-        </div>
-
-        <div class="rv-card" data-rvid="POP-PANEL-COMIC1" data-rvtitle="Sticky Note #1 Pixel-Cartoon 2-Panel Inside Strip (3 cm Standard Metre)">
-          <div class="rv-meta"><span class="tag" style="color:#7c3aed">NEW Inside Panel · Sticky Note Comic #1</span><span class="small muted">POP-PANEL-COMIC1</span></div>
-          ${renderGamePopupPreview({
-            kicker: 'Year 0 Archive · Sticky Note #1 of 14',
-            title: 'The 3 cm Standard Metre Incident',
-            theme: 'clue',
-            imgSrc: comic1PanelPx,
-            imgAlt: 'Sticky Note #1 Pixel-Cartoon 2-Panel Gag — Drone saws 3 cm off metre rule & scientist bonks doorway',
-            aspect: '16/9',
-            badge: '🗒️ FINAL 48 HOURS BEFORE YEAR 0 · ZERO-TEXT PIXEL GAG',
-            body: '<i>“Maintenance Drone #4 recalculated thermal expansion and neatly sawed 3 cm off the Standard Metre. Now every doorway in Lab City is 3 cm too short and Clockfields runs 4 minutes early.”</i>',
-            btnTxt: 'Pin to Sticky Note Archive →'
-          })}
-          <h4>Sticky Note #1 — Crisp 2-Panel Pixel-Cartoon Strip (Zero Text!)</h4>
-          <p class="small">Shows how all 14 Sticky Notes can work in this exact compact 16-bit pixel-cartoon style inside our standard popup box — zero garbled AI text, pure visual comedy!</p>
-          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="pop_comic1_panel">▶ Launch Live Sticky Note Popup</button></div>
-          ${rvVoteBlock('POP-PANEL-COMIC1', 'Sticky Note #1 Pixel-Cartoon Panel', 'Approve this style for the remaining Sticky Notes & Boss Empathy panels?')}
-        </div>
-      </div>
-      ${secNoteBlock('GRP-PANELS', '1A. Existing Popup Format + Pixel-Cartoon Inside Panels')}
+      <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'rework').map(renderPanelCard).join('')}</div>
+      ${secNoteBlock('GRP-REWORK', '1A-i. Your 3 Reworks')}
     </div>
-  `);
 
-  /* 1B. LAB CITY SPLIT WALLS + GRID CITY, EQUILIBRIUM SPRING OPTIONS & CLEAR-CHAPTER QUEST TREE */
-  sec('dec-mapfixes', '1B. Lab City Grid Rebuild, Equilibrium Spring Options & Full Ch. 1–11 Quest Tree', 'Wall hexes now match each surrounding biome (zero grey blobs!), Lab City has a full cobbled street grid + 13 useful buildings + Circular 42-Z lore; Quest Tree has clear Chapter bands & all future quests', `
-    <div class="rv-group" style="--gc:#16a34a" data-rvgrp="GRP-MAPFIX" data-rvgtitle="1B. Lab City Rebuild, Equilibrium Spring Options & Extended Quest Tree">
+    <div class="rv-group" style="--gc:#15803d" data-rvgrp="GRP-CH1" data-rvgtitle="1A-ii. Chapter 1 Story Intro & All 3 Keyholder Bosses">
       <div class="rv-group-hd">
-        <h3>Map Tweaks &amp; Upgraded Admin Quest Tree</h3>
-        <span class="small muted">Click any building on the Settled 60×38 map below or test the gates right here</span>
+        <h3>1A-ii. Chapter 1 — Opening Scene &amp; All 3 Keyholder Boss Resolutions</h3>
+        <span class="small muted">The earliest popups every new student encounters on Cakeland Island!</span>
       </div>
-      <div class="grid" style="--w:420px">
-        <div class="rv-card" data-rvid="REV-LABCITY-WALL" data-rvtitle="Lab City Split-Biome Walls + Grid Streets + 13 Useful Buildings + Circular 42-Z Lore">
-          <div class="rv-meta"><span class="tag" style="color:#16a34a">Rebuilt · Split-Biome Walls + Grid City</span><span class="small muted">REV-LABCITY-WALL</span></div>
-          ${cropContinent('695 340 615 370', 'lcwall')}
-          <h4>Lab City — Split-Biome Walls, Grid Boulevards &amp; 13 Distinct Buildings!</h4>
-          <p class="small"><b>1. No more grey wall hexes:</b> Every wall hex splits along the stone wall — the outside half matches Fungal green / Valley emerald / Clockfields gold / Lake blue, while the inside matches Lab City cobbles!<br>
-          <b>2. True Grid City (13 clickable buildings):</b> Straight paved avenues lined with Public Library, Boarded-Up Town Hall, Grand Apothecary, "The Tilted Meniscus" Inn, Bunsen Steamworks &amp; Bathhouse, Brass Foundry, Old Lecture Theatre, Post &amp; Telegraph, Guild Assay Office, Botanical Gardens, Periodic Glassworks, Noticeboard &amp; Harbour Boathouse — ready to wire into shops/quests later!<br>
-          <b>3. Why half the city is away right now (Lore):</b> Lord Rote issued <b>Emergency Circular 42-Z</b> summoning citizens north for a "Compulsory 1.00 m Doorway &amp; Mock-Exam Audit" (impossible to pass thanks to the 3 cm metre error!), while guild crafters hurried into the biomes to patch the Pre-Spec Trio leaks.</p>
-          <div class="rv-actions">
-            <button type="button" class="btn gold" data-pop-demo="city_gate_west">▶ Test West Gate</button>
-            <button type="button" class="btn gold" data-pop-demo="city_gate_east">▶ Test East (3 cm) Gate</button>
-          </div>
-          ${rvVoteBlock('REV-LABCITY-WALL', 'Lab City Split Walls, Grid City & Circular 42-Z Lore', 'How does the new grid city + split walls + Circular 42-Z lore feel?')}
-        </div>
-
-        <div class="rv-card" data-rvid="REV-EQ-SPRING" data-rvtitle="Equilibrium Valley Spring — Pick a More Useful Reward (3 Options)">
-          <div class="rv-meta"><span class="tag" style="color:#0284c7">Design Pick · Replace "+2 Moves"?</span><span class="small muted">REV-EQ-SPRING</span></div>
-          <div style="display:grid;grid-template-columns:126px 1fr;gap:8px;align-items:center">
-            <div style="background:#dcfce7;border:2px solid #111;border-radius:4px;padding:6px;text-align:center">
-              ${eqSpringPx ? `<img class="px" src="${eqSpringPx}" width="110" height="110" alt="Equilibrium Spring Waterfall" data-zoom="Equilibrium Valley Spring — 48×48 Pixel Waterfall">` : ''}
-            </div>
-            <div>${cropContinent('660 305 270 175', 'eqwf')}</div>
-          </div>
-          <h4>Equilibrium Valley Spring — Good Catch! Pick a Better Reward:</h4>
-          <p class="small">You're totally right — walking all the way north to Equilibrium Valley just for "+2 moves" barely pays back the walk! Here are <b>3 actually worthwhile uses</b> for the Spring (pick A, B, or C in the note!):</p>
-          <div style="display:grid;gap:5px;font-size:12.5px;margin:4px 0">
-            <div style="background:#f0fdf4;border:1.5px solid #16a34a;padding:6px 8px"><b>Option A · Equilibrium Oasis Rest (1×/day):</b> Full HP + Full Mana + <b>+4 Bonus Moves</b> — turns the valley into a true northern staging camp before Sublimation Crags &amp; The Syllabus!</div>
-            <div style="background:#eff6ff;border:1.5px solid #0284c7;padding:6px 8px"><b>Option B · Refillable Homeostasis Flask (Portable!):</b> Visiting fills a reusable <b>1-charge travel canteen</b> you carry anywhere on the continent and drink mid-trip for Heal + 2 Moves whenever you actually need it!</div>
-            <div style="background:#fefce8;border:1.5px solid #ca8a04;padding:6px 8px"><b>Option C · Equilibrium XP Wellspring (Academic Buff):</b> Grants <b>+25% Bonus XP</b> on your next 10 IGCSE questions today — a real strategic detour before tackling a tough boss or dungeon!</div>
-          </div>
-          <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="eq_clean_spring">▶ Preview Waterfall Spring Popup</button></div>
-          ${rvVoteBlock('REV-EQ-SPRING', 'Equilibrium Spring Reward Pick', 'Pick Option A (Oasis Rest), Option B (Portable Flask), or Option C (+25% XP Buff)…')}
-        </div>
-      </div>
-
-      <div class="rv-card" data-rvid="ADMIN-QUEST-TREE" data-rvtitle="Upgraded Admin Quest Tree — Clear Chapter Bands + ALL Future Ch.1–11 Quests" style="margin-top:12px">
-        <div class="rv-meta"><span class="tag" style="color:#16a34a">Upgraded · Clear Chapter Bands + Full Ch. 1–11!</span><span class="small muted">ADMIN-QUEST-TREE</span></div>
-        <div id="scQuestTreeMount" style="margin:6px 0 10px;max-width:100%;overflow-x:auto"></div>
-        <div class="rv-actions" style="margin-bottom:8px">
-          <a class="btn gold" href="/admin/quest-tree.html" target="_blank" rel="noopener">🌳 Open Live Admin Quest Tree Page →</a>
-        </div>
-        ${rvVoteBlock('ADMIN-QUEST-TREE', 'Upgraded Quest Tree (Chapter Bands + Ch.1–11)', 'Are the Chapters clear enough now? Any missing future quests?')}
-      </div>
-      ${secNoteBlock('GRP-MAPFIX', '1B. Lab City Rebuild, Equilibrium Spring & Quest Tree')}
+      <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'ch1').map(renderPanelCard).join('')}</div>
+      ${secNoteBlock('GRP-CH1', '1A-ii. Chapter 1 Story & Boss Panels')}
     </div>
-  `);
 
-  /* 1C. FLESHED-OUT PLAYABLE DUNGEON PROTOTYPES — CONCEPT B, CONCEPT D & B+D HYBRID! */
-  sec('dec-dungeons', '1C. Fleshed-Out Dungeons — Try All 3 Live Playable Prototypes (B, D & B+D Hybrid!)', 'Built specifically for the 3 Underworld-linked dungeons (The Bone Library, The Abandoned Mine & The Crystal Vault) — actually PLAY each mini-demo right inside the cards below!', `
-    <div class="rv-group" style="--gc:#dc2626" data-rvgrp="GRP-DUN" data-rvgtitle="1C. Fleshed-Out Dungeons — Concept B, Concept D & B+D Hybrid">
-      <div class="card" style="border-left:6px solid #dc2626;background:#fff8f0;margin-bottom:12px">
-        <h3 style="margin-top:0">How the 3 Underworld-Linked Dungeons Map to Your Favourite Ideas</h3>
-        <div class="grid" style="--w:250px;margin-top:6px">
-          <div class="small"><b>1. The Bone Library (9,23 · Bio) → Concept B:</b><br>Walkable 5×5 stone library room! Move tile-by-tile, open fossil chests, calm a guard with 1 Bio Q, grab the key &amp; unlock the next wing.</div>
-          <div class="small"><b>2. The Abandoned Mine (12,4 · Entry Shaft) → Concept D:</b><br>Vertical 5-layer push-your-luck dig shaft! Each right answer digs deeper toward the Underworld Lift (1× → 3× coins); bank safely anytime OR risk going deeper!</div>
-          <div class="small"><b>3. The Crystal Vault (11,17 · Chem) → Concept B+D Hybrid:</b><br>Walkable 5×5 crystal chamber WITH BOTH a <b>🏃 Escape Rope (Bank Bag Now!)</b> AND a <b>🪜 Ladder Deeper (2× Loot Risk!)</b> — best of both worlds!</div>
-        </div>
+    <div class="rv-group" style="--gc:#7c3aed" data-rvgrp="GRP-CH2" data-rvgtitle="1A-iii. Chapter 2 Bosses & Underworld Seal / Chapter 3 Unlock">
+      <div class="rv-group-hd">
+        <h3>1A-iii. Chapter 2 — Remaining Bosses &amp; Underworld Cracked Seal (Pairs w/ Approved Superbug!)</h3>
+        <span class="small muted">Completes 100% of Chapters 1 &amp; 2 up to unlocking the Broken Bridge!</span>
       </div>
-
-      <div class="grid" style="--w:360px">
-        <div class="rv-card" data-rvid="DUN-B-FULL" data-rvtitle="Fleshed-Out Concept B — Mini Walkable 5×5 Pixel Room (The Bone Library)">
-          <div class="rv-meta"><span class="tag" style="color:#15803d">PLAYABLE DEMO · Concept B (Walkable 5×5)</span><span class="small muted">DUN-B-FULL</span></div>
-          <div id="demoDunB" class="dun-vis"></div>
-          <h4>Concept B · Walkable 5×5 Pixel Dungeon Room (The Bone Library)</h4>
-          <p class="small"><b>How it plays:</b> 0 overworld moves! Tap any glowing adjacent tile to walk around the 5×5 room. Optional chests give bonus coins/brews; guards &amp; locked doors pop up 1 quick IGCSE question to clear. 3 rooms = dungeon cleared!</p>
-          ${rvVoteBlock('DUN-B-FULL', 'Concept B — Walkable 5×5 Room', 'Try walking around above! Thoughts on pacing/controls?')}
-        </div>
-
-        <div class="rv-card" data-rvid="DUN-D-FULL" data-rvtitle="Fleshed-Out Concept D — Vertical Push-Your-Luck Dig Shaft (The Abandoned Mine)">
-          <div class="rv-meta"><span class="tag" style="color:#b45309">PLAYABLE DEMO · Concept D (Push-Your-Luck)</span><span class="small muted">DUN-D-FULL</span></div>
-          <div id="demoDunD" class="dun-vis"></div>
-          <h4>Concept D · Vertical "Dig Deeper or Bank Loot" Shaft (The Abandoned Mine)</h4>
-          <p class="small"><b>How it plays:</b> Every right answer digs 1 layer deeper (1× → 1.5× → 2× → 2.5× → 3× haul + permanent Underworld Lift at Depth 5!). At any layer, tap <b>🏃 Bank Loot</b> to walk out rich — OR gamble going deeper (2 wrong snaps the rope and halves unbanked coins)!</p>
-          ${rvVoteBlock('DUN-D-FULL', 'Concept D — Push-Your-Luck Dig Shaft', 'Try digging & banking above! Feel right for the Mine?')}
-        </div>
-
-        <div class="rv-card" data-rvid="DUN-BD-HYBRID" data-rvtitle="Fleshed-Out Concept B+D Hybrid — The Delve-Floor (The Crystal Vault)">
-          <div class="rv-meta"><span class="tag" style="color:#7c3aed">PLAYABLE DEMO · B+D Hybrid (Walk + Push-Your-Luck!)</span><span class="small muted">DUN-BD-HYBRID</span></div>
-          <div id="demoDunBD" class="dun-vis"></div>
-          <h4>Concept B+D Hybrid · "The Delve-Floor" (The Crystal Vault)</h4>
-          <p class="small"><b>How it plays:</b> Combines BOTH favourites! Each floor is a compact <b>walkable 5×5 crystal room</b>. Grab optional crystal chests along the way, then walk to either the <b>🏃 Escape Rope (bank your bag safely!)</b> OR the guarded <b>🪜 Ladder Deeper (next 5×5 floor at 2×/3× loot multiplier!)</b>.</p>
-          ${rvVoteBlock('DUN-BD-HYBRID', 'Concept B+D Hybrid — The Delve-Floor', 'Should all 3 Underworld dungeons use B+D Hybrid, or 1 of each (B, D, B+D)?')}
-        </div>
-      </div>
-      ${secNoteBlock('GRP-DUN', '1C. Fleshed-Out Dungeons (B, D & B+D Hybrid)')}
+      <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'ch2').map(renderPanelCard).join('')}</div>
+      ${secNoteBlock('GRP-CH2', '1A-iii. Chapter 2 Bosses & Underworld Seal')}
     </div>
   `);
 
@@ -902,6 +873,42 @@ function build() {
       <h3>The Underworld <small class="cnt">rows ${BL.UNDER0}–${BL.ROWS - 1} · 12 areas (3 sealed for later chapters) · links to the mainland via 3 shortcuts</small></h3>
       <div class="mapbox dark" id="mapUnder"></div>
       <div class="legend">${(() => { const uTiles = new Set(BL.ROWS_TXT.slice(BL.UNDER0).join('')); return Object.entries(BL.LAND).filter(([t, L]) => L.col && uTiles.has(t)).map(([, L]) => `<span><i style="background:${L.col}"></i>${esc(L.name)}${L.sealed ? ' (sealed)' : ''}</span>`).join(''); })()}<span><i style="background:#2b2733"></i>Rock</span><span><i style="background:#ea580c"></i>Lava</span><span><i style="background:#17384a"></i>Sunless Lake</span></div>
+    </details>
+  `);
+
+  /* ==================== 2A-ii. APPROVED UNDERWORLD DUNGEONS (PLAYABLE!) & ADMIN QUEST TREE ==================== */
+  sec('settled-dungeons', '2A-ii. Approved Underworld Dungeons (Playable!) & Full Ch. 1–11 Quest Tree', 'All 3 dungeon designs (Concept B, Concept D, B+D Hybrid), Lab City Split-Wall Grid, Equilibrium Spring (Random Oasis Rest / Homeostasis Flask — NOW LIVE!) & Ch. 1–11 Quest Tree are locked in!', `
+    <div class="card" style="border-left:6px solid #16a34a;background:#f0fdf4;margin-bottom:12px">
+      <b>✓ Newly Locked In &amp; Wired:</b>
+      <span class="small">• <b>Lab City Split-Biome Walls + 13 Grid Buildings + Circular 42-Z Lore</b> (live on 60×38 map above!) &nbsp;·&nbsp;
+      • <b>Equilibrium Valley Spring (Random 50/50 Oasis Rest +4 Moves OR Portable Homeostasis Flask)</b> — wired live in <code>exp-world.js</code>! &nbsp;·&nbsp;
+      • <b>Full-Size Pixel V.E.N.D.-0</b> &nbsp;·&nbsp;
+      • <b>All 3 Underworld Dungeon Designs</b> playable below (ready to wire into live game next!).</span>
+    </div>
+    <div class="grid" style="--w:340px;margin-bottom:14px">
+      <div class="card">
+        <div class="rv-meta"><span class="tag" style="color:#15803d">APPROVED · Concept B (The Bone Library 9,23)</span></div>
+        <div id="demoDunB" class="dun-vis" style="margin:6px 0"></div>
+        <b>Walkable 5×5 Pixel Room</b>
+        <p class="small">0 overworld moves; walk tile-by-tile, open fossil chests, calm guard with 1 Bio Q, grab key &amp; unlock exit.</p>
+      </div>
+      <div class="card">
+        <div class="rv-meta"><span class="tag" style="color:#b45309">APPROVED · Concept D (The Abandoned Mine 12,4)</span></div>
+        <div id="demoDunD" class="dun-vis" style="margin:6px 0"></div>
+        <b>Vertical Push-Your-Luck Dig Shaft</b>
+        <p class="small">Dig deeper (1× → 3× haul + permanent Underworld Lift at Depth 5) or bank safely before 2 wrong answers snap the rope!</p>
+      </div>
+      <div class="card">
+        <div class="rv-meta"><span class="tag" style="color:#7c3aed">APPROVED · B+D Hybrid (The Crystal Vault 11,17)</span></div>
+        <div id="demoDunBD" class="dun-vis" style="margin:6px 0"></div>
+        <b>"The Delve-Floor" Hybrid</b>
+        <p class="small">Walkable 5×5 crystal rooms with BOTH a left-wall 🏃 Escape Rope (bank bag) AND guarded right-wall 🪜 Ladder Deeper (2×/3× loot!).</p>
+      </div>
+    </div>
+    <details style="border:2px solid var(--ink);background:var(--paper);padding:10px 14px">
+      <summary style="font:900 20px 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:pointer">🌳 Approved Admin Quest Tree &amp; Floating Side Quests (Chapters 1–11 · Click to Expand)</summary>
+      <div id="scQuestTreeMount" style="margin:10px 0 8px;max-width:100%;overflow-x:auto"></div>
+      <a class="btn gold sm" href="/admin/quest-tree.html" target="_blank" rel="noopener">🌳 Open Live Admin Quest Tree Page →</a>
     </details>
   `);
 
@@ -1417,7 +1424,7 @@ function build() {
     { studio:'librarian', name:'The Librarian (V1b · Approved!)', role:'Sublimation Crags · Overdue Annex', desc:'Stern "SHHH!" hooded candle-keeper with half-moon glasses guarding the 1,000-year overdue First-Lab Safety Manual — locked in from your V1b pick!' },
     { studio:'lord_rote', name:'Lord Rote (V2f · Approved!)', role:'Leader · Crammer\'s Guild (The Syllabus)', desc:'Armoured with a brass metre rule (3 cm short!) and glowing Red-Ink Stylus — locked in from your V2f pick!' },
     { studio:'sgt_safety', name:'Sergeant Safety (Approved Roamer!)', role:'Roaming · Cakeland Lab Inspector', desc:'Hi-vis meadow safety fanatic popping up for surprise practical-safety spot checks (Bunsen safety flame, hazard symbols, water-bath ethanol)!' },
-    { img:'/img/breadventure/px-vend0.jpg?v=20261214e', name:'V.E.N.D.-0 (Approved Roamer!)', role:'Roaming · First-Lab Vending Machine', desc:'Walking antique mint-and-brass snack machine dispensing free brews when you pass its passive-aggressive science CAPTCHA (displayed full-size!).' },
+    { img:'/img/breadventure/px-vend0.jpg?v=20261214f', name:'V.E.N.D.-0 (Approved Roamer!)', role:'Roaming · First-Lab Vending Machine', desc:'Walking antique mint-and-brass snack machine dispensing free brews when you pass its passive-aggressive science CAPTCHA (displayed full-size!).' },
     { studio:'baron_beaker', name:'Baron Von Beaker (V1b · Approved!)', role:'Leader · Periodic League', desc:'White lab coat, amber conical-flask head & gleaming brass collar — promoted from your V1b pick!' },
     { studio:'phys_mira', name:'Prism-Maker Mira (V2 · Approved!)', role:'The Newtonians · Prism Peaks', desc:'Translucent crystal-glass Prism-Born optic artisan splitting starlight — promoted from your V2 pick!' },
     { studio:'skipper_mendel', name:'Skipper Mendeleev-ish (Approved!)', role:'Alkali Flats · Chem Angler', desc:'Salt-crusted angler insisting there are still three missing lures in his tackle box!' },
@@ -2075,7 +2082,7 @@ function render() {
   $('mTabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; $('mTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); drawM(b.dataset.l); };
 
   /* Part 1 Decisions Interactive Review Store + Sticky Dock */
-  const RKEY = 'cbs.bv.review.v4';
+  const RKEY = 'cbs.bv.review.v5';
   let rStore = { v: {}, n: {}, s: {} };
   try { rStore = Object.assign(rStore, JSON.parse(localStorage.getItem(RKEY) || '{}')); } catch (e) {}
   const saveR = () => { try { localStorage.setItem(RKEY, JSON.stringify(rStore)); } catch (e) {} };
@@ -2274,6 +2281,18 @@ function render() {
         BL_END.openCityGate('east', sb);
         return;
       }
+      const ch12Hit = (window.__CH12_PANELS || []).find(x => x.demo === id && id !== 'roam_dodgy_dave');
+      if (ch12Hit) {
+        ADV.storyPopup({
+          kicker: ch12Hit.kicker,
+          title: ch12Hit.title,
+          theme: ch12Hit.theme,
+          badge: ch12Hit.badge,
+          body: `<img src="${ch12Hit.imgSrc}" alt="${esc(ch12Hit.imgAlt)}" style="display:block;width:100%;border:2.5px solid #111;border-radius:3px;margin-bottom:10px;image-rendering:pixelated"><p>${ch12Hit.body}</p>`,
+          btn: ch12Hit.btnTxt
+        });
+        return;
+      }
       if (id === 'pop_ch1_panel') {
         ADV.storyPopup({
           kicker: 'Chapter 1 Complete · Cold Store Hills',
@@ -2329,7 +2348,7 @@ function render() {
           title: 'Dodgy Dave\'s "Miracle" Tonics!',
           theme: 'clue',
           badge: '🧪 SPOT THE BOGUS SCIENCE → WIN A REAL TUCK SHOP BREW!',
-          body: `<img src="/img/breadventure/px-dodgy-dave.jpg?v=20261214e" alt="Chunky Pixel Dodgy Dave" style="display:block;width:100%;max-width:340px;margin:0 auto 10px;border:2.5px solid #111;border-radius:3px;image-rendering:pixelated">
+          body: `<img src="/img/breadventure/px-dodgy-dave.jpg?v=20261214f" alt="Chunky Pixel Dodgy Dave" style="display:block;width:100%;max-width:340px;margin:0 auto 10px;border:2.5px solid #111;border-radius:3px;image-rendering:pixelated">
             <p><i>“Psst! Step right up, scientist! Finest bottle in Breadventure Land: <b>100% Chemical-Free Water</b> — zero chemicals, guaranteed! Only 40 coins!”</i></p>
             <p>Expose Dodgy Dave's bogus claim to make him cough up a genuine Tuck Shop brew!</p>`,
           choices: [
@@ -2346,7 +2365,7 @@ function render() {
           title: 'V.E.N.D.-0 Demands a Science CAPTCHA',
           theme: 'dusk',
           badge: '🤖 PASS 1 PASSIVE-AGGRESSIVE QUESTION → FREE BREW DISPENSED',
-          body: `<img src="/img/breadventure/px-vend0.jpg?v=20261214e" alt="Pixel V.E.N.D.-0" style="display:block;width:100%;max-width:340px;margin:0 auto 10px;border:2.5px solid #111;border-radius:3px;image-rendering:pixelated">
+          body: `<img src="/img/breadventure/px-vend0.jpg?v=20261214f" alt="Pixel V.E.N.D.-0" style="display:block;width:100%;max-width:340px;margin:0 auto 10px;border:2.5px solid #111;border-radius:3px;image-rendering:pixelated">
             <p><i>“BEEP. PROVE YOU ARE NOT A ROTE-MEMORISING BOT. WHY DOES INCREASING TEMPERATURE SPEED UP A CHEMICAL REACTION?”</i></p>`,
           choices: [
             { label: '⚡ “Particles move faster → more frequent collisions AND more collisions exceed activation energy!”', reply: '<b>V.E.N.D.-0</b> clunks happily and drops a steaming <b>Fizzy Courage</b> brew into its tray. <i>“ACCEPTABLE. HAVE A MODERATELY NICE DAY.”</i>' },

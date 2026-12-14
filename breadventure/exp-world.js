@@ -171,7 +171,7 @@ const BL_EXP = (() => {
   const ZONES = [
     { id: 'heart', ring: 0, name: 'Cakeland Island (Chapters 1–2)', c: 27, r: 28, lc: 29, lr: 34.4, desc: 'Your real 1:1 20×13 live Cakeland Island inside the Great Inland Lake — connects in Chapter 3 via (0,4) Broken Bridge & (18,7) Ancient Gate.' },
     { id: 'labcity', ring: 1, name: 'Lab City (Town Hub)', c: 29, r: 17, lc: 29, lr: 15, desc: 'Walled grid-plan capital built atop the buried First Lab — lined with civic halls, apothecaries, workshops & 4 bureaucratic stone gates. Half the shopkeepers & citizens are currently away because Lord Rote issued Emergency Circular 42-Z summoning everyone north for a "Compulsory Doorway & Mock-Exam Audit" (impossible to pass thanks to the 3 cm Standard Metre mistake!), while guild crafters hurried out into the biomes to patch the Pre-Spec Trio leaks!' },
-    { id: 'valley', ring: 1, name: 'The Equilibrium Valley', c: 22, r: 12, lc: 22, lr: 9.6, desc: 'Tranquil animated waterfall valley on the Glacial River — glowing footbridges, First-Lab waterwheel & daily +2 Bonus Moves refreshing spring!' },
+    { id: 'valley', ring: 1, name: 'The Equilibrium Valley', c: 22, r: 12, lc: 22, lr: 9.6, desc: 'Tranquil animated waterfall valley on the Glacial River — glowing footbridges, First-Lab waterwheel & daily Spring (randomly grants Oasis Rest: Full HP/Mana + 4 Moves OR fills your portable Homeostasis Flask!).' },
     { id: 'fungal', ring: 1, name: 'Deep Fungal Woods', c: 17, r: 17, lc: 16, lr: 21, desc: 'Compost Guildhall (Granny Mycelia & Bramble), Dormant Seed Vault (where Sporomaw sleeps beneath!), The Misplaced Mitochondrion & Moss-Brook.' },
     { id: 'shallows', ring: 1, name: 'Copper Sulphate Shallows', c: 41, r: 24, lc: 43, lr: 22.8, desc: 'Periodic League Hall (Baron Von Beaker, Chroma, Salty Pete), Distilla\'s Fractional Café & The Pentahydrate (blue in rain, white when dry!).' },
     { id: 'clock', ring: 1, name: 'Clockwork Clockfields', c: 42, r: 17, lc: 41, lr: 19.4, desc: 'Pendulum Windmill (3 cm too short — making everyone perpetually 4 minutes early!), Tock\'s Steed Tuning Bench, Grand Clocktower & The Late Mayor.' },
@@ -314,7 +314,7 @@ const BL_EXP = (() => {
     { ly: 'gate', c: 33, r: 20, ic: '🧪', cityGate: 'south', name: 'Lab City South Gate (pH 6 vs pH 7)', desc: 'Cut into Lab City\'s southern stone wall — Periodic League inspectors arguing over a damp cobblestone! Settle the Chemistry pH dispute.' },
     { ly: 'place', c: 28, r: 19, ic: '🕳️', firstlab: true, name: 'Buried First Lab Hatch (Chapter 11)', desc: 'Beneath Lab City Fountain — M.A.R.V.-42, Half-Finished Lab Reports, Unattended Bunsens & the Pre-Spec Trio truth!' },
     { ly: 'place', c: 32, r: 18, ic: '🕊️', hubTab: 'pigeon', name: 'Barnaby\'s Perch & Lost-and-Found', desc: 'Pigeon Post fast-travel hub + daily lucky-dip Lost & Found micro-shop.' },
-    { ly: 'place', c: 22, r: 12, ic: '🌿', spring: true, name: 'The Equilibrium Valley', desc: 'Peaceful waterfall valley on the Glacial River — glowing footbridges, First-Lab waterwheel & daily +2 Bonus Moves spring!' },
+    { ly: 'place', c: 22, r: 12, ic: '🌿', spring: true, name: 'The Equilibrium Valley', desc: 'Peaceful waterfall valley on the Glacial River — daily Spring randomly triggers Oasis Rest (Full HP/Mana + 4 Moves) OR fills your portable Homeostasis Flask (drink anywhere for Heal + 2 Moves)!' },
     { ly: 'place', c: 17, r: 17, ic: '🍄', guildhall: 'gh_bio', name: 'The Compost Guildhall', desc: 'Granny Mycelia & Bramble\'s toadstool greenhouse HQ.' },
     { ly: 'place', c: 15, r: 19, ic: '🚪', dun: 'seedvault', name: 'Dungeon v2: Dormant Seed Vault', desc: '3-node floors + unlocks Underworld Loopback Shortcut 1!' },
     { ly: 'place', c: 6, r: 15, ic: '🏺', dun: 'terracotta', name: 'Dungeon v2: Shattered Terracotta Ruins', desc: 'Giant cracked plant-pot ruins inside The Old Mini Greenhouse.' },
@@ -1161,6 +1161,7 @@ const BL_EXP = (() => {
             <span style="font-size:12px;color:#cbd5e1">${wx.icon} <b>${wx.name}</b></span>
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="btn" id="expFlaskBtn" hidden style="padding:4px 8px;font-size:12px;background:#bae6fd;color:#0c4a6e">🧪 Drink Flask (+2 Moves)</button>
             <button type="button" class="btn" id="expHubBtn" style="padding:4px 8px;font-size:12px;background:#dcfce7;color:#14532d">🏛 Hub</button>
             <button type="button" class="btn" id="expChainsBtn" style="padding:4px 8px;font-size:12px;background:#ede9fe;color:#4c1d95">⛓️ Chains</button>
             <button type="button" class="btn" id="expLabBtn" style="padding:4px 8px;font-size:12px;background:#fee2e2;color:#7f1d1d">🕳️ First Lab</button>
@@ -1345,26 +1346,35 @@ const BL_EXP = (() => {
       }
       if (p.spring && typeof BL_SYS !== 'undefined') {
         const res = BL_SYS.award({ coins: 0, onceKey: 'valley_spring' });
-        let msg = '';
+        let msg = '', badge = '🌿 ALREADY REFRESHED TODAY';
         if (res.ok) {
-          BL_SYS.addMoves(2);
-          let manaNote = '';
-          if (BL_SYS.load().activeClass === 'barista' && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
-            const cap = (ADV.stats && ADV.stats().mana) || 20;
-            ADV.S.mana = Math.min(cap, ADV.S.mana + 3);
-            try { if (ADV.save) ADV.save(); } catch (e) {}
-            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
-            manaNote = ' &amp; <b>+3 Mana</b> (Bunsen Barista)';
+          const rollA = Math.random() < 0.5;
+          if (rollA) {
+            BL_SYS.addMoves(4);
+            if (typeof ADV !== 'undefined' && ADV.S && ADV.stats) {
+              const stStats = ADV.stats();
+              if (typeof ADV.S.health === 'number' && stStats.hp) ADV.S.health = stStats.hp;
+              if (typeof ADV.S.mana === 'number' && stStats.mana) ADV.S.mana = stStats.mana;
+              try { if (ADV.save) ADV.save(); } catch (e) {}
+              try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health, mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
+            }
+            badge = '✨ OASIS REST: FULL HP · FULL MANA · +4 MOVES!';
+            msg = `The spring surges with golden balance — <b>Equilibrium Oasis Rest!</b> Full Health, Full Mana, and <b>+4 Bonus Moves</b> restored right now!`;
+          } else {
+            const curS = BL_SYS.load();
+            curS.eqFlask = 1;
+            BL_SYS.save(curS);
+            badge = '🧪 HOMEOSTASIS FLASK FILLED! (DRINK ANYWHERE)';
+            msg = `You fill your portable <b>Homeostasis Flask</b>! Tap <b>🧪 Drink Flask</b> on the top bar anywhere on the continent whenever you need a free <b>Heal + 2 Bonus Moves</b>!`;
           }
-          msg = `You drink from the sparkling Equilibrium Valley waterfall — <b>+2 Bonus Moves</b>${manaNote} restored!`;
           info.innerHTML = `<b>🌿 Equilibrium Valley Spring!</b> ${msg}`;
           draw();
         } else {
-          msg = `Already refreshed at the Equilibrium waterfall today — come back tomorrow for another +2 Bonus Moves!`;
+          msg = `Already visited the Equilibrium waterfall today — come back tomorrow for another random Oasis Rest or Homeostasis Flask refill!`;
           info.innerHTML = `<b>🌿 Equilibrium Valley Spring:</b> ${msg}`;
         }
         const eqSpr = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve) ? window.BV_STUDIO.resolve('world', 'lm_eq_spring')[0] : null;
-        expPopup({ kicker: 'The Equilibrium Valley', title: 'Equilibrium Waterfall Spring', theme: 'empathy', pics: eqSpr ? [{ src: eqSpr.src, w: 120, alt: 'Equilibrium Waterfall Spring' }] : [], badge: res.ok ? '✨ +2 BONUS MOVES RESTORED!' : '🌿 ALREADY REFRESHED TODAY', body: `<p>${msg}</p>`, btn: 'Back to Equilibrium Valley →' });
+        expPopup({ kicker: 'The Equilibrium Valley', title: 'Equilibrium Waterfall Spring', theme: 'empathy', pics: eqSpr ? [{ src: eqSpr.src, w: 120, alt: 'Equilibrium Waterfall Spring' }] : [], badge, body: `<p>${msg}</p>`, btn: 'Back to Equilibrium Valley →' });
         return;
       }
       if (!hubPanel) return;
@@ -1495,6 +1505,8 @@ const BL_EXP = (() => {
         const adminFree = (typeof ADV !== 'undefined' && ADV.adminFreeMoves && ADV.adminFreeMoves());
         hudStats.textContent = `🪙 ${BL_SYS.getCoins()}c · 👣 ${adminFree ? '∞' : BL_SYS.getMoves()} moves · 📍 (${cur[0]},${cur[1]})`;
       }
+      const flkBtn = containerEl.querySelector('#expFlaskBtn');
+      if (flkBtn) flkBtn.hidden = !(st && st.eqFlask > 0);
       svg.innerHTML = renderContinentSVG({
         wxId: wx.id, fogOn, isVis, layers, state: st, cur, isWalkable: isWalkableBiome, kevin, exam
       });
@@ -1670,6 +1682,22 @@ const BL_EXP = (() => {
       fogBtn.textContent = fogOn ? '🌫️ Fog: ON' : '👁️ Fog: OFF';
       fogBtn.style.background = fogOn ? '#334155' : '#16a34a';
       draw();
+    };
+    const flaskBtn = containerEl.querySelector('#expFlaskBtn');
+    if (flaskBtn && typeof BL_SYS !== 'undefined') flaskBtn.onclick = () => {
+      const curS = BL_SYS.load();
+      if (!(curS.eqFlask > 0)) return;
+      curS.eqFlask = 0;
+      BL_SYS.save(curS);
+      BL_SYS.addMoves(2);
+      if (typeof ADV !== 'undefined' && ADV.S && ADV.stats) {
+        const stStats = ADV.stats();
+        if (typeof ADV.S.health === 'number' && stStats.hp) ADV.S.health = stStats.hp;
+        try { if (ADV.save) ADV.save(); } catch (e) {}
+        try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health })).catch(() => {}); } catch (e) {}
+      }
+      draw();
+      info.innerHTML = `<b>🧪 Drank Homeostasis Flask!</b> Full Health &amp; <b>+2 Bonus Moves</b> restored! Refill it tomorrow at Equilibrium Valley.`;
     };
     const devBtn = containerEl.querySelector('#expDevBtn');
     if (devBtn && typeof BL_SYS !== 'undefined') devBtn.onclick = () => {
