@@ -423,7 +423,8 @@ body.fs-mode .fs-bar{display:flex}
 body.fs-mode .sheet-scroll{padding:12px 18px 28px}
 body.fs-mode .sheet-layout{max-width:1400px}
 body.fs-mode .sheet-layout.has-side,
-body.fs-mode.fs-twocol .sheet-layout{max-width:none}
+body.fs-mode.fs-twocol .sheet-layout,
+body.fit-mode .sheet-layout{max-width:none}
 body.fs-mode.fs-twocol .sheet-scroll{padding:10px 14px 24px}
 body.fs-mode.fs-twocol .sheet-card{padding:14px 18px}
 .sheet-cols{
@@ -431,6 +432,10 @@ body.fs-mode.fs-twocol .sheet-card{padding:14px 18px}
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   gap:20px;
   align-items:start;
+}
+.sheet-cols.cols-3{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
 }
 .sheet-col{
   min-width:0;
@@ -441,6 +446,7 @@ body.fs-mode.fs-twocol .sheet-card{padding:14px 18px}
   border-left:1px solid var(--border);
   padding-left:18px;
 }
+.sheet-cols.cols-3 .sheet-col + .sheet-col{padding-left:12px}
 
 /* Sheet area */
 .sheet-scroll{flex:1 1 auto;overflow-y:auto;padding:16px 20px 36px}
@@ -463,6 +469,7 @@ body.fs-mode.fs-twocol .sheet-card{padding:14px 18px}
 }
 .sheet-line.chord-row{line-height:1.25;margin-top:4px;font-weight:800;color:#ffffff}
 .sheet-line.lyric-row{margin-bottom:3px}
+.sheet-line.tab-row{line-height:1.24}
 .sheet-blank{height:.9em}
 .bold{font-weight:800;color:#ffffff}
 .ink-v{color:var(--ink-v)}
@@ -511,7 +518,7 @@ body.is-resizing *{cursor:col-resize!important}
 
 /* Scroll-free, smartly sized Side Box */
 .companion-desktop{
-  flex:0 0 auto;min-width:180px;
+  flex:0 0 auto;min-width:160px;
   position:sticky;top:0;
   display:flex;flex-direction:column;gap:12px;
 }
@@ -562,7 +569,7 @@ body.is-resizing *{cursor:col-resize!important}
 }
 .piano-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));
+  grid-template-columns:repeat(auto-fill,minmax(min(var(--piano-min,220px),100%),1fr));
   gap:8px;
 }
 .pchip{
@@ -574,13 +581,53 @@ body.is-resizing *{cursor:col-resize!important}
 .pchip:hover{background:var(--card-2);border-color:var(--border-strong)}
 .pchip.active{border-color:#facc15;background:rgba(250,204,21,.14)}
 .pchip-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
-.pchip-notes{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted)}
+.pchip-notes{font-family:'JetBrains Mono',monospace;font-size:var(--vchip-note-fs,11.5px);color:var(--muted)}
 .diag-img-btn{
   display:block;width:100%;padding:6px;border-radius:9px;
   border:1px solid var(--border-strong);background:#e7e4dc;cursor:zoom-in;overflow:hidden;
 }
 .diag-img-btn.diag-wide{grid-column:1 / -1}
 .diag-img-btn img{display:block;width:100%;height:auto;border-radius:4px;filter:brightness(.94) contrast(1.04)}
+
+/* Smart Fit-to-Screen Mode (packs Main + Side Box cleanly into 1 screen) */
+body.fit-mode .sheet-scroll{padding:8px 12px 10px!important}
+body.fit-mode .sheet-layout{max-width:none;width:100%}
+body.fit-mode .sheet-card{padding:10px 14px!important;border-radius:10px;min-width:0}
+body.fit-mode .sheet-xscroll{padding-bottom:0}
+body.fit-mode .sheet-col{padding-bottom:0}
+body.fit-mode .sheet-cols{gap:12px}
+body.fit-mode .sheet-col + .sheet-col{padding-left:11px}
+body.fit-mode .sheet-mono{line-height:1.36}
+body.fit-mode .sheet-line.chord-row{line-height:1.14;margin-top:2px}
+body.fit-mode .sheet-line.lyric-row{margin-bottom:1px}
+body.fit-mode .sheet-line.tab-row{line-height:1.15}
+body.fit-mode .sheet-blank{height:.48em}
+body.fit-mode .companion-desktop{gap:8px;position:static}
+body.fit-mode .side-card{padding:8px 10px;gap:5px;border-radius:10px}
+body.fit-mode .side-title{font-size:10.5px}
+body.fit-mode .side-hint{display:none}
+body.fit-mode .side-riff-mono{line-height:1.18}
+body.fit-mode .lyrics-body{line-height:1.36}
+body.fit-mode .lyrics-gap{height:5px}
+body.fit-mode .vchip{padding:6px 8px;border-radius:8px}
+body.fit-mode .vchip-svg{padding:5px 4px 4px;gap:1px}
+body.fit-mode .pchip{padding:6px 8px;gap:3px;border-radius:8px}
+body.fit-mode .voicing-grid,
+body.fit-mode .voicing-grid.diag-mode,
+body.fit-mode .piano-grid{gap:6px}
+body.fit-mode .sheet-layout.side-bottom{
+  flex-direction:column;gap:8px;align-items:stretch;
+}
+body.fit-mode .sheet-layout.side-bottom .sheet-splitter{display:none!important}
+body.fit-mode .sheet-layout.side-bottom .sheet-card{width:100%;flex:0 0 auto}
+body.fit-mode .sheet-layout.side-bottom .companion-desktop{
+  display:flex!important;width:100%!important;flex:0 0 auto!important;
+  flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:8px;
+}
+body.fit-mode .sheet-layout.side-bottom .companion-desktop .side-card{flex:1 1 240px;min-width:0}
+body.fit-mode .sheet-layout.side-bottom .lyrics-body{columns:280px auto;column-gap:22px}
+body.fit-mode .sheet-layout.side-bottom .lyrics-body > div{break-inside:avoid}
+body.fit-mode .companion-mobile{display:none!important}
 
 /* Lightbox */
 .lightbox{
@@ -602,11 +649,11 @@ body.is-resizing *{cursor:col-resize!important}
 
 /* Surface Pro 9 Portrait & tablets */
 @media (max-width:1020px){
-  .companion-desktop,
-  .sheet-splitter{display:none!important}
-  .companion-mobile.has-cards{display:flex}
-  .sheet-layout{flex-direction:column}
-  .sheet-card{width:100%;min-width:0}
+  body:not(.fit-mode) .companion-desktop,
+  body:not(.fit-mode) .sheet-splitter{display:none!important}
+  body:not(.fit-mode) .companion-mobile.has-cards{display:flex}
+  body:not(.fit-mode) .sheet-layout{flex-direction:column}
+  body:not(.fit-mode) .sheet-card{width:100%;min-width:0}
   .companion-mobile .voicing-grid{grid-template-columns:repeat(auto-fill,minmax(142px,1fr))}
 }
 
@@ -893,7 +940,8 @@ body.theory-mode .workspace{display:none!important}
             <span id="fs-font-readout">17px</span>
             <button id="fs-font-inc" type="button" title="Larger text">A+</button>
           </div>
-          <button id="btn-fs-cols" type="button" class="btn" style="min-height:34px;padding:5px 11px" title="Toggle 2-column layout (2)">◫ 2 Cols</button>
+          <button id="btn-fs-fit" type="button" class="btn" style="min-height:34px;padding:5px 11px" title="Auto-fit entire song &amp; side box onto one screen (0)">⤢ Fit</button>
+          <button id="btn-fs-cols" type="button" class="btn" style="min-height:34px;padding:5px 11px" title="Cycle 1 / 2 / 3 columns (2)">◫ 2 Cols</button>
           <button id="btn-fs-side" type="button" class="btn hidden" style="min-height:34px;padding:5px 11px" title="Show or hide Side Box">◧ Side Box</button>
           <button id="fs-play" type="button" class="btn btn-primary" style="min-height:34px;padding:5px 11px">✓ +1 (<span id="fs-count">0</span>)</button>
           <button id="btn-exit-fs" type="button" class="btn" style="min-height:34px;padding:5px 11px">✕ Exit</button>
@@ -946,6 +994,7 @@ body.theory-mode .workspace{display:none!important}
               <button type="button" data-cmode="first" title="Show chords only the first time each section appears">1st Only</button>
               <button type="button" data-cmode="none" title="Lyrics only (hide chords)">None</button>
             </div>
+            <button id="btn-fit" type="button" class="btn" style="padding:5px 10px;min-height:34px;font-size:12.5px" title="Auto-fit entire song &amp; side box onto one screen (0)">⤢ Fit</button>
             <button id="btn-side-toggle" type="button" class="btn hidden" style="padding:5px 10px;min-height:34px;font-size:12.5px"></button>
             <div class="font-ctl">
               <button id="btn-font-dec" type="button" title="Smaller text">A-</button>
@@ -1010,6 +1059,8 @@ const MusicStore = (() => {
     chordMode: "all",
     showSide: true,
     fsTwoCol: false,
+    fsCols: 1,
+    fitMode: false,
     sideWidths: {},
     fontSize: defaultFontSize()
   });
@@ -1027,6 +1078,7 @@ const MusicStore = (() => {
   if (!state.final || typeof state.final !== "object") state.final = {};
   if (!state.sideWidths || typeof state.sideWidths !== "object") state.sideWidths = {};
   if (!state.voicingModeChosen) state.voicingMode = "diagrams";
+  if (![1, 2, 3].includes(state.fsCols)) state.fsCols = state.fsTwoCol ? 2 : 1;
   if (!state.fontSize || state.fontSize < 4 || state.fontSize > 48) state.fontSize = defaultFontSize();
 
   function writeLocal() {
@@ -1551,14 +1603,58 @@ function splitToAtomicUnits(lines) {
   return units;
 }
 
-function splitIntoTwoColumns(lines) {
+function lineWeight(ln) {
+  if (!ln || !ln.length) return 0.55;
+  if (isTabLine(ln)) return 0.85;
+  if (isChordLine(ln)) return 0.92;
+  return 1.0;
+}
+
+function partitionBlocksBalanced(blocks, k, gapWeight) {
+  const m = blocks.length;
+  if (k <= 1 || m <= 1) return [blocks];
+  const actualK = Math.min(k, m);
+  const w = blocks.map(blk => blk.reduce((s, ln) => s + lineWeight(ln), 0));
+  const pref = [0];
+  for (let i = 0; i < m; i++) pref.push(pref[i] + w[i]);
+  const segCost = (a, b) => (pref[b] - pref[a]) + Math.max(0, b - a - 1) * gapWeight;
+
+  // dp[c][i] = min possible max-column-weight partitioning blocks[0..i-1] into c columns
+  const dp = Array.from({ length: actualK + 1 }, () => new Array(m + 1).fill(Infinity));
+  const cut = Array.from({ length: actualK + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = 1; i <= m; i++) dp[1][i] = segCost(0, i);
+
+  for (let c = 2; c <= actualK; c++) {
+    for (let i = c; i <= m; i++) {
+      for (let j = c - 1; j < i; j++) {
+        const rightC = segCost(j, i);
+        // Tiny bias preferring slightly fuller left columns over bottom-heavy right columns
+        const cost = Math.max(dp[c - 1][j], rightC + 0.05);
+        if (cost < dp[c][i]) {
+          dp[c][i] = cost;
+          cut[c][i] = j;
+        }
+      }
+    }
+  }
+
+  const out = [];
+  let idx = m;
+  for (let c = actualK; c >= 1; c--) {
+    const start = c === 1 ? 0 : cut[c][idx];
+    out.unshift(blocks.slice(start, idx));
+    idx = start;
+  }
+  return out;
+}
+
+function splitIntoNColumns(lines, nCols) {
   let start = 0, end = lines.length;
   while (start < end && !lines[start].length) start++;
   while (end > start && !lines[end - 1].length) end--;
   const trimmed = lines.slice(start, end);
-  if (trimmed.length < 6) return [trimmed, []];
-
-  const weight = arr => arr.reduce((sum, ln) => sum + (ln.length ? 1 : 0.6), 0);
+  const k = Math.max(1, Math.min(3, nCols || 1));
+  if (k === 1 || trimmed.length < k * 3) return [trimmed];
 
   // 1) Prefer splitting cleanly between blank-line-separated stanzas
   const stanzas = [];
@@ -1572,46 +1668,31 @@ function splitIntoTwoColumns(lines) {
   }
   if (cur.length) stanzas.push(cur);
 
-  if (stanzas.length >= 2) {
-    const totalW = stanzas.reduce((s, st) => s + weight(st), 0) + Math.max(0, stanzas.length - 1) * 0.6;
-    let bestIdx = 1, bestDiff = Infinity, acc = 0;
-    for (let i = 0; i < stanzas.length - 1; i++) {
-      acc += weight(stanzas[i]) + (i > 0 ? 0.6 : 0);
-      const rightW = totalW - acc - 0.6;
-      const diff = Math.abs(acc - rightW) + (rightW > acc ? 0.4 : 0);
-      if (diff < bestDiff) { bestDiff = diff; bestIdx = i + 1; }
-    }
-    const leftSt = stanzas.slice(0, bestIdx);
-    const rightSt = stanzas.slice(bestIdx);
-    const lW = leftSt.reduce((s, st) => s + weight(st), 0);
-    const rW = rightSt.reduce((s, st) => s + weight(st), 0);
-    if (Math.max(lW, rW) / (lW + rW) <= 0.68) {
-      const joinSt = arr => {
-        const out = [];
-        arr.forEach((st, idx) => { if (idx > 0) out.push([]); out.push(...st); });
-        return out;
-      };
-      return [joinSt(leftSt), joinSt(rightSt)];
+  const joinSt = arr => {
+    const out = [];
+    arr.forEach((st, idx) => { if (idx > 0) out.push([]); out.push(...st); });
+    return out;
+  };
+
+  if (stanzas.length >= k) {
+    const parts = partitionBlocksBalanced(stanzas, k, 0.55);
+    const colW = parts.map(p => p.reduce((s, st) => s + st.reduce((a, ln) => a + lineWeight(ln), 0), 0));
+    const totalW = colW.reduce((a, b) => a + b, 0);
+    if (totalW > 0 && Math.max(...colW) / (totalW / k) <= 1.42) {
+      return parts.map(joinSt).filter(col => col.length);
     }
   }
 
-  // 2) Fallback for songs with huge unbroken stanzas: split between chord+lyric / tab units
-  const units = splitToAtomicUnits(trimmed);
-  if (units.length < 2) return [trimmed, []];
-  const uTotal = units.reduce((s, u) => s + weight(u), 0);
-  let bestIdx = 1, bestDiff = Infinity, acc = 0;
-  for (let i = 0; i < units.length - 1; i++) {
-    acc += weight(units[i]);
-    const rightW = uTotal - acc;
-    const diff = Math.abs(acc - rightW) + (rightW > acc ? 0.3 : 0);
-    if (diff < bestDiff) { bestDiff = diff; bestIdx = i + 1; }
-  }
-  const flatten = arr => arr.reduce((a, u) => a.concat(u), []);
-  const left = flatten(units.slice(0, bestIdx));
-  const right = flatten(units.slice(bestIdx));
-  while (left.length && !left[left.length - 1].length) left.pop();
-  while (right.length && !right[0].length) right.shift();
-  return [left, right];
+  // 2) Fallback for songs with huge unbroken stanzas: split between atomic chord+lyric / 6-string tab units
+  const units = splitToAtomicUnits(trimmed).filter(u => u.some(ln => ln.length));
+  if (units.length < k) return [trimmed];
+  const parts = partitionBlocksBalanced(units, k, 0);
+  return parts.map(p => {
+    const flat = p.reduce((a, u) => a.concat(u), []);
+    while (flat.length && !flat[0].length) flat.shift();
+    while (flat.length && !flat[flat.length - 1].length) flat.pop();
+    return flat;
+  }).filter(col => col.length);
 }
 
 function formatChordHtml(tok) {
@@ -1656,7 +1737,7 @@ function formatChordRunHtml(text, hiCleanLower) {
   }).join("");
 }
 
-function renderLinesHtml(lines, hiChord, twoCol) {
+function renderLinesHtml(lines, hiChord, colCount) {
   const hiLower = hiChord ? hiChord.replace(/\*+$/, "").toLowerCase() : null;
   if (!lines.length) {
     return `<div style="color:var(--muted);font-family:Barlow,sans-serif;font-size:14px">No lyrics in this chart — switch Chords back to <strong>All</strong> or <strong>1st Only</strong>.</div>`;
@@ -1664,14 +1745,15 @@ function renderLinesHtml(lines, hiChord, twoCol) {
   const renderBlock = (arr) => arr.map(ln => {
     if (!ln.length) return `<div class="sheet-blank"></div>`;
     const chordRow = isChordLine(ln);
-    const rowCls = chordRow ? "sheet-line chord-row" : (isLyricLine(ln) ? "sheet-line lyric-row" : "sheet-line");
+    const tabRow = !chordRow && isTabLine(ln);
+    const rowCls = chordRow ? "sheet-line chord-row" : (tabRow ? "sheet-line tab-row" : (isLyricLine(ln) ? "sheet-line lyric-row" : "sheet-line"));
     return `<div class="${rowCls}">${ln.map(r => {
       const col = r[1] || "";
       const bold = r[2] === 1;
       let html;
       if (chordRow) {
         html = formatChordRunHtml(r[0], hiLower);
-      } else if (bold && !isTabLine(ln) && !/\[/.test(r[0]) && isChordLine([r])) {
+      } else if (bold && !tabRow && !/\[/.test(r[0]) && isChordLine([r])) {
         html = formatChordRunHtml(r[0], hiLower);
       } else {
         html = esc(r[0]);
@@ -1681,16 +1763,30 @@ function renderLinesHtml(lines, hiChord, twoCol) {
     }).join("")}</div>`;
   }).join("");
 
-  if (twoCol) {
-    const [left, right] = splitIntoTwoColumns(lines);
-    if (right.length) {
-      return `<div class="sheet-cols"><div class="sheet-col">${renderBlock(left)}</div><div class="sheet-col">${renderBlock(right)}</div></div>`;
+  const nCols = colCount === true ? 2 : Math.max(1, Math.min(3, colCount || 1));
+  if (nCols >= 2) {
+    const cols = splitIntoNColumns(lines, nCols);
+    if (cols.length >= 2) {
+      const cls = cols.length === 3 ? "sheet-cols cols-3" : "sheet-cols";
+      return `<div class="${cls}">${cols.map(c => `<div class="sheet-col">${renderBlock(c)}</div>`).join("")}</div>`;
     }
   }
   return renderBlock(lines);
 }
 
-function sideBoxFontMetrics() {
+function sideBoxFontMetrics(customSideFs) {
+  if (typeof customSideFs === "number" && Number.isFinite(customSideFs)) {
+    const lyricsFs = Math.max(6, Math.round(customSideFs * 2) / 2);
+    const scale = lyricsFs / 14.5;
+    const tabFs = Math.max(5.5, Math.round(lyricsFs * 0.86 * 2) / 2);
+    const nameFs = Math.max(7, Math.round(14.5 * scale * 2) / 2);
+    const fretsFs = Math.max(6, Math.round(12 * scale * 2) / 2);
+    const noteFs = Math.max(6, Math.round(11 * scale * 2) / 2);
+    const svgSz = Math.max(40, Math.round(96 * scale));
+    const diagMin = Math.max(62, Math.round(122 * scale));
+    const pianoMin = Math.max(115, Math.round(196 * scale));
+    return { fs: lyricsFs, scale, tabFs, lyricsFs, nameFs, fretsFs, noteFs, svgSz, diagMin, pianoMin };
+  }
   const fs = MusicStore.state.fontSize || 17;
   const scale = fs / 17;
   const tabFs = Math.max(3, Math.round(fs * 0.70 * 2) / 2);
@@ -1700,7 +1796,8 @@ function sideBoxFontMetrics() {
   const noteFs = Math.max(3.5, Math.round(12 * scale * 2) / 2);
   const svgSz = Math.max(34, Math.round(108 * scale));
   const diagMin = Math.max(58, Math.round(136 * scale));
-  return { fs, scale, tabFs, lyricsFs, nameFs, fretsFs, noteFs, svgSz, diagMin };
+  const pianoMin = Math.max(110, Math.round(220 * scale));
+  return { fs, scale, tabFs, lyricsFs, nameFs, fretsFs, noteFs, svgSz, diagMin, pianoMin };
 }
 
 function parseTabStaves(lines) {
@@ -1838,7 +1935,7 @@ function renderSideCards(song) {
       const chipMin = Math.max(88, Math.round((Math.max(166, Math.min(248, Math.ceil(maxPair * 9.8) + 34))) * m.scale));
       const body = isDiag
         ? `<div class="voicing-grid diag-mode">${items.map(it => renderFretSVG(it.chord, it.frets, it.col, it.note)).join("")}</div><div class="side-hint">Tap a chord to highlight it in the song.</div>`
-        : `<div class="voicing-grid" style="--vchip-min:${chipMin}px">${items.map(it => {
+        : `<div class="voicing-grid" data-max-pair="${maxPair}" style="--vchip-min:${chipMin}px">${items.map(it => {
             const colCls = it.col ? "ink-" + it.col : "";
             const act = highlightedChord === it.chord ? " active" : "";
             return `<button type="button" class="vchip${act}" data-chord="${esc(it.chord)}" title="Click to highlight ${esc(it.chord)} in the song">
@@ -1897,10 +1994,12 @@ function renderSideCards(song) {
 }
 
 // =========================================================================
-// SMART SIDE-BOX WIDTH, USER FONT SCALING & LIVE TAB STAVE MERGING
+// SMART SIDE-BOX WIDTH, USER FONT SCALING, LIVE TAB MERGING & AUTO-FIT
 // =========================================================================
-function applySideTypography() {
-  const m = sideBoxFontMetrics();
+let activeFit = null;
+
+function applySideTypography(customSideFs) {
+  const m = sideBoxFontMetrics(customSideFs);
   ["companion-desktop", "companion-mobile"].forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -1911,6 +2010,12 @@ function applySideTypography() {
     el.style.setProperty("--vchip-note-fs", m.noteFs + "px");
     el.style.setProperty("--vchip-svg-sz", m.svgSz + "px");
     el.style.setProperty("--vdiag-min", m.diagMin + "px");
+    el.style.setProperty("--piano-min", m.pianoMin + "px");
+    el.querySelectorAll(".voicing-grid[data-max-pair]").forEach(vg => {
+      const mp = parseInt(vg.dataset.maxPair, 10) || 12;
+      const cMin = Math.max(84, Math.round((Math.max(166, Math.min(248, Math.ceil(mp * 9.8) + 34))) * m.scale));
+      vg.style.setProperty("--vchip-min", cMin + "px");
+    });
   });
 }
 
@@ -1976,7 +2081,6 @@ function computeSmartSideWidth(song, viewLines, availW) {
       const staves = parseTabStaves(rLines);
       if (staves && staves.length >= 2) {
         let bestCollapsed = need;
-        // Try 2-up and all-in-one widths
         const pairW = Math.ceil((staves[0].width + staves[1].width - staves[1].prefixes[0].length) * tabCharW) + 40;
         if (pairW <= spareForSide) bestCollapsed = Math.max(bestCollapsed, pairW);
         if (staves.length >= 3) {
@@ -1993,27 +2097,29 @@ function computeSmartSideWidth(song, viewLines, availW) {
     }
   });
 
-  const isTwoCol = document.body.classList.contains("fs-mode") && !!MusicStore.state.fsTwoCol;
-  const effMainIdeal = isTwoCol ? Math.round(mainIdeal * 1.85) : mainIdeal;
+  const activeCols = document.body.classList.contains("fs-mode") ? (MusicStore.state.fsCols || 1) : 1;
+  const effMainIdeal = activeCols >= 2 ? Math.round(mainIdeal * (activeCols === 3 ? 2.65 : 1.85)) : mainIdeal;
   if (effMainIdeal + sideIdeal <= usable) {
     return Math.round(Math.max(180, sideIdeal));
   }
   const ratio = sideIdeal / (effMainIdeal + sideIdeal);
   let sideW = Math.round(usable * ratio);
-  const maxSide = Math.min(sideIdeal, Math.round(usable * (isTwoCol ? 0.45 : 0.65)), usable - 260);
+  const maxSide = Math.min(sideIdeal, Math.round(usable * (activeCols >= 2 ? 0.42 : 0.65)), usable - 260);
   sideW = Math.max(180, Math.min(sideW, maxSide));
   return sideW;
 }
 
-function reflowSideTabs(containerId, boxW) {
+function reflowSideTabs(containerId, boxW, customSideFs) {
   if (!lastRenderedSong || !lastRenderedSong.boxes) return;
-  const m = sideBoxFontMetrics();
-  const innerW = Math.max(120, boxW - 36);
-  const maxCols = Math.floor(innerW / (m.tabFs * 0.605));
+  const m = sideBoxFontMetrics(customSideFs);
   document.querySelectorAll(`#${containerId} .side-riff-mono[data-riff-idx]`).forEach(el => {
     const idx = parseInt(el.dataset.riffIdx, 10);
     const box = lastRenderedSong.boxes[idx];
     if (!box || !box.lines) return;
+    const card = el.closest(".side-card");
+    const cardW = (card && card.clientWidth > 60) ? card.clientWidth : boxW;
+    const innerW = Math.max(100, cardW - 24);
+    const maxCols = Math.floor(innerW / (m.tabFs * 0.605));
     const res = mergeTabStavesToFit(box.lines, maxCols);
     if (el.dataset.staveSig !== res.sig) {
       el.dataset.staveSig = res.sig;
@@ -2022,23 +2128,393 @@ function reflowSideTabs(containerId, boxW) {
   });
 }
 
-function applySideWidth(px) {
+function applySideWidth(px, customSideFs) {
   const desk = document.getElementById("companion-desktop");
   if (!desk || desk.classList.contains("hidden")) return;
   desk.style.width = px + "px";
   desk.style.flexBasis = px + "px";
-  reflowSideTabs("companion-desktop", px);
+  reflowSideTabs("companion-desktop", px, customSideFs);
+}
+
+// Offscreen text measurement for tight content-hugging lyrics Side Box
+let _measureCtx = null;
+function measureProportionalPx(text, fontPx) {
+  try {
+    if (!_measureCtx) {
+      const c = document.createElement("canvas");
+      _measureCtx = c.getContext("2d");
+    }
+    if (_measureCtx) {
+      _measureCtx.font = `500 ${fontPx}px Barlow, -apple-system, BlinkMacSystemFont, sans-serif`;
+      return _measureCtx.measureText(text).width;
+    }
+  } catch (e) {}
+  return text.length * fontPx * 0.50;
+}
+
+function estimateTightSideRightWidth(song, sideFs, maxSideW, availH) {
+  const m = sideBoxFontMetrics(sideFs);
+  const hideChords = MusicStore.state.chordMode === "none";
+  const isDiag = MusicStore.state.voicingMode !== "frets";
+  let needW = 168;
+
+  if (!hideChords && song.images && song.images.length) {
+    needW = Math.max(needW, Math.min(maxSideW, Math.round(280 * m.scale)));
+  }
+
+  const tabCharW = m.tabFs * 0.605;
+  (song.boxes || []).forEach(box => {
+    if (box.kind === "lyrics") {
+      let maxPx = 120;
+      for (const ln of (box.lines || [])) {
+        if (!ln.length) continue;
+        const txt = lineText(ln).replace(/\s+$/, "");
+        if (txt) maxPx = Math.max(maxPx, measureProportionalPx(txt, m.lyricsFs));
+      }
+      needW = Math.max(needW, Math.ceil(maxPx) + 30);
+    } else if (box.kind === "voicings") {
+      if (hideChords) return;
+      const n = (box.items || []).length;
+      const chipW = isDiag ? m.diagMin : Math.max(96, Math.round(156 * m.scale));
+      const rowH = isDiag ? Math.round(145 * m.scale) : Math.round(46 * m.scale);
+      const maxRows = Math.max(1, Math.floor((availH - 56) / Math.max(28, rowH)));
+      const minColsForH = Math.ceil(n / maxRows);
+      const cols = Math.max(minColsForH, n <= 2 ? 1 : 2);
+      needW = Math.max(needW, cols * chipW + Math.max(0, cols - 1) * 6 + 26);
+    } else if (box.kind === "piano") {
+      if (hideChords) return;
+      const n = (box.items || []).length;
+      const rowH = Math.round(86 * m.scale);
+      const maxRows = Math.max(1, Math.floor((availH - 56) / Math.max(48, rowH)));
+      const cols = Math.max(Math.ceil(n / maxRows), n <= 3 ? 1 : 2);
+      needW = Math.max(needW, cols * m.pianoMin + Math.max(0, cols - 1) * 6 + 26);
+    } else if (box.kind === "riff") {
+      const rLines = box.lines || [];
+      const rmax = rLines.reduce((mx, ln) => Math.max(mx, lineText(ln).replace(/\s+$/, "").length), 14);
+      needW = Math.max(needW, Math.ceil(rmax * tabCharW) + 28);
+    }
+  });
+
+  return Math.max(168, Math.min(Math.round(needW), Math.round(maxSideW)));
+}
+
+function estimateSideBottomHeight(song, sideFs, availW) {
+  const m = sideBoxFontMetrics(sideFs);
+  const hideChords = MusicStore.state.chordMode === "none";
+  const isDiag = MusicStore.state.voicingMode !== "frets";
+  const activeBoxes = (song.boxes || []).filter(b => !(hideChords && (b.kind === "voicings" || b.kind === "piano")));
+  const cardCount = activeBoxes.length + (!hideChords && song.images && song.images.length ? 1 : 0);
+  if (!cardCount) return 0;
+  const perCardW = Math.max(220, Math.floor((availW - (cardCount - 1) * 8) / cardCount));
+  let maxH = 60;
+
+  if (!hideChords && song.images && song.images.length) {
+    maxH = Math.max(maxH, Math.round(145 * m.scale));
+  }
+  for (const box of activeBoxes) {
+    if (box.kind === "lyrics") {
+      const nLines = (box.lines || []).filter(l => l.length).length;
+      const nBlanks = (box.lines || []).filter(l => !l.length).length;
+      const lCols = Math.max(1, Math.floor((perCardW - 22) / 302));
+      maxH = Math.max(maxH, Math.ceil(((nLines * m.lyricsFs * 1.38 + nBlanks * 6) / lCols) + 42));
+    } else if (box.kind === "voicings") {
+      const n = (box.items || []).length;
+      const chipW = isDiag ? m.diagMin : Math.max(96, Math.round(156 * m.scale));
+      const perRow = Math.max(1, Math.floor((perCardW - 22) / (chipW + 6)));
+      const rows = Math.ceil(n / perRow);
+      const rowH = isDiag ? Math.round(138 * m.scale) : Math.round(44 * m.scale);
+      maxH = Math.max(maxH, rows * rowH + 40);
+    } else if (box.kind === "piano") {
+      const n = (box.items || []).length;
+      const perRow = Math.max(1, Math.floor((perCardW - 22) / (m.pianoMin + 6)));
+      const rows = Math.ceil(n / perRow);
+      maxH = Math.max(maxH, rows * Math.round(82 * m.scale) + 40);
+    } else if (box.kind === "riff") {
+      const nLines = (box.lines || []).filter(l => l.length).length;
+      maxH = Math.max(maxH, Math.ceil(nLines * m.tabFs * 1.2 + 40));
+    }
+  }
+  return maxH;
+}
+
+function estimateMainFitFs(viewLines, nCols, mainW, mainH) {
+  const cols = splitIntoNColumns(viewLines, nCols);
+  const actualCols = Math.max(1, cols.length);
+  const gutter = (actualCols - 1) * 24;
+  const colW = Math.max(80, (mainW - 30 - gutter) / actualCols);
+  let maxCh = 12;
+  let maxVert = 4;
+  for (const col of cols) {
+    let v = 0;
+    for (const ln of col) {
+      if (!ln.length) { v += 0.48; continue; }
+      const len = lineText(ln).replace(/\s+$/, "").length;
+      if (len > maxCh) maxCh = len;
+      if (isTabLine(ln)) v += 1.15;
+      else if (isChordLine(ln)) v += 1.28;
+      else v += 1.44;
+    }
+    if (v > maxVert) maxVert = v;
+  }
+  const fsW = colW / (maxCh * 0.605);
+  const fsH = Math.max(40, mainH - 22) / maxVert;
+  return Math.max(5, Math.min(22, Math.floor(Math.min(fsW, fsH) * 2) / 2));
+}
+
+function scoreFitResult(mainFs, sideFs, cols, sidePos, hasSide, fitsAll, availW, availH) {
+  const floorFs = hasSide ? Math.min(mainFs, sideFs) : mainFs;
+  let s = floorFs * 1.15 + mainFs * 0.48 + (hasSide ? sideFs * 0.14 : 0);
+  if (!fitsAll) s -= 25;
+  if (cols === 3) s -= 0.35;
+  else if (cols === 2) s -= 0.12;
+  if (sidePos === "bottom" && availW > availH) s -= 0.14;
+  return s;
+}
+
+function syncFitButtonsUI() {
+  const on = !!MusicStore.state.fitMode;
+  const tip = on && activeFit
+    ? `Auto-Fit ON (${activeFit.cols} Col${activeFit.cols > 1 ? "s" : ""} · Sheet ${activeFit.mainFs}px${activeFit.sidePos !== "none" ? ` · Side ${activeFit.sideFs}px ${activeFit.sidePos}` : ""}) — click to turn off (0)`
+    : "Auto-fit entire song & side box onto one screen (0)";
+  ["btn-fit", "btn-fs-fit"].forEach(id => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.classList.toggle("active-tog", on);
+    b.textContent = on ? "⤢ Fit ✓" : "⤢ Fit";
+    b.title = tip;
+  });
+  const colsBtn = document.getElementById("btn-fs-cols");
+  if (colsBtn) {
+    const shownCols = (on && activeFit) ? activeFit.cols : (MusicStore.state.fsCols || 1);
+    colsBtn.classList.toggle("active-tog", shownCols > 1 && !on);
+    colsBtn.textContent = shownCols === 3 ? "◫ 3 Cols" : shownCols === 2 ? "◫ 2 Cols" : "▢ 1 Col";
+  }
+}
+
+function runAutoFit() {
+  if (!lastRenderedSong || !MusicStore.state.fitMode) return;
+  const scroller = document.getElementById("sheet-scroll");
+  const layout = document.getElementById("sheet-layout");
+  const sheetCard = layout.querySelector(".sheet-card");
+  const linesEl = document.getElementById("sheet-lines");
+  const desk = document.getElementById("companion-desktop");
+  const splitter = document.getElementById("sheet-splitter");
+  if (!scroller || !layout || !sheetCard || !linesEl) return;
+
+  const cs = getComputedStyle(scroller);
+  const availW = Math.floor(scroller.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+  const availH = Math.floor(scroller.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
+  if (availW < 180 || availH < 140) return;
+
+  const song = lastRenderedSong;
+  const viewLines = lastRenderedLines || [];
+  const hasSide = !desk.classList.contains("hidden");
+  const colChoices = [1];
+  if (viewLines.length >= 8 && availW >= 480) colChoices.push(2);
+  if (viewLines.length >= 24 && availW >= 880) colChoices.push(3);
+  const sideChoices = !hasSide ? ["none"] : (availW >= 720 ? ["right", "bottom"] : ["bottom"]);
+
+  // 1) Analytical sweep to find best candidate per (cols, sidePos)
+  const finalists = [];
+  for (const cols of colChoices) {
+    for (const sidePos of sideChoices) {
+      let bestForPair = null;
+      if (sidePos === "none") {
+        const mainFs = estimateMainFitFs(viewLines, cols, availW, availH);
+        const sc = scoreFitResult(mainFs, mainFs, cols, "none", false, true, availW, availH);
+        bestForPair = { cols, sidePos: "none", sideW: 0, mainFs, sideFs: 14, estScore: sc };
+      } else if (sidePos === "right") {
+        const maxSideW = Math.max(176, Math.round(availW * (cols === 1 ? 0.50 : cols === 2 ? 0.38 : 0.30)));
+        for (const sFs of [15.5, 14, 12.5, 11, 9.5, 8]) {
+          const sW = estimateTightSideRightWidth(song, sFs, maxSideW, availH);
+          const mainW = availW - sW - 18;
+          if (mainW < 200) continue;
+          const mainFs = estimateMainFitFs(viewLines, cols, mainW, availH);
+          const sc = scoreFitResult(mainFs, sFs, cols, "right", true, true, availW, availH);
+          if (!bestForPair || sc > bestForPair.estScore) {
+            bestForPair = { cols, sidePos: "right", sideW: sW, mainFs, sideFs: sFs, estScore: sc };
+          }
+        }
+      } else if (sidePos === "bottom") {
+        for (const sFs of [15, 13.5, 12, 10.5, 9, 7.5]) {
+          const sH = estimateSideBottomHeight(song, sFs, availW);
+          const mainH = availH - sH - 8;
+          if (mainH < 120) continue;
+          const mainFs = estimateMainFitFs(viewLines, cols, availW, mainH);
+          const sc = scoreFitResult(mainFs, sFs, cols, "bottom", true, true, availW, availH);
+          if (!bestForPair || sc > bestForPair.estScore) {
+            bestForPair = { cols, sidePos: "bottom", sideW: availW, mainFs, sideFs: sFs, estScore: sc };
+          }
+        }
+      }
+      if (bestForPair) finalists.push(bestForPair);
+    }
+  }
+  finalists.sort((a, b) => b.estScore - a.estScore);
+  const toVerify = finalists.slice(0, 3);
+
+  // Cache rendered column HTML so switching candidates during DOM check is instant
+  const htmlCache = {};
+  const getColsHtml = (c) => {
+    if (!htmlCache[c]) htmlCache[c] = renderLinesHtml(viewLines, highlightedChord, c);
+    return htmlCache[c];
+  };
+
+  const applyCandState = (cand, mainFs, sideFs, sideW) => {
+    if (linesEl.dataset.fitCols !== String(cand.cols)) {
+      linesEl.innerHTML = getColsHtml(cand.cols);
+      linesEl.dataset.fitCols = String(cand.cols);
+    }
+    linesEl.style.fontSize = mainFs + "px";
+
+    if (!hasSide || cand.sidePos === "none") {
+      layout.classList.remove("has-side", "side-bottom");
+      splitter.classList.add("hidden");
+    } else if (cand.sidePos === "bottom") {
+      layout.classList.remove("has-side");
+      layout.classList.add("side-bottom");
+      splitter.classList.add("hidden");
+      desk.style.width = "";
+      desk.style.flexBasis = "";
+      applySideTypography(sideFs);
+      reflowSideTabs("companion-desktop", availW, sideFs);
+    } else {
+      layout.classList.remove("side-bottom");
+      layout.classList.add("has-side");
+      splitter.classList.remove("hidden");
+      applySideTypography(sideFs);
+      applySideWidth(sideW, sideFs);
+    }
+  };
+
+  const hasMainXOverflow = () => {
+    const cols = linesEl.querySelectorAll(".sheet-col");
+    if (cols.length) {
+      for (const el of cols) if (el.scrollWidth > el.clientWidth + 2) return true;
+      return false;
+    }
+    const xs = sheetCard.querySelector(".sheet-xscroll");
+    return xs ? xs.scrollWidth > xs.clientWidth + 2 : false;
+  };
+
+  const hasSideOverflow = (sidePos) => {
+    if (!hasSide || sidePos === "none") return false;
+    const riffs = desk.querySelectorAll(".sheet-xscroll");
+    for (const el of riffs) if (el.scrollWidth > el.clientWidth + 2) return true;
+    if (sidePos === "right") return desk.offsetHeight > availH + 2;
+    return false;
+  };
+
+  const hasTotalYOverflow = (sidePos) => {
+    if (sidePos === "bottom" && hasSide) {
+      return (sheetCard.offsetHeight + desk.offsetHeight + 8) > availH + 2;
+    }
+    const maxH = hasSide && sidePos === "right"
+      ? Math.max(sheetCard.offsetHeight, desk.offsetHeight)
+      : sheetCard.offsetHeight;
+    return maxH > availH + 2;
+  };
+
+  // 2) Verify top finalists directly against the live DOM (same frame, zero flicker)
+  let bestVerified = null;
+  for (const cand of toVerify) {
+    let mainFs = cand.mainFs;
+    let sideFs = cand.sideFs;
+    let sideW = cand.sideW;
+    const maxSideW = Math.max(176, Math.round(availW * (cand.cols === 1 ? 0.50 : cand.cols === 2 ? 0.40 : 0.32)));
+
+    applyCandState(cand, mainFs, sideFs, sideW);
+
+    // Ensure Side Box itself fits cleanly
+    if (hasSide && cand.sidePos === "right") {
+      let guard = 0;
+      while (hasSideOverflow("right") && sideFs > 6.5 && guard < 18) {
+        sideFs = Math.round((sideFs - 0.5) * 2) / 2;
+        sideW = estimateTightSideRightWidth(song, sideFs, maxSideW, availH);
+        applyCandState(cand, mainFs, sideFs, sideW);
+        guard++;
+      }
+    } else if (hasSide && cand.sidePos === "bottom") {
+      let guard = 0;
+      while ((desk.offsetHeight > availH * 0.48 || hasSideOverflow("bottom")) && sideFs > 6.5 && guard < 18) {
+        sideFs = Math.round((sideFs - 0.5) * 2) / 2;
+        applyCandState(cand, mainFs, sideFs, availW);
+        guard++;
+      }
+    }
+
+    // Refine mainFs down if overflowing, or up if there's unused room
+    let guard = 0;
+    while ((hasMainXOverflow() || hasTotalYOverflow(cand.sidePos)) && mainFs > 5 && guard < 32) {
+      mainFs = Math.round((mainFs - 0.5) * 2) / 2;
+      linesEl.style.fontSize = mainFs + "px";
+      guard++;
+    }
+    guard = 0;
+    while (!hasMainXOverflow() && !hasTotalYOverflow(cand.sidePos) && mainFs < 22 && guard < 24) {
+      const nextFs = Math.round((mainFs + 0.5) * 2) / 2;
+      linesEl.style.fontSize = nextFs + "px";
+      if (hasMainXOverflow() || hasTotalYOverflow(cand.sidePos)) {
+        linesEl.style.fontSize = mainFs + "px";
+        break;
+      }
+      mainFs = nextFs;
+      guard++;
+    }
+
+    // Bonus polish: if Side Box (right) has spare room, gently boost sideFs so lyrics/diagrams stay super crisp
+    if (hasSide && cand.sidePos === "right" && !hasMainXOverflow() && !hasTotalYOverflow("right")) {
+      const capSide = Math.min(16.5, Math.max(13, mainFs + 2.5));
+      let sGuard = 0;
+      while (sideFs < capSide && sGuard < 10) {
+        const nextS = Math.round((sideFs + 0.5) * 2) / 2;
+        const nextW = estimateTightSideRightWidth(song, nextS, maxSideW, availH);
+        applyCandState(cand, mainFs, nextS, nextW);
+        if (hasMainXOverflow() || hasSideOverflow("right") || hasTotalYOverflow("right")) {
+          applyCandState(cand, mainFs, sideFs, sideW);
+          break;
+        }
+        sideFs = nextS;
+        sideW = nextW;
+        sGuard++;
+      }
+    }
+
+    const fitsAll = !hasMainXOverflow() && !hasTotalYOverflow(cand.sidePos) && !hasSideOverflow(cand.sidePos);
+    const sc = scoreFitResult(mainFs, sideFs, cand.cols, cand.sidePos, hasSide, fitsAll, availW, availH);
+    const verified = { cols: cand.cols, sidePos: cand.sidePos, sideW, mainFs, sideFs, fitsAll, score: sc };
+    if (!bestVerified || verified.score > bestVerified.score) {
+      bestVerified = verified;
+    }
+  }
+
+  if (bestVerified) {
+    applyCandState(bestVerified, bestVerified.mainFs, bestVerified.sideFs, bestVerified.sideW);
+    activeFit = bestVerified;
+    const lbl = bestVerified.mainFs + "px";
+    document.getElementById("font-readout").textContent = lbl;
+    document.getElementById("fs-font-readout").textContent = lbl;
+    syncFitButtonsUI();
+  }
 }
 
 let lastRenderedSong = null;
 let lastRenderedLines = [];
 
 function applyLayoutSplit() {
-  applySideTypography();
   const layout = document.getElementById("sheet-layout");
   const desk = document.getElementById("companion-desktop");
   const mob = document.getElementById("companion-mobile");
   const splitter = document.getElementById("sheet-splitter");
+
+  if (MusicStore.state.fitMode && lastRenderedSong) {
+    runAutoFit();
+    return;
+  }
+
+  activeFit = null;
+  layout.classList.remove("side-bottom");
+  applySideTypography();
   const hasDeskSide = !desk.classList.contains("hidden") && window.innerWidth > 1020;
 
   layout.classList.toggle("has-side", hasDeskSide);
@@ -2281,19 +2757,17 @@ function renderActiveSong() {
 
   syncChordModeButtons();
 
-  const isTwoCol = document.body.classList.contains("fs-mode") && !!MusicStore.state.fsTwoCol;
-  document.body.classList.toggle("fs-twocol", isTwoCol);
-  const colsBtn = document.getElementById("btn-fs-cols");
-  if (colsBtn) {
-    colsBtn.classList.toggle("active-tog", !!MusicStore.state.fsTwoCol);
-    colsBtn.textContent = MusicStore.state.fsTwoCol ? "▢ 1 Col" : "◫ 2 Cols";
-  }
+  const isFit = !!MusicStore.state.fitMode;
+  document.body.classList.toggle("fit-mode", isFit);
+  const manualCols = document.body.classList.contains("fs-mode") ? (MusicStore.state.fsCols || 1) : 1;
+  document.body.classList.toggle("fs-twocol", manualCols >= 2);
 
   const viewLines = transformLinesForChordMode(s.lines, MusicStore.state.chordMode || "all");
   lastRenderedSong = s;
   lastRenderedLines = viewLines;
   const linesEl = document.getElementById("sheet-lines");
-  linesEl.innerHTML = renderLinesHtml(viewLines, highlightedChord, isTwoCol);
+  linesEl.dataset.fitCols = "";
+  linesEl.innerHTML = renderLinesHtml(viewLines, highlightedChord, isFit ? 1 : manualCols);
   linesEl.style.fontSize = MusicStore.state.fontSize + "px";
   document.getElementById("font-readout").textContent = MusicStore.state.fontSize + "px";
   document.getElementById("fs-font-readout").textContent = MusicStore.state.fontSize + "px";
@@ -2328,6 +2802,7 @@ function renderActiveSong() {
   }
 
   applyLayoutSplit();
+  syncFitButtonsUI();
 
   document.querySelectorAll("[data-vmode]").forEach(btn => {
     btn.onclick = () => {
@@ -2358,7 +2833,7 @@ function renderActiveSong() {
   const splitter = document.getElementById("sheet-splitter");
   const layout = document.getElementById("sheet-layout");
   const desk = document.getElementById("companion-desktop");
-  let dragging = false, startX = 0, startW = 0, layoutW = 0, curW = 0;
+  let dragging = false, startX = 0, startW = 0, layoutW = 0, curW = 0, dragSideFs = null;
 
   splitter.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
@@ -2368,6 +2843,7 @@ function renderActiveSong() {
     startW = desk.getBoundingClientRect().width;
     layoutW = layout.getBoundingClientRect().width;
     curW = startW;
+    dragSideFs = (MusicStore.state.fitMode && activeFit) ? activeFit.sideFs : null;
     document.body.classList.add("is-resizing");
     splitter.setPointerCapture(e.pointerId);
     e.preventDefault();
@@ -2376,9 +2852,9 @@ function renderActiveSong() {
   splitter.addEventListener("pointermove", (e) => {
     if (!dragging) return;
     const dx = startX - e.clientX;
-    const maxW = Math.max(220, Math.round(layoutW - 280));
-    curW = Math.round(Math.max(200, Math.min(maxW, startW + dx)));
-    applySideWidth(curW);
+    const maxW = Math.max(200, Math.round(layoutW - 240));
+    curW = Math.round(Math.max(168, Math.min(maxW, startW + dx)));
+    applySideWidth(curW, dragSideFs);
   });
 
   const endDrag = (e) => {
@@ -2387,6 +2863,13 @@ function renderActiveSong() {
     document.body.classList.remove("is-resizing");
     try { splitter.releasePointerCapture(e.pointerId); } catch (err) {}
     if (lastRenderedSong && Math.abs(curW - startW) >= 3) {
+      if (MusicStore.state.fitMode && activeFit) {
+        MusicStore.setPref("fontSize", Math.max(4, Math.min(48, Math.round(activeFit.mainFs))));
+        MusicStore.setPref("fsCols", activeFit.cols);
+        MusicStore.setPref("fitMode", false);
+        document.body.classList.remove("fit-mode");
+        syncFitButtonsUI();
+      }
       MusicStore.setSideWidth(lastRenderedSong.id, curW);
     }
   };
@@ -2768,9 +3251,28 @@ function toggleFullScreen() {
   else enterFullScreen();
 }
 
-function toggleTwoCol() {
-  MusicStore.setPref("fsTwoCol", !MusicStore.state.fsTwoCol);
+function cycleFsCols() {
+  const cur = (MusicStore.state.fitMode && activeFit) ? activeFit.cols : (MusicStore.state.fsCols || 1);
+  const next = cur === 1 ? 2 : cur === 2 ? 3 : 1;
+  if (MusicStore.state.fitMode && activeFit) {
+    MusicStore.setPref("fontSize", Math.max(4, Math.min(48, Math.round(activeFit.mainFs))));
+    MusicStore.setPref("fitMode", false);
+  }
+  MusicStore.setPref("fsCols", next);
+  MusicStore.setPref("fsTwoCol", next >= 2);
   renderActiveSong();
+}
+
+function toggleFitMode() {
+  const next = !MusicStore.state.fitMode;
+  if (!next && activeFit) {
+    MusicStore.setPref("fontSize", Math.max(4, Math.min(48, Math.round(activeFit.mainFs))));
+    MusicStore.setPref("fsCols", activeFit.cols);
+    MusicStore.setPref("fsTwoCol", activeFit.cols >= 2);
+  }
+  MusicStore.setPref("fitMode", next);
+  renderActiveSong();
+  requestAnimationFrame(() => applyLayoutSplit());
 }
 
 document.addEventListener("fullscreenchange", () => {
@@ -2812,7 +3314,14 @@ function toggleLabel(field, value) {
 }
 
 function adjustFont(delta) {
-  MusicStore.setPref("fontSize", Math.max(4, Math.min(48, MusicStore.state.fontSize + delta)));
+  let base = MusicStore.state.fontSize;
+  if (MusicStore.state.fitMode && activeFit) {
+    base = Math.round(activeFit.mainFs);
+    MusicStore.setPref("fsCols", activeFit.cols);
+    MusicStore.setPref("fsTwoCol", activeFit.cols >= 2);
+    MusicStore.setPref("fitMode", false);
+  }
+  MusicStore.setPref("fontSize", Math.max(4, Math.min(48, base + delta)));
   renderActiveSong();
 }
 
@@ -2864,7 +3373,9 @@ document.getElementById("btn-undo").onclick = () => bumpPlay(selectedId, -1);
 
 document.getElementById("btn-fullscreen").onclick = enterFullScreen;
 document.getElementById("btn-exit-fs").onclick = exitFullScreen;
-document.getElementById("btn-fs-cols").onclick = toggleTwoCol;
+document.getElementById("btn-fs-cols").onclick = cycleFsCols;
+document.getElementById("btn-fit").onclick = toggleFitMode;
+document.getElementById("btn-fs-fit").onclick = toggleFitMode;
 
 document.querySelectorAll("[data-cmode]").forEach(btn => {
   btn.onclick = () => { MusicStore.setPref("chordMode", btn.dataset.cmode); renderActiveSong(); };
@@ -2928,8 +3439,10 @@ document.addEventListener("keydown", (e) => {
     openGallery();
   } else if (!inGal && !inTheory && e.key.toLowerCase() === "f") {
     toggleFullScreen();
+  } else if (!inGal && !inTheory && e.key === "0") {
+    toggleFitMode();
   } else if (inFs && e.key === "2") {
-    toggleTwoCol();
+    cycleFsCols();
   } else if (!inGal && !inTheory && e.key.toLowerCase() === "p") {
     bumpPlay(selectedId, 1);
   } else if (!inGal && !inTheory && e.key === "ArrowLeft") {
@@ -2956,6 +3469,11 @@ syncAllFilterControls();
 renderLists();
 renderActiveSong();
 MusicStore.pullRemote(onRemoteChange);
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => {
+    if (MusicStore.state.fitMode) applyLayoutSplit();
+  });
+}
 </script>
 </body>
 </html>
