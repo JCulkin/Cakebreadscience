@@ -112,4 +112,16 @@ tr.overdue td{background:#fef2f2}tr.overdue:hover td{background:#fee2e2}
 .crep{background:#fffbeb;border:1px solid #e5d9a8;padding:6px 10px;margin-top:4px;font-size:14px}.crep p{margin:3px 0}
 .clog{list-style:none;margin:4px 0 0;padding:0;font-size:14px}.clog li{border-top:1px solid #eee;padding:3px 0}.clog li span:first-child{display:inline-block;min-width:80px;color:#777;font-size:12px}
 #dChar h4{margin:12px 0 4px;font-size:15px;text-transform:uppercase;letter-spacing:.5px}
+.pp-adm-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pp-adm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:860px){.pp-adm-grid{grid-template-columns:1fr}}
+.pp-adm-col{background:var(--soft);border:1.5px solid var(--ink);padding:10px 12px}
+.pp-adm-row{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #e2ddd0}
+.pp-adm-row:first-of-type{border-top:0;padding-top:2px}
+.pp-mat td.c,.pp-mat th.c{text-align:center}
+.pp-cell{width:30px;height:28px;border:1.5px solid #111;border-radius:4px;font:900 14px/1 Barlow,Arial;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.pp-cell.ok{background:#16a34a;color:#fff;border-color:#14532d}
+.pp-cell.wait{background:#fbbf24;color:#111;border-color:#b45309}
+.pp-cell.no{background:#fff;color:#999;border-color:#bbb}
+.pp-cell:hover{filter:brightness(.94)}
 @media(max-width:520px){.cfig{flex-direction:column}}

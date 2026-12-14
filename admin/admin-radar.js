@@ -87,7 +87,7 @@ function drawTeachRadar() {
         <p class="small muted" style="margin-bottom:10px">Showing <b>${rows.length}</b> priority spec point${rows.length === 1 ? '' : 's'} across <b>${kids.length}</b> active student${kids.length === 1 ? '' : 's'} in <b>${esc(grpLabel)}</b>. Ranked by students struggling + low % right + over-confident tracker ratings.</p>
         ${rows.length ? `<div class="wrapx"><table><thead><tr><th>Spec</th><th>Point &amp; top missed question</th><th class="n">% right</th><th class="n">Students</th><th>Teach from board</th></tr></thead><tbody>${rows.map(rowHtml).join('')}</tbody></table></div>` : `<p class="muted">No recorded misses or over-confident blind spots for ${esc(grpLabel)} in this window yet.</p>`}
       </div>`;
-  el.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { TCH.y = ['all', 'work', 'radar', 'ks3', 'ks4'].includes(b.dataset.ty) ? b.dataset.ty : +b.dataset.ty; TCH.form = false; drawTeach(); });
+  el.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { TCH.y = ['all', 'work', 'radar', 'pastpapers', 'ks3', 'ks4'].includes(b.dataset.ty) ? b.dataset.ty : +b.dataset.ty; TCH.form = false; drawTeach(); });
   $('rGrp').onchange = e => { R.grp = e.target.value; drawTeachRadar(); };
   $('rDays').onchange = e => { R.days = +e.target.value; drawTeachRadar(); };
   $('rSubj').onchange = e => { R.subj = e.target.value; drawTeachRadar(); };

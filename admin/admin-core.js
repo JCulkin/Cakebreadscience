@@ -103,7 +103,7 @@ async function load() {
   });
   students.sort((a, b) => b.last - a.last);
   D = { students, board: (board && board.val()) || {}, reps: (reps && reps.val()) || {}, games: (games && games.val()) || {}, at: Date.now(), rtOk: !!board };
-  drawOverview(); drawStudents(); drawMap(); drawQuestions(); drawBoards(); loadBland(); loadGames(); loadTeach();
+  drawOverview(); drawStudents(); drawMap(); drawQuestions(); drawBoards(); loadBland(); loadGames(); loadTeach(); if (typeof loadPastPapers === 'function') loadPastPapers();
   const h = location.hash.slice(1); if (h && $('p-' + h)) show(h);
 }
 
@@ -127,6 +127,7 @@ function drawOverview() {
   const kpi = (n, label, go) => `<div class="kpi ${go ? 'link' : ''}" ${go ? `data-go="${go}"` : ''}><div class="big">${n}</div><small>${label}</small></div>`;
   const waiting = S.filter(s => s.pending).sort((a, b) => a.pendingAt - b.pendingAt);
   $('p-overview').innerHTML = `${waiting.length ? `<div class="card" style="border-color:#7c3aed"><h2>Names waiting for you (${waiting.length})</h2><table>${waiting.map(s => `<tr><td><b class="nick" style="font-size:15px">${esc(s.pending)}</b></td><td>${esc(s.name)} <span class="small muted">now shown as ${esc(s.nick || googleName(s))} · asked ${ago(s.pendingAt)}</span></td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-ok="${s.uid}">Approve</button> <button class="btn alt sm" data-no="${s.uid}">Reject</button></td></tr>`).join('')}</table><div class="msg" id="nqMsg"></div></div>` : ''}
+    <div id="ovPastPapers" hidden></div>
     <div class="kpis">${kpi(act.length, 'students who have used the site', 'students')}${kpi(today, 'active today', 'students')}${kpi(week, 'active in the last 7 days', 'students')}
       ${kpi(players, 'play Breadventure Land', 'students')}${kpi(m7, 'missions in the last 7 days')}${kpi(c7, 'flashcards reviewed, last 7 days')}${kpi(wk, 'right answers, last 7 days')}
       <a class="kpi link" href="/quiz/reports.html" style="text-decoration:none;color:inherit${rep ? ';border-color:var(--bad)' : ''}"><div class="big" style="${rep ? 'color:var(--bad)' : ''}">${rep}</div><small>open question reports ⚑</small></a></div>
@@ -143,6 +144,7 @@ function drawOverview() {
     <div class="card" style="margin-top:14px"><h2>Gone quiet <span class="small muted" style="text-transform:none;font-family:Barlow">7+ days</span></h2>${quiet.length ? `<table>${quiet.map(s => `<tr class="click" data-uid="${s.uid}"><td>${esc(s.name)}</td><td class="muted">${ago(s.last)}</td></tr>`).join('')}</table>` : '<p class="muted">Everyone has been on in the last week.</p>'}</div>`;
   drawBuild();
   renderOverviewApprovals();
+  if (typeof renderOverviewPastPapers === 'function') renderOverviewPastPapers();
 }
 
 

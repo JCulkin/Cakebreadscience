@@ -38,6 +38,7 @@ function teachBar(y) {
     <div class="tbar-tools">
       <button class="btn ${y === 'all' ? '' : 'alt'} sm" data-ty="all">All years · taught</button>
       <button class="btn ${y === 'work' ? '' : 'alt'} sm" data-ty="work">All set work</button>
+      <button class="btn ${y === 'pastpapers' ? '' : 'alt'} sm" data-ty="pastpapers" style="${y === 'pastpapers' ? '' : 'background:#dcfce7;color:#14532d'}">📄 Y11 Past Papers${typeof pendingPastPaperChecks === 'function' && pendingPastPaperChecks().count ? ` <span class="tag amber" style="margin-left:4px">${pendingPastPaperChecks().count}</span>` : ''}</button>
       <button class="btn ${y === 'radar' ? '' : 'alt'} sm" data-ty="radar" style="${y === 'radar' ? '' : 'background:#fef3c7;color:#111'}">🎯 Misconception Radar</button>
     </div>
   </div>${noYr ? `<p class="small muted tbar-note">${noYr} student${noYr === 1 ? ' hasn\'t' : 's haven\'t'} chosen a year, so they don't see work set by year: add them by name on a piece of work (✏️ Edit), or set their year in the Students tab.</p>` : ''}</div>`;
@@ -65,7 +66,7 @@ function drawTeachAll(msg) {
     + `<div class="card"><h2>Taught in class · all years</h2><p class="small muted">Tick what each year has done in lessons; students see these as "Covered in class" on To do. The last column ticks or unticks a sub-topic for every year.</p>
       <div class="wrapx"><table class="tall"><thead><tr><th>Sub-topic</th>${YS.map(y => `<th class="c">Year ${y}<div class="small">${cnt(y)}/${all.length}</div></th>`).join('')}<th class="c">All</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   el.querySelectorAll('[data-mixed]').forEach(c => c.indeterminate = true);
-  el.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { TCH.y = ['all', 'work', 'radar', 'ks3', 'ks4'].includes(b.dataset.ty) ? b.dataset.ty : +b.dataset.ty; TCH.form = false; drawTeach(); });
+  el.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { TCH.y = ['all', 'work', 'radar', 'pastpapers', 'ks3', 'ks4'].includes(b.dataset.ty) ? b.dataset.ty : +b.dataset.ty; TCH.form = false; drawTeach(); });
   const keepScroll = f => async () => { const y0 = scrollY; await f(); scrollTo(0, y0); };
   el.querySelectorAll('[data-ty2]').forEach(c => c.onchange = keepScroll(async () => { const Y = 'Y' + c.dataset.ty2, k = c.dataset.k;
     try { if (c.checked) { await RT.ref(`school/taught/${Y}/${k}`).set(TODAY); (T[Y] = T[Y] || {})[k] = TODAY; } else { await RT.ref(`school/taught/${Y}/${k}`).remove(); if (T[Y]) delete T[Y][k]; } drawTeachAll(); }
@@ -76,6 +77,7 @@ function drawTeachAll(msg) {
     catch (e) { drawTeachAll('Could not save: ' + (e.code || e.message)); } }));
 }
 function drawTeach(msg) {
+  if (TCH.y === 'pastpapers' && typeof drawTeachPastPapers === 'function') return drawTeachPastPapers(msg);
   if (TCH.y === 'radar' && TCH.data) return drawTeachRadar();
   if (TCH.y === 'all' && TCH.data) return drawTeachAll(msg);
   const el = $('p-teach'), S = CBSSchool, KS = (TCH.y === 'ks3' || TCH.y === 'ks4') ? TCH.y : '', ALLW = TCH.y === 'work' || !!KS, y = ALLW ? 0 : TCH.y, Y = 'Y' + y, d = TCH.data;
@@ -245,7 +247,7 @@ function drawTeach(msg) {
       <div><div class="toolbar"><button class="btn" id="aNew">＋ Set new work</button><label class="small"><input type="checkbox" id="aArch"${TCH.showArch ? ' checked' : ''}> Show archived</label></div>${form}${hwSummary}
         ${list.length ? list.map(aCard).join('') : `<div class="card"><p class="muted">No work set for Year ${y}.</p></div>`}</div></div>`);
   const fail = e => drawTeach('Could not save: ' + (e.code || e.message));
-  el.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { TCH.y = ['all', 'work', 'radar', 'ks3', 'ks4'].includes(b.dataset.ty) ? b.dataset.ty : +b.dataset.ty; TCH.form = false; TCH.mergeId = null; drawTeach(); });
+  el.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { TCH.y = ['all', 'work', 'radar', 'pastpapers', 'ks3', 'ks4'].includes(b.dataset.ty) ? b.dataset.ty : +b.dataset.ty; TCH.form = false; TCH.mergeId = null; drawTeach(); });
   if ($('tOverOnly')) $('tOverOnly').onchange = e => { TCH.overdueOnly = e.target.checked; drawTeach(); };
   el.querySelectorAll('[data-taught]').forEach(c => c.onchange = async () => { const k = c.dataset.taught;
     try { if (c.checked) { await RT.ref(`school/taught/${Y}/${k}`).set(TODAY); (d.taught[Y] = d.taught[Y] || {})[k] = TODAY; } else { await RT.ref(`school/taught/${Y}/${k}`).remove(); if (d.taught[Y]) delete d.taught[Y][k]; } drawTeach(); } catch (e) { fail(e); } });

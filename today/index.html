@@ -260,6 +260,40 @@ details.cov-full:not([open]) .cf-top .chev::after{content:'▾'}
 .gate button{font:900 19px 'Barlow Condensed',Arial;text-transform:uppercase;background:#111;color:#fff;border:0;padding:8px 16px;margin-left:8px;cursor:pointer}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a{background:var(--paper);border:2px solid var(--ink);padding:6px 12px;text-decoration:none;color:var(--ink);font-weight:700}
+
+/* Year 11 Past Papers tracker */
+.pp-card{background:var(--paper);border:2px solid var(--ink);border-top:5px solid var(--green);padding:14px 16px;margin-bottom:14px}
+.pp-head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:8px}
+.pp-head h2{font-size:22px;margin:0;display:inline-flex;align-items:center;gap:7px}
+.pp-badge{font:800 12px/1 Barlow,Arial,sans-serif;text-transform:uppercase;letter-spacing:.6px;padding:3px 8px;border-radius:999px;background:#111;color:#fde047}
+.pp-overall{background:var(--soft);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;margin:10px 0}
+.pp-row-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.pp-row-hd b{font:900 17px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.pp-cnt{font-size:13px;font-weight:700;color:#333}
+.pp-cnt .ok{color:#15803d}.pp-cnt .wt{color:#b45309}
+.pp-scis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 12px}
+@media(max-width:720px){.pp-scis{grid-template-columns:1fr}}
+.pp-sci{background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--c,#111);border-radius:5px;padding:9px 11px}
+.pp-sci .pp-row-hd b{color:var(--c,#111)}
+.pp-list-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+@media(max-width:860px){.pp-list-wrap{grid-template-columns:1fr}}
+.pp-col{background:var(--soft);border:1.5px solid var(--line);border-top:3px solid var(--c,#111);border-radius:5px;padding:8px 10px}
+.pp-col h3{font:900 15px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;color:var(--c,#111);margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+.pp-col h3 span{font:600 12px Barlow,Arial,sans-serif;color:var(--muted);text-transform:none}
+.pp-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;padding:7px 0;border-top:1px solid #e4dfd2}
+.pp-item:first-of-type{border-top:0;padding-top:2px}
+.pp-item-info{flex:1 1 140px;min-width:0}
+.pp-item-t{font-weight:700;font-size:14px;line-height:1.25}
+.pp-item-m{font-size:12px;color:var(--muted);margin-top:2px}
+.pp-item-act{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pp-btn{font:800 12.5px/1 Barlow,Arial,sans-serif;padding:5px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.pp-btn:hover{background:#fef3c7}
+.pp-btn:disabled{opacity:.5;cursor:wait}
+.pp-st{display:inline-flex;align-items:center;gap:4px;font:800 12px/1 Barlow,Arial,sans-serif;padding:4px 8px;border-radius:4px;white-space:nowrap}
+.pp-st.ok{background:#dcfce7;color:#14532d;border:1.5px solid #16a34a}
+.pp-st.wait{background:#fef3c7;color:#92400e;border:1.5px solid #d97706}
+.pp-undo{background:none;border:0;color:var(--muted);font:700 12px Barlow,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:2px 4px}
+.pp-undo:hover{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -292,6 +326,7 @@ details.cov-full:not([open]) .cf-top .chev::after{content:'▾'}
 <script src="/js/spec-index.js"></script>
 <script src="/js/study-guide.js"></script>
 <script src="/js/notes-read.js"></script>
+<script src="/js/past-papers.js"></script>
 <script>
 /* Student Home / To do (redesigned 27 Nov 2026 into 3 calm zones):
    Zone 1: Greeting + integrated 1-click "Start now" CTA + unified "From your teacher" (Homework + Upcoming tests)
@@ -439,6 +474,8 @@ async function draw() {
     <div class="todo-hub" id="todoHub">
       <div class="todo-pane teach" id="school"><div class="pane-head"><h2>${IC.todo} To do</h2></div><p class="small muted">Loading homework &amp; upcoming tests…</p></div>
     </div>
+
+    <section id="pastPapersHost" hidden></section>
 
     ${plain ? '' : `<section class="quest-hero" id="questHero" aria-label="Breadventure Land">
       <div class="in">
@@ -794,7 +831,113 @@ async function drawSchool() {
     } else { cv.innerHTML = ''; }
   }
   if ($('yrBtn2')) $('yrBtn2').onclick = () => CBSYear.ask();
+  drawPastPapers(y, meUid, udoc);
   slowNote();
+}
+
+let PP_CACHE = { uid: null, papers: null, checks: null, busy: false };
+async function drawPastPapers(y, meUid, udoc) {
+  const host = $('pastPapersHost');
+  if (!host) return;
+  if (y !== 11 || !meUid || !window.CBSPastPapers) {
+    host.hidden = true;
+    host.innerHTML = '';
+    if (!meUid) PP_CACHE = { uid: null, papers: null, checks: null, busy: false };
+    return;
+  }
+  const PP = CBSPastPapers;
+  if (PP_CACHE.uid !== meUid || !PP_CACHE.papers) {
+    if (!PP_CACHE.busy) {
+      PP_CACHE.busy = true;
+      try {
+        const rt = firebase.database();
+        const [papers, checks] = await Promise.all([
+          within(PP.loadPapers(rt), 14000, 'past papers (Realtime Database)'),
+          within(PP.loadMyChecks(rt, meUid), 14000, 'past paper checks (Realtime Database)')
+        ]);
+        if (!QE.user || QE.user.uid !== meUid) { PP_CACHE.busy = false; return; }
+        PP_CACHE = { uid: meUid, papers, checks, busy: false };
+      } catch (e) {
+        PP_CACHE.busy = false;
+        console.warn('pastPapers', e);
+        host.hidden = false;
+        host.innerHTML = `<div class="pp-card"><div class="pp-head"><h2>${IC.book} Past Papers</h2><span class="pp-badge">Year 11</span></div><p class="small muted">Couldn't load your past papers right now. Try reloading the page.</p></div>`;
+        return;
+      }
+    } else {
+      return;
+    }
+  }
+  const claims = (udoc && udoc.pastPaperClaims) || {};
+  const checks = PP_CACHE.checks || {};
+  const list = PP.listActive(PP_CACHE.papers);
+  const st = PP.stats(list, claims, checks);
+  const ov = st.overall;
+  const fmtD = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+  const cntTxt = s => `<span class="pp-cnt"><span class="ok"><b>${s.confirmed}</b>/${s.target} confirmed</span>${s.claimed ? ` · <span class="wt">+${s.claimed} waiting</span>` : ''} · <span class="muted">${s.rawAssigned != null ? s.rawAssigned : s.assigned} set</span></span>`;
+
+  const sciBars = PP.SCIS.map(sc => {
+    const s = st.by[sc.k];
+    return `<div class="pp-sci" style="--c:${sc.col}">
+      <div class="pp-row-hd"><b>${sc.name}</b>${cntTxt(s)}</div>
+      ${PP.barHtml(s)}
+    </div>`;
+  }).join('');
+
+  const colsHtml = list.length ? `<div class="pp-list-wrap">${PP.SCIS.map(sc => {
+    const items = st.by[sc.k].papers;
+    const rows = items.length ? items.map(p => {
+      const state = PP.stateOf(p.id, claims, checks);
+      const act = state === 'confirmed'
+        ? `<span class="pp-st ok">✓ Confirmed</span>`
+        : state === 'claimed'
+          ? `<span class="pp-st wait">⏳ Waiting check</span><button type="button" class="pp-undo" data-pp-toggle="${esc(p.id)}" data-on="0">Undo</button>`
+          : `<button type="button" class="pp-btn" data-pp-toggle="${esc(p.id)}" data-on="1">Tick as done</button>`;
+      const meta = [p.due ? `Due ${fmtD(p.due)}` : '', p.note || ''].filter(Boolean).join(' · ');
+      return `<div class="pp-item"><div class="pp-item-info"><div class="pp-item-t">${esc(p.title)}</div>${meta ? `<div class="pp-item-m">${esc(meta)}</div>` : ''}</div><div class="pp-item-act">${act}</div></div>`;
+    }).join('') : `<p class="small muted" style="margin:4px 0">None set yet.</p>`;
+    return `<div class="pp-col" style="--c:${sc.col}"><h3>${sc.name} <span>${items.length} set</span></h3>${rows}</div>`;
+  }).join('')}</div>` : `<p class="small muted" style="margin:6px 0 0">Your teacher hasn't assigned any past papers yet. As they set them, the marker line will move along each bar (target: 5 per science, 15 overall).</p>`;
+
+  host.hidden = false;
+  host.innerHTML = `<div class="pp-card">
+    <div class="pp-head">
+      <h2>${IC.book} Past Papers</h2>
+      <span class="pp-badge">Year 11 · Target 15</span>
+      <span class="pp-leg" style="margin-left:auto">
+        <span class="pp-leg-i"><i class="pp-sw ok"></i>Confirmed</span>
+        <span class="pp-leg-i"><i class="pp-sw wait"></i>Waiting teacher check</span>
+        <span class="pp-leg-i"><i class="pp-sw line"></i>Set so far</span>
+      </span>
+    </div>
+    <div class="pp-overall">
+      <div class="pp-row-hd"><b>Overall progress (${ov.confirmed} / ${ov.target}${ov.done ? ' · Complete ✓' : ''})</b>${cntTxt(ov)}</div>
+      ${PP.barHtml(ov)}
+    </div>
+    <div class="pp-scis">${sciBars}</div>
+    ${colsHtml}
+    <p class="small muted" style="margin-top:8px">Tick a paper once you've finished it — your bar turns <b>orange</b> until your teacher checks and confirms it <b>green</b>.</p>
+  </div>`;
+
+  host.querySelectorAll('[data-pp-toggle]').forEach(btn => {
+    btn.onclick = async () => {
+      const id = btn.dataset.ppToggle, on = btn.dataset.on === '1';
+      btn.disabled = true;
+      lastUserDoc = lastUserDoc || {};
+      const prev = (lastUserDoc.pastPaperClaims && lastUserDoc.pastPaperClaims[id]) || null;
+      lastUserDoc.pastPaperClaims = Object.assign({}, lastUserDoc.pastPaperClaims || {});
+      if (on) lastUserDoc.pastPaperClaims[id] = Date.now();
+      else delete lastUserDoc.pastPaperClaims[id];
+      drawPastPapers(y, meUid, lastUserDoc);
+      try {
+        await PP.toggleClaim(firebase.firestore(), meUid, id, on);
+      } catch (e) {
+        if (prev) lastUserDoc.pastPaperClaims[id] = prev;
+        else delete lastUserDoc.pastPaperClaims[id];
+        drawPastPapers(y, meUid, lastUserDoc);
+      }
+    };
+  });
 }
 
 function safeDraw() {
