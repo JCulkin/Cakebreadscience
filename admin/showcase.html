@@ -598,10 +598,10 @@ function build() {
   }
 
   /* ==================== TOP HALF · PART 1: ALL DECISIONS FOR YOUR REVIEW ==================== */
-  BLOCKS.push(`<div id="part1-decisions" class="half-banner dec"><div><span class="pill">TOP HALF · NEEDS YOUR INPUT</span><h2>Part 1 · Complete Chapters 1 &amp; 2 + Underworld Pixel Panels (9 Panels for Review)</h2><p><b>All of Chapter 1 is now locked in</b> (and cleanly promoted to Part 2 Settled below alongside Dodgy Dave, V.E.N.D.-0, Superbug &amp; Sticky Note #1)! Below are the <b>3 seamless-blend rebuilds</b> (zero sprite-vs-background clash!) plus the <b>6 final Chapter 1–2 &amp; Underworld panels</b> needed to complete 100% of Cakeland Island &amp; the Underworld up to Chapter 3!</p></div><a class="btn alt sm" href="#part2-settled">↓ Jump to Part 2 (Settled)</a></div>`);
+  BLOCKS.push(`<div id="part1-decisions" class="half-banner dec"><div><span class="pill">TOP HALF · NEEDS YOUR INPUT</span><h2>Part 1 · Dungeon Map Icon Variants + Final 3 Authentic Panel Checks (7 Items)</h2><p><b>15 of 18 Chapters 1–2 &amp; Underworld pixel panels are now locked in</b> (promoted cleanly to Part 2 Settled below)! Right at the top: <b>4 bold Dungeon Map Icon variants</b> rendered directly on live Cakeland &amp; Underworld hex tiles so you can pick the clearest one — followed by the <b>3 final source-verified panel tweaks</b> (authentic basalt Crown of Convection, authentic 5-band Oilskin of Fractions, and sprite-accurate Prefect Vance on the real Deep Fungal Woods shore!).</p></div><a class="btn alt sm" href="#part2-settled">↓ Jump to Part 2 (Settled)</a></div>`);
 
   const storyPic = (src, alt = '', w = 88) => src ? `<img src="${src}" width="${w}" alt="${esc(alt)}">` : '';
-  const V = '?v=20261214i';
+  const V = '?v=20261214j';
   const PXS = {
     ch1Intro:    '/img/breadventure/px-ch1-intro-panel.jpg' + V,
     ch1Freed:    '/img/breadventure/px-ch1-freed-panel.jpg' + V,
@@ -658,109 +658,41 @@ function build() {
   </div>`;
 
   const CH12_PANELS = [
-    // === 1A-i: 3 SEAMLESS-BLEND REBUILDS (ZERO MIXEL CLASH!) ===
+    // === 1B: FINAL 3 AUTHENTIC ITEM / SPRITE PANEL CHECKS ===
     {
-      grp: 'blend', id: 'POP-BOSS-RUSTWYRM', tag: 'SEAMLESS REBUILD · Ch. 2 Boss #2 (Chem)', col: '#dc2626',
-      kicker: 'Misconception Resolved · C2d Rusting (H₂O + O₂)', title: 'The Rust Wyrm Calms Down', theme: 'empathy',
-      imgSrc: PXS.rustwyrm, imgAlt: 'The Rust Wyrm Calms Down — Unified 16-bit orange coiled serpent basking in warm sunlight on dry scrap ledge away from blue puddle', aspect: '16/9',
-      badge: '✓ RUSTING NEEDS BOTH WATER & OXYGEN · CHAINMAIL DROP',
-      body: 'Realising the rain puddle was oxidising its iron scales instead of healing them, the Rust Wyrm curls up happily on a warm dry scrap-metal ridge in Scrap Heap Hills.',
-      btnTxt: 'Claim reward & continue →', demo: 'pop_boss_rustwyrm',
-      cardTitle: 'Ch. 2 Boss #2 — The Rust Wyrm Calms Down (Seamless Blend!)',
-      cardDesc: 'Fixed the pixel-size clash! Re-illustrated on ONE unified 16-bit grid matching Spore Lord &amp; Acid Hydra — warm golden lighting, cast shadow, exact orange Wyrm!',
-      ph: 'Blends seamlessly with the background now?'
-    },
-    {
-      grp: 'blend', id: 'POP-BOSS-HALFLIFE', tag: 'SEAMLESS REBUILD · Ch. 2 Boss #3 (Phys)', col: '#16a34a',
-      kicker: 'Misconception Resolved · P7b Radioactivity & Half-Life', title: 'The Half-Life Horror Calms Down', theme: 'empathy',
-      imgSrc: PXS.halflife, imgAlt: 'The Half-Life Horror Calms Down — Unified 16-bit split-tone lime and pale-mint dome ghost softly glowing in Old Reactor', aspect: '16/9',
-      badge: '✓ EXPONENTIAL DECAY (1 → ½ → ¼ → ⅛) · NEVER ABRUPTLY ZERO',
-      body: 'The split-tone dome ghost relaxes inside the Old Reactor\'s soft cyan glow — realising exponential decay halves forever and will never abruptly hit zero.',
-      btnTxt: 'Claim reward & continue →', demo: 'pop_boss_halflife',
-      cardTitle: 'Ch. 2 Boss #3 — The Half-Life Horror Calms Down (Seamless Blend!)',
-      cardDesc: 'Fixed the pixel-size clash! Same exact split-tone dome ghost from <code>ADV.ICONS.halflife</code>, now softly lit with matching pixel outlines &amp; floor glow!',
-      ph: 'Blends cleanly with the Old Reactor now?'
-    },
-    {
-      grp: 'blend', id: 'POP-CH2-SEAL', tag: 'SEAMLESS REBUILD · Ch. 2 Seal & Ch. 3 Unlock', col: '#ea580c',
-      kicker: 'Underworld Discovery (13,23) · Chapter 3 Unlocked', title: 'The Cracked Seal & Missing Goggle', theme: 'under',
-      imgSrc: PXS.seal, imgAlt: 'Underworld Cracked Seal — Unified 16-bit cracked brass vent pipe, loose gear, Cake cracked goggle & real horned Magmaw colossus in lava lake', aspect: '16/9',
-      badge: '🔎 CLUE FOUND: CAKE\'S SULPHUR-STAINED GOGGLE + BRASS CONDUIT',
-      body: 'Deep beneath the Abandoned Mine, the cracked <b>First-Lab Vent Pipe</b> hisses steam beside a loose brass conduit and <b>Professor Cake\'s cracked left goggle</b> — while <b>Magmaw</b> roars in the Lava Lake behind.',
-      btnTxt: 'Pocket the clue & mend the Bridge →', demo: 'pop_ch2_seal',
-      cardTitle: 'Ch. 2 Underworld Discovery / Ch. 3 Unlock (Seamless Blend!)',
-      cardDesc: 'Fixed the pixel-size clash! Real horned charcoal Magmaw colossus lit warmly by orange lava glow behind the cracked brass Vent Pipe &amp; Cake\'s sulphur-dusted goggle!',
-      ph: 'Magmaw + cavern blend smoothly now?'
-    },
-    // === 1A-ii: 3 NEW CH. 1–2 OPENING & STORY PANELS ===
-    {
-      grp: 'story', id: 'POP-BOSS-GOBLIN', tag: 'NEW · Ch. 1 Starter Boss (6,2)', col: '#15803d',
-      kicker: 'First Boss Resolved · B1 / B2 Starter', title: 'The Crumb Goblin Calms Down', theme: 'empathy',
-      imgSrc: PXS.goblin, imgAlt: 'The Crumb Goblin Calms Down — Green pointy-eared goblin in purple tunic setting down silver cake fork and offering coin & slushie', aspect: '16/9',
-      badge: '🍰 STARTER BOSS CLEARED · +25 COINS · ELECTROLYTE SLUSHIE',
-      body: 'No longer guarding the crumb trail with its stolen cake fork, the little Crumb Goblin sits happily by the path, sharing a shiny coin and an <b>Electrolyte Slushie</b>.',
-      btnTxt: 'Collect starter loot →', demo: 'pop_boss_goblin',
-      cardTitle: 'Ch. 1 Starter Boss — The Crumb Goblin Calms Down',
-      cardDesc: 'The VERY FIRST boss every brand-new student beats (2 hexes from Cakelab!). Built straight from <code>ADV.ICONS.goblin</code> in our unified 16-bit style.',
-      ph: 'Approve for Crumb Goblin starter boss?'
-    },
-    {
-      grp: 'story', id: 'POP-CAKE-CAKELAB', tag: 'NEW · Ch. 2 Opening (Cakelab 7,4)', col: '#b45309',
-      kicker: 'Chapter 2 · Back at The Cakelab', title: 'Professor Cake Is Back… Mostly', theme: 'clue',
-      imgSrc: PXS.cakeLab, imgAlt: 'Professor Cake nervously fussing with copper kettle inside Cakelab, missing left goggle with yellow sulphur smudge on lab coat', aspect: '16/9',
-      badge: '🔎 NOTICE: MISSING LEFT GOGGLE · YELLOW SULPHUR ON SLEEVE',
-      body: '<i>“Wonderful rescue! Top marks! Now — calm the three Chapter 2 Misconceptions, and whatever you do, definitely don\'t go poking round the pipes beneath the Abandoned Mine!”</i>',
-      btnTxt: 'Keep investigating →', demo: 'pop_cake_cakelab',
-      cardTitle: 'Ch. 2 Opening — Evasive Professor Cake Back at The Cakelab',
-      cardDesc: 'Plays when students talk to freed Professor Cake at (7,4)! Official Victoria-sponge Cake sweating by the kettle with one missing goggle &amp; sulphur on his sleeve!',
-      ph: 'Approve for Ch. 2 Cakelab conversation?'
-    },
-    {
-      grp: 'story', id: 'POP-VANCE-BRIDGE', tag: 'NEW · Ch. 2 Foreshadowing (0,4)', col: '#991b1b',
+      grp: 'final3', id: 'POP-VANCE-BRIDGE', tag: 'FIXED · Exact Vance Sprite + Fungal Woods!', col: '#991b1b',
       kicker: 'Foreshadowing · Across the Sea Mist', title: 'Prefect Vance at the Broken Bridge', theme: 'dusk',
-      imgSrc: PXS.vanceBridge, imgAlt: 'Prefect Vance standing across snapped wooden Broken Bridge tapping sparking Red-Ink Stylus against clipboard with Lab City behind', aspect: '16/9',
+      imgSrc: PXS.vanceBridge, imgAlt: 'Prefect Vance (exact flat slate cap, charcoal 6-button coat, yellow wooden ruler & sparkling red stylus) across Broken Bridge in front of Deep Fungal Woods', aspect: '16/9',
       badge: '✒️ RED-INK STYLUS SPOTTED ON THE MAINLAND SHORE',
-      body: 'Across the snapped bridge, a sharp-eyed Crammer\'s Guild operative taps a sparking <b>Red-Ink Stylus</b> against a clipboard: <i>“Unapproved island tremors… zero marks for containment.”</i>',
+      body: 'Across the snapped bridge, <b>Prefect Vance</b> glares from the mossy edge of <b>Deep Fungal Woods</b>, wooden ruler tucked under one arm and a sparking <b>Red-Ink Stylus</b> raised: <i>“Unapproved island tremors… zero marks for containment.”</i>',
       btnTxt: 'Step back from the edge →', demo: 'pop_vance_bridge',
-      cardTitle: 'Ch. 2 Foreshadowing — Prefect Vance Across the Broken Bridge',
-      cardDesc: 'Plays when students inspect the Broken Bridge (0,4) in Chapters 1–2! Introduces rival Prefect Vance &amp; silhouettes Lab City\'s walled towers across the sea mist.',
-      ph: 'Approve for Broken Bridge / Vance cameo?'
-    },
-    // === 1A-iii: 3 NEW UNDERWORLD OPENING & MYTHIC BOSS PANELS ===
-    {
-      grp: 'under', id: 'POP-UNDERWORLD-INTRO', tag: 'NEW · Underworld Opening (Mine Lift)', col: '#7c3aed',
-      kicker: 'Year 800 Mine Breakthrough · Beneath Cakeland', title: 'Welcome to the Underworld', theme: 'under',
-      imgSrc: PXS.underIntro, imgAlt: 'Rusty timber-and-iron Mine Lift arriving in glowing mushroom cavern with mine-cart rails, steaming Thermal Springs & distant lava glow', aspect: '16/9',
-      badge: '⛏️ 12 CAVERNS · 2 MYTHIC BOSSES · 2 DUNGEONS · THERMAL SPRINGS',
-      body: 'The rusty Mine Lift rattles past 300 million years of rock into a glowing subterranean world of bioluminescent fungi, mine-cart rails, steaming <b>Thermal Springs</b>, and distant volcanic light…',
-      btnTxt: 'Explore the Underworld →', demo: 'pop_underworld_intro',
-      cardTitle: 'Underworld Opening — Stepping Off the Mine Lift (9,19)',
-      cardDesc: 'Auto-pops the very first time a student clears the Abandoned Mine and rides the free lift down into the Underworld! Faithful to <code>ref_lift</code> + our 17-row rebuild.',
-      ph: 'Approve for first-time Underworld arrival?'
+      cardTitle: 'Ch. 2 Foreshadowing — Prefect Vance (Exact Sprite + Real Map Shore!)',
+      cardDesc: 'Castle removed! Now shows the real <b>Deep Fungal Woods</b> shoreline (pines &amp; glowing toadstools across the Broken Bridge at <code>17,28</code>) and matches our exact <code>lord_rote</code> V2f Crammer sprite (slate cap, 6 crimson buttons, 30 cm ruler &amp; sparking stylus)!',
+      ph: 'Matches the sprite and the real map now?'
     },
     {
-      grp: 'under', id: 'POP-BOSS-MAGMAW', tag: 'NEW · Underworld Boss #1 (18,21)', col: '#ea580c',
+      grp: 'final3', id: 'POP-BOSS-MAGMAW', tag: 'FIXED · Real Basalt Crown of Convection!', col: '#ea580c',
       kicker: 'Ancient Resolved · P4b Heat Transfer & Equilibrium', title: 'Magmaw Calms Down', theme: 'empathy',
-      imgSrc: PXS.magmaw, imgAlt: 'Magmaw boulder colossus cooled to gentle amber smile beside tranquil Lava Lake with golden Crown of Convection on basalt stone', aspect: '16/9',
+      imgSrc: PXS.magmaw, imgAlt: 'Magmaw boulder colossus cooled to gentle smile beside Lava Lake with authentic dark basalt and molten-peak Crown of Convection', aspect: '16/9',
       badge: '✓ THERMAL ENERGY FLOWS HOT → COLD · CROWN OF CONVECTION DROP',
-      body: 'Magmaw lets out a deep tectonic sigh, cooling from blinding white-hot glare to steady amber equilibrium beside the Lava Lake — offering up the gleaming <b>Crown of Convection</b>.',
+      body: 'Magmaw lets out a deep tectonic sigh, cooling from blinding white-hot glare to steady amber equilibrium beside the Lava Lake — leaving behind the volcanic <b>Crown of Convection</b>.',
       btnTxt: 'Claim Mythic reward →', demo: 'pop_boss_magmaw',
-      cardTitle: 'Underworld Boss #1 — Magmaw Calms Down (Ember Flats 18,21)',
-      cardDesc: 'Plays when students calm the Pre-Spec Physics Ancient at the Lava Lake! Same exact horned charcoal Magmaw colossus, now visibly relieved & smiling gently!',
-      ph: 'Approve for Magmaw resolution?'
+      cardTitle: 'Underworld Boss #1 — Magmaw Calms Down (Authentic Crown!)',
+      cardDesc: 'Swapped the plain gold crown for the real <code>PIXEL.item("magmacrown")</code> — dark charcoal volcanic basalt rim with glowing molten orange-yellow convection peaks &amp; ember studs!',
+      ph: 'Crown of Convection matches the item now?'
     },
     {
-      grp: 'under', id: 'POP-BOSS-KRAKEN', tag: 'NEW · Underworld Boss #2 (4,22)', col: '#6d28d9',
+      grp: 'final3', id: 'POP-BOSS-KRAKEN', tag: 'FIXED · Real 5-Band Oilskin of Fractions!', col: '#6d28d9',
       kicker: 'Misconception Resolved · C4b Fractional Distillation', title: 'The Crude Kraken Calms Down', theme: 'empathy',
-      imgSrc: PXS.kraken, imgAlt: 'Iridescent dark-indigo Crude Kraken octopus floating calmly in crystal cavern Sunless Lake with rainbow hydrocarbon ripples and Oilskin Cloak', aspect: '16/9',
-      badge: '✓ HYDROCARBONS SEPARATE BY BOILING POINT · OILSKIN CLOAK DROP',
+      imgSrc: PXS.kraken, imgAlt: 'Crude Kraken floating calmly in Sunless Lake with authentic glossy indigo 5-band Oilskin of Fractions coat on foreground stone', aspect: '16/9',
+      badge: '✓ HYDROCARBONS SEPARATE BY BOILING POINT · OILSKIN OF FRACTIONS DROP',
       body: 'The shimmering indigo Kraken relaxes in the crystal-lit Sunless Lake as neat pastel-rainbow hydrocarbon bands separate calmly around its tentacles — leaving behind the <b>Oilskin of Fractions</b>.',
       btnTxt: 'Claim Mythic reward →', demo: 'pop_boss_kraken',
-      cardTitle: 'Underworld Boss #2 — The Crude Kraken Calms Down (Sunless Lake 4,22)',
-      cardDesc: 'Built straight from <code>ADV.ICONS.kraken</code> (iridescent dark-purple dome, rainbow oil sheen &amp; golden eyes) in our unified 16-bit style!',
-      ph: 'Approve for Crude Kraken resolution?'
+      cardTitle: 'Underworld Boss #2 — The Crude Kraken (Authentic Oilskin!)',
+      cardDesc: 'Great catch checking the item! Swapped the plain grey cape for the real <code>PIXEL.item("krakenoil")</code> — glossy indigo coat with all 5 horizontal fraction stripes (ice-blue collar → yellow → orange → rust-brown → black bitumen hem)!',
+      ph: 'Oilskin of Fractions looks spot-on now?'
     },
-    // === SETTLED / APPROVED PIXEL PANELS (PROMOTED TO PART 2!) ===
+    // === SETTLED / APPROVED PIXEL PANELS (15 LOCKED IN · PROMOTED TO PART 2!) ===
     {
       grp: 'settled', id: 'POP-CH1-INTRO', tag: 'APPROVED · Ch. 1 Opening', col: '#0284c7',
       kicker: 'Chapter 1 · Welcome to Cakeland Isle', title: 'The Professor Is Missing!', theme: 'day',
@@ -769,6 +701,15 @@ function build() {
       body: 'You arrive at the <b>Cakelab</b> and it\'s empty. The Professor\'s mug is still steaming by the open door, his goggles lie on the path, and a long trail of <b>golden cake crumbs</b> winds far north toward snowy Cold Store Hills…',
       btnTxt: 'Follow the crumbs →', demo: 'pop_ch1_intro',
       cardTitle: 'Ch. 1 Opening — The Professor Is Missing!', cardDesc: 'Locked in for <code>ADV.storyIntro()</code>.'
+    },
+    {
+      grp: 'settled', id: 'POP-BOSS-GOBLIN', tag: 'APPROVED · Ch. 1 Starter Boss', col: '#15803d',
+      kicker: 'First Boss Resolved · B1 / B2 Starter', title: 'The Crumb Goblin Calms Down', theme: 'empathy',
+      imgSrc: PXS.goblin, imgAlt: 'The Crumb Goblin Calms Down', aspect: '16/9',
+      badge: '🍰 STARTER BOSS CLEARED · +25 COINS · ELECTROLYTE SLUSHIE',
+      body: 'Setting down its stolen cake fork, the little Crumb Goblin sits happily by the path, sharing a shiny coin and an <b>Electrolyte Slushie</b>.',
+      btnTxt: 'Collect starter loot →', demo: 'pop_boss_goblin',
+      cardTitle: 'Ch. 1 Starter Boss — The Crumb Goblin', cardDesc: 'Locked in for (6,2).'
     },
     {
       grp: 'settled', id: 'POP-BOSS-SPORE', tag: 'APPROVED · Ch. 1 Boss #1', col: '#15803d',
@@ -807,6 +748,15 @@ function build() {
       cardTitle: 'Ch. 1 Clear — Official Professor Cake Freed', cardDesc: 'Locked in for <code>ADV.storyRescue()</code>.'
     },
     {
+      grp: 'settled', id: 'POP-CAKE-CAKELAB', tag: 'APPROVED · Ch. 2 Opening', col: '#b45309',
+      kicker: 'Chapter 2 · Back at The Cakelab', title: 'Professor Cake Is Back… Mostly', theme: 'clue',
+      imgSrc: PXS.cakeLab, imgAlt: 'Evasive Official Professor Cake at The Cakelab', aspect: '16/9',
+      badge: '🔎 NOTICE: MISSING LEFT GOGGLE · YELLOW SULPHUR ON SLEEVE',
+      body: '<i>“Wonderful rescue! Top marks! Now — whatever you do, definitely don\'t go poking round the pipes beneath the Abandoned Mine!”</i>',
+      btnTxt: 'Keep investigating →', demo: 'pop_cake_cakelab',
+      cardTitle: 'Ch. 2 Opening — Evasive Professor Cake', cardDesc: 'Locked in for Cakelab (7,4).'
+    },
+    {
       grp: 'settled', id: 'PX-PANEL-SUPERBUG', tag: 'APPROVED · Ch. 2 Boss #1', col: '#15803d',
       kicker: 'Misconception Resolved · B5b Natural Selection', title: 'The Superbug Calms Down', theme: 'empathy',
       imgSrc: PXS.superbug, imgAlt: 'The Superbug Calms Down', aspect: '16/9',
@@ -814,6 +764,42 @@ function build() {
       body: 'Understanding washes over the Superbug; its shivering fades and it settles peacefully into warm golden agar.',
       btnTxt: 'Claim reward →', demo: 'px_superbug_panel',
       cardTitle: 'Ch. 2 Boss #1 — The Superbug', cardDesc: 'Locked in for Petri Swamp (3,10).'
+    },
+    {
+      grp: 'settled', id: 'POP-BOSS-RUSTWYRM', tag: 'APPROVED · Ch. 2 Boss #2', col: '#dc2626',
+      kicker: 'Misconception Resolved · C2d Rusting (H₂O + O₂)', title: 'The Rust Wyrm Calms Down', theme: 'empathy',
+      imgSrc: PXS.rustwyrm, imgAlt: 'The Rust Wyrm Calms Down', aspect: '16/9',
+      badge: '✓ RUSTING NEEDS WATER & OXYGEN',
+      body: 'Realising the rain puddle was oxidising its iron scales, the Rust Wyrm curls happily on a dry sunlit scrap ridge.',
+      btnTxt: 'Claim reward →', demo: 'pop_boss_rustwyrm',
+      cardTitle: 'Ch. 2 Boss #2 — The Rust Wyrm', cardDesc: 'Locked in for Scrap Heap Hills (16,4).'
+    },
+    {
+      grp: 'settled', id: 'POP-BOSS-HALFLIFE', tag: 'APPROVED · Ch. 2 Boss #3', col: '#16a34a',
+      kicker: 'Misconception Resolved · P7b Half-Life', title: 'The Half-Life Horror Calms Down', theme: 'empathy',
+      imgSrc: PXS.halflife, imgAlt: 'The Half-Life Horror Calms Down', aspect: '16/9',
+      badge: '✓ EXPONENTIAL DECAY (1 → ½ → ¼ → ⅛)',
+      body: 'The split-tone dome ghost relaxes inside the Old Reactor\'s soft cyan glow — realising exponential decay never abruptly hits zero.',
+      btnTxt: 'Claim reward →', demo: 'pop_boss_halflife',
+      cardTitle: 'Ch. 2 Boss #3 — The Half-Life Horror', cardDesc: 'Locked in for Old Reactor (17,6).'
+    },
+    {
+      grp: 'settled', id: 'POP-UNDERWORLD-INTRO', tag: 'APPROVED · Underworld Opening', col: '#7c3aed',
+      kicker: 'Year 800 Mine Breakthrough · Beneath Cakeland', title: 'Welcome to the Underworld', theme: 'under',
+      imgSrc: PXS.underIntro, imgAlt: 'Mine Lift Arriving in the Underworld', aspect: '16/9',
+      badge: '⛏️ 12 CAVERNS · 2 MYTHIC BOSSES · 2 DUNGEONS',
+      body: 'The rusty Mine Lift rattles down into glowing bioluminescent fungi, mine-cart rails, steaming Thermal Springs, and distant lava glow.',
+      btnTxt: 'Explore the Underworld →', demo: 'pop_underworld_intro',
+      cardTitle: 'Underworld Opening — Mine Lift Arrival', cardDesc: 'Locked in for first descent (9,19).'
+    },
+    {
+      grp: 'settled', id: 'POP-CH2-SEAL', tag: 'APPROVED · Ch. 2 Seal & Ch. 3 Unlock', col: '#ea580c',
+      kicker: 'Underworld Discovery (13,23) · Chapter 3 Unlocked', title: 'The Cracked Seal & Missing Goggle', theme: 'under',
+      imgSrc: PXS.seal, imgAlt: 'Underworld Cracked Seal & Real Magmaw', aspect: '16/9',
+      badge: '🔎 CAKE\'S SULPHUR-STAINED GOGGLE + BRASS CONDUIT',
+      body: 'The cracked First-Lab Vent Pipe hisses steam beside a loose brass conduit and Cake\'s cracked left goggle — while Magmaw roars behind.',
+      btnTxt: 'Pocket the clue →', demo: 'pop_ch2_seal',
+      cardTitle: 'Ch. 2 Discovery — Cracked Seal & Goggle', cardDesc: 'Locked in for Vent Pipe (13,23) & Ch. 3.'
     },
     {
       grp: 'settled', id: 'PX-DAVE', tag: 'APPROVED · Roaming NPC', col: '#b45309',
@@ -857,40 +843,156 @@ function build() {
   addGroup('Part 1 · Decisions (Top)');
   BLOCKS.push(`<div id="rvRoot">`);
 
-  sec('dec-popups', '1A. Seamless Rebuilds & Final Chapters 1–2 / Underworld Panels (9 Panels)', 'Zero sprite-vs-background clash — every monster drawn natively on the exact same 16-bit pixel grid as your approved Spore Lord & Acid Hydra panels', `
+  /* Live SVG Hex Strip Renderer for Dungeon Map Icon Variants (actual HEXR=30 map scale on Surface + Underworld!) */
+  const renderDunIconPreview = variant => {
+    const HR = 30, W3 = Math.sqrt(3) * HR;
+    const hPts = (x, y, rr = HR) => [0,1,2,3,4,5].map(i => { const a = Math.PI/180*(60*i-30); return (x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1); }).join(' ');
+    const tiles = [
+      { cx: 78,  cy: 56, bg: '#8bc35a', stroke: '#5d8a35', dark: false, icon: 'petri',   fl: '3 FL', tag: 'DUNGEON', lbl: 'Petri Dish Pit' },
+      { cx: 214, cy: 56, bg: '#b8a99a', stroke: '#7a6f64', dark: false, icon: 'mine',    fl: '5 FL', tag: 'MINE',    lbl: 'Abandoned Mine' },
+      { cx: 350, cy: 56, bg: '#3f384e', stroke: '#231e2e', dark: true,  icon: 'bonelib', fl: '3 FL', tag: 'DUNGEON', lbl: 'Bone Library' }
+    ];
+    const renderCrest = (t, v) => {
+      const { cx: x, cy: y } = t;
+      const sz = v === 'cur' ? 38 : 46;
+      let under = '', over = '';
+      if (v === 'cur') {
+        over = `<circle cx="${x-17}" cy="${y-17}" r="10" fill="#fde68a" opacity=".35"/><image href="${ic('dskull')}" x="${x-25}" y="${y-25}" width="16" height="16" style="image-rendering:pixelated"/>`;
+      } else if (v === 'A') {
+        under = `<polygon points="${hPts(x,y,HR-2)}" fill="#facc1528" stroke="#facc15" stroke-width="2.8" stroke-dasharray="6 3"/>`;
+        over = `<g transform="translate(${x-20},${y-20})">
+          <path d="M0,-12 L11,-8 L10,4 L0,12 L-10,4 L-11,-8 Z" fill="#b91c1c" stroke="#111" stroke-width="2.2"/>
+          <path d="M0,-9.5 L8.5,-6.2 L7.8,3 L0,9.5 L-7.8,3 L-8.5,-6.2 Z" fill="none" stroke="#facc15" stroke-width="1.4"/>
+          <line x1="-5" y1="-5" x2="5" y2="5" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="5" y1="-5" x2="-5" y2="5" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="-6" y1="2" x2="-2" y2="6" stroke="#facc15" stroke-width="1.8"/>
+          <line x1="6" y1="2" x2="2" y2="6" stroke="#facc15" stroke-width="1.8"/>
+        </g>`;
+      } else if (v === 'B') {
+        under = `<circle cx="${x}" cy="${y-2}" r="24" fill="${t.dark ? '#facc1522' : '#18181b24'}" stroke="${t.dark ? '#facc15' : '#18181b'}" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+        over = `<g transform="translate(${x-21},${y-20})">
+          <circle r="11" fill="#18181b" stroke="#facc15" stroke-width="2"/>
+          <rect x="-5" y="-6" width="10" height="7" rx="3" fill="#fff"/>
+          <rect x="-3.5" y="1" width="7" height="3.5" fill="#fff"/>
+          <rect x="-3.5" y="-3.5" width="2.5" height="2.5" fill="#111"/>
+          <rect x="1" y="-3.5" width="2.5" height="2.5" fill="#111"/>
+          <line x1="-1.5" y1="2" x2="-1.5" y2="4.5" stroke="#111" stroke-width="1"/>
+          <line x1="1.5" y1="2" x2="1.5" y2="4.5" stroke="#111" stroke-width="1"/>
+        </g>
+        <g transform="translate(${x},${y+20})">
+          <rect x="-28" y="-7.5" width="56" height="15" rx="3" fill="#18181b" stroke="#facc15" stroke-width="1.6"/>
+          <text y="3.5" text-anchor="middle" font-family="Barlow Condensed,Arial" font-weight="900" font-size="10.5" letter-spacing=".7" fill="#fef08a">⚔ ${t.tag}</text>
+        </g>`;
+      } else if (v === 'C') {
+        under = `<polygon points="${hPts(x,y,HR-1.5)}" fill="#7c3aed38" stroke="#c084fc" stroke-width="3"/>`;
+        over = `<g class="dun-bob" transform="translate(${x},${y-31})">
+          <polygon points="0,12 -11,-4 0,-13 11,-4" fill="#dc2626" stroke="#111" stroke-width="2"/>
+          <polygon points="0,8 -7.5,-3 0,-9.5 7.5,-3" fill="none" stroke="#fde047" stroke-width="1.3"/>
+          <line x1="0" y1="-6.5" x2="0" y2="4.5" stroke="#fff" stroke-width="2.2"/>
+          <line x1="-3.5" y1="-1.5" x2="3.5" y2="-1.5" stroke="#fde047" stroke-width="2"/>
+        </g>`;
+      } else if (v === 'D') {
+        under = `<polygon points="${hPts(x,y,HR-2)}" fill="#ea580c24" stroke="#f97316" stroke-width="2.6"/>`;
+        const torch = tx => `<g transform="translate(${tx},${y+2})">
+          <rect x="-2" y="0" width="4" height="11" fill="#78350f" stroke="#111" stroke-width="1.1"/>
+          <polygon class="dun-flk" points="0,-9 4.5,-1 0,2 -4.5,-1" fill="#f97316" stroke="#111" stroke-width="1"/>
+          <polygon class="dun-flk" points="0,-6 2.2,-1 0,1 -2.2,-1" fill="#fef08a"/>
+        </g>`;
+        over = torch(x - 24) + torch(x + 24)
+          + `<g transform="translate(${x-21},${y-21})">
+              <circle r="11.5" fill="#991b1b" stroke="#facc15" stroke-width="2.2"/>
+              <line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+              <line x1="6.5" y1="-6.5" x2="-6.5" y2="6.5" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+              <rect x="-4.5" y="-5" width="9" height="6.5" rx="2.5" fill="#fff" stroke="#111" stroke-width="1"/>
+              <rect x="-3" y="-3" width="2" height="2" fill="#111"/><rect x="1" y="-3" width="2" height="2" fill="#111"/>
+            </g>
+            <g transform="translate(${x+18},${y+19})">
+              <rect x="-15" y="-7" width="30" height="14" rx="3" fill="#18181b" stroke="#f97316" stroke-width="1.5"/>
+              <text y="3.5" text-anchor="middle" font-family="Barlow Condensed,Arial" font-weight="900" font-size="10" fill="#fde047">${t.fl}</text>
+            </g>`;
+      }
+      // Subtle surrounding neighbor hex hints so it looks like a real map snippet!
+      const nbs = [[-W3, 0], [W3, 0]].map(([dx, dy]) => `<polygon points="${hPts(x+dx, y+dy, HR)}" fill="${t.bg}" opacity=".42" stroke="${t.stroke}" stroke-width="1"/>`).join('');
+      return `${nbs}
+        <polygon points="${hPts(x, y, HR)}" fill="${t.bg}" stroke="${t.stroke}" stroke-width="1.5"/>
+        ${under}
+        <ellipse cx="${x}" cy="${y + sz/2 - 6}" rx="${(sz/2.5).toFixed(1)}" ry="4" fill="#0004"/>
+        <image href="${ic(t.icon)}" x="${x - sz/2}" y="${y - sz/2 - 4}" width="${sz}" height="${sz}" style="image-rendering:pixelated"/>
+        ${over}
+        <text x="${x}" y="108" text-anchor="middle" font-family="Barlow Condensed,Arial" font-weight="800" font-size="11.5" fill="${t.dark ? '#e2e8f0' : '#18181b'}">${t.lbl}</text>`;
+    };
+    return `<svg viewBox="0 0 428 118" style="display:block;width:100%;height:auto;border:2px solid #111;border-radius:4px;background:#e5efe0">
+      <style>
+        @keyframes dunBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+        @keyframes dunFlk{0%,100%{opacity:1}50%{opacity:.65}}
+        .dun-bob{animation:dunBob 1.2s ease-in-out infinite}
+        .dun-flk{animation:dunFlk .45s steps(2) infinite}
+      </style>
+      <rect x="0" y="0" width="284" height="118" fill="#dbe8d0"/>
+      <rect x="284" y="0" width="144" height="118" fill="#1e1928"/>
+      <line x1="284" y1="0" x2="284" y2="118" stroke="#111" stroke-width="2" stroke-dasharray="4 3"/>
+      ${tiles.map(t => renderCrest(t, variant)).join('')}
+    </svg>`;
+  };
+
+  sec('dec-popups', '1A. Dungeon Map Icon Variants (4 Bold Options on Real Map Hexes!)', 'Side-by-side on live Cakeland Surface + Underworld hexes — pick which makes dungeons pop most clearly!', `
     <div class="rv-banner">
       <div>
-        <b>Final 9 Panels to Complete 100% of Chapters 1 &amp; 2 + Underworld!</b>
-        <div class="small" style="color:#d4d4d8;margin-top:3px">All 6 newly approved panels (Ch. 1 Intro, Spore Lord, Acid Hydra, Official Cake Freed, Dodgy Dave, Sticky Note #1) have been promoted cleanly to <b>Part 2 Settled</b> below. Once you approve this final batch, we\'ll wire ALL 18 pixel panels + all 3 approved Underworld Dungeons live into Chapters 1 &amp; 2!</div>
+        <b>Replacing the Tiny 16px Dungeon Skull Badge + Final 3 Authentic Panel Checks</b>
+        <div class="small" style="color:#d4d4d8;margin-top:3px">Currently dungeons are only 38px with a tiny blurry 16px maroon dot. All 4 variants below scale dungeons up to <b>46px</b> and add crisp high-contrast markers that stand out instantly on both daylight Cakeland and the dark Underworld!</div>
       </div>
       <button type="button" class="btn gold sm" id="rvApproveAllBtn">✓ Mark Unmarked as Keep</button>
     </div>
 
-    <div class="rv-group" style="--gc:#ea580c" data-rvgrp="GRP-BLEND" data-rvgtitle="1A-i. 3 Seamless-Blend Rebuilds (Rust Wyrm, Half-Life Horror & Underworld Seal/Magmaw)">
+    <div class="rv-group" style="--gc:#dc2626" data-rvgrp="GRP-DUNICO" data-rvgtitle="1A. Dungeon Map Icon Variants (Surface + Underworld Live Hex Previews)">
       <div class="rv-group-hd">
-        <h3>1A-i. 3 Seamless-Blend Rebuilds (Fixed Background/Monster Clash!)</h3>
-        <span class="small muted">Re-illustrated on one unified 16-bit pixel grid matching Spore Lord &amp; Acid Hydra — no pasted blocky sprite edges!</span>
+        <h3>1A. Dungeon Map Icon Variants — Compare Directly Against Current!</h3>
+        <span class="small muted">Left 2 hexes = Cakeland Surface (Petri Dish Pit &amp; Abandoned Mine) · Right hex = Dark Underworld (Bone Library)</span>
       </div>
-      <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'blend').map(renderPanelCard).join('')}</div>
-      ${secNoteBlock('GRP-BLEND', '1A-i. 3 Seamless-Blend Rebuilds')}
+      <div class="card" style="background:#fef2f2;border:2px dashed #991b1b;margin-bottom:12px">
+        <div class="rv-meta"><span class="tag" style="color:#991b1b">BEFORE · CURRENT MAP ICON (38px + tiny 16px blurry skull)</span></div>
+        <div style="max-width:520px">${renderDunIconPreview('cur')}</div>
+      </div>
+      <div class="px-grid">
+        <div class="rv-card" data-rvid="DUN-ICO-A" data-rvtitle="Dungeon Icon Variant A — Crossed-Swords Crimson/Gold Shield + Dashed Gold Hex Ring">
+          <div class="rv-meta"><span class="tag" style="color:#b91c1c">VARIANT A · Classic RPG Shield</span><span class="small muted">DUN-ICO-A</span></div>
+          ${renderDunIconPreview('A')}
+          <h4>Variant A — Crossed-Swords Shield + Glowing Gold Hex Ring</h4>
+          <p class="small">Bigger <b>46px</b> dungeon entrance + crisp glowing gold dashed hex border + sharp crimson-and-gold <b>crossed-swords shield crest</b> at top-left. Clean, punchy &amp; never covers adjacent tiles!</p>
+          ${rvVoteBlock('DUN-ICO-A', 'Dungeon Icon Variant A', 'Like the shield + gold hex ring?')}
+        </div>
+        <div class="rv-card" data-rvid="DUN-ICO-B" data-rvtitle="Dungeon Icon Variant B — High-Contrast Skull Crest + Bold Dark '⚔ DUNGEON' Pill Ribbon">
+          <div class="rv-meta"><span class="tag" style="color:#18181b">VARIANT B · Bold Label Pill</span><span class="small muted">DUN-ICO-B</span></div>
+          ${renderDunIconPreview('B')}
+          <h4>Variant B — Crisp White/Black Skull + Bold "⚔ DUNGEON" Pill</h4>
+          <p class="small">Anchors dungeons just like Boss HP bars anchor bosses: <b>46px</b> sprite + sharp black-and-white skull crest + unmistakable dark gold-trimmed <b>⚔ DUNGEON / ⚔ MINE</b> ribbon along the bottom!</p>
+          ${rvVoteBlock('DUN-ICO-B', 'Dungeon Icon Variant B', 'Like the bold DUNGEON ribbon?')}
+        </div>
+        <div class="rv-card" data-rvid="DUN-ICO-C" data-rvtitle="Dungeon Icon Variant C — Bobbing Crimson-Gold Sword Beacon Above + Purple Portal Ring">
+          <div class="rv-meta"><span class="tag" style="color:#7c3aed">VARIANT C · Bobbing Map Beacon</span><span class="small muted">DUN-ICO-C</span></div>
+          ${renderDunIconPreview('C')}
+          <h4>Variant C — Animated Bobbing Sword Beacon + Violet Portal Halo</h4>
+          <p class="small">Zelda / Fire Emblem style: glowing purple arcane portal hex ring + an animated <b>bobbing crimson-and-gold sword diamond pointer</b> hovering above the roof — grabs your eye from across the island!</p>
+          ${rvVoteBlock('DUN-ICO-C', 'Dungeon Icon Variant C', 'Like the animated bobbing pointer?')}
+        </div>
+        <div class="rv-card" data-rvid="DUN-ICO-D" data-rvtitle="Dungeon Icon Variant D — Twin Flickering Torches + Skull-and-Swords Crest + '3 FL' Depth Tag">
+          <div class="rv-meta"><span class="tag" style="color:#ea580c">VARIANT D · Torches + Depth Tag</span><span class="small muted">DUN-ICO-D</span></div>
+          ${renderDunIconPreview('D')}
+          <h4>Variant D — Twin Flickering Torches + Skull-Swords Crest + "3 FL" Tag</h4>
+          <p class="small">Atmospheric &amp; informative: twin animated flickering pixel torches flank the <b>46px</b> doorway, bold gold-rimmed <b>skull-and-swords badge</b> at top-left, plus a compact <b>3 FL / 5 FL</b> floor-depth badge!</p>
+          ${rvVoteBlock('DUN-ICO-D', 'Dungeon Icon Variant D', 'Like the torches + floor depth badge?')}
+        </div>
+      </div>
+      ${secNoteBlock('GRP-DUNICO', '1A. Dungeon Map Icon Variants')}
     </div>
 
-    <div class="rv-group" style="--gc:#15803d" data-rvgrp="GRP-STORY" data-rvgtitle="1A-ii. 3 New Ch. 1-2 Opening & Story Panels (Crumb Goblin, Evasive Cake & Prefect Vance)">
+    <div class="rv-group" style="--gc:#15803d" data-rvgrp="GRP-FINAL3" data-rvgtitle="1B. Final 3 Source-Verified Ch. 2 / Underworld Panels (Vance, Magmaw Crown, Kraken Oilskin)">
       <div class="rv-group-hd">
-        <h3>1A-ii. 3 New Ch. 1–2 Opening &amp; Story Panels (Starter Boss, Ch. 2 Cakelab &amp; Broken Bridge)</h3>
-        <span class="small muted">Covers the first starter boss, Professor Cake\'s evasive Ch. 2 opening dialogue &amp; Prefect Vance\'s Broken Bridge cameo!</span>
+        <h3>1B. Final 3 Source-Verified Panels (Authentic Sprites &amp; Items!)</h3>
+        <span class="small muted">Checked directly against <code>ref_vance</code>, <code>PIXEL.item("magmacrown")</code>, <code>PIXEL.item("krakenoil")</code> &amp; the real 60×38 map!</span>
       </div>
-      <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'story').map(renderPanelCard).join('')}</div>
-      ${secNoteBlock('GRP-STORY', '1A-ii. Ch. 1-2 Opening & Story Panels')}
-    </div>
-
-    <div class="rv-group" style="--gc:#7c3aed" data-rvgrp="GRP-UNDER" data-rvgtitle="1A-iii. 3 New Underworld Panels (Mine Lift Arrival, Magmaw Calms Down & Crude Kraken)">
-      <div class="rv-group-hd">
-        <h3>1A-iii. 3 New Underworld Opening &amp; Mythic Boss Panels (Mine Lift, Magmaw &amp; Crude Kraken)</h3>
-        <span class="small muted">Completes 100% of Cakeland\'s Underworld popups — first arrival off the Mine Lift + both mythic boss resolutions!</span>
-      </div>
-      <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'under').map(renderPanelCard).join('')}</div>
-      ${secNoteBlock('GRP-UNDER', '1A-iii. Underworld Opening & Mythic Boss Panels')}
+      <div class="px-grid">${CH12_PANELS.filter(p => p.grp === 'final3').map(renderPanelCard).join('')}</div>
+      ${secNoteBlock('GRP-FINAL3', '1B. Final 3 Source-Verified Panels')}
     </div>
   `);
 
@@ -959,8 +1061,8 @@ function build() {
   /* ==================== 2A-ii. APPROVED UNDERWORLD DUNGEONS (PLAYABLE!) & ADMIN QUEST TREE ==================== */
   sec('settled-dungeons', '2A-ii. Approved Underworld Dungeons (Playable!) & Full Ch. 1–11 Quest Tree', 'All 3 dungeon designs (Concept B, Concept D, B+D Hybrid), Lab City Split-Wall Grid, Equilibrium Spring (Random Oasis Rest / Homeostasis Flask — NOW LIVE!) & Ch. 1–11 Quest Tree are locked in!', `
     <div class="card" style="border-left:6px solid #16a34a;background:#f0fdf4;margin-bottom:12px">
-      <b>✓ Newly Locked In (All 9 Approved Pixel Panels + Lab City Grid + Equilibrium Spring + 3 Playable Dungeons):</b>
-      <span class="small"><b>ALL of Chapter 1</b> (Opening, Spore Lord, Granitus, Acid Hydra, Official Professor Cake Freed), <b>The Superbug</b>, <b>Dodgy Dave</b>, <b>V.E.N.D.-0</b> &amp; <b>Sticky Note Comic #1</b> are approved and ready to wire live!</span>
+      <b>✓ Newly Locked In (15 Approved Pixel Panels + Lab City Grid + Equilibrium Spring + 3 Playable Dungeons):</b>
+      <span class="small"><b>ALL of Chapter 1</b> (Opening, Crumb Goblin, Spore Lord, Granitus, Acid Hydra, Official Professor Cake Freed), <b>Chapter 2</b> (Evasive Cake, Superbug, Rust Wyrm, Half-Life Horror), <b>Underworld</b> (Mine Lift Arrival, Cracked Seal &amp; Goggle), plus <b>Dodgy Dave</b>, <b>V.E.N.D.-0</b> &amp; <b>Sticky Note #1</b> are locked in!</span>
     </div>
     <div class="grid" style="--w:260px;margin-bottom:14px">
       ${CH12_PANELS.filter(p => p.grp === 'settled').map(p => `<div class="card">
@@ -2168,7 +2270,7 @@ function render() {
   $('mTabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; $('mTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); drawM(b.dataset.l); };
 
   /* Part 1 Decisions Interactive Review Store + Sticky Dock */
-  const RKEY = 'cbs.bv.review.v7';
+  const RKEY = 'cbs.bv.review.v8';
   let rStore = { v: {}, n: {}, s: {} };
   try { rStore = Object.assign(rStore, JSON.parse(localStorage.getItem(RKEY) || '{}')); } catch (e) {}
   const saveR = () => { try { localStorage.setItem(RKEY, JSON.stringify(rStore)); } catch (e) {} };
