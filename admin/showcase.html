@@ -287,6 +287,7 @@ body{padding-bottom:72px}
 <script src="/breadventure/exp-endgame.js?v=20261214b"></script>
 <script src="/breadventure/adventurer-shell.js?v=20261214b"></script>
 <script src="/breadventure/misconceptions.js?v=20261214b"></script>
+<script src="/admin/quest-tree-widget.js?v=20261214"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -563,7 +564,31 @@ function build() {
 
   /* ==================== PART 1B: INLINE VISUAL REVIEW DECK (ZERO JUMPING, ZERO BUG-FIX CARDS!) ==================== */
   addGroup('1B. Review New Art & Tweaks');
-  addPartBanner('green', 'Part 1B · Review New Nano Banana Art, Roaming NPCs & Latest Tweaks (Right Here — Zero Scrolling!)', 'Every single card shows the actual art, live zoomed map crop, or exact student view right next to its ✓ Keep / ⚠ Tweak / ✗ Cut buttons');
+  addPartBanner('green', 'Part 1B · Review Admin Quest Tree Mockup, New Nano Banana Art, Roaming NPCs & Latest Tweaks', 'Every single item is shown literally right above its ✓ Keep / ⚠ Tweak / ✗ Cut buttons — zero jumping down the page');
+
+  sec('admin-quest-tree', 'NEW Admin Page: Quest Progress Tree & Floating Side Quests (Live Interactive Mockup)', 'Click any tree node or floating bubble to see which students completed it — switch Year 8–11 or toggle Ch. 1–2 vs Full Game (Ch. 1–11)', `
+    <div class="rv-card" data-rvid="ADMIN-QUEST-TREE" data-rvtitle="Admin Quest Progress Tree & Floating Side-Quest Bubbles (/admin/quest-tree.html)" style="margin-bottom:10px">
+      <div class="rv-meta"><span class="tag" style="color:#16a34a">Live Mockup · Also built at /admin/quest-tree.html</span><span class="small muted">ADMIN-QUEST-TREE</span></div>
+      <div id="scQuestTreeMount" style="margin:6px 0 10px"></div>
+      <div class="rv-actions" style="margin-bottom:8px">
+        <a class="btn gold" href="/admin/quest-tree.html" target="_blank" rel="noopener">🌳 Open Live Admin Quest Tree Page →</a>
+      </div>
+      <div class="pvote">
+        <div class="pvote-row">
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button type="button" class="pbtn yes" data-rv="ok">✓ Keep</button>
+            <button type="button" class="pbtn tweak" data-rv="tweak">⚠ Tweak</button>
+            <button type="button" class="pbtn no" data-rv="cut">✗ Cut</button>
+          </div>
+          <span class="small muted">Vote on this new Admin Quest Tree page &amp; bubble layout</span>
+        </div>
+        <input type="text" class="pnote rv-note" placeholder="Optional note or tweak request for the Admin Quest Tree page (e.g. extra quests, grouping, colours)…">
+      </div>
+    </div>
+  `);
+  if (typeof CBSQuestTree !== 'undefined' && $('scQuestTreeMount')) {
+    CBSQuestTree.mount($('scQuestTreeMount'), { isSample: true, defaultScope: 'live', defaultSelected: 'k1_spore' });
+  }
 
   const storyPic = (src, alt = '', w = 88) => src ? `<img src="${src}" width="${w}" alt="${esc(alt)}">` : '';
   const nbImg = (src, cap, aspect = '16/9') => `<div style="background:#111;border:2px solid #111;border-radius:4px;overflow:hidden;cursor:zoom-in"><img src="${src}" data-zoom="${esc(cap)}" alt="${esc(cap)}" style="display:block;width:100%;aspect-ratio:${aspect};object-fit:cover;image-rendering:auto"></div>`;

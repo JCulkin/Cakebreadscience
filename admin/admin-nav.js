@@ -14,7 +14,7 @@
   const GROUPS = [
     ['Students', [['overview', 'Overview'], ['students', 'Students'], ['map', 'Spec map'], ['teach', 'Teaching']]],
     ['Content', [['questions', 'Questions', ['/quiz/reports.html']], ['/admin/review.html', 'Review'], ['/admin/study-guide.html', 'Study guides']]],
-    ['Games', [['games', 'Games', ['boards']], ['bland', 'Breadventure Land', ['/admin/showcase.html']]]],
+    ['Games', [['games', 'Games', ['boards']], ['bland', 'Breadventure Land', ['/admin/showcase.html', '/admin/quest-tree.html']]]],
     ['Site', [...(onLive ? [] : [['/research/', 'Research']]), ['backup', 'Backup']], true]   // true = pushed to the right
   ];
   const onConsole = /^\/admin\/?(index\.html)?$/.test(location.pathname);

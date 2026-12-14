@@ -172,6 +172,10 @@ function drawBland(msg) {
   const players = Object.entries(BL.states).filter(([, st]) => st && st.at).map(([u, st]) => ({ u, st, p: BL.pubs[u] || {}, s: D && D.students.find(x => x.uid === u) }));
   const bosses = Object.entries(BL.PLACES).filter(([, P]) => P.type === 'boss');
   el.innerHTML = `${msg ? `<div class="msg ok" style="margin-bottom:10px">${msg}</div>` : ''}
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fffaf0">
+      <div><b>🌳 Quest Progress Tree &amp; Floating Side Quests</b><div class="small muted">Visual map of every main quest by prerequisite + floating side-quest bubbles — click any node or bubble to see which students completed it.</div></div>
+      <a class="btn" href="/admin/quest-tree.html">Open Quest Tree →</a>
+    </div>
     <div class="kpis"><div class="kpi"><div class="big">${[1, 2, 3].map(c => players.filter(x => BL.chapterOf(x.st) === c).length).join(' · ')}</div><small>players in chapter 1 · 2 · 3 (everyone has their own world)</small></div>
       <div class="kpi"><div class="big">${BL.dayNum(w.day) - BL.dayNum(w.started || w.day) + 1}</div><small>day · last night run ${esc(w.day)}</small></div>
       <div class="kpi"><div class="big">${players.length}</div><small>players · ${players.filter(x => x.st.camp && x.st.camp.day === w.day).length} camped at a boss for tonight</small></div>
