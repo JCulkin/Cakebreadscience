@@ -381,6 +381,8 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
 .advstory .pics.clue{background:linear-gradient(#fef3c7 0 64%,#d6d3d1 64%)}
 .advstory .pics.empathy{background:linear-gradient(#0f172a 0 62%,#1e3a5f 62%,#0d9488 100%)}
 .advstory .pics img{image-rendering:pixelated;max-height:112px;width:auto}
+.advstory .px-panel{border:2.5px solid #111;border-radius:3px;overflow:hidden;background:#18181b;margin-bottom:12px}
+.advstory .px-panel img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated}
 .advstory .dlg{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;background:#fff;border:2.5px solid #111;padding:12px;margin:10px 0}
 .advstory .dlg .port{width:96px;height:96px;border:2px solid #111;background:#1e1b2e;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .advstory .dlg .port img{image-rendering:pixelated;max-width:86px;max-height:86px}
@@ -415,8 +417,10 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     m.querySelector('.go').focus();
     return m;
   }
-  function storyPopup({ kicker = '', title = '', theme = '', pics = [], speaker = '', portrait = '', badge = '', body = '', choices = [], btn = 'Continue →', onAction, secondaryBtn = '', onClose } = {}) {
-    const picHtml = pics.length ? `<div class="pics${theme ? ' ' + theme : ''}">${pics.map(p => `<img src="${p.src}" width="${p.w || 92}" alt="${p.alt || ''}"${p.style ? ` style="${p.style}"` : ''}>`).join('')}</div>` : '';
+  function storyPopup({ kicker = '', title = '', theme = '', panel = '', panelAlt = '', pics = [], speaker = '', portrait = '', badge = '', body = '', choices = [], btn = 'Continue →', onAction, secondaryBtn = '', onClose } = {}) {
+    const picHtml = panel
+      ? `<div class="px-panel"><img src="${panel}" alt="${panelAlt || title || ''}"></div>`
+      : pics.length ? `<div class="pics${theme ? ' ' + theme : ''}">${pics.map(p => `<img src="${p.src}" width="${p.w || 92}" alt="${p.alt || ''}"${p.style ? ` style="${p.style}"` : ''}>`).join('')}</div>` : '';
     const dlgHtml = speaker ? `<div class="dlg"><div class="port">${portrait ? `<img src="${portrait}" alt="${speaker}">` : ''}</div><div><div class="spk">${speaker}</div>${body}</div></div>` : body;
     const badgeHtml = badge ? `<div class="clue-pill">${badge}</div>` : '';
     const chHtml = choices.length ? `<div class="choices">${choices.map((c, i) => `<button type="button" class="ch-btn" data-ch="${i}">${c.label}</button>`).join('')}</div><div class="ch-reply" id="advChReply"></div>` : '';
@@ -449,7 +453,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
   }
   function storyIntro(onClose) {
     const m = storyModal(`<div class="ch">Chapter 1</div><h2>The Professor is missing</h2>
-      <div class="pics"><img src="${icon('crumbs')}" width="60" alt=""><img src="${icon('prof')}" width="110" alt="The Professor" style="opacity:.35;filter:grayscale(1)"><img src="${icon('dragonzz')}" width="110" alt="${DRAGON} the dragon"></div>
+      <div class="px-panel"><img src="/img/breadventure/px-ch1-intro-panel.jpg?v=20261214j" alt="Empty Cakelab with golden cake crumbs leading toward snowy Cold Store Hills where ${DRAGON} sleeps"></div>
       <p>You arrive at the <b>Cakelab</b> and it's empty. The Professor's coffee is still warm. There are scorch marks on the ceiling and a trail of <b>cake crumbs</b> leading north.</p>
       <p><b>${DRAGON}</b> — an ancient dragon with a very scientific sweet tooth — has carried Professor Cake off to its lair in Cold Store Hills and locked him in a cage. It entrusted the three pieces of the cage key to three stubborn, confused First-Lab specimens: <b>the Spore Lord</b>, <b>Granitus the Stone Golem</b> and <b>the Acid Hydra</b>.</p>
       <p>Revise to build real understanding, camp beside friends at midnight, and resolve all three keyholders in your world to free the Professor.</p>`,
@@ -458,7 +462,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
   }
   function storyRescue(onClose) {
     return storyModal(`<div class="ch">Chapter 1 complete · Chapter 2 begins</div><h2>The Professor is free… mostly</h2>
-      <div class="pics dusk"><img src="${icon('prof')}" width="114" alt="Professor Cake"><img src="${icon('superbug')}" width="74" alt="The Superbug"><img src="${icon('rustwyrm')}" width="74" alt="The Rust Wyrm"><img src="${icon('halflife')}" width="74" alt="The Half-Life Horror"></div>
+      <div class="px-panel"><img src="/img/breadventure/px-ch1-freed-panel.jpg?v=20261214j" alt="Professor Cake freed from the cage with his missing left goggle"></div>
       <p>With all three key pieces the cage clicks open while ${DRAGON} snores on. Yet Professor Cake seems weirdly evasive as he scrambles out — he is <b>missing his left goggle</b>, brushes off your questions, and smells faintly of <b>volcanic sulphur</b> instead of cold-store frost.</p>
       <p><i>“Nothing to worry about! Just… back to the Cakelab! And whatever you do, stay away from the Abandoned Mine!”</i></p>
       <p><b>Chapter 2 begins:</b> tremors shake Cakeland Island. Three deeply confused Misconceptions stir in the outer wastes — <b>the Superbug</b> (Petri Swamp), <b>the Rust Wyrm</b> (Scrap Heap Hills) and <b>the Half-Life Horror</b> (Old Reactor) — and somebody has pried the boards off <b>The Abandoned Mine</b>.</p>`,
@@ -473,7 +477,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
         <p>You have calmed all three Chapter 2 Misconceptions across Cakeland! Yet Professor Cake still hasn't explained his missing left goggle or the sulphur smell — and he says he needs an intact <b>brass conduit</b> from the deep pipeworks beneath <b>The Abandoned Mine</b> to repair the Broken Bridge.</p>
         <p>Meanwhile, across the western mist, a stern figure in a Crammer's cloak — <b>Prefect Vance</b> — was spotted tapping a glowing <b>Red-Ink Stylus</b>. Dig down the Mine and inspect the rattling <b>First-Lab Vent Pipe</b> to uncover what Cake is hiding!</p>`;
     return storyModal(`<div class="ch">Chapter 2 complete · Chapter 3 unlocked</div><h2>The Missing Goggle &amp; The Broken Bridge</h2>
-      <div class="pics under"><img src="${icon('ventpipe')}" width="84" alt="Cracked Underworld Seal"><img src="${icon('bridge')}" width="88" alt="The Broken Bridge"><img src="${icon('magmaw')}" width="90" alt="Magmaw"></div>
+      <div class="px-panel"><img src="/img/breadventure/px-ch2-underworld-seal.jpg?v=20261214j" alt="The cracked First-Lab Vent Pipe, Professor Cake's sulphur-stained goggle, and Magmaw in the Underworld"></div>
       ${body}`,
       'Back to Cakeland →', () => { S.ch3Seen = true; save(); onClose && onClose(); });
   }

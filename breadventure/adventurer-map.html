@@ -81,9 +81,10 @@
 #map .glowp{animation:glowp 3s ease-in-out infinite alternate}@keyframes glowp{from{opacity:.7;filter:none}to{opacity:1;filter:drop-shadow(0 0 4px #5eead4)}}
 #map .steam{transform-box:fill-box;transform-origin:center;animation:steam 3s ease-out infinite}@keyframes steam{0%{transform:translateY(2px) scale(.4);opacity:0}25%{opacity:.75}100%{transform:translateY(-18px) scale(1.7);opacity:0}}
 #map .chestbob{transform-box:fill-box;animation:bob 1.2s steps(2,jump-none) infinite alternate}
+#map .dunflk{animation:dunflk .45s steps(2) infinite}@keyframes dunflk{0%,100%{opacity:1}50%{opacity:.62}}
 #dunBody .chestwin{display:flex;gap:14px;align-items:center;justify-content:center;margin:8px 0}#dunBody .chestwin img{image-rendering:pixelated}
 #dunBody .prize{background:#1c1917;border:2px solid #facc15;padding:8px 10px;margin-top:8px;font-size:15px}#dunBody .prize .rar{font:800 12px Barlow,Arial;text-transform:uppercase;letter-spacing:.04em}
-@media(prefers-reduced-motion:reduce){#map .lava,#map .wv,#map .idle,#map .mebob,#map .glint,#map .chestbob,#map .lbub,#map .urip,#map .glowp,#map .steam{animation:none}}
+@media(prefers-reduced-motion:reduce){#map .lava,#map .wv,#map .idle,#map .mebob,#map .glint,#map .chestbob,#map .lbub,#map .urip,#map .glowp,#map .steam,#map .dunflk{animation:none}}
 @media(max-width:1460px){.hud .day{display:none}}
 @media(max-width:1400px){.hud .tools .t{display:none}.hud .tools #sleep .t{display:inline}}
 @media(max-width:760px){.hud{gap:6px 10px;padding:6px 8px}.hud .who img{width:32px;height:32px}.hud .nm{font-size:17px}.hud .hp .bar{width:70px}.hud .tools{margin-left:0;width:100%}.hud .tools .t{display:none}.hud .tools #sleep{margin-left:auto}.hud .tools #sleep .t{display:inline}}
@@ -235,7 +236,7 @@ table.st th{background:var(--soft)}
 <script src="exp-systems.js?v=20261214d"></script>
 <script src="exp-dungeons.js?v=20261214d"></script>
 <script src="exp-endgame.js?v=20261214d"></script>
-<script src="adventurer-shell.js?v=20261214"></script>
+<script src="adventurer-shell.js?v=20261214c"></script>
 <script>
 ADV.nav('map');
 const S = ADV.S, icon = ADV.icon, ui = ADV.ui;
@@ -497,8 +498,9 @@ function renderMap() {
         + `<line x1="${-W3 / 2 - 2}" y1="-8" x2="${W3 / 2 + 2}" y2="-8" stroke="#fde68a" stroke-width="1.5"/></g>`;
     }
     if (P && vis.has(k)) {
-      const big = P.type === 'worldboss' ? 58 : P.type === 'boss' ? 52 : ['cage', 'locked'].includes(P.type) || P.icon === 'reactor' ? 40 : 38;
+      const big = P.type === 'worldboss' ? 58 : P.type === 'boss' ? 52 : P.type === 'dungeon' ? 46 : ['cage', 'locked'].includes(P.type) ? 40 : 38;
       const asleep = (P.ch || 1) > S.chapter, freed = P.type === 'cage' && S.chapter >= 2;
+      if (P.type === 'dungeon') things += `<polygon points="${hexPts(x, y, HEXR - 2)}" fill="#ea580c24" stroke="#f97316" stroke-width="2.6" opacity="${asleep ? '.4' : '1'}"/>`;
       if (P.type === 'monster') {
         const hp = denHp(k), sz = 34;
         things += `<ellipse cx="${x}" cy="${y + 10}" rx="11" ry="3" fill="#0003"/>` + img(icon(P.icon, P.col), x - sz / 2, y - sz / 2 - 4, sz, hp ? `class="idle" style="animation-delay:-${(hash(c, r, 6) * 2).toFixed(1)}s"` : 'opacity=".3"');
@@ -523,9 +525,18 @@ function renderMap() {
           ? `<circle cx="${(x + 14).toFixed(1)}" cy="${(y - 17).toFixed(1)}" r="8" fill="#16a34a" stroke="#111" stroke-width="1.4"/><text x="${(x + 14).toFixed(1)}" y="${(y - 13.5).toFixed(1)}" text-anchor="middle" font-size="10" fill="#fff">🔓</text>`
           : img(icon('lock'), x + 7, y - 24, 14);
       }
-      if (P.type === 'dungeon') things += `<circle cx="${(x - 17).toFixed(1)}" cy="${(y - 17).toFixed(1)}" r="10" fill="#fde68a" opacity="${asleep ? '.15' : '.35'}" class="glint"/>` + img(icon('dskull'), x - 25, y - 25, 16, asleep ? 'opacity=".5"' : '');   /* 12 Dec: every dungeon gets a skull-and-crossbones badge */
+      if (P.type === 'dungeon') {   /* Approved DUN-ICO-D: twin flickering torches + gold-rimmed skull-and-swords crest + floor depth / level-lock badge */
+        const needD = k === MINE ? 'mine' : 'dungeons';
+        const lockedD = !ADV.can(needD) && !asleep;
+        const flLbl = lockedD ? `Lv ${ADV.unlockLv(needD)}` : (k === MINE ? '5 FL' : `${(P.rooms && P.rooms.length) || 3} FL`);
+        const op = asleep ? ' opacity=".5"' : '';
+        const torch = tx => `<g transform="translate(${tx.toFixed(1)},${(y + 2).toFixed(1)})"${op}><rect x="-2" y="0" width="4" height="11" fill="#78350f" stroke="#111" stroke-width="1.1"/><polygon class="dunflk" points="0,-9 4.5,-1 0,2 -4.5,-1" fill="#f97316" stroke="#111" stroke-width="1"/><polygon class="dunflk" points="0,-6 2.2,-1 0,1 -2.2,-1" fill="#fef08a"/></g>`;
+        things += torch(x - 24) + torch(x + 24)
+          + `<g transform="translate(${(x - 21).toFixed(1)},${(y - 21).toFixed(1)})"${op}><circle r="11.5" fill="#991b1b" stroke="#facc15" stroke-width="2.2"/><line x1="-6.5" y1="-6.5" x2="6.5" y2="6.5" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/><line x1="6.5" y1="-6.5" x2="-6.5" y2="6.5" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/><rect x="-4.5" y="-5" width="9" height="6.5" rx="2.5" fill="#fff" stroke="#111" stroke-width="1"/><rect x="-3" y="-3" width="2" height="2" fill="#111"/><rect x="1" y="-3" width="2" height="2" fill="#111"/></g>`
+          + `<g transform="translate(${(x + 17).toFixed(1)},${(y + 19).toFixed(1)})"${op}><rect x="-16" y="-7" width="32" height="14" rx="3" fill="#18181b" stroke="${lockedD ? '#fbbf24' : '#f97316'}" stroke-width="1.5"/><text y="3.5" text-anchor="middle" font-family="Barlow Condensed,Arial" font-weight="900" font-size="10" fill="${lockedD ? '#fef08a' : '#fde047'}">${flLbl}</text></g>`;
+      }
       { const need = P.type === 'dungeon' ? (k === MINE ? 'mine' : 'dungeons') : P.stock ? 'shop' : null;   // not yet for you: padlock + level
-        if (need && !ADV.can(need) && (P.ch || 1) <= S.chapter) things += img(icon('lock'), x + 6, y - 26, 15) + `<text x="${x + 13}" y="${y + 21}" text-anchor="middle" font-size="9" font-weight="900" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="2.5">Lv ${ADV.unlockLv(need)}</text>`; }
+        if (need && !ADV.can(need) && (P.ch || 1) <= S.chapter) things += img(icon('lock'), x + 6, y - 26, 15) + (P.type === 'dungeon' ? '' : `<text x="${x + 13}" y="${y + 21}" text-anchor="middle" font-size="9" font-weight="900" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="2.5">Lv ${ADV.unlockLv(need)}</text>`); }
       if (P.type === 'worldboss') things += `<text x="${x + 18}" y="${y - 18}" font-size="12" font-weight="900" fill="#334155">z</text><text x="${x + 25}" y="${y - 26}" font-size="9" font-weight="900" fill="#334155">z</text>`;
     }
     if (!vis.has(k)) {
@@ -1317,6 +1328,17 @@ const DOOR_BADGE = {
   '16,31': '🪨 ACOUSTIC CLUE: 0.1s ECHO FROM BEYOND THE GREAT ROCKFALL (ECHO CANYONS)',
   '18,7': '✨ CONTAINMENT RUNES: NEEDS AN UNDERWORLD BRASS CONDUIT TO RE-LINK'
 };
+const BOSS_PANEL = {
+  '6,2':  '/img/breadventure/px-boss-goblin-panel.jpg?v=20261214j',
+  '2,2':  '/img/breadventure/px-boss-spore-panel.jpg?v=20261214j',
+  '11,2': '/img/breadventure/px-boss-granitus-panel.jpg?v=20261214j',
+  '4,7':  '/img/breadventure/px-boss-hydra-panel.jpg?v=20261214j',
+  '3,10': '/img/breadventure/px-superbug-panel.jpg?v=20261214j',
+  '16,4': '/img/breadventure/px-boss-rustwyrm-panel.jpg?v=20261214j',
+  '17,6': '/img/breadventure/px-boss-halflife-panel.jpg?v=20261214j',
+  '18,21': '/img/breadventure/px-boss-magmaw-panel.jpg?v=20261214j',
+  '4,22': '/img/breadventure/px-boss-kraken-panel.jpg?v=20261214j'
+};
 function openStoryScene(k) {
   const P = PLACES[k]; if (!P || !ADV.storyPopup) return;
   if (k === '7,4' && S.chapter >= 2) {
@@ -1325,6 +1347,8 @@ function openStoryScene(k) {
       kicker: 'Chapter 2 · The Cakelab',
       title: 'Professor Cake\'s Secret',
       theme: 'clue',
+      panel: '/img/breadventure/px-ch2-cakelab-panel.jpg?v=20261214j',
+      panelAlt: 'Professor Cake in the Cakelab missing his left goggle with yellow sulphur on his sleeve',
       speaker: 'Professor Cake · Exhausted Caretaker',
       portrait: icon('prof'),
       badge: '🥽 YOU SHOW HIM HIS SULPHUR-STAINED LEFT GOGGLE FROM (13,23)',
@@ -1339,6 +1363,8 @@ function openStoryScene(k) {
       kicker: 'Chapter 2 · The Cakelab',
       title: 'Professor Cake Is Back… Mostly',
       theme: 'clue',
+      panel: '/img/breadventure/px-ch2-cakelab-panel.jpg?v=20261214j',
+      panelAlt: 'Professor Cake fussing nervously with a copper kettle inside the Cakelab, missing his left goggle',
       speaker: 'Professor Cake · Suspiciously Evasive',
       portrait: icon('prof'),
       badge: '🔎 NOTICE: MISSING LEFT GOGGLE · FAINT SMELL OF SULPHUR',
@@ -1356,7 +1382,9 @@ function openStoryScene(k) {
       kicker: `Misconception Resolved · ${ADV.SCI[P.science] || 'Science'}`,
       title: `${P.name} Calms Down`,
       theme: 'empathy',
-      pics: [{ src: icon(P.icon + '_down'), w: 100, alt: `${P.name} calmed` }],
+      panel: BOSS_PANEL[k] || '',
+      panelAlt: `${P.name} calmed down`,
+      pics: BOSS_PANEL[k] ? [] : [{ src: icon(P.icon + '_down'), w: 100, alt: `${P.name} calmed` }],
       badge: BOSS_TRUTH[k] || '✓ UNDERSTANDING UNLOCKED',
       body: `<p>${st.fall}</p><p class="cap" style="margin-top:8px"><i>What it believed before:</i> ${st.meet}</p>`,
       btn: 'Back to the map →'
@@ -1366,7 +1394,8 @@ function openStoryScene(k) {
       kicker: 'Underworld Discovery · Cracked Seal',
       title: 'The First-Lab Vent Pipe',
       theme: 'under',
-      pics: [{ src: icon('ventpipe'), w: 96, alt: 'First-Lab Vent Pipe' }, { src: icon('prof'), w: 84, alt: 'Professor Cake', style: 'opacity:.45;filter:sepia(.6)' }],
+      panel: '/img/breadventure/px-ch2-underworld-seal.jpg?v=20261214j',
+      panelAlt: 'Cracked First-Lab Vent Pipe, loose brass conduit, Professor Cake cracked goggle & Magmaw in the Underworld',
       badge: '🔎 CLUE FOUND: Professor Cake\'s Missing Left Goggle + Brass Conduit',
       body: `<p>The immense brass pipe stamped <b>FIRST LAB · GEOTHERMAL MAIN · DO NOT BLOCK</b> rattles violently where a fresh hairline fracture vents volcanic sulphur.</p>
         <p>Wedged right beside the loose brass conduit needed to mend the Broken Bridge is something unmistakable: <b>Professor Cake's missing left goggle</b>, smeared with fresh sulphur.</p>
@@ -1380,7 +1409,8 @@ function openStoryScene(k) {
       kicker: gotCond && S.chapter >= 3 ? 'Chapter 3 · Bridge Blueprints Ready' : 'Foreshadowing · Across the Sea Mist',
       title: 'The Broken Bridge',
       theme: 'dusk',
-      pics: [{ src: icon('bridge'), w: 92, alt: 'The Broken Bridge' }],
+      panel: '/img/breadventure/px-ch2-vance-bridge.jpg?v=20261214j',
+      panelAlt: 'Prefect Vance standing across the snapped Broken Bridge in front of Deep Fungal Woods',
       speaker: 'Prefect Vance · Crammer\'s Guild Operative',
       portrait: vancePortrait,
       badge: gotCond ? '🔧 YOU HOLD THE FIRST-LAB BRASS CONDUIT · VANCE SPOTS IT!' : '✒️ RED-INK STYLUS SPOTTED ON THE MAINLAND SHORE',
@@ -1870,7 +1900,8 @@ async function ride(to) {
       kicker: 'Year 800 Mine Breakthrough · Beneath Cakeland',
       title: 'Welcome to the Underworld',
       theme: 'under',
-      pics: [{ src: icon('lift'), w: 78, alt: 'Mine Lift' }, { src: icon('magmaw'), w: 94, alt: 'Magmaw' }, { src: icon('kraken'), w: 94, alt: 'The Crude Kraken' }],
+      panel: '/img/breadventure/px-underworld-intro.jpg?v=20261214j',
+      panelAlt: 'The rusty Mine Lift arriving in the glowing Underworld caverns beneath Cakeland',
       badge: '⛏️ 12 CAVERNS · 2 MYTHIC BOSSES · 2 DUNGEONS · THERMAL SPRINGS CAMP',
       body: `<p>The rusty cage rattles past 300 million years of rock until warm sulphur air rushes up from below. Somewhere in these caverns wait <b>Magmaw</b>, <b>The Crude Kraken</b>, two deep dungeons, five sealed First-Lab blast doors — and the truth about why Professor Cake smells of sulphur.</p>
         <p>Look south for the glowing <b>Thermal Springs</b> safe camp if you need to rest or buy brews. Ride the Mine Lift back up to daylight any time for free.</p>`,
@@ -2039,7 +2070,7 @@ function showJournal() {
     if (id === 'ch1') ADV.storyIntro();
     else if (id === 'ch2') ADV.storyRescue();
     else if (id === 'ch3') ADV.storyChapter3(null, foundSeal);
-    else if (id === 'under') { S.underIntroSeen = false; ADV.storyPopup({ kicker: 'Year 800 Mine Breakthrough · Beneath Cakeland', title: 'Welcome to the Underworld', theme: 'under', pics: [{ src: icon('lift'), w: 78, alt: 'Mine Lift' }, { src: icon('magmaw'), w: 94, alt: 'Magmaw' }, { src: icon('kraken'), w: 94, alt: 'The Crude Kraken' }], badge: '⛏️ 12 CAVERNS · 2 MYTHIC BOSSES · 2 DUNGEONS · THERMAL SPRINGS CAMP', body: `<p>The rusty cage rattles past 300 million years of rock until warm sulphur air rushes up from below. Somewhere in these caverns wait <b>Magmaw</b>, <b>The Crude Kraken</b>, two deep dungeons, five sealed First-Lab blast doors — and the truth about why Professor Cake smells of sulphur.</p><p>Look south for the glowing <b>Thermal Springs</b> safe camp if you need to rest or buy brews. Ride the Mine Lift back up to daylight any time for free.</p>`, btn: 'Back to the map →' }); S.underIntroSeen = true; ADV.save(); }
+    else if (id === 'under') { S.underIntroSeen = false; ADV.storyPopup({ kicker: 'Year 800 Mine Breakthrough · Beneath Cakeland', title: 'Welcome to the Underworld', theme: 'under', panel: '/img/breadventure/px-underworld-intro.jpg?v=20261214j', panelAlt: 'The rusty Mine Lift arriving in the Underworld caverns', badge: '⛏️ 12 CAVERNS · 2 MYTHIC BOSSES · 2 DUNGEONS · THERMAL SPRINGS CAMP', body: `<p>The rusty cage rattles past 300 million years of rock until warm sulphur air rushes up from below. Somewhere in these caverns wait <b>Magmaw</b>, <b>The Crude Kraken</b>, two deep dungeons, five sealed First-Lab blast doors — and the truth about why Professor Cake smells of sulphur.</p><p>Look south for the glowing <b>Thermal Springs</b> safe camp if you need to rest or buy brews. Ride the Mine Lift back up to daylight any time for free.</p>`, btn: 'Back to the map →' }); S.underIntroSeen = true; ADV.save(); }
   });
   m.querySelectorAll('[data-jscene]').forEach(b => b.onclick = () => {
     const k = b.dataset.jscene;
@@ -2082,7 +2113,9 @@ function showNewEmpathy() {
       kicker: `Misconception Resolved · ${ADV.SCI[P.science] || 'Science'}`,
       title: `${P.name} Calms Down`,
       theme: 'empathy',
-      pics: [{ src: icon(P.icon + '_down'), w: 100, alt: `${P.name} calmed` }],
+      panel: BOSS_PANEL[k] || '',
+      panelAlt: `${P.name} calmed down`,
+      pics: BOSS_PANEL[k] ? [] : [{ src: icon(P.icon + '_down'), w: 100, alt: `${P.name} calmed` }],
       badge: BOSS_TRUTH[k] || '✓ UNDERSTANDING UNLOCKED',
       body: `<p>${st.fall}</p><p class="cap" style="margin-top:8px"><i>What it believed before:</i> ${st.meet}</p>`,
       btn: i + 1 < fresh.length ? 'Next resolution →' : 'Back to the map →',
