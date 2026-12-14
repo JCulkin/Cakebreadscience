@@ -354,8 +354,15 @@ const IC = {
 let LESSON_TOTAL = 0;
 fetch('/lessons/lessons.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
   if (!d || !d.subjects) return;
+  const onLive = /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
+  const saCourse = window.CBSCourse && CBSCourse.get && CBSCourse.get() === 'SA';
   let n = 0;
-  d.subjects.forEach(s => (s.sections || []).forEach(sec => (sec.topics || []).forEach(t => { if (t.status || (t.versions && t.versions.length)) n++; })));
+  d.subjects.forEach(s => (s.sections || []).forEach(sec => (sec.topics || []).forEach(t => {
+    const liveOk = t.versions && t.versions.length && (!t.split || t.studentStatus !== 'draft');
+    if (onLive ? !liveOk : !(t.status || (t.versions && t.versions.length))) return;
+    if (saCourse && t.daOnly) return;
+    n++;
+  })));
   LESSON_TOTAL = n;
   paintLessonsRead();
 }).catch(() => {});

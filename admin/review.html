@@ -453,27 +453,33 @@ function keyK(e) {
      2) Student study guide   key = 'biology|2c|student'  fingerprinted from draft/index.html
    lessons.json tracks deck `status` ('checked'|'draft') + `studentStatus` ('checked'|'draft'). ---------- */
 const LSUBJ = { biology: 'Biology', chemistry: 'Chemistry', physics: 'Physics' };
+const ON_LIVE = /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
 const lkey = (subj, code, kind) => subj + '|' + code + (kind === 'student' ? '|student' : '');
 async function loadLessons(onProgress) {
   const d = await (await fetch('/lessons/lessons.json', { cache: 'no-store' })).json();
   const out = [];
   (d.subjects || []).forEach(s => (s.sections || []).forEach(sec => (sec.topics || []).forEach(t => {
     if (!t.status) return;
+    const vers = t.versions || [], last = vers[vers.length - 1];
     const base = { subj: s.id, code: t.code, title: t.title, spec: t.spec, split: !!t.split,
-      draftUpdated: t.draftUpdated || '', versions: t.versions || [], url: `/lessons/${s.id}/${t.code}/` };
-    out.push({ ...base, kind: 'deck', status: t.status,
-      fetchUrl: base.url + (t.split ? 'draft/deck.html' : 'draft/'),
-      openUrl: base.url + (t.split ? 'draft/deck.html#present' : 'draft/#present'),
+      draftUpdated: t.draftUpdated || '', versions: vers, url: `/lessons/${s.id}/${t.code}/` };
+    const deckLiveFetch = last ? base.url + `v${last}/` + (t.split ? 'deck.html' : '') : '';
+    out.push({ ...base, kind: 'deck', status: t.status, stagingOnly: ON_LIVE && !last,
+      fetchUrl: ON_LIVE ? deckLiveFetch : base.url + (t.split ? 'draft/deck.html' : 'draft/'),
+      openUrl: ON_LIVE ? (last ? base.url + `v${last}/` + (t.split ? 'deck.html#present' : '#present') : '') : base.url + (t.split ? 'draft/deck.html#present' : 'draft/#present'),
       checkedUrl: v => base.url + `v${v}/` + (t.split ? 'deck.html#present' : '#present') });
     if (t.split) {
-      out.push({ ...base, kind: 'student', status: t.studentStatus || 'draft',
-        fetchUrl: base.url + 'draft/',
-        openUrl: base.url + 'draft/',
+      const stuStatus = t.studentStatus || 'draft';
+      const stuLiveFetch = last && stuStatus === 'checked' ? base.url + `v${last}/` : '';
+      out.push({ ...base, kind: 'student', status: stuStatus, stagingOnly: ON_LIVE && !stuLiveFetch,
+        fetchUrl: ON_LIVE ? stuLiveFetch : base.url + 'draft/',
+        openUrl: ON_LIVE ? stuLiveFetch : base.url + 'draft/',
         checkedUrl: v => base.url + `v${v}/` });
     }
   })));
   let done = 0;
   await Promise.all(out.map(async L => {
+    if (!L.fetchUrl) { L.missing = false; L.h = ''; done++; if (onProgress) onProgress(done, out.length); return; }
     const html = await fetch(L.fetchUrl, { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '');
     L.missing = !html; L.h = REVIEW.hash(REVIEW.textOf(html)); done++;
     if (onProgress) onProgress(done, out.length);
@@ -515,10 +521,12 @@ async function drawL(msg) {
         const chip = { checked: 'ok', ok: 'ok', fix: 'fix', changed: 'changed', todo: 'todo' }[st];
         const kindTag = L.kind === 'student' ? '<span class="lkind student">📖 Revision Notes</span>' : '<span class="lkind deck">▶ Class Slides</span>';
         const openLbl = L.kind === 'student' ? 'Open Revision Notes' : '▶ Present Class Slides';
-        const extraLink = L.kind === 'deck' && L.split ? ` · <a href="${L.url}draft/deck.html" target="_blank">Launcher</a>` : '';
+        const extraLink = !ON_LIVE && L.kind === 'deck' && L.split ? ` · <a href="${L.url}draft/deck.html" target="_blank">Launcher</a>` : '';
+        const openHtml = L.stagingOnly ? '<span class="muted">Staging preview only (drafts are hidden on live)</span>'
+          : `<a href="${L.openUrl}" target="_blank">${ON_LIVE ? 'Open checked version' : openLbl}</a>${extraLink}${!ON_LIVE && last && (L.kind === 'deck' || L.status === 'checked') ? ` · <a href="${L.checkedUrl(last)}" target="_blank">Checked version</a>` : ''}`;
         return `<div class="wrow" data-l="${esc(k)}"><span><span class="st ${chip}">${LLABEL[st]}</span></span>
           <span class="t">${kindTag}<b>${esc(L.code)} · ${esc(L.title)}</b><small>Spec ${esc(L.spec || '')}${L.draftUpdated ? ` · updated ${fmt(L.draftUpdated)}` : ''}${last ? ` · last frozen ${fmt(last)}` : ' · not frozen yet'}${L.missing ? ' · ⚠️ page not found' : ''}${st === 'ok' && r ? ` · approved ${new Date(r.at).toLocaleDateString('en-GB')}` : ''}${st === 'changed' ? ' · changed since you checked it' : ''}</small>
-            <small><a href="${L.openUrl}" target="_blank">${openLbl}</a>${extraLink}${last && (L.kind === 'deck' || L.status === 'checked') ? ` · <a href="${L.checkedUrl(last)}" target="_blank">Checked version</a>` : ''}</small></span>
+            <small>${openHtml}</small></span>
           <span class="acts">${st === 'checked' ? '' : st !== 'ok' ? '<button class="wgood">✓ Good</button>' : '<button class="wun">Send back</button>'}${st === 'checked' ? '' : '<button class="wfix">✏️ Needs a fix</button>'}</span>
           ${r && r.note && (st === 'fix' || st === 'changed') ? `<span class="note">Your note: “${esc(r.note)}”</span>` : ''}</div>`;
       }).join('')
@@ -588,7 +596,7 @@ async function drawW() {
         : '<p class="muted small">Nothing in this list.</p>');
   }).join('');
   box.innerHTML = summary(c, 'worksheets') + `<div class="filters">${F.map(([k, t]) => `<button data-wf="${k}" class="${RV.wfilter === k ? 'on' : ''}">${t}</button>`).join('')}</div>
-    <p class="small muted" style="margin-bottom:6px">Read-only status list. Review sheets &amp; topic booklets side-by-side in <a href="/staging-review/#printables">Staging Review Hub → Printables</a>, then tell the worksheets chat which ones to mark checked.</p>${groups}`;
+    <p class="small muted" style="margin-bottom:6px">Read-only status list. ${ON_LIVE ? 'Review sheets &amp; topic booklets side-by-side on the staging preview' : 'Review sheets &amp; topic booklets side-by-side in <a href="/staging-review/#printables">Staging Review Hub → Printables</a>'}, then tell the worksheets chat which ones to mark checked.</p>${groups}`;
   box.querySelectorAll('[data-wf]').forEach(b => b.onclick = () => { RV.wfilter = b.dataset.wf; drawW(); });
 }
 

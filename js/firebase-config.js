@@ -316,8 +316,13 @@ window.firebaseConfig = {
       try { return await rtTxRest(path, updateFn, ms); }
       catch (e) { note('rtTx', path, e); throw e; }
     }
+    const ref = db.ref(clean(path));
+    const keep = () => {};
     try {
-      const r = await within(db.ref(clean(path)).transaction(updateFn), canRest ? Math.min(4000, ms) : ms, 'RTDB SDK transaction timeout');
+      /* Warm the RTDB SDK cache with a temporary listener so updateFn(null) never aborts cold-cache transactions locally */
+      ref.on('value', keep);
+      await within(ref.once('value'), canRest ? Math.min(3000, ms) : ms, 'RTDB SDK seed timeout');
+      const r = await within(ref.transaction(updateFn), canRest ? Math.min(4000, ms) : ms, 'RTDB SDK transaction timeout');
       lastTransport.rtdb = 'sdk';
       return { committed: !!(r && r.committed), value: r && r.snapshot ? r.snapshot.val() : null };
     } catch (e) {
@@ -327,6 +332,8 @@ window.firebaseConfig = {
         const err = new Error(`SDK: ${e.message}; REST: ${e2.message}`);
         note('rtTx', path, err); throw err;
       }
+    } finally {
+      try { ref.off('value', keep); } catch (_) {}
     }
   }
 
@@ -702,8 +709,19 @@ window.firebaseConfig = {
       const u = window.firebase && firebase.auth && firebase.auth().currentUser;
       if (u && u.uid) {
         const body = { settings: { plainMode: on } };
-        if (window.CBSNet && CBSNet.fsSetMerge) CBSNet.fsSetMerge('users', u.uid, body, { ms: 6000, mergeMaps: ['settings'] }).catch(() => {});
-        else if (window.firebase && firebase.firestore) firebase.firestore().collection('users').doc(u.uid).set(body, { merge: true }).catch(() => {});
+        const saveMode = () => {
+          const p = (window.CBSNet && CBSNet.fsSetMerge)
+            ? CBSNet.fsSetMerge('users', u.uid, body, { ms: 6000, mergeMaps: ['settings'] })
+            : (window.firebase && firebase.firestore)
+              ? Promise.race([firebase.firestore().collection('users').doc(u.uid).set(body, { merge: true }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))])
+              : Promise.resolve();
+          return p.then(() => {
+            if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Mode preference');
+          }).catch(e => {
+            if (window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Mode preference', detail: (e && e.message) || e, retry: saveMode });
+          });
+        };
+        saveMode();
       }
     }
     if (on !== prev || (opts && opts.force)) emit(on);

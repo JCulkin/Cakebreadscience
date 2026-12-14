@@ -489,7 +489,7 @@ function resolve(w0, pubs, st0, today) {
       const now = team.filter(([u, n]) => n > i && !out[u]).map(([u]) => u); if (!now.length) break;
       const bonus = Math.min(4, now.length - 1) * RALLY * (EV === 'rally' ? 2 : 1), mult = (1 + bonus) * (EV === 'rage' ? 1.25 : 1);
       const others = (u, f) => now.filter(x => x !== u).reduce((a, x) => a + (FX_(x)[f] || 0), 0);   // what the others in this round give you
-      now.forEach(u => { const d = Math.round(strOf(u, P.science) * (0.6 + rnd() * 0.8) * mult * (1 + (Math.min(60, FX_(u).boss || 0) + others(u, 'rally')) / 100)); dealt[u] += d; B[k] = Math.max(0, B[k] - d); });
+      now.forEach(u => { const d = Math.round(strOf(u, P.science) * (0.6 + rnd() * 0.8) * mult * (1 + (Math.min(60, FX_(u).boss || 0) + Math.min(60, others(u, 'rally'))) / 100)); dealt[u] += d; B[k] = Math.max(0, B[k] - d); });
       if (B[k] > 0) now.forEach(u => { const h = ouch(u, Math.round(P.power * (0.5 + rnd()) * (EV === 'rage' ? 1.5 : 1)), others(u, 'guard')); hurt(u, h); dealt['hit_' + u] = (dealt['hit_' + u] || 0) + h;
         if (S[u].health === 0) { out[u] = true; S[u].at = HOME; S[u].health = Math.max(1, Math.round((P_(u).hp || 15) / 4)); } });
     }

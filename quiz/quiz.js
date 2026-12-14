@@ -264,8 +264,12 @@ function reportPayload(q, opts, pickedIdx, reason, comment) {
 }
 function pushReport(rep) {
   try {
+    if (window.CBSNet && CBSNet.rtPush) return CBSNet.rtPush('specQuizReports', rep, 8000);
     if (typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length || !firebase.database) return Promise.reject(new Error('offline'));
-    return firebase.database().ref('specQuizReports').push(rep);
+    return Promise.race([
+      firebase.database().ref('specQuizReports').push(rep),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))
+    ]);
   } catch (e) { return Promise.reject(e); }
 }
 function queueReport(rep) { const q = store.get('reportQueue') || []; q.push(rep); store.set('reportQueue', q.slice(-30)); }

@@ -22,6 +22,7 @@ const levelOf = (xp, pts, course) => {
   return Math.min(l, cap);
 };
 const QBYID = {}; QUESTIONS.forEach(q => QBYID[q.id] = q);
+const ON_LIVE = /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
 const TOPICS = []; SPEC.forEach(s => s.topics.forEach(t => { const keys = []; t.subs.forEach(sb => { if (sb.name === 'Units') return; sb.points.forEach(p => { if (QE.POINT_QS[p.key]) keys.push(p.key); }); }); if (keys.length) TOPICS.push({ key: s.name[0] + t.n, sci: s.name, name: t.name, keys }); }));
 
 let DB, RT, ME, D = null;   // D = loaded data
@@ -29,6 +30,7 @@ let DB, RT, ME, D = null;   // D = loaded data
 
 let auth = null;
 function bootAdmin() {
+  if (ON_LIVE) { const sh = $('p-bland-show'); if (sh) sh.remove(); }
   /* ---------- sign in (admins only) ---------- */
   firebase.initializeApp(window.firebaseConfig);
   auth = firebase.auth();
@@ -184,7 +186,9 @@ function drawBuild() {
     const tops = ls ? ls.sections.flatMap(sec => sec.topics) : [];
     const ck = tops.filter(t => t.status === 'checked'), dr = tops.filter(t => t.status === 'draft');
     ck.forEach(t => done.push(`<a href="/lessons/${id}/${t.code}/">${SUB[id]} ${esc(t.code)} ${esc(t.title.replace(/\s*\(.*\)$/, ''))}</a>`));
-    dr.forEach(t => review.push(`<a href="/lessons/${id}/${t.code}/draft/">${SUB[id]} ${esc(t.code)} ${esc(t.title.replace(/\s*\(.*\)$/, ''))}</a>`));
+    dr.forEach(t => review.push(ON_LIVE
+      ? `<span>${SUB[id]} ${esc(t.code)} ${esc(t.title.replace(/\s*\(.*\)$/, ''))} <span class="muted">(staging)</span></span>`
+      : `<a href="/lessons/${id}/${t.code}/draft/">${SUB[id]} ${esc(t.code)} ${esc(t.title.replace(/\s*\(.*\)$/, ''))}</a>`));
     const nTop = tops.length || subs.length;
     const mine = sheets.filter(u => u.startsWith(id + '/')), k = { sheet: 0, practice: 0, challenge: 0 }; mine.forEach(u => k[kindOf(u)]++);
     const covered = new Set(all.filter(x => x[0] === L && (IX.pts[x].r || []).some(isSheet)).map(x => IX.pts[x].s)).size;

@@ -199,7 +199,11 @@ const BL_SYS = (() => {
     // Persist to Firebase RTDB bland/exp/{uid} when signed in & online!
     try {
       if (typeof QE !== 'undefined' && QE.online && QE.user && QE.user.uid && window.CBSNet && CBSNet.rtSet) {
-        Promise.resolve(CBSNet.rtSet('bland/exp/' + QE.user.uid, Object.assign({}, s))).catch(() => {});
+        const snap = Object.assign({}, s), path = 'bland/exp/' + QE.user.uid;
+        const syncExp = () => Promise.resolve(CBSNet.rtSet(path, snap))
+          .then(() => { if (CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Breadventure Land'); })
+          .catch(e => { if (CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Breadventure Land', detail: (e && e.message) || e, retry: syncExp }); });
+        syncExp();
       }
     } catch (e) {}
     return s;

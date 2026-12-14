@@ -1465,6 +1465,14 @@ async function arrive(k, from, mvKind) {
   }
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && S.boss[k] > 0) {
     const prevN = S.camp && S.camp.k === k ? S.camp.n : 0, prevBn = S.camp && S.camp.k === k ? (S.camp.bn || 0) : 0;
+    if (prevN >= 100) {
+      if (!ADMIN_FREE()) {
+        if (mvKind === 'bonus') S.bonus = (S.bonus || 0) + 1;
+        S.moves = (S.moves || 0) + 1;
+      }
+      toast('Maximum 100 attacks queued for tonight!');
+      return true;
+    }
     S.camp = { k, n: prevN + 1, bn: prevBn + (mvKind === 'bonus' ? 1 : 0), day: BL.world.day };
     QE.tally('attacks'); LOG('•', `Camped at ${P.name}: ${S.camp.n} attack${S.camp.n > 1 ? 's' : ''} ready for midnight`);
     S.bossMet = S.bossMet || {};

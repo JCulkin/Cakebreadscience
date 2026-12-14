@@ -26,7 +26,7 @@ try{if(window.firebase&&window.firebaseConfig){if(!firebase.apps.length)firebase
 const PKEY='cbs:pendingScore';
 const pending={get(){try{return JSON.parse(sessionStorage.getItem(PKEY));}catch(e){return null;}},set(v){try{v?sessionStorage.setItem(PKEY,JSON.stringify(v)):sessionStorage.removeItem(PKEY);}catch(e){}}};
 if(auth)auth.onAuthStateChanged(async u=>{user=u;ready=true;
-  if(u){const p=pending.get();if(p&&p.board&&p.score>0){try{await submit(p.board,p.score,p.extra);}catch(e){}pending.set(null);}}
+  if(u){const p=pending.get();if(p&&p.board&&p.score>0){try{await submit(p.board,p.score,p.extra);pending.set(null);}catch(e){}}}
   subs.forEach(f=>{try{f(u);}catch(e){}});});
 else ready=true;
 // the student's chosen Cakebread Questing name (checked when they set it on the My look page), else first name + initial
@@ -39,7 +39,7 @@ function signOut(){return auth?auth.signOut():Promise.resolve();}
 function submit(board,score,extra){if((!db&&!window.CBSNet)||!user)return Promise.reject(new Error('not signed in'));const u=user;
   const upd=cur=>{if(cur&&cur.score>=score){cur.name=nameOf(u);return cur;}return Object.assign({name:nameOf(u),score,t:Date.now()},extra?{extra}:{});};
   if(window.CBSNet)return CBSNet.rtTx('gameScores/'+board+'/'+u.uid,upd,10000).then(r=>{const v=r.value||{};return {best:v.score||score,improved:(v.score===score)};});
-  return db.ref('gameScores/'+board+'/'+u.uid).transaction(upd)
+  return Promise.race([db.ref('gameScores/'+board+'/'+u.uid).transaction(upd),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))])
     .then(r=>{const v=r.snapshot.val()||{};return {best:v.score||score,improved:(v.score===score)};});}
 /* Scores from before sign-in (8–9 Nov 2026: a typed name, no account) stay on the boards, read from the old frozen lists. Same scoring rules as now. */
 const LEGACY=b=>{let m=b.match(/^elements_(.+)$/);if(m)return 'elements20HighScores/'+m[1];m=b.match(/^typing_(sprint|storm)$/);if(m)return 'typingHighScores/'+m[1];return null;};

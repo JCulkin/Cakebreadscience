@@ -200,8 +200,12 @@ const ADV = (() => {
     const s = stats();
     const fields = { name: QE.boardName(), look: look(), eq: eq(), lvl: s.l, str: s.str, hp: s.hp, mag: s.mag, fx: s.gear.fx, admin: isAdmin() || null, t: Date.now() };
     const path = 'bland/pub/' + QE.user.uid;
-    if (window.CBSNet && CBSNet.rtUpdate) CBSNet.rtUpdate(path, fields, 8000).catch(() => {});
-    else if (typeof firebase !== 'undefined' && firebase.database) firebase.database().ref(path).update(fields).catch(() => {});
+    const p = (window.CBSNet && CBSNet.rtUpdate)
+      ? CBSNet.rtUpdate(path, fields, 8000)
+      : (typeof firebase !== 'undefined' && firebase.database)
+        ? Promise.race([firebase.database().ref(path).update(fields), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))])
+        : Promise.resolve();
+    p.catch(e => console.warn('[ADV] pub sync failed:', (e && e.message) || e));
   }
   /* Auto-unequip expired weekly Main Character items (syringe / pebble / dodgeball) on any Breadventure page,
      checked at most once per session and only when the player currently has a Main Character item equipped. */

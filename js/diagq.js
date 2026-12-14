@@ -172,9 +172,16 @@ var DQ = (function () {
   /* make(id) → a new drawing for that id; make(id, seed) → that exact drawing again. Returns {q, o, x, svg, seed, title, kind} or null. */
   function make(id, seed) {
     const e = BY[id]; if (!e || !ok()) return null;
-    if (seed) { const d = DG.make(e.maker, e.hard, seed); return { q: d.q, o: d.o, x: d.x, svg: d.svg, seed, title: d.title, kind: d.kind }; }
-    const s0 = DG.newSeed(), av = window.CBSCourse && CBSCourse.dqAvoid; /* Single Award students: skip drawings that go beyond their course */
-    for (let k = 0; k < 800; k++) { const s = seedAt(s0, k), d = DG.make(e.maker, e.hard, s); if (d.spec === e.spec && e.rx.test(strip(d.q)) && !(av && av.test(strip(d.q) + ' ' + d.o.map(strip).join(' ')))) return { q: d.q, o: d.o, x: d.x, svg: d.svg, seed: s, title: d.title, kind: d.kind }; }
+    const av = window.CBSCourse && CBSCourse.dqAvoid; /* Single Award students: skip drawings that go beyond their course */
+    const fits = d => d && d.spec === e.spec && e.rx.test(strip(d.q)) && !(av && av.test(strip(d.q) + ' ' + d.o.map(strip).join(' ')));
+    if (seed) {
+      const d0 = DG.make(e.maker, e.hard, seed);
+      if (fits(d0)) return { q: d0.q, o: d0.o, x: d0.x, svg: d0.svg, seed, title: d0.title, kind: d0.kind };
+      for (let k = 1; k < 800; k++) { const s = seedAt(seed, k), d = DG.make(e.maker, e.hard, s); if (fits(d)) return { q: d.q, o: d.o, x: d.x, svg: d.svg, seed: s, title: d.title, kind: d.kind }; }
+      return { q: d0.q, o: d0.o, x: d0.x, svg: d0.svg, seed, title: d0.title, kind: d0.kind };
+    }
+    const s0 = DG.newSeed();
+    for (let k = 0; k < 800; k++) { const s = seedAt(s0, k), d = DG.make(e.maker, e.hard, s); if (fits(d)) return { q: d.q, o: d.o, x: d.x, svg: d.svg, seed: s, title: d.title, kind: d.kind }; }
     return null;
   }
   /* register in the bank: gen() is called by inst() wherever a question is built */

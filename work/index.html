@@ -118,7 +118,9 @@ async function boot() {
 }
 
 function head() {
-  return `<h1>${esc(A.title || 'Set work')}</h1><p class="muted small">${A.due ? 'Due ' + fmt(A.due) + ' · ' : ''}${(A.items || []).map(k => esc(CBSSchool.label(k))).join(' · ')}</p>${A.note ? `<p style="margin-top:8px">${esc(A.note)}</p>` : ''}`;
+  const shown = (A.items || []).filter(onCourse);
+  const list = shown.length ? shown : (A.items || []);
+  return `<h1>${esc(A.title || 'Set work')}</h1><p class="muted small">${A.due ? 'Due ' + fmt(A.due) + ' · ' : ''}${list.map(k => esc(CBSSchool.label(k))).join(' · ')}</p>${A.note ? `<p style="margin-top:8px">${esc(A.note)}</p>` : ''}`;
 }
 function spaced() {
   const items = (A.items || []).filter(onCourse);

@@ -588,18 +588,22 @@ function renderKeyWords(){
   const pts = [...new Set($$('.wrap .spec').map(e => e.textContent.trim()).filter(t => /^\d+\.\d+$/.test(t)))];
   if(!pts.length) return;
   const seen = new Set(), rows = [];
+  const saSet = typeof CBSCourse !== 'undefined' && CBSCourse.SA;
   pts.forEach(p => {
     const list = window.KEYWORDS[letter + p];
     if(!Array.isArray(list)) return;
+    const ptDa = saSet && !saSet.has(letter + p);
     list.forEach(item => {
-      const w = String(item[0] || '').trim(), m = String(item[1] || '').trim(), da = item[2] === 'DA';
+      const w = String(item[0] || '').trim(), m = String(item[1] || '').trim(), da = item[2] === 'DA' || ptDa;
       if(!w || seen.has(w.toLowerCase())) return;
       seen.add(w.toLowerCase());
       rows.push({ w, m, da });
     });
   });
   if(!rows.length) return;
-  const firstKey = letter + pts[0];
+  const hideDa = body.classList.contains('hide-da');
+  const firstPt = (hideDa && saSet && pts.find(p => saSet.has(letter + p))) || pts[0];
+  const firstKey = letter + firstPt;
   const box = document.createElement('details');
   box.className = 'kw-box';
   box.open = true;

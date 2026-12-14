@@ -29,7 +29,9 @@
       ".write": "auth != null && (auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
       "$board": {
         "$uid": {
-          ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')"
+          ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
+          "score": { ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000)" },
+          "name": { ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.isString() && newData.val().length <= 40)" }
         }
       }
     },
@@ -59,10 +61,10 @@
       "world": {
         ".write": "auth != null && (!data.exists() || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val() && now - root.child('bland/world/lock/at').val() < 120000))",
         "dayNum": {
-          ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.isNumber() && newData.val() * 86400000 <= now + 50400000)"
+          ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.isNumber() && newData.val() * 86400000 <= now + 5400000)"
         },
         "lock": {
-          ".write": "auth != null && ((!newData.exists() && data.child('by').val() === auth.uid) || (newData.exists() && (!data.exists() || data.child('day').val() !== newData.child('day').val() || now - data.child('at').val() > 120000) && newData.child('by').val() === auth.uid && newData.child('day').isString() && newData.child('day').val() > root.child('bland/world/day').val() && newData.child('dayNum').isNumber() && (!root.child('bland/world/dayNum').exists() || newData.child('dayNum').val() > root.child('bland/world/dayNum').val()) && newData.child('dayNum').val() * 86400000 <= now + 50400000))"
+          ".write": "auth != null && ((!newData.exists() && data.child('by').val() === auth.uid) || (newData.exists() && (!data.exists() || data.child('day').val() !== newData.child('day').val() || now - data.child('at').val() > 120000) && newData.child('by').val() === auth.uid && newData.child('at').val() === now && newData.child('day').isString() && newData.child('day').val() > root.child('bland/world/day').val() && newData.child('dayNum').isNumber() && (!root.child('bland/world/dayNum').exists() || newData.child('dayNum').val() > root.child('bland/world/dayNum').val()) && newData.child('dayNum').val() * 86400000 <= now + 5400000))"
         },
         "chests": {
           "$k": {
@@ -89,33 +91,33 @@
             ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.isNumber() && newData.val() >= 0 && newData.val() <= 10)"
           },
           "bonus": {
-            ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.isNumber() && newData.val() >= 0 && ((data.exists() && newData.val() <= data.val()) || (newData.val() <= 200 && !newData.parent().child('camp').exists() && data.parent().child('camp/bn').isNumber() && newData.val() <= (data.exists() ? data.val() : 0) + data.parent().child('camp/bn').val())))"
+            ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val() && now - root.child('bland/world/lock/at').val() < 120000) || (newData.isNumber() && newData.val() >= 0 && ((data.exists() && newData.val() <= data.val()) || (!newData.parent().child('camp').exists() && data.parent().child('camp/bn').isNumber() && newData.val() <= (data.exists() ? data.val() : 0) + data.parent().child('camp/bn').val())))"
           },
           "camp": {
-            ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.child('k').isString() && newData.child('day').isString() && newData.child('n').isNumber() && newData.child('n').val() >= 1 && newData.child('n').val() <= 20 && (!newData.child('bn').exists() || (newData.child('bn').isNumber() && newData.child('bn').val() >= 0 && newData.child('bn').val() <= newData.child('n').val() && newData.child('bn').val() + (newData.parent().child('bonus').isNumber() ? newData.parent().child('bonus').val() : 0) <= (data.exists() && data.child('bn').isNumber() ? data.child('bn').val() : 0) + (data.parent().child('bonus').isNumber() ? data.parent().child('bonus').val() : 0))))"
+            ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.child('k').isString() && newData.child('day').isString() && newData.child('n').isNumber() && newData.child('n').val() >= 1 && newData.child('n').val() <= 100 && (!newData.child('bn').exists() || (newData.child('bn').isNumber() && newData.child('bn').val() >= 0 && newData.child('bn').val() <= newData.child('n').val() && newData.child('bn').val() + (newData.parent().child('bonus').isNumber() ? newData.parent().child('bonus').val() : 0) <= (data.exists() && data.child('bn').isNumber() ? data.child('bn').val() : 0) + (data.parent().child('bonus').isNumber() ? data.parent().child('bonus').val() : 0))))"
           },
           "mana": {
             ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.isNumber() && newData.val() >= 0 && newData.val() <= 500)"
           },
           "pending": {
-            ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val()) || data.exists()",
+            ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val() && now - root.child('bland/world/lock/at').val() < 120000) || data.exists()",
             "coins": {
-              ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val()) || (data.exists() && newData.val() === data.val())"
+              ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val() && now - root.child('bland/world/lock/at').val() < 120000) || (data.exists() && newData.val() === data.val())"
             },
             "items": {
               "$i": {
-                ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val()) || (data.exists() && newData.val() === data.val())"
+                ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val() && now - root.child('bland/world/lock/at').val() < 120000) || (data.exists() && newData.val() === data.val())"
               }
             }
           },
           "health": {
             ".write": "auth != null",
-            ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (auth.uid === $uid && newData.isNumber() && newData.val() >= 0 && newData.val() <= 500) || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val()) || (newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) && newData.val() <= 500)"
+            ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (auth.uid === $uid && newData.isNumber() && newData.val() >= 0 && newData.val() <= 500) || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val() && now - root.child('bland/world/lock/at').val() < 120000) || (newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) && newData.val() <= 500)"
           },
           "brews": {
             "$brew": {
               ".write": "auth != null",
-              ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (auth.uid === $uid && newData.isNumber() && newData.val() >= 0 && newData.val() <= 99) || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val()) || (newData.isNumber() && newData.val() === (data.exists() ? data.val() + 1 : 1) && newData.val() <= 99)"
+              ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (auth.uid === $uid && newData.isNumber() && newData.val() >= 0 && newData.val() <= 99) || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val() && now - root.child('bland/world/lock/at').val() < 120000) || (newData.isNumber() && newData.val() === (data.exists() ? data.val() + 1 : 1) && newData.val() <= 99)"
             }
           },
           "inbox": {
@@ -124,11 +126,11 @@
           },
           "beat": {
             "$k": {
-              ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val()) || (data.exists() && newData.val() === data.val()) || (!data.exists() && $k === '_v' && newData.val() === 1)"
+              ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val() && now - root.child('bland/world/lock/at').val() < 120000) || (data.exists() && newData.val() === data.val()) || (!data.exists() && $k === '_v' && newData.val() === 1)"
             }
           },
           "chapter": {
-            ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val()) || (newData.isNumber() && ((data.exists() && newData.val() === data.val()) || (!data.exists() && newData.val() === 1)))"
+            ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (root.child('bland/world/lock/by').val() === auth.uid && root.child('bland/world/lock/day').val() > root.child('bland/world/day').val() && now - root.child('bland/world/lock/at').val() < 120000) || (newData.isNumber() && ((data.exists() && newData.val() === data.val()) || (!data.exists() && newData.val() === 1)))"
           }
         }
       },

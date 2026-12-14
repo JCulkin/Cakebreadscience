@@ -275,7 +275,7 @@ async function saveCardToFirestore(cardKey, cardProg) {
   if (!ref && !(currentUser && window.CBSNet && CBSNet.fsSetMerge)) return;
   const body = { progress: { [cardKey]: cardProg }, settings };
   try {
-    if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, body, { ms: 8000, mergeMaps: ['progress'] });
+    if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, body, { ms: 8000, mergeMaps: ['progress', 'settings'] });
     else await withTimeout(ref.set(body, { merge: true }), 8000);
     if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
   } catch (e) {
@@ -1318,7 +1318,7 @@ window.undoLast = async function () {
       try {
         if (u.oldProgress) {
           const body = { progress: { [u.cardKey]: u.oldProgress }, settings };
-          if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, body, { ms: 8000, mergeMaps: ['progress'] });
+          if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, body, { ms: 8000, mergeMaps: ['progress', 'settings'] });
           else await withTimeout(ref.set(body, { merge: true }), 8000);
         } else {
           let deleted = false;
@@ -1337,7 +1337,7 @@ window.undoLast = async function () {
             }
           }
           if (!deleted && window.CBSNet && CBSNet.fsSetMerge) {
-            await CBSNet.fsSetMerge('users', currentUser.uid, { progress: userProgress, settings }, { ms: 8000 });
+            await CBSNet.fsSetMerge('users', currentUser.uid, { progress: userProgress, settings }, { ms: 8000, mergeMaps: ['settings'] });
           }
         }
         if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
@@ -1417,8 +1417,8 @@ window.resetProgress = async function () {
   if (ref || (currentUser && window.CBSNet && CBSNet.fsSetMerge)) {
     const persistReset = async () => {
       try {
-        if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, { progress: {}, settings }, { ms: 8000 });
-        else await withTimeout(ref.update({ progress: {}, settings }), 8000);
+        if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, { progress: {}, settings }, { ms: 8000, mergeMaps: ['settings'] });
+        else await withTimeout(ref.set({ progress: {}, settings }, { merge: true }), 8000);
         if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
       } catch (e) {
         console.warn('[flashcards] progress reset failed', e);

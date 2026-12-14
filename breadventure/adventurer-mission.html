@@ -259,8 +259,9 @@ async function loadHw() {
   HW.a = await CBSSchool.loadOne(firebase.database(), HW.id);
   if (HW.a && CBSSchool.isSpaced(HW.a) && QE.user && (window.CBSNet || firebase.firestore)) {
     try {
-      const doc = window.CBSNet ? ((await CBSNet.fsGet('users', QE.user.uid, 6000)) || {})
-        : ((await firebase.firestore().collection('users').doc(QE.user.uid).get()).data() || {});
+      const snap = window.CBSNet ? await CBSNet.fsGet('users', QE.user.uid, 6000)
+        : await firebase.firestore().collection('users').doc(QE.user.uid).get();
+      const doc = (snap && snap.exists && typeof snap.data === 'function' ? snap.data() : null) || {};
       HW.spaced = CBSSchool.spacedOf(doc, HW.a);
     } catch (e) {}
   }
