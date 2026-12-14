@@ -378,6 +378,9 @@ function show() {
   MS.opts = opts; MS.picked = -1;
   $('repBtn').disabled = REPORTED.has(q.id); $('repBtn').innerHTML = REPORTED.has(q.id) ? `${ui('flag', 13)} Reported, thank you` : `${ui('flag', 13)} Report this question`;
   $('repBox').classList.add('hidden'); $('repBox').innerHTML = '';
+  const fightEl = $('fight');
+  const topY = fightEl ? Math.max(0, fightEl.getBoundingClientRect().top + window.scrollY - 8) : 0;
+  if (window.scrollY > topY + 12) window.scrollTo({ top: topY, behavior: 'smooth' });
 }
 $('opts').addEventListener('click', e => {
   const b = e.target.closest('.opt'); if (!b || b.disabled) return;

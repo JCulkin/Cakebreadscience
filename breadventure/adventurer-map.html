@@ -52,13 +52,18 @@
 .hud .moves span.used{background:#eee;color:#aaa}
 .hud .tools{display:flex;gap:5px;flex-wrap:wrap}
 .hud .tools .btn{padding:4px 9px;font-size:13.5px}
-.questbar{position:absolute;left:10px;top:10px;z-index:4;display:flex;gap:8px;align-items:center;background:#fffaf0;border:2px solid #111;box-shadow:3px 3px 0 #0004;padding:5px 12px 5px 6px;pointer-events:none}
+.questbar{position:absolute;left:10px;top:10px;z-index:4;display:flex;gap:8px;align-items:flex-start;background:#fffaf0;border:2px solid #111;box-shadow:3px 3px 0 #0004;padding:5px 28px 5px 6px;pointer-events:auto;cursor:grab;user-select:none;touch-action:none;max-width:min(340px,calc(100% - 20px))}
+.questbar.dragging{cursor:grabbing;box-shadow:5px 5px 0 #0006;opacity:.95}
+.questbar.min{padding:4px 10px 4px 8px;cursor:pointer;align-items:center;gap:6px;background:#fef9c3}
+.questbar.min:hover{background:#fde047}
+.questbar .qb-min{position:absolute;top:2px;right:2px;width:24px;height:24px;border:0;background:transparent;color:#444;font:900 16px/1 Arial,sans-serif;cursor:pointer;display:grid;place-items:center;border-radius:4px}
+.questbar .qb-min:hover{background:#fde047;color:#111}
 .hud .mana.lk{opacity:.55;font-size:13px}
-.questbar img{width:38px;image-rendering:pixelated}.questbar small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#7c3aed;font-weight:700}
+.questbar img{width:38px;image-rendering:pixelated;pointer-events:none}.questbar small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#7c3aed;font-weight:700}
 .questbar .ev{display:block;margin-top:3px;padding-top:3px;border-top:1px dashed #bbb;font-size:12px;font-weight:600;max-width:270px;line-height:1.25}.questbar .ev u{text-decoration:none;font-weight:900;color:#b45309}
 .questbar .rally{display:block;margin-top:4px;padding:3px 7px;background:#fef9c3;border:1.5px solid #111;font-size:12px;font-weight:700;color:#111;cursor:pointer;pointer-events:auto;text-align:left;max-width:270px;line-height:1.25}.questbar .rally:hover{background:#fde047}
 .questbar b{display:block;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:900;font-size:19px;text-transform:uppercase;line-height:1}.questbar span{font-size:13px;font-weight:700}
-@media(max-width:760px){.questbar{position:sticky;left:0;top:0;box-shadow:none;border-width:0 0 2px;padding:3px 8px 4px 4px}.questbar img{width:30px}.questbar small{display:none}.questbar b{display:inline;font-size:15px;margin-right:4px}.questbar span{font-size:12px}.questbar .ev{max-width:none;font-size:11.5px;margin-top:2px;padding-top:2px}}
+@media(max-width:760px){.questbar{position:sticky;left:0!important;top:0!important;max-width:none;box-shadow:none;border-width:0 0 2px;padding:3px 30px 4px 4px;cursor:default;touch-action:auto}.questbar.min{padding:4px 10px}.questbar img{width:30px}.questbar small{display:none}.questbar b{display:inline;font-size:15px;margin-right:4px}.questbar span{font-size:12px}.questbar .ev{max-width:none;font-size:11.5px;margin-top:2px;padding-top:2px}}
 #map .pp{cursor:pointer}#map .pp:hover rect{stroke:#facc15;stroke-width:2}
 #map .shake{transform-box:fill-box;transform-origin:center;animation:bshake .5s 3}
 @keyframes bshake{20%{transform:translateX(-4px) rotate(-5deg)}40%{transform:translateX(4px) rotate(4deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
@@ -623,11 +628,25 @@ function renderHud() {
     <div class="hud-r">${conn === 'live' ? `<span class="conn ok" title="Synced with the shared world · boss fights happen at midnight">● Live · ${PEOPLE.length + 1} player${PEOPLE.length ? 's' : ''}</span>` : conn === 'connecting' ? `<span class="conn wait" title="Connecting to the shared world">◌ Connecting…</span>` : conn === 'other-tab' ? `<span class="conn off" title="Paused because the map is open in another window">● Open in another window</span>` : `<span class="conn off" title="Viewing map only — actions locked until reconnected">● Offline (view only)</span>`}
     <div class="tools"><button class="btn alt" id="meBtn" title="Find me on the map">${ui('pin', 15)}<span class="t"> Find me</span></button><button class="btn alt" id="journalBtn" title="Field Journal: replay chapters, view clues & boss empathy truths">📖<span class="t"> Journal</span></button><button class="btn alt" id="repBtn" title="Morning report">${ui('scroll', 15)}<span class="t"> Report</span>${shared && S.report && (S.seenRep || {})[BL.uid || 'anon'] !== (S.reportDay || 'first') ? '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#e11d48;margin-left:4px;vertical-align:1px" title="Unread report"></span>' : ''}</button>${IS_ADMIN() ? `<button class="btn alt" id="adminBtn" title="Admin test tools: free moves, wizard look, set your level">🧙<span class="t"> Admin</span></button><button class="btn alt" id="peekBtn" title="Admin: look at the other layer">${LAYER ? '⬆' : '⬇'}<span class="t"> ${LAYER ? 'Surface' : 'Underworld'}</span></button><button class="btn alt" id="fogBtn" title="Admin: see the whole map">${revealAll ? `${ui('fog', 15)}<span class="t"> Fog on</span>` : `${ui('eye', 15)}<span class="t"> Whole map</span>`}</button>` : ''}</div></div>`;
   const hasConduit = () => (S.visited || []).includes('13,23') || !!(S.sightsSeen && S.sightsSeen['13,23']);
-  $('questbar').innerHTML = S.chapter < 2 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 1 · your quest</small><b>Free the Professor</b><span>${[0, 1, 2].map(i => `<span style="opacity:${i < ADV.keys() ? 1 : .22}">${ui('key', 15)}</span>`).join('')} ${ADV.keys()}/3 key pieces</span></div>`
-    : S.chapter < 3 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 2 · your quest</small><b>The monsters wake</b><span>${BL.CH2.map(k => `<span style="opacity:${S.boss[k] === 0 ? .4 : 1};${S.boss[k] === 0 ? 'text-decoration:line-through' : ''}">${esc(PLACES[k].name.replace(/^The /, ''))}</span>`).join(' · ')} · ${BL.CH2.filter(k => S.boss[k] === 0).length}/3 calmed · ${hasConduit() ? '<b style="color:#15803d">🥽 Brass Conduit &amp; Goggle found ✓</b>' : '<span>🔎 Lead: Underworld Vent Pipe</span>'}</span></div>`
-    : `<img src="${icon('prof')}" alt=""><div><small>Chapter 3 · your quest</small><b>Across the Broken Bridge</b><span>${hasConduit() ? '<b style="color:#15803d">✓ Brass Conduit &amp; Goggle recovered!</b> Professor Cake\'s blueprints are ready for Lab City &amp; the mainland.' : '<b>🧭 Final Cakeland lead:</b> descend the Abandoned Mine to the First-Lab Vent Pipe (13,23) for Cake\'s missing goggle &amp; brass conduit!'}</span></div>`;
-  if (ADV.can('events')) { const ev = BL.eventOf(shared && BL.world ? BL.world.day : QE.TODAY), d = $('questbar').querySelector('div'); if (d) d.insertAdjacentHTML('beforeend', `<span class="ev" title="${ev.text}">${ui(ev.px, 14)} <u>${ev.name}</u>: ${ev.text}</span>`); }
-  if (shared && BL.world && BL.states) {
+  const qb = $('questbar');
+  let qbMin = false; try { qbMin = localStorage.getItem('cbs.questbar.min') === '1'; } catch (e) {}
+  qb.classList.toggle('min', qbMin);
+  if (qbMin) {
+    const progTxt = S.chapter < 2 ? `${ADV.keys()}/3` : S.chapter < 3 ? `${BL.CH2.filter(k => S.boss[k] === 0).length}/3` : (hasConduit() ? '✓' : '!');
+    qb.title = 'Click to show your Chapter quest box';
+    qb.innerHTML = `<b style="font-size:15px;display:inline">📖 Ch. ${S.chapter}</b><span style="font-size:12px">(${progTxt}) ▾</span>`;
+    qb.onclick = () => { try { localStorage.setItem('cbs.questbar.min', '0'); } catch (e) {} renderHud(); };
+  } else {
+    qb.onclick = null;
+    qb.title = 'Drag to move out of the way · click × to minimise';
+    qb.innerHTML = `<button type="button" class="qb-min" id="qbMinBtn" aria-label="Minimise quest box" title="Minimise quest box">×</button>` + (S.chapter < 2 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 1 · your quest</small><b>Free the Professor</b><span>${[0, 1, 2].map(i => `<span style="opacity:${i < ADV.keys() ? 1 : .22}">${ui('key', 15)}</span>`).join('')} ${ADV.keys()}/3 key pieces</span></div>`
+      : S.chapter < 3 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 2 · your quest</small><b>The monsters wake</b><span>${BL.CH2.map(k => `<span style="opacity:${S.boss[k] === 0 ? .4 : 1};${S.boss[k] === 0 ? 'text-decoration:line-through' : ''}">${esc(PLACES[k].name.replace(/^The /, ''))}</span>`).join(' · ')} · ${BL.CH2.filter(k => S.boss[k] === 0).length}/3 calmed · ${hasConduit() ? '<b style="color:#15803d">🥽 Brass Conduit &amp; Goggle found ✓</b>' : '<span>🔎 Lead: Underworld Vent Pipe</span>'}</span></div>`
+      : `<img src="${icon('prof')}" alt=""><div><small>Chapter 3 · your quest</small><b>Across the Broken Bridge</b><span>${hasConduit() ? '<b style="color:#15803d">✓ Brass Conduit &amp; Goggle recovered!</b> Professor Cake\'s blueprints are ready for Lab City &amp; the mainland.' : '<b>🧭 Final Cakeland lead:</b> descend the Abandoned Mine to the First-Lab Vent Pipe (13,23) for Cake\'s missing goggle &amp; brass conduit!'}</span></div>`);
+    const mb = $('qbMinBtn');
+    if (mb) mb.onclick = e => { e.stopPropagation(); qb.style.left = ''; qb.style.top = ''; try { localStorage.setItem('cbs.questbar.min', '1'); } catch (ex) {} renderHud(); };
+  }
+  if (!qbMin && ADV.can('events')) { const ev = BL.eventOf(shared && BL.world ? BL.world.day : QE.TODAY), d = qb.querySelector('div'); if (d) d.insertAdjacentHTML('beforeend', `<span class="ev" title="${ev.text}">${ui(ev.px, 14)} <u>${ev.name}</u>: ${ev.text}</span>`); }
+  if (!qbMin && shared && BL.world && BL.states) {
     const camps = {};
     Object.entries(BL.states).forEach(([u, st]) => {
       if (u === BL.uid || !st || !st.camp || st.camp.day !== BL.world.day || st.at !== st.camp.k || ((BL.pubs || {})[u] || {}).admin) return;
@@ -636,7 +655,7 @@ function renderHud() {
       (camps[st.camp.k] = camps[st.camp.k] || []).push(((BL.pubs || {})[u] || {}).name || 'Someone');
     });
     const top = Object.entries(camps).sort((a, b) => b[1].length - a[1].length)[0];
-    const d = $('questbar').querySelector('div');
+    const d = qb.querySelector('div');
     if (top && d) {
       const [bk, names] = top, shown = names.length <= 2 ? names.map(esc).join(' & ') : `${esc(names[0])} + ${names.length - 1} more`;
       const otherL = layerOf(bk) !== LAYER;
@@ -649,6 +668,33 @@ function renderHud() {
         } else { sel = bk; renderAll(); }
       };
     }
+  }
+  if (!qb._dragWired) {
+    qb._dragWired = true;
+    qb.addEventListener('pointerdown', e => {
+      if (qb.classList.contains('min') || window.innerWidth <= 760 || e.target.closest('button')) return;
+      const box = $('liveMapWrap'); if (!box) return;
+      const br = box.getBoundingClientRect(), qr = qb.getBoundingClientRect();
+      const ox = e.clientX - qr.left, oy = e.clientY - qr.top;
+      qb.classList.add('dragging');
+      try { qb.setPointerCapture(e.pointerId); } catch (ex) {}
+      const onMove = ev => {
+        const nx = Math.max(6, Math.min(br.width - qb.offsetWidth - 6, ev.clientX - br.left - ox));
+        const ny = Math.max(6, Math.min(br.height - qb.offsetHeight - 6, ev.clientY - br.top - oy));
+        qb.style.left = Math.round(nx) + 'px';
+        qb.style.top = Math.round(ny) + 'px';
+      };
+      const onUp = ev => {
+        qb.classList.remove('dragging');
+        qb.removeEventListener('pointermove', onMove);
+        qb.removeEventListener('pointerup', onUp);
+        qb.removeEventListener('pointercancel', onUp);
+        try { qb.releasePointerCapture(ev.pointerId); } catch (ex) {}
+      };
+      qb.addEventListener('pointermove', onMove);
+      qb.addEventListener('pointerup', onUp);
+      qb.addEventListener('pointercancel', onUp);
+    });
   }
   $('whoBtn').onclick = () => { sel = null; renderMap(); renderPerson('me'); };
   if ($('journalBtn')) $('journalBtn').onclick = () => showJournal();
