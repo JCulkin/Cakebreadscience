@@ -253,7 +253,7 @@ function deck(){
   }
   (function watchAdmin(){
     const sp0 = new URLSearchParams(location.search);
-    const localPreview = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') && sp0.get('admin') === '1';
+    const localPreview = !/^(www\.)?cakebreadscience\.com$/i.test(location.hostname) && sp0.get('admin') === '1';
     if(localPreview){ body.classList.add('is-admin'); return; }
     const bind = () => {
       if(window.CBSAuth && typeof CBSAuth.onStatus === 'function'){
@@ -322,7 +322,7 @@ function deck(){
     else if(v2 && (e.key==='g'||e.key==='G')){ e.preventDefault(); overview(); }
     else if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); next(); }
     else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); prev(); }
-    else if(e.key==='Escape'){ if(noteBox.classList.contains('on')){ noteBox.classList.remove('on'); noteBtn.classList.remove('on'); } else exit(); }
+    else if(e.key==='Escape'){ if(noteBox.classList.contains('on')){ noteBox.classList.remove('on'); noteBtn.classList.remove('on'); noteCue.classList.remove('on'); } else exit(); }
     else if(e.key==='n'||e.key==='N') toggleNote();
     else if(e.key==='f'||e.key==='F') full();
     else if(e.key==='b'||e.key==='B'||e.key==='.') blk.classList.toggle('on');

@@ -91,8 +91,17 @@ def find(m, topic):
 
 def write_root(topic, t):
     vers = sorted(t.get('versions', []))
-    target = f'v{vers[-1]}/' if vers else 'draft/'
-    html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+    if vers and t.get('split') and t.get('studentStatus') == 'draft':
+        live_target = f'v{vers[-1]}/deck.html'
+        stg_target = f'v{vers[-1]}/'
+        html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<title>{t["code"]} {t["title"]} · Cakebread Science</title><meta http-equiv="refresh" content="0; url={live_target}">
+<script>location.replace((/^(www\\.)?cakebreadscience\\.com$/i.test(location.hostname)?'{live_target}':'{stg_target}')+location.search+location.hash)</script></head>
+<body><p><a href="{live_target}">{t["code"]} {t["title"]}</a></p></body></html>
+'''
+    else:
+        target = f'v{vers[-1]}/' if vers else 'draft/'
+        html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
 <title>{t["code"]} {t["title"]} · Cakebread Science</title><meta http-equiv="refresh" content="0; url={target}">
 <script>location.replace('{target}'+location.search+location.hash)</script></head>
 <body><p><a href="{target}">{t["code"]} {t["title"]}</a></p></body></html>

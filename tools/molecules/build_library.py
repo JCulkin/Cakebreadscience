@@ -251,7 +251,7 @@ def render_svg(atoms, bonds, title: str, uid: str, w: int = 480, h: int = 300, p
     for a1, a2, order in bonds:
         x1, y1, z1 = p2[a1]
         x2, y2, z2 = p2[a2]
-        zm = (z1 + z2) / 2.0 - 0.05
+        zm = min(z1, z2) - 0.05
         dx, dy = x2 - x1, y2 - y1
         L = math.hypot(dx, dy) or 1.0
         nx, ny = -dy / L, dx / L
@@ -378,7 +378,7 @@ def render_polymer_context(atoms, bonds, c4_idx: int, c1_idx: int, o5_idx: int, 
         for a1, a2, order in bonds:
             x1, y1, z1, _ = pts2[a1]
             x2, y2, z2, _ = pts2[a2]
-            zm = (z1 + z2) / 2.0 - 0.05
+            zm = min(z1, z2) - 0.05
             dx, dy = x2 - x1, y2 - y1
             L = math.hypot(dx, dy) or 1.0
             nx, ny = -dy / L, dx / L
@@ -610,13 +610,13 @@ def strip_pdbe_axes_and_crop(img: Image.Image, target_w: int = 720, target_h: in
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="Rebuild existing files")
-    ap.add_argument("--only", choices=["all", "bio", "chem", "pdb", "poly"], default="all")
+    ap.add_argument("--only", choices=["all", "bio", "chem", "pdb", "poly", "svg"], default="all")
     args = ap.parse_args()
 
     OUT_SVG.mkdir(parents=True, exist_ok=True)
     OUT_PDB.mkdir(parents=True, exist_ok=True)
 
-    if args.only in ("all", "bio", "chem"):
+    if args.only in ("all", "bio", "chem", "svg"):
         for slug, cid, title, grp in SMALL_MOLS:
             if args.only in ("bio", "chem") and grp != args.only:
                 continue
@@ -635,7 +635,7 @@ def main() -> int:
             dest.write_text(svg, encoding="utf-8")
             print(f"SVG  {slug:22s} cid={cid:<9d} atoms={len(atoms):2d} ({len(svg)} B)")
 
-    if args.only in ("all", "bio", "poly"):
+    if args.only in ("all", "bio", "poly", "svg"):
         # Contextual carbohydrate polymer SVGs: 1 bold monomer emerging from faded massive structure
         poly_specs = [
             ("starch_context",    5793,  6, 10, 0, "starch",    "Starch (amylose): bold glucose unit in a coiled helical chain"),
