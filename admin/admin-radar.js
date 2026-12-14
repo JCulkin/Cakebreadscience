@@ -48,7 +48,7 @@ function drawTeachRadar() {
 
   const grpLabel = R.grp === 'all' ? 'All years' : R.grp === 'ks3' ? 'KS3 (Y8–9)' : R.grp === 'ks4' ? 'KS4 (Y10–11)' : 'Year ' + R.grp;
   const hwYear = ['8', '9', '10', '11'].includes(R.grp) ? +R.grp : (R.grp === 'ks3' || R.grp === 'ks4') ? R.grp : 10;
-  const isLiveHost = /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
+  const isLiveHost = typeof ON_LIVE !== 'undefined' ? ON_LIVE : (window.CBSNet && CBSNet.IS_LIVE);
   const rowHtml = b => {
     const pt = S.POINT[b.k] || { id: b.k.slice(1), text: '', sub: '' };
     const sub = pt.sub && S.SUBS[pt.sub];

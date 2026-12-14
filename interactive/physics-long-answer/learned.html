@@ -93,17 +93,36 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
 <script src="/js/account.js" data-bar data-back="/interactive/physics-long-answer/" data-back-label="Physics 6-markers" data-section="Learning bank"></script>
+<script src="/js/course.js"></script>
 <script src="questions-data.js"></script>
 <script src="tracker.js"></script>
 <script>
 const Store = window.LongAnswerStore;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const totalQuestions = TOPICS.reduce((a, t) => a + t.questions.length, 0);
+function specPts(specStr) {
+  const pts = [];
+  String(specStr || "").replace(/(\d+)\.(\d+)(?:\s*[–-]\s*(?:\d+\.)?(\d+))?/g, (_, maj, a, b) => {
+    const lo = +a, hi = b ? +b : lo;
+    for (let n = lo; n <= hi; n++) pts.push(`P${maj}.${n}`);
+  });
+  return pts;
+}
+const SA_MODE = !!(window.CBSCourse && CBSCourse.sa && CBSCourse.SA);
+const SA_TOPICS = SA_MODE
+  ? TOPICS.map(t => ({ ...t, questions: t.questions.filter(q => { const pts = specPts(q.spec); return !pts.length || pts.some(p => CBSCourse.SA.has(p)); }) })).filter(t => t.questions.length)
+  : TOPICS;
+if (SA_MODE) {
+  const sub = document.querySelector(".sub");
+  if (sub) sub.textContent = "Physics long answers · Edexcel International GCSE Science (Single Award)";
+}
 
 let viewing = null;   // null = my own answers; otherwise { uid, name }
 let viewData = null;
 
 function render() {
+  const activeTopics = viewing ? TOPICS : SA_TOPICS;
+  const totalQuestions = activeTopics.reduce((a, t) => a + t.questions.length, 0);
+  const allowedIds = new Set(activeTopics.flatMap(t => t.questions.map(q => q.id)));
   const data = viewing ? (viewData || {}) : Store.all;
   const u = Store.user;
   document.getElementById("who").textContent = viewing
@@ -113,6 +132,7 @@ function render() {
   // Stats
   let attempted = 0, firstMarks = 0, possible = 0, learnedPoints = 0, addCount = 0;
   for (const id in data) {
+    if (!allowedIds.has(id)) continue;
     const e = data[id];
     if (!e.revealedAt) continue;
     attempted++;
@@ -130,7 +150,7 @@ function render() {
 
   // Bank, by topic in spec order
   let html = "";
-  TOPICS.forEach(t => {
+  activeTopics.forEach(t => {
     const cards = t.questions.map(q => {
       const e = data[q.id];
       if (!e) return "";

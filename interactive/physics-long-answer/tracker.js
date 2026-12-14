@@ -81,22 +81,18 @@ window.LongAnswerStore = (() => {
   };
 
   // ---------- remote ----------
+  let authSeq = 0;
+  let loadFailed = false;
   const flush = async () => {
     timer = null;
-    if (!firebaseReady || !user || (!db && !(window.CBSNet && CBSNet.fsSetMerge)) || pending.size === 0) return;
+    if (!firebaseReady || !user || loadFailed || (!db && !(window.CBSNet && CBSNet.fsSetMerge)) || pending.size === 0) return;
+    const saveUid = user.uid;
     const ids = [...pending];
     pending = new Set();
     const subjectMap = {};
     ids.forEach(id => { subjectMap[id] = data[id]; });
     setStatus("saving");
-    const restBody = {
-      email: user.email || null,
-      displayName: user.displayName || null,
-      lastAccess: new Date().toISOString(),
-      longAnswers: { [SUBJECT]: data },
-      longAnswersSummary: { [SUBJECT]: summary() }
-    };
-    const sdkBody = {
+    const body = {
       email: user.email || null,
       displayName: user.displayName || null,
       lastAccess: new Date().toISOString(),
@@ -105,14 +101,16 @@ window.LongAnswerStore = (() => {
     };
     try {
       if (window.CBSNet && CBSNet.fsSetMerge) {
-        await CBSNet.fsSetMerge("users", user.uid, restBody, { ms: 10000, mergeMaps: ["longAnswers", "longAnswersSummary"] });
+        await CBSNet.fsSetMerge("users", saveUid, body, { ms: 10000, mergeMaps: [`longAnswers.${SUBJECT}`, "longAnswersSummary"] });
       } else {
-        await db.collection("users").doc(user.uid).set(sdkBody, { merge: true });
+        await db.collection("users").doc(saveUid).set(body, { merge: true });
       }
+      if (!user || user.uid !== saveUid) return;
       if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure("Physics 6-markers");
       setStatus(pending.size ? "saving" : "saved");
     } catch (err) {
       console.error("Long answer save failed", err);
+      if (!user || user.uid !== saveUid) return;
       ids.forEach(id => pending.add(id));   // try again on the next change
       setStatus("error");
       if (window.CBSNet && CBSNet.reportSaveFailure) {
@@ -122,7 +120,7 @@ window.LongAnswerStore = (() => {
   };
   const queue = id => {
     pending.add(id);
-    if (!user) return;
+    if (!user || loadFailed) return;
     if (timer) clearTimeout(timer);
     timer = setTimeout(flush, 800);
   };
@@ -136,6 +134,10 @@ window.LongAnswerStore = (() => {
   };
 
   const onUser = async u => {
+    const seq = ++authSeq;
+    if (timer) { clearTimeout(timer); timer = null; }
+    pending.clear();
+    loadFailed = false;
     user = u;
     if (!u) {
       data = readLocal(null);
@@ -145,6 +147,7 @@ window.LongAnswerStore = (() => {
     setStatus("loading");
     try {
       const remote = await loadRemote(u.uid);
+      if (seq !== authSeq || user !== u) return;
       const merged = { ...remote };
       const sources = [readLocal(u.uid), readLocal(null)];
       const toPush = [];
@@ -162,9 +165,14 @@ window.LongAnswerStore = (() => {
       if (toPush.length) { toPush.forEach(id => pending.add(id)); await flush(); }
       else setStatus("saved");
     } catch (err) {
+      if (seq !== authSeq || user !== u) return;
       console.error("Long answer load failed", err);
+      loadFailed = true;
       data = { ...readLocal(u.uid), ...readLocal(null) };
       setStatus("error");
+      if (window.CBSNet && CBSNet.reportSaveFailure) {
+        CBSNet.reportSaveFailure({ area: "Physics 6-markers", detail: "Could not load saved answers (" + ((err && err.message) || err) + ")", retry: () => onUser(u) });
+      }
     }
   };
 
@@ -211,11 +219,11 @@ window.LongAnswerStore = (() => {
     // For the learning bank: another student's answers (admins only, subject to Firestore rules).
     async loadFor(uid) { return loadRemote(uid); },
     async listStudents() {
-      const snap = await db.collection("users").get();
+      const snap = (window.CBSNet && CBSNet.fsList) ? await CBSNet.fsList("users", 12000) : await db.collection("users").get();
       const out = [];
       snap.forEach(d => {
         const v = d.data();
-        if (v.longAnswers && v.longAnswers[SUBJECT]) {
+        if (v && v.longAnswers && v.longAnswers[SUBJECT]) {
           out.push({ uid: d.id, name: v.displayName || v.email || d.id, email: v.email || "" });
         }
       });

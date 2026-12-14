@@ -55,9 +55,19 @@
     s += `<text x="${L + W / 2}" y="${T + H + 30}" font-size="12.5" font-weight="bold" text-anchor="middle">${X.label || ""}</text>`;
     s += `<text transform="translate(${L - 36} ${T + H / 2}) rotate(-90)" font-size="12.5" font-weight="bold" text-anchor="middle">${Y.label || ""}</text>`;
     (g.lines || []).forEach(ln => {
-      const d = ln.curve
-        ? "M" + ln.pts.map(p => f(px(p[0])) + " " + f(py(p[1]))).join(" L")
-        : "M" + ln.pts.map(p => f(px(p[0])) + " " + f(py(p[1]))).join(" L");
+      const pts = (ln.pts || []).map(p => [px(p[0]), py(p[1])]);
+      let d = "";
+      if (ln.curve && pts.length > 2) {
+        d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+          const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+          const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+          d += ` C${f(c1x)} ${f(c1y)} ${f(c2x)} ${f(c2y)} ${f(p2[0])} ${f(p2[1])}`;
+        }
+      } else {
+        d = "M" + pts.map(p => f(p[0]) + " " + f(p[1])).join(" L");
+      }
       s += `<path d="${d}" fill="none" stroke="${ln.c || "#111"}" stroke-width="${(ln.w || 1.6) * 2}" stroke-linejoin="round" stroke-linecap="round"${ln.dash ? ' stroke-dasharray="8 6"' : ""}/>`;
     });
     (g.dots || []).forEach(p => {

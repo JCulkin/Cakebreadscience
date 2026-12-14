@@ -34,7 +34,7 @@ function nameOf(u){let c='';try{const owner=JSON.parse(localStorage.getItem('cbs
   if(c&&c.length>=2&&c.length<=16&&/^[\p{L}][\p{L}' \-]*$/u.test(c))return c;
   const n=(u&&u.displayName||'Student').trim().split(/\s+/);return n[0]+(n.length>1?' '+n[n.length-1][0]+'.':'');}
 function signIn(){if(!auth)return Promise.reject(new Error('offline'));return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}
-function signOut(){return auth?auth.signOut():Promise.resolve();}
+function signOut(){if(window.CBSNet&&CBSNet.clearSession)CBSNet.clearSession();return auth?auth.signOut():Promise.resolve();}
 // save a score: keeps the student's best only
 function submit(board,score,extra){if((!db&&!window.CBSNet)||!user)return Promise.reject(new Error('not signed in'));const u=user;
   const upd=cur=>{if(cur&&cur.score>=score){cur.name=nameOf(u);return cur;}return Object.assign({name:nameOf(u),score,t:Date.now()},extra?{extra}:{});};
@@ -80,7 +80,7 @@ function listHtml(list,meUid){if(!list.length)return '<div class="empty">No scor
 /* panel(el, board, {score, title}) — draws the board; with a score it saves it (signed in) or asks the student to sign in */
 function panel(el,board,o={}){if(!el)return;css();const tok=String(Math.random());el.dataset.lbtok=tok;const title=o.title||('Leaderboard · '+boardLabel(board));
   const draw=async()=>{if(el.dataset.lbtok!==tok)return;
-    if(!db){el.innerHTML=`<div class="lbx"><h3>${esc(title)}</h3><div class="empty">The leaderboard needs an internet connection.</div></div>`;return;}
+    if(!db&&!window.CBSNet){el.innerHTML=`<div class="lbx"><h3>${esc(title)}</h3><div class="empty">The leaderboard needs an internet connection.</div></div>`;return;}
     el.innerHTML=`<div class="lbx"><h3>${esc(title)}</h3><div class="empty">Loading…</div></div>`;
     let note='';
     if(o.score>0){if(user){try{const r=await submit(board,o.score,o.extra);note=`<div class="lbsaved">${r.improved?'🏆 Saved! You’re on the leaderboard as <b>'+esc(nameOf(user))+'</b>':'Your best is still <b>'+r.best+'</b>. This score wasn’t higher, so the board is unchanged.'}</div>`;}
@@ -99,5 +99,5 @@ function panel(el,board,o={}){if(!el)return;css();const tok=String(Math.random()
   // redraw when the sign-in state changes (after signing in, the pending score is saved first, then the board redraws)
   const sub=()=>{if(el.dataset.lbtok!==tok||!document.body.contains(el)){const i=subs.indexOf(sub);if(i>=0)subs.splice(i,1);return;}draw();};
   subs.push(sub);if(ready)draw();}
-window.LB={GAMES,boardLabel,panel,top,submit,signIn,signOut,nameOf,onUser:f=>{subs.push(f);if(ready)f(user);},get user(){return user;},online:()=>!!db};
+window.LB={GAMES,boardLabel,panel,top,submit,signIn,signOut,nameOf,onUser:f=>{subs.push(f);if(ready)f(user);},get user(){return user;},online:()=>!!(db||window.CBSNet)};
 })();

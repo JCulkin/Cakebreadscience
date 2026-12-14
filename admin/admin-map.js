@@ -56,12 +56,13 @@ function drawBoards() {
   rows.forEach(r => { r.l7 = QE.boardLast7(r); });
   const leg = [['B', 'Biology', 'Syringe of Plot Armour'], ['C', 'Chemistry', "The Philosopher's Pebble"], ['P', 'Physics', 'Definitely-Not-Uranium Dodgeball']].map(([k, s, item]) => {
     const best = rows.filter(r => !r.hide && r.l7[k]).sort((a, b) => b.l7[k] - a.l7[k])[0]; return `<tr><td>${s}</td><td class="small muted">${item}</td><td>${best ? `<b>${esc(best.name)}</b> (${best.l7[k]} right)` : '<span class="muted">nobody yet</span>'}</td></tr>`; }).join('');
+  const prevBoard = $('gb') && $('gb').value;
   const boards = Object.keys(D.games).sort();
   $('p-boards').innerHTML = `${D.rtOk ? '' : '<div class="card" style="border-color:var(--bad)">Couldn\'t read the Realtime Database.</div>'}
     <div class="card"><h2>Main Character items · last 7 days</h2><table>${leg}</table></div>
     <div class="card"><h2>Breadventure Land board</h2><div class="wrapx"><table><thead><tr><th>Name on the board</th><th class="n">XP</th><th class="n">Points secured</th><th class="n">Last 7 days B / C / P</th><th>Last saved</th><th></th></tr></thead><tbody>
       ${rows.map(r => `<tr><td><b>${esc(r.name)}</b>${r.hide ? ' <span class="tag">hidden</span>' : ''}</td><td class="n">${r.xp || 0}</td><td class="n">${r.pts || 0}</td><td class="n">${r.l7.t ? `${r.l7.B} / ${r.l7.C} / ${r.l7.P}` : '–'}</td><td class="small">${ago(r.t)}</td><td><button class="btn alt sm" data-del="specQuizBoard/${r.uid}">Delete</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">Empty.</td></tr>'}</tbody></table></div></div>
-    <div class="card"><h2>Game leaderboards</h2><div class="toolbar"><select id="gb">${boards.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('')}</select></div><div id="gbt"></div></div>
+    <div class="card"><h2>Game leaderboards</h2><div class="toolbar"><select id="gb">${boards.map(b => `<option value="${esc(b)}"${b === prevBoard ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select></div><div id="gbt"></div></div>
     <div class="msg" id="lbMsg"></div>`;
   const drawG = () => { const b = $('gb') && $('gb').value; if (!b) { $('gbt').innerHTML = '<p class="muted">No scores yet.</p>'; return; }
     const r = Object.entries(D.games[b] || {}).map(([uid, x]) => Object.assign({ uid }, x)).sort((a, c) => (c.score || 0) - (a.score || 0));

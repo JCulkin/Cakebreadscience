@@ -49,8 +49,14 @@
     if ((window.ADMIN_EMAILS || []).indexOf(u.email) >= 0) { setOk(u.uid); tell('ok'); log(u); return; }
     var check = window.CBSNet ? CBSNet.rtGet('gameAccess/' + u.uid + '/status', 8000) : rt.ref('gameAccess/' + u.uid + '/status').once('value').then(function (s) { return s.val(); });
     check.then(function (val) {
-      if (val === 'approved') { setOk(u.uid); tell('ok'); log(u); }
-      else { clearOk(); tell('deny'); }
+      if (val === 'approved') { setOk(u.uid); tell('ok'); log(u); return; }
+      if (!val && window.CBSNet && CBSNet.fsGet && CBSNet.hasExistingActivity) {
+        return CBSNet.fsGet('users', u.uid, 6000).then(function (doc) {
+          if (CBSNet.hasExistingActivity(doc)) { setOk(u.uid); tell('ok'); log(u); }
+          else { clearOk(); tell('deny'); }
+        });
+      }
+      clearOk(); tell('deny');
     }).catch(function (e) { console.warn('game access', e); clearOk(); tell('offline'); });
   });
 })();

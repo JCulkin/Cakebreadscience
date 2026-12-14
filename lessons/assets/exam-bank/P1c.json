@@ -290,9 +290,9 @@
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P1.17", "P1.18"],
-          "sa": true,
-          "course": "SA+DA",
+          "spec": ["P1.15", "P1.17", "P1.18"],
+          "sa": false,
+          "course": "DA",
           "ao": "AO2",
           "kind": "calc",
           "marks": 2,
@@ -307,8 +307,8 @@
           }
         }
       ],
-      "sa": true,
-      "course": "MIXED",
+      "sa": false,
+      "course": "DA",
       "marks": 5
     }
   ]

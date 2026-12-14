@@ -76,7 +76,7 @@ td:first-child{font-weight:600;background:#f6f4ee;width:26%}
 .opt:disabled{cursor:default}
 .fb{margin-top:12px;padding:10px 12px;background:var(--cream);border-left:6px solid var(--green)}
 .fb.bad{border-left-color:var(--red)}
-.hidden{display:none!important}
+.hidden,.hide-da .da-only{display:none!important}
 .score{font-family:'Barlow Condensed',sans-serif;font-size:56px;font-weight:900;line-height:1}
 </style>
 </head>
@@ -112,7 +112,7 @@ td:first-child{font-weight:600;background:#f6f4ee;width:26%}
       <div class="eq" id="tEq"></div>
       <h3 style="margin-top:16px">Watch one particle: displacement–time graph</h3>
       <div class="sim"><canvas id="cvTg" style="height:160px" aria-label="Displacement-time graph of the red particle"></canvas></div>
-      <p class="cap">This graph shows the red particle's position over time. The time for one full wave is the <b>period, T</b>. Frequency is how many waves pass each second: <b>f = 1 ÷ T</b>.</p>
+      <p class="cap">This graph shows the red particle's position over time. The time for one full wave is the <b>period, T</b>.<span class="da-only"> Frequency is how many waves pass each second: <b>f = 1 ÷ T</b>.</span></p>
     </div>
   </div>
 
@@ -162,12 +162,13 @@ td:first-child{font-weight:600;background:#f6f4ee;width:26%}
     <div class="def"><b>Amplitude</b>The maximum displacement of a point from its rest position. <span>Unit: m</span></div>
     <div class="def"><b>Wavelength, λ</b>The distance from one point on a wave to the same point on the next wave. <span>Unit: m</span></div>
     <div class="def"><b>Frequency, f</b>The number of waves passing a point each second. <span>Unit: hertz (Hz)</span></div>
-    <div class="def"><b>Period, T</b>The time taken for one complete wave to pass a point. <span>Unit: s · f = 1 ÷ T</span></div>
-    <div class="def"><b>Wavefront</b>A line joining points on a wave that are all at the same stage (for example, all the crests). <span>See Applet 3</span></div>
+    <div class="def"><b>Period, T</b>The time taken for one complete wave to pass a point. <span>Unit: s<span class="da-only"> · f = 1 ÷ T</span></span></div>
+    <div class="def"><b>Wavefront</b>A line joining points on a wave that are all at the same stage (for example, all the crests). <span class="da-only">See Applet 3</span></div>
     <div class="def"><b>Wave speed, v</b>How fast the energy moves. <span>v = f × λ · Unit: m/s</span></div>
   </div>
 
   <!-- DOPPLER -->
+  <div class="da-only">
   <h2><small>Applet 3</small>Wavefronts and the Doppler effect</h2>
   <p>Seen from above, each circle is a <b>wavefront</b> (one crest). Make the source move: in front of it the wavefronts bunch up (shorter wavelength, higher frequency); behind it they spread out (longer wavelength, lower frequency). This is the <b>Doppler effect</b>. It's why an ambulance siren sounds higher as it comes towards you and lower as it drives away.</p>
   <div class="card">
@@ -182,6 +183,7 @@ td:first-child{font-weight:600;background:#f6f4ee;width:26%}
       <div class="readout" id="dOut"></div>
     </div>
   </div>
+  </div>
 
   <!-- QUIZ -->
   <h2><small>Check yourself</small>Quick quiz</h2>
@@ -193,7 +195,14 @@ td:first-child{font-weight:600;background:#f6f4ee;width:26%}
 
 <div class="stripes"><i style="height:3px;background:#111"></i><i style="height:2px;background:#005e22"></i><i style="height:9px;background:#111"></i><i style="height:4px;background:#005e22"></i></div>
 
+<script src="/js/course.js"></script>
 <script>
+const SA_MODE=!!(window.CBSCourse&&CBSCourse.sa);
+if(SA_MODE){
+  document.body.classList.add('hide-da');
+  const sp=document.querySelector('.spec');
+  if(sp)sp.textContent='IGCSE Edexcel 3.3 – 3.5, 3.7, 3.9, 3.14, 3.23 (Single Award)';
+}
 const $=id=>document.getElementById(id);
 const TAU=Math.PI*2;
 const C={ink:'#111',green:'#005e22',green2:'#00a03a',red:'#d62828',blue:'#1d4ed8',muted:'#777',grid:'#e6e2d6',bg:'#fbfaf6'};
@@ -337,7 +346,7 @@ function drawLg(){
 }
 
 /* -------- Applet 3: Doppler -------- */
-const D={t:0,playing:true,fronts:[],sx:0,lastEmit:-1};
+const D={t:0,playing:!SA_MODE,fronts:[],sx:0,lastEmit:-1};
 const dsl=bindSlider('ds','dsV',v=>v===0?'stationary':Math.round(v*100)+'% of wave speed'),dfl=bindSlider('df','dfV',v=>fmt(v)+' Hz');
 $('dPlay').onclick=()=>{D.playing=!D.playing;toggle($('dPlay'),D.playing,'Pause','Play');};
 function resetD(){D.t=0;D.fronts=[];D.lastEmit=-1;D.started=false;}
@@ -374,7 +383,7 @@ function frame(now){
   if(T.playing)T.t+=dt*(T.slow?0.25:1);
   if(L.playing)L.t+=dt*(L.slow?0.25:1);
   if(D.playing)D.t+=dt;
-  if(vis.cvT)drawT();if(vis.cvL)drawL();if(vis.cvD)drawD();
+  if(vis.cvT)drawT();if(vis.cvL)drawL();if(!SA_MODE&&vis.cvD)drawD();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -398,13 +407,14 @@ const POOL=[
  {q:'Amplitude is…',o:['the distance from crest to trough','the maximum displacement from the rest position','the length of one wave','how fast the wave travels'],a:1,e:'Careful: crest to trough is TWICE the amplitude.'},
  {q:'Which of these cannot travel through a vacuum (empty space)?',o:['Light','X-rays','Sound','Microwaves'],a:2,e:'Sound needs particles to pass the vibration along. Electromagnetic waves can cross a vacuum.'},
  {q:'A wave has frequency 5 Hz and wavelength 2 m. What is its speed?',o:['2.5 m/s','7 m/s','10 m/s','0.4 m/s'],a:2,e:'v = f × λ = 5 × 2 = 10 m/s.'},
- {q:'A wave has a period of 0.25 s. What is its frequency?',o:['0.25 Hz','4 Hz','25 Hz','2.5 Hz'],a:1,e:'f = 1 ÷ T = 1 ÷ 0.25 = 4 Hz.'},
- {q:'An ambulance drives towards you. Compared with when it is still, the siren sounds…',o:['higher pitched (higher frequency)','lower pitched (lower frequency)','exactly the same','quieter only'],a:0,e:'Doppler effect: the wavefronts bunch up in front of a moving source, so the wavelength is shorter and the frequency higher.'},
+ {q:'A wave has a period of 0.25 s. What is its frequency?',o:['0.25 Hz','4 Hz','25 Hz','2.5 Hz'],a:1,da:true,e:'f = 1 ÷ T = 1 ÷ 0.25 = 4 Hz.'},
+ {q:'An ambulance drives towards you. Compared with when it is still, the siren sounds…',o:['higher pitched (higher frequency)','lower pitched (lower frequency)','exactly the same','quieter only'],a:0,da:true,e:'Doppler effect: the wavefronts bunch up in front of a moving source, so the wavelength is shorter and the frequency higher.'},
  {q:'Which statement about ALL waves is true?',o:['They can be reflected and refracted','They are all transverse','They all need a medium','They all travel at the speed of light'],a:0,e:'Spec 3.9: all waves can be reflected and refracted.'}
 ];
+const ACTIVE_POOL=SA_MODE?POOL.filter(it=>!it.da):POOL;
 const QN=10;let Q={};
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function startQuiz(){Q={list:shuffle(POOL).slice(0,QN),i:0,score:0};showQ();}
+function startQuiz(){Q={list:shuffle(ACTIVE_POOL).slice(0,QN),i:0,score:0};showQ();}
 function showQ(){
   const box=$('quiz');
   if(Q.i>=Q.list.length){const pct=Q.score/QN;

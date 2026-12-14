@@ -62,7 +62,7 @@ function drawTeachAll(msg) {
     });
   });
   el.innerHTML = (TCH.err ? `<div class="card"><h2>Teaching isn't switched on yet</h2><p class="muted">Couldn't read <code>school</code> (${esc(TCH.err)}). Publish the new Realtime Database rule first.</p></div>` : '')
-    + teachBar('all') + (msg ? `<div class="msg ok" style="margin-bottom:10px">${esc(msg)}</div>` : '')
+    + teachBar('all') + (msg ? `<div class="msg ${/^Could not/i.test(msg) ? 'err' : 'ok'}" style="margin-bottom:10px">${esc(msg)}</div>` : '')
     + `<div class="card"><h2>Taught in class · all years</h2><p class="small muted">Tick what each year has done in lessons; students see these as "Covered in class" on To do. The last column ticks or unticks a sub-topic for every year.</p>
       <div class="wrapx"><table class="tall"><thead><tr><th>Sub-topic</th>${YS.map(y => `<th class="c">Year ${y}<div class="small">${cnt(y)}/${all.length}</div></th>`).join('')}<th class="c">All</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   el.querySelectorAll('[data-mixed]').forEach(c => c.indeterminate = true);
@@ -239,7 +239,7 @@ function drawTeach(msg) {
   const workYrBar = TCH.y === 'work' ? `<select id="wYrFilt"><option value=""${!TCH.workYr ? ' selected' : ''}>All years</option><option value="ks3"${TCH.workYr === 'ks3' ? ' selected' : ''}>KS3 (Years 8–9)</option><option value="ks4"${TCH.workYr === 'ks4' ? ' selected' : ''}>KS4 (Years 10–11)</option><option value="8"${TCH.workYr === '8' ? ' selected' : ''}>Year 8</option><option value="9"${TCH.workYr === '9' ? ' selected' : ''}>Year 9</option><option value="10"${TCH.workYr === '10' ? ' selected' : ''}>Year 10</option><option value="11"${TCH.workYr === '11' ? ' selected' : ''}>Year 11</option></select>` : '';
   el.innerHTML = (TCH.err ? `<div class="card"><h2>Teaching isn't switched on yet</h2><p class="muted">Couldn't read <code>school</code> (${esc(TCH.err)}). Publish the new Realtime Database rule first.</p></div>` : '')
     + teachBar(KS || (ALLW ? 'work' : y))
-    + (msg ? `<div class="msg ok" style="margin-bottom:10px">${esc(msg)}</div>` : '')
+    + (msg ? `<div class="msg ${/^Could not/i.test(msg) ? 'err' : 'ok'}" style="margin-bottom:10px">${esc(msg)}</div>` : '')
     + (ALLW ? `<div><div class="toolbar"><button class="btn" id="aNew">＋ Set new work</button>${workYrBar}<label class="small"><input type="checkbox" id="aArch"${TCH.showArch ? ' checked' : ''}> Show archived</label></div>${form}${hwSummary}
         ${list.length ? list.map(aCard).join('') : `<div class="card"><p class="muted">No work set${KS ? ' for ' + KS.toUpperCase() : ''}.</p></div>`}</div>` : '')
     + (ALLW ? '' : `<div class="cols"><div><div class="card"><h2>Taught in class · Year ${y}</h2><p class="small muted">Tick what Year ${y} has done in lessons. Students see these as “Covered in class” on To do. ${nT} of ${nAll} sub-topics ticked.</p>

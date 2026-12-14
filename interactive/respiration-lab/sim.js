@@ -155,20 +155,20 @@
         var c0 = gluA.C[l * 3], c1 = gluA.C[l * 3 + 1], c2 = gluA.C[l * 3 + 2];
         var o0 = gluA.O[l * 3], o1 = gluA.O[l * 3 + 1], o2 = gluA.O[l * 3 + 2];
         var hs = gluA.H.slice(l * 6, l * 6 + 6);
-        // 3 linked carbons in a clear zig-zag backbone (incomplete breakdown!)
+        // 3 linked carbons in a clear zig-zag backbone: CH3-CH(OH)-COOH (lactic acid)
         atoms[c0].e = [lx - 26, ly + 4];
         atoms[c1].e = [lx,      ly - 7];
         atoms[c2].e = [lx + 26, ly + 4];
-        atoms[o0].e = [lx - 26, ly - 17];
+        atoms[o0].e = [lx,      ly - 26];
         atoms[o1].e = [lx + 26, ly - 17];
         atoms[o2].e = [lx + 42, ly + 12];
-        atoms[hs[0]].e = [lx - 39, ly + 10];
-        atoms[hs[1]].e = [lx - 28, ly + 19];
-        atoms[hs[2]].e = [lx - 14, ly - 24];
-        atoms[hs[3]].e = [lx,      ly - 22];
-        atoms[hs[4]].e = [lx,      ly + 9];
+        atoms[hs[0]].e = [lx - 40, ly + 4];
+        atoms[hs[1]].e = [lx - 30, ly - 10];
+        atoms[hs[2]].e = [lx - 28, ly + 19];
+        atoms[hs[3]].e = [lx,      ly + 9];
+        atoms[hs[4]].e = [lx + 12, ly - 34];
         atoms[hs[5]].e = [lx + 51, ly + 6];
-        pBonds.push([c0, c1], [c1, c2], [c0, o0], [c2, o1], [c2, o2], [c0, hs[0]], [c0, hs[1]], [o0, hs[2]], [c1, hs[3]], [c1, hs[4]], [o2, hs[5]]);
+        pBonds.push([c0, c1], [c1, c2], [c1, o0], [o0, hs[4]], [c1, hs[3]], [c0, hs[0]], [c0, hs[1]], [c0, hs[2]], [c2, o1], [c2, o2], [o2, hs[5]]);
         pMols.push({ name: 'Lactic acid', col: '#f59e0b', m: [site[0], site[1]], e: [lx, ly], kind: 'lactic' });
       }
     } else {

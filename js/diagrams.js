@@ -164,16 +164,17 @@ const DG = (() => {
     const insol = r.hard && r.f() < .6 ? r.pick(L.filter(l => refs[l].length === 1)) : null; if (insol) refs[insol].push(0);
     const inX = sh(L, r).slice(0, r.hard ? r.pick([2, 3]) : 2).sort(), xSpots = [...new Set(inX.flatMap(l => refs[l]))], smear = r.hard || r.f() < .4;
     const base = 205, cm = 17, ytop = base - solv * cm, col = { A: '#dc2626', B: '#2563eb', C: '#16a34a', D: '#a855f7', X: '#555' };
-    let g = `<defs><filter id="blur"><feGaussianBlur stdDeviation="1.6"/></filter><linearGradient id="sm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-opacity="0"/><stop offset="1" stop-opacity=".5"/></linearGradient></defs>`;
+    const bid = 'bl' + r.int(0, 1e9);
+    let g = `<defs><filter id="${bid}"><feGaussianBlur stdDeviation="1.6"/></filter></defs>`;
     g += `<rect x="40" y="${ytop - 26}" width="300" height="${base - ytop + 56}" fill="#fffdf5" stroke="${INK}"/><line x1="40" y1="${base}" x2="340" y2="${base}" stroke="#555" stroke-dasharray="4 3"/>` + T(344, base + 4, 'start line', { size: 11, a: 'start' })
       + `<line x1="40" y1="${ytop}" x2="340" y2="${ytop}" stroke="#2563eb" stroke-dasharray="6 3"/>` + T(344, ytop + 4, 'solvent front', { size: 11, a: 'start', fill: '#2563eb' });
     for (let i = 0; i <= solv; i++) g += `<line x1="22" y1="${base - i * cm}" x2="${i % 2 ? 27 : 31}" y2="${base - i * cm}" stroke="${INK}"/>` + (i % 2 ? '' : T(16, base - i * cm + 4, i, { size: 10, a: 'end' }));
     g += `<line x1="22" y1="${base}" x2="22" y2="${ytop}" stroke="${INK}"/>` + T(20, ytop - 10, 'cm', { size: 10, a: 'end' });
-    const spot = (x, h, c, smr) => { const y = base - h * cm; return (smr && h > 0 ? `<rect x="${x - 6}" y="${y}" width="12" height="${h * cm * .55}" fill="${c}" opacity=".35" filter="url(#blur)" rx="6"/>` : '')
-      + `<ellipse cx="${x}" cy="${y}" rx="${h ? 9 : 7}" ry="${h ? 7 : 5}" fill="${c}" opacity=".85" filter="url(#blur)"/>`; };
+    const spot = (x, h, c, smr) => { const y = base - h * cm; return (smr && h > 0 ? `<rect x="${x - 6}" y="${y}" width="12" height="${h * cm * .55}" fill="${c}" opacity=".35" filter="url(#${bid})" rx="6"/>` : '')
+      + `<ellipse cx="${x}" cy="${y}" rx="${h ? 9 : 7}" ry="${h ? 7 : 5}" fill="${c}" opacity=".85" filter="url(#${bid})"/>`; };
     [...L, 'X'].forEach((l, i) => { const x = 75 + i * 58; g += T(x, base + 22, l, { size: 13, w: 700 }) + `<circle cx="${x}" cy="${base}" r="2" fill="#555"/>`;
       if (l === 'X') inX.forEach(d => refs[d].forEach(h => { g += spot(x, h, col[d], smear); })); else refs[l].forEach(h => { g += spot(x, h, col[l], false); }); });
-    const svg = wrap(420, base + 34, g), pairs = (k) => { const out = []; const c = (s, a) => { if (a.length === k) { out.push(a.join(', ')); return; } for (let i = s; i < 4; i++) c(i + 1, [...a, L[i]]); }; c(0, []); return out; };
+    const svg = wrap(444, base + 34, g), pairs = (k) => { const out = []; const c = (s, a) => { if (a.length === k) { out.push(a.join(', ')); return; } for (let i = s; i < 4; i++) c(i + 1, [...a, L[i]]); }; c(0, []); return out; };
     const qs = ['which', 'count', 'rf'].concat(twoSpot.length < 4 ? ['pure'] : []).concat(insol ? ['insol'] : []), q = r.pick(qs);
     const title = 'Chromatogram', spec = 'C1.12';
     if (q === 'which') { const ans = inX.join(', '); return { title, spec, kind: 'diagram', svg, q: 'Which dyes are in mixture X?', o: [ans, ...others(ans, [...pairs(2), ...pairs(3)], r)], x: `Every spot in X matches a spot at the same height in ${ans}${smear ? ' (the smear above the start line is just X\'s spots streaking: too much was put on)' : ''}.` }; }
@@ -353,7 +354,7 @@ const DG = (() => {
     const hi = r.pick([60, 70, 80]), lo = hi * r.pick([.5, .6]), k = 20;
     const f1 = x => hi * (1 - Math.exp(-x / k)), f2 = x => lo * (1 - Math.exp(-x / (k * .6)));
     const xa = r.pick([10, 15]), xb = r.pick([80, 90]);
-    const svg = chart({ xmax: 100, ymax: 100, xstep: 20, ystep: 20, xl: 'Light intensity (a.u.)', yl: 'Rate of photosynthesis (a.u.)', series: [{ pts: curve(f1, 0, 100), label: 'high CO₂', lab: 40 }, { pts: curve(f2, 0, 100), label: 'low CO₂', lab: 50, dash: 1 }], marks: [[xa, f2(xa), 'X'], [xb, f2(xb), 'Y']] });
+    const svg = chart({ xmax: 100, ymax: 100, xstep: 20, ystep: 20, xl: 'Light intensity (a.u.)', yl: 'Rate of photosynthesis (a.u.)', series: [{ pts: curve(f1, 0, 100), label: 'high CO₂', lab: 40 }, { pts: curve(f2, 0, 100), label: 'low CO₂', lab: 35, dash: 1 }], marks: [[xa, f2(xa), 'X'], [xb, f2(xb), 'Y']] });
     return r.int(0, 1) ? { title: 'Photosynthesis: limiting factors', spec: 'B2.20', kind: 'graph', svg, q: 'What is limiting the rate of photosynthesis at point Y?', o: ['Carbon dioxide concentration', 'Light intensity', 'Chlorophyll', 'Oxygen concentration'], x: 'At Y more light makes no difference (the line is flat), but the high-CO₂ line is higher: carbon dioxide is the limiting factor.' }
       : { title: 'Photosynthesis: limiting factors', spec: 'B2.20', kind: 'graph', svg, q: 'What is limiting the rate of photosynthesis at point X?', o: ['Light intensity', 'Carbon dioxide concentration', 'Temperature only', 'Nothing: it is at its maximum'], x: 'At X the line is still rising: more light would increase the rate, so light intensity is the limiting factor.' };
   };
@@ -1234,21 +1235,21 @@ const DG = (() => {
     const W = 360, tube = (d, c, w, cap = 'round') => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 3}" stroke-linecap="${cap}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="${cap}" stroke-linejoin="round"/>`;
     let g = `<path d="M180 14Q150 14 148 44Q146 70 166 78Q174 82 180 82Q186 82 194 78Q214 70 212 44Q210 14 180 14Z" fill="#fff" stroke="#aaa" stroke-width="1.5"/><path d="M168 62Q180 68 192 62" fill="none" stroke="${INK}" stroke-width="2"/>`;   // head and mouth
     g += `<g transform="translate(-14 0)"><path d="M84 150Q130 128 190 140Q200 160 192 182Q166 214 112 214Q74 208 74 178Q74 158 84 150Z" fill="#c2884d" fill-opacity=".75" stroke="${INK}" stroke-width="1.6"/><ellipse cx="160" cy="210" rx="9" ry="7" fill="#4d7c0f" stroke="${INK}"/></g>`;   // liver + gall bladder
-    g += tube('M180 70Q180 100 186 128Q192 152 210 172', '#fde2e4', 9, 'butt');   // oesophagus, down into the top of the stomach
+    g += tube('M180 65Q180 98 186 128Q192 152 210 172', '#fde2e4', 9, 'butt');   // oesophagus, down into the top of the stomach
     const STOM = 'M198 166Q214 150 246 152Q288 158 292 196Q294 236 262 254Q234 268 210 258Q196 252 194 240Q208 238 220 232Q246 220 244 198Q242 180 222 178Q206 178 198 166Z';
     const cid = 'stc' + r.int(0, 1e9); g += `<clipPath id="${cid}"><path d="${STOM}"/></clipPath><path d="${STOM}" fill="#fecaca"/><g clip-path="url(#${cid})" fill="none" stroke="#f87171" stroke-width="1.1" opacity=".75"><path d="M222 166Q262 160 278 190M236 178Q266 182 270 214M252 200Q262 220 250 238"/></g><path d="${STOM}" fill="none" stroke="${INK}" stroke-width="1.8"/>`;   // stomach with folds (kept inside)
-    let pan = 'M200 276'; for (let k = 0; k < 7; k++) pan += `q5 -7 10 0`; pan += 'q8 4 0 10'; for (let k = 0; k < 7; k++) pan += `q-5 6 -10 0`; pan += 'q-8 -4 0 -10z';
-    g += `<path d="${pan}" fill="#c4b5fd" stroke="${INK}" stroke-width="1.3"/>`;   // pancreas: lobed gland under the stomach
+    let pan = 'M192 272'; for (let k = 0; k < 7; k++) pan += `q5 -7 10 0`; pan += 'q8 4 0 10'; for (let k = 0; k < 7; k++) pan += `q-5 6 -10 0`; pan += 'q-8 -4 0 -10z';
+    g += `<path d="${pan}" fill="#c4b5fd" stroke="${INK}" stroke-width="1.3"/>`;   // pancreas: lobed gland tucked into duodenum curve
     g += `<path d="M138 216Q150 244 172 256Q184 262 190 272" fill="none" stroke="${INK}" stroke-width="4.4"/><path d="M138 216Q150 244 172 256Q184 262 190 272" fill="none" stroke="#65a30d" stroke-width="2"/>`;   // bile duct from the gall bladder to the small intestine
+    let si = 'M204 256Q186 266 186 282Q186 298 210 300Q240 302 248 318Q254 330 252 338', y = 338, x = 252, dir = -1; const rows = 7, sp = 13;
+    for (let i = 0; i < rows; i++) { const xe = dir < 0 ? 128 : 252; si += `Q190 ${y + (i % 2 ? 4 : -4)} ${xe} ${y}`; if (i < rows - 1) si += `Q${xe + dir * 10} ${y + sp / 2} ${xe} ${y + sp}`; y += sp; dir = -dir; }
+    si += 'Q112 416 108 432';
+    g += tube(si, '#fde68a', 6.5);   // small intestine: drawn before transverse colon so duodenum passes behind it
     const LARGE = 'M100 432V306Q100 292 114 292H266Q280 292 280 306V404Q280 426 258 426H212Q194 426 194 444V470';
     g += '<g transform="translate(0 20)">' + tube(LARGE, '#f9a8d4', 24, 'butt') + `<path d="${LARGE}" fill="none" stroke="${INK}" stroke-width="24" stroke-dasharray="1.6 11" opacity=".55"/>`;   // wide, with pouches
     g += `<path d="M100 432Q100 448 90 452Q84 456 86 466" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100 432Q100 448 90 452Q84 456 86 466" fill="none" stroke="#f9a8d4" stroke-width="5" stroke-linecap="round"/>`;   // appendix
     g += `<path d="M188 470H200" stroke="${INK}" stroke-width="3"/></g>`;
-    let si = 'M204 256Q186 266 186 282Q186 298 210 300Q240 302 248 318Q254 330 252 338', y = 338, x = 252, dir = -1; const rows = 7, sp = 13;
-    for (let i = 0; i < rows; i++) { const xe = dir < 0 ? 128 : 252; si += `Q190 ${y + (i % 2 ? 4 : -4)} ${xe} ${y}`; if (i < rows - 1) si += `Q${xe + dir * 10} ${y + sp / 2} ${xe} ${y + sp}`; y += sp; dir = -dir; }
-    si += 'Q112 416 108 432';
-    g += tube(si, '#fde68a', 6.5);   // small intestine: long, narrow, coiled
-    const parts = { mouth: [180, 64], oesophagus: [184, 116], stomach: [272, 212], liver: [92, 176], gall: [146, 210], pancreas: [250, 276], small: [190, 377], large: [280, 380], rectum: [194, 476] };
+    const parts = { mouth: [180, 64], oesophagus: [184, 116], stomach: [272, 212], liver: [92, 176], gall: [146, 218], pancreas: [246, 276], small: [154, 377], large: [280, 380], rectum: [194, 476] };
     const NAME = { mouth: 'mouth', oesophagus: 'oesophagus', stomach: 'stomach', liver: 'liver', gall: 'gall bladder', pancreas: 'pancreas', small: 'small intestine', large: 'large intestine', rectum: 'rectum' };
     const FN = { oesophagus: 'Moves food to the stomach by peristalsis', stomach: 'Digests protein using protease in acid conditions', liver: 'Makes bile', gall: 'Stores bile', pancreas: 'Makes digestive enzymes (amylase, protease, lipase)', small: 'Absorbs digested food into the blood', large: 'Absorbs water from undigested food', rectum: 'Stores faeces' };
     const keys = sh(Object.keys(parts), r).slice(0, 5), { g: lg, letter } = letterParts(parts, keys, W, 30, 490, { lx: -30, rx: W + 30, mid: 182 });
@@ -1445,10 +1446,10 @@ const DG = (() => {
   M.penetration = r => {
     const L = sh(['X', 'Y', 'Z'], r), rays = { alpha: L[0], beta: L[1], gamma: L[2] }, order = sh(['alpha', 'beta', 'gamma'], r), W = 440;
     let g = `<rect x="10" y="40" width="44" height="150" rx="6" fill="#fde68a" stroke="${INK}"/>` + T(32, 120, 'source', { size: 11, rot: -90 });
-    const bars = [['paper', 150, 4, '#f5f5f4'], ['aluminium (a few mm)', 250, 10, '#cbd5e1'], ['lead (several cm)', 350, 26, '#6b7280']];
-    bars.forEach(([nm, x, w, c]) => { g += `<rect x="${x}" y="30" width="${w}" height="170" fill="${c}" stroke="${INK}"/>` + T(x + w / 2, 222, nm, { size: 11 }); });
-    order.forEach((ray, i) => { const y = 70 + i * 45, stop = ray === 'alpha' ? 150 : ray === 'beta' ? 250 : 376; g += `<path d="M54 ${y}H${stop}" stroke="#dc2626" stroke-width="2.4"${ray === 'gamma' ? '' : ''}/>` + arrowHead(ray === 'gamma' ? 430 : stop, y, 0, '#dc2626', 9) + (ray === 'gamma' ? `<path d="M376 ${y}H430" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3"/>` : '') + T(80, y - 8, rays[ray], { size: 14, w: 700 }); });
-    const svg = wrap(W, 235, g), title = 'Penetrating power', want = r.pick(['alpha', 'beta', 'gamma']), q = r.int(0, 1);
+    const bars = [['paper', '', 150, 4, '#f5f5f4'], ['aluminium', '(a few mm)', 250, 10, '#cbd5e1'], ['lead', '(several cm)', 350, 26, '#6b7280']];
+    bars.forEach(([nm, sub, x, w, c]) => { g += `<rect x="${x}" y="30" width="${w}" height="170" fill="${c}" stroke="${INK}"/>` + T(x + w / 2, 218, nm, { size: 11, w: 600 }) + (sub ? T(x + w / 2, 232, sub, { size: 10, fill: '#444' }) : ''); });
+    order.forEach((ray, i) => { const y = 70 + i * 45, stop = ray === 'alpha' ? 150 : ray === 'beta' ? 250 : 376; g += `<path d="M54 ${y}H${stop}" stroke="#dc2626" stroke-width="2.4"/>` + arrowHead(ray === 'gamma' ? 430 : stop, y, 0, '#dc2626', 9) + (ray === 'gamma' ? `<path d="M376 ${y}H430" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3"/>` : '') + T(80, y - 8, rays[ray], { size: 14, w: 700 }); });
+    const svg = wrap(W, 244, g), title = 'Penetrating power', want = r.pick(['alpha', 'beta', 'gamma']), q = r.int(0, 1);
     if (q === 0) return { title, spec: 'P7.5', kind: 'diagram', svg, q: `Which radiation is ${want === 'alpha' ? 'alpha (α)' : want === 'beta' ? 'beta (β⁻)' : 'gamma (γ)'}?`, o: [rays[want], ...L.filter(x => x !== rays[want])], x: 'Alpha is stopped by paper, beta by a few millimetres of aluminium, and gamma is only reduced by thick lead.' };
     return { title, spec: 'P7.5', kind: 'diagram', svg, q: `What is radiation ${rays[want]}, and why does it ${want === 'gamma' ? 'get through so much' : 'stop where it does'}?`, o: { alpha: ['Alpha: big, heavily ionising helium nuclei, stopped by paper', 'Gamma: an electromagnetic wave', 'Beta: a fast electron', 'Alpha: it has no charge'], beta: ['Beta: fast electrons, stopped by a few mm of aluminium', 'Alpha: stopped by aluminium', 'Gamma: stopped by aluminium', 'Beta: a helium nucleus'], gamma: ['Gamma: an electromagnetic wave, weakly ionising, reduced by thick lead', 'Beta: passes through lead', 'Alpha: very penetrating', 'Gamma: a fast electron'] }[want], x: 'The more strongly a radiation ionises, the quicker it loses energy and the less it penetrates: alpha < beta < gamma.' };
   };
@@ -1510,7 +1511,7 @@ const DG = (() => {
         x: 'During intense exercise, oxygen cannot reach muscles fast enough for aerobic respiration alone, so muscles respire anaerobically and produce lactic acid.' };
     }
     const tB = r.pick([19, 20, 21]), rise = r.pick([7, 8, 9, 10]), tA = tB + rise, seed = r.pick(['peas', 'beans', 'barley seeds']);
-    const W = 440, H = 285;
+    const W = 480, H = 285;
     const flask = (cx, label, sub, temp, live) => {
       const colH = 26 + (temp - 15) * 3.4;
       let s = '';
@@ -1528,13 +1529,13 @@ const DG = (() => {
       s += `<rect x="${cx - 2}" y="${192 - colH}" width="4" height="${colH}" fill="#dc2626"/>`;
       // Temperature badge
       s += `<rect x="${cx + 12}" y="24" width="54" height="24" rx="5" fill="#fff" stroke="${INK}" stroke-width="1.5"/>` + T(cx + 39, 41, `${temp} °C`, { size: 13, w: 700 });
-      s += T(cx, 258, label, { size: 13, w: 700 }) + T(cx, 274, sub, { size: 11, fill: '#444' });
+      s += T(cx, 258, label, { size: 11.5, w: 700 }) + T(cx, 274, sub, { size: 10.5, fill: '#444' });
       return s;
     };
-    let g = flask(112, `Flask A: germinating ${seed}`, '(washed in disinfectant)', tA, 1)
-      + flask(328, `Flask B: boiled ${seed}`, '(washed in disinfectant)', tB, 0);
-    g += T(220, 76, 'cotton wool', { size: 11, w: 600 }) + `<line x1="184" y1="73" x2="140" y2="73" stroke="#555"/><line x1="256" y1="73" x2="300" y2="73" stroke="#555"/>`;
-    g += T(220, 146, 'vacuum', { size: 11, w: 600 }) + T(220, 159, 'flask wall', { size: 11, w: 600 }) + `<line x1="186" y1="150" x2="165" y2="150" stroke="#555"/><line x1="254" y1="150" x2="275" y2="150" stroke="#555"/>`;
+    let g = flask(122, `Flask A: germinating ${seed}`, '(washed in disinfectant)', tA, 1)
+      + flask(358, `Flask B: boiled ${seed}`, '(washed in disinfectant)', tB, 0);
+    g += T(240, 76, 'cotton wool', { size: 11, w: 600 }) + `<line x1="202" y1="73" x2="152" y2="73" stroke="#555"/><line x1="278" y1="73" x2="328" y2="73" stroke="#555"/>`;
+    g += T(240, 146, 'vacuum', { size: 11, w: 600 }) + T(240, 159, 'flask wall', { size: 11, w: 600 }) + `<line x1="204" y1="150" x2="178" y2="150" stroke="#555"/><line x1="276" y1="150" x2="302" y2="150" stroke="#555"/>`;
     const svg = wrap(W, H, g);
     return { title: 'Respiring seeds practical', spec: 'B2.39', kind: 'diagram', svg,
       q: `Why are the ${seed} washed in disinfectant before the experiment starts?`,
@@ -1654,10 +1655,10 @@ const DG = (() => {
         { name: 'Star R', col: 'White', temp: r.pick([9200, 9800, 10500]), fill: '#f3f4f6' },
         { name: 'Star S', col: 'Blue-white', temp: r.pick([21000, 24000, 27000]), fill: '#93c5fd' }
       ];
-      const shown = sh(stars, r), W = 440, H = 220, maxT = 30000;
-      let g = T(220, 22, 'Surface temperature and colour of four stars', { size: 13, w: 700 });
+      const shown = sh(stars, r), W = 480, H = 220, maxT = 30000;
+      let g = T(240, 22, 'Surface temperature and colour of four stars', { size: 13, w: 700 });
       shown.forEach((st, i) => {
-        const y = 42 + i * 40, bw = Math.max(38, st.temp / maxT * 245);
+        const y = 42 + i * 40, bw = Math.max(38, st.temp / maxT * 235);
         g += T(68, y + 18, st.name, { size: 13, w: 700, a: 'end' });
         g += `<rect x="78" y="${y}" width="${bw.toFixed(1)}" height="26" rx="4" fill="${st.fill}" stroke="${INK}" stroke-width="1.6"/>`;
         g += T(86 + bw, y + 18, `${st.temp.toLocaleString('en-GB')} K (${st.col})`, { size: 12, w: 600, a: 'start' });
@@ -1837,16 +1838,16 @@ const DG = (() => {
 
   /* ---------- Leaf starch test: variegated leaf + foil strip (B2.23) ---------- */
   M.starchleaf = r => {
-    const W = 496, H = 225;
+    const W = 524, H = 225, pid = 'dg' + r.int(0, 1e9);
     const labs = sh(['P', 'Q', 'R', 'S'], r);
     // labs[0]=green lit, labs[1]=white lit, labs[2]=green covered by foil, labs[3]=white covered by foil
-    let g = T(248, 20, 'Destarched variegated leaf after 6 hours in bright light', { size: 13, w: 700 });
-    g += `<defs><pattern id="dotsG" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#166534"/></pattern></defs>`;
+    let g = T(262, 20, 'Destarched variegated leaf after 6 hours in bright light', { size: 13, w: 700 });
+    g += `<defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#166534"/></pattern></defs>`;
     // Outer white variegated margin
     g += `<ellipse cx="185" cy="122" rx="135" ry="72" fill="#fafaf9" stroke="${INK}" stroke-width="2.2"/>`;
     // Inner green chlorophyll centre (stippled + tinted for greyscale print clarity)
     g += `<ellipse cx="185" cy="122" rx="92" ry="44" fill="#bbf7d0" stroke="#166534" stroke-width="1.5"/>`;
-    g += `<ellipse cx="185" cy="122" rx="92" ry="44" fill="url(#dotsG)"/>`;
+    g += `<ellipse cx="185" cy="122" rx="92" ry="44" fill="url(#${pid})"/>`;
     // Midrib
     g += `<line x1="35" y1="122" x2="320" y2="122" stroke="#166534" stroke-width="1.8"/>`;
     // Black foil strip across middle-right
@@ -1859,10 +1860,10 @@ const DG = (() => {
     g += badge(222, 108, labs[2], true);  // green under foil
     g += badge(222, 64, labs[3], true);   // white under foil
     // Key on right
-    g += `<rect x="336" y="74" width="16" height="14" fill="#bbf7d0" stroke="#166534"/><rect x="336" y="74" width="16" height="14" fill="url(#dotsG)"/>` + T(358, 85, 'Green (chlorophyll)', { size: 10, a: 'start' });
+    g += `<rect x="336" y="74" width="16" height="14" fill="#bbf7d0" stroke="#166534"/><rect x="336" y="74" width="16" height="14" fill="url(#${pid})"/>` + T(358, 85, 'Green (chlorophyll)', { size: 10, a: 'start' });
     g += `<rect x="336" y="98" width="16" height="14" fill="#fafaf9" stroke="${INK}"/>` + T(358, 109, 'White edge (no chlorophyll)', { size: 10, a: 'start' });
     g += `<rect x="336" y="122" width="16" height="14" fill="#27272a" stroke="${INK}"/>` + T(358, 133, 'Foil (blocks light)', { size: 10, a: 'start' });
-    g += T(248, 214, 'Not to scale', { size: 10, fill: '#555' });
+    g += T(262, 214, 'Not to scale', { size: 10, fill: '#555' });
     const svg = wrap(W, H, g);
     const mode = r.hard ? 2 : r.int(0, 1);
     if (mode === 0) return { title: 'Leaf starch investigation', spec: 'B2.23', kind: 'diagram', svg,
@@ -2433,27 +2434,27 @@ const DG = (() => {
     if (r.hard) {
       let g = T(225, 19, 'Cross-section of a thermal nuclear fission reactor core', { size: 12.5, w: 700 });
       // Concrete biological shield outer box
-      g += `<rect x="38" y="34" width="374" height="172" rx="6" fill="#d4d4d8" stroke="${INK}" stroke-width="2"/>`;
-      g += `<rect x="58" y="50" width="334" height="140" fill="#fafaf9" stroke="${INK}" stroke-width="1.6"/>`;
+      g += `<rect x="38" y="52" width="374" height="172" rx="6" fill="#d4d4d8" stroke="${INK}" stroke-width="2"/>`;
+      g += `<rect x="58" y="68" width="334" height="140" fill="#fafaf9" stroke="${INK}" stroke-width="1.6"/>`;
       // Graphite moderator blocks (hatched/shaded columns)
       [88, 178, 268, 344].forEach(x => {
-        g += `<rect x="${x}" y="66" width="28" height="114" fill="#e5e7eb" stroke="#555" stroke-dasharray="3 2"/>`;
+        g += `<rect x="${x}" y="84" width="28" height="114" fill="#e5e7eb" stroke="#555" stroke-dasharray="3 2"/>`;
       });
       // Uranium-235 fuel rods
       [134, 224, 312].forEach(x => {
-        g += `<rect x="${x}" y="66" width="16" height="114" fill="#fde68a" stroke="${INK}" stroke-width="1.8"/>`;
+        g += `<rect x="${x}" y="84" width="16" height="114" fill="#fde68a" stroke="${INK}" stroke-width="1.8"/>`;
       });
       // Boron control rods lowered from top
       const depth = r.pick([54, 72]);
       [158, 248].forEach(x => {
-        g += `<rect x="${x}" y="28" width="12" height="${38 + depth}" fill="#111" stroke="${INK}"/>`;
-        g += arrow(x + 6, 26, x + 6, 42, '#fff', 1.6);
+        g += `<rect x="${x}" y="46" width="12" height="${38 + depth}" fill="#111" stroke="${INK}"/>`;
+        g += arrow(x + 6, 44, x + 6, 60, '#fff', 1.6);
       });
-      g += T(209, 25, 'Boron control rods', { size: 10.5, w: 700 });
-      g += T(102, 200, 'Graphite moderator', { size: 10, w: 600 });
-      g += T(232, 200, 'U-235 fuel rods', { size: 10, w: 700 });
-      g += T(362, 200, 'Concrete shield', { size: 10, w: 600 });
-      const svg = wrap(W, H, g);
+      g += T(209, 39, 'Boron control rods', { size: 10.5, w: 700 });
+      g += T(102, 218, 'Graphite moderator', { size: 10, w: 600 });
+      g += T(232, 218, 'U-235 fuel rods', { size: 10, w: 700 });
+      g += T(362, 218, 'Concrete shield', { size: 10, w: 600 });
+      const svg = wrap(W, 252, g);
       return { title: 'Nuclear reactor control rods and moderator', spec: 'P7.21', kind: 'diagram', svg,
         q: 'What happens to the nuclear chain reaction when the boron control rods are lowered deeper into the reactor core?',
         o: ['Boron absorbs more neutrons, so fewer fissions occur per second and power output decreases', 'Boron slows fast neutrons down so uranium-235 nuclei capture them more easily and power rises', 'Boron splits into lighter nuclei, releasing extra kinetic energy to heat the reactor coolant', 'Boron reflects gamma radiation back into the graphite moderator so nuclear fusion can begin'],
@@ -2487,22 +2488,22 @@ const DG = (() => {
 
   /* ---------- Group 1 alkali metals & water observations (C2a: C2.1 / C2.2) ---------- */
   M.alkali = r => {
-    const W = 450, H = 225;
+    const W = 486, H = 225;
     const items = sh([
-      { m: 'Lithium', obs1: 'Floats & fizzes steadily', obs2: 'Stays solid; disappears slowly', flame: 'No flame on water' },
-      { m: 'Sodium', obs1: 'Floats & fizzes rapidly', obs2: 'Melts into a shiny silver ball', flame: 'Occasional yellow spark' },
-      { m: 'Potassium', obs1: 'Floats & fizzes violently', obs2: 'Melts immediately; darts fast', flame: 'Burns with a lilac flame' }
+      { m: 'Lithium', obs1: 'Floats & fizzes steadily', obs2: 'Stays solid; reacts slowly', flame: 'No flame on water' },
+      { m: 'Sodium', obs1: 'Floats & fizzes rapidly', obs2: 'Melts into a silver ball', flame: 'Occasional yellow spark' },
+      { m: 'Potassium', obs1: 'Floats & fizzes violently', obs2: 'Melts fast; darts about', flame: 'Burns with a lilac flame' }
     ], r);
     const ids = ['Trough P', 'Trough Q', 'Trough R'];
-    let g = T(225, 19, 'Three Group 1 metals added to water containing universal indicator', { size: 12, w: 700 });
+    let g = T(243, 19, 'Three Group 1 metals added to water containing universal indicator', { size: 12, w: 700 });
     items.forEach((it, i) => {
       it.id = ids[i];
-      const x0 = 18 + i * 142, cx = x0 + 65;
-      g += `<rect x="${x0}" y="34" width="130" height="174" rx="6" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+      const x0 = 14 + i * 156, cx = x0 + 73;
+      g += `<rect x="${x0}" y="34" width="146" height="174" rx="6" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
       g += T(cx, 52, it.id, { size: 12.5, w: 700 });
       // Water trough
-      g += `<path d="M${x0 + 16} 78V134H${x0 + 114}V78" fill="none" stroke="${INK}" stroke-width="1.8"/>`;
-      g += `<rect x="${x0 + 18}" y="94" width="94" height="38" fill="#e9d5ff"/>` + T(cx, 124, 'purple (pH 13)', { size: 9.5, w: 600 });
+      g += `<path d="M${x0 + 22} 78V134H${x0 + 124}V78" fill="none" stroke="${INK}" stroke-width="1.8"/>`;
+      g += `<rect x="${x0 + 24}" y="94" width="98" height="38" fill="#e9d5ff"/>` + T(cx, 124, 'purple (pH 13)', { size: 9.5, w: 600 });
       // Floating metal + bubbles
       g += `<ellipse cx="${cx}" cy="93" rx="8" ry="5" fill="#64748b" stroke="${INK}" stroke-width="1.5"/>`;
       const bCount = it.m === 'Potassium' ? 6 : it.m === 'Sodium' ? 4 : 2;
@@ -2528,9 +2529,10 @@ const DG = (() => {
   M.halogens = r => {
     const W = 450, H = 225;
     if (r.hard) {
-      let g = T(225, 20, 'Spotting-tile displacement tests between halogens and potassium halides', { size: 12, w: 700 });
-      const cell = (x, y, w, h, s, hd) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${hd ? '#eeeae0' : '#fff'}" stroke="${INK}"/>` + T(x + w / 2, y + h / 2 + 4, s, { size: 10.5, w: hd ? 700 : 500 });
-      g += cell(22, 36, 102, 32, 'Halogen added', 1) + cell(124, 36, 100, 32, 'KCl(aq)', 1) + cell(224, 36, 100, 32, 'KBr(aq)', 1) + cell(324, 36, 102, 32, 'KI(aq)', 1);
+      const WH = 492;
+      let g = T(WH / 2, 20, 'Spotting-tile displacement tests: halogens + potassium halides', { size: 11.5, w: 700 });
+      const cell = (x, y, w, h, s, hd) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${hd ? '#eeeae0' : '#fff'}" stroke="${INK}"/>` + T(x + w / 2, y + h / 2 + 4, s, { size: 10, w: hd ? 700 : 500 });
+      g += cell(14, 36, 104, 32, 'Halogen added', 1) + cell(118, 36, 120, 32, 'KCl(aq)', 1) + cell(238, 36, 114, 32, 'KBr(aq)', 1) + cell(352, 36, 126, 32, 'KI(aq)', 1);
       const matrix = [
         ['Cl₂(aq)', '✗ (same ion)', '✓ turns orange', '✓ turns brown'],
         ['Br₂(aq)', 'Well Y: ✗ no reaction', '✗ (same ion)', 'Well X: ✓ turns brown'],
@@ -2538,10 +2540,10 @@ const DG = (() => {
       ];
       matrix.forEach((rw, i) => {
         const y = 68 + i * 42;
-        g += cell(22, y, 102, 42, rw[0], 1) + cell(124, y, 100, 42, rw[1], 0) + cell(224, y, 100, 42, rw[2], 0) + cell(324, y, 102, 42, rw[3], 0);
+        g += cell(14, y, 104, 42, rw[0], 1) + cell(118, y, 120, 42, rw[1], 0) + cell(238, y, 114, 42, rw[2], 0) + cell(352, y, 126, 42, rw[3], 0);
       });
-      g += T(225, 212, '✓ = displacement reaction observed   ✗ = no displacement reaction', { size: 10, fill: '#444' });
-      const svg = wrap(W, H, g);
+      g += T(WH / 2, 212, '✓ = displacement reaction observed   ✗ = no displacement reaction', { size: 10, fill: '#444' });
+      const svg = wrap(WH, H, g);
       return { title: 'Halogen displacement reactions', spec: 'C2.7', kind: 'table', svg,
         q: 'Why does aqueous bromine react in Well X (with KI) to form brown iodine, yet show no reaction in Well Y (with KCl)?',
         o: ['Reactivity decreases down Group 7 (Cl > Br > I), so bromine displaces iodide ions but cannot displace chloride ions', 'Reactivity increases down Group 7 (Cl < Br < I), so bromine only reacts with larger halide ions at the bottom', 'Potassium chloride is an insoluble precipitate in water, preventing bromine molecules colliding with chloride ions', 'Bromine acts as a reducing agent that donates electrons to potassium ions only when iodide catalyst is present'],

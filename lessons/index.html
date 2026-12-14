@@ -36,7 +36,7 @@ body.cbs-approved .lock-chip{display:none}
 <body class="subj-chemistry">
 <script src="/js/auth-gate.js"></script>
 <script src="/js/notes-read.js"></script>
-<script src="/lessons/diff/banner.js" defer></script>
+<script>if(!/^(www\.)?cakebreadscience\.com$/i.test(location.hostname)){var s=document.createElement('script');s.src='/lessons/diff/banner.js';s.defer=true;document.head.appendChild(s);}</script>
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Science (Double Award) · revision notes &amp; class slides</div>
@@ -75,7 +75,8 @@ body.cbs-approved .lock-chip{display:none}
       + draftLinks;
     const isFree = window.CBSAuth ? CBSAuth.isFreeHref(url + 'draft/') : false;
     const chip = isFree ? '' : `<span class="lock-chip locked">🔒 Sign in</span>`;
-    return `<div class="topic" data-free="${isFree ? '1' : '0'}" data-nkey="${subj.id}_${t.code}"><div class="code">${t.code}</div><div class="t">${t.title}<span class="nr-slot"></span>${chip}<small>Spec ${t.spec} &nbsp;${draftNote}</small></div><div class="links">${links}</div></div>`;
+    const hasNotes = !latest || !!liveNotes;
+    return `<div class="topic" data-free="${isFree ? '1' : '0'}"${hasNotes ? ` data-nkey="${subj.id}_${t.code}"` : ''}><div class="code">${t.code}</div><div class="t">${t.title}<span class="nr-slot"></span>${chip}<small>Spec ${t.spec} &nbsp;${draftNote}</small></div><div class="links">${links}</div></div>`;
   }).join('') + '</div>').join('');
   document.getElementById('list').innerHTML = `<div id="nrSummary"></div>` + html;
   const paintRead = () => {

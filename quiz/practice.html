@@ -63,7 +63,7 @@ h2{font:900 22px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;
 .pt .st{justify-self:start;font:700 11px Barlow,Arial;text-transform:uppercase;padding:1px 6px;border:1.5px solid currentColor;white-space:nowrap}
 .pt button{font:700 13px Barlow,Arial;cursor:pointer;border:1.5px solid #111;background:#fff;padding:2px 8px;white-space:nowrap}
 .st.s{color:#15803d}.st.r{color:#2563eb}.st.l{color:#b45309}.st.n{color:#777}
-@media(max-width:600px){.subrow{grid-template-columns:1fr auto}.subrow .pb{grid-column:1/-1;order:3}.subrow .n{order:4}.subrow .tgl{order:5}.subrow .go{grid-row:1;grid-column:2}.pt{grid-template-columns:44px 1fr auto}.pt .st{grid-column:2}.sum{grid-template-columns:1fr}}
+@media(max-width:600px){.subrow{display:grid;grid-template-columns:1fr auto}.subrow .pb{grid-column:1/-1;order:3}.subrow .n{order:4}.subrow .tgl{order:5}.subrow .sglink{order:6}.subrow .go{grid-row:1;grid-column:2}.pt{grid-template-columns:44px 1fr auto}.pt .st{grid-column:2}.sum{grid-template-columns:1fr}}
 .setting{margin-top:18px;font-size:14px;color:#333;display:flex;gap:8px;align-items:flex-start}
 /* quiz */
 .progress{display:flex;gap:4px;margin:10px 0 4px}
@@ -133,6 +133,7 @@ h2{font:900 22px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;
   <section id="done" class="hidden"></section>
 </main>
 <script src="/js/firebase-config.js"></script>
+<script src="/js/cbs-ui.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
@@ -160,18 +161,15 @@ h2{font:900 22px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;
    same saved progress (users/{uid}.specQuiz); no adventurer, monsters or loot on screen. */
 const $ = id => document.getElementById(id);
 const COL = { B: '#15803d', C: '#c8001e', P: '#b45309' }, NAME = { B: 'Biology', C: 'Chemistry', P: 'Physics' };
-const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const strip = h => String(h || '').replace(/<[^>]+>/g, '');
+const { esc, strip } = CBSUI;
 const nuc = h => String(h || '').replace(/<span class="nuc"><sup>(.*?)<\/sup><sub>(.*?)<\/sub>/g, '<span class="nuc"><span class="ns"><i>$1</i><i>$2</i></span>');
 /* L2/L3 calculation misses: format generator explanations into a scannable 3-step worked card (Formula → Substitute → Answer) */
 function calcFbHtml(q, ok) {
   const raw = nuc(q.x || '');
   if (ok || q.dg || (!q.gen && !/-g\d+$/.test(q.id || '')) || /<[^>]*=/.test(raw)) return raw;
   const parts = raw.split(/\s*=\s*/);
-  if (parts.length < 3) return raw;
-  const formula = parts.slice(0, parts.length - 2).join(' = ');
-  const sub = parts[parts.length - 2];
-  const ans = parts[parts.length - 1];
+  if (parts.length !== 3 || /[.;→]|\band\b/i.test(parts[0]) || /[.;→]|\band\b/i.test(parts[1])) return raw;
+  const [formula, sub, ans] = parts;
   return `<div style="margin-top:6px;background:#fff;border:1.5px solid #d8d3c4;border-left:5px solid #d08000;padding:8px 11px;border-radius:4px;font-size:14.5px;line-height:1.5">
     <div><b style="color:#a85d00;text-transform:uppercase;font-size:12px;letter-spacing:.5px">1. Formula:</b> ${formula}</div>
     <div><b style="color:#a85d00;text-transform:uppercase;font-size:12px;letter-spacing:.5px">2. Substitute:</b> = ${sub}</div>
@@ -184,9 +182,10 @@ let SUBS = [], SCI = 'B', OPEN = new Set(), PS = null;
 const HW_ID = new URLSearchParams(location.search).get('hw') || '';
 const HW = { id: HW_ID, a: null, spaced: null, loaded: false };
 async function loadHw() {
-  if (!HW.id || HW.loaded || !window.firebase || !firebase.database) return;
+  if (!HW.id || HW.loaded || (!window.CBSNet && (!window.firebase || !firebase.database))) return;
   HW.loaded = true;
-  HW.a = await CBSSchool.loadOne(firebase.database(), HW.id);
+  const rt = (window.firebase && firebase.database) ? firebase.database() : null;
+  HW.a = await CBSSchool.loadOne(rt, HW.id);
   if (HW.a && CBSSchool.isSpaced(HW.a) && QE.user && (window.CBSNet || firebase.firestore)) {
     try {
       const snap = window.CBSNet ? await CBSNet.fsGet('users', QE.user.uid, 6000) : await firebase.firestore().collection('users').doc(QE.user.uid).get();
@@ -261,6 +260,7 @@ function startGuide(keys, n, title) {
   const set = new Set(); keys.forEach(k => { const x = QE.allSubs().find(s => s.key === k); x ? x.keys.forEach(y => set.add(y)) : set.add(k); });   // sub-topic keys or exact points
   let seen = []; try { seen = JSON.parse(sessionStorage.getItem(GSEEN(keys)) || '[]'); } catch (e) {}
   const qs = QE.buildMission(set, null, { n, avoid: new Set(seen) });
+  if (!qs.length) return false;
   try { sessionStorage.setItem(GSEEN(keys), JSON.stringify([...seen, ...qs.map(q => q.id)].slice(-Math.max(3 * n, 45)))); } catch (e) {}
   PS = { sub: subs[0], guide: { keys, subs, n, title }, qs, i: 0, res: [], st0: QE.stats(), xp0: QE.prog.xp };
   QE.busy = true;
@@ -273,6 +273,7 @@ function start(k, point) {
   const sub = anySub(k); if (!sub) return;
   const topicKeys = new Set(); SUBS.filter(x => x.topic === sub.topic).forEach(x => x.keys.forEach(y => topicKeys.add(y)));
   const qs = point ? QE.buildMission(new Set([point]), sub.keys) : QE.buildMission(sub.keys, topicKeys);
+  if (!qs.length) { drawPick(); return; }
   PS = { sub, point, qs, i: 0, res: [], st0: QE.stats(), xp0: QE.prog.xp };
   QE.busy = true;
   $('pick').classList.add('hidden'); $('done').classList.add('hidden'); $('quiz').classList.remove('hidden');
@@ -335,12 +336,18 @@ $('repBtn').onclick = () => {
   $('repSend').onclick = () => {
     if (!reason) return;
     if (REPORTED.size >= 10) { $('repMsg').textContent = 'That is the limit for this visit. Thank you!'; return; }
-    REPORTED.add(q.id); $('repSend').disabled = true;
+    $('repSend').disabled = true;
     const opts = PS.opts || [];
     QE.report(q, opts.map(o => o[0]), opts.findIndex(o => o[1]), PS.picked, reason, box.querySelector('textarea').value)
-      .then(() => { box.innerHTML = '<b>Thank you!</b> Your teacher will check this question.'; })
-      .catch(() => { box.innerHTML = 'It could not be sent right now. Please tell your teacher instead.'; });
-    $('repBtn').disabled = true; $('repBtn').textContent = 'Reported, thank you';
+      .then(() => {
+        REPORTED.add(q.id);
+        $('repBtn').disabled = true; $('repBtn').textContent = 'Reported, thank you';
+        box.innerHTML = '<b>Thank you!</b> Your teacher will check this question.';
+      })
+      .catch(() => {
+        $('repSend').disabled = false;
+        $('repMsg').textContent = 'Could not send right now — please try again or tell your teacher.';
+      });
   };
 };
 
@@ -351,13 +358,23 @@ async function finish() {
   QE.finishMission({ coins: metEffort ? 10 : right * 2, right, countDay: metEffort });
   QE.log('•', `Practice ${PS.point ? 'spec point ' + PS.point.slice(1) : PS.sub.key.slice(1) + ' ' + PS.sub.name}: ${right}/${PS.qs.length} right`);
   if (HW.id && !HW.a) await loadHw();
-  let hwRes = null;
+  let hwRes = null, hwErr = '';
+  const saveSpaced = async () => {
+    const fs = (window.firebase && firebase.firestore) ? firebase.firestore() : null;
+    hwRes = await CBSSchool.recordSpaced(fs, QE.user.uid, HW.id, HW.a, { n: PS.qs.length, right, mode: 'practice' });
+    HW.spaced = hwRes;
+    hwErr = '';
+    if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Homework');
+    if (window.CBSWork) CBSWork.refresh();
+  };
   if (HW.a) {
     if (CBSSchool.isSpaced(HW.a)) {
-      if (QE.user && (window.CBSNet || firebase.firestore)) {
-        try { hwRes = await CBSSchool.recordSpaced(firebase.firestore ? firebase.firestore() : null, QE.user.uid, HW.id, HW.a, { n: PS.qs.length, right, mode: 'practice' }); HW.spaced = hwRes; } catch (e) {}
+      if (metEffort && QE.user && (window.CBSNet || (window.firebase && firebase.firestore))) {
+        try { await saveSpaced(); } catch (e) {
+          hwErr = (e && e.message) || 'Could not reach Firebase';
+          if (window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Homework', detail: hwErr, retry: saveSpaced });
+        }
       }
-      if (!hwRes) { const prev = HW.spaced || { daysDone: 0, daysNeed: HW.a.days || 2, doneToday: false }; const dDone = prev.doneToday ? prev.daysDone : prev.daysDone + 1; hwRes = { state: dDone >= prev.daysNeed ? 'done' : 'started', daysDone: dDone, daysNeed: prev.daysNeed, doneToday: true }; }
     } else {
       hwRes = CBSSchool.progress(QE.prog, HW.a);
     }
@@ -371,7 +388,14 @@ async function finish() {
   const G = PS.guide;
   const reviseKeys = wrong.length ? [...new Set(wrong.map(r => r.q.s))] : (G ? G.subs.flatMap(x => [...x.keys]) : [...PS.sub.keys]);
   const studyGuides = lessonsForKeys(reviseKeys);
-  const hwBanner = HW.a && hwRes ? CBSSchool.hwDoneHtml(HW.a, hwRes, { mode: 'practice', continueId: 'hwCont' }) : '';
+  let hwBanner = '';
+  if (HW.a && CBSSchool.isSpaced(HW.a) && !metEffort) {
+    hwBanner = `<div class="card" style="border-color:#d97706;background:#fffbeb;margin-top:12px"><b>Almost there — today's homework didn't count yet.</b> Get at least ${minRight} right to log today's session.</div>`;
+  } else if (HW.a && hwErr) {
+    hwBanner = `<div class="card" style="border-color:#c8001e;background:#fef2f2;margin-top:12px"><b>Could not save today's homework</b> (${esc(hwErr)}). <button class="btn" id="hwRetry" style="margin-left:8px">Try saving again</button></div>`;
+  } else if (HW.a && hwRes) {
+    hwBanner = CBSSchool.hwDoneHtml(HW.a, hwRes, { mode: 'practice', continueId: 'hwCont' });
+  }
   const hwContinue = HW.a && hwRes && !CBSSchool.isSpaced(HW.a) && !hwRes.done;
   $('done').innerHTML = `<h1>${G ? esc(G.title || 'Study guide') : `${esc(PS.sub.subj)} ${PS.sub.key.slice(1)} · ${esc(PS.sub.name)}`}</h1>
     ${hwBanner}
@@ -383,6 +407,11 @@ async function finish() {
     ${wrong.length ? `<div class="card review" style="margin-top:12px"><h2 style="margin-top:0">Worth another look</h2><ul style="margin-left:18px">${wrong.map(r => `<li>${nuc(r.q.tf !== undefined ? 'True or false? ' + r.q.q : r.q.q)}<br><span class="small">${r.q.tf !== undefined ? `<b>${r.q.tf ? 'True' : 'False'}.</b> ` : `<b>${nuc(r.q.o[0])}.</b> `}${nuc(r.q.x)}</span></li>`).join('')}</ul></div>` : ''}
     <div class="acts">${hwContinue ? '' : `<button class="btn ${HW.a ? 'alt' : 'gold big'}" id="again">${G ? `Another ${G.n} →` : '10 more on this →'}</button>`}${studyGuides.map(r => `<a class="btn alt" href="${esc(r[2])}"><img src="/img/icons/res-lessons.svg" width="15" height="15" style="vertical-align:-2px;margin-right:4px" alt="">Revise: ${esc(r[1].replace(/\s*\(draft\)$/i, ''))} →</a>`).join('')}<a class="btn alt" href="${G || HW.a ? '/today/' : 'practice.html'}">${G || HW.a ? 'Back to To do' : 'Choose something else'}</a>${G || HW.a ? '' : '<a class="btn alt" href="/today/">To do</a>'}</div>
     <p class="small" style="margin-top:10px" id="saveNote">${QE.user ? 'Saving to your account…' : 'That was your free sample practice set! Sign in with Google (top right) to save your progress and unlock unlimited practice (new accounts are approved by your teacher).'}</p>`;
+  if ($('hwRetry')) $('hwRetry').onclick = async function () {
+    this.disabled = true; this.textContent = 'Saving…';
+    try { await saveSpaced(); this.closest('.card').outerHTML = CBSSchool.hwDoneHtml(HW.a, hwRes, { mode: 'practice', continueId: 'hwCont' }); }
+    catch (e) { this.disabled = false; this.textContent = 'Try saving again'; }
+  };
   const goAgain = () => {
     if (window.CBSAuth && !CBSAuth.checkMissionGate()) return;
     if (G) startGuide(G.keys, Math.min(G.n, hwRes && hwRes.target ? Math.max(5, hwRes.target - hwRes.got) : G.n), G.title);
@@ -409,7 +438,7 @@ boot(); QE.onChange(() => { boot(); if (HW.id && !HW.a) loadHw(); });
 if (HW.id) loadHw();
 /* Set by your teacher (17 Nov 2026): the student's unfinished set work for their year, at the top of the picker (js/school.js) */
 let SCH = null;
-const withinP = (p, ms) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), ms); Promise.resolve(p).then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
+const withinP = CBSUI.within;
 async function drawSet() {
   const box = $('setwork'); if (!box) return;
   const y = window.CBSYear && CBSYear.year;

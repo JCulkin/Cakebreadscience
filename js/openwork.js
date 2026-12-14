@@ -8,16 +8,11 @@
   const subs = [], KEY = 'cbs.work.';
   const W = window.CBSWork = { n: 0, late: 0, known: false, onChange(f) { subs.push(f); if (W.known) f(W); }, refresh: () => run(true) };
   const emit = () => { W.known = true; subs.forEach(f => { try { f(W); } catch (e) {} }); };
-  const within = (p, ms) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), ms); Promise.resolve(p).then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
+  const within = (p, ms) => window.CBSNet ? CBSNet.within(p, ms) : new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), ms); Promise.resolve(p).then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
   const load = src => new Promise(ok => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   let uid = null;
-  /* Realtime Database read via CBSNet (same-origin /_fb/rtdb HTTPS proxy on school Wi-Fi) */
-  function rtGet(path) {
-    if (window.CBSNet) return CBSNet.rtGet(path, 12000);
-    if (window.CBSSchool && CBSSchool.rtGet) return CBSSchool.rtGet(firebase.database(), path, 12000);
-    return within(firebase.database().ref(path).once('value').then(x => x.val()), 12000);
-  }
+  const rtGet = path => window.CBSNet ? CBSNet.rtGet(path, 12000) : (window.CBSSchool && CBSSchool.rtGet ? CBSSchool.rtGet(firebase.database(), path, 12000) : within(firebase.database().ref(path).once('value').then(x => x.val()), 12000));
   const FRESH = /^\/(today|work)\b|practice\.html|adventurer-mission\.html/.test(location.pathname);   // pages where work gets done: never trust the cache
   /* is this piece of work still open for this student (and needing action today)? */
   function open(a, id, u, d) {

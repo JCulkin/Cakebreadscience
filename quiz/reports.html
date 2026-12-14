@@ -50,6 +50,7 @@ textarea{width:100%;min-height:200px;font:13px monospace;margin-top:8px;padding:
   <div id="out"></div>
 </main>
 <script src="/js/firebase-config.js"></script>
+<script src="/js/cbs-ui.js"></script>
 <script src="/js/admin-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
@@ -65,8 +66,7 @@ textarea{width:100%;min-height:200px;font:13px monospace;margin-top:8px;padding:
 <script src="/js/diagq.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const strip = s => String(s || '').replace(/<[^>]+>/g, '');
+const { esc, strip } = CBSUI;
 const BYID = {}; QUESTIONS.forEach(q => BYID[q.id] = q);
 let user = null, data = {}, showDone = false;
 
@@ -116,7 +116,12 @@ function draw() {
   out.querySelectorAll('[data-fix]').forEach(b => b.onclick = async () => {
     const qid = b.dataset.fix, upd = {};
     Object.entries(data).forEach(([k, r]) => { if (r.qid === qid && !r.resolved) upd[k + '/resolved'] = true; });
-    try { await firebase.database().ref('specQuizReports').update(upd); } catch (e) { alert('Could not save: ' + e.message); }
+    try {
+      if (window.CBSNet && CBSNet.rtUpdate) await CBSNet.rtUpdate('specQuizReports', upd, 10000);
+      else await firebase.database().ref('specQuizReports').update(upd);
+      Object.keys(upd).forEach(k => { const id = k.split('/')[0]; if (data[id]) data[id].resolved = true; });
+      draw();
+    } catch (e) { alert('Could not save: ' + e.message); }
   });
 }
 
@@ -125,7 +130,7 @@ function copyForClaude() {
   const text = 'Breadventure Land reported questions (please check each, fix what is wrong in questions.js without changing ids, and tell me what you changed):\n\n' +
     gs.map(g => {
       const q = BYID[g.qid];
-      const cur = q && !q.gen ? `Current: ${strip(q.q)} | Options: ${('tf' in q ? ['True', 'False'] : q.o).map(strip).join(' / ')} | Marked answer: ${'tf' in q ? (q.tf ? 'True' : 'False') : strip(q.o[0])}` : q ? 'Randomised calculation' : String(g.qid).startsWith('fc:') ? 'Flashcard' : 'Not in bank';
+      const cur = q && !q.gen ? `Current: ${strip(q.q)} | Options: ${('tf' in q ? ['True', 'False'] : q.o).map(strip).join(' / ')} | Marked answer: ${'tf' in q ? (q.tf ? 'True' : 'False') : strip(q.o[0])}` : q && q.dg ? 'Procedural diagram question' : q ? 'Randomised calculation' : String(g.qid).startsWith('fc:') ? 'Flashcard' : 'Not in bank';
       return `${g.qid} (${g.open} report${g.open > 1 ? 's' : ''})\n  ${cur}\n` + g.reps.filter(r => !r.resolved).map(r => `  - ${r.reason}${r.comment ? ': "' + r.comment + '"' : ''}${r.shown && ((q && q.gen) || !q) ? ` [saw: ${strip(r.shown)} | ${(r.options || []).map(strip).join(' / ')}${r.seed ? ` | ${q && q.dg ? 'diagram' : ''} seed ${r.seed}` : ''}]` : ''}`).join('\n');
     }).join('\n\n');
   navigator.clipboard.writeText(text).then(() => alert('Copied ' + gs.length + ' questions. Paste them into a chat.'), () => {
@@ -141,8 +146,14 @@ try {
     if ($('adminNav')) $('adminNav').hidden = !ok;
     if (!u) return draw();
     if (!ok) { $('out').innerHTML = '<p class="note">This page is for admins only.</p>'; return; }
-    firebase.database().ref('specQuizReports').on('value', s => { data = s.val() || {}; draw(); },
-      e => { $('out').innerHTML = `<p class="note">Could not read reports (${esc(e.message)}). The Realtime Database rules need to allow admins to read <code>specQuizReports</code>.</p>`; });
+    if (window.CBSNet && CBSNet.rtGet) {
+      CBSNet.rtGet('specQuizReports', 12000).then(v => { data = v || {}; draw(); })
+        .catch(e => { $('out').innerHTML = `<p class="note">Could not read reports (${esc(e.message)}).</p>`; });
+    }
+    if (firebase.database) {
+      firebase.database().ref('specQuizReports').on('value', s => { data = s.val() || {}; draw(); },
+        e => { if (!Object.keys(data).length) $('out').innerHTML = `<p class="note">Could not read reports (${esc(e.message)}). The Realtime Database rules need to allow admins to read <code>specQuizReports</code>.</p>`; });
+    }
   });
 } catch (e) { authBar(); }
 </script>

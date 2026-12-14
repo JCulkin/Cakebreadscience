@@ -51,7 +51,7 @@
     </style>
 </head>
 <body class="c-da">
-<script src="/printables/worksheets/diff/banner.js" defer></script>
+<script>if(!/^(www\.)?cakebreadscience\.com$/i.test(location.hostname)){var s=document.createElement('script');s.src='/printables/worksheets/diff/banner.js';s.defer=true;document.head.appendChild(s);}</script>
     <div class="container">
         <header>
             <h1><img class="hdr-ic" src="/img/icons/hdr-worksheets.svg" alt="">Science Worksheets</h1>
@@ -95,6 +95,7 @@
                         <div class="resource-item" data-c="skip"><a href="chemistry/ks4/1e2_moles_1.html"><span>1e2 — Moles 1<span class="cchip da adm">Double Award only</span><span class="rev">Under review</span></span><span class="spec-text">1.27, 1.28</span></a></div>
                         <div class="resource-item" data-c="skip"><a href="chemistry/ks4/1e3_reacting_masses.html"><span>1e3 — Reacting masses and percentage yield<span class="cchip da adm">Double Award only</span><span class="rev">Under review</span></span><span class="spec-text">1.29, 1.30</span></a></div>
                         <div class="resource-item" data-c="skip"><a href="chemistry/ks4/1e4_empirical_formulae.html"><span>1e4 — Empirical and molecular formulae<span class="cchip da adm">Double Award only</span><span class="rev">Under review</span></span><span class="spec-text">1.31–1.33, 1.36</span></a></div>
+                        <div class="resource-item" data-c="skip"><a href="chemistry/ks4/1e5_moles_2.html"><span>1e5 — Moles 2: mixed calculations<span class="cchip da adm">Double Award only</span><span class="rev">Under review</span></span><span class="spec-text">1.27–1.33</span></a></div>
                         <div class="resource-item" data-c="da"><a href="chemistry/ks4/1fg1_bonding_electrons_charge.html"><span>1fg1 — Bonding: electrons and charge<span class="cchip da adm">Double Award</span></span><span class="spec-text">1.37–1.40, 1.44–1.46</span></a></div>
                         <div class="resource-item layer" data-c="sa"><a href="chemistry/ks4/1fg1_bonding_electrons_charge_sa.html"><span><span class="cchip sa">Single Award</span><span class="sa-name">1fg1 — Bonding: electrons and charge</span></span><span class="spec-text">1.37–1.39, 1.44</span></a></div>
                         <div class="resource-item" data-c="da"><a href="chemistry/ks4/1fg2_structure_properties.html"><span>1fg2 — Structure and properties<span class="cchip da adm">Double Award</span><span class="rev">Under review</span></span><span class="spec-text">1.41–1.43, 1.47–1.51</span></a></div>
@@ -106,7 +107,6 @@
                         <div class="resource-item" data-c="da"><a href="chemistry/ks4/2d_reactivity_series.html"><span>2d — The reactivity series<span class="cchip da adm">Double Award</span><span class="rev">Under review</span></span><span class="spec-text">2.15–2.21</span></a></div>
                         <div class="resource-item layer" data-c="sa"><a href="chemistry/ks4/2d_reactivity_series_sa.html"><span><span class="cchip sa">Single Award</span><span class="sa-name">2d — The reactivity series</span><span class="rev">Under review</span></span><span class="spec-text">2.15, 2.17–2.19</span></a></div>
                         <div class="resource-item" data-c="skip"><a href="chemistry/ks4/2f_making_salts.html"><span>2f — Making salts<span class="cchip da adm">Double Award only</span><span class="rev">Under review</span></span><span class="spec-text">2.34–2.39, 2.42</span></a></div>
-                        <div class="resource-item" data-c="skip"><a href="chemistry/ks4/1e5_moles_2.html"><span>1e5 — Moles 2: mixed calculations<span class="cchip da adm">Double Award only</span><span class="rev">Under review</span></span><span class="spec-text">1.27–1.33</span></a></div>
                     </div>
                 </div>
             </div>
@@ -262,7 +262,7 @@
       g.hidden = it.length > 0 && [...it].every(r => getComputedStyle(r).display === 'none'); }); };
   document.querySelectorAll('#admbar button').forEach(b => b.onclick = () => set(b.dataset.v));
   /* preview deploys (deploy-preview-N--…netlify.app) and localhost: admin view, since signing in there is awkward (user, 19 Nov) */
-  const preview = /--cakebreadscience\.netlify\.app$|^localhost$|^127\./.test(location.hostname);
+  const preview = !/^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
   if (preview) { document.body.classList.add('is-admin'); set('admin'); return; }
   try {
     firebase.auth().onAuthStateChanged(u => {

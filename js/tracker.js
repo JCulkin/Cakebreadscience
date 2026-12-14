@@ -16,8 +16,8 @@
    questing-engine.js, /js/spec-index.js, /js/school.js, /js/year.js, /js/spec-legacy.js. */
 (function () {
   const $ = id => document.getElementById(id);
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const within = (p, ms) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), ms); Promise.resolve(p).then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
+  const esc = s => window.CBSUI ? CBSUI.esc(s) : String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const within = (p, ms) => window.CBSNet ? CBSNet.within(p, ms) : new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), ms); Promise.resolve(p).then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
   const root = $('tracker'); if (!root) return;
   const VIEW = root.dataset.view || 'subject';
   const SUBJ = { biology: 'Biology', chemistry: 'Chemistry', physics: 'Physics' };
@@ -78,18 +78,21 @@
   }
   async function saveRemote(migrated) {
     if (!uid || !Object.keys(pending).length) return;
+    const saveUid = uid;
+    const uk = 'cbs.tracker.unsynced.' + saveUid;
     const body = { conf: pending, confAt: Date.now() }; if (migrated) body.confMigrated = true;
     const sent = pending; pending = {};
-    const uns = Object.assign(readLocal(unKey()), sent);
-    try { localStorage.setItem(unKey(), JSON.stringify(uns)); } catch (e) {}
+    const uns = Object.assign(readLocal(uk), sent);
+    try { localStorage.setItem(uk, JSON.stringify(uns)); } catch (e) {}
     try {
-      if (window.CBSNet) await CBSNet.fsSetMerge('specProgress', uid, body, { ms: 8000, mergeMaps: ['conf'] });
-      else await within(firebase.firestore().collection('specProgress').doc(uid).set(body, { merge: true }), 8000);
-      const left = readLocal(unKey()); Object.keys(sent).forEach(k => { if (left[k] === sent[k]) delete left[k]; });
-      try { Object.keys(left).length ? localStorage.setItem(unKey(), JSON.stringify(left)) : localStorage.removeItem(unKey()); } catch (e) {}
-      if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Spec Tracker');
+      if (window.CBSNet) await CBSNet.fsSetMerge('specProgress', saveUid, body, { ms: 8000, mergeMaps: ['conf'] });
+      else await within(firebase.firestore().collection('specProgress').doc(saveUid).set(body, { merge: true }), 8000);
+      const left = readLocal(uk); Object.keys(sent).forEach(k => { if (left[k] === sent[k]) delete left[k]; });
+      try { Object.keys(left).length ? localStorage.setItem(uk, JSON.stringify(left)) : localStorage.removeItem(uk); } catch (e) {}
+      if (uid === saveUid && window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Spec Tracker');
     } catch (e) {
       console.warn('tracker: confidence not saved yet (will retry)', e);
+      if (uid !== saveUid) return;
       pending = Object.assign({}, sent, pending);
       if (window.CBSNet && CBSNet.reportSaveFailure) {
         CBSNet.reportSaveFailure({ area: 'Spec Tracker', detail: (e && e.message) || e, retry: () => saveRemote(migrated) });
@@ -106,8 +109,15 @@
   let TAUGHT = {}, YEAR = null;
   async function loadTaught() {
     YEAR = window.CBSYear && CBSYear.year;
-    if (!YEAR || !window.CBSSchool || !window.firebase || !firebase.database) { TAUGHT = {}; drawAll(); return; }
-    try { const d = await within(CBSSchool.load(firebase.database()), 6000); TAUGHT = d.taught['Y' + YEAR] || {}; } catch (e) { TAUGHT = {}; }
+    if (!YEAR || !window.CBSSchool || ((!window.firebase || !firebase.database) && !window.CBSNet)) { TAUGHT = {}; drawAll(); return; }
+    try {
+      const rt = window.firebase && firebase.database ? firebase.database() : null;
+      const d = await within(CBSSchool.load(rt), 12000);
+      TAUGHT = (d && d.taught && d.taught['Y' + YEAR]) || {};
+    } catch (e) {
+      const c = CBSSchool.cached && CBSSchool.cached();
+      TAUGHT = (c && c.taught && c.taught['Y' + YEAR]) || {};
+    }
     drawAll();
   }
 
@@ -145,7 +155,11 @@
       const c = e.target.closest('[data-conf]'); if (c) { setConf(c.closest('.tr-pt').dataset.k, +c.dataset.conf); return; }
       const r = e.target.closest('[data-res]'); if (r) { const box = r.closest('.tr-pt').querySelector('.tr-res'); box.hidden = !box.hidden; r.setAttribute('aria-expanded', !box.hidden); }
     });
-    if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) setTimeout(() => { t.scrollIntoView({ block: 'center' }); t.classList.add('flash'); }, 300); }
+    if (location.hash) {
+      let hid = ''; try { hid = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+      const t = hid ? document.getElementById(hid) : null;
+      if (t) setTimeout(() => { t.scrollIntoView({ block: 'center' }); t.classList.add('flash'); }, 300);
+    }
   }
   function row(p, sk) {
     const k = p.key, res = resOf(k), nc = cardsOf(k), kws = kwOf(k), hasQ = QEx() && QEx().POINT_QS[k];
@@ -227,4 +241,5 @@
     firebase.auth().onAuthStateChanged(u => { loadConf(u); });
   } catch (e) { loadConf(null); }
   if (window.CBSYear) CBSYear.onChange(() => loadTaught());
+  if (window.CBSMode) CBSMode.onChange(() => { if (VIEW !== 'overview') { buildSubject(); drawAll(); } });
 })();

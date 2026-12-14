@@ -375,10 +375,10 @@
       "file": "P1c.json",
       "questions": 6,
       "marks": 32,
-      "saQuestions": 3,
-      "daOnlyQuestions": 3,
-      "saMarks": 12,
-      "daOnlyMarks": 20
+      "saQuestions": 2,
+      "daOnlyQuestions": 4,
+      "saMarks": 10,
+      "daOnlyMarks": 22
     },
     {
       "code": "P2b",

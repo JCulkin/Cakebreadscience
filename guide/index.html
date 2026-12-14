@@ -50,15 +50,23 @@ main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
     if (window.CBSNet) return CBSNet.rtGet('school/guides/' + id, 15000);
     return (await firebase.database().ref('school/guides/' + id).once('value')).val();
   }
+  let loadedGuide = null;
+  function paintGuide() {
+    if (!loadedGuide) return;
+    $('box').innerHTML = `<div class="paper">${CBSGuide.render(loadedGuide, 'online')}</div>`;
+    $('printBtn').hidden = false;
+  }
+  if (window.CBSMode) CBSMode.onChange(paintGuide);
   if (!id) return note('No study guide chosen. <a href="/today/">Back to To do</a>');
   try {
     if (!window.firebase || !window.firebaseConfig) throw new Error('no firebase');
     if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
     firebase.auth().onAuthStateChanged(async u => {
-      if (!u) return note('<b>Sign in</b> (top right) to see this study guide.');
-      try { const g = await get(u); if (!g) return note('This study guide has been taken down. <a href="/today/">Back to To do</a>');
+      if (!u) { loadedGuide = null; $('printBtn').hidden = true; return note('<b>Sign in</b> (top right) to see this study guide.'); }
+      try { const g = await get(u); if (!g) { loadedGuide = null; $('printBtn').hidden = true; return note('This study guide has been taken down. <a href="/today/">Back to To do</a>'); }
+        loadedGuide = g;
         document.title = (g.title || 'Study guide') + ' | Cakebread Science';
-        $('box').innerHTML = `<div class="paper">${CBSGuide.render(g, 'online')}</div>`; $('printBtn').hidden = false;
+        paintGuide();
       } catch (e) { note("Couldn't load the study guide just now. Check your connection and reload. If it keeps happening at school, the network may be blocking part of Firebase."); }
     });
   } catch (e) { note("Couldn't load the study guide just now (Firebase didn't load)."); }

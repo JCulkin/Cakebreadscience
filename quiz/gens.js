@@ -181,7 +181,7 @@ eqGen('P1.10-g1', r => { const v = r.pick([4, 6, 8, 10, 12, 20]), a = r.pick([1,
   return { q: `An object starts from rest and accelerates at ${a} m/s² over a distance of ${R.n(s)} m. What is its final speed?`, ans: v, wrong: [v * v, 2 * a * s / 2, Math.sqrt(a * s)], unit: 'm/s', x: `v² = u² + 2as = 0 + 2 × ${a} × ${R.n(s)} = ${v * v}, so v = √${v * v} = <b>${v} m/s</b>.` }; });
 eqGen('P1.15-g1', r => { const a = r.pick([20, 35, 50, 80, 120, 300]), b = r.pick([5, 10, 15, 25, 40, 100]), same = r.int(0, 1);
   return { q: same ? `Two forces of ${a} N and ${b} N act on an object in the same direction. What is the resultant force?` : `A force of ${a} N acts to the right and a force of ${b} N acts to the left. What is the size of the resultant force?`,
-    ans: same ? a + b : Math.abs(a - b), wrong: same ? [Math.abs(a - b), a * b, (a + b) / 2] : [a + b, a * b, (a + b) / 2], unit: 'N', x: same ? `Same direction: add. ${a} + ${b} = <b>${a + b} N</b>.` : `Opposite directions: subtract. ${a} − ${b} = <b>${Math.abs(a - b)} N</b> ${a > b ? 'to the right' : 'to the left'}.` }; });
+    ans: same ? a + b : Math.abs(a - b), wrong: same ? [Math.abs(a - b), a * b, (a + b) / 2] : [a + b, a * b, (a + b) / 2], unit: 'N', x: same ? `Same direction: add. ${a} + ${b} = <b>${a + b} N</b>.` : `Opposite directions: subtract. ${Math.max(a, b)} − ${Math.min(a, b)} = <b>${Math.abs(a - b)} N</b> ${a > b ? 'to the right' : 'to the left'}.` }; });
 eqGen('P1.17-g1', r => { const m = r.pick([2, 5, 10, 50, 80, 1000, 1200, 1500]), a = r.pick([0.5, 2, 3, 4, 5]), F = m * a;
   return r.int(0, 1) ? { q: `What resultant force gives a ${m} kg object an acceleration of ${a} m/s²?`, ans: F, wrong: [m / a, a / m, m + a], unit: 'N', x: `F = m × a = ${m} × ${a} = <b>${R.n(F)} N</b>.` }
     : { q: `A resultant force of ${R.n(F)} N acts on a ${m} kg object. What is its acceleration?`, ans: a, wrong: [F * m, m / F, F - m], unit: 'm/s²', x: `a = F ÷ m = ${R.n(F)} ÷ ${m} = <b>${a} m/s²</b>.` }; });
@@ -295,13 +295,14 @@ eqGen('B2.50-g1', r => {
     x: `There are 60 ÷ ${sec} = ${mult} lots of ${sec} s in 1 minute, so ${count} × ${mult} = <b>${bpm} breaths/min</b>.` };
 });
 eqGen('B2.66-g1', r => {
-  const rest = r.pick([60, 64, 70, 72, 75, 80]), pct = r.pick([25, 40, 50, 60, 75, 100]), ex = +(rest * (1 + pct / 100)).toFixed(1);
+  const [rest, pct] = r.pick([[60, 25], [60, 50], [60, 75], [64, 25], [64, 50], [70, 40], [70, 50], [70, 60], [72, 25], [72, 50], [75, 40], [75, 60], [80, 25], [80, 50], [80, 75], [80, 100]]);
+  const inc = Math.round(rest * pct / 100), ex = rest + inc;
   if (r.int(0, 1)) return { q: `Adrenaline increases a runner's resting heart rate of ${rest} bpm by ${pct}%. What is their new heart rate?`,
-    ans: ex, wrong: [rest + pct, +(rest * pct / 100).toFixed(1), rest * 2 === ex ? ex + 15 : rest * 2, rest], unit: 'bpm',
-    x: `Increase = ${pct}% of ${rest} = ${R.n(rest * pct / 100)} bpm. New heart rate = ${rest} + ${R.n(rest * pct / 100)} = <b>${R.n(ex)} bpm</b>.` };
-  return { q: `During exercise, a cyclist's heart rate rises from ${rest} bpm to ${R.n(ex)} bpm. What is the percentage increase?`,
-    ans: pct, wrong: [ex - rest, +((ex - rest) / ex * 100).toFixed(1), +(ex / rest * 100).toFixed(0), pct / 2], unit: '%',
-    x: `Increase = ${R.n(ex)} − ${rest} = ${R.n(ex - rest)} bpm. Percentage increase = (${R.n(ex - rest)} ÷ ${rest}) × 100 = <b>${pct}%</b>.` };
+    ans: ex, wrong: [rest + pct, inc, rest * 2 === ex ? ex + 15 : rest * 2, rest], unit: 'bpm',
+    x: `Increase = ${pct}% of ${rest} = ${inc} bpm. New heart rate = ${rest} + ${inc} = <b>${ex} bpm</b>.` };
+  return { q: `During exercise, a cyclist's heart rate rises from ${rest} bpm to ${ex} bpm. What is the percentage increase?`,
+    ans: pct, wrong: [inc, +((inc / ex) * 100).toFixed(1), Math.round((ex / rest) * 100), pct / 2], unit: '%',
+    x: `Increase = ${ex} − ${rest} = ${inc} bpm. Percentage increase = (${inc} ÷ ${rest}) × 100 = <b>${pct}%</b>.` };
 });
 eqGen('B3.25-g1', r => {
   const cross = r.pick([
@@ -468,18 +469,18 @@ eqGen('P4.15-g1', r => {
       x: `Initial KE = GPE at top: ½mv² = mgh → h = v² ÷ (2g) = ${v * v} ÷ 20 = <b>${h} m</b>.` };
 }, true);
 G('P7.8-g1', r => {
-  const parents = [['Ra', 88, 226, 'Rn', 86, 'Ac', 89], ['U', 92, 238, 'Th', 90, 'Np', 93], ['Po', 84, 210, 'Pb', 82, 'Bi', 85], ['C', 6, 14, 'Be', 4, 'N', 7], ['Sr', 38, 90, 'Kr', 36, 'Y', 39], ['Am', 95, 241, 'Np', 93, 'Cm', 96]];
-  const [pEl, z, a, aEl, az, bEl, bz] = r.pick(parents), alpha = z > 50 ? r.int(0, 1) : 0;
+  const parents = [['Ra', 88, 226, 'Rn', 86, 'Ac', 89, 'Fr'], ['U', 92, 238, 'Th', 90, 'Np', 93, 'Pa'], ['Po', 84, 210, 'Pb', 82, 'At', 85, 'Bi'], ['C', 6, 14, 'Be', 4, 'N', 7, 'B'], ['Sr', 38, 90, 'Kr', 36, 'Y', 39, 'Rb'], ['Am', 95, 241, 'Np', 93, 'Cm', 96, 'Pu']];
+  const [pEl, z, a, aEl, az, bEl, bz, mEl] = r.pick(parents), alpha = z > 50 ? r.int(0, 1) : 0;
   const nuc = (A, Z, E) => `<span class="nuc"><sup>${A}</sup><sub>${Z}</sub>${E}</span>`;
   if (alpha) {
     const right = nuc(a - 4, az, aEl);
     return { q: `Nucleus ${nuc(a, z, pEl)} decays by emitting an alpha (α) particle. Which daughter nucleus is formed?`,
-      o: [right, nuc(a, z + 1, bEl), nuc(a - 2, z - 4, aEl), nuc(a - 4, z, pEl)],
+      o: [right, nuc(a, bz, bEl), nuc(a - 2, az, aEl), nuc(a - 4, z, pEl)],
       x: `An α particle is <span class="nuc"><sup>4</sup><sub>2</sub>He</span>: mass number drops by 4 (${a} → ${a - 4}) and proton number drops by 2 (${z} → ${az}), giving <b>${right}</b>.` };
   }
   const right = nuc(a, bz, bEl);
   return { q: `Nucleus ${nuc(a, z, pEl)} decays by emitting a beta (β⁻) particle. Which daughter nucleus is formed?`,
-    o: [right, nuc(a, z - 1, aEl), nuc(a - 1, bz, bEl), nuc(a - 4, z - 2, aEl)],
+    o: [right, nuc(a, z - 1, mEl), nuc(a - 1, bz, bEl), nuc(a - 4, az, aEl)],
     x: `In β⁻ decay a neutron turns into a proton + electron: mass number stays ${a} and proton number increases by 1 (${z} → ${bz}), giving <b>${right}</b>.` };
 }, true);
 eqGen('P7.13-g2', r => {

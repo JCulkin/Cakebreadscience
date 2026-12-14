@@ -201,6 +201,7 @@
       var so = overlay.querySelector('#cbsAuthOut');
       if (so) so.onclick = function () {
         clearCache();
+        if (window.CBSNet && CBSNet.clearSession) CBSNet.clearSession();
         if (window.firebase && firebase.auth) firebase.auth().signOut();
       };
       var pv = overlay.querySelector('#cbsAuthPv');
@@ -330,13 +331,17 @@
   }
 
   function hasExistingActivity(doc) {
+    if (window.CBSNet && CBSNet.hasExistingActivity) return CBSNet.hasExistingActivity(doc);
     if (!doc || !doc.exists) return false;
     var d = doc.data() || {};
-    if ([8, 9, 10, 11].indexOf(d.year) >= 0) return true;
+    if ([8, 9, 10, 11].indexOf(Number(d.year)) >= 0) return true;
     if (d.specQuiz && (d.specQuiz.xp || d.specQuiz.missions || (d.specQuiz.q && Object.keys(d.specQuiz.q).length))) return true;
     if (d.progress && Object.keys(d.progress).length) return true;
     if (d.specSubjects && Object.keys(d.specSubjects).length) return true;
     if (d.longAnswers && Object.keys(d.longAnswers).length) return true;
+    if (d.work && Object.keys(d.work).length) return true;
+    if (d.notesRead && Object.keys(d.notesRead).length) return true;
+    if (d.pastPaperClaims && Object.values(d.pastPaperClaims).some(Boolean)) return true;
     if (d.questing && (d.questing.coins || (d.questing.bag && d.questing.bag.length))) return true;
     return false;
   }
@@ -418,11 +423,13 @@
         var rtHeard = false, pollId = null, lastErr = '';
         var stopPoll = function () { if (pollId) { clearInterval(pollId); pollId = null; } };
         var rtTimer = enforce ? setTimeout(function () {
+          if (state.user !== u) return;
           if (!rtHeard && state.status !== 'approved') {
             state.status = 'offline'; state.reason = 'rtdb-timeout'; emit();
             if (shouldEnforceNow()) renderOffline(u, lastErr || 'Timed out checking gameAccess (8s)');
           }
         }, 8000) : null;
+        var clearRtTimer = function () { if (rtTimer) { clearTimeout(rtTimer); rtTimer = null; } };
 
         var checkedGrandfather = false;
         var handleAccess = function (v) {
@@ -461,8 +468,8 @@
           if (checkedGrandfather) return;
           checkedGrandfather = true;
           var fsCheck = window.CBSNet
-            ? CBSNet.fsGet('users', u.uid, 6000).catch(function () { return null; })
-            : (firebase.firestore ? firebase.firestore().collection('users').doc(u.uid).get().catch(function () { return null; }) : Promise.resolve(null));
+            ? CBSNet.fsGet('users', u.uid, 7000)
+            : (firebase.firestore ? firebase.firestore().collection('users').doc(u.uid).get() : Promise.reject(new Error('Firestore unavailable')));
           fsCheck.then(function (doc) {
             if (state.user !== u) return;
             if (hasExistingActivity(doc)) {
@@ -485,6 +492,11 @@
                 CBSNet.rtGet('gameAccess/' + u.uid, 6000).then(handleAccess).catch(function (e) { console.warn('[auth-gate] gameAccess poll failed', e); });
               }, 5000);
             }
+          }).catch(function (e) {
+            if (state.user !== u) return;
+            checkedGrandfather = false;
+            state.status = 'offline'; state.reason = 'fs-timeout'; emit();
+            if (shouldEnforceNow()) renderOffline(u, (e && e.message) || 'Could not check your existing account');
           });
         };
         var onVal = function (snap) { handleAccess(snap.val()); };
@@ -496,9 +508,9 @@
         }
         if (ref) {
           ref.on('value', onVal, onErr);
-          rtUnsub = function () { stopPoll(); ref.off('value', onVal); };
+          rtUnsub = function () { clearRtTimer(); stopPoll(); ref.off('value', onVal); };
         } else {
-          rtUnsub = stopPoll;
+          rtUnsub = function () { clearRtTimer(); stopPoll(); };
         }
       });
     });

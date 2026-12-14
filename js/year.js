@@ -67,12 +67,14 @@
         x.setAttribute('aria-pressed', String(on));
       });
     });
-    bg.querySelectorAll('[data-y]').forEach(b => b.onclick = () => {
+    const yBtns = [...bg.querySelectorAll('[data-y]')];
+    yBtns.forEach(b => b.onclick = () => {
       const y = +b.dataset.y;
       const body = { year: y, yearAt: Date.now(), yearBy: 'self', settings: { plainMode } };
+      yBtns.forEach(x => x.disabled = true);
       (window.CBSNet ? CBSNet.fsSetMerge('users', Y.uid, body, { ms: 8000, mergeMaps: ['settings'] }) : fs.collection('users').doc(Y.uid).set(body, { merge: true }))
         .then(() => { Y.year = y; writeYearCache(Y.uid, y); if (window.CBSMode) CBSMode.set(plainMode, { localOnly: true }); close(); emit(); if (window.CBSWork) CBSWork.refresh(); })
-        .catch(e => { const er = bg.querySelector('.err'); er.hidden = false; er.textContent = 'Could not save: ' + (e.code || e.message); });
+        .catch(e => { yBtns.forEach(x => x.disabled = false); const er = bg.querySelector('.err'); er.hidden = false; er.textContent = 'Could not save: ' + (e.code || e.message); });
     });
   }
   function start() {
@@ -82,7 +84,7 @@
       fs = window.CBSNet ? CBSNet.fsDb() : (firebase.firestore ? firebase.firestore() : null);
       firebase.auth().onAuthStateChanged(u => {
         Y.uid = u ? u.uid : null; Y.year = null; Y.known = false;
-        if (!u) { emit(); return; }
+        if (!u) { const old = document.querySelector('.cbs-year-bg'); if (old) old.remove(); emit(); return; }
         /* Use cached year immediately so To do / Upcoming tests never vanish while school Wi-Fi is slow */
         const cached = readYearCache(u.uid);
         if (cached) { Y.year = cached; emit(); }

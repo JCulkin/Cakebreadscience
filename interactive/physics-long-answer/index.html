@@ -348,6 +348,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
 <script src="/js/account.js" data-bar data-back="/printables/booklets/" data-back-label="Exam booklets" data-section="Physics 6-markers"></script>
+<script src="/js/course.js"></script>
 <script src="questions-data.js"></script>
 <script src="tracker.js"></script>
 <script>
@@ -356,7 +357,24 @@ const painters = [];
 const root = document.getElementById("questions");
 const nav = document.getElementById("contents");
 
-TOPICS.forEach(t => {
+function specPts(specStr) {
+  const pts = [];
+  String(specStr || "").replace(/(\d+)\.(\d+)(?:\s*[–-]\s*(?:\d+\.)?(\d+))?/g, (_, maj, a, b) => {
+    const lo = +a, hi = b ? +b : lo;
+    for (let n = lo; n <= hi; n++) pts.push(`P${maj}.${n}`);
+  });
+  return pts;
+}
+const SA_MODE = !!(window.CBSCourse && CBSCourse.sa && CBSCourse.SA);
+const ACTIVE_TOPICS = SA_MODE
+  ? TOPICS.map(t => ({ ...t, questions: t.questions.filter(q => { const pts = specPts(q.spec); return !pts.length || pts.some(p => CBSCourse.SA.has(p)); }) })).filter(t => t.questions.length)
+  : TOPICS;
+if (SA_MODE) {
+  const hp = document.querySelector("header p");
+  if (hp) hp.textContent = "Edexcel International GCSE Science (Single Award) · 4–6 mark questions";
+}
+
+ACTIVE_TOPICS.forEach(t => {
   nav.insertAdjacentHTML("beforeend",
     `<li style="--c:${t.color}"><span class="num">${t.num}</span><a href="#${t.id}">${t.name}</a> <span class="n">· ${t.questions.length} questions</span></li>`);
   root.insertAdjacentHTML("beforeend",
@@ -509,12 +527,12 @@ const MODES = {
 };
 
 function buildCovers(mode) {
-  const total = TOPICS.reduce((a, t) => a + t.questions.length, 0);
+  const total = ACTIVE_TOPICS.reduce((a, t) => a + t.questions.length, 0);
 
   // Page numbers are exact for worksheets: covers are pages 1–2, then
   // two questions per page (or one per page with guidance).
   let page = 3;
-  const rows = TOPICS.map(t => {
+  const rows = ACTIVE_TOPICS.map(t => {
     const n = t.questions.length;
     const start = page;
     page += mode === "guided" ? n : Math.ceil(n / 2);
@@ -528,12 +546,12 @@ function buildCovers(mode) {
   document.getElementById("coverTitle").innerHTML = `
     <div class="ct-hero">
       <img class="ct-art" src="../../printables/booklets/assets/covers/physics-6-markers-bw.svg" alt="">
-      <div class="ct-board">Edexcel International GCSE Science (Double Award)</div>
+      <div class="ct-board">Edexcel International GCSE ${SA_MODE ? "Science (Single Award)" : "Science (Double Award)"}</div>
       <div class="ct-title">Physics</div>
       <div class="ct-sub">Long Answer Practice</div>
     </div>
     <p class="ct-desc">${total} exam-style 4–6 mark questions covering every topic in Physics sections 1–8, in specification order.</p>
-    <div class="ct-strip">${TOPICS.map(t => `<div style="background:${t.color}"><b>${t.num}</b>${t.name}</div>`).join("")}</div>
+    <div class="ct-strip">${ACTIVE_TOPICS.map(t => `<div style="background:${t.color}"><b>${t.num}</b>${t.name}</div>`).join("")}</div>
     <span class="ct-edition">${MODES[mode].label}</span>
     <div class="ct-name">
       <div>Name</div><div>Class</div><div>Teacher</div>

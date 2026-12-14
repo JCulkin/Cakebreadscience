@@ -55,8 +55,9 @@
   const cache = get(KEY);
   const teacherPage = /^\/(admin|guide)(\/|$)/.test(location.pathname) || window.QE_PASSIVE;
   const sa = !teacherPage && !!cache && cache.c === 'SA' && cache.u && cache.u === get(UID);
+  const SA_DA_CARDS = { 'B2.3': 1, 'C2.19': 1, 'C2.28': 3, 'C2.48': 2, 'C4.2': 1, 'C4.45': 1, 'P2.9': 4 };
   const C = window.CBSCourse = {
-    sa, SA, DA_ONLY, SA_TEXT,
+    sa, SA, DA_ONLY, SA_TEXT, SA_DA_CARDS,
     label: sa ? 'Science (Single Award)' : 'Science (Double Award)',
     exam: sa ? '3 papers (Biology, Chemistry, Physics), each 1 h 10 min and 60 marks' : '',
     has: key => !sa || !key || SA.has(key),
@@ -67,7 +68,7 @@
     keepQ: q => !sa || C.inSA(q),
     prune, update
   };
-  let done = { spec: false, qs: false, cards: false };
+  let done = { spec: false, qs: false, cards: false, sidx: false };
   function prune() {
     if (!sa) return;
     if (!done.spec && typeof SPEC !== 'undefined') { done.spec = true;
@@ -78,7 +79,6 @@
     if (!done.qs && typeof QUESTIONS !== 'undefined') { done.qs = true;
       for (let i = QUESTIONS.length - 1; i >= 0; i--) if (!C.keepQ(QUESTIONS[i])) QUESTIONS.splice(i, 1); }
     /* daOnly flashcards on narrowed SA points: subtract so SA students don't see dead links (e.g. C4.45 has 1 DA-only card) */
-    const SA_DA_CARDS = { 'B2.3': 1, 'C2.19': 1, 'C2.28': 3, 'C2.48': 2, 'C4.2': 1, 'C4.45': 1, 'P2.9': 4 };
     if (!done.cards && typeof CARD_COUNTS !== 'undefined') { done.cards = true;
       Object.keys(CARD_COUNTS).forEach(k => {
         if (/^[BCP]\d/.test(k)) {
@@ -87,22 +87,27 @@
         }
       }); }
     const sidx = typeof SPEC_INDEX !== 'undefined' ? SPEC_INDEX : window.SPEC_INDEX;
-    if (sidx && sidx.pts) Object.keys(sidx.pts).forEach(k => {
-      if (!SA.has(k)) delete sidx.pts[k];
-      else if (SA_DA_CARDS[k] && sidx.pts[k].c) { const rem = sidx.pts[k].c - SA_DA_CARDS[k]; if (rem > 0) sidx.pts[k].c = rem; else delete sidx.pts[k].c; }
-    });
+    if (!done.sidx && sidx && sidx.pts) { done.sidx = true;
+      Object.keys(sidx.pts).forEach(k => {
+        if (!SA.has(k)) delete sidx.pts[k];
+        else if (SA_DA_CARDS[k] && sidx.pts[k].c) { const rem = sidx.pts[k].c - SA_DA_CARDS[k]; if (rem > 0) sidx.pts[k].c = rem; else delete sidx.pts[k].c; }
+      }); }
   }
   /* the engine tells us the signed-in account's course (null when signed out); redraw once if the page was built for the other course */
   function update(uid, course) {
     if (teacherPage) return;
     const c = uid && course === 'SA' ? 'SA' : null;
     try { if (c) localStorage.setItem(KEY, JSON.stringify({ u: uid, c })); else localStorage.removeItem(KEY); } catch (e) {}
-    if (!!c === sa) return;
+    if (!!c === sa) { try { sessionStorage.removeItem(GUARD); } catch (e) {} return; }
     try { const g = (uid || '-') + ':' + c; if (sessionStorage.getItem(GUARD) === g) return; sessionStorage.setItem(GUARD, g); } catch (e) { return; }
     location.reload();
   }
   prune();
-  /* static wording: <span data-course-sa="Single Award text">Double Award text</span> */
-  if (sa) { const paint = () => document.querySelectorAll('[data-course-sa]').forEach(el => { el.textContent = el.getAttribute('data-course-sa'); });
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint(); }
+  if (sa) {
+    const paint = () => {
+      prune();
+      document.querySelectorAll('[data-course-sa]').forEach(el => { el.textContent = el.getAttribute('data-course-sa'); });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
+  }
 })();

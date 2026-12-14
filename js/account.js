@@ -101,10 +101,12 @@
       };
     };
     if (u) {
+      try { localStorage.setItem('cbs.questing.uid', JSON.stringify(u.uid)); } catch (e) {}
       const admin = (window.ADMIN_EMAILS || ['culkincakebread@gmail.com', 'stem@elevenschool.com']).includes(u.email);
       box.innerHTML = `${simBtn}${admin ? '<a class="adm" href="/admin/" title="Admin console">⚙️ Admin</a><a class="tq" href="/quiz/quiz.html?team" title="Team quiz for the board">👥 Team quiz</a>' : ''}${location.pathname.startsWith('/today') ? '' : '<a class="day" href="/today/">Student Home</a>'}${hlp}<span class="who"><small>Signed in</small>${first(u).replace(/[<>&"]/g, '')}</span><button type="button" class="out">Sign out</button>`;
       box.querySelector('.out').onclick = () => {
-        try { ['cbs.adventurer.nick', 'cbs.adventurer.base', 'cbs.adventurer.eq', 'cbs.plain', 'cbs.course', 'cbs.year.cache'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+        if (window.CBSNet && CBSNet.clearSession) CBSNet.clearSession();
+        else { try { ['cbs.adventurer.nick', 'cbs.adventurer.base', 'cbs.adventurer.eq', 'cbs.plain', 'cbs.course', 'cbs.year.cache', 'cbs.questing.uid', 'cbs.tour.v1', 'cbs.games.ok'].forEach(k => localStorage.removeItem(k)); } catch (e) {} }
         auth.signOut();
       };
       wireSim();

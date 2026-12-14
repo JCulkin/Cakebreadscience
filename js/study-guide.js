@@ -41,9 +41,15 @@
   const reviseUrl = (mode, keys, title) => `${mode === 'quest' ? '/breadventure/adventurer-mission.html' : '/quiz/practice.html'}?subs=${keys.join(',')}&n=${N}&t=${encodeURIComponent(title || '')}`;
   const flashcardsUrl = (keys, title) => `/Flashcards/?subs=${keys.join(',')}&t=${encodeURIComponent(title || '')}`;
   const specIdx = () => (typeof SPEC_INDEX !== 'undefined' && SPEC_INDEX) || window.SPEC_INDEX || null;
-  function cardCount(pts) {
+  function cardCount(pts, course) {
     const idx = specIdx();
-    if (idx && idx.pts) return pts.reduce((n, p) => n + ((idx.pts[p.key] || {}).c || 0), 0);
+    const isSA = course === 'SA' || (!course && window.CBSCourse && CBSCourse.sa);
+    const daCards = (isSA && window.CBSCourse && CBSCourse.SA_DA_CARDS) || null;
+    if (idx && idx.pts) return pts.reduce((n, p) => {
+      let c = (idx.pts[p.key] || {}).c || 0;
+      if (daCards && daCards[p.key] && !(window.CBSCourse && CBSCourse.sa)) c = Math.max(0, c - daCards[p.key]);
+      return n + c;
+    }, 0);
     if (typeof CARD_COUNTS !== 'undefined') return pts.reduce((n, p) => n + (CARD_COUNTS[p.key] || 0), 0);
     return 1;
   }
@@ -240,5 +246,5 @@
     el.innerHTML = `<div class="card"><div class="sg-todo-head"><h2>📅 Upcoming tests</h2><span class="small muted">📄 Guide · 📝 Practice${plain ? '' : ' · ⚔️ Quest'} · 🃏 Cards</span></div>${todoRowsHtml(mine)}</div>`;
     return all;
   }
-  window.CBSGuide = { N, subs, subsFor, pointsFor, chosen, tokens, keyWords, render, style, forMe, loadAll, todo, todoRowsHtml, progress, reviseUrl, flashcardsUrl, fmtDate, daysTo, ADVICE };
+  window.CBSGuide = { N, subs, subsFor, pointsFor, chosen, tokens, keyWords, render, style, forMe, loadAll, cachedGuides, todo, todoRowsHtml, progress, reviseUrl, flashcardsUrl, fmtDate, daysTo, ADVICE };
 })();

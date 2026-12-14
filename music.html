@@ -1131,17 +1131,25 @@ const MusicStore = (() => {
 
   async function pullRemote(onUpdate) {
     try {
-      const remote = await rtFetch("");
-      if (!remote || typeof remote !== "object") return;
-      const mp = mergeMap(state.plays, remote.plays);
-      const ml = mergeMap(state.labels, remote.labels);
-      const mc = mergeMap(state.checked, remote.checked);
-      const mf = mergeMap(state.final, remote.final);
-      if (mp.changed || ml.changed || mc.changed || mf.changed) {
-        state.plays = mp.merged;
-        state.labels = ml.merged;
-        state.checked = mc.merged;
-        state.final = mf.merged;
+      const remote = await rtFetch("") || {};
+      if (typeof remote !== "object") return;
+      const buckets = ["plays", "labels", "checked", "final"];
+      let anyChanged = false;
+      for (const b of buckets) {
+        const localMap = state[b] || {};
+        const remoteMap = (remote[b] && typeof remote[b] === "object") ? remote[b] : {};
+        const m = mergeMap(localMap, remoteMap);
+        if (m.changed) { state[b] = m.merged; anyChanged = true; }
+        // Push local entries that are newer than remote (e.g. edited while offline)
+        for (const id of Object.keys(localMap)) {
+          const l = localMap[id];
+          if (!l || typeof l !== "object") continue;
+          const r = remoteMap[id];
+          const lt = l.updatedAt || 0, rt = (r && r.updatedAt) || 0;
+          if (!r || lt > rt) pushField(b, id, l);
+        }
+      }
+      if (anyChanged) {
         writeLocal();
         if (onUpdate) onUpdate();
       }
@@ -1153,7 +1161,7 @@ const MusicStore = (() => {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
-    }).catch(() => {});
+    }).catch(() => { setSyncUI(false); });
   }
 
   return {
@@ -1369,7 +1377,8 @@ function transformLinesForChordMode(lines, mode) {
 // APP STATE & HELPERS
 // =========================================================================
 const filters = { search: "", inst: "all", fmt: "all", status: "all", sort: "artist" };
-const hashId = decodeURIComponent(location.hash.replace(/^#/, ""));
+let hashId = "";
+try { hashId = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (e) { hashId = location.hash.replace(/^#/, ""); }
 const hasInitialSong = SONGS.some(s => s.id === hashId);
 let selectedId = hasInitialSong ? hashId : SONGS[0].id;
 let highlightedChord = null;

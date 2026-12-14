@@ -10,7 +10,7 @@
    Games keeps id="gTab" (the console writes the pending-approvals count into it). */
 (function () {
   /* [tab or page, label, other pages/tabs that light it up] */
-  const onLive = /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
+  const onLive = window.CBSNet ? CBSNet.IS_LIVE : /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
   const GROUPS = [
     ['Students', [['overview', 'Overview'], ['students', 'Students'], ['map', 'Spec map'], ['teach', 'Teaching']]],
     ['Content', [['questions', 'Questions', ['/quiz/reports.html']], ['/admin/review.html', 'Review'], ['/admin/study-guide.html', 'Study guides']]],

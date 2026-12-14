@@ -2,13 +2,11 @@
 /* Admin console (rebuilt 10 Nov 2026): the whole site + Breadventure Land. Reads Firestore users/*, specProgress/*,
    and Realtime Database specQuizBoard, specQuizReports, gameScores. Progress maths comes from QE.analyse (same rules as the game). */
 const $ = id => document.getElementById(id);
-const esc = window.CBSUI ? CBSUI.esc : (s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
-const strip = window.CBSUI ? CBSUI.strip : (s => String(s || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' '));
+const { esc, strip, ago } = window.CBSUI;
 const SCI = { B: 'Biology', C: 'Chemistry', P: 'Physics' };
 const DAY = 864e5, TODAY = QE.TODAY, WEEK = QE.WEEK;
 const dstr = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const lastDays = n => { const t = new Date(TODAY + 'T12:00:00').getTime(); return [...Array(n)].map((_, i) => dstr(t - (n - 1 - i) * DAY)); };
-const ago = window.CBSUI ? CBSUI.ago : (t => { if (!t) return 'never'; const d = (Date.now() - t) / DAY; return d < 1 / 24 ? 'just now' : d < 1 ? Math.round(d * 24) + 'h ago' : d < 2 ? 'yesterday' : d < 30 ? Math.floor(d) + ' days ago' : new Date(t).toLocaleDateString('en-GB'); });
 const xpFor = l => 100 * l * (l - 1) / 2;
 const capForPts = (l, course) => {
   if (l <= 5) return 0;
@@ -22,7 +20,7 @@ const levelOf = (xp, pts, course) => {
   return Math.min(l, cap);
 };
 const QBYID = {}; QUESTIONS.forEach(q => QBYID[q.id] = q);
-const ON_LIVE = /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
+const ON_LIVE = window.CBSNet ? CBSNet.IS_LIVE : /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
 const TOPICS = []; SPEC.forEach(s => s.topics.forEach(t => { const keys = []; t.subs.forEach(sb => { if (sb.name === 'Units') return; sb.points.forEach(p => { if (QE.POINT_QS[p.key]) keys.push(p.key); }); }); if (keys.length) TOPICS.push({ key: s.name[0] + t.n, sci: s.name, name: t.name, keys }); }));
 
 let DB, RT, ME, D = null;   // D = loaded data
@@ -80,13 +78,19 @@ async function load() {
     const subj = (specMap[doc.id] && specMap[doc.id].subjects) || u.specSubjects || {};
     const cf = specMap[doc.id] && specMap[doc.id].conf;
     const trk = ['biology', 'chemistry', 'physics'].map(k => { if (cf) { const L = k[0].toUpperCase(), all = Object.keys(QE.POINTS).filter(x => x[0] === L), n = all.filter(x => cf[x] === 3).length; return all.length ? Math.round(n / all.length * 100) : null; } const s = subj[k]; if (!s) return null; const it = s.items || {}, tot = s.total || Object.keys(it).length; return tot ? Math.round(Object.values(it).filter(v => v && v.checkbox).length / tot * 100) : null; });
-    const times = [Date.parse(u.lastAccess), Date.parse(u.settings && u.settings.lastStudyDate), Date.parse(u.specQuizSummary && u.specQuizSummary.updatedAt), prog && prog.updatedAt, game.updatedAt].filter(x => x && !isNaN(x));
+    const ppTimes = Object.values(u.pastPaperClaims || {}).filter(v => typeof v === 'number' && v > 0);
+    const nrTimes = Object.values(u.notesRead || {}).filter(v => typeof v === 'number' && v > 0);
+    const wkTimes = Object.values(u.work || {}).map(w => w && (w.at || w.started)).filter(v => typeof v === 'number' && v > 0);
+    const times = [Date.parse(u.lastAccess), Date.parse(u.settings && u.settings.lastStudyDate), Date.parse(u.specQuizSummary && u.specQuizSummary.updatedAt), prog && prog.updatedAt, game.updatedAt, ...ppTimes, ...nrTimes, ...wkTimes].filter(x => x && !isNaN(x));
     const day = d => ({ m: (game.days || {})[d] || 0, c: ((game.cd || {})[d] || {}).n || 0 });
     const st = a ? a.stats : { securedP: 0, securedQ: 0, per: { Biology: 0, Chemistry: 0, Physics: 0 } };
     const notesRead = Object.entries(u.notesRead || {}).filter(([, v]) => typeof v === 'number' && v > 0).sort((a, b) => b[1] - a[1]);
+    const yr = Number(u.year);
+    const hasPP = Object.values(u.pastPaperClaims || {}).some(Boolean);
+    const hasWork = Object.keys(u.work || {}).length > 0;
     students.push({
       uid: doc.id, raw: u, prog, game, a, conf: cf || null, notesRead,
-      name: u.displayName || u.email || doc.id, email: u.email || '', year: [8, 9, 10, 11].includes(u.year) ? u.year : 0, course: u.course === 'SA' ? 'SA' : '',
+      name: u.displayName || u.email || doc.id, email: u.email || '', year: [8, 9, 10, 11].includes(yr) ? yr : 0, course: u.course === 'SA' ? 'SA' : '',
       nick: game.nick && !QE.checkName(game.nick) ? game.nick : '', badNick: game.nick && game.nick !== '-' && QE.checkName(game.nick) ? game.nick : '',
       last: times.length ? Math.max(...times) : 0,
       xp: prog ? prog.xp || 0 : 0, pts: st.securedP, secQ: st.securedQ, per: st.per,
@@ -97,7 +101,7 @@ async function load() {
       l7: QE.last7(prog || {}), get wk() { return this.l7.t; },
       m7: days7.reduce((n, d) => n + day(d).m, 0), c7: days7.reduce((n, d) => n + day(d).c, 0),
       d14: days14.map(d => Object.assign({ d }, day(d))), fc, trk, hide: !!(prog && prog.hide),
-      used: !!(prog && Object.keys(prog.q || {}).length) || fc > 0 || trk.some(x => x != null) || !!(u.longAnswers) || notesRead.length > 0,
+      used: !!(prog && Object.keys(prog.q || {}).length) || fc > 0 || trk.some(x => x != null) || !!(u.longAnswers) || notesRead.length > 0 || hasPP || hasWork,
       weak: prog ? Object.keys(prog.weak || {}) : [], coins: game.coins || 0, bag: (game.bag || []).length,
       pending: game.nickPending && !QE.checkName(game.nickPending) ? game.nickPending : '', pendingAt: game.nickAt || 0,
       hwAssigned: 0, hwOpen: [], hwCount: 0, hwOverdue: 0, hw: 0,

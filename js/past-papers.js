@@ -121,9 +121,10 @@
     const showLabel = !o.hideMarkLabel;
     const markCls = markPct >= 88 ? ' at-end' : markPct <= 14 ? ' at-start' : '';
     const ticks = Array.from({ length: target }, () => '<i></i>').join('');
-    const tip = `${st.name}: ${st.confirmed} confirmed (green), ${st.claimed} waiting for teacher check (orange), ${st.rawAssigned != null ? st.rawAssigned : st.assigned} set of ${target}`;
+    const markCount = st.assigned || 0;
+    const tip = `${st.name}: ${st.confirmed} confirmed (green), ${st.claimed} waiting for teacher check (orange), ${markCount} set of ${target}${st.rawAssigned && st.rawAssigned !== markCount ? ` (${st.rawAssigned} total assigned)` : ''}`;
     const markHtml = assCapped > 0
-      ? `<span class="pp-mark${markCls}" style="left:${markPct.toFixed(2)}%" title="${st.rawAssigned != null ? st.rawAssigned : st.assigned} paper${(st.rawAssigned != null ? st.rawAssigned : st.assigned) === 1 ? '' : 's'} set so far">${showLabel ? `<span class="pp-mark-lbl">${st.rawAssigned != null ? st.rawAssigned : st.assigned} set</span>` : ''}</span>`
+      ? `<span class="pp-mark${markCls}" style="left:${markPct.toFixed(2)}%" title="${markCount} paper${markCount === 1 ? '' : 's'} set toward target">${showLabel ? `<span class="pp-mark-lbl">${markCount} set</span>` : ''}</span>`
       : '';
     return `<div class="pp-bar-wrap${o.compact ? ' compact' : ''}" title="${esc(tip)}">
       <div class="pp-track" role="img" aria-label="${esc(tip)}">
@@ -163,7 +164,8 @@
     return (v && typeof v === 'object') ? v : {};
   }
 
-  async function toggleClaim(fs, uid, paperId, on) {
+  const pendingRetries = new Map();
+  async function toggleClaim(fs, uid, paperId, on, onSuccess) {
     if (!uid || !paperId) return false;
     const val = on ? Date.now() : null;
     try {
@@ -172,11 +174,21 @@
       } else if (fs) {
         await fs.collection('users').doc(uid).set({ pastPaperClaims: { [paperId]: val } }, { merge: true });
       }
-      if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Past Papers');
+      pendingRetries.delete(paperId);
+      if (typeof onSuccess === 'function') { try { onSuccess(val); } catch (e) {} }
+      if (!pendingRetries.size && window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Past Papers');
       return true;
     } catch (e) {
+      pendingRetries.set(paperId, { fs, uid, paperId, on, onSuccess });
       if (window.CBSNet && CBSNet.reportSaveFailure) {
-        CBSNet.reportSaveFailure({ area: 'Past Papers', detail: (e && e.message) || e, retry: () => toggleClaim(fs, uid, paperId, on) });
+        CBSNet.reportSaveFailure({
+          area: 'Past Papers',
+          detail: (e && e.message) || e,
+          retry: async () => {
+            const list = [...pendingRetries.values()];
+            for (const it of list) await toggleClaim(it.fs, it.uid, it.paperId, it.on, it.onSuccess);
+          }
+        });
       }
       throw e;
     }

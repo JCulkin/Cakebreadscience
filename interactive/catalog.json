@@ -95,7 +95,7 @@
       "url": "/interactive/elements-game/",
       "spec": ["C1.14", "C1.15", "C1.16", "C1.17", "C1.18", "C1.19", "C1.20", "C1.21", "C1.22", "C1.23", "C1.24", "C1.37", "C1.38"],
       "status": "live",
-      "gate": "full",
+      "gate": "log",
       "leaderboard": true,
       "mobileReady": true,
       "touchReady": true,
@@ -211,7 +211,7 @@
       "leaderboard": false,
       "mobileReady": true,
       "touchReady": false,
-      "issues": ["Missing / home link (add /js/home-link.js)"],
+      "issues": [],
       "summary": "Online black-then-purple self-marking 6-mark Physics responses + learned.html gap bank."
     },
     {
@@ -221,7 +221,7 @@
       "url": "/interactive/typing-game/",
       "spec": ["B1", "B2", "B3", "B4", "B5", "C1", "C2", "C3", "C4", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"],
       "status": "live",
-      "gate": "full",
+      "gate": "log",
       "leaderboard": true,
       "mobileReady": true,
       "touchReady": true,

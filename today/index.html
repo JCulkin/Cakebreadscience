@@ -326,6 +326,7 @@ details.cov-full:not([open]) .cf-top .chev::after{content:'▾'}
 <script src="/js/spec-index.js"></script>
 <script src="/js/study-guide.js"></script>
 <script src="/js/notes-read.js"></script>
+<script src="/js/cbs-ui.js"></script>
 <script src="/js/past-papers.js"></script>
 <script>
 /* Student Home / To do (redesigned 27 Nov 2026 into 3 calm zones):
@@ -333,8 +334,7 @@ details.cov-full:not([open]) .cf-top .chev::after{content:'▾'}
    Zone 2: "Up next for you" (daily loop + strictly top 3 highest-value spec points) | "Your GCSE progress" (B/C/P bars + 14d dots + compact Covered in class drawer)
    Zone 3: Clean 6-tile "Explore the site" dock. */
 const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const strip = s => String(s || '').replace(/<[^>]+>/g, '');
+const { esc, strip } = CBSUI;
 const Q = '/breadventure/', QZ = '/quiz/';
 /* Crisp custom ink & pixel icons (L-05: replaces OS emoji rendering across Windows/Mac/Chromebook) */
 const IC = {
@@ -354,8 +354,8 @@ const IC = {
 let LESSON_TOTAL = 0;
 fetch('/lessons/lessons.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
   if (!d || !d.subjects) return;
-  const onLive = /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
-  const saCourse = window.CBSCourse && CBSCourse.get && CBSCourse.get() === 'SA';
+  const onLive = window.CBSNet ? CBSNet.IS_LIVE : /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
+  const saCourse = !!(window.CBSCourse && CBSCourse.sa);
   let n = 0;
   d.subjects.forEach(s => (s.sections || []).forEach(sec => (sec.topics || []).forEach(t => {
     const liveOk = t.versions && t.versions.length && (!t.split || t.studentStatus !== 'draft');
@@ -379,10 +379,7 @@ let drawn = false;
 let DAILY_CARDS = { done: false, due: 0 };
 
 const SLOW = new Set();
-const within = (p, ms, label) => new Promise((ok, no) => {
-  const t = setTimeout(() => { SLOW.add(label); no(new Error('timeout: ' + label)); }, ms);
-  Promise.resolve(p).then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); });
-});
+const within = (p, ms, label) => CBSNet.within(p, ms, 'timeout: ' + label).catch(e => { if (e && String(e.message).startsWith('timeout:')) SLOW.add(label); throw e; });
 let waited = false;
 setTimeout(() => { waited = true; if (!QE.known || QE.status === 'loading') SLOW.add('your account (Firestore)'); safeDraw(); drawSchool(); }, 5000);
 function slowNote() {
@@ -399,13 +396,17 @@ async function draw() {
     $('main').innerHTML = `<div class="gate"><b>Sign in to open your Student Home.</b> One Google account covers homework, Breadventure Land, Flashcards, Revision Notes and Spec Trackers. <button id="si">Sign in</button></div>
       <h2 style="margin:22px 0 8px">Or jump in</h2><div class="links"><a href="/how-to-use/">❓ How to use this site</a><a href="${Q}">⚔️ Breadventure Land</a><a href="/Flashcards/">🃏 Flashcards</a><a href="/specifications/science.html">📋 Spec trackers</a><a href="/?dir=1">📂 Full site directory</a></div>`;
     $('si').onclick = () => QE.signIn().catch(() => {});
-    drawn = false; drawnKey = null; lastUserDoc = null; lastUserUid = null; return;
+    drawn = false; drawnKey = null; lastUserDoc = null; lastUserUid = null;
+    SLOW.clear(); PP_CACHE = { uid: null, papers: null, checks: null, promise: null }; PP_BUSY.clear();
+    return;
   }
   const curKey = u.uid + ':' + (QE.status === 'loading' ? 'loading' : 'ready');
   if (drawn && drawnKey === curKey) return;
+  if (lastUserUid && lastUserUid !== u.uid) { SLOW.clear(); PP_CACHE = { uid: null, papers: null, checks: null, promise: null }; PP_BUSY.clear(); }
   drawn = true; drawnKey = curKey;
   let doc = {}, spec = {};
-  const fs = firebase.firestore(), rt0 = firebase.database();
+  const fs = (window.firebase && firebase.firestore) ? firebase.firestore() : null;
+  const rt0 = (window.firebase && firebase.database) ? firebase.database() : null;
   const [dR, sR, lR] = await Promise.allSettled([
     within(window.CBSNet ? CBSNet.fsGet('users', u.uid, 6000) : fs.collection('users').doc(u.uid).get(), 6000, 'your account (Firestore)'),
     within(window.CBSNet ? CBSNet.fsGet('specProgress', u.uid, 6000) : fs.collection('specProgress').doc(u.uid).get(), 6000, 'the spec trackers (Firestore)'),
@@ -571,15 +572,17 @@ async function draw() {
 
 /* Unified "From your teacher" (Homework + Upcoming tests) + compact Covered in class */
 let SCHOOL = null;
-let GUIDES = { at: 0, all: null, busy: false };
+let GUIDES = { at: 0, all: null, promise: null };
 async function ensureGuides() {
-  if (!window.CBSGuide || !window.firebase || !firebase.database) return null;
+  if (!window.CBSGuide || ((!window.firebase || !firebase.database) && !window.CBSNet)) return null;
   if (GUIDES.all && Date.now() - GUIDES.at < 30000) return GUIDES.all;
-  if (GUIDES.busy) return GUIDES.all;
-  GUIDES.busy = true; GUIDES.at = Date.now();
-  try { GUIDES.all = await CBSGuide.loadAll(firebase.database()); } catch (e) {}
-  GUIDES.busy = false;
-  return GUIDES.all;
+  if (GUIDES.promise) return GUIDES.promise;
+  const rt = (window.firebase && firebase.database) ? firebase.database() : null;
+  GUIDES.promise = CBSGuide.loadAll(rt)
+    .then(v => { GUIDES.all = v; GUIDES.at = Date.now(); return v; })
+    .catch(() => { GUIDES.all = GUIDES.all || (CBSGuide.cachedGuides && CBSGuide.cachedGuides()) || null; return GUIDES.all; })
+    .finally(() => { GUIDES.promise = null; });
+  return GUIDES.promise;
 }
 
 function buildCompactCovered(taughtKeys, y) {
@@ -640,7 +643,8 @@ async function drawSchool() {
   const [, guidesAll] = await Promise.all([
     (async () => {
       if (SCHOOL) return;
-      try { SCHOOL = await within(CBSSchool.load(firebase.database()), 16000, "your teacher's work (Realtime Database)"); SLOW.delete("your teacher's work (Realtime Database)"); }
+      const rt = (window.firebase && firebase.database) ? firebase.database() : null;
+      try { SCHOOL = await within(CBSSchool.load(rt), 16000, "your teacher's work (Realtime Database)"); SLOW.delete("your teacher's work (Realtime Database)"); }
       catch (e) { console.warn('school', e); SCHOOL = CBSSchool.cached(); if (SCHOOL) SCHOOL.stale = true; }
     })(),
     ensureGuides()
@@ -842,46 +846,53 @@ async function drawSchool() {
   slowNote();
 }
 
-let PP_CACHE = { uid: null, papers: null, checks: null, busy: false };
-async function drawPastPapers(y, meUid, udoc) {
+let PP_CACHE = { uid: null, papers: null, checks: null, promise: null };
+const PP_BUSY = new Set();
+async function drawPastPapers(y, meUid) {
   const host = $('pastPapersHost');
   if (!host) return;
   if (y !== 11 || !meUid || !window.CBSPastPapers) {
     host.hidden = true;
     host.innerHTML = '';
-    if (!meUid) PP_CACHE = { uid: null, papers: null, checks: null, busy: false };
+    if (!meUid) { PP_CACHE = { uid: null, papers: null, checks: null, promise: null }; PP_BUSY.clear(); }
     return;
   }
   const PP = CBSPastPapers;
   if (PP_CACHE.uid !== meUid || !PP_CACHE.papers) {
-    if (!PP_CACHE.busy) {
-      PP_CACHE.busy = true;
-      try {
-        const rt = firebase.database();
-        const [papers, checks] = await Promise.all([
-          within(PP.loadPapers(rt), 14000, 'past papers (Realtime Database)'),
-          within(PP.loadMyChecks(rt, meUid), 14000, 'past paper checks (Realtime Database)')
-        ]);
-        if (!QE.user || QE.user.uid !== meUid) { PP_CACHE.busy = false; return; }
-        PP_CACHE = { uid: meUid, papers, checks, busy: false };
-      } catch (e) {
-        PP_CACHE.busy = false;
+    if (!PP_CACHE.promise || PP_CACHE.uid !== meUid) {
+      const rt = (window.firebase && firebase.database) ? firebase.database() : null;
+      const reqUid = meUid;
+      const p = Promise.all([
+        within(PP.loadPapers(rt), 14000, 'past papers (Realtime Database)'),
+        within(PP.loadMyChecks(rt, reqUid), 14000, 'past paper checks (Realtime Database)')
+      ]).then(([papers, checks]) => {
+        if (QE.user && QE.user.uid === reqUid) PP_CACHE = { uid: reqUid, papers, checks, promise: null };
+        return true;
+      }).catch(e => {
+        if (PP_CACHE.promise === p) PP_CACHE.promise = null;
         console.warn('pastPapers', e);
-        host.hidden = false;
-        host.innerHTML = `<div class="pp-card"><div class="pp-head"><h2>${IC.book} Past Papers</h2><span class="pp-badge">Year 11</span></div><p class="small muted">Couldn't load your past papers right now. Try reloading the page.</p></div>`;
-        return;
-      }
-    } else {
+        throw e;
+      });
+      PP_CACHE = { uid: reqUid, papers: null, checks: null, promise: p };
+    }
+    try {
+      await PP_CACHE.promise;
+    } catch (e) {
+      if (!QE.user || QE.user.uid !== meUid) return;
+      host.hidden = false;
+      host.innerHTML = `<div class="pp-card"><div class="pp-head"><h2>${IC.book} Past Papers</h2><span class="pp-badge">Year 11</span></div><p class="small muted">Couldn't load your past papers right now. Try reloading the page.</p></div>`;
       return;
     }
+    if (!QE.user || QE.user.uid !== meUid || PP_CACHE.uid !== meUid || !PP_CACHE.papers) return;
   }
-  const claims = (udoc && udoc.pastPaperClaims) || {};
+  const curDoc = (lastUserUid === meUid && lastUserDoc) ? lastUserDoc : {};
+  const claims = (curDoc && curDoc.pastPaperClaims) || {};
   const checks = PP_CACHE.checks || {};
   const list = PP.listActive(PP_CACHE.papers);
   const st = PP.stats(list, claims, checks);
   const ov = st.overall;
   const fmtD = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
-  const cntTxt = s => `<span class="pp-cnt"><span class="ok"><b>${s.confirmed}</b>/${s.target} confirmed</span>${s.claimed ? ` · <span class="wt">+${s.claimed} waiting</span>` : ''} · <span class="muted">${s.rawAssigned != null ? s.rawAssigned : s.assigned} set</span></span>`;
+  const cntTxt = s => `<span class="pp-cnt"><span class="ok"><b>${s.confirmed}</b>/${s.target} confirmed</span>${s.claimed ? ` · <span class="wt">+${s.claimed} waiting</span>` : ''} · <span class="muted">${s.assigned} set${s.rawAssigned && s.rawAssigned !== s.assigned ? ` (${s.rawAssigned} total)` : ''}</span></span>`;
 
   const sciBars = PP.SCIS.map(sc => {
     const s = st.by[sc.k];
@@ -895,11 +906,12 @@ async function drawPastPapers(y, meUid, udoc) {
     const items = st.by[sc.k].papers;
     const rows = items.length ? items.map(p => {
       const state = PP.stateOf(p.id, claims, checks);
+      const dis = PP_BUSY.has(p.id) ? ' disabled' : '';
       const act = state === 'confirmed'
         ? `<span class="pp-st ok">✓ Confirmed</span>`
         : state === 'claimed'
-          ? `<span class="pp-st wait">⏳ Waiting check</span><button type="button" class="pp-undo" data-pp-toggle="${esc(p.id)}" data-on="0">Undo</button>`
-          : `<button type="button" class="pp-btn" data-pp-toggle="${esc(p.id)}" data-on="1">Tick as done</button>`;
+          ? `<span class="pp-st wait">⏳ Waiting check</span><button type="button" class="pp-undo" data-pp-toggle="${esc(p.id)}" data-on="0"${dis}>Undo</button>`
+          : `<button type="button" class="pp-btn" data-pp-toggle="${esc(p.id)}" data-on="1"${dis}>Tick as done</button>`;
       const meta = [p.due ? `Due ${fmtD(p.due)}` : '', p.note || ''].filter(Boolean).join(' · ');
       return `<div class="pp-item"><div class="pp-item-info"><div class="pp-item-t">${esc(p.title)}</div>${meta ? `<div class="pp-item-m">${esc(meta)}</div>` : ''}</div><div class="pp-item-act">${act}</div></div>`;
     }).join('') : `<p class="small muted" style="margin:4px 0">None set yet.</p>`;
@@ -929,19 +941,32 @@ async function drawPastPapers(y, meUid, udoc) {
   host.querySelectorAll('[data-pp-toggle]').forEach(btn => {
     btn.onclick = async () => {
       const id = btn.dataset.ppToggle, on = btn.dataset.on === '1';
-      btn.disabled = true;
-      lastUserDoc = lastUserDoc || {};
+      if (PP_BUSY.has(id)) return;
+      PP_BUSY.add(id);
+      if (lastUserUid !== meUid || !lastUserDoc) { lastUserDoc = {}; lastUserUid = meUid; }
       const prev = (lastUserDoc.pastPaperClaims && lastUserDoc.pastPaperClaims[id]) || null;
       lastUserDoc.pastPaperClaims = Object.assign({}, lastUserDoc.pastPaperClaims || {});
       if (on) lastUserDoc.pastPaperClaims[id] = Date.now();
       else delete lastUserDoc.pastPaperClaims[id];
-      drawPastPapers(y, meUid, lastUserDoc);
+      drawPastPapers(y, meUid);
+      const fs = (window.firebase && firebase.firestore) ? firebase.firestore() : null;
       try {
-        await PP.toggleClaim(firebase.firestore(), meUid, id, on);
+        await PP.toggleClaim(fs, meUid, id, on, val => {
+          if (lastUserUid !== meUid) return;
+          lastUserDoc = lastUserDoc || {};
+          lastUserDoc.pastPaperClaims = Object.assign({}, lastUserDoc.pastPaperClaims || {});
+          if (val) lastUserDoc.pastPaperClaims[id] = val;
+          else delete lastUserDoc.pastPaperClaims[id];
+          drawPastPapers(y, meUid);
+        });
       } catch (e) {
-        if (prev) lastUserDoc.pastPaperClaims[id] = prev;
-        else delete lastUserDoc.pastPaperClaims[id];
-        drawPastPapers(y, meUid, lastUserDoc);
+        if (lastUserUid === meUid && lastUserDoc && lastUserDoc.pastPaperClaims) {
+          if (prev) lastUserDoc.pastPaperClaims[id] = prev;
+          else delete lastUserDoc.pastPaperClaims[id];
+        }
+      } finally {
+        PP_BUSY.delete(id);
+        if (QE.user && QE.user.uid === meUid) drawPastPapers(y, meUid);
       }
     };
   });

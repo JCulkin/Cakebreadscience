@@ -126,6 +126,7 @@ async function deleteStudent(uid, msgEl) {
     tryDel('bland/state', RT.ref('bland/state/' + uid).remove()),
     tryDel('bland/pub', RT.ref('bland/pub/' + uid).remove()),
     tryDel('bland/exp', RT.ref('bland/exp/' + uid).remove()),
+    tryDel('school/pastPaperChecks', RT.ref('school/pastPaperChecks/' + uid).remove()),
   ];
   Object.entries(D.games || {}).forEach(([g, rows]) => {
     if (rows && rows[uid]) tasks.push(tryDel('gameScores/' + g, RT.ref(`gameScores/${g}/${uid}`).remove()));
@@ -139,6 +140,7 @@ async function deleteStudent(uid, msgEl) {
   Object.values(D.games || {}).forEach(rows => { if (rows) delete rows[uid]; });
   delete GM.access[uid];
   if (typeof BL !== 'undefined') { if (BL.states) delete BL.states[uid]; if (BL.pubs) delete BL.pubs[uid]; }
+  if (typeof PP_ADM !== 'undefined' && PP_ADM.checks) delete PP_ADM.checks[uid];
   Object.values((TCH.data && TCH.data.assign) || {}).forEach(a => { if (a && a.students) delete a.students[uid]; });
   computeHomework();
   if (openUid === uid) closeD();
@@ -279,10 +281,10 @@ function openStudent(uid) {
     } catch (e) { msg('Could not save: ' + (e.code || e.message) + '. The Firestore rules may not let admins edit students.'); }
   };
   $('dYear').onchange = async e => { const y = e.target.value ? +e.target.value : null;
-    try { await DB.collection('users').doc(s.uid).set({ year: y, yearAt: Date.now(), yearBy: 'admin' }, { merge: true }); s.year = y || 0; s.raw.year = y; s.raw.yearBy = 'admin'; computeHomework(); drawStudents(); if (TCH.data) drawTeach(); openStudent(s.uid); $('dYearMsg').textContent = 'Saved ✓'; }
+    try { await DB.collection('users').doc(s.uid).set({ year: y, yearAt: Date.now(), yearBy: 'admin' }, { merge: true }); s.year = y || 0; s.raw.year = y; s.raw.yearBy = 'admin'; computeHomework(); drawStudents(); drawMap(); if (typeof renderOverviewPastPapers === 'function') renderOverviewPastPapers(); if (TCH.data) drawTeach(); openStudent(s.uid); $('dYearMsg').textContent = 'Saved ✓'; }
     catch (err) { $('dYearMsg').textContent = 'Could not save: ' + (err.code || err.message); } };
   $('dCourse').onchange = async e => { const c = e.target.value === 'SA' ? 'SA' : null;
-    try { await DB.collection('users').doc(s.uid).set({ course: c, courseAt: Date.now() }, { merge: true }); s.course = c || ''; s.raw.course = c; computeHomework(); drawStudents(); if (TCH.data) drawTeach(); openStudent(s.uid); $('dCourseMsg').textContent = 'Saved ✓ They switch next time they open a page.'; }
+    try { await DB.collection('users').doc(s.uid).set({ course: c, courseAt: Date.now() }, { merge: true }); s.course = c || ''; s.raw.course = c; s.level = s.prog ? levelOf(s.xp, s.pts, c) : 0; computeHomework(); drawStudents(); if (TCH.data) drawTeach(); openStudent(s.uid); $('dCourseMsg').textContent = 'Saved ✓ They switch next time they open a page.'; }
     catch (err) { $('dCourseMsg').textContent = 'Could not save: ' + (err.code || err.message); } };
   if ($('dAccOk')) $('dAccOk').onclick = async () => { try { await setAccess(s.uid, 'approved', { name: s.name, email: s.email }); drawGames(); drawInactiveCard(); openStudent(s.uid); } catch (err) { $('dAccMsg').textContent = 'Could not save: ' + (err.code || err.message); } };
   if ($('dAccBlk')) $('dAccBlk').onclick = async () => { try { await setAccess(s.uid, 'blocked', { name: s.name, email: s.email }); drawGames(); drawInactiveCard(); openStudent(s.uid); } catch (err) { $('dAccMsg').textContent = 'Could not save: ' + (err.code || err.message); } };

@@ -15,8 +15,17 @@
   var old = bar.querySelectorAll('a[href^="javascript:window.print"]');
   for (var o = 0; o < old.length; o++) old[o].parentNode.removeChild(old[o]);
 
+  var stEl = document.createElement('style');
+  stEl.textContent = '@media print{.cbs-print-toast{display:none!important}}';
+  (document.head || document.documentElement).appendChild(stEl);
+  window.addEventListener('beforeprint', function () {
+    var ts = document.querySelectorAll('.cbs-print-toast');
+    for (var i = 0; i < ts.length; i++) if (ts[i].parentNode) ts[i].parentNode.removeChild(ts[i]);
+  });
+
   var toast = function (msg) {
     var t = document.createElement('div');
+    t.className = 'cbs-print-toast';
     t.textContent = msg;
     t.style.cssText = 'position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:9999;background:#111;color:#eeeae0;font:700 14px Barlow,Arial,sans-serif;padding:10px 16px;border-radius:6px;border-left:4px solid #00a03a;box-shadow:0 4px 14px rgba(0,0,0,.25)';
     document.body.appendChild(t);
@@ -126,7 +135,10 @@
       ? '/Flashcards/?sub=' + encodeURIComponent(info.subs[0])
       : '/Flashcards/?subs=' + encodeURIComponent(info.subs.join(','));
     items.push({ href: fcHref, text: 'Flashcards' });
-    items.push({ href: '/quiz/practice.html?sub=' + encodeURIComponent(info.subs[0]), text: 'Practice' });
+    var prHref = info.subs.length === 1
+      ? '/quiz/practice.html?sub=' + encodeURIComponent(info.subs[0])
+      : '/quiz/practice.html?subs=' + encodeURIComponent(info.subs.join(','));
+    items.push({ href: prHref, text: 'Practice' });
   }
   if (info.lessons && info.lessons.length) {
     for (var j = 0; j < info.lessons.length; j++) items.push(info.lessons[j]);

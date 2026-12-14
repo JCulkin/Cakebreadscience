@@ -163,6 +163,7 @@ td.sym{font-weight:700;font-size:17px;width:56px;text-align:center}
 
 <div class="stripes"><i style="height:3px;background:#111"></i><i style="height:2px;background:#005e22"></i><i style="height:9px;background:#111"></i><i style="height:4px;background:#005e22"></i></div>
 
+<script src="/js/course.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -292,21 +293,25 @@ EQ.forEach(e=>{e.V=Object.fromEntries(e.vars.map(v=>[v[0],{k:v[0],s:v[1],n:v[2],
   }
 });
 
+const SA_MODE=!!(window.CBSCourse&&CBSCourse.sa&&CBSCourse.SA);
+const EQ_ACTIVE=SA_MODE?EQ.filter(e=>CBSCourse.SA.has('P'+e.spec)):EQ;
+const ACTIVE_TOPICS=Object.fromEntries(Object.entries(TOPICS).filter(([k])=>EQ_ACTIVE.some(e=>e.topic==k)));
+
 /* ---------- Mode switch ---------- */
 function setMode(q){$('mExplore').classList.toggle('on',!q);$('mQuiz').classList.toggle('on',q);$('explore').classList.toggle('hidden',q);$('quiz').classList.toggle('hidden',!q);}
 $('mExplore').onclick=()=>setMode(false);$('mQuiz').onclick=()=>setMode(true);
 
 /* ---------- Explorer ---------- */
-let curTopic=0,cur=EQ[0],solveFor=null,inputVals={},curEx=EQ[0].gen();
+let curTopic=0,cur=EQ_ACTIVE[0],solveFor=null,inputVals={},curEx=EQ_ACTIVE[0].gen();
 function renderTopicChips(){
-  $('topicChips').innerHTML=`<button class="chip ${curTopic===0?'on':''}" data-t="0">All</button>`+Object.entries(TOPICS).map(([k,v])=>`<button class="chip ${curTopic==k?'on':''}" data-t="${k}">${k}. ${v}</button>`).join('');
+  $('topicChips').innerHTML=`<button class="chip ${curTopic===0?'on':''}" data-t="0">All</button>`+Object.entries(ACTIVE_TOPICS).map(([k,v])=>`<button class="chip ${curTopic==k?'on':''}" data-t="${k}">${k}. ${v}</button>`).join('');
   $('topicChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{curTopic=+b.dataset.t;renderTopicChips();renderList();});
 }
 function renderList(){
-  let h='';Object.entries(TOPICS).forEach(([k,v])=>{if(curTopic&&curTopic!=k)return;h+=`<div class="grp">${k}. ${v}</div>`;
-    EQ.filter(e=>e.topic==k).forEach(e=>{h+=`<button class="item ${e===cur?'on':''}" data-id="${e.id}"><span><span class="t">${e.title}</span><br><span class="s">${e.sym}</span></span>${e.learn?'<span class="badge learn">Learn</span>':'<span class="badge">Given</span>'}</button>`;});});
+  let h='';Object.entries(ACTIVE_TOPICS).forEach(([k,v])=>{if(curTopic&&curTopic!=k)return;h+=`<div class="grp">${k}. ${v}</div>`;
+    EQ_ACTIVE.filter(e=>e.topic==k).forEach(e=>{h+=`<button class="item ${e===cur?'on':''}" data-id="${e.id}"><span><span class="t">${e.title}</span><br><span class="s">${e.sym}</span></span>${e.learn?'<span class="badge learn">Learn</span>':'<span class="badge">Given</span>'}</button>`;});});
   $('eqList').innerHTML=h;
-  $('eqList').querySelectorAll('.item').forEach(b=>b.onclick=()=>{cur=EQ.find(e=>e.id===b.dataset.id);solveFor=null;inputVals={};curEx=cur.gen();renderList();renderPanel();if(window.innerWidth<820)$('eqPanel').scrollIntoView({behavior:'smooth',block:'start'});});
+  $('eqList').querySelectorAll('.item').forEach(b=>b.onclick=()=>{cur=EQ_ACTIVE.find(e=>e.id===b.dataset.id);solveFor=null;inputVals={};curEx=cur.gen();renderList();renderPanel();if(window.innerWidth<820)$('eqPanel').scrollIntoView({behavior:'smooth',block:'start'});});
 }
 function triSVG(e){
   const [t,b1,b2]=e.tri.map(k=>e.V[k].s);
@@ -355,9 +360,9 @@ renderTopicChips();renderList();renderPanel();
 
 /* ---------- Quiz ---------- */
 const QTYPES={recall:'Which equation?',units:'Units',rearrange:'Rearranging',calc:'Calculations',learn:'Learn or given?'};
-let qTopics=new Set([1,2,3,4,5]),qTypes=new Set(Object.keys(QTYPES));
+let qTopics=new Set(Object.keys(ACTIVE_TOPICS).map(Number)),qTypes=new Set(Object.keys(QTYPES));
 function renderQSetup(){
-  $('qTopics').innerHTML=Object.entries(TOPICS).map(([k,v])=>`<button class="chip ${qTopics.has(+k)?'on':''}" data-t="${k}">${k}. ${v}</button>`).join('');
+  $('qTopics').innerHTML=Object.entries(ACTIVE_TOPICS).map(([k,v])=>`<button class="chip ${qTopics.has(+k)?'on':''}" data-t="${k}">${k}. ${v}</button>`).join('');
   $('qTypes').innerHTML=Object.entries(QTYPES).map(([k,v])=>`<button class="chip ${qTypes.has(k)?'on':''}" data-k="${k}">${v}</button>`).join('');
   $('qTopics').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;qTopics.has(t)?qTopics.delete(t):qTopics.add(t);renderQSetup();});
   $('qTypes').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;qTypes.has(k)?qTypes.delete(k):qTypes.add(k);renderQSetup();});
@@ -365,11 +370,11 @@ function renderQSetup(){
   $('qStart').disabled=!n||!qTypes.size;
 }
 $('qLearnOnly').onchange=renderQSetup;
-function pool(){return EQ.filter(e=>qTopics.has(e.topic)&&(!$('qLearnOnly').checked||e.learn));}
-const unitPool=[...new Set(EQ.flatMap(e=>e.vars.map(v=>v[3])).filter(u=>u!=='(no unit)'))];
+function pool(){return EQ_ACTIVE.filter(e=>qTopics.has(e.topic)&&(!$('qLearnOnly').checked||e.learn));}
+const unitPool=[...new Set(EQ_ACTIVE.flatMap(e=>e.vars.map(v=>v[3])).filter(u=>u!=='(no unit)'))];
 function makeQ(type,e){
   if(type==='recall'){
-    const vs=e.vars.map(v=>v[2]);const others=shuffle(EQ.filter(x=>x!==e&&x.sym!==e.sym)).sort((a,b)=>(b.topic===e.topic)-(a.topic===e.topic)).slice(0,3);
+    const vs=e.vars.map(v=>v[2]);const others=shuffle(EQ_ACTIVE.filter(x=>x!==e&&x.sym!==e.sym)).sort((a,b)=>(b.topic===e.topic)-(a.topic===e.topic)).slice(0,3);
     return {type,e,text:`Which equation links <b>${vs.slice(0,-1).join('</b>, <b>')}</b> and <b>${vs[vs.length-1]}</b>?`,opts:shuffle([{t:e.sym,ok:true},...others.map(o=>({t:o.sym,ok:false}))]),explain:`${e.words}: <b>${e.sym}</b>`};
   }
   if(type==='units'){

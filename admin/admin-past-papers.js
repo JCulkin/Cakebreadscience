@@ -118,7 +118,7 @@ function wireStudentPastPapers(s) {
     try {
       await ppSetConfirmed(s.uid, b.dataset.dppConf, b.dataset.on === '1');
       renderOverviewPastPapers();
-      if (TCH.y === 'pastpapers') drawTeachPastPapers();
+      if (TCH.data) drawTeach();
       openStudent(s.uid);
     } catch (e) { b.disabled = false; alert('Could not save: ' + (e.code || e.message)); }
   });
@@ -127,15 +127,23 @@ function wireStudentPastPapers(s) {
     try {
       await ppReturnClaim(s.uid, b.dataset.dppRet);
       renderOverviewPastPapers();
-      if (TCH.y === 'pastpapers') drawTeachPastPapers();
+      if (TCH.data) drawTeach();
       openStudent(s.uid);
     } catch (e) { b.disabled = false; alert('Could not return: ' + (e.code || e.message)); }
   });
 }
 
-function drawTeachPastPapers(msg) {
+function drawTeachPastPapers(msg, isErr) {
   const el = $('p-teach');
   if (!el || !window.CBSPastPapers) return;
+  if (!PP_ADM.loaded) {
+    el.innerHTML = teachBar('pastpapers') + '<div class="card"><p class="muted">Loading Year 11 past papers…</p></div>';
+    el.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => {
+      TCH.y = ['all', 'work', 'radar', 'pastpapers', 'ks3', 'ks4'].includes(b.dataset.ty) ? b.dataset.ty : +b.dataset.ty;
+      TCH.form = false; drawTeach();
+    });
+    return;
+  }
   const PP = CBSPastPapers;
   PP.ensureStyles();
   const kids = y11Students();
@@ -287,7 +295,7 @@ function drawTeachPastPapers(msg) {
 
   el.innerHTML = teachBar('pastpapers')
     + (PP_ADM.err ? `<div class="msg err" style="margin-bottom:10px">Could not read past papers: ${esc(PP_ADM.err)}</div>` : '')
-    + (msg ? `<div class="msg ok" style="margin-bottom:10px">${esc(msg)}</div>` : '')
+    + (msg ? `<div class="msg ${isErr ? 'err' : 'ok'}" style="margin-bottom:10px">${esc(msg)}</div>` : '')
     + waitCard + manageCard + matrixCard;
 
   /* Wire nav & actions */
@@ -297,7 +305,14 @@ function drawTeachPastPapers(msg) {
   });
   el.querySelectorAll('[data-pp-stu]').forEach(a => a.onclick = e => { e.preventDefault(); openStudent(a.dataset.ppStu); });
   el.querySelectorAll('[data-ppf]').forEach(b => b.onclick = () => { PP_ADM.filter = b.dataset.ppf; drawTeachPastPapers(); });
-  if ($('ppSearch')) $('ppSearch').oninput = e => { PP_ADM.q = e.target.value; drawTeachPastPapers(); $('ppSearch') && $('ppSearch').focus(); };
+  if ($('ppSearch')) $('ppSearch').oninput = e => {
+    const pos = e.target.selectionStart, y0 = scrollY;
+    PP_ADM.q = e.target.value;
+    drawTeachPastPapers();
+    const inp = $('ppSearch');
+    if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (er) {} }
+    scrollTo(0, y0);
+  };
   if ($('ppShowArch')) $('ppShowArch').onchange = e => { PP_ADM.showArch = e.target.checked; drawTeachPastPapers(); };
 
   if ($('ppSaveBtn')) $('ppSaveBtn').onclick = async () => {
@@ -339,7 +354,7 @@ function drawTeachPastPapers(msg) {
       p.archived = !p.archived;
       renderOverviewPastPapers();
       drawTeachPastPapers(p.archived ? 'Archived ' + p.title + '.' : 'Restored ' + p.title + '.');
-    } catch (e) { drawTeachPastPapers('Could not update: ' + (e.code || e.message)); }
+    } catch (e) { drawTeachPastPapers('Could not update: ' + (e.code || e.message), true); }
   });
   el.querySelectorAll('[data-pp-del]').forEach(b => b.onclick = async () => {
     const id = b.dataset.ppDel, p = PP_ADM.papers[id]; if (!p) return;
@@ -350,7 +365,7 @@ function drawTeachPastPapers(msg) {
       if (PP_ADM.editId === id) PP_ADM.editId = null;
       renderOverviewPastPapers();
       drawTeachPastPapers('Deleted ' + p.title + '.');
-    } catch (e) { drawTeachPastPapers('Could not delete: ' + (e.code || e.message)); }
+    } catch (e) { drawTeachPastPapers('Could not delete: ' + (e.code || e.message), true); }
   });
 
   el.querySelectorAll('[data-pp-ok]').forEach(b => b.onclick = async () => {
@@ -371,11 +386,9 @@ function drawTeachPastPapers(msg) {
     try {
       const upd = {};
       const rec = { at: Date.now(), by: ME ? ME.email : 'admin' };
-      pend.rows.forEach(r => {
-        upd[`${r.s.uid}/${r.p.id}`] = rec;
-        (PP_ADM.checks[r.s.uid] = PP_ADM.checks[r.s.uid] || {})[r.p.id] = rec;
-      });
+      pend.rows.forEach(r => { upd[`${r.s.uid}/${r.p.id}`] = rec; });
       await RT.ref('school/pastPaperChecks').update(upd);
+      pend.rows.forEach(r => { (PP_ADM.checks[r.s.uid] = PP_ADM.checks[r.s.uid] || {})[r.p.id] = rec; });
       renderOverviewPastPapers();
       drawTeachPastPapers(`Confirmed all ${pend.count} papers ✓`);
     } catch (e) { $('ppConfAll').disabled = false; alert('Could not confirm all: ' + (e.code || e.message)); }

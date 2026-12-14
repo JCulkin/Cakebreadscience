@@ -47,6 +47,7 @@ h1{font-size:34px;margin-bottom:6px}h2{font-size:22px;margin-bottom:8px}
 <main id="main"><p class="muted">Loading…</p></main>
 
 <script src="/js/firebase-config.js"></script>
+<script src="/js/cbs-ui.js"></script>
 <script src="/js/admin-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
@@ -74,20 +75,27 @@ h1{font-size:34px;margin-bottom:6px}h2{font-size:22px;margin-bottom:8px}
    Breadventure Land (QE.recordAnswer), and finishing counts as the day's revision (QE.finishMission).
    type 'practise' (or old work with no type): links to Practice, progress = CBSSchool.progress. */
 const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const { esc, within } = CBSUI;
 const nuc = h => String(h || '').replace(/<span class="nuc"><sup>(.*?)<\/sup><sub>(.*?)<\/sub>/g, '<span class="nuc"><span class="ns"><i>$1</i><i>$2</i></span>');
 const ID = new URLSearchParams(location.search).get('id') || '';
 const QBY = {}; QUESTIONS.forEach(q => QBY[q.id] = q);
 let A = null, W = null, RUN = null, booted = false;
-const within = (p, ms) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), ms); Promise.resolve(p).then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
 const fmt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
-const ref = () => (window.CBSNet ? CBSNet.fsDb() : firebase.firestore()).collection('users').doc(QE.user.uid);
-const saveW = () => (window.CBSNet ? CBSNet.fsSetMerge('users', QE.user.uid, { work: { [ID]: W } }, { ms: 8000, mergeMaps: ['work'] }) : ref().set({ work: { [ID]: W } }, { merge: true }))
-  .then(() => { if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Set Work'); })
-  .catch(e => {
-    console.warn('work save', e);
-    if (window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Set Work', detail: (e && e.message) || e, retry: saveW });
-  });
+let saveChain = Promise.resolve(), finishing = false;
+const ref = uid => (window.CBSNet ? CBSNet.fsDb() : (window.firebase && firebase.firestore ? firebase.firestore() : null)).collection('users').doc(uid);
+const saveW = () => {
+  const uid = QE.user && QE.user.uid;
+  if (!uid || !ID || !W) return Promise.resolve();
+  const snapW = JSON.parse(JSON.stringify(W));
+  const doSave = () => (window.CBSNet ? CBSNet.fsSetMerge('users', uid, { work: { [ID]: snapW } }, { ms: 8000, mergeMaps: ['work'] }) : ref(uid).set({ work: { [ID]: snapW } }, { merge: true }))
+    .then(() => { if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Set Work'); })
+    .catch(e => {
+      console.warn('work save', e);
+      if (window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Set Work', detail: (e && e.message) || e, retry: doSave });
+    });
+  saveChain = saveChain.then(doSave, doSave);
+  return saveChain;
+};
 
 let waited = false, bootedKey = null; setTimeout(() => { waited = true; boot(); }, 5000);
 async function boot() {
@@ -99,12 +107,13 @@ async function boot() {
   booted = true; bootedKey = bKey;
   const meUid = QE.user.uid;
   let failed = false;
-  try { A = await CBSSchool.rtGet(firebase.database(), 'school/assign/' + ID, 16000); } catch (e) { A = ((CBSSchool.cached() || {}).assign || {})[ID] || null; failed = !A; }
+  const rt = (window.firebase && firebase.database) ? firebase.database() : null;
+  try { A = await CBSSchool.rtGet(rt, 'school/assign/' + ID, 16000); } catch (e) { A = ((CBSSchool.cached() || {}).assign || {})[ID] || null; failed = !A; }
   if (!QE.user || QE.user.uid !== meUid) return;
   if (failed) { booted = false; bootedKey = null; $('main').innerHTML = `<div class="card"><h2>Couldn't load the work</h2><p>The work your teacher set couldn't be reached just now (the school network may be blocking part of Firebase). Try reloading; if it keeps happening, tell your teacher.</p><p style="margin-top:12px"><button class="btn" onclick="location.reload()">Try again</button></p></div>`; return; }
   if (!A) { $('main').innerHTML = `<div class="card"><h2>Not found</h2><p>This piece of work doesn't exist any more. <a href="/today/">Back to your To do list</a></p></div>`; return; }
   try {
-    const snap = window.CBSNet ? await CBSNet.fsGet('users', meUid, 8000) : await within(ref().get(), 8000);
+    const snap = window.CBSNet ? await CBSNet.fsGet('users', meUid, 8000) : await within(ref(meUid).get(), 8000);
     if (!QE.user || QE.user.uid !== meUid) return;
     W = (((snap && snap.exists && snap.data()) || {}).work || {})[ID] || null;
   } catch (e) {
@@ -134,8 +143,14 @@ function spaced() {
     : r.doneToday
       ? `<b>✓ Day ${r.daysDone} of ${r.daysNeed} done today.</b> Come back on another day for your next mission to finish this homework.`
       : `<b>Day ${r.daysDone + 1} of ${r.daysNeed}</b> · complete one ${r.qPerDay}-question mission today (in Questing or Practice).`;
+  const plain = !!(window.CBSMode && CBSMode.isPlain());
+  const ctas = r.state === 'done' || r.doneToday
+    ? `<a class="btn" href="/today/">← Back to To do</a><a class="btn alt" href="${pUrl}">📝 Extra practice</a>`
+    : plain
+      ? `<a class="btn" href="${pUrl}">📝 Start practice (${r.qPerDay} Qs) →</a><a class="btn alt" href="/today/">← To do</a>`
+      : `<a class="btn" href="${qUrl}">⚔️ Start mission (${r.qPerDay} Qs) →</a><a class="btn alt" href="${pUrl}">📝 Do in Practice →</a><a class="btn alt" href="/today/">← To do</a>`;
   $('main').innerHTML = `<div class="card">${head()}<p style="margin-top:10px">${stLine}</p>
-    <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">${r.state === 'done' || r.doneToday ? `<a class="btn" href="/today/">← Back to To do</a><a class="btn alt" href="${pUrl}">📝 Extra practice</a>` : `<a class="btn" href="${qUrl}">⚔️ Start mission (${r.qPerDay} Qs) →</a><a class="btn alt" href="${pUrl}">📝 Do in Practice →</a><a class="btn alt" href="/today/">← To do</a>`}</p></div>`;
+    <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">${ctas}</p></div>`;
 }
 function practise() {
   const p = CBSSchool.progress(QE.prog, A);
@@ -176,28 +191,31 @@ function show() {
   $('main').innerHTML = `<div class="card"><div class="small muted">${esc(A.title || 'Test')} · question ${RUN.i + 1} of ${RUN.qids.length}</div>
     <div class="prog">${RUN.qids.map((id, j) => `<i class="${id in W.ans ? (W.ans[id] ? 'ok' : 'no') : j === RUN.i ? 'now' : ''}"></i>`).join('')}</div>
     ${typeof DQ !== 'undefined' ? DQ.fig(q) : ''}<div class="q">${nuc(q.tf !== undefined ? 'True or false? ' + q.q : q.q)}</div>
-    <div class="opts" id="opts">${opts.map(([t, ok], j) => `<button class="opt" data-ok="${ok ? 1 : 0}"><span class="key">${keys[j]}</span><span>${nuc(t)}</span></button>`).join('')}</div><div id="fb"></div></div>`;
+    <div class="opts" id="opts">${opts.map(([t], j) => `<button class="opt" data-i="${j}"><span class="key">${keys[j]}</span><span>${nuc(t)}</span></button>`).join('')}</div><div id="fb"></div></div>`;
   $('opts').onclick = e => {
     const b = e.target.closest('.opt'); if (!b || b.disabled) return;
-    const ok = b.dataset.ok === '1';
-    [...$('opts').children].forEach(o => { o.disabled = true; if (o.dataset.ok === '1') o.classList.add('right'); });
+    const ok = !!(opts[+b.dataset.i] && opts[+b.dataset.i][1]);
+    [...$('opts').children].forEach(o => { o.disabled = true; if (opts[+o.dataset.i] && opts[+o.dataset.i][1]) o.classList.add('right'); });
     if (!ok) b.classList.add('wrong');
     W.ans[raw.id] = ok ? 1 : 0; saveW();
     try { QE.recordAnswer(q, ok); } catch (err) {}
     const last = RUN.qids.filter(id => id in W.ans).length >= RUN.qids.length;
     $('fb').innerHTML = `<div class="fb ${ok ? '' : 'bad'}"><b>${ok ? 'Correct.' : 'Not quite.'}</b>${nuc(q.x || '')}</div><p class="next"><button class="btn" id="nx">${last ? 'See your score →' : 'Next →'}</button></p>`;
     $('nx').focus();
-    $('nx').onclick = () => { RUN.i = RUN.qids.findIndex(id => !(id in W.ans)); if (RUN.i < 0) finish(); else show(); };
+    $('nx').onclick = () => { const nx = $('nx'); if (nx) nx.disabled = true; RUN.i = RUN.qids.findIndex(id => !(id in W.ans)); if (RUN.i < 0) finish(); else show(); };
   };
 }
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const o = $('opts'); if (!o) return; const k = e.key.toLowerCase(); let i = 'abcd'.indexOf(k); if (i < 0) i = '1234'.indexOf(k); const bs = [...o.children]; if (i >= 0 && bs[i] && !bs[i].disabled) bs[i].click(); });
 async function finish() {
+  if (finishing) return;
+  finishing = true;
   const qids = (RUN && RUN.qids) || testQids();
   W.done = true; W.n = qids.length; W.score = qids.filter(id => W.ans && W.ans[id]).length; W.at = Date.now();
   await saveW();
   try { QE.finishMission({ coins: 0, right: W.score }); } catch (e) {}
   if (window.CBSWork) CBSWork.refresh();
   QE.busy = false;
+  finishing = false;
   results();
 }
 function results() {

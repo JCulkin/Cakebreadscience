@@ -43,7 +43,7 @@ const face = n => `<img class="prof" src="/img/mascot/head-${n}.webp" alt="">`;
 const links = `<p style="margin-top:16px"><a class="btn alt" href="/Elevenstudents/">Student games</a><a class="btn alt" href="/">Home</a></p>`;
 function show(html) { $box.innerHTML = html; }
 function whoLine(u) { return `<div class="who">Signed in as ${esc((u.displayName || '').trim() || 'Student')} · <button id="out">Use another account</button></div>`; }
-function bindOut() { const b = document.getElementById('out'); if (b) b.onclick = () => firebase.auth().signOut(); }
+function bindOut() { const b = document.getElementById('out'); if (b) b.onclick = () => { if (window.CBSNet && CBSNet.clearSession) CBSNet.clearSession(); firebase.auth().signOut(); }; }
 function signIn() { firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => { if (e && e.code !== 'auth/popup-closed-by-user') alert('Sign-in did not work: ' + (e.message || e)); }); }
 function go(u) {
   try { localStorage.setItem(KEY, JSON.stringify({ uid: u.uid, t: Date.now() })); } catch (e) {}
@@ -66,18 +66,28 @@ else {
     }
     if ((window.ADMIN_EMAILS || []).includes(u.email)) { go(u); return; }
     const ref = firebase.database().ref('gameAccess/' + u.uid);
-    let heard = false, pollId = null, asked = false;
+    let heard = false, pollId = null, asked = false, cancelled = false;
     const stopPoll = () => { if (pollId) { clearInterval(pollId); pollId = null; } };
-    const timer = setTimeout(() => { if (!heard) offline(); }, 10000);
+    const timer = setTimeout(() => { if (!cancelled && !heard) offline(); }, 10000);
     const handleVal = v => {
+      if (cancelled) return;
       heard = true; clearTimeout(timer);
-      if (!v) {   // first time: ask for access
+      if (!v) {   // first time: check if existing student in Firestore before creating a pending request (prevents locking out grandfathered students!)
         if (asked) return;
         asked = true;
-        const req = { status: 'pending', name: u.displayName || '', email: u.email || '', t: Date.now() };
-        const p = window.CBSNet && CBSNet.rtSet ? CBSNet.rtSet('gameAccess/' + u.uid, req, 8000) : ref.set(req);
-        p.then(() => { handleVal(req); })
-          .catch(e => { show(face('worried') + `<h1>Not set up yet</h1><p>The games' sign-in isn't switched on yet. Ask your teacher.</p><p class="small">${esc(e.code || e.message)}</p>` + links + whoLine(u)); bindOut(); });
+        const fsCheck = window.CBSNet && CBSNet.fsGet
+          ? CBSNet.fsGet('users', u.uid, 7000)
+          : (firebase.firestore ? firebase.firestore().collection('users').doc(u.uid).get() : Promise.reject(new Error('Firestore unavailable')));
+        fsCheck.then(doc => {
+          if (cancelled) return;
+          if (window.CBSNet && CBSNet.hasExistingActivity && CBSNet.hasExistingActivity(doc)) {
+            stopPoll(); go(u); return;
+          }
+          const req = { status: 'pending', name: u.displayName || '', email: u.email || '', t: Date.now() };
+          const p = window.CBSNet && CBSNet.rtSet ? CBSNet.rtSet('gameAccess/' + u.uid, req, 8000) : ref.set(req);
+          p.then(() => { if (!cancelled) handleVal(req); })
+            .catch(e => { if (!cancelled) { show(face('worried') + `<h1>Not set up yet</h1><p>The games' sign-in isn't switched on yet. Ask your teacher.</p><p class="small">${esc(e.code || e.message)}</p>` + links + whoLine(u)); bindOut(); } });
+        }).catch(() => { if (!cancelled) { asked = false; offline(); } });
         return;
       }
       if (v.status === 'approved') { stopPoll(); go(u); return; }
@@ -92,11 +102,11 @@ else {
       CBSNet.rtGet('gameAccess/' + u.uid, 8000).then(handleVal).catch(() => {});
     }
     const cb = ref.on('value', snap => handleVal(snap.val()), e => {
-      if (heard) return;
+      if (cancelled || heard) return;
       heard = true; clearTimeout(timer);
       show(face('worried') + `<h1>Not set up yet</h1><p>The games' sign-in isn't switched on yet. Ask your teacher.</p><p class="small">${esc(e.code || e.message)}</p>` + links + whoLine(u)); bindOut();
     });
-    off = () => { clearTimeout(timer); stopPoll(); ref.off('value', cb); };
+    off = () => { cancelled = true; clearTimeout(timer); stopPoll(); ref.off('value', cb); };
   });
 }
 </script>

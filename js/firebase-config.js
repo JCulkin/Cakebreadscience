@@ -33,6 +33,7 @@ window.firebaseConfig = {
 (function () {
   if (window.CBSNet) return;
   const CFG = window.firebaseConfig || {};
+  const IS_LIVE = typeof location !== 'undefined' && /^(www\.)?cakebreadscience\.com$/i.test(location.hostname || '');
   const RTDB_DIRECT = String(CFG.databaseURL || '').replace(/\/+$/, '');
   const FS_DIRECT = CFG.projectId ? `https://firestore.googleapis.com/v1/projects/${CFG.projectId}/databases/(default)/documents` : '';
   const USE_PROXY = typeof location !== 'undefined' && /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname);
@@ -74,8 +75,7 @@ window.firebaseConfig = {
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
   function allowDateOverride() {
-    if (typeof location === 'undefined') return false;
-    if (/^(www\.)?cakebreadscience\.com$/i.test(location.hostname || '')) return false;
+    if (typeof location === 'undefined' || IS_LIVE) return false;
     if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname || '') || window.CBSSim) return true;
     let u = null;
     try {
@@ -131,21 +131,30 @@ window.firebaseConfig = {
 
   /* ---------- RTDB REST (same-origin proxy first on live/staging, direct fallback) ---------- */
   async function rtFetch(path, opts = {}, ms = 12000) {
-    const tok = await token();
+    const isPub = !!(opts && opts.public);
+    let tok = null;
+    try { tok = await token(); } catch (e) { if (!isPub) throw e; }
     const ep = encPath(path);
-    const qs = tok ? `?auth=${encodeURIComponent(tok)}` : '';
     const bases = USE_PROXY ? [RTDB_PROXY, RTDB_DIRECT] : [RTDB_DIRECT];
-    let lastErr = null;
+    const perBase = Math.max(2500, Math.floor(ms / Math.max(1, bases.length)));
+    const fetchOpts = Object.assign({}, opts);
+    delete fetchOpts.public;
+    let lastErr = null, refreshed = false;
     for (let i = 0; i < bases.length; i++) {
       const base = bases[i]; if (!base) continue;
+      const qs = tok ? `?auth=${encodeURIComponent(tok)}` : '';
       const url = `${base}${ep ? '/' + ep : ''}.json${qs}`;
       const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ac ? setTimeout(() => ac.abort(), ms) : null;
+      const timer = ac ? setTimeout(() => ac.abort(), perBase) : null;
       try {
-        const res = await within(fetch(url, Object.assign({ cache: 'no-store' }, opts, ac ? { signal: ac.signal } : {})), ms, `HTTP timeout (${i === 0 && USE_PROXY ? 'proxy' : 'direct'})`);
+        const res = await within(fetch(url, Object.assign({ cache: 'no-store' }, fetchOpts, ac ? { signal: ac.signal } : {})), perBase, `HTTP timeout (${i === 0 && USE_PROXY ? 'proxy' : 'direct'})`);
         if (timer) clearTimeout(timer);
         noteDateHeader(res);
         if (res.status === 412) return { status: 412, etag: res.headers.get('etag'), data: await res.json().catch(() => null), via: base === RTDB_PROXY ? 'proxy' : 'direct' };
+        if (res.status === 401 && !refreshed && hasRealAuth()) {
+          refreshed = true;
+          try { tok = await within(firebase.auth().currentUser.getIdToken(true), 4000, 'auth refresh timeout'); i--; continue; } catch (e2) {}
+        }
         if (res.status === 404 && base === RTDB_PROXY && i + 1 < bases.length) { lastErr = new Error('proxy 404'); continue; }
         if (!res.ok) {
           const txt = await res.text().catch(() => '');
@@ -171,10 +180,11 @@ window.firebaseConfig = {
 
   async function rtGet(path, ms = 12000, opts = {}) {
     const db = rtDb();
-    const canRest = hasRealAuth() || !!opts.public;
+    const isPub = !!(opts && opts.public);
+    const canRest = hasRealAuth() || isPub;
     if (!db && !canRest) throw new Error('Firebase offline');
     if (canRest && ssGet(K_RT) === 'rest') {
-      try { return (await rtFetch(path, { method: 'GET' }, ms)).data; }
+      try { return (await rtFetch(path, { method: 'GET', public: isPub }, ms)).data; }
       catch (e) { note('rtGet', path, e); throw e; }
     }
     if (!canRest) {
@@ -186,9 +196,10 @@ window.firebaseConfig = {
     let sdkDone = false;
     const sdk = db ? db.ref(clean(path)).once('value').then(s => { sdkDone = true; lastTransport.rtdb = 'sdk'; return s.val(); }) : Promise.reject(new Error('no sdk'));
     const rest = (async () => {
-      await new Promise(r => setTimeout(r, rtConnected ? 1500 : 350));
+      const delay = rtConnected ? 1500 : 350;
+      await new Promise(r => setTimeout(r, delay));
       if (sdkDone) throw new Error('sdk won');
-      const r = await rtFetch(path, { method: 'GET' }, Math.max(4000, ms - 400));
+      const r = await rtFetch(path, { method: 'GET', public: isPub }, Math.max(3000, ms - delay - 200));
       if (!sdkDone) ssSet(K_RT, 'rest');
       return r.data;
     })();
@@ -376,20 +387,25 @@ window.firebaseConfig = {
   const maskEsc = s => /^[A-Za-z_][A-Za-z0-9_]*$/.test(s) ? s : '`' + String(s).replace(/`/g, '\\`') + '`';
 
   async function fsFetch(relPath, opts = {}, ms = 10000) {
-    const tok = await token();
+    let tok = await token();
     if (!tok) throw new Error('no auth token');
     const bases = USE_PROXY ? [FS_PROXY, FS_DIRECT] : [FS_DIRECT];
-    let lastErr = null;
+    const perBase = Math.max(2500, Math.floor(ms / Math.max(1, bases.length)));
+    let lastErr = null, refreshed = false;
     for (let i = 0; i < bases.length; i++) {
       const base = bases[i]; if (!base) continue;
       const url = `${base}/${relPath}`;
       const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ac ? setTimeout(() => ac.abort(), ms) : null;
+      const timer = ac ? setTimeout(() => ac.abort(), perBase) : null;
       try {
         const headers = Object.assign({ Authorization: 'Bearer ' + tok }, opts.headers || {});
-        const res = await within(fetch(url, Object.assign({ cache: 'no-store' }, opts, { headers }, ac ? { signal: ac.signal } : {})), ms, `Firestore HTTP timeout (${base === FS_PROXY ? 'proxy' : 'direct'})`);
+        const res = await within(fetch(url, Object.assign({ cache: 'no-store' }, opts, { headers }, ac ? { signal: ac.signal } : {})), perBase, `Firestore HTTP timeout (${base === FS_PROXY ? 'proxy' : 'direct'})`);
         if (timer) clearTimeout(timer);
         noteDateHeader(res);
+        if (res.status === 401 && !refreshed && hasRealAuth()) {
+          refreshed = true;
+          try { tok = await within(firebase.auth().currentUser.getIdToken(true), 4000, 'auth refresh timeout'); i--; continue; } catch (e2) {}
+        }
         if (res.status === 404) {
           const txt = await res.text().catch(() => '');
           if (base === FS_PROXY && !/NOT_FOUND|"error"/.test(txt) && i + 1 < bases.length) { lastErr = new Error('proxy 404'); continue; }
@@ -433,9 +449,10 @@ window.firebaseConfig = {
     let sdkDone = false;
     const sdk = db ? db.collection(col).doc(docId).get().then(s => { sdkDone = true; lastTransport.fs = 'sdk'; return s; }) : Promise.reject(new Error('no sdk'));
     const rest = (async () => {
-      await new Promise(r => setTimeout(r, 1800));
+      const delay = 1500;
+      await new Promise(r => setTimeout(r, delay));
       if (sdkDone) throw new Error('sdk won');
-      const r = await fsFetch(path, { method: 'GET' }, Math.max(4000, ms - 1500));
+      const r = await fsFetch(path, { method: 'GET' }, Math.max(3000, ms - delay - 200));
       if (!sdkDone) ssSet(K_FS, 'rest');
       if (r.status === 404 || !r.data) return { exists: false, id: docId, data: () => undefined };
       const d = fromFsDoc(r.data);
@@ -450,25 +467,93 @@ window.firebaseConfig = {
     }
   }
 
+  async function fsList(col, ms = 12000) {
+    const db = fsDb();
+    const canRest = hasRealAuth();
+    const restList = async () => {
+      const docs = []; let pageToken = '';
+      for (let page = 0; page < 20; page++) {
+        const qs = '?pageSize=300' + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : '');
+        const r = await fsFetch(`${encodeURIComponent(col)}${qs}`, { method: 'GET' }, ms);
+        const arr = (r.data && r.data.documents) || [];
+        arr.forEach(raw => {
+          const id = (raw.name || '').split('/').pop();
+          const d = fromFsDoc(raw);
+          docs.push({ id, exists: true, data: () => d });
+        });
+        pageToken = (r.data && r.data.nextPageToken) || '';
+        if (!pageToken) break;
+      }
+      ssSet(K_FS, 'rest');
+      return { docs, forEach: fn => docs.forEach(fn) };
+    };
+    if (canRest && ssGet(K_FS) === 'rest') return restList();
+    if (!db) { if (!canRest) throw new Error('Firestore offline'); return restList(); }
+    try {
+      const snap = await within(db.collection(col).get(), canRest ? Math.min(5000, ms) : ms, 'Firestore list timeout');
+      lastTransport.fs = 'sdk'; return snap;
+    } catch (e) {
+      if (!canRest) { note('fsList', col, e); throw e; }
+      return restList();
+    }
+  }
+
   async function fsSetMerge(col, docId, obj, opts = {}) {
     const ms = opts.ms || 10000;
     const db = fsDb();
     const canRest = hasRealAuth();
+    const mergeMaps = new Set(opts.mergeMaps || []);
+    const nestedMerges = {};
+    mergeMaps.forEach(m => {
+      if (m.includes('.')) { const p = m.split('.'); (nestedMerges[p[0]] = nestedMerges[p[0]] || new Set()).add(p[1]); }
+    });
     const restWrite = async () => {
       const fields = {}, masks = [];
-      const mergeMaps = new Set(opts.mergeMaps || []);
       Object.keys(obj || {}).forEach(k => {
         const v = obj[k]; if (v === undefined) return;
         fields[k] = toFsVal(v);
-        if (mergeMaps.has(k) && v && typeof v === 'object' && !Array.isArray(v)) {
+        if (nestedMerges[k] && v && typeof v === 'object' && !Array.isArray(v)) {
+          Object.keys(v).forEach(sub => {
+            const sv = v[sub]; if (sv === undefined) return;
+            if (nestedMerges[k].has(sub) && sv && typeof sv === 'object' && !Array.isArray(sv)) {
+              Object.keys(sv).forEach(leaf => { if (sv[leaf] !== undefined) masks.push(`${maskEsc(k)}.${maskEsc(sub)}.${maskEsc(leaf)}`); });
+            } else masks.push(`${maskEsc(k)}.${maskEsc(sub)}`);
+          });
+        } else if (mergeMaps.has(k) && v && typeof v === 'object' && !Array.isArray(v)) {
           Object.keys(v).forEach(sub => { if (v[sub] !== undefined) masks.push(`${maskEsc(k)}.${maskEsc(sub)}`); });
         } else masks.push(maskEsc(k));
       });
+      if (!masks.length) return;
       const qs = masks.map(m => 'updateMask.fieldPaths=' + encodeURIComponent(m)).join('&');
-      await fsFetch(`${encodeURIComponent(col)}/${encodeURIComponent(docId)}${qs ? '?' + qs : ''}`, {
+      await fsFetch(`${encodeURIComponent(col)}/${encodeURIComponent(docId)}?${qs}`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields })
       }, ms);
       ssSet(K_FS, 'rest');
+    };
+    const sdkWrite = async (tMs) => {
+      const ref = db.collection(col).doc(docId);
+      const needsReplace = mergeMaps.size > 0 && Object.keys(obj || {}).some(k => {
+        const v = obj[k];
+        return v && typeof v === 'object' && !Array.isArray(v) && !mergeMaps.has(k) && !nestedMerges[k];
+      });
+      if (needsReplace && window.firebase && firebase.firestore && firebase.firestore.FieldPath) {
+        const args = [];
+        Object.keys(obj || {}).forEach(k => {
+          const v = obj[k]; if (v === undefined) return;
+          if (mergeMaps.has(k) && v && typeof v === 'object' && !Array.isArray(v)) {
+            Object.keys(v).forEach(sub => { if (v[sub] !== undefined) args.push(new firebase.firestore.FieldPath(k, sub), v[sub]); });
+          } else args.push(new firebase.firestore.FieldPath(k), v);
+        });
+        if (!args.length) return;
+        try {
+          await within(ref.update.apply(ref, args), tMs, 'Firestore SDK write timeout');
+          lastTransport.fs = 'sdk'; return;
+        } catch (ue) {
+          if (!(ue && (ue.code === 'not-found' || /No document to update/i.test(ue.message || '')))) throw ue;
+        }
+      }
+      await within(ref.set(obj, { merge: true }), tMs, 'Firestore SDK write timeout');
+      lastTransport.fs = 'sdk';
     };
     if (canRest && ssGet(K_FS) === 'rest') {
       try { await restWrite(); return; } catch (e) { note('fsSet', `${col}/${docId}`, e); throw e; }
@@ -478,8 +563,7 @@ window.firebaseConfig = {
       try { await restWrite(); return; } catch (e) { note('fsSet', `${col}/${docId}`, e); throw e; }
     }
     try {
-      await within(db.collection(col).doc(docId).set(obj, { merge: true }), canRest ? Math.min(4500, ms) : ms, 'Firestore SDK write timeout');
-      lastTransport.fs = 'sdk';
+      await sdkWrite(canRest ? Math.min(4500, ms) : ms);
     } catch (e) {
       if (!canRest) { note('fsSet', `${col}/${docId}`, e); throw e; }
       try { await restWrite(); }
@@ -661,17 +745,55 @@ window.firebaseConfig = {
     renderSaveFailUI();
   }
 
+  const USER_LS_KEYS = ['cbs.adventurer.nick', 'cbs.adventurer.base', 'cbs.adventurer.eq', 'cbs.plain', 'cbs.course', 'cbs.year.cache', 'cbs.questing.uid', 'cbs.tour.v1', 'cbs.games.ok'];
+  const USER_SS_KEYS = ['cbs.dir', 'cbs.auth.ok', 'cbs.course.reloaded'];
+  function clearSession() {
+    try { USER_LS_KEYS.forEach(k => localStorage.removeItem(k)); } catch (e) {}
+    try { USER_SS_KEYS.forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
+    clearSaveFailure();
+  }
+  function hasExistingActivity(doc) {
+    if (!doc || !doc.exists) return false;
+    const d = (typeof doc.data === 'function' ? doc.data() : doc) || {};
+    if ([8, 9, 10, 11].includes(Number(d.year))) return true;
+    if (d.specQuiz && (d.specQuiz.xp || d.specQuiz.missions || (d.specQuiz.q && Object.keys(d.specQuiz.q).length))) return true;
+    if (d.progress && Object.keys(d.progress).length) return true;
+    if (d.specSubjects && Object.keys(d.specSubjects).length) return true;
+    if (d.longAnswers && Object.keys(d.longAnswers).length) return true;
+    if (d.work && Object.keys(d.work).length) return true;
+    if (d.notesRead && Object.keys(d.notesRead).length) return true;
+    if (d.pastPaperClaims && Object.values(d.pastPaperClaims).some(Boolean)) return true;
+    if (d.questing && (d.questing.coins || (d.questing.bag && d.questing.bag.length))) return true;
+    return false;
+  }
+  // Auto-clear save-failure banner when signed out on a shared PC
+  let lastAuthUid = null;
+  function hookSignOutCleanup() {
+    try {
+      if (!(window.firebase && firebase.apps && firebase.apps.length && firebase.auth)) return false;
+      firebase.auth().onAuthStateChanged(u => {
+        if (!u && lastAuthUid) clearSaveFailure();
+        lastAuthUid = u ? u.uid : null;
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+  if (!hookSignOutCleanup()) {
+    let tries = 0;
+    const t = setInterval(() => { if (hookSignOutCleanup() || ++tries > 30) clearInterval(t); }, 300);
+  }
+
   if (USE_PROXY && typeof fetch === 'function') {
     fetch('/favicon.png', { method: 'HEAD', cache: 'no-store' }).then(noteDateHeader).catch(() => {});
   }
 
   window.CBSNet = {
-    USE_PROXY, RTDB_PROXY, FS_PROXY, RTDB_DIRECT, FS_DIRECT,
-    within, fsDb, rtDb, token, hasRealAuth,
+    USE_PROXY, IS_LIVE, RTDB_PROXY, FS_PROXY, RTDB_DIRECT, FS_DIRECT,
+    within, fsDb, rtDb, token, hasRealAuth, clearSession, hasExistingActivity,
     now: nowMs, today: todayStr, allowDateOverride,
     get clockCalibrated() { return clockCalibrated; }, get serverOffsetMs() { return serverOffsetMs; },
     rtGet, rtSet, rtUpdate, rtPush, rtTx,
-    fsGet, fsSetMerge, toFsVal, fromFsVal, fromFsDoc,
+    fsGet, fsList, fsSetMerge, toFsVal, fromFsVal, fromFsDoc,
     reportSaveFailure, clearSaveFailure,
     probe, note, get log() { return log.slice(); }, get transport() { return Object.assign({}, lastTransport); },
     get rtConnected() { return rtConnected; }

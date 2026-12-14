@@ -139,11 +139,13 @@ class SM2 {
       else days = Math.max(int0 + 2, Math.round(int0 * ef * 1.3));
     }
 
+    const dayStart = new Date(); dayStart.setHours(4, 0, 0, 0);
+    const nextReview = days > 0 ? dayStart.getTime() + days * 86400000 : Date.now();
     return {
       easiness: Math.round(ef * 100) / 100,
       repetitions: reps,
       interval: days,
-      nextReview: Date.now() + days * 86400000
+      nextReview
     };
   }
   static formatInterval(days, quality) {
@@ -920,6 +922,7 @@ function beginSession(cards, label, color, mode, deckIdForBack) {
   sessionDone = 0;
   sessionInitialTotal = studyQueue.length;
   sessionSeen = new Set();
+  sessionRequeuedDue = new Set();
   sessionSpecs = [];
   sessionWeakSpecs = [];
   sessionMode = mode;
@@ -1017,9 +1020,9 @@ function handleUrlParams() {
     const chosen = pickPool(c => c.topic === topic || (c.spec && c.spec.startsWith(topic + '.')));
     if (chosen.length) beginSession(shuffle(chosen), `${deckMeta ? deckMeta.icon + ' ' + deckMeta.name + ' · ' : ''}${SUBJ_NAME[L]} ${tObj ? tObj.n + ' · ' + tObj.name : topic}`, (deckMeta && deckMeta.color) || colors[L], 'topic', chosen[0]?.deck);
   } else if (deckMeta) {
-    const cards = activeCards(deckParam);
+    const due = getDueCardsForDeck(deckParam, false).all;
     const label = `${deckMeta.icon} ${deckMeta.name}` + (isCoveredOnly() ? ' · Covered in class' : '');
-    beginSession(shuffle(cards).slice(0, Math.max(settings.newCardsPerDay, 10)), label, deckMeta.color, 'topic', deckParam);
+    beginSession(due, label, deckMeta.color, 'deck', deckParam);
   }
 }
 
@@ -1081,8 +1084,9 @@ function showNextCard() {
     const doneHead = sessionDone > 0
       ? 'Session complete!'
       : (noneCovered ? 'Not covered in class yet' : 'Nothing due right now!');
+    const plain = isPlainMode();
     const doneBody = sessionDone > 0
-      ? `You reviewed <b>${sessionDone}</b> card${sessionDone === 1 ? '' : 's'}. Come back tomorrow for your next reviews, or prove these spec points with Practice Questions and Breadventure Land.`
+      ? `You reviewed <b>${sessionDone}</b> card${sessionDone === 1 ? '' : 's'}. Come back tomorrow for your next reviews, or prove these spec points with Practice Questions${plain ? '.' : ' and Breadventure Land.'}`
       : (noneCovered
         ? `None of this deck has been marked as covered in class for Year ${userYear} yet. Turn on Study ahead if you want to revise topics ahead of lessons.`
         : 'All caught up on this deck for today.');
@@ -1112,8 +1116,8 @@ function showNextCard() {
         ${noneCovered ? `<button type="button" class="btn alt" onclick="toggleStudyAhead(true);startDeck('${currentDeck}',false)">🚀 Study ahead</button>` : ''}
         ${canAddMore ? `<button type="button" class="btn alt" onclick="startDeck('${currentDeck}',true)">+5 new cards</button>` : ''}
         ${sessionDone > 0 ? `<a class="btn" style="background:#bbf7d0" href="${pracHref}">${pracLabel}</a>` : `<a class="btn alt" href="${pracHref}">${pracLabel}</a>`}
-        <a class="btn alt" href="${questHref}">${questLabel}</a>
-        ${sessionDone > 0 && questPts.length ? `<a class="btn alt" href="/breadventure/adventurer-home.html">🧭 My Adventurer →</a>` : ''}
+        ${plain ? '' : `<a class="btn alt" href="${questHref}">${questLabel}</a>`}
+        ${!plain && sessionDone > 0 && questPts.length ? `<a class="btn alt" href="/breadventure/adventurer-home.html">🧭 My Adventurer →</a>` : ''}
       </div>
     </div>`;
     updateStats();
@@ -1604,14 +1608,17 @@ document.addEventListener('keydown', e => {
 
   let authFired = false, activeUid = null;
   setTimeout(() => {
-    if (!authFired) { showSyncBanner('offline'); handleUrlParams(); }
+    if (!authFired) showSyncBanner('offline');
   }, 5000);
+  setTimeout(() => {
+    if (!authFired) handleUrlParams();
+  }, 9000);
 
   const resetStudySession = () => {
     studyQueue = []; currentCard = null; isFlipped = false; lastUndo = null;
     sessionSeen.clear(); sessionRequeuedDue.clear();
     const ub = document.getElementById('undoBtn'); if (ub) ub.hidden = true;
-    if (document.getElementById('study-screen') && !document.getElementById('study-screen').hidden) backToDecks();
+    if (document.querySelector('.study-screen.active')) backToDecks();
   };
 
   auth.onAuthStateChanged(async user => {
@@ -1658,17 +1665,22 @@ function closeFamilyQuiz() {
 function renderFamilyQuiz() {
   const box = document.getElementById('familyCards');
   if (!box) return;
-  const core = ['biology', 'chemistry', 'physics'];
+  const decks = Object.keys(DECK_META).filter(isDeckEnabled);
   let pool = [];
-  core.forEach(d => { try { const due = getDueCardsForDeck(d, true); pool.push(...(Array.isArray(due) ? due : (due && due.all) || [])); } catch (e) {} });
+  decks.forEach(d => { try { const due = getDueCardsForDeck(d, true); pool.push(...(Array.isArray(due) ? due : (due && due.all) || [])); } catch (e) {} });
   if (pool.length < 10) {
     const seen = new Set(pool.map(c => c.deck + '_' + c.id));
-    core.forEach(d => {
+    decks.forEach(d => {
       (activeCards(d) || []).forEach(c => { const k = d + '_' + c.id; if (!seen.has(k)) { seen.add(k); pool.push(c); } });
     });
   }
   _familyList = shuffle(pool).slice(0, 10);
-  if (!_familyList.length) { box.innerHTML = '<p style="color:#666">No flashcards loaded yet — wait a second and tap New 10 cards.</p>'; return; }
+  if (!_familyList.length) {
+    box.innerHTML = isCoveredOnly()
+      ? '<p style="color:#666">No covered-in-class cards match yet — turn on Study ahead if you want to quiz ahead of lessons.</p>'
+      : '<p style="color:#666">No flashcards loaded yet — wait a second and tap New 10 cards.</p>';
+    return;
+  }
   box.innerHTML = _familyList.map((c, idx) => {
     const meta = DECK_META[c.deck] || { name: 'Science', color: '#111' };
     return `<div style="background:#fff;border:2px solid #111;border-left:7px solid ${meta.color};padding:11px 13px;border-radius:4px">
@@ -1684,7 +1696,8 @@ function printFamilyQuiz() {
   if (!_familyList.length) return;
   const w = window.open('', '_blank', 'width=820,height=900');
   if (!w) return;
+  const baseHref = location.href.replace(/[#?].*/, '');
   const rows = _familyList.map((c, i) => `<tr><td style="width:28px;font-weight:700">${i + 1}</td><td style="width:46%"><b>${(DECK_META[c.deck] || {}).name || ''} ${c.spec || ''}</b><br>${c.front}</td><td>${c.back}</td></tr>`).join('');
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Family Quiz Strip — Cakebread Science</title><style>body{font-family:Barlow,Arial,sans-serif;color:#111;margin:14mm;font-size:11pt}h1{font-size:18pt;margin:0 0 4px}p{font-size:10pt;color:#444;margin:0 0 10px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:6px 8px;vertical-align:top;text-align:left}th{background:#eee}img{max-height:70px}@media print{body{margin:8mm}}</style></head><body><h1>Cakebread Science — 5-Minute Family Quiz</h1><p>Read the question aloud; fold or cover the Answer column and check whether they include the <b>bold key words</b>.</p><table><thead><tr><th>#</th><th>Question</th><th>Answer (check bold words)</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=function(){window.print();}<\/script></body></html>`);
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><base href="${baseHref}"><title>Family Quiz Strip — Cakebread Science</title><style>body{font-family:Barlow,Arial,sans-serif;color:#111;margin:14mm;font-size:11pt}h1{font-size:18pt;margin:0 0 4px}p{font-size:10pt;color:#444;margin:0 0 10px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:6px 8px;vertical-align:top;text-align:left}th{background:#eee}img{max-height:70px}@media print{body{margin:8mm}}</style></head><body><h1>Cakebread Science — 5-Minute Family Quiz</h1><p>Read the question aloud; fold or cover the Answer column and check whether they include the <b>bold key words</b>.</p><table><thead><tr><th>#</th><th>Question</th><th>Answer (check bold words)</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=function(){window.print();}<\/script></body></html>`);
   w.document.close();
 }

@@ -740,16 +740,25 @@ function qBuild(){
   };
 }
 
+function plural(name){
+  const w = String(name || '').toLowerCase();
+  const irr = { mouse:'mice', fox:'foxes', grass:'grass', plants:'plants', 'fungi & bacteria':'fungi & bacteria' };
+  if(irr[w]) return irr[w];
+  if(/(?:s|x|z|ch|sh)$/.test(w)) return w + 'es';
+  if(/[^aeiou]y$/.test(w)) return w.slice(0, -1) + 'ies';
+  return w + 's';
+}
+
 function qConsequence(){
   // predator removed -> prey rises
   const variants=[
     ()=>{ const pred=pick(ORG.filter(o=>o.band>=3 && o.eats.length)); const prey=BY[pick(pred.eats)];
       return {
         type:'Predict the effect',
-        text:`If all the ${pred.name.toLowerCase()}s were removed, what would most likely happen to the ${prey.name.toLowerCase()} population at first?`,
+        text:`If all the ${plural(pred.name)} were removed, what would most likely happen to the ${prey.name.toLowerCase()} population at first?`,
         opts:shuffle([{label:'Increase'},{label:'Decrease'},{label:'Stay exactly the same'}]),
         correct:'Increase',
-        explain:`With fewer ${pred.name.toLowerCase()}s hunting them, fewer ${prey.name.toLowerCase()}s are eaten, so their numbers <b>increase</b> — at least until they run short of their own food.`
+        explain:`With fewer ${plural(pred.name)} hunting them, fewer ${plural(prey.name)} are eaten, so their numbers <b>increase</b> — at least until they run short of their own food.`
       };},
     ()=>{ // producer destroyed -> direct grazer most affected
       const prod=pick(ORG.filter(o=>o.role==='producer' && PRED[o.id].length));

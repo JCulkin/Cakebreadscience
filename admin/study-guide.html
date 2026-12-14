@@ -80,6 +80,7 @@ input[type=text],input[type=date]{font:600 15px Barlow,Arial;padding:6px 8px;bor
   </div>
 </main>
 <script src="/js/firebase-config.js"></script>
+<script src="/js/cbs-ui.js"></script>
 <script src="/js/admin-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
@@ -91,13 +92,13 @@ input[type=text],input[type=date]{font:600 15px Barlow,Arial;padding:6px 8px;bor
 <script src="/js/study-guide.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const { esc } = CBSUI;
 firebase.initializeApp(window.firebaseConfig);
 const auth = firebase.auth(), RT = firebase.database();
 const SGA = { all: {}, id: null, sci: 'B', picked: new Set(), open: new Set(), user: null };   // picked = spec point keys; open = sub-topics showing their points
 CBSGuide.style();
 $('gYears').innerHTML = [8, 9, 10, 11].map(y => `<label><input type="checkbox" value="Y${y}">Year ${y}</label>`).join('')
-  + `<button type="button" class="btn alt sm" id="gKs3" style="margin-left:6px;padding:2px 8px">KS3</button><button type="button" class="btn alt sm" id="gKs4" style="padding:2px 8px">KS4</button>`;
+  + `<button type="button" class="btn ghost" id="gKs3" style="margin-left:6px;padding:2px 8px;font-size:12.5px">KS3</button><button type="button" class="btn ghost" id="gKs4" style="padding:2px 8px;font-size:12.5px">KS4</button>`;
 $('gKs3').onclick = () => document.querySelectorAll('#gYears input').forEach(i => { i.checked = i.value === 'Y8' || i.value === 'Y9'; });
 $('gKs4').onclick = () => document.querySelectorAll('#gYears input').forEach(i => { i.checked = i.value === 'Y10' || i.value === 'Y11'; });
 $('gSci').innerHTML = [['B', 'Biology'], ['C', 'Chemistry'], ['P', 'Physics']].map(([k, n]) => `<label><input type="radio" name="sci" value="${k}" ${k === 'B' ? 'checked' : ''}>${n}</label>`).join('');
@@ -113,22 +114,6 @@ auth.onAuthStateChanged(async u => {
   if (!ok) { $('gateMsg').textContent = 'This page is for the site admin only.'; $('gateBtn').innerHTML = ''; return; }
   await loadSaved(); fresh(); const want = new URLSearchParams(location.search).get('id'); if (want && SGA.all[want]) edit(want);
 });
-/* SDK + HTTPS REST fallback with timeout so school Wi-Fi blocking WebSockets still loads saved guides */
-async function rtGet(path, ms = 15000) {
-  let done = false;
-  const sdk = RT.ref(path).once('value').then(x => { done = true; return x.val(); });
-  const rest = (async () => {
-    await new Promise(r => setTimeout(r, 1500));
-    if (done) throw new Error('not needed');
-    const u = auth.currentUser, base = (window.firebaseConfig || {}).databaseURL;
-    if (!u || !base) throw new Error('no rest');
-    const r = await fetch(`${base}/${path}.json?auth=${encodeURIComponent(await u.getIdToken())}`, { cache: 'no-store' });
-    if (!r.ok) throw new Error('rest ' + r.status);
-    return r.json();
-  })();
-  const any = Promise.any ? Promise.any([sdk, rest]) : sdk;
-  return new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), ms); any.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
-}
 const course = () => (document.querySelector('#gCourse input:checked') || {}).value || 'DA';
 const ptsOf = s => CBSGuide.pointsFor(s, course()).map(p => p.key);
 const guide = () => { const subs = CBSGuide.subsFor(course()).filter(s => ptsOf(s).some(k => SGA.picked.has(k)));
@@ -137,7 +122,7 @@ const guide = () => { const subs = CBSGuide.subsFor(course()).filter(s => ptsOf(
     subs: subs.map(s => s.key), pts: subs.flatMap(s => ptsOf(s).filter(k => SGA.picked.has(k))) }; };
 
 async function loadSaved() {
-  try { SGA.all = (await rtGet('school/guides')) || {}; }
+  try { SGA.all = (await CBSNet.rtGet('school/guides', 15000)) || {}; }
   catch (e) { SGA.all = {}; $('saved').innerHTML = '<li class="muted" style="color:#b91c1c">Could not load saved study guides — check your connection and reload.</li>'; return; }
   const list = Object.entries(SGA.all).sort((a, b) => (b[1].at || 0) - (a[1].at || 0));
   $('saved').innerHTML = list.length ? list.map(([id, g]) => `<li><b>${esc(g.title)}</b><span class="small muted">${g.course === 'SA' ? 'Single' : 'Double'} · ${g.pts ? g.pts.length + ' points' : (g.subs || []).length + ' sub-topics'}${g.date ? ' · ' + esc(g.date) : ''} · ${Object.keys(g.years || {}).map(y => y.slice(1)).join(', ') ? 'Year ' + Object.keys(g.years || {}).map(y => y.slice(1)).join(', ') : 'print only'}</span>
@@ -173,7 +158,8 @@ function drawPicker() {
           <button type="button" class="ptbtn" data-open="${s.key}" aria-expanded="${open}">${n}/${keys.length} points ${open ? '▴' : '▾'}</button></div>`
           + (open ? `<div class="ptlist">${pts.map(p => `<label class="pt"><input type="checkbox" data-pt="${p.key}" ${SGA.picked.has(p.key) ? 'checked' : ''}><b>${esc(p.id)}</b> ${esc(p.text.length > 120 ? p.text.slice(0, 117) + '…' : p.text)}</label>`).join('')}</div>` : ''); }).join(''); }).join('');
   document.querySelectorAll('#picker [data-some]').forEach(i => i.indeterminate = true);
-  const others = [...SGA.picked].filter(k => k[0] !== SGA.sci).length;
+  const allowedPts = new Set(CBSGuide.subsFor(course()).flatMap(ptsOf));
+  const others = [...SGA.picked].filter(k => k[0] !== SGA.sci && allowedPts.has(k)).length;
   if (others) $('picker').insertAdjacentHTML('afterbegin', `<p class="small muted">Also ticked in other sciences: ${others} point${others > 1 ? 's' : ''}.</p>`);
 }
 $('picker').addEventListener('change', e => {
@@ -223,13 +209,25 @@ $('saveBtn').onclick = async () => {
   const g = guide(); if (!g.subs.length) { $('msg').textContent = 'Tick at least one spec point first.'; return; }
   g.at = Date.now(); g.by = (SGA.user && SGA.user.email) || '';
   g.hidden = !Object.keys(g.years || {}).length;
-  try { if (SGA.id) await RT.ref('school/guides/' + SGA.id).set(g); else { const r = RT.ref('school/guides').push(); await r.set(g); SGA.id = r.key; } }
+  try {
+    if (SGA.id) {
+      if (window.CBSNet && CBSNet.rtSet) await CBSNet.rtSet('school/guides/' + SGA.id, g, 12000);
+      else await RT.ref('school/guides/' + SGA.id).set(g);
+    } else if (window.CBSNet && CBSNet.rtPush) {
+      SGA.id = await CBSNet.rtPush('school/guides', g, 12000);
+    } else {
+      const r = RT.ref('school/guides').push(); await r.set(g); SGA.id = r.key;
+    }
+  }
   catch (e) { $('msg').textContent = 'Not saved — check your connection.'; return; }
   await loadSaved(); edit(SGA.id);
   $('msg').textContent = Object.keys(g.years).length ? `Saved ✓ Students in ${Object.keys(g.years).map(y => 'Year ' + y.slice(1)).join(', ')} (${g.course === 'SA' ? 'Single' : 'Double'} Award) now see it on To do.` : 'Saved ✓ No year ticked, so it is print only.';
 };
 $('delBtn').onclick = async () => { if (!SGA.id || !confirm('Delete this study guide? Students stop seeing it.')) return;
-  try { await RT.ref('school/guides/' + SGA.id).remove(); } catch (e) { $('msg').textContent = 'Not deleted — check your connection.'; return; }
+  try {
+    if (window.CBSNet && CBSNet.rtSet) await CBSNet.rtSet('school/guides/' + SGA.id, null, 12000);
+    else await RT.ref('school/guides/' + SGA.id).remove();
+  } catch (e) { $('msg').textContent = 'Not deleted — check your connection.'; return; }
   await loadSaved(); fresh(); };
 </script>
 </body>

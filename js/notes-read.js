@@ -18,14 +18,14 @@
   function normKey(raw) {
     if (!raw) return '';
     let s = String(raw).trim().toLowerCase();
-    const m = s.match(/(?:^|\/)(?:lessons\/)?(biology|chemistry|physics)[/_]([0-9]+[a-z]?)(?:\/|$)/);
+    const m = s.match(/(?:^|\/)(?:lessons\/)?(biology|chemistry|physics)[/_]([0-9]+[a-z0-9]*)(?:\/|$)/);
     if (m) return m[1] + '_' + m[2];
     return s.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9_]+/g, '_');
   }
 
   function fmtKey(key) {
     const k = normKey(key);
-    const m = k.match(/^(biology|chemistry|physics)_([0-9]+[a-z]?)$/);
+    const m = k.match(/^(biology|chemistry|physics)_([0-9]+[a-z0-9]*)$/);
     if (!m) return k;
     return (SUBJ_NAMES[m[1]] || m[1]) + ' ' + m[2];
   }
@@ -139,8 +139,8 @@
     });
     data = merged;
     writeLocal(reqUid, data);
+    const clearAnon = () => { try { localStorage.removeItem(LS_PREFIX + 'anon'); } catch (e) {} };
     if (Object.keys(toPush).length) {
-      const clearAnon = () => { try { localStorage.removeItem(LS_PREFIX + 'anon'); } catch (e) {} };
       if (window.CBSNet && CBSNet.fsSetMerge) {
         CBSNet.fsSetMerge('users', reqUid, { notesRead: toPush }, { mergeMaps: ['notesRead'], ms: 8000 })
           .then(clearAnon)
@@ -150,6 +150,8 @@
           .then(clearAnon)
           .catch(e => console.warn('[notes-read] anon merge failed', e));
       }
+    } else if (Object.keys(localAnon).length) {
+      clearAnon();
     }
     emit();
   }
@@ -180,8 +182,9 @@
     let tries = 0;
     const timer = setInterval(() => {
       tries++;
-      if (hookAuth() || tries >= 25) clearInterval(timer);
-    }, 300);
+      if (hookAuth() || tries >= 60) clearInterval(timer);
+    }, 350);
+    if (typeof window !== 'undefined') window.addEventListener('load', () => { if (hookAuth()) clearInterval(timer); }, { once: true });
   }
 
   /* ---------- Lesson page end-of-notes completion card ---------- */

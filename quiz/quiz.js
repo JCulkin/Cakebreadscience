@@ -12,7 +12,7 @@ const TEAM_COLS = ['#d62828', '#1d4ed8', '#2e7d32', '#f59e0b', '#7b1fa2', '#0e74
 const TEAM_NAMES = ['Red', 'Blue', 'Green', 'Gold', 'Purple', 'Teal'];
 
 /* nuclide notation: <span class="nuc"><sup>A</sup><sub>Z</sub>X</span> → stacked numbers */
-const nuc = h => h.replace(/<span class="nuc"><sup>(.*?)<\/sup><sub>(.*?)<\/sub>/g, '<span class="nuc"><span class="ns"><i>$1</i><i>$2</i></span>');
+const nuc = h => String(h || '').replace(/<span class="nuc"><sup>(.*?)<\/sup><sub>(.*?)<\/sub>/g, '<span class="nuc"><span class="ns"><i>$1</i><i>$2</i></span>');
 
 /* Physics 'Units' sub-topics are not shown (user's choice, 7 Nov): unit questions live inside the sub-topics that use them. */
 SPEC.forEach(s => s.topics.forEach(t => { t.subs = t.subs.filter(sb => sb.name !== 'Units'); }));
@@ -407,7 +407,7 @@ function nextSolo() {
 }
 function soloResults() {
   KEYS = null;
-  const n = SOLO.qs.length, pct = Math.round(SOLO.score / n * 100);
+  const n = SOLO.qs.length, pct = n ? Math.round(SOLO.score / n * 100) : 0;
   const missed = SOLO.qs.filter((q, i) => !SOLO.res[i]);
   const pts = [...new Set(missed.map(q => q.s))];
   $('results').innerHTML = `<div class="card"><div class="in">
@@ -719,7 +719,7 @@ try {
     showWarmupPicker(sp.get('exclude') || '');
     return;
   }
-  const subsParam = sp.get('subs') || sp.get('point') || '';
+  const subsParam = sp.get('subs') || sp.get('sub') || sp.get('point') || '';
   if (subsParam) {
     const tokens = subsParam.split(',').map(s => s.trim()).filter(Boolean);
     const pts = [];

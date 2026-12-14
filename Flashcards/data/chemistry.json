@@ -1078,7 +1078,7 @@
   {
     "id": 1675764292105,
     "front": "Define molecular formula",
-    "back": "The actual ratio of atoms of each element present in a compound.",
+    "back": "The actual number of atoms of each element present in a molecule.",
     "spec": "C4.2",
     "topic": "C4"
   },
@@ -1497,7 +1497,7 @@
   },
   {
     "id": 1681460212115,
-    "front": "What are the colours for litmus paper?",
+    "front": "What are the colours for litmus solution?",
     "back": "<div class=\"fc-ind-row\"><span class=\"fc-ind\" style=\"background:#fecaca;color:#991b1b\"><small>Acidic</small>Red</span><span class=\"fc-ind\" style=\"background:#e9d5ff;color:#581c87\"><small>Neutral</small>Purple</span><span class=\"fc-ind\" style=\"background:#bfdbfe;color:#1e3a8a\"><small>Alkaline</small>Blue</span></div>",
     "spec": "C2.28",
     "topic": "C2"

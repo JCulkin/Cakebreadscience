@@ -81,7 +81,7 @@
       steps: [
         { sel: '#trSum', title: '📋 Proved vs Confident', body: 'Green means you\'ve proved a spec point on two different days in Practice or Questing — not just ticked a box.' },
         { sel: '#trFilters', title: '🔍 Catch blind spots', body: 'Rate how confident you feel on each point, then use the filters to spot points you rated "Confident" but haven\'t proved yet.' },
-        { sel: '#tracker .topic, #tracker', title: '🎓 Tap any spec point', body: 'Click a point to open its matching Revision Notes, Worksheet, Flashcards, Practice Questions and Examiner Key Words.' }
+        { sel: '#tracker .tr-pt, #tracker .tr-topic, #tracker', title: '🎓 Tap any spec point', body: 'Click a point to open its matching Revision Notes, Worksheet, Flashcards, Practice Questions and Examiner Key Words.' }
       ]
     },
     study: {
@@ -235,6 +235,8 @@
 
     function onKey(e) {
       if (!active) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Enter' && e.target && e.target.tagName === 'BUTTON' && card.contains(e.target)) return;
       if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); var b = card.querySelector('#cbsTourNext'); if (b) b.click(); }
       else if (e.key === 'ArrowLeft' && idx > 0) { e.preventDefault(); idx--; renderStep(); }
     }

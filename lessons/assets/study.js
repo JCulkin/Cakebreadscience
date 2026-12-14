@@ -525,8 +525,21 @@ function applyCourse(){
   });
   if(sa && steps[curIdx] && steps[curIdx].classList.contains('da-only')) goTo(curIdx, false);
   else refreshNav();
-  $$('.kw-box').forEach(box => { box.hidden = sa && $$('.kw-row:not(.da-only)', box).length === 0; });
-  if(sa && window.CBSCourse && CBSCourse.SA){
+  if(window.CBSCourse && CBSCourse.SA){
+    $$('.kw-row[data-pt]').forEach(r => {
+      const isDa = r.dataset.itemDa === '1' || !CBSCourse.SA.has(r.dataset.pt);
+      r.classList.toggle('da-only', isDa);
+    });
+  }
+  $$('.kw-box').forEach(box => {
+    box.hidden = sa && $$('.kw-row:not(.da-only)', box).length === 0;
+    const kwLink = $('.kw-foot a[href*="deck=keywords"]', box);
+    if(kwLink && window.CBSCourse && CBSCourse.SA){
+      const firstVis = $('.kw-row:not(.da-only)[data-pt]', box) || $('.kw-row[data-pt]', box);
+      if(firstVis) kwLink.href = `/Flashcards/?deck=keywords&spec=${encodeURIComponent(firstVis.dataset.pt)}`;
+    }
+  });
+  if(window.CBSCourse && CBSCourse.SA){
     const sub = (body.className.match(/subj-(\w+)/) || [])[1];
     const letter = {biology:'B', chemistry:'C', physics:'P'}[sub];
     if(letter){
@@ -534,8 +547,8 @@ function applyCourse(){
         const b = $('b', li), num = b && b.textContent.trim();
         if(!num || !/^\d+\.\d+$/.test(num)) return;
         const key = letter + num;
-        if(!CBSCourse.SA.has(key)) li.style.display = 'none';
-        else if(CBSCourse.SA_TEXT && CBSCourse.SA_TEXT[key]){
+        if(!CBSCourse.SA.has(key)) li.style.display = sa ? 'none' : '';
+        else if(sa && CBSCourse.SA_TEXT && CBSCourse.SA_TEXT[key]){
           const sp = $('span', li), saInfo = CBSCourse.SA_TEXT[key];
           if(sp) sp.textContent = saInfo.text + (Array.isArray(saInfo.bullets) && saInfo.bullets.length ? ' ' + saInfo.bullets.join('; ') : '');
         }
@@ -543,11 +556,11 @@ function applyCourse(){
       // Hide DA-only diagram questions and spec-point practise chips on Single Award
       $$('[data-comp="dq"][data-id]').forEach(dq => {
         const pt = dq.dataset.id.split('-')[0];
-        if(/^[BCP]\d+\.\d+$/.test(pt) && !CBSCourse.SA.has(pt)) dq.style.display = 'none';
+        if(/^[BCP]\d+\.\d+$/.test(pt) && !CBSCourse.SA.has(pt)) dq.style.display = sa ? 'none' : '';
       });
       $$('.practise a[href*="point="]').forEach(a => {
         const m = (a.getAttribute('href') || '').match(/point=([BCP]\d+\.\d+)/);
-        if(m && !CBSCourse.SA.has(m[1])) a.style.display = 'none';
+        if(m && !CBSCourse.SA.has(m[1])) a.style.display = sa ? 'none' : '';
       });
     }
   }
@@ -594,10 +607,10 @@ function renderKeyWords(){
     if(!Array.isArray(list)) return;
     const ptDa = saSet && !saSet.has(letter + p);
     list.forEach(item => {
-      const w = String(item[0] || '').trim(), m = String(item[1] || '').trim(), da = item[2] === 'DA' || ptDa;
+      const w = String(item[0] || '').trim(), m = String(item[1] || '').trim(), itemDa = item[2] === 'DA', da = itemDa || ptDa;
       if(!w || seen.has(w.toLowerCase())) return;
       seen.add(w.toLowerCase());
-      rows.push({ w, m, da });
+      rows.push({ w, m, da, itemDa, pt: letter + p });
     });
   });
   if(!rows.length) return;
@@ -609,7 +622,7 @@ function renderKeyWords(){
   box.open = true;
   box.hidden = body.classList.contains('hide-da') && rows.every(r => r.da);
   box.innerHTML = `<summary><span class="callout-tag">Key words for this topic</span><small>Exact wording that earns marks in exam answers</small></summary>` +
-    `<dl class="kw-list">${rows.map(r => `<div class="kw-row${r.da ? ' da-only' : ''}"><dt>${esc(r.w)}</dt><dd>${esc(r.m)}</dd></div>`).join('')}</dl>` +
+    `<dl class="kw-list">${rows.map(r => `<div class="kw-row${r.da ? ' da-only' : ''}" data-pt="${esc(r.pt)}"${r.itemDa ? ' data-item-da="1"' : ''}><dt>${esc(r.w)}</dt><dd>${esc(r.m)}</dd></div>`).join('')}</dl>` +
     `<div class="kw-foot"><a href="/Flashcards/?deck=keywords&spec=${encodeURIComponent(firstKey)}">🃏 Drill key words in Flashcards →</a><a href="/interactive/typing-game/">⌨️ Type Fast or Perish →</a></div>`;
   const anchor = $('.test-head', chk) || $('#qs', chk) || $('.next-hub', chk) || $('.practise', chk);
   if(anchor) chk.insertBefore(box, anchor); else chk.appendChild(box);

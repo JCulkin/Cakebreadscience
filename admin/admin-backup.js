@@ -1,43 +1,49 @@
 /* Cakebread Science — Admin Backup/Restore & Games/Account Approvals */
 /* ---------- Backup (Firestore + Realtime Database, v3) ---------- */
-const RTDB_NODES = ['school', 'bland', 'gameAccess', 'gameScores', 'specQuizBoard', 'specQuizReports'];
+const RTDB_NODES = ['school', 'bland', 'gameAccess', 'gameScores', 'specQuizBoard', 'specQuizReports', 'musicBook'];
 $('exp').onclick = async () => {
-  $('exp').disabled = true; $('bMsg').className = 'msg'; $('bMsg').textContent = 'Exporting Firestore and Realtime Database…';
+  $('exp').disabled = true; $('impBtn').disabled = true; $('bMsg').className = 'msg'; $('bMsg').textContent = 'Exporting Firestore and Realtime Database…';
   try {
-    const [snap, spSnap, ...rtVals] = await Promise.all([
+    const [snap, spRes, ...rtVals] = await Promise.all([
       DB.collection('users').get(),
-      DB.collection('specProgress').get().catch(() => null),
+      DB.collection('specProgress').get().then(s => ({ ok: true, s })).catch(e => ({ ok: false, err: e.code || e.message })),
       ...RTDB_NODES.map(k => RT.ref(k).once('value').then(s => ({ ok: true, v: s.val() })).catch(e => ({ ok: false, err: e.code || e.message })))
     ]);
     const out = { exportedAt: new Date().toISOString(), version: 3, users: {}, specProgress: {}, rtdb: {} };
     snap.forEach(d => out.users[d.id] = d.data());
-    if (spSnap) spSnap.forEach(d => out.specProgress[d.id] = d.data());
     const failed = [];
+    if (spRes.ok && spRes.s) spRes.s.forEach(d => out.specProgress[d.id] = d.data());
+    else failed.push('specProgress');
     RTDB_NODES.forEach((k, i) => { if (rtVals[i].ok) { if (rtVals[i].v != null) out.rtdb[k] = rtVals[i].v; } else failed.push(k); });
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
     a.download = `cakebread-backup-${TODAY}.json`; a.click();
     const rtList = Object.keys(out.rtdb);
-    $('bMsg').className = 'msg ok';
+    $('bMsg').className = failed.length ? 'msg err' : 'msg ok';
     $('bMsg').textContent = `Downloaded ${Object.keys(out.users).length} students, ${Object.keys(out.specProgress).length} trackers, and ${rtList.length} Realtime Database nodes (${rtList.join(', ') || 'none'}).` + (failed.length ? ` Could not read: ${failed.join(', ')}.` : '');
   } catch (e) { $('bMsg').className = 'msg err'; $('bMsg').textContent = 'Backup failed: ' + e.message; }
-  $('exp').disabled = false;
+  $('exp').disabled = false; $('impBtn').disabled = false;
 };
 $('impBtn').onclick = () => $('imp').click();
 $('imp').onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
-  rd.onload = async () => { try { const b = JSON.parse(rd.result); if (!b.users && !b.rtdb) throw new Error('nothing recognisable in this backup file');
-    const uCount = Object.keys(b.users || {}).length, spCount = Object.keys(b.specProgress || {}).length;
-    const rtKeys = Object.keys(b.rtdb || {}).filter(k => RTDB_NODES.includes(k));
-    const parts = []; if (uCount) parts.push(`${uCount} students`); if (spCount) parts.push(`${spCount} trackers`); if (rtKeys.length) parts.push(`Realtime Database (${rtKeys.join(', ')})`);
-    if (!confirm(`Restore the backup from ${b.exportedAt ? new Date(b.exportedAt).toLocaleString('en-GB') : 'an unknown date'}?\n\nWill overwrite: ${parts.join(' + ')}.\nThis cannot be undone.`)) return;
-    $('bMsg').className = 'msg'; $('bMsg').textContent = 'Restoring…';
-    for (const [uid, d] of Object.entries(b.users || {})) await DB.collection('users').doc(uid).set(d);
-    for (const [uid, d] of Object.entries(b.specProgress || {})) await DB.collection('specProgress').doc(uid).set(d);
-    const rtFail = [];
-    for (const k of rtKeys) { try { await RT.ref(k).set(b.rtdb[k]); } catch (err) { rtFail.push(k + ': ' + (err.code || err.message)); } }
-    $('bMsg').className = rtFail.length ? 'msg err' : 'msg ok';
-    $('bMsg').textContent = rtFail.length ? `Firestore restored, but some Realtime Database nodes failed: ${rtFail.join('; ')}` : `Restored ${parts.join(' + ')}.`;
-    load();
-  } catch (err) { $('bMsg').className = 'msg err'; $('bMsg').textContent = 'Restore failed: ' + err.message; } e.target.value = ''; };
+  rd.onload = async () => {
+    try {
+      const b = JSON.parse(rd.result); if (!b.users && !b.rtdb) throw new Error('nothing recognisable in this backup file');
+      const uCount = Object.keys(b.users || {}).length, spCount = Object.keys(b.specProgress || {}).length;
+      const rtKeys = Object.keys(b.rtdb || {}).filter(k => RTDB_NODES.includes(k));
+      const parts = []; if (uCount) parts.push(`${uCount} students`); if (spCount) parts.push(`${spCount} trackers`); if (rtKeys.length) parts.push(`Realtime Database (${rtKeys.join(', ')})`);
+      if (!confirm(`Restore the backup from ${b.exportedAt ? new Date(b.exportedAt).toLocaleString('en-GB') : 'an unknown date'}?\n\nWill overwrite: ${parts.join(' + ')}.\nThis cannot be undone.`)) return;
+      $('exp').disabled = true; $('impBtn').disabled = true;
+      $('bMsg').className = 'msg'; $('bMsg').textContent = 'Restoring…';
+      for (const [uid, d] of Object.entries(b.users || {})) await DB.collection('users').doc(uid).set(d);
+      for (const [uid, d] of Object.entries(b.specProgress || {})) await DB.collection('specProgress').doc(uid).set(d);
+      const rtFail = [];
+      for (const k of rtKeys) { try { await RT.ref(k).set(b.rtdb[k]); } catch (err) { rtFail.push(k + ': ' + (err.code || err.message)); } }
+      $('bMsg').className = rtFail.length ? 'msg err' : 'msg ok';
+      $('bMsg').textContent = rtFail.length ? `Firestore restored, but some Realtime Database nodes failed: ${rtFail.join('; ')}` : `Restored ${parts.join(' + ')}.`;
+      load();
+    } catch (err) { $('bMsg').className = 'msg err'; $('bMsg').textContent = 'Restore failed: ' + err.message; }
+    finally { $('exp').disabled = false; $('impBtn').disabled = false; e.target.value = ''; }
+  };
   rd.readAsText(f); };
 
 /* ---------- Games: who may play, and every play (17 Nov 2026) ----------
@@ -103,7 +109,7 @@ function drawGames(msg) {
   const rowsG = Object.entries(per).sort((a, b) => b[1].n - a[1].n).map(([k, b]) => `<tr><td>${esc(k)} ${b.gate ? '<span class="tag">approval</span>' : '<span class="tag green">open</span>'}</td><td class="n">${b.n}</td><td class="n">${b.who.size}</td><td class="n">${b.m}</td></tr>`).join('');
   const rowsL = L.slice(0, 300).map(r => `<tr><td>${new Date(r.t).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(r.name || r.email || r.uid)}</td><td><a href="/${esc(r.page || '').replace(/^\/+/, '')}" target="_blank">${esc(gameName(r))}</a></td><td class="n">${mins(r)}</td></tr>`).join('');
   const tbl = (head, rows, empty) => rows ? `<div class="wrapx"><table><tr>${head}</tr>${rows}</table></div>` : `<p class="muted">${empty}</p>`;
-  el.innerHTML = (msg ? `<div class="msg ok" style="margin-bottom:10px">${esc(msg)}</div>` : '')
+  el.innerHTML = (msg ? `<div class="msg ${/^Could not/i.test(msg) ? 'err' : 'ok'}" style="margin-bottom:10px">${esc(msg)}</div>` : '')
     + `<div class="cols"><div>`
     + `<div class="card"><h2>Accounts waiting for approval (${pend.length})</h2><p class="small muted">New accounts that signed in with Google and are waiting for site &amp; game access.</p>${pend.length > 1 ? '<div class="acts"><button class="btn sm" id="gAll">Approve all waiting</button></div>' : ''}${tbl('<th>Student</th><th>Asked</th><th></th>', rowsP, 'Nobody is waiting.')}</div>`
     + `<div class="card"><h2>Approved (${appr.length})</h2><p class="small muted">Full access to the whole site and games.</p>${tbl('<th>Student</th><th>Playing</th><th></th>', rowsA, 'Nobody approved yet.')}</div>`

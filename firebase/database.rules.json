@@ -4,7 +4,7 @@
     ".write": false,
 
     "coop": { ".read": true, ".write": true },
-    "musicBook": { ".read": true, ".write": true },
+    "musicBook": { ".read": true, ".write": true, ".validate": "newData.hasChildren()" },
     "battle": { ".read": true, ".write": true },
     "battleLobby": { ".read": true, ".write": true },
     "battleLobby1": { ".read": true, ".write": true },
@@ -42,7 +42,9 @@
       "$uid": {
         ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
         "xp": { ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.isNumber() && newData.val() >= 0 && newData.val() <= 500000)" },
-        "pts": { ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.isNumber() && newData.val() >= 0 && newData.val() <= 450)" }
+        "pts": { ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.isNumber() && newData.val() >= 0 && newData.val() <= 450)" },
+        "name": { ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (newData.isString() && newData.val().length <= 40)" },
+        "hide": { ".validate": "(auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || !data.exists() || data.val() !== true || newData.val() === true" }
       }
     },
 
@@ -157,6 +159,7 @@
 
     "gameLog": {
       ".read": "auth != null && (auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
+      ".write": "auth != null && (auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
       ".indexOn": ["t"],
       "$id": {
         ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid && newData.child('uid').val() === auth.uid))"
@@ -164,8 +167,15 @@
     },
 
     "school": {
-      ".read": "auth != null",
-      ".write": "auth != null && (auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')"
+      ".read": "auth != null && (auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
+      ".write": "auth != null && (auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
+      "taught": { ".read": "auth != null" },
+      "assign": { ".read": "auth != null" },
+      "guides": { ".read": "auth != null" },
+      "pastPapers": { ".read": "auth != null" },
+      "pastPaperChecks": {
+        "$uid": { ".read": "auth != null && auth.uid === $uid" }
+      }
     }
   }
 }
