@@ -45,7 +45,7 @@ Stay in your lane (do not edit another chat's files unless asked):
 - **Sync & push:** Run `git fetch origin` then `git pull --rebase --autostash origin staging` before starting and pushing (PowerShell 5.1: `;` not `&&`). **Check for `<<<<<<<` conflict markers** after `--autostash`. Stage **only your own files** (`git add -- <paths>`) and `git push origin staging`. `.git/hooks/pre-push` enforces `build_diff.py --check`, `check_bank.js`, `audit_static.js`, `links.py`, `sitemap.xml`, exam-code guard, and `AGENTS.md <= 15 KB`. **NEVER** run `git checkout -- .`, `git reset --hard`, `git clean`, or `git add -A`. Never force-push or commit as `Claude <noreply@anthropic.com>`.
 - **Changelog:** 1 plain-English bullet under `## [Unreleased]` in `admin/VERSION_HISTORY.md` (read top ~40 lines only; keep both sides on conflict).
 - **Generated files:** after changing questions, flashcards, lessons, worksheets, booklets, long answers or equations, run `node tools/spec/build_index.js` and commit changed outputs (`js/spec-index.js`, `js/lesson-slides.js`, `admin/worksheets.json`). Rerun on conflict.
-- **Live staging preview URL (never reuse closed PRs):** `https://deploy-preview-12--cakebreadscience.netlify.app` (**PR #12**; PR #11 merged in v6.3.0). Update after every release.
+- **Live staging preview URL (never reuse closed PRs):** `https://deploy-preview-13--cakebreadscience.netlify.app` (**PR #13** once opened; PR #12 merged in v6.4.0). Update after every release.
 - **Hand-edited generated HTML:** say *"hand-edited HTML"* in commit message & changelog.
 
 ## New Pages, Spec & Shared Helpers
