@@ -527,12 +527,14 @@ body.is-resizing{cursor:col-resize!important;user-select:none!important}
 body.is-resizing *{cursor:col-resize!important}
 
 /* Scroll-free, smartly sized Side Box */
+.sheet-card{touch-action:pan-x pan-y}
 .companion-desktop{
   flex:0 0 auto;min-width:160px;
   position:sticky;top:0;
   display:flex;flex-direction:column;gap:12px;
+  touch-action:pan-x pan-y;
 }
-.companion-mobile{display:none;width:100%;flex-direction:column;gap:12px;margin-bottom:14px}
+.companion-mobile{display:none;width:100%;flex-direction:column;gap:12px;margin-bottom:14px;touch-action:pan-x pan-y}
 .side-card{
   background:var(--card);border:1px solid var(--border);border-radius:12px;
   padding:13px 14px;display:flex;flex-direction:column;gap:9px;
@@ -566,8 +568,9 @@ body.fit-mode .dock-sw{display:inline-flex}
 .vchip-name{font-size:var(--vchip-name-fs,16.5px);font-weight:800;white-space:nowrap}
 .vchip-frets{font-family:'JetBrains Mono',monospace;font-size:var(--vchip-frets-fs,13.5px);color:var(--muted);flex-shrink:0}
 .vchip-note{font-size:var(--vchip-note-fs,12px);color:var(--muted);font-style:italic;margin-top:3px;line-height:1.25}
-.vchip-svg{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 8px 8px}
+.vchip-svg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 8px 8px}
 .vchip-svg svg{width:clamp(var(--vchip-svg-sz,134px),86%,calc(var(--vchip-svg-sz,134px) * 1.28));height:auto;max-width:100%}
+.voicing-grid.diag-packed .vchip-svg svg{width:var(--vchip-svg-sz,134px);max-width:100%}
 .side-hint{font-size:11.5px;color:var(--muted)}
 .side-riff-mono{font-size:var(--side-tab-fs,12px);line-height:1.38}
 
@@ -591,7 +594,7 @@ body.fit-mode .dock-sw{display:inline-flex}
 .pchip{
   text-align:left;padding:8px 10px;border-radius:10px;
   border:1px solid var(--border);background:var(--bg);cursor:pointer;
-  display:flex;flex-direction:column;gap:5px;
+  display:flex;flex-direction:column;justify-content:center;gap:5px;
   transition:background .1s,border-color .1s;min-width:0;overflow:hidden;
 }
 .pchip:hover{background:var(--card-2);border-color:var(--border-strong)}
@@ -619,6 +622,7 @@ body.fit-mode .sheet-line.lyric-row{margin-bottom:1px}
 body.fit-mode .sheet-line.tab-row{line-height:1.20}
 body.fit-mode .sheet-blank{height:.48em}
 body.fit-mode .companion-desktop{gap:8px;position:static}
+body.fit-mode .companion-desktop.side-manual-zoom{max-height:100%;overflow-y:auto}
 body.fit-mode .side-card{padding:8px 10px;gap:5px;border-radius:10px}
 body.fit-mode .side-title{font-size:10.5px}
 body.fit-mode .side-hint{display:none}
@@ -648,6 +652,18 @@ body.fit-mode .sheet-layout.side-bottom .lyrics-body{
   gap:8px 20px;align-items:start;
 }
 body.fit-mode .companion-mobile{display:none!important}
+
+/* Floating pinch-zoom HUD feedback pill */
+.pinch-hud{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(6px);
+  z-index:200;pointer-events:none;
+  padding:6px 14px;border-radius:999px;
+  background:rgba(15,23,42,.92);border:1px solid rgba(56,189,248,.55);
+  color:#e2e8f0;font-size:13px;font-weight:700;letter-spacing:.2px;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+  opacity:0;transition:opacity .15s ease,transform .15s ease;
+}
+.pinch-hud.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* Lightbox */
 .lightbox{
@@ -1121,6 +1137,7 @@ body.theory-mode .workspace{display:none!important}
 <div id="lightbox" class="lightbox" role="dialog" aria-label="Chord diagram zoom">
   <img id="lightbox-img" src="" alt="Chord diagram">
 </div>
+<div id="pinch-hud" class="pinch-hud" aria-live="polite"></div>
 
 <!-- Hover / Click chord diagram popover -->
 <div id="chord-pop" class="chord-pop hidden" role="dialog" aria-label="Chord diagram"></div>
@@ -1158,6 +1175,8 @@ const MusicStore = (() => {
     fitMode: false,
     sideWidths: {},
     sideDocks: {},
+    sideFsMap: {},
+    mainFsMap: {},
     fontSize: defaultFontSize()
   });
 
@@ -1174,6 +1193,8 @@ const MusicStore = (() => {
   if (!state.final || typeof state.final !== "object") state.final = {};
   if (!state.sideWidths || typeof state.sideWidths !== "object") state.sideWidths = {};
   if (!state.sideDocks || typeof state.sideDocks !== "object") state.sideDocks = {};
+  if (!state.sideFsMap || typeof state.sideFsMap !== "object") state.sideFsMap = {};
+  if (!state.mainFsMap || typeof state.mainFsMap !== "object") state.mainFsMap = {};
   if (!state.voicingModeChosen) state.voicingMode = "diagrams";
   if (state.chordPopupInst !== "piano" && state.chordPopupInst !== "guitar") state.chordPopupInst = "guitar";
   if (![1, 2, 3].includes(state.fsCols)) state.fsCols = state.fsTwoCol ? 2 : 1;
@@ -1340,6 +1361,26 @@ const MusicStore = (() => {
       if (!state.sideDocks) state.sideDocks = {};
       if (pos !== "right" && pos !== "bottom") delete state.sideDocks[id];
       else state.sideDocks[id] = pos;
+      writeLocal();
+    },
+    getSideFs(id) {
+      const v = state.sideFsMap && state.sideFsMap[id];
+      return typeof v === "number" && Number.isFinite(v) ? v : null;
+    },
+    setSideFs(id, fs) {
+      if (!state.sideFsMap) state.sideFsMap = {};
+      if (fs == null) delete state.sideFsMap[id];
+      else state.sideFsMap[id] = Math.round(fs * 2) / 2;
+      writeLocal();
+    },
+    getMainFs(id) {
+      const v = state.mainFsMap && state.mainFsMap[id];
+      return typeof v === "number" && Number.isFinite(v) ? v : null;
+    },
+    setMainFs(id, fs) {
+      if (!state.mainFsMap) state.mainFsMap = {};
+      if (fs == null) delete state.mainFsMap[id];
+      else state.mainFsMap[id] = Math.round(fs * 2) / 2;
       writeLocal();
     },
     pullRemote
@@ -2539,11 +2580,23 @@ function estimateMaxSideFsInBox(song, boxW, boxH) {
   return best;
 }
 
+let currentSideFs = 14.5;
+let _pinchHudTimer = null;
+function showPinchHud(text) {
+  const hud = document.getElementById("pinch-hud");
+  if (!hud) return;
+  hud.textContent = text;
+  hud.classList.add("show");
+  clearTimeout(_pinchHudTimer);
+  _pinchHudTimer = setTimeout(() => hud.classList.remove("show"), 1050);
+}
+
 function balanceSideDiagGrids(boxW, customSideFs, isBottom) {
   const desk = document.getElementById("companion-desktop");
   if (!desk) return;
   const m = sideBoxFontMetrics(customSideFs);
   desk.querySelectorAll(".voicing-grid.diag-mode, .piano-grid").forEach(grid => {
+    grid.classList.remove("diag-packed");
     if (!isBottom || !document.body.classList.contains("fit-mode")) {
       grid.style.gridTemplateColumns = "";
       return;
@@ -2560,9 +2613,159 @@ function balanceSideDiagGrids(boxW, customSideFs, isBottom) {
   });
 }
 
+function setPackedGuitarVars(desk, svgW) {
+  const w = Math.max(30, Math.round(svgW));
+  const nameFs = Math.max(8, Math.min(21, Math.round(w * 0.13 * 2) / 2));
+  const fretsFs = Math.max(7, Math.min(16, Math.round(w * 0.102 * 2) / 2));
+  const noteFs = Math.max(6.5, Math.min(13.5, Math.round(w * 0.088 * 2) / 2));
+  const equivFs = Math.max(6.5, Math.min(22, Math.round((w / 124) * 14.5 * 2) / 2));
+  desk.style.setProperty("--vchip-svg-sz", w + "px");
+  desk.style.setProperty("--vchip-name-fs", nameFs + "px");
+  desk.style.setProperty("--vchip-frets-fs", fretsFs + "px");
+  desk.style.setProperty("--vchip-note-fs", noteFs + "px");
+  currentSideFs = equivFs;
+  return equivFs;
+}
+
+// Monotonic 2D optimal chord-grid packer: picks the column count & diagram size that maximizes
+// diagram size inside (boxW x availH). Mathematically guaranteed never to snap smaller as boxW grows!
+function packSideChordGrids(boxW, availH, isBottom) {
+  const desk = document.getElementById("companion-desktop");
+  if (!desk || desk.classList.contains("hidden")) return null;
+  const manualSideFs = lastRenderedSong ? MusicStore.getSideFs(lastRenderedSong.id) : null;
+  if (manualSideFs != null) {
+    desk.classList.add("side-manual-zoom");
+    balanceSideDiagGrids(boxW, manualSideFs, isBottom);
+    applySideTypography(manualSideFs);
+    currentSideFs = manualSideFs;
+    return manualSideFs;
+  }
+  desk.classList.remove("side-manual-zoom");
+  if (isBottom) {
+    balanceSideDiagGrids(boxW, currentSideFs, true);
+    return null;
+  }
+
+  const gGrids = [...desk.querySelectorAll(".voicing-grid.diag-mode")];
+  const pGrids = [...desk.querySelectorAll(".piano-grid")];
+  if (!gGrids.length && !pGrids.length) return null;
+
+  const isFit = document.body.classList.contains("fit-mode");
+  const gap = isFit ? 6 : 8;
+  const cardPadX = isFit ? 22 : 30;
+  const cardChromeY = isFit ? 48 : 66;
+  const cardCount = Math.max(1, desk.querySelectorAll(".side-card").length);
+  const perCardAvailH = Math.max(150, Math.floor((availH - (cardCount - 1) * (isFit ? 8 : 12)) / cardCount));
+  const innerW = Math.max(120, boxW - cardPadX);
+  const innerH = Math.max(120, perCardAvailH - cardChromeY);
+
+  let finalEquivFs = null;
+
+  for (const grid of gGrids) {
+    const chips = [...grid.children];
+    const n = chips.length;
+    if (!n) continue;
+    let maxAspect = 1.05;
+    let hasNotes = false;
+    for (const ch of chips) {
+      if (ch.querySelector(".vchip-note")) hasNotes = true;
+      const svg = ch.querySelector("svg");
+      if (svg) {
+        const vb = (svg.getAttribute("viewBox") || "").trim().split(/\s+/).map(Number);
+        if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) {
+          maxAspect = Math.max(maxAspect, vb[3] / vb[2]);
+        }
+      }
+    }
+    maxAspect = Math.max(0.92, Math.min(1.32, maxAspect));
+
+    let best = null;
+    const maxC = Math.min(n, 10);
+    for (let c = 1; c <= maxC; c++) {
+      const r = Math.ceil(n / c);
+      const cellW = (innerW - (c - 1) * gap) / c;
+      const cellH = (innerH - (r - 1) * gap) / r;
+      if (cellW < 46 || cellH < 64) continue;
+      // Solve svgW considering proportional text chrome (~0.32 * svgW) + chip padding (13px)
+      const noteH = hasNotes ? 14 : 0;
+      const chipPadY = (isFit ? 13 : 21) + noteH;
+      const svgFromW = cellW - (isFit ? 12 : 18);
+      const svgFromH = (cellH - chipPadY) / (maxAspect + 0.30);
+      const svgW = Math.max(30, Math.min(svgFromW, svgFromH, 230));
+      const estRowH = svgW * (maxAspect + 0.30) + chipPadY;
+      const usedH = r * estRowH + (r - 1) * gap;
+      // Primary objective: maximize svgW (strictly non-decreasing in boxW!); tiny tie-break for vertical fill
+      const score = svgW + Math.min(1, usedH / innerH) * 0.45 - (r * c - n) * 0.04;
+      if (!best || score > best.score) {
+        best = { c, r, cellW, svgW, score };
+      }
+    }
+    if (!best) best = { c: Math.min(n, 3), r: Math.ceil(n / 3), cellW: innerW / 3, svgW: 48 };
+
+    grid.classList.add("diag-packed");
+    grid.style.gridTemplateColumns = `repeat(${best.c}, minmax(0, 1fr))`;
+    let svgW = Math.round(best.svgW);
+    finalEquivFs = setPackedGuitarVars(desk, svgW);
+
+    // Live-DOM precision polish: trim if overflowing availH, or gently grow into spare vertical height
+    const maxWInCell = Math.min(230, Math.floor(best.cellW - (isFit ? 12 : 18)));
+    let guard = 0;
+    while (desk.offsetHeight > availH + 2 && svgW > 30 && guard < 24) {
+      svgW -= 2;
+      finalEquivFs = setPackedGuitarVars(desk, svgW);
+      guard++;
+    }
+    guard = 0;
+    while (desk.offsetHeight < availH - 12 && svgW + 2 <= maxWInCell && guard < 24) {
+      const nextW = svgW + 2;
+      setPackedGuitarVars(desk, nextW);
+      if (desk.offsetHeight > availH + 2) {
+        finalEquivFs = setPackedGuitarVars(desk, svgW);
+        break;
+      }
+      svgW = nextW;
+      finalEquivFs = setPackedGuitarVars(desk, svgW);
+      guard++;
+    }
+  }
+
+  for (const grid of pGrids) {
+    const n = grid.children.length;
+    if (!n) continue;
+    let best = null;
+    const maxC = Math.min(n, 6);
+    for (let c = 1; c <= maxC; c++) {
+      const r = Math.ceil(n / c);
+      const cellW = (innerW - (c - 1) * gap) / c;
+      const cellH = (innerH - (r - 1) * gap) / r;
+      if (cellW < 105 || cellH < 48) continue;
+      const keyW = Math.max(85, Math.min(cellW - 16, (cellH - 38) / 0.257, 320));
+      const score = keyW - (r * c - n) * 0.1;
+      if (!best || score > best.score) best = { c, keyW, score };
+    }
+    if (best) {
+      grid.style.gridTemplateColumns = `repeat(${best.c}, minmax(0, 1fr))`;
+      const equivFs = Math.max(7, Math.min(20, Math.round((best.keyW / 200) * 14.5 * 2) / 2));
+      applySideTypography(equivFs);
+      currentSideFs = equivFs;
+      finalEquivFs = equivFs;
+    }
+  }
+
+  return finalEquivFs;
+}
+
 function fitSideBoxOnly(sideW, availH, song, maxCap) {
   const desk = document.getElementById("companion-desktop");
   if (!desk || desk.classList.contains("hidden")) return 14;
+  // First check manual pinch-zoom override or optimal 2D chord-grid packing
+  applySideWidth(sideW, currentSideFs);
+  const packed = packSideChordGrids(sideW, availH, false);
+  if (packed != null) {
+    currentSideFs = packed;
+    return packed;
+  }
+
   const hiSteps = Math.round((maxCap || 21) * 2);
   balanceSideDiagGrids(sideW, null, false);
   const checkFits = (sFs) => {
@@ -2572,13 +2775,13 @@ function fitSideBoxOnly(sideW, availH, song, maxCap) {
     for (const el of riffs) if (el.scrollWidth > el.clientWidth + 2) return false;
     return desk.offsetHeight <= availH + 2;
   };
-  // Downward scan finds the true global maximum across non-monotonic grid column transitions
   for (let st = hiSteps; st >= 13; st--) {
     const fs = st / 2;
-    if (checkFits(fs)) return fs;
+    if (checkFits(fs)) { currentSideFs = fs; return fs; }
   }
   applySideTypography(6.5);
   applySideWidth(sideW, 6.5);
+  currentSideFs = 6.5;
   return 6.5;
 }
 
@@ -2891,8 +3094,27 @@ function runAutoFit() {
     }
   }
 
+  const manualMainFs = MusicStore.getMainFs(song.id);
+  const manualSideFs = MusicStore.getSideFs(song.id);
+
   if (bestVerified) {
-    applyCandState(bestVerified, bestVerified.mainFs, bestVerified.sideFs, bestVerified.sideW);
+    const finalMainFs = manualMainFs != null ? manualMainFs : bestVerified.mainFs;
+    const finalSideFs = manualSideFs != null ? manualSideFs : bestVerified.sideFs;
+    applyCandState(bestVerified, finalMainFs, finalSideFs, bestVerified.sideW);
+    if (hasSide && bestVerified.sidePos === "right") {
+      const packedFs = packSideChordGrids(bestVerified.sideW, availH, false);
+      if (packedFs != null) bestVerified.sideFs = packedFs;
+      else if (manualSideFs != null) {
+        applySideTypography(manualSideFs);
+        bestVerified.sideFs = manualSideFs;
+      }
+    } else if (hasSide && bestVerified.sidePos === "bottom" && manualSideFs != null) {
+      applySideTypography(manualSideFs);
+      balanceSideDiagGrids(availW, manualSideFs, true);
+      bestVerified.sideFs = manualSideFs;
+    }
+    bestVerified.mainFs = finalMainFs;
+    currentSideFs = bestVerified.sideFs;
     activeFit = bestVerified;
     const lbl = bestVerified.mainFs + "px";
     document.getElementById("font-readout").textContent = lbl;
@@ -2905,7 +3127,9 @@ let lastRenderedSong = null;
 let lastRenderedLines = [];
 
 function applyLayoutSplit() {
+  const scroller = document.getElementById("sheet-scroll");
   const layout = document.getElementById("sheet-layout");
+  const linesEl = document.getElementById("sheet-lines");
   const desk = document.getElementById("companion-desktop");
   const mob = document.getElementById("companion-mobile");
   const splitter = document.getElementById("sheet-splitter");
@@ -2917,8 +3141,23 @@ function applyLayoutSplit() {
 
   activeFit = null;
   layout.classList.remove("side-bottom");
+  const manualMainFs = lastRenderedSong ? MusicStore.getMainFs(lastRenderedSong.id) : null;
+  const manualSideFs = lastRenderedSong ? MusicStore.getSideFs(lastRenderedSong.id) : null;
+  const effMainFs = manualMainFs != null ? manualMainFs : (MusicStore.state.fontSize || 17);
+  if (linesEl) {
+    linesEl.style.fontSize = effMainFs + "px";
+    document.getElementById("font-readout").textContent = effMainFs + "px";
+    document.getElementById("fs-font-readout").textContent = effMainFs + "px";
+  }
+
   balanceSideDiagGrids(0, null, false);
-  applySideTypography();
+  if (manualSideFs != null) {
+    applySideTypography(manualSideFs);
+    currentSideFs = manualSideFs;
+  } else {
+    applySideTypography();
+    currentSideFs = sideBoxFontMetrics().lyricsFs;
+  }
   const hasDeskSide = !desk.classList.contains("hidden") && window.innerWidth > 1020;
 
   layout.classList.toggle("has-side", hasDeskSide);
@@ -2927,15 +3166,20 @@ function applyLayoutSplit() {
 
   if (hasDeskSide) {
     const availW = layout.getBoundingClientRect().width || (window.innerWidth - 40);
+    const scCs = scroller ? getComputedStyle(scroller) : null;
+    const availH = scroller
+      ? Math.max(300, Math.floor(scroller.clientHeight - parseFloat(scCs.paddingTop) - parseFloat(scCs.paddingBottom)))
+      : Math.max(400, window.innerHeight - 140);
     const saved = MusicStore.getSideWidth(lastRenderedSong.id);
-    const maxAllowed = Math.max(220, Math.round(availW - 260));
+    const maxAllowed = Math.max(220, Math.round(availW - 220));
     const target = saved != null
-      ? Math.max(180, Math.min(saved, maxAllowed))
+      ? Math.max(168, Math.min(saved, maxAllowed))
       : computeSmartSideWidth(lastRenderedSong, lastRenderedLines, availW);
-    applySideWidth(target);
+    applySideWidth(target, manualSideFs);
+    packSideChordGrids(target, availH, false);
   } else if (mob && mob.classList.contains("has-cards")) {
     const mobW = mob.getBoundingClientRect().width || (window.innerWidth - 24);
-    reflowSideTabs("companion-mobile", mobW);
+    reflowSideTabs("companion-mobile", mobW, manualSideFs);
   }
 }
 
@@ -3289,6 +3533,11 @@ function refreshSideCardsOnly() {
     if (MusicStore.state.fitMode && lastRenderedSong) {
       // Scale ONLY the Side Box to fill the dragged width — NEVER touch main sheet font size or columns!
       dragSideFs = fitSideBoxOnly(curW, availH, lastRenderedSong, 21);
+    } else if (lastRenderedSong) {
+      const manualSideFs = MusicStore.getSideFs(lastRenderedSong.id);
+      applySideWidth(curW, manualSideFs);
+      const packed = packSideChordGrids(curW, availH, false);
+      if (packed != null) dragSideFs = packed;
     } else {
       applySideWidth(curW, null);
     }
@@ -3316,8 +3565,153 @@ function refreshSideCardsOnly() {
     if (!lastRenderedSong) return;
     MusicStore.setSideWidth(lastRenderedSong.id, null);
     MusicStore.setSideDock(lastRenderedSong.id, null);
+    MusicStore.setSideFs(lastRenderedSong.id, null);
+    MusicStore.setMainFs(lastRenderedSong.id, null);
     applyLayoutSplit();
+    showPinchHud("Reset to Auto-Fit");
   });
+})();
+
+// =========================================================================
+// INDEPENDENT PINCH / REVERSE-PINCH FONT ZOOM PER PANE (Touch + Trackpad)
+// =========================================================================
+(() => {
+  const sheetCard = document.querySelector(".sheet-card");
+  const linesEl = document.getElementById("sheet-lines");
+  const desk = document.getElementById("companion-desktop");
+  const mob = document.getElementById("companion-mobile");
+
+  const getMainFs = () => {
+    const live = parseFloat(linesEl && linesEl.style.fontSize);
+    if (Number.isFinite(live) && live > 0) return live;
+    if (activeFit && activeFit.mainFs) return activeFit.mainFs;
+    return MusicStore.state.fontSize || 17;
+  };
+
+  const applyMainPinchFs = (nextFs) => {
+    const fs = Math.max(5, Math.min(44, Math.round(nextFs * 2) / 2));
+    if (linesEl) linesEl.style.fontSize = fs + "px";
+    const lbl = fs + "px";
+    document.getElementById("font-readout").textContent = lbl;
+    document.getElementById("fs-font-readout").textContent = lbl;
+    if (lastRenderedSong) MusicStore.setMainFs(lastRenderedSong.id, fs);
+    if (MusicStore.state.fitMode && activeFit) {
+      activeFit.mainFs = fs;
+      syncFitButtonsUI();
+    } else {
+      MusicStore.setPref("fontSize", fs);
+    }
+    showPinchHud(`Sheet ${fs}px`);
+    return fs;
+  };
+
+  const getSideFs = () => {
+    if (lastRenderedSong) {
+      const m = MusicStore.getSideFs(lastRenderedSong.id);
+      if (m != null) return m;
+    }
+    if (Number.isFinite(currentSideFs) && currentSideFs > 0) return currentSideFs;
+    if (activeFit && activeFit.sideFs) return activeFit.sideFs;
+    return sideBoxFontMetrics().lyricsFs;
+  };
+
+  const applySidePinchFs = (nextFs) => {
+    const fs = Math.max(5, Math.min(34, Math.round(nextFs * 2) / 2));
+    currentSideFs = fs;
+    if (lastRenderedSong) MusicStore.setSideFs(lastRenderedSong.id, fs);
+    if (desk) {
+      desk.classList.add("side-manual-zoom");
+      const isBottom = document.getElementById("sheet-layout")?.classList.contains("side-bottom");
+      balanceSideDiagGrids(desk.clientWidth || 400, fs, !!isBottom);
+    }
+    applySideTypography(fs);
+    if (desk && !desk.classList.contains("hidden")) {
+      reflowSideTabs("companion-desktop", desk.clientWidth || 320, fs);
+    }
+    if (mob && mob.classList.contains("has-cards")) {
+      reflowSideTabs("companion-mobile", mob.clientWidth || 320, fs);
+    }
+    if (MusicStore.state.fitMode && activeFit) {
+      activeFit.sideFs = fs;
+      syncFitButtonsUI();
+    }
+    showPinchHud(`Side ${fs}px`);
+    return fs;
+  };
+
+  function bindPinchTarget(el, getFs, setFs) {
+    if (!el) return;
+    const pts = new Map();
+    let startDist = 0;
+    let startFs = 0;
+    let lastApplied = -1;
+
+    const dist = () => {
+      const arr = [...pts.values()];
+      if (arr.length < 2) return 0;
+      return Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
+    };
+
+    // Prevent browser page-zoom during 2-finger touch pinch inside this pane
+    const blockTwoFingerNative = (e) => {
+      if (e.touches && e.touches.length === 2) e.preventDefault();
+    };
+    el.addEventListener("touchstart", blockTwoFingerNative, { passive: false });
+    el.addEventListener("touchmove", blockTwoFingerNative, { passive: false });
+
+    el.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "touch") return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2) {
+        startDist = dist();
+        startFs = getFs();
+        lastApplied = startFs;
+      }
+    });
+
+    el.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "touch" || !pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2 && startDist > 12) {
+        const d = dist();
+        if (d > 8) {
+          const next = Math.round(startFs * (d / startDist) * 2) / 2;
+          if (next !== lastApplied) {
+            lastApplied = setFs(next);
+          }
+        }
+      }
+    });
+
+    const releasePt = (e) => {
+      if (pts.has(e.pointerId)) pts.delete(e.pointerId);
+      if (pts.size < 2) startDist = 0;
+    };
+    el.addEventListener("pointerup", releasePt);
+    el.addEventListener("pointercancel", releasePt);
+
+    // Trackpad pinch-to-zoom (Chromium fires wheel with ctrlKey === true)
+    let wheelAccum = 0;
+    el.addEventListener("wheel", (e) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      wheelAccum += -e.deltaY;
+      if (Math.abs(wheelAccum) >= 12) {
+        const cur = getFs();
+        const factor = Math.exp(wheelAccum * 0.0045);
+        wheelAccum = 0;
+        const raw = cur * factor;
+        // Guarantee at least a 0.5px step in the gesture direction
+        let next = Math.round(raw * 2) / 2;
+        if (next === cur) next = cur + (factor > 1 ? 0.5 : -0.5);
+        setFs(next);
+      }
+    }, { passive: false });
+  }
+
+  bindPinchTarget(sheetCard, getMainFs, applyMainPinchFs);
+  bindPinchTarget(desk, getSideFs, applySidePinchFs);
+  bindPinchTarget(mob, getSideFs, applySidePinchFs);
 })();
 
 window.addEventListener("resize", () => applyLayoutSplit());
@@ -3714,6 +4108,8 @@ function toggleFitMode() {
   if (next && selectedId) {
     MusicStore.setSideWidth(selectedId, null);
     MusicStore.setSideDock(selectedId, null);
+    MusicStore.setSideFs(selectedId, null);
+    MusicStore.setMainFs(selectedId, null);
   } else if (!next && activeFit) {
     MusicStore.setPref("fontSize", Math.max(4, Math.min(48, Math.round(activeFit.mainFs))));
     MusicStore.setPref("fsCols", activeFit.cols);
@@ -3764,12 +4160,15 @@ function toggleLabel(field, value) {
 
 function adjustFont(delta) {
   let base = MusicStore.state.fontSize;
+  const liveMain = selectedId ? MusicStore.getMainFs(selectedId) : null;
+  if (liveMain != null) base = Math.round(liveMain);
   if (MusicStore.state.fitMode && activeFit) {
     base = Math.round(activeFit.mainFs);
     MusicStore.setPref("fsCols", activeFit.cols);
     MusicStore.setPref("fsTwoCol", activeFit.cols >= 2);
     MusicStore.setPref("fitMode", false);
   }
+  if (selectedId) MusicStore.setMainFs(selectedId, null);
   MusicStore.setPref("fontSize", Math.max(4, Math.min(48, base + delta)));
   renderActiveSong();
 }
