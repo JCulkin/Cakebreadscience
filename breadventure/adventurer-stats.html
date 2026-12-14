@@ -80,7 +80,13 @@ const fmt = n => (n || 0).toLocaleString('en-GB');
 
 /* the shared world: read once the account is known (like the Cakelab) */
 async function readLand() {
-  if (!QE.known || !QE.user || readLand.done) return; readLand.done = true;
+  if (!QE.known) return;
+  if (!QE.user) {
+    if (readLand.uid) { readLand.uid = null; LAND_ = null; }
+    return;
+  }
+  if (readLand.uid === QE.user.uid) return;
+  readLand.uid = QE.user.uid;
   try { const u = QE.user.uid;
     const [w, st] = await Promise.all(['bland/world', 'bland/state/' + u].map(p => QE.rtGet(p, 12000)));
     LAND_ = { w: w || {}, st: st || {} }; render();

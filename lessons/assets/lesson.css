@@ -108,14 +108,14 @@ body.pm #deck{display:flex;position:fixed;inset:0;align-items:center;justify-con
 .ps .box{border:6px solid #111;padding:22px 30px;background:#fff}
 .ps .mt{margin-top:40px}.ps .mt2{margin-top:20px}
 .ps [data-s]{transition:opacity .3s}
-.ps [data-s]:not(.on){opacity:0}
+.ps [data-s]:not(.on){opacity:0;pointer-events:none}
 .ps .num{position:absolute;right:30px;bottom:22px;font:600 24px 'Barlow',Arial,sans-serif;color:#999}
 .ps .hint{position:absolute;left:90px;bottom:22px;font:600 24px 'Barlow',Arial,sans-serif;color:#aaa}
 .ps .opts{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px}
 .ps .opt{border:6px solid #111;padding:20px 26px;font-size:44px;font-weight:600;background:#fff;display:flex;gap:20px;align-items:center}
 .ps .opt>b{font-family:'Barlow Condensed',Arial Narrow,sans-serif;font-size:56px;color:var(--acc)}
 .ps .opt.correct.on{background:#d7f0de;border-color:var(--green);opacity:1}
-.ps .opt.correct:not(.on){opacity:1}
+.ps .opt.correct:not(.on){opacity:1;pointer-events:auto}
 .ps .opt.correct.on>b{color:var(--green)}
 .ps .three{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;flex:1;min-height:0}
 .ps .two{display:grid;grid-template-columns:1fr 1fr;gap:50px;flex:1;min-height:0;align-items:center}

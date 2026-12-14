@@ -1117,7 +1117,7 @@ const BL_EXP = (() => {
           if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
             ADV.S.health = Math.max(1, ADV.S.health - 2);
             try { if (ADV.save) ADV.save(); } catch (e) {}
-            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: -2, healthFloor: 1 })).catch(() => {}); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: -2, healthFloor: 1 })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
           }
         }
       }

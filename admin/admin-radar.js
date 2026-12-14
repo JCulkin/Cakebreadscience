@@ -48,15 +48,19 @@ function drawTeachRadar() {
 
   const grpLabel = R.grp === 'all' ? 'All years' : R.grp === 'ks3' ? 'KS3 (Y8–9)' : R.grp === 'ks4' ? 'KS4 (Y10–11)' : 'Year ' + R.grp;
   const hwYear = ['8', '9', '10', '11'].includes(R.grp) ? +R.grp : (R.grp === 'ks3' || R.grp === 'ks4') ? R.grp : 10;
+  const isLiveHost = /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
   const rowHtml = b => {
     const pt = S.POINT[b.k] || { id: b.k.slice(1), text: '', sub: '' };
     const sub = pt.sub && S.SUBS[pt.sub];
     const sl = SL.byPt[b.k] || (pt.sub && SL.bySub[pt.sub] ? { url: SL.bySub[pt.sub].url, n: 1, title: SL.bySub[pt.sub].title } : null);
+    const slBlockedLive = !!(sl && isLiveHost && /\/draft\//.test(sl.url || ''));
     const qObj = b.topQ && QBYID[b.topQ.id];
     const qSnip = qObj ? esc(strip(qObj.q || '(calculation / diagram)')).slice(0, 120) : '';
-    const slideBtn = sl
+    const slideBtn = sl && !slBlockedLive
       ? `<a class="btn sm" style="background:#005e22;border-color:#005e22;color:#fff" href="${esc(sl.url)}?slide=${sl.n}&amp;reveal=1#present" target="_blank" title="Open projector deck directly on Slide ${sl.n}: ${esc(sl.title)}">🎬 Slide ${sl.n}: ${esc((sl.title || 'Open deck').slice(0, 26))}</a>`
-      : `<span class="small muted">No slide deck yet</span>`;
+      : slBlockedLive
+        ? `<span class="small muted" title="Unfrozen draft deck — available on staging preview">Draft deck (staging)</span>`
+        : `<span class="small muted">No slide deck yet</span>`;
     return `<tr>
       <td><span class="subj ${b.k[0]}"><b>${esc(b.k)}</b></span>${sub ? `<div class="small muted">${esc(sub.key.slice(1))} ${esc(sub.name)}</div>` : ''}</td>
       <td><div>${esc(strip(pt.text)).slice(0, 130)}${strip(pt.text).length > 130 ? '…' : ''}</div>

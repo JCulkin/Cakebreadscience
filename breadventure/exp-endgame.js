@@ -694,7 +694,7 @@ const BL_END = (() => {
           if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number' && typeof QE !== 'undefined' && QE.user) {
             ADV.S.health = Math.max(1, ADV.S.health - dmg);
             try { if (ADV.save) ADV.save(); } catch (e) {}
-            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: -dmg, healthFloor: 1 })).catch(() => {}); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: -dmg, healthFloor: 1 })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
             hpTxt = ` (−${dmg} HP!)`;
           }
           const m = panelEl.querySelector('#bsMsg');
@@ -1479,7 +1479,7 @@ const BL_END = (() => {
     const idx = Math.max(0, Math.min(13, (num | 0) - 1));
     const n = idx + 1;
     const noteText = ALL_14_NOTES[idx];
-    const meta = (NOTE_COMICS[n] && NOTE_COMICS[n].meta) || { tag: 'First-Lab Memory', title: `Sticky Note #${n}` };
+    const meta = NOTE_COMICS[idx] || { tag: 'First-Lab Memory', title: `Sticky Note #${n}` };
     const comicSvg = renderNoteComic(n).replace('width="660" height="230"', 'style="display:block;width:100%;height:auto;border:2px solid #18181b;border-radius:4px;margin-top:8px"');
     if (typeof ADV !== 'undefined' && ADV.storyPopup) {
       ADV.storyPopup({

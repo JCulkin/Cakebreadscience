@@ -554,10 +554,10 @@ function build() {
       <div class="maptools"><label><input type="checkbox" id="mapNames"> Show every place name</label><span class="small muted">Hover a sprite for its name; click it to jump to its card below.</span></div>
       <h3 style="margin-top:8px">Cakeland Island — Surface <small class="cnt">sits inside the Great Inland Lake on the 60×38 continent · includes roaming Flex Lactic</small></h3>
       <div class="mapbox" id="mapSurf"></div>
-      <div class="legend">${(() => { const uTiles = new Set(BL.MAP.slice(BL.UNDER0).join('')); return Object.entries(BL.LAND).filter(([t, L]) => L.col && !uTiles.has(t)).map(([, L]) => `<span><i style="background:${L.col}"></i>${esc(L.name)}</span>`).join(''); })()}<span><i style="background:#4f9fd1"></i>Water</span></div>
+      <div class="legend">${(() => { const uTiles = new Set(BL.ROWS_TXT.slice(BL.UNDER0).join('')); return Object.entries(BL.LAND).filter(([t, L]) => L.col && !uTiles.has(t)).map(([, L]) => `<span><i style="background:${L.col}"></i>${esc(L.name)}</span>`).join(''); })()}<span><i style="background:#4f9fd1"></i>Water</span></div>
       <h3>The Underworld <small class="cnt">rows ${BL.UNDER0}–${BL.ROWS - 1} · 12 areas (3 sealed for later chapters) · links to the mainland via 3 shortcuts</small></h3>
       <div class="mapbox dark" id="mapUnder"></div>
-      <div class="legend">${(() => { const uTiles = new Set(BL.MAP.slice(BL.UNDER0).join('')); return Object.entries(BL.LAND).filter(([t, L]) => L.col && uTiles.has(t)).map(([, L]) => `<span><i style="background:${L.col}"></i>${esc(L.name)}${L.sealed ? ' (sealed)' : ''}</span>`).join(''); })()}<span><i style="background:#2b2733"></i>Rock</span><span><i style="background:#ea580c"></i>Lava</span><span><i style="background:#17384a"></i>Sunless Lake</span></div>
+      <div class="legend">${(() => { const uTiles = new Set(BL.ROWS_TXT.slice(BL.UNDER0).join('')); return Object.entries(BL.LAND).filter(([t, L]) => L.col && uTiles.has(t)).map(([, L]) => `<span><i style="background:${L.col}"></i>${esc(L.name)}${L.sealed ? ' (sealed)' : ''}</span>`).join(''); })()}<span><i style="background:#2b2733"></i>Rock</span><span><i style="background:#ea580c"></i>Lava</span><span><i style="background:#17384a"></i>Sunless Lake</span></div>
     </details>
   `);
 
@@ -565,6 +565,7 @@ function build() {
   addGroup('1B. Review Recent Updates');
   addPartBanner('green', 'Part 1B · Interactive Review of Everything Newly Built, Updated & Fixed', 'Check every new map, popup, quest, creature, wearable, mechanic & bug fix — vote ✓ Keep / ⚠ Tweak / ✗ Cut, write notes & copy one clean feedback summary from the bottom bar');
 
+  const storyPic = (src, alt = '', w = 88) => src ? `<img src="${src}" width="${w}" alt="${esc(alt)}">` : '';
   const REVIEW_GROUPS = [
     {
       id: 'GRP-MAPS', col: '#0284c7', title: 'A. Maps, World Art & Cartography Overhauls', sub: '6 items · check the live 60×38, Cakeland & Underworld maps above + 14 dungeon maps below',
@@ -582,7 +583,7 @@ function build() {
       items: [
         { id: 'REV-UW-LAYOUT', tag: 'Map Expansion', title: '17-Row Underworld Rebuild (12 Areas, Mine-Cart Rails & Lanterns)', desc: 'Expanded the Underworld down to row 33 with Dripstone Hollow, Sunless Shore, Old Pipeworks, Magma Vents, Geode Hollows, Root Tangle, Thermal Springs, and the Deep Road loop — plus mine-cart rails, amber junction lanterns, and animated lava/lake/vents.', links: [{ href: '#mapUnder', lbl: '🕳️ View Full Underworld Map ↑' }] },
         { id: 'REV-UW-KRAKEN', tag: 'New Mythic Boss', title: 'The Crude Kraken Boss (4,22) + Oilskin of Fractions Drop', desc: 'New 1,300 HP Chemistry Underworld boss (C4b fractional distillation) with custom 28×28 idle/hurt/calmed sprites and a Mythic wearable top drop: Oilskin of Fractions (+3 MAG, +1 HP, +12% boss dmg, 5% armour).', media: `<div class="stage" style="min-height:86px">${storyPic(ic('kraken'), 'Crude Kraken', 64)}${storyPic(ic('kraken_down'), 'Kraken calmed', 60)}<img class="px" src="${PIXEL.item('krakenoil')}" width="46" alt="Oilskin"><img class="px" src="${PIXEL.figure({ top:'krakenoil' }, PIXEL.DEFAULT)}" width="48" alt="Worn Oilskin"></div>` },
-        { id: 'REV-UW-CAMP', tag: 'Safe Camp', title: 'Thermal Springs Safe Camp (Miner\'s Rest, Mole-Folk Stall & Bubbling Spring)', desc: 'Safe subterranean hub on rows 26–29 where students can rest for free HP, buy Tuck Shop brews underground, or dip into the Bubbling Spring for daily coins & clues — all with illustrated popups.', media: `<div class="stage" style="min-height:76px">${storyPic(ic('rest'), 'Miner\'s Rest', 56)}${storyPic(ic('shop'), 'Mole-Folk Stall', 56)}${storyPic(ic('spring'), 'Bubbling Spring', 56)}</div>`, demos: [{ id: 'thermal_springs', lbl: '▶ Preview Springs Popup' }] },
+        { id: 'REV-UW-CAMP', tag: 'Safe Camp', title: 'Thermal Springs Safe Camp (Miner\'s Rest, Mole-Folk Stall & Bubbling Spring)', desc: 'Safe subterranean hub on rows 26–29 where students can rest for free HP, buy Tuck Shop brews underground, or dip into the Bubbling Spring for daily coins & clues — all with illustrated popups.', media: `<div class="stage" style="min-height:76px">${storyPic(ic('camp'), 'Miner\'s Rest', 56)}${storyPic(ic('shop'), 'Mole-Folk Stall', 56)}${storyPic(ic('puddle'), 'Bubbling Spring', 56)}</div>`, demos: [{ id: 'thermal_springs', lbl: '▶ Preview Springs Popup' }] },
         { id: 'REV-UW-DENS', tag: 'Monsters & Sights', title: '6 New Underworld Cavern Dens & 5 Illustrated Landmarks', desc: 'Populated the deep caverns with 6 solo dens plus 5 inspectable story landmarks: The Great Fossil, The Crystal Arch, The Giant Geode, The Root Tangle, and the cracked First-Lab Vent Pipe (13,23).', media: `<div class="stage" style="min-height:74px">${storyPic(ic('fossilskel'), 'Great Fossil', 54)}${storyPic(ic('crystalarch'), 'Crystal Arch', 54)}${storyPic(ic('geode'), 'Giant Geode', 54)}${storyPic(ic('ventpipe'), 'Vent Pipe', 54)}</div>` },
         { id: 'REV-UW-SEALED', tag: 'Future Hooks', title: '3 Sealed Future Cavern Zones & 5 Blast Doors', desc: 'Added The Deep Vault, The Drowned Archive, and The Collapsed Tunnels — visibly named through the Underworld darkness with purple padlocks behind 5 blast doors/rockfalls (unreachable and excluded from chest spawns until opened).', media: `<div class="stage" style="min-height:74px">${storyPic(ic('blastdoor'), 'Blast Door', 58)}${storyPic(ic('lock'), 'Sealed Padlock', 42)}</div>` }
       ]
@@ -687,7 +688,6 @@ function build() {
 
   const grab = f => { const m = f(); const bx = m.querySelector('.bx'); bx.querySelector('.go') && bx.querySelector('.go').remove(); const h = bx.innerHTML; m.remove(); return h; };
   const intro = grab(() => ADV.storyIntro()), rescue = grab(() => ADV.storyRescue()), ch3Intro = grab(() => ADV.storyChapter3());
-  const storyPic = (src, alt = '', w = 88) => src ? `<img src="${src}" width="${w}" alt="${esc(alt)}">` : '';
   const chPrologue = `<div class="ch">Prologue · Year 0</div><h2>The Hubris Phase &amp; The Great Schism</h2>
     <div class="pics schism">${storyPic(ic('prof'), 'Archimedes Cake', 78)}${storyPic(studioSrc('npc', 'lord_rote'), 'Inspector Rote', 74)}${storyPic(studioSrc('npc', 'marv42'), 'M.A.R.V.-42', 78)}${storyPic(studioSrc('boss', 'crumbmaw_combined'), 'Crumbmaw', 88)}</div>
     <p>Before humans arrived, three primordial beings — <b>Magmaw</b> (Physics · Geothermal Heat), <b>Crumbmaw</b> (Chemistry · Calorimetry), and <b>Sporomaw</b> (Biology · Nutrient Cycling) — kept the continent alive in a billion-year homeostatic loop.</p>
@@ -871,7 +871,7 @@ function build() {
           <div class="mk-ch">Roaming Encounter · Cakeland Island</div>
           <div class="mk-t">Flex Lactic Wants an Arm Wrestle!</div>
           <div class="mk-dlg">
-            <div class="mk-port" style="background:#7c2d12"><img src="${ic('roamer')}" alt="Flex Lactic"></div>
+            <div class="mk-port" style="background:#7c2d12"><img src="${ic('flexer')}" alt="Flex Lactic"></div>
             <div><div class="mk-spk" style="color:#b45309">Flex Lactic · Roaming Challenger</div><i>“Fancy a quick arm wrestle? Beat my aerobic output and I'll tip out a brew!”</i></div>
           </div>
           <div class="mk-pill">💪 2-BUTTON ACTION POPUP: FIGHT NOW OR WALK ON</div>
@@ -1002,7 +1002,7 @@ function build() {
         <div class="pop-mock">
           <div class="mk-ch">Underworld Sanctuary · Safe Zone</div>
           <div class="mk-t">Miner's Rest, Mole-Folk &amp; Bubbling Spring</div>
-          <div class="mk-stage under">${storyPic(ic('rest'), 'Miner\'s Rest', 54)}${storyPic(ic('shop'), 'Mole-Folk Stall', 54)}${storyPic(ic('spring'), 'Bubbling Spring', 54)}</div>
+          <div class="mk-stage under">${storyPic(ic('camp'), 'Miner\'s Rest', 54)}${storyPic(ic('shop'), 'Mole-Folk Stall', 54)}${storyPic(ic('puddle'), 'Bubbling Spring', 54)}</div>
           <div class="mk-pill">♨️ REST · UNDERGROUND BREWS · DAILY SPRING CLUES</div>
         </div>
         <button type="button" class="pop-btn" data-pop-demo="thermal_springs">▶ Preview Thermal Springs Popup</button>
@@ -1027,7 +1027,7 @@ function build() {
       <div class="comic-grid" id="comicRevGrid">
         ${BL_END.NOTE_COMICS.map((c, idx) => {
           const cid = 'COMIC-' + String(c.num).padStart(2, '0');
-          return `<div class="comic-card rv-card" data-rvid="${cid}" data-rvtitle="Sticky Note Comic #${c.num} (${esc(c.meta.title)})">
+          return `<div class="comic-card rv-card" data-rvid="${cid}" data-rvtitle="Sticky Note Comic #${c.num} (${esc(c.title || ('Sticky Note #' + c.num))})">
             <div class="comic-note">${esc(BL_END.ALL_14_NOTES[idx] || '')}</div>
             <div class="comic-plan">
               ${c.plan.map((beat, bi) => `<div><b>Panel ${bi + 1}</b>${esc(beat)}</div>`).join('')}
@@ -1206,7 +1206,7 @@ function build() {
     { studio:'magnet_bernie', name:'Scrap-Magnet Bernie', role:'Magnetic Badlands · Scavenger', desc:'Tin-plated scavenger stuck sideways to a basalt cliff because he won\'t drop a nice spanner.' },
     { studio:'hark_toad', name:'Hark the Unheard', role:'Echo Canyons · Sandstone Toad', desc:'Tiny acoustic toad whose profound whispers bounce off canyon walls as terrible puns.' },
     { studio:'distilla_chem', name:'Distilla the Barista-Alchemist', role:'Shallows / Oil-Fields · Café', desc:'Runs a towering fractional-distillation coffee rig separating espressos by boiling point.' },
-    { liveIcon:'roamer', name:'Flex Lactic (ROAMING · LIVE)', role:'Roaming · Cakeland Island', desc:'Roams Cakeland every 90 minutes challenging students to a once-a-day science arm wrestle (scales with level; awards coins & a random Tuck Shop brew).' },
+    { liveIcon:'flexer', name:'Flex Lactic (ROAMING · LIVE)', role:'Roaming · Cakeland Island', desc:'Roams Cakeland every 90 minutes challenging students to a once-a-day science arm wrestle (scales with level; awards coins & a random Tuck Shop brew).' },
     { studio:'kevin_electron', name:'Kevin the Last Electron (ROAMING)', role:'Roaming · Static Hills ↔ Lab City', desc:'Anxious electric-cyan particle patrolling 6 hexes daily searching for a welcoming outer shell (+35c & +20 Rep).' },
     { studio:'lost_examiner', name:'The Lost Examiner (ROAMING)', role:'Roaming · Sublimation Crags', desc:'Patrols 5 hexes daily refusing to ask directions because "maps weren\'t on the specification" (+35c & +20 Rep).' }
   ];
@@ -1415,7 +1415,7 @@ function build() {
     </details>
     <details style="margin-bottom:10px;border:2px solid var(--ink);background:var(--paper);padding:8px 12px"><summary style="font:900 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:pointer">Chapters 1–2 Land, Water &amp; Wild Critters + Mainland 25 Biomes</summary>
       <div class="wrapx" style="margin-top:8px;border-width:1px"><table><thead><tr><th></th><th>Terrain</th><th>Map</th><th>Wild Critter / Rule</th></tr></thead><tbody>
-        ${(() => { const uTiles = new Set(BL.MAP.slice(BL.UNDER0).join('')); return Object.entries(BL.LAND).filter(([, L]) => L.col).map(([t, L]) => `<tr><td><span class="swatch" style="background:${L.col}"></span></td><td><b>${esc(L.name)}</b>${L.sealed ? ' <span class="tag">sealed</span>' : ''}</td><td>${uTiles.has(t) ? 'Underworld' : 'Cakeland'}</td><td class="small">${esc(BL.WILD[t] || (L.safe ? 'Safe camp — no wild critters' : L.sealed ? 'Sealed for a later chapter' : '–'))}</td></tr>`).join(''); })()}
+        ${(() => { const uTiles = new Set(BL.ROWS_TXT.slice(BL.UNDER0).join('')); return Object.entries(BL.LAND).filter(([, L]) => L.col).map(([t, L]) => `<tr><td><span class="swatch" style="background:${L.col}"></span></td><td><b>${esc(L.name)}</b>${L.sealed ? ' <span class="tag">sealed</span>' : ''}</td><td>${uTiles.has(t) ? 'Underworld' : 'Cakeland'}</td><td class="small">${esc(BL.WILD[t] || (L.safe ? 'Safe camp — no wild critters' : L.sealed ? 'Sealed for a later chapter' : '–'))}</td></tr>`).join(''); })()}
         ${hasExp ? Object.entries(EXP_BIOME_META).filter(([k]) => expBiomeCounts[k]).map(([k, m]) => `<tr><td><span class="swatch" style="background:${m.col}"></span></td><td><b>${esc(m.name)}</b> (${expBiomeCounts[k]})</td><td>Chapters 3–11 Continent</td><td class="small">${esc(m.note)}</td></tr>`).join('') : ''}
       </tbody></table></div>
     </details>
@@ -1679,7 +1679,7 @@ function render() {
       <div class="pt-kpi g"><div class="lbl">Story Clear Time (Chapters 1 → 11)</div><div class="big">${m.time}</div><div class="sub">${m.subTime}</div></div>
       <div class="pt-kpi y"><div class="lbl">Adventurer Level at Finale</div><div class="big">${m.lv}</div><div class="sub">${m.subLv}</div></div>
       <div class="pt-kpi"><div class="lbl">IGCSE Questions Answered</div><div class="big">${m.qs}</div><div class="sub">${m.subQs}</div></div>
-      <div class="pt-kpi r"><div class="lbl">Chapters 3–11 Continent Scale</div><div class="big">${hasExp ? BL_EXP.POIS.length : 69} POIs · 31 Fights</div><div class="sub">10 Bosses · 9 Dens · 12 Wild Creatures · 60 Sub-Places · 7 Dungeons</div></div>`;
+      <div class="pt-kpi r"><div class="lbl">Chapters 3–11 Continent Scale</div><div class="big">${typeof BL_EXP !== 'undefined' && BL_EXP.POIS ? BL_EXP.POIS.length : 69} POIs · 31 Fights</div><div class="sub">10 Bosses · 9 Dens · 12 Wild Creatures · 60 Sub-Places · 7 Dungeons</div></div>`;
     if ($('ptBody')) $('ptBody').innerHTML = m.rows.map(r => `<tr class="${r[7] ? 'pt-end' : ''}"><td><b>${r[0]}</b></td><td><b>${r[1]}</b></td><td>${r[2]}</td><td><b>${r[3]}</b></td><td>${r[4]}</td><td><b>${r[5]}</b></td><td class="small">${r[6]}</td></tr>`).join('');
   };
   drawPT('typical');
@@ -1886,7 +1886,7 @@ function render() {
           title: 'Flex Lactic Wants an Arm Wrestle!',
           theme: 'clue',
           speaker: 'Flex Lactic · Roaming Challenger',
-          portrait: ic('roamer'),
+          portrait: ic('flexer'),
           badge: '💪 SCALES WITH YOUR LEVEL · WIN FOR RANDOM BREW & COINS',
           body: `<p><i>“Fancy a quick arm wrestle? Beat my aerobic output and I'll tip out a Tuck Shop brew from my kitbag!”</i></p>
             <p>One challenge per day — answer IGCSE Science questions under pressure to pin Flex Lactic before lactic acid catches up.</p>`,
@@ -2016,7 +2016,7 @@ function render() {
           kicker: 'Underworld Sanctuary · Thermal Springs (Rows 26–29)',
           title: 'The Thermal Springs Safe Camp',
           theme: 'under',
-          pics: [{ src: ic('rest'), w: 74, alt: 'Miner\'s Rest' }, { src: ic('shop'), w: 74, alt: 'Mole-Folk Stall' }, { src: ic('spring'), w: 74, alt: 'Bubbling Spring' }],
+          pics: [{ src: ic('camp'), w: 74, alt: 'Miner\'s Rest' }, { src: ic('shop'), w: 74, alt: 'Mole-Folk Stall' }, { src: ic('puddle'), w: 74, alt: 'Bubbling Spring' }],
           badge: '♨️ SAFE SUBTERRANEAN HUB · FREE REST · BREWS · DAILY SPRING',
           body: `<p>Warm turquoise pools steam softly beneath hanging amber lanterns. Three friendly stops shelter explorers deep below Cakeland:</p>
             <ul style="margin:6px 0 0 18px"><li><b>The Miner's Rest (16,26):</b> Free daily HP recovery without riding back up to the Cakelab.</li>

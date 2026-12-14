@@ -459,7 +459,7 @@ function resolve(w0, pubs, st0, today) {
   Object.keys(BOSS_MAX).forEach(k => { if (!(w.boss[k] > 0)) { w.boss[k] = BOSS_MAX[k]; w.hit[k] = {}; } });
   delete w.back; w.phase = 1;
   const ids = Object.keys(S).filter(u => S[u] && S[u].at);   // a state the admin made just to hold extra moves waits until its player joins
-  const lines = {}, out = {}, rewards = {}, fought = {}, chBefore = {}, tNum = dayNum(today);
+  const lines = {}, out = {}, rewards = {}, fought = {}, privFought = {}, chBefore = {}, tNum = dayNum(today);
   const say = (u, h) => lines[u].push(h);
   /* gear (22 Nov): pub/{uid}.fx = what the player's worn items do (adventurer-items.js ADV_FX): boss, armour (own damage),
      rally (+% for everyone else in the same round), guard (−% damage for everyone else in the same round), move (+1 a night) */
@@ -484,7 +484,7 @@ function resolve(w0, pubs, st0, today) {
     const k = ck.split('|')[0], priv = ck !== k, B = priv ? { [k]: BOSS_MAX[k] } : w.boss;
     const P = PLACES[k], ST = BOSS_STORY[k] || {}, hk = priv ? {} : (w.hit[k] = w.hit[k] || {}), start = B[k];
     const rounds = Math.max(...team.map(([, n]) => n)), dealt = {};
-    team.forEach(([u]) => { if (!(S[u].bFought || {})[k] && ST.meet) say(u, `<p class="new">${ST.meet}</p>`); hk[u] = true; S[u].bFought = Object.assign({}, S[u].bFought, { [k]: true }); dealt[u] = 0; fought[u] = P.name; });
+    team.forEach(([u]) => { if (!(S[u].bFought || {})[k] && ST.meet) say(u, `<p class="new">${ST.meet}</p>`); hk[u] = true; S[u].bFought = Object.assign({}, S[u].bFought, { [k]: true }); dealt[u] = 0; if (priv) privFought[u] = P.name; else fought[u] = P.name; });
     for (let i = 0; i < rounds && B[k] > 0; i++) {
       const now = team.filter(([u, n]) => n > i && !out[u]).map(([u]) => u); if (!now.length) break;
       const bonus = Math.min(4, now.length - 1) * RALLY * (EV === 'rally' ? 2 : 1), mult = (1 + bonus) * (EV === 'rage' ? 1.25 : 1);
@@ -520,7 +520,7 @@ function resolve(w0, pubs, st0, today) {
   let rescued = false;
   const freed = {}, ch3 = {};
   ids.forEach(u => { const now = chapterOf(S[u], today); S[u].chapter = now;
-    if (now >= 2 && chBefore[u] < 2) { freed[u] = rescued = true; (w.log = w.log || []).push(`${(P_(u).name || 'Someone').split(' ')[0]} freed the Professor: Chapter 2 begins for them.`); }
+    if (now >= 2 && chBefore[u] < 2) { freed[u] = rescued = true; if (!P_(u).admin) (w.log = w.log || []).push(`${(P_(u).name || 'Someone').split(' ')[0]} freed the Professor: Chapter 2 begins for them.`); }
     if (now >= 3 && chBefore[u] < 3) ch3[u] = true; });
   ids.forEach(u => {
     const st = S[u];
@@ -546,7 +546,7 @@ function resolve(w0, pubs, st0, today) {
     if (newChests.length) lines[u].push(`<p class="new">${newChests.length === 1 ? 'A new treasure chest has' : newChests.length + ' new treasure chests have'} appeared in the night${newChests.some(isUnder) ? ' (one of them in the Underworld)' : ''}. You can see chests glinting even through the fog. First to reach one gets what's inside.</p>`);
     const ev1 = eventOf(today); if (ev1.id !== EV || dayNum(today) % 7 === 4) lines[u].push(`<p class="lt">This week is <b>${ev1.name}</b>: ${ev1.text}</p>`);
     lines[u].push(`<p>A new day: you have <b>${movesOf(st)}</b> move${movesOf(st) === 1 ? '' : 's'}${manaUp > 0 && (P_(u).lvl || 1) >= 2 ? ` · +${manaUp} mana` : ''}.</p>`);
-    st.report = lines[u]; st.reportDay = today; st.big = !!(fought[u] || freed[u] || ch3[u] || lines[u].some(l => /defeated!/.test(l)));   // big = worth a pop-up
+    st.report = lines[u]; st.reportDay = today; st.big = !!(fought[u] || privFought[u] || freed[u] || ch3[u] || lines[u].some(l => /defeated!/.test(l)));   // big = worth a pop-up
     st.rev = (st.rev || 0) + 1;
   });
   w.day = today; w.dayNum = dayNum(today); delete w.lock;
@@ -706,68 +706,74 @@ async function applyRevision({ hp = 0, mana = 0, move = 0, day, cap = 5, maxHp =
   }
   return r.committed && applied ? r.value : null;
 }
-/* Optimistic-concurrency (rev) state save: rejects stale tabs/windows instead of clobbering newer moves,
-   while preserving concurrent teammate aid() heals/gifts and teacher bonus grants. */
-async function saveMine(fields, opts = {}) {
+/* Optimistic-concurrency (rev) state save: serialised per-tab so back-to-back calls (e.g. hazard HP + move spend)
+   never collide on the same myRev, while still rejecting stale tabs/devices and preserving teammate aid() & teacher bonus. */
+let saveMineQueue = Promise.resolve();
+function saveMine(fields, opts = {}) {
   if (opts.raw) {
-    await rtUpdate('bland/state/' + uid, fields, 12000).catch(e => { throw stepErr('Save map state (bland/state)', e); });
-    if (states[uid]) Object.assign(states[uid], fields);
-    return states[uid];
+    return rtUpdate('bland/state/' + uid, fields, 12000)
+      .then(() => { if (states[uid]) Object.assign(states[uid], fields); return states[uid]; })
+      .catch(e => { throw stepErr('Save map state (bland/state)', e); });
   }
-  let conflict = false, insufficient = false, missing = false;
-  const r = await rtTx('bland/state/' + uid, cur => {
-    conflict = false; insufficient = false; missing = false;
-    if (!cur || !cur.at) { missing = true; return undefined; }
-    const curRev = cur.rev || 0;
-    if (myRev !== null && curRev !== myRev) { conflict = true; return undefined; }
-    const next = Object.assign({}, cur);
-    Object.entries(fields || {}).forEach(([k, v]) => {
-      if (k === 'bonus' && typeof opts.bonusSpent === 'number') return;
-      if (k === 'brews' && opts.brewDelta) return;
-      if (k === 'health' && typeof opts.healthDelta === 'number') return;
-      if (v === null || v === undefined) delete next[k];
-      else next[k] = v;
-    });
-    if (typeof opts.bonusSpent === 'number') {
-      const nb = Math.max(0, (cur.bonus || 0) - opts.bonusSpent);
-      if (nb > 0) next.bonus = nb; else delete next.bonus;
-    }
-    if (typeof opts.healthDelta === 'number') {
-      const baseH = cur.health != null ? cur.health : (fields.health != null ? fields.health : 15);
-      const minH = opts.healthFloor != null ? opts.healthFloor : 0;
-      const maxH = opts.healthCap != null ? opts.healthCap : 999;
-      next.health = opts.healthSet != null ? opts.healthSet : Math.max(minH, Math.min(maxH, baseH + opts.healthDelta));
-    }
-    if (opts.brewDelta) {
-      const nb = Object.assign({}, cur.brews || {});
-      for (const [b, d] of Object.entries(opts.brewDelta)) {
-        const after = (nb[b] || 0) + d;
-        if (d < 0 && after < 0) { insufficient = true; return undefined; }
-        if (after > 0) nb[b] = after; else delete nb[b];
+  const run = async () => {
+    let conflict = false, insufficient = false, missing = false;
+    const r = await rtTx('bland/state/' + uid, cur => {
+      conflict = false; insufficient = false; missing = false;
+      if (!cur || !cur.at) { missing = true; return undefined; }
+      const curRev = cur.rev || 0;
+      if (myRev !== null && curRev !== myRev) { conflict = true; return undefined; }
+      const next = Object.assign({}, cur);
+      Object.entries(fields || {}).forEach(([k, v]) => {
+        if (k === 'bonus' && typeof opts.bonusSpent === 'number') return;
+        if (k === 'brews' && opts.brewDelta) return;
+        if (k === 'health' && typeof opts.healthDelta === 'number') return;
+        if (v === null || v === undefined) delete next[k];
+        else next[k] = v;
+      });
+      if (typeof opts.bonusSpent === 'number') {
+        const nb = Math.max(0, (cur.bonus || 0) - opts.bonusSpent);
+        if (nb > 0) next.bonus = nb; else delete next.bonus;
       }
-      if (Object.keys(nb).length) next.brews = nb; else delete next.brews;
+      if (typeof opts.healthDelta === 'number') {
+        const baseH = cur.health != null ? cur.health : (fields.health != null ? fields.health : 15);
+        const minH = opts.healthFloor != null ? opts.healthFloor : 0;
+        const maxH = opts.healthCap != null ? opts.healthCap : 999;
+        next.health = opts.healthSet != null ? opts.healthSet : Math.max(minH, Math.min(maxH, baseH + opts.healthDelta));
+      }
+      if (opts.brewDelta) {
+        const nb = Object.assign({}, cur.brews || {});
+        for (const [b, d] of Object.entries(opts.brewDelta)) {
+          const after = (nb[b] || 0) + d;
+          if (d < 0 && after < 0) { insufficient = true; return undefined; }
+          if (after > 0) nb[b] = after; else delete nb[b];
+        }
+        if (Object.keys(nb).length) next.brews = nb; else delete next.brews;
+      }
+      next.rev = curRev + 1;
+      return next;
+    }, 12000).catch(e => { throw stepErr('Save map state (bland/state)', e); });
+    if (conflict) {
+      const err = new Error('Your adventurer moved in another window or device.');
+      err.stale = true;
+      throw err;
     }
-    next.rev = curRev + 1;
-    return next;
-  }, 12000).catch(e => { throw stepErr('Save map state (bland/state)', e); });
-  if (conflict) {
-    const err = new Error('Your adventurer moved in another window or device.');
-    err.stale = true;
-    throw err;
-  }
-  if (insufficient) {
-    const err = new Error('Brew count changed in another window.');
-    err.stale = true;
-    throw err;
-  }
-  if (missing || !r.committed || !r.value) {
-    const err = new Error('Player state changed remotely.');
-    err.stale = true;
-    throw err;
-  }
-  states[uid] = r.value;
-  myRev = r.value.rev || 0;
-  return r.value;
+    if (insufficient) {
+      const err = new Error('Brew count changed in another window.');
+      err.stale = true;
+      throw err;
+    }
+    if (missing || !r.committed || !r.value) {
+      const err = new Error('Player state changed remotely.');
+      err.stale = true;
+      throw err;
+    }
+    states[uid] = r.value;
+    myRev = r.value.rev || 0;
+    return r.value;
+  };
+  const p = saveMineQueue.then(run, run);
+  saveMineQueue = p.catch(() => {});
+  return p;
 }
 function isAdminOrLocal() {
   if (window.CBSNet && typeof CBSNet.allowDateOverride === 'function') return CBSNet.allowDateOverride();

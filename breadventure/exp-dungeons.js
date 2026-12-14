@@ -451,7 +451,7 @@ const BL_DUN = (() => {
               const cap = (ADV.stats && ADV.stats().hp) || 30, delta = it.id === 'turgid' ? 8 : 6;
               ADV.S.health = Math.min(cap, ADV.S.health + delta);
               try { if (ADV.save) ADV.save(); } catch (e) {}
-              try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: delta, healthCap: cap })).catch(() => {}); } catch (e) {}
+              try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: delta, healthCap: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
             }
             BL_SYS.addMoves(1);
             eff = `Restored HP & +1 Bonus Move (now ${BL_SYS.getMoves()} moves)!`;
@@ -504,7 +504,7 @@ const BL_DUN = (() => {
               const cap = (ADV.stats && ADV.stats().mana) || 20;
               ADV.S.mana = Math.min(cap, ADV.S.mana + 4);
               try { if (ADV.save) ADV.save(); } catch (e) {}
-              try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
+              try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
             }
             BL_SYS.addMoves(1);
             eff = `+4 Mana & +1 Bonus Move (total ${BL_SYS.getMoves()})!`;
@@ -549,14 +549,14 @@ const BL_DUN = (() => {
             const cap = (ADV.stats && ADV.stats().hp) || 30;
             ADV.S.health = Math.min(cap, ADV.S.health + op.hp);
             try { if (ADV.save) ADV.save(); } catch (e) {}
-            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: op.hp, healthCap: cap })).catch(() => {}); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: op.hp, healthCap: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
             bits.push(`+${op.hp} HP`);
           }
           if (op.mana && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
             const cap = (ADV.stats && ADV.stats().mana) || 20;
             ADV.S.mana = Math.min(cap, ADV.S.mana + op.mana);
             try { if (ADV.save) ADV.save(); } catch (e) {}
-            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
             bits.push(`+${op.mana} Mana`);
           }
           if (op.moves) { BL_SYS.addMoves(op.moves); bits.push(`+${op.moves} Move`); }

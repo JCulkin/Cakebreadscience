@@ -309,7 +309,7 @@ const BL_SYS = (() => {
       const cap = (ADV.stats && ADV.stats().hp) || 30;
       ADV.S.health = Math.min(cap, ADV.S.health + healWin);
       try { if (ADV.save) ADV.save(); } catch (e) {}
-      try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: healWin, healthCap: cap })).catch(() => {}); } catch (e) {}
+      try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: healWin, healthCap: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
     }
     if (finalCoins > 0) {
       if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number' && typeof QE !== 'undefined' && QE.user) {
@@ -353,7 +353,7 @@ const BL_SYS = (() => {
       try { if (ADV.save) ADV.save(); } catch (e) {}
       try {
         if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) {
-          moveSaveChain = moveSaveChain.then(() => BL.saveMine({ moves: normalMoves }, bonusSpent ? { bonusSpent } : {})).catch(() => {});
+          moveSaveChain = moveSaveChain.then(() => BL.saveMine({ moves: normalMoves }, bonusSpent ? { bonusSpent } : {})).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {});
         }
       } catch (e) {}
       return true;

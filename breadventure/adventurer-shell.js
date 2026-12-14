@@ -19,7 +19,7 @@ const ADV = (() => {
   const DEF = () => ({
     v: 2, day: 1, health: null,
     moves: 6, plan: [], at: '7,4', visited: ['7,4'],   // map: 6 moves on day one, then 2 a day (+1 for the day's first mission)
-    brews: {}, missionsSeen: 0, reportSeen: 0, report: null, chapter: 1, storySeen: false, rescueSeen: false,
+    brews: {}, boss: {}, dens: {}, missionsSeen: 0, reportSeen: 0, report: null, chapter: 1, storySeen: false, rescueSeen: false,
     mana: 0, bonusDay: null, shield: false,   // mana for spells; the day the +1 revision move was last given; Shield spell for tonight
   });
   const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
@@ -52,7 +52,16 @@ const ADV = (() => {
   /* 17 Nov fix: this copy is one per browser, so on a shared school computer the next student saw the last one's moves
      ("No moves left today") and lost their +1 revision move. It now belongs to one account and starts fresh for another. */
   function claim() {
-    if (!QE.known || !QE.user || S.owner === QE.user.uid) return;
+    if (!QE.known) return;
+    if (!QE.user) {
+      if (S.owner) {
+        Object.keys(S).forEach(k => delete S[k]);
+        Object.assign(S, DEF());
+        try { localStorage.removeItem(KEY); } catch (e) {}
+      }
+      return;
+    }
+    if (S.owner === QE.user.uid) return;
     const keep = S.owner ? {} : { storySeen: S.storySeen, rescueSeen: S.rescueSeen, ch3Seen: S.ch3Seen, underIntroSeen: S.underIntroSeen, springsSeen: S.springsSeen, bossMet: S.bossMet, sightsSeen: S.sightsSeen, seenRep: S.seenRep, bossSeen: S.bossSeen };   // an older copy with no owner: probably theirs
     Object.keys(S).forEach(k => delete S[k]); Object.assign(S, DEF(), keep, { owner: QE.user.uid }); save();
   }
@@ -285,7 +294,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
 .advnav .acct button.out{background:none;border:1px solid #555;color:#aaa;font-size:12px;padding:2px 7px}
 .advnav .acct .sv{font-size:11px;color:#888;font-weight:600}
 .advnav .soon{background:#111;color:#4ade80;border-radius:10px;font-size:11px;font-weight:900;padding:0 6px;line-height:17px;text-transform:uppercase;letter-spacing:.5px}
-@media(max-width:640px){.advnav{gap:4px;padding:6px 8px}.advnav .brand,.advnav .acct .nm,.advnav .acct .sv{display:none}.advnav .tab .lbl{display:none}.advnav .cta .lbl{display:inline}.advnav .cta{font-size:15px;padding:6px 10px}}`;
+@media(max-width:640px){.advnav{flex-wrap:wrap;overflow-x:visible;gap:4px;padding:6px 8px}.advnav .brand,.advnav .acct .nm,.advnav .acct .sv,.advnav .gap{display:none}.advnav .tab{padding:5px 7px}.advnav .tab .lbl{display:none}.advnav .cta .lbl{display:inline}.advnav .cta{font-size:14px;padding:5px 9px}.advnav .acct{margin-left:auto;padding-left:4px;border-left:0}}`;
     document.head.appendChild(css);
     const noMission = !QE.revisedToday();   // the "!" goes once the day's revision is done: a mission or today's flashcards
     const n = document.createElement('nav');

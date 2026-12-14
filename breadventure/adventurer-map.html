@@ -322,7 +322,7 @@ const ADMIN_FREE = () => IS_ADMIN() && ADV.adminOpts().moves;
 const adminTopUp = () => { if (ADMIN_FREE() && S.moves < 99) S.moves = 99; };
 /* bosses: hurt frame when damaged since your last look (with a shake) or under a third health; defeated frame at 0 */
 let HITNOW = {};
-const bossIcon = (k, P) => { const hp = S.boss[k]; return icon(P.icon + (hp === 0 ? '_down' : (HITNOW[k] || hp <= P.max * .34) && ADV.ICONS[P.icon + '_hurt'] ? '_hurt' : '')); };
+const bossIcon = (k, P) => { const hp = (S.boss && S.boss[k] != null) ? S.boss[k] : P.max; return icon(P.icon + (hp === 0 ? '_down' : (HITNOW[k] || hp <= P.max * .34) && ADV.ICONS[P.icon + '_hurt'] ? '_hurt' : '')); };
 function noteBossHits() {
   S.bossSeen = S.bossSeen || {}; HITNOW = {};
   for (const k in S.boss) { const was = S.bossSeen[k]; if (was != null && S.boss[k] < was) HITNOW[k] = was - S.boss[k]; S.bossSeen[k] = S.boss[k]; }
@@ -630,7 +630,7 @@ function renderHud() {
   if (shared && BL.world && BL.states) {
     const camps = {};
     Object.entries(BL.states).forEach(([u, st]) => {
-      if (u === BL.uid || !st || !st.camp || st.camp.day !== BL.world.day || st.at !== st.camp.k) return;
+      if (u === BL.uid || !st || !st.camp || st.camp.day !== BL.world.day || st.at !== st.camp.k || ((BL.pubs || {})[u] || {}).admin) return;
       const P = PLACES[st.camp.k];
       if (!P || P.type !== 'boss' || (P.ch || 1) > S.chapter || !(S.boss[st.camp.k] > 0) || (BL.isUnder(st.camp.k) && !S.under)) return;
       (camps[st.camp.k] = camps[st.camp.k] || []).push(((BL.pubs || {})[u] || {}).name || 'Someone');
@@ -917,7 +917,7 @@ function renderPanel() {
   }
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && S.boss[sel] > 0) {
     const str = fightStr(P.science), solo = Math.ceil(S.boss[sel] / str), team = Math.ceil(S.boss[sel] / ((str + 3 * 16) * 1.3));   // attacks: you alone / you + 3 others (rally +30%)
-    const campers = Object.entries(BL.states || {}).filter(([u, st]) => u !== BL.uid && st && st.camp && st.camp.k === sel && st.at === sel && BL.world && st.camp.day === BL.world.day).map(([u]) => (BL.pubs[u] || {}).name || 'Someone');
+    const campers = Object.entries(BL.states || {}).filter(([u, st]) => u !== BL.uid && st && st.camp && st.camp.k === sel && st.at === sel && BL.world && st.camp.day === BL.world.day && !((BL.pubs || {})[u] || {}).admin).map(([u]) => (BL.pubs[u] || {}).name || 'Someone');
     h += `<div class="loot">${ui('camp')} <b>Boss fights happen at midnight.</b> Step here to make camp: every move you spend here is one attack tonight, alongside everyone else camped here (${ui('horn', 14)} +10% damage for each of them). Alone about ${solo} attack${solo > 1 ? 's' : ''} to beat it · with 3 others about ${team} each. It hits each camper back for about ${P.power} a round. <b>Only the players standing here when it falls get the kill</b>; if it falls without you, it's back at full health in your world the next day.</div>`
       + (S.camp && S.camp.k === sel ? `<div class="loot" style="background:#fef9c3;padding:6px 8px;border:2px solid #111">${ui('camp')} <b>You're camped here with ${S.camp.n} attack${S.camp.n > 1 ? 's' : ''} ready for midnight.</b> Walking away breaks camp${ADMIN_FREE() ? '.' : ' and gives those moves back.'}${shared ? `<div style="margin-top:6px"><button type="button" class="btn alt" id="breakCampBtn" style="padding:3px 9px;font-size:13px">⛺ Break camp${ADMIN_FREE() ? '' : ` (+${S.camp.n} move${S.camp.n > 1 ? 's' : ''} back)`}</button></div>` : ''}</div>` : '')
       + (campers.length ? `<div class="loot">Also camped here tonight: <b>${campers.map(esc).join(', ')}</b></div>` : '');
@@ -994,6 +994,7 @@ function renderPanel() {
   if ($('breakCampBtn')) $('breakCampBtn').onclick = async () => {
     if (!shared || !isActiveTab() || actionBusy || !S.camp) return;
     actionBusy = true;
+    const prevCamp = Object.assign({}, S.camp), prevBonus = S.bonus || 0, prevMoves = S.moves;
     const n = S.camp.n, bn = Math.min(n, S.camp.bn || 0), norm = n - bn;
     if (!ADMIN_FREE()) {
       const curNorm = Math.max(0, S.moves - (S.bonus || 0));
@@ -1001,8 +1002,12 @@ function renderPanel() {
       S.moves = Math.min(10, curNorm + norm) + (S.bonus || 0);
     }
     S.camp = null;
-    await persist();
+    const ok = await persist();
     actionBusy = false;
+    if (!ok) {
+      S.camp = prevCamp; S.bonus = prevBonus; S.moves = prevMoves;
+      ADV.save(); renderAll(); return;
+    }
     toast(`${ui('camp')} Camp broken${ADMIN_FREE() ? '.' : `: ${n} move${n > 1 ? 's' : ''} returned.`}`);
     LOG('•', `Broke camp (${n} attack${n > 1 ? 's' : ''} cancelled)`);
     renderAll();
@@ -1214,16 +1219,21 @@ const UW_DOORS = {
   '14,17': { id: 'UW2', dest: '41,24', short: 'Periodic HQ', label: 'Anhydrous Cavern / Periodic HQ (Shallows)', check: st => (st.guilds && st.guilds.chem >= 2) || (st.bossesDefeated || []).includes('pentahydrate') },
   '12,25': { id: 'UW3', dest: '28,19', short: 'First Lab', label: 'The Buried First Lab (Beneath Lab City)', check: st => (st.firstLabStage || 0) >= 2 }
 };
+const CONTINENT_LIVE = false;
+const canOpenContinent = () => IS_STAGING || IS_ADMIN() || (CONTINENT_LIVE && S && S.chapter >= 3);
 function uwDoorState(k) {
   const d = UW_DOORS[k];
   if (!d) return null;
   let open = false;
-  try { if (typeof BL_SYS !== 'undefined' && BL_SYS.load) open = !!d.check(BL_SYS.load()); } catch (e) {}
+  if (canOpenContinent()) {
+    try { if (typeof BL_SYS !== 'undefined' && BL_SYS.load) open = !!d.check(BL_SYS.load()); } catch (e) {}
+  }
   return Object.assign({ open }, d);
 }
 function stepThroughUwDoor(k) {
+  if (!shared || !isActiveTab() || !canOpenContinent()) return;
   const dl = uwDoorState(k);
-  if (!dl || !dl.open || typeof BL_SYS === 'undefined' || !window.openExpContinent) return;
+  if (!dl || !dl.open || S.at !== k || typeof BL_SYS === 'undefined' || !window.openExpContinent) return;
   const st = BL_SYS.load();
   st.at = dl.dest;
   st.visited = st.visited || [];
@@ -1702,6 +1712,7 @@ function lockOffline(step, e) {
   renderAll(); renderDiag(true);
 }
 let syncedWorldDay = null, savedHealth = null, savedBrews = {}, savedBonus = 0, persistChain = Promise.resolve();
+window.BL_SYNC_SAVED = () => { savedHealth = S.health; savedBonus = S.bonus || 0; savedBrews = Object.assign({}, S.brews || {}); };
 async function recoverStale() {
   try {
     if (QE.reloadRemote) await QE.reloadRemote().catch(() => {});
@@ -2062,8 +2073,14 @@ async function start(manual) {
     renderAll(); renderDiag(true); return;
   }
   if (!QE.known || QE.status === 'loading') return;
+  if (!S.dens) S.dens = {};
+  if (!S.boss || !Object.keys(S.boss).length) S.boss = Object.assign({}, BL.BOSS_MAX, S.boss || {});
   if (!QE.user) {
     shared = false; conn = 'signed-out';
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    revealAll = IS_STAGING && new URLSearchParams(location.search).get('reveal') === '1';
+    peek = null;
+    if (window.refreshExpEntry) window.refreshExpEntry();
     gate('<b>Sign in to play Breadventure Land.</b> You can look around, and signing in unlocks your moves, Health and the shared world. <button class="btn gold" id="gateIn">Sign in</button>');
     $('gateIn').onclick = () => QE.signIn().catch(() => {});
     renderAll(); renderDiag(); return;
@@ -2126,21 +2143,24 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
     if (ban) ban.hidden = !show;
   }
   function openExp() {
-    if (!wrap || !liveWrap) return;
+    if (!canOpenContinent() || !wrap || !liveWrap) return;
     setLiveVisible(false);
     wrap.hidden = false;
     mounted = true;
     BL_EXP.mount(wrap, {
-      onBack: () => { wrap.hidden = true; setLiveVisible(true); mounted = false; renderAll(); }
+      onBack: () => { wrap.hidden = true; setLiveVisible(true); mounted = false; if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); renderAll(); }
     });
     window.scrollTo(0, 0);
   }
   function refreshExpEntry() {
-    /* 12 Dec 2026: the continent isn't released yet, so on live only the teacher can open it, even in Chapter 3.
-       Flip CONTINENT_LIVE to true when it's approved for students. */
-    const CONTINENT_LIVE = false;
-    const canOpen = IS_STAGING || IS_ADMIN() || (CONTINENT_LIVE && S && S.chapter >= 3);
-    if (canOpen && liveWrap && !document.getElementById('expLaunchBanner')) {
+    const canOpen = canOpenContinent();
+    const existingBar = document.getElementById('expLaunchBanner');
+    if (!canOpen) {
+      if (existingBar) existingBar.remove();
+      if (mounted && wrap) { wrap.hidden = true; setLiveVisible(true); mounted = false; }
+      return;
+    }
+    if (canOpen && liveWrap && !existingBar) {
       const bar = document.createElement('div');
       bar.id = 'expLaunchBanner';
       bar.style.cssText = 'margin:0 0 8px;padding:7px 11px;background:#fef9c3;border:2px solid #111;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px';

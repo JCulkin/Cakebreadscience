@@ -245,7 +245,13 @@ function renderLand() {
 renderLand();
 /* the real moves, Health and mana live in the shared world: read them (the browser's copy is only as fresh as the last map visit) */
 async function landLive() {
-  if (!QE.known || !QE.user || landLive.done) return; landLive.done = true;
+  if (!QE.known) return;
+  if (!QE.user) {
+    if (landLive.uid) { landLive.uid = null; LIVE_PENDING = null; renderLand(); }
+    return;
+  }
+  if (landLive.uid === QE.user.uid) return;
+  landLive.uid = QE.user.uid;
   try {
     const u = QE.user.uid;
     const [w, st, pb] = await Promise.all(['bland/world', 'bland/state/' + u, 'bland/pub/' + u].map(p => QE.rtGet(p, 12000)));

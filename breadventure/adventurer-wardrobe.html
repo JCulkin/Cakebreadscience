@@ -398,7 +398,16 @@ $('saveLook').onclick = async () => {
 
 function saveEq() { try { localStorage.setItem(KEY_EQ, JSON.stringify(eq)); } catch (e) {} QE.syncLook(); ADV.syncPub(); }
 
+let lastWardrobeUid = null;
 QE.onChange(() => {
+  const uid = QE.user ? QE.user.uid : null;
+  if (uid !== lastWardrobeUid) {
+    lastWardrobeUid = uid;
+    OWNED.clear();
+    STARTER_IDS.forEach(id => OWNED.add(id));
+    Object.keys(HOLDERS).forEach(k => delete HOLDERS[k]);
+    baseDirty = false; eqDirty = false;
+  }
   if (!baseDirty || mode === 'gear') base = ADV.look();
   if (!eqDirty) { eq = ADV.rawEq ? ADV.rawEq() : ADV.eq(); pruneEq(false); if (!sel || !byId[sel]) sel = eq[slot] || null; }
   if (document.activeElement !== $('nick')) nick = QE.game.nickPending || approved();
