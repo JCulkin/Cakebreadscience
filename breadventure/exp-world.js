@@ -1623,10 +1623,15 @@ const BL_EXP = (() => {
       });
     }
 
+    let curScale = 1;
     function applyZoom(zMode, fc, fr) {
+      const prevSc = curScale || (parseFloat(svg.style.width) / VB_W) || 1;
+      const midX = (vp.scrollLeft + vp.clientWidth / 2) / prevSc;
+      const midY = (vp.scrollTop + vp.clientHeight / 2) / prevSc;
       zoom = zMode;
       const vw = vp.clientWidth || 1200;
       const sc = zMode === 'fit' ? Math.max(0.52, vw / VB_W) : parseFloat(zMode);
+      curScale = sc;
       svg.style.width = Math.round(VB_W * sc) + 'px';
       svg.style.height = Math.round(VB_H * sc) + 'px';
       containerEl.querySelectorAll('#expZoomBar button').forEach(b => {
@@ -1637,6 +1642,9 @@ const BL_EXP = (() => {
         const [px, py] = hPos(fc, fr);
         vp.scrollLeft = Math.max(0, px * sc - vp.clientWidth / 2);
         vp.scrollTop = Math.max(0, py * sc - vp.clientHeight / 2);
+      } else if (zMode !== 'fit') {
+        vp.scrollLeft = Math.max(0, midX * sc - vp.clientWidth / 2);
+        vp.scrollTop = Math.max(0, midY * sc - vp.clientHeight / 2);
       }
     }
 

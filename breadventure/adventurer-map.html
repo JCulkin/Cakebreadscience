@@ -231,7 +231,7 @@ table.st th{background:var(--soft)}
 <script src="adventurer-pixel.js?v=20261214"></script>
 <script src="bland.js?v=20261214"></script>
 <script src="exp-sprites.js?v=20261214e"></script>
-<script src="exp-world.js?v=20261214f"></script>
+<script src="exp-world.js?v=20261214g"></script>
 <script src="exp-systems.js?v=20261214d"></script>
 <script src="exp-dungeons.js?v=20261214d"></script>
 <script src="exp-endgame.js?v=20261214d"></script>
@@ -2245,7 +2245,7 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
       bar.innerHTML = '<span><b>🗺️ Chapters 3–11 Expanded Continent (60×38)</b> ready on staging / Chapter 3+</span><button type="button" class="btn gold" id="expLaunchBtn" style="padding:4px 10px;font-size:13px">Enter Expanded Continent →</button>';
       liveWrap.parentNode.insertBefore(bar, liveWrap);
       bar.querySelector('#expLaunchBtn').onclick = openExp;
-      if (mounted) bar.hidden = true;
+      if (mounted) { bar.hidden = true; bar.style.display = 'none'; }
     }
     if (canOpen && qp.get('exp') === '1' && !autoOpened) {
       autoOpened = true;
