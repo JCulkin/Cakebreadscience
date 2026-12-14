@@ -49,6 +49,13 @@
       border-left: 2px solid #e94560;
       display: flex; flex-direction: column; overflow: hidden;
     }
+    @media (max-width: 720px) {
+      body { height: auto; min-height: 100vh; overflow-y: auto; }
+      header { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
+      .main-layout { flex-direction: column; overflow: visible; }
+      #game-container { flex: none; height: 56vh; min-height: 300px; }
+      #sidebar { width: 100%; border-left: none; border-top: 2px solid #e94560; overflow: visible; }
+    }
     .sidebar-section { border-bottom: 1px solid #2a2a4e; flex-shrink: 0; }
     .sidebar-section h2 {
       font-size: 0.7rem; color: #e94560;
@@ -1586,8 +1593,9 @@ function showPunnett(traitKey, a, b) {
       `<div style="font-size:0.75rem;color:#888;line-height:1.6;padding:4px 0">
         Y-linked gene<br>only males carry it
       </div>`;
-    document.getElementById('pta1').innerHTML = `<span class="${aCls}">${fAllele}</span>`;
-    document.getElementById('ptb1').innerHTML = `<span style="color:#555">—</span>`;
+    const aIsDad = a.gender === 'male';
+    document.getElementById(aIsDad ? 'pta1' : 'ptb1').innerHTML = `<span class="${aCls}">${fAllele}</span>`;
+    document.getElementById(aIsDad ? 'ptb1' : 'pta1').innerHTML = `<span style="color:#555">—</span>`;
 
     outcomeEl.innerHTML =
       `<div class="po-heading">Y-linked — Father to Sons only</div>

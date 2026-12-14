@@ -403,7 +403,7 @@ const DG = (() => {
     const unit = r.pick(['J', 'J', 'kJ', 'MJ']), v = r.pick(unit === 'MJ' ? [1, 2, 5] : unit === 'kJ' ? [1, 2, 5, 10] : [5, 10, 20, 50]);
     const ku = r.int(k0, k1), kw = wasteT.length === 2 ? (a => [a, N - ku - a])(Math.max(1, Math.min(N - ku - 1, Math.round((N - ku) * (.7 + r.f() * .15))))) : [N - ku];
     const E = N * v, use = ku * v, ws = kw.map(k => k * v), waste = E - use, x0 = 20, y0 = 36, H = N * sq, ybot = y0 + H + 40;
-    const turn = []; let xr = x0 + 15 * sq; for (let k = kw.length - 1; k >= 0; k--) { turn[k] = xr; xr += kw[k] * sq + 6 * sq; }   // lowest band turns first, each band clear of the one below
+    const turn = []; let xr = x0 + 15 * sq; for (let k = kw.length - 1; k >= 0; k--) { turn[k] = xr; xr += Math.max(kw[k] * sq + 6 * sq, 108); }   // lowest band turns first, each band clear of the one below
     const xu = Math.max(xr - sq, x0 + 32 * sq), WD = xu + 130;
     const hu = ku * sq, tipU = Math.min(18, hu / 2 + 4);
     let path = `M${x0} ${y0}H${xu}L${xu + tipU} ${y0 + hu / 2}L${xu} ${y0 + hu}`, a = y0 + hu; const tips = [];
@@ -1008,7 +1008,7 @@ const DG = (() => {
     cols.forEach((c, j) => { const sx = x0 + j * cw + cw / 2, w = salt(c).split(' '); g += cell(x0 + j * cw, y0, cw, hh, HEAD) + T(sx, y0 + 18, w.slice(0, -1).join(' '), { size: 11, w: 700 }) + T(sx, y0 + 33, w[w.length - 1], { size: 10 }); });
     rows.forEach((m, i) => { const y = y0 + hh + i * rh; g += cell(10, y, lw, rh, HEAD) + T(10 + lw / 2, y + 20, m, { size: 12, w: 700 });
       cols.forEach((c, j) => { const v = m === c ? '—' : order.indexOf(m) < order.indexOf(c) ? '✓' : '✗'; g += cell(x0 + j * cw, y, cw, rh, v === '—' ? '#f3f4f6' : '#fff') + T(x0 + j * cw + cw / 2, y + 21, v, { size: 16, w: 700, fill: v === '✓' ? '#16a34a' : v === '✗' ? '#dc2626' : '#888' }); }); });
-    const H = y0 + hh + k * rh, Wd = Math.max(x0 + k * cw + 10, 330);
+    const H = y0 + hh + k * rh, Wd = Math.max(x0 + k * cw + 10, 380);
     const svg = wrap(Wd, H + 24, g + T(10, H + 17, '✓ = reaction (the metal displaces the other metal)    ✗ = no reaction', { size: 10, a: 'start' }));
     const ord = order.join(', '), q = r.int(0, 2), last = order[k - 1];
     const perms = []; const perm = (a, p = []) => { if (!a.length) { perms.push(p.join(', ')); return; } a.forEach((x, i) => perm(a.filter((_, j) => j !== i), [...p, x])); }; perm(order);
@@ -1837,10 +1837,10 @@ const DG = (() => {
 
   /* ---------- Leaf starch test: variegated leaf + foil strip (B2.23) ---------- */
   M.starchleaf = r => {
-    const W = 440, H = 225;
+    const W = 496, H = 225;
     const labs = sh(['P', 'Q', 'R', 'S'], r);
     // labs[0]=green lit, labs[1]=white lit, labs[2]=green covered by foil, labs[3]=white covered by foil
-    let g = T(220, 20, 'Destarched variegated leaf after 6 hours in bright light', { size: 13, w: 700 });
+    let g = T(248, 20, 'Destarched variegated leaf after 6 hours in bright light', { size: 13, w: 700 });
     g += `<defs><pattern id="dotsG" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#166534"/></pattern></defs>`;
     // Outer white variegated margin
     g += `<ellipse cx="185" cy="122" rx="135" ry="72" fill="#fafaf9" stroke="${INK}" stroke-width="2.2"/>`;
@@ -1862,7 +1862,7 @@ const DG = (() => {
     g += `<rect x="336" y="74" width="16" height="14" fill="#bbf7d0" stroke="#166534"/><rect x="336" y="74" width="16" height="14" fill="url(#dotsG)"/>` + T(358, 85, 'Green (chlorophyll)', { size: 10, a: 'start' });
     g += `<rect x="336" y="98" width="16" height="14" fill="#fafaf9" stroke="${INK}"/>` + T(358, 109, 'White edge (no chlorophyll)', { size: 10, a: 'start' });
     g += `<rect x="336" y="122" width="16" height="14" fill="#27272a" stroke="${INK}"/>` + T(358, 133, 'Foil (blocks light)', { size: 10, a: 'start' });
-    g += T(220, 214, 'Not to scale', { size: 10, fill: '#555' });
+    g += T(248, 214, 'Not to scale', { size: 10, fill: '#555' });
     const svg = wrap(W, H, g);
     const mode = r.hard ? 2 : r.int(0, 1);
     if (mode === 0) return { title: 'Leaf starch investigation', spec: 'B2.23', kind: 'diagram', svg,
@@ -2108,7 +2108,7 @@ const DG = (() => {
     // Cube split in middle
     g += `<rect x="150" y="64" width="70" height="100" fill="${blackLeft ? '#18181b' : '#f4f4f5'}" stroke="${INK}" stroke-width="2"/>`;
     g += `<rect x="220" y="64" width="70" height="100" fill="${blackLeft ? '#f4f4f5' : '#18181b'}" stroke="${INK}" stroke-width="2"/>`;
-    g += T(185, 56, leftLbl, { size: 10.5, w: 700 }) + T(255, 56, rightLbl, { size: 10.5, w: 700 });
+    g += T(214, 56, leftLbl, { size: 10.5, w: 700, a: 'end' }) + T(226, 56, rightLbl, { size: 10.5, w: 700, a: 'start' });
     // Thermometers X (x=96) and Y (x=344) with distance markers 5 cm
     [[96, 'Thermometer X', 150], [344, 'Thermometer Y', 290]].forEach(([tx, tl, edge]) => {
       g += `<rect x="${tx - 4}" y="70" width="8" height="82" rx="4" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;

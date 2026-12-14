@@ -263,7 +263,12 @@ function drawT(){
   }
   $('tEq').innerHTML=`wave speed = frequency × wavelength &nbsp;→&nbsp; v = ${fmt(f)} Hz × ${fmt(lam)} m = <span style="color:var(--green)">${fmt(f*lam,2)} m/s</span> &nbsp;·&nbsp; period T = 1 ÷ f = ${fmt(1/f,2)} s`;
   // history for d-t graph
-  T.hist.push([T.t,disp(hx)]);const span=6;while(T.hist.length&&T.hist[0][0]<T.t-span)T.hist.shift();
+  const span=6;
+  if(T.playing||!T.hist.length){
+    const lastPt=T.hist[T.hist.length-1];
+    if(!lastPt||lastPt[0]!==T.t)T.hist.push([T.t,disp(hx)]);
+    while(T.hist.length&&T.hist[0][0]<T.t-span)T.hist.shift();
+  }
   drawTg(A,f,span);
 }
 function drawTg(A,f,span){
@@ -278,7 +283,8 @@ function drawTg(A,f,span){
   // mark period between last two peaks
   const per=1/f;if(per<span*0.9){const peaks=[];const ph0=Math.PI/2; // peaks where k*hx - ωt = π/2 - 2πn
     const hx=WORLD*10/40,k=TAU/(+tl.value),om=TAU*f;
-    for(let n=-50;n<200;n++){const tt=(k*hx-ph0-TAU*n)/om;if(tt>=t0+0.05&&tt<=T.t)peaks.push(tt);}
+    const nMin=Math.floor((k*hx-ph0-om*T.t)/TAU)-1,nMax=Math.ceil((k*hx-ph0-om*t0)/TAU)+1;
+    for(let n=nMin;n<=nMax;n++){const tt=(k*hx-ph0-TAU*n)/om;if(tt>=t0+0.05&&tt<=T.t)peaks.push(tt);}
     peaks.sort((a,b)=>a-b);if(peaks.length>=2){const a=peaks[peaks.length-2],b=peaks[peaks.length-1],yy=Y(A)-8;
       if(yy>mT+4){arrow(g,X(a),yy,X(b),yy,C.blue,true,1.5);label(g,'T = '+fmt(per,2)+' s',(X(a)+X(b))/2,yy-2>mT+12?yy-10:yy+12,C.blue);}}}
 }

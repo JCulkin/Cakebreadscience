@@ -160,6 +160,10 @@
     display: grid; grid-template-columns: 1fr 140px;
     gap: 24px; margin-top: 14px; align-items: start;
   }
+  @media (max-width: 640px) {
+    .visual-stage { grid-template-columns: 1fr; gap: 16px; }
+    .thermo { height: 280px; }
+  }
   .jar-area {
     position: relative; aspect-ratio: 4 / 5;
     background: var(--bg-deep); border-radius: 10px; overflow: hidden;
@@ -416,7 +420,7 @@
     background: #fff;
     border: 1px solid var(--rule);
     border-radius: 10px;
-    overflow: hidden;
+    overflow-x: auto;
   }
   .results-grid table {
     width: 100%;

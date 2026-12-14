@@ -114,7 +114,7 @@ function runStorm(){const st=$('stage');
     G.raf=requestAnimationFrame(loop);};
   hud();G.raf=requestAnimationFrame(loop);
   st.onclick=()=>{if(G&&G.paused)pause(false);inp.focus();};}
-function pause(on){if(!G||G.mode!=='storm'||G.over)return;G.paused=on;const old=document.querySelector('.paused');if(old)old.remove();
+function pause(on){if(!G||G.mode!=='storm'||G.over||!G.sky||!G.inp)return;G.paused=on;const old=document.querySelector('.paused');if(old)old.remove();
   if(on){const p=document.createElement('div');p.className='paused';p.innerHTML='<div>Paused<small>Click or press any key to carry on</small></div>';G.sky.appendChild(p);}
   else G.inp.focus();}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true);});

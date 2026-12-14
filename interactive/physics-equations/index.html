@@ -170,7 +170,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const sig=(x,n=3)=>x===0?0:Number(Number(x).toPrecision(n));
 const show=x=>{if(!isFinite(x))return '—';const v=sig(x,3);return Math.abs(v)>=1e6||(Math.abs(v)<1e-3&&v!==0)?v.toExponential(2).replace('e',' × 10^'):v.toLocaleString('en-GB',{maximumFractionDigits:6});};
 const D2R=Math.PI/180,sinD=x=>Math.sin(x*D2R),asinD=x=>Math.asin(x)/D2R;
-const TOPICS={1:'Forces and motion',2:'Electricity',3:'Waves',4:'Energy',5:'Solids, liquids and gases'};
+const TOPICS={1:'Forces and motion',2:'Electricity',3:'Waves',4:'Energy',5:'Solids, liquids and gases',8:'Astrophysics'};
 
 /* ---------- Equation bank (Edexcel IGCSE Science Double Award) ---------- */
 // vars: [key, symbol, name, unit]
@@ -186,7 +186,7 @@ const EQ=[
   gen:()=>{const u=pick([0,2,4,5,10]),a=pick([0.5,1,1.5,2,2.5,3,4]),t=pick([2,3,4,5,6,8,10]);return {u,a,t,v:sig(u+a*t)};},ctx:'A car speeds up along a straight road.'},
  {id:'suvat',topic:1,spec:'1.10',learn:false,title:'Final speed, acceleration and distance',sym:'v² = u² + (2 × a × s)',words:'(final speed)² = (initial speed)² + (2 × acceleration × distance moved)',
   vars:[['v','v','final speed','m/s'],['u','u','initial speed','m/s'],['a','a','acceleration','m/s²'],['s','s','distance moved','m']],
-  solve:{v:o=>Math.sqrt(o.u*o.u+2*o.a*o.s),u:o=>Math.sqrt(Math.max(0,o.v*o.v-2*o.a*o.s)),a:o=>(o.v*o.v-o.u*o.u)/(2*o.s),s:o=>(o.v*o.v-o.u*o.u)/(2*o.a)},
+  solve:{v:o=>Math.sqrt(o.u*o.u+2*o.a*o.s),u:o=>{const d=o.v*o.v-2*o.a*o.s;return d<0?NaN:Math.sqrt(d);},a:o=>(o.v*o.v-o.u*o.u)/(2*o.s),s:o=>(o.v*o.v-o.u*o.u)/(2*o.a)},
   rearr:{v:'v = √(u² + 2as)',u:'u = √(v² − 2as)',a:'a = (v² − u²) ÷ 2s',s:'s = (v² − u²) ÷ 2a'},
   gen:()=>{const u=pick([0,0,2,3,4,5]),a=pick([1,2,2.5,4,5]),s=pick([10,16,20,25,40,50]);return {u,a,s,v:sig(Math.sqrt(u*u+2*a*s))};},targets:['v','a','s'],ctx:'A ball rolls down a long slope, speeding up.'},
  {id:'fma',topic:1,spec:'1.17',learn:true,title:'Force, mass and acceleration',sym:'F = m × a',words:'unbalanced force = mass × acceleration',
@@ -276,7 +276,13 @@ const EQ=[
  {id:'gaspv',topic:5,spec:'5.22',learn:false,title:'Gas: pressure and volume',sym:'p₁ × V₁ = p₂ × V₂',words:'for a fixed mass of gas at constant temperature',
   vars:[['p1','p₁','initial pressure','kPa'],['V1','V₁','initial volume','cm³'],['p2','p₂','final pressure','kPa'],['V2','V₂','final volume','cm³']],
   solve:{p2:o=>o.p1*o.V1/o.V2,V2:o=>o.p1*o.V1/o.p2,p1:o=>o.p2*o.V2/o.V1,V1:o=>o.p2*o.V2/o.p1},rearr:{p2:'p₂ = p₁ × V₁ ÷ V₂',V2:'V₂ = p₁ × V₁ ÷ p₂',p1:'p₁ = p₂ × V₂ ÷ V₁',V1:'V₁ = p₂ × V₂ ÷ p₁'},
-  gen:()=>{const p1=pick([100,120,150,200]),V1=pick([60,80,100,240,300]),V2=pick([20,30,40,50,150,400]);return {p1,V1,V2,p2:sig(p1*V1/V2)};},targets:['p2','V2'],ctx:'Gas in a syringe is squashed slowly.'}
+  gen:()=>{const p1=pick([100,120,150,200]),V1=pick([60,80,100,240,300]),V2=pick([20,30,40,50,150,400]);return {p1,V1,V2,p2:sig(p1*V1/V2)};},targets:['p2','V2'],ctx:'Gas in a syringe is squashed slowly.'},
+ {id:'orbital',topic:8,spec:'8.6',learn:false,title:'Orbital speed',sym:'v = (2 × π × r) ÷ T',words:'orbital speed = (2 × π × orbital radius) ÷ time period',
+  vars:[['v','v','orbital speed','m/s'],['r','r','orbital radius','m'],['T','T','time period','s']],
+  solve:{v:o=>2*Math.PI*o.r/o.T,r:o=>o.v*o.T/(2*Math.PI),T:o=>2*Math.PI*o.r/o.v},
+  rearr:{v:'v = (2 × π × r) ÷ T',r:'r = (v × T) ÷ (2 × π)',T:'T = (2 × π × r) ÷ v'},
+  wrong:{v:['v = (π × r) ÷ T','v = 2 × π × r × T','v = T ÷ (2 × π × r)'],r:['r = (2 × π × v) ÷ T','r = (v × T) × 2π','r = T ÷ (2 × π × v)'],T:['T = (2 × π × v) ÷ r','T = v ÷ (2 × π × r)','T = 2 × π × r × v']},
+  gen:()=>{const r=pick([7e6,8e6,4.2e7,3.8e8]),T=pick([5400,6000,86400,2.36e6]);return {r,T,v:sig(2*Math.PI*r/T)};},ctx:'A satellite or moon moves in a circular orbit.'}
 ];
 EQ.forEach(e=>{e.V=Object.fromEntries(e.vars.map(v=>[v[0],{k:v[0],s:v[1],n:v[2],u:v[3]}]));e.targets=e.targets||e.vars.map(v=>v[0]);
   // simple = three quantities linked by one × or ÷ (works for equation triangle + generic rearranging)

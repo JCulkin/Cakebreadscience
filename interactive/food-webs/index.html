@@ -163,6 +163,12 @@ main{max-width:1600px;margin:0 auto;padding:20px}
 .pyr-ico{font-size:34px}
 .pyr-energy{position:absolute;right:-150px;font-family:"Space Mono",monospace;font-size:16px;color:var(--ink);white-space:nowrap}
 .pyr-loss{position:absolute;left:-190px;font-family:"Space Mono",monospace;font-size:14px;color:var(--secondary);white-space:nowrap}
+@media (max-width:860px){
+  .pyr{padding:24px 12px 28px}
+  .pyr-bar{flex-wrap:wrap;height:auto;min-height:66px;min-width:min(240px,100%);padding:10px 12px;font-size:16px;gap:4px 10px}
+  .pyr-ico{font-size:26px}
+  .pyr-energy,.pyr-loss{position:static;font-size:12.5px;width:100%;text-align:center;color:rgba(255,255,255,.94);white-space:normal}
+}
 
 /* ---------- interactive ---------- */
 .quiz{max-width:680px;margin:0 auto}

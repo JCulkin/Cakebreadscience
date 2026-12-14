@@ -99,7 +99,7 @@
             height: 32px;
             border-radius: 999px;
             background: #005e22;
-            color: #111;
+            color: #fff;
             font-weight: 700;
             font-size: 1em;
             display: flex;
@@ -107,6 +107,12 @@
             justify-content: center;
             box-shadow: 0 3px 6px rgba(0,0,0,0.25);
             border: 2px solid #fff;
+        }
+        @media (max-width: 640px) {
+            body { padding: 12px; }
+            .game-container { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .game-card { padding: 12px; }
+            .btn { padding: 10px 14px; margin: 4px; font-size: 0.95em; }
         }
         .game-card:hover {
             transform: scale(1.05);

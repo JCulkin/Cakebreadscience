@@ -375,9 +375,9 @@ function teamHud(turn,over,gain,steal){const t=TEAM.teams[turn],q=TEAM.qs[TEAM.q
    <div class="board">${TEAM.teams.map((x,i)=>`<div class="tscore ${i===turn?'now':''} ${i===turn&&gain?'bump':''}" style="--c:${x.col}"><span>${esc(x.name)}</span><b>${x.score}</b></div>`).join('')}</div>`;}
 const NO_STEAL=['tf','label'];
 function nextTeamQ(){TEAM.qi++;if(TEAM.qi>=TEAM.qs.length){STEAL=null;return podium();}let turn=TEAM.qi%TEAM.teams.length,stolen=false;const q=TEAM.qs[TEAM.qi];teamHud(turn,false,0);
-  STEAL=()=>{if(!TEAM||!TEAM.cfg.steal||stolen||TEAM.teams.length<2||NO_STEAL.includes(q.R.id))return false;stolen=true;
+  STEAL=(TEAM.cfg.steal&&TEAM.teams.length>=2&&!NO_STEAL.includes(q.R.id))?()=>{if(!TEAM||stolen)return false;stolen=true;
     const others=TEAM.teams.map((_,i)=>i).filter(i=>i!==turn);turn=others[Math.floor(Math.random()*others.length)];teamHud(turn,false,0,true);
-    const fb=stage().querySelector('#fb');if(fb)fb.innerHTML=`<div class="fb bad"><b>Not quite.</b> ${esc(TEAM.teams[turn].name)}, can you steal it for half points?</div>`;return true;};
+    const fb=stage().querySelector('#fb');if(fb)fb.innerHTML=`<div class="fb bad"><b>Not quite.</b> ${esc(TEAM.teams[turn].name)}, can you steal it for half points?</div>`;return true;}:null;
   const run=q.q();run(pts=>{if(!TEAM)return;STEAL=null;if(stolen)pts=Math.round(pts/2);TEAM.teams[turn].score+=pts;teamHud(turn,true,pts);
     const pe=stage().querySelector('#fb .pts');if(pe&&stolen)pe.textContent='+'+pts+' (steal)';
     const last=TEAM.qi===TEAM.qs.length-1;stage().insertAdjacentHTML('beforeend',`<div class="nextrow"><button class="btn big green" id="nx">${last?'Final scores':'Next team'} →</button></div>`);

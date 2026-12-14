@@ -281,8 +281,10 @@
     ctx.save();
     ctx.font = '700 13.5px Barlow, Arial, sans-serif';
     ctx.textAlign = 'left';
-    if (gravLen > 4) { ctx.fillStyle = '#38bdf8'; ctx.fillText('→ Inward gravity', 20, H - 170); }
-    if (presLen > 4) { ctx.fillStyle = '#fbbf24'; ctx.fillText('→ Outward fusion pressure', 20, H - 150); }
+    var dock = document.querySelector('.hud-bottom');
+    var legY = dock ? Math.min(H - 170, Math.round(dock.getBoundingClientRect().top) - 34) : H - 170;
+    if (gravLen > 4) { ctx.fillStyle = '#38bdf8'; ctx.fillText('→ Inward gravity', 20, legY); }
+    if (presLen > 4) { ctx.fillStyle = '#fbbf24'; ctx.fillText('→ Outward fusion pressure', 20, legY + 20); }
     ctx.restore();
   }
 
@@ -417,17 +419,21 @@
     valMass.textContent = S.mass.toFixed(1) + ' M☉ ' + (S.mass < 8 ? '(Sun-like)' : (S.mass >= 20 ? '(Black hole)' : '(Massive)'));
     valAge.textContent = formatAge(S.age, ms.lifeYrs);
 
-    pathwayStrip.innerHTML = path.map(function (p, i) {
-      return (i ? '<span class="parr">→</span>' : '') +
-        '<button type="button" class="pstep' + (p.id === st.id ? ' now' : '') + '" data-jump="' + p.jump + '">' + p.name + '</button>';
-    }).join('');
-    pathwayStrip.querySelectorAll('.pstep').forEach(function (b) {
-      b.addEventListener('click', function () {
-        S.age = parseFloat(b.dataset.jump);
-        rngAge.value = String(S.age);
-        updateUI();
+    var pathKey = path.map(function (p) { return p.id; }).join('|') + '@' + st.id;
+    if (pathwayStrip.dataset.key !== pathKey) {
+      pathwayStrip.dataset.key = pathKey;
+      pathwayStrip.innerHTML = path.map(function (p, i) {
+        return (i ? '<span class="parr">→</span>' : '') +
+          '<button type="button" class="pstep' + (p.id === st.id ? ' now' : '') + '" data-jump="' + p.jump + '">' + p.name + '</button>';
+      }).join('');
+      pathwayStrip.querySelectorAll('.pstep').forEach(function (b) {
+        b.addEventListener('click', function () {
+          S.age = parseFloat(b.dataset.jump);
+          rngAge.value = String(S.age);
+          updateUI();
+        });
       });
-    });
+    }
   }
 
   /* ═══════════════════════ EVENTS & LOOP ═══════════════════════ */

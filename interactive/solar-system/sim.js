@@ -1460,7 +1460,7 @@
         : '<div class="key-tile"><span class="k">Location</span><span class="v">' + esc(b.distanceLabel) + '</span></div>' +
           '<div class="key-tile"><span class="k">Temperature</span><span class="v">' + esc(b.meanTempC) + '</span></div>') +
       '<div class="key-tile grav"><span class="k">Gravity g (P8.3)</span><span class="v">' + (b.gravity ? esc(b.gravity + ' N/kg') : 'Negligible') + '</span><span class="sub">' + esc(formatWeight60(b)) + '</span></div>' +
-      '<div class="key-tile"><span class="k">' + (hasOrbit ? 'Orbit period · Radius' : 'Mean radius') + '</span><span class="v">' + (hasOrbit ? esc(formatPeriod(b.periodDays)) : esc(formatRadius(b.radiusKm))) + '</span><span class="sub">' + (hasOrbit ? 'Radius: ' + esc(formatRadius(b.radiusKm)) : esc(b.massKg)) + '</span></div>' +
+      '<div class="key-tile"><span class="k">' + (hasOrbit ? 'Orbit period · Radius' : 'Mean radius') + '</span><span class="v">' + (hasOrbit ? esc(b.displayPeriod || formatPeriod(b.periodDays)) : esc(formatRadius(b.radiusKm))) + '</span><span class="sub">' + (hasOrbit ? 'Radius: ' + esc(formatRadius(b.radiusKm)) : esc(b.massKg)) + '</span></div>' +
       '</div>';
 
     // Related bodies (moons/satellites, parent planet, belt objects, or sibling comets)

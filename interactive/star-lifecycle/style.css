@@ -73,8 +73,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#04070f;color:#f1f5f
 .chk-lbl{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:#cbd5e1;cursor:pointer;padding:4px 6px}
 .chk-lbl input{accent-color:#f5a623;width:15px;height:15px;cursor:pointer}
 
+@media(max-width:880px){
+  .hud-top{padding-right:76px}
+  body .cbs-home-float.bottom{left:auto;right:10px;top:10px;bottom:auto}
+}
 @media(max-width:680px){
-  .hud-top{padding:10px 12px;gap:6px}
+  .hud-top{padding:10px 76px 10px 12px;gap:6px}
   .pathway-strip{justify-content:flex-start}
   .pstep{font-size:12.5px;padding:3px 6px}
   .temp-strip{width:155px}

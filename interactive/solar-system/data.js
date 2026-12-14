@@ -1556,6 +1556,7 @@
         ascNodeDeg: 282.5,
         meanAnomaly0: -0.08, // right near dramatic inner swing!
         periodDays: 148000, // ~405 yr model period (real ~2,533 yr)
+        displayPeriod: '~2,533 Earth years',
         rotationHours: 11.46,
         axialTiltDeg: 0,
         gravity: 0.002,

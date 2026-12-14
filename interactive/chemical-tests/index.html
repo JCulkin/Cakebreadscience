@@ -56,9 +56,15 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 24px;
     padding-bottom: 18px;
     border-bottom: 2px solid var(--ink);
+  }
+  @media (max-width: 520px) {
+    body { padding: 12px; }
+    h1 { font-size: 26px; }
   }
 
   h1 {
