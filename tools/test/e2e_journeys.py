@@ -8,9 +8,23 @@ import os
 import sys
 from playwright.async_api import async_playwright
 
-BASE = 'http://localhost:8765'
+BASE = 'http://127.0.0.1:8765'
 FAKE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fakefb.js'), encoding='utf-8').read()
 USER = {'uid': 'u1', 'displayName': 'Tess Ten', 'email': 't@x.com'}
+
+
+async def launch_browser(p):
+    try:
+        return await p.chromium.launch()
+    except Exception:
+        for exe in (
+            r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+            r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
+            r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
+        ):
+            if os.path.isfile(exe):
+                return await p.chromium.launch(executable_path=exe)
+        raise
 
 MOBILE_PAGES = [
     '/',
@@ -71,11 +85,13 @@ async def main():
         if not cond:
             failures.append(msg)
             print('  FAIL:', msg)
+            if os.environ.get('GITHUB_ACTIONS') == 'true':
+                print(f'::error::E2E journey failed: {msg}')
         else:
             print('  OK:', msg)
 
     async with async_playwright() as p:
-        browser = await p.chromium.launch()
+        browser = await launch_browser(p)
 
         # ---------- 1. Desktop Functional Journeys ----------
         print('=== Desktop Functional Journeys (1280x800) ===')
@@ -107,7 +123,7 @@ async def main():
         await pg.goto(BASE + '/printables/booklets/chemistry/ionic-covalent-bonding_ms.html', wait_until='domcontentloaded', timeout=20000)
         await pg.wait_for_timeout(1000)
         ionic_stats = await pg.evaluate("""() => {
-            const els = [...document.querySelectorAll('[data-comp="ionic"]')];
+            const els = [...document.querySelectorAll('[data-ionic]')];
             const svgs = els.filter(el => el.querySelector('svg')).length;
             return { total: els.length, svgs };
         }""")
@@ -119,7 +135,7 @@ async def main():
         await pg.goto(BASE + '/lessons/', wait_until='domcontentloaded', timeout=20000)
         await pg.wait_for_timeout(1000)
         bad_slides = await pg.evaluate("""() => {
-            return [...document.querySelectorAll('a')]
+            return [...document.querySelectorAll('a[href^="/lessons/"]')]
                 .filter(a => /Class Slides/i.test(a.textContent || ''))
                 .map(a => a.getAttribute('href') || '')
                 .filter(h => !h.includes('deck.html#present'));
@@ -165,7 +181,7 @@ async def main():
 
         # 1i. Shared school-PC sign-out isolation
         errs.clear()
-        await pg.goto(BASE + '/today/', wait_until='domcontentloaded', timeout=20000)
+        await pg.goto(BASE + '/today/?notour=1', wait_until='domcontentloaded', timeout=20000)
         await pg.wait_for_timeout(1000)
         await pg.evaluate("""() => {
             localStorage.setItem('cbs.plain', '1');

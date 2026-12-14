@@ -17,15 +17,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -127,11 +127,11 @@ jobs:
 
       - name: Run browser smoke & E2E journey tests (~50 pages + 390px mobile)
         run: |
-          python -m http.server 8765 >/tmp/http.log 2>&1 &
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
           SRV_PID=$!
           trap "kill $SRV_PID 2>/dev/null || true" EXIT
           for i in $(seq 1 20); do
-            curl -sf http://localhost:8765/ >/dev/null && break
+            curl -sf http://127.0.0.1:8765/ >/dev/null && break
             sleep 0.5
           done
           OUT=$(python tools/test/smoke.py)
