@@ -1465,16 +1465,21 @@ function openStoryScene(k) {
       ],
       btn: 'Step back from the edge →'
     });
-  } else if (k === '18,7' && ((S.visited || []).includes('13,23') || !!(S.sightsSeen && S.sightsSeen['13,23']))) {
+  } else if (k === '18,7') {
+    const gotCond = (S.visited || []).includes('13,23') || !!(S.sightsSeen && S.sightsSeen['13,23']);
     ADV.storyPopup({
-      kicker: S.chapter >= 3 ? 'Chapter 3 · Ancient Gate Resonating' : 'Cakeland Border · Brass Conduit Match',
+      kicker: gotCond ? (S.chapter >= 3 ? 'Chapter 3 · Ancient Gate Resonating' : 'Cakeland Border · Brass Conduit Match') : 'Cakeland East Border · Year 0 Containment Arch',
       title: 'The Ancient Gate',
       theme: 'dusk',
       panel: '/img/breadventure/px-ancient-gate.jpg?v=20261215',
-      panelAlt: 'Ancient stone archway glowing with blue Year 0 containment runes overlooking the eastern sea channel',
-      badge: S.chapter >= 3 ? '✓ BRASS CONDUIT FITS THE CONTAINMENT RUNES!' : '🔧 BRASS CONDUIT RECOVERED — CALM CH. 2 MISCONCEPTIONS TO OPEN',
-      body: `<p>As you hold up the First-Lab <b>brass conduit</b> recovered from the Underworld Vent Pipe, the blue Year 0 containment runes along the Ancient Gate flare brightly in resonance.</p>
-        <p>${S.chapter >= 3 ? 'The eastern crossing toward <b>Copper Sulphate Shallows</b> and <b>The Cracking Oil-Fields</b> is aligned and ready for the mainland opening!' : 'Professor Cake\'s blueprints match the conduit sockets cleanly — calm the three waking Chapter 2 Misconceptions across Cakeland to complete the crossing.'}</p>`,
+      panelAlt: 'Ancient stone archway inlaid with glowing blue Year 0 containment runes overlooking the eastern sea channel toward Copper Sulphate Shallows',
+      badge: gotCond
+        ? (S.chapter >= 3 ? '✓ BRASS CONDUIT FITS THE CONTAINMENT RUNES!' : '🔧 BRASS CONDUIT RECOVERED — CALM CH. 2 MISCONCEPTIONS TO OPEN')
+        : '✨ SEALED WITH YEAR 0 CONTAINMENT RUNES · NEEDS UNDERWORLD BRASS CONDUIT',
+      body: gotCond
+        ? `<p>As you hold up the First-Lab <b>brass conduit</b> recovered from the Underworld Vent Pipe, the blue Year 0 containment runes along the Ancient Gate flare brightly in resonance.</p>
+          <p>${S.chapter >= 3 ? 'The eastern crossing toward <b>Copper Sulphate Shallows</b> and <b>The Cracking Oil-Fields</b> is aligned and ready for the mainland opening!' : 'Professor Cake\'s blueprints match the conduit sockets cleanly — calm the three waking Chapter 2 Misconceptions across Cakeland to complete the crossing.'}</p>`
+        : `<p>${P.text}</p><p>An empty circular brass socket sits beside the glowing Year 0 runes, pointing east across the water towards turquoise crystal flats and distant refinery towers. Rumour says a spare <b>First-Lab brass conduit</b> still lies down in the Underworld beneath the Abandoned Mine.</p>`,
       btn: 'Note in field journal →'
     });
   } else if (k === '7,0') {
@@ -1494,7 +1499,8 @@ function openStoryScene(k) {
       kicker: freed ? 'Chapter 1 Complete · Empty Cage' : `Chapter 1 Objective · ${ADV.keys()}/3 Key Pieces`,
       title: P.name,
       theme: freed ? 'clue' : 'dusk',
-      pics: [{ src: icon('prof'), w: 96, alt: 'Professor Cake', style: freed ? 'opacity:.35;filter:grayscale(1)' : '' }],
+      panel: freed ? '/img/breadventure/px-ch1-freed-panel.jpg?v=20261215' : '/img/breadventure/px-ch1-intro-panel.jpg?v=20261215',
+      panelAlt: freed ? 'Professor Cake freed from the iron cage' : 'Cold Store Hills where Professor Cake is held in an iron cage',
       badge: freed ? '✓ UNLOCKED: THANK-YOU NOTE SMUDGED WITH VOLCANIC ASH' : `🔑 KEY PIECES HELD: ${ADV.keys()}/3`,
       body: freed
         ? `<p>The iron door hangs wide open. Taped to the bars is a hastily scribbled note from Professor Cake — smudged with a suspicious streak of yellow volcanic sulphur.</p><p><i>“Back at the Cakelab! Do NOT go digging down the Abandoned Mine while I sort out my… totally normal lab equipment!”</i></p>`
