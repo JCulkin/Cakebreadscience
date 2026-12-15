@@ -256,16 +256,29 @@ function nameStatus() {
 
 function compareBox(it) {
   if (!it || eq[slot] === it.id || !canWear(it)) return '';
+  const curId = eq[slot], curIt = curId && byId[curId];
   const curG = ADV_GEAR(eq), nxtG = ADV_GEAR(ADV_PUT(eq, it, slot));
   const diffs = [['str', 'Strength'], ['hp', 'Health'], ['mag', 'Magic']].map(([k, lbl]) => {
     const d = (nxtG[k] || 0) - (curG[k] || 0);
     return d ? `<span style="color:${d > 0 ? '#15803d' : '#b91c1c'};font-weight:800">${d > 0 ? '+' : '−'}${Math.abs(d)} ${lbl}</span>` : '';
   }).filter(Boolean);
+  const fxChanges = [];
+  const allFx = new Set([...Object.keys(curG.fx || {}), ...Object.keys(nxtG.fx || {})]);
+  allFx.forEach(f => {
+    if (!ADV_FX[f]) return;
+    const a = (curG.fx && curG.fx[f]) || 0, b = (nxtG.fx && nxtG.fx[f]) || 0;
+    if (b > a) fxChanges.push(`<span style="color:#15803d;font-weight:700">gains ${ADV_FX[f](b)}</span>`);
+    else if (b < a) fxChanges.push(`<span style="color:#b45309;font-weight:700">loses ${ADV_FX[f](a)}</span>`);
+  });
   let setNote = '';
   if (nxtG.set && nxtG.set !== curG.set) setNote = ` · <span style="color:#15803d;font-weight:800">★ Activates ${ADV_SETS[nxtG.set].name} set (+15%)!</span>`;
   else if (curG.set && !nxtG.set) setNote = ` · <span style="color:#b45309;font-weight:800">⚠️ Breaks ${ADV_SETS[curG.set].name} set</span>`;
-  if (!diffs.length && !setNote) return '<div class="ds" style="margin-top:3px">Same base stats as what you\'re wearing.</div>';
-  return `<div class="ds" style="margin-top:3px"><b>If worn:</b> ${diffs.join(' · ') || 'same base stats'}${setNote}</div>`;
+  const fromLbl = curIt
+    ? `Swapping from <b>${curIt.name}</b>${curIt.two && !it.two ? ' (both hands)' : ''}:`
+    : (it.two && (eq.rhand || eq.lhand) ? 'Swapping from your held items:' : 'Equipping in empty slot:');
+  if (!diffs.length && !fxChanges.length && !setNote) return `<div class="ds" style="margin-top:4px">${fromLbl} same stats as what you're wearing.</div>`;
+  const parts = [...diffs, ...fxChanges].join(' · ');
+  return `<div class="ds" style="margin-top:4px;padding:4px 7px;background:var(--soft);border-radius:6px">${fromLbl} ${parts || 'same base stats'}${setNote}</div>`;
 }
 function render() {
   const isLook = mode === 'look';
@@ -318,7 +331,7 @@ function render() {
         <div><span class="tag" style="--c:var(--${it.r})">${ADV_TAG(it)}</span>
           <div class="dn">${it.name}</div>
           <div class="ds">${ADV_WHERE(it)}${it.s ? ` · <b style="color:${ADV_SETS[it.s].col}">${SUBJ[it.s]}</b>` : ''}</div>
-          ${ADV_STATS_TXT(it) ? `<div class="dst">${ADV_STATS_TXT(it)}</div>` : ''}${fx.map(f => `<div class="dfx">★ ${f}</div>`).join('')}${compareBox(it)}
+          ${ADV_STATS_TXT(it) ? `<div class="dst">Item boost: ${ADV_STATS_TXT(it)}</div>` : ''}${fx.map(f => `<div class="dfx">★ ${f}</div>`).join('')}${compareBox(it)}
           <div class="dd">${it.d}</div>
           <div class="ds">Got it from: ${it.legend ? 'top of the ' + it.legend + ' board over the last 7 days — keep practising to keep it!' : it.from}</div>
           <div class="acts">${eq[slot] === it.id ? `<button type="button" class="btn alt" data-off="1">Take it off</button>`
