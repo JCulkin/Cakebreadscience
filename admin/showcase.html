@@ -385,11 +385,11 @@ body{padding-bottom:72px}
 <script src="/breadventure/adventurer-items.js?v=20261214b"></script>
 <script src="/breadventure/adventurer-pixel.js?v=20261214b"></script>
 <script src="/breadventure/bland.js?v=20261215c"></script>
-<script src="/breadventure/exp-sprites.js?v=20261215c"></script>
-<script src="/breadventure/exp-world.js?v=20261215e"></script>
+<script src="/breadventure/exp-sprites.js?v=20261215d"></script>
+<script src="/breadventure/exp-world.js?v=20261215f"></script>
 <script src="/breadventure/exp-systems.js?v=20261215d"></script>
 <script src="/breadventure/exp-dungeons.js?v=20261214b"></script>
-<script src="/breadventure/exp-endgame.js?v=20261215f"></script>
+<script src="/breadventure/exp-endgame.js?v=20261215g"></script>
 <script src="/breadventure/adventurer-shell.js?v=20261215b"></script>
 <script src="/breadventure/misconceptions.js?v=20261214b"></script>
 <script src="/admin/quest-tree-widget.js?v=20261215"></script>
@@ -1096,107 +1096,92 @@ function build() {
   ];
   const BARON_MODES_LIST = (typeof BV_STUDIO !== 'undefined' && BV_STUDIO.BARON_CHEM_MODES) ? Object.values(BV_STUDIO.BARON_CHEM_MODES) : [];
 
-  const REVISED_CAST_WAVE4 = [
-    ['bio_bramble', 'Bramble (Stump-Folk)'],
-    ['bio_moss', 'Dr. Moss (Slime)'],
-    ['chem_chroma', 'Chroma (Filter-Paper)'],
-    ['rote_margin', 'Proctor Margin'],
-    ['lost_examiner', 'The Lost Examiner'],
-    ['distilla_chem', 'Distilla the Barista']
+  const REVISED_CAST_WAVE5 = [
+    ['bio_bramble', 'Bramble · Inspect Pose'],
+    ['bio_moss', 'Dr. Moss · Two-Hand Dish'],
+    ['chem_chroma', 'Chroma · Mid-Stride'],
+    ['rote_margin', 'Proctor Margin · Upright'],
+    ['lost_examiner', 'Lost Examiner · Squint'],
+    ['distilla_chem', 'Distilla · Espresso Pour']
   ];
 
-  sec('dec-wave4', '1A. Wave 4 Crisp 1344×756 Popups & Complete Heroic Cast (5 Items to Review!)', 'Final 2 Guildhalls (Newtonians & Crammer\'s), Misplaced Mitochondrion Boss Empathy, Chapter 11 Pre-Spec Trio Finale & Remaining 6 Heroic Map NPCs — all wired live on ?exp=1!', `
+  sec('dec-wave5', '1A. Wave 5: Varied NPC Poses, Playable Proctor Margin & Mainland Boss Empathy (4 Items!)', '6 distinct varied GBA poses, Proctor Margin playable NPC at (30,6) + Pentahydrate & Late Mayor 1344×756 Boss Empathy panels — all wired live on ?exp=1!', `
     <div class="rv-banner" style="border-color:#facc15">
       <div>
-        <b style="color:#fde047">✨ All 4 Previous Revisions Promoted to Part 2 · Wave 4 (All Crisp 1344×756) Ready Below!</b>
-        <div class="small" style="color:#d4d4d8;margin-top:4px">All <b>4 Faction Guildhalls</b> now have bespoke <code>1344×756</code> 16-bit art, Chapter 11's <b>Pre-Spec Trio Finale</b> has its convergence painting, the first Mainland Zone Boss (<b>Misplaced Mitochondrion</b>) has its empathy panel, and the <b>entire continent NPC cast</b> now matches Baron Von Beaker's approved heroic GBA stance! Click any card to inspect at real 1:1 in-game resolution!</div>
+        <b style="color:#fde047">✨ All 4 Approved Wave 4 Panels Promoted to Part 2 · Wave 5 Ready Below!</b>
+        <div class="small" style="color:#d4d4d8;margin-top:4px"><b>Yes — Proctor Margin is now a full playable NPC you can meet on the map at <code>(30,6)</code></b> on The Syllabus road (complete with his own 1344×756 pigeon-measuring scene, hilarious choices &amp; daily Margin Inspection!), all 6 revised NPCs now have <b>6 distinct varied poses</b>, and <b>The Pentahydrate</b> &amp; <b>The Late Mayor</b> have crisp 1344×756 Boss Empathy panels!</div>
       </div>
       <a class="btn gold sm" href="/breadventure/adventurer-map.html?exp=1">▶ Play Live on ?exp=1</a>
     </div>
     <div class="rv-grid">
-      <div class="rv-card" data-rvid="WAVE4-NEWTONIANS" data-rvtitle="The Newtonians' Rainbow Hall — Sir Isaac Pip, Prism-Maker Mira &amp; Prism Spire (53,24)">
-        <div class="rv-hd"><b>🌈 The Newtonians' Rainbow Hall (53,24)</b><span class="rv-tag" style="background:#d97706">LIVE IN POPUP</span></div>
-        ${renderGamePopupPreview({
-          kicker: 'Prism Peaks · Newtonians HQ (53,24)',
-          title: 'The Newtonians\' Rainbow Hall',
-          theme: 'clue',
-          imgSrc: '/img/breadventure/px-guildhall-newtonians.jpg?v=20261215',
-          imgAlt: 'Crisp 1344x756 Sir Isaac Pip (apple-headed knight raising a prism) and crystal-glass Prism-Maker Mira before the brass-and-crystal Rainbow Hall splitting a sunbeam into a rainbow arch over pendulums and snowy peaks',
-          badge: '🌈 SIR ISAAC PIP &amp; PRISM-MAKER MIRA · PHYSICS GUILDHALL',
-          body: '<i>“Aha! Someone with decent velocity — not like those zero-net-momentum clerks back in Lab City! Mind your head on the 3 cm shorter doorways!”</i>',
-          btnTxt: '🏛 Open Newtonians Guild Hub →'
-        })}
-        ${rvVoteBlock('WAVE4-NEWTONIANS', 'Newtonians\' Rainbow Hall (Sir Isaac Pip & Mira)', 'Any tweaks to Sir Isaac Pip, Mira, the prism dome, or rainbow?')}
-      </div>
-
-      <div class="rv-card" data-rvid="WAVE4-CRAMMERS" data-rvtitle="The Beige Exam Hall — Lord Rote, Proctor Margin &amp; Symmetrical Syllabus Hall (29,4)">
-        <div class="rv-hd"><b>🏫 The Beige Exam Hall · Crammer's HQ (29,4)</b><span class="rv-tag" style="background:#475569">LIVE IN POPUP</span></div>
-        ${renderGamePopupPreview({
-          kicker: 'The Syllabus · Crammer\'s Guild HQ (29,4)',
-          title: 'The Beige Exam Hall',
-          theme: 'dusk',
-          imgSrc: '/img/breadventure/px-guildhall-crammers.jpg?v=20261215',
-          imgAlt: 'Crisp 1344x756 austere Lord Rote holding a glowing red-ink stylus and brass 97 cm ruler beside lined-notebook-paper golem Proctor Margin inside a symmetrical oak-desk exam hall beneath a numberless brass wall clock',
-          badge: '🏫 LORD ROTE &amp; PROCTOR MARGIN · BLACK INK ONLY',
-          body: '<i>“My ancestor Inspector Rote pulled the Emergency Lockdown in Year 0 because unchecked curiosity killed his apprentice. Structure keeps everyone safe.”</i>',
-          btnTxt: '🏛 Open Crammer\'s Guild Hub →'
-        })}
-        ${rvVoteBlock('WAVE4-CRAMMERS', 'The Beige Exam Hall (Lord Rote & Proctor Margin)', 'Any tweaks to Lord Rote, Proctor Margin, desks, or wall clock?')}
-      </div>
-
-      <div class="rv-card" data-rvid="WAVE4-MITO" data-rvtitle="Mainland Boss #1 Empathy — The Misplaced Mitochondrion Calms Down (15,15)">
-        <div class="rv-hd"><b>🧬 The Misplaced Mitochondrion Calms Down (15,15)</b><span class="rv-tag" style="background:#16a34a">LIVE IN BOSS WIN</span></div>
-        ${renderGamePopupPreview({
-          kicker: 'Mainland Boss Calmed · Deep Fungal Woods (15,15)',
-          title: 'The Misplaced Mitochondrion Calms Down',
-          theme: 'empathy',
-          imgSrc: '/img/breadventure/px-boss-mito-empathy.jpg?v=20261215',
-          imgAlt: 'Crisp 1344x756 translucent glowing emerald-and-gold mitochondrion with luminous wavy cristae smiling peacefully in a sunlit mossy woodland clearing surrounded by glowing golden ATP energy orbs and cyan mushrooms',
-          badge: '✓ CELLULAR RESPIRATION: GLUCOSE + O₂ → CO₂ + H₂O + ENERGY (ATP)',
-          body: 'Realising it doesn\'t need to panic-respire every passing picnic sandwich, its glowing cristae relax into a warm, steady golden hum in the mossy clearing.',
-          btnTxt: 'Continue exploring →'
-        })}
-        ${rvVoteBlock('WAVE4-MITO', 'Misplaced Mitochondrion Boss Empathy Panel', 'Should we generate matching 1344×756 empathy panels for the other Mainland Zone Bosses too?')}
-      </div>
-
-      <div class="rv-card" data-rvid="WAVE4-TRIO" data-rvtitle="Chapter 11 Grand Finale — Pre-Spec Trio Convergence above The Second Lab">
-        <div class="rv-hd"><b>🐉 Chapter 11 Finale · Pre-Spec Trio Convergence</b><span class="rv-tag" style="background:#7c3aed">LIVE IN CH. 11</span></div>
-        ${renderGamePopupPreview({
-          kicker: 'Chapter 11 Grand Finale · The Pre-Spec Trio Re-Linked',
-          title: 'Crumbmaw Awakened — The Second Lab',
-          theme: 'empathy',
-          imgSrc: '/img/breadventure/px-crumbmaw-awakened.jpg?v=20261215',
-          imgAlt: 'Crisp 1344x756 Crumbmaw the crimson dragon, molten-amber Magmaw, and emerald root-spirit Sporomaw linked in a balanced glowing tri-colour energy loop above walled Lab City with its golden dome and fountain',
-          badge: '🌟 MAGMAW + CRUMBMAW + SPOROMAW · HOMEOSTATIC LOOP RESTORED',
-          body: 'Magmaw\'s geothermal heat steadies, Sporomaw\'s emerald roots settle, and Crumbmaw curls warmly above Lab City — permanently inaugurating <b>THE SECOND LAB</b>!',
-          btnTxt: 'Celebrate in The Second Lab →'
-        })}
-        <div class="rv-actions"><button type="button" class="btn gold sm" data-pop-demo="crumbmaw_finale">▶ Launch Live Ch. 11 Finale Battle</button></div>
-        ${rvVoteBlock('WAVE4-TRIO', 'Chapter 11 Finale — Pre-Spec Trio Convergence', 'Any tweaks to Crumbmaw, Magmaw, Sporomaw, or The Second Lab below?')}
-      </div>
-
-      <div class="rv-card" data-rvid="WAVE4-CAST-COMPLETE" data-rvtitle="Remaining 6 Map NPCs Rebuilt in Approved Baron Von Beaker Heroic GBA Style">
-        <div class="rv-hd"><b>🧑‍🔬 Remaining 6 Map NPCs Upgraded to Baron Style</b><span class="rv-tag" style="background:#0284c7">LIVE ON ?exp=1</span></div>
+      <div class="rv-card" data-rvid="WAVE5-VARIED-POSES" data-rvtitle="6 Map NPCs Rebuilt in 6 Distinct Varied GBA Poses (Inspect, Cradle, Stride, Proctor, Squint, Pour)">
+        <div class="rv-hd"><b>🧑‍🔬 6 Revised NPCs — Now in 6 Distinct Varied Poses!</b><span class="rv-tag" style="background:#0284c7">LIVE ON ?exp=1</span></div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0">
-          ${REVISED_CAST_WAVE4.map(([k, nm]) => {
+          ${REVISED_CAST_WAVE5.map(([k, nm]) => {
             const s = studioSrc('npc', k);
             return `<div style="text-align:center;background:#faf8f3;border:1.5px solid #111;padding:6px 4px">
               ${s ? `<img class="px" src="${s}" width="54" height="68" alt="${esc(nm)}" style="display:block;margin:0 auto">` : ''}
-              <div style="font:800 10.5px Barlow;margin-top:3px;line-height:1.15">${esc(nm)}</div>
+              <div style="font:800 10px Barlow;margin-top:3px;line-height:1.15">${esc(nm)}</div>
             </div>`;
           }).join('')}
         </div>
-        <p class="small">Finished upgrading the remaining 6 continent NPCs — <b>Bramble</b> (magnifying glass), <b>Dr. Moss</b> (lab coat &amp; petri dish), <b>Chroma</b> (Rf ink strip), <b>Proctor Margin</b> (clipboard), <b>The Lost Examiner</b> (upside-down syllabus) &amp; <b>Distilla</b> (fractional espresso) — so the <b>entire continent cast</b> matches Baron's tailored coat, cuffed boots &amp; raised-prop GBA silhouette!</p>
-        ${rvVoteBlock('WAVE4-CAST-COMPLETE', 'Remaining 6 Map NPCs Rebuilt in Baron Style', 'Any specific NPC sprite you want further tweaked?')}
+        <p class="small">No more identical arm pose! <b>Bramble</b> leans right with magnifying glass &amp; potted basil; <b>Dr. Moss</b> holds his glowing Petri dish with both hands; <b>Chroma</b> strides mid-step waving an Rf strip; <b>Proctor Margin</b> stands upright with lined-paper legs hugging his clipboard; <b>Lost Examiner</b> holds an upside-down syllabus in both hands; <b>Distilla</b> pours espresso from copper pot to flask!</p>
+        ${rvVoteBlock('WAVE5-VARIED-POSES', '6 Revised Map NPCs in Varied Poses', 'Do these 6 varied poses feel distinct and lively enough now?')}
+      </div>
+
+      <div class="rv-card" data-rvid="WAVE5-PROCTOR-NPC" data-rvtitle="Playable NPC: Proctor Margin at (30,6) — 2 cm Margin Checkpoint &amp; Baffled Pigeon">
+        <div class="rv-hd"><b>📋 Meet Proctor Margin on The Syllabus Road (30,6)!</b><span class="rv-tag" style="background:#f43f5e">NEW PLAYABLE NPC</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'The Syllabus Road · Square (30,6)',
+          title: 'Proctor Margin\'s 2 cm Checkpoint',
+          theme: 'clue',
+          imgSrc: '/img/breadventure/px-npc-proctor-margin.jpg?v=20261215',
+          imgAlt: 'Crisp 1344x756 Proctor Margin (lined-paper golem in beige cardigan holding clipboard) kneeling on cobblestone road measuring with a wooden ruler whether a baffled plump pigeon\'s feet are behind a pink chalk margin line before The Beige Exam Hall',
+          badge: '📋 PLAYABLE MAP NPC AT (30,6) · DAILY +30c &amp; +15 CRAMMER REP',
+          body: '<i>“Ah, candidate! Forgive the delay — this avian candidate\'s left talon is 0.4 cm into the margin. Would you care for a quick, utterly polite Margin Inspection?”</i>',
+          btnTxt: '📋 Begin Daily Margin Inspection (+30c) →'
+        })}
+        <div class="rv-actions"><button type="button" class="btn gold sm" data-pop-demo="proctor_margin">▶ Try Live Proctor Margin Encounter</button></div>
+        ${rvVoteBlock('WAVE5-PROCTOR-NPC', 'Playable Proctor Margin NPC (30,6) & Pigeon Art', 'Love Proctor Margin + the baffled pigeon? Any extra lines or jokes to add?')}
+      </div>
+
+      <div class="rv-card" data-rvid="WAVE5-BOSS-PENTAHYDRATE" data-rvtitle="Mainland Boss #2 Empathy — The Pentahydrate Calms Down (Copper Sulphate Shallows)">
+        <div class="rv-hd"><b>💎 The Pentahydrate Calms Down · Shallows Boss</b><span class="rv-tag" style="background:#0ea5e9">LIVE IN BOSS WIN</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'Mainland Boss Calmed · Copper Sulphate Shallows',
+          title: 'The Pentahydrate Calms Down',
+          theme: 'empathy',
+          imgSrc: '/img/breadventure/px-boss-pentahydrate.jpg?v=20261215',
+          imgAlt: 'Crisp 1344x756 electric-blue faceted copper sulphate crystal golem with sparkling white-to-turquoise patches sitting peacefully cross-legged in a shallow turquoise tidal pool beneath golden sunbeams breaking through rain clouds',
+          badge: '✓ REVERSIBLE HYDRATION: WHITE CuSO₄ + WATER ⇌ BLUE CuSO₄·5H₂O',
+          body: 'With a gentle hiss of sea mist, the Pentahydrate\'s powdery white patches bloom into calm, radiant turquoise crystal as it settles peacefully in the tidal shallows.',
+          btnTxt: 'Continue exploring →'
+        })}
+        ${rvVoteBlock('WAVE5-BOSS-PENTAHYDRATE', 'The Pentahydrate Boss Empathy Panel', 'Any tweaks to the crystal golem, white-to-blue hydration patches, or tidal pool?')}
+      </div>
+
+      <div class="rv-card" data-rvid="WAVE5-BOSS-MAYOR" data-rvtitle="Mainland Boss #3 Empathy — The Late Mayor Calms Down (Clockwork Clockfields)">
+        <div class="rv-hd"><b>🕰️ The Late Mayor Calms Down · Clockfields Boss</b><span class="rv-tag" style="background:#d97706">LIVE IN BOSS WIN</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'Mainland Boss Calmed · Clockwork Clockfields',
+          title: 'The Late Mayor Calms Down',
+          theme: 'empathy',
+          imgSrc: '/img/breadventure/px-boss-late-mayor.jpg?v=20261215',
+          imgAlt: 'Crisp 1344x756 dapper clockwork Mayor with smiling numberless pocket-watch head, tilted brass top hat and plum tailcoat sitting relaxed on a sunny hillside stone bench sipping steaming tea before a brass windmill',
+          badge: '✓ WAVE EQUATION RESOLVED: v = f × λ · 4 MINUTES EARLY EXPLAINED!',
+          body: 'Realising he was only 4 minutes early because First-Lab drones shaved 3 cm off the Clockfields pendulums, the Mayor tips his top hat and sits down for a well-earned cup of tea.',
+          btnTxt: 'Continue exploring →'
+        })}
+        ${rvVoteBlock('WAVE5-BOSS-MAYOR', 'The Late Mayor Boss Empathy Panel', 'Any tweaks to the Mayor, pocket-watch smile, tea bench, or brass windmill?')}
       </div>
     </div>
-    ${secNoteBlock('ch3-wave4', 'Wave 4 Guildhalls, Boss Empathy, Finale & Complete Heroic Cast')}
+    ${secNoteBlock('ch3-wave5', 'Wave 5 Varied NPC Poses, Proctor Margin & Mainland Boss Empathy')}
   `);
 
   BLOCKS.push(`</div>`);
 
   /* ==================== BOTTOM HALF · PART 2: EVERYTHING SETTLED & APPROVED ==================== */
-  BLOCKS.push(`<div id="part2-settled" class="half-banner set"><div><span class="pill">BOTTOM HALF · SETTLED &amp; APPROVED REFERENCE</span><h2>Part 2 · Everything Settled &amp; Locked In</h2><p>Working interactive maps, tall Y-sorted Lab City &amp; dynamic 5-colour Baron sandbox, all 13 approved 1344×756 Chapters 3–11 1:1 popups, full linked plot &amp; lore bible, and your complete approved gallery.</p></div><a class="btn alt sm" href="#part1-decisions">↑ Back to Part 1 (Decisions)</a></div>`);
+  BLOCKS.push(`<div id="part2-settled" class="half-banner set"><div><span class="pill">BOTTOM HALF · SETTLED &amp; APPROVED REFERENCE</span><h2>Part 2 · Everything Settled &amp; Locked In</h2><p>Working interactive maps, tall Y-sorted Lab City &amp; dynamic 5-colour Baron sandbox, all 17 approved 1344×756 Chapters 3–11 1:1 popups, full linked plot &amp; lore bible, and your complete approved gallery.</p></div><a class="btn alt sm" href="#part1-decisions">↑ Back to Part 1 (Decisions)</a></div>`);
 
   addGroup('Part 2 · Settled Reference');
   sec('settled-interactive-sandboxes', '2A-00. Approved Interactive Sandboxes (Tall Lab City Y-Depth & 5-Colour Baron)', 'Locked-in from your last review — test walk-behind building depth & Baron\'s 5 chemistry states any time!', `
@@ -1246,6 +1231,10 @@ function build() {
       <div class="rv-card ok"><div class="rv-hd"><b>Periodic League Hall (41,24)</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'Copper Sulphate Shallows (41,24)', title: 'The Periodic League Hall', theme: 'clue', imgSrc: '/img/breadventure/px-guildhall-periodic.jpg?v=20261215b', imgAlt: 'Periodic League Hall Baron Von Beaker', badge: '⚗️ DYNAMIC-COLOUR BARON + INDICATOR VIAL', body: 'Baron Von Beaker beside turquoise crystal pools &amp; Distilla\'s tower!', btnTxt: '🏛 Open Periodic Hub →' })}</div>
       <div class="rv-card ok"><div class="rv-hd"><b>Equilibrium Waterfall (21,12)</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'The Equilibrium Valley (21,12)', title: 'Equilibrium Waterfall Spring', theme: 'empathy', imgSrc: '/img/breadventure/px-equilibrium-waterfall.jpg?v=20261215b', imgAlt: 'Equilibrium Valley Waterfall', badge: '✨ DAILY OASIS REST OR HOMEOSTASIS FLASK', body: 'Glacial waterfall, mossy wooden waterwheel &amp; lantern footbridge!', btnTxt: 'Back to Valley →' })}</div>
       <div class="rv-card ok"><div class="rv-hd"><b>Buried First Lab · M.A.R.V.-42</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'Chapter 11 · Buried First Lab', title: 'M.A.R.V.-42 Reception Console', theme: 'under', imgSrc: '/img/breadventure/px-firstlab-marv42.jpg?v=20261215b', imgAlt: 'M.A.R.V.-42 Terminal', badge: '🖥️ 1,000 YEARS WITH A DRIPPING PIPE', body: 'Depressed antique brass CRT beside the humming sourdough starter jar!', btnTxt: '✍️ Sign Visitor\'s Book →' })}</div>
+      <div class="rv-card ok"><div class="rv-hd"><b>Newtonians' Rainbow Hall (53,24)</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'Prism Peaks · Newtonians HQ (53,24)', title: 'The Newtonians\' Rainbow Hall', theme: 'clue', imgSrc: '/img/breadventure/px-guildhall-newtonians.jpg?v=20261215', imgAlt: 'Newtonians Rainbow Hall', badge: '🌈 SIR ISAAC PIP &amp; PRISM-MAKER MIRA', body: 'Brass-and-crystal prism spire splitting a sunbeam into a rainbow arch!', btnTxt: '🏛 Open Newtonians Hub →' })}</div>
+      <div class="rv-card ok"><div class="rv-hd"><b>The Beige Exam Hall (29,4)</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'The Syllabus · Crammer\'s HQ (29,4)', title: 'The Beige Exam Hall', theme: 'dusk', imgSrc: '/img/breadventure/px-guildhall-crammers.jpg?v=20261215', imgAlt: 'The Beige Exam Hall', badge: '🏫 LORD ROTE &amp; PROCTOR MARGIN', body: 'Symmetrical oak exam desks beneath a giant numberless brass clock!', btnTxt: '🏛 Open Crammer\'s Hub →' })}</div>
+      <div class="rv-card ok"><div class="rv-hd"><b>Misplaced Mitochondrion (15,15)</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'Deep Fungal Woods (15,15)', title: 'The Misplaced Mitochondrion Calms Down', theme: 'empathy', imgSrc: '/img/breadventure/px-boss-mito-empathy.jpg?v=20261215', imgAlt: 'Misplaced Mitochondrion Calms Down', badge: '✓ CELLULAR RESPIRATION RESOLVED', body: 'Peaceful glowing emerald-and-gold mitochondrion surrounded by ATP orbs!', btnTxt: 'Continue exploring →' })}</div>
+      <div class="rv-card ok"><div class="rv-hd"><b>Ch. 11 Finale · Pre-Spec Trio</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'Chapter 11 Grand Finale', title: 'Crumbmaw Awakened — The Second Lab', theme: 'empathy', imgSrc: '/img/breadventure/px-crumbmaw-awakened.jpg?v=20261215', imgAlt: 'Pre-Spec Trio Convergence', badge: '🌟 MAGMAW + CRUMBMAW + SPOROMAW', body: 'The Pre-Spec Trio re-linked in harmony above The Second Lab!', btnTxt: 'Celebrate in The Second Lab →' })}</div>
     </div>
   `);
   sec('maps', '2A. The Working Maps (Settled)', 'fog-free · studio pixel art · click anything to inspect', `
@@ -2505,7 +2494,7 @@ function render() {
   $('mTabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; $('mTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); drawM(b.dataset.l); };
 
   /* Part 1 Decisions Interactive Review Store + Sticky Dock */
-  const RKEY = 'cbs.bv.review.v13';
+  const RKEY = 'cbs.bv.review.v14';
   let rStore = { v: {}, n: {}, s: {} };
   try { rStore = Object.assign(rStore, JSON.parse(localStorage.getItem(RKEY) || '{}')); } catch (e) {}
   const saveR = () => { try { localStorage.setItem(RKEY, JSON.stringify(rStore)); } catch (e) {} };
@@ -2761,6 +2750,10 @@ function render() {
       }
       if (id === 'first_lab_marv42' && typeof BL_END !== 'undefined' && BL_END.openFirstLab) {
         openSb(el => BL_END.openFirstLab(el));
+        return;
+      }
+      if (id === 'proctor_margin' && typeof BL_END !== 'undefined' && BL_END.openProctorMargin) {
+        BL_END.openProctorMargin(sb);
         return;
       }
       const ch12Hit = (window.__CH12_PANELS || []).find(x => x.demo === id && id !== 'roam_dodgy_dave' && id !== 'roam_safety');

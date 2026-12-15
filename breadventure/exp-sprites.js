@@ -129,26 +129,59 @@ window.BV_STUDIO = (() => {
     else a.d(INKC, [18, 15], [19, 15], [20, 15], [21, 15]);
   };
 
-  /* Dynamic Heroic GBA Character Helper (matches Wave 3 Baron Von Beaker silhouette: flared coat, dark trousers, cuffed boots, hip hand & raised prop arm!) */
-  const heroStance = (a, { coat = '#f8fafc', lapel = '#e2e8f0', shirt = '#1e293b', pants = '#1e293b', boot = '#573b26', glove = '#d4a359', raiseLeft = true, hipRight = true } = {}) => {
-    // Grounded wide-stance legs & cuffed leather boots
-    a.r(14, 30, 4, 7, pants).r(22, 30, 4, 7, pants);
-    a.r(13, 36, 5, 4, boot).r(22, 36, 5, 4, boot).dr(13, 36, 5, 1, tone(boot, 0.28)).dr(22, 36, 5, 1, tone(boot, 0.28));
-    // Flared tailored coat / lab coat with centre seam, pockets & buttons
+  /* Dynamic Heroic GBA Character Helper — supports 7 varied characterful poses so the cast never looks copy-pasted! */
+  const heroStance = (a, { coat = '#f8fafc', lapel = '#e2e8f0', shirt = '#1e293b', pants = '#1e293b', boot = '#573b26', glove = '#d4a359', raiseLeft = true, hipRight = true, pose = 'hero' } = {}) => {
+    // Varied leg stances!
+    if (pose === 'stride') {
+      a.r(12, 30, 4, 7, pants).r(23, 29, 4, 7, pants);
+      a.r(10, 36, 5, 4, boot).r(24, 35, 5, 4, boot).dr(10, 36, 5, 1, tone(boot, 0.28)).dr(24, 35, 5, 1, tone(boot, 0.28));
+    } else if (pose === 'proctor') {
+      // Crisp upright parallel paper-stack exam-proctor stance!
+      a.r(15, 30, 4, 7, pants).r(21, 30, 4, 7, pants);
+      a.r(14, 37, 5, 3, boot).r(21, 37, 5, 3, boot).dr(14, 37, 5, 1, tone(boot, 0.25)).dr(21, 37, 5, 1, tone(boot, 0.25));
+    } else if (pose === 'inspect') {
+      // Slight leaning stance stepping right!
+      a.r(13, 30, 4, 7, pants).r(23, 30, 4, 7, pants);
+      a.r(12, 36, 5, 4, boot).r(23, 36, 6, 4, boot).dr(12, 36, 5, 1, tone(boot, 0.28)).dr(23, 36, 6, 1, tone(boot, 0.28));
+    } else {
+      a.r(14, 30, 4, 7, pants).r(22, 30, 4, 7, pants);
+      a.r(13, 36, 5, 4, boot).r(22, 36, 5, 4, boot).dr(13, 36, 5, 1, tone(boot, 0.28)).dr(22, 36, 5, 1, tone(boot, 0.28));
+    }
+    // Tailored coat / cardigan body
     a.r(13, 18, 14, 15, coat).r(12, 26, 16, 7, coat);
     a.r(17, 18, 6, 4, shirt);
     a.dr(14, 28, 3, 3, lapel).dr(23, 28, 3, 3, lapel);
     a.d('#64748b', [19, 22], [19, 25], [19, 28], [19, 31]);
-    // Dynamic arms: left arm raised holding signature prop; right hand on hip!
-    if (raiseLeft) {
-      a.line(13, 21, 7, 16, coat, 3).r(5, 12, 4, 4, glove);
+    // Varied arm poses!
+    if (pose === 'inspect') {
+      // Left hand holds seedling low-left; right arm reaches out forward-right holding magnifying glass!
+      a.r(9, 21, 4, 8, coat).r(8, 28, 4, 3, glove);
+      a.line(27, 21, 32, 18, coat, 3).r(31, 16, 4, 4, glove);
+    } else if (pose === 'cradle') {
+      // Both arms curved warmly forward presenting prop right in front of chest!
+      a.line(12, 20, 10, 25, coat, 3).line(11, 26, 15, 27, coat, 2).r(14, 25, 3, 3, glove);
+      a.line(28, 20, 30, 25, coat, 3).line(29, 26, 25, 27, coat, 2).r(23, 25, 3, 3, glove);
+    } else if (pose === 'stride') {
+      // Left arm swept back joyfully; right arm lifted high waving chromatography strip!
+      a.line(12, 21, 7, 26, coat, 3).r(5, 26, 3, 3, glove);
+      a.line(27, 20, 32, 14, coat, 3).r(31, 11, 4, 4, glove);
+    } else if (pose === 'proctor') {
+      // Left arm hugs wooden clipboard snugly to chest; right arm bent neatly holding pencil!
+      a.r(10, 20, 4, 9, coat).r(11, 27, 4, 3, glove);
+      a.line(27, 21, 30, 24, coat, 3).r(29, 22, 3, 3, glove);
+    } else if (pose === 'squint') {
+      // Both hands raised slightly forward holding upside-down syllabus open in front!
+      a.line(12, 20, 8, 22, coat, 3).r(7, 21, 4, 3, glove);
+      a.line(28, 20, 31, 22, coat, 3).r(29, 21, 4, 3, glove);
+    } else if (pose === 'pour') {
+      // Right arm lifted high pouring copper kettle; left hand extended low catching espresso in flask!
+      a.line(12, 22, 8, 25, coat, 3).r(6, 25, 4, 3, glove);
+      a.line(27, 20, 32, 15, coat, 3).r(31, 13, 4, 4, glove);
     } else {
-      a.r(9, 20, 4, 9, coat).r(9, 28, 3, 3, glove);
-    }
-    if (hipRight) {
-      a.line(27, 21, 31, 25, coat, 3).line(30, 26, 26, 28, coat, 2).r(25, 27, 4, 3, glove);
-    } else {
-      a.r(27, 20, 4, 9, coat).r(28, 28, 3, 3, glove);
+      if (raiseLeft) a.line(13, 21, 7, 16, coat, 3).r(5, 12, 4, 4, glove);
+      else a.r(9, 20, 4, 9, coat).r(9, 28, 3, 3, glove);
+      if (hipRight) a.line(27, 21, 31, 25, coat, 3).line(30, 26, 26, 28, coat, 2).r(25, 27, 4, 3, glove);
+      else a.r(27, 20, 4, 9, coat).r(28, 28, 3, 3, glove);
     }
   };
 
@@ -412,10 +445,10 @@ window.BV_STUDIO = (() => {
 
     /* NEW NON-HUMAN GUILD NPCS (Unique non-human skins: bark, moss-slime, filter-paper, crystal, brass, ruled-paper!) */
     bio_bramble: [{
-      label: 'Revised · Bramble (Bark-Skinned Stump-Folk with Magnifying Glass)',
+      label: 'Varied Pose · Bramble (Leaning Forward Inspecting Seedling)',
       src: () => char42([
         layer(a => {
-          heroStance(a, { coat: '#78350f', lapel: '#451a03', shirt: '#16a34a', pants: '#451a03', boot: '#3f2305', glove: '#92400e', raiseLeft: true, hipRight: true });
+          heroStance(a, { pose: 'inspect', coat: '#78350f', lapel: '#451a03', shirt: '#16a34a', pants: '#451a03', boot: '#3f2305', glove: '#92400e' });
           a.r(12, 16, 16, 4, '#16a34a').d('#a3e635', [14, 17], [20, 17], [25, 18]);
           a.d('#451a03', [15, 24], [15, 28], [24, 23], [24, 29]);
         }),
@@ -426,14 +459,18 @@ window.BV_STUDIO = (() => {
           a.d('#a3e635', [15, 7], [16, 7], [17, 7], [22, 7], [23, 7], [24, 7]);
           a.d('#451a03', [18, 13], [19, 14], [20, 14], [21, 13]);
         }),
-        layer(a => { a.e(6, 7, 4, 4, '#bae6fd').e(6, 7, 2.5, 2.5, '#e0f2fe').d('#ffffff', [5, 6]).line(6, 11, 6, 14, '#d97706', 2); })
+        layer(a => {
+          // Tiny potted basil seedling in left hand + gleaming magnifying glass reached out right!
+          a.r(6, 28, 5, 4, '#c2410c').e(8, 25, 3, 2.5, '#22c55e').d('#86efac', [8, 24]);
+          a.e(34, 11, 4, 4, '#bae6fd').e(34, 11, 2.5, 2.5, '#e0f2fe').d('#ffffff', [33, 10]).line(33, 15, 33, 18, '#d97706', 2);
+        })
       ])
     }],
     bio_moss: [{
-      label: 'Revised · Dr. Moss (Lab-Coated Pond-Moss Slime with Petri Dish)',
+      label: 'Varied Pose · Dr. Moss (Two-Handed Petri Dish Presentation)',
       src: () => char42([
         layer(a => {
-          heroStance(a, { coat: '#f8fafc', lapel: '#cbd5e1', shirt: '#16a34a', pants: '#15803d', boot: '#14532d', glove: '#22c55e', raiseLeft: true, hipRight: true });
+          heroStance(a, { pose: 'cradle', coat: '#f8fafc', lapel: '#cbd5e1', shirt: '#16a34a', pants: '#15803d', boot: '#14532d', glove: '#22c55e' });
           a.r(15, 18, 10, 11, '#16a34a').d('#86efac', [17, 21], [22, 24], [19, 27]);
         }),
         layer(a => {
@@ -442,14 +479,16 @@ window.BV_STUDIO = (() => {
           a.dr(16, 8, 2, 3, INKC).e(23, 9, 3, 3, '#facc15').d('#67e8f9', [23, 9]).d('#ffffff', [16, 8]);
           a.d(INKC, [18, 13], [19, 14], [20, 14], [21, 13]);
         }),
-        layer(a => { a.e(6, 8, 4.5, 4.5, '#bae6fd').e(6, 8, 3, 3, '#a3e635').d('#16a34a', [5, 7], [7, 9]); })
+        layer(a => { // Proud two-handed glowing agar petri dish right in front!
+          a.e(19.5, 25, 6, 5, '#bae6fd').e(19.5, 25, 4.2, 3.5, '#a3e635').d('#16a34a', [18, 24], [21, 26], [20, 23]).spark(19, 19, '#fef08a');
+        })
       ])
     }],
     chem_chroma: [{
-      label: 'Revised · Chroma (Chromatography Coat & Ink Strip)',
+      label: 'Varied Pose · Chroma (Mid-Stride Trailing Rainbow Rf Strip)',
       src: () => char42([
         layer(a => {
-          heroStance(a, { coat: '#fffbeb', lapel: '#fde68a', shirt: '#38bdf8', pants: '#334155', boot: '#be185d', glove: '#fef3c7', raiseLeft: true, hipRight: true });
+          heroStance(a, { pose: 'stride', coat: '#fffbeb', lapel: '#fde68a', shirt: '#38bdf8', pants: '#334155', boot: '#be185d', glove: '#fef3c7' });
           a.dr(13, 22, 14, 3, '#38bdf8').dr(13, 26, 14, 3, '#facc15').dr(12, 30, 16, 3, '#ec4899');
         }),
         layer(a => {
@@ -458,7 +497,7 @@ window.BV_STUDIO = (() => {
           a.dr(16, 8, 2, 3, '#1e293b').dr(22, 8, 2, 3, '#1e293b').d('#ffffff', [16, 8], [22, 8]);
           a.d('#7c3aed', [18, 13], [19, 14], [20, 14], [21, 13]);
         }),
-        layer(a => { a.r(4, 2, 5, 11, '#ffffff').d('#ef4444', [6, 4]).d('#facc15', [6, 7]).d('#3b82f6', [6, 10]).spark(6, -1, '#ec4899'); })
+        layer(a => { a.r(31, 1, 5, 11, '#ffffff').d('#ef4444', [33, 3]).d('#facc15', [33, 6]).d('#3b82f6', [33, 9]).spark(33, -1, '#ec4899'); })
       ])
     }],
     chem_salty: [{
@@ -530,21 +569,24 @@ window.BV_STUDIO = (() => {
       ])
     }],
     rote_margin: [{
-      label: 'Revised · Proctor Margin (Ruled-Paper Golem in Cardigan & Clipboard)',
+      label: 'Varied Pose · Proctor Margin (Upright Paper-Stack Golem Hugging Clipboard)',
       src: () => char42([
         layer(a => {
-          heroStance(a, { coat: '#d6d3d1', lapel: '#a8a29e', shirt: '#f8fafc', pants: '#475569', boot: '#5c4033', glove: '#ffffff', raiseLeft: true, hipRight: true });
-          a.r(19, 19, 2, 10, '#64748b');
+          heroStance(a, { pose: 'proctor', coat: '#e5d3b3', lapel: '#cbb593', shirt: '#ffffff', pants: '#f1f5f9', boot: '#e2e8f0', glove: '#f8fafc' });
+          a.dr(15, 32, 4, 1, '#bae6fd').dr(15, 35, 4, 1, '#bae6fd').dr(21, 32, 4, 1, '#bae6fd').dr(21, 35, 4, 1, '#bae6fd'); // lined paper-stack legs!
+          a.r(19, 20, 2, 10, '#78716c');
         }),
         layer(a => {
-          a.r(12, 2, 16, 15, '#ffffff');
-          a.dr(13, 5, 14, 1, '#bae6fd').dr(13, 9, 14, 1, '#bae6fd').dr(13, 13, 14, 1, '#bae6fd');
-          a.dr(15, 3, 1, 13, '#fda4af');
-          a.dr(17, 7, 2, 2, '#334155').dr(23, 7, 2, 2, '#334155');
-          a.d('#78350f', [16, 7], [19, 7], [20, 8], [21, 8], [22, 7], [25, 7]);
-          a.d('#475569', [19, 12], [20, 12], [21, 12], [22, 12]);
+          a.r(12, 1, 16, 16, '#ffffff').dr(28, 2, 2, 14, '#e2e8f0'); // 3D paper-ream edge matching Wave 4 Proctor Margin!
+          a.dr(13, 4, 14, 1, '#bae6fd').dr(13, 8, 14, 1, '#bae6fd').dr(13, 12, 14, 1, '#bae6fd').dr(13, 15, 14, 1, '#bae6fd');
+          a.dr(15, 2, 1, 14, '#f43f5e'); // crisp vertical pink margin stripe!
+          a.dr(17, 7, 2, 2, '#1e293b').dr(23, 7, 2, 2, '#1e293b');
+          a.dr(19, 12, 4, 1, '#475569');
         }),
-        layer(a => { a.r(3, 3, 7, 10, '#92400e').dr(4, 5, 5, 7, '#fef3c7').d('#64748b', [5, 7], [6, 9]); })
+        layer(a => { // hugs wooden clipboard across left chest + holds sharpened pencil right!
+          a.r(8, 21, 8, 11, '#92400e').dr(10, 20, 4, 2, '#cbd5e1').dr(9, 23, 6, 8, '#fef3c7');
+          a.line(31, 22, 34, 15, '#facc15', 1).d('#dc2626', [34, 14]);
+        })
       ])
     }],
     /* 3 BRAND-NEW WILDCARD NON-HUMAN NPCS */
@@ -634,16 +676,18 @@ window.BV_STUDIO = (() => {
       ])
     }],
     lost_examiner: [{
-      label: 'Revised · The Lost Examiner (Winter Parka, Goggles & Upside-Down Syllabus)',
+      label: 'Varied Pose · The Lost Examiner (Holding Upside-Down Syllabus in Both Hands)',
       src: () => char42([
         layer(a => {
-          heroStance(a, { coat: '#d6d3d1', lapel: '#a8a29e', shirt: '#dc2626', pants: '#334155', boot: '#57534e', glove: '#78350f', raiseLeft: true, hipRight: true });
+          heroStance(a, { pose: 'squint', coat: '#d6d3d1', lapel: '#a8a29e', shirt: '#dc2626', pants: '#334155', boot: '#57534e', glove: '#78350f' });
           a.r(12, 16, 16, 3, '#dc2626');
         }),
         layer(a => {
           a.e(19.5, 9, 8, 7, '#e7e5e4').r(14, 6, 12, 5, '#bae6fd').d('#0284c7', [16, 8], [23, 8]);
         }),
-        layer(a => { a.r(3, 3, 7, 10, '#ffffff').d('#94a3b8', [5, 6], [7, 8], [5, 10]); })
+        layer(a => { // oversized upside-down open syllabus held in front with both hands!
+          a.r(10, 19, 20, 11, '#ffffff').dr(19, 19, 2, 11, '#cbd5e1').dr(12, 22, 5, 1, '#94a3b8').dr(12, 25, 5, 1, '#94a3b8').dr(23, 22, 5, 1, '#94a3b8').dr(23, 25, 5, 1, '#ef4444');
+        })
       ])
     }],
     skipper_mendel: [{
@@ -660,17 +704,20 @@ window.BV_STUDIO = (() => {
       ])
     }],
     distilla_chem: [{
-      label: 'Revised · Distilla the Barista-Alchemist (Apron & Fractional Espresso)',
+      label: 'Varied Pose · Distilla the Barista (Pouring Fractional Espresso)',
       src: () => char42([
         layer(a => {
-          heroStance(a, { coat: '#78350f', lapel: '#15803d', shirt: '#15803d', pants: '#1e293b', boot: '#3f2305', glove: '#d97706', raiseLeft: true, hipRight: true });
+          heroStance(a, { pose: 'pour', coat: '#78350f', lapel: '#15803d', shirt: '#15803d', pants: '#1e293b', boot: '#3f2305', glove: '#d97706' });
           a.r(14, 19, 12, 13, '#15803d').d('#facc15', [19, 22], [19, 26]);
         }),
         layer(a => {
           a.e(19.5, 9, 7, 7, '#f59e0b').r(14, 3, 12, 4, '#b45309');
           a.dr(16, 9, 2, 2, '#ffffff').dr(22, 9, 2, 2, '#ffffff').d(INKC, [17, 9], [23, 9]);
         }),
-        layer(a => { a.r(3, 3, 6, 10, '#bae6fd').r(4, 8, 4, 4, '#451a03').spark(6, 0, '#fde047'); })
+        layer(a => { // raised copper pouring pot right + steaming espresso flask low-left!
+          a.r(31, 6, 6, 7, '#d97706').r(29, 8, 2, 2, '#b45309').spark(34, 3, '#fef08a');
+          a.r(3, 21, 6, 9, '#bae6fd').r(4, 25, 4, 4, '#451a03').spark(6, 18, '#fde047');
+        })
       ])
     }]
   };

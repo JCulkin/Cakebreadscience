@@ -410,9 +410,9 @@ const BL_END = (() => {
     stoma: { name: 'The Sunken Stoma', sci: 'b', drop: 'stomatahat', mech: 'Inhales CO₂ and blasts high-pressure O₂ gusts — answer B2f photosynthesis & guard-cell questions!' },
     fluffington: { name: 'Sir Fluffington IV', sci: 'b', drop: 'activwellies', mech: 'Over-bred prize show-pigeon with immense dignity — outwit selective breeding (B5b)!' },
     timer90: { name: 'The 90-Minute Invigilator', sci: 'p', repGuild: 'rote', drop: 'termboots', mech: 'Glides silently down exam aisles docking marks — show full working!' },
-    mayor: { name: 'The Late Mayor', sci: 'p', drop: 'stopwatch', mech: 'Attacks speed up and slow down with wave frequency (v = fλ, P3b)!' },
+    mayor: { name: 'The Late Mayor', sci: 'p', drop: 'stopwatch', mech: 'Attacks speed up and slow down with wave frequency (v = fλ, P3b)!', empathyArt: '/img/breadventure/px-boss-late-mayor.jpg?v=20261215', empathyBadge: '✓ WAVE EQUATION RESOLVED: v = f × λ (HIGHER FREQUENCY = SHORTER WAVELENGTH)', empathyText: 'The frantic ticking slows into a calm, steady tock. Realising he was only 4 minutes early because First-Lab drones shaved 3 cm off the Clockfields pendulums, the Mayor tips his top hat and sits down for a well-earned cup of tea.' },
     compass: { name: 'The North-Pole Monolith', sci: 'p', drop: 'densitybrick', mech: 'Wildly spinning iron compass monolith — align its magnetic field lines (P6b)!' },
-    pentahydrate: { name: 'The Pentahydrate', sci: 'c', drop: 'uiponcho', mech: 'Electric blue CuSO₄·5H₂O in rain; weakens into white anhydrous powder on Bright Sun days!' },
+    pentahydrate: { name: 'The Pentahydrate', sci: 'c', drop: 'uiponcho', mech: 'Electric blue CuSO₄·5H₂O in rain; weakens into white anhydrous powder on Bright Sun days!', empathyArt: '/img/breadventure/px-boss-pentahydrate.jpg?v=20261215', empathyBadge: '✓ REVERSIBLE HYDRATION: WHITE ANHYDROUS CuSO₄ + WATER ⇌ BLUE CuSO₄·5H₂O', empathyText: 'With a gentle hiss of sea mist, the Pentahydrate\'s powdery white patches bloom into calm, radiant turquoise crystal. It settles peacefully cross-legged in the tidal shallows as sunlight breaks through the clouds.' },
     perpetual: { name: 'Perpetual-Motion Golem', sci: 'p', drop: 'thermalhat', mech: 'Claims 110% efficiency — shatter its shield by exposing wasted thermal energy (P4a)!' },
     halides: { name: 'The Halide Bullies (Cl & Br)', sci: 'c', drop: 'alkalistaff', mech: 'Group 7 displacement thugs — beat them with reactivity order (C2b)!' },
     reverb: { name: 'The Infinite Reverb', sci: 'p', drop: 'metrestick', mech: 'Stone amphitheatre mouth echoing your attacks back 1 turn later unless damped (P3d)!' }
@@ -2179,5 +2179,83 @@ const BL_END = (() => {
     }
   }
 
-  return { CHAINS, ALL_14_NOTES, NOTE_BIOMES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, CITY_GATES, CITY_BUILDINGS, FOUR_CORNERS, STREET_CITIZENS, load, save, isSecondLab, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard, openCityGate, openLandmark, openQuests, openVanceAmbush, openCakeConfrontation, openGogglesWalkout, openHarkChallenge, openNotePopup, openSecondLabPlaque, openCrumbmawFinale, openStreetChatter, openDoorwayAudit };
+  /* ==================== PLAYABLE NPC: PROCTOR MARGIN (30,6 ON THE SYLLABUS ROAD!) ==================== */
+  function openProctorMargin(panelEl, onUpdate) {
+    const startMarginCheck = () => {
+      if (!panelEl) return;
+      panelEl.hidden = false;
+      const seenIds = new Set();
+      let q = pickQs('p', 1)[0];
+      if (q.raw && q.raw.id) seenIds.add(q.raw.id);
+      let done = false, outMsg = '';
+      function draw() {
+        const mPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'rote_margin')[0] || {}).src) || '';
+        panelEl.innerHTML = `<div style="background:#faf8f3;color:#111;border-bottom:2.5px solid #f43f5e;padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px">
+            <b style="font-size:15.5px">📋 PROCTOR MARGIN · Daily 2.0 cm Margin Inspection!</b>
+            <button type="button" id="pmClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:9px;background:#fff;border:1.5px solid #cbd5e1;border-left:5px solid #f43f5e;padding:8px 10px">
+            ${mPort ? `<img src="${mPort}" alt="Proctor Margin" style="width:48px;height:60px;object-fit:contain;image-rendering:pixelated;flex:none">` : ''}
+            <div style="font-size:13px;color:#3f3f46"><b>Proctor Margin:</b> <i>“Terribly sorry to interrupt your stroll, candidate! Keep both shoes neatly 2.0 cm inside the pink chalk line, show full working, and answer one crisp question for +30c &amp; +15 Crammer's Rep!”</i></div>
+          </div>
+          ${done
+            ? `<div style="padding:9px;background:#dcfce7;border:2px solid #16a34a;color:#14532d;font-size:13.5px"><b>✓ MARGINS EXEMPLARY! (FULL WORKING CREDITED)</b> ${outMsg}</div>`
+            : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border:1px solid #d4d4d8">${q.fig}</div>` : ''}<div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
+               <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-pmq="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #111;background:#fff;color:#111;cursor:pointer">${o.text}</button>`).join('')}</div>
+               <div id="pmFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#dc2626"></div>`}
+        </div>`;
+        const cl = panelEl.querySelector('#pmClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
+        panelEl.querySelectorAll('[data-pmq]').forEach(btn => btn.onclick = () => {
+          const picked = q.opts[+btn.dataset.pmq];
+          recordSpecQ(q, !!(picked && picked.ok));
+          if (picked && picked.ok) {
+            done = true;
+            if (typeof BL_SYS !== 'undefined') {
+              const aw = BL_SYS.award({ coins: 30, sci: 'rote', rep: 15, onceKey: 'npc_proctor_margin' });
+              outMsg = aw.ok ? `+${aw.coins}c &amp; +${aw.rep} Crammer's Rep${aw.rankedUp || ''}! (The baffled pigeon applauds politely behind the pink line.)` : 'Already passed today\'s Margin Inspection — Proctor Margin tips his clipboard until tomorrow!';
+            }
+            draw();
+            if (onUpdate) onUpdate();
+          } else {
+            panelEl.querySelectorAll('[data-pmq]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+            const fb = panelEl.querySelector('#pmFb');
+            if (fb) {
+              fb.innerHTML = `Slightly over the pink line! ${q.x ? '<span style="color:#3f3f46">' + q.x + '</span> ' : ''}<button type="button" id="pmRetry" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">Try fresh question →</button>`;
+              const rt = panelEl.querySelector('#pmRetry');
+              if (rt) rt.onclick = () => {
+                q = pickQs('p', 1, seenIds)[0];
+                if (q.raw && q.raw.id) seenIds.add(q.raw.id);
+                draw();
+              };
+            }
+          }
+        });
+      }
+      draw();
+    };
+    const mPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'rote_margin')[0] || {}).src) || '';
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: 'The Syllabus Road · Square (30,6)',
+        title: 'Proctor Margin\'s 2 cm Checkpoint',
+        theme: 'clue',
+        panel: '/img/breadventure/px-npc-proctor-margin.jpg?v=20261215',
+        speaker: 'Proctor Margin · Crammer\'s Guild Deputy',
+        portrait: mPort,
+        badge: '📋 STRICTLY 2.0 CM INSIDE THE PINK LINE · DAILY +30c & +15 REP',
+        body: `<p>You find <b>Proctor Margin</b> earnestly kneeling on the cobblestones with a small wooden ruler, checking whether a deeply baffled pigeon's feet are properly behind a pink chalk margin line.</p>
+          <p><i>“Ah, candidate! Forgive the delay — this avian candidate's left talon is 0.4 cm into the margin. Would you care for a quick, utterly polite Margin Inspection?”</i></p>`,
+        choices: [
+          { label: '📏 “Wait — didn\'t First-Lab drones shave 3 cm off the Standard Metre?!”', reply: '<b>Proctor Margin</b> gasps softly and rustles his pages. <i>“Good heavens, keep your voice down! My pink vertical line is strictly 2.00 cm — if Lord Rote hears it might be 1.94 cm, we\'ll have to re-rule the entire continent!”</i>' },
+          { label: '🕊️ “Is the pigeon actually sitting an IGCSE exam?”', reply: '<b>Proctor Margin</b> checks his blank clipboard gravely. <i>“It arrived 4 minutes early from Clockfields without Form 42-B, so until proven otherwise, it must remain strictly inside the margin.”</i>' }
+        ],
+        btn: panelEl ? '📋 Begin Daily Margin Inspection (+30c) →' : 'Mind the pink line →',
+        onAction: panelEl ? startMarginCheck : undefined,
+        secondaryBtn: panelEl ? 'Leave him with the pigeon' : ''
+      });
+    } else startMarginCheck();
+  }
+
+  return { CHAINS, ALL_14_NOTES, NOTE_BIOMES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, CITY_GATES, CITY_BUILDINGS, FOUR_CORNERS, STREET_CITIZENS, load, save, isSecondLab, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard, openCityGate, openLandmark, openQuests, openVanceAmbush, openCakeConfrontation, openGogglesWalkout, openHarkChallenge, openNotePopup, openSecondLabPlaque, openCrumbmawFinale, openStreetChatter, openDoorwayAudit, openProctorMargin };
 })();

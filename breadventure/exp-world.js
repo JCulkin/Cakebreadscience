@@ -323,6 +323,7 @@ const BL_EXP = (() => {
     { ly: 'place', c: 16, r: 9, ic: '📚', dun: 'overdue', name: 'Dungeon v2: Overdue Annex', desc: 'Frozen Spilled Stacks branch in Sublimation Crags.' },
     { ly: 'place', c: 15, r: 10, ic: '📮', shop: 'bookdrop', name: 'Micro-Shop: The Overdue Book-Drop', desc: 'Swap stray Pencil Case charms & First-Lab footnotes beside the Overdue Annex.' },
     { ly: 'place', c: 29, r: 4, ic: '🏫', guildhall: 'gh_rote_new', name: 'The Syllabus · Beige Exam Hall', desc: 'Lord Rote & Proctor Margin\'s sterile examination hall.' },
+    { ly: 'place', c: 30, r: 6, ic: '📋', npcSprite: 'rote_margin', proctorMargin: true, name: 'Proctor Margin · 2 cm Margin Checkpoint', desc: 'Polite ruled-paper golem inspecting shoes, pigeons & working-out margins on the road to The Beige Exam Hall (+30c daily)!' },
     { ly: 'place', c: 34, r: 5, ic: '📝', dun: 'resit', name: 'Dungeon v2: Exam Hall Resit Shed', desc: 'Patrolled by Silent Invigilators, Margin Gremlins & Rogue Highlighted Paragraphs.' },
     { ly: 'place', c: 39, r: 17, ic: '⚙️', shop: 'tock', name: 'Pendulum Windmill & Tock\'s Steed Bench', desc: 'Tune your Steed for extra moves & terrain hops!' },
     { ly: 'place', c: 41, r: 24, ic: '🧪', guildhall: 'gh_chem_new', shop: 'kiln', name: 'Periodic League Hall & Kiln Forge', desc: 'Baron Von Beaker & Chroma\'s crystal-trimmed guildhall + Salt-Pan Kiln Forge micro-shop.' },
@@ -1536,6 +1537,10 @@ const BL_EXP = (() => {
       }
       if (p.vance && typeof BL_END !== 'undefined' && BL_END.openVanceAmbush) {
         BL_END.openVanceAmbush(hubPanel, draw);
+        return;
+      }
+      if (p.proctorMargin && typeof BL_END !== 'undefined' && BL_END.openProctorMargin) {
+        BL_END.openProctorMargin(hubPanel, draw);
         return;
       }
       if (p.cityGate && typeof BL_END !== 'undefined' && BL_END.openCityGate) {
