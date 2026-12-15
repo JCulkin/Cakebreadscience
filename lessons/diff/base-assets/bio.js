@@ -263,9 +263,9 @@ C['tf'] = el => {
 };
 
 /* ---------- which kingdom? ---------- */
-const QUIZ = [['yeast','Yeast','fungi'],['chlorella','Chlorella','protoctists'],['amoeba','Amoeba','protoctists'],['lactobacillus','Lactobacillus bulgaricus','bacteria'],
-  ['mushrooms','Mushrooms','fungi'],['moss','Moss','plants'],['corals','Coral','animals'],['jellyfish','Jellyfish','animals'],['mucor','Mucor (bread mould)','fungi'],
-  ['pneumococcus','Pneumococcus','bacteria'],['ferns','Fern','plants'],['snail','Snail','animals'],['turkey-tail','Turkey tail','fungi'],['tmv','Tobacco mosaic virus','viruses'],
+const QUIZ = [['yeast-v2','Yeast','fungi'],['chlorella-v2','Chlorella','protoctists'],['amoeba-v2','Amoeba','protoctists'],['lactobacillus','Lactobacillus bulgaricus','bacteria'],
+  ['mushrooms','Mushrooms','fungi'],['moss-lichen','Moss','plants'],['corals','Coral','animals'],['jellyfish-v2','Jellyfish','animals'],['mucor-v2','Mucor (bread mould)','fungi'],
+  ['pneumococcus','Pneumococcus','bacteria'],['ferns','Fern','plants'],['snail','Snail','animals'],['turkey-tail','Turkey tail','fungi'],['tmv-v2','Tobacco mosaic virus','viruses'],
   ['influenza','Influenza','viruses'],['oak','Oak tree','plants']];
 C['kingdom-quiz'] = el => {
   const base = el.dataset.img || 'img/'; el.classList.add('tool');
