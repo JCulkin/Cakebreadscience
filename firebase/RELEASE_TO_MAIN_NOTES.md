@@ -5,6 +5,13 @@
 ## Step 0 — Before Merging `staging` → `main`
 - Open **`/admin/#backup`** (on live `cakebreadscience.com`), click **Download full backup (.json)**, and save the JSON snapshot safely off-site before merging.
 
+## Next Push to `main` — Test Daily `ntfy` Homework Reminders (15 Dec 2026)
+- **Why:** `.github/workflows/hw-reminders.yml` (`tools/notify_due_homework.js`) is on `staging` and the two GitHub Secrets (`NTFY_TOPIC` + `FIREBASE_SERVICE_ACCOUNT`) + phone `ntfy` app are already set up, **but GitHub Actions only registers new workflows and `on: schedule` crons once they reach `main`**.
+- **Right after merging `staging` → `main`:**
+  1. Open **`https://github.com/JCulkin/Cakebreadscience/actions/workflows/hw-reminders.yml`** → click **Run workflow** (leave **`Send a test push...`** ticked) → confirm the Nothing 3a receives the push notification and tapping it opens `https://cakebreadscience.com/admin/`.
+  2. Remind the user to check the next morning (~**07:45 CET/CEST**) that automatic scheduled runs fire silently when nothing is due (or ping on a due day).
+  3. *(Once verified, remove this reminder block from `RELEASE_TO_MAIN_NOTES.md`.)*
+
 ## Step 1 — Right Now (While Testing on `staging`)
 - **Realtime Database:** Keep live `main` rules, with ONLY the `bland/exp/$uid` block added (so Chapters 3–11 cloud sync works on staging without affecting live `main`).
 - **Firestore:** No changes needed right now — current live rules already allow Chapters 3–11 coin saves under `/users/{uid}`.

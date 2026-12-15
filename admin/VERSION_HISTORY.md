@@ -5,7 +5,7 @@
 ## [Unreleased]
 
 #### Added
-- **Daily `ntfy` phone reminders for due homework (`.github/workflows/hw-reminders.yml`, `tools/notify_due_homework.js`):** free DST-safe GitHub Actions cron (~07:45 CET/CEST) that checks Set Work (`school/assign`) and Year 11 Past Papers (`school/pastPapers`), stays silent when nothing is due, and pushes a clickable `/admin/` notification via `ntfy.sh` on due days (plus a manual `workflow_dispatch` test button)
+- **Daily `ntfy` phone reminders for due homework (`.github/workflows/hw-reminders.yml`, `tools/notify_due_homework.js`):** free DST-safe GitHub Actions cron (~07:45 CET/CEST) that checks Set Work (`school/assign`) and Year 11 Past Papers (`school/pastPapers`), stays silent when nothing is due, and pushes a clickable `/admin/` notification via `ntfy.sh` on due days (plus a manual `workflow_dispatch` test button). **Post-release reminder:** immediately after merging to `main`, trigger **Run workflow** at `Actions → Homework due reminders` (`Send a test push` ticked) to verify end-to-end Firebase → `ntfy` delivery to your Nothing 3a
 
 #### Changed
 - **Local exam-builder rules (`.agents/rules/exams-local.md`):** codified exact Double Award timing (`round(marks × 120 / 110)` min) with `+25%` extra time printed directly below (`round(base × 1.25)` min, e.g. `44 / 55`), centred `END OF EXAM` at the end of every exam, and full Edexcel-depth mark schemes listing all marking points, alternatives, `Accept`/`Ignore`/`Reject`, and `ECF` guidance
