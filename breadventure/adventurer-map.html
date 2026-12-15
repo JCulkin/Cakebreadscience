@@ -179,7 +179,7 @@ table.st th{background:var(--soft)}
           <li><b>Health only comes back through revision and rest:</b> +2 per right mission answer, +1 per flashcard, +5 for a rest at the Cakelab or the Underworld's Miner's Rest (once a day). <b>Mana</b> for spells comes from flashcards, missions and a small overnight refill (+1 a night, plus +1 per 10 Magic). Knocked out = back to the Cakelab on a quarter of your Health; nothing lost.</li>
           <li><b>Water can't be crossed</b> except at the bridges. <b>Fog:</b> you only see 2 squares around anywhere you've been.</li>
           <li><b>New things open as you level up:</b> mana, spells and hats at level 2, two-handed items at 3, the Tuck Shop and weekly events at 4, dungeons at 5, Jam Shield and helping friends at 6, and the Abandoned Mine at 7. Levels 1–5 come straight from XP; past level 5 you also secure spec points (4 questions right on 2 different days per point). Locked places show a padlock and the level.</li>
-          <li><b>Dungeons</b> (marked with flickering torches &amp; a skull-and-swords badge) are played awake once a day per dungeon. Surface dungeons are floors of themed questions, while <b>The Abandoned Mine</b> (push-your-luck Dig Shaft), <b>The Bone Library</b> (walkable 5×5 fossil room), and <b>The Crystal Vault</b> (Delve-Floor with Escape Rope or Ladder Deeper) each play as their own interactive mini-dungeon — every right answer still counts towards securing spec points!</li>
+          <li><b>Dungeons</b> (marked with flickering torches &amp; a skull-and-swords badge) are played awake once a day per dungeon — every single one on Cakeland &amp; the Underworld is an interactive mini-dungeon! Walk tile-by-tile through 5×5 rooms (<b>Petri Dish Pit</b>, <b>Bone Library</b>), push your luck down vertical shafts (<b>Abandoned Mine</b>, <b>Black Hole Basement</b>), or balance Escape vs Deeper loot in Delve-Floors (<b>Fume Cupboard of Doom</b>, <b>The Old Reactor</b>, <b>Crystal Vault</b>). Every right answer counts towards securing spec points!</li>
           <li><b>Daily Roaming Visitors:</b> each day one of four eccentric visitors wanders Cakeland Island, taking one step every 90 minutes — <b>Flex Lactic</b> (arm-wrestle tug-of-war), <b>Dodgy Dave</b> (IGCSE myth-busting tonics), <b>V.E.N.D.-0</b> (3×3 Science CAPTCHA), or <b>Sergeant Safety</b> (surprise practical lab inspection). Step onto their square once a day for coins, brews, and occasional rare gear.</li>
           <li><b>Rewards:</b> coins from monsters, dungeons, chests and Flex Lactic; when a boss falls at midnight, <b>every player still standing on its square</b> receives its coins, brew and item next time they open the map.</li>
         </ul>
@@ -227,7 +227,7 @@ table.st th{background:var(--soft)}
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="questing-engine.js?v=20261214"></script>
+<script src="questing-engine.js?v=20261215"></script>
 <script src="adventurer-items.js?v=20261214"></script>
 <script src="adventurer-pixel.js?v=20261214"></script>
 <script src="bland.js?v=20261214"></script>
@@ -237,7 +237,7 @@ table.st th{background:var(--soft)}
 <script src="exp-dungeons.js?v=20261214d"></script>
 <script src="exp-endgame.js?v=20261215"></script>
 <script src="adventurer-shell.js?v=20261215"></script>
-<script src="live-extras.js?v=20261215c"></script>
+<script src="live-extras.js?v=20261215d"></script>
 <script>
 ADV.nav('map');
 const S = ADV.S, icon = ADV.icon, ui = ADV.ui;
@@ -848,14 +848,13 @@ async function delve(k) {
     return null;
   };
   const take = n => PLAN[Math.min(n, 2)].map(one).filter(Boolean).sort((a, b) => (a.lv || 1) - (b.lv || 1)).map(QE.inst);
-  if (typeof BL_LIVE !== 'undefined' && BL_LIVE.runInteractiveDungeon && (k === MINE || k === '9,23' || k === '11,17')) {
+  if (typeof BL_LIVE !== 'undefined' && BL_LIVE.runInteractiveDungeon) {
     const nextQ = fl => {
       const want = PLAN[Math.min(fl, 2)][Math.floor(Math.random() * 4)];
       const q = one(want);
       return q ? QE.inst(q) : null;
     };
-    BL_LIVE.runInteractiveDungeon(k, { S, P, k, MINE, BL, QE, ADV, ADV_ITEMS, DQ: typeof DQ !== 'undefined' ? DQ : undefined, lvLabel, shared, isActiveTab, coinsX, FLOOR_COINS, ui, persist, renderAll, LOG, nextQ });
-    return;
+    if (BL_LIVE.runInteractiveDungeon(k, { S, P, k, MINE, BL, QE, ADV, ADV_ITEMS, DQ: typeof DQ !== 'undefined' ? DQ : undefined, lvLabel, shared, isActiveTab, coinsX, FLOOR_COINS, ui, persist, renderAll, LOG, nextQ })) return;
   }
   const NF = P.rooms.length, first = P.keep ? Math.min((S.depth || {})[k] || 0, NF - 1) : 0;   // the mine remembers how deep you got
   const D = { k, P, floor: first, qs: take(first), i: 0, ok: 0, no: 0, coins: 0, got: [], right: 0 };
@@ -1036,13 +1035,16 @@ function renderPanel() {
     const done = (S.delve || {})[sel] === QE.TODAY, NF = P.rooms.length, dep = P.keep ? Math.min((S.depth || {})[sel] || 0, NF - 1) : 0;
     if (BL.dungeonSVG) h += BL.dungeonSVG(sel, dep, { preview: !P.keep, unlockedEnd: sel === MINE && S.under });
     if (P.keep) h += `<div class="loot">${ui('mine')} <b>You've dug down to floor ${dep + 1} of ${NF}.</b> ${S.under ? 'The lift at the bottom is open.' : 'You keep your place from day to day. Clear the bottom floor and you break through to whatever is making those noises.'}</div>`;
-    const dunRule = sel === MINE
-      ? `<b>${NF}-Depth Push-Your-Luck Dig Shaft:</b> Dig deeper for 1× → 3× coin multipliers &amp; the Underworld Breakthrough at Depth 5, or haul your rope up early to bank safely!`
-      : sel === '9,23'
-        ? `<b>${NF} Walkable 5×5 Pixel Rooms:</b> Move tile-by-tile, open fossil chests, calm the Fossil Guard with a Biology question, grab the Brass Key &amp; unlock the exit!`
-        : sel === '11,17'
-          ? `<b>${NF} Walkable Delve-Floors (1× → 3×):</b> Explore crystal rooms, calm the Lattice Guardian, grab the chest — take the 🏃 Escape Rope to bank safely or the 🪜 Ladder Deeper for bigger loot!`
-          : `<b>${NF} floors.</b> Each floor is a room of questions: get 3 right to clear it and take its loot. Two wrong and the floor throws you out.`;
+    const DUN_RULE = {
+      '12,4':  `<b>${NF}-Depth Push-Your-Luck Dig Shaft:</b> Dig deeper for 1× → 3× coin multipliers &amp; the Underworld Breakthrough at Depth 5, or haul your rope up early to bank safely!`,
+      '12,6':  `<b>${NF}-Orbit Push-Your-Luck Gravity Well:</b> Drop deeper for 1× → 3× multipliers &amp; Event Horizon loot, or fire your thrusters early to bank safely!`,
+      '2,5':   `<b>${NF} Walkable 5×5 Agar Rooms:</b> Navigate petri barriers, open nutrient chests, calm the Microbe Guard with a Biology question, grab the Incubator Key &amp; unlock the hatch!`,
+      '5,8':   `<b>${NF} Walkable Fume-Hood Delve-Floors (1× → 3×):</b> Explore reagent bays, calm the Volatile Guard, grab chests — take the 🏃 Sash Escape to bank safely or the 🪜 Ladder Deeper for bigger loot!`,
+      '16,7':  `<b>${NF} Walkable Reactor Delve-Floors (1× → 3×):</b> Navigate lead shielding, calm the Isotope Guard, grab chests — take the 🏃 Lead Airlock to bank safely or descend to the Reactor Core!`,
+      '9,23':  `<b>${NF} Walkable 5×5 Pixel Rooms:</b> Move tile-by-tile, open fossil chests, calm the Fossil Guard with a Biology question, grab the Brass Key &amp; unlock the exit!`,
+      '11,17': `<b>${NF} Walkable Delve-Floors (1× → 3×):</b> Explore crystal rooms, calm the Lattice Guardian, grab the chest — take the 🏃 Escape Rope to bank safely or the 🪜 Ladder Deeper for bigger loot!`
+    };
+    const dunRule = DUN_RULE[sel] || `<b>${NF} floors.</b> Each floor is a room of questions: get 3 right to clear it and take its loot. Two wrong and the floor throws you out.`;
     h += mine && shared ? (done ? `<div class="loot">${ui('torch')} You've explored it today. The rooms refill overnight: come back tomorrow.</div>` : `<div class="loot">${dunRule}</div><div class="act"><button class="btn green" id="dunGo">${dep ? `Carry on from depth ${dep + 1}` : `Enter ${P.name}`} →</button></div>`)
       : `<div class="loot">${dunRule} Walk to the door to go in.</div>`;
     if (sel === MINE && S.under) h += mine && shared ? `<div class="act"><button class="btn gold" id="rideBtn" data-to="${LIFT}">${ui('lift')} Take the lift down to the Underworld ↓</button></div>` : `<div class="cap" style="margin-top:6px">${ui('lift')} Stand here to take the lift down to the Underworld.</div>`;

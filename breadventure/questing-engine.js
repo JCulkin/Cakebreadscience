@@ -199,6 +199,7 @@ const QE = (() => {
     }
     return changed;
   }
+  const bumpGame = () => { GAME.updatedAt = Math.max(Date.now(), (GAME.updatedAt || 0) + 1); };
   function writeLocal() {
     const u = activeUid();
     const diskP = ls.get(progKey(u)), diskG = ls.get(gameKey(u));
@@ -562,11 +563,11 @@ const QE = (() => {
     if (hp) GAME.pool.hp = Math.min(200, (GAME.pool.hp || 0) + hp);
     if (mana) GAME.pool.mana = Math.min(200, (GAME.pool.mana || 0) + mana);
     if (xp > 0) { PROG.xp = Math.min(500000, (PROG.xp || 0) + Math.round(xp)); PROG.updatedAt = Date.now(); }
-    GAME.updatedAt = Date.now();
+    bumpGame();
     if (xp > 0) save();
   }
   /* the map takes what's waiting in the pool (it caps Health/mana itself) */
-  function takePool() { reconcileLocal(); const p = Object.assign({ hp: 0, mana: 0 }, GAME.pool); if (p.hp || p.mana) { GAME.pool = { hp: 0, mana: 0 }; GAME.updatedAt = Date.now(); save(); } return p; }
+  function takePool() { reconcileLocal(); const p = Object.assign({ hp: 0, mana: 0 }, GAME.pool); if (p.hp || p.mana) { GAME.pool = { hp: 0, mana: 0 }; bumpGame(); save(); } return p; }
   function cardDay() {
     refreshClock();
     GAME.cd = GAME.cd || {};
@@ -691,19 +692,19 @@ const QE = (() => {
     GAME.coins = (GAME.coins || 0) + coins;
     if (loot) { GAME.bag = [...new Set([...(GAME.bag || []), loot])]; GAME.lastLoot = loot; }
     if (countDay) GAME.days[TODAY] = (GAME.days[TODAY] || 0) + 1;
-    GAME.updatedAt = Date.now();
+    bumpGame();
     return save(true);
   }
   function missionsToday() { refreshClock(); return GAME.days[TODAY] || 0; }
-  function gameChanged() { GAME.updatedAt = Date.now(); save(); }
+  function gameChanged() { bumpGame(); save(); }
   /* stats screen counters (17 Nov, user: "squares stepped on, items, monsters fought etc."): GAME.tally = { key: count },
      GAME.seen = { 'm:<den>' | 'd:<dungeon>' | … : first date }. Kept as maxima / earliest dates when copies merge. */
   /* activity log (22 Nov, user: the admin wants to see "what just happened" to a student's character): GAME.log = [{t, i, m}]
      (time, an emoji, a short line), newest last, at most LOG_MAX. Written by the Questing pages through QE.log; read by the
      admin console (student drawer → Character). The midnight boss fights aren't in it: they're in bland/state/{uid}.report. */
-  function log(i, m) { GAME.log = (GAME.log || []).concat({ t: Date.now(), i, m: String(m).replace(/<[^>]+>/g, '').slice(0, 180) }).slice(-LOG_MAX); GAME.updatedAt = Date.now(); save(); }
-  function tally(k, n = 1) { GAME.tally = GAME.tally || {}; GAME.tally[k] = (GAME.tally[k] || 0) + n; GAME.updatedAt = Date.now(); save(); }
-  function mark(k) { GAME.seen = GAME.seen || {}; if (GAME.seen[k]) return; GAME.seen[k] = TODAY; GAME.updatedAt = Date.now(); save(); }
+  function log(i, m) { GAME.log = (GAME.log || []).concat({ t: Date.now(), i, m: String(m).replace(/<[^>]+>/g, '').slice(0, 180) }).slice(-LOG_MAX); bumpGame(); save(); }
+  function tally(k, n = 1) { GAME.tally = GAME.tally || {}; GAME.tally[k] = (GAME.tally[k] || 0) + n; bumpGame(); save(); }
+  function mark(k) { GAME.seen = GAME.seen || {}; if (GAME.seen[k]) return; GAME.seen[k] = TODAY; bumpGame(); save(); }
 
   /* ---------- the class board (Realtime Database, signed-in only) ---------- */
   function board() {
