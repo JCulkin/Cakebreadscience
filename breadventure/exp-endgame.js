@@ -771,6 +771,9 @@ const BL_END = (() => {
           <b>🕳️ CHAPTER 11 · The Buried First Lab (Beneath Lab City)</b>
           <button type="button" id="flClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
         </div>
+        <div style="margin-bottom:8px;border:2px solid #111;border-radius:3px;overflow:hidden;background:#0f172a">
+          <img src="/img/breadventure/px-firstlab-marv42.jpg?v=20261215" alt="M.A.R.V.-42 antique emerald CRT terminal beside dripping pipe and sourdough starter in the Buried First Lab" style="display:block;width:100%;max-height:190px;object-fit:cover;image-rendering:pixelated">
+        </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;font:800 11px Barlow;text-transform:uppercase">
           ${stages.map((lbl, i) => `<span style="padding:3px 7px;border:1.5px solid #111;background:${st === i ? '#facc15' : i < st ? '#dcfce7' : '#e5e7eb'}">${lbl}</span>`).join('')}
         </div>
@@ -895,18 +898,33 @@ const BL_END = (() => {
   function openRoamer(rm, panelEl, onUpdate) {
     if (!rm || !rm.npc || !panelEl) return;
     panelEl.hidden = false;
-    const sci = rm.npc.id === 'kevin' ? 'p' : 'c';
+    const id = rm.npc.id;
+    const sci = id === 'kevin' ? 'p' : id === 'pipette' ? 'c' : 'b';
+    const sciKey = sci === 'p' ? 'phys' : sci === 'c' ? 'chem' : 'bio';
+    const quote = id === 'kevin'
+      ? '“Still looking for a friendly Group 7 halogen to share an outer shell! Please don\'t introduce me to any more Noble Gases — total bores!”'
+      : id === 'pipette'
+        ? '“Rain turns me electric-blue CuSO₄·5H₂O; dry sun flakes me white anhydrous! Answer one Chemistry check and I\'ll tip you from my crystal satchel!”'
+        : '“I am NOT lost! This map is simply off-specification! Answer one real-science question and I\'ll award full method marks!”';
+    const spr = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.roamerSprite) ? window.BV_STUDIO.roamerSprite(id) : '';
     const seenIds = new Set();
     let q = pickQs(sci, 1)[0];
     if (q.raw && q.raw.id) seenIds.add(q.raw.id);
     let done = false, outMsg = '';
     function draw() {
       panelEl.innerHTML = `<div style="background:#0f172a;color:#fff;border-bottom:2px solid #38bdf8;padding:11px 14px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
-          <b style="color:#38bdf8;font-size:15.5px">👣 ROAMING ENCOUNTER: ${rm.npc.name}</b>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <b style="color:#38bdf8;font-size:15.5px">👣 ROAMING ENCOUNTER: ${esc(rm.npc.name)}</b>
           <button type="button" id="rmClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #38bdf8;background:#111;color:#fff;cursor:pointer">✕ Close</button>
         </div>
-        <div style="font-size:13px;color:#cbd5e1;margin-bottom:8px">${rm.npc.desc}</div>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:9px;background:#1e293b;border:1.5px solid #334155;padding:8px 10px">
+          ${spr ? `<img src="${spr}" alt="${esc(rm.npc.name)}" style="width:52px;height:62px;object-fit:contain;image-rendering:pixelated;flex:none">` : ''}
+          <div>
+            <div style="font-size:11.5px;font-weight:800;color:#7dd3fc;text-transform:uppercase">${esc(rm.npc.role || 'Continent Roamer')}</div>
+            <div style="font-size:13px;color:#f8fafc;margin-top:2px"><i>${quote}</i></div>
+            <div style="font-size:12px;color:#94a3b8;margin-top:2px">${esc(rm.npc.desc)}</div>
+          </div>
+        </div>
         ${done
           ? `<div style="padding:9px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>✓ ENCOUNTER COMPLETE!</b> ${outMsg}</div>`
           : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
@@ -921,9 +939,9 @@ const BL_END = (() => {
         if (picked && picked.ok) {
           done = true;
           if (typeof BL_SYS !== 'undefined') {
-            const sciKey = sci === 'p' ? 'phys' : 'chem';
-            const aw = BL_SYS.award({ coins: 35, sci: sciKey, rep: 20, onceKey: 'roam:' + rm.npc.id });
-            outMsg = aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Already helped this roamer today — find them again tomorrow!';
+            const aw = BL_SYS.award({ coins: 35, sci: sciKey, rep: 20, onceKey: 'roam:' + id });
+            if (aw.ok && BL_SYS.addMoves) BL_SYS.addMoves(1);
+            outMsg = aw.ok ? `+${aw.coins}c, +1 Free Move &amp; +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Already helped this roamer today — find them again tomorrow!';
           }
           draw();
           if (onUpdate) onUpdate();
@@ -1987,5 +2005,132 @@ const BL_END = (() => {
     draw();
   }
 
-  return { CHAINS, ALL_14_NOTES, NOTE_BIOMES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, CITY_GATES, CITY_BUILDINGS, FOUR_CORNERS, load, save, isSecondLab, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard, openCityGate, openLandmark, openQuests, openVanceAmbush, openCakeConfrontation, openGogglesWalkout, openHarkChallenge, openNotePopup, openSecondLabPlaque, openCrumbmawFinale };
+  /* ==================== LAB CITY STREET CHATTER & DAILY 3 CM DOORWAY AUDIT ==================== */
+  const STREET_CITIZENS = [
+    { name: 'Botanist Pippa', guild: 'Compost Guild', col: '#16a34a', line: '“Half the town hurried north for Lord Rote\'s Circular 42-Z audit — total Dead Wood, the lot of them! Mind the moss creeping out of the West Avenue planters.”' },
+    { name: 'Glassblower Cobalt', guild: 'Periodic League', col: '#2563eb', line: '“Don\'t bother chatting to the Crammer\'s clerks at the North Turnstile — complete Noble Gases, zero reaction even when you heat them!”' },
+    { name: 'Clockmaker Sprocket', guild: 'The Newtonians', col: '#d97706', line: '“Bumped my forehead on the bakery lintel AGAIN! Ever since First-Lab Drone #4 shaved 3 cm off the Standard Metre, every doorway in Lab City is 0.97 m tall — and everyone in Clockfields arrives 4 minutes early!”' },
+    { name: 'Off-Duty Clerk Finch', guild: 'Crammer\'s Guild', col: '#475569', line: '“Keep this off the syllabus, alright? Nobody can actually pass Circular 42-Z because our own regulation rulers are 3 cm shorter than our regulation clipboards!”' },
+    { name: 'Harbour Sailor Barnacle', guild: 'Great Lake Ferry', col: '#0284c7', line: '“Sailed past Cakeland Island at dawn — smelled cinnamon sponges from Cold Store Hills and volcanic sulphur from the Mine shaft! Strange days.”' },
+    { name: 'Bathhouse Attendant Steam', guild: 'Geothermal Works', col: '#0d9488', line: '“The Bunsen Bathhouse pipes have been rattling in B-flat ever since Magmaw\'s loop slipped! Drop by (25,19) for a free +1 Move steam soak!”' },
+    { name: 'Archivist Vellum', guild: 'Lab City Library', col: '#7c3aed', line: '“Our founders salvaged separate burnt chapters of the Unified Textbook after Year 0 — Biology, Chemistry, Physics — and spent centuries forgetting they belonged in one cover!”' },
+    { name: 'Newtonian Intern Wobble', guild: 'East Avenue', col: '#b45309', line: '“Tripped over my own trolley and Sir Isaac Pip told me I had \'zero net momentum\'! At least the Brass Foundry (29,19) lent me a hinge for my clipboard.”' }
+  ];
+
+  function nextCityHint(s) {
+    const cg = s.cityGates || {};
+    const ki = s.keyItems || [];
+    if (!cg.west) {
+      return !ki.includes('botany_permit')
+        ? { txt: 'West Gate Tip: Clear Dormant Seed Vault (15,19) or calm Misplaced Mitochondrion (15,15), then get Granny Mycelia\'s Permit at Compost Guildhall (17,17)!', c: 17, r: 17 }
+        : { txt: 'West Gate Tip: You already hold Granny Mycelia\'s Permit — bring it to West Gate (22,18)!', c: 22, r: 18 };
+    }
+    if (!cg.east) {
+      if (!(s.questsDone || []).includes('cake_partner')) return { txt: 'East Gate Tip: Confront Professor Cake by Lab City Fountain (28,17) first!', c: 28, r: 17 };
+      if (!ki.includes('folding_hinge')) return { txt: 'East Gate Tip: Pick up a Folding Brass Hinge at the Brass Foundry (29,19)!', c: 29, r: 19 };
+      if (!ki.includes('waiver_3cm')) return { txt: 'East Gate Tip: Grab a 3 cm Thermal Waiver from the Assay Office (32,14)!', c: 32, r: 14 };
+      return { txt: 'East Gate Tip: You have the full 97 cm Clipboard Rig — head to East Gate (34,17)!', c: 34, r: 17 };
+    }
+    if (!cg.south) {
+      if (!ki.includes('distilla_espresso')) return { txt: 'South Gate Tip: Fetch a pH 7.00 Neutralised Espresso from Distilla\'s Café (42,28)!', c: 42, r: 28 };
+      if (!ki.includes('indicator_vial')) return { txt: 'South Gate Tip: Collect a calibrated Indicator Vial at Periodic League Hall (41,24)!', c: 41, r: 24 };
+      return { txt: 'South Gate Tip: You hold the full pH 7 Kit — bring it to South Gate (33,20)!', c: 33, r: 20 };
+    }
+    if (!cg.north) {
+      if (!(s.questsDone || []).includes('vance_ally')) {
+        if (!ki.includes('blank_42b')) return { txt: 'North Gate Tip: Rescue Blank Form 42-B at Town Hall (26,14) — OR rescue Prefect Vance in Clockfields (35,15)!', c: 26, r: 14 };
+        if (!ki.includes('carbon_ink')) return { txt: 'North Gate Tip: Get Carbon-Black Ink from the Grand Apothecary (24,17)!', c: 24, r: 17 };
+        if (!ki.includes('mall_stamp')) return { txt: 'North Gate Tip: Get your Form 42-B notarised at Till & Bell\'s Mall (29,17)!', c: 29, r: 17 };
+      }
+      return { txt: 'North Gate Tip: Present your paperwork or Vance\'s Pass at North Gate (27,12)!', c: 27, r: 12 };
+    }
+    return { txt: 'All 4 Lab City Gates are open! Check 🧭 Quests for the Circular 42-Z Reopening & Four-Corner Field Survey!', c: 28, r: 17 };
+  }
+
+  function openDoorwayAudit(panelEl, onUpdate) {
+    if (!panelEl) return;
+    panelEl.hidden = false;
+    const seenIds = new Set();
+    let q = pickQs('p', 1)[0];
+    if (q.raw && q.raw.id) seenIds.add(q.raw.id);
+    let done = false, outMsg = '';
+    function draw() {
+      panelEl.innerHTML = `<div style="background:#fefce8;color:#111;border-bottom:2.5px solid #111;padding:12px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <b style="font-size:15.5px">📏 DAILY LAB CITY EVENT · The 3 cm Doorway Inspection!</b>
+          <button type="button" id="daClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:9px">
+          <img src="/img/breadventure/px-labcity-gate-east.jpg?v=20261215" alt="3 cm Doorway Audit" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
+          <div style="flex:1;min-width:210px">
+            <div style="display:inline-block;padding:2px 8px;background:#fef08a;border:1.5px solid #111;font:800 11.5px Barlow;margin-bottom:6px">📐 DAILY CHALLENGE · +25c · +10 PHYS REP · +1 FREE MOVE</div>
+            <div style="font-size:13.5px;color:#3f3f46"><b>Junior Measurer Pip-Minor:</b> <i>“Circular 42-Z says I must certify this 0.97 m doorway before lunch! Help me check one Physics principle so I don't jam another clipboard!”</i></div>
+          </div>
+        </div>
+        ${done
+          ? `<div style="padding:9px;background:#dcfce7;border:2px solid #16a34a;color:#14532d;font-size:13.5px"><b>✓ DOORWAY CERTIFIED (97 CM ± 0.1 CM)!</b> ${outMsg}</div>`
+          : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border:1px solid #d4d4d8">${q.fig}</div>` : ''}<div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
+             <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-daq="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #111;background:#fff;color:#111;cursor:pointer">${o.text}</button>`).join('')}</div>
+             <div id="daFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#dc2626"></div>`}
+      </div>`;
+      const cl = panelEl.querySelector('#daClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
+      panelEl.querySelectorAll('[data-daq]').forEach(btn => btn.onclick = () => {
+        const picked = q.opts[+btn.dataset.daq];
+        recordSpecQ(q, !!(picked && picked.ok));
+        if (picked && picked.ok) {
+          done = true;
+          if (typeof BL_SYS !== 'undefined') {
+            const aw = BL_SYS.award({ coins: 25, sci: 'phys', rep: 10, onceKey: 'lab_doorway_audit' });
+            if (aw.ok && BL_SYS.addMoves) BL_SYS.addMoves(1);
+            outMsg = aw.ok ? `+${aw.coins}c, +1 Free Move &amp; +${aw.rep} PHYS Rep${aw.rankedUp || ''}!` : 'Already completed today\'s Doorway Audit — check back tomorrow!';
+          }
+          draw();
+          if (onUpdate) onUpdate();
+        } else {
+          panelEl.querySelectorAll('[data-daq]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+          const fb = panelEl.querySelector('#daFb');
+          if (fb) {
+            fb.innerHTML = `Not quite! ${q.x ? '<span style="color:#3f3f46">' + q.x + '</span> ' : ''}<button type="button" id="daRetry" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">Try fresh question →</button>`;
+            const rt = panelEl.querySelector('#daRetry');
+            if (rt) rt.onclick = () => {
+              q = pickQs('p', 1, seenIds)[0];
+              if (q.raw && q.raw.id) seenIds.add(q.raw.id);
+              draw();
+            };
+          }
+        }
+      });
+    }
+    draw();
+  }
+
+  function openStreetChatter(panelEl, onUpdate, focusHex) {
+    const s = load();
+    const c = STREET_CITIZENS[Math.floor(Math.random() * STREET_CITIZENS.length)];
+    const hint = nextCityHint(s);
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: `Lab City Streets · ${c.guild}`,
+        title: `Chatting with ${c.name}`,
+        theme: 'day',
+        panel: '/img/breadventure/px-labcity-square.jpg?v=20261215',
+        badge: `💬 STREET RUMOUR · ${c.guild.toUpperCase()}`,
+        body: `<p style="font-size:14.5px"><b>${esc(c.name)}:</b> ${c.line}</p>
+          <div style="padding:8px 10px;background:#fef9c3;border:1.5px solid #ca8a04;color:#713f12;font-size:13px;margin-top:8px"><b>🧭 Local Tip:</b> ${esc(hint.txt)}</div>`,
+        choices: [
+          ...(focusHex ? [{ label: `📍 Mark (${hint.c},${hint.r}) on my map!`, reply: `<b>${esc(c.name)}</b> taps your compass with a brass nib. <i>“Marked! Follow the golden beacon straight there!”</i>` }] : []),
+          { label: '📏 “Heard anything about today\'s 3 cm Doorway Audit?”', reply: `<b>${esc(c.name)}</b> chuckles. <i>“Junior Measurer Pip-Minor is down by Lab City Square right now — pass their quick Physics check for +25c and a free move!”</i>` }
+        ],
+        btn: panelEl ? '📏 Try Daily 3 cm Doorway Audit (+25c) →' : 'Thanks for the tip! →',
+        onAction: () => {
+          if (focusHex && !panelEl) focusHex(hint.c, hint.r);
+          else if (panelEl) openDoorwayAudit(panelEl, onUpdate);
+        },
+        secondaryBtn: focusHex && panelEl ? `📍 Show (${hint.c},${hint.r}) on Map` : 'Back to streets',
+        onSecondary: focusHex && panelEl ? () => focusHex(hint.c, hint.r) : undefined
+      });
+    }
+  }
+
+  return { CHAINS, ALL_14_NOTES, NOTE_BIOMES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, CITY_GATES, CITY_BUILDINGS, FOUR_CORNERS, STREET_CITIZENS, load, save, isSecondLab, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard, openCityGate, openLandmark, openQuests, openVanceAmbush, openCakeConfrontation, openGogglesWalkout, openHarkChallenge, openNotePopup, openSecondLabPlaque, openCrumbmawFinale, openStreetChatter, openDoorwayAudit };
 })();

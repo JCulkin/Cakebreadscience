@@ -1164,7 +1164,7 @@ window.BV_STUDIO = (() => {
     return a[0] ? a[0].src : '';
   }
   function roamerSprite(id) {
-    const k = id === 'kevin' ? 'kevin_electron' : 'lost_examiner';
+    const k = id === 'kevin' ? 'kevin_electron' : id === 'pipette' ? 'chem_salty' : 'lost_examiner';
     const a = resolve('npc', k);
     return a[0] ? a[0].src : '';
   }

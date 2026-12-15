@@ -68,7 +68,8 @@ const BL_EXP = (() => {
   /* Deterministic Roaming NPCs — patrol real hex routes every day! */
   const ROAMERS = [
     { id: 'kevin', name: 'Kevin the Last Electron', role: 'Roaming · Static Hills ↔ Lab City', route: [[36,10],[34,11],[31,14],[33,12],[38,10],[40,11]], desc: 'Zips daily between Static Hills & Lab City looking for a welcoming outer shell (insists he is NOT one of those unruly Rogue Electrons back on Cakeland Island!).' },
-    { id: 'examiner', name: 'The Lost Examiner', role: 'Roaming · Sublimation Crags', route: [[17,9],[18,9],[25,9],[27,9],[26,10],[25,10]], desc: 'Took a wrong turn at Obsidian Pass 3 years ago and refuses to ask for directions because "maps weren\'t on the specification."' }
+    { id: 'examiner', name: 'The Lost Examiner', role: 'Roaming · Sublimation Crags', route: [[17,9],[18,9],[25,9],[27,9],[26,10],[25,10]], desc: 'Took a wrong turn at Obsidian Pass 3 years ago and refuses to ask for directions because "maps weren\'t on the specification."' },
+    { id: 'pipette', name: 'Salty Pete (Shallows Scout)', role: 'Roaming · Shallows ↔ Alkali Flats', route: [[42,25],[43,27],[44,29],[45,27],[41,25],[40,26]], desc: 'Periodic League crystal-born scout whose beard turns blue in rain (hydrated CuSO₄) and flaky white in dry sun — trades daily Chemistry checks for +35c & +1 Free Move!' }
   ];
   function roamingPos(id, dateStr) {
     const r = ROAMERS.find(x => x.id === id);
@@ -310,7 +311,7 @@ const BL_EXP = (() => {
     { ly: 'event', c: 35, r: 15, ic: '✒️', vance: true, name: 'Prefect Vance (Clockfields Ambush)', desc: 'Crammer\'s operative Prefect Vance is ambushed by a hybrid off-syllabus Misconception — and their Red-Ink Stylus has jammed!' },
     { ly: 'gate', c: 22, r: 18, ic: '🌿', cityGate: 'west', name: 'Lab City West Gate (Invasive-Weed Quarantine)', desc: 'Compost Guild quarantine checkpoint — bring Granny Mycelia\'s Pressed Specimen Permit from Compost Guildhall (17,17) after proving yourself at the Dormant Seed Vault or Misplaced Mitochondrion!' },
     { ly: 'gate', c: 27, r: 12, ic: '📋', cityGate: 'north', name: 'Lab City North Gate (Form 42-B)', desc: 'Over-Polite Clerk demanding notarised Form 42-B in Carbon-Black Ink (from Town Hall, Apothecary & Till & Bell\'s Mall) OR Prefect Vance\'s Stamped Pass from Clockfields!' },
-    { ly: 'gate', c: 34, r: 17, ic: '📏', cityGate: 'east', name: 'Lab City East Gate (3 cm Clipboard Jam)', desc: 'Cut into Lab City\'s eastern stone wall — 3 cm too narrow for the guard\'s clipboard! Confront Professor Cake (28,17), forge a 97 cm Folding Brass Hinge (31,19) & get the Assay Office 3 cm Tolerance Waiver (30,14).' },
+    { ly: 'gate', c: 34, r: 17, ic: '📏', cityGate: 'east', name: 'Lab City East Gate (3 cm Clipboard Jam)', desc: 'Cut into Lab City\'s eastern stone wall — 3 cm too narrow for the guard\'s clipboard! Confront Professor Cake (28,17), forge a 97 cm Folding Brass Hinge (29,19) & get the Assay Office 3 cm Tolerance Waiver (32,14).' },
     { ly: 'gate', c: 33, r: 20, ic: '🧪', cityGate: 'south', name: 'Lab City South Gate (pH 6 vs pH 7 Quarantine)', desc: 'Periodic League inspectors arguing over a damp cobblestone! Bring Distilla\'s Neutralised Espresso (42,28) + Standard Indicator Vial from Periodic League Hall (41,24) to settle it.' },
     { ly: 'place', c: 28, r: 19, ic: '🕳️', firstlab: true, name: 'Buried First Lab Hatch (Chapter 11)', desc: 'Beneath Lab City Fountain — M.A.R.V.-42, Half-Finished Lab Reports, Unattended Bunsens & the Pre-Spec Trio truth!' },
     { ly: 'place', c: 32, r: 18, ic: '🕊️', hubTab: 'pigeon', name: 'Barnaby\'s Perch & Lost-and-Found', desc: 'Pigeon Post fast-travel hub + daily lucky-dip Lost & Found micro-shop.' },
@@ -324,7 +325,7 @@ const BL_EXP = (() => {
     { ly: 'place', c: 29, r: 4, ic: '🏫', guildhall: 'gh_rote_new', name: 'The Syllabus · Beige Exam Hall', desc: 'Lord Rote & Proctor Margin\'s sterile examination hall.' },
     { ly: 'place', c: 34, r: 5, ic: '📝', dun: 'resit', name: 'Dungeon v2: Exam Hall Resit Shed', desc: 'Patrolled by Silent Invigilators, Margin Gremlins & Rogue Highlighted Paragraphs.' },
     { ly: 'place', c: 39, r: 17, ic: '⚙️', shop: 'tock', name: 'Pendulum Windmill & Tock\'s Steed Bench', desc: 'Tune your Steed for extra moves & terrain hops!' },
-    { ly: 'place', c: 41, r: 24, ic: '🧪', shop: 'kiln', name: 'Periodic League Hall & Kiln Forge', desc: 'V3b Brick Labhouse & Twin Cylinders + Salt-Pan Kiln Forge micro-shop.' },
+    { ly: 'place', c: 41, r: 24, ic: '🧪', guildhall: 'gh_chem_new', shop: 'kiln', name: 'Periodic League Hall & Kiln Forge', desc: 'Baron Von Beaker & Chroma\'s crystal-trimmed guildhall + Salt-Pan Kiln Forge micro-shop.' },
     { ly: 'place', c: 42, r: 28, ic: '☕', shop: 'distilla', name: 'Distilla\'s Fractional Espresso Café', desc: 'Boiling-point coffee brews bridging Shallows & Oil-Fields (C4b).' },
     { ly: 'place', c: 53, r: 24, ic: '🌈', guildhall: 'gh_phys_rainbow', name: 'The Newtonians\' Rainbow Hall', desc: 'Sir Isaac Pip & Prism-Maker Mira\'s rainbow-arched pendulum spire.' },
     { ly: 'place', c: 52, r: 31, ic: '🐸', npcSprite: 'hark_toad', name: 'Whispering Amphitheatre (Hark)', desc: 'Hark the Unheard\'s acoustic bowl in Echo Canyons.' },
@@ -1115,7 +1116,7 @@ const BL_EXP = (() => {
         if (fogOn && !isVis(w.c, w.r)) return;
         const [wx, wy] = hPos(w.c, w.r);
         const cls = w.axis === 'x' ? 'exp-walkx' : 'exp-walky';
-        cityLife += `<g pointer-events="none" transform="translate(${f1(wx)},${f1(wy + 3)})">
+        cityLife += `<g style="cursor:pointer" data-chatter="1" transform="translate(${f1(wx)},${f1(wy + 3)})"><title>Chat with passing Lab City citizen!</title>
           <g class="${cls}" style="animation-delay:${w.del}s;animation-duration:${w.dur}s">
             <ellipse cx="0" cy="4.5" rx="4.2" ry="1.8" fill="#0005"/>
             <rect x="-3" y="-3" width="6" height="6.5" rx="1" fill="${w.coat}" stroke="#18181b" stroke-width="1"/>
@@ -1190,7 +1191,8 @@ const BL_EXP = (() => {
     });
 
     if (layers.roam) {
-      [kevin, exam].filter(Boolean).forEach((rm, idx) => {
+      const roamList = (o.roamers && o.roamers.length) ? o.roamers : [kevin, exam, roamingPos('pipette', o.date)].filter(Boolean);
+      roamList.forEach((rm, idx) => {
         if (o.showRoamRoutes && rm.npc && rm.npc.route) {
           const rpts = rm.npc.route.map(([c, r]) => hPos(c, r).map(v => v.toFixed(1)).join(',')).join(' ');
           roads += `<polyline pointer-events="none" points="${rpts}" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="4 5" opacity=".75"/>`;
@@ -1249,6 +1251,8 @@ const BL_EXP = (() => {
     const board = weeklyBounties(opts.date);
     const kevin = roamingPos('kevin', opts.date);
     const exam = roamingPos('examiner', opts.date);
+    const pipette = roamingPos('pipette', opts.date);
+    const roamersList = [kevin, exam, pipette].filter(Boolean);
     const layers = { place: true, boss: true, gate: true, event: true, roam: true, uw: false };
     const isDev = (typeof location !== 'undefined' && /^staging--|^deploy-preview-|^localhost$|^127\.0\.0\.1$/.test(location.hostname));
     let zoom = isDev ? 'fit' : '1.4', fogOn = !isDev;
@@ -1264,6 +1268,7 @@ const BL_EXP = (() => {
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
             <button type="button" class="btn" id="expFlaskBtn" hidden style="padding:4px 8px;font-size:12px;background:#bae6fd;color:#0c4a6e">🧪 Drink Flask (+2 Moves)</button>
+            <button type="button" class="btn" id="expChatterBtn" style="padding:4px 8px;font-size:12px;background:#fce7f3;color:#831843">💬 Street Gossip</button>
             <button type="button" class="btn" id="expQuestsBtn" style="padding:4px 8px;font-size:12px;background:#fef08a;color:#713f12">🧭 Quests</button>
             <button type="button" class="btn" id="expHubBtn" style="padding:4px 8px;font-size:12px;background:#dcfce7;color:#14532d">🏛 Hub</button>
             <button type="button" class="btn" id="expChainsBtn" style="padding:4px 8px;font-size:12px;background:#ede9fe;color:#4c1d95">⛓️ Chains</button>
@@ -1477,7 +1482,7 @@ const BL_EXP = (() => {
           info.innerHTML = `<b>🌿 Equilibrium Valley Spring:</b> ${msg}`;
         }
         const eqSpr = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve) ? window.BV_STUDIO.resolve('world', 'lm_eq_spring')[0] : null;
-        expPopup({ kicker: 'The Equilibrium Valley', title: 'Equilibrium Waterfall Spring', theme: 'empathy', pics: eqSpr ? [{ src: eqSpr.src, w: 120, alt: 'Equilibrium Waterfall Spring' }] : [], badge, body: `<p>${msg}</p>`, btn: 'Back to Equilibrium Valley →' });
+        expPopup({ kicker: 'The Equilibrium Valley · Glacial Oasis (21,12)', title: 'Equilibrium Waterfall Spring', theme: 'empathy', panel: '/img/breadventure/px-equilibrium-waterfall.jpg?v=20261215', pics: eqSpr ? [{ src: eqSpr.src, w: 68, alt: 'Equilibrium Waterfall Spring' }] : [], badge, body: `<p>${msg}</p>`, btn: 'Back to Equilibrium Valley →' });
         return;
       }
       if (!hubPanel) return;
@@ -1496,7 +1501,42 @@ const BL_EXP = (() => {
       } else if (p.firstlab && typeof BL_END !== 'undefined') BL_END.openFirstLab(hubPanel, draw);
       else if (p.boss && typeof BL_END !== 'undefined') BL_END.openBoss(p.boss, hubPanel, draw);
       else if (p.den && typeof BL_END !== 'undefined') BL_END.openDen(p.den, hubPanel, draw);
-      else if (typeof BL_DUN !== 'undefined' && (p.dun || p.shop || p.odd)) {
+      else if (p.guildhall === 'gh_chem_new') {
+        const stNow = (typeof BL_SYS !== 'undefined') ? BL_SYS.load() : { guilds: { chem: 1 }, keyItems: [] };
+        const rank = (stNow.guilds && stNow.guilds.chem) || 1;
+        let vialLine = '';
+        if (typeof BL_SYS !== 'undefined' && BL_SYS.grantKeyItem && !BL_SYS.hasKeyItem('indicator_vial', stNow)) {
+          const gRes = BL_SYS.grantKeyItem('indicator_vial');
+          if (gRes.ok) {
+            vialLine = `<p style="padding:7px 9px;background:#dbeafe;border:2px solid #2563eb;color:#1e3a8a"><b>🧪 KEY ITEM EARNED: Standard Universal Indicator Vial!</b> Pair it with Distilla's pH 7.00 Neutralised Espresso (42,28) to open <b>Lab City South Gate (33,20)</b> permanently!</p>`;
+            draw();
+          }
+        } else if (typeof BL_SYS !== 'undefined' && BL_SYS.hasKeyItem && BL_SYS.hasKeyItem('indicator_vial', stNow)) {
+          vialLine = `<p style="padding:6px 9px;background:#eff6ff;border:1.5px solid #2563eb;color:#1e3a8a"><b>✓ Indicator Vial Issued:</b> Bring it with Distilla's Espresso to settle the pH 6 vs pH 7 argument at <b>Lab City South Gate (33,20)</b>!</p>`;
+        }
+        const bPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'baron_beaker')[0] || {}).src) || '';
+        const cPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'chem_chroma')[0] || {}).src) || '';
+        expPopup({
+          kicker: `Copper Sulphate Shallows · Periodic League HQ (Rank ${rank})`,
+          title: 'The Periodic League Hall & Kiln Forge',
+          theme: 'clue',
+          panel: '/img/breadventure/px-guildhall-periodic.jpg?v=20261215',
+          speaker: 'Baron Von Beaker & Chroma',
+          portrait: bPort,
+          pics: cPort ? [{ src: cPort, w: 64, alt: 'Chroma' }] : [],
+          badge: `⚗️ PERIODIC LEAGUE · RANK ${rank} · CHEMISTRY SPECIALISTS`,
+          body: `${vialLine}<p>Turquoise copper(II) sulphate crystals chime softly above bubbling glass condensers. <b>Baron Von Beaker</b> tips a gleaming cobalt test tube while <b>Chroma</b> separates into bright cyan, yellow and magenta bands.</p>
+            <p><i>“Splendid! Someone reactive — not one of those dull <b>Noble Gases</b> up in Crammer's offices! Watch the puddles: anhydrous CuSO₄ turns blazing blue the instant rain hits it!”</i></p>`,
+          choices: [
+            { label: '🧪 “Why are Litmus & Phenol arguing over pH 6 vs pH 7 at the South Gate?”', reply: '<b>Baron Von Beaker:</b> <i>“Damp rainwater dissolves tiny traces of CO₂ — slightly acidic! Take our calibrated Indicator Vial and Distilla\'s pH 7.00 Espresso so both inspectors can test side by side!”</i>' },
+            { label: '🔥 “What happened to Crumbmaw\'s calorimetry balance in Year 0?”', reply: '<b>Chroma:</b> <i>“Crumbmaw digests chemical energy from cakes to balance Magmaw\'s geothermal heat — Rote\'s Lockdown broke the energy cycle across the whole continent!”</i>' }
+          ],
+          btn: '🔥 Open Salt-Pan Kiln Forge Shop →',
+          onAction: () => { if (typeof BL_DUN !== 'undefined' && BL_DUN.openShop) BL_DUN.openShop('kiln', hubPanel, draw); },
+          secondaryBtn: '🏛 Open Periodic League Hub',
+          onSecondary: () => { hubPanel.hidden = false; BL_SYS.renderHub(hubPanel, 'guilds', draw, jumpZone); }
+        });
+      } else if (typeof BL_DUN !== 'undefined' && (p.dun || p.shop || p.odd)) {
         if (p.dun) BL_DUN.openDungeon(p.dun, hubPanel, () => draw());
         else if (p.shop) {
           if (typeof BL_SYS !== 'undefined' && BL_SYS.grantKeyItem) {
@@ -1553,9 +1593,10 @@ const BL_EXP = (() => {
           kicker: `Compost Guild HQ · Rank ${rank}`,
           title: 'The Compost Guildhall',
           theme: 'empathy',
+          panel: '/img/breadventure/px-guildhall-compost.jpg?v=20261215',
           speaker: 'Granny Mycelia & Bramble',
           portrait: gPort,
-          pics: bPort ? [{ src: bPort, w: 72, alt: 'Bramble' }] : [],
+          pics: bPort ? [{ src: bPort, w: 64, alt: 'Bramble' }] : [],
           badge: `🍄 COMPOST GUILD · RANK ${rank} · BIOLOGY SPECIALISTS`,
           body: `${permitLine}<p>Warm mycelial lanterns hang under a giant toadstool dome. <b>Granny Mycelia</b> brews nettle tea while <b>Bramble</b> trims an over-enthusiastic climbing fern.</p>
             <p><i>“Welcome, seedling! The roots beneath our floor have been shivering all year — Sporomaw is wide awake down under the Seed Vault, and those Crammer's bureaucrats are still acting like <b>Dead Wood</b>!”</i></p>`,
@@ -1665,7 +1706,11 @@ const BL_EXP = (() => {
       const flkBtn = containerEl.querySelector('#expFlaskBtn');
       if (flkBtn) flkBtn.hidden = !(st && st.eqFlask > 0);
       svg.innerHTML = renderContinentSVG({
-        wxId: wx.id, fogOn, isVis, layers, state: st, cur, isWalkable: isWalkableBiome, kevin, exam, focusCoord
+        wxId: wx.id, fogOn, isVis, layers, state: st, cur, isWalkable: isWalkableBiome, kevin, exam, roamers: roamersList, focusCoord
+      });
+      svg.querySelectorAll('[data-chatter]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
+        if (typeof BL_END !== 'undefined' && BL_END.openStreetChatter) BL_END.openStreetChatter(hubPanel, draw, focusHex);
       });
 
       svg.querySelectorAll('[data-hex]').forEach(el => el.onclick = () => {
@@ -1747,7 +1792,7 @@ const BL_EXP = (() => {
       });
       svg.querySelectorAll('[data-roam]').forEach(el => el.onclick = () => {
         if (didDrag) return;
-        const rm = [kevin, exam][+el.dataset.roam]; if (!rm) return;
+        const rm = roamersList[+el.dataset.roam]; if (!rm) return;
         if ((isDev && !fogOn) || hexDist(cur, [rm.c, rm.r]) <= 1) {
           if (typeof BL_END !== 'undefined' && BL_END.openRoamer && hubPanel) BL_END.openRoamer(rm, hubPanel, draw);
           else info.innerHTML = `<b>👣 ROAMING TODAY (${rm.c},${rm.r}): ${rm.npc.name}</b> — ${rm.npc.desc}`;
@@ -1876,6 +1921,10 @@ const BL_EXP = (() => {
       draw();
       info.innerHTML = `<b>🛠 Staging Test Boost:</b> +5 moves &amp; +100 coins added!`;
     };
+    const chatterBtn = containerEl.querySelector('#expChatterBtn');
+    if (chatterBtn && typeof BL_END !== 'undefined' && BL_END.openStreetChatter) {
+      chatterBtn.onclick = () => BL_END.openStreetChatter(hubPanel, draw, focusHex);
+    }
     const questsBtn = containerEl.querySelector('#expQuestsBtn');
     if (questsBtn && hubPanel && typeof BL_END !== 'undefined' && BL_END.openQuests) {
       questsBtn.onclick = () => BL_END.openQuests(hubPanel, draw, focusHex);

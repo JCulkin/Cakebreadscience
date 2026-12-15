@@ -355,6 +355,7 @@ body{padding-bottom:72px}
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <a class="btn alt sm" href="#part1-decisions">↑ Top (Decisions)</a>
     <a class="btn alt sm" href="#part2-settled">↓ Settled</a>
+    <button type="button" class="btn alt sm" id="rvApproveAllBtn" style="background:#dcfce7;color:#14532d">✓ Keep Rest</button>
     <button type="button" class="btn alt sm" id="rvResetBtn">Reset All</button>
     <button type="button" class="btn gold sm" id="rvCopyBtn">📋 Copy Review Feedback</button>
   </div>
@@ -376,11 +377,11 @@ body{padding-bottom:72px}
 <script src="/breadventure/adventurer-items.js?v=20261214b"></script>
 <script src="/breadventure/adventurer-pixel.js?v=20261214b"></script>
 <script src="/breadventure/bland.js?v=20261215c"></script>
-<script src="/breadventure/exp-sprites.js?v=20261214e"></script>
-<script src="/breadventure/exp-world.js?v=20261215b"></script>
+<script src="/breadventure/exp-sprites.js?v=20261215"></script>
+<script src="/breadventure/exp-world.js?v=20261215c"></script>
 <script src="/breadventure/exp-systems.js?v=20261215c"></script>
 <script src="/breadventure/exp-dungeons.js?v=20261214b"></script>
-<script src="/breadventure/exp-endgame.js?v=20261215c"></script>
+<script src="/breadventure/exp-endgame.js?v=20261215d"></script>
 <script src="/breadventure/adventurer-shell.js?v=20261215"></script>
 <script src="/breadventure/misconceptions.js?v=20261214b"></script>
 <script src="/admin/quest-tree-widget.js?v=20261215"></script>
@@ -665,7 +666,7 @@ function build() {
     <input type="text" class="pnote rv-note" placeholder="${esc(placeholder || 'Optional note or tweak request…')}">
   </div>`;
 
-  const secNoteBlock = (gid, title) => `<div class="rv-secnote-wrap">
+  const secNoteBlock = (gid, title) => `<div class="rv-secnote-wrap" data-rvgrp="${esc(gid)}" data-rvgtitle="${esc(title)}">
     <label for="sn-${esc(gid)}">Section Notes · ${esc(title)}</label>
     <textarea id="sn-${esc(gid)}" class="rv-secnote" data-secnote="${esc(gid)}" placeholder="Any general notes, ideas, or tweaks for ${esc(title)}…"></textarea>
   </div>`;
@@ -1069,14 +1070,14 @@ function build() {
       <a class="btn gold sm" href="/breadventure/adventurer-map.html?exp=1">▶ Play Lab City Live (?exp=1)</a>
     </div>
     <div class="rv-grid">
-      <div class="rv-card" data-rv-id="CH3-LABCITY-BUSTLE" data-rv-title="Bustling Animated Lab City (Citizens, Fountain, Steam, Bunting &amp; Reopening Halos)" data-rv-grp="Lab City &amp; Plot Gates">
+      <div class="rv-card" data-rvid="CH3-LABCITY-BUSTLE" data-rvtitle="Bustling Animated Lab City (Citizens, Fountain, Steam, Bunting &amp; Reopening Halos)">
         <div class="rv-hd"><b>Bustling Animated Lab City</b><span class="rv-tag" style="background:#f59e0b">LIVE ON ?exp=1</span></div>
         ${labCityMiniPreview}
         <p class="small">Live close-up of Lab City's grid streets: <b>7 → 12 animated pixel citizens</b> strolling the avenues (scaling up as you reopen buildings &amp; gates), festive bunting across Cobblestone Square, sparkling central fountain, Bunsen Bathhouse steam puffs, and golden lantern halos + ✓ badges on reopened buildings!</p>
         ${rvVoteBlock('CH3-LABCITY-BUSTLE', 'Bustling Animated Lab City', 'Any tweaks to citizens, bunting, fountain, or city density?')}
       </div>
 
-      <div class="rv-card" data-rv-id="CH3-PLOT-GATES" data-rv-title="All 4 Lab City Gates Rebuilt as Pokémon Plot Quests (Zero Question-Only Gates!)" data-rv-grp="Lab City &amp; Plot Gates">
+      <div class="rv-card" data-rvid="CH3-PLOT-GATES" data-rvtitle="All 4 Lab City Gates Rebuilt as Pokémon Plot Quests (Zero Question-Only Gates!)">
         <div class="rv-hd"><b>4 Pokémon-Style Plot-Driven Gates (Zero Question-Only Gates!)</b><span class="rv-tag" style="background:#16a34a">LIVE ON ?exp=1</span></div>
         <div style="display:grid;gap:6px;margin-bottom:8px;font-size:12.5px">
           <div style="padding:7px 9px;background:#f0fdf4;border:2px solid #16a34a"><b>🌿 West Gate (22,18 · From Outside):</b> Clear Dormant Seed Vault (15,19) OR calm Misplaced Mitochondrion (15,15) → Granny Mycelia at Compost Guildhall (17,17) signs <b>Pressed Specimen Permit</b>!</div>
@@ -1088,7 +1089,7 @@ function build() {
         ${rvVoteBlock('CH3-PLOT-GATES', '4 Pokémon-Style Plot-Driven Gates', 'Any tweaks to gate routes or Key Items?')}
       </div>
 
-      <div class="rv-card" data-rv-id="CH3-CITY-BUILDINGS" data-rv-title="9 Interactive Lab City Buildings &amp; 🧭 Quests / Key Items Satchel" data-rv-grp="Lab City &amp; Plot Gates">
+      <div class="rv-card" data-rvid="CH3-CITY-BUILDINGS" data-rvtitle="9 Interactive Lab City Buildings &amp; 🧭 Quests / Key Items Satchel">
         <div class="rv-hd"><b>9 Interactive City Buildings + 🧭 Quests &amp; Key Items Satchel</b><span class="rv-tag" style="background:#0284c7">LIVE ON ?exp=1</span></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px;font-size:12px">
           <div style="padding:5px 7px;background:#faf8f3;border:1.5px solid #111"><b>🏛️ Town Hall (26,14)</b><br>Blank Form 42-B 🔑</div>
@@ -1109,7 +1110,7 @@ function build() {
 
   sec('dec-lab-art', '1B. Wave 1 Lab City 16-Bit Pixel Art Panels (Click Any Image to Zoom!)', 'Chunky GBA-snapped 16:9 panels for Lab City Square, East Gate, South Gate & Captains Till & Bell\'s Mall — wired live on ?exp=1', `
     <div class="rv-grid">
-      <div class="rv-card" data-rv-id="LAB-ART-SQUARE" data-rv-title="Lab City Square — Confronting Sponge-Cake Professor Cake by the Fountain" data-rv-grp="Lab City Wave 1 Art">
+      <div class="rv-card" data-rvid="LAB-ART-SQUARE" data-rvtitle="Lab City Square — Confronting Sponge-Cake Professor Cake by the Fountain">
         <div class="rv-hd"><b>Lab City Square · Professor Cake Confrontation</b><span class="rv-tag" style="background:#b45309">LIVE IN POPUP</span></div>
         ${renderGamePopupPreview({
           kicker: 'Chapter 3 · Lab City Square (28,17)',
@@ -1125,7 +1126,7 @@ function build() {
         ${rvVoteBlock('LAB-ART-SQUARE', 'Lab City Square — Professor Cake', 'Any tweaks to Professor Cake, fountain, citizens, or short doorways?')}
       </div>
 
-      <div class="rv-card" data-rv-id="LAB-ART-EAST" data-rv-title="Lab City East Gate — The 3 cm Clipboard Jam (with Pocket-Watch Pigeon)" data-rv-grp="Lab City Wave 1 Art">
+      <div class="rv-card" data-rvid="LAB-ART-EAST" data-rvtitle="Lab City East Gate — The 3 cm Clipboard Jam (with Pocket-Watch Pigeon)">
         <div class="rv-hd"><b>Lab City East Gate · 3 cm Clipboard Jam</b><span class="rv-tag" style="background:#d97706">LIVE IN GATE</span></div>
         ${renderGamePopupPreview({
           kicker: 'Lab City East Gate (34,17) · Plot Quest Gate',
@@ -1141,7 +1142,7 @@ function build() {
         ${rvVoteBlock('LAB-ART-EAST', 'Lab City East Gate — 3 cm Clipboard Jam', 'Any tweaks to the guard, clipboard gag, or pocket-watch pigeon?')}
       </div>
 
-      <div class="rv-card" data-rv-id="LAB-ART-SOUTH" data-rv-title="Lab City South Gate — pH 6 vs pH 7 Pavement Quarantine" data-rv-grp="Lab City Wave 1 Art">
+      <div class="rv-card" data-rvid="LAB-ART-SOUTH" data-rvtitle="Lab City South Gate — pH 6 vs pH 7 Pavement Quarantine">
         <div class="rv-hd"><b>Lab City South Gate · pH 6 vs pH 7 Quarantine</b><span class="rv-tag" style="background:#0284c7">LIVE IN GATE</span></div>
         ${renderGamePopupPreview({
           kicker: 'Lab City South Gate (33,20) · Plot Quest Gate',
@@ -1157,7 +1158,7 @@ function build() {
         ${rvVoteBlock('LAB-ART-SOUTH', 'Lab City South Gate — pH 6 vs pH 7', 'Any tweaks to Litmus, Phenol, the puddle cones, or indicator strips?')}
       </div>
 
-      <div class="rv-card" data-rv-id="LAB-ART-MALL" data-rv-title="Captains Till &amp; Bell's Mall — Lab City Two-Tier Guild Emporium" data-rv-grp="Lab City Wave 1 Art">
+      <div class="rv-card" data-rvid="LAB-ART-MALL" data-rvtitle="Captains Till &amp; Bell's Mall — Lab City Two-Tier Guild Emporium">
         <div class="rv-hd"><b>Captains Till &amp; Bell's Mall · Hub Emporium</b><span class="rv-tag" style="background:#16a34a">LIVE IN HUB</span></div>
         ${renderGamePopupPreview({
           kicker: 'Lab City Hub (29,17) · Guild Emporium &amp; Notary Counter',
@@ -1173,7 +1174,7 @@ function build() {
         ${rvVoteBlock('LAB-ART-MALL', 'Captains Till & Bell\'s Mall', 'Any tweaks to the emporium interior or shopkeepers?')}
       </div>
 
-      <div class="rv-card" data-rv-id="ADMIN-WHISK-AWAY" data-rv-title="Admin Pick-Up &amp; Whisk Away — Hitchhiker's Tornado / Wizard Popup" data-rv-grp="Lab City Wave 1 Art">
+      <div class="rv-card" data-rvid="ADMIN-WHISK-AWAY" data-rvtitle="Admin Pick-Up &amp; Whisk Away — Hitchhiker's Tornado / Wizard Popup">
         <div class="rv-hd"><b>Admin Tool · Pick Up &amp; Whisk Away Popup</b><span class="rv-tag" style="background:#7c3aed">LIVE ON MAP</span></div>
         ${renderGamePopupPreview({
           kicker: 'The Hitchhiker\'s Guide to Breadventure Land · Entry 42',
@@ -1194,7 +1195,7 @@ function build() {
 
   sec('dec-lab-art2', '1C. Wave 2 Lab City & Clockfields 16-Bit Pixel Art Panels (NEW — Vote Below!)', 'West Gate Bramble, North Gate Over-Polite Turnstile, Prefect Vance Clockfields Ambush & Barnaby\'s Perch Pigeon Post — all wired live on ?exp=1!', `
     <div class="rv-grid">
-      <div class="rv-card" data-rv-id="LAB-ART-WEST" data-rv-title="Lab City West Gate — Compost Gatekeeper Bramble &amp; Sneaky Vine" data-rv-grp="Lab City Wave 2 Art">
+      <div class="rv-card" data-rvid="LAB-ART-WEST" data-rvtitle="Lab City West Gate — Compost Gatekeeper Bramble &amp; Sneaky Vine">
         <div class="rv-hd"><b>Lab City West Gate · Invasive-Weed Quarantine</b><span class="rv-tag" style="background:#16a34a">LIVE IN GATE</span></div>
         ${renderGamePopupPreview({
           kicker: 'Lab City West Gate (22,18) · Plot Quest Gate',
@@ -1210,7 +1211,7 @@ function build() {
         ${rvVoteBlock('LAB-ART-WEST', 'Lab City West Gate — Bramble & Sneaky Vine', 'Any tweaks to Bramble, the basil seedling, or the sneaky vine?')}
       </div>
 
-      <div class="rv-card" data-rv-id="LAB-ART-NORTH" data-rv-title="Lab City North Gate — Over-Polite Clerk, Turnstile &amp; Towering Forms" data-rv-grp="Lab City Wave 2 Art">
+      <div class="rv-card" data-rvid="LAB-ART-NORTH" data-rvtitle="Lab City North Gate — Over-Polite Clerk, Turnstile &amp; Towering Forms">
         <div class="rv-hd"><b>Lab City North Gate · Form 42-B in Black Ink</b><span class="rv-tag" style="background:#475569">LIVE IN GATE</span></div>
         ${renderGamePopupPreview({
           kicker: 'Lab City North Gate (27,12) · 2-Route Plot Gate',
@@ -1226,7 +1227,7 @@ function build() {
         ${rvVoteBlock('LAB-ART-NORTH', 'Lab City North Gate — Over-Polite Turnstile', 'Any tweaks to the clerk, brass turnstile, or towering form stacks?')}
       </div>
 
-      <div class="rv-card" data-rv-id="LAB-ART-VANCE" data-rv-title="Clockfields Ambush — Prefect Vance's Jammed Stylus vs Thermal-Osmotic Chimera" data-rv-grp="Lab City Wave 2 Art">
+      <div class="rv-card" data-rvid="LAB-ART-VANCE" data-rvtitle="Clockfields Ambush — Prefect Vance's Jammed Stylus vs Thermal-Osmotic Chimera">
         <div class="rv-hd"><b>Clockfields Ambush · Vance vs Thermal-Osmotic Chimera</b><span class="rv-tag" style="background:#dc2626">LIVE IN STORY</span></div>
         ${renderGamePopupPreview({
           kicker: 'Mid-Mainland Story Event · Clockfields Crossroads (35,15)',
@@ -1242,7 +1243,7 @@ function build() {
         ${rvVoteBlock('LAB-ART-VANCE', 'Clockfields Ambush — Vance & Chimera', 'Any tweaks to Vance, the radiator-sponge Chimera, or Clockfields background?')}
       </div>
 
-      <div class="rv-card" data-rv-id="LAB-ART-BARNABY" data-rv-title="Barnaby's Perch — Rooftop Pigeon Post Hub (Goggled Carrier Pigeons)" data-rv-grp="Lab City Wave 2 Art">
+      <div class="rv-card" data-rvid="LAB-ART-BARNABY" data-rvtitle="Barnaby's Perch — Rooftop Pigeon Post Hub (Goggled Carrier Pigeons)">
         <div class="rv-hd"><b>Barnaby's Perch · Lab City Pigeon Post Hub</b><span class="rv-tag" style="background:#0284c7">LIVE IN HUB</span></div>
         ${renderGamePopupPreview({
           kicker: 'Lab City Rooftops (32,18) · Fast-Travel Network',
@@ -1259,6 +1260,107 @@ function build() {
       </div>
     </div>
     ${secNoteBlock('ch3-lab-art2', 'Wave 2 Lab City & Clockfields Pixel Art')}
+  `);
+
+  sec('dec-lab-art3', '1D. Wave 3 Guildhalls, Equilibrium Oasis & M.A.R.V.-42 16-Bit Art (NEW — Vote Below!)', 'Compost Guildhall (Granny Mycelia), Periodic League Hall (Baron Von Beaker), Equilibrium Valley Glacial Waterfall & Buried First Lab M.A.R.V.-42 — all wired live on ?exp=1!', `
+    <div class="rv-grid">
+      <div class="rv-card" data-rvid="WAVE3-COMPOST" data-rvtitle="Compost Guildhall — Granny Mycelia &amp; Hollow-Oak Mushroom Conservatory">
+        <div class="rv-hd"><b>Compost Guildhall · Deep Fungal Woods (17,17)</b><span class="rv-tag" style="background:#16a34a">LIVE IN POPUP</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'Compost Guild HQ · Deep Fungal Woods (17,17)',
+          title: 'The Compost Guildhall',
+          theme: 'empathy',
+          imgSrc: '/img/breadventure/px-guildhall-compost.jpg?v=20261215',
+          imgAlt: 'Chunky 16-bit Granny Mycelia in red-spotted toadstool hat holding a glowing green mushroom lantern outside a cosy hollow-oak glass conservatory with steaming compost barrels and glowing cyan and amber shelf mushrooms',
+          aspect: '16/9',
+          badge: '🍄 GRANNY MYCELIA · WEST GATE PRESSED SPECIMEN PERMIT',
+          body: '<i>“Welcome, seedling! The roots beneath our floor have been shivering all year — Sporomaw is wide awake down under the Seed Vault, and those Crammer\'s bureaucrats are still acting like Dead Wood!”</i>',
+          btnTxt: '🏛 Open Compost Guild Hub →'
+        })}
+        ${rvVoteBlock('WAVE3-COMPOST', 'Compost Guildhall — Granny Mycelia', 'Any tweaks to Granny Mycelia, hollow-oak greenhouse, or spores?')}
+      </div>
+
+      <div class="rv-card" data-rvid="WAVE3-PERIODIC" data-rvtitle="Periodic League Hall — Baron Von Beaker &amp; Copper Sulphate Shallows">
+        <div class="rv-hd"><b>Periodic League Hall · Copper Sulphate Shallows (41,24)</b><span class="rv-tag" style="background:#2563eb">LIVE IN POPUP</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'Periodic League HQ · Copper Sulphate Shallows (41,24)',
+          title: 'The Periodic League Hall',
+          theme: 'clue',
+          imgSrc: '/img/breadventure/px-guildhall-periodic.jpg?v=20261215',
+          imgAlt: 'Chunky 16-bit Baron Von Beaker with glowing amber conical-flask head and white lab coat holding a cobalt test tube beside a turquoise-crystal guildhall, azure copper sulphate tidal pools and Distilla\'s steaming copper coffee tower',
+          aspect: '16/9',
+          badge: '⚗️ BARON VON BEAKER · SOUTH GATE INDICATOR VIAL + NEW CUSTOM DIALOGUE!',
+          body: '<i>“Splendid! Someone reactive — not one of those dull Noble Gases up in Crammer\'s offices! Take our calibrated Indicator Vial to settle the South Gate pH 6 vs pH 7 dispute!”</i>',
+          btnTxt: '🏛 Open Periodic League Hub →'
+        })}
+        ${rvVoteBlock('WAVE3-PERIODIC', 'Periodic League Hall — Baron Von Beaker', 'Any tweaks to Baron Von Beaker, crystal hall, or Distilla\'s tower?')}
+      </div>
+
+      <div class="rv-card" data-rvid="WAVE3-EQUILIBRIUM" data-rvtitle="Equilibrium Valley — Glacial Waterfall, Waterwheel &amp; Oasis Spring">
+        <div class="rv-hd"><b>Equilibrium Valley · Glacial Waterfall &amp; Spring (21,12)</b><span class="rv-tag" style="background:#0d9488">LIVE IN POPUP</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'The Equilibrium Valley · Glacial Oasis (21,12)',
+          title: 'Equilibrium Waterfall Spring',
+          theme: 'empathy',
+          imgSrc: '/img/breadventure/px-equilibrium-waterfall.jpg?v=20261215',
+          imgAlt: 'Chunky 16-bit crystal-blue waterfall cascading down mossy cliffs into a turquoise glacial tarn with mossy wooden waterwheel, arched lantern cobblestone footbridge and steaming emerald oasis spring',
+          aspect: '16/9',
+          badge: '✨ DAILY RANDOM: OASIS REST (+4 MOVES &amp; FULL HEAL) OR HOMEOSTASIS FLASK',
+          body: 'Crystal glacial water plunges beside the First-Lab wooden waterwheel and arched lantern footbridge — refreshing adventurers daily with either an Oasis Rest or a portable Homeostasis Flask!',
+          btnTxt: 'Back to Equilibrium Valley →'
+        })}
+        ${rvVoteBlock('WAVE3-EQUILIBRIUM', 'Equilibrium Valley Waterfall & Spring', 'Any tweaks to the waterfall, lantern bridge, waterwheel, or spring?')}
+      </div>
+
+      <div class="rv-card" data-rvid="WAVE3-MARV42" data-rvtitle="Buried First Lab — Depressed M.A.R.V.-42 CRT, Sourdough Starter &amp; Dripping Pipe">
+        <div class="rv-hd"><b>Buried First Lab · M.A.R.V.-42 Terminal (Ch. 11)</b><span class="rv-tag" style="background:#7c3aed">LIVE IN CH. 11</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'Chapter 11 · Beneath Lab City · Buried First Lab',
+          title: 'M.A.R.V.-42 Reception Console',
+          theme: 'under',
+          imgSrc: '/img/breadventure/px-firstlab-marv42.jpg?v=20261215',
+          imgAlt: 'Chunky 16-bit depressed antique brass CRT terminal M.A.R.V.-42 with slumped sad green pixel face covered in blank yellow sticky notes on a mossy stone desk beside a bubbling sourdough starter jar and dripping copper pipe above a tin bucket',
+          aspect: '16/9',
+          badge: '🖥️ 1,000 YEARS WITH A DRIPPING PIPE &amp; HUMMING SOURDOUGH STARTER',
+          body: '<i>“Oh, splendid. Someone finally answered the containment alarm. Brain the size of a planet and I\'m still checking visitor lanyards.”</i>',
+          btnTxt: '✍️ Sign Visitor\'s Book →'
+        })}
+        <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="first_lab_marv42">▶ Launch Live First Lab Panel</button></div>
+        ${rvVoteBlock('WAVE3-MARV42', 'Buried First Lab — M.A.R.V.-42 Terminal', 'Any tweaks to M.A.R.V.-42\'s face, sticky notes, starter jar, or dripping pipe?')}
+      </div>
+    </div>
+    ${secNoteBlock('ch3-lab-art3', 'Wave 3 Guildhalls, Equilibrium & First Lab Art')}
+  `);
+
+  sec('dec-new-feats', '1E. Brand-New Live Continent Features (Try Live Here & Vote!)', 'Lab City Street Gossip + Daily 3 cm Doorway Audit, 3rd Continent Roamer (Salty Pete) & Periodic League Hall Dialogue — all wired live on ?exp=1!', `
+    <div class="rv-grid">
+      <div class="rv-card" data-rvid="FEAT-STREET-GOSSIP" data-rvtitle="Lab City Street Gossip (8 Citizens + Dynamic Gate Hints) &amp; Daily 3 cm Doorway Audit">
+        <div class="rv-hd"><b>💬 Lab City Street Gossip &amp; 📏 Daily 3 cm Doorway Audit</b><span class="rv-tag" style="background:#db2777">LIVE ON ?exp=1</span></div>
+        <p class="small">Every strolling pixel citizen on Lab City's avenues is now <b>clickable</b> (plus a <b>💬 Street Gossip</b> button on the top bar)! Chatting with 8 colourful guild locals drops canon slang (<i>"Noble Gases"</i>, <i>"Dead Wood"</i>, <i>"zero net momentum"</i>), gives a <b>smart live hint + 📍 map beacon</b> pointing to your next missing Gate Key Item, and unlocks the <b>Daily 3 cm Doorway Audit</b> Physics mini-event (<b>+25c, +10 Phys Rep &amp; +1 Free Move</b>)!</p>
+        <div class="rv-actions" style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn gold" data-pop-demo="street_gossip">💬 Try Street Gossip Live</button>
+          <button type="button" class="btn alt" data-pop-demo="doorway_audit">📏 Try 3 cm Doorway Audit</button>
+        </div>
+        ${rvVoteBlock('FEAT-STREET-GOSSIP', 'Lab City Street Gossip & 3 cm Audit', 'Any extra citizen gossip lines or daily Lab City mini-events you want?')}
+      </div>
+
+      <div class="rv-card" data-rvid="FEAT-ROAM-PETE" data-rvtitle="3rd Continent Roamer (Salty Pete) + Upgraded Roamer Portraits &amp; +1 Free Move Reward">
+        <div class="rv-hd"><b>👣 3rd Continent Roamer · Salty Pete + Upgraded Roamer UI</b><span class="rv-tag" style="background:#0284c7">LIVE ON ?exp=1</span></div>
+        <div style="display:flex;gap:10px;align-items:center;padding:8px 10px;background:#0f172a;color:#fff;border:2px solid #38bdf8;margin-bottom:8px">
+          ${studioSrc('npc', 'chem_salty') ? `<img class="px" src="${studioSrc('npc', 'chem_salty')}" width="58" height="72" alt="Salty Pete">` : ''}
+          <div class="small" style="color:#e2e8f0"><b style="color:#7dd3fc">Salty Pete · Copper Sulphate Shallows ↔ Alkali Flats</b><br>Joins <b>Kevin the Last Electron</b> &amp; <b>The Lost Examiner</b> as a 3rd daily continent roamer! All 3 now show pixel portraits, themed quotes, and award <b>+35c, +20 Rep &amp; +1 Free Move</b>!</div>
+        </div>
+        <div class="rv-actions"><button type="button" class="btn gold" data-pop-demo="roam_pete">▶ Launch Salty Pete Encounter</button></div>
+        ${rvVoteBlock('FEAT-ROAM-PETE', '3rd Continent Roamer (Salty Pete) & Roamer Polish', 'Want even more roaming characters across the outer biomes?')}
+      </div>
+
+      <div class="rv-card" data-rvid="FEAT-PERIODIC-HALL" data-rvtitle="Periodic League Hall Custom Baron Von Beaker Dialogue &amp; South Gate Indicator Vial Quest">
+        <div class="rv-hd"><b>⚗️ Periodic League Hall Custom Dialogue &amp; Indicator Vial</b><span class="rv-tag" style="background:#2563eb">LIVE ON ?exp=1</span></div>
+        <p class="small">Previously Periodic League Hall (41,24) fell through to a generic placeholder box while Compost, Newtonians &amp; Crammer's all had custom leader dialogues. Now <b>Baron Von Beaker &amp; Chroma</b> welcome players with the Wave 3 16-bit hall art, interactive lore choices (anhydrous CuSO₄, CO₂ rainwater pH, Crumbmaw calorimetry), and directly issue the calibrated <b>Standard Universal Indicator Vial</b> Key Item for Lab City's South Gate!</p>
+        ${rvVoteBlock('FEAT-PERIODIC-HALL', 'Periodic League Hall Custom Dialogue & Vial', 'Should we give Newtonians & Crammer\'s Guildhalls Wave 4 16-bit art next?')}
+      </div>
+    </div>
+    ${secNoteBlock('ch3-new-feats', 'New Interactive Continent Features')}
   `);
 
   BLOCKS.push(`</div>`);
@@ -2555,18 +2657,19 @@ function render() {
     if (!rootEl) return;
     rootEl.addEventListener('click', e => {
       const b = e.target.closest('[data-rv]'); if (!b) return;
-      const card = b.closest('[data-rvid]'), id = card.dataset.rvid;
+      const card = b.closest('[data-rvid]'); if (!card) return;
+      const id = card.dataset.rvid;
       rStore.v[id] = rStore.v[id] === b.dataset.rv ? '' : b.dataset.rv;
       saveR(); syncRev();
     });
     rootEl.addEventListener('input', e => {
       const inp = e.target.closest('.rv-note');
-      if (inp) { rStore.n[inp.closest('[data-rvid]').dataset.rvid] = inp.value; saveR(); return; }
+      if (inp) { const card = inp.closest('[data-rvid]'); if (card) { rStore.n[card.dataset.rvid] = inp.value; saveR(); } return; }
       const ta = e.target.closest('[data-secnote]');
       if (ta) { rStore.s[ta.dataset.secnote] = ta.value; saveR(); }
     });
   };
-  bindRevContainer($('rvRoot'));
+  bindRevContainer($('rvRoot') || $('main'));
   syncRev();
   if ($('rvApproveAllBtn')) $('rvApproveAllBtn').onclick = () => {
     document.querySelectorAll('[data-rvid]').forEach(card => {
@@ -2720,6 +2823,23 @@ function render() {
       }
       if (id === 'city_gate_east' && typeof BL_END !== 'undefined' && BL_END.openCityGate) {
         BL_END.openCityGate('east', sb);
+        return;
+      }
+      if (id === 'street_gossip' && typeof BL_END !== 'undefined' && BL_END.openStreetChatter) {
+        BL_END.openStreetChatter(sb);
+        return;
+      }
+      if (id === 'doorway_audit' && typeof BL_END !== 'undefined' && BL_END.openDoorwayAudit) {
+        openSb(el => BL_END.openDoorwayAudit(el));
+        return;
+      }
+      if (id === 'roam_pete' && typeof BL_END !== 'undefined' && BL_END.openRoamer && typeof BL_EXP !== 'undefined') {
+        const pete = BL_EXP.roamingPos('pipette');
+        if (pete) openSb(el => BL_END.openRoamer(pete, el));
+        return;
+      }
+      if (id === 'first_lab_marv42' && typeof BL_END !== 'undefined' && BL_END.openFirstLab) {
+        openSb(el => BL_END.openFirstLab(el));
         return;
       }
       const ch12Hit = (window.__CH12_PANELS || []).find(x => x.demo === id && id !== 'roam_dodgy_dave' && id !== 'roam_safety');
