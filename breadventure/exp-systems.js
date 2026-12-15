@@ -116,10 +116,25 @@ const BL_SYS = (() => {
       shopBuffs: {},
       notesFound: [],
       expBag: [],
+      keyItems: [],
+      cityVisited: [],
+      cornersVisited: [],
       updatedAt: 0,
       localCoins: 100
     };
   }
+
+  /* Pokémon-Style Plot Key Items (used to unlock Lab City's 4 Gates via real exploration & story quests — NEVER 1-question gates!) */
+  const KEY_ITEMS = {
+    botany_permit:    { id: 'botany_permit',    ic: '🌿', name: 'Granny Mycelia\'s Pressed Specimen Permit', gate: 'west',  desc: 'Signed in glowing spore-ink at Compost Guildhall after proving yourself in the Seed Vault or against the Misplaced Mitochondrion.' },
+    distilla_espresso:{ id: 'distilla_espresso',ic: '☕', name: 'Distilla\'s Neutralised Espresso',         gate: 'south', desc: 'Brewed to an exact pH 7.00 reference standard at Distilla\'s Fractional Espresso Café (42,28).' },
+    indicator_vial:   { id: 'indicator_vial',   ic: '🧪', name: 'Standard Universal Indicator Vial',        gate: 'south', desc: 'Calibrated by Baron Von Beaker\'s lab at Periodic League Hall (41,24) to settle pavement pH disputes.' },
+    brass_hinge:      { id: 'brass_hinge',      ic: '⚙️', name: '97 cm Folding Brass Hinge',                gate: 'east',  desc: 'Forged at Lab City Brass Foundry (31,19) so a regulation clipboard folds cleanly past a 3 cm-short doorway.' },
+    metre_waiver:     { id: 'metre_waiver',     ic: '📏', name: '3 cm Standard-Metre Tolerance Waiver',     gate: 'east',  desc: 'Issued by the Guild Assay & Standards Office (30,14) acknowledging the First-Lab drone thermal-expansion blunder.' },
+    blank_42b:        { id: 'blank_42b',        ic: '📄', name: 'Blank Form 42-B (Triplicate)',             gate: 'north', desc: 'Recovered from the Mayor\'s Boarded-Up Town Hall (26,14) beneath an urgent Circular 42-Z clipboard.' },
+    carbon_ink:       { id: 'carbon_ink',       ic: '🖋️', name: 'Regulation Carbon-Black Ink Bottle',      gate: 'north', desc: 'Mixed from pure carbon soot at the Grand Apothecary (24,17) — guaranteed acceptable to Crammer\'s Guild clerks.' },
+    mall_stamp:       { id: 'mall_stamp',       ic: '🔖', name: 'Captains Till & Bell\'s Notary Stamp',     gate: 'north', desc: 'Counter-stamped at Till & Bell\'s Mall (29,17) so Form 42-B clears Lab City\'s Over-Polite North Gate Clerk.' }
+  };
 
   const RANK_THRESH = [0, 1, 40, 100, 180, 280];
   function rankFromRep(r) {
@@ -144,6 +159,9 @@ const BL_SYS = (() => {
       s.cityGates = raw.cityGates || {};
       s.shopBuffs = raw.shopBuffs || {};
       s.notesFound = Array.isArray(raw.notesFound) ? raw.notesFound : [];
+      s.keyItems = Array.isArray(raw.keyItems) ? raw.keyItems : [];
+      s.cityVisited = Array.isArray(raw.cityVisited) ? raw.cityVisited : [];
+      s.cornersVisited = Array.isArray(raw.cornersVisited) ? raw.cornersVisited : [];
       if (!Array.isArray(s.familiars) || !s.familiars.length) s.familiars = ['tardigrade'];
       if (!Array.isArray(s.charms)) s.charms = [];
       if (!Array.isArray(s.visited) || !s.visited.length) s.visited = ['20,28'];
@@ -226,6 +244,9 @@ const BL_SYS = (() => {
         merged.bossesDefeated = [...new Set([...(local.bossesDefeated || []), ...(remote.bossesDefeated || [])])];
         merged.notesFound = [...new Set([...(local.notesFound || []), ...(remote.notesFound || [])])];
         merged.expBag = [...new Set([...(local.expBag || []), ...(remote.expBag || [])])];
+        merged.keyItems = [...new Set([...(local.keyItems || []), ...(remote.keyItems || [])])];
+        merged.cityVisited = [...new Set([...(local.cityVisited || []), ...(remote.cityVisited || [])])];
+        merged.cornersVisited = [...new Set([...(local.cornersVisited || []), ...(remote.cornersVisited || [])])];
         if (merged.activeSteed && !merged.steeds.includes(merged.activeSteed)) merged.activeSteed = merged.steeds[0] || null;
         if (merged.activeFamiliar && !merged.familiars.includes(merged.activeFamiliar)) merged.activeFamiliar = merged.familiars[0] || 'tardigrade';
         for (const k of ['bio', 'chem', 'phys', 'rote']) {
@@ -543,6 +564,10 @@ const BL_SYS = (() => {
           </div>
           <button type="button" id="hubCloseBtn" style="padding:4px 9px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close Hub</button>
         </div>
+        ${tab === 'mall' ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;padding:7px 9px;background:#fffaf0;border:2px solid #111">
+          <img src="/img/breadventure/px-labcity-mall.jpg" alt="Captains Till &amp; Bell's Mall" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
+          <div style="flex:1;min-width:200px;font-size:13px"><b>🛍️ Captains Till &amp; Bell's Mall</b><div style="color:#52525b;margin-top:2px">Lab City's grand two-tier Guild Emporium — browse steeds, charms, Barnaby's daily Lost &amp; Found, and get your Form 42-B counter-stamped at the notary desk!</div></div>
+        </div>` : ''}
         ${body}
       </div>
     `;
@@ -682,5 +707,34 @@ const BL_SYS = (() => {
     return { ok: true, id: itemId, name, already };
   }
 
-  return { GUILDS, STEEDS, FAMILIARS, CHARMS, FOOD_SAMPLES, REAGENTS, LOST_FOUND_POOL, RANK_THRESH, load, save, syncFromCloud, getCoins, spendCoins, award, grantWearable, getMoves, spendMove, spendMoves, addMoves, checkGate, testFood, claimLostFound, renderHub };
+  function hasKeyItem(id, sOpt) {
+    const s = sOpt || load();
+    return Array.isArray(s.keyItems) && s.keyItems.includes(id);
+  }
+  function grantKeyItem(id) {
+    if (!id || !canActNow()) return { ok: false, already: false, item: KEY_ITEMS[id] || null };
+    const s = load();
+    s.keyItems = Array.isArray(s.keyItems) ? s.keyItems : [];
+    const already = s.keyItems.includes(id);
+    if (!already) { s.keyItems.push(id); save(s); }
+    return { ok: true, already, item: KEY_ITEMS[id] || { id, ic: '🔑', name: id, desc: '' } };
+  }
+  function markCityVisited(id) {
+    if (!id || !canActNow()) return { ok: false, already: false, count: 0 };
+    const s = load();
+    s.cityVisited = Array.isArray(s.cityVisited) ? s.cityVisited : [];
+    const already = s.cityVisited.includes(id);
+    if (!already) { s.cityVisited.push(id); save(s); }
+    return { ok: true, already, count: s.cityVisited.length };
+  }
+  function markCornerVisited(id) {
+    if (!id || !canActNow()) return { ok: false, already: false, count: 0 };
+    const s = load();
+    s.cornersVisited = Array.isArray(s.cornersVisited) ? s.cornersVisited : [];
+    const already = s.cornersVisited.includes(id);
+    if (!already) { s.cornersVisited.push(id); save(s); }
+    return { ok: true, already, count: s.cornersVisited.length };
+  }
+
+  return { GUILDS, STEEDS, FAMILIARS, CHARMS, FOOD_SAMPLES, REAGENTS, LOST_FOUND_POOL, RANK_THRESH, KEY_ITEMS, load, save, syncFromCloud, getCoins, spendCoins, award, grantWearable, hasKeyItem, grantKeyItem, markCityVisited, markCornerVisited, getMoves, spendMove, spendMoves, addMoves, checkGate, testFood, claimLostFound, renderHub };
 })();

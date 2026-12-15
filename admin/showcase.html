@@ -372,15 +372,15 @@ body{padding-bottom:72px}
 <script src="/quiz/gens.js"></script>
 <script src="/js/diagq.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="/breadventure/questing-engine.js?v=20261214b"></script>
+<script src="/breadventure/questing-engine.js?v=20261215"></script>
 <script src="/breadventure/adventurer-items.js?v=20261214b"></script>
 <script src="/breadventure/adventurer-pixel.js?v=20261214b"></script>
 <script src="/breadventure/bland.js?v=20261214b"></script>
 <script src="/breadventure/exp-sprites.js?v=20261214e"></script>
-<script src="/breadventure/exp-world.js?v=20261214g"></script>
-<script src="/breadventure/exp-systems.js?v=20261214b"></script>
+<script src="/breadventure/exp-world.js?v=20261215b"></script>
+<script src="/breadventure/exp-systems.js?v=20261215b"></script>
 <script src="/breadventure/exp-dungeons.js?v=20261214b"></script>
-<script src="/breadventure/exp-endgame.js?v=20261215"></script>
+<script src="/breadventure/exp-endgame.js?v=20261215b"></script>
 <script src="/breadventure/adventurer-shell.js?v=20261215"></script>
 <script src="/breadventure/misconceptions.js?v=20261214b"></script>
 <script src="/admin/quest-tree-widget.js?v=20261214e"></script>
@@ -1044,14 +1044,136 @@ function build() {
     </svg>`;
   };
 
-  sec('dec-popups', '1A. Zero Pending Decisions — Ready for Main Release!', 'All 28 16-bit pixel panels/comics, 3 interactive Underworld/Mine dungeons, 4-Roamer daily rotation & Illustrated Field Journal Album are approved and live on staging', `
-    <div class="rv-banner" style="border-color:#4ade80">
+  const labCityMiniPreview = hasExp ? (() => {
+    const baseSt = (typeof BL_SYS !== 'undefined' && BL_SYS.load) ? BL_SYS.load() : {};
+    const demoState = Object.assign({ guilds: { bio: 1, chem: 1, phys: 1, rote: 1 }, steeds: [], questsDone: [], bossesDefeated: [] }, baseSt, {
+      cityGates: { west: true, south: true, east: true, north: false },
+      cityVisited: ['city_townhall', 'city_assay', 'city_foundry', 'city_apothecary', 'city_inn', 'city_bathhouse', 'city_theatre']
+    });
+    const svgInner = BL_EXP.renderContinentSVG({
+      wxId: 'sun', fogOn: false, isVis: () => true,
+      layers: { place: true, boss: true, gate: true, event: true, roam: true, uw: false },
+      state: demoState, showcase: true
+    });
+    return `<div style="border:2.5px solid #111;border-radius:4px;overflow:hidden;background:#3b8ec2;margin-bottom:8px">
+      <svg viewBox="730 340 480 315" style="display:block;width:100%;height:auto">${svgInner}</svg>
+    </div>`;
+  })() : '';
+
+  sec('dec-popups', '1A. Chapter 3 Lab City Bustle & Pokémon Plot-Driven Gates (Ready for Review!)', 'Bustling animated Lab City streets, zero question-only gates, 9 interactive buildings, Key Items satchel & exploration quests — live on staging (?exp=1)', `
+    <div class="rv-banner" style="border-color:#facc15">
       <div>
-        <b style="color:#86efac">✅ 100% Approved &amp; Verified — Ready to Merge staging → main!</b>
-        <div class="small" style="color:#d4d4d8;margin-top:4px">All <b>28 16-bit pixel panels &amp; Sticky Note comics</b> (including newly approved <b>Sergeant Safety Option A</b>), <b>DUN-ICO-D</b> flickering-torch dungeon icons, all <b>3 interactive Underworld/Mine dungeons</b>, the <b>4-Roamer daily Cakeland rotation</b>, and the <b>Illustrated Field Journal Collectible Album</b> are live on staging and promoted into <a href="#part2-settled" style="color:#fde047;font-weight:800">Part 2 · Everything Settled ↓</a>.</div>
+        <b style="color:#fde047">🏛️ Chapter 3 Lab City Overhaul &amp; Plot-Driven Gates — Live on Staging (?exp=1)!</b>
+        <div class="small" style="color:#d4d4d8;margin-top:4px">All <b>4 Lab City Gates</b> now require multi-step Pokémon-style exploration &amp; Key Item quests (<b>ZERO question-only gates anywhere in the game!</b>). Lab City now bustles with <b>up to 12 animated pixel citizens</b>, sparkling fountain, rising bathhouse steam, market bunting, and <b>9 interactive buildings</b> that light up as you break Circular 42-Z. Vote below!</div>
       </div>
-      <a class="btn gold sm" href="/breadventure/adventurer-map.html">▶ Open Live Map</a>
+      <a class="btn gold sm" href="/breadventure/adventurer-map.html?exp=1">▶ Play Lab City Live (?exp=1)</a>
     </div>
+    <div class="rv-grid">
+      <div class="rv-card" data-rv-id="CH3-LABCITY-BUSTLE" data-rv-title="Bustling Animated Lab City (Citizens, Fountain, Steam, Bunting &amp; Reopening Halos)" data-rv-grp="Lab City &amp; Plot Gates">
+        <div class="rv-hd"><b>Bustling Animated Lab City</b><span class="rv-tag" style="background:#f59e0b">LIVE ON ?exp=1</span></div>
+        ${labCityMiniPreview}
+        <p class="small">Live close-up of Lab City's grid streets: <b>7 → 12 animated pixel citizens</b> strolling the avenues (scaling up as you reopen buildings &amp; gates), festive bunting across Cobblestone Square, sparkling central fountain, Bunsen Bathhouse steam puffs, and golden lantern halos + ✓ badges on reopened buildings!</p>
+        ${rvVoteBlock('CH3-LABCITY-BUSTLE', 'Bustling Animated Lab City', 'Any tweaks to citizens, bunting, fountain, or city density?')}
+      </div>
+
+      <div class="rv-card" data-rv-id="CH3-PLOT-GATES" data-rv-title="All 4 Lab City Gates Rebuilt as Pokémon Plot Quests (Zero Question-Only Gates!)" data-rv-grp="Lab City &amp; Plot Gates">
+        <div class="rv-hd"><b>4 Pokémon-Style Plot-Driven Gates (Zero Question-Only Gates!)</b><span class="rv-tag" style="background:#16a34a">LIVE ON ?exp=1</span></div>
+        <div style="display:grid;gap:6px;margin-bottom:8px;font-size:12.5px">
+          <div style="padding:7px 9px;background:#f0fdf4;border:2px solid #16a34a"><b>🌿 West Gate (22,18 · From Outside):</b> Clear Dormant Seed Vault (15,19) OR calm Misplaced Mitochondrion (15,15) → Granny Mycelia at Compost Guildhall (17,17) signs <b>Pressed Specimen Permit</b>!</div>
+          <div style="padding:7px 9px;background:#eff6ff;border:2px solid #0284c7"><b>🧪 South Gate (33,20 · From Outside):</b> Pick up <b>Distilla's pH 7.00 Neutralised Espresso</b> (42,28) + <b>Standard Indicator Vial</b> at Periodic League Hall (41,24) to settle Litmus &amp; Phenol's pavement row!</div>
+          <div style="padding:7px 9px;background:#fffbeb;border:2px solid #d97706"><b>📏 East Gate (34,17 · From Inside):</b> Confront <b>Professor Cake</b> (28,17) + forge <b>97 cm Folding Brass Hinge</b> at Brass Foundry (31,19) + collect <b>3 cm Metre Waiver</b> at Assay Office (30,14)!</div>
+          <div style="padding:7px 9px;background:#f5f3ff;border:2px solid #7c3aed"><b>📋 North Gate (27,12 · From Inside · 2 Plot Routes!):</b> <b>Route A:</b> Exit East Gate &amp; rescue Prefect Vance (35,15) for Vance's Stamped Pass — OR <b>Route B (City Detective):</b> Blank Form 42-B (Town Hall 26,14) + Carbon-Black Ink (Apothecary 24,17) + Notary Stamp (Till &amp; Bell's Mall 29,17)!</div>
+        </div>
+        <p class="small">Every gate shows a live step-by-step checklist with one-click <b>📍 Show on Map</b> beacons. Zero 1-question bypasses remain anywhere on the continent.</p>
+        ${rvVoteBlock('CH3-PLOT-GATES', '4 Pokémon-Style Plot-Driven Gates', 'Any tweaks to gate routes or Key Items?')}
+      </div>
+
+      <div class="rv-card" data-rv-id="CH3-CITY-BUILDINGS" data-rv-title="9 Interactive Lab City Buildings &amp; 🧭 Quests / Key Items Satchel" data-rv-grp="Lab City &amp; Plot Gates">
+        <div class="rv-hd"><b>9 Interactive City Buildings + 🧭 Quests &amp; Key Items Satchel</b><span class="rv-tag" style="background:#0284c7">LIVE ON ?exp=1</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px;font-size:12px">
+          <div style="padding:5px 7px;background:#faf8f3;border:1.5px solid #111"><b>🏛️ Town Hall (26,14)</b><br>Blank Form 42-B 🔑</div>
+          <div style="padding:5px 7px;background:#faf8f3;border:1.5px solid #111"><b>⚖️ Assay Office (30,14)</b><br>3 cm Metre Waiver 🔑</div>
+          <div style="padding:5px 7px;background:#faf8f3;border:1.5px solid #111"><b>🔥 Brass Foundry (31,19)</b><br>97 cm Folding Hinge 🔑</div>
+          <div style="padding:5px 7px;background:#faf8f3;border:1.5px solid #111"><b>🧪 Apothecary (24,17)</b><br>Carbon-Black Ink 🔑</div>
+          <div style="padding:5px 7px;background:#faf8f3;border:1.5px solid #111"><b>🍺 Tilted Meniscus Inn</b><br>Daily +2 HP Tea &amp; Rumour</div>
+          <div style="padding:5px 7px;background:#faf8f3;border:1.5px solid #111"><b>♨️ Bunsen Bathhouse</b><br>Daily +15c Steam Soak</div>
+          <div style="padding:5px 7px;background:#faf8f3;border:1.5px solid #111"><b>📡 Telegraph Office</b><br>Live Roamer Tracker</div>
+          <div style="padding:5px 7px;background:#faf8f3;border:1.5px solid #111"><b>📚 Library &amp; 🎭 Theatre</b><br>Note Leads &amp; Lowest-Rep Grant</div>
+        </div>
+        <p class="small">New <b>🧭 Quests</b> button on the top bar tracks Key Items, all 4 Gates, <b>The Great Circular 42-Z Reopening</b> (visit 8/9 buildings → +80c &amp; +25 All-Guild Rep), and <b>The Four-Corner Field Survey</b> (Conservatory Arch 4,14 · Mendel 4,29 · Lodestone Quarry 52,15 · Hark 52,31 → +150c &amp; +40 Rep!).</p>
+        ${rvVoteBlock('CH3-CITY-BUILDINGS', '9 Interactive Buildings & Exploration Quests', 'Any extra perks, quests, or buildings you want?')}
+      </div>
+    </div>
+    ${secNoteBlock('ch3-labcity', 'Chapter 3 Lab City & Exploration Quests')}
+  `);
+
+  sec('dec-lab-art', '1B. Wave 1 Lab City 16-Bit Pixel Art Panels (Click Any Image to Zoom!)', 'Chunky GBA-snapped 16:9 panels for Lab City Square, East Gate, South Gate & Captains Till & Bell\'s Mall — wired live on ?exp=1', `
+    <div class="rv-grid">
+      <div class="rv-card" data-rv-id="LAB-ART-SQUARE" data-rv-title="Lab City Square — Confronting Sponge-Cake Professor Cake by the Fountain" data-rv-grp="Lab City Wave 1 Art">
+        <div class="rv-hd"><b>Lab City Square · Professor Cake Confrontation</b><span class="rv-tag" style="background:#b45309">LIVE IN POPUP</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'Chapter 3 · Lab City Square (28,17)',
+          title: 'Confronting Professor Cake',
+          theme: 'clue',
+          imgSrc: '/img/breadventure/px-labcity-square.jpg?v=20261215',
+          imgAlt: 'Chunky 16-bit Lab City Square with sparkling fountain, steaming grate, short 3cm-shaved doorways, bunting, bustling guild citizens and sponge-cake Professor Cake missing one goggle with sulphur on his lab coat',
+          aspect: '16/9',
+          badge: '🥽 MISSING LEFT GOGGLE · YELLOW SULPHUR ON LAB COAT · SHORT DOORWAYS',
+          body: '<i>“…You found it. I didn\'t want to put a thousand years of First-Lab hubris on my students\' shoulders. Equal partners from now on!”</i>',
+          btnTxt: 'Partner up (+40c) →'
+        })}
+        ${rvVoteBlock('LAB-ART-SQUARE', 'Lab City Square — Professor Cake', 'Any tweaks to Professor Cake, fountain, citizens, or short doorways?')}
+      </div>
+
+      <div class="rv-card" data-rv-id="LAB-ART-EAST" data-rv-title="Lab City East Gate — The 3 cm Clipboard Jam (with Pocket-Watch Pigeon)" data-rv-grp="Lab City Wave 1 Art">
+        <div class="rv-hd"><b>Lab City East Gate · 3 cm Clipboard Jam</b><span class="rv-tag" style="background:#d97706">LIVE IN GATE</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'Lab City East Gate (34,17) · Plot Quest Gate',
+          title: 'The 3 cm Clipboard Jam',
+          theme: 'clue',
+          imgSrc: '/img/breadventure/px-labcity-gate-east.jpg?v=20261215',
+          imgAlt: 'Chunky 16-bit twin-tower Lab City East Gate with Clockfields windmill beyond, Newtonian guard wedged sideways in archway by oversized clipboard while a pocket-watch pigeon stares in disbelief',
+          aspect: '16/9',
+          badge: '📏 NEEDS: CAKE BRIEFING + 97 CM FOLDING HINGE + 3 CM ASSAY WAIVER',
+          body: '<i>“First-Lab drones shaved 3 cm off the Standard Metre, so this doorway is 3 cm narrower than my regulation clipboard!”</i>',
+          btnTxt: '📐 Fit 97 cm Folding Clipboard Rig →'
+        })}
+        ${rvVoteBlock('LAB-ART-EAST', 'Lab City East Gate — 3 cm Clipboard Jam', 'Any tweaks to the guard, clipboard gag, or pocket-watch pigeon?')}
+      </div>
+
+      <div class="rv-card" data-rv-id="LAB-ART-SOUTH" data-rv-title="Lab City South Gate — pH 6 vs pH 7 Pavement Quarantine" data-rv-grp="Lab City Wave 1 Art">
+        <div class="rv-hd"><b>Lab City South Gate · pH 6 vs pH 7 Quarantine</b><span class="rv-tag" style="background:#0284c7">LIVE IN GATE</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'Lab City South Gate (33,20) · Plot Quest Gate',
+          title: 'pH 6 vs. pH 7 Quarantine',
+          theme: 'clue',
+          imgSrc: '/img/breadventure/px-labcity-gate-south.jpg?v=20261215',
+          imgAlt: 'Chunky 16-bit Lab City South Gate with blue Shallows coast, two furious Periodic League inspectors kneeling on either side of one tiny puddle cordoned by 4 cones and hazard tape holding yellow-green vs emerald-green indicator strips',
+          aspect: '16/9',
+          badge: '🧪 NEEDS: DISTILLA\'S pH 7.00 ESPRESSO + PERIODIC INDICATOR VIAL',
+          body: '<i>“Do NOT step on that damp cobble! My colleague insists it\'s neutral pH 7, while my strips say acidic pH 6!”</i>',
+          btnTxt: '🧪 Present Calibrated pH 7 Kit →'
+        })}
+        ${rvVoteBlock('LAB-ART-SOUTH', 'Lab City South Gate — pH 6 vs pH 7', 'Any tweaks to Litmus, Phenol, the puddle cones, or indicator strips?')}
+      </div>
+
+      <div class="rv-card" data-rv-id="LAB-ART-MALL" data-rv-title="Captains Till &amp; Bell's Mall — Lab City Two-Tier Guild Emporium" data-rv-grp="Lab City Wave 1 Art">
+        <div class="rv-hd"><b>Captains Till &amp; Bell's Mall · Hub Emporium</b><span class="rv-tag" style="background:#16a34a">LIVE IN HUB</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'Lab City Hub (29,17) · Guild Emporium &amp; Notary Counter',
+          title: 'Captains Till &amp; Bell\'s Mall',
+          theme: 'day',
+          imgSrc: '/img/breadventure/px-labcity-mall.jpg?v=20261215',
+          imgAlt: 'Chunky 16-bit two-tier timber Pokémon-style RPG department store packed with potions, prisms, mushrooms, Sentient Pogo Stick, red Space Hopper, pixel shoppers and Captains Till and Bell holding a brass bell and green wax stamp',
+          aspect: '16/9',
+          badge: '🛍️ STEEDS · CHARMS · LOST &amp; FOUND · FORM 42-B NOTARY STAMP',
+          body: 'Two bustling timber tiers of prisms, potions, Gerald the Space Hopper, and the Sentient Pogo Stick — plus Captains Till &amp; Bell ready to counter-stamp your Form 42-B!',
+          btnTxt: '🛍️ Browse Mall &amp; Guild Hub →'
+        })}
+        ${rvVoteBlock('LAB-ART-MALL', 'Captains Till & Bell\'s Mall', 'Any tweaks to the emporium interior or shopkeepers?')}
+      </div>
+    </div>
+    ${secNoteBlock('ch3-lab-art', 'Wave 1 Lab City 16-Bit Pixel Art')}
   `);
 
   BLOCKS.push(`</div>`);

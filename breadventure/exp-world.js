@@ -206,7 +206,7 @@ const BL_EXP = (() => {
     { b: 'valley', c: 21, r: 10, name: 'Cascade Mist-Bank' },
     { b: 'valley', c: 24, r: 11, name: 'Millrace Terrace' },
     { b: 'valley', c: 19, r: 12, name: 'Control Monks\' Steps' },
-    { b: 'valley', c: 24, r: 13, name: 'Unbroken Beaker Glen' },
+    { b: 'valley', c: 21, r: 12, name: 'Glacial Moss Glen' },
     // Deep Fungal Woods (4)
     { b: 'fungal', c: 16, r: 15, name: 'Hyphae Clearing' },
     { b: 'fungal', c: 18, r: 18, name: 'Spore-Cap Canopy' },
@@ -308,10 +308,10 @@ const BL_EXP = (() => {
     { ly: 'place', c: 29, r: 17, ic: '🏛️', hubTab: 'guilds', name: 'Lab City · Mall & 4 Chapter Houses', desc: 'Central hub! Till & Bell\'s Mall, 4 Faction Chapter Houses & 4 bureaucratic gates (West: invasive-weed check · North: Form 42-B in black ink · East: 3 cm too narrow for the guard\'s clipboard · South: pH 6 vs pH 7 pavement quarantine).' },
     { ly: 'place', c: 28, r: 17, ic: '🥽', cakeLabCity: true, name: 'Professor Cake (Lab City Square)', desc: 'Confront Professor Cake beside Lab City Fountain with his sulphur-stained missing goggle from the Underworld Seal!' },
     { ly: 'event', c: 35, r: 15, ic: '✒️', vance: true, name: 'Prefect Vance (Clockfields Ambush)', desc: 'Crammer\'s operative Prefect Vance is ambushed by a hybrid off-syllabus Misconception — and their Red-Ink Stylus has jammed!' },
-    { ly: 'gate', c: 22, r: 18, ic: '🌿', cityGate: 'west', name: 'Lab City West Gate (Invasive-Weed Check)', desc: 'Compost Guild checkpoint — pass a quick Biology classification check to open Lab City\'s West Gate!' },
-    { ly: 'gate', c: 27, r: 12, ic: '📋', cityGate: 'north', name: 'Lab City North Gate (Form 42-B)', desc: 'Over-Polite Clerk demanding Form 42-B in black ink (or Prefect Vance\'s Stamped Pass)!' },
-    { ly: 'gate', c: 34, r: 17, ic: '📏', cityGate: 'east', name: 'Lab City East Gate (3 cm Clipboard Jam)', desc: 'Cut into Lab City\'s eastern stone wall — 3 cm too narrow for the Newtonian guard\'s clipboard! Pass a Physics check to turn it sideways.' },
-    { ly: 'gate', c: 33, r: 20, ic: '🧪', cityGate: 'south', name: 'Lab City South Gate (pH 6 vs pH 7)', desc: 'Cut into Lab City\'s southern stone wall — Periodic League inspectors arguing over a damp cobblestone! Settle the Chemistry pH dispute.' },
+    { ly: 'gate', c: 22, r: 18, ic: '🌿', cityGate: 'west', name: 'Lab City West Gate (Invasive-Weed Quarantine)', desc: 'Compost Guild quarantine checkpoint — bring Granny Mycelia\'s Pressed Specimen Permit from Compost Guildhall (17,17) after proving yourself at the Dormant Seed Vault or Misplaced Mitochondrion!' },
+    { ly: 'gate', c: 27, r: 12, ic: '📋', cityGate: 'north', name: 'Lab City North Gate (Form 42-B)', desc: 'Over-Polite Clerk demanding notarised Form 42-B in Carbon-Black Ink (from Town Hall, Apothecary & Till & Bell\'s Mall) OR Prefect Vance\'s Stamped Pass from Clockfields!' },
+    { ly: 'gate', c: 34, r: 17, ic: '📏', cityGate: 'east', name: 'Lab City East Gate (3 cm Clipboard Jam)', desc: 'Cut into Lab City\'s eastern stone wall — 3 cm too narrow for the guard\'s clipboard! Confront Professor Cake (28,17), forge a 97 cm Folding Brass Hinge (31,19) & get the Assay Office 3 cm Tolerance Waiver (30,14).' },
+    { ly: 'gate', c: 33, r: 20, ic: '🧪', cityGate: 'south', name: 'Lab City South Gate (pH 6 vs pH 7 Quarantine)', desc: 'Periodic League inspectors arguing over a damp cobblestone! Bring Distilla\'s Neutralised Espresso (42,28) + Standard Indicator Vial from Periodic League Hall (41,24) to settle it.' },
     { ly: 'place', c: 28, r: 19, ic: '🕳️', firstlab: true, name: 'Buried First Lab Hatch (Chapter 11)', desc: 'Beneath Lab City Fountain — M.A.R.V.-42, Half-Finished Lab Reports, Unattended Bunsens & the Pre-Spec Trio truth!' },
     { ly: 'place', c: 32, r: 18, ic: '🕊️', hubTab: 'pigeon', name: 'Barnaby\'s Perch & Lost-and-Found', desc: 'Pigeon Post fast-travel hub + daily lucky-dip Lost & Found micro-shop.' },
     { ly: 'place', c: 22, r: 12, ic: '🌿', spring: true, name: 'The Equilibrium Valley', desc: 'Peaceful waterfall valley on the Glacial River — daily Spring randomly triggers Oasis Rest (Full HP/Mana + 4 Moves) OR fills your portable Homeostasis Flask (drink anywhere for Heal + 2 Moves)!' },
@@ -613,6 +613,10 @@ const BL_EXP = (() => {
       @keyframes expFall{from{stroke-dashoffset:0}to{stroke-dashoffset:-24}}
       @keyframes expRipple{0%{transform:scale(.35);opacity:.95}100%{transform:scale(1.55);opacity:0}}
       @keyframes expMist{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-3px);opacity:.92}}
+      @keyframes expWalkX{0%,100%{transform:translateX(-26px)}50%{transform:translateX(26px)}}
+      @keyframes expWalkY{0%,100%{transform:translateY(-18px)}50%{transform:translateY(18px)}}
+      @keyframes expSteamUp{0%{transform:translateY(3px) scale(.45);opacity:0}30%{opacity:.82}100%{transform:translateY(-16px) scale(1.45);opacity:0}}
+      @keyframes expBeacon{0%{transform:scale(.55);opacity:.95}100%{transform:scale(1.85);opacity:0}}
       .exp-fall{animation:expFall .62s linear infinite}
       .exp-ripple{transform-box:fill-box;transform-origin:center;animation:expRipple 1.9s ease-out infinite}
       .exp-mist{transform-box:fill-box;transform-origin:center;animation:expMist 2.3s ease-in-out infinite}
@@ -621,7 +625,11 @@ const BL_EXP = (() => {
       .exp-float{animation:expFloat 2.8s ease-in-out infinite}
       .exp-flow{animation:expFlow 1.2s linear infinite}
       .exp-pulse{animation:expPulse 2s ease-in-out infinite}
-      @media(prefers-reduced-motion:reduce){.exp-bob,.exp-idle,.exp-float,.exp-flow,.exp-pulse,.exp-fall,.exp-ripple,.exp-mist{animation:none}}
+      .exp-walkx{animation:expWalkX 9.5s ease-in-out infinite}
+      .exp-walky{animation:expWalkY 8.2s ease-in-out infinite}
+      .exp-steamup{transform-box:fill-box;transform-origin:center;animation:expSteamUp 2.8s ease-out infinite}
+      .exp-beacon{transform-box:fill-box;transform-origin:center;animation:expBeacon 1.3s ease-out infinite}
+      @media(prefers-reduced-motion:reduce){.exp-bob,.exp-idle,.exp-float,.exp-flow,.exp-pulse,.exp-fall,.exp-ripple,.exp-mist,.exp-walkx,.exp-walky,.exp-steamup,.exp-beacon{animation:none}}
     </style>`, defMap = new Map(), defIdx = 0;
     const useProp = (href, x, y, sz, extra = '') => {
       if (!href) return '';
@@ -1033,6 +1041,100 @@ const BL_EXP = (() => {
     });
     if (wallInk) decor += `<g pointer-events="none">${wallInk}${wallMid}${wallTop}${wallCaps}</g>`;
 
+    // Bustling Lab City Street-Life Layer: animated fountain, bathhouse steam, market bunting, reopened golden window glow & strolling guild citizens!
+    let cityLife = '';
+    if (!fogOn || isVis(28, 17) || isVis(29, 17) || isVis(26, 15) || isVis(31, 18)) {
+      const f1 = n => n.toFixed(1);
+      // 1) Festive market bunting strung across Lab City Square & West/East Main Streets
+      const bunting = [
+        [[25, 17], [27, 17], ['#16a34a', '#facc15', '#38bdf8', '#ef4444']],
+        [[29, 17], [32, 17], ['#f59e0b', '#a855f7', '#22c55e', '#facc15']],
+        [[26, 15], [29, 15], ['#38bdf8', '#fde047', '#f43f5e', '#4ade80']]
+      ];
+      bunting.forEach(([a, b, cols]) => {
+        if (fogOn && (!isVis(a[0], a[1]) || !isVis(b[0], b[1]))) return;
+        const [x1, y1] = hPos(a[0], a[1]), [x2, y2] = hPos(b[0], b[1]);
+        const my = (y1 + y2) / 2 - 14;
+        cityLife += `<path pointer-events="none" d="M${f1(x1)},${f1(y1 - 18)} Q${f1((x1 + x2) / 2)},${f1(my + 7)} ${f1(x2)},${f1(y2 - 18)}" fill="none" stroke="#18181b" stroke-width="1" opacity=".65"/>`;
+        cols.forEach((col, i) => {
+          const t = (i + 1) / (cols.length + 1);
+          const bx = x1 + (x2 - x1) * t, by = (y1 - 18) + (y2 - y1) * t + Math.sin(t * Math.PI) * 5;
+          cityLife += `<polygon pointer-events="none" points="${f1(bx - 3)},${f1(by)} ${f1(bx + 3)},${f1(by)} ${f1(bx)},${f1(by + 5.5)}" fill="${col}" stroke="#18181b" stroke-width=".7"/>`;
+        });
+      });
+      // 2) Animated Lab City Central Fountain (28,17)
+      if (!fogOn || isVis(28, 17)) {
+        const [fx, fy] = hPos(28, 17);
+        cityLife += `<g pointer-events="none">
+          <ellipse cx="${f1(fx)}" cy="${f1(fy + 6)}" rx="15" ry="6.5" fill="#cbd5e1" stroke="#18181b" stroke-width="1.3"/>
+          <ellipse cx="${f1(fx)}" cy="${f1(fy + 5)}" rx="12" ry="4.5" fill="#38bdf8" stroke="#0369a1" stroke-width=".9"/>
+          <ellipse class="exp-ripple" cx="${f1(fx)}" cy="${f1(fy + 5)}" rx="9" ry="3.4" fill="none" stroke="#e0f2fe" stroke-width="1.2"/>
+          <path class="exp-pulse" d="M${f1(fx - 4)},${f1(fy + 3)} Q${f1(fx - 7)},${f1(fy - 5)} ${f1(fx)},${f1(fy - 7)} Q${f1(fx + 7)},${f1(fy - 5)} ${f1(fx + 4)},${f1(fy + 3)}" fill="none" stroke="#bae6fd" stroke-width="1.7" stroke-linecap="round"/>
+          <circle class="exp-mist" cx="${f1(fx)}" cy="${f1(fy - 8)}" r="2.2" fill="#ffffff"/>
+        </g>`;
+      }
+      // 3) Bunsen Bathhouse rising geothermal steam puffs (25,19)
+      if (!fogOn || isVis(25, 19)) {
+        const [bx, by] = hPos(25, 19);
+        cityLife += `<g pointer-events="none">
+          <circle class="exp-steamup" cx="${f1(bx - 5)}" cy="${f1(by - 14)}" r="3.6" fill="#f8fafc" opacity=".82"/>
+          <circle class="exp-steamup" style="animation-delay:-.9s" cx="${f1(bx + 2)}" cy="${f1(by - 16)}" r="4.2" fill="#e0f2fe" opacity=".8"/>
+          <circle class="exp-steamup" style="animation-delay:-1.8s" cx="${f1(bx + 7)}" cy="${f1(by - 13)}" r="3.2" fill="#ffffff" opacity=".78"/>
+        </g>`;
+      }
+      // 4) Warm golden lantern halos on every reopened Lab City building visited by the player!
+      const visitedCity = new Set((st && st.cityVisited) || []);
+      FLAVOUR_LANDMARKS.forEach(fl => {
+        if (!visitedCity.has(fl.id) || (fogOn && !isVis(fl.c, fl.r))) return;
+        const [lx, ly] = hPos(fl.c, fl.r);
+        cityLife += `<g pointer-events="none">
+          <circle class="exp-pulse" cx="${f1(lx)}" cy="${f1(ly - 2)}" r="17" fill="#fef08a" opacity=".28"/>
+          <circle cx="${f1(lx + 13)}" cy="${f1(ly - 16)}" r="5.2" fill="#16a34a" stroke="#111" stroke-width="1.1"/>
+          <text x="${f1(lx + 13)}" y="${f1(ly - 13)}" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fff">✓</text>
+        </g>`;
+      });
+      // 5) Bustling Animated Pixel Citizens, Couriers & Scholars strolling Lab City avenues!
+      // Starts at 7 lively regulars and grows to 12 as you reopen buildings & city gates!
+      const openGateCnt = Object.values((st && st.cityGates) || {}).filter(Boolean).length;
+      const crowdCount = Math.min(12, 7 + openGateCnt + Math.floor(visitedCity.size / 3));
+      const walkers = [
+        { c: 25, r: 17, axis: 'x', coat: '#16a34a', hat: '#fef08a', del: 0.0, dur: 9.2 },  // Compost botanist on West Main
+        { c: 28, r: 17, axis: 'x', coat: '#2563eb', hat: '#fde047', del: -2.4, dur: 8.6 }, // Periodic scholar at Fountain Square
+        { c: 31, r: 17, axis: 'x', coat: '#d97706', hat: '#e0f2fe', del: -5.1, dur: 10.1 },// Newtonian clockmaker near East Main
+        { c: 27, r: 15, axis: 'x', coat: '#7c3aed', hat: '#fbcfe8', del: -1.7, dur: 9.8 }, // Library archivist on North Blvd
+        { c: 30, r: 15, axis: 'x', coat: '#0ea5e9', hat: '#ffffff', del: -6.3, dur: 8.9 }, // Barnaby courier near Telegraph
+        { c: 26, r: 16, axis: 'y', coat: '#dc2626', hat: '#fef9c3', del: -3.2, dur: 7.8 }, // Town Hall messenger on West Cross
+        { c: 31, r: 18, axis: 'y', coat: '#059669', hat: '#fde68a', del: -4.5, dur: 8.4 }, // Mall shopper on East Cross
+        { c: 29, r: 19, axis: 'x', coat: '#f59e0b', hat: '#1e293b', del: -2.9, dur: 9.4 }, // Brass Foundry apprentice
+        { c: 24, r: 18, axis: 'y', coat: '#10b981', hat: '#dcfce7', del: -5.8, dur: 8.1 }, // Apothecary herbalist
+        { c: 28, r: 14, axis: 'x', coat: '#6366f1', hat: '#fef08a', del: -1.1, dur: 10.4 },// Assay clerk returning from audit
+        { c: 32, r: 16, axis: 'y', coat: '#ec4899', hat: '#ffffff', del: -4.0, dur: 7.6 }, // Tilted Meniscus patron
+        { c: 27, r: 19, axis: 'x', coat: '#0284c7', hat: '#bae6fd', del: -6.9, dur: 9.0 }  // Harbour sailor strolling up from Pier
+      ];
+      walkers.slice(0, crowdCount).forEach(w => {
+        if (fogOn && !isVis(w.c, w.r)) return;
+        const [wx, wy] = hPos(w.c, w.r);
+        const cls = w.axis === 'x' ? 'exp-walkx' : 'exp-walky';
+        cityLife += `<g pointer-events="none" transform="translate(${f1(wx)},${f1(wy + 3)})">
+          <g class="${cls}" style="animation-delay:${w.del}s;animation-duration:${w.dur}s">
+            <ellipse cx="0" cy="4.5" rx="4.2" ry="1.8" fill="#0005"/>
+            <rect x="-3" y="-3" width="6" height="6.5" rx="1" fill="${w.coat}" stroke="#18181b" stroke-width="1"/>
+            <rect x="-2.4" y="-7.5" width="4.8" height="4.6" rx="1" fill="#fde68a" stroke="#18181b" stroke-width=".9"/>
+            <rect x="-3" y="-9.2" width="6" height="2.2" rx=".8" fill="${w.hat}" stroke="#18181b" stroke-width=".8"/>
+          </g>
+        </g>`;
+      });
+    }
+    if (o.focusCoord && Array.isArray(o.focusCoord)) {
+      const [fc, fr] = o.focusCoord;
+      const [fx, fy] = hPos(fc, fr);
+      cityLife += `<g pointer-events="none">
+        <circle class="exp-beacon" cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="22" fill="none" stroke="#facc15" stroke-width="4"/>
+        <circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="16" fill="none" stroke="#111" stroke-width="3.5"/>
+        <circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="16" fill="none" stroke="#fef08a" stroke-width="2" stroke-dasharray="5 3"/>
+      </g>`;
+    }
+
     POIS.forEach((p, idx) => {
       if (!layers[p.ly] || (fogOn && !isVis(p.c, p.r))) return;
       const [x, y] = hPos(p.c, p.r);
@@ -1138,7 +1240,7 @@ const BL_EXP = (() => {
       labels += `<text data-zone="${z.id}" style="cursor:pointer;font:900 ${isSL ? 15 : 13.5}px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:2px;fill:${isSL ? '#fde047' : '#ffffff'};stroke:#1f2937;stroke-opacity:.86;stroke-width:3.6px;paint-order:stroke;opacity:.96" x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle">${escSvg(disp)}</text>`;
     });
 
-    return (defs ? `<defs>${defs}</defs>` : '') + sea + water + rims + land + ridges + coast + roads + bridges + decor + liveThings + scaleOverlay + reachLayer + markers + atmo + labels;
+    return (defs ? `<defs>${defs}</defs>` : '') + sea + water + rims + land + ridges + coast + roads + bridges + decor + liveThings + scaleOverlay + reachLayer + cityLife + markers + atmo + labels;
   }
 
   /* ==================== INTERACTIVE 60×38 VIEWPORT RENDERER ==================== */
@@ -1162,6 +1264,7 @@ const BL_EXP = (() => {
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
             <button type="button" class="btn" id="expFlaskBtn" hidden style="padding:4px 8px;font-size:12px;background:#bae6fd;color:#0c4a6e">🧪 Drink Flask (+2 Moves)</button>
+            <button type="button" class="btn" id="expQuestsBtn" style="padding:4px 8px;font-size:12px;background:#fef08a;color:#713f12">🧭 Quests</button>
             <button type="button" class="btn" id="expHubBtn" style="padding:4px 8px;font-size:12px;background:#dcfce7;color:#14532d">🏛 Hub</button>
             <button type="button" class="btn" id="expChainsBtn" style="padding:4px 8px;font-size:12px;background:#ede9fe;color:#4c1d95">⛓️ Chains</button>
             <button type="button" class="btn" id="expLabBtn" style="padding:4px 8px;font-size:12px;background:#fee2e2;color:#7f1d1d">🕳️ First Lab</button>
@@ -1242,7 +1345,7 @@ const BL_EXP = (() => {
             : `<b>⛔ Completely Blocked (${b === 'mtn' ? 'Impassable Mountain' : b}):</b> Cannot walk or hop onto this hex — follow a road, bridge, or mountain pass.`;
         return;
       }
-      // Lab City 4 Bureaucratic Gates (Saffron-City style): stepping onto a closed gate OR crossing Lab City's border in that direction triggers its 1-question check (0 moves wasted!)
+      // Lab City 4 Bureaucratic Gates (Pokémon Saffron-City style): stepping onto a closed gate OR crossing Lab City's border opens its plot quest checklist (0 moves wasted!)
       const cgPoi = POIS.find(p => p.c === c && p.r === r && p.cityGate);
       const curB = biomeAt(cur[0], cur[1]);
       let reqCityGate = cgPoi ? cgPoi.cityGate : null;
@@ -1254,8 +1357,8 @@ const BL_EXP = (() => {
         else if (['valley', 'static', 'sublimation', 'crammer'].includes(otherB)) reqCityGate = 'north';
       }
       if (reqCityGate && !(st.cityGates && st.cityGates[reqCityGate]) && typeof BL_END !== 'undefined' && BL_END.openCityGate) {
-        info.innerHTML = `<b>🚧 Lab City ${reqCityGate.toUpperCase()} Gate Closed:</b> Clear this bureaucratic check to pass (0 moves spent)!`;
-        BL_END.openCityGate(reqCityGate, hubPanel, draw);
+        info.innerHTML = `<b>🚧 Lab City ${reqCityGate.toUpperCase()} Gate Sealed:</b> Complete this gate's plot quest to open it permanently (0 moves spent)!`;
+        BL_END.openCityGate(reqCityGate, hubPanel, draw, focusHex);
         return;
       }
       // Enforce BOTH exact-hex AND zone-boundary Pacing Gates (impossible to walk around!)
@@ -1326,7 +1429,7 @@ const BL_EXP = (() => {
         return;
       }
       if (p.cityGate && typeof BL_END !== 'undefined' && BL_END.openCityGate) {
-        BL_END.openCityGate(p.cityGate, hubPanel, draw);
+        BL_END.openCityGate(p.cityGate, hubPanel, draw, focusHex);
         return;
       }
       if (p.gogglesQuest && typeof BL_END !== 'undefined' && BL_END.openGogglesWalkout) {
@@ -1379,6 +1482,15 @@ const BL_EXP = (() => {
       }
       if (!hubPanel) return;
       if (p.hubTab && typeof BL_SYS !== 'undefined') {
+        if (p.hubTab === 'guilds' && BL_SYS.grantKeyItem && BL_SYS.hasKeyItem) {
+          const stM = BL_SYS.load();
+          if (BL_SYS.hasKeyItem('blank_42b', stM) && !BL_SYS.hasKeyItem('mall_stamp', stM)) {
+            const gRes = BL_SYS.grantKeyItem('mall_stamp');
+            if (gRes.ok && !gRes.already) {
+              info.innerHTML = `<b>🔖 KEY ITEM RECEIVED: Captains Till &amp; Bell's Notary Stamp!</b> They cheerfully counter-stamp your Form 42-B for Lab City's North Gate!`;
+            }
+          }
+        }
         hubPanel.hidden = false;
         BL_SYS.renderHub(hubPanel, p.hubTab, draw, jumpZone);
       } else if (p.firstlab && typeof BL_END !== 'undefined') BL_END.openFirstLab(hubPanel, draw);
@@ -1386,8 +1498,24 @@ const BL_EXP = (() => {
       else if (p.den && typeof BL_END !== 'undefined') BL_END.openDen(p.den, hubPanel, draw);
       else if (typeof BL_DUN !== 'undefined' && (p.dun || p.shop || p.odd)) {
         if (p.dun) BL_DUN.openDungeon(p.dun, hubPanel, () => draw());
-        else if (p.shop) BL_DUN.openShop(p.shop, hubPanel, draw);
-        else if (p.odd) BL_DUN.openOddity(p.odd, hubPanel, draw);
+        else if (p.shop) {
+          if (typeof BL_SYS !== 'undefined' && BL_SYS.grantKeyItem) {
+            if (p.shop === 'distilla') {
+              const gRes = BL_SYS.grantKeyItem('distilla_espresso');
+              if (gRes.ok && !gRes.already) info.innerHTML = `<b>☕ KEY ITEM RECEIVED: Distilla's Neutralised Espresso!</b> Brewed to an exact pH 7.00 reference standard for Lab City's South Gate!`;
+            } else if (p.shop === 'kiln') {
+              const gRes = BL_SYS.grantKeyItem('indicator_vial');
+              if (gRes.ok && !gRes.already) info.innerHTML = `<b>🧪 KEY ITEM RECEIVED: Standard Universal Indicator Vial!</b> Calibrated by Periodic League Hall to settle Lab City's South Gate pH dispute!`;
+            }
+          }
+          BL_DUN.openShop(p.shop, hubPanel, draw);
+        } else if (p.odd) {
+          if (p.odd === 'mendel' && typeof BL_SYS !== 'undefined' && BL_SYS.markCornerVisited) {
+            const cRes = BL_SYS.markCornerVisited('mendel');
+            if (cRes.ok && !cRes.already) info.innerHTML = `<b>🧭 Four-Corner Field Survey (SW):</b> Logged <b>Skipper Mendel's Pea-Pod Sloop (4,29)</b> (${cRes.count}/4 corners)!`;
+          }
+          BL_DUN.openOddity(p.odd, hubPanel, draw);
+        }
       } else if (p.cakelab) {
         const cakePort = (typeof ADV !== 'undefined' && ADV.icon) ? ADV.icon('prof') : '';
         expPopup({
@@ -1404,8 +1532,21 @@ const BL_EXP = (() => {
           secondaryBtn: opts.onBack ? 'Stay on continent' : ''
         });
       } else if (p.guildhall === 'gh_bio') {
-        const stNow = (typeof BL_SYS !== 'undefined') ? BL_SYS.load() : { guilds: { bio: 1 } };
+        const stNow = (typeof BL_SYS !== 'undefined') ? BL_SYS.load() : { guilds: { bio: 1 }, questsDone: [], bossesDefeated: [], keyItems: [] };
         const rank = (stNow.guilds && stNow.guilds.bio) || 1;
+        const provedRoots = (stNow.questsDone || []).includes('uw1') || (stNow.bossesDefeated || []).includes('mito');
+        let permitLine = '';
+        if (typeof BL_SYS !== 'undefined' && BL_SYS.grantKeyItem && provedRoots && !BL_SYS.hasKeyItem('botany_permit', stNow)) {
+          const gRes = BL_SYS.grantKeyItem('botany_permit');
+          if (gRes.ok) {
+            permitLine = `<p style="padding:7px 9px;background:#dcfce7;border:2px solid #16a34a;color:#14532d"><b>🌿 KEY ITEM EARNED: Granny Mycelia's Pressed Specimen Permit!</b> Present this at <b>Lab City West Gate (22,18)</b> to open the quarantine checkpoint permanently!</p>`;
+            draw();
+          }
+        } else if (typeof BL_SYS !== 'undefined' && BL_SYS.hasKeyItem && BL_SYS.hasKeyItem('botany_permit', stNow)) {
+          permitLine = `<p style="padding:6px 9px;background:#ecfdf5;border:1.5px solid #16a34a;color:#14532d"><b>✓ Specimen Permit Issued:</b> Show it to Bramble at <b>Lab City West Gate (22,18)</b>!</p>`;
+        } else {
+          permitLine = `<p style="padding:7px 9px;background:#fef9c3;border:1.5px solid #ca8a04;color:#713f12"><b>🌿 West Gate Quest:</b> Need a Pressed Specimen Permit to enter Lab City? Clear the <b>Dormant Seed Vault (15,19)</b> OR calm <b>The Misplaced Mitochondrion (15,15)</b>, then return here and Granny Mycelia will sign it!</p>`;
+        }
         const gPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'granny_mycelia')[0] || {}).src) || '';
         const bPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'bio_bramble')[0] || {}).src) || '';
         expPopup({
@@ -1416,7 +1557,7 @@ const BL_EXP = (() => {
           portrait: gPort,
           pics: bPort ? [{ src: bPort, w: 72, alt: 'Bramble' }] : [],
           badge: `🍄 COMPOST GUILD · RANK ${rank} · BIOLOGY SPECIALISTS`,
-          body: `<p>Warm mycelial lanterns hang under a giant toadstool dome. <b>Granny Mycelia</b> brews nettle tea while <b>Bramble</b> trims an over-enthusiastic climbing fern.</p>
+          body: `${permitLine}<p>Warm mycelial lanterns hang under a giant toadstool dome. <b>Granny Mycelia</b> brews nettle tea while <b>Bramble</b> trims an over-enthusiastic climbing fern.</p>
             <p><i>“Welcome, seedling! The roots beneath our floor have been shivering all year — Sporomaw is wide awake down under the Seed Vault, and those Crammer's bureaucrats are still acting like <b>Dead Wood</b>!”</i></p>`,
           choices: [
             { label: '🍄 “Tell me about Sporomaw beneath the Dormant Seed Vault.”', reply: '<b>Granny Mycelia:</b> <i>“Sporomaw isn\'t a monster — it\'s the continent\'s mycelial nutrient cycle! Every giant fern in the Old Mini Greenhouse is one of its nerve-endings reacting to leaked First-Lab nutrients.”</i>' },
@@ -1473,6 +1614,7 @@ const BL_EXP = (() => {
           secondaryBtn: 'Close'
         });
       } else if (p.npcSprite === 'hark_toad') {
+        if (typeof BL_SYS !== 'undefined' && BL_SYS.markCornerVisited) BL_SYS.markCornerVisited('hark');
         if (typeof BL_END !== 'undefined' && BL_END.openHarkChallenge) {
           BL_END.openHarkChallenge(hubPanel, draw);
         } else {
@@ -1494,6 +1636,15 @@ const BL_EXP = (() => {
       }
     }
 
+    let focusCoord = null, focusTimer = null;
+    function focusHex(fc, fr) {
+      focusCoord = [fc, fr];
+      if (focusTimer) clearTimeout(focusTimer);
+      draw();
+      applyZoom('1.4', fc, fr);
+      focusTimer = setTimeout(() => { focusCoord = null; draw(); }, 4800);
+    }
+
     function draw() {
       const st = (typeof BL_SYS !== 'undefined') ? BL_SYS.load() : { at: '20,28', visited: ['20,28'], steeds: [] };
       const cur = unkey(st.at);
@@ -1505,10 +1656,16 @@ const BL_EXP = (() => {
         const adminFree = (typeof ADV !== 'undefined' && ADV.adminFreeMoves && ADV.adminFreeMoves());
         hudStats.textContent = `🪙 ${BL_SYS.getCoins()}c · 👣 ${adminFree ? '∞' : BL_SYS.getMoves()} moves · 📍 (${cur[0]},${cur[1]})`;
       }
+      const qBtn = containerEl.querySelector('#expQuestsBtn');
+      if (qBtn) {
+        const ki = (st.keyItems || []).length;
+        const gOpen = Object.values(st.cityGates || {}).filter(Boolean).length;
+        qBtn.textContent = ki > 0 ? `🧭 Quests (${ki} 🔑 · ${gOpen}/4)` : `🧭 Quests (${gOpen}/4)`;
+      }
       const flkBtn = containerEl.querySelector('#expFlaskBtn');
       if (flkBtn) flkBtn.hidden = !(st && st.eqFlask > 0);
       svg.innerHTML = renderContinentSVG({
-        wxId: wx.id, fogOn, isVis, layers, state: st, cur, isWalkable: isWalkableBiome, kevin, exam
+        wxId: wx.id, fogOn, isVis, layers, state: st, cur, isWalkable: isWalkableBiome, kevin, exam, focusCoord
       });
 
       svg.querySelectorAll('[data-hex]').forEach(el => el.onclick = () => {
@@ -1604,6 +1761,11 @@ const BL_EXP = (() => {
         if (didDrag) return;
         const f = FLAVOUR_LANDMARKS[+el.dataset.flavour]; if (!f) return;
         info.innerHTML = `<b>🏛️ Landmark · ${escSvg(f.name)}</b> (${f.c},${f.r}) — ${escSvg(f.desc)}`;
+        const canInteract = (isDev && !fogOn) || hexDist(cur, [f.c, f.r]) <= 1;
+        if (typeof BL_END !== 'undefined' && BL_END.openLandmark) {
+          BL_END.openLandmark(f, hubPanel, draw, focusHex, canInteract);
+          return;
+        }
         const arr = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve) ? window.BV_STUDIO.resolve('world', f.key) : [];
         const src = arr && arr[0] ? arr[0].src : '';
         expPopup({ kicker: `Scenic Landmark · (${f.c},${f.r})`, title: f.name, theme: 'clue', pics: src ? [{ src, w: 92, alt: f.name }] : [], body: `<p>${f.desc}</p>`, btn: 'Back to the continent →' });
@@ -1714,6 +1876,10 @@ const BL_EXP = (() => {
       draw();
       info.innerHTML = `<b>🛠 Staging Test Boost:</b> +5 moves &amp; +100 coins added!`;
     };
+    const questsBtn = containerEl.querySelector('#expQuestsBtn');
+    if (questsBtn && hubPanel && typeof BL_END !== 'undefined' && BL_END.openQuests) {
+      questsBtn.onclick = () => BL_END.openQuests(hubPanel, draw, focusHex);
+    }
     if (hubBtn && hubPanel && typeof BL_SYS !== 'undefined') {
       hubBtn.onclick = () => {
         hubPanel.hidden = !hubPanel.hidden;
@@ -1753,7 +1919,7 @@ const BL_EXP = (() => {
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
     window.addEventListener('keydown', onKey);
-    containerEl._expCleanup = () => { window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp); window.removeEventListener('keydown', onKey); };
+    containerEl._expCleanup = () => { if (focusTimer) clearTimeout(focusTimer); window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp); window.removeEventListener('keydown', onKey); };
 
     const startPos = (typeof BL_SYS !== 'undefined') ? unkey(BL_SYS.load().at) : [20, 28];
     _activeDraw = draw;
