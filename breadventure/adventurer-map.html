@@ -91,6 +91,15 @@
 
 /* map */
 .mapwrap{position:relative;border:2px solid var(--ink);background:var(--sea)}
+.mapwrap.carrying #map .hit{cursor:crosshair}
+.mapwrap.carrying #map .hit:hover{fill:#a855f755}
+.carrybar{background:#3b0764;color:#fff;border:2px solid #111;border-bottom:0;padding:8px 11px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;font-size:13.5px}
+.carrybar[hidden]{display:none}
+.carrybar .cb-who{display:flex;align-items:center;gap:8px;font-weight:700}
+.carrybar .cb-who img{width:28px;height:34px;image-rendering:pixelated;border:1.5px solid #facc15;background:#581c87;border-radius:4px}
+.carrybar .cb-ctrls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.carrybar select,.carrybar input{font:600 13px Barlow,Arial,sans-serif;padding:4px 7px;border:2px solid #111;background:#fff;color:#111;border-radius:3px}
+.carrybar input{width:min(220px,56vw)}
 .mapscroll{overflow:auto;-webkit-overflow-scrolling:touch;max-height:calc(100vh - 140px)}
 #map{display:block;width:100%;height:auto;min-height:340px;background:var(--sea);user-select:none;-webkit-user-select:none}
 @media(max-width:760px){.mapscroll{max-height:none}#map{width:1000px}}
@@ -156,6 +165,7 @@ table.st th{background:var(--soft)}
 <div class="wrap">
   <div class="gate" id="gate" hidden></div>
   <div class="hud" id="hud"></div>
+  <div class="carrybar" id="carryBar" hidden></div>
   <div id="expWrap" hidden style="margin-bottom:12px"></div>
   <div class="mapwrap" id="liveMapWrap">
     <div class="questbar" id="questbar"></div>
@@ -230,7 +240,7 @@ table.st th{background:var(--soft)}
 <script src="questing-engine.js?v=20261215"></script>
 <script src="adventurer-items.js?v=20261214"></script>
 <script src="adventurer-pixel.js?v=20261214"></script>
-<script src="bland.js?v=20261214"></script>
+<script src="bland.js?v=20261215b"></script>
 <script src="exp-sprites.js?v=20261214e"></script>
 <script src="exp-world.js?v=20261215b"></script>
 <script src="exp-systems.js?v=20261215b"></script>
@@ -586,6 +596,10 @@ function renderMap() {
       if (pv.length > left) route += `<polyline points="${pv.slice(left - 1).map(pts).join(' ')}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 10" opacity=".5"/>`; }
   }
   if (sel) { const [x, y] = center(...unkey(sel)); route += `<polygon points="${hexPts(x, y, HEXR - 1)}" fill="none" stroke="#fff" stroke-width="3.5"/><polygon points="${hexPts(x, y, HEXR - 1)}" fill="none" stroke="#111" stroke-width="1"/>`; }
+  if (carrying && layerOf(carrying.at) === LAYER) {
+    const [cx, cy] = center(...unkey(carrying.at));
+    route += `<polygon points="${hexPts(cx, cy, HEXR - 2)}" fill="#a855f733" stroke="#facc15" stroke-width="3.5" stroke-dasharray="5 3"><animate attributeName="stroke-dashoffset" from="0" to="16" dur=".9s" repeatCount="indefinite"/></polygon>`;
+  }
 
   /* trodden footpaths on the surface & rusted mine-cart rails in the Underworld (only across uncovered squares!) */
   if (DARK) {
@@ -1177,6 +1191,16 @@ function renderAdmin() {
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">
         ${[['', 'Auto'], ['flex', '💪 Flex'], ['dave', '🧪 Dave'], ['vend0', '🤖 V.E.N.D.-0'], ['safety', '🦺 Safety']].map(([id, lbl]) => `<button class="btn ${(o.roamer || '') === id ? 'gold' : 'alt'}" data-adroam="${id}" style="padding:3px 8px;font-size:12.5px">${lbl}</button>`).join('')}
       </div></div>
+    <div class="loot" style="background:#f5f3ff;border:2px solid #7c3aed;padding:7px 9px;margin-top:8px">
+      <b>🌪️ Pick up &amp; whisk a player:</b>
+      ${shared && PEOPLE.length ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;align-items:center">
+        <select id="adWhiskSel" style="flex:1;min-width:140px;font:600 13px Barlow,Arial;padding:4px 6px;border:2px solid #111;background:#fff">
+          ${PEOPLE.slice().sort((a, b) => a.nick.localeCompare(b.nick)).map(p => `<option value="${esc(p.uid)}">${esc(p.nick)} — ${esc(sqName(S.people[p.i]))}${layerOf(S.people[p.i]) ? ' (Underworld)' : ''}</option>`).join('')}
+        </select>
+        <button class="btn gold" id="adWhiskPick" style="padding:4px 9px;font-size:13px">🧙 Pick up</button>
+      </div>` : `<div class="cap" style="margin-top:3px">${shared ? 'No other players on the map yet.' : 'Sign in online to pick up players.'}</div>`}
+      <div style="margin-top:6px"><button class="btn alt" id="adWhiskPrev" style="padding:3px 8px;font-size:12px">👁️ Preview Hitchhiker popup</button></div>
+    </div>
     <div class="act" style="display:flex;flex-wrap:wrap;gap:6px">
       <button class="btn alt" id="adLift" ${S.under ? 'disabled' : ''}>${ui('lift')} ${S.under ? 'Underworld lift open' : 'Open the Underworld lift for me'}</button>
       <button class="btn alt" id="adJump">${layerOf(S.at) ? '⬆ Jump to Cakelab' : '⬇ Jump to Underworld'}</button>
@@ -1198,6 +1222,14 @@ function renderAdmin() {
   $('adJump').onclick = () => { const to = layerOf(S.at) ? BL.HOME : LIFT; S.under = true; S.at = to; if (!S.visited.includes(to)) S.visited.push(to); peek = null; apply(layerOf(to) ? '⬇ Teleported to the Underworld Mine Lift.' : '⬆ Teleported back to the Cakelab.'); renderLegend(); centreOnMe(); };
   $('adHeal').onclick = () => { const s = ADV.stats(); S.health = s.hp; S.mana = s.mana; apply('Full Health and mana.'); };
   $('adFlex').onclick = () => { S.wrestleDay = null; apply('🔄 Today\'s roaming encounter reset — ready to challenge again!'); };
+  if ($('adWhiskPick')) $('adWhiskPick').onclick = () => {
+    const uid = $('adWhiskSel') && $('adWhiskSel').value;
+    const target = PEOPLE.find(x => x.uid === uid);
+    if (target) startCarry(target);
+  };
+  if ($('adWhiskPrev')) $('adWhiskPrev').onclick = () => {
+    showWhiskPopup({ id: 'preview', from: S.at, to: '2,2', style: 'random', by: ADV.nick(), note: 'Don\'t forget your towel!' });
+  };
   $('panel').querySelectorAll('[data-adroam]').forEach(b => b.onclick = () => {
     ADV.setAdmin({ roamer: b.dataset.adroam });
     apply(`Roaming visitor set to ${b.dataset.adroam ? curRoamer().name : 'Daily Auto-Rotation'}.`);
@@ -1227,7 +1259,9 @@ function renderPerson(who) {
     ${!me && shared && at === S.at && ADV.can('help') ? `<div class="loot"><b>You're on the same square.</b> Help them out:</div><div class="act" style="display:flex;flex-wrap:wrap;gap:6px">
       <button class="btn ${S.mana >= costOf(3) ? 'green' : 'alt'}" data-aid="heal" ${S.mana >= costOf(3) ? '' : 'disabled'}>${ui('patch')} Patch them up (${costOf(3)} mana, +${patchHeal()} Health)</button>
       ${Object.entries(BL.BREWS).filter(([id]) => S.brews[id] > 0).map(([id, b]) => `<button class="btn gold" data-aid="${id}">Give ${ui(b.px)} ${b.name}</button>`).join('')}</div><div class="cap" id="aidMsg"></div>`
-      : !me && shared && at !== S.at && ADV.can('help') ? `<p class="cap">Stand on the same square to patch them up or give them a brew.</p>` : ''}`;
+      : !me && shared && at !== S.at && ADV.can('help') ? `<p class="cap">Stand on the same square to patch them up or give them a brew.</p>` : ''}
+    ${!me && IS_ADMIN() && shared ? `<div class="act" style="margin-top:10px;padding-top:8px;border-top:1.5px dashed #a855f7"><button class="btn" id="pWhiskBtn" style="background:#7c3aed;color:#fff;border-color:#111;width:100%">🌪️ Pick up &amp; whisk ${esc(p.nick)} somewhere else…</button></div>` : ''}`;
+  if ($('pWhiskBtn')) $('pWhiskBtn').onclick = () => startCarry(p);
   $('panel').querySelectorAll('[data-aid]').forEach(b => b.onclick = async () => {
     if (!shared || !isActiveTab() || actionBusy) return;
     const id = b.dataset.aid;
@@ -1266,12 +1300,184 @@ function renderLegend() {
     .map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') + `<span><img src="${icon('chest', BL.CHESTS.gold.col)}" width="16" style="image-rendering:pixelated;vertical-align:-3px"> Treasure chest (you can see them through the fog)</span><span>Hover or tap a square for details.</span>`;
 }
 
+/* ==================== ADMIN PICK-UP & HITCHHIKER'S WHISKED-AWAY RELOCATOR ==================== */
+let carrying = null;
+const seenWhiskIds = new Set();
+const WHISK_STYLES = {
+  tornado: {
+    label: '🌪️ Unscheduled Micro-Tornado',
+    kicker: 'Breadventure Meteorological Advisory · Improbability Level 42',
+    title: 'Whisked Away by an Unscheduled Tornado!',
+    badge: (f, t) => `🌪️ BLOWN FROM ${f} → ${t}`,
+    body: (f, t) => `A small, mildly apologetic cyclone swooped straight through <b>${f}</b>, briefly borrowed your hat, spun you clockwise past a startled sheep, and politely deposited you at <b>${t}</b> — miraculously without spilling a single drop of tea.`
+  },
+  wizard: {
+    label: '🧙 Suspiciously Familiar Wizard',
+    kicker: 'Unauthorised Arcane Relocation · Form 42-Z Waived',
+    title: 'Yoinked by a Passing Wizard!',
+    badge: (f, t) => `🧙 ARCANE YOINK: ${f} → ${t}`,
+    body: (f, t, by) => `A tall wizard wearing starry robes, suspiciously familiar teacher shoes, and far too much confidence scooped you clean off <b>${f}</b> with a casual flick of a staff, muttered something about <i>“experimental calibration”</i>, and plopped you gently down at <b>${t}</b>!${by ? ` (Wait… didn't that wizard look an awful lot like <b>${esc(by)}</b>?)` : ''}`
+  },
+  improbability: {
+    label: '🐋 Infinite Improbability Drive',
+    kicker: 'The Hitchhiker\'s Guide to Breadventure Land · Entry 42',
+    title: 'Sudden Improbability Relocation!',
+    badge: (f, t) => `🐋 PROBABILITY 1 IN 2⁴²: ${f} → ${t}`,
+    body: (f, t) => `For 0.42 seconds, the probability of you still standing on <b>${f}</b> dropped to one in two to the power of a very heavy IGCSE textbook. Alongside a mildly confused bowl of petunias (which thought only, <i>“Oh no, not again”</i>), you popped smoothly into existence at <b>${t}</b>. <b>Don't Panic</b> — you still have your towel.`
+  },
+  pigeon: {
+    label: '🕊️ Giant Delivery Pigeon',
+    kicker: 'Barnaby\'s Express Parcel Mix-Up · First Class',
+    title: 'Misdelivered by Giant Pigeon!',
+    badge: (f, t) => `🕊️ SPECIAL DELIVERY: ${f} → ${t}`,
+    body: (f, t) => `One of Barnaby's unusually muscular carrier pigeons mistook your backpack for an urgent parcel addressed to <b>${t}</b>, hoisted you straight off <b>${f}</b> by your collar, and dropped you neatly on arrival with a deafening, proud <i>“COO!”</i>`
+  },
+  portal: {
+    label: '🌀 3 cm-Off Science Portal',
+    kicker: 'First-Lab Teleportation Incident · 3 cm Calibration Error',
+    title: 'Tumbled Through a 3 cm-Off Portal!',
+    badge: (f, t) => `🌀 WORMHOLE DETOUR: ${f} → ${t}`,
+    body: (f, t) => `Because automated First-Lab drones once shaved 3 cm off the Standard Metre, a stray brass wormhole opened right beneath <b>${f}</b>, whisked you past a humming sourdough starter, and popped you out cleanly at <b>${t}</b> (roughly four minutes early).`
+  },
+  crane: {
+    label: '🛸 Giant Invisible Claw Machine',
+    kicker: 'Cosmic Arcade Intervention · Insert Coin',
+    title: 'Scooped by a Giant Invisible Claw!',
+    badge: (f, t) => `🛸 ARCADE DROP: ${f} → ${t}`,
+    body: (f, t) => `With an ominous arcade <i>CLACK-WHIRR</i>, a gigantic translucent claw descended from the clouds above <b>${f}</b>, miraculously failed to drop you halfway across the lake, and set you down safely at <b>${t}</b> like a prized plushie.`
+  }
+};
+const WHISK_KEYS = Object.keys(WHISK_STYLES);
+
+function canDropAt(k) {
+  const [c, r] = unkey(k);
+  return inMap(c, r) && !isWater(c, r) && !(LAND[T_AT(c, r)] || {}).sealed;
+}
+function renderCarryBar() {
+  const bar = $('carryBar'), mw = $('liveMapWrap');
+  if (!bar) return;
+  if (!carrying) {
+    bar.hidden = true;
+    if (mw) mw.classList.remove('carrying');
+    return;
+  }
+  bar.hidden = false;
+  if (mw) mw.classList.add('carrying');
+  const styleVal = carrying.style || 'random';
+  const noteVal = carrying.note || '';
+  bar.innerHTML = `<div class="cb-who">
+      <img src="${carrying.fig}" alt="">
+      <div><b>🧙 Carrying ${esc(carrying.nick)}</b> <span style="color:#fde047">(from ${esc(sqName(carrying.at))})</span>
+      <div style="font-size:12px;color:#e9d5ff;font-weight:600">Click any non-water, non-rock square on the map to drop them there!</div></div>
+    </div>
+    <div class="cb-ctrls">
+      <select id="cbStyle" aria-label="Whisk style">
+        <option value="random" ${styleVal === 'random' ? 'selected' : ''}>🎲 Random Hitchhiker Chaos</option>
+        ${WHISK_KEYS.map(k => `<option value="${k}" ${styleVal === k ? 'selected' : ''}>${WHISK_STYLES[k].label}</option>`).join('')}
+      </select>
+      <input type="text" id="cbNote" maxlength="120" value="${esc(noteVal)}" placeholder="Optional note pinned to collar…">
+      <button type="button" class="btn alt" id="cbLayer" style="padding:4px 8px;font-size:12.5px">${LAYER ? '⬆ Drop on Surface' : '⬇ Drop in Underworld'}</button>
+      <button type="button" class="btn gold" id="cbPrev" style="padding:4px 8px;font-size:12.5px">👁️ Preview</button>
+      <button type="button" class="btn alt" id="cbCancel" style="padding:4px 8px;font-size:12.5px">✕ Cancel</button>
+    </div>`;
+  $('cbStyle').onchange = e => { if (carrying) carrying.style = e.target.value; };
+  $('cbNote').oninput = e => { if (carrying) carrying.note = e.target.value; };
+  $('cbLayer').onclick = () => {
+    const nextL = LAYER ? 0 : 1;
+    peek = nextL === layerOf(S.at) ? null : nextL;
+    renderAll(); renderLegend(); renderCarryBar();
+  };
+  $('cbPrev').onclick = () => {
+    if (!carrying) return;
+    showWhiskPopup({ id: 'preview', from: carrying.at, to: S.at, style: carrying.style || 'random', by: ADV.nick(), note: carrying.note || '' });
+  };
+  $('cbCancel').onclick = () => cancelCarry();
+}
+function startCarry(p) {
+  if (!IS_ADMIN() || !shared || !p) return;
+  carrying = { uid: p.uid, nick: p.nick, fig: p.fig, at: S.people[p.i] || BL.HOME, style: 'random', note: '' };
+  sel = null;
+  $('panel').classList.remove('on');
+  renderCarryBar();
+  renderMap();
+  toast(`🧙 Picked up <b>${esc(p.nick)}</b> — click any walkable square to whisk them there!`);
+}
+function cancelCarry() {
+  if (!carrying) return;
+  carrying = null;
+  renderCarryBar();
+  renderMap();
+}
+async function dropCarriedAt(k) {
+  if (!carrying || !IS_ADMIN() || !shared) return;
+  if (!canDropAt(k)) { toast('⛔ Cannot drop a player into water or solid rock — pick a walkable square!'); return; }
+  const target = Object.assign({}, carrying);
+  carrying = null;
+  renderCarryBar();
+  try {
+    await BL.whiskPlayer(target.uid, k, { style: target.style || 'random', by: ADV.nick(), note: target.note || '' });
+    buildPeople();
+    renderAll();
+    const chosen = target.style === 'random' ? '🎲 Hitchhiker Chaos' : (WHISK_STYLES[target.style] ? WHISK_STYLES[target.style].label : target.style);
+    toast(`✨ Whisked <b>${esc(target.nick)}</b> to <b>${esc(sqName(k))}</b> (${chosen})! They'll see the popup on next sync.`);
+  } catch (e) {
+    toast('Could not whisk player: ' + esc(e && e.message ? e.message : e));
+    renderAll();
+  }
+}
+function showWhiskPopup(w, onDone) {
+  if (!w || typeof ADV === 'undefined' || !ADV.storyPopup) { if (onDone) onDone(); return; }
+  let stKey = w.style;
+  if (!stKey || !WHISK_STYLES[stKey]) {
+    let h = 0; const seed = String(w.id || Date.now());
+    for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    stKey = WHISK_KEYS[h % WHISK_KEYS.length];
+  }
+  const tpl = WHISK_STYLES[stKey];
+  const fromNm = w.from ? sqName(w.from) : 'somewhere nearby';
+  const toNm = w.to ? sqName(w.to) : sqName(S.at);
+  const noteBox = w.note ? `<p style="padding:8px 10px;background:#fef08a;border:2px solid #111;color:#111;margin-top:8px"><b>📜 Note pinned to your collar:</b> <i>“${esc(w.note)}”</i></p>` : '';
+  ADV.storyPopup({
+    kicker: tpl.kicker,
+    title: tpl.title,
+    theme: 'clue',
+    panel: '/img/breadventure/px-whisk-away.jpg',
+    panelAlt: 'Whisked away by a magical tornado, wizard hat, bowl of petunias and baffled pigeon',
+    badge: tpl.badge(fromNm.toUpperCase(), toNm.toUpperCase()),
+    body: `<p>${tpl.body(esc(fromNm), esc(toNm), w.by)}</p>${noteBox}<p class="small" style="color:#52525b;margin-top:6px">If you were camped at a boss, your packed camp moves were tucked safely back into your pockets.</p>`,
+    btn: "Don't Panic — look around →",
+    onAction: onDone
+  });
+}
+async function checkPendingWhisk(onDone) {
+  const my = BL.me && BL.me();
+  const w = my && my.whisk;
+  if (!w || !w.id || seenWhiskIds.has(w.id)) { if (onDone) onDone(); return false; }
+  seenWhiskIds.add(w.id);
+  try { await BL.saveMine({ whisk: null }, { raw: true }); } catch (e) {}
+  peek = null;
+  renderAll();
+  renderLegend();
+  centreOnMe();
+  showWhiskPopup(w, onDone);
+  return true;
+}
+
 /* tooltip on hover (mouse only) */
 const tip = $('tip'), wrap = document.querySelector('.mapwrap');
 svg.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
   const pp = e.target.closest && e.target.closest('.pp');
   let k = e.target.dataset && e.target.dataset.k;
+  if (carrying) {
+    if (!k && pp && pp.dataset.k2) k = pp.dataset.k2;
+    if (!k && pp && pp.dataset.p !== undefined) k = pp.dataset.p === 'me' ? S.at : S.people[+pp.dataset.p];
+    if (!k) { tip.style.display = 'none'; return; }
+    const ok = canDropAt(k);
+    tip.innerHTML = ok
+      ? `<b>🌪️ Drop ${esc(carrying.nick)} here</b><small>${esc(sqName(k))} (${k}) · click to whisk!</small>`
+      : `<b>⛔ Can't drop here</b><small>Water or solid rock (${k})</small>`;
+  } else {
   if (pp && pp.dataset.p !== undefined) {
     const me = pp.dataset.p === 'me', p = me ? null : PEOPLE[+pp.dataset.p];
     tip.innerHTML = `<b>${esc(me ? ADV.nick() + ' (you)' : p.nick)}</b><small>Level ${me ? ADV.stats().l : p.lvl} · click for details</small>`;
@@ -1286,6 +1492,7 @@ svg.addEventListener('pointermove', e => {
   if (reachable().has(k)) extra += ' · click to move'; else if (S.moves > 0 && visibleSet().has(k) && walkable(...unkey(k))) extra += ' · click for the way there';
   tip.innerHTML = `<b>${D.name}</b><small>${extra}</small>`;
   }
+  }
   tip.style.display = 'block';
   const b = wrap.getBoundingClientRect(), tw = tip.offsetWidth;
   let lx = e.clientX - b.left + 14, ly = e.clientY - b.top + 14;
@@ -1295,6 +1502,13 @@ svg.addEventListener('pointermove', e => {
 svg.addEventListener('pointerleave', () => tip.style.display = 'none');
 svg.addEventListener('click', e => {
   const pp = e.target.closest && e.target.closest('.pp');
+  if (carrying) {
+    let dk = e.target.dataset && e.target.dataset.k;
+    if (!dk && pp && pp.dataset.k2) dk = pp.dataset.k2;
+    if (!dk && pp && pp.dataset.p !== undefined) dk = pp.dataset.p === 'me' ? S.at : S.people[+pp.dataset.p];
+    if (dk) dropCarriedAt(dk);
+    return;
+  }
   if (pp && pp.dataset.p !== undefined) { sel = null; renderMap(); renderPerson(pp.dataset.p === 'me' ? 'me' : +pp.dataset.p); return; }
   if (pp && pp.dataset.k2) { sel = pp.dataset.k2; renderAll(); return; }
   const k = e.target.dataset && e.target.dataset.k; if (!k) return;
@@ -1303,6 +1517,7 @@ svg.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || /TEXTAREA|INPUT|SELECT/.test((e.target && e.target.tagName) || '')) return;
   if (e.key === 'Escape') {
+    if (carrying) { cancelCarry(); return; }
     if (document.querySelector('.advstory')) return;
     if ($('modal').classList.contains('on')) { $('modal').classList.remove('on'); showNewEmpathy(); return; }
     if ($('spellModal').classList.contains('on')) { $('spellModal').classList.remove('on'); return; }
@@ -2025,6 +2240,7 @@ async function syncWorld() {
       msgs.forEach((m, i) => setTimeout(() => toast(esc(m)), i * 1200));
     }
     renderAll();
+    await checkPendingWhisk();
   } catch (e) { /* transient background poll glitch: keep current view; actual moves check saveMine */ }
 }
 function startPolling() {
@@ -2323,10 +2539,13 @@ async function start(manual) {
       else showReport(); };
     const foundSeal = (S.visited || []).includes('13,23');
     const afterRescue = () => ch3Now ? ADV.storyChapter3(showRep, foundSeal) : showRep();
-    if (!S.storySeen) ADV.storyIntro(() => rescueNow ? ADV.storyRescue(afterRescue) : afterRescue());
-    else if (rescueNow) ADV.storyRescue(afterRescue);
-    else if (ch3Now) ADV.storyChapter3(showRep, foundSeal);
-    else showRep();
+    const afterWhisk = () => {
+      if (!S.storySeen) ADV.storyIntro(() => rescueNow ? ADV.storyRescue(afterRescue) : afterRescue());
+      else if (rescueNow) ADV.storyRescue(afterRescue);
+      else if (ch3Now) ADV.storyChapter3(showRep, foundSeal);
+      else showRep();
+    };
+    await checkPendingWhisk(afterWhisk);
   } catch (e) {
     console.error('Breadventure Land', e);
     lockOffline(e && e.step ? e.step : 'Connecting to Breadventure Land', e);
@@ -2347,6 +2566,7 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
   const wrap = $('expWrap'), liveWrap = $('liveMapWrap'), liveHud = $('hud'), liveLegend = $('legend');
   let mounted = false, autoOpened = false;
   function setLiveVisible(show) {
+    if (!show && typeof cancelCarry === 'function') cancelCarry();
     if (liveWrap) liveWrap.hidden = !show;
     if (liveHud) liveHud.hidden = !show;
     if (liveLegend) liveLegend.hidden = !show;

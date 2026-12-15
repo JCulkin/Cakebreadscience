@@ -811,11 +811,49 @@ async function runNightIfDue(force) {
   return res;
 }
 const me = () => states[uid];
+/* admin: pick up another player and drop them on any valid non-water, non-sealed square, leaving a funny whisked-away popup! */
+async function whiskPlayer(targetUid, toKey, meta = {}) {
+  if (!targetUid || !toKey) throw new Error('Missing target player or destination.');
+  const [c, r] = unkey(toKey);
+  if (!inMap(c, r) || isWater(c, r) || (LAND[T_AT(c, r)] || {}).sealed) {
+    throw new Error('Cannot drop a player into water or sealed rock.');
+  }
+  let oldAt = null, missing = false;
+  const res = await rtTx('bland/state/' + targetUid, cur => {
+    if (!cur || !cur.at) { missing = true; return undefined; }
+    oldAt = cur.at;
+    const next = Object.assign({}, cur);
+    if (cur.camp && world && cur.camp.day === world.day && (cur.camp.n || 0) > 0) {
+      next.moves = Math.min(10, (next.moves || 0) + (cur.camp.n || 0));
+    }
+    delete next.camp;
+    next.at = toKey;
+    const vis = Array.isArray(cur.visited) ? cur.visited.slice() : [HOME];
+    if (!vis.includes(toKey)) vis.push(toKey);
+    next.visited = vis;
+    if (r >= UNDER0) next.under = true;
+    next.whisk = {
+      id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      from: oldAt,
+      to: toKey,
+      style: meta.style || 'random',
+      by: meta.by || 'A Suspiciously Tall Wizard',
+      note: String(meta.note || '').trim().slice(0, 140),
+      at: Date.now()
+    };
+    next.rev = (cur.rev || 0) + 1;
+    return next;
+  }, 12000).catch(e => { throw stepErr('Whisk player (bland/state)', e); });
+  if (missing || !res.committed || !res.value) throw new Error('Could not find that player\'s map state.');
+  states[targetUid] = res.value;
+  if (targetUid === uid) myRev = res.value.rev || 0;
+  return { ok: true, from: oldAt, to: toKey, state: res.value };
+}
 
 return { SURF_ROWS, UNDER0, MINE, LIFT, ROWS_TXT, COLS, ROWS, T_AT, WATER, LAND, WATER_NAME, PLACES, DENS, WILD, HEAL, CRUMBS, CH1, HOME, SIGHT, MOVE_BANK,
   FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, SPELL_INFO, FLOOR_COINS, dungeonSVG, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
   CH2, MAX_CHAPTER, beatOf, hasBeat, keysFor, chapterOf, bossView, viewOf, ROAMER, roamerAt,
   get TODAY() { return todayNow(); }, dayNum, dstr, safeReport, safeReportLine, BOSS_MAX,
-  newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, applyRevision, aid, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
+  newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, applyRevision, aid, whiskPlayer, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
   get world() { return world; }, get pubs() { return pubs; }, get states() { return states; }, get uid() { return uid; }, get myRev() { return myRev; } };
 })();
