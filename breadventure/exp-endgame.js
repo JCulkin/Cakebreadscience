@@ -2061,7 +2061,7 @@ const BL_END = (() => {
     { name: 'Harbour Sailor Barnacle', guild: 'Great Lake Ferry', col: '#0284c7', line: '“Sailed past Cakeland Island at dawn — smelled cinnamon sponges from Cold Store Hills and volcanic sulphur from the Mine shaft! Strange days.”' },
     { name: 'Bathhouse Attendant Steam', guild: 'Geothermal Works', col: '#0d9488', line: '“The Bunsen Bathhouse pipes have been rattling in B-flat ever since Magmaw\'s loop slipped! Drop by (25,19) for a free +1 Move steam soak!”' },
     { name: 'Archivist Vellum', guild: 'Lab City Library', col: '#7c3aed', line: '“Our founders salvaged separate burnt chapters of the Unified Textbook after Year 0 — Biology, Chemistry, Physics — and spent centuries forgetting they belonged in one cover!”' },
-    { name: 'Newtonian Intern Wobble', guild: 'East Avenue', col: '#b45309', line: '“Tripped over my own trolley and Sir Isaac Pip told me I had \'zero net momentum\'! At least the Brass Foundry (29,19) lent me a hinge for my clipboard.”' }
+    { name: 'Newtonian Intern Wobble', guild: 'East Avenue', col: '#b45309', line: '“Tripped over my own trolley and Sir Isaac Pip told me I had \'zero net momentum\'! At least the Brass Foundry (31,19) lent me a hinge for my clipboard.”' }
   ];
 
   function nextCityHint(s) {
@@ -2074,8 +2074,8 @@ const BL_END = (() => {
     }
     if (!cg.east) {
       if (!(s.questsDone || []).includes('cake_partner')) return { txt: 'East Gate Tip: Confront Professor Cake by Lab City Fountain (28,17) first!', c: 28, r: 17 };
-      if (!ki.includes('folding_hinge')) return { txt: 'East Gate Tip: Pick up a Folding Brass Hinge at the Brass Foundry (29,19)!', c: 29, r: 19 };
-      if (!ki.includes('waiver_3cm')) return { txt: 'East Gate Tip: Grab a 3 cm Thermal Waiver from the Assay Office (32,14)!', c: 32, r: 14 };
+      if (!ki.includes('brass_hinge')) return { txt: 'East Gate Tip: Pick up a Folding Brass Hinge at the Brass Foundry (31,19)!', c: 31, r: 19 };
+      if (!ki.includes('metre_waiver')) return { txt: 'East Gate Tip: Grab a 3 cm Tolerance Waiver from the Assay Office (30,14)!', c: 30, r: 14 };
       return { txt: 'East Gate Tip: You have the full 97 cm Clipboard Rig — head to East Gate (34,17)!', c: 34, r: 17 };
     }
     if (!cg.south) {

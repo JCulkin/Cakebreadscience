@@ -386,10 +386,10 @@ body{padding-bottom:72px}
 <script src="/breadventure/adventurer-pixel.js?v=20261214b"></script>
 <script src="/breadventure/bland.js?v=20261215c"></script>
 <script src="/breadventure/exp-sprites.js?v=20261215d"></script>
-<script src="/breadventure/exp-world.js?v=20261215f"></script>
+<script src="/breadventure/exp-world.js?v=20261215g"></script>
 <script src="/breadventure/exp-systems.js?v=20261215d"></script>
 <script src="/breadventure/exp-dungeons.js?v=20261214b"></script>
-<script src="/breadventure/exp-endgame.js?v=20261215g"></script>
+<script src="/breadventure/exp-endgame.js?v=20261215h"></script>
 <script src="/breadventure/adventurer-shell.js?v=20261215b"></script>
 <script src="/breadventure/misconceptions.js?v=20261214b"></script>
 <script src="/admin/quest-tree-widget.js?v=20261215"></script>
@@ -610,7 +610,7 @@ function build() {
   }
 
   /* ==================== TOP HALF · PART 1: ALL DECISIONS FOR YOUR REVIEW ==================== */
-  BLOCKS.push(`<div id="part1-decisions" class="half-banner dec"><div><span class="pill">TOP HALF · NEEDS YOUR INPUT</span><h2>Part 1 · Next-Release Pixel Art Wave &amp; Feature Pitches (12 Items)</h2><p><b>ALL 18 Chapters 1–2 &amp; Underworld panels + your approved Dungeon Icon (<code>DUN-ICO-D</code>) are now wired LIVE into the game!</b> Below is the full next-release wave: <b>5 remaining Cakeland/Underworld &amp; Morning Dispatch panels</b>, <b>4 iconic 2-panel Sticky Note Comics</b>, and <b>3 concrete gameplay/polish upgrades</b> ready for your green light!</p></div><a class="btn alt sm" href="#part2-settled">↓ Jump to Part 2 (Settled)</a></div>`);
+  BLOCKS.push(`<div id="part1-decisions" class="half-banner dec"><div><span class="pill">TOP HALF · NEEDS YOUR INPUT</span><h2>Part 1 · Lab City Architectural &amp; District Overhaul (2 Review Cards)</h2><p><b>All 4 approved Wave 5 items (6 Varied-Pose NPCs, Playable Proctor Margin at 30,6 &amp; Pentahydrate / Late Mayor Boss Empathy panels) are promoted to Part 2 below!</b> Up top for your review: a ground-up redesign of <b>Lab City</b> — 5 purposeful urban districts, clean paved sandstone boulevards (zero white spaghetti roads &amp; zero random 15px clutter cottages!), and all <b>16 Lab City buildings unified in one crisp 2.5D RPG style</b> with true walk-behind Y-depth.</p></div><a class="btn alt sm" href="#part2-settled">↓ Jump to Part 2 (Settled)</a></div>`);
 
   const storyPic = (src, alt = '', w = 88) => src ? `<img src="${src}" width="${w}" alt="${esc(alt)}">` : '';
   const V = '?v=20261215b';
@@ -1070,17 +1070,17 @@ function build() {
     </svg>`;
   };
 
-  const renderLabCityDepthSVG = (curCoord) => {
+  const renderLabCityDepthSVG = (curCoord, showVisited = true) => {
     if (!hasExp) return '';
     const baseSt = (typeof BL_SYS !== 'undefined' && BL_SYS.load) ? BL_SYS.load() : {};
     const demoState = Object.assign({ guilds: { bio: 1, chem: 1, phys: 1, rote: 1 }, steeds: [], questsDone: [], bossesDefeated: [] }, baseSt, {
       cityGates: { west: true, south: true, east: true, north: false },
-      cityVisited: ['city_townhall', 'city_assay', 'city_foundry', 'city_apothecary', 'city_inn', 'city_bathhouse', 'city_theatre']
+      cityVisited: showVisited ? ['city_townhall', 'city_assay', 'city_foundry', 'city_apothecary', 'city_inn', 'city_bathhouse', 'city_theatre'] : []
     });
     return BL_EXP.renderContinentSVG({
       wxId: 'sun', fogOn: false, isVis: () => true,
       layers: { place: true, boss: true, gate: true, event: true, roam: true, uw: false },
-      state: demoState, cur: curCoord || [29, 16], showcase: true
+      state: demoState, cur: curCoord || [27, 17], showcase: true
     });
   };
   window.__renderLabCityDepthSVG = renderLabCityDepthSVG;
@@ -1092,131 +1092,115 @@ function build() {
     ['lord_rote', 'Lord Rote'],
     ['chem_salty', 'Salty Pete'],
     ['phys_mira', 'Prism-Maker Mira'],
-    ['phys_tock', 'Tock the Horologist']
+    ['phys_tock', 'Tock the Horologist'],
+    ['bio_bramble', 'Bramble (Inspect)'],
+    ['bio_moss', 'Dr. Moss (Petri)'],
+    ['chem_chroma', 'Chroma (Stride)'],
+    ['rote_margin', 'Proctor Margin'],
+    ['lost_examiner', 'Lost Examiner'],
+    ['distilla_chem', 'Distilla (Pour)']
   ];
   const BARON_MODES_LIST = (typeof BV_STUDIO !== 'undefined' && BV_STUDIO.BARON_CHEM_MODES) ? Object.values(BV_STUDIO.BARON_CHEM_MODES) : [];
 
-  const REVISED_CAST_WAVE5 = [
-    ['bio_bramble', 'Bramble · Inspect Pose'],
-    ['bio_moss', 'Dr. Moss · Two-Hand Dish'],
-    ['chem_chroma', 'Chroma · Mid-Stride'],
-    ['rote_margin', 'Proctor Margin · Upright'],
-    ['lost_examiner', 'Lost Examiner · Squint'],
-    ['distilla_chem', 'Distilla · Espresso Pour']
+  const LAB_CITY_DISTRICTS = [
+    { col: '#efe0bc', bd: '#cbb487', name: 'Fountain Square Plaza', desc: 'Inlaid sandstone-gold civic heart framing Prof. Cake, the sculpted animated Fountain & 2-Tile Grand Mall.' },
+    { col: '#f5eedc', bd: '#cfc1a3', name: 'Grand Paved Boulevards', desc: 'Clean sandstone avenues linking all 4 Gates to Fountain Square & Pier (replaces all dashed white spaghetti roads!).' },
+    { col: '#c6e2aa', bd: '#93b977', name: 'Botanical West Quarter', desc: 'Manicured park lawns, shade trees & flower planters around the Library, Glass Conservatory & Grand Apothecary.' },
+    { col: '#d8dee7', bd: '#b4bfd0', name: 'North Civic Terrace', desc: 'Cool slate ashlar flagstones & ornamental cypresses framing Town Hall, Lecture Theatre, Assay & Telegraph Offices.' },
+    { col: '#ebd5ae', bd: '#c9b084', name: 'East Market Quarter', desc: 'Warm ochre market cobbles & striped awning stalls framing Tilted Meniscus Inn, Alchemy Tower & Barnaby\'s Perch.' },
+    { col: '#d2bca1', bd: '#b59d82', name: 'Harbour & Foundry Quay', desc: 'Weathered wharf brick & timber dockside paving framing Bunsen Bathhouse, First Lab Hatch, Brass Foundry & Boathouse.' }
+  ];
+  const LAB_CITY_BLDGS = [
+    ['29–30,17', 'Captains Till & Bell\'s Mall', 'Plaza · 2-tile crimson twin-gable emporium + gold cupola · Mall Hub & Form 42-B Stamp'],
+    ['28,17', 'Fountain Square & Prof. Cake', 'Plaza · Circular inlaid courtyard + sculpted animated fountain · Ch. 3 Confrontation'],
+    ['26,14', 'Mayor\'s Clock-Spire Town Hall', 'North Terrace · Tall 2.5-storey slate spire + clock face · Blank Form 42-B Quest'],
+    ['27,15', 'The Old Lecture Theatre', 'North Terrace · Wide golden dome + ionic columns · Unified Science Speech'],
+    ['30,14', 'Guild Assay & Standards Office', 'North Terrace · Charcoal slate roof + gilded balance-scale finial · 3 cm Waiver'],
+    ['32,14', 'Clockwork Telegraph Office', 'North Terrace · Verdigris copper roof + twin brass pneumatic spires · Dispatch Lore'],
+    ['24,15', 'Public Library & Map Room', 'Botanical West · Indigo mansard roof + arched reading windows · Unified Lore'],
+    ['25,16', 'Botanical Glass Conservatory', 'Botanical West · Tall ribbed sky-glass dome + emerald palms · Compost Clues'],
+    ['24,17', 'Grand Apothecary', 'Botanical West · Emerald shingles + mint awning + glass alembic · Carbon-Black Ink'],
+    ['33,15', '"The Tilted Meniscus" Inn', 'East Market · Half-timbered tavern + terracotta roof + blue flask sign · +10c Tea'],
+    ['33,16', 'Periodic Alchemy Tower', 'East Market · Cobalt tiled spire + copper steam chimney · Chemistry Rumours'],
+    ['32,18', 'Barnaby\'s Pigeon Perch', 'East Market · Tall timber dovecote tower + pigeon cubbies · Fast-Travel Hub'],
+    ['30,18', 'Weekly Noticeboard Kiosk', 'Plaza South · Pitched cedar bulletin pavilion · Deterministic Weekly Bounties'],
+    ['25,19', 'Bunsen Steamworks & Bathhouse', 'Harbour Quay · Brick rotunda + verdigris dome + rising steam · +1 Move Steam Soak'],
+    ['28,19', 'Buried First Lab Hatch', 'Harbour Spine · Bolted brass containment grate glowing amber · Ch. 11 Finale Entry'],
+    ['31,19', 'Brass Foundry & Forge', 'Harbour Quay · Red-brick smithy + tall smokestack + glowing forge · 97 cm Hinge'],
+    ['28,20', 'Great Lake Harbour Boathouse', 'Harbour Quay · Cedar customs hall + navy roof overlooking Pier (28,21)']
   ];
 
-  sec('dec-wave5', '1A. Wave 5: Varied NPC Poses, Playable Proctor Margin & Mainland Boss Empathy (4 Items!)', '6 distinct varied GBA poses, Proctor Margin playable NPC at (30,6) + Pentahydrate & Late Mayor 1344×756 Boss Empathy panels — all wired live on ?exp=1!', `
+  sec('dec-labcity-revamp', '1A. Lab City Complete Architectural & District Overhaul (2 Review Cards)', 'Background hexes redesigned into 5 distinct districts + clean sandstone boulevards + all 16 buildings unified in one crisp 2.5D RPG style with true walk-behind Y-depth!', `
     <div class="rv-banner" style="border-color:#facc15">
       <div>
-        <b style="color:#fde047">✨ All 4 Approved Wave 4 Panels Promoted to Part 2 · Wave 5 Ready Below!</b>
-        <div class="small" style="color:#d4d4d8;margin-top:4px"><b>Yes — Proctor Margin is now a full playable NPC you can meet on the map at <code>(30,6)</code></b> on The Syllabus road (complete with his own 1344×756 pigeon-measuring scene, hilarious choices &amp; daily Margin Inspection!), all 6 revised NPCs now have <b>6 distinct varied poses</b>, and <b>The Pentahydrate</b> &amp; <b>The Late Mayor</b> have crisp 1344×756 Boss Empathy panels!</div>
+        <b style="color:#fde047">🏛️ Full Lab City Redesign Live on ?exp=1 · All 4 Wave 5 Approvals Promoted to Part 2!</b>
+        <div class="small" style="color:#d4d4d8;margin-top:4px">Replaced the flat beige hexes, dashed white spaghetti roads, random 15px clutter cottages &amp; mismatched icons with <b>5 purposeful districts</b>, <b>clean paved sandstone boulevards</b>, <b>seamlessly matched split-biome walls</b>, <b>16 cohesive bold-outlined 2.5D buildings sorted north→south</b>, sleek gold ★ visited seals, and open-square labels! Also fixed the East Gate Brass Foundry <code>(31,19)</code> &amp; Assay Office <code>(30,14)</code> hint coords.</div>
       </div>
-      <a class="btn gold sm" href="/breadventure/adventurer-map.html?exp=1">▶ Play Live on ?exp=1</a>
+      <a class="btn gold sm" href="/breadventure/adventurer-map.html?exp=1">▶ Walk Around Lab City Live (?exp=1)</a>
     </div>
-    <div class="rv-grid">
-      <div class="rv-card" data-rvid="WAVE5-VARIED-POSES" data-rvtitle="6 Map NPCs Rebuilt in 6 Distinct Varied GBA Poses (Inspect, Cradle, Stride, Proctor, Squint, Pour)">
-        <div class="rv-hd"><b>🧑‍🔬 6 Revised NPCs — Now in 6 Distinct Varied Poses!</b><span class="rv-tag" style="background:#0284c7">LIVE ON ?exp=1</span></div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0">
-          ${REVISED_CAST_WAVE5.map(([k, nm]) => {
-            const s = studioSrc('npc', k);
-            return `<div style="text-align:center;background:#faf8f3;border:1.5px solid #111;padding:6px 4px">
-              ${s ? `<img class="px" src="${s}" width="54" height="68" alt="${esc(nm)}" style="display:block;margin:0 auto">` : ''}
-              <div style="font:800 10px Barlow;margin-top:3px;line-height:1.15">${esc(nm)}</div>
-            </div>`;
-          }).join('')}
-        </div>
-        <p class="small">No more identical arm pose! <b>Bramble</b> leans right with magnifying glass &amp; potted basil; <b>Dr. Moss</b> holds his glowing Petri dish with both hands; <b>Chroma</b> strides mid-step waving an Rf strip; <b>Proctor Margin</b> stands upright with lined-paper legs hugging his clipboard; <b>Lost Examiner</b> holds an upside-down syllabus in both hands; <b>Distilla</b> pours espresso from copper pot to flask!</p>
-        ${rvVoteBlock('WAVE5-VARIED-POSES', '6 Revised Map NPCs in Varied Poses', 'Do these 6 varied poses feel distinct and lively enough now?')}
+    <div class="rv-card" data-rvid="REV-LABCITY-OVERHAUL" data-rvtitle="Lab City Architectural &amp; District Overhaul (5 Districts, Paved Boulevards, Zero Clutter, 16 Unified Y-Sorted Buildings)" style="margin-bottom:14px">
+      <div class="rv-hd"><b>🏛️ Redesigned Lab City — Full Interactive Close-Up (Click Any Building or Test Walk-Behind Depth!)</b><span class="rv-tag" style="background:#0284c7">LIVE ON ?exp=1</span></div>
+      <div style="border:2.5px solid #111;border-radius:4px;overflow:hidden;background:#3b8ec2">
+        <svg id="lcDepthSvg" viewBox="750 368 515 322" style="display:block;width:100%;height:auto">${renderLabCityDepthSVG([27, 17], true)}</svg>
       </div>
-
-      <div class="rv-card" data-rvid="WAVE5-PROCTOR-NPC" data-rvtitle="Playable NPC: Proctor Margin at (30,6) — 2 cm Margin Checkpoint &amp; Baffled Pigeon">
-        <div class="rv-hd"><b>📋 Meet Proctor Margin on The Syllabus Road (30,6)!</b><span class="rv-tag" style="background:#f43f5e">NEW PLAYABLE NPC</span></div>
-        ${renderGamePopupPreview({
-          kicker: 'The Syllabus Road · Square (30,6)',
-          title: 'Proctor Margin\'s 2 cm Checkpoint',
-          theme: 'clue',
-          imgSrc: '/img/breadventure/px-npc-proctor-margin.jpg?v=20261215',
-          imgAlt: 'Crisp 1344x756 Proctor Margin (lined-paper golem in beige cardigan holding clipboard) kneeling on cobblestone road measuring with a wooden ruler whether a baffled plump pigeon\'s feet are behind a pink chalk margin line before The Beige Exam Hall',
-          badge: '📋 PLAYABLE MAP NPC AT (30,6) · DAILY +30c &amp; +15 CRAMMER REP',
-          body: '<i>“Ah, candidate! Forgive the delay — this avian candidate\'s left talon is 0.4 cm into the margin. Would you care for a quick, utterly polite Margin Inspection?”</i>',
-          btnTxt: '📋 Begin Daily Margin Inspection (+30c) →'
-        })}
-        <div class="rv-actions"><button type="button" class="btn gold sm" data-pop-demo="proctor_margin">▶ Try Live Proctor Margin Encounter</button></div>
-        ${rvVoteBlock('WAVE5-PROCTOR-NPC', 'Playable Proctor Margin NPC (30,6) & Pigeon Art', 'Love Proctor Margin + the baffled pigeon? Any extra lines or jokes to add?')}
+      <div id="lcInspectOut" style="padding:7px 10px;background:#fffdf5;border:1.5px solid #111;font-size:13px;color:#18181b"><b>Inspect:</b> Click any building, gate, citizen, or plaza landmark in the map above — or test walking behind any tall roof below!</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="btn gold sm" id="lcDepthPlaza">👤 Fountain Square (27,17)</button>
+        <button type="button" class="btn alt sm" id="lcDepthBehind">👤 Behind Grand Mall (29,16)</button>
+        <button type="button" class="btn alt sm" id="lcDepthSpire">👤 Behind Lecture Theatre (27,14)</button>
+        <button type="button" class="btn alt sm" id="lcDepthPark">👤 Behind Conservatory (25,15)</button>
+        <button type="button" class="btn alt sm" id="lcDepthFoundry">👤 Behind Brass Foundry (31,18)</button>
+        <button type="button" class="btn alt sm" id="lcToggleVisited" style="margin-left:auto">★ Reopened Stars: ON</button>
       </div>
-
-      <div class="rv-card" data-rvid="WAVE5-BOSS-PENTAHYDRATE" data-rvtitle="Mainland Boss #2 Empathy — The Pentahydrate Calms Down (Copper Sulphate Shallows)">
-        <div class="rv-hd"><b>💎 The Pentahydrate Calms Down · Shallows Boss</b><span class="rv-tag" style="background:#0ea5e9">LIVE IN BOSS WIN</span></div>
-        ${renderGamePopupPreview({
-          kicker: 'Mainland Boss Calmed · Copper Sulphate Shallows',
-          title: 'The Pentahydrate Calms Down',
-          theme: 'empathy',
-          imgSrc: '/img/breadventure/px-boss-pentahydrate.jpg?v=20261215',
-          imgAlt: 'Crisp 1344x756 electric-blue faceted copper sulphate crystal golem with sparkling white-to-turquoise patches sitting peacefully cross-legged in a shallow turquoise tidal pool beneath golden sunbeams breaking through rain clouds',
-          badge: '✓ REVERSIBLE HYDRATION: WHITE CuSO₄ + WATER ⇌ BLUE CuSO₄·5H₂O',
-          body: 'With a gentle hiss of sea mist, the Pentahydrate\'s powdery white patches bloom into calm, radiant turquoise crystal as it settles peacefully in the tidal shallows.',
-          btnTxt: 'Continue exploring →'
-        })}
-        ${rvVoteBlock('WAVE5-BOSS-PENTAHYDRATE', 'The Pentahydrate Boss Empathy Panel', 'Any tweaks to the crystal golem, white-to-blue hydration patches, or tidal pool?')}
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:4px">
+        ${LAB_CITY_DISTRICTS.map(d => `<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 8px;background:#faf8f3;border:1.5px solid #d4d4d8;border-radius:3px">
+          <span style="width:18px;height:18px;flex:none;background:${d.col};border:2px solid ${d.bd};border-radius:3px;margin-top:2px"></span>
+          <div style="font-size:12px;line-height:1.3"><b>${esc(d.name)}</b><br><span class="muted">${esc(d.desc)}</span></div>
+        </div>`).join('')}
       </div>
-
-      <div class="rv-card" data-rvid="WAVE5-BOSS-MAYOR" data-rvtitle="Mainland Boss #3 Empathy — The Late Mayor Calms Down (Clockwork Clockfields)">
-        <div class="rv-hd"><b>🕰️ The Late Mayor Calms Down · Clockfields Boss</b><span class="rv-tag" style="background:#d97706">LIVE IN BOSS WIN</span></div>
-        ${renderGamePopupPreview({
-          kicker: 'Mainland Boss Calmed · Clockwork Clockfields',
-          title: 'The Late Mayor Calms Down',
-          theme: 'empathy',
-          imgSrc: '/img/breadventure/px-boss-late-mayor.jpg?v=20261215',
-          imgAlt: 'Crisp 1344x756 dapper clockwork Mayor with smiling numberless pocket-watch head, tilted brass top hat and plum tailcoat sitting relaxed on a sunny hillside stone bench sipping steaming tea before a brass windmill',
-          badge: '✓ WAVE EQUATION RESOLVED: v = f × λ · 4 MINUTES EARLY EXPLAINED!',
-          body: 'Realising he was only 4 minutes early because First-Lab drones shaved 3 cm off the Clockfields pendulums, the Mayor tips his top hat and sits down for a well-earned cup of tea.',
-          btnTxt: 'Continue exploring →'
-        })}
-        ${rvVoteBlock('WAVE5-BOSS-MAYOR', 'The Late Mayor Boss Empathy Panel', 'Any tweaks to the Mayor, pocket-watch smile, tea bench, or brass windmill?')}
-      </div>
+      ${rvVoteBlock('REV-LABCITY-OVERHAUL', 'Lab City Complete District, Boulevard & 16-Building Overhaul', 'How do the new district hex colours, sandstone boulevards, cleaner layout, and unified buildings feel?')}
     </div>
-    ${secNoteBlock('ch3-wave5', 'Wave 5 Varied NPC Poses, Proctor Margin & Mainland Boss Empathy')}
+
+    <div class="rv-card" data-rvid="REV-LABCITY-BUILDINGS" data-rvtitle="Lab City 16 Unified Buildings + Fountain Square Catalogue (All Coords Verified)">
+      <div class="rv-hd"><b>🏗️ Complete Directory of All 16 Unified Lab City Buildings + Fountain Square</b><span class="rv-tag" style="background:#7c3aed">UNIFIED 2.5D SET</span></div>
+      <p class="small">Every single Lab City building now shares the same bold-outlined 2.5D RPG architecture, north→south depth sorting, warm window lighting, and zero tiny filler cottages competing for attention:</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px">
+        ${LAB_CITY_BLDGS.map(([xy, nm, info]) => `<div style="padding:6px 8px;background:#faf8f3;border:1.5px solid #111;border-radius:3px;font-size:12.5px;line-height:1.3">
+          <div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(nm)}</b><code style="font-size:11px;color:#7c3aed">(${esc(xy)})</code></div>
+          <div class="muted" style="margin-top:2px">${esc(info)}</div>
+        </div>`).join('')}
+      </div>
+      ${rvVoteBlock('REV-LABCITY-BUILDINGS', 'All 16 Unified Lab City Buildings & District Placement', 'Want any specific building moved, resized, recoloured, or swapped to a different silhouette?')}
+    </div>
+    ${secNoteBlock('labcity-overhaul', 'Lab City Architectural & District Overhaul')}
   `);
 
   BLOCKS.push(`</div>`);
 
   /* ==================== BOTTOM HALF · PART 2: EVERYTHING SETTLED & APPROVED ==================== */
-  BLOCKS.push(`<div id="part2-settled" class="half-banner set"><div><span class="pill">BOTTOM HALF · SETTLED &amp; APPROVED REFERENCE</span><h2>Part 2 · Everything Settled &amp; Locked In</h2><p>Working interactive maps, tall Y-sorted Lab City &amp; dynamic 5-colour Baron sandbox, all 17 approved 1344×756 Chapters 3–11 1:1 popups, full linked plot &amp; lore bible, and your complete approved gallery.</p></div><a class="btn alt sm" href="#part1-decisions">↑ Back to Part 1 (Decisions)</a></div>`);
+  BLOCKS.push(`<div id="part2-settled" class="half-banner set"><div><span class="pill">BOTTOM HALF · SETTLED &amp; APPROVED REFERENCE</span><h2>Part 2 · Everything Settled &amp; Locked In</h2><p>Working interactive maps, 13-character heroic GBA cast &amp; dynamic 5-colour Baron sandbox, all 20 approved 1344×756 Chapters 3–11 1:1 popups (including Wave 5 Proctor Margin, Pentahydrate &amp; Late Mayor!), full linked plot &amp; lore bible, and your complete approved gallery.</p></div><a class="btn alt sm" href="#part1-decisions">↑ Back to Part 1 (Decisions)</a></div>`);
 
   addGroup('Part 2 · Settled Reference');
-  sec('settled-interactive-sandboxes', '2A-00. Approved Interactive Sandboxes (Tall Lab City Y-Depth & 5-Colour Baron)', 'Locked-in from your last review — test walk-behind building depth & Baron\'s 5 chemistry states any time!', `
-    <div class="rv-grid" style="grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr))">
-      <div class="rv-card ok">
-        <div class="rv-hd"><b>🏛️ Lab City · 5 Tall / Multi-Tile Buildings + Walk-Behind Depth</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>
-        <div style="border:2px solid #111;border-radius:4px;overflow:hidden;background:#3b8ec2">
-          <svg id="lcDepthSvg" viewBox="760 355 430 285" style="display:block;width:100%;height:auto">${renderLabCityDepthSVG([29, 16])}</svg>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="btn gold sm" id="lcDepthBehind">👤 Behind Mall (29,16)</button>
-          <button type="button" class="btn alt sm" id="lcDepthFront">👤 In Front (29,18)</button>
-          <button type="button" class="btn alt sm" id="lcDepthSpire">👤 Behind Spire (25,13)</button>
+  sec('settled-interactive-sandboxes', '2A-00. Approved Heroic GBA Cast (All 13 Varied Poses) & 5-Colour Baron Sandbox', 'All 13 revised heroic pixel map NPCs (including Wave 5 varied poses &amp; Proctor Margin) + dynamic 5-colour chemistry Baron Von Beaker!', `
+    <div class="rv-card ok">
+      <div class="rv-hd"><b>⚗️ Dynamic 5-Colour Baron Von Beaker &amp; Complete 13-Character Heroic GBA Cast</b><span class="rv-tag" style="background:#16a34a">APPROVED · WAVE 5 LOCKED</span></div>
+      <div style="display:flex;gap:12px;align-items:center;padding:10px;background:#0f172a;color:#fff;border:2px solid #38bdf8;border-radius:3px;flex-wrap:wrap">
+        <img id="baronDemoImg" class="px" src="${typeof BV_STUDIO !== 'undefined' && BV_STUDIO.baronSprite ? BV_STUDIO.baronSprite('amber') : ''}" width="80" height="102" alt="Baron Von Beaker" style="background:#1e293b;border:2px solid #facc15;padding:4px;flex:none">
+        <div style="flex:1;min-width:180px">
+          <div id="baronDemoBadge" style="display:inline-block;padding:2px 7px;background:#fef08a;color:#111;font:800 11px ui-monospace,monospace;margin-bottom:5px">${BARON_MODES_LIST[0] ? BARON_MODES_LIST[0].badge : ''}</div>
+          <div id="baronDemoWhy" class="small" style="color:#e2e8f0;margin-bottom:7px">${BARON_MODES_LIST[0] ? BARON_MODES_LIST[0].why : ''}</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap">${BARON_MODES_LIST.map((m, i) => `<button type="button" data-baron-mode="${m.id}" style="padding:3px 7px;font:800 11px Barlow;border:1.5px solid #fff;background:${m.liq};color:#fff;cursor:pointer;opacity:${i === 0 ? '1' : '.78'}">${m.id.toUpperCase()}</button>`).join('')}</div>
         </div>
       </div>
-      <div class="rv-card ok">
-        <div class="rv-hd"><b>⚗️ Dynamic 5-Colour Baron Von Beaker &amp; Heroic Cast</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>
-        <div style="display:flex;gap:12px;align-items:center;padding:10px;background:#0f172a;color:#fff;border:2px solid #38bdf8;border-radius:3px;flex-wrap:wrap">
-          <img id="baronDemoImg" class="px" src="${typeof BV_STUDIO !== 'undefined' && BV_STUDIO.baronSprite ? BV_STUDIO.baronSprite('amber') : ''}" width="80" height="102" alt="Baron Von Beaker" style="background:#1e293b;border:2px solid #facc15;padding:4px;flex:none">
-          <div style="flex:1;min-width:180px">
-            <div id="baronDemoBadge" style="display:inline-block;padding:2px 7px;background:#fef08a;color:#111;font:800 11px ui-monospace,monospace;margin-bottom:5px">${BARON_MODES_LIST[0] ? BARON_MODES_LIST[0].badge : ''}</div>
-            <div id="baronDemoWhy" class="small" style="color:#e2e8f0;margin-bottom:7px">${BARON_MODES_LIST[0] ? BARON_MODES_LIST[0].why : ''}</div>
-            <div style="display:flex;gap:4px;flex-wrap:wrap">${BARON_MODES_LIST.map((m, i) => `<button type="button" data-baron-mode="${m.id}" style="padding:3px 7px;font:800 11px Barlow;border:1.5px solid #fff;background:${m.liq};color:#fff;cursor:pointer;opacity:${i === 0 ? '1' : '.78'}">${m.id.toUpperCase()}</button>`).join('')}</div>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:5px;margin-top:4px">
-          ${REVISED_CAST.map(([k, nm]) => {
-            const s = studioSrc('npc', k);
-            return `<div style="text-align:center;background:#faf8f3;border:1.5px solid #111;padding:4px 3px">${s ? `<img class="px" src="${s}" width="48" height="60" alt="${esc(nm)}" style="display:block;margin:0 auto">` : ''}<div style="font:800 10px Barlow;margin-top:2px">${esc(nm)}</div></div>`;
-          }).join('')}
-        </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:6px">
+        ${REVISED_CAST.map(([k, nm]) => {
+          const s = studioSrc('npc', k);
+          return `<div style="text-align:center;background:#faf8f3;border:1.5px solid #111;padding:5px 3px">${s ? `<img class="px" src="${s}" width="48" height="60" alt="${esc(nm)}" style="display:block;margin:0 auto">` : ''}<div style="font:800 10px Barlow;margin-top:2px;line-height:1.15">${esc(nm)}</div></div>`;
+        }).join('')}
       </div>
     </div>
   `);
-  sec('settled-ch3-popups', '2A-0. Approved Chapters 3–11 1:1 Popup Art Deck (All 13 Upgraded to 1344×756!)', 'Click any card to launch its exact real in-game 1:1 ADV.storyPopup modal', `
+  sec('settled-ch3-popups', '2A-0. Approved Chapters 3–11 1:1 Popup Art Deck (All 20 Crisp 1344×756 Panels!)', 'Click any card to launch its exact real in-game 1:1 ADV.storyPopup modal', `
     <div class="rv-grid">
       <div class="rv-card ok"><div class="rv-hd"><b>Lab City Square · Prof. Cake</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'Chapter 3 · Lab City Square (28,17)', title: 'Confronting Professor Cake', theme: 'clue', imgSrc: '/img/breadventure/px-labcity-square.jpg?v=20261215b', imgAlt: 'Lab City Square & Professor Cake', badge: '🥽 MISSING LEFT GOGGLE · YELLOW SULPHUR', body: '<i>“…Equal partners from now on!”</i>', btnTxt: 'Partner up (+40c) →' })}</div>
       <div class="rv-card ok"><div class="rv-hd"><b>East Gate · 3 cm Clipboard Jam</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'Lab City East Gate (34,17)', title: 'The 3 cm Clipboard Jam', theme: 'clue', imgSrc: '/img/breadventure/px-labcity-gate-east.jpg?v=20261215b', imgAlt: 'Lab City East Gate 3 cm Clipboard Jam', badge: '📏 97 CM HINGE + 3 CM ASSAY WAIVER', body: '<i>“Doorway is 3 cm narrower than my regulation clipboard!”</i>', btnTxt: '📐 Fit 97 cm Clipboard Rig →' })}</div>
@@ -1235,6 +1219,9 @@ function build() {
       <div class="rv-card ok"><div class="rv-hd"><b>The Beige Exam Hall (29,4)</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'The Syllabus · Crammer\'s HQ (29,4)', title: 'The Beige Exam Hall', theme: 'dusk', imgSrc: '/img/breadventure/px-guildhall-crammers.jpg?v=20261215', imgAlt: 'The Beige Exam Hall', badge: '🏫 LORD ROTE &amp; PROCTOR MARGIN', body: 'Symmetrical oak exam desks beneath a giant numberless brass clock!', btnTxt: '🏛 Open Crammer\'s Hub →' })}</div>
       <div class="rv-card ok"><div class="rv-hd"><b>Misplaced Mitochondrion (15,15)</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'Deep Fungal Woods (15,15)', title: 'The Misplaced Mitochondrion Calms Down', theme: 'empathy', imgSrc: '/img/breadventure/px-boss-mito-empathy.jpg?v=20261215', imgAlt: 'Misplaced Mitochondrion Calms Down', badge: '✓ CELLULAR RESPIRATION RESOLVED', body: 'Peaceful glowing emerald-and-gold mitochondrion surrounded by ATP orbs!', btnTxt: 'Continue exploring →' })}</div>
       <div class="rv-card ok"><div class="rv-hd"><b>Ch. 11 Finale · Pre-Spec Trio</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'Chapter 11 Grand Finale', title: 'Crumbmaw Awakened — The Second Lab', theme: 'empathy', imgSrc: '/img/breadventure/px-crumbmaw-awakened.jpg?v=20261215', imgAlt: 'Pre-Spec Trio Convergence', badge: '🌟 MAGMAW + CRUMBMAW + SPOROMAW', body: 'The Pre-Spec Trio re-linked in harmony above The Second Lab!', btnTxt: 'Celebrate in The Second Lab →' })}</div>
+      <div class="rv-card ok"><div class="rv-hd"><b>Proctor Margin · 2 cm Checkpoint (30,6)</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'The Syllabus Road · Square (30,6)', title: 'Proctor Margin\'s 2 cm Checkpoint', theme: 'clue', imgSrc: '/img/breadventure/px-npc-proctor-margin.jpg?v=20261215', imgAlt: 'Proctor Margin measuring pigeon feet by pink chalk margin line', badge: '📋 PLAYABLE NPC · DAILY +30c &amp; +15 CRAMMER REP', body: '<i>“This avian candidate\'s left talon is 0.4 cm into the margin!”</i>', btnTxt: '📋 Begin Margin Inspection →' })}<div class="rv-actions"><button type="button" class="btn gold sm" data-pop-demo="proctor_margin">▶ Try Live Proctor Margin Encounter</button></div></div>
+      <div class="rv-card ok"><div class="rv-hd"><b>The Pentahydrate Calms Down</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'Mainland Boss Calmed · Shallows', title: 'The Pentahydrate Calms Down', theme: 'empathy', imgSrc: '/img/breadventure/px-boss-pentahydrate.jpg?v=20261215', imgAlt: 'Pentahydrate crystal golem calming down in turquoise tidal pool', badge: '✓ WHITE CuSO₄ + WATER ⇌ BLUE CuSO₄·5H₂O', body: 'Powdery white patches bloom into calm turquoise crystal in the tidal shallows.', btnTxt: 'Continue exploring →' })}</div>
+      <div class="rv-card ok"><div class="rv-hd"><b>The Late Mayor Calms Down</b><span class="rv-tag" style="background:#16a34a">APPROVED</span></div>${renderGamePopupPreview({ kicker: 'Mainland Boss Calmed · Clockfields', title: 'The Late Mayor Calms Down', theme: 'empathy', imgSrc: '/img/breadventure/px-boss-late-mayor.jpg?v=20261215', imgAlt: 'Late Mayor relaxing with steaming tea before brass windmill', badge: '✓ WAVE EQUATION RESOLVED: v = f × λ', body: 'Tipping his top hat, the Mayor sits down for tea once the 3 cm pendulum mystery is solved!', btnTxt: 'Continue exploring →' })}</div>
     </div>
   `);
   sec('maps', '2A. The Working Maps (Settled)', 'fog-free · studio pixel art · click anything to inspect', `
@@ -2494,7 +2481,7 @@ function render() {
   $('mTabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; $('mTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); drawM(b.dataset.l); };
 
   /* Part 1 Decisions Interactive Review Store + Sticky Dock */
-  const RKEY = 'cbs.bv.review.v14';
+  const RKEY = 'cbs.bv.review.v15';
   let rStore = { v: {}, n: {}, s: {} };
   try { rStore = Object.assign(rStore, JSON.parse(localStorage.getItem(RKEY) || '{}')); } catch (e) {}
   const saveR = () => { try { localStorage.setItem(RKEY, JSON.stringify(rStore)); } catch (e) {} };
@@ -2578,18 +2565,46 @@ function render() {
   }
   if ($('rvCopyBtn')) $('rvCopyBtn').onclick = () => copyAllReviewFeedback($('rvCopyBtn'), '📋 Copy Review Feedback');
 
-  /* Interactive Lab City Walk-Behind Y-Depth Switcher & 5-Colour Baron Chemistry Switcher */
+  /* Interactive Lab City Walk-Behind Y-Depth Switcher, Click Inspector & 5-Colour Baron Chemistry Switcher */
+  let lcCurCoord = [27, 17], lcCurBtn = 'lcDepthPlaza', lcShowVisited = true;
+  const bindLcInspect = () => {
+    const svg = $('lcDepthSvg'), out = $('lcInspectOut');
+    if (!svg || !out || typeof BL_EXP === 'undefined') return;
+    svg.querySelectorAll('[data-flavour]').forEach(el => el.onclick = () => {
+      const f = BL_EXP.FLAVOUR_LANDMARKS[+el.dataset.flavour]; if (!f) return;
+      out.innerHTML = `<b>🏛️ ${esc(f.name)}</b> <code>(${f.c},${f.r})</code> — ${esc(f.desc)}`;
+    });
+    svg.querySelectorAll('[data-poi]').forEach(el => el.onclick = () => {
+      const p = BL_EXP.POIS[+el.dataset.poi]; if (!p) return;
+      out.innerHTML = `<b>${p.ic || '📍'} ${esc(p.name)}</b> <code>(${p.c},${p.r})</code> — ${esc(p.desc)}`;
+    });
+    svg.querySelectorAll('[data-chatter]').forEach(el => el.onclick = () => {
+      out.innerHTML = `<b>💬 Lab City Strolling Citizen</b> — Click on the live map for Street Gossip &amp; the Daily 3 cm Doorway Audit!`;
+    });
+  };
   const setDepthDemo = (coord, activeId) => {
+    lcCurCoord = coord; lcCurBtn = activeId;
     const svg = $('lcDepthSvg');
-    if (svg && window.__renderLabCityDepthSVG) svg.innerHTML = window.__renderLabCityDepthSVG(coord);
-    ['lcDepthBehind', 'lcDepthFront', 'lcDepthSpire'].forEach(id => {
+    if (svg && window.__renderLabCityDepthSVG) {
+      svg.innerHTML = window.__renderLabCityDepthSVG(coord, lcShowVisited);
+      bindLcInspect();
+    }
+    ['lcDepthPlaza', 'lcDepthBehind', 'lcDepthSpire', 'lcDepthPark', 'lcDepthFoundry'].forEach(id => {
       const b = $(id); if (!b) return;
       b.className = id === activeId ? 'btn gold sm' : 'btn alt sm';
     });
   };
-  if ($('lcDepthBehind')) $('lcDepthBehind').onclick = () => setDepthDemo([29, 16], 'lcDepthBehind');
-  if ($('lcDepthFront'))  $('lcDepthFront').onclick  = () => setDepthDemo([29, 18], 'lcDepthFront');
-  if ($('lcDepthSpire'))  $('lcDepthSpire').onclick  = () => setDepthDemo([25, 13], 'lcDepthSpire');
+  bindLcInspect();
+  if ($('lcDepthPlaza'))   $('lcDepthPlaza').onclick   = () => setDepthDemo([27, 17], 'lcDepthPlaza');
+  if ($('lcDepthBehind'))  $('lcDepthBehind').onclick  = () => setDepthDemo([29, 16], 'lcDepthBehind');
+  if ($('lcDepthSpire'))   $('lcDepthSpire').onclick   = () => setDepthDemo([27, 14], 'lcDepthSpire');
+  if ($('lcDepthPark'))    $('lcDepthPark').onclick    = () => setDepthDemo([25, 15], 'lcDepthPark');
+  if ($('lcDepthFoundry')) $('lcDepthFoundry').onclick = () => setDepthDemo([31, 18], 'lcDepthFoundry');
+  if ($('lcToggleVisited')) $('lcToggleVisited').onclick = () => {
+    lcShowVisited = !lcShowVisited;
+    $('lcToggleVisited').textContent = lcShowVisited ? '★ Reopened Stars: ON' : '★ Reopened Stars: OFF';
+    setDepthDemo(lcCurCoord, lcCurBtn);
+  };
   document.querySelectorAll('[data-baron-mode]').forEach(btn => btn.onclick = () => {
     const id = btn.dataset.baronMode;
     if (typeof BV_STUDIO === 'undefined' || !BV_STUDIO.BARON_CHEM_MODES || !BV_STUDIO.BARON_CHEM_MODES[id]) return;
