@@ -417,7 +417,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     m.querySelector('.go').focus();
     return m;
   }
-  function storyPopup({ kicker = '', title = '', theme = '', panel = '', panelAlt = '', pics = [], speaker = '', portrait = '', badge = '', body = '', choices = [], btn = 'Continue →', onAction, secondaryBtn = '', onClose } = {}) {
+  function storyPopup({ kicker = '', title = '', theme = '', panel = '', panelAlt = '', pics = [], speaker = '', portrait = '', badge = '', body = '', choices = [], btn = 'Continue →', onAction, secondaryBtn = '', onSecondary, onClose } = {}) {
     const picHtml = panel
       ? `<div class="px-panel"><img src="${panel}" alt="${panelAlt || title || ''}"></div>`
       : pics.length ? `<div class="pics${theme ? ' ' + theme : ''}">${pics.map(p => `<img src="${p.src}" width="${p.w || 92}" alt="${p.alt || ''}"${p.style ? ` style="${p.style}"` : ''}>`).join('')}</div>` : '';
@@ -437,7 +437,11 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
       row.appendChild(goBtn);
       const sec = document.createElement('button');
       sec.type = 'button'; sec.className = 'go sec'; sec.textContent = secondaryBtn;
-      sec.onclick = () => { if (m._dismiss) m._dismiss(true); else { m.remove(); onClose && onClose(); } };
+      sec.onclick = () => {
+        if (onSecondary) { if (m._dismiss) m._dismiss(false); else m.remove(); onSecondary(); }
+        else if (m._dismiss) m._dismiss(true);
+        else { m.remove(); onClose && onClose(); }
+      };
       row.appendChild(sec);
     }
     if (choices.length) {

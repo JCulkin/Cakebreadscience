@@ -199,7 +199,7 @@ tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
 .pend-card.ok{border-top-color:#16a34a;background:#f0fdf4}.pend-card.no{border-top-color:#dc2626;background:#fef2f2}
 .pvote{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px}
 .pvote-row{display:flex;gap:6px;align-items:center;justify-content:space-between}
-.pbtn{font:700 12px Barlow,Arial;padding:5px 10px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;border-radius:3px}
+.pbtn{font:700 11.5px Barlow,Arial;padding:4px 7.5px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;border-radius:3px;white-space:nowrap}
 .pbtn.yes.on{background:#16a34a;color:#fff}.pbtn.no.on{background:#dc2626;color:#fff}
 .pbtn.tweak.on{background:#d97706;color:#fff}
 .pnote{width:100%;font:400 13px Barlow,Arial;padding:5px 8px;border:1.5px solid #cbd5e1;border-radius:4px}
@@ -210,6 +210,14 @@ tr.pt-end td{background:#f0fdf4;border-top:2px solid #16a34a}
 .rv-group{margin:18px 0 12px;padding:12px 14px;background:#faf8f3;border:2px solid var(--ink);border-left:8px solid var(--gc,#7c3aed)}
 .rv-group-hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .rv-group-hd h3{margin:0;font-size:23px;color:var(--ink)}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;align-items:start}
+.rv-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.rv-hd b{font:900 17px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--ink)}
+.rv-tag{font:800 10.5px Barlow,Arial;text-transform:uppercase;color:#fff;padding:2px 7px;border-radius:3px;letter-spacing:.4px;white-space:nowrap}
+.pop-thumb-box{position:relative;border:2px solid #111;border-radius:3px;overflow:hidden;background:#18181b;cursor:pointer}
+.pop-thumb-box img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated;transition:transform .14s}
+.pop-thumb-box:hover img{transform:scale(1.02)}
+.pop-thumb-pill{position:absolute;right:6px;bottom:6px;background:rgba(17,17,17,.88);color:#facc15;border:1.5px solid #facc15;padding:2px 7px;font:800 11px Barlow,Arial;border-radius:3px;pointer-events:none}
 .rv-card{background:#fff;border:2px solid var(--ink);border-top:6px solid #64748b;padding:11px 13px;display:flex;flex-direction:column;gap:7px;transition:background .12s}
 .rv-card.ok{border-top-color:#16a34a;background:#f0fdf4}
 .rv-card.tweak{border-top-color:#d97706;background:#fffbeb}
@@ -382,7 +390,7 @@ body{padding-bottom:72px}
 <script src="/breadventure/exp-systems.js?v=20261215c"></script>
 <script src="/breadventure/exp-dungeons.js?v=20261214b"></script>
 <script src="/breadventure/exp-endgame.js?v=20261215d"></script>
-<script src="/breadventure/adventurer-shell.js?v=20261215"></script>
+<script src="/breadventure/adventurer-shell.js?v=20261215b"></script>
 <script src="/breadventure/misconceptions.js?v=20261214b"></script>
 <script src="/admin/quest-tree-widget.js?v=20261215"></script>
 <script>
@@ -638,19 +646,36 @@ function build() {
   };
   window.__PXS = PXS;
 
-  const renderGamePopupPreview = ({ kicker, title, theme, imgSrc, imgAlt, aspect, badge, body, btnTxt }) => {
-    const bg = theme === 'dusk' ? '#fff7ed' : theme === 'under' ? '#f5f3ff' : theme === 'empathy' ? '#f0fdf4' : theme === 'clue' ? '#fefce8' : '#fffdf5';
-    const bdr = theme === 'dusk' ? '#b45309' : theme === 'under' ? '#6d28d9' : theme === 'empathy' ? '#15803d' : theme === 'clue' ? '#ca8a04' : '#111';
-    const kickCol = theme === 'dusk' ? '#b45309' : theme === 'under' ? '#6d28d9' : theme === 'empathy' ? '#15803d' : theme === 'clue' ? '#92400e' : '#005e22';
-    return `<div style="background:${bg};border:3px solid #111;box-shadow:5px 5px 0 #111;padding:13px 14px;font-family:Barlow,Arial,sans-serif;color:#111">
-      <div style="font:800 11.5px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.9px;color:${kickCol};margin-bottom:3px">${esc(kicker)}</div>
-      <div style="font:900 24px/1.02 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 9px;color:#111">${esc(title)}</div>
-      <div style="border:2.5px solid #111;border-radius:3px;overflow:hidden;background:#18181b;margin-bottom:9px;cursor:zoom-in">
-        <img src="${imgSrc}" data-zoom="${esc(imgAlt)}" alt="${esc(imgAlt)}" style="display:block;width:100%;${aspect ? `aspect-ratio:${aspect};object-fit:cover;` : 'height:auto;'}image-rendering:pixelated">
+  const POP_SPECS = {};
+  let popSpecSeq = 0;
+  window.__POP_SPECS = POP_SPECS;
+
+  const renderGamePopupPreview = ({ kicker, title, theme, imgSrc, imgAlt, aspect, badge, body, btnTxt, speaker, portrait, choices }) => {
+    const pid = 'pop_' + (++popSpecSeq);
+    POP_SPECS[pid] = {
+      kicker: kicker || '',
+      title: (title || '').replace(/&amp;/g, '&'),
+      theme: theme || 'day',
+      panel: imgSrc || '',
+      panelAlt: imgAlt || title || '',
+      badge: badge || '',
+      speaker: speaker || '',
+      portrait: portrait || '',
+      body: `<p>${body || ''}</p>`,
+      choices: choices || [],
+      btn: (btnTxt || 'Continue →').replace(/&amp;/g, '&')
+    };
+    return `<div style="display:flex;flex-direction:column;gap:6px">
+      <div class="pop-thumb-box" data-launch-pop="${pid}" role="button" tabindex="0" title="Click to open real in-game popup (exact 1:1 resolution)">
+        <img src="${imgSrc}" alt="${esc(imgAlt || title || '')}">
+        <span class="pop-thumb-pill">▶ Open Real Popup (1:1)</span>
       </div>
-      ${badge ? `<div style="display:inline-block;padding:3px 8px;background:#fef08a;border:1.5px solid ${bdr};font:800 11.5px Barlow,Arial;margin-bottom:8px">${badge}</div>` : ''}
-      <div style="font-size:14px;line-height:1.45;color:#1f2937">${body}</div>
-      <div style="margin-top:10px;padding:8px 12px;background:#facc15;border:2px solid #111;font:800 14px Barlow,Arial;text-align:center;color:#111">${esc(btnTxt)}</div>
+      ${badge ? `<div style="font:800 11px ui-monospace,Consolas,monospace;color:#713f12;background:#fef9c3;border:1.5px solid #ca8a04;padding:2px 6px;line-height:1.3">${badge}</div>` : ''}
+      <div class="small" style="color:#3f3f46;line-height:1.38">${body}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="btn gold sm" data-launch-pop="${pid}" style="flex:1">▶ Open Real In-Game Popup</button>
+        <button type="button" class="btn alt sm" data-zoom-src="${imgSrc}" data-zoom-cap="${esc(imgAlt || title || '')}" title="Zoom raw pixel art">🔍 Art</button>
+      </div>
     </div>`;
   };
 
@@ -2718,7 +2743,27 @@ function render() {
   }
 
   /* Sprite, Comic & Interactive Popup Sketch handlers */
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const lp = e.target.closest && e.target.closest('.pop-thumb-box[data-launch-pop]');
+    if (!lp) return;
+    e.preventDefault();
+    const spec = (window.__POP_SPECS || {})[lp.dataset.launchPop];
+    if (spec && typeof ADV !== 'undefined' && ADV.storyPopup) ADV.storyPopup(spec);
+  });
   document.addEventListener('click', e => {
+    const lp = e.target.closest('[data-launch-pop]');
+    if (lp && typeof ADV !== 'undefined' && ADV.storyPopup) {
+      const spec = (window.__POP_SPECS || {})[lp.dataset.launchPop];
+      if (spec) { ADV.storyPopup(spec); return; }
+    }
+    const zb = e.target.closest('[data-zoom-src]');
+    if (zb) {
+      $('lbSvg').style.display = 'none'; $('lbSvg').innerHTML = '';
+      $('lbImg').style.display = 'block';
+      $('lbImg').src = zb.dataset.zoomSrc; $('lbCap').textContent = zb.dataset.zoomCap || ''; $('lb').classList.add('on');
+      return;
+    }
     const popBtn = e.target.closest('[data-pop-demo]');
     if (popBtn && typeof ADV !== 'undefined' && ADV.storyPopup) {
       const id = popBtn.dataset.popDemo;
@@ -2848,8 +2893,10 @@ function render() {
           kicker: ch12Hit.kicker,
           title: ch12Hit.title,
           theme: ch12Hit.theme,
+          panel: ch12Hit.imgSrc,
+          panelAlt: ch12Hit.imgAlt || ch12Hit.title,
           badge: ch12Hit.badge,
-          body: `<img src="${ch12Hit.imgSrc}" alt="${esc(ch12Hit.imgAlt)}" style="display:block;width:100%;border:2.5px solid #111;border-radius:3px;margin-bottom:10px;image-rendering:pixelated"><p>${ch12Hit.body}</p>`,
+          body: `<p>${ch12Hit.body}</p>`,
           btn: ch12Hit.btnTxt
         });
         return;
@@ -2859,9 +2906,10 @@ function render() {
           kicker: 'Chapter 1 Complete · Cold Store Hills',
           title: 'The Professor Is Free!',
           theme: 'day',
+          panel: '/img/breadventure/px-ch1-freed-panel.jpg?v=20261214e',
+          panelAlt: 'The Professor Is Free',
           badge: '🔑 ALL 3 KEYS USED · CHAPTER 2 UNLOCKED · +60 COINS',
-          body: `<img src="/img/breadventure/px-ch1-freed-panel.jpg?v=20261214e" alt="The Professor Is Free" style="display:block;width:100%;border:2.5px solid #111;border-radius:3px;margin-bottom:10px;image-rendering:pixelated">
-            <p>All three science keys click at once and the iron cage swings wide! Professor Cake leaps out beaming — though he smells faintly of sulphur and his <b>left goggle lens is noticeably missing</b>…</p>`,
+          body: `<p>All three science keys click at once and the iron cage swings wide! Professor Cake leaps out beaming — though he smells faintly of sulphur and his <b>left goggle lens is noticeably missing</b>…</p>`,
           btn: 'Back to the Cakelab →'
         });
         return;
@@ -2871,9 +2919,10 @@ function render() {
           kicker: 'Year 0 Archive · Sticky Note #1 of 14',
           title: 'The 3 cm Standard Metre Incident',
           theme: 'clue',
+          panel: '/img/breadventure/px-comic-01-panel.jpg?v=20261214e',
+          panelAlt: '3 cm Standard Metre Comic',
           badge: '🗒️ FINAL 48 HOURS BEFORE YEAR 0 · STICKY NOTE #1',
-          body: `<img src="/img/breadventure/px-comic-01-panel.jpg?v=20261214e" alt="3 cm Standard Metre Comic" style="display:block;width:100%;border:2.5px solid #111;border-radius:3px;margin-bottom:10px;image-rendering:pixelated">
-            <p><i>“Maintenance Drone #4 miscalculated thermal expansion and neatly sawed 3 cm off the Standard Metre. Now every doorway in Lab City is 3 cm too short and every Clockfields pendulum runs 4 minutes early.”</i></p>`,
+          body: `<p><i>“Maintenance Drone #4 miscalculated thermal expansion and neatly sawed 3 cm off the Standard Metre. Now every doorway in Lab City is 3 cm too short and every Clockfields pendulum runs 4 minutes early.”</i></p>`,
           btn: 'Pin to Sticky Note Archive →'
         });
         return;
