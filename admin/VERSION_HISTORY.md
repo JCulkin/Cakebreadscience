@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+#### Fixed
+- **Admin Year 11 Past Papers inline Edit & clear button labels (`admin/{admin-past-papers.js,admin.css,index.html}`):** replaced the bare `✏️`/`📦`/`🗑` icon buttons with clear **`✏️ Edit`**, **`Archive`**, and **`Delete`** buttons and moved editing from the distant top form into an inline highlighted editor right inside the paper's row (with subject, title, **Due date** picker + Clear button, and note) so altering dates and details works right where you click
+
 ---
 
 ## [6.4.0] - 2026-12-15 — Year 11 Past Papers, 6 New Live Class Slide Decks, Breadventure Underworld & Dungeons, Hardened Firebase Sync & Site-Wide Audit
