@@ -1724,9 +1724,10 @@ const BL_EXP = (() => {
           kicker: `The Syllabus · Crammer's Guild HQ (Rank ${rank})`,
           title: 'The Beige Exam Hall',
           theme: 'dusk',
+          panel: '/img/breadventure/px-guildhall-crammers.jpg?v=20261215',
           speaker: 'Lord Rote & Proctor Margin',
           portrait: rPort,
-          pics: mPort ? [{ src: mPort, w: 72, alt: 'Proctor Margin' }] : [],
+          pics: mPort ? [{ src: mPort, w: 64, alt: 'Proctor Margin' }] : [],
           badge: `🏫 CRAMMER'S GUILD · RANK ${rank} · BLACK INK ONLY`,
           body: `<p>Forty rows of perfectly aligned oak desks stretch beneath a ticking 90-minute wall clock. <b>Lord Rote</b> adjusts his stiff collar while <b>Proctor Margin</b> checks every shoe is at least 2 cm inside the floor margin.</p>
             <p><i>“Professor Cake always was reckless. My ancestor Inspector Rote pulled the Emergency Lockdown in Year 0 because unchecked curiosity killed his apprentice! Structure keeps everyone safe.”</i></p>`,
@@ -1747,9 +1748,10 @@ const BL_EXP = (() => {
           kicker: `Prism Peaks · Newtonians HQ (Rank ${rank})`,
           title: 'The Newtonians\' Rainbow Hall',
           theme: 'clue',
+          panel: '/img/breadventure/px-guildhall-newtonians.jpg?v=20261215',
           speaker: 'Sir Isaac Pip & Prism-Maker Mira',
           portrait: pPort,
-          pics: mPort ? [{ src: mPort, w: 72, alt: 'Prism-Maker Mira' }] : [],
+          pics: mPort ? [{ src: mPort, w: 64, alt: 'Prism-Maker Mira' }] : [],
           badge: `🌈 NEWTONIANS GUILD · RANK ${rank} · PHYSICS SPECIALISTS`,
           body: `<p>Sunlight streams through a towering crystal prism overhead, painting a brilliant spectrum across brass pendulums and chalkboards. <b>Sir Isaac Pip</b> catches a falling apple without looking while <b>Prism-Maker Mira</b> polishes a lens.</p>
             <p><i>“Aha! Someone with decent velocity — not like those <b>zero-net-momentum</b> clerks back in Lab City! Mind your head on the doorway; the First-Lab drones shaved 3 cm off the Standard Metre.”</i></p>`,

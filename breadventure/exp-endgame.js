@@ -406,7 +406,7 @@ const BL_END = (() => {
   ];
 
   const BOSS_INFO = {
-    mito: { name: 'The Misplaced Mitochondrion', sci: 'b', drop: 'crispr', mech: 'Aggressively respires fallen logs & sandwiches into ATP — expose its oxygen limit (B2g)!' },
+    mito: { name: 'The Misplaced Mitochondrion', sci: 'b', drop: 'crispr', mech: 'Aggressively respires fallen logs & sandwiches into ATP — expose its oxygen limit (B2g)!', empathyArt: '/img/breadventure/px-boss-mito-empathy.jpg?v=20261215', empathyBadge: '✓ CELLULAR RESPIRATION RESOLVED: GLUCOSE + O₂ → CO₂ + H₂O + ENERGY (ATP)', empathyText: 'Understanding washes over the over-caffeinated organelle. Realising it doesn\'t need to panic-respire every passing picnic sandwich, its glowing cristae relax into a warm, steady golden hum in the mossy clearing.' },
     stoma: { name: 'The Sunken Stoma', sci: 'b', drop: 'stomatahat', mech: 'Inhales CO₂ and blasts high-pressure O₂ gusts — answer B2f photosynthesis & guard-cell questions!' },
     fluffington: { name: 'Sir Fluffington IV', sci: 'b', drop: 'activwellies', mech: 'Over-bred prize show-pigeon with immense dignity — outwit selective breeding (B5b)!' },
     timer90: { name: 'The 90-Minute Invigilator', sci: 'p', repGuild: 'rote', drop: 'termboots', mech: 'Glides silently down exam aisles docking marks — show full working!' },
@@ -673,6 +673,17 @@ const BL_END = (() => {
               rewardNote = (aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Daily boss loot already claimed — respawns tomorrow!') + dropTxt;
             }
             if (onUpdate) onUpdate();
+            if (b.empathyArt && typeof ADV !== 'undefined' && ADV.storyPopup) {
+              ADV.storyPopup({
+                kicker: 'Mainland Boss Calmed · Misconception Empathy',
+                title: `${b.name} Calms Down`,
+                theme: 'empathy',
+                panel: b.empathyArt,
+                badge: b.empathyBadge || '✓ SCIENCE TRUTH UNLOCKED',
+                body: `<p>${b.empathyText || b.mech}</p><p><b>Reward:</b> ${rewardNote}</p>`,
+                btn: 'Continue exploring →'
+              });
+            }
           }
           draw();
         } else if (shieldLeft > 0) {
@@ -870,6 +881,17 @@ const BL_END = (() => {
               rewardNote = aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep!${aw.rankedUp || ''}` : 'Already cleared today — respawns tomorrow!';
             }
             if (onUpdate) onUpdate();
+            if (b.empathyArt && typeof ADV !== 'undefined' && ADV.storyPopup) {
+              ADV.storyPopup({
+                kicker: 'Mainland Boss Calmed · Misconception Empathy',
+                title: `${b.name} Calms Down`,
+                theme: 'empathy',
+                panel: b.empathyArt,
+                badge: b.empathyBadge || '✓ SCIENCE TRUTH UNLOCKED',
+                body: `<p>${b.empathyText || b.mech}</p><p><b>Reward:</b> ${rewardNote}</p>`,
+                btn: 'Continue exploring →'
+              });
+            }
           }
           draw();
         } else if (glueLeft > 0) {
@@ -1724,6 +1746,17 @@ const BL_END = (() => {
               });
             }
             if (onUpdate) onUpdate();
+            if (b.empathyArt && typeof ADV !== 'undefined' && ADV.storyPopup) {
+              ADV.storyPopup({
+                kicker: 'Mainland Boss Calmed · Misconception Empathy',
+                title: `${b.name} Calms Down`,
+                theme: 'empathy',
+                panel: b.empathyArt,
+                badge: b.empathyBadge || '✓ SCIENCE TRUTH UNLOCKED',
+                body: `<p>${b.empathyText || b.mech}</p><p><b>Reward:</b> ${rewardNote}</p>`,
+                btn: 'Continue exploring →'
+              });
+            }
           } else {
             panelEl.querySelectorAll('[data-gwa]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
             const fb = panelEl.querySelector('#gwFb');
@@ -1808,6 +1841,17 @@ const BL_END = (() => {
             }
             draw();
             if (onUpdate) onUpdate();
+            if (b.empathyArt && typeof ADV !== 'undefined' && ADV.storyPopup) {
+              ADV.storyPopup({
+                kicker: 'Mainland Boss Calmed · Misconception Empathy',
+                title: `${b.name} Calms Down`,
+                theme: 'empathy',
+                panel: b.empathyArt,
+                badge: b.empathyBadge || '✓ SCIENCE TRUTH UNLOCKED',
+                body: `<p>${b.empathyText || b.mech}</p><p><b>Reward:</b> ${rewardNote}</p>`,
+                btn: 'Continue exploring →'
+              });
+            }
           } else {
             panelEl.querySelectorAll('[data-hka]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
             const fb = panelEl.querySelector('#hkFb');
@@ -1928,6 +1972,9 @@ const BL_END = (() => {
           <b style="color:#facc15;font-size:16px">🐉 WORLD BOSS CONVERGENCE · Crumbmaw Awakened (Pre-Spec Trio Loop)</b>
           <button type="button" id="cfClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #facc15;background:#111;color:#fff;cursor:pointer">✕ Retreat</button>
         </div>
+        <div style="margin-bottom:8px;border:2px solid #facc15;border-radius:3px;overflow:hidden;background:#0f172a">
+          <img src="/img/breadventure/px-crumbmaw-awakened.jpg?v=20261215" alt="Pre-Spec Trio Convergence — Crumbmaw, Magmaw and Sporomaw linked above Lab City" style="display:block;width:100%;max-height:190px;object-fit:cover;image-rendering:pixelated">
+        </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;font:800 11px Barlow;text-transform:uppercase">
           ${phases.map((x, i) => `<span style="padding:3px 8px;border:1.5px solid #fff;background:${done || i < pIdx ? '#16a34a' : i === pIdx ? x.col : '#27272a'};color:#fff">${done || i < pIdx ? '✓ ' : ''}${x.id.toUpperCase()} (${x.sci === 'p' ? 'Phys' : x.sci === 'b' ? 'Bio' : 'Chem'})</span>`).join('')}
         </div>
@@ -1974,7 +2021,7 @@ const BL_END = (() => {
                 kicker: 'Chapter 11 Grand Finale · The Pre-Spec Trio Re-Linked',
                 title: 'Crumbmaw Awakened — The Second Lab',
                 theme: 'empathy',
-                pics: [mSpr && { src: mSpr, w: 80, alt: 'Magmaw' }, cSpr && { src: cSpr, w: 96, alt: 'Crumbmaw' }, sSpr && { src: sSpr, w: 80, alt: 'Sporomaw' }].filter(Boolean),
+                panel: '/img/breadventure/px-crumbmaw-awakened.jpg?v=20261215',
                 badge: '🌟 +250c · +50 REP ALL 4 GUILDS · FOUNDER OF THE SECOND LAB',
                 body: `<p>A warm, steady hum resonates beneath all 2,280 hexes of Breadventure Land. <b>Magmaw's</b> geothermal heat steadies, <b>Sporomaw's</b> emerald roots settle peacefully beneath the Dormant Seed Vault, and <b>Crumbmaw</b> curls beside the Cakelab hearth with a satisfied puff of cinnamon steam.</p>
                   <p>In the centre of the continent, Professor Cake, Granny Mycelia, Baron Von Beaker, Sir Isaac Pip, Lord Rote, and Prefect Vance unveil the glowing bronze plaque: <b>THE SECOND LAB</b> — proving that real understanding across every science heals what rote memorisation alone broke 1,000 years ago.</p>`,

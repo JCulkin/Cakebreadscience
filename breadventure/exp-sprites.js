@@ -412,56 +412,53 @@ window.BV_STUDIO = (() => {
 
     /* NEW NON-HUMAN GUILD NPCS (Unique non-human skins: bark, moss-slime, filter-paper, crystal, brass, ruled-paper!) */
     bio_bramble: [{
-      label: 'Compost Guild · Bramble (Bark-Skinned Stump-Folk)',
+      label: 'Revised · Bramble (Bark-Skinned Stump-Folk with Magnifying Glass)',
       src: () => char42([
-        layer(a => { // gnarled oak-bark body + root boots + mossy shoulders!
-          a.r(12, 18, 16, 18, '#78350f').r(9, 19, 4, 9, '#92400e').r(27, 19, 4, 9, '#92400e');
-          a.r(13, 36, 5, 4, '#451a03').r(22, 36, 5, 4, '#451a03').r(11, 38, 4, 2, '#78350f').r(25, 38, 4, 2, '#78350f'); // spreading tree-root feet
-          a.r(12, 18, 16, 4, '#16a34a').d('#a3e635', [14, 19], [20, 18], [25, 19]); // living moss mantle
-          a.d('#451a03', [15, 24], [15, 28], [24, 23], [24, 29], [19, 31]); // wood-grain bark fissures
+        layer(a => {
+          heroStance(a, { coat: '#78350f', lapel: '#451a03', shirt: '#16a34a', pants: '#451a03', boot: '#3f2305', glove: '#92400e', raiseLeft: true, hipRight: true });
+          a.r(12, 16, 16, 4, '#16a34a').d('#a3e635', [14, 17], [20, 17], [25, 18]);
+          a.d('#451a03', [15, 24], [15, 28], [24, 23], [24, 29]);
         }),
-        layer(a => { // wooden-bark head with warm glowing amber knot-eyes + sprouting fern eyebrows!
-          a.r(13, 4, 14, 14, '#92400e').cut([13, 4], [26, 4]);
-          a.r(12, 2, 16, 4, '#15803d').e(16, 1, 4, 2.5, '#22c55e').e(24, 1, 4, 2.5, '#4ade80'); // leafy canopy hair
-          a.dr(16, 9, 2, 3, '#facc15').dr(22, 9, 2, 3, '#facc15').d('#ffffff', [16, 9], [22, 9]);
-          a.d('#a3e635', [15, 8], [16, 8], [17, 8], [22, 8], [23, 8], [24, 8]); // fern eyebrows!
-          a.d('#451a03', [18, 14], [19, 15], [20, 15], [21, 14]);
+        layer(a => {
+          a.r(13, 3, 14, 13, '#92400e').cut([13, 3], [26, 3]);
+          a.r(12, 1, 16, 4, '#15803d').e(16, 0, 4, 2.5, '#22c55e').e(24, 0, 4, 2.5, '#4ade80');
+          a.dr(16, 8, 2, 3, '#facc15').dr(22, 8, 2, 3, '#facc15').d('#ffffff', [16, 8], [22, 8]);
+          a.d('#a3e635', [15, 7], [16, 7], [17, 7], [22, 7], [23, 7], [24, 7]);
+          a.d('#451a03', [18, 13], [19, 14], [20, 14], [21, 13]);
         }),
-        layer(a => { a.r(31, 9, 2, 29, '#78350f').r(28, 7, 8, 3, '#94a3b8').spark(32, 5, '#a3e635'); }) // compost pitchfork
+        layer(a => { a.e(6, 7, 4, 4, '#bae6fd').e(6, 7, 2.5, 2.5, '#e0f2fe').d('#ffffff', [5, 6]).line(6, 11, 6, 14, '#d97706', 2); })
       ])
     }],
     bio_moss: [{
-      label: 'Compost Guild · Dr. Moss (Living Pond-Moss Slime)',
+      label: 'Revised · Dr. Moss (Lab-Coated Pond-Moss Slime with Petri Dish)',
       src: () => char42([
-        layer(a => { // translucent emerald moss-slime body in a crisp white lab coat!
-          a.r(12, 19, 16, 18, '#f8fafc').r(10, 20, 3, 8, '#22c55e').r(27, 20, 3, 8, '#22c55e');
-          a.r(15, 20, 10, 14, '#16a34a').d('#86efac', [17, 23], [22, 26], [19, 30]); // bubbling chlorophyll core
-          a.e(19.5, 37, 9, 3, '#15803d'); // squishy moss-slime base instead of shoes!
+        layer(a => {
+          heroStance(a, { coat: '#f8fafc', lapel: '#cbd5e1', shirt: '#16a34a', pants: '#15803d', boot: '#14532d', glove: '#22c55e', raiseLeft: true, hipRight: true });
+          a.r(15, 18, 10, 11, '#16a34a').d('#86efac', [17, 21], [22, 24], [19, 27]);
         }),
-        layer(a => { // bouncy emerald slime head with floating chloroplasts + brass jeweller's lens!
-          a.e(19.5, 11, 8, 7.5, '#22c55e').e(17, 8, 3, 2, '#86efac');
-          a.d('#166534', [14, 13], [24, 7], [25, 13]); // tiny leaf flecks inside skin
-          a.dr(16, 10, 2, 3, INKC).e(23, 11, 3, 3, '#facc15').d('#67e8f9', [23, 11]).d('#ffffff', [16, 10]);
-          a.d(INKC, [18, 15], [19, 16], [20, 16], [21, 15]);
+        layer(a => {
+          a.e(19.5, 9, 8, 7.5, '#22c55e').e(17, 6, 3, 2, '#86efac');
+          a.d('#166534', [14, 11], [24, 5], [25, 11]);
+          a.dr(16, 8, 2, 3, INKC).e(23, 9, 3, 3, '#facc15').d('#67e8f9', [23, 9]).d('#ffffff', [16, 8]);
+          a.d(INKC, [18, 13], [19, 14], [20, 14], [21, 13]);
         }),
-        layer(a => { a.e(6, 25, 4.5, 4.5, '#bae6fd').e(6, 25, 3, 3, '#a3e635').d('#16a34a', [5, 24], [7, 26]); }) // glowing petri dish!
+        layer(a => { a.e(6, 8, 4.5, 4.5, '#bae6fd').e(6, 8, 3, 3, '#a3e635').d('#16a34a', [5, 7], [7, 9]); })
       ])
     }],
     chem_chroma: [{
-      label: 'Periodic League · Chroma (Living Filter-Paper & Ink)',
+      label: 'Revised · Chroma (Chromatography Coat & Ink Strip)',
       src: () => char42([
-        layer(a => { // folded cream filter-paper cloak with rising chromatography solvent bands!
-          a.tri(19.5, 18, 21, 10, '#fffbeb').r(10, 21, 3, 8, '#fef3c7').r(27, 21, 3, 8, '#fef3c7');
-          a.dr(14, 23, 12, 3, '#38bdf8').dr(13, 28, 14, 3, '#facc15').dr(12, 33, 16, 3, '#ec4899'); // vibrant separated Rf bands!
-          a.r(15, 38, 4, 2, '#db2777').r(21, 38, 4, 2, '#db2777');
+        layer(a => {
+          heroStance(a, { coat: '#fffbeb', lapel: '#fde68a', shirt: '#38bdf8', pants: '#334155', boot: '#be185d', glove: '#fef3c7', raiseLeft: true, hipRight: true });
+          a.dr(13, 22, 14, 3, '#38bdf8').dr(13, 26, 14, 3, '#facc15').dr(12, 30, 16, 3, '#ec4899');
         }),
-        layer(a => { // crisp white filter-paper head whose face has soft pastel ink-bleed bands!
-          a.r(13, 4, 14, 14, '#fffbeb').cut([13, 4], [26, 4]);
-          a.dr(14, 5, 12, 3, '#67e8f9').dr(14, 14, 12, 3, '#f9a8d4'); // cyan top bleed, magenta chin bleed!
-          a.dr(16, 9, 2, 3, '#1e293b').dr(22, 9, 2, 3, '#1e293b').d('#ffffff', [16, 9], [22, 9]);
-          a.d('#7c3aed', [18, 14], [19, 15], [20, 15], [21, 14]);
+        layer(a => {
+          a.r(13, 3, 14, 13, '#fffbeb').cut([13, 3], [26, 3]);
+          a.dr(14, 4, 12, 3, '#67e8f9').dr(14, 13, 12, 3, '#f9a8d4');
+          a.dr(16, 8, 2, 3, '#1e293b').dr(22, 8, 2, 3, '#1e293b').d('#ffffff', [16, 8], [22, 8]);
+          a.d('#7c3aed', [18, 13], [19, 14], [20, 14], [21, 13]);
         }),
-        layer(a => { a.r(31, 13, 5, 17, '#ffffff').d('#ef4444', [33, 16]).d('#facc15', [33, 20]).d('#3b82f6', [33, 24]).spark(33, 10, '#ec4899'); })
+        layer(a => { a.r(4, 2, 5, 11, '#ffffff').d('#ef4444', [6, 4]).d('#facc15', [6, 7]).d('#3b82f6', [6, 10]).spark(6, -1, '#ec4899'); })
       ])
     }],
     chem_salty: [{
@@ -533,22 +530,21 @@ window.BV_STUDIO = (() => {
       ])
     }],
     rote_margin: [{
-      label: 'Crammer\'s Guild · Proctor Margin (Ruled-Paper Golem — Zero Vampire!)',
+      label: 'Revised · Proctor Margin (Ruled-Paper Golem in Cardigan & Clipboard)',
       src: () => char42([
-        layer(a => { // neat beige cardigan + pale slate slacks + sensible brown loafers (NOT a vampire!)
-          a.r(12, 19, 16, 18, '#d6d3d1').r(10, 20, 3, 8, '#e7e5e4').r(27, 20, 3, 8, '#e7e5e4');
-          a.r(17, 19, 6, 14, '#f8fafc').r(19, 20, 2, 10, '#64748b'); // dull grey tie
-          a.r(15, 37, 4, 2, '#78350f').r(21, 37, 4, 2, '#78350f');
+        layer(a => {
+          heroStance(a, { coat: '#d6d3d1', lapel: '#a8a29e', shirt: '#f8fafc', pants: '#475569', boot: '#5c4033', glove: '#ffffff', raiseLeft: true, hipRight: true });
+          a.r(19, 19, 2, 10, '#64748b');
         }),
-        layer(a => { // rectangular lined-notebook-paper head with pale-blue ruled lines & vertical pink margin!
-          a.r(12, 3, 16, 15, '#ffffff');
-          a.dr(13, 6, 14, 1, '#bae6fd').dr(13, 10, 14, 1, '#bae6fd').dr(13, 14, 14, 1, '#bae6fd'); // ruled blue lines
-          a.dr(15, 4, 1, 13, '#fda4af'); // vertical pink margin line!
-          a.dr(17, 8, 2, 2, '#334155').dr(23, 8, 2, 2, '#334155'); // calm dark-grey eyes behind tortoiseshell glasses
-          a.d('#78350f', [16, 8], [19, 8], [20, 9], [21, 9], [22, 8], [25, 8]);
-          a.d('#475569', [19, 13], [20, 13], [21, 13], [22, 13]);
+        layer(a => {
+          a.r(12, 2, 16, 15, '#ffffff');
+          a.dr(13, 5, 14, 1, '#bae6fd').dr(13, 9, 14, 1, '#bae6fd').dr(13, 13, 14, 1, '#bae6fd');
+          a.dr(15, 3, 1, 13, '#fda4af');
+          a.dr(17, 7, 2, 2, '#334155').dr(23, 7, 2, 2, '#334155');
+          a.d('#78350f', [16, 7], [19, 7], [20, 8], [21, 8], [22, 7], [25, 7]);
+          a.d('#475569', [19, 12], [20, 12], [21, 12], [22, 12]);
         }),
-        layer(a => { a.r(30, 18, 6, 10, '#92400e').dr(31, 20, 4, 7, '#fef3c7').d('#64748b', [32, 22], [33, 24]); }) // tidy clipboard!
+        layer(a => { a.r(3, 3, 7, 10, '#92400e').dr(4, 5, 5, 7, '#fef3c7').d('#64748b', [5, 7], [6, 9]); })
       ])
     }],
     /* 3 BRAND-NEW WILDCARD NON-HUMAN NPCS */
@@ -638,15 +634,16 @@ window.BV_STUDIO = (() => {
       ])
     }],
     lost_examiner: [{
-      label: 'Locked ★ · The Lost Examiner (Sublimation Crags)',
+      label: 'Revised · The Lost Examiner (Winter Parka, Goggles & Upside-Down Syllabus)',
       src: () => char42([
-        layer(a => { // Crammer's scout bundled in beige winter parka & snow goggles holding upside-down syllabus!
-          a.r(11, 18, 18, 18, '#d6d3d1').r(9, 20, 3, 9, '#a8a29e').r(28, 20, 3, 9, '#a8a29e');
-          a.r(14, 36, 4, 4, '#57534e').r(22, 36, 4, 4, '#57534e');
-          a.e(19.5, 11, 8, 7, '#e7e5e4').r(14, 8, 12, 5, '#bae6fd').d('#0284c7', [16, 10], [23, 10]); // snow goggles
-          a.r(13, 16, 14, 3, '#dc2626'); // red wool scarf
-          a.r(30, 19, 7, 10, '#ffffff').d('#94a3b8', [32, 22], [34, 24], [32, 26]); // upside-down syllabus
-        })
+        layer(a => {
+          heroStance(a, { coat: '#d6d3d1', lapel: '#a8a29e', shirt: '#dc2626', pants: '#334155', boot: '#57534e', glove: '#78350f', raiseLeft: true, hipRight: true });
+          a.r(12, 16, 16, 3, '#dc2626');
+        }),
+        layer(a => {
+          a.e(19.5, 9, 8, 7, '#e7e5e4').r(14, 6, 12, 5, '#bae6fd').d('#0284c7', [16, 8], [23, 8]);
+        }),
+        layer(a => { a.r(3, 3, 7, 10, '#ffffff').d('#94a3b8', [5, 6], [7, 8], [5, 10]); })
       ])
     }],
     skipper_mendel: [{
@@ -663,15 +660,17 @@ window.BV_STUDIO = (() => {
       ])
     }],
     distilla_chem: [{
-      label: 'NEW Chem · Distilla the Barista-Alchemist',
+      label: 'Revised · Distilla the Barista-Alchemist (Apron & Fractional Espresso)',
       src: () => char42([
-        layer(a => { // copper-coil distillation barista with glowing fractional espresso flask!
-          a.r(12, 19, 16, 18, '#78350f').r(14, 21, 12, 14, '#15803d'); // green barista apron
-          a.r(14, 37, 4, 3, '#1e293b').r(22, 37, 4, 3, '#1e293b');
-          a.e(19.5, 11, 7, 7, '#f59e0b').r(14, 5, 12, 4, '#b45309'); // copper kettle-head & steam cap
-          a.dr(16, 11, 2, 2, '#ffffff').dr(22, 11, 2, 2, '#ffffff').d(INKC, [17, 11], [23, 11]);
-          a.r(29, 20, 7, 10, '#bae6fd').r(30, 25, 5, 4, '#451a03').spark(32, 17, '#fde047'); // fractional coffee!
-        })
+        layer(a => {
+          heroStance(a, { coat: '#78350f', lapel: '#15803d', shirt: '#15803d', pants: '#1e293b', boot: '#3f2305', glove: '#d97706', raiseLeft: true, hipRight: true });
+          a.r(14, 19, 12, 13, '#15803d').d('#facc15', [19, 22], [19, 26]);
+        }),
+        layer(a => {
+          a.e(19.5, 9, 7, 7, '#f59e0b').r(14, 3, 12, 4, '#b45309');
+          a.dr(16, 9, 2, 2, '#ffffff').dr(22, 9, 2, 2, '#ffffff').d(INKC, [17, 9], [23, 9]);
+        }),
+        layer(a => { a.r(3, 3, 6, 10, '#bae6fd').r(4, 8, 4, 4, '#451a03').spark(6, 0, '#fde047'); })
       ])
     }]
   };
