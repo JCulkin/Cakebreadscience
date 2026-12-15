@@ -40,6 +40,7 @@ window.firebaseConfig = {
   const RTDB_PROXY = '/_fb/rtdb';
   const FS_PROXY = '/_fb/fs';
   const K_RT = 'cbs.net.rtdb', K_FS = 'cbs.net.fs';
+  const K_RT_VIA = 'cbs.net.rtdb.via', K_FS_VIA = 'cbs.net.fs.via', K_CLK = 'cbs.net.clk';
   const ssGet = k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
   const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
   const clean = p => String(p || '').replace(/^\/+|\/+$/g, '');
@@ -66,7 +67,11 @@ window.firebaseConfig = {
       const raw = res.headers.get('date');
       if (!raw) return;
       const srv = Date.parse(raw);
-      if (isFinite(srv)) { serverOffsetMs = srv - Date.now(); clockCalibrated = true; }
+      if (isFinite(srv)) {
+        serverOffsetMs = srv - Date.now();
+        clockCalibrated = true;
+        ssSet(K_CLK, JSON.stringify({ off: serverOffsetMs, at: Date.now() }));
+      }
     } catch (e) {}
   }
   function nowMs() { return Date.now() + serverOffsetMs; }
@@ -129,45 +134,68 @@ window.firebaseConfig = {
     return !!(u && typeof u.getIdToken === 'function');
   }
 
-  /* ---------- RTDB REST (same-origin proxy first on live/staging, direct fallback) ---------- */
+  /* ---------- RTDB REST (direct first to save proxy bandwidth, sticky same-origin proxy failover on school Wi-Fi) ---------- */
   async function rtFetch(path, opts = {}, ms = 12000) {
     const isPub = !!(opts && opts.public);
+    const isSilent = !!(opts && opts.silent);
     let tok = null;
     try { tok = await token(); } catch (e) { if (!isPub) throw e; }
     const ep = encPath(path);
-    const bases = USE_PROXY ? [RTDB_PROXY, RTDB_DIRECT] : [RTDB_DIRECT];
-    const perBase = Math.max(2500, Math.floor(ms / Math.max(1, bases.length)));
+    const preferProxy = USE_PROXY && ssGet(K_RT_VIA) === 'proxy';
+    const bases = USE_PROXY ? (preferProxy ? [RTDB_PROXY, RTDB_DIRECT] : [RTDB_DIRECT, RTDB_PROXY]) : [RTDB_DIRECT];
     const fetchOpts = Object.assign({}, opts);
     delete fetchOpts.public;
+    delete fetchOpts.silent;
+    const t0 = Date.now();
     let lastErr = null, refreshed = false;
     for (let i = 0; i < bases.length; i++) {
       const base = bases[i]; if (!base) continue;
-      const qs = tok ? `?auth=${encodeURIComponent(tok)}` : '';
+      const isProxy = base === RTDB_PROXY;
+      const rem = Math.max(2500, ms - (Date.now() - t0));
+      const attemptMs = (!isProxy && bases.length > 1 && i === 0 && !refreshed)
+        ? Math.max(1500, Math.min(2500, Math.floor(ms * 0.35)))
+        : rem;
+      const qParts = [];
+      if (tok) qParts.push(`auth=${encodeURIComponent(tok)}`);
+      if (isSilent) qParts.push('print=silent');
+      const qs = qParts.length ? '?' + qParts.join('&') : '';
       const url = `${base}${ep ? '/' + ep : ''}.json${qs}`;
       const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ac ? setTimeout(() => ac.abort(), perBase) : null;
+      const timer = ac ? setTimeout(() => ac.abort(), attemptMs) : null;
       try {
-        const res = await within(fetch(url, Object.assign({ cache: 'no-store' }, fetchOpts, ac ? { signal: ac.signal } : {})), perBase, `HTTP timeout (${i === 0 && USE_PROXY ? 'proxy' : 'direct'})`);
+        const res = await within(fetch(url, Object.assign({ cache: 'no-store' }, fetchOpts, ac ? { signal: ac.signal } : {})), attemptMs, `HTTP timeout (${isProxy ? 'proxy' : 'direct'})`);
         if (timer) clearTimeout(timer);
         noteDateHeader(res);
-        if (res.status === 412) return { status: 412, etag: res.headers.get('etag'), data: await res.json().catch(() => null), via: base === RTDB_PROXY ? 'proxy' : 'direct' };
+        const ct = res.headers.get('content-type') || '';
+        if (res.status === 412) {
+          if (/text\/html/i.test(ct) && i + 1 < bases.length) { lastErr = new Error(`RTDB ${isProxy ? 'proxy' : 'direct'} HTML 412`); continue; }
+          if (isProxy && i > 0) ssSet(K_RT_VIA, 'proxy');
+          return { status: 412, etag: res.headers.get('etag'), data: await res.json().catch(() => null), via: isProxy ? 'proxy' : 'direct' };
+        }
         if (res.status === 401 && !refreshed && hasRealAuth()) {
           refreshed = true;
           try { tok = await within(firebase.auth().currentUser.getIdToken(true), 4000, 'auth refresh timeout'); i--; continue; } catch (e2) {}
         }
-        if (res.status === 404 && base === RTDB_PROXY && i + 1 < bases.length) { lastErr = new Error('proxy 404'); continue; }
+        if (res.status === 404 && isProxy && i + 1 < bases.length) { lastErr = new Error('proxy 404'); continue; }
         if (!res.ok) {
           const txt = await res.text().catch(() => '');
-          const err = new Error(`RTDB ${base === RTDB_PROXY ? 'proxy' : 'direct'} HTTP ${res.status}${txt ? ': ' + txt.slice(0, 80) : ''}`);
-          if (res.status === 401 || res.status === 403) throw err;   // real auth/rule denial: don't mask
+          const isFbJson = /application\/json/i.test(ct) || /^\s*\{[\s\S]*"error"/i.test(txt);
+          const err = new Error(`RTDB ${isProxy ? 'proxy' : 'direct'} HTTP ${res.status}${txt ? ': ' + txt.slice(0, 80) : ''}`);
+          if ((res.status === 401 || res.status === 403) && (isFbJson || i + 1 >= bases.length)) { err.fatal = true; throw err; } // real Firebase auth/rule denial (let school-filter HTML/text 403 fall over to proxy)
           lastErr = err; continue;
         }
-        lastTransport.rtdb = base === RTDB_PROXY ? 'proxy' : 'direct-rest';
-        return { status: res.status, etag: res.headers.get('etag'), data: await res.json().catch(() => null), via: base === RTDB_PROXY ? 'proxy' : 'direct' };
+        if (/text\/html/i.test(ct) || (isSilent && res.status !== 204 && !/application\/json/i.test(ct))) {
+          lastErr = new Error(`RTDB ${isProxy ? 'proxy' : 'direct'} unexpected ${res.status} (${ct || 'no content-type'})`);
+          continue;
+        }
+        const data = isSilent ? null : await res.json();
+        if (isProxy && i > 0) ssSet(K_RT_VIA, 'proxy');
+        lastTransport.rtdb = isProxy ? 'proxy' : 'direct-rest';
+        return { status: res.status, etag: res.headers.get('etag'), data, via: isProxy ? 'proxy' : 'direct' };
       } catch (e) {
         if (timer) clearTimeout(timer);
         lastErr = e;
-        if (e && /HTTP 40[13]/.test(e.message)) throw e;
+        if (e && e.fatal) throw e;
       }
     }
     throw lastErr || new Error('RTDB request failed');
@@ -217,13 +245,13 @@ window.firebaseConfig = {
     const canRest = hasRealAuth();
     if (canRest && preferRestRt()) {
       try {
-        await rtFetch(path, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val === undefined ? null : val) }, ms);
+        await rtFetch(path, { method: 'PUT', silent: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val === undefined ? null : val) }, ms);
         ssSet(K_RT, 'rest'); return;
       } catch (e) { note('rtSet', path, e); throw e; }
     }
     if (!db) {
       if (!canRest) throw new Error('Firebase offline');
-      try { await rtFetch(path, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val === undefined ? null : val) }, ms); return; }
+      try { await rtFetch(path, { method: 'PUT', silent: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val === undefined ? null : val) }, ms); return; }
       catch (e) { note('rtSet', path, e); throw e; }
     }
     try {
@@ -232,7 +260,7 @@ window.firebaseConfig = {
     } catch (e) {
       if (!canRest) { note('rtSet', path, e); throw e; }
       try {
-        await rtFetch(path, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val === undefined ? null : val) }, ms);
+        await rtFetch(path, { method: 'PUT', silent: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val === undefined ? null : val) }, ms);
         ssSet(K_RT, 'rest');
       } catch (e2) {
         const err = new Error(`SDK: ${e.message}; REST: ${e2.message}`);
@@ -246,13 +274,13 @@ window.firebaseConfig = {
     const canRest = hasRealAuth();
     if (canRest && preferRestRt()) {
       try {
-        await rtFetch(path, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields || {}) }, ms);
+        await rtFetch(path, { method: 'PATCH', silent: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields || {}) }, ms);
         ssSet(K_RT, 'rest'); return;
       } catch (e) { note('rtUpdate', path, e); throw e; }
     }
     if (!db) {
       if (!canRest) throw new Error('Firebase offline');
-      try { await rtFetch(path, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields || {}) }, ms); return; }
+      try { await rtFetch(path, { method: 'PATCH', silent: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields || {}) }, ms); return; }
       catch (e) { note('rtUpdate', path, e); throw e; }
     }
     try {
@@ -261,7 +289,7 @@ window.firebaseConfig = {
     } catch (e) {
       if (!canRest) { note('rtUpdate', path, e); throw e; }
       try {
-        await rtFetch(path, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields || {}) }, ms);
+        await rtFetch(path, { method: 'PATCH', silent: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields || {}) }, ms);
         ssSet(K_RT, 'rest');
       } catch (e2) {
         const err = new Error(`SDK: ${e.message}; REST: ${e2.message}`);
@@ -389,41 +417,56 @@ window.firebaseConfig = {
   async function fsFetch(relPath, opts = {}, ms = 10000) {
     let tok = await token();
     if (!tok) throw new Error('no auth token');
-    const bases = USE_PROXY ? [FS_PROXY, FS_DIRECT] : [FS_DIRECT];
-    const perBase = Math.max(2500, Math.floor(ms / Math.max(1, bases.length)));
+    const preferProxy = USE_PROXY && ssGet(K_FS_VIA) === 'proxy';
+    const bases = USE_PROXY ? (preferProxy ? [FS_PROXY, FS_DIRECT] : [FS_DIRECT, FS_PROXY]) : [FS_DIRECT];
+    const t0 = Date.now();
     let lastErr = null, refreshed = false;
     for (let i = 0; i < bases.length; i++) {
       const base = bases[i]; if (!base) continue;
+      const isProxy = base === FS_PROXY;
+      const rem = Math.max(2500, ms - (Date.now() - t0));
+      const attemptMs = (!isProxy && bases.length > 1 && i === 0 && !refreshed)
+        ? Math.max(1500, Math.min(2500, Math.floor(ms * 0.35)))
+        : rem;
       const url = `${base}/${relPath}`;
       const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ac ? setTimeout(() => ac.abort(), perBase) : null;
+      const timer = ac ? setTimeout(() => ac.abort(), attemptMs) : null;
       try {
         const headers = Object.assign({ Authorization: 'Bearer ' + tok }, opts.headers || {});
-        const res = await within(fetch(url, Object.assign({ cache: 'no-store' }, opts, { headers }, ac ? { signal: ac.signal } : {})), perBase, `Firestore HTTP timeout (${base === FS_PROXY ? 'proxy' : 'direct'})`);
+        const res = await within(fetch(url, Object.assign({ cache: 'no-store' }, opts, { headers }, ac ? { signal: ac.signal } : {})), attemptMs, `Firestore HTTP timeout (${isProxy ? 'proxy' : 'direct'})`);
         if (timer) clearTimeout(timer);
         noteDateHeader(res);
+        const ct = res.headers.get('content-type') || '';
         if (res.status === 401 && !refreshed && hasRealAuth()) {
           refreshed = true;
           try { tok = await within(firebase.auth().currentUser.getIdToken(true), 4000, 'auth refresh timeout'); i--; continue; } catch (e2) {}
         }
         if (res.status === 404) {
           const txt = await res.text().catch(() => '');
-          if (base === FS_PROXY && !/NOT_FOUND|"error"/.test(txt) && i + 1 < bases.length) { lastErr = new Error('proxy 404'); continue; }
-          lastTransport.fs = base === FS_PROXY ? 'proxy' : 'direct-rest';
+          if (!/NOT_FOUND|"error"/.test(txt) && i + 1 < bases.length) { lastErr = new Error(`${isProxy ? 'proxy' : 'direct'} 404`); continue; }
+          if (isProxy && i > 0) ssSet(K_FS_VIA, 'proxy');
+          lastTransport.fs = isProxy ? 'proxy' : 'direct-rest';
           return { status: 404, data: null };
         }
         if (!res.ok) {
           const txt = await res.text().catch(() => '');
-          const err = new Error(`Firestore ${base === FS_PROXY ? 'proxy' : 'direct'} HTTP ${res.status}${txt ? ': ' + txt.slice(0, 80) : ''}`);
-          if (res.status === 401 || res.status === 403) throw err;
+          const isFbJson = /application\/json/i.test(ct) || /^\s*\{[\s\S]*"error"/i.test(txt);
+          const err = new Error(`Firestore ${isProxy ? 'proxy' : 'direct'} HTTP ${res.status}${txt ? ': ' + txt.slice(0, 80) : ''}`);
+          if ((res.status === 401 || res.status === 403) && (isFbJson || i + 1 >= bases.length)) { err.fatal = true; throw err; }
           lastErr = err; continue;
         }
-        lastTransport.fs = base === FS_PROXY ? 'proxy' : 'direct-rest';
-        return { status: res.status, data: await res.json().catch(() => null) };
+        if (/text\/html/i.test(ct)) {
+          lastErr = new Error(`Firestore ${isProxy ? 'proxy' : 'direct'} HTML ${res.status}`);
+          continue;
+        }
+        const data = await res.json();
+        if (isProxy && i > 0) ssSet(K_FS_VIA, 'proxy');
+        lastTransport.fs = isProxy ? 'proxy' : 'direct-rest';
+        return { status: res.status, data };
       } catch (e) {
         if (timer) clearTimeout(timer);
         lastErr = e;
-        if (e && /HTTP 40[13]/.test(e.message)) throw e;
+        if (e && e.fatal) throw e;
       }
     }
     throw lastErr || new Error('Firestore request failed');
@@ -449,7 +492,7 @@ window.firebaseConfig = {
     let sdkDone = false;
     const sdk = db ? db.collection(col).doc(docId).get().then(s => { sdkDone = true; lastTransport.fs = 'sdk'; return s; }) : Promise.reject(new Error('no sdk'));
     const rest = (async () => {
-      const delay = 1500;
+      const delay = 2200;
       await new Promise(r => setTimeout(r, delay));
       if (sdkDone) throw new Error('sdk won');
       const r = await fsFetch(path, { method: 'GET' }, Math.max(3000, ms - delay - 200));
@@ -524,7 +567,7 @@ window.firebaseConfig = {
         } else masks.push(maskEsc(k));
       });
       if (!masks.length) return;
-      const qs = masks.map(m => 'updateMask.fieldPaths=' + encodeURIComponent(m)).join('&');
+      const qs = masks.map(m => 'updateMask.fieldPaths=' + encodeURIComponent(m)).join('&') + '&mask.fieldPaths=_ok';
       await fsFetch(`${encodeURIComponent(col)}/${encodeURIComponent(docId)}?${qs}`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields })
       }, ms);
@@ -599,10 +642,10 @@ window.firebaseConfig = {
     const tests = [];
     if (USE_PROXY) {
       tests.push(run('Site proxy → Realtime DB (/_fb/rtdb)', () => testUrl(`${RTDB_PROXY}/bland/world/day.json${qs}`)));
-      if (tok && u) tests.push(run('Site proxy → Firestore (/_fb/fs)', () => testUrl(`${FS_PROXY}/users/${encodeURIComponent(u.uid)}`, { Authorization: 'Bearer ' + tok })));
+      if (tok && u) tests.push(run('Site proxy → Firestore (/_fb/fs)', () => testUrl(`${FS_PROXY}/users/${encodeURIComponent(u.uid)}?mask.fieldPaths=_ok`, { Authorization: 'Bearer ' + tok })));
     }
     tests.push(run('Direct Realtime DB (firebasedatabase.app)', () => testUrl(`${RTDB_DIRECT}/bland/world/day.json${qs}`)));
-    if (tok && u) tests.push(run('Direct Firestore (firestore.googleapis.com)', () => testUrl(`${FS_DIRECT}/users/${encodeURIComponent(u.uid)}`, { Authorization: 'Bearer ' + tok })));
+    if (tok && u) tests.push(run('Direct Firestore (firestore.googleapis.com)', () => testUrl(`${FS_DIRECT}/users/${encodeURIComponent(u.uid)}?mask.fieldPaths=_ok`, { Authorization: 'Bearer ' + tok })));
     tests.push(run('Realtime DB live WebSocket (SDK)', async () => {
       const db = rtDb(); if (!db) throw new Error('SDK not loaded');
       if (rtConnected) return 'Connected';
@@ -784,7 +827,18 @@ window.firebaseConfig = {
   }
 
   if (USE_PROXY && typeof fetch === 'function') {
-    fetch('/favicon.png', { method: 'HEAD', cache: 'no-store' }).then(noteDateHeader).catch(() => {});
+    let clkFresh = false;
+    try {
+      const c = JSON.parse(ssGet(K_CLK) || 'null');
+      if (c && typeof c.off === 'number' && isFinite(c.off) && (Date.now() - (c.at || 0)) < 1800000) {
+        serverOffsetMs = c.off;
+        clockCalibrated = true;
+        clkFresh = true;
+      }
+    } catch (e) {}
+    if (!clkFresh) {
+      fetch('/favicon.png', { method: 'HEAD', cache: 'no-store' }).then(noteDateHeader).catch(() => {});
+    }
   }
 
   window.CBSNet = {
