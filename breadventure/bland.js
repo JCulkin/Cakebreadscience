@@ -814,9 +814,9 @@ const me = () => states[uid];
 /* admin: pick up another player and drop them on any valid non-water, non-sealed square, leaving a funny whisked-away popup! */
 async function whiskPlayer(targetUid, toKey, meta = {}) {
   if (!targetUid || !toKey) throw new Error('Missing target player or destination.');
-  const [c, r] = unkey(toKey);
-  if (!inMap(c, r) || isWater(c, r) || (LAND[T_AT(c, r)] || {}).sealed) {
-    throw new Error('Cannot drop a player into water or sealed rock.');
+  const [c, r] = unkey(toKey), P = PLACES[toKey];
+  if (!inMap(c, r) || isWater(c, r) || (LAND[T_AT(c, r)] || {}).sealed || (P && ['locked', 'worldboss', 'cage'].includes(P.type))) {
+    throw new Error('Cannot drop a player into water, sealed rock, or a locked/special tile.');
   }
   let oldAt = null, missing = false;
   const res = await rtTx('bland/state/' + targetUid, cur => {

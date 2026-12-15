@@ -240,14 +240,14 @@ table.st th{background:var(--soft)}
 <script src="questing-engine.js?v=20261215"></script>
 <script src="adventurer-items.js?v=20261214"></script>
 <script src="adventurer-pixel.js?v=20261214"></script>
-<script src="bland.js?v=20261215b"></script>
+<script src="bland.js?v=20261215c"></script>
 <script src="exp-sprites.js?v=20261214e"></script>
 <script src="exp-world.js?v=20261215b"></script>
 <script src="exp-systems.js?v=20261215b"></script>
 <script src="exp-dungeons.js?v=20261214d"></script>
 <script src="exp-endgame.js?v=20261215b"></script>
 <script src="adventurer-shell.js?v=20261215"></script>
-<script src="live-extras.js?v=20261215d"></script>
+<script src="live-extras.js?v=20261215e"></script>
 <script>
 ADV.nav('map');
 const S = ADV.S, icon = ADV.icon, ui = ADV.ui;
@@ -565,7 +565,6 @@ function renderMap() {
     hits += `<polygon class="hit" data-k="${k}" points="${hexPts(x, y)}"/>`;
   }
   /* fog also covers the sea round the edge of the map */
-  if (!DARK) { const RK = roamK(), rm = curRoamer(); if (vis.has(RK)) { const [rx, ry] = center(...unkey(RK)); const doneR = S.wrestleDay === QE.TODAY; things += `<ellipse cx="${rx}" cy="${ry + 12}" rx="13" ry="3.5" fill="#0004"/>` + img(icon(doneR ? rm.tiredIcon : rm.icon), rx - 20, ry - 30, 40, `class="idle"`) + `<text x="${rx}" y="${ry + 24}" text-anchor="middle" font-size="10" font-weight="900" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="3">${doneR ? 'zzz' : esc(rm.mapBadge)}</text>`; } }
   const seen = S.visited.map(unkey), sight = sightNow();
   for (let r = R0 - 2; r <= R1 + 1; r++) for (let c = -2; c <= COLS + 1; c++) {
     if (inL(c, r) || revealAll || seen.some(p => dist(p, [c, r]) <= sight) || (S.lifted || []).some(k => dist(unkey(k), [c, r]) <= 4)) continue;
@@ -579,13 +578,24 @@ function renderMap() {
   let ppl = '';
   Object.entries(here).forEach(([k, list]) => {
     const [x, y] = center(...unkey(k)), show = list.slice(0, 3);
+    const hasRoamHere = !DARK && k === roamK();
     show.forEach((who, i) => {
-      const busy = PLACES[k] && vis.has(k), fx = (busy ? x - 34 : x - 12 - (show.length - 1) * 6) + i * 12, fy = y - 24, me = who === 'me';   // full figure, so outfits show
+      const busy = (PLACES[k] || hasRoamHere) && vis.has(k), fx = (busy ? x - 34 : x - 12 - (show.length - 1) * 6) + i * 12, fy = y - 24, me = who === 'me';   // full figure, so outfits show
       ppl += `<g class="pp${me ? ' mebob' : ''}" data-p="${who}"><ellipse cx="${fx + 12}" cy="${fy + 31}" rx="9" ry="3" fill="${me ? '#00a03a' : '#0004'}"/><rect x="${fx + 2}" y="${fy + 2}" width="20" height="30" rx="3" fill="#fff0" stroke="#0000" stroke-width="2"/>`
         + `<image href="${me ? ME_FIG : PEOPLE[who].fig}" x="${fx}" y="${fy}" width="24" height="30.9" style="image-rendering:pixelated"/>` + (me ? `<path d="M${fx + 8} ${fy - 4}h8l-4 5z" fill="#00a03a" stroke="#111" stroke-width="1"/>` : '') + `</g>`;
     });
     if (list.length > 3) ppl += `<g class="pp" data-k2="${k}"><rect x="${x + 14}" y="${y - 32}" width="18" height="16" rx="3" fill="#111"/><text x="${x + 23}" y="${y - 20}" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">+${list.length - 3}</text></g>`;
   });
+  /* Daily roaming visitor drawn above hit layer so clicking V.E.N.D.-0 / Dave / Safety / Flex ALWAYS opens their encounter (even when a player stands on their square!) */
+  if (!DARK) {
+    const RK = roamK(), rm = curRoamer();
+    if (vis.has(RK)) {
+      const [rx0, ry] = center(...unkey(RK)), rx = here[RK] ? rx0 + 10 : rx0, doneR = S.wrestleDay === QE.TODAY;
+      ppl += `<g class="pp" data-k2="${RK}" style="cursor:pointer"><ellipse cx="${rx}" cy="${ry + 12}" rx="13" ry="3.5" fill="#0004"/>`
+        + img(icon(doneR ? rm.tiredIcon : rm.icon), rx - 20, ry - 30, 40, `class="idle"`)
+        + `<text x="${rx}" y="${ry + 24}" text-anchor="middle" font-size="10" font-weight="900" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="3">${doneR ? 'zzz' : esc(rm.mapBadge)}</text></g>`;
+    }
+  }
   /* reachable squares, the way to a picked square, your camp + selection */
   let route = '';
   reach.forEach(k => { const [x, y] = center(...unkey(k)); route += `<polygon points="${hexPts(x, y, HEXR - 2.5)}" fill="#facc1522" stroke="#facc15" stroke-width="3" stroke-dasharray="6 4"><animate attributeName="stroke-dashoffset" from="0" to="20" dur="1.2s" repeatCount="indefinite"/></polygon>`; });
@@ -774,9 +784,14 @@ function runCurrentRoamer() {
 async function wrestle() {
   if (!shared || !isActiveTab() || actionBusy || S.wrestleDay === QE.TODAY) return;
   if (S.at !== roamK()) { toast(`<b>${BL.ROAMER.name}</b> just jogged off to flex on a nearby square — catch up with him!`); renderAll(); return; }
-  actionBusy = true; S.wrestleDay = QE.TODAY;
-  const lockedOk = await persist();   // lock today's match first so refreshing can't replay it
-  actionBusy = false;
+  actionBusy = true;
+  let lockedOk = false;
+  try {
+    S.wrestleDay = QE.TODAY;
+    lockedOk = await persist();   // lock today's match first so refreshing can't replay it
+  } finally {
+    actionBusy = false;
+  }
   if (!lockedOk) { S.wrestleDay = null; renderAll(); return; }
   const R = BL.ROAMER, st = ADV.stats(), you = Math.max(st.str, fightStr('b')), lvl = st.l;
   const him = Math.round(12 + lvl * 2.6 + Math.max(0, lvl - 10) * 1.5);   // scales with you: always a proper fight
@@ -807,7 +822,7 @@ async function wrestle() {
     const pool = QE.takePool(), stNow = ADV.stats();
     if (pool.hp) S.health = Math.min(stNow.hp, S.health + pool.hp);
     if (pool.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + pool.mana);
-    await persist();
+    try { await persist(); } catch (e) {}
     body.innerHTML = `<h2 style="margin:0">${win ? 'You win!' : `${esc(R.name)} wins`}</h2><img class="px" src="${icon(win ? 'flexer_tired' : 'flexer')}" width="96" alt="" style="display:block;margin:8px auto">${barHtml()}
       <p>${win ? R.win : R.lose}</p>${win ? `<p class="lt"><b>Prize:</b> ${got.join(' · ')}</p>` : `<p class="lt">+3 coins for trying. He'll be somewhere else tomorrow.</p>`}
       <button class="btn gold" id="wrDone">Back to the map</button>`;
@@ -837,12 +852,16 @@ async function delve(k) {
   if (!shared || !isActiveTab() || actionBusy) return;
   if ((S.delve || {})[k] === QE.TODAY) { renderAll(); return; }
   actionBusy = true;
+  let lockedOk = false;
   /* Lock today's dungeon entry immediately so refreshing on Q1 cannot reroll questions or replay */
   S.delve = S.delve || {};
   const prevDelve = S.delve[k];
-  S.delve[k] = QE.TODAY;
-  const lockedOk = await persist();
-  actionBusy = false;
+  try {
+    S.delve[k] = QE.TODAY;
+    lockedOk = await persist();
+  } finally {
+    actionBusy = false;
+  }
   if (!lockedOk) { if (prevDelve === undefined) delete S.delve[k]; else S.delve[k] = prevDelve; renderAll(); return; }
   const P = PLACES[k], keys = new Set(); QE.allSubs().filter(s => P.subs.includes(s.key)).forEach(s => s.keys.forEach(x => keys.add(x)));
   let all = QUESTIONS.filter(q => keys.has(q.s));
@@ -881,7 +900,8 @@ async function delve(k) {
     if (p.hp) S.health = Math.min(stNow.hp, S.health + p.hp);
     if (p.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + p.mana);
     QE.gameChanged();
-    await persist(); renderAll();
+    try { await persist(); } catch (e) {}
+    renderAll();
   };
   function ask() {
     const q = D.qs[D.i]; let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : sh(q.o.map((o, j) => [o, j === 0]));
@@ -946,12 +966,14 @@ function showSpells() {
     if (!shared || !isActiveTab() || actionBusy) return;
     const id = b.dataset.brew, br = BL.BREWS[id]; if (!(S.brews[id] > 0) || (br.when === 'night' && S[id])) return;
     actionBusy = true; b.disabled = true;
-    const prevBrew = S.brews[id], prevHp = S.health, prevFlag = S[id];
-    S.brews[id]--; let msg, extraOpts = {};
-    if (id === 'slushie') { const b0 = S.health; S.health = ADV.stats().hp; extraOpts = { healthSet: S.health }; msg = `${ui('slushie')} Health refilled (+${S.health - b0}).`; }
-    else { S[id] = true; msg = `${ui(br.px)} ${br.name}: ${br.what}`; }
-    const ok = await persist(extraOpts);
-    actionBusy = false;
+    const prevBrew = S.brews[id], prevHp = S.health, prevFlag = S.brews[id] ? S[id] : S[id];
+    let ok = false, msg = '';
+    try {
+      S.brews[id]--; let extraOpts = {};
+      if (id === 'slushie') { const b0 = S.health; S.health = ADV.stats().hp; extraOpts = { healthSet: S.health }; msg = `${ui('slushie')} Health refilled (+${S.health - b0}).`; }
+      else { S[id] = true; msg = `${ui(br.px)} ${br.name}: ${br.what}`; }
+      ok = await persist(extraOpts);
+    } finally { actionBusy = false; }
     if (!ok) {
       S.brews[id] = prevBrew; S.health = prevHp; if (id !== 'slushie') S[id] = prevFlag;
       ADV.save(); renderAll(); if (shared) showSpells(); return;
@@ -964,9 +986,11 @@ function showSpells() {
     const sp = SPELLS.find(x => x.id === b.dataset.sp); if (!sp || S.mana < costOf(sp.cost) || !sp.ok()) return;
     actionBusy = true; b.disabled = true;
     const prevMana = S.mana, prevHp = S.health, prevShield = S.shield, prevLifted = (S.lifted || []).slice();
-    S.mana -= costOf(sp.cost); const msg = sp.cast();
-    const ok = await persist();
-    actionBusy = false;
+    let ok = false, msg = '';
+    try {
+      S.mana -= costOf(sp.cost); msg = sp.cast();
+      ok = await persist();
+    } finally { actionBusy = false; }
     if (!ok) {
       S.mana = prevMana; S.health = prevHp; S.shield = prevShield; S.lifted = prevLifted;
       ADV.save(); renderAll(); if (shared) showSpells(); return;
@@ -1005,7 +1029,7 @@ function renderPanel() {
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && P.tier) h += `<div class="cap" style="margin-top:2px"><b style="color:${{ Starter: '#16a34a', 'Next step': '#0284c7', Tough: '#b45309', 'Very tough': '#dc2626', Hardest: '#7c3aed' }[P.tier] || '#111'}">${P.tier === 'Starter' ? '★ Starter boss: you can beat this one on your own' : P.tier}</b>${S.boss[sel] === 0 && P.respawn ? (() => { const d = (BL.beatOf(BL.me() || {})[sel] || 0) + P.respawn - BL.dayNum(QE.TODAY); return ` · beaten, back in your world in ${Math.max(1, d)} day${d > 1 ? 's' : ''}`; })() : ''}</div>`;
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter) h += S.boss[sel] === 0 ? `<div class="cap"><b>You beat it.</b> In your world it stays down${P.respawn ? ' until it comes back' : ' for good'}. Other students who weren't there when it fell still have to beat their own.</div>` : `<div class="bosshp"><i style="width:${S.boss[sel] / P.max * 100}%"></i></div><div class="cap">${S.boss[sel]} / ${P.max} health · hits back for about ${P.power}</div>`;
   h += `<p>${D.text}</p>`;
-  if (D.roam) {
+  if (D.roam || (layerOf(sel) === 0 && sel === roamK() && visibleSet().has(sel))) {
     const rm = curRoamer(), isSq = rm.id === 'dave' || rm.id === 'vend0';
     h += `<div style="margin:6px 0;border:2px solid #111;border-radius:4px;overflow:hidden;background:#18181b"><img src="${rm.panel}" alt="${esc(rm.panelAlt)}" style="display:block;width:100%;${isSq ? 'max-height:200px;object-fit:contain' : 'aspect-ratio:16/9;object-fit:cover'};image-rendering:pixelated"></div>`;
     h += S.wrestleDay === QE.TODAY ? `<div class="loot">${ui('sword')} You've already completed today's encounter with <b>${esc(rm.name)}</b>. A fresh visitor arrives on Cakeland tomorrow!</div>`
@@ -1120,14 +1144,16 @@ function renderPanel() {
     actionBusy = true;
     const prevCamp = Object.assign({}, S.camp), prevBonus = S.bonus || 0, prevMoves = S.moves;
     const n = S.camp.n, bn = Math.min(n, S.camp.bn || 0), norm = n - bn;
-    if (!ADMIN_FREE()) {
-      const curNorm = Math.max(0, S.moves - (S.bonus || 0));
-      S.bonus = (S.bonus || 0) + bn;
-      S.moves = Math.min(10, curNorm + norm) + (S.bonus || 0);
-    }
-    S.camp = null;
-    const ok = await persist();
-    actionBusy = false;
+    let ok = false;
+    try {
+      if (!ADMIN_FREE()) {
+        const curNorm = Math.max(0, S.moves - (S.bonus || 0));
+        S.bonus = (S.bonus || 0) + bn;
+        S.moves = Math.min(10, curNorm + norm) + (S.bonus || 0);
+      }
+      S.camp = null;
+      ok = await persist();
+    } finally { actionBusy = false; }
     if (!ok) {
       S.camp = prevCamp; S.bonus = prevBonus; S.moves = prevMoves;
       ADV.save(); renderAll(); return;
@@ -1143,28 +1169,29 @@ function renderPanel() {
     if (!br || S.coins < br.cost) { renderAll(); return; }
     actionBusy = true;
     pn.querySelectorAll('[data-buy]').forEach(x => x.disabled = true);
-    S.coins = S.coins - br.cost;
-    await QE.save(true);
-    if (QE.online && QE.status === 'error') {
-      S.coins = S.coins + br.cost; QE.gameChanged();
-      actionBusy = false; renderAll();
-      toast('Could not reach your account to spend coins. Try again.');
-      return;
-    }
-    S.brews[id] = (S.brews[id] || 0) + 1;
-    const ok = await persist();
-    actionBusy = false;
-    if (!ok) {
-      S.brews[id] = Math.max(0, (S.brews[id] || 1) - 1);
-      if (!S.brews[id]) delete S.brews[id];
-      S.coins = S.coins + br.cost;
+    try {
+      S.coins = S.coins - br.cost;
       await QE.save(true);
-      ADV.save();
-      renderAll();
-      return;
-    }
-    QE.tally('bought'); LOG('•', `Bought ${br.name} (${br.cost} coins)`); renderAll();
-    toast(`${ui(br.px)} Bought a ${br.name}. Drink it from <b>Spells & brews</b>.`);
+      if (QE.online && QE.status === 'error') {
+        S.coins = S.coins + br.cost; QE.gameChanged();
+        renderAll();
+        toast('Could not reach your account to spend coins. Try again.');
+        return;
+      }
+      S.brews[id] = (S.brews[id] || 0) + 1;
+      const ok = await persist();
+      if (!ok) {
+        S.brews[id] = Math.max(0, (S.brews[id] || 1) - 1);
+        if (!S.brews[id]) delete S.brews[id];
+        S.coins = S.coins + br.cost;
+        await QE.save(true);
+        ADV.save();
+        renderAll();
+        return;
+      }
+      QE.tally('bought'); LOG('•', `Bought ${br.name} (${br.cost} coins)`); renderAll();
+      toast(`${ui(br.px)} Bought a ${br.name}. Drink it from <b>Spells & brews</b>.`);
+    } finally { actionBusy = false; }
   });
 }
 
@@ -1260,7 +1287,9 @@ function renderPerson(who) {
       <button class="btn ${S.mana >= costOf(3) ? 'green' : 'alt'}" data-aid="heal" ${S.mana >= costOf(3) ? '' : 'disabled'}>${ui('patch')} Patch them up (${costOf(3)} mana, +${patchHeal()} Health)</button>
       ${Object.entries(BL.BREWS).filter(([id]) => S.brews[id] > 0).map(([id, b]) => `<button class="btn gold" data-aid="${id}">Give ${ui(b.px)} ${b.name}</button>`).join('')}</div><div class="cap" id="aidMsg"></div>`
       : !me && shared && at !== S.at && ADV.can('help') ? `<p class="cap">Stand on the same square to patch them up or give them a brew.</p>` : ''}
+    ${me && shared && layerOf(S.at) === 0 && S.at === roamK() && S.wrestleDay !== QE.TODAY ? `<div class="act" style="margin-top:8px"><button class="btn gold" id="meRoamBtn" style="width:100%">${esc(curRoamer().btn)} (${esc(curRoamer().name)} is here!)</button></div>` : ''}
     ${!me && IS_ADMIN() && shared ? `<div class="act" style="margin-top:10px;padding-top:8px;border-top:1.5px dashed #a855f7"><button class="btn" id="pWhiskBtn" style="background:#7c3aed;color:#fff;border-color:#111;width:100%">🌪️ Pick up &amp; whisk ${esc(p.nick)} somewhere else…</button></div>` : ''}`;
+  if ($('meRoamBtn')) $('meRoamBtn').onclick = () => { $('panel').classList.remove('on'); runCurrentRoamer(); };
   if ($('pWhiskBtn')) $('pWhiskBtn').onclick = () => startCarry(p);
   $('panel').querySelectorAll('[data-aid]').forEach(b => b.onclick = async () => {
     if (!shared || !isActiveTab() || actionBusy) return;
@@ -1270,26 +1299,26 @@ function renderPerson(who) {
     actionBusy = true;
     $('panel').querySelectorAll('[data-aid]').forEach(x => x.disabled = true);
     const healAmt = patchHeal();
-    /* Commit sender's mana/brew deduction in RTDB first so two tabs can never duplicate gifts */
-    if (id === 'heal') S.mana -= costOf(3);
-    else S.brews[id]--;
-    const ok = await persist();
-    if (!ok) { actionBusy = false; if (shared) renderPerson(who); return; }
     try {
-      if (id === 'heal') await BL.aid(p.uid, { heal: healAmt }, ADV.nick());
-      else await BL.aid(p.uid, { brew: id }, ADV.nick());
-      QE.tally('helped'); LOG('•', id === 'heal' ? `Patched up ${p.nick}` : `Gave ${p.nick} a ${BL.BREWS[id].name}`);
-      actionBusy = false;
-      renderHud(); renderPerson(who);
-      if ($('aidMsg')) $('aidMsg').textContent = id === 'heal' ? `Done: ${p.nick} gets +${healAmt} Health.` : `Done: ${p.nick} gets your ${BL.BREWS[id].name}.`;
-    } catch (e) {
-      if (id === 'heal') S.mana += costOf(3);
-      else S.brews[id] = (S.brews[id] || 0) + 1;
-      await persist();
-      actionBusy = false;
-      renderHud(); renderPerson(who);
-      if ($('aidMsg')) $('aidMsg').textContent = 'That did not go through. Try again.';
-    }
+      /* Commit sender's mana/brew deduction in RTDB first so two tabs can never duplicate gifts */
+      if (id === 'heal') S.mana -= costOf(3);
+      else S.brews[id]--;
+      const ok = await persist();
+      if (!ok) { if (shared) renderPerson(who); return; }
+      try {
+        if (id === 'heal') await BL.aid(p.uid, { heal: healAmt }, ADV.nick());
+        else await BL.aid(p.uid, { brew: id }, ADV.nick());
+        QE.tally('helped'); LOG('•', id === 'heal' ? `Patched up ${p.nick}` : `Gave ${p.nick} a ${BL.BREWS[id].name}`);
+        renderHud(); renderPerson(who);
+        if ($('aidMsg')) $('aidMsg').textContent = id === 'heal' ? `Done: ${p.nick} gets +${healAmt} Health.` : `Done: ${p.nick} gets your ${BL.BREWS[id].name}.`;
+      } catch (e) {
+        if (id === 'heal') S.mana += costOf(3);
+        else S.brews[id] = (S.brews[id] || 0) + 1;
+        await persist();
+        renderHud(); renderPerson(who);
+        if ($('aidMsg')) $('aidMsg').textContent = 'That did not go through. Try again.';
+      }
+    } finally { actionBusy = false; }
   });
   $('panel').classList.add('on');
   $('pClose').onclick = () => { $('panel').classList.remove('on'); };
@@ -1350,8 +1379,8 @@ const WHISK_STYLES = {
 const WHISK_KEYS = Object.keys(WHISK_STYLES);
 
 function canDropAt(k) {
-  const [c, r] = unkey(k);
-  return inMap(c, r) && !isWater(c, r) && !(LAND[T_AT(c, r)] || {}).sealed;
+  const [c, r] = unkey(k), P = PLACES[k];
+  return inMap(c, r) && !isWater(c, r) && !(LAND[T_AT(c, r)] || {}).sealed && !(P && ['locked', 'worldboss', 'cage'].includes(P.type));
 }
 function renderCarryBar() {
   const bar = $('carryBar'), mw = $('liveMapWrap');
@@ -1805,7 +1834,14 @@ async function arrive(k, from, mvKind) {
     LOG('•', `Broke camp (${n} move${n > 1 ? 's' : ''} back)`);
   }
   S.at = k; if (!S.visited.includes(k)) S.visited.push(k);
-  if (chestAt(k)) { await openChest(k); return true; }
+  if (chestAt(k)) {
+    await openChest(k);
+    if (layerOf(k) === 0 && k === roamK() && S.wrestleDay !== QE.TODAY) {
+      const rm = curRoamer();
+      toast(`✨ <b>${esc(rm.name)}</b> is right here too! Click their sprite to start the encounter.`);
+    }
+    return true;
+  }
   if (layerOf(k) === 0 && k === roamK() && k !== from) {
     const rm = curRoamer();
     if (S.wrestleDay === QE.TODAY) {
@@ -1976,7 +2012,12 @@ function fightMonster(k) {
   return new Promise(resolve => {
     const P = PLACES[k], L = (P.science || 'b').toUpperCase(), keys = new Set();
     QE.allSubs().filter(s => s.L === L).forEach(s => s.keys.forEach(x => keys.add(x)));
-    const pool = QE.buildMission(keys), q = QE.inst(pool[Math.floor(Math.random() * pool.length)]);   // buildMission now returns questions in level order, so pick from all of them
+    let pool = QE.buildMission(keys);
+    if (!pool || !pool.length) pool = QUESTIONS.filter(x => x.s && x.s[0] === L.toLowerCase() && (Array.isArray(x.o) || x.tf !== undefined));
+    if (!pool.length) pool = QUESTIONS.filter(x => Array.isArray(x.o) || x.tf !== undefined);
+    const rawQ = pool[Math.floor(Math.random() * pool.length)];
+    if (!rawQ) { resolve(); return; }
+    const q = QE.inst(rawQ);   // buildMission returns questions in level order, so pick from all of them
     const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : sh(q.o.map((o, j) => [o, j === 0]));
     if (q.svg && typeof DQ !== 'undefined') opts = DQ.order(opts, o => o[0]).opts;
@@ -2083,6 +2124,10 @@ function noteConnError(step, e) {
 }
 function lockOffline(step, e) {
   shared = false; conn = 'offline';
+  if ($('dunModal')) $('dunModal').classList.remove('on');
+  if ($('spellModal')) $('spellModal').classList.remove('on');
+  if (window._blRoomKey) { document.removeEventListener('keydown', window._blRoomKey); window._blRoomKey = null; }
+  QE.busy = false;
   noteConnError(step, e);
   gate('<b>Connectivity issue — view-only mode.</b> You can look around the map, but moves and actions are paused so nothing gets lost. <button class="btn" id="retryConn">Try again</button> <a href="#netDiag" style="color:inherit;font-weight:700;font-size:14px">See what failed ↓</a>', 'err');
   if ($('retryConn')) $('retryConn').onclick = () => { claimTab(); starting = false; start(true); };
@@ -2157,9 +2202,11 @@ async function ride(to) {
   if (!shared || !isActiveTab() || actionBusy) return;
   actionBusy = true;
   const prevAt = S.at;
-  S.at = to; if (!S.visited.includes(to)) S.visited.push(to); sel = null; peek = null;
-  const ok = await persist();
-  actionBusy = false;
+  let ok = false;
+  try {
+    S.at = to; if (!S.visited.includes(to)) S.visited.push(to); sel = null; peek = null;
+    ok = await persist();
+  } finally { actionBusy = false; }
   if (!ok) { S.at = prevAt; renderAll(); return; }
   renderAll(); renderLegend(); centreOnMe(); window.scrollTo({ top: 0 });
   LOG('•', layerOf(to) ? 'Took the lift down to the Underworld' : 'Took the lift back up');
@@ -2191,6 +2238,8 @@ function fromShared() {
   Object.assign(S, { at: st.at || BL.HOME, health: st.health, mana: st.mana || 0, moves: BL.movesOf(st), bonus: st.bonus || 0, visited: st.visited || [BL.HOME], lifted: st.lifted || [],
     shield: !!st.shield, aura: !!st.aura, fizz: !!st.fizz, calm: !!st.calm, dens: st.dens || {}, delve: st.delve || {}, depth: st.depth || {}, under: !!st.under, brews: st.brews || {}, report: st.report || null, reportDay: st.reportDay || null, big: !!st.big,
     camp: st.camp && st.camp.day === w.day && st.at === st.camp.k ? st.camp : null, restDay: st.restDay || null, puddleDay: st.puddleDay || null, wrestleDay: st.wrestleDay || null });
+  /* Auto-rescue if a corrupted/legacy saved coordinate ever lands in water or out of bounds */
+  { const [ac, ar] = unkey(S.at || BL.HOME); if (isNaN(ac) || isNaN(ar) || !inMap(ac, ar) || isWater(ac, ar) || (LAND[T_AT(ac, ar)] || {}).sealed) { S.at = BL.HOME; if (!S.visited.includes(BL.HOME)) S.visited.push(BL.HOME); } }
   S.plan = [];   // (no more planning: kept empty for older readers)
   refreshMe(); adminTopUp();
   savedHealth = S.health; savedBrews = Object.assign({}, S.brews || {}); savedBonus = S.bonus || 0;

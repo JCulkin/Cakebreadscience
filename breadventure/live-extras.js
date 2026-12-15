@@ -221,7 +221,7 @@ window.BL_LIVE = (() => {
     const pool = QE.takePool(), stNow = ADV.stats();
     if (pool.hp) S.health = Math.min(stNow.hp, S.health + pool.hp);
     if (pool.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + pool.mana);
-    await persist();
+    try { await persist(); } catch (e) {}
     const body = document.getElementById('dunBody'), m = document.getElementById('dunModal');
     const isSq = rm.id === 'dave' || rm.id === 'vend0';
     body.innerHTML = `<h2 style="margin:0">${win ? `You beat ${esc(rm.name)}!` : `${esc(rm.name)} gets the better of you!`}</h2>
@@ -240,9 +240,13 @@ window.BL_LIVE = (() => {
     if (!shared || !isActiveTab() || roamerBusy || S.wrestleDay === QE.TODAY) return;
     if (S.at !== roamK()) { toast(`<b>${esc(rm.name)}</b> just wandered onto a nearby square — catch up!`); renderAll(); return; }
     roamerBusy = true;
-    S.wrestleDay = QE.TODAY;
-    const lockedOk = await persist();
-    roamerBusy = false;
+    let lockedOk = false;
+    try {
+      S.wrestleDay = QE.TODAY;
+      lockedOk = await persist();
+    } finally {
+      roamerBusy = false;
+    }
     if (!lockedOk) { S.wrestleDay = null; renderAll(); return; }
 
     QE.busy = true;
@@ -289,10 +293,10 @@ window.BL_LIVE = (() => {
       const pz = VEND_PUZZLES[Math.floor(Math.random() * VEND_PUZZLES.length)];
       const tiles = sh(pz.tiles);
       const picked = new Set();
-      let submitted = false;
+      let submitted = false, capHint = '';
       const draw = () => {
         body.innerHTML = `<h2 style="margin:0">🤖 V.E.N.D.-0 · Science CAPTCHA</h2>
-          <div class="small" style="color:#d4d4d8">Select all <b>4 matching tiles</b> to prove you aren't a rote-memorising robot!</div>
+          <div class="small" style="color:#d4d4d8">Select <b>4 matching tiles</b> to prove you aren't a rote-memorising robot!</div>
           <div style="margin:8px 0;border:2px solid #38bdf8;overflow:hidden;border-radius:4px;background:#18181b"><img src="${rm.panel}" alt="${esc(rm.panelAlt)}" style="display:block;width:100%;max-height:190px;object-fit:contain;image-rendering:pixelated"></div>
           <div style="background:#0f172a;border:2px solid #38bdf8;padding:8px 10px;margin:6px 0;font-weight:800;font-size:14.5px;color:#e0f2fe">${esc(pz.prompt)}</div>
           <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0">
@@ -304,15 +308,20 @@ window.BL_LIVE = (() => {
                 else if (t.ok && !on) { bg = '#854d0e'; bd = '#facc15'; }
                 else if (!t.ok && on) { bg = '#991b1b'; bd = '#f87171'; }
               }
-              return `<button type="button" data-vt="${i}" ${submitted ? 'disabled' : ''} style="padding:10px 6px;font:800 13px Barlow,Arial;border:2.5px solid ${bd};background:${bg};color:#fff;cursor:${submitted ? 'default' : 'pointer'};min-height:52px;line-height:1.2">${on ? '✓ ' : ''}${esc(t.t)}</button>`;
+              return `<button type="button" data-vt="${i}" ${submitted ? 'disabled' : ''} style="padding:9px 5px;font:800 12.5px Barlow,Arial;border:2.5px solid ${bd};background:${bg};color:#fff;cursor:${submitted ? 'default' : 'pointer'};min-height:52px;line-height:1.2;word-break:break-word">${on ? '✓ ' : ''}${esc(t.t)}</button>`;
             }).join('')}
           </div>
-          ${submitted ? `<div id="wrFb"></div>` : `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="small" style="color:#d4d4d8">Selected: <b>${picked.size}/4</b></span><button type="button" class="btn gold" id="vVerify" ${picked.size === 0 ? 'disabled' : ''}>Verify Selection →</button></div>`}`;
+          ${capHint && !submitted ? `<div style="font-size:12.5px;font-weight:700;color:#fde047;margin-bottom:6px">${esc(capHint)}</div>` : ''}
+          ${submitted ? `<div id="wrFb"></div>` : `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="small" style="color:${picked.size === 4 ? '#86efac' : '#d4d4d8'}">Selected: <b>${picked.size}/4</b>${picked.size === 4 ? ' · Ready!' : ''}</span><div style="display:flex;gap:6px">${picked.size > 0 ? `<button type="button" class="btn alt" id="vClear" style="padding:5px 9px;font-size:13px">Clear</button>` : ''}<button type="button" class="btn gold" id="vVerify" ${picked.size === 0 ? 'disabled' : ''}>Verify Selection →</button></div></div>`}`;
         body.querySelectorAll('[data-vt]').forEach(b => b.onclick = () => {
           const i = +b.dataset.vt;
-          if (picked.has(i)) picked.delete(i); else picked.add(i);
+          if (picked.has(i)) { picked.delete(i); capHint = ''; }
+          else if (picked.size >= 4) { capHint = 'Max 4 tiles selected — tap a blue tile to unselect one, or tap Verify Selection!'; }
+          else { picked.add(i); capHint = ''; }
           draw();
         });
+        const vc = document.getElementById('vClear');
+        if (vc) vc.onclick = () => { picked.clear(); capHint = ''; draw(); };
         const vb = document.getElementById('vVerify');
         if (vb) vb.onclick = () => {
           submitted = true;
@@ -402,7 +411,7 @@ window.BL_LIVE = (() => {
       <p>You answered <b>${D.right}</b> right${D.coins ? ` and banked <span class="lt">${D.coins} coins</span>` : ''}${D.got.length ? ', plus ' + D.got.map(g => `<span class="lt">${g}</span>`).join(', ') : ''}. Right answers here count towards securing spec points, just like a mission.</p>
       <p class="small" style="color:#d4d4d8">The dungeon resets overnight — you can delve again tomorrow.</p>
       <button class="btn gold" id="dunOut" disabled>Saving…</button>`;
-    await persist();
+    try { await persist(); } catch (e) {}
     const outBtn = document.getElementById('dunOut');
     if (outBtn) {
       outBtn.disabled = false;
@@ -647,11 +656,13 @@ window.BL_LIVE = (() => {
           <span><b>Hearts:</b> ${'❤️'.repeat(D.hp)}${'🖤'.repeat(2 - D.hp)} · <b>Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span>${isHybrid ? ` (${MULT[D.floor]}×)` : ''}</span>
           <span>${room.key ? (room.key.got ? `🗝️ ${cfg.keyName} Held` : `🗝️ Find ${cfg.keyName}`) : `${cfg.ropeIcon} ${cfg.ropeName} = Bank · 🪜 Deeper`}</span>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(5,56px);gap:5px;justify-content:center;background:#09090b;padding:10px;border:2px solid ${cfg.frameBd};border-radius:6px;margin:6px auto">${cells.join('')}</div>
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(44px,56px));max-width:310px;width:100%;gap:5px;justify-content:center;background:#09090b;padding:8px;border:2px solid ${cfg.frameBd};border-radius:6px;margin:6px auto;box-sizing:border-box">${cells.join('')}</div>
         <p style="font-size:13.5px;margin:8px 0;background:#27272a;padding:7px 10px;border-left:4px solid #facc15">${esc(room.msg)}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
           <span class="small" style="color:#d4d4d8">Tap a yellow-bordered square or press <b>Arrow / WASD</b> keys</span>
-          ${isHybrid && D.bag > 0 ? `<button type="button" class="btn alt" id="rmBank" style="background:#16a34a;color:#fff;padding:4px 10px;font-size:13px">${cfg.ropeIcon} Bank ${D.bag}c &amp; Leave</button>` : ''}
+          ${isHybrid && D.bag > 0
+            ? `<button type="button" class="btn alt" id="rmBank" style="background:#16a34a;color:#fff;padding:4px 10px;font-size:13px">${cfg.ropeIcon} Bank ${D.bag}c &amp; Leave</button>`
+            : `<button type="button" class="btn alt" id="rmBank" style="background:#3f3f46;color:#fff;padding:4px 10px;font-size:12.5px">🚪 Leave${D.bag > 0 ? ` (Keep ${D.bag}c)` : ''}</button>`}
         </div>`;
       body.querySelectorAll('[data-rx]').forEach(b => b.onclick = () => tryMove(+b.dataset.rx, +b.dataset.ry));
       if (document.getElementById('rmBank')) document.getElementById('rmBank').onclick = () => {
