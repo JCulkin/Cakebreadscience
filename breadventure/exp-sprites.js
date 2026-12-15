@@ -129,60 +129,106 @@ window.BV_STUDIO = (() => {
     else a.d(INKC, [18, 15], [19, 15], [20, 15], [21, 15]);
   };
 
-  /* ==================== 1. NPCS (42x54 REFINED PER USER ART DIRECTION + GUILD CASTS) ==================== */
+  /* Dynamic Heroic GBA Character Helper (matches Wave 3 Baron Von Beaker silhouette: flared coat, dark trousers, cuffed boots, hip hand & raised prop arm!) */
+  const heroStance = (a, { coat = '#f8fafc', lapel = '#e2e8f0', shirt = '#1e293b', pants = '#1e293b', boot = '#573b26', glove = '#d4a359', raiseLeft = true, hipRight = true } = {}) => {
+    // Grounded wide-stance legs & cuffed leather boots
+    a.r(14, 30, 4, 7, pants).r(22, 30, 4, 7, pants);
+    a.r(13, 36, 5, 4, boot).r(22, 36, 5, 4, boot).dr(13, 36, 5, 1, tone(boot, 0.28)).dr(22, 36, 5, 1, tone(boot, 0.28));
+    // Flared tailored coat / lab coat with centre seam, pockets & buttons
+    a.r(13, 18, 14, 15, coat).r(12, 26, 16, 7, coat);
+    a.r(17, 18, 6, 4, shirt);
+    a.dr(14, 28, 3, 3, lapel).dr(23, 28, 3, 3, lapel);
+    a.d('#64748b', [19, 22], [19, 25], [19, 28], [19, 31]);
+    // Dynamic arms: left arm raised holding signature prop; right hand on hip!
+    if (raiseLeft) {
+      a.line(13, 21, 7, 16, coat, 3).r(5, 12, 4, 4, glove);
+    } else {
+      a.r(9, 20, 4, 9, coat).r(9, 28, 3, 3, glove);
+    }
+    if (hipRight) {
+      a.line(27, 21, 31, 25, coat, 3).line(30, 26, 26, 28, coat, 2).r(25, 27, 4, 3, glove);
+    } else {
+      a.r(27, 20, 4, 9, coat).r(28, 28, 3, 3, glove);
+    }
+  };
+
+  /* Baron Von Beaker — 5 Dynamic Quest/Weather Chemistry Indicator Colours! */
+  const BARON_CHEM_MODES = {
+    amber:   { id: 'amber',   name: 'Amber Reagent (Default)',     badge: '⚗️ AMBER REAGENT · STANDARD PERIODIC BREW',          liq: '#f59e0b', hi: '#fde047', tube: '#38bdf8', why: 'Default warm bubbling conical-flask brew at Periodic League Hall.' },
+    green:   { id: 'green',   name: 'Neutral Emerald (pH 7.00)',   badge: '🧪 NEUTRAL EMERALD (pH 7.00) · SOUTH GATE SOLVED!',  liq: '#22c55e', hi: '#86efac', tube: '#38bdf8', why: 'Turned exact emerald Universal-Indicator green when you settled the South Gate pH 6 vs pH 7 dispute!' },
+    blue:    { id: 'blue',    name: 'Hydrated CuSO₄ Blue',         badge: '💧 HYDRATED CuSO₄·5H₂O BLUE · RAIN / PENTAHYDRATE!', liq: '#0ea5e9', hi: '#7dd3fc', tube: '#facc15', why: 'Blazing copper(II) sulphate blue — reacting to Rain weather or calming The Pentahydrate!' },
+    purple:  { id: 'purple',  name: 'Alkali Indicator Purple',     badge: '🟣 STRONG ALKALI PURPLE (pH 13) · HALIDES CALMED!',  liq: '#9333ea', hi: '#d8b4fe', tube: '#34d399', why: 'Universal Indicator swung royal purple after you calmed the Alkali Flats Halide Trio!' },
+    crimson: { id: 'crimson', name: 'Exothermic Crimson-Orange',   badge: '🔥 EXOTHERMIC CRIMSON · BURIED FIRST LAB UNSEALED!', liq: '#ef4444', hi: '#fca5a5', tube: '#fde047', why: 'Glowing fierce exothermic crimson as the Buried First Lab & Pre-Spec Trio converge!' }
+  };
+
+  function baronState(st, wxId) {
+    const s = st || {};
+    if ((s.firstLabStage || 0) >= 2) return BARON_CHEM_MODES.crimson;
+    if ((s.bossesDefeated || []).includes('halides')) return BARON_CHEM_MODES.purple;
+    if ((s.cityGates && s.cityGates.south) && wxId !== 'rain') return BARON_CHEM_MODES.green;
+    if (wxId === 'rain' || (s.bossesDefeated || []).includes('pentahydrate')) return BARON_CHEM_MODES.blue;
+    return BARON_CHEM_MODES.amber;
+  }
+
+  const baronCache = {};
+  function renderBaron(modeObj) {
+    const m = modeObj || BARON_CHEM_MODES.amber;
+    if (baronCache[m.id]) return baronCache[m.id];
+    baronCache[m.id] = char42([
+      layer(a => {
+        heroStance(a, { coat: '#f8fafc', lapel: '#cbd5e1', shirt: '#1e293b', pants: '#1e293b', boot: '#5c4033', glove: '#d99b43', raiseLeft: true, hipRight: true });
+        // Flared golden-brass high alchemist collar!
+        a.r(12, 16, 16, 4, '#d97706').r(10, 14, 4, 4, '#f59e0b').r(26, 14, 4, 4, '#f59e0b');
+        a.r(15, 17, 10, 3, '#1e293b').d('#fef08a', [11, 15], [28, 15], [14, 19], [25, 19]);
+      }),
+      layer(a => {
+        // Raised glowing test tube in left gloved hand!
+        a.r(5, 2, 4, 11, '#e0f2fe').r(6, 5, 2, 7, m.tube).d('#ffffff', [5, 4], [5, 7]).spark(7, -1, m.tube);
+      }),
+      layer(a => {
+        // Iconic Wave 3 Corked Conical Erlenmeyer Flask Head + Dynamic Bubbling Chemical Liquid!
+        a.r(17, -7, 6, 4, '#b45309').dr(18, -6, 4, 1, '#f59e0b'); // chunky cork stopper
+        a.r(17, -3, 6, 6, '#e0f2fe').tri(19.5, 1, 16, 9, '#e0f2fe'); // clear glass conical flask
+        a.tri(19.5, 7, 10, 8, m.liq); // bubbling chemical liquid!
+        a.dr(14, 10, 11, 2, m.hi); // glowing meniscus
+        a.d('#ffffff', [16, 4], [15, 7], [14, 11], [17, 13], [21, 12], [23, 14]); // glass specular + bubbles!
+        a.d(m.hi, [18, 9], [22, 11], [19, 14]).spark(19, 4, m.hi);
+      })
+    ]);
+    return baronCache[m.id];
+  }
+
+  function baronSprite(modeOrState, wxId) {
+    if (typeof modeOrState === 'string' && BARON_CHEM_MODES[modeOrState]) return renderBaron(BARON_CHEM_MODES[modeOrState]);
+    return renderBaron(baronState(modeOrState, wxId));
+  }
+
+  /* ==================== 1. NPCS (42x54 REFINED TO MATCH HEROIC BARON VON BEAKER STYLE!) ==================== */
   const NPCS = {
-    /* Granny Mycelia: glowing mushroom lantern + curved mushroom hat (V2 feel) + warm brown coat (V3 feel) */
+    /* Granny Mycelia: Revised in Baron Von Beaker heroic GBA coat/boots/staff silhouette! */
     granny_mycelia: [
       {
-        label: 'V1 · Brown Coat + Toadstool Cap + Lantern',
+        label: 'Revised · Brown Wool Coat, Red Toadstool Hat & Lantern Staff',
         src: () => char42([
-          layer(a => a.e(19.5, 11, 9, 6, '#e2e8f0')), // soft silver curls behind
-          ...baseHuman('#f4cfa6', '#451a03'),
-          layer(a => { // warm quilted brown coat + moss shawl trim
-            a.r(12, 19, 16, 19, '#78350f').r(10, 20, 4, 8, '#92400e').r(26, 20, 4, 8, '#92400e');
-            a.r(14, 19, 12, 4, '#3f6212'); // cosy mossy shawl collar
-            a.r(18, 23, 4, 14, '#fef3c7'); // warm cream apron front
-            a.d('#a3e635', [15, 20], [24, 21], [13, 35], [26, 35]).d('#facc15', [19, 21], [20, 21]);
+          layer(a => a.e(19.5, 11, 9, 6, '#e2e8f0')),
+          layer(a => {
+            heroStance(a, { coat: '#854d0e', lapel: '#713f12', shirt: '#a16207', pants: '#451a03', boot: '#5c4033', glove: '#f4cfa6', raiseLeft: true, hipRight: true });
+            a.r(13, 18, 14, 3, '#a16207').d('#facc15', [19, 22], [19, 26], [19, 30]);
           }),
           layer(a => {
-            a.r(12, 7, 2, 7, '#f1f5f9').r(26, 7, 2, 7, '#f1f5f9');
+            a.r(13, 6, 14, 12, '#f4cfa6').cut([13, 6], [26, 6], [13, 17], [26, 17]);
+            a.r(12, 7, 2, 6, '#f1f5f9').r(26, 7, 2, 6, '#f1f5f9');
             eyesWarm(a, true);
           }),
-          layer(a => { // curved storybook red-spotted toadstool cap (V2 dome profile)
+          layer(a => { // curved storybook red-spotted toadstool cap!
             a.e(19.5, 2, 13.5, 6.5, '#b91c1c').e(14, 4, 6, 3, '#dc2626').e(25, 4, 6, 3, '#dc2626');
             a.r(9, 6, 22, 2, '#fef3c7');
             a.e(14, 0, 2.2, 1.6, '#fff7ed').e(21, -1, 2.4, 1.8, '#fff7ed').e(27, 2, 2, 1.5, '#fff7ed');
           }),
-          layer(a => { // glowing bioluminescent mushroom lantern + floating spore postcards
-            a.line(7, 24, 7, 28, '#57534e', 1);
-            a.e(7, 30, 4, 2.5, '#06b6d4').r(5, 32, 5, 4, '#2dd4bf').d('#ffffff', [7, 30], [7, 33]);
-            a.spark(7, 27, '#67e8f9').spark(33, 14, '#fde047').spark(35, 22, '#a3e635');
-            a.r(31, 17, 5, 3, '#fef3c7').d('#16a34a', [33, 18]);
-          })
-        ])
-      },
-      {
-        label: 'V2 · Brown Coat + Glowing Shelf-Cap + Lantern',
-        src: () => char42([
-          layer(a => a.e(19.5, 11, 9, 6, '#e2e8f0')),
-          ...baseHuman('#f4cfa6', '#451a03'),
-          layer(a => { // warm brown herbalist coat with stitched pockets
-            a.r(12, 19, 16, 19, '#854d0e').r(10, 20, 4, 8, '#713f12').r(26, 20, 4, 8, '#713f12');
-            a.r(13, 19, 14, 3, '#4d7c0f').r(13, 28, 5, 5, '#78350f').r(22, 28, 5, 5, '#78350f');
-            a.d('#a3e635', [15, 20], [23, 20], [24, 29]).d('#fde68a', [19, 23], [19, 27], [19, 31]);
-          }),
-          layer(a => {
-            a.r(12, 7, 2, 7, '#f1f5f9').r(26, 7, 2, 7, '#f1f5f9');
-            eyesWarm(a, true);
-          }),
-          layer(a => { // V2 bioluminescent teal-violet curved shelf-mushroom hat
-            a.e(19.5, 1.5, 12.5, 5.5, '#6d28d9').e(13, 4, 6.5, 3, '#0891b2').e(26, 4, 6.5, 3, '#0891b2');
-            a.d('#67e8f9', [12, 3], [16, 1], [24, 1], [28, 3]).d('#ffffff', [19, -1], [20, -1]);
-          }),
-          layer(a => { // glowing mushroom lantern on crooked twig
-            a.line(31, 14, 31, 36, '#78350f', 2).line(31, 15, 36, 18, '#78350f', 1);
-            a.e(36, 21, 3.5, 2.2, '#2dd4bf').r(34, 23, 4, 4, '#67e8f9').d('#ffffff', [36, 22]);
-            a.spark(36, 17, '#a3e635').spark(6, 16, '#fde047');
+          layer(a => { // crooked wooden staff with glowing green mushroom lantern!
+            a.line(6, 11, 6, 39, '#78350f', 2).line(6, 11, 10, 9, '#78350f', 1);
+            a.e(9, 14, 4, 2.4, '#22c55e').r(7, 16, 4, 4, '#a3e635').d('#ffffff', [9, 15], [9, 17]);
+            a.spark(9, 11, '#fef08a');
           })
         ])
       }
@@ -218,16 +264,15 @@ window.BV_STUDIO = (() => {
       }
     ],
 
-    /* Lord Rote: APPROVED V2f (Glowing Red-Ink Stylus & Brass Ruler) promoted to canonical index 0! */
+    /* Lord Rote: Revised in heroic Baron-style tailored coat, high collar, raised Red-Ink Stylus & brass 97 cm ruler! */
     lord_rote: [
       {
-        label: 'V2f Approved · Glowing Red-Ink Stylus & Brass Ruler',
+        label: 'Revised · Glowing Red-Ink Stylus & 97 cm Brass Rule',
         src: () => char42([
           layer(a => {
-            a.r(13, 16, 14, 24, '#3f3f46').r(11, 25, 18, 15, '#27272a');
-            a.r(17, 17, 6, 18, '#18181b').d('#b91c1c', [16, 18], [16, 22], [16, 26], [23, 18], [23, 22], [23, 26]);
-            a.r(11, 10, 3, 8, '#27272a').r(26, 10, 3, 8, '#27272a');
-            a.d('#e4e4e7', [19, 18], [20, 18]);
+            heroStance(a, { coat: '#3f3f46', lapel: '#27272a', shirt: '#18181b', pants: '#18181b', boot: '#27272a', glove: '#18181b', raiseLeft: true, hipRight: false });
+            a.r(12, 16, 16, 4, '#52525b').r(10, 14, 4, 4, '#27272a').r(26, 14, 4, 4, '#27272a');
+            a.d('#dc2626', [19, 19], [19, 22], [19, 25], [19, 28]);
           }),
           layer(a => {
             a.r(14, 3, 12, 13, '#e5e7eb').cut([14, 3], [25, 3], [14, 15], [25, 15]);
@@ -236,9 +281,9 @@ window.BV_STUDIO = (() => {
             a.d(INKC, [17, 8], [22, 8], [15, 6], [16, 6], [17, 7], [22, 7], [23, 6], [24, 6]);
             a.d(INKC, [18, 13], [19, 13], [20, 13], [21, 13]);
           }),
-          layer(a => { // wooden ruler tucked under left arm + glowing Red-Ink Stylus wand in right hand!
-            a.r(5, 13, 4, 21, '#f59e0b').d('#78350f', [5, 15], [5, 18], [5, 21], [5, 24], [5, 27], [5, 30]);
-            a.line(29, 27, 34, 13, '#1e293b', 2).d('#ef4444', [34, 12], [35, 11]).spark(35, 10, '#f87171');
+          layer(a => { // raised glowing Red-Ink Stylus in left hand + 97 cm brass ruler in right!
+            a.line(6, 13, 3, 2, '#1e293b', 2).d('#ef4444', [3, 1], [2, 0]).spark(2, -1, '#f87171');
+            a.r(31, 13, 4, 21, '#f59e0b').d('#78350f', [31, 15], [31, 18], [31, 21], [31, 24], [31, 27], [31, 30]);
           })
         ])
       }
@@ -284,23 +329,11 @@ window.BV_STUDIO = (() => {
       }
     ],
 
-    /* Baron Von Beaker: APPROVED V1b (White Lab Coat + Amber Conical Flask) promoted to canonical index 0! */
+    /* Baron Von Beaker: Wave 3 Heroic Design + Dynamic 5-Colour Chemistry Indicator! */
     baron_beaker: [
       {
-        label: 'V1b Approved · White Lab Coat + Amber Conical Flask',
-        src: () => char42([
-          ...baseHuman('#e0f2fe', '#451a03'),
-          layer(a => {
-            a.r(12, 19, 16, 19, '#f8fafc').r(10, 20, 3, 8, '#e2e8f0').r(27, 20, 3, 8, '#e2e8f0');
-            a.r(16, 20, 8, 13, '#7f1d1d').r(18, 20, 4, 2, '#facc15').d('#facc15', [19, 24], [19, 28]);
-          }),
-          layer(a => {
-            a.r(17, -2, 6, 5, '#bae6fd').tri(19.5, 2, 16, 8, '#e0f2fe').tri(19.5, 9, 9, 7, '#f59e0b');
-            a.d('#ffffff', [16, 7], [15, 10]).e(23, 11, 2.5, 2.5, '#67e8f9').d(INKC, [17, 11], [23, 11]);
-            a.r(13, 15, 14, 2, '#f8fafc').f('#f8fafc', [12, 14], [27, 14]);
-            a.spark(20, -6, '#fde047').spark(24, -4, '#f97316');
-          })
-        ])
+        label: 'Wave 3 Heroic · Dynamic Chemistry Indicator Baron',
+        src: () => renderBaron(BARON_CHEM_MODES.amber)
       }
     ],
 
@@ -432,69 +465,71 @@ window.BV_STUDIO = (() => {
       ])
     }],
     chem_salty: [{
-      label: 'Periodic League · Salty Pete (Blue CuSO₄ Crystal-Born)',
+      label: 'Revised · Salty Pete (Blue CuSO₄ Crystal-Born in Oilskin Coat)',
       src: () => char42([
-        layer(a => { // faceted sapphire CuSO4 crystal torso + oilskin sea coat
-          a.r(12, 19, 16, 18, '#0f172a').r(10, 20, 4, 8, '#0284c7').r(26, 20, 4, 8, '#0284c7');
-          a.r(16, 20, 8, 14, '#38bdf8').d('#ffffff', [18, 22], [21, 26], [17, 30]); // crystalline chest facets!
-          a.r(15, 37, 4, 3, '#0369a1').r(21, 37, 4, 3, '#0369a1');
+        layer(a => {
+          heroStance(a, { coat: '#1e3a5f', lapel: '#0f172a', shirt: '#38bdf8', pants: '#0f172a', boot: '#334155', glove: '#38bdf8', raiseLeft: true, hipRight: true });
+          a.r(12, 16, 16, 3, '#0284c7').d('#ffffff', [18, 22], [21, 26], [17, 29]);
         }),
-        layer(a => { // jagged electric-blue crystal head + white anhydrous salt-crust beard!
-          a.tri(19.5, 0, 7, 6, '#38bdf8').r(13, 5, 14, 12, '#0284c7').d('#bae6fd', [15, 7], [24, 7], [19, 3]);
-          a.dr(16, 9, 2, 2, '#fef08a').dr(22, 9, 2, 2, '#fef08a'); // bright glowing eyes
-          a.r(13, 13, 14, 6, '#f8fafc').d('#cbd5e1', [15, 17], [19, 18], [23, 17]); // flaky white anhydrous salt beard!
+        layer(a => { // jagged electric-blue crystal head + flaky white anhydrous salt-crust beard!
+          a.tri(19.5, -1, 8, 6, '#38bdf8').r(13, 5, 14, 11, '#0284c7').d('#bae6fd', [15, 7], [24, 7], [19, 2]);
+          a.dr(16, 9, 2, 2, '#fef08a').dr(22, 9, 2, 2, '#fef08a');
+          a.r(13, 13, 14, 5, '#f8fafc').d('#cbd5e1', [15, 16], [19, 17], [23, 16]);
         }),
-        layer(a => { a.tri(6, 17, 10, 4, '#67e8f9').d('#ffffff', [6, 21]).spark(6, 14, '#38bdf8'); })
+        layer(a => { a.tri(6, 2, 11, 4, '#67e8f9').d('#ffffff', [6, 7]).spark(6, -1, '#38bdf8'); })
       ])
     }],
-    /* Locked Newtonians Leader: Sir Isaac Pip (Apple-Headed Knight!) */
+    /* Sir Isaac Pip: Revised in Baron-style heroic knight cape, cuffed greaves & raised glowing prism! */
     phys_leaders: [
       {
-        label: 'Locked In · Sir Isaac Pip (Apple-Headed Knight)',
+        label: 'Revised · Sir Isaac Pip (Apple-Headed Knight)',
         src: () => char42([
-          layer(a => { // gleaming silver plate armour + gold trim!
-            a.r(12, 19, 16, 18, '#94a3b8').r(9, 20, 4, 9, '#cbd5e1').r(27, 20, 4, 9, '#cbd5e1');
-            a.r(15, 20, 10, 13, '#cbd5e1').d('#facc15', [19, 21], [20, 21], [19, 25], [20, 25], [19, 29], [20, 29]);
-            a.r(15, 37, 4, 3, '#475569').r(21, 37, 4, 3, '#475569');
+          layer(a => {
+            heroStance(a, { coat: '#cbd5e1', lapel: '#94a3b8', shirt: '#1e3a8a', pants: '#334155', boot: '#475569', glove: '#f59e0b', raiseLeft: true, hipRight: true });
+            a.r(12, 16, 16, 4, '#d97706').r(10, 15, 4, 4, '#facc15').r(26, 15, 4, 4, '#facc15');
+            a.d('#facc15', [19, 21], [19, 25], [19, 29]);
           }),
-          layer(a => { // crisp red orchard apple head floating slightly above his collar!
-            a.e(19.5, 9, 7.5, 7, '#dc2626').e(16, 7, 2.5, 2, '#fca5a5');
-            a.r(19, 0, 2, 4, '#78350f').e(23, 1, 3, 1.5, '#22c55e'); // stalk + green leaf!
-            a.dr(16, 9, 2, 2, INKC).dr(22, 9, 2, 2, INKC).d(INKC, [18, 13], [19, 14], [20, 14], [21, 13]);
-            a.spark(11, 14, '#38bdf8').spark(28, 14, '#38bdf8'); // tiny gravity-float sparkles under apple!
-          })
+          layer(a => { // crisp red orchard apple head floating above brass knight collar!
+            a.e(19.5, 7, 7.5, 7, '#dc2626').e(16, 5, 2.5, 2, '#fca5a5');
+            a.r(19, -2, 2, 4, '#78350f').e(23, -1, 3, 1.5, '#22c55e');
+            a.dr(16, 7, 2, 2, INKC).dr(22, 7, 2, 2, INKC).d(INKC, [18, 11], [19, 12], [20, 12], [21, 11]);
+            a.spark(12, 13, '#38bdf8').spark(27, 13, '#38bdf8');
+          }),
+          layer(a => { a.tri(6, 3, 9, 4, '#e0f2fe').d('#ef4444', [4, 11]).d('#facc15', [6, 11]).d('#38bdf8', [8, 11]).spark(6, 0, '#fef08a'); })
         ])
       }
     ],
-    /* Prism-Maker Mira: APPROVED V2 (Crystal-Glass Prism-Born Mira) promoted to canonical index 0! */
+    /* Prism-Maker Mira: Revised in Baron-style tailored astronomer coat + rainbow sash & crystal prism head! */
     phys_mira: [
       {
-        label: 'V2 Approved · Crystal-Glass Prism-Born Mira',
+        label: 'Revised · Crystal-Glass Prism-Born Mira',
         src: () => char42([
-          layer(a => { a.r(13, 19, 14, 18, '#1e1b4b').r(10, 20, 3, 8, '#bae6fd').r(27, 20, 3, 8, '#bae6fd').dr(14, 23, 12, 2, '#ef4444').dr(14, 25, 12, 2, '#facc15').dr(14, 27, 12, 2, '#22c55e').dr(14, 29, 12, 2, '#38bdf8').r(15, 37, 4, 2, '#38bdf8').r(21, 37, 4, 2, '#38bdf8'); }),
-          layer(a => { // translucent faceted glass prism head refracting a rainbow halo!
-            a.tri(19.5, 1, 17, 9, '#e0f2fe').d('#ffffff', [18, 6], [17, 10], [21, 5]).d('#ec4899', [13, 14]).d('#facc15', [16, 15]).d('#22c55e', [23, 15]).d('#38bdf8', [26, 14]);
-            a.dr(16, 10, 2, 2, '#4c1d95').dr(22, 10, 2, 2, '#4c1d95');
+          layer(a => {
+            heroStance(a, { coat: '#1e1b4b', lapel: '#312e81', shirt: '#0f172a', pants: '#0f172a', boot: '#0284c7', glove: '#bae6fd', raiseLeft: true, hipRight: true });
+            a.dr(14, 21, 12, 2, '#ef4444').dr(14, 23, 12, 2, '#facc15').dr(14, 25, 12, 2, '#22c55e').dr(14, 27, 12, 2, '#38bdf8');
           }),
-          layer(a => { a.spark(32, 12, '#facc15').spark(7, 14, '#38bdf8'); })
+          layer(a => {
+            a.tri(19.5, 0, 16, 9, '#e0f2fe').d('#ffffff', [18, 5], [17, 9], [21, 4]).d('#ec4899', [13, 13]).d('#facc15', [16, 14]).d('#22c55e', [23, 14]).d('#38bdf8', [26, 13]);
+            a.dr(16, 9, 2, 2, '#4c1d95').dr(22, 9, 2, 2, '#4c1d95');
+          }),
+          layer(a => { a.e(6, 8, 3.5, 3.5, '#7dd3fc').d('#ffffff', [5, 7]).spark(6, 3, '#facc15'); })
         ])
       }
     ],
     phys_tock: [{
-      label: 'Newtonians · Tock (Brass Automaton)',
+      label: 'Revised · Tock the Horologist (Brass Coat & Raised Pocket-Watch)',
       src: () => char42([
-        layer(a => { // riveted brass-and-copper clockwork automaton body with glowing glass gear chest!
-          a.r(12, 19, 16, 18, '#b45309').r(9, 20, 3, 9, '#d97706').r(28, 20, 3, 9, '#d97706');
-          a.r(15, 22, 10, 11, '#1e293b').e(18, 26, 2.5, 2.5, '#facc15').e(22, 29, 2.5, 2.5, '#38bdf8'); // visible chest cogs!
-          a.r(15, 37, 4, 3, '#78350f').r(21, 37, 4, 3, '#78350f');
+        layer(a => {
+          heroStance(a, { coat: '#b45309', lapel: '#92400e', shirt: '#1e293b', pants: '#451a03', boot: '#78350f', glove: '#f59e0b', raiseLeft: true, hipRight: true });
+          a.r(15, 20, 10, 10, '#1e293b').e(18, 24, 2.2, 2.2, '#facc15').e(22, 27, 2.2, 2.2, '#38bdf8');
         }),
-        layer(a => { // round brass-bezel clock-face head with wind-up key on top!
-          a.r(18, 0, 4, 4, '#facc15').r(16, 0, 8, 2, '#facc15'); // wind-up key!
-          a.e(19.5, 11, 8, 7.5, '#d97706').e(19.5, 11, 6, 5.5, '#fffbeb');
-          a.dr(16, 10, 2, 2, INKC).dr(22, 10, 2, 2, INKC).line(19.5, 11, 23, 8, '#b91c1c', 1); // ticking clock-hand nose/brow
-          a.d(INKC, [18, 14], [19, 14], [20, 14], [21, 14]);
+        layer(a => {
+          a.r(18, -2, 4, 4, '#facc15').r(16, -2, 8, 2, '#facc15');
+          a.e(19.5, 9, 8, 7.5, '#d97706').e(19.5, 9, 6, 5.5, '#fffbeb');
+          a.dr(16, 8, 2, 2, INKC).dr(22, 8, 2, 2, INKC).line(19.5, 9, 23, 6, '#b91c1c', 1);
+          a.d(INKC, [18, 12], [19, 12], [20, 12], [21, 12]);
         }),
-        layer(a => { a.e(6, 24, 4, 4, '#facc15').e(6, 24, 2.5, 2.5, '#fffbeb').d(INKC, [6, 22], [6, 24]); })
+        layer(a => { a.e(6, 8, 4, 4, '#facc15').e(6, 8, 2.5, 2.5, '#fffbeb').d(INKC, [6, 6], [6, 8]); })
       ])
     }],
     rote_margin: [{
@@ -1169,5 +1204,5 @@ window.BV_STUDIO = (() => {
     return a[0] ? a[0].src : '';
   }
 
-  return { NPCS, BOSSES, WORLD, MINI, resolve, mini, poiSprite, gateSprite, roamerSprite };
+  return { NPCS, BOSSES, WORLD, MINI, BARON_CHEM_MODES, baronState, baronSprite, resolve, mini, poiSprite, gateSprite, roamerSprite };
 })();

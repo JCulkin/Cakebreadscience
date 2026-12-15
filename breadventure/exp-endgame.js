@@ -772,7 +772,7 @@ const BL_END = (() => {
           <button type="button" id="flClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
         </div>
         <div style="margin-bottom:8px;border:2px solid #111;border-radius:3px;overflow:hidden;background:#0f172a">
-          <img src="/img/breadventure/px-firstlab-marv42.jpg?v=20261215" alt="M.A.R.V.-42 antique emerald CRT terminal beside dripping pipe and sourdough starter in the Buried First Lab" style="display:block;width:100%;max-height:190px;object-fit:cover;image-rendering:pixelated">
+          <img src="/img/breadventure/px-firstlab-marv42.jpg?v=20261215b" alt="M.A.R.V.-42 antique emerald CRT terminal beside dripping pipe and sourdough starter in the Buried First Lab" style="display:block;width:100%;max-height:190px;object-fit:cover;image-rendering:pixelated">
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;font:800 11px Barlow;text-transform:uppercase">
           ${stages.map((lbl, i) => `<span style="padding:3px 7px;border:1.5px solid #111;background:${st === i ? '#facc15' : i < st ? '#dcfce7' : '#e5e7eb'}">${lbl}</span>`).join('')}
@@ -1039,7 +1039,7 @@ const BL_END = (() => {
   /* ==================== LAB CITY 4 PLOT-DRIVEN GATES (POKÉMON SAFFRON-CITY STYLE — ZERO QUESTION-ONLY GATES!) ==================== */
   const CITY_GATES = {
     west: {
-      id: 'west', dir: 'West Gate', c: 22, r: 18, art: '/img/breadventure/px-labcity-gate-west.jpg', name: 'Lab City West Gate · Invasive-Weed Quarantine', repGuild: 'bio', rewardCoins: 40, rewardRep: 20,
+      id: 'west', dir: 'West Gate', c: 22, r: 18, art: '/img/breadventure/px-labcity-gate-west.jpg?v=20261215b', name: 'Lab City West Gate · Invasive-Weed Quarantine', repGuild: 'bio', rewardCoins: 40, rewardRep: 20,
       guard: 'Compost Gatekeeper Bramble',
       badge: '🌿 WEST GATE: PRESSED SPECIMEN PERMIT REQUIRED (PLOT QUEST)',
       line: '"Hold it! Nobody passes between Deep Fungal Woods and Lab City without Granny Mycelia\'s Pressed Specimen Permit. Go prove you know real biology roots from feral Sporomaw weeds first!"',
@@ -1056,7 +1056,7 @@ const BL_END = (() => {
       presentLabel: '🌿 Present Pressed Specimen Permit & Open West Gate'
     },
     south: {
-      id: 'south', dir: 'South Gate', c: 33, r: 20, art: '/img/breadventure/px-labcity-gate-south.jpg', name: 'Lab City South Gate · pH 6 vs. pH 7 Quarantine', repGuild: 'chem', rewardCoins: 40, rewardRep: 20,
+      id: 'south', dir: 'South Gate', c: 33, r: 20, art: '/img/breadventure/px-labcity-gate-south.jpg?v=20261215b', name: 'Lab City South Gate · pH 6 vs. pH 7 Quarantine', repGuild: 'chem', rewardCoins: 40, rewardRep: 20,
       guard: 'Periodic Inspectors Litmus & Phenol',
       badge: '🧪 SOUTH GATE: CALIBRATED pH 7 KIT REQUIRED (PLOT QUEST)',
       line: '"Do NOT step on that damp cobblestone! My colleague insists it\'s neutral pH 7, while my strips say acidic pH 6! Bring us an exact pH 7 reference sample from Distilla\'s Café AND a calibrated Indicator Vial from Periodic League Hall!"',
@@ -1072,7 +1072,7 @@ const BL_END = (() => {
       presentLabel: '🧪 Present Calibrated pH 7 Kit & Open South Gate'
     },
     east: {
-      id: 'east', dir: 'East Gate', c: 34, r: 17, art: '/img/breadventure/px-labcity-gate-east.jpg', name: 'Lab City East Gate · The 3 cm Clipboard Jam', repGuild: 'phys', rewardCoins: 45, rewardRep: 20,
+      id: 'east', dir: 'East Gate', c: 34, r: 17, art: '/img/breadventure/px-labcity-gate-east.jpg?v=20261215b', name: 'Lab City East Gate · The 3 cm Clipboard Jam', repGuild: 'phys', rewardCoins: 45, rewardRep: 20,
       guard: 'Newtonian Gate-Guard Pip-Junior',
       badge: '📏 EAST GATE: 97 CM FOLDING CLIPBOARD RIG REQUIRED (PLOT QUEST)',
       line: '"First-Lab drones shaved 3 cm off the Standard Metre, so this doorway is 3 cm narrower than my regulation 1.00 m clipboard! I can\'t bend it without Professor Cake\'s report, a Folding Brass Hinge from the Foundry, AND a 3 cm Waiver from the Assay Office!"',
@@ -1089,7 +1089,7 @@ const BL_END = (() => {
       presentLabel: '📐 Fit 97 cm Folding Clipboard Rig & Open East Gate'
     },
     north: {
-      id: 'north', dir: 'North Gate', c: 27, r: 12, art: '/img/breadventure/px-labcity-gate-north.jpg', name: 'Lab City North Gate · Form 42-B in Black Ink', repGuild: 'rote', rewardCoins: 50, rewardRep: 25,
+      id: 'north', dir: 'North Gate', c: 27, r: 12, art: '/img/breadventure/px-labcity-gate-north.jpg?v=20261215b', name: 'Lab City North Gate · Form 42-B in Black Ink', repGuild: 'rote', rewardCoins: 50, rewardRep: 25,
       guard: 'Over-Polite Clerk (Crammer\'s Guild)',
       badge: '📋 NORTH GATE: NOTARISED FORM 42-B OR VANCE\'S PASS (PLOT QUEST)',
       line: '"Terribly sorry to trouble you, candidate! Northern passage toward Equilibrium Valley & The Syllabus requires EITHER Prefect Vance\'s Stamped Pass from Clockfields OR a full Form 42-B filled in Carbon-Black Ink and notarised at Till & Bell\'s Mall!"',
@@ -1510,7 +1510,7 @@ const BL_END = (() => {
           kicker: 'Reluctant Ally · Clockfields Crossroads',
           title: 'Prefect Vance',
           theme: 'dusk',
-          panel: '/img/breadventure/px-clockfields-vance.jpg',
+          panel: '/img/breadventure/px-clockfields-vance.jpg?v=20261215b',
           speaker: 'Prefect Vance · Jammed Red-Ink Stylus',
           portrait: vancePort,
           badge: '🤝 ALLY STATUS · VANCE\'S STAMPED PASS IN YOUR PACK',
@@ -1572,7 +1572,7 @@ const BL_END = (() => {
                   kicker: 'Ambush Resolved · Prefect Vance Turns Ally!',
                   title: 'The Red-Ink Stylus Jams',
                   theme: 'empathy',
-                  panel: '/img/breadventure/px-clockfields-vance.jpg',
+                  panel: '/img/breadventure/px-clockfields-vance.jpg?v=20261215b',
                   speaker: 'Prefect Vance · Reluctant Ally',
                   portrait: vancePort,
                   badge: `🤝 REWARD: ${rewardTxt} + VANCE'S STAMPED PASS (NORTH GATE OPEN!)`,
@@ -1605,7 +1605,7 @@ const BL_END = (() => {
         kicker: 'Mid-Mainland Story Event · Clockfields Crossroads',
         title: 'Prefect Vance Is Ambushed!',
         theme: 'dusk',
-        panel: '/img/breadventure/px-clockfields-vance.jpg',
+        panel: '/img/breadventure/px-clockfields-vance.jpg?v=20261215b',
         speaker: 'Prefect Vance · Crammer\'s Guild Operative',
         portrait: vancePort,
         badge: '⚠️ HYBRID OFF-SYLLABUS MISCONCEPTION · RED-INK STYLUS JAMMED!',
@@ -1636,7 +1636,7 @@ const BL_END = (() => {
       kicker: 'Chapter 3 · Lab City Square (Equal Partners ✓)',
       title: 'Professor Cake',
       theme: 'clue',
-      panel: '/img/breadventure/px-labcity-square.jpg',
+      panel: '/img/breadventure/px-labcity-square.jpg?v=20261215b',
       speaker: 'Professor Cake · Your Equal Partner',
       portrait: cakePort,
       badge: '🤝 EQUAL PARTNERS · WORKING TOGETHER ON THE PRE-SPEC LOOP',
@@ -1647,7 +1647,7 @@ const BL_END = (() => {
       kicker: 'Chapter 3 · Lab City Square',
       title: 'Confronting Professor Cake',
       theme: 'clue',
-      panel: '/img/breadventure/px-labcity-square.jpg',
+      panel: '/img/breadventure/px-labcity-square.jpg?v=20261215b',
       speaker: 'Professor Cake · Exhausted Caretaker',
       portrait: cakePort,
       badge: '🥽 YOU HOLD UP HIS SULPHUR-STAINED LEFT GOGGLE FROM THE VENT PIPE',
@@ -2061,7 +2061,7 @@ const BL_END = (() => {
           <button type="button" id="daClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
         </div>
         <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:9px">
-          <img src="/img/breadventure/px-labcity-gate-east.jpg?v=20261215" alt="3 cm Doorway Audit" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
+          <img src="/img/breadventure/px-labcity-gate-east.jpg?v=20261215b" alt="3 cm Doorway Audit" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
           <div style="flex:1;min-width:210px">
             <div style="display:inline-block;padding:2px 8px;background:#fef08a;border:1.5px solid #111;font:800 11.5px Barlow;margin-bottom:6px">📐 DAILY CHALLENGE · +25c · +10 PHYS REP · +1 FREE MOVE</div>
             <div style="font-size:13.5px;color:#3f3f46"><b>Junior Measurer Pip-Minor:</b> <i>“Circular 42-Z says I must certify this 0.97 m doorway before lunch! Help me check one Physics principle so I don't jam another clipboard!”</i></div>
@@ -2113,7 +2113,7 @@ const BL_END = (() => {
         kicker: `Lab City Streets · ${c.guild}`,
         title: `Chatting with ${c.name}`,
         theme: 'day',
-        panel: '/img/breadventure/px-labcity-square.jpg?v=20261215',
+        panel: '/img/breadventure/px-labcity-square.jpg?v=20261215b',
         badge: `💬 STREET RUMOUR · ${c.guild.toUpperCase()}`,
         body: `<p style="font-size:14.5px"><b>${esc(c.name)}:</b> ${c.line}</p>
           <div style="padding:8px 10px;background:#fef9c3;border:1.5px solid #ca8a04;color:#713f12;font-size:13px;margin-top:8px"><b>🧭 Local Tip:</b> ${esc(hint.txt)}</div>`,

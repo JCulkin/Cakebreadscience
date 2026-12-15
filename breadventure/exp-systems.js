@@ -520,19 +520,21 @@ const BL_SYS = (() => {
           </div>`;
         }).join('') + `</div><div id="hubFoodOut" style="margin-top:7px;font-size:13px;font-weight:700;color:#14532d"></div>`;
     } else if (tab === 'pigeon') {
+      const cg = s.cityGates || {};
+      const vis = s.visited || [];
+      const hasLabCity = !!(cg.west || cg.south || cg.east || cg.north || vis.some(k => { const [c, r] = k.split(',').map(Number); return c >= 23 && c <= 33 && r >= 13 && r <= 20; }));
       const perches = [
-        { id: 'labcity', name: 'Lab City (Main Perch)', gate: null },
-        { id: 'valley', name: 'The Equilibrium Valley', gate: null },
-        { id: 'fungal', name: 'Deep Fungal Woods (Compost HQ)', gate: null },
-        { id: 'shallows', name: 'Copper Sulphate Shallows (Periodic HQ)', gate: null },
-        { id: 'clock', name: 'Clockwork Clockfields', gate: null },
-        { id: 'prism', name: 'Prism Peaks (Newtonians HQ)', gate: 'G7' },
-        { id: 'crammer', name: 'The Syllabus (Crammer\'s HQ)', gate: 'G8' }
+        { id: 'fungal', name: 'Deep Fungal Woods (Compost HQ)', ok: true, why: 'Reached west across The Broken Bridge.' },
+        { id: 'shallows', name: 'Copper Sulphate Shallows (Periodic HQ)', ok: true, why: 'Reached east through The Ancient Gate.' },
+        { id: 'labcity', name: 'Lab City (Main Perch)', ok: hasLabCity, why: 'Unlock Lab City West Gate (22,18) OR South Gate (33,20) first!' },
+        { id: 'clock', name: 'Clockwork Clockfields', ok: !!cg.east, why: 'Unlock Lab City East Gate (34,17) to reach Clockwork Clockfields!' },
+        { id: 'valley', name: 'The Equilibrium Valley', ok: !!cg.north, why: 'Unlock Lab City North Gate (27,12) to reach Equilibrium Valley!' },
+        { id: 'prism', name: 'Prism Peaks (Newtonians HQ)', ok: checkGate('G7', s).open, why: checkGate('G7', s).why },
+        { id: 'crammer', name: 'The Syllabus (Crammer\'s HQ)', ok: checkGate('G8', s).open || (s.questsDone || []).includes('mailbag'), why: checkGate('G8', s).why }
       ];
-      body = `<div style="margin-bottom:6px;font-size:13px"><b>🕊️ Barnaby's Pigeon Post Fast-Travel Network</b> — Fly to any unlocked Ring perch (locked outer perches open once their Pacing Gate is cleared!):</div>
+      body = `<div style="margin-bottom:6px;font-size:13px"><b>🕊️ Barnaby's Pigeon Post Fast-Travel Network</b> — Fly to any biome perch you've unlocked (Pokémon Fly rules — open each gate first to unlock its perch!):</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">${perches.map(p => {
-          const ok = !p.gate || checkGate(p.gate, s).open || (p.id === 'crammer' && (s.questsDone || []).includes('mailbag'));
-          return `<button type="button" data-fly="${p.id}" ${ok ? '' : 'disabled'} title="${ok ? 'Fly here now' : checkGate(p.gate, s).why}" style="padding:6px 10px;font:700 12.5px Barlow;border:2px solid #111;background:${ok ? '#fffdf5' : '#e5e7eb'};opacity:${ok ? '1' : '.55'};cursor:${ok ? 'pointer' : 'not-allowed'}">${ok ? '🕊️ Fly to ' : '🔒 Locked: '}${p.name}</button>`;
+          return `<button type="button" data-fly="${p.id}" ${p.ok ? '' : 'disabled'} title="${p.ok ? 'Fly here now (0 moves)' : p.why}" style="padding:6px 10px;font:700 12.5px Barlow;border:2px solid #111;background:${p.ok ? '#fffdf5' : '#e5e7eb'};opacity:${p.ok ? '1' : '.55'};cursor:${p.ok ? 'pointer' : 'not-allowed'}">${p.ok ? '🕊️ Fly to ' : '🔒 Locked: '}${p.name}</button>`;
         }).join('')}</div>`;
     }
 
@@ -565,11 +567,11 @@ const BL_SYS = (() => {
           <button type="button" id="hubCloseBtn" style="padding:4px 9px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close Hub</button>
         </div>
         ${tab === 'mall' ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;padding:7px 9px;background:#fffaf0;border:2px solid #111">
-          <img src="/img/breadventure/px-labcity-mall.jpg" alt="Captains Till &amp; Bell's Mall" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
+          <img src="/img/breadventure/px-labcity-mall.jpg?v=20261215b" alt="Captains Till &amp; Bell's Mall" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
           <div style="flex:1;min-width:200px;font-size:13px"><b>🛍️ Captains Till &amp; Bell's Mall</b><div style="color:#52525b;margin-top:2px">Lab City's grand two-tier Guild Emporium — browse steeds, charms, Barnaby's daily Lost &amp; Found, and get your Form 42-B counter-stamped at the notary desk!</div></div>
         </div>` : ''}
         ${tab === 'pigeon' ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;padding:7px 9px;background:#f0f9ff;border:2px solid #111">
-          <img src="/img/breadventure/px-barnaby-perch.jpg" alt="Barnaby's Perch &amp; Pigeon Post Hub" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
+          <img src="/img/breadventure/px-barnaby-perch.jpg?v=20261215b" alt="Barnaby's Perch &amp; Pigeon Post Hub" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
           <div style="flex:1;min-width:200px;font-size:13px"><b>🕊️ Barnaby's Perch &amp; Pigeon Post</b><div style="color:#52525b;margin-top:2px">Lab City's rooftop dovecote! Goggled carrier pigeons ferry adventurers across every unlocked biome perch for 0 moves.</div></div>
         </div>` : ''}
         ${body}
