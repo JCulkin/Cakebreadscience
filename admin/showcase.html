@@ -375,15 +375,15 @@ body{padding-bottom:72px}
 <script src="/breadventure/questing-engine.js?v=20261215"></script>
 <script src="/breadventure/adventurer-items.js?v=20261214b"></script>
 <script src="/breadventure/adventurer-pixel.js?v=20261214b"></script>
-<script src="/breadventure/bland.js?v=20261214b"></script>
+<script src="/breadventure/bland.js?v=20261215c"></script>
 <script src="/breadventure/exp-sprites.js?v=20261214e"></script>
 <script src="/breadventure/exp-world.js?v=20261215b"></script>
-<script src="/breadventure/exp-systems.js?v=20261215b"></script>
+<script src="/breadventure/exp-systems.js?v=20261215c"></script>
 <script src="/breadventure/exp-dungeons.js?v=20261214b"></script>
-<script src="/breadventure/exp-endgame.js?v=20261215b"></script>
+<script src="/breadventure/exp-endgame.js?v=20261215c"></script>
 <script src="/breadventure/adventurer-shell.js?v=20261215"></script>
 <script src="/breadventure/misconceptions.js?v=20261214b"></script>
-<script src="/admin/quest-tree-widget.js?v=20261214e"></script>
+<script src="/admin/quest-tree-widget.js?v=20261215"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1190,6 +1190,75 @@ function build() {
       </div>
     </div>
     ${secNoteBlock('ch3-lab-art', 'Wave 1 Lab City 16-Bit Pixel Art')}
+  `);
+
+  sec('dec-lab-art2', '1C. Wave 2 Lab City & Clockfields 16-Bit Pixel Art Panels (NEW — Vote Below!)', 'West Gate Bramble, North Gate Over-Polite Turnstile, Prefect Vance Clockfields Ambush & Barnaby\'s Perch Pigeon Post — all wired live on ?exp=1!', `
+    <div class="rv-grid">
+      <div class="rv-card" data-rv-id="LAB-ART-WEST" data-rv-title="Lab City West Gate — Compost Gatekeeper Bramble &amp; Sneaky Vine" data-rv-grp="Lab City Wave 2 Art">
+        <div class="rv-hd"><b>Lab City West Gate · Invasive-Weed Quarantine</b><span class="rv-tag" style="background:#16a34a">LIVE IN GATE</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'Lab City West Gate (22,18) · Plot Quest Gate',
+          title: 'Invasive-Weed Quarantine',
+          theme: 'empathy',
+          imgSrc: '/img/breadventure/px-labcity-gate-west.jpg?v=20261215',
+          imgAlt: 'Chunky 16-bit twin-tower Lab City West Gate with Deep Fungal Woods mushrooms on the left, mossy Compost Guild gatekeeper inspecting a tiny potted basil seedling through a giant magnifying glass while a massive sneaky vine climbs the stone wall behind them',
+          aspect: '16/9',
+          badge: '🌿 NEEDS: SEED VAULT OR MITOCHONDRION → GRANNY MYCELIA\'S PERMIT',
+          body: '<i>“Hold it! Nobody passes without Granny Mycelia\'s Pressed Specimen Permit — can you tell a Sporomaw weed from a harmless basil seedling?”</i> (Meanwhile, a giant vine sneaks right over the wall behind them!)',
+          btnTxt: '🌿 Present Pressed Specimen Permit →'
+        })}
+        ${rvVoteBlock('LAB-ART-WEST', 'Lab City West Gate — Bramble & Sneaky Vine', 'Any tweaks to Bramble, the basil seedling, or the sneaky vine?')}
+      </div>
+
+      <div class="rv-card" data-rv-id="LAB-ART-NORTH" data-rv-title="Lab City North Gate — Over-Polite Clerk, Turnstile &amp; Towering Forms" data-rv-grp="Lab City Wave 2 Art">
+        <div class="rv-hd"><b>Lab City North Gate · Form 42-B in Black Ink</b><span class="rv-tag" style="background:#475569">LIVE IN GATE</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'Lab City North Gate (27,12) · 2-Route Plot Gate',
+          title: 'The Over-Polite Turnstile',
+          theme: 'clue',
+          imgSrc: '/img/breadventure/px-labcity-gate-north.jpg?v=20261215',
+          imgAlt: 'Chunky 16-bit twin-tower Lab City North Gate with snowy valley beyond, shiny brass turnstile, and an absurdly polite clerk bowing dramatically with a black feather quill beside three towering wobbling stacks of blank triplicate forms',
+          aspect: '16/9',
+          badge: '📋 ROUTE A: VANCE\'S PASS · ROUTE B: FORM 42-B + CARBON INK + MALL STAMP',
+          body: '<i>“Terribly sorry to trouble you, candidate! Northern passage requires Form 42-B in triplicate, strictly in carbon-black ink — or an Inspector\'s counter-signature!”</i>',
+          btnTxt: '📋 Present Paperwork / Vance\'s Pass →'
+        })}
+        ${rvVoteBlock('LAB-ART-NORTH', 'Lab City North Gate — Over-Polite Turnstile', 'Any tweaks to the clerk, brass turnstile, or towering form stacks?')}
+      </div>
+
+      <div class="rv-card" data-rv-id="LAB-ART-VANCE" data-rv-title="Clockfields Ambush — Prefect Vance's Jammed Stylus vs Thermal-Osmotic Chimera" data-rv-grp="Lab City Wave 2 Art">
+        <div class="rv-hd"><b>Clockfields Ambush · Vance vs Thermal-Osmotic Chimera</b><span class="rv-tag" style="background:#dc2626">LIVE IN STORY</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'Mid-Mainland Story Event · Clockfields Crossroads (35,15)',
+          title: 'Prefect Vance Is Ambushed!',
+          theme: 'dusk',
+          imgSrc: '/img/breadventure/px-clockfields-vance.jpg?v=20261215',
+          imgAlt: 'Chunky 16-bit Clockwork Clockfields with windmill and brass gears where square-headed Prefect Vance shakes a smoking sparking jammed red stylus while facing a comical half-glowing-radiator half-dripping-moss-sponge Thermal-Osmotic Chimera',
+          aspect: '16/9',
+          badge: '⚠️ ERROR: OFF-SYLLABUS HYBRID · RED-INK STYLUS JAMMED!',
+          body: 'Vance furiously taps their glowing Red-Ink Stylus — <i>“ZERO MARKS! ZERO MARKS!”</i> — until it sparks and jams solid against the half-radiator, half-osmotic-moss Chimera!',
+          btnTxt: '🔬 Save Vance with First-Principles Science →'
+        })}
+        ${rvVoteBlock('LAB-ART-VANCE', 'Clockfields Ambush — Vance & Chimera', 'Any tweaks to Vance, the radiator-sponge Chimera, or Clockfields background?')}
+      </div>
+
+      <div class="rv-card" data-rv-id="LAB-ART-BARNABY" data-rv-title="Barnaby's Perch — Rooftop Pigeon Post Hub (Goggled Carrier Pigeons)" data-rv-grp="Lab City Wave 2 Art">
+        <div class="rv-hd"><b>Barnaby's Perch · Lab City Pigeon Post Hub</b><span class="rv-tag" style="background:#0284c7">LIVE IN HUB</span></div>
+        ${renderGamePopupPreview({
+          kicker: 'Lab City Rooftops (32,18) · Fast-Travel Network',
+          title: 'Barnaby\'s Perch &amp; Pigeon Post',
+          theme: 'day',
+          imgSrc: '/img/breadventure/px-barnaby-perch.jpg?v=20261215',
+          imgAlt: 'Chunky 16-bit sunny Lab City rooftop dovecote with five plump goggled postman pigeons in peaked caps and leather mail satchels, cheerful bearded Barnaby handing a scroll to a takeoff pigeon beside a brass pneumatic tube and colourful parcels',
+          aspect: '16/9',
+          badge: '🕊️ 0-MOVE FAST TRAVEL TO EVERY UNLOCKED BIOME PERCH',
+          body: 'Five proud, aviator-goggled carrier pigeons stand ready on Lab City\'s rooftop dovecote beside Barnaby\'s brass pneumatic chute to ferry you across every unlocked zone!',
+          btnTxt: '🕊️ Open Pigeon Post Network →'
+        })}
+        ${rvVoteBlock('LAB-ART-BARNABY', 'Barnaby\'s Perch — Pigeon Post Hub', 'Any tweaks to Barnaby, the goggled pigeons, or rooftop dovecote?')}
+      </div>
+    </div>
+    ${secNoteBlock('ch3-lab-art2', 'Wave 2 Lab City & Clockfields Pixel Art')}
   `);
 
   BLOCKS.push(`</div>`);

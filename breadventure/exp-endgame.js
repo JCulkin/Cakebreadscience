@@ -1021,7 +1021,7 @@ const BL_END = (() => {
   /* ==================== LAB CITY 4 PLOT-DRIVEN GATES (POKÉMON SAFFRON-CITY STYLE — ZERO QUESTION-ONLY GATES!) ==================== */
   const CITY_GATES = {
     west: {
-      id: 'west', dir: 'West Gate', c: 22, r: 18, name: 'Lab City West Gate · Invasive-Weed Quarantine', repGuild: 'bio', rewardCoins: 40, rewardRep: 20,
+      id: 'west', dir: 'West Gate', c: 22, r: 18, art: '/img/breadventure/px-labcity-gate-west.jpg', name: 'Lab City West Gate · Invasive-Weed Quarantine', repGuild: 'bio', rewardCoins: 40, rewardRep: 20,
       guard: 'Compost Gatekeeper Bramble',
       badge: '🌿 WEST GATE: PRESSED SPECIMEN PERMIT REQUIRED (PLOT QUEST)',
       line: '"Hold it! Nobody passes between Deep Fungal Woods and Lab City without Granny Mycelia\'s Pressed Specimen Permit. Go prove you know real biology roots from feral Sporomaw weeds first!"',
@@ -1071,7 +1071,7 @@ const BL_END = (() => {
       presentLabel: '📐 Fit 97 cm Folding Clipboard Rig & Open East Gate'
     },
     north: {
-      id: 'north', dir: 'North Gate', c: 27, r: 12, name: 'Lab City North Gate · Form 42-B in Black Ink', repGuild: 'rote', rewardCoins: 50, rewardRep: 25,
+      id: 'north', dir: 'North Gate', c: 27, r: 12, art: '/img/breadventure/px-labcity-gate-north.jpg', name: 'Lab City North Gate · Form 42-B in Black Ink', repGuild: 'rote', rewardCoins: 50, rewardRep: 25,
       guard: 'Over-Polite Clerk (Crammer\'s Guild)',
       badge: '📋 NORTH GATE: NOTARISED FORM 42-B OR VANCE\'S PASS (PLOT QUEST)',
       line: '"Terribly sorry to trouble you, candidate! Northern passage toward Equilibrium Valley & The Syllabus requires EITHER Prefect Vance\'s Stamped Pass from Clockfields OR a full Form 42-B filled in Carbon-Black Ink and notarised at Till & Bell\'s Mall!"',
@@ -1103,6 +1103,7 @@ const BL_END = (() => {
         kicker: `Lab City Perimeter · ${g.dir} (Open ✓)`,
         title: g.name,
         theme: 'clue',
+        panel: g.art || '',
         badge: '✓ PLOT QUEST COMPLETED · PERMANENT FREE PASSAGE',
         body: `<p><b>${esc(g.guard)}:</b> <i>${esc(g.cleared)}</i></p><p>You have permanently unlocked this gate — stride straight through whenever you like.</p>`,
         btn: 'Back to the map →'
@@ -1491,6 +1492,7 @@ const BL_END = (() => {
           kicker: 'Reluctant Ally · Clockfields Crossroads',
           title: 'Prefect Vance',
           theme: 'dusk',
+          panel: '/img/breadventure/px-clockfields-vance.jpg',
           speaker: 'Prefect Vance · Jammed Red-Ink Stylus',
           portrait: vancePort,
           badge: '🤝 ALLY STATUS · VANCE\'S STAMPED PASS IN YOUR PACK',
@@ -1552,6 +1554,7 @@ const BL_END = (() => {
                   kicker: 'Ambush Resolved · Prefect Vance Turns Ally!',
                   title: 'The Red-Ink Stylus Jams',
                   theme: 'empathy',
+                  panel: '/img/breadventure/px-clockfields-vance.jpg',
                   speaker: 'Prefect Vance · Reluctant Ally',
                   portrait: vancePort,
                   badge: `🤝 REWARD: ${rewardTxt} + VANCE'S STAMPED PASS (NORTH GATE OPEN!)`,
@@ -1584,6 +1587,7 @@ const BL_END = (() => {
         kicker: 'Mid-Mainland Story Event · Clockfields Crossroads',
         title: 'Prefect Vance Is Ambushed!',
         theme: 'dusk',
+        panel: '/img/breadventure/px-clockfields-vance.jpg',
         speaker: 'Prefect Vance · Crammer\'s Guild Operative',
         portrait: vancePort,
         badge: '⚠️ HYBRID OFF-SYLLABUS MISCONCEPTION · RED-INK STYLUS JAMMED!',

@@ -197,6 +197,7 @@ try { if (localStorage.getItem('cbs.plain') === '1' && /[?&](?:point|sub|subs)=/
 
 </main>
 <script src="/js/firebase-config.js"></script>
+<script src="/js/admin-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
@@ -213,7 +214,7 @@ try { if (localStorage.getItem('cbs.plain') === '1' && /[?&](?:point|sub|subs)=/
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="questing-engine.js?v=20261214"></script>
+<script src="questing-engine.js?v=20261215"></script>
 <script src="adventurer-items.js?v=20261214"></script>
 <script src="adventurer-pixel.js?v=20261214"></script>
 <script src="adventurer-shell.js?v=20261215"></script>
@@ -320,9 +321,12 @@ let MS = null;
 /* start(sub-topic key) — or start(sub-topic key, spec point) for a mission on one point (from the spec tracker's "Quiz me";
    its questions come first, topped up from the rest of the sub-topic) */
 function start(k, point, G) {
-  const sub = anySub(k), foe = (G && G.foe) || foeOf(sub);
+  const sub = anySub(k);
+  if (!sub) return;
+  const foe = (G && G.foe) || foeOf(sub);
   const topicKeys = new Set(); SUBS.filter(x => x.topic === sub.topic).forEach(x => x.keys.forEach(k => topicKeys.add(k)));
   const qs = G ? G.qs : point ? QE.buildMission(new Set([point]), sub.keys) : QE.buildMission(sub.keys, topicKeys);
+  if (!qs || !qs.length) return;
   MS = { sub, foe, qs, point, guide: G ? G.guide : null, i: 0, hp: 100, res: [], xp0: S.xp, st0: QE.stats(), sec0: Object.assign({}, S.secured), before: ADV.stats(), cap0: ADV.levelCap() };
   QE.busy = true;
   $('choose').classList.add('hidden'); $('done').classList.add('hidden'); $('fight').classList.remove('hidden');
@@ -381,7 +385,7 @@ function show() {
   MS.keys = keys;
   $('opts').className = 'opts' + (opts.length === 2 ? ' n2' : '');
   $('opts').innerHTML = opts.map(([t], j) => `<button class="opt" data-idx="${j}"><span class="key">${keys[j]}</span><span>${nuc(t)}</span></button>`).join('');
-  $('fb').innerHTML = ''; $('nextBtn').classList.add('hidden');
+  $('fb').innerHTML = ''; $('nextBtn').classList.add('hidden'); $('nextBtn').disabled = false;
   MS.opts = opts; MS.picked = -1;
   $('repBtn').disabled = REPORTED.has(q.id); $('repBtn').innerHTML = REPORTED.has(q.id) ? `${ui('flag', 13)} Reported, thank you` : `${ui('flag', 13)} Report this question`;
   $('repBox').classList.add('hidden'); $('repBox').innerHTML = '';
@@ -505,6 +509,10 @@ function dirtLinks(specKey) {
   return `<div class="dirt">${links.join('')}</div>`;
 }
 async function finish() {
+  if (!MS || MS.finishing) return;
+  MS.finishing = true;
+  if ($('nextBtn')) $('nextBtn').disabled = true;
+  if ($('windSkip')) $('windSkip').disabled = true;
   const right = MS.res.filter(r => r.ok).length, won = MS.hp === 0;
   const totalRight = right + (MS.fixed || 0), minRight = Math.min(3, MS.qs.length), metEffort = totalRight >= minRight;
   const before = MS.before, capBefore = MS.cap0, [statName, sk, cssk] = STAT[MS.sub.L];

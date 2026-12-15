@@ -210,6 +210,7 @@ window.BL_LIVE = (() => {
         }
       }
       QE.tally('wrestle_win');
+      if (QE.mark && rm && rm.id) QE.mark('roam:' + rm.id);
       LOG('•', `Passed ${rm.name}'s roaming encounter: ${got.map(g => g.replace(/<[^>]+>/g, '').trim()).join(', ')}`);
     } else {
       S.coins = S.coins + 3;

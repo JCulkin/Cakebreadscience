@@ -568,6 +568,10 @@ const BL_SYS = (() => {
           <img src="/img/breadventure/px-labcity-mall.jpg" alt="Captains Till &amp; Bell's Mall" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
           <div style="flex:1;min-width:200px;font-size:13px"><b>🛍️ Captains Till &amp; Bell's Mall</b><div style="color:#52525b;margin-top:2px">Lab City's grand two-tier Guild Emporium — browse steeds, charms, Barnaby's daily Lost &amp; Found, and get your Form 42-B counter-stamped at the notary desk!</div></div>
         </div>` : ''}
+        ${tab === 'pigeon' ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;padding:7px 9px;background:#f0f9ff;border:2px solid #111">
+          <img src="/img/breadventure/px-barnaby-perch.jpg" alt="Barnaby's Perch &amp; Pigeon Post Hub" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
+          <div style="flex:1;min-width:200px;font-size:13px"><b>🕊️ Barnaby's Perch &amp; Pigeon Post</b><div style="color:#52525b;margin-top:2px">Lab City's rooftop dovecote! Goggled carrier pigeons ferry adventurers across every unlocked biome perch for 0 moves.</div></div>
+        </div>` : ''}
         ${body}
       </div>
     `;
