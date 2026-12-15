@@ -16,6 +16,12 @@ description: The teacher's private exam question bank and exam builder (past-pap
   "Your mark __/total" box, instructions panel, no footer on the cover) + separate mark-scheme PDF, and a **revision pack** (~20% longer, mark scheme
   inside starting on a new page); they never share a question. About half our own recall questions, half real Edexcel questions, matched to what
   the group has been taught. **Every PDF has an even number of printed pages** (double-sided printing). Big clear word boxes (one cell per word).
-  Mark schemes students can use: plain table (Question | Answer | Accept / does not score | Mark), a "How to mark your work" box, a small source
-  line under each Edexcel answer. No "(Total for Question …)" lines; marks "(n)" on the right; greyscale-safe; no wasted space.
+  **Timing on every paper:** always calculate and print the **exact Double Award timing** (`round(total_marks × 120 / 110)` minutes, based on 110 marks
+  in 120 minutes — e.g. 40 marks → `44 minutes`) and **print the `+25%` extra time directly below it** (`round(base_minutes × 1.25)` minutes — e.g.
+  `Extra time (+25%): 55 minutes`, i.e. `44 / 55`).
+  **End of exam:** print **`END OF EXAM`** neatly centred at the end of every exam paper.
+  **Mark schemes (real-exam depth):** write out every possible marking point (matching full Edexcel mark schemes), alternative correct wording/methods,
+  `Accept:` / `Allow:` / `Ignore:` / `Reject:` / `Does not score:` boundaries, and `ECF` (error carried forward) rules for calculations — never terse
+  1-line answers. Plain table (Question | Answer | Accept / does not score | Mark), a "How to mark your work" box, and a small source line under each
+  Edexcel answer. No "(Total for Question …)" lines; marks "(n)" on the right; greyscale-safe; no wasted space.
 - Course facts: Double Award has no tiers; Single Award is a subset with the same numbering; keys `B2.27`; current term 2026/27 Term 1.

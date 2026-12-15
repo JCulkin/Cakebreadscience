@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+#### Changed
+- **Local exam-builder rules (`.agents/rules/exams-local.md`):** codified exact Double Award timing (`round(marks × 120 / 110)` min) with `+25%` extra time printed directly below (`round(base × 1.25)` min, e.g. `44 / 55`), centred `END OF EXAM` at the end of every exam, and full Edexcel-depth mark schemes listing all marking points, alternatives, `Accept`/`Ignore`/`Reject`, and `ECF` guidance
+
 #### Fixed
 - **Admin Year 11 Past Papers inline Edit & clear button labels (`admin/{admin-past-papers.js,admin.css,index.html}`):** replaced the bare `✏️`/`📦`/`🗑` icon buttons with clear **`✏️ Edit`**, **`Archive`**, and **`Delete`** buttons and moved editing from the distant top form into an inline highlighted editor right inside the paper's row (with subject, title, **Due date** picker + Clear button, and note) so altering dates and details works right where you click
 
