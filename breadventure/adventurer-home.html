@@ -238,9 +238,9 @@ function renderLand() {
     : Object.keys(P).filter(x => P[x].type === 'boss' && !P[x].deep && !P[x].starter && (P[x].ch || 1) === Math.min(ch, 2));
   const foe = x => { const h = hp[x] ?? P[x].max, down = h === 0;
     return `<div class="foe${down ? ' down' : ''}"><img src="${ADV.icon(P[x].icon + (down ? '_down' : h <= P[x].max * .34 ? '_hurt' : ''))}" alt="${P[x].name}"><div class="fi"><span>${down ? '✓ ' : ''}${P[x].name.replace(/^The /, '')}</span><div class="hp"><i style="width:${h / P[x].max * 100}%"></i></div></div></div>`; };
-  const scBg = ch < 2 ? '/img/breadventure/px-ch1-intro-panel.jpg?v=20261215'
-    : ch < 3 ? (S.under ? '/img/breadventure/px-underworld-intro.jpg?v=20261215' : '/img/breadventure/px-ch2-cakelab-panel.jpg?v=20261215')
-    : (S.under ? '/img/breadventure/px-ch2-underworld-seal.jpg?v=20261215' : '/img/breadventure/px-ch2-vance-bridge.jpg?v=20261215');
+  const scBg = ch < 2 ? '/img/breadventure/px-ch1-intro-panel.webp?v=20261215'
+    : ch < 3 ? (S.under ? '/img/breadventure/px-underworld-intro.webp?v=20261215' : '/img/breadventure/px-ch2-cakelab-panel.webp?v=20261215')
+    : (S.under ? '/img/breadventure/px-ch2-underworld-seal.webp?v=20261215' : '/img/breadventure/px-ch2-vance-bridge.webp?v=20261215');
   const scTag = ch < 2 ? `Chapter 1 · Free Professor Cake (${k}/3 Keys)`
     : ch < 3 ? (S.under ? 'Chapter 2 · Beneath the Abandoned Mine' : `Chapter 2 · The Misconceptions Wake (${BL.CH2.filter(x => hp[x] === 0).length}/3)`)
     : (showUnderBosses ? 'Chapter 3 · Underworld Myths & Cracked Seal' : 'Chapter 3 · Across the Broken Bridge');

@@ -589,6 +589,360 @@ window.BV_STUDIO = (() => {
         })
       ])
     }],
+    /* 4 PERMANENT LAB CITY RESIDENT NPCS (Heroic GBA Style — replaces tiny blob walkers!) */
+    city_pippa: [{
+      label: 'Lab City Resident · Botanist Pippa (Botanical Quarter)',
+      src: () => char42([
+        layer(a => {
+          heroStance(a, { pose: 'cradle', coat: '#15803d', lapel: '#14532d', shirt: '#fef9c3', pants: '#78350f', boot: '#451a03', glove: '#86efac' });
+          a.r(15, 19, 10, 11, '#16a34a').d('#bbf7d0', [17, 22], [22, 24], [19, 27]);
+        }),
+        layer(a => {
+          // Warm smiling botanist face under a wide straw sunhat with leafy ribbon!
+          a.r(13, 5, 14, 11, '#fde68a').cut([13, 5], [26, 5]);
+          a.r(10, 3, 20, 3, '#f59e0b').r(13, 0, 14, 4, '#fbbf24').dr(13, 3, 14, 1.5, '#16a34a').d('#ef4444', [24, 2]);
+          a.dr(16, 9, 2, 2.5, INKC).dr(22, 9, 2, 2.5, INKC).d('#ffffff', [16, 9], [22, 9]);
+          a.d('#f43f5e', [14, 12], [25, 12]).d(INKC, [18, 13], [19, 14], [20, 14], [21, 13]);
+        }),
+        layer(a => {
+          // Terracotta herb pot blooming in both hands!
+          a.r(15, 23, 9, 6, '#c2410c').dr(14, 22, 11, 2, '#ea580c');
+          a.e(19.5, 20, 4.5, 2.5, '#22c55e').d('#fef08a', [17, 19], [22, 19]).d('#f43f5e', [19.5, 18]);
+        })
+      ])
+    }],
+    city_sprocket: [{
+      label: 'Lab City Resident · Clockmaker Sprocket (East Plaza)',
+      src: () => char42([
+        layer(a => {
+          heroStance(a, { pose: 'inspect', coat: '#b45309', lapel: '#78350f', shirt: '#334155', pants: '#1e293b', boot: '#451a03', glove: '#f59e0b' });
+          a.r(15, 19, 10, 11, '#92400e').d('#facc15', [17, 21], [22, 21], [19, 26]);
+        }),
+        layer(a => {
+          // Scruffy ginger hair + gleaming brass goggles pushed up on forehead!
+          a.r(13, 5, 14, 11, '#fed7aa').cut([13, 5], [26, 5]);
+          a.r(12, 1, 16, 5, '#c2410c').d('#ea580c', [14, 2], [23, 2]);
+          a.e(16, 4, 3, 2.5, '#38bdf8').e(23, 4, 3, 2.5, '#38bdf8').dr(18, 3, 3, 1.5, '#facc15');
+          a.dr(16, 9, 2, 2.5, INKC).dr(22, 9, 2, 2.5, INKC).d('#ffffff', [16, 9], [22, 9]);
+          a.d(INKC, [18, 13], [19, 14], [20, 14], [21, 13]);
+        }),
+        layer(a => {
+          // Gleaming golden pocket-watch in left hand + 97 cm wooden ruler held right!
+          a.e(7, 29, 3.5, 3.5, '#facc15').e(7, 29, 2, 2, '#fffbeb');
+          a.r(31, 7, 3.5, 14, '#fde68a').d('#92400e', [32, 9], [32, 12], [32, 15], [32, 18]);
+        })
+      ])
+    }],
+    city_vellum: [{
+      label: 'Lab City Resident · Archivist Vellum (North Terrace)',
+      src: () => char42([
+        layer(a => {
+          heroStance(a, { pose: 'proctor', coat: '#5b21b6', lapel: '#4c1d95', shirt: '#f5f3ff', pants: '#312e81', boot: '#1e1b4b', glove: '#e9d5ff' });
+          a.r(18, 18, 4, 13, '#facc15').d('#fef08a', [19, 20], [19, 25], [19, 29]);
+        }),
+        layer(a => {
+          // Silver hair + neat round spectacles!
+          a.r(13, 5, 14, 11, '#fde68a').cut([13, 5], [26, 5]);
+          a.r(12, 1, 16, 5, '#cbd5e1').d('#f8fafc', [15, 2], [22, 2]);
+          a.e(16.5, 9.5, 2.8, 2.6, '#e0f2fe').e(22.5, 9.5, 2.8, 2.6, '#e0f2fe').dr(18.5, 9, 2, 1, '#475569');
+          a.d(INKC, [16, 9], [22, 9], [18, 13], [19, 13.5], [20, 13.5], [21, 13]);
+        }),
+        layer(a => {
+          // Open gilded Unified Textbook folio + bright white feather quill!
+          a.r(7, 21, 10, 9, '#7c3aed').dr(8, 22, 4, 7, '#fffbeb').dr(12.5, 22, 3.5, 7, '#fef3c7');
+          a.line(31, 22, 35, 13, '#f8fafc', 2).d('#facc15', [31, 22]);
+        })
+      ])
+    }],
+    city_barnacle: [{
+      label: 'Lab City Resident · Sailor Barnacle (Harbour Walk & Ferry)',
+      src: () => char42([
+        layer(a => {
+          heroStance(a, { pose: 'stride', coat: '#1d4ed8', lapel: '#1e3a8a', shirt: '#ffffff', pants: '#0f172a', boot: '#334155', glove: '#fde68a' });
+          a.dr(14, 19, 12, 2, '#1e3a8a').dr(14, 23, 12, 2, '#1e3a8a').dr(14, 27, 12, 2, '#1e3a8a'); // classic navy sailor stripes!
+        }),
+        layer(a => {
+          // Yellow fisherman's sou'wester hat + hearty grey-white sailor beard!
+          a.r(13, 5, 14, 10, '#fed7aa').cut([13, 5], [26, 5]);
+          a.r(10, 3, 20, 3, '#eab308').r(13, 0, 14, 4, '#facc15').dr(13, 3, 14, 1, '#ca8a04');
+          a.dr(16, 8, 2, 2, INKC).dr(22, 8, 2, 2, INKC).d('#ffffff', [16, 8], [22, 8]);
+          a.r(13, 11, 14, 6, '#e2e8f0').d('#94a3b8', [15, 14], [19, 15], [23, 14]);
+        }),
+        layer(a => {
+          // Gleaming brass spyglass held aloft!
+          a.line(30, 14, 36, 6, '#facc15', 3).d('#38bdf8', [36, 5]).d('#b45309', [32, 11]);
+        })
+      ])
+    }],
+    /* GUILTY / NERVOUS PROFESSOR CAKE FOR LAB CITY SQUARE (28,17) — missing left goggle, sweat drop & yellow sulphur smudge! */
+    prof_guilty: [{
+      label: 'Guilty Professor Cake (Lab City Square — Missing Left Goggle & Sulphur Smudge)',
+      src: () => char42([
+        layer(a => {
+          // Slightly hunched white lab coat with bright yellow volcanic sulphur smudge on sleeve!
+          heroStance(a, { pose: 'proctor', coat: '#f8fafc', lapel: '#cbd5e1', shirt: '#38bdf8', pants: '#334155', boot: '#451a03', glove: '#fef3c7' });
+          a.r(10, 22, 4, 5, '#facc15').d('#eab308', [11, 24], [12, 26]); // unmistakable yellow sulphur smudge on left lab-coat sleeve!
+          a.r(17, 19, 6, 4, '#dc2626'); // rumpled crimson bowtie/collar
+        }),
+        layer(a => {
+          // Iconic Victoria-sponge cake head: pink frosting + sprinkles on top, golden sponge, strawberry jam & cream stripe!
+          a.r(11, 4, 18, 12, '#fcd34d').cut([11, 4], [28, 4]);
+          a.r(11, 2, 18, 4, '#f9a8d4').d('#ffffff', [13, 3], [19, 3], [25, 3]).d('#38bdf8', [16, 4]).d('#facc15', [22, 4]); // pink icing & sprinkles
+          a.dr(12, 11, 16, 1.6, '#e11d48').dr(12, 12.5, 16, 1.4, '#fffbeb'); // jam & cream filling!
+          // RIGHT eye has intact brass-rimmed cyan goggle; LEFT eye is MISSING its goggle (snapped strap dangling!)
+          a.e(23.5, 8.5, 3.8, 3.2, '#d97706').e(23.5, 8.5, 2.4, 2, '#67e8f9').d(INKC, [23.5, 8.5]);
+          a.dr(14.5, 8, 2.2, 2.6, INKC).d('#ffffff', [14.5, 8]); // bare nervous left eye!
+          a.line(11, 7, 9, 11, '#78350f', 1.5); // snapped empty goggle strap dangling left!
+          a.line(14, 6.5, 17, 7.5, INKC, 1); // worried angled eyebrow
+          a.d(INKC, [17, 14], [18.5, 13.3], [20, 14], [21.5, 13.3]); // awkward wobbly nervous frown!
+          a.e(29.5, 7, 2, 3, '#38bdf8').d('#ffffff', [29, 6]); // big blue nervous sweat drop!
+        }),
+        layer(a => {
+          // Clutching a half-hidden steaming flask nervously behind his pocket
+          a.e(32, 27, 3.2, 3.2, '#facc15').r(31, 22, 2.2, 3, '#cbd5e1');
+        })
+      ])
+    }],
+    /* 10 FUNNY, WEIRD, NON-HUMAN / ON-THEME LAB CITY RESIDENT CANDIDATES (Pick 4!) */
+    lc_cand_meniscus: [{
+      label: '01 · Petty Officer Meniscus (Curved-Water Measuring-Cylinder Sailor)',
+      src: () => char42([
+        layer(a => {
+          heroStance(a, { pose: 'stride', coat: '#1e3a8a', lapel: '#172554', shirt: '#f8fafc', pants: '#0f172a', boot: '#334155', glove: '#fde047' });
+          a.dr(14, 20, 12, 2, '#0284c7').dr(14, 24, 12, 2, '#0284c7');
+        }),
+        layer(a => {
+          // Tall glass graduated-cylinder head filled with bright blue water + iconic U-shaped curved meniscus!
+          a.r(13, 2, 14, 15, '#e0f2fe').dr(13, 1, 14, 2, '#bae6fd');
+          a.r(14, 8, 12, 8, '#38bdf8').e(19.5, 8, 5, 2.5, '#e0f2fe'); // concave meniscus curve!
+          a.dr(24, 5, 3, 1, '#334155').dr(24, 9, 3, 1, '#334155').dr(24, 13, 3, 1, '#334155'); // graduation marks
+          a.r(11, 0, 18, 3, '#eab308').r(14, -2, 12, 3, '#facc15'); // yellow sou'wester hat perched on spout!
+          a.dr(16, 11, 2, 2, INKC).dr(21, 11, 2, 2, INKC).d('#ffffff', [16, 11], [21, 11]);
+          a.dr(17.5, 14.5, 4, 1, INKC);
+        }),
+        layer(a => { a.line(30, 14, 36, 7, '#facc15', 3).d('#38bdf8', [36, 6]); })
+      ])
+    }],
+    lc_cand_097: [{
+      label: '02 · Inspector 0.97 (Living 97 cm Wooden Metre-Rule w/ Bandaged Forehead)',
+      src: () => char42([
+        layer(a => {
+          heroStance(a, { pose: 'inspect', coat: '#57534e', lapel: '#44403c', shirt: '#fef3c7', pants: '#292524', boot: '#1c1917', glove: '#d6d3d1' });
+          a.r(18, 19, 4, 11, '#dc2626'); // crimson regulation tie
+        }),
+        layer(a => {
+          // Tall wooden ruler head literally sawed 3 cm short at the top w/ sticking plaster on bumped forehead!
+          a.r(13, 2, 14, 15, '#eab308').dr(14, 2, 12, 2, '#fef08a'); // freshly sawed wood top!
+          a.dr(13, 5, 3, 1, '#78350f').dr(13, 8, 4, 1, '#78350f').dr(13, 11, 3, 1, '#78350f').dr(13, 14, 4, 1, '#78350f'); // cm ticks!
+          a.r(18, 4, 8, 3.5, '#fecdd3').dr(20, 4.5, 4, 2.5, '#fff1f2'); // sticking plaster on bumped forehead!
+          a.dr(16, 10, 2, 2.5, INKC).dr(22, 10, 2, 2.5, INKC).d(INKC, [18, 14], [19, 13.5], [20, 13.5], [21, 14]);
+        }),
+        layer(a => {
+          // Green glowing spirit-level held right!
+          a.r(29, 10, 9, 4, '#22c55e').dr(32, 11, 3, 2, '#fef08a');
+        })
+      ])
+    }],
+    lc_cand_bunsen: [{
+      label: '03 · Madame Bunsen (Brass Burner Matron w/ Roaring Blue-and-Gold Flame Hair)',
+      src: () => char42([
+        layer(a => {
+          heroStance(a, { pose: 'proctor', coat: '#7c2d12', lapel: '#9a3412', shirt: '#fef3c7', pants: '#451a03', boot: '#1c1917', glove: '#f59e0b' });
+          a.r(12, 17, 16, 5, '#b45309').d('#fde047', [15, 19], [19, 19], [24, 19]); // Victorian shawl & brass collar!
+        }),
+        layer(a => {
+          // Sleek brass Bunsen barrel head topped with dramatic roaring blue inner cone + luminous yellow hair flame!
+          a.tri(19.5, -5, 12, 10, '#facc15').tri(19.5, -2, 8, 7, '#38bdf8').tri(19.5, 1, 5, 4, '#1d4ed8');
+          a.r(14, 5, 12, 12, '#d97706').dr(15, 6, 3, 10, '#fef08a'); // gleaming brass barrel
+          a.e(19.5, 14, 2.5, 2, '#1e293b'); // collar air-hole!
+          a.dr(16, 8, 2, 2.5, INKC).dr(22, 8, 2, 2.5, INKC).d('#ffffff', [16, 8], [22, 8]);
+        }),
+        layer(a => {
+          // Victorian flint spark-lighter held right!
+          a.line(30, 22, 35, 14, '#94a3b8', 2).spark(35, 12, '#facc15');
+        })
+      ])
+    }],
+    lc_cand_litmus: [{
+      label: '04 · Sir Walter Litmus (Half-Red / Half-Blue Paper-Strip Gentleman w/ Monocle)',
+      src: () => char42([
+        layer(a => {
+          heroStance(a, { pose: 'proctor', coat: '#1e1b4b', lapel: '#312e81', shirt: '#ffffff', pants: '#1e293b', boot: '#0f172a', glove: '#f8fafc' });
+          a.r(15, 19, 10, 10, '#7c3aed').d('#facc15', [19, 21], [19, 25], [19, 28]); // velvet waistcoat!
+        }),
+        layer(a => {
+          // Crisp rectangular litmus paper strip head — acid pink-red on left, alkali royal-blue on right!
+          a.r(13, 1, 7, 15, '#fb7185').r(20, 1, 7, 15, '#60a5fa');
+          a.r(12, -1, 16, 3, '#1e293b').r(14, -4, 12, 4, '#334155'); // dapper mini top hat!
+          a.dr(16, 8, 2, 2.5, INKC).e(23, 9, 3, 3, '#facc15').e(23, 9, 1.8, 1.8, '#e0f2fe').d(INKC, [23, 9]); // gold monocle!
+          a.d(INKC, [18, 13], [19, 12.5], [20, 12.5], [21, 13]);
+        }),
+        layer(a => { a.line(31, 20, 34, 34, '#78350f', 2).e(31, 19, 2, 2, '#facc15'); }) // dapper cane
+      ])
+    }],
+    lc_cand_pigeon42: [{
+      label: '05 · Wing-Commander Coo #42 (Upright Aviator-Goggled Union Carrier Pigeon)',
+      src: () => char42([
+        layer(a => {
+          // Plump upright pigeon torso in leather mail harness + orange webbed feet!
+          a.e(19.5, 25, 10, 10, '#94a3b8').e(19.5, 24, 6.5, 7, '#cbd5e1');
+          a.line(12, 18, 26, 31, '#92400e', 2.5); // leather postal cross-strap
+          a.r(24, 24, 7, 7, '#b45309').dr(25, 25, 5, 2, '#fef08a'); // mail satchel!
+          a.r(14, 35, 4, 4, '#f97316').r(21, 35, 4, 4, '#f97316'); // orange pigeon feet!
+        }),
+        layer(a => {
+          // Round iridescent-necked pigeon head with brass aviator goggles & proud orange beak!
+          a.e(19.5, 11, 8, 7.5, '#cbd5e1').dr(14, 14, 11, 3, '#10b981').dr(15, 16, 9, 2, '#a855f7'); // glossy green/purple neck sheen!
+          a.e(16, 8, 3.2, 2.8, '#f59e0b').e(23, 8, 3.2, 2.8, '#f59e0b').e(16, 8, 2, 1.8, '#67e8f9').e(23, 8, 2, 1.8, '#67e8f9');
+          a.tri(19.5, 11, 6, 4, '#f97316'); // proud beak!
+        }),
+        layer(a => {
+          // Tiny brass union megaphone held out left!
+          a.tri(8, 22, 8, 8, '#facc15').r(4, 20, 4, 5, '#dc2626');
+        })
+      ])
+    }],
+    lc_cand_sprout: [{
+      label: '06 · Sprout the Conical-Flask Kid (Terrarium Glass Head & Yellow Wellies)',
+      src: () => char42([
+        layer(a => {
+          heroStance(a, { pose: 'cradle', coat: '#16a34a', lapel: '#15803d', shirt: '#fef9c3', pants: '#3f6212', boot: '#facc15', glove: '#86efac' });
+          a.r(13, 33, 5, 6, '#facc15').r(21, 33, 5, 6, '#facc15'); // bright yellow muddy wellies!
+        }),
+        layer(a => {
+          // Triangular glass conical-flask head brimming with soil, lush fern fronds & a glowing flower!
+          a.tri(19.5, 0, 18, 17, '#bae6fd').r(17, -2, 5, 4, '#e0f2fe');
+          a.r(13, 12, 13, 5, '#78350f'); // rich compost at bottom of flask
+          a.e(19.5, 8, 5, 4, '#22c55e').e(17, 6, 3, 2.5, '#4ade80').d('#f43f5e', [21, 5]).d('#fef08a', [21, 4]);
+          a.dr(16, 11, 2, 2, INKC).dr(22, 11, 2, 2, INKC).d('#ffffff', [16, 11], [22, 11]);
+        }),
+        layer(a => {
+          // Tiny blue garden spray bottle held in front!
+          a.r(17, 23, 6, 6, '#38bdf8').r(19, 20, 3, 3, '#f8fafc').d('#bae6fd', [14, 21], [12, 20]);
+        })
+      ])
+    }],
+    lc_cand_kilojoule: [{
+      label: '07 · Constable Kilojoule (Riveted Copper Calorimeter British Bobby)',
+      src: () => char42([
+        layer(a => {
+          heroStance(a, { pose: 'proctor', coat: '#1e293b', lapel: '#0f172a', shirt: '#38bdf8', pants: '#0f172a', boot: '#111827', glove: '#f8fafc' });
+          a.r(13, 19, 14, 11, '#b45309').dr(14, 20, 12, 9, '#d97706').d('#fef08a', [15, 21], [24, 21], [15, 27], [24, 27]); // riveted copper calorimeter belly!
+        }),
+        layer(a => {
+          // Stout copper cylinder head under a tall British police custodian helmet w/ thermometer poking out the top!
+          a.r(13, 6, 14, 11, '#d97706').dr(15, 7, 3, 9, '#fde047');
+          a.e(19.5, 4, 8, 6, '#1e293b').r(12, 4, 16, 3, '#0f172a').e(19.5, 2, 2.5, 2.5, '#cbd5e1'); // British bobby helmet!
+          a.r(19, -5, 2.5, 6, '#f8fafc').dr(19.5, -4, 1.5, 4, '#ef4444'); // red mercury thermometer sticking out top!
+          a.dr(16, 10, 2, 2, INKC).dr(22, 10, 2, 2, INKC).dr(17, 14, 6, 2, '#78350f'); // stout handlebar moustache!
+        }),
+        layer(a => { a.r(30, 17, 4, 11, '#1e293b').dr(31, 18, 2, 2, '#facc15'); }) // truncheon!
+      ])
+    }],
+    lc_cand_ohm: [{
+      label: '08 · Old Man Ohm (Striped Ceramic Resistor Wizard w/ Lightning Beard)',
+      src: () => char42([
+        layer(a => {
+          heroStance(a, { pose: 'inspect', coat: '#d6c7a9', lapel: '#a89a7e', shirt: '#fef3c7', pants: '#78350f', boot: '#451a03', glove: '#d97706' });
+          // Iconic resistor colour-code bands across his ceramic tummy!
+          a.dr(13, 20, 14, 2.5, '#dc2626').dr(13, 24, 14, 2.5, '#7c3aed').dr(13, 28, 14, 2.5, '#facc15');
+        }),
+        layer(a => {
+          // Rounded tan resistor-cap head with copper wire antenna coils & crackling cyan-white beard!
+          a.e(19.5, 9, 8.5, 7.5, '#d6c7a9').dr(13, 4, 13, 2, '#b45309');
+          a.line(9, 9, 13, 9, '#d97706', 2.5).line(27, 9, 31, 9, '#d97706', 2.5); // copper wire leads sticking out his ears!
+          a.dr(16, 8, 2, 2, INKC).dr(22, 8, 2, 2, INKC).dr(15, 6.5, 4, 1, '#f8fafc').dr(21, 6.5, 4, 1, '#f8fafc');
+          a.tri(19.5, 19, 12, 8, '#f8fafc').d('#38bdf8', [16, 15], [23, 16], [19, 18]); // crackling static beard!
+        }),
+        layer(a => { a.line(32, 10, 32, 34, '#b45309', 2).spark(32, 8, '#38bdf8'); }) // copper resistor staff!
+      ])
+    }],
+    lc_cand_toast9: [{
+      label: '09 · T.O.A.S.T.-9 (Over-Anxious First-Lab Chrome Toaster on Legs)',
+      src: () => char42([
+        layer(a => {
+          // Gleaming rounded chrome toaster body on spindly brass robot legs!
+          a.r(10, 13, 20, 17, '#cbd5e1').dr(11, 14, 4, 15, '#f8fafc').dr(26, 14, 3, 15, '#94a3b8');
+          a.r(30, 19, 4, 3, '#1e293b'); // toaster lever!
+          a.line(15, 30, 14, 38, '#b45309', 2.5).line(25, 30, 26, 38, '#b45309', 2.5);
+          a.r(11, 36, 5, 3, '#78350f').r(24, 36, 5, 3, '#78350f');
+        }),
+        layer(a => {
+          // Two slices of slightly smoking burnt toast popping nervously out of the top slots!
+          a.r(13, 4, 6, 9, '#d97706').dr(14, 5, 4, 7, '#78350f');
+          a.r(21, 6, 6, 7, '#d97706').dr(22, 7, 4, 5, '#451a03');
+          a.spark(16, 1, '#e2e8f0').spark(24, 2, '#cbd5e1');
+          // Cute anxious safety goggles on the front of the chrome toaster!
+          a.e(16, 21, 3.8, 3.2, '#f59e0b').e(24, 21, 3.8, 3.2, '#f59e0b').e(16, 21, 2.4, 2, '#67e8f9').e(24, 21, 2.4, 2, '#67e8f9');
+          a.d(INKC, [16, 21], [24, 21], [18, 26], [19.5, 25.5], [21, 26]);
+        })
+      ])
+    }],
+    npc_snell: [{
+      label: 'Dr. Quartz-Head Snell (Crystal-Prism Headed Optics Scholar · Prism Peaks)',
+      src: () => char42([
+        layer(a => {
+          // Classic white Newtonian lab coat, brown trousers, arms cheering skyward!
+          heroStance(a, { pose: 'inspect', coat: '#f8fafc', lapel: '#cbd5e1', shirt: '#38bdf8', pants: '#78350f', boot: '#451a03', glove: '#e2e8f0' });
+          // Tiny brass pocket notebook & prism charm on coat
+          a.r(22, 23, 4, 5, '#facc15').dr(23, 24, 2, 3, '#fef08a');
+        }),
+        layer(a => {
+          // Giant glowing iridescent faceted quartz-crystal head (canonised straight from Sticky Note #11!)
+          a.tri(20, 1, 6, 7, '#e0f2fe');
+          a.r(13, 6, 14, 8, '#bae6fd').dr(14, 6, 6, 8, '#e0f2fe').dr(20, 6, 6, 8, '#c4b5fd');
+          a.r(15, 14, 10, 2, '#93c5fd').r(17, 16, 6, 1, '#93c5fd');
+          a.tri(20, 3, 6, 4, '#ffffff').dr(18, 8, 4, 4, '#f0f9ff');
+          // Subtle refracted rainbow glints radiating off the crystal facets!
+          a.d('#ef4444', [28, 5]).d('#facc15', [29, 7]).d('#22c55e', [29, 9]).d('#38bdf8', [28, 11]).d('#a855f7', [11, 8]);
+          a.spark(12, 3, '#fef08a').spark(28, 2, '#e0f2fe');
+        })
+      ])
+    }],
+    npc_invigilator: [{
+      label: 'The 90-Minute Invigilator (Off-Duty Tweed Hourglass Gentleman · Beige Exam Hall)',
+      src: () => char42([
+        layer(a => {
+          // Smart tweed exam jacket, crisp cream shirt, charcoal trousers & polished shoes
+          heroStance(a, { pose: 'proctor', coat: '#a1887f', lapel: '#795548', shirt: '#fef9c3', pants: '#334155', boot: '#1e293b', glove: '#d7ccc8' });
+          a.r(19, 20, 2, 7, '#b91c1c'); // neat crimson tie
+        }),
+        layer(a => {
+          // Iconic wooden-framed brass Hourglass Head with trickling golden sand!
+          a.r(13, 1, 14, 3, '#78350f').r(13, 16, 14, 3, '#78350f'); // wooden top & bottom caps
+          a.r(14, 4, 1, 12, '#b45309').r(25, 4, 1, 12, '#b45309'); // brass frame struts
+          a.r(15, 4, 10, 5, '#e0f2fe').r(17, 9, 6, 2, '#bae6fd').r(15, 11, 10, 5, '#e0f2fe'); // pinched glass bulbs
+          a.r(16, 6, 8, 3, '#f59e0b').d('#facc15', [19, 9], [20, 10], [19, 11], [20, 12]).r(16, 13, 8, 3, '#d97706'); // golden trickling sand!
+          a.d('#ffffff', [16, 5], [16, 12]);
+        }),
+        layer(a => {
+          // Steaming white mug of tea in right hand + golden digestive biscuit in left hand!
+          a.r(6, 23, 6, 6, '#f8fafc').dr(12, 24, 2, 3, '#cbd5e1').d('#78350f', [7, 24], [8, 24], [9, 24], [10, 24]);
+          a.spark(8, 20, '#e2e8f0'); // tea steam
+          a.e(32, 24, 3, 3, '#d97706').d('#fef08a', [31, 23], [33, 25]); // biscuit!
+        })
+      ])
+    }],
+    lc_cand_mitosis: [{
+      label: '10 · Lady Mitosis (Twin-Nucleus Dividing Plant-Cell Librarian in Cardigan)',
+      src: () => char42([
+        layer(a => {
+          heroStance(a, { pose: 'cradle', coat: '#a16207', lapel: '#854d0e', shirt: '#dcfce7', pants: '#15803d', boot: '#14532d', glove: '#86efac' });
+          a.r(15, 19, 10, 11, '#bbf7d0').d('#16a34a', [17, 22], [22, 26]);
+        }),
+        layer(a => {
+          // Peanut-shaped translucent green dividing plant cell head with TWO smiling purple nuclei!
+          a.e(15, 9, 6.5, 6.5, '#4ade80').e(24.5, 9, 6.5, 6.5, '#4ade80').r(16, 5, 8, 8, '#86efac');
+          a.e(15, 9, 3.5, 3.5, '#9333ea').e(24.5, 9, 3.5, 3.5, '#9333ea');
+          a.d('#ffffff', [14, 8], [23.5, 8]).d(INKC, [15, 9], [24.5, 9]);
+          a.d(INKC, [14, 12], [16, 12], [23.5, 12], [25.5, 12]);
+        }),
+        layer(a => {
+          // Tiny biology textbook cradled in front!
+          a.r(15, 23, 10, 7, '#15803d').dr(16, 24, 8, 5, '#fef9c3');
+        })
+      ])
+    }],
     /* 3 BRAND-NEW WILDCARD NON-HUMAN NPCS */
     wc_reagentfrog: [{
       label: 'NEW · Reggie the Reagent Frog',
@@ -859,8 +1213,27 @@ window.BV_STUDIO = (() => {
       src: () => art48([layer(a => { a.r(8, 24, 32, 16, '#e2e8f0').r(12, 18, 24, 6, '#94a3b8').r(14, 29, 20, 8, '#1e293b'); a.d('#4ade80', [17, 32], [18, 32], [20, 32], [23, 32], [26, 32], [29, 32]); a.dr(15, 20, 3, 2, '#facc15').dr(30, 20, 3, 2, '#facc15').d(INKC, [16, 20], [31, 20]); a.spark(37, 14, '#f87171'); })])
     }],
     new_gogglesmob: [{
-      label: 'NEW · Sentient Safety Goggles',
-      src: () => art48([layer(a => { a.r(6, 16, 16, 15, '#f59e0b').r(26, 16, 16, 15, '#f59e0b').r(21, 20, 6, 5, '#92400e'); a.r(9, 19, 10, 9, '#bae6fd').r(29, 19, 10, 9, '#bae6fd'); a.dr(13, 22, 3, 3, INKC).dr(32, 22, 3, 3, INKC).d('#ffffff', [12, 20], [31, 20]); a.line(10, 31, 6, 40, '#78350f', 2).line(38, 31, 42, 40, '#78350f', 2); })])
+      label: 'Clear · Goggles Union Walkout (Safety Goggles on Crate w/ Snapped Strap & Protest Sign)',
+      src: () => art48([
+        layer(a => {
+          // Wooden harbour crate base
+          a.r(10, 30, 26, 13, '#b45309').dr(11, 34, 24, 1, '#78350f').dr(11, 38, 24, 1, '#78350f').dr(16, 31, 1, 11, '#78350f').dr(29, 31, 1, 11, '#78350f');
+        }),
+        layer(a => {
+          // Protest picket pole + bold cream sign with unmistakable crimson '!'
+          a.r(33, 14, 3, 18, '#78350f');
+          a.r(24, 5, 20, 13, '#fef9c3').dr(25, 6, 18, 2, '#dc2626');
+          a.dr(33, 9, 2, 5, '#dc2626').dr(33, 15, 2, 2, '#dc2626'); // crisp bold '!'
+        }),
+        layer(a => {
+          // Classic unmistakable lab safety goggles perched proudly on the crate + snapped dangling elastic strap!
+          a.r(9, 19, 10, 10, '#334155').r(21, 19, 10, 10, '#334155').r(18, 22, 4, 4, '#475569');
+          a.dr(11, 21, 6, 6, '#38bdf8').dr(23, 21, 6, 6, '#38bdf8');
+          a.d('#ffffff', [12, 22], [13, 22], [24, 22], [25, 22]); // bright glass shine
+          a.dr(13, 24, 2, 2, INKC).dr(25, 24, 2, 2, INKC); // fierce little striking eyes
+          a.line(9, 24, 4, 29, '#1e293b', 2).line(4, 29, 7, 35, '#1e293b', 2); // snapped dangling elastic strap!
+        })
+      ])
     }],
     new_mitosis: [{
       label: 'NEW · Smug Mitosis Twins',
@@ -1024,10 +1397,47 @@ window.BV_STUDIO = (() => {
     steed_trolley: [{ label: 'Feral Shopping Trolley', src: () => art48([layer(a => { a.r(34, 4, 2, 14, '#78350f').tri(40, 5, 7, 5, '#dc2626'); a.r(4, 12, 9, 4, '#dc2626').r(14, 16, 25, 14, '#e2e8f0').r(17, 14, 13, 6, '#92400e'); a.r(15, 32, 23, 3, '#64748b').e(18, 39, 4, 4, '#1e293b').e(36, 40, 4, 3, '#1e293b'); a.spark(43, 40, '#facc15'); })]) }],
     steed_chair: [{ label: 'Swivel Chair of Destiny', src: () => art48([layer(a => { a.r(14, 8, 20, 14, '#2563eb').r(11, 24, 26, 5, '#1d4ed8').r(22, 29, 4, 8, '#64748b'); a.r(12, 37, 24, 3, '#475569').e(13, 41, 2.5, 2.5, '#111111').e(24, 41, 2.5, 2.5, '#111111').e(35, 41, 2.5, 2.5, '#111111'); a.tri(8, 12, 14, 4, '#dc2626'); })]) }],
     steed_bin: [{ label: 'Wheelie Bin w/ Ambitions', src: () => art48([layer(a => { a.r(10, 8, 28, 5, '#15803d').r(12, 13, 24, 24, '#16a34a').d('#ffffff', [20, 22], [24, 22], [22, 25]); a.e(14, 39, 4, 4, '#1e293b').e(34, 39, 4, 4, '#1e293b'); a.spark(38, 12, '#a3e635'); })]) }],
-    steed_hopper: [{ label: 'Gerald the Space Hopper', src: () => art48([layer(a => { a.r(14, 6, 5, 8, '#ea580c').r(29, 6, 5, 8, '#ea580c'); a.e(24, 27, 15, 14, '#f97316').e(20, 21, 5, 4, '#fdba74'); a.e(18, 25, 3.5, 3.5, '#ffffff').e(30, 25, 3.5, 3.5, '#ffffff').d(INKC, [19, 25], [29, 25]); a.d(INKC, [20, 32], [22, 34], [24, 34], [26, 34], [28, 32]); })]) }],
+    steed_hopper: [{ label: 'Archimedes\'s Duck (Giant Lab Rubber Duck)', src: () => art48([layer(a => {
+      a.e(24, 39, 17, 4, '#38bdf8').e(24, 38, 12, 2, '#e0f2fe');
+      a.e(21, 31, 14, 9, '#facc15').r(6, 22, 6, 8, '#eab308').e(20, 31, 10, 5, '#fde047');
+      a.e(34, 16, 7.5, 7, '#facc15').e(32, 13, 3, 2, '#fef08a');
+      a.r(40, 16, 6, 4, '#f97316').dr(41, 17, 4, 1, '#ea580c');
+      a.r(31, 13, 6, 3, '#38bdf8').dr(32, 14, 4, 1, '#e0f2fe').d(INKC, [35, 14]);
+    })]) }],
     steed_woodlouse: [{ label: 'Retired Giant Woodlouse', src: () => art48([layer(a => { a.e(24, 27, 19, 11, '#64748b').line(15, 18, 15, 36, '#334155', 2).line(24, 16, 24, 37, '#334155', 2).line(33, 18, 33, 36, '#334155', 2); a.r(19, 14, 10, 5, '#92400e'); a.d('#ffffff', [9, 26]).d(INKC, [8, 26]); [11, 17, 23, 29, 35].forEach(x => a.r(x, 37, 3, 5, '#475569')); })]) }],
     steed_pogo: [{ label: 'Sentient Pogo Stick', src: () => art48([layer(a => { a.r(12, 8, 24, 4, '#dc2626').r(22, 12, 4, 24, '#94a3b8').r(17, 20, 14, 3, '#cbd5e1').r(17, 26, 14, 3, '#cbd5e1').r(19, 36, 10, 4, '#1e293b'); a.dr(20, 14, 2, 2, '#ffffff').dr(26, 14, 2, 2, '#ffffff').spark(24, 42, '#facc15'); })]) }],
     steed_mower: [{ label: 'NEW · Overclocked Lawnmower', src: () => art48([layer(a => { a.line(10, 10, 17, 24, '#94a3b8', 3).r(14, 22, 24, 12, '#dc2626').r(18, 15, 12, 8, '#facc15'); a.e(17, 36, 5, 5, '#1e293b').e(35, 36, 4, 4, '#1e293b'); a.spark(38, 18, '#f97316').spark(42, 28, '#22c55e'); })]) }],
+    steed_pennyfarthing: [{ label: 'LUXURY · Clockwork Penny-Farthing of Momentum', src: () => art48([
+      layer(a => { // giant gleaming brass front wheel + tiny rear wheel + golden spokes
+        a.e(28, 28, 13, 13, '#b45309').e(28, 28, 10, 10, '#f59e0b');
+        // hollow out inner rim cleanly, keep brass hub & cross spokes
+        for (let x = 19; x <= 37; x++) for (let y = 19; y <= 37; y++) {
+          if (((x - 28) ** 2 + (y - 28) ** 2) <= 78 && Math.abs(x - 28) > 1 && Math.abs(y - 28) > 1 && Math.abs((x - 28) - (y - 28)) > 1 && Math.abs((x - 28) + (y - 28)) > 1) a.cut([x, y]);
+        }
+        a.e(28, 28, 3, 3, '#facc15'); // golden clockwork hub
+        a.e(9, 36, 5, 5, '#78350f').e(9, 36, 2.5, 2.5, '#facc15'); // tiny rear wheel
+      }),
+      layer(a => { // curved brass frame, leather saddle, curved handlebars & glowing headlamp
+        a.line(9, 35, 18, 17, '#d97706', 3).line(18, 17, 28, 11, '#b45309', 3).line(28, 11, 28, 27, '#f59e0b', 2);
+        a.r(13, 13, 9, 4, '#7c2d12'); // leather saddle
+        a.r(24, 7, 10, 3, '#cbd5e1').r(33, 6, 4, 4, '#fef08a'); // handlebars & lantern
+        a.spark(39, 8, '#facc15').spark(5, 29, '#38bdf8');
+      })
+    ]) }],
+    steed_maglev: [{ label: 'LUXURY · Hovering Magnetic Maglev Sledge', src: () => art48([
+      layer(a => { // glowing cyan magnetic levitation field & sparks underneath
+        a.e(24, 41, 16, 3, '#38bdf8').e(24, 41, 10, 1.5, '#e0f2fe');
+        a.spark(8, 38, '#67e8f9').spark(40, 38, '#67e8f9').spark(24, 44, '#38bdf8');
+      }),
+      layer(a => { // sleek N/S red & cobalt magnetic horseshoe hover-sledge + gold rail & thruster
+        a.r(7, 22, 34, 11, '#1e293b').r(9, 24, 14, 7, '#dc2626').r(25, 24, 14, 7, '#2563eb');
+        a.r(6, 25, 4, 7, '#e2e8f0').r(38, 25, 4, 7, '#e2e8f0'); // metallic tips
+        a.r(12, 18, 24, 5, '#f59e0b').r(15, 16, 18, 3, '#fde047'); // golden pilot rail & deck
+        a.dr(13, 26, 2, 3, '#ffffff').dr(31, 26, 2, 3, '#ffffff'); // N & S highlights
+        a.r(9, 33, 8, 3, '#38bdf8').r(31, 33, 8, 3, '#38bdf8'); // hover pods
+        a.spark(4, 21, '#facc15').spark(43, 21, '#67e8f9');
+      })
+    ]) }],
     steed_magboat: [{ label: 'NEW · Giant Magnetic Paperboat', src: () => art48([layer(a => { a.tri(24, 8, 18, 12, '#f8fafc').r(8, 26, 32, 10, '#e2e8f0').r(8, 26, 10, 10, '#dc2626').r(30, 26, 10, 10, '#2563eb'); a.spark(24, 5, '#67e8f9'); })]) }],
     steed_stool: [{ label: 'NEW · Spring-Loaded Lab Stool', src: () => art48([layer(a => { a.e(24, 15, 13, 4, '#92400e').line(16, 19, 12, 36, '#64748b', 3).line(32, 19, 36, 36, '#64748b', 3).r(19, 22, 10, 3, '#facc15').r(19, 28, 10, 3, '#facc15'); a.spark(12, 40, '#facc15').spark(36, 40, '#facc15'); })]) }],
     steed_badgers: [{ label: 'NEW · Two Badgers Pulling a Tray', src: () => art48([layer(a => { a.r(24, 24, 18, 10, '#d97706').e(28, 36, 3, 3, '#1e293b').e(39, 36, 3, 3, '#1e293b'); a.e(13, 28, 9, 6, '#334155').r(6, 25, 12, 3, '#f8fafc').dr(7, 26, 2, 2, INKC); a.line(18, 28, 25, 28, '#f59e0b', 2); })]) }],
@@ -1104,7 +1514,203 @@ window.BV_STUDIO = (() => {
     city_theatre: [{ label: 'The Old Lecture Theatre', src: () => art48([layer(a => { a.r(8, 21, 32, 19, '#f1f5f9').e(24, 21, 16, 12, '#ca8a04').e(24, 15, 5, 5, '#fef08a').r(12, 25, 5, 8, '#475569').r(31, 25, 5, 8, '#475569').r(19, 28, 10, 12, '#7c2d12').r(10, 38, 28, 3, '#64748b'); })]) }],
     city_townhall: [{ label: 'Mayor\'s Boarded-Up Town Hall', src: () => art48([layer(a => { a.r(7, 18, 34, 22, '#d6d3d1').tri(24, 5, 19, 13, '#475569').e(24, 13, 4.5, 4.5, '#fef9c3').r(18, 27, 12, 13, '#44403c').line(17, 29, 31, 37, '#b45309', 3).line(17, 37, 31, 29, '#b45309', 3).r(11, 23, 5, 6, '#94a3b8').r(32, 23, 5, 6, '#94a3b8'); })]) }],
     city_telegraph: [{ label: 'Clockwork Post & Telegraph Office', src: () => art48([layer(a => { a.r(10, 20, 28, 20, '#fef08a').r(10, 16, 28, 5, '#0369a1').r(23, 5, 2, 12, '#64748b').e(24, 5, 3.5, 3.5, '#facc15').r(14, 24, 6, 6, '#38bdf8').r(28, 24, 6, 6, '#38bdf8').r(20, 30, 8, 10, '#1e3a8a').spark(18, 6, '#38bdf8').spark(30, 6, '#38bdf8'); })]) }],
-    city_assay: [{ label: 'Guild Assay & Standards Office', src: () => art48([layer(a => { a.r(9, 19, 30, 21, '#e7e5e4').r(9, 15, 30, 5, '#7c3aed').r(18, 28, 12, 12, '#3b0764').r(12, 24, 4, 6, '#c4b5fd').r(32, 24, 4, 6, '#c4b5fd').r(23, 8, 2, 8, '#facc15').r(16, 10, 16, 2, '#facc15').e(17, 14, 3, 2, '#fde047').e(31, 14, 3, 2, '#fde047'); })]) }]
+    city_assay: [{ label: 'Guild Assay & Standards Office', src: () => art48([layer(a => { a.r(9, 19, 30, 21, '#e7e5e4').r(9, 15, 30, 5, '#7c3aed').r(18, 28, 12, 12, '#3b0764').r(12, 24, 4, 6, '#c4b5fd').r(32, 24, 4, 6, '#c4b5fd').r(23, 8, 2, 8, '#facc15').r(16, 10, 16, 2, '#facc15').e(17, 14, 3, 2, '#fde047').e(31, 14, 3, 2, '#fde047'); })]) }],
+    hms_victoria_sponge: [{
+      label: 'Pixel Art · H.M.S. Victoria Sponge (Docked Cake Ferry)',
+      src: () => renderLayers(64, 48, [
+        layer(a => {
+          // Wooden rolling-pin bowsprit & stern rudder
+          a.line(50, 24, 60, 20, '#b45309', 3).d('#78350f', [61, 19], [61, 20], [60, 19]);
+          a.r(6, 30, 4, 8, '#78350f');
+          // Golden Victoria-sponge cake boat hull (tapered pixel hull!)
+          a.r(9, 24, 44, 15, '#f59e0b').cut([9, 36], [9, 37], [9, 38], [10, 37], [10, 38], [11, 38], [52, 36], [52, 37], [52, 38], [51, 37], [51, 38], [50, 38], [52, 35], [51, 36]);
+          // Rich crimson strawberry jam + fluffy buttercream middle stripe!
+          a.dr(10, 31, 41, 3, '#e11d48').dr(11, 34, 39, 2, '#fffbeb');
+          // 3 gleaming brass portholes along the upper sponge hull
+          a.dr(16, 27, 3, 3, '#18181b').d('#fde047', [17, 28]);
+          a.dr(28, 27, 3, 3, '#18181b').d('#fde047', [29, 28]);
+          a.dr(40, 27, 3, 3, '#18181b').d('#fde047', [41, 28]);
+        }),
+        layer(a => {
+          // Fluffy white/cream piped icing deck topped with Professor Cake's exact rainbow sprinkles!
+          a.r(8, 20, 46, 5, '#fffbeb').dr(9, 23, 44, 2, '#fef3c7');
+          for (let sx = 9; sx <= 50; sx += 6) a.e(sx + 1, 24, 2.2, 1.8, '#fffbeb');
+          a.d('#ef4444', [12, 21], [13, 21], [31, 22], [32, 22], [47, 21], [48, 21]);
+          a.d('#38bdf8', [19, 22], [20, 22], [38, 21], [39, 21]);
+          a.d('#f97316', [25, 21], [26, 21], [43, 22], [44, 22]);
+          a.d('#22c55e', [15, 22], [35, 21]);
+        }),
+        layer(a => {
+          // Cosy wooden wheelhouse cabin on the stern deck!
+          a.r(14, 13, 13, 8, '#b45309').dr(13, 12, 15, 2, '#1e3a8a');
+          a.dr(16, 15, 3, 3, '#38bdf8').dr(21, 15, 4, 3, '#fef08a');
+        }),
+        layer(a => {
+          // Tall striped birthday-candle mast + billowing wafer/cream sail + bright flickering pixel flame!
+          a.r(33, 7, 4, 14, '#fffbeb').dr(33, 9, 4, 2, '#ef4444').dr(33, 14, 4, 2, '#ef4444').dr(33, 19, 4, 1, '#ef4444');
+          a.r(37, 9, 10, 10, '#fef3c7').cut([46, 9], [46, 10], [45, 9], [46, 18]).dr(38, 12, 7, 1, '#fde68a').dr(38, 16, 8, 1, '#fde68a');
+          a.r(34, 3, 3, 4, '#f97316').d('#fef08a', [35, 4], [35, 5]).spark(35, 2, '#facc15');
+        }),
+        layer(a => {
+          // Crisp white pixel water-foam wake lapping along the waterline
+          a.dr(8, 40, 11, 2, '#e0f2fe').dr(23, 41, 16, 2, '#ffffff').dr(43, 40, 10, 2, '#e0f2fe');
+        })
+      ])
+    }],
+    /* 3 FRESH MONUMENTAL COMPOST GUILDHALL IDEAS (2-Hex-Wide / Towering 88x64 Pixel Art!) */
+    gh_bio_log: [{
+      label: 'Compost A · Great Hollow Oak Log-Hall (2-Hex Wide)',
+      src: () => renderLayers(88, 64, [
+        layer(a => {
+          // Colossal horizontal mossy oak trunk spanning 2 hexes!
+          a.r(8, 25, 72, 29, '#78350f').cut([8, 25], [9, 25], [8, 26], [79, 25], [78, 25], [79, 26], [8, 53], [79, 53]);
+          a.e(10, 39.5, 6, 14, '#92400e').e(10, 39.5, 3.5, 9, '#b45309'); // hollow cut-log left cross-section rings!
+          a.dr(18, 30, 56, 2, '#451a03').dr(20, 40, 52, 2, '#451a03').dr(18, 49, 58, 2, '#451a03'); // bark ridges
+          // Cosy chimney poking out of a knot-hole + smoke puffs
+          a.r(60, 11, 7, 15, '#57534e').dr(59, 10, 9, 3, '#78716c').spark(63, 7, '#e2e8f0').spark(66, 4, '#f8fafc');
+        }),
+        layer(a => {
+          // Thick lush emerald moss carpet & leafy ferns blanketing the top of the giant log!
+          a.r(14, 21, 62, 8, '#16a34a').e(24, 21, 10, 5, '#22c55e').e(45, 20, 12, 6, '#22c55e').e(67, 22, 9, 5, '#15803d');
+          a.d('#86efac', [20, 20], [28, 22], [44, 19], [50, 21], [66, 21]);
+          // Climbing vines draping down the bark
+          a.line(22, 28, 20, 46, '#15803d', 2).line(68, 28, 70, 44, '#15803d', 2);
+        }),
+        layer(a => {
+          // Hobbit-style round timber doorway + warm glowing conservatory windows carved straight into the log!
+          a.e(44, 46, 8, 9, '#451a03').e(44, 46, 6, 7, '#b45309').dr(43, 41, 2, 11, '#78350f').d('#facc15', [47, 46]);
+          a.r(24, 34, 9, 10, '#fef08a').dr(28, 34, 1, 10, '#78350f').dr(24, 39, 9, 1, '#78350f');
+          a.r(55, 34, 10, 10, '#fef08a').dr(60, 34, 1, 10, '#78350f').dr(55, 39, 10, 1, '#78350f');
+        }),
+        layer(a => {
+          // Bioluminescent shelf-mushrooms & glowing hanging lanterns along the log!
+          a.e(17, 47, 6, 3.5, '#38bdf8').e(73, 45, 7, 4, '#a3e635').e(75, 36, 5, 3, '#38bdf8');
+          a.e(35, 31, 4, 2.5, '#facc15').e(53, 31, 4, 2.5, '#facc15');
+          a.spark(17, 45, '#67e8f9').spark(73, 43, '#bef264');
+        })
+      ])
+    }],
+    gh_bio_shroom: [{
+      label: 'Compost B · Giant Glowing Toadstool Conservatory (Towering 2-Hex Canopy)',
+      src: () => renderLayers(88, 64, [
+        layer(a => {
+          // Companion baby mushroom side-turrets flanking the giant conservatory!
+          a.r(13, 44, 9, 13, '#fef3c7').e(17.5, 42, 11, 6, '#15803d').d('#86efac', [13, 40], [21, 41]);
+          a.r(66, 44, 9, 13, '#fef3c7').e(70.5, 42, 11, 6, '#dc2626').d('#fef9c3', [67, 40], [74, 41]);
+          // Wide sturdy two-storey cream mushroom stem turned into a glass conservatory!
+          a.r(25, 31, 38, 27, '#fef3c7').dr(25, 53, 38, 5, '#78716c');
+          a.r(28, 35, 11, 14, '#bae6fd').dr(33, 35, 1, 14, '#1e293b').dr(28, 42, 11, 1, '#1e293b').d('#22c55e', [30, 44], [36, 45], [31, 40]);
+          a.r(49, 35, 11, 14, '#bae6fd').dr(54, 35, 1, 14, '#1e293b').dr(49, 42, 11, 1, '#1e293b').d('#22c55e', [51, 44], [57, 45], [52, 40]);
+          a.e(44, 49, 6, 9, '#78350f').d('#facc15', [47, 49]);
+        }),
+        layer(a => {
+          // Colossal domed fairytale toadstool canopy spanning almost 2 full hexes!
+          a.e(44, 24, 38, 17, '#dc2626').cutR(4, 32, 80, 14);
+          a.e(44, 32, 36, 5, '#fde68a'); // ribbed glowing mushroom gills underneath!
+          // Bold luminous cream & emerald-glow spots across the giant cap!
+          a.e(23, 21, 5, 4, '#fef9c3').e(37, 13, 6, 4.5, '#fef9c3').e(54, 15, 5.5, 4, '#fef9c3').e(66, 22, 5, 3.8, '#fef9c3').e(44, 24, 4.5, 3.5, '#fef9c3');
+          a.d('#86efac', [14, 26], [73, 26]);
+        }),
+        layer(a => {
+          // Glowing cyan-gold spore lanterns hanging beneath the mushroom cap rim!
+          a.line(18, 34, 18, 38, '#78350f', 1).e(18, 40, 2.5, 2.5, '#fef08a').spark(18, 40, '#fde047');
+          a.line(70, 34, 70, 38, '#78350f', 1).e(70, 40, 2.5, 2.5, '#fef08a').spark(70, 40, '#fde047');
+          a.spark(44, 6, '#86efac');
+        })
+      ])
+    }],
+    gh_bio_rootdome: [{
+      label: 'Compost C · Living Root-Cradle & Glass Bio-Dome (2-Hex Hybrid)',
+      src: () => renderLayers(88, 64, [
+        layer(a => {
+          // Left hex: carved mossy hollow-log porch & compost kiln
+          a.r(10, 31, 30, 24, '#78350f').e(25, 31, 16, 7, '#15803d').r(16, 42, 10, 13, '#451a03').r(29, 38, 7, 8, '#fef08a');
+          a.r(13, 18, 5, 13, '#57534e').spark(15, 14, '#a3e635');
+        }),
+        layer(a => {
+          // Right hex: tall sunlit iron-and-glass botanical bio-dome bursting with lush ferns!
+          a.r(38, 30, 40, 25, '#bae6fd').e(58, 30, 20, 19, '#7dd3fc').cutR(36, 30, 44, 20);
+          a.e(52, 31, 7, 7, '#16a34a').e(64, 29, 8, 8, '#22c55e').e(58, 22, 6, 6, '#4ade80');
+          a.dr(38, 48, 40, 7, '#78716c');
+          a.dr(58, 12, 1, 38, '#0f172a').dr(47, 17, 1, 33, '#0f172a').dr(69, 17, 1, 33, '#0f172a');
+          a.dr(38, 31, 40, 1, '#0f172a');
+        }),
+        layer(a => {
+          // Giant gnarled living roots arcing across BOTH hexes with pulsing lime mycelial veins!
+          a.line(8, 56, 20, 45, '#573617', 4).line(34, 56, 44, 41, '#573617', 4).line(80, 56, 72, 40, '#573617', 4);
+          a.d('#a3e635', [12, 53], [16, 49], [37, 52], [41, 46], [76, 51], [74, 45]);
+          a.spark(58, 10, '#bef264');
+        })
+      ])
+    }],
+    /* 3 FRESH PINK-FLOYD NEWTONIANS' PRISM GUILDHALL IDEAS (Chunky Pixel Art + Fading Rainbow Beams!) */
+    gh_phys_floyd: [{
+      label: 'Newtonians A · Great Dark-Side Crystal Prism (Classic Pink Floyd)',
+      src: () => renderLayers(72, 64, [
+        layer(a => {
+          // Carved obsidian-stone terraced plinth with brass observatory arch!
+          a.r(10, 49, 52, 10, '#334155').dr(12, 47, 48, 3, '#64748b');
+          a.r(30, 49, 12, 10, '#0f172a').dr(31, 50, 10, 8, '#facc15').dr(33, 52, 6, 7, '#1e293b');
+        }),
+        layer(a => {
+          // Monumental dark-obsidian & faceted ice-crystal triangular prism building!
+          a.tri(36, 7, 42, 26, '#1e293b');
+          a.tri(36, 11, 36, 22, '#38bdf8');
+          a.tri(36, 15, 31, 18, '#0f172a');
+          // Glowing internal white-to-rainbow crystal refraction band inside the prism!
+          a.line(23, 31, 46, 25, '#ffffff', 3);
+          a.line(25, 33, 48, 28, '#fef08a', 2);
+          a.line(27, 35, 50, 32, '#38bdf8', 2);
+          // Crisp sparkling crystal facet edge highlight on left face
+          a.line(36, 9, 14, 46, '#e0f2fe', 2);
+          a.spark(36, 5, '#ffffff');
+        })
+      ])
+    }],
+    gh_phys_cathedral: [{
+      label: 'Newtonians B · Twin-Spire Prism Observatory (2-Hex Wide)',
+      src: () => renderLayers(88, 64, [
+        layer(a => {
+          // Twin copper-domed observatory & pendulum side-towers flanking the central prism!
+          a.r(10, 26, 16, 30, '#cbd5e1').e(18, 26, 8, 8, '#b45309').r(14, 34, 8, 8, '#38bdf8').r(15, 47, 6, 9, '#1e293b');
+          a.r(62, 26, 16, 30, '#cbd5e1').e(70, 26, 8, 8, '#b45309').r(66, 34, 8, 8, '#fef08a').r(67, 47, 6, 9, '#1e293b');
+          a.r(10, 52, 68, 6, '#475569');
+        }),
+        layer(a => {
+          // Central towering faceted crystal-glass pyramid hall!
+          a.tri(44, 6, 47, 25, '#e0f2fe');
+          a.tri(44, 10, 42, 21, '#7dd3fc');
+          a.tri(44, 15, 36, 15, '#1d4ed8');
+          a.line(44, 8, 24, 50, '#ffffff', 2).line(44, 8, 44, 50, '#bae6fd', 1);
+          a.r(38, 41, 12, 13, '#facc15').dr(40, 43, 8, 11, '#0f172a');
+          a.spark(44, 4, '#fef08a');
+        })
+      ])
+    }],
+    gh_phys_floating: [{
+      label: 'Newtonians C · Levitating Prism Citadel (Zero-Gravity Hover)',
+      src: () => renderLayers(72, 64, [
+        layer(a => {
+          // Ancient circular stone Newton's-cradle plinth with glowing zero-gravity ring!
+          a.e(36, 54, 24, 7, '#475569').e(36, 52, 20, 5, '#94a3b8').e(36, 52, 13, 3, '#38bdf8');
+          a.e(20, 50, 3, 3, '#facc15').e(52, 50, 3, 3, '#facc15');
+        }),
+        layer(a => {
+          // Hovering giant diamond-crystal prism floating high above the plinth!
+          a.tri(36, 5, 28, 21, '#e0f2fe');
+          a.tri(36, 9, 23, 17, '#38bdf8');
+          a.tri(36, 13, 18, 12, '#312e81');
+          // Inverted lower crystal pyramid tip floating above the cyan ring
+          for (let dy = 0; dy < 10; dy++) {
+            const hw = Math.round(((9 - dy) / 9) * 19);
+            for (let dx = -hw; dx <= hw; dx++) a.f('#0284c7', [36 + dx, 33 + dy]);
+          }
+          a.line(24, 25, 48, 21, '#ffffff', 2).line(26, 28, 49, 25, '#facc15', 2);
+          a.line(36, 7, 18, 31, '#ffffff', 2);
+          a.spark(36, 3, '#ffffff').spark(36, 46, '#67e8f9');
+        })
+      ])
+    }]
   };
 
   const XPAL = {
@@ -1167,8 +1773,10 @@ window.BV_STUDIO = (() => {
     pet_dragonling:['..K..........K..','.KrK..KKKK..KrK.','KlrrKKRRRRKKrrlK','KlRRKRWWRWWRRRlK','.KKKRWKRRKWRKKK.','...KRRRRRRRRK...','...KRYYYYYYRK...','....KYYYYYYK....','....KRK..KRK....','....KKK..KKK....'],
     pet_petri:['................','....KKKKKKKK....','..KKcCCCCCCcKK..','.KcCCGGGGGGCCcK.','KcCGGLLLLLLGGCcK','KcCGLKGGGGKGLCcK','KcCGGGGKKGGGGCcK','.KcCCGGGGGGCCcK.','..KKcCCCCCCcKK..','....KKKKKKKK....','................','................'],
     pet_kg:['.....KKKKKK.....','....KSSSSSSK....','.....KSSSSK.....','...KKKKKKKKKK...','..KSSSSSSSSSSK..','..KSSWWSSWWSSK..','..KSSWKSSKWSSK..','..KSSSSSSSSSSK..','..KSSKKKKKKSSK..','..KSSSSSSSSSSK..','...KKKKKKKKKK...','................'],
-    pet_potassium:['..KK........KK..','.KOOOKKKKKKOOOK.','.KOOKSSSSSSKOOK.','.KOOKSWSSWSKOOK.','.KOOOKSKKSKOOOK.','..KKKSSSSSSKKK..','....KSSKKSSK....','....KSSSSSSK....','.....KKKKKK.....','...C........C...','................','................'],
+    pet_potassium:['....P....Y......','.......KK...P...','......KCCK......','....KKCCCCKK....','...KCCWWWWCCK...','..KCCWCCCCWCCK..','.KCCCWKCCKWCCCK.','.KCCCKCCCCKCCCK.','.KCCCCKKKKCCCCK.','..KbbCCCCCCbbK..','...KbbbbbbbbK...','....KKKKKKKK....','................','................'],
     pet_saltcrystal:['......KKKK......','....KKWWWWKK....','...KWWccccWWK...','..KWccWWWWccWK..','..KWcWKWWKWcWK..','..KWccWWWWccWK..','..KWWccKKccWWK..','...KWWccccWWK...','....KKWWWWKK....','......KKKK......','................','................'],
+    pet_albinoaxolotl:['.....K.KK.K.....','....KYKYYKYK....','..KKKYYYYYYKKK..','.KmmKWWWWWWKmmK.','KmmKWWWWWWWWKmmK','KmmKWWpWWpWWKmmK','.KKWWWKWWKWWWKK.','..KWWWWppWWWWK..','...KKKKKKKKKK...','....KWWWWWWK....','...KWKWWWWKWK...','...KK.KKKK.KK...','......KWWK......','.......KK.......'],
+    pet_teslacoil:['..C...KKKK...C..','.....KWWWWK.....','..K.KWCCCCWK.K..','...KWWCKKCWWK...','..C.KWWCCWWK.C..','.....KCCCCK.....','....KKKKKKKK....','.....KYYYYK.....','.....KPPPPK.....','.....KYYYYK.....','....KPPPPPPK....','...KKKKKKKKKK...','...KSSSSSSSSK...','....KKKKKKKK....'],
     sc_event:['....KKKKKKKK....','..KKYYYYYYYYKK..','.KYYWWWWWWWWYYK.','.KYWWKKKKKKWWYK.','.KYWWKYYYYKWWYK.','.KYWWWWWWYKWWYK.','.KYWWWWWYYKWWYK.','.KYWWWWKWWKWWYK.','.KYWWWWWWWWWWYK.','.KYYWWWKWWWWYYK.','..KKYYYYYYYYKK..','....KKKKKKKK....'],
     sc_hedge:['................','...KKKKKKKKKK...','..KggggGGGGggK..','.KgGLLGGGGGGggK.','.KGGGGGGGGGGggK.','.KggGGGGGGGGggK.','..KKKKKKKKKKKK..','....KBBBBBBK....','....KKKKKKKK....','................','................','................'],
     sc_civic:['.....KKKKKK.....','...KKbbbbbbKK...','..KbbCCCCCCbbK..','.KKKKKKKKKKKKKK.','.KZZZZZZZZZZZZK.','.KZCCZWWWWZCCZK.','.KZCCZWWWWZCCZK.','.KZZZZKBBKZZZZK.','.KZZZZKBBKZZZZK.','.KKKKKKKKKKKKKK.','................','................'],
@@ -1203,7 +1811,7 @@ window.BV_STUDIO = (() => {
 
   const BOSS_MAP = { mito:'boss_mito', stoma:'boss_stoma', fluffington:'boss_fluffington', timer90:'boss_timer90', mayor:'late_mayor', compass:'boss_compass', pentahydrate:'pentahydrate', perpetual:'perpetual_golem', halides:'boss_halides', reverb:'boss_reverb' };
   const DEN_MAP = {
-    bee:'den_bee', celery:'den_celery', plasmid:'den_plasmid', fern:'den_fern', lithium:'den_lithium', penny:'den_penny', badger:'den_badger', protractor:'den_protractor', margin:'den_margin',
+    bee:'den_bee', celery:'den_celery', plasmid:'den_plasmid', fern:'den_fern', lithium:'den_lithium', penny:'den_penny', badger:'den_badger', cardigan:'den_cardigan', protractor:'den_protractor', margin:'den_margin',
     lilypad:'lilypad_thing', denatured:'denatured_protein', amoeba:'new_amoeba', raisin:'mob_raisin', catalyst:'new_catalyst', chameleon:'new_chameleon', bunsen:'mob_bunsen', sloth:'mob_sloth', shadow:'stray_shadow', aether:'aether_ghost', echobat:'new_echobat', friction:'new_friction'
   };
   const DUN_MAP = { seedvault:'dun_seedvault', terracotta:'dun_terracotta', overdue:'dun_overdue', resit:'dun_resit', obsidian:'dun_obsidian', faultline:'dun_faultline', pneumatic:'dun_pneumatic' };
@@ -1233,8 +1841,8 @@ window.BV_STUDIO = (() => {
       const a = resolve('world', gm[p.cityGate] || 'gate_turnstile'); if (a[0]) return { src: a[0].src, sz: 34 };
     }
     if (p.vance) { const a = resolve('npc', 'lord_rote'); if (a[0]) return { src: a[0].src, sz: 40 }; }
-    if (p.gogglesQuest) { const a = resolve('boss', 'new_gogglesmob'); if (a[0]) return { src: a[0].src, sz: 38 }; }
-    if (p.cakeLabCity && typeof ADV !== 'undefined' && ADV.icon) return { src: ADV.icon('prof'), sz: 36 };
+    if (p.gogglesQuest) { const a = resolve('boss', 'new_gogglesmob'); if (a[0]) return { src: a[0].src, sz: 34 }; }
+    if (p.cakeLabCity) return { src: '/img/mascot/professor-worried-pixel.png?v=20261215', sz: 38 };
     if (p.cove) return { src: mini('sc_chest'), sz: 28 };
     return null;
   }
@@ -1249,6 +1857,292 @@ window.BV_STUDIO = (() => {
     const a = resolve('npc', k);
     return a[0] ? a[0].src : '';
   }
+  function steedSprite(id) {
+    if (!id) return '';
+    const a = resolve('world', 'steed_' + id);
+    return a[0] ? a[0].src : '';
+  }
+  function familiarSprite(id) {
+    if (!id) return '';
+    return mini('pet_' + id) || '';
+  }
+  function charmSprite(id) {
+    if (!id) return '';
+    return mini('pc_' + id) || '';
+  }
 
-  return { NPCS, BOSSES, WORLD, MINI, BARON_CHEM_MODES, baronState, baronSprite, resolve, mini, poiSprite, gateSprite, roamerSprite };
+  /* ==================== PIXEL-COMPOSITED STEED RIDING ENGINE (56×56 TRUE DEPTH LAYERS) ====================
+     Solves the "cardboard cutout glued behind a vehicle" look with true 3-layer compositing:
+     [1. Steed Back Layer] -> [2. Cropped/Seated OR True Side-Profile Rider] -> [3. Steed Front Occlusion Layer]! */
+  function paintOnto(ctx, layers, w = 56, h = 56, ox = 0, oy = 0) {
+    for (const L of layers) {
+      if (!L) continue;
+      const has = (x, y) => L.fill.has(x + ',' + y);
+      const put = (x, y, c) => {
+        const px = x + ox, py = y + oy;
+        if (px < 0 || py < 0 || px >= w || py >= h) return;
+        ctx.fillStyle = c; ctx.fillRect(px, py, 1, 1);
+      };
+      const out = new Set();
+      for (const k of L.fill.keys()) {
+        const [x, y] = k.split(',').map(Number);
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => { if (!has(x + a, y + b)) out.add((x + a) + ',' + (y + b)); });
+      }
+      out.forEach(k => { const [x, y] = k.split(',').map(Number); put(x, y, INKC); });
+      for (const [k, c] of L.fill) {
+        const [x, y] = k.split(',').map(Number);
+        const shaded = !has(x, y + 1) ? tone(c, -0.22) : !has(x, y - 1) ? tone(c, 0.26) : !has(x + 1, y) ? tone(c, -0.1) : c;
+        put(x, y, shaded);
+      }
+      for (const [k, c] of L.det) { const [x, y] = k.split(',').map(Number); put(x, y, c); }
+      for (const [k, c] of L.glow) { const [x, y] = k.split(',').map(Number); put(x, y, c); }
+    }
+  }
+
+  /* True GBA Pokémon-bike / Stardew-style side-profile rider wearing your real Wardrobe colours! */
+  function sideRiderLayers(pal, pose, rx, ry) {
+    const P = pal || { skin: '#f1c27d', hc: '#6b3f1d', top: '#3b82f6', bottom: '#334155', shoes: '#78350f', hat: null, glasses: false, shades: false };
+    const coatDark = tone(P.top, -0.18);
+    const legL = layer(a => {
+      if (pose === 'pedal') {
+        // Bent back leg + extended front leg reaching brass pedal crank
+        a.r(rx + 1, ry + 18, 4, 6, tone(P.bottom, -0.15)).r(rx, ry + 23, 5, 3, tone(P.shoes, -0.15));
+        a.line(rx + 5, ry + 18, rx + 11, ry + 24, P.bottom, 3).r(rx + 10, ry + 24, 5, 3, P.shoes);
+      } else if (pose === 'straddle') {
+        // Neat side leg straddling saddle/chassis with chunky boot
+        a.r(rx + 3, ry + 17, 5, 6, P.bottom).r(rx + 4, ry + 22, 6, 3, P.shoes);
+      } else if (pose === 'surf') {
+        // Cool hoverboard Marty-McFly surf stance (knees bent wide apart!)
+        a.line(rx + 2, ry + 17, rx - 2, ry + 23, P.bottom, 3).r(rx - 4, ry + 23, 6, 3, P.shoes);
+        a.line(rx + 7, ry + 17, rx + 11, ry + 23, P.bottom, 3).r(rx + 9, ry + 23, 6, 3, P.shoes);
+      }
+      // 'tucked' draws ZERO legs (cleanly hidden inside trolley / wheelie bin!)
+    });
+    const torsoL = layer(a => {
+      if (pose === 'pedal' || pose === 'straddle') {
+        // Slightly forward-leaning torso + fluttering coat tail
+        a.r(rx + 1, ry + 10, 8, 9, P.top).r(rx - 1, ry + 13, 3, 5, coatDark);
+      } else if (pose === 'surf') {
+        // Athletic balanced hover-surf torso + back arm outstretched
+        a.r(rx + 1, ry + 10, 9, 9, P.top);
+        a.line(rx + 1, ry + 12, rx - 5, ry + 10, P.top, 2).r(rx - 6, ry + 9, 2, 2, P.skin);
+      } else {
+        // Tucked upright-leaning torso inside vehicle
+        a.r(rx + 1, ry + 10, 8, 8, P.top);
+      }
+    });
+    const headL = layer(a => {
+      // Chunky expressive GBA side-profile head facing right!
+      a.r(rx + 1, ry, 10, 10, P.skin).cut([rx + 1, ry], [rx + 10, ry], [rx + 1, ry + 9], [rx + 10, ry + 9]);
+      a.r(rx + 10, ry + 5, 2, 2, P.skin); // cute little nose tip
+      // Hair cap + windblown back tuft
+      a.r(rx, ry - 1, 10, 4, P.hc).r(rx - 1, ry + 2, 4, 6, P.hc).r(rx - 2, ry + 3, 2, 3, P.hc);
+      // Expressive side eye + rosy cheek + grin
+      a.dr(rx + 7, ry + 4, 2, 2, '#111111').d('#ffffff', [rx + 8, ry + 4]).d('#f472b6', [rx + 6, ry + 7]).d('#7c2d12', [rx + 9, ry + 8]);
+      if (P.shades) a.dr(rx + 6, ry + 4, 5, 2, '#111111').d('#38bdf8', [rx + 7, ry + 4]);
+      else if (P.glasses) a.dr(rx + 6, ry + 3, 4, 3, '#bae6fd').d('#111111', [rx + 7, ry + 4], [rx + 8, ry + 4]);
+      if (P.hat) a.r(rx - 1, ry - 3, 12, 4, P.hat).r(rx + 1, ry - 5, 8, 3, P.hat);
+    });
+    const armL = layer(a => {
+      if (pose === 'pedal') {
+        a.line(rx + 5, ry + 12, rx + 13, ry + 13, P.top, 2).r(rx + 13, ry + 12, 3, 2, P.skin);
+      } else if (pose === 'straddle') {
+        a.line(rx + 5, ry + 12, rx + 12, ry + 14, P.top, 2).r(rx + 12, ry + 13, 3, 2, P.skin);
+      } else if (pose === 'surf') {
+        a.line(rx + 8, ry + 12, rx + 14, ry + 10, P.top, 2).r(rx + 14, ry + 9, 2, 2, P.skin);
+      } else {
+        a.line(rx + 5, ry + 12, rx + 11, ry + 15, P.top, 2).r(rx + 11, ry + 14, 3, 2, P.skin);
+      }
+    });
+    return [legL, torsoL, headL, armL];
+  }
+
+  /* 9 Redesigned Two-Layer Steed Rigs (Back Layer + Rider Alignment + Front Occlusion Layer) on 56×56! */
+  const STEED_RIGS = {
+    trolley: {
+      best: 'cropped', cropY: 39, fx: 7, fy: -4, sidePose: 'tucked', sx: 21, sy: 14,
+      back: () => [layer(a => {
+        a.r(42, 10, 2, 20, '#78350f').tri(48, 11, 8, 5, '#dc2626'); // red racing pennant flag!
+        a.r(6, 25, 8, 4, '#dc2626'); // red push-handle
+        a.r(13, 27, 30, 15, '#cbd5e1'); // back interior wall of basket
+        a.r(15, 43, 27, 3, '#64748b').e(18, 49, 4, 4, '#1e293b').e(38, 49, 4, 4, '#1e293b');
+        a.d('#94a3b8', [18, 49], [38, 49]).spark(47, 46, '#facc15');
+      })],
+      front: () => [layer(a => {
+        // Front chrome wire-mesh basket bars drawn cleanly IN FRONT of the rider's waist!
+        a.r(13, 30, 31, 2, '#f8fafc').r(13, 35, 31, 2, '#e2e8f0').r(14, 40, 29, 2, '#94a3b8');
+        [15, 21, 27, 33, 39].forEach(x => a.r(x, 30, 2, 12, '#e2e8f0'));
+        a.r(41, 29, 4, 6, '#dc2626'); // red corner bumper
+      })]
+    },
+    bin: {
+      best: 'cropped', cropY: 37, fx: 7, fy: -5, sidePose: 'tucked', sx: 21, sy: 12,
+      back: () => [layer(a => {
+        // Flipped-open green wheelie bin lid behind head + rear wheel
+        a.r(9, 17, 6, 15, '#15803d').r(14, 28, 28, 4, '#14532d');
+        a.e(16, 48, 4.5, 4.5, '#1e293b').d('#94a3b8', [16, 48]);
+        a.spark(43, 18, '#a3e635');
+      })],
+      front: () => [layer(a => {
+        // Front green wheelie-bin lip + ribbed body + recycling emblem IN FRONT of rider!
+        a.r(13, 29, 30, 4, '#15803d').r(15, 33, 26, 16, '#16a34a');
+        a.dr(19, 34, 2, 13, '#15803d').dr(35, 34, 2, 13, '#15803d');
+        a.dr(26, 38, 4, 1, '#ffffff').dr(25, 40, 6, 1, '#ffffff').dr(27, 42, 2, 2, '#ffffff'); // recycling mark
+        a.e(38, 49, 4.5, 4.5, '#1e293b').d('#94a3b8', [38, 49]);
+      })]
+    },
+    chair: {
+      best: 'cropped', cropY: 43, fx: 7, fy: -4, sidePose: 'straddle', sx: 21, sy: 12,
+      back: () => [layer(a => {
+        // Royal-blue ergonomic swivel chair backrest + heroic crimson ribbon + 5-star casters
+        a.r(16, 14, 24, 20, '#2563eb').r(18, 16, 20, 16, '#3b82f6');
+        a.tri(11, 20, 14, 4, '#dc2626'); // fluttering red capelet!
+        a.r(26, 40, 4, 8, '#64748b').r(14, 47, 28, 3, '#475569');
+        a.e(15, 51, 2.5, 2.5, '#111111').e(28, 51, 2.5, 2.5, '#111111').e(41, 51, 2.5, 2.5, '#111111');
+      })],
+      front: () => [layer(a => {
+        // Padded armrests curving in front of elbows + thick seat cushion edge + spin whoosh!
+        a.r(14, 36, 28, 5, '#1d4ed8');
+        a.r(12, 29, 4, 9, '#1e3a8a').r(40, 29, 4, 9, '#1e3a8a');
+        a.spark(8, 46, '#38bdf8').spark(48, 46, '#38bdf8');
+      })]
+    },
+    hopper: {
+      best: 'cropped', cropY: 38, fx: 7, fy: -6, sidePose: 'tucked', sx: 21, sy: 12,
+      back: () => [layer(a => {
+        // Archimedes's Duck — Giant inflatable bright-yellow science rubber duck wearing lab goggles!
+        a.e(28, 49, 19, 4, '#38bdf8').e(28, 48, 14, 2, '#e0f2fe');
+        a.e(26, 40, 16, 9, '#facc15').r(10, 30, 6, 8, '#eab308');
+        a.e(40, 22, 7.5, 7, '#facc15').e(38, 19, 3, 2, '#fef08a');
+        a.r(46, 22, 6, 4, '#f97316').dr(47, 23, 4, 1, '#ea580c');
+        a.r(38, 19, 6, 3, '#38bdf8').dr(39, 20, 4, 1, '#e0f2fe').d(INKC, [42, 20]);
+      })],
+      front: () => [layer(a => {
+        // Plump inflatable yellow duck wing + buoyant rim cleanly tucking the rider inside!
+        a.r(14, 32, 24, 4, '#eab308').e(25, 40, 13, 6, '#fde047');
+        a.dr(20, 38, 9, 2, '#facc15').dr(22, 41, 6, 2, '#eab308');
+        a.spark(9, 48, '#bae6fd').spark(47, 48, '#bae6fd');
+      })]
+    },
+    pogo: {
+      best: 'cropped', cropY: 54, fx: 7, fy: -12, sidePose: 'straddle', sx: 21, sy: 9,
+      back: () => [layer(a => {
+        // Full-height Hooke's Law pogo shaft, wide footpegs right under BOTH boots (y=39), golden spring coils & rubber tip!
+        a.r(26, 26, 4, 24, '#94a3b8').dr(27, 27, 1, 22, '#e2e8f0');
+        a.r(18, 39, 20, 3, '#cbd5e1').dr(18, 39, 20, 1, '#f8fafc'); // wide footrest pegs right under boots!
+        // Chunky visible coiled Hooke's Law compression spring!
+        a.r(22, 42, 12, 2, '#f59e0b').r(23, 44, 10, 1, '#b45309').r(22, 45, 12, 2, '#facc15').r(23, 47, 10, 1, '#b45309').r(22, 48, 12, 2, '#f59e0b');
+        a.r(25, 50, 6, 4, '#1e293b'); // rubber bounce tip
+        a.spark(17, 51, '#facc15').spark(39, 51, '#facc15');
+      })],
+      front: () => [layer(a => {
+        // Sentient red T-handlebar cleanly at hand height (y=26..28) with googly eyes + central shaft between the rider's legs!
+        a.r(17, 26, 22, 3, '#dc2626').r(25, 25, 6, 5, '#ef4444');
+        a.dr(26, 26, 2, 2, '#ffffff').dr(29, 26, 2, 2, '#ffffff').d(INKC, [27, 27], [30, 27]);
+        a.r(27, 30, 2, 9, '#cbd5e1'); // central pole visible neatly between the rider's legs!
+      })]
+    },
+    woodlouse: {
+      best: 'side', cropY: 41, fx: 7, fy: -8, sidePose: 'straddle', sx: 20, sy: 10,
+      back: () => [layer(a => {
+        // Chunky armoured Giant Woodlouse facing right with glossy carapace segments & 6 legs!
+        a.e(28, 40, 18, 10, '#64748b').e(28, 37, 15, 6, '#94a3b8');
+        a.line(18, 32, 18, 48, '#334155', 2).line(26, 30, 26, 49, '#334155', 2).line(34, 31, 34, 48, '#334155', 2);
+        a.r(21, 29, 12, 4, '#92400e'); // leather saddle
+        a.line(44, 36, 49, 32, '#475569', 1).line(44, 39, 50, 38, '#475569', 1); // antennae
+        a.dr(40, 38, 3, 3, '#ffffff').d(INKC, [42, 39]); // cheerful big eye
+        [14, 20, 26, 32, 38, 42].forEach(x => a.r(x, 48, 3, 4, '#475569'));
+      })],
+      front: () => [layer(a => {
+        // Leather saddle horn + stirrup strap in front of leg
+        a.r(30, 27, 4, 4, '#78350f').r(24, 33, 3, 5, '#78350f');
+      })]
+    },
+    mower: {
+      best: 'side', cropY: 41, fx: 5, fy: -7, sidePose: 'straddle', sx: 14, sy: 10,
+      back: () => [layer(a => {
+        // Turbo red lawnmower chassis + golden V-twin engine + oversized rear wheel + exhaust flame!
+        a.r(15, 34, 29, 11, '#dc2626').r(29, 27, 11, 8, '#facc15').r(31, 25, 7, 3, '#cbd5e1');
+        a.r(16, 31, 10, 4, '#78350f'); // driver seat
+        a.line(26, 34, 31, 21, '#94a3b8', 2); // steering column
+        a.e(20, 46, 6, 6, '#1e293b').e(20, 46, 2.5, 2.5, '#cbd5e1');
+        a.e(40, 47, 4.5, 4.5, '#1e293b').e(40, 47, 1.5, 1.5, '#cbd5e1');
+        a.spark(10, 38, '#f97316').spark(47, 46, '#22c55e');
+      })],
+      front: () => [layer(a => {
+        // Chrome handlebar grip + front fender guard
+        a.r(28, 19, 6, 3, '#1e293b').r(42, 37, 4, 6, '#b91c1c');
+      })]
+    },
+    pennyfarthing: {
+      best: 'side', cropY: 40, fx: 4, fy: -11, sidePose: 'pedal', sx: 18, sy: 4,
+      back: () => [
+        layer(a => { // giant antique-brass spoked front wheel + tiny rear wheel!
+          a.e(36, 37, 14, 14, '#b45309').e(36, 37, 11.5, 11.5, '#f59e0b');
+          for (let x = 25; x <= 47; x++) for (let y = 26; y <= 48; y++) {
+            if (((x - 36) ** 2 + (y - 37) ** 2) <= 95 && Math.abs(x - 36) > 1 && Math.abs(y - 37) > 1 && Math.abs((x - 36) - (y - 37)) > 1 && Math.abs((x - 36) + (y - 37)) > 1) a.cut([x, y]);
+          }
+          a.e(36, 37, 3, 3, '#facc15');
+          a.e(12, 45, 5.5, 5.5, '#78350f').e(12, 45, 2.5, 2.5, '#facc15');
+        }),
+        layer(a => { // curved brass frame, high leather saddle & glowing brass headlamp
+          a.line(12, 44, 23, 25, '#d97706', 3).line(23, 25, 36, 19, '#b45309', 3).line(36, 19, 36, 36, '#f59e0b', 2);
+          a.r(18, 22, 9, 4, '#7c2d12'); // leather saddle
+          a.r(39, 17, 4, 4, '#fef08a').spark(46, 18, '#facc15');
+        })
+      ],
+      front: () => [layer(a => {
+        // Curved handlebar grip in rider's hand + brass pedal crank
+        a.r(31, 16, 8, 3, '#e2e8f0').r(31, 30, 5, 3, '#facc15');
+      })]
+    },
+    maglev: {
+      best: 'side', cropY: 48, fx: 7, fy: -12, sidePose: 'surf', sx: 22, sy: 10,
+      back: () => [
+        layer(a => { // glowing cyan magnetic levitation rings hovering below!
+          a.e(28, 50, 18, 3, '#38bdf8').e(28, 50, 11, 1.5, '#e0f2fe');
+          a.spark(8, 48, '#67e8f9').spark(48, 48, '#67e8f9').spark(28, 53, '#38bdf8');
+        }),
+        layer(a => { // sleek N/S red & cobalt magnetic hover-sledge deck
+          a.r(9, 36, 38, 10, '#1e293b').r(11, 38, 16, 6, '#dc2626').r(29, 38, 16, 6, '#2563eb');
+          a.r(7, 38, 4, 6, '#e2e8f0').r(45, 38, 4, 6, '#e2e8f0');
+          a.r(14, 33, 28, 4, '#f59e0b').r(16, 32, 24, 2, '#fde047'); // golden hover deck
+          a.r(12, 46, 8, 2, '#38bdf8').r(36, 46, 8, 2, '#38bdf8');
+        })
+      ],
+      front: () => [layer(a => {
+        // Glowing golden front hover-bumper + levitation sparks cleanly in front of boots!
+        a.r(13, 35, 30, 2, '#fde047').spark(6, 35, '#facc15').spark(50, 35, '#67e8f9');
+      })]
+    }
+  };
+
+  const mountCache = {};
+  function mountedSprite(steedId, eq, look, style = 'hybrid') {
+    const rig = STEED_RIGS[steedId];
+    if (!rig) return '';
+    const mode = style === 'hybrid' ? rig.best : style;
+    const ck = `${steedId}|${mode}|${JSON.stringify(eq || {})}|${JSON.stringify(look || {})}`;
+    if (mountCache[ck]) return mountCache[ck];
+    const H = 64, OY = 8; // 8px extra top headroom so tall pointy hats (Wizard Hat, Magma Crown) never clip!
+    const cv = document.createElement('canvas');
+    cv.width = 56; cv.height = H;
+    const ctx = cv.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    // 1. Steed Back Layer
+    const pal = (typeof PIXEL !== 'undefined' && PIXEL.riderPalette) ? PIXEL.riderPalette(eq, look) : null;
+    paintOnto(ctx, rig.back(pal), 56, H, 0, OY);
+    // 2. Rider Layer (either Front-Cropped/Tucked OR True GBA Side-Profile matching Wardrobe!)
+    if (mode === 'side') {
+      paintOnto(ctx, sideRiderLayers(pal, rig.sidePose, rig.sx, rig.sy), 56, H, 0, OY);
+    } else if (typeof PIXEL !== 'undefined' && PIXEL.figureCanvas) {
+      const figC = PIXEL.figureCanvas(eq, look, { noHands: true, cropY: rig.cropY });
+      ctx.drawImage(figC, rig.fx, rig.fy + OY);
+    }
+    // 3. Steed Front Occlusion Layer (mesh / rim / armrests / handlebars / straddling legs IN FRONT of rider!)
+    paintOnto(ctx, rig.front(pal), 56, H, 0, OY);
+    return (mountCache[ck] = cv.toDataURL());
+  }
+
+  return { NPCS, BOSSES, WORLD, MINI, BARON_CHEM_MODES, baronState, baronSprite, resolve, mini, poiSprite, gateSprite, roamerSprite, steedSprite, familiarSprite, charmSprite, mountedSprite };
 })();

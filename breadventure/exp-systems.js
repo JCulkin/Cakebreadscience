@@ -42,20 +42,24 @@ const BL_SYS = (() => {
     { id: 'trolley', ic: '🛒', name: 'Feral Shopping Trolley', cost: 40, perk: '+3 moves/day (drifts slightly left downhill)' },
     { id: 'chair', ic: '🪑', name: 'Swivel Chair of Destiny', cost: 55, perk: '0-move spin across bridges & Ancient Gate causeways' },
     { id: 'bin', ic: '🗑️', name: 'Wheelie Bin with Ambitions', cost: 65, perk: 'Ignores marsh & bog slow' },
-    { id: 'hopper', ic: '🟠', name: 'Gerald the Space Hopper', cost: 80, perk: 'Hops 1 water tile (unlocks offshore Sea-Stack Treasure Coves!)' },
-    { id: 'woodlouse', ic: '🪲', name: 'Retired Giant Woodlouse', cost: 75, perk: 'Armoured curl inside Dungeons v2' },
-    { id: 'pogo', ic: '🦘', name: 'Sentient Pogo Stick', cost: 95, perk: 'Hooke\'s Law cliff leap (unlocks Gate 6 Granite Ridge & Cliff Alcoves!)' },
-    { id: 'mower', ic: '🚜', name: 'Overclocked Lawnmower', cost: 90, perk: 'Clears fungal brambles (unlocks Gate 3 Old Mini Greenhouse!)' }
+    { id: 'hopper', ic: '🦆', name: 'Archimedes\'s Duck', cost: 80, perk: 'Paddles across 1-hex water gaps (unlocks offshore Sea-Stack Treasure Coves!)' },
+    { id: 'woodlouse', ic: '🪲', name: 'Retired Giant Woodlouse', cost: 75, perk: 'Armoured curl inside Mainland dungeons (absorbs 1 mistake!)' },
+    { id: 'pogo', ic: '🦘', name: 'Sentient Pogo Stick', cost: 95, perk: 'Hooke\'s Law cliff leap (crosses Granite Ridge & Cliff Alcoves!)' },
+    { id: 'mower', ic: '🚜', name: 'Overclocked Lawnmower', cost: 90, perk: 'Clears fungal brambles into The Old Mini Greenhouse!' },
+    { id: 'pennyfarthing', ic: '🚲', name: 'Clockwork Penny-Farthing of Momentum', cost: 320, luxury: true, perk: 'Collector\'s Steed: +4 moves/day & 0-move coasting across bridges!' },
+    { id: 'maglev', ic: '🛸', name: 'Hovering Magnetic Maglev Sledge', cost: 550, luxury: true, perk: 'Ultimate Steed: +4 moves/day, glides over bogs, 1-hex water gaps & steep cliffs!' }
   ];
 
   const FAMILIARS = [
     { id: 'tardigrade', sci: 'bio', ic: '🐻', cost: 0, name: 'Moss Piglet (Tardigrade)', perk: 'Survives lethal hazards once per week.' },
     { id: 'axolotl', sci: 'bio', ic: '🦎', cost: 50, name: 'Regenerating Axolotl', perk: 'Regenerates +2 HP after every fight.' },
     { id: 'petri', sci: 'bio', ic: '🧫', cost: 45, name: 'Slightly Sentient Petri Dish', perk: 'Comments sarcastically & boosts forage drops.' },
-    { id: 'potassium', sci: 'chem', ic: '⚡', cost: 55, name: 'Nervous Lump of Potassium', perk: '+15% damage on wet hexes (wears tiny inflatable armbands).' },
+    { id: 'potassium', sci: 'chem', ic: '💧', cost: 55, name: 'Sodium Fizz-Slime', perk: '+15% damage on wet hexes & −1 HP vs wet bosses (fizzes with lilac-gold alkali sparks!).' },
     { id: 'saltcrystal', sci: 'chem', ic: '🧊', cost: 50, name: 'The Petty Salt Crystal', perk: 'Refuses to bend; +10% armour vs elemental hits.' },
     { id: 'cat', sci: 'phys', ic: '🐱', cost: 60, name: 'Schrödinger\'s Cat', perk: '50% chance to dodge an attack until observed.' },
-    { id: 'kg', sci: 'phys', ic: '⚖️', cost: 55, name: 'Floating Standard Kilogram', perk: 'Weighs exactly 1.000 kg; +10% crit on Physics.' }
+    { id: 'kg', sci: 'phys', ic: '⚖️', cost: 55, name: 'Floating Standard Kilogram', perk: 'Weighs exactly 1.000 kg; +10% crit on Physics.' },
+    { id: 'albinoaxolotl', sci: 'bio', ic: '👑', cost: 280, luxury: true, name: 'Albino Axolotl Sovereign', perk: 'Royal Familiar: +4 HP regen after every fight & +10% coin bonus!' },
+    { id: 'teslacoil', sci: 'phys', ic: '⚡', cost: 420, luxury: true, name: 'Pocket Van de Graaff Familiar', perk: 'Ultimate Familiar: +18% crit on Physics/Chem & zaps stray mimics!' }
   ];
 
   const CHARMS = [
@@ -119,6 +123,7 @@ const BL_SYS = (() => {
       keyItems: [],
       cityVisited: [],
       cornersVisited: [],
+      museumDonated: [],
       updatedAt: 0,
       localCoins: 100
     };
@@ -178,7 +183,7 @@ const BL_SYS = (() => {
       const today = todayStr();
       const signedInWaiting = typeof QE !== 'undefined' && QE.user && (typeof BL === 'undefined' || !BL.uid || typeof ADV === 'undefined' || !ADV.S);
       if (s.moveDay && s.moveDay !== today && !signedInWaiting && canActNow()) {
-        const bonus = s.activeSteed === 'trolley' ? 3 : 0;
+        const bonus = (s.activeSteed === 'pennyfarthing' || s.activeSteed === 'maglev') ? 4 : s.activeSteed === 'trolley' ? 3 : 0;
         const grease = s.shopBuffs.grease ? 1 : 0;
         if (s.shopBuffs.grease) delete s.shopBuffs.grease;
         s.moves = Math.min(10, (s.moves || 0) + 2 + bonus + grease);
@@ -247,14 +252,20 @@ const BL_SYS = (() => {
         merged.keyItems = [...new Set([...(local.keyItems || []), ...(remote.keyItems || [])])];
         merged.cityVisited = [...new Set([...(local.cityVisited || []), ...(remote.cityVisited || [])])];
         merged.cornersVisited = [...new Set([...(local.cornersVisited || []), ...(remote.cornersVisited || [])])];
+        merged.museumDonated = [...new Set([...(local.museumDonated || []), ...(remote.museumDonated || [])])];
+        merged.dungeonsCleared = [...new Set([...(local.dungeonsCleared || []), ...(remote.dungeonsCleared || [])])];
         if (merged.activeSteed && !merged.steeds.includes(merged.activeSteed)) merged.activeSteed = merged.steeds[0] || null;
         if (merged.activeFamiliar && !merged.familiars.includes(merged.activeFamiliar)) merged.activeFamiliar = merged.familiars[0] || 'tardigrade';
         for (const k of ['bio', 'chem', 'phys', 'rote']) {
           merged.guilds[k] = Math.max((local.guilds && local.guilds[k]) || 0, (remote.guilds && remote.guilds[k]) || 0);
           merged.rep[k] = Math.max((local.rep && local.rep[k]) || 0, (remote.rep && remote.rep[k]) || 0);
         }
-        for (const ck of ['mailbag', 'weights', 'notes14']) {
+        for (const ck of ['mailbag', 'weights', 'notes14', 'swap5', 'snell7', 'clockthief', 'fjordbrine', 'dryicerun', 'espressopost']) {
           merged.chains[ck] = Math.max((local.chains && local.chains[ck]) || 0, (remote.chains && remote.chains[ck]) || 0);
+        }
+        merged.specialOrders = merged.specialOrders || {};
+        for (const sk of new Set([...Object.keys(local.specialOrders || {}), ...Object.keys(remote.specialOrders || {})])) {
+          merged.specialOrders[sk] = Math.max((local.specialOrders && local.specialOrders[sk]) || 0, (remote.specialOrders && remote.specialOrders[sk]) || 0);
         }
         merged.firstLabStage = Math.max(local.firstLabStage || 0, remote.firstLabStage || 0);
         merged.claimedToday = Object.assign({}, local.claimedToday || {}, remote.claimedToday || {});
@@ -266,7 +277,7 @@ const BL_SYS = (() => {
         if (typeof BL_EXP !== 'undefined' && BL_EXP.biomeAt && merged.at) {
           const [ac, ar] = String(merged.at).split(',').map(Number);
           const bm = (isNaN(ac) || isNaN(ar)) ? 'sea' : BL_EXP.biomeAt(ac, ar);
-          if (['sea', 'lake', 'river', 'mtn', 'wall'].includes(bm) || (bm === 'cliff' && !(merged.steeds || []).includes('pogo'))) {
+          if (['sea', 'lake', 'river', 'mtn', 'wall'].includes(bm) || (bm === 'cliff' && !(merged.steeds || []).includes('pogo') && !(merged.steeds || []).includes('maglev'))) {
             merged.at = '20,28';
             if (!merged.visited.includes('20,28')) merged.visited.push('20,28');
           }
@@ -316,13 +327,14 @@ const BL_SYS = (() => {
     const lunchDone = FOOD_SAMPLES.every(x => s.lunchbox && s.lunchbox.tested && s.lunchbox.tested[x.id]);
     const lunchPct = lunchDone ? (s.activeClass === 'compost' ? 0.25 : 0.15) : 0;
     const petriBonus = (s.activeFamiliar === 'petri' && onceKey && /^(den|odd):/.test(onceKey)) ? 0.15 : 0;
+    const albinoCoinBonus = s.activeFamiliar === 'albinoaxolotl' ? 0.10 : 0;
     const kgBonus = (s.activeFamiliar === 'kg' && sci === 'phys') ? 0.20 : 0;
     const clsCoinBonus = (s.activeClass === 'juggler' && onceKey && /^boss:/.test(onceKey) ? 0.20 : 0)
       + (s.activeClass === 'protractor' && sci === 'phys' ? 0.25 : 0)
       + (s.activeClass === 'ponddip' && onceKey && /^cove:/.test(onceKey) ? 0.25 : 0);
     const clsRepBonus = (s.activeClass === 'pendulum' ? 0.20 : 0)
       + (s.activeClass === 'ponddip' && onceKey && /^(cove|den):/.test(onceKey) ? 0.20 : 0);
-    const mult = 1 + lunchPct + ((s.charms || []).includes('pencil') ? 0.10 : 0) + petriBonus + clsCoinBonus;
+    const mult = 1 + lunchPct + ((s.charms || []).includes('pencil') ? 0.10 : 0) + petriBonus + albinoCoinBonus + clsCoinBonus;
     const finalCoins = coins > 0 ? Math.round(coins * mult) : 0;
     const finalRep = rep > 0 ? Math.round(rep * (1 + lunchPct + kgBonus + clsRepBonus)) : 0;
     // Gold Star Sticker charm: +10 real revision XP on first 3 rewards/day!
@@ -331,8 +343,8 @@ const BL_SYS = (() => {
       const used = s.claimedToday[starKey] || 0;
       if (used < 3) { s.claimedToday[starKey] = used + 1; try { QE.earn({ xp: 10 }); } catch (e) {} }
     }
-    // Regenerating Axolotl (+2 HP) & Symbiont Ranger Class (+3 HP) after Den/Boss/Dungeon victories!
-    const healWin = (s.activeFamiliar === 'axolotl' && onceKey && /^(den|boss):/.test(onceKey) ? 2 : 0)
+    // Regenerating Axolotl (+2 HP), Albino Axolotl Sovereign (+4 HP) & Symbiont Ranger Class (+3 HP) after Den/Boss/Dungeon victories!
+    const healWin = (s.activeFamiliar === 'albinoaxolotl' && onceKey && /^(den|boss|dun):/.test(onceKey) ? 4 : s.activeFamiliar === 'axolotl' && onceKey && /^(den|boss):/.test(onceKey) ? 2 : 0)
       + (s.activeClass === 'symbiont' && onceKey && /^(den|boss|dun):/.test(onceKey) ? 3 : 0);
     if (healWin > 0 && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
       const cap = (ADV.stats && ADV.stats().hp) || 30;
@@ -395,7 +407,8 @@ const BL_SYS = (() => {
   /* Live Gate Evaluator — directly connects Guild Ranks & Steeds to the 8 Pacing Gates on the 60×38 Map! */
   function checkGate(gateId, st) {
     const s = st || load();
-    const maxRank = Math.max(s.guilds.bio, s.guilds.chem, s.guilds.phys, s.guilds.rote);
+    const g = s.guilds || {}, stArr = s.steeds || [], qDone = s.questsDone || [], bDef = s.bossesDefeated || [];
+    const maxRank = Math.max(g.bio || 0, g.chem || 0, g.phys || 0, g.rote || 0);
     if (gateId === 'G1W' || gateId === 'G1E') {
       const ch = (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.chapter === 'number') ? ADV.S.chapter : null;
       const isAdmin = typeof ADV !== 'undefined' && ADV.isAdmin && ADV.isAdmin();
@@ -405,22 +418,22 @@ const BL_SYS = (() => {
       if (ch === null && isDev) return { open: true, why: 'Staging preview mode (beat Chapter 2 bosses on Cakeland to open live).' };
       return { open: false, why: 'Beat all 3 Chapter 2 bosses on Cakeland Island (Superbug, Rust Wyrm & Half-Life Horror) to unlock Chapter 3!' };
     }
-    if (gateId === 'G3') return (s.guilds.bio >= 2 || s.steeds.includes('mower'))
-      ? { open: true, why: s.steeds.includes('mower') ? 'Cleared with Overclocked Lawnmower!' : 'Cleared with Compost Rank 2 Shears!' }
+    if (gateId === 'G3') return (g.bio >= 2 || stArr.includes('mower'))
+      ? { open: true, why: stArr.includes('mower') ? 'Cleared with Overclocked Lawnmower!' : 'Cleared with Compost Rank 2 Shears!' }
       : { open: false, why: 'Needs Compost Guild Rank 2 OR Overclocked Lawnmower steed.' };
-    if (gateId === 'G4') return (s.guilds.bio >= 2 || s.questsDone.includes('mito') || (s.bossesDefeated || []).includes('mito'))
+    if (gateId === 'G4') return (g.bio >= 2 || qDone.includes('mito') || bDef.includes('mito'))
       ? { open: true, why: 'Tidal sluice opened!' }
       : { open: false, why: 'Needs Compost Rank 2 OR beating The Misplaced Mitochondrion.' };
-    if (gateId === 'G5') return (s.guilds.chem >= 2 || s.questsDone.includes('neut') || (s.shopBuffs && s.shopBuffs.wax) || s.activeFamiliar === 'tardigrade')
+    if (gateId === 'G5') return (g.chem >= 2 || qDone.includes('neut') || (s.shopBuffs && s.shopBuffs.wax) || s.activeFamiliar === 'tardigrade')
       ? { open: true, why: s.activeFamiliar === 'tardigrade' ? 'Protected by Moss Piglet (Tardigrade) hazard resistance!' : (s.shopBuffs && s.shopBuffs.wax) ? 'Protected by Salt-Spray Poncho Wax!' : 'Protected by Periodic League Rank 2 Gear!' }
-      : { open: false, soft: true, why: 'Soft Gate: Needs Periodic Rank 2 Gear, Poncho Wax, or Tardigrade familiar (or brave hazard HP drain!).' };
-    if (gateId === 'G6') return (s.steeds.includes('pogo') || s.questsDone.includes('faultline'))
-      ? { open: true, why: 'Cleared with Sentient Pogo Stick (F = kx) or Fault-Line Passage!' }
-      : { open: false, why: 'Needs Sentient Pogo Stick OR clearing Fault-Line Passage dungeon.' };
-    if (gateId === 'G7') return (s.guilds.phys >= 2 || s.questsDone.includes('pneumatic'))
-      ? { open: true, why: s.questsDone.includes('pneumatic') ? 'Unlocked via First-Lab Pneumatic Tube!' : 'Switchbacks aligned with Newtonians Rank 2 Tool!' }
-      : { open: false, why: 'Needs Newtonians Guild Rank 2 OR clearing First-Lab Pneumatic Tube.' };
-    if (gateId === 'G8') return (maxRank >= 3 || s.questsDone.includes('obsidian'))
+      : { open: false, soft: true, why: 'Stinging Alkali Mist: Bring Periodic Rank 2 gear, Sal\'s Salt-Spray Poncho Wax, or your Tardigrade familiar (or brave the mist with healing brews!).' };
+    if (gateId === 'G6') return (stArr.includes('pogo') || stArr.includes('maglev') || qDone.includes('faultline'))
+      ? { open: true, why: 'Cleared with Sentient Pogo Stick / Maglev Sledge or Fault-Line Passage!' }
+      : { open: false, why: 'Needs Sentient Pogo Stick (or Maglev Sledge) OR clearing the Fault-Line Passage.' };
+    if (gateId === 'G7') return (g.phys >= 2 || qDone.includes('pneumatic') || qDone.includes('faultline'))
+      ? { open: true, why: qDone.includes('pneumatic') ? 'Unlocked via First-Lab Pneumatic Tube!' : qDone.includes('faultline') ? 'Switchbacks balanced with the Calibration Weights!' : 'Switchbacks aligned with Newtonians Rank 2 Tool!' }
+      : { open: false, why: 'Needs Newtonians Guild Rank 2, clearing the First-Lab Pneumatic Tube, or recovering the Three Calibration Weights.' };
+    if (gateId === 'G8') return (maxRank >= 3 || qDone.includes('obsidian'))
       ? { open: true, why: maxRank >= 3 ? 'Valid Guild Rank 3 Candidate Number accepted!' : 'Bypassed via Obsidian Smugglers\' Tunnel!' }
       : { open: false, why: 'Needs Rank 3 in any Guild (OR sneak via Obsidian Smugglers\' Tunnel).' };
     return { open: true, why: '' };
@@ -431,7 +444,7 @@ const BL_SYS = (() => {
     const s = load();
     const f = FOOD_SAMPLES.find(x => x.id === sampleId);
     if (!f) return { ok: false, msg: 'Unknown sample.' };
-    if (f.reagent !== reagentId) return { ok: false, msg: `No colour change on ${f.name} with that reagent — check your B2c food tests!` };
+    if (f.reagent !== reagentId) return { ok: false, msg: `No colour change on ${f.name} with that reagent — check your food tests!` };
     s.lunchbox.tested[sampleId] = true;
     save(s);
     const done = FOOD_SAMPLES.every(x => s.lunchbox.tested[x.id]);
@@ -466,31 +479,73 @@ const BL_SYS = (() => {
           <div style="display:flex;justify-content:space-between;align-items:center"><b>${g.name}</b><span style="font:800 11px ui-monospace,monospace;background:#111;color:#facc15;padding:2px 6px">RANK ${rk}/5 · ${rep}/${nextReq} REP</span></div>
           <div style="font-size:12px;color:#52525b;margin:2px 0 6px">${g.leader} · ${g.hq}</div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">
-            ${rk === 0 ? `<button type="button" data-gjoin="${g.id}" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#dcfce7;cursor:pointer">Join Guild (Rank 1)</button>` : '<span style="font-size:11.5px;color:#15803d;font-weight:700">Earn Rep from Solo Dens, Bosses &amp; Dungeons!</span>'}
+            ${rk === 0 ? `<button type="button" data-gjoin="${g.id}" style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:#dcfce7;cursor:pointer">Join Guild (Rank 1)</button>` : '<span style="font-size:11.5px;color:#15803d;font-weight:700">Earn Rep from Wild Creatures, Guardians &amp; Dungeons!</span>'}
+            <button type="button" data-garc="arc_${g.id}" style="padding:3px 8px;font:800 11.5px Barlow;border:1.5px solid #111;background:${(s.questsDone || []).includes('arc_' + g.id) ? '#dcfce7' : '#fef08a'};color:#111;cursor:pointer">${(s.questsDone || []).includes('arc_' + g.id) ? '💬 Guild Story ✓' : '💬 Guild Story (+120c)'}</button>
             ${isDev && rk < 5 ? `<button type="button" data-gup="${g.id}" style="padding:3px 7px;font:700 11px Barlow;border:1px dashed #666;background:#fef9c3;cursor:pointer">🛠 Staging +1 Rank</button>` : ''}
           </div>
-          ${rk >= 3 ? `<div style="font-size:12px;border-top:1px dashed #ccc;padding-top:5px"><b>Rank 3 Class:</b><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${g.classes.map(c => `<button type="button" data-cls="${c.id}" title="${c.perk}" style="padding:3px 6px;font:700 11.5px Barlow;border:1.5px solid #111;background:${s.activeClass === c.id ? '#111' : '#f6f4ee'};color:${s.activeClass === c.id ? '#facc15' : '#111'};cursor:pointer">${c.name}</button>`).join('')}</div></div>` : '<div style="font-size:11.5px;color:#71717a">Reach Rank 3 (100 Rep) to unlock Class Specialisations &amp; Gate 8 Candidate Number!</div>'}
+          ${rk >= 3 ? `<div style="font-size:12px;border-top:1px dashed #ccc;padding-top:5px"><b>Rank 3 Specialisation:</b><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${g.classes.map(c => `<button type="button" data-cls="${c.id}" title="${c.perk}" style="padding:3px 6px;font:700 11.5px Barlow;border:1.5px solid #111;background:${s.activeClass === c.id ? '#111' : '#f6f4ee'};color:${s.activeClass === c.id ? '#facc15' : '#111'};cursor:pointer">${c.name}</button>`).join('')}</div></div>` : '<div style="font-size:11.5px;color:#71717a">Reach Rank 3 (100 Rep) to unlock Guild Specialisations &amp; a Candidate Number for the Over-Polite Turnstile!</div>'}
         </div>`;
       }).join('') + `</div>`;
     } else if (tab === 'mall') {
-      body = `<div style="margin-bottom:8px;font-size:13px"><b>Captains Till &amp; Bell's Mall · Your Coins: <span style="color:#b45309">${getCoins()}c</span></b> (Buy <b>Overclocked Lawnmower</b> to open Gate 3; <b>Sentient Pogo Stick</b> to open Gate 6!)</div>
+      const bagSet = new Set([...(s.expBag || []), ...((typeof ADV !== 'undefined' && ADV.S && ADV.S.bag) || [])]);
+      const dow = new Date().getDay();
+      const mallLuxPool = [
+        { id: 'cakemonocle', name: 'Professor Cake\'s Spare Brass Monocle', cost: 340, days: [1, 3, 5, 0], tag: '📅 MON/WED/FRI/SUN', desc: 'Rare Head (+3 MAG · +15% Coins)' },
+        { id: 'goldlabcoat', name: 'Golden Lab Coat of 0 kJ/g', cost: 650, days: [2, 4, 6, 0], tag: '💎 RARE LUXURY · TUE/THU/WKND', desc: 'Mythic Top (+3 MAG · +1 HP · +25% Coins)' },
+        { id: 'platinummetre', name: 'Solid Platinum Standard Metre (100.00 cm)', cost: 850, days: [5, 6, 0], tag: '💎 FRI–SUN ULTRA-RARE', desc: 'Mythic 2H (+6 STR · +2 HP · +20% Boss Dmg)' },
+        { id: 'solenoidstaff', name: 'Overcharged Solenoid Staff', cost: 460, days: [1, 2, 3, 4], tag: '📅 WEEKDAY LUXURY', desc: 'Lowkey Iconic Hand (+2 STR · +1 MAG · +20% Coins)' }
+      ];
+      const steedImg = id => (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.steedSprite) ? window.BV_STUDIO.steedSprite(id) : '';
+      const charmImg = id => (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.charmSprite) ? window.BV_STUDIO.charmSprite(id) : '';
+      const curSteedObj = STEEDS.find(x => x.id === s.activeSteed);
+      const curFamObj = FAMILIARS.find(x => x.id === s.activeFamiliar);
+      const ridePreviewSvg = (typeof BL_EXP !== 'undefined' && BL_EXP.renderPlayerToken)
+        ? `<svg viewBox="-38 -56 88 76" width="88" height="76" style="background:#8cc65b;border:2px solid #111;border-radius:4px;flex:none" aria-label="Your adventurer riding your active steed"><polygon points="0,-24 28,-10 28,12 0,26 -28,12 -28,-10" fill="#a7dc74" stroke="#6aa340" stroke-width="1.5"/>${BL_EXP.renderPlayerToken(0, 2, { steedId: s.activeSteed, familiarId: s.activeFamiliar })}</svg>`
+        : '';
+      body = `<div style="margin-bottom:8px;font-size:13px"><b>Captains Till &amp; Bell's Mall · Your Coins: <span style="color:#b45309">${getCoins()}c</span></b> (Pick up the <b>Overclocked Lawnmower</b> for the Greenhouse brambles, the <b>Sentient Pogo Stick</b> for Granite Ridge, or save up for rare Steeds &amp; rotating curios!)</div>
+        ${ridePreviewSvg ? `<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;padding:7px 9px;background:#f0fdf4;border:2px solid #15803d">${ridePreviewSvg}<div style="font-size:12.5px"><b>🐎 Currently Mounted on Map:</b> ${curSteedObj ? curSteedObj.name : 'On Foot (click any Steed below to mount!)'}<br><b>🐾 Active Familiar:</b> ${curFamObj ? curFamObj.name : 'None'}</div></div>` : ''}
         <div id="mallMsg" style="font-size:12.5px;font-weight:700;color:#dc2626;margin-bottom:6px"></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px">` +
+        <div style="margin-bottom:10px;padding:8px 10px;background:#fffbeb;border:2px solid #b45309">
+          <b style="font-size:13px;color:#9a3412">💎 Upper-Tier Rotating Luxury Counter (Changes by Day of Week!)</b>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:6px;margin-top:6px">${mallLuxPool.map(lx => {
+            const own = bagSet.has(lx.id);
+            const inToday = lx.days.includes(dow);
+            const pxUrl = (typeof PIXEL !== 'undefined' && PIXEL.has && PIXEL.has(lx.id)) ? PIXEL.item(lx.id) : '';
+            return `<div style="border:1.5px solid ${inToday ? '#b45309' : '#d6d3d1'};padding:6px 8px;background:${own ? '#dcfce7' : inToday ? '#fff' : '#fafaf9'};opacity:${inToday || own ? '1' : '.72'};display:flex;gap:8px;align-items:flex-start">
+              ${pxUrl ? `<img src="${pxUrl}" alt="${lx.name}" width="44" height="44" style="image-rendering:pixelated;background:#fef9c3;border:1.5px solid #111;border-radius:3px;padding:2px;flex:none">` : ''}
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;justify-content:space-between;gap:4px"><b>${lx.name}</b><b style="color:#9a3412;white-space:nowrap">${lx.cost}c</b></div>
+                <div style="display:inline-block;margin:2px 0;padding:1px 5px;font:800 10px ui-monospace,monospace;background:${inToday ? '#111' : '#71717a'};color:#facc15">${inToday ? '✓ TODAY · ' : ''}${lx.tag}</div>
+                <div style="font-size:11.5px;color:#52525b;margin:2px 0 5px">${lx.desc}</div>
+                <button type="button" data-mlux="${lx.id}:${lx.cost}" ${own || !inToday ? 'disabled' : ''} style="padding:3px 7px;font:700 11.5px Barlow;border:1.5px solid #111;background:${own ? '#16a34a' : inToday ? '#f59e0b' : '#e4e4e7'};color:${own ? '#fff' : '#111'};cursor:${own || !inToday ? 'default' : 'pointer'}">${own ? 'Owned in Wardrobe ✓' : inToday ? `Buy Luxury (${lx.cost}c)` : 'Not in stock today'}</button>
+              </div>
+            </div>`;
+          }).join('')}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:7px">` +
         STEEDS.map(st => {
           const own = s.steeds.includes(st.id), act = s.activeSteed === st.id;
-          return `<div style="border:1.5px solid #111;padding:7px 9px;background:${act ? '#fef9c3' : '#fff'}">
-            <b>${st.ic} ${st.name}</b><div style="font-size:12px;color:#52525b;margin:2px 0 5px">${st.perk}</div>
-            <button type="button" data-steed="${st.id}" style="padding:3px 8px;font:700 11.5px Barlow;border:1.5px solid #111;background:${act ? '#111' : own ? '#dcfce7' : '#fde047'};color:${act ? '#facc15' : '#111'};cursor:pointer">${act ? 'Equipped ✓' : own ? 'Equip Steed' : `Buy (${st.cost}c)`}</button>
+          const imgUrl = steedImg(st.id);
+          return `<div style="border:${st.luxury ? '2px solid #b45309' : '1.5px solid #111'};padding:7px 9px;background:${act ? '#fef9c3' : st.luxury ? '#fffbeb' : '#fff'};display:flex;gap:8px;align-items:flex-start">
+            ${imgUrl ? `<img src="${imgUrl}" alt="${st.name}" width="48" height="48" style="image-rendering:pixelated;background:#f4f1e6;border:1.5px solid #111;border-radius:3px;flex:none">` : `<span style="font-size:26px;flex:none">${st.ic}</span>`}
+            <div style="flex:1;min-width:0">
+              <b>${st.name}</b> ${st.luxury ? '<span style="font:800 10px ui-monospace,monospace;background:#111;color:#facc15;padding:1px 5px">LUXURY</span>' : ''}<div style="font-size:12px;color:#52525b;margin:2px 0 5px">${st.perk}</div>
+              <button type="button" data-steed="${st.id}" style="padding:3px 8px;font:700 11.5px Barlow;border:1.5px solid #111;background:${act ? '#111' : own ? '#dcfce7' : st.luxury ? '#f59e0b' : '#fde047'};color:${act ? '#facc15' : '#111'};cursor:pointer">${act ? 'Riding ✓' : own ? 'Mount Steed' : `Buy (${st.cost}c)`}</button>
+            </div>
           </div>`;
         }).join('') + `</div>
         <div style="margin-top:10px;border-top:1px dashed #ccc;padding-top:8px">
           <b style="font-size:13px">✏️ Pencil Case Charms (Passive Perks)</b>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin-top:5px">` +
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin-top:5px">` +
         CHARMS.map(ch => {
           const own = (s.charms || []).includes(ch.id);
-          return `<div style="border:1.5px solid #111;padding:6px 8px;background:${own ? '#dcfce7' : '#fff'}">
-            <b>${ch.ic} ${ch.name}</b><div style="font-size:11.5px;color:#52525b;margin:2px 0 4px">${ch.perk}</div>
-            <button type="button" data-charm="${ch.id}" ${own ? 'disabled' : ''} style="padding:3px 7px;font:700 11px Barlow;border:1.5px solid #111;background:${own ? '#16a34a' : '#fde047'};color:${own ? '#fff' : '#111'};cursor:${own ? 'default' : 'pointer'}">${own ? 'Owned ✓' : `Buy (${ch.cost}c)`}</button>
+          const cUrl = charmImg(ch.id);
+          return `<div style="border:1.5px solid #111;padding:6px 8px;background:${own ? '#dcfce7' : '#fff'};display:flex;gap:7px;align-items:flex-start">
+            ${cUrl ? `<img src="${cUrl}" alt="${ch.name}" width="34" height="34" style="image-rendering:pixelated;background:#f4f1e6;border:1.5px solid #111;border-radius:3px;padding:2px;flex:none">` : `<span style="font-size:20px;flex:none">${ch.ic}</span>`}
+            <div style="flex:1;min-width:0">
+              <b>${ch.name}</b><div style="font-size:11.5px;color:#52525b;margin:2px 0 4px">${ch.perk}</div>
+              <button type="button" data-charm="${ch.id}" ${own ? 'disabled' : ''} style="padding:3px 7px;font:700 11px Barlow;border:1.5px solid #111;background:${own ? '#16a34a' : '#fde047'};color:${own ? '#fff' : '#111'};cursor:${own ? 'default' : 'pointer'}">${own ? 'Owned ✓' : `Buy (${ch.cost}c)`}</button>
+            </div>
           </div>`;
         }).join('') + `</div></div>
         <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
@@ -498,19 +553,24 @@ const BL_SYS = (() => {
           <span id="hubLostOut" style="font-size:12.5px;font-weight:700;color:#4c1d95"></span>
         </div>`;
     } else if (tab === 'familiars') {
+      const famImg = id => (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.familiarSprite) ? window.BV_STUDIO.familiarSprite(id) : '';
       body = `<div style="margin-bottom:6px;font-size:13px"><b>Lab Companions / Familiars · Coins: <span style="color:#b45309">${getCoins()}c</span></b> <span id="famMsg" style="color:#dc2626;font-weight:700;margin-left:6px"></span></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:7px">` +
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:7px">` +
         FAMILIARS.map(f => {
           const own = (s.familiars || ['tardigrade']).includes(f.id), act = s.activeFamiliar === f.id;
-          return `<div style="border:1.5px solid #111;padding:7px 9px;background:${act ? '#fef9c3' : '#fff'}">
-            <b>${f.ic} ${f.name}</b> <span style="font-size:11px;text-transform:uppercase;color:#7c3aed;font-weight:700">${f.sci}</span>
-            <div style="font-size:12px;color:#52525b;margin:2px 0 5px">${f.perk}</div>
-            <button type="button" data-fam="${f.id}" style="padding:3px 8px;font:700 11.5px Barlow;border:1.5px solid #111;background:${act ? '#111' : own ? '#dcfce7' : '#fde047'};color:${act ? '#facc15' : '#111'};cursor:pointer">${act ? 'Active Familiar ✓' : own ? 'Set Active' : `Adopt (${f.cost}c)`}</button>
+          const imgUrl = famImg(f.id);
+          return `<div style="border:${f.luxury ? '2px solid #7c3aed' : '1.5px solid #111'};padding:7px 9px;background:${act ? '#fef9c3' : f.luxury ? '#faf5ff' : '#fff'};display:flex;gap:8px;align-items:flex-start">
+            ${imgUrl ? `<img src="${imgUrl}" alt="${f.name}" width="44" height="44" style="image-rendering:pixelated;background:#f4f1e6;border:1.5px solid #111;border-radius:3px;padding:2px;flex:none">` : `<span style="font-size:24px;flex:none">${f.ic}</span>`}
+            <div style="flex:1;min-width:0">
+              <b>${f.name}</b> <span style="font-size:11px;text-transform:uppercase;color:#7c3aed;font-weight:700">${f.sci}</span> ${f.luxury ? '<span style="font:800 9.5px ui-monospace,monospace;background:#7c3aed;color:#fff;padding:1px 4px">LUXURY</span>' : ''}
+              <div style="font-size:12px;color:#52525b;margin:2px 0 5px">${f.perk}</div>
+              <button type="button" data-fam="${f.id}" style="padding:3px 8px;font:700 11.5px Barlow;border:1.5px solid #111;background:${act ? '#111' : own ? '#dcfce7' : f.luxury ? '#a855f7' : '#fde047'};color:${act ? '#facc15' : f.luxury && !own ? '#fff' : '#111'};cursor:pointer">${act ? 'Active Familiar ✓' : own ? 'Set Active' : `Adopt (${f.cost}c)`}</button>
+            </div>
           </div>`;
         }).join('') + `</div>`;
     } else if (tab === 'lunchbox') {
       const courseLbl = (window.CBSCourse && CBSCourse.label) || 'Science (Double Award)';
-      body = `<div style="margin-bottom:8px;font-size:13px"><b>Biomolecule Lunchbox Lab (${courseLbl} · B2c)</b> — Test each mystery forage sample with the right reagent to unlock the <b>Balanced Lunchbox All-Day Buff</b>! ${allDone ? '<span style="color:#16a34a;font-weight:800">✓ ALL 4 TESTED!</span>' : ''}</div>
+      body = `<div style="margin-bottom:8px;font-size:13px"><b>Biomolecule Lunchbox Lab (${courseLbl} · Food Tests)</b> — Test each mystery forage sample with the right reagent to unlock the <b>Balanced Lunchbox All-Day Buff</b>! ${allDone ? '<span style="color:#16a34a;font-weight:800">✓ ALL 4 TESTED!</span>' : ''}</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px">` +
         FOOD_SAMPLES.map(f => {
           const ok = !!s.lunchbox.tested[f.id];
@@ -532,7 +592,7 @@ const BL_SYS = (() => {
         { id: 'prism', name: 'Prism Peaks (Newtonians HQ)', ok: checkGate('G7', s).open, why: checkGate('G7', s).why },
         { id: 'crammer', name: 'The Syllabus (Crammer\'s HQ)', ok: checkGate('G8', s).open || (s.questsDone || []).includes('mailbag'), why: checkGate('G8', s).why }
       ];
-      body = `<div style="margin-bottom:6px;font-size:13px"><b>🕊️ Barnaby's Pigeon Post Fast-Travel Network</b> — Fly to any biome perch you've unlocked (Pokémon Fly rules — open each gate first to unlock its perch!):</div>
+      body = `<div style="margin-bottom:6px;font-size:13px"><b>🕊️ Barnaby's Pigeon Post Fast-Travel Network</b> — Fly straight to any perch you've already discovered on foot (0 moves!):</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">${perches.map(p => {
           return `<button type="button" data-fly="${p.id}" ${p.ok ? '' : 'disabled'} title="${p.ok ? 'Fly here now (0 moves)' : p.why}" style="padding:6px 10px;font:700 12.5px Barlow;border:2px solid #111;background:${p.ok ? '#fffdf5' : '#e5e7eb'};opacity:${p.ok ? '1' : '.55'};cursor:${p.ok ? 'pointer' : 'not-allowed'}">${p.ok ? '🕊️ Fly to ' : '🔒 Locked: '}${p.name}</button>`;
         }).join('')}</div>`;
@@ -550,6 +610,7 @@ const BL_SYS = (() => {
       ${(secondLab || isDev) ? `<button type="button" id="hubFinaleBtn" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:${awakened ? '#16a34a' : '#7c3aed'};color:#fff;cursor:pointer">${awakened ? '🐉 Crumbmaw Awakened ✓' : '🐉 Crumbmaw Finale →'}</button>` : ''}
       <button type="button" id="hubCakeBtn" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:${cakeDone ? '#dcfce7' : '#facc15'};color:#111;cursor:pointer">${cakeDone ? '🤝 Professor Cake (Partner ✓)' : '🥽 Confront Professor Cake (Missing Goggle!)'}</button>
       <button type="button" id="hubGogBtn" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:${gogDone ? '#dcfce7' : '#fed7aa'};color:#111;cursor:pointer">${gogDone ? '🥽 Goggles Union ✓' : '🪧 Goggles Union Walkout!'}</button>
+      <button type="button" id="hubMuseumBtn" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#ede9fe;color:#4c1d95;cursor:pointer">🏛️ Specimen Hall (${(s.museumDonated || []).length}/16)</button>
       <span style="font-weight:700;color:#713f12">🚪 ${secondLab ? 'Second Lab' : 'Lab City'} Gates: <b>${cgOpen}/4</b> open</span>
       <span style="font-weight:700;color:${vanceDone ? '#15803d' : '#9f1239'}">✒️ Prefect Vance: <b>${vanceDone ? 'Reluctant Ally ✓' : 'Patrolling Clockfields (35,15)'}</b></span>
     </div>`;
@@ -567,11 +628,11 @@ const BL_SYS = (() => {
           <button type="button" id="hubCloseBtn" style="padding:4px 9px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close Hub</button>
         </div>
         ${tab === 'mall' ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;padding:7px 9px;background:#fffaf0;border:2px solid #111">
-          <img src="/img/breadventure/px-labcity-mall.jpg?v=20261215b" alt="Captains Till &amp; Bell's Mall" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
+          <img src="/img/breadventure/px-labcity-mall.webp?v=20261215b" alt="Captains Till &amp; Bell's Mall" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
           <div style="flex:1;min-width:200px;font-size:13px"><b>🛍️ Captains Till &amp; Bell's Mall</b><div style="color:#52525b;margin-top:2px">Lab City's grand two-tier Guild Emporium — browse steeds, charms, Barnaby's daily Lost &amp; Found, and get your Form 42-B counter-stamped at the notary desk!</div></div>
         </div>` : ''}
         ${tab === 'pigeon' ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;padding:7px 9px;background:#f0f9ff;border:2px solid #111">
-          <img src="/img/breadventure/px-barnaby-perch.jpg?v=20261215b" alt="Barnaby's Perch &amp; Pigeon Post Hub" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
+          <img src="/img/breadventure/px-barnaby-perch.webp?v=20261215b" alt="Barnaby's Perch &amp; Pigeon Post Hub" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
           <div style="flex:1;min-width:200px;font-size:13px"><b>🕊️ Barnaby's Perch &amp; Pigeon Post</b><div style="color:#52525b;margin-top:2px">Lab City's rooftop dovecote! Goggled carrier pigeons ferry adventurers across every unlocked biome perch for 0 moves.</div></div>
         </div>` : ''}
         ${body}
@@ -613,6 +674,24 @@ const BL_SYS = (() => {
       if (!canActNow()) return;
       const cur = load();
       cur.activeClass = b.dataset.cls; save(cur); renderHub(panelEl, 'guilds', onStateChange, onJumpZone); if (onStateChange) onStateChange();
+    });
+    const musBtn = panelEl.querySelector('#hubMuseumBtn');
+    if (musBtn && typeof BL_END !== 'undefined' && BL_END.openMuseumBundles) {
+      musBtn.onclick = () => BL_END.openMuseumBundles(panelEl, () => { if (onStateChange) onStateChange(); });
+    }
+    panelEl.querySelectorAll('[data-garc]').forEach(b => b.onclick = () => {
+      if (typeof BL_END !== 'undefined' && BL_END.openGuildArc) BL_END.openGuildArc(b.dataset.garc, panelEl, () => { if (onStateChange) onStateChange(); });
+    });
+    panelEl.querySelectorAll('[data-mlux]').forEach(b => b.onclick = () => {
+      const [id, cStr] = b.dataset.mlux.split(':'), cost = +cStr;
+      if (!spendCoins(cost)) {
+        const m = panelEl.querySelector('#mallMsg');
+        if (m) m.textContent = `Not enough coins! Need ${cost}c (you have ${getCoins()}c).`;
+        return;
+      }
+      grantWearable(id);
+      renderHub(panelEl, 'mall', onStateChange, onJumpZone);
+      if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-steed]').forEach(b => b.onclick = () => {
       const id = b.dataset.steed, item = STEEDS.find(x => x.id === id);

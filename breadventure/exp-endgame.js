@@ -13,32 +13,177 @@ const BL_END = (() => {
 
   const CHAINS = [
     {
-      id: 'mailbag', sci: 'b', unlockQuest: 'mailbag', name: 'Chain 1 · Barnaby\'s Missing Mailbag', reward: 'Unlocks Northern Syllabus Pigeon Perch + 80 coins & +30 Rep!',
+      id: 'mailbag', sci: 'b', cat: 'courier', unlockQuest: 'mailbag', coins: 80, name: 'Barnaby\'s Missing Mailbag', reward: 'Unlocks Northern Syllabus Pigeon Perch + 80 coins & +30 Rep!',
       biomes: ['labcity', 'sublimation', 'crammer'],
       steps: [
-        'Lab City: Recover Barnaby\'s torn leather satchel behind the Breadventure Mall.',
-        'Sublimation Crags: Catch 3 frost-covered letters drifting past the Overdue Annex.',
-        'The Syllabus: Rescue the final stamped bundle from Exam Hall Annex B (The Resit Shed).'
+        'Lab City (29,17): Recover Barnaby\'s torn leather satchel behind the Breadventure Mall.',
+        'Sublimation Crags (15,10): Catch 3 frost-covered letters drifting past the Overdue Annex.',
+        'The Syllabus (34,5): Rescue the final stamped bundle from Exam Hall Annex B (The Resit Shed).'
       ]
     },
     {
-      id: 'weights', sci: 'p', unlockQuest: 'faultline', name: 'Chain 2 · The Three Calibration Weights', reward: 'Opens Fault-Line Passage Shortcut + 80 coins & +30 Rep!',
+      id: 'weights', sci: 'p', cat: 'chain', unlockQuest: 'faultline', coins: 80, name: 'The Three Calibration Weights', reward: 'Opens Fault-Line Passage & Switchbacks + 80 coins & +30 Rep!',
       biomes: ['clock', 'magnetic', 'prism'],
       steps: [
-        'Clockwork Clockfields: Retrieve the 100 g brass weight from Tock\'s Pendulum Windmill.',
-        'Magnetic Badlands: Unstick the 500 g iron weight from the cliff beside Scrap-Magnet Bernie.',
-        'Prism Peaks: Balance the giant scales outside The Newtonians\' Rainbow Hall.'
+        'Clockwork Clockfields (39,17): Retrieve the 100 g brass weight from Tock\'s Pendulum Windmill.',
+        'Magnetic Badlands (51,18): Unstick the 500 g iron weight from the cliff beside Scrap-Magnet Bernie.',
+        'Prism Peaks (53,24): Balance the giant scales outside The Newtonians\' Rainbow Hall.'
       ]
     },
     {
-      id: 'notes14', sci: 'c', unlockQuest: 'notes14', name: 'Chain 3 · The 14 First-Lab Sticky Notes', reward: 'Unlocks M.A.R.V.-42\'s Secret Archive + 80 coins & +30 Rep!',
+      id: 'notes14', sci: 'c', cat: 'detective', unlockQuest: 'notes14', coins: 80, name: 'The 14 First-Lab Sticky Notes', reward: 'Unlocks M.A.R.V.-42\'s Secret Archive + 80 coins & +30 Rep!',
       biomes: ['labcity', 'sublimation', 'prism'],
       steps: [
         'Collect Notes #1–5 across Lab City, Deep Fungal Woods, Equilibrium Valley, Osmosis Fjord & Old Mini Greenhouse.',
         'Collect Notes #6–10 across Sublimation Crags, Clockfields, Shallows, Alkali Flats & Static Hills.',
         'Collect Notes #11–14 across Prism Peaks, Magnetic Badlands, Echo Canyons & The Syllabus.'
       ]
+    },
+    {
+      id: 'swap5', sci: 'b', cat: 'trading', unlockQuest: 'swap5', coins: 150, name: 'One Scientist\'s Beaker (5-Biome Swap!)', reward: '+150 coins, +40 Rep & Velvet Osmosis Greatcoat!', drop: 'turgidcape',
+      biomes: ['osmosis', 'jungle', 'oil', 'clock', 'prism'],
+      steps: [
+        'Osmosis Fjord (9,31): Pick up a Soggy Celery Stick from Tide-Watcher Sal\'s Brine Barrel.',
+        'Old Mini Greenhouse (8,16): Trade the celery to Dr. Moss for Pure Osmotic Sap.',
+        'Cracking Oil-Fields (42,28): Swap the sap at Distilla\'s Café for a Warm Hydrocarbon Wax Seal.',
+        'Clockwork Clockfields (39,17): Trade the wax to Tock for a True 1.00 m Pendulum Bob (not 97 cm!).',
+        'Prism Peaks (56,25): Hand the bob to Dr. Quartz-Head Snell to complete the continent-wide swap!'
+      ]
+    },
+    {
+      id: 'snell7', sci: 'p', cat: 'chain', unlockQuest: 'snell7', coins: 130, name: 'Dr. Snell\'s Seven-Beam Alignment', reward: '+130 coins, +40 Newtonians Rep & Dr. Snell\'s Diffraction Prism Helmet!', drop: 'snellhelm',
+      biomes: ['prism', 'prism', 'magnetic', 'valley'],
+      steps: [
+        'Spectrum Overlook (56,25): Speak with Dr. Quartz-Head Snell and measure his helmet\'s refractive index.',
+        'Ultraviolet Crag (54,21): Polish the northern incidence mirror overlooking Prism Peaks.',
+        'Fault-Line Passage (47,21): Align the Total Internal Reflection quartz prism above the critical angle.',
+        'Equilibrium Valley (21,12): Catch the refracted 7-colour beacon across the Glacial Waterfall Tarn!'
+      ]
+    },
+    {
+      id: 'clockthief', sci: 'p', cat: 'detective', unlockQuest: 'clockthief', coins: 120, name: 'Case of the Phantom 4-Minute Thief', reward: '+120 coins, +35 Rep & 4-Minutes-Early Clockwork Boots!', drop: 'chronoboots',
+      biomes: ['clock', 'labcity', 'labcity', 'crammer'],
+      steps: [
+        'Grand Clocktower (42,16): Inspect tiny red-ink fingerprints on the shortened 97 cm brass pendulum.',
+        'Guild Assay Office (30,14): Cross-check the stolen gear serial number against Year 0 calibration ledgers.',
+        'Clockwork Telegraph (32,14): Intercept a coded dispatch ordering clocks "4 minutes brisk for exam prep."',
+        'The Beige Exam Hall (29,4): Confront Proctor Margin with the proof — catch Crammer\'s clerks red-handed!'
+      ]
+    },
+    {
+      id: 'fjordbrine', sci: 'c', cat: 'detective', unlockQuest: 'fjordbrine', coins: 115, name: 'Who Salted Osmosis Fjord?', reward: '+115 coins & +35 Bio/Chem Rep!',
+      biomes: ['osmosis', 'osmosis', 'fungal', 'shallows'],
+      steps: [
+        'Turgid Turnip Patch (10,25): Test why coastal turnips suddenly went flaccid and plasmolysed.',
+        'Semi-Permeable Lighthouse (9,31): Measure salinity gradient from the fjord mouth to the inner bay.',
+        'Moss-Brook Bend (15,21): Trace a rusted Year 0 pickled-cucumber brine valve leaking beneath the stream.',
+        'Periodic League Hall (41,24): Deliver your water-potential report to Baron Von Beaker to seal the leak!'
+      ]
+    },
+    {
+      id: 'dryicerun', sci: 'c', cat: 'courier', unlockQuest: 'dryicerun', coins: 110, name: 'The Sublimating Parcel Run', reward: '+110 coins, +30 Chem Rep & +2 Bonus Moves!',
+      biomes: ['sublimation', 'valley', 'labcity'],
+      steps: [
+        'Sublimation Crags (15,10): Pack a frosty 4 kg dry-ice cooling core into an insulated vacuum flask.',
+        'Equilibrium Valley (21,12): Splash glacial meltwater across the outer jacket to slow heat transfer.',
+        'Bunsen Bathhouse (25,19): Deliver the dry ice before it sublimates straight to CO₂ gas to cool the boiler!'
+      ]
+    },
+    {
+      id: 'espressopost', sci: 'c', cat: 'courier', unlockQuest: 'espressopost', coins: 105, name: 'Hot Fractional Espresso Express', reward: '+105 coins, +30 Rep & Hitchhiker\'s Monogrammed Towel!', drop: 'velvettowel',
+      biomes: ['oil', 'clock', 'labcity'],
+      steps: [
+        'Distilla\'s Café (42,28): Collect 3 temperature-graded fractional coffee flasks (short-chain → bitumen!).',
+        'Pendulum Windmill (39,17): Deliver the volatile light-roast top fraction to Tock before it condenses.',
+        'Mayor\'s Town Hall (26,14): Deliver the syrupy bottom-fraction bitumen cocoa to warm the archive clerks!'
+      ]
     }
+  ];
+
+  /* ==================== 8 RESEARCHED RPG QUEST CATEGORIES (POKÉMON · WOW · STARDEW VALLEY) ==================== */
+  const QUEST_CATEGORIES = [
+    { id: 'trading', ic: '🔁', col: '#16a34a', name: '1. Cross-Continent Trading Chains', insp: 'Pokémon / Zelda Link\'s Awakening / WoW "Missing Diplomat"', why: 'Item A from Biome 1 solves a funny problem in Biome 2 → Item B for Biome 3, pulling players across all 4 corners of the continent.' },
+    { id: 'detective', ic: '🔎', col: '#7c3aed', name: '2. Detective Breadcrumb Mysteries', insp: 'WoW Duskwood & Stalvan / Pokémon Looker Missions', why: 'Clue-to-clue forensic chains where each hex gives an IGCSE science clue pointing to the next suspect or coordinate.' },
+    { id: 'bundles', ic: '🏛️', col: '#0284c7', name: '3. Museum Restoration Bundles', insp: 'Stardew Valley Community Centre / Pokémon Pokédex', why: 'Collect 4 distinct specimens from 4 totally different biomes to restore a Lab City Museum wing and unlock permanent city perks.' },
+    { id: 'weather', ic: '🌦️', col: '#0d9488', name: '4. Weather & Day-of-Week Dynamic Quests', insp: 'Stardew Rain Fish & Night Market / Pokémon Weather Forms', why: 'Ties directly into daily Rain / Sun / Still Air weather and Fri–Sun Weekend Barge visits so the world feels genuinely alive!' },
+    { id: 'courier', ic: '📦', col: '#d97706', name: '5. Fragile Science Courier Runs', insp: 'WoW Courier Relays / Pokémon Parcel Delivery', why: 'Haul temperature- or state-sensitive lab parcels (sublimating dry ice, fractional espresso, Barnaby\'s mail) across multiple zones.' },
+    { id: 'guild', ic: '🛡️', col: '#dc2626', name: '6. Guild Character & Heart Arcs', insp: 'WoW Faction Class Chains / Stardew Heart Events', why: 'Deepens relationships with Granny Mycelia, Baron Von Beaker (5 colours!), Sir Isaac Pip + Dr. Snell, and Lord Rote.' },
+    { id: 'steed', ic: '🦆', col: '#ea580c', name: '7. Steed-Gated Secret & Cove Hunts', insp: 'Pokémon HM Secrets / WoW Hidden World Treasures', why: 'Gives real exploration payoffs for buying Archimedes\'s Duck, Sentient Pogo Stick, and Overclocked Lawnmower.' },
+    { id: 'orders', ic: '📋', col: '#4f46e5', name: '8. Weekly Special Orders & Rotating Bounties', insp: 'Stardew Special Orders Board / WoW Daily Hubs', why: 'Combines quick 1-Q Noticeboard Bounties with bigger 120–160c multi-biome Weekly Special Orders for big coin goals!' }
+  ];
+
+  /* ==================== STARDEW-STYLE MUSEUM RESTORATION BUNDLES (THE SECOND LAB SPECIMEN HALL) ==================== */
+  const MUSEUM_BUNDLES = [
+    {
+      id: 'herbarium', ic: '🌿', col: '#16a34a', sci: 'b', name: 'Botanical Herbarium Bundle',
+      perk: 'Restores Lab City Botanical Wing · +100c & Permanent +1 Daily Forage Bonus!',
+      items: [
+        { id: 'hypha', name: 'Sporomaw Bioluminescent Hypha', zone: 'Deep Fungal Woods', coord: '17,17', biome: 'fungal' },
+        { id: 'guardfern', name: 'Guard-Cell Conservatory Fern', zone: 'Old Mini Greenhouse', coord: '4,14', biome: 'jungle' },
+        { id: 'turgidturnip', name: 'Peak-Turgor Spring Turnip', zone: 'Osmosis Fjord', coord: '10,25', biome: 'osmosis' },
+        { id: 'zeroapple', name: 'Zero-G Floating Apple Blossom', zone: 'Upside-Down Orchard', coord: '37,10', biome: 'orchard' }
+      ]
+    },
+    {
+      id: 'minerals', ic: '⚗️', col: '#2563eb', sci: 'c', name: 'Periodic Mineral Cabinet',
+      perk: 'Restores Lab City Chemistry Wing · +100c & 10% Permanent Discount at Regional Shops!',
+      items: [
+        { id: 'bluecuso4', name: 'Hydrated Blue CuSO₄·5H₂O Cluster', zone: 'Copper Sulphate Shallows', coord: '41,24', biome: 'shallows' },
+        { id: 'drycore', name: 'Sublimation Crags Dry-Ice Core', zone: 'Sublimation Crags', coord: '15,10', biome: 'sublimation' },
+        { id: 'alkalicrust', name: 'Group-1 Alkali Salt Crust', zone: 'The Alkali Flats', coord: '45,32', biome: 'reef' },
+        { id: 'bitumen', name: 'Fractional Bitumen Sample', zone: 'Cracking Oil-Fields', coord: '42,28', biome: 'oil' }
+      ]
+    },
+    {
+      id: 'opticsbench', ic: '🔭', col: '#d97706', sci: 'p', name: 'Optics & Waves Bench',
+      perk: 'Restores Lab City Physics Wing · +100c & +1 Daily Bonus Move in the Outer Regions!',
+      items: [
+        { id: 'snellshard', name: 'Dr. Snell\'s Refracted Quartz Shard', zone: 'Prism Peaks', coord: '56,25', biome: 'prism' },
+        { id: 'echofork', name: '340 m/s Canyon Tuning Fork', zone: 'The Echo Canyons', coord: '52,31', biome: 'echo' },
+        { id: 'lodestone', name: 'Induced Lodestone Iron Filings', zone: 'Magnetic Badlands', coord: '51,18', biome: 'magnetic' },
+        { id: 'pendbob', name: '97 cm Rogue Brass Pendulum', zone: 'Clockwork Clockfields', coord: '39,17', biome: 'clock' }
+      ]
+    },
+    {
+      id: 'fossils', ic: '⛏️', col: '#7c3aed', sci: 'b', name: 'Underworld & Deep Geology Vault',
+      perk: 'Restores Deep Geology Wing · +150c & Professor Cake\'s Spare Brass Monocle!', drop: 'cakemonocle',
+      items: [
+        { id: 'trilobite', name: 'Amber Trilobite Cast', zone: 'Underworld Fossil Chamber', coord: '10,24', biome: 'heart' },
+        { id: 'geode', name: 'Sunless Crystal Geode', zone: 'Underworld Crystal Cavern', coord: '3,27', biome: 'heart' },
+        { id: 'sulphurdrop', name: 'First-Lab Vent Sulphur Bead', zone: 'Underworld Vent Pipe', coord: '13,23', biome: 'heart' },
+        { id: 'magmaslag', name: 'Magmaw Obsidian Slag', zone: 'Underworld Ember Flats', coord: '18,21', biome: 'heart' }
+      ]
+    }
+  ];
+
+  /* ==================== DYNAMIC WEATHER & WEEKEND QUESTS ==================== */
+  const WEATHER_QUESTS = [
+    { id: 'wx_rain_bloom', cond: 'rain', badge: '🌧️ RAIN DAYS ONLY', col: '#2563eb', loc: 'Copper Sulphate Shallows (45,25)', title: 'The Blue-Beach Bloom', desc: 'Only triggers on Rainy days! Rainwater hydrates white anhydrous CuSO₄ powder into brilliant blue CuSO₄·5H₂O — collect 3 hydrated blooms for Baron Von Beaker!', reward: '+65c · +25 Periodic Rep · Unlocks Cobalt Baron Shade' },
+    { id: 'wx_sun_snell', cond: 'sun', badge: '☀️ SUNNY DAYS ONLY', col: '#d97706', loc: 'Prism Peaks · Spectrum Overlook (56,25)', title: 'Dr. Snell\'s Solar Alignment', desc: 'Only triggers in clear Sun! Aim a pure white sunbeam straight through Dr. Quartz-Head Snell\'s prism head to light up the Twin-Spire Observatory!', reward: '+65c · +25 Newtonians Rep · +1 Bonus Move' },
+    { id: 'wx_still_echo', cond: 'still', badge: '🌫️ STILL-AIR DAYS ONLY', col: '#ea580c', loc: 'The Echo Canyons (50,30)', title: 'The 340 m/s Whisper Relay', desc: 'Only triggers in Still Air! With zero wind distortion, time a crisp canyon echo across Whisper-Wall Rim with Hark the Unheard!', reward: '+65c · +25 Newtonians Rep · +1 Bonus Move' },
+    { id: 'wx_wknd_barge', cond: 'weekend', badge: '📅 FRI–SUN ONLY', col: '#7c3aed', loc: 'Lab City Harbour Pier (28,21)', title: 'The Weekend Smuggled Lab-Barge Audit', desc: 'Only docked Friday–Sunday! Help Petty Officer Meniscus inspect Captain Crumbs\' Travelling Lab-Barge for illegal 97 cm rulers & rare curios!', reward: '+75c · Unlocks Weekend Barge Luxury Discount' }
+  ];
+
+  /* ==================== 4 GUILD CHARACTER HEART ARCS & 3 STEED-GATED SECRET HUNTS ==================== */
+  const GUILD_ARCS = [
+    { id: 'arc_bio', col: '#16a34a', leader: 'Granny Mycelia & Dr. Moss', title: 'The Mycelial Pulse (Compost Arc)', stops: 'Fungal Woods (17,17) → Seed Vault (15,19) → Conservatory Arch (4,14)', desc: 'Soothe Sporomaw\'s panicking nutrient-leaking nerve endings across three Biology biomes to earn Compost Rank 3–5 honours.', reward: '+120c · +60 Bio Rep · Compost Lore' },
+    { id: 'arc_chem', col: '#dc2626', leader: 'Baron Von Beaker & Distilla', title: 'The 5-Colour Titration Trials (Periodic Arc)', stops: 'Periodic Hall (41,24) → Distilla\'s Café (42,28) → Alkali Flats (45,32)', desc: 'Run acid, neutral, alkali, hydrate & flame tests to cycle Baron Von Beaker through all 5 dynamic chemical colours!', reward: '+120c · +60 Chem Rep · Roaring Blue-Flame Crown Clue' },
+    { id: 'arc_phys', col: '#d97706', leader: 'Sir Isaac Pip, Mira & Dr. Snell', title: 'Zero Net Momentum (Newtonian Arc)', stops: 'Upside-Down Orchard (37,10) → Clocktower (42,16) → Prism Peaks (53,24)', desc: 'Tame floating zero-G apples, recalibrate the 3 cm-short Clockfields pendulums, and align the Twin-Spire Prism Observatory.', reward: '+120c · +60 Phys Rep · Overcharged Solenoid Staff Clue' },
+    { id: 'arc_rote', col: '#64748b', leader: 'Lord Rote & Proctor Margin', title: 'The Red-Ink Redemption (Crammer\'s Arc)', stops: 'Margin Checkpoint (30,6) → Beige Exam Hall (29,4) → Alkali Flats (45,32)', desc: 'Recover Year 0 Safety Bulletin #9 and show Lord Rote his lost apprentice wanted safe curiosity — not locked exam doors.', reward: '+120c · +60 Crammer Rep · Certified Candidate Honour' }
+  ];
+
+  const STEED_HUNTS = [
+    { id: 'hunt_hopper', steed: '🦆 Archimedes\'s Duck', col: '#eab308', stops: 'Jungle Lagoon (4,20) · Magnetic Sea-Stack (58,15) · Prism Islet (58,24)', title: 'The Three Offshore Treasure Coves', desc: 'Paddle across 1-hex sea gaps on Archimedes\'s Duck to reach all 3 secret offshore coves for Cursed Chests & Sticky Note #11!', reward: '+180c total · Rare Cursed Chest Loot' },
+    { id: 'hunt_pogo', steed: '🦘 Sentient Pogo Stick', col: '#7c3aed', stops: 'Fjord Cliff Alcove (15,26) · Granite Ridge (48,16) · Static Spire (37,10)', title: 'Hooke\'s Law High-Cliff Expedition', desc: 'Bounce straight up sheer impassable cliff faces using elastic potential energy (F = kx) to reach hidden cliff alcoves!', reward: '+140c · +40 Phys Rep · Cross Granite Ridge' },
+    { id: 'hunt_mower', steed: '🚜 Overclocked Lawnmower', col: '#16a34a', stops: 'Dense Bramble Wall (13,16) · Conservatory Arch (4,14) · Shattered Terracotta (8,16)', title: 'The Feral Conservatory Clearance', desc: 'Trim through 300-foot overgrown basil vines into the deep western heart of The Old Mini Greenhouse!', reward: '+130c · +40 Bio Rep · Clear Greenhouse Brambles' }
+  ];
+
+  /* ==================== 4 WEEKLY GUILD COMMISSIONS (BIGGER MULTI-STOP PROJECTS · 135–160c!) ==================== */
+  const SPECIAL_ORDERS = [
+    { id: 'so_bio', sci: 'b', coins: 135, title: 'Guild Commission · Great Seed Census', stops: 'Deep Fungal Woods + Old Mini Greenhouse + Osmosis Fjord', desc: 'Collect plant transport & osmosis samples across all 3 Biology biomes this week for Granny Mycelia.' },
+    { id: 'so_chem', sci: 'c', coins: 145, title: 'Guild Commission · The pH Rainbow Audit', stops: 'Periodic Hall + Cracking Oil-Fields + Alkali Flats', desc: 'Sample strong acid, neutral water, and Group-1 alkaline surf across all 3 Chemistry biomes for Baron Von Beaker.' },
+    { id: 'so_phys', sci: 'p', coins: 150, title: 'Guild Commission · Grand Wave & Magnet Survey', stops: 'Clockfields + Magnetic Badlands + Prism Peaks + Echo Canyons', desc: 'Measure pendulum period, magnetic flux, refractive index & echo speed across 4 Physics biomes for Dr. Snell!' },
+    { id: 'so_city', sci: 'c', coins: 160, title: 'Guild Commission · Second Lab Museum Supply Run', stops: 'Lab City Mall + 3 Regional Shops', desc: 'Buy or deliver 3 specialist reagents across the continent\'s regional shops to stock the Museum Specimen Hall.' }
   ];
 
   const NOTE_BIOMES = ['labcity', 'fungal', 'valley', 'osmosis', 'jungle', 'sublimation', 'clock', 'shallows', 'reef', 'static', 'prism', 'magnetic', 'echo', 'crammer'];
@@ -48,14 +193,14 @@ const BL_END = (() => {
     '#2 Deep Fungal Woods (T−44h): "The Cakelab sourdough starter has been humming in B-flat ever since Sporomaw\'s root-vents rattled beneath the Seed Vault. It remembers the old loop better than we do. Nobody eat it."',
     '#3 Equilibrium Valley (T−40h): "The neutral scholars — calling themselves the Control Variables — hauled The Unbroken Beaker and our last intact Unified Textbook into the gorge. Rote already tore out the final chapter."',
     '#4 Osmosis Fjord (T−36h): "Note to self: do NOT stack pickled cucumbers beside pure freshwater tanks — and never tell Tide-Watcher Sal we accidentally leaked hypertonic brine straight into the bay."',
-    '#5 Old Mini Greenhouse (T−32h): "Just a 30 cm terracotta windowsill basil box for B2f photosynthesis trials. Should stay tidy unless Sporomaw\'s First-Lab nutrient line ruptures and floods it."',
+    '#5 Old Mini Greenhouse (T−32h): "Just a 30 cm terracotta windowsill basil box for photosynthesis trials. Should stay tidy unless Sporomaw\'s First-Lab nutrient line ruptures and floods it."',
     '#6 Sublimation Crags (T−28h): "Set 4 kg of dry ice on the evacuation shelf. Two hours later: vanishing into white mist with ZERO puddle. Suspicious. Also The Librarian just locked the Safety Manual inside Overdue Annex."',
     '#7 Clockfields (T−24h): "Our maintenance drones miscalculated thermal expansion and shaved 3 cm off the Standard Metre! Now every Lab City doorway is slightly too short, and the shorter Clockfields pendulums swing fast — everyone there is perpetually 4 minutes early!"',
     '#8 Shallows (T−20h): "Whoever knocked over the 50-litre carboy of white anhydrous copper(II) sulphate during the alarm — it is pouring straight out of the Crystal Gallery vents. Sweep it up before it rains!"',
     '#9 Alkali Flats (T−16h): "Pinned Inspector Rote\'s shaking memo — he\'s never recovered from losing his apprentice in last month\'s exothermic blowout: \'Lithium, sodium and potassium are NOT bath bombs! Calling for Exam-Conditions Containment!\'"',
     '#10 Static Hills (T−12h): "Kevin got zapped out of his outer shell when the Van de Graaff mast discharged. Periodic League folks call boring people \'Noble Gases\' for a reason — do NOT offer Kevin a Noble Gas flatmate, they never share."',
     '#11 Prism Peaks (T−8h): "The Rainbow Arch aligns our optical relays, NOT showing off! Compost Guild keeps calling Crammers \'Dead Wood\', Newtonians say clumsy interns have \'zero net momentum\', and apples are floating skyward."',
-    '#12 Magnetic Badlands (T−4h): "Lost my favourite spanner near the basalt ridge when the monopole canister cracked. Also lost my compass. And my belt buckle."',
+    '#12 Magnetic Badlands (T−4h): "Lost my favourite steel spanner near the basalt ridge when the overcharged electromagnet core cracked. Also lost my compass. And my belt buckle."',
     '#13 Echo Canyons (T−2h): "The canyon echoes the First-Lab warning siren at 340 m/s every time Magmaw rumbles below. All three Ancients are destabilising from 50 years of trying to accelerate their loop!"',
     '#14 The Syllabus (T−0h · Copied from A. Cake\'s Journal): "The Pre-Spec Trio — Magmaw (Heat), Crumbmaw (Calorimetry) and Sporomaw (Nutrients) — kept this continent alive for a billion years. Crumbmaw wants chemical energy (cake, not 0 kJ/g gold!). Rote is reaching for the lockdown lever. If the Seal breaks, Crumbmaw will come looking for a Cake."'
   ];
@@ -68,25 +213,25 @@ const BL_END = (() => {
       plan: ['The antique Cakelab sourdough starter sits solemnly on a quiet cellar shelf.', 'Sporomaw\'s root-vents rattle red beneath the flagstones — the jar shakes!', 'The starter hums an eerie B-flat note; the panicked junior tech drops their spoon.'] },
     { num: 3, zone: 'Equilibrium Valley', tag: 'T−40h · Sanctuary', col: '#0284c7', title: 'The Control Variables\' Gorge',
       plan: ['Naturalists, Alchemists & Mechanists erupt in a blazing Guild Schism.', 'Neutral Control Variables haul The Unbroken Beaker & Unified Textbook to the gorge.', 'They build the waterwheel & lantern bridge as a sanctuary for unified science.'] },
-    { num: 4, zone: 'Osmosis Fjord', tag: 'T−36h · B2d Osmosis', col: '#0d9488', title: 'The Great Cucumber Brine Leak',
+    { num: 4, zone: 'Osmosis Fjord', tag: 'T−36h · Osmosis', col: '#0d9488', title: 'The Great Cucumber Brine Leak',
       plan: ['Someone stacks hypertonic pickled cucumbers right beside pure freshwater tanks.', 'A Schism tremor tips the barrel — salty brine floods straight into the bay!', 'Water shoots out of cells by osmosis; celery wilts while Sal stares in shock.'] },
-    { num: 5, zone: 'Old Mini Greenhouse', tag: 'T−32h · B2f Plants', col: '#15803d', title: 'The 30 cm Basil Box',
-      plan: ['A modest terracotta herb pot measures a neat 30 cm for B2f plant trials.', 'Overhead, Sporomaw\'s green First-Lab nutrient pipe ruptures in a spray!', 'A 300-foot jungle explodes straight through the conservatory glass roof.'] },
-    { num: 6, zone: 'Sublimation Crags', tag: 'T−28h · C1a States', col: '#0369a1', title: 'Zero Puddle & The Locked Manual',
+    { num: 5, zone: 'Old Mini Greenhouse', tag: 'T−32h · Photosynthesis', col: '#15803d', title: 'The 30 cm Basil Box',
+      plan: ['A modest terracotta herb pot measures a neat 30 cm for plant trials.', 'Overhead, Sporomaw\'s green First-Lab nutrient pipe ruptures in a spray!', 'A 300-foot jungle explodes straight through the conservatory glass roof.'] },
+    { num: 6, zone: 'Sublimation Crags', tag: 'T−28h · Changes of State', col: '#0369a1', title: 'Zero Puddle & The Locked Manual',
       plan: ['During evacuation, the junior tech leaves 4 kg of frosty dry ice on a shelf.', 'Two hours later: sublimating straight to CO₂ gas wisps with ZERO puddle!', 'Meanwhile, The Librarian locks the First-Lab Safety Manual inside Overdue Annex.'] },
-    { num: 7, zone: 'Clockfields', tag: 'T−24h · The 3 cm Gag', col: '#d97706', title: '3 cm Off the Standard Metre!',
+    { num: 7, zone: 'Clockfields', tag: 'T−24h · The 3 cm Mistake', col: '#d97706', title: '3 cm Off the Standard Metre!',
       plan: ['Maintenance drones miscalculate thermal expansion & shave 3 cm off the Metre!', 'Shorter Clockfields pendulums swing fast (and Lab City doors are 3 cm too short!).', 'Everyone in Clockfields is now perpetually 4 minutes early — Tuesday starts early!'] },
-    { num: 8, zone: 'Copper Sulphate Shallows', tag: 'T−20h · C2h Salts', col: '#2563eb', title: 'The 50-Litre Carboy Spill',
-      plan: ['Lockdown panic knocks over a 50 L carboy of white anhydrous CuSO₄ powder.', 'White crystals cascade straight through the Crystal Gallery grate to the beach.', 'First rain hits — the beach flashes ELECTRIC BLUE (CuSO₄·5H₂O) & wakes a boss!'] },
-    { num: 9, zone: 'The Alkali Flats', tag: 'T−16h · C2a Group 1', col: '#dc2626', title: 'NOT Bath Bombs! (Rote\'s Trauma)',
+    { num: 8, zone: 'Copper Sulphate Shallows', tag: 'T−20h · Hydrated Salts', col: '#2563eb', title: 'The 50-Litre Carboy Spill',
+      plan: ['Lockdown panic knocks over a 50 L carboy of white anhydrous CuSO₄ powder.', 'White crystals cascade straight through the Crystal Gallery grate to the beach.', 'First rain hits — the beach flashes ELECTRIC BLUE (CuSO₄·5H₂O) & wakes a guardian!'] },
+    { num: 9, zone: 'The Alkali Flats', tag: 'T−16h · Group 1 Metals', col: '#dc2626', title: 'NOT Bath Bombs! (Rote\'s Trauma)',
       plan: ['An over-eager alchemist drops shiny lithium & potassium chunks into a pool.', 'A lilac flame & H₂ blast rocks the flats — echoing Rote\'s lost-apprentice trauma!', 'Shaken Inspector Rote slams red ink: "SAFETY BULLETIN #9: LOCKDOWN!"'] },
-    { num: 10, zone: 'Static Hills', tag: 'T−12h · P2d / C1d', col: '#7c3aed', title: 'Kevin Escapes His Outer Shell',
+    { num: 10, zone: 'Static Hills', tag: 'T−12h · Static & Shells', col: '#7c3aed', title: 'Kevin Escapes His Outer Shell',
       plan: ['The towering Van de Graaff mast overcharges with crackling purple arcs.', 'ZAP! Kevin the Last Electron is ionised straight out of his outer shell!', 'A smug Noble Gas slams its door: "FULL SHELL — WE NEVER SHARE FLATS."'] },
-    { num: 11, zone: 'Prism Peaks', tag: 'T−8h · P3b Optics', col: '#ca8a04', title: 'Optical Relays & Floating Apples',
+    { num: 11, zone: 'Prism Peaks', tag: 'T−8h · Optics', col: '#ca8a04', title: 'Optical Relays & Floating Apples',
       plan: ['Newtonians align starlight through the Rainbow Arch into a crisp spectrum.', 'Compost Guild calls Crammers "Dead Wood" & accuses Newtonians of showing off!', 'Meanwhile, red apples drift UPWARD ("zero net momentum!") behind Mira.'] },
-    { num: 12, zone: 'Magnetic Badlands', tag: 'T−4h · P6b Magnets', col: '#475569', title: 'The Cracked Monopole Canister',
-      plan: ['Near the dark basalt ridge, a brass monopole canister cracks wide open.', 'YOINK! A steel spanner, iron compass & belt buckle tear through the air!', 'Everything sticks flat to the cliff wall while Bernie applauds in delight.'] },
-    { num: 13, zone: 'Echo Canyons', tag: 'T−2h · P3d Sound', col: '#ea580c', title: '340 m/s Warning Siren',
+    { num: 12, zone: 'Magnetic Badlands', tag: 'T−4h · Electromagnets', col: '#475569', title: 'The Overcharged Electromagnet Core',
+      plan: ['Near the dark basalt ridge, a First-Lab solenoid electromagnet core overloads and cracks.', 'YOINK! Ferromagnetic steel spanners, iron compasses & belt buckles fly across the ridge!', 'Everything sticks flat to the cliff wall while Bernie applauds induced magnetism.'] },
+    { num: 13, zone: 'Echo Canyons', tag: 'T−2h · Sound Waves', col: '#ea580c', title: '340 m/s Warning Siren',
       plan: ['Far beneath the canyon, Magmaw rumbles in the vents — triggering the klaxon!', 'Red soundwave arcs ricochet across the sandstone canyon arch at 340 m/s.', 'The pedantic canyon echoes back — AND corrects someone\'s rounding!'] },
     { num: 14, zone: 'The Syllabus', tag: 'T−0h · Pre-Spec Trio', col: '#b45309', title: 'The Trio & The Ancient Pact',
       plan: ['Crumbmaw rejects 0 kJ/g gold for cake — linked with Magmaw & Sporomaw!', 'Archimedes Cake seals the Ancient Pact while the Pre-Spec Trio stays in balance.', '50 years of hubris + Rote\'s lockdown crack the Seal — Crumbmaw wakes for a Cake!'] }
@@ -205,7 +350,7 @@ const BL_END = (() => {
           bub(84, 10, 'Don\'t tell Sal!', 144, 46, 108) }
       ],
       5: [
-        { cap: '1. Humble 30 cm B2f herb box', art: () =>
+        { cap: '1. Humble 30 cm herb box', art: () =>
           bg('#fef9c3', '#e7e5e4', '#a8a29e', 112) +
           `<rect x="18" y="24" width="168" height="82" fill="#e0f2fe" stroke="#18181b" stroke-width="1.8"/><line x1="102" y1="24" x2="102" y2="106" stroke="#18181b" stroke-width="1.5"/>` +
           sp('mini', 'sc_terrapot', 66, 78, 44, 38) + sp('mini', 'sc_fern', 68, 52, 40, 34) +
@@ -319,7 +464,7 @@ const BL_END = (() => {
           bub(8, 10, 'Not our fault!!', 52, 50, 102) }
       ],
       12: [
-        { cap: '1. Monopole canister cracks open!', art: () =>
+        { cap: '1. Electromagnet core cracks open!', art: () =>
           bg('#cbd5e1', '#52525b', '#27272a', 108) +
           `<ellipse cx="102" cy="84" rx="72" ry="40" fill="none" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5 3"/><ellipse cx="102" cy="84" rx="48" ry="26" fill="none" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="5 3"/>` +
           sp('mini', 'sc_magpole', 72, 52, 60, 60) + sfx(144, 34, 'CRACK!', '#fde047', '#dc2626') },
@@ -406,42 +551,42 @@ const BL_END = (() => {
   ];
 
   const BOSS_INFO = {
-    mito: { name: 'The Misplaced Mitochondrion', sci: 'b', drop: 'crispr', mech: 'Aggressively respires fallen logs & sandwiches into ATP — expose its oxygen limit (B2g)!', empathyArt: '/img/breadventure/px-boss-mito-empathy.jpg?v=20261215', empathyBadge: '✓ CELLULAR RESPIRATION RESOLVED: GLUCOSE + O₂ → CO₂ + H₂O + ENERGY (ATP)', empathyText: 'Understanding washes over the over-caffeinated organelle. Realising it doesn\'t need to panic-respire every passing picnic sandwich, its glowing cristae relax into a warm, steady golden hum in the mossy clearing.' },
-    stoma: { name: 'The Sunken Stoma', sci: 'b', drop: 'stomatahat', mech: 'Inhales CO₂ and blasts high-pressure O₂ gusts — answer B2f photosynthesis & guard-cell questions!' },
-    fluffington: { name: 'Sir Fluffington IV', sci: 'b', drop: 'activwellies', mech: 'Over-bred prize show-pigeon with immense dignity — outwit selective breeding (B5b)!' },
-    timer90: { name: 'The 90-Minute Invigilator', sci: 'p', repGuild: 'rote', drop: 'termboots', mech: 'Glides silently down exam aisles docking marks — show full working!' },
-    mayor: { name: 'The Late Mayor', sci: 'p', drop: 'stopwatch', mech: 'Attacks speed up and slow down with wave frequency (v = fλ, P3b)!', empathyArt: '/img/breadventure/px-boss-late-mayor.jpg?v=20261215', empathyBadge: '✓ WAVE EQUATION RESOLVED: v = f × λ (HIGHER FREQUENCY = SHORTER WAVELENGTH)', empathyText: 'The frantic ticking slows into a calm, steady tock. Realising he was only 4 minutes early because First-Lab drones shaved 3 cm off the Clockfields pendulums, the Mayor tips his top hat and sits down for a well-earned cup of tea.' },
-    compass: { name: 'The North-Pole Monolith', sci: 'p', drop: 'densitybrick', mech: 'Wildly spinning iron compass monolith — align its magnetic field lines (P6b)!' },
-    pentahydrate: { name: 'The Pentahydrate', sci: 'c', drop: 'uiponcho', mech: 'Electric blue CuSO₄·5H₂O in rain; weakens into white anhydrous powder on Bright Sun days!', empathyArt: '/img/breadventure/px-boss-pentahydrate.jpg?v=20261215', empathyBadge: '✓ REVERSIBLE HYDRATION: WHITE ANHYDROUS CuSO₄ + WATER ⇌ BLUE CuSO₄·5H₂O', empathyText: 'With a gentle hiss of sea mist, the Pentahydrate\'s powdery white patches bloom into calm, radiant turquoise crystal. It settles peacefully cross-legged in the tidal shallows as sunlight breaks through the clouds.' },
-    perpetual: { name: 'Perpetual-Motion Golem', sci: 'p', drop: 'thermalhat', mech: 'Claims 110% efficiency — shatter its shield by exposing wasted thermal energy (P4a)!' },
-    halides: { name: 'The Halide Bullies (Cl & Br)', sci: 'c', drop: 'alkalistaff', mech: 'Group 7 displacement thugs — beat them with reactivity order (C2b)!' },
-    reverb: { name: 'The Infinite Reverb', sci: 'p', drop: 'metrestick', mech: 'Stone amphitheatre mouth echoing your attacks back 1 turn later unless damped (P3d)!' }
+    mito: { name: 'The Misplaced Mitochondrion', sci: 'b', drop: 'crispr', mech: 'Aggressively respires fallen logs & sandwiches into ATP — expose its oxygen limit!', empathyArt: '/img/breadventure/px-boss-mito-empathy.webp?v=20261215', empathyBadge: '✓ CELLULAR RESPIRATION RESOLVED: GLUCOSE + O₂ → CO₂ + H₂O + ENERGY (ATP)', empathyText: 'Understanding washes over the over-caffeinated organelle. Realising it doesn\'t need to panic-respire every passing picnic sandwich, its glowing cristae relax into a warm, steady golden hum in the mossy clearing.' },
+    stoma: { name: 'The Sunken Stoma', sci: 'b', drop: 'stomatahat', mech: 'Inhales CO₂ and blasts high-pressure O₂ gusts — calm it with photosynthesis & guard-cell science!', empathyArt: '/img/breadventure/px-boss-stoma.webp?v=20261216c', empathyBadge: '✓ GAS EXCHANGE RESOLVED: GUARD CELLS OPEN IN LIGHT FOR CO₂ UPTAKE & O₂ RELEASE', empathyText: 'The towering leafy guard-cell creature relaxes into a contented smile on the sunlit greenhouse flagstones, exhaling gentle cyan bubbles of oxygen instead of gale-force gusts.' },
+    fluffington: { name: 'Sir Fluffington IV', sci: 'b', drop: 'activwellies', mech: 'Over-bred prize show-pigeon with immense dignity — outwit selective breeding!', empathyArt: '/img/breadventure/px-boss-fluffington.webp?v=20261216c', empathyBadge: '✓ SELECTIVE BREEDING RESOLVED: DESIRED ALLELES CHOSEN OVER GENERATIONS (REDUCES VARIATION)', empathyText: 'Adjusting his brass monocle with immense relief, Sir Fluffington IV settles his impossibly fluffy feathers on the fjord jetty, realising he doesn\'t have to defend his prize rosette from every passing naturalist.' },
+    timer90: { name: 'The 90-Minute Invigilator', sci: 'p', repGuild: 'rote', drop: 'termboots', mech: 'Glides silently down exam aisles docking marks — show full working!', empathyArt: '/img/breadventure/px-boss-invigilator.webp?v=20261216c', empathyBadge: '✓ REAL UNDERSTANDING > ROTE TIMING: CLEAR WORKING & METHOD ALWAYS EARN FULL CREDIT', empathyText: 'The tall hourglass guardian sets its red stopwatch down on the front desk, pauses its golden sand mid-stream, and relaxes with a steaming mug of tea and a digestive biscuit.' },
+    mayor: { name: 'The Late Mayor', sci: 'p', drop: 'stopwatch', mech: 'Attacks speed up and slow down with wave frequency (v = fλ)!', empathyArt: '/img/breadventure/px-boss-late-mayor.webp?v=20261215', empathyBadge: '✓ WAVE EQUATION RESOLVED: v = f × λ (HIGHER FREQUENCY = SHORTER WAVELENGTH)', empathyText: 'The frantic ticking slows into a calm, steady tock. Realising he was only 4 minutes early because First-Lab drones shaved 3 cm off the Clockfields pendulums, the Mayor tips his top hat and sits down for a well-earned cup of tea.' },
+    compass: { name: 'The North-Pole Monolith', sci: 'p', drop: 'densitybrick', mech: 'Wildly spinning iron compass monolith — align its magnetic field lines!', empathyArt: '/img/breadventure/px-boss-compass.webp?v=20261216d', empathyBadge: '✓ MAGNETISM RESOLVED: FIELD LINES RUN NORTH TO SOUTH — EVERY MAGNET ALWAYS HAS TWO POLES', empathyText: 'Its frantic spinning slows to a serene hum as crisp cyan magnetic field lines arch smoothly from red pole to blue pole, letting nearby steel spanners and pocket compasses drift peacefully in orbit.' },
+    pentahydrate: { name: 'The Pentahydrate', sci: 'c', drop: 'uiponcho', mech: 'Electric blue CuSO₄·5H₂O in rain; weakens into white anhydrous powder on Bright Sun days!', empathyArt: '/img/breadventure/px-boss-pentahydrate.webp?v=20261215', empathyBadge: '✓ REVERSIBLE HYDRATION: WHITE ANHYDROUS CuSO₄ + WATER ⇌ BLUE CuSO₄·5H₂O', empathyText: 'With a gentle hiss of sea mist, the Pentahydrate\'s powdery white patches bloom into calm, radiant turquoise crystal. It settles peacefully cross-legged in the tidal shallows as sunlight breaks through the clouds.' },
+    perpetual: { name: 'Perpetual-Motion Golem', sci: 'p', drop: 'thermalhat', mech: 'Claims 110% efficiency — shatter its shield by exposing wasted thermal energy!', empathyArt: '/img/breadventure/px-boss-perpetual.webp?v=20261216d', empathyBadge: '✓ CONSERVATION OF ENERGY RESOLVED: NO MACHINE EXCEEDS 100% — FRICTION ALWAYS DISSIPATES THERMAL ENERGY', empathyText: 'With a relieved clank of brass gears, the Perpetual-Motion Golem sits cross-legged on the mossy overlook and lets gentle white wisps of thermal steam drift off its shoulders — finally accepting it doesn\'t have to spin forever.' },
+    halides: { name: 'The Halide Bullies (Cl & Br)', sci: 'c', drop: 'alkalistaff', mech: 'Group 7 displacement thugs — beat them with reactivity order!', empathyArt: '/img/breadventure/px-boss-halides.webp?v=20261216c', empathyBadge: '✓ GROUP 7 REACTIVITY RESOLVED: MORE REACTIVE HALOGENS DISPLACE LESS REACTIVE HALIDES (Cl > Br > I)', empathyText: 'Chlorine and Bromine call off their salt-flat turf war and sit cross-legged sharing a teapot on the sparkling crust, happily letting gentle purple iodine bubbles drift past in peace.' },
+    reverb: { name: 'The Infinite Reverb', sci: 'p', drop: 'metrestick', mech: 'Stone amphitheatre mouth echoing your attacks back 1 turn later unless damped!', empathyArt: '/img/breadventure/px-boss-reverb.webp?v=20261216d', empathyBadge: '✓ SOUND WAVES RESOLVED: REFLECTED ECHOES LOSE AMPLITUDE AS ENERGY IS ABSORBED BY SOFT SURFACES', empathyText: 'The carved canyon arch softens its deafening 340 m/s echoes into one warm, gentle golden hum rippling calmly across the canyon pool while two little bats nod off peacefully overhead.' }
   };
 
-  /* 9 Locked Round 9 Solo Den Mobs + 12 Approved Expansion Wild Creatures (2-question bite-sized fights, +25c & +15 Rep!) */
+  /* Wild Continent Creatures (2-question bite-sized encounters, +25c & +15 Rep!) */
   const DEN_INFO = {
-    bee: { name: 'The Pollinator Bouncer', sci: 'b', mech: 'Massive bumblebee in sunglasses checking pollen passes (B3a).' },
-    celery: { name: 'The Wilted Celery Stalk', sci: 'b', mech: 'Floppy vegetable that perks up into a crunchy club in freshwater (B2d).' },
-    plasmid: { name: 'The Runaway Plasmid', sci: 'b', mech: 'Glowing DNA ring rolling down corridors trying to splice into lab coats (B5c).' },
-    fern: { name: 'The Over-Watered Fern', sci: 'b', mech: 'Dripping xylem water everywhere and apologising profusely (B2e).' },
-    lithium: { name: 'The Fizzing Lithium Pebble', sci: 'c', mech: 'Skitters across wet salt-pans leaving hydrogen bubbles (C2a).' },
-    penny: { name: 'The Tarnished Copper Penny', sci: 'c', mech: 'Grumpy unreactive metal who refuses to displace anyone (C2d).' },
-    badger: { name: 'The Three-Coat Badger (α/β/γ)', sci: 'p', mech: 'Wears paper, tin foil, and a comically heavy lead overcoat (P7c).' },
-    protractor: { name: 'The Uncalibrated Protractor', sci: 'p', mech: 'Insists every 90° angle is 87° and bends attacks off-target (P3b).' },
+    bee: { name: 'The Pollinator Bouncer', sci: 'b', mech: 'Massive bumblebee in sunglasses checking pollen passes.' },
+    celery: { name: 'The Wilted Celery Stalk', sci: 'b', mech: 'Floppy vegetable that perks up into a crunchy club in freshwater.' },
+    plasmid: { name: 'The Runaway Plasmid', sci: 'b', mech: 'Glowing DNA ring rolling down corridors trying to splice into lab coats.' },
+    fern: { name: 'The Over-Watered Fern', sci: 'b', mech: 'Dripping xylem water everywhere and apologising profusely.' },
+    lithium: { name: 'The Fizzing Lithium Pebble', sci: 'c', mech: 'Skitters across wet salt-pans leaving hydrogen bubbles.' },
+    penny: { name: 'The Tarnished Copper Penny', sci: 'c', mech: 'Grumpy unreactive metal who refuses to displace anyone.' },
+    badger: { name: 'The Three-Coat Badger (α/β/γ)', sci: 'p', mech: 'Wears paper, tin foil, and a comically heavy lead overcoat.' },
+    cardigan: { name: 'The Static Cardigan', sci: 'p', mech: 'Crackling purple wool jumper convinced friction creates brand-new electrons out of thin air — remind it charge is only transferred!' },
+    protractor: { name: 'The Uncalibrated Protractor', sci: 'p', mech: 'Insists every 90° angle is 87° and bends attacks off-target.' },
     margin: { name: 'The Margin Gremlin', sci: 'p', repGuild: 'rote', mech: 'Screeches furiously if your foot crosses within 2 cm of a hex edge.' },
-    // 12 Approved Expansion Wild Creatures (matching studio art in exp-sprites.js!)
-    lilypad: { name: 'The Thing Under the Lily Pad', sci: 'b', wild: true, mech: 'Pond-ecosystem mystery beneath Jungle Lagoon insisting plants don\'t respire at night (B4a).' },
-    denatured: { name: 'The Denatured Protein', sci: 'b', wild: true, mech: 'Overheated enzyme convinced boiling makes reactions faster forever — its active site changed shape (B2c)!' },
-    amoeba: { name: 'The Over-Qualified Amoeba', sci: 'b', wild: true, mech: 'Single-celled scholar bragging about its huge surface-area-to-volume ratio for diffusion (B2d).' },
-    raisin: { name: 'The Plasmolysed Raisin', sci: 'b', wild: true, mech: 'Shrivelled grape weeping water down Osmosis Fjord\'s salty concentration gradient (B2d).' },
-    catalyst: { name: 'The Catalyst Gremlin', sci: 'c', wild: true, mech: 'Speeds up nearby reactions by lowering activation energy — and smugly remains chemically unchanged (C3c).' },
-    chameleon: { name: 'The Chromatography Chameleon', sci: 'c', wild: true, mech: 'Splits into separate cyan and yellow solvent spots every time it steps in a puddle (C1b).' },
-    bunsen: { name: 'The Unattended Bunsen', sci: 'c', wild: true, mech: 'Flickers anxiously between yellow safety flame and roaring blue flame until you check the air hole (C4b).' },
-    sloth: { name: 'The Fractional Sloth', sci: 'c', wild: true, mech: 'Thick, viscous long-chain hydrocarbon clinging lazily to the bottom of the fractionating tower (C4b).' },
-    shadow: { name: 'The Stray Shadow', sci: 'p', wild: true, mech: 'Detached shadow that refuses to curve around walls because light travels in straight lines (P3b).' },
-    aether: { name: 'The Ghost of the Aether', sci: 'p', wild: true, mech: 'Confused Victorian phantom insisting electromagnetic waves need an invisible medium to cross space (P3c).' },
-    echobat: { name: 'The Echo-Chamber Bat', sci: 'p', wild: true, mech: 'Fires ultrasonic clicks and waits for 2d = v × t before swooping down the canyon (P3d).' },
-    friction: { name: 'Sir Friction', sci: 'p', wild: true, mech: 'Rusty iron knight who opposes every motion and turns kinetic energy straight into thermal heat (P1b).' }
+    lilypad: { name: 'The Thing Under the Lily Pad', sci: 'b', wild: true, mech: 'Pond-ecosystem mystery beneath Jungle Lagoon insisting plants don\'t respire at night.' },
+    denatured: { name: 'The Denatured Protein', sci: 'b', wild: true, mech: 'Overheated enzyme convinced boiling makes reactions faster forever — its active site changed shape!' },
+    amoeba: { name: 'The Over-Qualified Amoeba', sci: 'b', wild: true, mech: 'Single-celled scholar bragging about its huge surface-area-to-volume ratio for diffusion.' },
+    raisin: { name: 'The Plasmolysed Raisin', sci: 'b', wild: true, mech: 'Shrivelled grape weeping water down Osmosis Fjord\'s salty concentration gradient.' },
+    catalyst: { name: 'The Catalyst Gremlin', sci: 'c', wild: true, mech: 'Speeds up nearby reactions by lowering activation energy — and smugly remains chemically unchanged.' },
+    chameleon: { name: 'The Chromatography Chameleon', sci: 'c', wild: true, mech: 'Splits into separate cyan and yellow solvent spots every time it steps in a puddle.' },
+    bunsen: { name: 'The Unattended Bunsen', sci: 'c', wild: true, mech: 'Flickers anxiously between yellow safety flame and roaring blue flame until you check the air hole.' },
+    sloth: { name: 'The Fractional Sloth', sci: 'c', wild: true, mech: 'Thick, viscous long-chain hydrocarbon clinging lazily to the bottom of the fractionating tower.' },
+    shadow: { name: 'The Stray Shadow', sci: 'p', wild: true, mech: 'Detached shadow that refuses to curve around walls because light travels in straight lines.' },
+    aether: { name: 'The Ghost of the Aether', sci: 'p', wild: true, mech: 'Confused Victorian phantom insisting electromagnetic waves need an invisible medium to cross space.' },
+    echobat: { name: 'The Echo-Chamber Bat', sci: 'p', wild: true, mech: 'Fires ultrasonic clicks and waits for 2d = v × t before swooping down the canyon.' },
+    friction: { name: 'Sir Friction', sci: 'p', wild: true, mech: 'Rusty iron knight who opposes every motion and turns kinetic energy straight into thermal heat.' }
   };
 
   function load() {
@@ -518,20 +663,21 @@ const BL_END = (() => {
 
       panelEl.innerHTML = `<div style="background:#f6f4ee;color:#111;border-bottom:2px solid #111;padding:11px 14px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <b>⛓️ Multi-Zone Quest Chains &amp; 14 First-Lab Sticky Notes (${foundSet.size}/14 Found)</b>
+          <b>🧭 Continent Expeditions &amp; 14 First-Lab Sticky Notes (${foundSet.size}/14 Found)</b>
           <button type="button" id="chClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
         </div>
         ${chainMsg ? `<div style="padding:6px 9px;background:#dcfce7;border:1.5px solid #16a34a;font-size:12.5px;font-weight:700;color:#14532d;margin-bottom:8px">${chainMsg}</div>` : ''}
         ${quizHtml}
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-bottom:10px">${CHAINS.map(c => {
+          const tot = c.steps.length;
           const prog = s.chains[c.id] || 0;
-          const needBiome = c.biomes[prog];
-          const visitedOk = prog >= 3 || isDev || hasVisitedBiome(s, needBiome);
+          const needBiome = c.biomes[prog] || c.biomes[c.biomes.length - 1];
+          const visitedOk = prog >= tot || isDev || hasVisitedBiome(s, needBiome);
           return `<div style="border:2px solid #111;background:#fff;padding:8px 10px">
-            <div style="display:flex;justify-content:space-between"><b>${c.name}</b><span style="font:800 11px ui-monospace,monospace;background:#111;color:#facc15;padding:2px 6px">${prog}/3</span></div>
+            <div style="display:flex;justify-content:space-between;gap:6px"><b>${c.name}</b><span style="font:800 11px ui-monospace,monospace;background:#111;color:#facc15;padding:2px 6px;flex:none">${prog}/${tot}</span></div>
             <ol style="margin:5px 0 6px 18px;font-size:12.5px">${c.steps.map((st, i) => `<li style="color:${i < prog ? '#16a34a' : '#27272a'};text-decoration:${i < prog ? 'line-through' : 'none'}">${st}</li>`).join('')}</ol>
             <div style="font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:6px">${c.reward}</div>
-            <button type="button" data-cadv="${c.id}" ${prog >= 3 || !visitedOk ? 'disabled' : ''} style="padding:4px 9px;font:700 12px Barlow;border:1.5px solid #111;background:${prog >= 3 ? '#dcfce7' : visitedOk ? '#fde047' : '#e5e7eb'};cursor:${prog >= 3 || !visitedOk ? 'default' : 'pointer'}">${prog >= 3 ? 'Chain Complete ✓' : visitedOk ? `Solve Step ${prog + 1} Check →` : `🔒 Explore ${needBiome.toUpperCase()} first`}</button>
+            <button type="button" data-cadv="${c.id}" ${prog >= tot || !visitedOk ? 'disabled' : ''} style="padding:4px 9px;font:700 12px Barlow;border:1.5px solid #111;background:${prog >= tot ? '#dcfce7' : visitedOk ? '#fde047' : '#e5e7eb'};cursor:${prog >= tot || !visitedOk ? 'default' : 'pointer'}">${prog >= tot ? 'Chain Complete ✓' : visitedOk ? `Solve Step ${prog + 1} Check →` : `🔒 Explore ${needBiome.toUpperCase()} first`}</button>
           </div>`;
         }).join('')}</div>
         <details><summary style="font-weight:800;cursor:pointer;font-size:13px">📜 First-Lab Sticky Notes Archive &amp; Mini-Comics (${foundSet.size}/14 uncovered)</summary>
@@ -551,7 +697,7 @@ const BL_END = (() => {
         const c = CHAINS.find(x => x.id === b.dataset.cadv);
         if (!c) return;
         const prog = s.chains[c.id] || 0;
-        if (prog >= 3) return;
+        if (prog >= c.steps.length) return;
         activeQuiz = { chain: c, step: prog, q: pickQs(c.sci, 1)[0] };
         draw();
       });
@@ -562,16 +708,19 @@ const BL_END = (() => {
         if (picked && picked.ok) {
           const curS = load();
           const c = activeQuiz.chain;
-          const next = Math.min(3, (curS.chains[c.id] || 0) + 1);
+          const tot = c.steps.length;
+          const next = Math.min(tot, (curS.chains[c.id] || 0) + 1);
           curS.chains[c.id] = next;
-          if (next >= 3 && c.unlockQuest && !curS.questsDone.includes(c.unlockQuest)) curS.questsDone.push(c.unlockQuest);
+          if (next >= tot && c.unlockQuest && !curS.questsDone.includes(c.unlockQuest)) curS.questsDone.push(c.unlockQuest);
           save(curS);
-          if (next >= 3 && typeof BL_SYS !== 'undefined') {
+          if (next >= tot && typeof BL_SYS !== 'undefined') {
             const sciKey = c.sci === 'b' ? 'bio' : c.sci === 'c' ? 'chem' : 'phys';
-            const aw = BL_SYS.award({ coins: 80, sci: sciKey, rep: 30, onceKey: 'chain:' + c.id, permanent: true });
-            chainMsg = `🏆 ${c.name} COMPLETE! ${aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Reward already claimed!'}`;
+            const aw = BL_SYS.award({ coins: c.coins || 80, sci: sciKey, rep: 35, onceKey: 'chain:' + c.id, permanent: true });
+            const dr = c.drop && BL_SYS.grantWearable ? BL_SYS.grantWearable(c.drop) : null;
+            const dropTxt = dr && dr.ok && !dr.already ? ` · 🎁 Wardrobe Drop: ${dr.name}!` : '';
+            chainMsg = `🏆 ${c.name} COMPLETE! ${aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Reward already claimed!'}${dropTxt}`;
           } else {
-            chainMsg = `✓ Completed Step ${next}/3 of ${c.name}!`;
+            chainMsg = `✓ Completed Step ${next}/${tot} of ${c.name}!`;
           }
           activeQuiz = null;
           draw();
@@ -606,9 +755,13 @@ const BL_END = (() => {
     const hasCatOrSalt = s.activeFamiliar === 'cat' || s.activeFamiliar === 'saltcrystal';
     const hasHighlighter = (s.charms || []).includes('highlighter') || s.activeClass === 'litmus';
     const isPrismClass = s.activeClass === 'prism' && ['perpetual', 'compass', 'reverb', 'timer90'].includes(bossId);
+    const isTeslaFam = s.activeFamiliar === 'teslacoil' && (b.sci === 'p' || b.sci === 'c');
     const isCandClass = s.activeClass === 'candidate';
     const isExoClass = s.activeClass === 'exo';
-    const startHp = Math.max(1, (isDryPent ? 2 : 3) - (useAnhydrous ? 1 : 0) - (isWetBonus ? 1 : 0) - (isPrismClass ? 1 : 0));
+    // Scale Mainland Boss HP & payouts by Ring (Ring 1 = 3 HP/75c/35 Rep, Ring 2 = 4 HP/95c/45 Rep, Ring 3 = 5 HP/120c/60 Rep)
+    const bossRing = ['mito', 'pentahydrate', 'mayor'].includes(bossId) ? 1 : ['stoma', 'fluffington', 'halides'].includes(bossId) ? 2 : 3;
+    const baseHp = bossRing === 1 ? 3 : bossRing === 2 ? 4 : 5;
+    const startHp = Math.max(1, baseHp - (isDryPent ? 1 : 0) - (useAnhydrous ? 1 : 0) - (isWetBonus ? 1 : 0) - (isPrismClass ? 1 : 0) - (isTeslaFam ? 1 : 0));
     const seenIds = new Set();
     const qs = pickQs(b.sci, startHp);
     qs.forEach(x => { if (x.raw && x.raw.id) seenIds.add(x.raw.id); });
@@ -622,14 +775,15 @@ const BL_END = (() => {
       const buffs = [
         isDryPent ? '☀️ Dry Sun (−1 HP)' : '',
         useAnhydrous ? '🧪 Anhydrous Pouch (−1 HP)' : '',
-        isWetBonus ? '⚡ Nervous Potassium (−1 HP)' : '',
+        isWetBonus ? '💧 Sodium Fizz-Slime (−1 HP)' : '',
         isPrismClass ? '🌈 Prism Striker (−1 HP)' : '',
+        isTeslaFam ? '⚡ Pocket Van de Graaff (−1 HP)' : '',
         exoCharged ? '🔥 Exothermic Spike Ready (2× hit!)' : '',
         shieldLeft > 0 ? `🛡️ ${shieldLeft} Boss Shield${shieldLeft > 1 ? 's' : ''}` : ''
       ].filter(Boolean).join(' · ');
       panelEl.innerHTML = `<div style="background:#1c1917;color:#fff;border-bottom:2px solid #facc15;padding:12px 14px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
-          <b style="color:#facc15;font-size:16px">⚔️ ZONE BOSS: ${b.name}${buffs ? ` <span style="font-size:12px;color:#fde68a">(${buffs})</span>` : ''}</b>
+          <b style="color:#facc15;font-size:16px">⚔️ ${b.name}${buffs ? ` <span style="font-size:12px;color:#fde68a">(${buffs})</span>` : ''}</b>
           <button type="button" id="bsClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #facc15;background:#111;color:#fff;cursor:pointer">✕ Retreat</button>
         </div>
         <div style="font-size:13px;color:#e5e5e5;margin-bottom:8px">${b.mech} · <b>Boss HP:</b> ${'❤️'.repeat(Math.max(0, hp)) || '💀 DEFEATED!'}</div>
@@ -667,7 +821,9 @@ const BL_END = (() => {
             if (!curS.bossesDefeated.includes(bossId)) { curS.bossesDefeated.push(bossId); save(curS); }
             if (typeof BL_SYS !== 'undefined') {
               const sciKey = b.repGuild || (b.sci === 'b' ? 'bio' : b.sci === 'c' ? 'chem' : 'phys');
-              const aw = BL_SYS.award({ coins: 85, sci: sciKey, rep: 45, onceKey: 'boss:' + bossId });
+              const bCoins = bossRing === 1 ? 75 : bossRing === 2 ? 95 : 120;
+              const bRep = bossRing === 1 ? 35 : bossRing === 2 ? 45 : 60;
+              const aw = BL_SYS.award({ coins: bCoins, sci: sciKey, rep: bRep, onceKey: 'boss:' + bossId });
               const dr = b.drop && BL_SYS.grantWearable ? BL_SYS.grantWearable(b.drop) : null;
               const dropTxt = dr && dr.ok ? (dr.already ? ` · 🎒 ${dr.name} (already in Wardrobe)` : ` · 🎁 Wardrobe Drop: <b>${dr.name}</b>!`) : '';
               rewardNote = (aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Daily boss loot already claimed — respawns tomorrow!') + dropTxt;
@@ -783,7 +939,7 @@ const BL_END = (() => {
           <button type="button" id="flClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
         </div>
         <div style="margin-bottom:8px;border:2px solid #111;border-radius:3px;overflow:hidden;background:#0f172a">
-          <img src="/img/breadventure/px-firstlab-marv42.jpg?v=20261215b" alt="M.A.R.V.-42 antique emerald CRT terminal beside dripping pipe and sourdough starter in the Buried First Lab" style="display:block;width:100%;max-height:190px;object-fit:cover;image-rendering:pixelated">
+          <img src="/img/breadventure/px-firstlab-marv42.webp?v=20261215b" alt="M.A.R.V.-42 antique emerald CRT terminal beside dripping pipe and sourdough starter in the Buried First Lab" style="display:block;width:100%;max-height:190px;object-fit:cover;image-rendering:pixelated">
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;font:800 11px Barlow;text-transform:uppercase">
           ${stages.map((lbl, i) => `<span style="padding:3px 7px;border:1.5px solid #111;background:${st === i ? '#facc15' : i < st ? '#dcfce7' : '#e5e7eb'}">${lbl}</span>`).join('')}
@@ -857,7 +1013,7 @@ const BL_END = (() => {
       const done = hp <= 0, q = qs[qi % qs.length];
       panelEl.innerHTML = `<div style="background:#18181b;color:#fff;border-bottom:2px solid #38bdf8;padding:11px 14px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
-          <b style="color:#38bdf8;font-size:15.5px">👾 SOLO DEN: ${d.name}${glueLeft ? ' <span style="font-size:11.5px;color:#fde047">(🧴 Glue Stick Ready)</span>' : ''}</b>
+          <b style="color:#38bdf8;font-size:15.5px">👾 ${d.name}${glueLeft ? ' <span style="font-size:11.5px;color:#fde047">(🧴 Glue Stick Ready)</span>' : ''}</b>
           <button type="button" id="dnClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #38bdf8;background:#111;color:#fff;cursor:pointer">✕ Retreat</button>
         </div>
         <div style="font-size:13px;color:#e5e5e5;margin-bottom:8px">${d.mech} · <b>HP:</b> ${'💙'.repeat(Math.max(0, hp)) || '✓ CLEARED!'}</div>
@@ -881,17 +1037,6 @@ const BL_END = (() => {
               rewardNote = aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep!${aw.rankedUp || ''}` : 'Already cleared today — respawns tomorrow!';
             }
             if (onUpdate) onUpdate();
-            if (b.empathyArt && typeof ADV !== 'undefined' && ADV.storyPopup) {
-              ADV.storyPopup({
-                kicker: 'Mainland Boss Calmed · Misconception Empathy',
-                title: `${b.name} Calms Down`,
-                theme: 'empathy',
-                panel: b.empathyArt,
-                badge: b.empathyBadge || '✓ SCIENCE TRUTH UNLOCKED',
-                body: `<p>${b.empathyText || b.mech}</p><p><b>Reward:</b> ${rewardNote}</p>`,
-                btn: 'Continue exploring →'
-              });
-            }
           }
           draw();
         } else if (glueLeft > 0) {
@@ -936,7 +1081,7 @@ const BL_END = (() => {
     function draw() {
       panelEl.innerHTML = `<div style="background:#0f172a;color:#fff;border-bottom:2px solid #38bdf8;padding:11px 14px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-          <b style="color:#38bdf8;font-size:15.5px">👣 ROAMING ENCOUNTER: ${esc(rm.npc.name)}</b>
+          <b style="color:#38bdf8;font-size:15.5px">👣 TRAVELLER SPOTTED: ${esc(rm.npc.name)}</b>
           <button type="button" id="rmClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #38bdf8;background:#111;color:#fff;cursor:pointer">✕ Close</button>
         </div>
         <div style="display:flex;gap:10px;align-items:center;margin-bottom:9px;background:#1e293b;border:1.5px solid #334155;padding:8px 10px">
@@ -985,10 +1130,11 @@ const BL_END = (() => {
     draw();
   }
 
-  function openNoticeboard(board, panelEl, onUpdate) {
+  function openNoticeboard(board, panelEl, onUpdate, opts = {}) {
     if (!board || !panelEl) return;
     panelEl.hidden = false;
-    let activeB = null, activeQ = null, msg = '';
+    let tab = opts.defaultTab || 'bounties';
+    let activeB = null, activeQ = null, activeSO = null, soQs = [], soStep = 0, msg = '';
     const seenIds = new Set();
     function draw() {
       const s = load();
@@ -999,14 +1145,29 @@ const BL_END = (() => {
         <div style="display:grid;gap:5px">${activeQ.opts.map((o, i) => `<button type="button" data-nbq="${i}" style="text-align:left;padding:6px 9px;font:700 13px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
         <div id="nbFb" style="margin-top:5px;font-size:12.5px;font-weight:700;color:#dc2626"></div>
       </div>` : '';
+      const soQ = activeSO && soQs[soStep];
+      const soQuizBox = activeSO && soQ ? `<div style="border:2px solid #4f46e5;background:#eef2ff;padding:10px 12px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <b style="font-size:13px;color:#312e81">📦 ${activeSO.title} · Stage ${soStep + 1} of 3</b>
+          <span style="font:800 11px ui-monospace,monospace;background:#4f46e5;color:#fff;padding:1px 7px;border-radius:3px">${'●'.repeat(soStep)}${'○'.repeat(3 - soStep)}</span>
+        </div>
+        ${soQ.fig ? `<div style="margin-bottom:6px">${soQ.fig}</div>` : ''}
+        <div style="font-size:14px;font-weight:700;margin-bottom:6px">${soQ.q}</div>
+        <div style="display:grid;gap:5px">${soQ.opts.map((o, i) => `<button type="button" data-soq="${i}" style="text-align:left;padding:6px 9px;font:700 13px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+        <div id="soFb" style="margin-top:5px;font-size:12.5px;font-weight:700;color:#dc2626"></div>
+      </div>` : '';
+      const tabBtn = (id, lbl) => `<button type="button" data-nbtab="${id}" style="padding:4px 10px;font:800 12px Barlow;border:1.5px solid #111;background:${tab === id ? '#facc15' : '#fff'};color:#111;cursor:pointer">${lbl}</button>`;
       panelEl.innerHTML = `<div style="background:#fefce8;color:#111;border-bottom:2px solid #111;padding:11px 14px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <b>📋 Weekly Noticeboard (${board.week} · Zero-Admin Auto-Rotation)</b>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <b>📋 Lab City Noticeboard (${board.week})</b>
+            ${tabBtn('bounties', '📌 3 Weekly Bounties (40c)')}
+            ${tabBtn('orders', '📦 4 Special Orders (135–160c!)')}
+          </div>
           <button type="button" id="nbClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
         </div>
         ${msg ? `<div style="padding:6px 9px;background:#dcfce7;border:1.5px solid #16a34a;font-size:12.5px;font-weight:700;color:#14532d;margin-bottom:8px">${msg}</div>` : ''}
-        ${quizBox}
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px">${board.items.map((b, i) => {
+        ${tab === 'bounties' ? `${quizBox}<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px">${board.items.map((b, i) => {
           const wkKey = 'nb:' + board.week + ':' + b.id;
           const done = !!(s.claimedToday && s.claimedToday[wkKey]);
           return `<div style="border:1.5px solid #111;background:${done ? '#dcfce7' : '#fff'};padding:8px 10px">
@@ -1015,10 +1176,20 @@ const BL_END = (() => {
             <div style="font-size:12px;font-weight:700;color:#b45309;margin-bottom:6px">${b.reward}</div>
             <button type="button" data-nbs="${i}" ${done ? 'disabled' : ''} style="padding:4px 8px;font:700 12px Barlow;border:1.5px solid #111;background:${done ? '#16a34a' : '#fde047'};color:${done ? '#fff' : '#111'};cursor:${done ? 'default' : 'pointer'}">${done ? 'Claimed This Week ✓' : 'Accept Bounty →'}</button>
           </div>`;
-        }).join('')}</div>
+        }).join('')}</div>` : `${soQuizBox}<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px">${SPECIAL_ORDERS.map((so, i) => {
+          const wkKey = 'so:' + board.week + ':' + so.id;
+          const done = !!(s.claimedToday && s.claimedToday[wkKey]);
+          return `<div style="border:2px solid #4f46e5;background:${done ? '#dcfce7' : '#fff'};padding:8px 10px">
+            <div style="display:flex;justify-content:space-between;gap:4px"><b>${so.title}</b><span style="font:800 11px ui-monospace,monospace;background:#4f46e5;color:#fff;padding:1px 6px">+${so.coins}c</span></div>
+            <div style="font-size:11.5px;color:#4f46e5;font-weight:700;margin-top:2px">🧭 ${so.stops}</div>
+            <div style="font-size:12px;color:#52525b;margin:3px 0 6px">${so.desc}</div>
+            <button type="button" data-sos="${i}" ${done ? 'disabled' : ''} style="padding:4px 8px;font:800 12px Barlow;border:1.5px solid #111;background:${done ? '#16a34a' : '#fde047'};color:${done ? '#fff' : '#111'};cursor:${done ? 'default' : 'pointer'}">${done ? 'Completed This Week ✓' : 'Start 3-Stage Order →'}</button>
+          </div>`;
+        }).join('')}</div>`}
       </div>`;
       const nbCl = panelEl.querySelector('#nbClose');
       if (nbCl) nbCl.onclick = () => { panelEl.hidden = true; };
+      panelEl.querySelectorAll('[data-nbtab]').forEach(b => b.onclick = () => { tab = b.dataset.nbtab; activeB = null; activeQ = null; activeSO = null; draw(); });
       panelEl.querySelectorAll('[data-nbs]').forEach(btn => btn.onclick = () => {
         activeB = board.items[+btn.dataset.nbs];
         if (!activeB) return;
@@ -1054,6 +1225,46 @@ const BL_END = (() => {
           }
         }
       });
+      panelEl.querySelectorAll('[data-sos]').forEach(btn => btn.onclick = () => {
+        activeSO = SPECIAL_ORDERS[+btn.dataset.sos];
+        if (!activeSO) return;
+        soStep = 0;
+        soQs = pickQs(activeSO.sci, 3, seenIds);
+        soQs.forEach(q => { if (q.raw && q.raw.id) seenIds.add(q.raw.id); });
+        draw();
+      });
+      panelEl.querySelectorAll('[data-soq]').forEach(btn => btn.onclick = () => {
+        if (!activeSO || !soQs[soStep]) return;
+        const curQ = soQs[soStep], picked = curQ.opts[+btn.dataset.soq];
+        recordSpecQ(curQ, !!(picked && picked.ok));
+        if (picked && picked.ok) {
+          soStep++;
+          if (soStep >= 3) {
+            const wkKey = 'so:' + board.week + ':' + activeSO.id;
+            const gKey = activeSO.sci === 'b' ? 'bio' : activeSO.sci === 'c' ? 'chem' : 'phys';
+            if (typeof BL_SYS !== 'undefined') {
+              const aw = BL_SYS.award({ coins: activeSO.coins, sci: gKey, rep: 40, onceKey: wkKey, permanent: true });
+              msg = aw.ok ? `🏆 Special Order Complete (${activeSO.title})! +${aw.coins}c & +${aw.rep} ${gKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Special Order already completed this week!';
+            }
+            activeSO = null; soQs = []; soStep = 0;
+            if (onUpdate) onUpdate();
+          }
+          draw();
+        } else {
+          panelEl.querySelectorAll('[data-soq]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+          const fb = panelEl.querySelector('#soFb');
+          if (fb) {
+            fb.innerHTML = `Not quite! ${curQ.x ? '<span style="color:#111">' + curQ.x + '</span> ' : ''}<button type="button" id="soFresh" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#fde047;color:#111;cursor:pointer">Try fresh question →</button>`;
+            const sf = panelEl.querySelector('#soFresh');
+            if (sf) sf.onclick = () => {
+              const nq = pickQs(activeSO.sci, 1, seenIds)[0];
+              if (nq.raw && nq.raw.id) seenIds.add(nq.raw.id);
+              soQs[soStep] = nq;
+              draw();
+            };
+          }
+        }
+      });
     }
     draw();
   }
@@ -1061,7 +1272,7 @@ const BL_END = (() => {
   /* ==================== LAB CITY 4 PLOT-DRIVEN GATES (POKÉMON SAFFRON-CITY STYLE — ZERO QUESTION-ONLY GATES!) ==================== */
   const CITY_GATES = {
     west: {
-      id: 'west', dir: 'West Gate', c: 22, r: 18, art: '/img/breadventure/px-labcity-gate-west.jpg?v=20261215b', name: 'Lab City West Gate · Invasive-Weed Quarantine', repGuild: 'bio', rewardCoins: 40, rewardRep: 20,
+      id: 'west', dir: 'West Gate', c: 22, r: 18, art: '/img/breadventure/px-labcity-gate-west.webp?v=20261215b', name: 'Lab City West Gate · Invasive-Weed Quarantine', repGuild: 'bio', rewardCoins: 40, rewardRep: 20,
       guard: 'Compost Gatekeeper Bramble',
       badge: '🌿 WEST GATE: PRESSED SPECIMEN PERMIT REQUIRED (PLOT QUEST)',
       line: '"Hold it! Nobody passes between Deep Fungal Woods and Lab City without Granny Mycelia\'s Pressed Specimen Permit. Go prove you know real biology roots from feral Sporomaw weeds first!"',
@@ -1078,7 +1289,7 @@ const BL_END = (() => {
       presentLabel: '🌿 Present Pressed Specimen Permit & Open West Gate'
     },
     south: {
-      id: 'south', dir: 'South Gate', c: 33, r: 20, art: '/img/breadventure/px-labcity-gate-south.jpg?v=20261215b', name: 'Lab City South Gate · pH 6 vs. pH 7 Quarantine', repGuild: 'chem', rewardCoins: 40, rewardRep: 20,
+      id: 'south', dir: 'South Gate', c: 33, r: 20, art: '/img/breadventure/px-labcity-gate-south.webp?v=20261215b', name: 'Lab City South Gate · pH 6 vs. pH 7 Quarantine', repGuild: 'chem', rewardCoins: 40, rewardRep: 20,
       guard: 'Periodic Inspectors Litmus & Phenol',
       badge: '🧪 SOUTH GATE: CALIBRATED pH 7 KIT REQUIRED (PLOT QUEST)',
       line: '"Do NOT step on that damp cobblestone! My colleague insists it\'s neutral pH 7, while my strips say acidic pH 6! Bring us an exact pH 7 reference sample from Distilla\'s Café AND a calibrated Indicator Vial from Periodic League Hall!"',
@@ -1094,7 +1305,7 @@ const BL_END = (() => {
       presentLabel: '🧪 Present Calibrated pH 7 Kit & Open South Gate'
     },
     east: {
-      id: 'east', dir: 'East Gate', c: 34, r: 17, art: '/img/breadventure/px-labcity-gate-east.jpg?v=20261215b', name: 'Lab City East Gate · The 3 cm Clipboard Jam', repGuild: 'phys', rewardCoins: 45, rewardRep: 20,
+      id: 'east', dir: 'East Gate', c: 34, r: 17, art: '/img/breadventure/px-labcity-gate-east.webp?v=20261215b', name: 'Lab City East Gate · The 3 cm Clipboard Jam', repGuild: 'phys', rewardCoins: 45, rewardRep: 20,
       guard: 'Newtonian Gate-Guard Pip-Junior',
       badge: '📏 EAST GATE: 97 CM FOLDING CLIPBOARD RIG REQUIRED (PLOT QUEST)',
       line: '"First-Lab drones shaved 3 cm off the Standard Metre, so this doorway is 3 cm narrower than my regulation 1.00 m clipboard! I can\'t bend it without Professor Cake\'s report, a Folding Brass Hinge from the Foundry, AND a 3 cm Waiver from the Assay Office!"',
@@ -1111,7 +1322,7 @@ const BL_END = (() => {
       presentLabel: '📐 Fit 97 cm Folding Clipboard Rig & Open East Gate'
     },
     north: {
-      id: 'north', dir: 'North Gate', c: 27, r: 12, art: '/img/breadventure/px-labcity-gate-north.jpg?v=20261215b', name: 'Lab City North Gate · Form 42-B in Black Ink', repGuild: 'rote', rewardCoins: 50, rewardRep: 25,
+      id: 'north', dir: 'North Gate', c: 27, r: 12, art: '/img/breadventure/px-labcity-gate-north.webp?v=20261215b', name: 'Lab City North Gate · Form 42-B in Black Ink', repGuild: 'rote', rewardCoins: 50, rewardRep: 25,
       guard: 'Over-Polite Clerk (Crammer\'s Guild)',
       badge: '📋 NORTH GATE: NOTARISED FORM 42-B OR VANCE\'S PASS (PLOT QUEST)',
       line: '"Terribly sorry to trouble you, candidate! Northern passage toward Equilibrium Valley & The Syllabus requires EITHER Prefect Vance\'s Stamped Pass from Clockfields OR a full Form 42-B filled in Carbon-Black Ink and notarised at Till & Bell\'s Mall!"',
@@ -1482,11 +1693,25 @@ const BL_END = (() => {
                 : `<div style="font-size:12px;font-weight:700;color:#0369a1">Explore ${4 - corners.length} more outer corner${4 - corners.length === 1 ? '' : 's'}!</div>`}
           </div>
         </div>
+        <div style="margin-top:10px;padding-top:8px;border-top:2px dashed #ca8a04;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px">
+          <div style="border:2px solid #0d9488;background:#f0fdfa;padding:8px 10px">
+            <b style="font-size:13px;color:#0f766e">🌦️ Dynamic Weather &amp; Weekend Quests</b>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">${WEATHER_QUESTS.map(w => `<button type="button" data-qwx="${w.id}" style="padding:4px 8px;font:800 11.5px Barlow;border:1.5px solid #111;background:#fff;color:#111;cursor:pointer">${w.badge.split(' ')[0]} ${w.title}</button>`).join('')}</div>
+          </div>
+          <div style="border:2px solid #ea580c;background:#fff7ed;padding:8px 10px">
+            <b style="font-size:13px;color:#9a3412">🐎 Mounted Expeditions</b>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">
+              ${STEED_HUNTS.map(h => `<button type="button" data-qhunt="${h.id}" style="padding:4px 8px;font:800 11.5px Barlow;border:1.5px solid #111;background:#fef08a;color:#111;cursor:pointer">${h.title}</button>`).join('')}
+            </div>
+          </div>
+        </div>
       </div>`;
 
       const cl = panelEl.querySelector('#qsClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
       const ch = panelEl.querySelector('#qsChainsBtn'); if (ch) ch.onclick = () => openChains(panelEl, onUpdate);
       const gg = panelEl.querySelector('#qsGogBtn'); if (gg) gg.onclick = () => openGogglesWalkout(panelEl, onUpdate);
+      panelEl.querySelectorAll('[data-qwx]').forEach(btn => btn.onclick = () => openWeatherQuest(btn.dataset.qwx, panelEl, onUpdate));
+      panelEl.querySelectorAll('[data-qhunt]').forEach(btn => btn.onclick = () => openSteedHunt(btn.dataset.qhunt, panelEl, onUpdate));
       panelEl.querySelectorAll('[data-qgate]').forEach(btn => btn.onclick = () => openCityGate(btn.dataset.qgate, panelEl, onUpdate, focusHex));
       panelEl.querySelectorAll('[data-qfocus]').forEach(btn => btn.onclick = () => {
         const [fc, fr] = btn.dataset.qfocus.split(',').map(Number);
@@ -1532,7 +1757,7 @@ const BL_END = (() => {
           kicker: 'Reluctant Ally · Clockfields Crossroads',
           title: 'Prefect Vance',
           theme: 'dusk',
-          panel: '/img/breadventure/px-clockfields-vance.jpg?v=20261215b',
+          panel: '/img/breadventure/px-clockfields-vance.webp?v=20261215b',
           speaker: 'Prefect Vance · Jammed Red-Ink Stylus',
           portrait: vancePort,
           badge: '🤝 ALLY STATUS · VANCE\'S STAMPED PASS IN YOUR PACK',
@@ -1594,7 +1819,7 @@ const BL_END = (() => {
                   kicker: 'Ambush Resolved · Prefect Vance Turns Ally!',
                   title: 'The Red-Ink Stylus Jams',
                   theme: 'empathy',
-                  panel: '/img/breadventure/px-clockfields-vance.jpg?v=20261215b',
+                  panel: '/img/breadventure/px-clockfields-vance.webp?v=20261215b',
                   speaker: 'Prefect Vance · Reluctant Ally',
                   portrait: vancePort,
                   badge: `🤝 REWARD: ${rewardTxt} + VANCE'S STAMPED PASS (NORTH GATE OPEN!)`,
@@ -1627,7 +1852,7 @@ const BL_END = (() => {
         kicker: 'Mid-Mainland Story Event · Clockfields Crossroads',
         title: 'Prefect Vance Is Ambushed!',
         theme: 'dusk',
-        panel: '/img/breadventure/px-clockfields-vance.jpg?v=20261215b',
+        panel: '/img/breadventure/px-clockfields-vance.webp?v=20261215b',
         speaker: 'Prefect Vance · Crammer\'s Guild Operative',
         portrait: vancePort,
         badge: '⚠️ HYBRID OFF-SYLLABUS MISCONCEPTION · RED-INK STYLUS JAMMED!',
@@ -1658,7 +1883,7 @@ const BL_END = (() => {
       kicker: 'Chapter 3 · Lab City Square (Equal Partners ✓)',
       title: 'Professor Cake',
       theme: 'clue',
-      panel: '/img/breadventure/px-labcity-square.jpg?v=20261215b',
+      panel: '/img/breadventure/px-labcity-square.webp?v=20261215b',
       speaker: 'Professor Cake · Your Equal Partner',
       portrait: cakePort,
       badge: '🤝 EQUAL PARTNERS · WORKING TOGETHER ON THE PRE-SPEC LOOP',
@@ -1669,7 +1894,7 @@ const BL_END = (() => {
       kicker: 'Chapter 3 · Lab City Square',
       title: 'Confronting Professor Cake',
       theme: 'clue',
-      panel: '/img/breadventure/px-labcity-square.jpg?v=20261215b',
+      panel: '/img/breadventure/px-labcity-square.webp?v=20261215b',
       speaker: 'Professor Cake · Exhausted Caretaker',
       portrait: cakePort,
       badge: '🥽 YOU HOLD UP HIS SULPHUR-STAINED LEFT GOGGLE FROM THE VENT PIPE',
@@ -1700,7 +1925,7 @@ const BL_END = (() => {
         const q = qs[step];
         panelEl.innerHTML = `<div style="background:#fffbeb;color:#111;border-bottom:2px solid #b45309;padding:12px 14px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
-            <b style="color:#92400e;font-size:15.5px">🥽 QUEST [SQ-N16] · The Goggles Union Walkout (${step + 1}/2)</b>
+            <b style="color:#92400e;font-size:15.5px">🥽 The Goggles Union Walkout (${step + 1}/2)</b>
             <button type="button" id="gwClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Retreat</button>
           </div>
           <div style="font-size:13px;color:#57534e;margin-bottom:8px">${step === 0 ? '<b>Demand 1 (Chemistry):</b> Prove you understand real lab materials &amp; chemical safety — no splashing acid!' : '<b>Demand 2 (Physics):</b> Prove you respect elastic strap limits (Hooke\'s Law, F = k × e) instead of stretching goggles over foreheads!'}</div>
@@ -1734,9 +1959,10 @@ const BL_END = (() => {
             draw();
             if (typeof ADV !== 'undefined' && ADV.storyPopup) {
               ADV.storyPopup({
-                kicker: 'Quest [SQ-N16] Complete · Lab City Square',
+                kicker: 'Lab City Square · Strike Resolved',
                 title: 'The Goggles Union Returns to Work!',
                 theme: 'empathy',
+                panel: '/img/breadventure/px-labcity-square.webp?v=20261215b',
                 speaker: 'Shop Steward Bifocal · Local 404',
                 portrait: mobPort,
                 badge: '🥽 +55c · +25 CHEM REP · FLAME-TEST GOGGLES UNLOCKED!',
@@ -1746,17 +1972,6 @@ const BL_END = (() => {
               });
             }
             if (onUpdate) onUpdate();
-            if (b.empathyArt && typeof ADV !== 'undefined' && ADV.storyPopup) {
-              ADV.storyPopup({
-                kicker: 'Mainland Boss Calmed · Misconception Empathy',
-                title: `${b.name} Calms Down`,
-                theme: 'empathy',
-                panel: b.empathyArt,
-                badge: b.empathyBadge || '✓ SCIENCE TRUTH UNLOCKED',
-                body: `<p>${b.empathyText || b.mech}</p><p><b>Reward:</b> ${rewardNote}</p>`,
-                btn: 'Continue exploring →'
-              });
-            }
           } else {
             panelEl.querySelectorAll('[data-gwa]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
             const fb = panelEl.querySelector('#gwFb');
@@ -1777,9 +1992,10 @@ const BL_END = (() => {
     };
     if (typeof ADV !== 'undefined' && ADV.storyPopup) {
       ADV.storyPopup(done ? {
-        kicker: 'Quest [SQ-N16] Complete · Lab City',
+        kicker: 'Lab City · Strike Resolved',
         title: 'The Goggles Union (Back on Duty ✓)',
         theme: 'empathy',
+        panel: '/img/breadventure/px-labcity-square.webp?v=20261215b',
         speaker: 'Shop Steward Bifocal',
         portrait: mobPort,
         badge: '✓ AGREEMENT SIGNED · ZERO FOREHEAD STRETCHING',
@@ -1787,9 +2003,10 @@ const BL_END = (() => {
           <p><i>“Solidarity, scientist! Keep those lenses clear and those straps below their elastic limit!”</i></p>`,
         btn: 'Back to Lab City →'
       } : {
-        kicker: 'Wild Side Quest [SQ-N16] · Lab City Square',
+        kicker: 'Lab City Square · Urgent Dispute',
         title: 'The Goggles Union Walkout',
         theme: 'clue',
+        panel: '/img/breadventure/px-labcity-square.webp?v=20261215b',
         speaker: 'Shop Steward Bifocal · Local 404',
         portrait: mobPort,
         badge: '🪧 40 PAIRS OF SAFETY GOGGLES ARE ON STRIKE!',
@@ -1841,17 +2058,6 @@ const BL_END = (() => {
             }
             draw();
             if (onUpdate) onUpdate();
-            if (b.empathyArt && typeof ADV !== 'undefined' && ADV.storyPopup) {
-              ADV.storyPopup({
-                kicker: 'Mainland Boss Calmed · Misconception Empathy',
-                title: `${b.name} Calms Down`,
-                theme: 'empathy',
-                panel: b.empathyArt,
-                badge: b.empathyBadge || '✓ SCIENCE TRUTH UNLOCKED',
-                body: `<p>${b.empathyText || b.mech}</p><p><b>Reward:</b> ${rewardNote}</p>`,
-                btn: 'Continue exploring →'
-              });
-            }
           } else {
             panelEl.querySelectorAll('[data-hka]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
             const fb = panelEl.querySelector('#hkFb');
@@ -1870,33 +2076,45 @@ const BL_END = (() => {
       draw();
     };
     if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      const isStill = typeof BL_EXP !== 'undefined' && BL_EXP.dailyWeather && BL_EXP.dailyWeather().id === 'still';
       ADV.storyPopup({
         kicker: 'The Echo Canyons · Acoustic Sanctuary',
         title: 'Hark the Unheard',
         theme: 'clue',
+        panel: '/img/breadventure/px-comic-13-panel.webp?v=20261215b',
         speaker: 'Hark the Unheard · Sandstone Acoustic Toad',
         portrait: harkPort,
-        badge: '🔊 DAILY ACOUSTIC CHALLENGE · +35c & +15 PHYS REP',
+        badge: isStill ? '🌫️ STILL-AIR WHISPER RELAY ACTIVE (+65c & +1 MOVE)!' : '🔊 DAILY ACOUSTIC CHALLENGE · +35c & +15 PHYS REP',
         body: `<p>Cupping two enormous terracotta ears toward the canyon walls, <b>Hark</b> listens to waves bouncing off the cliffs. Every whisper arrives back twice — once clear, once slightly pedantic.</p>
           <p><i>“Hush! Can you hear that? 340 metres per second through dry canyon air — and right underneath our feet, a deep low-frequency hum from the First-Lab rockfall!”</i></p>`,
         choices: [
           { label: '🔊 “What causes the echoes in this amphitheatre?”', reply: '<b>Hark:</b> <i>“Longitudinal sound waves reflecting off hard sandstone cliffs! Measure the delay t and multiply by wave speed — remember to halve 2d for the return trip!”</i>' },
           { label: '🪨 “Wait — can you hear the Underworld from here?”', reply: '<b>Hark:</b> <i>“Clear as a tuning fork! There\'s a Great Rockfall down in Cakeland\'s deep tunnels just beneath this very gorge.”</i>' }
         ],
-        btn: '🐸 Take Acoustic Challenge (+35c) →',
-        onAction: startAcoustic,
-        secondaryBtn: 'Listen quietly'
+        btn: isStill ? '🌫️ Play Still-Air Whisper Relay (+65c & +1 Move) →' : '🐸 Take Acoustic Challenge (+35c) →',
+        onAction: isStill ? () => openWeatherQuest('wx_still_echo', panelEl, onUpdate) : startAcoustic,
+        secondaryBtn: isStill ? '🐸 Standard Acoustic Check (+35c)' : 'Listen quietly',
+        onSecondary: isStill ? startAcoustic : undefined
       });
     } else startAcoustic();
   }
 
   /* ==================== STICKY NOTE + 2-PANEL PIXEL / FLASHBACK COMIC POPUP ==================== */
   const PX_NOTE_COMICS = {
-    1:  '/img/breadventure/px-comic-01-panel.jpg?v=20261215',
-    2:  '/img/breadventure/px-comic-02-panel.jpg?v=20261215',
-    4:  '/img/breadventure/px-comic-04-panel.jpg?v=20261215',
-    7:  '/img/breadventure/px-comic-07-panel.jpg?v=20261215',
-    14: '/img/breadventure/px-comic-14-panel.jpg?v=20261215'
+    1:  '/img/breadventure/px-comic-01-panel.webp?v=20261215',
+    2:  '/img/breadventure/px-comic-02-panel.webp?v=20261215',
+    3:  '/img/breadventure/px-comic-03-panel.webp?v=20261215',
+    4:  '/img/breadventure/px-comic-04-panel.webp?v=20261215',
+    5:  '/img/breadventure/px-comic-05-panel.webp?v=20261215',
+    6:  '/img/breadventure/px-comic-06-panel.webp?v=20261215',
+    7:  '/img/breadventure/px-comic-07-panel.webp?v=20261215',
+    8:  '/img/breadventure/px-comic-08-panel.webp?v=20261215',
+    9:  '/img/breadventure/px-comic-09-panel.webp?v=20261215',
+    10: '/img/breadventure/px-comic-10-panel.webp?v=20261215',
+    11: '/img/breadventure/px-comic-11-panel.webp?v=20261215',
+    12: '/img/breadventure/px-comic-12-panel.webp?v=20261215',
+    13: '/img/breadventure/px-comic-13-panel.webp?v=20261215',
+    14: '/img/breadventure/px-comic-14-panel.webp?v=20261215'
   };
   function openNotePopup(num, isNew) {
     const idx = Math.max(0, Math.min(13, (num | 0) - 1));
@@ -1938,6 +2156,7 @@ const BL_END = (() => {
         kicker: awakened ? 'The Second Lab · Homeostatic Loop Restored ✓' : 'Central Square Commemorative Plaque',
         title: 'THE SECOND LAB',
         theme: 'empathy',
+        panel: '/img/breadventure/px-crumbmaw-awakened.webp?v=20261215b',
         badge: awakened ? '🌟 FOUNDER OF THE SECOND LAB · PRE-SPEC TRIO RE-LINKED' : '🏛️ LAB CITY PERMANENTLY RENAMED · 5 DILEMMAS ENGRAVED',
         body: `<div style="background:#fef3c7;border:2px solid #92400e;padding:9px 11px;color:#451a03;margin-bottom:8px">
             <div style="text-align:center;font-weight:900;letter-spacing:1.4px;font-size:14px;margin-bottom:4px">✦ THE SECOND LAB ✦</div>
@@ -1955,9 +2174,9 @@ const BL_END = (() => {
     if (!panelEl) return;
     panelEl.hidden = false;
     const phases = [
-      { id: 'magmaw', sci: 'p', name: 'Phase 1 · Magmaw (Physics · Geothermal Heat)', col: '#ea580c', icon: () => (typeof ADV !== 'undefined' && ADV.icon) ? ADV.icon('magmaw') : '', desc: 'Calibrate Magmaw\'s deep convection currents so excess geothermal energy flows smoothly up into the continent loop (2 Physics Qs)!' },
-      { id: 'sporomaw', sci: 'b', name: 'Phase 2 · Sporomaw (Biology · Mycelial Nutrient Cycling)', col: '#16a34a', icon: () => (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('boss', 'boss_mito')[0] || {}).src) || '', desc: 'Soothe Sporomaw\'s continent-wide root network beneath the Dormant Seed Vault so nutrients cycle evenly instead of flooding the woods (2 Biology Qs)!' },
-      { id: 'crumbmaw', sci: 'c', name: 'Phase 3 · Crumbmaw Awakened (Chemistry · Calorimetry)', col: '#7c3aed', icon: () => (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('boss', 'crumbmaw_combined')[0] || {}).src) || '', desc: 'Re-link Crumbmaw\'s exothermic hearth with Archimedes Cake\'s Revision Sponge Pact — closing the billion-year Pre-Spec Trio homeostatic loop (2 Chemistry Qs)!' }
+      { id: 'magmaw', sci: 'p', name: 'Stage I · Magmaw (Physics · Geothermal Heat)', col: '#ea580c', icon: () => (typeof ADV !== 'undefined' && ADV.icon) ? ADV.icon('magmaw') : '', desc: 'Calibrate Magmaw\'s deep convection currents so excess geothermal energy flows smoothly up into the continent loop (2 Physics Qs)!' },
+      { id: 'sporomaw', sci: 'b', name: 'Stage II · Sporomaw (Biology · Mycelial Nutrient Cycling)', col: '#16a34a', icon: () => (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('boss', 'boss_mito')[0] || {}).src) || '', desc: 'Soothe Sporomaw\'s continent-wide root network beneath the Dormant Seed Vault so nutrients cycle evenly instead of flooding the woods (2 Biology Qs)!' },
+      { id: 'crumbmaw', sci: 'c', name: 'Stage III · Crumbmaw Awakened (Chemistry · Calorimetry)', col: '#7c3aed', icon: () => (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('boss', 'crumbmaw_combined')[0] || {}).src) || '', desc: 'Re-link Crumbmaw\'s exothermic hearth with Archimedes Cake\'s Revision Sponge Pact — closing the billion-year Pre-Spec Trio homeostatic loop (2 Chemistry Qs)!' }
     ];
     const seenIds = new Set();
     let pIdx = 0, qStep = 0, done = false, winNote = '';
@@ -1973,7 +2192,7 @@ const BL_END = (() => {
           <button type="button" id="cfClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #facc15;background:#111;color:#fff;cursor:pointer">✕ Retreat</button>
         </div>
         <div style="margin-bottom:8px;border:2px solid #facc15;border-radius:3px;overflow:hidden;background:#0f172a">
-          <img src="/img/breadventure/px-crumbmaw-awakened.jpg?v=20261215" alt="Pre-Spec Trio Convergence — Crumbmaw, Magmaw and Sporomaw linked above Lab City" style="display:block;width:100%;max-height:190px;object-fit:cover;image-rendering:pixelated">
+          <img src="/img/breadventure/px-crumbmaw-awakened.webp?v=20261215" alt="Pre-Spec Trio Convergence — Crumbmaw, Magmaw and Sporomaw linked above Lab City" style="display:block;width:100%;max-height:190px;object-fit:cover;image-rendering:pixelated">
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;font:800 11px Barlow;text-transform:uppercase">
           ${phases.map((x, i) => `<span style="padding:3px 8px;border:1.5px solid #fff;background:${done || i < pIdx ? '#16a34a' : i === pIdx ? x.col : '#27272a'};color:#fff">${done || i < pIdx ? '✓ ' : ''}${x.id.toUpperCase()} (${x.sci === 'p' ? 'Phys' : x.sci === 'b' ? 'Bio' : 'Chem'})</span>`).join('')}
@@ -2021,7 +2240,7 @@ const BL_END = (() => {
                 kicker: 'Chapter 11 Grand Finale · The Pre-Spec Trio Re-Linked',
                 title: 'Crumbmaw Awakened — The Second Lab',
                 theme: 'empathy',
-                panel: '/img/breadventure/px-crumbmaw-awakened.jpg?v=20261215',
+                panel: '/img/breadventure/px-crumbmaw-awakened.webp?v=20261215',
                 badge: '🌟 +250c · +50 REP ALL 4 GUILDS · FOUNDER OF THE SECOND LAB',
                 body: `<p>A warm, steady hum resonates beneath all 2,280 hexes of Breadventure Land. <b>Magmaw's</b> geothermal heat steadies, <b>Sporomaw's</b> emerald roots settle peacefully beneath the Dormant Seed Vault, and <b>Crumbmaw</b> curls beside the Cakelab hearth with a satisfied puff of cinnamon steam.</p>
                   <p>In the centre of the continent, Professor Cake, Granny Mycelia, Baron Von Beaker, Sir Isaac Pip, Lord Rote, and Prefect Vance unveil the glowing bronze plaque: <b>THE SECOND LAB</b> — proving that real understanding across every science heals what rote memorisation alone broke 1,000 years ago.</p>`,
@@ -2054,14 +2273,12 @@ const BL_END = (() => {
 
   /* ==================== LAB CITY STREET CHATTER & DAILY 3 CM DOORWAY AUDIT ==================== */
   const STREET_CITIZENS = [
-    { name: 'Botanist Pippa', guild: 'Compost Guild', col: '#16a34a', line: '“Half the town hurried north for Lord Rote\'s Circular 42-Z audit — total Dead Wood, the lot of them! Mind the moss creeping out of the West Avenue planters.”' },
-    { name: 'Glassblower Cobalt', guild: 'Periodic League', col: '#2563eb', line: '“Don\'t bother chatting to the Crammer\'s clerks at the North Turnstile — complete Noble Gases, zero reaction even when you heat them!”' },
-    { name: 'Clockmaker Sprocket', guild: 'The Newtonians', col: '#d97706', line: '“Bumped my forehead on the bakery lintel AGAIN! Ever since First-Lab Drone #4 shaved 3 cm off the Standard Metre, every doorway in Lab City is 0.97 m tall — and everyone in Clockfields arrives 4 minutes early!”' },
-    { name: 'Off-Duty Clerk Finch', guild: 'Crammer\'s Guild', col: '#475569', line: '“Keep this off the syllabus, alright? Nobody can actually pass Circular 42-Z because our own regulation rulers are 3 cm shorter than our regulation clipboards!”' },
-    { name: 'Harbour Sailor Barnacle', guild: 'Great Lake Ferry', col: '#0284c7', line: '“Sailed past Cakeland Island at dawn — smelled cinnamon sponges from Cold Store Hills and volcanic sulphur from the Mine shaft! Strange days.”' },
-    { name: 'Bathhouse Attendant Steam', guild: 'Geothermal Works', col: '#0d9488', line: '“The Bunsen Bathhouse pipes have been rattling in B-flat ever since Magmaw\'s loop slipped! Drop by (25,19) for a free +1 Move steam soak!”' },
-    { name: 'Archivist Vellum', guild: 'Lab City Library', col: '#7c3aed', line: '“Our founders salvaged separate burnt chapters of the Unified Textbook after Year 0 — Biology, Chemistry, Physics — and spent centuries forgetting they belonged in one cover!”' },
-    { name: 'Newtonian Intern Wobble', guild: 'East Avenue', col: '#b45309', line: '“Tripped over my own trolley and Sir Isaac Pip told me I had \'zero net momentum\'! At least the Brass Foundry (31,19) lent me a hinge for my clipboard.”' }
+    { id: 'lc_cand_meniscus',  name: 'Petty Officer Meniscus', guild: 'Lab City Harbour · Pier 28,21', col: '#0284c7', line: '“Blast these tourists reading the Great Inland Lake tide from above! Always bend down and read from the BOTTOM of the meniscus — parallax error nearly grounded the H.M.S. Victoria Sponge!”' },
+    { id: 'lc_cand_litmus',    name: 'Sir Walter Litmus',      guild: 'North Terrace · Periodic Aristocrat', col: '#7c3aed', line: '“Good heavens, mind the damp cobbles! One drop of slightly acidic rainwater and my left half turns positively magenta — and those Crammer\'s clerks at the North Turnstile are total Noble Gases!”' },
+    { id: 'lc_cand_kilojoule', name: 'Constable Kilojoule',    guild: 'Fountain Square · Thermal Watch', col: '#b45309', line: '“Move along now, citizen — and don\'t you dare confuse temperature with thermal energy on my beat! Ever since Drone #4 shaved 3 cm off the Standard Metre, my police helmet scrapes every bakery doorway!”' },
+    { id: 'lc_cand_toast9',    name: 'T.O.A.S.T.-9',           guild: 'Foundry Quarter · First-Lab Escapee', col: '#475569', line: '“*POP!* Oh dear — infrared radiation alert! My crumb tray keeps rattling from Crumbmaw\'s hungry grumbles over across the lake — not enough solstice sponges reaching Cold Store Hills! And my cousin M.A.R.V.-42 is still sulking down beneath the First Lab hatch (28,19). Please don\'t tell Lord Rote I escaped!”' },
+    { id: 'city_finch',        name: 'Off-Duty Clerk Finch',   guild: 'Crammer\'s Guild', col: '#475569', line: '“Keep this off the syllabus, alright? Nobody can actually pass Circular 42-Z because our own regulation rulers are 3 cm shorter than our regulation clipboards!”' },
+    { id: 'city_steam',        name: 'Bathhouse Attendant Steam', guild: 'Geothermal Works', col: '#0d9488', line: '“The Bunsen Bathhouse pipes have been rattling in B-flat ever since Magmaw\'s loop slipped! Drop by (25,19) for a free +1 Move steam soak!”' }
   ];
 
   function nextCityHint(s) {
@@ -2108,7 +2325,7 @@ const BL_END = (() => {
           <button type="button" id="daClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
         </div>
         <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:9px">
-          <img src="/img/breadventure/px-labcity-gate-east.jpg?v=20261215b" alt="3 cm Doorway Audit" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
+          <img src="/img/breadventure/px-labcity-gate-east.webp?v=20261215b" alt="3 cm Doorway Audit" style="width:min(240px,100%);aspect-ratio:16/9;object-fit:cover;border:2px solid #111;image-rendering:pixelated;flex:none">
           <div style="flex:1;min-width:210px">
             <div style="display:inline-block;padding:2px 8px;background:#fef08a;border:1.5px solid #111;font:800 11.5px Barlow;margin-bottom:6px">📐 DAILY CHALLENGE · +25c · +10 PHYS REP · +1 FREE MOVE</div>
             <div style="font-size:13.5px;color:#3f3f46"><b>Junior Measurer Pip-Minor:</b> <i>“Circular 42-Z says I must certify this 0.97 m doorway before lunch! Help me check one Physics principle so I don't jam another clipboard!”</i></div>
@@ -2151,17 +2368,22 @@ const BL_END = (() => {
     draw();
   }
 
-  function openStreetChatter(panelEl, onUpdate, focusHex) {
+  function openStreetChatter(panelEl, onUpdate, focusHex, citizenId) {
     const s = load();
-    const c = STREET_CITIZENS[Math.floor(Math.random() * STREET_CITIZENS.length)];
+    const c = (citizenId && STREET_CITIZENS.find(x => x.id === citizenId)) || STREET_CITIZENS[Math.floor(Math.random() * STREET_CITIZENS.length)];
     const hint = nextCityHint(s);
+    const portSrc = (c.id && typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve)
+      ? ((window.BV_STUDIO.resolve('npc', c.id) || [])[0] || {}).src || ''
+      : '';
     if (typeof ADV !== 'undefined' && ADV.storyPopup) {
       ADV.storyPopup({
-        kicker: `Lab City Streets · ${c.guild}`,
+        kicker: `Lab City Residents · ${c.guild}`,
         title: `Chatting with ${c.name}`,
         theme: 'day',
-        panel: '/img/breadventure/px-labcity-square.jpg?v=20261215b',
-        badge: `💬 STREET RUMOUR · ${c.guild.toUpperCase()}`,
+        panel: '/img/breadventure/px-labcity-square.webp?v=20261215b',
+        speaker: `${c.name} · ${c.guild}`,
+        portrait: portSrc,
+        badge: `💬 LAB CITY RESIDENT · ${c.guild.toUpperCase()}`,
         body: `<p style="font-size:14.5px"><b>${esc(c.name)}:</b> ${c.line}</p>
           <div style="padding:8px 10px;background:#fef9c3;border:1.5px solid #ca8a04;color:#713f12;font-size:13px;margin-top:8px"><b>🧭 Local Tip:</b> ${esc(hint.txt)}</div>`,
         choices: [
@@ -2240,7 +2462,7 @@ const BL_END = (() => {
         kicker: 'The Syllabus Road · Square (30,6)',
         title: 'Proctor Margin\'s 2 cm Checkpoint',
         theme: 'clue',
-        panel: '/img/breadventure/px-npc-proctor-margin.jpg?v=20261215',
+        panel: '/img/breadventure/px-npc-proctor-margin.webp?v=20261215',
         speaker: 'Proctor Margin · Crammer\'s Guild Deputy',
         portrait: mPort,
         badge: '📋 STRICTLY 2.0 CM INSIDE THE PINK LINE · DAILY +30c & +15 REP',
@@ -2257,5 +2479,451 @@ const BL_END = (() => {
     } else startMarginCheck();
   }
 
-  return { CHAINS, ALL_14_NOTES, NOTE_BIOMES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, CITY_GATES, CITY_BUILDINGS, FOUR_CORNERS, STREET_CITIZENS, load, save, isSecondLab, openChains, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard, openCityGate, openLandmark, openQuests, openVanceAmbush, openCakeConfrontation, openGogglesWalkout, openHarkChallenge, openNotePopup, openSecondLabPlaque, openCrumbmawFinale, openStreetChatter, openDoorwayAudit, openProctorMargin };
+  /* ==================== DR. QUARTZ-HEAD SNELL ENCOUNTER (PRISM PEAKS 56,25 — CANONISED FROM STICKY NOTE #11!) ==================== */
+  function openSnellEncounter(panelEl, onUpdate) {
+    const sPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'npc_snell')[0] || {}).src) || '';
+    const wx = (typeof BL_EXP !== 'undefined' && BL_EXP.dailyWeather) ? BL_EXP.dailyWeather() : { id: 'sun', name: 'Sun' };
+    const isSun = wx.id === 'sun';
+    const startCheck = () => {
+      if (!panelEl) return;
+      panelEl.hidden = false;
+      const seenIds = new Set();
+      let q = pickQs('p', 1, seenIds)[0], done = false, outMsg = '';
+      if (q.raw && q.raw.id) seenIds.add(q.raw.id);
+      function draw() {
+        panelEl.innerHTML = `<div style="background:#0f172a;color:#fff;border-bottom:2px solid #38bdf8;padding:11px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+            <b>💎 Dr. Quartz-Head Snell · ${isSun ? '☀️ SUN-ONLY SOLAR ALIGNMENT (+65c!)' : 'Optics Check (+35c)'}</b>
+            <button type="button" id="snClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #fff;background:#1e293b;color:#fff;cursor:pointer">✕ Close</button>
+          </div>
+          ${done
+            ? `<div style="padding:9px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>🌈 PERFECT REFRACTION!</b> ${outMsg}</div>`
+            : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
+               <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-snq="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #475569;background:#1e293b;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+               <div id="snFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
+        </div>`;
+        const cl = panelEl.querySelector('#snClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
+        panelEl.querySelectorAll('[data-snq]').forEach(btn => btn.onclick = () => {
+          const picked = q.opts[+btn.dataset.snq];
+          recordSpecQ(q, !!(picked && picked.ok));
+          if (picked && picked.ok) {
+            done = true;
+            if (typeof BL_SYS !== 'undefined') {
+              const aw = BL_SYS.award({ coins: isSun ? 65 : 35, sci: 'phys', rep: isSun ? 25 : 15, onceKey: 'snell_daily' });
+              if (aw.ok && isSun && BL_SYS.addMoves) BL_SYS.addMoves(1);
+              outMsg = aw.ok ? `A crisp 7-colour rainbow shoots out of Snell's crystal head into the Twin-Spire Observatory! +${aw.coins}c, +${aw.rep} Newtonians Rep${isSun ? ' & +1 Bonus Move' : ''}${aw.rankedUp || ''}!` : 'Already aligned beams with Dr. Snell today — visit again tomorrow!';
+            }
+            draw(); if (onUpdate) onUpdate();
+          } else {
+            panelEl.querySelectorAll('[data-snq]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+            const fb = panelEl.querySelector('#snFb');
+            if (fb) {
+              fb.innerHTML = `Ray refracted the wrong way! ${q.x ? '<span style="color:#e2e8f0">' + q.x + '</span> ' : ''}<button type="button" id="snRetry" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#38bdf8;color:#111;cursor:pointer">Try fresh question →</button>`;
+              const rt = panelEl.querySelector('#snRetry');
+              if (rt) rt.onclick = () => { q = pickQs('p', 1, seenIds)[0]; if (q.raw && q.raw.id) seenIds.add(q.raw.id); draw(); };
+            }
+          }
+        });
+      }
+      draw();
+    };
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: 'Prism Peaks · Spectrum Overlook (56,25)',
+        title: 'Dr. Quartz-Head Snell',
+        theme: 'clue',
+        panel: '/img/breadventure/px-comic-11-panel.webp?v=20261215b',
+        speaker: 'Dr. Quartz-Head Snell · Refracted First-Lab Scholar',
+        portrait: sPort,
+        badge: isSun ? '☀️ SUN-ONLY BONUS ACTIVE · +65c & +1 MOVE!' : '💎 PRISM-MAKER MIRA\'S ECCENTRIC GREAT-UNCLE',
+        body: `<p>A cheerful scientist in a crisp white lab coat waves wildly from the ridge — his entire head is a <b>gleaming faceted crystal prism</b> projecting rainbow revision notes onto the cliffs behind him!</p>
+          <p><i>“Aha! Don't mind the diffraction helmet — Year 0 glue accident! When white light slows down entering my quartz noggin, violet bends most and red bends least. Fancy helping me align the Twin-Spire Observatory?”</i></p>`,
+        choices: [
+          { label: '💎 “Wait — aren\'t you the crystal-headed scientist from Sticky Note #11?!”', reply: '<b>Dr. Snell</b> gleams violet with pride. <i>“Guilty as charged! My great-niece Prism-Maker Mira still tells everyone I was \'showing off\', but I was calibrating optical relays — and catching floating apples!”</i>' },
+          { label: '🌈 “How do I earn your Diffraction Prism Helmet?”', reply: '<b>Dr. Snell:</b> <i>“Complete my 4-stop <b>Seven-Beam Alignment Chain</b> across Prism Peaks, Fault-Line Passage &amp; Equilibrium Valley — or check the Weekend Travelling Barge if you\'ve got 420 coins to spare!”</i>' }
+        ],
+        btn: panelEl ? (isSun ? '☀️ Run Sun-Only Solar Alignment (+65c) →' : '💎 Run Optics Alignment Check (+35c) →') : 'Close',
+        onAction: panelEl ? startCheck : undefined,
+        secondaryBtn: panelEl ? 'Leave him sparkling' : ''
+      });
+    } else startCheck();
+  }
+
+  /* ==================== STARDEW-STYLE MUSEUM RESTORATION BUNDLES PANEL ==================== */
+  function openMuseumBundles(panelEl, onUpdate) {
+    if (!panelEl) return;
+    panelEl.hidden = false;
+    let msg = '';
+    function draw() {
+      const s = load();
+      const donated = new Set(s.museumDonated || []);
+      const isDev = (typeof BL !== 'undefined' && BL.isAdmin);
+      panelEl.innerHTML = `<div style="background:#faf5ff;color:#111;border-bottom:2px solid #7c3aed;padding:11px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <b>🏛️ The Second Lab Specimen Hall · 4 Restoration Bundles (${donated.size}/16 Specimens Donated)</b>
+          <button type="button" id="mbClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer">✕ Close</button>
+        </div>
+        ${msg ? `<div style="padding:6px 9px;background:#dcfce7;border:1.5px solid #16a34a;font-size:12.5px;font-weight:700;color:#14532d;margin-bottom:8px">${msg}</div>` : ''}
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px">${MUSEUM_BUNDLES.map(b => {
+          const got = b.items.filter(it => donated.has(it.id)).length;
+          return `<div style="border:2px solid #111;border-top:5px solid ${b.col};background:#fff;padding:8px 10px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><b>${b.ic} ${b.name}</b><span style="font:800 11px ui-monospace,monospace;background:${got >= 4 ? '#16a34a' : '#111'};color:#fff;padding:2px 6px">${got}/4</span></div>
+            <div style="font-size:12px;color:#15803d;font-weight:700;margin:3px 0 6px">${b.perk}</div>
+            <div style="display:grid;gap:4px">${b.items.map(it => {
+              const ok = donated.has(it.id);
+              const canDonate = !ok && (isDev || hasVisitedBiome(s, it.biome));
+              return `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 6px;background:${ok ? '#f0fdf4' : '#f8fafc'};border:1px solid ${ok ? '#86efac' : '#cbd5e1'};font-size:12px">
+                <span>${ok ? '✓ ' : ''}${it.name} <code style="font-size:10.5px">(${it.coord})</code></span>
+                ${ok ? '<b style="color:#16a34a">Donated</b>' : `<button type="button" data-mbdon="${b.id}:${it.id}" ${canDonate ? '' : 'disabled'} style="padding:2px 7px;font:700 11px Barlow;border:1.5px solid #111;background:${canDonate ? '#facc15' : '#e5e7eb'};cursor:${canDonate ? 'pointer' : 'default'}">${canDonate ? 'Donate' : 'Visit ' + it.zone.split(' ')[0]}</button>`}
+              </div>`;
+            }).join('')}</div>
+          </div>`;
+        }).join('')}</div>
+      </div>`;
+      const cl = panelEl.querySelector('#mbClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
+      panelEl.querySelectorAll('[data-mbdon]').forEach(btn => btn.onclick = () => {
+        const [bid, iid] = btn.dataset.mbdon.split(':');
+        const b = MUSEUM_BUNDLES.find(x => x.id === bid); if (!b) return;
+        const cur = load();
+        cur.museumDonated = [...new Set([...(cur.museumDonated || []), iid])];
+        const nowGot = b.items.filter(it => cur.museumDonated.includes(it.id)).length;
+        save(cur);
+        if (nowGot >= 4 && typeof BL_SYS !== 'undefined') {
+          const sciKey = b.sci === 'b' ? 'bio' : b.sci === 'c' ? 'chem' : 'phys';
+          const aw = BL_SYS.award({ coins: b.id === 'fossils' ? 150 : 100, sci: sciKey, rep: 35, onceKey: 'bundle:' + b.id, permanent: true });
+          const dr = b.drop && BL_SYS.grantWearable ? BL_SYS.grantWearable(b.drop) : null;
+          msg = `🏆 ${b.name} RESTORED! ${aw.ok ? `+${aw.coins}c & +${aw.rep} Rep!` : ''}${dr && dr.ok && !dr.already ? ` 🎁 Unlocked ${dr.name}!` : ''}`;
+        } else {
+          msg = `✓ Specimen donated to ${b.name} (${nowGot}/4)!`;
+        }
+        draw(); if (onUpdate) onUpdate();
+      });
+    }
+    draw();
+  }
+
+  /* ==================== PLAYABLE WEATHER & WEEKEND DYNAMIC QUESTS ==================== */
+  function openWeatherQuest(wxQId, panelEl, onUpdate, opts = {}) {
+    if (wxQId === 'wx_sun_snell') { openSnellEncounter(panelEl, onUpdate); return; }
+    const wq = WEATHER_QUESTS.find(x => x.id === wxQId);
+    if (!wq) return;
+    const nowWx = (typeof BL_EXP !== 'undefined' && BL_EXP.dailyWeather) ? BL_EXP.dailyWeather().id : 'rain';
+    const dow = new Date().getDay();
+    const isWknd = dow === 0 || dow === 5 || dow === 6;
+    const active = !!opts.preview || (wq.cond === 'weekend' ? isWknd : nowWx === wq.cond);
+    const meta = {
+      wx_rain_bloom: {
+        sci: 'c', guild: 'chem', coins: 65, rep: 25, move: 0,
+        speaker: 'Baron Von Beaker · Periodic League', npcKey: 'baron_beaker', panel: '/img/breadventure/px-guildhall-periodic.webp?v=20261215b',
+        intro: 'Warm rain sweeps across the white anhydrous copper(II) sulphate dunes — instantly turning every dune vivid cobalt blue as exothermic hydration releases steam!',
+        quote: '“Magnificent! CuSO₄ + 5H₂O ⇌ CuSO₄·5H₂O in real time! Answer one sharp Chemistry check to harvest 3 pristine blue blooms for the Periodic League!”',
+        win: 'You seal 3 vivid blue hydrated crystals! Baron Von Beaker\'s flasks glow cobalt blue!'
+      },
+      wx_still_echo: {
+        sci: 'p', guild: 'phys', coins: 65, rep: 25, move: 1,
+        speaker: 'Hark the Unheard · Echo Canyons', npcKey: 'hark_toad', panel: '/img/breadventure/px-comic-13-panel.webp?v=20261215b',
+        intro: 'Not a single breeze stirs across Whisper-Wall Rim. Today\'s dead-still air lets a 340 m/s acoustic pulse bounce crystal-clear from cliff to cliff!',
+        quote: '“*AHEM!* Zero wind shear today! Help me time this 680-metre canyon return echo (remember: sound travels THERE and BACK!) for a rare acoustic reward!”',
+        win: 'A razor-clean 2.00 s echo rings across the gorge! Hark grins and hands over a pocket chronometer!'
+      },
+      wx_wknd_barge: {
+        sci: 'p', guild: 'phys', coins: 75, rep: 20, move: 0, bargeDiscount: true,
+        speaker: 'Petty Officer Meniscus · Harbour Pier', npcKey: 'lc_cand_meniscus', panel: '/img/breadventure/px-labcity-mall.webp?v=20261215b',
+        intro: 'Captain Crumbs\' Weekend Travelling Lab-Barge has creaked up to Lab City Harbour Pier (28,21) loaded with suspiciously shiny 97 cm rulers and First-Lab curios!',
+        quote: '“Eyes level with the bottom of the meniscus, student! Help me verify Captain Crumbs\' cargo manifest and he\'ll knock 10% off his Weekend Barge luxury stock for you!”',
+        win: 'Audit signed in triplicate! Captain Crumbs grumbles and activates your 10% Weekend Barge Luxury Discount!'
+      }
+    }[wxQId];
+    if (!meta) return;
+    const port = (typeof BV_STUDIO !== 'undefined' && BV_STUDIO.resolve) ? ((BV_STUDIO.resolve('npc', meta.npcKey)[0] || {}).src || '') : '';
+    const launchQuiz = () => {
+      if (!panelEl) return;
+      panelEl.hidden = false;
+      const seenIds = new Set();
+      let q = pickQs(meta.sci, 1, seenIds)[0], done = false, outMsg = '';
+      function draw() {
+        panelEl.innerHTML = `<div style="background:#0f172a;color:#f8fafc;border-bottom:3px solid ${wq.col};padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <b style="color:#facc15;font-size:15px">${wq.badge} · ${wq.title}</b>
+            <button type="button" id="wxqClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #fff;background:#1e293b;color:#fff;cursor:pointer">✕ Close</button>
+          </div>
+          ${done ? `<div style="padding:10px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>✓ ${meta.win}</b><div style="margin-top:4px;color:#bbf7d0">${outMsg}</div></div>`
+            : `${q.fig ? `<div style="background:#fff;color:#111;padding:6px;border-radius:4px;margin-bottom:6px">${q.fig}</div>` : ''}
+               <div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
+               <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-wxqa="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #38bdf8;background:#1e293b;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+               <div id="wxqFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
+        </div>`;
+        const cl = panelEl.querySelector('#wxqClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
+        panelEl.querySelectorAll('[data-wxqa]').forEach(btn => btn.onclick = () => {
+          const picked = q.opts[+btn.dataset.wxqa];
+          recordSpecQ(q, !!(picked && picked.ok));
+          if (picked && picked.ok) {
+            done = true;
+            if (typeof BL_SYS !== 'undefined') {
+              const aw = BL_SYS.award({ coins: meta.coins, sci: meta.guild, rep: meta.rep, onceKey: wxQId });
+              if (aw.ok && meta.move && BL_SYS.addMoves) BL_SYS.addMoves(meta.move);
+              if (meta.bargeDiscount) { const cur = load(); cur.shopBuffs = cur.shopBuffs || {}; cur.shopBuffs.bargeDiscount = true; save(cur); }
+              outMsg = aw.ok ? `+${aw.coins}c · +${aw.rep} ${meta.guild.toUpperCase()} Rep${meta.move ? ' · +1 Bonus Move' : ''}${meta.bargeDiscount ? ' · 10% Barge Discount Unlocked!' : ''}${aw.rankedUp || ''}` : 'Already completed today — check back next matching day!';
+            }
+            draw(); if (onUpdate) onUpdate();
+          } else {
+            panelEl.querySelectorAll('[data-wxqa]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+            const fb = panelEl.querySelector('#wxqFb');
+            if (fb) {
+              fb.innerHTML = `Not quite! ${q.x ? '<span style="color:#e2e8f0">' + q.x + '</span> ' : ''}<button type="button" id="wxqRetry" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">Try fresh question →</button>`;
+              const rt = panelEl.querySelector('#wxqRetry');
+              if (rt) rt.onclick = () => { q = pickQs(meta.sci, 1, seenIds)[0]; if (q.raw && q.raw.id) seenIds.add(q.raw.id); draw(); };
+            }
+          }
+        });
+      }
+      draw();
+    };
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: `${wq.badge} · ${wq.loc}`,
+        title: wq.title,
+        theme: wq.cond === 'weekend' ? 'clue' : 'day',
+        panel: meta.panel,
+        speaker: meta.speaker,
+        portrait: port,
+        badge: active ? `✓ ACTIVE RIGHT NOW · ${wq.reward}` : `⏳ WAITING FOR ${wq.badge}`,
+        body: `<p>${meta.intro}</p><p><i>${meta.quote}</i></p>${!active ? `<p style="color:#b45309"><b>Come back when the forecast matches (${wq.badge})!</b></p>` : ''}`,
+        btn: active && panelEl ? `▶ Start ${wq.title} →` : 'Close',
+        onAction: active && panelEl ? launchQuiz : undefined,
+        secondaryBtn: active && panelEl ? 'Not right now' : ''
+      });
+    } else if (active) launchQuiz();
+  }
+
+  /* ==================== PLAYABLE 4 GUILD CHARACTER HEART ARCS ==================== */
+  function openGuildArc(arcId, panelEl, onUpdate) {
+    const arc = GUILD_ARCS.find(x => x.id === arcId);
+    if (!arc) return;
+    const cfg = {
+      arc_bio:  { sci: 'b', guild: 'bio',  npcKey: 'granny_mycelia', panel: '/img/breadventure/px-guildhall-compost.webp?v=20261215b',    quote: '“Sporomaw isn\'t angry, dearie — its underground hyphae are panicking because Year 0 nutrients flooded the Greenhouse. Help me balance its fungal pulse across our three Bio sanctuaries!”' },
+      arc_chem: { sci: 'c', guild: 'chem', npcKey: 'baron_beaker',   panel: '/img/breadventure/px-guildhall-periodic.webp?v=20261215b',   quote: '“Five chemical colours — Crimson Acid, Emerald Neutral, Violet Alkali, Cobalt Hydrate, and Gold Flame! Pass my 2-stage Titration Trial and watch my flasks cycle in full glory!”' },
+      arc_phys: { sci: 'p', guild: 'phys', npcKey: 'sir_isaac_pip',  panel: '/img/breadventure/px-guildhall-newtonians.webp?v=20261215b', quote: '“Floating apples in the Orchard, 3 cm-fast pendulums in Clockfields, and Dr. Snell refracting everyone\'s lunch! Help us restore Zero Net Momentum across all three Physics peaks!”' },
+      arc_rote: { sci: 'c', guild: 'rote', npcKey: 'lord_rote',      panel: '/img/breadventure/px-guildhall-crammers.webp?v=20261215b',   quote: '“My apprentice was lost in an exothermic blowout because the First Lab ignored safety. Prove to me that real understanding is safer than blind rote memorisation — and I shall reconsider the Lockdown.”' }
+    }[arcId];
+    if (!cfg) return;
+    const port = (typeof BV_STUDIO !== 'undefined' && BV_STUDIO.resolve) ? ((BV_STUDIO.resolve('npc', cfg.npcKey)[0] || {}).src || '') : '';
+    const startArc = () => {
+      if (!panelEl) return;
+      panelEl.hidden = false;
+      const seenIds = new Set();
+      let qs = pickQs(cfg.sci, 2, seenIds), step = 0, done = false, outMsg = '';
+      function draw() {
+        const q = qs[step];
+        panelEl.innerHTML = `<div style="background:#18181b;color:#f8fafc;border-bottom:3px solid ${arc.col};padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <b style="color:#facc15;font-size:15px">🛡️ ${arc.title}${!done ? ` · Beat ${step + 1} of 2` : ''}</b>
+            <button type="button" id="gaClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #fff;background:#27272a;color:#fff;cursor:pointer">✕ Close</button>
+          </div>
+          ${done ? `<div style="padding:10px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>🏆 GUILD HEART ARC COMPLETE!</b><div style="margin-top:4px;color:#bbf7d0">${outMsg}</div></div>`
+            : `<div style="font-size:12px;color:#d4d4d8;margin-bottom:6px">🧭 ${arc.stops}</div>
+               ${q.fig ? `<div style="background:#fff;color:#111;padding:6px;border-radius:4px;margin-bottom:6px">${q.fig}</div>` : ''}
+               <div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
+               <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-gaa="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid ${arc.col};background:#27272a;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+               <div id="gaFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
+        </div>`;
+        const cl = panelEl.querySelector('#gaClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
+        panelEl.querySelectorAll('[data-gaa]').forEach(btn => btn.onclick = () => {
+          const picked = q.opts[+btn.dataset.gaa];
+          recordSpecQ(q, !!(picked && picked.ok));
+          if (picked && picked.ok) {
+            step++;
+            if (step >= 2) {
+              done = true;
+              const cur = load();
+              if (!cur.questsDone.includes(arcId)) { cur.questsDone.push(arcId); save(cur); }
+              if (typeof BL_SYS !== 'undefined') {
+                const aw = BL_SYS.award({ coins: 120, sci: cfg.guild, rep: 60, onceKey: 'guildarc:' + arcId, permanent: true });
+                outMsg = aw.ok ? `You deepened your bond with ${arc.leader}! +${aw.coins}c & +${aw.rep} ${cfg.guild.toUpperCase()} Rep${aw.rankedUp || ''}!` : `You already completed ${arc.title}!`;
+              }
+              if (onUpdate) onUpdate();
+            }
+            draw();
+          } else {
+            panelEl.querySelectorAll('[data-gaa]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+            const fb = panelEl.querySelector('#gaFb');
+            if (fb) {
+              fb.innerHTML = `Not quite! ${q.x ? '<span style="color:#e2e8f0">' + q.x + '</span> ' : ''}<button type="button" id="gaRetry" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">Try fresh question →</button>`;
+              const rt = panelEl.querySelector('#gaRetry');
+              if (rt) rt.onclick = () => { qs[step] = pickQs(cfg.sci, 1, seenIds)[0]; draw(); };
+            }
+          }
+        });
+      }
+      draw();
+    };
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: `Guild Character Heart Arc · ${arc.leader}`,
+        title: arc.title,
+        theme: 'empathy',
+        panel: cfg.panel,
+        speaker: arc.leader,
+        portrait: port,
+        badge: `🛡️ ${arc.reward}`,
+        body: `<p>${arc.desc}</p><p><i>${cfg.quote}</i></p><p style="font-size:12.5px;color:#52525b"><b>Route:</b> ${arc.stops}</p>`,
+        btn: panelEl ? `▶ Play 2-Stage Guild Arc (+120c) →` : 'Close',
+        onAction: panelEl ? startArc : undefined,
+        secondaryBtn: panelEl ? 'Later' : ''
+      });
+    } else startArc();
+  }
+
+  /* ==================== PLAYABLE 3 STEED-GATED SECRET & OFFSHORE COVE HUNTS ==================== */
+  function openSteedHunt(huntId, panelEl, onUpdate, opts = {}) {
+    const h = STEED_HUNTS.find(x => x.id === huntId);
+    if (!h) return;
+    const reqSteed = huntId === 'hunt_hopper' ? ['hopper', 'maglev'] : huntId === 'hunt_pogo' ? ['pogo', 'maglev'] : ['mower'];
+    const sci = huntId === 'hunt_mower' ? 'b' : 'p';
+    const guild = huntId === 'hunt_mower' ? 'bio' : 'phys';
+    const coins = huntId === 'hunt_hopper' ? 180 : huntId === 'hunt_pogo' ? 140 : 130;
+    const s = load();
+    const hasSteed = !!opts.preview || reqSteed.some(id => (s.steeds || []).includes(id));
+    const stSpr = (typeof BV_STUDIO !== 'undefined' && BV_STUDIO.steedSprite) ? BV_STUDIO.steedSprite(reqSteed[0]) : '';
+    const startHunt = () => {
+      if (!panelEl) return;
+      panelEl.hidden = false;
+      const seenIds = new Set();
+      let qs = pickQs(sci, 2, seenIds), step = 0, done = false, outMsg = '';
+      function draw() {
+        const q = qs[step];
+        panelEl.innerHTML = `<div style="background:#1c1917;color:#fff;border-bottom:3px solid ${h.col};padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <b style="color:#facc15;font-size:15px">🐎 ${h.title}${!done ? ` · Stop ${step + 1} of 2` : ''}</b>
+            <button type="button" id="shClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #fff;background:#292524;color:#fff;cursor:pointer">✕ Close</button>
+          </div>
+          ${done ? `<div style="padding:10px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>🏆 STEED EXPEDITION COMPLETE!</b><div style="margin-top:4px;color:#bbf7d0">${outMsg}</div></div>`
+            : `<div style="font-size:12px;color:#fde68a;margin-bottom:6px">📍 ${h.stops}</div>
+               ${q.fig ? `<div style="background:#fff;color:#111;padding:6px;border-radius:4px;margin-bottom:6px">${q.fig}</div>` : ''}
+               <div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
+               <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-sha="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid ${h.col};background:#292524;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+               <div id="shFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
+        </div>`;
+        const cl = panelEl.querySelector('#shClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
+        panelEl.querySelectorAll('[data-sha]').forEach(btn => btn.onclick = () => {
+          const picked = q.opts[+btn.dataset.sha];
+          recordSpecQ(q, !!(picked && picked.ok));
+          if (picked && picked.ok) {
+            step++;
+            if (step >= 2) {
+              done = true;
+              const cur = load();
+              if (!cur.questsDone.includes(huntId)) { cur.questsDone.push(huntId); save(cur); }
+              if (typeof BL_SYS !== 'undefined') {
+                const aw = BL_SYS.award({ coins, sci: guild, rep: 40, onceKey: 'steedhunt:' + huntId, permanent: true });
+                outMsg = aw.ok ? `Secret caches cracked open! +${aw.coins}c & +${aw.rep} ${guild.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Expedition already cleared!';
+              }
+              if (onUpdate) onUpdate();
+            }
+            draw();
+          } else {
+            panelEl.querySelectorAll('[data-sha]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+            const fb = panelEl.querySelector('#shFb');
+            if (fb) {
+              fb.innerHTML = `Not quite! ${q.x ? '<span style="color:#e2e8f0">' + q.x + '</span> ' : ''}<button type="button" id="shRetry" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">Try fresh question →</button>`;
+              const rt = panelEl.querySelector('#shRetry');
+              if (rt) rt.onclick = () => { qs[step] = pickQs(sci, 1, seenIds)[0]; draw(); };
+            }
+          }
+        });
+      }
+      draw();
+    };
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      const huntPanel = huntId === 'hunt_hopper'
+        ? '/img/breadventure/px-comic-04-panel.webp?v=20261215b'
+        : huntId === 'hunt_pogo'
+          ? '/img/breadventure/px-comic-12-panel.webp?v=20261215b'
+          : '/img/breadventure/px-comic-05-panel.webp?v=20261215b';
+      ADV.storyPopup({
+        kicker: `Mounted Expedition · ${h.steed}`,
+        title: h.title,
+        theme: 'day',
+        panel: huntPanel,
+        speaker: `Required Mount: ${h.steed}`,
+        portrait: stSpr,
+        badge: hasSteed ? `✓ MOUNT READY · ${h.reward}` : `🔒 BUY ${h.steed} AT LAB CITY MALL FIRST`,
+        body: `<p>${h.desc}</p><p style="font-size:12.5px;color:#52525b"><b>Hidden Targets:</b> ${h.stops}</p>`,
+        btn: hasSteed && panelEl ? `▶ Launch 2-Stop Expedition (+${coins}c) →` : 'Close',
+        onAction: hasSteed && panelEl ? startHunt : undefined,
+        secondaryBtn: hasSteed && panelEl ? 'Later' : ''
+      });
+    } else if (hasSteed) startHunt();
+  }
+
+  /* ==================== PLAYABLE NPC: THE 90-MINUTE INVIGILATOR (TEA-BREAK DESK 27,5) ==================== */
+  function openInvigilatorNpc(panelEl, onUpdate) {
+    const s = load();
+    const calmed = (s.bossesDefeated || []).includes('timer90');
+    const port = (typeof BV_STUDIO !== 'undefined' && BV_STUDIO.resolve) ? ((BV_STUDIO.resolve('npc', 'npc_invigilator')[0] || {}).src || '') : '';
+    const startCheck = () => {
+      if (!panelEl) return;
+      panelEl.hidden = false;
+      const seenIds = new Set();
+      let q = pickQs('p', 1, seenIds)[0], done = false, outMsg = '';
+      function draw() {
+        panelEl.innerHTML = `<div style="background:#1c1917;color:#fef9c3;border-bottom:3px solid #d97706;padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <b style="color:#facc15;font-size:15px">⏳ The 90-Minute Invigilator · Stress-Free Tea-Break Check</b>
+            <button type="button" id="invClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #fff;background:#292524;color:#fff;cursor:pointer">✕ Close</button>
+          </div>
+          ${done ? `<div style="padding:10px;background:#14532d;border:2px solid #22c55e;font-size:13.5px;color:#fff"><b>☕ TOP MARKS — ZERO EXAM PANIC!</b><div style="margin-top:4px;color:#bbf7d0">${outMsg}</div></div>`
+            : `${q.fig ? `<div style="background:#fff;color:#111;padding:6px;border-radius:4px;margin-bottom:6px">${q.fig}</div>` : ''}
+               <div style="font-size:14.5px;font-weight:700;margin-bottom:7px;color:#fff">${q.q}</div>
+               <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-inva="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #d97706;background:#292524;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
+               <div id="invFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
+        </div>`;
+        const cl = panelEl.querySelector('#invClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
+        panelEl.querySelectorAll('[data-inva]').forEach(btn => btn.onclick = () => {
+          const picked = q.opts[+btn.dataset.inva];
+          recordSpecQ(q, !!(picked && picked.ok));
+          if (picked && picked.ok) {
+            done = true;
+            if (typeof BL_SYS !== 'undefined') {
+              const aw = BL_SYS.award({ coins: 30, sci: 'rote', rep: 15, onceKey: 'npc_invigilator' });
+              outMsg = aw.ok ? `The Invigilator flips his hourglass sideways and hands you a Hobnob biscuit! +${aw.coins}c & +${aw.rep} Crammer's Rep${aw.rankedUp || ''}!` : 'Already had your daily Tea-Break Check — have another biscuit on the house!';
+            }
+            draw(); if (onUpdate) onUpdate();
+          } else {
+            panelEl.querySelectorAll('[data-inva]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
+            const fb = panelEl.querySelector('#invFb');
+            if (fb) {
+              fb.innerHTML = `No red ink! Take a breath: ${q.x ? '<span style="color:#e2e8f0">' + q.x + '</span> ' : ''}<button type="button" id="invRetry" style="margin-left:6px;padding:3px 8px;font:800 12px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">Try fresh question →</button>`;
+              const rt = panelEl.querySelector('#invRetry');
+              if (rt) rt.onclick = () => { q = pickQs('p', 1, seenIds)[0]; if (q.raw && q.raw.id) seenIds.add(q.raw.id); draw(); };
+            }
+          }
+        });
+      }
+      draw();
+    };
+    if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+      ADV.storyPopup({
+        kicker: 'The Beige Exam Hall Courtyard · (27,5)',
+        title: calmed ? 'The 90-Minute Invigilator (On Tea Break!)' : 'The 90-Minute Invigilator',
+        theme: calmed ? 'empathy' : 'clue',
+        panel: '/img/breadventure/px-boss-invigilator.webp?v=20261216c',
+        speaker: calmed ? 'The Invigilator · Retired Stopwatch Fan' : 'The 90-Minute Invigilator · Crammer\'s Guild',
+        portrait: port,
+        badge: calmed ? '☕ OFF-DUTY TEA BREAK · DAILY +30c & +15 CRAMMER\'S REP' : '⏳ TRANSPARENT PENCIL CASE CHECK · DAILY +30c',
+        body: calmed
+          ? `<p>The hourglass-headed tweed gentleman waves cheerfully from his little mahogany tea desk, his red stopwatch switched firmly off beside a plate of digestive biscuits.</p><p><i>“Ah, my favourite student! Tea? Biscuit? Turns out understanding Physics beats panicking about 90-minute bells every single time. Fancy a completely stress-free 1-question refresher?”</i></p>`
+          : `<p>An impeccably tailored tweed figure with a giant brass-and-wood hourglass for a head paces nervously outside the Beige Exam Hall, squinting at a glowing red stopwatch.</p><p><i>“SHHH! Eyes on your own hexagon! Ensure your pencil case is transparent and your water bottle has no label! …Wait — is that a Hobnob? Answer ONE quick Physics check to prove you actually understand the topic, not just rote flashcards!”</i></p>`,
+        choices: [
+          { label: '⏳ “Why is your head a giant wooden hourglass?”', reply: '<b>The Invigilator:</b> <i>“Year 0 side-effect! Lord Rote ordered a timekeeping automaton that could never run 4 minutes early like those dreadful 97 cm Clockfields pendulums. I do get terrible sand-headaches when I nod too fast.”</i>' },
+          { label: '🍪 “Are biscuits permitted inside the Beige Exam Hall?”', reply: '<b>The Invigilator:</b> <i>“Officially? Section 14-C forbids audible crunching. Unofficially? Dunking a Hobnob in tea reduces acoustic amplitude to 0 dB — pure wave physics!”</i>' }
+        ],
+        btn: panelEl ? '☕ Take Stress-Free Tea-Break Check (+30c) →' : 'Close',
+        onAction: panelEl ? startCheck : undefined,
+        secondaryBtn: panelEl ? 'Back to Courtyard' : ''
+      });
+    } else startCheck();
+  }
+
+  return { CHAINS, QUEST_CATEGORIES, MUSEUM_BUNDLES, WEATHER_QUESTS, GUILD_ARCS, STEED_HUNTS, SPECIAL_ORDERS, ALL_14_NOTES, NOTE_BIOMES, NOTE_COMICS, renderNoteComic, DILEMMAS, BOSS_INFO, DEN_INFO, CITY_GATES, CITY_BUILDINGS, FOUR_CORNERS, STREET_CITIZENS, load, save, isSecondLab, openChains, openMuseumBundles, openSnellEncounter, openWeatherQuest, openGuildArc, openSteedHunt, openInvigilatorNpc, openBoss, openDen, openRoamer, openFirstLab, openNoticeboard, openCityGate, openLandmark, openQuests, openVanceAmbush, openCakeConfrontation, openGogglesWalkout, openHarkChallenge, openNotePopup, openSecondLabPlaque, openCrumbmawFinale, openStreetChatter, openDoorwayAudit, openProctorMargin };
 })();

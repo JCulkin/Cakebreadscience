@@ -648,6 +648,48 @@ const PIXEL = (() => {
       a.r(10, 4, 20, 3, '#1e293b').r(13, 0, 14, 5, '#0f172a').cut([13, 0], [26, 0]);
       a.d('#f97316', [11, 2], [28, 2], [15, 1], [24, 1]).d('#ef4444', [10, 1], [29, 1], [19, -1], [20, -1]);
     }),
+    velvettowel: layer(a => {
+      a.r(27, 20, 7, 11, '#2563eb').r(28, 21, 5, 9, '#3b82f6');
+      a.d('#facc15', [28, 22], [29, 22], [30, 22], [31, 22], [32, 22], [28, 29], [30, 29], [32, 29]).d('#fef08a', [30, 25]);
+    }),
+    turgidcape: layer(a => {
+      a.r(12, 18, 16, 12, '#0f766e').r(14, 18, 12, 11, '#14b8a6');
+      a.d('#99f6e4', [13, 20], [26, 20], [13, 25], [26, 25]).d('#facc15', [19, 19], [20, 19], [19, 23], [20, 23]);
+    }),
+    cakemonocle: layer(a => {
+      a.e(23.5, 11.5, 2.8, 2.8, '#facc15');
+      a.d('#e0f2fe', [23, 11], [24, 11], [23, 12], [24, 12]).d('#fff', [22, 10]).d('#d97706', [26, 13], [27, 15], [27, 17]);
+    }),
+    chronoboots: layer(a => {
+      a.r(13, 34, 6, 5, '#b45309').r(21, 34, 6, 5, '#b45309');
+      a.d('#facc15', [14, 35], [16, 35], [22, 35], [24, 35], [15, 37], [23, 37]).d('#fef08a', [13, 34], [26, 34]);
+    }),
+    snellhelm: layer(a => {
+      a.r(14, 1, 12, 7, '#bae6fd').r(16, -1, 8, 3, '#e0f2fe').r(12, 4, 16, 3, '#c4b5fd');
+      a.d('#ffffff', [18, 0], [19, 1], [20, 2], [21, 1]).d('#ef4444', [28, 3]).d('#facc15', [29, 4]).d('#22c55e', [29, 5]).d('#38bdf8', [28, 6]);
+    }),
+    solenoidstaff: layer(a => {
+      a.r(9, 7, 3, 22, '#64748b');
+      for (let y = 9; y <= 19; y += 2) a.r(8, y, 5, 1, '#ea580c');
+      a.d('#38bdf8', [7, 8], [13, 10], [7, 14], [13, 16]).d('#fef08a', [10, 6], [9, 5], [11, 5]);
+    }),
+    bunsencrown: layer(a => {
+      a.r(13, 4, 14, 3, '#f59e0b').r(14, 2, 3, 3, '#38bdf8').r(18, 0, 4, 5, '#0284c7').r(23, 2, 3, 3, '#38bdf8');
+      a.d('#e0f2fe', [19, 1], [20, 1], [15, 2], [24, 2]).d('#fef08a', [15, 5], [20, 5], [24, 5]);
+    }),
+    goldlabcoat: layer(a => {
+      a.r(12, 18, 16, 13, '#eab308').r(14, 18, 12, 12, '#facc15').r(18, 19, 4, 10, '#fef9c3');
+      a.d('#ffffff', [13, 19], [25, 20], [15, 26], [24, 28]).d('#b45309', [18, 21], [18, 25], [21, 21], [21, 25]);
+    }),
+    platinummetre: layer(a => {
+      a.r(4, 21, 32, 3, '#e2e8f0').r(5, 21, 30, 1, '#ffffff');
+      [7, 11, 15, 19, 23, 27, 31].forEach(x => a.d('#334155', [x, 22], [x, 23]));
+      a.d('#38bdf8', [4, 22], [35, 22], [20, 20]);
+    }),
+    diamondapron: layer(a => {
+      a.r(13, 18, 14, 13, '#f8fafc').r(15, 19, 10, 11, '#e0f2fe');
+      a.d('#38bdf8', [16, 20], [23, 20], [19, 23], [20, 23], [16, 27], [23, 27]).d('#ffffff', [19, 22], [17, 25], [22, 25]).d('#facc15', [14, 18], [25, 18]);
+    }),
   };
 
   function canvasFor(layers) {
@@ -681,6 +723,34 @@ const PIXEL = (() => {
   }
   const setCol = eq => { try { const g = typeof ADV_GEAR === 'function' ? ADV_GEAR(eq) : null; return g && g.set ? ADV_SETS[g.set].col : null; } catch (e) { return null; } };
   function figure(eq, base) { const c = canvasFor(layersFor(eq, base)), col = setCol(eq); return (col ? glow(c, col) : c).toDataURL(); }
+  /* synchronous canvas for Steed mount compositing: optionally hides held weapons & crops legs cleanly at cropY */
+  function figureCanvas(eq, base, opts = {}) {
+    const cleanEq = opts.noHands ? Object.assign({}, eq || {}, { rhand: null, lhand: null }) : eq;
+    const c = canvasFor(layersFor(cleanEq, base));
+    if (opts.cropY != null && opts.cropY < H) {
+      c.getContext('2d').clearRect(0, opts.cropY, W, H - opts.cropY);
+    }
+    return c;
+  }
+  /* extracts player's real skin, hair, glasses & worn-gear colours so side-profile riders match your Wardrobe! */
+  function riderPalette(eq, base) {
+    const B = norm(base);
+    const pickCol = (slot, fallback) => {
+      const id = eq && eq[slot], L = id && D[id];
+      if (!L || !L.fill || !L.fill.size) return fallback;
+      const counts = new Map();
+      for (const c of L.fill.values()) counts.set(c, (counts.get(c) || 0) + 1);
+      let best = fallback, bestN = -1;
+      for (const [c, n] of counts) if (n > bestN) { bestN = n; best = c; }
+      return best;
+    };
+    return {
+      skin: B.skin, hair: B.hair, hc: B.hc, cloth: B.cloth,
+      glasses: B.extras.has('glasses'), shades: B.extras.has('shades'),
+      top: pickCol('top', '#3b82f6'), bottom: pickCol('bottom', '#334155'),
+      shoes: pickCol('shoes', '#78350f'), hat: eq && eq.head && D[eq.head] ? pickCol('head', null) : null
+    };
+  }
   /* head-and-shoulders crop for option tiles */
   function portrait(base, eq) {
     const c = canvasFor(layersFor(eq || {}, base)), o = document.createElement('canvas'); o.width = 24; o.height = 24;
@@ -694,5 +764,5 @@ const PIXEL = (() => {
     o.getContext('2d').drawImage(c, x0, y0, x1 - x0 + 1, y1 - y0 + 1, Math.floor((s - (x1 - x0 + 1)) / 2), Math.floor((s - (y1 - y0 + 1)) / 2), x1 - x0 + 1, y1 - y0 + 1);
     return o.toDataURL();
   }
-  return { figure, portrait, item, has: id => !!D[id], setCol, OPTIONS, DEFAULT, W, H };
+  return { figure, figureCanvas, riderPalette, portrait, item, has: id => !!D[id], setCol, OPTIONS, DEFAULT, W, H };
 })();

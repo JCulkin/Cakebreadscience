@@ -84,7 +84,6 @@
 #map .dunflk{animation:dunflk .45s steps(2) infinite}@keyframes dunflk{0%,100%{opacity:1}50%{opacity:.62}}
 #dunBody .chestwin{display:flex;gap:14px;align-items:center;justify-content:center;margin:8px 0}#dunBody .chestwin img{image-rendering:pixelated}
 #dunBody .prize{background:#1c1917;border:2px solid #facc15;padding:8px 10px;margin-top:8px;font-size:15px}#dunBody .prize .rar{font:800 12px Barlow,Arial;text-transform:uppercase;letter-spacing:.04em}
-@media(prefers-reduced-motion:reduce){#map .lava,#map .wv,#map .idle,#map .mebob,#map .glint,#map .chestbob,#map .lbub,#map .urip,#map .glowp,#map .steam,#map .dunflk{animation:none}}
 @media(max-width:1460px){.hud .day{display:none}}
 @media(max-width:1400px){.hud .tools .t{display:none}.hud .tools #sleep .t{display:inline}}
 @media(max-width:760px){.hud{gap:6px 10px;padding:6px 8px}.hud .who img{width:32px;height:32px}.hud .nm{font-size:17px}.hud .hp .bar{width:70px}.hud .tools{margin-left:0;width:100%}.hud .tools .t{display:none}.hud .tools #sleep{margin-left:auto}.hud .tools #sleep .t{display:inline}}
@@ -189,7 +188,7 @@ table.st th{background:var(--soft)}
           <li><b>Health only comes back through revision and rest:</b> +2 per right mission answer, +1 per flashcard, +5 for a rest at the Cakelab or the Underworld's Miner's Rest (once a day). <b>Mana</b> for spells comes from flashcards, missions and a small overnight refill (+1 a night, plus +1 per 10 Magic). Knocked out = back to the Cakelab on a quarter of your Health; nothing lost.</li>
           <li><b>Water can't be crossed</b> except at the bridges. <b>Fog:</b> you only see 2 squares around anywhere you've been.</li>
           <li><b>New things open as you level up:</b> mana, spells and hats at level 2, two-handed items at 3, the Tuck Shop and weekly events at 4, dungeons at 5, Jam Shield and helping friends at 6, and the Abandoned Mine at 7. Levels 1–5 come straight from XP; past level 5 you also secure spec points (4 questions right on 2 different days per point). Locked places show a padlock and the level.</li>
-          <li><b>Dungeons</b> (marked with flickering torches &amp; a skull-and-swords badge) are played awake once a day per dungeon — every single one on Cakeland &amp; the Underworld is an interactive mini-dungeon! Walk tile-by-tile through 5×5 rooms (<b>Petri Dish Pit</b>, <b>Bone Library</b>), push your luck down vertical shafts (<b>Abandoned Mine</b>, <b>Black Hole Basement</b>), or balance Escape vs Deeper loot in Delve-Floors (<b>Fume Cupboard of Doom</b>, <b>The Old Reactor</b>, <b>Crystal Vault</b>). Every right answer counts towards securing spec points!</li>
+          <li><b>Dungeons</b> (marked with flickering torches &amp; a skull-and-swords badge) are explored awake once a day — explore tile-by-tile vaults (<b>Petri Dish Pit</b>, <b>Bone Library</b>), push your luck down deep shafts (<b>Abandoned Mine</b>, <b>Black Hole Basement</b>), or balance banking loot early against climbing deeper (<b>Fume Cupboard of Doom</b>, <b>The Old Reactor</b>, <b>Crystal Vault</b>). Every right answer counts towards securing spec points!</li>
           <li><b>Daily Roaming Visitors:</b> each day one of four eccentric visitors wanders Cakeland Island, taking one step every 90 minutes — <b>Flex Lactic</b> (arm-wrestle tug-of-war), <b>Dodgy Dave</b> (IGCSE myth-busting tonics), <b>V.E.N.D.-0</b> (3×3 Science CAPTCHA), or <b>Sergeant Safety</b> (surprise practical lab inspection). Step onto their square once a day for coins, brews, and occasional rare gear.</li>
           <li><b>Rewards:</b> coins from monsters, dungeons, chests and Flex Lactic; when a boss falls at midnight, <b>every player still standing on its square</b> receives its coins, brew and item next time they open the map.</li>
         </ul>
@@ -238,16 +237,16 @@ table.st th{background:var(--soft)}
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
 <script src="questing-engine.js?v=20261215"></script>
-<script src="adventurer-items.js?v=20261214"></script>
-<script src="adventurer-pixel.js?v=20261214"></script>
-<script src="bland.js?v=20261215c"></script>
-<script src="exp-sprites.js?v=20261215d"></script>
-<script src="exp-world.js?v=20261215g"></script>
-<script src="exp-systems.js?v=20261215d"></script>
-<script src="exp-dungeons.js?v=20261214d"></script>
-<script src="exp-endgame.js?v=20261215h"></script>
-<script src="adventurer-shell.js?v=20261215b"></script>
-<script src="live-extras.js?v=20261215f"></script>
+<script src="adventurer-items.js?v=20261215r"></script>
+<script src="adventurer-pixel.js?v=20261215s"></script>
+<script src="bland.js?v=20261216i"></script>
+<script src="exp-sprites.js?v=20261216i"></script>
+<script src="exp-world.js?v=20261216i"></script>
+<script src="exp-systems.js?v=20261216i"></script>
+<script src="exp-dungeons.js?v=20261217a"></script>
+<script src="exp-endgame.js?v=20261216i"></script>
+<script src="adventurer-shell.js?v=20261216g"></script>
+<script src="live-extras.js?v=20261217a"></script>
 <script>
 ADV.nav('map');
 const S = ADV.S, icon = ADV.icon, ui = ADV.ui;
@@ -774,7 +773,7 @@ let actionBusy = false;
    A tug-of-war: every right answer pushes his arm down, every wrong one lets him push yours. He gets stronger as you level up,
    so he's always a proper fight. Once a day; win a brew (or two), coins and sometimes a random item. */
 const roamK = () => BL.roamerAt(QE.TODAY);
-const curRoamer = () => (typeof BL_LIVE !== 'undefined' && BL_LIVE.todayRoamer) ? BL_LIVE.todayRoamer(QE.TODAY) : { id: 'flex', name: BL.ROAMER.name, role: 'Anaerobic Champion · Roaming Challenger', icon: 'flexer', tiredIcon: 'flexer_tired', mapBadge: '💪 Challenge!', panel: '/img/breadventure/px-roam-flex.jpg?v=20261215', panelAlt: 'Flex Lactic', badge: '💪 SCALES WITH YOUR LEVEL · WIN COINS, BREWS & RARE LOOT', btn: '💪 Arm Wrestle Now!', text: BL.ROAMER.text, blurb: BL.ROAMER.text };
+const curRoamer = () => (typeof BL_LIVE !== 'undefined' && BL_LIVE.todayRoamer) ? BL_LIVE.todayRoamer(QE.TODAY) : { id: 'flex', name: BL.ROAMER.name, role: 'Anaerobic Champion · Roaming Challenger', icon: 'flexer', tiredIcon: 'flexer_tired', mapBadge: '💪 Challenge!', panel: '/img/breadventure/px-roam-flex.webp?v=20261215', panelAlt: 'Flex Lactic', badge: '💪 SCALES WITH YOUR LEVEL · WIN COINS, BREWS & RARE LOOT', btn: '💪 Arm Wrestle Now!', text: BL.ROAMER.text, blurb: BL.ROAMER.text };
 function runCurrentRoamer() {
   if (typeof BL_LIVE !== 'undefined' && BL_LIVE.runRoamer) {
     return BL_LIVE.runRoamer({ S, ADV, BL, QE, ADV_ITEMS, coinsX, ui, shared, isActiveTab, roamK, toast, persist, LOG, renderAll, wrestle });
@@ -971,6 +970,9 @@ function showSpells() {
     try {
       S.brews[id]--; let extraOpts = {};
       if (id === 'slushie') { const b0 = S.health; S.health = ADV.stats().hp; extraOpts = { healthSet: S.health }; msg = `${ui('slushie')} Health refilled (+${S.health - b0}).`; }
+      else if (id === 'elixir') { const st = ADV.stats(); S.health = st.hp; S.mana = st.mana; extraOpts = { healthSet: S.health }; msg = `${ui('slushie')} Gold-Leaf Elixir: Health &amp; Mana refilled to 100%!`; }
+      else if (id === 'rocket') { S.moves = Math.min(10, (S.moves || 0) + 3); msg = `${ui('fizz')} Rocket-Fuel Espresso: +3 Bonus Moves right now!`; }
+      else if (id === 'titan') { S.aura = true; S.fizz = true; S.titan = true; msg = `${ui('aura')} Titanium Boss Tonic: +10 Strength &amp; 1.5× damage tonight!`; }
       else { S[id] = true; msg = `${ui(br.px)} ${br.name}: ${br.what}`; }
       ok = await persist(extraOpts);
     } finally { actionBusy = false; }
@@ -1064,8 +1066,12 @@ function renderPanel() {
   else if (P && P.stock) {
     const here = S.at === sel && shared;
     if (sel === '18,27') h += `<div class="loot" style="background:#fef9c3;border-left:4px solid #b45309;padding:5px 8px"><i>“Three moles in hard hats polish the bottles by lava-light: ‘Same coins as topside, zero surface drizzle!’”</i></div>`;
-    h += `<div class="loot"><b>In stock</b> · you have ${ui('coin')} ${S.coins}${here ? '' : '<br><i>Walk here to buy.</i>'}</div>` + Object.entries(BL.BREWS).map(([id, b]) =>
-      `<div style="display:flex;gap:8px;align-items:center;margin-top:6px">${ui(b.px, 24)}<span style="flex:1;font-size:14px"><b>${b.name}</b> · ${b.cost} coins<br><span class="cap">${b.what}</span></span>${here ? `<button class="btn ${S.coins >= b.cost ? 'gold' : 'alt'}" data-buy="${id}" ${S.coins >= b.cost ? '' : 'disabled'}>Buy</button>` : ''}</div>`).join('');
+    const stockIds = BL.tuckStockToday ? BL.tuckStockToday() : Object.keys(BL.BREWS);
+    const otherRare = Object.keys(BL.BREWS).filter(k => BL.BREWS[k].rare && !stockIds.includes(k));
+    h += `<div class="loot"><b>In stock today</b> · you have ${ui('coin')} ${S.coins}${here ? '' : '<br><i>Walk here to buy.</i>'}</div>` + stockIds.map(id => {
+      const b = BL.BREWS[id];
+      return `<div style="display:flex;gap:8px;align-items:center;margin-top:6px;${b.rare ? 'background:#fffbeb;border:1.5px solid #d97706;padding:4px 6px;border-radius:4px' : ''}">${ui(b.px, 24)}<span style="flex:1;font-size:14px"><b>${b.name}</b> · ${b.cost} coins ${b.rare ? '<span style="font:800 10px ui-monospace,monospace;background:#111;color:#facc15;padding:1px 5px">TODAY\'S SPECIAL</span>' : ''}<br><span class="cap">${b.what}</span></span>${here ? `<button class="btn ${S.coins >= b.cost ? 'gold' : 'alt'}" data-buy="${id}" ${S.coins >= b.cost ? '' : 'disabled'}>Buy</button>` : ''}</div>`;
+    }).join('') + (otherRare.length ? `<div class="cap" style="margin-top:6px;color:#52525b">🔮 Rotating stock on other days: ${otherRare.map(k => `<b>${BL.BREWS[k].name}</b> (${BL.BREWS[k].cost}c)`).join(' · ')}</div>` : '');
   }
   const dLock = P && P.type === 'dungeon' ? (sel === MINE ? 'mine' : 'dungeons') : null;
   if (dLock && (P.ch || 1) <= S.chapter && !ADV.can(dLock)) h += `<div class="no">${ui('lock')} ${sel === MINE ? 'The boards are nailed back on for you.' : 'The door won\'t budge yet.'} ${sel === MINE ? 'The mine' : 'Dungeons'} open at level ${ADV.unlockLv(dLock)}.</div>`;
@@ -1074,13 +1080,13 @@ function renderPanel() {
     if (BL.dungeonSVG) h += BL.dungeonSVG(sel, dep, { preview: !P.keep, unlockedEnd: sel === MINE && S.under });
     if (P.keep) h += `<div class="loot">${ui('mine')} <b>You've dug down to floor ${dep + 1} of ${NF}.</b> ${S.under ? 'The lift at the bottom is open.' : 'You keep your place from day to day. Clear the bottom floor and you break through to whatever is making those noises.'}</div>`;
     const DUN_RULE = {
-      '12,4':  `<b>${NF}-Depth Push-Your-Luck Dig Shaft:</b> Dig deeper for 1× → 3× coin multipliers &amp; the Underworld Breakthrough at Depth 5, or haul your rope up early to bank safely!`,
-      '12,6':  `<b>${NF}-Orbit Push-Your-Luck Gravity Well:</b> Drop deeper for 1× → 3× multipliers &amp; Event Horizon loot, or fire your thrusters early to bank safely!`,
-      '2,5':   `<b>${NF} Walkable 5×5 Agar Rooms:</b> Navigate petri barriers, open nutrient chests, calm the Microbe Guard with a Biology question, grab the Incubator Key &amp; unlock the hatch!`,
-      '5,8':   `<b>${NF} Walkable Fume-Hood Delve-Floors (1× → 3×):</b> Explore reagent bays, calm the Volatile Guard, grab chests — take the 🏃 Sash Escape to bank safely or the 🪜 Ladder Deeper for bigger loot!`,
-      '16,7':  `<b>${NF} Walkable Reactor Delve-Floors (1× → 3×):</b> Navigate lead shielding, calm the Isotope Guard, grab chests — take the 🏃 Lead Airlock to bank safely or descend to the Reactor Core!`,
-      '9,23':  `<b>${NF} Walkable 5×5 Pixel Rooms:</b> Move tile-by-tile, open fossil chests, calm the Fossil Guard with a Biology question, grab the Brass Key &amp; unlock the exit!`,
-      '11,17': `<b>${NF} Walkable Delve-Floors (1× → 3×):</b> Explore crystal rooms, calm the Lattice Guardian, grab the chest — take the 🏃 Escape Rope to bank safely or the 🪜 Ladder Deeper for bigger loot!`
+      '12,4':  `<b>${NF} Deep Mine Strata:</b> Dig deeper for 1× → 3× coin multipliers &amp; the Underworld Breakthrough at Depth 5, or haul your rope up early to bank safely!`,
+      '12,6':  `<b>${NF} Gravity-Well Orbits:</b> Drop deeper for 1× → 3× multipliers &amp; Event Horizon loot, or fire your thrusters early to bank safely!`,
+      '2,5':   `<b>${NF} Agar Chambers:</b> Navigate petri barriers, open nutrient chests, calm the Microbe Guard with a Biology question, grab the Incubator Key &amp; unlock the hatch!`,
+      '5,8':   `<b>${NF} Fume-Hood Chambers (1× → 3×):</b> Explore reagent bays, calm the Volatile Guard, grab chests — take the 🏃 Sash Escape to bank safely or the 🪜 Ladder Deeper for bigger loot!`,
+      '16,7':  `<b>${NF} Reactor Chambers (1× → 3×):</b> Navigate lead shielding, calm the Isotope Guard, grab chests — take the 🏃 Lead Airlock to bank safely or descend to the Reactor Core!`,
+      '9,23':  `<b>${NF} Fossil Vaults:</b> Move tile-by-tile, open fossil chests, calm the Fossil Guard with a Biology question, grab the Brass Key &amp; unlock the exit!`,
+      '11,17': `<b>${NF} Crystal Caverns (1× → 3×):</b> Explore crystal rooms, calm the Lattice Guardian, grab the chest — take the 🏃 Escape Rope to bank safely or the 🪜 Ladder Deeper for bigger loot!`
     };
     const dunRule = DUN_RULE[sel] || `<b>${NF} floors.</b> Each floor is a room of questions: get 3 right to clear it and take its loot. Two wrong and the floor throws you out.`;
     h += mine && shared ? (done ? `<div class="loot">${ui('torch')} You've explored it today. The rooms refill overnight: come back tomorrow.</div>` : `<div class="loot">${dunRule}</div><div class="act"><button class="btn green" id="dunGo">${dep ? `Carry on from depth ${dep + 1}` : `Enter ${P.name}`} →</button></div>`)
@@ -1091,6 +1097,7 @@ function renderPanel() {
     const gotCond = (S.visited || []).includes('13,23') || !!(S.sightsSeen && S.sightsSeen['13,23']);
     if (S.chapter >= 3 && gotCond) h += `<div class="loot" style="background:#dcfce7;border:2px solid #16a34a;padding:6px 8px;color:#14532d"><b>✓ Brass Conduit &amp; Chapter 3 Blueprints Ready!</b> ${sel === '0,4' ? 'The Broken Bridge span is measured and ready for Lab City.' : 'The Ancient Gate runes hum in resonance with your Underworld brass conduit.'}</div>`;
     else if (gotCond) h += `<div class="loot" style="background:#fef9c3;border-left:4px solid #b45309;padding:5px 8px"><b>🔧 Brass Conduit in your pack!</b> Calm all three Chapter 2 Misconceptions to unlock the mainland crossing.</div>`;
+    if (canOpenContinent() && window.openExpContinent) h += `<div class="act"><button class="btn gold" id="crossMainlandBtn">⛵ Cross to the Mainland →</button></div>`;
   }
   if (P && P.type === 'locked') {
     const dl = uwDoorState(sel);
@@ -1136,6 +1143,15 @@ function renderPanel() {
   if ($('wrGo')) $('wrGo').onclick = () => { if (shared && isActiveTab()) runCurrentRoamer(); };
   if ($('sceneBtn')) $('sceneBtn').onclick = () => openStoryScene(sel);
   if ($('uwStepBtn')) $('uwStepBtn').onclick = () => stepThroughUwDoor(sel);
+  if ($('crossMainlandBtn')) $('crossMainlandBtn').onclick = () => {
+    if (typeof BL_SYS !== 'undefined' && BL_SYS.load) {
+      const st = BL_SYS.load(), dest = sel === '18,7' ? '40,31' : '19,28';
+      if (!st.visited || st.visited.length <= 2) {
+        st.at = dest; st.visited = Array.from(new Set([...(st.visited || []), dest])); BL_SYS.save(st);
+      }
+    }
+    if (window.openExpContinent) window.openExpContinent();
+  };
   if ($('rideBtn')) $('rideBtn').onclick = () => { if (shared && isActiveTab()) ride($('rideBtn').dataset.to); };
   $('pClose').onclick = () => { sel = null; renderAll(); };
   if ($('goBtn')) $('goBtn').onclick = () => { if (shared && isActiveTab()) walk(path.slice(0, left)); };
@@ -1463,14 +1479,25 @@ function showWhiskPopup(w, onDone) {
     stKey = WHISK_KEYS[h % WHISK_KEYS.length];
   }
   const tpl = WHISK_STYLES[stKey];
-  const fromNm = w.from ? sqName(w.from) : 'somewhere nearby';
-  const toNm = w.to ? sqName(w.to) : sqName(S.at);
+  const fmtWhiskPlace = k => {
+    if (!k) return '';
+    if (String(k).startsWith('exp:')) {
+      const xy = String(k).slice(4);
+      const [c, r] = xy.split(',').map(Number);
+      const poi = (typeof BL_EXP !== 'undefined' && BL_EXP.POIS) ? BL_EXP.POIS.find(p => p.c === c && p.r === r) : null;
+      const sub = (typeof BL_EXP !== 'undefined' && BL_EXP.subPlaceAt) ? BL_EXP.subPlaceAt(c, r) : null;
+      return poi ? poi.name : sub ? `${sub.name} (${xy})` : `Mainland (${xy})`;
+    }
+    return sqName(k);
+  };
+  const fromNm = w.from ? fmtWhiskPlace(w.from) : 'somewhere nearby';
+  const toNm = w.to ? fmtWhiskPlace(w.to) : sqName(S.at);
   const noteBox = w.note ? `<p style="padding:8px 10px;background:#fef08a;border:2px solid #111;color:#111;margin-top:8px"><b>📜 Note pinned to your collar:</b> <i>“${esc(w.note)}”</i></p>` : '';
   ADV.storyPopup({
     kicker: tpl.kicker,
     title: tpl.title,
     theme: 'clue',
-    panel: '/img/breadventure/px-whisk-away.jpg?v=20261215b',
+    panel: '/img/breadventure/px-whisk-away.webp?v=20261215b',
     panelAlt: 'Whisked away by a magical tornado, wizard hat, bowl of petunias and baffled pigeon',
     badge: tpl.badge(fromNm.toUpperCase(), toNm.toUpperCase()),
     body: `<p>${tpl.body(esc(fromNm), esc(toNm), w.by)}</p>${noteBox}<p class="small" style="color:#52525b;margin-top:6px">If you were camped at a boss, your packed camp moves were tucked safely back into your pockets.</p>`,
@@ -1484,6 +1511,14 @@ async function checkPendingWhisk(onDone) {
   if (!w || !w.id || seenWhiskIds.has(w.id)) { if (onDone) onDone(); return false; }
   seenWhiskIds.add(w.id);
   try { await BL.saveMine({ whisk: null }, { raw: true }); } catch (e) {}
+  if (w.to && String(w.to).startsWith('exp:') && typeof BL_SYS !== 'undefined') {
+    const xy = String(w.to).slice(4);
+    const est = BL_SYS.load();
+    est.at = xy;
+    if (!est.visited.includes(xy)) est.visited.push(xy);
+    BL_SYS.save(est);
+    if (typeof BL_EXP !== 'undefined' && BL_EXP.refresh) BL_EXP.refresh();
+  }
   peek = null;
   renderAll();
   renderLegend();
@@ -1584,7 +1619,7 @@ const UW_DOORS = {
   '14,17': { id: 'UW2', dest: '41,24', short: 'Periodic HQ', label: 'Anhydrous Cavern / Periodic HQ (Shallows)', check: st => (st.guilds && st.guilds.chem >= 2) || (st.bossesDefeated || []).includes('pentahydrate') },
   '12,25': { id: 'UW3', dest: '28,19', short: 'First Lab', label: 'The Buried First Lab (Beneath Lab City)', check: st => (st.firstLabStage || 0) >= 2 }
 };
-const CONTINENT_LIVE = false;
+const CONTINENT_LIVE = true;
 const canOpenContinent = () => IS_STAGING || IS_ADMIN() || (CONTINENT_LIVE && S && S.chapter >= 3);
 function uwDoorState(k) {
   const d = UW_DOORS[k];
@@ -1615,15 +1650,15 @@ const DOOR_BADGE = {
   '18,7': '✨ CONTAINMENT RUNES: NEEDS AN UNDERWORLD BRASS CONDUIT TO RE-LINK'
 };
 const BOSS_PANEL = {
-  '6,2':  '/img/breadventure/px-boss-goblin-panel.jpg?v=20261214j',
-  '2,2':  '/img/breadventure/px-boss-spore-panel.jpg?v=20261214j',
-  '11,2': '/img/breadventure/px-boss-granitus-panel.jpg?v=20261214j',
-  '4,7':  '/img/breadventure/px-boss-hydra-panel.jpg?v=20261214j',
-  '3,10': '/img/breadventure/px-superbug-panel.jpg?v=20261214j',
-  '16,4': '/img/breadventure/px-boss-rustwyrm-panel.jpg?v=20261214j',
-  '17,6': '/img/breadventure/px-boss-halflife-panel.jpg?v=20261214j',
-  '18,21': '/img/breadventure/px-boss-magmaw-panel.jpg?v=20261214j',
-  '4,22': '/img/breadventure/px-boss-kraken-panel.jpg?v=20261214j'
+  '6,2':  '/img/breadventure/px-boss-goblin-panel.webp?v=20261214j',
+  '2,2':  '/img/breadventure/px-boss-spore-panel.webp?v=20261214j',
+  '11,2': '/img/breadventure/px-boss-granitus-panel.webp?v=20261214j',
+  '4,7':  '/img/breadventure/px-boss-hydra-panel.webp?v=20261214j',
+  '3,10': '/img/breadventure/px-superbug-panel.webp?v=20261214j',
+  '16,4': '/img/breadventure/px-boss-rustwyrm-panel.webp?v=20261214j',
+  '17,6': '/img/breadventure/px-boss-halflife-panel.webp?v=20261214j',
+  '18,21': '/img/breadventure/px-boss-magmaw-panel.webp?v=20261214j',
+  '4,22': '/img/breadventure/px-boss-kraken-panel.webp?v=20261214j'
 };
 function openStoryScene(k) {
   const P = PLACES[k]; if (!P || !ADV.storyPopup) return;
@@ -1633,7 +1668,7 @@ function openStoryScene(k) {
       kicker: 'Chapter 2 · The Cakelab',
       title: 'Professor Cake\'s Secret',
       theme: 'clue',
-      panel: '/img/breadventure/px-ch2-cakelab-panel.jpg?v=20261214j',
+      panel: '/img/breadventure/px-ch2-cakelab-panel.webp?v=20261214j',
       panelAlt: 'Professor Cake in the Cakelab missing his left goggle with yellow sulphur on his sleeve',
       speaker: 'Professor Cake · Exhausted Caretaker',
       portrait: icon('prof'),
@@ -1649,7 +1684,7 @@ function openStoryScene(k) {
       kicker: 'Chapter 2 · The Cakelab',
       title: 'Professor Cake Is Back… Mostly',
       theme: 'clue',
-      panel: '/img/breadventure/px-ch2-cakelab-panel.jpg?v=20261214j',
+      panel: '/img/breadventure/px-ch2-cakelab-panel.webp?v=20261214j',
       panelAlt: 'Professor Cake fussing nervously with a copper kettle inside the Cakelab, missing his left goggle',
       speaker: 'Professor Cake · Suspiciously Evasive',
       portrait: icon('prof'),
@@ -1680,7 +1715,7 @@ function openStoryScene(k) {
       kicker: 'Underworld Discovery · Cracked Seal',
       title: 'The First-Lab Vent Pipe',
       theme: 'under',
-      panel: '/img/breadventure/px-ch2-underworld-seal.jpg?v=20261214j',
+      panel: '/img/breadventure/px-ch2-underworld-seal.webp?v=20261214j',
       panelAlt: 'Cracked First-Lab Vent Pipe, loose brass conduit, Professor Cake cracked goggle & Magmaw in the Underworld',
       badge: '🔎 CLUE FOUND: Professor Cake\'s Missing Left Goggle + Brass Conduit',
       body: `<p>The immense brass pipe stamped <b>FIRST LAB · GEOTHERMAL MAIN · DO NOT BLOCK</b> rattles violently where a fresh hairline fracture vents volcanic sulphur.</p>
@@ -1695,7 +1730,7 @@ function openStoryScene(k) {
       kicker: gotCond && S.chapter >= 3 ? 'Chapter 3 · Bridge Blueprints Ready' : 'Foreshadowing · Across the Sea Mist',
       title: 'The Broken Bridge',
       theme: 'dusk',
-      panel: '/img/breadventure/px-ch2-vance-bridge.jpg?v=20261214j',
+      panel: '/img/breadventure/px-ch2-vance-bridge.webp?v=20261214j',
       panelAlt: 'Prefect Vance standing across the snapped Broken Bridge in front of Deep Fungal Woods',
       speaker: 'Prefect Vance · Crammer\'s Guild Operative',
       portrait: vancePortrait,
@@ -1717,7 +1752,7 @@ function openStoryScene(k) {
       kicker: gotCond ? (S.chapter >= 3 ? 'Chapter 3 · Ancient Gate Resonating' : 'Cakeland Border · Brass Conduit Match') : 'Cakeland East Border · Year 0 Containment Arch',
       title: 'The Ancient Gate',
       theme: 'dusk',
-      panel: '/img/breadventure/px-ancient-gate.jpg?v=20261215',
+      panel: '/img/breadventure/px-ancient-gate.webp?v=20261215',
       panelAlt: 'Ancient stone archway inlaid with glowing blue Year 0 containment runes overlooking the eastern sea channel toward Copper Sulphate Shallows',
       badge: gotCond
         ? (S.chapter >= 3 ? '✓ BRASS CONDUIT FITS THE CONTAINMENT RUNES!' : '🔧 BRASS CONDUIT RECOVERED — CALM CH. 2 MISCONCEPTIONS TO OPEN')
@@ -1733,7 +1768,7 @@ function openStoryScene(k) {
       kicker: 'The Pre-Spec Trio · Chemistry & Calorimetry',
       title: 'Crumbmaw the Dragon',
       theme: 'dusk',
-      panel: '/img/breadventure/px-crumbmaw-sleep.jpg?v=20261215',
+      panel: '/img/breadventure/px-crumbmaw-sleep.webp?v=20261215',
       panelAlt: 'Crumbmaw snoozing peacefully curled around a towering cake hoard in snowy Cold Store Hills',
       badge: '🔥 GOLD = 0 kJ/g · CAKE = GLORIOUS CHEMICAL ENERGY',
       body: `<p>${P.text}</p><p>Ancient scorch marks ring the Cold Store snow. For 1,000 years the Cake bloodline quietly hauled Revision Sponges up here on solstices to keep the Calorimetric Dragon in balance — until the Underworld Seal cracked.</p>`,
@@ -1745,7 +1780,7 @@ function openStoryScene(k) {
       kicker: freed ? 'Chapter 1 Complete · Empty Cage' : `Chapter 1 Objective · ${ADV.keys()}/3 Key Pieces`,
       title: P.name,
       theme: freed ? 'clue' : 'dusk',
-      panel: freed ? '/img/breadventure/px-ch1-freed-panel.jpg?v=20261215' : '/img/breadventure/px-ch1-intro-panel.jpg?v=20261215',
+      panel: freed ? '/img/breadventure/px-ch1-freed-panel.webp?v=20261215' : '/img/breadventure/px-ch1-intro-panel.webp?v=20261215',
       panelAlt: freed ? 'Professor Cake freed from the iron cage' : 'Cold Store Hills where Professor Cake is held in an iron cage',
       badge: freed ? '✓ UNLOCKED: THANK-YOU NOTE SMUDGED WITH VOLCANIC ASH' : `🔑 KEY PIECES HELD: ${ADV.keys()}/3`,
       body: freed
@@ -1845,7 +1880,7 @@ async function arrive(k, from, mvKind) {
   if (layerOf(k) === 0 && k === roamK() && k !== from) {
     const rm = curRoamer();
     if (S.wrestleDay === QE.TODAY) {
-      toast(`${ui('sword')} <b>${esc(rm.name)}</b> is resting here. You've already completed today's roaming encounter!`);
+      toast(`${ui('sword')} <b>${esc(rm.name)}</b> is resting here. You've already met today's travelling visitor!`);
     } else if (ADV.storyPopup) {
       ADV.storyPopup({
         kicker: 'Roaming Visitor · Daily Cakeland Rotation',
@@ -1946,7 +1981,7 @@ async function arrive(k, from, mvKind) {
       kicker: 'Underworld Discovery · Safe Camp',
       title: 'The Thermal Springs',
       theme: 'under',
-      panel: '/img/breadventure/px-thermal-springs.jpg?v=20261215',
+      panel: '/img/breadventure/px-thermal-springs.webp?v=20261215',
       panelAlt: 'Warm turquoise Thermal Springs underground camp with glowing lanterns, Mole-Folk Stall and steaming kettle',
       badge: '♨️ SAFE GROUND · NO WILD CRITTERS · REST, BUY BREWS & SEARCH THE SPRING',
       body: `<p>Warm geothermal mist rises off clear mineral pools lit by miners' lanterns. No wild critters dare wander in here.</p>
@@ -2216,7 +2251,7 @@ async function ride(to) {
       kicker: 'Year 800 Mine Breakthrough · Beneath Cakeland',
       title: 'Welcome to the Underworld',
       theme: 'under',
-      panel: '/img/breadventure/px-underworld-intro.jpg?v=20261214j',
+      panel: '/img/breadventure/px-underworld-intro.webp?v=20261214j',
       panelAlt: 'The rusty Mine Lift arriving in the glowing Underworld caverns beneath Cakeland',
       badge: '⛏️ 12 CAVERNS · 2 MYTHIC BOSSES · 2 DUNGEONS · THERMAL SPRINGS CAMP',
       body: `<p>The rusty cage rattles past 300 million years of rock until warm sulphur air rushes up from below. Somewhere in these caverns wait <b>Magmaw</b>, <b>The Crude Kraken</b>, two deep dungeons, five sealed First-Lab blast doors — and the truth about why Professor Cake smells of sulphur.</p>
@@ -2350,11 +2385,11 @@ function showJournal() {
   const sights = [['13,23', 'First-Lab Vent Pipe (Cake\'s Goggle)'], ['0,4', 'Broken Bridge (Prefect Vance)'], ['7,0', 'Crumbmaw Asleep (Cold Store)'], ['13,18', 'The Crystal Arch'], ['10,24', 'The Great Fossil'], ['3,27', 'The Giant Geode'], ['8,28', 'The Root Tangle'], ['0,19', 'West Blast Door'], ['14,17', 'Gallery Blast Door'], ['12,25', 'Deep Vault Door'], ['3,31', 'Flooded Door'], ['16,31', 'The Great Rockfall'], ['18,7', 'The Ancient Gate']];
   const discoveredSights = sights.filter(([k]) => vis.has(k) || visited.has(k));
   const JOURNAL_COMICS = [
-    { num: 1, title: '#1 · 3 cm Standard Metre', img: '/img/breadventure/px-comic-01-panel.jpg?v=20261215', unlock: () => S.chapter >= 1, note: 'Junior Tech Log (T−48h): Maintenance drones shaved 3 cm off the Standard Metre! Every Lab City doorway is slightly too short, and Clockfields pendulums run 4 minutes early.' },
-    { num: 2, title: '#2 · Specific Heat Tea', img: '/img/breadventure/px-comic-02-panel.jpg?v=20261215', unlock: () => calmed.length >= 1 || S.chapter >= 2, note: 'Junior Tech Log (T−44h): Aluminium kettle boiled way faster than the high-specific-heat water flask — scorching the desk and startling the humming sourdough starter.' },
-    { num: 4, title: '#4 · M.A.R.V.-42 & Sourdough', img: '/img/breadventure/px-comic-04-panel.jpg?v=20261215', unlock: () => S.chapter >= 2 || !!S.under, note: 'Junior Tech Log (T−36h): Locked in the dark First-Lab cellar for 1,000 years with a dripping pipe and a humming sourdough starter, M.A.R.V.-42 grew deeply philosophical.' },
-    { num: 7, title: '#7 · Year 0 Great Schism', img: '/img/breadventure/px-comic-07-panel.jpg?v=20261215', unlock: () => !!S.under || foundSeal, note: 'Junior Tech Log (T−24h): Inspector Rote slammed the Emergency Lockdown lever mid-cycle while Archimedes Cake yelled to stop — rupturing the Containment Vessel!' },
-    { num: 14, title: '#14 · Torn Final Chapter', img: '/img/breadventure/px-comic-14-panel.jpg?v=20261215', unlock: () => foundSeal || S.chapter >= 3, note: 'A. Cake\'s Journal (T−0h): Rote tore the final chapter out of the Unified Textbook. Scavengers later built Lab City from scattered Bio, Chem & Phys pages — forgetting they were once one book.' }
+    { num: 1, title: '#1 · 3 cm Standard Metre', img: '/img/breadventure/px-comic-01-panel.webp?v=20261215', unlock: () => S.chapter >= 1, note: 'Junior Tech Log (T−48h): Maintenance drones shaved 3 cm off the Standard Metre! Every Lab City doorway is slightly too short, and Clockfields pendulums run 4 minutes early.' },
+    { num: 2, title: '#2 · Specific Heat Tea', img: '/img/breadventure/px-comic-02-panel.webp?v=20261215', unlock: () => calmed.length >= 1 || S.chapter >= 2, note: 'Junior Tech Log (T−44h): Aluminium kettle boiled way faster than the high-specific-heat water flask — scorching the desk and startling the humming sourdough starter.' },
+    { num: 4, title: '#4 · M.A.R.V.-42 & Sourdough', img: '/img/breadventure/px-comic-04-panel.webp?v=20261215', unlock: () => S.chapter >= 2 || !!S.under, note: 'Junior Tech Log (T−36h): Locked in the dark First-Lab cellar for 1,000 years with a dripping pipe and a humming sourdough starter, M.A.R.V.-42 grew deeply philosophical.' },
+    { num: 7, title: '#7 · Year 0 Great Schism', img: '/img/breadventure/px-comic-07-panel.webp?v=20261215', unlock: () => !!S.under || foundSeal, note: 'Junior Tech Log (T−24h): Inspector Rote slammed the Emergency Lockdown lever mid-cycle while Archimedes Cake yelled to stop — rupturing the Containment Vessel!' },
+    { num: 14, title: '#14 · Torn Final Chapter', img: '/img/breadventure/px-comic-14-panel.webp?v=20261215', unlock: () => foundSeal || S.chapter >= 3, note: 'A. Cake\'s Journal (T−0h): Rote tore the final chapter out of the Unified Textbook. Scavengers later built Lab City from scattered Bio, Chem & Phys pages — forgetting they were once one book.' }
   ];
   const unlockedComics = JOURNAL_COMICS.filter(c => IS_ADMIN() || c.unlock());
   const body = `
@@ -2418,7 +2453,7 @@ function showJournal() {
     if (id === 'ch1') ADV.storyIntro();
     else if (id === 'ch2') ADV.storyRescue();
     else if (id === 'ch3') ADV.storyChapter3(null, foundSeal);
-    else if (id === 'under') { S.underIntroSeen = false; ADV.storyPopup({ kicker: 'Year 800 Mine Breakthrough · Beneath Cakeland', title: 'Welcome to the Underworld', theme: 'under', panel: '/img/breadventure/px-underworld-intro.jpg?v=20261214j', panelAlt: 'The rusty Mine Lift arriving in the Underworld caverns', badge: '⛏️ 12 CAVERNS · 2 MYTHIC BOSSES · 2 DUNGEONS · THERMAL SPRINGS CAMP', body: `<p>The rusty cage rattles past 300 million years of rock until warm sulphur air rushes up from below. Somewhere in these caverns wait <b>Magmaw</b>, <b>The Crude Kraken</b>, two deep dungeons, five sealed First-Lab blast doors — and the truth about why Professor Cake smells of sulphur.</p><p>Look south for the glowing <b>Thermal Springs</b> safe camp if you need to rest or buy brews. Ride the Mine Lift back up to daylight any time for free.</p>`, btn: 'Back to the map →' }); S.underIntroSeen = true; ADV.save(); }
+    else if (id === 'under') { S.underIntroSeen = false; ADV.storyPopup({ kicker: 'Year 800 Mine Breakthrough · Beneath Cakeland', title: 'Welcome to the Underworld', theme: 'under', panel: '/img/breadventure/px-underworld-intro.webp?v=20261214j', panelAlt: 'The rusty Mine Lift arriving in the Underworld caverns', badge: '⛏️ 12 CAVERNS · 2 MYTHIC BOSSES · 2 DUNGEONS · THERMAL SPRINGS CAMP', body: `<p>The rusty cage rattles past 300 million years of rock until warm sulphur air rushes up from below. Somewhere in these caverns wait <b>Magmaw</b>, <b>The Crude Kraken</b>, two deep dungeons, five sealed First-Lab blast doors — and the truth about why Professor Cake smells of sulphur.</p><p>Look south for the glowing <b>Thermal Springs</b> safe camp if you need to rest or buy brews. Ride the Mine Lift back up to daylight any time for free.</p>`, btn: 'Back to the map →' }); S.underIntroSeen = true; ADV.save(); }
   });
   m.querySelectorAll('[data-jscene]').forEach(b => b.onclick = () => {
     const k = b.dataset.jscene;
@@ -2447,7 +2482,7 @@ function showReport() {
   const rawLines = S.report ? BL.safeReport(S.report) : FIRST_REPORT;
   const hasNewLoot = rawLines.some(l => /defeated!|item|chest/i.test(l));
   $('repTitle').innerHTML = `${ui('scroll', 22)} Morning Dispatch · Day ${S.dayNo || 1}`;
-  $('report').innerHTML = `<div style="margin:0 0 10px;border:2px solid #facc15;border-radius:4px;overflow:hidden"><img src="/img/breadventure/px-morning-dispatch.jpg?v=20261215" alt="Sunrise over Cakeland Island with carrier pigeons bringing the Morning Dispatch" style="display:block;width:100%;max-height:145px;object-fit:cover;image-rendering:pixelated"></div>`
+  $('report').innerHTML = `<div style="margin:0 0 10px;border:2px solid #facc15;border-radius:4px;overflow:hidden"><img src="/img/breadventure/px-morning-dispatch.webp?v=20261215" alt="Sunrise over Cakeland Island with carrier pigeons bringing the Morning Dispatch" style="display:block;width:100%;max-height:145px;object-fit:cover;image-rendering:pixelated"></div>`
     + `<div style="display:flex;gap:10px;align-items:center;background:#1c1917;border:1.5px solid #facc15;padding:8px 10px;margin-bottom:10px;font-family:Barlow,Arial,sans-serif">
       <img src="${icon(S.chapter >= 2 ? 'prof' : 'dragonzz')}" width="44" style="image-rendering:pixelated;flex:none" alt="">
       <div style="font-size:13px;line-height:1.35">
@@ -2644,7 +2679,7 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
       const bar = document.createElement('div');
       bar.id = 'expLaunchBanner';
       bar.style.cssText = 'margin:0 0 8px;padding:7px 11px;background:#fef9c3;border:2px solid #111;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px';
-      bar.innerHTML = '<span><b>🗺️ Chapters 3–11 Expanded Continent (60×38)</b> ready on staging / Chapter 3+</span><button type="button" class="btn gold" id="expLaunchBtn" style="padding:4px 10px;font-size:13px">Enter Expanded Continent →</button>';
+      bar.innerHTML = '<span><b>🗺️ The Mainland &amp; Lab City</b> — The Broken Bridge &amp; Ancient Gate are open across the Great Inland Lake!</span><button type="button" class="btn gold" id="expLaunchBtn" style="padding:4px 10px;font-size:13px">Travel to the Mainland →</button>';
       liveWrap.parentNode.insertBefore(bar, liveWrap);
       bar.querySelector('#expLaunchBtn').onclick = openExp;
       if (mounted) { bar.hidden = true; bar.style.display = 'none'; }

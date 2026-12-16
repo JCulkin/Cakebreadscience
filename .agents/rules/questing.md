@@ -66,7 +66,7 @@ description: Breadventure Land (breadventure/) — the revision game, its engine
 - `ADV.S` = this browser's copy of the map state, owned by one account (`S.owner`; shared school computers reset it).
 
 ## Breadventure Land — `bland.js` (BL) + `adventurer-map.html`
-- One shared world in RTDB `bland/`: `world` (day, lock, chests, finds, log…), `state/{uid}` (position, health, mana, moves, bonus, camp, brews, personal `chapter`, `beat`, `wrestleDay`…), `pub/{uid}` (public profile incl. `fx`, admin-locked `admin`), and `exp/{uid}` (Chapters 3–11 mainland state; stays teacher-only on live via `CONTINENT_LIVE = false`).
+- One shared world in RTDB `bland/`: `world` (day, lock, chests, finds, log…), `state/{uid}` (position, health, mana, moves, bonus, camp, brews, personal `chapter`, `beat`, `wrestleDay`…), `pub/{uid}` (public profile incl. `fx`, admin-locked `admin`), and `exp/{uid}` (Chapters 3–11 mainland state; unlocked naturally on live at `S.chapter >= 3` via `CONTINENT_LIVE = true`).
 - **Moves happen instantly** (user's rule) except boss fights: camp on a boss square, one attack per move, fought at midnight with everyone camped there (`BL.resolve`, run by the first browser on live after midnight; staging does not run live nights). Walking away refunds the camp. Small monsters = one bank question each. 6 moves on day one, +2 a night (bank up to 4), +1 for the day's first revision; teacher's extra moves in `state.bonus` (`BL.movesOf(st)` = moves + bonus — use it everywhere moves are shown).
 - Treasure chests spawn each night, visible through the fog, first to reach one wins it (claimed by transaction), some are mimics.
 - Dungeons = floors of bank questions (once a day each); the mine (5 floors) opens the Underworld (rows 17–33, incl. expansion rows 25–33). Flex Lactic roams the surface by date/time (`wrestleDay`). Admin test tools (🧙) run private boss copies.
@@ -78,8 +78,16 @@ description: Breadventure Land (breadventure/) — the revision game, its engine
 - Card secured = Good/Easy on two different days (counts for up to half of a spec point's securing target). Today's cards (≤ 15) done = the day's revision (+1 move, loot).
 
 ## Admin pieces for the game
-- `/admin/showcase.html` = everything in the game drawn live from the files (staging-only — 404-blocked on live `cakebreadscience.com` via `netlify.toml`).
-- `/admin/quest-tree.html` = live Quest Progress Tree (Chapters 1–11 ordered tree + floating side-quest bubbles with student completion rosters, routed through `CBSNet`).
+- **Modular Showcase Hub (`/admin/showcase.html` + `/admin/showcase/*.js`):** staging-only (404-blocked on live `cakebreadscience.com` via `netlify.toml` — because all views route through `/admin/showcase.html?view=<id>`, every view inherits the single live 404 block without touching `netlify.toml`!).
+  - `admin/showcase.html` = slim router shell + top View Tab Bar; loads `admin/showcase/showcase.css`, `admin/showcase/core.js` (`window.SC` shared art/popup/map/dock helpers), and **lazily loads ONLY the active view script** (cutting image bandwidth ~80% per view!).
+  - **6 Focused Views (never bloat `showcase.html` back into a monolith!):**
+    - `?view=hub` (`view-hub.js`): Active Decisions Review Queue right at the top (literal visual + Keep/Tweak/Cut + sticky Decisions Bar) + 5 directory cards with live counts. Once an item is approved, promote it into its domain view below and remove it from the Hub queue.
+    - `?view=quests` (`view-quests.js`): Count-free full Ch. 1–11 Quest Blueprint Trees + Floating Side-Quest Bubbles (`CBSQuestTree.mount(..., { showCounts: false })`), Lab City's 4 Pokémon-style Plot Gate Quests + 8 Key Items, 3 Multi-Zone Chains, Side Quests, Roamers, 12 Weekly Bounties, 5 Finale Dilemmas & Playthrough Pacing.
+    - `?view=maps` (`view-maps.js`): 60×38 Continent Map, Cakeland + Underworld Maps, Lab City 5-District & Y-Depth Inspector, 60 Sub-Places, Zones, Gates, Micro-Shops, Oddities & Coves.
+    - `?view=story` (`view-story.js`): Chapters 1–11 Narrative Bible, 18-card Live 1:1 Popup Preview Deck, All 14 Sticky Note Pixel Comics, Approved 16-bit Art Archives.
+    - `?view=bestiary` (`view-bestiary.js`): Unified 20-Boss Compendium (Live / Calmed `_down` / Empathy Art audit), Solo Dens & Wild Creatures, 17-Hero GBA Cast & 5-Colour Baron, Roamers, Factions/Guildhalls & 13 Classes, 61 Misconceptions.
+    - `?view=gear` (`view-gear.js`): Wearables on character figures, Steeds/Familiars/Charms, Playable Underworld & Mainland Dungeons, Brews/Spells/Weather, Character Creator, Sprites, Rules & Question Bank.
+- `/admin/quest-tree.html` = live teacher Quest Progress Tree (`showCounts: true` default in `admin/quest-tree-widget.js`), showing student completion counts & clickable student rosters routed through `CBSNet`.
 - Admin → Breadventure Land tab: players, bosses, give extra moves, drop/remove chests, run tonight's night now.
 - Admin → Students → a student → "Their character" (gear, bag, map state, last night's report, activity log `users/{uid}.questing.log`).
 

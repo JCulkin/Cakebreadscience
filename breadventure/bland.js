@@ -198,7 +198,17 @@ const BREWS = {
   aura: { name: 'Bottled Aura', px: 'aura', ic: '', cost: 30, when: 'night', what: '+5 Strength in tonight\'s fights.' },
   fizz: { name: 'Fizzy Courage', px: 'fizz', ic: '', cost: 40, when: 'night', what: 'Your hits do half as much again tonight.' },
   calm: { name: 'Decaf Panic', px: 'calm', ic: '', cost: 25, when: 'night', what: 'You can\'t be knocked out tonight (you stop at 1 Health).' },
+  elixir: { name: 'Gold-Leaf Elixir', px: 'elixir', ic: '', cost: 95, when: 'now', rare: true, days: [1, 3, 5], what: 'Luxury brew (Mon/Wed/Fri): refills BOTH Health & Mana to 100% right now!' },
+  rocket: { name: 'Rocket-Fuel Espresso', px: 'rocket', ic: '', cost: 120, when: 'now', rare: true, days: [2, 4, 6], what: 'Rotating stock (Tue/Thu/Sat): grants +3 Bonus Moves immediately!' },
+  titan: { name: 'Titanium Boss Tonic', px: 'titan', ic: '', cost: 160, when: 'night', rare: true, days: [0, 5, 6], what: 'Weekend Special (Fri–Sun): +10 Strength AND 1.5× damage tonight!' }
 };
+function tuckStockToday(dateObj) {
+  const d = dateObj || new Date();
+  const dow = d.getDay(); // 0=Sun..6=Sat
+  const core = ['slushie', 'calm', 'aura', 'fizz'];
+  const rotating = Object.keys(BREWS).filter(k => BREWS[k].rare && Array.isArray(BREWS[k].days) && BREWS[k].days.includes(dow));
+  return [...core, ...rotating];
+}
 /* spells (mana) and dungeon floor coins: the numbers live here so the map and the admin showcase read the same list (17 Nov) */
 const SPELL_INFO = [
   { id: 'heal', px: 'patch', ic: '', name: 'Patch Up', cost: 3, what: '+5 Health now (+1 per 5 Magic).' },
@@ -851,7 +861,7 @@ async function whiskPlayer(targetUid, toKey, meta = {}) {
 }
 
 return { SURF_ROWS, UNDER0, MINE, LIFT, ROWS_TXT, COLS, ROWS, T_AT, WATER, LAND, WATER_NAME, PLACES, DENS, WILD, HEAL, CRUMBS, CH1, HOME, SIGHT, MOVE_BANK,
-  FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, SPELL_INFO, FLOOR_COINS, dungeonSVG, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
+  FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, tuckStockToday, SPELL_INFO, FLOOR_COINS, dungeonSVG, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
   CH2, MAX_CHAPTER, beatOf, hasBeat, keysFor, chapterOf, bossView, viewOf, ROAMER, roamerAt,
   get TODAY() { return todayNow(); }, dayNum, dstr, safeReport, safeReportLine, BOSS_MAX,
   newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, applyRevision, aid, whiskPlayer, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
