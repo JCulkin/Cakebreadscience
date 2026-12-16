@@ -684,9 +684,9 @@ C['membrane-lab'] = el => {
   };
 
   const mkP = (kind, side) => {
-    const r = kind==='sugar' ? 18 : kind==='water' ? 8.5 : 10.5;
+    const r = kind==='sugar' ? 19 : kind==='water' ? 9.5 : 10.5;
     const x0 = side==='L' ? 16+r : MX+18+r, x1 = side==='L' ? MX-18-r : CW-16-r, a = Math.random()*6.28;
-    return { kind, r, x:x0+Math.random()*(x1-x0), y:32+r+Math.random()*(CH-48-2*r), vx:Math.cos(a), vy:Math.sin(a), cd:0 };
+    return { kind, r, x:x0+Math.random()*(x1-x0), y:32+r+Math.random()*(CH-48-2*r), vx:Math.cos(a), vy:Math.sin(a), ang:Math.random()*6.28, spin:(Math.random()-.5)*(kind==='sugar'?0.7:1.8), cd:0 };
   };
 
   const reset = () => {
@@ -699,8 +699,10 @@ C['membrane-lab'] = el => {
       b.style.color = on ? '#fff' : '#111';
     });
     if (proc === 'osmosis') {
-      gl.textContent = 'Right sugar'; ll.textContent = 'Water L'; rl.textContent = 'R';
-      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:12px;height:12px;border:1.5px solid #111;border-radius:50%;background:#42a5f5;display:inline-block"></i>Water (passes pores)</span><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:16px;height:16px;border:1.5px solid #111;border-radius:50%;background:#ffb74d;display:inline-block"></i>Sugar (too big)</span>`;
+      gl.textContent = 'Right sugar'; ll.textContent = 'H₂O L'; rl.textContent = 'R';
+      const h2oSw = `<svg viewBox="0 0 24 22" style="width:${deck?28:18}px;height:${deck?26:16}px;vertical-align:middle;flex:none"><circle cx="12" cy="13" r="6.5" fill="#2196f3" stroke="#111" stroke-width="1.8"/><circle cx="6.2" cy="6.2" r="3.8" fill="#fff" stroke="#111" stroke-width="1.6"/><circle cx="17.8" cy="6.2" r="3.8" fill="#fff" stroke="#111" stroke-width="1.6"/></svg>`;
+      const sugSw = `<svg viewBox="0 0 24 24" style="width:${deck?28:18}px;height:${deck?28:18}px;vertical-align:middle;flex:none"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#ffb74d" stroke="#111" stroke-width="2"/></svg>`;
+      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px">${h2oSw}H₂O water (passes pores)</span><span style="display:inline-flex;align-items:center;gap:6px">${sugSw}Sugar hexagon (too big)</span>`;
       const rSug = Math.round(grad*1.2), rWat = Math.max(8, 28 - Math.round((rSug-2)*1.5));
       for (let i=0;i<2;i++) pts.push(mkP('sugar','L')); for (let i=0;i<rSug;i++) pts.push(mkP('sugar','R'));
       for (let i=0;i<28;i++) pts.push(mkP('water','L')); for (let i=0;i<rWat;i++) pts.push(mkP('water','R'));
@@ -757,6 +759,7 @@ C['membrane-lab'] = el => {
       if (p.cd > 0) p.cd -= dt;
       const ox = p.x, s = p.kind==='sugar' ? spd*0.42 : spd;
       p.x += p.vx*s*dt; p.y += p.vy*s*dt;
+      p.ang += p.spin*dt;
       if (Math.random() < 0.04) { const a = Math.atan2(p.vy,p.vx)+(Math.random()-.5)*0.9; p.vx=Math.cos(a); p.vy=Math.sin(a); }
       if (p.x<12+p.r){p.x=12+p.r;p.vx=Math.abs(p.vx);} if (p.x>CW-12-p.r){p.x=CW-12-p.r;p.vx=-Math.abs(p.vx);}
       if (p.y<28+p.r){p.y=28+p.r;p.vy=Math.abs(p.vy);} if (p.y>CH-12-p.r){p.y=CH-12-p.r;p.vy=-Math.abs(p.vy);}
@@ -781,10 +784,10 @@ C['membrane-lab'] = el => {
     const sc = (rect.height * dpr) / CH;
     ctx.save(); ctx.scale(sc, sc);
     ctx.fillStyle='#fbfaf6'; ctx.fillRect(0,0,CW,CH);
-    ctx.fillStyle='#555'; ctx.font='800 13px Barlow,Arial'; ctx.textAlign='left';
-    ctx.fillText(proc==='osmosis'?'DILUTE (HIGH WATER POTENTIAL)':proc==='active'?'SOIL (LOW CONC.)':'SIDE A', 14, 18);
-    ctx.textAlign='right';
-    ctx.fillText(proc==='osmosis'?'SUGAR SOLUTION':proc==='active'?'ROOT CELL (HIGH CONC.)':'SIDE B', CW-14, 18);
+    ctx.fillStyle='#1f6e8c'; ctx.font='800 12.5px Barlow,Arial'; ctx.textAlign='left';
+    ctx.fillText(proc==='osmosis'?'DILUTE · HIGH WATER CONC. · HIGH Ψ':proc==='active'?'SOIL (LOW CONC.)':'SIDE A', 14, 18);
+    ctx.fillStyle=proc==='osmosis'?'#c0611b':'#555'; ctx.textAlign='right';
+    ctx.fillText(proc==='osmosis'?'CONCENTRATED · LOW WATER CONC. · LOW Ψ':proc==='active'?'ROOT CELL (HIGH CONC.)':'SIDE B', CW-14, 18);
     if (proc === 'osmosis') {
       ctx.fillStyle='#7b4fa0';
       [[28,50],[78,108],[136,166],[194,224],[252,282],[310,330]].forEach(([a,b])=>ctx.fillRect(MX-6,a,12,b-a));
@@ -801,11 +804,47 @@ C['membrane-lab'] = el => {
       ctx.strokeStyle='#7b4fa0'; ctx.lineWidth=7; ctx.setLineDash([16,11]); ctx.beginPath(); ctx.moveTo(MX,28); ctx.lineTo(MX,CH-10); ctx.stroke(); ctx.setLineDash([]);
     }
     pts.forEach(p => {
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.28);
-      ctx.fillStyle = p.kind==='sugar'?'#ffb74d':p.kind==='water'?'#42a5f5':p.kind==='ion'?'#8e24aa':'#ef5350';
-      ctx.fill(); ctx.lineWidth=p.kind==='sugar'?2.4:1.8; ctx.strokeStyle='#111'; ctx.stroke();
-      ctx.beginPath(); ctx.arc(p.x-p.r*0.3,p.y-p.r*0.3,p.r*0.24,0,6.28);
-      ctx.fillStyle='rgba(255,255,255,.45)'; ctx.fill();
+      if (p.kind === 'sugar') {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.ang);
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = (k * Math.PI) / 3;
+          const hx = Math.cos(a) * p.r, hy = Math.sin(a) * p.r;
+          if (k === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = '#ffb74d'; ctx.fill();
+        ctx.lineWidth = 2.4; ctx.strokeStyle = '#111'; ctx.stroke();
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = (k * Math.PI) / 3;
+          const hx = Math.cos(a) * (p.r * 0.62), hy = Math.sin(a) * (p.r * 0.62);
+          if (k === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.restore();
+      } else if (p.kind === 'water') {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.ang);
+        const or = 6.6, hr = 3.8, dist = 7.4, ha = 0.91;
+        // Two white H atoms at ~104 deg
+        [-ha, ha].forEach(t => {
+          ctx.beginPath(); ctx.arc(Math.cos(t)*dist, Math.sin(t)*dist, hr, 0, 6.28);
+          ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#111'; ctx.stroke();
+        });
+        // Central blue O atom
+        ctx.beginPath(); ctx.arc(0, 0, or, 0, 6.28);
+        ctx.fillStyle = '#2196f3'; ctx.fill(); ctx.lineWidth = 1.7; ctx.strokeStyle = '#111'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(-2.1, -2.1, 1.9, 0, 6.28);
+        ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill();
+        ctx.restore();
+      } else {
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.28);
+        ctx.fillStyle = p.kind==='ion'?'#8e24aa':'#ef5350';
+        ctx.fill(); ctx.lineWidth=1.8; ctx.strokeStyle='#111'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(p.x-p.r*0.3,p.y-p.r*0.3,p.r*0.24,0,6.28);
+        ctx.fillStyle='rgba(255,255,255,.45)'; ctx.fill();
+      }
     });
     ctx.restore();
   };

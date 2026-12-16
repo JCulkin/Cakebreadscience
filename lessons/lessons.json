@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "subjects": [
     {
       "id": "biology",
@@ -80,13 +80,14 @@
               "code": "2d",
               "title": "Movement of substances into and out of cells",
               "spec": "2.15–2.17",
-              "status": "checked",
-              "draftUpdated": "2026-12-02",
+              "status": "draft",
+              "draftUpdated": "2026-12-16",
               "versions": [
                 "2026-12-03"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft",
+              "reviewRound": 2
             },
             {
               "code": "2e1",
