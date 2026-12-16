@@ -204,9 +204,9 @@ function drawBland(msg) {
   el.querySelectorAll('[data-bset]').forEach(b => b.onclick = async () => { const k = b.dataset.bset, v = Math.max(1, Math.min(BL.PLACES[k].max, +el.querySelector(`[data-bhp="${k}"]`).value || 1));
     try { await RT.ref('bland/world/boss/' + k).set(v); await BL.load(); drawBland(`${BL.PLACES[k].name}: health set to ${v}.`); } catch (e) { fail(e); } });
   progressWire(el, fail);
-  const onStaging = /^staging--|^deploy-preview-/.test(location.hostname || '');
+  const onStaging = /^staging--|^deploy-preview-|^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname || '');
   $('blRun').onclick = async () => {
-    if (onStaging) { drawBland('Night runs are paused on staging previews (shared database with live) so live students\' nights always run on live.'); return; }
+    if (onStaging) { drawBland('Night runs are paused on local/staging previews (shared database with live) so live students\' nights always run on live.'); return; }
     try { const r = await BL.runNightIfDue(false); await BL.load(); drawBland(r ? `Night run for ${Object.keys(r.states).length} players.` : 'Someone else ran it just now.'); } catch (e) { fail(e); }
   };
   $('blReset').onclick = async () => { if (!confirm('Reset Breadventure Land for everyone? Bosses, chapter, positions, fog and banked moves all start again. Coins and items already collected stay.')) return;

@@ -788,9 +788,9 @@ function isAdminOrLocal() {
 async function runNightIfDue(force) {
   if (force && !isAdminOrLocal()) force = false;
   if (!world) return null;
-  /* staging and live share one database: staging never runs the night on its own, so live students' nights always run on
-     the live code (12 Dec 2026, personal progression). An admin can still force a night from staging on purpose. */
-  if (!force && typeof location !== 'undefined' && /^staging--|^deploy-preview-/.test(location.hostname || '')) return null;
+  /* local/staging previews and live share one database: previews never run the night on their own, so live students' nights
+     always run on the live code (12 Dec 2026, personal progression; extended to localhost 17 Dec 2026). An admin can still force a night on purpose. */
+  if (!force && typeof location !== 'undefined' && /^staging--|^deploy-preview-|^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname || '')) return null;
   /* Ensure server clock is calibrated before allowing a client browser to advance the shared world's day */
   if (!force && !isAdminOrLocal() && window.CBSNet && CBSNet.USE_PROXY && !CBSNet.clockCalibrated && typeof fetch === 'function') {
     try { await within(fetch('/favicon.png', { method: 'HEAD', cache: 'no-store' }), 3500); } catch (e) {}
