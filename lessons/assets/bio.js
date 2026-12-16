@@ -1147,6 +1147,282 @@ C['diff-temp'] = el => {
   })(performance.now());
 };
 
+/* ---------- 2d widget: animated Short vs Long Diffusion Distance (B2.16) ---------- */
+C['diff-distance'] = el => {
+  const deck = isDeck(el);
+  el.classList.add('nonav');
+  el.addEventListener('click', e => e.stopPropagation());
+  el.style.cssText += `;display:flex;flex-direction:column;gap:${deck?12:10}px;width:100%;${deck?'height:100%;flex:1;':''}min-height:0;font-family:Barlow,Arial,sans-serif`;
+
+  const bSt = deck
+    ? 'font:800 28px/1.05 Barlow,Arial,sans-serif;padding:8px 18px;border:3px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    : 'font:800 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 12px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+
+  const rowStyle = deck
+    ? 'display:grid;grid-template-columns:1fr 244px;gap:18px;flex:1;min-height:0;align-items:stretch'
+    : 'display:flex;flex-wrap:wrap;gap:8px;align-items:stretch';
+  const cvWrapStyle = deck
+    ? 'min-width:0;min-height:0;display:flex'
+    : 'flex:999 1 320px;min-width:0;height:158px;display:flex';
+  const badgeBase = deck
+    ? 'margin-top:42px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 14px;text-align:center'
+    : 'flex:1 1 140px;margin-top:0;border-radius:10px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px';
+
+  el.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?10:8}px;align-items:center;flex:none">
+      <button type="button" class="dd-play" style="${bSt};background:#111;color:#fff">❚❚ Pause</button>
+      <button type="button" class="dd-rst" style="${bSt}">↺ Reset</button>
+      <span class="dd-time" style="margin-left:auto;font:800 ${deck?28:14}px/1.1 Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums;color:#334155;background:#f1f5f9;border:${deck?2.5:1.5}px solid #cbd5e1;border-radius:99px;padding:${deck?'7px 16px':'4px 10px'}">0.0 s</span>
+    </div>
+    <div style="${rowStyle}">
+      <div style="${cvWrapStyle}"><canvas class="dd-cv-s" style="display:block;width:100%;height:100%"></canvas></div>
+      <div style="${badgeBase};background:#e8f5e9;border:${deck?4.5:2.5}px solid #1b5e20">
+        <div style="font:900 ${deck?44:20}px/1 Barlow,Arial,sans-serif;color:#1b5e20">FAST</div>
+        <div style="display:flex;align-items:baseline;gap:${deck?8:5}px;margin-top:${deck?6:0}px">
+          <span class="dd-cnt-s" style="font:900 ${deck?52:24}px/1 Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums;color:#14532d">0</span>
+          <span style="font:800 ${deck?28:13}px/1.1 Barlow,Arial,sans-serif;color:#1b5e20">arrived</span>
+        </div>
+      </div>
+    </div>
+    <div style="${rowStyle}">
+      <div style="${cvWrapStyle}"><canvas class="dd-cv-l" style="display:block;width:100%;height:100%"></canvas></div>
+      <div style="${badgeBase};background:#fde8eb;border:${deck?4.5:2.5}px solid #c62828">
+        <div style="font:900 ${deck?44:20}px/1 Barlow,Arial,sans-serif;color:#c62828">SLOW</div>
+        <div style="display:flex;align-items:baseline;gap:${deck?8:5}px;margin-top:${deck?6:0}px">
+          <span class="dd-cnt-l" style="font:900 ${deck?52:24}px/1 Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums;color:#7f1d1d">0</span>
+          <span style="font:800 ${deck?28:13}px/1.1 Barlow,Arial,sans-serif;color:#c62828">arrived</span>
+        </div>
+      </div>
+    </div>`;
+
+  const cvS = $('.dd-cv-s', el), ctxS = cvS.getContext('2d');
+  const cvL = $('.dd-cv-l', el), ctxL = cvL.getContext('2d');
+  const playBtn = $('.dd-play', el), rstBtn = $('.dd-rst', el), timeEl = $('.dd-time', el);
+  const cntS = $('.dd-cnt-s', el), cntL = $('.dd-cnt-l', el);
+
+  // Logical simulation space (identical physics in both tracks; ONLY barrier thickness is 1x vs 5x!)
+  const LW = 1000, LH = 200, BAR_X0 = 360, BAR_WS = 52, BAR_WL = 260, R = 9;
+  const N = 30, SPEED = 270, SCATTER = 16;
+  let runSeed = 42, simSeed = 1337;
+  const randSim = () => { simSeed = (simSeed * 1664525 + 1013904223) >>> 0; return simSeed / 4294967296; };
+
+  let ptsS = [], ptsL = [], elapsed = 0, running = true, active = true;
+
+  function initParticles() {
+    let s = runSeed;
+    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    ptsS = []; ptsL = [];
+    for (let i = 0; i < N; i++) {
+      const x = 18 + rnd() * (BAR_X0 - 36);
+      const y = 18 + rnd() * (LH - 36);
+      const a = rnd() * Math.PI * 2;
+      const sp = SPEED * (0.76 + 0.48 * rnd());
+      const vx = Math.cos(a) * sp, vy = Math.sin(a) * sp;
+      ptsS.push({ x, y, vx, vy, sp });
+      ptsL.push({ x, y, vx, vy, sp });
+    }
+    simSeed = (runSeed * 2654435761) >>> 0;
+    elapsed = 0;
+  }
+
+  function stepTrack(pts, barW, dt) {
+    const barX1 = BAR_X0 + barW;
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (p.x >= BAR_X0 && p.x <= barX1 && randSim() < SCATTER * dt) {
+        const a = randSim() * Math.PI * 2;
+        p.vx = Math.cos(a) * p.sp;
+        p.vy = Math.sin(a) * p.sp;
+      }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.x < R) { p.x = R; p.vx = Math.abs(p.vx); }
+      else if (p.x > LW - R) { p.x = LW - R; p.vx = -Math.abs(p.vx); }
+      if (p.y < R) { p.y = R; p.vy = Math.abs(p.vy); }
+      else if (p.y > LH - R) { p.y = LH - R; p.vy = -Math.abs(p.vy); }
+    }
+  }
+
+  function roundRectPath(ctx, x, y, w, h, rad) {
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  function drawTrack(cv, ctx, pts, barW, isShort) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rw = cv.clientWidth > 20 ? cv.clientWidth : (deck ? 1080 : 480);
+    const rh = cv.clientHeight > 20 ? cv.clientHeight : (deck ? 240 : 158);
+    const tw = Math.round(rw * dpr), th = Math.round(rh * dpr);
+    if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+
+    ctx.save(); ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, rw, rh);
+
+    const hdrH = deck ? 42 : 24;
+    const padX = 2, padB = 3;
+    const bx = padX, by = hdrH, bw = rw - padX * 2, bh = rh - hdrH - padB;
+    const sx = bw / LW, sy = bh / LH;
+    const x0 = bx + BAR_X0 * sx, x1 = bx + (BAR_X0 + barW) * sx;
+    const col = isShort ? '#1b5e20' : '#c62828';
+    const compact = !deck && rw < 380;
+
+    // Header label + pixel-aligned barrier dimension bracket
+    const hFs = deck ? 28 : (compact ? 12.5 : 14);
+    const bFs = deck ? 28 : (compact ? 12 : 13.5);
+    ctx.font = `900 ${hFs}px Barlow,Arial,sans-serif`;
+    ctx.fillStyle = col;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const titleTxt = isShort
+      ? (compact ? '1. SHORT' : '1. SHORT DISTANCE')
+      : (compact ? '2. LONG' : '2. LONG DISTANCE');
+    ctx.fillText(titleTxt, bx + 2, hdrH * 0.5);
+
+    const byMid = hdrH * 0.5;
+    const tick = deck ? 9 : 5;
+    ctx.strokeStyle = col; ctx.lineWidth = deck ? 4 : 2.2; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x0, byMid); ctx.lineTo(x1, byMid);
+    ctx.moveTo(x0, byMid - tick); ctx.lineTo(x0, byMid + tick);
+    ctx.moveTo(x1, byMid - tick); ctx.lineTo(x1, byMid + tick);
+    ctx.stroke();
+
+    ctx.font = `900 ${bFs}px Barlow,Arial,sans-serif`;
+    const dimTxt = isShort
+      ? (compact ? 'thin (1×)' : 'thin barrier (1×)')
+      : (compact ? '5× thicker' : '5× thicker barrier');
+    ctx.fillText(dimTxt, x1 + (deck ? 14 : 7), byMid);
+
+    // Rounded chamber box (clipped so source & barrier tints stay crisp inside rounded corners)
+    const rad = deck ? 16 : 10;
+    ctx.save();
+    roundRectPath(ctx, bx, by, bw, bh, rad);
+    ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.clip();
+
+    // Left source tint
+    const srcG = ctx.createLinearGradient(bx, 0, x0, 0);
+    srcG.addColorStop(0, '#ffebee');
+    srcG.addColorStop(1, 'rgba(255,205,210,0.58)');
+    ctx.fillStyle = srcG;
+    ctx.fillRect(bx, by, x0 - bx, bh);
+
+    // Permeable barrier tint (+ subtle diagonal hatching on 5x thick barrier)
+    const barG = ctx.createLinearGradient(x0, 0, x1, 0);
+    if (isShort) {
+      barG.addColorStop(0, 'rgba(232,245,233,0.92)');
+      barG.addColorStop(1, 'rgba(200,230,201,0.92)');
+    } else {
+      barG.addColorStop(0, '#ffebee');
+      barG.addColorStop(0.5, '#f1f5f9');
+      barG.addColorStop(1, '#e2e8f0');
+    }
+    ctx.fillStyle = barG;
+    ctx.fillRect(x0, by, x1 - x0, bh);
+
+    if (!isShort) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x0, by, x1 - x0, bh); ctx.clip();
+      ctx.strokeStyle = 'rgba(100,116,139,0.22)';
+      ctx.lineWidth = deck ? 2 : 1.2;
+      const step = deck ? 18 : 11;
+      for (let d = -bh; d < (x1 - x0) + bh; d += step) {
+        ctx.beginPath(); ctx.moveTo(x0 + d, by); ctx.lineTo(x0 + d - bh, by + bh); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Dashed permeable barrier edges
+    ctx.strokeStyle = col;
+    ctx.lineWidth = deck ? 3.5 : 2;
+    ctx.setLineDash(deck ? [10, 6] : [6, 4]);
+    ctx.beginPath();
+    ctx.moveTo(x0, by); ctx.lineTo(x0, by + bh);
+    ctx.moveTo(x1, by); ctx.lineTo(x1, by + bh);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Particles (red radial spheres, crisp dark-red outline)
+    const pr = Math.max(4.8, Math.min(deck ? 10 : 7, Math.min(sx, sy) * 9.5));
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      const px = bx + p.x * sx, py = by + p.y * sy;
+      const g = ctx.createRadialGradient(px - pr * 0.3, py - pr * 0.3, pr * 0.1, px, py, pr);
+      g.addColorStop(0, '#ffcdd2');
+      g.addColorStop(0.5, '#ef5350');
+      g.addColorStop(1, '#b71c1c');
+      ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2);
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = '#7f0000'; ctx.lineWidth = deck ? 1.8 : 1.1; ctx.stroke();
+    }
+    ctx.restore();
+
+    // Outer chamber border
+    roundRectPath(ctx, bx, by, bw, bh, rad);
+    ctx.strokeStyle = '#111111';
+    ctx.lineWidth = deck ? 4.5 : 2.4;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function syncReadout() {
+    let nS = 0, nL = 0;
+    const x1S = BAR_X0 + BAR_WS, x1L = BAR_X0 + BAR_WL;
+    for (let i = 0; i < ptsS.length; i++) if (ptsS[i].x > x1S) nS++;
+    for (let i = 0; i < ptsL.length; i++) if (ptsL[i].x > x1L) nL++;
+    cntS.textContent = String(nS);
+    cntL.textContent = String(nL);
+    timeEl.textContent = elapsed.toFixed(1) + ' s';
+  }
+
+  function syncPlayBtn() {
+    playBtn.textContent = running ? '❚❚ Pause' : '▶ Play';
+    playBtn.style.background = running ? '#111' : '#1b5e20';
+    playBtn.style.borderColor = running ? '#111' : '#1b5e20';
+    playBtn.style.color = '#fff';
+  }
+
+  function drawAll() {
+    drawTrack(cvS, ctxS, ptsS, BAR_WS, true);
+    drawTrack(cvL, ctxL, ptsL, BAR_WL, false);
+    syncReadout();
+  }
+
+  playBtn.onclick = () => { running = !running; syncPlayBtn(); };
+  rstBtn.onclick = () => { runSeed = (runSeed * 1664525 + 1013904223) >>> 0; initParticles(); drawAll(); };
+
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) drawAll(); }, { threshold: 0.05 }).observe(el);
+  }
+
+  initParticles();
+  syncPlayBtn();
+  drawAll();
+
+  let lastT = null, lastW = 0, lastH = 0;
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = lastT === null ? 0 : Math.max(0, Math.min((now - lastT) / 1000, 0.05));
+    lastT = now;
+    if (!el.isConnected || document.hidden) return;
+    const cw = cvS.clientWidth, ch = cvS.clientHeight;
+    if (cw < 20 || ch < 20) return;
+    if (cw !== lastW || ch !== lastH) { lastW = cw; lastH = ch; drawAll(); }
+    if (active && running && dt > 0) {
+      stepTrack(ptsS, BAR_WS, dt);
+      stepTrack(ptsL, BAR_WL, dt);
+      elapsed += dt;
+      drawAll();
+    }
+  }
+  requestAnimationFrame(tick);
+};
+
 /* ---------- 2d widget: interactive 3D Surface Area : Volume Explorer (B2.16-2.17) ---------- */
 C['sav-lab'] = el => {
   const deck = isDeck(el);
