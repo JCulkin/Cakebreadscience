@@ -225,13 +225,13 @@
               "code": "1a",
               "title": "States of matter",
               "spec": "1.1–1.4",
-              "status": "checked",
+              "status": "draft",
               "split": true,
-              "draftUpdated": "2026-12-02",
+              "draftUpdated": "2026-12-16",
               "versions": [
                 "2026-12-03"
               ],
-              "studentStatus": "checked"
+              "studentStatus": "draft"
             },
             {
               "code": "1b",
