@@ -918,4 +918,450 @@ C['membrane-lab'] = el => {
     acc += dt; if (acc >= 0.3) { acc = 0; updateUI(); }
   })(performance.now());
 };
+
+/* ---------- 2d widget: animated cold vs hot diffusion particles (Slide 9) ---------- */
+C['temp-particles'] = el => {
+  const deck = isDeck(el);
+  el.style.cssText += 'display:flex;flex-direction:column;width:100%;height:100%;min-height:0;position:relative;font-family:Barlow,Arial,sans-serif';
+  el.innerHTML = `${deck ? '' : '<div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button type="button" class="tp-tog" style="font:700 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 12px;border:2px solid #111;border-radius:6px;background:#005e22;color:#fff;cursor:pointer">▶ Animate particles</button></div>'}<canvas class="tp-cv" style="display:block;width:100%;flex:1;min-height:${deck?380:240}px;${deck?'pointer-events:none':''}"></canvas>`;
+  const cv = $('.tp-cv', el), ctx = cv.getContext('2d');
+  const togBtn = $('.tp-tog', el);
+
+  const LW = 1100, LH = 504, R = 11;
+  const B_COLD = { x:20, y:14, w:500, h:380 };
+  const B_HOT  = { x:580, y:14, w:500, h:380 };
+  const INIT_COLD = [[373.6,92.2,2.384,14],[149.2,71.5,1.747,17],[305.0,271.9,0.288,20],[483.8,163.7,3.469,23],[408.8,280.3,3.369,26],[359.6,151.0,0.977,29],[290.3,111.2,3.702,32],[447.3,66.9,2.651,36],[144.9,282.5,4.252,40],[333.0,46.3,1.728,46],[147.0,134.1,0.501,19],[87.7,319.4,3.793,28]];
+  const INIT_HOT  = [[777.7,352.5,0.221,36],[1031.5,214.3,1.377,48],[985.1,361.4,4.719,56],[646.9,191.1,0.498,64],[638.5,316.7,6.171,72],[690.6,64.9,1.257,80],[889.1,204.2,5.348,88],[856.2,241.0,0.914,96],[975.8,76.2,2.992,104],[965.2,146.2,1.511,114],[805.0,295.9,3.469,62],[686.7,144.7,0.548,84]];
+
+  const mkGroup = (arr, spdScale) => arr.map(([x, y, ang, L]) => ({
+    x, y, ang, L, vx: Math.cos(ang) * L * spdScale, vy: Math.sin(ang) * L * spdScale
+  }));
+
+  let cold = mkGroup(INIT_COLD, 2.3), hot = mkGroup(INIT_HOT, 2.75);
+  let running = false, arrowAlpha = 1;
+
+  const setAnimated = on => {
+    if (on === running) return;
+    running = on;
+    if (!running) {
+      cold = mkGroup(INIT_COLD, 2.3);
+      hot  = mkGroup(INIT_HOT, 2.75);
+      arrowAlpha = 1;
+    }
+    if (togBtn) {
+      togBtn.textContent = running ? '❚❚ Freeze & show arrows' : '▶ Animate particles';
+      togBtn.style.background = running ? '#111' : '#005e22';
+    }
+    draw();
+  };
+
+  if (togBtn) togBtn.onclick = () => setAnimated(!running);
+  const sec = el.closest('section.ps');
+  if (sec) sec.addEventListener('step', e => setAnimated((e.detail || 0) >= 1));
+
+  const stepGroup = (arr, box, dt) => {
+    const x0 = box.x + R + 3, x1 = box.x + box.w - R - 3;
+    const y0 = box.y + R + 3, y1 = box.y + box.h - R - 3;
+    for (let i = 0; i < arr.length; i++) {
+      const p = arr[i];
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.x < x0) { p.x = x0; p.vx = Math.abs(p.vx); }
+      else if (p.x > x1) { p.x = x1; p.vx = -Math.abs(p.vx); }
+      if (p.y < y0) { p.y = y0; p.vy = Math.abs(p.vy); }
+      else if (p.y > y1) { p.y = y1; p.vy = -Math.abs(p.vy); }
+    }
+    // Elastic hard-sphere collisions preserve box kinetic energy while keeping varied speeds
+    const minD = 2 * R + 1;
+    for (let i = 0; i < arr.length; i++) {
+      for (let j = i + 1; j < arr.length; j++) {
+        const a = arr[i], b = arr[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+        if (d < minD && d > 0.01) {
+          const nx = dx / d, ny = dy / d, ov = (minD - d) * 0.5;
+          a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+          const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+          if (rv < 0) { a.vx += rv * nx; a.vy += rv * ny; b.vx -= rv * nx; b.vy -= rv * ny; }
+        }
+      }
+    }
+  };
+
+  const drawBox = (box, fill, stroke) => {
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(box.x, box.y, box.w, box.h, 16);
+    else ctx.rect(box.x, box.y, box.w, box.h);
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = stroke; ctx.stroke();
+  };
+
+  const drawGroup = (arr, col) => {
+    for (let i = 0; i < arr.length; i++) {
+      const p = arr[i];
+      if (arrowAlpha > 0.02) {
+        const ux = Math.cos(p.ang), uy = Math.sin(p.ang), px = -uy, py = ux, L = p.L;
+        const hlen = Math.max(8.5, Math.min(15.5, 6.5 + L * 0.11));
+        const hw = hlen * 0.44, sw = Math.max(3.4, Math.min(5.2, 3.0 + L * 0.022));
+        const x1 = p.x + ux * (R + 1.5), y1 = p.y + uy * (R + 1.5);
+        const tx = p.x + ux * (R + 1.5 + L), ty = p.y + uy * (R + 1.5 + L);
+        const bx = tx - ux * hlen, by = ty - uy * hlen;
+        const x2 = tx - ux * (hlen * 0.78), y2 = ty - uy * (hlen * 0.78);
+        ctx.save(); ctx.globalAlpha = arrowAlpha;
+        ctx.strokeStyle = col; ctx.lineWidth = sw; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.fillStyle = col; ctx.beginPath();
+        ctx.moveTo(tx, ty); ctx.lineTo(bx + px * hw, by + py * hw); ctx.lineTo(bx - px * hw, by - py * hw);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+      ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, 6.28);
+      ctx.fillStyle = '#ef5350'; ctx.fill();
+      ctx.lineWidth = 2.4; ctx.strokeStyle = '#111'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(p.x - 3.5, p.y - 3.5, 3, 0, 6.28);
+      ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fill();
+    }
+  };
+
+  function draw() {
+    const rect = cv.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pw = Math.round(rect.width * dpr), ph = Math.round(rect.height * dpr);
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+    ctx.clearRect(0, 0, pw, ph);
+    const sc = Math.min(pw / LW, ph / LH);
+    const ox = (pw - LW * sc) / 2, oy = (ph - LH * sc) / 2;
+    ctx.save(); ctx.translate(ox, oy); ctx.scale(sc, sc);
+    drawBox(B_COLD, '#f0f9ff', '#1f6e8c');
+    drawBox(B_HOT,  '#fff5f5', '#c62828');
+    drawGroup(cold, '#1f6e8c');
+    drawGroup(hot,  '#c62828');
+    ctx.textAlign = 'center';
+    ctx.font = '900 36px Barlow,Arial,sans-serif';
+    ctx.fillStyle = '#1f6e8c'; ctx.fillText('slower', 270, 444);
+    ctx.fillStyle = '#c62828'; ctx.fillText('faster', 830, 444);
+    ctx.font = '700 28px Barlow,Arial,sans-serif';
+    ctx.fillStyle = '#333';
+    ctx.fillText('cold · less kinetic energy', 270, 484);
+    ctx.fillText('hot · more kinetic energy', 830, 484);
+    ctx.restore();
+  }
+
+  let vis = true, last = performance.now();
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(el);
+  (function loop(now){
+    requestAnimationFrame(loop);
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    if (!vis || document.hidden || el.offsetParent === null) return;
+    if (sec) {
+      const sOn = !!sec.querySelector('[data-s="1"].on');
+      if (sOn !== running) setAnimated(sOn);
+    }
+    if (running) {
+      if (arrowAlpha > 0) arrowAlpha = Math.max(0, arrowAlpha - dt * 5.5);
+      stepGroup(cold, B_COLD, dt);
+      stepGroup(hot,  B_HOT,  dt);
+    }
+    draw();
+  })(performance.now());
+};
+
+/* ---------- 2d widget: 2D & 3D Surface Area to Volume Explorer ---------- */
+C['sa-vol'] = el => {
+  const deck = isDeck(el);
+  el.classList.add('nonav');
+  el.addEventListener('click', e => e.stopPropagation());
+  el.style.cssText += `display:flex;flex-direction:column;gap:${deck?12:8}px;width:100%;height:100%;min-height:0;font-family:Barlow,Arial,sans-serif`;
+
+  const bSt = deck
+    ? 'font:800 28px/1.1 Barlow,Arial,sans-serif;padding:7px 16px;border:3px solid #111;border-radius:9px;background:#fff;color:#111;cursor:pointer'
+    : 'font:700 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 11px;border:2px solid #111;border-radius:6px;background:#fff;color:#111;cursor:pointer';
+  const lblFs = deck ? '28px' : '14px';
+
+  el.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?10:6}px;align-items:center">
+      <div style="display:inline-flex;gap:6px">
+        <button type="button" class="sv-dim" data-d="2d" style="${bSt}">2D Squares</button>
+        <button type="button" class="sv-dim" data-d="3d" style="${bSt}">3D Cubes</button>
+      </div>
+      <div style="display:inline-flex;gap:6px;margin-left:${deck?12:4}px">
+        ${[1,2,3,4].map(n => `<button type="button" class="sv-sz" data-n="${n}" style="${bSt}">${n} cm</button>`).join('')}
+      </div>
+      <button type="button" class="sv-cut" style="${bSt};margin-left:auto">✂ Cut into 1 cm pieces</button>
+    </div>
+    <div style="display:grid;grid-template-columns:${deck?'1.35fr 0.65fr':'repeat(auto-fit,minmax(260px,1fr))'};gap:${deck?18:12}px;flex:1;min-height:0;align-items:stretch">
+      <div style="position:relative;border:${deck?4:2}px solid #111;border-radius:14px;overflow:hidden;background:#fbfaf6;display:flex;flex-direction:column;min-height:${deck?430:270}px">
+        <canvas class="sv-cv" style="display:block;width:100%;flex:1;min-height:0;touch-action:none;cursor:grab"></canvas>
+        <div class="sv-hint" style="position:absolute;left:14px;bottom:10px;font:700 ${deck?28:12}px/1.1 Barlow,Arial,sans-serif;color:#64748b;pointer-events:none"></div>
+      </div>
+      <div class="sv-stats" style="background:#fff;border:${deck?4:2}px solid #111;border-radius:14px;padding:${deck?'18px 20px':'12px 14px'};display:flex;flex-direction:column;justify-content:space-between;gap:${deck?12:8}px"></div>
+    </div>`;
+
+  const cv = $('.sv-cv', el), ctx = cv.getContext('2d');
+  const stats = $('.sv-stats', el), hint = $('.sv-hint', el), cutBtn = $('.sv-cut', el);
+
+  let dim = el.dataset.dim || '3d';
+  let size = 3;
+  let cut = false;
+  let split = 0; // smooth 0..1 animation progress
+  let yaw = -0.62, pitch = 0.48;
+  let drag = null;
+
+  const fmtNum = v => Number.isInteger(v) ? String(v) : (Math.round(v * 100) / 100).toString();
+
+  const updateUI = () => {
+    $$('.sv-dim', el).forEach(b => {
+      const on = b.dataset.d === dim;
+      b.style.background = on ? '#1f6e8c' : '#fff';
+      b.style.borderColor = on ? '#1f6e8c' : '#111';
+      b.style.color = on ? '#fff' : '#111';
+    });
+    $$('.sv-sz', el).forEach(b => {
+      const on = +b.dataset.n === size;
+      b.style.background = on ? '#ad1457' : '#fff';
+      b.style.borderColor = on ? '#ad1457' : '#111';
+      b.style.color = on ? '#fff' : '#111';
+    });
+    if (size === 1) cut = false;
+    cutBtn.disabled = size === 1;
+    cutBtn.style.opacity = size === 1 ? '0.45' : '1';
+    cutBtn.style.cursor = size === 1 ? 'default' : 'pointer';
+    cutBtn.textContent = cut ? '🧱 Join back together' : (dim === '2d' ? '✂ Cut into 1 cm squares' : '✂ Cut into 1 cm cubes');
+    cutBtn.style.background = cut ? '#c62828' : '#005e22';
+    cutBtn.style.borderColor = cut ? '#c62828' : '#005e22';
+    cutBtn.style.color = '#fff';
+    cv.style.cursor = dim === '3d' ? (drag ? 'grabbing' : 'grab') : 'default';
+    hint.textContent = dim === '3d' ? 'Drag to rotate 3D cube' : (cut ? 'Red edges = newly exposed surface' : 'Pink edges = exposed outer surface');
+
+    const fsRow = deck ? '28px' : '14.5px';
+    const fsVal = deck ? '34px' : '18px';
+    const fsBig = deck ? '46px' : '24px';
+    const fsTip = deck ? '28px' : '13.5px';
+
+    if (dim === '2d') {
+      const pieces = cut ? size * size : 1;
+      const area = size * size;
+      const edge = cut ? 4 * size * size : 4 * size;
+      const ratio = edge / area;
+      const mult = cut ? size : 1;
+      stats.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:${deck?10:6}px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:${fsRow};border-bottom:2px solid #f1f5f9;padding-bottom:6px">
+            <span style="color:#555;font-weight:700">Pieces</span><b style="font-size:${fsVal};color:#111">${pieces} × (${cut?1:size} cm)</b>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:${fsRow};border-bottom:2px solid #f1f5f9;padding-bottom:6px">
+            <span style="color:#ad1457;font-weight:800">Exposed edge</span><b style="font-size:${fsVal};color:#c62828">${edge} cm</b>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:${fsRow};border-bottom:2px solid #f1f5f9;padding-bottom:6px">
+            <span style="color:#1f6e8c;font-weight:800">Total area</span><b style="font-size:${fsVal};color:#1f6e8c">${area} cm²</b>
+          </div>
+        </div>
+        <div style="background:#ecfdf5;border:3px solid #15803d;border-radius:12px;padding:${deck?'12px 14px':'8px 10px'};text-align:center">
+          <div style="font-size:${fsRow};font-weight:800;color:#14532d">Edge : Area ratio</div>
+          <div style="font-size:${fsBig};font-weight:900;color:#15803d;line-height:1.1;margin-top:4px">${fmtNum(ratio)} : 1 <span style="font-size:${fsRow};color:#444">(or ${fmtNum(ratio)})</span></div>
+        </div>
+        <div style="background:${cut?'#fef2f2':'#f8fafc'};border:2px solid ${cut?'#dc2626':'#cbd5e1'};border-radius:10px;padding:${deck?'10px 12px':'7px 9px'};font-size:${fsTip};font-weight:700;color:${cut?'#991b1b':'#334155'};text-align:center;line-height:1.22">
+          ${cut ? `Same ${area} cm² area — <b>${mult}× more</b> exposed edge!` : (size === 1 ? 'Smallest square = <b>largest</b> ratio!' : 'Bigger square → <b>smaller</b> ratio (harder to reach the centre).')}
+        </div>`;
+    } else {
+      const pieces = cut ? size * size * size : 1;
+      const vol = size * size * size;
+      const sa = cut ? 6 * vol : 6 * size * size;
+      const ratio = sa / vol;
+      const mult = cut ? size : 1;
+      stats.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:${deck?10:6}px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:${fsRow};border-bottom:2px solid #f1f5f9;padding-bottom:6px">
+            <span style="color:#555;font-weight:700">${cut?'1 cm cubes':'1 face area'}</span><b style="font-size:${fsVal};color:#111">${cut ? pieces + ' cubes' : (size*size) + ' cm²'}</b>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:${fsRow};border-bottom:2px solid #f1f5f9;padding-bottom:6px">
+            <span style="color:#ad1457;font-weight:800">Surface area</span><b style="font-size:${fsVal};color:#c62828">${sa} cm²</b>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:${fsRow};border-bottom:2px solid #f1f5f9;padding-bottom:6px">
+            <span style="color:#1f6e8c;font-weight:800">Volume</span><b style="font-size:${fsVal};color:#1f6e8c">${vol} cm³</b>
+          </div>
+        </div>
+        <div style="background:#ecfdf5;border:3px solid #15803d;border-radius:12px;padding:${deck?'12px 14px':'8px 10px'};text-align:center">
+          <div style="font-size:${fsRow};font-weight:800;color:#14532d">SA : V ratio</div>
+          <div style="font-size:${fsBig};font-weight:900;color:#15803d;line-height:1.1;margin-top:4px">${fmtNum(ratio)} : 1 <span style="font-size:${fsRow};color:#444">(or ${fmtNum(ratio)})</span></div>
+        </div>
+        <div style="background:${cut?'#fef2f2':'#f8fafc'};border:2px solid ${cut?'#dc2626':'#cbd5e1'};border-radius:10px;padding:${deck?'10px 12px':'7px 9px'};font-size:${fsTip};font-weight:700;color:${cut?'#991b1b':'#334155'};text-align:center;line-height:1.22">
+          ${cut ? `Same ${vol} cm³ volume — <b>${mult}× more</b> surface area!` : (size === 1 ? 'Smallest cube = <b>largest</b> SA : V ratio!' : 'Bigger cube → <b>smaller</b> SA : V ratio.')}
+        </div>`;
+    }
+  };
+
+  const draw2D = (W, H) => {
+    // Keep true visual scale across 1..4 cm so students literally feel the growth!
+    const pad = Math.min(W, H) * 0.08;
+    const avail = Math.min(W - pad * 2, H - pad * 2 - 28);
+    const maxN = 4;
+    const baseUnit = avail / (maxN + (maxN - 1) * 0.28);
+    const gap = baseUnit * 0.30 * split;
+    const total = size * baseUnit + (size - 1) * gap;
+    const ox = (W - total) / 2, oy = (H - total) / 2 - 8;
+
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const x = ox + c * (baseUnit + gap), y = oy + r * (baseUnit + gap);
+        ctx.fillStyle = '#fce4ec';
+        ctx.fillRect(x, y, baseUnit, baseUnit);
+        // Subtle interior grid line when whole
+        ctx.strokeStyle = 'rgba(173,20,87,0.35)'; ctx.lineWidth = 1.8;
+        ctx.strokeRect(x, y, baseUnit, baseUnit);
+
+        // Draw each of the 4 edges: outer original edges in magenta, newly cut edges in bright red!
+        const edges = [
+          [x, y, x + baseUnit, y, r === 0],
+          [x, y + baseUnit, x + baseUnit, y + baseUnit, r === size - 1],
+          [x, y, x, y + baseUnit, c === 0],
+          [x + baseUnit, y, x + baseUnit, y + baseUnit, c === size - 1]
+        ];
+        edges.forEach(([x1, y1, x2, y2, isOuter]) => {
+          if (isOuter) {
+            ctx.strokeStyle = '#ad1457'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          } else if (split > 0.04) {
+            ctx.save(); ctx.globalAlpha = Math.min(1, split * 1.4);
+            ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+            ctx.restore();
+          }
+        });
+      }
+    }
+    // Dimension label along bottom
+    if (split < 0.25) {
+      ctx.save(); ctx.globalAlpha = 1 - split * 4;
+      ctx.fillStyle = '#111'; ctx.font = `900 ${deck?30:18}px Barlow,Arial,sans-serif`; ctx.textAlign = 'center';
+      ctx.fillText(`${size} cm × ${size} cm`, W / 2, oy + total + (deck ? 38 : 26));
+      ctx.restore();
+    }
+  };
+
+  // 3D painter's algorithm for N×N×N cube with smooth explosion & drag-to-rotate
+  const FACES = [
+    { n:[ 0, 1, 0], v:[[0,1,0],[1,1,0],[1,1,1],[0,1,1]], shade:1.08, check:(x,y,z,N)=>y===N-1 },
+    { n:[ 0,-1, 0], v:[[0,0,0],[0,0,1],[1,0,1],[1,0,0]], shade:0.62, check:(x,y,z,N)=>y===0 },
+    { n:[ 0, 0, 1], v:[[0,0,1],[0,1,1],[1,1,1],[1,0,1]], shade:0.95, check:(x,y,z,N)=>z===N-1 },
+    { n:[ 0, 0,-1], v:[[0,0,0],[1,0,0],[1,1,0],[0,1,0]], shade:0.74, check:(x,y,z,N)=>z===0 },
+    { n:[ 1, 0, 0], v:[[1,0,0],[1,0,1],[1,1,1],[1,1,0]], shade:0.84, check:(x,y,z,N)=>x===N-1 },
+    { n:[-1, 0, 0], v:[[0,0,0],[0,1,0],[0,1,1],[0,0,1]], shade:0.78, check:(x,y,z,N)=>x===0 }
+  ];
+
+  const draw3D = (W, H) => {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const rot = (x, y, z) => {
+      const rx = x * cy + z * sy;
+      const rz = -x * sy + z * cy;
+      const ry = y * cp - rz * sp;
+      const fz = y * sp + rz * cp;
+      return [rx, ry, fz];
+    };
+    // True relative scale across 1..4 cm while keeping 4 cm exploded comfortably inside canvas
+    const minDim = Math.min(W, H);
+    const scale = minDim * 0.118;
+    const step = 1 + 0.42 * split;
+    const half = ((size - 1) * step + 1) / 2;
+    const camD = 16;
+    const cx0 = W / 2, cy0 = H / 2 - 4;
+    const proj = ([rx, ry, fz]) => {
+      const k = (camD / (camD - fz)) * scale;
+      return [cx0 + rx * k, cy0 - ry * k, fz];
+    };
+
+    const quads = [];
+    for (let ix = 0; ix < size; ix++) {
+      for (let iy = 0; iy < size; iy++) {
+        for (let iz = 0; iz < size; iz++) {
+          const bx = ix * step - half, by = iy * step - half, bz = iz * step - half;
+          for (let f = 0; f < 6; f++) {
+            const F = FACES[f];
+            const isOuter = F.check(ix, iy, iz, size);
+            // Hide completely internal faces when joined solid (split === 0)
+            if (!isOuter && split < 0.02) continue;
+            const rn = rot(F.n[0], F.n[1], F.n[2]);
+            // Backface culling (view direction is +Z toward camera)
+            const fc = rot(bx + 0.5 + F.n[0]*0.5, by + 0.5 + F.n[1]*0.5, bz + 0.5 + F.n[2]*0.5);
+            const vx = -fc[0], vy = -fc[1], vz = camD - fc[2];
+            if (rn[0]*vx + rn[1]*vy + rn[2]*vz <= 0) continue;
+            const pts = F.v.map(([dx, dy, dz]) => proj(rot(bx + dx, by + dy, bz + dz)));
+            const depth = (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) * 0.25;
+            quads.push({ pts, depth, isOuter, shade: F.shade });
+          }
+        }
+      }
+    }
+    quads.sort((a, b) => a.depth - b.depth);
+    for (let i = 0; i < quads.length; i++) {
+      const q = quads[i];
+      ctx.beginPath();
+      ctx.moveTo(q.pts[0][0], q.pts[0][1]);
+      ctx.lineTo(q.pts[1][0], q.pts[1][1]);
+      ctx.lineTo(q.pts[2][0], q.pts[2][1]);
+      ctx.lineTo(q.pts[3][0], q.pts[3][1]);
+      ctx.closePath();
+      if (q.isOuter) {
+        const r = Math.min(255, Math.round(244 * q.shade));
+        const g = Math.min(255, Math.round(143 * q.shade));
+        const b = Math.min(255, Math.round(177 * q.shade));
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.strokeStyle = '#880e4f';
+      } else {
+        const r = Math.min(255, Math.round(239 * q.shade));
+        const g = Math.min(255, Math.round(68 * q.shade));
+        const b = Math.min(255, Math.round(68 * q.shade));
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.strokeStyle = '#7f1d1d';
+      }
+      ctx.fill();
+      ctx.lineWidth = 1.6;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+    }
+  };
+
+  function render() {
+    const rect = cv.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pw = Math.round(rect.width * dpr), ph = Math.round(rect.height * dpr);
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+    ctx.save(); ctx.scale(dpr, dpr);
+    ctx.fillStyle = '#fbfaf6'; ctx.fillRect(0, 0, rect.width, rect.height);
+    if (dim === '2d') draw2D(rect.width, rect.height);
+    else draw3D(rect.width, rect.height);
+    ctx.restore();
+  }
+
+  $$('.sv-dim', el).forEach(b => b.onclick = () => { dim = b.dataset.d; updateUI(); render(); });
+  $$('.sv-sz', el).forEach(b => b.onclick = () => { size = +b.dataset.n; updateUI(); render(); });
+  cutBtn.onclick = () => { if (size > 1) { cut = !cut; updateUI(); } };
+
+  cv.addEventListener('pointerdown', e => {
+    if (dim !== '3d') return;
+    cv.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, y: e.clientY, yaw, pitch };
+    cv.style.cursor = 'grabbing';
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    yaw = drag.yaw + (e.clientX - drag.x) * 0.011;
+    pitch = Math.max(-1.25, Math.min(1.25, drag.pitch + (e.clientY - drag.y) * 0.011));
+  });
+  const endDrag = () => { if (drag) { drag = null; cv.style.cursor = dim === '3d' ? 'grab' : 'default'; } };
+  cv.addEventListener('pointerup', endDrag);
+  cv.addEventListener('pointercancel', endDrag);
+
+  updateUI();
+  let vis = true, last = performance.now();
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(el);
+  (function loop(now){
+    requestAnimationFrame(loop);
+    const dt = Math.min((now - last) / 1000, 0.06); last = now;
+    if (!vis || document.hidden || el.offsetParent === null) return;
+    const target = cut ? 1 : 0;
+    if (Math.abs(target - split) > 0.002) split += (target - split) * Math.min(1, dt * 8.5);
+    else split = target;
+    render();
+  })(performance.now());
+};
 })();
