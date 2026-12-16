@@ -607,7 +607,7 @@ C['membrane-lab'] = el => {
   const deck = isDeck(el);
   el.classList.add('nonav');
   el.addEventListener('click', e => e.stopPropagation());
-  el.style.cssText += `display:flex;flex-direction:column;gap:${deck?8:7}px;width:100%;height:100%;min-height:0;font-family:Barlow,Arial,sans-serif`;
+  el.style.cssText += `;display:flex;flex-direction:column;gap:${deck?8:7}px;width:100%;height:100%;min-height:0;font-family:Barlow,Arial,sans-serif`;
 
   const bSt = deck
     ? 'font:700 28px/1.05 Barlow,Arial,sans-serif;padding:6px 14px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
@@ -623,7 +623,7 @@ C['membrane-lab'] = el => {
       <button type="button" class="ml-pause" style="${bSt};margin-left:auto;background:#111;color:#fff">❚❚ Pause</button>
       <button type="button" class="ml-rst" style="${bSt};background:#005e22;border-color:#005e22;color:#fff">Reset</button>
     </div>
-    <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:10px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?460:260}px;display:flex;flex-direction:column">
+    <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:10px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?360:260}px;display:flex;flex-direction:column">
       <div style="position:relative;flex:1;min-height:0;display:flex">
         <canvas class="ml-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:720/340'}"></canvas>
         <div class="ml-hud" style="position:absolute;left:50%;bottom:${deck?10:8}px;transform:translateX(-50%);width:${deck?'min(450px,42%)':'min(310px,78%)'};background:rgba(255,255,255,.94);border:${deck?2.5:1.5}px solid #111;border-radius:9px;padding:${deck?'4px 12px 6px':'4px 8px 6px'};box-shadow:0 3px 10px rgba(0,0,0,.14);pointer-events:none">
@@ -664,9 +664,10 @@ C['membrane-lab'] = el => {
   let proc = 'osmosis', grad = 8, temp = 25, atpOn = true, paused = false, pts = [], flash = 0;
 
   const syncDims = () => {
-    const rect = cv.getBoundingClientRect();
-    if (!rect.width || !rect.height) return rect;
-    const nextW = Math.max(400, Math.round(CH * (rect.width / rect.height)));
+    const r = cv.getBoundingClientRect();
+    const width = cv.clientWidth || r.width, height = cv.clientHeight || r.height;
+    if (!width || !height) return { width: 0, height: 0 };
+    const nextW = Math.max(400, Math.round(CH * (width / height)));
     if (Math.abs(nextW - CW) > 4) {
       const oldMX = MX, oldW = CW;
       CW = nextW; MX = CW / 2;
@@ -680,7 +681,7 @@ C['membrane-lab'] = el => {
         }
       });
     }
-    return rect;
+    return { width, height };
   };
 
   const mkP = (kind, side) => {
@@ -916,6 +917,567 @@ C['membrane-lab'] = el => {
     if (!vis || document.hidden || el.offsetParent === null) return;
     step(dt); render();
     acc += dt; if (acc >= 0.3) { acc = 0; updateUI(); }
+  })(performance.now());
+};
+
+/* ---------- 2d widget: animated cold vs hot diffusion particles (B2.16) ---------- */
+C['diff-temp'] = el => {
+  const deck = isDeck(el);
+  const inDiff = deck && window.self !== window.top && (location.href === 'about:srcdoc' || location.protocol === 'about:');
+  const showBtn = !deck || inDiff;
+
+  el.style.cssText += `;position:relative;display:flex;flex-direction:column;width:100%;${deck?'height:100%;flex:1;':''}min-height:0;font-family:Barlow,Arial,sans-serif`;
+
+  const btnSt = deck
+    ? 'position:absolute;top:10px;right:14px;z-index:4;font:800 24px/1.05 Barlow,Arial,sans-serif;padding:8px 16px;border:3px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.12)'
+    : 'align-self:flex-end;margin-bottom:6px;font:800 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 12px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+
+  el.innerHTML = `
+    ${deck ? '<span class="dt-step" data-s="1" style="position:absolute;width:1px;height:1px;overflow:hidden;pointer-events:none"></span>' : ''}
+    ${showBtn ? `<button type="button" class="dt-tog nonav" style="${btnSt}">▶ Animate</button>` : ''}
+    <div style="position:relative;flex:1;min-height:${deck?0:240}px;display:flex;align-items:center;justify-content:center;${deck&&!inDiff?'pointer-events:none':''}">
+      <canvas class="dt-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:1100/490'};${deck?'pointer-events:none':''}"></canvas>
+    </div>`;
+
+  const cv = $('.dt-cv', el), ctx = cv.getContext('2d');
+  const stepEl = $('.dt-step', el), togBtn = $('.dt-tog', el);
+
+  const CW = 1100, CH = 490, PR = 11.5;
+  const COLD_BOX = { x0: 20, y0: 14, w: 500, h: 376, fill: '#f0f9ff', stroke: '#1f6e8c', col: '#1f6e8c' };
+  const HOT_BOX  = { x0: 580, y0: 14, w: 500, h: 376, fill: '#fff5f5', stroke: '#c62828', col: '#c62828' };
+
+  // Deterministic PRNG for organic, well-spaced initial layout with Maxwell-Boltzmann speed spread
+  function mkRng(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  const COLD_SPDS = [28, 36, 44, 52, 60, 66, 72, 78, 86, 96, 108, 122];
+  const HOT_SPDS  = [95, 118, 142, 165, 185, 205, 222, 240, 260, 285, 315, 355];
+
+  function buildBox(box, speeds, seed) {
+    const rnd = mkRng(seed), arr = [];
+    const pad = PR + 14;
+    for (let i = 0; i < speeds.length; i++) {
+      const sp = speeds[i];
+      const arrowLen = Math.max(14, Math.min(112, sp * 0.30));
+      let px = box.x0 + pad + rnd() * (box.w - pad * 2);
+      let py = box.y0 + pad + rnd() * (box.h - pad * 2);
+      for (let t = 0; t < 60; t++) {
+        const cx = box.x0 + pad + rnd() * (box.w - pad * 2);
+        const cy = box.y0 + pad + rnd() * (box.h - pad * 2);
+        if (arr.every(q => Math.hypot(cx - q.x, cy - q.y) >= 54)) { px = cx; py = cy; break; }
+      }
+      // Pick an organic direction whose frozen velocity arrow stays cleanly inside the box walls
+      let ang = rnd() * 6.283;
+      for (let t = 0; t < 40; t++) {
+        const a = rnd() * 6.283;
+        const tx = px + Math.cos(a) * (PR + arrowLen + 10);
+        const ty = py + Math.sin(a) * (PR + arrowLen + 10);
+        if (tx > box.x0 + 10 && tx < box.x0 + box.w - 10 && ty > box.y0 + 10 && ty < box.y0 + box.h - 10) { ang = a; break; }
+      }
+      arr.push({ x: px, y: py, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, ix: px, iy: py, ivx: Math.cos(ang) * sp, ivy: Math.sin(ang) * sp });
+    }
+    return arr;
+  }
+
+  const coldP = buildBox(COLD_BOX, COLD_SPDS, 20261216);
+  const hotP  = buildBox(HOT_BOX,  HOT_SPDS,  20269981);
+
+  let running = false, manualOverride = false, active = true;
+
+  function resetToArrows() {
+    coldP.forEach(p => { p.x = p.ix; p.y = p.iy; p.vx = p.ivx; p.vy = p.ivy; });
+    hotP.forEach(p  => { p.x = p.ix; p.y = p.iy; p.vx = p.ivx; p.vy = p.ivy; });
+  }
+
+  function syncBtn() {
+    if (!togBtn) return;
+    togBtn.textContent = running ? '⏸ Show arrows' : '▶ Animate';
+    togBtn.style.background = running ? '#111' : '#fff';
+    togBtn.style.color = running ? '#fff' : '#111';
+  }
+
+  if (togBtn) {
+    togBtn.onclick = e => {
+      e.stopPropagation();
+      manualOverride = true;
+      running = !running;
+      if (!running) resetToArrows();
+      syncBtn();
+      draw();
+    };
+  }
+
+  if (stepEl) {
+    const syncStep = () => {
+      if (manualOverride && inDiff) return;
+      const on = stepEl.classList.contains('on');
+      if (on !== running) {
+        running = on;
+        if (!running) resetToArrows();
+        syncBtn();
+        draw();
+      }
+    };
+    new MutationObserver(syncStep).observe(stepEl, { attributes: true, attributeFilter: ['class'] });
+    syncStep();
+  }
+
+  function stepBox(arr, box, dt) {
+    const xMin = box.x0 + PR + 4, xMax = box.x0 + box.w - PR - 4;
+    const yMin = box.y0 + PR + 4, yMax = box.y0 + box.h - PR - 4;
+    for (let i = 0; i < arr.length; i++) {
+      const p = arr[i];
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.x < xMin) { p.x = xMin; p.vx = Math.abs(p.vx); }
+      else if (p.x > xMax) { p.x = xMax; p.vx = -Math.abs(p.vx); }
+      if (p.y < yMin) { p.y = yMin; p.vy = Math.abs(p.vy); }
+      else if (p.y > yMax) { p.y = yMax; p.vy = -Math.abs(p.vy); }
+    }
+    // Exact 2D equal-mass elastic particle-particle collisions (conserves kinetic energy!)
+    const minD = PR * 2;
+    for (let i = 0; i < arr.length; i++) {
+      for (let j = i + 1; j < arr.length; j++) {
+        const a = arr[i], b = arr[j];
+        const dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
+        if (d2 > 0.001 && d2 < minD * minD) {
+          const d = Math.sqrt(d2), nx = dx / d, ny = dy / d;
+          const overlap = (minD - d) * 0.5;
+          a.x -= nx * overlap; a.y -= ny * overlap;
+          b.x += nx * overlap; b.y += ny * overlap;
+          const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+          const vn = rvx * nx + rvy * ny;
+          if (vn < 0) {
+            a.vx += vn * nx; a.vy += vn * ny;
+            b.vx -= vn * nx; b.vy -= vn * ny;
+          }
+        }
+      }
+    }
+  }
+
+  function drawArrow(x, y, vx, vy, col) {
+    const sp = Math.hypot(vx, vy);
+    if (sp < 1) return;
+    const ux = vx / sp, uy = vy / sp;
+    const len = Math.max(14, Math.min(112, sp * 0.30));
+    const sx = x + ux * (PR + 2), sy = y + uy * (PR + 2);
+    const ex = sx + ux * len, ey = sy + uy * len;
+    const head = Math.min(13, 8 + len * 0.06);
+    const lx = ex - ux * head, ly = ey - uy * head;
+    const px = -uy * (head * 0.48), py = ux * (head * 0.48);
+    ctx.strokeStyle = col;
+    ctx.lineWidth = Math.min(5.2, 3.2 + len * 0.018);
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(lx, ly); ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(ex, ey); ctx.lineTo(lx + px, ly + py); ctx.lineTo(lx - px, ly - py);
+    ctx.closePath(); ctx.fill();
+  }
+
+  function drawBox(box, arr, title, sub) {
+    ctx.fillStyle = box.fill; ctx.strokeStyle = box.stroke; ctx.lineWidth = 5;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(box.x0, box.y0, box.w, box.h, 16);
+    else ctx.rect(box.x0, box.y0, box.w, box.h);
+    ctx.fill(); ctx.stroke();
+
+    // Velocity arrows ONLY when frozen (Step 0) — zero behind-lines or streaks!
+    if (!running) {
+      for (let i = 0; i < arr.length; i++) drawArrow(arr[i].x, arr[i].y, arr[i].vx, arr[i].vy, box.col);
+    }
+
+    // Particles
+    for (let i = 0; i < arr.length; i++) {
+      const p = arr[i];
+      ctx.beginPath(); ctx.arc(p.x, p.y, PR, 0, 6.283);
+      ctx.fillStyle = '#ef5350'; ctx.fill();
+      ctx.lineWidth = 2.4; ctx.strokeStyle = '#111'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(p.x - 3.5, p.y - 3.5, 3.1, 0, 6.283);
+      ctx.fillStyle = 'rgba(255,255,255,0.48)'; ctx.fill();
+    }
+
+    const cx = box.x0 + box.w / 2;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = box.col; ctx.font = '900 34px Barlow,Arial,sans-serif';
+    ctx.fillText(title, cx, box.y0 + box.h + 44);
+    ctx.fillStyle = '#333'; ctx.font = '700 28px Barlow,Arial,sans-serif';
+    ctx.fillText(sub, cx, box.y0 + box.h + 84);
+  }
+
+  function draw() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rw = cv.clientWidth > 20 ? cv.clientWidth : CW;
+    const rh = cv.clientHeight > 20 ? cv.clientHeight : CH;
+    const tw = Math.round(rw * dpr), th = Math.round(rh * dpr);
+    if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+    ctx.save(); ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, rw, rh);
+    const sc = Math.min(rw / CW, rh / CH);
+    ctx.translate((rw - CW * sc) / 2, (rh - CH * sc) / 2);
+    ctx.scale(sc, sc);
+    drawBox(COLD_BOX, coldP, 'slower', 'cold · less kinetic energy');
+    drawBox(HOT_BOX,  hotP,  'faster', 'hot · more kinetic energy');
+    ctx.restore();
+  }
+
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) draw(); }, { threshold: 0.05 }).observe(el);
+  }
+
+  syncBtn();
+  draw();
+
+  let lastT = performance.now(), lastW = 0, lastH = 0;
+  (function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
+    if (!el.isConnected || document.hidden) return;
+    const cw = cv.clientWidth, ch = cv.clientHeight;
+    if (cw < 20 || ch < 20) return;
+    if (cw !== lastW || ch !== lastH) { lastW = cw; lastH = ch; draw(); }
+    if (active && running) {
+      // Sub-step twice for crisp collision stability on fast hot particles
+      stepBox(coldP, COLD_BOX, dt * 0.5); stepBox(coldP, COLD_BOX, dt * 0.5);
+      stepBox(hotP,  HOT_BOX,  dt * 0.5); stepBox(hotP,  HOT_BOX,  dt * 0.5);
+      draw();
+    }
+  })(performance.now());
+};
+
+/* ---------- 2d widget: interactive 2D & 3D Surface Area : Volume Explorer (B2.16-2.17) ---------- */
+C['sav-lab'] = el => {
+  const deck = isDeck(el);
+  el.classList.add('nonav');
+  el.addEventListener('click', e => e.stopPropagation());
+  el.style.cssText += `;display:flex;flex-direction:column;gap:${deck?12:10}px;width:100%;${deck?'height:100%;flex:1;':''}min-height:0;font-family:Barlow,Arial,sans-serif`;
+
+  const bSt = deck
+    ? 'font:800 28px/1.05 Barlow,Arial,sans-serif;padding:8px 16px;border:3px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    : 'font:800 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 11px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+  const gridCols = deck ? '1.22fr 0.78fr' : 'repeat(auto-fit,minmax(260px,1fr))';
+
+  el.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?10:6}px;align-items:center;flex:none">
+      <button type="button" class="sv-m" data-m="2d" style="${bSt}">2D Squares</button>
+      <button type="button" class="sv-m" data-m="3d" style="${bSt}">3D Cubes</button>
+      <span style="width:2px;height:${deck?32:20}px;background:#cbd5e1;margin:0 ${deck?4:2}px"></span>
+      ${[1,2,3,4].map(n => `<button type="button" class="sv-n" data-n="${n}" style="${bSt}">${n} cm</button>`).join('')}
+      <button type="button" class="sv-cut" style="${bSt};margin-left:auto">✂ Cut into 1 cm</button>
+    </div>
+    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?22:14}px;flex:1;min-height:0;align-items:stretch">
+      <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:12px;overflow:hidden;background:#fff;min-height:${deck?0:280}px;display:flex">
+        <canvas class="sv-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:560/400'};touch-action:none;cursor:grab"></canvas>
+        <div class="sv-hint" style="position:absolute;left:14px;bottom:10px;font:700 ${deck?28:12}px/1 Barlow,Arial,sans-serif;color:#64748b;pointer-events:none">↻ Drag to rotate</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:${deck?11:9}px;justify-content:center;min-width:0">
+        <div class="sv-pieces" style="font:900 ${deck?30:17}px/1.12 Barlow,Arial,sans-serif;color:#111"></div>
+        <div style="padding:${deck?'10px 14px':'9px 12px'};border-radius:10px;border:${deck?3:2}px solid #ad1457;background:#fce4ec">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+            <span class="sv-salbl" style="font:800 ${deck?28:14}px/1.08 Barlow,Arial,sans-serif;color:#880e4f">Surface area</span>
+            <span class="sv-samult" style="font:900 ${deck?28:13}px/1 Barlow,Arial,sans-serif;padding:3px 10px;border-radius:99px;background:#c62828;color:#fff;display:none"></span>
+          </div>
+          <div class="sv-saval" style="font:900 ${deck?35:21}px/1.12 Barlow,Arial,sans-serif;color:#880e4f;margin-top:4px"></div>
+        </div>
+        <div style="padding:${deck?'10px 14px':'9px 12px'};border-radius:10px;border:${deck?3:2}px solid #1f6e8c;background:#e0f2fe">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+            <span class="sv-vlbl" style="font:800 ${deck?28:14}px/1.08 Barlow,Arial,sans-serif;color:#0c4a6e">Volume</span>
+            <span class="sv-vsame" style="font:900 ${deck?28:13}px/1 Barlow,Arial,sans-serif;padding:3px 10px;border-radius:99px;background:#0369a1;color:#fff;display:none">same</span>
+          </div>
+          <div class="sv-vval" style="font:900 ${deck?35:21}px/1.12 Barlow,Arial,sans-serif;color:#0c4a6e;margin-top:4px"></div>
+        </div>
+        <div style="padding:${deck?'12px 14px':'10px 12px'};border-radius:10px;border:${deck?3.5:2.5}px solid #15803d;background:#f0fdf4">
+          <div class="sv-rlbl" style="font:800 ${deck?28:14}px/1.08 Barlow,Arial,sans-serif;color:#14532d">SA : Volume ratio</div>
+          <div class="sv-rval" style="font:900 ${deck?39:23}px/1.12 Barlow,Arial,sans-serif;color:#15803d;margin-top:4px"></div>
+          <div style="height:${deck?14:9}px;background:#dcfce7;border:1.5px solid #15803d;border-radius:99px;overflow:hidden;margin-top:${deck?9:6}px">
+            <div class="sv-rbar" style="height:100%;width:100%;background:#16a34a;border-radius:99px;transition:width .25s ease"></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  const cv = $('.sv-cv', el), ctx = cv.getContext('2d');
+  const hintEl = $('.sv-hint', el), cutBtn = $('.sv-cut', el);
+  const piecesEl = $('.sv-pieces', el), saLbl = $('.sv-salbl', el), saVal = $('.sv-saval', el), saMult = $('.sv-samult', el);
+  const vLbl = $('.sv-vlbl', el), vVal = $('.sv-vval', el), vSame = $('.sv-vsame', el);
+  const rLbl = $('.sv-rlbl', el), rVal = $('.sv-rval', el), rBar = $('.sv-rbar', el);
+
+  let mode = el.dataset.mode === '2d' ? '2d' : '3d';
+  let N = Math.max(1, Math.min(4, +(el.dataset.size || 2)));
+  let cut = false, cutT = 0;
+  let yaw = 0.58, pitch = -0.42, active = true;
+
+  function fmtNum(v) {
+    if (Math.abs(v - Math.round(v)) < 1e-6) return String(Math.round(v));
+    if (Math.abs(v * 2 - Math.round(v * 2)) < 1e-6) return v.toFixed(1);
+    return v.toFixed(2);
+  }
+
+  function syncUI() {
+    $$('.sv-m', el).forEach(b => {
+      const on = b.dataset.m === mode;
+      b.style.background = on ? '#111' : '#fff';
+      b.style.borderColor = '#111';
+      b.style.color = on ? '#fff' : '#111';
+    });
+    $$('.sv-n', el).forEach(b => {
+      const on = +b.dataset.n === N;
+      b.style.background = on ? '#ad1457' : '#fff';
+      b.style.borderColor = on ? '#ad1457' : '#111';
+      b.style.color = on ? '#fff' : '#111';
+    });
+    const canCut = N > 1;
+    cutBtn.disabled = !canCut;
+    cutBtn.style.opacity = canCut ? '1' : '0.38';
+    cutBtn.style.cursor = canCut ? 'pointer' : 'default';
+    cutBtn.textContent = cut ? '⊞ Rejoin' : '✂ Cut into 1 cm';
+    cutBtn.style.background = cut ? '#c62828' : '#fff';
+    cutBtn.style.borderColor = cut ? '#c62828' : '#111';
+    cutBtn.style.color = cut ? '#fff' : '#111';
+    hintEl.style.display = mode === '3d' ? '' : 'none';
+    cv.style.cursor = mode === '3d' ? 'grab' : 'default';
+
+    if (mode === '3d') {
+      const vol = N * N * N;
+      const saWhole = 6 * N * N;
+      const sa = cut ? vol * 6 : saWhole;
+      const ratio = sa / vol;
+      piecesEl.textContent = cut ? `${vol} × 1 cm cubes` : `1 × ${N} cm cube`;
+      saLbl.textContent = 'Exposed surface area';
+      saVal.innerHTML = cut ? `${vol} × 6 = ${sa} cm²` : `6 × ${N}² = ${sa} cm²`;
+      saMult.style.display = cut ? '' : 'none';
+      saMult.textContent = `${N}× more!`;
+      vLbl.textContent = 'Volume';
+      vVal.innerHTML = `${N}³ = ${vol} cm³`;
+      vSame.style.display = cut ? '' : 'none';
+      vSame.textContent = 'same volume';
+      rLbl.textContent = 'SA : Volume';
+      rVal.innerHTML = `${fmtNum(ratio)} : 1 <span style="font-weight:700;color:#475569;font-size:${deck?28:15}px">(or ${fmtNum(ratio)})</span>`;
+      rBar.style.width = ((ratio / 6) * 100).toFixed(1) + '%';
+    } else {
+      const area = N * N;
+      const pWhole = 4 * N;
+      const perim = cut ? area * 4 : pWhole;
+      const ratio = perim / area;
+      piecesEl.textContent = cut ? `${area} × 1 cm squares` : `1 × ${N} cm square`;
+      saLbl.textContent = 'Exposed perimeter';
+      saVal.innerHTML = cut ? `${area} × 4 = ${perim} cm` : `4 × ${N} = ${perim} cm`;
+      saMult.style.display = cut ? '' : 'none';
+      saMult.textContent = `${N}× more!`;
+      vLbl.textContent = 'Area';
+      vVal.innerHTML = `${N}² = ${area} cm²`;
+      vSame.style.display = cut ? '' : 'none';
+      vSame.textContent = 'same area';
+      rLbl.textContent = 'Perimeter : Area';
+      rVal.innerHTML = `${fmtNum(ratio)} : 1 <span style="font-weight:700;color:#475569;font-size:${deck?28:15}px">(or ${fmtNum(ratio)})</span>`;
+      rBar.style.width = ((ratio / 4) * 100).toFixed(1) + '%';
+    }
+  }
+
+  function draw2D(rw, rh) {
+    // Fixed unit size so 1 cm, 2 cm, 3 cm, 4 cm stay at TRUE relative scale even when cut apart!
+    const minSide = Math.min(rw, rh);
+    const unit = minSide * 0.145;
+    const gap = cutT * unit * 0.42;
+    const span = N * unit + (N - 1) * gap;
+    const x0 = (rw - span) / 2, y0 = (rh - span) / 2 - 4;
+
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const x = x0 + c * (unit + gap), y = y0 + r * (unit + gap);
+        ctx.fillStyle = '#f8bbd0';
+        ctx.fillRect(x, y, unit, unit);
+
+        // Draw each of the 4 edges individually: original outer = #ad1457, newly cut inner = bright glowing red!
+        const edges = [
+          { x1: x, y1: y, x2: x + unit, y2: y, outer: r === 0 },
+          { x1: x, y1: y + unit, x2: x + unit, y2: y + unit, outer: r === N - 1 },
+          { x1: x, y1: y, x2: x, y2: y + unit, outer: c === 0 },
+          { x1: x + unit, y1: y, x2: x + unit, y2: y + unit, outer: c === N - 1 }
+        ];
+        edges.forEach(e => {
+          if (e.outer) {
+            ctx.strokeStyle = '#ad1457'; ctx.lineWidth = Math.max(3, unit * 0.065);
+            ctx.beginPath(); ctx.moveTo(e.x1, e.y1); ctx.lineTo(e.x2, e.y2); ctx.stroke();
+          } else if (cutT > 0.02) {
+            ctx.save();
+            ctx.strokeStyle = `rgba(220,38,38,${(0.25 + 0.75 * cutT).toFixed(2)})`;
+            ctx.lineWidth = Math.max(3.2, unit * 0.075);
+            ctx.shadowColor = 'rgba(239,68,68,0.55)'; ctx.shadowBlur = 8 * cutT;
+            ctx.beginPath(); ctx.moveTo(e.x1, e.y1); ctx.lineTo(e.x2, e.y2); ctx.stroke();
+            ctx.restore();
+          } else {
+            ctx.strokeStyle = 'rgba(173,20,87,0.38)'; ctx.lineWidth = 1.6;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath(); ctx.moveTo(e.x1, e.y1); ctx.lineTo(e.x2, e.y2); ctx.stroke();
+            ctx.setLineDash([]);
+          }
+        });
+      }
+    }
+
+    // True-scale dimension callout underneath
+    const dimY = y0 + span + Math.max(28, unit * 0.36);
+    ctx.fillStyle = '#334155'; ctx.font = `800 ${deck ? 28 : Math.max(15, Math.round(minSide * 0.048))}px Barlow,Arial,sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(cut ? `${N * N} pieces · 1 cm each` : `${N} cm × ${N} cm`, rw / 2, Math.min(rh - 12, dimY));
+  }
+
+  // 6 unit-cube faces: normal, 4 local corners around unit cube [-0.5..0.5], outer check
+  const FACES = [
+    { n:[ 1, 0, 0], v:[[.5,-.5,-.5],[.5, .5,-.5],[.5, .5, .5],[.5,-.5, .5]], isOuter:(x,y,z,n)=>x===n-1 },
+    { n:[-1, 0, 0], v:[[-.5,-.5, .5],[-.5, .5, .5],[-.5, .5,-.5],[-.5,-.5,-.5]], isOuter:(x,y,z,n)=>x===0 },
+    { n:[ 0, 1, 0], v:[[-.5, .5,-.5],[-.5, .5, .5],[.5, .5, .5],[.5, .5,-.5]], isOuter:(x,y,z,n)=>y===n-1 },
+    { n:[ 0,-1, 0], v:[[-.5,-.5, .5],[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5, .5]], isOuter:(x,y,z,n)=>y===0 },
+    { n:[ 0, 0, 1], v:[[-.5,-.5, .5],[.5,-.5, .5],[.5, .5, .5],[-.5, .5, .5]], isOuter:(x,y,z,n)=>z===n-1 },
+    { n:[ 0, 0,-1], v:[[.5,-.5,-.5],[-.5,-.5,-.5],[-.5, .5,-.5],[.5, .5,-.5]], isOuter:(x,y,z,n)=>z===0 }
+  ];
+
+  function draw3D(rw, rh) {
+    // True relative scale across 1..4 cm cubes (unit size fixed so 1 cm is genuinely 1/4 of 4 cm!)
+    const minSide = Math.min(rw, rh);
+    const scale = minSide * 0.112;
+    const gap = cutT * 0.52;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+
+    const rot = (x, y, z) => {
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y2 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+      return [x1, y2, z2];
+    };
+
+    const light = [0.35, -0.78, 0.52];
+    const half = (N - 1) / 2;
+    const quads = [];
+
+    for (let ix = 0; ix < N; ix++) {
+      for (let iy = 0; iy < N; iy++) {
+        for (let iz = 0; iz < N; iz++) {
+          const cx = (ix - half) * (1 + gap);
+          const cy0 = (iy - half) * (1 + gap);
+          const cz = (iz - half) * (1 + gap);
+
+          for (let f = 0; f < 6; f++) {
+            const F = FACES[f];
+            const outer = F.isOuter(ix, iy, iz, N);
+            if (!outer && cutT < 0.015) continue; // skip hidden interior faces when joined!
+            const rn = rot(F.n[0], F.n[1], F.n[2]);
+            if (rn[2] <= 0.01) continue; // back-face cull
+
+            const pts = [];
+            let zSum = 0;
+            for (let k = 0; k < 4; k++) {
+              const p = rot(cx + F.v[k][0], cy0 + F.v[k][1], cz + F.v[k][2]);
+              zSum += p[2];
+              // Subtle perspective foreshortening for crisp 3D depth
+              const persp = 1 / (1 - p[2] * 0.045);
+              pts.push([rw / 2 + p[0] * scale * persp, rh / 2 + p[1] * scale * persp]);
+            }
+            const ndl = Math.max(0, rn[0] * light[0] + rn[1] * light[1] + rn[2] * light[2]);
+            const shade = 0.68 + ndl * 0.34;
+            quads.push({ z: zSum * 0.25, pts, outer, shade });
+          }
+        }
+      }
+    }
+
+    quads.sort((a, b) => a.z - b.z);
+    for (let i = 0; i < quads.length; i++) {
+      const q = quads[i], s = q.shade;
+      let fill, stroke;
+      if (q.outer) {
+        // Rose-pink agar cube exterior
+        fill = `rgb(${Math.round(244 * s)},${Math.round(143 * s)},${Math.round(177 * s)})`;
+        stroke = '#880e4f';
+      } else {
+        // Newly exposed inner cut face: glowing vivid coral-red!
+        fill = `rgb(${Math.round(255 * s)},${Math.round(112 * s)},${Math.round(67 * s)})`;
+        stroke = '#b71c1c';
+      }
+      ctx.beginPath();
+      ctx.moveTo(q.pts[0][0], q.pts[0][1]);
+      ctx.lineTo(q.pts[1][0], q.pts[1][1]);
+      ctx.lineTo(q.pts[2][0], q.pts[2][1]);
+      ctx.lineTo(q.pts[3][0], q.pts[3][1]);
+      ctx.closePath();
+      ctx.fillStyle = fill; ctx.fill();
+      ctx.strokeStyle = stroke; ctx.lineWidth = Math.max(1.2, scale * 0.032); ctx.lineJoin = 'round'; ctx.stroke();
+    }
+
+    // Legend pill when cut so outer vs newly exposed inner faces are crystal clear
+    if (cutT > 0.15) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, cutT * 1.4);
+      const fs = deck ? 26 : Math.max(12, Math.round(minSide * 0.036));
+      ctx.font = `800 ${fs}px Barlow,Arial,sans-serif`; ctx.textAlign = 'right';
+      ctx.fillStyle = '#c62828';
+      ctx.fillText('■ Exposed inner faces', rw - 14, rh - 12);
+      ctx.restore();
+    }
+  }
+
+  function draw() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rw = cv.clientWidth > 20 ? cv.clientWidth : 560;
+    const rh = cv.clientHeight > 20 ? cv.clientHeight : 400;
+    const tw = Math.round(rw * dpr), th = Math.round(rh * dpr);
+    if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+    ctx.save(); ctx.scale(dpr, dpr);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, rw, rh);
+    if (mode === '2d') draw2D(rw, rh); else draw3D(rw, rh);
+    ctx.restore();
+  }
+
+  // Smooth 3D pointer-drag orbit
+  let dragging = false, lx = 0, ly = 0;
+  cv.addEventListener('pointerdown', e => {
+    if (mode !== '3d') return;
+    dragging = true; lx = e.clientX; ly = e.clientY;
+    cv.setPointerCapture(e.pointerId);
+    cv.style.cursor = 'grabbing';
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!dragging || mode !== '3d') return;
+    yaw -= (e.clientX - lx) * 0.011;
+    pitch = Math.max(-1.15, Math.min(1.15, pitch - (e.clientY - ly) * 0.011));
+    lx = e.clientX; ly = e.clientY;
+    draw();
+  });
+  const endDrag = () => { dragging = false; if (mode === '3d') cv.style.cursor = 'grab'; };
+  cv.addEventListener('pointerup', endDrag);
+  cv.addEventListener('pointercancel', endDrag);
+
+  $$('.sv-m', el).forEach(b => b.onclick = () => { mode = b.dataset.m; syncUI(); draw(); });
+  $$('.sv-n', el).forEach(b => b.onclick = () => { N = +b.dataset.n; cut = false; cutT = 0; syncUI(); draw(); });
+  cutBtn.onclick = () => { if (N <= 1) return; cut = !cut; syncUI(); };
+
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) draw(); }, { threshold: 0.05 }).observe(el);
+  }
+
+  syncUI();
+  draw();
+
+  let lastT = performance.now(), lastW = 0, lastH = 0;
+  (function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
+    if (!el.isConnected || document.hidden) return;
+    const cw = cv.clientWidth, ch = cv.clientHeight;
+    if (cw < 20 || ch < 20) return;
+    let dirty = false;
+    if (cw !== lastW || ch !== lastH) { lastW = cw; lastH = ch; dirty = true; }
+    const target = cut ? 1 : 0;
+    if (Math.abs(cutT - target) > 0.002) {
+      cutT += (target - cutT) * Math.min(1, dt * 8.5);
+      if (Math.abs(cutT - target) <= 0.004) cutT = target;
+      dirty = true;
+    }
+    if (dirty && active) draw();
   })(performance.now());
 };
 })();
