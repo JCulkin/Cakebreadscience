@@ -659,7 +659,7 @@ C['membrane-lab'] = el => {
   const barL = $('.ml-bar-l', el), barR = $('.ml-bar-r', el);
   const atpBtn = $('.ml-atp', el), pauseBtn = $('.ml-pause', el), rstBtn = $('.ml-rst', el);
 
-  const CH = 340, PORES = [64, 122, 180, 238, 296];
+  const CH = 340;
   let CW = 720, MX = 360;
   let proc = 'osmosis', grad = 8, temp = 25, atpOn = true, paused = false, pts = [], flash = 0;
 
@@ -702,7 +702,7 @@ C['membrane-lab'] = el => {
       gl.textContent = 'Right sugar'; ll.textContent = 'H₂O L'; rl.textContent = 'R';
       const h2oSw = `<svg viewBox="0 0 24 22" style="width:${deck?28:18}px;height:${deck?26:16}px;vertical-align:middle;flex:none"><circle cx="12" cy="13" r="6.5" fill="#2196f3" stroke="#111" stroke-width="1.8"/><circle cx="6.2" cy="6.2" r="3.8" fill="#fff" stroke="#111" stroke-width="1.6"/><circle cx="17.8" cy="6.2" r="3.8" fill="#fff" stroke="#111" stroke-width="1.6"/></svg>`;
       const sugSw = `<svg viewBox="0 0 24 24" style="width:${deck?28:18}px;height:${deck?28:18}px;vertical-align:middle;flex:none"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#ffb74d" stroke="#111" stroke-width="2"/></svg>`;
-      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px">${h2oSw}H₂O water (passes pores)</span><span style="display:inline-flex;align-items:center;gap:6px">${sugSw}Sugar hexagon (too big)</span>`;
+      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px">${h2oSw}H₂O water (passes membrane)</span><span style="display:inline-flex;align-items:center;gap:6px">${sugSw}Sugar hexagon (too big)</span>`;
       const rSug = Math.round(grad*1.2), rWat = Math.max(8, 28 - Math.round((rSug-2)*1.5));
       for (let i=0;i<2;i++) pts.push(mkP('sugar','L')); for (let i=0;i<rSug;i++) pts.push(mkP('sugar','R'));
       for (let i=0;i<28;i++) pts.push(mkP('water','L')); for (let i=0;i<rWat;i++) pts.push(mkP('water','R'));
@@ -757,19 +757,22 @@ C['membrane-lab'] = el => {
     if (flash > 0) flash = Math.max(0, flash - dt*2.5);
     pts.forEach(p => {
       if (p.cd > 0) p.cd -= dt;
-      const ox = p.x, s = p.kind==='sugar' ? spd*0.42 : spd;
+      const ox = p.x;
+      const inMem = proc === 'osmosis' && p.kind === 'water' && Math.abs(p.x - MX) < 13;
+      const s = p.kind==='sugar' ? spd*0.42 : inMem ? spd*0.52 : spd;
       p.x += p.vx*s*dt; p.y += p.vy*s*dt;
       p.ang += p.spin*dt;
       if (Math.random() < 0.04) { const a = Math.atan2(p.vy,p.vx)+(Math.random()-.5)*0.9; p.vx=Math.cos(a); p.vy=Math.sin(a); }
       if (p.x<12+p.r){p.x=12+p.r;p.vx=Math.abs(p.vx);} if (p.x>CW-12-p.r){p.x=CW-12-p.r;p.vx=-Math.abs(p.vx);}
       if (p.y<28+p.r){p.y=28+p.r;p.vy=Math.abs(p.vy);} if (p.y>CH-12-p.r){p.y=CH-12-p.r;p.vy=-Math.abs(p.vy);}
-      const cross = (ox<MX && p.x>=MX-p.r-6) || (ox>MX && p.x<=MX+p.r+6);
-      if (cross) {
-        if (proc === 'osmosis') {
-          if (p.kind==='sugar' || !PORES.some(py => Math.abs(p.y-py)<12)) {
-            if (ox<MX){p.x=MX-p.r-7;p.vx=-Math.abs(p.vx);} else {p.x=MX+p.r+7;p.vx=Math.abs(p.vx);}
-          }
-        } else if (proc === 'active') {
+      if (proc === 'osmosis') {
+        if (p.kind === 'sugar') {
+          if (ox < MX && p.x >= MX - p.r - 12) { p.x = MX - p.r - 12; p.vx = -Math.abs(p.vx); }
+          else if (ox > MX && p.x <= MX + p.r + 12) { p.x = MX + p.r + 12; p.vx = Math.abs(p.vx); }
+        }
+      } else if (proc === 'active') {
+        const cross = (ox<MX && p.x>=MX-p.r-6) || (ox>MX && p.x<=MX+p.r+6);
+        if (cross) {
           if (atpOn && ox<MX && Math.abs(p.y-170)<34 && p.cd<=0) { p.x=MX+p.r+18; p.vx=Math.abs(p.vx)+0.3; p.cd=1.4; flash=1; }
           else if (ox<MX){p.x=MX-p.r-7;p.vx=-Math.abs(p.vx);} else {p.x=MX+p.r+7;p.vx=Math.abs(p.vx);}
         }
@@ -789,27 +792,43 @@ C['membrane-lab'] = el => {
     ctx.fillStyle=proc==='osmosis'?'#c0611b':'#555'; ctx.textAlign='right';
     ctx.fillText(proc==='osmosis'?'CONCENTRATED · LOW WATER CONC. · LOW Ψ':proc==='active'?'ROOT CELL (HIGH CONC.)':'SIDE B', CW-14, 18);
     if (proc === 'osmosis') {
-      // Unmistakable living cell boundary (phospholipid bilayer segments with clear water pores)
-      const segs = [[28,50],[78,108],[136,166],[194,224],[252,282],[310,332]];
-      ctx.fillStyle = '#ede7f6';
-      segs.forEach(([a,b]) => ctx.fillRect(MX-10, a, 20, b-a));
-      // Hydrophobic tail lines inside bilayer
-      ctx.strokeStyle = '#b39ddb'; ctx.lineWidth = 1.4;
-      segs.forEach(([a,b]) => {
-        for (let y = a + 5; y <= b - 4; y += 7) {
-          ctx.beginPath(); ctx.moveTo(MX-5, y); ctx.lineTo(MX+5, y); ctx.stroke();
+      // Continuous, gap-free phospholipid bilayer (partially permeable living cell membrane)
+      const my0 = 26, my1 = CH - 8;
+      ctx.fillStyle = 'rgba(237,231,246,0.82)';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(MX - 11, my0, 22, my1 - my0, 6);
+      else ctx.rect(MX - 11, my0, 22, my1 - my0);
+      ctx.fill();
+      // Paired wavy hydrophobic tails facing inward inside the continuous bilayer
+      ctx.strokeStyle = 'rgba(149,117,205,0.75)'; ctx.lineWidth = 1.25; ctx.lineCap = 'round';
+      for (let y = my0 + 5, row = 0; y <= my1 - 5; y += 7.5, row++) {
+        const w = (row % 2 === 0 ? 1.4 : -1.4);
+        ctx.beginPath();
+        ctx.moveTo(MX - 7.5, y - 1.3); ctx.quadraticCurveTo(MX - 4, y - 1.3 + w, MX - 1.2, y - 1.0);
+        ctx.moveTo(MX - 7.5, y + 1.3); ctx.quadraticCurveTo(MX - 4, y + 1.3 - w, MX - 1.2, y + 1.0);
+        ctx.moveTo(MX + 7.5, y - 1.3); ctx.quadraticCurveTo(MX + 4, y - 1.3 - w, MX + 1.2, y - 1.0);
+        ctx.moveTo(MX + 7.5, y + 1.3); ctx.quadraticCurveTo(MX + 4, y + 1.3 + w, MX + 1.2, y + 1.0);
+        ctx.stroke();
+      }
+      // Two continuous rows of purple phospholipid heads along both outer surfaces
+      for (let y = my0 + 5; y <= my1 - 5; y += 7.5) {
+        [-10, 10].forEach(dx => {
+          ctx.beginPath(); ctx.arc(MX + dx, y, 3.4, 0, 6.28);
+          ctx.fillStyle = '#7b1fa2'; ctx.fill();
+          ctx.lineWidth = 1.1; ctx.strokeStyle = '#38006b'; ctx.stroke();
+          ctx.beginPath(); ctx.arc(MX + dx - 1, y - 1, 1.0, 0, 6.28);
+          ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fill();
+        });
+      }
+      // Subtle aqua shimmer when a tiny H2O molecule slips through the continuous membrane
+      pts.forEach(p => {
+        if (p.kind === 'water' && Math.abs(p.x - MX) < 16) {
+          const alpha = (1 - Math.abs(p.x - MX) / 16) * 0.35;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 14, 0, 6.28);
+          ctx.fillStyle = `rgba(33,150,243,${alpha.toFixed(2)})`; ctx.fill();
         }
       });
-      // Outer dark purple membrane borders + phospholipid head beads on both sides
-      ctx.fillStyle = '#6a1b9a'; ctx.strokeStyle = '#38006b'; ctx.lineWidth = 1.2;
-      segs.forEach(([a,b]) => {
-        for (let y = a + 4; y <= b - 3; y += 7) {
-          [-9.5, 9.5].forEach(dx => {
-            ctx.beginPath(); ctx.arc(MX + dx, y, 3.2, 0, 6.28); ctx.fill(); ctx.stroke();
-          });
-        }
-      });
-      // Subtle top badge identifying the cell membrane boundary
+      // Top badge identifying the living cell membrane boundary
       ctx.fillStyle = 'rgba(106,27,154,0.92)';
       const bw = 136, bh = 18, bx = MX - bw/2, by = 3;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 5) : ctx.rect(bx, by, bw, bh); ctx.fill();
