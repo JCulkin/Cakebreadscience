@@ -789,10 +789,37 @@ C['membrane-lab'] = el => {
     ctx.fillStyle=proc==='osmosis'?'#c0611b':'#555'; ctx.textAlign='right';
     ctx.fillText(proc==='osmosis'?'CONCENTRATED · LOW WATER CONC. · LOW Ψ':proc==='active'?'ROOT CELL (HIGH CONC.)':'SIDE B', CW-14, 18);
     if (proc === 'osmosis') {
-      ctx.fillStyle='#7b4fa0';
-      [[28,50],[78,108],[136,166],[194,224],[252,282],[310,330]].forEach(([a,b])=>ctx.fillRect(MX-6,a,12,b-a));
+      // Unmistakable living cell boundary (phospholipid bilayer segments with clear water pores)
+      const segs = [[28,50],[78,108],[136,166],[194,224],[252,282],[310,332]];
+      ctx.fillStyle = '#ede7f6';
+      segs.forEach(([a,b]) => ctx.fillRect(MX-10, a, 20, b-a));
+      // Hydrophobic tail lines inside bilayer
+      ctx.strokeStyle = '#b39ddb'; ctx.lineWidth = 1.4;
+      segs.forEach(([a,b]) => {
+        for (let y = a + 5; y <= b - 4; y += 7) {
+          ctx.beginPath(); ctx.moveTo(MX-5, y); ctx.lineTo(MX+5, y); ctx.stroke();
+        }
+      });
+      // Outer dark purple membrane borders + phospholipid head beads on both sides
+      ctx.fillStyle = '#6a1b9a'; ctx.strokeStyle = '#38006b'; ctx.lineWidth = 1.2;
+      segs.forEach(([a,b]) => {
+        for (let y = a + 4; y <= b - 3; y += 7) {
+          [-9.5, 9.5].forEach(dx => {
+            ctx.beginPath(); ctx.arc(MX + dx, y, 3.2, 0, 6.28); ctx.fill(); ctx.stroke();
+          });
+        }
+      });
+      // Subtle top badge identifying the cell membrane boundary
+      ctx.fillStyle = 'rgba(106,27,154,0.92)';
+      const bw = 136, bh = 18, bx = MX - bw/2, by = 3;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 5) : ctx.rect(bx, by, bw, bh); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 10.5px Barlow,Arial'; ctx.textAlign = 'center';
+      ctx.fillText('CELL MEMBRANE', MX, 15.5);
     } else if (proc === 'active') {
-      ctx.fillStyle='#7b4fa0'; ctx.fillRect(MX-6,28,12,106); ctx.fillRect(MX-6,206,12,124);
+      // Muted grey divider so the focus stays on the ATP pump rather than a solid barrier
+      ctx.strokeStyle = 'rgba(148,163,184,0.55)'; ctx.lineWidth = 4; ctx.setLineDash([10, 8]);
+      ctx.beginPath(); ctx.moveTo(MX, 28); ctx.lineTo(MX, 134); ctx.moveTo(MX, 206); ctx.lineTo(MX, CH-10); ctx.stroke();
+      ctx.setLineDash([]);
       ctx.fillStyle = atpOn ? (flash>0?'#ff9800':'#c0611b') : '#9e9e9e'; ctx.strokeStyle='#111'; ctx.lineWidth=2.4;
       ctx.fillRect(MX-18,134,36,72); ctx.strokeRect(MX-18,134,36,72);
       if (atpOn) {
@@ -801,7 +828,12 @@ C['membrane-lab'] = el => {
         ctx.fill(); ctx.stroke();
       } else { ctx.fillStyle='#fff'; ctx.font='800 12px Barlow,Arial'; ctx.textAlign='center'; ctx.fillText('NO',MX,166); ctx.fillText('ATP',MX,182); }
     } else {
-      ctx.strokeStyle='#7b4fa0'; ctx.lineWidth=7; ctx.setLineDash([16,11]); ctx.beginPath(); ctx.moveTo(MX,28); ctx.lineTo(MX,CH-10); ctx.stroke(); ctx.setLineDash([]);
+      // Faint light-grey dashed line — clearly NOT a real physical boundary
+      ctx.strokeStyle = 'rgba(148,163,184,0.42)'; ctx.lineWidth = 3; ctx.setLineDash([8, 9]);
+      ctx.beginPath(); ctx.moveTo(MX, 28); ctx.lineTo(MX, CH-10); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '700 10.5px Barlow,Arial'; ctx.textAlign = 'center';
+      ctx.fillText('no barrier', MX, 16);
     }
     pts.forEach(p => {
       if (p.kind === 'sugar') {
