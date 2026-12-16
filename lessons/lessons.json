@@ -80,14 +80,13 @@
               "code": "2d",
               "title": "Movement of substances into and out of cells",
               "spec": "2.15–2.17",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-12-16",
               "versions": [
-                "2026-12-03"
+                "2026-12-16"
               ],
               "split": true,
-              "studentStatus": "draft",
-              "reviewRound": 2
+              "studentStatus": "draft"
             },
             {
               "code": "2e1",
@@ -225,11 +224,11 @@
               "code": "1a",
               "title": "States of matter",
               "spec": "1.1–1.4",
-              "status": "draft",
+              "status": "checked",
               "split": true,
               "draftUpdated": "2026-12-16",
               "versions": [
-                "2026-12-03"
+                "2026-12-16"
               ],
               "studentStatus": "draft"
             },

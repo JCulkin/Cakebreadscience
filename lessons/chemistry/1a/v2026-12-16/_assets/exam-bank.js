@@ -32,13 +32,13 @@
   }
 
   function partCourse(p) {
-    if (p.course === 'DA' || p.sa === false) return 'DA';
+    if (p.course === 'DA' || p.sa === false || p.da === true) return 'DA';
     return 'SA+DA';
   }
 
   function questionCourse(q, parts) {
     const ps = parts || q.parts || [];
-    if (!ps.length) return q.course || (q.sa === false ? 'DA' : 'SA+DA');
+    if (!ps.length) return q.course || ((q.sa === false || q.da === true) ? 'DA' : 'SA+DA');
     const hasSA = ps.some(p => partCourse(p) === 'SA+DA');
     const hasDA = ps.some(p => partCourse(p) === 'DA');
     if (hasSA && hasDA) return 'MIXED';
