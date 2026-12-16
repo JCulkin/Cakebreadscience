@@ -1147,81 +1147,72 @@ C['diff-temp'] = el => {
   })(performance.now());
 };
 
-/* ---------- 2d widget: interactive 2D & 3D Surface Area : Volume Explorer (B2.16-2.17) ---------- */
+/* ---------- 2d widget: interactive 3D Surface Area : Volume Explorer (B2.16-2.17) ---------- */
 C['sav-lab'] = el => {
   const deck = isDeck(el);
   el.classList.add('nonav');
   el.addEventListener('click', e => e.stopPropagation());
   el.style.cssText += `;display:flex;flex-direction:column;gap:${deck?12:10}px;width:100%;${deck?'height:100%;flex:1;':''}min-height:0;font-family:Barlow,Arial,sans-serif`;
 
+  const SIZES = [1, 2, 3, 4, 5, 6, 8];
   const bSt = deck
-    ? 'font:800 28px/1.05 Barlow,Arial,sans-serif;padding:8px 16px;border:3px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
-    : 'font:800 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 11px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
-  const gridCols = deck ? '1.22fr 0.78fr' : 'repeat(auto-fit,minmax(260px,1fr))';
+    ? 'font:800 28px/1.05 Barlow,Arial,sans-serif;padding:8px 15px;border:3px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    : 'font:800 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 10px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+  const gridCols = deck ? '1.14fr 0.86fr' : 'repeat(auto-fit,minmax(270px,1fr))';
 
   el.innerHTML = `
-    <div style="display:flex;flex-wrap:wrap;gap:${deck?10:6}px;align-items:center;flex:none">
-      <button type="button" class="sv-m" data-m="2d" style="${bSt}">2D Squares</button>
-      <button type="button" class="sv-m" data-m="3d" style="${bSt}">3D Cubes</button>
-      <span style="width:2px;height:${deck?32:20}px;background:#cbd5e1;margin:0 ${deck?4:2}px"></span>
-      ${[1,2,3,4].map(n => `<button type="button" class="sv-n" data-n="${n}" style="${bSt}">${n} cm</button>`).join('')}
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?9:6}px;align-items:center;flex:none">
+      ${SIZES.map(n => `<button type="button" class="sv-n" data-n="${n}" style="${bSt}">${n} cm</button>`).join('')}
       <button type="button" class="sv-cut" style="${bSt};margin-left:auto">✂ Cut into 1 cm</button>
     </div>
-    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?22:14}px;flex:1;min-height:0;align-items:stretch">
+    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?24:14}px;flex:1;min-height:0;align-items:stretch">
       <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:12px;overflow:hidden;background:#fff;min-height:${deck?0:280}px;display:flex">
         <canvas class="sv-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:560/400'};touch-action:none;cursor:grab"></canvas>
+        <div class="sv-pieces" style="position:absolute;left:14px;top:12px;font:900 ${deck?28:15}px/1.1 Barlow,Arial,sans-serif;color:#111;background:rgba(255,255,255,0.92);padding:${deck?'4px 12px':'3px 8px'};border-radius:8px;border:${deck?2:1.5}px solid #cbd5e1;pointer-events:none"></div>
         <div class="sv-hint" style="position:absolute;left:14px;bottom:10px;font:700 ${deck?28:12}px/1 Barlow,Arial,sans-serif;color:#64748b;pointer-events:none">↻ Drag to rotate</div>
       </div>
-      <div style="display:flex;flex-direction:column;gap:${deck?11:9}px;justify-content:center;min-width:0">
-        <div class="sv-pieces" style="font:900 ${deck?30:17}px/1.12 Barlow,Arial,sans-serif;color:#111"></div>
-        <div style="padding:${deck?'10px 14px':'9px 12px'};border-radius:10px;border:${deck?3:2}px solid #ad1457;background:#fce4ec">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-            <span class="sv-salbl" style="font:800 ${deck?28:14}px/1.08 Barlow,Arial,sans-serif;color:#880e4f">Surface area</span>
-            <span class="sv-samult" style="font:900 ${deck?28:13}px/1 Barlow,Arial,sans-serif;padding:3px 10px;border-radius:99px;background:#c62828;color:#fff;display:none"></span>
+      <div style="display:flex;flex-direction:column;gap:${deck?16:10}px;justify-content:center;min-width:0;padding-right:${deck?8:5}px;padding-bottom:${deck?8:5}px">
+        <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;padding:${deck?'12px 16px':'9px 12px'};border-radius:12px;border:${deck?2:1.5}px solid #cbd5e1;background:#f8fafc">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="sv-salbl" style="font:700 ${deck?28:13.5}px/1.1 Barlow,Arial,sans-serif;color:#64748b">Surface area</span>
+            <span class="sv-samult" style="font:900 ${deck?28:12.5}px/1 Barlow,Arial,sans-serif;padding:3px 10px;border-radius:99px;background:#c62828;color:#fff;display:none"></span>
           </div>
-          <div class="sv-saval" style="font:900 ${deck?35:21}px/1.12 Barlow,Arial,sans-serif;color:#880e4f;margin-top:4px"></div>
-        </div>
-        <div style="padding:${deck?'10px 14px':'9px 12px'};border-radius:10px;border:${deck?3:2}px solid #1f6e8c;background:#e0f2fe">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-            <span class="sv-vlbl" style="font:800 ${deck?28:14}px/1.08 Barlow,Arial,sans-serif;color:#0c4a6e">Volume</span>
-            <span class="sv-vsame" style="font:900 ${deck?28:13}px/1 Barlow,Arial,sans-serif;padding:3px 10px;border-radius:99px;background:#0369a1;color:#fff;display:none">same</span>
+          <div class="sv-saval" style="font:800 ${deck?32:18}px/1.15 Barlow,Arial,sans-serif;color:#880e4f"></div>
+          <div style="height:1.5px;background:#e2e8f0;margin:${deck?'2px 0':'1px 0'}"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="sv-vlbl" style="font:700 ${deck?28:13.5}px/1.1 Barlow,Arial,sans-serif;color:#64748b">Volume</span>
+            <span class="sv-vsame" style="font:900 ${deck?28:12.5}px/1 Barlow,Arial,sans-serif;padding:3px 10px;border-radius:99px;background:#0369a1;color:#fff;display:none">same</span>
           </div>
-          <div class="sv-vval" style="font:900 ${deck?35:21}px/1.12 Barlow,Arial,sans-serif;color:#0c4a6e;margin-top:4px"></div>
+          <div class="sv-vval" style="font:800 ${deck?32:18}px/1.15 Barlow,Arial,sans-serif;color:#0c4a6e"></div>
         </div>
-        <div style="padding:${deck?'12px 14px':'10px 12px'};border-radius:10px;border:${deck?3.5:2.5}px solid #15803d;background:#f0fdf4">
-          <div class="sv-rlbl" style="font:800 ${deck?28:14}px/1.08 Barlow,Arial,sans-serif;color:#14532d">SA : Volume ratio</div>
-          <div class="sv-rval" style="font:900 ${deck?39:23}px/1.12 Barlow,Arial,sans-serif;color:#15803d;margin-top:4px"></div>
-          <div style="height:${deck?14:9}px;background:#dcfce7;border:1.5px solid #15803d;border-radius:99px;overflow:hidden;margin-top:${deck?9:6}px">
-            <div class="sv-rbar" style="height:100%;width:100%;background:#16a34a;border-radius:99px;transition:width .25s ease"></div>
+        <div class="sv-hero" style="padding:${deck?'22px 24px 20px':'14px 16px'};border-radius:16px;border:${deck?4:3}px solid #111;background:linear-gradient(145deg,#0f5132 0%,#14532d 100%);color:#fff;box-shadow:${deck?'8px 8px 0 #111':'5px 5px 0 #111'}">
+          <div class="sv-rlbl" style="font:900 ${deck?28:13.5}px/1.05 'Barlow Condensed',Barlow,Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#86efac">Surface area : volume ratio</div>
+          <div class="sv-rval" style="display:flex;align-items:center;flex-wrap:wrap;gap:${deck?'14px':'9px'};margin-top:${deck?10:6}px"></div>
+          <div style="height:${deck?18:11}px;background:#052e16;border:${deck?2.5:1.5}px solid #4ade80;border-radius:99px;overflow:hidden;margin-top:${deck?16:10}px">
+            <div class="sv-rbar" style="height:100%;width:100%;background:linear-gradient(90deg,#4ade80,#facc15);border-radius:99px;transition:width .25s ease"></div>
           </div>
         </div>
       </div>
     </div>`;
 
   const cv = $('.sv-cv', el), ctx = cv.getContext('2d');
-  const hintEl = $('.sv-hint', el), cutBtn = $('.sv-cut', el);
-  const piecesEl = $('.sv-pieces', el), saLbl = $('.sv-salbl', el), saVal = $('.sv-saval', el), saMult = $('.sv-samult', el);
-  const vLbl = $('.sv-vlbl', el), vVal = $('.sv-vval', el), vSame = $('.sv-vsame', el);
-  const rLbl = $('.sv-rlbl', el), rVal = $('.sv-rval', el), rBar = $('.sv-rbar', el);
+  const cutBtn = $('.sv-cut', el);
+  const piecesEl = $('.sv-pieces', el), saVal = $('.sv-saval', el), saMult = $('.sv-samult', el);
+  const vVal = $('.sv-vval', el), vSame = $('.sv-vsame', el);
+  const rVal = $('.sv-rval', el), rBar = $('.sv-rbar', el);
 
-  let mode = el.dataset.mode === '2d' ? '2d' : '3d';
-  let N = Math.max(1, Math.min(4, +(el.dataset.size || 2)));
+  const initN = +(el.dataset.size || 2);
+  let N = SIZES.includes(initN) ? initN : 2;
   let cut = false, cutT = 0;
   let yaw = 0.58, pitch = -0.42, active = true;
 
   function fmtNum(v) {
     if (Math.abs(v - Math.round(v)) < 1e-6) return String(Math.round(v));
-    if (Math.abs(v * 2 - Math.round(v * 2)) < 1e-6) return v.toFixed(1);
+    if (Math.abs(v * 10 - Math.round(v * 10)) < 1e-6) return v.toFixed(1);
     return v.toFixed(2);
   }
 
   function syncUI() {
-    $$('.sv-m', el).forEach(b => {
-      const on = b.dataset.m === mode;
-      b.style.background = on ? '#111' : '#fff';
-      b.style.borderColor = '#111';
-      b.style.color = on ? '#fff' : '#111';
-    });
     $$('.sv-n', el).forEach(b => {
       const on = +b.dataset.n === N;
       b.style.background = on ? '#ad1457' : '#fff';
@@ -1236,93 +1227,23 @@ C['sav-lab'] = el => {
     cutBtn.style.background = cut ? '#c62828' : '#fff';
     cutBtn.style.borderColor = cut ? '#c62828' : '#111';
     cutBtn.style.color = cut ? '#fff' : '#111';
-    hintEl.style.display = mode === '3d' ? '' : 'none';
-    cv.style.cursor = mode === '3d' ? 'grab' : 'default';
 
-    if (mode === '3d') {
-      const vol = N * N * N;
-      const saWhole = 6 * N * N;
-      const sa = cut ? vol * 6 : saWhole;
-      const ratio = sa / vol;
-      piecesEl.textContent = cut ? `${vol} × 1 cm cubes` : `1 × ${N} cm cube`;
-      saLbl.textContent = 'Exposed surface area';
-      saVal.innerHTML = cut ? `${vol} × 6 = ${sa} cm²` : `6 × ${N}² = ${sa} cm²`;
-      saMult.style.display = cut ? '' : 'none';
-      saMult.textContent = `${N}× more!`;
-      vLbl.textContent = 'Volume';
-      vVal.innerHTML = `${N}³ = ${vol} cm³`;
-      vSame.style.display = cut ? '' : 'none';
-      vSame.textContent = 'same volume';
-      rLbl.textContent = 'SA : Volume';
-      rVal.innerHTML = `${fmtNum(ratio)} : 1 <span style="font-weight:700;color:#475569;font-size:${deck?28:15}px">(or ${fmtNum(ratio)})</span>`;
-      rBar.style.width = ((ratio / 6) * 100).toFixed(1) + '%';
-    } else {
-      const area = N * N;
-      const pWhole = 4 * N;
-      const perim = cut ? area * 4 : pWhole;
-      const ratio = perim / area;
-      piecesEl.textContent = cut ? `${area} × 1 cm squares` : `1 × ${N} cm square`;
-      saLbl.textContent = 'Exposed perimeter';
-      saVal.innerHTML = cut ? `${area} × 4 = ${perim} cm` : `4 × ${N} = ${perim} cm`;
-      saMult.style.display = cut ? '' : 'none';
-      saMult.textContent = `${N}× more!`;
-      vLbl.textContent = 'Area';
-      vVal.innerHTML = `${N}² = ${area} cm²`;
-      vSame.style.display = cut ? '' : 'none';
-      vSame.textContent = 'same area';
-      rLbl.textContent = 'Perimeter : Area';
-      rVal.innerHTML = `${fmtNum(ratio)} : 1 <span style="font-weight:700;color:#475569;font-size:${deck?28:15}px">(or ${fmtNum(ratio)})</span>`;
-      rBar.style.width = ((ratio / 4) * 100).toFixed(1) + '%';
-    }
-  }
-
-  function draw2D(rw, rh) {
-    // Fixed unit size so 1 cm, 2 cm, 3 cm, 4 cm stay at TRUE relative scale even when cut apart!
-    const minSide = Math.min(rw, rh);
-    const unit = minSide * 0.145;
-    const gap = cutT * unit * 0.42;
-    const span = N * unit + (N - 1) * gap;
-    const x0 = (rw - span) / 2, y0 = (rh - span) / 2 - 4;
-
-    for (let r = 0; r < N; r++) {
-      for (let c = 0; c < N; c++) {
-        const x = x0 + c * (unit + gap), y = y0 + r * (unit + gap);
-        ctx.fillStyle = '#f8bbd0';
-        ctx.fillRect(x, y, unit, unit);
-
-        // Draw each of the 4 edges individually: original outer = #ad1457, newly cut inner = bright glowing red!
-        const edges = [
-          { x1: x, y1: y, x2: x + unit, y2: y, outer: r === 0 },
-          { x1: x, y1: y + unit, x2: x + unit, y2: y + unit, outer: r === N - 1 },
-          { x1: x, y1: y, x2: x, y2: y + unit, outer: c === 0 },
-          { x1: x + unit, y1: y, x2: x + unit, y2: y + unit, outer: c === N - 1 }
-        ];
-        edges.forEach(e => {
-          if (e.outer) {
-            ctx.strokeStyle = '#ad1457'; ctx.lineWidth = Math.max(3, unit * 0.065);
-            ctx.beginPath(); ctx.moveTo(e.x1, e.y1); ctx.lineTo(e.x2, e.y2); ctx.stroke();
-          } else if (cutT > 0.02) {
-            ctx.save();
-            ctx.strokeStyle = `rgba(220,38,38,${(0.25 + 0.75 * cutT).toFixed(2)})`;
-            ctx.lineWidth = Math.max(3.2, unit * 0.075);
-            ctx.shadowColor = 'rgba(239,68,68,0.55)'; ctx.shadowBlur = 8 * cutT;
-            ctx.beginPath(); ctx.moveTo(e.x1, e.y1); ctx.lineTo(e.x2, e.y2); ctx.stroke();
-            ctx.restore();
-          } else {
-            ctx.strokeStyle = 'rgba(173,20,87,0.38)'; ctx.lineWidth = 1.6;
-            ctx.setLineDash([5, 4]);
-            ctx.beginPath(); ctx.moveTo(e.x1, e.y1); ctx.lineTo(e.x2, e.y2); ctx.stroke();
-            ctx.setLineDash([]);
-          }
-        });
-      }
-    }
-
-    // True-scale dimension callout underneath
-    const dimY = y0 + span + Math.max(28, unit * 0.36);
-    ctx.fillStyle = '#334155'; ctx.font = `800 ${deck ? 28 : Math.max(15, Math.round(minSide * 0.048))}px Barlow,Arial,sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.fillText(cut ? `${N * N} pieces · 1 cm each` : `${N} cm × ${N} cm`, rw / 2, Math.min(rh - 12, dimY));
+    const vol = N * N * N;
+    const saWhole = 6 * N * N;
+    const sa = cut ? vol * 6 : saWhole;
+    const ratio = sa / vol;
+    piecesEl.textContent = cut ? `${vol} × 1 cm cubes` : `1 × ${N} cm cube`;
+    saVal.innerHTML = cut ? `${vol} × 6 = <b>${sa} cm²</b>` : `6 × ${N}² = <b>${sa} cm²</b>`;
+    saMult.style.display = cut ? '' : 'none';
+    saMult.textContent = `${N}× more!`;
+    vVal.innerHTML = `${N}³ = <b>${vol} cm³</b>`;
+    vSame.style.display = cut ? '' : 'none';
+    vSame.textContent = 'same';
+    const rTxt = fmtNum(ratio);
+    rVal.innerHTML =
+      `<span style="font:900 ${deck?64:36}px/1 Barlow,Arial,sans-serif;color:#fff;letter-spacing:-0.5px">${rTxt} : 1</span>` +
+      `<span style="font:900 ${deck?32:17}px/1.1 Barlow,Arial,sans-serif;background:#facc15;color:#111;border:${deck?3:2}px solid #111;border-radius:999px;padding:${deck?'5px 16px':'3px 10px'}">or ${rTxt}</span>`;
+    rBar.style.width = ((ratio / 6) * 100).toFixed(1) + '%';
   }
 
   // 6 unit-cube faces: normal, 4 local corners around unit cube [-0.5..0.5], outer check
@@ -1336,10 +1257,11 @@ C['sav-lab'] = el => {
   ];
 
   function draw3D(rw, rh) {
-    // True relative scale across 1..4 cm cubes (unit size fixed so 1 cm is genuinely 1/4 of 4 cm!)
+    // True relative scale across 1..8 cm cubes (unit size fixed so 1 cm is genuinely 1/8 of 8 cm)
     const minSide = Math.min(rw, rh);
-    const scale = minSide * 0.112;
-    const gap = cutT * 0.52;
+    const scale = minSide * (deck ? 0.060 : 0.052);
+    const maxGap = Math.min(0.48, 1.85 / Math.max(1, N - 1));
+    const gap = cutT * maxGap;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
 
     const rot = (x, y, z) => {
@@ -1353,6 +1275,7 @@ C['sav-lab'] = el => {
     const light = [0.35, -0.78, 0.52];
     const half = (N - 1) / 2;
     const quads = [];
+    const midY = rh * 0.48;
 
     for (let ix = 0; ix < N; ix++) {
       for (let iy = 0; iy < N; iy++) {
@@ -1373,9 +1296,8 @@ C['sav-lab'] = el => {
             for (let k = 0; k < 4; k++) {
               const p = rot(cx + F.v[k][0], cy0 + F.v[k][1], cz + F.v[k][2]);
               zSum += p[2];
-              // Subtle perspective foreshortening for crisp 3D depth
-              const persp = 1 / (1 - p[2] * 0.045);
-              pts.push([rw / 2 + p[0] * scale * persp, rh / 2 + p[1] * scale * persp]);
+              const persp = 1 / (1 - p[2] * 0.024);
+              pts.push([rw / 2 + p[0] * scale * persp, midY + p[1] * scale * persp]);
             }
             const ndl = Math.max(0, rn[0] * light[0] + rn[1] * light[1] + rn[2] * light[2]);
             const shade = 0.68 + ndl * 0.34;
@@ -1386,15 +1308,14 @@ C['sav-lab'] = el => {
     }
 
     quads.sort((a, b) => a.z - b.z);
+    const lw = N >= 6 ? Math.max(0.85, scale * 0.024) : Math.max(1.2, scale * 0.032);
     for (let i = 0; i < quads.length; i++) {
       const q = quads[i], s = q.shade;
       let fill, stroke;
       if (q.outer) {
-        // Rose-pink agar cube exterior
         fill = `rgb(${Math.round(244 * s)},${Math.round(143 * s)},${Math.round(177 * s)})`;
         stroke = '#880e4f';
       } else {
-        // Newly exposed inner cut face: glowing vivid coral-red!
         fill = `rgb(${Math.round(255 * s)},${Math.round(112 * s)},${Math.round(67 * s)})`;
         stroke = '#b71c1c';
       }
@@ -1405,7 +1326,7 @@ C['sav-lab'] = el => {
       ctx.lineTo(q.pts[3][0], q.pts[3][1]);
       ctx.closePath();
       ctx.fillStyle = fill; ctx.fill();
-      ctx.strokeStyle = stroke; ctx.lineWidth = Math.max(1.2, scale * 0.032); ctx.lineJoin = 'round'; ctx.stroke();
+      ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke();
     }
 
     // Legend pill when cut so outer vs newly exposed inner faces are crystal clear
@@ -1428,30 +1349,28 @@ C['sav-lab'] = el => {
     if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
     ctx.save(); ctx.scale(dpr, dpr);
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, rw, rh);
-    if (mode === '2d') draw2D(rw, rh); else draw3D(rw, rh);
+    draw3D(rw, rh);
     ctx.restore();
   }
 
   // Smooth 3D pointer-drag orbit
   let dragging = false, lx = 0, ly = 0;
   cv.addEventListener('pointerdown', e => {
-    if (mode !== '3d') return;
     dragging = true; lx = e.clientX; ly = e.clientY;
     cv.setPointerCapture(e.pointerId);
     cv.style.cursor = 'grabbing';
   });
   cv.addEventListener('pointermove', e => {
-    if (!dragging || mode !== '3d') return;
+    if (!dragging) return;
     yaw -= (e.clientX - lx) * 0.011;
     pitch = Math.max(-1.15, Math.min(1.15, pitch - (e.clientY - ly) * 0.011));
     lx = e.clientX; ly = e.clientY;
     draw();
   });
-  const endDrag = () => { dragging = false; if (mode === '3d') cv.style.cursor = 'grab'; };
+  const endDrag = () => { dragging = false; cv.style.cursor = 'grab'; };
   cv.addEventListener('pointerup', endDrag);
   cv.addEventListener('pointercancel', endDrag);
 
-  $$('.sv-m', el).forEach(b => b.onclick = () => { mode = b.dataset.m; syncUI(); draw(); });
   $$('.sv-n', el).forEach(b => b.onclick = () => { N = +b.dataset.n; cut = false; cutT = 0; syncUI(); draw(); });
   cutBtn.onclick = () => { if (N <= 1) return; cut = !cut; syncUI(); };
 
