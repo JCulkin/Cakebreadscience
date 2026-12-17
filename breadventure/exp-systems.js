@@ -270,8 +270,14 @@ const BL_SYS = (() => {
         merged.firstLabStage = Math.max(local.firstLabStage || 0, remote.firstLabStage || 0);
         merged.claimedToday = Object.assign({}, local.claimedToday || {}, remote.claimedToday || {});
         merged.dilemmas = Object.assign({}, local.dilemmas || {}, remote.dilemmas || {});
-        merged.cityGates = Object.assign({}, local.cityGates || {}, remote.cityGates || {});
-        merged.shopBuffs = Object.assign({}, local.shopBuffs || {}, remote.shopBuffs || {});
+        merged.cityGates = {};
+        for (const gk of new Set(['west', 'east', 'south', 'north', ...Object.keys(local.cityGates || {}), ...Object.keys(remote.cityGates || {})])) {
+          merged.cityGates[gk] = !!((local.cityGates && local.cityGates[gk]) || (remote.cityGates && remote.cityGates[gk]));
+        }
+        merged.shopBuffs = Object.assign({}, remoteNewer ? (local.shopBuffs || {}) : (remote.shopBuffs || {}), remoteNewer ? (remote.shopBuffs || {}) : (local.shopBuffs || {}));
+        if ((local.shopBuffs && local.shopBuffs.bargeDiscount) || (remote.shopBuffs && remote.shopBuffs.bargeDiscount)) {
+          merged.shopBuffs.bargeDiscount = true;
+        }
         merged.lunchbox = { tested: Object.assign({}, (local.lunchbox && local.lunchbox.tested) || {}, (remote.lunchbox && remote.lunchbox.tested) || {}), day: (remote.lunchbox && remote.lunchbox.day) || local.lunchbox.day || '' };
         merged.moves = Math.max(0, Math.min(10, Math.round(merged.moves || 0)));
         if (typeof BL_EXP !== 'undefined' && BL_EXP.biomeAt && merged.at) {
@@ -305,7 +311,8 @@ const BL_SYS = (() => {
   }
   function spendCoins(cost) {
     if (!canActNow()) return false;
-    cost = Math.max(0, Math.round(cost || 0));
+    if (typeof cost !== 'number' || !isFinite(cost) || cost < 0) return false;
+    cost = Math.round(cost);
     if (getCoins() < cost) return false;
     if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number' && typeof QE !== 'undefined' && QE.user) {
       ADV.S.coins = Math.max(0, ADV.S.coins - cost);
@@ -421,10 +428,10 @@ const BL_SYS = (() => {
     if (gateId === 'G3') return (g.bio >= 2 || stArr.includes('mower'))
       ? { open: true, why: stArr.includes('mower') ? 'Cleared with Overclocked Lawnmower!' : 'Cleared with Compost Rank 2 Shears!' }
       : { open: false, why: 'Needs Compost Guild Rank 2 OR Overclocked Lawnmower steed.' };
-    if (gateId === 'G4') return (g.bio >= 2 || qDone.includes('mito') || bDef.includes('mito'))
+    if (gateId === 'G4') return (g.bio >= 2 || bDef.includes('mito'))
       ? { open: true, why: 'Tidal sluice opened!' }
       : { open: false, why: 'Needs Compost Rank 2 OR beating The Misplaced Mitochondrion.' };
-    if (gateId === 'G5') return (g.chem >= 2 || qDone.includes('neut') || (s.shopBuffs && s.shopBuffs.wax) || s.activeFamiliar === 'tardigrade')
+    if (gateId === 'G5') return (g.chem >= 2 || (s.shopBuffs && s.shopBuffs.wax) || s.activeFamiliar === 'tardigrade')
       ? { open: true, why: s.activeFamiliar === 'tardigrade' ? 'Protected by Moss Piglet (Tardigrade) hazard resistance!' : (s.shopBuffs && s.shopBuffs.wax) ? 'Protected by Salt-Spray Poncho Wax!' : 'Protected by Periodic League Rank 2 Gear!' }
       : { open: false, soft: true, why: 'Stinging Alkali Mist: Bring Periodic Rank 2 gear, Sal\'s Salt-Spray Poncho Wax, or your Tardigrade familiar (or brave the mist with healing brews!).' };
     if (gateId === 'G6') return (stArr.includes('pogo') || stArr.includes('maglev') || qDone.includes('faultline'))

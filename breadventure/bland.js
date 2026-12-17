@@ -479,7 +479,7 @@ function resolve(w0, pubs, st0, today) {
   const strOf = (u, sci) => {
     const p = P_(u), l = p.lvl || 1, str = p.str || 10;
     const eff = sci === 'b' ? Math.max(str, (p.hp || 15) - 7 - l) : sci === 'c' ? Math.max(str, 8 + l + (p.mag || 0)) : str;
-    return (eff + (S[u].aura ? 5 : 0)) * (S[u].fizz ? 1.5 : 1);
+    return (eff + (S[u].titan ? 10 : S[u].aura ? 5 : 0)) * (S[u].fizz ? 1.5 : 1);
   };
   const hurt = (u, h) => { S[u].health = Math.max(S[u].calm ? 1 : 0, S[u].health - h); };
   const give = (u, coins, item) => { const r = rewards[u] = rewards[u] || { coins: 0, items: [] }; r.coins += coins || 0; if (item) r.items.push(item); };
@@ -537,7 +537,10 @@ function resolve(w0, pubs, st0, today) {
     if (freed[u]) lines[u].unshift('<p class="lt">With all three key pieces, the cage opens. <b>The Professor is free!</b> Chapter 2 begins for you.</p>');
     if (ch3[u]) lines[u].unshift('<p class="lt">The Superbug, the Rust Wyrm and the Half-Life Horror have all fallen in your world. <b>Chapter 3 begins:</b> the Professor unrolls his ancestor\'s blueprints for the Broken Bridge and the Ancient Gate.</p>');
     if (st.shield) lines[u].push('<p class="lt">Your Jam Shield has worn off.</p>');
-    ['aura', 'fizz', 'calm'].forEach(b => { if (st[b]) lines[u].push(`<p class="lt">Your ${BREWS[b].name} has worn off.</p>`); st[b] = false; });
+    if (st.titan) { lines[u].push(`<p class="lt">Your ${BREWS.titan.name} has worn off.</p>`); st.titan = false; st.aura = false; st.fizz = false; }
+    else ['aura', 'fizz'].forEach(b => { if (st[b]) lines[u].push(`<p class="lt">Your ${BREWS[b].name} has worn off.</p>`); st[b] = false; });
+    if (st.calm) lines[u].push(`<p class="lt">Your ${BREWS.calm.name} has worn off.</p>`);
+    st.calm = false;
     st.shield = false; st.camp = null;
     Object.keys(st.brews).forEach(n => { if (BREW_OLD[n]) { st.brews[BREW_OLD[n]] = (st.brews[BREW_OLD[n]] || 0) + st.brews[n]; delete st.brews[n]; } });
     /* new moves & passive overnight mana regen (+1 + floor(mag/10) a night). Someone who joined today keeps their 6 first-day moves. */
@@ -813,7 +816,7 @@ async function runNightIfDue(force) {
   Object.keys(world).forEach(f => { if (!(f in res.world)) upd['world/' + f] = null; });   // e.g. the lock
   Object.keys(c0).forEach(k => { if (!c1[k]) upd['world/chests/' + k] = null; });
   Object.keys(c1).forEach(k => { if (!c0[k]) upd['world/chests/' + k] = c1[k]; });
-  const NIGHT_FIELDS = ['at', 'health', 'mana', 'moves', 'bonus', 'camp', 'report', 'reportDay', 'big', 'pending', 'shield', 'aura', 'fizz', 'calm', 'brews', 'bFought', 'bBeat', 'beat', 'chapter', 'rev'];
+  const NIGHT_FIELDS = ['at', 'health', 'mana', 'moves', 'bonus', 'camp', 'report', 'reportDay', 'big', 'pending', 'shield', 'aura', 'fizz', 'calm', 'titan', 'brews', 'bFought', 'bBeat', 'beat', 'chapter', 'rev'];
   Object.entries(res.states).forEach(([u, st]) => { if (!st || !st.at) return; NIGHT_FIELDS.forEach(f => { upd[`state/${u}/${f}`] = f === 'bonus' ? (st[f] || null) : (st[f] === undefined ? null : st[f]); }); });
   await rtUpdate('bland', upd, 15000).catch(e => { throw stepErr('Save overnight update (bland)', e); });
   world = res.world; states = res.states;

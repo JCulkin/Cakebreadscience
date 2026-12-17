@@ -813,15 +813,15 @@ const BL_DUN = (() => {
         const [dx, dy] = btn.dataset.dstep.split(',').map(Number);
         tryMove(room.px + dx, room.py + dy);
       });
-      if (phase === 'room') {
-        window._blMainDunKey = ev => {
-          const dm = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] }[ev.key];
-          if (!dm) return;
-          ev.preventDefault();
-          tryMove(room.px + dm[0], room.py + dm[1]);
-        };
-        document.addEventListener('keydown', window._blMainDunKey);
-      }
+      window._blMainDunKey = ev => {
+        if (ev.key === 'Escape') { ev.preventDefault(); closeDun(); return; }
+        if (phase !== 'room') return;
+        const dm = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] }[ev.key];
+        if (!dm) return;
+        ev.preventDefault();
+        tryMove(room.px + dm[0], room.py + dm[1]);
+      };
+      document.addEventListener('keydown', window._blMainDunKey);
 
       panelEl.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
         const q = activeQ, picked = q.opts[+b.dataset.ans];

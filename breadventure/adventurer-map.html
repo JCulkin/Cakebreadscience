@@ -236,14 +236,14 @@ table.st th{background:var(--soft)}
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="questing-engine.js?v=20261215"></script>
+<script src="questing-engine.js?v=20261217b"></script>
 <script src="adventurer-items.js?v=20261215r"></script>
 <script src="adventurer-pixel.js?v=20261215s"></script>
-<script src="bland.js?v=20261216i"></script>
+<script src="bland.js?v=20261217b"></script>
 <script src="exp-sprites.js?v=20261216i"></script>
 <script src="exp-world.js?v=20261216i"></script>
-<script src="exp-systems.js?v=20261216i"></script>
-<script src="exp-dungeons.js?v=20261217a"></script>
+<script src="exp-systems.js?v=20261217b"></script>
+<script src="exp-dungeons.js?v=20261217b"></script>
 <script src="exp-endgame.js?v=20261216i"></script>
 <script src="adventurer-shell.js?v=20261216g"></script>
 <script src="live-extras.js?v=20261217a"></script>
@@ -965,7 +965,7 @@ function showSpells() {
     if (!shared || !isActiveTab() || actionBusy) return;
     const id = b.dataset.brew, br = BL.BREWS[id]; if (!(S.brews[id] > 0) || (br.when === 'night' && S[id])) return;
     actionBusy = true; b.disabled = true;
-    const prevBrew = S.brews[id], prevHp = S.health, prevFlag = S.brews[id] ? S[id] : S[id];
+    const prevBrew = S.brews[id], prevHp = S.health, prevMana = S.mana, prevMoves = S.moves, prevAura = S.aura, prevFizz = S.fizz, prevTitan = S.titan, prevFlag = S[id];
     let ok = false, msg = '';
     try {
       S.brews[id]--; let extraOpts = {};
@@ -977,7 +977,9 @@ function showSpells() {
       ok = await persist(extraOpts);
     } finally { actionBusy = false; }
     if (!ok) {
-      S.brews[id] = prevBrew; S.health = prevHp; if (id !== 'slushie') S[id] = prevFlag;
+      S.brews[id] = prevBrew; S.health = prevHp; S.mana = prevMana; S.moves = prevMoves;
+      S.aura = prevAura; S.fizz = prevFizz; S.titan = prevTitan;
+      if (!['slushie', 'elixir', 'rocket', 'titan'].includes(id)) S[id] = prevFlag;
       ADV.save(); renderAll(); if (shared) showSpells(); return;
     }
     QE.tally('brews'); LOG('•', `Drank ${br.name}`); renderAll(); showSpells();
@@ -1836,7 +1838,7 @@ const hurtMe = h => { if (FX().armour) h = Math.max(1, Math.round(h * (1 - FX().
 const fightStr = sci => {
   const s = ADV.stats();
   const eff = sci === 'b' ? Math.max(s.str, s.hp - 7 - s.l) : sci === 'c' ? Math.max(s.str, ADV.BASE.str + s.l + s.mag) : s.str;
-  return (eff + (S.aura ? 5 : 0)) * (S.fizz ? 1.5 : 1);
+  return (eff + (S.titan ? 10 : S.aura ? 5 : 0)) * (S.fizz ? 1.5 : 1);
 };
 const pause = ms => new Promise(r => setTimeout(r, ms));
 async function walk(steps) {
@@ -2187,7 +2189,7 @@ function persist(extraOpts = {}) {
     if (!shared || !isActiveTab()) return false;
     if (BL.world && syncedWorldDay && BL.world.day !== syncedWorldDay) return false;   // world rolled over at midnight: don't clobber new day
     const sMax = ADV.stats();
-    const fields = { at: S.at, visited: S.visited.slice(), moves: Math.max(0, Math.min(10, S.moves - (S.bonus || 0))), bonus: S.bonus || null, camp: S.camp || null, dens: S.dens || {}, restDay: S.restDay || null, puddleDay: S.puddleDay || null, wrestleDay: S.wrestleDay || null, mana: S.mana || 0, shield: !!S.shield, lifted: S.lifted || [], delve: S.delve || {}, depth: S.depth || {}, under: !!S.under, aura: !!S.aura, fizz: !!S.fizz, calm: !!S.calm };
+    const fields = { at: S.at, visited: S.visited.slice(), moves: Math.max(0, Math.min(10, S.moves - (S.bonus || 0))), bonus: S.bonus || null, camp: S.camp || null, dens: S.dens || {}, restDay: S.restDay || null, puddleDay: S.puddleDay || null, wrestleDay: S.wrestleDay || null, mana: S.mana || 0, shield: !!S.shield, lifted: S.lifted || [], delve: S.delve || {}, depth: S.depth || {}, under: !!S.under, aura: !!S.aura, fizz: !!S.fizz, calm: !!S.calm, titan: !!S.titan };
     const opts = { bonusSpent: (savedBonus || 0) - (S.bonus || 0) };
     if (extraOpts.healthSet != null) {
       fields.health = extraOpts.healthSet;
@@ -2271,7 +2273,7 @@ function fromShared() {
   if (S.chapter < 3 && S.ch3Seen) S.ch3Seen = false;         // rolled back below Chapter 3: replay the Chapter 3 reveal when they earn it
   S.day = BL.dayNum(w.day); S.dayNo = S.day - BL.dayNum(w.started || w.day) + 1;
   Object.assign(S, { at: st.at || BL.HOME, health: st.health, mana: st.mana || 0, moves: BL.movesOf(st), bonus: st.bonus || 0, visited: st.visited || [BL.HOME], lifted: st.lifted || [],
-    shield: !!st.shield, aura: !!st.aura, fizz: !!st.fizz, calm: !!st.calm, dens: st.dens || {}, delve: st.delve || {}, depth: st.depth || {}, under: !!st.under, brews: st.brews || {}, report: st.report || null, reportDay: st.reportDay || null, big: !!st.big,
+    shield: !!st.shield, aura: !!st.aura, fizz: !!st.fizz, calm: !!st.calm, titan: !!st.titan, dens: st.dens || {}, delve: st.delve || {}, depth: st.depth || {}, under: !!st.under, brews: st.brews || {}, report: st.report || null, reportDay: st.reportDay || null, big: !!st.big,
     camp: st.camp && st.camp.day === w.day && st.at === st.camp.k ? st.camp : null, restDay: st.restDay || null, puddleDay: st.puddleDay || null, wrestleDay: st.wrestleDay || null });
   /* Auto-rescue if a corrupted/legacy saved coordinate ever lands in water or out of bounds */
   { const [ac, ar] = unkey(S.at || BL.HOME); if (isNaN(ac) || isNaN(ar) || !inMap(ac, ar) || isWater(ac, ar) || (LAND[T_AT(ac, ar)] || {}).sealed) { S.at = BL.HOME; if (!S.visited.includes(BL.HOME)) S.visited.push(BL.HOME); } }
