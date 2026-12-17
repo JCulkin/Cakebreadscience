@@ -3311,8 +3311,15 @@ function syncAllFilterControls() {
   if (sGal.value !== filters.search) sGal.value = filters.search;
   document.getElementById("status-filter").value = filters.status;
   document.getElementById("gal-status-filter").value = filters.status;
-  document.getElementById("sort-select").value = filters.sort;
-  document.getElementById("gal-sort-select").value = filters.sort;
+  const sSort = document.getElementById("sort-select");
+  const gSort = document.getElementById("gal-sort-select");
+  const isOwn = filters.sec === "own";
+  const firstOptLabel = isOwn ? "Album" : "Artist A\u2013Z";
+  if (sSort.options[0]) sSort.options[0].textContent = firstOptLabel;
+  if (gSort.options[0]) gSort.options[0].textContent = firstOptLabel;
+  sGal.placeholder = isOwn ? "Search songs, albums, lyrics... (/)" : "Search songs, artists, lyrics... (/)";
+  sSort.value = filters.sort;
+  gSort.value = filters.sort;
   document.querySelectorAll("[data-sec]").forEach(b => {
     const on = b.dataset.sec === filters.sec;
     b.classList.toggle("active", on);
