@@ -196,7 +196,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
 <header class="rev-head">
   <div class="rev-head-in">
     <div>
-      <a class="rev-back" href="/staging-review/#showcases">← Staging Review Hub</a>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px">
+        <a class="rev-back" href="/staging-review/#showcases" style="margin-bottom:0">← Staging Review Hub</a>
+        <a class="rev-back" href="/interactive/" target="_blank" style="margin-bottom:0;color:#8be0a8">Student Interactives Hub ↗</a>
+      </div>
       <div class="rev-kick">Cakebread Science · Permanent Visual Showcase</div>
       <h1>Interactives &amp; Live Widgets Showcase</h1>
     </div>
@@ -218,6 +221,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
       <a href="#interactives">All Interactives</a>
       <a href="#widgets-bio">Bio Widgets</a>
       <a href="#widgets-chem">Chem Widgets</a>
+      <a href="#inline-decks">Inline Slides</a>
       <a href="#planned">Planned</a>
     </div>
   </div>
@@ -262,7 +266,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
   <!-- ══════════════════ PART 2: EVERYTHING AT A GLANCE — LIVE WIDGETS ══════════════════ -->
   <section id="widgets">
     <div class="sec-head">
-      <h2>Everything at a Glance · Live Interactive Widgets (16 active)</h2>
+      <h2>Everything at a Glance · Live Interactive Widgets (19 active)</h2>
       <span class="sec-sub">All remaining approved/live <code>data-comp</code> lesson widgets (static diagrams &amp; retired W-05/W-08/W-09/W-14/W-15 excluded) · signed-off widgets return here automatically</span>
     </div>
 
@@ -296,18 +300,78 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
             <div class="w-bar-l">
               <a class="rcode" href="#W-02">W-02</a>
               <span class="pill pill-bio">Biology 2d</span>
-              <h3>Membrane Transport Lab (Osmosis, Diffusion &amp; Active Transport)</h3>
+              <h3>Membrane Transport Lab (Continuous Bilayer · Osmosis, Diffusion &amp; Active Transport)</h3>
               <span class="code-tag">membrane-lab</span>
               <span class="pill st-live">Live</span>
             </div>
             <div class="w-bar-r">
               <span>B2.15–B2.16</span>
               <a href="/lessons/biology/2d/draft/index.html" target="_blank">Notes ↗</a>
-              <a href="/lessons/biology/2d/draft/deck.html" target="_blank">Slides ↗</a>
+              <a href="/lessons/biology/2d/draft/deck.html?slide=4#present" target="_blank">Slide 4 ↗</a>
             </div>
           </div>
           <div class="w-stage tall">
             <div class="w-mount" data-lazy-comp="membrane-lab"></div>
+          </div>
+        </article>
+
+        <article class="w-card span2" data-subj="biology" id="W-22">
+          <div class="w-bar">
+            <div class="w-bar-l">
+              <a class="rcode" href="#W-22">W-22</a>
+              <span class="pill pill-bio">Biology 2d</span>
+              <h3>Cold vs Hot Diffusion Particles (Varied Speeds &amp; Collisions)</h3>
+              <span class="code-tag">diff-temp</span>
+              <span class="pill st-staging">Staging</span>
+            </div>
+            <div class="w-bar-r">
+              <span>B2.16</span>
+              <a href="/lessons/biology/2d/draft/index.html" target="_blank">Notes ↗</a>
+              <a href="/lessons/biology/2d/draft/deck.html?slide=10#present" target="_blank">Slide 10 ↗</a>
+            </div>
+          </div>
+          <div class="w-stage">
+            <div class="w-mount" data-lazy-comp="diff-temp"></div>
+          </div>
+        </article>
+
+        <article class="w-card span2" data-subj="biology" id="W-24">
+          <div class="w-bar">
+            <div class="w-bar-l">
+              <a class="rcode" href="#W-24">W-24</a>
+              <span class="pill pill-bio">Biology 2d</span>
+              <h3>Short vs Long Diffusion Distance (1× vs 5× Barrier Race)</h3>
+              <span class="code-tag">diff-distance</span>
+              <span class="pill st-staging">Staging</span>
+            </div>
+            <div class="w-bar-r">
+              <span>B2.16</span>
+              <a href="/lessons/biology/2d/draft/index.html" target="_blank">Notes ↗</a>
+              <a href="/lessons/biology/2d/draft/deck.html?slide=11#present" target="_blank">Slide 11 ↗</a>
+            </div>
+          </div>
+          <div class="w-stage">
+            <div class="w-mount" data-lazy-comp="diff-distance"></div>
+          </div>
+        </article>
+
+        <article class="w-card span2" data-subj="biology" id="W-23">
+          <div class="w-bar">
+            <div class="w-bar-l">
+              <a class="rcode" href="#W-23">W-23</a>
+              <span class="pill pill-bio">Biology 2d</span>
+              <h3>Surface Area : Volume Explorer (Rotatable 3D Cubes · 1–8 cm + Cut)</h3>
+              <span class="code-tag">sav-lab</span>
+              <span class="pill st-staging">Staging</span>
+            </div>
+            <div class="w-bar-r">
+              <span>B2.16–B2.17</span>
+              <a href="/lessons/biology/2d/draft/index.html" target="_blank">Notes ↗</a>
+              <a href="/lessons/biology/2d/draft/deck.html?slide=18#present" target="_blank">Slide 18 ↗</a>
+            </div>
+          </div>
+          <div class="w-stage tall">
+            <div class="w-mount" data-lazy-comp="sav-lab"></div>
           </div>
         </article>
 
@@ -643,6 +707,17 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
     </p>
   </section>
 
+  <!-- ══════════════════ PART 2B: INLINE SLIDE INTERACTIVES ══════════════════ -->
+  <section id="inline-decks">
+    <div class="sec-head">
+      <h2>Inline Slide Interactives (Built Inside Lesson Decks)</h2>
+      <span class="sec-sub">Bespoke interactive slides authored directly in <code>draft/deck.html</code> outside <code>bio.js</code>/<code>chem.js</code></span>
+    </div>
+    <div class="int-list" id="inline-list">
+      <div class="w-loading">Loading inline slide interactives…</div>
+    </div>
+  </section>
+
   <!-- ══════════════════ PART 3: PLANNED BACKLOG ══════════════════ -->
   <details class="plan-wrap" id="planned">
     <summary>Planned Interactives &amp; Upgrades Backlog</summary>
@@ -905,9 +980,44 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
     return needsItems.length;
   }
 
+  function renderInlineDecks() {
+    var el = document.getElementById('inline-list');
+    if (!el || !catalogData) return;
+    var items = (catalogData.inlineDeckInteractives || []).filter(function (it) {
+      if (curFilter === 'all') return true;
+      var g = (subjMap[it.subject] || subjMap.science).group;
+      return g === curFilter;
+    });
+    if (!items.length) {
+      el.innerHTML = '<div class="empty-note" style="border:none">No inline slide interactives in this filter.</div>';
+      return;
+    }
+    var rows = [
+      '<div class="int-row int-hdr"><div>Code</div><div>Slide Interactive</div><div>Topic &amp; Spec</div><div>Status</div><div>Summary</div></div>'
+    ];
+    items.forEach(function (it, idx) {
+      var sm = subjMap[it.subject] || subjMap.science;
+      var dcode = 'D-' + pad2(idx + 1);
+      var specTxt = Array.isArray(it.spec) && it.spec.length ? it.spec.join(', ') : '';
+      rows.push(
+        '<div class="int-row" id="' + dcode + '">' +
+          '<div><span class="rcode">' + dcode + '</span></div>' +
+          '<div><a class="int-title" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + ' ↗</a>' +
+          '<span class="int-slug">' + esc(it.topic + ' · Slide ' + it.slide) + '</span></div>' +
+          '<div><span class="pill ' + sm.cls + '">' + sm.label + '</span>' +
+          (specTxt ? '<div class="int-spec">' + esc(specTxt) + '</div>' : '') + '</div>' +
+          '<div>' + statusPill(it.status) + '</div>' +
+          '<div class="int-desc">' + esc(it.summary || '') + '</div>' +
+        '</div>'
+      );
+    });
+    el.innerHTML = rows.join('');
+  }
+
   function refreshAll() {
     var ni = VIEW === 'widgets' ? 0 : renderInteractives();
     var nw = VIEW === 'interactives' ? 0 : layoutWidgets();
+    renderInlineDecks();
     if (VIEW === 'widgets') document.getElementById('needs-int-wrap').classList.add('hidden');
     if (VIEW === 'interactives') document.getElementById('needs-w-wrap').classList.add('hidden');
     var totalNeed = ni + nw;
@@ -1023,9 +1133,10 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
   function updateCounts() {
     var totalW = document.querySelectorAll('.w-mount').length;
     var totalI = catalogData ? (catalogData.standalone || []).length : 0;
+    var totalD = catalogData ? (catalogData.inlineDeckInteractives || []).length : 0;
     var txt = VIEW === 'interactives' ? (totalI + ' Standalone Interactives (I-01–I-' + pad2(totalI) + ')')
       : VIEW === 'widgets' ? (totalW + ' Active Playable Lesson Widgets')
-      : (totalI + ' Interactives (I-01–I-' + pad2(totalI) + ') · ' + totalW + ' Active Interactive Widgets');
+      : (totalI + ' Interactives (I-01–I-' + pad2(totalI) + ') · ' + totalW + ' Lesson Widgets · ' + totalD + ' Inline Slides');
     document.getElementById('rev-counts').textContent = txt;
   }
 

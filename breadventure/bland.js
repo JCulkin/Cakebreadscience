@@ -198,7 +198,17 @@ const BREWS = {
   aura: { name: 'Bottled Aura', px: 'aura', ic: '', cost: 30, when: 'night', what: '+5 Strength in tonight\'s fights.' },
   fizz: { name: 'Fizzy Courage', px: 'fizz', ic: '', cost: 40, when: 'night', what: 'Your hits do half as much again tonight.' },
   calm: { name: 'Decaf Panic', px: 'calm', ic: '', cost: 25, when: 'night', what: 'You can\'t be knocked out tonight (you stop at 1 Health).' },
+  elixir: { name: 'Gold-Leaf Elixir', px: 'elixir', ic: '', cost: 95, when: 'now', rare: true, days: [1, 3, 5], what: 'Luxury brew (Mon/Wed/Fri): refills BOTH Health & Mana to 100% right now!' },
+  rocket: { name: 'Rocket-Fuel Espresso', px: 'rocket', ic: '', cost: 120, when: 'now', rare: true, days: [2, 4, 6], what: 'Rotating stock (Tue/Thu/Sat): grants +3 Bonus Moves immediately!' },
+  titan: { name: 'Titanium Boss Tonic', px: 'titan', ic: '', cost: 160, when: 'night', rare: true, days: [0, 5, 6], what: 'Weekend Special (Fri–Sun): +10 Strength AND 1.5× damage tonight!' }
 };
+function tuckStockToday(dateObj) {
+  const d = dateObj || new Date();
+  const dow = d.getDay(); // 0=Sun..6=Sat
+  const core = ['slushie', 'calm', 'aura', 'fizz'];
+  const rotating = Object.keys(BREWS).filter(k => BREWS[k].rare && Array.isArray(BREWS[k].days) && BREWS[k].days.includes(dow));
+  return [...core, ...rotating];
+}
 /* spells (mana) and dungeon floor coins: the numbers live here so the map and the admin showcase read the same list (17 Nov) */
 const SPELL_INFO = [
   { id: 'heal', px: 'patch', ic: '', name: 'Patch Up', cost: 3, what: '+5 Health now (+1 per 5 Magic).' },
@@ -469,7 +479,7 @@ function resolve(w0, pubs, st0, today) {
   const strOf = (u, sci) => {
     const p = P_(u), l = p.lvl || 1, str = p.str || 10;
     const eff = sci === 'b' ? Math.max(str, (p.hp || 15) - 7 - l) : sci === 'c' ? Math.max(str, 8 + l + (p.mag || 0)) : str;
-    return (eff + (S[u].aura ? 5 : 0)) * (S[u].fizz ? 1.5 : 1);
+    return (eff + (S[u].titan ? 10 : S[u].aura ? 5 : 0)) * (S[u].fizz ? 1.5 : 1);
   };
   const hurt = (u, h) => { S[u].health = Math.max(S[u].calm ? 1 : 0, S[u].health - h); };
   const give = (u, coins, item) => { const r = rewards[u] = rewards[u] || { coins: 0, items: [] }; r.coins += coins || 0; if (item) r.items.push(item); };
@@ -527,7 +537,10 @@ function resolve(w0, pubs, st0, today) {
     if (freed[u]) lines[u].unshift('<p class="lt">With all three key pieces, the cage opens. <b>The Professor is free!</b> Chapter 2 begins for you.</p>');
     if (ch3[u]) lines[u].unshift('<p class="lt">The Superbug, the Rust Wyrm and the Half-Life Horror have all fallen in your world. <b>Chapter 3 begins:</b> the Professor unrolls his ancestor\'s blueprints for the Broken Bridge and the Ancient Gate.</p>');
     if (st.shield) lines[u].push('<p class="lt">Your Jam Shield has worn off.</p>');
-    ['aura', 'fizz', 'calm'].forEach(b => { if (st[b]) lines[u].push(`<p class="lt">Your ${BREWS[b].name} has worn off.</p>`); st[b] = false; });
+    if (st.titan) { lines[u].push(`<p class="lt">Your ${BREWS.titan.name} has worn off.</p>`); st.titan = false; st.aura = false; st.fizz = false; }
+    else ['aura', 'fizz'].forEach(b => { if (st[b]) lines[u].push(`<p class="lt">Your ${BREWS[b].name} has worn off.</p>`); st[b] = false; });
+    if (st.calm) lines[u].push(`<p class="lt">Your ${BREWS.calm.name} has worn off.</p>`);
+    st.calm = false;
     st.shield = false; st.camp = null;
     Object.keys(st.brews).forEach(n => { if (BREW_OLD[n]) { st.brews[BREW_OLD[n]] = (st.brews[BREW_OLD[n]] || 0) + st.brews[n]; delete st.brews[n]; } });
     /* new moves & passive overnight mana regen (+1 + floor(mag/10) a night). Someone who joined today keeps their 6 first-day moves. */
@@ -778,9 +791,9 @@ function isAdminOrLocal() {
 async function runNightIfDue(force) {
   if (force && !isAdminOrLocal()) force = false;
   if (!world) return null;
-  /* staging and live share one database: staging never runs the night on its own, so live students' nights always run on
-     the live code (12 Dec 2026, personal progression). An admin can still force a night from staging on purpose. */
-  if (!force && typeof location !== 'undefined' && /^staging--|^deploy-preview-/.test(location.hostname || '')) return null;
+  /* local/staging previews and live share one database: previews never run the night on their own, so live students' nights
+     always run on the live code (12 Dec 2026, personal progression; extended to localhost 17 Dec 2026). An admin can still force a night on purpose. */
+  if (!force && typeof location !== 'undefined' && /^staging--|^deploy-preview-|^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname || '')) return null;
   /* Ensure server clock is calibrated before allowing a client browser to advance the shared world's day */
   if (!force && !isAdminOrLocal() && window.CBSNet && CBSNet.USE_PROXY && !CBSNet.clockCalibrated && typeof fetch === 'function') {
     try { await within(fetch('/favicon.png', { method: 'HEAD', cache: 'no-store' }), 3500); } catch (e) {}
@@ -803,7 +816,7 @@ async function runNightIfDue(force) {
   Object.keys(world).forEach(f => { if (!(f in res.world)) upd['world/' + f] = null; });   // e.g. the lock
   Object.keys(c0).forEach(k => { if (!c1[k]) upd['world/chests/' + k] = null; });
   Object.keys(c1).forEach(k => { if (!c0[k]) upd['world/chests/' + k] = c1[k]; });
-  const NIGHT_FIELDS = ['at', 'health', 'mana', 'moves', 'bonus', 'camp', 'report', 'reportDay', 'big', 'pending', 'shield', 'aura', 'fizz', 'calm', 'brews', 'bFought', 'bBeat', 'beat', 'chapter', 'rev'];
+  const NIGHT_FIELDS = ['at', 'health', 'mana', 'moves', 'bonus', 'camp', 'report', 'reportDay', 'big', 'pending', 'shield', 'aura', 'fizz', 'calm', 'titan', 'brews', 'bFought', 'bBeat', 'beat', 'chapter', 'rev'];
   Object.entries(res.states).forEach(([u, st]) => { if (!st || !st.at) return; NIGHT_FIELDS.forEach(f => { upd[`state/${u}/${f}`] = f === 'bonus' ? (st[f] || null) : (st[f] === undefined ? null : st[f]); }); });
   await rtUpdate('bland', upd, 15000).catch(e => { throw stepErr('Save overnight update (bland)', e); });
   world = res.world; states = res.states;
@@ -811,11 +824,49 @@ async function runNightIfDue(force) {
   return res;
 }
 const me = () => states[uid];
+/* admin: pick up another player and drop them on any valid non-water, non-sealed square, leaving a funny whisked-away popup! */
+async function whiskPlayer(targetUid, toKey, meta = {}) {
+  if (!targetUid || !toKey) throw new Error('Missing target player or destination.');
+  const [c, r] = unkey(toKey), P = PLACES[toKey];
+  if (!inMap(c, r) || isWater(c, r) || (LAND[T_AT(c, r)] || {}).sealed || (P && ['locked', 'worldboss', 'cage'].includes(P.type))) {
+    throw new Error('Cannot drop a player into water, sealed rock, or a locked/special tile.');
+  }
+  let oldAt = null, missing = false;
+  const res = await rtTx('bland/state/' + targetUid, cur => {
+    if (!cur || !cur.at) { missing = true; return undefined; }
+    oldAt = cur.at;
+    const next = Object.assign({}, cur);
+    if (cur.camp && world && cur.camp.day === world.day && (cur.camp.n || 0) > 0) {
+      next.moves = Math.min(10, (next.moves || 0) + (cur.camp.n || 0));
+    }
+    delete next.camp;
+    next.at = toKey;
+    const vis = Array.isArray(cur.visited) ? cur.visited.slice() : [HOME];
+    if (!vis.includes(toKey)) vis.push(toKey);
+    next.visited = vis;
+    if (r >= UNDER0) next.under = true;
+    next.whisk = {
+      id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      from: oldAt,
+      to: toKey,
+      style: meta.style || 'random',
+      by: meta.by || 'A Suspiciously Tall Wizard',
+      note: String(meta.note || '').trim().slice(0, 140),
+      at: Date.now()
+    };
+    next.rev = (cur.rev || 0) + 1;
+    return next;
+  }, 12000).catch(e => { throw stepErr('Whisk player (bland/state)', e); });
+  if (missing || !res.committed || !res.value) throw new Error('Could not find that player\'s map state.');
+  states[targetUid] = res.value;
+  if (targetUid === uid) myRev = res.value.rev || 0;
+  return { ok: true, from: oldAt, to: toKey, state: res.value };
+}
 
 return { SURF_ROWS, UNDER0, MINE, LIFT, ROWS_TXT, COLS, ROWS, T_AT, WATER, LAND, WATER_NAME, PLACES, DENS, WILD, HEAL, CRUMBS, CH1, HOME, SIGHT, MOVE_BANK,
-  FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, SPELL_INFO, FLOOR_COINS, dungeonSVG, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
+  FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, tuckStockToday, SPELL_INFO, FLOOR_COINS, dungeonSVG, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
   CH2, MAX_CHAPTER, beatOf, hasBeat, keysFor, chapterOf, bossView, viewOf, ROAMER, roamerAt,
   get TODAY() { return todayNow(); }, dayNum, dstr, safeReport, safeReportLine, BOSS_MAX,
-  newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, applyRevision, aid, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
+  newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, applyRevision, aid, whiskPlayer, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
   get world() { return world; }, get pubs() { return pubs; }, get states() { return states; }, get uid() { return uid; }, get myRev() { return myRev; } };
 })();

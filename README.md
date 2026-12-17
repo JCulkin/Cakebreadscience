@@ -54,7 +54,7 @@
 
 ## Running Checks & Releasing
 
-1. **Always work on `staging`** (`main` costs 15 Netlify credits per deploy; `staging` PR previews are free).
+1. **Always work on `staging` and review locally at `http://localhost:8765`** (`tools/preview.bat`; `main` costs 15 Netlify credits per deploy, Netlify Deploy Previews are off to save bandwidth, and `staging` on GitHub serves as a free backup + CI branch).
 2. **Checks run automatically on every push** via `.git/hooks/pre-push` and `.github/workflows/check.yml` (including Playwright `e2e_journeys.py` & `smoke.py` in CI), or run locally on Windows:
    ```powershell
    node tools/test/audit_static.js

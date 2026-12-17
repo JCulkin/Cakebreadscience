@@ -84,13 +84,21 @@
 #map .dunflk{animation:dunflk .45s steps(2) infinite}@keyframes dunflk{0%,100%{opacity:1}50%{opacity:.62}}
 #dunBody .chestwin{display:flex;gap:14px;align-items:center;justify-content:center;margin:8px 0}#dunBody .chestwin img{image-rendering:pixelated}
 #dunBody .prize{background:#1c1917;border:2px solid #facc15;padding:8px 10px;margin-top:8px;font-size:15px}#dunBody .prize .rar{font:800 12px Barlow,Arial;text-transform:uppercase;letter-spacing:.04em}
-@media(prefers-reduced-motion:reduce){#map .lava,#map .wv,#map .idle,#map .mebob,#map .glint,#map .chestbob,#map .lbub,#map .urip,#map .glowp,#map .steam,#map .dunflk{animation:none}}
 @media(max-width:1460px){.hud .day{display:none}}
 @media(max-width:1400px){.hud .tools .t{display:none}.hud .tools #sleep .t{display:inline}}
 @media(max-width:760px){.hud{gap:6px 10px;padding:6px 8px}.hud .who img{width:32px;height:32px}.hud .nm{font-size:17px}.hud .hp .bar{width:70px}.hud .tools{margin-left:0;width:100%}.hud .tools .t{display:none}.hud .tools #sleep{margin-left:auto}.hud .tools #sleep .t{display:inline}}
 
 /* map */
 .mapwrap{position:relative;border:2px solid var(--ink);background:var(--sea)}
+.mapwrap.carrying #map .hit{cursor:crosshair}
+.mapwrap.carrying #map .hit:hover{fill:#a855f755}
+.carrybar{background:#3b0764;color:#fff;border:2px solid #111;border-bottom:0;padding:8px 11px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;font-size:13.5px}
+.carrybar[hidden]{display:none}
+.carrybar .cb-who{display:flex;align-items:center;gap:8px;font-weight:700}
+.carrybar .cb-who img{width:28px;height:34px;image-rendering:pixelated;border:1.5px solid #facc15;background:#581c87;border-radius:4px}
+.carrybar .cb-ctrls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.carrybar select,.carrybar input{font:600 13px Barlow,Arial,sans-serif;padding:4px 7px;border:2px solid #111;background:#fff;color:#111;border-radius:3px}
+.carrybar input{width:min(220px,56vw)}
 .mapscroll{overflow:auto;-webkit-overflow-scrolling:touch;max-height:calc(100vh - 140px)}
 #map{display:block;width:100%;height:auto;min-height:340px;background:var(--sea);user-select:none;-webkit-user-select:none}
 @media(max-width:760px){.mapscroll{max-height:none}#map{width:1000px}}
@@ -156,6 +164,7 @@ table.st th{background:var(--soft)}
 <div class="wrap">
   <div class="gate" id="gate" hidden></div>
   <div class="hud" id="hud"></div>
+  <div class="carrybar" id="carryBar" hidden></div>
   <div id="expWrap" hidden style="margin-bottom:12px"></div>
   <div class="mapwrap" id="liveMapWrap">
     <div class="questbar" id="questbar"></div>
@@ -179,7 +188,7 @@ table.st th{background:var(--soft)}
           <li><b>Health only comes back through revision and rest:</b> +2 per right mission answer, +1 per flashcard, +5 for a rest at the Cakelab or the Underworld's Miner's Rest (once a day). <b>Mana</b> for spells comes from flashcards, missions and a small overnight refill (+1 a night, plus +1 per 10 Magic). Knocked out = back to the Cakelab on a quarter of your Health; nothing lost.</li>
           <li><b>Water can't be crossed</b> except at the bridges. <b>Fog:</b> you only see 2 squares around anywhere you've been.</li>
           <li><b>New things open as you level up:</b> mana, spells and hats at level 2, two-handed items at 3, the Tuck Shop and weekly events at 4, dungeons at 5, Jam Shield and helping friends at 6, and the Abandoned Mine at 7. Levels 1–5 come straight from XP; past level 5 you also secure spec points (4 questions right on 2 different days per point). Locked places show a padlock and the level.</li>
-          <li><b>Dungeons</b> (marked with flickering torches &amp; a skull-and-swords badge) are played awake once a day per dungeon. Surface dungeons are floors of themed questions, while <b>The Abandoned Mine</b> (push-your-luck Dig Shaft), <b>The Bone Library</b> (walkable 5×5 fossil room), and <b>The Crystal Vault</b> (Delve-Floor with Escape Rope or Ladder Deeper) each play as their own interactive mini-dungeon — every right answer still counts towards securing spec points!</li>
+          <li><b>Dungeons</b> (marked with flickering torches &amp; a skull-and-swords badge) are explored awake once a day — explore tile-by-tile vaults (<b>Petri Dish Pit</b>, <b>Bone Library</b>), push your luck down deep shafts (<b>Abandoned Mine</b>, <b>Black Hole Basement</b>), or balance banking loot early against climbing deeper (<b>Fume Cupboard of Doom</b>, <b>The Old Reactor</b>, <b>Crystal Vault</b>). Every right answer counts towards securing spec points!</li>
           <li><b>Daily Roaming Visitors:</b> each day one of four eccentric visitors wanders Cakeland Island, taking one step every 90 minutes — <b>Flex Lactic</b> (arm-wrestle tug-of-war), <b>Dodgy Dave</b> (IGCSE myth-busting tonics), <b>V.E.N.D.-0</b> (3×3 Science CAPTCHA), or <b>Sergeant Safety</b> (surprise practical lab inspection). Step onto their square once a day for coins, brews, and occasional rare gear.</li>
           <li><b>Rewards:</b> coins from monsters, dungeons, chests and Flex Lactic; when a boss falls at midnight, <b>every player still standing on its square</b> receives its coins, brew and item next time they open the map.</li>
         </ul>
@@ -227,17 +236,17 @@ table.st th{background:var(--soft)}
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="questing-engine.js?v=20261214"></script>
-<script src="adventurer-items.js?v=20261214"></script>
-<script src="adventurer-pixel.js?v=20261214"></script>
-<script src="bland.js?v=20261214"></script>
-<script src="exp-sprites.js?v=20261214e"></script>
-<script src="exp-world.js?v=20261214g"></script>
-<script src="exp-systems.js?v=20261214d"></script>
-<script src="exp-dungeons.js?v=20261214d"></script>
-<script src="exp-endgame.js?v=20261215"></script>
-<script src="adventurer-shell.js?v=20261215"></script>
-<script src="live-extras.js?v=20261215c"></script>
+<script src="questing-engine.js?v=20261217b"></script>
+<script src="adventurer-items.js?v=20261215r"></script>
+<script src="adventurer-pixel.js?v=20261215s"></script>
+<script src="bland.js?v=20261217b"></script>
+<script src="exp-sprites.js?v=20261216i"></script>
+<script src="exp-world.js?v=20261216i"></script>
+<script src="exp-systems.js?v=20261217b"></script>
+<script src="exp-dungeons.js?v=20261217b"></script>
+<script src="exp-endgame.js?v=20261216i"></script>
+<script src="adventurer-shell.js?v=20261216g"></script>
+<script src="live-extras.js?v=20261217a"></script>
 <script>
 ADV.nav('map');
 const S = ADV.S, icon = ADV.icon, ui = ADV.ui;
@@ -555,7 +564,6 @@ function renderMap() {
     hits += `<polygon class="hit" data-k="${k}" points="${hexPts(x, y)}"/>`;
   }
   /* fog also covers the sea round the edge of the map */
-  if (!DARK) { const RK = roamK(), rm = curRoamer(); if (vis.has(RK)) { const [rx, ry] = center(...unkey(RK)); const doneR = S.wrestleDay === QE.TODAY; things += `<ellipse cx="${rx}" cy="${ry + 12}" rx="13" ry="3.5" fill="#0004"/>` + img(icon(doneR ? rm.tiredIcon : rm.icon), rx - 20, ry - 30, 40, `class="idle"`) + `<text x="${rx}" y="${ry + 24}" text-anchor="middle" font-size="10" font-weight="900" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="3">${doneR ? 'zzz' : esc(rm.mapBadge)}</text>`; } }
   const seen = S.visited.map(unkey), sight = sightNow();
   for (let r = R0 - 2; r <= R1 + 1; r++) for (let c = -2; c <= COLS + 1; c++) {
     if (inL(c, r) || revealAll || seen.some(p => dist(p, [c, r]) <= sight) || (S.lifted || []).some(k => dist(unkey(k), [c, r]) <= 4)) continue;
@@ -569,13 +577,24 @@ function renderMap() {
   let ppl = '';
   Object.entries(here).forEach(([k, list]) => {
     const [x, y] = center(...unkey(k)), show = list.slice(0, 3);
+    const hasRoamHere = !DARK && k === roamK();
     show.forEach((who, i) => {
-      const busy = PLACES[k] && vis.has(k), fx = (busy ? x - 34 : x - 12 - (show.length - 1) * 6) + i * 12, fy = y - 24, me = who === 'me';   // full figure, so outfits show
+      const busy = (PLACES[k] || hasRoamHere) && vis.has(k), fx = (busy ? x - 34 : x - 12 - (show.length - 1) * 6) + i * 12, fy = y - 24, me = who === 'me';   // full figure, so outfits show
       ppl += `<g class="pp${me ? ' mebob' : ''}" data-p="${who}"><ellipse cx="${fx + 12}" cy="${fy + 31}" rx="9" ry="3" fill="${me ? '#00a03a' : '#0004'}"/><rect x="${fx + 2}" y="${fy + 2}" width="20" height="30" rx="3" fill="#fff0" stroke="#0000" stroke-width="2"/>`
         + `<image href="${me ? ME_FIG : PEOPLE[who].fig}" x="${fx}" y="${fy}" width="24" height="30.9" style="image-rendering:pixelated"/>` + (me ? `<path d="M${fx + 8} ${fy - 4}h8l-4 5z" fill="#00a03a" stroke="#111" stroke-width="1"/>` : '') + `</g>`;
     });
     if (list.length > 3) ppl += `<g class="pp" data-k2="${k}"><rect x="${x + 14}" y="${y - 32}" width="18" height="16" rx="3" fill="#111"/><text x="${x + 23}" y="${y - 20}" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">+${list.length - 3}</text></g>`;
   });
+  /* Daily roaming visitor drawn above hit layer so clicking V.E.N.D.-0 / Dave / Safety / Flex ALWAYS opens their encounter (even when a player stands on their square!) */
+  if (!DARK) {
+    const RK = roamK(), rm = curRoamer();
+    if (vis.has(RK)) {
+      const [rx0, ry] = center(...unkey(RK)), rx = here[RK] ? rx0 + 10 : rx0, doneR = S.wrestleDay === QE.TODAY;
+      ppl += `<g class="pp" data-k2="${RK}" style="cursor:pointer"><ellipse cx="${rx}" cy="${ry + 12}" rx="13" ry="3.5" fill="#0004"/>`
+        + img(icon(doneR ? rm.tiredIcon : rm.icon), rx - 20, ry - 30, 40, `class="idle"`)
+        + `<text x="${rx}" y="${ry + 24}" text-anchor="middle" font-size="10" font-weight="900" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="3">${doneR ? 'zzz' : esc(rm.mapBadge)}</text></g>`;
+    }
+  }
   /* reachable squares, the way to a picked square, your camp + selection */
   let route = '';
   reach.forEach(k => { const [x, y] = center(...unkey(k)); route += `<polygon points="${hexPts(x, y, HEXR - 2.5)}" fill="#facc1522" stroke="#facc15" stroke-width="3" stroke-dasharray="6 4"><animate attributeName="stroke-dashoffset" from="0" to="20" dur="1.2s" repeatCount="indefinite"/></polygon>`; });
@@ -586,6 +605,10 @@ function renderMap() {
       if (pv.length > left) route += `<polyline points="${pv.slice(left - 1).map(pts).join(' ')}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 10" opacity=".5"/>`; }
   }
   if (sel) { const [x, y] = center(...unkey(sel)); route += `<polygon points="${hexPts(x, y, HEXR - 1)}" fill="none" stroke="#fff" stroke-width="3.5"/><polygon points="${hexPts(x, y, HEXR - 1)}" fill="none" stroke="#111" stroke-width="1"/>`; }
+  if (carrying && layerOf(carrying.at) === LAYER) {
+    const [cx, cy] = center(...unkey(carrying.at));
+    route += `<polygon points="${hexPts(cx, cy, HEXR - 2)}" fill="#a855f733" stroke="#facc15" stroke-width="3.5" stroke-dasharray="5 3"><animate attributeName="stroke-dashoffset" from="0" to="16" dur=".9s" repeatCount="indefinite"/></polygon>`;
+  }
 
   /* trodden footpaths on the surface & rusted mine-cart rails in the Underworld (only across uncovered squares!) */
   if (DARK) {
@@ -750,7 +773,7 @@ let actionBusy = false;
    A tug-of-war: every right answer pushes his arm down, every wrong one lets him push yours. He gets stronger as you level up,
    so he's always a proper fight. Once a day; win a brew (or two), coins and sometimes a random item. */
 const roamK = () => BL.roamerAt(QE.TODAY);
-const curRoamer = () => (typeof BL_LIVE !== 'undefined' && BL_LIVE.todayRoamer) ? BL_LIVE.todayRoamer(QE.TODAY) : { id: 'flex', name: BL.ROAMER.name, role: 'Anaerobic Champion · Roaming Challenger', icon: 'flexer', tiredIcon: 'flexer_tired', mapBadge: '💪 Challenge!', panel: '/img/breadventure/px-roam-flex.jpg?v=20261215', panelAlt: 'Flex Lactic', badge: '💪 SCALES WITH YOUR LEVEL · WIN COINS, BREWS & RARE LOOT', btn: '💪 Arm Wrestle Now!', text: BL.ROAMER.text, blurb: BL.ROAMER.text };
+const curRoamer = () => (typeof BL_LIVE !== 'undefined' && BL_LIVE.todayRoamer) ? BL_LIVE.todayRoamer(QE.TODAY) : { id: 'flex', name: BL.ROAMER.name, role: 'Anaerobic Champion · Roaming Challenger', icon: 'flexer', tiredIcon: 'flexer_tired', mapBadge: '💪 Challenge!', panel: '/img/breadventure/px-roam-flex.webp?v=20261215', panelAlt: 'Flex Lactic', badge: '💪 SCALES WITH YOUR LEVEL · WIN COINS, BREWS & RARE LOOT', btn: '💪 Arm Wrestle Now!', text: BL.ROAMER.text, blurb: BL.ROAMER.text };
 function runCurrentRoamer() {
   if (typeof BL_LIVE !== 'undefined' && BL_LIVE.runRoamer) {
     return BL_LIVE.runRoamer({ S, ADV, BL, QE, ADV_ITEMS, coinsX, ui, shared, isActiveTab, roamK, toast, persist, LOG, renderAll, wrestle });
@@ -760,9 +783,14 @@ function runCurrentRoamer() {
 async function wrestle() {
   if (!shared || !isActiveTab() || actionBusy || S.wrestleDay === QE.TODAY) return;
   if (S.at !== roamK()) { toast(`<b>${BL.ROAMER.name}</b> just jogged off to flex on a nearby square — catch up with him!`); renderAll(); return; }
-  actionBusy = true; S.wrestleDay = QE.TODAY;
-  const lockedOk = await persist();   // lock today's match first so refreshing can't replay it
-  actionBusy = false;
+  actionBusy = true;
+  let lockedOk = false;
+  try {
+    S.wrestleDay = QE.TODAY;
+    lockedOk = await persist();   // lock today's match first so refreshing can't replay it
+  } finally {
+    actionBusy = false;
+  }
   if (!lockedOk) { S.wrestleDay = null; renderAll(); return; }
   const R = BL.ROAMER, st = ADV.stats(), you = Math.max(st.str, fightStr('b')), lvl = st.l;
   const him = Math.round(12 + lvl * 2.6 + Math.max(0, lvl - 10) * 1.5);   // scales with you: always a proper fight
@@ -793,7 +821,7 @@ async function wrestle() {
     const pool = QE.takePool(), stNow = ADV.stats();
     if (pool.hp) S.health = Math.min(stNow.hp, S.health + pool.hp);
     if (pool.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + pool.mana);
-    await persist();
+    try { await persist(); } catch (e) {}
     body.innerHTML = `<h2 style="margin:0">${win ? 'You win!' : `${esc(R.name)} wins`}</h2><img class="px" src="${icon(win ? 'flexer_tired' : 'flexer')}" width="96" alt="" style="display:block;margin:8px auto">${barHtml()}
       <p>${win ? R.win : R.lose}</p>${win ? `<p class="lt"><b>Prize:</b> ${got.join(' · ')}</p>` : `<p class="lt">+3 coins for trying. He'll be somewhere else tomorrow.</p>`}
       <button class="btn gold" id="wrDone">Back to the map</button>`;
@@ -823,12 +851,16 @@ async function delve(k) {
   if (!shared || !isActiveTab() || actionBusy) return;
   if ((S.delve || {})[k] === QE.TODAY) { renderAll(); return; }
   actionBusy = true;
+  let lockedOk = false;
   /* Lock today's dungeon entry immediately so refreshing on Q1 cannot reroll questions or replay */
   S.delve = S.delve || {};
   const prevDelve = S.delve[k];
-  S.delve[k] = QE.TODAY;
-  const lockedOk = await persist();
-  actionBusy = false;
+  try {
+    S.delve[k] = QE.TODAY;
+    lockedOk = await persist();
+  } finally {
+    actionBusy = false;
+  }
   if (!lockedOk) { if (prevDelve === undefined) delete S.delve[k]; else S.delve[k] = prevDelve; renderAll(); return; }
   const P = PLACES[k], keys = new Set(); QE.allSubs().filter(s => P.subs.includes(s.key)).forEach(s => s.keys.forEach(x => keys.add(x)));
   let all = QUESTIONS.filter(q => keys.has(q.s));
@@ -848,14 +880,13 @@ async function delve(k) {
     return null;
   };
   const take = n => PLAN[Math.min(n, 2)].map(one).filter(Boolean).sort((a, b) => (a.lv || 1) - (b.lv || 1)).map(QE.inst);
-  if (typeof BL_LIVE !== 'undefined' && BL_LIVE.runInteractiveDungeon && (k === MINE || k === '9,23' || k === '11,17')) {
+  if (typeof BL_LIVE !== 'undefined' && BL_LIVE.runInteractiveDungeon) {
     const nextQ = fl => {
       const want = PLAN[Math.min(fl, 2)][Math.floor(Math.random() * 4)];
       const q = one(want);
       return q ? QE.inst(q) : null;
     };
-    BL_LIVE.runInteractiveDungeon(k, { S, P, k, MINE, BL, QE, ADV, ADV_ITEMS, DQ: typeof DQ !== 'undefined' ? DQ : undefined, lvLabel, shared, isActiveTab, coinsX, FLOOR_COINS, ui, persist, renderAll, LOG, nextQ });
-    return;
+    if (BL_LIVE.runInteractiveDungeon(k, { S, P, k, MINE, BL, QE, ADV, ADV_ITEMS, DQ: typeof DQ !== 'undefined' ? DQ : undefined, lvLabel, shared, isActiveTab, coinsX, FLOOR_COINS, ui, persist, renderAll, LOG, nextQ })) return;
   }
   const NF = P.rooms.length, first = P.keep ? Math.min((S.depth || {})[k] || 0, NF - 1) : 0;   // the mine remembers how deep you got
   const D = { k, P, floor: first, qs: take(first), i: 0, ok: 0, no: 0, coins: 0, got: [], right: 0 };
@@ -868,7 +899,8 @@ async function delve(k) {
     if (p.hp) S.health = Math.min(stNow.hp, S.health + p.hp);
     if (p.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + p.mana);
     QE.gameChanged();
-    await persist(); renderAll();
+    try { await persist(); } catch (e) {}
+    renderAll();
   };
   function ask() {
     const q = D.qs[D.i]; let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : sh(q.o.map((o, j) => [o, j === 0]));
@@ -933,14 +965,21 @@ function showSpells() {
     if (!shared || !isActiveTab() || actionBusy) return;
     const id = b.dataset.brew, br = BL.BREWS[id]; if (!(S.brews[id] > 0) || (br.when === 'night' && S[id])) return;
     actionBusy = true; b.disabled = true;
-    const prevBrew = S.brews[id], prevHp = S.health, prevFlag = S[id];
-    S.brews[id]--; let msg, extraOpts = {};
-    if (id === 'slushie') { const b0 = S.health; S.health = ADV.stats().hp; extraOpts = { healthSet: S.health }; msg = `${ui('slushie')} Health refilled (+${S.health - b0}).`; }
-    else { S[id] = true; msg = `${ui(br.px)} ${br.name}: ${br.what}`; }
-    const ok = await persist(extraOpts);
-    actionBusy = false;
+    const prevBrew = S.brews[id], prevHp = S.health, prevMana = S.mana, prevMoves = S.moves, prevAura = S.aura, prevFizz = S.fizz, prevTitan = S.titan, prevFlag = S[id];
+    let ok = false, msg = '';
+    try {
+      S.brews[id]--; let extraOpts = {};
+      if (id === 'slushie') { const b0 = S.health; S.health = ADV.stats().hp; extraOpts = { healthSet: S.health }; msg = `${ui('slushie')} Health refilled (+${S.health - b0}).`; }
+      else if (id === 'elixir') { const st = ADV.stats(); S.health = st.hp; S.mana = st.mana; extraOpts = { healthSet: S.health }; msg = `${ui('slushie')} Gold-Leaf Elixir: Health &amp; Mana refilled to 100%!`; }
+      else if (id === 'rocket') { S.moves = Math.min(10, (S.moves || 0) + 3); msg = `${ui('fizz')} Rocket-Fuel Espresso: +3 Bonus Moves right now!`; }
+      else if (id === 'titan') { S.aura = true; S.fizz = true; S.titan = true; msg = `${ui('aura')} Titanium Boss Tonic: +10 Strength &amp; 1.5× damage tonight!`; }
+      else { S[id] = true; msg = `${ui(br.px)} ${br.name}: ${br.what}`; }
+      ok = await persist(extraOpts);
+    } finally { actionBusy = false; }
     if (!ok) {
-      S.brews[id] = prevBrew; S.health = prevHp; if (id !== 'slushie') S[id] = prevFlag;
+      S.brews[id] = prevBrew; S.health = prevHp; S.mana = prevMana; S.moves = prevMoves;
+      S.aura = prevAura; S.fizz = prevFizz; S.titan = prevTitan;
+      if (!['slushie', 'elixir', 'rocket', 'titan'].includes(id)) S[id] = prevFlag;
       ADV.save(); renderAll(); if (shared) showSpells(); return;
     }
     QE.tally('brews'); LOG('•', `Drank ${br.name}`); renderAll(); showSpells();
@@ -951,9 +990,11 @@ function showSpells() {
     const sp = SPELLS.find(x => x.id === b.dataset.sp); if (!sp || S.mana < costOf(sp.cost) || !sp.ok()) return;
     actionBusy = true; b.disabled = true;
     const prevMana = S.mana, prevHp = S.health, prevShield = S.shield, prevLifted = (S.lifted || []).slice();
-    S.mana -= costOf(sp.cost); const msg = sp.cast();
-    const ok = await persist();
-    actionBusy = false;
+    let ok = false, msg = '';
+    try {
+      S.mana -= costOf(sp.cost); msg = sp.cast();
+      ok = await persist();
+    } finally { actionBusy = false; }
     if (!ok) {
       S.mana = prevMana; S.health = prevHp; S.shield = prevShield; S.lifted = prevLifted;
       ADV.save(); renderAll(); if (shared) showSpells(); return;
@@ -992,7 +1033,7 @@ function renderPanel() {
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter && P.tier) h += `<div class="cap" style="margin-top:2px"><b style="color:${{ Starter: '#16a34a', 'Next step': '#0284c7', Tough: '#b45309', 'Very tough': '#dc2626', Hardest: '#7c3aed' }[P.tier] || '#111'}">${P.tier === 'Starter' ? '★ Starter boss: you can beat this one on your own' : P.tier}</b>${S.boss[sel] === 0 && P.respawn ? (() => { const d = (BL.beatOf(BL.me() || {})[sel] || 0) + P.respawn - BL.dayNum(QE.TODAY); return ` · beaten, back in your world in ${Math.max(1, d)} day${d > 1 ? 's' : ''}`; })() : ''}</div>`;
   if (P && P.type === 'boss' && (P.ch || 1) <= S.chapter) h += S.boss[sel] === 0 ? `<div class="cap"><b>You beat it.</b> In your world it stays down${P.respawn ? ' until it comes back' : ' for good'}. Other students who weren't there when it fell still have to beat their own.</div>` : `<div class="bosshp"><i style="width:${S.boss[sel] / P.max * 100}%"></i></div><div class="cap">${S.boss[sel]} / ${P.max} health · hits back for about ${P.power}</div>`;
   h += `<p>${D.text}</p>`;
-  if (D.roam) {
+  if (D.roam || (layerOf(sel) === 0 && sel === roamK() && visibleSet().has(sel))) {
     const rm = curRoamer(), isSq = rm.id === 'dave' || rm.id === 'vend0';
     h += `<div style="margin:6px 0;border:2px solid #111;border-radius:4px;overflow:hidden;background:#18181b"><img src="${rm.panel}" alt="${esc(rm.panelAlt)}" style="display:block;width:100%;${isSq ? 'max-height:200px;object-fit:contain' : 'aspect-ratio:16/9;object-fit:cover'};image-rendering:pixelated"></div>`;
     h += S.wrestleDay === QE.TODAY ? `<div class="loot">${ui('sword')} You've already completed today's encounter with <b>${esc(rm.name)}</b>. A fresh visitor arrives on Cakeland tomorrow!</div>`
@@ -1027,8 +1068,12 @@ function renderPanel() {
   else if (P && P.stock) {
     const here = S.at === sel && shared;
     if (sel === '18,27') h += `<div class="loot" style="background:#fef9c3;border-left:4px solid #b45309;padding:5px 8px"><i>“Three moles in hard hats polish the bottles by lava-light: ‘Same coins as topside, zero surface drizzle!’”</i></div>`;
-    h += `<div class="loot"><b>In stock</b> · you have ${ui('coin')} ${S.coins}${here ? '' : '<br><i>Walk here to buy.</i>'}</div>` + Object.entries(BL.BREWS).map(([id, b]) =>
-      `<div style="display:flex;gap:8px;align-items:center;margin-top:6px">${ui(b.px, 24)}<span style="flex:1;font-size:14px"><b>${b.name}</b> · ${b.cost} coins<br><span class="cap">${b.what}</span></span>${here ? `<button class="btn ${S.coins >= b.cost ? 'gold' : 'alt'}" data-buy="${id}" ${S.coins >= b.cost ? '' : 'disabled'}>Buy</button>` : ''}</div>`).join('');
+    const stockIds = BL.tuckStockToday ? BL.tuckStockToday() : Object.keys(BL.BREWS);
+    const otherRare = Object.keys(BL.BREWS).filter(k => BL.BREWS[k].rare && !stockIds.includes(k));
+    h += `<div class="loot"><b>In stock today</b> · you have ${ui('coin')} ${S.coins}${here ? '' : '<br><i>Walk here to buy.</i>'}</div>` + stockIds.map(id => {
+      const b = BL.BREWS[id];
+      return `<div style="display:flex;gap:8px;align-items:center;margin-top:6px;${b.rare ? 'background:#fffbeb;border:1.5px solid #d97706;padding:4px 6px;border-radius:4px' : ''}">${ui(b.px, 24)}<span style="flex:1;font-size:14px"><b>${b.name}</b> · ${b.cost} coins ${b.rare ? '<span style="font:800 10px ui-monospace,monospace;background:#111;color:#facc15;padding:1px 5px">TODAY\'S SPECIAL</span>' : ''}<br><span class="cap">${b.what}</span></span>${here ? `<button class="btn ${S.coins >= b.cost ? 'gold' : 'alt'}" data-buy="${id}" ${S.coins >= b.cost ? '' : 'disabled'}>Buy</button>` : ''}</div>`;
+    }).join('') + (otherRare.length ? `<div class="cap" style="margin-top:6px;color:#52525b">🔮 Rotating stock on other days: ${otherRare.map(k => `<b>${BL.BREWS[k].name}</b> (${BL.BREWS[k].cost}c)`).join(' · ')}</div>` : '');
   }
   const dLock = P && P.type === 'dungeon' ? (sel === MINE ? 'mine' : 'dungeons') : null;
   if (dLock && (P.ch || 1) <= S.chapter && !ADV.can(dLock)) h += `<div class="no">${ui('lock')} ${sel === MINE ? 'The boards are nailed back on for you.' : 'The door won\'t budge yet.'} ${sel === MINE ? 'The mine' : 'Dungeons'} open at level ${ADV.unlockLv(dLock)}.</div>`;
@@ -1036,13 +1081,16 @@ function renderPanel() {
     const done = (S.delve || {})[sel] === QE.TODAY, NF = P.rooms.length, dep = P.keep ? Math.min((S.depth || {})[sel] || 0, NF - 1) : 0;
     if (BL.dungeonSVG) h += BL.dungeonSVG(sel, dep, { preview: !P.keep, unlockedEnd: sel === MINE && S.under });
     if (P.keep) h += `<div class="loot">${ui('mine')} <b>You've dug down to floor ${dep + 1} of ${NF}.</b> ${S.under ? 'The lift at the bottom is open.' : 'You keep your place from day to day. Clear the bottom floor and you break through to whatever is making those noises.'}</div>`;
-    const dunRule = sel === MINE
-      ? `<b>${NF}-Depth Push-Your-Luck Dig Shaft:</b> Dig deeper for 1× → 3× coin multipliers &amp; the Underworld Breakthrough at Depth 5, or haul your rope up early to bank safely!`
-      : sel === '9,23'
-        ? `<b>${NF} Walkable 5×5 Pixel Rooms:</b> Move tile-by-tile, open fossil chests, calm the Fossil Guard with a Biology question, grab the Brass Key &amp; unlock the exit!`
-        : sel === '11,17'
-          ? `<b>${NF} Walkable Delve-Floors (1× → 3×):</b> Explore crystal rooms, calm the Lattice Guardian, grab the chest — take the 🏃 Escape Rope to bank safely or the 🪜 Ladder Deeper for bigger loot!`
-          : `<b>${NF} floors.</b> Each floor is a room of questions: get 3 right to clear it and take its loot. Two wrong and the floor throws you out.`;
+    const DUN_RULE = {
+      '12,4':  `<b>${NF} Deep Mine Strata:</b> Dig deeper for 1× → 3× coin multipliers &amp; the Underworld Breakthrough at Depth 5, or haul your rope up early to bank safely!`,
+      '12,6':  `<b>${NF} Gravity-Well Orbits:</b> Drop deeper for 1× → 3× multipliers &amp; Event Horizon loot, or fire your thrusters early to bank safely!`,
+      '2,5':   `<b>${NF} Agar Chambers:</b> Navigate petri barriers, open nutrient chests, calm the Microbe Guard with a Biology question, grab the Incubator Key &amp; unlock the hatch!`,
+      '5,8':   `<b>${NF} Fume-Hood Chambers (1× → 3×):</b> Explore reagent bays, calm the Volatile Guard, grab chests — take the 🏃 Sash Escape to bank safely or the 🪜 Ladder Deeper for bigger loot!`,
+      '16,7':  `<b>${NF} Reactor Chambers (1× → 3×):</b> Navigate lead shielding, calm the Isotope Guard, grab chests — take the 🏃 Lead Airlock to bank safely or descend to the Reactor Core!`,
+      '9,23':  `<b>${NF} Fossil Vaults:</b> Move tile-by-tile, open fossil chests, calm the Fossil Guard with a Biology question, grab the Brass Key &amp; unlock the exit!`,
+      '11,17': `<b>${NF} Crystal Caverns (1× → 3×):</b> Explore crystal rooms, calm the Lattice Guardian, grab the chest — take the 🏃 Escape Rope to bank safely or the 🪜 Ladder Deeper for bigger loot!`
+    };
+    const dunRule = DUN_RULE[sel] || `<b>${NF} floors.</b> Each floor is a room of questions: get 3 right to clear it and take its loot. Two wrong and the floor throws you out.`;
     h += mine && shared ? (done ? `<div class="loot">${ui('torch')} You've explored it today. The rooms refill overnight: come back tomorrow.</div>` : `<div class="loot">${dunRule}</div><div class="act"><button class="btn green" id="dunGo">${dep ? `Carry on from depth ${dep + 1}` : `Enter ${P.name}`} →</button></div>`)
       : `<div class="loot">${dunRule} Walk to the door to go in.</div>`;
     if (sel === MINE && S.under) h += mine && shared ? `<div class="act"><button class="btn gold" id="rideBtn" data-to="${LIFT}">${ui('lift')} Take the lift down to the Underworld ↓</button></div>` : `<div class="cap" style="margin-top:6px">${ui('lift')} Stand here to take the lift down to the Underworld.</div>`;
@@ -1051,6 +1099,7 @@ function renderPanel() {
     const gotCond = (S.visited || []).includes('13,23') || !!(S.sightsSeen && S.sightsSeen['13,23']);
     if (S.chapter >= 3 && gotCond) h += `<div class="loot" style="background:#dcfce7;border:2px solid #16a34a;padding:6px 8px;color:#14532d"><b>✓ Brass Conduit &amp; Chapter 3 Blueprints Ready!</b> ${sel === '0,4' ? 'The Broken Bridge span is measured and ready for Lab City.' : 'The Ancient Gate runes hum in resonance with your Underworld brass conduit.'}</div>`;
     else if (gotCond) h += `<div class="loot" style="background:#fef9c3;border-left:4px solid #b45309;padding:5px 8px"><b>🔧 Brass Conduit in your pack!</b> Calm all three Chapter 2 Misconceptions to unlock the mainland crossing.</div>`;
+    if (canOpenContinent() && window.openExpContinent) h += `<div class="act"><button class="btn gold" id="crossMainlandBtn">⛵ Cross to the Mainland →</button></div>`;
   }
   if (P && P.type === 'locked') {
     const dl = uwDoorState(sel);
@@ -1096,6 +1145,15 @@ function renderPanel() {
   if ($('wrGo')) $('wrGo').onclick = () => { if (shared && isActiveTab()) runCurrentRoamer(); };
   if ($('sceneBtn')) $('sceneBtn').onclick = () => openStoryScene(sel);
   if ($('uwStepBtn')) $('uwStepBtn').onclick = () => stepThroughUwDoor(sel);
+  if ($('crossMainlandBtn')) $('crossMainlandBtn').onclick = () => {
+    if (typeof BL_SYS !== 'undefined' && BL_SYS.load) {
+      const st = BL_SYS.load(), dest = sel === '18,7' ? '40,31' : '19,28';
+      if (!st.visited || st.visited.length <= 2) {
+        st.at = dest; st.visited = Array.from(new Set([...(st.visited || []), dest])); BL_SYS.save(st);
+      }
+    }
+    if (window.openExpContinent) window.openExpContinent();
+  };
   if ($('rideBtn')) $('rideBtn').onclick = () => { if (shared && isActiveTab()) ride($('rideBtn').dataset.to); };
   $('pClose').onclick = () => { sel = null; renderAll(); };
   if ($('goBtn')) $('goBtn').onclick = () => { if (shared && isActiveTab()) walk(path.slice(0, left)); };
@@ -1104,14 +1162,16 @@ function renderPanel() {
     actionBusy = true;
     const prevCamp = Object.assign({}, S.camp), prevBonus = S.bonus || 0, prevMoves = S.moves;
     const n = S.camp.n, bn = Math.min(n, S.camp.bn || 0), norm = n - bn;
-    if (!ADMIN_FREE()) {
-      const curNorm = Math.max(0, S.moves - (S.bonus || 0));
-      S.bonus = (S.bonus || 0) + bn;
-      S.moves = Math.min(10, curNorm + norm) + (S.bonus || 0);
-    }
-    S.camp = null;
-    const ok = await persist();
-    actionBusy = false;
+    let ok = false;
+    try {
+      if (!ADMIN_FREE()) {
+        const curNorm = Math.max(0, S.moves - (S.bonus || 0));
+        S.bonus = (S.bonus || 0) + bn;
+        S.moves = Math.min(10, curNorm + norm) + (S.bonus || 0);
+      }
+      S.camp = null;
+      ok = await persist();
+    } finally { actionBusy = false; }
     if (!ok) {
       S.camp = prevCamp; S.bonus = prevBonus; S.moves = prevMoves;
       ADV.save(); renderAll(); return;
@@ -1127,28 +1187,29 @@ function renderPanel() {
     if (!br || S.coins < br.cost) { renderAll(); return; }
     actionBusy = true;
     pn.querySelectorAll('[data-buy]').forEach(x => x.disabled = true);
-    S.coins = S.coins - br.cost;
-    await QE.save(true);
-    if (QE.online && QE.status === 'error') {
-      S.coins = S.coins + br.cost; QE.gameChanged();
-      actionBusy = false; renderAll();
-      toast('Could not reach your account to spend coins. Try again.');
-      return;
-    }
-    S.brews[id] = (S.brews[id] || 0) + 1;
-    const ok = await persist();
-    actionBusy = false;
-    if (!ok) {
-      S.brews[id] = Math.max(0, (S.brews[id] || 1) - 1);
-      if (!S.brews[id]) delete S.brews[id];
-      S.coins = S.coins + br.cost;
+    try {
+      S.coins = S.coins - br.cost;
       await QE.save(true);
-      ADV.save();
-      renderAll();
-      return;
-    }
-    QE.tally('bought'); LOG('•', `Bought ${br.name} (${br.cost} coins)`); renderAll();
-    toast(`${ui(br.px)} Bought a ${br.name}. Drink it from <b>Spells & brews</b>.`);
+      if (QE.online && QE.status === 'error') {
+        S.coins = S.coins + br.cost; QE.gameChanged();
+        renderAll();
+        toast('Could not reach your account to spend coins. Try again.');
+        return;
+      }
+      S.brews[id] = (S.brews[id] || 0) + 1;
+      const ok = await persist();
+      if (!ok) {
+        S.brews[id] = Math.max(0, (S.brews[id] || 1) - 1);
+        if (!S.brews[id]) delete S.brews[id];
+        S.coins = S.coins + br.cost;
+        await QE.save(true);
+        ADV.save();
+        renderAll();
+        return;
+      }
+      QE.tally('bought'); LOG('•', `Bought ${br.name} (${br.cost} coins)`); renderAll();
+      toast(`${ui(br.px)} Bought a ${br.name}. Drink it from <b>Spells & brews</b>.`);
+    } finally { actionBusy = false; }
   });
 }
 
@@ -1175,6 +1236,16 @@ function renderAdmin() {
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">
         ${[['', 'Auto'], ['flex', '💪 Flex'], ['dave', '🧪 Dave'], ['vend0', '🤖 V.E.N.D.-0'], ['safety', '🦺 Safety']].map(([id, lbl]) => `<button class="btn ${(o.roamer || '') === id ? 'gold' : 'alt'}" data-adroam="${id}" style="padding:3px 8px;font-size:12.5px">${lbl}</button>`).join('')}
       </div></div>
+    <div class="loot" style="background:#f5f3ff;border:2px solid #7c3aed;padding:7px 9px;margin-top:8px">
+      <b>🌪️ Pick up &amp; whisk a player:</b>
+      ${shared && PEOPLE.length ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;align-items:center">
+        <select id="adWhiskSel" style="flex:1;min-width:140px;font:600 13px Barlow,Arial;padding:4px 6px;border:2px solid #111;background:#fff">
+          ${PEOPLE.slice().sort((a, b) => a.nick.localeCompare(b.nick)).map(p => `<option value="${esc(p.uid)}">${esc(p.nick)} — ${esc(sqName(S.people[p.i]))}${layerOf(S.people[p.i]) ? ' (Underworld)' : ''}</option>`).join('')}
+        </select>
+        <button class="btn gold" id="adWhiskPick" style="padding:4px 9px;font-size:13px">🧙 Pick up</button>
+      </div>` : `<div class="cap" style="margin-top:3px">${shared ? 'No other players on the map yet.' : 'Sign in online to pick up players.'}</div>`}
+      <div style="margin-top:6px"><button class="btn alt" id="adWhiskPrev" style="padding:3px 8px;font-size:12px">👁️ Preview Hitchhiker popup</button></div>
+    </div>
     <div class="act" style="display:flex;flex-wrap:wrap;gap:6px">
       <button class="btn alt" id="adLift" ${S.under ? 'disabled' : ''}>${ui('lift')} ${S.under ? 'Underworld lift open' : 'Open the Underworld lift for me'}</button>
       <button class="btn alt" id="adJump">${layerOf(S.at) ? '⬆ Jump to Cakelab' : '⬇ Jump to Underworld'}</button>
@@ -1196,6 +1267,14 @@ function renderAdmin() {
   $('adJump').onclick = () => { const to = layerOf(S.at) ? BL.HOME : LIFT; S.under = true; S.at = to; if (!S.visited.includes(to)) S.visited.push(to); peek = null; apply(layerOf(to) ? '⬇ Teleported to the Underworld Mine Lift.' : '⬆ Teleported back to the Cakelab.'); renderLegend(); centreOnMe(); };
   $('adHeal').onclick = () => { const s = ADV.stats(); S.health = s.hp; S.mana = s.mana; apply('Full Health and mana.'); };
   $('adFlex').onclick = () => { S.wrestleDay = null; apply('🔄 Today\'s roaming encounter reset — ready to challenge again!'); };
+  if ($('adWhiskPick')) $('adWhiskPick').onclick = () => {
+    const uid = $('adWhiskSel') && $('adWhiskSel').value;
+    const target = PEOPLE.find(x => x.uid === uid);
+    if (target) startCarry(target);
+  };
+  if ($('adWhiskPrev')) $('adWhiskPrev').onclick = () => {
+    showWhiskPopup({ id: 'preview', from: S.at, to: '2,2', style: 'random', by: ADV.nick(), note: 'Don\'t forget your towel!' });
+  };
   $('panel').querySelectorAll('[data-adroam]').forEach(b => b.onclick = () => {
     ADV.setAdmin({ roamer: b.dataset.adroam });
     apply(`Roaming visitor set to ${b.dataset.adroam ? curRoamer().name : 'Daily Auto-Rotation'}.`);
@@ -1225,7 +1304,11 @@ function renderPerson(who) {
     ${!me && shared && at === S.at && ADV.can('help') ? `<div class="loot"><b>You're on the same square.</b> Help them out:</div><div class="act" style="display:flex;flex-wrap:wrap;gap:6px">
       <button class="btn ${S.mana >= costOf(3) ? 'green' : 'alt'}" data-aid="heal" ${S.mana >= costOf(3) ? '' : 'disabled'}>${ui('patch')} Patch them up (${costOf(3)} mana, +${patchHeal()} Health)</button>
       ${Object.entries(BL.BREWS).filter(([id]) => S.brews[id] > 0).map(([id, b]) => `<button class="btn gold" data-aid="${id}">Give ${ui(b.px)} ${b.name}</button>`).join('')}</div><div class="cap" id="aidMsg"></div>`
-      : !me && shared && at !== S.at && ADV.can('help') ? `<p class="cap">Stand on the same square to patch them up or give them a brew.</p>` : ''}`;
+      : !me && shared && at !== S.at && ADV.can('help') ? `<p class="cap">Stand on the same square to patch them up or give them a brew.</p>` : ''}
+    ${me && shared && layerOf(S.at) === 0 && S.at === roamK() && S.wrestleDay !== QE.TODAY ? `<div class="act" style="margin-top:8px"><button class="btn gold" id="meRoamBtn" style="width:100%">${esc(curRoamer().btn)} (${esc(curRoamer().name)} is here!)</button></div>` : ''}
+    ${!me && IS_ADMIN() && shared ? `<div class="act" style="margin-top:10px;padding-top:8px;border-top:1.5px dashed #a855f7"><button class="btn" id="pWhiskBtn" style="background:#7c3aed;color:#fff;border-color:#111;width:100%">🌪️ Pick up &amp; whisk ${esc(p.nick)} somewhere else…</button></div>` : ''}`;
+  if ($('meRoamBtn')) $('meRoamBtn').onclick = () => { $('panel').classList.remove('on'); runCurrentRoamer(); };
+  if ($('pWhiskBtn')) $('pWhiskBtn').onclick = () => startCarry(p);
   $('panel').querySelectorAll('[data-aid]').forEach(b => b.onclick = async () => {
     if (!shared || !isActiveTab() || actionBusy) return;
     const id = b.dataset.aid;
@@ -1234,26 +1317,26 @@ function renderPerson(who) {
     actionBusy = true;
     $('panel').querySelectorAll('[data-aid]').forEach(x => x.disabled = true);
     const healAmt = patchHeal();
-    /* Commit sender's mana/brew deduction in RTDB first so two tabs can never duplicate gifts */
-    if (id === 'heal') S.mana -= costOf(3);
-    else S.brews[id]--;
-    const ok = await persist();
-    if (!ok) { actionBusy = false; if (shared) renderPerson(who); return; }
     try {
-      if (id === 'heal') await BL.aid(p.uid, { heal: healAmt }, ADV.nick());
-      else await BL.aid(p.uid, { brew: id }, ADV.nick());
-      QE.tally('helped'); LOG('•', id === 'heal' ? `Patched up ${p.nick}` : `Gave ${p.nick} a ${BL.BREWS[id].name}`);
-      actionBusy = false;
-      renderHud(); renderPerson(who);
-      if ($('aidMsg')) $('aidMsg').textContent = id === 'heal' ? `Done: ${p.nick} gets +${healAmt} Health.` : `Done: ${p.nick} gets your ${BL.BREWS[id].name}.`;
-    } catch (e) {
-      if (id === 'heal') S.mana += costOf(3);
-      else S.brews[id] = (S.brews[id] || 0) + 1;
-      await persist();
-      actionBusy = false;
-      renderHud(); renderPerson(who);
-      if ($('aidMsg')) $('aidMsg').textContent = 'That did not go through. Try again.';
-    }
+      /* Commit sender's mana/brew deduction in RTDB first so two tabs can never duplicate gifts */
+      if (id === 'heal') S.mana -= costOf(3);
+      else S.brews[id]--;
+      const ok = await persist();
+      if (!ok) { if (shared) renderPerson(who); return; }
+      try {
+        if (id === 'heal') await BL.aid(p.uid, { heal: healAmt }, ADV.nick());
+        else await BL.aid(p.uid, { brew: id }, ADV.nick());
+        QE.tally('helped'); LOG('•', id === 'heal' ? `Patched up ${p.nick}` : `Gave ${p.nick} a ${BL.BREWS[id].name}`);
+        renderHud(); renderPerson(who);
+        if ($('aidMsg')) $('aidMsg').textContent = id === 'heal' ? `Done: ${p.nick} gets +${healAmt} Health.` : `Done: ${p.nick} gets your ${BL.BREWS[id].name}.`;
+      } catch (e) {
+        if (id === 'heal') S.mana += costOf(3);
+        else S.brews[id] = (S.brews[id] || 0) + 1;
+        await persist();
+        renderHud(); renderPerson(who);
+        if ($('aidMsg')) $('aidMsg').textContent = 'That did not go through. Try again.';
+      }
+    } finally { actionBusy = false; }
   });
   $('panel').classList.add('on');
   $('pClose').onclick = () => { $('panel').classList.remove('on'); };
@@ -1264,12 +1347,203 @@ function renderLegend() {
     .map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') + `<span><img src="${icon('chest', BL.CHESTS.gold.col)}" width="16" style="image-rendering:pixelated;vertical-align:-3px"> Treasure chest (you can see them through the fog)</span><span>Hover or tap a square for details.</span>`;
 }
 
+/* ==================== ADMIN PICK-UP & HITCHHIKER'S WHISKED-AWAY RELOCATOR ==================== */
+let carrying = null;
+const seenWhiskIds = new Set();
+const WHISK_STYLES = {
+  tornado: {
+    label: '🌪️ Unscheduled Micro-Tornado',
+    kicker: 'Breadventure Meteorological Advisory · Improbability Level 42',
+    title: 'Whisked Away by an Unscheduled Tornado!',
+    badge: (f, t) => `🌪️ BLOWN FROM ${f} → ${t}`,
+    body: (f, t) => `A small, mildly apologetic cyclone swooped straight through <b>${f}</b>, briefly borrowed your hat, spun you clockwise past a startled sheep, and politely deposited you at <b>${t}</b> — miraculously without spilling a single drop of tea.`
+  },
+  wizard: {
+    label: '🧙 Suspiciously Familiar Wizard',
+    kicker: 'Unauthorised Arcane Relocation · Form 42-Z Waived',
+    title: 'Yoinked by a Passing Wizard!',
+    badge: (f, t) => `🧙 ARCANE YOINK: ${f} → ${t}`,
+    body: (f, t, by) => `A tall wizard wearing starry robes, suspiciously familiar teacher shoes, and far too much confidence scooped you clean off <b>${f}</b> with a casual flick of a staff, muttered something about <i>“experimental calibration”</i>, and plopped you gently down at <b>${t}</b>!${by ? ` (Wait… didn't that wizard look an awful lot like <b>${esc(by)}</b>?)` : ''}`
+  },
+  improbability: {
+    label: '🐋 Infinite Improbability Drive',
+    kicker: 'The Hitchhiker\'s Guide to Breadventure Land · Entry 42',
+    title: 'Sudden Improbability Relocation!',
+    badge: (f, t) => `🐋 PROBABILITY 1 IN 2⁴²: ${f} → ${t}`,
+    body: (f, t) => `For 0.42 seconds, the probability of you still standing on <b>${f}</b> dropped to one in two to the power of a very heavy IGCSE textbook. Alongside a mildly confused bowl of petunias (which thought only, <i>“Oh no, not again”</i>), you popped smoothly into existence at <b>${t}</b>. <b>Don't Panic</b> — you still have your towel.`
+  },
+  pigeon: {
+    label: '🕊️ Giant Delivery Pigeon',
+    kicker: 'Barnaby\'s Express Parcel Mix-Up · First Class',
+    title: 'Misdelivered by Giant Pigeon!',
+    badge: (f, t) => `🕊️ SPECIAL DELIVERY: ${f} → ${t}`,
+    body: (f, t) => `One of Barnaby's unusually muscular carrier pigeons mistook your backpack for an urgent parcel addressed to <b>${t}</b>, hoisted you straight off <b>${f}</b> by your collar, and dropped you neatly on arrival with a deafening, proud <i>“COO!”</i>`
+  },
+  portal: {
+    label: '🌀 3 cm-Off Science Portal',
+    kicker: 'First-Lab Teleportation Incident · 3 cm Calibration Error',
+    title: 'Tumbled Through a 3 cm-Off Portal!',
+    badge: (f, t) => `🌀 WORMHOLE DETOUR: ${f} → ${t}`,
+    body: (f, t) => `Because automated First-Lab drones once shaved 3 cm off the Standard Metre, a stray brass wormhole opened right beneath <b>${f}</b>, whisked you past a humming sourdough starter, and popped you out cleanly at <b>${t}</b> (roughly four minutes early).`
+  },
+  crane: {
+    label: '🛸 Giant Invisible Claw Machine',
+    kicker: 'Cosmic Arcade Intervention · Insert Coin',
+    title: 'Scooped by a Giant Invisible Claw!',
+    badge: (f, t) => `🛸 ARCADE DROP: ${f} → ${t}`,
+    body: (f, t) => `With an ominous arcade <i>CLACK-WHIRR</i>, a gigantic translucent claw descended from the clouds above <b>${f}</b>, miraculously failed to drop you halfway across the lake, and set you down safely at <b>${t}</b> like a prized plushie.`
+  }
+};
+const WHISK_KEYS = Object.keys(WHISK_STYLES);
+
+function canDropAt(k) {
+  const [c, r] = unkey(k), P = PLACES[k];
+  return inMap(c, r) && !isWater(c, r) && !(LAND[T_AT(c, r)] || {}).sealed && !(P && ['locked', 'worldboss', 'cage'].includes(P.type));
+}
+function renderCarryBar() {
+  const bar = $('carryBar'), mw = $('liveMapWrap');
+  if (!bar) return;
+  if (!carrying) {
+    bar.hidden = true;
+    if (mw) mw.classList.remove('carrying');
+    return;
+  }
+  bar.hidden = false;
+  if (mw) mw.classList.add('carrying');
+  const styleVal = carrying.style || 'random';
+  const noteVal = carrying.note || '';
+  bar.innerHTML = `<div class="cb-who">
+      <img src="${carrying.fig}" alt="">
+      <div><b>🧙 Carrying ${esc(carrying.nick)}</b> <span style="color:#fde047">(from ${esc(sqName(carrying.at))})</span>
+      <div style="font-size:12px;color:#e9d5ff;font-weight:600">Click any non-water, non-rock square on the map to drop them there!</div></div>
+    </div>
+    <div class="cb-ctrls">
+      <select id="cbStyle" aria-label="Whisk style">
+        <option value="random" ${styleVal === 'random' ? 'selected' : ''}>🎲 Random Hitchhiker Chaos</option>
+        ${WHISK_KEYS.map(k => `<option value="${k}" ${styleVal === k ? 'selected' : ''}>${WHISK_STYLES[k].label}</option>`).join('')}
+      </select>
+      <input type="text" id="cbNote" maxlength="120" value="${esc(noteVal)}" placeholder="Optional note pinned to collar…">
+      <button type="button" class="btn alt" id="cbLayer" style="padding:4px 8px;font-size:12.5px">${LAYER ? '⬆ Drop on Surface' : '⬇ Drop in Underworld'}</button>
+      <button type="button" class="btn gold" id="cbPrev" style="padding:4px 8px;font-size:12.5px">👁️ Preview</button>
+      <button type="button" class="btn alt" id="cbCancel" style="padding:4px 8px;font-size:12.5px">✕ Cancel</button>
+    </div>`;
+  $('cbStyle').onchange = e => { if (carrying) carrying.style = e.target.value; };
+  $('cbNote').oninput = e => { if (carrying) carrying.note = e.target.value; };
+  $('cbLayer').onclick = () => {
+    const nextL = LAYER ? 0 : 1;
+    peek = nextL === layerOf(S.at) ? null : nextL;
+    renderAll(); renderLegend(); renderCarryBar();
+  };
+  $('cbPrev').onclick = () => {
+    if (!carrying) return;
+    showWhiskPopup({ id: 'preview', from: carrying.at, to: S.at, style: carrying.style || 'random', by: ADV.nick(), note: carrying.note || '' });
+  };
+  $('cbCancel').onclick = () => cancelCarry();
+}
+function startCarry(p) {
+  if (!IS_ADMIN() || !shared || !p) return;
+  carrying = { uid: p.uid, nick: p.nick, fig: p.fig, at: S.people[p.i] || BL.HOME, style: 'random', note: '' };
+  sel = null;
+  $('panel').classList.remove('on');
+  renderCarryBar();
+  renderMap();
+  toast(`🧙 Picked up <b>${esc(p.nick)}</b> — click any walkable square to whisk them there!`);
+}
+function cancelCarry() {
+  if (!carrying) return;
+  carrying = null;
+  renderCarryBar();
+  renderMap();
+}
+async function dropCarriedAt(k) {
+  if (!carrying || !IS_ADMIN() || !shared) return;
+  if (!canDropAt(k)) { toast('⛔ Cannot drop a player into water or solid rock — pick a walkable square!'); return; }
+  const target = Object.assign({}, carrying);
+  carrying = null;
+  renderCarryBar();
+  try {
+    await BL.whiskPlayer(target.uid, k, { style: target.style || 'random', by: ADV.nick(), note: target.note || '' });
+    buildPeople();
+    renderAll();
+    const chosen = target.style === 'random' ? '🎲 Hitchhiker Chaos' : (WHISK_STYLES[target.style] ? WHISK_STYLES[target.style].label : target.style);
+    toast(`✨ Whisked <b>${esc(target.nick)}</b> to <b>${esc(sqName(k))}</b> (${chosen})! They'll see the popup on next sync.`);
+  } catch (e) {
+    toast('Could not whisk player: ' + esc(e && e.message ? e.message : e));
+    renderAll();
+  }
+}
+function showWhiskPopup(w, onDone) {
+  if (!w || typeof ADV === 'undefined' || !ADV.storyPopup) { if (onDone) onDone(); return; }
+  let stKey = w.style;
+  if (!stKey || !WHISK_STYLES[stKey]) {
+    let h = 0; const seed = String(w.id || Date.now());
+    for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    stKey = WHISK_KEYS[h % WHISK_KEYS.length];
+  }
+  const tpl = WHISK_STYLES[stKey];
+  const fmtWhiskPlace = k => {
+    if (!k) return '';
+    if (String(k).startsWith('exp:')) {
+      const xy = String(k).slice(4);
+      const [c, r] = xy.split(',').map(Number);
+      const poi = (typeof BL_EXP !== 'undefined' && BL_EXP.POIS) ? BL_EXP.POIS.find(p => p.c === c && p.r === r) : null;
+      const sub = (typeof BL_EXP !== 'undefined' && BL_EXP.subPlaceAt) ? BL_EXP.subPlaceAt(c, r) : null;
+      return poi ? poi.name : sub ? `${sub.name} (${xy})` : `Mainland (${xy})`;
+    }
+    return sqName(k);
+  };
+  const fromNm = w.from ? fmtWhiskPlace(w.from) : 'somewhere nearby';
+  const toNm = w.to ? fmtWhiskPlace(w.to) : sqName(S.at);
+  const noteBox = w.note ? `<p style="padding:8px 10px;background:#fef08a;border:2px solid #111;color:#111;margin-top:8px"><b>📜 Note pinned to your collar:</b> <i>“${esc(w.note)}”</i></p>` : '';
+  ADV.storyPopup({
+    kicker: tpl.kicker,
+    title: tpl.title,
+    theme: 'clue',
+    panel: '/img/breadventure/px-whisk-away.webp?v=20261215b',
+    panelAlt: 'Whisked away by a magical tornado, wizard hat, bowl of petunias and baffled pigeon',
+    badge: tpl.badge(fromNm.toUpperCase(), toNm.toUpperCase()),
+    body: `<p>${tpl.body(esc(fromNm), esc(toNm), w.by)}</p>${noteBox}<p class="small" style="color:#52525b;margin-top:6px">If you were camped at a boss, your packed camp moves were tucked safely back into your pockets.</p>`,
+    btn: "Don't Panic — look around →",
+    onAction: onDone
+  });
+}
+async function checkPendingWhisk(onDone) {
+  const my = BL.me && BL.me();
+  const w = my && my.whisk;
+  if (!w || !w.id || seenWhiskIds.has(w.id)) { if (onDone) onDone(); return false; }
+  seenWhiskIds.add(w.id);
+  try { await BL.saveMine({ whisk: null }, { raw: true }); } catch (e) {}
+  if (w.to && String(w.to).startsWith('exp:') && typeof BL_SYS !== 'undefined') {
+    const xy = String(w.to).slice(4);
+    const est = BL_SYS.load();
+    est.at = xy;
+    if (!est.visited.includes(xy)) est.visited.push(xy);
+    BL_SYS.save(est);
+    if (typeof BL_EXP !== 'undefined' && BL_EXP.refresh) BL_EXP.refresh();
+  }
+  peek = null;
+  renderAll();
+  renderLegend();
+  centreOnMe();
+  showWhiskPopup(w, onDone);
+  return true;
+}
+
 /* tooltip on hover (mouse only) */
 const tip = $('tip'), wrap = document.querySelector('.mapwrap');
 svg.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
   const pp = e.target.closest && e.target.closest('.pp');
   let k = e.target.dataset && e.target.dataset.k;
+  if (carrying) {
+    if (!k && pp && pp.dataset.k2) k = pp.dataset.k2;
+    if (!k && pp && pp.dataset.p !== undefined) k = pp.dataset.p === 'me' ? S.at : S.people[+pp.dataset.p];
+    if (!k) { tip.style.display = 'none'; return; }
+    const ok = canDropAt(k);
+    tip.innerHTML = ok
+      ? `<b>🌪️ Drop ${esc(carrying.nick)} here</b><small>${esc(sqName(k))} (${k}) · click to whisk!</small>`
+      : `<b>⛔ Can't drop here</b><small>Water or solid rock (${k})</small>`;
+  } else {
   if (pp && pp.dataset.p !== undefined) {
     const me = pp.dataset.p === 'me', p = me ? null : PEOPLE[+pp.dataset.p];
     tip.innerHTML = `<b>${esc(me ? ADV.nick() + ' (you)' : p.nick)}</b><small>Level ${me ? ADV.stats().l : p.lvl} · click for details</small>`;
@@ -1284,6 +1558,7 @@ svg.addEventListener('pointermove', e => {
   if (reachable().has(k)) extra += ' · click to move'; else if (S.moves > 0 && visibleSet().has(k) && walkable(...unkey(k))) extra += ' · click for the way there';
   tip.innerHTML = `<b>${D.name}</b><small>${extra}</small>`;
   }
+  }
   tip.style.display = 'block';
   const b = wrap.getBoundingClientRect(), tw = tip.offsetWidth;
   let lx = e.clientX - b.left + 14, ly = e.clientY - b.top + 14;
@@ -1293,6 +1568,13 @@ svg.addEventListener('pointermove', e => {
 svg.addEventListener('pointerleave', () => tip.style.display = 'none');
 svg.addEventListener('click', e => {
   const pp = e.target.closest && e.target.closest('.pp');
+  if (carrying) {
+    let dk = e.target.dataset && e.target.dataset.k;
+    if (!dk && pp && pp.dataset.k2) dk = pp.dataset.k2;
+    if (!dk && pp && pp.dataset.p !== undefined) dk = pp.dataset.p === 'me' ? S.at : S.people[+pp.dataset.p];
+    if (dk) dropCarriedAt(dk);
+    return;
+  }
   if (pp && pp.dataset.p !== undefined) { sel = null; renderMap(); renderPerson(pp.dataset.p === 'me' ? 'me' : +pp.dataset.p); return; }
   if (pp && pp.dataset.k2) { sel = pp.dataset.k2; renderAll(); return; }
   const k = e.target.dataset && e.target.dataset.k; if (!k) return;
@@ -1301,6 +1583,7 @@ svg.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || /TEXTAREA|INPUT|SELECT/.test((e.target && e.target.tagName) || '')) return;
   if (e.key === 'Escape') {
+    if (carrying) { cancelCarry(); return; }
     if (document.querySelector('.advstory')) return;
     if ($('modal').classList.contains('on')) { $('modal').classList.remove('on'); showNewEmpathy(); return; }
     if ($('spellModal').classList.contains('on')) { $('spellModal').classList.remove('on'); return; }
@@ -1338,7 +1621,7 @@ const UW_DOORS = {
   '14,17': { id: 'UW2', dest: '41,24', short: 'Periodic HQ', label: 'Anhydrous Cavern / Periodic HQ (Shallows)', check: st => (st.guilds && st.guilds.chem >= 2) || (st.bossesDefeated || []).includes('pentahydrate') },
   '12,25': { id: 'UW3', dest: '28,19', short: 'First Lab', label: 'The Buried First Lab (Beneath Lab City)', check: st => (st.firstLabStage || 0) >= 2 }
 };
-const CONTINENT_LIVE = false;
+const CONTINENT_LIVE = true;
 const canOpenContinent = () => IS_STAGING || IS_ADMIN() || (CONTINENT_LIVE && S && S.chapter >= 3);
 function uwDoorState(k) {
   const d = UW_DOORS[k];
@@ -1369,15 +1652,15 @@ const DOOR_BADGE = {
   '18,7': '✨ CONTAINMENT RUNES: NEEDS AN UNDERWORLD BRASS CONDUIT TO RE-LINK'
 };
 const BOSS_PANEL = {
-  '6,2':  '/img/breadventure/px-boss-goblin-panel.jpg?v=20261214j',
-  '2,2':  '/img/breadventure/px-boss-spore-panel.jpg?v=20261214j',
-  '11,2': '/img/breadventure/px-boss-granitus-panel.jpg?v=20261214j',
-  '4,7':  '/img/breadventure/px-boss-hydra-panel.jpg?v=20261214j',
-  '3,10': '/img/breadventure/px-superbug-panel.jpg?v=20261214j',
-  '16,4': '/img/breadventure/px-boss-rustwyrm-panel.jpg?v=20261214j',
-  '17,6': '/img/breadventure/px-boss-halflife-panel.jpg?v=20261214j',
-  '18,21': '/img/breadventure/px-boss-magmaw-panel.jpg?v=20261214j',
-  '4,22': '/img/breadventure/px-boss-kraken-panel.jpg?v=20261214j'
+  '6,2':  '/img/breadventure/px-boss-goblin-panel.webp?v=20261214j',
+  '2,2':  '/img/breadventure/px-boss-spore-panel.webp?v=20261214j',
+  '11,2': '/img/breadventure/px-boss-granitus-panel.webp?v=20261214j',
+  '4,7':  '/img/breadventure/px-boss-hydra-panel.webp?v=20261214j',
+  '3,10': '/img/breadventure/px-superbug-panel.webp?v=20261214j',
+  '16,4': '/img/breadventure/px-boss-rustwyrm-panel.webp?v=20261214j',
+  '17,6': '/img/breadventure/px-boss-halflife-panel.webp?v=20261214j',
+  '18,21': '/img/breadventure/px-boss-magmaw-panel.webp?v=20261214j',
+  '4,22': '/img/breadventure/px-boss-kraken-panel.webp?v=20261214j'
 };
 function openStoryScene(k) {
   const P = PLACES[k]; if (!P || !ADV.storyPopup) return;
@@ -1387,7 +1670,7 @@ function openStoryScene(k) {
       kicker: 'Chapter 2 · The Cakelab',
       title: 'Professor Cake\'s Secret',
       theme: 'clue',
-      panel: '/img/breadventure/px-ch2-cakelab-panel.jpg?v=20261214j',
+      panel: '/img/breadventure/px-ch2-cakelab-panel.webp?v=20261214j',
       panelAlt: 'Professor Cake in the Cakelab missing his left goggle with yellow sulphur on his sleeve',
       speaker: 'Professor Cake · Exhausted Caretaker',
       portrait: icon('prof'),
@@ -1403,7 +1686,7 @@ function openStoryScene(k) {
       kicker: 'Chapter 2 · The Cakelab',
       title: 'Professor Cake Is Back… Mostly',
       theme: 'clue',
-      panel: '/img/breadventure/px-ch2-cakelab-panel.jpg?v=20261214j',
+      panel: '/img/breadventure/px-ch2-cakelab-panel.webp?v=20261214j',
       panelAlt: 'Professor Cake fussing nervously with a copper kettle inside the Cakelab, missing his left goggle',
       speaker: 'Professor Cake · Suspiciously Evasive',
       portrait: icon('prof'),
@@ -1434,7 +1717,7 @@ function openStoryScene(k) {
       kicker: 'Underworld Discovery · Cracked Seal',
       title: 'The First-Lab Vent Pipe',
       theme: 'under',
-      panel: '/img/breadventure/px-ch2-underworld-seal.jpg?v=20261214j',
+      panel: '/img/breadventure/px-ch2-underworld-seal.webp?v=20261214j',
       panelAlt: 'Cracked First-Lab Vent Pipe, loose brass conduit, Professor Cake cracked goggle & Magmaw in the Underworld',
       badge: '🔎 CLUE FOUND: Professor Cake\'s Missing Left Goggle + Brass Conduit',
       body: `<p>The immense brass pipe stamped <b>FIRST LAB · GEOTHERMAL MAIN · DO NOT BLOCK</b> rattles violently where a fresh hairline fracture vents volcanic sulphur.</p>
@@ -1449,7 +1732,7 @@ function openStoryScene(k) {
       kicker: gotCond && S.chapter >= 3 ? 'Chapter 3 · Bridge Blueprints Ready' : 'Foreshadowing · Across the Sea Mist',
       title: 'The Broken Bridge',
       theme: 'dusk',
-      panel: '/img/breadventure/px-ch2-vance-bridge.jpg?v=20261214j',
+      panel: '/img/breadventure/px-ch2-vance-bridge.webp?v=20261214j',
       panelAlt: 'Prefect Vance standing across the snapped Broken Bridge in front of Deep Fungal Woods',
       speaker: 'Prefect Vance · Crammer\'s Guild Operative',
       portrait: vancePortrait,
@@ -1465,16 +1748,21 @@ function openStoryScene(k) {
       ],
       btn: 'Step back from the edge →'
     });
-  } else if (k === '18,7' && ((S.visited || []).includes('13,23') || !!(S.sightsSeen && S.sightsSeen['13,23']))) {
+  } else if (k === '18,7') {
+    const gotCond = (S.visited || []).includes('13,23') || !!(S.sightsSeen && S.sightsSeen['13,23']);
     ADV.storyPopup({
-      kicker: S.chapter >= 3 ? 'Chapter 3 · Ancient Gate Resonating' : 'Cakeland Border · Brass Conduit Match',
+      kicker: gotCond ? (S.chapter >= 3 ? 'Chapter 3 · Ancient Gate Resonating' : 'Cakeland Border · Brass Conduit Match') : 'Cakeland East Border · Year 0 Containment Arch',
       title: 'The Ancient Gate',
       theme: 'dusk',
-      panel: '/img/breadventure/px-ancient-gate.jpg?v=20261215',
-      panelAlt: 'Ancient stone archway glowing with blue Year 0 containment runes overlooking the eastern sea channel',
-      badge: S.chapter >= 3 ? '✓ BRASS CONDUIT FITS THE CONTAINMENT RUNES!' : '🔧 BRASS CONDUIT RECOVERED — CALM CH. 2 MISCONCEPTIONS TO OPEN',
-      body: `<p>As you hold up the First-Lab <b>brass conduit</b> recovered from the Underworld Vent Pipe, the blue Year 0 containment runes along the Ancient Gate flare brightly in resonance.</p>
-        <p>${S.chapter >= 3 ? 'The eastern crossing toward <b>Copper Sulphate Shallows</b> and <b>The Cracking Oil-Fields</b> is aligned and ready for the mainland opening!' : 'Professor Cake\'s blueprints match the conduit sockets cleanly — calm the three waking Chapter 2 Misconceptions across Cakeland to complete the crossing.'}</p>`,
+      panel: '/img/breadventure/px-ancient-gate.webp?v=20261215',
+      panelAlt: 'Ancient stone archway inlaid with glowing blue Year 0 containment runes overlooking the eastern sea channel toward Copper Sulphate Shallows',
+      badge: gotCond
+        ? (S.chapter >= 3 ? '✓ BRASS CONDUIT FITS THE CONTAINMENT RUNES!' : '🔧 BRASS CONDUIT RECOVERED — CALM CH. 2 MISCONCEPTIONS TO OPEN')
+        : '✨ SEALED WITH YEAR 0 CONTAINMENT RUNES · NEEDS UNDERWORLD BRASS CONDUIT',
+      body: gotCond
+        ? `<p>As you hold up the First-Lab <b>brass conduit</b> recovered from the Underworld Vent Pipe, the blue Year 0 containment runes along the Ancient Gate flare brightly in resonance.</p>
+          <p>${S.chapter >= 3 ? 'The eastern crossing toward <b>Copper Sulphate Shallows</b> and <b>The Cracking Oil-Fields</b> is aligned and ready for the mainland opening!' : 'Professor Cake\'s blueprints match the conduit sockets cleanly — calm the three waking Chapter 2 Misconceptions across Cakeland to complete the crossing.'}</p>`
+        : `<p>${P.text}</p><p>An empty circular brass socket sits beside the glowing Year 0 runes, pointing east across the water towards turquoise crystal flats and distant refinery towers. Rumour says a spare <b>First-Lab brass conduit</b> still lies down in the Underworld beneath the Abandoned Mine.</p>`,
       btn: 'Note in field journal →'
     });
   } else if (k === '7,0') {
@@ -1482,7 +1770,7 @@ function openStoryScene(k) {
       kicker: 'The Pre-Spec Trio · Chemistry & Calorimetry',
       title: 'Crumbmaw the Dragon',
       theme: 'dusk',
-      panel: '/img/breadventure/px-crumbmaw-sleep.jpg?v=20261215',
+      panel: '/img/breadventure/px-crumbmaw-sleep.webp?v=20261215',
       panelAlt: 'Crumbmaw snoozing peacefully curled around a towering cake hoard in snowy Cold Store Hills',
       badge: '🔥 GOLD = 0 kJ/g · CAKE = GLORIOUS CHEMICAL ENERGY',
       body: `<p>${P.text}</p><p>Ancient scorch marks ring the Cold Store snow. For 1,000 years the Cake bloodline quietly hauled Revision Sponges up here on solstices to keep the Calorimetric Dragon in balance — until the Underworld Seal cracked.</p>`,
@@ -1494,7 +1782,8 @@ function openStoryScene(k) {
       kicker: freed ? 'Chapter 1 Complete · Empty Cage' : `Chapter 1 Objective · ${ADV.keys()}/3 Key Pieces`,
       title: P.name,
       theme: freed ? 'clue' : 'dusk',
-      pics: [{ src: icon('prof'), w: 96, alt: 'Professor Cake', style: freed ? 'opacity:.35;filter:grayscale(1)' : '' }],
+      panel: freed ? '/img/breadventure/px-ch1-freed-panel.webp?v=20261215' : '/img/breadventure/px-ch1-intro-panel.webp?v=20261215',
+      panelAlt: freed ? 'Professor Cake freed from the iron cage' : 'Cold Store Hills where Professor Cake is held in an iron cage',
       badge: freed ? '✓ UNLOCKED: THANK-YOU NOTE SMUDGED WITH VOLCANIC ASH' : `🔑 KEY PIECES HELD: ${ADV.keys()}/3`,
       body: freed
         ? `<p>The iron door hangs wide open. Taped to the bars is a hastily scribbled note from Professor Cake — smudged with a suspicious streak of yellow volcanic sulphur.</p><p><i>“Back at the Cakelab! Do NOT go digging down the Abandoned Mine while I sort out my… totally normal lab equipment!”</i></p>`
@@ -1549,7 +1838,7 @@ const hurtMe = h => { if (FX().armour) h = Math.max(1, Math.round(h * (1 - FX().
 const fightStr = sci => {
   const s = ADV.stats();
   const eff = sci === 'b' ? Math.max(s.str, s.hp - 7 - s.l) : sci === 'c' ? Math.max(s.str, ADV.BASE.str + s.l + s.mag) : s.str;
-  return (eff + (S.aura ? 5 : 0)) * (S.fizz ? 1.5 : 1);
+  return (eff + (S.titan ? 10 : S.aura ? 5 : 0)) * (S.fizz ? 1.5 : 1);
 };
 const pause = ms => new Promise(r => setTimeout(r, ms));
 async function walk(steps) {
@@ -1582,11 +1871,18 @@ async function arrive(k, from, mvKind) {
     LOG('•', `Broke camp (${n} move${n > 1 ? 's' : ''} back)`);
   }
   S.at = k; if (!S.visited.includes(k)) S.visited.push(k);
-  if (chestAt(k)) { await openChest(k); return true; }
+  if (chestAt(k)) {
+    await openChest(k);
+    if (layerOf(k) === 0 && k === roamK() && S.wrestleDay !== QE.TODAY) {
+      const rm = curRoamer();
+      toast(`✨ <b>${esc(rm.name)}</b> is right here too! Click their sprite to start the encounter.`);
+    }
+    return true;
+  }
   if (layerOf(k) === 0 && k === roamK() && k !== from) {
     const rm = curRoamer();
     if (S.wrestleDay === QE.TODAY) {
-      toast(`${ui('sword')} <b>${esc(rm.name)}</b> is resting here. You've already completed today's roaming encounter!`);
+      toast(`${ui('sword')} <b>${esc(rm.name)}</b> is resting here. You've already met today's travelling visitor!`);
     } else if (ADV.storyPopup) {
       ADV.storyPopup({
         kicker: 'Roaming Visitor · Daily Cakeland Rotation',
@@ -1687,7 +1983,7 @@ async function arrive(k, from, mvKind) {
       kicker: 'Underworld Discovery · Safe Camp',
       title: 'The Thermal Springs',
       theme: 'under',
-      panel: '/img/breadventure/px-thermal-springs.jpg?v=20261215',
+      panel: '/img/breadventure/px-thermal-springs.webp?v=20261215',
       panelAlt: 'Warm turquoise Thermal Springs underground camp with glowing lanterns, Mole-Folk Stall and steaming kettle',
       badge: '♨️ SAFE GROUND · NO WILD CRITTERS · REST, BUY BREWS & SEARCH THE SPRING',
       body: `<p>Warm geothermal mist rises off clear mineral pools lit by miners' lanterns. No wild critters dare wander in here.</p>
@@ -1753,7 +2049,12 @@ function fightMonster(k) {
   return new Promise(resolve => {
     const P = PLACES[k], L = (P.science || 'b').toUpperCase(), keys = new Set();
     QE.allSubs().filter(s => s.L === L).forEach(s => s.keys.forEach(x => keys.add(x)));
-    const pool = QE.buildMission(keys), q = QE.inst(pool[Math.floor(Math.random() * pool.length)]);   // buildMission now returns questions in level order, so pick from all of them
+    let pool = QE.buildMission(keys);
+    if (!pool || !pool.length) pool = QUESTIONS.filter(x => x.s && x.s[0] === L.toLowerCase() && (Array.isArray(x.o) || x.tf !== undefined));
+    if (!pool.length) pool = QUESTIONS.filter(x => Array.isArray(x.o) || x.tf !== undefined);
+    const rawQ = pool[Math.floor(Math.random() * pool.length)];
+    if (!rawQ) { resolve(); return; }
+    const q = QE.inst(rawQ);   // buildMission returns questions in level order, so pick from all of them
     const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : sh(q.o.map((o, j) => [o, j === 0]));
     if (q.svg && typeof DQ !== 'undefined') opts = DQ.order(opts, o => o[0]).opts;
@@ -1860,6 +2161,10 @@ function noteConnError(step, e) {
 }
 function lockOffline(step, e) {
   shared = false; conn = 'offline';
+  if ($('dunModal')) $('dunModal').classList.remove('on');
+  if ($('spellModal')) $('spellModal').classList.remove('on');
+  if (window._blRoomKey) { document.removeEventListener('keydown', window._blRoomKey); window._blRoomKey = null; }
+  QE.busy = false;
   noteConnError(step, e);
   gate('<b>Connectivity issue — view-only mode.</b> You can look around the map, but moves and actions are paused so nothing gets lost. <button class="btn" id="retryConn">Try again</button> <a href="#netDiag" style="color:inherit;font-weight:700;font-size:14px">See what failed ↓</a>', 'err');
   if ($('retryConn')) $('retryConn').onclick = () => { claimTab(); starting = false; start(true); };
@@ -1884,7 +2189,7 @@ function persist(extraOpts = {}) {
     if (!shared || !isActiveTab()) return false;
     if (BL.world && syncedWorldDay && BL.world.day !== syncedWorldDay) return false;   // world rolled over at midnight: don't clobber new day
     const sMax = ADV.stats();
-    const fields = { at: S.at, visited: S.visited.slice(), moves: Math.max(0, Math.min(10, S.moves - (S.bonus || 0))), bonus: S.bonus || null, camp: S.camp || null, dens: S.dens || {}, restDay: S.restDay || null, puddleDay: S.puddleDay || null, wrestleDay: S.wrestleDay || null, mana: S.mana || 0, shield: !!S.shield, lifted: S.lifted || [], delve: S.delve || {}, depth: S.depth || {}, under: !!S.under, aura: !!S.aura, fizz: !!S.fizz, calm: !!S.calm };
+    const fields = { at: S.at, visited: S.visited.slice(), moves: Math.max(0, Math.min(10, S.moves - (S.bonus || 0))), bonus: S.bonus || null, camp: S.camp || null, dens: S.dens || {}, restDay: S.restDay || null, puddleDay: S.puddleDay || null, wrestleDay: S.wrestleDay || null, mana: S.mana || 0, shield: !!S.shield, lifted: S.lifted || [], delve: S.delve || {}, depth: S.depth || {}, under: !!S.under, aura: !!S.aura, fizz: !!S.fizz, calm: !!S.calm, titan: !!S.titan };
     const opts = { bonusSpent: (savedBonus || 0) - (S.bonus || 0) };
     if (extraOpts.healthSet != null) {
       fields.health = extraOpts.healthSet;
@@ -1934,9 +2239,11 @@ async function ride(to) {
   if (!shared || !isActiveTab() || actionBusy) return;
   actionBusy = true;
   const prevAt = S.at;
-  S.at = to; if (!S.visited.includes(to)) S.visited.push(to); sel = null; peek = null;
-  const ok = await persist();
-  actionBusy = false;
+  let ok = false;
+  try {
+    S.at = to; if (!S.visited.includes(to)) S.visited.push(to); sel = null; peek = null;
+    ok = await persist();
+  } finally { actionBusy = false; }
   if (!ok) { S.at = prevAt; renderAll(); return; }
   renderAll(); renderLegend(); centreOnMe(); window.scrollTo({ top: 0 });
   LOG('•', layerOf(to) ? 'Took the lift down to the Underworld' : 'Took the lift back up');
@@ -1946,7 +2253,7 @@ async function ride(to) {
       kicker: 'Year 800 Mine Breakthrough · Beneath Cakeland',
       title: 'Welcome to the Underworld',
       theme: 'under',
-      panel: '/img/breadventure/px-underworld-intro.jpg?v=20261214j',
+      panel: '/img/breadventure/px-underworld-intro.webp?v=20261214j',
       panelAlt: 'The rusty Mine Lift arriving in the glowing Underworld caverns beneath Cakeland',
       badge: '⛏️ 12 CAVERNS · 2 MYTHIC BOSSES · 2 DUNGEONS · THERMAL SPRINGS CAMP',
       body: `<p>The rusty cage rattles past 300 million years of rock until warm sulphur air rushes up from below. Somewhere in these caverns wait <b>Magmaw</b>, <b>The Crude Kraken</b>, two deep dungeons, five sealed First-Lab blast doors — and the truth about why Professor Cake smells of sulphur.</p>
@@ -1966,8 +2273,10 @@ function fromShared() {
   if (S.chapter < 3 && S.ch3Seen) S.ch3Seen = false;         // rolled back below Chapter 3: replay the Chapter 3 reveal when they earn it
   S.day = BL.dayNum(w.day); S.dayNo = S.day - BL.dayNum(w.started || w.day) + 1;
   Object.assign(S, { at: st.at || BL.HOME, health: st.health, mana: st.mana || 0, moves: BL.movesOf(st), bonus: st.bonus || 0, visited: st.visited || [BL.HOME], lifted: st.lifted || [],
-    shield: !!st.shield, aura: !!st.aura, fizz: !!st.fizz, calm: !!st.calm, dens: st.dens || {}, delve: st.delve || {}, depth: st.depth || {}, under: !!st.under, brews: st.brews || {}, report: st.report || null, reportDay: st.reportDay || null, big: !!st.big,
+    shield: !!st.shield, aura: !!st.aura, fizz: !!st.fizz, calm: !!st.calm, titan: !!st.titan, dens: st.dens || {}, delve: st.delve || {}, depth: st.depth || {}, under: !!st.under, brews: st.brews || {}, report: st.report || null, reportDay: st.reportDay || null, big: !!st.big,
     camp: st.camp && st.camp.day === w.day && st.at === st.camp.k ? st.camp : null, restDay: st.restDay || null, puddleDay: st.puddleDay || null, wrestleDay: st.wrestleDay || null });
+  /* Auto-rescue if a corrupted/legacy saved coordinate ever lands in water or out of bounds */
+  { const [ac, ar] = unkey(S.at || BL.HOME); if (isNaN(ac) || isNaN(ar) || !inMap(ac, ar) || isWater(ac, ar) || (LAND[T_AT(ac, ar)] || {}).sealed) { S.at = BL.HOME; if (!S.visited.includes(BL.HOME)) S.visited.push(BL.HOME); } }
   S.plan = [];   // (no more planning: kept empty for older readers)
   refreshMe(); adminTopUp();
   savedHealth = S.health; savedBrews = Object.assign({}, S.brews || {}); savedBonus = S.bonus || 0;
@@ -2017,6 +2326,7 @@ async function syncWorld() {
       msgs.forEach((m, i) => setTimeout(() => toast(esc(m)), i * 1200));
     }
     renderAll();
+    await checkPendingWhisk();
   } catch (e) { /* transient background poll glitch: keep current view; actual moves check saveMine */ }
 }
 function startPolling() {
@@ -2077,11 +2387,11 @@ function showJournal() {
   const sights = [['13,23', 'First-Lab Vent Pipe (Cake\'s Goggle)'], ['0,4', 'Broken Bridge (Prefect Vance)'], ['7,0', 'Crumbmaw Asleep (Cold Store)'], ['13,18', 'The Crystal Arch'], ['10,24', 'The Great Fossil'], ['3,27', 'The Giant Geode'], ['8,28', 'The Root Tangle'], ['0,19', 'West Blast Door'], ['14,17', 'Gallery Blast Door'], ['12,25', 'Deep Vault Door'], ['3,31', 'Flooded Door'], ['16,31', 'The Great Rockfall'], ['18,7', 'The Ancient Gate']];
   const discoveredSights = sights.filter(([k]) => vis.has(k) || visited.has(k));
   const JOURNAL_COMICS = [
-    { num: 1, title: '#1 · 3 cm Standard Metre', img: '/img/breadventure/px-comic-01-panel.jpg?v=20261215', unlock: () => S.chapter >= 1, note: 'Junior Tech Log (T−48h): Maintenance drones shaved 3 cm off the Standard Metre! Every Lab City doorway is slightly too short, and Clockfields pendulums run 4 minutes early.' },
-    { num: 2, title: '#2 · Specific Heat Tea', img: '/img/breadventure/px-comic-02-panel.jpg?v=20261215', unlock: () => calmed.length >= 1 || S.chapter >= 2, note: 'Junior Tech Log (T−44h): Aluminium kettle boiled way faster than the high-specific-heat water flask — scorching the desk and startling the humming sourdough starter.' },
-    { num: 4, title: '#4 · M.A.R.V.-42 & Sourdough', img: '/img/breadventure/px-comic-04-panel.jpg?v=20261215', unlock: () => S.chapter >= 2 || !!S.under, note: 'Junior Tech Log (T−36h): Locked in the dark First-Lab cellar for 1,000 years with a dripping pipe and a humming sourdough starter, M.A.R.V.-42 grew deeply philosophical.' },
-    { num: 7, title: '#7 · Year 0 Great Schism', img: '/img/breadventure/px-comic-07-panel.jpg?v=20261215', unlock: () => !!S.under || foundSeal, note: 'Junior Tech Log (T−24h): Inspector Rote slammed the Emergency Lockdown lever mid-cycle while Archimedes Cake yelled to stop — rupturing the Containment Vessel!' },
-    { num: 14, title: '#14 · Torn Final Chapter', img: '/img/breadventure/px-comic-14-panel.jpg?v=20261215', unlock: () => foundSeal || S.chapter >= 3, note: 'A. Cake\'s Journal (T−0h): Rote tore the final chapter out of the Unified Textbook. Scavengers later built Lab City from scattered Bio, Chem & Phys pages — forgetting they were once one book.' }
+    { num: 1, title: '#1 · 3 cm Standard Metre', img: '/img/breadventure/px-comic-01-panel.webp?v=20261215', unlock: () => S.chapter >= 1, note: 'Junior Tech Log (T−48h): Maintenance drones shaved 3 cm off the Standard Metre! Every Lab City doorway is slightly too short, and Clockfields pendulums run 4 minutes early.' },
+    { num: 2, title: '#2 · Specific Heat Tea', img: '/img/breadventure/px-comic-02-panel.webp?v=20261215', unlock: () => calmed.length >= 1 || S.chapter >= 2, note: 'Junior Tech Log (T−44h): Aluminium kettle boiled way faster than the high-specific-heat water flask — scorching the desk and startling the humming sourdough starter.' },
+    { num: 4, title: '#4 · M.A.R.V.-42 & Sourdough', img: '/img/breadventure/px-comic-04-panel.webp?v=20261215', unlock: () => S.chapter >= 2 || !!S.under, note: 'Junior Tech Log (T−36h): Locked in the dark First-Lab cellar for 1,000 years with a dripping pipe and a humming sourdough starter, M.A.R.V.-42 grew deeply philosophical.' },
+    { num: 7, title: '#7 · Year 0 Great Schism', img: '/img/breadventure/px-comic-07-panel.webp?v=20261215', unlock: () => !!S.under || foundSeal, note: 'Junior Tech Log (T−24h): Inspector Rote slammed the Emergency Lockdown lever mid-cycle while Archimedes Cake yelled to stop — rupturing the Containment Vessel!' },
+    { num: 14, title: '#14 · Torn Final Chapter', img: '/img/breadventure/px-comic-14-panel.webp?v=20261215', unlock: () => foundSeal || S.chapter >= 3, note: 'A. Cake\'s Journal (T−0h): Rote tore the final chapter out of the Unified Textbook. Scavengers later built Lab City from scattered Bio, Chem & Phys pages — forgetting they were once one book.' }
   ];
   const unlockedComics = JOURNAL_COMICS.filter(c => IS_ADMIN() || c.unlock());
   const body = `
@@ -2145,7 +2455,7 @@ function showJournal() {
     if (id === 'ch1') ADV.storyIntro();
     else if (id === 'ch2') ADV.storyRescue();
     else if (id === 'ch3') ADV.storyChapter3(null, foundSeal);
-    else if (id === 'under') { S.underIntroSeen = false; ADV.storyPopup({ kicker: 'Year 800 Mine Breakthrough · Beneath Cakeland', title: 'Welcome to the Underworld', theme: 'under', panel: '/img/breadventure/px-underworld-intro.jpg?v=20261214j', panelAlt: 'The rusty Mine Lift arriving in the Underworld caverns', badge: '⛏️ 12 CAVERNS · 2 MYTHIC BOSSES · 2 DUNGEONS · THERMAL SPRINGS CAMP', body: `<p>The rusty cage rattles past 300 million years of rock until warm sulphur air rushes up from below. Somewhere in these caverns wait <b>Magmaw</b>, <b>The Crude Kraken</b>, two deep dungeons, five sealed First-Lab blast doors — and the truth about why Professor Cake smells of sulphur.</p><p>Look south for the glowing <b>Thermal Springs</b> safe camp if you need to rest or buy brews. Ride the Mine Lift back up to daylight any time for free.</p>`, btn: 'Back to the map →' }); S.underIntroSeen = true; ADV.save(); }
+    else if (id === 'under') { S.underIntroSeen = false; ADV.storyPopup({ kicker: 'Year 800 Mine Breakthrough · Beneath Cakeland', title: 'Welcome to the Underworld', theme: 'under', panel: '/img/breadventure/px-underworld-intro.webp?v=20261214j', panelAlt: 'The rusty Mine Lift arriving in the Underworld caverns', badge: '⛏️ 12 CAVERNS · 2 MYTHIC BOSSES · 2 DUNGEONS · THERMAL SPRINGS CAMP', body: `<p>The rusty cage rattles past 300 million years of rock until warm sulphur air rushes up from below. Somewhere in these caverns wait <b>Magmaw</b>, <b>The Crude Kraken</b>, two deep dungeons, five sealed First-Lab blast doors — and the truth about why Professor Cake smells of sulphur.</p><p>Look south for the glowing <b>Thermal Springs</b> safe camp if you need to rest or buy brews. Ride the Mine Lift back up to daylight any time for free.</p>`, btn: 'Back to the map →' }); S.underIntroSeen = true; ADV.save(); }
   });
   m.querySelectorAll('[data-jscene]').forEach(b => b.onclick = () => {
     const k = b.dataset.jscene;
@@ -2174,7 +2484,7 @@ function showReport() {
   const rawLines = S.report ? BL.safeReport(S.report) : FIRST_REPORT;
   const hasNewLoot = rawLines.some(l => /defeated!|item|chest/i.test(l));
   $('repTitle').innerHTML = `${ui('scroll', 22)} Morning Dispatch · Day ${S.dayNo || 1}`;
-  $('report').innerHTML = `<div style="margin:0 0 10px;border:2px solid #facc15;border-radius:4px;overflow:hidden"><img src="/img/breadventure/px-morning-dispatch.jpg?v=20261215" alt="Sunrise over Cakeland Island with carrier pigeons bringing the Morning Dispatch" style="display:block;width:100%;max-height:145px;object-fit:cover;image-rendering:pixelated"></div>`
+  $('report').innerHTML = `<div style="margin:0 0 10px;border:2px solid #facc15;border-radius:4px;overflow:hidden"><img src="/img/breadventure/px-morning-dispatch.webp?v=20261215" alt="Sunrise over Cakeland Island with carrier pigeons bringing the Morning Dispatch" style="display:block;width:100%;max-height:145px;object-fit:cover;image-rendering:pixelated"></div>`
     + `<div style="display:flex;gap:10px;align-items:center;background:#1c1917;border:1.5px solid #facc15;padding:8px 10px;margin-bottom:10px;font-family:Barlow,Arial,sans-serif">
       <img src="${icon(S.chapter >= 2 ? 'prof' : 'dragonzz')}" width="44" style="image-rendering:pixelated;flex:none" alt="">
       <div style="font-size:13px;line-height:1.35">
@@ -2315,10 +2625,13 @@ async function start(manual) {
       else showReport(); };
     const foundSeal = (S.visited || []).includes('13,23');
     const afterRescue = () => ch3Now ? ADV.storyChapter3(showRep, foundSeal) : showRep();
-    if (!S.storySeen) ADV.storyIntro(() => rescueNow ? ADV.storyRescue(afterRescue) : afterRescue());
-    else if (rescueNow) ADV.storyRescue(afterRescue);
-    else if (ch3Now) ADV.storyChapter3(showRep, foundSeal);
-    else showRep();
+    const afterWhisk = () => {
+      if (!S.storySeen) ADV.storyIntro(() => rescueNow ? ADV.storyRescue(afterRescue) : afterRescue());
+      else if (rescueNow) ADV.storyRescue(afterRescue);
+      else if (ch3Now) ADV.storyChapter3(showRep, foundSeal);
+      else showRep();
+    };
+    await checkPendingWhisk(afterWhisk);
   } catch (e) {
     console.error('Breadventure Land', e);
     lockOffline(e && e.step ? e.step : 'Connecting to Breadventure Land', e);
@@ -2339,6 +2652,7 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
   const wrap = $('expWrap'), liveWrap = $('liveMapWrap'), liveHud = $('hud'), liveLegend = $('legend');
   let mounted = false, autoOpened = false;
   function setLiveVisible(show) {
+    if (!show && typeof cancelCarry === 'function') cancelCarry();
     if (liveWrap) liveWrap.hidden = !show;
     if (liveHud) liveHud.hidden = !show;
     if (liveLegend) liveLegend.hidden = !show;
@@ -2367,7 +2681,7 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
       const bar = document.createElement('div');
       bar.id = 'expLaunchBanner';
       bar.style.cssText = 'margin:0 0 8px;padding:7px 11px;background:#fef9c3;border:2px solid #111;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px';
-      bar.innerHTML = '<span><b>🗺️ Chapters 3–11 Expanded Continent (60×38)</b> ready on staging / Chapter 3+</span><button type="button" class="btn gold" id="expLaunchBtn" style="padding:4px 10px;font-size:13px">Enter Expanded Continent →</button>';
+      bar.innerHTML = '<span><b>🗺️ The Mainland &amp; Lab City</b> — The Broken Bridge &amp; Ancient Gate are open across the Great Inland Lake!</span><button type="button" class="btn gold" id="expLaunchBtn" style="padding:4px 10px;font-size:13px">Travel to the Mainland →</button>';
       liveWrap.parentNode.insertBefore(bar, liveWrap);
       bar.querySelector('#expLaunchBtn').onclick = openExp;
       if (mounted) { bar.hidden = true; bar.style.display = 'none'; }

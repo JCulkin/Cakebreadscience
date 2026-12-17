@@ -116,8 +116,11 @@ tr.overdue td{background:#fef2f2}tr.overdue:hover td{background:#fee2e2}
 .pp-adm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:860px){.pp-adm-grid{grid-template-columns:1fr}}
 .pp-adm-col{background:var(--soft);border:1.5px solid var(--ink);padding:10px 12px}
-.pp-adm-row{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #e2ddd0}
+.pp-adm-row{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #e2ddd0}
 .pp-adm-row:first-of-type{border-top:0;padding-top:2px}
+.pp-adm-acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.pp-adm-editing{background:#fffbeb;border:2px solid #d97706 !important;border-radius:4px;padding:8px !important;margin:4px 0}
+.pp-adm-edit-fields{width:100%}
 .pp-mat td.c,.pp-mat th.c{text-align:center}
 .pp-cell{width:30px;height:28px;border:1.5px solid #111;border-radius:4px;font:900 14px/1 Barlow,Arial;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .pp-cell.ok{background:#16a34a;color:#fff;border-color:#14532d}

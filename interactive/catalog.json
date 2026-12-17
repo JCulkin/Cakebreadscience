@@ -1,8 +1,9 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-16",
   "owner": "Interactives chat (/interactive/*)",
+  "hub": "/interactive/",
   "course": "Pearson Edexcel International GCSE Science (Double Award, 4SD0 / 4SS0) + Maths",
-  "schemaNote": "Single machine-readable database with a strict split between INTERACTIVES (standalone /interactive/* pages linked across the site) and WIDGETS (smaller data-comp applets in lessons/assets/{bio,chem}.js that live strictly inside Class Slides and Revision Notes — e.g. enzyme-denat, membrane-lab, carbon-trio, conduct-test). Other chats query this file to link, embed, or check spec coverage without duplicating work. Never embed third-party iframes (school filter allowlist).",
+  "schemaNote": "Single machine-readable database with a strict split between INTERACTIVES (standalone /interactive/* pages linked from the /interactive/ hub and across the site), WIDGETS (smaller data-comp applets in lessons/assets/{bio,chem}.js inside Class Slides and Revision Notes — e.g. enzyme-denat, membrane-lab, diff-temp, sav-lab, carbon-trio, conduct-test), and INLINE DECK INTERACTIVES (bespoke interactive slides authored directly inside specific draft/deck.html files). Other chats query this file to link, embed, or check spec coverage without duplicating work. Never embed third-party iframes (school filter allowlist).",
   "standalone": [
     {
       "id": "cell-game",
@@ -315,7 +316,56 @@
     { "comp": "spec-rolo", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2b"], "type": "explorer", "status": "strong", "notes": "Specialised cells Diagram vs Real Micrograph Rolodex." },
     { "comp": "kingdom-quiz", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B1b"], "type": "quiz", "status": "strong", "notes": "16-organism photo classification quiz." },
     { "comp": "enzyme-denat", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2c", "B2.10", "B2.11", "B2.13"], "type": "widget", "status": "live", "notes": "Signed off 2 Dec 2026 — compact lesson widget (Bio 2c Slides & Notes): distinct active-site/substrate shapes for Amylase (square/rect), Pepsin (V-notch/diamond), Lipase (round/globule), permanent heat denaturation + cool-to-37 test, and live Temp/pH rate graphs." },
-    { "comp": "membrane-lab", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.15", "B2.16"], "type": "widget", "status": "live", "notes": "Signed off 2 Dec 2026 — full-width membrane lab (Bio 2d Slides & Notes) with centred animated two-tone balance bar, Osmosis/Diffusion/Active transport (+ATP toggle), and Gradient & Temp sliders." }
+    { "comp": "membrane-lab", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.15", "B2.16"], "type": "widget", "status": "live", "notes": "Signed off 2 Dec 2026 & refined Dec 2026 — full-width membrane lab (Bio 2d Slide 4 & Notes) with continuous gap-free phospholipid bilayer, H2O + golden sugar hexagons, muted dividers for Diffusion / Active transport (+ATP toggle), centred animated two-tone balance bar, and crisp clientWidth/clientHeight scaling across projector mode and /lessons/diff/." },
+    { "comp": "diff-temp", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16"], "type": "widget", "status": "staging", "notes": "Animated Cold vs Hot diffusion particles (Bio 2d Slide 10 & Notes): 12 red particles per side with organic non-grid placement and Maxwell-Boltzmann speed spread; Step 0 shows frozen particles with varied-length velocity arrows, Step 1 (click slide / arrow key) hides arrows and animates elastic wall & particle-particle collisions (~3x faster in Hot); Play/Arrows toggle button in Revision Notes and /lessons/diff/." },
+    { "comp": "diff-distance", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16"], "type": "widget", "status": "staging", "notes": "Animated Short vs Long Diffusion Distance race (Bio 2d Slide 11 & Notes): two side-by-side tracks with identical starting red particles on the left crossing a thin (1x) vs 5x thicker permeable barrier starting at the exact same x-position via identical random-walk scattering physics, with live FAST/SLOW arrival counters, elapsed timer, and Play/Pause + Reset controls." },
+    { "comp": "sav-lab", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16", "B2.17"], "type": "widget", "status": "staging", "notes": "3D Surface Area : Volume Explorer (Bio 2d Slide 18 & Notes): rotatable true-scale 3D cubes across 1, 2, 3, 4, 5, 6, and 8 cm (showing SA:V drop from 6:1 through 1:1 down to 0.75:1), smooth Cut-into-1-cm animation lighting up newly exposed coral-red inner faces while volume stays identical, and a high-contrast hero SA : Volume ratio callout box showing both Edexcel IGCSE formats (e.g. 3 : 1 and or 3)." }
+  ],
+  "inlineDeckInteractives": [
+    {
+      "id": "deck-bio-2e2-peristalsis",
+      "title": "Peristalsis Wave Simulator",
+      "subject": "biology",
+      "topic": "Biology 2e2",
+      "slide": 15,
+      "url": "/lessons/biology/2e2/draft/deck.html?slide=15#present",
+      "spec": ["B2.27"],
+      "status": "live",
+      "summary": "Interactive circular & longitudinal muscle wave simulator pushing a food bolus down the oesophagus (inline in Bio 2e2 Slide 15)."
+    },
+    {
+      "id": "deck-chem-1b-classifier",
+      "title": "Atoms, Molecules & Mixtures Classifier Game",
+      "subject": "chemistry",
+      "topic": "Chemistry 1b",
+      "slide": 10,
+      "url": "/lessons/chemistry/1b/draft/deck.html?slide=10#present",
+      "spec": ["C1.8", "C1.9"],
+      "status": "live",
+      "summary": "Interactive particle-box classifier sorting elements, compounds, and mixtures (inline in Chem 1b Slide 10)."
+    },
+    {
+      "id": "deck-chem-1d-ptable",
+      "title": "Periodic Table Families Explorer",
+      "subject": "chemistry",
+      "topic": "Chemistry 1d",
+      "slide": 6,
+      "url": "/lessons/chemistry/1d/draft/deck.html?slide=6#present",
+      "spec": ["C1.18", "C1.19", "C1.20", "C1.21"],
+      "status": "live",
+      "summary": "Interactive clickable periodic table highlighting metals, non-metals, groups, periods, and families (inline in Chem 1d Slide 6)."
+    },
+    {
+      "id": "deck-chem-2d-displacement",
+      "title": "Displacement Reactions Lab",
+      "subject": "chemistry",
+      "topic": "Chemistry 2d",
+      "slide": 12,
+      "url": "/lessons/chemistry/2d/draft/deck.html?slide=12#present",
+      "spec": ["C2.15", "C2.16"],
+      "status": "live",
+      "summary": "Interactive metal + salt solution displacement tester built inline inside Chem 2d Slide 12."
+    }
   ],
   "planned": [
     {
@@ -325,7 +375,7 @@
       "subject": "chemistry",
       "title": "Animated Conductivity & Graphite Fix (chem.js)",
       "spec": ["C1f", "C1g"],
-      "status": "built-staging",
+      "status": "live",
       "inspiredBy": ["PhET Sugar & Salt Solutions", "JavaLab Ion Migration"],
       "mechanic": "Fixed backwards graphite e- flow in conduct-test, aligned ion-conduction polarity (+ left, - right), recycled ions to prevent wall pile-up, added wire current flow and IntersectionObserver."
     },
@@ -358,7 +408,7 @@
       "subject": "biology",
       "title": "Enzyme Denaturation Widget (bio.js: enzyme-denat)",
       "spec": ["B2c", "B2.10", "B2.11", "B2.13"],
-      "status": "built-widget-staging",
+      "status": "live",
       "comp": "enzyme-denat",
       "inspiredBy": ["Concord Molecular Workbench", "Footprints-Science"],
       "mechanic": "Embedded Bio 2c widget (not standalone): distinct shapes for Amylase/Pepsin/Lipase, Temp & pH sliders, irreversible heat denaturation test, and live Rate graphs."
@@ -370,7 +420,7 @@
       "subject": "biology",
       "title": "Membrane Transport Widget (bio.js: membrane-lab)",
       "spec": ["B2d", "B2.15", "B2.16"],
-      "status": "built-widget-staging",
+      "status": "live",
       "comp": "membrane-lab",
       "inspiredBy": ["PhET Membrane Transport", "JavaLab Osmosis"],
       "mechanic": "Embedded Bio 2d widget (not standalone): animated semi-permeable membrane for Osmosis, Diffusion, and Active Transport (+ATP toggle) with Gradient & Temp sliders."

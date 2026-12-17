@@ -1,0 +1,46 @@
+name: Homework due reminders
+
+on:
+  schedule:
+    # Dual-slot cron so reminders always fire at ~07:45 local CET/CEST time year-round.
+    # tools/notify_due_homework.js skips the off-season slot automatically.
+    - cron: '45 5 * * *'   # 07:45 CEST (summer, UTC+2)
+    - cron: '45 6 * * *'   # 07:45 CET  (winter, UTC+1)
+  workflow_dispatch:
+    inputs:
+      force_test:
+        description: 'Send a test push to your phone even if nothing is due today'
+        type: boolean
+        default: true
+      override_today:
+        description: 'Optional date to test (YYYY-MM-DD, leave blank for today)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Check homework due today & notify via ntfy
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          REMINDER_TZ: 'Europe/Madrid'
+          CRON_SCHEDULE: ${{ github.event.schedule }}
+          EVENT_NAME: ${{ github.event_name }}
+          FORCE_TEST: ${{ inputs.force_test }}
+          OVERRIDE_TODAY: ${{ inputs.override_today }}
+        run: node tools/notify_due_homework.js

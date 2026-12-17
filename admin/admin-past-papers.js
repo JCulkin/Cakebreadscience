@@ -180,6 +180,29 @@ function drawTeachPastPapers(msg, isErr) {
   const sciCols = PP.SCIS.map(sc => {
     const list = active.filter(p => p.subj === sc.k);
     const itemsHtml = list.length ? list.map(p => {
+      if (PP_ADM.editId === p.id) {
+        return `<div class="pp-adm-row pp-adm-editing">
+          <div class="pp-adm-edit-fields">
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <select id="ppEdSubj" style="font:inherit;padding:4px 6px;border:1.5px solid var(--ink)">
+                ${PP.SCIS.map(opt => `<option value="${opt.k}"${p.subj === opt.k ? ' selected' : ''}>${opt.name}</option>`).join('')}
+              </select>
+              <input id="ppEdTitle" value="${esc(p.title)}" placeholder="Paper label" style="flex:1 1 130px;min-width:0;font:inherit;padding:4px 7px;border:1.5px solid var(--ink)">
+            </div>
+            <label class="small muted" style="display:flex;align-items:center;gap:6px;margin-top:6px">
+              Due date:
+              <input id="ppEdDue" type="date" value="${esc(p.due || '')}" style="font:inherit;padding:3px 6px;border:1.5px solid var(--ink);color:var(--ink)">
+              ${p.due ? '<button type="button" class="btn alt sm" id="ppEdClearDue" style="padding:2px 6px">Clear</button>' : ''}
+            </label>
+            <input id="ppEdNote" value="${esc(p.note || '')}" placeholder="Optional note" style="width:100%;margin-top:6px;font:inherit;padding:4px 7px;border:1.5px solid var(--ink)">
+            <div style="display:flex;gap:6px;align-items:center;margin-top:7px">
+              <button type="button" class="btn sm" id="ppEdSave">Save changes</button>
+              <button type="button" class="btn alt sm" id="ppEdCancel">Cancel</button>
+              <span class="msg" id="ppEdMsg" style="margin:0"></span>
+            </div>
+          </div>
+        </div>`;
+      }
       let nOk = 0, nWait = 0;
       kids.forEach(s => {
         const st = PP.stateOf(p.id, (s.raw && s.raw.pastPaperClaims) || {}, (PP_ADM.checks && PP_ADM.checks[s.uid]) || {});
@@ -188,12 +211,12 @@ function drawTeachPastPapers(msg, isErr) {
       return `<div class="pp-adm-row">
         <div style="flex:1;min-width:0">
           <b>${esc(p.title)}</b>
-          <div class="small muted">${p.due ? `Due ${fmtDue(p.due)} · ` : ''}<span style="color:#15803d;font-weight:700">${nOk}/${kids.length} ✓</span>${nWait ? ` · <span style="color:#b45309;font-weight:700">${nWait} ⏳</span>` : ''}${p.note ? ` · ${esc(p.note)}` : ''}</div>
-        </div>
-        <div style="display:flex;gap:4px;flex:none">
-          <button type="button" class="btn alt sm" data-pp-ed="${esc(p.id)}" title="Edit">✏️</button>
-          <button type="button" class="btn alt sm" data-pp-arch="${esc(p.id)}" title="Archive">📦</button>
-          <button type="button" class="btn warn sm" data-pp-del="${esc(p.id)}" title="Delete">🗑</button>
+          <div class="small muted">${p.due ? `Due ${fmtDue(p.due)} · ` : 'No due date · '}<span style="color:#15803d;font-weight:700">${nOk}/${kids.length} ✓</span>${nWait ? ` · <span style="color:#b45309;font-weight:700">${nWait} ⏳</span>` : ''}${p.note ? ` · ${esc(p.note)}` : ''}</div>
+          <div class="pp-adm-acts">
+            <button type="button" class="btn alt sm" data-pp-ed="${esc(p.id)}" title="Edit title, subject, due date or note">✏️ Edit</button>
+            <button type="button" class="btn alt sm" data-pp-arch="${esc(p.id)}" title="Hide from active list (keeps student records so you can restore later)">Archive</button>
+            <button type="button" class="btn warn sm" data-pp-del="${esc(p.id)}" title="Permanently delete from every student's progress bar">Delete</button>
+          </div>
         </div>
       </div>`;
     }).join('') : '<p class="small muted" style="margin:4px 0">No papers assigned yet.</p>';
@@ -215,13 +238,12 @@ function drawTeachPastPapers(msg, isErr) {
     <h2 style="margin-top:0">📄 Assign Year 11 Past Papers <span class="small muted" style="text-transform:none;font-family:Barlow">Target: 5 per science (15 overall) · moves the marker line along every Year 11 student's bars</span></h2>
     <div class="pp-adm-form">
       <select id="ppSubj" style="font:inherit;padding:6px 8px;border:2px solid var(--ink)">
-        ${PP.SCIS.map(sc => `<option value="${sc.k}"${editPaper && editPaper.subj === sc.k ? ' selected' : ''}>${sc.name}</option>`).join('')}
+        ${PP.SCIS.map(sc => `<option value="${sc.k}">${sc.name}</option>`).join('')}
       </select>
-      <input id="ppTitle" placeholder="Paper label (e.g. June 2023 Paper 1)" value="${esc(editPaper ? editPaper.title : '')}" style="flex:1 1 200px;font:inherit;padding:6px 9px;border:2px solid var(--ink)">
-      <input id="ppDue" type="date" value="${esc(editPaper ? (editPaper.due || '') : '')}" title="Optional due date" style="font:inherit;padding:5px 8px;border:2px solid var(--ink)">
-      <input id="ppNote" placeholder="Optional note (e.g. bring marked script Friday)" value="${esc(editPaper ? (editPaper.note || '') : '')}" style="flex:1 1 200px;font:inherit;padding:6px 9px;border:2px solid var(--ink)">
-      <button type="button" class="btn" id="ppSaveBtn">${editPaper ? 'Save changes' : '+ Assign paper'}</button>
-      ${editPaper ? '<button type="button" class="btn alt" id="ppCancelBtn">Cancel</button>' : ''}
+      <input id="ppTitle" placeholder="Paper label (e.g. June 2023 Paper 1)" style="flex:1 1 200px;font:inherit;padding:6px 9px;border:2px solid var(--ink)">
+      <label class="small muted" style="display:inline-flex;align-items:center;gap:5px">Due: <input id="ppDue" type="date" title="Optional due date" style="font:inherit;padding:5px 8px;border:2px solid var(--ink);color:var(--ink)"></label>
+      <input id="ppNote" placeholder="Optional note (e.g. bring marked script Friday)" style="flex:1 1 200px;font:inherit;padding:6px 9px;border:2px solid var(--ink)">
+      <button type="button" class="btn" id="ppSaveBtn">+ Assign paper</button>
     </div>
     <div class="msg" id="ppFormMsg"></div>
     <div class="pp-adm-grid" style="margin-top:12px">${sciCols}</div>
@@ -323,20 +345,11 @@ function drawTeachPastPapers(msg, isErr) {
     if (!title) { $('ppFormMsg').textContent = 'Enter a paper title (e.g. June 2023 Paper 1).'; $('ppFormMsg').className = 'msg err'; return; }
     $('ppSaveBtn').disabled = true;
     try {
-      const base = editPaper ? Object.assign({}, editPaper) : { set: TODAY, by: ME ? ME.email : 'admin', t: Date.now() };
-      delete base.id;
-      const rec = Object.assign(base, { subj, title, due, note, archived: !!base.archived });
-      if (editPaper) {
-        await RT.ref('school/pastPapers/' + editPaper.id).set(rec);
-        PP_ADM.papers[editPaper.id] = rec;
-        PP_ADM.editId = null;
-        drawTeachPastPapers('Saved changes to ' + title + '.');
-      } else {
-        const ref = RT.ref('school/pastPapers').push();
-        await ref.set(rec);
-        PP_ADM.papers[ref.key] = rec;
-        drawTeachPastPapers('Assigned ' + title + ' to Year 11.');
-      }
+      const rec = { subj, title, due, note, archived: false, set: TODAY, by: ME ? ME.email : 'admin', t: Date.now() };
+      const ref = RT.ref('school/pastPapers').push();
+      await ref.set(rec);
+      PP_ADM.papers[ref.key] = rec;
+      drawTeachPastPapers('Assigned ' + title + ' to Year 11.');
       renderOverviewPastPapers();
     } catch (e) {
       $('ppSaveBtn').disabled = false;
@@ -344,9 +357,38 @@ function drawTeachPastPapers(msg, isErr) {
       $('ppFormMsg').className = 'msg err';
     }
   };
-  if ($('ppCancelBtn')) $('ppCancelBtn').onclick = () => { PP_ADM.editId = null; drawTeachPastPapers(); };
+  if ($('ppEdClearDue')) $('ppEdClearDue').onclick = () => { if ($('ppEdDue')) $('ppEdDue').value = ''; };
+  if ($('ppEdCancel')) $('ppEdCancel').onclick = () => { PP_ADM.editId = null; drawTeachPastPapers(); };
+  if ($('ppEdSave') && editPaper) $('ppEdSave').onclick = async () => {
+    const subj = $('ppEdSubj').value;
+    const title = ($('ppEdTitle').value || '').trim();
+    const due = $('ppEdDue').value || '';
+    const note = ($('ppEdNote').value || '').trim();
+    if (!title) { $('ppEdMsg').textContent = 'Enter a paper title.'; $('ppEdMsg').className = 'msg err'; return; }
+    $('ppEdSave').disabled = true;
+    try {
+      const base = Object.assign({}, editPaper);
+      delete base.id;
+      const rec = Object.assign(base, { subj, title, due, note, archived: !!base.archived });
+      await RT.ref('school/pastPapers/' + editPaper.id).set(rec);
+      PP_ADM.papers[editPaper.id] = rec;
+      PP_ADM.editId = null;
+      drawTeachPastPapers('Saved changes to ' + title + '.');
+      renderOverviewPastPapers();
+    } catch (e) {
+      $('ppEdSave').disabled = false;
+      $('ppEdMsg').textContent = 'Could not save: ' + (e.code || e.message);
+      $('ppEdMsg').className = 'msg err';
+    }
+  };
 
-  el.querySelectorAll('[data-pp-ed]').forEach(b => b.onclick = () => { PP_ADM.editId = b.dataset.ppEd; drawTeachPastPapers(); if ($('ppTitle')) $('ppTitle').focus(); });
+  el.querySelectorAll('[data-pp-ed]').forEach(b => b.onclick = () => {
+    const y0 = scrollY;
+    PP_ADM.editId = b.dataset.ppEd;
+    drawTeachPastPapers();
+    scrollTo(0, y0);
+    if ($('ppEdDue')) $('ppEdDue').focus();
+  });
   el.querySelectorAll('[data-pp-arch]').forEach(b => b.onclick = async () => {
     const id = b.dataset.ppArch, p = PP_ADM.papers[id]; if (!p) return;
     try {

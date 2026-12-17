@@ -3,5 +3,18 @@ Allow: /
 Disallow: /admin/
 Disallow: /tools/
 Disallow: /test.html
+Disallow: /staging-review/
+Disallow: /lessons/diff/
+Disallow: /printables/worksheets/diff/
+Disallow: /interactive/review/
+Disallow: /today/
+Disallow: /work/
+Disallow: /guide/
+Disallow: /play/
+Disallow: /firebase/
+Disallow: /_fb/
+Disallow: /research/
+Disallow: /ai-use/
+Disallow: /how-to-use/science-of-learning.html
 
 Sitemap: https://cakebreadscience.com/sitemap.xml

@@ -53,22 +53,27 @@
 .todo.slim .h{display:inline;font-size:20px;margin-right:6px}.todo.slim p{display:inline;font-size:14px}
 .land{display:block;padding:0;text-decoration:none;color:var(--ink);border-left:10px solid var(--green);margin-bottom:10px;overflow:hidden}
 .land:hover .btn{background:#0a7a32}
-.scene{position:relative;height:150px;background:linear-gradient(#a9dbff 0,#dff1ff 62%,#7cc46b 62%,#5aa64b 100%);display:flex;align-items:flex-end;gap:2%;padding:0 3% 10px;overflow:hidden}
+.scene{position:relative;height:210px;background:#18181b;border-bottom:2px solid var(--ink);overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:10px 14px}
+.scene::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,22,.42) 0%,rgba(15,15,22,.08) 42%,rgba(15,15,22,.78) 100%);pointer-events:none;z-index:1}
 .scene img{image-rendering:pixelated;display:block}
-.scene .me{height:124px;margin-bottom:-4px}
-.scene .foe{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
-.scene .foe img{height:74px}
-.scene .foe.down img{opacity:.7}
-.scene .hp{width:64px;height:7px;border:2px solid var(--ink);background:#fff}.scene .hp i{display:block;height:100%;background:var(--red)}
-.scene .foe span{font:700 11px Barlow,Arial;background:#fffd;padding:0 4px;white-space:nowrap}
-.scene .cage{position:relative;height:84px;width:72px;background:#e8edf3cc;border:2px solid #111;display:grid;place-items:end center}
-.scene .cage img{width:60px}.scene .cage i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,#334155 9px 12px)}
-.scene .drag{position:absolute;right:2%;top:6px;height:52px;opacity:.85}
+.scene .sc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;z-index:0}
+.scene .sc-tag{position:absolute;left:12px;top:10px;z-index:2;background:#18181b;color:#facc15;border:2px solid #facc15;padding:3px 9px;font:900 12.5px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.9px;box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.scene .sc-me{position:relative;z-index:2;height:106px;width:auto;filter:drop-shadow(0 3px 0 rgba(0,0,0,.65));flex:none;margin-bottom:-2px}
+.scene .sc-foes{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;align-items:flex-end;min-width:0}
+.scene .foe{display:flex;align-items:center;gap:6px;background:rgba(18,18,24,.88);border:2px solid #facc15;border-radius:4px;padding:4px 7px 4px 5px;color:#fff;box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.scene .foe.down{border-color:#4ade80;background:rgba(5,46,22,.88)}
+.scene .foe img{height:34px;width:34px;object-fit:contain;flex:none}
+.scene .foe.down img{opacity:.85}
+.scene .foe .fi{display:flex;flex-direction:column;gap:3px;min-width:68px}
+.scene .foe span{font:800 11.5px/1 Barlow,Arial;white-space:nowrap;color:#fefce8}
+.scene .foe.down span{color:#86efac}
+.scene .hp{width:68px;height:6px;border:1.5px solid #111;background:#3f3f46;border-radius:1px;overflow:hidden}.scene .hp i{display:block;height:100%;background:#ef4444}
+.scene .foe.down .hp{display:none}
 .land .txt{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 16px}
 .land .h2{font:900 30px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase}
 .land .st{font-size:15px;color:#333;margin-top:4px}
 .land .mk{font-size:12px;margin-top:6px}.land .mk button{font:inherit;background:none;border:1px solid #aaa;padding:1px 6px;cursor:pointer}
-@media(max-width:560px){.scene{height:118px}.scene .me{height:76px}.scene .foe img{height:52px}.scene .cage{height:64px;width:54px}.scene .cage img{width:44px}.scene .hp{width:46px}.scene .foe span{display:none}.scene .drag{height:38px}.land .txt{grid-template-columns:1fr}}
+@media(max-width:560px){.scene{height:176px;padding:8px 10px}.scene .sc-me{height:76px}.scene .foe{padding:3px 5px;gap:4px}.scene .foe img{height:26px;width:26px}.scene .foe .fi{min-width:0}.scene .foe span{font-size:10.5px}.scene .hp{width:46px}.land .txt{grid-template-columns:1fr}}
 .loot img{width:72px;height:72px;background:var(--soft);border-radius:10px;padding:4px;flex:none}
 .lb{list-style:none;font-size:14.5px;margin-top:4px}.lb li{display:flex;align-items:center;gap:8px;padding:4px 6px;border-bottom:1px solid var(--line)}
 .lb img{width:26px;height:26px;border:1px solid var(--line);border-radius:4px;background:var(--soft)}
@@ -141,6 +146,7 @@
   </div>
 </main>
 <script src="/js/firebase-config.js"></script>
+<script src="/js/admin-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
@@ -154,10 +160,10 @@
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="questing-engine.js?v=20261214"></script>
+<script src="questing-engine.js?v=20261217b"></script>
 <script src="adventurer-items.js?v=20261214"></script>
 <script src="adventurer-pixel.js?v=20261214"></script>
-<script src="bland.js?v=20261214"></script>
+<script src="bland.js?v=20261217b"></script>
 <script src="adventurer-shell.js?v=20261215"></script>
 <script src="misconceptions.js?v=20261214"></script>
 <script>
@@ -231,12 +237,15 @@ function renderLand() {
     ? ['18,21', '4,22']
     : Object.keys(P).filter(x => P[x].type === 'boss' && !P[x].deep && !P[x].starter && (P[x].ch || 1) === Math.min(ch, 2));
   const foe = x => { const h = hp[x] ?? P[x].max, down = h === 0;
-    return `<div class="foe${down ? ' down' : ''}"><img src="${ADV.icon(P[x].icon + (down ? '_down' : h <= P[x].max * .34 ? '_hurt' : ''))}" alt="${P[x].name}"><div class="hp"><i style="width:${h / P[x].max * 100}%"></i></div><span>${down ? '✓ ' : ''}${P[x].name.replace(/^The /, '')}</span></div>`; };
-  const prof = ch < 2 ? `<div class="cage"><img src="${ADV.icon('prof')}" alt="The Professor in a cage"><i></i></div>`
-    : `<img src="${ADV.icon('prof')}" alt="The Professor" style="height:84px">`;
-  $('scene').style.background = showUnderBosses ? 'linear-gradient(#1c1926 0,#2d2438 62%,#7f1d1d 62%,#b45309 100%)' : '';
-  $('scene').innerHTML = `<img class="drag" src="${ADV.icon('dragonzz')}" alt="${ADV.DRAGON} the dragon, asleep"><img class="me" src="${PIXEL.figure(ADV.eq(), ADV.look())}" alt="You">` +
-    (showUnderBosses ? foes.slice(0, 1).map(foe).join('') + prof + foes.slice(1).map(foe).join('') : foes.slice(0, 2).map(foe).join('') + prof + foes.slice(2).map(foe).join(''));
+    return `<div class="foe${down ? ' down' : ''}"><img src="${ADV.icon(P[x].icon + (down ? '_down' : h <= P[x].max * .34 ? '_hurt' : ''))}" alt="${P[x].name}"><div class="fi"><span>${down ? '✓ ' : ''}${P[x].name.replace(/^The /, '')}</span><div class="hp"><i style="width:${h / P[x].max * 100}%"></i></div></div></div>`; };
+  const scBg = ch < 2 ? '/img/breadventure/px-ch1-intro-panel.webp?v=20261215'
+    : ch < 3 ? (S.under ? '/img/breadventure/px-underworld-intro.webp?v=20261215' : '/img/breadventure/px-ch2-cakelab-panel.webp?v=20261215')
+    : (S.under ? '/img/breadventure/px-ch2-underworld-seal.webp?v=20261215' : '/img/breadventure/px-ch2-vance-bridge.webp?v=20261215');
+  const scTag = ch < 2 ? `Chapter 1 · Free Professor Cake (${k}/3 Keys)`
+    : ch < 3 ? (S.under ? 'Chapter 2 · Beneath the Abandoned Mine' : `Chapter 2 · The Misconceptions Wake (${BL.CH2.filter(x => hp[x] === 0).length}/3)`)
+    : (showUnderBosses ? 'Chapter 3 · Underworld Myths & Cracked Seal' : 'Chapter 3 · Across the Broken Bridge');
+  $('scene').style.background = '';
+  $('scene').innerHTML = `<img class="sc-bg" src="${scBg}" alt="${scTag}"><div class="sc-tag">${scTag}</div><img class="sc-me" src="${PIXEL.figure(ADV.eq(), ADV.look())}" alt="You"><div class="sc-foes">${foes.map(foe).join('')}</div>`;
   $('landKick').innerHTML = (ch < 2 ? `Chapter 1 · your quest: free the Professor · ${k}/3 ${ui('key', 14)}`
     : ch < 3 ? `Chapter 2 · your quest: the monsters wake · ${BL.CH2.filter(x => hp[x] === 0).length}/3`
     : 'Chapter 3 · Across the Broken Bridge · mainland opens soon')

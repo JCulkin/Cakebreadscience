@@ -417,7 +417,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     m.querySelector('.go').focus();
     return m;
   }
-  function storyPopup({ kicker = '', title = '', theme = '', panel = '', panelAlt = '', pics = [], speaker = '', portrait = '', badge = '', body = '', choices = [], btn = 'Continue →', onAction, secondaryBtn = '', onClose } = {}) {
+  function storyPopup({ kicker = '', title = '', theme = '', panel = '', panelAlt = '', pics = [], speaker = '', portrait = '', badge = '', body = '', choices = [], btn = 'Continue →', onAction, secondaryBtn = '', onSecondary, onClose } = {}) {
     const picHtml = panel
       ? `<div class="px-panel"><img src="${panel}" alt="${panelAlt || title || ''}"></div>`
       : pics.length ? `<div class="pics${theme ? ' ' + theme : ''}">${pics.map(p => `<img src="${p.src}" width="${p.w || 92}" alt="${p.alt || ''}"${p.style ? ` style="${p.style}"` : ''}>`).join('')}</div>` : '';
@@ -437,7 +437,11 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
       row.appendChild(goBtn);
       const sec = document.createElement('button');
       sec.type = 'button'; sec.className = 'go sec'; sec.textContent = secondaryBtn;
-      sec.onclick = () => { if (m._dismiss) m._dismiss(true); else { m.remove(); onClose && onClose(); } };
+      sec.onclick = () => {
+        if (onSecondary) { if (m._dismiss) m._dismiss(false); else m.remove(); onSecondary(); }
+        else if (m._dismiss) m._dismiss(true);
+        else { m.remove(); onClose && onClose(); }
+      };
       row.appendChild(sec);
     }
     if (choices.length) {
@@ -453,7 +457,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
   }
   function storyIntro(onClose) {
     const m = storyModal(`<div class="ch">Chapter 1</div><h2>The Professor is missing</h2>
-      <div class="px-panel"><img src="/img/breadventure/px-ch1-intro-panel.jpg?v=20261214j" alt="Empty Cakelab with golden cake crumbs leading toward snowy Cold Store Hills where ${DRAGON} sleeps"></div>
+      <div class="px-panel"><img src="/img/breadventure/px-ch1-intro-panel.webp?v=20261214j" alt="Empty Cakelab with golden cake crumbs leading toward snowy Cold Store Hills where ${DRAGON} sleeps"></div>
       <p>You arrive at the <b>Cakelab</b> and it's empty. The Professor's coffee is still warm. There are scorch marks on the ceiling and a trail of <b>cake crumbs</b> leading north.</p>
       <p><b>${DRAGON}</b> — an ancient dragon with a very scientific sweet tooth — has carried Professor Cake off to its lair in Cold Store Hills and locked him in a cage. It entrusted the three pieces of the cage key to three stubborn, confused First-Lab specimens: <b>the Spore Lord</b>, <b>Granitus the Stone Golem</b> and <b>the Acid Hydra</b>.</p>
       <p>Revise to build real understanding, camp beside friends at midnight, and resolve all three keyholders in your world to free the Professor.</p>`,
@@ -462,7 +466,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
   }
   function storyRescue(onClose) {
     return storyModal(`<div class="ch">Chapter 1 complete · Chapter 2 begins</div><h2>The Professor is free… mostly</h2>
-      <div class="px-panel"><img src="/img/breadventure/px-ch1-freed-panel.jpg?v=20261214j" alt="Professor Cake freed from the cage with his missing left goggle"></div>
+      <div class="px-panel"><img src="/img/breadventure/px-ch1-freed-panel.webp?v=20261214j" alt="Professor Cake freed from the cage with his missing left goggle"></div>
       <p>With all three key pieces the cage clicks open while ${DRAGON} snores on. Yet Professor Cake seems weirdly evasive as he scrambles out — he is <b>missing his left goggle</b>, brushes off your questions, and smells faintly of <b>volcanic sulphur</b> instead of cold-store frost.</p>
       <p><i>“Nothing to worry about! Just… back to the Cakelab! And whatever you do, stay away from the Abandoned Mine!”</i></p>
       <p><b>Chapter 2 begins:</b> tremors shake Cakeland Island. Three deeply confused Misconceptions stir in the outer wastes — <b>the Superbug</b> (Petri Swamp), <b>the Rust Wyrm</b> (Scrap Heap Hills) and <b>the Half-Life Horror</b> (Old Reactor) — and somebody has pried the boards off <b>The Abandoned Mine</b>.</p>`,
@@ -477,7 +481,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
         <p>You have calmed all three Chapter 2 Misconceptions across Cakeland! Yet Professor Cake still hasn't explained his missing left goggle or the sulphur smell — and he says he needs an intact <b>brass conduit</b> from the deep pipeworks beneath <b>The Abandoned Mine</b> to repair the Broken Bridge.</p>
         <p>Meanwhile, across the western mist, a stern figure in a Crammer's cloak — <b>Prefect Vance</b> — was spotted tapping a glowing <b>Red-Ink Stylus</b>. Dig down the Mine and inspect the rattling <b>First-Lab Vent Pipe</b> to uncover what Cake is hiding!</p>`;
     return storyModal(`<div class="ch">Chapter 2 complete · Chapter 3 unlocked</div><h2>The Missing Goggle &amp; The Broken Bridge</h2>
-      <div class="px-panel"><img src="/img/breadventure/px-ch2-underworld-seal.jpg?v=20261214j" alt="The cracked First-Lab Vent Pipe, Professor Cake's sulphur-stained goggle, and Magmaw in the Underworld"></div>
+      <div class="px-panel"><img src="/img/breadventure/px-ch2-underworld-seal.webp?v=20261214j" alt="The cracked First-Lab Vent Pipe, Professor Cake's sulphur-stained goggle, and Magmaw in the Underworld"></div>
       ${body}`,
       'Back to Cakeland →', () => { S.ch3Seen = true; save(); onClose && onClose(); });
   }
@@ -703,6 +707,9 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     aura: ['....KKKK....', '....KBBK....', '...KWWWWK...', '..KWWYYWWK..', '.KWWYYYYWWK.', '.KWPYYYYPWK.', '.KWPPYYPPWK.', '..KPPPPPPK..', '...KKKKKK...', '............', '............', '............'],
     fizz: ['....L..L....', '...KKKKKK...', '....KWWK....', '...KWWWWK...', '..KWLLLLWK..', '.KWLWLLWLLK.', '.KLLLLLLLLK.', '.KGGGGGGGGK.', '..KKKKKKKK..', '............', '............', '............'],
     calm: ['....w..w....', '...w..w.....', '.KKKKKKKK...', '.KeeeeeeeKK.', '.KeBBBBBeK.K', '.KeBBBBBeK.K', '.KeeeeeeeKK.', '.KeeeeeeeK..', '..KKKKKKK...', '............', '............', '............'],
+    elixir: ['..Y..KKKK..Y', '....KYYYYK..', '...KKWYYWKK.', '..KYWYYYYWYK', '.KYYWGGYYWYK', '.KYYYYGYYYYK', '.KYYYOYYYYYK', '..KYYYYYYYK.', '...KOOOOOK..', '....KKKKK...', '............', '............'],
+    rocket: ['....w..w....', '..KKKKKKKK..', '.KRRRRRRRRKK', '.KRWWSSWWKRK', '.KRRRRRRRRKK', '.KSSSSSSSSK.', '..KRRRRRRK..', '...KKKKKK...', '...KOOOOOK..', '....KOYYOK..', '.....KYYK...', '......KK....'],
+    titan: ['....KKKK....', '...KSSSSK...', '..KKWWWWKK..', '.KSSCCCCSSK.', '.KSCWYYWCSK.', '.KSSCYWCSSK.', '.KbbCYYCbbK.', '.KbbbbbbbbK.', '..KSSSSSSK..', '...KKKKKK...', '............', '............'],
     patch: ['...KKKKKK...', '..KWWWWWWK..', '.KWWKGGKWWK.', '.KWKKGGKKWK.', '.KWGGGGGGWK.', '.KWGGGGGGWK.', '.KWKKGGKKWK.', '.KWWKGGKWWK.', '..KWWWWWWK..', '...KKKKKK...', '............', '............'],
     fog: ['............', '....KKKK....', '..KKwwwwKK..', '.KwwWWWWwwK.', 'KwwWWccWWwwK', 'KwSSccccSSwK', '.KKKKKKKKKK.', '..SS....SS..', '....SSSS....', '............', '............', '............'],
     calendar: ['..K......K..', '.KKKKKKKKKK.', '.KRRRRRRRRK.', '.KKKKKKKKKK.', '.KWWKWWKWWK.', '.KWWWWWWWWK.', '.KWWKYYKWWK.', '.KWWWWWWWWK.', '.KKKKKKKKKK.', '............', '............', '............'],
@@ -717,7 +724,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     flag: ['..KK........', '..KRRRRRKK..', '..KRRRRRRRK.', '..KRRRRRRK..', '..KRRRRKK...', '..KKKK......', '..KK........', '..KK........', '..KK........', '.KKKK.......', '............', '............'],
     rage: ['..K......K..', '.KRK....KRK.', '.KRRKKKKRRK.', '.KRRRRRRRRK.', '.KRWWRRWWRK.', '.KRRKRRKRRK.', '.KRRRRRRRRK.', '..KRKKKKRK..', '..KRRRRRRK..', '...KKKKKK...', '............', '............'],
   };
-  const UI_ICONS = ['sword', 'heart', 'spark', 'mana', 'coin', 'key', 'camp', 'shield', 'lock', 'unlock', 'flask', 'slushie', 'aura', 'fizz', 'calm', 'patch', 'fog', 'compass', 'map', 'shirt', 'pencil', 'stats', 'dice', 'scroll', 'pin', 'torch', 'hat', 'gauntlet', 'calendar', 'eye', 'flame_ui', 'trophy_ui', 'horn', 'leaf', 'bed', 'gift', 'flag', 'rage', 'mine', 'lift', 'chest'];
+  const UI_ICONS = ['sword', 'heart', 'spark', 'mana', 'coin', 'key', 'camp', 'shield', 'lock', 'unlock', 'flask', 'slushie', 'aura', 'fizz', 'calm', 'elixir', 'rocket', 'titan', 'patch', 'fog', 'compass', 'map', 'shirt', 'pencil', 'stats', 'dice', 'scroll', 'pin', 'torch', 'hat', 'gauntlet', 'calendar', 'eye', 'flame_ui', 'trophy_ui', 'horn', 'leaf', 'bed', 'gift', 'flag', 'rage', 'mine', 'lift', 'chest'];
   const cache = {};
   // Sprites drawn from the mascot art (10 Nov 2026) are image files, not grids. icon() returns their URL.
   const IMG = { prof: '/img/mascot/professor-pixel.png', profHead: '/img/mascot/head-pixel.png' };

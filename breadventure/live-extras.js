@@ -19,7 +19,7 @@ window.BL_LIVE = (() => {
       icon: 'flexer',
       tiredIcon: 'flexer_tired',
       mapBadge: '💪 Challenge!',
-      panel: '/img/breadventure/px-roam-flex.jpg?v=20261215',
+      panel: '/img/breadventure/px-roam-flex.webp?v=20261215',
       panelAlt: 'Flex Lactic flexing beside an arm-wrestling barrel in the Cakeland meadow',
       badge: '💪 ARM WRESTLE · SCALES WITH YOUR LEVEL · COINS, BREWS & RARE LOOT',
       btn: '💪 Arm Wrestle Now!',
@@ -29,11 +29,11 @@ window.BL_LIVE = (() => {
     {
       id: 'dave',
       name: 'Dodgy Dave',
-      role: 'Questionable Myth-Pedlar · Roaming Encounter',
+      role: 'Questionable Myth-Pedlar · Travelling Merchant',
       icon: 'dave',
       tiredIcon: 'dave',
       mapBadge: '🧪 Tonics?!',
-      panel: '/img/breadventure/px-dodgy-dave.jpg?v=20261215',
+      panel: '/img/breadventure/px-dodgy-dave.webp?v=20261215',
       panelAlt: 'Dodgy Dave opening his trench coat lined with bubbling suspect tonics',
       badge: '🧪 MYTH-BUSTING QUIZ · SPOT DODGY SCIENCE · COINS, BREWS & RARE LOOT',
       btn: '🧪 Inspect Dave\'s Tonics!',
@@ -43,11 +43,11 @@ window.BL_LIVE = (() => {
     {
       id: 'vend0',
       name: 'V.E.N.D.-0',
-      role: 'Antique First-Lab Automaton · Roaming Encounter',
+      role: 'Antique First-Lab Automaton · Wandering Curio',
       icon: 'vend0',
       tiredIcon: 'vend0',
       mapBadge: '🤖 CAPTCHA!',
-      panel: '/img/breadventure/px-vend0.jpg?v=20261215',
+      panel: '/img/breadventure/px-vend0.webp?v=20261215',
       panelAlt: 'V.E.N.D.-0 antique brass First-Lab vending machine on spindly legs in the meadow',
       badge: '🤖 SCIENCE CAPTCHA · VERIFY YOU ARE NOT A ROBOT · COINS, BREWS & LOOT',
       btn: '🤖 Take Science CAPTCHA!',
@@ -57,11 +57,11 @@ window.BL_LIVE = (() => {
     {
       id: 'safety',
       name: 'Sergeant Safety',
-      role: 'Meadow Lab Inspector · Roaming Encounter',
+      role: 'Meadow Lab Inspector · Surprise Patrol',
       icon: 'safety',
       tiredIcon: 'safety',
       mapBadge: '🦺 Inspect!',
-      panel: '/img/breadventure/px-roam-safety.jpg?v=20261215b',
+      panel: '/img/breadventure/px-roam-safety.webp?v=20261215b',
       panelAlt: 'Sergeant Safety in yellow hard-hat, goggles and hi-vis vest inspecting a Bunsen burner in the meadow',
       badge: '🦺 SURPRISE LAB INSPECTION · PRACTICAL SAFETY · COINS, BREWS & LOOT',
       btn: '🦺 Begin Lab Inspection!',
@@ -210,18 +210,19 @@ window.BL_LIVE = (() => {
         }
       }
       QE.tally('wrestle_win');
-      LOG('•', `Passed ${rm.name}'s roaming encounter: ${got.map(g => g.replace(/<[^>]+>/g, '').trim()).join(', ')}`);
+      if (QE.mark && rm && rm.id) QE.mark('roam:' + rm.id);
+      LOG('•', `Passed ${rm.name}'s challenge: ${got.map(g => g.replace(/<[^>]+>/g, '').trim()).join(', ')}`);
     } else {
       S.coins = S.coins + 3;
       QE.tally('wrestle_loss');
-      LOG('•', `Tried ${rm.name}'s roaming encounter (+3 coins)`);
+      LOG('•', `Tried ${rm.name}'s challenge (+3 coins)`);
     }
     QE.gameChanged();
     if (QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {});
     const pool = QE.takePool(), stNow = ADV.stats();
     if (pool.hp) S.health = Math.min(stNow.hp, S.health + pool.hp);
     if (pool.mana) S.mana = Math.min(stNow.mana, (S.mana || 0) + pool.mana);
-    await persist();
+    try { await persist(); } catch (e) {}
     const body = document.getElementById('dunBody'), m = document.getElementById('dunModal');
     const isSq = rm.id === 'dave' || rm.id === 'vend0';
     body.innerHTML = `<h2 style="margin:0">${win ? `You beat ${esc(rm.name)}!` : `${esc(rm.name)} gets the better of you!`}</h2>
@@ -240,9 +241,13 @@ window.BL_LIVE = (() => {
     if (!shared || !isActiveTab() || roamerBusy || S.wrestleDay === QE.TODAY) return;
     if (S.at !== roamK()) { toast(`<b>${esc(rm.name)}</b> just wandered onto a nearby square — catch up!`); renderAll(); return; }
     roamerBusy = true;
-    S.wrestleDay = QE.TODAY;
-    const lockedOk = await persist();
-    roamerBusy = false;
+    let lockedOk = false;
+    try {
+      S.wrestleDay = QE.TODAY;
+      lockedOk = await persist();
+    } finally {
+      roamerBusy = false;
+    }
     if (!lockedOk) { S.wrestleDay = null; renderAll(); return; }
 
     QE.busy = true;
@@ -289,10 +294,10 @@ window.BL_LIVE = (() => {
       const pz = VEND_PUZZLES[Math.floor(Math.random() * VEND_PUZZLES.length)];
       const tiles = sh(pz.tiles);
       const picked = new Set();
-      let submitted = false;
+      let submitted = false, capHint = '';
       const draw = () => {
         body.innerHTML = `<h2 style="margin:0">🤖 V.E.N.D.-0 · Science CAPTCHA</h2>
-          <div class="small" style="color:#d4d4d8">Select all <b>4 matching tiles</b> to prove you aren't a rote-memorising robot!</div>
+          <div class="small" style="color:#d4d4d8">Select <b>4 matching tiles</b> to prove you aren't a rote-memorising robot!</div>
           <div style="margin:8px 0;border:2px solid #38bdf8;overflow:hidden;border-radius:4px;background:#18181b"><img src="${rm.panel}" alt="${esc(rm.panelAlt)}" style="display:block;width:100%;max-height:190px;object-fit:contain;image-rendering:pixelated"></div>
           <div style="background:#0f172a;border:2px solid #38bdf8;padding:8px 10px;margin:6px 0;font-weight:800;font-size:14.5px;color:#e0f2fe">${esc(pz.prompt)}</div>
           <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0">
@@ -304,15 +309,20 @@ window.BL_LIVE = (() => {
                 else if (t.ok && !on) { bg = '#854d0e'; bd = '#facc15'; }
                 else if (!t.ok && on) { bg = '#991b1b'; bd = '#f87171'; }
               }
-              return `<button type="button" data-vt="${i}" ${submitted ? 'disabled' : ''} style="padding:10px 6px;font:800 13px Barlow,Arial;border:2.5px solid ${bd};background:${bg};color:#fff;cursor:${submitted ? 'default' : 'pointer'};min-height:52px;line-height:1.2">${on ? '✓ ' : ''}${esc(t.t)}</button>`;
+              return `<button type="button" data-vt="${i}" ${submitted ? 'disabled' : ''} style="padding:9px 5px;font:800 12.5px Barlow,Arial;border:2.5px solid ${bd};background:${bg};color:#fff;cursor:${submitted ? 'default' : 'pointer'};min-height:52px;line-height:1.2;word-break:break-word">${on ? '✓ ' : ''}${esc(t.t)}</button>`;
             }).join('')}
           </div>
-          ${submitted ? `<div id="wrFb"></div>` : `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="small" style="color:#d4d4d8">Selected: <b>${picked.size}/4</b></span><button type="button" class="btn gold" id="vVerify" ${picked.size === 0 ? 'disabled' : ''}>Verify Selection →</button></div>`}`;
+          ${capHint && !submitted ? `<div style="font-size:12.5px;font-weight:700;color:#fde047;margin-bottom:6px">${esc(capHint)}</div>` : ''}
+          ${submitted ? `<div id="wrFb"></div>` : `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="small" style="color:${picked.size === 4 ? '#86efac' : '#d4d4d8'}">Selected: <b>${picked.size}/4</b>${picked.size === 4 ? ' · Ready!' : ''}</span><div style="display:flex;gap:6px">${picked.size > 0 ? `<button type="button" class="btn alt" id="vClear" style="padding:5px 9px;font-size:13px">Clear</button>` : ''}<button type="button" class="btn gold" id="vVerify" ${picked.size === 0 ? 'disabled' : ''}>Verify Selection →</button></div></div>`}`;
         body.querySelectorAll('[data-vt]').forEach(b => b.onclick = () => {
           const i = +b.dataset.vt;
-          if (picked.has(i)) picked.delete(i); else picked.add(i);
+          if (picked.has(i)) { picked.delete(i); capHint = ''; }
+          else if (picked.size >= 4) { capHint = 'Max 4 tiles selected — tap a blue tile to unselect one, or tap Verify Selection!'; }
+          else { picked.add(i); capHint = ''; }
           draw();
         });
+        const vc = document.getElementById('vClear');
+        if (vc) vc.onclick = () => { picked.clear(); capHint = ''; draw(); };
         const vb = document.getElementById('vVerify');
         if (vb) vb.onclick = () => {
           submitted = true;
@@ -402,7 +412,7 @@ window.BL_LIVE = (() => {
       <p>You answered <b>${D.right}</b> right${D.coins ? ` and banked <span class="lt">${D.coins} coins</span>` : ''}${D.got.length ? ', plus ' + D.got.map(g => `<span class="lt">${g}</span>`).join(', ') : ''}. Right answers here count towards securing spec points, just like a mission.</p>
       <p class="small" style="color:#d4d4d8">The dungeon resets overnight — you can delve again tomorrow.</p>
       <button class="btn gold" id="dunOut" disabled>Saving…</button>`;
-    await persist();
+    try { await persist(); } catch (e) {}
     const outBtn = document.getElementById('dunOut');
     if (outBtn) {
       outBtn.disabled = false;
@@ -440,43 +450,96 @@ window.BL_LIVE = (() => {
     });
   }
 
-  /* ---- 2A. CONCEPT D: ABANDONED MINE (12,4) — VERTICAL PUSH-YOUR-LUCK DIG SHAFT ---- */
-  function runMineShaft(ctx) {
+  /* ---- 2A. CONCEPT D: VERTICAL PUSH-YOUR-LUCK SHAFT (Abandoned Mine 12,4 & Black Hole Basement 12,6) ---- */
+  function runPushShaft(ctx, cfg) {
     const { S, P, k, QE, coinsX, FLOOR_COINS, persist } = ctx;
     const NF = P.rooms.length;
-    const startDepth = Math.min((S.depth || {})[k] || 0, NF - 1);
-    const MULT = [1, 1.5, 2, 2.5, 3];
-    const D = { floor: startDepth, bag: 0, coins: 0, rope: 2, right: 0, got: [], stepInDepth: 0 };
+    const startDepth = P.keep ? Math.min((S.depth || {})[k] || 0, NF - 1) : 0;
+    const MULT = NF === 5 ? [1, 1.5, 2, 2.5, 3] : [1, 2, 3];
+    const D = { floor: startDepth, bag: 0, coins: 0, rope: 2, shield: 0, right: 0, got: [], stepInDepth: 0 };
     const body = document.getElementById('dunBody'), m = document.getElementById('dunModal');
     QE.busy = true; m.classList.add('on');
     const qCtx = Object.assign({}, ctx, { onRight: () => { D.right++; if (D.right % 3 === 0) QE.earn({ mana: 1 }); } });
+    let seamEv = null, seamUsed = false, seamBanner = '';
+    const rollSeamEv = f => {
+      seamUsed = false;
+      const r = Math.random();
+      if (r < 0.30) return { type: 'vein', ic: '✨', title: 'RICH MINERAL VEIN!', bg: '#14532d', bd: '#4ade80', text: `Sparkling seam ahead — ${cfg.stageWord} ${f + 1} pays DOUBLE coins!` };
+      if (r < 0.62) return { type: 'pocket', ic: '🎁', title: 'GLOWING SIDE-POCKET!', bg: '#3b0764', bd: '#c084fc', text: 'A glittering side alcove splits off the wall — pry it open for a 60% jackpot + Mistake Shield (or risk a 40% ambush!)?' };
+      if (r < 0.82) return { type: 'quake', ic: '⚠️', title: 'UNSTABLE STRATA!', bg: '#7f1d1d', bd: '#f87171', text: `Pebbles rattle overhead! Push through ${cfg.stageWord} ${f + 1} for a +18c nerve bonus — or bank safely now!` };
+      return { type: 'kit', ic: '🧰', title: 'ABANDONED MINER\'S KIT!', bg: '#1e3a8a', bd: '#60a5fa', text: 'A dusty brass first-aid tin sits on a ledge — grab a free +1 ❤️ or +1 🛡️ Mistake Shield!' };
+    };
+    seamEv = rollSeamEv(D.floor);
 
-    const shaftVisual = () => `<div style="background:#1c1917;border:2px solid #78350f;padding:8px;margin-bottom:8px;border-radius:4px">
+    const shaftVisual = () => `<div style="background:${cfg.bg};border:2px solid ${cfg.border};padding:8px;margin-bottom:8px;border-radius:4px">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:6px;flex-wrap:wrap;gap:6px">
-        <span><b>⛏️ Depth ${D.floor + 1}/${NF}:</b> ${esc(P.rooms[D.floor])}</span>
-        <span><b>Rope:</b> ${'❤️'.repeat(D.rope)}${'🖤'.repeat(2 - D.rope)} · <b>Unbanked Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span> (${MULT[D.floor]}×)</span>
+        <span><b>${cfg.icon} ${cfg.stageWord} ${D.floor + 1}/${NF}:</b> ${esc(P.rooms[D.floor])}</span>
+        <span><b>${cfg.lifeWord}:</b> ${'❤️'.repeat(D.rope)}${'🖤'.repeat(2 - D.rope)}${D.shield > 0 ? ` · <b style="color:#fde047">🛡️${D.shield}</b>` : ''} · <b>Unbanked Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span> (${MULT[D.floor]}×)</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(${NF},minmax(0,1fr));gap:4px">
         ${P.rooms.map((rm, i) => {
           const done = i < D.floor, cur = i === D.floor;
-          return `<div style="text-align:center;padding:5px 3px;font:800 11px Barlow,Arial;border:2px solid ${cur ? '#facc15' : done ? '#22c55e' : '#44403c'};background:${cur ? '#422006' : done ? '#14532d' : '#292524'};color:${cur ? '#fde047' : done ? '#86efac' : '#a8a29e'}">
-            D${i + 1} ${done ? '✓' : cur ? '⛏️' : i === NF - 1 ? '🔥' : '🪨'}<br><span style="font-size:9.5px">${MULT[i]}×</span>
+          return `<div style="text-align:center;padding:5px 3px;font:800 11px Barlow,Arial;border:2px solid ${cur ? '#facc15' : done ? '#22c55e' : cfg.cellBd};background:${cur ? cfg.curBg : done ? '#14532d' : cfg.cellBg};color:${cur ? '#fde047' : done ? '#86efac' : '#cbd5e1'}">
+            ${cfg.shortPrefix}${i + 1} ${done ? '✓' : cur ? cfg.icon : i === NF - 1 ? cfg.endIcon : cfg.rockIcon}<br><span style="font-size:9.5px">${MULT[i]}×</span>
           </div>`;
         }).join('')}
       </div>
     </div>`;
 
     const showShaftChoice = (justCleared) => {
-      body.innerHTML = `<h2 style="margin:0">⛏️ ${esc(P.name)} — Dig Shaft</h2>${shaftVisual()}
-        ${justCleared ? `<p class="lt">Depth ${D.floor} cracked! Your bag now holds <b>${D.bag} coins</b> (remembered checkpoint updated!).</p>` : `<p>Dig deeper through rock strata for bigger coin multipliers and the <b>Underworld Breakthrough</b> at Depth 5 — or haul your rope up at any time to bank your bag safely! Two wrong answers snap the rope (you lose half your unbanked bag).</p>`}
+      const evHtml = seamEv ? `<div style="background:${seamEv.bg};color:#fff;border:2px solid ${seamEv.bd};padding:8px 10px;border-radius:4px;margin-bottom:8px;font-size:13px"><b style="color:${seamEv.bd}">${seamEv.ic} ${seamEv.title}</b> ${seamEv.text}</div>` : '';
+      const banHtml = seamBanner ? `<div style="background:#14532d;color:#dcfce7;border:2px solid #4ade80;padding:6px 9px;border-radius:4px;margin-bottom:8px;font-size:13px;font-weight:700">${seamBanner}</div>` : '';
+      const digBonus = seamEv && seamEv.type === 'vein' ? ' · 2× VEIN!' : (seamEv && seamEv.type === 'quake' ? ' · +18c NERVE!' : '');
+      body.innerHTML = `<h2 style="margin:0">${cfg.icon} ${esc(P.name)} — ${cfg.subtitle}</h2>${shaftVisual()}${evHtml}${banHtml}
+        ${justCleared ? `<p class="lt">${cfg.stageWord} ${D.floor} cleared! Your bag now holds <b>${D.bag} coins</b>${P.keep ? ' (remembered checkpoint updated!)' : ''}.</p>` : `<p>${cfg.intro}</p>`}
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <button type="button" class="btn gold" id="digBtn">⛏️ Dig Depth ${D.floor + 1} (${D.floor === NF - 1 ? '3 Qs · Final Seam!' : '2 Qs · ' + MULT[D.floor] + '×'})</button>
-          ${D.bag > 0 ? `<button type="button" class="btn alt" id="bankBtn" style="background:#16a34a;color:#fff">🏃 Haul Rope Up (Bank ${D.bag}c Safely)</button>` : ''}
+          <button type="button" class="btn gold" id="digBtn">${cfg.goIcon} ${cfg.goVerb} ${cfg.stageWord} ${D.floor + 1} (${D.floor === NF - 1 ? `3 Qs · ${cfg.finalLabel}` : `2 Qs · ${MULT[D.floor]}×`}${digBonus})</button>
+          ${seamEv && seamEv.type === 'pocket' && !seamUsed ? `<button type="button" class="btn alt" id="pocketBtn" style="background:#9333ea;color:#fff">🎲 Pry Glowing Side-Pocket?</button>` : ''}
+          ${seamEv && seamEv.type === 'kit' && !seamUsed ? `<button type="button" class="btn alt" id="kitBtn" style="background:#2563eb;color:#fff">🧰 Grab Kit (+1 ❤️/🛡️)</button>` : ''}
+          ${D.bag > 0 ? `<button type="button" class="btn alt" id="bankBtn" style="background:#16a34a;color:#fff">${cfg.bankLbl} (Bank ${D.bag}c Safely)</button>` : ''}
         </div>`;
-      document.getElementById('digBtn').onclick = () => { D.stepInDepth = 0; digNextQ(); };
+      document.getElementById('digBtn').onclick = () => { seamBanner = ''; D.stepInDepth = 0; digNextQ(); };
+      if (document.getElementById('pocketBtn')) document.getElementById('pocketBtn').onclick = () => {
+        seamUsed = true;
+        if (Math.random() < 0.60) {
+          const c = coinsX(Math.round(18 * MULT[D.floor]));
+          D.bag += c; D.shield++;
+          seamBanner = `💎 JACKPOT SIDE-POCKET! Snagged +${c}c & +1 🛡️ Mistake Shield!`;
+          showShaftChoice(false);
+        } else {
+          const q = ctx.nextQ(D.floor);
+          if (!q) { seamBanner = 'Empty alcove — close call!'; return showShaftChoice(false); }
+          askRealQ(q, `${shaftVisual()}<h2 style="margin:0;color:#fca5a5">⚡ SIDE-POCKET AMBUSH!</h2><div class="small" style="color:#d4d4d8">A startled cavern creature jumps out — answer right for bonus treasure!</div>`, qCtx, ok => {
+            if (ok) {
+              const c = coinsX(Math.round(16 * MULT[D.floor]));
+              D.bag += c;
+              seamBanner = `✓ Ambush calmed! Snagged +${c}c from the side-pocket!`;
+              showShaftChoice(false);
+            } else if (D.shield > 0) {
+              D.shield--;
+              seamBanner = '🛡️ Your Mistake Shield absorbed the ambush hit!';
+              showShaftChoice(false);
+            } else {
+              D.rope--;
+              if (D.rope <= 0) {
+                const kept = Math.floor(D.bag / 2); D.coins = kept;
+                return finishInteractive(D, false, `<p><b>${cfg.snapTitle}</b> The ambush frayed your line — you salvaged half your bag (<b>${kept} coins</b>)!</p>`, ctx);
+              }
+              seamBanner = `⚠️ Singed by the ambush (−1 ❤️, ${D.rope} left)!`;
+              showShaftChoice(false);
+            }
+          });
+        }
+      };
+      if (document.getElementById('kitBtn')) document.getElementById('kitBtn').onclick = () => {
+        seamUsed = true;
+        if (D.rope < 2) { D.rope++; seamBanner = `🧰 Patched up +1 ❤️ (${D.rope}/2)!`; }
+        else { D.shield++; seamBanner = `🧰 Gained +1 🛡️ Mistake Shield (now ${D.shield})!`; }
+        showShaftChoice(false);
+      };
       if (document.getElementById('bankBtn')) document.getElementById('bankBtn').onclick = () => {
         D.coins = D.bag;
-        finishInteractive(D, null, `<p>You haul the bucket safely to daylight with every coin intact! Next time you start at <b>Depth ${D.floor + 1}</b>.</p>`, ctx);
+        finishInteractive(D, null, `<p>${cfg.bankMsg}${P.keep ? ` Next time you start at <b>${cfg.stageWord} ${D.floor + 1}</b>.` : ''}</p>`, ctx);
       };
     };
 
@@ -484,30 +547,39 @@ window.BL_LIVE = (() => {
       const need = D.floor === NF - 1 ? 3 : 2;
       const q = ctx.nextQ(D.floor);
       if (!q) { D.coins = D.bag; return finishInteractive(D, null, '<p>You reached the end of today\'s question seam — your haul is safely banked!</p>', ctx); }
-      askRealQ(q, `${shaftVisual()}<h2 style="margin:0">⛏️ Breaking Rock Seam (${D.stepInDepth + 1}/${need})</h2>`, qCtx, ok => {
+      askRealQ(q, `${shaftVisual()}<h2 style="margin:0">${cfg.icon} ${cfg.qTitle} (${D.stepInDepth + 1}/${need})</h2>`, qCtx, ok => {
         if (ok) {
           D.stepInDepth++;
-          D.bag += coinsX(Math.round((FLOOR_COINS[D.floor] || 12) * 0.65 * MULT[D.floor]));
+          const gain = coinsX(Math.round((FLOOR_COINS[D.floor] || 12) * 0.65 * MULT[D.floor]));
+          const veinExtra = seamEv && seamEv.type === 'vein' ? gain : 0;
+          D.bag += gain + veinExtra;
           if (D.stepInDepth >= need) {
+            if (seamEv && seamEv.type === 'quake') D.bag += coinsX(18);
             QE.tally('floors');
-            S.depth = S.depth || {};
-            S.depth[k] = Math.min(NF - 1, Math.max(S.depth[k] || 0, D.floor + 1));
+            if (P.keep) {
+              S.depth = S.depth || {};
+              S.depth[k] = Math.min(NF - 1, Math.max(S.depth[k] || 0, D.floor + 1));
+            }
             if (D.floor === NF - 1) {
               QE.mark('d:' + k);
               D.coins = D.bag;
               awardBottomLoot(D, ctx);
-              return finishInteractive(D, true, `<p>You shattered the final bedrock seam at <b>3× multiplier</b>!</p>`, ctx);
+              return finishInteractive(D, true, `<p>${cfg.winMsg}</p>`, ctx);
             }
             D.floor++;
-            persist();
+            seamEv = rollSeamEv(D.floor);
+            if (P.keep) persist();
             showShaftChoice(true);
           } else digNextQ();
+        } else if (D.shield > 0) {
+          D.shield--;
+          digNextQ();
         } else {
           D.rope--;
           if (D.rope <= 0) {
             const kept = Math.floor(D.bag / 2);
             D.coins = kept;
-            finishInteractive(D, false, `<p><b>SNAP!</b> Your safety rope frayed under the rockfall. You salvaged half your bag (<b>${kept} coins</b>) and your checkpoint stays at <b>Depth ${D.floor + 1}</b> for tomorrow!</p>`, ctx);
+            finishInteractive(D, false, `<p><b>${cfg.snapTitle}</b> ${cfg.snapMsg} You salvaged half your bag (<b>${kept} coins</b>)${P.keep ? ` and your checkpoint stays at <b>${cfg.stageWord} ${D.floor + 1}</b> for tomorrow` : ''}!</p>`, ctx);
           } else digNextQ();
         }
       });
@@ -515,109 +587,203 @@ window.BL_LIVE = (() => {
     showShaftChoice(false);
   }
 
-  /* ---- 2B. CONCEPT B & B+D HYBRID: WALKABLE 5x5 PIXEL ROOM (Bone Library 9,23 & Crystal Vault 11,17) ---- */
-  function runWalkableRoom(ctx, isHybrid) {
-    const { S, P, k, QE, coinsX, FLOOR_COINS, persist } = ctx;
+  /* ---- 2B. CONCEPT B & B+D HYBRID: WALKABLE 5x5 PIXEL ROOM (Petri Pit, Fume Cupboard, Old Reactor, Bone Library, Crystal Vault) ---- */
+  function runWalkableRoom(ctx, cfg) {
+    const { P, k, QE, coinsX, FLOOR_COINS } = ctx;
+    const isHybrid = !!cfg.hybrid;
     const NF = P.rooms.length; // 3 floors
     const MULT = [1, 2, 3];
-    const D = { floor: 0, bag: 0, coins: 0, hp: 2, right: 0, got: [] };
+    const D = { floor: 0, bag: 0, coins: 0, hp: 2, shield: 0, right: 0, got: [] };
     const body = document.getElementById('dunBody'), m = document.getElementById('dunModal');
     QE.busy = true; m.classList.add('on');
     const qCtx = Object.assign({}, ctx, { onRight: () => { D.right++; if (D.right % 3 === 0) QE.earn({ mana: 1 }); } });
+    const ROOM_RELICS = [
+      { title: '⚙️ Humming Brass Valve', text: 'A pressurised pipe hisses beside a locked drawer. Pull the wheel?', pull: '🎲 Turn it! (60% Jackpot / 40% Ambush)', safe: 'Play safe (+4c)' },
+      { title: '🧪 Glowing Sample Jar', text: 'Coins glint at the bottom of an unlabelled jar!', pull: '🎲 Reach in! (60% Jackpot / 40% Ambush)', safe: 'Leave it sealed (+4c)' },
+      { title: '📦 Rattling Supply Crate', text: 'Something clinks inside — treasure or a grumpy specimen?', pull: '🎲 Pry open! (60% Jackpot / 40% Ambush)', safe: 'Pocket bolts (+4c)' }
+    ];
 
-    // 3 handcrafted 5x5 room layouts per dungeon (0=floor, 1=wall) — guaranteed reachable start(0,2), guard(3,2), exit(4,2) & rope(0,0)!
-    const ROOM_WALLS = isHybrid
-      ? [
-          ['1,1', '3,1', '1,3', '3,3'],
-          ['2,0', '1,1', '3,3', '2,4'],
-          ['1,1', '2,1', '3,3', '1,3']
-        ]
-      : [
-          ['1,1', '1,3', '3,1', '3,3'],
-          ['2,1', '2,3', '1,2'],
-          ['1,1', '3,1', '2,2', '1,3']
-        ];
+    const ROOM_WALLS = cfg.layouts || (isHybrid
+      ? [['1,1', '3,1', '1,3', '3,3'], ['2,0', '1,1', '3,3', '2,4'], ['1,1', '2,1', '3,3', '1,3']]
+      : [['1,1', '1,3', '3,1', '3,3'], ['2,1', '2,3', '1,2'], ['1,1', '3,1', '2,2', '1,3']]);
 
     let room = null;
     const initFloor = f => {
       const walls = new Set(ROOM_WALLS[f % ROOM_WALLS.length]);
       ['0,2', '3,2', '4,2', ...(isHybrid ? ['0,0'] : [])].forEach(k0 => walls.delete(k0));
+      const chest = walls.has('2,0') ? { x: 0, y: 4, got: false } : { x: 2, y: 0, got: false };
+      const key = isHybrid ? null : (walls.has('2,4') ? { x: 1, y: 4, got: false } : { x: 2, y: 4, got: false });
+      const rope = isHybrid ? { x: 0, y: 0 } : null;
+      const reserved = new Set(['0,2', '3,2', '4,2', `${chest.x},${chest.y}`, ...(key ? [`${key.x},${key.y}`] : []), ...(rope ? [`${rope.x},${rope.y}`] : [])]);
+      const pool = [];
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+        const k0 = `${x},${y}`;
+        if (!walls.has(k0) && !reserved.has(k0)) pool.push(k0);
+      }
+      const myst = new Set();
+      while (myst.size < 3 && pool.length) myst.add(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
       room = {
-        walls,
-        px: 0, py: 2,
-        chest: { x: 2, y: 0, got: false },
-        guard: { x: 3, y: 2, calm: false },
-        key: isHybrid ? null : { x: 2, y: 4, got: false },
-        rope: isHybrid ? { x: 0, y: 0 } : null,
-        exit: { x: 4, y: 2 },
+        walls, px: 0, py: 2,
+        chest, guard: { x: 3, y: 2, calm: false },
+        key, rope, exit: { x: 4, y: 2 },
+        myst, seen: new Set(['0,2']), tone: 'info',
         msg: isHybrid
-          ? `Floor ${f + 1} (${MULT[f]}×): Click adjacent tiles or use Arrow/WASD keys! Calm the 💎 Crystal Guardian to reach the 🪜 Ladder Deeper, grab the chest, or use 🏃 Escape Rope to bank safely.`
-          : `Floor ${f + 1}: Click adjacent tiles or use Arrow/WASD keys! Grab the 🗝️ Brass Key, loot the chest, calm the 🦴 Fossil Guard & reach the 🚪 Exit!`
+          ? `Floor ${f + 1} (${MULT[f]}×): Torchlight flickers! Explore ❓ mystery tiles, loot 🪙 chest (watch for mimics!), calm ${cfg.guardIcon} ${cfg.guardName}, or bank via ${cfg.ropeIcon} ${cfg.ropeName}.`
+          : `Floor ${f + 1}: Torchlight flickers! Explore ❓ mystery tiles, grab 🗝️ ${cfg.keyName}, loot 🪙 chest (watch for mimics!), calm ${cfg.guardIcon} ${cfg.guardName} & reach ${cfg.exitName}!`
       };
-      // Make sure chest/key never sit on a wall
-      if (walls.has(`${room.chest.x},${room.chest.y}`)) room.chest = { x: 0, y: 4, got: false };
-      if (room.key && walls.has(`${room.key.x},${room.key.y}`)) room.key = { x: 4, y: 4, got: false };
     };
 
     const cleanupKey = () => { if (window._blRoomKey) { document.removeEventListener('keydown', window._blRoomKey); window._blRoomKey = null; } };
     const endRun = (won, reason) => { cleanupKey(); finishInteractive(D, won, reason, ctx); };
 
+    const triggerAmbush = (title, bonusCoins, grantShield, winTxt) => {
+      cleanupKey();
+      const q = ctx.nextQ(D.floor);
+      if (!q) { D.bag += bonusCoins; room.tone = 'good'; room.msg = winTxt; return drawRoom(); }
+      askRealQ(q, `<h2 style="margin:0;color:#fca5a5">${title}</h2><div class="small" style="color:#d4d4d8">Answer right to calm it &amp; claim the bonus! (${D.hp} hearts left${D.shield > 0 ? ` · 🛡️${D.shield}` : ''})</div>`, qCtx, ok => {
+        if (ok) {
+          D.bag += bonusCoins;
+          if (grantShield) D.shield++;
+          room.tone = 'good'; room.msg = winTxt;
+          drawRoom();
+        } else if (D.shield > 0) {
+          D.shield--;
+          room.tone = 'info'; room.msg = `🛡️ Your Mistake Shield absorbed the ambush hit!`;
+          drawRoom();
+        } else {
+          D.hp--;
+          if (D.hp <= 0) {
+            const kept = isHybrid ? Math.floor(D.bag / 2) : D.bag;
+            D.coins = kept;
+            return endRun(false, `<p>${cfg.failMsg} You carried out <b>${kept} coins</b>.</p>`);
+          }
+          room.tone = 'danger'; room.msg = `⚡ Singed by the ambush (−1 ❤️, ${D.hp} left)!`;
+          drawRoom();
+        }
+      });
+    };
+
+    const showRelicGamble = () => {
+      cleanupKey();
+      const rp = ROOM_RELICS[Math.floor(Math.random() * ROOM_RELICS.length)];
+      const jack = coinsX(Math.round((isHybrid ? 16 * MULT[D.floor] : 18 + D.floor * 4)));
+      const amb = coinsX(Math.round((isHybrid ? 12 * MULT[D.floor] : 14 + D.floor * 3)));
+      body.innerHTML = `<div style="background:#3b0764;border:2.5px solid #c084fc;padding:12px 14px;border-radius:6px;color:#fff">
+        <div style="font:800 11px ui-monospace,monospace;color:#facc15;margin-bottom:3px">MYSTERY TILE · RISK OR PLAY SAFE?</div>
+        <h2 style="margin:0 0 6px">${rp.title}</h2>
+        <p style="margin:0 0 10px;color:#f3e8ff">${rp.text}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn gold" id="rlPull">${rp.pull}</button>
+          <button type="button" class="btn alt" id="rlSafe" style="background:#1e1b2e;color:#fff;border:1.5px solid #fff">${rp.safe}</button>
+        </div>
+      </div>`;
+      document.getElementById('rlPull').onclick = () => {
+        if (Math.random() < 0.60) {
+          D.bag += jack; room.tone = 'good'; room.msg = `💎 NERVE PAID OFF! Popped open a hidden cache: +${jack}c! (Bag: ${D.bag}c)`;
+          drawRoom();
+        } else {
+          triggerAmbush(`⚡ TRAP SPRUNG! Something jumps out of ${rp.title}!`, amb, true, `✓ Trap calmed! Claimed +${amb}c & +1 🛡️ Mistake Shield!`);
+        }
+      };
+      document.getElementById('rlSafe').onclick = () => {
+        D.bag += coinsX(4); room.tone = 'info'; room.msg = `Played it safe & pocketed +4c. (Bag: ${D.bag}c)`;
+        drawRoom();
+      };
+    };
+
     const tryMove = (nx, ny) => {
       if (!room || nx < 0 || nx > 4 || ny < 0 || ny > 4) return;
       if (Math.abs(nx - room.px) + Math.abs(ny - room.py) !== 1) return;
-      if (room.walls.has(`${nx},${ny}`)) { room.msg = isHybrid ? 'Solid amethyst crystal wall!' : 'Packed limestone fossil shelves — walk around!'; drawRoom(); return; }
+      if (room.walls.has(`${nx},${ny}`)) { room.tone = 'info'; room.msg = cfg.wallMsg; drawRoom(); return; }
 
-      // Guard encounter (real IGCSE question!)
       if (!room.guard.calm && nx === room.guard.x && ny === room.guard.y) {
         cleanupKey();
         const q = ctx.nextQ(D.floor);
         if (!q) { room.guard.calm = true; room.px = nx; room.py = ny; drawRoom(); return; }
-        askRealQ(q, `<h2 style="margin:0">${isHybrid ? '💎 Crystal Lattice Guardian' : '🦴 Fossil Stack Guardian'} · Floor ${D.floor + 1}</h2><div class="small" style="color:#d4d4d8">Answer right to calm it peacefully and clear the path! (${D.hp} hearts left)</div>`, qCtx, ok => {
+        askRealQ(q, `<h2 style="margin:0">${cfg.guardIcon} ${cfg.guardName} · Floor ${D.floor + 1}</h2><div class="small" style="color:#d4d4d8">Answer right to calm it peacefully and clear the path! (${D.hp} hearts left${D.shield > 0 ? ` · 🛡️${D.shield}` : ''})</div>`, qCtx, ok => {
           if (ok) {
             room.guard.calm = true;
             room.px = nx; room.py = ny;
+            room.seen.add(`${nx},${ny}`);
             const bonus = coinsX(Math.round((FLOOR_COINS[D.floor] || 10) * (isHybrid ? 0.6 * MULT[D.floor] : 0.7)));
             D.bag += bonus;
-            room.msg = `✓ Guardian calmed! +${bonus} coins added to bag. ${isHybrid ? 'The 🪜 Ladder Deeper is now unguarded!' : 'The path to the Exit is clear!'}`;
+            room.tone = 'good';
+            room.msg = `✓ ${cfg.guardName} calmed! +${bonus} coins added to bag. ${cfg.exitName} is now clear!`;
+            drawRoom();
+          } else if (D.shield > 0) {
+            D.shield--;
+            room.tone = 'info';
+            room.msg = `🛡️ Your Mistake Shield absorbed that hit! Step into ${cfg.guardName} again for a fresh question.`;
             drawRoom();
           } else {
             D.hp--;
             if (D.hp <= 0) {
               const kept = isHybrid ? Math.floor(D.bag / 2) : D.bag;
               D.coins = kept;
-              return endRun(false, `<p>${isHybrid ? `The crystal floor cracked under the shockwave! You salvaged half your unbanked bag (<b>${kept} coins</b>).` : `Two wrong answers and the Bone Library doors gently sweep you back outside with the <b>${kept} coins</b> you found.`}</p>`);
+              return endRun(false, `<p>${cfg.failMsg} You carried out <b>${kept} coins</b>.</p>`);
             }
-            room.msg = `✗ Wrong answer (−1 ❤️, ${D.hp} left)! Step into the Guardian again for a fresh question.`;
+            room.tone = 'danger';
+            room.msg = `✗ Wrong answer (−1 ❤️, ${D.hp} left)! Step into ${cfg.guardName} again for a fresh question.`;
             drawRoom();
           }
         });
         return;
       }
 
-      // Move onto tile
       room.px = nx; room.py = ny;
+      room.seen.add(`${nx},${ny}`);
+      room.tone = 'info';
+
+      const mk = `${nx},${ny}`;
+      if (room.myst && room.myst.has(mk)) {
+        room.myst.delete(mk);
+        const r = Math.random();
+        if (r < 0.28) {
+          const c = coinsX(Math.round((isHybrid ? 8 * MULT[D.floor] : 9 + D.floor * 3)));
+          D.bag += c; room.tone = 'good'; room.msg = `💎 GLITTERING STASH! Loose flagstones hide +${c}c! (Bag: ${D.bag}c)`;
+        } else if (r < 0.56) {
+          const c = coinsX(Math.round((isHybrid ? 11 * MULT[D.floor] : 12 + D.floor * 3)));
+          return triggerAmbush('⚡ SUDDEN AMBUSH! A lurking specimen drops from above!', c, true, `✓ Ambush calmed! Snagged +${c}c & +1 🛡️ Mistake Shield!`);
+        } else if (r < 0.78) {
+          return showRelicGamble();
+        } else {
+          if (D.hp < 2) { D.hp++; room.tone = 'good'; room.msg = `🩹 FIRST-LAB AID KIT! Patched up +1 ❤️ (${D.hp}/2)!`; }
+          else { D.shield++; room.tone = 'good'; room.msg = `🛡️ FIRST-LAB AID KIT! Found a spare Mistake Shield (+1 🛡️, now ${D.shield})!`; }
+        }
+      }
+
       if (!room.chest.got && nx === room.chest.x && ny === room.chest.y) {
         room.chest.got = true;
+        if (Math.random() < 0.30) {
+          const c = coinsX(Math.round((isHybrid ? 14 * MULT[D.floor] : 16 + D.floor * 5)));
+          return triggerAmbush(`👹 CHOMP! IT'S A LAB-CUPBOARD MIMIC!`, c, false, `✓ Mimic calmed! Scored DOUBLE treasure: +${c}c!`);
+        }
         const c = coinsX(Math.round((isHybrid ? 6 * MULT[D.floor] : 7 + D.floor * 3)));
         D.bag += c;
-        room.msg = `🪙 Opened hidden chest: +${c} coins! (Bag: ${D.bag}c)`;
+        const bonusShield = Math.random() < 0.25;
+        if (bonusShield) D.shield++;
+        room.tone = 'good';
+        room.msg = `🪙 Opened hidden chest: +${c} coins!${bonusShield ? ' Plus a spare 🛡️ Mistake Shield!' : ''} (Bag: ${D.bag}c)`;
       }
       if (room.key && !room.key.got && nx === room.key.x && ny === room.key.y) {
         room.key.got = true;
-        room.msg = `🗝️ Picked up the Brass Key! Now head to the 🚪 Exit Door on the east wall!`;
+        room.tone = 'good';
+        room.msg = `🗝️ Picked up the ${cfg.keyName}! Now head to ${cfg.exitName} on the east wall!`;
       }
       if (room.rope && nx === room.rope.x && ny === room.rope.y) {
         D.coins = D.bag;
-        return endRun(null, `<p>You climbed the <b>🏃 Escape Rope</b> out of ${esc(P.name)} with every single coin safely banked!</p>`);
+        return endRun(null, `<p>You exited via <b>${cfg.ropeIcon} ${cfg.ropeName}</b> out of ${esc(P.name)} with every single coin safely banked!</p>`);
       }
       if (nx === room.exit.x && ny === room.exit.y) {
         if (!isHybrid && room.key && !room.key.got) {
-          room.msg = '🔒 The Exit Door is locked! Grab the 🗝️ Brass Key first.';
+          room.tone = 'danger';
+          room.msg = `🔒 ${cfg.exitName} is locked! Grab the 🗝️ ${cfg.keyName} first.`;
           drawRoom();
           return;
         }
         if (!room.guard.calm) {
-          room.msg = '🛡️ Calm the Guardian before taking the stairs deeper!';
+          room.tone = 'danger';
+          room.msg = `🛡️ Calm ${cfg.guardName} before going deeper!`;
           drawRoom();
           return;
         }
@@ -636,38 +802,65 @@ window.BL_LIVE = (() => {
 
     const drawRoom = () => {
       cleanupKey();
-      const wallCol = isHybrid ? '#4c1d95' : '#57534e';
-      const floorCol = isHybrid ? '#1e1b4b' : '#292524';
       const cells = [];
       for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
-        const isW = room.walls.has(`${x},${y}`);
+        const k0 = `${x},${y}`;
+        const isW = room.walls.has(k0);
         const isP = x === room.px && y === room.py;
-        const adj = Math.abs(x - room.px) + Math.abs(y - room.py) === 1 && !isW;
-        let glyph = '', bg = isW ? wallCol : floorCol, title = isW ? 'Wall' : 'Walkable tile';
-        if (isW) glyph = isHybrid ? '🔷' : '🧱';
+        const dist = Math.abs(x - room.px) + Math.abs(y - room.py);
+        const adj = dist === 1 && !isW;
+        const inTorch = dist <= 2 || (room.seen && room.seen.has(k0));
+        const isMyst = room.myst && room.myst.has(k0);
+        let glyph = '', bg = isW ? cfg.wallCol : cfg.floorCol, title = isW ? 'Wall' : 'Walkable tile';
+        if (isW) glyph = cfg.wallIcon;
         else if (isP) { glyph = '🧙'; bg = '#15803d'; title = 'You'; }
-        else if (!room.guard.calm && x === room.guard.x && y === room.guard.y) { glyph = isHybrid ? '💎' : '🦴'; bg = '#7f1d1d'; title = 'Guardian (IGCSE Q)'; }
-        else if (!room.chest.got && x === room.chest.x && y === room.chest.y) { glyph = '🪙'; bg = '#713f12'; title = 'Treasure Chest'; }
-        else if (room.key && !room.key.got && x === room.key.x && y === room.key.y) { glyph = '🗝️'; bg = '#854d0e'; title = 'Brass Key'; }
-        else if (room.rope && x === room.rope.x && y === room.rope.y) { glyph = '🏃'; bg = '#0f766e'; title = 'Escape Rope (Bank Loot!)'; }
-        else if (x === room.exit.x && y === room.exit.y) { glyph = isHybrid ? '🪜' : (room.key && !room.key.got ? '🔒' : '🚪'); bg = '#312e81'; title = isHybrid ? 'Ladder Deeper' : 'Exit Door'; }
-        cells.push(`<button type="button" data-rx="${x}" data-ry="${y}" title="${title}" ${adj ? '' : 'disabled'} style="aspect-ratio:1;font-size:22px;display:flex;align-items:center;justify-content:center;border:2.5px solid ${adj ? '#facc15' : '#18181b'};background:${bg};color:#fff;cursor:${adj ? 'pointer' : 'default'};border-radius:4px;box-shadow:${adj ? 'inset 0 0 0 1px #fde04788' : 'none'}">${glyph}</button>`);
+        else if (!room.guard.calm && x === room.guard.x && y === room.guard.y) { glyph = cfg.guardIcon; bg = '#7f1d1d'; title = `${cfg.guardName} (IGCSE Q)`; }
+        else if (!room.chest.got && x === room.chest.x && y === room.chest.y) { glyph = '🪙'; bg = '#713f12'; title = 'Treasure Chest (Watch for mimics!)'; }
+        else if (room.key && !room.key.got && x === room.key.x && y === room.key.y) { glyph = '🗝️'; bg = '#854d0e'; title = cfg.keyName; }
+        else if (room.rope && x === room.rope.x && y === room.rope.y) { glyph = cfg.ropeIcon; bg = '#0f766e'; title = `${cfg.ropeName} (Bank Loot!)`; }
+        else if (x === room.exit.x && y === room.exit.y) { glyph = isHybrid ? '🪜' : (room.key && !room.key.got ? '🔒' : '🚪'); bg = '#312e81'; title = cfg.exitName; }
+        else if (isMyst) { glyph = '❓'; bg = '#4c1d95'; title = 'Mystery Tile — step to discover!'; }
+        const dim = !inTorch && !isP ? 'filter:brightness(0.46);' : '';
+        cells.push(`<button type="button" data-rx="${x}" data-ry="${y}" title="${title}" ${isW || isP ? 'disabled' : ''} style="aspect-ratio:1;font-size:22px;display:flex;align-items:center;justify-content:center;border:2.5px solid ${adj ? '#facc15' : isMyst ? '#a855f7' : '#18181b'};background:${bg};color:#fff;cursor:${isW || isP ? 'default' : 'pointer'};border-radius:4px;box-shadow:${adj ? 'inset 0 0 0 1px #fde04788' : 'none'};${dim}">${glyph}</button>`);
       }
-      body.innerHTML = `<h2 style="margin:0">${isHybrid ? '💎' : '🦴'} ${esc(P.name)} · Floor ${D.floor + 1}/${NF} (${esc(P.rooms[D.floor])})</h2>
+      const msgBg = room.tone === 'good' ? '#14532d' : room.tone === 'danger' ? '#7f1d1d' : '#27272a';
+      const msgBd = room.tone === 'good' ? '#4ade80' : room.tone === 'danger' ? '#f87171' : '#facc15';
+      body.innerHTML = `<h2 style="margin:0">${cfg.guardIcon} ${esc(P.name)} · Floor ${D.floor + 1}/${NF} (${esc(P.rooms[D.floor])})</h2>
         <div class="small" style="color:#d4d4d8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:4px 0 8px">
-          <span><b>Hearts:</b> ${'❤️'.repeat(D.hp)}${'🖤'.repeat(2 - D.hp)} · <b>Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span>${isHybrid ? ` (${MULT[D.floor]}×)` : ''}</span>
-          <span>${room.key ? (room.key.got ? '🗝️ Key Held' : '🗝️ Find Key') : '🏃 Rope = Bank · 🪜 Ladder = Deeper'}</span>
+          <span><b>Hearts:</b> ${'❤️'.repeat(D.hp)}${'🖤'.repeat(2 - D.hp)}${D.shield > 0 ? ` · <b style="color:#fde047">🛡️${D.shield}</b>` : ''} · <b>Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span>${isHybrid ? ` (${MULT[D.floor]}×)` : ''}</span>
+          <span>${room.myst ? `${room.myst.size} ❓ · ` : ''}${room.key ? (room.key.got ? `🗝️ ${cfg.keyName} Held` : `🗝️ Find ${cfg.keyName}`) : `${cfg.ropeIcon} ${cfg.ropeName} = Bank · 🪜 Deeper`}</span>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(5,56px);gap:5px;justify-content:center;background:#09090b;padding:10px;border:2px solid ${isHybrid ? '#38bdf8' : '#a8a29e'};border-radius:6px;margin:6px auto">${cells.join('')}</div>
-        <p style="font-size:13.5px;margin:8px 0;background:#27272a;padding:7px 10px;border-left:4px solid #facc15">${esc(room.msg)}</p>
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(44px,56px));max-width:310px;width:100%;gap:5px;justify-content:center;background:#09090b;padding:8px;border:2px solid ${cfg.frameBd};border-radius:6px;margin:6px auto;box-sizing:border-box">${cells.join('')}</div>
+        <div style="display:flex;justify-content:center;gap:6px;margin:6px 0">
+          <button type="button" data-rstep="0,-1" style="padding:3px 11px;font:800 13px Barlow;border:1.5px solid #facc15;background:#27272a;color:#fff;border-radius:3px;cursor:pointer">⬆</button>
+          <button type="button" data-rstep="-1,0" style="padding:3px 11px;font:800 13px Barlow;border:1.5px solid #facc15;background:#27272a;color:#fff;border-radius:3px;cursor:pointer">⬅</button>
+          <button type="button" data-rstep="0,1" style="padding:3px 11px;font:800 13px Barlow;border:1.5px solid #facc15;background:#27272a;color:#fff;border-radius:3px;cursor:pointer">⬇</button>
+          <button type="button" data-rstep="1,0" style="padding:3px 11px;font:800 13px Barlow;border:1.5px solid #facc15;background:#27272a;color:#fff;border-radius:3px;cursor:pointer">➡</button>
+        </div>
+        <p style="font-size:13.5px;margin:8px 0;background:${msgBg};padding:7px 10px;border-left:4px solid ${msgBd}">${esc(room.msg)}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
-          <span class="small" style="color:#d4d4d8">Tap a yellow-bordered square or press <b>Arrow / WASD</b> keys</span>
-          ${isHybrid && D.bag > 0 ? `<button type="button" class="btn alt" id="rmBank" style="background:#16a34a;color:#fff;padding:4px 10px;font-size:13px">🏃 Bank ${D.bag}c &amp; Leave</button>` : ''}
+          <span class="small" style="color:#d4d4d8">Click any tile, ⬆⬇⬅➡ buttons, or <b>Arrow / WASD</b></span>
+          ${isHybrid && D.bag > 0
+            ? `<button type="button" class="btn alt" id="rmBank" style="background:#16a34a;color:#fff;padding:4px 10px;font-size:13px">${cfg.ropeIcon} Bank ${D.bag}c &amp; Leave</button>`
+            : `<button type="button" class="btn alt" id="rmBank" style="background:#3f3f46;color:#fff;padding:4px 10px;font-size:12.5px">🚪 Leave${D.bag > 0 ? ` (Keep ${D.bag}c)` : ''}</button>`}
         </div>`;
-      body.querySelectorAll('[data-rx]').forEach(b => b.onclick = () => tryMove(+b.dataset.rx, +b.dataset.ry));
+      body.querySelectorAll('[data-rx]').forEach(b => b.onclick = () => {
+        const cx = +b.dataset.rx, cy = +b.dataset.ry;
+        if (Math.abs(cx - room.px) + Math.abs(cy - room.py) === 1) return tryMove(cx, cy);
+        const dx = cx - room.px, dy = cy - room.py;
+        const opts = Math.abs(dx) >= Math.abs(dy)
+          ? [[room.px + Math.sign(dx), room.py], [room.px, room.py + Math.sign(dy)]]
+          : [[room.px, room.py + Math.sign(dy)], [room.px + Math.sign(dx), room.py]];
+        const pick = opts.find(([tx, ty]) => (tx !== room.px || ty !== room.py) && tx >= 0 && tx <= 4 && ty >= 0 && ty <= 4 && !room.walls.has(`${tx},${ty}`));
+        if (pick) tryMove(pick[0], pick[1]);
+      });
+      body.querySelectorAll('[data-rstep]').forEach(b => b.onclick = () => {
+        const [dx, dy] = b.dataset.rstep.split(',').map(Number);
+        tryMove(room.px + dx, room.py + dy);
+      });
       if (document.getElementById('rmBank')) document.getElementById('rmBank').onclick = () => {
         D.coins = D.bag;
-        endRun(null, `<p>You climbed the rope out of ${esc(P.name)} with <b>${D.bag} coins</b> safely banked!</p>`);
+        endRun(null, `<p>You exited via <b>${cfg.ropeIcon} ${cfg.ropeName}</b> out of ${esc(P.name)} with <b>${D.bag} coins</b> safely banked!</p>`);
       };
       window._blRoomKey = e => {
         if (!m.classList.contains('on')) return cleanupKey();
@@ -682,10 +875,76 @@ window.BL_LIVE = (() => {
     drawRoom();
   }
 
+  /* Bespoke interactive configs for ALL 7 live Cakeland & Underworld dungeons! */
+  const SHAFT_CFGS = {
+    '12,4': {
+      icon: '⛏️', goIcon: '⛏️', goVerb: 'Dig', subtitle: 'Dig Shaft', stageWord: 'Depth', shortPrefix: 'D',
+      lifeWord: 'Rope', rockIcon: '🪨', endIcon: '🔥', finalLabel: 'Final Seam!',
+      bg: '#1c1917', border: '#78350f', cellBg: '#292524', cellBd: '#44403c', curBg: '#422006',
+      qTitle: 'Breaking Rock Seam', bankLbl: '🏃 Haul Rope Up',
+      intro: 'Dig deeper through rock strata for bigger coin multipliers and the <b>Underworld Breakthrough</b> at Depth 5 — or haul your rope up at any time to bank your bag safely! Two wrong answers snap the rope (you lose half your unbanked bag).',
+      bankMsg: 'You haul the bucket safely to daylight with every coin intact!',
+      winMsg: 'You shattered the final bedrock seam at <b>3× multiplier</b>!',
+      snapTitle: 'SNAP!', snapMsg: 'Your safety rope frayed under the rockfall.'
+    },
+    '12,6': {
+      icon: '🕳️', goIcon: '🚀', goVerb: 'Descend', subtitle: 'Gravity Well Shaft', stageWord: 'Orbit', shortPrefix: 'O',
+      lifeWord: 'Tether', rockIcon: '🪐', endIcon: '✨', finalLabel: 'Event Horizon!',
+      bg: '#0f172a', border: '#4f46e5', cellBg: '#1e1b4b', cellBd: '#3730a3', curBg: '#312e81',
+      qTitle: 'Stabilising Orbital Thrusters', bankLbl: '🚀 Fire Thrusters',
+      intro: 'Drop deeper into the Black Hole Basement\'s gravity well for <b>1× → 2× → 3×</b> coin multipliers and vault loot at the Event Horizon — or fire your thrusters between orbits to bank your haul safely! Two wrong answers snap the tether (keeping half your bag).',
+      bankMsg: 'Thrusters fired! You slingshot safely back to the basement stairs with every coin banked!',
+      winMsg: 'You escaped the Event Horizon at <b>3× gravity-assist multiplier</b>!',
+      snapTitle: 'TETHER SNAPPED!', snapMsg: 'Tidal forces spun you back out of the gravity well!'
+    }
+  };
+
+  const ROOM_CFGS = {
+    '2,5': {
+      hybrid: false, guardIcon: '🦠', guardName: 'Microbe Colony Guard', wallIcon: '🧫',
+      wallCol: '#14532d', floorCol: '#052e16', frameBd: '#4ade80',
+      keyName: 'Incubator Key', exitName: 'the 🚪 Incubator Hatch',
+      wallMsg: 'Thick sterile agar barrier — walk around the petri ring!',
+      failMsg: 'Two wrong answers and the agar slides gently eject you back to daylight.',
+      layouts: [['1,1', '1,3', '3,1', '3,3'], ['2,1', '1,2', '2,3'], ['1,0', '3,1', '2,2', '1,4']]
+    },
+    '5,8': {
+      hybrid: true, guardIcon: '🧪', guardName: 'Volatile Reagent Guard', wallIcon: '⚗️',
+      wallCol: '#581c87', floorCol: '#1e1b2e', frameBd: '#c084fc',
+      ropeIcon: '🏃', ropeName: 'Sash Escape', exitName: 'the 🪜 Deeper Shelf Ladder',
+      wallMsg: 'Stacked conical flasks and acid bottles — navigate around!',
+      failMsg: 'Two wrong answers triggered the fume-hood alarm! You salvaged half your unbanked bag.',
+      layouts: [['1,1', '3,1', '1,3', '3,3'], ['2,0', '1,1', '3,3', '2,4'], ['1,1', '2,2', '3,3', '1,3']]
+    },
+    '16,7': {
+      hybrid: true, guardIcon: '☢️', guardName: 'Isotope Core Guard', wallIcon: '🧱',
+      wallCol: '#78350f', floorCol: '#1c1917', frameBd: '#f59e0b',
+      ropeIcon: '🏃', ropeName: 'Lead Airlock', exitName: 'the 🪜 Reactor Core Ladder',
+      wallMsg: 'Thick lead shielding blocks — route around the turbine wall!',
+      failMsg: 'Two wrong answers sounded the Geiger klaxon! You banked half your haul at the airlock.',
+      layouts: [['1,1', '3,1', '2,3', '3,3'], ['2,0', '1,3', '3,1', '2,4'], ['1,1', '2,1', '1,3', '3,3']]
+    },
+    '9,23': {
+      hybrid: false, guardIcon: '🦴', guardName: 'Fossil Stack Guardian', wallIcon: '🧱',
+      wallCol: '#57534e', floorCol: '#292524', frameBd: '#a8a29e',
+      keyName: 'Brass Key', exitName: 'the 🚪 Exit Door',
+      wallMsg: 'Packed limestone fossil shelves — walk around!',
+      failMsg: 'Two wrong answers and the Bone Library doors gently sweep you back outside.',
+      layouts: [['1,1', '1,3', '3,1', '3,3'], ['2,1', '2,3', '1,2'], ['1,1', '3,1', '2,2', '1,3']]
+    },
+    '11,17': {
+      hybrid: true, guardIcon: '💎', guardName: 'Crystal Lattice Guardian', wallIcon: '🔷',
+      wallCol: '#4c1d95', floorCol: '#1e1b4b', frameBd: '#38bdf8',
+      ropeIcon: '🏃', ropeName: 'Escape Rope', exitName: 'the 🪜 Ladder Deeper',
+      wallMsg: 'Solid amethyst crystal wall!',
+      failMsg: 'The crystal floor cracked under the shockwave! You salvaged half your unbanked bag.',
+      layouts: [['1,1', '3,1', '1,3', '3,3'], ['2,0', '1,1', '3,3', '2,4'], ['1,1', '2,1', '3,3', '1,3']]
+    }
+  };
+
   function runInteractiveDungeon(k, ctx) {
-    if (k === ctx.MINE) { runMineShaft(ctx); return true; }
-    if (k === '9,23') { runWalkableRoom(ctx, false); return true; }
-    if (k === '11,17') { runWalkableRoom(ctx, true); return true; }
+    if (SHAFT_CFGS[k]) { runPushShaft(ctx, SHAFT_CFGS[k]); return true; }
+    if (ROOM_CFGS[k]) { runWalkableRoom(ctx, ROOM_CFGS[k]); return true; }
     return false;
   }
 
