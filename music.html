@@ -1750,8 +1750,34 @@ function enriched(song) {
   return { ...song, instruments: lbl.instruments, format: lbl.format };
 }
 
+function normSearch(str) {
+  return (str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/['’`]/g, "")
+    .replace(/[^a-z0-9\s]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getSongSearchHay(s) {
+  if (s._searchHay !== undefined) return s._searchHay;
+  const parts = [
+    s.artist || "",
+    s.title || "",
+    s.album || "",
+    s.capo || "",
+    (s.lines || []).map(ln => ln.map(r => r[0]).join("")).join(" "),
+    (s.boxes || []).map(b => (b.lines || []).map(ln => ln.map(r => r[0]).join("")).join(" ")).join(" ")
+  ];
+  s._searchHay = normSearch(parts.join(" "));
+  return s._searchHay;
+}
+
 function getFiltered() {
-  const q = filters.search.trim().toLowerCase();
+  const qNorm = normSearch(filters.search);
+  const qTerms = qNorm ? qNorm.split(" ") : [];
   const list = SONGS.map(enriched).filter(s => {
     if (filters.sec === "own" ? !s.own : !!s.own) return false;
     if (filters.inst === "piano" && !s.instruments.includes("piano")) return false;
@@ -1767,16 +1793,25 @@ function getFiltered() {
     if (filters.status === "checked" && !chk) return false;
     if (filters.status === "unfinal" && fin) return false;
     if (filters.status === "final" && !fin) return false;
-    if (q) {
-      const hay = ((s.artist || "") + " " + s.title + " " + (s.capo || "") + " " +
-        s.lines.map(ln => ln.map(r => r[0]).join("")).join(" ")).toLowerCase();
-      if (!hay.includes(q)) return false;
+    if (qTerms.length) {
+      const hay = getSongSearchHay(s);
+      if (!qTerms.every(t => hay.includes(t))) return false;
     }
     return true;
   });
 
   const stripThe = a => (a || "").toLowerCase().replace(/^the\s+/, "");
+  const titleRank = qTerms.length ? (s => {
+    const ta = normSearch((s.title || "") + " " + (s.artist || ""));
+    if (ta.includes(qNorm)) return 0;
+    if (qTerms.every(t => ta.includes(t))) return 1;
+    return 2;
+  }) : null;
   list.sort((a, b) => {
+    if (titleRank) {
+      const ra = titleRank(a), rb = titleRank(b);
+      if (ra !== rb) return ra - rb;
+    }
     const pa = MusicStore.getPlay(a.id), pb = MusicStore.getPlay(b.id);
     if (filters.sort === "title") return a.title.localeCompare(b.title);
     if (filters.sort === "least") return pa.count - pb.count || stripThe(a.artist).localeCompare(stripThe(b.artist));
