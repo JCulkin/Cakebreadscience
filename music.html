@@ -471,6 +471,14 @@ body.sidebar-hidden .sidebar{display:none}
 .lchip.on-fmt{border-style:solid;background:var(--card-2);color:var(--ink);border-color:var(--border-strong)}
 .lchip.on-checked{border-style:solid;background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
 .lchip.on-final{border-style:solid;background:rgba(251,191,36,.15);color:#fbbf24;border-color:rgba(251,191,36,.45)}
+.lchip.on-archived{border-style:solid;background:rgba(244,63,94,.16);color:#fda4af;border-color:rgba(244,63,94,.45)}
+.gcard-arch{
+  position:absolute;bottom:7px;right:7px;
+  padding:2px 7px;border-radius:999px;
+  background:rgba(14,16,21,.84);backdrop-filter:blur(4px);
+  border:1px solid rgba(244,63,94,.45);
+  color:#fda4af;font-size:10.5px;font-weight:700;
+}
 .sep{color:var(--border-strong);margin:0 2px}
 
 .view-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1089,6 +1097,7 @@ body.theory-mode .workspace{display:none!important}
           <option value="checked">Checked files</option>
           <option value="unfinal">Not final</option>
           <option value="final">Final ★</option>
+          <option value="archived">Archived</option>
         </select>
         <select id="gal-tuning-filter" class="gal-select" aria-label="Filter by tuning">
           <option value="all">All tunings</option>
@@ -1187,6 +1196,7 @@ body.theory-mode .workspace{display:none!important}
               <option value="checked">Checked files</option>
               <option value="unfinal">Not final</option>
               <option value="final">Final ★</option>
+              <option value="archived">Archived</option>
             </select>
             <select id="sort-select" aria-label="Sort songs">
               <option value="added">Date added</option>
@@ -1291,6 +1301,7 @@ body.theory-mode .workspace{display:none!important}
             <span class="sep">·</span>
             <button id="tog-checked" type="button" class="lchip" title="Tick when you have checked this song against your Word file"></button>
             <button id="tog-final" type="button" class="lchip" title="Tick once our tab & chord improvements are finished"></button>
+            <button id="tog-archived" type="button" class="lchip" title="Archive this song to hide it from the main wall (view anytime under Status → Archived)"></button>
           </div>
 
           <div class="view-tools">
@@ -1390,6 +1401,7 @@ const MusicStore = (() => {
     labels: {},
     checked: {},
     final: {},
+    archived: {},
     voicingMode: "diagrams",
     chordMode: "all",
     chordPopupInst: "guitar",
@@ -1417,6 +1429,7 @@ const MusicStore = (() => {
   let state = readLocal();
   if (!state.checked || typeof state.checked !== "object") state.checked = {};
   if (!state.final || typeof state.final !== "object") state.final = {};
+  if (!state.archived || typeof state.archived !== "object") state.archived = {};
   if (!state.sideWidths || typeof state.sideWidths !== "object") state.sideWidths = {};
   if (!state.sideFsMap || typeof state.sideFsMap !== "object") state.sideFsMap = {};
   if (!state.mainFsMap || typeof state.mainFsMap !== "object") state.mainFsMap = {};
@@ -1485,7 +1498,7 @@ const MusicStore = (() => {
     try {
       const remote = await rtFetch("") || {};
       if (typeof remote !== "object") return;
-      const buckets = ["plays", "labels", "checked", "final"];
+      const buckets = ["plays", "labels", "checked", "final", "archived"];
       let anyChanged = false;
       for (const b of buckets) {
         const localMap = state[b] || {};
@@ -1543,6 +1556,15 @@ const MusicStore = (() => {
       state.final[id] = entry;
       writeLocal();
       pushField("final", id, entry);
+      return next;
+    },
+    isArchived(id) { return !!(state.archived && state.archived[id] && state.archived[id].ok); },
+    toggleArchived(id) {
+      const next = !this.isArchived(id);
+      const entry = { ok: next, updatedAt: Date.now() };
+      state.archived[id] = entry;
+      writeLocal();
+      pushField("archived", id, entry);
       return next;
     },
     getLabels(song) {
@@ -1807,7 +1829,11 @@ function songSubtitle(s) {
 }
 
 function sectionTotalCount() {
-  return SONGS.filter(s => filters.sec === "own" ? !!s.own : !s.own).length;
+  const showArch = filters.status === "archived";
+  return SONGS.filter(s => (filters.sec === "own" ? !!s.own : !s.own) && (showArch ? MusicStore.isArchived(s.id) : !MusicStore.isArchived(s.id))).length;
+}
+function sectionArchivedCount() {
+  return SONGS.filter(s => (filters.sec === "own" ? !!s.own : !s.own) && MusicStore.isArchived(s.id)).length;
 }
 
 function enriched(song) {
@@ -1880,12 +1906,18 @@ function getFiltered() {
     const pl = MusicStore.getPlay(s.id);
     const chk = MusicStore.isChecked(s.id);
     const fin = MusicStore.isFinal(s);
-    if (filters.status === "unplayed" && pl.count > 0) return false;
-    if (filters.status === "played" && pl.count === 0) return false;
-    if (filters.status === "unchecked" && chk) return false;
-    if (filters.status === "checked" && !chk) return false;
-    if (filters.status === "unfinal" && fin) return false;
-    if (filters.status === "final" && !fin) return false;
+    const arch = MusicStore.isArchived(s.id);
+    if (filters.status === "archived") {
+      if (!arch) return false;
+    } else {
+      if (arch) return false;
+      if (filters.status === "unplayed" && pl.count > 0) return false;
+      if (filters.status === "played" && pl.count === 0) return false;
+      if (filters.status === "unchecked" && chk) return false;
+      if (filters.status === "checked" && !chk) return false;
+      if (filters.status === "unfinal" && fin) return false;
+      if (filters.status === "final" && !fin) return false;
+    }
     if (filters.tuning && filters.tuning !== "all") {
       const tun = getSongTuning(s);
       if (filters.tuning === "alt" ? tun === "standard" : tun !== filters.tuning) return false;
@@ -3481,6 +3513,12 @@ function syncAllFilterControls() {
   if (sGal.value !== filters.search) sGal.value = filters.search;
   document.getElementById("status-filter").value = filters.status;
   document.getElementById("gal-status-filter").value = filters.status;
+  const archN = sectionArchivedCount();
+  const archLabel = archN > 0 ? `Archived (${archN})` : "Archived";
+  for (const selId of ["status-filter", "gal-status-filter"]) {
+    const opt = document.querySelector(`#${selId} option[value="archived"]`);
+    if (opt) opt.textContent = archLabel;
+  }
   document.getElementById("tuning-filter").value = filters.tuning;
   document.getElementById("gal-tuning-filter").value = filters.tuning;
   const sSort = document.getElementById("sort-select");
@@ -3519,12 +3557,15 @@ function syncChordModeButtons() {
 function renderGallery(list) {
   const grid = document.getElementById("gal-grid");
   const secTotal = sectionTotalCount();
-  document.getElementById("gal-count").textContent = list.length === secTotal ? `${secTotal} songs` : `${list.length} of ${secTotal}`;
+  const isArchView = filters.status === "archived";
+  document.getElementById("gal-count").textContent = isArchView
+    ? `${list.length} archived`
+    : (list.length === secTotal ? `${secTotal} songs` : `${list.length} of ${secTotal}`);
 
   if (!list.length) {
     grid.innerHTML = `<div style="grid-column:1/-1;padding:48px 16px;text-align:center">
-      <div style="font-weight:700;font-size:16px;margin-bottom:10px">No matching songs</div>
-      <button id="gal-reset-btn" type="button" class="btn">Reset Filters</button>
+      <div style="font-weight:700;font-size:16px;margin-bottom:10px">${isArchView ? "No archived songs" : "No matching songs"}</div>
+      <button id="gal-reset-btn" type="button" class="btn">${isArchView ? "Back to All Songs" : "Reset Filters"}</button>
     </div>`;
     document.getElementById("gal-reset-btn").onclick = resetFilters;
     return;
@@ -3564,6 +3605,7 @@ function renderGallery(list) {
           ${chk ? `<span class="gcard-chk" title="File checked">✓</span>` : ""}
           ${fin ? `<span class="gcard-fin${chk ? "" : " solo"}" title="Final">★</span>` : ""}
           ${pl.count > 0 ? `<span class="gcard-plays">${pl.count}×</span>` : ""}
+          ${MusicStore.isArchived(s.id) ? `<span class="gcard-arch">Archived</span>` : ""}
         </div>
         <div class="gcard-info">
           <div class="gcard-title">${esc(s.title)}</div>
@@ -3674,6 +3716,12 @@ function renderSidebarList(list) {
 }
 
 function renderLists() {
+  const archN = sectionArchivedCount();
+  const archLabel = archN > 0 ? `Archived (${archN})` : "Archived";
+  for (const selId of ["status-filter", "gal-status-filter"]) {
+    const opt = document.querySelector(`#${selId} option[value="archived"]`);
+    if (opt) opt.textContent = archLabel;
+  }
   const list = getFiltered();
   renderGallery(list);
   renderSidebarList(list);
@@ -3799,6 +3847,7 @@ function renderActiveSong() {
   const pl = MusicStore.getPlay(s.id);
   const isChk = MusicStore.isChecked(s.id);
   const isFin = MusicStore.isFinal(raw);
+  const isArch = MusicStore.isArchived(s.id);
 
   const subLabel = songSubtitle(s);
   document.getElementById("song-artist").textContent = subLabel;
@@ -3841,6 +3890,10 @@ function renderActiveSong() {
   const finBtn = document.getElementById("tog-final");
   finBtn.textContent = isFin ? "★ Final" : "☆ Final";
   finBtn.className = "lchip" + (isFin ? " on-final" : "");
+
+  const archBtn = document.getElementById("tog-archived");
+  archBtn.textContent = isArch ? "Archived · Restore" : "Archive";
+  archBtn.className = "lchip" + (isArch ? " on-archived" : "");
 
   syncChordModeButtons();
 
@@ -4692,6 +4745,12 @@ document.getElementById("tog-checked").onclick = () => {
 document.getElementById("tog-final").onclick = () => {
   const raw = SONGS.find(x => x.id === selectedId);
   MusicStore.toggleFinal(raw || selectedId);
+  renderLists();
+  renderActiveSong();
+};
+document.getElementById("tog-archived").onclick = () => {
+  MusicStore.toggleArchived(selectedId);
+  syncAllFilterControls();
   renderLists();
   renderActiveSong();
 };
