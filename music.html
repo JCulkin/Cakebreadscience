@@ -189,6 +189,15 @@ body.gallery-mode .workspace{display:none}
   background:var(--bg);
 }
 .ggrp-mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+.gcard-fav{
+  position:absolute;top:7px;left:33px;
+  width:21px;height:21px;border-radius:999px;
+  background:rgba(14,16,21,.78);backdrop-filter:blur(4px);
+  border:1px solid rgba(251,191,36,.5);
+  color:#fbbf24;font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.gcard-fav.solo{left:7px}
 .ggrp-count{
   position:absolute;bottom:7px;left:7px;
   padding:2px 7px;border-radius:999px;
@@ -362,6 +371,7 @@ body.sidebar-hidden .sidebar{display:none}
 .row-artist{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row-capo{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7c8596;flex-shrink:0}
 .checked-mark{color:var(--ok-fg);font-size:11.5px;font-weight:800;margin-left:4px}
+.fav-mark{color:#fbbf24;font-size:11.5px;font-weight:800;margin-left:3px}
 
 .sidebar-foot{
   padding:7px 10px;background:var(--card);border-top:1px solid var(--border);
@@ -460,6 +470,7 @@ body.sidebar-hidden .sidebar{display:none}
 .lchip.on-guitar{border-style:solid;background:var(--guitar-bg);color:var(--guitar-fg);border-color:var(--guitar-bd)}
 .lchip.on-fmt{border-style:solid;background:var(--card-2);color:var(--ink);border-color:var(--border-strong)}
 .lchip.on-checked{border-style:solid;background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.lchip.on-fav{border-style:solid;background:rgba(251,191,36,.16);color:#fbbf24;border-color:rgba(251,191,36,.48)}
 .lchip.chip-tick{min-width:30px;justify-content:center;font-weight:800;font-size:13.5px;padding:3px 9px}
 .lchip.on-archived{border-style:solid;background:rgba(244,63,94,.16);color:#fda4af;border-color:rgba(244,63,94,.45)}
 .gcard-arch{
@@ -1081,6 +1092,7 @@ body.theory-mode .workspace{display:none!important}
         </div>
         <select id="gal-status-filter" class="gal-select" aria-label="Filter by status">
           <option value="all">All songs</option>
+          <option value="fav">Favourites ★</option>
           <option value="unplayed">Never played</option>
           <option value="played">Played (1+)</option>
           <option value="unchecked">Unchecked</option>
@@ -1102,6 +1114,7 @@ body.theory-mode .workspace{display:none!important}
         </select>
         <select id="gal-sort-select" class="gal-select" aria-label="Sort songs">
           <option value="added">Date added</option>
+          <option value="fav">Favourites first</option>
           <option value="artist">Artist A–Z</option>
           <option value="title">Title A–Z</option>
           <option value="least">Least played</option>
@@ -1178,6 +1191,7 @@ body.theory-mode .workspace{display:none!important}
           <div class="select-row">
             <select id="status-filter" aria-label="Filter by status">
               <option value="all">All songs</option>
+              <option value="fav">Favourites ★</option>
               <option value="unplayed">Never played</option>
               <option value="played">Played (1+)</option>
               <option value="unchecked">Unchecked</option>
@@ -1186,6 +1200,7 @@ body.theory-mode .workspace{display:none!important}
             </select>
             <select id="sort-select" aria-label="Sort songs">
               <option value="added">Date added</option>
+              <option value="fav">Favourites first</option>
               <option value="artist">Artist A–Z</option>
               <option value="title">Title A–Z</option>
               <option value="least">Least played</option>
@@ -1286,6 +1301,7 @@ body.theory-mode .workspace{display:none!important}
             <button id="tog-tab" type="button" class="lchip" title="Toggle Tab"></button>
             <span class="sep">·</span>
             <button id="tog-checked" type="button" class="lchip chip-tick" aria-label="Checked" title="Mark song as checked"></button>
+            <button id="tog-fav" type="button" class="lchip chip-tick" aria-label="Favourite" title="Mark song as favourite"></button>
             <button id="tog-archived" type="button" class="lchip" title="Archive this song to hide it from the main wall (view anytime under Status → Archived)"></button>
           </div>
 
@@ -1385,6 +1401,7 @@ const MusicStore = (() => {
     plays: {},
     labels: {},
     checked: {},
+    favorites: {},
     archived: {},
     voicingMode: "diagrams",
     chordMode: "all",
@@ -1412,6 +1429,7 @@ const MusicStore = (() => {
 
   let state = readLocal();
   if (!state.checked || typeof state.checked !== "object") state.checked = {};
+  if (!state.favorites || typeof state.favorites !== "object") state.favorites = {};
   if (!state.archived || typeof state.archived !== "object") state.archived = {};
   // One-time migration: promote any locally-stored "final" marks into "checked"
   function promoteFinalMap(finalMap, pushRemote) {
@@ -1467,7 +1485,7 @@ const MusicStore = (() => {
       const lbl = pill.querySelector(".sync-lbl");
       if (lbl) lbl.textContent = live ? "Synced" : "Local";
       pill.title = live
-        ? "Play counts, labels, checked & archive status are synced across your devices via Firebase"
+        ? "Play counts, labels, checked, favourite & archive status are synced across your devices via Firebase"
         : "Saved in this browser (publish musicBook rule in Firebase RTDB for multi-device sync)";
     });
   }
@@ -1509,7 +1527,7 @@ const MusicStore = (() => {
     try {
       const remote = await rtFetch("") || {};
       if (typeof remote !== "object") return;
-      const buckets = ["plays", "labels", "checked", "archived"];
+      const buckets = ["plays", "labels", "checked", "favorites", "archived"];
       let anyChanged = false;
       for (const b of buckets) {
         const localMap = state[b] || {};
@@ -1553,6 +1571,15 @@ const MusicStore = (() => {
       state.checked[id] = entry;
       writeLocal();
       pushField("checked", id, entry);
+      return next;
+    },
+    isFavorite(id) { return !!(state.favorites && state.favorites[id] && state.favorites[id].ok); },
+    toggleFavorite(id) {
+      const next = !this.isFavorite(id);
+      const entry = { ok: next, updatedAt: Date.now() };
+      state.favorites[id] = entry;
+      writeLocal();
+      pushField("favorites", id, entry);
       return next;
     },
     isArchived(id) { return !!(state.archived && state.archived[id] && state.archived[id].ok); },
@@ -1832,6 +1859,9 @@ function sectionTotalCount() {
 function sectionArchivedCount() {
   return SONGS.filter(s => (filters.sec === "own" ? !!s.own : !s.own) && MusicStore.isArchived(s.id)).length;
 }
+function sectionFavoriteCount() {
+  return SONGS.filter(s => (filters.sec === "own" ? !!s.own : !s.own) && !MusicStore.isArchived(s.id) && MusicStore.isFavorite(s.id)).length;
+}
 
 function enriched(song) {
   const lbl = MusicStore.getLabels(song);
@@ -1902,11 +1932,13 @@ function getFiltered() {
     if (filters.fmt === "tab" && !s.format.includes("tab")) return false;
     const pl = MusicStore.getPlay(s.id);
     const chk = MusicStore.isChecked(s.id);
+    const fav = MusicStore.isFavorite(s.id);
     const arch = MusicStore.isArchived(s.id);
     if (filters.status === "archived") {
       if (!arch) return false;
     } else {
       if (arch) return false;
+      if (filters.status === "fav" && !fav) return false;
       if (filters.status === "unplayed" && pl.count > 0) return false;
       if (filters.status === "played" && pl.count === 0) return false;
       if (filters.status === "unchecked" && chk) return false;
@@ -1936,6 +1968,13 @@ function getFiltered() {
       if (ra !== rb) return ra - rb;
     }
     const pa = MusicStore.getPlay(a.id), pb = MusicStore.getPlay(b.id);
+    if (filters.sort === "fav") {
+      const fa = MusicStore.isFavorite(a.id) ? 1 : 0;
+      const fb = MusicStore.isFavorite(b.id) ? 1 : 0;
+      if (fa !== fb) return fb - fa;
+      const da = a.addedAt || 0, db = b.addedAt || 0;
+      if (da !== db) return db - da;
+    }
     if (filters.sort === "added") {
       const da = a.addedAt || 0, db = b.addedAt || 0;
       if (da !== db) return db - da;
@@ -3509,9 +3548,13 @@ function syncAllFilterControls() {
   document.getElementById("gal-status-filter").value = filters.status;
   const archN = sectionArchivedCount();
   const archLabel = archN > 0 ? `Archived (${archN})` : "Archived";
+  const favN = sectionFavoriteCount();
+  const favLabel = favN > 0 ? `Favourites ★ (${favN})` : "Favourites ★";
   for (const selId of ["status-filter", "gal-status-filter"]) {
     const opt = document.querySelector(`#${selId} option[value="archived"]`);
     if (opt) opt.textContent = archLabel;
+    const fopt = document.querySelector(`#${selId} option[value="fav"]`);
+    if (fopt) fopt.textContent = favLabel;
   }
   document.getElementById("tuning-filter").value = filters.tuning;
   document.getElementById("gal-tuning-filter").value = filters.tuning;
@@ -3588,6 +3631,7 @@ function renderGallery(list) {
       const s = grp.songs[0];
       const pl = MusicStore.getPlay(s.id);
       const chk = MusicStore.isChecked(s.id);
+      const fav = MusicStore.isFavorite(s.id);
       const sub = songSubtitle(s);
       const art = s.art
         ? `<img src="${esc(s.art)}" alt="${esc(sub)} — ${esc(s.title)}" loading="lazy">`
@@ -3596,6 +3640,7 @@ function renderGallery(list) {
         <div class="gcard-art">
           ${art}
           ${chk ? `<span class="gcard-chk" title="Checked">✓</span>` : ""}
+          ${fav ? `<span class="gcard-fav${chk ? "" : " solo"}" title="Favourite">★</span>` : ""}
           ${pl.count > 0 ? `<span class="gcard-plays">${pl.count}×</span>` : ""}
           ${MusicStore.isArchived(s.id) ? `<span class="gcard-arch">Archived</span>` : ""}
         </div>
@@ -3619,9 +3664,11 @@ function renderGallery(list) {
     const rows = grp.songs.map(s => {
       const pl = MusicStore.getPlay(s.id);
       const chk = MusicStore.isChecked(s.id);
+      const fav = MusicStore.isFavorite(s.id);
       const tno = s.trackNo != null ? `<span class="ggrp-tno">${s.trackNo}.</span>` : "";
       const metaHtml = `<span class="ggrp-smeta">
           ${chk ? `<span class="checked-mark" title="Checked">✓</span>` : ""}
+          ${fav ? `<span class="fav-mark" title="Favourite">★</span>` : ""}
           ${pl.count > 0 ? `<span class="row-plays">${pl.count}×</span>` : ""}
         </span>`;
       if (isDuo) {
@@ -3677,6 +3724,7 @@ function renderSidebarList(list) {
   el.innerHTML = list.map(s => {
     const pl = MusicStore.getPlay(s.id);
     const chk = MusicStore.isChecked(s.id);
+    const fav = MusicStore.isFavorite(s.id);
     const active = s.id === selectedId ? " active" : "";
     const sub = songSubtitle(s);
     const artHtml = s.art
@@ -3686,7 +3734,7 @@ function renderSidebarList(list) {
       ${artHtml}
       <div class="row-body">
         <div class="row-top">
-          <div class="row-title">${esc(s.title)}${chk ? `<span class="checked-mark" title="Checked">✓</span>` : ""}</div>
+          <div class="row-title">${esc(s.title)}${chk ? `<span class="checked-mark" title="Checked">✓</span>` : ""}${fav ? `<span class="fav-mark" title="Favourite">★</span>` : ""}</div>
           <span class="row-right">
             ${pl.count > 0 ? `<span class="row-plays">${pl.count}×</span>` : ""}
           </span>
@@ -3707,9 +3755,13 @@ function renderSidebarList(list) {
 function renderLists() {
   const archN = sectionArchivedCount();
   const archLabel = archN > 0 ? `Archived (${archN})` : "Archived";
+  const favN = sectionFavoriteCount();
+  const favLabel = favN > 0 ? `Favourites ★ (${favN})` : "Favourites ★";
   for (const selId of ["status-filter", "gal-status-filter"]) {
     const opt = document.querySelector(`#${selId} option[value="archived"]`);
     if (opt) opt.textContent = archLabel;
+    const fopt = document.querySelector(`#${selId} option[value="fav"]`);
+    if (fopt) fopt.textContent = favLabel;
   }
   const list = getFiltered();
   renderGallery(list);
@@ -3835,6 +3887,7 @@ function renderActiveSong() {
   const s = enriched(raw);
   const pl = MusicStore.getPlay(s.id);
   const isChk = MusicStore.isChecked(s.id);
+  const isFav = MusicStore.isFavorite(s.id);
   const isArch = MusicStore.isArchived(s.id);
 
   const subLabel = songSubtitle(s);
@@ -3876,6 +3929,12 @@ function renderActiveSong() {
   chkBtn.setAttribute("aria-pressed", isChk ? "true" : "false");
   chkBtn.title = isChk ? "Checked (click to uncheck)" : "Mark as checked";
   chkBtn.className = "lchip chip-tick" + (isChk ? " on-checked" : "");
+
+  const favBtn = document.getElementById("tog-fav");
+  favBtn.textContent = isFav ? "★" : "☆";
+  favBtn.setAttribute("aria-pressed", isFav ? "true" : "false");
+  favBtn.title = isFav ? "Favourite (click to remove)" : "Mark as favourite";
+  favBtn.className = "lchip chip-tick" + (isFav ? " on-fav" : "");
 
   const archBtn = document.getElementById("tog-archived");
   archBtn.textContent = isArch ? "Archived · Restore" : "Archive";
@@ -4725,6 +4784,11 @@ document.getElementById("tog-chords").onclick = () => toggleLabel("format", "cho
 document.getElementById("tog-tab").onclick = () => toggleLabel("format", "tab");
 document.getElementById("tog-checked").onclick = () => {
   MusicStore.toggleChecked(selectedId);
+  renderLists();
+  renderActiveSong();
+};
+document.getElementById("tog-fav").onclick = () => {
+  MusicStore.toggleFavorite(selectedId);
   renderLists();
   renderActiveSong();
 };
