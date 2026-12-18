@@ -77,18 +77,21 @@ let DB = null, RT = null;
 async function loadLive() {
   $('treeMount').innerHTML = '<div style="padding:20px;background:#fff;border:2px solid #111">Loading live student progress from Firebase…</div>';
   try {
-    const [us, bl] = await Promise.all([
+    const [us, bl, acc] = await Promise.all([
       window.CBSNet && CBSNet.fsList ? CBSNet.fsList('users', 15000) : DB.collection('users').get(),
-      window.CBSNet && CBSNet.rtGet ? CBSNet.rtGet('bland', 15000) : RT.ref('bland').once('value').then(s => s.val())
+      window.CBSNet && CBSNet.rtGet ? CBSNet.rtGet('bland', 15000) : RT.ref('bland').once('value').then(s => s.val()),
+      (window.CBSNet && CBSNet.rtGet ? CBSNet.rtGet('gameAccess', 10000) : RT.ref('gameAccess').once('value').then(s => s.val())).catch(() => ({}))
     ]);
-    const states = (bl && bl.state) || {}, pubs = (bl && bl.pub) || {}, exps = (bl && bl.exp) || {};
+    const states = (bl && bl.state) || {}, pubs = (bl && bl.pub) || {}, exps = (bl && bl.exp) || {}, access = acc || {};
     const admins = window.ADMIN_EMAILS || [];
+    const isBlockedUid = uid => !!(access[uid] && access[uid].status === 'blocked');
     const students = [];
     const seenUids = new Set();
 
     us.forEach(doc => {
       const u = doc.data() || {};
-      if (admins.includes(u.email)) return;
+      if (admins.includes(u.email) || isBlockedUid(doc.id)) return;
+      if (access[doc.id] && access[doc.id].status === 'pending' && !(window.CBSNet && CBSNet.hasExistingActivity && CBSNet.hasExistingActivity(doc))) return;
       seenUids.add(doc.id);
       const pub = pubs[doc.id] || {};
       const game = u.questing || {};
@@ -106,7 +109,7 @@ async function loadLive() {
 
     // Include any RTDB map player not yet present in Firestore users
     Object.keys(states).forEach(uid => {
-      if (seenUids.has(uid) || (pubs[uid] && pubs[uid].admin)) return;
+      if (seenUids.has(uid) || isBlockedUid(uid) || (pubs[uid] && pubs[uid].admin)) return;
       students.push({
         uid,
         name: (pubs[uid] && pubs[uid].name) || uid,

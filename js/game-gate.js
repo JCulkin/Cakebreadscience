@@ -1,34 +1,39 @@
-/* Games need a signed-in, teacher-approved account (user, 17 Nov 2026). Put this FIRST in <head>:
-     <script src="/js/game-gate.js"></script>                → restricted: sign-in + approval, play logged
+/* Games need a signed-in, explicitly teacher-approved account (18 Dec 2026: strict opt-in via gameAccess/{uid}.games === 'approved').
+   Put this FIRST in <head>:
+     <script src="/js/game-gate.js"></script>                → restricted: sign-in + explicit games approval, play logged
      <script src="/js/game-gate.js" data-mode="log"></script> → open to everyone, plays logged when signed in
    The real check runs in a hidden frame (/play/check.html) with the site's own Firebase, so it never clashes with
-   the Firebase version a game loads. Approval lives in Realtime Database gameAccess/{uid}.status; the admin console's
-   Games tab approves and blocks.
-   FAILS SAFE (17 Nov, a student played without approval): a restricted page stays hidden behind "Checking you can
-   play…" until the frame says ok; a 'deny', or no answer within 10 s (e.g. the network blocks Firebase), sends the
-   player to /play/?next=<this page>. (A static site can't truly hide its files; this stops normal use.) */
+   the Firebase version a game loads. Separate from site login: blocking games never blocks science lessons/homework,
+   and existing science students are NOT grandfathered into Elevenstudents games.
+   FAILS SAFE: a restricted page stays completely hidden & non-interactive behind "Checking you can play…" until
+   /play/check.html confirms live with Firebase; 'deny' or timeout (8 s) redirects immediately to /play/?next=<this page>. */
 (function () {
   var host = (location.hostname || '').toLowerCase();
   if (!/^(www\.)?cakebreadscience\.com$/.test(host) && !/[?&]testgate=1(?:&|$)/.test(location.search || '')) return;
   var s = document.currentScript || {};
   var mode = (s.dataset && s.dataset.mode) === 'log' ? 'log' : 'gate';
-  var KEY = 'cbs.games.ok';
+  var KEY = 'cbs.games.ok2';
   var here = location.pathname + location.search;
   var done = false;
-  var toGate = function (why) { if (done) return; done = true; location.replace('/play/?next=' + encodeURIComponent(here) + (why ? '&why=' + why : '')); };
+  var toGate = function (why) {
+    if (done) return;
+    done = true;
+    try { localStorage.removeItem(KEY); localStorage.removeItem('cbs.games.ok'); } catch (e) {}
+    location.replace('/play/?next=' + encodeURIComponent(here) + (why ? '&why=' + why : ''));
+  };
 
   if (mode === 'gate') {
     var ok = null;
     try { ok = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-    if (!ok || !ok.uid) { toGate(); return; }   // never approved in this browser: go straight to the sign-in page
+    if (!ok || !ok.uid) { toGate(); return; }   // never games-approved in this browser: go straight to sign-in / ask-approval page
     var root = document.documentElement;
     root.classList.add('cbs-gating');
     var st = document.createElement('style');
-    st.textContent = 'html.cbs-gating body{visibility:hidden!important}' +
-      'html.cbs-gating::before{content:"Checking you can play…";visibility:visible;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;' +
+    st.textContent = 'html.cbs-gating{overflow:hidden!important}html.cbs-gating body{visibility:hidden!important;pointer-events:none!important}' +
+      'html.cbs-gating::before{content:"Checking you can play…";visibility:visible;pointer-events:auto;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;' +
       'background:#eeeae0;color:#111;font:700 20px Barlow,Arial,sans-serif;z-index:2147483647}';
     (document.head || root).appendChild(st);
-    setTimeout(function () { if (!done) toGate('check'); }, 10000);
+    setTimeout(function () { if (!done) toGate('check'); }, 8000);
   }
 
   window.addEventListener('message', function (e) {

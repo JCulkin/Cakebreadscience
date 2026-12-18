@@ -153,7 +153,19 @@
       ".write": "auth != null && (auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && ((auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (auth.uid === $uid && newData.child('status').val() === 'pending' && (!data.exists() || data.child('status').val() === 'pending')))"
+        ".write": "auth != null && ((auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (auth.uid === $uid && newData.child('status').val() === 'pending' && (!data.exists() || data.child('status').val() === 'pending') && (!newData.child('games').exists() || newData.child('games').val() === 'pending')))",
+        "games": {
+          ".write": "auth != null && auth.uid === $uid && newData.val() === 'pending' && (!data.exists() || data.val() === 'pending') && data.parent().child('status').val() !== 'blocked'"
+        },
+        "gamesAt": {
+          ".write": "auth != null && auth.uid === $uid && newData.isNumber() && (!data.parent().child('games').exists() || data.parent().child('games').val() === 'pending') && data.parent().child('status').val() !== 'blocked'"
+        },
+        "name": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.isString() && newData.val().length <= 80 && data.parent().child('status').val() !== 'blocked'"
+        },
+        "email": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.isString() && newData.val().length <= 120 && data.parent().child('status').val() !== 'blocked'"
+        }
       }
     },
 

@@ -3,7 +3,9 @@
 <body>
 <!-- Loaded in a hidden frame by /js/game-gate.js. Runs the site's own Firebase sign-in in its own window, so it never
      clashes with the Firebase versions the games load themselves. Tells the game page 'ok' or 'deny', and logs the play
-     to Realtime Database gameLog/{id} = {uid, name, email, game, title, page, mode, t, last}. -->
+     to Realtime Database gameLog/{id} = {uid, name, email, game, title, page, mode, t, last}.
+     18 Dec 2026: Strict opt-in for restricted games — requires gameAccess/{uid}.games === 'approved' (and site status !== 'blocked').
+     No grandfathering for existing science students. -->
 <script src="/js/firebase-config.js"></script>
 <script src="/js/admin-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
@@ -14,12 +16,12 @@
   var P = new URLSearchParams(location.search);
   var mode = P.get('mode') === 'log' ? 'log' : 'gate';
   var game = (P.get('page') || '').replace(/^\/+/, '').replace(/\.html$/, '').replace(/\/index$/, '') || 'unknown';
-  var KEY = 'cbs.games.ok';
+  var KEY = 'cbs.games.ok2';
   function tell(msg) { try { parent.postMessage({ cbsGate: msg }, location.origin); } catch (e) {} }
   function setOk(uid) { try { localStorage.setItem(KEY, JSON.stringify({ uid: uid, t: Date.now() })); } catch (e) {} }
-  function clearOk() { try { localStorage.removeItem(KEY); } catch (e) {} }
-  if (!window.firebase) { tell(mode === 'gate' ? 'offline' : 'ok'); return; }   // SDK blocked: can't confirm the player, so restricted games stay shut (17 Nov)
-  var app = firebase.apps.length ? firebase.app() : firebase.initializeApp(window.firebaseConfig);
+  function clearOk() { try { localStorage.removeItem(KEY); localStorage.removeItem('cbs.games.ok'); } catch (e) {} }
+  if (!window.firebase) { tell(mode === 'gate' ? 'offline' : 'ok'); return; }   // SDK blocked: restricted games stay shut
+  if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
   var auth = firebase.auth(), rt = firebase.database();
   var logged = false;
 
@@ -47,15 +49,9 @@
     if (mode === 'log') { if (u) log(u); return; }
     if (!u) { clearOk(); tell('deny'); return; }
     if ((window.ADMIN_EMAILS || []).indexOf(u.email) >= 0) { setOk(u.uid); tell('ok'); log(u); return; }
-    var check = window.CBSNet ? CBSNet.rtGet('gameAccess/' + u.uid + '/status', 8000) : rt.ref('gameAccess/' + u.uid + '/status').once('value').then(function (s) { return s.val(); });
-    check.then(function (val) {
-      if (val === 'approved') { setOk(u.uid); tell('ok'); log(u); return; }
-      if (!val && window.CBSNet && CBSNet.fsGet && CBSNet.hasExistingActivity) {
-        return CBSNet.fsGet('users', u.uid, 6000).then(function (doc) {
-          if (CBSNet.hasExistingActivity(doc)) { setOk(u.uid); tell('ok'); log(u); }
-          else { clearOk(); tell('deny'); }
-        });
-      }
+    var check = window.CBSNet ? CBSNet.rtGet('gameAccess/' + u.uid, 7000) : rt.ref('gameAccess/' + u.uid).once('value').then(function (s) { return s.val(); });
+    check.then(function (v) {
+      if (v && v.status !== 'blocked' && v.games === 'approved') { setOk(u.uid); tell('ok'); log(u); return; }
       clearOk(); tell('deny');
     }).catch(function (e) { console.warn('game access', e); clearOk(); tell('offline'); });
   });

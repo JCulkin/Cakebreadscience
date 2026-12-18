@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+#### Changed
+- **Strict opt-in Elevenstudents Games gate, isolated Blocked Accounts, & Admin Games/Breadventure cleanup (`js/{game-gate,auth-gate,firebase-config}.js`, `play/{index,check}.html`, `admin/{index.html,admin-core.js,admin-students.js,admin-map.js,admin-backup.js,quest-tree.html}`, `firebase/database.rules.json`):** separated site login (`gameAccess/$uid.status`) from Elevenstudents games access (`gameAccess/$uid.games`); removed the grandfather loophole so all 28 `Elevenstudents/Games/*` + `Extras/*` require Google sign-in + explicit teacher approval via a clear *"Ask teacher for approval"* gate (bumped cache key to `cbs.games.ok2` to invalidate old caches); removed `interactive/stock-market-challenge/` and `Elevenstudents/Maths/Jamie-maths.html`; removed `auth-gate.js` from `/interactive/*` so science interactives need no sign-in; hid blocked/unapproved accounts everywhere in `/admin/` except a small collapsed **Blocked accounts** box at the bottom of Students; focused the Admin **Games** tab strictly on approved students' games access + play logs + game leaderboards; and moved **Main Character items** and **Breadventure Land board** onto the **Breadventure Land** tab
+
 ---
 
 ## [6.5.0] - 2026-12-17 — Breadventure Ch. 3–11 Mainland & WebP Art Diet, Netlify Credit & Local-Preview Overhaul, Bio 2d & Chem 1a Slides, Daily ntfy Reminders & Songbook Expansion

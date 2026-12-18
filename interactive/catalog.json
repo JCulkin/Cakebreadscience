@@ -272,20 +272,6 @@
       "summary": "Interactive Pythagoras, trigonometry, sine and cosine rule solver."
     },
     {
-      "id": "stock-market-challenge",
-      "title": "Stock Market Challenge",
-      "subject": "maths",
-      "url": "/interactive/stock-market-challenge/",
-      "spec": ["M-graphs"],
-      "status": "staging",
-      "gate": "full",
-      "leaderboard": false,
-      "mobileReady": true,
-      "touchReady": true,
-      "issues": ["Uses system-ui instead of Barlow"],
-      "summary": "20-day turn-based graph reading, % change, gradient, and profit/loss challenge."
-    },
-    {
       "id": "respiration-lab",
       "title": "Respiration Lab (Aerobic & Anaerobic)",
       "subject": "biology",

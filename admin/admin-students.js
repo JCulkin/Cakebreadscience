@@ -79,7 +79,43 @@ function drawColBox() {
   box.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const P2 = colPrefs(), i = +b.dataset.mv, j = i + +b.dataset.d; [P2.order[i], P2.order[j]] = [P2.order[j], P2.order[i]]; saveCols(P2.order, P2.on); drawColBox(); drawStudents(); });
   $('colReset').onclick = () => { try { localStorage.removeItem('cbs.admin.cols'); } catch (e) {} drawColBox(); drawStudents(); };
 }
-let sInactMode = 'unused', sInactOpen = false;
+let sInactMode = 'unused', sInactOpen = false, sBlockedOpen = false;
+function drawBlockedCard() {
+  const box = $('sBlocked'); if (!box || !D) return;
+  const list = D.blockedAccounts || [];
+  box.innerHTML = `<details class="card" id="sBlockedCard"${sBlockedOpen ? ' open' : ''} style="border-color:${list.length ? 'var(--bad)' : 'var(--line)'}"><summary style="cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-family:'Barlow Condensed',Arial,sans-serif;font-size:19px;text-transform:uppercase">Blocked accounts</b> <span class="tag${list.length ? ' red' : ''}">${list.length}</span><span class="small muted">Hidden everywhere else on the site</span></summary>
+    <div style="margin-top:10px">
+      <p class="small muted" style="margin-bottom:10px">Accounts you rejected or blocked from joining the site. They do not appear in Overview, Students, Teaching, Games, Breadventure Land or Leaderboards.</p>
+      ${list.length ? `<div class="wrapx"><table><thead><tr><th>Account</th><th>Blocked</th><th></th></tr></thead><tbody>${list.map(b => `<tr><td class="sname"><b>${esc(b.name)}</b>${b.email ? `<div class="small muted">${esc(b.email)}</div>` : ''}</td><td class="small muted">${b.at ? ago(b.at) : '–'}</td><td style="text-align:right;white-space:nowrap"><button class="btn alt sm" data-blk-ok="${esc(b.uid)}">Approve</button> <button class="btn warn sm" data-blk-del="${esc(b.uid)}">Delete</button></td></tr>`).join('')}</tbody></table></div>`
+        : '<p class="muted small">No blocked accounts.</p>'}
+    </div></details>`;
+  const det = $('sBlockedCard');
+  if (det) det.ontoggle = () => { sBlockedOpen = det.open; };
+  box.querySelectorAll('[data-blk-ok]').forEach(btn => btn.onclick = async () => {
+    const uid = btn.dataset.blkOk, item = list.find(x => x.uid === uid);
+    try {
+      await setAccess(uid, 'approved', item ? { name: item.name, email: item.email } : {});
+      if ($('sDelMsg')) { $('sDelMsg').className = 'msg ok'; $('sDelMsg').textContent = `Approved ${item ? item.name : 'account'}.`; }
+    } catch (e) {
+      if ($('sDelMsg')) { $('sDelMsg').className = 'msg err'; $('sDelMsg').textContent = 'Could not approve: ' + (e.code || e.message); }
+    }
+  });
+  box.querySelectorAll('[data-blk-del]').forEach(btn => btn.onclick = () => deleteBlockedAccount(btn.dataset.blkDel));
+}
+async function deleteBlockedAccount(uid) {
+  const item = (D && D.blockedAccounts || []).find(x => x.uid === uid); if (!item) return;
+  if (item.hasDoc) return deleteStudent(uid, $('sDelMsg'));
+  if (!confirm(`Remove blocked record for ${item.name}${item.email ? ` (${item.email})` : ''}?\n\nTheir Google login stays in Firebase Authentication; if they try to sign in again they will appear as a new pending request.`)) return;
+  try {
+    await RT.ref('gameAccess/' + uid).remove();
+    delete GM.access[uid];
+    refreshStudentLists();
+    drawBlockedCard(); drawOverview(); drawGames();
+    if ($('sDelMsg')) { $('sDelMsg').className = 'msg ok'; $('sDelMsg').textContent = `Removed blocked record for ${item.name}.`; }
+  } catch (e) {
+    if ($('sDelMsg')) { $('sDelMsg').className = 'msg err'; $('sDelMsg').textContent = 'Could not remove: ' + (e.code || e.message); }
+  }
+}
 function drawInactiveCard() {
   const box = $('sInactive'); if (!box || !D) return;
   const now = Date.now(), nonAdm = D.students.filter(s => !isAdminEmail(s.email));
@@ -101,7 +137,7 @@ function drawInactiveCard() {
   box.querySelectorAll('[data-del-stu]').forEach(b => b.onclick = () => deleteStudent(b.dataset.delStu, $('sDelMsg')));
 }
 async function deleteStudent(uid, msgEl) {
-  const s = D && D.students.find(x => x.uid === uid); if (!s) return;
+  const s = D && (D.allStudents || D.students).find(x => x.uid === uid); if (!s) return;
   const showMsg = (t, ok) => {
     [$('sDelMsg'), msgEl].filter(Boolean).forEach(el => { el.className = 'msg ' + (ok ? 'ok' : 'err'); el.textContent = t; });
   };
@@ -135,10 +171,11 @@ async function deleteStudent(uid, msgEl) {
     if (a && a.students && a.students[uid]) tasks.push(tryDel('school/assign/' + id, RT.ref(`school/assign/${id}/students/${uid}`).remove()));
   });
   await Promise.all(tasks);
-  D.students = D.students.filter(x => x.uid !== uid);
+  D.allStudents = (D.allStudents || D.students).filter(x => x.uid !== uid);
   delete D.board[uid];
   Object.values(D.games || {}).forEach(rows => { if (rows) delete rows[uid]; });
   delete GM.access[uid];
+  refreshStudentLists();
   if (typeof BL !== 'undefined') { if (BL.states) delete BL.states[uid]; if (BL.pubs) delete BL.pubs[uid]; }
   if (typeof PP_ADM !== 'undefined' && PP_ADM.checks) delete PP_ADM.checks[uid];
   Object.values((TCH.data && TCH.data.assign) || {}).forEach(a => { if (a && a.students) delete a.students[uid]; });
@@ -164,6 +201,7 @@ function drawStudents() {
       + cols.map(c => `<td class="${c.n ? 'n' : ''}${c.cls ? ' ' + c.cls : ''}">${c.td(s)}</td>`).join('') + `</tr>`).join('')}</tbody></table>` : '<div class="empty">Nobody matches.</div>';
   drawColBox();
   drawInactiveCard();
+  drawBlockedCard();
 }
 document.addEventListener('click', e => { const d = $('sCols'); if (d && d.open && !d.contains(e.target)) d.open = false; });
 $('sq').oninput = drawStudents; $('sAll').onchange = drawStudents; $('sYear').onchange = drawStudents; $('sHw').onchange = drawStudents;
@@ -247,7 +285,8 @@ function openStudent(uid) {
   $('dBody').innerHTML = `<h2>${esc(s.name)}</h2><div class="small muted">${esc(s.email)} · last on ${ago(s.last)}</div>
     <div class="acts" style="align-items:center"><b>Year</b><select id="dYear" style="font:inherit;padding:4px 8px;border:2px solid var(--ink)"><option value="">not chosen</option>${[8, 9, 10, 11].map(y => `<option value="${y}"${s.year === y ? ' selected' : ''}>Year ${y}</option>`).join('')}</select><span class="small muted" id="dYearMsg">${s.raw.yearBy === 'admin' ? 'set by you' : s.year ? 'chosen by the student' : ''}</span></div>
     <div class="acts" style="align-items:center"><b>Course</b><select id="dCourse" style="font:inherit;padding:4px 8px;border:2px solid var(--ink)"><option value="">Science (Double Award)</option><option value="SA"${s.course === 'SA' ? ' selected' : ''}>Science (Single Award)</option></select><span class="small muted" id="dCourseMsg">${s.course === 'SA' ? 'they only see Single Award spec points, questions and flashcards' : ''}</span></div>
-    <div class="acts" style="align-items:center" id="dAccessRow"><b>Site &amp; game access</b>${(() => { const ga = GM.access[s.uid] && GM.access[s.uid].status; const lbl = ga === 'approved' ? '<span class="tag green">Approved</span>' : ga === 'blocked' ? '<span class="tag red">Blocked</span>' : ga === 'pending' ? '<span class="tag amber">Waiting for approval</span>' : s.used ? '<span class="tag green">Existing student</span>' : '<span class="tag">Not approved yet</span>'; return `${lbl}${ga !== 'approved' ? ` <button class="btn sm" id="dAccOk">Approve</button>` : ''}${ga !== 'blocked' ? ` <button class="btn sm warn" id="dAccBlk">Block</button>` : ''}<span class="small muted" id="dAccMsg"></span>`; })()}</div>
+    <div class="acts" style="align-items:center" id="dAccessRow"><b>Site access</b>${(() => { const ga = GM.access[s.uid] && GM.access[s.uid].status; const lbl = ga === 'approved' ? '<span class="tag green">Approved</span>' : ga === 'blocked' ? '<span class="tag red">Blocked</span>' : ga === 'pending' ? '<span class="tag amber">Waiting</span>' : s.used ? '<span class="tag green">Existing student</span>' : '<span class="tag">Not approved</span>'; return `${lbl}${ga !== 'approved' ? ` <button class="btn sm" id="dAccOk">Approve</button>` : ''}${ga !== 'blocked' && !isAdminEmail(s.email) ? ` <button class="btn sm warn" id="dAccBlk">Block from site</button>` : ''}<span class="small muted" id="dAccMsg"></span>`; })()}</div>
+    <div class="acts" style="align-items:center" id="dGamesRow"><b>Elevenstudents games</b>${(() => { const g = GM.access[s.uid] && GM.access[s.uid].games; const lbl = g === 'approved' ? '<span class="tag green">Allowed</span>' : g === 'blocked' ? '<span class="tag red">Blocked</span>' : g === 'pending' ? '<span class="tag amber">Asked for approval</span>' : '<span class="tag">Not allowed yet</span>'; return `${lbl}${g !== 'approved' ? ` <button class="btn sm" id="dGamOk">Allow games</button>` : ''}${g !== 'blocked' ? ` <button class="btn sm warn" id="dGamBlk">Block games</button>` : ''}<span class="small muted" id="dGamMsg"></span>`; })()}</div>
     ${hwCard}
     ${typeof studentPastPapersCard === 'function' ? studentPastPapersCard(s) : ''}
     <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Public name</h3>
@@ -286,8 +325,10 @@ function openStudent(uid) {
   $('dCourse').onchange = async e => { const c = e.target.value === 'SA' ? 'SA' : null;
     try { await DB.collection('users').doc(s.uid).set({ course: c, courseAt: Date.now() }, { merge: true }); s.course = c || ''; s.raw.course = c; s.level = s.prog ? levelOf(s.xp, s.pts, c) : 0; computeHomework(); drawStudents(); if (TCH.data) drawTeach(); openStudent(s.uid); $('dCourseMsg').textContent = 'Saved ✓ They switch next time they open a page.'; }
     catch (err) { $('dCourseMsg').textContent = 'Could not save: ' + (err.code || err.message); } };
-  if ($('dAccOk')) $('dAccOk').onclick = async () => { try { await setAccess(s.uid, 'approved', { name: s.name, email: s.email }); drawGames(); drawInactiveCard(); openStudent(s.uid); } catch (err) { $('dAccMsg').textContent = 'Could not save: ' + (err.code || err.message); } };
-  if ($('dAccBlk')) $('dAccBlk').onclick = async () => { try { await setAccess(s.uid, 'blocked', { name: s.name, email: s.email }); drawGames(); drawInactiveCard(); openStudent(s.uid); } catch (err) { $('dAccMsg').textContent = 'Could not save: ' + (err.code || err.message); } };
+  if ($('dAccOk')) $('dAccOk').onclick = async () => { try { await setAccess(s.uid, 'approved', { name: s.name, email: s.email }); openStudent(s.uid); } catch (err) { $('dAccMsg').textContent = 'Could not save: ' + (err.code || err.message); } };
+  if ($('dAccBlk')) $('dAccBlk').onclick = async () => { if (!confirm(`Block ${s.name} from the entire website? They will be hidden everywhere and moved to Blocked accounts at the bottom of Students.`)) return; try { await setAccess(s.uid, 'blocked', { name: s.name, email: s.email }); closeD(); } catch (err) { $('dAccMsg').textContent = 'Could not save: ' + (err.code || err.message); } };
+  if ($('dGamOk')) $('dGamOk').onclick = async () => { try { await setGameAccess(s.uid, 'approved', { name: s.name, email: s.email }); openStudent(s.uid); } catch (err) { $('dGamMsg').textContent = 'Could not save: ' + (err.code || err.message); } };
+  if ($('dGamBlk')) $('dGamBlk').onclick = async () => { try { await setGameAccess(s.uid, 'blocked', { name: s.name, email: s.email }); openStudent(s.uid); } catch (err) { $('dGamMsg').textContent = 'Could not save: ' + (err.code || err.message); } };
   if ($('dDelStu')) $('dDelStu').onclick = () => deleteStudent(s.uid, $('dDelMsg'));
   $('ren').onclick = () => { const n = QE.cleanName($('nn').value), bad = QE.checkName(n); if (bad) return msg(bad); setNick(n); };
   $('clr').onclick = () => setNick('-');

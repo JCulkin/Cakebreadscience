@@ -32,7 +32,7 @@ description: Games and interactives (interactive/cell-game, elements-game, typin
   Only spec 2.2 structures + plasmid / circular chromosome are named.
 - **Elements 1–20** `/interactive/elements-game/`: spec C1.14–1.24, 1.37–1.38; table design "D" (user's); solo and team modes.
 - **Type Fast or Perish v2** `/interactive/typing-game/`: draws directly from `/js/key-words.js` (plus core Double-Award spec terms, UK spelling, zero Separate-Science-only words) + silly phrases (no named creators, no swearing). Uses `typing_v2_{sprint|storm}` boards with read-only access to the archived v1 leaderboards.
-- Curriculum trainers & labs (all tracked in `/interactive/catalog.json`): Physics Equations Trainer, Waves, and Physics Long Answers (`index.html` + `learned.html`) load `/js/course.js` to filter Double-Award-only items for Single Award students. Stock Market Challenge is a test page. `interactive/organisms/` is `retire-candidate` (image licences unknown).
+- Curriculum trainers & labs (all tracked in `/interactive/catalog.json`): Physics Equations Trainer, Waves, and Physics Long Answers (`index.html` + `learned.html`) load `/js/course.js` to filter Double-Award-only items for Single Award students. `interactive/organisms/` is `retire-candidate` (image licences unknown).
 - Images from the web: only CC0 / public domain / CC BY / CC BY-SA, record title, author, licence, URL, and publish credits.
 
 ## Eleven Students — `/Elevenstudents/` (students' own AI-made games)

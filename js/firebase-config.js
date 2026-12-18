@@ -788,7 +788,7 @@ window.firebaseConfig = {
     renderSaveFailUI();
   }
 
-  const USER_LS_KEYS = ['cbs.adventurer.nick', 'cbs.adventurer.base', 'cbs.adventurer.eq', 'cbs.plain', 'cbs.course', 'cbs.year.cache', 'cbs.questing.uid', 'cbs.tour.v1', 'cbs.games.ok'];
+  const USER_LS_KEYS = ['cbs.adventurer.nick', 'cbs.adventurer.base', 'cbs.adventurer.eq', 'cbs.plain', 'cbs.course', 'cbs.year.cache', 'cbs.questing.uid', 'cbs.tour.v1', 'cbs.games.ok', 'cbs.games.ok2'];
   const USER_SS_KEYS = ['cbs.dir', 'cbs.auth.ok', 'cbs.course.reloaded'];
   function clearSession() {
     try { USER_LS_KEYS.forEach(k => localStorage.removeItem(k)); } catch (e) {}

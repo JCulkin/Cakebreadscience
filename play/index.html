@@ -13,18 +13,21 @@ body{font-family:'Barlow',Arial,sans-serif;background:#eeeae0;color:#111;min-hei
 .box{background:#fff;border:3px solid #111;box-shadow:0 5px 0 #111;max-width:460px;width:100%;padding:26px 24px}
 .box img.prof{width:96px;height:96px;object-fit:contain}
 h1{font-family:'Barlow Condensed',Arial,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(30px,7vw,40px);line-height:1;margin:10px 0 10px}
-p{font-size:17px;color:#444;margin:0 auto 14px}
+p{font-size:17px;color:#444;margin:0 auto 14px;line-height:1.45}
 .btn{display:inline-block;background:#111;color:#eeeae0;border:2px solid #111;font:900 19px 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;padding:9px 18px;text-decoration:none;margin:4px;cursor:pointer}
+.btn.gold{background:#facc15;color:#111}
+.btn.gold:hover{background:#fde047}
 .btn.alt{background:#fff;color:#111}
+.btn:disabled{opacity:.55;cursor:wait}
 .small{font-size:14px;color:#666}
 .who{font-size:14px;color:#666;margin-top:12px}
 .who button{background:none;border:0;color:#005e22;text-decoration:underline;font:inherit;cursor:pointer}
-.wait{display:inline-block;width:12px;height:12px;border-radius:50%;background:#facc15;margin-right:6px;animation:p 1.4s infinite}
+.wait{display:inline-block;width:12px;height:12px;border-radius:50%;background:#facc15;border:1.5px solid #111;margin-right:6px;animation:p 1.4s infinite}
 @keyframes p{50%{opacity:.3}}
 </style>
 </head>
 <body>
-<div class="box" id="box"><img class="prof" src="/img/mascot/head-think.webp" alt=""><h1>Games</h1><p>Checking who you are…</p></div>
+<div class="box" id="box"><img class="prof" src="/img/mascot/head-think.webp" alt=""><h1>Student Games</h1><p>Checking who you are…</p></div>
 
 <script src="/js/firebase-config.js"></script>
 <script src="/js/admin-config.js"></script>
@@ -32,79 +35,128 @@ p{font-size:17px;color:#444;margin:0 auto 14px}
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 <script>
-/* The sign-in / approval page for the games (see /js/game-gate.js). Writes gameAccess/{uid} = {status:'pending', name, email, t}
-   the first time; the admin console's Games tab sets 'approved' or 'blocked'. Approved → back to ?next. */
+/* Strict opt-in sign-in & teacher games-approval gate (/js/game-gate.js, updated 18 Dec 2026).
+   Separate from site login:
+     - gameAccess/{uid}.status ('pending'|'approved'|'blocked') = site access
+     - gameAccess/{uid}.games  ('pending'|'approved'|'blocked') = Elevenstudents games access
+   Students must sign in with Google AND tap "Ask teacher for approval" once; Admin → Games approves or blocks. */
 const $box = document.getElementById('box');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let next = new URLSearchParams(location.search).get('next') || '';
 if (!/^\/(?!\/)/.test(next) || next.startsWith('/play/')) next = '';
-const KEY = 'cbs.games.ok';
+const KEY = 'cbs.games.ok2';
 const face = n => `<img class="prof" src="/img/mascot/head-${n}.webp" alt="">`;
 const links = `<p style="margin-top:16px"><a class="btn alt" href="/Elevenstudents/">Student games</a><a class="btn alt" href="/">Home</a></p>`;
 function show(html) { $box.innerHTML = html; }
 function whoLine(u) { return `<div class="who">Signed in as ${esc((u.displayName || '').trim() || 'Student')} · <button id="out">Use another account</button></div>`; }
 function bindOut() { const b = document.getElementById('out'); if (b) b.onclick = () => { if (window.CBSNet && CBSNet.clearSession) CBSNet.clearSession(); firebase.auth().signOut(); }; }
-function signIn() { firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => { if (e && e.code !== 'auth/popup-closed-by-user') alert('Sign-in did not work: ' + (e.message || e)); }); }
+function signIn() { firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => { if (e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') alert('Sign-in did not work: ' + (e.message || e)); }); }
 function go(u) {
   try { localStorage.setItem(KEY, JSON.stringify({ uid: u.uid, t: Date.now() })); } catch (e) {}
   if (next) { location.replace(next); return; }
-  show(face('happy') + `<h1>You're in!</h1><p>Your account can play the games.</p>` + links + whoLine(u)); bindOut();
+  show(face('happy') + `<h1>You're in!</h1><p>Your account is approved to play student games.</p>` + links + whoLine(u)); bindOut();
 }
 
-const why = new URLSearchParams(location.search).get('why');
-const offline = () => show(face('worried') + `<h1>Can't check your account</h1><p>The games need to check your sign-in with Google, and this network isn't letting the check through. Try again later or on another network.</p><p style="margin-top:12px"><button class="btn" onclick="location.reload()">Try again</button></p>` + links);
-if (!window.firebase) show(face('worried') + `<h1>Can't connect</h1><p>The games need Google sign-in, and this network is blocking it. Try again later or on another network.</p>` + links);
+const offline = () => show(face('worried') + `<h1>Can't check your account</h1><p>Student games need to check your sign-in and approval with Google, and this network did not respond in time. Try again in a moment.</p><p style="margin-top:12px"><button class="btn" onclick="location.reload()">Try again</button></p>` + links);
+if (!window.firebase) show(face('worried') + `<h1>Can't connect</h1><p>Student games need Google sign-in, and this network is blocking it. Try again later or on another network.</p>` + links);
 else {
   if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
   let off = null;
   firebase.auth().onAuthStateChanged(u => {
     if (off) { off(); off = null; }
     if (!u) {
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      show(face('happy') + `<h1>Sign in to play</h1><p>Cakebread Science games are for approved student accounts. Sign in with your Google account; your teacher approves new accounts in Admin.</p><button class="btn" id="si">Sign in with Google</button>` + links);
+      try { localStorage.removeItem(KEY); localStorage.removeItem('cbs.games.ok'); } catch (e) {}
+      show(face('happy') + `<h1>Sign in to play</h1><p>You need to be signed in with your Google account and approved by your teacher to play student games.</p><button class="btn" id="si">Sign in with Google</button>` + links);
       document.getElementById('si').onclick = signIn; return;
     }
     if ((window.ADMIN_EMAILS || []).includes(u.email)) { go(u); return; }
     const ref = firebase.database().ref('gameAccess/' + u.uid);
-    let heard = false, pollId = null, asked = false, cancelled = false;
+    let heard = false, pollId = null, cancelled = false, lastVal = null;
     const stopPoll = () => { if (pollId) { clearInterval(pollId); pollId = null; } };
-    const timer = setTimeout(() => { if (!cancelled && !heard) offline(); }, 10000);
-    const handleVal = v => {
-      if (cancelled) return;
-      heard = true; clearTimeout(timer);
-      if (!v) {   // first time: check if existing student in Firestore before creating a pending request (prevents locking out grandfathered students!)
-        if (asked) return;
-        asked = true;
-        const fsCheck = window.CBSNet && CBSNet.fsGet
-          ? CBSNet.fsGet('users', u.uid, 7000)
-          : (firebase.firestore ? firebase.firestore().collection('users').doc(u.uid).get() : Promise.reject(new Error('Firestore unavailable')));
-        fsCheck.then(doc => {
-          if (cancelled) return;
-          if (window.CBSNet && CBSNet.hasExistingActivity && CBSNet.hasExistingActivity(doc)) {
-            stopPoll(); go(u); return;
-          }
-          const req = { status: 'pending', name: u.displayName || '', email: u.email || '', t: Date.now() };
-          const p = window.CBSNet && CBSNet.rtSet ? CBSNet.rtSet('gameAccess/' + u.uid, req, 8000) : ref.set(req);
-          p.then(() => { if (!cancelled) handleVal(req); })
-            .catch(e => { if (!cancelled) { show(face('worried') + `<h1>Not set up yet</h1><p>The games' sign-in isn't switched on yet. Ask your teacher.</p><p class="small">${esc(e.code || e.message)}</p>` + links + whoLine(u)); bindOut(); } });
-        }).catch(() => { if (!cancelled) { asked = false; offline(); } });
-        return;
-      }
-      if (v.status === 'approved') { stopPoll(); go(u); return; }
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      if (v.status === 'blocked') { stopPoll(); show(face('worried') + `<h1>Games are off for you</h1><p>Your account can't play the games at the moment. Ask your teacher if you think this is a mistake.</p>` + links + whoLine(u)); bindOut(); return; }
-      show(face('think') + `<h1>Waiting for your teacher</h1><p><span class="wait"></span>Your teacher needs to approve your account once. This page opens the game by itself as soon as they do.</p>` + links + whoLine(u)); bindOut();
+    const startPoll = () => {
       if (!pollId && window.CBSNet && CBSNet.rtGet) {
         pollId = setInterval(() => { CBSNet.rtGet('gameAccess/' + u.uid, 6000).then(handleVal).catch(() => {}); }, 5000);
       }
     };
+    const timer = setTimeout(() => { if (!cancelled && !heard) offline(); }, 9000);
+
+    async function askForGamesApproval(btn) {
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending request…'; }
+      const cur = lastVal || {};
+      const now = Date.now();
+      let isExistingSiteUser = cur.status === 'approved';
+      if (!isExistingSiteUser && !cur.status && window.CBSNet && CBSNet.fsGet && CBSNet.hasExistingActivity) {
+        try {
+          const doc = await CBSNet.fsGet('users', u.uid, 6000);
+          isExistingSiteUser = CBSNet.hasExistingActivity(doc);
+        } catch (e) {}
+      }
+      try {
+        if (isExistingSiteUser) {
+          const upd = { games: 'pending', gamesAt: now };
+          if (!cur.name && u.displayName) upd.name = String(u.displayName).slice(0, 80);
+          if (!cur.email && u.email) upd.email = String(u.email).slice(0, 120);
+          if (window.CBSNet && CBSNet.rtUpdate) await CBSNet.rtUpdate('gameAccess/' + u.uid, upd, 8000);
+          else await ref.update(upd);
+          if (!cancelled) handleVal(Object.assign({}, cur, upd));
+        } else {
+          const req = {
+            status: cur.status || 'pending',
+            games: 'pending',
+            gamesAt: now,
+            name: cur.name || String(u.displayName || '').slice(0, 80),
+            email: cur.email || String(u.email || '').slice(0, 120),
+            t: cur.t || now
+          };
+          if (window.CBSNet && CBSNet.rtSet) await CBSNet.rtSet('gameAccess/' + u.uid, req, 8000);
+          else await ref.set(req);
+          if (!cancelled) handleVal(req);
+        }
+      } catch (e) {
+        if (!cancelled) {
+          show(face('worried') + `<h1>Could not send request</h1><p>Ask your teacher to check games access in Admin.</p><p class="small">${esc(e && (e.code || e.message) || e)}</p>` + links + whoLine(u));
+          bindOut();
+        }
+      }
+    }
+
+    const handleVal = v => {
+      if (cancelled) return;
+      heard = true; clearTimeout(timer);
+      lastVal = v || null;
+      if (v && v.status === 'blocked') {
+        stopPoll();
+        try { localStorage.removeItem(KEY); localStorage.removeItem('cbs.games.ok'); } catch (e) {}
+        show(face('worried') + `<h1>Account paused</h1><p>Your account does not currently have access. Ask your teacher if you think this is a mistake.</p>` + links + whoLine(u));
+        bindOut(); return;
+      }
+      if (v && v.games === 'approved') { stopPoll(); go(u); return; }
+      try { localStorage.removeItem(KEY); localStorage.removeItem('cbs.games.ok'); } catch (e) {}
+      if (v && v.games === 'blocked') {
+        stopPoll();
+        show(face('worried') + `<h1>Games are off for you</h1><p>Your teacher has turned off student games for your account. Your science lessons, flashcards and homework still work as normal.</p>` + links + whoLine(u));
+        bindOut(); return;
+      }
+      if (v && v.games === 'pending') {
+        show(face('think') + `<h1>Waiting for approval</h1><p><span class="wait"></span>Your request to play student games has been sent to your teacher. This page opens the game automatically as soon as they approve it.</p>` + links + whoLine(u));
+        bindOut(); startPoll(); return;
+      }
+      // Signed in, not yet requested games approval → show explicit Ask for Approval popup
+      stopPoll();
+      show(face('think') + `<h1>Ask for games approval</h1><p>Student games need your teacher's approval before you can play. Tap below to send a request.</p><button class="btn gold" id="askBtn">✋ Ask teacher for approval</button>` + links + whoLine(u));
+      bindOut();
+      const b = document.getElementById('askBtn');
+      if (b) b.onclick = () => askForGamesApproval(b);
+    };
+
     if (window.CBSNet && CBSNet.rtGet) {
       CBSNet.rtGet('gameAccess/' + u.uid, 8000).then(handleVal).catch(() => {});
     }
     const cb = ref.on('value', snap => handleVal(snap.val()), e => {
       if (cancelled || heard) return;
       heard = true; clearTimeout(timer);
-      show(face('worried') + `<h1>Not set up yet</h1><p>The games' sign-in isn't switched on yet. Ask your teacher.</p><p class="small">${esc(e.code || e.message)}</p>` + links + whoLine(u)); bindOut();
+      show(face('worried') + `<h1>Could not check approval</h1><p>Ask your teacher to check games access in Admin.</p><p class="small">${esc(e.code || e.message)}</p>` + links + whoLine(u));
+      bindOut();
     });
     off = () => { cancelled = true; clearTimeout(timer); stopPoll(); ref.off('value', cb); };
   });

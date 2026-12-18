@@ -30,7 +30,7 @@ let auth = null;
 function bootAdmin() {
   if (ON_LIVE) { const sh = $('p-bland-show'); if (sh) sh.remove(); }
   /* ---------- sign in (admins only) ---------- */
-  firebase.initializeApp(window.firebaseConfig);
+  if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
   auth = firebase.auth();
   auth.onAuthStateChanged(u => {
     ME = u;
@@ -64,9 +64,11 @@ async function load() {
   BUILD = null;
   $('p-overview').innerHTML = '<div class="empty">Loading everyone\'s data…</div>';
   const safe = p => p.catch(e => { console.warn(e); return null; });
-  const [us, sp, board, reps, games] = await Promise.all([
+  const [us, sp, board, reps, games, accSnap] = await Promise.all([
     safe(DB.collection('users').get()), safe(DB.collection('specProgress').get()),
-    safe(RT.ref('specQuizBoard').once('value')), safe(RT.ref('specQuizReports').once('value')), safe(RT.ref('gameScores').once('value'))]);
+    safe(RT.ref('specQuizBoard').once('value')), safe(RT.ref('specQuizReports').once('value')), safe(RT.ref('gameScores').once('value')),
+    safe(RT.ref('gameAccess').once('value'))]);
+  if (accSnap && typeof GM !== 'undefined') GM.access = accSnap.val() || {};
   if (!us) { $('p-overview').innerHTML = '<div class="empty">Could not read the users. Check the Firestore rules allow admins to read <code>users</code>.</div>'; return; }
   const specMap = {}; if (sp) sp.forEach(d => specMap[d.id] = d.data());
   const days7 = lastDays(7), days14 = lastDays(14);
@@ -108,9 +110,41 @@ async function load() {
     });
   });
   students.sort((a, b) => b.last - a.last);
-  D = { students, board: (board && board.val()) || {}, reps: (reps && reps.val()) || {}, games: (games && games.val()) || {}, at: Date.now(), rtOk: !!board };
+  D = { allStudents: students, students: [], blockedAccounts: [], blockedUids: new Set(), board: (board && board.val()) || {}, reps: (reps && reps.val()) || {}, games: (games && games.val()) || {}, at: Date.now(), rtOk: !!board };
+  refreshStudentLists();
   drawOverview(); drawStudents(); drawMap(); drawQuestions(); drawBoards(); loadBland(); loadGames(); loadTeach(); if (typeof loadPastPapers === 'function') loadPastPapers();
   const h = location.hash.slice(1); if (h && $('p-' + h)) show(h);
+}
+function refreshStudentLists() {
+  if (!D) return;
+  const acc = (typeof GM !== 'undefined' && GM.access) ? GM.access : {};
+  const byUid = new Map(D.allStudents.map(s => [s.uid, s]));
+  const blocked = [];
+  const blockedUids = new Set();
+  const pendingUnapprovedUids = new Set();
+  Object.entries(acc).forEach(([uid, v]) => {
+    if (!v || typeof v !== 'object') return;
+    const stu = byUid.get(uid);
+    const email = (stu && stu.email) || v.email || '';
+    if (isAdminEmail(email)) return;
+    if (v.status === 'blocked') {
+      blockedUids.add(uid);
+      blocked.push({
+        uid,
+        name: (stu && stu.name) || v.name || v.email || uid,
+        email,
+        at: v.at || v.t || (stu && stu.last) || 0,
+        hasDoc: !!stu,
+        stu: stu || null
+      });
+    } else if (v.status === 'pending' && (!stu || !stu.used)) {
+      pendingUnapprovedUids.add(uid);
+    }
+  });
+  blocked.sort((a, b) => (b.at || 0) - (a.at || 0) || a.name.localeCompare(b.name));
+  D.blockedAccounts = blocked;
+  D.blockedUids = blockedUids;
+  D.students = D.allStudents.filter(s => !blockedUids.has(s.uid) && !pendingUnapprovedUids.has(s.uid));
 }
 
 /* ---------- Overview ---------- */

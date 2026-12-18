@@ -101,7 +101,7 @@ async def main():
 
         # 1a. Flashcards Family Quiz modal opens and populates
         errs.clear()
-        await pg.goto(BASE + '/Flashcards/', wait_until='domcontentloaded', timeout=20000)
+        await pg.goto(BASE + '/Flashcards/?notour=1', wait_until='domcontentloaded', timeout=20000)
         await pg.wait_for_timeout(1200)
         await pg.click('button:has-text("Family Quiz")')
         await pg.wait_for_timeout(400)

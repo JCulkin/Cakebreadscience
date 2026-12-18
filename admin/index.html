@@ -23,6 +23,7 @@
     <div class="msg" id="sDelMsg" style="margin:0 0 8px"></div>
     <div class="wrapx" id="sTable"></div>
     <div id="sInactive" style="margin-top:16px"></div>
+    <div id="sBlocked" style="margin-top:14px"></div>
   </section>
   <section class="panel" id="p-map">
     <div class="toolbar"><select id="mYear"><option value="">Every year</option><option value="ks3">KS3 (Years 8–9)</option><option value="ks4">KS4 (Years 10–11)</option><option value="8">Year 8</option><option value="9">Year 9</option><option value="10">Year 10</option><option value="11">Year 11</option></select>
@@ -44,8 +45,9 @@
   <!-- 23 Nov (user): "Fold game showcase into Breadventure Land" / "Fold game leaderboards into Games": panels with data-in show inside that tab -->
   <section class="panel" data-in="bland" id="p-bland-show"><a class="card showlink" href="/admin/showcase.html"><span>🎮</span><span><b>Game showcase</b><small>Every item, boss, monster, brew and story in the game, in one place</small></span><b class="go">Open →</b></a></section>
   <section class="panel" id="p-bland"></section>
+  <section class="panel" data-in="bland" id="p-bland-boards"></section>
   <section class="panel" id="p-games"></section>
-  <section class="panel" data-in="games" id="p-boards-h"><h2 class="foldh">🏆 Leaderboards</h2></section>
+  <section class="panel" data-in="games" id="p-boards-h"><h2 class="foldh">🏆 Game leaderboards</h2></section>
   <section class="panel" data-in="games" id="p-boards"></section>
   <section class="panel" id="p-backup">
     <div class="card"><h2>Back up everything</h2><p class="muted">Downloads every student's saved data (Firestore: Questing, flashcards, trackers, long answers) plus your teacher &amp; game data (Realtime Database: review marks, study guides, set work, taught ticks, Breadventure Land, leaderboards, reports) as one file.</p>
@@ -83,10 +85,10 @@
 <script src="/js/spec-index.js"></script>
 <script src="/js/lesson-slides.js"></script>
 <script src="/admin/review-lib.js"></script>
-<script src="admin-core.js?v=20261214"></script>
-<script src="admin-students.js?v=20261214"></script>
-<script src="admin-map.js?v=20261214"></script>
-<script src="admin-backup.js"></script>
+<script src="admin-core.js?v=20261218"></script>
+<script src="admin-students.js?v=20261218"></script>
+<script src="admin-map.js?v=20261218b"></script>
+<script src="admin-backup.js?v=20261218"></script>
 <script src="admin-teaching.js"></script>
 <script src="admin-radar.js"></script>
 <script src="admin-past-papers.js?v=20261215"></script>

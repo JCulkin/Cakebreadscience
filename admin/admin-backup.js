@@ -46,75 +46,126 @@ $('imp').onchange = e => { const f = e.target.files[0]; if (!f) return; const rd
   };
   rd.readAsText(f); };
 
-/* ---------- Games: who may play, and every play (17 Nov 2026) ----------
-   RTDB gameAccess/{uid} = {status: 'pending'|'approved'|'blocked', name, email, t, by, at}   (written by /play/ and here)
-   RTDB gameLog/{id} = {uid, name, email, game, title, page, mode: 'gate'|'log', t, last}     (written by /play/check.html) */
-const GM = { access: {}, log: [], ok: true, loaded: false, err: '', filt: { who: '', game: '' } };
+/* ---------- Games: Elevenstudents games access & play log (separated from site login 18 Dec 2026) ----------
+   RTDB gameAccess/{uid} = {status: 'pending'|'approved'|'blocked' (site), games: 'pending'|'approved'|'blocked' (Elevenstudents),
+                            name, email, t, by, at, gamesAt, gamesBy}
+   RTDB gameLog/{id}     = {uid, name, email, game, title, page, mode: 'gate'|'log', t, last} */
+const GM = { access: {}, log: [], ok: true, loaded: false, err: '', filt: { who: '', game: '', stu: 'all' } };
 const gameName = r => r.title || r.game || '?';
 const mins = r => Math.max(0, Math.round(((r.last || r.t) - r.t) / 60000));
 async function loadGames() {
-  $('p-games').innerHTML = '<div class="empty">Loading accounts and games…</div>';
+  $('p-games').innerHTML = '<div class="empty">Loading games…</div>';
   try {
     const [a, l] = await Promise.all([RT.ref('gameAccess').once('value'), RT.ref('gameLog').orderByChild('t').limitToLast(3000).once('value')]);
     GM.access = a.val() || {}; GM.log = []; l.forEach(c => { const v = c.val(); if (v && v.t) GM.log.push(v); }); GM.log.reverse(); GM.ok = true; GM.loaded = true;
+    if (typeof refreshStudentLists === 'function') refreshStudentLists();
   } catch (e) { GM.ok = false; GM.loaded = true; GM.err = e.code || e.message; }
+  drawOverview(); drawStudents(); drawMap(); drawQuestions(); drawBoards();
+  if (typeof BL !== 'undefined' && BL.world) drawBland();
+  if (typeof TCH !== 'undefined' && TCH.data) { computeHomework(); drawTeach(); }
+  drawGames();
+}
+function redrawAllAdmin() {
+  if (typeof refreshStudentLists === 'function') refreshStudentLists();
+  if (typeof computeHomework === 'function') computeHomework();
+  drawOverview(); drawStudents(); drawMap(); drawQuestions(); drawBoards();
+  if (typeof BL !== 'undefined' && BL.world) drawBland();
+  if (typeof TCH !== 'undefined' && TCH.data) drawTeach();
   drawGames();
 }
 async function setAccess(uid, status, extra) {
   const cur = GM.access[uid] || {};
-  const v = Object.assign({ name: cur.name || '', email: cur.email || '', t: cur.t || Date.now() }, extra || {}, { status, by: ME.email, at: Date.now() });
+  const v = Object.assign({ name: cur.name || '', email: cur.email || '', t: cur.t || Date.now() }, cur, extra || {}, { status, by: ME.email, at: Date.now() });
   await RT.ref('gameAccess/' + uid).set(v); GM.access[uid] = v;
+  redrawAllAdmin();
+}
+async function setGameAccess(uid, gamesStatus, extra) {
+  const cur = GM.access[uid] || {};
+  const upd = Object.assign({}, extra || {}, { games: gamesStatus, gamesBy: ME.email, gamesAt: Date.now() });
+  if (!cur.name && upd.name) {} else if (cur.name) upd.name = cur.name;
+  if (!cur.email && upd.email) {} else if (cur.email) upd.email = cur.email;
+  await RT.ref('gameAccess/' + uid).update(upd);
+  GM.access[uid] = Object.assign({}, cur, upd);
+  drawGames();
+  renderOverviewApprovals();
 }
 function renderOverviewApprovals(ovMsg) {
   const oldNote = $('gPendNote'); if (oldNote) oldNote.remove();
   if (!GM.loaded || !GM.ok) return;
-  const pend = Object.entries(GM.access).filter(([, v]) => v && v.status === 'pending').sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
-  if (!pend.length && !ovMsg) return;
-  const rows = pend.map(([u, v]) => `<tr><td><b>${esc(v.name || v.email || u)}</b>${v.email ? `<div class="small muted">${esc(v.email)}</div>` : ''}</td><td class="small muted">asked ${ago(v.t)}</td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-ov-ga="${esc(u)}" data-s="approved">Approve</button> <button class="btn sm warn" data-ov-ga="${esc(u)}" data-s="blocked">Block</button></td></tr>`).join('');
-  $('p-overview').insertAdjacentHTML('afterbegin', `<div class="card" id="gPendNote" style="border-color:#ca8a04;background:#fffbe6"><h2>🔐 Accounts waiting for approval (${pend.length})</h2>${ovMsg ? `<div class="msg ok" style="margin-bottom:8px">${esc(ovMsg)}</div>` : ''}${pend.length ? `<p class="small muted">New Google accounts need your approval before they can open lessons, worksheets, flashcards, Questing or games.</p>${pend.length > 1 ? '<div class="acts"><button class="btn sm" id="ovGAll">Approve all waiting</button></div>' : ''}<table>${rows}</table>` : ''}<div class="acts" style="margin-top:8px"><button class="btn alt sm" data-go="games">All accounts &amp; games →</button></div></div>`);
+  const sitePend = Object.entries(GM.access).filter(([, v]) => v && v.status === 'pending').sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
+  const blkUids = (D && D.blockedUids) || new Set();
+  const gamePend = Object.entries(GM.access).filter(([u, v]) => v && v.games === 'pending' && v.status !== 'blocked' && v.status !== 'pending' && !blkUids.has(u));
+  if (!sitePend.length && !gamePend.length && !ovMsg) return;
+  const rows = sitePend.map(([u, v]) => `<tr><td><b>${esc(v.name || v.email || u)}</b>${v.email ? `<div class="small muted">${esc(v.email)}</div>` : ''}</td><td class="small muted">asked ${ago(v.t)}</td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-ov-ga="${esc(u)}" data-s="approved">Approve</button> <button class="btn sm warn" data-ov-ga="${esc(u)}" data-s="blocked">Block</button></td></tr>`).join('');
+  $('p-overview').insertAdjacentHTML('afterbegin', `<div class="card" id="gPendNote" style="border-color:#ca8a04;background:#fffbe6"><h2>🔐 Accounts waiting for approval (${sitePend.length})</h2>${ovMsg ? `<div class="msg ok" style="margin-bottom:8px">${esc(ovMsg)}</div>` : ''}${sitePend.length ? `<p class="small muted">New Google accounts need your approval before they can open lessons, worksheets, flashcards or Questing. Blocking removes them everywhere (kept only in Blocked accounts at the bottom of Students).</p>${sitePend.length > 1 ? '<div class="acts"><button class="btn sm" id="ovGAll">Approve all waiting</button></div>' : ''}<table>${rows}</table>` : ''}${gamePend.length ? `<p class="small" style="margin-top:8px">🎮 <b>${gamePend.length}</b> approved student${gamePend.length === 1 ? '' : 's'} asking to play Elevenstudents games · <button class="btn alt sm" data-go="games">Review on Games tab →</button></p>` : ''}</div>`);
   const card = $('gPendNote');
   card.querySelectorAll('[data-ov-ga]').forEach(b => b.onclick = async () => {
-    try { await setAccess(b.dataset.ovGa, b.dataset.s); drawGames(); renderOverviewApprovals(b.dataset.s === 'approved' ? 'Account approved.' : 'Account blocked.'); }
+    try { await setAccess(b.dataset.ovGa, b.dataset.s); renderOverviewApprovals(b.dataset.s === 'approved' ? 'Account approved.' : 'Account blocked (moved to Students → Blocked accounts).'); }
     catch (e) { renderOverviewApprovals('Could not save: ' + (e.code || e.message)); }
   });
   if ($('ovGAll')) $('ovGAll').onclick = async () => {
-    try { for (const [u] of pend) await setAccess(u, 'approved'); drawGames(); renderOverviewApprovals('Approved everyone who was waiting.'); }
+    try { for (const [u] of sitePend) await setAccess(u, 'approved'); renderOverviewApprovals('Approved everyone who was waiting.'); }
     catch (e) { renderOverviewApprovals('Could not save: ' + (e.code || e.message)); }
   };
 }
 function drawGames(msg) {
   const el = $('p-games');
-  const pend = Object.entries(GM.access).filter(([, v]) => v && v.status === 'pending').sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
-  $('gTab').textContent = pend.length ? `Games (${pend.length})` : 'Games';
+  if (!GM.loaded) return;
+  const blkUids = (D && D.blockedUids) || new Set();
+  const realStudents = (D ? D.students : []).filter(s => !isAdminEmail(s.email) && !blkUids.has(s.uid));
+  const byUidStu = new Map(realStudents.map(s => [s.uid, s]));
+  // Only show approved/real students on the Games tab — never blocked or unapproved strangers
+  const gamePend = Object.entries(GM.access)
+    .filter(([u, v]) => v && v.games === 'pending' && v.status !== 'blocked' && v.status !== 'pending' && !blkUids.has(u) && !isAdminEmail(v.email || (byUidStu.get(u) || {}).email))
+    .sort((a, b) => (a[1].gamesAt || a[1].t || 0) - (b[1].gamesAt || b[1].t || 0));
+  if ($('gTab')) $('gTab').textContent = gamePend.length ? `Games (${gamePend.length})` : 'Games';
   renderOverviewApprovals();
-  drawInactiveCard();
-  if (!GM.ok) { el.innerHTML = `<div class="card"><h2>Account approvals aren't switched on yet</h2><p class="muted">Couldn't read <code>gameAccess</code> / <code>gameLog</code> (${esc(GM.err)}). Publish the Realtime Database rules first.</p></div>`; return; }
-  const appr = Object.entries(GM.access).filter(([, v]) => v && v.status === 'approved');
-  const blk = Object.entries(GM.access).filter(([, v]) => v && v.status === 'blocked');
+  if (typeof drawInactiveCard === 'function') drawInactiveCard();
+  if (typeof drawBlockedCard === 'function') drawBlockedCard();
+  if (!GM.ok) { el.innerHTML = `<div class="card"><h2>Games access isn't switched on yet</h2><p class="muted">Couldn't read <code>gameAccess</code> / <code>gameLog</code> (${esc(GM.err)}). Publish the Realtime Database rules first.</p></div>`; return; }
+
   const since = Date.now() - 7 * DAY;
-  const byUid = {}; GM.log.forEach(r => { const b = byUid[r.uid] = byUid[r.uid] || { n: 0, n7: 0, m7: 0, last: 0 }; b.n++; b.last = Math.max(b.last, r.t); if (r.t >= since) { b.n7++; b.m7 += mins(r); } });
-  const nm = (uid, v) => esc((v && (v.name || v.email)) || (D.students.find(s => s.uid === uid) || {}).name || uid);
-  const em = v => v && v.email ? `<div class="small muted">${esc(v.email)}</div>` : '';
+  const cleanLog = GM.log.filter(r => !blkUids.has(r.uid));
+  const byUid = {}; cleanLog.forEach(r => { const b = byUid[r.uid] = byUid[r.uid] || { n: 0, n7: 0, m7: 0, last: 0 }; b.n++; b.last = Math.max(b.last, r.t); if (r.t >= since) { b.n7++; b.m7 += mins(r); } });
+  const nm = (uid, v) => esc((byUidStu.get(uid) || {}).name || (v && (v.name || v.email)) || uid);
+  const em = (uid, v) => { const e = (byUidStu.get(uid) || {}).email || (v && v.email) || ''; return e ? `<div class="small muted">${esc(e)}</div>` : ''; };
   const play = uid => { const b = byUid[uid]; return b ? `${b.n7} plays · ${b.m7} min this week<div class="small muted">last ${ago(b.last)}</div>` : '<span class="muted">never played</span>'; };
-  const rowsP = pend.map(([u, v]) => `<tr><td class="sname">${nm(u, v)}${em(v)}</td><td>${ago(v.t)}</td><td><button class="btn sm" data-ga="${u}" data-s="approved">Approve</button> <button class="btn sm warn" data-ga="${u}" data-s="blocked">Block</button></td></tr>`).join('');
-  const rowsA = appr.sort((a, b) => ((byUid[b[0]] || {}).last || 0) - ((byUid[a[0]] || {}).last || 0)).map(([u, v]) => `<tr><td class="sname">${nm(u, v)}${em(v)}</td><td>${play(u)}</td><td><button class="btn sm warn" data-ga="${u}" data-s="blocked">Block</button></td></tr>`).join('');
-  const rowsB = blk.map(([u, v]) => `<tr><td class="sname">${nm(u, v)}${em(v)}</td><td>blocked ${ago(v.at)}</td><td><button class="btn sm alt" data-ga="${u}" data-s="approved">Unblock</button></td></tr>`).join('');
-  const others = D.students.filter(s => !GM.access[s.uid] && s.email && !(window.ADMIN_EMAILS || []).includes(s.email)).sort((a, b) => b.last - a.last);
-  const rowsO = others.map(s => `<tr><td class="sname">${esc(s.name)}<div class="small muted">${esc(s.email)}</div></td><td>on the site ${ago(s.last)}</td><td><button class="btn sm alt" data-gpre="${s.uid}">Approve</button></td></tr>`).join('');
-  // play log
-  const games = [...new Set(GM.log.map(gameName))].sort();
-  const people = [...new Set(GM.log.map(r => r.uid))].map(u => [u, (GM.log.find(r => r.uid === u) || {}).name || u]).sort((a, b) => String(a[1]).localeCompare(b[1]));
-  const L = GM.log.filter(r => (!GM.filt.who || r.uid === GM.filt.who) && (!GM.filt.game || gameName(r) === GM.filt.game));
-  const per = {}; GM.log.filter(r => r.t >= since).forEach(r => { const k = gameName(r); const b = per[k] = per[k] || { n: 0, m: 0, who: new Set(), gate: r.mode !== 'log' }; b.n++; b.m += mins(r); b.who.add(r.uid); });
+
+  // Build unified list of approved students for Games allow/block controls
+  const stuList = realStudents.map(s => {
+    const v = GM.access[s.uid] || {};
+    const gst = v.games === 'approved' ? 'approved' : v.games === 'blocked' ? 'blocked' : v.games === 'pending' ? 'pending' : 'none';
+    return { uid: s.uid, name: s.name, email: s.email, year: s.year, gst, lastPlay: (byUid[s.uid] || {}).last || 0 };
+  });
+  // Also include site-approved accounts in GM.access that haven't created a Firestore doc yet
+  Object.entries(GM.access).forEach(([u, v]) => {
+    if (!v || v.status !== 'approved' || byUidStu.has(u) || blkUids.has(u) || isAdminEmail(v.email)) return;
+    const gst = v.games === 'approved' ? 'approved' : v.games === 'blocked' ? 'blocked' : v.games === 'pending' ? 'pending' : 'none';
+    stuList.push({ uid: u, name: v.name || v.email || u, email: v.email || '', year: 0, gst, lastPlay: (byUid[u] || {}).last || 0 });
+  });
+  const cAll = stuList.length, cOk = stuList.filter(x => x.gst === 'approved').length, cBlk = stuList.filter(x => x.gst === 'blocked').length;
+  const fStu = GM.filt.stu || 'all';
+  const shownStu = stuList
+    .filter(x => fStu === 'all' || (fStu === 'approved' ? x.gst === 'approved' : fStu === 'blocked' ? x.gst === 'blocked' : x.gst === 'none' || x.gst === 'pending'))
+    .sort((a, b) => ({ blocked: 0, pending: 1, approved: 2, none: 3 }[a.gst] - { blocked: 0, pending: 1, approved: 2, none: 3 }[b.gst]) || (b.lastPlay - a.lastPlay) || a.name.localeCompare(b.name));
+
+  const gTag = gst => gst === 'approved' ? '<span class="tag green">Allowed</span>' : gst === 'blocked' ? '<span class="tag red">Blocked</span>' : gst === 'pending' ? '<span class="tag amber">Asked</span>' : '<span class="tag">Not requested</span>';
+  const rowsP = gamePend.map(([u, v]) => `<tr><td class="sname">${nm(u, v)}${em(u, v)}</td><td class="small muted">${ago(v.gamesAt || v.t)}</td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-gm-uid="${esc(u)}" data-gs="approved">Allow games</button> <button class="btn sm warn" data-gm-uid="${esc(u)}" data-gs="blocked">Block</button></td></tr>`).join('');
+  const rowsS = shownStu.map(s => `<tr><td class="sname"><b>${esc(s.name)}</b>${s.year ? ` <span class="tag">Y${s.year}</span>` : ''}${s.email ? `<div class="small muted">${esc(s.email)}</div>` : ''}</td><td>${gTag(s.gst)}</td><td class="small">${play(s.uid)}</td><td style="text-align:right;white-space:nowrap">${s.gst !== 'approved' ? `<button class="btn sm${s.gst === 'blocked' ? ' alt' : ''}" data-gm-uid="${esc(s.uid)}" data-gs="approved">Allow</button>` : ''}${s.gst !== 'blocked' ? ` <button class="btn sm warn" data-gm-uid="${esc(s.uid)}" data-gs="blocked">Block</button>` : ''}</td></tr>`).join('');
+
+  // play log (real students only)
+  const games = [...new Set(cleanLog.map(gameName))].sort();
+  const people = [...new Set(cleanLog.map(r => r.uid))].map(u => [u, (cleanLog.find(r => r.uid === u) || {}).name || u]).sort((a, b) => String(a[1]).localeCompare(b[1]));
+  const L = cleanLog.filter(r => (!GM.filt.who || r.uid === GM.filt.who) && (!GM.filt.game || gameName(r) === GM.filt.game));
+  const per = {}; cleanLog.filter(r => r.t >= since).forEach(r => { const k = gameName(r); const b = per[k] = per[k] || { n: 0, m: 0, who: new Set(), gate: r.mode !== 'log' }; b.n++; b.m += mins(r); b.who.add(r.uid); });
   const rowsG = Object.entries(per).sort((a, b) => b[1].n - a[1].n).map(([k, b]) => `<tr><td>${esc(k)} ${b.gate ? '<span class="tag">approval</span>' : '<span class="tag green">open</span>'}</td><td class="n">${b.n}</td><td class="n">${b.who.size}</td><td class="n">${b.m}</td></tr>`).join('');
   const rowsL = L.slice(0, 300).map(r => `<tr><td>${new Date(r.t).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(r.name || r.email || r.uid)}</td><td><a href="/${esc(r.page || '').replace(/^\/+/, '')}" target="_blank">${esc(gameName(r))}</a></td><td class="n">${mins(r)}</td></tr>`).join('');
   const tbl = (head, rows, empty) => rows ? `<div class="wrapx"><table><tr>${head}</tr>${rows}</table></div>` : `<p class="muted">${empty}</p>`;
+
   el.innerHTML = (msg ? `<div class="msg ${/^Could not/i.test(msg) ? 'err' : 'ok'}" style="margin-bottom:10px">${esc(msg)}</div>` : '')
     + `<div class="cols"><div>`
-    + `<div class="card"><h2>Accounts waiting for approval (${pend.length})</h2><p class="small muted">New accounts that signed in with Google and are waiting for site &amp; game access.</p>${pend.length > 1 ? '<div class="acts"><button class="btn sm" id="gAll">Approve all waiting</button></div>' : ''}${tbl('<th>Student</th><th>Asked</th><th></th>', rowsP, 'Nobody is waiting.')}</div>`
-    + `<div class="card"><h2>Approved (${appr.length})</h2><p class="small muted">Full access to the whole site and games.</p>${tbl('<th>Student</th><th>Playing</th><th></th>', rowsA, 'Nobody approved yet.')}</div>`
-    + `<div class="card"><h2>Blocked (${blk.length})</h2>${tbl('<th>Student</th><th></th><th></th>', rowsB, 'Nobody is blocked.')}</div>`
-    + `<div class="card"><h2>Existing students (${others.length})</h2><p class="small muted">Students who already have site activity (auto-approved for lessons, worksheets &amp; Questing; approve here to include gated games too).</p>${tbl('<th>Student</th><th></th><th></th>', rowsO, 'Everyone on the site already has an explicit entry.')}</div>`
+    + `<div class="card"${gamePend.length ? ' style="border-color:#ca8a04;background:#fffbe6"' : ''}><h2>Waiting for games approval (${gamePend.length})</h2><p class="small muted">Students must sign in and tap <b>Ask teacher for approval</b> before playing any Elevenstudents game. Blocking games never affects their science lessons or homework.</p>${gamePend.length > 1 ? '<div class="acts"><button class="btn sm" id="gAll">Allow all waiting</button></div>' : ''}${tbl('<th>Student</th><th>Asked</th><th></th>', rowsP, 'Nobody is waiting for games approval.')}</div>`
+    + `<div class="card"><h2>Student games access (${cOk} allowed · ${cBlk} blocked)</h2><div class="toolbar"><select id="gStuFilt"><option value="all"${fStu === 'all' ? ' selected' : ''}>All students (${cAll})</option><option value="approved"${fStu === 'approved' ? ' selected' : ''}>Allowed (${cOk})</option><option value="blocked"${fStu === 'blocked' ? ' selected' : ''}>Blocked (${cBlk})</option><option value="none"${fStu === 'none' ? ' selected' : ''}>Not requested yet (${cAll - cOk - cBlk})</option></select></div><div style="max-height:460px;overflow:auto">${tbl('<th>Student</th><th>Games</th><th>Playing</th><th></th>', rowsS, 'No matching students.')}</div></div>`
     + `</div><div>`
     + `<div class="card"><h2>Last 7 days by game</h2>${tbl('<th>Game</th><th class="n">Plays</th><th class="n">Students</th><th class="n">Minutes</th>', rowsG, 'No plays this week.')}</div>`
     + `<div class="card"><h2>Every play</h2><div class="toolbar"><select id="gWho"><option value="">Everyone</option>${people.map(([u, n]) => `<option value="${esc(u)}"${u === GM.filt.who ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`
@@ -122,9 +173,14 @@ function drawGames(msg) {
     + `<p class="small muted">${L.length} plays${L.length > 300 ? ' (newest 300 shown)' : ''}. Minutes = time the game tab was open and in front.</p>${tbl('<th>When</th><th>Student</th><th>Game</th><th class="n">Min</th>', rowsL, 'No plays logged yet.')}</div>`
     + `</div></div>`;
   const fail = e => drawGames('Could not save: ' + (e.code || e.message));
-  el.querySelectorAll('[data-ga]').forEach(b => b.onclick = async () => { try { await setAccess(b.dataset.ga, b.dataset.s); drawGames(b.dataset.s === 'approved' ? 'Approved.' : 'Blocked.'); } catch (e) { fail(e); } });
-  el.querySelectorAll('[data-gpre]').forEach(b => b.onclick = async () => { const s = D.students.find(x => x.uid === b.dataset.gpre); try { await setAccess(s.uid, 'approved', { name: s.name, email: s.email }); drawGames('Approved ' + s.name + '.'); } catch (e) { fail(e); } });
-  if ($('gAll')) $('gAll').onclick = async () => { try { for (const [u] of pend) await setAccess(u, 'approved'); drawGames('Approved everyone who was waiting.'); } catch (e) { fail(e); } };
+  el.querySelectorAll('[data-gm-uid]').forEach(b => b.onclick = async () => {
+    const uid = b.dataset.gmUid, st = b.dataset.gs, stu = byUidStu.get(uid);
+    try { await setGameAccess(uid, st, stu ? { name: stu.name, email: stu.email } : {}); drawGames(st === 'approved' ? 'Allowed games.' : 'Blocked games.'); } catch (e) { fail(e); }
+  });
+  if ($('gAll')) $('gAll').onclick = async () => {
+    try { for (const [u, v] of gamePend) await setGameAccess(u, 'approved', { name: v.name || '', email: v.email || '' }); drawGames('Allowed games for everyone waiting.'); } catch (e) { fail(e); }
+  };
+  if ($('gStuFilt')) $('gStuFilt').onchange = e => { GM.filt.stu = e.target.value; drawGames(); };
   $('gWho').onchange = e => { GM.filt.who = e.target.value; drawGames(); };
   $('gGame').onchange = e => { GM.filt.game = e.target.value; drawGames(); };
   $('gRe').onclick = loadGames;
