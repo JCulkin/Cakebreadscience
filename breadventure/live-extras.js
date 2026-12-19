@@ -237,8 +237,9 @@ window.BL_LIVE = (() => {
   async function runRoamer(ctx) {
     const rm = (ctx.roamerOverride && ROAMERS.find(r => r.id === ctx.roamerOverride)) || todayRoamer(ctx.QE.TODAY);
     if (rm.id === 'flex') return ctx.wrestle();
-    const { S, QE, shared, isActiveTab, roamK, toast, persist, renderAll } = ctx;
-    if (!shared || !isActiveTab() || roamerBusy || S.wrestleDay === QE.TODAY) return;
+    const { S, QE, isActiveTab, roamK, toast, persist, renderAll } = ctx;
+    const isSh = () => (ctx.isShared ? ctx.isShared() : ctx.shared);
+    if (!isSh() || !isActiveTab() || roamerBusy || S.wrestleDay === QE.TODAY) return;
     if (S.at !== roamK()) { toast(`<b>${esc(rm.name)}</b> just wandered onto a nearby square — catch up!`); renderAll(); return; }
     roamerBusy = true;
     let lockedOk = false;
@@ -396,6 +397,8 @@ window.BL_LIVE = (() => {
   }
 
   async function finishInteractive(D, won, reasonHtml, ctx) {
+    if (D.finished) return;
+    D.finished = true;
     const { S, QE, ADV, P, k, MINE, persist, renderAll, LOG, BL } = ctx;
     if (D.coins > 0) S.coins += D.coins;
     QE.gameChanged();
@@ -424,7 +427,8 @@ window.BL_LIVE = (() => {
 
   /* Helper: ask a single real IGCSE question from ctx.nextQ() inside #dunBody */
   function askRealQ(q, headerHtml, ctx, onDone) {
-    const { QE, S, DQ, lvLabel, shared, isActiveTab, persist } = ctx;
+    const { QE, S, DQ, lvLabel, isActiveTab, persist } = ctx;
+    const isSh = () => (ctx.isShared ? ctx.isShared() : ctx.shared);
     const body = document.getElementById('dunBody');
     let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : sh(q.o.map((o, j) => [o, j === 0]));
     if (q.svg && typeof DQ !== 'undefined') opts = DQ.order(opts, o => o[0]).opts;
@@ -435,7 +439,7 @@ window.BL_LIVE = (() => {
       <div class="dopts">${opts.map(([t], j) => `<button class="dopt" data-idx="${j}">${nuc(t)}</button>`).join('')}</div>
       <div id="dunFb"></div>`;
     body.querySelectorAll('.dopt').forEach(b => b.onclick = () => {
-      if (!shared || !isActiveTab()) return;
+      if (!isSh() || !isActiveTab()) return;
       const idx = +b.dataset.idx, ok = !!(opts[idx] && opts[idx][1]);
       body.querySelectorAll('.dopt').forEach((o, j) => { o.disabled = true; if (opts[j] && opts[j][1]) o.classList.add('right'); });
       if (!ok) b.classList.add('wrong');
@@ -474,7 +478,7 @@ window.BL_LIVE = (() => {
     const shaftVisual = () => `<div style="background:${cfg.bg};border:2px solid ${cfg.border};padding:8px;margin-bottom:8px;border-radius:4px">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:6px;flex-wrap:wrap;gap:6px">
         <span><b>${cfg.icon} ${cfg.stageWord} ${D.floor + 1}/${NF}:</b> ${esc(P.rooms[D.floor])}</span>
-        <span><b>${cfg.lifeWord}:</b> ${'❤️'.repeat(D.rope)}${'🖤'.repeat(2 - D.rope)}${D.shield > 0 ? ` · <b style="color:#fde047">🛡️${D.shield}</b>` : ''} · <b>Unbanked Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span> (${MULT[D.floor]}×)</span>
+        <span><b>${cfg.lifeWord}:</b> ${'❤️'.repeat(Math.max(0, Math.min(2, D.rope)))}${'🖤'.repeat(Math.max(0, 2 - Math.max(0, Math.min(2, D.rope))))}${D.shield > 0 ? ` · <b style="color:#fde047">🛡️${D.shield}</b>` : ''} · <b>Unbanked Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span> (${MULT[D.floor]}×)</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(${NF},minmax(0,1fr));gap:4px">
         ${P.rooms.map((rm, i) => {
@@ -827,7 +831,7 @@ window.BL_LIVE = (() => {
       const msgBd = room.tone === 'good' ? '#4ade80' : room.tone === 'danger' ? '#f87171' : '#facc15';
       body.innerHTML = `<h2 style="margin:0">${cfg.guardIcon} ${esc(P.name)} · Floor ${D.floor + 1}/${NF} (${esc(P.rooms[D.floor])})</h2>
         <div class="small" style="color:#d4d4d8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:4px 0 8px">
-          <span><b>Hearts:</b> ${'❤️'.repeat(D.hp)}${'🖤'.repeat(2 - D.hp)}${D.shield > 0 ? ` · <b style="color:#fde047">🛡️${D.shield}</b>` : ''} · <b>Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span>${isHybrid ? ` (${MULT[D.floor]}×)` : ''}</span>
+          <span><b>Hearts:</b> ${'❤️'.repeat(Math.max(0, Math.min(2, D.hp)))}${'🖤'.repeat(Math.max(0, 2 - Math.max(0, Math.min(2, D.hp))))}${D.shield > 0 ? ` · <b style="color:#fde047">🛡️${D.shield}</b>` : ''} · <b>Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span>${isHybrid ? ` (${MULT[D.floor]}×)` : ''}</span>
           <span>${room.myst ? `${room.myst.size} ❓ · ` : ''}${room.key ? (room.key.got ? `🗝️ ${cfg.keyName} Held` : `🗝️ Find ${cfg.keyName}`) : `${cfg.ropeIcon} ${cfg.ropeName} = Bank · 🪜 Deeper`}</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(5,minmax(44px,56px));max-width:310px;width:100%;gap:5px;justify-content:center;background:#09090b;padding:8px;border:2px solid ${cfg.frameBd};border-radius:6px;margin:6px auto;box-sizing:border-box">${cells.join('')}</div>
@@ -860,7 +864,8 @@ window.BL_LIVE = (() => {
       });
       if (document.getElementById('rmBank')) document.getElementById('rmBank').onclick = () => {
         D.coins = D.bag;
-        endRun(null, `<p>You exited via <b>${cfg.ropeIcon} ${cfg.ropeName}</b> out of ${esc(P.name)} with <b>${D.bag} coins</b> safely banked!</p>`);
+        const exitTxt = cfg.ropeName ? `<b>${cfg.ropeIcon || '🏃'} ${cfg.ropeName}</b>` : 'the entrance';
+        endRun(null, `<p>You exited via ${exitTxt} out of ${esc(P.name)} with <b>${D.bag} coins</b> safely banked!</p>`);
       };
       window._blRoomKey = e => {
         if (!m.classList.contains('on')) return cleanupKey();

@@ -642,6 +642,21 @@ const BL_END = (() => {
     });
   }
 
+  function biomeLabel(b) {
+    if (typeof BL_EXP !== 'undefined' && BL_EXP.ZONES) {
+      const z = BL_EXP.ZONES.find(x => x.id === b);
+      if (z) return z.name;
+    }
+    return String(b || '').replace(/^\w/, c => c.toUpperCase());
+  }
+
+  function markQuestDone(id) {
+    if (!id) return;
+    const s = load();
+    s.questsDone = s.questsDone || [];
+    if (!s.questsDone.includes(id)) { s.questsDone.push(id); save(s); }
+  }
+
   function openChains(panelEl, onUpdate) {
     if (!panelEl) return;
     panelEl.hidden = false;
@@ -654,8 +669,8 @@ const BL_END = (() => {
       NOTE_BIOMES.forEach((b, idx) => { if (hasVisitedBiome(s, b)) foundSet.add(idx + 1); });
 
       const quizHtml = activeQuiz ? `<div style="border:2px solid #7c3aed;background:#faf5ff;padding:10px 12px;margin-bottom:10px">
-        <div style="font-size:13px;font-weight:800;color:#5b21b6;margin-bottom:5px">🔬 Science Check for ${activeQuiz.chain.name} (Step ${activeQuiz.step + 1}/3)</div>
-        ${activeQuiz.q.fig ? `<div style="margin-bottom:6px">${activeQuiz.q.fig}</div>` : ''}
+        <div style="font-size:13px;font-weight:800;color:#5b21b6;margin-bottom:5px">🔬 Science Check for ${activeQuiz.chain.name} (Step ${activeQuiz.step + 1}/${activeQuiz.chain.steps.length})</div>
+        ${activeQuiz.q.fig ? `<div style="margin-bottom:6px;background:#fff;color:#111;padding:6px;border-radius:4px">${activeQuiz.q.fig}</div>` : ''}
         <div style="font-size:14px;font-weight:700;margin-bottom:7px">${activeQuiz.q.q}</div>
         <div style="display:grid;gap:5px">${activeQuiz.q.opts.map((o, i) => `<button type="button" data-cq="${i}" style="text-align:left;padding:6px 9px;font:700 13px Barlow;border:2px solid #111;background:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
         <div id="cqFb" style="margin-top:5px;font-size:12.5px;font-weight:700;color:#dc2626"></div>
@@ -677,7 +692,7 @@ const BL_END = (() => {
             <div style="display:flex;justify-content:space-between;gap:6px"><b>${c.name}</b><span style="font:800 11px ui-monospace,monospace;background:#111;color:#facc15;padding:2px 6px;flex:none">${prog}/${tot}</span></div>
             <ol style="margin:5px 0 6px 18px;font-size:12.5px">${c.steps.map((st, i) => `<li style="color:${i < prog ? '#16a34a' : '#27272a'};text-decoration:${i < prog ? 'line-through' : 'none'}">${st}</li>`).join('')}</ol>
             <div style="font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:6px">${c.reward}</div>
-            <button type="button" data-cadv="${c.id}" ${prog >= tot || !visitedOk ? 'disabled' : ''} style="padding:4px 9px;font:700 12px Barlow;border:1.5px solid #111;background:${prog >= tot ? '#dcfce7' : visitedOk ? '#fde047' : '#e5e7eb'};cursor:${prog >= tot || !visitedOk ? 'default' : 'pointer'}">${prog >= tot ? 'Chain Complete ✓' : visitedOk ? `Solve Step ${prog + 1} Check →` : `🔒 Explore ${needBiome.toUpperCase()} first`}</button>
+            <button type="button" data-cadv="${c.id}" ${prog >= tot || !visitedOk ? 'disabled' : ''} style="padding:4px 9px;font:700 12px Barlow;border:1.5px solid #111;background:${prog >= tot ? '#dcfce7' : visitedOk ? '#fde047' : '#e5e7eb'};cursor:${prog >= tot || !visitedOk ? 'default' : 'pointer'}">${prog >= tot ? 'Chain Complete ✓' : visitedOk ? `Solve Step ${prog + 1} Check →` : `🔒 Explore ${biomeLabel(needBiome)} first`}</button>
           </div>`;
         }).join('')}</div>
         <details><summary style="font-weight:800;cursor:pointer;font-size:13px">📜 First-Lab Sticky Notes Archive &amp; Mini-Comics (${foundSet.size}/14 uncovered)</summary>
@@ -685,7 +700,7 @@ const BL_END = (() => {
             const unlocked = foundSet.has(idx + 1) || (s.chains.notes14 >= 3);
             return unlocked
               ? `<div style="background:#fef9c3;border:1.5px solid #ca8a04;padding:7px 9px;font-size:12px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:6px"><span>${n}</span><button type="button" data-notecomic="${idx + 1}" style="flex:none;padding:2px 6px;font:800 11px Barlow;border:1.5px solid #111;background:#facc15;color:#111;cursor:pointer">📖 Comic</button></div><div style="width:100%;overflow:hidden">${renderNoteComic(idx + 1).replace('width="660" height="230"', 'style="display:block;width:100%;height:auto"')}</div></div>`
-              : `<div style="background:#e5e7eb;border:1px dashed #71717a;padding:6px 8px;font-size:12px;color:#52525b">🔒 Sticky Note #${idx + 1} — Explore <b>${NOTE_BIOMES[idx].toUpperCase()}</b> or buy a Footnote at the Book-Drop!</div>`;
+              : `<div style="background:#e5e7eb;border:1px dashed #71717a;padding:6px 8px;font-size:12px;color:#52525b">🔒 Sticky Note #${idx + 1} — Explore <b>${biomeLabel(NOTE_BIOMES[idx])}</b> or buy a Footnote at the Book-Drop!</div>`;
           }).join('')}</div>
         </details>
       </div>`;
@@ -703,6 +718,9 @@ const BL_END = (() => {
       });
       panelEl.querySelectorAll('[data-cq]').forEach(b => b.onclick = () => {
         if (!activeQuiz) return;
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+          const fb = panelEl.querySelector('#cqFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
+        }
         const picked = activeQuiz.q.opts[+b.dataset.cq];
         recordSpecQ(activeQuiz.q, !!(picked && picked.ok));
         if (picked && picked.ok) {
@@ -789,7 +807,7 @@ const BL_END = (() => {
         <div style="font-size:13px;color:#e5e5e5;margin-bottom:8px">${b.mech} · <b>Boss HP:</b> ${'❤️'.repeat(Math.max(0, hp)) || '💀 DEFEATED!'}</div>
         ${done
           ? `<div style="padding:10px;background:#14532d;border:2px solid #22c55e;font-size:14px"><b>🏆 VICTORY!</b> You defeated ${b.name} — ${rewardNote || 'Victory recorded!'}</div>`
-          : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
+          : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;color:#111;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
              <div style="display:grid;gap:6px">${q.opts.map((opt, i) => `<button type="button" data-ba="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #666;background:#292524;color:#fff;cursor:pointer">${opt.text}</button>`).join('')}</div>
              <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
                ${hasHighlighter && !hintUsed ? '<button type="button" id="bsHintBtn" style="padding:3px 8px;font:700 12px Barlow;border:1.5px solid #facc15;background:#fef08a;color:#111;cursor:pointer">🖍️ Use Highlighter Hint (1/fight)</button>' : ''}
@@ -807,6 +825,10 @@ const BL_END = (() => {
         hb.remove();
       };
       panelEl.querySelectorAll('[data-ba]').forEach(btn => btn.onclick = () => {
+        if (hp <= 0) return;
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+          const m = panelEl.querySelector('#bsMsg'); if (m) m.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
+        }
         const picked = q.opts[+btn.dataset.ba];
         recordSpecQ(q, !!(picked && picked.ok));
         if (picked && picked.ok) {
@@ -961,6 +983,9 @@ const BL_END = (() => {
       };
       panelEl.querySelectorAll('[data-flq]').forEach(btn => btn.onclick = () => {
         if (!gateQuiz) return;
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+          const fb = panelEl.querySelector('#flqFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
+        }
         const picked = gateQuiz.opts[+btn.dataset.flq];
         recordSpecQ(gateQuiz, !!(picked && picked.ok));
         if (picked && picked.ok) {
@@ -1019,13 +1044,17 @@ const BL_END = (() => {
         <div style="font-size:13px;color:#e5e5e5;margin-bottom:8px">${d.mech} · <b>HP:</b> ${'💙'.repeat(Math.max(0, hp)) || '✓ CLEARED!'}</div>
         ${done
           ? `<div style="padding:9px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>✓ SOLO DEN CLEARED!</b> ${rewardNote}</div>`
-          : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
+          : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;color:#111;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
              <div style="display:grid;gap:6px">${q.opts.map((opt, i) => `<button type="button" data-da="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #52525b;background:#27272a;color:#fff;cursor:pointer">${opt.text}</button>`).join('')}</div>
              <div id="dnMsg" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
       </div>`;
       const dnCl = panelEl.querySelector('#dnClose');
       if (dnCl) dnCl.onclick = () => { panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-da]').forEach(btn => btn.onclick = () => {
+        if (hp <= 0) return;
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+          const m = panelEl.querySelector('#dnMsg'); if (m) m.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
+        }
         const picked = q.opts[+btn.dataset.da];
         recordSpecQ(q, !!(picked && picked.ok));
         if (picked && picked.ok) {
@@ -1094,17 +1123,22 @@ const BL_END = (() => {
         </div>
         ${done
           ? `<div style="padding:9px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>✓ ENCOUNTER COMPLETE!</b> ${outMsg}</div>`
-          : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
+          : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;color:#111;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
              <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-ra="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #475569;background:#1e293b;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
              <div id="rmFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
       </div>`;
       const rmCl = panelEl.querySelector('#rmClose');
       if (rmCl) rmCl.onclick = () => { panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-ra]').forEach(btn => btn.onclick = () => {
+        if (done) return;
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+          const fb = panelEl.querySelector('#rmFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
+        }
         const picked = q.opts[+btn.dataset.ra];
         recordSpecQ(q, !!(picked && picked.ok));
         if (picked && picked.ok) {
           done = true;
+          markQuestDone('roam_' + id);
           if (typeof BL_SYS !== 'undefined') {
             const aw = BL_SYS.award({ coins: 35, sci: sciKey, rep: 20, onceKey: 'roam:' + id });
             if (aw.ok && BL_SYS.addMoves) BL_SYS.addMoves(1);
@@ -1200,6 +1234,9 @@ const BL_END = (() => {
       });
       panelEl.querySelectorAll('[data-nbq]').forEach(btn => btn.onclick = () => {
         if (!activeB || !activeQ) return;
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+          const fb = panelEl.querySelector('#nbFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
+        }
         const picked = activeQ.opts[+btn.dataset.nbq];
         recordSpecQ(activeQ, !!(picked && picked.ok));
         if (picked && picked.ok) {
@@ -1235,6 +1272,9 @@ const BL_END = (() => {
       });
       panelEl.querySelectorAll('[data-soq]').forEach(btn => btn.onclick = () => {
         if (!activeSO || !soQs[soStep]) return;
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+          const fb = panelEl.querySelector('#soFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
+        }
         const curQ = soQs[soStep], picked = curQ.opts[+btn.dataset.soq];
         recordSpecQ(curQ, !!(picked && picked.ok));
         if (picked && picked.ok) {
@@ -1788,13 +1828,14 @@ const BL_END = (() => {
             <button type="button" id="vnClose" style="padding:3px 8px;font:800 12px Barlow;border:1.5px solid #facc15;background:#111;color:#fff;cursor:pointer">✕ Retreat</button>
           </div>
           <div style="font-size:12.5px;color:#fde68a;margin-bottom:8px">✒️ Vance's Red-Ink Stylus is jammed (<code>ERROR: HYBRID OFF-SYLLABUS</code>) · <b>${stageLbl}</b></div>
-          ${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${q.fig}</div>` : ''}
+          ${q.fig ? `<div style="margin-bottom:6px;background:#fff;color:#111;padding:6px;border-radius:4px">${q.fig}</div>` : ''}
           <div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
           <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-va="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #666;background:#292524;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
           <div id="vnMsg" style="margin-top:6px;font-size:13px;font-weight:700;color:#fca5a5"></div>
         </div>`;
         const cl = panelEl.querySelector('#vnClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
         panelEl.querySelectorAll('[data-va]').forEach(btn => btn.onclick = () => {
+          if (idx >= qs.length) return;
           if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
             const m = panelEl.querySelector('#vnMsg'); if (m) m.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
           }
@@ -1938,6 +1979,7 @@ const BL_END = (() => {
         const cl = panelEl.querySelector('#gwClose');
         if (cl) cl.onclick = () => { panelEl.hidden = true; };
         panelEl.querySelectorAll('[data-gwa]').forEach(btn => btn.onclick = () => {
+          if (solved) return;
           if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
             const fb = panelEl.querySelector('#gwFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
           }
@@ -2038,13 +2080,14 @@ const BL_END = (() => {
           <div style="font-size:13px;color:#d6d3d1;margin-bottom:8px">Tune the canyon's sandstone resonance by answering Hark's Physics challenge (+35c &amp; +15 Phys Rep daily)!</div>
           ${solved
             ? `<div style="padding:9px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>✓ PERFECT RESONANCE!</b> ${msg}</div>`
-            : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
+            : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;color:#111;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
                <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-hka="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #57534e;background:#292524;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
                <div id="hkFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
         </div>`;
         const cl = panelEl.querySelector('#hkClose');
         if (cl) cl.onclick = () => { panelEl.hidden = true; };
         panelEl.querySelectorAll('[data-hka]').forEach(btn => btn.onclick = () => {
+          if (solved) return;
           if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
             const fb = panelEl.querySelector('#hkFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
           }
@@ -2052,6 +2095,7 @@ const BL_END = (() => {
           recordSpecQ(q, !!(picked && picked.ok));
           if (picked && picked.ok) {
             solved = true;
+            markQuestDone('hark_echo');
             if (typeof BL_SYS !== 'undefined') {
               const aw = BL_SYS.award({ coins: 35, sci: 'phys', rep: 15, onceKey: 'hark_echo' });
               msg = aw.ok ? `+${aw.coins}c & +${aw.rep} PHYS Rep${aw.rankedUp || ''}!` : 'Already harmonised with Hark today — return tomorrow!';
@@ -2203,7 +2247,7 @@ const BL_END = (() => {
               ${spr ? `<img src="${spr}" width="54" height="54" style="image-rendering:pixelated;flex:none" alt="">` : ''}
               <div style="font-size:13px"><b>${ph.name} (${qStep + 1}/2)</b><div style="color:#d4d4d8;margin-top:2px">${ph.desc}</div></div>
             </div>
-            ${curQ.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${curQ.fig}</div>` : ''}
+            ${curQ.fig ? `<div style="margin-bottom:6px;background:#fff;color:#111;padding:6px;border-radius:4px">${curQ.fig}</div>` : ''}
             <div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${curQ.q}</div>
             <div style="display:grid;gap:6px">${curQ.opts.map((o, i) => `<button type="button" data-cfa="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #52525b;background:#27272a;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
             <div id="cfFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
@@ -2211,6 +2255,7 @@ const BL_END = (() => {
       const cl = panelEl.querySelector('#cfClose');
       if (cl) cl.onclick = () => { panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-cfa]').forEach(btn => btn.onclick = () => {
+        if (done) return;
         if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
           const fb = panelEl.querySelector('#cfFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
         }
@@ -2333,16 +2378,21 @@ const BL_END = (() => {
         </div>
         ${done
           ? `<div style="padding:9px;background:#dcfce7;border:2px solid #16a34a;color:#14532d;font-size:13.5px"><b>✓ DOORWAY CERTIFIED (97 CM ± 0.1 CM)!</b> ${outMsg}</div>`
-          : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border:1px solid #d4d4d8">${q.fig}</div>` : ''}<div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
+          : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;color:#111;padding:6px;border:1px solid #d4d4d8">${q.fig}</div>` : ''}<div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
              <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-daq="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #111;background:#fff;color:#111;cursor:pointer">${o.text}</button>`).join('')}</div>
              <div id="daFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#dc2626"></div>`}
       </div>`;
       const cl = panelEl.querySelector('#daClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-daq]').forEach(btn => btn.onclick = () => {
+        if (done) return;
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+          const fb = panelEl.querySelector('#daFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
+        }
         const picked = q.opts[+btn.dataset.daq];
         recordSpecQ(q, !!(picked && picked.ok));
         if (picked && picked.ok) {
           done = true;
+          markQuestDone('lab_doorway_audit');
           if (typeof BL_SYS !== 'undefined') {
             const aw = BL_SYS.award({ coins: 25, sci: 'phys', rep: 10, onceKey: 'lab_doorway_audit' });
             if (aw.ok && BL_SYS.addMoves) BL_SYS.addMoves(1);
@@ -2387,7 +2437,7 @@ const BL_END = (() => {
         body: `<p style="font-size:14.5px"><b>${esc(c.name)}:</b> ${c.line}</p>
           <div style="padding:8px 10px;background:#fef9c3;border:1.5px solid #ca8a04;color:#713f12;font-size:13px;margin-top:8px"><b>🧭 Local Tip:</b> ${esc(hint.txt)}</div>`,
         choices: [
-          ...(focusHex ? [{ label: `📍 Mark (${hint.c},${hint.r}) on my map!`, reply: `<b>${esc(c.name)}</b> taps your compass with a brass nib. <i>“Marked! Follow the golden beacon straight there!”</i>` }] : []),
+          ...(focusHex ? [{ label: `📍 Mark (${hint.c},${hint.r}) on my map!`, reply: `<b>${esc(c.name)}</b> taps your compass with a brass nib. <i>“Marked! Follow the golden beacon straight there!”</i>`, onPick: () => focusHex(hint.c, hint.r) }] : []),
           { label: '📏 “Heard anything about today\'s 3 cm Doorway Audit?”', reply: `<b>${esc(c.name)}</b> chuckles. <i>“Junior Measurer Pip-Minor is down by Lab City Square right now — pass their quick Physics check for +25c and a free move!”</i>` }
         ],
         btn: panelEl ? '📏 Try Daily 3 cm Doorway Audit (+25c) →' : 'Thanks for the tip! →',
@@ -2423,16 +2473,21 @@ const BL_END = (() => {
           </div>
           ${done
             ? `<div style="padding:9px;background:#dcfce7;border:2px solid #16a34a;color:#14532d;font-size:13.5px"><b>✓ MARGINS EXEMPLARY! (FULL WORKING CREDITED)</b> ${outMsg}</div>`
-            : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border:1px solid #d4d4d8">${q.fig}</div>` : ''}<div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
+            : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;color:#111;padding:6px;border:1px solid #d4d4d8">${q.fig}</div>` : ''}<div style="font-size:14.5px;font-weight:700;margin-bottom:7px">${q.q}</div>
                <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-pmq="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #111;background:#fff;color:#111;cursor:pointer">${o.text}</button>`).join('')}</div>
                <div id="pmFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#dc2626"></div>`}
         </div>`;
         const cl = panelEl.querySelector('#pmClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
         panelEl.querySelectorAll('[data-pmq]').forEach(btn => btn.onclick = () => {
+          if (done) return;
+          if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+            const fb = panelEl.querySelector('#pmFb'); if (fb) fb.textContent = '🔒 View-only mode — reconnect to save progress.'; return;
+          }
           const picked = q.opts[+btn.dataset.pmq];
           recordSpecQ(q, !!(picked && picked.ok));
           if (picked && picked.ok) {
             done = true;
+            markQuestDone('npc_proctor_margin');
             if (typeof BL_SYS !== 'undefined') {
               const aw = BL_SYS.award({ coins: 30, sci: 'rote', rep: 15, onceKey: 'npc_proctor_margin' });
               outMsg = aw.ok ? `+${aw.coins}c &amp; +${aw.rep} Crammer's Rep${aw.rankedUp || ''}! (The baffled pigeon applauds politely behind the pink line.)` : 'Already passed today\'s Margin Inspection — Proctor Margin tips his clipboard until tomorrow!';
@@ -2498,18 +2553,20 @@ const BL_END = (() => {
           </div>
           ${done
             ? `<div style="padding:9px;background:#14532d;border:2px solid #22c55e;font-size:13.5px"><b>🌈 PERFECT REFRACTION!</b> ${outMsg}</div>`
-            : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
+            : `${q.fig ? `<div style="margin-bottom:6px;background:#fff;color:#111;padding:6px;border-radius:4px">${q.fig}</div>` : ''}<div style="font-size:14px;font-weight:700;margin-bottom:7px">${q.q}</div>
                <div style="display:grid;gap:6px">${q.opts.map((o, i) => `<button type="button" data-snq="${i}" style="text-align:left;padding:7px 10px;font:700 13px Barlow;border:2px solid #475569;background:#1e293b;color:#fff;cursor:pointer">${o.text}</button>`).join('')}</div>
                <div id="snFb" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#fca5a5"></div>`}
         </div>`;
         const cl = panelEl.querySelector('#snClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
         panelEl.querySelectorAll('[data-snq]').forEach(btn => btn.onclick = () => {
+          if (done) return;
+          if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) return;
           const picked = q.opts[+btn.dataset.snq];
           recordSpecQ(q, !!(picked && picked.ok));
           if (picked && picked.ok) {
             done = true;
+            markQuestDone('snell_daily');
             if (typeof BL_SYS !== 'undefined') {
-              const aw = BL_SYS.award({ coins: isSun ? 65 : 35, sci: 'phys', rep: isSun ? 25 : 15, onceKey: 'snell_daily' });
               if (aw.ok && isSun && BL_SYS.addMoves) BL_SYS.addMoves(1);
               outMsg = aw.ok ? `A crisp 7-colour rainbow shoots out of Snell's crystal head into the Twin-Spire Observatory! +${aw.coins}c, +${aw.rep} Newtonians Rep${isSun ? ' & +1 Bonus Move' : ''}${aw.rankedUp || ''}!` : 'Already aligned beams with Dr. Snell today — visit again tomorrow!';
             }
@@ -2557,7 +2614,7 @@ const BL_END = (() => {
     function draw() {
       const s = load();
       const donated = new Set(s.museumDonated || []);
-      const isDev = (typeof BL !== 'undefined' && BL.isAdmin);
+      const isDev = (typeof ADV !== 'undefined' && ADV.isAdmin && ADV.isAdmin());
       panelEl.innerHTML = `<div style="background:#faf5ff;color:#111;border-bottom:2px solid #7c3aed;padding:11px 14px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
           <b>🏛️ The Second Lab Specimen Hall · 4 Restoration Bundles (${donated.size}/16 Specimens Donated)</b>
@@ -2582,6 +2639,9 @@ const BL_END = (() => {
       </div>`;
       const cl = panelEl.querySelector('#mbClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-mbdon]').forEach(btn => btn.onclick = () => {
+        if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+          msg = '🔒 View-only mode — reconnect to donate specimens!'; draw(); return;
+        }
         const [bid, iid] = btn.dataset.mbdon.split(':');
         const b = MUSEUM_BUNDLES.find(x => x.id === bid); if (!b) return;
         const cur = load();
@@ -2655,14 +2715,17 @@ const BL_END = (() => {
         </div>`;
         const cl = panelEl.querySelector('#wxqClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
         panelEl.querySelectorAll('[data-wxqa]').forEach(btn => btn.onclick = () => {
+          if (done) return;
+          if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) return;
           const picked = q.opts[+btn.dataset.wxqa];
           recordSpecQ(q, !!(picked && picked.ok));
           if (picked && picked.ok) {
             done = true;
+            markQuestDone(wxQId);
             if (typeof BL_SYS !== 'undefined') {
               const aw = BL_SYS.award({ coins: meta.coins, sci: meta.guild, rep: meta.rep, onceKey: wxQId });
               if (aw.ok && meta.move && BL_SYS.addMoves) BL_SYS.addMoves(meta.move);
-              if (meta.bargeDiscount) { const cur = load(); cur.shopBuffs = cur.shopBuffs || {}; cur.shopBuffs.bargeDiscount = true; save(cur); }
+              if (aw.ok && meta.bargeDiscount) { const cur = load(); cur.shopBuffs = cur.shopBuffs || {}; cur.shopBuffs.bargeDiscount = true; save(cur); }
               outMsg = aw.ok ? `+${aw.coins}c · +${aw.rep} ${meta.guild.toUpperCase()} Rep${meta.move ? ' · +1 Bonus Move' : ''}${meta.bargeDiscount ? ' · 10% Barge Discount Unlocked!' : ''}${aw.rankedUp || ''}` : 'Already completed today — check back next matching day!';
             }
             draw(); if (onUpdate) onUpdate();
@@ -2729,6 +2792,8 @@ const BL_END = (() => {
         </div>`;
         const cl = panelEl.querySelector('#gaClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
         panelEl.querySelectorAll('[data-gaa]').forEach(btn => btn.onclick = () => {
+          if (done) return;
+          if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) return;
           const picked = q.opts[+btn.dataset.gaa];
           recordSpecQ(q, !!(picked && picked.ok));
           if (picked && picked.ok) {
@@ -2806,6 +2871,8 @@ const BL_END = (() => {
         </div>`;
         const cl = panelEl.querySelector('#shClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
         panelEl.querySelectorAll('[data-sha]').forEach(btn => btn.onclick = () => {
+          if (done) return;
+          if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) return;
           const picked = q.opts[+btn.dataset.sha];
           recordSpecQ(q, !!(picked && picked.ok));
           if (picked && picked.ok) {
@@ -2880,10 +2947,13 @@ const BL_END = (() => {
         </div>`;
         const cl = panelEl.querySelector('#invClose'); if (cl) cl.onclick = () => { panelEl.hidden = true; };
         panelEl.querySelectorAll('[data-inva]').forEach(btn => btn.onclick = () => {
+          if (done) return;
+          if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) return;
           const picked = q.opts[+btn.dataset.inva];
           recordSpecQ(q, !!(picked && picked.ok));
           if (picked && picked.ok) {
             done = true;
+            markQuestDone('npc_invigilator');
             if (typeof BL_SYS !== 'undefined') {
               const aw = BL_SYS.award({ coins: 30, sci: 'rote', rep: 15, onceKey: 'npc_invigilator' });
               outMsg = aw.ok ? `The Invigilator flips his hourglass sideways and hands you a Hobnob biscuit! +${aw.coins}c & +${aw.rep} Crammer's Rep${aw.rankedUp || ''}!` : 'Already had your daily Tea-Break Check — have another biscuit on the house!';

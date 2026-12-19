@@ -1109,16 +1109,76 @@ const BL_DUN = (() => {
             s.shopBuffs.mocha = true; BL_SYS.save(s);
             eff = 'Equipped! Absorbs your next wrong answer in a Zone Boss fight!';
           } else {
-            // Mid-tier & rotating rare/luxury consumable effects
-            const mvAdd = it.id === 'tock_chrono' || it.id === 'dist_reserve' ? 4 : (it.id === 'sal_rain' || it.id === 'tock_oil' || it.id === 'tock_sun' || it.id === 'barge_tonic') ? 3 : 2;
-            BL_SYS.addMoves(mvAdd);
-            const repSci = id === 'sal' ? 'bio' : (id === 'tock' ? 'phys' : 'chem');
-            BL_SYS.award({ sci: repSci, rep: it.cost >= 200 ? 35 : 25 });
-            if (it.id === 'kiln_rain') { s.shopBuffs.anhydrous = true; BL_SYS.save(s); }
-            eff = `Applied! +${mvAdd} Bonus Moves & +${it.cost >= 200 ? 35 : 25} ${repSci.toUpperCase()} Rep!`;
+            // Mid-tier & rotating rare/luxury consumable effects — every item delivers 100% of its described effect!
+            const healHp = amt => {
+              if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
+                const cap = (ADV.stats && ADV.stats().hp) || 30;
+                const next = amt === 'full' ? cap : Math.min(cap, ADV.S.health + amt);
+                const dHp = Math.max(0, next - ADV.S.health);
+                ADV.S.health = next;
+                try { if (ADV.save) ADV.save(); } catch (e) {}
+                try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: next }, amt === 'full' ? { healthDelta: 0, healthSet: next, healthCap: cap } : { healthDelta: dHp, healthCap: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
+              }
+            };
+            const fillMana = () => {
+              if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
+                const cap = (ADV.stats && ADV.stats().mana) || 20;
+                ADV.S.mana = cap;
+                try { if (ADV.save) ADV.save(); } catch (e) {}
+                try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
+              }
+            };
+            const unlockNote = () => {
+              s.notesFound = s.notesFound || [];
+              const noteBiomes = ['labcity', 'fungal', 'valley', 'osmosis', 'jungle', 'sublimation', 'clock', 'shallows', 'reef', 'static', 'prism', 'magnetic', 'echo', 'crammer'];
+              const visitedBiomes = new Set();
+              if (typeof BL_EXP !== 'undefined' && BL_EXP.biomeAt) {
+                (s.visited || []).forEach(k => { const [vc, vr] = k.split(',').map(Number); if (!isNaN(vc)) visitedBiomes.add(BL_EXP.biomeAt(vc, vr)); });
+              }
+              const alreadyHave = new Set(s.notesFound);
+              noteBiomes.forEach((bm, idx) => { if (visitedBiomes.has(bm)) alreadyHave.add(idx + 1); });
+              const missing = Array.from({ length: 14 }, (_, idx) => idx + 1).filter(n => !alreadyHave.has(n));
+              if (missing.length) {
+                const n = missing[0]; s.notesFound.push(n); BL_SYS.save(s);
+                if (typeof BL_END !== 'undefined' && BL_END.openNotePopup) setTimeout(() => BL_END.openNotePopup(n, true), 60);
+                return `Uncovered Sticky Note #${n}`;
+              }
+              return '';
+            };
+            const unlockCharm = () => {
+              const unowned = (BL_SYS.CHARMS || []).filter(c => !(s.charms || []).includes(c.id));
+              if (unowned.length) {
+                const pick = unowned[Math.floor(Math.random() * unowned.length)];
+                s.charms = (s.charms || []).concat(pick.id); BL_SYS.save(s);
+                return `Unlocked Charm: ${pick.ic} ${pick.name}`;
+              }
+              return '';
+            };
+            const parts = [];
+            if (['sal_flask', 'sal_mega', 'kiln_crucible', 'dist_sun', 'dist_reserve', 'barge_tonic'].includes(it.id)) { healHp('full'); parts.push('Full HP'); }
+            else if (it.id === 'sal_wed') { healHp(15); parts.push('+15 HP'); }
+            if (['dist_carafe', 'dist_sun', 'dist_reserve'].includes(it.id)) { fillMana(); parts.push('Full Mana'); }
+            if (it.id === 'kiln_rain') { s.shopBuffs.anhydrous = true; BL_SYS.save(s); parts.push('Guardian −1 HP debuff'); }
+            if (it.id === 'book_folio' || it.id === 'book_tuethu') { const nt = unlockNote(); if (nt) parts.push(nt); }
+            if (it.id === 'book_tuethu') { const cm = unlockCharm(); if (cm) parts.push(cm); }
+            const mvMap = { sal_flask: 2, sal_rain: 3, sal_wed: 2, sal_mega: 3, tock_oil: 3, tock_sun: 3, tock_chrono: 4, book_still: 2, book_tome: 2, kiln_crucible: 2, kiln_ingot: 2, dist_carafe: 2, dist_sun: 2, dist_reserve: 4, barge_tonic: 3 };
+            const mvAdd = mvMap[it.id] || 0;
+            if (mvAdd > 0) { BL_SYS.addMoves(mvAdd); parts.push(`+${mvAdd} Bonus Moves`); }
+            if (it.id === 'book_folio') {
+              ['bio', 'chem', 'phys'].forEach(g => BL_SYS.award({ sci: g, rep: 25 }));
+              parts.push('+25 Bio/Chem/Phys Rep');
+            } else if (it.id === 'book_tome') {
+              ['rote', 'chem'].forEach(g => BL_SYS.award({ sci: g, rep: 45 }));
+              parts.push('+45 Crammer & Periodic Rep');
+            } else {
+              const repMap = { sal_flask: ['bio', 20], sal_rain: ['bio', 25], sal_wed: ['bio', 20], sal_mega: ['bio', 35], tock_oil: ['phys', 25], tock_sun: ['phys', 30], tock_chrono: ['phys', 40], book_still: ['chem', 35], book_tuethu: ['chem', 25], kiln_crucible: ['chem', 25], kiln_rain: ['chem', 35], kiln_ingot: ['chem', 45], dist_carafe: ['chem', 20], dist_reserve: ['chem', 30] };
+              const rSpec = repMap[it.id];
+              if (rSpec) { BL_SYS.award({ sci: rSpec[0], rep: rSpec[1] }); parts.push(`+${rSpec[1]} ${rSpec[0].toUpperCase()} Rep`); }
+            }
+            eff = parts.length ? `Applied: ${parts.join(' · ')}!` : 'Applied!';
           }
         }
-        drawShop(`✓ Bought ${it.name} for ${it.cost}c! ${eff}`, false);
+        drawShop(`✓ Bought ${it.name} for ${payCost}c! ${eff}`, false);
         if (onUpdate) onUpdate();
       });
     }

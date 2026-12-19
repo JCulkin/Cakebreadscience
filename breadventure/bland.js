@@ -685,11 +685,85 @@ async function dropChests(n, kind) {
 }
 /* Atomic claim-and-clear of overnight boss rewards so multiple tabs/devices can never double-collect.
    Callers always flush Firestore rewards BEFORE calling takePending(), so pending is never lost on network failure. */
-async function takePending() {
+async function takePending(forUid) {
+  const u = forUid || uid;
+  if (!u) return null;
   let took = null;
-  const r = await rtTx(`bland/state/${uid}/pending`, cur => { took = cur; return cur ? null : undefined; }, 10000).catch(e => { throw stepErr('Claim overnight rewards (bland/state/pending)', e); });
-  if (r.committed && took) { if (states[uid]) states[uid].pending = null; return took; }
+  const r = await rtTx(`bland/state/${u}/pending`, cur => { took = cur; return cur ? null : undefined; }, 10000).catch(e => { throw stepErr('Claim overnight rewards (bland/state/pending)', e); });
+  if (r.committed && took) { if (states[u]) states[u].pending = null; return took; }
   return null;
+}
+/* Shared race-safe boss reward claimer + boss-drop self-heal: works from World Map, My Adventurer (Home) & Wardrobe! */
+async function claimPendingRewards({ user, state, onToast, onLog } = {}) {
+  const u = (user && user.uid) || uid || (typeof QE !== 'undefined' && QE.user && QE.user.uid);
+  if (!u || typeof QE === 'undefined') return { claimed: false, coins: 0, items: [], recovered: [] };
+  const st = state || (states && states[u]) || await rtGet('bland/state/' + u, 10000).catch(() => null);
+  if (!st) return { claimed: false, coins: 0, items: [], recovered: [] };
+  const prevBusy = QE.busy;
+  QE.busy = true;
+  let claimed = false, totalCoins = 0;
+  const got = [], recovered = [];
+  try {
+    if (st.pending) {
+      const p = st.pending;
+      const rawItems = Array.isArray(p.items) ? p.items : Object.values(p.items || {});
+      const claimId = `${st.reportDay || todayNow()}:${p.coins || 0}:${rawItems.join(',')}`;
+      if (QE.reloadRemote) await QE.reloadRemote().catch(() => {});
+      const items = rawItems.filter(id => typeof ADV_ITEMS === 'undefined' || ADV_ITEMS.some(i => i.id === id));
+      totalCoins = p.coins || 0;
+      if (QE.game.lastPendingClaim !== claimId) {
+        QE.game.coins = (QE.game.coins || 0) + totalCoins;
+        QE.game.bag = QE.game.bag || [];
+        items.forEach(id => {
+          if (!QE.game.bag.includes(id)) {
+            QE.game.bag.push(id); QE.game.lastLoot = id;
+            const it = typeof ADV_ITEMS !== 'undefined' && ADV_ITEMS.find(i => i.id === id);
+            got.push(it ? it.name : id);
+          } else { QE.game.coins += 20; totalCoins += 20; }
+        });
+        QE.game.lastPendingClaim = claimId;
+        QE.game.updatedAt = Date.now();
+        await QE.save(true);
+        if (QE.online && QE.status !== 'saved') return { claimed: false, coins: 0, items: [], recovered: [] };
+      }
+      const taken = await takePending(u);
+      if (taken) {
+        claimed = true;
+        if (st) st.pending = null;
+        if (onToast) onToast(`🎁 Boss loot collected: +${totalCoins} coins${got.length ? ' · ' + got.join(', ') : ''}`);
+        if (onLog) onLog(`Collected rewards from the night: +${totalCoins} coins${got.length ? ', ' + got.join(', ') : ''}`);
+      }
+    }
+    if (typeof ADV_ITEMS !== 'undefined') {
+      const missing = [];
+      Object.entries(PLACES).forEach(([k, P]) => {
+        if (P.type !== 'boss' || !P.item || P.respawn) return;
+        if (hasBeat(st, k) && !(QE.game.bag || []).includes(P.item) && ADV_ITEMS.some(i => i.id === P.item)) {
+          missing.push(P.item);
+        }
+      });
+      if (missing.length) {
+        if (QE.reloadRemote) await QE.reloadRemote().catch(() => {});
+        QE.game.bag = QE.game.bag || [];
+        missing.forEach(id => {
+          if (!QE.game.bag.includes(id)) {
+            QE.game.bag.push(id); QE.game.lastLoot = id;
+            const it = ADV_ITEMS.find(i => i.id === id);
+            recovered.push(it ? it.name : id);
+          }
+        });
+        if (recovered.length) {
+          QE.game.updatedAt = Date.now();
+          await QE.save(true);
+          if (onToast) onToast(`🎁 Recovered boss loot: <b>${recovered.join(', ')}</b> (check your Wardrobe!)`);
+          if (onLog) onLog(`Recovered missing boss loot: ${recovered.join(', ')}`);
+        }
+      }
+    }
+    return { claimed, coins: totalCoins, items: got, recovered };
+  } finally {
+    QE.busy = prevBusy;
+  }
 }
 /* Atomic application of revision Health/mana/+1 move into RTDB so two tabs/devices never credit the daily move twice */
 async function applyRevision({ hp = 0, mana = 0, move = 0, day, cap = 5, maxHp = 15, maxMana = 10 } = {}) {
@@ -837,7 +911,9 @@ async function whiskPlayer(targetUid, toKey, meta = {}) {
     oldAt = cur.at;
     const next = Object.assign({}, cur);
     if (cur.camp && world && cur.camp.day === world.day && (cur.camp.n || 0) > 0) {
-      next.moves = Math.min(10, (next.moves || 0) + (cur.camp.n || 0));
+      const n = cur.camp.n, bn = Math.min(n, cur.camp.bn || 0), norm = n - bn;
+      if (bn > 0) next.bonus = (cur.bonus || 0) + bn;
+      next.moves = Math.min(10, (next.moves || 0) + norm);
     }
     delete next.camp;
     next.at = toKey;
@@ -867,6 +943,6 @@ return { SURF_ROWS, UNDER0, MINE, LIFT, ROWS_TXT, COLS, ROWS, T_AT, WATER, LAND,
   FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, tuckStockToday, SPELL_INFO, FLOOR_COINS, dungeonSVG, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
   CH2, MAX_CHAPTER, beatOf, hasBeat, keysFor, chapterOf, bossView, viewOf, ROAMER, roamerAt,
   get TODAY() { return todayNow(); }, dayNum, dstr, safeReport, safeReportLine, BOSS_MAX,
-  newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, applyRevision, aid, whiskPlayer, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
+  newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, claimPendingRewards, applyRevision, aid, whiskPlayer, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
   get world() { return world; }, get pubs() { return pubs; }, get states() { return states; }, get uid() { return uid; }, get myRev() { return myRev; } };
 })();

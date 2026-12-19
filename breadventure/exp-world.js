@@ -1793,7 +1793,7 @@ const BL_EXP = (() => {
       if (d !== 1 && !canHop) return;
       if (!isWalkableBiome(b, st)) {
         info.innerHTML = b === 'cliff'
-          ? `<b>🦘 Steep Cliff (${c},${r}):</b> Blocked without the <b>Sentient Pogo Stick</b> (F = kx cliff leap)!`
+          ? `<b>🦘 Steep Cliff (${c},${r}):</b> Blocked without the <b>Sentient Pogo Stick</b> or <b>Maglev Sledge</b>!`
           : b === 'wall'
             ? `<b>🧱 Lab City Stone Wall (${c},${r}):</b> Impassable city battlements! Enter or leave Lab City through one of its <b>4 Bureaucratic Gates</b> (West, North, East, or South).`
             : `<b>⛔ Completely Blocked (${b === 'mtn' ? 'Impassable Mountain' : b}):</b> Cannot walk or hop onto this hex — follow a road, bridge, or mountain pass.`;
@@ -1869,10 +1869,12 @@ const BL_EXP = (() => {
         }
       }
       BL_SYS.save(nextSt);
-      const stepNote = adminFree ? ' · 🧙 Admin free moves' : freeChair ? ' · 🪑 Swivel Chair free spin!' : isBogSlow ? ' · 🫧 Bog slow (−2 moves; Wheelie Bin ignores!)' : '';
+      const freeLbl = st.activeSteed === 'pennyfarthing' ? ' · 🚲 Penny-Farthing free coast!' : st.activeSteed === 'chair' ? ' · 🪑 Swivel Chair free spin!' : ' · 🦘 Spring Flinger free leap!';
+      const stepNote = adminFree ? ' · 🧙 Admin free moves' : freeChair ? freeLbl : isBogSlow ? ' · 🫧 Bog slow (−2 moves; Wheelie Bin ignores!)' : '';
       const subName = subPlaceAt(c, r);
       const locTxt = subName ? `${subName} (${b.toUpperCase()})` : b.toUpperCase();
-      info.innerHTML = `<b>${canHop ? '🟠 Hopped' : 'Stepped'} to (${c},${r})</b> · <b>${locTxt}</b> · Moves left: <b>${adminFree ? '∞' : BL_SYS.getMoves()}</b>${stepNote}${softWarn}`;
+      const hopLbl = st.activeSteed === 'maglev' || (!(st.steeds || []).includes('hopper') && (st.steeds || []).includes('maglev')) ? '🛸 Glided' : '🦆 Paddled';
+      info.innerHTML = `<b>${canHop ? hopLbl : 'Stepped'} to (${c},${r})</b> · <b>${locTxt}</b> · Moves left: <b>${adminFree ? '∞' : BL_SYS.getMoves()}</b>${stepNote}${softWarn}`;
       draw();
       const hit = POIS.find(p => p.c === c && p.r === r);
       if (hit) triggerPoi(hit);
@@ -2239,7 +2241,7 @@ const BL_EXP = (() => {
         if ((!isDev || fogOn) && g && g.type === 'hard' && typeof BL_SYS !== 'undefined' && !BL_SYS.checkGate(g.id, st).open) {
           info.innerHTML = `<b>🔒 ${p.name} is behind ${g.name}:</b> ${BL_SYS.checkGate(g.id, st).why}`;
           const gSrc = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.gateSprite) ? window.BV_STUDIO.gateSprite(g.id) : '';
-          expPopup({ kicker: `Blocked by ${g.id}`, title: p.name, theme: 'dusk', pics: gSrc ? [{ src: gSrc, w: 84, alt: g.name }] : [], badge: `🔒 ${g.name.toUpperCase()}`, body: `<p><b>Requirement:</b> ${BL_SYS.checkGate(g.id, st).why}</p><p>${p.desc}</p>`, btn: 'Got it →' });
+          expPopup({ kicker: `Blocked · ${g.name}`, title: p.name, theme: 'dusk', pics: gSrc ? [{ src: gSrc, w: 84, alt: g.name }] : [], badge: `🔒 ${g.name.toUpperCase()}`, body: `<p><b>Requirement:</b> ${BL_SYS.checkGate(g.id, st).why}</p><p>${p.desc}</p>`, btn: 'Got it →' });
           return;
         }
         const needStand = !!(p.cove || p.spring);
@@ -2421,6 +2423,10 @@ const BL_EXP = (() => {
     };
     const flaskBtn = containerEl.querySelector('#expFlaskBtn');
     if (flaskBtn && typeof BL_SYS !== 'undefined') flaskBtn.onclick = () => {
+      if (typeof window !== 'undefined' && typeof window.BL_EXP_CAN_ACT === 'function' && !window.BL_EXP_CAN_ACT()) {
+        info.innerHTML = `<b>🔒 View-only mode:</b> Reconnect to drink your Homeostasis Flask.`;
+        return;
+      }
       const curS = BL_SYS.load();
       if (!(curS.eqFlask > 0)) return;
       curS.eqFlask = 0;
@@ -2485,7 +2491,7 @@ const BL_EXP = (() => {
     const onUp = () => { down = false; setTimeout(() => { didDrag = false; }, 0); };
     const onKey = e => { if (e.key === 'Escape' && hubPanel && !hubPanel.hidden) hubPanel.hidden = true; };
     if (containerEl._expCleanup) containerEl._expCleanup();
-    vp.addEventListener('mousedown', e => { if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw],[data-flavour],[data-seadet]')) return; down = true; didDrag = false; sx = e.clientX; sy = e.clientY; sl = vp.scrollLeft; st = vp.scrollTop; });
+    vp.addEventListener('mousedown', e => { if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw],[data-flavour],[data-seadet],[data-citynpc],[data-cityboat]')) return; down = true; didDrag = false; sx = e.clientX; sy = e.clientY; sl = vp.scrollLeft; st = vp.scrollTop; });
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
     window.addEventListener('keydown', onKey);

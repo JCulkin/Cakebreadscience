@@ -105,9 +105,9 @@ body.new .returning{display:none}body.new .newbie{display:grid}
 <script src="/quiz/cards.js"></script>
 <script src="questing-engine.js?v=20261217b"></script>
 <script src="/js/year.js"></script>
-<script src="adventurer-items.js?v=20261214"></script>
-<script src="adventurer-pixel.js?v=20261214"></script>
-<script src="adventurer-shell.js?v=20261215"></script>
+<script src="adventurer-items.js?v=20261219"></script>
+<script src="adventurer-pixel.js?v=20261219"></script>
+<script src="adventurer-shell.js?v=20261219"></script>
 <script>
 ADV.nav('start');
 const S = ADV.S, s = ADV.stats(), $ = id => document.getElementById(id);
@@ -121,7 +121,7 @@ function drawHero() {
     + `<span class="chip">${ADV.ui('lock')} ${secNow} spec point${secNow === 1 ? '' : 's'} secured</span>`
     + (S.missionsToday ? '' : `<span class="chip hot">${ADV.ui('sword')} Today's mission</span>`);
   $('storyNow').innerHTML = S.chapter >= 3
-    ? `<img src="${ADV.icon('bridge')}" width="44" style="float:right;image-rendering:pixelated" alt=""><b>Chapter 3:</b> You've calmed all three Chapter 2 Misconceptions across Cakeland! Professor Cake has unrolled his ancestor's blueprints for the <b>Broken Bridge</b> — and across the mist, <b>Prefect Vance</b> has been spotted tapping a Red-Ink Stylus. The mainland opens soon.`
+    ? `<img src="${ADV.icon('bridge')}" width="44" style="float:right;image-rendering:pixelated" alt=""><b>Chapter 3:</b> You've calmed all three Chapter 2 Misconceptions across Cakeland! Professor Cake has unrolled his ancestor's blueprints for the <b>Broken Bridge</b> — and across the mist, <b>Prefect Vance</b> has been spotted tapping a Red-Ink Stylus. Step up to the Broken Bridge or Ancient Gate on the map to cross to Lab City and the Mainland!`
     : S.chapter >= 2
       ? `<img src="${ADV.icon('prof')}" width="44" style="float:right;image-rendering:pixelated" alt=""><b>Chapter 2:</b> Professor Cake is free and back in the Cakelab — though strangely missing his left goggle and smelling of sulphur. Three frightened Misconceptions are stirring (<b>Superbug</b>, <b>Rust Wyrm</b>, <b>Half-Life Horror</b>), and someone has pried the boards off <b>The Abandoned Mine</b>.`
       : `<img src="${ADV.icon('prof')}" width="44" style="float:right;image-rendering:pixelated;filter:grayscale(.6)" alt=""><b>${ADV.DRAGON}</b> has carried Professor Cake off to Cold Store Hills. Three stubborn First-Lab specimens hold the pieces of the cage key — rally with classmates and stand your ground when each falls in <b>Breadventure Land</b>.`;

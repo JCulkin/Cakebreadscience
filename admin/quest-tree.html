@@ -64,8 +64,8 @@ main{max-width:1360px;margin:0 auto;padding:18px 18px 48px}
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
-<script src="/breadventure/bland.js?v=20261217b"></script>
-<script src="/admin/quest-tree-widget.js?v=20261216f"></script>
+<script src="/breadventure/bland.js?v=20261219"></script>
+<script src="/admin/quest-tree-widget.js?v=20261219"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -90,9 +90,9 @@ async function loadLive() {
 
     us.forEach(doc => {
       const u = doc.data() || {};
+      seenUids.add(doc.id);
       if (admins.includes(u.email) || isBlockedUid(doc.id)) return;
       if (access[doc.id] && access[doc.id].status === 'pending' && !(window.CBSNet && CBSNet.hasExistingActivity && CBSNet.hasExistingActivity(doc))) return;
-      seenUids.add(doc.id);
       const pub = pubs[doc.id] || {};
       const game = u.questing || {};
       const realName = u.name || u.displayName || (u.email ? u.email.split('@')[0] : doc.id);

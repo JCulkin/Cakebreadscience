@@ -161,10 +161,10 @@
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
 <script src="questing-engine.js?v=20261217b"></script>
-<script src="adventurer-items.js?v=20261214"></script>
-<script src="adventurer-pixel.js?v=20261214"></script>
-<script src="bland.js?v=20261217b"></script>
-<script src="adventurer-shell.js?v=20261215"></script>
+<script src="adventurer-items.js?v=20261219"></script>
+<script src="adventurer-pixel.js?v=20261219"></script>
+<script src="bland.js?v=20261219"></script>
+<script src="adventurer-shell.js?v=20261219"></script>
 <script src="misconceptions.js?v=20261214"></script>
 <script>
 ADV.nav('home');
@@ -248,12 +248,12 @@ function renderLand() {
   $('scene').innerHTML = `<img class="sc-bg" src="${scBg}" alt="${scTag}"><div class="sc-tag">${scTag}</div><img class="sc-me" src="${PIXEL.figure(ADV.eq(), ADV.look())}" alt="You"><div class="sc-foes">${foes.map(foe).join('')}</div>`;
   $('landKick').innerHTML = (ch < 2 ? `Chapter 1 · your quest: free the Professor · ${k}/3 ${ui('key', 14)}`
     : ch < 3 ? `Chapter 2 · your quest: the monsters wake · ${BL.CH2.filter(x => hp[x] === 0).length}/3`
-    : 'Chapter 3 · Across the Broken Bridge · mainland opens soon')
+    : 'Chapter 3 · Across the Broken Bridge · Lab City & Mainland open!')
     + (S.under ? ' · ⛏️ Underworld open' : '');
   const p = ADV.pending(), sNow = ADV.stats();
-  const extra = sNow.gear.fx.revise ? 1 : 0, adminFree = ADV.adminFreeMoves && ADV.adminFreeMoves();
+  const extra = sNow.gear.fx.revise ? 1 : 0, moveFx = Math.min(1, sNow.gear.fx.move || 0), adminFree = ADV.adminFreeMoves && ADV.adminFreeMoves();
   const bonusMv = S.bonus || 0, normMv = Math.max(0, (S.moves || 0) - bonusMv);
-  const cap = (S.joined === QE.TODAY ? BL.FIRST_MOVES : BL.MOVE_BANK) + 1 + extra;
+  const cap = Math.min(10, (S.joined === QE.TODAY ? BL.FIRST_MOVES : BL.MOVE_BANK + moveFx) + 1 + extra);
   const mv = (p.move ? Math.max(normMv, Math.min(cap, normMv + p.move)) : normMv) + bonusMv;
   const hpNow = Math.min(sNow.hp, (S.health ?? sNow.hp) + (p.hp || 0));
   const manaNow = Math.min(sNow.mana, (S.mana || 0) + (p.mana || 0));
@@ -287,7 +287,7 @@ async function landLive() {
   landLive.uid = QE.user.uid;
   try {
     const u = QE.user.uid;
-    const [w, st, pb] = await Promise.all(['bland/world', 'bland/state/' + u, 'bland/pub/' + u].map(p => QE.rtGet(p, 12000)));
+    const [w, st] = await Promise.all(['bland/world', 'bland/state/' + u].map(p => QE.rtGet(p, 12000)));
     if (w && w.day) { S.day = BL.dayNum(w.day); S.dayNo = S.day - BL.dayNum(w.started || w.day) + 1; $('dayTitle').textContent = `Today · day ${S.dayNo || 1}`; }
     if (!w || !st || !st.at) { S.moves = Math.max(BL.movesOf(st), 6); S.bonus = (st && st.bonus) || 0; S.joined = QE.TODAY; S.plan = []; LIVE_PENDING = null; }   // not on the map yet: 6 moves are waiting (plus any extra from the teacher)
     else { S.moves = BL.movesOf(st); S.bonus = st.bonus || 0; S.joined = st.joined || null; S.health = st.health ?? S.health; S.mana = st.mana || 0; S.chapter = BL.chapterOf(st); S.boss = BL.bossView(w, st);
@@ -297,23 +297,47 @@ async function landLive() {
     ADV.save();
     renderProfile();
     renderLand();
+    if (st && st.at && QE.status !== 'loading' && typeof BL.claimPendingRewards === 'function' && (st.pending || Object.keys(BL.beatOf(st)).length > 1)) {
+      if (typeof firebase !== 'undefined' && firebase.database) BL.init(firebase.database(), QE.user);
+      const res = await BL.claimPendingRewards({
+        user: QE.user,
+        state: st,
+        onLog: msg => { try { QE.log('•', msg); } catch (e) {} }
+      }).catch(() => null);
+      if (res && (res.claimed || (res.recovered && res.recovered.length))) {
+        LIVE_PENDING = st.pending || null;
+        renderProfile();
+        renderLand();
+        const itemsTxt = [...(res.items || []), ...(res.recovered || [])].join(', ');
+        const banner = document.createElement('div');
+        banner.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border:2px solid #facc15;border-radius:999px;font:700 15px Barlow,Arial;z-index:160;box-shadow:0 4px 0 #000;max-width:92vw;text-align:center';
+        banner.innerHTML = `🎁 Overnight boss loot collected!${res.coins ? ` <b>+${res.coins} coins</b>` : ''}${itemsTxt ? ` · <b>${itemsTxt}</b> (now in Wardrobe!)` : ''}`;
+        document.body.appendChild(banner);
+        setTimeout(() => banner.remove(), 6500);
+      }
+    }
   } catch (e) { console.warn('Cakelab: shared world not read', e); }
 }
-landLive(); QE.onChange(() => { renderProfile(); landLive(); });
-if (!S.storySeen) ADV.storyIntro();
-{ const sg = QE.suggestion(), m = sg && typeof MISCON !== 'undefined' && MISCON[sg.key]; $('enemyIc').src = ADV.icon(m && ADV.ICONS[m.s] ? m.s : 'boss', sg ? { B: '#005e22', C: '#c8001e', P: '#d08000' }[sg.key[0]] : '#d08000'); }
-if (S.missionsToday) {
-  $('tMission').classList.add('done'); $('mDone').hidden = false;
-  $('mText').textContent = `${S.missionsToday} done today. Another one still counts for securing spec points and loot.`;
-  $('mBtn').textContent = 'Another →'; $('mBtn').classList.remove('gold', 'big');
-} else { const sg = QE.suggestion(); $('mText').textContent = `10 questions against a misconception. Get questions right first time on two different days to secure spec points.${sg ? ` Suggested: ${sg.subj} ${sg.key.slice(1)} ${sg.name}.` : ''}`; }
-
-{
+function renderDailyTasks() {
+  const sg = QE.suggestion(), m = sg && typeof MISCON !== 'undefined' && MISCON[sg.key];
+  $('enemyIc').src = ADV.icon(m && ADV.ICONS[m.s] ? m.s : 'boss', sg ? { B: '#005e22', C: '#c8001e', P: '#d08000' }[sg.key[0]] : '#d08000');
+  if (S.missionsToday) {
+    $('tMission').classList.add('done'); $('mDone').hidden = false;
+    $('mText').textContent = `${S.missionsToday} done today. Another one still counts for securing spec points and loot.`;
+    $('mBtn').textContent = 'Another →'; $('mBtn').classList.remove('gold', 'big');
+  } else {
+    $('tMission').classList.remove('done'); $('mDone').hidden = true;
+    $('mText').textContent = `10 questions against a misconception. Get questions right first time on two different days to secure spec points.${sg ? ` Suggested: ${sg.subj} ${sg.key.slice(1)} ${sg.name}.` : ''}`;
+    $('mBtn').textContent = 'Start →'; $('mBtn').classList.add('gold', 'big');
+  }
   const cd = QE.cardsToday(), target = QE.cardsTarget(), won = QE.revisedToday();
   if (cd.done) { $('tCards').classList.add('done'); $('cDone').hidden = false; $('cText').innerHTML = `${cd.n} cards today: +${cd.xp} XP, ${ui('heart')} +${cd.n}, ${ui('mana')} +${cd.n} and a loot drop.`; }
-  else $('cText').innerHTML = `${cd.n ? `${cd.n} of ${target} cards today. ` : ''}${target} cards → ${won ? 'a loot drop' : '+1 move and a loot drop'}.`;
+  else { $('tCards').classList.remove('done'); $('cDone').hidden = true; $('cText').innerHTML = `${cd.n ? `${cd.n} of ${target} cards today. ` : ''}${target} cards → ${won ? 'a loot drop' : '+1 move and a loot drop'}.`; }
+  if (!won) $('mText').insertAdjacentHTML('beforeend', ' <b>Your first mission today also gives +1 move.</b>');
 }
-$('mText').insertAdjacentHTML('beforeend', QE.revisedToday() ? '' : ' <b>Your first mission today also gives +1 move.</b>');
+renderDailyTasks();
+landLive(); QE.onChange(() => { renderProfile(); renderDailyTasks(); renderLand(); landLive(); });
+if (!S.storySeen) ADV.storyIntro();
 $('showMe').onchange = () => {
   if (!QE.setHide(!$('showMe').checked)) {
     $('showMe').checked = !QE.prog.hide;

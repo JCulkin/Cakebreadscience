@@ -160,9 +160,10 @@
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
 <script src="questing-engine.js?v=20261217b"></script>
-<script src="adventurer-items.js?v=20261214"></script>
-<script src="adventurer-pixel.js?v=20261214"></script>
-<script src="adventurer-shell.js?v=20261215"></script>
+<script src="adventurer-items.js?v=20261219"></script>
+<script src="adventurer-pixel.js?v=20261219"></script>
+<script src="bland.js?v=20261219"></script>
+<script src="adventurer-shell.js?v=20261219"></script>
 <script>
 ADV.nav('wardrobe');
 const $ = id => document.getElementById(id);
@@ -234,7 +235,14 @@ function previewEq() {
 }
 
 function setLine(g) {
-  if (g.set) { const S = ADV_SETS[g.set], st = ADV.stats(); return `<div class="setok" style="--g:${S.col}">${ui('spark')} <b>${S.name} set!</b> +${st.set} ${ui(ADV_STAT[S.stat][2])} ${ADV_STAT[S.stat][1]} (15%), ${ADV_FX_TXT(S.fx)[0].replace(/^./, c => c.toLowerCase())}, and you glow.</div>`; }
+  if (g.set) {
+    const S = ADV_SETS[g.set], st = ADV.stats(), k = S.stat;
+    const baseVal = k === 'str' ? ADV.BASE.str + ADV.S.secured.p + ADV.LV.str * st.l + g.str
+      : k === 'hp' ? ADV.BASE.hp + ADV.S.secured.b + ADV.LV.hp * st.l + g.hp
+      : Math.max(0, ADV.S.secured.c + ADV.LV.mag * st.l + g.mag);
+    const bonus = Math.max(3, Math.round(baseVal * 0.15));
+    return `<div class="setok" style="--g:${S.col}">${ui('spark')} <b>${S.name} set!</b> +${bonus} ${ui(ADV_STAT[k][2])} ${ADV_STAT[k][1]} (15%), ${ADV_FX_TXT(S.fx)[0].replace(/^./, c => c.toLowerCase())}, and you glow.</div>`;
+  }
   const c = {}; Object.entries(eq).forEach(([k, id]) => { const i = byId[id]; if (i && ADV_FITS(i, k) && i.s) c[i.s] = (c[i.s] || 0) + 1; });
   const best = Object.entries(c).sort((a, b) => b[1] - a[1])[0];
   return best ? `<div class="small">${SUBJ[best[0]]} set: ${best[1]}/4 slots. Wear 4 or more ${SUBJ[best[0]]} items (your other slots can hold anything) for +15% ${ADV_STAT[ADV_SETS[best[0]].stat][1]} and a glow.</div>`
@@ -400,6 +408,7 @@ $('saveLook').onclick = async () => {
   const want = QE.cleanName(nick), cur = approved();
   if (want !== (QE.game.nickPending || cur)) QE.requestName(want || '-');
   base.v = 1;
+  baseDirty = false;
   try { localStorage.setItem(KEY_BASE, JSON.stringify(base)); } catch (e) {}
   QE.syncLook();
   ADV.syncPub();
@@ -412,17 +421,40 @@ $('saveLook').onclick = async () => {
 
 function saveEq() { try { localStorage.setItem(KEY_EQ, JSON.stringify(eq)); } catch (e) {} QE.syncLook(); ADV.syncPub(); }
 
-let lastWardrobeUid = null;
+let lastWardrobeUid = null, lootClaimUid = null;
+async function claimWardrobeBossLoot() {
+  if (!QE.known || !QE.user || QE.status === 'loading' || lootClaimUid === QE.user.uid || typeof BL === 'undefined' || !BL.claimPendingRewards) return;
+  lootClaimUid = QE.user.uid;
+  try {
+    if (typeof firebase !== 'undefined' && firebase.database) BL.init(firebase.database(), QE.user);
+    const res = await BL.claimPendingRewards({
+      user: QE.user,
+      onLog: msg => { try { QE.log('•', msg); } catch (e) {} }
+    });
+    if (res && (res.claimed || (res.recovered && res.recovered.length))) {
+      (ADV.S.bag || []).forEach(id => OWNED.add(id));
+      render();
+      const itemsTxt = [...(res.items || []), ...(res.recovered || [])].join(', ');
+      const banner = document.createElement('div');
+      banner.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border:2px solid #facc15;border-radius:999px;font:700 15px Barlow,Arial;z-index:160;box-shadow:0 4px 0 #000;max-width:92vw;text-align:center';
+      banner.innerHTML = `🎁 Boss loot delivered to your Wardrobe!${res.coins ? ` <b>+${res.coins} coins</b>` : ''}${itemsTxt ? ` · <b>${itemsTxt}</b>` : ''}`;
+      document.body.appendChild(banner);
+      setTimeout(() => banner.remove(), 6500);
+    }
+  } catch (e) { lootClaimUid = null; }
+}
 QE.onChange(() => {
   const uid = QE.user ? QE.user.uid : null;
   if (uid !== lastWardrobeUid) {
     lastWardrobeUid = uid;
+    lootClaimUid = null;
     OWNED.clear();
     STARTER_IDS.forEach(id => OWNED.add(id));
     Object.keys(HOLDERS).forEach(k => delete HOLDERS[k]);
     baseDirty = false; eqDirty = false;
   }
   (ADV.S.bag || []).forEach(id => OWNED.add(id));
+  claimWardrobeBossLoot();
   if (!baseDirty || mode === 'gear') base = ADV.look();
   if (!eqDirty) { eq = ADV.rawEq ? ADV.rawEq() : ADV.eq(); pruneEq(false); if (!sel || !byId[sel]) sel = eq[slot] || null; }
   if (document.activeElement !== $('nick')) nick = QE.game.nickPending || approved();

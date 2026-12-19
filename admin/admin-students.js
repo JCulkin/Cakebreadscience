@@ -239,8 +239,10 @@ async function drawChar(s) {
   let land = '<p class="muted small">Not on Breadventure Land yet.</p>';
   if (st && st.at) {
     const camp = st.camp && st.camp.day === w.day && BL.PLACES[st.camp.k];
-    const on = [st.shield && '🛡 Jam Shield', st.aura && '✨ Bottled Aura', st.fizz && '🫧 Fizzy Courage', st.calm && '☕ Decaf Panic'].filter(Boolean);
+    const on = [st.shield && '🛡 Jam Shield', st.titan && '🧪 Titanium Boss Tonic', !st.titan && st.aura && '✨ Bottled Aura', !st.titan && st.fizz && '🫧 Fizzy Courage', st.calm && '☕ Decaf Panic'].filter(Boolean);
     const brews = Object.entries(st.brews || {}).filter(([, n]) => n > 0).map(([b, n]) => `${(BL.BREWS[b] || {}).ic || ''} ${esc((BL.BREWS[b] || { name: b }).name)} ×${n}`);
+    const pendItems = st.pending ? (Array.isArray(st.pending.items) ? st.pending.items : Object.values(st.pending.items || {})) : [];
+    const inboxList = Array.isArray(st.inbox) ? st.inbox : Object.values(st.inbox || {});
     land = `<table class="ctab"><tr><td>Where</td><td><b>${esc(placeName(st.at))}</b> <span class="small muted">(${esc(st.at)}${BL.isUnder(st.at) ? ', Underworld' : ''})</span></td></tr>
       <tr><td>Health</td><td>${st.health ?? '–'} / ${pub ? pub.hp : '–'}${st.health === 0 ? ' <span class="tag red">knocked out</span>' : ''}</td></tr>
       <tr><td>Mana</td><td>${st.mana || 0}</td></tr>
@@ -248,8 +250,8 @@ async function drawChar(s) {
       <tr><td>Tonight</td><td>${camp ? `⛺ camped at <b>${esc(camp.name)}</b> with ${st.camp.n} attack${st.camp.n > 1 ? 's' : ''}` : '<span class="muted">not camped</span>'}${on.length ? ' · ' + on.join(', ') : ''}</td></tr>
       ${brews.length ? `<tr><td>Brews held</td><td>${brews.join(' · ')}</td></tr>` : ''}
       ${st.under || (st.depth || {})[BL.MINE] ? `<tr><td>The mine</td><td>${st.under ? 'dug through: can reach the Underworld' : `deepest floor ${(st.depth || {})[BL.MINE]}`}</td></tr>` : ''}
-      ${st.pending ? `<tr><td>Waiting</td><td>🎁 ${st.pending.coins || 0} coins${(st.pending.items || []).length ? ' + ' + st.pending.items.map(i => esc((ADV_BY[i] || { name: i }).name)).join(', ') : ''} (collected next time they open the map)</td></tr>` : ''}
-      ${(st.inbox || []).length ? `<tr><td>Unread</td><td class="small">${st.inbox.map(esc).join('<br>')}</td></tr>` : ''}
+      ${st.pending ? `<tr><td>Waiting</td><td>🎁 ${st.pending.coins || 0} coins${pendItems.length ? ' + ' + pendItems.map(i => esc((ADV_BY[i] || { name: i }).name)).join(', ') : ''} (collected next time they open the map)</td></tr>` : ''}
+      ${inboxList.length ? `<tr><td>Unread</td><td class="small">${inboxList.map(esc).join('<br>')}</td></tr>` : ''}
       ${pub ? `<tr><td>Last map visit</td><td>${ago(pub.t)} · stats then: 💪 ${pub.str} ❤ ${pub.hp} ✨ ${pub.mag}, level ${pub.lvl}</td></tr>` : ''}</table>
       ${st.report ? `<details style="margin-top:8px"${st.reportDay === w.day ? ' open' : ''}><summary><b>Their last night's report</b> <span class="small muted">(${esc(st.reportDay || '')})</span></summary><div class="crep">${BL.safeReport(st.report).join('')}</div></details>` : ''}`;
   }

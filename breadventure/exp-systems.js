@@ -174,7 +174,7 @@ const BL_SYS = (() => {
       if (typeof BL_EXP !== 'undefined' && BL_EXP.biomeAt && s.at) {
         const [ac, ar] = String(s.at).split(',').map(Number);
         const bm = (isNaN(ac) || isNaN(ar)) ? 'sea' : BL_EXP.biomeAt(ac, ar);
-        if (['sea', 'lake', 'river', 'mtn', 'wall'].includes(bm) || (bm === 'cliff' && !(s.steeds || []).includes('pogo'))) {
+        if (['sea', 'lake', 'river', 'mtn', 'wall'].includes(bm) || (bm === 'cliff' && !(s.steeds || []).includes('pogo') && !(s.steeds || []).includes('maglev'))) {
           s.at = '20,28';
           if (!s.visited.includes('20,28')) s.visited.push('20,28');
         }
@@ -690,7 +690,11 @@ const BL_SYS = (() => {
       if (typeof BL_END !== 'undefined' && BL_END.openGuildArc) BL_END.openGuildArc(b.dataset.garc, panelEl, () => { if (onStateChange) onStateChange(); });
     });
     panelEl.querySelectorAll('[data-mlux]').forEach(b => b.onclick = () => {
+      if (!canActNow()) return;
       const [id, cStr] = b.dataset.mlux.split(':'), cost = +cStr;
+      const curS = load();
+      const curBag = new Set([...(curS.expBag || []), ...((typeof ADV !== 'undefined' && ADV.S && ADV.S.bag) || [])]);
+      if (curBag.has(id)) { renderHub(panelEl, 'mall', onStateChange, onJumpZone); return; }
       if (!spendCoins(cost)) {
         const m = panelEl.querySelector('#mallMsg');
         if (m) m.textContent = `Not enough coins! Need ${cost}c (you have ${getCoins()}c).`;
@@ -701,6 +705,7 @@ const BL_SYS = (() => {
       if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-steed]').forEach(b => b.onclick = () => {
+      if (!canActNow()) return;
       const id = b.dataset.steed, item = STEEDS.find(x => x.id === id);
       let cur = load();
       if (!cur.steeds.includes(id)) {
@@ -715,6 +720,7 @@ const BL_SYS = (() => {
       cur.activeSteed = id; save(cur); renderHub(panelEl, 'mall', onStateChange, onJumpZone); if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-charm]').forEach(b => b.onclick = () => {
+      if (!canActNow()) return;
       const id = b.dataset.charm, ch = CHARMS.find(x => x.id === id);
       let cur = load();
       if (!ch || (cur.charms || []).includes(id)) return;
@@ -728,6 +734,7 @@ const BL_SYS = (() => {
       renderHub(panelEl, 'mall', onStateChange, onJumpZone); if (onStateChange) onStateChange();
     });
     panelEl.querySelectorAll('[data-fam]').forEach(b => b.onclick = () => {
+      if (!canActNow()) return;
       const id = b.dataset.fam, f = FAMILIARS.find(x => x.id === id);
       let cur = load();
       cur.familiars = cur.familiars || ['tardigrade'];

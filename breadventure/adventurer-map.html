@@ -237,16 +237,16 @@ table.st th{background:var(--soft)}
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
 <script src="questing-engine.js?v=20261217b"></script>
-<script src="adventurer-items.js?v=20261215r"></script>
-<script src="adventurer-pixel.js?v=20261215s"></script>
-<script src="bland.js?v=20261217b"></script>
+<script src="adventurer-items.js?v=20261219"></script>
+<script src="adventurer-pixel.js?v=20261219"></script>
+<script src="bland.js?v=20261219"></script>
 <script src="exp-sprites.js?v=20261216i"></script>
-<script src="exp-world.js?v=20261216i"></script>
-<script src="exp-systems.js?v=20261217b"></script>
-<script src="exp-dungeons.js?v=20261217b"></script>
-<script src="exp-endgame.js?v=20261216i"></script>
-<script src="adventurer-shell.js?v=20261216g"></script>
-<script src="live-extras.js?v=20261217a"></script>
+<script src="exp-world.js?v=20261219"></script>
+<script src="exp-systems.js?v=20261219"></script>
+<script src="exp-dungeons.js?v=20261219"></script>
+<script src="exp-endgame.js?v=20261219"></script>
+<script src="adventurer-shell.js?v=20261219"></script>
+<script src="live-extras.js?v=20261219"></script>
 <script>
 ADV.nav('map');
 const S = ADV.S, icon = ADV.icon, ui = ADV.ui;
@@ -776,7 +776,7 @@ const roamK = () => BL.roamerAt(QE.TODAY);
 const curRoamer = () => (typeof BL_LIVE !== 'undefined' && BL_LIVE.todayRoamer) ? BL_LIVE.todayRoamer(QE.TODAY) : { id: 'flex', name: BL.ROAMER.name, role: 'Anaerobic Champion · Roaming Challenger', icon: 'flexer', tiredIcon: 'flexer_tired', mapBadge: '💪 Challenge!', panel: '/img/breadventure/px-roam-flex.webp?v=20261215', panelAlt: 'Flex Lactic', badge: '💪 SCALES WITH YOUR LEVEL · WIN COINS, BREWS & RARE LOOT', btn: '💪 Arm Wrestle Now!', text: BL.ROAMER.text, blurb: BL.ROAMER.text };
 function runCurrentRoamer() {
   if (typeof BL_LIVE !== 'undefined' && BL_LIVE.runRoamer) {
-    return BL_LIVE.runRoamer({ S, ADV, BL, QE, ADV_ITEMS, coinsX, ui, shared, isActiveTab, roamK, toast, persist, LOG, renderAll, wrestle });
+    return BL_LIVE.runRoamer({ S, ADV, BL, QE, ADV_ITEMS, coinsX, ui, shared, isShared: () => shared, isActiveTab, roamK, toast, persist, LOG, renderAll, wrestle });
   }
   return wrestle();
 }
@@ -886,7 +886,7 @@ async function delve(k) {
       const q = one(want);
       return q ? QE.inst(q) : null;
     };
-    if (BL_LIVE.runInteractiveDungeon(k, { S, P, k, MINE, BL, QE, ADV, ADV_ITEMS, DQ: typeof DQ !== 'undefined' ? DQ : undefined, lvLabel, shared, isActiveTab, coinsX, FLOOR_COINS, ui, persist, renderAll, LOG, nextQ })) return;
+    if (BL_LIVE.runInteractiveDungeon(k, { S, P, k, MINE, BL, QE, ADV, ADV_ITEMS, DQ: typeof DQ !== 'undefined' ? DQ : undefined, lvLabel, shared, isShared: () => shared, isActiveTab, coinsX, FLOOR_COINS, ui, persist, renderAll, LOG, nextQ })) return;
   }
   const NF = P.rooms.length, first = P.keep ? Math.min((S.depth || {})[k] || 0, NF - 1) : 0;   // the mine remembers how deep you got
   const D = { k, P, floor: first, qs: take(first), i: 0, ok: 0, no: 0, coins: 0, got: [], right: 0 };
@@ -2022,7 +2022,7 @@ async function openChest(k) {
   const L = chestLoot(ch), m = $('dunModal'), body = $('dunBody'), RC = { common: '#9ca3af', uncommon: '#4ade80', rare: '#60a5fa', lowkey: '#a78bfa', unhinged: '#f472b6' };
   L.coins = coinsX(L.coins); S.coins = S.coins + L.coins;
   if (L.item) { QE.game.bag = QE.game.bag || []; QE.game.bag.push(L.item.id); QE.game.lastLoot = L.item.id; QE.gameChanged(); }
-  if (QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {});
+  if (QE.online && QE.user && QE.save) await Promise.resolve(QE.save(true)).catch(() => {});
   if (L.brew) { S.brews = S.brews || {}; S.brews[L.brew] = (S.brews[L.brew] || 0) + 1; }
   let bit = 0; if (L.mimic) { bit = FX().mimic ? 0 : hurtMe(3); QE.tally('mimics'); } else QE.tally('chest_' + ch.t);
   const mimicKo = S.health === 0;
@@ -2342,26 +2342,12 @@ function toast(msg) {
   t.innerHTML = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 5000);
 }
 async function claimPending() {
-  const me = BL.me();
-  if (!me || !me.pending) return;
-  const p = me.pending;
-  const claimId = `${me.reportDay || QE.TODAY}:${p.coins || 0}:${(p.items || []).join(',')}`;
-  if (QE.reloadRemote) await QE.reloadRemote().catch(() => {});
-  const items = (p.items || []).filter(id => typeof ADV_ITEMS === 'undefined' || ADV_ITEMS.some(i => i.id === id));
-  const got = []; let totalCoins = p.coins || 0;
-  if (QE.game.lastPendingClaim !== claimId) {
-    QE.game.coins = (QE.game.coins || 0) + totalCoins;
-    QE.game.bag = QE.game.bag || [];
-    items.forEach(id => { if (!QE.game.bag.includes(id)) { QE.game.bag.push(id); QE.game.lastLoot = id; got.push(ADV_ITEMS.find(i => i.id === id).name); } else { QE.game.coins += 20; totalCoins += 20; } });
-    QE.game.lastPendingClaim = claimId;
-    QE.game.updatedAt = Date.now();
-    await QE.save(true);
-    if (QE.online && QE.status === 'error') return;   // keep pending in RTDB so rewards are never lost
-  }
-  const taken = await BL.takePending();
-  if (!taken) return;
-  toast(`From Breadventure Land: ${ui('coin')} +${totalCoins} coins${got.length ? ' · ' + got.join(', ') : ''}`);
-  LOG('•', `Collected rewards from the night: +${totalCoins} coins${got.length ? ', ' + got.join(', ') : ''}`);
+  await BL.claimPendingRewards({
+    user: QE.user,
+    state: BL.me(),
+    onToast: msg => toast(msg),
+    onLog: msg => LOG('•', msg)
+  });
 }
 async function applyOutbox() {
   const o = ADV.pending();
@@ -2665,7 +2651,7 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
     wrap.hidden = false;
     mounted = true;
     BL_EXP.mount(wrap, {
-      onBack: () => { wrap.hidden = true; setLiveVisible(true); mounted = false; if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); renderAll(); }
+      onBack: () => { if (wrap._expCleanup) { wrap._expCleanup(); wrap._expCleanup = null; } wrap.hidden = true; setLiveVisible(true); mounted = false; if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); renderAll(); }
     });
     window.scrollTo(0, 0);
   }

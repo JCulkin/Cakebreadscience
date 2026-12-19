@@ -6,14 +6,19 @@
    Needs, first: questing-engine.js (and its scripts) and adventurer-pixel.js. */
 const ADV = (() => {
   const KEY = 'cbs.adventurer.state';
-  /* Totals of non-Units spec points per science (computed from QE.POINT_QS so Single Award students see their own totals). */
-  const TOTAL = (() => {
+  /* Totals of non-Units spec points per science (computed live from QE.POINT_QS + CBSCourse so Single Award students always see their own totals). */
+  function getTotals() {
     const o = { b: 0, c: 0, p: 0 };
     if (typeof QE !== 'undefined' && QE.POINT_QS) {
-      for (const k in QE.POINT_QS) { const l = k[0].toLowerCase(); if (l in o) o[l]++; }
+      for (const k in QE.POINT_QS) {
+        if (window.CBSCourse && !CBSCourse.has(k)) continue;
+        const l = k[0].toLowerCase();
+        if (l in o) o[l]++;
+      }
     }
     return o.b || o.c || o.p ? o : { b: 134, c: 130, p: 139 };
-  })();
+  }
+  const TOTAL = { get b() { return getTotals().b; }, get c() { return getTotals().c; }, get p() { return getTotals().p; } };
   const SCI = { b: 'Biology', c: 'Chemistry', p: 'Physics' };
   const STARTER = { head: 'paperhat', top: 'jumper', bottom: 'joggers', shoes: 'oddsocks', lhand: 'crisps', rhand: 'ruler' };
   const DEF = () => ({
@@ -345,6 +350,12 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
       if (todo && window.firebase) { if (window.CBSWork) go(); else { const sc = document.createElement('script'); sc.src = '/js/openwork.js'; sc.onload = go; document.head.appendChild(sc); } } }
     const acct = n.querySelector('#advAcct');
     const draw = () => {
+      const misLink = n.querySelector('a.mission');
+      if (misLink) {
+        const dot = misLink.querySelector('.dot');
+        if (QE.revisedToday()) { if (dot) dot.remove(); }
+        else if (!dot) misLink.insertAdjacentHTML('beforeend', '<span class="dot">!</span>');
+      }
       const u = QE.user;
       if (!QE.online) { acct.innerHTML = '<span class="sv">Offline · saved in this browser</span>'; return; }
       if (!u && !QE.known) { acct.innerHTML = ''; return; }

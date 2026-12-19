@@ -215,9 +215,9 @@ try { if (localStorage.getItem('cbs.plain') === '1' && /[?&](?:point|sub|subs)=/
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
 <script src="questing-engine.js?v=20261217b"></script>
-<script src="adventurer-items.js?v=20261214"></script>
-<script src="adventurer-pixel.js?v=20261214"></script>
-<script src="adventurer-shell.js?v=20261215"></script>
+<script src="adventurer-items.js?v=20261219"></script>
+<script src="adventurer-pixel.js?v=20261219"></script>
+<script src="adventurer-shell.js?v=20261219"></script>
 <script src="/js/school.js"></script>
 <script src="misconceptions.js?v=20261214"></script>
 <script>
@@ -231,8 +231,9 @@ if ($('toPlainBtn')) $('toPlainBtn').onclick = () => {
 const SCI_COL = { B: '#005e22', C: '#c8001e', P: '#b45309' }, STAT = { B: ['Health', 'b', 'hp'], C: ['Magic', 'c', 'mag'], P: ['Strength', 'p', 'str'] };
 /* misconceptions to fight: one per sub-topic, with its own lines and sprite (misconceptions.js) */
 
-/* sub-topics with questions (Units hidden), from the engine */
-const SUBS = QE.allSubs().filter(s => s.nq >= 4);
+/* sub-topics with questions (Units hidden), refreshed live from the engine once Firestore / course loads */
+let SUBS = QE.allSubs().filter(s => s.nq >= 4);
+const refreshSubs = () => { SUBS = QE.allSubs().filter(s => s.nq >= 4); return SUBS; };
 const subBy = k => SUBS.find(s => s.key === k);
 const foeOf = sub => { const m = MISCON[sub.key] || { n: 'The Common Misconception', s: 'boss', o: 'Everyone knows it.', w: ['See? Told you.'], h: ['Ow. Lucky guess.'], d: 'Noooo, I was so confident!', t: '' };
   return Object.assign({ name: m.n, shape: m.s, col: SCI_COL[sub.L], img: ADV.icon(ADV.ICONS[m.s] ? m.s : 'boss', SCI_COL[sub.L]) }, m); };
@@ -283,23 +284,29 @@ if (HW.id) { loadHw(); QE.onChange(() => { if (!HW.a || (QE.user && HW.spacedUid
 QE.onChange(() => {
   const n = $('saveNote');
   if (n && QE.user) n.textContent = { saved: 'Saved to your account ✓', error: 'Could not save to your account right now: it is kept in this browser and will save next time.', saving: 'Saving to your account…' }[QE.status] || n.textContent;
+  if (!MS) drawAll();
 });
 
 /* the Professor's briefing (chapter 1: his notes, found in the Cakelab) */
-$('prof').innerHTML = S.chapter < 2 ? `<img src="${ADV.icon('prof')}" alt="" style="filter:grayscale(1);opacity:.6"><p><b>Found pinned up in the empty Cakelab:</b> <i>“Misconceptions aren't evil — they genuinely believe broken science. Set them straight with real understanding and you'll be strong enough to come and get me. — The Professor. P.S. Bring snacks.”</i></p>`
-  : `<img src="${ADV.icon('prof')}" alt=""><p><b>Professor Cake:</b> <i>“Seven right answers resolve a Misconception peacefully — no Red-Ink Stylus needed. Miss a few and you get a Second Wind to clear them up.”</i></p>`;
-/* choose screen */
 const TAGCOL = { Suggested: '#b45309', Rusty: '#2563eb', 'Ready to secure': '#7c3aed', Fresh: '#16a34a', 'Keep going': '#475569' };
-const PICKS = QE.picks().filter(p => subBy(p.sub.key));
-$('choices').innerHTML = PICKS.map(({ sub, tag, why }) => { const sb = subBy(sub.key), f = foeOf(sb); return `<button class="choice" data-sub="${sb.key}"><span class="why" style="color:${TAGCOL[tag] || '#b45309'}">${tag}</span><img class="px" src="${f.img}" alt=""><b>${f.name}</b><span class="topic">${sb.subj} ${sb.key.slice(1)} · ${esc(sb.name)}</span><span class="small">${why}</span></button>`; }).join('');
+function drawPicks() {
+  $('prof').innerHTML = S.chapter < 2 ? `<img src="${ADV.icon('prof')}" alt="" style="filter:grayscale(1);opacity:.6"><p><b>Found pinned up in the empty Cakelab:</b> <i>“Misconceptions aren't evil — they genuinely believe broken science. Set them straight with real understanding and you'll be strong enough to come and get me. — The Professor. P.S. Bring snacks.”</i></p>`
+    : `<img src="${ADV.icon('prof')}" alt=""><p><b>Professor Cake:</b> <i>“Seven right answers resolve a Misconception peacefully — no Red-Ink Stylus needed. Miss a few and you get a Second Wind to clear them up.”</i></p>`;
+  const picks = QE.picks().filter(p => subBy(p.sub.key));
+  $('choices').innerHTML = picks.map(({ sub, tag, why }) => { const sb = subBy(sub.key), f = foeOf(sb); return `<button class="choice" data-sub="${sb.key}"><span class="why" style="color:${TAGCOL[tag] || '#b45309'}">${tag}</span><img class="px" src="${f.img}" alt=""><b>${f.name}</b><span class="topic">${sb.subj} ${sb.key.slice(1)} · ${esc(sb.name)}</span><span class="small">${why}</span></button>`; }).join('');
+  return picks;
+}
 /* all missions: science tabs → topics (with their misconception) → sub-topic tiles with progress */
 const TINT = { B: '#effaf2', C: '#fdf0f0', P: '#fdf6ea' };
 const topicName = t => { const sc = SPEC.find(x => x.name[0] === t[0]); const tp = sc && sc.topics.find(x => x.n === +t.slice(1)); return tp ? tp.name : t; };
-let SCI = (PICKS[0] && PICKS[0].sub.key[0]) || 'B';
+const INIT_PICKS = drawPicks();
+let SCI = (INIT_PICKS[0] && INIT_PICKS[0].sub.key[0]) || 'B';
 /* your record on each mission (17 Nov): best score first time, and whether you've ever busted it. Saved with the game data. */
 const BEST = k => ((QE.game.best || {})[k]) || { r: 0, w: 0 };
 function drawAll() {
-  { const n = SUBS.filter(s => BEST(s.key).w).length; $('bustBar').innerHTML = `<span>${ui('sword')} Misconceptions busted: ${n} of ${SUBS.length}</span><span class="pb"><i style="width:${n / SUBS.length * 100}%"></i></span>`; }
+  refreshSubs();
+  drawPicks();
+  { const n = SUBS.filter(s => BEST(s.key).w).length; $('bustBar').innerHTML = `<span>${ui('sword')} Misconceptions busted: ${n} of ${SUBS.length}</span><span class="pb"><i style="width:${SUBS.length ? n / SUBS.length * 100 : 0}%"></i></span>`; }
   $('sciTabs').innerHTML = [['B', 'Biology'], ['C', 'Chemistry'], ['P', 'Physics']].map(([L, n]) => { const xs = SUBS.filter(s => s.L === L), sec = xs.reduce((a, s) => a + s.st.secured, 0), tot = xs.reduce((a, s) => a + s.st.n, 0);
     return `<button type="button" data-sci="${L}" class="${SCI === L ? 'on' : ''}" style="--sc:${SCI_COL[L]}">${n} <span>${sec}/${tot}</span></button>`; }).join('');
   const topics = [...new Set(SUBS.filter(s => s.L === SCI).map(s => s.topic))];
