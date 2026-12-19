@@ -149,30 +149,60 @@ body.gallery-mode .workspace{display:none}
 
 .gal-bar{
   flex:0 0 auto;
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  padding:10px 18px;
+  display:flex;flex-direction:column;gap:0;
   background:var(--card);border-bottom:1px solid var(--border);
 }
-.gal-search{position:relative;flex:1 1 220px;max-width:340px}
+.gal-bar-main{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 18px;
+}
+.gal-search{position:relative;flex:1 1 200px;max-width:340px}
 .gal-search input{
-  width:100%;padding:8px 10px 8px 34px;border-radius:8px;
+  width:100%;padding:7px 10px 7px 34px;border-radius:8px;
   border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);
-  font-size:14px;outline:none;
+  font-size:13.5px;outline:none;
 }
 .gal-search input::placeholder{color:var(--muted)}
 .gal-search input:focus{border-color:#38bdf8}
 .gal-search svg{
   position:absolute;left:10px;top:50%;transform:translateY(-50%);
-  width:16px;height:16px;color:var(--muted);pointer-events:none;
+  width:15px;height:15px;color:var(--muted);pointer-events:none;
 }
+.gal-count-pill{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gal-filter-drawer{
+  display:none;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:8px 18px 10px;background:var(--bg);border-top:1px solid var(--border);
+}
+.gal-filter-drawer.open{display:flex}
 .gal-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1 1 auto}
 .gal-group{display:inline-flex;align-items:center;gap:4px}
 .gal-select{
-  padding:6px 8px;border-radius:7px;font-size:12.5px;
+  padding:6px 8px;border-radius:7px;font-size:12.5px;min-height:32px;
   border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);cursor:pointer;
 }
-.gal-meta{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;color:var(--muted)}
-.gal-mobile-toggle{display:none;background:none;border:0;color:#38bdf8;font-weight:600;font-size:13px;cursor:pointer;padding:4px 0}
+.gal-meta{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.gal-mobile-toggle{display:none}
+.btn.is-filtered{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14);color:#38bdf8}
+body.light-mode .btn.is-filtered{border-color:rgba(2,132,199,.5);background:rgba(2,132,199,.12);color:#0369a1}
+.menu-wrap{position:relative;display:inline-flex}
+.menu-pop{
+  position:absolute;top:calc(100% + 6px);right:0;z-index:80;min-width:210px;
+  background:var(--card);border:1px solid var(--border-strong);border-radius:11px;
+  box-shadow:0 14px 34px rgba(0,0,0,.42);padding:8px;display:none;flex-direction:column;gap:6px;
+}
+.menu-pop.left{right:auto;left:0}
+.menu-pop.open{display:flex}
+body.light-mode .menu-pop{box-shadow:0 12px 28px rgba(15,23,42,.15)}
+.menu-pop-lbl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:2px 4px 0}
+.menu-pop-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.menu-pop-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+  padding:7px 10px;border-radius:7px;border:0;background:transparent;color:var(--ink);
+  font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;text-align:left;
+}
+.menu-pop-item:hover{background:var(--card-2)}
+body.scores-tab #gal-sort-select{display:none!important}
+body:not(.scores-tab) #score-sort-select{display:none!important}
 
 .gal-scroll{flex:1 1 auto;overflow-y:auto;padding:18px 20px 36px}
 .gal-grid{
@@ -940,12 +970,10 @@ body.fit-mode .companion-mobile{display:none!important}
 
 /* Nothing Phone (3a) & phones (<= 800px) */
 @media (max-width:800px){
-  .gal-bar{padding:8px 10px;gap:6px}
+  .gal-bar-main{padding:8px 10px;gap:6px}
+  .gal-filter-drawer{padding:8px 10px;gap:6px}
   .gal-search{flex:1 1 100%;max-width:none}
-  .gal-mobile-toggle{display:inline-flex}
   .tab-scores{display:none!important}
-  .gal-filters{display:none;width:100%}
-  .gal-filters.open{display:flex}
   .gal-scroll{padding:10px 10px 28px}
   .gal-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
   .gcard-group.is-wide{grid-column:span 3}
@@ -1300,97 +1328,109 @@ body.light-mode .btn.has-notes{border-color:rgba(217,119,6,.5);color:#b45309;bac
   <!-- =================================================================== -->
   <section id="gallery-view" class="gallery-view" aria-label="Song gallery">
     <div class="gal-bar">
-      <div class="section-tabs" role="tablist" aria-label="Library section">
-        <button type="button" class="stab active" data-sec="book" role="tab">Songbook</button>
-        <button type="button" class="stab" data-sec="own" role="tab">✦ My Songs</button>
-        <button type="button" class="stab tab-scores" data-sec="scores" role="tab">𝄞 Scores</button>
-      </div>
-      <div class="gal-search">
-        <input id="gal-search-input" type="search" placeholder="Search songs, artists, lyrics…  (/)" autocomplete="off">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
-      </div>
-      <button id="gal-mobile-toggle" type="button" class="gal-mobile-toggle">Filters ▾</button>
+      <div class="gal-bar-main">
+        <div class="section-tabs" role="tablist" aria-label="Library section">
+          <button type="button" class="stab active" data-sec="book" role="tab">Songbook</button>
+          <button type="button" class="stab" data-sec="own" role="tab">✦ My Songs</button>
+          <button type="button" class="stab tab-scores" data-sec="scores" role="tab">𝄞 Scores</button>
+        </div>
+        <div class="gal-search">
+          <input id="gal-search-input" type="search" placeholder="Search songs, artists, lyrics…  (/)" autocomplete="off">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+        </div>
+        <span id="gal-count" class="gal-count-pill">145 songs</span>
 
-      <div id="gal-filters" class="gal-filters">
-        <div class="gal-group">
-          <button data-inst="all" class="fpill active">All</button>
-          <button data-inst="piano" class="fpill">Piano</button>
-          <button data-inst="guitar" class="fpill">Guitar</button>
+        <div class="gal-meta">
+          <button id="btn-gal-filters-toggle" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="Filter songs by instrument, type, status, or tuning">Filters ▾</button>
+          <select id="gal-sort-select" class="gal-select" aria-label="Sort songs">
+            <option value="added">Date added</option>
+            <option value="fav">Favourites first</option>
+            <option value="artist">Artist A–Z</option>
+            <option value="title">Title A–Z</option>
+            <option value="least">Least played</option>
+            <option value="most">Most played</option>
+            <option value="recent">Recently played</option>
+          </select>
+          <select id="score-sort-select" class="gal-select" aria-label="Sort scores">
+            <option value="stage">Stage (L → B → M)</option>
+            <option value="key">Key</option>
+            <option value="grade-asc">Grade (low → high)</option>
+            <option value="grade-desc">Grade (high → low)</option>
+            <option value="composer">Composer A–Z</option>
+            <option value="least">Least practised</option>
+            <option value="most">Most practised</option>
+          </select>
+          <button id="btn-theory-gal" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="Chord theory & notation reference (T)">♪ Theory</button>
+          <button id="btn-batch-notes" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="View & copy all your quick feedback notes">✎ Notes</button>
+          <button type="button" class="btn theme-btn" data-theme-toggle title="Toggle Light / Dark theme">☀</button>
+          <div class="menu-wrap">
+            <button id="btn-gal-more" type="button" class="btn" style="min-height:32px;padding:4px 9px;font-size:14px" title="More options" aria-label="More options">⋯</button>
+            <div id="gal-more-pop" class="menu-pop">
+              <a href="music-wishlist.html" class="menu-pop-item">+ Last.fm Wishlist <span>↗</span></a>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 10px 2px;border-top:1px solid var(--border)">
+                <span style="font-size:12px;color:var(--muted)">Cloud sync</span>
+                <span id="sync-pill-gal" class="sync-pill" title="Syncs automatically across devices via Firebase"><span class="sync-dot"></span><span class="sync-lbl">Local</span></span>
+              </div>
+            </div>
+          </div>
         </div>
-        <span class="sep">·</span>
-        <div class="gal-group">
-          <button data-fmt="all" class="fpill active">All</button>
-          <button data-fmt="chords" class="fpill">Chords</button>
-          <button data-fmt="tab" class="fpill">Tab</button>
-        </div>
-        <select id="gal-status-filter" class="gal-select" aria-label="Filter by status">
-          <option value="all">All songs</option>
-          <option value="fav">Favourites ★</option>
-          <option value="unplayed">Never played</option>
-          <option value="played">Played (1+)</option>
-          <option value="unchecked">Unchecked</option>
-          <option value="checked">Checked ✓</option>
-          <option value="archived">Archived</option>
-        </select>
-        <select id="gal-tuning-filter" class="gal-select" aria-label="Filter by tuning">
-          <option value="all">All tunings</option>
-          <option value="alt">Alt tunings (any)</option>
-          <option value="standard">Standard</option>
-          <option value="drop-d">Drop D</option>
-          <option value="bbdgbe">BBDGBE</option>
-          <option value="dadf#ad">DADF#AD (Open D)</option>
-          <option value="dadf#be">DADF#BE</option>
-          <option value="dgcfad">DGCFAD (D Std)</option>
-          <option value="dgcgcd">DGCGCD</option>
-          <option value="eb">Eb (½ step)</option>
-          <option value="ukulele">Ukulele (GCEA)</option>
-        </select>
-        <select id="gal-sort-select" class="gal-select" aria-label="Sort songs">
-          <option value="added">Date added</option>
-          <option value="fav">Favourites first</option>
-          <option value="artist">Artist A–Z</option>
-          <option value="title">Title A–Z</option>
-          <option value="least">Least played</option>
-          <option value="most">Most played</option>
-          <option value="recent">Recently played</option>
-        </select>
       </div>
 
-      <div id="scores-filters" class="scores-filters">
-        <div class="gal-group">
-          <button type="button" data-sstage="all" class="fpill active">All</button>
-          <button type="button" data-sstage="L" class="fpill">L · Learning</button>
-          <button type="button" data-sstage="M" class="fpill">M · Mastered</button>
-          <button type="button" data-sstage="B" class="fpill">B · Begun</button>
-          <button type="button" data-sstage="fav" class="fpill">★</button>
+      <div id="gal-filter-drawer" class="gal-filter-drawer">
+        <div id="gal-filters" class="gal-filters">
+          <div class="gal-group">
+            <button data-inst="all" class="fpill active">All</button>
+            <button data-inst="piano" class="fpill">Piano</button>
+            <button data-inst="guitar" class="fpill">Guitar</button>
+          </div>
+          <span class="sep">·</span>
+          <div class="gal-group">
+            <button data-fmt="all" class="fpill active">All</button>
+            <button data-fmt="chords" class="fpill">Chords</button>
+            <button data-fmt="tab" class="fpill">Tab</button>
+          </div>
+          <select id="gal-status-filter" class="gal-select" aria-label="Filter by status">
+            <option value="all">All songs</option>
+            <option value="fav">Favourites ★</option>
+            <option value="unplayed">Never played</option>
+            <option value="played">Played (1+)</option>
+            <option value="unchecked">Unchecked</option>
+            <option value="checked">Checked ✓</option>
+            <option value="archived">Archived</option>
+          </select>
+          <select id="gal-tuning-filter" class="gal-select" aria-label="Filter by tuning">
+            <option value="all">All tunings</option>
+            <option value="alt">Alt tunings (any)</option>
+            <option value="standard">Standard</option>
+            <option value="drop-d">Drop D</option>
+            <option value="bbdgbe">BBDGBE</option>
+            <option value="dadf#ad">DADF#AD (Open D)</option>
+            <option value="dadf#be">DADF#BE</option>
+            <option value="dgcfad">DGCFAD (D Std)</option>
+            <option value="dgcgcd">DGCGCD</option>
+            <option value="eb">Eb (½ step)</option>
+            <option value="ukulele">Ukulele (GCEA)</option>
+          </select>
         </div>
-        <select id="score-key-filter" class="gal-select" aria-label="Filter by key">
-          <option value="all">All keys</option>
-        </select>
-        <select id="score-grade-filter" class="gal-select" aria-label="Filter by grade">
-          <option value="all">All grades</option>
-          <option value="1-3">Grades 1–3</option>
-          <option value="4-5">Grades 4–5</option>
-          <option value="6+">Grades 6+</option>
-        </select>
-        <select id="score-sort-select" class="gal-select" aria-label="Sort scores">
-          <option value="stage">Stage (L → B → M)</option>
-          <option value="key">Key</option>
-          <option value="grade-asc">Grade (low → high)</option>
-          <option value="grade-desc">Grade (high → low)</option>
-          <option value="composer">Composer A–Z</option>
-          <option value="least">Least practised</option>
-          <option value="most">Most practised</option>
-        </select>
-      </div>
 
-      <div class="gal-meta">
-        <button id="btn-batch-notes" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="View & copy all your quick feedback notes">✎ Notes</button>
-        <a href="music-wishlist.html" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px;text-decoration:none" title="Last.fm Wishlist — top missing tracks with Ultimate Guitar links">+ Wishlist</a>
-        <button id="btn-theory-gal" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="Chord theory & notation reference (T)">♪ Theory</button>
-        <button type="button" class="btn theme-btn" data-theme-toggle title="Toggle Light / Dark theme">☀</button>
-        <span id="gal-count">133 songs</span>
-        <span id="sync-pill-gal" class="sync-pill" title="Syncs automatically across devices via Firebase"><span class="sync-dot"></span><span class="sync-lbl">Local</span></span>
+        <div id="scores-filters" class="scores-filters">
+          <div class="gal-group">
+            <button type="button" data-sstage="all" class="fpill active">All</button>
+            <button type="button" data-sstage="L" class="fpill">L · Learning</button>
+            <button type="button" data-sstage="M" class="fpill">M · Mastered</button>
+            <button type="button" data-sstage="B" class="fpill">B · Begun</button>
+            <button type="button" data-sstage="fav" class="fpill">★</button>
+          </div>
+          <select id="score-key-filter" class="gal-select" aria-label="Filter by key">
+            <option value="all">All keys</option>
+          </select>
+          <select id="score-grade-filter" class="gal-select" aria-label="Filter by grade">
+            <option value="all">All grades</option>
+            <option value="1-3">Grades 1–3</option>
+            <option value="4-5">Grades 4–5</option>
+            <option value="6+">Grades 6+</option>
+          </select>
+        </div>
       </div>
     </div>
 
@@ -1617,16 +1657,27 @@ body.light-mode .btn.has-notes{border-color:rgba(217,119,6,.5);color:#b45309;bac
 
         <div class="song-header-bar">
           <div class="label-toggles">
-            <button id="tog-piano" type="button" class="lchip" title="Toggle Piano"></button>
-            <button id="tog-guitar" type="button" class="lchip" title="Toggle Guitar"></button>
-            <span class="sep">·</span>
-            <button id="tog-chords" type="button" class="lchip" title="Toggle Chords"></button>
-            <button id="tog-tab" type="button" class="lchip" title="Toggle Tab"></button>
-            <span class="sep">·</span>
             <button id="tog-checked" type="button" class="lchip chip-tick" aria-label="Checked" title="Mark song as checked"></button>
             <button id="tog-fav" type="button" class="lchip chip-tick" aria-label="Favourite" title="Mark song as favourite"></button>
             <button id="tog-qnote" type="button" class="lchip" title="Add a quick feedback note for this song"></button>
-            <button id="tog-archived" type="button" class="lchip" title="Archive this song to hide it from the main wall (view anytime under Status → Archived)"></button>
+            <div class="menu-wrap">
+              <button id="btn-song-more" type="button" class="lchip chip-tick" title="Song tags & archive" aria-label="Song tags and archive">⋯</button>
+              <div id="song-more-pop" class="menu-pop left">
+                <div class="menu-pop-lbl">Instruments</div>
+                <div class="menu-pop-row">
+                  <button id="tog-piano" type="button" class="lchip" title="Toggle Piano"></button>
+                  <button id="tog-guitar" type="button" class="lchip" title="Toggle Guitar"></button>
+                </div>
+                <div class="menu-pop-lbl">Format</div>
+                <div class="menu-pop-row">
+                  <button id="tog-chords" type="button" class="lchip" title="Toggle Chords"></button>
+                  <button id="tog-tab" type="button" class="lchip" title="Toggle Tab"></button>
+                </div>
+                <div style="border-top:1px solid var(--border);padding-top:6px;margin-top:2px">
+                  <button id="tog-archived" type="button" class="lchip" style="width:100%;justify-content:center" title="Archive this song to hide it from the main wall (view anytime under Status → Archived)"></button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="view-tools">
@@ -4216,6 +4267,7 @@ function syncAllFilterControls() {
   });
   document.querySelectorAll("[data-inst]").forEach(b => b.classList.toggle("active", b.dataset.inst === filters.inst));
   document.querySelectorAll("[data-fmt]").forEach(b => b.classList.toggle("active", b.dataset.fmt === filters.fmt));
+  if (typeof syncFilterToggleBadge === "function") syncFilterToggleBadge();
 }
 
 function resetFilters() {
@@ -5465,7 +5517,49 @@ const onSortChange = (e) => { filters.sort = e.target.value; syncAllFilterContro
 document.getElementById("sort-select").onchange = onSortChange;
 document.getElementById("gal-sort-select").onchange = onSortChange;
 
-document.getElementById("gal-mobile-toggle").onclick = () => document.getElementById("gal-filters").classList.toggle("open");
+function syncFilterToggleBadge() {
+  const btn = document.getElementById("btn-gal-filters-toggle");
+  if (!btn) return;
+  let active = 0;
+  if (filters.sec === "scores") {
+    const sk = document.getElementById("score-key-filter");
+    const sg = document.getElementById("score-grade-filter");
+    const actSt = document.querySelector("[data-sstage].active");
+    if (actSt && actSt.dataset.sstage !== "all") active++;
+    if (sk && sk.value !== "all") active++;
+    if (sg && sg.value !== "all") active++;
+  } else {
+    if (filters.inst !== "all") active++;
+    if (filters.fmt !== "all") active++;
+    if (filters.status !== "all") active++;
+    if (filters.tuning && filters.tuning !== "all") active++;
+  }
+  const open = document.getElementById("gal-filter-drawer").classList.contains("open");
+  btn.textContent = active > 0 ? `Filters (${active}) ${open ? "▴" : "▾"}` : `Filters ${open ? "▴" : "▾"}`;
+  btn.classList.toggle("is-filtered", active > 0);
+}
+
+document.getElementById("btn-gal-filters-toggle").onclick = () => {
+  document.getElementById("gal-filter-drawer").classList.toggle("open");
+  syncFilterToggleBadge();
+};
+const bindMenuPop = (btnId, popId) => {
+  const btn = document.getElementById(btnId), pop = document.getElementById(popId);
+  if (!btn || !pop) return;
+  btn.onclick = (e) => {
+    e.stopPropagation();
+    const willOpen = !pop.classList.contains("open");
+    document.querySelectorAll(".menu-pop.open").forEach(p => p.classList.remove("open"));
+    if (willOpen) pop.classList.add("open");
+  };
+};
+bindMenuPop("btn-gal-more", "gal-more-pop");
+bindMenuPop("btn-song-more", "song-more-pop");
+document.addEventListener("click", (e) => {
+  if (!e.target.closest || !e.target.closest(".menu-wrap")) {
+    document.querySelectorAll(".menu-pop.open").forEach(p => p.classList.remove("open"));
+  }
+});
 document.getElementById("btn-mobile-filters").onclick = () => document.getElementById("filters-panel").classList.toggle("open");
 
 document.getElementById("btn-theory-gal").onclick = () => openTheory();
@@ -6498,6 +6592,7 @@ const ScoresApp = (() => {
     });
 
     document.getElementById("gal-count").textContent = `${list.length} of ${SCORES.length} scores`;
+    if (typeof syncFilterToggleBadge === "function") syncFilterToggleBadge();
     if (!list.length) {
       grid.innerHTML = `<div style="grid-column:1/-1;padding:48px 16px;text-align:center">
         <div style="font-weight:700;font-size:16px;margin-bottom:10px">No matching scores</div>
