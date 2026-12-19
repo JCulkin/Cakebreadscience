@@ -511,6 +511,26 @@ body.sidebar-hidden .sidebar{display:none}
 }
 .font-ctl button:hover{background:var(--card-2)}
 .font-ctl span{padding:0 6px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.trans-ctl{
+  display:inline-flex;align-items:center;gap:0;
+  border:1px solid var(--border-strong);border-radius:8px;overflow:hidden;
+  background:var(--bg);transition:border-color .14s,background .14s;
+}
+.trans-ctl .seg-lbl{
+  padding:0 7px 0 9px;font-size:11.5px;color:var(--muted);font-weight:600;
+  border-right:1px solid var(--border);align-self:stretch;display:inline-flex;align-items:center;
+}
+.trans-ctl button{
+  background:transparent;border:0;color:var(--ink);
+  min-width:28px;min-height:32px;padding:0 6px;font-size:13.5px;font-weight:700;cursor:pointer;
+}
+.trans-ctl button:hover{background:var(--card-2)}
+.trans-ctl .tr-val{
+  min-width:34px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+  border-left:1px solid var(--border);border-right:1px solid var(--border);
+}
+.trans-ctl.is-active{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.1)}
+.trans-ctl.is-active .tr-val{color:#38bdf8;font-weight:800}
 
 /* Full Screen Mode */
 body.fs-mode .sidebar,
@@ -889,7 +909,7 @@ body.fit-mode .companion-mobile{display:none!important}
   .song-header{padding:10px 12px;gap:8px}
   .song-title{font-size:23px}
   .btn{min-height:38px;padding:6px 10px;font-size:12.5px}
-  .seg-ctl .seg-lbl{display:none}
+  .seg-ctl .seg-lbl,.trans-ctl .seg-lbl{display:none}
   .sheet-scroll{padding:10px 10px 28px}
   .sheet-card{padding:14px 12px;border-radius:10px}
   .fs-bar{padding:8px 10px;gap:6px}
@@ -1251,6 +1271,12 @@ body.theory-mode .workspace{display:none!important}
             <button type="button" data-cmode="first">1st Only</button>
             <button type="button" data-cmode="none">None</button>
           </div>
+          <div id="fs-trans-ctl" class="trans-ctl" role="group" aria-label="Transpose chords">
+            <span class="seg-lbl">Transpose</span>
+            <button id="fs-tr-dec" type="button" title="Transpose down 1 semitone ([)">−</button>
+            <button id="fs-tr-val" type="button" class="tr-val" title="Click to reset transpose to 0">0</button>
+            <button id="fs-tr-inc" type="button" title="Transpose up 1 semitone (])">+</button>
+          </div>
           <div class="font-ctl">
             <button id="fs-font-dec" type="button" title="Smaller text">A-</button>
             <span id="fs-font-readout">17px</span>
@@ -1312,6 +1338,12 @@ body.theory-mode .workspace{display:none!important}
               <button type="button" data-cmode="all" title="Show chords above every verse & chorus">All</button>
               <button type="button" data-cmode="first" title="Show chords only the first time each section appears">1st Only</button>
               <button type="button" data-cmode="none" title="Lyrics only (hide chords)">None</button>
+            </div>
+            <div id="trans-ctl" class="trans-ctl" role="group" aria-label="Transpose chords">
+              <span class="seg-lbl">Transpose</span>
+              <button id="btn-tr-dec" type="button" title="Transpose down 1 semitone ([)">−</button>
+              <button id="btn-tr-val" type="button" class="tr-val" title="Click to reset transpose to 0">0</button>
+              <button id="btn-tr-inc" type="button" title="Transpose up 1 semitone (])">+</button>
             </div>
             <button id="btn-fit" type="button" class="btn" style="padding:5px 10px;min-height:34px;font-size:12.5px" title="Auto-fit entire song &amp; side box onto one screen (0)">⤢ Fit</button>
             <button id="btn-side-toggle" type="button" class="btn hidden" style="padding:5px 10px;min-height:34px;font-size:12.5px"></button>
@@ -1416,6 +1448,7 @@ const MusicStore = (() => {
     mainFsMap: {},
     colsMap: {},
     songInstMap: {},
+    transposeMap: {},
     unifiedSizesV1: true,
     fontSize: defaultFontSize()
   });
@@ -1465,6 +1498,7 @@ const MusicStore = (() => {
   if (!state.mainFsMap || typeof state.mainFsMap !== "object") state.mainFsMap = {};
   if (!state.colsMap || typeof state.colsMap !== "object") state.colsMap = {};
   if (!state.songInstMap || typeof state.songInstMap !== "object") state.songInstMap = {};
+  if (!state.transposeMap || typeof state.transposeMap !== "object") state.transposeMap = {};
   if (!state.voicingModeChosen) state.voicingMode = "diagrams";
   if (state.chordPopupInst !== "piano" && state.chordPopupInst !== "guitar") state.chordPopupInst = "guitar";
   if (![1, 2, 3].includes(state.fsCols)) state.fsCols = state.fsTwoCol ? 2 : 1;
@@ -1622,6 +1656,18 @@ const MusicStore = (() => {
     setPref(key, val) {
       state[key] = val;
       writeLocal();
+    },
+    getTranspose(id) {
+      const v = state.transposeMap && state.transposeMap[id];
+      return (typeof v === "number" && Number.isInteger(v) && v >= -11 && v <= 11) ? v : 0;
+    },
+    setTranspose(id, semi) {
+      if (!state.transposeMap) state.transposeMap = {};
+      const clamped = Math.max(-11, Math.min(11, Math.round(semi || 0)));
+      if (clamped === 0) delete state.transposeMap[id];
+      else state.transposeMap[id] = clamped;
+      writeLocal();
+      return clamped;
     },
     getSideWidth(id) {
       const v = state.sideWidths && state.sideWidths[id];
@@ -2260,6 +2306,200 @@ function splitIntoNColumns(lines, nCols) {
     while (flat.length && !flat[flat.length - 1].length) flat.pop();
     return flat;
   }).filter(col => col.length);
+}
+
+// =========================================================================
+// AUTO-TRANSPOSE ENGINE (Ultimate Guitar style, ±11 semitones per song)
+// =========================================================================
+const TR_PC = {
+  C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11,
+  "C♯":1,"D♭":1,"D♯":3,"E♭":3,"F♯":6,"G♭":6,"G♯":8,"A♭":8,"A♯":10,"B♭":10
+};
+const TR_SHARP = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const TR_FLAT  = ["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+const TR_FLAT_MAJOR = new Set([5, 10, 3, 8, 1, 6]); // F, Bb, Eb, Ab, Db, Gb
+const TR_FLAT_MINOR = new Set([2, 7, 0, 5, 10, 3]); // Dm, Gm, Cm, Fm, Bbm, Ebm
+
+function inferPreferFlats(song, semi) {
+  for (const ln of (song.lines || [])) {
+    if (!ln || !ln.length || isTabLine(ln)) continue;
+    for (const r of ln) {
+      if (r[2] !== 1) continue;
+      const t = (r[0] || "").trim();
+      if (!t || /^\[.*\]$/.test(t)) continue;
+      const parts = t.split(/[\s,|–—→()]+/);
+      for (const p of parts) {
+        if (!CHORD_TOK_RE.test(p)) continue;
+        const m = /^([A-G])([#b♯♭]?)(m(?!aj))?/.exec(p);
+        if (m) {
+          const pc = TR_PC[m[1] + (m[2] || "")];
+          if (pc !== undefined) {
+            const targetPc = (pc + semi + 120) % 12;
+            return m[3] ? TR_FLAT_MINOR.has(targetPc) : TR_FLAT_MAJOR.has(targetPc);
+          }
+        }
+      }
+    }
+  }
+  return semi < 0;
+}
+
+function transposeChordToken(tok, semi, preferFlats) {
+  if (!semi || !tok) return tok;
+  const m = /^([A-G])([#b♯♭]?)(.*?)(?:\/([A-G])([#b♯♭]?))?([*?`]?)$/.exec(tok);
+  if (!m) return tok;
+  const rootPc = TR_PC[m[1] + (m[2] || "")];
+  if (rootPc === undefined) return tok;
+  const names = preferFlats ? TR_FLAT : TR_SHARP;
+  const newRoot = names[(rootPc + semi + 120) % 12];
+  let out = newRoot + (m[3] || "");
+  if (m[4]) {
+    const bassPc = TR_PC[m[4] + (m[5] || "")];
+    if (bassPc !== undefined) out += "/" + names[(bassPc + semi + 120) % 12];
+    else out += "/" + m[4] + (m[5] || "");
+  }
+  if (m[6]) out += m[6];
+  return out;
+}
+
+function transposeChordText(text, semi, preferFlats) {
+  if (!semi || !text) return text;
+  if (/^\s*\[.*\]\s*$/.test(text)) return text;
+  const parts = text.split(/(\s+|[,|–—→]|->)/);
+  let carry = 0;
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (!part) continue;
+    if (/^\s+$/.test(part)) {
+      if (carry !== 0 && part.length > 0) {
+        const nextLen = Math.max(1, part.length - carry);
+        carry -= (part.length - nextLen);
+        parts[i] = " ".repeat(nextLen);
+      }
+      continue;
+    }
+    if (/^([,|–—→]|->)$/.test(part)) continue;
+    let lead = "", core = part, trail = "";
+    if (!CHORD_TOK_RE.test(core)) {
+      const m = /^([(\[]+)(.*)$/.exec(core);
+      if (m) { lead = m[1]; core = m[2]; }
+      while (core.length > 1 && /[.,:;]$/.test(core)) { trail = core.slice(-1) + trail; core = core.slice(0, -1); }
+      while (core.length > 1 && core.endsWith("]") && !core.includes("[")) { trail = "]" + trail; core = core.slice(0, -1); }
+      while (core.length > 1 && core.endsWith(")") && (core.split("(").length - 1) < (core.split(")").length - 1)) {
+        trail = ")" + trail; core = core.slice(0, -1);
+      }
+    }
+    if (!CHORD_TOK_RE.test(core)) continue;
+    const nextCore = transposeChordToken(core, semi, preferFlats);
+    carry += (nextCore.length - core.length);
+    parts[i] = lead + nextCore + trail;
+  }
+  return parts.join("");
+}
+
+function transposeSongLines(lines, semi, preferFlats) {
+  if (!semi || !lines) return lines;
+  return lines.map(ln => {
+    if (!ln || !ln.length || isTabLine(ln)) return ln;
+    const lineIsCh = isChordLine(ln);
+    return ln.map(r => {
+      if (r[2] === 1 || lineIsCh) {
+        return [transposeChordText(r[0], semi, preferFlats), r[1], r[2]];
+      }
+      return r;
+    });
+  });
+}
+
+function transposeSongView(song, semi) {
+  if (!semi || !song) return song;
+  const preferFlats = inferPreferFlats(song, semi);
+  const trTag = semi > 0 ? `+${semi}` : `${semi}`;
+  const tLines = transposeSongLines(song.lines, semi, preferFlats);
+  const tBoxes = (song.boxes || []).map(box => {
+    if (box.kind === "voicings") {
+      const seen = new Set();
+      const items = [];
+      for (const it of (box.items || [])) {
+        const newCh = transposeChordToken(it.chord, semi, preferFlats);
+        const key = newCh.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const shapes = typeof ChordEngine !== "undefined" ? ChordEngine.lookupGuitarVoicings(newCh, null) : [];
+        items.push({
+          chord: newCh,
+          frets: shapes.length ? shapes[0].frets : (it.frets || ""),
+          note: "",
+          col: it.col
+        });
+      }
+      return {
+        ...box,
+        title: `${(box.title || "Guitar Chords").replace(/\s*\(\d+\)\s*$/, "")} (Transposed ${trTag})`,
+        items
+      };
+    }
+    if (box.kind === "piano") {
+      const seen = new Set();
+      const items = [];
+      for (const it of (box.items || [])) {
+        const newCh = transposeChordToken(it.chord, semi, preferFlats);
+        const key = newCh.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const spec = typeof ChordEngine !== "undefined" ? ChordEngine.parseChordSpec(newCh) : null;
+        items.push({
+          chord: newCh,
+          notes: spec ? spec.notes : (it.notes || ""),
+          semis: spec ? spec.pianoSemis : (it.semis || []),
+          note: "",
+          col: it.col
+        });
+      }
+      return {
+        ...box,
+        title: `${(box.title || "Piano Voicings").replace(/\s*\(\d+\)\s*$/, "")} (Transposed ${trTag})`,
+        items
+      };
+    }
+    if (box.lines) {
+      return { ...box, lines: transposeSongLines(box.lines, semi, preferFlats) };
+    }
+    return box;
+  });
+  return { ...song, lines: tLines, boxes: tBoxes, _transposed: semi };
+}
+
+function syncTransposeUI(semi) {
+  const lbl = semi > 0 ? `+${semi}` : String(semi || 0);
+  const active = semi !== 0;
+  for (const [ctlId, valId] of [["trans-ctl", "btn-tr-val"], ["fs-trans-ctl", "fs-tr-val"]]) {
+    const ctl = document.getElementById(ctlId);
+    const val = document.getElementById(valId);
+    if (ctl) ctl.classList.toggle("is-active", active);
+    if (val) val.textContent = lbl;
+  }
+}
+
+function adjustTranspose(delta) {
+  if (!selectedId) return;
+  const cur = MusicStore.getTranspose(selectedId);
+  let next = cur + delta;
+  if (next > 11) next = -11;
+  if (next < -11) next = 11;
+  MusicStore.setTranspose(selectedId, next);
+  highlightedChord = null;
+  if (typeof ChordPopover !== "undefined") ChordPopover.close();
+  renderActiveSong();
+}
+
+function resetTranspose() {
+  if (!selectedId) return;
+  if (MusicStore.getTranspose(selectedId) === 0) return;
+  MusicStore.setTranspose(selectedId, 0);
+  highlightedChord = null;
+  if (typeof ChordPopover !== "undefined") ChordPopover.close();
+  renderActiveSong();
 }
 
 function formatChordHtml(tok) {
@@ -3942,6 +4182,9 @@ function renderActiveSong() {
   archBtn.className = "lchip" + (isArch ? " on-archived" : "");
 
   syncChordModeButtons();
+  const trSemi = MusicStore.getTranspose(s.id);
+  syncTransposeUI(trSemi);
+  const dispSong = trSemi ? transposeSongView(s, trSemi) : s;
 
   const isFit = !!MusicStore.state.fitMode;
   document.body.classList.toggle("fit-mode", isFit);
@@ -3949,8 +4192,8 @@ function renderActiveSong() {
   const manualCols = document.body.classList.contains("fs-mode") ? (savedCols != null ? savedCols : (MusicStore.state.fsCols || 1)) : 1;
   document.body.classList.toggle("fs-twocol", manualCols >= 2);
 
-  const viewLines = transformLinesForChordMode(s.lines, MusicStore.state.chordMode || "all");
-  lastRenderedSong = s;
+  const viewLines = transformLinesForChordMode(dispSong.lines, MusicStore.state.chordMode || "all");
+  lastRenderedSong = dispSong;
   lastRenderedLines = viewLines;
   const linesEl = document.getElementById("sheet-lines");
   const isCleanTab = s.tabStyle === "clean";
@@ -4806,6 +5049,13 @@ const toggleSideBox = () => {
 };
 document.getElementById("btn-side-toggle").onclick = toggleSideBox;
 document.getElementById("btn-fs-side").onclick = toggleSideBox;
+document.getElementById("btn-tr-dec").onclick = () => adjustTranspose(-1);
+document.getElementById("btn-tr-inc").onclick = () => adjustTranspose(1);
+document.getElementById("btn-tr-val").onclick = () => resetTranspose();
+document.getElementById("fs-tr-dec").onclick = () => adjustTranspose(-1);
+document.getElementById("fs-tr-inc").onclick = () => adjustTranspose(1);
+document.getElementById("fs-tr-val").onclick = () => resetTranspose();
+
 document.getElementById("btn-font-dec").onclick = () => adjustFont(-1);
 document.getElementById("btn-font-inc").onclick = () => adjustFont(1);
 document.getElementById("fs-font-dec").onclick = () => adjustFont(-1);
@@ -5647,6 +5897,10 @@ document.addEventListener("keydown", (e) => {
     cycleFsCols();
   } else if (!inGal && !inTheory && e.key.toLowerCase() === "p") {
     bumpPlay(selectedId, 1);
+  } else if (!inGal && !inTheory && e.key === "[") {
+    adjustTranspose(-1);
+  } else if (!inGal && !inTheory && e.key === "]") {
+    adjustTranspose(1);
   } else if (!inGal && !inTheory && e.key === "ArrowLeft") {
     stepSong(-1);
   } else if (!inGal && !inTheory && e.key === "ArrowRight") {
