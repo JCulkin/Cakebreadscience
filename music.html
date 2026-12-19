@@ -1224,8 +1224,51 @@ body.light-mode .st-btn.on-M{color:#15803d}
 }
 body.light-mode .score-canvas-wrap{box-shadow:0 6px 20px rgba(15,23,42,.14);border:1px solid var(--border)}
 .score-canvas-wrap canvas{display:block;max-width:100%;height:auto}
-.score-pages.inverted .score-canvas-wrap{filter:invert(.92) hue-rotate(180deg);background:#111}
+body:not(.light-mode) .score-pages .score-canvas-wrap{filter:invert(.92) hue-rotate(180deg);background:#111}
 .score-fallback{width:100%;height:100%;min-height:76vh;border:0;border-radius:8px;background:#fff}
+
+/* Quick Feedback Note chip + inline editor + Batch Notes modal */
+.lchip.on-note{border-style:solid;background:rgba(251,191,36,.16);color:#fbbf24;border-color:rgba(251,191,36,.48)}
+body.light-mode .lchip.on-note{background:rgba(217,119,6,.14);color:#b45309;border-color:rgba(217,119,6,.42)}
+.btn.has-notes{border-color:rgba(251,191,36,.55);color:#fbbf24;background:rgba(251,191,36,.12)}
+body.light-mode .btn.has-notes{border-color:rgba(217,119,6,.5);color:#b45309;background:rgba(217,119,6,.12)}
+.qnote-bar{
+  display:flex;align-items:center;gap:8px;padding:7px 14px;
+  background:var(--card-2);border-bottom:1px solid var(--border);
+}
+.qnote-bar.hidden{display:none!important}
+.qnote-bar input{
+  flex:1 1 auto;min-width:0;padding:6px 10px;border-radius:7px;
+  border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);font-size:13.5px;outline:none;
+}
+.qnote-bar input:focus{border-color:#fbbf24}
+.notes-modal-bg{
+  position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.62);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.notes-modal-bg.open{display:flex}
+.notes-modal{
+  width:100%;max-width:640px;max-height:82vh;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--border-strong);border-radius:14px;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);overflow:hidden;
+}
+.notes-modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;border-bottom:1px solid var(--border);
+}
+.notes-modal-head h2{font-size:16px;font-weight:800;margin:0;color:var(--ink)}
+.notes-modal-body{flex:1 1 auto;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.notes-item{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:9px 11px;border-radius:9px;background:var(--bg);border:1px solid var(--border);
+}
+.notes-item-title{font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.notes-item-title:hover{color:#38bdf8;text-decoration:underline}
+.notes-item-txt{font-size:13px;color:var(--ink-lyric);margin-top:3px;white-space:pre-wrap;word-break:break-word}
+.notes-modal-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:10px 16px;border-top:1px solid var(--border);background:var(--card-2);
+}
 .score-status{padding:36px 20px;text-align:center;color:var(--muted);font-size:14px}
 .score-notes-pane{
   width:280px;flex:0 0 280px;border-left:1px solid var(--border);background:var(--sidebar);
@@ -1341,6 +1384,7 @@ body.light-mode .score-canvas-wrap{box-shadow:0 6px 20px rgba(15,23,42,.14);bord
       </div>
 
       <div class="gal-meta">
+        <button id="btn-batch-notes" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="View & copy all your quick feedback notes">✎ Notes</button>
         <a href="music-wishlist.html" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px;text-decoration:none" title="Last.fm Wishlist — top missing tracks with Ultimate Guitar links">+ Wishlist</a>
         <button id="btn-theory-gal" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="Chord theory & notation reference (T)">♪ Theory</button>
         <button type="button" class="btn theme-btn" data-theme-toggle title="Toggle Light / Dark theme">☀</button>
@@ -1382,13 +1426,18 @@ body.light-mode .score-canvas-wrap{box-shadow:0 6px 20px rgba(15,23,42,.14);bord
           <button id="btn-sc-next" type="button" title="Next page (→)">›</button>
         </div>
         <button id="btn-sc-spread" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="Toggle 2-page spread vs 1-page view">2 Pages</button>
-        <button id="btn-sc-invert" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="Invert score colours for dark rooms">Invert</button>
+        <button id="btn-sc-qnote" type="button" class="lchip" title="Quick feedback note for this score">✎ Note</button>
         <button id="btn-sc-notes" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="Toggle practice notes">Notes</button>
         <button id="btn-sc-play" type="button" class="btn btn-primary" style="min-height:32px;padding:4px 10px;font-size:12.5px">✓ +1 (<span id="sc-play-cnt">0</span>)</button>
         <button id="btn-sc-undo" type="button" class="btn hidden" style="min-height:32px;padding:4px 8px;font-size:12.5px" title="Decrease count by 1">−</button>
         <button type="button" class="btn theme-btn" data-theme-toggle title="Toggle Light / Dark theme">☀</button>
         <button id="btn-sc-fs" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="Toggle Full Screen (F)">⛶</button>
       </div>
+    </div>
+    <div id="score-qnote-bar" class="qnote-bar hidden">
+      <input id="score-qnote-input" type="text" placeholder="Quick feedback note for this score (e.g. page 2 scan, wrong key, fix grade)…">
+      <button id="score-qnote-clear" type="button" class="btn" style="min-height:30px;padding:3px 9px;font-size:12px">Clear</button>
+      <button id="score-qnote-done" type="button" class="btn" style="min-height:30px;padding:3px 9px;font-size:12px">Done</button>
     </div>
     <div class="score-body">
       <div id="score-stage" class="score-stage">
@@ -1578,6 +1627,7 @@ body.light-mode .score-canvas-wrap{box-shadow:0 6px 20px rgba(15,23,42,.14);bord
             <span class="sep">·</span>
             <button id="tog-checked" type="button" class="lchip chip-tick" aria-label="Checked" title="Mark song as checked"></button>
             <button id="tog-fav" type="button" class="lchip chip-tick" aria-label="Favourite" title="Mark song as favourite"></button>
+            <button id="tog-qnote" type="button" class="lchip" title="Add a quick feedback note for this song"></button>
             <button id="tog-archived" type="button" class="lchip" title="Archive this song to hide it from the main wall (view anytime under Status → Archived)"></button>
           </div>
 
@@ -1606,6 +1656,12 @@ body.light-mode .score-canvas-wrap{box-shadow:0 6px 20px rgba(15,23,42,.14);bord
         </div>
       </div>
 
+      <div id="song-qnote-bar" class="qnote-bar hidden">
+        <input id="song-qnote-input" type="text" placeholder="Quick feedback note for this song (e.g. fix chorus chords, add capo, wrong tab)…">
+        <button id="song-qnote-clear" type="button" class="btn" style="min-height:30px;padding:3px 9px;font-size:12px">Clear</button>
+        <button id="song-qnote-done" type="button" class="btn" style="min-height:30px;padding:3px 9px;font-size:12px">Done</button>
+      </div>
+
       <div id="sheet-scroll" class="sheet-scroll">
         <div id="sheet-layout" class="sheet-layout">
           <div id="companion-mobile" class="companion-mobile"></div>
@@ -1624,6 +1680,21 @@ body.light-mode .score-canvas-wrap{box-shadow:0 6px 20px rgba(15,23,42,.14);bord
         </div>
       </div>
     </main>
+  </div>
+</div>
+
+<!-- Batch Feedback Notes Modal -->
+<div id="notes-modal-bg" class="notes-modal-bg" role="dialog" aria-modal="true" aria-label="Feedback notes">
+  <div class="notes-modal">
+    <div class="notes-modal-head">
+      <h2 id="notes-modal-title">Feedback Notes</h2>
+      <button id="btn-notes-close" type="button" class="btn" style="min-height:30px;padding:3px 9px;font-size:12.5px">✕</button>
+    </div>
+    <div id="notes-modal-body" class="notes-modal-body"></div>
+    <div class="notes-modal-foot">
+      <button id="btn-notes-clear-all" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px">Clear All</button>
+      <button id="btn-notes-copy-all" type="button" class="btn btn-primary" style="min-height:32px;padding:4px 12px;font-size:13px">📋 Copy All</button>
+    </div>
   </div>
 </div>
 
@@ -1688,6 +1759,7 @@ const MusicStore = (() => {
     archived: {},
     scoreStage: {},
     scoreNotes: {},
+    editNotes: {},
     voicingMode: "diagrams",
     chordMode: "all",
     chordPopupInst: "guitar",
@@ -1720,6 +1792,7 @@ const MusicStore = (() => {
   if (!state.archived || typeof state.archived !== "object") state.archived = {};
   if (!state.scoreStage || typeof state.scoreStage !== "object") state.scoreStage = {};
   if (!state.scoreNotes || typeof state.scoreNotes !== "object") state.scoreNotes = {};
+  if (!state.editNotes || typeof state.editNotes !== "object") state.editNotes = {};
   // One-time migration: promote any locally-stored "final" marks into "checked"
   function promoteFinalMap(finalMap, pushRemote) {
     if (!finalMap || typeof finalMap !== "object") return false;
@@ -1817,7 +1890,7 @@ const MusicStore = (() => {
     try {
       const remote = await rtFetch("") || {};
       if (typeof remote !== "object") return;
-      const buckets = ["plays", "labels", "checked", "favorites", "archived", "scoreStage", "scoreNotes"];
+      const buckets = ["plays", "labels", "checked", "favorites", "archived", "scoreStage", "scoreNotes", "editNotes"];
       let anyChanged = false;
       for (const b of buckets) {
         const localMap = state[b] || {};
@@ -1905,6 +1978,29 @@ const MusicStore = (() => {
       writeLocal();
       pushField("scoreNotes", id, entry);
       return entry;
+    },
+    getEditNote(id) {
+      const entry = state.editNotes && state.editNotes[id];
+      return (entry && typeof entry.text === "string") ? entry.text.trim() : "";
+    },
+    setEditNote(id, text) {
+      const clean = String(text || "").trim();
+      const entry = { text: clean, updatedAt: Date.now() };
+      state.editNotes[id] = entry;
+      writeLocal();
+      pushField("editNotes", id, entry);
+      return clean;
+    },
+    getAllEditNotes() {
+      const out = [];
+      const map = state.editNotes || {};
+      for (const id of Object.keys(map)) {
+        const entry = map[id];
+        if (entry && typeof entry.text === "string" && entry.text.trim()) {
+          out.push({ id, text: entry.text.trim(), updatedAt: entry.updatedAt || 0 });
+        }
+      }
+      return out.sort((a, b) => b.updatedAt - a.updatedAt);
     },
     getLabels(song) {
       const ov = state.labels[song.id];
@@ -4486,6 +4582,14 @@ function renderActiveSong() {
   favBtn.title = isFav ? "Favourite (click to remove)" : "Mark as favourite";
   favBtn.className = "lchip chip-tick" + (isFav ? " on-fav" : "");
 
+  const qNote = MusicStore.getEditNote(s.id);
+  const qNoteBtn = document.getElementById("tog-qnote");
+  qNoteBtn.textContent = qNote ? "✎ Note ✓" : "✎ Note";
+  qNoteBtn.title = qNote ? `Note: ${qNote}` : "Add a quick feedback note for this song";
+  qNoteBtn.className = "lchip" + (qNote ? " on-note" : "");
+  const songQInput = document.getElementById("song-qnote-input");
+  if (document.activeElement !== songQInput) songQInput.value = qNote;
+
   const archBtn = document.getElementById("tog-archived");
   archBtn.textContent = isArch ? "Archived · Restore" : "Archive";
   archBtn.className = "lchip" + (isArch ? " on-archived" : "");
@@ -5150,6 +5254,8 @@ function openSongFromGallery(id, skipHistory) {
 
 function selectSong(id, openMobile, skipHistory) {
   if (typeof ChordPopover !== "undefined") ChordPopover.close();
+  const qBar = document.getElementById("song-qnote-bar");
+  if (qBar) qBar.classList.add("hidden");
   highlightedChord = null;
   selectedId = id;
   setRouteHash(encodeURIComponent(id), skipHistory);
@@ -6233,6 +6339,10 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") lb.classList.remove("open");
     return;
   }
+  if (typeof NotesBatch !== "undefined" && NotesBatch.isOpen()) {
+    if (e.key === "Escape") NotesBatch.closeModal();
+    return;
+  }
   if (e.key === "Escape" && ChordPopover.isOpen()) {
     ChordPopover.close();
     return;
@@ -6329,7 +6439,6 @@ const ScoresApp = (() => {
   let pdfDoc = null;
   let curPage = 1;
   let twoPage = true;
-  let inverted = false;
   let pdfJsPromise = null;
   let noteSaveTimer = null;
 
@@ -6493,9 +6602,14 @@ const ScoresApp = (() => {
     if (document.activeElement !== ta) ta.value = savedNotes;
     document.getElementById("btn-sc-spread").textContent = twoPage ? "2 Pages" : "1 Page";
     document.getElementById("btn-sc-spread").classList.toggle("active-tog", twoPage);
-    document.getElementById("btn-sc-invert").classList.toggle("active-tog", inverted);
-    document.getElementById("score-pages").classList.toggle("inverted", inverted);
     document.getElementById("score-pages").classList.toggle("one-page", !twoPage);
+    const qNote = MusicStore.getEditNote(s.id);
+    const qBtn = document.getElementById("btn-sc-qnote");
+    qBtn.textContent = qNote ? "✎ Note ✓" : "✎ Note";
+    qBtn.title = qNote ? `Note: ${qNote}` : "Quick feedback note for this score";
+    qBtn.className = "lchip" + (qNote ? " on-note" : "");
+    const scQInput = document.getElementById("score-qnote-input");
+    if (document.activeElement !== scQInput) scQInput.value = qNote;
   }
 
   async function renderPages() {
@@ -6606,7 +6720,6 @@ const ScoresApp = (() => {
   document.getElementById("btn-sc-prev").onclick = () => stepPage(-1);
   document.getElementById("btn-sc-next").onclick = () => stepPage(1);
   document.getElementById("btn-sc-spread").onclick = () => { twoPage = !twoPage; syncReaderHeader(); renderPages(); };
-  document.getElementById("btn-sc-invert").onclick = () => { inverted = !inverted; syncReaderHeader(); };
   document.getElementById("btn-sc-notes").onclick = () => {
     const p = document.getElementById("score-notes-pane");
     p.classList.toggle("hidden");
@@ -6654,10 +6767,209 @@ const ScoresApp = (() => {
     if (document.body.classList.contains("score-mode") && pdfDoc) renderPages();
   });
 
-  return { renderWall, showTab, openById, close, stepPage, toggleFullscreen, syncReaderHeader };
+  return { renderWall, showTab, openById, close, stepPage, toggleFullscreen, syncReaderHeader, getActive: () => activeScore };
+})();
+
+// =========================================================================
+// QUICK FEEDBACK NOTES + BATCH COPY MODAL
+// =========================================================================
+const NotesBatch = (() => {
+  const modalBg = document.getElementById("notes-modal-bg");
+  const bodyEl = document.getElementById("notes-modal-body");
+  const titleEl = document.getElementById("notes-modal-title");
+  const copyBtn = document.getElementById("btn-notes-copy-all");
+  const clearAllBtn = document.getElementById("btn-notes-clear-all");
+  const galBtn = document.getElementById("btn-batch-notes");
+
+  function itemLabel(id) {
+    const sc = SCORES.find(x => x.id === id);
+    if (sc) return { kind: "score", label: `${sc.composer} — ${sc.title}`, id };
+    const s = SONGS.find(x => x.id === id);
+    if (s) return { kind: "song", label: s.artist ? `${s.artist} — ${s.title}` : s.title, id };
+    return { kind: "other", label: id, id };
+  }
+
+  function updateBadge() {
+    const all = MusicStore.getAllEditNotes();
+    galBtn.textContent = all.length ? `✎ Notes (${all.length})` : "✎ Notes";
+    galBtn.classList.toggle("has-notes", all.length > 0);
+  }
+
+  function buildCopyText(all) {
+    return all.map(n => {
+      const info = itemLabel(n.id);
+      const tag = info.kind === "score" ? "[Score] " : "";
+      return `- ${tag}${info.label}: ${n.text}`;
+    }).join("\n");
+  }
+
+  function renderModal() {
+    const all = MusicStore.getAllEditNotes();
+    titleEl.textContent = `Feedback Notes (${all.length})`;
+    copyBtn.disabled = !all.length;
+    clearAllBtn.disabled = !all.length;
+    if (!all.length) {
+      bodyEl.innerHTML = `<div style="padding:28px 12px;text-align:center;color:var(--muted);font-size:13.5px">No notes yet. Open any song or piano score and tap <strong>✎ Note</strong> to jot a fix or reminder.</div>`;
+      return;
+    }
+    bodyEl.innerHTML = all.map(n => {
+      const info = itemLabel(n.id);
+      return `<div class="notes-item">
+        <div style="min-width:0;flex:1">
+          <button type="button" class="notes-item-title" data-jump-id="${esc(n.id)}" data-jump-kind="${info.kind}">${info.kind === "score" ? "𝄞 " : ""}${esc(info.label)}</button>
+          <div class="notes-item-txt">${esc(n.text)}</div>
+        </div>
+        <button type="button" class="btn" data-del-note="${esc(n.id)}" style="min-height:28px;padding:2px 8px;font-size:12px" title="Remove note">✕</button>
+      </div>`;
+    }).join("");
+
+    bodyEl.querySelectorAll("[data-del-note]").forEach(btn => {
+      btn.onclick = () => {
+        MusicStore.setEditNote(btn.dataset.delNote, "");
+        updateBadge();
+        renderModal();
+        if (selectedId === btn.dataset.delNote) renderActiveSong();
+        if (ScoresApp.getActive() && ScoresApp.getActive().id === btn.dataset.delNote) ScoresApp.syncReaderHeader();
+      };
+    });
+    bodyEl.querySelectorAll("[data-jump-id]").forEach(btn => {
+      btn.onclick = () => {
+        closeModal();
+        if (btn.dataset.jumpKind === "score") ScoresApp.openById(btn.dataset.jumpId, false);
+        else openSongFromGallery(btn.dataset.jumpId, false);
+      };
+    });
+  }
+
+  function openModal() {
+    renderModal();
+    modalBg.classList.add("open");
+  }
+  function closeModal() { modalBg.classList.remove("open"); }
+
+  galBtn.onclick = openModal;
+  document.getElementById("btn-notes-close").onclick = closeModal;
+  modalBg.onclick = (e) => { if (e.target === modalBg) closeModal(); };
+  copyBtn.onclick = async () => {
+    const all = MusicStore.getAllEditNotes();
+    if (!all.length) return;
+    const txt = buildCopyText(all);
+    try {
+      await navigator.clipboard.writeText(txt);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e2) {}
+      ta.remove();
+    }
+    copyBtn.textContent = "Copied ✓";
+    setTimeout(() => { copyBtn.textContent = "📋 Copy All"; }, 1800);
+  };
+  clearAllBtn.onclick = () => {
+    const all = MusicStore.getAllEditNotes();
+    if (!all.length) return;
+    if (!confirm(`Clear all ${all.length} feedback notes?`)) return;
+    all.forEach(n => MusicStore.setEditNote(n.id, ""));
+    updateBadge();
+    renderModal();
+    renderActiveSong();
+    if (ScoresApp.getActive()) ScoresApp.syncReaderHeader();
+  };
+
+  // Song quick-note bar
+  const songBar = document.getElementById("song-qnote-bar");
+  const songInput = document.getElementById("song-qnote-input");
+  let songNoteTimer = null;
+  document.getElementById("tog-qnote").onclick = () => {
+    songBar.classList.toggle("hidden");
+    if (!songBar.classList.contains("hidden")) {
+      songInput.value = MusicStore.getEditNote(selectedId);
+      songInput.focus();
+    }
+  };
+  songInput.oninput = () => {
+    const id = selectedId, val = songInput.value;
+    clearTimeout(songNoteTimer);
+    songNoteTimer = setTimeout(() => {
+      MusicStore.setEditNote(id, val);
+      updateBadge();
+      const btn = document.getElementById("tog-qnote");
+      const has = !!val.trim();
+      btn.textContent = has ? "✎ Note ✓" : "✎ Note";
+      btn.className = "lchip" + (has ? " on-note" : "");
+    }, 250);
+  };
+  songInput.onkeydown = (e) => { if (e.key === "Enter") { clearTimeout(songNoteTimer); MusicStore.setEditNote(selectedId, songInput.value); updateBadge(); renderActiveSong(); songBar.classList.add("hidden"); } };
+  document.getElementById("song-qnote-clear").onclick = () => {
+    songInput.value = "";
+    MusicStore.setEditNote(selectedId, "");
+    updateBadge(); renderActiveSong();
+  };
+  document.getElementById("song-qnote-done").onclick = () => {
+    clearTimeout(songNoteTimer);
+    MusicStore.setEditNote(selectedId, songInput.value);
+    updateBadge(); renderActiveSong();
+    songBar.classList.add("hidden");
+  };
+
+  // Score quick-note bar
+  const scBar = document.getElementById("score-qnote-bar");
+  const scInput = document.getElementById("score-qnote-input");
+  let scNoteTimer = null;
+  document.getElementById("btn-sc-qnote").onclick = () => {
+    const sc = ScoresApp.getActive();
+    if (!sc) return;
+    scBar.classList.toggle("hidden");
+    if (!scBar.classList.contains("hidden")) {
+      scInput.value = MusicStore.getEditNote(sc.id);
+      scInput.focus();
+    }
+  };
+  scInput.oninput = () => {
+    const sc = ScoresApp.getActive();
+    if (!sc) return;
+    const id = sc.id, val = scInput.value;
+    clearTimeout(scNoteTimer);
+    scNoteTimer = setTimeout(() => {
+      MusicStore.setEditNote(id, val);
+      updateBadge();
+      const btn = document.getElementById("btn-sc-qnote");
+      const has = !!val.trim();
+      btn.textContent = has ? "✎ Note ✓" : "✎ Note";
+      btn.className = "lchip" + (has ? " on-note" : "");
+    }, 250);
+  };
+  scInput.onkeydown = (e) => {
+    const sc = ScoresApp.getActive();
+    if (e.key === "Enter" && sc) {
+      clearTimeout(scNoteTimer);
+      MusicStore.setEditNote(sc.id, scInput.value);
+      updateBadge(); ScoresApp.syncReaderHeader();
+      scBar.classList.add("hidden");
+    }
+  };
+  document.getElementById("score-qnote-clear").onclick = () => {
+    const sc = ScoresApp.getActive();
+    if (!sc) return;
+    scInput.value = "";
+    MusicStore.setEditNote(sc.id, "");
+    updateBadge(); ScoresApp.syncReaderHeader();
+  };
+  document.getElementById("score-qnote-done").onclick = () => {
+    const sc = ScoresApp.getActive();
+    if (!sc) return;
+    clearTimeout(scNoteTimer);
+    MusicStore.setEditNote(sc.id, scInput.value);
+    updateBadge(); ScoresApp.syncReaderHeader();
+    scBar.classList.add("hidden");
+  };
+
+  updateBadge();
+  return { updateBadge, closeModal, isOpen: () => modalBg.classList.contains("open") };
 })();
 
 const onRemoteChange = () => {
+  NotesBatch.updateBadge();
   if (filters.sec === "scores") ScoresApp.renderWall();
   else renderLists();
   if (document.body.classList.contains("score-mode")) ScoresApp.syncReaderHeader();
