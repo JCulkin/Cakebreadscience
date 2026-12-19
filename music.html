@@ -1681,26 +1681,34 @@ body.light-mode .btn.has-notes{border-color:rgba(217,119,6,.5);color:#b45309;bac
           </div>
 
           <div class="view-tools">
-            <div class="seg-ctl" role="group" aria-label="Chords display mode">
-              <span class="seg-lbl">Chords</span>
-              <button type="button" data-cmode="all" title="Show chords above every verse & chorus">All</button>
-              <button type="button" data-cmode="first" title="Show chords only the first time each section appears">1st Only</button>
-              <button type="button" data-cmode="none" title="Lyrics only (hide chords)">None</button>
-            </div>
             <div id="trans-ctl" class="trans-ctl" role="group" aria-label="Transpose chords">
-              <span class="seg-lbl">Transpose</span>
+              <span class="seg-lbl">Key</span>
               <button id="btn-tr-dec" type="button" title="Transpose down 1 semitone ([)">−</button>
               <button id="btn-tr-val" type="button" class="tr-val" title="Click to reset transpose to 0">0</button>
               <button id="btn-tr-inc" type="button" title="Transpose up 1 semitone (])">+</button>
             </div>
-            <button id="btn-fit" type="button" class="btn" style="padding:5px 10px;min-height:34px;font-size:12.5px" title="Auto-fit entire song &amp; side box onto one screen (0)">⤢ Fit</button>
-            <button id="btn-side-toggle" type="button" class="btn hidden" style="padding:5px 10px;min-height:34px;font-size:12.5px"></button>
-            <div class="font-ctl">
-              <button id="btn-font-dec" type="button" title="Smaller text">A-</button>
-              <span id="font-readout">17px</span>
-              <button id="btn-font-inc" type="button" title="Larger text">A+</button>
+            <button id="btn-fit" type="button" class="btn" style="padding:5px 10px;min-height:32px;font-size:12.5px" title="Auto-fit entire song &amp; side box onto one screen (0)">⤢ Fit</button>
+            <div class="menu-wrap">
+              <button id="btn-view-pop" type="button" class="btn" style="padding:5px 10px;min-height:32px;font-size:12.5px" title="Display settings (chords, text size, side box, theme)">Aa ▾</button>
+              <div id="view-pop" class="menu-pop" style="min-width:255px;padding:10px;gap:9px">
+                <div class="menu-pop-lbl">Chords Display</div>
+                <div class="seg-ctl" role="group" aria-label="Chords display mode" style="width:100%">
+                  <button type="button" data-cmode="all" style="flex:1" title="Show chords above every verse & chorus">All</button>
+                  <button type="button" data-cmode="first" style="flex:1" title="Show chords only the first time each section appears">1st Only</button>
+                  <button type="button" data-cmode="none" style="flex:1" title="Lyrics only (hide chords)">None</button>
+                </div>
+                <div class="menu-pop-lbl">Text Size</div>
+                <div class="font-ctl" style="width:100%;justify-content:space-between">
+                  <button id="btn-font-dec" type="button" style="flex:1" title="Smaller text">A−</button>
+                  <span id="font-readout" style="min-width:48px;text-align:center">17px</span>
+                  <button id="btn-font-inc" type="button" style="flex:1" title="Larger text">A+</button>
+                </div>
+                <div class="menu-pop-row" style="border-top:1px solid var(--border);padding-top:8px;justify-content:space-between">
+                  <button id="btn-side-toggle" type="button" class="btn hidden" style="flex:1;padding:5px 9px;min-height:32px;font-size:12.5px"></button>
+                  <button type="button" class="btn theme-btn" data-theme-toggle title="Toggle Light / Dark theme">☀</button>
+                </div>
+              </div>
             </div>
-            <button type="button" class="btn theme-btn" data-theme-toggle title="Toggle Light / Dark theme">☀</button>
           </div>
         </div>
       </div>
@@ -5555,6 +5563,7 @@ const bindMenuPop = (btnId, popId) => {
 };
 bindMenuPop("btn-gal-more", "gal-more-pop");
 bindMenuPop("btn-song-more", "song-more-pop");
+bindMenuPop("btn-view-pop", "view-pop");
 document.addEventListener("click", (e) => {
   if (!e.target.closest || !e.target.closest(".menu-wrap")) {
     document.querySelectorAll(".menu-pop.open").forEach(p => p.classList.remove("open"));
