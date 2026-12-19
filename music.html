@@ -279,7 +279,8 @@ body.gallery-mode .workspace{display:none}
   border-radius:9px;background:var(--bg);border:1px solid var(--border-strong);flex-shrink:0;
 }
 .section-tabs.side-tabs{width:100%}
-.section-tabs.side-tabs .stab{flex:1 1 0%;justify-content:center}
+.section-tabs.side-tabs .stab{flex:1 1 0%;justify-content:center;padding:5px 6px}
+.section-tabs.side-tabs .stab.stab-home{flex:0 0 auto;padding:5px 9px;font-size:15px}
 .stab{
   display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:7px;
   border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;
@@ -1476,12 +1477,12 @@ body.light-mode .btn.has-notes{border-color:rgba(217,119,6,.5);color:#b45309;bac
     <aside class="sidebar">
       <div class="controls">
         <div class="section-tabs side-tabs" role="tablist" aria-label="Library section">
+          <button id="btn-home-side" type="button" class="stab stab-home" title="Home — Gallery (G)" aria-label="Home">⌂</button>
           <button type="button" class="stab active" data-sec="book" role="tab">Songbook</button>
           <button type="button" class="stab" data-sec="own" role="tab">✦ My Songs</button>
           <button type="button" class="stab tab-scores" data-sec="scores" role="tab">𝄞 Scores</button>
         </div>
         <div class="search-row">
-          <button id="btn-to-gallery-side" type="button" class="gal-back-btn" title="Back to album wall (G)">⊞</button>
           <div class="search-wrap">
             <input id="search-input" type="search" placeholder="Search…  (/)" autocomplete="off">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
@@ -1593,10 +1594,7 @@ body.light-mode .btn.has-notes{border-color:rgba(217,119,6,.5);color:#b45309;bac
         <div class="song-header-top">
           <div style="min-width:0">
             <div class="song-meta-row">
-              <button id="btn-back" type="button" class="btn back-btn" style="padding:4px 10px;min-height:32px;font-size:12.5px">⊞ Gallery</button>
-              <button id="btn-to-gallery-hdr" type="button" class="btn sidebar-toggle-btn" style="padding:4px 9px;min-height:30px;font-size:12px" title="Back to album wall (G)">⊞ Wall</button>
-              <button id="btn-toggle-sidebar" type="button" class="btn sidebar-toggle-btn" style="padding:4px 9px;min-height:30px;font-size:12px" title="Hide or show song list">☰ List</button>
-              <button id="btn-theory-hdr" type="button" class="btn" style="padding:4px 9px;min-height:30px;font-size:12px" title="Chord theory & notation reference (T)">♪ Theory</button>
+              <button id="btn-back" type="button" class="btn back-btn" style="padding:4px 10px;min-height:32px;font-size:12.5px">⌂ Home</button>
               <span id="song-artist" class="song-artist"></span>
               <span id="song-capo" class="badge capo hidden"></span>
             </div>
@@ -5470,18 +5468,12 @@ document.getElementById("gal-sort-select").onchange = onSortChange;
 document.getElementById("gal-mobile-toggle").onclick = () => document.getElementById("gal-filters").classList.toggle("open");
 document.getElementById("btn-mobile-filters").onclick = () => document.getElementById("filters-panel").classList.toggle("open");
 
-document.getElementById("btn-theory-gal").onclick = openTheory;
-document.getElementById("btn-theory-hdr").onclick = openTheory;
-document.getElementById("btn-theory-back").onclick = closeTheory;
-document.getElementById("btn-theory-wall").onclick = openGallery;
+document.getElementById("btn-theory-gal").onclick = () => openTheory();
+document.getElementById("btn-theory-back").onclick = () => closeTheory();
+document.getElementById("btn-theory-wall").onclick = () => openGallery();
 
-document.getElementById("btn-back").onclick = openGallery;
-document.getElementById("btn-to-gallery-side").onclick = openGallery;
-document.getElementById("btn-to-gallery-hdr").onclick = openGallery;
-document.getElementById("btn-toggle-sidebar").onclick = () => {
-  document.body.classList.toggle("sidebar-hidden");
-  requestAnimationFrame(() => applyLayoutSplit());
-};
+document.getElementById("btn-back").onclick = () => openGallery();
+document.getElementById("btn-home-side").onclick = () => openGallery();
 
 document.getElementById("btn-play").onclick = () => bumpPlay(selectedId, 1);
 document.getElementById("fs-play").onclick = () => bumpPlay(selectedId, 1);
