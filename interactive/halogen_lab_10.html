@@ -3,1373 +3,2096 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Halogens Lab</title>
+<title>Halogens Lab — Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg:         #eef2f5;
-    --bg-deep:    #e2e8ed;
-    --panel:      #ffffff;
-    --ink:        #15191f;
-    --ink-soft:   #5b6470;
-    --rule:       #d4dae0;
-    --accent:     #1c6dd0;
-    --good:       #2f8f4f;
-    --bad:        #c63a3a;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    font-family: 'Inter', system-ui, sans-serif;
-    color: var(--ink);
-    background: var(--bg);
-    min-height: 100vh;
-  }
-  .topbar {
-    background: var(--ink); color: #fff;
-    padding: 18px 32px;
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .topbar .left { display: flex; align-items: center; gap: 16px; }
-  .topbar h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
-  .topbar .spec { font-size: 12px; font-weight: 500; color: #b8c0cc; letter-spacing: 0.04em; }
-  .back-btn {
-    background: transparent; border: 1.5px solid #4a525e;
-    color: #fff; padding: 6px 14px; font-family: inherit;
-    font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
-    cursor: pointer; border-radius: 6px;
-    transition: all 0.15s;
-  }
-  .back-btn:hover { background: #fff; color: var(--ink); border-color: #fff; }
-  .back-btn.hidden { display: none; }
+:root {
+  --bg: #0b0f17;
+  --surface: #121824;
+  --surface-2: #192233;
+  --surface-3: #222e42;
+  --line: rgba(255, 255, 255, 0.10);
+  --line-hi: rgba(255, 255, 255, 0.22);
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --dim: #64748b;
+  --chem: #c8001e;
+  --chem-hi: #ff4d63;
+  --good: #22c55e;
+  --good-bg: rgba(34, 197, 94, 0.14);
+  --bad: #f87171;
+  --bad-bg: rgba(248, 113, 113, 0.14);
+  --gold: #facc15;
+}
 
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 32px 48px; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 70% 50% at 22% 10%, rgba(200, 0, 30, 0.10), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 85% 90%, rgba(56, 189, 248, 0.08), transparent 65%),
+    var(--bg);
+}
 
-  /* === Landing === */
-  .landing {
-    max-width: 920px;
-    margin: 40px auto;
-    padding: 0 32px;
-  }
-  .landing-intro {
-    text-align: center;
-    margin-bottom: 36px;
-  }
-  .landing-intro h2 {
-    margin: 0 0 8px;
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  .landing-intro p {
-    margin: 0;
-    font-size: 16px;
-    color: var(--ink-soft);
-    line-height: 1.5;
-  }
-  .mode-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-  }
-  @media (max-width: 720px) {
-    .mode-cards { grid-template-columns: 1fr; }
-  }
-  .mode-card {
-    background: var(--panel);
-    border: 1.5px solid var(--rule);
-    border-radius: 14px;
-    padding: 28px;
-    cursor: pointer;
-    font-family: inherit;
-    text-align: left;
-    transition: all 0.15s;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .mode-card:hover {
-    border-color: var(--ink);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-  }
-  .mode-card-num {
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: var(--accent);
-  }
-  .mode-card h3 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  .mode-card p {
-    margin: 0;
-    font-size: 14px;
-    color: var(--ink-soft);
-    line-height: 1.55;
-  }
-  .mode-card-spec {
-    margin-top: auto;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--ink-soft);
-    text-transform: uppercase;
-    padding-top: 12px;
-    border-top: 1px solid var(--rule);
-  }
-  .mode-card-viz {
-    height: 100px;
-    background: var(--bg-deep);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .mode-card-viz svg { width: 100%; height: 100%; }
+button { font-family: inherit; color: inherit; }
+.hidden { display: none !important; }
 
-  /* === Shared === */
-  .tally { display: flex; gap: 14px; margin-bottom: 22px; }
-  .pill {
-    background: var(--panel); border: 1px solid var(--rule);
-    border-radius: 999px; padding: 9px 18px; font-size: 13px; font-weight: 600;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .pill .num { font-size: 16px; font-weight: 800; }
-  .pill.correct .num { color: var(--good); }
-  .pill.wrong .num   { color: var(--bad); }
-  .panel {
-    background: var(--panel); border: 1px solid var(--rule);
-    border-radius: 14px; padding: 24px;
-  }
-  .panel h2 {
-    margin: 0 0 4px; font-size: 14px; font-weight: 700;
-    letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft);
-  }
+/* ── Top HUD Bar ── */
+.topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: rgba(11, 15, 23, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.g7-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, var(--chem-hi), var(--chem));
+  color: #fff;
+  font: 900 18px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.4px;
+  box-shadow: 0 2px 10px rgba(200, 0, 30, 0.35);
+  flex: none;
+}
+.brand h1 {
+  margin: 0;
+  font: 900 24px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 
-  /* === Identification mode === */
-  .stage { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; }
-  @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
-  .visual-stage {
-    display: grid; grid-template-columns: 1fr 140px;
-    gap: 24px; margin-top: 14px; align-items: start;
-  }
-  @media (max-width: 640px) {
-    .visual-stage { grid-template-columns: 1fr; gap: 16px; }
-    .thermo { height: 280px; }
-  }
-  .jar-area {
-    position: relative; aspect-ratio: 4 / 5;
-    background: var(--bg-deep); border-radius: 10px; overflow: hidden;
-  }
-  .jar-area svg { width: 100%; height: 100%; display: block; }
-  .thermo-wrap {
-    display: flex; flex-direction: column;
-    align-items: center; gap: 10px;
-  }
-  .thermo-readout {
-    font-size: 22px; font-weight: 800;
-    font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
-  }
-  .thermo {
-    position: relative; width: 90px; height: 460px;
-    cursor: ns-resize; touch-action: none; user-select: none;
-  }
-  .thermo svg { width: 100%; height: 100%; display: block; pointer-events: none; }
-  .thermo-hint {
-    font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
-    color: var(--ink-soft); text-align: center; line-height: 1.4;
-    margin-top: 2px;
-  }
-  .thermo-hint strong { color: var(--ink); }
+.mode-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  gap: 3px;
+}
+.mode-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+  white-space: nowrap;
+}
+.mode-tab:hover { color: #fff; }
+.mode-tab.on {
+  background: var(--chem);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(200, 0, 30, 0.4);
+}
 
-  .samples { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
-  .sample-btn {
-    background: #fff; border: 1.5px solid var(--rule); border-radius: 10px;
-    padding: 14px 12px; cursor: pointer; font-family: inherit;
-    font-size: 15px; font-weight: 600; color: var(--ink);
-    display: flex; align-items: center; gap: 12px;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .sample-btn:hover:not(:disabled) { border-color: var(--accent); }
-  .sample-btn.active { border-color: var(--accent); background: #eaf2fc; }
-  .sample-btn.done { opacity: 0.55; cursor: default; }
-  .sample-btn.done.correct { border-color: var(--good); background: #effaf0; opacity: 1; }
-  .sample-btn.done.wrong   { border-color: var(--bad);  background: #fdf0f0; opacity: 1; }
-  .sample-dot {
-    width: 22px; height: 22px; border-radius: 50%;
-    background: #d0d6dd; border: 1.5px solid var(--ink); flex-shrink: 0;
-  }
-  .sample-btn .status { margin-left: auto; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; }
-  .sample-btn.done.correct .status { color: var(--good); }
-  .sample-btn.done.wrong   .status { color: var(--bad); }
-  .identify { margin-top: 24px; }
-  .id-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
-  .id-btn {
-    background: #fff; border: 1.5px solid var(--rule); border-radius: 10px;
-    padding: 14px 14px; cursor: pointer; font-family: inherit;
-    font-size: 16px; font-weight: 600; color: var(--ink);
-    text-align: left; transition: all 0.15s;
-  }
-  .id-btn:hover:not(:disabled) {
-    border-color: var(--ink); background: var(--ink); color: #fff;
-  }
-  .id-btn:disabled { opacity: 0.4; cursor: default; }
-  .id-btn .formula { margin-left: 6px; font-weight: 500; color: var(--ink-soft); }
-  .id-btn:hover:not(:disabled) .formula { color: #b8c0cc; }
-  .verdict {
-    margin-top: 16px; padding: 14px 16px; border-radius: 10px;
-    border: 1.5px solid; display: none; font-size: 14px; line-height: 1.5;
-  }
-  .verdict.show { display: block; }
-  .verdict.correct { border-color: var(--good); background: #effaf0; }
-  .verdict.wrong   { border-color: var(--bad);  background: #fdf0f0; }
-  .verdict-head {
-    font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
-    text-transform: uppercase; margin-bottom: 4px;
-  }
-  .verdict.correct .verdict-head { color: var(--good); }
-  .verdict.wrong   .verdict-head { color: var(--bad); }
-  .reset {
-    margin-top: 22px; width: 100%; background: transparent;
-    border: 1.5px solid var(--rule); border-radius: 10px;
-    padding: 11px; font-family: inherit; font-size: 13px;
-    font-weight: 600; color: var(--ink-soft); cursor: pointer;
-    transition: all 0.15s;
-  }
-  .reset:hover { border-color: var(--ink); color: var(--ink); }
-  .empty { text-align: center; padding: 60px 20px; color: var(--ink-soft); font-size: 15px; }
+.spec-pill {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  white-space: nowrap;
+}
 
-  /* === Displacement mode === */
-  .mix-head {
-    display: flex; justify-content: space-between;
-    align-items: flex-start; gap: 16px;
-  }
-  .empty-btn {
-    flex-shrink: 0;
-    background: transparent; border: 1.5px solid var(--rule);
-    border-radius: 8px; padding: 8px 16px;
-    font-family: inherit; font-size: 13px; font-weight: 600;
-    color: var(--ink-soft); cursor: pointer;
-    transition: all 0.15s;
-  }
-  .empty-btn:hover { border-color: var(--ink); color: var(--ink); }
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-hi);
+  text-decoration: none;
+  flex: none;
+  transition: border-color 0.14s, background 0.14s;
+}
+.home-btn:hover { border-color: #fff; background: var(--surface-3); }
+.home-btn img { width: 20px; height: 20px; display: block; border-radius: 4px; }
+body.embedded .home-btn,
+body.embedded .spec-pill { display: none !important; }
+body.embedded { height: 100vh; overflow: hidden; }
+body.embedded .topbar { padding: 7px 16px; }
+body.embedded .main { padding: 8px 16px 78px; flex: 1; min-height: 0; overflow: hidden; }
+body.embedded .card { padding: 12px 14px; }
+body.embedded .vessel-stage { min-height: 0; flex: 1; }
+body.embedded .jar-box { min-height: 0; }
+body.embedded .thermo-track { min-height: 170px; }
+body.embedded .flask-stage { min-height: 170px; }
+body.embedded .well-btn { min-height: 58px; }
 
-  .disp-bench-title {
-    margin: 0 0 4px;
-    font-size: 14px; font-weight: 700;
-    letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft);
-  }
-  .disp-bench-sub {
-    font-size: 13px; color: var(--ink-soft);
-    margin: 0 0 16px;
-    line-height: 1.5;
-  }
+/* ── Main Workspace ── */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
 
-  /* central mixing stage is the hero */
-  .mix-panel { margin-bottom: 24px; }
-  .mix-stage {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr 1fr;
-    gap: 18px;
-    align-items: center;
-    margin-top: 14px;
-  }
-  @media (max-width: 760px) {
-    .mix-stage { grid-template-columns: 1fr; }
-  }
+.card {
+  background: linear-gradient(180deg, rgba(25, 34, 51, 0.62), rgba(18, 24, 36, 0.92));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.kicker {
+  font: 800 12px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
-  /* a shelf of selectable beakers */
-  .shelf { display: flex; flex-direction: column; gap: 10px; }
-  .shelf-label {
-    font-size: 12px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.06em; color: var(--ink-soft);
-    text-align: center; margin-bottom: 2px;
-  }
-  .shelf-items { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  @media (max-width: 760px) {
-    .shelf-items { flex-direction: row; }
-  }
-  .beaker-pick {
-    background: transparent; border: 2px solid transparent;
-    border-radius: 12px; padding: 6px 4px 4px;
-    cursor: grab; font-family: inherit;
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-    transition: all 0.15s; width: 84px;
-    -webkit-user-select: none; user-select: none;
-  }
-  .beaker-pick:active { cursor: grabbing; }
-  .beaker-pick.dragging { opacity: 0.4; }
-  .beaker-pick:hover { background: #fff; border-color: var(--rule); }
-  .beaker-pick.active { background: #eaf2fc; border-color: var(--accent); }
-  .beaker-pick svg { width: 56px; height: 64px; }
-  .beaker-pick .bp-name { font-size: 12px; font-weight: 700; color: var(--ink); text-align: center; line-height: 1.2; }
-  .beaker-pick .bp-formula { font-size: 11px; font-weight: 500; color: var(--ink-soft); }
+/* ══════════════════════════════════════════════
+   MODE 1: IDENTIFY THE HALOGEN
+   ══════════════════════════════════════════════ */
+.id-grid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
+  gap: 18px;
+  align-items: stretch;
+  flex: 1;
+}
 
-  /* the big mixing vessel in the centre */
-  .mix-centre {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-  .added-icons {
-    display: flex;
-    gap: 18px;
-    align-items: flex-end;
-    justify-content: center;
-    min-height: 78px;
-  }
-  .added-icon {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    animation: pop 0.2s ease-out;
-  }
-  .added-icon svg { width: 44px; height: 50px; }
-  .added-icon span {
-    font-size: 11px; font-weight: 600; color: var(--ink-soft);
-  }
-  @keyframes pop {
-    from { transform: translateY(-8px) scale(0.85); opacity: 0; }
-    to   { transform: translateY(0) scale(1); opacity: 1; }
-  }
+.vessel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.vessel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sample-tag {
+  font: 900 22px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sample-tag .chip-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--chem);
+  color: #fff;
+  font-size: 18px;
+}
+.state-badge {
+  font: 800 13px/1 'Barlow', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-hi);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.state-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px currentColor;
+}
 
-  .mix-vessel {
-    width: 100%;
-    background: var(--bg-deep);
-    border-radius: 14px;
-    aspect-ratio: 1 / 1;
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
-    position: relative;
-    border: 2px dashed transparent;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .mix-vessel.drop-hot {
-    border-color: var(--accent);
-    background: #e3edf9;
-  }
-  .mix-vessel svg { width: 100%; height: 100%; }
-  .mix-plus {
-    text-align: center; font-size: 28px; font-weight: 300;
-    color: var(--ink-soft);
-  }
+.vessel-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 124px;
+  gap: 14px;
+  align-items: stretch;
+  flex: 1;
+  min-height: 320px;
+}
+.jar-box {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: radial-gradient(circle at 50% 48%, #182234 0%, #0d121c 80%);
+  overflow: hidden;
+  min-height: 310px;
+}
+.jar-box canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.vapour-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(11, 15, 23, 0.78);
+  border: 1px solid var(--line-hi);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.vapour-tag.show { opacity: 1; }
 
-  .observation {
-    margin-top: 18px;
-    padding: 16px 18px;
-    background: var(--bg);
-    border-left: 3px solid var(--accent);
-    border-radius: 6px;
-    min-height: 70px;
-    font-size: 15px;
-    line-height: 1.55;
-  }
-  .observation .obs-head {
-    font-size: 11px; font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-bottom: 6px;
-  }
-  .word-eq {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    font-size: 19px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-top: 4px;
-  }
-  .eq-lhs { color: var(--ink); }
-  .eq-arrow { color: var(--ink-soft); font-weight: 400; }
-  .eq-rhs { color: var(--good); animation: pop 0.2s ease-out; }
-  .eq-rhs.eq-none { color: var(--ink-soft); font-style: italic; font-weight: 500; }
-  .eq-reveal {
-    background: var(--ink);
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 7px 16px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .eq-reveal:hover { background: #2a3340; }
-  .obs-note {
-    margin-top: 12px;
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-  }
+.thermo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: rgba(11, 15, 23, 0.55);
+  border: 1px solid var(--line);
+}
+.thermo-val {
+  font: 900 28px/1 'Barlow Condensed', sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3px;
+  color: #fff;
+}
+.thermo-track {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 270px;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+.thermo-track svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.thermo-cue {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
 
-  /* results grid */
-  .results-grid {
-    margin-top: 16px;
-    background: #fff;
-    border: 1px solid var(--rule);
-    border-radius: 10px;
-    overflow-x: auto;
-  }
-  .results-grid table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-  .results-grid th, .results-grid td {
-    padding: 10px 8px;
-    text-align: center;
-    border: 1px solid var(--rule);
-  }
-  .results-grid th {
-    background: var(--bg);
-    font-weight: 700;
-    color: var(--ink);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-  }
-  .results-grid .col-h {
-    background: var(--bg);
-    font-weight: 700;
-    text-align: left;
-    padding-left: 14px;
-  }
-  .results-grid .cell {
-    height: 48px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .results-grid .cell.empty { color: #b8bec5; }
-  .results-grid .cell.no-rxn { color: var(--ink-soft); font-weight: 500; }
-  .results-grid .cell .colour-bar {
-    display: inline-block;
-    width: 36px; height: 12px;
-    border-radius: 2px;
-    border: 1px solid var(--ink);
-    vertical-align: middle;
-    margin-right: 6px;
-  }
-  .results-grid .cell.same { background: #f7f9fb; }
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.preset-btn {
+  flex: 1 1 auto;
+  min-width: 58px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 7px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
+}
+.preset-btn:hover { border-color: var(--line-hi); color: #fff; }
+.preset-btn.on {
+  background: rgba(200, 0, 30, 0.22);
+  border-color: var(--chem-hi);
+  color: #fff;
+}
 
-  .conclusion {
-    margin-top: 16px;
-    padding: 14px 16px;
-    border: 1.5px solid var(--good);
-    background: #effaf0;
-    border-radius: 10px;
-    font-size: 14px;
-    line-height: 1.5;
-    display: none;
-  }
-  .conclusion.show { display: block; }
-  .conclusion-head {
-    font-size: 12px; font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--good);
-    margin-bottom: 6px;
-  }
+/* Right identification deck */
+.id-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.deck-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.score-pills {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.spill {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.spill.good { color: var(--good); border-color: rgba(34, 197, 94, 0.3); }
+.spill.bad  { color: var(--bad); border-color: rgba(248, 113, 113, 0.3); }
 
-  .hidden { display: none !important; }
+.ghost-btn {
+  border: 1px solid var(--line-hi);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.ghost-btn:hover { color: #fff; border-color: #fff; background: rgba(255, 255, 255, 0.06); }
+
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+.sample-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+.sample-chip:hover { border-color: var(--line-hi); }
+.sample-chip.active {
+  border-color: var(--chem-hi);
+  background: rgba(200, 0, 30, 0.18);
+  box-shadow: 0 0 0 1px rgba(255, 77, 99, 0.25);
+}
+.sample-chip.correct { border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.10); }
+.sample-chip.wrong   { border-color: rgba(248, 113, 113, 0.55); background: rgba(248, 113, 113, 0.10); }
+.sample-chip.active.correct { border-color: var(--good); box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4); }
+.sample-chip.active.wrong   { border-color: var(--bad); box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.4); }
+
+.sc-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: var(--surface-3);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 900 13px/1 'Barlow Condensed', sans-serif;
+  color: var(--muted);
+}
+.sc-main { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sc-sub { margin-left: auto; font-size: 13px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.sample-chip.correct .sc-sub { color: var(--good); }
+.sample-chip.wrong   .sc-sub { color: var(--bad); }
+
+.guess-section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.guess-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+.guess-btn {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, transform 0.1s;
+}
+.guess-btn:hover:not(:disabled) {
+  border-color: #fff;
+  background: var(--surface-3);
+  transform: translateY(-1px);
+}
+.guess-btn:disabled { opacity: 0.35; cursor: default; }
+.guess-btn .g-name { font-size: 16px; font-weight: 700; }
+.guess-btn .g-form {
+  font: 800 18px/1 'Barlow Condensed', sans-serif;
+  color: var(--muted);
+  letter-spacing: 0.4px;
+}
+
+.verdict-box {
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: rgba(11, 15, 23, 0.55);
+  display: none;
+}
+.verdict-box.show { display: block; }
+.verdict-box.correct { border-color: rgba(34, 197, 94, 0.55); background: var(--good-bg); }
+.verdict-box.wrong   { border-color: rgba(248, 113, 113, 0.55); background: var(--bad-bg); }
+.v-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.v-head {
+  font: 900 19px/1.1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.verdict-box.correct .v-head { color: var(--good); }
+.verdict-box.wrong   .v-head { color: var(--bad); }
+.v-mpbp {
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(11, 15, 23, 0.55);
+  border: 1px solid var(--line);
+}
+.v-line {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.trend-box {
+  margin-top: auto;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  background: rgba(250, 204, 21, 0.08);
+  display: none;
+}
+.trend-box.show { display: block; }
+.trend-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 8px;
+}
+.tr-node {
+  flex: 1;
+  text-align: center;
+  padding: 6px 4px;
+  border-radius: 8px;
+  background: rgba(11, 15, 23, 0.65);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+}
+.tr-node b {
+  display: block;
+  font: 900 16px/1.1 'Barlow Condensed', sans-serif;
+  margin-bottom: 2px;
+}
+.tr-at {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #fde68a;
+  font-weight: 600;
+}
+
+/* ══════════════════════════════════════════════
+   MODE 2: DISPLACEMENT REACTIONS
+   ══════════════════════════════════════════════ */
+.disp-grid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.88fr);
+  gap: 18px;
+  align-items: stretch;
+  flex: 1;
+}
+
+.bench-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.shelves-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.shelf-group {
+  background: rgba(11, 15, 23, 0.50);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 10px 8px;
+}
+.shelf-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+.bottle-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 4px 6px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  background: var(--surface-2);
+  cursor: grab;
+  transition: border-color 0.14s, background 0.14s, transform 0.12s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bottle-btn:active { cursor: grabbing; }
+.bottle-btn:hover { border-color: var(--line-hi); transform: translateY(-1px); }
+.bottle-btn.on {
+  border-color: var(--chem-hi);
+  background: rgba(200, 0, 30, 0.22);
+  box-shadow: 0 0 0 1px rgba(255, 77, 99, 0.25);
+}
+.bottle-btn.dragging { opacity: 0.45; }
+.bottle-btn svg { width: 38px; height: 42px; display: block; pointer-events: none; }
+.bottle-btn .bf { font: 800 15px/1 'Barlow Condensed', sans-serif; letter-spacing: 0.3px; }
+.bottle-btn .bn { font-size: 11px; color: var(--muted); font-weight: 600; line-height: 1.1; }
+
+.flask-stage {
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+  border-radius: 14px;
+  border: 1.5px dashed var(--line);
+  background: radial-gradient(circle at 50% 56%, #192437 0%, #0d121c 78%);
+  overflow: hidden;
+  transition: border-color 0.16s, background 0.16s;
+}
+.flask-stage.drop-hot {
+  border-color: var(--chem-hi);
+  background: radial-gradient(circle at 50% 56%, #2a1d2b 0%, #0d121c 80%);
+}
+.flask-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.flask-chips {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.fchip {
+  font: 800 13px/1 'Barlow', sans-serif;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(11, 15, 23, 0.78);
+  border: 1px solid var(--line-hi);
+  color: #fff;
+}
+.rinse-btn {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 4;
+}
+
+.eq-card {
+  background: rgba(11, 15, 23, 0.62);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 88px;
+  justify-content: center;
+}
+.eq-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.eq-tabs {
+  display: inline-flex;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.eq-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.eq-tab.on { background: var(--surface-3); color: #fff; }
+.eq-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.eq-arrow { color: var(--muted); font-weight: 500; }
+.eq-rhs.yes { color: var(--good); }
+.eq-rhs.no  { color: var(--muted); font-style: italic; font-weight: 600; }
+.reveal-btn {
+  border: none;
+  background: var(--chem);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s;
+}
+.reveal-btn:hover { background: var(--chem-hi); }
+.obs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+.obs-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  flex: none;
+}
+
+/* Right: Ceramic Spotting Tile */
+.tile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ceramic-tile {
+  background: linear-gradient(155deg, #f8fafc 0%, #e7edf4 100%);
+  color: #111827;
+  border-radius: 16px;
+  padding: 14px 12px 14px 10px;
+  border: 2px solid #cbd5e1;
+  box-shadow: inset 0 2px 0 #fff, 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+.tile-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 6px;
+}
+.tile-table th {
+  font: 800 13px/1.1 'Barlow', sans-serif;
+  color: #334155;
+  text-align: center;
+  padding: 2px 4px;
+}
+.tile-table th.row-h {
+  text-align: right;
+  padding-right: 6px;
+  white-space: nowrap;
+  font: 900 16px/1 'Barlow Condensed', sans-serif;
+  color: #0f172a;
+}
+.well-cell {
+  text-align: center;
+  padding: 0;
+}
+.well-btn {
+  width: 100%;
+  min-height: 68px;
+  border-radius: 14px;
+  border: 1.5px solid #cbd5e1;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #e2e8f0 100%);
+  box-shadow: inset 0 3px 6px rgba(15, 23, 42, 0.14);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 4px;
+  transition: transform 0.12s, border-color 0.14s, box-shadow 0.14s;
+  color: #475569;
+}
+.well-btn:hover {
+  transform: scale(1.03);
+  border-color: #475569;
+}
+.well-btn.cur {
+  border-color: var(--chem);
+  box-shadow: inset 0 3px 6px rgba(15, 23, 42, 0.14), 0 0 0 2.5px rgba(200, 0, 30, 0.45);
+}
+.well-btn.diag {
+  opacity: 0.78;
+}
+.well-drop {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(15, 23, 42, 0.18);
+  background: rgba(148, 163, 184, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #94a3b8;
+  transition: background 0.25s, transform 0.2s;
+}
+.well-btn.tested .well-drop {
+  border-color: rgba(15, 23, 42, 0.4);
+  box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.22), inset 0 3px 5px rgba(255, 255, 255, 0.45);
+}
+.well-lbl {
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: #334155;
+}
+.well-lbl.yes { color: #15803d; }
+.well-lbl.no  { color: #64748b; font-weight: 600; }
+
+.tile-hint {
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ladder-box {
+  margin-top: auto;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(34, 197, 94, 0.5);
+  background: linear-gradient(145deg, rgba(20, 83, 45, 0.45), rgba(15, 23, 42, 0.7));
+  display: none;
+}
+.ladder-box.show { display: block; }
+.ladder-order {
+  margin-top: 6px;
+  font: 900 28px/1.05 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.8px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ladder-order .gt { color: var(--good); }
+.ladder-note {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #bbf7d0;
+  font-weight: 600;
+}
+
+/* ── Responsive ── */
+@media (max-width: 920px) {
+  .id-grid-layout,
+  .disp-grid-layout {
+    grid-template-columns: 1fr;
+  }
+  .vessel-stage { min-height: 310px; }
+}
+@media (max-width: 600px) {
+  .topbar { padding: 8px 10px; gap: 6px; }
+  .brand { gap: 6px; }
+  .home-btn { width: 28px; height: 28px; border-radius: 7px; }
+  .home-btn img { width: 17px; height: 17px; }
+  .g7-badge { display: none; }
+  .brand h1 { font-size: 18px; letter-spacing: 0.4px; }
+  .brand .lab-word { display: none; }
+  .spec-pill { display: none; }
+  .mode-tab { padding: 6px 10px; font-size: 12.5px; }
+  .main { padding: 12px 12px 24px; }
+  .card { padding: 12px 12px; border-radius: 14px; }
+  .vessel-stage { grid-template-columns: minmax(0, 1fr) 98px; gap: 10px; min-height: 280px; }
+  .jar-box { min-height: 270px; }
+  .thermo-val { font-size: 22px; }
+  .thermo-track { min-height: 210px; }
+  .sample-chip { padding: 10px 10px; gap: 8px; }
+  .sample-chip .sc-viewing { display: none; }
+  .shelves-row { grid-template-columns: 1fr; gap: 8px; }
+  .flask-stage { min-height: 210px; }
+  .eq-line { font-size: 15.5px; }
+  .well-btn { min-height: 60px; }
+  .well-drop { width: 26px; height: 26px; }
+}
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="left">
-    <button class="back-btn hidden" id="back-btn">← Modes</button>
-    <h1 id="title">Halogens Lab</h1>
+<header class="topbar hud-top">
+  <div class="brand">
+    <a class="home-btn" href="/" title="Cakebread Science Home" aria-label="Cakebread Science Home"><img src="/favicon.png" alt="Home"></a>
+    <span class="g7-badge">G7</span>
+    <h1>Halogens <span class="lab-word">Lab</span></h1>
   </div>
-  <div class="spec" id="spec-text">Group 7 · Edexcel iGCSE 2.5–2.7</div>
-</div>
+  <nav class="mode-tabs" role="tablist" aria-label="Lab mode">
+    <button type="button" class="mode-tab on" id="tab-id" role="tab" aria-selected="true">1 · Identify</button>
+    <button type="button" class="mode-tab" id="tab-disp" role="tab" aria-selected="false">2 · Displacement</button>
+  </nav>
+  <span class="spec-pill">IGCSE C2.5–2.7</span>
+</header>
 
-<!-- === Landing === -->
-<div class="landing" id="landing">
-  <div class="landing-intro">
-    <h2>Halogens</h2>
-    <p>Two practical activities covering Edexcel iGCSE Group 7. Pick a mode to begin.</p>
-  </div>
-  <div class="mode-cards">
+<main class="main">
 
-    <button class="mode-card" id="mode-id">
-      <div class="mode-card-viz">
-        <svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid meet">
-          <rect x="30" y="20" width="40" height="65" fill="#fff" stroke="#15191f" stroke-width="2" rx="4"/>
-          <rect x="32" y="55" width="36" height="28" fill="#b03a17"/>
-          <rect x="80" y="20" width="40" height="65" fill="#fff" stroke="#15191f" stroke-width="2" rx="4"/>
-          <rect x="82" y="22" width="36" height="61" fill="#5ea93a" opacity="0.55"/>
-          <rect x="130" y="20" width="40" height="65" fill="#fff" stroke="#15191f" stroke-width="2" rx="4"/>
-          <rect x="138" y="68" width="20" height="14" fill="#2d2236"/>
-          <rect x="146" y="60" width="16" height="10" fill="#2d2236"/>
-        </svg>
+  <!-- ═══════════════ MODE 1: IDENTIFY ═══════════════ -->
+  <section class="id-grid-layout" id="view-id" aria-label="Identify unknown halogens">
+    <div class="card vessel-card">
+      <div class="vessel-head">
+        <div class="sample-tag">
+          <span class="chip-letter" id="v-letter">A</span>
+          <span id="v-title">Sample A</span>
+        </div>
+        <div class="state-badge">
+          <span class="state-dot" id="v-sdot"></span>
+          <span id="v-state">GAS</span>
+        </div>
       </div>
-      <div class="mode-card-num">MODE 1</div>
-      <h3>Identify the Halogen</h3>
-      <p>Four sealed samples of unknown halogens. Use a thermometer to change the temperature and identify each one from its colour and physical state.</p>
-      <div class="mode-card-spec">Spec 2.5 · 2.6 — Physical properties &amp; trends</div>
-    </button>
 
-    <button class="mode-card" id="mode-disp">
-      <div class="mode-card-viz">
-        <svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid meet">
-          <!-- 3 test tubes -->
-          <path d="M 38 18 L 38 75 Q 38 88 50 88 Q 62 88 62 75 L 62 18" fill="#fff" stroke="#15191f" stroke-width="2"/>
-          <path d="M 40 50 L 40 75 Q 40 86 50 86 Q 60 86 60 75 L 60 50 Z" fill="#5ea93a" opacity="0.5"/>
-          <path d="M 90 18 L 90 75 Q 90 88 102 88 Q 114 88 114 75 L 114 18" fill="#fff" stroke="#15191f" stroke-width="2"/>
-          <path d="M 92 50 L 92 75 Q 92 86 102 86 Q 112 86 112 75 L 112 50 Z" fill="#d9701f" opacity="0.7"/>
-          <path d="M 142 18 L 142 75 Q 142 88 154 88 Q 166 88 166 75 L 166 18" fill="#fff" stroke="#15191f" stroke-width="2"/>
-          <path d="M 144 50 L 144 75 Q 144 86 154 86 Q 164 86 164 75 L 164 50 Z" fill="#7a4a1c" opacity="0.7"/>
-        </svg>
-      </div>
-      <div class="mode-card-num">MODE 2</div>
-      <h3>Displacement Reactions</h3>
-      <p>Mix halogens with halide solutions. Observe which reactions go and which don't, then use the pattern to deduce the order of reactivity.</p>
-      <div class="mode-card-spec">Spec 2.7 — Reactivity trend in Group 7</div>
-    </button>
-
-  </div>
-</div>
-
-<!-- === Identification mode === -->
-<div class="wrap hidden" id="screen-id">
-  <div class="tally">
-    <div class="pill correct">Correct <span class="num" id="t-correct">0</span></div>
-    <div class="pill wrong">Wrong <span class="num" id="t-wrong">0</span></div>
-  </div>
-  <div class="stage">
-    <div class="panel">
-      <h2 id="sample-heading">Pick a sample to begin</h2>
-      <div class="visual-stage">
-        <div class="jar-area"><svg viewBox="0 0 300 380" id="jar-svg" preserveAspectRatio="xMidYMid meet"></svg></div>
-        <div class="thermo-wrap">
-          <div class="thermo-readout" id="thermo-readout">20 °C</div>
-          <div class="thermo" id="thermo">
-            <svg viewBox="0 0 90 460" id="thermo-svg" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="vessel-stage">
+        <div class="jar-box">
+          <canvas id="id-cv" aria-label="Sealed glass ampoule showing unknown halogen sample"></canvas>
+          <div class="vapour-tag" id="v-vap"></div>
+        </div>
+        <div class="thermo-col">
+          <div class="thermo-val" id="t-val">20 °C</div>
+          <div class="thermo-track" id="t-track" aria-label="Temperature control, drag up or down">
+            <svg viewBox="0 0 96 320" id="t-svg" preserveAspectRatio="none"></svg>
           </div>
-          <div class="thermo-hint"><strong>Drag</strong> up or down<br>to change temperature</div>
+          <div class="thermo-cue">↕ Drag</div>
         </div>
       </div>
-    </div>
-    <div class="panel">
-      <h2>Samples</h2>
-      <div class="samples" id="samples"></div>
-      <div class="identify">
-        <h2>Identify the sample</h2>
-        <div class="id-grid" id="id-grid"><div class="empty">Choose a sample first.</div></div>
-        <div class="verdict" id="verdict"></div>
+
+      <div class="preset-row" id="t-presets">
+        <button type="button" class="preset-btn" data-t="-200">−200°</button>
+        <button type="button" class="preset-btn" data-t="-60">−60°</button>
+        <button type="button" class="preset-btn on" data-t="20">20° Room</button>
+        <button type="button" class="preset-btn" data-t="80">80°</button>
+        <button type="button" class="preset-btn" data-t="190">190°</button>
       </div>
-      <button class="reset" id="reset-id">↻ Re-shuffle samples</button>
     </div>
-  </div>
-</div>
 
-<!-- === Displacement mode === -->
-<div class="wrap hidden" id="screen-disp">
+    <div class="card id-deck">
+      <div class="deck-top">
+        <div class="score-pills">
+          <span class="spill good">✓ <span id="sc-ok">0</span></span>
+          <span class="spill bad">✗ <span id="sc-no">0</span></span>
+        </div>
+        <button type="button" class="ghost-btn" id="btn-reshuffle">↻ New set</button>
+      </div>
 
-  <div class="panel mix-panel">
-    <div class="mix-head">
       <div>
-        <div class="disp-bench-title">Mixing bench</div>
-        <p class="disp-bench-sub">Click or drag a halogen and a halide solution to add them to the flask. They mix straight away — watch the colour for evidence of a reaction.</p>
+        <div class="kicker" style="margin-bottom:8px">Unknown samples</div>
+        <div class="sample-grid" id="sample-grid"></div>
       </div>
-      <button class="empty-btn" id="empty-flask">↺ Empty flask</button>
+
+      <div class="guess-section">
+        <div class="kicker" id="guess-kicker">Identify Sample A</div>
+        <div class="guess-grid" id="guess-grid"></div>
+        <div class="verdict-box" id="verdict-box"></div>
+      </div>
+
+      <div class="trend-box" id="trend-box">
+        <div class="kicker" style="color:var(--gold)">Group 7 trend · darker &amp; higher MP/BP</div>
+        <div class="trend-strip">
+          <div class="tr-node"><b style="color:#fde047">F₂</b>−220 / −188°</div>
+          <div class="tr-node"><b style="color:#86efac">Cl₂</b>−101 / −34°</div>
+          <div class="tr-node"><b style="color:#fb923c">Br₂</b>−7 / 59°</div>
+          <div class="tr-node"><b style="color:#d8b4fe">I₂</b>114 / 184°</div>
+        </div>
+        <div class="tr-at">Predict At₂ (C2.6): black solid with an even higher melting &amp; boiling point.</div>
+      </div>
     </div>
+  </section>
 
-    <div class="mix-stage">
-      <div class="shelf">
-        <div class="shelf-label">Halogen</div>
-        <div class="shelf-items" id="disp-halogens"></div>
-      </div>
-
-      <div class="mix-centre">
-        <div class="added-icons" id="added-icons"></div>
-        <div class="mix-vessel">
-          <svg viewBox="0 0 200 200" id="mix-svg" preserveAspectRatio="xMidYMid meet"></svg>
+  <!-- ═══════════════ MODE 2: DISPLACEMENT ═══════════════ -->
+  <section class="disp-grid-layout hidden" id="view-disp" aria-label="Halogen displacement reactions">
+    <div class="card bench-card">
+      <div class="shelves-row">
+        <div class="shelf-group">
+          <div class="kicker">Halogen · click or drag</div>
+          <div class="shelf-items" id="shelf-hal"></div>
+        </div>
+        <div class="shelf-group">
+          <div class="kicker">Halide solution · click or drag</div>
+          <div class="shelf-items" id="shelf-x"></div>
         </div>
       </div>
 
-      <div class="shelf">
-        <div class="shelf-label">Halide solution</div>
-        <div class="shelf-items" id="disp-halides"></div>
+      <div class="flask-stage" id="flask-stage">
+        <canvas id="disp-cv" aria-label="Conical flask showing halogen and halide mixture"></canvas>
+        <div class="flask-chips" id="flask-chips"></div>
+        <button type="button" class="ghost-btn rinse-btn" id="btn-rinse">↺ Rinse</button>
+      </div>
+
+      <div class="eq-card" id="eq-card">
+        <div class="eq-top">
+          <span class="kicker">Equation</span>
+          <div class="eq-tabs hidden" id="eq-tabs" role="group" aria-label="Equation format">
+            <button type="button" class="eq-tab on" data-fmt="word">Word</button>
+            <button type="button" class="eq-tab" data-fmt="sym">Symbol</button>
+            <button type="button" class="eq-tab" data-fmt="ion">Ionic</button>
+          </div>
+        </div>
+        <div class="eq-line" id="eq-line"><span style="color:var(--muted);font-weight:600;font-size:15px">Pick a halogen and a halide solution — or tap any well on the spotting tile.</span></div>
+        <div class="obs-pill hidden" id="obs-pill"></div>
       </div>
     </div>
 
-    <div class="observation" id="observation">
-      <div class="obs-head">Word equation</div>
-      <div id="obs-text">Add a halogen and a halide to the flask to begin.</div>
+    <div class="card tile-card">
+      <div class="tile-head">
+        <div class="kicker">Spotting tile</div>
+        <button type="button" class="ghost-btn" id="btn-clear-tile">↺ Clear tile</button>
+      </div>
+
+      <div class="ceramic-tile">
+        <table class="tile-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>KCl(aq)</th>
+              <th>KBr(aq)</th>
+              <th>KI(aq)</th>
+            </tr>
+          </thead>
+          <tbody id="tile-body"></tbody>
+        </table>
+      </div>
+
+      <div class="tile-hint">
+        <span>Tap any well to test or replay</span>
+        <span id="tile-prog" style="font-weight:800;color:#e2e8f0;font-variant-numeric:tabular-nums">0 / 6 cross-tests</span>
+      </div>
+
+      <div class="ladder-box" id="ladder-box">
+        <div class="kicker" style="color:#86efac">Reactivity order proved</div>
+        <div class="ladder-order">
+          <span>Cl₂</span><span class="gt">&gt;</span><span>Br₂</span><span class="gt">&gt;</span><span>I₂</span>
+        </div>
+        <div class="ladder-note">A more reactive halogen displaces a less reactive halide. Reactivity decreases down Group 7.</div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="panel">
-    <div class="disp-bench-title">Results so far</div>
-    <p class="disp-bench-sub">Every combination you mix is recorded below. Fill the grid in to see the pattern of reactivity.</p>
-
-    <div class="results-grid">
-      <table>
-        <thead>
-          <tr id="results-head"></tr>
-        </thead>
-        <tbody id="results-body"></tbody>
-      </table>
-    </div>
-
-    <div class="conclusion" id="conclusion">
-      <div class="conclusion-head">Conclusion</div>
-      <div id="conclusion-text"></div>
-    </div>
-
-    <button class="reset" id="reset-disp">↻ Clear results</button>
-  </div>
-
-</div>
+</main>
 
 <script>
-(function(){
-  "use strict";
+(function () {
+  'use strict';
 
-  /* ===========================================================
-     SHARED DATA
-     =========================================================== */
-  const HALOGENS = {
-    fluorine: {
-      name: "Fluorine", formula: "F₂",
-      gasColour:    "#e8d33b",
-      liquidColour: "#f0c800",
-      solidColour:  "#fff2a8",
-      vapourColour: "#e8d33b",
-      melt: -220, boil: -188,
-      desc: "A pale yellow gas at room temperature. Liquefies bright yellow at -188 °C and freezes to a pale solid at -220 °C."
-    },
-    chlorine: {
-      name: "Chlorine", formula: "Cl₂",
-      gasColour:    "#5ea93a",
-      liquidColour: "#d4a01a",
-      solidColour:  "#e8d870",
-      vapourColour: "#5ea93a",
-      melt: -101, boil: -34,
-      desc: "A green gas at room temperature. Condenses to an amber-yellow liquid at -34 °C and a pale yellow solid at -101 °C."
-    },
-    bromine: {
-      name: "Bromine", formula: "Br₂",
-      gasColour:    "#d9701f",
-      liquidColour: "#b03a17",
-      solidColour:  "#7a2410",
-      vapourColour: "#d9701f",
-      melt: -7, boil: 59,
-      desc: "A red-brown liquid at room temperature. Freezes to a dark reddish-brown solid below -7 °C and boils to an orange gas above 59 °C."
-    },
-    iodine: {
-      name: "Iodine", formula: "I₂",
-      gasColour:    "#7a3d9a",
-      liquidColour: "#3a2440",
-      solidColour:  "#2d2236",
-      vapourColour: "#7a3d9a",
-      melt: 114, boil: 184,
-      desc: "A grey-black solid at room temperature. Sublimes on warming to give a purple vapour, without melting first under normal conditions."
-    }
-  };
-
-  /* ===========================================================
-     SCREEN ROUTING
-     =========================================================== */
   const $ = id => document.getElementById(id);
 
-  function showLanding() {
-    $("landing").classList.remove("hidden");
-    $("screen-id").classList.add("hidden");
-    $("screen-disp").classList.add("hidden");
-    $("back-btn").classList.add("hidden");
-    $("title").textContent = "Halogens Lab";
-    $("spec-text").textContent = "Group 7 · Edexcel iGCSE 2.5–2.7";
-  }
-  function showId() {
-    $("landing").classList.add("hidden");
-    $("screen-id").classList.remove("hidden");
-    $("screen-disp").classList.add("hidden");
-    $("back-btn").classList.remove("hidden");
-    $("title").textContent = "Identify the Halogen";
-    $("spec-text").textContent = "Spec 2.5–2.6 · Physical properties";
-    initId();
-  }
-  function showDisp() {
-    $("landing").classList.add("hidden");
-    $("screen-id").classList.add("hidden");
-    $("screen-disp").classList.remove("hidden");
-    $("back-btn").classList.remove("hidden");
-    $("title").textContent = "Displacement Reactions";
-    $("spec-text").textContent = "Spec 2.7 · Reactivity trend";
-    initDisp();
-  }
+  /* ===========================================================
+     SCIENCE DATA (Edexcel IGCSE Double Award C2.5 – C2.7)
+     =========================================================== */
+  const HALOGENS = {
+    F: {
+      key: 'F', name: 'Fluorine', formula: 'F₂',
+      melt: -220, boil: -188,
+      solidCol: '#fef9c3', solidEdge: '#eab308',
+      liqCol: '#facc15', liqTop: '#fef08a',
+      gasCol: '#fde047', vapCol: '#fef08a',
+      glow: 'rgba(253, 224, 71, 0.24)',
+      swatch: '#fde047',
+      roomNote: 'Pale yellow gas at room temperature.'
+    },
+    Cl: {
+      key: 'Cl', name: 'Chlorine', formula: 'Cl₂',
+      melt: -101, boil: -34,
+      solidCol: '#e9f59e', solidEdge: '#84cc16',
+      liqCol: '#d4a72c', liqTop: '#f5d061',
+      gasCol: '#74c648', vapCol: '#86efac',
+      glow: 'rgba(116, 198, 72, 0.26)',
+      swatch: '#74c648',
+      roomNote: 'Pale green gas at room temperature.'
+    },
+    Br: {
+      key: 'Br', name: 'Bromine', formula: 'Br₂',
+      melt: -7, boil: 59,
+      solidCol: '#7c2d12', solidEdge: '#c2410c',
+      liqCol: '#b83714', liqTop: '#ea580c',
+      gasCol: '#ea580c', vapCol: '#fb923c',
+      glow: 'rgba(234, 88, 12, 0.30)',
+      swatch: '#ea580c',
+      roomNote: 'Red-brown liquid at room temp; gives off orange-brown vapour.'
+    },
+    I: {
+      key: 'I', name: 'Iodine', formula: 'I₂',
+      melt: 114, boil: 184,
+      solidCol: '#33303d', solidEdge: '#94a3b8',
+      liqCol: '#4c1d63', liqTop: '#7e22ce',
+      gasCol: '#9333ea', vapCol: '#c084fc',
+      glow: 'rgba(168, 85, 247, 0.30)',
+      swatch: '#9333ea',
+      roomNote: 'Dark grey solid at room temp; sublimes on warming to purple vapour.'
+    }
+  };
+  const ID_ORDER_KEYS = ['F', 'Cl', 'Br', 'I'];
+  const SAMPLE_LETTERS = ['A', 'B', 'C', 'D'];
 
-  $("mode-id").onclick = showId;
-  $("mode-disp").onclick = showDisp;
-  $("back-btn").onclick = showLanding;
+  const AQU_HAL = {
+    Cl: { key: 'Cl', name: 'Chlorine water', formula: 'Cl₂(aq)', elem: 'chlorine', ion: 'Cl⁻', col: '#a3be4c', rgb: [163, 190, 76], label: 'pale green', rank: 3 },
+    Br: { key: 'Br', name: 'Bromine water',  formula: 'Br₂(aq)', elem: 'bromine',  ion: 'Br⁻', col: '#ea6a14', rgb: [234, 106, 20], label: 'orange',     rank: 2 },
+    I:  { key: 'I',  name: 'Iodine solution',formula: 'I₂(aq)',  elem: 'iodine',   ion: 'I⁻',  col: '#85400c', rgb: [133, 64, 12],  label: 'brown',      rank: 1 }
+  };
+  const AQU_X = {
+    Cl: { key: 'Cl', name: 'Potassium chloride', formula: 'KCl(aq)', salt: 'potassium chloride', ion: 'Cl⁻', halide: 'chloride', sym: 'KCl' },
+    Br: { key: 'Br', name: 'Potassium bromide',  formula: 'KBr(aq)', salt: 'potassium bromide',  ion: 'Br⁻', halide: 'bromide',  sym: 'KBr' },
+    I:  { key: 'I',  name: 'Potassium iodide',   formula: 'KI(aq)',  salt: 'potassium iodide',   ion: 'I⁻',  halide: 'iodide',   sym: 'KI'  }
+  };
+  const DISP_KEYS = ['Cl', 'Br', 'I'];
+
+  /* ===========================================================
+     MODE SWITCHING
+     =========================================================== */
+  let curMode = 'id';
+  function setMode(m) {
+    curMode = m;
+    $('view-id').classList.toggle('hidden', m !== 'id');
+    $('view-disp').classList.toggle('hidden', m !== 'disp');
+    $('tab-id').classList.toggle('on', m === 'id');
+    $('tab-disp').classList.toggle('on', m === 'disp');
+    $('tab-id').setAttribute('aria-selected', String(m === 'id'));
+    $('tab-disp').setAttribute('aria-selected', String(m === 'disp'));
+    if (m === 'id') drawIdFrame(0); else drawDispFrame(0);
+  }
+  $('tab-id').onclick = () => setMode('id');
+  $('tab-disp').onclick = () => setMode('disp');
 
   /* ===========================================================
      MODE 1 — IDENTIFY THE HALOGEN
      =========================================================== */
-  const ID_KEYS = ["fluorine", "chlorine", "bromine", "iodine"];
-  const ID_LABELS = ["A", "B", "C", "D"];
-  const TEMP_MIN = -250;
-  const TEMP_MAX = 113;
-  const TEMP_DEFAULT = 20;
+  const T_MIN = -240, T_MAX = 200;
+  // Piece-wise scale: [-240..-100] = bottom 30%, [-100..200] = top 70%
+  // Gives spacious drag control across room temp, Br2 (-7..59), and I2 (114..184)
+  function tToFrac(t) {
+    const c = Math.max(T_MIN, Math.min(T_MAX, t));
+    if (c <= -100) return ((c - T_MIN) / (-100 - T_MIN)) * 0.30;
+    return 0.30 + ((c - (-100)) / (T_MAX - (-100))) * 0.70;
+  }
+  function fracToT(f) {
+    const c = Math.max(0, Math.min(1, f));
+    if (c <= 0.30) return T_MIN + (c / 0.30) * (-100 - T_MIN);
+    return -100 + ((c - 0.30) / 0.70) * (T_MAX - (-100));
+  }
 
-  let id_order = [], id_resolved = [], id_active = -1, id_temp = TEMP_DEFAULT;
-  let id_tally = { correct: 0, wrong: 0 };
-  let id_thermoBound = false;
+  let idSamples = [], idResolved = [], idGuesses = [], idActive = 0, idTemp = 20;
+  let idCorrect = 0, idWrong = 0;
 
-  function shuffle(a) {
-    const b = a.slice();
-    for (let i = b.length - 1; i > 0; i--) {
+  // Particle puffs for gas / vapour animation inside ampoule
+  const puffs = Array.from({ length: 34 }, (_, i) => ({
+    u: (i * 0.2917) % 1,
+    v: (i * 0.6180) % 1,
+    r: 0.10 + (i % 5) * 0.032,
+    sp: 0.08 + (i % 7) * 0.022,
+    ph: i * 1.37
+  }));
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [b[i], b[j]] = [b[j], b[i]];
+      [a[i], a[j]] = [a[j], a[i]];
     }
-    return b;
+    return a;
   }
 
-  function initId() {
-    id_order = shuffle(ID_KEYS);
-    id_resolved = [null, null, null, null];
-    id_active = -1;
-    id_temp = TEMP_DEFAULT;
-    id_tally = { correct: 0, wrong: 0 };
-    if (!id_thermoBound) {
-      setupThermoDrag();
-      id_thermoBound = true;
-    }
-    renderIdAll();
+  function stateOf(h, t) {
+    if (t < h.melt) return 'solid';
+    if (t < h.boil) return 'liquid';
+    return 'gas';
   }
 
-  function stateAt(h, t) {
-    if (t < h.melt) return "solid";
-    if (t < h.boil) return "liquid";
-    return "gas";
-  }
-
-  function vapourFraction(h, t) {
-    if (t >= h.boil) return 1.0;
-    if (h === HALOGENS.iodine) {
-      if (t < 40) return 0;
-      return Math.min(1, (t - 40) / (h.boil - 40));
+  function vapourOf(h, t) {
+    if (t >= h.boil) return 1;
+    if (h.key === 'I') {
+      if (t < 42) return 0;
+      return Math.min(0.92, (t - 42) / (h.boil - 42));
     }
-    if (h === HALOGENS.bromine) {
-      if (t < 0) return 0;
-      return Math.min(1, (t - 0) / (h.boil - 0)) * 0.85;
+    if (h.key === 'Br') {
+      if (t < -2) return 0;
+      return Math.min(0.82, ((t + 2) / (h.boil + 2)) * 0.85);
     }
     return 0;
   }
 
-  function renderIdAll() {
-    renderIdTally();
-    renderIdSamples();
-    renderIdJar();
-    renderIdThermo();
-    renderIdIdentify();
+  function initId() {
+    idSamples = shuffle(ID_ORDER_KEYS);
+    idResolved = [null, null, null, null];
+    idGuesses = [null, null, null, null];
+    idActive = 0;
+    idTemp = 20;
+    idCorrect = 0;
+    idWrong = 0;
+    syncIdUI();
   }
 
-  function renderIdTally() {
-    $("t-correct").textContent = id_tally.correct;
-    $("t-wrong").textContent   = id_tally.wrong;
-  }
+  function syncIdUI() {
+    $('sc-ok').textContent = idCorrect;
+    $('sc-no').textContent = idWrong;
 
-  function renderIdSamples() {
-    const root = $("samples");
-    root.innerHTML = "";
+    const h = HALOGENS[idSamples[idActive]];
+    const st = stateOf(h, idTemp);
+    const vf = vapourOf(h, idTemp);
+    const res = idResolved[idActive];
+
+    $('v-letter').textContent = SAMPLE_LETTERS[idActive];
+    $('v-title').textContent = res ? `Sample ${SAMPLE_LETTERS[idActive]} · ${h.name} (${h.formula})` : `Sample ${SAMPLE_LETTERS[idActive]}`;
+    $('v-state').textContent = st.toUpperCase();
+    $('v-sdot').style.background = st === 'gas' ? h.gasCol : st === 'liquid' ? h.liqCol : h.solidCol;
+    $('v-sdot').style.color = $('v-sdot').style.background;
+
+    const vapEl = $('v-vap');
+    if (st !== 'gas' && vf > 0.12) {
+      vapEl.textContent = h.key === 'I' ? 'Purple vapour subliming' : 'Orange-brown fumes';
+      vapEl.classList.add('show');
+    } else {
+      vapEl.classList.remove('show');
+    }
+
+    // Thermometer readout & presets
+    const tR = Math.round(idTemp);
+    $('t-val').textContent = `${tR < 0 ? '−' + Math.abs(tR) : tR} °C`;
+    $('t-val').style.color = tR >= 100 ? '#f87171' : tR >= 30 ? '#fb923c' : tR >= -20 ? '#f8fafc' : '#60a5fa';
+    document.querySelectorAll('#t-presets .preset-btn').forEach(b => {
+      b.classList.toggle('on', Math.abs(+b.dataset.t - tR) <= 2);
+    });
+    renderThermoSVG();
+
+    // Sample selector chips
+    const sg = $('sample-grid');
+    sg.innerHTML = '';
     for (let i = 0; i < 4; i++) {
-      const btn = document.createElement("button");
-      btn.className = "sample-btn";
-      if (i === id_active && id_resolved[i] === null) btn.classList.add("active");
-      if (id_resolved[i] !== null) btn.classList.add("done", id_resolved[i]);
-      const h = HALOGENS[id_order[i]];
-      const showColour = id_resolved[i] !== null;
-      const swatchColour = h.gasColour === h.liquidColour ? h.gasColour : h.liquidColour;
-      btn.innerHTML = `
-        <span class="sample-dot" style="${showColour ? `background:${swatchColour};` : ""}"></span>
-        <span>Sample ${ID_LABELS[i]}</span>
-        ${id_resolved[i] === "correct" ? '<span class="status">✓ DONE</span>' :
-          id_resolved[i] === "wrong"   ? '<span class="status">✗ WRONG</span>' : ''}
+      const sh = HALOGENS[idSamples[i]];
+      const r = idResolved[i];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sample-chip' + (i === idActive ? ' active' : '') + (r ? ' ' + r : '');
+      const dotStyle = r ? `background:${sh.swatch};border-color:rgba(255,255,255,0.6);color:#0b0f17` : '';
+      b.innerHTML = `
+        <span class="sc-dot" style="${dotStyle}">${r ? '' : SAMPLE_LETTERS[i]}</span>
+        <span class="sc-main">Sample ${SAMPLE_LETTERS[i]}</span>
+        <span class="sc-sub">${r === 'correct' ? sh.formula + ' ✓' : r === 'wrong' ? sh.formula + ' ✗' : (i === idActive ? '<span class="sc-viewing">Viewing</span>' : '')}</span>
       `;
-      btn.onclick = () => selectIdSample(i);
-      root.appendChild(btn);
+      b.onclick = () => { idActive = i; idTemp = 20; syncIdUI(); };
+      sg.appendChild(b);
     }
-  }
 
-  function selectIdSample(i) {
-    if (id_resolved[i] !== null) return;
-    id_active = i;
-    id_temp = TEMP_DEFAULT;
-    renderIdAll();
-  }
+    // Guess buttons
+    $('guess-kicker').textContent = res ? `Sample ${SAMPLE_LETTERS[idActive]} identified` : `Identify Sample ${SAMPLE_LETTERS[idActive]}`;
+    const gg = $('guess-grid');
+    gg.innerHTML = '';
+    ID_ORDER_KEYS.forEach(k => {
+      const opt = HALOGENS[k];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'guess-btn';
+      b.disabled = res !== null;
+      if (res !== null && k === h.key) {
+        b.style.borderColor = 'var(--good)';
+        b.style.background = 'var(--good-bg)';
+        b.style.opacity = '1';
+      } else if (res === 'wrong' && k === idGuesses[idActive]) {
+        b.style.borderColor = 'var(--bad)';
+        b.style.background = 'var(--bad-bg)';
+        b.style.opacity = '0.9';
+      }
+      b.innerHTML = `<span class="g-name">${opt.name}</span><span class="g-form">${opt.formula}</span>`;
+      b.onclick = () => commitGuess(k);
+      gg.appendChild(b);
+    });
 
-  function renderIdJar() {
-    const svg = $("jar-svg");
-    const heading = $("sample-heading");
-
-    if (id_active === -1) {
-      heading.textContent = "Pick a sample to begin";
-      svg.innerHTML = `<text x="150" y="190" text-anchor="middle" font-family="Inter" font-size="14" fill="#8892a0">No sample selected</text>`;
-      return;
-    }
-    heading.textContent = `Sample ${ID_LABELS[id_active]}`;
-
-    const h = HALOGENS[id_order[id_active]];
-    const state = stateAt(h, id_temp);
-    const vapFrac = vapourFraction(h, id_temp);
-    const jarLeft = 70, jarRight = 230, jarTop = 80, jarBot = 340;
-    const jarW = jarRight - jarLeft;
-    const jarH = jarBot - jarTop;
-    let contentSVG = "", vapourSVG = "";
-
-    if (state === "solid") {
-      const c = h.solidColour;
-      const isFluorineSolid = h === HALOGENS.fluorine;
-      const op = isFluorineSolid ? 0.5 : 1.0;
-      contentSVG = `
-        <rect x="${jarLeft+15}" y="${jarBot-50}" width="40" height="35" fill="${c}" opacity="${op}" transform="rotate(7 ${jarLeft+35} ${jarBot-32})"/>
-        <rect x="${jarLeft+60}" y="${jarBot-42}" width="50" height="28" fill="${c}" opacity="${op}" transform="rotate(-4 ${jarLeft+85} ${jarBot-28})"/>
-        <rect x="${jarLeft+115}" y="${jarBot-48}" width="35" height="32" fill="${c}" opacity="${op}" transform="rotate(12 ${jarLeft+132} ${jarBot-32})"/>
-        <rect x="${jarLeft+30}" y="${jarBot-22}" width="120" height="12" fill="${c}" opacity="${op}"/>
-      `;
-    } else if (state === "liquid") {
-      const fillFrac = 0.32;
-      const poolTop = jarBot - jarH * fillFrac;
-      contentSVG = `
-        <rect x="${jarLeft+2}" y="${poolTop}" width="${jarW-4}" height="${jarBot - poolTop - 2}" fill="${h.liquidColour}"/>
-        <ellipse cx="${(jarLeft+jarRight)/2}" cy="${poolTop}" rx="${(jarW-4)/2}" ry="6" fill="${h.liquidColour}" opacity="0.6"/>
+    // Verdict
+    const vb = $('verdict-box');
+    if (res) {
+      vb.className = 'verdict-box show ' + res;
+      const mpTxt = h.melt < 0 ? '−' + Math.abs(h.melt) : h.melt;
+      const bpTxt = h.boil < 0 ? '−' + Math.abs(h.boil) : h.boil;
+      vb.innerHTML = `
+        <div class="v-top">
+          <span class="v-head">${res === 'correct' ? '✓ Correct — ' : '✗ It was '}${h.name} (${h.formula})</span>
+          <span class="v-mpbp">MP ${mpTxt}° · BP ${bpTxt}°</span>
+        </div>
+        <div class="v-line">${h.roomNote}</div>
       `;
     } else {
-      contentSVG = `<rect x="${jarLeft+2}" y="${jarTop+2}" width="${jarW-4}" height="${jarH-4}" fill="${h.gasColour}" opacity="0.55"/>`;
+      vb.className = 'verdict-box';
     }
 
-    if (vapFrac > 0 && state !== "gas") {
-      const op = Math.min(0.7, vapFrac * 0.7);
-      const vapTop = state === "liquid" ? jarBot - jarH * 0.32 - 5 : jarBot - 60;
-      vapourSVG = `<rect x="${jarLeft+2}" y="${jarTop+2}" width="${jarW-4}" height="${vapTop - jarTop}" fill="${h.vapourColour}" opacity="${op}"/>`;
-    }
-
-    svg.innerHTML = `
-      <ellipse cx="150" cy="358" rx="85" ry="6" fill="#000" opacity="0.08"/>
-      <rect x="${jarLeft}" y="${jarTop}" width="${jarW}" height="${jarH}" fill="#f7f9fb" stroke="#9aa4b0" stroke-width="2" rx="6"/>
-      ${vapourSVG}
-      ${contentSVG}
-      <rect x="${jarLeft}" y="${jarTop}" width="${jarW}" height="${jarH}" fill="none" stroke="#15191f" stroke-width="2.5" rx="6"/>
-      <line x1="${jarLeft+10}" y1="${jarTop+15}" x2="${jarLeft+10}" y2="${jarBot-40}" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
-      <rect x="${jarLeft+30}" y="${jarTop-25}" width="${jarW-60}" height="25" fill="#f7f9fb" stroke="#15191f" stroke-width="2.5"/>
-      <rect x="${jarLeft+20}" y="${jarTop-42}" width="${jarW-40}" height="20" fill="#15191f" rx="3"/>
-      <text x="150" y="${jarTop-28}" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#fff" letter-spacing="2">${ID_LABELS[id_active]}</text>
-      <text x="150" y="${jarBot+25}" text-anchor="middle" font-family="Inter" font-size="13" font-weight="600" fill="#5b6470">${state.toUpperCase()}</text>
-    `;
+    // Group 7 trend card unlocks once all 4 solved
+    const allSolved = idResolved.every(Boolean);
+    $('trend-box').classList.toggle('show', allSolved);
   }
 
-  const THERMO_YTOP = 30;
-  const THERMO_YBOT = 400;
-  const THERMO_BULB_Y = 430;
-  const THERMO_TUBE_X = 45;
-
-  function yForT(t) {
-    const f = (t - TEMP_MIN) / (TEMP_MAX - TEMP_MIN);
-    return THERMO_YBOT - f * (THERMO_YBOT - THERMO_YTOP);
-  }
-  function tForY(y) {
-    const f = (THERMO_YBOT - y) / (THERMO_YBOT - THERMO_YTOP);
-    return TEMP_MIN + f * (TEMP_MAX - TEMP_MIN);
+  function commitGuess(k) {
+    if (idResolved[idActive] !== null) return;
+    idGuesses[idActive] = k;
+    const ok = k === idSamples[idActive];
+    idResolved[idActive] = ok ? 'correct' : 'wrong';
+    if (ok) idCorrect++; else idWrong++;
+    syncIdUI();
   }
 
-  function renderIdThermo() {
-    const svg = $("thermo-svg");
-    $("thermo-readout").textContent = `${Math.round(id_temp)} °C`;
-    const tCap = Math.max(TEMP_MIN, Math.min(TEMP_MAX, id_temp));
-    const mercTop = yForT(tCap);
-    let ticks = "";
-    for (let t = -250; t <= 100; t += 50) {
-      const y = yForT(t);
-      const isMajor = (t % 100 === 0);
-      const len = isMajor ? 9 : 5;
-      ticks += `<line x1="${THERMO_TUBE_X+8}" y1="${y}" x2="${THERMO_TUBE_X+8+len}" y2="${y}" stroke="#15191f" stroke-width="${isMajor ? 1.6 : 1}"/>`;
-      if (isMajor) {
-        ticks += `<text x="${THERMO_TUBE_X+22}" y="${y+3.5}" font-family="Inter" font-size="10" font-weight="700" fill="#15191f">${t}</text>`;
-      }
-    }
-    const mercColour = id_temp >= 100 ? "#c63a3a" : id_temp >= 0 ? "#e2701a" : id_temp >= -100 ? "#1c6dd0" : "#5a8edb";
-    const knobY = mercTop;
-    svg.innerHTML = `
-      <rect x="${THERMO_TUBE_X-5}" y="${THERMO_YTOP-8}" width="12" height="${THERMO_BULB_Y - THERMO_YTOP + 8}" fill="#f7f9fb" stroke="#15191f" stroke-width="1.8" rx="6"/>
-      <rect x="${THERMO_TUBE_X-3}" y="${mercTop}" width="8" height="${THERMO_BULB_Y - mercTop + 2}" fill="${mercColour}"/>
-      <circle cx="${THERMO_TUBE_X+1}" cy="${THERMO_BULB_Y}" r="16" fill="${mercColour}" stroke="#15191f" stroke-width="1.8"/>
-      ${ticks}
-      <circle cx="${THERMO_TUBE_X+1}" cy="${knobY}" r="9" fill="#fff" stroke="#15191f" stroke-width="2"/>
-      <circle cx="${THERMO_TUBE_X+1}" cy="${knobY}" r="3" fill="${mercColour}"/>
-    `;
-  }
-
-  function setupThermoDrag() {
-    const el = $("thermo");
-    let dragging = false;
-    function update(evt) {
-      const rect = el.getBoundingClientRect();
-      const ev = evt.touches ? evt.touches[0] : evt;
-      const yInRect = ev.clientY - rect.top;
-      const svgY = (yInRect / rect.height) * 460;
-      const clampedY = Math.max(THERMO_YTOP, Math.min(THERMO_YBOT, svgY));
-      id_temp = tForY(clampedY);
-      renderIdJar();
-      renderIdThermo();
-    }
-    el.addEventListener("mousedown", e => { dragging = true; update(e); e.preventDefault(); });
-    window.addEventListener("mousemove", e => { if (dragging) update(e); });
-    window.addEventListener("mouseup", () => { dragging = false; });
-    el.addEventListener("touchstart", e => { dragging = true; update(e); e.preventDefault(); }, { passive: false });
-    window.addEventListener("touchmove", e => { if (dragging) { update(e); e.preventDefault(); } }, { passive: false });
-    window.addEventListener("touchend", () => { dragging = false; });
-    el.addEventListener("wheel", e => {
-      e.preventDefault();
-      const delta = e.deltaY > 0 ? -5 : 5;
-      id_temp = Math.max(TEMP_MIN, Math.min(TEMP_MAX, id_temp + delta));
-      renderIdJar();
-      renderIdThermo();
-    }, { passive: false });
-  }
-
-  function renderIdIdentify() {
-    const grid = $("id-grid");
-    const verdict = $("verdict");
-    verdict.classList.remove("show");
-    if (id_active === -1 || id_resolved[id_active] !== null) {
-      if (id_active !== -1 && id_resolved[id_active] !== null) {
-        const h = HALOGENS[id_order[id_active]];
-        const isCorrect = id_resolved[id_active] === "correct";
-        verdict.className = "verdict show " + (isCorrect ? "correct" : "wrong");
-        verdict.innerHTML = `
-          <div class="verdict-head">${isCorrect ? "✓ Correct" : "✗ Not quite"}</div>
-          Sample ${ID_LABELS[id_active]} was <strong>${h.name} (${h.formula})</strong>. ${h.desc}
-        `;
-        grid.innerHTML = `<div class="empty">Pick another sample.</div>`;
-        return;
-      }
-      grid.innerHTML = `<div class="empty">Choose a sample first.</div>`;
-      return;
-    }
-    grid.innerHTML = "";
-    ID_KEYS.forEach(k => {
-      const h = HALOGENS[k];
-      const b = document.createElement("button");
-      b.className = "id-btn";
-      b.innerHTML = `${h.name}<span class="formula">${h.formula}</span>`;
-      b.onclick = () => commitIdGuess(k);
-      grid.appendChild(b);
+  // Thermometer SVG & pointer drag
+  const TH_TOP = 18, TH_BOT = 276, TH_BULB = 298, TH_X = 30;
+  function yOfT(t) { return TH_BOT - tToFrac(t) * (TH_BOT - TH_TOP); }
+  function renderThermoSVG() {
+    const svg = $('t-svg');
+    const y = yOfT(idTemp);
+    const col = idTemp >= 100 ? '#ef4444' : idTemp >= 30 ? '#f97316' : idTemp >= -20 ? '#e11d48' : '#38bdf8';
+    const marks = [-240, -180, -100, -40, 20, 100, 200];
+    let ticks = '';
+    marks.forEach(m => {
+      const ty = yOfT(m);
+      const isRoom = m === 20;
+      const lbl = m < 0 ? '−' + Math.abs(m) : String(m);
+      ticks += `<line x1="${TH_X + 10}" y1="${ty.toFixed(1)}" x2="${TH_X + (isRoom ? 22 : 17)}" y2="${ty.toFixed(1)}" stroke="${isRoom ? '#facc15' : 'rgba(255,255,255,0.35)'}" stroke-width="${isRoom ? 2 : 1.2}"/>`;
+      ticks += `<text x="${TH_X + 25}" y="${(ty + 4).toFixed(1)}" font-family="Barlow,sans-serif" font-size="${isRoom ? 12 : 11}" font-weight="${isRoom ? 800 : 700}" fill="${isRoom ? '#facc15' : '#94a3b8'}">${lbl}°</text>`;
     });
+    svg.innerHTML = `
+      <rect x="${TH_X - 7}" y="${TH_TOP - 8}" width="14" height="${TH_BULB - TH_TOP + 8}" rx="7" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.38)" stroke-width="1.8"/>
+      <rect x="${TH_X - 4}" y="${y.toFixed(1)}" width="8" height="${(TH_BULB - y + 4).toFixed(1)}" rx="4" fill="${col}"/>
+      <circle cx="${TH_X}" cy="${TH_BULB}" r="14" fill="${col}" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+      <circle cx="${TH_X - 4}" cy="${TH_BULB - 4}" r="3.5" fill="rgba(255,255,255,0.45)"/>
+      ${ticks}
+      <circle cx="${TH_X}" cy="${y.toFixed(1)}" r="10.5" fill="#0b0f17" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="${TH_X}" cy="${y.toFixed(1)}" r="4" fill="${col}"/>
+    `;
   }
 
-  function commitIdGuess(key) {
-    if (id_active === -1 || id_resolved[id_active] !== null) return;
-    const truth = id_order[id_active];
-    const isCorrect = key === truth;
-    id_resolved[id_active] = isCorrect ? "correct" : "wrong";
-    if (isCorrect) id_tally.correct++; else id_tally.wrong++;
-    renderIdAll();
-  }
+  (function bindThermo() {
+    const tr = $('t-track');
+    let drag = false;
+    function setFromClientY(cy) {
+      const r = tr.getBoundingClientRect();
+      const svgY = ((cy - r.top) / r.height) * 320;
+      const frac = (TH_BOT - Math.max(TH_TOP, Math.min(TH_BOT, svgY))) / (TH_BOT - TH_TOP);
+      idTemp = fracToT(frac);
+      syncIdUI();
+    }
+    tr.addEventListener('pointerdown', e => {
+      drag = true;
+      tr.setPointerCapture(e.pointerId);
+      setFromClientY(e.clientY);
+    });
+    tr.addEventListener('pointermove', e => { if (drag) setFromClientY(e.clientY); });
+    const stop = () => { drag = false; };
+    tr.addEventListener('pointerup', stop);
+    tr.addEventListener('pointercancel', stop);
+    tr.addEventListener('wheel', e => {
+      e.preventDefault();
+      idTemp = Math.max(T_MIN, Math.min(T_MAX, idTemp + (e.deltaY > 0 ? -6 : 6)));
+      syncIdUI();
+    }, { passive: false });
 
-  $("reset-id").onclick = initId;
+    document.querySelectorAll('#t-presets .preset-btn').forEach(b => {
+      b.onclick = () => { idTemp = +b.dataset.t; syncIdUI(); };
+    });
+    $('btn-reshuffle').onclick = initId;
+  })();
+
+  // Animated glass ampoule canvas (Mode 1)
+  const idCv = $('id-cv'), idCtx = idCv.getContext('2d');
+  let idAnimTime = 0;
+
+  function drawIdFrame(dt) {
+    idAnimTime += dt;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rw = idCv.clientWidth, rh = idCv.clientHeight;
+    if (rw < 20 || rh < 20) return;
+    const tw = Math.round(rw * dpr), th = Math.round(rh * dpr);
+    if (idCv.width !== tw || idCv.height !== th) { idCv.width = tw; idCv.height = th; }
+
+    const ctx = idCtx;
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, rw, rh);
+
+    const h = HALOGENS[idSamples[idActive]];
+    const st = stateOf(h, idTemp);
+    const vf = vapourOf(h, idTemp);
+
+    // Subtle coloured backlight aura behind glass jar
+    const aura = ctx.createRadialGradient(rw * 0.5, rh * 0.54, 16, rw * 0.5, rh * 0.54, Math.min(rw, rh) * 0.52);
+    aura.addColorStop(0, h.glow);
+    aura.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, rw, rh);
+
+    // Ampoule geometry
+    const jarH = Math.min(rh * 0.72, 310);
+    const jarW = Math.min(rw * 0.56, jarH * 0.64);
+    const jx = (rw - jarW) * 0.5;
+    const jy = (rh - jarH) * 0.54 + 6;
+    const rad = Math.min(22, jarW * 0.14);
+
+    // Soft floor shadow
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.beginPath();
+    ctx.ellipse(rw * 0.5, jy + jarH + 10, jarW * 0.48, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Helper: rounded jar body path
+    function jarPath() {
+      ctx.beginPath();
+      ctx.moveTo(jx + rad, jy);
+      ctx.arcTo(jx + jarW, jy, jx + jarW, jy + jarH, rad);
+      ctx.arcTo(jx + jarW, jy + jarH, jx, jy + jarH, rad);
+      ctx.arcTo(jx, jy + jarH, jx, jy, rad);
+      ctx.arcTo(jx, jy, jx + jarW, jy, rad);
+      ctx.closePath();
+    }
+
+    // Back glass wall
+    jarPath();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+    ctx.fill();
+
+    // Clipped contents inside the sealed ampoule
+    ctx.save();
+    jarPath();
+    ctx.clip();
+
+    // 1. Gas or rising vapour plumes
+    if (st === 'gas' || vf > 0.02) {
+      const baseAlpha = st === 'gas' ? 0.42 : vf * 0.32;
+      const gFill = ctx.createLinearGradient(0, jy, 0, jy + jarH);
+      if (st === 'gas') {
+        gFill.addColorStop(0, h.gasCol);
+        gFill.addColorStop(1, h.gasCol);
+      } else {
+        gFill.addColorStop(0, 'rgba(0,0,0,0)');
+        gFill.addColorStop(0.35, h.vapCol);
+        gFill.addColorStop(1, h.vapCol);
+      }
+      ctx.globalAlpha = baseAlpha;
+      ctx.fillStyle = gFill;
+      ctx.fillRect(jx, jy, jarW, jarH);
+
+      // Animated swirling vapour puffs
+      const speedMul = st === 'gas' ? 1.0 : 0.45 + vf * 0.65;
+      const puffAlpha = st === 'gas' ? 0.34 : vf * 0.38;
+      const yBottom = st === 'liquid' ? jy + jarH * 0.64 : st === 'solid' ? jy + jarH * 0.80 : jy + jarH;
+      const ySpan = Math.max(40, yBottom - jy);
+      for (let i = 0; i < puffs.length; i++) {
+        const p = puffs[i];
+        const rise = (p.v - idAnimTime * p.sp * speedMul) % 1;
+        const normY = rise < 0 ? rise + 1 : rise;
+        const py = jy + normY * ySpan;
+        const drift = Math.sin(idAnimTime * (0.9 + p.sp * 3) + p.ph) * jarW * 0.14;
+        const px = jx + (0.14 + p.u * 0.72) * jarW + drift;
+        const pr = jarW * p.r;
+        const fade = st === 'gas' ? 1 : Math.pow(normY, 0.65);
+        const rg = ctx.createRadialGradient(px, py, 1, px, py, pr);
+        rg.addColorStop(0, st === 'gas' ? h.gasCol : h.vapCol);
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalAlpha = puffAlpha * fade;
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.arc(px, py, pr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // 2. Liquid pool with animated gently rippling meniscus
+    if (st === 'liquid') {
+      const liqY = jy + jarH * 0.64;
+      const waveA = 2.5 + Math.max(0, (idTemp - h.melt) / Math.max(1, h.boil - h.melt)) * 2.5;
+      const lg = ctx.createLinearGradient(0, liqY, 0, jy + jarH);
+      lg.addColorStop(0, h.liqTop);
+      lg.addColorStop(0.22, h.liqCol);
+      lg.addColorStop(1, h.liqCol);
+      ctx.fillStyle = lg;
+      ctx.beginPath();
+      ctx.moveTo(jx, jy + jarH);
+      ctx.lineTo(jx, liqY);
+      for (let s = 0; s <= 24; s++) {
+        const f = s / 24;
+        const wx = jx + f * jarW;
+        const wy = liqY + Math.sin(f * Math.PI * 2.2 + idAnimTime * 2.6) * waveA * Math.sin(f * Math.PI);
+        ctx.lineTo(wx, wy);
+      }
+      ctx.lineTo(jx + jarW, jy + jarH);
+      ctx.closePath();
+      ctx.fill();
+
+      // Meniscus sheen
+      ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let s = 0; s <= 24; s++) {
+        const f = s / 24;
+        const wx = jx + f * jarW;
+        const wy = liqY + Math.sin(f * Math.PI * 2.2 + idAnimTime * 2.6) * waveA * Math.sin(f * Math.PI);
+        if (s === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+      }
+      ctx.stroke();
+    }
+
+    // 3. Faceted crystalline solid chunks at bottom of ampoule
+    if (st === 'solid') {
+      const crystals = [
+        { cx: 0.24, cy: 0.89, w: 0.24, h: 0.14, rot: -0.22 },
+        { cx: 0.50, cy: 0.90, w: 0.28, h: 0.15, rot: 0.10 },
+        { cx: 0.74, cy: 0.88, w: 0.23, h: 0.14, rot: 0.28 },
+        { cx: 0.36, cy: 0.81, w: 0.20, h: 0.12, rot: 0.16 },
+        { cx: 0.62, cy: 0.80, w: 0.21, h: 0.12, rot: -0.18 },
+        { cx: 0.49, cy: 0.74, w: 0.16, h: 0.10, rot: 0.06 }
+      ];
+      const jitter = Math.max(0.15, (idTemp - T_MIN) / Math.max(1, h.melt - T_MIN)) * 0.8;
+      crystals.forEach((c, idx) => {
+        const px = jx + c.cx * jarW + Math.sin(idAnimTime * 18 + idx * 2.1) * jitter * 0.4;
+        const py = jy + c.cy * jarH + Math.cos(idAnimTime * 16 + idx * 1.7) * jitter * 0.3;
+        const cw = c.w * jarW, ch = c.h * jarH;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(c.rot);
+        ctx.beginPath();
+        ctx.moveTo(-cw * 0.5, ch * 0.25);
+        ctx.lineTo(-cw * 0.25, -ch * 0.52);
+        ctx.lineTo(cw * 0.32, -ch * 0.44);
+        ctx.lineTo(cw * 0.52, ch * 0.18);
+        ctx.lineTo(cw * 0.12, ch * 0.52);
+        ctx.closePath();
+        ctx.fillStyle = h.solidCol;
+        ctx.fill();
+        // Metallic facet gleam (especially nice on grey-black I2!)
+        const gleam = ctx.createLinearGradient(-cw * 0.5, -ch * 0.5, cw * 0.5, ch * 0.5);
+        gleam.addColorStop(0, h.key === 'I' ? 'rgba(226,232,240,0.42)' : 'rgba(255,255,255,0.28)');
+        gleam.addColorStop(0.5, 'rgba(255,255,255,0)');
+        gleam.addColorStop(1, 'rgba(0,0,0,0.35)');
+        ctx.fillStyle = gleam;
+        ctx.fill();
+        ctx.strokeStyle = h.solidEdge;
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+    ctx.restore();
+
+    // Front glass reflections & rim
+    jarPath();
+    ctx.strokeStyle = 'rgba(226, 232, 240, 0.58)';
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+
+    // Crisp left specular streak
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(jx + 11, jy + 18);
+    ctx.lineTo(jx + 11, jy + jarH - 22);
+    ctx.stroke();
+
+    // Subtle right rim reflection
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(jx + jarW - 9, jy + 26);
+    ctx.lineTo(jx + jarW - 9, jy + jarH - 28);
+    ctx.stroke();
+
+    // Glass neck + brushed dark lab stopper with sample letter
+    const neckW = jarW * 0.44, neckH = 22;
+    const neckX = (rw - neckW) * 0.5, neckY = jy - neckH + 2;
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.strokeStyle = 'rgba(226,232,240,0.55)';
+    ctx.lineWidth = 2.2;
+    ctx.fillRect(neckX, neckY, neckW, neckH);
+    ctx.strokeRect(neckX, neckY, neckW, neckH);
+
+    const capW = neckW + 18, capH = 24;
+    const capX = (rw - capW) * 0.5, capY = neckY - capH + 5;
+    const capG = ctx.createLinearGradient(capX, capY, capX + capW, capY);
+    capG.addColorStop(0, '#1e293b');
+    capG.addColorStop(0.5, '#334155');
+    capG.addColorStop(1, '#0f172a');
+    ctx.fillStyle = capG;
+    ctx.beginPath();
+    ctx.roundRect(capX, capY, capW, capH, 6);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#fff';
+    ctx.font = '900 14px "Barlow Condensed", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(SAMPLE_LETTERS[idActive], rw * 0.5, capY + capH * 0.52);
+
+    ctx.restore();
+  }
 
   /* ===========================================================
-     MODE 2 — DISPLACEMENT
+     MODE 2 — DISPLACEMENT REACTIONS
      =========================================================== */
-  // Reactivity ladder, most reactive first: chlorine > bromine > iodine.
-  // Each halogen has the colour its aqueous solution takes and the word used
-  // to describe that colour in the observation.
-  const ALL_HALOGENS = {
-    Cl: { name: "Chlorine water",   formula: "Cl₂(aq)", colour: "#9aa84a", textColour: "pale yellow-green", element: "chlorine" },
-    Br: { name: "Bromine water",    formula: "Br₂(aq)", colour: "#c46a1f", textColour: "orange", element: "bromine" },
-    I:  { name: "Iodine solution",  formula: "I₂(aq)",  colour: "#7a4a1c", textColour: "brown", element: "iodine" }
-  };
-  const ALL_HALIDES = {
-    Cl: { name: "Potassium chloride",  formula: "KCl(aq)", element: "chloride", salt: "potassium chloride" },
-    Br: { name: "Potassium bromide",   formula: "KBr(aq)", element: "bromide", salt: "potassium bromide" },
-    I:  { name: "Potassium iodide",    formula: "KI(aq)",  element: "iodide", salt: "potassium iodide" }
-  };
-  // Reactivity ranking (higher = more reactive). Drives every outcome.
-  const REACTIVITY = { Cl: 3, Br: 2, I: 1 };
-
-  const DISP_KEYS = ["Cl", "Br", "I"];
-  let DISP_HALOGENS = [];
-  let DISP_HALIDES = [];
-
-  function buildReagentSets() {
-    DISP_HALOGENS = DISP_KEYS.map(k => ({ key: k, ...ALL_HALOGENS[k] }));
-    DISP_HALIDES  = DISP_KEYS.map(k => ({ key: k, ...ALL_HALIDES[k] }));
-  }
-
-  function outcomeFor(halogenKey, halideKey) {
-    const halogen = ALL_HALOGENS[halogenKey];
-    const halide  = ALL_HALIDES[halideKey];
-
-    // word-equation left-hand side is always halogen + halide salt
-    const wordLHS = `${halogen.element} + ${halide.salt}`;
-
-    if (halogenKey === halideKey) {
-      return {
-        reacts: false,
-        sameHalogen: true,
-        productColour: halogen.colour,
-        productText: `The solution stays the same colour — you have added ${halogen.name.toLowerCase()} to a solution of its own halide, so there is nothing to displace.`,
-        wordLHS,
-        wordRHS: "no reaction"
-      };
-    }
-
-    if (REACTIVITY[halogenKey] > REACTIVITY[halideKey]) {
-      const displaced = ALL_HALOGENS[halideKey];          // the freed halogen
-      const newSalt = `potassium ${halogen.element.replace(/ine$/, "ide")}`; // chlorine→chloride etc.
-      return {
-        reacts: true,
-        productColour: displaced.colour,
-        productText: `The solution turns ${displaced.textColour}. ${halogen.name} has displaced ${displaced.element} from the ${halide.salt}.`,
-        wordLHS,
-        wordRHS: `${newSalt} + ${displaced.element}`,
-        displacedKey: halideKey
-      };
-    }
-
-    // Less reactive halogen can't displace
-    return {
-      reacts: false,
-      productColour: halogen.colour,
-      productText: `No reaction. ${halogen.name} is not reactive enough to displace ${halide.element} from its salt, so the solution just takes on the colour of the added ${halogen.element}.`,
-      wordLHS,
-      wordRHS: "no reaction"
-    };
-  }
-
-  // State
-  let disp_selectedHalogen = null;
-  let disp_selectedHalide = null;
-  let disp_lastResult = null;
-  let disp_rhsRevealed = false;
-  let disp_results = {};  // key "Cl-Br" -> outcome cached
+  let selHal = null, selX = null, lastOut = null, rhsRevealed = false, eqFmt = 'word';
+  const tileResults = {}; // "Cl-Br" -> outcome
   let touchDrag = null;
 
-  let disp_dropBound = false;
-  function initDisp() {
-    buildReagentSets();
-    disp_selectedHalogen = null;
-    disp_selectedHalide = null;
-    disp_lastResult = null;
-    disp_results = {};
-    if (!disp_dropBound) {
-      setupFlaskDrop();
-      disp_dropBound = true;
+  // Fluid animation state inside conical flask
+  let flLevel = 0, flTargetLevel = 0;
+  let flColFrom = [180, 210, 230], flColTo = [180, 210, 230], flMixT = 1;
+  let flPourT = 0, flPourCol = '#cbd5e1', flSwirlT = 0;
+  let dispAnimTime = 0;
+
+  function computeOutcome(hKey, xKey) {
+    const H = AQU_HAL[hKey], X = AQU_X[xKey];
+    const wordLHS = `${H.elem} + ${X.salt}`;
+    const symLHS  = `${H.key}₂ + 2${X.sym}`;
+    const ionLHS  = `${H.key}₂ + 2${X.ion}`;
+
+    if (hKey === xKey) {
+      return {
+        hKey, xKey, reacts: false, same: true,
+        col: H.col, rgb: H.rgb, label: H.label,
+        wordLHS, wordRHS: 'no reaction',
+        symLHS,  symRHS: 'no reaction',
+        ionLHS,  ionRHS: 'no reaction',
+        obs: `Stays ${H.label} — same halogen, nothing to displace.`
+      };
     }
-    renderDispAll();
-  }
-
-  function renderDispAll() {
-    renderDispReagents();
-    renderDispVessel();
-    renderDispObs();
-    renderDispResults();
-  }
-
-  // A small beaker SVG with liquid of a given colour (or empty/clear for halides)
-  function beakerSVG(colour, opacity) {
-    const fill = colour
-      ? `<path d="M 10 32 L 10 52 Q 10 58 16 58 L 40 58 Q 46 58 46 52 L 46 32 Z" fill="${colour}" opacity="${opacity}"/>`
-      : `<path d="M 10 38 L 10 52 Q 10 58 16 58 L 40 58 Q 46 58 46 52 L 46 38 Z" fill="#dfe6ec" opacity="0.8"/>`;
-    return `
-      <svg viewBox="0 0 56 64" preserveAspectRatio="xMidYMid meet">
-        <path d="M 8 10 L 10 52 Q 10 58 16 58 L 40 58 Q 46 58 46 52 L 48 10"
-              fill="#fff" stroke="#15191f" stroke-width="2" stroke-linejoin="round"/>
-        ${fill}
-        <line x1="6" y1="10" x2="50" y2="10" stroke="#15191f" stroke-width="2" stroke-linecap="round"/>
-        <line x1="14" y1="20" x2="20" y2="20" stroke="#9aa4b0" stroke-width="1.2"/>
-        <line x1="14" y1="28" x2="20" y2="28" stroke="#9aa4b0" stroke-width="1.2"/>
-      </svg>`;
-  }
-
-  function renderDispReagents() {
-    const hRoot = $("disp-halogens");
-    const xRoot = $("disp-halides");
-    hRoot.innerHTML = "";
-    xRoot.innerHTML = "";
-
-    DISP_HALOGENS.forEach(h => {
-      hRoot.appendChild(makeBeaker(h, "halogen"));
-    });
-    DISP_HALIDES.forEach(x => {
-      xRoot.appendChild(makeBeaker(x, "halide"));
-    });
-  }
-
-  function makeBeaker(reagent, kind) {
-    const isHalogen = kind === "halogen";
-    const colour = isHalogen ? reagent.colour : null;
-    const selected = isHalogen
-      ? disp_selectedHalogen === reagent.key
-      : disp_selectedHalide === reagent.key;
-
-    const el = document.createElement("div");
-    el.className = "beaker-pick" + (selected ? " active" : "");
-    el.setAttribute("draggable", "true");
-    el.dataset.kind = kind;
-    el.dataset.key = reagent.key;
-    el.innerHTML = `
-      ${beakerSVG(colour, 0.85)}
-      <span class="bp-name">${reagent.name}</span>
-      <span class="bp-formula">${reagent.formula}</span>
-    `;
-
-    // Click to add
-    el.addEventListener("click", () => dropReagent(kind, reagent.key));
-
-    // Desktop drag
-    el.addEventListener("dragstart", e => {
-      e.dataTransfer.setData("text/plain", JSON.stringify({ kind, key: reagent.key }));
-      e.dataTransfer.effectAllowed = "copy";
-      el.classList.add("dragging");
-    });
-    el.addEventListener("dragend", () => el.classList.remove("dragging"));
-
-    // Touch drag — arm on touchstart, dropped if released over the flask
-    el.addEventListener("touchstart", () => {
-      touchDrag = { kind, key: reagent.key, el };
-      el.classList.add("dragging");
-    }, { passive: true });
-
-    return el;
-  }
-
-  // Drop a reagent into the flask
-  function dropReagent(kind, key) {
-    if (kind === "halogen") disp_selectedHalogen = key;
-    else disp_selectedHalide = key;
-    tryMix();
-  }
-
-  // Whenever both are selected, mix immediately and record the result.
-  function tryMix() {
-    if (disp_selectedHalogen && disp_selectedHalide) {
-      const out = outcomeFor(disp_selectedHalogen, disp_selectedHalide);
-      disp_lastResult = out;
-      disp_rhsRevealed = false;  // hide RHS until the student clicks
-      disp_results[`${disp_selectedHalogen}-${disp_selectedHalide}`] = out;
+    if (H.rank > AQU_HAL[xKey].rank) {
+      const disp = AQU_HAL[xKey];
+      const newSalt = `potassium ${H.elem.replace(/ine$/, 'ide')}`;
+      const newSym = `K${H.key}`;
+      return {
+        hKey, xKey, reacts: true, same: false, displacedKey: xKey,
+        col: disp.col, rgb: disp.rgb, label: disp.label,
+        wordLHS, wordRHS: `${newSalt} + ${disp.elem}`,
+        symLHS,  symRHS: `2${newSym} + ${disp.key}₂`,
+        ionLHS,  ionRHS: `2${H.ion} + ${disp.key}₂`,
+        obs: `Turns ${disp.label} — ${H.elem} displaces ${disp.elem}.`
+      };
     }
-    renderDispAll();
-  }
-
-  // The big central mixing vessel
-  function renderDispVessel() {
-    const svg = $("mix-svg");
-    const icons = $("added-icons");
-
-    // small icon for an added reagent
-    const iconHTML = (reagent, kind) => {
-      const colour = kind === "halogen" ? reagent.colour : null;
-      return `<div class="added-icon">
-        ${beakerSVG(colour, 0.85)}
-        <span>${reagent.formula}</span>
-      </div>`;
+    return {
+      hKey, xKey, reacts: false, same: false,
+      col: H.col, rgb: H.rgb, label: H.label,
+      wordLHS, wordRHS: 'no reaction',
+      symLHS,  symRHS: 'no reaction',
+      ionLHS,  ionRHS: 'no reaction',
+      obs: `No reaction — stays ${H.label} (${H.elem} is less reactive than ${AQU_HAL[xKey].elem}).`
     };
-
-    // populate the icon row above the flask
-    let iconRow = "";
-    if (disp_selectedHalogen) iconRow += iconHTML(ALL_HALOGENS[disp_selectedHalogen], "halogen");
-    if (disp_selectedHalide)  iconRow += iconHTML(ALL_HALIDES[disp_selectedHalide], "halide");
-    icons.innerHTML = iconRow;
-
-    // Before both are chosen, show a flask awaiting reagents
-    if (!disp_selectedHalogen || !disp_selectedHalide) {
-      const halogenCol = disp_selectedHalogen
-        ? ALL_HALOGENS[disp_selectedHalogen].colour : null;
-      const hint = !disp_selectedHalogen && !disp_selectedHalide
-        ? "Add a beaker here"
-        : !disp_selectedHalogen ? "Now add a halogen" : "Now add a halide";
-      svg.innerHTML = `
-        ${flaskSVG(halogenCol, halogenCol ? 0.6 : null)}
-        <text x="100" y="186" text-anchor="middle" font-family="Inter" font-size="12" font-weight="600" fill="#8892a0">${hint}</text>
-      `;
-      return;
-    }
-
-    const r = disp_lastResult;
-    svg.innerHTML = `${flaskSVG(r.productColour, 0.9)}`;
   }
 
-  // Conical (Erlenmeyer) flask, 200x200 viewBox, optional liquid fill
-  function flaskSVG(colour, opacity) {
-    // flask outline: narrow neck at top widening to a base
-    const outline = `
-      M 85 28
-      L 85 70
-      L 48 150
-      Q 44 162 56 162
-      L 144 162
-      Q 156 162 152 150
-      L 115 70
-      L 115 28
-      Z`;
-    let liquid = "";
-    if (colour) {
-      // liquid fills the lower body region
-      liquid = `
-        <clipPath id="flaskclip">
-          <path d="${outline}"/>
-        </clipPath>
-        <g clip-path="url(#flaskclip)">
-          <rect x="40" y="${opacity > 0.8 ? 95 : 120}" width="120" height="80" fill="${colour}" opacity="${opacity}"/>
-          <ellipse cx="100" cy="${opacity > 0.8 ? 95 : 120}" rx="60" ry="5" fill="${colour}" opacity="${Math.min(1, opacity + 0.1)}"/>
-        </g>`;
-    }
-    return `
-      ${liquid}
-      <path d="${outline}" fill="none" stroke="#15191f" stroke-width="3" stroke-linejoin="round"/>
-      <line x1="80" y1="28" x2="120" y2="28" stroke="#15191f" stroke-width="3" stroke-linecap="round"/>
-      <line x1="62" y1="120" x2="80" y2="120" stroke="rgba(255,255,255,0.55)" stroke-width="3" stroke-linecap="round"/>
-    `;
+  function bottleIconSVG(col) {
+    const fill = col || 'rgba(186, 230, 253, 0.35)';
+    const op = col ? 0.92 : 0.55;
+    return `<svg viewBox="0 0 40 44" fill="none">
+      <rect x="14" y="3" width="12" height="5" rx="1.5" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+      <path d="M15 8 V14 L8 22 V37 Q8 41 12 41 H28 Q32 41 32 37 V22 L25 14 V8" fill="rgba(255,255,255,0.06)" stroke="#cbd5e1" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M9.5 26 H30.5 V36.5 Q30.5 39.5 27.5 39.5 H12.5 Q9.5 39.5 9.5 36.5 Z" fill="${fill}" fill-opacity="${op}"/>
+      <line x1="12" y1="22" x2="12" y2="35" stroke="rgba(255,255,255,0.4)" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>`;
   }
 
-  function renderDispObs() {
-    const box = $("obs-text");
-    if (!disp_lastResult) {
-      box.innerHTML = "Add a halogen and a halide to the flask to begin.";
-      return;
-    }
-    const r = disp_lastResult;
+  function renderShelves() {
+    const sh = $('shelf-hal'), sx = $('shelf-x');
+    sh.innerHTML = '';
+    sx.innerHTML = '';
+    DISP_KEYS.forEach(k => {
+      const h = AQU_HAL[k];
+      sh.appendChild(makeBottleBtn('hal', k, h.formula, h.elem, h.col, selHal === k));
+      const x = AQU_X[k];
+      sx.appendChild(makeBottleBtn('x', k, x.formula, x.halide, null, selX === k));
+    });
+  }
 
-    if (!disp_rhsRevealed) {
-      // show LHS + an arrow + a reveal prompt
-      box.innerHTML = `
-        <div class="word-eq">
-          <span class="eq-lhs">${r.wordLHS}</span>
-          <span class="eq-arrow">→</span>
-          <button class="eq-reveal" id="eq-reveal">reveal products</button>
-        </div>`;
-      $("eq-reveal").onclick = () => { disp_rhsRevealed = true; renderDispObs(); };
+  function makeBottleBtn(kind, key, formula, sub, col, active) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'bottle-btn' + (active ? ' on' : '');
+    b.setAttribute('draggable', 'true');
+    b.innerHTML = `${bottleIconSVG(col)}<span class="bf">${formula}</span><span class="bn">${sub}</span>`;
+    b.onclick = () => addReagent(kind, key);
+    b.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ kind, key }));
+      b.classList.add('dragging');
+    });
+    b.addEventListener('dragend', () => b.classList.remove('dragging'));
+    b.addEventListener('touchstart', () => {
+      touchDrag = { kind, key, el: b };
+      b.classList.add('dragging');
+    }, { passive: true });
+    return b;
+  }
+
+  function addReagent(kind, key) {
+    if (kind === 'hal') {
+      selHal = key;
+      flPourCol = AQU_HAL[key].col;
     } else {
-      // show the full word equation, plus the observation sentence
-      box.innerHTML = `
-        <div class="word-eq">
-          <span class="eq-lhs">${r.wordLHS}</span>
-          <span class="eq-arrow">→</span>
-          <span class="eq-rhs ${r.reacts ? "" : "eq-none"}">${r.wordRHS}</span>
-        </div>
-        <div class="obs-note">${r.productText}</div>`;
+      selX = key;
+      flPourCol = 'rgba(203, 213, 225, 0.75)';
+    }
+    flPourT = 1;
+    if (selHal && selX) {
+      triggerMix(selHal, selX);
+    } else {
+      lastOut = null;
+      rhsRevealed = false;
+      flTargetLevel = 0.36;
+      flColFrom = selHal ? AQU_HAL[selHal].rgb.slice() : [195, 225, 245];
+      flColTo = flColFrom.slice();
+      flMixT = 1;
+      syncDispUI();
     }
   }
 
-  function renderDispResults() {
-    // dynamic header
-    const head = $("results-head");
-    head.innerHTML = `<th></th>` + DISP_HALIDES.map(hx => `<th>+ ${hx.formula}</th>`).join("");
+  function triggerMix(hKey, xKey) {
+    selHal = hKey;
+    selX = xKey;
+    const out = computeOutcome(hKey, xKey);
+    lastOut = out;
+    rhsRevealed = false;
+    tileResults[`${hKey}-${xKey}`] = out;
 
-    const tbody = $("results-body");
-    tbody.innerHTML = "";
-    DISP_HALOGENS.forEach(hg => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `<td class="col-h">${hg.formula} +</td>`;
-      DISP_HALIDES.forEach(hx => {
-        const key = `${hg.key}-${hx.key}`;
-        const cell = disp_results[key];
-        let td = "";
-        if (!cell) {
-          td = `<td class="cell empty">—</td>`;
-        } else if (cell.sameHalogen) {
-          td = `<td class="cell same no-rxn">same colour</td>`;
-        } else if (cell.reacts) {
-          td = `<td class="cell">
-            <span class="colour-bar" style="background:${cell.productColour};"></span>
-            ${ALL_HALOGENS[cell.displacedKey].textColour}
-          </td>`;
+    flTargetLevel = 0.68;
+    flColFrom = AQU_HAL[hKey].rgb.slice();
+    flColTo = out.rgb.slice();
+    flMixT = out.reacts ? 0 : 0.45;
+    flSwirlT = 1;
+    flPourT = 1;
+    flPourCol = AQU_HAL[hKey].col;
+    syncDispUI();
+  }
+
+  function syncDispUI() {
+    renderShelves();
+
+    // Chips inside flask corner
+    const fc = $('flask-chips');
+    let chips = '';
+    if (selHal) chips += `<span class="fchip" style="border-color:${AQU_HAL[selHal].col}">${AQU_HAL[selHal].formula}</span>`;
+    if (selX)   chips += `<span class="fchip">${AQU_X[selX].formula}</span>`;
+    fc.innerHTML = chips;
+
+    // Equation & observation strip
+    const eqLine = $('eq-line'), obsEl = $('obs-pill'), tabs = $('eq-tabs');
+    if (!lastOut) {
+      tabs.classList.add('hidden');
+      obsEl.classList.add('hidden');
+      const prompt = !selHal && !selX
+        ? 'Pick a halogen and a halide solution — or tap any well on the spotting tile.'
+        : !selHal ? 'Now add a halogen (Cl₂, Br₂ or I₂).' : 'Now add a halide solution (KCl, KBr or KI).';
+      eqLine.innerHTML = `<span style="color:var(--muted);font-weight:600;font-size:15px">${prompt}</span>`;
+    } else {
+      const r = lastOut;
+      const lhs = eqFmt === 'sym' ? r.symLHS : eqFmt === 'ion' ? r.ionLHS : r.wordLHS;
+      const rhs = eqFmt === 'sym' ? r.symRHS : eqFmt === 'ion' ? r.ionRHS : r.wordRHS;
+      tabs.classList.toggle('hidden', !rhsRevealed);
+      document.querySelectorAll('#eq-tabs .eq-tab').forEach(b => b.classList.toggle('on', b.dataset.fmt === eqFmt));
+      if (!rhsRevealed) {
+        eqLine.innerHTML = `
+          <span>${lhs}</span>
+          <span class="eq-arrow">→</span>
+          <button type="button" class="reveal-btn" id="btn-reveal">Reveal products</button>
+        `;
+        $('btn-reveal').onclick = () => { rhsRevealed = true; syncDispUI(); };
+        obsEl.classList.add('hidden');
+      } else {
+        eqLine.innerHTML = `
+          <span>${lhs}</span>
+          <span class="eq-arrow">→</span>
+          <span class="eq-rhs ${r.reacts ? 'yes' : 'no'}">${rhs}</span>
+        `;
+        obsEl.classList.remove('hidden');
+        obsEl.innerHTML = `<span class="obs-swatch" style="background:${r.col}"></span><span>${r.obs}</span>`;
+      }
+    }
+
+    // Spotting tile
+    const tbody = $('tile-body');
+    tbody.innerHTML = '';
+    let crossDone = 0;
+    DISP_KEYS.forEach(hk => {
+      const tr = document.createElement('tr');
+      const th = document.createElement('th');
+      th.className = 'row-h';
+      th.textContent = AQU_HAL[hk].formula;
+      tr.appendChild(th);
+
+      DISP_KEYS.forEach(xk => {
+        const key = `${hk}-${xk}`;
+        const res = tileResults[key];
+        const isDiag = hk === xk;
+        if (!isDiag && res) crossDone++;
+        const isCur = selHal === hk && selX === xk;
+
+        const td = document.createElement('td');
+        td.className = 'well-cell';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'well-btn' + (res ? ' tested' : '') + (isCur ? ' cur' : '') + (isDiag ? ' diag' : '');
+        btn.title = `Test ${AQU_HAL[hk].formula} + ${AQU_X[xk].formula}`;
+
+        if (!res) {
+          btn.innerHTML = `<span class="well-drop">${isDiag ? '·' : '+'}</span><span class="well-lbl no">${isDiag ? 'same' : 'test'}</span>`;
+        } else if (res.reacts) {
+          btn.innerHTML = `<span class="well-drop" style="background:${res.col}"></span><span class="well-lbl yes">${AQU_HAL[res.displacedKey].key}₂ (${res.label})</span>`;
         } else {
-          td = `<td class="cell no-rxn">no reaction</td>`;
+          btn.innerHTML = `<span class="well-drop" style="background:${res.col};opacity:0.55"></span><span class="well-lbl no">no reaction</span>`;
         }
-        tr.innerHTML += td;
+        btn.onclick = () => triggerMix(hk, xk);
+        td.appendChild(btn);
+        tr.appendChild(td);
       });
       tbody.appendChild(tr);
     });
 
-    // Conclusion appears once every cell in the grid is filled
-    const total = DISP_HALOGENS.length * DISP_HALIDES.length;
-    const allDone = Object.keys(disp_results).length === total;
-    const concl = $("conclusion");
-    if (allDone) {
-      concl.classList.add("show");
-      const order = DISP_KEYS
-        .slice()
-        .sort((a, b) => REACTIVITY[b] - REACTIVITY[a])
-        .map(k => ALL_HALOGENS[k].element)
-        .join(" > ");
-      $("conclusion-text").innerHTML = `
-        A halogen only displaces a halide that sits <strong>below it</strong> in the group. The pattern of reactions gives the reactivity order:
-        <strong>${order}</strong>. Reactivity decreases down Group 7.
-      `;
-    } else {
-      concl.classList.remove("show");
-    }
+    $('tile-prog').textContent = `${crossDone} / 6 cross-tests`;
+    $('ladder-box').classList.toggle('show', crossDone >= 6);
   }
 
-  // Empty the flask only (keep recorded results)
-  $("empty-flask").onclick = () => {
-    disp_selectedHalogen = null;
-    disp_selectedHalide = null;
-    disp_lastResult = null;
-    disp_rhsRevealed = false;
-    renderDispAll();
+  document.querySelectorAll('#eq-tabs .eq-tab').forEach(b => {
+    b.onclick = () => { eqFmt = b.dataset.fmt; syncDispUI(); };
+  });
+
+  $('btn-rinse').onclick = () => {
+    selHal = null; selX = null; lastOut = null; rhsRevealed = false;
+    flTargetLevel = 0; flMixT = 1; flPourT = 0;
+    syncDispUI();
+  };
+  $('btn-clear-tile').onclick = () => {
+    Object.keys(tileResults).forEach(k => delete tileResults[k]);
+    selHal = null; selX = null; lastOut = null; rhsRevealed = false;
+    flTargetLevel = 0; flMixT = 1; flPourT = 0;
+    syncDispUI();
   };
 
-  $("reset-disp").onclick = () => {
-    disp_results = {};
-    disp_selectedHalogen = null;
-    disp_selectedHalide = null;
-    disp_lastResult = null;
-    disp_rhsRevealed = false;
-    renderDispAll();
-  };
-
-  // Wire up the flask as a drop target (once)
-  function setupFlaskDrop() {
-    const vessel = document.querySelector(".mix-vessel");
-    if (!vessel) return;
-    vessel.addEventListener("dragover", e => { e.preventDefault(); vessel.classList.add("drop-hot"); });
-    vessel.addEventListener("dragleave", () => vessel.classList.remove("drop-hot"));
-    vessel.addEventListener("drop", e => {
+  // Drag & touch drop onto flask
+  (function bindDrop() {
+    const fs = $('flask-stage');
+    fs.addEventListener('dragover', e => { e.preventDefault(); fs.classList.add('drop-hot'); });
+    fs.addEventListener('dragleave', () => fs.classList.remove('drop-hot'));
+    fs.addEventListener('drop', e => {
       e.preventDefault();
-      vessel.classList.remove("drop-hot");
+      fs.classList.remove('drop-hot');
       try {
-        const data = JSON.parse(e.dataTransfer.getData("text/plain"));
-        dropReagent(data.kind, data.key);
+        const d = JSON.parse(e.dataTransfer.getData('text/plain'));
+        if (d && d.kind && d.key) addReagent(d.kind, d.key);
       } catch (_) {}
     });
-
-    // touch end over the flask
-    window.addEventListener("touchend", e => {
+    window.addEventListener('touchend', e => {
       if (!touchDrag) return;
       const t = e.changedTouches[0];
-      const elUnder = document.elementFromPoint(t.clientX, t.clientY);
-      if (elUnder && elUnder.closest(".mix-vessel")) {
-        dropReagent(touchDrag.kind, touchDrag.key);
+      const under = document.elementFromPoint(t.clientX, t.clientY);
+      if (under && under.closest('#flask-stage')) {
+        addReagent(touchDrag.kind, touchDrag.key);
       }
-      if (touchDrag.el) touchDrag.el.classList.remove("dragging");
+      if (touchDrag.el) touchDrag.el.classList.remove('dragging');
       touchDrag = null;
     });
+  })();
+
+  // Animated Conical Flask Canvas (Mode 2)
+  const dispCv = $('disp-cv'), dispCtx = dispCv.getContext('2d');
+  const swirlDots = Array.from({ length: 22 }, (_, i) => ({
+    a: i * 1.15, r: 0.15 + (i % 5) * 0.16, y: 0.2 + (i % 7) * 0.11, sz: 2 + (i % 3) * 1.1
+  }));
+
+  function drawDispFrame(dt) {
+    dispAnimTime += dt;
+    flLevel += (flTargetLevel - flLevel) * Math.min(1, dt * 7);
+    if (flMixT < 1) flMixT = Math.min(1, flMixT + dt * 0.85);
+    if (flPourT > 0) flPourT = Math.max(0, flPourT - dt * 1.8);
+    if (flSwirlT > 0) flSwirlT = Math.max(0, flSwirlT - dt * 0.55);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rw = dispCv.clientWidth, rh = dispCv.clientHeight;
+    if (rw < 20 || rh < 20) return;
+    const tw = Math.round(rw * dpr), th = Math.round(rh * dpr);
+    if (dispCv.width !== tw || dispCv.height !== th) { dispCv.width = tw; dispCv.height = th; }
+
+    const ctx = dispCtx;
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, rw, rh);
+
+    const cx = rw * 0.5;
+    const fH = Math.min(rh * 0.78, 228);
+    const fTop = (rh - fH) * 0.54;
+    const fBot = fTop + fH;
+    const neckW = fH * 0.22;
+    const neckH = fH * 0.28;
+    const baseW = fH * 0.84;
+
+    // Interpolated current solution RGB
+    const ease = 1 - Math.pow(1 - flMixT, 3);
+    const rC = Math.round(flColFrom[0] + (flColTo[0] - flColFrom[0]) * ease);
+    const gC = Math.round(flColFrom[1] + (flColTo[1] - flColFrom[1]) * ease);
+    const bC = Math.round(flColFrom[2] + (flColTo[2] - flColFrom[2]) * ease);
+
+    // Subtle coloured halo behind flask when filled
+    if (flLevel > 0.05) {
+      const halo = ctx.createRadialGradient(cx, fBot - fH * 0.30, 10, cx, fBot - fH * 0.30, fH * 0.72);
+      halo.addColorStop(0, `rgba(${rC},${gC},${bC},${(0.28 * flLevel).toFixed(2)})`);
+      halo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, rw, rh);
+    }
+
+    // Floor shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.beginPath();
+    ctx.ellipse(cx, fBot + 8, baseW * 0.46, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    function flaskPath() {
+      const rB = 14;
+      ctx.beginPath();
+      ctx.moveTo(cx - neckW * 0.5, fTop);
+      ctx.lineTo(cx - neckW * 0.5, fTop + neckH);
+      ctx.lineTo(cx - baseW * 0.5, fBot - rB);
+      ctx.quadraticCurveTo(cx - baseW * 0.54, fBot, cx - baseW * 0.5 + rB, fBot);
+      ctx.lineTo(cx + baseW * 0.5 - rB, fBot);
+      ctx.quadraticCurveTo(cx + baseW * 0.54, fBot, cx + baseW * 0.5, fBot - rB);
+      ctx.lineTo(cx + neckW * 0.5, fTop + neckH);
+      ctx.lineTo(cx + neckW * 0.5, fTop);
+      ctx.closePath();
+    }
+
+    // Pour stream into flask neck
+    if (flPourT > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, flPourT * 1.4);
+      ctx.strokeStyle = flPourCol;
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      const streamBot = fBot - fH * flLevel * 0.62;
+      ctx.beginPath();
+      ctx.moveTo(cx, Math.max(4, fTop - 24));
+      ctx.lineTo(cx, streamBot);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Back glass tint
+    flaskPath();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+    ctx.fill();
+
+    // Liquid fill clipped inside flask
+    if (flLevel > 0.01) {
+      ctx.save();
+      flaskPath();
+      ctx.clip();
+
+      const bodyH = fH - neckH;
+      const liqY = fBot - bodyH * flLevel;
+      const waveA = 2.2 + flSwirlT * 6.5;
+
+      const lg = ctx.createLinearGradient(0, liqY, 0, fBot);
+      const isClear = !selHal && selX;
+      const alpha = isClear ? 0.34 : 0.86;
+      lg.addColorStop(0, `rgba(${Math.min(255, rC + 28)},${Math.min(255, gC + 28)},${Math.min(255, bC + 28)},${alpha})`);
+      lg.addColorStop(1, `rgba(${Math.max(0, rC - 22)},${Math.max(0, gC - 22)},${Math.max(0, bC - 22)},${Math.min(0.95, alpha + 0.08)})`);
+      ctx.fillStyle = lg;
+      ctx.beginPath();
+      ctx.moveTo(cx - baseW, fBot + 4);
+      ctx.lineTo(cx - baseW, liqY);
+      for (let s = 0; s <= 28; s++) {
+        const f = s / 28;
+        const wx = cx - baseW * 0.6 + f * baseW * 1.2;
+        const wy = liqY + Math.sin(f * Math.PI * 3 + dispAnimTime * 5.2) * waveA;
+        ctx.lineTo(wx, wy);
+      }
+      ctx.lineTo(cx + baseW, fBot + 4);
+      ctx.closePath();
+      ctx.fill();
+
+      // Swirling reaction ribbon when a reaction is developing
+      if (lastOut && lastOut.reacts && flSwirlT > 0.05) {
+        ctx.globalAlpha = flSwirlT * 0.45;
+        ctx.fillStyle = `rgb(${flColTo[0]},${flColTo[1]},${flColTo[2]})`;
+        for (let i = 0; i < swirlDots.length; i++) {
+          const d = swirlDots[i];
+          const px = cx + Math.cos(dispAnimTime * 3.2 + d.a) * baseW * 0.36 * d.r;
+          const py = liqY + (fBot - liqY) * d.y + Math.sin(dispAnimTime * 2.4 + d.a) * 6;
+          ctx.beginPath();
+          ctx.arc(px, py, d.sz * 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // Meniscus highlight
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let s = 0; s <= 28; s++) {
+        const f = s / 28;
+        const wx = cx - baseW * 0.6 + f * baseW * 1.2;
+        const wy = liqY + Math.sin(f * Math.PI * 3 + dispAnimTime * 5.2) * waveA;
+        if (s === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Flask rim, outline & graduation marks
+    flaskPath();
+    ctx.strokeStyle = 'rgba(226, 232, 240, 0.65)';
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    // Lip ring
+    ctx.beginPath();
+    ctx.moveTo(cx - neckW * 0.64, fTop);
+    ctx.lineTo(cx + neckW * 0.64, fTop);
+    ctx.strokeStyle = 'rgba(241, 245, 249, 0.85)';
+    ctx.lineWidth = 3.6;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // Diagonal glass specular gleam
+    ctx.strokeStyle = 'rgba(255,255,255,0.32)';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - neckW * 0.36, fTop + neckH + 8);
+    ctx.lineTo(cx - baseW * 0.38, fBot - 18);
+    ctx.stroke();
+
+    // Subtle volume graduation ticks
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 1.4;
+    [0.25, 0.45, 0.65].forEach(g => {
+      const gy = fBot - (fH - neckH) * g;
+      ctx.beginPath();
+      ctx.moveTo(cx + baseW * 0.14, gy);
+      ctx.lineTo(cx + baseW * 0.24, gy);
+      ctx.stroke();
+    });
+
+    // Empty hint text cleanly centred inside the wide flask base
+    if (!selHal && !selX) {
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 12.5px Barlow, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Drop or click', cx, fBot - fH * 0.27);
+      ctx.fillText('reagents', cx, fBot - fH * 0.17);
+    }
+
+    ctx.restore();
   }
 
   /* ===========================================================
-     BOOT
+     MAIN ANIMATION LOOP & BOOT
      =========================================================== */
-  showLanding();
+  let lastT = null;
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = lastT === null ? 0 : Math.max(0, Math.min((now - lastT) / 1000, 0.05));
+    lastT = now;
+    if (document.hidden) return;
+    if (curMode === 'id') drawIdFrame(dt);
+    else drawDispFrame(dt);
+  }
+
+  if (window.self !== window.top || new URLSearchParams(location.search).get('embed') === '1') {
+    document.body.classList.add('embedded');
+  }
+  initId();
+  syncDispUI();
+  if (location.hash === '#disp' || new URLSearchParams(location.search).get('mode') === 'disp') {
+    setMode('disp');
+  } else {
+    setMode('id');
+  }
+  requestAnimationFrame(loop);
 })();
 </script>
-
-<script src="/js/home-link.js"></script>
 </body>
 </html>

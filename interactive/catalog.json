@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "owner": "Interactives chat (/interactive/*)",
   "hub": "/interactive/",
   "course": "Pearson Edexcel International GCSE Science (Double Award, 4SD0 / 4SS0) + Maths",
@@ -123,13 +123,13 @@
       "subject": "chemistry",
       "url": "/interactive/halogen_lab_10.html",
       "spec": ["C2b", "C2.5", "C2.6", "C2.7"],
-      "status": "live",
+      "status": "staging",
       "gate": "none",
       "leaderboard": false,
       "mobileReady": true,
       "touchReady": true,
-      "issues": ["Versioned filename halogen_lab_10.html", "Inter font instead of Barlow"],
-      "summary": "Group 7 trends and halogen displacement virtual practical."
+      "issues": ["Versioned filename halogen_lab_10.html (kept in place for live links & Chem 2b embed)"],
+      "summary": "Sleek dark-slate Cakebread Chemistry studio for Edexcel IGCSE Group 7 (C2.5–2.7): Mode 1 (Identify) features an animated sealed glass ampoule (faceted crystals, rippling liquids, swirling bromine fumes & purple iodine sublimation vapour) with a draggable −240 to +200 °C thermometer and At2 prediction; Mode 2 (Displacement) pairs click/drag reagent bottles with an animated swirling conical flask, Word/Symbol/Ionic equation reveal, and a clickable 3×3 ceramic spotting tile proving Cl2 > Br2 > I2."
     },
     {
       "id": "carbon-allotropes",
