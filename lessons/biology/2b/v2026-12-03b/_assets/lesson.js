@@ -115,6 +115,14 @@ L.comps['lab-embed'] = el => {
   });
   el.innerHTML = '';
   el.appendChild(ifr);
+  if (el.closest('#stage')) {
+    const nav = document.createElement('div');
+    nav.className = 'lab-nav nonav';
+    nav.innerHTML = '<button type="button" class="lab-nav-btn lab-prev" title="Previous slide">‹ Prev</button><button type="button" class="lab-nav-btn lab-next" title="Next slide">Next slide →</button>';
+    nav.querySelector('.lab-prev').addEventListener('click', e => { e.stopPropagation(); window.focus(); if (L.deck) L.deck.prev(); });
+    nav.querySelector('.lab-next').addEventListener('click', e => { e.stopPropagation(); window.focus(); if (L.deck) L.deck.next(); });
+    el.appendChild(nav);
+  }
 };
 
 /* ---------- "practise these points" links, built from the spec chips on the page ---------- */

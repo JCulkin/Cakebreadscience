@@ -74,6 +74,11 @@ L.comps.dq = el => {
     let opts = shuf(d.o, d.seed); const ord = DQ.order(opts, x => x[0]); opts = ord.opts;
     const keys = ord.letters ? '1234' : 'ABCD', pt = id.split('-')[0];
     if(onSlide){
+      const txtLen = ((d.q||'') + opts.map(x=>x[0]).join('') + (d.x||'')).length;
+      const vb = (d.svg.match(/viewBox="[^"]*?([\d.]+)\s+([\d.]+)"/) || []);
+      const aspect = (vb[1] && vb[2]) ? (+vb[1] / +vb[2]) : 1.3;
+      el.classList.toggle('dq-long', txtLen > 340);
+      el.classList.toggle('dq-stack', txtLen > 340 && aspect >= 1.6);
       el.innerHTML = `<div class="dqs-fig">${d.svg}</div><div class="dqs-side"><div class="dqs-q">${d.q}</div><div class="dqs-o">${opts.map(([t,i],k) =>
         `<div class="${i===0?'ok':''}"${i===0?' data-s="1"':''}>${ord.letters?'':`<b>${keys[k]}</b>`}${t}</div>`).join('')}</div><div class="dqs-x" data-s="1">${d.x||''}</div></div>`;
       return;
@@ -116,6 +121,14 @@ L.comps['lab-embed'] = el => {
   });
   el.innerHTML = '';
   el.appendChild(ifr);
+  if (el.closest('#stage')) {
+    const nav = document.createElement('div');
+    nav.className = 'lab-nav nonav';
+    nav.innerHTML = '<button type="button" class="lab-nav-btn lab-prev" title="Previous slide">‹ Prev</button><button type="button" class="lab-nav-btn lab-next" title="Next slide">Next slide →</button>';
+    nav.querySelector('.lab-prev').addEventListener('click', e => { e.stopPropagation(); window.focus(); if (L.deck) L.deck.prev(); });
+    nav.querySelector('.lab-next').addEventListener('click', e => { e.stopPropagation(); window.focus(); if (L.deck) L.deck.next(); });
+    el.appendChild(nav);
+  }
 };
 
 /* ---------- "practise these points" links, built from the spec chips on the page ---------- */
