@@ -1603,29 +1603,38 @@ body.light-mode .btn.has-notes{border-color:rgba(217,119,6,.5);color:#b45309;bac
           <div id="fs-links" class="media-links fs-links"></div>
         </div>
         <div class="fs-controls">
-          <div class="seg-ctl" role="group" aria-label="Chords display mode">
-            <span class="seg-lbl">Chords</span>
-            <button type="button" data-cmode="all">All</button>
-            <button type="button" data-cmode="first">1st Only</button>
-            <button type="button" data-cmode="none">None</button>
-          </div>
           <div id="fs-trans-ctl" class="trans-ctl" role="group" aria-label="Transpose chords">
-            <span class="seg-lbl">Transpose</span>
+            <span class="seg-lbl">Key</span>
             <button id="fs-tr-dec" type="button" title="Transpose down 1 semitone ([)">−</button>
             <button id="fs-tr-val" type="button" class="tr-val" title="Click to reset transpose to 0">0</button>
             <button id="fs-tr-inc" type="button" title="Transpose up 1 semitone (])">+</button>
           </div>
-          <div class="font-ctl">
-            <button id="fs-font-dec" type="button" title="Smaller text">A-</button>
-            <span id="fs-font-readout">17px</span>
-            <button id="fs-font-inc" type="button" title="Larger text">A+</button>
+          <button id="btn-fs-fit" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="Auto-fit entire song &amp; side box onto one screen (0)">⤢ Fit</button>
+          <div class="menu-wrap">
+            <button id="btn-fs-view-pop" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="Display settings (chords, text size, columns, side box, theme)">Aa ▾</button>
+            <div id="fs-view-pop" class="menu-pop" style="min-width:255px;padding:10px;gap:9px">
+              <div class="menu-pop-lbl">Chords Display</div>
+              <div class="seg-ctl" role="group" aria-label="Chords display mode" style="width:100%">
+                <button type="button" data-cmode="all" style="flex:1">All</button>
+                <button type="button" data-cmode="first" style="flex:1">1st Only</button>
+                <button type="button" data-cmode="none" style="flex:1">None</button>
+              </div>
+              <div class="menu-pop-lbl">Text Size</div>
+              <div class="font-ctl" style="width:100%;justify-content:space-between">
+                <button id="fs-font-dec" type="button" style="flex:1" title="Smaller text">A−</button>
+                <span id="fs-font-readout" style="min-width:48px;text-align:center">17px</span>
+                <button id="fs-font-inc" type="button" style="flex:1" title="Larger text">A+</button>
+              </div>
+              <div class="menu-pop-lbl">Layout</div>
+              <div class="menu-pop-row">
+                <button id="btn-fs-cols" type="button" class="btn" style="flex:1;min-height:32px;padding:4px 9px;font-size:12.5px" title="Cycle 1 / 2 / 3 columns (2)">◫ 2 Cols</button>
+                <button id="btn-fs-side" type="button" class="btn hidden" style="flex:1;min-height:32px;padding:4px 9px;font-size:12.5px" title="Show or hide Side Box">◧ Side Box</button>
+                <button type="button" class="btn theme-btn" data-theme-toggle title="Toggle Light / Dark theme">☀</button>
+              </div>
+            </div>
           </div>
-          <button id="btn-fs-fit" type="button" class="btn" style="min-height:34px;padding:5px 11px" title="Auto-fit entire song &amp; side box onto one screen (0)">⤢ Fit</button>
-          <button id="btn-fs-cols" type="button" class="btn" style="min-height:34px;padding:5px 11px" title="Cycle 1 / 2 / 3 columns (2)">◫ 2 Cols</button>
-          <button id="btn-fs-side" type="button" class="btn hidden" style="min-height:34px;padding:5px 11px" title="Show or hide Side Box">◧ Side Box</button>
-          <button type="button" class="btn theme-btn" data-theme-toggle title="Toggle Light / Dark theme">☀</button>
-          <button id="fs-play" type="button" class="btn btn-primary" style="min-height:34px;padding:5px 11px">✓ +1 (<span id="fs-count">0</span>)</button>
-          <button id="btn-exit-fs" type="button" class="btn" style="min-height:34px;padding:5px 11px">✕ Exit</button>
+          <button id="fs-play" type="button" class="btn btn-primary" style="min-height:32px;padding:4px 10px;font-size:12.5px">✓ +1 (<span id="fs-count">0</span>)</button>
+          <button id="btn-exit-fs" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px">✕ Exit</button>
         </div>
       </div>
 
@@ -5564,6 +5573,7 @@ const bindMenuPop = (btnId, popId) => {
 bindMenuPop("btn-gal-more", "gal-more-pop");
 bindMenuPop("btn-song-more", "song-more-pop");
 bindMenuPop("btn-view-pop", "view-pop");
+bindMenuPop("btn-fs-view-pop", "fs-view-pop");
 document.addEventListener("click", (e) => {
   if (!e.target.closest || !e.target.closest(".menu-wrap")) {
     document.querySelectorAll(".menu-pop.open").forEach(p => p.classList.remove("open"));
