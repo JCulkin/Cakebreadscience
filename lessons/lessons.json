@@ -316,9 +316,8 @@
               "studentStatus": "draft",
               "split": true,
               "draftUpdated": "2026-12-19",
-              "reviewRound": 1,
-              "versions": [],
-              "reviewRound": 1
+              "reviewRound": 2,
+              "versions": []
             },
             {
               "code": "2c",

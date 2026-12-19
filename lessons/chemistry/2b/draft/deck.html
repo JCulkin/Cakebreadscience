@@ -11,16 +11,27 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
-.ps .rx-pills{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
-.ps .rp{display:inline-flex;align-items:center;padding:10px 22px;border-radius:14px;font:900 35px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;letter-spacing:.3px;border:3.5px solid #111;box-shadow:0 4px 0 rgba(17,17,17,.12)}
-.ps .rp.sm{padding:8px 18px;font-size:32px;border-radius:12px}
-.ps .rp-op{font:900 38px/1 'Barlow',Arial,sans-serif;color:#111}
-.ps .rp-cl{background:#ecfccb;color:#3f6212;border-color:#4d7c0f}
-.ps .rp-br{background:#ffedd5;color:#c2410c;border-color:#c2410c}
-.ps .rp-i{background:#f3e8ff;color:#6d28d9;border-color:#6d28d9}
-.ps .rp-h{background:#e0f2fe;color:#0369a1;border-color:#0369a1}
-.ps .rp-m{background:#e2e8f0;color:#1e293b;border-color:#334155}
-.ps .rp-salt{background:#fef3c7;color:#b45309;border-color:#b45309}
+.ps .rx-pills{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:4px 0 14px}
+.ps .rp{display:inline-flex;align-items:center;padding:12px 26px;border-radius:14px;font:900 36px/1.08 'Barlow',Arial,sans-serif;letter-spacing:0;border:4px solid #111;box-shadow:0 4px 0 rgba(17,17,17,.14)}
+.ps .rp.sm{padding:8px 18px;font-size:32px;border-radius:12px;border-width:3.5px}
+.ps .rp-op{font:900 40px/1 'Barlow',Arial,sans-serif;color:#111}
+.ps .rp-hal,.ps .rp-cl{background:#dcfce7;color:#14532d;border-color:#15803d}
+.ps .rp-br{background:#ffedd5;color:#9a3412;border-color:#c2410c}
+.ps .rp-i{background:#f3e8ff;color:#5b21b6;border-color:#6d28d9}
+.ps .rp-h{background:#dbeafe;color:#1e3a8a;border-color:#1d4ed8}
+.ps .rp-m{background:#e2e8f0;color:#0f172a;border-color:#334155}
+.ps .rp-salt{background:#fef3c7;color:#78350f;border-color:#b45309}
+.ps .hal-ex-row{display:flex;align-items:center;gap:22px}
+.ps .hal-ex-row .pt-item{flex:1;min-width:0}
+.ps .hal-ex-btn{flex:none;font:800 28px/1 'Barlow',Arial,sans-serif;padding:14px 22px;border-radius:12px;border:3.5px solid #111;background:#fff;color:#111;cursor:pointer;box-shadow:0 4px 0 #111;display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.ps .hal-ex-btn:hover{background:#fef3c7}
+.ps .hal-ex-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #111}
+.ps .hal-ex-btn small{font:800 28px/1 'Barlow',Arial,sans-serif;color:#64748b}
+.ps table.dq-tbl{font-size:30px;margin:0}
+.ps table.dq-tbl th,.ps table.dq-tbl td{padding:9px 14px;border-width:3.5px}
+.ps table.dq-tbl thead th{font-size:32px}
+.ps .well-hi-x{background:#dcfce7;color:#14532d;font-weight:900}
+.ps .well-hi-y{background:#fef3c7;color:#78350f;font-weight:900}
 /* Full-bleed split showcase slides (cleanly below the 22px top bar + Group 7 Periodic Table cutout) */
 .ps.hal-split{padding:22px 0 0 0!important;flex-direction:row!important;align-items:stretch!important;gap:0!important}
 .ps.hal-split .hs-copy{flex:1.06;padding:44px 48px;display:flex;flex-direction:row;align-items:center;gap:34px;min-width:0}
@@ -205,18 +216,18 @@
     </div>
   </section>
 
-  <!-- S7: BROMINE — FULL-BLEED SPLIT BELOW TOP BAR + GROUP 7 CUTOUT -->
+  <!-- S7: BROMINE — CONSISTENT LEFT COPY + RIGHT PHOTO SPLIT -->
   <section class="ps hal-split" data-nomatch style="background:#faf7f2">
-    <div class="hs-photo">
-      <img src="img/pptx-br2.webp" alt="Sealed glass ampoule of dark red-brown liquid bromine giving off orange-brown vapour">
-    </div>
     <div class="hs-copy">
+      <svg viewBox="0 0 128 530" class="g7-strip" role="img" aria-label="Group 7 Periodic Table cutout highlighting Br" font-family="Barlow,Arial,sans-serif"><text x="64" y="34" text-anchor="middle" font-size="25" font-weight="900" fill="#111">GROUP 7</text><rect x="14" y="52" width="100" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="74" font-size="16" font-weight="800" fill="#64748b" opacity="0.8">9</text><text x="64" y="110" text-anchor="middle" font-size="32" font-weight="800" fill="#64748b" opacity="0.85">F</text><rect x="14" y="144" width="100" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="166" font-size="16" font-weight="800" fill="#64748b" opacity="0.8">17</text><text x="64" y="202" text-anchor="middle" font-size="32" font-weight="800" fill="#64748b" opacity="0.85">Cl</text><rect x="6" y="232" width="116" height="86" rx="14" fill="#fed7aa" stroke="#111" stroke-width="5"/><text x="18" y="256" font-size="18" font-weight="900" fill="#7c2d12">35</text><text x="64" y="297" text-anchor="middle" font-size="40" font-weight="900" fill="#7c2d12">Br</text><rect x="14" y="328" width="100" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="350" font-size="16" font-weight="800" fill="#64748b" opacity="0.8">53</text><text x="64" y="386" text-anchor="middle" font-size="32" font-weight="800" fill="#64748b" opacity="0.85">I</text><rect x="14" y="420" width="100" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="442" font-size="16" font-weight="800" fill="#64748b" opacity="0.8">85</text><text x="64" y="478" text-anchor="middle" font-size="32" font-weight="800" fill="#64748b" opacity="0.85">At</text></svg>
       <div class="hs-text">
         <h2 class="hs-title" style="color:#111">Bromine <span style="color:#c2410c">(<span class="nt">Br<sub>2</sub></span>)</span></h2>
         <div class="hs-lead" style="color:#111">Toxic <b style="color:#b91c1c">red-brown liquid</b> that gives off an <b style="color:#ea580c">orange vapour</b> at room temperature.</div>
         <div class="hs-meta" style="color:#475569">Boiling point: <b>+59 °C</b> · Only non-metal liquid at 20 °C</div>
       </div>
-      <svg viewBox="0 0 128 530" class="g7-strip" role="img" aria-label="Group 7 Periodic Table cutout highlighting Br" font-family="Barlow,Arial,sans-serif"><text x="64" y="34" text-anchor="middle" font-size="25" font-weight="900" fill="#111">GROUP 7</text><rect x="14" y="52" width="100" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="74" font-size="16" font-weight="800" fill="#64748b" opacity="0.8">9</text><text x="64" y="110" text-anchor="middle" font-size="32" font-weight="800" fill="#64748b" opacity="0.85">F</text><rect x="14" y="144" width="100" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="166" font-size="16" font-weight="800" fill="#64748b" opacity="0.8">17</text><text x="64" y="202" text-anchor="middle" font-size="32" font-weight="800" fill="#64748b" opacity="0.85">Cl</text><rect x="6" y="232" width="116" height="86" rx="14" fill="#fed7aa" stroke="#111" stroke-width="5"/><text x="18" y="256" font-size="18" font-weight="900" fill="#7c2d12">35</text><text x="64" y="297" text-anchor="middle" font-size="40" font-weight="900" fill="#7c2d12">Br</text><rect x="14" y="328" width="100" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="350" font-size="16" font-weight="800" fill="#64748b" opacity="0.8">53</text><text x="64" y="386" text-anchor="middle" font-size="32" font-weight="800" fill="#64748b" opacity="0.85">I</text><rect x="14" y="420" width="100" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="442" font-size="16" font-weight="800" fill="#64748b" opacity="0.8">85</text><text x="64" y="478" text-anchor="middle" font-size="32" font-weight="800" fill="#64748b" opacity="0.85">At</text></svg>
+    </div>
+    <div class="hs-photo">
+      <img src="img/pptx-br2.webp" alt="Sealed glass ampoule of dark red-brown liquid bromine giving off orange-brown vapour">
     </div>
   </section>
 
@@ -248,10 +259,10 @@
           <tr><th>Halogen</th><th>Boiling pt</th><th>At room temp (20 °C)</th><th>Key feature</th></tr>
         </thead>
         <tbody>
-          <tr><th style="color:#a16207">Fluorine (F<sub>2</sub>)</th><td>−188 °C</td><td>Pale yellow <b>gas</b></td><td>Most reactive, toxic gas</td></tr>
-          <tr><th style="color:#4d7c0f">Chlorine (Cl<sub>2</sub>)</th><td>−34 °C</td><td>Pale green <b>gas</b></td><td>Dense, toxic gas</td></tr>
-          <tr><th style="color:#c2410c">Bromine (Br<sub>2</sub>)</th><td>+59 °C</td><td>Red-brown <b>liquid</b></td><td>Volatile — orange vapour</td></tr>
-          <tr><th style="color:#6d28d9">Iodine (I<sub>2</sub>)</th><td>+184 °C</td><td>Dark grey <b>solid</b></td><td>Sublimes → purple vapour</td></tr>
+          <tr><th style="color:#a16207">Fluorine (F<sub>2</sub>)</th><td>−188 °C</td><td><b style="color:#a16207">Pale yellow</b> <b>gas</b></td><td>Most reactive, toxic gas</td></tr>
+          <tr><th style="color:#4d7c0f">Chlorine (Cl<sub>2</sub>)</th><td>−34 °C</td><td><b style="color:#4d7c0f">Pale green</b> <b>gas</b></td><td>Dense, toxic gas</td></tr>
+          <tr><th style="color:#c2410c">Bromine (Br<sub>2</sub>)</th><td>+59 °C</td><td><b style="color:#b91c1c">Red-brown</b> <b>liquid</b></td><td>Volatile — <b style="color:#ea580c">orange vapour</b></td></tr>
+          <tr><th style="color:#6d28d9">Iodine (I<sub>2</sub>)</th><td>+184 °C</td><td><b style="color:#1e293b">Dark grey</b> <b>solid</b></td><td>Sublimes → <b style="color:#7c3aed">purple vapour</b></td></tr>
         </tbody>
       </table>
       <div class="pt-item" style="--pc:#c2410c" data-s="1">
@@ -311,10 +322,50 @@
           <line x1="240" y1="196" x2="240" y2="246" stroke="#c8001e" stroke-width="2.5" stroke-dasharray="5 4"/>
         </svg>
       </div>
-      <div class="pt-stack" style="flex:.88;gap:26px">
-        <div class="pt-item" style="--pc:#c8001e">
-          <div class="pt-b">Below <b>20 °C</b> (F<sub>2</sub>, Cl<sub>2</sub>) → already boiled (<b>gas</b>). Above <b>20 °C</b> (Br<sub>2</sub>, I<sub>2</sub>) → <b>liquid / solid</b>.</div>
-        </div>
+      <div class="pt-stack" style="flex:.92;gap:24px">
+        <svg viewBox="0 0 640 340" style="width:100%;height:auto;max-height:360px;display:block" role="img" aria-label="Comparison showing small chlorine molecules with weak intermolecular forces versus larger iodine molecules with stronger intermolecular forces between molecules" font-family="Barlow,Arial,sans-serif">
+          <!-- Row 1: Small Cl2 molecules + weak IMF -->
+          <text x="14" y="34" font-size="28" font-weight="900" fill="#4d7c0f">Small molecules (Cl₂)</text>
+          <text x="626" y="34" text-anchor="end" font-size="26" font-weight="800" fill="#64748b">Weak forces</text>
+          <!-- Left Cl2 -->
+          <line x1="92" y1="92" x2="144" y2="92" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="92" cy="92" r="24" fill="#65a30d" stroke="#365314" stroke-width="3.5"/>
+          <circle cx="144" cy="92" r="24" fill="#65a30d" stroke="#365314" stroke-width="3.5"/>
+          <circle cx="84" cy="83" r="6" fill="#d9f99d" opacity=".8"/>
+          <circle cx="136" cy="83" r="6" fill="#d9f99d" opacity=".8"/>
+          <!-- Weak dashed IMF between Cl2 molecules -->
+          <line x1="184" y1="92" x2="424" y2="92" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10 12"/>
+          <!-- Right Cl2 -->
+          <line x1="464" y1="92" x2="516" y2="92" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="464" cy="92" r="24" fill="#65a30d" stroke="#365314" stroke-width="3.5"/>
+          <circle cx="516" cy="92" r="24" fill="#65a30d" stroke="#365314" stroke-width="3.5"/>
+          <circle cx="456" cy="83" r="6" fill="#d9f99d" opacity=".8"/>
+          <circle cx="508" cy="83" r="6" fill="#d9f99d" opacity=".8"/>
+
+          <line x1="14" y1="156" x2="626" y2="156" stroke="#d5cfc0" stroke-width="2.5"/>
+
+          <!-- Row 2: Large I2 molecules + strong IMF -->
+          <text x="14" y="198" font-size="28" font-weight="900" fill="#6d28d9">Larger molecules (I₂)</text>
+          <text x="626" y="198" text-anchor="end" font-size="26" font-weight="900" fill="#c8001e">Stronger forces!</text>
+          <!-- Left I2 -->
+          <line x1="86" y1="274" x2="158" y2="274" stroke="#64748b" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="86" cy="274" r="38" fill="#7c3aed" stroke="#4c1d95" stroke-width="4"/>
+          <circle cx="158" cy="274" r="38" fill="#7c3aed" stroke="#4c1d95" stroke-width="4"/>
+          <circle cx="74" cy="260" r="10" fill="#ddd6fe" opacity=".75"/>
+          <circle cx="146" cy="260" r="10" fill="#ddd6fe" opacity=".75"/>
+          <!-- Bold multi-strand IMF attraction -->
+          <g stroke="#c8001e" stroke-width="5.5" stroke-dasharray="12 8">
+            <line x1="212" y1="256" x2="410" y2="256"/>
+            <line x1="212" y1="274" x2="410" y2="274"/>
+            <line x1="212" y1="292" x2="410" y2="292"/>
+          </g>
+          <!-- Right I2 -->
+          <line x1="464" y1="274" x2="536" y2="274" stroke="#64748b" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="464" cy="274" r="38" fill="#7c3aed" stroke="#4c1d95" stroke-width="4"/>
+          <circle cx="536" cy="274" r="38" fill="#7c3aed" stroke="#4c1d95" stroke-width="4"/>
+          <circle cx="452" cy="260" r="10" fill="#ddd6fe" opacity=".75"/>
+          <circle cx="524" cy="260" r="10" fill="#ddd6fe" opacity=".75"/>
+        </svg>
         <div class="pt-item" style="--pc:#6d28d9" data-s="1">
           <div class="pt-b"><b>Larger molecules</b> (higher <i>M</i><sub>r</sub>) → <b>stronger intermolecular forces</b> between molecules → more energy needed to boil!</div>
         </div>
@@ -372,35 +423,41 @@
     </div>
   </section>
 
-  <!-- S13: REACTIONS WITH HYDROGEN & METALS (MERGED FROM ORIGINAL — COVERS HBr ACIDIC SOLUTION & -ine -> -ide) -->
+  <!-- S13: REACTIONS WITH HYDROGEN & METALS (CONSISTENT PILLS + INTERACTIVE EXAMPLE CYCLERS) -->
   <section class="ps" data-nomatch>
     <h2>Halogens with <span class="em">hydrogen</span> &amp; <span class="em">metals</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px">
       <div>
-        <div class="rx-pills" style="margin-bottom:14px">
+        <div class="rx-pills" style="margin-bottom:16px">
           <span class="rp rp-h">hydrogen</span><span class="rp-op">+</span>
-          <span class="rp rp-cl">halogen</span><span class="rp-op">→</span>
+          <span class="rp rp-hal">halogen</span><span class="rp-op">→</span>
           <span class="rp rp-salt">hydrogen halide</span>
         </div>
-        <div class="pt-item" style="--pc:#0369a1">
-          <div class="pt-b"><b>H<sub>2</sub> + Cl<sub>2</sub> → 2HCl</b> &nbsp;·&nbsp; Dissolves in water to form an <b>acidic solution</b> (e.g. hydrochloric acid <b>HCl</b>, hydrobromic acid <b>HBr</b>).</div>
+        <div class="hal-ex-row" data-ex-group="h" data-ex-idx="0">
+          <div class="pt-item" style="--pc:#1d4ed8">
+            <div class="pt-b hal-ex-txt"><b>H<sub>2</sub> + Cl<sub>2</sub> → 2HCl</b><br>Hydrogen chloride → dissolves in water to form <b>hydrochloric acid</b> (acidic).</div>
+          </div>
+          <button type="button" class="hal-ex-btn nonav" data-ex-cycle="h">Next example ↻ <small>1 / 4</small></button>
         </div>
       </div>
 
       <div data-s="1">
-        <div class="rx-pills" style="margin-bottom:14px">
+        <div class="rx-pills" style="margin-bottom:16px">
           <span class="rp rp-m">metal</span><span class="rp-op">+</span>
-          <span class="rp rp-br">halogen</span><span class="rp-op">→</span>
+          <span class="rp rp-hal">halogen</span><span class="rp-op">→</span>
           <span class="rp rp-salt">metal halide (salt)</span>
         </div>
-        <div class="pt-item" style="--pc:#c2410c">
-          <div class="pt-b"><b>2Na + Cl<sub>2</sub> → 2NaCl</b> &nbsp;·&nbsp; Forms a white ionic <b>halide salt</b> — notice the ending changes from <b>-ine</b> to <b>-ide</b>!</div>
+        <div class="hal-ex-row" data-ex-group="m" data-ex-idx="0">
+          <div class="pt-item" style="--pc:#b45309">
+            <div class="pt-b hal-ex-txt"><b>2Na + Cl<sub>2</sub> → 2NaCl</b><br>Sodium chlor<b>ide</b> — ionic halide salt (ending changes <b>-ine → -ide</b>).</div>
+          </div>
+          <button type="button" class="hal-ex-btn nonav" data-ex-cycle="m">Next example ↻ <small>1 / 4</small></button>
         </div>
       </div>
     </div>
     <aside class="t-note">
       <h4>Naming cue: halogen vs halide</h4>
-      <p>Drill the one-letter difference before displacement: <b>halogen</b> = element molecule (<code>Cl₂</code>, chlorine), <b>halide</b> = <code>1−</code> ion inside a salt (<code>Cl⁻</code>, chloride).</p>
+      <p>Click <b>Next example ↻</b> on each row to cycle through chlorine, bromine, fluorine and iodine examples. Drill the one-letter difference before displacement: <b>halogen</b> = element molecule (<code>Cl₂</code>), <b>halide</b> = <code>1−</code> ion inside a salt (<code>Cl⁻</code>).</p>
     </aside>
   </section>
 
@@ -565,9 +622,100 @@
     </div>
   </section>
 
-  <!-- S19–S20: DIAGRAM QUESTIONS (CLEAN 1-LINE HEADINGS + .dq-stack FORMATTING) -->
-  <section class="ps" data-nomatch><h2>Diagram question 1</h2><div data-comp="dq" data-id="C2.5-d1" data-seed="2020501"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Diagram question 2</h2><div data-comp="dq" data-id="C2.7-d1" data-seed="2020703"></div></section>
+  <!-- S19: DIAGRAM QUESTION 1 — PROJECTOR-READABLE STATES & COLOURS CHECK -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Diagram question 1: <span class="em">states</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.88;height:100%">
+        <svg viewBox="0 0 640 480" style="width:100%;height:100%;max-height:540px;display:block" role="img" aria-label="Three sealed glass ampoules at 20 C: Ampoule A pale green gas, Ampoule B dark grey solid crystals, Ampoule C red-brown liquid with orange vapour" font-family="Barlow,Arial,sans-serif">
+          <text x="320" y="34" text-anchor="middle" font-size="30" font-weight="900" fill="#111">Three halogens at 20 °C</text>
+
+          <!-- Ampoule A: Pale green gas -->
+          <text x="108" y="88" text-anchor="middle" font-size="30" font-weight="900" fill="#111">Ampoule A</text>
+          <rect x="44" y="106" width="128" height="236" rx="22" fill="#dcfce7" stroke="#111" stroke-width="5"/>
+          <g fill="#166534">
+            <circle cx="80" cy="146" r="6"/><circle cx="136" cy="158" r="6"/><circle cx="104" cy="198" r="6"/>
+            <circle cx="76" cy="242" r="6"/><circle cx="140" cy="236" r="6"/><circle cx="108" cy="288" r="6"/>
+            <circle cx="82" cy="316" r="6"/><circle cx="134" cy="308" r="6"/>
+          </g>
+          <text x="108" y="388" text-anchor="middle" font-size="28" font-weight="900" fill="#4d7c0f">Pale green</text>
+          <text x="108" y="422" text-anchor="middle" font-size="28" font-weight="800" fill="#111">gas</text>
+
+          <!-- Ampoule B: Dark grey solid -->
+          <text x="320" y="88" text-anchor="middle" font-size="30" font-weight="900" fill="#111">Ampoule B</text>
+          <rect x="256" y="106" width="128" height="236" rx="22" fill="#ffffff" stroke="#111" stroke-width="5"/>
+          <g fill="#334155" stroke="#0f172a" stroke-width="2.5">
+            <polygon points="274,334 290,304 306,334"/><polygon points="298,334 316,300 334,334"/>
+            <polygon points="326,334 344,306 362,334"/><polygon points="286,316 304,288 322,316"/>
+            <polygon points="314,316 332,290 350,316"/>
+          </g>
+          <text x="320" y="388" text-anchor="middle" font-size="28" font-weight="900" fill="#1e293b">Dark grey</text>
+          <text x="320" y="422" text-anchor="middle" font-size="28" font-weight="800" fill="#111">solid</text>
+
+          <!-- Ampoule C: Red-brown liquid + orange vapour -->
+          <text x="532" y="88" text-anchor="middle" font-size="30" font-weight="900" fill="#111">Ampoule C</text>
+          <rect x="468" y="106" width="128" height="236" rx="22" fill="#fed7aa" stroke="#111" stroke-width="5"/>
+          <path d="M471 268 H593 V320 A19 19 0 0 1 574 339 H490 A19 19 0 0 1 471 320 Z" fill="#9a3412"/>
+          <text x="532" y="388" text-anchor="middle" font-size="28" font-weight="900" fill="#b91c1c">Red-brown</text>
+          <text x="532" y="422" text-anchor="middle" font-size="28" font-weight="800" fill="#111">liquid</text>
+          <text x="532" y="456" text-anchor="middle" font-size="25" font-weight="800" fill="#c2410c">+ orange vapour</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.12;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:35px">Which ampoule is <b>bromine</b>, and how do boiling points change down Group 7?</div>
+        <div class="opts hinge" style="grid-template-columns:1fr;font-size:32px;gap:12px">
+          <div class="opt"><b>A</b><span><b>Ampoule C</b> · boiling points <b>decrease</b> down Group&nbsp;7</span></div>
+          <div class="opt correct" data-s="1"><b>B</b><span><b>Ampoule C</b> · boiling points <b>increase</b> down Group&nbsp;7</span></div>
+          <div class="opt"><b>C</b><span><b>Ampoule A</b> · all halogens are gases at 20 °C</span></div>
+          <div class="opt"><b>D</b><span><b>Ampoule B</b> · dark solids at top, gases at bottom</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Cl₂ (A) pale green gas · Br₂ (C) red-brown liquid · I₂ (B) dark grey solid</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S20: DIAGRAM QUESTION 2 — PROJECTOR-READABLE SPOTTING-TILE DISPLACEMENT CHECK -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <i class="sico qc"></i>
+    <h2>Diagram Q2: <span class="em">displacement</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">
+      <table class="cmp dq-tbl">
+        <thead>
+          <tr><th>Halogen added</th><th><span class="nt">KCl(aq)</span></th><th><span class="nt">KBr(aq)</span></th><th><span class="nt">KI(aq)</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th style="color:#4d7c0f">Cl<sub>2</sub>(aq)</th>
+            <td class="tile-no">✗ Same ion</td>
+            <td class="tile-yes"><i class="well-dot" style="background:#f97316"></i>✓ Turns orange</td>
+            <td class="tile-yes"><i class="well-dot" style="background:#92400e"></i>✓ Turns brown</td>
+          </tr>
+          <tr>
+            <th style="color:#c2410c">Br<sub>2</sub>(aq)</th>
+            <td class="well-hi-y">Well Y: ✗ No reaction</td>
+            <td class="tile-no">✗ Same ion</td>
+            <td class="well-hi-x"><i class="well-dot" style="background:#92400e"></i>Well X: ✓ Turns brown</td>
+          </tr>
+          <tr>
+            <th style="color:#6d28d9">I<sub>2</sub>(aq)</th>
+            <td class="tile-no">✗ No reaction</td>
+            <td class="tile-no">✗ No reaction</td>
+            <td class="tile-no">✗ Same ion</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="mid" style="font-size:34px">Why does bromine react in <b>Well X</b> (KI), yet show no reaction in <b>Well Y</b> (KCl)?</div>
+      <div class="opts hinge" style="grid-template-columns:1fr 1fr;font-size:32px;gap:12px 18px">
+        <div class="opt"><b>A</b><span>Reactivity <b>increases</b> down Group&nbsp;7 (Cl&nbsp;&lt;&nbsp;Br&nbsp;&lt;&nbsp;I)</span></div>
+        <div class="opt"><b>B</b><span>KCl is <b>insoluble</b> in water so ions cannot collide</span></div>
+        <div class="opt correct" data-s="1"><b>C</b><span>Reactivity <b>decreases</b> down Group&nbsp;7 — Br<sub>2</sub> displaces I<sup>−</sup> only</span></div>
+        <div class="opt"><b>D</b><span>Bromine only reacts with solid potassium salts</span></div>
+      </div>
+      <div class="rule-strip" data-s="1">✓ Cl₂ &gt; Br₂ &gt; I₂: bromine displaces less reactive iodide (Br₂ + 2I⁻ → 2Br⁻ + I₂), not chloride.</div>
+    </div>
+  </section>
 
   <!-- S21–S40: EXAM QUESTIONS & SPLIT MARK SCHEMES (C2b-01..C2b-06) -->
   <section class="ps" data-nomatch><h2>Exam question: states &amp; colours (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2b-01" data-part="a" data-view="question" data-nohd="1"></div></section>
@@ -604,5 +752,34 @@
 <script src="/lessons/assets/chem.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const EX = {
+    h: [
+      '<b>H<sub>2</sub> + Cl<sub>2</sub> → 2HCl</b><br>Hydrogen chloride → dissolves in water to form <b>hydrochloric acid</b> (acidic).',
+      '<b>H<sub>2</sub> + Br<sub>2</sub> → 2HBr</b><br>Hydrogen bromide → dissolves in water to form <b>hydrobromic acid</b> (acidic).',
+      '<b>H<sub>2</sub> + F<sub>2</sub> → 2HF</b><br>Hydrogen fluoride → dissolves in water to form <b>hydrofluoric acid</b> (acidic).',
+      '<b>H<sub>2</sub> + I<sub>2</sub> → 2HI</b><br>Hydrogen iodide → dissolves in water to form <b>hydroiodic acid</b> (acidic).'
+    ],
+    m: [
+      '<b>2Na + Cl<sub>2</sub> → 2NaCl</b><br>Sodium chlor<b>ide</b> — ionic halide salt (ending changes <b>-ine → -ide</b>).',
+      '<b>2K + Br<sub>2</sub> → 2KBr</b><br>Potassium brom<b>ide</b> — ionic halide salt (brom<b>ine</b> → brom<b>ide</b>).',
+      '<b>2Li + F<sub>2</sub> → 2LiF</b><br>Lithium fluor<b>ide</b> — ionic halide salt (fluor<b>ine</b> → fluor<b>ide</b>).',
+      '<b>2Na + I<sub>2</sub> → 2NaI</b><br>Sodium iod<b>ide</b> — ionic halide salt (iod<b>ine</b> → iod<b>ide</b>).'
+    ]
+  };
+  document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('[data-ex-cycle]');
+    if (!btn) return;
+    e.stopPropagation();
+    const g = btn.dataset.exCycle, row = btn.closest('.hal-ex-row'), list = EX[g];
+    if (!row || !list) return;
+    const next = ((+row.dataset.exIdx || 0) + 1) % list.length;
+    row.dataset.exIdx = next;
+    row.querySelector('.hal-ex-txt').innerHTML = list[next];
+    btn.querySelector('small').textContent = (next + 1) + ' / ' + list.length;
+  });
+})();
+</script>
 </body>
 </html>
