@@ -1,0 +1,72 @@
+{
+  "topic": "chemistry/4c",
+  "source": "Chemistry 4cd - Alkanes and alkenes.pptx",
+  "total": 9,
+  "origTotal": 15,
+  "slideRange": "1-9",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 1,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-01.webp",
+      "title": "Chemistry 4c & 4d Alkanes and alkenes",
+      "text": "Chemistry 4c & 4d Alkanes and alkenes"
+    },
+    {
+      "num": 2,
+      "origNum": 2,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-02.webp",
+      "title": "4 O r ganic chemistry",
+      "text": "2 4 O r ganic chemistry"
+    },
+    {
+      "num": 3,
+      "origNum": 3,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-03.webp",
+      "title": "Alkanes",
+      "text": "Alkanes Alkanes : one of the main groups of hydrocarbons The general formula is C n H 2n+2 . Saturated compounds - all bonds between carbon atoms are single bonds . Most alkanes are highly flammable compounds. 3"
+    },
+    {
+      "num": 4,
+      "origNum": 4,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-04.webp",
+      "title": "Alkanes",
+      "text": "Alkanes 4"
+    },
+    {
+      "num": 5,
+      "origNum": 5,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-05.webp",
+      "title": "5",
+      "text": "5 METHANE ETHANE PROPANE BUTANE PENTANE The structural formulae of the first five alkanes"
+    },
+    {
+      "num": 6,
+      "origNum": 6,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-06.webp",
+      "title": "6",
+      "text": "6 Alkanes such as propane ( C 3 H 8 ) are used in domestic heating and cooking."
+    },
+    {
+      "num": 7,
+      "origNum": 7,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-07.webp",
+      "title": "Group 7 Elements - The Halogens",
+      "text": "Group 7 Elements - The Halogens Halogens exist as diatomic molecules . They form molecules of 2 atoms covalently bonded Fluorine exists as F 2 , chlorine as Cl 2 , bromine as Br 2 and iodine as I 2 . As you move down the group (Atomic number increasing) become darker in colour. boiling points increase . B ecome less reactive 7 Reminder from 2b: Group 7 - Halogens"
+    },
+    {
+      "num": 8,
+      "origNum": 8,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-08.webp",
+      "title": "8",
+      "text": "8 Chlorofluorocarbons (CFCs) are a well-known family of haloalkanes. Halogens are usually depicted as green atoms ."
+    },
+    {
+      "num": 9,
+      "origNum": 9,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-09.webp",
+      "title": "Alkanes and Halogens",
+      "text": "Alkanes and Halogens Alkanes react with halogens to form haloalkanes . Formed in substitution reactions . UV light is required. E.g. methane (CH 4 ) reacts with bromine (Br 2 ) to form the halokane bromomethane and hydrogen bromide (HBr). CH 4 (g) + Br 2 (l) → CH 3 Br (g) + HBr (g) 9"
+    }
+  ]
+}

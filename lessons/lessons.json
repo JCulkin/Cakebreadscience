@@ -182,7 +182,13 @@
             {
               "code": "2j2",
               "title": "Co-ordination and response in humans",
-              "spec": "2.80–2.82, 2.86–2.94"
+              "spec": "2.80–2.82, 2.86–2.94",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             }
           ]
         },
@@ -485,22 +491,46 @@
             {
               "code": "4b",
               "title": "Crude oil",
-              "spec": "4.7–4.18"
+              "spec": "4.7–4.18",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "4c",
               "title": "Alkanes",
-              "spec": "4.19–4.22"
+              "spec": "4.19–4.22",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "4d",
               "title": "Alkenes",
-              "spec": "4.23–4.28"
+              "spec": "4.23–4.28",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "4e",
               "title": "Synthetic polymers",
-              "spec": "4.44–4.47"
+              "spec": "4.44–4.47",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             }
           ]
         }
