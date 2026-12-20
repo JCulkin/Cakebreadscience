@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "subjects": [
     {
       "id": "biology",
@@ -224,14 +224,13 @@
               "code": "1a",
               "title": "States of matter",
               "spec": "1.1–1.4",
-              "status": "draft",
+              "status": "checked",
               "split": true,
               "draftUpdated": "2026-12-20",
               "versions": [
-                "2026-12-16"
+                "2026-12-20"
               ],
-              "studentStatus": "draft",
-              "reviewRound": 2
+              "studentStatus": "draft"
             },
             {
               "code": "1b",
@@ -313,12 +312,13 @@
               "code": "2b",
               "title": "Group 7 (halogens)",
               "spec": "2.5–2.7",
-              "status": "draft",
+              "status": "checked",
               "studentStatus": "draft",
               "split": true,
               "draftUpdated": "2026-12-19",
-              "reviewRound": 2,
-              "versions": []
+              "versions": [
+                "2026-12-20"
+              ]
             },
             {
               "code": "2c",

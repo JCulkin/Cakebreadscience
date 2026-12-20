@@ -1,4 +1,3 @@
-<!-- checkpoint-round: 2 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,9 +7,9 @@
 <title>Chemistry 2b · Class Slides · Cakebread Science</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="_assets/lesson.css">
 <link rel="stylesheet" href="/lessons/tags.css">
-<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<link rel="stylesheet" href="_assets/exam-bank.css">
 <style>
 .ps .rx-pills{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:4px 0 14px}
 .ps .rp{display:inline-flex;align-items:center;padding:12px 26px;border-radius:14px;font:900 36px/1.08 'Barlow',Arial,sans-serif;letter-spacing:0;border:4px solid #111;box-shadow:0 4px 0 rgba(17,17,17,.14)}
@@ -22,12 +21,19 @@
 .ps .rp-h{background:#dbeafe;color:#1e3a8a;border-color:#1d4ed8}
 .ps .rp-m{background:#e2e8f0;color:#0f172a;border-color:#334155}
 .ps .rp-salt{background:#fef3c7;color:#78350f;border-color:#b45309}
-.ps .hal-ex-row{display:flex;align-items:center;gap:22px}
-.ps .hal-ex-row .pt-item{flex:1;min-width:0}
-.ps .hal-ex-btn{flex:none;font:800 28px/1 'Barlow',Arial,sans-serif;padding:14px 22px;border-radius:12px;border:3.5px solid #111;background:#fff;color:#111;cursor:pointer;box-shadow:0 4px 0 #111;display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.ps .hal-ex-btn:hover{background:#fef3c7}
-.ps .hal-ex-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #111}
-.ps .hal-ex-btn small{font:800 28px/1 'Barlow',Arial,sans-serif;color:#64748b}
+.ps .hal-ex-block{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.ps .hal-ex-bar{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%}
+.ps .hal-ex-bar .rx-pills{margin:0;flex-wrap:nowrap;align-items:flex-end}
+.ps .hal-ex-bar .rp-op{margin-bottom:16px}
+.ps .rp-col{display:inline-flex;flex-direction:column;align-items:center;gap:10px}
+.ps .rp-thumb-slot{height:84px;display:flex;align-items:flex-end;justify-content:center}
+.ps .rp-thumb{width:132px;height:84px;object-fit:cover;object-position:center;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,.18);display:block;background:#fff}
+.ps .hal-ex-formula{font:800 36px/1.25 'Barlow',Arial,sans-serif;color:#111;text-align:center;min-height:46px}
+.ps .hal-ex-formula .eq{font-weight:900;color:#0f172a;margin-right:18px;padding-right:18px;border-right:3px solid #cbd5e1}
+.ps .hal-ex-formula .note{font-weight:700;color:#475569}
+.ps .hal-ex-btn{position:absolute;right:0;bottom:10px;font:700 28px/1 'Barlow',Arial,sans-serif;padding:9px 14px;border-radius:10px;border:2px dashed #cbd5e1;background:transparent;color:#64748b;cursor:pointer;opacity:.68;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:opacity .15s,border-color .15s,color .15s,background .15s}
+.ps .hal-ex-btn:hover{opacity:1;border-color:#94a3b8;color:#1e293b;background:rgba(255,255,255,.7)}
+.ps .hal-ex-btn small{font:700 28px/1 'Barlow',Arial,sans-serif;color:inherit}
 .ps table.dq-tbl{font-size:30px;margin:0}
 .ps table.dq-tbl th,.ps table.dq-tbl td{padding:9px 14px;border-width:3.5px}
 .ps table.dq-tbl thead th{font-size:32px}
@@ -59,7 +65,7 @@
 .ps .res-hal-chip span{display:block;font:700 28px/1.18 'Barlow',Arial,sans-serif;color:#475569;margin-top:4px}
 </style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-19" data-topic="chemistry/2b" data-deck-ui="v2">
+<body class="subj-chemistry" data-status="checked" data-version="2026-12-20" data-topic="chemistry/2b" data-updated="2026-12-19" data-topic="chemistry/2b" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Chemistry · 2 Inorganic chemistry · Class Slides</div>
@@ -87,7 +93,7 @@
 <div id="deck-src">
   <!-- S1: HERO TITLE SLIDE -->
   <section class="ps tslide" style="background:#0c0d10">
-    <img class="tbg" src="img/hal-hero.webp" alt="Three sealed glass ampoules showing pale green chlorine gas, red-brown liquid bromine, and dark grey iodine crystals with violet vapour" style="object-position:center;object-fit:cover">
+    <img class="tbg" src="../img/hal-hero.webp" alt="Three sealed glass ampoules showing pale green chlorine gas, red-brown liquid bromine, and dark grey iodine crystals with violet vapour" style="object-position:center;object-fit:cover">
     <div class="tbox" style="max-width:620px">
       <div class="tkick">IGCSE Chemistry · Topic 2b</div>
       <h1>Group 7:<br><span class="em">the halogens</span></h1>
@@ -98,7 +104,7 @@
   <section class="ps" data-nomatch>
     <h2>Can you name <span class="em">all five</span>?</h2>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px">
-      <img src="img/pptx-jars.webp" alt="Four upright glass gas jars containing pale yellow fluorine, pale green chlorine, orange-brown bromine vapour, and purple iodine vapour" style="height:460px;width:auto;max-width:100%;object-fit:contain;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.14)">
+      <img src="../img/pptx-jars.webp" alt="Four upright glass gas jars containing pale yellow fluorine, pale green chlorine, orange-brown bromine vapour, and purple iodine vapour" style="height:460px;width:auto;max-width:100%;object-fit:contain;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.14)">
       <div style="display:grid;grid-template-columns:repeat(4,1fr);width:840px;max-width:100%;text-align:center;font:900 32px/1.15 'Barlow',Arial,sans-serif" data-s="1">
         <span style="color:#a16207">Fluorine (F<sub>2</sub>)</span>
         <span style="color:#4d7c0f">Chlorine (Cl<sub>2</sub>)</span>
@@ -198,7 +204,7 @@
       </div>
     </div>
     <div class="hs-photo">
-      <img src="img/pptx-f2.webp" alt="Sealed glass ampoule of pale yellow fluorine gas">
+      <img src="../img/pptx-f2.webp" alt="Sealed glass ampoule of pale yellow fluorine gas">
     </div>
   </section>
 
@@ -213,7 +219,7 @@
       </div>
     </div>
     <div class="hs-photo">
-      <img src="img/pptx-cl2.webp" alt="Dense billowing yellow-green chlorine gas cloud against black">
+      <img src="../img/pptx-cl2.webp" alt="Dense billowing yellow-green chlorine gas cloud against black">
     </div>
   </section>
 
@@ -228,7 +234,7 @@
       </div>
     </div>
     <div class="hs-photo">
-      <img src="img/pptx-br2.webp" alt="Sealed glass ampoule of dark red-brown liquid bromine giving off orange-brown vapour">
+      <img src="../img/pptx-br2.webp" alt="Sealed glass ampoule of dark red-brown liquid bromine giving off orange-brown vapour">
     </div>
   </section>
 
@@ -243,7 +249,7 @@
       </div>
     </div>
     <div class="hs-photo">
-      <img src="img/pptx-i2.webp" alt="Macro photograph of shimmering metallic dark grey-black iodine crystals">
+      <img src="../img/pptx-i2.webp" alt="Macro photograph of shimmering metallic dark grey-black iodine crystals">
     </div>
     <aside class="t-note">
       <h4>Examiner trap</h4>
@@ -396,7 +402,7 @@
         </div>
       </div>
       <div style="flex:.92;display:flex;flex-direction:column;align-items:center;gap:14px">
-        <img src="img/pptx-uranium.webp" alt="Yellow-and-black uranium ore rock specimen containing trace radioactive astatine" style="width:100%;max-height:420px;object-fit:contain;mix-blend-mode:multiply">
+        <img src="../img/pptx-uranium.webp" alt="Yellow-and-black uranium ore rock specimen containing trace radioactive astatine" style="width:100%;max-height:420px;object-fit:contain;mix-blend-mode:multiply">
         <div style="font:700 29px/1.2 'Barlow',Arial,sans-serif;color:#334155;text-align:center">Uranium ore contains tiny trace amounts of radioactive <b>astatine</b>.</div>
       </div>
     </div>
@@ -408,7 +414,7 @@
     <h2>Check: why is <span class="em nt">I₂</span> a solid?</h2>
     <div class="row" style="gap:34px;align-items:center">
       <div style="flex:.62;display:flex;flex-direction:column;align-items:center;gap:12px">
-        <img src="img/hal-i2-solid.webp" alt="Dark grey solid iodine crystals subliming to purple vapour" style="width:100%;max-height:420px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15)">
+        <img src="../img/hal-i2-solid.webp" alt="Dark grey solid iodine crystals subliming to purple vapour" style="width:100%;max-height:420px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15)">
         <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#475569;text-align:center">Cl<sub>2</sub>: −34 °C (gas) · I<sub>2</sub>: +184 °C (solid)</div>
       </div>
       <div class="col" style="flex:1.38;display:flex;flex-direction:column;gap:14px">
@@ -424,41 +430,43 @@
     </div>
   </section>
 
-  <!-- S13: REACTIONS WITH HYDROGEN & METALS (CONSISTENT PILLS + INTERACTIVE EXAMPLE CYCLERS) -->
+  <!-- S13: REACTIONS WITH HYDROGEN & METALS (IN-PLACE PILL SWAP + CLOSE-UP HALOGEN PHOTOS) -->
   <section class="ps" data-nomatch>
     <h2>Halogens with <span class="em">hydrogen</span> &amp; <span class="em">metals</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px">
-      <div>
-        <div class="rx-pills" style="margin-bottom:16px">
-          <span class="rp rp-h">hydrogen</span><span class="rp-op">+</span>
-          <span class="rp rp-hal">halogen</span><span class="rp-op">→</span>
-          <span class="rp rp-salt">hydrogen halide</span>
-        </div>
-        <div class="hal-ex-row" data-ex-group="h" data-ex-idx="0">
-          <div class="pt-item" style="--pc:#1d4ed8">
-            <div class="pt-b hal-ex-txt"><b>H<sub>2</sub> + Cl<sub>2</sub> → 2HCl</b><br>Hydrogen chloride → dissolves in water to form <b>hydrochloric acid</b> (acidic).</div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;padding-bottom:32px">
+      <div class="hal-ex-block" data-ex-group="h" data-ex-idx="0">
+        <div class="hal-ex-bar">
+          <div class="rx-pills">
+            <span class="rp rp-h" data-slot="a">hydrogen</span><span class="rp-op">+</span>
+            <span class="rp-col">
+              <span class="rp-thumb-slot" data-slot-img="b"></span>
+              <span class="rp rp-hal" data-slot="b">halogen</span>
+            </span><span class="rp-op">→</span>
+            <span class="rp rp-salt" data-slot="c">hydrogen halide</span>
           </div>
-          <button type="button" class="hal-ex-btn nonav" data-ex-cycle="h">Next example ↻ <small>1 / 4</small></button>
+          <button type="button" class="hal-ex-btn nonav" data-ex-cycle="h" title="Cycle example">↻ Example</button>
         </div>
+        <div class="hal-ex-formula"><span class="note">Dissolves in water to form an <b style="color:#111">acidic solution</b>.</span></div>
       </div>
 
-      <div data-s="1">
-        <div class="rx-pills" style="margin-bottom:16px">
-          <span class="rp rp-m">metal</span><span class="rp-op">+</span>
-          <span class="rp rp-hal">halogen</span><span class="rp-op">→</span>
-          <span class="rp rp-salt">metal halide (salt)</span>
-        </div>
-        <div class="hal-ex-row" data-ex-group="m" data-ex-idx="0">
-          <div class="pt-item" style="--pc:#b45309">
-            <div class="pt-b hal-ex-txt"><b>2Na + Cl<sub>2</sub> → 2NaCl</b><br>Sodium chlor<b>ide</b> — ionic halide salt (ending changes <b>-ine → -ide</b>).</div>
+      <div class="hal-ex-block" data-ex-group="m" data-ex-idx="0" data-s="1">
+        <div class="hal-ex-bar">
+          <div class="rx-pills">
+            <span class="rp rp-m" data-slot="a">metal</span><span class="rp-op">+</span>
+            <span class="rp-col">
+              <span class="rp-thumb-slot" data-slot-img="b"></span>
+              <span class="rp rp-hal" data-slot="b">halogen</span>
+            </span><span class="rp-op">→</span>
+            <span class="rp rp-salt" data-slot="c">metal halide</span>
           </div>
-          <button type="button" class="hal-ex-btn nonav" data-ex-cycle="m">Next example ↻ <small>1 / 4</small></button>
+          <button type="button" class="hal-ex-btn nonav" data-ex-cycle="m" title="Cycle example">↻ Example</button>
         </div>
+        <div class="hal-ex-formula"><span class="note">Forms an ionic salt — ending changes <b style="color:#111">-ine → -ide</b>.</span></div>
       </div>
     </div>
     <aside class="t-note">
       <h4>Naming cue: halogen vs halide</h4>
-      <p>Click <b>Next example ↻</b> on each row to cycle through chlorine, bromine, fluorine and iodine examples. Drill the one-letter difference before displacement: <b>halogen</b> = element molecule (<code>Cl₂</code>), <b>halide</b> = <code>1−</code> ion inside a salt (<code>Cl⁻</code>).</p>
+      <p>Start on the general word equations, then click <b>↻ Example</b> on either row to swap the pills and halogen photo straight into chlorine, bromine, fluorine and iodine examples with the balanced formula underneath.</p>
     </aside>
   </section>
 
@@ -477,7 +485,7 @@
     </div>
     <div class="row" style="gap:38px;align-items:center">
       <div style="flex:.92;display:flex;flex-direction:column;gap:10px">
-        <img src="img/hal-displacement.webp" alt="Three test tubes showing colourless no reaction, orange bromine water, and dark brown iodine solution" style="width:100%;max-height:310px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15)">
+        <img src="../img/hal-displacement.webp" alt="Three test tubes showing colourless no reaction, orange bromine water, and dark brown iodine solution" style="width:100%;max-height:310px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15)">
         <div style="display:grid;grid-template-columns:repeat(3,1fr);padding:0 84px;text-align:center;font:800 28px/1.15 'Barlow',Arial,sans-serif">
           <span style="color:#475569">No rxn</span>
           <span style="color:#c2410c">Br<sub>2</sub> (orange)</span>
@@ -505,15 +513,15 @@
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">
       <div class="res-hal-strip">
         <div class="res-hal-chip" style="--hc:#4d7c0f">
-          <img src="img/hal-cl2-gas.webp" alt="Pale green chlorine sample">
+          <img src="../img/hal-cl2-gas.webp" alt="Pale green chlorine sample">
           <div><b>Chlorine (Cl<sub>2</sub>)</b><span>Displaces <b>2</b> (most reactive)</span></div>
         </div>
         <div class="res-hal-chip" style="--hc:#c2410c">
-          <img src="img/hal-br2-liquid.webp" alt="Red-brown bromine sample">
+          <img src="../img/hal-br2-liquid.webp" alt="Red-brown bromine sample">
           <div><b>Bromine (Br<sub>2</sub>)</b><span>Displaces <b>1</b></span></div>
         </div>
         <div class="res-hal-chip" style="--hc:#6d28d9">
-          <img src="img/hal-i2-solid.webp" alt="Dark grey iodine with purple vapour">
+          <img src="../img/hal-i2-solid.webp" alt="Dark grey iodine with purple vapour">
           <div><b>Iodine (I<sub>2</sub>)</b><span>Displaces <b>0</b> (least reactive)</span></div>
         </div>
       </div>
@@ -609,13 +617,13 @@
     <h2>Fluorine vs <span class="em">iodine</span></h2>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:44px;flex:1;min-height:0;align-items:center">
       <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
-        <video preload="auto" src="img/pptx-f-atom.mp4" poster="img/pptx-f-atom.webp" autoplay loop muted playsinline style="height:390px;width:390px;object-fit:contain;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.16)"></video>
+        <video preload="auto" src="../img/pptx-f-atom.mp4" poster="../img/pptx-f-atom.webp" autoplay loop muted playsinline style="height:390px;width:390px;object-fit:contain;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.16)"></video>
         <div class="pt-item" style="--pc:#15803d;width:100%">
           <div class="pt-b"><b>Fluorine — 2 shells:</b> halogens react by <b>gaining 1 e<sup>−</sup></b>; close nucleus pulls strongly → <b>very reactive</b>!</div>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:16px" data-s="1">
-        <video preload="auto" src="img/pptx-i-atom.mp4" poster="img/pptx-i-atom.webp" autoplay loop muted playsinline style="height:390px;width:390px;object-fit:contain;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.16)"></video>
+        <video preload="auto" src="../img/pptx-i-atom.mp4" poster="../img/pptx-i-atom.webp" autoplay loop muted playsinline style="height:390px;width:390px;object-fit:contain;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.16)"></video>
         <div class="pt-item" style="--pc:#6d28d9;width:100%">
           <div class="pt-b"><b>Iodine — 5 shells:</b> outer shell is far from nucleus &amp; heavily shielded → harder to gain 1 e<sup>−</sup> (<b>less reactive</b>).</div>
         </div>
@@ -721,8 +729,8 @@
   <!-- S21–S40: EXAM QUESTIONS & SPLIT MARK SCHEMES (C2b-01..C2b-06) -->
   <section class="ps" data-nomatch><h2>Exam question: states &amp; colours (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2b-01" data-part="a" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: states &amp; colours (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2b-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Exam question: warming iodine (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2b-01" data-part="b" data-view="question" data-nohd="1" data-img="img/hal-i2-solid.webp" data-alt="Dark grey solid iodine crystals subliming into purple vapour" data-cap="Solid iodine warmed gently"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: warming iodine (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2b-01" data-part="b" data-view="answer" data-nohd="1" data-img="img/hal-i2-solid.webp" data-alt="Dark grey solid iodine crystals subliming into purple vapour" data-cap="Solid iodine warmed gently"></div></section>
+  <section class="ps" data-nomatch><h2>Exam question: warming iodine (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2b-01" data-part="b" data-view="question" data-nohd="1" data-img="../img/hal-i2-solid.webp" data-alt="Dark grey solid iodine crystals subliming into purple vapour" data-cap="Solid iodine warmed gently"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: warming iodine (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2b-01" data-part="b" data-view="answer" data-nohd="1" data-img="../img/hal-i2-solid.webp" data-alt="Dark grey solid iodine crystals subliming into purple vapour" data-cap="Solid iodine warmed gently"></div></section>
 
   <section class="ps" data-nomatch><h2>Exam question: predicting astatine (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2b-02" data-part="a" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: predicting astatine (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2b-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
@@ -734,8 +742,8 @@
   <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam question: proving reactivity (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2b-03" data-part="b" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: proving reactivity (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2b-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: ionic equation (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2b-04" data-part="a" data-view="question" data-nohd="1" data-img="img/hal-displacement.webp" data-alt="Three test tubes showing colourless, orange bromine, and dark brown iodine solutions" data-cap="Halogen displacement colours"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: ionic equation (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2b-04" data-part="a" data-view="answer" data-nohd="1" data-img="img/hal-displacement.webp" data-alt="Three test tubes showing colourless, orange bromine, and dark brown iodine solutions" data-cap="Halogen displacement colours"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: ionic equation (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2b-04" data-part="a" data-view="question" data-nohd="1" data-img="../img/hal-displacement.webp" data-alt="Three test tubes showing colourless, orange bromine, and dark brown iodine solutions" data-cap="Halogen displacement colours"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: ionic equation (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2b-04" data-part="a" data-view="answer" data-nohd="1" data-img="../img/hal-displacement.webp" data-alt="Three test tubes showing colourless, orange bromine, and dark brown iodine solutions" data-cap="Halogen displacement colours"></div></section>
   <section class="ps" data-nomatch><h2>Exam Q: iodine + astatide (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2b-04" data-part="b" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: iodine + astatide (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2b-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
@@ -750,35 +758,43 @@
 
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>
-<script src="/lessons/assets/chem.js"></script>
-<script src="/lessons/assets/exam-bank.js"></script>
-<script src="/lessons/assets/lesson.js"></script>
+<script src="_assets/chem.js"></script>
+<script src="_assets/exam-bank.js"></script>
+<script src="_assets/lesson.js"></script>
 <script>
 (function(){
   const EX = {
     h: [
-      '<b>H<sub>2</sub> + Cl<sub>2</sub> → 2HCl</b><br>Hydrogen chloride → dissolves in water to form <b>hydrochloric acid</b> (acidic).',
-      '<b>H<sub>2</sub> + Br<sub>2</sub> → 2HBr</b><br>Hydrogen bromide → dissolves in water to form <b>hydrobromic acid</b> (acidic).',
-      '<b>H<sub>2</sub> + F<sub>2</sub> → 2HF</b><br>Hydrogen fluoride → dissolves in water to form <b>hydrofluoric acid</b> (acidic).',
-      '<b>H<sub>2</sub> + I<sub>2</sub> → 2HI</b><br>Hydrogen iodide → dissolves in water to form <b>hydroiodic acid</b> (acidic).'
+      { a:'hydrogen', b:'halogen',  img:'',                 alt:'',                                           c:'hydrogen halide',   f:'<span class="note">Dissolves in water to form an <b style="color:#111">acidic solution</b>.</span>', btn:'↻ Example' },
+      { a:'hydrogen', b:'chlorine', img:'../img/pptx-cl2.webp',alt:'Close-up yellow-green chlorine gas cloud',   c:'hydrogen chloride', f:'<span class="eq">H<sub>2</sub> + Cl<sub>2</sub> → 2HCl</span><span class="note">dissolves → <b style="color:#111">hydrochloric acid</b></span>', btn:'↻ <small>1/4</small>' },
+      { a:'hydrogen', b:'bromine',  img:'../img/pptx-br2.webp',alt:'Close-up red-brown liquid bromine ampoule',  c:'hydrogen bromide',  f:'<span class="eq">H<sub>2</sub> + Br<sub>2</sub> → 2HBr</span><span class="note">dissolves → <b style="color:#111">hydrobromic acid</b></span>', btn:'↻ <small>2/4</small>' },
+      { a:'hydrogen', b:'fluorine', img:'../img/pptx-f2.webp', alt:'Close-up pale yellow fluorine ampoule',      c:'hydrogen fluoride', f:'<span class="eq">H<sub>2</sub> + F<sub>2</sub> → 2HF</span><span class="note">dissolves → <b style="color:#111">hydrofluoric acid</b></span>', btn:'↻ <small>3/4</small>' },
+      { a:'hydrogen', b:'iodine',   img:'../img/pptx-i2.webp', alt:'Close-up dark grey solid iodine crystals',   c:'hydrogen iodide',   f:'<span class="eq">H<sub>2</sub> + I<sub>2</sub> → 2HI</span><span class="note">dissolves → <b style="color:#111">hydroiodic acid</b></span>', btn:'↻ <small>4/4</small>' }
     ],
     m: [
-      '<b>2Na + Cl<sub>2</sub> → 2NaCl</b><br>Sodium chlor<b>ide</b> — ionic halide salt (ending changes <b>-ine → -ide</b>).',
-      '<b>2K + Br<sub>2</sub> → 2KBr</b><br>Potassium brom<b>ide</b> — ionic halide salt (brom<b>ine</b> → brom<b>ide</b>).',
-      '<b>2Li + F<sub>2</sub> → 2LiF</b><br>Lithium fluor<b>ide</b> — ionic halide salt (fluor<b>ine</b> → fluor<b>ide</b>).',
-      '<b>2Na + I<sub>2</sub> → 2NaI</b><br>Sodium iod<b>ide</b> — ionic halide salt (iod<b>ine</b> → iod<b>ide</b>).'
+      { a:'metal',     b:'halogen',  img:'',                 alt:'',                                           c:'metal halide',      f:'<span class="note">Forms an ionic salt — ending changes <b style="color:#111">-ine → -ide</b>.</span>', btn:'↻ Example' },
+      { a:'sodium',    b:'chlorine', img:'../img/pptx-cl2.webp',alt:'Close-up yellow-green chlorine gas cloud',   c:'sodium chloride',   f:'<span class="eq">2Na + Cl<sub>2</sub> → 2NaCl</span><span class="note">chlor<b style="color:#111">ine</b> → chlor<b style="color:#111">ide</b></span>', btn:'↻ <small>1/4</small>' },
+      { a:'potassium', b:'bromine',  img:'../img/pptx-br2.webp',alt:'Close-up red-brown liquid bromine ampoule',  c:'potassium bromide', f:'<span class="eq">2K + Br<sub>2</sub> → 2KBr</span><span class="note">brom<b style="color:#111">ine</b> → brom<b style="color:#111">ide</b></span>', btn:'↻ <small>2/4</small>' },
+      { a:'lithium',   b:'fluorine', img:'../img/pptx-f2.webp', alt:'Close-up pale yellow fluorine ampoule',      c:'lithium fluoride',  f:'<span class="eq">2Li + F<sub>2</sub> → 2LiF</span><span class="note">fluor<b style="color:#111">ine</b> → fluor<b style="color:#111">ide</b></span>', btn:'↻ <small>3/4</small>' },
+      { a:'sodium',    b:'iodine',   img:'../img/pptx-i2.webp', alt:'Close-up dark grey solid iodine crystals',   c:'sodium iodide',     f:'<span class="eq">2Na + I<sub>2</sub> → 2NaI</span><span class="note">iod<b style="color:#111">ine</b> → iod<b style="color:#111">ide</b></span>', btn:'↻ <small>4/4</small>' }
     ]
   };
   document.addEventListener('click', e => {
     const btn = e.target.closest && e.target.closest('[data-ex-cycle]');
     if (!btn) return;
     e.stopPropagation();
-    const g = btn.dataset.exCycle, row = btn.closest('.hal-ex-row'), list = EX[g];
-    if (!row || !list) return;
-    const next = ((+row.dataset.exIdx || 0) + 1) % list.length;
-    row.dataset.exIdx = next;
-    row.querySelector('.hal-ex-txt').innerHTML = list[next];
-    btn.querySelector('small').textContent = (next + 1) + ' / ' + list.length;
+    const g = btn.dataset.exCycle, blk = btn.closest('.hal-ex-block'), list = EX[g];
+    if (!blk || !list) return;
+    const next = ((+blk.dataset.exIdx || 0) + 1) % list.length;
+    const it = list[next];
+    blk.dataset.exIdx = next;
+    blk.querySelector('[data-slot="a"]').textContent = it.a;
+    blk.querySelector('[data-slot="b"]').textContent = it.b;
+    blk.querySelector('[data-slot="c"]').textContent = it.c;
+    const slot = blk.querySelector('[data-slot-img="b"]');
+    if (slot) slot.innerHTML = it.img ? `<img class="rp-thumb" src="${it.img}" alt="${it.alt || ''}">` : '';
+    blk.querySelector('.hal-ex-formula').innerHTML = it.f;
+    btn.innerHTML = it.btn;
   });
 })();
 </script>
