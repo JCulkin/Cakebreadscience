@@ -136,9 +136,20 @@
               "versions": []
             },
             {
-              "code": "2h",
-              "title": "Transport",
-              "spec": "2.51–2.69"
+              "code": "2h1",
+              "title": "Transport in plants",
+              "spec": "2.51–2.54",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
+            },
+            {
+              "code": "2h2",
+              "title": "Transport in humans",
+              "spec": "2.59–2.69"
             },
             {
               "code": "2i",
