@@ -149,7 +149,13 @@
             {
               "code": "2h2",
               "title": "Transport in humans",
-              "spec": "2.59–2.69"
+              "spec": "2.59–2.69",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "2i",
