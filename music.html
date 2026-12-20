@@ -1205,28 +1205,65 @@ body.scores-tab .scores-filters{display:flex}
 body.scores-tab #gal-grid{display:none!important}
 .scores-grid{
   display:none;
-  grid-template-columns:repeat(auto-fill,minmax(360px,1fr));
-  gap:12px;max-width:1540px;margin:0 auto;
+  grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+  gap:16px;max-width:1580px;margin:0 auto;
 }
 body.scores-tab .scores-grid{display:grid}
 
 .scard{
-  display:flex;align-items:stretch;gap:0;
-  background:var(--card);border:1px solid var(--border);border-radius:12px;
-  overflow:hidden;cursor:pointer;transition:transform .12s,border-color .12s,box-shadow .12s;
+  display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--border);border-radius:13px;
+  overflow:hidden;cursor:pointer;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
 }
-.scard:hover{transform:translateY(-2px);border-color:var(--border-strong);box-shadow:0 10px 24px rgba(0,0,0,.22)}
-.scard-bar{width:5px;flex:0 0 5px;background:var(--border-strong)}
-.scard[data-stage="M"] .scard-bar{background:#22c55e}
-.scard[data-stage="L"] .scard-bar{background:#38bdf8}
-.scard[data-stage="B"] .scard-bar{background:#f59e0b}
-.scard-main{flex:1 1 auto;min-width:0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-.scard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.scard-composer{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-.scard-title{font-weight:700;font-size:15.5px;line-height:1.25;color:var(--ink);margin-top:2px}
-.scard-note{font-size:12px;color:var(--muted);font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.scard-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto}
-.scard-pills{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.scard:hover{transform:translateY(-3px);border-color:var(--border-strong);box-shadow:0 12px 28px rgba(0,0,0,.32)}
+.scard-art{
+  position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;
+  background:var(--card-2);
+}
+.scard-art img{
+  width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;
+  transition:transform .24s ease;
+}
+.scard:hover .scard-art img{transform:scale(1.04)}
+.scard-art::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,12,18,.42) 0%,rgba(10,12,18,0) 38%,rgba(10,12,18,.68) 100%);
+}
+.scard-stage-badge{
+  position:absolute;top:8px;left:8px;z-index:2;
+  padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.3px;
+  background:rgba(14,16,21,.82);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.18);color:#e2e8f0;
+}
+.scard[data-stage="M"] .scard-stage-badge{background:rgba(21,128,61,.88);border-color:rgba(74,222,128,.55);color:#f0fdf4}
+.scard[data-stage="L"] .scard-stage-badge{background:rgba(3,105,161,.88);border-color:rgba(56,189,248,.55);color:#f0f9ff}
+.scard[data-stage="B"] .scard-stage-badge{background:rgba(180,83,9,.88);border-color:rgba(251,191,36,.55);color:#fffbeb}
+.scard-grade-badge{
+  position:absolute;top:8px;right:8px;z-index:2;
+  padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;
+  background:rgba(14,16,21,.82);backdrop-filter:blur(5px);border:1px solid rgba(251,191,36,.45);color:#fcd34d;
+}
+.scard-key-badge{
+  position:absolute;bottom:8px;left:8px;z-index:2;
+  padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:700;
+  background:rgba(14,16,21,.82);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.16);color:#f8fafc;
+}
+.scard-plays-badge{
+  position:absolute;bottom:8px;right:8px;z-index:2;
+  padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;
+  background:rgba(14,16,21,.82);backdrop-filter:blur(5px);border:1px solid rgba(74,222,128,.5);color:#4ade80;
+}
+.scard-main{flex:1 1 auto;min-width:0;padding:11px 12px 11px;display:flex;flex-direction:column;gap:5px}
+.scard-composer{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.65px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.scard-title{
+  font-weight:700;font-size:14.5px;line-height:1.25;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.scard-note{font-size:11.5px;color:var(--muted);font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scard-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:6px;border-top:1px solid var(--border)}
+.score-hdr-avatar{
+  width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:center 20%;
+  border:1px solid var(--border-strong);background:var(--card-2);flex-shrink:0;
+}
 .spill{
   display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;
   font-size:11.5px;font-weight:700;background:var(--card-2);border:1px solid var(--border);color:var(--ink);
@@ -1463,6 +1500,7 @@ body.light-mode .btn.has-notes{border-color:rgba(217,119,6,.5);color:#b45309;bac
     <div class="score-bar">
       <div class="score-bar-left">
         <button id="btn-score-back" type="button" class="btn" style="min-height:32px;padding:4px 10px">← Scores</button>
+        <img id="score-v-art" class="score-hdr-avatar hidden" src="" alt="">
         <div>
           <div id="score-v-comp" class="score-hdr-comp"></div>
           <div id="score-v-title" class="score-hdr-title"></div>
@@ -6602,16 +6640,16 @@ document.querySelectorAll("[data-theme-toggle]").forEach(btn => {
 // PIANO SCORES (Tablet / Desktop only — starting with M & L pieces)
 // =========================================================================
 const SCORES = [
-  { id: "score-bach-wtc1-prelude-1", composer: "J.S. Bach", title: "WTC 1, Prelude 1 (BWV 846)", pdf: "img/music/scores/bach-wtc1-prelude-1-c.pdf", key: "0 · C / Am", keyOrder: 0, grade: 5, gradeLabel: "5", defaultStage: "M", defaultNotes: "" },
-  { id: "score-beethoven-fur-elise", composer: "Beethoven", title: "Für Elise", pdf: "img/music/scores/beethoven-fur-elise-am.pdf", key: "0 · C / Am", keyOrder: 0, grade: 5, gradeLabel: "5", defaultStage: "M", defaultNotes: "" },
-  { id: "score-offenbach-can-can", composer: "Offenbach", title: "Can-can (simpler, transposed from D)", pdf: "img/music/scores/offenbach-can-can-c.pdf", key: "0 · C / Am", keyOrder: 0, grade: 3, gradeLabel: "3?", defaultStage: "M", defaultNotes: "Transposed from D to C" },
-  { id: "score-smashing-pumpkins-mellon-collie", composer: "Smashing Pumpkins", title: "Mellon Collie and the Infinite Sadness", pdf: "img/music/scores/smashing-pumpkins-mellon-collie-db.pdf", key: "5♭ · D♭ / B♭m", keyOrder: 10, grade: 5, gradeLabel: "5?", defaultStage: "M", defaultNotes: "" },
-  { id: "score-tiersen-comptine", composer: "Yann Tiersen", title: "Comptine d'un autre été", pdf: "img/music/scores/tiersen-comptine-em.pdf", key: "1♯ · G / Em", keyOrder: 1, grade: 4, gradeLabel: "4", defaultStage: "M", defaultNotes: "" },
-  { id: "score-bach-939-tlp-2", composer: "J.S. Bach", title: "Little Prelude No. 2 (BWV 939)", pdf: "img/music/scores/bach-939-tlp-2-c.pdf", key: "0 · C / Am", keyOrder: 0, grade: 3, gradeLabel: "3", defaultStage: "L", defaultNotes: "TLP learning order #1" },
-  { id: "score-chopin-28-prelude-4", composer: "Chopin", title: "Prelude Op. 28 No. 4", pdf: "img/music/scores/chopin-28-prelude-4-em.pdf", key: "1♯ · G / Em", keyOrder: 1, grade: 4, gradeLabel: "4", defaultStage: "L", defaultNotes: "" },
-  { id: "score-handel-halvorsen-passacaglia", composer: "Handel / Halvorsen", title: "Passacaglia (Suite No. 7, HWV 432)", pdf: "img/music/scores/handel-halvorsen-passacaglia-gm.pdf", key: "2♭ · B♭ / Gm", keyOrder: 4, grade: 4.5, gradeLabel: "4–5", defaultStage: "L", defaultNotes: "" },
-  { id: "score-uematsu-to-zanarkand", composer: "Nobuo Uematsu", title: "To Zanarkand", pdf: "img/music/scores/uematsu-to-zanarkand-em.pdf", key: "1♯ · G / Em", keyOrder: 1, grade: 7, gradeLabel: "7", defaultStage: "L", defaultNotes: "" },
-  { id: "score-bach-999-tlp-3", composer: "J.S. Bach", title: "Little Prelude in C minor (BWV 999)", pdf: "img/music/scores/bach-999-tlp-3-cm.pdf", key: "3♭ · E♭ / Cm", keyOrder: 6, grade: 4, gradeLabel: "4", defaultStage: "L", defaultNotes: "TLP learning order #3 (originally for lute)" }
+  { id: "score-bach-wtc1-prelude-1", composer: "J.S. Bach", title: "WTC 1, Prelude 1 (BWV 846)", art: "img/music/art/comp-bach.jpg", pdf: "img/music/scores/bach-wtc1-prelude-1-c.pdf", key: "0 · C / Am", keyOrder: 0, grade: 5, gradeLabel: "5", defaultStage: "M", defaultNotes: "" },
+  { id: "score-beethoven-fur-elise", composer: "Beethoven", title: "Für Elise", art: "img/music/art/comp-beethoven.jpg", pdf: "img/music/scores/beethoven-fur-elise-am.pdf", key: "0 · C / Am", keyOrder: 0, grade: 5, gradeLabel: "5", defaultStage: "M", defaultNotes: "" },
+  { id: "score-offenbach-can-can", composer: "Offenbach", title: "Can-can (simpler, transposed from D)", art: "img/music/art/comp-offenbach.jpg", pdf: "img/music/scores/offenbach-can-can-c.pdf", key: "0 · C / Am", keyOrder: 0, grade: 3, gradeLabel: "3?", defaultStage: "M", defaultNotes: "Transposed from D to C" },
+  { id: "score-smashing-pumpkins-mellon-collie", composer: "Smashing Pumpkins", title: "Mellon Collie and the Infinite Sadness", art: "img/music/art/comp-smashing-pumpkins.jpg", pdf: "img/music/scores/smashing-pumpkins-mellon-collie-db.pdf", key: "5♭ · D♭ / B♭m", keyOrder: 10, grade: 5, gradeLabel: "5?", defaultStage: "M", defaultNotes: "" },
+  { id: "score-tiersen-comptine", composer: "Yann Tiersen", title: "Comptine d'un autre été", art: "img/music/art/comp-tiersen.jpg", pdf: "img/music/scores/tiersen-comptine-em.pdf", key: "1♯ · G / Em", keyOrder: 1, grade: 4, gradeLabel: "4", defaultStage: "M", defaultNotes: "" },
+  { id: "score-bach-939-tlp-2", composer: "J.S. Bach", title: "Little Prelude No. 2 (BWV 939)", art: "img/music/art/comp-bach.jpg", pdf: "img/music/scores/bach-939-tlp-2-c.pdf", key: "0 · C / Am", keyOrder: 0, grade: 3, gradeLabel: "3", defaultStage: "L", defaultNotes: "TLP learning order #1" },
+  { id: "score-chopin-28-prelude-4", composer: "Chopin", title: "Prelude Op. 28 No. 4", art: "img/music/art/comp-chopin.jpg", pdf: "img/music/scores/chopin-28-prelude-4-em.pdf", key: "1♯ · G / Em", keyOrder: 1, grade: 4, gradeLabel: "4", defaultStage: "L", defaultNotes: "" },
+  { id: "score-handel-halvorsen-passacaglia", composer: "Handel / Halvorsen", title: "Passacaglia (Suite No. 7, HWV 432)", art: "img/music/art/comp-handel.jpg", pdf: "img/music/scores/handel-halvorsen-passacaglia-gm.pdf", key: "2♭ · B♭ / Gm", keyOrder: 4, grade: 4.5, gradeLabel: "4–5", defaultStage: "L", defaultNotes: "" },
+  { id: "score-uematsu-to-zanarkand", composer: "Nobuo Uematsu", title: "To Zanarkand", art: "img/music/art/comp-uematsu.jpg", pdf: "img/music/scores/uematsu-to-zanarkand-em.pdf", key: "1♯ · G / Em", keyOrder: 1, grade: 7, gradeLabel: "7", defaultStage: "L", defaultNotes: "" },
+  { id: "score-bach-999-tlp-3", composer: "J.S. Bach", title: "Little Prelude in C minor (BWV 999)", art: "img/music/art/comp-bach.jpg", pdf: "img/music/scores/bach-999-tlp-3-cm.pdf", key: "3♭ · E♭ / Cm", keyOrder: 6, grade: 4, gradeLabel: "4", defaultStage: "L", defaultNotes: "TLP learning order #3 (originally for lute)" }
 ];
 
 const ScoresApp = (() => {
@@ -6705,27 +6743,29 @@ const ScoresApp = (() => {
 
     grid.innerHTML = list.map(s => {
       const st = MusicStore.getScoreStage(s);
+      const stName = st === "M" ? "M · Mastered" : (st === "L" ? "L · Learning" : (st === "B" ? "B · Begun" : "Queue"));
       const pl = MusicStore.getPlay(s.id);
       const fav = MusicStore.isFavorite(s.id);
       const notes = MusicStore.getScoreNotes(s);
       return `<div class="scard" data-sid="${esc(s.id)}" data-stage="${esc(st)}">
-        <div class="scard-bar"></div>
+        <div class="scard-art">
+          ${s.art ? `<img src="${esc(s.art)}" alt="${esc(s.composer)}" loading="lazy">` : ""}
+          <span class="scard-stage-badge">${stName}</span>
+          <span class="scard-grade-badge">Gr ${esc(s.gradeLabel)}</span>
+          <span class="scard-key-badge">${esc(s.key)}</span>
+          ${pl.count > 0 ? `<span class="scard-plays-badge">${pl.count}×</span>` : ""}
+        </div>
         <div class="scard-main">
-          <div class="scard-top">
-            <div style="min-width:0">
-              <div class="scard-composer">${esc(s.composer)}${fav ? `<span class="fav-mark">★</span>` : ""}</div>
-              <div class="scard-title">${esc(s.title)}</div>
-            </div>
+          <div class="scard-composer">
+            <span>${esc(s.composer)}</span>
+            ${fav ? `<span class="fav-mark" title="Favourite">★</span>` : ""}
+          </div>
+          <div class="scard-title">${esc(s.title)}</div>
+          ${notes ? `<div class="scard-note">${esc(notes)}</div>` : ""}
+          <div class="scard-foot">
+            <span style="font-size:11.5px;color:var(--muted)">${pl.count > 0 ? `Last: ${esc(relDate(pl.lastPlayed))}` : "Open score →"}</span>
             <div class="stage-grp" onclick="event.stopPropagation()">
               ${["B","L","M"].map(c => `<button type="button" class="st-btn${st===c?" on-"+c:""}" data-card-sid="${esc(s.id)}" data-card-st="${c}" title="${c==="B"?"Begun":c==="L"?"Learning":"Mastered"}">${c}</button>`).join("")}
-            </div>
-          </div>
-          ${notes ? `<div class="scard-note">${esc(notes)}</div>` : ""}
-          <div class="scard-bottom">
-            <div class="scard-pills">
-              <span class="spill spill-key">${esc(s.key)}</span>
-              <span class="spill spill-grade">Grade ${esc(s.gradeLabel)}</span>
-              ${pl.count > 0 ? `<span class="spill spill-plays">${pl.count}× · ${esc(relDate(pl.lastPlayed))}</span>` : ""}
             </div>
           </div>
         </div>
@@ -6766,6 +6806,11 @@ const ScoresApp = (() => {
     const s = activeScore;
     document.getElementById("score-v-comp").textContent = s.composer;
     document.getElementById("score-v-title").textContent = s.title;
+    const artEl = document.getElementById("score-v-art");
+    if (artEl) {
+      if (s.art) { artEl.src = s.art; artEl.alt = s.composer; artEl.classList.remove("hidden"); }
+      else artEl.classList.add("hidden");
+    }
     document.getElementById("score-v-key").textContent = s.key;
     document.getElementById("score-v-grade").textContent = `Grade ${s.gradeLabel}`;
     const st = MusicStore.getScoreStage(s);
