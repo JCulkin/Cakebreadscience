@@ -474,7 +474,13 @@
             {
               "code": "4a",
               "title": "Introduction",
-              "spec": "4.1–4.6"
+              "spec": "4.1–4.6",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "4b",
