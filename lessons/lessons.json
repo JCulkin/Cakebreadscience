@@ -423,7 +423,13 @@
             {
               "code": "3b",
               "title": "Rates of reaction",
-              "spec": "3.9–3.16"
+              "spec": "3.9–3.16",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "3c",
