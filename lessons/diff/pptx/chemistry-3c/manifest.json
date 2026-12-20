@@ -1,0 +1,72 @@
+{
+  "topic": "chemistry/3c",
+  "source": "Chemistry 3c - Reversible reactions.pptx",
+  "total": 9,
+  "origTotal": 9,
+  "slideRange": "1-9",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 1,
+      "img": "/lessons/diff/pptx/chemistry-3c/slide-01.webp",
+      "title": "Chemistry 3c Reversible reactions",
+      "text": "Chemistry 3c Reversible reactions"
+    },
+    {
+      "num": 2,
+      "origNum": 2,
+      "img": "/lessons/diff/pptx/chemistry-3c/slide-02.webp",
+      "title": "3 Physical chemistry",
+      "text": "2 3 Physical chemistry"
+    },
+    {
+      "num": 3,
+      "origNum": 3,
+      "img": "/lessons/diff/pptx/chemistry-3c/slide-03.webp",
+      "title": "Reversible Reactions",
+      "text": "Reversible Reactions Some chemical reactions go to completion The reaction stops once the reactants are converted to products Other chemical reactions are reversible . The products of the reaction can react together, converting back to the reactants. Reversible reactions can go forwards or backwards . 3"
+    },
+    {
+      "num": 4,
+      "origNum": 4,
+      "img": "/lessons/diff/pptx/chemistry-3c/slide-04.webp",
+      "title": "4",
+      "text": "4 ⇌ Reversible reactions happen in both directions . In the forwards direction , reactants are converted to products. In the backwards direction , products are converted to reactants."
+    },
+    {
+      "num": 5,
+      "origNum": 5,
+      "img": "/lessons/diff/pptx/chemistry-3c/slide-05.webp",
+      "title": "Forward reaction: Ammonium chloride ( NH 4 Cl ) is a white solid that decomposes when heat",
+      "text": "Forward reaction: Ammonium chloride ( NH 4 Cl ) is a white solid that decomposes when heated into ammonia (NH 3 ) and hydrogen chloride (HCl). NH 4 Cl (s) → NH 3 (g) + HCl (g) Backward reaction: When the products cool, the ammonia and hydrogen chloride reform into ammonium chloride. NH 3 (g) + HCl (g) → NH 4 Cl (g) The forwards and the backwards reactions are combined to form a reversible reaction . NH 4 Cl (s) ⇌ NH 3 (g) + HCl (g) 5"
+    },
+    {
+      "num": 6,
+      "origNum": 6,
+      "img": "/lessons/diff/pptx/chemistry-3c/slide-06.webp",
+      "title": "Reversible Reactions – hydrated salts",
+      "text": "Reversible Reactions – hydrated salts Reversible reactions are often seen in hydrated salts . Hydrated copper sulphate (CuSO 4 .5H 2 O) forms bright blue crystals . When heated, copper sulphate becomes anhydrous . It changes colour from blue to white . CuSO 4 .5H 2 O (s) ⇌ CuSO 4 (s) + 5 H 2 O (l) 6"
+    },
+    {
+      "num": 7,
+      "origNum": 7,
+      "img": "/lessons/diff/pptx/chemistry-3c/slide-07.webp",
+      "title": "7",
+      "text": "7 When hydrated , copper sulphate crystals are a distinctive bright blue colour ."
+    },
+    {
+      "num": 8,
+      "origNum": 8,
+      "img": "/lessons/diff/pptx/chemistry-3c/slide-08.webp",
+      "title": "8",
+      "text": "8 CuSO 4 .5H 2 O CuSO 4 As the hydrated copper sulphate crystals are heated, the water is removed and the crystals turn white . If water is then added to the anhydrous copper sulphate the blue colour returns. CuSO 4 .5H 2 O (s) ⇌ CuSO 4 (s) + 5 H 2 O (l)"
+    },
+    {
+      "num": 9,
+      "origNum": 9,
+      "img": "/lessons/diff/pptx/chemistry-3c/slide-09.webp",
+      "title": "9",
+      "text": "9 Water actually spontaneously breaks down into hydrogen and hydroxide ions. The hydrogen and hydroxide ions recombine easily (neutralisation)"
+    }
+  ]
+}

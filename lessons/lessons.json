@@ -434,7 +434,13 @@
             {
               "code": "3c",
               "title": "Reversible reactions and equilibria",
-              "spec": "3.17–3.18"
+              "spec": "3.17–3.18",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             }
           ]
         },
