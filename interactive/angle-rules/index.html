@@ -361,6 +361,14 @@
       main {
         padding: 12px 6vw 48px;
       }
+      .key {
+        position: static;
+        margin-top: 14px;
+        max-width: none;
+      }
+      body[data-layout="compact"] main {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -667,6 +675,7 @@
       const stop = () => {
         window.removeEventListener("pointermove", move);
         window.removeEventListener("pointerup", stop);
+        window.removeEventListener("pointercancel", stop);
         handle.style.cursor = "grab";
         setTimeout(() => {
           isDragging = false;
@@ -678,6 +687,7 @@
         handle.style.cursor = "grabbing";
         window.addEventListener("pointermove", move);
         window.addEventListener("pointerup", stop, { once: true });
+        window.addEventListener("pointercancel", stop, { once: true });
       });
     };
 

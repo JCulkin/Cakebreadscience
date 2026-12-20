@@ -519,12 +519,14 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
         fit();
         window.addEventListener('resize', fit);
       });
+      var parentOrigin = ${JSON.stringify(location.origin === 'null' ? '*' : location.origin)};
       var _lock = false;
       window.addEventListener('scroll', function(){
         if (_lock) return;
-        parent.postMessage({ type: 'ws-scroll', side: ${JSON.stringify(isBefore ? 'before' : 'after')}, top: window.scrollY }, '*');
+        parent.postMessage({ type: 'ws-scroll', side: ${JSON.stringify(isBefore ? 'before' : 'after')}, top: window.scrollY }, parentOrigin);
       }, { passive: true });
       window.addEventListener('message', function(e){
+        if (parentOrigin !== '*' && e.origin !== parentOrigin) return;
         if (e.data && e.data.type === 'ws-set-scroll') {
           _lock = true;
           window.scrollTo(0, e.data.top);
@@ -536,7 +538,7 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
         if (e.target && e.target.closest && e.target.closest('input,textarea,select')) return;
         if (['ArrowLeft','ArrowRight','Escape','m','M','g','G','b','B'].indexOf(e.key) !== -1) {
           e.preventDefault();
-          parent.postMessage({ type: 'ws-key', key: e.key }, '*');
+          parent.postMessage({ type: 'ws-key', key: e.key }, parentOrigin);
         }
       });
     <\/script>`;
@@ -693,13 +695,14 @@ body.viewing #compareView{display:flex;flex-direction:column;height:100vh;width:
     if (['ArrowLeft', 'ArrowRight', 'Escape', 'm', 'M', 'g', 'G', 'b', 'B'].includes(e.key)) { e.preventDefault(); handleKey(e.key); }
   });
   window.addEventListener('message', e => {
+    if (location.origin !== 'null' && e.origin !== location.origin) return;
     if (!e.data) return;
     if (e.data.type === 'ws-key') handleKey(e.data.key);
     else if (e.data.type === 'ws-scroll' && document.getElementById('chkSync').checked && !syncing) {
       syncing = true;
       const otherWrap = document.getElementById(e.data.side === 'before' ? 'afterWrap' : 'beforeWrap');
       const ifr = otherWrap && otherWrap.querySelector('iframe');
-      if (ifr && ifr.contentWindow) ifr.contentWindow.postMessage({ type: 'ws-set-scroll', top: e.data.top }, '*');
+      if (ifr && ifr.contentWindow) ifr.contentWindow.postMessage({ type: 'ws-set-scroll', top: e.data.top }, location.origin === 'null' ? '*' : location.origin);
       setTimeout(() => { syncing = false; }, 30);
     }
   });

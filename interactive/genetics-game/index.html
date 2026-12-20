@@ -55,6 +55,16 @@
       .main-layout { flex-direction: column; overflow: visible; }
       #game-container { flex: none; height: 56vh; min-height: 300px; }
       #sidebar { width: 100%; border-left: none; border-top: 2px solid #e94560; overflow: visible; }
+      #mp-modal { width: 96vw; padding: 14px 12px; }
+      #mp-punnett-row { flex-direction: column; align-items: stretch; gap: 12px; }
+      .pt-table { border-spacing: 4px; width: 100%; table-layout: fixed; }
+      .pt-parent-hd { padding: 6px 4px; }
+      .pt-allele { font-size: 1rem; padding: 8px 6px; }
+      .pt-cell { padding: 10px 6px; min-width: 0; }
+      .pt-alleles { font-size: 1rem; }
+      .pt-ph { font-size: 0.72rem; word-break: break-word; }
+      .pt-pname { font-size: 0.72rem; white-space: normal; }
+      .punnett-outcome { min-width: 0; width: 100%; align-self: stretch; }
     }
     .sidebar-section { border-bottom: 1px solid #2a2a4e; flex-shrink: 0; }
     .sidebar-section h2 {
@@ -1175,12 +1185,13 @@ const canvas        = document.getElementById('canvas');
 const ctx           = canvas.getContext('2d');
 const gameContainer = document.getElementById('game-container');
 
-let creatures=[], effects=[], selected=null, speedMult=1.0, mating=false, cullFlash=0;
+let creatures=[], effects=[], selected=null, speedMult=1.0, mating=false, cullFlash=0, worldEpoch=0;
 
 function resizeCanvas() {
   canvas.width=gameContainer.offsetWidth; canvas.height=gameContainer.offsetHeight;
 }
 window.addEventListener('resize', resizeCanvas);
+if (window.ResizeObserver) new ResizeObserver(resizeCanvas).observe(gameContainer);
 resizeCanvas();
 
 // ================================================================
@@ -1217,7 +1228,9 @@ function cullCreatures() {
   const count=Math.max(1,Math.round(alive.length*pct));
   const victims=[...alive].sort(()=>Math.random()-0.5).slice(0,count);
   cullFlash=1.0;
+  const ep = worldEpoch;
   setTimeout(()=>{
+    if (ep !== worldEpoch) return;
     victims.forEach(c=>c.goToSleep(true));
     showMsg(`☠ Disease outbreak!\n${count} creature${count>1?'s':''} lost (${Math.round(pct*100)}%)`,2400);
     updateList();
@@ -1283,8 +1296,10 @@ function doMating() {
     f.matingTarget={x:midX+(dx/d)*6, y:midY+(dy/d)*6};
   });
 
+  const ep = worldEpoch;
   // Phase 2 — once close together, burst of hearts
   setTimeout(()=>{
+    if (ep !== worldEpoch) return;
     pairs.forEach(([m,f])=>{
       const mx=(m.x+f.x)/2, my=(m.y+f.y)/2;
       for (let i=0;i<10;i++)
@@ -1294,6 +1309,7 @@ function doMating() {
 
   // Phase 3 — lay egg(s), release parents; creature hatches when egg cracks (5 s later)
   setTimeout(()=>{
+    if (ep !== worldEpoch) return;
     pairs.forEach(([m,f])=>{
       const mx=(m.x+f.x)/2, my=(m.y+f.y)/2;
       const nk=1+Math.floor(Math.random()*2);
@@ -1391,7 +1407,9 @@ function fight(a, b) {
   const sA = fightStrength(a), sB = fightStrength(b);
   const loser  = sA >= sB ? b : a;
   const winner = sA >= sB ? a : b;
+  const ep = worldEpoch;
   setTimeout(() => {
+    if (ep !== worldEpoch) return;
     if (loser.sleeping) return;
     // Both always get a scar
     loser.scars++;
@@ -1414,7 +1432,9 @@ function proximityMate(male, female) {
   male.matingTarget  ={x:midX-(dx/d)*6, y:midY-(dy/d)*6};
   female.matingTarget={x:midX+(dx/d)*6, y:midY+(dy/d)*6};
 
+  const ep = worldEpoch;
   setTimeout(()=>{
+    if (ep !== worldEpoch) return;
     if (male.sleeping||female.sleeping) return;
     const mx=(male.x+female.x)/2, my=(male.y+female.y)/2;
     for (let i=0;i<8;i++)
@@ -1422,6 +1442,7 @@ function proximityMate(male, female) {
   }, 800);
 
   setTimeout(()=>{
+    if (ep !== worldEpoch) return;
     if (male.sleeping||female.sleeping) {
       male.matingTarget=null; female.matingTarget=null; return;
     }
@@ -2224,9 +2245,9 @@ canvas.addEventListener('mousemove',e=>{
                 `Shape: ${p.bodyShape}`,`Snout: ${p.snout}`,`Limbs: ${p.limbs}`,
                 `Eyes: ${p.eyeSize}`,`Shrink: ${p.shrink}`,`Marks: ${p.markings}`,`Fin: ${p.fin}`]:[];
     document.getElementById('tt-traits').innerHTML=[...std,...ext].join('<br>');
-    let tx=e.clientX+14, ty=e.clientY+10;
-    if (tx+220>window.innerWidth)  tx=e.clientX-225;
-    if (ty+200>window.innerHeight) ty=e.clientY-205;
+    let tx=(e.clientX-rect.left)+14, ty=(e.clientY-rect.top)+10;
+    if (tx+220>rect.width)  tx=Math.max(8,(e.clientX-rect.left)-225);
+    if (ty+200>rect.height) ty=Math.max(8,(e.clientY-rect.top)-205);
     tooltip.style.left=tx+'px'; tooltip.style.top=ty+'px';
     tooltip.style.display='block'; canvas.style.cursor='pointer';
   } else { tooltip.style.display='none'; canvas.style.cursor='default'; }
@@ -2323,14 +2344,26 @@ function saveState() {
       fastSleep: c.fastSleep, sleepTimer: c.sleepTimer,
     })),
   };
-  localStorage.setItem(saveKey(), JSON.stringify(data));
-  showMsg('\uD83D\uDCBE Game saved!', 1600);
+  try {
+    localStorage.setItem(saveKey(), JSON.stringify(data));
+    showMsg('\uD83D\uDCBE Game saved!', 1600);
+  } catch (err) {
+    showMsg('Could not save game (storage full or blocked).', 2400);
+  }
 }
 
 function loadState() {
-  const raw = localStorage.getItem(saveKey());
-  if (!raw) { showMsg('No saved game found!', 1800); return; }
-  const data = JSON.parse(raw);
+  let raw, data;
+  try {
+    raw = localStorage.getItem(saveKey());
+    if (!raw) { showMsg('No saved game found!', 1800); return; }
+    data = JSON.parse(raw);
+    if (!data || typeof data !== 'object') throw new Error('Invalid save');
+  } catch (err) {
+    showMsg('Saved game could not be read.', 2200);
+    return;
+  }
+  worldEpoch++;
 
   _idCtr = data.idCtr ?? _idCtr;
   speedMult = data.speedMult ?? 1;

@@ -455,6 +455,12 @@ QE.onChange(() => {
     baseDirty = false; eqDirty = false;
   }
   (ADV.S.bag || []).forEach(id => OWNED.add(id));
+  if (!QS.has('new') && ADV.hasLook() && $('wtabs').classList.contains('hidden')) {
+    $('pageTitle').textContent = 'Wardrobe';
+    $('newLede').classList.add('hidden');
+    $('wtabs').classList.remove('hidden');
+    $('saveLook').textContent = 'Save look →';
+  }
   claimWardrobeBossLoot();
   if (!baseDirty || mode === 'gear') base = ADV.look();
   if (!eqDirty) { eq = ADV.rawEq ? ADV.rawEq() : ADV.eq(); pruneEq(false); if (!sel || !byId[sel]) sel = eq[slot] || null; }

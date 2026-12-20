@@ -114,6 +114,7 @@ const S = ADV.S, s = ADV.stats(), $ = id => document.getElementById(id);
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 if (!ADV.hasLook()) document.body.classList.add('new');
 function drawHero() {
+  document.body.classList.toggle('new', !ADV.hasLook());
   const sNow = ADV.stats(), secNow = ADV.securedTotal();
   $('fig').src = PIXEL.figure(ADV.eq(), ADV.look());
   $('nick').textContent = ADV.nick();

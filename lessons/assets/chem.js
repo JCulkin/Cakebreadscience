@@ -218,7 +218,13 @@ function formula(c,a){ const g=(x,y)=>y?g(y,x%y):x, l=c[2]*a[2]/g(c[2],a[2]), nc
 function wrongFormulas(c,a,right){
   const out=new Set(); const p=(i,n)=> n===1?subs(i[0]):(i[4]?`(${subs(i[0])})<sub>${n}</sub>`:subs(i[0])+`<sub>${n}</sub>`), pnb=(i,n)=> n===1?subs(i[0]):subs(i[0])+`<sub>${n}</sub>`;
   out.add(p(c,1)+p(a,1)); out.add(p(c,a[2])+p(a,c[2])); out.add(p(c,right.na)+p(a,right.nc)); out.add(pnb(c,right.nc)+pnb(a,right.na)); out.add(p(c,c[2])+p(a,a[2]));
-  out.delete(right.html); return [...out];
+  out.delete(right.html);
+  for(const [x,y] of [[2,1],[1,2],[2,3],[3,2],[1,3],[3,1]]){
+    if(out.size>=3) break;
+    const cand=p(c,x)+p(a,y);
+    if(cand!==right.html) out.add(cand);
+  }
+  return [...out];
 }
 C['formula-builder'] = el => {
   el.classList.add('tool'); let ci=6, ai=0, mode='build';
@@ -1771,9 +1777,11 @@ C['heat-state'] = el => {
 /* ---- 1a: predict the state from melting and boiling points (vertical thermometer + live S/L/G) ---- */
 const SUBST = [['Hydrogen',-259,-253],['Oxygen',-218,-183],['Ethanol',-114,78],['Mercury',-39,357],['Bromine',-7,59],['Water',0,100],['Potassium',63,759],['Iron',1538,2862]];
 C['state-predictor'] = el => {
-  el.classList.add('tool'); const deck=isDeck(el), fs=deck?'font-size:24px;padding:6px 12px':'';
+  el.classList.add('tool', 'nonav');
+  el.addEventListener('click', e => e.stopPropagation());
+  const deck=isDeck(el), fs=deck?'font-size:24px;padding:6px 12px':'';
   el.innerHTML=`<div class="bar" style="flex-wrap:wrap;gap:6px">${SUBST.map((x,i)=>`<button type="button" class="btn sb" data-i="${i}" style="${fs}">${x[0]}</button>`).join('')}</div>
-   <div style="display:grid;grid-template-columns:minmax(250px,1.25fr) minmax(210px,1fr);gap:${deck?'20px':'14px'};padding:${deck?'14px 18px':'12px 14px'};align-items:center">
+   <div style="display:grid;grid-template-columns:${deck?'minmax(250px,1.25fr) minmax(210px,1fr)':'repeat(auto-fit,minmax(220px,1fr))'};gap:${deck?'20px':'14px'};padding:${deck?'14px 18px':'12px 14px'};align-items:center">
      <div class="sp-th" style="touch-action:none;cursor:ns-resize"></div>
      <div style="display:flex;flex-direction:column;align-items:center;gap:${deck?'12px':'8px'}">
        <div class="sp-badge" style="font:900 ${deck?'34px':'20px'}/1.1 'Barlow Condensed',Arial,sans-serif;letter-spacing:.4px;padding:${deck?'8px 18px':'5px 14px'};border-radius:99px;border:2px solid #111;text-align:center;white-space:nowrap"></div>
@@ -1920,17 +1928,21 @@ C['state-predictor'] = el => {
     renderThermometer();
   });
 
+  let io=null;
   if(window.IntersectionObserver){
-    new IntersectionObserver(es=>{ active=es[0].isIntersecting; },{threshold:0.05}).observe(el);
+    io=new IntersectionObserver(es=>{ active=es[0].isIntersecting; },{threshold:0.05});
+    io.observe(el);
   }
   let lastT=performance.now();
   (function tick(now){
+    if(!el.isConnected){ if(io) io.disconnect(); return; }
     requestAnimationFrame(tick);
     const dt=Math.min((now-lastT)/1000,0.05); lastT=now;
-    if(!active||document.hidden||!el.isConnected) return;
+    if(!active||document.hidden) return;
     const dpr=Math.min(window.devicePixelRatio||1,2);
     const W=240, H=180;
-    if(cv.width!==W*dpr||cv.height!==H*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
+    const tw=Math.round(W*dpr), th=Math.round(H*dpr);
+    if(cv.width!==tw||cv.height!==th){ cv.width=tw; cv.height=th; }
     ctx.save(); ctx.scale(dpr,dpr);
     ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
     const st=stateOf(curT), r=7.5;
@@ -2254,7 +2266,8 @@ C['chromatography'] = el => {
   function genSpacedRfs(n, hasInsol) {
     for (let tries = 0; tries < 80; tries++) {
       const vals = hasInsol ? [0] : [];
-      while (vals.length < n) {
+      let inner = 0;
+      while (vals.length < n && inner++ < 100) {
         const v = Math.round((0.16 + Math.random() * 0.72) * 50) / 50;
         if (vals.every(u => Math.abs(u - v) >= 0.14)) vals.push(v);
       }
@@ -2293,10 +2306,18 @@ C['chromatography'] = el => {
       verdict = `Mixture: ${picks.map(p => p.lbl).join(' + ')}`;
     } else if (scen === 'unknown') {
       const match = refs.find(r => r.rf > 0) || refs[0];
-      let uRf = 0.5;
+      let uRf = 0.5, found = false;
       for (let t = 0; t < 60; t++) {
         const cand = Math.round((0.18 + Math.random() * 0.70) * 50) / 50;
-        if (refs.every(r => Math.abs(r.rf - cand) >= 0.12)) { uRf = cand; break; }
+        if (refs.every(r => Math.abs(r.rf - cand) >= 0.12)) { uRf = cand; found = true; break; }
+      }
+      if (!found) {
+        let bestDist = -1;
+        for (let cand = 0.14; cand <= 0.90 + 1e-9; cand += 0.02) {
+          const c = Math.round(cand * 50) / 50;
+          const d = Math.min(...refs.map(r => Math.abs(r.rf - c)));
+          if (d > bestDist) { bestDist = d; uRf = c; }
+        }
       }
       const uDye = pool[4];
       xSpots = [cloneSpot(match), { rgb: uDye.rgb, hex: uDye.hex, rf: uRf, refLbl: '?', smear: 0.34 + Math.random() * 0.28, wide: 1.0, seed: Math.random() * 10 }];
@@ -2567,8 +2588,10 @@ C['chromatography'] = el => {
   btnRf.onclick  = e => { e.stopPropagation(); showGuides = !showGuides; syncUI(); draw(); };
   btnRev.onclick = e => { e.stopPropagation(); showReveal = !showReveal; syncUI(); draw(); };
 
+  let io = null;
   if (window.IntersectionObserver) {
-    new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) draw(); }, { threshold: 0.05 }).observe(el);
+    io = new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) draw(); }, { threshold: 0.05 });
+    io.observe(el);
   }
 
   makeSample();
@@ -2576,9 +2599,10 @@ C['chromatography'] = el => {
 
   let lastT = performance.now(), lastW = 0, lastH = 0;
   (function tick(now) {
+    if (!el.isConnected) { if (io) io.disconnect(); return; }
     requestAnimationFrame(tick);
     const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
-    if (!el.isConnected || document.hidden) return;
+    if (document.hidden) return;
     const cw = cv.clientWidth, ch = cv.clientHeight;
     if (cw < 20 || ch < 20) return;
     if (cw !== lastW || ch !== lastH) { lastW = cw; lastH = ch; draw(); }

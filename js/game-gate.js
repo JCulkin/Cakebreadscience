@@ -33,7 +33,7 @@
       'html.cbs-gating::before{content:"Checking you can play…";visibility:visible;pointer-events:auto;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;' +
       'background:#eeeae0;color:#111;font:700 20px Barlow,Arial,sans-serif;z-index:2147483647}';
     (document.head || root).appendChild(st);
-    setTimeout(function () { if (!done) toGate('check'); }, 8000);
+    setTimeout(function () { if (!done) toGate('check'); }, 16000);
   }
 
   window.addEventListener('message', function (e) {
@@ -50,6 +50,7 @@
     f.tabIndex = -1;
     f.style.cssText = 'position:absolute;width:1px;height:1px;border:0;left:-9999px;top:-9999px;visibility:hidden';
     document.body.appendChild(f);
+    if (mode === 'gate') setTimeout(function () { if (!done) toGate('check'); }, 8000);
   }
   if (document.body) addFrame(); else document.addEventListener('DOMContentLoaded', addFrame);
 })();

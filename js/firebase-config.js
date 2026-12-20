@@ -904,25 +904,36 @@ window.firebaseConfig = {
 
   function isPlain() { return readLocal(); }
 
+  let localSetAt = 0, modeWriteInFlight = 0;
+
   function set(val, opts) {
     const on = !!val;
     const prev = readLocal();
+    localSetAt = Date.now();
     try { on ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {}
     applyClass(on);
     if (!opts || !opts.localOnly) {
       const u = window.firebase && firebase.auth && firebase.auth().currentUser;
       if (u && u.uid) {
+        const targetUid = u.uid;
         const body = { settings: { plainMode: on } };
         const saveMode = () => {
+          const cur = window.firebase && firebase.auth && firebase.auth().currentUser;
+          if (!cur || cur.uid !== targetUid) return Promise.resolve();
+          modeWriteInFlight++;
           const p = (window.CBSNet && CBSNet.fsSetMerge)
-            ? CBSNet.fsSetMerge('users', u.uid, body, { ms: 6000, mergeMaps: ['settings'] })
+            ? CBSNet.fsSetMerge('users', targetUid, body, { ms: 6000, mergeMaps: ['settings'] })
             : (window.firebase && firebase.firestore)
-              ? Promise.race([firebase.firestore().collection('users').doc(u.uid).set(body, { merge: true }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))])
+              ? Promise.race([firebase.firestore().collection('users').doc(targetUid).set(body, { merge: true }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))])
               : Promise.resolve();
           return p.then(() => {
-            if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Mode preference');
+            modeWriteInFlight = Math.max(0, modeWriteInFlight - 1);
+            const c2 = window.firebase && firebase.auth && firebase.auth().currentUser;
+            if (c2 && c2.uid === targetUid && window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Mode preference');
           }).catch(e => {
-            if (window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Mode preference', detail: (e && e.message) || e, retry: saveMode });
+            modeWriteInFlight = Math.max(0, modeWriteInFlight - 1);
+            const c2 = window.firebase && firebase.auth && firebase.auth().currentUser;
+            if (c2 && c2.uid === targetUid && window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Mode preference', detail: (e && e.message) || e, retry: saveMode });
           });
         };
         saveMode();
@@ -934,6 +945,7 @@ window.firebaseConfig = {
 
   function syncFromDoc(doc) {
     if (!doc) return false;
+    if (modeWriteInFlight > 0 || (Date.now() - localSetAt) < 3500) return false;
     const on = !!(doc.settings && doc.settings.plainMode === true);
     const prev = readLocal();
     try { on ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {}

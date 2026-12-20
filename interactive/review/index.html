@@ -983,9 +983,11 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
   function renderInlineDecks() {
     var el = document.getElementById('inline-list');
     if (!el || !catalogData) return;
-    var items = (catalogData.inlineDeckInteractives || []).filter(function (it) {
+    var items = (catalogData.inlineDeckInteractives || []).map(function (it, idx) {
+      return { it: it, dcode: 'D-' + pad2(idx + 1) };
+    }).filter(function (row) {
       if (curFilter === 'all') return true;
-      var g = (subjMap[it.subject] || subjMap.science).group;
+      var g = (subjMap[row.it.subject] || subjMap.science).group;
       return g === curFilter;
     });
     if (!items.length) {
@@ -995,9 +997,9 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
     var rows = [
       '<div class="int-row int-hdr"><div>Code</div><div>Slide Interactive</div><div>Topic &amp; Spec</div><div>Status</div><div>Summary</div></div>'
     ];
-    items.forEach(function (it, idx) {
+    items.forEach(function (entry) {
+      var it = entry.it, dcode = entry.dcode;
       var sm = subjMap[it.subject] || subjMap.science;
-      var dcode = 'D-' + pad2(idx + 1);
       var specTxt = Array.isArray(it.spec) && it.spec.length ? it.spec.join(', ') : '';
       rows.push(
         '<div class="int-row" id="' + dcode + '">' +

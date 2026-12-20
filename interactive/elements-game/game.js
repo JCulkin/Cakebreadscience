@@ -177,7 +177,7 @@ function explore(){const t=EXT;const box=$('explore');
       <tr><td>Type</td><td>${{metal:'Metal',nonmetal:'Non-metal',semi:'Semi-metal (metalloid)'}[e.kind]}, ${e.state} at room temperature</td></tr>
       <tr><td>Protons</td><td>${e.z}</td></tr><tr><td>Electrons</td><td>${e.z}</td></tr><tr><td>Neutrons</td><td>${e.mass-e.z} (mass number ${e.mass})</td></tr>
       <tr><td>Electronic configuration</td><td><b>${D.cfg(e.config)}</b></td></tr>
-      <tr><td>Ion</td><td>${ion?`${e.sym}<sup>${chg(ion)}</sup> (${ion>0?'loses':'gains'} ${Math.abs(ion)})`:e.group===0?'None: full outer shell':'Not needed at GCSE'}</td></tr></table></div>
+      <tr><td>Ion</td><td>${ion?`${e.sym}<sup>${chg(ion)}</sup> (${ion>0?'loses':'gains'} ${Math.abs(ion)})`:e.group===0?'None: full outer shell':'Not needed at IGCSE'}</td></tr></table></div>
       <div class="bohrbox">${bohr(e.config,{label:e.sym})}</div>`;};
   box.innerHTML=`<a class="back" href="#" id="exBack">← Menu</a><h1>Explore the first 20</h1>
     <div class="chips">${[['label','full','Names'],['label','symz','Symbols + numbers'],['label','cfg','Electron configurations'],['label','blank','Blank (test yourself)']].map(([k,v,txt])=>`<button class="chip ${t[k]===v?'on':''}" data-k="${k}" data-v="${v}">${txt}</button>`).join('')}

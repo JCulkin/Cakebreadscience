@@ -729,10 +729,10 @@ function initNotesRead(){
 /* ---------- boot ---------- */
 initSpecLinks();
 buildNav();
+initPractiseLinks();
 initCourse();
 initMicroChecks();
 initEndTest();
-initPractiseLinks();
 initKeyWords();
 initSiteResources();
 initNotesRead();

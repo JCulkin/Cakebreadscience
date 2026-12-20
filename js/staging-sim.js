@@ -414,6 +414,11 @@
     try {
       localStorage.removeItem('cbs.tour.v1');
       localStorage.removeItem('cbs.school');
+      localStorage.removeItem('cbs.plain');
+      localStorage.removeItem('cbs.year.cache');
+      localStorage.removeItem('cbs.guides');
+      localStorage.removeItem('cbs.course');
+      localStorage.removeItem('cbs.notesRead.' + SIM_UID);
       localStorage.removeItem('specquiz.camp.' + SIM_UID);
       localStorage.removeItem('cbs.questing.game.' + SIM_UID);
       localStorage.removeItem('cbs.questing.uid');

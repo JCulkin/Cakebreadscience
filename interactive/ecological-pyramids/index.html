@@ -678,38 +678,38 @@ const pyramidData = {
         },
         biomass: {
             title: "Sea — Pyramid of Biomass",
-            description: "The sea has an inverted pyramid of biomass. At any one moment there is less phytoplankton than the animals above, because phytoplankton are eaten almost as fast as they grow.",
+            description: "The sea can have an inverted base in its pyramid of biomass. At any one moment there is a smaller mass of phytoplankton than the copepods that feed on them, because phytoplankton reproduce and are eaten very rapidly — while above copepods, biomass drops sharply again.",
             keyPoints: [
-                "This is an INVERTED pyramid of biomass",
-                "Phytoplankton grow and are eaten very quickly, so little builds up",
-                "Biomass is a snapshot in time — energy flow is still upright"
+                "The bottom two levels are INVERTED: copepods have more standing biomass than phytoplankton",
+                "Phytoplankton divide and are eaten so quickly that little mass builds up at one instant",
+                "Above primary consumers, biomass still drops by ~90% per level — and energy flow is always upright"
             ],
             inverted: true,
             levels: [
-                { name: "Producer", value: "1 kg", rawValue: 1,
+                { name: "Producer", value: "100 kg", rawValue: 100,
                   detail: "Phytoplankton",
                   facts: [
-                    "At any one moment there is only a small mass of phytoplankton",
-                    "They are eaten almost as fast as they grow, so little builds up",
-                    "This makes the bottom of the biomass pyramid very small"
+                    "At any one moment there is a smaller standing mass of phytoplankton than copepods",
+                    "They reproduce and are eaten almost as fast as they grow, so little builds up",
+                    "Over a whole year their total production is still huge — biomass is only a snapshot"
                   ] },
-                { name: "Primary Consumer", value: "10 kg", rawValue: 10,
+                { name: "Primary Consumer", value: "200 kg", rawValue: 200,
                   detail: "Copepod",
                   facts: [
-                    "Copepods live longer than phytoplankton, so more of their mass builds up",
-                    "This is where the inverted shape begins"
+                    "Copepods live much longer than phytoplankton, so a larger standing biomass builds up",
+                    "This wider bar above a narrower producer bar creates the inverted base"
                   ] },
-                { name: "Secondary Consumer", value: "100 kg", rawValue: 100,
+                { name: "Secondary Consumer", value: "20 kg", rawValue: 20,
                   detail: "Herring",
                   facts: [
-                    "Herring live for years, so they build up a large mass",
-                    "Their biomass is greater than the phytoplankton they rely on"
+                    "Above the primary consumers, biomass falls sharply (~90% lost) just like on land",
+                    "Only about 10% of the copepod biomass is converted into herring biomass"
                   ] },
-                { name: "Tertiary Consumer", value: "1,000 kg", rawValue: 1000,
+                { name: "Tertiary Consumer", value: "2 kg", rawValue: 2,
                   detail: "Tuna",
                   facts: [
-                    "A tuna can weigh hundreds of kg and lives for a long time",
-                    "This gives the top of the pyramid the largest biomass — making it inverted"
+                    "Top predators always have the smallest total biomass in the ecosystem",
+                    "Even though one tuna is heavy, there are very few of them compared with herring and copepods"
                   ] }
             ]
         },
@@ -901,7 +901,7 @@ function render() {
     if (inverted) {
         notice.textContent = currentPyramid === 'numbers'
             ? '⚠ This is an unusual pyramid of numbers — one large producer (the tree) supports thousands of small consumers, so the bottom row is tiny.'
-            : '⚠ This is an inverted pyramid of biomass — the consumers have more mass than the producers at any one moment.';
+            : '⚠ This pyramid of biomass has an inverted base — primary consumers have more standing mass than the fast-reproducing producers at any one moment.';
         notice.style.display = 'block';
     } else {
         notice.style.display = 'none';

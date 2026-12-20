@@ -6,7 +6,7 @@
 - Open **`/admin/#backup`** (on live `cakebreadscience.com`), click **Download full backup (.json)**, and save the JSON snapshot safely off-site before merging.
 
 ## Next Push to `main` — Separate `gameAccess.games` & Hardened RTDB Rules (18–20 Dec 2026)
-- **Realtime Database → Rules → Publish:** paste the updated [`firebase/database.rules.json`](./database.rules.json) (`gameAccess/$uid` block adding `status`, `t`, `games`, `gamesAt`, `name`, `email` child rules + `games !== 'blocked'` guard, plus setting `.write: false` on unused `battleLobby1`–`3` and read-only `baconPanHighScores`/`neonCarHighScores`).
+- **Realtime Database → Rules → Publish:** paste the updated [`firebase/database.rules.json`](./database.rules.json) (`gameAccess/$uid` block adding `status`, `t`, `games`, `gamesAt`, `name`, `email` child rules + `games !== 'blocked'` guard, plus setting `.write: false` on read-only `baconPanHighScores`/`neonCarHighScores`).
 - **Why:** separates **site login** (`gameAccess/$uid/status`) from **Elevenstudents games opt-in approval** (`gameAccess/$uid/games`), lets pending/new accounts update cleanly without hitting `PERMISSION_DENIED` when `name`/`email` are empty or `games` is pre-populated, blocks pending users from clearing `games: 'blocked'`, and shuts unused unauthenticated write nodes. 100% backwards-compatible with live clients.
 
 ## Next Push to `main` — Test Daily `ntfy` Homework Reminders (15 Dec 2026)

@@ -5093,9 +5093,10 @@
                 const shapeSymbol = shapeSymbols[player.shape] || '▲';
                 const playerIcon = player.icon || player.tank || '🎖️';
                 
+                const escT = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
                 div.innerHTML = `
-                    <span class="tank-icon">${playerIcon} ${shapeSymbol}</span>
-                    <span class="player-name">${player.name}${youBadge}</span>
+                    <span class="tank-icon">${escT(playerIcon)} ${escT(shapeSymbol)}</span>
+                    <span class="player-name">${escT(player.name)}${youBadge}</span>
                     <span class="player-badges">${winsDisplay}</span>
                 `;
                 container.appendChild(div);
@@ -5306,10 +5307,11 @@
             if (leaderboardData && Object.keys(leaderboardData).length > 0) {
                 const sorted = Object.entries(leaderboardData).sort((a, b) => (b[1].hits || 0) - (a[1].hits || 0));
                 let html = '';
+                const escT = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
                 sorted.forEach(([pid, data], index) => {
                     const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '';
                     const isYou = pid === myPlayerId ? ' (You)' : '';
-                    html += `<div style="padding: 5px; background: ${index % 2 === 0 ? '#333' : '#444'}; border-radius: 4px; margin: 2px 0;">${medal} ${data.name}${isYou}: <strong>${data.hits || 0} hits</strong></div>`;
+                    html += `<div style="padding: 5px; background: ${index % 2 === 0 ? '#333' : '#444'}; border-radius: 4px; margin: 2px 0;">${medal} ${escT(data && data.name)}${isYou}: <strong>${Number(data && data.hits) || 0} hits</strong></div>`;
                 });
                 leaderboardDiv.innerHTML = html;
             }
@@ -5348,10 +5350,11 @@
                 // Sort by hits descending
                 const sorted = Object.entries(leaderboardData).sort((a, b) => (b[1].hits || 0) - (a[1].hits || 0));
                 let html = '';
+                const escT = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
                 sorted.forEach(([pid, data], index) => {
                     const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '';
                     const isYou = pid === myPlayerId ? ' (You)' : '';
-                    html += `<div style="padding: 5px; background: ${index % 2 === 0 ? '#333' : '#444'}; border-radius: 4px; margin: 2px 0;">${medal} ${data.name}${isYou}: <strong>${data.hits || 0} hits</strong></div>`;
+                    html += `<div style="padding: 5px; background: ${index % 2 === 0 ? '#333' : '#444'}; border-radius: 4px; margin: 2px 0;">${medal} ${escT(data && data.name)}${isYou}: <strong>${Number(data && data.hits) || 0} hits</strong></div>`;
                 });
                 leaderboardDiv.innerHTML = html;
             } else {

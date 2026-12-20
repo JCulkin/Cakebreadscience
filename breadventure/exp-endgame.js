@@ -121,7 +121,7 @@ const BL_END = (() => {
         { id: 'hypha', name: 'Sporomaw Bioluminescent Hypha', zone: 'Deep Fungal Woods', coord: '17,17', biome: 'fungal' },
         { id: 'guardfern', name: 'Guard-Cell Conservatory Fern', zone: 'Old Mini Greenhouse', coord: '4,14', biome: 'jungle' },
         { id: 'turgidturnip', name: 'Peak-Turgor Spring Turnip', zone: 'Osmosis Fjord', coord: '10,25', biome: 'osmosis' },
-        { id: 'zeroapple', name: 'Zero-G Floating Apple Blossom', zone: 'Upside-Down Orchard', coord: '37,10', biome: 'orchard' }
+        { id: 'zeroapple', name: 'Zero-G Floating Apple Blossom', zone: 'Upside-Down Orchard', coord: '41,10', biome: 'orchard' }
       ]
     },
     {
@@ -734,9 +734,11 @@ const BL_END = (() => {
           if (next >= tot && typeof BL_SYS !== 'undefined') {
             const sciKey = c.sci === 'b' ? 'bio' : c.sci === 'c' ? 'chem' : 'phys';
             const aw = BL_SYS.award({ coins: c.coins || 80, sci: sciKey, rep: 35, onceKey: 'chain:' + c.id, permanent: true });
+            const gotBonusMoves = !!(aw.ok && c.id === 'dryicerun' && BL_SYS.addMoves);
+            if (gotBonusMoves) BL_SYS.addMoves(2);
             const dr = c.drop && BL_SYS.grantWearable ? BL_SYS.grantWearable(c.drop) : null;
             const dropTxt = dr && dr.ok && !dr.already ? ` · 🎁 Wardrobe Drop: ${dr.name}!` : '';
-            chainMsg = `🏆 ${c.name} COMPLETE! ${aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!` : 'Reward already claimed!'}${dropTxt}`;
+            chainMsg = `🏆 ${c.name} COMPLETE! ${aw.ok ? `+${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep${gotBonusMoves ? ' & +2 Bonus Moves' : ''}${aw.rankedUp || ''}!` : 'Reward already claimed!'}${dropTxt}`;
           } else {
             chainMsg = `✓ Completed Step ${next}/${tot} of ${c.name}!`;
           }

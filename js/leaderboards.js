@@ -25,8 +25,9 @@ try{if(window.firebase&&window.firebaseConfig){if(!firebase.apps.length)firebase
   auth=firebase.auth?firebase.auth():null;db=firebase.database?firebase.database():null;}}catch(e){console.warn('Leaderboards offline',e);}
 const PKEY='cbs:pendingScore';
 const pending={get(){try{return JSON.parse(sessionStorage.getItem(PKEY));}catch(e){return null;}},set(v){try{v?sessionStorage.setItem(PKEY,JSON.stringify(v)):sessionStorage.removeItem(PKEY);}catch(e){}}};
-if(auth)auth.onAuthStateChanged(async u=>{user=u;ready=true;
-  if(u){const p=pending.get();if(p&&p.board&&p.score>0){try{await submit(p.board,p.score,p.extra);pending.set(null);}catch(e){}}}
+let lastAutoSaved=null;
+if(auth)auth.onAuthStateChanged(async u=>{user=u;ready=true;lastAutoSaved=null;
+  if(u){const p=pending.get();if(p&&p.board&&p.score>0){try{const r=await submit(p.board,p.score,p.extra);pending.set(null);lastAutoSaved={board:p.board,score:p.score,res:r};}catch(e){}}}
   subs.forEach(f=>{try{f(u);}catch(e){}});});
 else ready=true;
 // the student's chosen Cakebread Questing name (checked when they set it on the My look page), else first name + initial
@@ -37,10 +38,13 @@ function signIn(){if(!auth)return Promise.reject(new Error('offline'));return au
 function signOut(){if(window.CBSNet&&CBSNet.clearSession)CBSNet.clearSession();return auth?auth.signOut():Promise.resolve();}
 // save a score: keeps the student's best only
 function submit(board,score,extra){if((!db&&!window.CBSNet)||!user)return Promise.reject(new Error('not signed in'));const u=user;
-  const upd=cur=>{if(cur&&cur.score>=score){cur.name=nameOf(u);return cur;}return Object.assign({name:nameOf(u),score,t:Date.now()},extra?{extra}:{});};
-  if(window.CBSNet)return CBSNet.rtTx('gameScores/'+board+'/'+u.uid,upd,10000).then(r=>{const v=r.value||{};return {best:v.score||score,improved:(v.score===score)};});
+  let improved=false;
+  const upd=cur=>{if(cur&&cur.score>=score){improved=false;cur.name=nameOf(u);return cur;}improved=true;return Object.assign({name:nameOf(u),score,t:Date.now()},extra?{extra}:{});};
+  const finish=r=>{if(window.CBSNet&&CBSNet.clearSaveFailure)CBSNet.clearSaveFailure('Leaderboard');return r;};
+  const fail=e=>{if(user&&user.uid===u.uid&&window.CBSNet&&CBSNet.reportSaveFailure)CBSNet.reportSaveFailure({area:'Leaderboard',detail:(e&&e.message)||e,retry:()=>submit(board,score,extra)});throw e;};
+  if(window.CBSNet)return CBSNet.rtTx('gameScores/'+board+'/'+u.uid,upd,10000).then(r=>{const v=r.value||{};return finish({best:v.score||score,improved});}).catch(fail);
   return Promise.race([db.ref('gameScores/'+board+'/'+u.uid).transaction(upd),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))])
-    .then(r=>{const v=r.snapshot.val()||{};return {best:v.score||score,improved:(v.score===score)};});}
+    .then(r=>{const v=r.snapshot.val()||{};return finish({best:v.score||score,improved});}).catch(fail);}
 /* Scores from before sign-in (8–9 Nov 2026: a typed name, no account) stay on the boards, read from the old frozen lists. Same scoring rules as now. */
 const LEGACY=b=>{let m=b.match(/^elements_(.+)$/);if(m)return 'elements20HighScores/'+m[1];m=b.match(/^typing_(sprint|storm)$/);if(m)return 'typingHighScores/'+m[1];return null;};
 function legacy(board){const path=LEGACY(board);if(!path||(!db&&!window.CBSNet))return Promise.resolve([]);
@@ -48,7 +52,7 @@ function legacy(board){const path=LEGACY(board);if(!path||(!db&&!window.CBSNet))
   return get.then(v=>{v=v||[];return (Array.isArray(v)?v:Object.values(v)).filter(x=>x&&typeof x.score==='number').map((x,i)=>({uid:'legacy:'+i,name:String(x.name||'?').slice(0,20),score:x.score,t:Date.parse(x.date)||0,legacy:true}));}).catch(()=>[]);}
 function top(board){if(!db&&!window.CBSNet)return Promise.reject(new Error('offline'));
   const cur=window.CBSNet?CBSNet.rtGet('gameScores/'+board,9000,{public:true}):db.ref('gameScores/'+board).once('value').then(s=>s.val());
-  return Promise.race([Promise.all([cur,legacy(board)]).then(([v,old])=>{v=v||{};return Object.entries(v).filter(([,x])=>x&&typeof x.score==='number').map(([uid,x])=>({uid,name:x.name,score:x.score,t:x.t,extra:x.extra})).concat(old).sort((a,b)=>b.score-a.score||a.t-b.t);}),
+  return Promise.race([Promise.all([cur,legacy(board)]).then(([v,old])=>{v=v||{};return Object.entries(v).filter(([,x])=>x&&typeof x.score==='number').map(([uid,x])=>({uid,name:x.name,score:x.score,t:x.t,extra:x.extra})).concat(old).sort((a,b)=>b.score-a.score||(a.t||0)-(b.t||0));}),
     new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),9000))]);}
 function css(){if(document.getElementById('lbcss'))return;const s=document.createElement('style');s.id='lbcss';s.textContent=`
 .lbx{margin-top:14px;font-family:inherit}
@@ -78,12 +82,17 @@ function listHtml(list,meUid){if(!list.length)return '<div class="empty">No scor
   if(myIdx>=10){const e=list[myIdx];rows+=`<li class="gap">⋯</li><li class="me"><span class="rk">${myIdx+1}</span><span class="nm">${esc(e.name)}</span><span class="sc">${e.score}${e.extra?`<small> · ${esc(e.extra)}</small>`:''}</span></li>`;}
   return `<ol>${rows}</ol>`;}
 /* panel(el, board, {score, title}) — draws the board; with a score it saves it (signed in) or asks the student to sign in */
-function panel(el,board,o={}){if(!el)return;css();const tok=String(Math.random());el.dataset.lbtok=tok;const title=o.title||('Leaderboard · '+boardLabel(board));
+function panel(el,board,o={}){if(!el)return;css();const tok=String(Math.random());el.dataset.lbtok=tok;const title=o.title||('Leaderboard · '+boardLabel(board));let savedForUid=null,savedRes=null;
   const draw=async()=>{if(el.dataset.lbtok!==tok)return;
     if(!db&&!window.CBSNet){el.innerHTML=`<div class="lbx"><h3>${esc(title)}</h3><div class="empty">The leaderboard needs an internet connection.</div></div>`;return;}
     el.innerHTML=`<div class="lbx"><h3>${esc(title)}</h3><div class="empty">Loading…</div></div>`;
     let note='';
-    if(o.score>0){if(user){try{const r=await submit(board,o.score,o.extra);note=`<div class="lbsaved">${r.improved?'🏆 Saved! You’re on the leaderboard as <b>'+esc(nameOf(user))+'</b>':'Your best is still <b>'+r.best+'</b>. This score wasn’t higher, so the board is unchanged.'}</div>`;}
+    if(o.score>0){if(user){try{
+        let r=null;
+        if(savedForUid===user.uid&&savedRes)r=savedRes;
+        else if(lastAutoSaved&&lastAutoSaved.board===board&&lastAutoSaved.score===o.score){r=lastAutoSaved.res;savedForUid=user.uid;savedRes=r;}
+        else{r=await submit(board,o.score,o.extra);savedForUid=user.uid;savedRes=r;}
+        note=`<div class="lbsaved">${r.improved?'🏆 Saved! You’re on the leaderboard as <b>'+esc(nameOf(user))+'</b>':'Your best is still <b>'+r.best+'</b>. This score wasn’t higher, so the board is unchanged.'}</div>`;}
         catch(e){note='<div class="lbsaved" style="background:#fdecea;border-color:#c62828">Couldn’t save your score (no connection?).</div>';}}
       else{pending.set({board,score:o.score,extra:o.extra});note=`<div class="lbsign"><b>Sign in to save your score (${o.score}) to the leaderboard.</b><button class="gbtn2" data-lbsign>${G_ICON}Sign in with Google</button></div>`;}}
     let list;try{list=await top(board);}catch(e){if(el.dataset.lbtok!==tok)return;el.innerHTML=`<div class="lbx">${note}<h3>${esc(title)}</h3><div class="empty">Couldn’t load the leaderboard right now.</div></div>`;bind();return;}

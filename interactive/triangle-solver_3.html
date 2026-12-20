@@ -205,27 +205,33 @@ function makePythagoras() {
     ];
   } else {
     const knownLegIsA = Math.random() < 0.5;
+    const cD = round(c, 1);
+    const c2 = round(cD * cD, 2);
     if (knownLegIsA) {
+      const diff = round(c2 - a*a, 2);
+      const ans = round(Math.sqrt(Math.max(0, diff)), 1);
       labels = [
         { side:"BC", text:`${a} ${U}`, kind:"side" },
         { side:"AC", text:"x", kind:"x" },
-        { side:"AB", text:`${round(c,1)} ${U}`, kind:"side" },
+        { side:"AB", text:`${cD} ${U}`, kind:"side" },
       ];
       steps = [
         "Pythagoras' theorem — finding a shorter side.",
-        `x² = ${round(c,1)}² − ${a}²  =  ${round(c*c,2)} − ${a*a}  =  ${round(c*c-a*a,2)}`,
-        `x = √${round(c*c-a*a,2)}  =  ${round(b,1)} ${U}`,
+        `x² = ${cD}² − ${a}²  =  ${c2} − ${a*a}  =  ${diff}`,
+        `x = √${diff}  =  ${ans} ${U}`,
       ];
     } else {
+      const diff = round(c2 - b*b, 2);
+      const ans = round(Math.sqrt(Math.max(0, diff)), 1);
       labels = [
         { side:"BC", text:"x", kind:"x" },
         { side:"AC", text:`${b} ${U}`, kind:"side" },
-        { side:"AB", text:`${round(c,1)} ${U}`, kind:"side" },
+        { side:"AB", text:`${cD} ${U}`, kind:"side" },
       ];
       steps = [
         "Pythagoras' theorem — finding a shorter side.",
-        `x² = ${round(c,1)}² − ${b}²  =  ${round(c*c,2)} − ${b*b}  =  ${round(c*c-b*b,2)}`,
-        `x = √${round(c*c-b*b,2)}  =  ${round(a,1)} ${U}`,
+        `x² = ${cD}² − ${b}²  =  ${c2} − ${b*b}  =  ${diff}`,
+        `x = √${diff}  =  ${ans} ${U}`,
       ];
     }
   }
@@ -357,7 +363,8 @@ function makeSineRule() {
   const findSide = Math.random() < 0.55;
 
   if (findSide) {
-    const a = round(t.sides.a, 1), bAns = round(t.sides.b, 1);
+    const a = round(t.sides.a, 1);
+    const bAns = round((a * Math.sin(deg2rad(B0))) / Math.sin(deg2rad(A0)), 1);
     labels = [
       { angleAt:"A", text:`${A0}°`, kind:"angle" },
       { angleAt:"B", text:`${B0}°`, kind:"angle" },

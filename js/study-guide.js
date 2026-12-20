@@ -173,7 +173,9 @@
 .sg-todo-acts .sg-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 9px;font-size:13px;border-width:1.5px;white-space:nowrap}
 .sg-todo-acts .sg-btn.go{border-width:2px;padding:0 12px;font-size:13.5px}
 .sg-sec{display:inline-flex;gap:5px;align-items:center;transition:opacity .15s,transform .15s}
+.sg-todo-acts .more-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1.5px solid #111;border-radius:4px;background:#fff;color:#111;font-weight:900;cursor:pointer}
 @media(hover:hover){
+  .sg-todo-acts .more-btn{display:none}
   .sg-sec{opacity:0;transform:translateX(4px);pointer-events:none}
   .sg-todo-row:hover .sg-sec,.sg-todo-row:focus-within .sg-sec,.sg-todo-row.open .sg-sec{opacity:1;transform:none;pointer-events:auto}
 }
@@ -229,7 +231,7 @@
       const guideUrl = `/guide/?id=${encodeURIComponent(g.id)}`;
       const sec = `<a class="sg-btn f" href="${guideUrl}" title="Study guide — what's in this test">${SG_IC.guide} Guide</a>${plain ? '' : `<a class="sg-btn q" href="${reviseUrl('quest', k, g.title)}" title="Revise these points in Breadventure Land" aria-label="Quest">${SG_IC.sword}</a>`}${hasCards ? `<a class="sg-btn f" href="${flashcardsUrl(k, g.title)}" title="Flashcards on these points" aria-label="Flashcards">${SG_IC.cards}</a>` : ''}`;
       return `<div class="sg-todo-row"><div class="sg-todo-info"><div class="sg-todo-top"><a class="sg-todo-title" href="${guideUrl}" title="Open study guide">${esc(g.title || 'Test')}</a>${when ? `<span class="sg-todo-date${d !== null && d <= 3 ? ' soon' : ''}">${esc(when)}</span>` : ''}</div>${bar}</div>
-        <div class="sg-todo-acts"><span class="sg-sec">${sec}</span><button type="button" class="more-btn" aria-label="More options" title="More options">⋯</button><a class="sg-btn go" href="${reviseUrl('plain', k, g.title)}" title="Practise ${N} revision questions on these points">${SG_IC.pract} Practice</a></div></div>`; }).join('');
+        <div class="sg-todo-acts"><span class="sg-sec">${sec}</span><button type="button" class="more-btn" aria-label="More options" aria-expanded="false" title="More options">⋯</button><a class="sg-btn go" href="${reviseUrl('plain', k, g.title)}" title="Practise ${N} revision questions on these points">${SG_IC.pract} Practice</a></div></div>`; }).join('');
   }
   /* To do: "Upcoming tests" (user, 23 Nov + decluttered 27 Nov; supports inline mode inside unified From your teacher box).
      pre = the guides already loaded (To do keeps them for 30 s so progress can redraw without another read) */
@@ -241,9 +243,20 @@
     const y = window.CBSYear && CBSYear.year, sa = !!(window.CBSCourse && CBSCourse.sa);
     const mine = forMe(all, y, sa);
     if (!mine.length) { el.innerHTML = ''; return all; }
+    const wireMore = () => {
+      if (el.dataset.sgMoreWired) return;
+      el.dataset.sgMoreWired = '1';
+      el.addEventListener('click', e => {
+        const mb = e.target.closest('.sg-todo-row .more-btn');
+        if (!mb) return;
+        const row = mb.closest('.sg-todo-row');
+        if (row) { const isOpen = row.classList.toggle('open'); mb.setAttribute('aria-expanded', isOpen ? 'true' : 'false'); }
+      });
+    };
     if (opts && opts.inline) { el.innerHTML = todoRowsHtml(mine); return all; }
     const plain = !!(window.CBSMode && CBSMode.isPlain());
     el.innerHTML = `<div class="card"><div class="sg-todo-head"><h2>📅 Upcoming tests</h2><span class="small muted">📄 Guide · 📝 Practice${plain ? '' : ' · ⚔️ Quest'} · 🃏 Cards</span></div>${todoRowsHtml(mine)}</div>`;
+    wireMore();
     return all;
   }
   window.CBSGuide = { N, subs, subsFor, pointsFor, chosen, tokens, keyWords, render, style, forMe, loadAll, cachedGuides, todo, todoRowsHtml, progress, reviseUrl, flashcardsUrl, fmtDate, daysTo, ADVICE };

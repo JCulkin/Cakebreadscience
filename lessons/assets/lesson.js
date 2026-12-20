@@ -13,7 +13,13 @@ if (!body.dataset.topic) {
   if (m) body.dataset.topic = m[1].toLowerCase() + '/' + m[2];
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmtDate = d => { if(!d) return ''; const [y,m,dd]=d.split('-'); return `${+dd} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}`; };
+const fmtDate = d => { if(!d) return ''; const [y,m,dd]=d.split('-'); return `${parseInt(dd,10)} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}`; };
+const warmupExclude = () => {
+  const t = body.dataset.topic || '';
+  if (!t) return '';
+  const code = t.replace(/^([a-z])[^/]*\/(\d+[a-z]?)\d*$/i, (_, c, n) => c.toUpperCase() + n);
+  return '&exclude=' + encodeURIComponent(code);
+};
 L.initComps = function(root){ $$('[data-comp]', root).forEach(el => { if(el._inited) return; if(root === document && el.closest('#deck-src')) return; const f = L.comps[el.dataset.comp]; if(f){ el._inited = true; try{ f(el); }catch(e){ console.error(e); el.textContent = 'Component error: '+e.message; } } }); };
 
 /* ---------- generic true/false & lightbox gallery (shared across B/C/P so Physics/Chemistry never need bio.js) ---------- */
@@ -147,7 +153,7 @@ function header(){
   if(nav){
     if(!nav.querySelector('a[href="/"]')) nav.insertAdjacentHTML('afterbegin', `<a href="/" title="Cakebread Science home">🏠 Home</a>`);
     const badge = st === 'checked' ? '' : `<span class="status draft">Under review</span>`;
-    const ex = body.dataset.topic ? '&exclude=' + encodeURIComponent(body.dataset.topic.replace(/^[a-z]/i, c => c.toUpperCase()).replace('/', '')) : '';
+    const ex = warmupExclude();
     nav.insertAdjacentHTML('beforeend', badge + `<a class="pbtn2" style="background:#facc15;color:#111;text-decoration:none;border:2px solid #111" href="/quiz/quiz.html?warmup=1${ex}" target="_blank" title="5 quick easy recall questions from topics covered before">🔥 Warm-Up</a><button class="pbtn2" id="hdrPresent">▶ Present on projector</button>`);
   }
   const toc = $('.lhead .toc');
@@ -315,8 +321,7 @@ function deck(){
   $('#dNext').onclick = next; $('#dPrev').onclick = prev;
   $('#dNextS').onclick = nextSlide; $('#dPrevS').onclick = () => prevSlide(false); $('#dAll').onclick = () => ovOpen() ? ovClose() : overview(); $('#ovClose').onclick = ovClose; $('#dExit').onclick = exit; $('#dFull').onclick = full;
   $('#dWarmup').onclick = () => {
-    const ex = body.dataset.topic ? '&exclude=' + encodeURIComponent(body.dataset.topic.replace(/^[a-z]/i, c => c.toUpperCase()).replace('/', '')) : '';
-    window.open('/quiz/quiz.html?warmup=1' + ex, '_blank');
+    window.open('/quiz/quiz.html?warmup=1' + warmupExclude(), '_blank');
   };
   const blk = $('#black'); $('#dBlack').onclick = () => blk.classList.toggle('on'); blk.onclick = () => blk.classList.remove('on');
   let tx = null, ty = null, lastTouchNav = 0;
@@ -341,7 +346,10 @@ function deck(){
     else if(e.key==='b'||e.key==='B'||e.key==='.') blk.classList.toggle('on');
     else if(e.key==='Home') show(0); else if(e.key==='End') show(ps.length-1);
   });
-  addEventListener('touchstart', e => { if(!isP()||ovOpen()||e.touches.length!==1){ tx=ty=null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+  addEventListener('touchstart', e => {
+    if(!isP()||ovOpen()||e.touches.length!==1||(e.target && e.target.closest && e.target.closest('button,input,select,textarea,a,canvas,.nonav,.rcard'))){ tx=ty=null; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, {passive:true});
   addEventListener('touchend', e => {
     if(!isP()||ovOpen()||tx===null||!e.changedTouches.length) return;
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;

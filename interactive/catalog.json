@@ -2,7 +2,7 @@
   "updated": "2026-12-20",
   "owner": "Interactives chat (/interactive/*)",
   "hub": "/interactive/",
-  "course": "Pearson Edexcel International GCSE Science (Double Award, 4SD0 / 4SS0) + Maths",
+  "course": "Pearson Edexcel International GCSE Science (Double Award / Single Award) + Maths",
   "schemaNote": "Single machine-readable database with a strict split between INTERACTIVES (standalone /interactive/* pages linked from the /interactive/ hub and across the site), WIDGETS (smaller data-comp applets in lessons/assets/{bio,chem}.js inside Class Slides and Revision Notes — e.g. enzyme-denat, membrane-lab, diff-temp, sav-lab, carbon-trio, conduct-test), and INLINE DECK INTERACTIVES (bespoke interactive slides authored directly inside specific draft/deck.html files). Other chats query this file to link, embed, or check spec coverage without duplicating work. Never embed third-party iframes (school filter allowlist).",
   "standalone": [
     {

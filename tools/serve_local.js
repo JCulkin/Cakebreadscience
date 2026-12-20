@@ -33,8 +33,9 @@ const MIME = {
 function handler(req, res) {
   let reqPath = '/';
   try { reqPath = decodeURIComponent((req.url || '/').split('?')[0]); } catch (e) {}
+  reqPath = '/' + reqPath.replace(/^\/+/, '');
   let full = path.resolve(ROOT, '.' + reqPath);
-  if (!full.startsWith(ROOT)) { res.writeHead(403); return res.end('Forbidden'); }
+  if (full !== ROOT && !full.startsWith(ROOT + path.sep)) { res.writeHead(403); return res.end('Forbidden'); }
 
   fs.stat(full, (err, st) => {
     if (!err && st.isDirectory()) {

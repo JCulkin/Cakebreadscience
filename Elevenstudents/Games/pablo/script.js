@@ -158,7 +158,8 @@ async function loadTeamStatus(teamId) {
         try {
             const teamDoc = await db.collection('teams').doc(teamId).get();
             if (teamDoc.exists) {
-                teamInfo.innerHTML = `You are a member of: <b>${teamDoc.data().name}</b> (ID: ${teamId})`;
+                const escP = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+                teamInfo.innerHTML = `You are a member of: <b>${escP(teamDoc.data().name)}</b> (ID: ${escP(teamId)})`;
                 leaveBtn.style.display = 'inline-block';
                 teamNameInput.style.display = 'none';
                 createBtn.style.display = 'none';
@@ -787,11 +788,15 @@ function setLeaderboardCriteria(type, criteria) {
 async function loadLeaderboard(type, criteria) {
     const leaderboardTableDiv = document.getElementById('leaderboard-table');
     leaderboardTableDiv.innerHTML = `Calculating ${type === 'pilots' ? 'pilot' : 'team'} leaderboard...`;
-   
-    if (type === 'teams') {
-        await displayTeamLeaderboard(leaderboardTableDiv, criteria);
-    } else if (type === 'pilots') {
-        await displayPilotLeaderboard(leaderboardTableDiv, criteria);
+    try {
+        if (type === 'teams') {
+            await displayTeamLeaderboard(leaderboardTableDiv, criteria);
+        } else if (type === 'pilots') {
+            await displayPilotLeaderboard(leaderboardTableDiv, criteria);
+        }
+    } catch (e) {
+        console.warn('Leaderboard unavailable:', e);
+        leaderboardTableDiv.textContent = 'Global leaderboard is only available to teachers (your personal bests are still saved to your account).';
     }
 }
 
@@ -827,6 +832,7 @@ async function displayPilotLeaderboard(leaderboardTableDiv, criteria) {
             <tbody>
     `;
    
+    const escP = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     let rank = 1;
     snapshot.forEach(doc => {
         const data = doc.data();
@@ -834,7 +840,7 @@ async function displayPilotLeaderboard(leaderboardTableDiv, criteria) {
         if (!data.bestTime || data.bestTime >= 999) return;
 
 
-        const displayColor = data.color || '#FF4500';
+        const displayColor = /^#[0-9a-fA-F]{6}$/.test(data.color || '') ? data.color : '#FF4500';
         const teamIdDisplay = data.teamId ? (data.teamId.length > 15 ? data.teamId.substring(0, 12) + '...' : data.teamId) : '--';
 
 
@@ -843,9 +849,9 @@ async function displayPilotLeaderboard(leaderboardTableDiv, criteria) {
         html += `
             <tr>
                 <td>${rank++}</td>
-                <td style="color:${displayColor};">${data.name || 'Anonymous'}</td>
+                <td style="color:${displayColor};">${escP(data.name || 'Anonymous')}</td>
                 <td style="font-weight:600;">${formatTime(data[orderByField] || null)}</td>
-                <td>${teamIdDisplay}</td>
+                <td>${escP(teamIdDisplay)}</td>
             </tr>
         `;
     });
@@ -956,14 +962,15 @@ async function displayTeamLeaderboard(leaderboardTableDiv, criteria) {
     `;
 
 
+    const escP = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     let rank = 1;
     sortedTeams.slice(0, 20).forEach(team => {
         html += `
             <tr>
                 <td>${rank++}</td>
-                <td style="font-weight:600;">${team.name}</td>
+                <td style="font-weight:600;">${escP(team.name)}</td>
                 <td style="font-weight:600; color:var(--orange);">${formatTime(team[orderBy])}</td>
-                <td>${team.memberCount}</td>
+                <td>${Number(team.memberCount) || 0}</td>
             </tr>
         `;
     });

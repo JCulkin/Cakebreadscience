@@ -391,6 +391,9 @@
 .only-da .sa-card,.only-da .sa-part{display:none!important}
 
 @media print{
+  .eb-nav,.eb-pager{display:none!important}
+  .eb-student .eb-card.eb-hidden:not(.da-only){display:flex!important}
+  body:not(.hide-da) .eb-student .eb-card.eb-hidden.da-only{display:flex!important}
   .eb-ans{min-height:76px;background:#fff;border-color:#555}
   .eb-head,.eb-card.da-only .eb-head{background:#eeeae0;color:#111;border-bottom:2px solid #111}
   .eb-title{color:#111}

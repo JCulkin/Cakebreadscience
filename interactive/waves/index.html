@@ -270,7 +270,7 @@ function drawT(){
     if(ac!==undefined){const ax=X(ac)+(X(ac)>w-110?-26:26);arrow(g,ax,midY,ax,Y(A),'#7c3aed',true,2);label(g,'amplitude',ax+(X(ac)>w-110?-6:6),(midY+Y(A))/2,'#7c3aed',X(ac)>w-110?'right':'left');}
     label(g,'red particle: moves up and down only',8,h-12,C.red,'left');
   }
-  $('tEq').innerHTML=`wave speed = frequency × wavelength &nbsp;→&nbsp; v = ${fmt(f)} Hz × ${fmt(lam)} m = <span style="color:var(--green)">${fmt(f*lam,2)} m/s</span> &nbsp;·&nbsp; period T = 1 ÷ f = ${fmt(1/f,2)} s`;
+  $('tEq').innerHTML=`wave speed = frequency × wavelength &nbsp;→&nbsp; v = ${fmt(f)} Hz × ${fmt(lam)} m = <span style="color:var(--green)">${fmt(f*lam,2)} m/s</span>` + (SA_MODE ? '' : ` &nbsp;·&nbsp; period T = 1 ÷ f = ${fmt(1/f,2)} s`);
   // history for d-t graph
   const span=6;
   if(T.playing||!T.hist.length){
@@ -403,7 +403,7 @@ const POOL=[
  {q:'What do waves transfer?',o:['Matter only','Energy and information, but not matter','Particles from the source to you','Energy and matter'],a:1,e:'The particles oscillate about a fixed point. Only the energy (and information) moves along.'},
  {q:'The distance from one compression to the next compression is the…',o:['amplitude','frequency','wavelength','period'],a:2,e:'Wavelength is the distance from one point to the same point on the next wave.'},
  {q:'The number of waves passing a point each second is the…',o:['frequency','period','wavelength','speed'],a:0,e:'Frequency is measured in hertz (Hz). 1 Hz = 1 wave per second.'},
- {q:'The time taken for one complete wave to pass a point is the…',o:['frequency','period','amplitude','wavelength'],a:1,e:'The period T, in seconds. f = 1 ÷ T.'},
+ {q:'The time taken for one complete wave to pass a point is the…',o:['frequency','period','amplitude','wavelength'],a:1,e:SA_MODE?'The period T, measured in seconds.':'The period T, in seconds. f = 1 ÷ T.'},
  {q:'Amplitude is…',o:['the distance from crest to trough','the maximum displacement from the rest position','the length of one wave','how fast the wave travels'],a:1,e:'Careful: crest to trough is TWICE the amplitude.'},
  {q:'Which of these cannot travel through a vacuum (empty space)?',o:['Light','X-rays','Sound','Microwaves'],a:2,e:'Sound needs particles to pass the vibration along. Electromagnetic waves can cross a vacuum.'},
  {q:'A wave has frequency 5 Hz and wavelength 2 m. What is its speed?',o:['2.5 m/s','7 m/s','10 m/s','0.4 m/s'],a:2,e:'v = f × λ = 5 × 2 = 10 m/s.'},

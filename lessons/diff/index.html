@@ -354,10 +354,11 @@ ${scriptTags}
 <script src="${lessonJsUrl}"><\/script>
 <script>
 (function(){
+  var parentOrigin = ${JSON.stringify(location.origin === 'null' ? '*' : location.origin)};
   var sx = null, sy = null, moved = false, lastTouchNav = 0;
-  function nav(dir){ parent.postMessage({ type: 'cmp-nav', dir: dir }, '*'); }
+  function nav(dir){ parent.postMessage({ type: 'cmp-nav', dir: dir }, parentOrigin); }
   document.addEventListener('touchstart', function(e){
-    if (e.touches.length !== 1) { sx = sy = null; return; }
+    if (e.touches.length !== 1 || (e.target && e.target.closest && e.target.closest('button,input,select,textarea,a,canvas,.nonav,.rcard'))) { sx = sy = null; return; }
     sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false;
   }, { capture: true, passive: true });
   document.addEventListener('touchmove', function(e){
@@ -405,7 +406,7 @@ window.addEventListener('load', function(){
     if (e.target && e.target.closest && e.target.closest('input,textarea,select')) return;
     if (['ArrowLeft','ArrowRight',' ','Escape','[',']','n','N'].indexOf(e.key) !== -1) {
       e.preventDefault();
-      parent.postMessage({ type: 'cmp-key', key: e.key }, '*');
+      parent.postMessage({ type: 'cmp-key', key: e.key }, ${JSON.stringify(location.origin === 'null' ? '*' : location.origin)});
     }
   });
 });
@@ -793,6 +794,7 @@ window.addEventListener('load', function(){
     if (['ArrowLeft', 'ArrowRight', ' ', 'Escape', '[', ']', 'n', 'N'].includes(e.key)) { e.preventDefault(); handleKey(e.key); }
   });
   window.addEventListener('message', e => {
+    if (location.origin !== 'null' && e.origin !== location.origin) return;
     if (!e.data) return;
     if (e.data.type === 'cmp-key') handleKey(e.data.key);
     else if (e.data.type === 'cmp-nav') stepSlide(e.data.dir);

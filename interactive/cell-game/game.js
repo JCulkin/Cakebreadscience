@@ -91,7 +91,7 @@ const SORT=[
  {q:'a cell wall',a:['plant','fungus','bacteria'],why:'Only animal cells have no wall. Plant walls are cellulose, fungal walls are chitin, and bacterial walls are neither.',tag:'Cell wall'},
  {q:'mitochondria',a:['animal','plant','fungus'],why:'Bacteria have no mitochondria. Plant cells have them as well as chloroplasts.',tag:'Mitochondria'},
  {q:'chloroplasts',a:['plant'],why:'Only plant cells have chloroplasts, and not all of them (root cells don’t).',tag:'Chloroplasts'},
- {q:'plasmids',a:['bacteria'],why:'Plasmids are small extra rings of DNA. At GCSE they are a bacterial feature.',tag:'Plasmid'},
+ {q:'plasmids',a:['bacteria'],why:'Plasmids are small extra rings of DNA. At IGCSE they are a bacterial feature.',tag:'Plasmid'},
  {q:'a circular chromosome instead of a nucleus',a:['bacteria'],why:'Bacteria are prokaryotes: no nucleus, just one loop of DNA.',tag:'Circular chromosome'},
  {q:'a cell wall made of cellulose',a:['plant'],why:'Cellulose walls are a plant feature. Fungi use chitin.',tag:'Cell wall (cellulose)'},
  {q:'a cell wall made of chitin',a:['fungus'],why:'Chitin walls are a fungal feature.',tag:'Cell wall (chitin)'},
@@ -99,7 +99,7 @@ const SORT=[
  {q:'thread-like hyphae',a:['fungus'],why:'Moulds like Mucor are made of hyphae, which form a mycelium.',tag:'Hyphae'},
  {q:'can store carbohydrate as glycogen',a:['animal','fungus'],why:'Animals store glycogen, and fungi may too. Plants store starch or sucrose.',tag:'Glycogen and starch'},
  {q:'can store carbohydrate as starch',a:['plant'],why:'Plants store carbohydrate as starch (or sucrose).',tag:'Glycogen and starch'},
- {q:'can be single-celled',a:['fungus','bacteria'],why:'Bacteria are always single-celled, and some fungi (yeast) are too. At GCSE, plants and animals are multicellular.',tag:'Single-celled organisms'},
+ {q:'can be single-celled',a:['fungus','bacteria'],why:'Bacteria are always single-celled, and some fungi (yeast) are too. At IGCSE, plants and animals are multicellular.',tag:'Single-celled organisms'},
  {q:'can photosynthesise',a:['plant','bacteria'],why:'Plants photosynthesise, and the spec says some bacteria can too. Fungi and animals can’t.',tag:'Photosynthesis'}
 ];
 const TF=[

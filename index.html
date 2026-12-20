@@ -508,13 +508,14 @@ footer a:hover{color:#111}
       }
       if (dir < 0) rail.scrollLeft = rail.scrollWidth / 2;
     }
-    var st = { rail: rail, dir: dir, speed: speed, paused: false, timer: null };
+    var st = { rail: rail, dir: dir, speed: speed, paused: false, timer: null, pos: rail.scrollLeft };
+    var resume = function () { st.pos = st.rail.scrollLeft; st.paused = false; };
     rail.addEventListener('mouseenter', function () { st.paused = true; });
-    rail.addEventListener('mouseleave', function () { st.paused = false; });
+    rail.addEventListener('mouseleave', resume);
     rail.addEventListener('focusin', function () { st.paused = true; });
-    rail.addEventListener('focusout', function () { st.paused = false; });
+    rail.addEventListener('focusout', resume);
     rail.addEventListener('touchstart', function () { st.paused = true; clearTimeout(st.timer); }, { passive: true });
-    rail.addEventListener('touchend', function () { clearTimeout(st.timer); st.timer = setTimeout(function () { st.paused = false; }, 2200); }, { passive: true });
+    rail.addEventListener('touchend', function () { clearTimeout(st.timer); st.timer = setTimeout(resume, 2200); }, { passive: true });
     return st;
   });
   var last = 0;
@@ -526,9 +527,10 @@ footer a:hover{color:#111}
       if (st.paused || reduce) return;
       var hw = st.rail.scrollWidth / 2;
       if (hw <= 0) return;
-      st.rail.scrollLeft += st.dir * st.speed * dt;
-      if (st.dir > 0 && st.rail.scrollLeft >= hw) st.rail.scrollLeft -= hw;
-      else if (st.dir < 0 && st.rail.scrollLeft <= 1) st.rail.scrollLeft += hw;
+      st.pos += st.dir * st.speed * dt;
+      if (st.dir > 0 && st.pos >= hw) st.pos -= hw;
+      else if (st.dir < 0 && st.pos <= 1) st.pos += hw;
+      st.rail.scrollLeft = st.pos;
     });
     requestAnimationFrame(step);
   }
@@ -537,7 +539,7 @@ footer a:hover{color:#111}
     states.forEach(function (st) {
       st.paused = true; clearTimeout(st.timer);
       st.rail.scrollBy({ left: dir * 244, behavior: 'smooth' });
-      st.timer = setTimeout(function () { st.paused = false; }, 2400);
+      st.timer = setTimeout(function () { st.pos = st.rail.scrollLeft; st.paused = false; }, 2400);
     });
   }
   if (prev) prev.onclick = function () { nudge(-1); };

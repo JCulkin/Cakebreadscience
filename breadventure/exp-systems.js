@@ -204,11 +204,14 @@ const BL_SYS = (() => {
     for (const k of ['bio', 'chem', 'phys', 'rote']) {
       s.guilds[k] = Math.max(s.guilds[k] || 0, rankFromRep(s.rep[k] || 0));
     }
-    // Prune expired daily keys from claimedToday so RTDB/localStorage never grow unbounded over a school year!
+    // Prune expired daily & weekly keys from claimedToday so RTDB/localStorage never grow unbounded over a school year!
     if (s.claimedToday && typeof s.claimedToday === 'object') {
       const today = todayStr();
+      const curWeek = (typeof BL_EXP !== 'undefined' && BL_EXP.weekKey) ? BL_EXP.weekKey(today) : '';
       for (const ck of Object.keys(s.claimedToday)) {
         const v = s.claimedToday[ck];
+        const wm = curWeek && ck.match(/^(?:nb|so):(\d{4}-W\d{2}):/);
+        if (wm) { if (wm[1] < curWeek) delete s.claimedToday[ck]; continue; }
         if (v === 'forever') continue;
         if (ck.startsWith('star:') && ck !== 'star:' + today) { delete s.claimedToday[ck]; continue; }
         if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && v < today) delete s.claimedToday[ck];

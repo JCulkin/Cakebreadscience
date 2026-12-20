@@ -69,7 +69,7 @@ const BL_EXP = (() => {
   const ROAMERS = [
     { id: 'kevin', name: 'Kevin the Last Electron', role: 'Roaming · Static Hills ↔ Lab City', route: [[36,10],[34,11],[31,14],[33,12],[38,10],[40,11]], desc: 'Zips daily between Static Hills & Lab City looking for a welcoming outer shell (insists he is NOT one of those unruly Rogue Electrons back on Cakeland Island!).' },
     { id: 'examiner', name: 'The Lost Examiner', role: 'Roaming · Sublimation Crags', route: [[17,9],[18,9],[25,9],[27,9],[26,10],[25,10]], desc: 'Took a wrong turn at Obsidian Pass 3 years ago and refuses to ask for directions because "maps weren\'t on the specification."' },
-    { id: 'pipette', name: 'Salty Pete (Shallows Scout)', role: 'Roaming · Shallows ↔ Alkali Flats', route: [[42,25],[43,27],[44,29],[45,27],[41,25],[40,26]], desc: 'Periodic League crystal-born scout whose beard turns blue in rain (hydrated CuSO₄) and flaky white in dry sun — trades daily Chemistry checks for +35c & +1 Free Move!' }
+    { id: 'pipette', name: 'Salty Pete (Shallows Scout)', role: 'Roaming · Shallows ↔ Alkali Flats', route: [[42,25],[43,27],[44,29],[45,27],[41,25],[41,26]], desc: 'Periodic League crystal-born scout whose beard turns blue in rain (hydrated CuSO₄) and flaky white in dry sun — trades daily Chemistry checks for +35c & +1 Free Move!' }
   ];
   function roamingPos(id, dateStr) {
     const r = ROAMERS.find(x => x.id === id);
@@ -1828,6 +1828,7 @@ const BL_EXP = (() => {
       }
       // Enforce BOTH exact-hex AND zone-boundary Pacing Gates (impossible to walk around!)
       let softWarn = '';
+      let applySoftMist = false;
       const gate = zoneGateFor(c, r);
       if (gate) {
         const gSt = BL_SYS.checkGate(gate.id, st);
@@ -1837,11 +1838,7 @@ const BL_EXP = (() => {
             return;
           }
           softWarn = ' · ⚠️ Fizzing Alkali Mist (−2 HP! Get Periodic Rank 2 to immunise!)';
-          if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
-            ADV.S.health = Math.max(1, ADV.S.health - 2);
-            try { if (ADV.save) ADV.save(); } catch (e) {}
-            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: -2, healthFloor: 1 })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
-          }
+          applySoftMist = true;
         }
       }
       const isBogSlow = b === 'bog' && !(st.steeds || []).includes('bin') && !(st.steeds || []).includes('maglev');
@@ -1855,6 +1852,11 @@ const BL_EXP = (() => {
         return;
       }
       if (costMoves > 0 && !(BL_SYS.spendMoves ? BL_SYS.spendMoves(costMoves) : BL_SYS.spendMove())) return;
+      if (applySoftMist && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
+        ADV.S.health = Math.max(1, ADV.S.health - 2);
+        try { if (ADV.save) ADV.save(); } catch (e) {}
+        try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: -2, healthFloor: 1 })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
+      }
       // Reload fresh state AFTER spendMove() so we never overwrite the decremented moves count!
       const nextSt = BL_SYS.load();
       const nextKey = c + ',' + r;

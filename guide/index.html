@@ -48,9 +48,12 @@ main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
   /* route through CBSNet (same-origin /_fb/rtdb HTTPS proxy on school Wi-Fi) */
   async function get(u) {
     if (window.CBSNet) return CBSNet.rtGet('school/guides/' + id, 15000);
-    return (await firebase.database().ref('school/guides/' + id).once('value')).val();
+    return (await Promise.race([
+      firebase.database().ref('school/guides/' + id).once('value'),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 15000))
+    ])).val();
   }
-  let loadedGuide = null;
+  let loadedGuide = null, authSeq = 0;
   function paintGuide() {
     if (!loadedGuide) return;
     $('box').innerHTML = `<div class="paper">${CBSGuide.render(loadedGuide, 'online')}</div>`;
@@ -62,12 +65,20 @@ main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
     if (!window.firebase || !window.firebaseConfig) throw new Error('no firebase');
     if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
     firebase.auth().onAuthStateChanged(async u => {
+      const seq = ++authSeq;
       if (!u) { loadedGuide = null; $('printBtn').hidden = true; return note('<b>Sign in</b> (top right) to see this study guide.'); }
-      try { const g = await get(u); if (!g) { loadedGuide = null; $('printBtn').hidden = true; return note('This study guide has been taken down. <a href="/today/">Back to To do</a>'); }
+      try {
+        const g = await get(u);
+        const cur = firebase.auth().currentUser;
+        if (seq !== authSeq || !cur || cur.uid !== u.uid) return;
+        if (!g) { loadedGuide = null; $('printBtn').hidden = true; return note('This study guide has been taken down. <a href="/today/">Back to To do</a>'); }
         loadedGuide = g;
         document.title = (g.title || 'Study guide') + ' | Cakebread Science';
         paintGuide();
-      } catch (e) { note("Couldn't load the study guide just now. Check your connection and reload. If it keeps happening at school, the network may be blocking part of Firebase."); }
+      } catch (e) {
+        if (seq !== authSeq) return;
+        note("Couldn't load the study guide just now. Check your connection and reload. If it keeps happening at school, the network may be blocking part of Firebase.");
+      }
     });
   } catch (e) { note("Couldn't load the study guide just now (Firebase didn't load)."); }
   $('printBtn').onclick = () => window.print();

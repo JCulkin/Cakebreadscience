@@ -388,11 +388,12 @@ function slowNote() {
   $('main').insertAdjacentHTML('beforeend', `<p id="slowNote" class="small muted" style="margin-top:16px">⚠️ Couldn't reach ${[...SLOW].join(', ')}. If this keeps happening at school, the school network is probably blocking part of Firebase — tell your teacher.</p>`);
 }
 
-let drawnKey = null, lastUserDoc = null, lastUserUid = null;
-async function draw() {
+let drawnKey = null, lastUserDoc = null, lastUserUid = null, drawSeq = 0;
+async function draw(opts) {
   if ((!QE.known || QE.status === 'loading') && !waited) return;
   const u = QE.user;
   if (!u) {
+    drawSeq++;
     $('main').innerHTML = `<div class="gate"><b>Sign in to open your Student Home.</b> One Google account covers homework, Breadventure Land, Flashcards, Revision Notes and Spec Trackers. <button id="si">Sign in</button></div>
       <h2 style="margin:22px 0 8px">Or jump in</h2><div class="links"><a href="/how-to-use/">❓ How to use this site</a><a href="${Q}">⚔️ Breadventure Land</a><a href="/Flashcards/">🃏 Flashcards</a><a href="/specifications/science.html">📋 Spec trackers</a><a href="/?dir=1">📂 Full site directory</a></div>`;
     $('si').onclick = () => QE.signIn().catch(() => {});
@@ -404,15 +405,17 @@ async function draw() {
   if (drawn && drawnKey === curKey) return;
   if (lastUserUid && lastUserUid !== u.uid) { SLOW.clear(); PP_CACHE = { uid: null, papers: null, checks: null, promise: null }; PP_BUSY.clear(); }
   drawn = true; drawnKey = curKey;
+  const mySeq = ++drawSeq;
   let doc = {}, spec = {};
   const fs = (window.firebase && firebase.firestore) ? firebase.firestore() : null;
   const rt0 = (window.firebase && firebase.database) ? firebase.database() : null;
+  const reuseLocalDoc = !!(opts && opts.reuseDoc && lastUserDoc && lastUserUid === u.uid);
   const [dR, sR, lR] = await Promise.allSettled([
-    within(window.CBSNet ? CBSNet.fsGet('users', u.uid, 6000) : fs.collection('users').doc(u.uid).get(), 6000, 'your account (Firestore)'),
+    reuseLocalDoc ? Promise.resolve({ exists: true, data: () => lastUserDoc }) : within(window.CBSNet ? CBSNet.fsGet('users', u.uid, 6000) : fs.collection('users').doc(u.uid).get(), 6000, 'your account (Firestore)'),
     within(window.CBSNet ? CBSNet.fsGet('specProgress', u.uid, 6000) : fs.collection('specProgress').doc(u.uid).get(), 6000, 'the spec trackers (Firestore)'),
     within(Promise.all(['bland/world', 'bland/state/' + u.uid, 'bland/pub/' + u.uid].map(p => CBSSchool.rtGet(rt0, p, 15000))), 15000, 'Breadventure Land (Realtime Database)')]);
-  if (!QE.user || QE.user.uid !== u.uid) return;
-  if (dR.status === 'fulfilled') { doc = (dR.value && dR.value.exists ? dR.value.data() : null) || {}; lastUserDoc = doc; lastUserUid = u.uid; if (window.CBSMode) CBSMode.syncFromDoc(doc); }
+  if (mySeq !== drawSeq || !QE.user || QE.user.uid !== u.uid) return;
+  if (dR.status === 'fulfilled') { doc = (dR.value && dR.value.exists ? dR.value.data() : null) || {}; lastUserDoc = doc; lastUserUid = u.uid; if (!reuseLocalDoc && window.CBSMode) CBSMode.syncFromDoc(doc); }
   const plain = !!(window.CBSMode && CBSMode.isPlain());
   let conf = null;
   if (sR.status === 'fulfilled') { const s = sR.value; const sd = (s && s.exists && s.data()) || {}; spec = sd.subjects || doc.specSubjects || {}; conf = sd.conf || null; } else spec = doc.specSubjects || {};
@@ -731,7 +734,7 @@ async function drawSchool() {
       openItems.push(`<div class="a"><div class="a-info">
         <div class="a-top"><span class="a-title">${esc(a.title || 'Homework')}</span>${r.doneToday ? `<span class="pill cool">Day ${r.daysDone}/${r.daysNeed} done today ✓</span>` : late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}</div>
         <div class="a-meta"><div class="bar" title="${r.daysDone} of ${r.daysNeed} days done"><i style="width:${r.daysDone / r.daysNeed * 100}%;background:${r.doneToday ? 'var(--s)' : 'var(--l)'}"></i></div><span>${r.doneToday ? `Back tomorrow for Day ${r.daysDone + 1}` : `<b>Day ${r.daysDone + 1}/${r.daysNeed}</b> · ${r.qPerDay} Qs`}</span>${detCtrl(!!a.note, 0)}</div>
-      </div><div class="a-acts">${secBtns ? `<span class="a-sec">${secBtns}</span><button type="button" class="more-btn" aria-label="More options" title="More options">⋯</button>` : ''}${priBtn}</div>${extraBox(a.note, '')}</div>`);
+      </div><div class="a-acts">${secBtns ? `<span class="a-sec">${secBtns}</span><button type="button" class="more-btn" aria-label="More options" aria-expanded="false" title="More options">⋯</button>` : ''}${priBtn}</div>${extraBox(a.note, '')}</div>`);
     } else {
       const p = S.progress(prog, a), late = !!(a.due && a.due < today && !p.done);
       if (p.done) {
@@ -757,7 +760,7 @@ async function drawSchool() {
       openItems.push(`<div class="a"><div class="a-info">
         <div class="a-top"><span class="a-title">${esc(a.title || 'Work set')}</span>${late ? '<span class="pill late">Overdue</span>' : a.due ? `<span class="pill">Due ${fmt(a.due)}</span>` : ''}</div>
         <div class="a-meta"><div class="bar" title="${p.got} of ${p.target} right"><i style="width:${p.got / p.target * 100}%;background:var(--l)"></i></div><span><b>${p.got}/${p.target}</b> right</span>${detCtrl(!!a.note, validItems.length)}</div>
-      </div><div class="a-acts">${secBtns ? `<span class="a-sec">${secBtns}</span><button type="button" class="more-btn" aria-label="More options" title="More options">⋯</button>` : ''}${validItems.length ? `<a class="ico go" href="${practUrl}" title="Practise questions for this homework">${IC.pract} Practise</a>` : ''}</div>${extraBox(a.note, chipsHtml)}</div>`);
+      </div><div class="a-acts">${secBtns ? `<span class="a-sec">${secBtns}</span><button type="button" class="more-btn" aria-label="More options" aria-expanded="false" title="More options">⋯</button>` : ''}${validItems.length ? `<a class="ico go" href="${practUrl}" title="Practise questions for this homework">${IC.pract} Practise</a>` : ''}</div>${extraBox(a.note, chipsHtml)}</div>`);
     }
   });
 
@@ -829,7 +832,10 @@ async function drawSchool() {
     const mb = e.target.closest('.more-btn');
     if (mb) {
       const row = mb.closest('.a, .sg-todo-row');
-      if (row) row.classList.toggle('open');
+      if (row) {
+        const isOpen = row.classList.toggle('open');
+        mb.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
     }
   };
 
@@ -972,8 +978,8 @@ async function drawPastPapers(y, meUid) {
   });
 }
 
-function safeDraw() {
-  draw().catch(e => {
+function safeDraw(opts) {
+  draw(opts).catch(e => {
     console.error('To do', e);
     if (!QE.user) return;
     $('main').innerHTML = `<div class="hello"><div class="hello-l"><div><h1>Hello, ${esc(QE.boardName().split(' ')[0])}</h1><p></p></div></div><div id="quickGo"></div></div>
@@ -985,7 +991,7 @@ function safeDraw() {
 }
 QE.onChange(() => { safeDraw(); drawSchool(); }); safeDraw(); drawSchool();
 if (window.CBSYear) CBSYear.onChange(() => drawSchool());
-if (window.CBSMode) CBSMode.onChange(() => { drawn = false; safeDraw(); drawSchool(); });
+if (window.CBSMode) CBSMode.onChange(() => { drawn = false; safeDraw({ reuseDoc: true }); drawSchool(); });
 </script>
 </body>
 </html>

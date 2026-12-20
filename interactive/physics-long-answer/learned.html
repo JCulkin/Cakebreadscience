@@ -151,7 +151,7 @@ function render() {
   // Bank, by topic in spec order
   let html = "";
   activeTopics.forEach(t => {
-    const cards = t.questions.map(q => {
+    const cards = t.questions.map((q, i) => {
       const e = data[q.id];
       if (!e) return "";
       const ticks = e.ticks || {};
@@ -160,7 +160,7 @@ function render() {
       if (!learned.length && !addText) return "";
       const f = Store.score(q, ticks, false), l = Store.score(q, ticks, true);
       return `<div class="card" style="--c:${t.color}">
-        <h3><a href="./#${q.id}">Q${q.n}. ${q.title}</a></h3>
+        <h3><a href="./#${q.id}">Q${viewing ? q.n : i + 1}. ${q.title}</a></h3>
         <p class="scoreline">First answer <span class="f">${f} / ${q.max}</span> → with what you learned <span class="l">${l} / ${q.max}</span> · Spec ${q.spec}</p>
         ${learned.length ? `<div class="label">Points I learned</div>
           <ul class="points">${learned.map(r => `<li>${r[1]}</li>`).join("")}</ul>` : ""}

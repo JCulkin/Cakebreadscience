@@ -68,13 +68,26 @@
       });
     });
     const yBtns = [...bg.querySelectorAll('[data-y]')];
+    const focusables = [...bg.querySelectorAll('button')];
+    if (focusables.length) focusables[0].focus();
+    bg.addEventListener('keydown', e => {
+      if (e.key !== 'Tab' || !focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     yBtns.forEach(b => b.onclick = () => {
-      const y = +b.dataset.y;
+      const y = +b.dataset.y, reqUid = Y.uid;
+      if (!reqUid) return;
       const body = { year: y, yearAt: Date.now(), yearBy: 'self', settings: { plainMode } };
       yBtns.forEach(x => x.disabled = true);
-      (window.CBSNet ? CBSNet.fsSetMerge('users', Y.uid, body, { ms: 8000, mergeMaps: ['settings'] }) : fs.collection('users').doc(Y.uid).set(body, { merge: true }))
-        .then(() => { Y.year = y; writeYearCache(Y.uid, y); if (window.CBSMode) CBSMode.set(plainMode, { localOnly: true }); close(); emit(); if (window.CBSWork) CBSWork.refresh(); })
-        .catch(e => { yBtns.forEach(x => x.disabled = false); const er = bg.querySelector('.err'); er.hidden = false; er.textContent = 'Could not save: ' + (e.code || e.message); });
+      const saveP = window.CBSNet
+        ? CBSNet.fsSetMerge('users', reqUid, body, { ms: 8000, mergeMaps: ['settings'] })
+        : (fs ? Promise.race([fs.collection('users').doc(reqUid).set(body, { merge: true }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))])
+              : Promise.reject(new Error('Firestore unavailable')));
+      saveP
+        .then(() => { if (Y.uid !== reqUid) return; Y.year = y; writeYearCache(reqUid, y); if (window.CBSMode) CBSMode.set(plainMode, { localOnly: true }); close(); emit(); if (window.CBSWork) CBSWork.refresh(); })
+        .catch(e => { if (Y.uid !== reqUid) return; yBtns.forEach(x => x.disabled = false); const er = bg.querySelector('.err'); er.hidden = false; er.textContent = 'Could not save: ' + (e.code || e.message); });
     });
   }
   function start() {
@@ -89,7 +102,10 @@
         const cached = readYearCache(u.uid);
         if (cached) { Y.year = cached; emit(); }
         const reqUid = u.uid;
-        const p = window.CBSNet ? CBSNet.fsGet('users', reqUid, 6000) : (fs ? fs.collection('users').doc(reqUid).get() : Promise.reject(new Error('no firestore')));
+        const p = window.CBSNet
+          ? CBSNet.fsGet('users', reqUid, 6000)
+          : (fs ? Promise.race([fs.collection('users').doc(reqUid).get(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))])
+                : Promise.reject(new Error('no firestore')));
         p.then(d => {
           if (Y.uid !== reqUid) return;
           const data = d && d.exists ? (d.data() || {}) : {};
