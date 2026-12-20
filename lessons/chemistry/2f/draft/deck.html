@@ -25,9 +25,9 @@
 .ps .rx-strip{border-left:9px solid var(--rc,#c8001e);padding:4px 0 4px 18px;font:700 32px/1.22 'Barlow',Arial,sans-serif;color:#111}
 .ps .swatch-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%}
 .ps .swatch{border:3px solid #111;border-radius:12px;padding:10px 8px;text-align:center;font:800 28px/1.15 'Barlow',Arial,sans-serif}
-.ps .rx-pills{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:4px 0 18px}
-.ps .rp{display:inline-flex;align-items:center;padding:10px 22px;border-radius:14px;font:900 35px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;letter-spacing:.3px;border:3.5px solid #111;box-shadow:0 4px 0 rgba(17,17,17,.12)}
-.ps .rp-op{font:900 38px/1 'Barlow',Arial,sans-serif;color:#111}
+.ps .rx-pills{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;margin:0}
+.ps .rp{display:inline-flex;align-items:center;padding:9px 18px;border-radius:12px;font:900 32px/1.08 'Barlow',Arial,sans-serif;letter-spacing:0;border:3.5px solid #111;box-shadow:0 4px 0 rgba(17,17,17,.12);white-space:nowrap}
+.ps .rp-op{font:900 34px/1 'Barlow',Arial,sans-serif;color:#111}
 .ps .rp-acid{background:#fee2e2;color:#b91c1c;border-color:#b91c1c}
 .ps .rp-metal{background:#e2e8f0;color:#1e293b;border-color:#334155}
 .ps .rp-base{background:#e0f2fe;color:#0369a1;border-color:#0369a1}
@@ -35,6 +35,13 @@
 .ps .rp-salt{background:#ede9fe;color:#6d28d9;border-color:#6d28d9}
 .ps .rp-water{background:#dcfce7;color:#15803d;border-color:#15803d}
 .ps .rp-gas{background:#ffedd5;color:#c2410c;border-color:#c2410c}
+.ps .rx-head{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0 14px;width:100%}
+.ps .rx-bar{position:relative;display:flex;align-items:center;justify-content:center;width:100%}
+.ps .rx-formula{font:800 32px/1.2 'Barlow',Arial,sans-serif;color:#111;text-align:center;min-height:38px}
+.ps .rx-formula .note{font-weight:700;color:#475569}
+.ps .rx-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);font:700 28px/1 'Barlow',Arial,sans-serif;padding:8px 14px;border-radius:10px;border:2px dashed #cbd5e1;background:transparent;color:#64748b;cursor:pointer;opacity:.68;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:opacity .15s,border-color .15s,color .15s,background .15s}
+.ps .rx-btn:hover{opacity:1;border-color:#94a3b8;color:#1e293b;background:rgba(255,255,255,.7)}
+.ps .rx-btn small{font:700 28px/1 'Barlow',Arial,sans-serif;color:inherit}
 </style>
 </head>
 <body class="subj-chemistry" data-status="draft" data-updated="2026-12-19" data-topic="chemistry/2f" data-deck-ui="v2">
@@ -343,16 +350,21 @@
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Reaction 1: Acids + <span class="em">metals</span></h2>
-    <div class="rx-pills">
-      <span class="rp rp-acid">acid</span><span class="rp-op">+</span>
-      <span class="rp rp-metal">metal</span><span class="rp-op">→</span>
-      <span class="rp rp-salt">salt</span><span class="rp-op">+</span>
-      <span class="rp rp-gas">hydrogen (H<sub>2</sub>)</span>
+    <div class="rx-head" data-rx-swap="metal" data-rx-idx="0">
+      <div class="rx-bar">
+        <div class="rx-pills">
+          <span class="rp rp-acid" data-slot="a">acid</span><span class="rp-op">+</span>
+          <span class="rp rp-metal" data-slot="b">metal</span><span class="rp-op">→</span>
+          <span class="rp rp-salt" data-slot="c">salt</span><span class="rp-op">+</span>
+          <span class="rp rp-gas" data-slot="d">hydrogen</span>
+        </div>
+        <button type="button" class="rx-btn nonav" data-rx-cycle="metal" title="Cycle example">↻ Example</button>
+      </div>
+      <div class="rx-formula"><span class="note">Click <b>↻ Example</b> to swap in real acid + metal equations.</span></div>
     </div>
     <div class="row" style="gap:42px;align-items:center">
       <div style="flex:.72;display:flex;flex-direction:column;align-items:center;gap:12px">
-        <img src="img/sp-zinc-acid.webp" alt="Zinc metal granules fizzing rapidly with hydrogen gas bubbles inside dilute hydrochloric acid" style="width:100%;max-height:420px;object-fit:cover;border-radius:18px;border:0;box-shadow:0 6px 18px rgba(0,0,0,.14)">
-        <div style="font:800 29px/1.2 'Barlow',Arial,sans-serif;color:#334155;text-align:center">Zn(s) + 2HCl(aq) → ZnCl<sub>2</sub>(aq) + H<sub>2</sub>(g)</div>
+        <img src="img/sp-zinc-acid.webp" alt="Zinc metal granules fizzing rapidly with hydrogen gas bubbles inside dilute hydrochloric acid" style="width:100%;max-height:390px;object-fit:cover;border-radius:18px;border:0;box-shadow:0 6px 18px rgba(0,0,0,.14)">
       </div>
       <div class="pt-stack" style="flex:1.28;gap:24px">
         <div class="pt-item" style="--pc:#005e22">
@@ -466,11 +478,17 @@
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Metal <span class="em">oxides &amp; hydroxides</span></h2>
-    <div class="rx-pills">
-      <span class="rp rp-acid">acid</span><span class="rp-op">+</span>
-      <span class="rp rp-base">metal oxide / hydroxide</span><span class="rp-op">→</span>
-      <span class="rp rp-salt">salt</span><span class="rp-op">+</span>
-      <span class="rp rp-water">water</span>
+    <div class="rx-head" data-rx-swap="base" data-rx-idx="0">
+      <div class="rx-bar">
+        <div class="rx-pills">
+          <span class="rp rp-acid" data-slot="a">acid</span><span class="rp-op">+</span>
+          <span class="rp rp-base" data-slot="b">metal oxide / hydroxide</span><span class="rp-op">→</span>
+          <span class="rp rp-salt" data-slot="c">salt</span><span class="rp-op">+</span>
+          <span class="rp rp-water" data-slot="d">water</span>
+        </div>
+        <button type="button" class="rx-btn nonav" data-rx-cycle="base" title="Cycle example">↻ Example</button>
+      </div>
+      <div class="rx-formula"><span class="note">Neutralisation: salt + water only — no gas produced.</span></div>
     </div>
     <div class="row" style="gap:38px;align-items:center">
       <div style="flex:.92;display:flex;flex-direction:column;gap:14px">
@@ -547,12 +565,18 @@
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Metal <span class="em">carbonates</span> + acids</h2>
-    <div class="rx-pills">
-      <span class="rp rp-acid">acid</span><span class="rp-op">+</span>
-      <span class="rp rp-carb">carbonate</span><span class="rp-op">→</span>
-      <span class="rp rp-salt">salt</span><span class="rp-op">+</span>
-      <span class="rp rp-water">water</span><span class="rp-op">+</span>
-      <span class="rp rp-gas">CO<sub>2</sub></span>
+    <div class="rx-head" data-rx-swap="carb" data-rx-idx="0">
+      <div class="rx-bar">
+        <div class="rx-pills">
+          <span class="rp rp-acid" data-slot="a">acid</span><span class="rp-op">+</span>
+          <span class="rp rp-carb" data-slot="b">carbonate</span><span class="rp-op">→</span>
+          <span class="rp rp-salt" data-slot="c">salt</span><span class="rp-op">+</span>
+          <span class="rp rp-water" data-slot="d">water</span><span class="rp-op">+</span>
+          <span class="rp rp-gas" data-slot="e">CO<sub>2</sub></span>
+        </div>
+        <button type="button" class="rx-btn nonav" data-rx-cycle="carb" title="Cycle example">↻ Example</button>
+      </div>
+      <div class="rx-formula"><span class="note">Effervescence — CO<sub>2</sub> turns limewater cloudy!</span></div>
     </div>
     <div class="row" style="gap:38px;align-items:center">
       <div style="flex:.92;display:flex;flex-direction:column;gap:14px">
@@ -1068,5 +1092,42 @@
 <script src="/lessons/assets/chem.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const EX = {
+    metal: [
+      { a:'acid', b:'metal', c:'salt', d:'hydrogen', f:'<span class="note">Click <b>↻ Example</b> to swap in real acid + metal equations.</span>', btn:'↻ Example' },
+      { a:'hydrochloric acid', b:'zinc', c:'zinc chloride', d:'hydrogen', f:'<b>2HCl(aq) + Zn(s) → ZnCl<sub>2</sub>(aq) + H<sub>2</sub>(g)</b>', btn:'↻ <small>1/3</small>' },
+      { a:'sulfuric acid', b:'magnesium', c:'magnesium sulfate', d:'hydrogen', f:'<b>H<sub>2</sub>SO<sub>4</sub>(aq) + Mg(s) → MgSO<sub>4</sub>(aq) + H<sub>2</sub>(g)</b>', btn:'↻ <small>2/3</small>' },
+      { a:'hydrochloric acid', b:'iron', c:'iron(II) chloride', d:'hydrogen', f:'<b>2HCl(aq) + Fe(s) → FeCl<sub>2</sub>(aq) + H<sub>2</sub>(g)</b>', btn:'↻ <small>3/3</small>' }
+    ],
+    base: [
+      { a:'acid', b:'metal oxide / hydroxide', c:'salt', d:'water', f:'<span class="note">Neutralisation: salt + water only — no gas produced.</span>', btn:'↻ Example' },
+      { a:'hydrochloric acid', b:'copper(II) oxide', c:'copper(II) chloride', d:'water', f:'<b>2HCl(aq) + CuO(s) → CuCl<sub>2</sub>(aq) + H<sub>2</sub>O(l)</b>', btn:'↻ <small>1/3</small>' },
+      { a:'sulfuric acid', b:'copper(II) oxide', c:'copper(II) sulfate', d:'water', f:'<b>H<sub>2</sub>SO<sub>4</sub>(aq) + CuO(s) → CuSO<sub>4</sub>(aq) + H<sub>2</sub>O(l)</b>', btn:'↻ <small>2/3</small>' },
+      { a:'hydrochloric acid', b:'sodium hydroxide', c:'sodium chloride', d:'water', f:'<b>HCl(aq) + NaOH(aq) → NaCl(aq) + H<sub>2</sub>O(l)</b>', btn:'↻ <small>3/3</small>' }
+    ],
+    carb: [
+      { a:'acid', b:'carbonate', c:'salt', d:'water', e:'CO₂', f:'<span class="note">Effervescence — CO<sub>2</sub> turns limewater cloudy!</span>', btn:'↻ Example' },
+      { a:'HCl', b:'copper(II) carbonate', c:'copper(II) chloride', d:'water', e:'CO₂', f:'<b>2HCl(aq) + CuCO<sub>3</sub>(s) → CuCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</b>', btn:'↻ <small>1/3</small>' },
+      { a:'H₂SO₄', b:'zinc carbonate', c:'zinc sulfate', d:'water', e:'CO₂', f:'<b>H<sub>2</sub>SO<sub>4</sub>(aq) + ZnCO<sub>3</sub>(s) → ZnSO<sub>4</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</b>', btn:'↻ <small>2/3</small>' },
+      { a:'HNO₃', b:'magnesium carbonate', c:'magnesium nitrate', d:'water', e:'CO₂', f:'<b>2HNO<sub>3</sub>(aq) + MgCO<sub>3</sub>(s) → Mg(NO<sub>3</sub>)<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</b>', btn:'↻ <small>3/3</small>' }
+    ]
+  };
+  document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('[data-rx-cycle]');
+    if (!btn) return;
+    e.stopPropagation();
+    const g = btn.dataset.rxCycle, blk = btn.closest('[data-rx-swap]'), list = EX[g];
+    if (!blk || !list) return;
+    const next = ((+blk.dataset.rxIdx || 0) + 1) % list.length;
+    const it = list[next];
+    blk.dataset.rxIdx = next;
+    ['a','b','c','d','e'].forEach(k => { const el = blk.querySelector(`[data-slot="${k}"]`); if (el && it[k]) el.textContent = it[k]; });
+    blk.querySelector('.rx-formula').innerHTML = it.f;
+    btn.innerHTML = it.btn;
+  });
+})();
+</script>
 </body>
 </html>

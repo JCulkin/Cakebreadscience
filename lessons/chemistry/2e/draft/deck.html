@@ -25,14 +25,19 @@
 .ps .ind-pill{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:154px;height:88px;border-radius:14px;border:3.5px solid #111;font:800 28px/1.05 'Barlow',Arial,sans-serif;text-align:center}
 .ps .ind-pill small{font:700 28px/1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;opacity:.88;margin-bottom:3px}
 .ps .chem-eq{background:#fff;border:4.5px solid #111;border-radius:20px}
-.ps .rx-pills{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
-.ps .rp{display:inline-flex;align-items:center;padding:12px 24px;border-radius:16px;font:900 38px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;letter-spacing:.3px;border:3.5px solid #111;box-shadow:0 4px 0 rgba(17,17,17,.14)}
-.ps .rp.sm{padding:9px 20px;font-size:34px;border-radius:14px}
-.ps .rp-op{font:900 42px/1 'Barlow',Arial,sans-serif;color:#111}
+.ps .rx-pills{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap}
+.ps .rp{display:inline-flex;align-items:center;padding:10px 20px;border-radius:14px;font:900 32px/1.08 'Barlow',Arial,sans-serif;letter-spacing:0;border:3.5px solid #111;box-shadow:0 4px 0 rgba(17,17,17,.14);white-space:nowrap}
+.ps .rp.sm{padding:8px 18px;font-size:32px;border-radius:12px}
+.ps .rp-op{font:900 36px/1 'Barlow',Arial,sans-serif;color:#111}
 .ps .rp-acid{background:#fee2e2;color:#b91c1c;border-color:#b91c1c}
 .ps .rp-alk{background:#e0f2fe;color:#0369a1;border-color:#0369a1}
 .ps .rp-salt{background:#fef3c7;color:#b45309;border-color:#b45309}
 .ps .rp-water{background:#dcfce7;color:#15803d;border-color:#15803d}
+.ps .rx-bar{position:relative;display:flex;align-items:center;justify-content:center;width:100%}
+.ps .rx-formula{font:800 32px/1.2 'Barlow',Arial,sans-serif;color:#111;text-align:center;min-height:40px}
+.ps .rx-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);font:700 28px/1 'Barlow',Arial,sans-serif;padding:8px 14px;border-radius:10px;border:2px dashed #cbd5e1;background:transparent;color:#64748b;cursor:pointer;opacity:.68;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:opacity .15s,border-color .15s,color .15s,background .15s}
+.ps .rx-btn:hover{opacity:1;border-color:#94a3b8;color:#1e293b;background:rgba(255,255,255,.7)}
+.ps .rx-btn small{font:700 28px/1 'Barlow',Arial,sans-serif;color:inherit}
 </style>
 </head>
 <body class="subj-chemistry" data-status="draft" data-updated="2026-12-19" data-topic="chemistry/2e" data-deck-ui="v2">
@@ -554,30 +559,27 @@
     </aside>
   </section>
 
-  <!-- SLIDE 11: NEUTRALISATION & IONIC EQUATION (C2.32, PPTX SLIDE 17) -->
+  <!-- SLIDE 11: NEUTRALISATION & IONIC EQUATION (IN-PLACE PILL SWAP) -->
   <section class="ps" data-nomatch>
     <h2>Neutralisation: <span class="nt">H<sup>+</sup></span> meets <span class="em nt">OH<sup>−</sup></span></h2>
-    <div style="display:flex;flex-direction:column;gap:12px;margin:4px 0 18px">
-      <div class="rx-pills">
-        <span class="rp rp-acid">acid</span>
-        <span class="rp-op">+</span>
-        <span class="rp rp-alk">alkali</span>
-        <span class="rp-op">→</span>
-        <span class="rp rp-salt">salt</span>
-        <span class="rp-op">+</span>
-        <span class="rp rp-water">water</span>
+    <div style="display:flex;flex-direction:column;gap:10px;margin:4px 0 14px" data-rx-swap="neut" data-rx-idx="0">
+      <div class="rx-bar">
+        <div class="rx-pills">
+          <span class="rp rp-acid" data-slot="a">acid</span>
+          <span class="rp-op">+</span>
+          <span class="rp rp-alk" data-slot="b">alkali</span>
+          <span class="rp-op">→</span>
+          <span class="rp rp-salt" data-slot="c">salt</span>
+          <span class="rp-op">+</span>
+          <span class="rp rp-water" data-slot="d">water</span>
+        </div>
+        <button type="button" class="rx-btn nonav" data-rx-cycle="neut" title="Cycle example">↻ Example</button>
       </div>
-      <div class="rx-pills" data-s="1">
-        <span class="rp sm rp-acid">H<sup>+</sup>(aq)</span>
-        <span class="rp-op">+</span>
-        <span class="rp sm rp-alk">OH<sup>−</sup>(aq)</span>
-        <span class="rp-op">→</span>
-        <span class="rp sm rp-water">H<sub>2</sub>O(l)</span>
-      </div>
+      <div class="rx-formula" data-s="1"><b>H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)</b></div>
     </div>
     <div class="row" style="gap:40px;align-items:center">
       <div class="fig" style="flex:1.04">
-        <svg viewBox="0 0 700 280" style="width:100%;height:100%;max-height:310px;display:block" role="img" aria-label="Hydrogen ion H+ and hydroxide ion OH- combining to form neutral water molecule H2O while Na+ and Cl- remain dissolved as salt" font-family="Barlow,Arial,sans-serif">
+        <svg viewBox="0 0 700 240" style="width:100%;height:100%;max-height:290px;display:block" role="img" aria-label="Hydrogen ion H+ and hydroxide ion OH- combining to form neutral water molecule H2O while Na+ and Cl- remain dissolved as salt" font-family="Barlow,Arial,sans-serif">
           <defs>
             <radialGradient id="nH" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#fda4af"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
             <radialGradient id="nOH" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#bae6fd"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient>
@@ -600,7 +602,6 @@
             <text x="566" y="129" font-size="38" fill="#fff">H₂O(l)</text>
             <text x="566" y="212" font-size="26" fill="#15803d">neutral water (pH 7)</text>
           </g>
-          <text x="350" y="262" text-anchor="middle" font-size="25" font-weight="800" fill="#475569">Example: HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)</text>
         </svg>
       </div>
       <div class="pt-stack" style="flex:.96;gap:24px">
@@ -809,5 +810,31 @@
 <script src="/lessons/assets/chem.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const EX = {
+    neut: [
+      { a:'acid', b:'alkali', c:'salt', d:'water', f:'<b>H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)</b>', btn:'↻ Example' },
+      { a:'hydrochloric acid', b:'sodium hydroxide', c:'sodium chloride', d:'water', f:'<b>HCl(aq) + NaOH(aq) → NaCl(aq) + H<sub>2</sub>O(l)</b>', btn:'↻ <small>1/3</small>' },
+      { a:'sulfuric acid', b:'potassium hydroxide', c:'potassium sulfate', d:'water', f:'<b>H<sub>2</sub>SO<sub>4</sub>(aq) + 2KOH(aq) → K<sub>2</sub>SO<sub>4</sub>(aq) + 2H<sub>2</sub>O(l)</b>', btn:'↻ <small>2/3</small>' },
+      { a:'nitric acid', b:'sodium hydroxide', c:'sodium nitrate', d:'water', f:'<b>HNO<sub>3</sub>(aq) + NaOH(aq) → NaNO<sub>3</sub>(aq) + H<sub>2</sub>O(l)</b>', btn:'↻ <small>3/3</small>' }
+    ]
+  };
+  document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('[data-rx-cycle]');
+    if (!btn) return;
+    e.stopPropagation();
+    const g = btn.dataset.rxCycle, blk = btn.closest('[data-rx-swap]'), list = EX[g];
+    if (!blk || !list) return;
+    const next = ((+blk.dataset.rxIdx || 0) + 1) % list.length;
+    const it = list[next];
+    blk.dataset.rxIdx = next;
+    ['a','b','c','d'].forEach(k => { const el = blk.querySelector(`[data-slot="${k}"]`); if (el && it[k]) el.textContent = it[k]; });
+    const fm = blk.querySelector('.rx-formula');
+    if (fm) { fm.innerHTML = it.f; fm.classList.add('on'); }
+    btn.innerHTML = it.btn;
+  });
+})();
+</script>
 </body>
 </html>
