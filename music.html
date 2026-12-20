@@ -39,16 +39,16 @@
   --ok-bg:rgba(74,222,128,.15);     --ok-fg:#4ade80;     --ok-bd:rgba(74,222,128,.4);
 }
 body.light-mode{
-  --bg:#f4f5f7;
-  --sidebar:#ffffff;
+  --bg:#f1f4f9;
+  --sidebar:#f8fafc;
   --card:#ffffff;
-  --card-2:#eef1f6;
-  --ink:#111827;
+  --card-2:#eef2f7;
+  --ink:#0f172a;
   --ink-lyric:#334155;
   --muted:#64748b;
-  --border:#dbe1ea;
-  --border-strong:#bcc6d6;
-  --accent:#0f172a;
+  --border:#e2e8f0;
+  --border-strong:#cbd5e1;
+  --accent:#0284c7;
   --accent-fg:#ffffff;
 
   --ink-v:#15803d;   --chord-v:#166534;
@@ -59,40 +59,56 @@ body.light-mode{
   --ink-a:#a16207;   --chord-a:#713f12;
   --ink-p:#7e22ce;   --chord-p:#6b21a8;
 
-  --piano-bg:rgba(2,132,199,.12);  --piano-fg:#0369a1;  --piano-bd:rgba(2,132,199,.38);
-  --guitar-bg:rgba(217,119,6,.12); --guitar-fg:#b45309; --guitar-bd:rgba(217,119,6,.38);
-  --ok-bg:rgba(22,163,74,.12);     --ok-fg:#15803d;     --ok-bd:rgba(22,163,74,.4);
+  --piano-bg:rgba(2,132,199,.1);   --piano-fg:#0369a1;  --piano-bd:rgba(2,132,199,.32);
+  --guitar-bg:rgba(217,119,6,.1);  --guitar-fg:#b45309; --guitar-bd:rgba(217,119,6,.32);
+  --ok-bg:rgba(22,163,74,.1);      --ok-fg:#15803d;     --ok-bd:rgba(22,163,74,.32);
 }
-body.light-mode .btn:hover{background:#e2e8f0;border-color:#94a3b8}
+body.light-mode .btn{background:#ffffff;border-color:#cbd5e1;color:#1e293b}
+body.light-mode .btn:hover{background:#f1f5f9;border-color:#94a3b8}
 body.light-mode .btn-primary{background:#16a34a;color:#ffffff;border-color:#16a34a}
 body.light-mode .btn-primary:hover{background:#15803d;border-color:#15803d}
-body.light-mode .btn.active-tog:hover{background:#1e293b;border-color:#1e293b}
-body.light-mode .stab.active{background:#ffffff;color:#0f172a;box-shadow:0 1px 4px rgba(15,23,42,.12)}
-body.light-mode .stab[data-sec="own"].active{background:rgba(217,119,6,.14);color:#92400e;box-shadow:inset 0 0 0 1px rgba(217,119,6,.35)}
-body.light-mode .stab[data-sec="scores"].active{background:rgba(2,132,199,.16);color:#075985;box-shadow:inset 0 0 0 1px rgba(2,132,199,.42)}
-body.light-mode .gcard:hover,body.light-mode .gcard-group:hover{border-color:#94a3b8;box-shadow:0 8px 20px rgba(15,23,42,.1)}
-body.light-mode .ggrp-song{background:rgba(15,23,42,.035);border-color:rgba(15,23,42,.08)}
-body.light-mode .ggrp-song:hover{background:rgba(2,132,199,.1);border-color:rgba(2,132,199,.38)}
-body.light-mode .ggrp-pill{color:#0369a1;background:rgba(2,132,199,.1);border-color:rgba(2,132,199,.25)}
-body.light-mode .ggrp-pill.is-std{color:var(--muted);background:rgba(15,23,42,.04);border-color:rgba(15,23,42,.09)}
-body.light-mode .lchip.on-fav{background:rgba(217,119,6,.14);color:#b45309;border-color:rgba(217,119,6,.42)}
-body.light-mode .lchip.on-archived{background:rgba(225,29,72,.1);color:#be123c;border-color:rgba(225,29,72,.38)}
-body.light-mode .trans-ctl.is-active{border-color:rgba(2,132,199,.5);background:rgba(2,132,199,.1)}
+body.light-mode .btn.active-tog{background:#0284c7;color:#ffffff;border-color:#0284c7}
+body.light-mode .btn.active-tog:hover{background:#0369a1;border-color:#0369a1}
+body.light-mode .fpill{background:#ffffff;border-color:#cbd5e1;color:#475569}
+body.light-mode .fpill:hover{border-color:#94a3b8;color:#0f172a}
+body.light-mode .fpill.active{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
+body.light-mode .section-tabs{background:#eef2f7;border-color:#d8e0ec}
+body.light-mode .stab.active{background:#ffffff;color:#0f172a;box-shadow:0 1px 3px rgba(15,23,42,.1)}
+body.light-mode .stab[data-sec="own"].active{background:#fef3c7;color:#92400e;box-shadow:inset 0 0 0 1px rgba(217,119,6,.35)}
+body.light-mode .stab[data-sec="scores"].active{background:#e0f2fe;color:#075985;box-shadow:inset 0 0 0 1px rgba(2,132,199,.38)}
+body.light-mode .vmode{background:#eef2f7;border-color:#cbd5e1}
+body.light-mode .vmode button.active{background:#ffffff;color:#0f172a;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+body.light-mode .seg-ctl button.active{background:#e0f2fe;color:#0369a1}
+body.light-mode .sheet-card{box-shadow:0 2px 12px rgba(15,23,42,.06);border-color:#dce3ee}
+body.light-mode .side-card{box-shadow:0 2px 10px rgba(15,23,42,.05);border-color:#dce3ee}
+body.light-mode .vchip,body.light-mode .pchip{background:#f8fafc;border-color:#e2e8f0}
+body.light-mode .vchip:hover,body.light-mode .pchip:hover{background:#f1f5f9;border-color:#cbd5e1}
+body.light-mode .gcard:hover,body.light-mode .gcard-group:hover{border-color:#94a3b8;box-shadow:0 6px 18px rgba(15,23,42,.09)}
+body.light-mode .scard:hover{border-color:#94a3b8;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+body.light-mode .ggrp-song{background:#f8fafc;border-color:#e2e8f0}
+body.light-mode .ggrp-song:hover{background:#e0f2fe;border-color:#7dd3fc}
+body.light-mode .ggrp-pill{color:#0369a1;background:#e0f2fe;border-color:#bae6fd}
+body.light-mode .ggrp-pill.is-std{color:var(--muted);background:#f1f5f9;border-color:#e2e8f0}
+body.light-mode .lchip.on-fav{background:#fef3c7;color:#b45309;border-color:#fcd34d}
+body.light-mode .lchip.on-archived{background:#ffe4e6;color:#be123c;border-color:#fda4af}
+body.light-mode .trans-ctl.is-active{border-color:#7dd3fc;background:#e0f2fe}
 body.light-mode .trans-ctl.is-active .tr-val{color:#0369a1}
 body.light-mode .tsong-pill{color:#0369a1}
 body.light-mode .tsong-pill:hover{background:#e0f2fe;border-color:#0284c7;color:#0c4a6e}
-body.light-mode .chord-pop{box-shadow:0 14px 36px rgba(15,23,42,.18)}
+body.light-mode .chord-pop{box-shadow:0 12px 32px rgba(15,23,42,.15)}
 body.light-mode .fret-svg{filter:invert(.88) hue-rotate(180deg)}
-body.light-mode .ch-tok.chord-hit{background:rgba(217,119,6,.18);color:#92400e;border-color:rgba(217,119,6,.45)}
+body.light-mode .ch-tok.chord-hit{background:#fef3c7;color:#92400e;border-color:#fcd34d}
 body.light-mode .tab-dash{color:#94a3b8}
 body.light-mode .tab-bar{color:#64748b}
 body.light-mode .tab-str{color:#475569}
 body.light-mode .tab-fret{color:#0f172a}
 body.light-mode .tab-tech{color:#0369a1}
-body.light-mode .badge.capo{background:rgba(217,119,6,.12);color:#92400e;border-color:rgba(217,119,6,.35)}
-body.light-mode .song-row.active{background:rgba(2,132,199,.1);border-color:rgba(2,132,199,.32)}
-body.light-mode .song-row.active .row-title{color:#0f172a}
-body.light-mode .line-note{background:rgba(217,119,6,.12);color:#78350f;border-color:rgba(217,119,6,.35)}
+body.light-mode .badge.capo{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+body.light-mode .song-row{border-bottom-color:#e8edf4}
+body.light-mode .song-row:hover{background:#eef3f9}
+body.light-mode .song-row.active{background:#e0f2fe;box-shadow:inset 3px 0 0 #0284c7}
+body.light-mode .song-row.active .row-title{color:#0c4a6e}
+body.light-mode .line-note{background:#fef3c7;color:#78350f;border-color:#fcd34d}
 body.light-mode .ggrp-count{color:#f8fafc}
 body.light-mode .gal-mobile-toggle{color:#0369a1}
 body.light-mode .fav-mark{color:#d97706}
