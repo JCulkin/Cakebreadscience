@@ -335,7 +335,13 @@
             {
               "code": "2c",
               "title": "Gases in the atmosphere",
-              "spec": "2.9–2.14"
+              "spec": "2.9–2.14",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "2d",
