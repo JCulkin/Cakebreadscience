@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Chemistry 2a · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+/* Standard front-and-centre pill-swap reaction blocks */
+.ps .rx-pills{display:flex;align-items:center;justify-content:center;gap:11px;flex-wrap:nowrap;margin:0}
+.ps .rp{display:inline-flex;align-items:center;padding:10px 20px;border-radius:14px;font:900 33px/1.08 'Barlow',Arial,sans-serif;letter-spacing:0;border:4px solid #111;box-shadow:0 4px 0 rgba(17,17,17,.14)}
+.ps .rp.sm{padding:9px 18px;font-size:32px;border-radius:12px;border-width:3.5px}
+.ps .rp-op{font:900 38px/1 'Barlow',Arial,sans-serif;color:#111}
+.ps .rp-m{background:#fee2e2;color:#7f1d1d;border-color:#c8001e}
+.ps .rp-w{background:#dbeafe;color:#1e3a8a;border-color:#1d4ed8}
+.ps .rp-oh{background:#f3e8ff;color:#5b21b6;border-color:#7c3aed}
+.ps .rp-h2{background:#fef3c7;color:#78350f;border-color:#b45309}
+.ps .rp-o2{background:#dcfce7;color:#14532d;border-color:#15803d}
+.ps .rp-ox{background:#e2e8f0;color:#0f172a;border-color:#334155}
+.ps .g1-ex-block{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+.ps .g1-ex-bar{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%}
+.ps .g1-ex-bar .rx-pills{align-items:flex-end}
+.ps .g1-ex-bar .rp-op{margin-bottom:15px}
+.ps .rp-col{display:inline-flex;flex-direction:column;align-items:center;gap:10px}
+.ps .rp-thumb-slot{height:96px;display:flex;align-items:flex-end;justify-content:center}
+.ps .rp-thumb{width:144px;height:94px;object-fit:cover;object-position:center;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.2);display:block;background:#111}
+.ps .g1-ex-formula{font:800 36px/1.25 'Barlow',Arial,sans-serif;color:#111;text-align:center;min-height:48px}
+.ps .g1-ex-formula .eq{font-weight:900;color:#0f172a;margin-right:18px;padding-right:18px;border-right:3px solid #cbd5e1}
+.ps .g1-ex-formula .note{font-weight:700;color:#475569}
+.ps .g1-ex-btn{position:absolute;right:0;bottom:8px;font:700 28px/1 'Barlow',Arial,sans-serif;padding:9px 14px;border-radius:10px;border:2px dashed #cbd5e1;background:transparent;color:#64748b;cursor:pointer;opacity:.68;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:opacity .15s,border-color .15s,color .15s,background .15s}
+.ps .g1-ex-btn:hover{opacity:1;border-color:#94a3b8;color:#1e293b;background:rgba(255,255,255,.75)}
+.ps .g1-ex-btn small{font:700 28px/1 'Barlow',Arial,sans-serif;color:inherit}
+/* Full-bleed split showcase slides below the 22px top bar + Group 1 cutout */
+.ps.g1-split{padding:22px 0 0 0!important;flex-direction:row!important;align-items:stretch!important;gap:0!important}
+.ps.g1-split .hs-copy{flex:1.08;padding:42px 46px;display:flex;flex-direction:row;align-items:center;gap:32px;min-width:0}
+.ps.g1-split .hs-text{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0}
+.ps.g1-split .g1-strip{width:126px;height:556px;flex:none;display:block}
+.ps.g1-split .hs-photo{flex:.96;position:relative;overflow:hidden;min-width:0}
+.ps.g1-split .hs-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ps.g1-split .hs-title{font:900 72px/1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;margin:0}
+.ps.g1-split .hs-lead{font:700 35px/1.28 'Barlow',Arial,sans-serif}
+.ps.g1-split .hs-eq{font:900 34px/1.2 'Barlow',Arial,sans-serif;padding:12px 18px;border-radius:12px;background:rgba(15,23,42,.06);border-left:6px solid var(--ec,#c8001e)}
+.ps.g1-split .hs-meta{font:700 29px/1.25 'Barlow',Arial,sans-serif;opacity:.85}
+.ps .vid-link{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:12px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.28);color:#fff;font:800 28px/1.1 'Barlow',Arial,sans-serif;text-decoration:none}
+.ps .vid-link:hover{background:rgba(255,255,255,.22)}
+</style>
+</head>
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-20" data-topic="chemistry/2a" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Chemistry · 2 Inorganic chemistry · Class Slides</div>
+  <h1>2a Group 1 <span>(alkali metals)</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Class Slides</h2>
+    <p>1600×900 interactive presentation for Group 1 alkali metals (properties, reactions with water and oxygen, reactivity trends, predictions and electronic structure). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <div class="l-acts">
+      <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
+      <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
+      <a class="l-btn" href="index.html">📖 Open Revision Notes</a>
+    </div>
+    <div class="l-meta">Shortcuts while presenting: <b>→ / Space / Click</b> next reveal · <b>Shift+→</b> next slide (all revealed) · <b>G</b> slide overview · <b>B</b> blank screen · <b>F</b> full screen · <b>Esc</b> exit.</div>
+  </div>
+</main>
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="1" data-why="Group 1 alkali metals react with cold water to form an alkaline metal hydroxide solution (turning universal indicator purple) and hydrogen gas."><p>Which two products are formed when <b>sodium</b> reacts with cold water?</p><ol><li>Sodium oxide + oxygen gas</li><li>Sodium hydroxide + hydrogen gas</li><li>Sodium chloride + hydrogen gas</li><li>Sodium hydroxide + oxygen gas</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Going down Group 1 (Li → Na → K → Rb → Cs), melting point decreases and reactivity increases — so rubidium melts at a lower temperature and reacts more violently than potassium."><p>Rubidium sits directly below potassium in Group 1. How do its melting point and reactivity compare with potassium?</p><ol><li>Higher melting point · less reactive</li><li>Higher melting point · more reactive</li><li>Lower melting point · more reactive</li><li>Lower melting point · less reactive</li></ol></div>
+</div>
+
+<div id="deck-src">
+  <!-- S1: HERO TITLE SLIDE -->
+  <section class="ps tslide" style="background:#0b0c0e">
+    <img class="tbg" src="img/g1-hero.webp" alt="Freshly cut silvery alkali metal chunks beside a glass water trough burning with a lilac flame" style="object-position:center;object-fit:cover">
+    <div class="tbox" style="max-width:650px">
+      <div class="tkick">IGCSE Chemistry · Topic 2a</div>
+      <h1>Group 1:<br><span class="em">the alkali metals</span></h1>
+    </div>
+  </section>
+
+  <!-- S2: STARTER HOOK — CAN YOU NAME ALL SIX? (PPTX S1) -->
+  <section class="ps" data-nomatch>
+    <h2>Can you name <span class="em">all six</span>?</h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px">
+      <img src="img/pptx-lineup.webp" alt="Five alkali metal specimens lined up: lithium, sodium, potassium, rubidium and caesium" style="width:100%;max-width:1380px;height:auto;max-height:360px;object-fit:contain;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15)">
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:1380px;text-align:center;font:900 32px/1.15 'Barlow',Arial,sans-serif" data-s="1">
+        <span style="color:#dc2626">Lithium (Li)</span>
+        <span style="color:#ca8a04">Sodium (Na)</span>
+        <span style="color:#7c3aed">Potassium (K)</span>
+        <span style="color:#c2410c">Rubidium (Rb)</span>
+        <span style="color:#b45309">Caesium (Cs)</span>
+      </div>
+      <div class="mid" style="font-size:36px;text-align:center">Which of the six Group 1 alkali metals is <b style="color:#c8001e">missing</b>? <span style="color:#005e22;font-weight:900" data-s="2">→ Francium (Fr)!</span></div>
+    </div>
+    <aside class="t-note">
+      <h4>Starter discussion</h4>
+      <p>Show the five specimens before revealing names. Ask students to check their Periodic Table to spot the missing sixth alkali metal — <b>Francium (Fr)</b>, intensely radioactive with a 22-minute half-life! Also point out that hydrogen sits above Group 1 on some tables, but is <b>not</b> an alkali metal.</p>
+    </aside>
+  </section>
+
+  <!-- S3: GROUP 1 OVERVIEW — AUTHENTIC 18-COLUMN PERIODIC TABLE -->
+  <section class="ps" data-nomatch>
+    <h2>Group 1: <span class="em">the alkali metals</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div style="flex:1.32">
+        <svg viewBox="20 0 1090 500" style="width:100%;height:100%;max-height:560px;display:block" role="img" aria-label="Periodic Table with Group 1 alkali metals (Li, Na, K, Rb, Cs, Fr) highlighted" font-family="Barlow,Arial,sans-serif"><rect x="82" y="22" width="44" height="36" rx="8" fill="#c8001e"/><text x="104" y="48" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">1</text><text x="160" y="48" text-anchor="middle" font-size="22" font-weight="800" fill="#94a3b8">2</text><text x="776" y="48" text-anchor="middle" font-size="22" font-weight="800" fill="#94a3b8">3</text><text x="832" y="48" text-anchor="middle" font-size="22" font-weight="800" fill="#94a3b8">4</text><text x="888" y="48" text-anchor="middle" font-size="22" font-weight="800" fill="#94a3b8">5</text><text x="944" y="48" text-anchor="middle" font-size="22" font-weight="800" fill="#94a3b8">6</text><text x="1000" y="48" text-anchor="middle" font-size="22" font-weight="800" fill="#94a3b8">7</text><text x="1056" y="48" text-anchor="middle" font-size="22" font-weight="800" fill="#94a3b8">0</text><text x="52" y="107" text-anchor="middle" font-size="21" font-weight="800" fill="#94a3b8">1</text><text x="52" y="165" text-anchor="middle" font-size="21" font-weight="800" fill="#94a3b8">2</text><text x="52" y="223" text-anchor="middle" font-size="21" font-weight="800" fill="#94a3b8">3</text><text x="52" y="281" text-anchor="middle" font-size="21" font-weight="800" fill="#94a3b8">4</text><text x="52" y="339" text-anchor="middle" font-size="21" font-weight="800" fill="#94a3b8">5</text><text x="52" y="397" text-anchor="middle" font-size="21" font-weight="800" fill="#94a3b8">6</text><text x="52" y="455" text-anchor="middle" font-size="21" font-weight="800" fill="#94a3b8">7</text><g opacity="0.58"><rect x="78" y="72" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="83" y="86" font-size="11.5" font-weight="700" fill="#64748b">1</text><text x="104" y="112" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">H</text><rect x="1030" y="72" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="1035" y="86" font-size="11.5" font-weight="700" fill="#64748b">2</text><text x="1056" y="112" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">He</text><rect x="134" y="130" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="139" y="144" font-size="11.5" font-weight="700" fill="#64748b">4</text><text x="160" y="170" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Be</text><rect x="750" y="130" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="755" y="144" font-size="11.5" font-weight="700" fill="#64748b">5</text><text x="776" y="170" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">B</text><rect x="806" y="130" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="811" y="144" font-size="11.5" font-weight="700" fill="#64748b">6</text><text x="832" y="170" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">C</text><rect x="862" y="130" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="867" y="144" font-size="11.5" font-weight="700" fill="#64748b">7</text><text x="888" y="170" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">N</text><rect x="918" y="130" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="923" y="144" font-size="11.5" font-weight="700" fill="#64748b">8</text><text x="944" y="170" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">O</text><rect x="974" y="130" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="979" y="144" font-size="11.5" font-weight="700" fill="#64748b">9</text><text x="1000" y="170" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">F</text><rect x="1030" y="130" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="1035" y="144" font-size="11.5" font-weight="700" fill="#64748b">10</text><text x="1056" y="170" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ne</text><rect x="134" y="188" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="139" y="202" font-size="11.5" font-weight="700" fill="#64748b">12</text><text x="160" y="228" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Mg</text><rect x="750" y="188" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="755" y="202" font-size="11.5" font-weight="700" fill="#64748b">13</text><text x="776" y="228" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Al</text><rect x="806" y="188" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="811" y="202" font-size="11.5" font-weight="700" fill="#64748b">14</text><text x="832" y="228" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Si</text><rect x="862" y="188" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="867" y="202" font-size="11.5" font-weight="700" fill="#64748b">15</text><text x="888" y="228" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">P</text><rect x="918" y="188" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="923" y="202" font-size="11.5" font-weight="700" fill="#64748b">16</text><text x="944" y="228" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">S</text><rect x="974" y="188" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="979" y="202" font-size="11.5" font-weight="700" fill="#64748b">17</text><text x="1000" y="228" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Cl</text><rect x="1030" y="188" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="1035" y="202" font-size="11.5" font-weight="700" fill="#64748b">18</text><text x="1056" y="228" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ar</text><rect x="134" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="139" y="260" font-size="11.5" font-weight="700" fill="#64748b">20</text><text x="160" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ca</text><rect x="190" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="195" y="260" font-size="11.5" font-weight="700" fill="#64748b">21</text><text x="216" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Sc</text><rect x="246" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="251" y="260" font-size="11.5" font-weight="700" fill="#64748b">22</text><text x="272" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ti</text><rect x="302" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="307" y="260" font-size="11.5" font-weight="700" fill="#64748b">23</text><text x="328" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">V</text><rect x="358" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="363" y="260" font-size="11.5" font-weight="700" fill="#64748b">24</text><text x="384" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Cr</text><rect x="414" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="419" y="260" font-size="11.5" font-weight="700" fill="#64748b">25</text><text x="440" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Mn</text><rect x="470" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="475" y="260" font-size="11.5" font-weight="700" fill="#64748b">26</text><text x="496" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Fe</text><rect x="526" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="531" y="260" font-size="11.5" font-weight="700" fill="#64748b">27</text><text x="552" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Co</text><rect x="582" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="587" y="260" font-size="11.5" font-weight="700" fill="#64748b">28</text><text x="608" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ni</text><rect x="638" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="643" y="260" font-size="11.5" font-weight="700" fill="#64748b">29</text><text x="664" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Cu</text><rect x="694" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="699" y="260" font-size="11.5" font-weight="700" fill="#64748b">30</text><text x="720" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Zn</text><rect x="750" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="755" y="260" font-size="11.5" font-weight="700" fill="#64748b">31</text><text x="776" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ga</text><rect x="806" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="811" y="260" font-size="11.5" font-weight="700" fill="#64748b">32</text><text x="832" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ge</text><rect x="862" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="867" y="260" font-size="11.5" font-weight="700" fill="#64748b">33</text><text x="888" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">As</text><rect x="918" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="923" y="260" font-size="11.5" font-weight="700" fill="#64748b">34</text><text x="944" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Se</text><rect x="974" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="979" y="260" font-size="11.5" font-weight="700" fill="#64748b">35</text><text x="1000" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Br</text><rect x="1030" y="246" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="1035" y="260" font-size="11.5" font-weight="700" fill="#64748b">36</text><text x="1056" y="286" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Kr</text><rect x="134" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="139" y="318" font-size="11.5" font-weight="700" fill="#64748b">38</text><text x="160" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Sr</text><rect x="190" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="195" y="318" font-size="11.5" font-weight="700" fill="#64748b">39</text><text x="216" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Y</text><rect x="246" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="251" y="318" font-size="11.5" font-weight="700" fill="#64748b">40</text><text x="272" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Zr</text><rect x="302" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="307" y="318" font-size="11.5" font-weight="700" fill="#64748b">41</text><text x="328" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Nb</text><rect x="358" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="363" y="318" font-size="11.5" font-weight="700" fill="#64748b">42</text><text x="384" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Mo</text><rect x="414" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="419" y="318" font-size="11.5" font-weight="700" fill="#64748b">43</text><text x="440" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Tc</text><rect x="470" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="475" y="318" font-size="11.5" font-weight="700" fill="#64748b">44</text><text x="496" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ru</text><rect x="526" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="531" y="318" font-size="11.5" font-weight="700" fill="#64748b">45</text><text x="552" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Rh</text><rect x="582" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="587" y="318" font-size="11.5" font-weight="700" fill="#64748b">46</text><text x="608" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Pd</text><rect x="638" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="643" y="318" font-size="11.5" font-weight="700" fill="#64748b">47</text><text x="664" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ag</text><rect x="694" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="699" y="318" font-size="11.5" font-weight="700" fill="#64748b">48</text><text x="720" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Cd</text><rect x="750" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="755" y="318" font-size="11.5" font-weight="700" fill="#64748b">49</text><text x="776" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">In</text><rect x="806" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="811" y="318" font-size="11.5" font-weight="700" fill="#64748b">50</text><text x="832" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Sn</text><rect x="862" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="867" y="318" font-size="11.5" font-weight="700" fill="#64748b">51</text><text x="888" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Sb</text><rect x="918" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="923" y="318" font-size="11.5" font-weight="700" fill="#64748b">52</text><text x="944" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Te</text><rect x="974" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="979" y="318" font-size="11.5" font-weight="700" fill="#64748b">53</text><text x="1000" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">I</text><rect x="1030" y="304" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="1035" y="318" font-size="11.5" font-weight="700" fill="#64748b">54</text><text x="1056" y="344" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Xe</text><rect x="134" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="139" y="376" font-size="11.5" font-weight="700" fill="#64748b">56</text><text x="160" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ba</text><rect x="190" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="195" y="376" font-size="11.5" font-weight="700" fill="#64748b">57</text><text x="216" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">La</text><rect x="246" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="251" y="376" font-size="11.5" font-weight="700" fill="#64748b">72</text><text x="272" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Hf</text><rect x="302" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="307" y="376" font-size="11.5" font-weight="700" fill="#64748b">73</text><text x="328" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ta</text><rect x="358" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="363" y="376" font-size="11.5" font-weight="700" fill="#64748b">74</text><text x="384" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">W</text><rect x="414" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="419" y="376" font-size="11.5" font-weight="700" fill="#64748b">75</text><text x="440" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Re</text><rect x="470" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="475" y="376" font-size="11.5" font-weight="700" fill="#64748b">76</text><text x="496" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Os</text><rect x="526" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="531" y="376" font-size="11.5" font-weight="700" fill="#64748b">77</text><text x="552" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ir</text><rect x="582" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="587" y="376" font-size="11.5" font-weight="700" fill="#64748b">78</text><text x="608" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Pt</text><rect x="638" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="643" y="376" font-size="11.5" font-weight="700" fill="#64748b">79</text><text x="664" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Au</text><rect x="694" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="699" y="376" font-size="11.5" font-weight="700" fill="#64748b">80</text><text x="720" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Hg</text><rect x="750" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="755" y="376" font-size="11.5" font-weight="700" fill="#64748b">81</text><text x="776" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Tl</text><rect x="806" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="811" y="376" font-size="11.5" font-weight="700" fill="#64748b">82</text><text x="832" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Pb</text><rect x="862" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="867" y="376" font-size="11.5" font-weight="700" fill="#64748b">83</text><text x="888" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Bi</text><rect x="918" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="923" y="376" font-size="11.5" font-weight="700" fill="#64748b">84</text><text x="944" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Po</text><rect x="974" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="979" y="376" font-size="11.5" font-weight="700" fill="#64748b">85</text><text x="1000" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">At</text><rect x="1030" y="362" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="1035" y="376" font-size="11.5" font-weight="700" fill="#64748b">86</text><text x="1056" y="402" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Rn</text><rect x="134" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="139" y="434" font-size="11.5" font-weight="700" fill="#64748b">88</text><text x="160" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ra</text><rect x="190" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="195" y="434" font-size="11.5" font-weight="700" fill="#64748b">89</text><text x="216" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ac</text><rect x="246" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="251" y="434" font-size="11.5" font-weight="700" fill="#64748b">104</text><text x="272" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Rf</text><rect x="302" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="307" y="434" font-size="11.5" font-weight="700" fill="#64748b">105</text><text x="328" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Db</text><rect x="358" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="363" y="434" font-size="11.5" font-weight="700" fill="#64748b">106</text><text x="384" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Sg</text><rect x="414" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="419" y="434" font-size="11.5" font-weight="700" fill="#64748b">107</text><text x="440" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Bh</text><rect x="470" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="475" y="434" font-size="11.5" font-weight="700" fill="#64748b">108</text><text x="496" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Hs</text><rect x="526" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="531" y="434" font-size="11.5" font-weight="700" fill="#64748b">109</text><text x="552" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Mt</text><rect x="582" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="587" y="434" font-size="11.5" font-weight="700" fill="#64748b">110</text><text x="608" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ds</text><rect x="638" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="643" y="434" font-size="11.5" font-weight="700" fill="#64748b">111</text><text x="664" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Rg</text><rect x="694" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="699" y="434" font-size="11.5" font-weight="700" fill="#64748b">112</text><text x="720" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Cn</text><rect x="750" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="755" y="434" font-size="11.5" font-weight="700" fill="#64748b">113</text><text x="776" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Nh</text><rect x="806" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="811" y="434" font-size="11.5" font-weight="700" fill="#64748b">114</text><text x="832" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Fl</text><rect x="862" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="867" y="434" font-size="11.5" font-weight="700" fill="#64748b">115</text><text x="888" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Mc</text><rect x="918" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="923" y="434" font-size="11.5" font-weight="700" fill="#64748b">116</text><text x="944" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Lv</text><rect x="974" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="979" y="434" font-size="11.5" font-weight="700" fill="#64748b">117</text><text x="1000" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Ts</text><rect x="1030" y="420" width="52" height="54" rx="6" fill="#f1efe7" stroke="#94a3b8" stroke-width="1.8"/><text x="1035" y="434" font-size="11.5" font-weight="700" fill="#64748b">118</text><text x="1056" y="460" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">Og</text></g><rect x="72" y="124" width="64" height="356" rx="10" fill="#fff" stroke="#c8001e" stroke-width="5.5"/><rect x="78" y="130" width="52" height="54" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/><text x="83" y="144" font-size="12" font-weight="800" fill="#7f1d1d">3</text><text x="104" y="170" text-anchor="middle" font-size="23" font-weight="900" fill="#7f1d1d">Li</text><rect x="78" y="188" width="52" height="54" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/><text x="83" y="202" font-size="12" font-weight="800" fill="#713f12">11</text><text x="104" y="228" text-anchor="middle" font-size="23" font-weight="900" fill="#713f12">Na</text><rect x="78" y="246" width="52" height="54" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/><text x="83" y="260" font-size="12" font-weight="800" fill="#4c1d95">19</text><text x="104" y="286" text-anchor="middle" font-size="23" font-weight="900" fill="#4c1d95">K</text><rect x="78" y="304" width="52" height="54" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/><text x="83" y="318" font-size="12" font-weight="800" fill="#7c2d12">37</text><text x="104" y="344" text-anchor="middle" font-size="23" font-weight="900" fill="#7c2d12">Rb</text><rect x="78" y="362" width="52" height="54" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="3"/><text x="83" y="376" font-size="12" font-weight="800" fill="#78350f">55</text><text x="104" y="402" text-anchor="middle" font-size="23" font-weight="900" fill="#78350f">Cs</text><rect x="78" y="420" width="52" height="54" rx="6" fill="#334155" stroke="#0f172a" stroke-width="3"/><text x="83" y="434" font-size="12" font-weight="800" fill="#cbd5e1">87</text><text x="104" y="460" text-anchor="middle" font-size="23" font-weight="900" fill="#ffffff">Fr</text><rect x="256" y="76" width="470" height="58" rx="12" fill="#fef2f2" stroke="#c8001e" stroke-width="3.5"/><text x="491" y="114" text-anchor="middle" font-size="29" font-weight="900" fill="#8c0013">GROUP 1: THE ALKALI METALS</text><path d="M256 105 H116 Q104 105 104 116 V118" fill="none" stroke="#c8001e" stroke-width="4.5" stroke-linecap="round"/><polygon points="94,112 104,126 114,112" fill="#c8001e"/><text x="462" y="172" text-anchor="middle" font-size="22" font-weight="800" fill="#475569">Soft, reactive metals · 1 outer e⁻ (not H)</text></svg>
+      </div>
+      <div class="pt-stack" style="flex:.78;gap:24px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-b"><b style="color:var(--pc)">Unusual metals</b>: Very <b>soft</b> (cut with a knife), low melting points, and <b>low density</b> (Li, Na, K float on water).</div>
+        </div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="1">
+          <div class="pt-b"><b style="color:var(--pc)">1 outer electron</b>: All react similarly by losing 1 e<sup>−</sup> to form <b>1+ ions</b> (Li<sup>+</sup>, Na<sup>+</sup>, K<sup>+</sup>).</div>
+        </div>
+        <div class="pt-item" style="--pc:#b45309" data-s="2">
+          <div class="pt-b"><b style="color:var(--pc)">Going down Group 1 ↓</b><br>• Become <b>more reactive</b><br>• <b>Melting point decreases</b><br>• Become <b>softer</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: FRESHLY CUT SODIUM — FULL-BLEED DARK SPLIT (PPTX S5) -->
+  <section class="ps g1-split darkbg" data-nomatch style="background:#141518;color:#fff">
+    <div class="hs-copy">
+      <svg viewBox="0 0 128 564" class="g1-strip" role="img" aria-label="Group 1 Periodic Table cutout highlighting Na" font-family="Barlow,Arial,sans-serif"><text x="64" y="32" text-anchor="middle" font-size="24" font-weight="900" fill="#e2e8f0">GROUP 1</text><rect x="14" y="50" width="100" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" opacity="0.72"/><text x="24" y="71" font-size="15" font-weight="800" fill="#94a3b8" opacity="0.82">3</text><text x="64" y="102" text-anchor="middle" font-size="30" font-weight="800" fill="#94a3b8" opacity="0.85">Li</text><rect x="6" y="131" width="116" height="78" rx="13" fill="#fef08a" stroke="#fff" stroke-width="4.8"/><text x="18" y="154" font-size="17" font-weight="900" fill="#713f12">11</text><text x="64" y="191" text-anchor="middle" font-size="38" font-weight="900" fill="#713f12">Na</text><rect x="14" y="220" width="100" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" opacity="0.72"/><text x="24" y="241" font-size="15" font-weight="800" fill="#94a3b8" opacity="0.82">19</text><text x="64" y="272" text-anchor="middle" font-size="30" font-weight="800" fill="#94a3b8" opacity="0.85">K</text><rect x="14" y="305" width="100" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" opacity="0.72"/><text x="24" y="326" font-size="15" font-weight="800" fill="#94a3b8" opacity="0.82">37</text><text x="64" y="357" text-anchor="middle" font-size="30" font-weight="800" fill="#94a3b8" opacity="0.85">Rb</text><rect x="14" y="390" width="100" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" opacity="0.72"/><text x="24" y="411" font-size="15" font-weight="800" fill="#94a3b8" opacity="0.82">55</text><text x="64" y="442" text-anchor="middle" font-size="30" font-weight="800" fill="#94a3b8" opacity="0.85">Cs</text><rect x="14" y="475" width="100" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" opacity="0.72"/><text x="24" y="496" font-size="15" font-weight="800" fill="#94a3b8" opacity="0.82">87</text><text x="64" y="527" text-anchor="middle" font-size="30" font-weight="800" fill="#94a3b8" opacity="0.85">Fr</text></svg>
+      <div class="hs-text">
+        <h2 class="hs-title" style="color:#fff">Soft &amp; <span style="color:#facc15">reactive</span></h2>
+        <div class="hs-lead" style="color:#f8fafc">Freshly cut alkali metals are <b>shiny silver</b> inside — then turn <b>dull grey</b> in seconds as they react with oxygen in air.</div>
+        <div class="hs-meta" style="color:#cbd5e1">Stored <b>under oil</b> to keep oxygen and water vapour out.</div>
+      </div>
+    </div>
+    <div class="hs-photo">
+      <img src="img/pptx-sodium-cut.webp" alt="Freshly cut soft silvery-grey chunks of sodium metal showing knife marks and dull tarnished edges">
+    </div>
+    <aside class="t-note">
+      <h4>Live demo tip</h4>
+      <p>Cut a small pea-sized piece of lithium, sodium, then potassium on a white tile so students see how much softer they get down the group and how much faster potassium tarnishes than lithium.</p>
+    </aside>
+  </section>
+
+  <!-- S5: WATCH — ALKALI METALS IN WATER (LOOPING PPTX VIDEO + YOUTUBE LINKS, PPTX S6 & S10) -->
+  <section class="ps darkbg" data-nomatch style="background:#0c0d10;color:#fff">
+    <h2 style="color:#fff">Alkali metals <span style="color:#facc15">in cold water</span></h2>
+    <div class="row" style="gap:36px;align-items:center">
+      <div style="flex:1.25;display:flex;flex-direction:column;align-items:center;gap:14px">
+        <video preload="auto" src="img/pptx-na-boom.mp4" poster="img/pptx-na-boom.webp" autoplay loop muted playsinline style="width:100%;max-height:510px;object-fit:cover;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.5)"></video>
+      </div>
+      <div style="flex:.75;display:flex;flex-direction:column;gap:22px">
+        <div style="font:700 34px/1.3 'Barlow',Arial,sans-serif;color:#f1f5f9">Watch carefully for <b>three family clues</b> every time:</div>
+        <div style="font:700 32px/1.45 'Barlow',Arial,sans-serif;color:#cbd5e1">
+          • Does it <b style="color:#fff">float</b> or sink?<br>
+          • What happens to the <b style="color:#fde047">speed &amp; fizzing</b>?<br>
+          • What colour does <b style="color:#d8b4fe">universal indicator</b> turn?
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+          <a class="vid-link nonav" href="https://www.youtube.com/watch?v=jI__JY7pqOM" target="_blank" rel="noopener">▶ Li, Na, K in water ↗</a>
+          <a class="vid-link nonav" href="https://www.youtube.com/results?search_query=brainiac+alkali+metals" target="_blank" rel="noopener">▶ Brainiac clip ↗</a>
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Demo &amp; video notes</h4>
+      <p>Play Scott Milam's comparison video (or run live fume-hood/safety-screen demo) first. Fun critical-thinking hook from your slides: Brainiac's famous bathtub explosion was later revealed to have used hidden explosives for Rb/Cs — great discussion on verifying dramatic science videos!</p>
+    </aside>
+  </section>
+
+  <!-- S6: GENERAL EQUATION WITH WATER — IN-PLACE PILL SWAP + CLOSE-UP THUMBNAILS (PPTX S7) -->
+  <section class="ps" data-nomatch>
+    <h2>Alkali metals + <span class="em">cold water</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px;padding-bottom:26px">
+      <div class="g1-ex-block" data-g1-group="w" data-g1-idx="0">
+        <div class="g1-ex-bar">
+          <div class="rx-pills">
+            <span class="rp-col">
+              <span class="rp-thumb-slot" data-slot-img="a"></span>
+              <span class="rp rp-m" data-slot="a">alkali metal</span>
+            </span><span class="rp-op">+</span>
+            <span class="rp rp-w" data-slot="b">water</span><span class="rp-op">→</span>
+            <span class="rp rp-oh" data-slot="c">metal hydroxide</span><span class="rp-op">+</span>
+            <span class="rp rp-h2" data-slot="d">hydrogen</span>
+          </div>
+          <button type="button" class="g1-ex-btn nonav" data-g1-cycle="w" title="Cycle example">↻ Example</button>
+        </div>
+        <div class="g1-ex-formula"><span class="note">Every alkali metal gives the <b>same two product types</b> — proving they are one chemical family!</span></div>
+      </div>
+
+      <div class="row" style="gap:28px;margin-top:6px" data-s="1">
+        <div class="pt-item" style="--pc:#7c3aed;flex:1">
+          <div class="pt-b"><b style="color:var(--pc)">Why "alkali" metals?</b> Metal hydroxide dissolves to make an <b style="color:#7c3aed">alkaline solution</b> (turns universal indicator <b style="color:#7c3aed">purple / blue</b>).</div>
+        </div>
+        <div class="pt-item" style="--pc:#b45309;flex:1">
+          <div class="pt-b"><b style="color:var(--pc)">Fizzing gas = hydrogen (H<sub>2</sub>)</b> — NEVER oxygen! Squeaky pop with a lit splint.</div>
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Equation walkthrough</h4>
+      <p>Start on the general word equation, then click <b>↻ Example</b> to swap directly into lithium, sodium and potassium with balanced equations (including state symbols) and lab photos underneath.</p>
+    </aside>
+  </section>
+
+  <!-- S7: LITHIUM — CONSISTENT LEFT COPY + GROUP 1 CUTOUT / RIGHT PHOTO (PPTX S8) -->
+  <section class="ps g1-split" data-nomatch style="background:#faf7f2">
+    <div class="hs-copy">
+      <svg viewBox="0 0 128 564" class="g1-strip" role="img" aria-label="Group 1 Periodic Table cutout highlighting Li" font-family="Barlow,Arial,sans-serif"><text x="64" y="32" text-anchor="middle" font-size="24" font-weight="900" fill="#111">GROUP 1</text><rect x="6" y="46" width="116" height="78" rx="13" fill="#fee2e2" stroke="#111" stroke-width="4.8"/><text x="18" y="69" font-size="17" font-weight="900" fill="#7f1d1d">3</text><text x="64" y="106" text-anchor="middle" font-size="38" font-weight="900" fill="#7f1d1d">Li</text><rect x="14" y="135" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="156" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">11</text><text x="64" y="187" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">Na</text><rect x="14" y="220" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="241" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">19</text><text x="64" y="272" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">K</text><rect x="14" y="305" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="326" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">37</text><text x="64" y="357" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">Rb</text><rect x="14" y="390" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="411" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">55</text><text x="64" y="442" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">Cs</text><rect x="14" y="475" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="496" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">87</text><text x="64" y="527" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">Fr</text></svg>
+      <div class="hs-text">
+        <h2 class="hs-title" style="color:#111">Lithium <span style="color:#dc2626">(<span class="nt">Li</span>)</span></h2>
+        <div class="hs-lead" style="color:#111">• Floats and <b>fizzes steadily</b><br>• Moves <b>slowly</b> across the surface<br>• Stays <b>solid</b> (does not melt)</div>
+        <div class="hs-eq" style="--ec:#dc2626">2Li(s) + 2H<sub>2</sub>O(l) → 2LiOH(aq) + H<sub>2</sub>(g)</div>
+        <div class="hs-meta" style="color:#475569">Least reactive of the three · Red flame if ignited</div>
+      </div>
+    </div>
+    <div class="hs-photo">
+      <img src="img/g1-li-water.webp" alt="Silvery piece of lithium floating and fizzing gently on water turning universal indicator purple">
+    </div>
+  </section>
+
+  <!-- S8: SODIUM — CONSISTENT LEFT COPY + GROUP 1 CUTOUT / RIGHT PHOTO (PPTX S11) -->
+  <section class="ps g1-split" data-nomatch style="background:#faf7f2">
+    <div class="hs-copy">
+      <svg viewBox="0 0 128 564" class="g1-strip" role="img" aria-label="Group 1 Periodic Table cutout highlighting Na" font-family="Barlow,Arial,sans-serif"><text x="64" y="32" text-anchor="middle" font-size="24" font-weight="900" fill="#111">GROUP 1</text><rect x="14" y="50" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="71" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">3</text><text x="64" y="102" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">Li</text><rect x="6" y="131" width="116" height="78" rx="13" fill="#fef08a" stroke="#111" stroke-width="4.8"/><text x="18" y="154" font-size="17" font-weight="900" fill="#713f12">11</text><text x="64" y="191" text-anchor="middle" font-size="38" font-weight="900" fill="#713f12">Na</text><rect x="14" y="220" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="241" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">19</text><text x="64" y="272" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">K</text><rect x="14" y="305" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="326" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">37</text><text x="64" y="357" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">Rb</text><rect x="14" y="390" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="411" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">55</text><text x="64" y="442" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">Cs</text><rect x="14" y="475" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="496" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">87</text><text x="64" y="527" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">Fr</text></svg>
+      <div class="hs-text">
+        <h2 class="hs-title" style="color:#111">Sodium <span style="color:#ca8a04">(<span class="nt">Na</span>)</span></h2>
+        <div class="hs-lead" style="color:#111">• Fizzes <b>rapidly</b> and darts across the surface<br>• <b>Melts into a silvery ball</b> (mp 98 °C)<br>• Hydrogen can ignite with a <b style="color:#ca8a04">yellow flame</b></div>
+        <div class="hs-eq" style="--ec:#ca8a04">2Na(s) + 2H<sub>2</sub>O(l) → 2NaOH(aq) + H<sub>2</sub>(g)</div>
+        <div class="hs-meta" style="color:#475569">More exothermic than lithium · Forms sodium hydroxide</div>
+      </div>
+    </div>
+    <div class="hs-photo">
+      <img src="img/g1-na-water.webp" alt="Molten silvery ball of sodium skimming rapidly across water with vigorous fizzing and a bright yellow spark">
+    </div>
+  </section>
+
+  <!-- S9: POTASSIUM — CONSISTENT LEFT COPY + GROUP 1 CUTOUT / RIGHT PHOTO (PPTX S12) -->
+  <section class="ps g1-split" data-nomatch style="background:#faf7f2">
+    <div class="hs-copy">
+      <svg viewBox="0 0 128 564" class="g1-strip" role="img" aria-label="Group 1 Periodic Table cutout highlighting K" font-family="Barlow,Arial,sans-serif"><text x="64" y="32" text-anchor="middle" font-size="24" font-weight="900" fill="#111">GROUP 1</text><rect x="14" y="50" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="71" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">3</text><text x="64" y="102" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">Li</text><rect x="14" y="135" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="156" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">11</text><text x="64" y="187" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">Na</text><rect x="6" y="216" width="116" height="78" rx="13" fill="#f3e8ff" stroke="#111" stroke-width="4.8"/><text x="18" y="239" font-size="17" font-weight="900" fill="#4c1d95">19</text><text x="64" y="276" text-anchor="middle" font-size="38" font-weight="900" fill="#4c1d95">K</text><rect x="14" y="305" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="326" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">37</text><text x="64" y="357" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">Rb</text><rect x="14" y="390" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="411" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">55</text><text x="64" y="442" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">Cs</text><rect x="14" y="475" width="100" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5" opacity="0.72"/><text x="24" y="496" font-size="15" font-weight="800" fill="#64748b" opacity="0.82">87</text><text x="64" y="527" text-anchor="middle" font-size="30" font-weight="800" fill="#64748b" opacity="0.85">Fr</text></svg>
+      <div class="hs-text">
+        <h2 class="hs-title" style="color:#111">Potassium <span style="color:#7c3aed">(<span class="nt">K</span>)</span></h2>
+        <div class="hs-lead" style="color:#111">• Reacts <b>violently</b> and moves very fast<br>• Melts immediately (mp 63 °C)<br>• Ignites at once with a <b style="color:#7c3aed">lilac flame</b></div>
+        <div class="hs-eq" style="--ec:#7c3aed">2K(s) + 2H<sub>2</sub>O(l) → 2KOH(aq) + H<sub>2</sub>(g)</div>
+        <div class="hs-meta" style="color:#475569">Most reactive of the three · Disappears in seconds</div>
+      </div>
+    </div>
+    <div class="hs-photo">
+      <img src="img/g1-k-water.webp" alt="Potassium reacting violently on water surface bursting into a vivid lilac-purple flame">
+    </div>
+  </section>
+
+  <!-- S10: SUMMARY TABLE — COMPARING LI, NA, K WITH WATER -->
+  <section class="ps" data-nomatch>
+    <h2>Comparing <span class="em">Li, Na &amp; K</span> in water</h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
+      <table class="cmp" style="font-size:32px;margin:0">
+        <thead>
+          <tr><th>Metal</th><th>Speed &amp; fizzing</th><th>Melts?</th><th>Flame</th><th>Alkaline product</th></tr>
+        </thead>
+        <tbody>
+          <tr><th style="color:#dc2626">Lithium (Li)</th><td>Steady fizz, slow</td><td>No (stays solid)</td><td>None (unless lit)</td><td>LiOH(aq) + H<sub>2</sub></td></tr>
+          <tr><th style="color:#ca8a04">Sodium (Na)</th><td>Rapid fizz, fast</td><td><b>Yes — silvery ball</b></td><td>Occasional <b style="color:#ca8a04">yellow</b></td><td>NaOH(aq) + H<sub>2</sub></td></tr>
+          <tr><th style="color:#7c3aed">Potassium (K)</th><td>Violent, very fast</td><td><b>Yes — instantly</b></td><td>Instant <b style="color:#7c3aed">lilac</b></td><td>KOH(aq) + H<sub>2</sub></td></tr>
+        </tbody>
+      </table>
+      <div class="pt-item" style="--pc:#c8001e" data-s="1">
+        <div class="pt-b"><b>Family proof:</b> All float, fizz (H<sub>2</sub>), and make alkaline hydroxides. <b>Trend proof:</b> Reactivity <b>increases</b> down Group 1 (<b>Li &lt; Na &lt; K</b>).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S11: FLAME COLOURS — DARK VISUAL SHOWCASE (PPTX S13) -->
+  <section class="ps darkbg" data-nomatch style="background:#000000;color:#fff">
+    <h2 style="color:#fff">Flame <span style="color:#c084fc">colours</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px">
+      <img src="img/pptx-flames.webp" alt="Flame test colours showing lilac potassium, yellow sodium, red lithium, orange-red calcium and green copper flames" style="max-height:500px;width:auto;max-width:100%;object-fit:contain">
+      <div style="font:800 32px/1.25 'Barlow',Arial,sans-serif;text-align:center;color:#e2e8f0">
+        <span style="color:#c084fc">Potassium → lilac</span> &nbsp;·&nbsp; <span style="color:#fde047">Sodium → yellow</span> &nbsp;·&nbsp; <span style="color:#f87171">Lithium → red</span>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Link forward</h4>
+      <p>Students meet full flame tests again in Topic 2g (Chemical tests). Highlight potassium's signature <b>lilac</b> flame and sodium's bright <b>yellow</b> flame — the exact colours seen when the hydrogen ignites on water!</p>
+    </aside>
+  </section>
+
+  <!-- S12: HINGE 1 — WATER REACTION PRODUCTS & INDICATOR (2x2 OUTCOME x MECHANISM) -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: sodium + <span class="em">cold water</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div style="flex:.64;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <img src="img/g1-li-water.webp" alt="Alkali metal fizzing on water turning universal indicator purple" style="width:100%;max-height:420px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15)">
+        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#475569;text-align:center">Fizzing + purple indicator</div>
+      </div>
+      <div class="col" style="flex:1.36;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:35px">Which gas causes the fizzing, and why does universal indicator turn <b>purple</b>?</div>
+        <div class="opts hinge" style="grid-template-columns:1fr;font-size:32px;gap:12px">
+          <div class="opt"><b>A</b><span><b>Oxygen</b> gas is released · sodium oxide forms an <b>alkaline</b> solution</span></div>
+          <div class="opt correct" data-s="1"><b>B</b><span><b>Hydrogen</b> gas is released · <b>sodium hydroxide</b> forms an <b>alkaline</b> solution</span></div>
+          <div class="opt"><b>C</b><span><b>Hydrogen</b> gas is released · sodium forms an <b>acidic</b> solution</span></div>
+          <div class="opt"><b>D</b><span><b>Oxygen</b> gas is released · water becomes <b>acidic</b> as it heats up</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Alkali metal + water → metal hydroxide (alkali = purple) + HYDROGEN gas (never oxygen!).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S13: REACTIONS WITH OXYGEN IN AIR — IN-PLACE PILL SWAP (PPTX S14 & S15) -->
+  <section class="ps" data-nomatch>
+    <h2>Alkali metals + <span class="em">oxygen</span> (in air)</h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:32px;padding-bottom:24px">
+      <div class="g1-ex-block" data-g1-group="o" data-g1-idx="0">
+        <div class="g1-ex-bar">
+          <div class="rx-pills">
+            <span class="rp-col">
+              <span class="rp-thumb-slot" data-slot-img="a"></span>
+              <span class="rp rp-m" data-slot="a">alkali metal</span>
+            </span><span class="rp-op">+</span>
+            <span class="rp rp-o2" data-slot="b">oxygen</span><span class="rp-op">→</span>
+            <span class="rp rp-ox" data-slot="c">metal oxide</span>
+          </div>
+          <button type="button" class="g1-ex-btn nonav" data-g1-cycle="o" title="Cycle example">↻ Example</button>
+        </div>
+        <div class="g1-ex-formula"><span class="note">Freshly cut alkali metals react with O<sub>2</sub> in air and <b style="color:#111">tarnish dull grey</b>.</span></div>
+      </div>
+
+      <div class="pt-item" style="--pc:#c8001e" data-s="1">
+        <div class="pt-b"><b>Same trend as with water ↓</b> — Lithium tarnishes <b>slowly</b> → Sodium tarnishes <b>quickly</b> → Potassium tarnishes <b>almost immediately</b>!</div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Examiner note (beyond basic tarnishing)</h4>
+      <p>At IGCSE, write simple oxides (<b>Li₂O, Na₂O, K₂O</b>) for tarnishing in air. When burned vigorously in pure oxygen, sodium also forms peroxide (Na₂O₂) and potassium forms peroxide/superoxide (KO₂) — interesting extension from your PPTX S14, not required to memorise for IGCSE.</p>
+    </aside>
+  </section>
+
+  <!-- S14: BURNING OTHER METALS IN OXYGEN (PPTX S16–S20) -->
+  <section class="ps" data-nomatch>
+    <h2>Burning metals <span class="em">in oxygen</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div style="flex:1.25;display:flex;flex-direction:column;gap:16px">
+        <div class="mid" style="font-size:33px">Heating supplies <b>activation energy</b> so less reactive metals also form metal oxides:</div>
+        <table class="cmp" style="font-size:30px;margin:0">
+          <thead>
+            <tr><th>Metal</th><th>Observation when heated</th><th>Balanced equation</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Magnesium</th><td>Dazzling white flame → white ash</td><td><b>2Mg + O<sub>2</sub> → 2MgO</b></td></tr>
+            <tr><th>Iron</th><td>Glows red &amp; sparkles → brown-black</td><td><b>4Fe + 3O<sub>2</sub> → 2Fe<sub>2</sub>O<sub>3</sub></b></td></tr>
+            <tr><th>Copper</th><td>Turns red/orange → black coating</td><td><b>2Cu + O<sub>2</sub> → 2CuO</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex:.72;display:flex;flex-direction:column;align-items:center;gap:14px">
+        <img src="img/pptx-oxides-powders.webp" alt="Piles of different coloured metal oxide powders" style="width:100%;max-height:340px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.16)">
+        <div style="font:700 28px/1.2 'Barlow',Arial,sans-serif;color:#475569;text-align:center">Metal oxides are solid powders — alkali metals react even <b>without</b> heating!</div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Video link (from PPTX S18)</h4>
+      <p>Optional demo clip of burning metals in oxygen: <a href="https://www.youtube.com/watch?v=hQyJIxiSvUA" target="_blank" rel="noopener">YouTube demo ↗</a>. Contrast this with Group 1: magnesium/iron/copper need a Bunsen burner, whereas lithium, sodium and potassium tarnish at room temperature!</p>
+    </aside>
+  </section>
+
+  <!-- S15: PREDICTING RUBIDIUM & CAESIUM — FULL-BLEED DARK SPLIT (PPTX S21–S22) -->
+  <section class="ps g1-split darkbg" data-nomatch style="background:#111215;color:#fff">
+    <div class="hs-copy">
+      <svg viewBox="0 0 128 564" class="g1-strip" role="img" aria-label="Group 1 Periodic Table cutout highlighting Cs, Rb" font-family="Barlow,Arial,sans-serif"><text x="64" y="32" text-anchor="middle" font-size="24" font-weight="900" fill="#e2e8f0">GROUP 1</text><rect x="14" y="50" width="100" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" opacity="0.72"/><text x="24" y="71" font-size="15" font-weight="800" fill="#94a3b8" opacity="0.82">3</text><text x="64" y="102" text-anchor="middle" font-size="30" font-weight="800" fill="#94a3b8" opacity="0.85">Li</text><rect x="14" y="135" width="100" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" opacity="0.72"/><text x="24" y="156" font-size="15" font-weight="800" fill="#94a3b8" opacity="0.82">11</text><text x="64" y="187" text-anchor="middle" font-size="30" font-weight="800" fill="#94a3b8" opacity="0.85">Na</text><rect x="14" y="220" width="100" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" opacity="0.72"/><text x="24" y="241" font-size="15" font-weight="800" fill="#94a3b8" opacity="0.82">19</text><text x="64" y="272" text-anchor="middle" font-size="30" font-weight="800" fill="#94a3b8" opacity="0.85">K</text><rect x="6" y="301" width="116" height="78" rx="13" fill="#fed7aa" stroke="#fff" stroke-width="4.8"/><text x="18" y="324" font-size="17" font-weight="900" fill="#7c2d12">37</text><text x="64" y="361" text-anchor="middle" font-size="38" font-weight="900" fill="#7c2d12">Rb</text><rect x="6" y="386" width="116" height="78" rx="13" fill="#fde68a" stroke="#fff" stroke-width="4.8"/><text x="18" y="409" font-size="17" font-weight="900" fill="#78350f">55</text><text x="64" y="446" text-anchor="middle" font-size="38" font-weight="900" fill="#78350f">Cs</text><rect x="14" y="475" width="100" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" opacity="0.72"/><text x="24" y="496" font-size="15" font-weight="800" fill="#94a3b8" opacity="0.82">87</text><text x="64" y="527" text-anchor="middle" font-size="30" font-weight="800" fill="#94a3b8" opacity="0.85">Fr</text></svg>
+      <div class="hs-text">
+        <h2 class="hs-title" style="color:#fff">Rubidium &amp; <span style="color:#fbbf24">caesium</span></h2>
+        <div class="hs-lead" style="color:#f8fafc">Lower down Group 1 means <b>far more reactive</b> and <b>even lower melting points</b>:</div>
+        <div style="font:700 31px/1.4 'Barlow',Arial,sans-serif;color:#e2e8f0">
+          • <b style="color:#fdba74">Rb (mp 39 °C)</b> &amp; <b style="color:#fde047">Cs (mp 29 °C)</b> melt on a warm day!<br>
+          • <b>Explode violently</b> on contact with cold water<br>
+          • Tarnish <b>instantly</b> in air → Rb<sub>2</sub>O / Cs<sub>2</sub>O
+        </div>
+        <div><a class="vid-link nonav" href="https://www.youtube.com/watch?v=gqcu3yEkQ7g" target="_blank" rel="noopener">▶ Video of caesium ↗</a></div>
+      </div>
+    </div>
+    <div class="hs-photo">
+      <img src="img/pptx-cs-boom.webp" alt="Caesium exploding dramatically with bright orange sparks on contact with water">
+    </div>
+    <aside class="t-note">
+      <h4>Prediction scaffold</h4>
+      <p>Ask students to predict <b>francium (Fr)</b> at the very bottom too: melting point lower than 29 °C (~27 °C), softest of all, and would react even more explosively with water and air.</p>
+    </aside>
+  </section>
+
+  <!-- S16: GROUP 1 TRENDS CHART — MELTING POINT DECREASES WHILE REACTIVITY INCREASES -->
+  <section class="ps" data-nomatch>
+    <h2>Group 1 <span class="em">trends</span></h2>
+    <div class="row" style="gap:38px;align-items:center">
+      <div style="flex:1.15">
+        <svg viewBox="0 0 740 480" style="width:100%;height:100%;max-height:540px;display:block" role="img" aria-label="Bar chart showing Group 1 melting points decreasing down the group: Li 181 C, Na 98 C, K 63 C, Rb 39 C, Cs 29 C" font-family="Barlow,Arial,sans-serif">
+          <rect x="104" y="54" width="606" height="354" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+          <g stroke="#e2e8f0" stroke-width="2">
+            <line x1="104" y1="88" x2="710" y2="88"/><line x1="104" y1="168" x2="710" y2="168"/>
+            <line x1="104" y1="248" x2="710" y2="248"/><line x1="104" y1="328" x2="710" y2="328"/>
+          </g>
+          <line x1="104" y1="408" x2="710" y2="408" stroke="#111" stroke-width="4"/>
+          <line x1="104" y1="54" x2="104" y2="408" stroke="#111" stroke-width="4"/>
+          <g font-size="23" font-weight="800" fill="#334155" text-anchor="end">
+            <text x="92" y="96">200</text><text x="92" y="176">150</text><text x="92" y="256">100</text><text x="92" y="336">50</text><text x="92" y="416">0</text>
+          </g>
+          <text x="28" y="232" text-anchor="middle" font-size="25" font-weight="900" fill="#111" transform="rotate(-90 28 232)">Melting point (°C)</text>
+          <!-- Scale: 0 C = 408, 200 C = 88 -> 1.6 px per deg C -->
+          <!-- Li: 181 -> h=290, y=118 -->
+          <rect x="134" y="118" width="88" height="290" rx="8" fill="#ef4444" stroke="#111" stroke-width="3.5"/>
+          <text x="178" y="106" text-anchor="middle" font-size="24" font-weight="900" fill="#b91c1c">181°</text>
+          <text x="178" y="446" text-anchor="middle" font-size="28" font-weight="900" fill="#111">Li</text>
+          <!-- Na: 98 -> h=157, y=251 -->
+          <rect x="250" y="251" width="88" height="157" rx="8" fill="#facc15" stroke="#111" stroke-width="3.5"/>
+          <text x="294" y="239" text-anchor="middle" font-size="24" font-weight="900" fill="#a16207">98°</text>
+          <text x="294" y="446" text-anchor="middle" font-size="28" font-weight="900" fill="#111">Na</text>
+          <!-- K: 63 -> h=101, y=307 -->
+          <rect x="366" y="307" width="88" height="101" rx="8" fill="#a855f7" stroke="#111" stroke-width="3.5"/>
+          <text x="410" y="295" text-anchor="middle" font-size="24" font-weight="900" fill="#6d28d9">63°</text>
+          <text x="410" y="446" text-anchor="middle" font-size="28" font-weight="900" fill="#111">K</text>
+          <!-- Rb: 39 -> h=62, y=346 -->
+          <rect x="482" y="346" width="88" height="62" rx="8" fill="#f97316" stroke="#111" stroke-width="3.5"/>
+          <text x="526" y="334" text-anchor="middle" font-size="24" font-weight="900" fill="#c2410c">39°</text>
+          <text x="526" y="446" text-anchor="middle" font-size="28" font-weight="900" fill="#111">Rb</text>
+          <!-- Cs: 29 -> h=46, y=362 -->
+          <rect x="598" y="362" width="88" height="46" rx="8" fill="#d97706" stroke="#111" stroke-width="3.5"/>
+          <text x="642" y="350" text-anchor="middle" font-size="24" font-weight="900" fill="#92400e">29°</text>
+          <text x="642" y="446" text-anchor="middle" font-size="28" font-weight="900" fill="#111">Cs</text>
+          <!-- Trend callout painted LAST -->
+          <rect x="358" y="88" width="326" height="58" rx="12" fill="#fef2f2" stroke="#c8001e" stroke-width="3"/>
+          <text x="521" y="126" text-anchor="middle" font-size="26" font-weight="900" fill="#8c0013">Melting point DECREASES ↓</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:.85;gap:22px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-b"><b style="color:var(--pc)">Reactivity INCREASES ↓</b><br>Li &lt; Na &lt; K &lt; Rb &lt; Cs &lt; Fr</div>
+        </div>
+        <div class="pt-item" style="--pc:#b45309" data-s="1">
+          <div class="pt-b"><b style="color:var(--pc)">Melting point DECREASES ↓</b><br>Opposite to Group 7 halogens!</div>
+        </div>
+        <div class="pt-item" style="--pc:#475569" data-s="2">
+          <div class="pt-b"><b style="color:var(--pc)">Softness &amp; density</b><br>Metals get <b>softer</b> going down; density generally increases.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S17: HINGE 2 — PREDICTING RUBIDIUM (2x2 OUTCOME x MECHANISM) -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: predicting <span class="em">rubidium</span> (<span class="nt">Rb</span>)</h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div style="flex:.62;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <img src="img/pptx-cs-crystals.webp" alt="Golden shimmering alkali metal crystals inside a sealed glass ampoule" style="width:100%;max-height:360px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15)">
+        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#475569;text-align:center">Rb sits directly below K in Group 1</div>
+      </div>
+      <div class="col" style="flex:1.38;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:35px">Compared with <b>potassium</b> (mp 63 °C), how does <b>rubidium</b> behave?</div>
+        <div class="opts hinge" style="grid-template-columns:1fr;font-size:32px;gap:12px">
+          <div class="opt"><b>A</b><span><b>Less reactive</b> than potassium · <b>higher</b> melting point (&gt; 63 °C)</span></div>
+          <div class="opt"><b>B</b><span><b>More reactive</b> than potassium · <b>higher</b> melting point (&gt; 63 °C)</span></div>
+          <div class="opt correct" data-s="1"><b>C</b><span><b>More reactive</b> than potassium · <b>lower</b> melting point (&lt; 63 °C)</span></div>
+          <div class="opt"><b>D</b><span><b>Less reactive</b> than potassium · <b>lower</b> melting point (&lt; 63 °C)</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Down Group 1: MORE reactive &amp; LOWER melting point (exact opposite trend to Group 7!).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S18: BEYOND IGCSE — WHY REACTIVITY INCREASES (ELECTRONIC CONFIGURATION, PPTX S24–S26) -->
+  <section class="ps darkbg" data-nomatch style="background:#141518;color:#fff">
+    <i class="stag beyond"></i>
+    <h2 style="color:#fff">Why reactivity <span style="color:#facc15">increases</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:center;margin-top:4px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+        <video preload="auto" src="img/pptx-li-atom.mp4" poster="img/pptx-li-atom.webp" autoplay loop muted playsinline style="height:290px;width:290px;object-fit:contain;border-radius:16px"></video>
+        <div style="font:900 32px/1.15 'Barlow',Arial,sans-serif;color:#f87171">Lithium · 2 shells (2,1)</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px" data-s="1">
+        <video preload="auto" src="img/pptx-na-atom.mp4" poster="img/pptx-na-atom.webp" autoplay loop muted playsinline style="height:290px;width:290px;object-fit:contain;border-radius:16px"></video>
+        <div style="font:900 32px/1.15 'Barlow',Arial,sans-serif;color:#fde047">Sodium · 3 shells (2,8,1)</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px" data-s="2">
+        <video preload="auto" src="img/pptx-k-atom.mp4" poster="img/pptx-k-atom.webp" autoplay loop muted playsinline style="height:290px;width:290px;object-fit:contain;border-radius:16px"></video>
+        <div style="font:900 32px/1.15 'Barlow',Arial,sans-serif;color:#c084fc">Potassium · 4 shells (2,8,8,1)</div>
+      </div>
+    </div>
+    <div style="margin-top:20px;padding:18px 24px;border-radius:14px;background:rgba(255,255,255,.08);border-left:6px solid #facc15;font:700 32px/1.3 'Barlow',Arial,sans-serif;color:#f8fafc" data-s="3">
+      Going down Group 1: <b style="color:#fde047">more electron shells</b> → outer electron is <b style="color:#fde047">further from the nucleus</b> (and more shielded) → <b style="color:#fde047">weaker attraction</b> → 1 outer e<sup>−</sup> is <b style="color:#4ade80">lost more easily</b>!
+    </div>
+    <aside class="t-note">
+      <h4>Beyond IGCSE note</h4>
+      <p>Explaining the Group 1 reactivity trend using shells &amp; nuclear attraction is enrichment beyond the Double Award core spec, but it is a brilliant conceptual bridge that makes Group 1 vs Group 7 trends click together cleanly.</p>
+    </aside>
+  </section>
+
+  <!-- S19–S30: EXAM QUESTIONS & SPLIT MARK SCHEMES (C2a-01..C2a-06) -->
+  <section class="ps" data-nomatch><h2>Exam question: family similarities (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-01" data-part="a" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: family similarities (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam question: sodium + water (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-01" data-part="b" data-view="question" data-nohd="1" data-img="img/g1-na-water.webp" data-alt="Molten sodium fizzing on cold water" data-cap="Sodium reacting with cold water"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: sodium + water (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-01" data-part="b" data-view="answer" data-nohd="1" data-img="img/g1-na-water.webp" data-alt="Molten sodium fizzing on cold water" data-cap="Sodium reacting with cold water"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam question: tarnishing in air (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-02" data-part="a" data-view="question" data-nohd="1" data-img="img/pptx-sodium-cut.webp" data-alt="Freshly cut sodium tarnishing in air" data-cap="Freshly cut sodium"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: tarnishing in air (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-02" data-part="a" data-view="answer" data-nohd="1" data-img="img/pptx-sodium-cut.webp" data-alt="Freshly cut sodium tarnishing in air" data-cap="Freshly cut sodium"></div></section>
+  <section class="ps" data-nomatch><h2>Exam question: Li, Na &amp; K in water (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-02" data-part="b" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: Li, Na &amp; K in water (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam question: predicting rubidium (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-03" data-part="a" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: predicting rubidium (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam question: rubidium in water (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-03" data-part="b" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: rubidium in water (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam Q: identifying metals (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-04" data-part="a" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: identifying metals (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q: identifying metals (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-04" data-part="b" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: identifying metals (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam Q: heating in oxygen (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-05" data-part="a" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: heating in oxygen (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-05" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q: heating in oxygen (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-05" data-part="b" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: heating in oxygen (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-05" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam Q: safety &amp; gas test (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-06" data-part="a" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: safety &amp; gas test (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q: safety &amp; gas test (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-06" data-part="b" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: safety &amp; gas test (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-06" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-auto="quiz"></section>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/chem.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const EX = {
+    w: [
+      { a:'alkali metal', img:'',                 alt:'',                                    b:'water', c:'metal hydroxide',     d:'hydrogen', f:'<span class="note">Every alkali metal gives the <b>same two product types</b> — proving they are one chemical family!</span>', btn:'↻ Example' },
+      { a:'lithium',      img:'img/g1-li-water.webp', alt:'Lithium fizzing gently on water', b:'water', c:'lithium hydroxide',   d:'hydrogen', f:'<span class="eq">2Li(s) + 2H<sub>2</sub>O(l) → 2LiOH(aq) + H<sub>2</sub>(g)</span><span class="note">fizzes steadily, stays solid</span>', btn:'↻ <small>1/3</small>' },
+      { a:'sodium',       img:'img/g1-na-water.webp', alt:'Molten sodium ball on water',     b:'water', c:'sodium hydroxide',    d:'hydrogen', f:'<span class="eq">2Na(s) + 2H<sub>2</sub>O(l) → 2NaOH(aq) + H<sub>2</sub>(g)</span><span class="note">melts into a silvery ball</span>', btn:'↻ <small>2/3</small>' },
+      { a:'potassium',    img:'img/g1-k-water.webp',  alt:'Potassium burning with lilac flame',b:'water', c:'potassium hydroxide', d:'hydrogen', f:'<span class="eq">2K(s) + 2H<sub>2</sub>O(l) → 2KOH(aq) + H<sub>2</sub>(g)</span><span class="note">ignites with a <b style="color:#7c3aed">lilac flame</b></span>', btn:'↻ <small>3/3</small>' }
+    ],
+    o: [
+      { a:'alkali metal', img:'',                    alt:'',                                  b:'oxygen', c:'metal oxide',     f:'<span class="note">Freshly cut alkali metals react with O<sub>2</sub> in air and <b style="color:#111">tarnish dull grey</b>.</span>', btn:'↻ Example' },
+      { a:'lithium',      img:'img/pptx-li-pellets.webp', alt:'Dull grey lithium pellets',    b:'oxygen', c:'lithium oxide',   f:'<span class="eq">4Li + O<sub>2</sub> → 2Li<sub>2</sub>O</span><span class="note">tarnishes <b>slowly</b> in air</span>', btn:'↻ <small>1/3</small>' },
+      { a:'sodium',       img:'img/pptx-sodium-cut.webp', alt:'Freshly cut sodium tarnishing',b:'oxygen', c:'sodium oxide',    f:'<span class="eq">4Na + O<sub>2</sub> → 2Na<sub>2</sub>O</span><span class="note">tarnishes <b>quickly</b> in air</span>', btn:'↻ <small>2/3</small>' },
+      { a:'potassium',    img:'img/pptx-cs-crystals.webp',alt:'Reactive Group 1 metal',       b:'oxygen', c:'potassium oxide', f:'<span class="eq">4K + O<sub>2</sub> → 2K<sub>2</sub>O</span><span class="note">tarnishes <b>almost immediately</b></span>', btn:'↻ <small>3/3</small>' }
+    ]
+  };
+  document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('[data-g1-cycle]');
+    if (!btn) return;
+    e.stopPropagation();
+    const g = btn.dataset.g1Cycle, blk = btn.closest('.g1-ex-block'), list = EX[g];
+    if (!blk || !list) return;
+    const next = ((+blk.dataset.g1Idx || 0) + 1) % list.length;
+    const it = list[next];
+    blk.dataset.g1Idx = next;
+    blk.querySelector('[data-slot="a"]').textContent = it.a;
+    blk.querySelector('[data-slot="b"]').textContent = it.b;
+    blk.querySelector('[data-slot="c"]').textContent = it.c;
+    const sd = blk.querySelector('[data-slot="d"]');
+    if (sd && it.d) sd.textContent = it.d;
+    const slot = blk.querySelector('[data-slot-img="a"]');
+    if (slot) slot.innerHTML = it.img ? `<img class="rp-thumb" src="${it.img}" alt="${it.alt || ''}">` : '';
+    blk.querySelector('.g1-ex-formula').innerHTML = it.f;
+    btn.innerHTML = it.btn;
+  });
+})();
+</script>
+</body>
+</html>

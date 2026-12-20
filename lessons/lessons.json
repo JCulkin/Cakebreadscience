@@ -306,7 +306,13 @@
             {
               "code": "2a",
               "title": "Group 1 (alkali metals)",
-              "spec": "2.1–2.3"
+              "spec": "2.1–2.3",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "2b",
