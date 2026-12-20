@@ -26,7 +26,8 @@
 .ps .hal-ex-bar .rx-pills{margin:0;flex-wrap:nowrap;align-items:flex-end}
 .ps .hal-ex-bar .rp-op{margin-bottom:16px}
 .ps .rp-col{display:inline-flex;flex-direction:column;align-items:center;gap:10px}
-.ps .rp-thumb{width:118px;height:76px;object-fit:cover;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,.18);display:block;background:#fff}
+.ps .rp-thumb-slot{height:84px;display:flex;align-items:flex-end;justify-content:center}
+.ps .rp-thumb{width:132px;height:84px;object-fit:cover;object-position:center;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,.18);display:block;background:#fff}
 .ps .hal-ex-formula{font:800 36px/1.25 'Barlow',Arial,sans-serif;color:#111;text-align:center;min-height:46px}
 .ps .hal-ex-formula .eq{font-weight:900;color:#0f172a;margin-right:18px;padding-right:18px;border-right:3px solid #cbd5e1}
 .ps .hal-ex-formula .note{font-weight:700;color:#475569}
@@ -429,16 +430,16 @@
     </div>
   </section>
 
-  <!-- S13: REACTIONS WITH HYDROGEN & METALS (IN-PLACE PILL SWAP + SWAPPING HALOGEN PHOTOS) -->
+  <!-- S13: REACTIONS WITH HYDROGEN & METALS (IN-PLACE PILL SWAP + CLOSE-UP HALOGEN PHOTOS) -->
   <section class="ps" data-nomatch>
     <h2>Halogens with <span class="em">hydrogen</span> &amp; <span class="em">metals</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:38px">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;padding-bottom:32px">
       <div class="hal-ex-block" data-ex-group="h" data-ex-idx="0">
         <div class="hal-ex-bar">
           <div class="rx-pills">
             <span class="rp rp-h" data-slot="a">hydrogen</span><span class="rp-op">+</span>
             <span class="rp-col">
-              <img class="rp-thumb" data-slot-img="b" src="img/pptx-jars.webp" alt="Group 7 halogens">
+              <span class="rp-thumb-slot" data-slot-img="b"></span>
               <span class="rp rp-hal" data-slot="b">halogen</span>
             </span><span class="rp-op">→</span>
             <span class="rp rp-salt" data-slot="c">hydrogen halide</span>
@@ -453,7 +454,7 @@
           <div class="rx-pills">
             <span class="rp rp-m" data-slot="a">metal</span><span class="rp-op">+</span>
             <span class="rp-col">
-              <img class="rp-thumb" data-slot-img="b" src="img/pptx-jars.webp" alt="Group 7 halogens">
+              <span class="rp-thumb-slot" data-slot-img="b"></span>
               <span class="rp rp-hal" data-slot="b">halogen</span>
             </span><span class="rp-op">→</span>
             <span class="rp rp-salt" data-slot="c">metal halide</span>
@@ -764,18 +765,18 @@
 (function(){
   const EX = {
     h: [
-      { a:'hydrogen', b:'halogen',  img:'img/pptx-jars.webp',     alt:'Group 7 halogens', c:'hydrogen halide',   f:'<span class="note">Dissolves in water to form an <b style="color:#111">acidic solution</b>.</span>', btn:'↻ Example' },
-      { a:'hydrogen', b:'chlorine', img:'img/hal-cl2-gas.webp',   alt:'Pale green chlorine gas', c:'hydrogen chloride', f:'<span class="eq">H<sub>2</sub> + Cl<sub>2</sub> → 2HCl</span><span class="note">dissolves → <b style="color:#111">hydrochloric acid</b></span>', btn:'↻ <small>1/4</small>' },
-      { a:'hydrogen', b:'bromine',  img:'img/hal-br2-liquid.webp',alt:'Red-brown liquid bromine', c:'hydrogen bromide',  f:'<span class="eq">H<sub>2</sub> + Br<sub>2</sub> → 2HBr</span><span class="note">dissolves → <b style="color:#111">hydrobromic acid</b></span>', btn:'↻ <small>2/4</small>' },
-      { a:'hydrogen', b:'fluorine', img:'img/pptx-f2.webp',       alt:'Pale yellow fluorine gas', c:'hydrogen fluoride', f:'<span class="eq">H<sub>2</sub> + F<sub>2</sub> → 2HF</span><span class="note">dissolves → <b style="color:#111">hydrofluoric acid</b></span>', btn:'↻ <small>3/4</small>' },
-      { a:'hydrogen', b:'iodine',   img:'img/hal-i2-solid.webp',  alt:'Dark grey solid iodine with purple vapour', c:'hydrogen iodide',   f:'<span class="eq">H<sub>2</sub> + I<sub>2</sub> → 2HI</span><span class="note">dissolves → <b style="color:#111">hydroiodic acid</b></span>', btn:'↻ <small>4/4</small>' }
+      { a:'hydrogen', b:'halogen',  img:'',                 alt:'',                                           c:'hydrogen halide',   f:'<span class="note">Dissolves in water to form an <b style="color:#111">acidic solution</b>.</span>', btn:'↻ Example' },
+      { a:'hydrogen', b:'chlorine', img:'img/pptx-cl2.webp',alt:'Close-up yellow-green chlorine gas cloud',   c:'hydrogen chloride', f:'<span class="eq">H<sub>2</sub> + Cl<sub>2</sub> → 2HCl</span><span class="note">dissolves → <b style="color:#111">hydrochloric acid</b></span>', btn:'↻ <small>1/4</small>' },
+      { a:'hydrogen', b:'bromine',  img:'img/pptx-br2.webp',alt:'Close-up red-brown liquid bromine ampoule',  c:'hydrogen bromide',  f:'<span class="eq">H<sub>2</sub> + Br<sub>2</sub> → 2HBr</span><span class="note">dissolves → <b style="color:#111">hydrobromic acid</b></span>', btn:'↻ <small>2/4</small>' },
+      { a:'hydrogen', b:'fluorine', img:'img/pptx-f2.webp', alt:'Close-up pale yellow fluorine ampoule',      c:'hydrogen fluoride', f:'<span class="eq">H<sub>2</sub> + F<sub>2</sub> → 2HF</span><span class="note">dissolves → <b style="color:#111">hydrofluoric acid</b></span>', btn:'↻ <small>3/4</small>' },
+      { a:'hydrogen', b:'iodine',   img:'img/pptx-i2.webp', alt:'Close-up dark grey solid iodine crystals',   c:'hydrogen iodide',   f:'<span class="eq">H<sub>2</sub> + I<sub>2</sub> → 2HI</span><span class="note">dissolves → <b style="color:#111">hydroiodic acid</b></span>', btn:'↻ <small>4/4</small>' }
     ],
     m: [
-      { a:'metal',     b:'halogen',  img:'img/pptx-jars.webp',     alt:'Group 7 halogens', c:'metal halide',      f:'<span class="note">Forms an ionic salt — ending changes <b style="color:#111">-ine → -ide</b>.</span>', btn:'↻ Example' },
-      { a:'sodium',    b:'chlorine', img:'img/hal-cl2-gas.webp',   alt:'Pale green chlorine gas', c:'sodium chloride',   f:'<span class="eq">2Na + Cl<sub>2</sub> → 2NaCl</span><span class="note">chlor<b style="color:#111">ine</b> → chlor<b style="color:#111">ide</b></span>', btn:'↻ <small>1/4</small>' },
-      { a:'potassium', b:'bromine',  img:'img/hal-br2-liquid.webp',alt:'Red-brown liquid bromine', c:'potassium bromide', f:'<span class="eq">2K + Br<sub>2</sub> → 2KBr</span><span class="note">brom<b style="color:#111">ine</b> → brom<b style="color:#111">ide</b></span>', btn:'↻ <small>2/4</small>' },
-      { a:'lithium',   b:'fluorine', img:'img/pptx-f2.webp',       alt:'Pale yellow fluorine gas', c:'lithium fluoride',  f:'<span class="eq">2Li + F<sub>2</sub> → 2LiF</span><span class="note">fluor<b style="color:#111">ine</b> → fluor<b style="color:#111">ide</b></span>', btn:'↻ <small>3/4</small>' },
-      { a:'sodium',    b:'iodine',   img:'img/hal-i2-solid.webp',  alt:'Dark grey solid iodine with purple vapour', c:'sodium iodide',     f:'<span class="eq">2Na + I<sub>2</sub> → 2NaI</span><span class="note">iod<b style="color:#111">ine</b> → iod<b style="color:#111">ide</b></span>', btn:'↻ <small>4/4</small>' }
+      { a:'metal',     b:'halogen',  img:'',                 alt:'',                                           c:'metal halide',      f:'<span class="note">Forms an ionic salt — ending changes <b style="color:#111">-ine → -ide</b>.</span>', btn:'↻ Example' },
+      { a:'sodium',    b:'chlorine', img:'img/pptx-cl2.webp',alt:'Close-up yellow-green chlorine gas cloud',   c:'sodium chloride',   f:'<span class="eq">2Na + Cl<sub>2</sub> → 2NaCl</span><span class="note">chlor<b style="color:#111">ine</b> → chlor<b style="color:#111">ide</b></span>', btn:'↻ <small>1/4</small>' },
+      { a:'potassium', b:'bromine',  img:'img/pptx-br2.webp',alt:'Close-up red-brown liquid bromine ampoule',  c:'potassium bromide', f:'<span class="eq">2K + Br<sub>2</sub> → 2KBr</span><span class="note">brom<b style="color:#111">ine</b> → brom<b style="color:#111">ide</b></span>', btn:'↻ <small>2/4</small>' },
+      { a:'lithium',   b:'fluorine', img:'img/pptx-f2.webp', alt:'Close-up pale yellow fluorine ampoule',      c:'lithium fluoride',  f:'<span class="eq">2Li + F<sub>2</sub> → 2LiF</span><span class="note">fluor<b style="color:#111">ine</b> → fluor<b style="color:#111">ide</b></span>', btn:'↻ <small>3/4</small>' },
+      { a:'sodium',    b:'iodine',   img:'img/pptx-i2.webp', alt:'Close-up dark grey solid iodine crystals',   c:'sodium iodide',     f:'<span class="eq">2Na + I<sub>2</sub> → 2NaI</span><span class="note">iod<b style="color:#111">ine</b> → iod<b style="color:#111">ide</b></span>', btn:'↻ <small>4/4</small>' }
     ]
   };
   document.addEventListener('click', e => {
@@ -790,8 +791,8 @@
     blk.querySelector('[data-slot="a"]').textContent = it.a;
     blk.querySelector('[data-slot="b"]').textContent = it.b;
     blk.querySelector('[data-slot="c"]').textContent = it.c;
-    const im = blk.querySelector('[data-slot-img="b"]');
-    if (im && it.img) { im.src = it.img; im.alt = it.alt || ''; }
+    const slot = blk.querySelector('[data-slot-img="b"]');
+    if (slot) slot.innerHTML = it.img ? `<img class="rp-thumb" src="${it.img}" alt="${it.alt || ''}">` : '';
     blk.querySelector('.hal-ex-formula').innerHTML = it.f;
     btn.innerHTML = it.btn;
   });
