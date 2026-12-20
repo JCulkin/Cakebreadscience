@@ -21,9 +21,13 @@
 .ps .rp-h{background:#dbeafe;color:#1e3a8a;border-color:#1d4ed8}
 .ps .rp-m{background:#e2e8f0;color:#0f172a;border-color:#334155}
 .ps .rp-salt{background:#fef3c7;color:#78350f;border-color:#b45309}
-.ps .hal-ex-row{display:flex;align-items:center;gap:22px}
-.ps .hal-ex-row .pt-item{flex:1;min-width:0}
-.ps .hal-ex-btn{flex:none;font:800 28px/1 'Barlow',Arial,sans-serif;padding:14px 22px;border-radius:12px;border:3.5px solid #111;background:#fff;color:#111;cursor:pointer;box-shadow:0 4px 0 #111;display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.ps .hal-ex-block{display:flex;flex-direction:column;align-items:center;gap:18px}
+.ps .hal-ex-bar{display:flex;align-items:center;justify-content:center;gap:22px;width:100%}
+.ps .hal-ex-bar .rx-pills{margin:0;flex-wrap:nowrap}
+.ps .hal-ex-formula{font:800 36px/1.25 'Barlow',Arial,sans-serif;color:#111;text-align:center;min-height:46px}
+.ps .hal-ex-formula .eq{font-weight:900;color:#0f172a;margin-right:18px;padding-right:18px;border-right:3px solid #cbd5e1}
+.ps .hal-ex-formula .note{font-weight:700;color:#475569}
+.ps .hal-ex-btn{flex:none;font:800 28px/1 'Barlow',Arial,sans-serif;padding:13px 20px;border-radius:12px;border:3.5px solid #111;background:#fff;color:#111;cursor:pointer;box-shadow:0 4px 0 #111;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .ps .hal-ex-btn:hover{background:#fef3c7}
 .ps .hal-ex-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #111}
 .ps .hal-ex-btn small{font:800 28px/1 'Barlow',Arial,sans-serif;color:#64748b}
@@ -423,41 +427,37 @@
     </div>
   </section>
 
-  <!-- S13: REACTIONS WITH HYDROGEN & METALS (CONSISTENT PILLS + INTERACTIVE EXAMPLE CYCLERS) -->
+  <!-- S13: REACTIONS WITH HYDROGEN & METALS (IN-PLACE PILL SWAP + FORMULA UNDERNEATH) -->
   <section class="ps" data-nomatch>
     <h2>Halogens with <span class="em">hydrogen</span> &amp; <span class="em">metals</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px">
-      <div>
-        <div class="rx-pills" style="margin-bottom:16px">
-          <span class="rp rp-h">hydrogen</span><span class="rp-op">+</span>
-          <span class="rp rp-hal">halogen</span><span class="rp-op">→</span>
-          <span class="rp rp-salt">hydrogen halide</span>
-        </div>
-        <div class="hal-ex-row" data-ex-group="h" data-ex-idx="0">
-          <div class="pt-item" style="--pc:#1d4ed8">
-            <div class="pt-b hal-ex-txt"><b>H<sub>2</sub> + Cl<sub>2</sub> → 2HCl</b><br>Hydrogen chloride → dissolves in water to form <b>hydrochloric acid</b> (acidic).</div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:64px">
+      <div class="hal-ex-block" data-ex-group="h" data-ex-idx="0">
+        <div class="hal-ex-bar">
+          <div class="rx-pills">
+            <span class="rp rp-h" data-slot="a">hydrogen</span><span class="rp-op">+</span>
+            <span class="rp rp-hal" data-slot="b">halogen</span><span class="rp-op">→</span>
+            <span class="rp rp-salt" data-slot="c">hydrogen halide</span>
           </div>
-          <button type="button" class="hal-ex-btn nonav" data-ex-cycle="h">Next example ↻ <small>1 / 4</small></button>
+          <button type="button" class="hal-ex-btn nonav" data-ex-cycle="h">Example ↻</button>
         </div>
+        <div class="hal-ex-formula"><span class="note">Dissolves in water to form an <b style="color:#111">acidic solution</b>.</span></div>
       </div>
 
-      <div data-s="1">
-        <div class="rx-pills" style="margin-bottom:16px">
-          <span class="rp rp-m">metal</span><span class="rp-op">+</span>
-          <span class="rp rp-hal">halogen</span><span class="rp-op">→</span>
-          <span class="rp rp-salt">metal halide (salt)</span>
-        </div>
-        <div class="hal-ex-row" data-ex-group="m" data-ex-idx="0">
-          <div class="pt-item" style="--pc:#b45309">
-            <div class="pt-b hal-ex-txt"><b>2Na + Cl<sub>2</sub> → 2NaCl</b><br>Sodium chlor<b>ide</b> — ionic halide salt (ending changes <b>-ine → -ide</b>).</div>
+      <div class="hal-ex-block" data-ex-group="m" data-ex-idx="0" data-s="1">
+        <div class="hal-ex-bar">
+          <div class="rx-pills">
+            <span class="rp rp-m" data-slot="a">metal</span><span class="rp-op">+</span>
+            <span class="rp rp-hal" data-slot="b">halogen</span><span class="rp-op">→</span>
+            <span class="rp rp-salt" data-slot="c">metal halide</span>
           </div>
-          <button type="button" class="hal-ex-btn nonav" data-ex-cycle="m">Next example ↻ <small>1 / 4</small></button>
+          <button type="button" class="hal-ex-btn nonav" data-ex-cycle="m">Example ↻</button>
         </div>
+        <div class="hal-ex-formula"><span class="note">Forms an ionic salt — ending changes <b style="color:#111">-ine → -ide</b>.</span></div>
       </div>
     </div>
     <aside class="t-note">
       <h4>Naming cue: halogen vs halide</h4>
-      <p>Click <b>Next example ↻</b> on each row to cycle through chlorine, bromine, fluorine and iodine examples. Drill the one-letter difference before displacement: <b>halogen</b> = element molecule (<code>Cl₂</code>), <b>halide</b> = <code>1−</code> ion inside a salt (<code>Cl⁻</code>).</p>
+      <p>Start on the general word equations, then click <b>Example ↻</b> on either row to swap the pills straight into chlorine, bromine, fluorine and iodine examples with the balanced formula underneath.</p>
     </aside>
   </section>
 
@@ -756,28 +756,34 @@
 (function(){
   const EX = {
     h: [
-      '<b>H<sub>2</sub> + Cl<sub>2</sub> → 2HCl</b><br>Hydrogen chloride → dissolves in water to form <b>hydrochloric acid</b> (acidic).',
-      '<b>H<sub>2</sub> + Br<sub>2</sub> → 2HBr</b><br>Hydrogen bromide → dissolves in water to form <b>hydrobromic acid</b> (acidic).',
-      '<b>H<sub>2</sub> + F<sub>2</sub> → 2HF</b><br>Hydrogen fluoride → dissolves in water to form <b>hydrofluoric acid</b> (acidic).',
-      '<b>H<sub>2</sub> + I<sub>2</sub> → 2HI</b><br>Hydrogen iodide → dissolves in water to form <b>hydroiodic acid</b> (acidic).'
+      { a:'hydrogen', b:'halogen',  c:'hydrogen halide',   f:'<span class="note">Dissolves in water to form an <b style="color:#111">acidic solution</b>.</span>', btn:'Example ↻' },
+      { a:'hydrogen', b:'chlorine', c:'hydrogen chloride', f:'<span class="eq">H<sub>2</sub> + Cl<sub>2</sub> → 2HCl</span><span class="note">dissolves → <b style="color:#111">hydrochloric acid</b></span>', btn:'Next ↻ <small>1/4</small>' },
+      { a:'hydrogen', b:'bromine',  c:'hydrogen bromide',  f:'<span class="eq">H<sub>2</sub> + Br<sub>2</sub> → 2HBr</span><span class="note">dissolves → <b style="color:#111">hydrobromic acid</b></span>', btn:'Next ↻ <small>2/4</small>' },
+      { a:'hydrogen', b:'fluorine', c:'hydrogen fluoride', f:'<span class="eq">H<sub>2</sub> + F<sub>2</sub> → 2HF</span><span class="note">dissolves → <b style="color:#111">hydrofluoric acid</b></span>', btn:'Next ↻ <small>3/4</small>' },
+      { a:'hydrogen', b:'iodine',   c:'hydrogen iodide',   f:'<span class="eq">H<sub>2</sub> + I<sub>2</sub> → 2HI</span><span class="note">dissolves → <b style="color:#111">hydroiodic acid</b></span>', btn:'General ↻ <small>4/4</small>' }
     ],
     m: [
-      '<b>2Na + Cl<sub>2</sub> → 2NaCl</b><br>Sodium chlor<b>ide</b> — ionic halide salt (ending changes <b>-ine → -ide</b>).',
-      '<b>2K + Br<sub>2</sub> → 2KBr</b><br>Potassium brom<b>ide</b> — ionic halide salt (brom<b>ine</b> → brom<b>ide</b>).',
-      '<b>2Li + F<sub>2</sub> → 2LiF</b><br>Lithium fluor<b>ide</b> — ionic halide salt (fluor<b>ine</b> → fluor<b>ide</b>).',
-      '<b>2Na + I<sub>2</sub> → 2NaI</b><br>Sodium iod<b>ide</b> — ionic halide salt (iod<b>ine</b> → iod<b>ide</b>).'
+      { a:'metal',     b:'halogen',  c:'metal halide',      f:'<span class="note">Forms an ionic salt — ending changes <b style="color:#111">-ine → -ide</b>.</span>', btn:'Example ↻' },
+      { a:'sodium',    b:'chlorine', c:'sodium chloride',   f:'<span class="eq">2Na + Cl<sub>2</sub> → 2NaCl</span><span class="note">chlor<b style="color:#111">ine</b> → chlor<b style="color:#111">ide</b></span>', btn:'Next ↻ <small>1/4</small>' },
+      { a:'potassium', b:'bromine',  c:'potassium bromide', f:'<span class="eq">2K + Br<sub>2</sub> → 2KBr</span><span class="note">brom<b style="color:#111">ine</b> → brom<b style="color:#111">ide</b></span>', btn:'Next ↻ <small>2/4</small>' },
+      { a:'lithium',   b:'fluorine', c:'lithium fluoride',  f:'<span class="eq">2Li + F<sub>2</sub> → 2LiF</span><span class="note">fluor<b style="color:#111">ine</b> → fluor<b style="color:#111">ide</b></span>', btn:'Next ↻ <small>3/4</small>' },
+      { a:'sodium',    b:'iodine',   c:'sodium iodide',     f:'<span class="eq">2Na + I<sub>2</sub> → 2NaI</span><span class="note">iod<b style="color:#111">ine</b> → iod<b style="color:#111">ide</b></span>', btn:'General ↻ <small>4/4</small>' }
     ]
   };
   document.addEventListener('click', e => {
     const btn = e.target.closest && e.target.closest('[data-ex-cycle]');
     if (!btn) return;
     e.stopPropagation();
-    const g = btn.dataset.exCycle, row = btn.closest('.hal-ex-row'), list = EX[g];
-    if (!row || !list) return;
-    const next = ((+row.dataset.exIdx || 0) + 1) % list.length;
-    row.dataset.exIdx = next;
-    row.querySelector('.hal-ex-txt').innerHTML = list[next];
-    btn.querySelector('small').textContent = (next + 1) + ' / ' + list.length;
+    const g = btn.dataset.exCycle, blk = btn.closest('.hal-ex-block'), list = EX[g];
+    if (!blk || !list) return;
+    const next = ((+blk.dataset.exIdx || 0) + 1) % list.length;
+    const it = list[next];
+    blk.dataset.exIdx = next;
+    blk.querySelector('[data-slot="a"]').textContent = it.a;
+    blk.querySelector('[data-slot="b"]').textContent = it.b;
+    blk.querySelector('[data-slot="c"]').textContent = it.c;
+    blk.querySelector('.hal-ex-formula').innerHTML = it.f;
+    btn.innerHTML = it.btn;
   });
 })();
 </script>
