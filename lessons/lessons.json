@@ -378,7 +378,13 @@
             {
               "code": "2g",
               "title": "Chemical tests",
-              "spec": "2.44–2.50"
+              "spec": "2.44–2.50",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             }
           ]
         },
