@@ -5629,8 +5629,17 @@ const bindMenuPop = (btnId, popId) => {
   btn.onclick = (e) => {
     e.stopPropagation();
     const willOpen = !pop.classList.contains("open");
-    document.querySelectorAll(".menu-pop.open").forEach(p => p.classList.remove("open"));
-    if (willOpen) pop.classList.add("open");
+    document.querySelectorAll(".menu-pop.open").forEach(p => { p.classList.remove("open"); p.style.transform = ""; });
+    if (willOpen) {
+      pop.style.transform = "";
+      pop.classList.add("open");
+      const r = pop.getBoundingClientRect();
+      const pad = 8;
+      let shift = 0;
+      if (r.left < pad) shift = pad - r.left;
+      else if (r.right > window.innerWidth - pad) shift = (window.innerWidth - pad) - r.right;
+      if (shift) pop.style.transform = `translateX(${Math.round(shift)}px)`;
+    }
   };
 };
 bindMenuPop("btn-gal-more", "gal-more-pop");
@@ -5639,7 +5648,7 @@ bindMenuPop("btn-view-pop", "view-pop");
 bindMenuPop("btn-fs-view-pop", "fs-view-pop");
 document.addEventListener("click", (e) => {
   if (!e.target.closest || !e.target.closest(".menu-wrap")) {
-    document.querySelectorAll(".menu-pop.open").forEach(p => p.classList.remove("open"));
+    document.querySelectorAll(".menu-pop.open").forEach(p => { p.classList.remove("open"); p.style.transform = ""; });
   }
 });
 document.getElementById("btn-mobile-filters").onclick = () => document.getElementById("filters-panel").classList.toggle("open");
@@ -6511,6 +6520,10 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") NotesBatch.closeModal();
     return;
   }
+  if (e.key === "Escape" && document.querySelector(".menu-pop.open")) {
+    document.querySelectorAll(".menu-pop.open").forEach(p => { p.classList.remove("open"); p.style.transform = ""; });
+    return;
+  }
   if (e.key === "Escape" && ChordPopover.isOpen()) {
     ChordPopover.close();
     return;
@@ -6735,6 +6748,9 @@ const ScoresApp = (() => {
   }
 
   function showTab(skipHistory) {
+    exitFullScreen();
+    const scQBar = document.getElementById("score-qnote-bar");
+    if (scQBar) scQBar.classList.add("hidden");
     filters.sec = "scores";
     document.body.classList.remove("theory-mode", "score-mode", "mobile-detail");
     document.body.classList.add("gallery-mode", "scores-tab");
