@@ -255,7 +255,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
   <!-- ══════════════════ PART 1: EVERYTHING AT A GLANCE — INTERACTIVES ══════════════════ -->
   <section id="interactives">
     <div class="sec-head">
-      <h2>Everything at a Glance · Standalone Interactives (I-01 to I-21)</h2>
+      <h2>Everything at a Glance · Standalone Interactives (I-01 to I-20)</h2>
       <span class="sec-sub">Complete directory of <code>/interactive/*</code> · refer to any row by its <b>I-xx</b> code</span>
     </div>
     <div class="int-list" id="int-list">
@@ -322,7 +322,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
               <span class="pill pill-bio">Biology 2d</span>
               <h3>Cold vs Hot Diffusion Particles (Varied Speeds &amp; Collisions)</h3>
               <span class="code-tag">diff-temp</span>
-              <span class="pill st-staging">Staging</span>
+              <span class="pill st-live">Live</span>
             </div>
             <div class="w-bar-r">
               <span>B2.16</span>
@@ -342,7 +342,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
               <span class="pill pill-bio">Biology 2d</span>
               <h3>Short vs Long Diffusion Distance (1× vs 5× Barrier Race)</h3>
               <span class="code-tag">diff-distance</span>
-              <span class="pill st-staging">Staging</span>
+              <span class="pill st-live">Live</span>
             </div>
             <div class="w-bar-r">
               <span>B2.16</span>
@@ -362,7 +362,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
               <span class="pill pill-bio">Biology 2d</span>
               <h3>Surface Area : Volume Explorer (Rotatable 3D Cubes · 1–8 cm + Cut)</h3>
               <span class="code-tag">sav-lab</span>
-              <span class="pill st-staging">Staging</span>
+              <span class="pill st-live">Live</span>
             </div>
             <div class="w-bar-r">
               <span>B2.16–B2.17</span>
@@ -540,7 +540,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
             </div>
             <div class="w-bar-r">
               <span>C1.10–C1.13</span>
-              <a href="/lessons/chemistry/1b/draft/deck.html?slide=31#present" target="_blank">Slides ↗</a>
+              <a href="/lessons/chemistry/1b/draft/deck.html?slide=32#present" target="_blank">Slides ↗</a>
             </div>
           </div>
           <div class="w-stage tall">
@@ -690,9 +690,9 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
     <div class="subj-block" data-subj="physics">
       <div class="topic-head">Physics Widgets</div>
       <div class="empty-note">
-        No standalone <code>phys.js</code> lesson widgets yet — Physics currently uses standalone interactives <b>I-11</b> to <b>I-15</b>
-        (with <b>I-12 Star Life-Cycle Lab</b> embedded directly in
-        <a href="/lessons/physics/8c/draft/deck.html" target="_blank">Physics 8c Slide 28 ↗</a> via <code>lab-embed</code>).
+        No standalone <code>phys.js</code> lesson widgets yet — Physics currently embeds standalone interactives via <code>lab-embed</code>:
+        <b>I-12 Star Life-Cycle Lab</b> (<a href="/lessons/physics/8c/draft/deck.html?slide=27#present" target="_blank">Physics 8c S27 ↗</a>) and
+        <b>I-13 Transverse &amp; Longitudinal Waves</b> (<a href="/lessons/physics/3b/draft/deck.html?slide=4#present" target="_blank">Physics 3b S4 ↗</a> &amp; <a href="/lessons/physics/3d/draft/deck.html?slide=6#present" target="_blank">3d S6 ↗</a>).
       </div>
     </div>
 
@@ -710,7 +710,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
   <!-- ══════════════════ PART 2B: INLINE SLIDE INTERACTIVES ══════════════════ -->
   <section id="inline-decks">
     <div class="sec-head">
-      <h2>Inline Slide Interactives (Built Inside Lesson Decks)</h2>
+      <h2>Inline Slide Interactives (Built by Lessons Chat in Decks · D-01 to D-07)</h2>
       <span class="sec-sub">Bespoke interactive slides authored directly in <code>draft/deck.html</code> outside <code>bio.js</code>/<code>chem.js</code></span>
     </div>
     <div class="int-list" id="inline-list">
@@ -1216,25 +1216,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
     mounts.forEach(mountComp);
   }
 
-  /* 3. Melt / Boil live mode remounter for state-change (W-08) */
-  document.querySelectorAll('.mode-sw').forEach(function (sw) {
-    var slot = document.getElementById(sw.dataset.remount);
-    sw.querySelectorAll('button').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        sw.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === btn); });
-        if (!slot) return;
-        slot.innerHTML = '';
-        var d = document.createElement('div');
-        d.className = 'w-mount';
-        d.dataset.lazyComp = 'state-change';
-        d.dataset.mode = btn.dataset.mode;
-        slot.appendChild(d);
-        mountComp(d);
-      });
-    });
-  });
-
-  /* 4. Subject filter pills */
+  /* 3. Subject filter pills */
   document.querySelectorAll('.fbtn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       curFilter = btn.dataset.filter;

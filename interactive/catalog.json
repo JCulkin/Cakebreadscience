@@ -297,15 +297,15 @@
     { "comp": "ionic-explorer", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "explorer", "status": "strong", "notes": "Step-by-step electron transfer (Atoms -> Ions) across 11 ionic compounds." },
     { "comp": "dc-explorer", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1g"], "type": "explorer", "status": "strong", "notes": "Covalent dot-and-cross explorer with hide-electrons self-test." },
     { "comp": "state-predictor", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "explorer", "status": "live", "notes": "Signed off 2 Dec 2026 — draggable vertical glass thermometer on a shared non-linear scale (linear below 100 °C, log above 100 °C so MP/BP visibly shift up/down across Hydrogen -> Iron while 25 °C stays anchored near the middle), paired with a live animated S/L/G particle vessel." },
-    { "comp": "chromatography", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1b", "C1.10", "C1.11", "C1.12", "C1.13"], "type": "widget", "status": "live", "notes": "Signed off 8 Dec 2026 — paper chromatography lab (Chem 1b Slide 31): randomised unknown X + 4 reference dyes A-D (mixtures, pure, insoluble Rf=0, unknown extra dye), realistic capillary rise + multiply-blended vertical ink smearing/tailing, 0-10 cm ruler, Run/Pause/Reset/New sample (no solvent scrubber), toggleable Guides & Rf and Reveal X." },
+    { "comp": "chromatography", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1b", "C1.10", "C1.11", "C1.12", "C1.13"], "type": "widget", "status": "live", "notes": "Signed off 8 Dec 2026 — paper chromatography lab (Chem 1b Slide 32): randomised unknown X + 4 reference dyes A-D (mixtures, pure, insoluble Rf=0, unknown extra dye), realistic capillary rise + multiply-blended vertical ink smearing/tailing, 0-10 cm ruler, Run/Pause/Reset/New sample (no solvent scrubber), toggleable Guides & Rf and Reveal X." },
     { "comp": "cell", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B1b", "B2b"], "type": "explorer", "status": "strong", "notes": "Labelled cell SVG + interactive multi-kingdom Rolodex switcher." },
     { "comp": "spec-rolo", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2b"], "type": "explorer", "status": "strong", "notes": "Specialised cells Diagram vs Real Micrograph Rolodex." },
     { "comp": "kingdom-quiz", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B1b"], "type": "quiz", "status": "strong", "notes": "16-organism photo classification quiz." },
     { "comp": "enzyme-denat", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2c", "B2.10", "B2.11", "B2.13"], "type": "widget", "status": "live", "notes": "Signed off 2 Dec 2026 — compact lesson widget (Bio 2c Slides & Notes): distinct active-site/substrate shapes for Amylase (square/rect), Pepsin (V-notch/diamond), Lipase (round/globule), permanent heat denaturation + cool-to-37 test, and live Temp/pH rate graphs." },
     { "comp": "membrane-lab", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.15", "B2.16"], "type": "widget", "status": "live", "notes": "Signed off 2 Dec 2026 & refined Dec 2026 — full-width membrane lab (Bio 2d Slide 4 & Notes) with continuous gap-free phospholipid bilayer, H2O + golden sugar hexagons, muted dividers for Diffusion / Active transport (+ATP toggle), centred animated two-tone balance bar, and crisp clientWidth/clientHeight scaling across projector mode and /lessons/diff/." },
-    { "comp": "diff-temp", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16"], "type": "widget", "status": "staging", "notes": "Animated Cold vs Hot diffusion particles (Bio 2d Slide 10 & Notes): 12 red particles per side with organic non-grid placement and Maxwell-Boltzmann speed spread; Step 0 shows frozen particles with varied-length velocity arrows, Step 1 (click slide / arrow key) hides arrows and animates elastic wall & particle-particle collisions (~3x faster in Hot); Play/Arrows toggle button in Revision Notes and /lessons/diff/." },
-    { "comp": "diff-distance", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16"], "type": "widget", "status": "staging", "notes": "Animated Short vs Long Diffusion Distance race (Bio 2d Slide 11 & Notes): two side-by-side tracks with identical starting red particles on the left crossing a thin (1x) vs 5x thicker permeable barrier starting at the exact same x-position via identical random-walk scattering physics, with live FAST/SLOW arrival counters, elapsed timer, and Play/Pause + Reset controls." },
-    { "comp": "sav-lab", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16", "B2.17"], "type": "widget", "status": "staging", "notes": "3D Surface Area : Volume Explorer (Bio 2d Slide 18 & Notes): rotatable true-scale 3D cubes across 1, 2, 3, 4, 5, 6, and 8 cm (showing SA:V drop from 6:1 through 1:1 down to 0.75:1), smooth Cut-into-1-cm animation lighting up newly exposed coral-red inner faces while volume stays identical, and a high-contrast hero SA : Volume ratio callout box showing both Edexcel IGCSE formats (e.g. 3 : 1 and or 3)." }
+    { "comp": "diff-temp", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16"], "type": "widget", "status": "live", "notes": "Frozen live in Bio 2d v2026-12-16 (Slide 10 & Notes): 12 red particles per side with organic non-grid placement and Maxwell-Boltzmann speed spread; Step 0 shows frozen particles with varied-length velocity arrows, Step 1 (click slide / arrow key) hides arrows and animates elastic wall & particle-particle collisions (~3x faster in Hot); Play/Arrows toggle button in Revision Notes and /lessons/diff/." },
+    { "comp": "diff-distance", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16"], "type": "widget", "status": "live", "notes": "Frozen live in Bio 2d v2026-12-16 (Slide 11 & Notes): two side-by-side tracks with identical starting red particles on the left crossing a thin (1x) vs 5x thicker permeable barrier starting at the exact same x-position via identical random-walk scattering physics, with live FAST/SLOW arrival counters, elapsed timer, and Play/Pause + Reset controls." },
+    { "comp": "sav-lab", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16", "B2.17"], "type": "widget", "status": "live", "notes": "Frozen live in Bio 2d v2026-12-16 (Slide 18 & Notes): rotatable true-scale 3D cubes across 1, 2, 3, 4, 5, 6, and 8 cm (showing SA:V drop from 6:1 through 1:1 down to 0.75:1), smooth Cut-into-1-cm animation lighting up newly exposed coral-red inner faces while volume stays identical, and a high-contrast hero SA : Volume ratio callout box showing both Edexcel IGCSE formats (e.g. 3 : 1 and or 3)." }
   ],
   "inlineDeckInteractives": [
     {
@@ -317,7 +317,7 @@
       "url": "/lessons/biology/2e2/draft/deck.html?slide=15#present",
       "spec": ["B2.27"],
       "status": "live",
-      "summary": "Interactive circular & longitudinal muscle wave simulator pushing a food bolus down the oesophagus (inline in Bio 2e2 Slide 15)."
+      "summary": "Interactive circular & longitudinal muscle wave simulator pushing a food bolus down the oesophagus (inline in Bio 2e2 Slide 15, frozen live v2026-12-15)."
     },
     {
       "id": "deck-chem-1b-classifier",
@@ -328,7 +328,7 @@
       "url": "/lessons/chemistry/1b/draft/deck.html?slide=10#present",
       "spec": ["C1.8", "C1.9"],
       "status": "live",
-      "summary": "Interactive particle-box classifier sorting elements, compounds, and mixtures (inline in Chem 1b Slide 10)."
+      "summary": "6-card particle-box classifier sorting elements (atoms vs molecules), compounds, and mixtures (inline in Chem 1b Slide 10, frozen live v2026-12-09)."
     },
     {
       "id": "deck-chem-1d-ptable",
@@ -339,18 +339,51 @@
       "url": "/lessons/chemistry/1d/draft/deck.html?slide=6#present",
       "spec": ["C1.18", "C1.19", "C1.20", "C1.21"],
       "status": "live",
-      "summary": "Interactive clickable periodic table highlighting metals, non-metals, groups, periods, and families (inline in Chem 1d Slide 6)."
+      "summary": "Hover/tap Periodic Table highlighting alkali metals, halogens, noble gases, and transition metals (inline in Chem 1d Slide 6, frozen live v2026-12-08)."
+    },
+    {
+      "id": "deck-chem-2b-equations",
+      "title": "Halogen + Hydrogen / Metal Equations Cycler",
+      "subject": "chemistry",
+      "topic": "Chemistry 2b",
+      "slide": 13,
+      "url": "/lessons/chemistry/2b/draft/deck.html?slide=13#present",
+      "spec": ["C2.5", "C2.6"],
+      "status": "staging",
+      "summary": "Inline example cycler stepping through 4 hydrogen halide (H2 + X2 -> 2HX, acidic solutions) and 4 metal halide (2M + X2 -> 2MX, -ine to -ide) equations in Chem 2b Slide 13."
+    },
+    {
+      "id": "deck-chem-2d-syringe",
+      "title": "Metals + Dilute Acid Gas Syringe Practical",
+      "subject": "chemistry",
+      "topic": "Chemistry 2d",
+      "slide": 7,
+      "url": "/lessons/chemistry/2d/draft/deck.html?slide=7#present",
+      "spec": ["C2.15"],
+      "status": "live",
+      "summary": "Animated gas syringe practical comparing Mg, Zn, Fe, and Cu reacting with dilute acid (rising bubbles + plunger curve, inline in Chem 2d Slide 7, frozen live v2026-12-11b)."
     },
     {
       "id": "deck-chem-2d-displacement",
-      "title": "Displacement Reactions Lab",
+      "title": "Displacement Reactions Switcher (A + BC -> AC + B)",
       "subject": "chemistry",
       "topic": "Chemistry 2d",
       "slide": 12,
       "url": "/lessons/chemistry/2d/draft/deck.html?slide=12#present",
       "spec": ["C2.15", "C2.16"],
       "status": "live",
-      "summary": "Interactive metal + salt solution displacement tester built inline inside Chem 2d Slide 12."
+      "summary": "Animated partner-swap widget with real specimen photos for Thermite (Al + Fe2O3), Zn + CuSO4, and no-reaction Cu + MgSO4 (inline in Chem 2d Slide 12, frozen live v2026-12-11b)."
+    },
+    {
+      "id": "deck-chem-2d-redox",
+      "title": "OIL RIG / Redox Electron Transfer Switcher",
+      "subject": "chemistry",
+      "topic": "Chemistry 2d",
+      "slide": 24,
+      "url": "/lessons/chemistry/2d/draft/deck.html?slide=24#present",
+      "spec": ["C2.17", "C2.20"],
+      "status": "live",
+      "summary": "Interactive electron-transfer & half-equation switcher (A+B, Na+Cl, Mg+Cu2+, Zn+Fe2+) built inline in Chem 2d Slide 24 (frozen live v2026-12-11b)."
     }
   ],
   "planned": [
