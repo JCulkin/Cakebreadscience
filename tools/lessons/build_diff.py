@@ -644,7 +644,7 @@ def main() -> int:
         "tf": 2,
         "tf-phys": 1,
         "gallery": 2,
-        "lab-embed": 3,
+        "lab-embed": 20,
         "examq-multi": 2,
         "frac": 2,
     }
@@ -729,8 +729,11 @@ def main() -> int:
                         scss_diff = v_scss.exists() and v_scss.read_text(encoding="utf-8", errors="replace") != cur_study_css
                     else:
                         ljs_diff = lcss_diff = ecss_diff = sjs_diff = scss_diff = False
+                    v_ljs_txt = v_ljs.read_text(encoding="utf-8", errors="replace") if v_ljs.exists() else ""
+                    v_lcss_txt = v_lcss.read_text(encoding="utf-8", errors="replace") if v_lcss.exists() else ""
+                    lab_nav_diff = bool(v_ljs.exists() and ((".lab-nav" in cur_lesson_css) != (".lab-nav" in v_lcss_txt) or ("lab-nav" in cur_lesson_js) != ("lab-nav" in v_ljs_txt)))
                 elif ckpt_valid:
-                    ljs_diff = lcss_diff = ecss_diff = False
+                    ljs_diff = lcss_diff = ecss_diff = lab_nav_diff = False
                     v_dir_s = (ROOT / "lessons" / sid / code / f"v{latest_v}") if latest_v else None
                     v_an_s = "_assets" if (v_dir_s and (v_dir_s / "_assets").exists()) else "assets"
                     sjs_diff = bool(v_dir_s and (v_dir_s / v_an_s / "study.js").exists() and (v_dir_s / v_an_s / "study.js").read_text(encoding="utf-8", errors="replace") != cur_study_js)
@@ -739,6 +742,7 @@ def main() -> int:
                     ljs_diff = asset_changed.get("lesson.js", False)
                     lcss_diff = asset_changed.get("lesson.css", False)
                     ecss_diff = asset_changed.get("exam-bank.css", False)
+                    lab_nav_diff = ljs_diff or lcss_diff
                     sjs_diff = scss_diff = False
 
                 # Diff Revision Notes (draft/index.html vs frozen v<latest>/index.html)
@@ -845,23 +849,23 @@ def main() -> int:
                             continue
                         reason = None
                         qkey = None
-                        if (ljs_diff or lcss_diff) and "lab-embed" in ns_item["comps"] and mech_quotas["lab-embed"] > 0:
+                        if (lab_nav_diff or ljs_diff or lcss_diff) and "lab-embed" in ns_item["comps"] and mech_quotas["lab-embed"] > 0:
                             qkey = "lab-embed"
-                            reason = "⚙ Shared JS check: lab-embed (?embed=1)"
-                        elif (ljs_diff or lcss_diff) and "tf" in ns_item["comps"]:
+                            reason = "⚙ Shared JS/CSS: floating Prev / Next slide nav on lab-embed" if lab_nav_diff else "⚙ Shared JS check: lab-embed (?embed=1)"
+                        elif not lab_nav_diff and (ljs_diff or lcss_diff) and "tf" in ns_item["comps"]:
                             if sid == "physics" and mech_quotas["tf-phys"] > 0:
                                 qkey = "tf-phys"
                                 reason = "⚙ Shared JS/CSS check: tf in lesson.js (no bio.js) + .tfbig"
                             elif mech_quotas["tf"] > 0:
                                 qkey = "tf"
                                 reason = "⚙ Shared JS/CSS check: tf in lesson.js + .tfmid/.tfbig"
-                        elif ljs_diff and "gallery" in ns_item["comps"] and mech_quotas["gallery"] > 0:
+                        elif not lab_nav_diff and ljs_diff and "gallery" in ns_item["comps"] and mech_quotas["gallery"] > 0:
                             qkey = "gallery"
                             reason = "⚙ Shared JS check: gallery moved to lesson.js"
                         elif ecss_diff and "examq" in ns_item["comps"] and 'data-parts=' in ns_item["html"] and 'data-view="answer"' in ns_item["html"] and mech_quotas["examq-multi"] > 0:
                             qkey = "examq-multi"
                             reason = "⚙ Shared CSS check: exam-bank.css multi-part spacing"
-                        elif lcss_diff and 'class="frac"' in ns_item["html"] and mech_quotas["frac"] > 0:
+                        elif not lab_nav_diff and lcss_diff and 'class="frac"' in ns_item["html"] and mech_quotas["frac"] > 0:
                             qkey = "frac"
                             reason = "⚙ Shared CSS check: .frac centering in lesson.css"
                         if qkey and reason:
@@ -971,6 +975,42 @@ def main() -> int:
             for d in diffs:
                 print(d)
             return 1
+
+        # Anti-bypass guards: NEVER edit existing frozen v*/ folders in-place or leave a checked deck drifted from draft/
+        bypass_errs = []
+        mod_res = subprocess.run(
+            ["git", "-C", str(ROOT), "diff", "--diff-filter=M", "--name-only", args.base, "--", "lessons/"],
+            capture_output=True, text=True,
+        )
+        if mod_res.returncode == 0:
+            for p in mod_res.stdout.splitlines():
+                if re.match(r"^lessons/(biology|chemistry|physics)/[^/]+/v[^/]+/", p):
+                    bypass_errs.append(f"  ! Frozen file modified in-place vs {args.base}: {p} (edit draft/ only and flip status to draft so Staging Review shows it)")
+        for subj_c in manifest["subjects"]:
+            sid_c = subj_c["id"]
+            for sec_c in subj_c["sections"]:
+                for t_c in sec_c["topics"]:
+                    if t_c.get("status") != "checked":
+                        continue
+                    vers_c = sorted(t_c.get("versions") or [])
+                    if not vers_c:
+                        continue
+                    v_deck = ROOT / "lessons" / sid_c / t_c["code"] / f"v{vers_c[-1]}" / "deck.html"
+                    d_deck = ROOT / "lessons" / sid_c / t_c["code"] / "draft" / "deck.html"
+                    if v_deck.exists() and d_deck.exists():
+                        drift = align_and_diff(
+                            extract_slides(v_deck.read_text(encoding="utf-8", errors="replace")),
+                            extract_slides(d_deck.read_text(encoding="utf-8", errors="replace")),
+                            set(),
+                        )
+                        if drift:
+                            bypass_errs.append(f"  ! {sid_c}/{t_c['code']} is status=checked but draft/deck.html differs from v{vers_c[-1]}/deck.html on {len(drift)} slide(s) — flip status to draft so it shows in Staging Review")
+        if bypass_errs:
+            print("STAGING REVIEW BYPASS DETECTED:")
+            for e in bypass_errs:
+                print(e)
+            return 1
+
         print(f"OK: lessons/diff/data.json is fresh ({len(lessons_out)} lessons match current staging drafts).")
         return 0
 

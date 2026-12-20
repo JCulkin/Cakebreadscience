@@ -56,13 +56,14 @@
               "code": "2b",
               "title": "Cell structure",
               "spec": "2.2–2.4",
-              "status": "checked",
-              "draftUpdated": "2026-12-02",
+              "status": "draft",
+              "draftUpdated": "2026-12-20",
               "versions": [
                 "2026-12-03b"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "checked",
+              "reviewRound": 2
             },
             {
               "code": "2c",
@@ -80,13 +81,14 @@
               "code": "2d",
               "title": "Movement of substances into and out of cells",
               "spec": "2.15–2.17",
-              "status": "checked",
-              "draftUpdated": "2026-12-16",
+              "status": "draft",
+              "draftUpdated": "2026-12-20",
               "versions": [
                 "2026-12-16"
               ],
               "split": true,
-              "studentStatus": "draft"
+              "studentStatus": "draft",
+              "reviewRound": 2
             },
             {
               "code": "2e1",
@@ -116,13 +118,14 @@
               "code": "2f",
               "title": "Respiration",
               "spec": "2.34–2.39",
-              "status": "checked",
-              "draftUpdated": "2026-12-02",
+              "status": "draft",
+              "draftUpdated": "2026-12-20",
               "versions": [
                 "2026-12-03b"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "checked",
+              "reviewRound": 2
             },
             {
               "code": "2g",
@@ -236,25 +239,27 @@
               "code": "1b",
               "title": "Elements, compounds and mixtures",
               "spec": "1.8–1.13",
-              "status": "checked",
+              "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-07",
+              "draftUpdated": "2026-12-20",
               "versions": [
                 "2026-12-09"
-              ]
+              ],
+              "reviewRound": 2
             },
             {
               "code": "1c",
               "title": "Atomic structure",
               "spec": "1.14–1.17",
-              "status": "checked",
+              "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-06",
+              "draftUpdated": "2026-12-20",
               "versions": [
                 "2026-12-07"
-              ]
+              ],
+              "reviewRound": 2
             },
             {
               "code": "1d",
@@ -329,13 +334,14 @@
               "code": "2d",
               "title": "Reactivity series",
               "spec": "2.15–2.21",
-              "status": "checked",
+              "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-07",
+              "draftUpdated": "2026-12-20",
               "versions": [
                 "2026-12-11b"
-              ]
+              ],
+              "reviewRound": 2
             },
             {
               "code": "2e",
@@ -605,13 +611,14 @@
               "code": "8c",
               "title": "Stellar evolution",
               "spec": "8.7–8.10",
-              "status": "checked",
-              "draftUpdated": "2026-12-02",
+              "status": "draft",
+              "draftUpdated": "2026-12-20",
               "versions": [
                 "2026-12-03b"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "checked",
+              "reviewRound": 2
             }
           ]
         }
