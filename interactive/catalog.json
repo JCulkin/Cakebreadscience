@@ -109,13 +109,13 @@
       "subject": "chemistry",
       "url": "/interactive/chemical-tests/",
       "spec": ["C2g", "C2.44", "C2.45", "C2.46", "C2.47", "C2.48", "C2.49", "C2.50"],
-      "status": "live",
+      "status": "staging",
       "gate": "none",
       "leaderboard": false,
       "mobileReady": true,
-      "touchReady": false,
-      "issues": ["Inter font instead of Barlow", "No explicit touch handlers"],
-      "summary": "Deductive virtual lab testing unknown ions with flame tests, NaOH, AgNO3, BaCl2, and HCl/limewater."
+      "touchReady": true,
+      "issues": [],
+      "summary": "Sleek dark-slate Cakebread Chemistry studio for Edexcel IGCSE ion tests (C2.45–2.48): instant bench launch with Career / Cation / Anion / Double modes, animated Canvas apparatus (glowing Bunsen flame tests, droplet + settling NaOH/AgNO3/BaCl2 precipitates, warming NH3 damp red-to-blue litmus, and HCl effervescence bubbling into cloudy limewater), replayable observations log with optional Tips toggle, and tactile clickable cation/anion pills."
     },
     {
       "id": "halogen-lab",

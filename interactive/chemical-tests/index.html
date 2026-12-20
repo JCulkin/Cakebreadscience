@@ -3,1458 +3,1775 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Mystery Solution</title>
+<title>The Mystery Solution — Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #eaf2f0;
-    --bg-deep: #d9e7e3;
-    --surface: #ffffff;
-    --surface-soft: #f4f7f6;
-    --surface-2: #e2eae7;
-    --border: #c8d4d0;
-    --border-strong: #93a7a1;
-    --ink: #15201d;
-    --ink-soft: #3a4a45;
-    --ink-faded: #6b7975;
-    --accent: #0e6e5a;
-    --accent-soft: #d4ebe4;
-    --accent-deep: #074a3c;
-    --success: #16a34a;
-    --success-soft: #dcfce7;
-    --danger: #b91c1c;
-    --danger-soft: #fee2e2;
-    --warning-soft: #fef3c7;
-    --gold: #b89339;
-    --gold-soft: #f5ecd0;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html, body {
-    background: var(--bg);
-    min-height: 100vh;
-    font-family: 'Inter', system-ui, sans-serif;
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  body {
-    padding: 24px;
-    background-image:
-      radial-gradient(circle at 0% 0%, rgba(14, 110, 90, 0.06) 0%, transparent 40%),
-      radial-gradient(circle at 100% 100%, rgba(14, 110, 90, 0.05) 0%, transparent 40%);
-    background-attachment: fixed;
-  }
-
-  .container { max-width: 1300px; margin: 0 auto; }
-
-  /* ------ HEADER ------ */
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 24px;
-    padding-bottom: 18px;
-    border-bottom: 2px solid var(--ink);
-  }
-  @media (max-width: 520px) {
-    body { padding: 12px; }
-    h1 { font-size: 26px; }
-  }
-
-  h1 {
-    font-size: 34px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1;
-  }
-
-  .header-controls {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .mode-pill {
-    background: var(--ink);
-    color: white;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-  }
-
-  .mode-pill.career {
-    background: var(--gold);
-  }
-
-  .career-inline {
-    display: none;
-    align-items: center;
-    gap: 14px;
-    background: var(--gold-soft);
-    border: 1.5px solid var(--gold);
-    border-radius: 999px;
-    padding: 6px 14px 6px 14px;
-  }
-
-  .career-inline-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-  }
-
-  .career-inline-rank {
-    font-size: 14px;
-    font-weight: 700;
-    color: #5e4a1c;
-  }
-
-  .career-inline-stage {
-    font-size: 11px;
-    color: #7a6634;
-    margin-top: 1px;
-  }
-
-  .career-inline-progress {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 130px;
-  }
-
-  .career-inline-progress .career-progress-track {
-    width: 100%;
-    height: 6px;
-    background: rgba(0,0,0,0.1);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .career-inline-progress .career-progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--gold), #d6b35e);
-    transition: width 0.4s ease;
-  }
-
-  .career-inline-progress .career-progress-label {
-    font-size: 10px;
-    color: #7a6634;
-    font-family: 'JetBrains Mono', monospace;
-    text-align: right;
-  }
-
-  /* Toggle */
-  .toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    user-select: none;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-soft);
-  }
-  .toggle input { display: none; }
-  .toggle-track {
-    width: 40px; height: 22px;
-    background: var(--surface-2);
-    border-radius: 999px;
-    position: relative;
-    transition: background 0.2s;
-    border: 1.5px solid var(--border);
-  }
-  .toggle-track::after {
-    content: '';
-    position: absolute; top: 2px; left: 2px;
-    width: 15px; height: 15px;
-    background: white;
-    border-radius: 50%;
-    transition: transform 0.2s;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-  }
-  .toggle input:checked + .toggle-track { background: var(--accent); border-color: var(--accent); }
-  .toggle input:checked + .toggle-track::after { transform: translateX(18px); }
-  .toggle.active { color: var(--ink); }
-
-  /* ------ MODE SELECT MODAL ------ */
-  .mode-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 30, 28, 0.55);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    padding: 20px;
-    backdrop-filter: blur(3px);
-  }
-
-  .mode-card {
-    background: white;
-    padding: 36px 36px 32px;
-    max-width: 560px;
-    width: 100%;
-    border-radius: 12px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    max-height: 90vh;
-    overflow-y: auto;
-  }
-
-  .mode-card h2 {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 6px;
-  }
-
-  .mode-card .sub {
-    font-size: 14px;
-    color: var(--ink-faded);
-    margin-bottom: 22px;
-  }
-
-  .mode-section-title {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faded);
-    margin-top: 18px;
-    margin-bottom: 8px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .mode-section-title:first-child { margin-top: 0; }
-
-  .mode-options { display: flex; flex-direction: column; gap: 10px; }
-
-  .mode-btn {
-    font-family: inherit;
-    background: var(--surface-soft);
-    border: 2px solid var(--border);
-    padding: 16px 18px;
-    cursor: pointer;
-    text-align: left;
-    border-radius: 8px;
-    transition: all 0.15s;
-  }
-
-  .mode-btn:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-
-  .mode-btn.career-btn {
-    border-color: var(--gold);
-    background: var(--gold-soft);
-  }
-  .mode-btn.career-btn:hover {
-    background: #efe1bd;
-    border-color: #8a6c1f;
-  }
-
-  .mode-btn .label {
-    font-size: 16px;
-    font-weight: 700;
-    display: block;
-    margin-bottom: 3px;
-  }
-
-  .mode-btn .desc {
-    font-size: 13px;
-    color: var(--ink-soft);
-    line-height: 1.4;
-  }
-
-  /* ------ NEW LAYOUT ------
-     Two columns:
-       LEFT  (top)  : Sample stage
-       LEFT  (bot)  : Verdict
-       RIGHT (top)  : Reagents
-       RIGHT (bot)  : Observations
-  */
-  .layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    align-items: start;
-  }
-
-  .col { display: flex; flex-direction: column; gap: 22px; }
-
-  @media (max-width: 950px) {
-    .layout { grid-template-columns: 1fr; }
-    h1 { font-size: 26px; }
-  }
-
-  .panel-title {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faded);
-    margin-bottom: 12px;
-  }
-
-  /* ------ SAMPLE STAGE ------ */
-  .sample-stage {
-    background: var(--surface);
-    border: 2px solid var(--border);
-    border-radius: 10px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 340px;
-    box-shadow: 0 2px 10px rgba(15, 30, 28, 0.05);
-  }
-
-  .stage-svg-wrap {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    height: 270px;
-  }
-  .stage-svg-wrap svg { filter: drop-shadow(0 4px 12px rgba(0,0,0,0.12)); }
-
-  .sample-label {
-    margin-top: 14px;
-    text-align: center;
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--ink-soft);
-  }
-
-  /* Animations */
-  .flame-flicker { animation: flicker 0.15s infinite alternate; transform-origin: center bottom; }
-  @keyframes flicker { 0% { transform: scaleY(1) scaleX(1); opacity: 0.92; } 100% { transform: scaleY(1.06) scaleX(0.96); opacity: 1; } }
-  .flame-flicker-slow { animation: flicker-slow 0.32s infinite alternate; transform-origin: center bottom; }
-  @keyframes flicker-slow { 0% { transform: scaleY(1) translateY(0); opacity: 0.85; } 100% { transform: scaleY(1.04) translateY(-1px); opacity: 1; } }
-  @keyframes bubble { 0% { transform: translateY(0) scale(0.6); opacity: 0; } 20% { opacity: 0.7; } 100% { transform: translateY(-100px) scale(1.2); opacity: 0; } }
-  .bubble { animation: bubble 1.4s ease-in infinite; }
-  .precipitate { animation: cloud-in 0.6s ease-out forwards; opacity: 0; }
-  @keyframes cloud-in { 0% { opacity: 0; } 100% { opacity: 1; } }
-  @keyframes wisp { 0% { transform: translateY(0) translateX(0); opacity: 0; } 30% { opacity: 0.6; } 100% { transform: translateY(-80px) translateX(8px); opacity: 0; } }
-  .wisp { animation: wisp 2.2s ease-out infinite; }
-
-  /* ------ REAGENTS ------ */
-  .reagent-panel {
-    background: var(--surface);
-    border: 2px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 20px;
-    box-shadow: 0 2px 10px rgba(15, 30, 28, 0.05);
-  }
-
-  .reagent-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .reagent {
-    font-family: inherit;
-    background: var(--surface-soft);
-    border: 2px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 14px;
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.12s;
-    position: relative;
-  }
-
-  .reagent:hover:not(:disabled) {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    transform: translateY(-1px);
-  }
-
-  .reagent:disabled { opacity: 0.4; cursor: not-allowed; }
-  .reagent.used { background: var(--surface-2); border-color: var(--border); }
-
-  .reagent .formula {
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 600;
-    font-size: 13px;
-    color: var(--ink);
-    display: block;
-  }
-
-  .reagent .name {
-    font-size: 12px;
-    color: var(--ink-faded);
-    display: block;
-    margin-top: 3px;
-  }
-
-  .reagent .tick {
-    position: absolute;
-    top: 6px; right: 8px;
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--success);
-    opacity: 0;
-  }
-
-  .reagent.used .tick { opacity: 1; }
-
-  /* ------ OBSERVATIONS ------ */
-  .observations-panel {
-    background: var(--surface);
-    border: 2px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 20px;
-    box-shadow: 0 2px 10px rgba(15, 30, 28, 0.05);
-  }
-
-  .observations {
-    min-height: 200px;
-    max-height: 340px;
-    overflow-y: auto;
-    padding: 2px 4px;
-  }
-
-  .obs-empty {
-    color: var(--ink-faded);
-    text-align: center;
-    margin-top: 70px;
-    font-size: 14px;
-    font-style: italic;
-  }
-
-  .obs-entry {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-    animation: slidein 0.3s ease-out;
-  }
-  .obs-entry:first-child { padding-top: 0; }
-  .obs-entry:last-child { border-bottom: none; padding-bottom: 0; }
-
-  @keyframes slidein { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
-
-  .obs-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 5px;
-  }
-
-  .obs-test {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--ink);
-  }
-
-  .obs-step {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-faded);
-  }
-
-  .obs-body { font-size: 16px; line-height: 1.45; color: var(--ink); }
-  .obs-body b { font-weight: 700; }
-
-  .obs-tip {
-    margin-top: 7px;
-    padding: 7px 11px;
-    background: var(--warning-soft);
-    border-left: 3px solid #d97706;
-    font-size: 13px;
-    line-height: 1.4;
-    color: #78350f;
-    border-radius: 4px;
-  }
-  .obs-tip::before {
-    content: 'Tip · ';
-    font-weight: 700;
-    text-transform: uppercase;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-  }
-
-  .obs-body .colour-swatch {
-    display: inline-block;
-    width: 14px; height: 14px;
-    border: 1.5px solid var(--ink);
-    vertical-align: middle;
-    margin: 0 4px;
-    border-radius: 3px;
-  }
-
-  /* ------ VERDICT ------ */
-  .verdict {
-    background: white;
-    border: 2px solid var(--ink);
-    border-radius: 10px;
-    padding: 20px 22px;
-    box-shadow: 0 2px 10px rgba(15, 30, 28, 0.05);
-  }
-
-  .verdict h3 {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 12px;
-  }
-
-  .guess-row {
-    display: grid;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .guess-row.two { grid-template-columns: 1fr 1fr; }
-  .guess-row.one { grid-template-columns: 1fr; }
-
-  .guess-row label {
-    display: block;
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--ink-faded);
-    margin-bottom: 5px;
-  }
-
-  select {
-    width: 100%;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    padding: 9px 11px;
-    background: white;
-    border: 1.5px solid var(--border);
-    color: var(--ink);
-    border-radius: 6px;
-    cursor: pointer;
-  }
-  select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-
-  .actions { display: flex; gap: 7px; flex-wrap: wrap; }
-
-  button.primary, button.secondary {
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 9px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.1s;
-    border: 1.5px solid var(--ink);
-  }
-  button.primary { background: var(--ink); color: white; }
-  button.primary:hover { background: #000; }
-  button.secondary { background: white; color: var(--ink); }
-  button.secondary:hover { background: var(--surface-soft); }
-
-  .result {
-    margin-top: 14px;
-    padding: 12px 14px;
-    border-radius: 8px;
-    border: 2px solid;
-    display: none;
-  }
-  .result.show { display: block; animation: slidein 0.3s ease-out; }
-  .result.correct { border-color: var(--success); background: var(--success-soft); }
-  .result.wrong { border-color: var(--danger); background: var(--danger-soft); }
-
-  .result-title {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 5px;
-  }
-  .result.correct .result-title { color: var(--success); }
-  .result.wrong .result-title { color: var(--danger); }
-  .result-body { font-size: 15px; line-height: 1.45; }
-  .result-body .answer {
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 600;
-    background: white;
-    padding: 2px 8px;
-    border-radius: 3px;
-  }
-
-  .score-strip {
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    font-size: 11px;
-    color: var(--ink-faded);
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-  }
-  .score-strip span b { color: var(--ink); font-size: 13px; }
-
-  .flame-result {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 4px;
-    font-weight: 600;
-    color: white;
-  }
-
-  /* Promotion modal */
-  .promo-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 30, 28, 0.65);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 200;
-    padding: 20px;
-    backdrop-filter: blur(4px);
-  }
-  .promo-overlay.show { display: flex; }
-
-  .promo-card {
-    background: white;
-    border: 3px solid var(--gold);
-    border-radius: 14px;
-    padding: 36px 40px;
-    max-width: 480px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
-    animation: promo-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  @keyframes promo-pop {
-    0% { transform: scale(0.7); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
-  }
-
-  .promo-eyebrow {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: var(--gold);
-    margin-bottom: 10px;
-  }
-  .promo-title {
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 10px;
-    line-height: 1.1;
-  }
-  .promo-body {
-    font-size: 15px;
-    color: var(--ink-soft);
-    line-height: 1.5;
-    margin-bottom: 24px;
-  }
-  .promo-body strong { color: var(--ink); font-weight: 600; }
-
-  .promo-final {
-    background: linear-gradient(135deg, var(--gold-soft), white);
-  }
+:root {
+  --bg: #0b0f17;
+  --surface: #121824;
+  --surface-2: #192233;
+  --surface-3: #233047;
+  --line: rgba(255, 255, 255, 0.10);
+  --line-hi: rgba(255, 255, 255, 0.22);
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --dim: #64748b;
+  --chem: #c8001e;
+  --chem-hi: #ff4d63;
+  --good: #22c55e;
+  --good-bg: rgba(34, 197, 94, 0.14);
+  --bad: #f87171;
+  --bad-bg: rgba(248, 113, 113, 0.14);
+  --gold: #facc15;
+  --gold-bg: rgba(250, 204, 21, 0.12);
+  --cyan: #38bdf8;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 68% 48% at 18% 8%, rgba(200, 0, 30, 0.11), transparent 65%),
+    radial-gradient(ellipse 58% 48% at 86% 92%, rgba(56, 189, 248, 0.09), transparent 65%),
+    var(--bg);
+}
+
+button { font-family: inherit; color: inherit; }
+.hidden { display: none !important; }
+
+/* ── Top HUD Bar ── */
+.topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 18px;
+  background: rgba(11, 15, 23, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-hi);
+  text-decoration: none;
+  flex: none;
+  transition: border-color 0.14s, background 0.14s;
+}
+.home-btn:hover { border-color: #fff; background: var(--surface-3); }
+.home-btn img { width: 20px; height: 20px; display: block; border-radius: 4px; }
+
+.c2g-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, var(--chem-hi), var(--chem));
+  color: #fff;
+  font: 900 17px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.4px;
+  box-shadow: 0 2px 10px rgba(200, 0, 30, 0.35);
+  flex: none;
+}
+.brand h1 {
+  margin: 0;
+  font: 900 23px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mode-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  gap: 3px;
+}
+.mode-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+.mode-tab:hover { color: #fff; }
+.mode-tab.on {
+  background: var(--chem);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(200, 0, 30, 0.4);
+}
+.mode-tab.on[data-mode="career"] {
+  background: linear-gradient(135deg, #eab308, #ca8a04);
+  color: #0b0f17;
+  box-shadow: 0 2px 10px rgba(234, 179, 8, 0.38);
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tips-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-hi);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
+  white-space: nowrap;
+}
+.tips-btn:hover { color: #fff; border-color: #fff; }
+.tips-btn.on {
+  background: rgba(250, 204, 21, 0.18);
+  border-color: var(--gold);
+  color: #fde68a;
+}
+.tips-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dim);
+}
+.tips-btn.on .tips-dot {
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.spec-pill {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+/* Embedded iframe mode (e.g. lesson lab-embed) */
+body.embedded .home-btn,
+body.embedded .spec-pill { display: none !important; }
+body.embedded { height: 100vh; overflow: hidden; }
+body.embedded .topbar { padding: 6px 14px; }
+body.embedded .main { padding: 8px 14px 12px; overflow: hidden; }
+body.embedded .col { gap: 10px; }
+body.embedded .card { padding: 10px 13px; }
+body.embedded .stage-box { min-height: 170px; height: 185px; }
+body.embedded .verdict-card { gap: 8px; }
+body.embedded .ion-btn { padding: 5px 4px; }
+body.embedded .btn-primary,
+body.embedded .btn-ghost { padding: 7px 12px; font-size: 13.5px; }
+body.embedded .result-banner { padding: 8px 11px; }
+body.embedded .obs-list { max-height: 250px; }
+
+/* ── Career Bar ── */
+.career-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(250, 204, 21, 0.14), rgba(18, 24, 36, 0.85));
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.career-left {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.career-rank {
+  font: 900 20px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.4px;
+  color: #fde68a;
+  text-transform: uppercase;
+}
+.career-stage {
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+.career-prog {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 190px;
+}
+.career-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.career-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #eab308, #fde047);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.career-lbl {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #fde68a;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── Main Layout ── */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.96fr);
+  gap: 16px;
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(25, 34, 51, 0.64), rgba(18, 24, 36, 0.94));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.kicker {
+  font: 800 12px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Left Top: Live Apparatus Stage ── */
+.stage-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sample-pill {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e2e8f0;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-hi);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.sample-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  background: #e2e8f0;
+}
+
+.stage-box {
+  position: relative;
+  width: 100%;
+  min-height: 255px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: radial-gradient(circle at 50% 52%, #182336 0%, #0d121c 80%);
+  overflow: hidden;
+}
+.stage-box canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.stage-caption {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(11, 15, 23, 0.82);
+  border: 1px solid var(--line-hi);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+  pointer-events: none;
+}
+
+/* ── Left Bottom: Tactile Verdict Card ── */
+.verdict-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.verdict-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.score-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.spill {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.spill b { color: #fff; }
+.spill.ok b { color: var(--good); }
+
+.ion-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ion-grid {
+  display: grid;
+  gap: 6px;
+}
+.ion-grid.cat-grid { grid-template-columns: repeat(4, 1fr); }
+.ion-grid.an-grid  { grid-template-columns: repeat(5, 1fr); }
+
+.ion-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 7px 4px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color 0.13s, background 0.13s, transform 0.1s;
+  min-width: 0;
+}
+.ion-btn:hover:not(:disabled) { border-color: var(--line-hi); background: var(--surface-3); transform: translateY(-1px); }
+.ion-btn.on {
+  border-color: var(--chem-hi);
+  background: rgba(200, 0, 30, 0.24);
+  box-shadow: 0 0 0 1px rgba(255, 77, 99, 0.28);
+}
+.ion-btn.correct { border-color: var(--good); background: var(--good-bg); }
+.ion-btn.wrong   { border-color: var(--bad); background: var(--bad-bg); }
+.ion-btn:disabled { cursor: default; }
+.ion-sym {
+  font: 900 17px/1.05 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.3px;
+  color: #fff;
+}
+.ion-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  flex: 1 1 120px;
+  border: none;
+  background: var(--chem);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s, transform 0.1s;
+}
+.btn-primary:hover { background: var(--chem-hi); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-ghost {
+  border: 1px solid var(--line-hi);
+  background: var(--surface-2);
+  color: #e2e8f0;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+.btn-ghost:hover { border-color: #fff; background: var(--surface-3); }
+
+.result-banner {
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1.5px solid var(--line);
+  display: none;
+}
+.result-banner.show { display: block; }
+.result-banner.correct { border-color: rgba(34, 197, 94, 0.55); background: var(--good-bg); }
+.result-banner.wrong   { border-color: rgba(248, 113, 113, 0.55); background: var(--bad-bg); }
+.res-head {
+  font: 900 17px/1.1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.result-banner.correct .res-head { color: var(--good); }
+.result-banner.wrong   .res-head { color: var(--bad); }
+.res-body {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #e2e8f0;
+  line-height: 1.38;
+}
+.res-formula {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: rgba(11, 15, 23, 0.65);
+  border: 1px solid var(--line-hi);
+  font-weight: 800;
+  color: #fff;
+}
+
+/* ── Right Top: Reagent Test Bench ── */
+.tests-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.reagent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.reagent-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  transition: border-color 0.14s, background 0.14s, transform 0.1s;
+}
+.reagent-btn:hover { border-color: var(--line-hi); background: var(--surface-3); transform: translateY(-1px); }
+.reagent-btn.used {
+  background: rgba(18, 24, 36, 0.72);
+  border-color: rgba(34, 197, 94, 0.35);
+}
+.reagent-btn.viewing {
+  border-color: var(--chem-hi);
+  background: rgba(200, 0, 30, 0.18);
+  box-shadow: 0 0 0 1px rgba(255, 77, 99, 0.25);
+}
+.r-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.r-form {
+  font: 800 15px/1.1 'Barlow', sans-serif;
+  color: #fff;
+}
+.r-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--muted);
+}
+.reagent-btn.used .r-badge {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.r-sub {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ── Right Bottom: Observations Log ── */
+.obs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 210px;
+}
+.obs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.obs-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 330px;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+.obs-list::-webkit-scrollbar { width: 6px; }
+.obs-list::-webkit-scrollbar-track { background: transparent; }
+.obs-list::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.32); border-radius: 999px; }
+.obs-list::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+.obs-empty {
+  margin: auto;
+  text-align: center;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 28px 12px;
+}
+.obs-item {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: rgba(11, 15, 23, 0.55);
+  border-radius: 10px;
+  padding: 9px 11px;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+.obs-item:hover { border-color: var(--line-hi); background: rgba(25, 34, 51, 0.7); }
+.obs-item.active { border-color: var(--chem-hi); }
+.obs-row1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.obs-name {
+  font: 800 12px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.obs-step {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.obs-text {
+  margin-top: 4px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.swatch {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  flex: none;
+}
+.flame-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.obs-tip {
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border-left: 3px solid var(--gold);
+  background: var(--gold-bg);
+  font-size: 12.5px;
+  color: #fde68a;
+  line-height: 1.35;
+}
+
+/* ── Promotion Modal (Career Mode) ── */
+.promo-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 14, 0.76);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 18px;
+}
+.promo-overlay.show { display: flex; }
+.promo-card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(160deg, #192233, #0e1420);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  padding: 28px 26px 24px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.promo-kick {
+  font: 800 13px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.promo-title {
+  margin: 8px 0 8px;
+  font: 900 32px/1.05 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  color: #fff;
+}
+.promo-body {
+  font-size: 15px;
+  color: #cbd5e1;
+  line-height: 1.45;
+  margin-bottom: 20px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 920px) {
+  .studio { grid-template-columns: 1fr; }
+  .obs-list { max-height: 260px; }
+}
+@media (max-width: 640px) {
+  .topbar { padding: 8px 10px; gap: 6px; flex-wrap: wrap; }
+  .brand { gap: 6px; }
+  .home-btn { width: 28px; height: 28px; border-radius: 7px; }
+  .home-btn img { width: 17px; height: 17px; }
+  .c2g-badge { display: none; }
+  .brand h1 { font-size: 18px; }
+  .spec-pill { display: none; }
+  .mode-tabs { order: 3; width: 100%; justify-content: space-between; }
+  .mode-tab { flex: 1; padding: 6px 6px; font-size: 12.5px; text-align: center; }
+  .tips-btn { padding: 5px 10px; font-size: 12.5px; }
+  .main { padding: 10px 10px 24px; }
+  .card { padding: 12px 12px; border-radius: 14px; }
+  .stage-box { min-height: 225px; }
+  .ion-grid.cat-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .ion-grid.an-grid  { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .ion-btn { padding: 6px 2px; }
+  .ion-sym { font-size: 15.5px; }
+  .ion-name { font-size: 10px; }
+  .reagent-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .reagent-btn { padding: 8px 9px; }
+  .r-form { font-size: 13.5px; }
+  .r-sub { font-size: 11px; }
+}
 </style>
 </head>
 <body>
 
-<!-- MODE SELECT -->
-<div class="mode-overlay" id="mode-overlay">
-  <div class="mode-card">
-    <h2>The Mystery Solution</h2>
-    <div class="sub">Choose how you'd like to play</div>
-
-    <div class="mode-section-title">Career mode</div>
-    <div class="mode-options">
-      <button class="mode-btn career-btn" data-mode="career">
-        <span class="label">🎓 Career mode</span>
-        <span class="desc">Start as a graduate chemist. Solve cases to earn promotions: PhD researcher, senior chemist, principal investigator, professor. Each rank unlocks harder challenges.</span>
-      </button>
-    </div>
-
-    <div class="mode-section-title">Free play</div>
-    <div class="mode-options">
-      <button class="mode-btn" data-mode="cation">
-        <span class="label">Cation only</span>
-        <span class="desc">Identify one cation. Nitrate is the counter-ion. 8 possibilities.</span>
-      </button>
-      <button class="mode-btn" data-mode="anion">
-        <span class="label">Anion only</span>
-        <span class="desc">Identify one anion. Sodium is the counter-ion. 5 possibilities.</span>
-      </button>
-      <button class="mode-btn" data-mode="both">
-        <span class="label">Cation and anion</span>
-        <span class="desc">Both unknown. Identify both.</span>
-      </button>
-    </div>
+<header class="topbar hud-top">
+  <div class="brand">
+    <a class="home-btn" href="/" title="Cakebread Science Home" aria-label="Cakebread Science Home"><img src="/favicon.png" alt="Home"></a>
+    <span class="c2g-badge">2g</span>
+    <h1>Mystery Solution</h1>
   </div>
-</div>
 
-<!-- PROMOTION MODAL -->
+  <nav class="mode-tabs" id="mode-tabs" role="tablist" aria-label="Mode">
+    <button type="button" class="mode-tab" data-mode="career" role="tab" aria-selected="false">Career</button>
+    <button type="button" class="mode-tab" data-mode="cation" role="tab" aria-selected="false">Cation</button>
+    <button type="button" class="mode-tab" data-mode="anion" role="tab" aria-selected="false">Anion</button>
+    <button type="button" class="mode-tab on" data-mode="both" role="tab" aria-selected="true">Double</button>
+  </nav>
+
+  <div class="top-right">
+    <button type="button" class="tips-btn" id="btn-tips" aria-pressed="false">
+      <span class="tips-dot"></span><span>Tips</span>
+    </button>
+    <span class="spec-pill">IGCSE C2.45–2.48</span>
+  </div>
+</header>
+
+<!-- Career promotion modal -->
 <div class="promo-overlay" id="promo-overlay">
-  <div class="promo-card" id="promo-card">
-    <div class="promo-eyebrow" id="promo-eyebrow">Promotion</div>
+  <div class="promo-card">
+    <div class="promo-kick" id="promo-kick">Promotion</div>
     <div class="promo-title" id="promo-title"></div>
     <div class="promo-body" id="promo-body"></div>
-    <button class="primary" id="promo-continue">Continue</button>
+    <button type="button" class="btn-primary" id="promo-ok" style="width:100%">Continue</button>
   </div>
 </div>
 
-<div class="container">
+<main class="main">
 
-  <header>
-    <h1>The Mystery Solution</h1>
-    <div class="header-controls">
-      <span class="mode-pill" id="mode-badge">DOUBLE</span>
-
-      <!-- Career info: rank, stage, progress — all inline in the top bar -->
-      <div class="career-inline" id="career-inline" style="display:none;">
-        <div class="career-inline-text">
-          <span class="career-inline-rank" id="career-rank-line">🎓 Graduate Chemist</span>
-          <span class="career-inline-stage" id="career-stage-line">Stage 1 of 5 — anion identification</span>
-        </div>
-        <div class="career-inline-progress">
-          <div class="career-progress-track">
-            <div class="career-progress-fill" id="career-progress-fill" style="width: 0%"></div>
-          </div>
-          <div class="career-progress-label" id="career-progress-label">0 / 3 cases solved</div>
-        </div>
-      </div>
-
-      <label class="toggle" id="tips-toggle-label">
-        <input type="checkbox" id="tips-toggle">
-        <span class="toggle-track"></span>
-        <span>Tips</span>
-      </label>
+  <div class="career-bar hidden" id="career-bar">
+    <div class="career-left">
+      <span class="career-rank" id="c-rank">Graduate Chemist</span>
+      <span class="career-stage" id="c-stage">Stage 1 of 5 · Anions</span>
     </div>
-  </header>
+    <div class="career-prog">
+      <div class="career-track"><div class="career-fill" id="c-fill"></div></div>
+      <span class="career-lbl" id="c-lbl">0 / 3</span>
+    </div>
+  </div>
 
-  <div class="layout">
+  <div class="studio">
 
-    <!-- LEFT COLUMN: sample stage + verdict -->
+    <!-- LEFT COLUMN: Animated Bench + Verdict -->
     <div class="col">
-      <section>
-        <div class="panel-title">Sample</div>
-        <div class="sample-stage">
-          <div class="stage-svg-wrap" id="stage"></div>
-          <div class="sample-label" id="sample-desc">A colourless aqueous solution.</div>
+      <section class="card stage-card" aria-label="Sample apparatus">
+        <div class="stage-head">
+          <span class="kicker">Bench apparatus</span>
+          <span class="sample-pill">
+            <span class="sample-swatch" id="sample-swatch"></span>
+            <span id="sample-desc">Colourless solution</span>
+          </span>
+        </div>
+        <div class="stage-box">
+          <canvas id="lab-cv" aria-label="Animated chemical test apparatus"></canvas>
+          <span class="stage-caption" id="stage-cap">Initial sample</span>
         </div>
       </section>
 
-      <section>
-        <div class="verdict">
-          <h3>Submit verdict</h3>
-          <div class="guess-row" id="guess-row"></div>
-          <div class="actions">
-            <button class="primary" id="submit-btn">Submit</button>
-            <button class="secondary" id="new-btn">New case</button>
-            <button class="secondary" id="change-mode-btn">Change mode</button>
-            <button class="secondary" id="reveal-btn">Reveal</button>
+      <section class="card verdict-card" aria-label="Identify ions">
+        <div class="verdict-top">
+          <span class="kicker" id="verdict-kicker">Identify cation &amp; anion</span>
+          <div class="score-row">
+            <span class="spill ok">Solved <b id="sc-solved">0</b></span>
+            <span class="spill">Tests <b id="sc-tests">0</b></span>
           </div>
-          <div class="result" id="result">
-            <div class="result-title" id="result-title"></div>
-            <div class="result-body" id="result-body"></div>
-          </div>
-          <div class="score-strip">
-            <span>Solved: <b id="score-solved">0</b></span>
-            <span>Attempted: <b id="score-attempts">0</b></span>
-            <span>Tests this case: <b id="score-tests">0</b></span>
-          </div>
+        </div>
+
+        <div class="ion-group" id="cat-group">
+          <span class="kicker" style="font-size:11px">Cation (+)</span>
+          <div class="ion-grid cat-grid" id="cat-grid"></div>
+        </div>
+
+        <div class="ion-group" id="an-group">
+          <span class="kicker" style="font-size:11px">Anion (−)</span>
+          <div class="ion-grid an-grid" id="an-grid"></div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" id="btn-submit">Check verdict</button>
+          <button type="button" class="btn-ghost" id="btn-reveal">Reveal</button>
+          <button type="button" class="btn-ghost" id="btn-new">↻ New case</button>
+        </div>
+
+        <div class="result-banner" id="res-banner">
+          <div class="res-head" id="res-head"></div>
+          <div class="res-body" id="res-body"></div>
         </div>
       </section>
     </div>
 
-    <!-- RIGHT COLUMN: reagents + observations -->
+    <!-- RIGHT COLUMN: Reagent Tests + Observations -->
     <div class="col">
-      <section>
-        <div class="panel-title">Tests</div>
-        <div class="reagent-panel">
-          <div class="reagent-grid" id="reagents"></div>
+      <section class="card tests-card" aria-label="Chemical tests">
+        <div class="stage-head">
+          <span class="kicker">Run tests</span>
+          <span style="font-size:12px;color:var(--dim);font-weight:600">Tap any used test to replay</span>
         </div>
+        <div class="reagent-grid" id="reagent-grid"></div>
       </section>
 
-      <section>
-        <div class="panel-title">Observations</div>
-        <div class="observations-panel">
-          <div class="observations" id="observations">
-            <div class="obs-empty">No tests performed yet. Pick a reagent to begin.</div>
-          </div>
+      <section class="card obs-card" aria-label="Observations log">
+        <div class="obs-head">
+          <span class="kicker">Observations</span>
+          <span id="obs-count" style="font-size:12px;color:var(--dim);font-weight:700;font-variant-numeric:tabular-nums">0 tests</span>
+        </div>
+        <div class="obs-list" id="obs-list">
+          <div class="obs-empty">Pick a test above to examine the mystery solution.</div>
         </div>
       </section>
     </div>
 
   </div>
-
-</div>
+</main>
 
 <script>
-  // ============================================================
-  // CHEMISTRY MODEL — Edexcel IGCSE Science (Double Award)
-  // ============================================================
+(function () {
+  'use strict';
 
+  const $ = id => document.getElementById(id);
+
+  /* ===========================================================
+     EDEXCEL IGCSE DOUBLE AWARD CHEMISTRY MODEL (C2.45 – C2.48)
+     =========================================================== */
   const CATIONS = {
-    NH4:  { name: 'ammonium',     symbol: 'NH₄⁺',  flame: null,         flameHex: null,      solnTint: '#e8eef0' },
-    Cu2:  { name: 'copper(II)',   symbol: 'Cu²⁺',  flame: 'blue-green', flameHex: '#2dafa0', solnTint: '#a8d0e0' },
-    Fe2:  { name: 'iron(II)',     symbol: 'Fe²⁺',  flame: null,         flameHex: null,      solnTint: '#b8d8b0' },
-    Fe3:  { name: 'iron(III)',    symbol: 'Fe³⁺',  flame: null,         flameHex: null,      solnTint: '#d8b878' },
-    Li:   { name: 'lithium',      symbol: 'Li⁺',   flame: 'red',        flameHex: '#c8341b', solnTint: '#e8eef0' },
-    Na:   { name: 'sodium',       symbol: 'Na⁺',   flame: 'yellow',     flameHex: '#e8c12a', solnTint: '#e8eef0' },
-    K:    { name: 'potassium',    symbol: 'K⁺',    flame: 'lilac',      flameHex: '#a473c8', solnTint: '#e8eef0' },
-    Ca:   { name: 'calcium',      symbol: 'Ca²⁺',  flame: 'orange-red', flameHex: '#e0651c', solnTint: '#e8eef0' }
+    Li:  { sym: 'Li⁺',   name: 'lithium',    flame: 'red',        flameHex: '#ef233c', flameInner: '#ff9ebb', tint: [226, 238, 248], tintAlpha: 0.24, desc: 'Colourless solution',   sw: '#e2eef8' },
+    Na:  { sym: 'Na⁺',   name: 'sodium',     flame: 'yellow',     flameHex: '#facc15', flameInner: '#fef9c3', tint: [226, 238, 248], tintAlpha: 0.24, desc: 'Colourless solution',   sw: '#e2eef8' },
+    K:   { sym: 'K⁺',    name: 'potassium',  flame: 'lilac',      flameHex: '#c084fc', flameInner: '#f3e8ff', tint: [226, 238, 248], tintAlpha: 0.24, desc: 'Colourless solution',   sw: '#e2eef8' },
+    Ca:  { sym: 'Ca²⁺',  name: 'calcium',    flame: 'orange-red', flameHex: '#f97316', flameInner: '#fed7aa', tint: [226, 238, 248], tintAlpha: 0.24, desc: 'Colourless solution',   sw: '#e2eef8' },
+    Cu2: { sym: 'Cu²⁺',  name: 'copper(II)', flame: 'blue-green', flameHex: '#14b8a6', flameInner: '#99f6e4', tint: [56, 189, 248],  tintAlpha: 0.42, desc: 'Pale blue solution',    sw: '#38bdf8' },
+    Fe2: { sym: 'Fe²⁺',  name: 'iron(II)',   flame: null,         flameHex: null,      flameInner: null,      tint: [134, 212, 134], tintAlpha: 0.40, desc: 'Pale green solution',   sw: '#86d486' },
+    Fe3: { sym: 'Fe³⁺',  name: 'iron(III)',  flame: null,         flameHex: null,      flameInner: null,      tint: [217, 152, 62],  tintAlpha: 0.48, desc: 'Yellow-brown solution', sw: '#d9983e' },
+    NH4: { sym: 'NH₄⁺',  name: 'ammonium',   flame: null,         flameHex: null,      flameInner: null,      tint: [226, 238, 248], tintAlpha: 0.24, desc: 'Colourless solution',   sw: '#e2eef8' }
   };
 
   const ANIONS = {
-    Cl:   { name: 'chloride',  symbol: 'Cl⁻'  },
-    Br:   { name: 'bromide',   symbol: 'Br⁻'  },
-    I:    { name: 'iodide',    symbol: 'I⁻'   },
-    SO4:  { name: 'sulfate',   symbol: 'SO₄²⁻' },
-    CO3:  { name: 'carbonate', symbol: 'CO₃²⁻' }
+    Cl:  { sym: 'Cl⁻',    name: 'chloride'  },
+    Br:  { sym: 'Br⁻',    name: 'bromide'   },
+    I:   { sym: 'I⁻',     name: 'iodide'    },
+    SO4: { sym: 'SO₄²⁻',  name: 'sulfate'   },
+    CO3: { sym: 'CO₃²⁻',  name: 'carbonate' }
   };
 
-  function isSoluble(catKey, anKey) {
-    if (catKey === 'Na' || catKey === 'K' || catKey === 'NH4') return true;
-    if (anKey === 'CO3') return false;
-    if (anKey === 'SO4' && catKey === 'Ca') return false;
+  const CAT_KEYS = ['Li', 'Na', 'K', 'Ca', 'Cu2', 'Fe2', 'Fe3', 'NH4'];
+  const AN_KEYS  = ['Cl', 'Br', 'I', 'SO4', 'CO3'];
+
+  const REAGENTS = [
+    { key: 'flame',       label: 'Flame test',         sub: 'Nichrome wire in blue flame', kind: 'cation' },
+    { key: 'NaOH-little', label: 'NaOH (few drops)',   sub: 'Precipitate test for metals', kind: 'cation' },
+    { key: 'NaOH-excess', label: 'NaOH + warm',        sub: 'Damp red litmus (NH₃)',       kind: 'cation' },
+    { key: 'AgNO3',       label: 'HNO₃ then AgNO₃',    sub: 'Acidified silver nitrate',    kind: 'anion'  },
+    { key: 'BaCl2',       label: 'HCl then BaCl₂',     sub: 'Acidified barium chloride',   kind: 'anion'  },
+    { key: 'HCl',         label: 'Dilute HCl',         sub: 'Bubble gas into limewater',   kind: 'anion'  }
+  ];
+
+  const CAREER_RANKS = [
+    { name: 'Graduate Chemist',       kind: 'anion',  target: 3, blurb: 'Start on sodium salts — deduce the unknown anion from precipitate and gas tests.' },
+    { name: 'Research Chemist',       kind: 'cation', target: 4, blurb: 'Now identify unknown cations in nitrate solutions using flame tests and NaOH.' },
+    { name: 'PhD Researcher',         kind: 'both',   target: 4, blurb: 'Both ions are unknown. Combine cation and anion evidence to solve each compound.' },
+    { name: 'Senior Chemist',         kind: 'both',   target: 5, catPool: ['NH4', 'Fe2', 'Fe3', 'Cu2'], blurb: 'Tricky precipitating & ammonium cations only — watch NaOH precipitates and litmus carefully.' },
+    { name: 'Principal Investigator', kind: 'both',   target: 5, catPool: ['Li', 'Na', 'K', 'Ca', 'NH4'], blurb: 'Colourless solutions only — zero colour shortcuts. Rely purely on your tests.' },
+    { name: 'Professor',              kind: null,     target: 0, blurb: 'Qualitative analysis mastered. Free-play double cases unlocked.' }
+  ];
+
+  function isSoluble(cat, an) {
+    if (cat === 'Na' || cat === 'K' || cat === 'NH4') return true;
+    if (an === 'CO3') return false;
+    if (an === 'SO4' && cat === 'Ca') return false;
     return true;
   }
 
-  // 'tests' is which kind of ion this test informs on.
-  // Cation tests: NaOH precipitate, NaOH excess+warm for ammonium, flame test.
-  // Anion tests: AgNO₃ for halides, BaCl₂ for sulfate, HCl for carbonate.
-  const REAGENTS = [
-    { key: 'NaOH-little', formula: 'NaOH (a few drops)',  name: 'sodium hydroxide solution',  tests: 'cation' },
-    { key: 'NaOH-excess', formula: 'NaOH excess + warm',  name: 'excess NaOH, warmed',        tests: 'cation' },
-    { key: 'flame',       formula: 'flame test',          name: 'nichrome wire in blue flame', tests: 'cation' },
-    { key: 'AgNO3',       formula: 'HNO₃ then AgNO₃',     name: 'acidified silver nitrate',   tests: 'anion'  },
-    { key: 'BaCl2',       formula: 'HCl then BaCl₂',      name: 'acidified barium chloride',  tests: 'anion'  },
-    { key: 'HCl',         formula: 'dilute HCl',          name: 'dilute hydrochloric acid',   tests: 'anion'  }
-  ];
-
-  function performTest(reagent, cat, an) {
-    if (reagent === 'NaOH-little') {
-      switch (cat) {
-        case 'Cu2': return { test: 'NaOH (few drops)', obs: 'A <b>blue</b> precipitate forms.', tip: 'Blue precipitate with NaOH indicates Cu²⁺ (copper(II) hydroxide).', swatch: '#3a7ad6', visual: { kind: 'vial', tint: '#a8d0e0', precip: '#3a7ad6' } };
-        case 'Fe2': return { test: 'NaOH (few drops)', obs: 'A <b>green</b> precipitate forms.', tip: 'Dirty green precipitate with NaOH indicates Fe²⁺ (iron(II) hydroxide).', swatch: '#4a7a4a', visual: { kind: 'vial', tint: '#b8d8b0', precip: '#4a7a4a' } };
-        case 'Fe3': return { test: 'NaOH (few drops)', obs: 'A <b>red-brown</b> precipitate forms.', tip: 'Red-brown precipitate with NaOH indicates Fe³⁺ (iron(III) hydroxide).', swatch: '#8b3a1a', visual: { kind: 'vial', tint: '#d8b878', precip: '#8b3a1a' } };
-        case 'NH4': return { test: 'NaOH (few drops)', obs: 'No precipitate. Solution remains clear.', tip: 'No precipitate could mean NH₄⁺, Na⁺, K⁺, Li⁺ or Ca²⁺ — try warming with excess NaOH to test for ammonium.', swatch: null, visual: { kind: 'vial' } };
-        default:    return { test: 'NaOH (few drops)', obs: 'No precipitate. Solution remains clear.', tip: 'No precipitate with NaOH rules out Cu²⁺, Fe²⁺ and Fe³⁺.', swatch: null, visual: { kind: 'vial' } };
+  function runChemistry(reagent, cat, an) {
+    const C = CATIONS[cat];
+    if (reagent === 'flame') {
+      if (C.flame) {
+        const tips = {
+          'red': 'Red flame confirms Li⁺ (lithium).',
+          'yellow': 'Yellow flame confirms Na⁺ (sodium).',
+          'lilac': 'Lilac flame confirms K⁺ (potassium).',
+          'orange-red': 'Orange-red flame confirms Ca²⁺ (calcium).',
+          'blue-green': 'Blue-green flame confirms Cu²⁺ (copper(II)).'
+        };
+        return {
+          title: 'Flame test',
+          html: `Flame burns <span class="flame-tag" style="background:${C.flameHex}">${C.flame}</span>`,
+          tip: tips[C.flame],
+          caption: `Flame test · ${C.flame}`,
+          visual: { kind: 'flame', col: C.flameHex, inner: C.flameInner, hasColour: true }
+        };
       }
+      return {
+        title: 'Flame test',
+        html: 'No distinctive flame colour (stays pale blue).',
+        tip: 'Rules out Li⁺, Na⁺, K⁺, Ca²⁺ and Cu²⁺ → must be NH₄⁺, Fe²⁺ or Fe³⁺.',
+        caption: 'Flame test · no colour',
+        visual: { kind: 'flame', col: '#3b82f6', inner: '#93c5fd', hasColour: false }
+      };
+    }
+
+    if (reagent === 'NaOH-little') {
+      if (cat === 'Cu2') return { title: 'NaOH (few drops)', html: '<span class="swatch" style="background:#2563eb"></span><b>Blue</b> precipitate forms.', tip: 'Blue Cu(OH)₂ precipitate confirms Cu²⁺.', caption: 'NaOH · blue precipitate', visual: { kind: 'tube', tint: C.tint, tintAlpha: C.tintAlpha, precip: [37, 99, 235], dense: true } };
+      if (cat === 'Fe2') return { title: 'NaOH (few drops)', html: '<span class="swatch" style="background:#3d7a47"></span><b>Green</b> precipitate forms.', tip: 'Green Fe(OH)₂ precipitate confirms Fe²⁺.', caption: 'NaOH · green precipitate', visual: { kind: 'tube', tint: C.tint, tintAlpha: C.tintAlpha, precip: [61, 122, 71], dense: true } };
+      if (cat === 'Fe3') return { title: 'NaOH (few drops)', html: '<span class="swatch" style="background:#a34118"></span><b>Red-brown</b> precipitate forms.', tip: 'Red-brown Fe(OH)₃ precipitate confirms Fe³⁺.', caption: 'NaOH · red-brown precipitate', visual: { kind: 'tube', tint: C.tint, tintAlpha: C.tintAlpha, precip: [163, 65, 24], dense: true } };
+      return {
+        title: 'NaOH (few drops)',
+        html: 'No precipitate — solution stays clear.',
+        tip: cat === 'NH4'
+          ? 'No precipitate rules out Cu²⁺, Fe²⁺, Fe³⁺ — warm with NaOH to check for NH₄⁺.'
+          : 'No precipitate rules out Cu²⁺, Fe²⁺ and Fe³⁺.',
+        caption: 'NaOH · no precipitate',
+        visual: { kind: 'tube', tint: C.tint, tintAlpha: C.tintAlpha, precip: null }
+      };
     }
 
     if (reagent === 'NaOH-excess') {
       if (cat === 'NH4') {
-        return { test: 'NaOH excess, warmed', obs: 'A pungent gas is evolved. Damp red litmus paper turns <b>blue</b>.', tip: 'Gas that turns damp red litmus blue is ammonia (NH₃) — confirms NH₄⁺.', swatch: '#cfd6a8', visual: { kind: 'gas', vapour: '#cfd6a8' } };
+        return {
+          title: 'NaOH + warm',
+          html: '<span class="swatch" style="background:#3b82f6"></span>Pungent gas turns damp red litmus <b>blue</b>.',
+          tip: 'Ammonia gas (NH₃) turns damp red litmus blue — confirms NH₄⁺.',
+          caption: 'Warm NaOH · litmus turns blue (NH₃)',
+          visual: { kind: 'litmus', tint: C.tint, tintAlpha: C.tintAlpha, positive: true }
+        };
       }
-      switch (cat) {
-        case 'Cu2': return { test: 'NaOH excess, warmed', obs: 'Blue precipitate (as before). No gas evolved.', tip: null, swatch: '#3a7ad6', visual: { kind: 'vial', tint: '#a8d0e0', precip: '#3a7ad6' } };
-        case 'Fe2': return { test: 'NaOH excess, warmed', obs: 'Green precipitate (as before). No gas evolved.', tip: null, swatch: '#4a7a4a', visual: { kind: 'vial', tint: '#b8d8b0', precip: '#4a7a4a' } };
-        case 'Fe3': return { test: 'NaOH excess, warmed', obs: 'Red-brown precipitate (as before). No gas evolved.', tip: null, swatch: '#8b3a1a', visual: { kind: 'vial', tint: '#d8b878', precip: '#8b3a1a' } };
-        default:    return { test: 'NaOH excess, warmed', obs: 'No precipitate, no gas evolved.', tip: 'No ammonia gas rules out NH₄⁺.', swatch: null, visual: { kind: 'vial' } };
+      const pMap = {
+        Cu2: { col: [37, 99, 235], sw: '#2563eb', name: 'Blue precipitate; no gas.' },
+        Fe2: { col: [61, 122, 71], sw: '#3d7a47', name: 'Green precipitate; no gas.' },
+        Fe3: { col: [163, 65, 24], sw: '#a34118', name: 'Red-brown precipitate; no gas.' }
+      };
+      if (pMap[cat]) {
+        return {
+          title: 'NaOH + warm',
+          html: `<span class="swatch" style="background:${pMap[cat].sw}"></span>${pMap[cat].name} Litmus stays red.`,
+          tip: 'No ammonia gas rules out NH₄⁺.',
+          caption: 'Warm NaOH · no ammonia',
+          visual: { kind: 'litmus', tint: C.tint, tintAlpha: C.tintAlpha, precip: pMap[cat].col, positive: false }
+        };
       }
+      return {
+        title: 'NaOH + warm',
+        html: 'No gas evolved — damp red litmus stays <b>red</b>.',
+        tip: 'No ammonia gas rules out NH₄⁺.',
+        caption: 'Warm NaOH · litmus stays red',
+        visual: { kind: 'litmus', tint: C.tint, tintAlpha: C.tintAlpha, positive: false }
+      };
     }
 
     if (reagent === 'AgNO3') {
-      switch (an) {
-        case 'Cl': return { test: 'Acidified AgNO₃', obs: 'A <b>white</b> precipitate forms.', tip: 'White precipitate with silver nitrate is silver chloride — confirms Cl⁻.', swatch: '#ececec', visual: { kind: 'vial', precip: '#ffffff', precipStrong: true } };
-        case 'Br': return { test: 'Acidified AgNO₃', obs: 'A <b>cream</b> precipitate forms.', tip: 'Cream precipitate with silver nitrate is silver bromide — confirms Br⁻.', swatch: '#f0e3b8', visual: { kind: 'vial', precip: '#f0e3b8', precipStrong: true } };
-        case 'I':  return { test: 'Acidified AgNO₃', obs: 'A <b>yellow</b> precipitate forms.', tip: 'Yellow precipitate with silver nitrate is silver iodide — confirms I⁻.', swatch: '#f0d840', visual: { kind: 'vial', precip: '#f0d840', precipStrong: true } };
-        default:   return { test: 'Acidified AgNO₃', obs: 'No precipitate. Solution stays clear.', tip: 'No precipitate rules out Cl⁻, Br⁻ and I⁻.', swatch: null, visual: { kind: 'vial' } };
-      }
+      if (an === 'Cl') return { title: 'HNO₃ then AgNO₃', html: '<span class="swatch" style="background:#f8fafc"></span><b>White</b> precipitate forms.', tip: 'White silver chloride (AgCl) precipitate confirms Cl⁻.', caption: 'AgNO₃ · white precipitate', visual: { kind: 'tube', tint: C.tint, tintAlpha: C.tintAlpha, precip: [244, 247, 250], dense: true } };
+      if (an === 'Br') return { title: 'HNO₃ then AgNO₃', html: '<span class="swatch" style="background:#f3dfaa"></span><b>Cream</b> precipitate forms.', tip: 'Cream silver bromide (AgBr) precipitate confirms Br⁻.', caption: 'AgNO₃ · cream precipitate', visual: { kind: 'tube', tint: C.tint, tintAlpha: C.tintAlpha, precip: [243, 223, 170], dense: true } };
+      if (an === 'I')  return { title: 'HNO₃ then AgNO₃', html: '<span class="swatch" style="background:#facc15"></span><b>Yellow</b> precipitate forms.', tip: 'Yellow silver iodide (AgI) precipitate confirms I⁻.', caption: 'AgNO₃ · yellow precipitate', visual: { kind: 'tube', tint: C.tint, tintAlpha: C.tintAlpha, precip: [250, 204, 21], dense: true } };
+      return { title: 'HNO₃ then AgNO₃', html: 'No precipitate — stays clear.', tip: 'Rules out halide ions (Cl⁻, Br⁻, I⁻).', caption: 'AgNO₃ · no precipitate', visual: { kind: 'tube', tint: C.tint, tintAlpha: C.tintAlpha, precip: null } };
     }
 
     if (reagent === 'BaCl2') {
-      if (an === 'SO4') return { test: 'Acidified BaCl₂', obs: 'A <b>white</b> precipitate forms.', tip: 'White precipitate with barium chloride (insoluble in acid) is barium sulfate — confirms SO₄²⁻.', swatch: '#ececec', visual: { kind: 'vial', precip: '#ffffff', precipStrong: true } };
-      return { test: 'Acidified BaCl₂', obs: 'No precipitate forms.', tip: 'No precipitate rules out SO₄²⁻.', swatch: null, visual: { kind: 'vial' } };
+      if (an === 'SO4') return { title: 'HCl then BaCl₂', html: '<span class="swatch" style="background:#f8fafc"></span><b>White</b> precipitate forms.', tip: 'White barium sulfate (BaSO₄) precipitate confirms SO₄²⁻.', caption: 'BaCl₂ · white precipitate', visual: { kind: 'tube', tint: C.tint, tintAlpha: C.tintAlpha, precip: [244, 247, 250], dense: true } };
+      return { title: 'HCl then BaCl₂', html: 'No precipitate — stays clear.', tip: 'Rules out sulfate (SO₄²⁻).', caption: 'BaCl₂ · no precipitate', visual: { kind: 'tube', tint: C.tint, tintAlpha: C.tintAlpha, precip: null } };
     }
 
-    if (reagent === 'HCl') {
-      if (an === 'CO3') return { test: 'Dilute HCl', obs: 'Fizzing. The gas evolved turns limewater <b>milky</b>.', tip: 'Gas that turns limewater milky is CO₂ — confirms CO₃²⁻.', swatch: '#dadada', visual: { kind: 'fizz' } };
-      return { test: 'Dilute HCl', obs: 'No fizzing. No reaction.', tip: 'No fizzing rules out CO₃²⁻.', swatch: null, visual: { kind: 'vial' } };
+    // Dilute HCl -> carbonate test
+    if (an === 'CO3') {
+      return {
+        title: 'Dilute HCl',
+        html: '<span class="swatch" style="background:#e2e8f0"></span>Fizzing! Gas turns limewater <b>milky</b>.',
+        tip: 'Effervescence giving CO₂ (turns limewater milky) confirms CO₃²⁻.',
+        caption: 'Dilute HCl · CO₂ turns limewater milky',
+        visual: { kind: 'carbonate', tint: C.tint, tintAlpha: C.tintAlpha, positive: true }
+      };
     }
-
-    if (reagent === 'flame') {
-      const C = CATIONS[cat];
-      if (C.flame) {
-        const tips = {
-          'red': 'Red flame indicates Li⁺ (lithium).',
-          'yellow': 'Yellow flame indicates Na⁺ (sodium).',
-          'lilac': 'Lilac flame indicates K⁺ (potassium).',
-          'orange-red': 'Orange-red flame indicates Ca²⁺ (calcium).',
-          'blue-green': 'Blue-green flame indicates Cu²⁺ (copper(II)).'
-        };
-        return { test: 'Flame test', obs: `The flame burns <span class="flame-result" style="background:${C.flameHex};">${C.flame}</span>.`, tip: tips[C.flame], swatch: C.flameHex, visual: { kind: 'flame', colour: C.flameHex, label: C.flame } };
-      }
-      return { test: 'Flame test', obs: 'No distinctive flame colour observed.', tip: 'No colour rules out Li⁺, Na⁺, K⁺, Ca²⁺ and Cu²⁺. The cation is NH₄⁺, Fe²⁺ or Fe³⁺.', swatch: null, visual: { kind: 'flame', colour: '#5a7ad8', label: 'pale blue' } };
-    }
-
-    return { test: 'unknown', obs: 'Nothing happens.', tip: null, swatch: null, visual: { kind: 'vial' } };
+    return {
+      title: 'Dilute HCl',
+      html: 'No fizzing — limewater stays clear.',
+      tip: 'No effervescence rules out carbonate (CO₃²⁻).',
+      caption: 'Dilute HCl · no fizzing',
+      visual: { kind: 'carbonate', tint: C.tint, tintAlpha: C.tintAlpha, positive: false }
+    };
   }
 
-  // ============================================================
-  // CAREER MODE — rank ladder
-  // ============================================================
-  // Each rank has: kind (cation/anion/both), cases-to-clear,
-  // optional difficulty filter for the cation pool.
-  // Progression:
-  //   1. Graduate Chemist     — anions only (build confidence)
-  //   2. Research Chemist     — cations only (introduce flame test + NaOH)
-  //   3. PhD Researcher       — full double identification
-  //   4. Senior Chemist       — double, with "tricky" cation pool
-  //   5. Principal Investigator — double, no colour clue (all colourless cations)
-  //   6. Professor            — won (final rank)
-  const CAREER_RANKS = [
-    {
-      name: 'Graduate Chemist',
-      emoji: '🎓',
-      kind: 'anion',
-      target: 3,
-      blurb: 'Just out of the lab course. The technician hands you simple sodium salts — identify the anion.'
-    },
-    {
-      name: 'Research Chemist',
-      emoji: '🧪',
-      kind: 'cation',
-      target: 4,
-      blurb: 'You earn your bench. Now you face nitrate solutions — identify the cation. Time to dust off the flame test.'
-    },
-    {
-      name: 'PhD Researcher',
-      emoji: '📜',
-      kind: 'both',
-      target: 4,
-      blurb: 'Doctoral work begins. Both cation and anion are unknown. Use multiple tests and combine the evidence.'
-    },
-    {
-      name: 'Senior Chemist',
-      emoji: '🔬',
-      kind: 'both',
-      target: 5,
-      // Tricky: cations all give precipitates that look similar, or all need flame test to distinguish
-      catPool: ['NH4', 'Fe2', 'Fe3', 'Cu2'],
-      blurb: 'Trickier samples come across your bench — the kind that look similar at first glance. Precipitating cations only.'
-    },
-    {
-      name: 'Principal Investigator',
-      emoji: '⚗️',
-      kind: 'both',
-      target: 5,
-      // All colourless cations — no visual clue from sample
-      catPool: ['Li', 'Na', 'K', 'Ca', 'NH4'],
-      blurb: 'No more shortcuts. Every sample is colourless. You must rely entirely on the tests.'
-    },
-    {
-      name: 'Professor',
-      emoji: '🏆',
-      kind: null, // final — game complete
-      target: 0,
-      blurb: 'You have mastered qualitative analysis. Cases come to you from across the faculty.'
-    }
-  ];
-
-  // ============================================================
-  // STAGE RENDERING (unchanged)
-  // ============================================================
-
-  const stage = document.getElementById('stage');
-
-  function renderVial({ tint = '#e8eef0', precip = null, precipStrong = false } = {}) {
-    const W = 190, H = 260;
-    let precipLayer = '';
-    if (precip) {
-      const dispOpacity = precipStrong ? 0.7 : 0.55;
-      const settleOpacity = precipStrong ? 0.95 : 0.8;
-      precipLayer = `
-        <defs>
-          <pattern id="precipPattern" patternUnits="userSpaceOnUse" width="6" height="6">
-            <circle cx="3" cy="3" r="1.4" fill="${precip}" opacity="${dispOpacity}"/>
-          </pattern>
-        </defs>
-        <rect class="precipitate" x="58" y="88" width="74" height="${H-126}" fill="url(#precipPattern)" style="animation-delay:0.05s"/>
-        <path class="precipitate" d="M 58 ${H-32} Q 95 ${H-54} 132 ${H-32} L 132 ${H-14} Q 95 ${H-7} 58 ${H-14} Z" fill="${precip}" opacity="${settleOpacity}"/>
-      `;
-    }
-    stage.innerHTML = `
-      <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-        <line x1="10" y1="54" x2="58" y2="54" stroke="#18181b" stroke-width="2.5"/>
-        <rect x="0" y="46" width="10" height="16" fill="#18181b"/>
-        <rect x="58" y="22" width="74" height="14" fill="none" stroke="#18181b" stroke-width="2.5"/>
-        <path d="M 53 36 L 53 ${H-32} Q 53 ${H-5} 95 ${H-5} Q 137 ${H-5} 137 ${H-32} L 137 36 Z"
-              fill="rgba(220,230,235,0.5)" stroke="#18181b" stroke-width="2.5"/>
-        <path d="M 56 86 L 56 ${H-32} Q 56 ${H-8} 95 ${H-8} Q 134 ${H-8} 134 ${H-32} L 134 86 Z"
-              fill="${tint}" opacity="0.85"/>
-        <ellipse cx="95" cy="86" rx="39" ry="3" fill="rgba(0,0,0,0.12)"/>
-        <path d="M 61 96 L 61 ${H-52} Q 61 ${H-37} 68 ${H-32}" stroke="rgba(255,255,255,0.7)" stroke-width="3" fill="none" stroke-linecap="round"/>
-        ${precipLayer}
-      </svg>
-    `;
-  }
-
-  function renderFlame({ colour = '#e8c12a', label = 'yellow' } = {}) {
-    const W = 230, H = 260;
-    function lighten(hex, amount) {
-      const n = parseInt(hex.slice(1), 16);
-      let r = (n >> 16) + amount, g = ((n >> 8) & 0xff) + amount, b = (n & 0xff) + amount;
-      r = Math.max(0, Math.min(255, r)); g = Math.max(0, Math.min(255, g)); b = Math.max(0, Math.min(255, b));
-      return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
-    }
-    const inner = lighten(colour, 60);
-    stage.innerHTML = `
-      <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="115" cy="${H-10}" rx="65" ry="9" fill="#18181b"/>
-        <rect x="62" y="${H-52}" width="106" height="42" fill="#3f3f46" stroke="#18181b" stroke-width="2"/>
-        <rect x="103" y="64" width="24" height="${H-116}" fill="#52525b" stroke="#18181b" stroke-width="2"/>
-        <rect x="100" y="${H-94}" width="30" height="16" fill="#18181b" stroke="#18181b" stroke-width="2"/>
-        <circle cx="115" cy="${H-86}" r="3.5" fill="#52525b"/>
-        <g class="flame-flicker-slow">
-          <path d="M 115 64 Q 92 32 100 0 Q 115 14 130 0 Q 138 32 115 64 Z" fill="${colour}" opacity="0.88"/>
-        </g>
-        <g class="flame-flicker">
-          <path d="M 115 64 Q 104 44 108 22 Q 115 30 122 22 Q 126 44 115 64 Z" fill="${inner}" opacity="0.95"/>
-        </g>
-        <line x1="145" y1="84" x2="124" y2="52" stroke="#18181b" stroke-width="2"/>
-        <circle cx="124" cy="52" r="3" fill="#18181b"/>
-        <text x="115" y="${H-22}" text-anchor="middle" fill="white"
-              font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="2">${label.toUpperCase()}</text>
-      </svg>
-    `;
-  }
-
-  function renderGas({ vapour = '#cfd6a8' } = {}) {
-    const W = 190, H = 260;
-    stage.innerHTML = `
-      <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-        <ellipse class="wisp" cx="95" cy="65" rx="15" ry="7" fill="${vapour}" opacity="0.55" style="animation-delay:0s"/>
-        <ellipse class="wisp" cx="80" cy="65" rx="11" ry="5" fill="${vapour}" opacity="0.55" style="animation-delay:0.6s"/>
-        <ellipse class="wisp" cx="110" cy="65" rx="13" ry="6" fill="${vapour}" opacity="0.55" style="animation-delay:1.2s"/>
-        <rect x="20" y="32" width="32" height="44" fill="#5a8ad6" stroke="#18181b" stroke-width="1.5"/>
-        <text x="36" y="92" text-anchor="middle" fill="#52525b" font-family="Inter, sans-serif" font-size="10" font-weight="600">LITMUS</text>
-        <line x1="10" y1="108" x2="58" y2="108" stroke="#18181b" stroke-width="2.5"/>
-        <rect x="0" y="100" width="10" height="16" fill="#18181b"/>
-        <rect x="58" y="86" width="74" height="14" fill="none" stroke="#18181b" stroke-width="2.5"/>
-        <path d="M 53 100 L 53 ${H-32} Q 53 ${H-5} 95 ${H-5} Q 137 ${H-5} 137 ${H-32} L 137 100 Z"
-              fill="rgba(220,230,235,0.5)" stroke="#18181b" stroke-width="2.5"/>
-        <path d="M 56 138 L 56 ${H-32} Q 56 ${H-8} 95 ${H-8} Q 134 ${H-8} 134 ${H-32} L 134 138 Z"
-              fill="#e8eef0" opacity="0.8"/>
-        <ellipse cx="95" cy="138" rx="39" ry="3" fill="rgba(0,0,0,0.12)"/>
-        <text x="95" y="${H-3}" text-anchor="middle" fill="#dc2626" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">↑ WARM ↑</text>
-      </svg>
-    `;
-  }
-
-  function renderFizz() {
-    const W = 190, H = 260;
-    let bubbles = '';
-    for (let i = 0; i < 9; i++) {
-      const cx = 68 + Math.random() * 54;
-      const r  = 2 + Math.random() * 3.5;
-      const delay = (Math.random() * 1.4).toFixed(2);
-      bubbles += `<circle class="bubble" cx="${cx}" cy="${H-32}" r="${r}" fill="rgba(255,255,255,0.9)" stroke="rgba(24,24,27,0.5)" stroke-width="0.5" style="animation-delay:${delay}s"/>`;
-    }
-    stage.innerHTML = `
-      <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-        <text x="95" y="18" text-anchor="middle" fill="#18181b" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">CO₂ EVOLVED</text>
-        <line x1="10" y1="54" x2="58" y2="54" stroke="#18181b" stroke-width="2.5"/>
-        <rect x="0" y="46" width="10" height="16" fill="#18181b"/>
-        <rect x="58" y="36" width="74" height="14" fill="none" stroke="#18181b" stroke-width="2.5"/>
-        <path d="M 53 50 L 53 ${H-32} Q 53 ${H-5} 95 ${H-5} Q 137 ${H-5} 137 ${H-32} L 137 50 Z"
-              fill="rgba(220,230,235,0.5)" stroke="#18181b" stroke-width="2.5"/>
-        <path d="M 56 86 L 56 ${H-32} Q 56 ${H-8} 95 ${H-8} Q 134 ${H-8} 134 ${H-32} L 134 86 Z"
-              fill="#e8eef0" opacity="0.8"/>
-        <ellipse cx="95" cy="86" rx="39" ry="3" fill="rgba(0,0,0,0.12)"/>
-        ${bubbles}
-      </svg>
-    `;
-  }
-
-  function renderForVisual(v, cat) {
-    if (!v || v.kind === 'vial') {
-      const tint = v && v.tint ? v.tint : CATIONS[cat].solnTint;
-      renderVial({ tint, precip: v && v.precip, precipStrong: v && v.precipStrong });
-    } else if (v.kind === 'flame') {
-      renderFlame({ colour: v.colour, label: v.label });
-    } else if (v.kind === 'gas') {
-      renderGas({ vapour: v.vapour });
-    } else if (v.kind === 'fizz') {
-      renderFizz();
-    }
-  }
-
-  // ============================================================
-  // GAME STATE
-  // ============================================================
-
-  let mode = 'both';            // current effective puzzle mode: cation | anion | both
-  let careerMode = false;       // are we in career?
-  let careerRank = 0;           // index into CAREER_RANKS
-  let careerCleared = 0;        // cases solved at current rank
-  let mystery = null;
-  let testsUsed = new Set();
-  let solved = 0;
-  let attempts = 0;
-  let testsThisCase = 0;
-  let resolved = false;
+  /* ===========================================================
+     STATE
+     =========================================================== */
+  let navMode = 'both'; // career | cation | anion | both
+  let puzzleMode = 'both';
+  let careerRank = 0, careerCleared = 0;
   let tipsOn = false;
+
+  let mystery = null;
+  let usedTests = new Map(); // key -> { step, res }
+  let activeTestKey = null;
+  let pickCat = null, pickAn = null;
+  let resolved = false;
+  let solvedCount = 0, testCount = 0;
+
+  // Canvas animation state
+  let curVisual = { kind: 'tube', tint: [226, 238, 248], tintAlpha: 0.24, precip: null };
+  let animAge = 0; // seconds since current visual triggered
+  let animTime = 0;
+
+  // Pre-seeded particles for precipitate / bubbles / flame sparks
+  const pSeeds = Array.from({ length: 56 }, (_, i) => ({
+    u: ((i * 0.381966) % 1),
+    v: ((i * 0.618033) % 1),
+    r: 1.4 + (i % 4) * 0.75,
+    sp: 0.16 + (i % 7) * 0.045,
+    ph: i * 1.7
+  }));
 
   function activeRank() { return CAREER_RANKS[careerRank]; }
 
-  function activeCatPool() {
-    if (careerMode) {
-      const r = activeRank();
-      if (r.catPool) return r.catPool;
+  function pickMystery() {
+    const r = activeRank();
+    const catPool = (navMode === 'career' && r.catPool) ? r.catPool : CAT_KEYS;
+    if (puzzleMode === 'cation') {
+      return { cat: catPool[Math.floor(Math.random() * catPool.length)], an: 'NO3' };
     }
-    return Object.keys(CATIONS);
-  }
-
-  function newMystery() {
-    const anKeys = Object.keys(ANIONS);
-    const catKeys = activeCatPool();
-
-    if (mode === 'cation') {
-      const cat = catKeys[Math.floor(Math.random() * catKeys.length)];
-      return { cat, an: 'NO3_filler' };
+    if (puzzleMode === 'anion') {
+      return { cat: 'Na', an: AN_KEYS[Math.floor(Math.random() * AN_KEYS.length)] };
     }
-    if (mode === 'anion') {
-      const an = anKeys[Math.floor(Math.random() * anKeys.length)];
-      return { cat: 'Na', an };
-    }
-    // 'both' — possibly with restricted cation pool
     let cat, an, tries = 0;
     do {
-      cat = catKeys[Math.floor(Math.random() * catKeys.length)];
-      an = anKeys[Math.floor(Math.random() * anKeys.length)];
+      cat = catPool[Math.floor(Math.random() * catPool.length)];
+      an  = AN_KEYS[Math.floor(Math.random() * AN_KEYS.length)];
       tries++;
-      if (tries > 200) break; // safety
-    } while (!isSoluble(cat, an));
+    } while (!isSoluble(cat, an) && tries < 200);
     return { cat, an };
   }
 
-  function applyCareerModeForRank() {
-    const r = activeRank();
-    mode = r.kind || 'both';
-    document.getElementById('mode-badge').textContent =
-      (r.kind === 'cation' ? 'CATION' : r.kind === 'anion' ? 'ANION' : 'DOUBLE');
-    document.getElementById('mode-badge').classList.add('career');
+  function setNavMode(m) {
+    navMode = m;
+    if (m === 'career') {
+      careerRank = 0;
+      careerCleared = 0;
+      puzzleMode = activeRank().kind || 'both';
+    } else {
+      puzzleMode = m;
+    }
+    solvedCount = 0;
+    document.querySelectorAll('#mode-tabs .mode-tab').forEach(b => {
+      const on = b.dataset.mode === m;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    startCase();
   }
 
-  function refreshCareerUI() {
-    const inline = document.getElementById('career-inline');
-    if (!careerMode) {
-      inline.style.display = 'none';
-      document.getElementById('mode-badge').classList.remove('career');
+  function startCase() {
+    if (navMode === 'career') puzzleMode = activeRank().kind || 'both';
+    mystery = pickMystery();
+    usedTests.clear();
+    activeTestKey = null;
+    pickCat = null;
+    pickAn = null;
+    resolved = false;
+    testCount = 0;
+
+    const C = CATIONS[mystery.cat];
+    curVisual = { kind: 'tube', tint: C.tint, tintAlpha: C.tintAlpha, precip: null };
+    animAge = 2; // settled initial tube
+
+    $('sample-desc').textContent = C.desc;
+    $('sample-swatch').style.background = C.sw;
+    $('stage-cap').textContent = 'Initial sample';
+    $('res-banner').className = 'result-banner';
+    syncAllUI();
+  }
+
+  function triggerTest(key) {
+    if (usedTests.has(key)) {
+      // Replay visual!
+      activeTestKey = key;
+      const entry = usedTests.get(key);
+      curVisual = entry.res.visual;
+      animAge = 0;
+      $('stage-cap').textContent = entry.res.caption;
+      syncAllUI();
       return;
     }
-    const r = activeRank();
-    inline.style.display = 'flex';
-
-    document.getElementById('career-rank-line').textContent = `${r.emoji} ${r.name}`;
-    let stageLabel;
-    if (r.kind === 'anion') stageLabel = 'anion identification';
-    else if (r.kind === 'cation') stageLabel = 'cation identification';
-    else if (r.kind === 'both') {
-      if (r.catPool && r.catPool.includes('Cu2') && !r.catPool.includes('Li')) stageLabel = 'cations that precipitate — tricky pairs';
-      else if (r.catPool && !r.catPool.includes('Cu2')) stageLabel = 'colourless solutions only';
-      else stageLabel = 'full double identification';
-    }
-    else stageLabel = 'mastery';
-    document.getElementById('career-stage-line').textContent =
-      r.kind === null ? 'Career complete' : `Stage ${careerRank + 1} of ${CAREER_RANKS.length - 1} — ${stageLabel}`;
-
-    const target = r.target || 1;
-    const pct = Math.min(100, Math.round((careerCleared / target) * 100));
-    document.getElementById('career-progress-fill').style.width = pct + '%';
-    document.getElementById('career-progress-label').textContent =
-      r.kind === null ? '∞ free-play' : `${careerCleared} / ${target} cases solved`;
+    if (resolved) return;
+    testCount++;
+    const res = runChemistry(key, mystery.cat, mystery.an);
+    usedTests.set(key, { step: testCount, res });
+    activeTestKey = key;
+    curVisual = res.visual;
+    animAge = 0;
+    $('stage-cap').textContent = res.caption;
+    syncAllUI();
   }
 
-  function promote() {
+  function syncCareerBar() {
+    const bar = $('career-bar');
+    if (navMode !== 'career') { bar.classList.add('hidden'); return; }
+    bar.classList.remove('hidden');
+    const r = activeRank();
+    $('c-rank').textContent = r.name;
+    const focus = r.kind === 'anion' ? 'Anions' : r.kind === 'cation' ? 'Cations' : r.catPool ? (r.catPool.includes('Cu2') ? 'Precipitating cations' : 'Colourless solutions') : r.kind ? 'Double ID' : 'Mastery';
+    $('c-stage').textContent = r.kind ? `Stage ${careerRank + 1} of 5 · ${focus}` : 'Career complete · Free play';
+    const pct = r.target ? Math.min(100, Math.round((careerCleared / r.target) * 100)) : 100;
+    $('c-fill').style.width = pct + '%';
+    $('c-lbl').textContent = r.target ? `${careerCleared} / ${r.target}` : '∞';
+  }
+
+  function syncAllUI() {
+    syncCareerBar();
+    $('sc-solved').textContent = solvedCount;
+    $('sc-tests').textContent = testCount;
+    $('obs-count').textContent = `${testCount} ${testCount === 1 ? 'test' : 'tests'}`;
+
+    // Visible reagents
+    const rg = $('reagent-grid');
+    rg.innerHTML = '';
+    REAGENTS.filter(r => puzzleMode === 'both' || r.kind === puzzleMode).forEach(r => {
+      const used = usedTests.has(r.key);
+      const viewing = activeTestKey === r.key;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'reagent-btn' + (used ? ' used' : '') + (viewing ? ' viewing' : '');
+      b.innerHTML = `
+        <div class="r-top">
+          <span class="r-form">${r.label}</span>
+          <span class="r-badge">${used ? '✓ Replay' : r.kind}</span>
+        </div>
+        <span class="r-sub">${r.sub}</span>
+      `;
+      b.onclick = () => triggerTest(r.key);
+      rg.appendChild(b);
+    });
+
+    // Observations log
+    const ol = $('obs-list');
+    if (usedTests.size === 0) {
+      ol.innerHTML = '<div class="obs-empty">Pick a test above to examine the mystery solution.</div>';
+    } else {
+      ol.innerHTML = '';
+      usedTests.forEach((entry, key) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'obs-item' + (key === activeTestKey ? ' active' : '');
+        b.innerHTML = `
+          <div class="obs-row1">
+            <span class="obs-name">${entry.res.title}</span>
+            <span class="obs-step">#${entry.step}</span>
+          </div>
+          <div class="obs-text">${entry.res.html}</div>
+          ${tipsOn && entry.res.tip ? `<div class="obs-tip">${entry.res.tip}</div>` : ''}
+        `;
+        b.onclick = () => triggerTest(key);
+        ol.appendChild(b);
+      });
+      ol.scrollTop = ol.scrollHeight;
+    }
+
+    // Verdict ion selectors
+    $('verdict-kicker').textContent = puzzleMode === 'cation' ? 'Identify the cation' : puzzleMode === 'anion' ? 'Identify the anion' : 'Identify cation & anion';
+    $('cat-group').classList.toggle('hidden', puzzleMode === 'anion');
+    $('an-group').classList.toggle('hidden', puzzleMode === 'cation');
+
+    const cg = $('cat-grid');
+    cg.innerHTML = '';
+    CAT_KEYS.forEach(k => {
+      const c = CATIONS[k];
+      const b = document.createElement('button');
+      b.type = 'button';
+      let cls = 'ion-btn';
+      if (resolved) {
+        if (k === mystery.cat) cls += ' correct';
+        else if (k === pickCat) cls += ' wrong';
+      } else if (k === pickCat) {
+        cls += ' on';
+      }
+      b.className = cls;
+      b.disabled = resolved;
+      b.innerHTML = `<span class="ion-sym">${c.sym}</span><span class="ion-name">${c.name}</span>`;
+      b.onclick = () => { pickCat = k; syncAllUI(); };
+      cg.appendChild(b);
+    });
+
+    const ag = $('an-grid');
+    ag.innerHTML = '';
+    AN_KEYS.forEach(k => {
+      const a = ANIONS[k];
+      const b = document.createElement('button');
+      b.type = 'button';
+      let cls = 'ion-btn';
+      if (resolved) {
+        if (k === mystery.an) cls += ' correct';
+        else if (k === pickAn) cls += ' wrong';
+      } else if (k === pickAn) {
+        cls += ' on';
+      }
+      b.className = cls;
+      b.disabled = resolved;
+      b.innerHTML = `<span class="ion-sym">${a.sym}</span><span class="ion-name">${a.name}</span>`;
+      b.onclick = () => { pickAn = k; syncAllUI(); };
+      ag.appendChild(b);
+    });
+
+    $('btn-submit').disabled = resolved;
+    $('btn-reveal').disabled = resolved;
+  }
+
+  function answerLabel() {
+    const C = CATIONS[mystery.cat];
+    const A = mystery.an === 'NO3' ? null : ANIONS[mystery.an];
+    if (puzzleMode === 'cation') return `${C.sym} · ${C.name}`;
+    if (puzzleMode === 'anion')  return `${A.sym} · ${A.name}`;
+    return `${C.sym} + ${A.sym} · ${C.name} ${A.name}`;
+  }
+
+  function showBanner(kind, head, html) {
+    const rb = $('res-banner');
+    rb.className = 'result-banner show ' + kind;
+    $('res-head').textContent = head;
+    $('res-body').innerHTML = html;
+  }
+
+  function checkVerdict() {
+    if (resolved) return;
+    if (puzzleMode === 'cation' && !pickCat) { showBanner('wrong', 'Pick a cation', 'Tap one of the 8 cation buttons first.'); return; }
+    if (puzzleMode === 'anion'  && !pickAn)  { showBanner('wrong', 'Pick an anion', 'Tap one of the 5 anion buttons first.'); return; }
+    if (puzzleMode === 'both'   && (!pickCat || !pickAn)) { showBanner('wrong', 'Incomplete', 'Select both a cation and an anion.'); return; }
+
+    const catOk = puzzleMode === 'anion' || pickCat === mystery.cat;
+    const anOk  = puzzleMode === 'cation' || pickAn === mystery.an;
+
+    if (catOk && anOk) {
+      resolved = true;
+      solvedCount++;
+      showBanner('correct', '✓ Correct', `<span class="res-formula">${answerLabel()}</span> — solved in ${testCount} ${testCount === 1 ? 'test' : 'tests'}.`);
+      if (navMode === 'career') {
+        careerCleared++;
+        const r = activeRank();
+        if (r.kind !== null && careerCleared >= r.target) {
+          setTimeout(showPromotion, 450);
+        }
+      }
+      syncAllUI();
+    } else {
+      let msg = 'Check your observations and try again.';
+      if (puzzleMode === 'both' && catOk && !anOk) msg = 'Cation is right — recheck the anion tests.';
+      else if (puzzleMode === 'both' && !catOk && anOk) msg = 'Anion is right — recheck the cation tests.';
+      showBanner('wrong', '✗ Not quite', msg);
+    }
+  }
+
+  function revealAnswer() {
+    if (resolved) return;
+    resolved = true;
+    showBanner('wrong', 'Revealed', `<span class="res-formula">${answerLabel()}</span>`);
+    syncAllUI();
+  }
+
+  function showPromotion() {
     careerRank++;
     careerCleared = 0;
     const r = activeRank();
-    const promo = document.getElementById('promo-overlay');
-    const card = document.getElementById('promo-card');
-    document.getElementById('promo-eyebrow').textContent = r.kind === null ? 'Career complete' : 'Promotion';
-    document.getElementById('promo-title').textContent = `${r.emoji} ${r.name}`;
-    document.getElementById('promo-body').innerHTML = r.blurb;
-    card.classList.toggle('promo-final', r.kind === null);
-    document.getElementById('promo-continue').textContent = r.kind === null ? 'Take a bow' : 'Continue';
-    promo.classList.add('show');
+    $('promo-kick').textContent = r.kind === null ? 'Career Complete' : 'Promoted';
+    $('promo-title').textContent = r.name;
+    $('promo-body').textContent = r.blurb;
+    $('promo-ok').textContent = r.kind === null ? 'Enter free play' : 'Next rank →';
+    $('promo-overlay').classList.add('show');
   }
 
-  function startNewCase() {
-    if (careerMode) applyCareerModeForRank();
-    mystery = newMystery();
-    testsUsed.clear();
-    testsThisCase = 0;
-    resolved = false;
+  /* ===========================================================
+     ANIMATED CANVAS APPARATUS (Test Tube, Flame, Litmus, Limewater)
+     =========================================================== */
+  const cv = $('lab-cv'), ctx = cv.getContext('2d');
 
-    // Rebuild test buttons for current mode (cation/anion modes hide irrelevant tests)
-    buildReagentButtons();
+  function drawTestTube(cx, topY, w, h, tint, tintAlpha, precip, settleFrac, dropT, fizz) {
+    const r = w * 0.5;
+    const botY = topY + h;
 
-    const C = CATIONS[mystery.cat];
-    let desc = 'A colourless aqueous solution.';
-    if (C.solnTint === '#a8d0e0') desc = 'A pale blue aqueous solution.';
-    else if (C.solnTint === '#b8d8b0') desc = 'A pale green aqueous solution.';
-    else if (C.solnTint === '#d8b878') desc = 'A yellow-brown aqueous solution.';
-    document.getElementById('sample-desc').textContent = desc;
-
-    renderVial({ tint: C.solnTint });
-
-    rebuildGuessRow();
-
-    document.getElementById('observations').innerHTML =
-      '<div class="obs-empty">No tests performed yet. Pick a reagent to begin.</div>';
-    document.getElementById('result').classList.remove('show', 'correct', 'wrong');
-
-    if (!careerMode) {
-      document.getElementById('mode-badge').textContent =
-        mode === 'cation' ? 'CATION' : mode === 'anion' ? 'ANION' : 'DOUBLE';
-    }
-    refreshCareerUI();
-    updateScores();
-  }
-
-  function rebuildGuessRow() {
-    const row = document.getElementById('guess-row');
-    row.innerHTML = '';
-    row.classList.remove('one', 'two');
-
-    function catSelect() {
-      const opts = ['<option value="">— select cation —</option>']
-        .concat(Object.entries(CATIONS).map(([k,v]) => `<option value="${k}">${v.symbol} (${v.name})</option>`))
-        .join('');
-      return `<div><label>Cation</label><select id="guess-cation">${opts}</select></div>`;
-    }
-    function anSelect() {
-      const opts = ['<option value="">— select anion —</option>']
-        .concat(Object.entries(ANIONS).map(([k,v]) => `<option value="${k}">${v.symbol} (${v.name})</option>`))
-        .join('');
-      return `<div><label>Anion</label><select id="guess-anion">${opts}</select></div>`;
+    function tubePath() {
+      ctx.beginPath();
+      ctx.moveTo(cx - r, topY);
+      ctx.lineTo(cx - r, botY - r);
+      ctx.arc(cx, botY - r, r, Math.PI, 0, true);
+      ctx.lineTo(cx + r, topY);
+      ctx.closePath();
     }
 
-    if (mode === 'cation') { row.classList.add('one'); row.innerHTML = catSelect(); }
-    else if (mode === 'anion') { row.classList.add('one'); row.innerHTML = anSelect(); }
-    else { row.classList.add('two'); row.innerHTML = catSelect() + anSelect(); }
-  }
+    // Soft glass backdrop
+    tubePath();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+    ctx.fill();
 
-  function recordObservation(reagent) {
-    if (resolved) return;
-    if (testsUsed.has(reagent)) return;
-    testsUsed.add(reagent);
-    testsThisCase++;
+    // Falling reagent droplet from pipette tip
+    if (dropT > 0 && dropT < 1) {
+      const dy = topY - 14 + dropT * (h * 0.45);
+      ctx.fillStyle = 'rgba(226, 238, 252, 0.85)';
+      ctx.beginPath();
+      ctx.arc(cx, dy, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
-    const result = performTest(reagent, mystery.cat, mystery.an);
-    renderForVisual(result.visual, mystery.cat);
+    // Clipped liquid + precipitate + bubbles
+    ctx.save();
+    tubePath();
+    ctx.clip();
 
-    const obs = document.getElementById('observations');
-    if (obs.querySelector('.obs-empty')) obs.innerHTML = '';
-    const entry = document.createElement('div');
-    entry.className = 'obs-entry';
-    if (result.tip) entry.setAttribute('data-tip', result.tip);
-    const swatchHtml = result.swatch
-      ? ` <span class="colour-swatch" style="background:${result.swatch}"></span>`
-      : '';
-    const tipHtml = (tipsOn && result.tip) ? `<div class="obs-tip">${result.tip}</div>` : '';
-    entry.innerHTML = `
-      <div class="obs-header">
-        <span class="obs-test">${result.test}</span>
-        <span class="obs-step">step ${testsThisCase}</span>
-      </div>
-      <div class="obs-body">${result.obs}${swatchHtml}</div>
-      ${tipHtml}
-    `;
-    obs.appendChild(entry);
-    obs.scrollTop = obs.scrollHeight;
+    const liqTop = topY + h * 0.36;
+    const waveA = dropT > 0.4 && dropT < 1 ? 3.5 : (fizz ? 3.2 : 1.0);
+    const lg = ctx.createLinearGradient(0, liqTop, 0, botY);
+    lg.addColorStop(0, `rgba(${tint[0]},${tint[1]},${tint[2]},${(tintAlpha * 0.92).toFixed(2)})`);
+    lg.addColorStop(1, `rgba(${tint[0]},${tint[1]},${tint[2]},${Math.min(0.85, tintAlpha + 0.15).toFixed(2)})`);
+    ctx.fillStyle = lg;
+    ctx.beginPath();
+    ctx.moveTo(cx - r - 2, botY + 4);
+    ctx.lineTo(cx - r - 2, liqTop);
+    for (let s = 0; s <= 18; s++) {
+      const f = s / 18;
+      const wx = (cx - r) + f * w;
+      const wy = liqTop + Math.sin(f * Math.PI * 2.5 + animTime * 6) * waveA;
+      ctx.lineTo(wx, wy);
+    }
+    ctx.lineTo(cx + r + 2, botY + 4);
+    ctx.closePath();
+    ctx.fill();
 
-    const btn = document.querySelector(`.reagent[data-key="${reagent}"]`);
-    if (btn) { btn.disabled = true; btn.classList.add('used'); }
-    updateScores();
-  }
+    // Precipitate cloud & settling solid mound
+    if (precip) {
+      const [pr, pg, pb] = precip;
+      const cloudA = Math.min(1, settleFrac * 1.5);
+      // Cloudy swirling suspension
+      const susp = ctx.createLinearGradient(0, liqTop, 0, botY);
+      susp.addColorStop(0, `rgba(${pr},${pg},${pb},${(0.18 * cloudA).toFixed(2)})`);
+      susp.addColorStop(0.55, `rgba(${pr},${pg},${pb},${(0.52 * cloudA).toFixed(2)})`);
+      susp.addColorStop(1, `rgba(${pr},${pg},${pb},${(0.95 * cloudA).toFixed(2)})`);
+      ctx.fillStyle = susp;
+      ctx.fillRect(cx - r, liqTop, w, botY - liqTop);
 
-  function refreshTipsDisplay() {
-    document.querySelectorAll('.obs-entry').forEach(entry => {
-      const existing = entry.querySelector('.obs-tip');
-      const tip = entry.getAttribute('data-tip');
-      if (tipsOn && tip) {
-        if (!existing) {
-          const t = document.createElement('div');
-          t.className = 'obs-tip';
-          t.textContent = tip;
-          entry.appendChild(t);
-        }
-      } else {
-        if (existing) existing.remove();
+      // Suspended floc particles drifting gently down
+      for (let i = 0; i < pSeeds.length; i++) {
+        const p = pSeeds[i];
+        const fall = Math.min(1, p.v * 0.65 + settleFrac * p.sp * 1.4);
+        const px = cx - r * 0.82 + p.u * w * 0.82 + Math.sin(animTime * 1.8 + p.ph) * 2.5;
+        const py = liqTop + 8 + fall * (botY - liqTop - 16);
+        ctx.fillStyle = `rgba(${pr},${pg},${pb},${(0.85 * cloudA).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, p.r, 0, Math.PI * 2);
+        ctx.fill();
       }
-    });
+
+      // Dense settled precipitate bed at rounded bottom
+      const bedH = (12 + 24 * Math.min(1, settleFrac)) * (h / 185);
+      ctx.fillStyle = `rgba(${pr},${pg},${pb},${(0.95 * cloudA).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.moveTo(cx - r, botY - bedH);
+      ctx.quadraticCurveTo(cx, botY - bedH - 8, cx + r, botY - bedH);
+      ctx.lineTo(cx + r, botY + 4);
+      ctx.lineTo(cx - r, botY + 4);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Effervescence CO2 bubbles
+    if (fizz) {
+      for (let i = 0; i < 24; i++) {
+        const p = pSeeds[i];
+        const rise = (p.v - animTime * (0.65 + p.sp * 2)) % 1;
+        const ny = rise < 0 ? rise + 1 : rise;
+        const bx = cx - r * 0.72 + p.u * w * 0.72 + Math.sin(animTime * 7 + p.ph) * 2;
+        const by = liqTop + 4 + ny * (botY - liqTop - 14);
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.beginPath();
+        ctx.arc(bx, by, 1.5 + (i % 3) * 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Meniscus sheen
+    ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(cx - r + 3, liqTop);
+    ctx.lineTo(cx + r - 3, liqTop);
+    ctx.stroke();
+
+    ctx.restore();
+
+    // Front glass walls + rim + specular highlight
+    tubePath();
+    ctx.strokeStyle = 'rgba(226, 232, 240, 0.68)';
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(cx - r - 4, topY);
+    ctx.lineTo(cx + r + 4, topY);
+    ctx.strokeStyle = 'rgba(241, 245, 249, 0.86)';
+    ctx.lineWidth = 3.4;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.30)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx - r + 7, topY + 14);
+    ctx.lineTo(cx - r + 7, botY - r - 6);
+    ctx.stroke();
   }
 
-  function submitVerdict() {
-    if (resolved) return;
-    const gCatEl = document.getElementById('guess-cation');
-    const gAnEl  = document.getElementById('guess-anion');
-    const gCat = gCatEl ? gCatEl.value : null;
-    const gAn  = gAnEl  ? gAnEl.value  : null;
+  function drawClamp(tubeLeftX, y) {
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(tubeLeftX - 52, y);
+    ctx.lineTo(tubeLeftX - 2, y);
+    ctx.stroke();
+    ctx.fillStyle = '#334155';
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(tubeLeftX - 62, y - 9, 14, 18, 3);
+    ctx.fill();
+    ctx.stroke();
+  }
 
-    if (mode === 'cation' && !gCat) { showResult('wrong', 'Incomplete', 'Select a cation before submitting.'); return; }
-    if (mode === 'anion'  && !gAn)  { showResult('wrong', 'Incomplete', 'Select an anion before submitting.'); return; }
-    if (mode === 'both'   && (!gCat || !gAn)) { showResult('wrong', 'Incomplete', 'Select both a cation and an anion before submitting.'); return; }
+  function drawFrame(dt) {
+    animTime += dt;
+    animAge += dt;
 
-    attempts++;
-    const catOk = (mode === 'anion') || (gCat === mystery.cat);
-    const anOk  = (mode === 'cation') || (gAn === mystery.an);
-    const correct = catOk && anOk;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rw = cv.clientWidth, rh = cv.clientHeight;
+    if (rw < 20 || rh < 20) return;
+    const tw = Math.round(rw * dpr), th = Math.round(rh * dpr);
+    if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
 
-    const C = CATIONS[mystery.cat];
-    const A = mystery.an === 'NO3_filler' ? null : ANIONS[mystery.an];
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, rw, rh);
 
-    if (correct) {
-      solved++;
-      resolved = true;
-      let answer;
-      if (mode === 'cation') answer = `${C.symbol} — ${C.name}`;
-      else if (mode === 'anion') answer = `${A.symbol} — ${A.name}`;
-      else answer = `${C.symbol} + ${A.symbol} — ${C.name} ${A.name}`;
-      showResult('correct', 'Correct',
-        `<span class="answer">${answer}</span> · solved in ${testsThisCase} test${testsThisCase===1?'':'s'}.`);
+    const v = curVisual;
+    const cx = rw * 0.5;
 
-      // Career advancement
-      if (careerMode) {
-        careerCleared++;
-        const r = activeRank();
-        refreshCareerUI();
-        if (r.kind !== null && careerCleared >= r.target) {
-          // Promote on continue
-          setTimeout(() => promote(), 600);
+    if (v.kind === 'flame') {
+      // Glowing backlit Bunsen flame
+      const baseY = rh - 20;
+      const barrelH = Math.min(rh * 0.34, 86);
+      const nozzleY = baseY - 22 - barrelH;
+
+      // Ambient flame glow across dark studio
+      const glow = ctx.createRadialGradient(cx, nozzleY - 46, 10, cx, nozzleY - 46, Math.min(rw, rh) * 0.56);
+      glow.addColorStop(0, v.col + (v.hasColour ? '66' : '44'));
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, rw, rh);
+
+      // Animated outer & inner flame plumes
+      const flick1 = Math.sin(animTime * 19) * 4 + Math.cos(animTime * 27) * 2.5;
+      const flick2 = Math.cos(animTime * 23) * 3;
+      const flameH = Math.min(nozzleY - 14, 108);
+
+      // Outer coloured plume
+      ctx.save();
+      ctx.globalAlpha = v.hasColour ? 0.92 : 0.72;
+      const fg = ctx.createLinearGradient(cx, nozzleY, cx, nozzleY - flameH);
+      fg.addColorStop(0, '#3b82f6');
+      fg.addColorStop(0.24, v.col);
+      fg.addColorStop(1, v.inner);
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.moveTo(cx - 12, nozzleY + 2);
+      ctx.quadraticCurveTo(cx - 32 - flick2 * 0.4, nozzleY - flameH * 0.48, cx + flick1 * 0.6, nozzleY - flameH - Math.abs(flick2));
+      ctx.quadraticCurveTo(cx + 32 + flick2 * 0.4, nozzleY - flameH * 0.48, cx + 12, nozzleY + 2);
+      ctx.closePath();
+      ctx.fill();
+
+      // Inner bright core
+      ctx.fillStyle = v.inner;
+      ctx.globalAlpha = 0.85;
+      ctx.beginPath();
+      ctx.moveTo(cx - 6, nozzleY + 2);
+      ctx.quadraticCurveTo(cx - 15, nozzleY - flameH * 0.36, cx + flick2 * 0.4, nozzleY - flameH * 0.62);
+      ctx.quadraticCurveTo(cx + 15, nozzleY - flameH * 0.36, cx + 6, nozzleY + 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Tiny rising glowing sparks when coloured flame
+      if (v.hasColour) {
+        for (let i = 0; i < 10; i++) {
+          const p = pSeeds[i];
+          const prog = (animTime * (0.9 + p.sp * 2) + p.v) % 1;
+          const sx = cx + Math.sin(animTime * 5 + p.ph) * 18 * prog;
+          const sy = nozzleY - 22 - prog * (flameH * 0.95);
+          ctx.fillStyle = v.inner;
+          ctx.globalAlpha = (1 - prog) * 0.8;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 2 * (1 - prog * 0.5), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // Nichrome wire loop entering flame from right
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx + 96, nozzleY + 28);
+      ctx.lineTo(cx + 9, nozzleY - 24);
+      ctx.stroke();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx + 5, nozzleY - 26, 4.5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Bunsen burner metal barrel & base
+      const bg = ctx.createLinearGradient(cx - 13, 0, cx + 13, 0);
+      bg.addColorStop(0, '#334155'); bg.addColorStop(0.5, '#64748b'); bg.addColorStop(1, '#1e293b');
+      ctx.fillStyle = bg;
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.4;
+      ctx.fillRect(cx - 11, nozzleY, 22, barrelH);
+      ctx.strokeRect(cx - 11, nozzleY, 22, barrelH);
+      // Collar with air hole
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(cx - 14, baseY - 40, 28, 16);
+      ctx.fillStyle = '#475569';
+      ctx.beginPath(); ctx.arc(cx, baseY - 32, 4, 0, Math.PI * 2); ctx.fill();
+      // Heavy base
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.roundRect(cx - 52, baseY - 22, 104, 22, 6);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.stroke();
+
+    } else if (v.kind === 'litmus') {
+      // Warming test tube + rising NH3 wisps + damp red -> blue litmus strip!
+      const tubeH = Math.min(rh * 0.62, 155);
+      const tubeW = 54;
+      const topY = rh * 0.24;
+      const settle = Math.min(1, animAge * 0.85);
+
+      // Gentle heat flame below tube
+      const fy = topY + tubeH + 22;
+      const flick = Math.sin(animTime * 16) * 2.5;
+      const hf = ctx.createRadialGradient(cx, fy - 6, 2, cx, fy - 6, 28);
+      hf.addColorStop(0, 'rgba(251, 146, 60, 0.7)');
+      hf.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = hf;
+      ctx.fillRect(cx - 32, fy - 34, 64, 42);
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.moveTo(cx - 8, fy);
+      ctx.quadraticCurveTo(cx - 12, fy - 12, cx + flick * 0.4, fy - 22);
+      ctx.quadraticCurveTo(cx + 12, fy - 12, cx + 8, fy);
+      ctx.closePath();
+      ctx.fill();
+
+      drawClamp(cx - tubeW * 0.5, topY + 26);
+      drawTestTube(cx, topY, tubeW, tubeH, v.tint, v.tintAlpha, v.precip || null, settle, 0, false);
+
+      // Rising ammonia vapour wisps when positive
+      if (v.positive) {
+        for (let i = 0; i < 10; i++) {
+          const p = pSeeds[i];
+          const prog = (animTime * 0.55 + p.v) % 1;
+          const wy = topY - 4 - prog * 46;
+          const wx = cx + Math.sin(animTime * 3 + p.ph) * 14;
+          ctx.fillStyle = `rgba(186, 230, 253, ${(0.34 * (1 - prog)).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.ellipse(wx, wy, 10 + prog * 10, 5 + prog * 4, 0, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
+
+      // Damp red litmus strip held right above mouth of tube (transitions red -> blue!)
+      const turnT = v.positive ? Math.min(1, animAge * 0.75) : 0;
+      const lx = cx + 18, ly = Math.max(12, topY - 46), lw = 22, lh = 46;
+      const lr = Math.round(239 + (59 - 239) * turnT);
+      const lg2 = Math.round(68 + (130 - 68) * turnT);
+      const lb = Math.round(68 + (246 - 68) * turnT);
+      // Top half stays slightly red, bottom damp tip turns rich blue!
+      const litG = ctx.createLinearGradient(0, ly, 0, ly + lh);
+      litG.addColorStop(0, '#ef4444');
+      litG.addColorStop(0.35, `rgb(${lr},${lg2},${lb})`);
+      litG.addColorStop(1, `rgb(${lr},${lg2},${lb})`);
+      ctx.fillStyle = litG;
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(lx, ly, lw, lh, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = v.positive ? '#93c5fd' : '#fca5a5';
+      ctx.font = '800 12px Barlow, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(v.positive ? 'Damp litmus → BLUE' : 'Damp litmus stays red', lx + lw + 10, ly + lh * 0.55);
+
+    } else if (v.kind === 'carbonate') {
+      // Two tubes connected by glass delivery tube: Left = sample + HCl, Right = Limewater!
+      const tubeH = Math.min(rh * 0.55, 146);
+      const tubeW = 48;
+      const topY = rh * 0.30;
+      const lx = cx - Math.min(82, rw * 0.22);
+      const rx = cx + Math.min(82, rw * 0.22);
+      const milkyT = v.positive ? Math.min(1, animAge * 0.65) : 0;
+
+      // Left reaction tube
+      drawTestTube(lx, topY, tubeW, tubeH, v.tint, v.tintAlpha, null, 0, Math.min(1, animAge * 2.2), v.positive);
+
+      // Right limewater tube (turns milky cloudy white when CO2 bubbles in!)
+      const limeTint = [
+        Math.round(215 + 35 * milkyT),
+        Math.round(232 + 20 * milkyT),
+        Math.round(244 + 8 * milkyT)
+      ];
+      drawTestTube(rx, topY + 12, tubeW - 4, tubeH - 12, limeTint, 0.28 + milkyT * 0.62, v.positive ? [245, 248, 252] : null, milkyT * 0.85, 0, v.positive && animAge > 0.3);
+
+      // Rubber bung on left tube + curved glass delivery tube dipping into limewater
+      ctx.fillStyle = '#334155';
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(lx - tubeW * 0.44, topY - 10, tubeW * 0.88, 16, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.82)';
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(lx, topY - 10);
+      ctx.lineTo(lx, topY - 30);
+      ctx.lineTo(rx, topY - 30);
+      ctx.lineTo(rx, topY + tubeH * 0.72);
+      ctx.stroke();
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '800 12px Barlow, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Sample + HCl', lx, topY + tubeH + 18);
+      ctx.fillStyle = v.positive ? '#fff' : '#94a3b8';
+      ctx.fillText(v.positive ? 'Limewater (MILKY)' : 'Limewater (clear)', rx, topY + tubeH + 18);
+
     } else {
-      let detail;
-      if (mode === 'both' && !catOk && !anOk) detail = 'Both wrong. Look back at your observations.';
-      else if (mode === 'both' && !catOk)     detail = 'Anion correct. The cation is something else.';
-      else if (mode === 'both' && !anOk)      detail = 'Cation correct. The anion is something else.';
-      else                                    detail = 'Not the right answer. Look back at your observations.';
-      showResult('wrong', 'Not quite', detail);
+      // Standard test tube (initial sample, NaOH, AgNO3, BaCl2)
+      const tubeH = Math.min(rh * 0.74, 186);
+      const tubeW = 62;
+      const topY = (rh - tubeH) * 0.50;
+      const settle = Math.min(1, animAge * 0.75);
+      const dropT = animAge < 0.55 ? animAge / 0.55 : 0;
+
+      // Subtle coloured backlight matching precipitate or solution
+      const gCol = v.precip ? v.precip : v.tint;
+      const aura = ctx.createRadialGradient(cx, topY + tubeH * 0.62, 12, cx, topY + tubeH * 0.62, Math.min(rw, rh) * 0.52);
+      aura.addColorStop(0, `rgba(${gCol[0]},${gCol[1]},${gCol[2]},${v.precip ? 0.28 : 0.16})`);
+      aura.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 0, rw, rh);
+
+      drawClamp(cx - tubeW * 0.5, topY + 28);
+      drawTestTube(cx, topY, tubeW, tubeH, v.tint, v.tintAlpha, v.precip || null, settle, dropT, false);
     }
-    updateScores();
+
+    ctx.restore();
   }
 
-  function reveal() {
-    if (resolved) return;
-    resolved = true;
-    attempts++;
-    const C = CATIONS[mystery.cat];
-    const A = mystery.an === 'NO3_filler' ? null : ANIONS[mystery.an];
-    let answer;
-    if (mode === 'cation') answer = `${C.symbol} — ${C.name}`;
-    else if (mode === 'anion') answer = `${A.symbol} — ${A.name}`;
-    else answer = `${C.symbol} + ${A.symbol} — ${C.name} ${A.name}`;
-    showResult('wrong', 'Revealed', `<span class="answer">${answer}</span>`);
-    updateScores();
-  }
-
-  function showResult(kind, title, body) {
-    const r = document.getElementById('result');
-    r.classList.remove('correct', 'wrong');
-    r.classList.add('show', kind);
-    document.getElementById('result-title').textContent = title;
-    document.getElementById('result-body').innerHTML = body;
-  }
-
-  function updateScores() {
-    document.getElementById('score-solved').textContent = solved;
-    document.getElementById('score-attempts').textContent = attempts;
-    document.getElementById('score-tests').textContent = testsThisCase;
-  }
-
-  function buildReagentButtons() {
-    const wrap = document.getElementById('reagents');
-    wrap.innerHTML = '';
-
-    // Filter tests by mode:
-    //   cation mode  → only cation tests
-    //   anion mode   → only anion tests
-    //   both mode    → all tests
-    const visible = REAGENTS.filter(r => {
-      if (mode === 'cation') return r.tests === 'cation';
-      if (mode === 'anion')  return r.tests === 'anion';
-      return true;
-    });
-
-    visible.forEach(r => {
-      const b = document.createElement('button');
-      b.className = 'reagent';
-      b.setAttribute('data-key', r.key);
-      b.innerHTML = `
-        <span class="tick">✓ used</span>
-        <span class="formula">${r.formula}</span>
-        <span class="name">${r.name}</span>
-      `;
-      b.addEventListener('click', () => recordObservation(r.key));
-      wrap.appendChild(b);
-    });
-  }
-
-  // ============================================================
-  // WIRING
-  // ============================================================
-
-  document.getElementById('submit-btn').addEventListener('click', submitVerdict);
-  document.getElementById('new-btn').addEventListener('click', startNewCase);
-  document.getElementById('reveal-btn').addEventListener('click', reveal);
-  document.getElementById('change-mode-btn').addEventListener('click', () => {
-    document.getElementById('mode-overlay').style.display = 'flex';
+  /* ===========================================================
+     EVENTS & BOOT
+     =========================================================== */
+  document.querySelectorAll('#mode-tabs .mode-tab').forEach(b => {
+    b.onclick = () => setNavMode(b.dataset.mode);
   });
 
-  document.querySelectorAll('.mode-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const selected = btn.getAttribute('data-mode');
-      document.getElementById('mode-overlay').style.display = 'none';
+  $('btn-tips').onclick = () => {
+    tipsOn = !tipsOn;
+    $('btn-tips').classList.toggle('on', tipsOn);
+    $('btn-tips').setAttribute('aria-pressed', String(tipsOn));
+    syncAllUI();
+  };
 
-      if (selected === 'career') {
-        careerMode = true;
-        careerRank = 0;
-        careerCleared = 0;
-        solved = 0; attempts = 0;
-        startNewCase();
-      } else {
-        careerMode = false;
-        mode = selected;
-        solved = 0; attempts = 0;
-        startNewCase();
-      }
-    });
-  });
+  $('btn-submit').onclick = checkVerdict;
+  $('btn-reveal').onclick = revealAnswer;
+  $('btn-new').onclick = startCase;
+  $('promo-ok').onclick = () => {
+    $('promo-overlay').classList.remove('show');
+    startCase();
+  };
 
-  document.getElementById('promo-continue').addEventListener('click', () => {
-    document.getElementById('promo-overlay').classList.remove('show');
-    refreshCareerUI();
-    // If they've hit the final rank (Professor), start a free 'both' case
-    if (activeRank().kind === null) {
-      mode = 'both';
-    }
-    startNewCase();
-  });
+  if (window.self !== window.top || new URLSearchParams(location.search).get('embed') === '1') {
+    document.body.classList.add('embedded');
+  }
 
-  const tipsCheckbox = document.getElementById('tips-toggle');
-  const tipsLabel = document.getElementById('tips-toggle-label');
-  tipsCheckbox.addEventListener('change', () => {
-    tipsOn = tipsCheckbox.checked;
-    tipsLabel.classList.toggle('active', tipsOn);
-    refreshTipsDisplay();
-  });
+  let lastT = null;
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = lastT === null ? 0 : Math.max(0, Math.min((now - lastT) / 1000, 0.05));
+    lastT = now;
+    if (!document.hidden) drawFrame(dt);
+  }
 
-  buildReagentButtons();
+  const initM = new URLSearchParams(location.search).get('mode');
+  if (['career', 'cation', 'anion', 'both'].includes(initM)) setNavMode(initM);
+  else startCase();
+  requestAnimationFrame(loop);
+})();
 </script>
-
-<script src="/js/home-link.js"></script>
 </body>
 </html>
