@@ -127,7 +127,13 @@
             {
               "code": "2g",
               "title": "Gas exchange",
-              "spec": "2.46–2.50"
+              "spec": "2.46–2.50",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "2h",
