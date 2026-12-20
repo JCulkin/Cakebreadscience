@@ -4073,11 +4073,13 @@ function runAutoFit() {
   const hasMainXOverflow = () => {
     const cols = linesEl.querySelectorAll(".sheet-col");
     if (cols.length) {
-      for (const el of cols) if (el.scrollWidth > el.clientWidth + 2) return true;
-      return false;
+      for (const el of cols) if (el.scrollWidth > el.clientWidth + 1) return true;
     }
     const xs = sheetCard.querySelector(".sheet-xscroll");
-    return xs ? xs.scrollWidth > xs.clientWidth + 2 : false;
+    if (xs && xs.scrollWidth > xs.clientWidth + 1) return true;
+    if (sheetCard.scrollWidth > sheetCard.clientWidth + 1) return true;
+    if (layout.scrollWidth > layout.clientWidth + 1) return true;
+    return false;
   };
 
   const hasSideOverflow = () => {
@@ -4091,7 +4093,7 @@ function runAutoFit() {
     const maxH = hasSide
       ? Math.max(sheetCard.offsetHeight, desk.offsetHeight)
       : sheetCard.offsetHeight;
-    return maxH > availH + 2;
+    return maxH > availH + 1 || scroller.scrollHeight > scroller.clientHeight + 2;
   };
 
   // 2) Verify finalists directly against the live DOM (same frame, zero flicker)
@@ -4778,7 +4780,46 @@ function refreshSideCardsOnly() {
   const scroller = document.getElementById("sheet-scroll");
   const layout = document.getElementById("sheet-layout");
   const desk = document.getElementById("companion-desktop");
-  let dragging = false, startX = 0, startW = 0, layoutW = 0, availH = 600, curW = 0, dragSideFs = null;
+  const sheetCard = document.querySelector(".sheet-card");
+  const linesEl = document.getElementById("sheet-lines");
+  let dragging = false, startX = 0, startW = 0, layoutW = 0, availH = 600, curW = 0, dragSideFs = null, dragMainFs = null;
+
+  function refitMainAfterDrag(constrainY) {
+    if (!linesEl || !sheetCard) return null;
+    const checkX = () => {
+      const cols = linesEl.querySelectorAll(".sheet-col");
+      for (const el of cols) if (el.scrollWidth > el.clientWidth + 1) return true;
+      const xs = sheetCard.querySelector(".sheet-xscroll");
+      if (xs && xs.scrollWidth > xs.clientWidth + 1) return true;
+      return sheetCard.scrollWidth > sheetCard.clientWidth + 1;
+    };
+    const checkY = () => constrainY && (sheetCard.offsetHeight > availH + 1 || scroller.scrollHeight > scroller.clientHeight + 2);
+    let fs = parseFloat(linesEl.style.fontSize) || (window.innerWidth <= 800 ? 14 : 17);
+    const maxFs = constrainY ? 22 : Math.max(17, fs);
+    let guard = 0;
+    while ((checkX() || checkY()) && fs > 5 && guard < 36) {
+      fs = Math.round((fs - 0.5) * 2) / 2;
+      linesEl.style.fontSize = fs + "px";
+      guard++;
+    }
+    guard = 0;
+    while (!checkX() && !checkY() && fs < maxFs && guard < 36) {
+      const next = Math.round((fs + 0.5) * 2) / 2;
+      linesEl.style.fontSize = next + "px";
+      if (checkX() || checkY()) {
+        linesEl.style.fontSize = fs + "px";
+        break;
+      }
+      fs = next;
+      guard++;
+    }
+    const lbl = fs + "px";
+    const fr = document.getElementById("font-readout");
+    const ffr = document.getElementById("fs-font-readout");
+    if (fr) fr.textContent = lbl;
+    if (ffr) ffr.textContent = lbl;
+    return fs;
+  }
 
   splitter.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
@@ -4791,6 +4832,7 @@ function refreshSideCardsOnly() {
     availH = Math.floor(scroller.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
     curW = startW;
     dragSideFs = (MusicStore.state.fitMode && activeFit) ? activeFit.sideFs : null;
+    dragMainFs = parseFloat(linesEl && linesEl.style.fontSize) || null;
     document.body.classList.add("is-resizing");
     splitter.setPointerCapture(e.pointerId);
     e.preventDefault();
@@ -4802,13 +4844,14 @@ function refreshSideCardsOnly() {
     const maxW = Math.max(200, Math.round(layoutW - 220));
     curW = Math.round(Math.max(168, Math.min(maxW, startW + dx)));
     if (MusicStore.state.fitMode && lastRenderedSong) {
-      // Scale ONLY the Side Box to fill the dragged width — NEVER touch main sheet font size or columns!
       dragSideFs = fitSideBoxOnly(curW, availH, lastRenderedSong, 21);
+      dragMainFs = refitMainAfterDrag(true);
     } else if (lastRenderedSong) {
       const manualSideFs = MusicStore.getSideFs(lastRenderedSong.id);
       applySideWidth(curW, manualSideFs);
       const packed = packSideChordGrids(curW, availH);
       if (packed != null) dragSideFs = packed;
+      dragMainFs = refitMainAfterDrag(false);
     } else {
       applySideWidth(curW, null);
     }
@@ -4824,7 +4867,13 @@ function refreshSideCardsOnly() {
       if (MusicStore.state.fitMode && activeFit) {
         activeFit.sideW = curW;
         if (dragSideFs != null) activeFit.sideFs = dragSideFs;
+        if (dragMainFs != null) {
+          activeFit.mainFs = dragMainFs;
+          MusicStore.setMainFs(lastRenderedSong.id, null);
+        }
         syncFitButtonsUI();
+      } else if (dragMainFs != null) {
+        MusicStore.setMainFs(lastRenderedSong.id, dragMainFs);
       }
     }
   };
