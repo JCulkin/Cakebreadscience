@@ -300,7 +300,13 @@
             {
               "code": "1e",
               "title": "Chemical formulae, equations and calculations",
-              "spec": "1.25–1.36"
+              "spec": "1.25–1.36",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "1f",
